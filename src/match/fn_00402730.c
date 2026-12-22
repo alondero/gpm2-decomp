@@ -3,7 +3,7 @@
 
 #include "window.h"
 
-extern int DAT_0061b23c;
+extern int sound_is_playing;
 extern int window_dc;
 extern char text_buffer[];
 extern char title_buffer[];
@@ -11,7 +11,7 @@ extern int app_instance;
 extern int palette;
 extern int FUN_00402590();
 extern int FUN_00402a10();
-extern int FUN_00402ac0();
+extern int run_timer();
 extern int use_palette();
 extern int show_message();
 extern int FUN_004b3a50();
@@ -39,7 +39,7 @@ int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
 
     switch (param_2 & 0xffff) {
     case 0x113:
-        FUN_00402ac0(wparam);
+        run_timer(wparam);
         break;
     case 0x100:
     case 0x201:
@@ -49,7 +49,7 @@ int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
         break;
     case 0x3b9:
         if (wparam == 1) {
-            DAT_0061b23c = 0;
+            sound_is_playing = 0;
         }
         FUN_004b3a50(lparam & 0xffff);
         break;

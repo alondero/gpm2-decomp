@@ -8,7 +8,7 @@ int fill_rectangle(unsigned int left, int top, unsigned int right, int bottom, u
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_004253d0(int x, int y, int width, int height, int value, int param_6,
+void draw_offer_bar(int x, int y, int width, int height, int value, int term,
     int drawn)
 {
     int local_1;
@@ -17,13 +17,13 @@ void FUN_004253d0(int x, int y, int width, int height, int value, int param_6,
 
     local_1 = width + x - 2;
     iVar2 = width - 5;
-    if (*(int *)(&DAT_006b7438 + param_6 * 4) != 0) {
-        local_c = ((value - (&sponsor_order)[param_6]) * iVar2) / *(int *)(&DAT_006b7438 + param_6 * 4)
+    if (*(int *)(&DAT_006b7438 + term * 4) != 0) {
+        local_c = ((value - (&sponsor_order)[term]) * iVar2) / *(int *)(&DAT_006b7438 + term * 4)
             ;
         local_c = (local_c < iVar2 ? local_c : iVar2) > 0 ? (local_c < iVar2 ? local_c : iVar2) : 0;
     }
     else {
-        if (value >= (int)(&DAT_006b7434)[param_6]) {
+        if (value >= (int)(&DAT_006b7434)[term]) {
             local_c = iVar2;
         }
         else {

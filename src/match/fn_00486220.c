@@ -11,17 +11,17 @@
 extern int network_player;
 extern int network_mode;
 extern short race_team;
-extern short DAT_00645fc6;
-extern char DAT_00646670[];
-extern short DAT_0064745a;
+extern short leader_lap;
+extern char lap_positions[];
+extern short running_seat;
 extern char car_incident[];
-extern short DAT_006510d2;
+extern short running_team;
 extern char pit_is_busy[];
-extern char DAT_00651b10[];
+extern char teams_to_run[];
 extern short DAT_0066120a;
-extern short DAT_0066d1ac;
+extern short teams_to_run_count;
 extern char laps_to_run[];
-extern short DAT_0066d266;
+extern short teams_run;
 extern unsigned char DAT_0066d268;
 extern short car_count;
 extern unsigned char session_type;
@@ -30,15 +30,15 @@ extern short player_team;
 extern int DAT_0071877c;
 extern int DAT_00718780;
 extern int find_mechanic();
-extern int FUN_00486160();
+extern int clear_session();
 extern int FUN_00487020();
-extern int FUN_004870a0();
+extern int fit_weather_tyres();
 extern int FUN_00489770();
 extern int FUN_0048a090();
 extern int FUN_004c1580();
-extern int FUN_00511a30();
+extern int clear_driver_messages();
 
-void FUN_00486220(void)
+void prepare_session(void)
 {
     int this_car;
     int local_1;
@@ -51,34 +51,34 @@ void FUN_00486220(void)
     int the_mechanic;
 
     count_p = 0;
-    FUN_00486160();
+    clear_session();
     FUN_00489770();
     for (this_car = 0; this_car < 0xd; this_car++) {
         *(int *)(local_2 + this_car * 4) = teams[this_car].position;
     }
     if ((race_flags & 8) != 0) {
         for (this_car = 0; this_car < 3; this_car++) {
-            *(char *)(DAT_00651b10 + this_car) = test_results[this_car + 1].team;
+            *(char *)(teams_to_run + this_car) = test_results[this_car + 1].team;
         }
-        DAT_006510d2 = *(unsigned char *)DAT_00651b10;
-        DAT_0066120a = DAT_006510d2;
+        running_team = *(unsigned char *)teams_to_run;
+        DAT_0066120a = running_team;
     }
     else {
         count = 0;
         for (this_car = 0; this_car < 0xd; this_car++) {
             if (teams[this_car].control == 0) {
-                *(char *)(DAT_00651b10 + count) = (char)this_car;
+                *(char *)(teams_to_run + count) = (char)this_car;
                 count++;
             }
         }
     }
-    DAT_006510d2 = *(unsigned char *)DAT_00651b10;
-    DAT_0066120a = DAT_006510d2;
-    DAT_0064745a = 0;
-    DAT_0066d266 = 0;
+    running_team = *(unsigned char *)teams_to_run;
+    DAT_0066120a = running_team;
+    running_seat = 0;
+    teams_run = 0;
     if ((race_flags & 8) != 0) {
         race_team = player_team;
-        DAT_0066d1ac = 3;
+        teams_to_run_count = 3;
     }
     else {
         if (network_mode != 0) {
@@ -88,7 +88,7 @@ void FUN_00486220(void)
             race_team = 0;
         }
         player_team = race_team;
-        DAT_0066d1ac = count;
+        teams_to_run_count = count;
     }
     for (this_car = 0; this_car < 0x10; this_car++) {
         *(char *)(pit_is_busy + this_car) = 0;
@@ -132,7 +132,7 @@ void FUN_00486220(void)
             if (teams[cars[this_car].team].control == 0) {
                 cars[this_car].lap_target = 5;
                 cars[this_car].fuel_laps = 7;
-                FUN_004870a0(this_car);
+                fit_weather_tyres(this_car);
             }
         }
     }
@@ -173,7 +173,7 @@ void FUN_00486220(void)
             cars[this_car].orders = 0;
         }
     }
-    FUN_00511a30();
+    clear_driver_messages();
     car_count = 0x27;
     if ((race_flags & 8) != 0) {
         cars[2].seat = 2;
@@ -206,11 +206,11 @@ void FUN_00486220(void)
             teams[this_car].mechanics.available = FUN_004c1580(find_mechanic(this_car)) >> 2;
         }
     }
-    DAT_00645fc6 = 0;
+    leader_lap = 0;
     if (session_type == 2) {
         for (this_car = 0; this_car < 0x27; this_car++) {
             for (k = 0; k < 0x5a; k++) {
-                *(char *)(DAT_00646670 + k + this_car * 0x5a) = 0x63;
+                *(char *)(lap_positions + k + this_car * 0x5a) = 0x63;
             }
             *(char *)(car_incident + this_car) = 0;
             race_times[this_car].driver = cars[this_car].driver;

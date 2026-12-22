@@ -9,14 +9,14 @@ extern char DAT_005424f0[];
 extern int DAT_005498a0;
 extern int DAT_005498b4;
 extern int DAT_005498c4;
-extern int DAT_005498e4;
+extern int dde_topic;
 extern int teams_topic;
 extern char computer_name[];
 extern int DAT_0054cc1c;
-extern char DAT_0054cc30;
+extern char dde_dialog_result;
 extern char DAT_0054ccb0[];
 extern int DAT_0054ce74;
-extern int DAT_0054df30;
+extern int here_we_go_topic;
 extern char text_buffer[];
 extern int app_instance;
 extern char short_team_names[];
@@ -24,7 +24,7 @@ extern int DAT_0071c8cc;
 extern int dde_instance;
 extern char DAT_0071cb98[];
 extern int centre_window();
-extern int FUN_005352d0();
+extern int close_dde();
 extern int FUN_00536700();
 extern int FUN_00536b90();
 extern int FUN_00536cd0();
@@ -69,7 +69,7 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
                 DAT_0054cc1c = SendDlgItemMessageA(handle, 0x3f5, 0x150, DAT_0054cc1c, 0);
                 FUN_00536cd0(local_1);
                 strcpy((int)(link_machines[0].team_name), (int)(short_team_names + DAT_0054cc1c * 0xa));
-                DdePostAdvise(dde_instance, DAT_005498e4, teams_topic);
+                DdePostAdvise(dde_instance, dde_topic, teams_topic);
                 break;
             }
             return 1;
@@ -80,7 +80,7 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
                 the_text = (int)text_buffer;
                 if (MessageBoxA(handle, the_text, "Grand Prix Manager 2", 0x24) == 6) {
                     EndDialog(handle, 0);
-                    DAT_0054cc30 = 3;
+                    dde_dialog_result = 3;
                 }
                 else {
                     break;
@@ -89,25 +89,25 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
             else {
                 DAT_005498b4 = 1;
                 DAT_005498a0 = 0;
-                DdePostAdvise(dde_instance, DAT_005498e4, DAT_0054df30);
+                DdePostAdvise(dde_instance, dde_topic, here_we_go_topic);
                 wait_for_messages(0x7d0);
                 EndDialog(handle, 0);
                 if (param_3 == 3) {
-                    DAT_0054cc30 = 2;
+                    dde_dialog_result = 2;
                 }
                 else {
-                    DAT_0054cc30 = 1;
+                    dde_dialog_result = 1;
                 }
             }
             return 1;
         case 2:
             EndDialog(handle, 0);
-            DAT_0054cc30 = 0;
+            dde_dialog_result = 0;
             *(char *)DAT_0054ccb0 = 0;
             DAT_005498b4 = 1;
-            DdePostAdvise(dde_instance, DAT_005498e4, teams_topic);
+            DdePostAdvise(dde_instance, dde_topic, teams_topic);
             wait_for_messages(0xfa0);
-            FUN_005352d0(0, 0, 0, 0);
+            close_dde(0, 0, 0, 0);
             return 1;
         }
         break;

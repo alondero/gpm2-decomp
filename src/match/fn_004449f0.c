@@ -10,9 +10,9 @@ extern unsigned char DAT_0069c880;
 extern unsigned char DAT_0069c882;
 extern unsigned char DAT_0069c910;
 extern unsigned int page_choice_1;
-extern unsigned char DAT_006b4700;
-extern unsigned char DAT_006b4710;
-extern unsigned char DAT_006b472c;
+extern unsigned char main_picture_file;
+extern unsigned char main_button_x;
+extern unsigned char main_button_y;
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned int main_window;
@@ -35,7 +35,7 @@ int main_picture_page_action(void);
 int FUN_00444df0(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int disable_control(int control);
 unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -52,15 +52,15 @@ void show_main_picture_page(void)
     RECT this_rect;
 
     for (k = 0; k < 0xb; k = k + 1) {
-        *(unsigned short *)(&DAT_0069c880 + k * 4) = *(unsigned short *)(&DAT_006b4710 + k * 2);
-        *(unsigned short *)(&DAT_0069c882 + k * 4) = *(unsigned short *)(&DAT_006b472c + k * 2);
+        *(unsigned short *)(&DAT_0069c880 + k * 4) = *(unsigned short *)(&main_button_x + k * 2);
+        *(unsigned short *)(&DAT_0069c882 + k * 4) = *(unsigned short *)(&main_button_y + k * 2);
     }
-    strcpy(&DAT_0069c910, &DAT_006b4700);
+    strcpy(&DAT_0069c910, &main_picture_file);
     control_pictures = page_button_pictures;
     load_file(s_general_edy_00717250, control_pictures, 0x14a0);
     load_file(s_cfgmain_edy_0071725c, control_pictures + 0x14a0, 0xce40);
     open_page(draw_main_picture_page, main_picture_page_action, no_key_action);
-    FUN_0044e980(0, 0, 0xf, 0x280, 0x1cc);
+    add_press_hotspot(0, 0, 0xf, 0x280, 0x1cc);
     show_page(0);
     store_window(0, main_window);
     GetWindowRect(GetDesktopWindow(), &this_rect);

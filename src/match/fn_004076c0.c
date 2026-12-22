@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004076c0.
 
-int FUN_00407700();
+int call_after_in_slot();
 
 void FUN_004076c0(int callback, int milliseconds)
 {
-    FUN_00407700(callback, milliseconds, 1);
+    call_after_in_slot(callback, milliseconds, 1);
 }

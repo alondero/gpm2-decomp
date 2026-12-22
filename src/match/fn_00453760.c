@@ -18,8 +18,8 @@ int close_panel(unsigned char flags);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page(unsigned int flags);
 int show_next_engine_panel(void);
-int FUN_00452f10(unsigned int engine, int redraw);
-int FUN_004c0fd0(int team, int engine);
+int draw_engine_row(unsigned int engine, int redraw);
+int change_engine(int team, int engine);
 int next_event(void);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 int send_staff_change();
@@ -44,7 +44,7 @@ void engine_terms_panel_action(void)
         the_text = (int)&text_buffer;
         show_message(main_window, the_text, this_title, 0);
         if (page_context == 10) {
-            FUN_004c0fd0((int)player_team, page_subject);
+            change_engine((int)player_team, page_subject);
             next_event();
             send_staff_change((int)player_team, 5, page_subject);
         }
@@ -59,8 +59,8 @@ void engine_terms_panel_action(void)
     default:
         the_saved = page_subject;
         page_subject = panel_control - 2;
-        FUN_00452f10(the_saved, 1);
-        FUN_00452f10(page_subject, 1);
+        draw_engine_row(the_saved, 1);
+        draw_engine_row(page_subject, 1);
         break;
     }
 }

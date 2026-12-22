@@ -3,8 +3,8 @@
 
 #include "course.h"
 
-extern int DAT_0054dfac;
-extern int DAT_0054dfc8;
+extern int editor_left_position;
+extern int editor_right_position;
 extern char page_text[];
 extern int window_handle;
 void push_window();
@@ -16,8 +16,8 @@ void pop_window();
 void FUN_00525030()
 {
     push_window(1);
-    sprintf((char *)((int)&page_text[0] + 0x32), "%d", course.points[DAT_0054dfac].speed);
-    sprintf((char *)((int)&page_text[0] + 0x64), "%d", course.points[DAT_0054dfc8].speed);
+    sprintf((char *)((int)&page_text[0] + 0x32), "%d", course.points[editor_left_position].speed);
+    sprintf((char *)((int)&page_text[0] + 0x64), "%d", course.points[editor_right_position].speed);
     show_page(0);
     store_window(1, window_handle);
     pop_window();

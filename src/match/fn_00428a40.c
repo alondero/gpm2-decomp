@@ -14,8 +14,8 @@ extern int page_choice_3;
 extern char team_names;
 extern unsigned char DAT_0069eee4;
 extern int asking_price;
-extern int DAT_006b7424;
-extern unsigned int DAT_006b7568;
+extern int offered_driver;
+extern unsigned int replaced_driver;
 extern unsigned char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -29,7 +29,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
 int FUN_004290b0(int driver);
 int driver_can_be_approached(int driver);
-unsigned int FUN_0042b270(unsigned int team, unsigned int role);
+unsigned int next_contract_salary(unsigned int team, unsigned int role);
 int driver_is_known(int driver);
 int find_driver(unsigned int team, unsigned int seat);
 char * trim_name(char *name, char *trimmed);
@@ -62,9 +62,9 @@ void FUN_00428a40(void)
     g = panel_x + 0x19;
     text_colour = 0xb;
     if (staff_kind == 8) {
-        other_team = (unsigned int)drivers[DAT_006b7568].team;
-        seat_index = (unsigned int)drivers[DAT_006b7568].seat;
-        amount_4 = FUN_0042b270(other_team, seat_index);
+        other_team = (unsigned int)drivers[replaced_driver].team;
+        seat_index = (unsigned int)drivers[replaced_driver].seat;
+        amount_4 = next_contract_salary(other_team, seat_index);
         if (page_subject == 0xe) {
             if (driver_is_known(page_choice_1) != 0) {
                 i = i + 0x10;
@@ -103,7 +103,7 @@ void FUN_00428a40(void)
         }
         else {
             this_driver = find_driver((int)player_team, page_choice_3) - 1;
-            if (driver_can_be_approached(DAT_006b7424) == 0) {
+            if (driver_can_be_approached(offered_driver) == 0) {
                 LoadStringA(app_instance, 0x3b8a, &text_buffer, 0xff);
                 slot5_3 = &text_buffer;
                 sprintf(this_text, slot5_3,

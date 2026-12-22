@@ -15,7 +15,7 @@ int set_cursor(int);
 int FUN_00538a50();
 int FUN_00538390(int);
 void no_action(char *);
-void FUN_00538980(int);
+void start_link_poll_timer(int);
 int sprintf(char *, char *, ...);
 __declspec(dllimport) int __stdcall GetComputerNameA(char *name, int *length);
 
@@ -55,6 +55,6 @@ int FUN_005387b0(int param_1, int param_2)
     network_players++;
     sprintf(this_text, "num=%d", network_players);
     no_action(this_text);
-    FUN_00538980(0);
+    start_link_poll_timer(0);
     return 1;
 }

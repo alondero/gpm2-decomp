@@ -7,7 +7,7 @@ extern int network_player;
 extern int network_mode;
 extern int DAT_00638ba8;
 
-int FUN_00514530(int car)
+int laps_to_next_stop(int car)
 {
     struct frame {
         int i;

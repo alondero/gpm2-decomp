@@ -3,9 +3,9 @@
 
 extern unsigned int network_mode;
 int show_sponsor_zones_page(int param_1);
-int FUN_00502670();
+int finish_network_transfer();
 int start_network_transfer(unsigned int target, unsigned int flags, unsigned int *header, int mode);
-int FUN_00509ed0(void);
+int wait_for_other_players(void);
 
 void FUN_004793d0(void)
 {
@@ -14,9 +14,9 @@ void FUN_004793d0(void)
     unsigned char the_text[16];
 
     if (network_mode != 0) {
-        FUN_00509ed0();
+        wait_for_other_players();
         val_8 = 0x4d;
-        start_network_transfer(0xfe, 0, the_text, FUN_00502670);
+        start_network_transfer(0xfe, 0, the_text, finish_network_transfer);
         goto prompt_done;
     }
     else {

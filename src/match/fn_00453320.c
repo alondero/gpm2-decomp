@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_0068040c;
+extern unsigned int kept_choice;
 extern int panel_y;
 extern unsigned char text_buffer;
 extern int page_subject;
@@ -21,7 +21,7 @@ void show_engine_reply_panel(void)
     int local_8[2];
 
     local_8[1] = 0;
-    DAT_0068040c = page_subject;
+    kept_choice = page_subject;
     LoadStringA(app_instance, 0x242c, &text_buffer, 0xff);
     local_8[0] = (int)&text_buffer;
     open_panel(local_8[0], 0x140, 0xdc, 0, draw_engine_reply_panel, engine_reply_panel_action);

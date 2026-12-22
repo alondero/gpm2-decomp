@@ -14,7 +14,7 @@ extern unsigned int panel_control;
 extern int active_control;
 int advance_game(char key);
 int icon_bar_action(void);
-int FUN_00453950(void);
+int leave_car_pages(void);
 int FUN_00462c10(int redraw);
 
 void car_design_page_action(void)
@@ -29,7 +29,7 @@ void car_design_page_action(void)
         advance_game(0);
         break;
     case 1:
-        FUN_00453950();
+        leave_car_pages();
         break;
     case 2:
         if (0 < *this_line_share) {

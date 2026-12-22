@@ -25,7 +25,7 @@ int draw_control(int control, unsigned int flags);
 int FUN_00458b00(int control, int param_2);
 int sprintf();
 
-void FUN_00454370(unsigned int redraw)
+void draw_car_name_button(unsigned int redraw)
 {
     int format_2;
 

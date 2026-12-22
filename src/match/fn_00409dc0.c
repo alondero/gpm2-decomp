@@ -4,11 +4,11 @@
 #include "team.h"
 
 extern int network_mode;
-extern char DAT_00697439;
+extern char new_game_is_open;
 extern short race_index;
 extern int DAT_006b9554;
 extern char text_buffer[];
-extern char DAT_006dc700;
+extern char menus_are_on;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -16,24 +16,24 @@ extern unsigned char DAT_0071505c;
 extern char DAT_00715074;
 extern unsigned char team_bar_shown;
 extern int DAT_00715400;
-extern int DAT_00715408;
+extern int highlighted_line;
 extern short current_year;
-extern int FUN_00409c50();
-extern int FUN_00409cf0(char);
-extern int FUN_0040a750();
+extern int menu_title_at_mouse();
+extern int open_menu(char);
+extern int show_help();
 extern int FUN_0040a770();
 extern int close_menu();
 extern int menu_line_at_mouse();
-extern int FUN_0040adf0();
+extern int restore_menu_area();
 extern int highlight_menu_line();
 extern int show_race_news_options_panel();
 extern int show_sound_options_panel();
 extern int show_toolbar_options_page();
 extern int show_credits_panel();
-extern int FUN_004114f0();
+extern int load_saved_game();
 extern int FUN_00411600();
 extern int FUN_00411700();
-extern int FUN_00411a40();
+extern int ask_to_leave_race();
 extern int save_screen();
 extern int show_customise_game_panel();
 extern int show_main_picture_page();
@@ -46,7 +46,7 @@ void advance_game(char key)
 {
     int local_8;
     int the_text;
-    char local_9;
+    char the_menu;
     int title_3;
     int text;
     int title;
@@ -56,22 +56,22 @@ void advance_game(char key)
 
     local_12 = 0x270f;
     local_8 = 0;
-    local_9 = 0;
+    the_menu = 0;
     if (team_bar_shown == 0) {
     }
     else {
-        if (key == 0 && FUN_00409c50() != 0) {
+        if (key == 0 && menu_title_at_mouse() != 0) {
             local_8 = 1;
         }
         switch (key) {
         case 0x25:
             if (DAT_00715074 == 2) {
-                local_9 = 1;
+                the_menu = 1;
                 local_8 = 1;
             }
             else {
                 if (DAT_00715074 == 3) {
-                    local_9 = 2;
+                    the_menu = 2;
                     local_8 = 1;
                 }
                 else {
@@ -81,12 +81,12 @@ void advance_game(char key)
             break;
         case 0x27:
             if (DAT_00715074 == 1) {
-                local_9 = 2;
+                the_menu = 2;
                 local_8 = 1;
             }
             else {
                 if (DAT_00715074 == 2) {
-                    local_9 = 3;
+                    the_menu = 3;
                     local_8 = 1;
                 }
                 else {
@@ -95,34 +95,34 @@ void advance_game(char key)
             }
             break;
         case 0x26:
-            if (DAT_00715408 > 0) {
-                DAT_00715408--;
-                highlight_menu_line(DAT_00715408);
+            if (highlighted_line > 0) {
+                highlighted_line--;
+                highlight_menu_line(highlighted_line);
             }
             return;
         case 0x28:
-            if (DAT_00715408 == 0x270f) {
-                DAT_00715408 = 0;
-                highlight_menu_line(DAT_00715408);
+            if (highlighted_line == 0x270f) {
+                highlighted_line = 0;
+                highlight_menu_line(highlighted_line);
             }
             else {
-                if ((DAT_00715408 + 0) < DAT_006b9554) {
-                    DAT_00715408++;
-                    highlight_menu_line(DAT_00715408);
+                if ((highlighted_line + 0) < DAT_006b9554) {
+                    highlighted_line++;
+                    highlight_menu_line(highlighted_line);
                 }
             }
             return;
         case 0xd:
-            if (DAT_00715408 == 0x270f) {
+            if (highlighted_line == 0x270f) {
                 return;
             }
-            key = DAT_00715408 + 1;
+            key = highlighted_line + 1;
             break;
         }
         if (local_8 == 1) {
-            FUN_0040adf0();
+            restore_menu_area();
             refresh_area(0, 0x14, 0x280, 0x10e);
-            FUN_00409cf0(local_9);
+            open_menu(the_menu);
             DAT_00715400 = 0;
         }
         else {
@@ -132,7 +132,7 @@ void advance_game(char key)
             switch (DAT_00715074) {
             case 1:
                 if (key == 0) {
-                    DAT_00715408 = menu_line_at_mouse();
+                    highlighted_line = menu_line_at_mouse();
                 }
                 else {
                     local_12 = 0x270f;
@@ -167,20 +167,20 @@ void advance_game(char key)
                 switch (local_12) {
                 case 0:
                     close_menu();
-                    DAT_006dc700 = 0;
-                    FUN_004114f0(0);
-                    DAT_006dc700 = 1;
+                    menus_are_on = 0;
+                    load_saved_game(0);
+                    menus_are_on = 1;
                     break;
                 case 1:
                     close_menu();
                     FUN_00411600(4);
-                    DAT_006dc700 = 1;
+                    menus_are_on = 1;
                     break;
                 case 2:
                     close_menu();
-                    DAT_006dc700 = 0;
+                    menus_are_on = 0;
                     FUN_00411600(1);
-                    DAT_006dc700 = 1;
+                    menus_are_on = 1;
                     break;
                 case 3:
                     close_menu();
@@ -188,8 +188,8 @@ void advance_game(char key)
                     break;
                 case 4:
                     close_menu();
-                    DAT_006dc700 = 0;
-                    FUN_00411a40();
+                    menus_are_on = 0;
+                    ask_to_leave_race();
                     break;
                 default:
                     break;
@@ -197,7 +197,7 @@ void advance_game(char key)
                 break;
             case 2:
                 if (key == 0) {
-                    DAT_00715408 = menu_line_at_mouse();
+                    highlighted_line = menu_line_at_mouse();
                 }
                 else {
                     local_12 = 0x270f;
@@ -254,7 +254,7 @@ void advance_game(char key)
                         else {
                             if (DAT_0071505c != 0 || (race_index == 0 && current_year == 0x7cc)) {
                                 save_screen();
-                                DAT_00697439 = 0;
+                                new_game_is_open = 0;
                                 show_customise_game_panel();
                             }
                             else {
@@ -285,7 +285,7 @@ void advance_game(char key)
                 break;
             case 3:
                 if (key == 0) {
-                    DAT_00715408 = menu_line_at_mouse();
+                    highlighted_line = menu_line_at_mouse();
                 }
                 else {
                     local_12 = 0x270f;
@@ -310,7 +310,7 @@ void advance_game(char key)
                 switch (local_12) {
                 case 0:
                     close_menu();
-                    FUN_0040a750();
+                    show_help();
                     break;
                 case 2:
                     close_menu();
@@ -327,7 +327,7 @@ void advance_game(char key)
             default:
                 close_menu();
             }
-            if (DAT_00715408 == 0x270f && local_12 == 0x270f) {
+            if (highlighted_line == 0x270f && local_12 == 0x270f) {
                 close_menu();
             }
         }

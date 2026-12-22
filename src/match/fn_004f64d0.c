@@ -4,12 +4,12 @@
 #include "car.h"
 
 extern unsigned short focus_car;
-extern unsigned short DAT_00645fe0;
-extern short DAT_00645fe2;
+extern unsigned short view_follows_focus;
+extern short view_car;
 extern unsigned char session_type;
 extern unsigned int pressed_key;
-int FUN_004f6460(void);
-int FUN_004f6650(void);
+int refresh_helicopter_title(void);
+int draw_helicopter_view(void);
 
 void FUN_004f64d0(void)
 {
@@ -19,11 +19,11 @@ void FUN_004f64d0(void)
 
     switch (pressed_key) {
     case 0x25:
-        if (DAT_00645fe0 != 0) {
-            DAT_00645fe2 = focus_car;
+        if (view_follows_focus != 0) {
+            view_car = focus_car;
         }
-        DAT_00645fe0 = 0;
-        the_car = (int)DAT_00645fe2;
+        view_follows_focus = 0;
+        the_car = (int)view_car;
         car = the_car;
         do {
             the_car = the_car + 1;
@@ -34,15 +34,15 @@ void FUN_004f64d0(void)
                 break;
             }
         } while (car != the_car);
-        FUN_004f6460();
-        FUN_004f6650();
+        refresh_helicopter_title();
+        draw_helicopter_view();
         break;
     case 0x27:
-        if (DAT_00645fe0 != 0) {
-            DAT_00645fe2 = focus_car;
+        if (view_follows_focus != 0) {
+            view_car = focus_car;
         }
-        DAT_00645fe0 = 0;
-        the_car = (int)DAT_00645fe2;
+        view_follows_focus = 0;
+        the_car = (int)view_car;
         car = the_car;
         do {
             this_car = the_car;
@@ -54,8 +54,8 @@ void FUN_004f64d0(void)
                 break;
             }
         } while (car != the_car);
-        FUN_004f6460();
-        FUN_004f6650();
+        refresh_helicopter_title();
+        draw_helicopter_view();
         break;
     }
 }

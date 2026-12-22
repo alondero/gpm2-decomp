@@ -6,7 +6,7 @@ extern short DAT_006adb1c;
 extern char invented_names;
 extern char staff_kind;
 int FUN_004075d0(void);
-int FUN_0041fa00(void);
+int invent_replacement(void);
 int rand();
 int strcpy();
 
@@ -15,7 +15,7 @@ void FUN_004cbca0(int team, int param_2)
     int pointer;
 
     staff_kind = (unsigned char)param_2;
-    FUN_0041fa00();
+    invent_replacement();
     pointer = (int)&DAT_0069eb30 + team * 0xe78 + (param_2 - 4) * 0x34 + 0x3b4;
     *(char *)pointer = 0x20;
     *(char *)(pointer + 6) = 1;

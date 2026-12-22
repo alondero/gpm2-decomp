@@ -6,7 +6,7 @@
 
 extern int network_player;
 extern int network_mode;
-extern short DAT_0066d3bc;
+extern short race_ticks;
 extern short two_cars_view_on;
 extern short DAT_0067da2c;
 extern unsigned char DAT_0067da2e[];
@@ -30,7 +30,7 @@ void FUN_0052e550(int car, int other_car, int pit_request)
     *(short *)(DAT_0067da2e + DAT_0067da2c * 10) = car;
     *(short *)(DAT_0067da2e + DAT_0067da2c * 10 + 2) = other_car;
     *(short *)(DAT_0067da2e + DAT_0067da2c * 10 + 4) = pit_request;
-    *(short *)(DAT_0067da2e + DAT_0067da2c * 10 + 6) = DAT_0066d3bc;
+    *(short *)(DAT_0067da2e + DAT_0067da2c * 10 + 6) = race_ticks;
     DAT_0067da2c++;
     if (other_car > 2 && cars[other_car].position != 0) {
     }

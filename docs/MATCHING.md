@@ -168,9 +168,11 @@ Every function is exact, so this work changes only how the C reads. The byte che
 3. **Apply it everywhere:**
 
 ```powershell
+python tools/match_uses.py DAT_00680f80 FUN_0045e230   # every use, with the text behind each string number
+python tools/match_uses.py --rank 40     # unnamed symbols outside every table, most used first
 python tools/match_records.py teams      # offsets, widths and strides the code uses on one table
 python tools/match_records.py 0x0069def0 0x20 16 --files   # the same for a table with no header yet, with the files behind each line
-python tools/match_read.py padding       # after editing any header
+python tools/match_read.py padding car.h # the headers you edited; all of them take seven minutes
 python tools/match_read.py records       # members instead of byte offsets
 python tools/match_read.py names         # names instead of addresses
 python tools/match_read.py tidy          # plain C types, indentation, unused declarations
@@ -183,7 +185,7 @@ Each pass writes a file only when the result is EXACT. `records` tests all uses 
 
 `records` handles three kinds of use: an address sum (`*(short *)(DAT_0069def2 + i * 0x20)`), a fixed address inside a table (`DAT_006ac4b8` is `current_track.laps`), and a copy of a whole record through an invented type (`*(struct block_148 *)a = *(struct block_148 *)b`).
 
-`records` also takes function addresses, which is much quicker after adding one table. Run one pass at a time: `records`, `names`, `tidy`, `variables` and `match_split.py` all rewrite `src/match/`, and each already compiles in parallel.
+`records` and `names` also take function addresses, which is much quicker after adding one table or a few names. Run one pass at a time: `records`, `names`, `tidy`, `variables` and `match_split.py` all rewrite `src/match/`, and each already compiles in parallel.
 
 The byte check proves offsets inside a record, never the number of records. `tests/test_match_records.py` therefore checks that no table reaches over the next named global. When a header turns a plain name into a table, a file that still uses the plain form gets `DAT_<address>` back (`match_records.release_tables`), so that it can include the header.
 

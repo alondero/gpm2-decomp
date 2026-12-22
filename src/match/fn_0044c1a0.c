@@ -16,7 +16,7 @@ extern int network_players;
 extern unsigned char text_buffer;
 extern int app_instance;
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-int FUN_00509ad0(LPARAM lparam);
+int log_link_text(LPARAM text);
 int memset();
 int strchr();
 int strcpy();
@@ -35,13 +35,13 @@ void FUN_0044c1a0(void)
     local_1 = 0;
     LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
     the_text = (int)&text_buffer;
-    FUN_00509ad0(the_text);
+    log_link_text(the_text);
     for (i = 0; (&network_players)[0] > i; i = i + 1) {
-        FUN_00509ad0(this_text);
+        log_link_text(this_text);
         strcpy(strchr(data_9, 0) + 1, this_text);
         local_1 = strlen(this_text) + 1;
     }
     memset(this_text, 0x2d, 0xc6);
-    FUN_00509ad0(this_text);
+    log_link_text(this_text);
     send_packet(0x67, 0, 0xfe, 0, data_9, local_1);
 }

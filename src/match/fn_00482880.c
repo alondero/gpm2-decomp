@@ -7,15 +7,18 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
+extern int unused_3;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern char draw_race_page[];
-extern int DAT_00638ba8;
 extern short focus_car;
 extern char DAT_00651b80[];
-extern unsigned char DAT_00661100;
-extern short DAT_0066d1ac;
-extern short DAT_0066d24e;
-extern short DAT_0066d266;
-extern unsigned char DAT_0066d3b2;
+extern unsigned char race_speed;
+extern short teams_to_run_count;
+extern short cars_finished;
+extern short teams_run;
+extern unsigned char picking_car_on_track;
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
@@ -44,7 +47,7 @@ extern int restore_control_area();
 extern int draw_bar();
 extern int restore_area();
 extern int car_is_running();
-extern int FUN_00520f60();
+extern int draw_session_progress();
 extern int car_number();
 extern int sprintf();
 
@@ -103,8 +106,8 @@ void draw_race_panel(int mask, int now)
                 restore_area(x, y, 0xb4, 0x1c);
                 if (local_e0 != 0) {
                     draw_picture(0, cars[focus_car].field_06e + page_controls[this_control].left, y + 4, 5, 0x15, (int)DAT_00680420);
-                    draw_picture(0, *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x70) + page_controls[this_control + 1].left, y + 4, 5, 0x15, (int)DAT_00680420);
-                    draw_picture(0, *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x72) + page_controls[this_control + 2].left, y + 4, 5, 0x15, (int)DAT_00680420);
+                    draw_picture(0, cars[focus_car].fuel_mix + page_controls[this_control + 1].left, y + 4, 5, 0x15, (int)DAT_00680420);
+                    draw_picture(0, cars[focus_car].tyre_use + page_controls[this_control + 2].left, y + 4, 5, 0x15, (int)DAT_00680420);
                 }
                 if (now != 0) {
                     show_area(x, y, 0xb4, 0x1c);
@@ -115,7 +118,7 @@ void draw_race_panel(int mask, int now)
             this_control = find_control(7);
             if (this_control != -1) {
                 restore_area(page_controls[this_control].left, page_controls[this_control].top + 1, 0x3a, 0x1a);
-                draw_picture(0, page_controls[this_control].left + DAT_00661100 - 5, page_controls[this_control].top + 5, 5, 0x15, (int)DAT_00680420);
+                draw_picture(0, page_controls[this_control].left + race_speed - 5, page_controls[this_control].top + 5, 5, 0x15, (int)DAT_00680420);
                 if (now != 0) {
                     show_area(page_controls[this_control].left, page_controls[this_control].top + 1, 0x3a, 0x1a);
                 }
@@ -198,7 +201,7 @@ void draw_race_panel(int mask, int now)
         if ((mask & 0x40) != 0) {
             y = 0x192;
             restore_area(2, y, 0x14, 0x14);
-            draw_shadowed_picture(0x27 - DAT_0066d3b2, 0, y, 0x1e, 0x1c, (int)DAT_00651b80);
+            draw_shadowed_picture(0x27 - picking_car_on_track, 0, y, 0x1e, 0x1c, (int)DAT_00651b80);
             if (focus_car >= 0) {
                 if (cars[focus_car].state == 0x8e || cars[focus_car].state == 0x82) {
                     draw_text((int)DAT_00718858, 8, y + 6, 0);
@@ -216,7 +219,7 @@ void draw_race_panel(int mask, int now)
                                 draw_text((int)DAT_00718864, 8, y + 6, 0);
                             }
                             else {
-                                local_1 = cars[focus_car].position + DAT_0066d24e;
+                                local_1 = cars[focus_car].position + cars_finished;
                                 if (local_1 < 9) {
                                     draw_number(local_1 + 1, 8, y + 6, 0);
                                 }
@@ -233,7 +236,7 @@ void draw_race_panel(int mask, int now)
             }
         }
         if ((*(int *)((char *)&mask + 1) & 2) != 0) {
-            FUN_00520f60(DAT_0066d266, DAT_0066d1ac, now);
+            draw_session_progress(teams_run, teams_to_run_count, now);
         }
     }
 }

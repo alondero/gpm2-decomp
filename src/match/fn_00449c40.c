@@ -5,8 +5,8 @@
 #include "team.h"
 
 extern int DAT_006973e0;
-extern char DAT_00697439;
-extern int DAT_0069c94c;
+extern char new_game_is_open;
+extern int difficulty_choice;
 extern char page_choice_1[];
 extern int panel_control;
 extern short game_difficulty;
@@ -15,7 +15,7 @@ extern int show_career_options_page();
 extern int show_team_selection_panel();
 extern int show_quick_start_page();
 extern int show_scenarios_panel();
-extern int FUN_00446ac0();
+extern int draw_wide_button();
 extern int show_link_play_panel();
 
 void difficulty_panel_action(void)
@@ -28,7 +28,7 @@ void difficulty_panel_action(void)
         teams[0].difficulty = *(char *)page_choice_1;
         switch (DAT_006973e0) {
         case 0:
-            DAT_00697439 = 0;
+            new_game_is_open = 0;
             show_quick_start_page();
             break;
         case 1:
@@ -38,7 +38,7 @@ void difficulty_panel_action(void)
             show_scenarios_panel();
             break;
         case 3:
-            DAT_0069c94c = *(int *)page_choice_1;
+            difficulty_choice = *(int *)page_choice_1;
             show_link_play_panel();
             break;
         }
@@ -59,8 +59,8 @@ void difficulty_panel_action(void)
         local_4 = *(int *)page_choice_1;
         *(int *)page_choice_1 = panel_control - 2;
         if (*(int *)page_choice_1 != local_4) {
-            FUN_00446ac0(panel_controls[local_4 + 2].left, panel_controls[local_4 + 2].top, 4, 0, 0x1cbb, local_4, 1);
-            FUN_00446ac0(panel_controls[*(int *)page_choice_1 + 2].left, panel_controls[*(int *)page_choice_1 + 2].top, 4, 1, 0x1cbb, *(int *)page_choice_1, 1);
+            draw_wide_button(panel_controls[local_4 + 2].left, panel_controls[local_4 + 2].top, 4, 0, 0x1cbb, local_4, 1);
+            draw_wide_button(panel_controls[*(int *)page_choice_1 + 2].left, panel_controls[*(int *)page_choice_1 + 2].top, 4, 1, 0x1cbb, *(int *)page_choice_1, 1);
         }
         return;
     }

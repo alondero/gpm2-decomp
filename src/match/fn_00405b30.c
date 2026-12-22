@@ -18,7 +18,7 @@ extern unsigned int panel_event;
 extern unsigned char team_bar_shown;
 extern unsigned int current_window;
 extern unsigned int _DAT_006e8b00;
-int FUN_00407980(void);
+int resume_page_timer(void);
 int FUN_00408280(unsigned int flags);
 int upper_case(unsigned char *text);
 int hide_control_label(void);
@@ -61,7 +61,7 @@ void open_panel(char *title, unsigned int width, unsigned int height, int place,
         panel_height = 0x1a0;
     }
     DAT_006f7374 = control_pictures;
-    FUN_00407980();
+    resume_page_timer();
     ui_mode = 10;
     if ((place & 8) != 0) {
         panel_flags = panel_flags | 8;

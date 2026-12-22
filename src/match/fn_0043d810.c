@@ -7,7 +7,7 @@
 extern int panel_x;
 extern int page_choice_1;
 extern int panel_y;
-extern int DAT_00697430;
+extern int chosen_value;
 extern int app_instance;
 extern char text_buffer[];
 extern int panel_flags;
@@ -30,7 +30,7 @@ void show_team_logo_panel(void)
     x = panel_x + 0x19;
     h = panel_y + 0x37;
     load_backdrop("custom.pcx", 0x14);
-    DAT_00697430 = teams[page_choice_1].logo;
+    chosen_value = teams[page_choice_1].logo;
     LoadStringA(app_instance, 0x118a, text_buffer, 0xff);
     string_9 = (int)text_buffer;
     open_panel(string_9, 0x160, 0x140, 8, (int)draw_team_logo_panel, (int)team_logo_panel_action);

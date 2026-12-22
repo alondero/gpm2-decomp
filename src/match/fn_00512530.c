@@ -8,7 +8,7 @@ extern unsigned char text_colour;
 extern int app_instance;
 extern short focus_car;
 extern char text_buffer[];
-extern char DAT_00646080[];
+extern char race_message_texts[];
 extern int network_mode;
 extern int network_player;
 extern unsigned short race_flags;
@@ -32,7 +32,7 @@ void show_race_message(int kind, int string_id)
         the_text = text_buffer;
         sprintf(buf_2, "%d: %s", car_number(focus_car), the_text);
     } else {
-        strcpy(buf_2, &DAT_00646080[string_id * 151]);
+        strcpy(buf_2, &race_message_texts[string_id * 151]);
         if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
             send_packet(0x36, 2, 0xfd, 0, buf_2, strlen(buf_2) + 1);
         }

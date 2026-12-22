@@ -6,7 +6,7 @@ extern int page_flags;
 extern char DAT_00692f70[];
 void add_hotspot();
 
-void FUN_0044e9c0(int value, int x, int y, int width, int height)
+void add_drag_hotspot(int value, int x, int y, int width, int height)
 {
     add_hotspot(value, x, y, width, height);
     *(int *)&DAT_00692f70[(control_count - 1) * 64] = 0xa;

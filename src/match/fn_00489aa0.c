@@ -19,10 +19,10 @@ extern unsigned short cars_on_track;
 int draw_race_buttons(unsigned int param_1, int redraw);
 int update_race_panel(unsigned int mask, unsigned int now);
 int team_car(int seat, int team);
-int FUN_0051f4e0(int car, int team);
+int put_car_in_pit(int car, int team);
 int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
-void FUN_00489aa0(unsigned int seat, int team)
+void send_car_out(unsigned int seat, int team)
 {
     int this_result;
     int dead14_2;
@@ -46,7 +46,7 @@ void FUN_00489aa0(unsigned int seat, int team)
         focus_car = the_saved;
         if (this_result == -1) return;
     }
-    FUN_0051f4e0(this_result, (int)cars[this_result].team);
+    put_car_in_pit(this_result, (int)cars[this_result].team);
     cars_on_track++;
 
     (&pit_is_busy)[cars[this_result].team] = 0;

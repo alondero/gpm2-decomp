@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004ef0e0.
 
 int no_key_action();
-int FUN_004076e0();
+int call_after();
 int load_backdrop();
 int show_area();
 int fade_to_black();
@@ -15,5 +15,5 @@ void draw_title_page()
     load_backdrop("gpmtitle.pcx", 4);
     FUN_004ef170();
     show_area(0, 0, 0x280, 0x1cc);
-    FUN_004076e0(FUN_004ef140, 0x1b58);
+    call_after(FUN_004ef140, 0x1b58);
 }

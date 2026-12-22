@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned char DAT_00697439;
+extern unsigned char new_game_is_open;
 extern unsigned char team_names;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
@@ -67,7 +67,7 @@ void show_customise_teams_panel(void)
         add_panel_text_field(0xe0, row_4, 0x168, row_4 + 0x10, 0, 0x11, this_text, 8);
     }
     lower_4 = 0x1ce;
-    if (DAT_00697439 != 0) {
+    if (new_game_is_open != 0) {
         LoadStringA(app_instance, 0x114f, &text_buffer, 0xff);
         this_first_text = &text_buffer;
         add_panel_control(0, this_first_text, lower_4 - 0x85, 0, 4, 0x73, 1, 0, 0x4000);

@@ -15,8 +15,8 @@ extern char DAT_00661137;
 extern short laps_to_run;
 extern short car_count;
 extern unsigned char session_type;
-extern int FUN_004870a0();
-extern int FUN_00514530();
+extern int fit_weather_tyres();
+extern int laps_to_next_stop();
 extern int FUN_0051f690();
 extern int FUN_00520720();
 extern int rand();
@@ -98,7 +98,7 @@ void FUN_00487f10(void)
                 cars[_f.car].stop_time = 0;
             }
             if (teams[cars[_f.car].team].control != 1) {
-                FUN_004870a0(_f.car);
+                fit_weather_tyres(_f.car);
                 _f.i = session_track.laps;
             }
             if (DAT_00661137 == 0 || DAT_00651240 == 1) {
@@ -124,7 +124,7 @@ void FUN_00487f10(void)
                         }
                     }
                 }
-                cars[_f.car].fuel_laps = FUN_00514530(_f.car);
+                cars[_f.car].fuel_laps = laps_to_next_stop(_f.car);
             }
         }
     }

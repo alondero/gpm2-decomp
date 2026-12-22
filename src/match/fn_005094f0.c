@@ -15,9 +15,9 @@ extern unsigned char DAT_0053ecd7;
 extern unsigned char DAT_00541ea8;
 extern unsigned char DAT_00541eac;
 extern unsigned char DAT_00541ead;
-extern int DAT_0057b294;
+extern int packet_count;
 extern unsigned char DAT_0057b2fe;
-extern unsigned char DAT_00661100;
+extern unsigned char race_speed;
 extern unsigned char session_type;
 extern char s_Duplicate_FAST_packet__replaced_0071bd18[];
 extern char s_Duplicate_SPEECH_packet__replace_0071bd38[];
@@ -27,11 +27,11 @@ extern char s_str_0071bd90[];
 extern char s_str_0071bda0[];
 int update_race_panel(unsigned int mask, unsigned int now);
 int log_network_text(LPARAM lparam);
-int FUN_0050a3d0(void);
+int cull_packets(void);
 int memcmp();
 int memmove();
 
-void FUN_005094f0(void)
+void store_packet(void)
 {
     struct frame {
         int counter;
@@ -42,9 +42,9 @@ void FUN_005094f0(void)
     if ((DAT_00541eac == 1) || (DAT_00541eac == 7)) {
     }
     else {
-        if (0 < DAT_0057b294) {
+        if (0 < packet_count) {
             f.source = &DAT_00541ea8;
-            for (f.counter = 0; f.counter < DAT_0057b294; f.counter = f.counter + 1) {
+            for (f.counter = 0; f.counter < packet_count; f.counter = f.counter + 1) {
                 f.packet = &DAT_0053ecd0 + f.counter * 0x7f;
                 if (DAT_00541eac == 3) {
                 }
@@ -71,30 +71,30 @@ void FUN_005094f0(void)
         }
         log_network_text(s_Store_Packet_0071bd80);
         f.source = &DAT_00541ea8;
-        f.packet = &DAT_0053ecd0 + DAT_0057b294 * 0x7f;
+        f.packet = &DAT_0053ecd0 + packet_count * 0x7f;
         for (f.counter = 0; f.counter < (int)(unsigned int)DAT_0057b2fe; f.counter = f.counter + 1) {
             *f.packet = *f.source;
             f.source = f.source + 1;
             f.packet = f.packet + 1;
         }
         *f.source = 0;
-        DAT_0057b294 = DAT_0057b294 + 1;
-        if (0x14 < DAT_0057b294) {
+        packet_count = packet_count + 1;
+        if (0x14 < packet_count) {
             log_network_text(s_str_0071bd90);
-            if (0x14 < DAT_0057b294) {
-                FUN_0050a3d0();
+            if (0x14 < packet_count) {
+                cull_packets();
             }
-            if (99 < DAT_0057b294) {
-                DAT_0057b294 = 99;
+            if (99 < packet_count) {
+                packet_count = 99;
             }
             if (session_type != 0) {
-                DAT_00661100 = 8;
+                race_speed = 8;
                 update_race_panel(0x20, 1);
             }
         }
-        if (0x1e < DAT_0057b294) {
+        if (0x1e < packet_count) {
             log_network_text(s_str_0071bda0);
-            DAT_0057b294 = 0;
+            packet_count = 0;
         }
     packet_function_end:
         ;

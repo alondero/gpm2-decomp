@@ -8,7 +8,7 @@
 
 extern unsigned char team_names;
 extern unsigned char DAT_006b7575;
-extern unsigned char DAT_006b7588;
+extern unsigned char chosen_seat;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern char text_colour;
@@ -57,7 +57,7 @@ outer_increment:
 outer_test:
     if (((int)panel_control_count - 4 + 0) > outer_2) {
         team_3 = panel_controls[outer_2 + 4].value;
-        if (DAT_006b7588 == team_3) {
+        if (chosen_seat == team_3) {
             text_colour = 'd';
         }
         else {
@@ -66,7 +66,7 @@ outer_test:
         draw_panel_text(&team_names + (unsigned int)teams[team_3].name * 0x14, 0x14,
             panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
         for (inner_3 = 0; inner_3 < 3; inner_3++) {
-            if ((DAT_006b7575 == inner_3) && (DAT_006b7588 == team_3)) {
+            if ((DAT_006b7575 == inner_3) && (chosen_seat == team_3)) {
                 text_colour = -0x24;
             }
             else {

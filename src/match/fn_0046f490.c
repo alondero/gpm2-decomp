@@ -6,13 +6,13 @@
 extern unsigned int text_field_flags;
 extern unsigned char page_text;
 extern unsigned int active_control;
-extern unsigned int DAT_00717ca4;
-int FUN_0046f290(int control, unsigned int text_x, unsigned int text, unsigned int param_4);
+extern unsigned int last_text_field;
+int open_page_text_field(int control, unsigned int length, unsigned int text, unsigned int flags);
 
-void FUN_0046f490(int control)
+void edit_page_text_field(int control)
 {
     text_field_flags = 0;
-    DAT_00717ca4 = active_control;
-    FUN_0046f290(control, page_controls[control].text_x,
+    last_text_field = active_control;
+    open_page_text_field(control, page_controls[control].text_x,
         &page_text + control * 0x32, text_field_flags | 2);
 }

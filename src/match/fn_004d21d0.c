@@ -7,7 +7,7 @@ extern int control_pictures;
 extern int page_button_pictures;
 extern int scratch_buffer;
 int load_file();
-int FUN_0045c0a0();
+int work_out_performance();
 int FUN_004d2240();
 
 void FUN_004d21d0()
@@ -18,5 +18,5 @@ void FUN_004d21d0()
     load_file("opt13but.edy", scratch_buffer, 0xc78);
     load_file("general.edy", page_button_pictures, 0x14a0);
     FUN_004d2240();
-    FUN_0045c0a0(0);
+    work_out_performance(0);
 }

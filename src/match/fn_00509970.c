@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00509970.
 
-extern unsigned char DAT_00542310[];
-extern int DAT_0057b294;
+extern unsigned char packet_buffer[];
+extern int packet_count;
 extern int link_app;
 extern int network_mode;
 extern int DAT_0071b974;
@@ -13,7 +13,7 @@ extern unsigned char DAT_0071b9e8;
 void FUN_00508950();
 void FUN_005093e0();
 
-void FUN_00509970(void)
+void poll_serial_link(void)
 {
     int oo;
     int ff;
@@ -26,7 +26,7 @@ void FUN_00509970(void)
     if (DAT_0071b9e8 != 0) {
         return;
     }
-    if (DAT_0071b990 > 0 && (DAT_0057b294 == 0 || DAT_0071b974 != 0)) {
+    if (DAT_0071b990 > 0 && (packet_count == 0 || DAT_0071b974 != 0)) {
     } else {
     }
     if (network_mode == 0x63 || network_mode == 1) {
@@ -38,10 +38,10 @@ void FUN_00509970(void)
         return;
     }
     DAT_0071b9e8 = 1;
-    rr = (*(int (__fastcall **)(int, int, int))(oo + 0x5c))(oo, (int)DAT_00542310, 0x7f);
+    rr = (*(int (__fastcall **)(int, int, int))(oo + 0x5c))(oo, (int)packet_buffer, 0x7f);
     if (*(unsigned int *)(oo + 0x18) > 0) {
-        DAT_00542310[*(int *)(oo + 0x18)] = 0;
-        if (DAT_00542310[0] == 0xab) {
+        packet_buffer[*(int *)(oo + 0x18)] = 0;
+        if (packet_buffer[0] == 0xab) {
             FUN_00508950();
         }
     }

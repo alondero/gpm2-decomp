@@ -32,8 +32,8 @@ unsigned int change_cash(int team, int amount);
 int draw_team_bar(int redraw);
 int FUN_0040fbc0(void);
 int draw_cheat_panel(void);
-int FUN_004b2e70(int param_1, int param_2);
-unsigned int FUN_004bf7b0(int team, int param_2);
+int play_speech(int tune, int param_2);
+unsigned int replace_removed_part(int team, int component);
 int newest_part(int team, int component);
 
 void cheat_panel_action(void)
@@ -57,7 +57,7 @@ void cheat_panel_action(void)
         break;
     case 1:
         for (; the_row < 0x13; the_row = the_row + 1) {
-            if (FUN_004bf7b0((int)player_team, the_row) == 0) {
+            if (replace_removed_part((int)player_team, the_row) == 0) {
                 this_inner = newest_part((int)player_team, the_row);
                 if (this_inner < (int)((unsigned char)(&part_count)[the_row] - 1)) {
                     *(&DAT_0069f16c + (((player_team * 0xe78 * 1) + (this_inner + 1 | 0)) + the_row * 0x10)) = (unsigned char)(this_inner + 1);
@@ -109,7 +109,7 @@ void cheat_panel_action(void)
         _lclose(the_hfile);
         DAT_007191f0 = 1;
         current_music = 0;
-        FUN_004b2e70(0x32, 0);
+        play_speech(0x32, 0);
         DAT_007191f0 = 0;
         break;
     case 9:

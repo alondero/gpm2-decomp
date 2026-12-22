@@ -25,8 +25,8 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int fill_area(int x, int y, int width, int height, int colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_004568d0(int param_1);
-int FUN_0045b510(int team, int component, int other_part);
+int percentage_of_race(int percent);
+int part_rating(int team, int component, int part);
 unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
@@ -80,12 +80,12 @@ void FUN_0045b1e0(unsigned int param_1)
             if (page_choice_3 == 10) {
                 LoadStringA(app_instance, 0x26cd, &text_buffer, 0xff);
                 format2_2 = &text_buffer;
-                sprintf(text_2, format2_2, FUN_004568d0((unsigned char)s_str_00718770[param_1]), score_a);
+                sprintf(text_2, format2_2, percentage_of_race((unsigned char)s_str_00718770[param_1]), score_a);
             }
             else {
                 LoadStringA(app_instance, 0x1ae1, &text_buffer, 0xff);
                 format3_2 = &text_buffer;
-                sprintf(text_2, format3_2, FUN_0045b510((int)player_team, page_choice_3, part_9), score_a);
+                sprintf(text_2, format3_2, part_rating((int)player_team, page_choice_3, part_9), score_a);
             }
             draw_text(text_2, panel_x + 0xba, the_width, 0);
         }

@@ -4,7 +4,7 @@
 extern short page_context;
 int show_main_page();
 
-void FUN_00453950()
+void leave_car_pages()
 {
     page_context = 0;
     show_main_page();

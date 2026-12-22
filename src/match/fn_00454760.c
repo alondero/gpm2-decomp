@@ -10,12 +10,12 @@ int draw_team_bar(int redraw);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_control(int control, unsigned int flags);
 int FUN_00454da0(unsigned int team);
-int FUN_00454f30(int component);
+int draw_component(int component);
 int draw_mechanics_bar(unsigned int x, unsigned int y, unsigned int redraw);
 int draw_chassis_weight(int team, int seat, int x, int y, int redraw);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_00454760(int component, int redraw)
+void redraw_internal_part(int component, int redraw)
 {
     int the_dead;
     int y1_n;
@@ -36,7 +36,7 @@ void FUN_00454760(int component, int redraw)
     if (component >= 0) {
         restore_area(the_x1 - 0xb, y1_n, the_width + 0x12, this_height + 0x1a);
         draw_control(the_local8, 4);
-        FUN_00454f30(component);
+        draw_component(component);
         show_area(the_x1 - 0xb, y1_n, the_width + 0x12, this_height + 0x1a);
     }
     draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, redraw);

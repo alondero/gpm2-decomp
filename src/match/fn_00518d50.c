@@ -9,7 +9,7 @@ extern short player_team;
 extern int page_choice_1;
 extern int page_choice_2;
 extern short page_context;
-void FUN_004a7780();
+void allocate_race();
 void pick_test_teams();
 void start_session();
 int next_seat_with_car();
@@ -36,7 +36,7 @@ void FUN_00518d50(int param_1, int param_2)
     if (param_1 != 0) {
         unsaved_changes = 1;
         DAT_0066d250 = param_2;
-        FUN_004a7780();
+        allocate_race();
         pick_test_teams();
         start_session(2);
         page_choice_1 = player_team;

@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x004b3bb0.
 
 extern unsigned int current_music;
-extern unsigned int DAT_0061b258;
+extern unsigned int restart_sound;
 extern short race_index;
 extern char s_play_main_tune_music_007194a8[];
 int play_music(int tune);
-int FUN_004b81e0(void);
+int pause_for_sound(void);
 int rand();
 
 void random_music(void)
 {
-    DAT_0061b258 = (unsigned int)((rand() * 0x14) / 0x7fff == 0);
+    restart_sound = (unsigned int)((rand() * 0x14) / 0x7fff == 0);
     switch(race_index & 7) {
     case 0:
         if (current_music != 9) {
@@ -54,5 +54,5 @@ void random_music(void)
         }
         break;
     }
-    FUN_004b81e0(s_play_main_tune_music_007194a8);
+    pause_for_sound(s_play_main_tune_music_007194a8);
 }

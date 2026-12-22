@@ -6,7 +6,7 @@
 
 extern int network_mode;
 extern short race_team;
-extern unsigned char DAT_00638d00;
+extern unsigned char car_pictures;
 extern unsigned short race_flags;
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -35,11 +35,11 @@ unsigned int FUN_004940e0(unsigned int car)
         }
         if ((cars[car].track_position & 3) != 0) {
             draw_picture(picture, (int)cars[car].x,
-                (int)cars[car].y, 8, 8, &DAT_00638d00);
+                (int)cars[car].y, 8, 8, &car_pictures);
         }
         else {
             draw_picture(picture, (int)cars[car].x,
-                (int)cars[car].y, 8, 8, &DAT_00638d00 + 0x36b0);
+                (int)cars[car].y, 8, 8, &car_pictures + 0x36b0);
         }
         if ((race_flags & 0x10) != 0) {
             switch(local_c) {

@@ -11,8 +11,8 @@ typedef unsigned long DWORD_PTR;
 #undef mciSendCommandA
 
 extern unsigned int DAT_0061b230;
-extern unsigned int DAT_0061b23c;
-extern unsigned short DAT_007191f4;
+extern unsigned int sound_is_playing;
+extern unsigned short music_device;
 extern char s_waveaudio_00719478[];
 int stop_wave(void);
 int __stdcall mciGetErrorStringA(int, int, int);
@@ -36,7 +36,7 @@ MCIERROR FUN_004b3770(int param_1, unsigned int handle, unsigned int param_3)
 
     Sleep(3);
     stop_wave();
-    if (DAT_007191f4 == 0) {
+    if (music_device == 0) {
         f.local_e8 = s_waveaudio_00719478;
         f.local_e4 = param_3;
         f.result = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)f.local_f0);
@@ -45,7 +45,7 @@ MCIERROR FUN_004b3770(int param_1, unsigned int handle, unsigned int param_3)
             return f.result;
         }
         else {
-            DAT_007191f4 = f.local_ec;
+            music_device = f.local_ec;
         }
     }
     f.handle = handle;
@@ -56,14 +56,14 @@ MCIERROR FUN_004b3770(int param_1, unsigned int handle, unsigned int param_3)
         f.local_d8 = 0;
     }
     Sleep(3);
-    f.result = mciSendCommandA((unsigned int)DAT_007191f4, 0x806, 1, (DWORD_PTR)&f.handle);
+    f.result = mciSendCommandA((unsigned int)music_device, 0x806, 1, (DWORD_PTR)&f.handle);
     if (f.result != 0) {
-        DAT_0061b23c = 0;
+        sound_is_playing = 0;
         mciGetErrorStringA(f.result, f.local_d0, 200);
         return f.result;
     }
     else {
-        DAT_0061b23c = 1;
+        sound_is_playing = 1;
     }
     Sleep(3);
     return 0;

@@ -21,8 +21,8 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int testing_car;
-extern int DAT_0058a5fc;
-extern short DAT_00651596;
+extern int test_seat;
+extern short ticks_between_cars;
 extern short race_view_on;
 extern short cars_on_track;
 extern char page_text;
@@ -38,16 +38,16 @@ extern char DAT_0071b628;
 extern unsigned char *component_names;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int draw_control(int control, unsigned int flags);
-int FUN_0045c0a0(int param_1);
+int work_out_performance(int for_race);
 int book_payment(unsigned int team, int item, int amount);
 int start_race_clock(void);
-int FUN_00489aa0(unsigned int seat, int team);
+int send_car_out(unsigned int seat, int team);
 int FUN_00489dd0(unsigned int seat, int team);
 int store_window(int window, unsigned int handle);
 HCURSOR set_cursor(LPCSTR cursor_id);
 int FUN_0050c940(int car, short param_2);
 unsigned int part_can_fail(unsigned int team, unsigned int seat, int component);
-int FUN_005235a0(void);
+int copy_performance_to_cars(void);
 int atoi();
 int sprintf();
 
@@ -72,10 +72,10 @@ void FUN_004fbcc0(void)
     the_best = 0x65;
     this_durability = atoi(&page_text + 0x1c2);
     for (e = 0; e < 0x13; e = e + 1) {
-        if (part_can_fail((int)player_team, DAT_0058a5fc, e) != 0) {
-            if (chassis[player_team][DAT_0058a5fc].condition[e] < the_best) {
+        if (part_can_fail((int)player_team, test_seat, e) != 0) {
+            if (chassis[player_team][test_seat].condition[e] < the_best) {
                 best_index_8 = e;
-                the_best = chassis[player_team][DAT_0058a5fc].condition[e];
+                the_best = chassis[player_team][test_seat].condition[e];
             }
         }
     }
@@ -126,9 +126,9 @@ void FUN_004fbcc0(void)
     for (e = 0; control_count > e; e = e + 1) {
         page_controls[e].flags = page_controls[e].flags | 3;
     }
-    FUN_0045c0a0(1);
+    work_out_performance(1);
     if ((teams[other_car].chassis_test_laps < 300) &&
-        (chassis[player_team][DAT_0058a5fc].season_built ==
+        (chassis[player_team][test_seat].season_built ==
         teams[player_team].newest_chassis)) {
         teams[other_car].chassis_test_laps =
             (short)(teams[other_car].chassis_test_laps + this_durability);
@@ -154,11 +154,11 @@ void FUN_004fbcc0(void)
     cars[testing_car].pit_lap[0] = 3;
     cars[testing_car].tyres[0].condition = 0x5a;
     cars[testing_car].tyres[0].laps = 3;
-    FUN_005235a0();
+    copy_performance_to_cars();
     cars_on_track = 0;
-    DAT_00651596 = 0;
-    FUN_00489aa0(DAT_0058a5fc, (int)player_team);
-    FUN_00489dd0(DAT_0058a5fc, (int)player_team);
+    ticks_between_cars = 0;
+    send_car_out(test_seat, (int)player_team);
+    FUN_00489dd0(test_seat, (int)player_team);
     FUN_0050c940(testing_car, 0x14);
     start_race_clock();
 }

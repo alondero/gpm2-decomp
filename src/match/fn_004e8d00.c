@@ -13,7 +13,7 @@ int icon_bar_action(void);
 int start_session(int session);
 int free_race_cars(void);
 int next_event(void);
-int FUN_004e8400();
+int leave_results_pages();
 int show_retirements_page();
 
 void race_results_page_action(void)
@@ -30,7 +30,7 @@ void race_results_page_action(void)
         free_race_cars();
         switch ((int)page_context) {
         case 0:
-            FUN_004e8400();
+            leave_results_pages();
             break;
         case 10:
             next_event();

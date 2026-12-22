@@ -19,7 +19,7 @@ extern int unused_0;
 extern int unused_1;
 
 extern unsigned int DAT_005498d8;
-extern int DAT_0057b294;
+extern int packet_count;
 extern unsigned int network_player;
 extern int network_players;
 extern int network_mode;
@@ -37,7 +37,7 @@ extern char s_general_edy_00718b7c[];
 extern char s_scruit_edy_00718b70[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action();
-int FUN_004076e0(int callback, int milliseconds);
+int call_after(int callback, int milliseconds);
 int start_page_timer(int callback, int rate);
 int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -76,7 +76,7 @@ void show_scrutineering_page(void)
     add_control(2, &DAT_00718b88, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
     if (network_mode != 0) {
         disable_control(1);
-        DAT_0057b294 = 0;
+        packet_count = 0;
         DAT_005498d8 = 0;
         _DAT_0054cb58 = DAT_005498d8;
         DAT_0071c800 = 1;
@@ -134,11 +134,11 @@ void show_scrutineering_page(void)
             send_packet(0x1d, 0, 0xfe, 0, tail_2, 0x10);
             FUN_0050ada0();
             active_control = 1;
-            FUN_004076e0((void *)scrutineering_page_action, 5000);
+            call_after((void *)scrutineering_page_action, 5000);
         }
         goto timer_done;
     }
-    FUN_004076e0((void *)scrutineering_page_action, 10000);
+    call_after((void *)scrutineering_page_action, 10000);
 timer_done:
     ;
 }

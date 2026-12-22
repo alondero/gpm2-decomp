@@ -4,7 +4,7 @@
 unsigned int part_can_be_changed(unsigned int team, unsigned int seat, int component);
 unsigned int component_has_choice(int component);
 
-unsigned int FUN_0046e8c0(unsigned int team, unsigned int seat, int component)
+unsigned int part_can_be_chosen(unsigned int team, unsigned int seat, int component)
 {
     if (component_has_choice(component) == 0) {
         return 0;

@@ -25,7 +25,7 @@ extern int set_controls_on();
 extern int FUN_004731c0();
 extern int next_event();
 extern int send_mail();
-extern int FUN_004ef350();
+extern int leave_supplier_pages();
 extern int FUN_004efe60();
 extern int show_supplier_offer_panel();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -57,7 +57,7 @@ void spares_contract_page_action(void)
                 next_event();
             }
             else {
-                FUN_004ef350();
+                leave_supplier_pages();
             }
         }
         return;

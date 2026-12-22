@@ -5,7 +5,7 @@
 
 int play_music(int tune);
 
-void FUN_004b3d40(int team)
+void play_position_tune(int team)
 {
     switch(teams[team].position) {
     case 0:

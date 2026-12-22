@@ -57,7 +57,7 @@ extern char DAT_006b3d40;
 extern char DAT_006b3d42;
 extern char DAT_006b3d44;
 extern char DAT_006b3d48;
-extern int DAT_006ba6e4;
+extern int offer_control_count;
 extern char text_buffer;
 extern char team_logo;
 extern short player_team;
@@ -604,7 +604,7 @@ void draw_staff_offer_page(void)
         ii.slot55 = &text_buffer;
         draw_text(ii.slot55, 0x41, 0x103, 0);
         disable_control(control_count - 1);
-        control_count = DAT_006ba6e4 - 5;
+        control_count = offer_control_count - 5;
     }
     else {
         text_colour = 0xdc;

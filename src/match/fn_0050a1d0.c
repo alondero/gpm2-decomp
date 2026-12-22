@@ -9,7 +9,7 @@ extern unsigned char DAT_0054e8d0[];
 extern int DAT_0057b300;
 extern int main_window;
 void centre_window(int handle, int other_handle);
-void FUN_00509970();
+void poll_serial_link();
 int strlen(char *text);
 __declspec(dllimport) int __stdcall SetWindowTextA(int handle, int text);
 __declspec(dllimport) int __stdcall ShowWindow(int handle, int mode);
@@ -39,7 +39,7 @@ int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lpa
         }
         break;
     case 0x44:
-        FUN_00509970();
+        poll_serial_link();
         break;
     case 0xf:
         the_hdc = BeginPaint(dialog, the_paint);

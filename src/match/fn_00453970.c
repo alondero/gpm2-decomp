@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00453970.
 
-extern int DAT_00589fdc;
+extern int setup_is_for_testing;
 extern int page_choice_1;
 extern short player_team;
 int load_internals_page(void);
@@ -12,10 +12,10 @@ int FUN_004618a0(void);
 int show_seat_and_car_page(void);
 int load_car_setup_page(void);
 
-void FUN_00453970(unsigned int param_1)
+void FUN_00453970(unsigned int icon)
 {
     page_choice_1 = (int)player_team;
-    switch(param_1) {
+    switch(icon) {
     case 0:
         load_internals_page();
         break;
@@ -26,7 +26,7 @@ void FUN_00453970(unsigned int param_1)
         load_driver_aids_page();
         break;
     case 3:
-        DAT_00589fdc = 0;
+        setup_is_for_testing = 0;
         load_car_setup_page();
         break;
     case 4:

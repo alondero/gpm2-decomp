@@ -6,14 +6,14 @@ extern int network_mode;
 extern short page_context;
 extern unsigned char session_type;
 void hide_windows();
-void FUN_004f8bf0();
+void lower_windows_count();
 void close_notice();
 void FUN_00533ba0();
 
 void hide_race_windows()
 {
     if (session_type != 0) {
-        FUN_004f8bf0();
+        lower_windows_count();
         hide_windows();
         close_notice();
         if (network_mode != 0) {

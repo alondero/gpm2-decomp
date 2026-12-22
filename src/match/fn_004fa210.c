@@ -10,8 +10,8 @@
 #include "team.h"
 
 extern int testing_car;
-extern int DAT_0058a5fc;
-extern int DAT_0058a600;
+extern int test_seat;
+extern int test_team;
 extern char weather_now;
 extern char team_names;
 extern char text_buffer;
@@ -35,7 +35,7 @@ int save_screen(void);
 int restore_screen(void);
 int load_helmet(unsigned int driver);
 int draw_page_title(void);
-int FUN_004a7e80(int team, int seat, int place, unsigned int flags);
+int draw_team_car(int team, int seat, int place, unsigned int flags);
 int FUN_004fb150(int redraw);
 int FUN_004fb250(int redraw);
 int FUN_004fb310(int redraw);
@@ -57,16 +57,16 @@ void draw_testing_page(void)
         sprintf(this_text, s_test_scr_pcx_0071b5cc);
         load_backdrop(this_text, 4);
         draw_page_title();
-        FUN_004a7e80(DAT_0058a600, DAT_0058a5fc, 2, 0x7fff);
+        draw_team_car(test_team, test_seat, 2, 0x7fff);
         load_backdrop(s_pit_men_pcx_0071b5dc, 0x34);
         i = 0x2e;
         text_colour = 10;
-        draw_text(&team_names + (unsigned int)teams[DAT_0058a600].name * 0x14, i + 2, 0x1ab
+        draw_text(&team_names + (unsigned int)teams[test_team].name * 0x14, i + 2, 0x1ab
             , 9);
         text_colour = 0xe0;
-        draw_text(&team_names + (unsigned int)teams[DAT_0058a600].name * 0x14, i, 0x1a9
+        draw_text(&team_names + (unsigned int)teams[test_team].name * 0x14, i, 0x1a9
             , 9);
-        player_team = (unsigned short)DAT_0058a600;
+        player_team = (unsigned short)test_team;
         load_team_logo();
         text_colour = 0xb;
         LoadStringA(app_instance, 0x2321, &text_buffer, 0xff);
@@ -95,7 +95,7 @@ void draw_testing_page(void)
     shade_area(0x262, 0x19, 0x18, 0x18, 0x600);
     draw_bevel(0x262, 0x19, 0x27a, 0x31, 10, 10, 0);
     draw_picture(0, 0x265, 0x1b, 0x14, 0x14, scratch_buffer);
-    if (DAT_0058a5fc == -1) {
+    if (test_seat == -1) {
     }
     else {
         the_local8 = (int)cars[testing_car].driver;

@@ -28,14 +28,14 @@ extern int find_driver();
 extern int draw_page_title();
 extern int FUN_00469520();
 extern int is_setup_known();
-extern int FUN_004d1cb0();
-extern int FUN_004e2630();
+extern int ideal_suspension();
+extern int brake_balance_error();
 extern int FUN_004e2710();
-extern int FUN_004e2760();
+extern int top_gear_is_wrong();
 extern int FUN_004e2960();
 extern int FUN_004e2aa0();
-extern int FUN_004e2b20();
-extern int FUN_004e2bd0();
+extern int centre_of_gravity_error();
+extern int wing_angle_for_weather();
 extern int wing_reference_angle();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -158,7 +158,7 @@ void draw_drivers_report_page(void)
         switch (_f.i) {
         case 0:
             _f.local_fc = 0;
-            _f.local_e8 = FUN_004e2bd0();
+            _f.local_e8 = wing_angle_for_weather();
             if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
                 if (*(short *)(_f.part + 0x16) < _f.local_e8) {
                     LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
@@ -255,7 +255,7 @@ void draw_drivers_report_page(void)
             }
             break;
         case 1:
-            if (FUN_004e2760(page_choice_1, page_choice_2) > 0) {
+            if (top_gear_is_wrong(page_choice_1, page_choice_2) > 0) {
                 if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
                     switch (FUN_004e2960(page_choice_1, page_choice_2)) {
                     case 1:
@@ -294,7 +294,7 @@ void draw_drivers_report_page(void)
                 strcpy((int)&_f.text_42, _f.text_20);
             }
             else {
-                switch (FUN_004e2b20(page_choice_1, page_choice_2)) {
+                switch (centre_of_gravity_error(page_choice_1, page_choice_2)) {
                 case 1:
                     if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
                         LoadStringA(app_instance, 0x23b8, (int)text_buffer, 0xff);
@@ -323,7 +323,7 @@ void draw_drivers_report_page(void)
             }
             break;
         case 3:
-            switch (FUN_004e2630(page_choice_1, page_choice_2)) {
+            switch (brake_balance_error(page_choice_1, page_choice_2)) {
             case 1:
                 if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
                     LoadStringA(app_instance, 0x23b6, (int)text_buffer, 0xff);
@@ -390,7 +390,7 @@ void draw_drivers_report_page(void)
             if (_f.other_driver != -1) {
                 _f.quickness = (char)drivers[_f.other_driver].quickness;
                 for (_f.driver = 0; _f.driver < 4; _f.driver++) {
-                    if (*(unsigned char *)(_f.driver * 1 + _f.part + 0x89) != FUN_004d1cb0(current_track.suspension, _f.quickness, _f.driver)) {
+                    if (*(unsigned char *)(_f.driver * 1 + _f.part + 0x89) != ideal_suspension(current_track.suspension, _f.quickness, _f.driver)) {
                         _f.count_3++;
                     }
                 }
@@ -409,7 +409,7 @@ void draw_drivers_report_page(void)
                     sprintf((int)&_f.text_42, _f.format_3);
                     _f.local_e8 = 0;
                     for (_f.driver = 0; _f.driver < 4; _f.driver++) {
-                        _f.local_d4 = FUN_004d1cb0(current_track.suspension, _f.quickness, _f.driver);
+                        _f.local_d4 = ideal_suspension(current_track.suspension, _f.quickness, _f.driver);
                         if (*(unsigned char *)(_f.driver * 1 + _f.part + 0x89) > _f.local_d4) {
                             LoadStringA(app_instance, _f.driver + 0x3ac4, (int)text_buffer, 0xff);
                             _f.text_5 = (int)text_buffer;

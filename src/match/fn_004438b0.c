@@ -4,10 +4,10 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_006973d8;
-extern unsigned char DAT_006973d9;
+extern unsigned char chosen_circuit;
+extern unsigned char chosen_country;
 extern unsigned char DAT_006973f0;
-extern unsigned int DAT_0069c8fc;
+extern unsigned int calendar_race;
 extern unsigned short season_tracks;
 extern unsigned int control_pictures;
 extern int page_button_pictures;
@@ -30,12 +30,12 @@ void show_race_calendar_page(void)
     i = 0;
     control_pictures = page_button_pictures + 0x400;
     load_file(s_contcanc_edy_007171e8, control_pictures, 0x2940);
-    DAT_0069c8fc = 0;
+    calendar_race = 0;
     for (i = 0; i < 0x10; i = i + 1) {
         *(int *)(&DAT_006973f0 + i * 4) = (int)(short)(&season_tracks)[i];
     }
-    DAT_006973d9 = (&DAT_006973f0)[DAT_0069c8fc * 4];
-    DAT_006973d8 = DAT_006973d9;
+    chosen_country = (&DAT_006973f0)[calendar_race * 4];
+    chosen_circuit = chosen_country;
     open_page(draw_race_calendar_page, race_calendar_page_action, no_key_action);
     add_control(0, &DAT_007171f8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, &DAT_007171fc, 500, 0x199, 0, 0x401b, 0, 3, 0);

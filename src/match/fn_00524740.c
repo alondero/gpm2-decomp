@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00524740.
 
-extern int DAT_0054dfac;
-extern int DAT_0054dfc8;
+extern int editor_left_position;
+extern int editor_right_position;
 extern int page_right_click;
 extern int main_window;
 extern int window_handle;
@@ -14,7 +14,7 @@ int track_edit_page_action();
 int draw_track_edit_page();
 void open_page(int, int, int);
 void disable_control(int);
-void FUN_0044e980(int, int, int, int, int);
+void add_press_hotspot(int, int, int, int, int);
 int FUN_00524f90();
 void show_page(int);
 void store_window(int, int);
@@ -28,12 +28,12 @@ __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, i
 
 void show_track_edit_page()
 {
-    DAT_0054dfac = 0;
-    DAT_0054dfc8 = 2;
+    editor_left_position = 0;
+    editor_right_position = 2;
     close_windows();
     open_page((int)draw_track_edit_page, (int)track_edit_page_action, (int)no_key_action);
     disable_control(0);
-    FUN_0044e980(1, 0, 0, 0x280, 0x190);
+    add_press_hotspot(1, 0, 0, 0x280, 0x190);
     page_right_click = (int)FUN_00524f90;
     show_page(0);
     store_window(0, main_window);

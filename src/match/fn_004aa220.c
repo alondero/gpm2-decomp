@@ -27,9 +27,9 @@ extern char s___2d___2d___3d_00718c8c[];
 int draw_text();
 unsigned char * driver_name(int driver);
 int draw_page_background(char background);
-unsigned int * FUN_004aad90(unsigned int *param_1);
+unsigned int * slowest_allowed_time(unsigned int *result);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
-unsigned int FUN_004c32f0(int param_1, int minutes, int seconds, int fraction, int param_5, int param_6, int param_7, int param_8);
+unsigned int time_is_longer(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int rand();
 int sprintf();
@@ -95,11 +95,11 @@ void draw_failed_to_qualify_page(void)
     draw_page_background(0x5e);
     if (qualifying_count != 0) {
         *(struct AA220Record *)f.current_record =
-            *(struct AA220Record *)FUN_004aad90(f.input_record);
+            *(struct AA220Record *)slowest_allowed_time(f.input_record);
     }
     f.finishers = 0;
     for (f.index = 0; f.index < (qualifying_count + 0); f.index = f.index + 1) {
-        if (FUN_004c32f0(0, (int)qualifying_times[f.index].minutes,
+        if (time_is_longer(0, (int)qualifying_times[f.index].minutes,
             (int)qualifying_times[f.index].seconds,
             (int)qualifying_times[f.index].fraction, 0,
             (int)*(short *)(f.current_record + 8),

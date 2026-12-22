@@ -3,7 +3,7 @@
 
 extern int framebuffer;
 
-void FUN_00409430(int logo, int x, int y, int param_4, int param_5, int param_6)
+void draw_half_size_picture(int logo, int x, int y, int width, int height, int pictures)
 {
     int screen;
     int this_screen;
@@ -14,33 +14,33 @@ void FUN_00409430(int logo, int x, int y, int param_4, int param_5, int param_6)
     if (x < 0) {
     }
     else {
-        if ((param_4 >> 1) + x > 0x27f) {
+        if ((width >> 1) + x > 0x27f) {
         }
         else {
             if (y < 0) {
             }
             else {
-                if ((param_5 >> 1) + y > 0x1cb) {
+                if ((height >> 1) + y > 0x1cb) {
                 }
                 else {
-                    param_6 += param_5 * param_4 * logo;
+                    pictures += height * width * logo;
                     this_screen += y * 0x280 + x;
                     screen = this_screen;
-                    for (j = 0; (param_5 + 0) > j; j++) {
+                    for (j = 0; (height + 0) > j; j++) {
                         if ((j & 1) != 0) {
-                            param_6 += param_4;
+                            pictures += width;
                         }
                         else {
-                            for (i = 0; (param_4 + 0) > i; i++) {
-                                if (*(unsigned char *)(param_6) != 0) {
-                                    *(char *)(this_screen) = *(char *)(param_6);
+                            for (i = 0; (width + 0) > i; i++) {
+                                if (*(unsigned char *)(pictures) != 0) {
+                                    *(char *)(this_screen) = *(char *)(pictures);
                                 }
-                                param_6++;
+                                pictures++;
                                 if ((i & 1) != 0) {
                                     this_screen++;
                                 }
                             }
-                            this_screen -= param_4 >> 1;
+                            this_screen -= width >> 1;
                             this_screen += 0x280;
                         }
                     }

@@ -6,8 +6,8 @@
 #include <windows.h>
 #undef sprintf
 
-extern unsigned int DAT_00680f7c;
-extern unsigned int DAT_00680f80;
+extern unsigned int wind_tunnel_corner_speed;
+extern unsigned int wind_tunnel_straight_speed;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -17,7 +17,7 @@ int draw_bar(int x, int y, int width, int height, int value, int maximum, unsign
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_0045e230(unsigned char redraw)
+void draw_wind_tunnel_speeds(unsigned char redraw)
 {
     int format_a;
     int format_2;
@@ -27,15 +27,15 @@ void FUN_0045e230(unsigned char redraw)
     if (redraw != 0) {
         restore_area(0x50, 0x5a, 0xdc, 0x46);
     }
-    draw_bar(0x50, 0x5d, 0x96, 0x14, DAT_00680f80, 0xeb, 0xc);
-    draw_bar(0x50, 0x79, 0x96, 0x14, DAT_00680f7c, 0xeb, 0xc);
+    draw_bar(0x50, 0x5d, 0x96, 0x14, wind_tunnel_straight_speed, 0xeb, 0xc);
+    draw_bar(0x50, 0x79, 0x96, 0x14, wind_tunnel_corner_speed, 0xeb, 0xc);
     text_colour = 0xb;
-    uVar1 = DAT_00680f80;
+    uVar1 = wind_tunnel_straight_speed;
     LoadStringA(app_instance, 0x1a94, &text_buffer, 0xff);
     format_a = (int)&text_buffer;
     sprintf(text, format_a, uVar1);
     redraw_text(text, 0xec, 0x62, 0x28, 0);
-    uVar1 = DAT_00680f7c;
+    uVar1 = wind_tunnel_corner_speed;
     LoadStringA(app_instance, 0x1a94, &text_buffer, 0xff);
     format_2 = (int)&text_buffer;
     sprintf(text, format_2, uVar1);

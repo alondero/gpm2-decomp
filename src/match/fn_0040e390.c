@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x0040e390.
 
 extern unsigned int current_music;
-extern unsigned char DAT_0061b23c;
+extern unsigned char sound_is_playing;
 extern unsigned char DAT_0061b250;
-extern unsigned char DAT_0061b258;
+extern unsigned char restart_sound;
 extern unsigned short game_options;
 extern int DAT_006ba640;
 extern unsigned int panel_control;
@@ -12,7 +12,7 @@ int draw_panel_control(int control, unsigned char flags);
 int close_panel(unsigned char flags);
 int toggle_control(int control, int style);
 int set_controls_on(int first, int last, int on, int style);
-int FUN_00481050(void);
+int follow_music_options(void);
 int stop_wave(void);
 int random_music(void);
 int enable_race_menus(void);
@@ -25,7 +25,7 @@ void sound_options_panel_action(void)
         current_music = 0;
         if ((game_options & 1) != 0) {
             if (DAT_006ba640 != 0) {
-                FUN_00481050();
+                follow_music_options();
             }
             else {
                 random_music();
@@ -33,9 +33,9 @@ void sound_options_panel_action(void)
         }
         else {
             current_music = 0xffffffff;
-            (*(unsigned char *)((char *)&DAT_0061b23c + 0)) = 1;
+            (*(unsigned char *)((char *)&sound_is_playing + 0)) = 1;
             (*(unsigned char *)((char *)&DAT_0061b250 + 0)) = 0;
-            (*(unsigned char *)((char *)&DAT_0061b258 + 0)) = 0;
+            (*(unsigned char *)((char *)&restart_sound + 0)) = 0;
             stop_wave();
         }
         close_panel(0);

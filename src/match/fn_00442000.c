@@ -13,9 +13,9 @@ extern int panel_control;
 extern int show_panel();
 extern int close_panel();
 extern int FUN_00441e90();
-extern int FUN_00443f30();
+extern int return_to_teams_panel();
 extern int show_message();
-extern int FUN_00452350();
+extern int count_engine_teams();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void choose_engine_panel_action(void)
@@ -29,7 +29,7 @@ void choose_engine_panel_action(void)
     other_engine_2 = teams[page_choice_1].engine;
     switch (panel_control) {
     case 0:
-        if (FUN_00452350(*(int *)DAT_0069c8c8) >= 5 && other_engine_2 != *(int *)DAT_0069c8c8) {
+        if (count_engine_teams(*(int *)DAT_0069c8c8) >= 5 && other_engine_2 != *(int *)DAT_0069c8c8) {
             LoadStringA(app_instance, 0x1217, (int)title_buffer, 0xff);
             title_9 = (int)title_buffer;
             LoadStringA(app_instance, 0x1216, (int)text_buffer, 0xff);
@@ -48,7 +48,7 @@ void choose_engine_panel_action(void)
         }
     case 1:
         close_panel(4);
-        FUN_00443f30();
+        return_to_teams_panel();
         return;
     default:
         engine_index = *(int *)DAT_0069c8c8;

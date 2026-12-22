@@ -5,7 +5,7 @@ extern short DAT_006b1cb2;
 extern short qualifying_count;
 int show_failed_to_qualify_page(void);
 int show_start_lights_page(void);
-int FUN_00526e60(void);
+int choose_race_drivers(void);
 
 void FUN_004aa140(void)
 {
@@ -23,6 +23,6 @@ void FUN_004aa140(void)
     }
     else {
         show_start_lights_page();
-        FUN_00526e60();
+        choose_race_drivers();
     }
 }

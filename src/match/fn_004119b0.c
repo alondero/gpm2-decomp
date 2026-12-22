@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004119b0.
 
-void FUN_004119f0();
+void stop_link_timer();
 int palette_is_black();
 int no_key_action();
 void fade_to_black();
@@ -10,7 +10,7 @@ void show_career_options_page();
 
 void __stdcall FUN_004119b0(int param_1, int param_2, int param_3, int param_4)
 {
-    FUN_004119f0();
+    stop_link_timer();
     if (palette_is_black() != 0) {
         fade_to_black(no_key_action);
     }

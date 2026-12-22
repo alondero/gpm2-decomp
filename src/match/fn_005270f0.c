@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005270f0.
 
-extern int DAT_00589fdc;
+extern int setup_is_for_testing;
 extern short page_context;
 extern int DAT_0066d1a4;
 extern short season_tracks[];
@@ -32,7 +32,7 @@ body:
         show_main_page();
     } else {
         page_context = 0;
-        DAT_00589fdc = 0;
+        setup_is_for_testing = 0;
         load_car_setup_page();
     }
     goto end;

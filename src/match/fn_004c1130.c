@@ -13,7 +13,7 @@ int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);
 int FUN_004c1580(int mechanic);
-unsigned int FUN_004d14f0(int team);
+unsigned int team_has_test_car(int team);
 
 void FUN_004c1130(unsigned int team)
 {
@@ -60,7 +60,7 @@ void FUN_004c1130(unsigned int team)
         mm = mm * 3;
         mm = mm >> 1;
     }
-    if (FUN_004d14f0(team) != 0) {
+    if (team_has_test_car(team) != 0) {
         mm = mm * 0x6e;
         mm = mm / 100;
     }

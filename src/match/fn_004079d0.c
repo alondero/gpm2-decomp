@@ -6,7 +6,7 @@ extern int DAT_00713d3c;
 extern int timer_periods;
 extern int timer_is_held;
 
-void FUN_004079d0(int param_1)
+void run_page_timer(int param_1)
 {
     int mode;
 

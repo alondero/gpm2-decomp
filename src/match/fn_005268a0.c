@@ -7,7 +7,7 @@
 #undef qsort
 #include "car.h"
 
-extern short DAT_00645fe2;
+extern short view_car;
 extern char DAT_00645fe6;
 extern short DAT_00646046;
 extern short DAT_00646048;
@@ -50,7 +50,7 @@ void show_pick_focus_car_panel(void)
     qsort(&f.local_f4, f.count, 6, (void *)compare_unsigned);
     for (f.car = 0; f.car < (int)(f.count + 0); f.car = f.car + 1) {
         *(unsigned short *)(&DAT_00645fe6 + f.car * 2) = (unsigned short)f.abStack_f0[f.car * 6];
-        if (f.abStack_f0[f.car * 6] == DAT_00645fe2) {
+        if (f.abStack_f0[f.car * 6] == view_car) {
             DAT_00646048 = (unsigned short)f.car;
         }
     }

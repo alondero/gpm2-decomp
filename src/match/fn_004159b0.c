@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern int page_choice_2;
-extern unsigned char DAT_006b7588;
+extern unsigned char chosen_seat;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -28,7 +28,7 @@ void draw_driver_new_role_panel(void)
     f = 0x6e;
     frame_controls(1, panel_control_count - 1, 1);
     for (; this_loop < 3; this_loop = this_loop + 1) {
-        if (DAT_006b7588 == this_loop) {
+        if (chosen_seat == this_loop) {
             text_colour = -0x24;
         }
         else {

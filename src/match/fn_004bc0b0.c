@@ -10,7 +10,7 @@ extern unsigned int network_mode;
 extern unsigned char season_number;
 extern unsigned char DAT_006adb2b;
 int FUN_0042be60(void);
-int FUN_00430cf0(void);
+int clear_team_season(void);
 int find_driver(unsigned int team, unsigned int seat);
 int FUN_004724d0(void);
 int FUN_004bc6b0(void);
@@ -86,7 +86,7 @@ void FUN_004bc0b0(void)
     }
     FUN_004d1630();
     FUN_004bc6b0();
-    FUN_00430cf0();
+    clear_team_season();
     FUN_0042be60();
     FUN_004bedf0();
     FUN_004724d0();

@@ -5,7 +5,7 @@
 
 extern int _DAT_00645fca;
 
-unsigned int FUN_004e2bd0(void)
+unsigned int wing_angle_for_weather(void)
 {
     int result;
 

@@ -8,7 +8,7 @@ extern unsigned char DAT_00718690;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e9c0(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_drag_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int add_icon_bar(void);
 int FUN_0047c780(void);
@@ -25,11 +25,11 @@ void show_merchandise_page(void)
     open_page(draw_merchandise_page, merchandise_page_action, ignore_key);
     add_control(0, &DAT_00718690, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (; i < 0x14; i = i + 1) {
-        FUN_0044e9c0(i, (&DAT_00718150)[i] - 8, (&DAT_007181a0)[i] - 8, 0x30, 0x30);
+        add_drag_hotspot(i, (&DAT_00718150)[i] - 8, (&DAT_007181a0)[i] - 8, 0x30, 0x30);
     }
     FUN_0047c780();
     for (i = 0; i < 0x14; i = i + 1) {
-        FUN_0044e9c0(i, 0x14, i * 0x10 + 0x50, 0xf5, 0x10);
+        add_drag_hotspot(i, 0x14, i * 0x10 + 0x50, 0xf5, 0x10);
     }
     add_icon_bar();
     show_page(0);

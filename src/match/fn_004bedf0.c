@@ -9,11 +9,11 @@ extern int unused_0;
 extern unsigned char DAT_0069f16c;
 extern unsigned char season_number;
 extern unsigned char part_count;
-int FUN_00430bb0(int team, int seat);
+int name_chassis(int team, int seat);
 unsigned int copy_better_parts(int team, int other_team, int component);
 int FUN_004c3bb0(unsigned int position);
 int FUN_004c9230(int team, int last_position);
-int FUN_004c95b0(void);
+int give_teams_parts(void);
 unsigned char * newest_part(int team, int component);
 int FUN_004c99d0(void);
 int FUN_004c9d00(unsigned char *param_1);
@@ -57,9 +57,9 @@ void FUN_004bedf0(void)
         chassis[(unsigned int)f.car][0].season_built = (unsigned short)season_number;
         chassis[(unsigned int)f.car][1].season_built = (unsigned short)season_number;
         chassis[(unsigned int)f.car][2].season_built = (unsigned short)season_number;
-        FUN_00430bb0(f.car, 0);
-        FUN_00430bb0(f.car, 1);
-        FUN_00430bb0(f.car, 2);
+        name_chassis(f.car, 0);
+        name_chassis(f.car, 1);
+        name_chassis(f.car, 2);
         for (f.selector = 0; f.selector < (int)(9 - (unsigned int)teams[(unsigned int)f.car].quality);
             f.selector = f.selector + 1) {
             f.random_row = rand() * 0x13 / 0x7fff;
@@ -77,7 +77,7 @@ void FUN_004bedf0(void)
             }
         }
     }
-    FUN_004c95b0();
+    give_teams_parts();
     FUN_004c99d0();
     f.selector = FUN_004c3bb0(0xc);
     if (teams[f.selector].control == 0) {

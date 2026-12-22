@@ -23,7 +23,7 @@ char * FUN_0040f7c0(int param_1, char *text);
 int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
 unsigned int helmet_number(int driver);
-int FUN_004a7e80(int team, int seat, int place, unsigned int flags);
+int draw_team_car(int team, int seat, int place, unsigned int flags);
 char * last_name(char *name);
 
 void draw_scrutineering_page(void)
@@ -37,7 +37,7 @@ void draw_scrutineering_page(void)
     load_backdrop(s_im0013_3_pcx_00718b8c, 4);
     for (this_loop = 0; this_loop < 3; this_loop = this_loop + 1) {
         the_row = (int)race_finishers[this_loop].car;
-        FUN_004a7e80((int)cars[the_row].team,
+        draw_team_car((int)cars[the_row].team,
             cars[the_row].seat, this_loop, 0x7fff);
         the_temp = last_name(driver_name((int)cars[the_row].driver));
         text_colour = 10;

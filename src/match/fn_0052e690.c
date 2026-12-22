@@ -7,7 +7,7 @@
 extern int network_player;
 extern int network_mode;
 extern unsigned char DAT_0064604f;
-extern short DAT_0066d3bc;
+extern short race_ticks;
 extern unsigned char session_type;
 extern char shown_cars[];
 extern short two_cars_view_on;
@@ -64,7 +64,7 @@ void report_incident(int incident, int car, int other_car)
             DAT_0067da2e = incident;
             DAT_0067da30 = car;
             DAT_0067da32 = other_car;
-            DAT_0067da34 = DAT_0066d3bc;
+            DAT_0067da34 = race_ticks;
             DAT_0067da2c++;
             if (incident <= 2 && car > 2 && cars[car].position != 0) {
             }

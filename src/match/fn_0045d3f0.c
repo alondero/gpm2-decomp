@@ -12,10 +12,10 @@
 extern int unused_0;
 extern char DAT_00680410;
 extern char DAT_00680600;
-extern int DAT_00680f7c;
-extern int DAT_00680f80;
+extern int wind_tunnel_corner_speed;
+extern int wind_tunnel_straight_speed;
 extern char DAT_006907de;
-extern int DAT_006909dc;
+extern int wind_tunnel_state;
 extern short DAT_006909e4;
 extern char DAT_006909e6;
 extern unsigned char DAT_0069eb5d;
@@ -44,10 +44,10 @@ int find_mechanic(int team);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int add_icon_bar(void);
-int FUN_0045c0a0(int param_1);
+int work_out_performance(int for_race);
 int draw_wind_tunnel_page(void);
 int wind_tunnel_page_action(void);
 unsigned char * money_text(unsigned int amount);
@@ -79,7 +79,7 @@ void show_wind_tunnel_page(void)
     frame.uVar1 = current_track.wing_angle;
     current_track.wing_angle = 1;
     _DAT_00645fca = 0;
-    FUN_0045c0a0(0);
+    work_out_performance(0);
     current_track.wing_angle = frame.uVar1;
     frame.hFile = _lopen(s_tunnel1_wtd_007179b0, 0);
     _lread(frame.hFile, &DAT_006907de, 2);
@@ -87,13 +87,13 @@ void show_wind_tunnel_page(void)
     _lclose(frame.hFile);
     DAT_006909e6 = 0;
     DAT_006909e4 = 0;
-    DAT_006909dc = 0;
+    wind_tunnel_state = 0;
     DAT_00680410 = 0x1e - ((&DAT_006ac4f0)[(find_engineer((int)player_team) + 0) * 0x4c] +
         (&DAT_006ad160)[(find_mechanic((int)player_team) + 0) * 0x4c] +
         (char)designers[find_designer((int)player_team)].ability);
     DAT_00680410 = 0;
-    DAT_00680f80 = 0;
-    DAT_00680f7c = DAT_00680f80;
+    wind_tunnel_straight_speed = 0;
+    wind_tunnel_corner_speed = wind_tunnel_straight_speed;
     control_pictures = graphics_buffer;
     load_file(s_continue_edy_007179bc, graphics_buffer, 0x14a0);
     load_file(s_windbutt_edy_007179cc, control_pictures + 0x14a0, 0x2940);
@@ -101,8 +101,8 @@ void show_wind_tunnel_page(void)
     add_control(0, &DAT_007179dc, 0x23a, 0x199, 4, 0x400d, 0, 1, 0);
     add_control(0, &DAT_007179e0, 0x1ae, 0x199, 4, 0x20, 0, 3, 0);
     add_control(0, &DAT_007179e4, 500, 0x199, 4, 0x401b, 0, 5, 0);
-    FUN_0044e980(0, 0x1e7, 0x14, 0x41, 0x49);
-    FUN_0044e980(0, 0x22d, 0x14, 0x41, 0x49);
+    add_press_hotspot(0, 0x1e7, 0x14, 0x41, 0x49);
+    add_press_hotspot(0, 0x22d, 0x14, 0x41, 0x49);
     add_icon_bar();
     show_page(0);
 }

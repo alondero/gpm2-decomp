@@ -3,11 +3,11 @@
 
 extern short DAT_00645fe4;
 extern short DAT_0066d3c0[];
-extern unsigned char DAT_0066e4e0[];
+extern unsigned char coverage_flags[];
 extern int DAT_0069eb3b[];
 void add_hotspot();
 
-void FUN_0051deb0(void)
+void reset_tv_coverage(void)
 {
     int p;
     int mm;
@@ -27,7 +27,7 @@ void FUN_0051deb0(void)
     }
     i = 0;
     for (; i < 0x27; i++) {
-        DAT_0066e4e0[i] = 7;
+        coverage_flags[i] = 7;
     }
     DAT_00645fe4 = 1;
 }

@@ -14,7 +14,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_0046f310(int control, unsigned int text_x, unsigned int text, unsigned int param_4);
+int draw_panel_text_field(int control, unsigned int length, unsigned int text, unsigned int flags);
 
 void draw_panel_control(int control, int flags)
 {
@@ -66,12 +66,12 @@ void draw_panel_control(int control, int flags)
         }
         else if (panel_controls[control].type == 3) {
             if ((flags & 4) != 0) {
-                FUN_0046f310(control, panel_controls[control].text_x,
+                draw_panel_text_field(control, panel_controls[control].text_x,
                     &panel_text + control * 0x32,
                     panel_controls[control].pressed_picture);
             }
             else {
-                FUN_0046f310(control, panel_controls[control].text_x,
+                draw_panel_text_field(control, panel_controls[control].text_x,
                     &panel_text + control * 0x32, panel_controls[control].pressed_picture | 2);
             }
             return;

@@ -17,7 +17,7 @@ __declspec(dllimport) int __stdcall _lopen(int, int);
 extern int strchr();
 extern int strcpy();
 
-char FUN_004b2f80(int param_1, int text, int param_3)
+char FUN_004b2f80(int tune, int text, int param_3)
 {
     int local_1;
     int local_3;
@@ -69,7 +69,7 @@ char FUN_004b2f80(int param_1, int text, int param_3)
                 }
                 text_3 = local_3 + 1;
                 FUN_004b3f80((int)text_6);
-                if ((char)FUN_004b3280(param_1, (int)DAT_005cafe0, param_3) == 0) {
+                if ((char)FUN_004b3280(tune, (int)DAT_005cafe0, param_3) == 0) {
                     return 0;
                 }
             }
@@ -91,7 +91,7 @@ char FUN_004b2f80(int param_1, int text, int param_3)
         local_2++;
         local_1++;
     }
-    FUN_004b3280(param_1, "fade.wav", param_3);
+    FUN_004b3280(tune, "fade.wav", param_3);
     DAT_0061b248 = (unsigned int)((DAT_0061b234 - 0x38) * 0xa) / 0x2b11;
     return 1;
 }

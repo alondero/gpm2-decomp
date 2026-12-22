@@ -10,9 +10,9 @@ int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);
 int next_event(void);
-int FUN_004d71a0(void);
+int leave_office_pages(void);
 int show_achievement_graph_page(void);
-int FUN_004e8400(void);
+int leave_results_pages(void);
 
 void achievement_page_action(void)
 {
@@ -30,10 +30,10 @@ void achievement_page_action(void)
             next_event();
         }
         else if (page_context == 0) {
-            FUN_004d71a0();
+            leave_office_pages();
         }
         else {
-            FUN_004e8400();
+            leave_results_pages();
         }
         break;
     case 2:

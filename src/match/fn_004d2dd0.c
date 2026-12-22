@@ -13,7 +13,7 @@ extern char commercial_manager_names;
 extern short player_team;
 extern char text_colour;
 extern char DAT_0071a004;
-extern unsigned char *PTR_s_Active_Suspension_0071e6f8;
+extern unsigned char *research_line_names;
 extern unsigned char *component_names;
 extern unsigned char *manager_names;
 extern unsigned char *PTR_s_Side_Pods_0071d35c;
@@ -91,7 +91,7 @@ void FUN_004d2dd0(unsigned int param_1)
         draw_text(s_OPTION_13___DRIVER_AIDS_0071a0c8, 0xfa, 0x23, 0);
         for (; team < 9; team = team + 1) {
             draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
-            draw_text((&PTR_s_Active_Suspension_0071e6f8)[team], 0xdc, team * 0x14 + 0x50, 0);
+            draw_text((&research_line_names)[team], 0xdc, team * 0x14 + 0x50, 0);
             FUN_004d38a0(team, 0);
         }
         draw_text(s_Return_to_main_menu_0071a0e0, 0x1b8, 300, 0);

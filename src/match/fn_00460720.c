@@ -28,7 +28,7 @@ int show_page(unsigned int flags);
 int disable_control(int control);
 int enable_control(int control, int redraw);
 int icon_bar_action(void);
-int FUN_00453950(void);
+int leave_car_pages(void);
 int show_build_facility_panel(void);
 int show_sell_facility_panel(void);
 int set_controls_on(int first, int last, int on, int style);
@@ -57,7 +57,7 @@ void facilities_page_action(void)
         advance_game(0);
         break;
     case 1:
-        FUN_00453950();
+        leave_car_pages();
         break;
     case 2:
         show_build_facility_panel();

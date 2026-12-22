@@ -5,7 +5,7 @@ extern int network_mode;
 int FUN_0046d250();
 int send_packet();
 
-void FUN_0046d070(int target, int team, int seat)
+void send_car_setup(int target, int team, int seat)
 {
     char data[128];
     int the_data;

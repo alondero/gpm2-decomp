@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a530.
 
-extern int DAT_0057b294;
+extern int packet_count;
 extern unsigned char text_buffer[];
 extern int app_instance;
 extern int main_window;
-void FUN_005066c0();
+void close_chat_window();
 void leave_network_game();
 void close_notice();
 void show_message();
@@ -19,8 +19,8 @@ void FUN_0050a530(char param_1)
     int the_third;
     int this_fallback;
 
-    FUN_005066c0();
-    DAT_0057b294 = 0;
+    close_chat_window();
+    packet_count = 0;
     leave_network_game();
     close_notice();
     switch (param_1) {

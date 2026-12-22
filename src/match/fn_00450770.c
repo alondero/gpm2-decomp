@@ -8,7 +8,7 @@ int draw_panel_control(int control, unsigned char flags);
 int draw_control(int control, unsigned int flags);
 int stop_page_key_timers(void);
 
-void FUN_00450770(void)
+void release_control(void)
 {
     switch ((int)ui_mode) {
     case 11:

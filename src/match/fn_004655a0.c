@@ -18,11 +18,11 @@ int reload_part_pictures(void);
 int book_payment(unsigned int team, int item, int amount);
 unsigned char * money_text(unsigned int amount);
 int chassis_cost(int team, int seat);
-int FUN_004d0030(unsigned int team, int param_2);
+int chassis_order_cost(unsigned int team, int count);
 int FUN_004d0200(int team, int seat, unsigned short season);
 int sprintf();
 
-int FUN_004655a0(int team, int seat)
+int offer_new_chassis(int team, int seat)
 {
     char this_text[200];
     char *title2_3;
@@ -41,7 +41,7 @@ int FUN_004655a0(int team, int seat)
         title2_3 = &text_buffer;
         if (show_message(main_window, this_text, title2_3, 4) == 6) {
             FUN_004d0200(team, seat, teams[player_team].chassis_year - 0x7cc);
-            book_payment((int)player_team, 0xf, FUN_004d0030(team, 1));
+            book_payment((int)player_team, 0xf, chassis_order_cost(team, 1));
             book_payment((int)player_team, 0x10,
                 engines[(unsigned int)teams[player_team].engine].price);
             reload_part_pictures();

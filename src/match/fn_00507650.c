@@ -12,7 +12,7 @@ extern int main_window;
 extern int app_instance;
 extern int centre_window();
 extern int close_notice();
-extern int FUN_00509970();
+extern int poll_serial_link();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall DrawTextA(int, int, int, int, int);
 __declspec(dllimport) int __stdcall EndPaint(int, int);
@@ -86,7 +86,7 @@ int __stdcall FUN_00507650(int handle, int param_2, int param_3, int param_4)
         }
         break;
     case 0x44:
-        FUN_00509970();
+        poll_serial_link();
         break;
     case 0xf:
         dc_9 = BeginPaint(handle, (int)paint_7);

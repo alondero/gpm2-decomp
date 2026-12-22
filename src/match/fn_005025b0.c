@@ -8,7 +8,7 @@ extern int DAT_0056c6cc;
 extern int DAT_0056c6d0[];
 extern int DAT_0056c6e4[];
 extern int player_team;
-void FUN_00502670();
+void finish_network_transfer();
 int send_packet();
 
 void FUN_005025b0()
@@ -27,7 +27,7 @@ void FUN_005025b0()
         } else {
             DAT_0056c6d0[count * 6] = 1;
         }
-        FUN_00502670(&DAT_0056c6b0);
+        finish_network_transfer(&DAT_0056c6b0);
         count++;
     }
     send_packet(0x78, 0, 0xfe, 0, &player_team, 2);

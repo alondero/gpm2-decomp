@@ -7,8 +7,8 @@ int show_finance_page(void);
 int show_insurance_page(void);
 int show_bank_loans_page(void);
 
-void FUN_004707e0(int param_1)
-{  switch (param_1) {
+void FUN_004707e0(int icon)
+{  switch (icon) {
     case 0:
         show_bank_loans_page();
         break;

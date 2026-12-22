@@ -21,7 +21,7 @@ int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 unsigned char * driver_name(int driver);
 int load_backdrop(char *name, unsigned int flags);
-int FUN_00519640(void);
+int draw_race_flag(void);
 int sprintf();
 
 void draw_fastest_pit_times_page(void)
@@ -44,7 +44,7 @@ void draw_fastest_pit_times_page(void)
     int the_text;
 
     load_backdrop(s_lastpit_pcx_0071c778, 4);
-    FUN_00519640();
+    draw_race_flag();
     text_colour = 10;
     LoadStringA(app_instance, 0x3b14, &text_buffer, 0xff);
     text_a = (int)&text_buffer;

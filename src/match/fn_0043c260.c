@@ -13,8 +13,8 @@ extern short _DAT_00716254;
 int close_panel(unsigned char flags);
 int show_career_options_page(void);
 int FUN_0043c0e0(int param_1, int redraw);
-int FUN_0043c3a0(void);
-int FUN_0043cc80(void);
+int set_up_new_game(void);
+int restart_teams_panel(void);
 
 void team_selection_panel_action(void)
 {
@@ -28,8 +28,8 @@ void team_selection_panel_action(void)
         teams[page_choice_1].control = 1;
         _DAT_00716254 = 10;
         teams[page_choice_1].difficulty = game_difficulty;
-        FUN_0043c3a0();
-        FUN_0043cc80();
+        set_up_new_game();
+        restart_teams_panel();
         break;
     case 1:
         close_panel(4);

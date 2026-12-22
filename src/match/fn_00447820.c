@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-unsigned int FUN_004f0f30(int param_1, int param_2);
+unsigned int tyre_price(int supplier, int races);
 
 void FUN_00447820(void)
 {
@@ -15,7 +15,7 @@ void FUN_00447820(void)
                 (char)((int)(unsigned int)teams[team].quality >> 1);
             teams[team].tyre_races = 0x10;
             teams[team].tyre_races_left = teams[team].tyre_races;
-            teams[team].tyre_cost = FUN_004f0f30(teams[team].tyre_supplier, teams[team].tyre_races);
+            teams[team].tyre_cost = tyre_price(teams[team].tyre_supplier, teams[team].tyre_races);
         }
     }
 }

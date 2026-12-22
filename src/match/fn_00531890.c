@@ -8,7 +8,7 @@
 extern unsigned int network_mode;
 extern unsigned int DAT_00638ba8;
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-int FUN_00508fc0(unsigned int type, void *data, size_t size, int param_4);
+int send_fast_packet(unsigned int type, void *data, size_t size, int param_4);
 int car_is_running(int car);
 
 void FUN_00531890(int param_1, unsigned int target)
@@ -52,7 +52,7 @@ void FUN_00531890(int param_1, unsigned int target)
         }
     }
     if ((network_mode == 99) || (network_mode == 1)) {
-        FUN_00508fc0(0x4c, &frame.count, (int)frame.out - (int)&frame.count, 1);
+        send_fast_packet(0x4c, &frame.count, (int)frame.out - (int)&frame.count, 1);
     }
     else if (param_1 == 2) {
         send_packet(0x8a, 0, target, 0, &frame.count, (int)frame.out - (int)&frame.count);

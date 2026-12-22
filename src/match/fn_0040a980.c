@@ -5,7 +5,7 @@
 
 extern unsigned int DAT_006b9554;
 extern unsigned char text_colour;
-extern unsigned int DAT_00715408;
+extern unsigned int highlighted_line;
 int draw_text(unsigned char *text, int x, int y, int font);
 int label_letter_width(unsigned char letter);
 int FUN_00404f90(int x, int y, int param_3, int param_4);
@@ -85,5 +85,5 @@ void draw_menu(int x, int y, int param_3, unsigned int param_4, char *param_5)
     }
 outer_done:
     DAT_006b9554 = the_box - 1;
-    highlight_menu_line(DAT_00715408);
+    highlight_menu_line(highlighted_line);
 }

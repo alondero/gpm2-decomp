@@ -8,7 +8,7 @@ extern int network_player;
 extern int network_mode;
 extern unsigned char session_type;
 extern char session_started;
-int FUN_0050bb50();
+int next_running_seat_after();
 
 int FUN_005134f0(int player, int slot)
 {
@@ -16,7 +16,7 @@ int FUN_005134f0(int player, int slot)
     int mm;
 
     mm = player * 3 + slot;
-    other_seat = FUN_0050bb50(player, slot);
+    other_seat = next_running_seat_after(player, slot);
     if (network_mode != 0 && network_player != 0) {
         return DAT_0054e124[slot];
         goto ret1;

@@ -8,7 +8,7 @@ extern unsigned char text_buffer;
 extern int app_instance;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int frame_controls(int first, int last, unsigned int flags);
-int FUN_00452f10(unsigned int engine, int redraw);
+int draw_engine_row(unsigned int engine, int redraw);
 
 void draw_engine_suppliers_panel(void)
 {
@@ -22,6 +22,6 @@ void draw_engine_suppliers_panel(void)
     the_text = (int)&text_buffer;
     draw_panel_text(the_text, 0x14, 0x1e, 0, 0xdc);
     for (; i < 0x10; i = i + 1) {
-        FUN_00452f10(i, 0);
+        draw_engine_row(i, 0);
     }
 }

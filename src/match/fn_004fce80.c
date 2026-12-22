@@ -4,9 +4,9 @@
 int FUN_004fceb0();
 int FUN_00502a10();
 int FUN_00503030();
-int FUN_00506700();
+int set_link_handlers();
 
-void FUN_004fce80()
+void use_game_link_handlers()
 {
-    FUN_00506700(FUN_00502a10, FUN_004fceb0, FUN_00503030);
+    set_link_handlers(FUN_00502a10, FUN_004fceb0, FUN_00503030);
 }

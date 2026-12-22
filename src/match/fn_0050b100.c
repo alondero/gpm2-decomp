@@ -9,11 +9,11 @@ extern char DAT_0050b920[];
 extern char start_lights_page_action[];
 extern int network_player;
 extern int network_mode;
-extern short DAT_0061b262;
+extern short race_screen;
 extern short DAT_0061b26e;
-extern int DAT_00651474;
-extern short DAT_00651596;
-extern short DAT_00651b0c;
+extern int session_over_ticks;
+extern short ticks_between_cars;
+extern short ticks_to_next_car;
 extern short DAT_00651b48;
 extern int DAT_006610fc;
 extern char DAT_0066d268;
@@ -38,12 +38,12 @@ extern int open_page();
 extern int add_control();
 extern int show_page();
 extern int disable_control();
-extern int FUN_00486220();
+extern int prepare_session();
 extern int FUN_00487020();
 extern int play_music();
 extern int store_window();
 extern int send_packet();
-extern int FUN_0050add0();
+extern int begin_session();
 extern int set_session_started();
 extern int FUN_0050b0c0();
 extern int FUN_0050bf20();
@@ -60,10 +60,10 @@ void show_start_lights_page(void)
     int the_data;
 
     race_view_on = 1;
-    DAT_00651474 = 0;
-    DAT_00651596 = DAT_0067db28;
-    DAT_00651b0c = DAT_00651596;
-    FUN_00486220();
+    session_over_ticks = 0;
+    ticks_between_cars = DAT_0067db28;
+    ticks_to_next_car = ticks_between_cars;
+    prepare_session();
     for (car_2 = 0; car_2 < 0x27; car_2++) {
         if (cars[car_2].status < 8) {
             cars[car_2].status = (char)session_type;
@@ -84,7 +84,7 @@ void show_start_lights_page(void)
         }
         control_pictures = page_button_pictures;
         DAT_0061b26e = 0;
-        DAT_0061b262 = 1;
+        race_screen = 1;
         if (network_mode != 0 && network_mode == 2) {
             remove_system_menu();
         }
@@ -123,11 +123,11 @@ void show_start_lights_page(void)
                         DAT_0066d268 = 1;
                     }
                     else {
-                        FUN_0050add0(0);
+                        begin_session(0);
                     }
                 }
                 else {
-                    FUN_0050add0(0);
+                    begin_session(0);
                 }
             }
         }

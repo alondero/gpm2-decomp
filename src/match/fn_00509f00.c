@@ -4,7 +4,7 @@
 struct promptlocal { int mm; int rect[4]; };
 extern char text_buffer[];
 extern int app_instance;
-extern int DAT_0071b9ec;
+extern int waiting_notice;
 extern int DAT_0055dc10;
 int show_notice();
 int set_cursor();
@@ -12,13 +12,13 @@ __declspec(dllimport) int __stdcall GetDesktopWindow();
 __declspec(dllimport) int __stdcall GetClientRect(int, int *);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
-void FUN_00509f00()
+void show_awaiting_data_notice()
 {
     struct promptlocal aa;
 
     GetClientRect(GetDesktopWindow(), aa.rect);
     LoadStringA(app_instance, 0x3b58, text_buffer, 0xff);
     aa.mm = (int)text_buffer;
-    DAT_0071b9ec = show_notice(aa.mm, 1, 0);
+    waiting_notice = show_notice(aa.mm, 1, 0);
     DAT_0055dc10 = set_cursor(0x7f02);
 }

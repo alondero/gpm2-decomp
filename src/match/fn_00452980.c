@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "control.h"
 
-extern unsigned int DAT_0068040c;
+extern unsigned int kept_choice;
 extern unsigned char text_buffer;
 extern unsigned int page_subject;
 extern unsigned int app_instance;
@@ -42,7 +42,7 @@ void show_engine_suppliers_panel(void)
     pp[0xd] = 0x79;
     pp[0xe] = 0x75;
     pp[0xf] = 0x69;
-    DAT_0068040c = page_subject;
+    kept_choice = page_subject;
     LoadStringA(app_instance, 0x17a2, &text_buffer, 0xff);
     title = (int)&text_buffer;
     open_panel(title, 0x140, 0x180, 0, (void *)draw_engine_suppliers_panel, (void *)engine_suppliers_panel_action);

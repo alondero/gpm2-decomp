@@ -4,7 +4,7 @@
 extern int flag_picture;
 int draw_picture();
 
-void FUN_00519640()
+void draw_race_flag()
 {
     draw_picture(0, 6, 0x37, 0x40, 0x20, &flag_picture);
 }

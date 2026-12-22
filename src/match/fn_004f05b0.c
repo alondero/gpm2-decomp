@@ -12,7 +12,7 @@ extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int sprintf();
 
-void FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3)
+void draw_contract_details(int param_1, unsigned int text, unsigned int races)
 {
     char *text_5;
     char *text_2;
@@ -47,7 +47,7 @@ void FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3)
         text_colour = 0xb;
         LoadStringA(app_instance, 0x22e8, &text_buffer, 0xff);
         format_a = &text_buffer;
-        sprintf(the_text, format_a, param_3);
+        sprintf(the_text, format_a, races);
         draw_text(the_text, i, g, 0);
     }
     else {

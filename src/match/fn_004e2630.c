@@ -4,14 +4,14 @@
 #include "chassis.h"
 
 extern unsigned char DAT_005c948a;
-int FUN_004e26c0(int first, int second);
+int ideal_brake_balance(int team, int seat);
 
-unsigned int FUN_004e2630(int team, int second)
+unsigned int brake_balance_error(int team, int second)
 {
     int mm;
     int pp;
 
-    mm = FUN_004e26c0(team, second);
+    mm = ideal_brake_balance(team, second);
     pp = (int)*(short *)&((unsigned char (*)[0x90])((int)&chassis[team][0].brake_balance))[second][0];
     if (mm - 2 > pp) {
         DAT_005c948a = 1;

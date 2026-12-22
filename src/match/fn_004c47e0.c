@@ -6,8 +6,8 @@
 
 extern unsigned char event_index;
 extern char DAT_005ca184[];
-extern short DAT_0069ced0;
-extern short DAT_0069ced2;
+extern short engine_capacity;
+extern short last_engine_capacity;
 extern char DAT_0069cede[];
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
@@ -17,7 +17,7 @@ extern int app_instance;
 extern char DAT_00719900[];
 extern char DAT_00719904[];
 extern char DAT_0071d30c[];
-extern char DAT_0071e6f8[];
+extern char research_line_names[];
 extern int draw_text();
 extern int draw_page_background();
 extern int part_name();
@@ -207,7 +207,7 @@ void draw_fia_notice_page(void)
         _f.y += 6;
         text_colour = 0xb;
         if ((*(int *)_f.local_ed & 0x20) != 0) {
-            if (DAT_0069ced2 > DAT_0069ced0) {
+            if (last_engine_capacity > engine_capacity) {
                 _f.y += 0x10;
                 LoadStringA(app_instance, 0x1b32, (int)text_buffer, 0xff);
                 _f.text_2 = (int)text_buffer;
@@ -233,12 +233,12 @@ void draw_fia_notice_page(void)
                     if ((banned_driver_aids & 1 << (char)_f.i) != 0) {
                         LoadStringA(app_instance, 0x1b35, (int)text_buffer, 0xff);
                         _f.format_5 = (int)text_buffer;
-                        sprintf((int)_f.trimmed, _f.format_5, *(int *)(DAT_0071e6f8 + _f.i * 4));
+                        sprintf((int)_f.trimmed, _f.format_5, *(int *)(research_line_names + _f.i * 4));
                     }
                     else {
                         LoadStringA(app_instance, 0x1b36, (int)text_buffer, 0xff);
                         _f.format_4 = (int)text_buffer;
-                        sprintf((int)_f.trimmed, _f.format_4, *(int *)(DAT_0071e6f8 + _f.i * 4));
+                        sprintf((int)_f.trimmed, _f.format_4, *(int *)(research_line_names + _f.i * 4));
                     }
                     _f.y += 0x10;
                     draw_text((int)_f.trimmed, _f.x_2, _f.y, 0);

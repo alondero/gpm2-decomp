@@ -7,9 +7,9 @@
 extern unsigned char *DAT_00638ba8;
 extern unsigned char session_type;
 int FUN_00489a20();
-int FUN_00514530();
+int laps_to_next_stop();
 
-void FUN_00522300(int param_1)
+void FUN_00522300(int restored)
 {
     int aa;
     int car;
@@ -19,18 +19,18 @@ void FUN_00522300(int param_1)
             aa = 0;
             switch (session_type) {
             case 5:
-                if (param_1 != 0) {
+                if (restored != 0) {
                     aa = 0;
                 } else {
                     if (cars[car].fuel_laps <= 5) {
                         aa = FUN_00489a20(car);
                     }
                 }
-                aa = FUN_00514530(car);
+                aa = laps_to_next_stop(car);
                 break;
             case 4:
                 if (cars[car].fuel_laps <= 5) {
-                    aa = FUN_00514530(car);
+                    aa = laps_to_next_stop(car);
                 }
                 break;
             case 1:

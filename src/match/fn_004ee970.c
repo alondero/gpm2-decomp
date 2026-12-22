@@ -11,7 +11,7 @@
 extern unsigned int DAT_005b03e0;
 extern unsigned int DAT_005b0480;
 extern unsigned int DAT_005b04c0;
-extern unsigned int DAT_00717604;
+extern unsigned int old_bitmap;
 HDC FUN_004ee8a0(unsigned int param_1, int param_2);
 int __stdcall WinGGetDIBPointer(int, int);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
@@ -22,7 +22,7 @@ unsigned int FUN_004ee970(unsigned int param_1)
 
     DAT_005b03e0 = (HDC)FUN_004ee8a0(0x140, 200);
     if (DAT_005b03e0 != (HDC)0x0) {
-        DAT_005b04c0 = SelectObject(DAT_005b03e0, DAT_00717604);
+        DAT_005b04c0 = SelectObject(DAT_005b03e0, old_bitmap);
         if (DAT_005b04c0 != (HGDIOBJ)0x0) {
             if (SelectObject(DAT_005b03e0, DAT_005b04c0) != (HGDIOBJ)0x0) {
                 DAT_005b0480 = WinGGetDIBPointer(DAT_005b04c0, local_42c);

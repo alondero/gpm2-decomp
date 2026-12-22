@@ -15,7 +15,7 @@ extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
 extern unsigned char game_folder;
 extern char s__s_DataFile_tmp_0071b918[];
-int FUN_004415c0(unsigned int param_1, unsigned int team);
+int find_department_head(unsigned int kind, unsigned int team);
 int send_file(unsigned int param_1, LPCSTR name, unsigned char param_3);
 int sprintf();
 
@@ -41,7 +41,7 @@ void FUN_00504160(unsigned int param_1, int team, unsigned int param_3)
     _lwrite(f.file, chassis[team][2].part, 0x90);
     f.cursor = f.output;
     for (f.outer = 0; f.outer < 4; f.outer = f.outer + 1) {
-        f.result = FUN_004415c0(f.outer + 4, team);
+        f.result = find_department_head(f.outer + 4, team);
         *f.cursor = (CHAR)f.result;
         f.cursor = f.cursor + 1;
         switch(f.outer) {

@@ -3,7 +3,7 @@
 
 #include "chassis.h"
 
-int FUN_0046d020(int first, int second)
+int ideal_centre_of_gravity(int first, int second)
 {
     int local;
 

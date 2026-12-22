@@ -8,15 +8,15 @@
 #undef strcat
 #undef strcpy
 
-extern unsigned int DAT_005b03e4;
+extern unsigned int movie_file;
 extern unsigned char media_folder;
 int stop_movie(int run_callback);
 unsigned int FUN_004ee790(LPCSTR name);
-unsigned int FUN_004ee7d0(LPVOID param_1, int param_2);
+unsigned int read_movie(LPVOID buffer, int size);
 int strcat();
 int strcpy();
 
-int FUN_004edbb0(int param_1, char *text)
+int FUN_004edbb0(int buffer, char *text)
 {
     char the_text [200];
     int result;
@@ -29,17 +29,17 @@ int FUN_004edbb0(int param_1, char *text)
         result = FUN_004ee790(text);
     }
     if (result >= 0) {
-        result = FUN_004ee7d0(param_1, 0x80);
+        result = read_movie(buffer, 0x80);
         if (result >= 0) {
-            *(char **)(param_1 + 0x84) = text;
-            if (*(unsigned short *)(param_1 + 4) == 0xaf12) {
-                *(int *)(param_1 + 0x10) = (*(int *)(param_1 + 0x10) * 1000) / 0x46;
-                _llseek(DAT_005b03e4, *(LONG *)(param_1 + 0x50), 0);
+            *(char **)(buffer + 0x84) = text;
+            if (*(unsigned short *)(buffer + 4) == 0xaf12) {
+                *(int *)(buffer + 0x10) = (*(int *)(buffer + 0x10) * 1000) / 0x46;
+                _llseek(movie_file, *(LONG *)(buffer + 0x50), 0);
                 return 0;
             }
-            if (*(unsigned short *)(param_1 + 4) == 0xaf11) {
-                *(unsigned int *)(param_1 + 0x50) = 0x80;
-                *(int *)(param_1 + 0x10) = (*(int *)(param_1 + 0x10) * 1000) / 0x46;
+            if (*(unsigned short *)(buffer + 4) == 0xaf11) {
+                *(unsigned int *)(buffer + 0x50) = 0x80;
+                *(int *)(buffer + 0x10) = (*(int *)(buffer + 0x10) * 1000) / 0x46;
                 return 0;
             }
             else {

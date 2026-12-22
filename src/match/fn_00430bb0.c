@@ -14,7 +14,7 @@ extern unsigned char DAT_0069e0f1;
 extern char s__c_c__2d__3d_00716340[];
 int sprintf();
 
-void FUN_00430bb0(int team, int seat)
+void name_chassis(int team, int seat)
 {
     sprintf((char *)((int)chassis[team][seat].part) + 0x6a, s__c_c__2d__3d_00716340,
         (int)(char)(&team_names)[(unsigned int)teams[team].name * 0x14],

@@ -28,10 +28,10 @@ extern int main_window;
 extern int app_instance;
 extern char DAT_0071b80c[];
 extern char DAT_0071b814[];
-extern int FUN_0043c3a0();
+extern int set_up_new_game();
 extern int show_message();
-extern int FUN_00450060();
-extern int FUN_004500e0();
+extern int control_is_disabled();
+extern int control_is_dimmed();
 extern int save_or_load();
 extern int FUN_005032c0();
 extern int FUN_00504160();
@@ -41,7 +41,7 @@ extern int send_packet();
 extern int notice_is_open();
 extern int close_notice();
 extern int wait_for_network();
-extern int FUN_00508290();
+extern int close_timed_notice();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -83,8 +83,8 @@ void FUN_00502a10(int param_1, int param_2)
             *(int *)(param_2) = 0;
         }
         else {
-            if (notice_is_open() != 0 || FUN_00450060(1) != 0 || FUN_004500e0(1) != 0) {
-                if (windows[0].page_draw == (int)draw_race_page && FUN_00450060(1) != 0) {
+            if (notice_is_open() != 0 || control_is_disabled(1) != 0 || control_is_dimmed(1) != 0) {
+                if (windows[0].page_draw == (int)draw_race_page && control_is_disabled(1) != 0) {
                     *(int *)(param_2) = 0;
                 }
                 else {
@@ -112,7 +112,7 @@ void FUN_00502a10(int param_1, int param_2)
                         DAT_00589fb4 = *(int *)DAT_00589fb0;
                     }
                 }
-                FUN_0043c3a0();
+                set_up_new_game();
                 local_19 = 4;
                 start_network_transfer(0xfe, 0, (int)the_header, 0);
                 sprintf((int)this_name, (int)DAT_0071b80c, (int)game_folder, "GpGame.mod");
@@ -127,7 +127,7 @@ void FUN_00502a10(int param_1, int param_2)
     case 1:
         *(int *)(param_2) = 1;
         *(int *)(param_2 + 0xc) = (int)DAT_00589fcc;
-        FUN_00508290();
+        close_timed_notice();
         return;
     case 0x47:
         *(int *)(param_2) = 0;

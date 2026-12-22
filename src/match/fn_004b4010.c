@@ -19,7 +19,7 @@ extern int DAT_0071939c;
 extern int DAT_007193a0;
 extern int DAT_007193a4;
 extern int DAT_007193a8;
-extern int FUN_004b2e70();
+extern int play_speech();
 extern int add_d_sound();
 extern int add_and_sound();
 extern int add_t_sound();
@@ -54,7 +54,7 @@ extern int add_ord_sound();
 extern int add_th_sound();
 extern int FUN_004b7ef0();
 extern int add_g_sound();
-extern int FUN_004b81e0();
+extern int pause_for_sound();
 extern int send_packet();
 extern int rand();
 
@@ -1081,9 +1081,9 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
         else {
             if (DAT_0061b260 == 0) {
                 current_music = 0;
-                FUN_004b2e70(0x32, 0);
+                play_speech(0x32, 0);
             }
-            FUN_004b81e0("do speech");
+            pause_for_sound("do speech");
         }
     }
 }

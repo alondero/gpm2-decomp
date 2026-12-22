@@ -16,7 +16,7 @@ extern unsigned int app_instance;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int book_payment(unsigned int team, int item, int amount);
 int car_is_legal(int team, int seat, unsigned int *problems);
-int FUN_00531b40(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
+int send_plain_race_text(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
 int rand();
 
 unsigned int FUN_0052fb30(int car, UINT string_id)
@@ -37,7 +37,7 @@ unsigned int FUN_0052fb30(int car, UINT string_id)
                 the_title = (int)&title_buffer;
                 LoadStringA(app_instance, string_id, &text_buffer, 0xff);
                 text = (int)&text_buffer;
-                FUN_00531b40((int)cars[car].team, main_window,
+                send_plain_race_text((int)cars[car].team, main_window,
                     text, the_title, 0);
             }
             else {

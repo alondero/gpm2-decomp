@@ -18,10 +18,10 @@ extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern int app_instance;
 extern unsigned int pressed_key;
-extern unsigned char DAT_00717f90;
-extern unsigned char DAT_00717fe8;
-extern unsigned char DAT_00718040;
-extern unsigned char DAT_00718098;
+extern unsigned char sponsor_zone_x;
+extern unsigned char sponsor_zone_y;
+extern unsigned char sponsor_zone_width;
+extern unsigned char sponsor_zone_height;
 extern unsigned char zone_class;
 extern unsigned char DAT_007184a8;
 extern unsigned char DAT_007184ac;
@@ -96,10 +96,10 @@ void show_sponsor_zones_page(int param_1)
         for (a = 0; a < 0x16; a = a + 1) {
             if (((&DAT_0067dc20)[*(int *)(&zone_class + a * 4)] == 1) &&
                 (teams[player_team].sponsor[a] == 0xff)) {
-                local_x = (*(int *)(&DAT_00718040 + a * 4) >> 1) +
-                    *(int *)(&DAT_00717f90 + a * 4) - 10;
-                local_y = (*(int *)(&DAT_00718098 + a * 4) >> 1) +
-                    *(int *)(&DAT_00717fe8 + a * 4) - 10;
+                local_x = (*(int *)(&sponsor_zone_width + a * 4) >> 1) +
+                    *(int *)(&sponsor_zone_x + a * 4) - 10;
+                local_y = (*(int *)(&sponsor_zone_height + a * 4) >> 1) +
+                    *(int *)(&sponsor_zone_y + a * 4) - 10;
                 add_control(a + 0x14, &DAT_007184ac, local_x, local_y, 1, 0, 0, a * 2 + 0x5d, 0x8000);
                 this_count = this_count + 1;
             }

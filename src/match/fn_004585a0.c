@@ -27,25 +27,25 @@ int advance_game(char key);
 int load_large_buttons();
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page_busy(int flags);
-int FUN_00450770(void);
+int release_control(void);
 int icon_bar_action(void);
-int FUN_00453950();
+int leave_car_pages();
 int load_external_part_pictures(void);
-unsigned int FUN_00459df0(int seat);
+unsigned int choose_next_seat(int seat);
 int show_part_shelf_panel(void);
 int show_wind_tunnel_page(void);
 int show_other_car_designs_panel(void);
 int show_copy_plans_panel(void);
-int FUN_00462e60(char param_1);
+int open_acquire_part_panel(char param_1);
 int show_staff_time_panel(int param_1);
-int FUN_004655a0(int team, int seat);
+int offer_new_chassis(int team, int seat);
 int show_car_report_page(int value);
-int FUN_00467da0();
+int return_to_car_report();
 int show_new_parts_panel(void);
 int show_research_menu_page(void);
 int start_session(int session);
 int mechanics_have_work(int team, int work);
-int FUN_005135d0(int team, int seat, int a3);
+int open_pit_stops_page(int team, int seat, int context);
 int sprintf();
 
 void externals_page_action(void)
@@ -72,7 +72,7 @@ void externals_page_action(void)
         break;
     case 1:
         if (page_context == 6) {
-            FUN_00462e60(2);
+            open_acquire_part_panel(2);
         }
         else {
             show_other_car_designs_panel();
@@ -80,11 +80,11 @@ void externals_page_action(void)
         return;
     case 2:
         if (page_context == 6) {
-            FUN_00462e60(1);
+            open_acquire_part_panel(1);
         }
         else {
             if (player_team == page_choice_1) {
-                if (FUN_004655a0(page_choice_1, page_choice_2) != 0) {
+                if (offer_new_chassis(page_choice_1, page_choice_2) != 0) {
                     show_copy_plans_panel();
                 }
                 else {
@@ -102,13 +102,13 @@ void externals_page_action(void)
     case 3:
         load_large_buttons();
         if (page_context == 0) {
-            FUN_00453950();
+            leave_car_pages();
         }
         else if (page_context == 5) {
-            FUN_005135d0((int)player_team, page_choice_2, 0);
+            open_pit_stops_page((int)player_team, page_choice_2, 0);
         }
         else if (page_context == 7) {
-            FUN_00467da0();
+            return_to_car_report();
         }
         else if (page_context == 6) {
             show_research_menu_page();
@@ -118,7 +118,7 @@ void externals_page_action(void)
         }
         return;
     case 4:
-        the_result = FUN_00459df0(page_choice_2);
+        the_result = choose_next_seat(page_choice_2);
         sprintf((char *)&page_text + 0x47e, &DAT_007178e8,
             (int)chassis[page_choice_1][page_choice_2].ballast);
         break;
@@ -132,7 +132,7 @@ void externals_page_action(void)
         }
     }
     if (((active_control != 0x14) && (the_result == 0)) && (player_team == page_choice_1)) {
-        the_valid = FUN_004655a0(page_choice_1, page_choice_2);
+        the_valid = offer_new_chassis(page_choice_1, page_choice_2);
     }
     if (((player_team == page_choice_1) || (active_control < 5)) && (the_valid != 0)) {
         switch(active_control) {
@@ -189,7 +189,7 @@ void externals_page_action(void)
         active_control = 9999;
     }
     if (the_valid == 0) {
-        FUN_00450770();
+        release_control();
     }
     if (the_result == 1) {
         load_external_part_pictures();

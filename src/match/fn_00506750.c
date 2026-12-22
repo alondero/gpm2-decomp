@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00506750.
 
-extern int DAT_0057b2f6;
+extern int link_packet_handler;
 
 void FUN_00506750(int a1)
 {
-    DAT_0057b2f6 = a1;
+    link_packet_handler = a1;
 }

@@ -8,7 +8,7 @@ extern int app_instance;
 extern char DAT_0071c320[];
 extern char DAT_0071c324[];
 extern char DAT_0071c328[];
-extern int FUN_00522750();
+extern int gap_between_cars();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int abs();
 extern int sprintf();
@@ -36,7 +36,7 @@ int FUN_00522ac0(int car, int other_car, int text, int param_4)
 #pragma pack(pop)
 
     _f.result = 0;
-    *(struct block_12 *)&_f.local_c = *(struct block_12 *)(FUN_00522750((int)_f.local_20, car, other_car));
+    *(struct block_12 *)&_f.local_c = *(struct block_12 *)(gap_between_cars((int)_f.local_20, car, other_car));
     if (_f.local_c == -1) {
         _f.lap = cars[car].lap - cars[other_car].lap;
         if (_f.lap != 0) {

@@ -11,7 +11,7 @@ int allocate();
 void wait_for_network();
 void FUN_005354c0();
 void release();
-void FUN_005072d0();
+void link_event();
 
 void FUN_00537620(int param_1)
 {
@@ -39,7 +39,7 @@ void FUN_00537620(int param_1)
         }
         DAT_0071c7f8 = 0;
         this_type = 1;
-        FUN_005072d0((this_type * 1) + the_ptr, (this_type * 1) + the_ptr + 0x12);
+        link_event((this_type * 1) + the_ptr, (this_type * 1) + the_ptr + 0x12);
         release(&the_ptr);
     }
     if (network_player != 0 && DAT_0071c7f8 == 0) {

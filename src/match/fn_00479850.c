@@ -11,7 +11,7 @@ extern char s_cars_suitcl_d_pcx_007184d4[];
 extern char s_spondeal_pcx_007184b0[];
 int FUN_00409c40(void);
 int load_backdrop(char *name, unsigned int flags);
-int FUN_0047a060(int team, int seat, int param_3, unsigned int param_4, int redraw);
+int draw_car_sponsor(int team, int place, int position, unsigned int sponsor, int redraw);
 int sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int races);
 int sprintf();
 
@@ -31,7 +31,7 @@ void FUN_00479850(void)
         load_backdrop(name, 0x74);
         for (; j < 0x16; j = j + 1) {
             sign_sponsor(pressed_key - 0x61, (int)player_team, j, 20000, 2);
-            FUN_0047a060(0, 0, j, 0xffffffff, 1);
+            draw_car_sponsor(0, 0, j, 0xffffffff, 1);
         }
     }
     else {

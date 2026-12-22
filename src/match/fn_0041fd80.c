@@ -8,8 +8,8 @@
 #include "staff.h"
 
 extern char unsaved_changes;
-extern int DAT_006b742c;
-extern int DAT_006ba6e4;
+extern int letter_y;
+extern int offer_control_count;
 extern int control_pictures;
 extern int page_subject;
 extern int page_button_pictures;
@@ -51,7 +51,7 @@ void show_staff_offer_page(void)
     control_pictures = page_button_pictures;
     load_file(s_persbutt_edy_00715e00, control_pictures, 0x5280);
     unsaved_changes = 1;
-    DAT_006b742c = 0xf4;
+    letter_y = 0xf4;
     open_page(draw_staff_offer_page, staff_offer_page_action, ignore_key);
     add_control(0, &DAT_00715e10, 0x21f, 0x195, 2, 0x400d, 1, 5, 0);
     switch(staff_kind) {
@@ -96,6 +96,6 @@ void show_staff_offer_page(void)
         break;
     }
     add_control(0, &DAT_00715e50, 0x1d9, 0x195, 2, 0, 1, 7, 0);
-    DAT_006ba6e4 = control_count;
+    offer_control_count = control_count;
     show_page(0);
 }

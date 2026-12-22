@@ -9,7 +9,7 @@ extern unsigned int framebuffer;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0040fae0(unsigned int name, int redraw)
+void recolour_screen(unsigned int name, int redraw)
 {
     unsigned char *this_font;
     unsigned char this_table[256];

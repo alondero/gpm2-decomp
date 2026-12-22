@@ -3,12 +3,12 @@
 
 extern int connection_window;
 extern int DAT_0054b97c;
-void FUN_005352d0();
+void close_dde();
 __declspec(dllimport) int __stdcall FreeLibrary(int);
 
 void FUN_00533fb0()
 {
-    FUN_005352d0(connection_window, 0x465, 0, 0);
+    close_dde(connection_window, 0x465, 0, 0);
     if (DAT_0054b97c != 0) {
         FreeLibrary(DAT_0054b97c);
     }

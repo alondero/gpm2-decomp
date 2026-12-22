@@ -11,8 +11,8 @@ extern int panel_control;
 extern int active_control;
 int advance_game(char key);
 int icon_bar_action(void);
-int FUN_004a3d80(void);
-int FUN_004d71a0();
+int go_to_race(void);
+int leave_office_pages();
 
 void diary_page_action(void)
 {
@@ -23,7 +23,7 @@ void diary_page_action(void)
         advance_game(0);
         break;
     case 1:
-        FUN_004d71a0();
+        leave_office_pages();
         break;
     default:
         if (ui_mode == '\n') {
@@ -44,7 +44,7 @@ void diary_page_action(void)
             }
             page_choice_1 = 2;
             current_track = tracks[page_choice_2];
-            FUN_004a3d80();
+            go_to_race();
         }
         break;
     }

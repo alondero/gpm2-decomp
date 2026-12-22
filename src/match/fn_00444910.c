@@ -4,9 +4,9 @@
 #include "team.h"
 
 int next_human_team(int team);
-int FUN_005032e0(unsigned int team, unsigned int other_team);
+int swap_teams(unsigned int team, unsigned int other_team);
 
-void FUN_00444910(void)
+void move_players_first(void)
 {
     int the_loop;
     int this_count;
@@ -18,7 +18,7 @@ void FUN_00444910(void)
             if (this_count == 0) {
                 return;
             }
-            FUN_005032e0(the_loop, this_count);
+            swap_teams(the_loop, this_count);
             this_count++;
         }
     }

@@ -9,7 +9,7 @@ extern int control_pictures;
 extern int page_button_pictures;
 extern int control_count;
 extern unsigned char DAT_0071c51c;
-void FUN_004f8bf0();
+void lower_windows_count();
 void load_backdrop();
 void no_key_action();
 void car_data_page_action();
@@ -21,7 +21,7 @@ void show_page(int flags);
 
 void show_car_data_page()
 {
-    FUN_004f8bf0();
+    lower_windows_count();
     race_page_open = 0;
     control_pictures = page_button_pictures;
     load_backdrop("dumgame.pcx", 4);

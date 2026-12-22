@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x004b3a00.
 
 extern int DAT_0061b250;
-extern int DAT_0061b258;
-int FUN_004b38f0();
-int FUN_004b81e0();
+extern int restart_sound;
+int stop_music_device();
+int pause_for_sound();
 int strcpy();
 
 void FUN_004b3a00()
 {
-    DAT_0061b258 = 0;
+    restart_sound = 0;
     DAT_0061b250 = 0;
     strcpy("none", "none");
-    FUN_004b38f0();
-    FUN_004b81e0("terminate_music");
+    stop_music_device();
+    pause_for_sound("terminate_music");
 }

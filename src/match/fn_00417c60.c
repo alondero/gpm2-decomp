@@ -30,7 +30,7 @@ unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
 int load_helmet(int driver);
-int FUN_00417310(int team, int param_2);
+int driver_will_not_talk(int team, int driver);
 int FUN_00417370(int param_1);
 int FUN_004174c0(int param_1);
 int draw_negotiation_strip(void);
@@ -248,7 +248,7 @@ void draw_driver_offer_page(void)
             draw_text(this_slot26, k, 100, 0);
         }
     }
-    if (FUN_00417310((int)(short)player_team, page_choice_1) != 0) {
+    if (driver_will_not_talk((int)(short)player_team, page_choice_1) != 0) {
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x1969, &text_buffer, 0xff);
         this_slot27 = &text_buffer;

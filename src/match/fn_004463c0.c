@@ -14,9 +14,9 @@ extern char s_flitest_007172e8[];
 extern char s_flitest_007172f0[];
 int close_panel(int flags);
 int show_main_page(void);
-int FUN_00430b50(void);
+int name_every_chassis(void);
 int show_career_options_page(void);
-int FUN_0043c3a0(void);
+int set_up_new_game(void);
 int show_team_logo_panel(void);
 int show_select_team_panel(void);
 int FUN_00449e00();
@@ -38,8 +38,8 @@ void quick_start_page_action(void)
         break;
     case 1:
         close_panel(4);
-        FUN_0043c3a0();
-        FUN_00430b50();
+        set_up_new_game();
+        name_every_chassis();
         show_main_page();
         break;
     case 2:

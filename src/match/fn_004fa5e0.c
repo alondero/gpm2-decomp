@@ -15,11 +15,11 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_00589fdc;
+extern int setup_is_for_testing;
 extern int DAT_00589fe0;
 extern int testing_car;
-extern int DAT_0058a5fc;
-extern int DAT_0058a600;
+extern int test_seat;
+extern int test_team;
 extern short page_context;
 extern char page_text;
 extern int page_choice_1;
@@ -67,19 +67,19 @@ void testing_page_action(void)
 
     page_context = 7;
     if ((active_control >= 1) && (active_control <= 4)) {
-        page_choice_1 = DAT_0058a600;
-        page_choice_2 = DAT_0058a5fc;
+        page_choice_1 = test_team;
+        page_choice_2 = test_seat;
         page_choice_3 = testing_car;
     }
     switch(active_control) {
     case 0:
         break;
     case 4:
-        DAT_00589fdc = 1;
+        setup_is_for_testing = 1;
         load_car_setup_page();
         break;
     case 5:
-        page_choice_2 = DAT_0058a5fc;
+        page_choice_2 = test_seat;
         teams[player_team].test_laps = (char)atoi(&page_text + 0x1c2);
         show_car_report_page(4);
         break;
@@ -101,10 +101,10 @@ void testing_page_action(void)
         }
         break;
     case 8:
-        seat_7 = next_seat_with_car(DAT_0058a5fc);
-        if ((seat_7 + 0) != DAT_0058a5fc) {
+        seat_7 = next_seat_with_car(test_seat);
+        if ((seat_7 + 0) != test_seat) {
             _DAT_00589fe4 = (int)cars[testing_car].driver;
-            DAT_0058a5fc = seat_7;
+            test_seat = seat_7;
             testing_car = player_team * 3 + seat_7;
             if (cheats_on != 0) {
                 DAT_00589fe0 = 0;

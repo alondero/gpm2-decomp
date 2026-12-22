@@ -13,7 +13,7 @@ extern char DAT_0071b824;
 struct block_314 { char bytes[314]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-extern int FUN_004fce80();
+extern int use_game_link_handlers();
 extern int create_chat_window();
 extern int FUN_00506790();
 extern int FUN_005072c0();
@@ -82,7 +82,7 @@ int FUN_005030d0(int param_1)
         }
         *(int *)link_choice = _f.local_164;
         FUN_005072c0();
-        FUN_004fce80();
+        use_game_link_handlers();
         create_chat_window();
     }
     return 1;

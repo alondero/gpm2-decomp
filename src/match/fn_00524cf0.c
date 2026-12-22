@@ -3,8 +3,8 @@
 
 #include "course.h"
 
-extern int DAT_0054dfac;
-extern int DAT_0054dfc8;
+extern int editor_left_position;
+extern int editor_right_position;
 extern int glyph_index;
 int draw_pixel(int x, int y);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -25,20 +25,20 @@ void FUN_00524cf0(int redraw)
         local_8 = local_8 + 1, local_c = local_c + 7) {
         draw_pixel((int)*local_c, (int)local_c[1]);
     }
-    local_c = (short *)((int)&course.points[DAT_0054dfac]);
+    local_c = (short *)((int)&course.points[editor_left_position]);
     glyph_index = 10;
-    if (DAT_0054dfac <= DAT_0054dfc8) {
-        for (local_8 = DAT_0054dfac; (DAT_0054dfc8 | 0) >= local_8;
+    if (editor_left_position <= editor_right_position) {
+        for (local_8 = editor_left_position; (editor_right_position | 0) >= local_8;
             local_8 = local_8 + 1, local_c = local_c + 7) {
             draw_pixel((int)*local_c, (int)local_c[1]);
         }
     }
     else {
-        for (local_8 = DAT_0054dfac; (DAT_0054dfc8 | 0) >= local_8;
+        for (local_8 = editor_left_position; (editor_right_position | 0) >= local_8;
             local_8 = local_8 + 1, local_c = local_c + 7) {
             draw_pixel((int)*local_c, (int)local_c[1]);
         }
-        for (local_8 = DAT_0054dfac; (DAT_0054dfc8 | 0) >= local_8;
+        for (local_8 = editor_left_position; (editor_right_position | 0) >= local_8;
             local_8 = local_8 + 1, local_c = local_c + 7) {
             draw_pixel((int)*local_c, (int)local_c[1]);
         }

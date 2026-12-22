@@ -29,10 +29,10 @@ extern char DAT_00715dc0;
 extern char DAT_00715dc4;
 extern int control_count;
 int ignore_key(void);
-int FUN_0041b640(void);
+int draw_term_values(void);
 int draw_staff_page(void);
 int staff_page_action(void);
-int FUN_0041e2a0(void);
+int find_salary_ranges(void);
 int FUN_0041e790(unsigned int param_1, int person, int param_3);
 int find_designer(int team);
 int find_engineer(int team);
@@ -52,7 +52,7 @@ void show_staff_page(void)
     char text [152];
 
     i = 0;
-    FUN_0041e2a0();
+    find_salary_ranges();
     switch(staff_kind) {
     case 4:
         page_subject = find_designer((int)player_team);
@@ -111,7 +111,7 @@ void show_staff_page(void)
     add_control(0, &DAT_00715dbc, 0x23a, 0x199, 2, 0x400d, 0, 5, 0);
     add_control(0, &DAT_00715dc0, 0x23a, 0x167, 2, 0x401b, 0, 9, 0);
     add_control(0, &DAT_00715dc4, 0xe6, 100, 2, 0, 1, 7, 0);
-    page_after_draw = FUN_0041b640;
+    page_after_draw = draw_term_values;
     if (page_context != 10) {
         add_icon_bar();
     }

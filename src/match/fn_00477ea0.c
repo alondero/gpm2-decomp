@@ -9,7 +9,7 @@ extern char DAT_00717e88;
 extern char DAT_00717e8c;
 extern char DAT_00717e90;
 extern char DAT_00717e94;
-extern unsigned char *PTR_s_Active_Suspension_0071e6f8;
+extern unsigned char *research_line_names;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -32,7 +32,7 @@ void show_research_projects_page(void)
     add_control(0x3c, &DAT_00717e90, 0x193, 0x1ab, 1, 0, 0, 0x57, 0x8000);
     add_control(0x3c, &DAT_00717e94, 0x20b, 0x1ab, 1, 0, 0, 0x57, 0x8000);
     for (i = 0; i < 9; i = i + 1) {
-        add_control(0, (&PTR_s_Active_Suspension_0071e6f8)[i], 0x28, y, 4, i + 0x31, 0, 0, 0)
+        add_control(0, (&research_line_names)[i], 0x28, y, 4, i + 0x31, 0, 0, 0)
             ;
         y = y + 0x20;
     }

@@ -9,7 +9,7 @@ int strcpy();
 int strchr();
 int strlen();
 
-void FUN_00531b70(int type, int target, int unused, char *first, char *second, int extra)
+void send_race_text(int type, int target, int unused, char *first, char *second, int extra)
 {
     char packet[252];
 

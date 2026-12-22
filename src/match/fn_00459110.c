@@ -15,12 +15,12 @@ extern int app_instance;
 extern int large_buttons;
 extern unsigned char DAT_0071505c;
 extern char DAT_00717958[];
-extern char DAT_0071e6f8[];
+extern char research_line_names[];
 extern int draw_text();
 extern int text_width();
 extern int draw_picture();
 extern int draw_page_background();
-extern int FUN_00454370();
+extern int draw_car_name_button();
 extern int FUN_00459650();
 extern int draw_chassis_weight();
 extern int draw_page_title();
@@ -106,7 +106,7 @@ void draw_driver_aids_page(void)
     for (; _f.i < 9; _f.i++) {
         text_colour = 0xb;
         _f.local_8 = *(int *)((char *)&_f.local_34 + _f.i * 4) + 0x1e;
-        draw_text(*(int *)(DAT_0071e6f8 + _f.i * 4), _f.local_8 - (text_width(*(int *)(DAT_0071e6f8 + _f.i * 4), 0) >> 1), *(int *)((char *)&_f.local_74 + _f.i * 4) - 0x12, 0);
+        draw_text(*(int *)(research_line_names + _f.i * 4), _f.local_8 - (text_width(*(int *)(research_line_names + _f.i * 4), 0) >> 1), *(int *)((char *)&_f.local_74 + _f.i * 4) - 0x12, 0);
         if (player_team == page_choice_1 || DAT_0071505c != 0 || page_context == 6) {
             _f.value = *(unsigned char *)(DAT_0069f050 + _f.i + page_choice_1 * 0xe78);
             LoadStringA(app_instance, 0x23a4, (int)text_buffer, 0xff);
@@ -170,6 +170,6 @@ void draw_driver_aids_page(void)
         draw_text(_f.text, 0xf5, 0x184, 0);
     }
     if (page_context != 6) {
-        FUN_00454370(0);
+        draw_car_name_button(0);
     }
 }

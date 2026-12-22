@@ -13,7 +13,7 @@
 #include "team.h"
 
 extern unsigned char DAT_0061b270;
-extern unsigned char DAT_0069ced0;
+extern unsigned char engine_capacity;
 extern unsigned char mechanic_names;
 extern unsigned char team_names;
 extern unsigned char engine_names;
@@ -27,7 +27,7 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-extern unsigned char DAT_00716250;
+extern unsigned char currency_choice;
 extern unsigned char *manager_names;
 extern char s_GPM__v2_00_XX_00719198[];
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -60,9 +60,9 @@ unsigned int FUN_004adb60(HFILE file)
         _lread(file, this_loop, 2);
         _lread(file, tail_2, 2);
         the_total = the_total + 4;
-        _lread(file, &DAT_0069ced0, 0x60);
+        _lread(file, &engine_capacity, 0x60);
         the_total = the_total + 0x60;
-        _lread(file, &DAT_00716250, 0xc);
+        _lread(file, &currency_choice, 0xc);
         the_total = the_total + 0xc;
         _lread(file, &points_for_place, 0x2c);
         the_total = the_total + 0x2c;

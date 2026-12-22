@@ -26,7 +26,7 @@ extern int draw_centred_text();
 extern int driver_name();
 extern int draw_page_background();
 extern int load_backdrop();
-extern int FUN_00457d80();
+extern int tyre_pressure_step();
 extern int FUN_00457e40();
 extern int FUN_00467c90();
 extern int gearbox_is_strong_enough();
@@ -302,7 +302,7 @@ void draw_car_data_page(void)
     _f.text_15 = (int)text_buffer;
     _f.x_3 = draw_text(_f.text_15, _f.x_5, _f.y, 0);
     text_colour = 0xb;
-    _f.local_d8 = FUN_00457e40(FUN_00457d80(chassis[cars[focus_car].team][cars[focus_car].seat].tyre_pressure));
+    _f.local_d8 = FUN_00457e40(tyre_pressure_step(chassis[cars[focus_car].team][cars[focus_car].seat].tyre_pressure));
     LoadStringA(app_instance, _f.local_d8, (int)title_buffer, 0xff);
     _f.title = (int)title_buffer;
     draw_text(_f.title, _f.x_3 + 3, _f.y, 0);

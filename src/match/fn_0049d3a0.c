@@ -7,7 +7,7 @@
 
 extern char weather_now;
 extern unsigned char session_type;
-extern int FUN_00487130();
+extern int compound_for_weather();
 extern int report_car_incident();
 extern int car_number();
 extern int rand();
@@ -35,7 +35,7 @@ int FUN_0049d3a0(int param_1, int car)
                 }
             }
             else {
-                if (FUN_00487130() != 6) {
+                if (compound_for_weather() != 6) {
                     report_car_incident(car, car_number(car), 0x65, 0);
                 }
             }

@@ -9,8 +9,8 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
-int FUN_00457ed0(int param_1, int param_2);
-int FUN_0045e230(char redraw);
+int draw_wing_angles(int param_1, int redraw);
+int draw_wind_tunnel_speeds(char redraw);
 
 void draw_wind_tunnel_page(void)
 {
@@ -19,8 +19,8 @@ void draw_wind_tunnel_page(void)
     unsigned char *this_third;
 
     draw_page_background(0x35);
-    FUN_00457ed0(1, 0);
-    FUN_0045e230(0);
+    draw_wing_angles(1, 0);
+    draw_wind_tunnel_speeds(0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b12, &text_buffer, 0xff);
     the_first = &text_buffer;

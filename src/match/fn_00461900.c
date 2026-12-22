@@ -13,7 +13,7 @@ extern unsigned char DAT_00717a88;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int add_icon_bar(void);
 int draw_manufacturing_page(void);
@@ -65,7 +65,7 @@ void show_manufacturing_page(void)
             ypos_4 = the_count * 0x14 + 0x91;
             add_control(the_value, &DAT_00717a84, xbase_2 + 0xdc, ypos_4 - 3, 0, local_1[the_count * 2], 0, 0, 8);
             add_control(the_value, &DAT_00717a88, xbase_2 + 0xc8, ypos_4 - 3, 0, local_1[the_count * 2 + 1], 0, 0, 0x10);
-            FUN_0044e980(the_value, xbase_2 + 0x46, ypos_4 - 2, 0x82, 0x10);
+            add_press_hotspot(the_value, xbase_2 + 0x46, ypos_4 - 2, 0x82, 0x10);
             the_count = the_count + 1;
         }
     }

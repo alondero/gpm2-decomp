@@ -10,7 +10,7 @@ extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned char small_pictures;
 extern char DAT_00716258;
-extern char DAT_0071625a;
+extern char time_limit_minutes;
 extern unsigned char DAT_00717340;
 extern unsigned char DAT_00717348;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -54,7 +54,7 @@ void draw_time_control_panel(void)
         first_7 = (int)&text_buffer;
         draw_panel_text(first_7, 0x2d, counter_2 * 0x19 + 0x46, 0, 0xb);
     }
-    if (DAT_0071625a == 0) {
+    if (time_limit_minutes == 0) {
         the_values[4] = 1;
     }
     else {

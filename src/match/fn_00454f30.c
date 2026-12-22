@@ -34,7 +34,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int text_width(int text, unsigned int font);
 void draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
-int FUN_0045b510(int team, int component, int other_part);
+int part_rating(int team, int component, int part);
 unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int newest_part(int team, int component);
@@ -43,7 +43,7 @@ int strcpy();
 size_t strlen();
 int strrchr();
 
-void FUN_00454f30(int component)
+void draw_component(int component)
 {
     struct {
         char *pc;
@@ -123,8 +123,8 @@ void FUN_00454f30(int component)
                 }
                 f.otherrank = f.scan;
             }
-            f.first = FUN_0045b510((int)player_team, component, f.rank);
-            f.second = FUN_0045b510(page_choice_1, component, f.otherrank);
+            f.first = part_rating((int)player_team, component, f.rank);
+            f.second = part_rating(page_choice_1, component, f.otherrank);
             if (f.first == (f.second + 0)) {
                 f.sign = 0x3d;
             }
@@ -158,7 +158,7 @@ void FUN_00454f30(int component)
                 if (((unsigned char (*)[0x10])(&DAT_0069f16c + page_choice_1 * 0xe78 + f.scan2))[component][0] == f.rank) break;
             }
             f.rank = f.scan2;
-            f.rank = FUN_0045b510(page_choice_1, component, f.rank) / 10;
+            f.rank = part_rating(page_choice_1, component, f.rank) / 10;
             f.rank = (f.rank < 9 ? f.rank : 9) > 0 ? (f.rank < 9 ? f.rank : 9) : 0;
             draw_shadowed_picture(f.rank, page_controls[f.row].left - 7,
                 page_controls[f.row].top, 5, 0x2c, page_button_pictures + 0xe2e0);

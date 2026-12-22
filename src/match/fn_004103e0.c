@@ -24,8 +24,8 @@ int start_race_clock(void);
 int close_windows(void);
 int hide_windows(void);
 int show_windows(void);
-int FUN_004f8bf0(void);
-int FUN_004f8c20(void);
+int lower_windows_count(void);
+int raise_windows_count(void);
 int sprintf();
 int strcat();
 
@@ -43,7 +43,7 @@ int FUN_004103e0(void)
     }
     DAT_00715410 = 1;
     hide_windows();
-    FUN_004f8bf0();
+    lower_windows_count();
     LoadStringA(app_instance, 0x128e, &text_buffer, 0xff);
     this_title1 = &text_buffer;
     sprintf(this_text, &DAT_00715be8, this_title1);
@@ -61,7 +61,7 @@ int FUN_004103e0(void)
     this_title4 = &title_buffer;
     result_4 = show_message(main_window, this_text, this_title4, 0x31);
     if (result_4 == 2) {
-        FUN_004f8c20();
+        raise_windows_count();
         show_windows();
     }
     else {

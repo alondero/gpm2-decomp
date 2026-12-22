@@ -13,9 +13,9 @@ extern char DAT_00715dec;
 extern char DAT_00715df0;
 extern char DAT_00715df4;
 int FUN_00412b30(void);
-int FUN_0041b640(void);
-int FUN_0041dcd0(unsigned char param_1);
-int FUN_0041e2a0(void);
+int draw_term_values(void);
+int draw_department_wages(unsigned char redraw);
+int find_salary_ranges(void);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int atol();
 int sprintf();
@@ -37,10 +37,10 @@ void FUN_0041d550(int param_1)
             sprintf(&page_text + i * 0x32, &DAT_00715de8,
                 *(unsigned int *)(&DAT_006b3d56 + (5 - i) * 4 + page_subject * 0x4c));
         }
-        FUN_0041e2a0();
-        FUN_0041b640();
+        find_salary_ranges();
+        draw_term_values();
         refresh_area(0xe1, 0x112, 0x110, 0x11f);
-        FUN_0041dcd0(2);
+        draw_department_wages(2);
         break;
     case 5:
         if (param_1 != 0) {
@@ -53,10 +53,10 @@ void FUN_0041d550(int param_1)
             sprintf(&page_text + i * 0x32, &DAT_00715dec,
                 *(unsigned int *)(&DAT_006ac506 + (5 - i) * 4 + page_subject * 0x4c));
         }
-        FUN_0041e2a0();
-        FUN_0041b640();
+        find_salary_ranges();
+        draw_term_values();
         refresh_area(0xe1, 0x112, 0x110, 0x11f);
-        FUN_0041dcd0(2);
+        draw_department_wages(2);
         break;
     case 6:
         if (param_1 != 0) {
@@ -69,10 +69,10 @@ void FUN_0041d550(int param_1)
             sprintf(&page_text + i * 0x32, &DAT_00715df0,
                 *(unsigned int *)(&DAT_006ad176 + (5 - i) * 4 + page_subject * 0x4c));
         }
-        FUN_0041e2a0();
-        FUN_0041b640();
+        find_salary_ranges();
+        draw_term_values();
         refresh_area(0xe1, 0x112, 0x110, 0x11f);
-        FUN_0041dcd0(2);
+        draw_department_wages(2);
         break;
     case 7:
         if (param_1 != 0) {
@@ -85,10 +85,10 @@ void FUN_0041d550(int param_1)
             sprintf(&page_text + i * 0x32, &DAT_00715df4,
                 *(unsigned int *)(&DAT_0069d268 + (5 - i) * 4 + page_subject * 0x4e));
         }
-        FUN_0041e2a0();
-        FUN_0041b640();
+        find_salary_ranges();
+        draw_term_values();
         refresh_area(0xe1, 0x112, 0x110, 0x11f);
-        FUN_0041dcd0(2);
+        draw_department_wages(2);
         break;
     }
 }

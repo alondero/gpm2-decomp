@@ -142,13 +142,13 @@ extern int find_engineer();
 extern int find_mechanic();
 extern int find_commercial_manager();
 extern int find_driver();
-extern int FUN_00455c60();
+extern int set_default_gears();
 extern int work_out_insurance();
 extern int add_to_ledger();
 extern int book_payment();
 extern int sort_sponsors();
 extern int count_human_teams();
-extern int FUN_004ab680();
+extern int count_absent_teams();
 extern int FUN_004ab760();
 extern int play_music();
 extern int FUN_004bba90();
@@ -156,7 +156,7 @@ extern int FUN_004bbba0();
 extern int FUN_004bbd30();
 extern int FUN_004bf350();
 extern int FUN_004bf630();
-extern int FUN_004bf7b0();
+extern int replace_removed_part();
 extern int FUN_004bfa50();
 extern int FUN_004c1130();
 extern int FUN_004c1e10();
@@ -169,7 +169,7 @@ extern int FUN_004c3d30();
 extern int FUN_004c8680();
 extern int FUN_004c8a80();
 extern int FUN_004c9230();
-extern int FUN_004c95b0();
+extern int give_teams_parts();
 extern int FUN_004c9870();
 extern int newest_part();
 extern int FUN_004cbd90();
@@ -179,7 +179,7 @@ extern int FUN_004ce1c0();
 extern int part_can_be_changed();
 extern int component_has_choice();
 extern int FUN_004d1750();
-extern int FUN_004d1c00();
+extern int set_ideal_suspension();
 extern int send_mail();
 extern int add_news();
 extern int FUN_005094c0();
@@ -539,7 +539,7 @@ void FUN_004b82a0(void)
                 }
                 (teams[player_team].part_stage[local_38_e])++;
                 if (teams[player_team].part_stages_needed[local_38_e] <= teams[player_team].part_stage[local_38_e]) {
-                    FUN_004bf7b0(player_team, local_38_e);
+                    replace_removed_part(player_team, local_38_e);
                     for (facility_l = 0; facility_l < 0x10; facility_l++) {
                         if (parts[(local_38_e << 4) + facility_l].cost >= 0 && ((unsigned char (*)[16])(&teams[player_team].part_owned[0][facility_l]))[local_38_e][0] == 0x10) {
                             ((char (*)[16])(&teams[player_team].part_owned[0][facility_l]))[local_38_e][0] = *(unsigned char *)(part_count + local_38_e) - 1;
@@ -551,7 +551,7 @@ void FUN_004b82a0(void)
                     teams[player_team].part_allocation[local_38_e] = 0;
                     teams[player_team].part_progress_needed[local_38_e] = teams[player_team].part_progress_needed[local_38_e] + 0xc8;
                     if (local_38_e == 0xf) {
-                        FUN_004bf7b0(player_team, local_38_e);
+                        replace_removed_part(player_team, local_38_e);
                         if (*(unsigned char *)(part_count + local_38_e) - 2 == newest_part(player_team, local_38_e)) {
                             *(char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(part_count + local_38_e) - 1) + player_team * 0xe78 + local_38_e * 0x10) = *(unsigned char *)(part_count + local_38_e) - 1;
                             parts[(*(unsigned char *)(part_count + local_38_e) + (local_38_e << 4)) - 1].score = parts[(local_38_e << 4) + facility_l].score;
@@ -593,7 +593,7 @@ void FUN_004b82a0(void)
                     chassis[player_team][local_38_e].gears = 0xd - chassis[player_team][local_38_e].gears;
                     page_choice_1 = player_team;
                     page_choice_2 = local_38_e;
-                    FUN_00455c60();
+                    set_default_gears();
                 }
                 chassis[player_team][local_38_e].tyre_pressure = roll_l + 0x5a;
             }
@@ -714,7 +714,7 @@ void FUN_004b82a0(void)
             }
         }
         DAT_0069cf08 |= local_74_d;
-        FUN_004c95b0();
+        give_teams_parts();
         if (local_74_d != 0) {
             add_event(3, 0, 1, 3, local_74_d, -1);
             add_news(0x2d, 0, 0);
@@ -729,7 +729,7 @@ void FUN_004b82a0(void)
         FUN_004bfa50();
     }
     if (*(short *)race_index == 0xd) {
-        local_20 = 0x10 - FUN_004ab680();
+        local_20 = 0x10 - count_absent_teams();
         if (local_20 > 0xd && rand() * 2 / 0x7fff == 0) {
             driver_2 = 0x3e7;
             for (local_38_e = 0; local_38_e < 0xd; local_38_e++) {
@@ -838,9 +838,9 @@ void FUN_004b82a0(void)
             FUN_004c9870(local_38_e, 0);
             FUN_004c9870(local_38_e, 1);
             FUN_004c9870(local_38_e, 2);
-            FUN_004d1c00(local_38_e, 0);
-            FUN_004d1c00(local_38_e, 1);
-            FUN_004d1c00(local_38_e, 2);
+            set_ideal_suspension(local_38_e, 0);
+            set_ideal_suspension(local_38_e, 1);
+            set_ideal_suspension(local_38_e, 2);
         }
     }
     current_track = tracks[*(short *)(season_tracks + *(short *)race_index * 2)];

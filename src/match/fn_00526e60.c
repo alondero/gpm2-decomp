@@ -10,10 +10,10 @@ extern int network_mode;
 extern short focus_car;
 int team_car(int seat, int team);
 int wait_for_network(unsigned int timeout);
-int FUN_00508fc0(unsigned int type, void *data, size_t size, int param_4);
-int FUN_0050bb50(unsigned int team, int seat);
+int send_fast_packet(unsigned int type, void *data, size_t size, int param_4);
+int next_running_seat_after(unsigned int team, int seat);
 
-void FUN_00526e60(void)
+void choose_race_drivers(void)
 {
     unsigned char data [44];
     unsigned char *the_data;
@@ -30,7 +30,7 @@ void FUN_00526e60(void)
         for (team = 0; team < 0xd; team = team + 1) {
             other_seat = 2;
             for (c = 0; c < 3; c = c + 1) {
-                other_seat = FUN_0050bb50(team, other_seat);
+                other_seat = next_running_seat_after(team, other_seat);
                 if (other_seat == 2) {
                     gg = -1;
                 }
@@ -54,7 +54,7 @@ void FUN_00526e60(void)
                 *the_data = teams[team].race_driver[2];
                 the_data = the_data + 1;
             }
-            FUN_00508fc0(0x3b, data, 0x2a, 0);
+            send_fast_packet(0x3b, data, 0x2a, 0);
             wait_for_network(0x5dc);
         }
         focus_car = (short)car_2;

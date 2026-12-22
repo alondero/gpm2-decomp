@@ -11,9 +11,9 @@ extern int network_players;
 extern char DAT_00589f00[];
 extern char DAT_00589f1c[];
 extern int DAT_0069c8b4;
-extern int DAT_0069c8c0;
+extern int link_dialog;
 extern char link_team_player[];
-extern char DAT_0069c94c;
+extern char difficulty_choice;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -25,7 +25,7 @@ extern int list_link_teams();
 extern int FUN_0044d190();
 extern int show_message();
 extern int create_chat_window();
-extern int FUN_005072d0();
+extern int link_event();
 extern int show_waiting_notice();
 extern int no_action();
 extern int set_cursor();
@@ -90,7 +90,7 @@ void FUN_005391f0(int param_1)
         }
         send_link_teams();
         list_link_players();
-        list_link_teams(GetDlgItem(DAT_0069c8c0, 0x3f5));
+        list_link_teams(GetDlgItem(link_dialog, 0x3f5));
         return;
     case 2:
         _f.buffer++;
@@ -121,7 +121,7 @@ void FUN_005391f0(int param_1)
         sprintf((int)_f.text, (int)DAT_0071eb24, network_players);
         no_action((int)_f.text);
         link_players[*(int *)network_player].team = (char)_f.team;
-        link_players[*(int *)network_player].difficulty = DAT_0069c94c;
+        link_players[*(int *)network_player].difficulty = difficulty_choice;
         link_players[*(int *)network_player].connection = DAT_005487dc;
         link_players[*(int *)network_player].is_host = 0;
         sprintf((int)_f.text, "index=%d\tid=%ld", *(int *)network_player, DAT_005487dc);
@@ -133,7 +133,7 @@ void FUN_005391f0(int param_1)
         set_cursor(0x7f00);
         _f.data = 6;
         _f.local_d7 = *(char *)network_player;
-        _f.local_d6 = DAT_0069c94c;
+        _f.local_d6 = difficulty_choice;
         send_link_packet(0xfc, (int)&_f.data, 3);
         FUN_0044d190();
         return;
@@ -164,7 +164,7 @@ void FUN_005391f0(int param_1)
         return;
     default:
         _f.buffer++;
-        FUN_005072d0(_f.buffer, _f.buffer + 0x12);
+        link_event(_f.buffer, _f.buffer + 0x12);
         return;
     }
 }

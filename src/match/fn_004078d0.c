@@ -6,7 +6,7 @@ extern unsigned int timer_is_held;
 extern unsigned int _DAT_00715060;
 int restart_timer(int slot);
 
-void FUN_004078d0(void)
+void restart_timers(void)
 {
     if (timer_is_held != 0) {
         restart_timer(1);

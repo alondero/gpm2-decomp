@@ -64,7 +64,7 @@ unsigned int FUN_00411260(int season, unsigned int points);
 unsigned int FUN_004112b0(int season, unsigned int season_points);
 int FUN_004197a0(void);
 int FUN_00427330(int driver, unsigned int team, unsigned int seat, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
-int FUN_00430cf0(void);
+int clear_team_season(void);
 int FUN_00431000(void);
 int find_designer(int team);
 int find_engineer(int team);
@@ -73,9 +73,9 @@ int find_commercial_manager(int team);
 int find_driver(unsigned int team, unsigned int seat);
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 int book_payment(unsigned int team, int item, int amount);
-int FUN_004ab680(void);
-unsigned int FUN_004bf7b0(int team, int param_2);
-int FUN_004c0fd0(int team, int engine);
+int count_absent_teams(void);
+unsigned int replace_removed_part(int team, int component);
+int change_engine(int team, int engine);
 int add_event(unsigned char kind, unsigned char team, unsigned char next);
 unsigned char * newest_part(int team, int component);
 int FUN_004c9e00(void);
@@ -158,7 +158,7 @@ void FUN_004bc6b0(void)
             FUN_004e5330(team_7);
         }
     }
-    local_58 = FUN_004ab680();
+    local_58 = count_absent_teams();
     if ((2 < local_58) && ((rand() * 2) / 0x7fff == 0)) {
         memset(buffer_8, 0, 0xa8);
         for (team_7 = 0; team_7 < 0x4e; team_7 = team_7 + 1) {
@@ -277,7 +277,7 @@ void FUN_004bc6b0(void)
         sponsors[team_7].wealth = local_58;
     }
     FUN_00431000();
-    FUN_00430cf0();
+    clear_team_season();
     for (team_7 = 0; team_7 < 0xd; team_7 = team_7 + 1) {
         if (teams[team_7].control == 2) {
             continue;
@@ -405,7 +405,7 @@ void FUN_004bc6b0(void)
             teams[team_7].points = 0;
             local_58 = 0;
             for (component_k = 0; (int)component_k < 0x13; component_k = component_k + 1) {
-                if (FUN_004bf7b0(team_7, component_k) == 1) {
+                if (replace_removed_part(team_7, component_k) == 1) {
                     local_58 = 1;
                 }
             }
@@ -570,14 +570,14 @@ void FUN_004bc6b0(void)
     for (team_7 = 0; team_7 < 0xd; team_7 = team_7 + 1) {
         if (teams[team_7].engine_seasons <= 0) {
             if (teams[team_7].engine_races_left < 0x10) {
-                FUN_004c0fd0(team_7, teams[team_7].engine_races_left);
+                change_engine(team_7, teams[team_7].engine_races_left);
             }
             else if (teams[team_7].control == 0) {
                 if ((rand() * 10) / 0x7fff == 0) {
-                    FUN_004c0fd0(team_7, teams[team_7].quality);
+                    change_engine(team_7, teams[team_7].quality);
                 }
                 else {
-                    FUN_004c0fd0(team_7, teams[team_7].engine);
+                    change_engine(team_7, teams[team_7].engine);
                 }
             }
         }

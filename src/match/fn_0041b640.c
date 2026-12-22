@@ -3,7 +3,7 @@
 
 void FUN_0041d970();
 
-void FUN_0041b640()
+void draw_term_values()
 {
     int i;
 

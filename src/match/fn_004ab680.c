@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004ab680(void)
+int count_absent_teams(void)
 {
     int the_team;
     int the_result;

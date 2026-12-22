@@ -18,7 +18,7 @@ extern char DAT_00718708;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
 int add_icon_bar(void);
@@ -75,7 +75,7 @@ void show_sponsors_time_page(void)
             local_5c[the_count * 2], 0, 0, 8);
         add_control((&sponsor_order)[i], &DAT_00718708, local_5c[0x14] + 200, local_5c[0x15] - 2, 0,
             local_5c[the_count * 2 + 1], 0, 0, 0x10);
-        FUN_0044e980((&sponsor_order)[i], local_5c[0x14] + 0x46, local_5c[0x15], 0x82, 0x10);
+        add_press_hotspot((&sponsor_order)[i], local_5c[0x14] + 0x46, local_5c[0x15], 0x82, 0x10);
         the_count = the_count + 1;
     }
     add_icon_bar();

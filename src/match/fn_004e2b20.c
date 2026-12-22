@@ -5,16 +5,16 @@
 
 extern int unused_0;
 extern unsigned char DAT_005c948a;
-int FUN_0046d020(int first, int second);
+int ideal_centre_of_gravity(int team, int seat);
 
-unsigned int FUN_004e2b20(int team, int seat)
+unsigned int centre_of_gravity_error(int team, int seat)
 {
     int centre_of_gravity;
     int iVar2;
 
     if (0 < chassis[team][seat].ballast) {
         centre_of_gravity = chassis[team][seat].centre_of_gravity;
-        iVar2 = FUN_0046d020(team, seat);
+        iVar2 = ideal_centre_of_gravity(team, seat);
         if (centre_of_gravity < iVar2) {
             DAT_005c948a = 1;
             return 1;

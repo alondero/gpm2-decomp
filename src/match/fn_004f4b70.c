@@ -5,7 +5,7 @@
 
 int close_window(int window);
 
-void FUN_004f4b70(int kind)
+void close_windows_of_kind(int kind)
 {
     int window;
 

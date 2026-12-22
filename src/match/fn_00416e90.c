@@ -7,11 +7,11 @@ extern char staff_kind;
 int close_panel();
 int show_driver_offer_page();
 int show_area();
-int FUN_00502670();
+int finish_network_transfer();
 int start_network_transfer();
-int FUN_00509ed0();
+int wait_for_other_players();
 
-void FUN_00416e90()
+void open_driver_offer()
 {
     int header[6];
 
@@ -19,11 +19,11 @@ void FUN_00416e90()
     if (network_mode != 0) {
         close_panel(4);
         show_area(0, 0, 0x280, 0x1cc);
-        FUN_00509ed0();
+        wait_for_other_players();
         header[4] = 0x47;
         header[0] = staff_kind;
         header[2] = page_choice_1;
-        start_network_transfer(0xfe, 0, header, FUN_00502670);
+        start_network_transfer(0xfe, 0, header, finish_network_transfer);
     } else {
         show_driver_offer_page();
     }

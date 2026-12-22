@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern unsigned char DAT_00680380;
-extern unsigned char DAT_006b9560;
+extern unsigned char tick_cross_pictures;
 extern unsigned char team_logo;
 extern short player_team;
 extern int DAT_00718150;
@@ -21,7 +21,7 @@ void FUN_0047c8c0(unsigned int redraw)
     for (i = 0; i < 0x14; i = i + 1) {
         if ((&DAT_00680380)[i] == 0) {
             draw_picture(0, (&DAT_00718150)[i] - 4, (&DAT_007181a0)[i] - 2, 0x28, 0x24,
-                &DAT_006b9560);
+                &tick_cross_pictures);
         }
         if (teams[player_team].goods_state[i] != 0xff) {
             draw_picture(0, (&DAT_00718150)[i], (&DAT_007181a0)[i], 0x20, 0x20, &team_logo);

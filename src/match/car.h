@@ -52,7 +52,10 @@ struct car {
     unsigned char field_02a;            /* +0x02a */
     char unknown_02b;                   /* +0x02b */
     short field_02c;                    /* +0x02c */
-    char unknown_02e[48];               /* +0x02e */
+    short straight_speed[6];            /* +0x02e from straight_speeds (speed.h) */
+    short corner_speed[6];              /* +0x03a from corner_speeds */
+    short straight_speed_copy[6];       /* +0x046 set to the same values by FUN_0048a090 */
+    short corner_speed_copy[6];         /* +0x052 set to the same values by FUN_0048a090 */
     unsigned char pit_lap[4];           /* +0x05e planned stops; 0xff is unused */
     short lane_offset;                  /* +0x062 */
     short stop_counter;                 /* +0x064 ticks left in the pit stop */

@@ -8,7 +8,7 @@
 int contract_is_signed(int team, int role);
 unsigned int signed_person(int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
-int FUN_00452350(unsigned int engine);
+int count_engine_teams(unsigned int engine);
 
 unsigned int FUN_004523e0(int team, unsigned int engine)
 {
@@ -17,7 +17,7 @@ unsigned int FUN_004523e0(int team, unsigned int engine)
     int the_category;
     int the_flag;
 
-    the_category = FUN_00452350(engine);
+    the_category = count_engine_teams(engine);
     if (the_category > 4) {
         return 1;
     }

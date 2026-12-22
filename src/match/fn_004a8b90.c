@@ -6,7 +6,7 @@
 extern unsigned int page_choice_1;
 int find_driver(unsigned int team, unsigned int seat);
 int stop_time_limit(void);
-int FUN_004a3d80(void);
+int go_to_race(void);
 int car_is_legal(int team, int seat, unsigned int *problems);
 int clear_events(void);
 int add_event(unsigned char kind, unsigned char team, unsigned char next);
@@ -47,7 +47,7 @@ void FUN_004a8b90(void)
     if (local_8 != 0) {
         stop_time_limit();
         page_choice_1 = 0;
-        FUN_004a3d80();
+        go_to_race();
     }
     else {
         FUN_004c3d30();

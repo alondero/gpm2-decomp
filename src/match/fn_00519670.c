@@ -15,7 +15,7 @@ void dim_control();
 void show_race_results_page();
 void send_packet();
 void set_cursor();
-void FUN_00519760();
+void return_to_race_page();
 void open_two_cars_page();
 void send_link_lobby_packet();
 
@@ -37,7 +37,7 @@ void race_list_page_action(void)
         } else {
             load_file((int)DAT_0071c1f0, scratch_buffer, 0x5a68);
             send_link_lobby_packet();
-            FUN_00519760();
+            return_to_race_page();
         }
         break;
     }

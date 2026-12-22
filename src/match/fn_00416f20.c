@@ -8,8 +8,8 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char unsaved_changes;
-extern int DAT_006b742c;
-extern int DAT_006ba6e4;
+extern int letter_y;
+extern int offer_control_count;
 extern short player_team;
 extern int page_subject;
 extern char DAT_00715d08;
@@ -27,7 +27,7 @@ extern int control_count;
 extern char s_25000_00715d00[];
 int no_key_action(void);
 int ignore_key(void);
-int FUN_00417310(int team, int param_2);
+int driver_will_not_talk(int team, int driver);
 int draw_driver_offer_page(void);
 int driver_offer_page_action(void);
 int find_driver(unsigned int team, unsigned int seat);
@@ -44,7 +44,7 @@ void show_driver_offer_page(void)
     char text [152];
 
     driver = find_driver((int)player_team, page_choice_2) - 1;
-    DAT_006b742c = 0xf4;
+    letter_y = 0xf4;
     unsaved_changes = 1;
     if (page_context == 10) {
         open_page(draw_driver_offer_page, driver_offer_page_action, no_key_action);
@@ -78,10 +78,10 @@ void show_driver_offer_page(void)
     if ((player_team == page_subject) && (page_choice_2 == 2)) {
         add_control(4, &DAT_00715d30, 0x1e3, 0x164, 2, 100, 0, 3, 0);
     }
-    if (FUN_00417310((int)player_team, page_choice_1) != 0) {
+    if (driver_will_not_talk((int)player_team, page_choice_1) != 0) {
         add_control(1, &DAT_00715d34, 0x1e3, 0x195, 2, 0x6f, 0, 7, 0);
     }
     page_choice_3 = page_choice_2;
-    DAT_006ba6e4 = control_count;
+    offer_control_count = control_count;
     show_page(0);
 }

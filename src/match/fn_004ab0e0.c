@@ -10,7 +10,7 @@
 #include "team.h"
 
 extern int network_mode;
-extern short DAT_0061b262;
+extern short race_screen;
 extern char race_page_open;
 extern char text_buffer;
 extern char title_buffer;
@@ -35,7 +35,7 @@ void FUN_004ab0e0(void)
 
     enable_control(1, 1);
     set_cursor(0x7f00);
-    DAT_0061b262 = 5;
+    race_screen = 5;
     if (network_mode == 0) {
         add_system_menu();
     }

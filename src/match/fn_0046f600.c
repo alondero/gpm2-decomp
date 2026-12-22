@@ -3,11 +3,11 @@
 
 #include "control.h"
 
-extern unsigned int DAT_0068039c;
+extern unsigned int text_field_cursor;
 extern unsigned char page_text;
 extern unsigned int control_count;
 int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
-int FUN_0046f3a0(int control, unsigned int text_x, unsigned int text, unsigned int length);
+int draw_page_text_field(int control, unsigned int length, unsigned int text, unsigned int flags);
 int strcpy();
 
 void add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x,
@@ -25,6 +25,6 @@ void add_text_field(int left, int top, int right, int bottom, int text_y, unsign
     else {
         page_controls[control_count - 1].picture = text_y;
     }
-    FUN_0046f3a0(control_count - 1, text_x, text, length);
-    DAT_0068039c = 0;
+    draw_page_text_field(control_count - 1, text_x, text, length);
+    text_field_cursor = 0;
 }

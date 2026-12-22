@@ -8,7 +8,7 @@ extern int network_mode;
 extern short race_view_on;
 extern unsigned char session_type;
 extern int current_window;
-extern int FUN_004a1450();
+extern int draw_race_name_bar();
 extern int find_window();
 extern int redraw_whole_window();
 extern int FUN_004f7070();
@@ -29,7 +29,7 @@ void FUN_004f6bb0(int car, int param_2)
         if (windows[current_window].in_use != 0 && windows[current_window].handle != 0) {
             FUN_004f7070(car, param_2, 1);
             if (param_2 == 0) {
-                FUN_004a1450();
+                draw_race_name_bar();
                 redraw_whole_window();
             }
         }

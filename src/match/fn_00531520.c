@@ -4,9 +4,9 @@
 #include "car.h"
 
 int FUN_00531720();
-void FUN_00508fc0(int type, int data, int size, int param_4);
+void send_fast_packet(int type, int data, int size, int param_4);
 
-void FUN_00531520(int record)
+void send_team_cars(int record)
 {
     unsigned char *out_2;
     unsigned char the_buffer[152];
@@ -20,5 +20,5 @@ void FUN_00531520(int record)
         the_pos = (int)&cars[record * 3 + the_seat];
         out_2 = (unsigned char *)FUN_00531720(the_pos, out_2);
     }
-    FUN_00508fc0(0x3e, the_buffer, (int)out_2 - (int)the_buffer, 1);
+    send_fast_packet(0x3e, the_buffer, (int)out_2 - (int)the_buffer, 1);
 }

@@ -4,9 +4,9 @@
 extern int network_mode;
 extern short page_context;
 extern short race_index;
-extern char DAT_006b4710;
+extern char main_button_x;
 extern short DAT_006b4724;
-extern char DAT_006b472c;
+extern char main_button_y;
 extern short DAT_006b4740;
 extern char DAT_006b9550;
 extern unsigned char DAT_006ba645;
@@ -50,24 +50,24 @@ void show_main_page(void)
     open_page((void *)FUN_0040b2f0, (void *)FUN_0040b310, (void *)FUN_0040bc70);
     for (; i < 9; i = i + 1) {
         if ((unsigned char)(&DAT_00716fc0)[i] > 1) {
-            FUN_0044e780(i, (int)*(short *)(&DAT_006b4710 + i * 2),
-                (int)*(short *)(&DAT_006b472c + i * 2), 0x3c, 0x2c, i + 0x31);
+            FUN_0044e780(i, (int)*(short *)(&main_button_x + i * 2),
+                (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, i + 0x31);
         }
         else {
-            add_control(0, &DAT_00715428, (int)*(short *)(&DAT_006b4710 + i * 2),
-                (int)*(short *)(&DAT_006b472c + i * 2), 0, i + 0x31, 0, i * 2 + 1, 0
+            add_control(0, &DAT_00715428, (int)*(short *)(&main_button_x + i * 2),
+                (int)*(short *)(&main_button_y + i * 2), 0, i + 0x31, 0, i * 2 + 1, 0
                 );
         }
     }
     i = 9;
     if (1 < (unsigned char)(&DAT_00716fc0)[i]) {
-        FUN_0044e780(0xfffffffe, (int)*(short *)(&DAT_006b4710 + i * 2),
-            (int)*(short *)(&DAT_006b472c + i * 2), 0x3c, 0x2c, 0x3d);
+        FUN_0044e780(0xfffffffe, (int)*(short *)(&main_button_x + i * 2),
+            (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, 0x3d);
     }
     i = 10;
     if (1 < (unsigned char)(&DAT_00716fc0)[i]) {
-        FUN_0044e780(0xfffffffd, (int)*(short *)(&DAT_006b4710 + i * 2),
-            (int)*(short *)(&DAT_006b472c + i * 2), 0x3c, 0x2c, 0x2d);
+        FUN_0044e780(0xfffffffd, (int)*(short *)(&main_button_x + i * 2),
+            (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, 0x2d);
     }
     else {
         add_control(0, &DAT_0071542c, (int)DAT_006b4724, (int)DAT_006b4740, 0, 0x2d, 0, 0xfffffffb, 0);

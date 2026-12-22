@@ -7,7 +7,7 @@
 int book_payment(unsigned int team, int item, int amount);
 int FUN_004d1570(int team);
 
-void FUN_004c0fd0(int team, int engine)
+void change_engine(int team, int engine)
 {
     teams[team].older_engine = teams[team].previous_engine;
     teams[team].previous_engine = teams[team].engine;

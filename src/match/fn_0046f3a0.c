@@ -7,21 +7,21 @@ extern unsigned int text_field_left;
 extern unsigned int text_field_top;
 extern unsigned int text_field_right;
 extern unsigned int text_field_bottom;
-extern unsigned int DAT_006803b0;
-extern unsigned int DAT_006803b4;
-extern unsigned int DAT_006803bc;
-extern unsigned char DAT_006803c8;
-int FUN_00470430(char *text, unsigned int param_2);
+extern unsigned int text_field_text_x;
+extern unsigned int text_field_text_y;
+extern unsigned int text_field_length;
+extern unsigned char text_field_overtype;
+int draw_text_field(char *text, unsigned int flags);
 
-void FUN_0046f3a0(int control, unsigned int text_x, unsigned int text, unsigned int length)
+void draw_page_text_field(int control, unsigned int text_x, unsigned int text, unsigned int length)
 {
     text_field_left = page_controls[control].left;
     text_field_top = page_controls[control].top;
     text_field_right = page_controls[control].right;
     text_field_bottom = page_controls[control].bottom;
-    DAT_006803b0 = text_field_left + 5;
-    DAT_006803b4 = page_controls[control].picture;
-    DAT_006803bc = text_x;
-    DAT_006803c8 = 0;
-    FUN_00470430(text, length);
+    text_field_text_x = text_field_left + 5;
+    text_field_text_y = page_controls[control].picture;
+    text_field_length = text_x;
+    text_field_overtype = 0;
+    draw_text_field(text, length);
 }

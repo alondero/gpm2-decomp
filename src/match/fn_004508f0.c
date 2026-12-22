@@ -5,36 +5,36 @@
 #include <windows.h>
 #include "control.h"
 
-extern unsigned char DAT_00690a04;
-extern int DAT_00692f64;
-extern int DAT_00692f68;
-extern int DAT_00695ef4;
-extern int DAT_00695f0c;
-extern unsigned char DAT_006b4748;
+extern unsigned char page_has_icon_bar;
+extern int icon_label_x;
+extern int icon_label_y;
+extern int icon_at_mouse;
+extern int icon_label;
+extern unsigned char icon_bar_icons;
 extern unsigned char DAT_006b4757;
 extern int main_window;
 extern int control_count;
-extern int DAT_00717614;
+extern int icon_label_is_shown;
 extern int _DAT_006909f8;
-int FUN_0044e9c0(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_drag_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int control_under_mouse(void);
-int FUN_00450a70(void);
+int clear_icon_bar(void);
 
-void FUN_004508f0(int y, int param_2)
+void make_icon_bar(int y, int dimmed)
 {
     int control;
 
     control = 0;
-    DAT_00690a04 = 1;
-    FUN_00450a70();
+    page_has_icon_bar = 1;
+    clear_icon_bar();
     if (DAT_006b4757 == 1) {
-        while ((control < 10 && ((unsigned int)(unsigned char)(&DAT_006b4748)[control] != 0xfa))) {
-            FUN_0044e9c0((unsigned char)(&DAT_006b4748)[control] + 0xc9, control * 0x14, y, 0x14, 0x14);
+        while ((control < 10 && ((unsigned int)(unsigned char)(&icon_bar_icons)[control] != 0xfa))) {
+            add_drag_hotspot((unsigned char)(&icon_bar_icons)[control] + 0xc9, control * 0x14, y, 0x14, 0x14);
             page_controls[control_count - 1].pressed_picture =
-                (unsigned int)(unsigned char)(&DAT_006b4748)[control] * 2 + 1;
+                (unsigned int)(unsigned char)(&icon_bar_icons)[control] * 2 + 1;
             page_controls[control_count - 1].picture =
                 page_controls[control_count - 1].pressed_picture - 1;
-            if (param_2 != 0) {
+            if (dimmed != 0) {
                 page_controls[control_count - 1].flags =
                     page_controls[control_count - 1].flags | 2;
             }
@@ -42,13 +42,13 @@ void FUN_004508f0(int y, int param_2)
         }
         control = control_under_mouse();
         if ((control != 9999) && (200 < page_controls[control].value)) {
-            DAT_00695ef4 = page_controls[control].value - 0xc9;
-            DAT_00695f0c = DAT_00695ef4;
+            icon_at_mouse = page_controls[control].value - 0xc9;
+            icon_label = icon_at_mouse;
             _DAT_006909f8 = control;
             SetTimer(main_window, 0xc, 500, (TIMERPROC)0x0);
-            DAT_00692f64 = page_controls[control].left;
-            DAT_00692f68 = page_controls[control].top;
-            DAT_00717614 = 1;
+            icon_label_x = page_controls[control].left;
+            icon_label_y = page_controls[control].top;
+            icon_label_is_shown = 1;
         }
     }
 }

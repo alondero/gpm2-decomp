@@ -3,7 +3,7 @@
 
 extern signed char weather_now;
 
-int FUN_004d1cb0(int first, int second, int mode)
+int ideal_suspension(int first, int second, int mode)
 {
     int value;
 

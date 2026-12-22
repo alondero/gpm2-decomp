@@ -6,7 +6,7 @@
 extern unsigned char part_count;
 unsigned char * newest_part(int team, int component);
 
-int FUN_0045b510(int team, int component, int other_part)
+int part_rating(int team, int component, int other_part)
 {
     int the_result;
     int this_part;

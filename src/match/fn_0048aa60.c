@@ -6,7 +6,7 @@
 
 extern short DAT_00645ddc;
 extern short DAT_00647458;
-extern short *DAT_0066d1b0;
+extern short *track_write_point;
 extern unsigned int saved_screen;
 extern unsigned int framebuffer;
 int refresh_area(int x, int y, int width, int height);
@@ -41,10 +41,10 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             *(unsigned char *)(local_8 + saved_screen) = 0x10;
             *(unsigned char *)(local_8 + framebuffer) = 0xff;
             refresh_area(x, y, x + 2, y + 2);
-            *DAT_0066d1b0 = (unsigned short)x;
-            DAT_0066d1b0 = DAT_0066d1b0 + 1;
-            *DAT_0066d1b0 = (unsigned short)y;
-            DAT_0066d1b0 = DAT_0066d1b0 + 1;
+            *track_write_point = (unsigned short)x;
+            track_write_point = track_write_point + 1;
+            *track_write_point = (unsigned short)y;
+            track_write_point = track_write_point + 1;
             DAT_00647458++;
         }
         if (CELL_OK(*(unsigned char *)(local_8 - 1 + saved_screen))) {

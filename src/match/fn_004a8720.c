@@ -13,7 +13,7 @@ extern short DAT_0066d262;
 extern unsigned short race_flags;
 extern short season_tracks;
 extern short race_index;
-extern char DAT_006be700;
+extern char file_name_buffer;
 extern int main_window;
 extern int app_instance;
 extern int scratch_buffer;
@@ -36,11 +36,11 @@ void FUN_004a8720(void)
     else {
         track_number = (&season_tracks)[race_index] + 1;
     }
-    sprintf(&DAT_006be700, s_tracks_track_d_ttd_00718c18, (int)track_number);
-    if (load_file(&DAT_006be700, scratch_buffer, 0) == 0) {
+    sprintf(&file_name_buffer, s_tracks_track_d_ttd_00718c18, (int)track_number);
+    if (load_file(&file_name_buffer, scratch_buffer, 0) == 0) {
         track_number = 0x11;
     }
-    sprintf(&DAT_006be700, &DAT_00718c2c, (int)track_number);
+    sprintf(&file_name_buffer, &DAT_00718c2c, (int)track_number);
     _DAT_0066d3cc = 0;
     DAT_0066d262 = 0;
     _DAT_006514ce = 0;

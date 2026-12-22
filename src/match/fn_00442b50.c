@@ -4,7 +4,7 @@
 #include "track.h"
 
 extern short page_context;
-extern unsigned char DAT_006973d8;
+extern unsigned char chosen_circuit;
 extern char season_tracks[];
 extern char text_buffer[];
 extern short player_team;
@@ -20,8 +20,8 @@ extern char DAT_007171cc[];
 extern char DAT_007171d0[];
 extern char DAT_007171d4[];
 extern char country_names[];
-extern int FUN_00443160();
-extern int FUN_00443340();
+extern int cost_of_testing();
+extern int draw_shaded_text();
 extern int show_area();
 extern int FUN_004a6290();
 extern int prefixed_money_text();
@@ -47,18 +47,18 @@ void FUN_00442b50(int redraw)
     int the_track;
     char text[132];
 
-    the_track = DAT_006973d8;
+    the_track = chosen_circuit;
     local_1 = the_track % 5 * 0x51 + 0x21;
     local_2 = (the_track / 5 & 3) * 0x64 + 0x32;
     amount_5 = 0;
     k = 0x66;
     text_colour = 0xb;
     k += 0x20;
-    FUN_00443340((int)(tracks[the_track].name), 0x1f4, k, 0x6a, 0x700);
+    draw_shaded_text((int)(tracks[the_track].name), 0x1f4, k, 0x6a, 0x700);
     k += 0x20;
-    FUN_00443340(*(int *)(country_names + tracks[the_track].country * 4), 0x1f4, k, 0x6a, 0x700);
+    draw_shaded_text(*(int *)(country_names + tracks[the_track].country * 4), 0x1f4, k, 0x6a, 0x700);
     k += 0x20;
-    FUN_00443340((int)(tracks[the_track].last_winner), 0x1f4, k, 0x6a, 0x700);
+    draw_shaded_text((int)(tracks[the_track].last_winner), 0x1f4, k, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     text_4 = (int)text_buffer;
     if (strncmp((int)(tracks[the_track].qualifying_record_driver), text_4, 0xa) != 0) {
@@ -68,16 +68,16 @@ void FUN_00442b50(int redraw)
         strcpy((int)text, "----");
     }
     k += 0x20;
-    FUN_00443340((int)text, 0x1f4, k, 0x6a, 0x700);
+    draw_shaded_text((int)text, 0x1f4, k, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     text_5 = (int)text_buffer;
     if (strncmp((int)(tracks[the_track].lap_record_driver), text_5, 0xa) != 0) {
         k += 0x10;
-        FUN_00443340((int)(tracks[the_track].qualifying_record_driver), 0x1f4, k, 0x6a, 0x700);
+        draw_shaded_text((int)(tracks[the_track].qualifying_record_driver), 0x1f4, k, 0x6a, 0x700);
     }
     else {
         k += 0x10;
-        FUN_00443340((int)DAT_007171a0, 0x1f4, k, 0x6a, 0x700);
+        draw_shaded_text((int)DAT_007171a0, 0x1f4, k, 0x6a, 0x700);
     }
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     text_6 = (int)text_buffer;
@@ -88,16 +88,16 @@ void FUN_00442b50(int redraw)
         strcpy((int)text, (int)DAT_007171b8);
     }
     k += 0x20;
-    FUN_00443340((int)text, 0x1f4, k, 0x6a, 0x700);
+    draw_shaded_text((int)text, 0x1f4, k, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     text_7 = (int)text_buffer;
     if (strncmp((int)(tracks[the_track].lap_record_driver), text_7, 0xa) != 0) {
         k += 0x10;
-        FUN_00443340((int)(tracks[the_track].lap_record_driver), 0x1f4, k, 0x6a, 0x700);
+        draw_shaded_text((int)(tracks[the_track].lap_record_driver), 0x1f4, k, 0x6a, 0x700);
     }
     else {
         k += 0x10;
-        FUN_00443340((int)DAT_007171c0, 0x1f4, k, 0x6a, 0x700);
+        draw_shaded_text((int)DAT_007171c0, 0x1f4, k, 0x6a, 0x700);
     }
     if (page_context == 0) {
         for (j = 0; j < 0x10; j++) {
@@ -107,7 +107,7 @@ void FUN_00442b50(int redraw)
         FUN_004a6290((int)DAT_007171c8, amount_5, 0x1f4, k, 0x6a, 0x700);
     }
     else {
-        amount_6 = FUN_00443160(player_team, DAT_006973d8);
+        amount_6 = cost_of_testing(player_team, chosen_circuit);
         LoadStringA(app_instance, 0x129a, (int)text_buffer, 0xff);
         format_2 = (int)text_buffer;
         sprintf((int)text, format_2, prefixed_money_text((int)DAT_007171d0, amount_6), FUN_004a6420((int)DAT_007171cc, 0x7d0));

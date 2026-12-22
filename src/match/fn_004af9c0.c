@@ -20,7 +20,7 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int DAT_0054df34;
+extern int prefers_two_cars_page;
 extern int network_players;
 extern int network_mode;
 extern char last_grand_prix;
@@ -35,7 +35,7 @@ extern char session_type;
 extern char DAT_0066e540;
 extern char shown_cars;
 extern short two_cars_view_on;
-extern char DAT_0069ced0;
+extern char engine_capacity;
 extern short season_tracks;
 extern char team_names;
 extern short race_index;
@@ -44,7 +44,7 @@ extern char DAT_006b2cd0;
 extern char player_team;
 extern char DAT_00716118;
 extern char DAT_0071ac6c;
-int FUN_00430c60(void);
+int set_engine_acceleration(void);
 int memset();
 int strcpy();
 
@@ -57,7 +57,7 @@ unsigned int FUN_004af9c0(HFILE file)
     _lread(file, this_buffer, 2);
     _lread(file, buffer, 2);
     _lread(file, &DAT_00716118, 0x132);
-    _lread(file, &DAT_0069ced0, 0x60);
+    _lread(file, &engine_capacity, 0x60);
     _lread(file, &player_team, 2);
     _lread(file, &last_grand_prix, 0x14);
     _lread(file, &sponsors[0], 0x2a4);
@@ -95,8 +95,8 @@ unsigned int FUN_004af9c0(HFILE file)
     }
     _lread(file, &session_type, 1);
     current_track = tracks[(short)(&season_tracks)[race_index]];
-    DAT_0054df34 = (int)two_cars_view_on;
-    FUN_00430c60();
+    prefers_two_cars_page = (int)two_cars_view_on;
+    set_engine_acceleration();
     if (network_mode != 0) {
         for (team = 0; team < (&network_players)[0]; team = 1 + team) {
             strcpy(((char *)&link_players[team]) + 4,

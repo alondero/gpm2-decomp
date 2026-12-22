@@ -10,7 +10,7 @@ extern int DAT_0054e12c;
 extern int DAT_0054e138;
 extern int network_player;
 extern int network_mode;
-extern int DAT_00589fdc;
+extern int setup_is_for_testing;
 extern char DAT_0058abc0[];
 extern int DAT_00638ba8;
 extern short focus_car;
@@ -47,16 +47,16 @@ extern int load_driver_aids_page();
 extern int load_car_setup_page();
 extern int team_car();
 extern int send_packet();
-extern int FUN_0050bb50();
-extern int FUN_005135d0();
+extern int next_running_seat_after();
+extern int open_pit_stops_page();
 extern int FUN_005144a0();
-extern int FUN_005146b0();
+extern int draw_driver_comments();
 extern int FUN_00514a50();
-extern int FUN_00514b30();
+extern int draw_tyre_sets();
 extern int FUN_00516460();
 extern int FUN_00516750();
 extern int FUN_00516bb0();
-extern int FUN_00516ca0();
+extern int reset_tyre_pressure();
 extern int show_pit_repair_panel();
 extern int show_driver_orders_panel();
 extern int add_system_menu();
@@ -191,7 +191,7 @@ void pit_stops_page_action(void)
         cars[page_choice_3].fuel_laps = atoi((int)(page_text + 0x96));
         cars[page_choice_3].fuel_to_add = 0;
         FUN_00516750(page_choice_1);
-        FUN_005135d0(page_choice_1, FUN_0050bb50(page_choice_1, page_choice_2), page_choice_2 == 0 ? 1 : 0);
+        open_pit_stops_page(page_choice_1, next_running_seat_after(page_choice_1, page_choice_2), page_choice_2 == 0 ? 1 : 0);
         return;
     case 3:
     case 4:
@@ -265,7 +265,7 @@ void pit_stops_page_action(void)
                 cars[page_choice_3].field_52c = 6;
                 cars[page_choice_3].field_52d = 0;
                 cars[page_choice_3].field_52e = 0x64;
-                FUN_00516ca0(page_choice_3);
+                reset_tyre_pressure(page_choice_3);
             }
             if ((*(unsigned char *)((active_control - 6) * 3 + page_choice_3 * 0x606 + DAT_00638ba8 + 0x517) == 0 || *(char *)((active_control - 6) * 3 + page_choice_3 * 0x606 + DAT_00638ba8 + 0x519) == 0x64) && active_control != 0xd) {
                 DAT_0054e138 = active_control - 6;
@@ -281,9 +281,9 @@ void pit_stops_page_action(void)
             }
             else {
                 cars[page_choice_3].tyre_set = active_control - 6;
-                FUN_00516ca0(page_choice_3);
-                FUN_00514b30(1);
-                FUN_005146b0(1);
+                reset_tyre_pressure(page_choice_3);
+                draw_tyre_sets(1);
+                draw_driver_comments(1);
             }
         }
         return;
@@ -315,7 +315,7 @@ void pit_stops_page_action(void)
                 load_externals_page();
                 break;
             case 0x1b:
-                DAT_00589fdc = 0;
+                setup_is_for_testing = 0;
                 load_car_setup_page();
                 break;
             case 0x1a:

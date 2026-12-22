@@ -10,7 +10,7 @@
 #undef WinGCreateDC
 #undef WinGRecommendDIBFormat
 
-extern unsigned int DAT_00717604;
+extern unsigned int old_bitmap;
 int __stdcall WinGCreateBitmap(int, int, int);
 int __stdcall WinGCreateDC(void);
 int __stdcall WinGRecommendDIBFormat(int);
@@ -31,7 +31,7 @@ HDC FUN_0044dfc0(void)
     if (dc_2 != (HDC)0x0) {
         j = (HGDIOBJ)WinGCreateBitmap(dc_2, this_bitmap_info, local_2);
         if (j != (HGDIOBJ)0x0) {
-            DAT_00717604 = SelectObject(dc_2, j);
+            old_bitmap = SelectObject(dc_2, j);
         }
         else {
             DeleteDC(dc_2);

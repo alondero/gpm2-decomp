@@ -11,7 +11,7 @@ extern int last_split_passed();
 extern int split_time();
 extern int memcpy();
 
-int FUN_00522750(int param_1, int car, int other_car)
+int gap_between_cars(int param_1, int car, int other_car)
 {
 #pragma pack(push, 1)
     struct {

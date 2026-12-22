@@ -22,13 +22,13 @@ extern int FUN_005092d0(char);
 extern int FUN_00509370(char);
 extern int FUN_005093a0();
 extern int log_network_text();
-extern int FUN_00509ed0();
+extern int wait_for_other_players();
 extern int __fastcall FUN_0053a1d0(int, int, int);
 extern int memcpy();
 
-void FUN_00509060(char param_1, int param_2)
+void write_link_packet(char kind, int size)
 {
-    unsigned char local_1;
+    unsigned char the_size;
     int local_2;
     unsigned int local_c;
 
@@ -38,62 +38,62 @@ void FUN_00509060(char param_1, int param_2)
     else {
         DAT_0057b2fe = 0;
         DAT_0055dba8 = (int)DAT_00541ea8;
-        switch (param_1) {
+        switch (kind) {
         case 1:
         case 7:
         case 0xa:
             (*(int (__fastcall *)(int))*(int *)(local_2 + 0x54))(local_2);
-            local_1 = 5;
+            the_size = 5;
             DAT_0055d410 = DAT_0071b984;
             break;
         case 4:
             log_network_text((int)DAT_0071bce8);
             (*(int (__fastcall *)(int))*(int *)(local_2 + 0x54))(local_2);
-            local_1 = 0x20;
+            the_size = 0x20;
             DAT_0055d410 = (int)DAT_0055dc20;
             DAT_0071b990 = 1;
-            FUN_00509ed0();
+            wait_for_other_players();
             break;
         case 2:
             (*(int (__fastcall *)(int))*(int *)(local_2 + 0x54))(local_2);
             memcpy((int)DAT_0057b4a0, (int)DAT_0057b2a0, 0x12);
             memcpy((int)(DAT_0057b4a0 + 0x12), DAT_0054e8c8, DAT_0057b2a6);
-            local_1 = DAT_0057b2a6 + 0x12;
+            the_size = DAT_0057b2a6 + 0x12;
             DAT_0055d410 = (int)DAT_0057b4a0;
             break;
         case 3:
             (*(int (__fastcall *)(int))*(int *)(local_2 + 0x54))(local_2);
-            if (param_2 == 0x63) {
-                local_1 = 1;
-                DAT_0055d410 = (int)&local_1;
+            if (size == 0x63) {
+                the_size = 1;
+                DAT_0055d410 = (int)&the_size;
             }
             else {
-                local_1 = 0x78;
-                DAT_0055d410 = (int)(DAT_0054e9b0 + param_2 * 0x78);
+                the_size = 0x78;
+                DAT_0055d410 = (int)(DAT_0054e9b0 + size * 0x78);
             }
             break;
         case 5:
         case 6:
             (*(int (__fastcall *)(int))*(int *)(local_2 + 0x54))(local_2);
-            local_1 = (char)param_2;
+            the_size = (char)size;
             DAT_0055d410 = (int)DAT_0057b4a0;
             break;
         default:
-            local_1 = 1;
-            DAT_0055d410 = (int)&local_1;
+            the_size = 1;
+            DAT_0055d410 = (int)&the_size;
             break;
         }
         FUN_00509370(0);
         FUN_00509370(0);
         FUN_00509370(0);
-        FUN_00509370(param_2);
-        FUN_00509370(param_1);
-        FUN_005093a0(local_1, DAT_0055d410);
+        FUN_00509370(size);
+        FUN_00509370(kind);
+        FUN_005093a0(the_size, DAT_0055d410);
         *(char *)DAT_00541ea8 = DAT_0057b2fe;
         local_c = FUN_0053a1d0((unsigned char)DAT_0057b2fe, 0, (int)DAT_00541ea8) & 0xffff;
         DAT_00541eaa = (char)local_c;
         *(unsigned int *)&local_c >>= 8;
         DAT_00541ea9 = (char)local_c;
-        FUN_005092d0(param_1);
+        FUN_005092d0(kind);
     }
 }

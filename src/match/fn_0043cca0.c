@@ -14,7 +14,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int count_human_teams(void);
-int FUN_004ab680(void);
+int count_absent_teams(void);
 
 void FUN_0043cca0(int y, int team)
 {
@@ -47,7 +47,7 @@ void FUN_0043cca0(int y, int team)
             }
         }
         if (teams[team].control == 2) {
-            if (FUN_004ab680() >= 4) {
+            if (count_absent_teams() >= 4) {
                 teams[team].control = 0;
             }
         }

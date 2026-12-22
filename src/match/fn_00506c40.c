@@ -13,19 +13,19 @@ extern int DAT_0055dc00;
 extern char DAT_0056c6b0[];
 extern int DAT_0056c6c8;
 extern int DAT_0056c6cc;
-extern int DAT_0057b294;
+extern int packet_count;
 extern char DAT_0057b2a0[];
 extern int link_window;
 extern int link_app;
 extern int network_player;
 extern int network_players;
 extern int network_mode;
-extern int DAT_0057b2f6;
-extern int DAT_0071b944;
+extern int link_packet_handler;
+extern int link_is_blocked;
 extern int DAT_0071b9e0;
 struct block_18 { char bytes[18]; };
 struct block_132 { char bytes[132]; };
-extern int FUN_005072d0();
+extern int link_event();
 extern int FUN_005080d0();
 extern int no_action();
 extern int send_direct_play();
@@ -73,7 +73,7 @@ int send_packet(int type, int param_2, int target, int flags, int data)
 #pragma pack(pop)
 
     _f.local_24 = link_window;
-    if (DAT_0071b944 == 0 && network_mode == 1) {
+    if (link_is_blocked == 0 && network_mode == 1) {
         return 0;
     }
     if (DAT_0071b9e0 == 0) {
@@ -92,7 +92,7 @@ LAB_00506c8e:
                 return 0;
             }
         }
-        if (param_2 == 2 && DAT_0057b294 > 0x1e) {
+        if (param_2 == 2 && packet_count > 0x1e) {
             return 0;
         }
     }
@@ -215,7 +215,7 @@ LAB_00506c8e:
         if (((&network_player)[0] + 0) == _f.i) {
             if (target != 0xfe) {
                 no_action("Self-Process msg:");
-                FUN_005072d0((int)&_f.buffer, _f.lparam);
+                link_event((int)&_f.buffer, _f.lparam);
             }
         }
         else {
@@ -245,7 +245,7 @@ LAB_00506c8e:
                 else {
                     _f.local_62 = 0;
                 }
-                (*(int (*)())DAT_0057b2f6)((int)&_f.local_6c, 0);
+                (*(int (*)())link_packet_handler)((int)&_f.local_6c, 0);
             }
             else {
                 no_action("Failed to DPlaySend");

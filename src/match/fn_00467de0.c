@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "control.h"
 
-extern int DAT_00589fdc;
+extern int setup_is_for_testing;
 extern short page_context;
 extern unsigned char DAT_00681190;
 extern int page_choice_1;
@@ -80,7 +80,7 @@ void car_report_page_action(void)
             }
             break;
         case 4:
-            DAT_00589fdc = 0;
+            setup_is_for_testing = 0;
             page_choice_1 = (int)player_team;
             load_car_setup_page();
             break;

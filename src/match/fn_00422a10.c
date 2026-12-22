@@ -7,8 +7,8 @@
 extern short page_context;
 extern char page_text[];
 extern int page_choice_1;
-extern int DAT_006b7420;
-extern int DAT_006b7578;
+extern int letter_staff_kind;
+extern int letter_subject;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -160,19 +160,19 @@ void staff_offer_page_action(void)
         if (the_letter_number != 0) {
             FUN_00424d80(the_letter_number, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
             if (the_letter_number == 0x48) {
-                DAT_006b7420 = staff_kind;
+                letter_staff_kind = staff_kind;
                 switch (staff_kind) {
                 case 4:
-                    DAT_006b7578 = (char)designers[page_choice_1].team;
+                    letter_subject = (char)designers[page_choice_1].team;
                     break;
                 case 5:
-                    DAT_006b7578 = (char)engineers[page_choice_1].team;
+                    letter_subject = (char)engineers[page_choice_1].team;
                     break;
                 case 6:
-                    DAT_006b7578 = (char)mechanics[page_choice_1].team;
+                    letter_subject = (char)mechanics[page_choice_1].team;
                     break;
                 case 7:
-                    DAT_006b7578 = (char)commercial_managers[page_choice_1].team;
+                    letter_subject = (char)commercial_managers[page_choice_1].team;
                     break;
                 }
                 show_illegal_car_letter_page(the_letter_number);

@@ -22,7 +22,7 @@ int restore_area(int x, int y, int width, int height);
 int FUN_00514f50(int compound);
 int sprintf();
 
-void FUN_00514b30(int redraw)
+void draw_tyre_sets(int redraw)
 {
     int text_8;
     int text_7;

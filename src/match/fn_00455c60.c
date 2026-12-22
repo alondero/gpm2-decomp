@@ -6,7 +6,7 @@
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 
-void FUN_00455c60(void)
+void set_default_gears(void)
 {
     int divisor;
     int index;

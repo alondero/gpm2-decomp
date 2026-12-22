@@ -25,7 +25,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(int flags);
 int icon_bar_action(void);
 int next_event(void);
-int FUN_004ef350();
+int leave_supplier_pages();
 int FUN_004f1c60(unsigned char fuel_supplier);
 int show_supplier_offer_panel(unsigned int param_1);
 int sprintf();
@@ -67,7 +67,7 @@ void fuel_contract_page_action(void)
             next_event();
         }
         else {
-            FUN_004ef350();
+            leave_supplier_pages();
         }
         break;
     default:

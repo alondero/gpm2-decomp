@@ -4,7 +4,7 @@
 extern int page_choice_1;
 void load_backdrop();
 void draw_page_background();
-void FUN_00519640();
+void draw_race_flag();
 void FUN_005197b0();
 void FUN_0051a3e0();
 void FUN_0051ae30();
@@ -17,17 +17,17 @@ void draw_race_list_page(void)
     switch (page_choice_1) {
     case 0:
         load_backdrop("lastpos.pcx", 4);
-        FUN_00519640();
+        draw_race_flag();
         FUN_005197b0();
         break;
     case 1:
         load_backdrop("lastrace.pcx", 4);
-        FUN_00519640();
+        draw_race_flag();
         FUN_0051a3e0();
         break;
     case 3:
         load_backdrop("lastlap.pcx", 4);
-        FUN_00519640();
+        draw_race_flag();
         FUN_0051ae30();
         break;
     case 5:
@@ -43,7 +43,7 @@ void draw_race_list_page(void)
     default:
         load_backdrop("lastrace.pcx", 4);
         draw_page_background(0x22);
-        FUN_00519640();
+        draw_race_flag();
         break;
     }
 }

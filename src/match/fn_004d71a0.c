@@ -3,7 +3,7 @@
 
 int show_main_page();
 
-void FUN_004d71a0()
+void leave_office_pages()
 {
     show_main_page();
 }

@@ -5,7 +5,7 @@ extern int control_count;
 extern char DAT_00692f70[];
 void add_hotspot();
 
-void FUN_0044e980(int value, int x, int y, int width, int height)
+void add_press_hotspot(int value, int x, int y, int width, int height)
 {
     add_hotspot(value, x, y, width, height);
     *(int *)&DAT_00692f70[(control_count - 1) * 64] = 9;

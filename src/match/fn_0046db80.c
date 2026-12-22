@@ -16,7 +16,7 @@ unsigned char * money_text(unsigned int amount);
 unsigned char * money_text_2(unsigned int amount);
 int sprintf();
 
-unsigned int FUN_0046db80(int team, int work, unsigned int amount)
+unsigned int can_refit_car(int team, int work, unsigned int amount)
 {
     char *this_second;
     char text_9[200];

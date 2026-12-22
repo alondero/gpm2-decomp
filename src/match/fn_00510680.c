@@ -22,7 +22,7 @@ extern char DAT_0066dc4c[];
 extern int DAT_0067dbd0;
 extern char DAT_0069cbb0[];
 extern int FUN_004a0930();
-extern int FUN_00522da0();
+extern int add_race_time();
 
 void FUN_00510680(void)
 {
@@ -135,6 +135,6 @@ void FUN_00510680(void)
             cars[car_2].race_fraction = race_times[car_2].fraction;
             race_results[the_car].fraction = cars[car_2].race_fraction;
         }
-        FUN_00522da0((int)DAT_0069cbb0, car_2, cars[car_2].race_hours, cars[car_2].race_minutes, cars[car_2].race_seconds, cars[car_2].race_fraction, cars[car_2].lap);
+        add_race_time((int)DAT_0069cbb0, car_2, cars[car_2].race_hours, cars[car_2].race_minutes, cars[car_2].race_seconds, cars[car_2].race_fraction, cars[car_2].lap);
     }
 }

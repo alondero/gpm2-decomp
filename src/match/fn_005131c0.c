@@ -10,7 +10,7 @@ extern short two_cars_view_on;
 extern unsigned char race_page_open;
 int palette_is_black();
 void FUN_004a20c0(void (*param_1)(), int param_2);
-void FUN_00513600(int team, int seat, int param_3);
+void choose_pit_car(int team, int seat, int context);
 void show_pit_stops_page();
 void FUN_00516460();
 
@@ -25,7 +25,7 @@ void show_pit_stops(int player, int a, int b)
     if (team_transport[player].flags & 1) {
         FUN_00516460();
     } else {
-        FUN_00513600(player, a, b);
+        choose_pit_car(player, a, b);
         if (palette_is_black() != 0) {
             FUN_004a20c0(show_pit_stops_page, 0);
         } else {

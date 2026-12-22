@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00481230.
 
-int FUN_0052c510();
+int draw_weather_button();
 
-void FUN_00481230(int a1)
+void refresh_weather_button(int a1)
 {
-    FUN_0052c510(1, a1);
+    draw_weather_button(1, a1);
 }

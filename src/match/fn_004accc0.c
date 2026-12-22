@@ -3,7 +3,7 @@
 
 typedef int code();
 
-extern short DAT_0061b262;
+extern short race_screen;
 extern short race_team;
 extern unsigned int DAT_00651108;
 extern short race_view_on;
@@ -41,7 +41,7 @@ int FUN_004ab0e0(void);
 int close_windows(void);
 int FUN_0050b0c0();
 int show_start_lights_page(void);
-int FUN_0050bd90();
+int focus_on_players();
 int show_pit_stops(int team, int seat, int b);
 int load_race_pictures();
 int remove_system_menu();
@@ -57,8 +57,8 @@ void FUN_004accc0(void)
         FUN_00489800();
         FUN_004815c0(1);
         DAT_00651108 = 0;
-        FUN_0050bd90();
-        switch(DAT_0061b262) {
+        focus_on_players();
+        switch(race_screen) {
         case 1:
             show_start_lights_page();
             break;

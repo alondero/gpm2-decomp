@@ -9,7 +9,7 @@
 #include "team.h"
 
 extern int network_players;
-extern unsigned int DAT_0069c8c0;
+extern unsigned int link_dialog;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
@@ -24,7 +24,7 @@ void list_link_players(void)
     int mm;
     char lparam_2[200];
 
-    handle = DAT_0069c8c0;
+    handle = link_dialog;
     SendMessageA(GetDlgItem(handle, 0x3f4), 0x184, 0, 0);
     for (h = 1; (&network_players)[0] > h; h = h + 1) {
         LoadStringA(app_instance, 0x3e95, &text_buffer, 0xff);

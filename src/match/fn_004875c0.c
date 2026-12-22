@@ -21,7 +21,7 @@ int draw_race_buttons(unsigned int param_1, int redraw);
 int race_timer(void);
 int FUN_0049de50(void);
 int set_session_started(int param_1);
-int FUN_0051eff0(void);
+int stall_cars(void);
 int FUN_0051f690(void);
 
 void start_race_clock(void)
@@ -35,14 +35,14 @@ void start_race_clock(void)
             FUN_0049de50();
             if (session_started == 0) {
                 FUN_0051f690();
-                FUN_0051eff0();
+                stall_cars();
                 first_finisher = 0xffff;
                 DAT_0065123c = 0;
             }
         }
         if ((session_type == 4) && ((&session_started)[0] == 0)) {
             DAT_0065123c = 0;
-            FUN_0051eff0();
+            stall_cars();
         }
         if ((session_type == 2) && (session_started == 0)) {
             DAT_0065123c = 0;

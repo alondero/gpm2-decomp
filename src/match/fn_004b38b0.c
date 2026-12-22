@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b38b0.
 
-extern unsigned short DAT_007191f4;
-int FUN_004b38f0(void);
+extern unsigned short music_device;
+int stop_music_device(void);
 int __stdcall mciSendCommandA(int, int, int, int);
 
 void stop_wave(void)
 {
-    FUN_004b38f0();
-    if (DAT_007191f4 != 0) {
-        mciSendCommandA((unsigned int)DAT_007191f4, 0x804, 2, 0);
-        DAT_007191f4 = 0;
+    stop_music_device();
+    if (music_device != 0) {
+        mciSendCommandA((unsigned int)music_device, 0x804, 2, 0);
+        music_device = 0;
     }
 }

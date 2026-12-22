@@ -16,7 +16,7 @@ int close_panel();
 int find_mechanic();
 int dim_control();
 int find_control();
-int FUN_005146b0();
+int draw_driver_comments();
 
 void pit_repair_panel_action(void)
 {
@@ -34,7 +34,7 @@ void pit_repair_panel_action(void)
     close_panel(0);
     if (changed != 0) {
         DAT_0071be90 = -1;
-        FUN_005146b0(1);
+        draw_driver_comments(1);
         dim_control(find_control(0xc), 1);
         DAT_0067d828 = 1;
     }

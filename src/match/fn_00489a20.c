@@ -5,12 +5,12 @@
 #include "chassis.h"
 
 extern char DAT_00718770[];
-extern int FUN_004568d0();
+extern int percentage_of_race();
 
 int FUN_00489a20(int car)
 {
     int the_result;
 
-    the_result = FUN_004568d0(*(unsigned char *)(DAT_00718770 + chassis[cars[car].team][cars[car].seat].part[10]));
+    the_result = percentage_of_race(*(unsigned char *)(DAT_00718770 + chassis[cars[car].team][cars[car].seat].part[10]));
     return the_result;
 }

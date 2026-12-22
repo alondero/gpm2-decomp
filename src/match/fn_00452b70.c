@@ -3,13 +3,13 @@
 
 #include "team.h"
 
-extern unsigned int DAT_0068040c;
+extern unsigned int kept_choice;
 extern unsigned int page_choice_2;
 extern unsigned int page_subject;
 extern unsigned int panel_control;
 int close_panel(unsigned char flags);
 int show_page(unsigned int flags);
-int FUN_00452f10(unsigned int engine, int redraw);
+int draw_engine_row(unsigned int engine, int redraw);
 
 void engine_suppliers_panel_action(void)
 {
@@ -18,7 +18,7 @@ void engine_suppliers_panel_action(void)
 
     switch(panel_control) {
     case 1:
-        page_subject = DAT_0068040c;
+        page_subject = kept_choice;
         close_panel(0);
         break;
     case 0:
@@ -37,8 +37,8 @@ void engine_suppliers_panel_action(void)
     default:
         old_3 = page_subject;
         page_subject = panel_control - 2;
-        FUN_00452f10(old_3, 1);
-        FUN_00452f10(page_subject, 1);
+        draw_engine_row(old_3, 1);
+        draw_engine_row(page_subject, 1);
         break;
     }
 }

@@ -7,13 +7,13 @@
 #undef mciSendCommandA
 
 extern unsigned int DAT_0061b230;
-extern unsigned int DAT_0061b23c;
-extern unsigned int DAT_0061b258;
+extern unsigned int sound_is_playing;
+extern unsigned int restart_sound;
 extern unsigned short game_options;
-extern unsigned short DAT_007191f4;
+extern unsigned short music_device;
 extern char s_play_fx_sample_007193b0[];
 int FUN_004b3690(unsigned int param_1, LPCSTR name);
-int FUN_004b81e0(void);
+int pause_for_sound(void);
 int __stdcall mciSendCommandA(int, int, int, int);
 
 void FUN_004b2de0(unsigned int name, int param_2)
@@ -24,17 +24,17 @@ void FUN_004b2de0(unsigned int name, int param_2)
     int pad_low;
 
     if ((game_options & 2) != 0) {
-        if (DAT_0061b23c != 0) {
+        if (sound_is_playing != 0) {
             param_2 = 1;
         }
         else {
             param_2 = 0;
         }
         command_2 = 2;
-        mciSendCommandA((unsigned int)DAT_007191f4, 0x814, 2, 0);
+        mciSendCommandA((unsigned int)music_device, 0x814, 2, 0);
         DAT_0061b230 = the_result;
-        DAT_0061b258 = 1;
-        FUN_004b81e0(s_play_fx_sample_007193b0);
+        restart_sound = 1;
+        pause_for_sound(s_play_fx_sample_007193b0);
         FUN_004b3690(param_2, name);
     }
 }

@@ -13,15 +13,15 @@
 extern int network_player;
 extern int network_mode;
 extern int current_music;
-extern int DAT_0061b258;
-extern short DAT_0061b262;
+extern int restart_sound;
+extern short race_screen;
 extern unsigned int DAT_00638ba8;
 extern short focus_car;
 extern char DAT_00645d10;
 extern char DAT_00645d11;
 extern char DAT_00645d12;
 extern char DAT_0066d1cd;
-extern short DAT_0066d264;
+extern short helicopter_view_on;
 extern char target_weather;
 extern unsigned char session_type;
 extern short race_flags;
@@ -52,25 +52,25 @@ int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler)
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int add_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
 int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int disable_control(int control);
 int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int FUN_00480d60(void);
-int FUN_00481050(void);
+int follow_music_options(void);
 int draw_race_page(void);
 int FUN_00481810(int redraw);
 int race_page_action(void);
-int FUN_004a1850(void);
+int refresh_windows(void);
 int count_human_teams(void);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
-int FUN_004f4b70(int kind);
+int close_windows_of_kind(int kind);
 int show_windows(void);
-int FUN_004f6310(void);
+int open_helicopter_view(void);
 int store_window(int window, unsigned int handle);
-int FUN_004f8c70(void);
+int allow_windows(void);
 HCURSOR set_cursor(LPCSTR cursor_id);
-int FUN_0050abc0(void);
+int refresh_race_pages(void);
 int stop_waiting_cursor(void);
 int FUN_00517140(void);
 unsigned int car_is_running(int car);
@@ -90,9 +90,9 @@ void show_race_page(void)
     the_right = f + 0x1d;
     race_page_open = 1;
     DAT_0071be78 = 0;
-    DAT_0061b262 = 2;
+    race_screen = 2;
     if ((((unsigned int)(unsigned short)game_options & 0x100) == 0) || (current_music != 8)) {
-        DAT_0061b258 = 0;
+        restart_sound = 0;
         current_music = 0;
     }
     for (this_loop = 0; this_loop < 0x27; this_loop = this_loop + 1) {
@@ -100,7 +100,7 @@ void show_race_page(void)
         (&DAT_00645d11)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 2 + DAT_00638ba8);
         (&DAT_00645d12)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 10 + DAT_00638ba8);
     }
-    FUN_00481050();
+    follow_music_options();
     open_page(draw_race_page, race_page_action, FUN_00480d60);
     page_right_click = FUN_00517140;
     e = 0x167;
@@ -120,10 +120,10 @@ void show_race_page(void)
     e = e + 0x1e;
     add_control(0x2c, &DAT_007187bc, e, the_right, 1, 0x35, 0, 0x2d, 0x11);
     FUN_00481810(0);
-    FUN_0044e980(7, 0x244, f, 0x36, 0x1e);
-    FUN_0044e980(0x26, 0xb3, the_right, 0x30, 0x1e);
-    FUN_0044e980(0x27, 0xef, the_right, 0x30, 0x1e);
-    FUN_0044e980(0x28, 299, the_right, 0x30, 0x1e);
+    add_press_hotspot(7, 0x244, f, 0x36, 0x1e);
+    add_press_hotspot(0x26, 0xb3, the_right, 0x30, 0x1e);
+    add_press_hotspot(0x27, 0xef, the_right, 0x30, 0x1e);
+    add_press_hotspot(0x28, 299, the_right, 0x30, 0x1e);
     add_hotspot_key(6, 0x1e, f, 0x91, 0x1e, 0x20);
     add_hotspot_key(0x36, 0, f, 0x1e, 0x1e, 0x60);
     if (((unsigned int)(unsigned short)race_flags & 8) == 0) {
@@ -170,16 +170,16 @@ void show_race_page(void)
     store_window(0, main_window);
     set_cursor(0x7f00);
     stop_waiting_cursor();
-    FUN_0050abc0();
-    FUN_004f8c70();
-    if (DAT_0066d264 != 0) {
-        FUN_004f6310();
+    refresh_race_pages();
+    allow_windows();
+    if (helicopter_view_on != 0) {
+        open_helicopter_view();
     }
     else {
-        FUN_004f4b70(1);
+        close_windows_of_kind(1);
     }
     show_windows();
-    FUN_004a1850();
+    refresh_windows();
     _DAT_0061b26e = 1;
     if (((session_type == 5) && (DAT_0066d1cd == 0)) && (session_started == 0)) {
         if (race_index == 0) {

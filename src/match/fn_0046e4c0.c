@@ -12,10 +12,10 @@ extern int close_panel();
 extern int show_message();
 extern int fit_part();
 extern int take_spare_parts();
-extern int FUN_0046daa0();
-extern int FUN_0046db80();
+extern int send_fitted_parts();
+extern int can_refit_car();
 extern int FUN_0046e810();
-extern int FUN_0046e8c0();
+extern int part_can_be_chosen();
 extern int reload_part_pictures();
 extern int money_text();
 extern int newest_part();
@@ -39,7 +39,7 @@ void FUN_0046e4c0(int team, int seat, int param_3, int param_4)
     amount_4 = 0;
     the_work = 0;
     for (this_component = param_3; ((&param_4)[0] + 0) > this_component; this_component++) {
-        if (FUN_0046e8c0(team, seat, this_component) != 0) {
+        if (part_can_be_chosen(team, seat, this_component) != 0) {
             score_8 = 0x7fff;
             the_part = newest_part(team, this_component);
             for (i = 0; (the_part + 0) >= i; i++) {
@@ -53,7 +53,7 @@ void FUN_0046e4c0(int team, int seat, int param_3, int param_4)
             the_work += 0xa;
         }
     }
-    if (FUN_0046db80(team, the_work, amount_4) != 0) {
+    if (can_refit_car(team, the_work, amount_4) != 0) {
         LoadStringA(app_instance, 0x2718, (int)text_buffer, 0xff);
         format_2 = (int)text_buffer;
         sprintf((int)this_text, format_2, money_text(amount_4));
@@ -61,11 +61,11 @@ void FUN_0046e4c0(int team, int seat, int param_3, int param_4)
         title_m = (int)title_buffer;
         if (show_message(main_window, (int)this_text, title_m, 1) == 1) {
             for (this_component = param_3; ((&param_4)[0] + 0) > this_component; this_component++) {
-                if (FUN_0046e8c0(team, seat, this_component) != 0 && fit_part(team, seat, this_component, *(int *)(local_8 + this_component * 4), 0) == 0 && take_spare_parts(team, teams[(&team)[0]].part_owned[this_component][i]) != 0) {
+                if (part_can_be_chosen(team, seat, this_component) != 0 && fit_part(team, seat, this_component, *(int *)(local_8 + this_component * 4), 0) == 0 && take_spare_parts(team, teams[(&team)[0]].part_owned[this_component][i]) != 0) {
                     fit_part(team, seat, this_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][FUN_0046e810(team, this_component)]))[this_component][0], 0);
                 }
             }
-            FUN_0046daa0(team, seat);
+            send_fitted_parts(team, seat);
             close_panel(4);
             reload_part_pictures();
         }

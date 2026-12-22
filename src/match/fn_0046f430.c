@@ -6,13 +6,13 @@
 extern unsigned int text_field_flags;
 extern unsigned char panel_text;
 extern unsigned int panel_control;
-extern unsigned int DAT_00717ca4;
-int FUN_0046f210(int control, unsigned int text_x, unsigned int text, unsigned int param_4);
+extern unsigned int last_text_field;
+int open_panel_text_field(int control, unsigned int length, unsigned int text, unsigned int flags);
 
-void FUN_0046f430(int control)
+void edit_panel_text_field(int control)
 {
     text_field_flags = 0;
-    DAT_00717ca4 = panel_control;
-    FUN_0046f210(control, panel_controls[control].text_x,
+    last_text_field = panel_control;
+    open_panel_text_field(control, panel_controls[control].text_x,
         &panel_text + control * 0x32, text_field_flags | 2);
 }

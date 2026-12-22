@@ -14,7 +14,7 @@ int find_engineer(int team);
 int find_mechanic(int team);
 int find_commercial_manager(int team);
 
-void FUN_005032e0(unsigned int team, unsigned int other_team)
+void swap_teams(unsigned int team, unsigned int other_team)
 {
     unsigned int local_8;
     unsigned int local_98[36];

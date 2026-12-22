@@ -12,7 +12,7 @@ extern int DAT_006909e0;
 extern int page_choice_3;
 extern char newest_legal_part;
 extern char DAT_0069f16c;
-extern char DAT_006b9560;
+extern char tick_cross_pictures;
 extern short player_team;
 extern int graphics_buffer;
 extern int DAT_007176c8[];
@@ -20,7 +20,7 @@ extern char s_part_part_d_edy_00717988[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
-int FUN_00409670(int param_1, int x, int y, int width, int height, int param_6, int param_7);
+int draw_see_through_picture(int picture, int x, int y, int width, int height, int pictures, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int sprintf();
 
@@ -33,7 +33,7 @@ void FUN_0045aa80(unsigned int param_1)
     unsigned char local_1[216];
     int k;
     unsigned char local_f8[16];
-    unsigned int local_3;
+    unsigned int shade_2;
 
     local_1[0] = 3;
     local_1[1] = 3;
@@ -76,18 +76,18 @@ void FUN_0045aa80(unsigned int param_1)
         load_file_block(local_1 + 0x10, graphics_buffer, 0x14a0, local_2);
         if (DAT_006909e0 == param_1) {
             local_4 = 0xb;
-            local_3 = 0;
+            shade_2 = 0;
         }
         else {
             local_4 = 10;
-            local_3 = 0x700;
+            shade_2 = 0x700;
         }
         k = (*(&DAT_007176c8[0] + ((int)param_1 >> 2)) | 0) + (unsigned int)local_f8[param_1];
         j = (unsigned int)local_1[param_1] + (param_1 & 3) * 0x45 + 0xb6;
-        FUN_00409670(0, j, k, 0x3c, 0x2c, graphics_buffer, local_3);
+        draw_see_through_picture(0, j, k, 0x3c, 0x2c, graphics_buffer, shade_2);
         draw_bevel(j, k, j + 0x3c, k + 0x2c, local_4, local_4, 0);
         if ((int)*(char *)((int)&newest_legal_part + page_choice_3) < (int)param_1) {
-            draw_picture(2, j + 0xf, k + 9, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(2, j + 0xf, k + 9, 0x28, 0x24, &tick_cross_pictures);
         }
         show_area(j, k, 0x3d, 0x2d);
     }

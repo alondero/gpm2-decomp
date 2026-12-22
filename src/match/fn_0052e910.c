@@ -8,7 +8,7 @@
 extern char draw_two_cars_page[];
 extern char DAT_0052f3b0[];
 extern char DAT_0054df40[];
-extern unsigned short DAT_0066d3bc;
+extern unsigned short race_ticks;
 extern short two_cars_view_on;
 extern int DAT_0067da28;
 extern short DAT_0067da2c;
@@ -192,7 +192,7 @@ void FUN_0052e910(void)
                 draw_picture(0, 0x119, 0xab, 0x80, 0x1e, scratch_buffer);
                 break;
             }
-            DAT_0067da28 = DAT_0066d3bc + 0xc8;
+            DAT_0067da28 = race_ticks + 0xc8;
             if (DAT_0067da2c == 0) {
                 DAT_0067da2c = 1;
             }

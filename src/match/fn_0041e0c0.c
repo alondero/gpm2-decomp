@@ -16,7 +16,7 @@ extern int find_engineer();
 extern int find_mechanic();
 extern int find_commercial_manager();
 
-int FUN_0041e0c0(int team, int param_2)
+int assistants_salaries(int team, int kind)
 {
     int person;
     int assistant;
@@ -25,7 +25,7 @@ int FUN_0041e0c0(int team, int param_2)
     person = find_designer(team);
     assistant = 0;
     result_2 = 0;
-    switch (param_2) {
+    switch (kind) {
     case 5:
         person = find_engineer(team);
         break;
@@ -37,7 +37,7 @@ int FUN_0041e0c0(int team, int param_2)
         break;
     }
     for (; assistant < 5; assistant++) {
-        switch (param_2) {
+        switch (kind) {
         case 4:
             result_2 += designers[person].assistants[assistant] * designers[person].assistant_salary[assistant];
             break;

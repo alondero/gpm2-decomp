@@ -13,7 +13,7 @@ int no_key_action(void);
 unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
 int save_screen(void);
 int show_page(unsigned int flags);
-int FUN_004a1450(void);
+int draw_race_name_bar(void);
 int FUN_004a1880(void);
 int FUN_004f69f0(void);
 int FUN_004f6ac0(void);
@@ -50,7 +50,7 @@ void FUN_004f6880(void)
     if (open_window(7, this_second, the_cache_second, 0x24, FUN_004f6ac0, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 5, network_player);
         load_page_picture(s_racepan2_pcx_0071b368, 0, 0, 0x280, 0x1cc, 0x14);
-        FUN_004a1450();
+        draw_race_name_bar();
         draw_course();
         save_screen();
         show_page(0);

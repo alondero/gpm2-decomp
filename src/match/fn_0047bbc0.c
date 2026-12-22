@@ -10,14 +10,14 @@ extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern short DAT_00716250;
+extern short currency_choice;
 extern char DAT_00718688[];
 extern int draw_number();
 extern int draw_grouped_number();
 extern int draw_text();
 extern int draw_line();
 extern int fill_area();
-extern int FUN_0043d6a0();
+extern int currency_name();
 extern int FUN_0047c3e0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -134,7 +134,7 @@ void draw_sponsorship_revenue_panel(void)
     fill_area(0x6e, local_20_b + 0x13, 0x5a, 0xf, 0xca);
     fill_area(0x6e, local_20_b + 0x28, 0x5a, 0xf, 0xe0);
     text_colour = 0xdc;
-    FUN_0043d6a0(DAT_00716250, (int)text_j);
+    currency_name(currency_choice, (int)text_j);
     if (local_4c_a == 1) {
         sprintf((int)text_9, (int)DAT_00718688, (int)text_j);
     }

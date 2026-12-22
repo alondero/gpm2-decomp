@@ -1,17 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0048a090.
 
+#include "speed.h"
 #include "result.h"
 #include "track.h"
 #include "car.h"
 
 extern int unused_0;
-extern int DAT_00638ba8;
 extern short grid_slots[];
 extern unsigned char session_type;
 extern unsigned char DAT_00680f90;
 extern unsigned char DAT_006907e0;
-int FUN_0051f4e0(int car, int team);
+int put_car_in_pit(int car, int team);
 int memset();
 
 void FUN_0048a090(unsigned char car)
@@ -54,7 +54,7 @@ void FUN_0048a090(unsigned char car)
                 session_track.pit_lap[stop];
         }
     }
-    FUN_0051f4e0(car, 0);
+    put_car_in_pit(car, 0);
     cars[(unsigned int)car].lap_fraction = 0;
     cars[(unsigned int)car].lap_seconds =
         cars[(unsigned int)car].lap_fraction;
@@ -92,14 +92,14 @@ void FUN_0048a090(unsigned char car)
             cars[(unsigned int)car].best_minutes;
     }
     for (n = 0; n < 6; n = n + 1) {
-        *(unsigned short *)((unsigned int)car * 0x606 + n * 2 - -0x3a + DAT_00638ba8) =
+        cars[(unsigned int)car].corner_speed[n] =
             *(unsigned short *)(&DAT_00680f90 + team * 0x24 + n * 2 + seat_index * 0xc);
-        *(unsigned short *)((unsigned int)car * 0x606 + n * 2 - -0x52 + DAT_00638ba8) =
-            *(unsigned short *)((unsigned int)car * 0x606 + n * 2 - -0x3a + DAT_00638ba8);
-        *(unsigned short *)((unsigned int)car * 0x606 + n * 2 - -0x2e + DAT_00638ba8) =
+        cars[(unsigned int)car].corner_speed_copy[n] =
+            cars[(unsigned int)car].corner_speed[n];
+        cars[(unsigned int)car].straight_speed[n] =
             *(unsigned short *)(&DAT_006907e0 + team * 0x24 + n * 2 + seat_index * 0xc);
-        *(unsigned short *)((unsigned int)car * 0x606 + n * 2 - -0x46 + DAT_00638ba8) =
-            *(unsigned short *)((unsigned int)car * 0x606 + n * 2 - -0x2e + DAT_00638ba8);
+        cars[(unsigned int)car].straight_speed_copy[n] =
+            cars[(unsigned int)car].straight_speed[n];
     }
     cars[(unsigned int)car].position = (unsigned short)car;
     cars[(unsigned int)car].field_010 = (unsigned short)car;

@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-void FUN_004b81e0(void)
+void pause_for_sound(void)
 {
     unsigned char local_pad[200];
 

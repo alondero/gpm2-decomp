@@ -12,7 +12,7 @@ extern int app_instance;
 extern int draw_panel_text();
 extern int draw_picture();
 extern int draw_panel_title();
-extern int FUN_0043dc10();
+extern int draw_outline();
 extern int frame_controls();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -45,5 +45,5 @@ void draw_team_logo_panel(void)
     this_logo = teams[page_choice_1].logo;
     h = this_logo % 8 * 0x26 + local_8;
     i = this_logo / 8 * 0x26 + local_12;
-    FUN_0043dc10(h - 2, i - 2, 0x24, 0x24, 0xb);
+    draw_outline(h - 2, i - 2, 0x24, 0x24, 0xb);
 }

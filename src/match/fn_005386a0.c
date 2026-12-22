@@ -9,7 +9,7 @@ extern int network_players;
 extern int network_mode;
 extern int network_game;
 int FUN_00537f50();
-void FUN_00538980();
+void start_link_poll_timer();
 
 int FUN_005386a0()
 {
@@ -25,7 +25,7 @@ int FUN_005386a0()
     if (pp < 0) {
         return 0;
     }
-    FUN_00538980(0);
+    start_link_poll_timer(0);
     network_mode = 2;
     return 1;
 }

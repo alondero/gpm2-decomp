@@ -6,9 +6,9 @@
 #include <windows.h>
 #undef strcpy
 
-extern unsigned char DAT_006b4700;
+extern unsigned char main_picture_file;
 extern unsigned short DAT_006b470e;
-extern unsigned char DAT_006b4748;
+extern unsigned char icon_bar_icons;
 extern unsigned short game_options;
 extern unsigned char stages_to_play;
 extern unsigned char DAT_006b4757;
@@ -45,7 +45,7 @@ void FUN_0042b4e0(void)
     FUN_00411cd0();
     FUN_00518b30();
     FUN_004b3460();
-    strcpy(&DAT_006b4700, s_main3_pcx_007162d0);
+    strcpy(&main_picture_file, s_main3_pcx_007162d0);
     DAT_006b470e = 0;
     game_options = 0;
     stages_to_play = 0x3f;
@@ -60,11 +60,11 @@ void FUN_0042b4e0(void)
     FUN_00445380(0);
     load_icon_bar();
     for (i = 0; i < 0xc; i = i + 1) {
-        (&DAT_006b4748)[i] = 0xfa;
+        (&icon_bar_icons)[i] = 0xfa;
     }
     for (i = 0; i < 10; i = i + 1) {
-        (&DAT_006b4748)[i] = *(unsigned char *)(local_2c + i);
+        (&icon_bar_icons)[i] = *(unsigned char *)(local_2c + i);
     }
     DAT_006b4757 = 1;
-    load_file(s_scr_cfg_scg_007162dc, &DAT_006b4700, 0x76);
+    load_file(s_scr_cfg_scg_007162dc, &main_picture_file, 0x76);
 }

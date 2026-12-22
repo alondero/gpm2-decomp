@@ -17,7 +17,7 @@ extern int active_control;
 extern int advance_game();
 extern int show_message();
 extern int show_page();
-extern int FUN_00450770();
+extern int release_control();
 extern int icon_bar_action();
 extern int FUN_00475ec0();
 extern int FUN_00476390();
@@ -70,7 +70,7 @@ void research_project_page_action(void)
     case 7:
     case 0xa:
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
-            FUN_00450770();
+            release_control();
             LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
             the_title = (int)title_buffer;
             LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
@@ -91,7 +91,7 @@ void research_project_page_action(void)
     case 8:
     case 0xb:
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
-            FUN_00450770();
+            release_control();
             LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
             title = (int)title_buffer;
             LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
@@ -112,7 +112,7 @@ void research_project_page_action(void)
     case 9:
     case 0xc:
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
-            FUN_00450770();
+            release_control();
             LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
             title_7 = (int)title_buffer;
             LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);

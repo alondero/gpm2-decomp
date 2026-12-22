@@ -4,7 +4,7 @@
 extern char session_type;
 void close_windows();
 void FUN_0050bf00();
-void FUN_0050add0();
+void begin_session();
 
 void FUN_0050beb0()
 {
@@ -16,6 +16,6 @@ void FUN_0050beb0()
     if (pp >= 5) {
         FUN_0050bf00();
     } else {
-        FUN_0050add0(0);
+        begin_session(0);
     }
 }

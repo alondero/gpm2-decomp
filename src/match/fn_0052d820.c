@@ -4,14 +4,14 @@
 #include "control.h"
 #include "car.h"
 
-extern int DAT_0054df34;
+extern int prefers_two_cars_page;
 extern int network_player;
 extern int network_mode;
 extern int DAT_00638ba8;
 extern short race_team;
 extern short focus_car;
 extern short page_context;
-extern short DAT_00645fc6;
+extern short leader_lap;
 extern char shown_cars[];
 extern short two_cars_view_on;
 extern char session_started;
@@ -38,7 +38,7 @@ extern int stop_race_clock();
 extern int FUN_004a1eb0();
 extern int store_window();
 extern int FUN_0050bf00();
-extern int FUN_00511840();
+extern int set_race_slider();
 extern int FUN_00516750();
 extern int show_driver_orders_panel();
 extern int add_system_menu();
@@ -47,7 +47,7 @@ extern int open_two_cars_page();
 extern int draw_two_cars_panel();
 extern int FUN_0052e550();
 extern int FUN_0052e910();
-extern int FUN_00532820();
+extern int request_race_list_page();
 extern int send_race_action();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int atoi();
@@ -131,7 +131,7 @@ void two_cars_page_action(void)
         case 0x12:
         case 0x13:
             page_choice_1 = (_f.control_value - 0xe) / 2 + 4;
-            FUN_00532820();
+            request_race_list_page();
             break;
         case 0x1e:
             if (network_mode != 0) {
@@ -222,7 +222,7 @@ void two_cars_page_action(void)
             if (network_mode != 0 && network_player != 0) {
                 send_race_action(0, focus_car, _f.other_control + 1, _f.value, 0);
             }
-            FUN_00511840(_f.other_control, _f.value);
+            set_race_slider(_f.other_control, _f.value);
             if (_f.local_28 != _f.value) {
                 draw_two_cars_panel(1, 1);
             }
@@ -246,7 +246,7 @@ void two_cars_page_action(void)
     case 1:
         send_race_action(0, 0, 0xe, 0, 0);
         two_cars_view_on = 0;
-        DAT_0054df34 = 0;
+        prefers_two_cars_page = 0;
         two_cars_view_on = 0;
         open_race_page();
         resume_race_clock();
@@ -262,10 +262,10 @@ void two_cars_page_action(void)
         break;
     case 0x21:
         page_choice_1 = 9;
-        FUN_00532820();
+        request_race_list_page();
         break;
     case 0x1f:
-        if (DAT_00645fc6 < 2) {
+        if (leader_lap < 2) {
             LoadStringA(app_instance, 0x2303, (int)title_buffer, 0xff);
             _f.title_2 = (int)title_buffer;
             LoadStringA(app_instance, 0x2302, (int)text_buffer, 0xff);
@@ -274,11 +274,11 @@ void two_cars_page_action(void)
         }
         else {
             page_choice_1 = 1;
-            FUN_00532820();
+            request_race_list_page();
         }
         break;
     case 0x20:
-        if (DAT_00645fc6 < 2) {
+        if (leader_lap < 2) {
             LoadStringA(app_instance, 0x2303, (int)title_buffer, 0xff);
             _f.title = (int)title_buffer;
             LoadStringA(app_instance, 0x2302, (int)text_buffer, 0xff);
@@ -287,17 +287,17 @@ void two_cars_page_action(void)
         }
         else {
             page_choice_1 = 0;
-            FUN_00532820();
+            request_race_list_page();
         }
         break;
     case 0x22:
         page_context = 1;
         page_choice_1 = 2;
-        FUN_00532820();
+        request_race_list_page();
         break;
     case 0x23:
         page_choice_1 = 3;
-        FUN_00532820();
+        request_race_list_page();
         break;
     case 0x24:
         FUN_00525ac0();

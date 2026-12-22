@@ -6,7 +6,7 @@
 
 extern unsigned int network_mode;
 extern unsigned short DAT_00645fe4;
-extern unsigned char DAT_0066e4e0;
+extern unsigned char coverage_flags;
 int count_assistants(unsigned int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
 
@@ -40,6 +40,6 @@ void plan_transport(void)
         DAT_00645fe4 = 1;
     }
     for (the_row = 0; the_row < 0x27; the_row = the_row + 1) {
-        (&DAT_0066e4e0)[the_row] = 0xff;
+        (&coverage_flags)[the_row] = 0xff;
     }
 }

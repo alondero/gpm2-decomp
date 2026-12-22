@@ -7,10 +7,10 @@
 extern int page_draw;
 void draw_race_page();
 int find_control();
-int FUN_0052c4f0();
+int weather_button_picture();
 void draw_control();
 
-void FUN_0052c510(int apply, unsigned int flags)
+void draw_weather_button(int apply, unsigned int flags)
 {
     int this_pair;
     int the_slot;
@@ -21,7 +21,7 @@ void FUN_0052c510(int apply, unsigned int flags)
         the_slot = find_control(0x25);
     }
     if (the_slot != -1) {
-        this_pair = FUN_0052c4f0();
+        this_pair = weather_button_picture();
         page_controls[the_slot].pressed_picture = this_pair - 1;
         page_controls[the_slot].picture = this_pair;
         windows[0].controls[the_slot].pressed_picture = page_controls[the_slot].pressed_picture;

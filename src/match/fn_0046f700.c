@@ -7,8 +7,8 @@ extern int mouse_x;
 extern int mouse_y;
 extern char DAT_006e575c;
 extern int panel_control;
-extern int DAT_00717ca4;
-int FUN_0046f430(int control);
+extern int last_text_field;
+int edit_panel_text_field(int control);
 
 void next_panel_text_field(int first, int last)
 {
@@ -17,19 +17,19 @@ void next_panel_text_field(int first, int last)
 
     old_mouse_x = mouse_x;
     old_mouse_y = mouse_y;
-    if (last + 1 == DAT_00717ca4) {
-        DAT_00717ca4 = first;
+    if (last + 1 == last_text_field) {
+        last_text_field = first;
     }
-    while (((&DAT_006e575c)[DAT_00717ca4 * 0x40] & 1) == 1) {
-        DAT_00717ca4 = DAT_00717ca4 + 1;
-        if (last + 1 == DAT_00717ca4) {
-            DAT_00717ca4 = first;
+    while (((&DAT_006e575c)[last_text_field * 0x40] & 1) == 1) {
+        last_text_field = last_text_field + 1;
+        if (last + 1 == last_text_field) {
+            last_text_field = first;
         }
     }
-    panel_control = DAT_00717ca4;
-    mouse_x = panel_controls[DAT_00717ca4].left + 2;
-    mouse_y = panel_controls[DAT_00717ca4].top + 2;
-    FUN_0046f430(DAT_00717ca4);
+    panel_control = last_text_field;
+    mouse_x = panel_controls[last_text_field].left + 2;
+    mouse_y = panel_controls[last_text_field].top + 2;
+    edit_panel_text_field(last_text_field);
     mouse_x = old_mouse_x;
     mouse_y = old_mouse_y;
 }

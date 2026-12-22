@@ -46,11 +46,11 @@ int no_key_action(void);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int disable_control(int control);
 int add_icon_bar(void);
-int FUN_0046aad0(void);
+int fill_setup_fields(void);
 int draw_car_setup_page(void);
 int car_setup_page_action(void);
 int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
@@ -103,28 +103,28 @@ void show_car_setup_page(void)
     add_control(2, &DAT_00717c14, 0x36, 0x8c, 4, 0x4028, 0, 0, 0x10);
     add_text_field(0x13, 0x8c, 0x35, 0xa0, 0, 3, this_text, 0);
     page_controls[control_count - 1].value = 4;
-    FUN_0044e980(3, 0x69, 0x66, 0x65, 0x3c);
+    add_press_hotspot(3, 0x69, 0x66, 0x65, 0x3c);
     sprintf(this_text, &DAT_00717c18,
         (int)chassis[page_choice_1][page_choice_2].front_wing);
     add_control(0xb, &DAT_00717c1c, 0xa8, 199, 4, 0x4026, 0, 0, 8);
     add_control(0xc, &DAT_00717c20, 0x94, 199, 4, 0x4028, 0, 0, 0x10);
     add_text_field(0x94, 0xdc, 0xbc, 0xee, 0, 3, this_text, 0);
     page_controls[control_count - 1].value = 0xd;
-    FUN_0044e980(0xe, 0xc5, 0xb9, 0x41, 0x41);
+    add_press_hotspot(0xe, 0xc5, 0xb9, 0x41, 0x41);
     sprintf(this_text, &DAT_00717c24,
         (int)chassis[page_choice_1][page_choice_2].rear_wing);
     add_control(0x15, &DAT_00717c28, 0x15b, 199, 4, 0x4026, 0, 0, 8);
     add_control(0x16, &DAT_00717c2c, 0x147, 199, 4, 0x4028, 0, 0, 0x10);
     add_text_field(0x147, 0xdc, 0x16d, 0xee, 0, 3, this_text, 0);
     page_controls[control_count - 1].value = 0x17;
-    FUN_0044e980(0x18, 0x179, 0xb9, 0x3c, 0x3c);
-    FUN_0044e980(0x20, 0x1c1, 0x106, 0x5a, 0x5a);
+    add_press_hotspot(0x18, 0x179, 0xb9, 0x3c, 0x3c);
+    add_press_hotspot(0x20, 0x1c1, 0x106, 0x5a, 0x5a);
     add_control(0x1e, &DAT_00717c30, 0x19f, 0x147, 4, 0x4026, 0, 0, 8);
     add_control(0x1f, &DAT_00717c34, 0x18b, 0x147, 4, 0x4028, 0, 0, 0x10);
-    FUN_0044e980(0x23, 0x20, 0x165, 0x1fd, 0x15);
+    add_press_hotspot(0x23, 0x20, 0x165, 0x1fd, 0x15);
     add_control(0x24, &DAT_00717c38, 0x19f, 0x17a, 0, 0, 0, 0, 8);
     add_control(0x25, &DAT_00717c3c, 0x18b, 0x17a, 0, 0, 0, 0, 0x10);
-    FUN_0044e980(0x34, 6, 0xb4, 0x14, 0xa4);
+    add_press_hotspot(0x34, 6, 0xb4, 0x14, 0xa4);
     add_control(0x32, &DAT_00717c40, 0x2f, 0x147, 0, 0, 0, 0, 8);
     add_control(0x33, &DAT_00717c44, 0x1b, 0x147, 0, 0, 0, 0, 0x10);
     add_control(0x28, &DAT_00717c48, 0xfc, 0x147, 0, 0, 0, 0, 8);
@@ -141,7 +141,7 @@ void show_car_setup_page(void)
     add_control(0x47, &DAT_00717c5c, 0x1f9, 0x86, 1, 0, 0, 0, 0x20);
     add_control(0x48, &DAT_00717c60, 0x178, 0x3f, 1, 0, 0, 0, 0x20);
     add_control(0x49, &DAT_00717c64, 0x178, 0x86, 1, 0, 0, 0, 0x20);
-    FUN_0046aad0();
+    fill_setup_fields();
     if (page_context == 6) {
         for (control = 5; control < (control_count + 0); control = control + 1) {
             if ((page_controls[control].type == 9) ||

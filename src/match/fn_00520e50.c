@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00520e50.
 
-extern int DAT_0066e50c;
+extern int coverage_queue_length;
 
-int FUN_00520e50()
+int tv_events_waiting()
 {
-    return DAT_0066e50c;
+    return coverage_queue_length;
 }

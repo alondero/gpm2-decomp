@@ -4,7 +4,7 @@
 extern int chat_window;
 __declspec(dllimport) int __stdcall DestroyWindow(int);
 
-int FUN_005066c0()
+int close_chat_window()
 {
     if (chat_window != 0) {
         DestroyWindow(chat_window);

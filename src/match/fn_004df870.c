@@ -11,8 +11,8 @@
 #include "chassis.h"
 
 extern int page_choice_1;
-extern short DAT_0069ced0;
-extern short DAT_0069ced2;
+extern short engine_capacity;
+extern short last_engine_capacity;
 extern char newest_legal_part;
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
@@ -27,7 +27,7 @@ extern char part_count;
 extern short current_year;
 extern char DAT_0071a910;
 extern char DAT_0071a914;
-extern unsigned char *PTR_s_Active_Suspension_0071e6f8;
+extern unsigned char *research_line_names;
 extern unsigned char *component_names;
 extern char s__s__s_0071a908[];
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -167,8 +167,8 @@ void draw_rules_page(void)
         draw_text(text_4, x_a, 0x5f, 0);
         LoadStringA(app_instance, 0x1051, &text_buffer, 0xff);
         format_n = &text_buffer;
-        sprintf(ccc, format_n, (int)DAT_0069ced0 / 10, (int)DAT_0069ced0 % 10,
-            (int)DAT_0069ced2 / 10, (int)DAT_0069ced2 % 10);
+        sprintf(ccc, format_n, (int)engine_capacity / 10, (int)engine_capacity % 10,
+            (int)last_engine_capacity / 10, (int)last_engine_capacity % 10);
         draw_text(ccc, iii, 0x5f, 0);
         LoadStringA(app_instance, 0x1052, &text_buffer, 0xff);
         kkk = &text_buffer;
@@ -202,7 +202,7 @@ void draw_rules_page(void)
             text_colour = 0xb;
             mm = (unsigned int)banned_driver_aids & (1 << jjj);
             gg = (unsigned int)((DAT_0069cf08 & 1 << jjj) != 0);
-            draw_text((&PTR_s_Active_Suspension_0071e6f8)[jjj], x_a, y_4, 0);
+            draw_text((&research_line_names)[jjj], x_a, y_4, 0);
             if (mm != 0) {
                 LoadStringA(app_instance, 0x1054, &text_buffer, 0xff);
                 text_5 = &text_buffer;

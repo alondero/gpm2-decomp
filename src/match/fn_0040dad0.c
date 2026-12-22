@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern unsigned char stages_to_play;
-extern unsigned char DAT_006b9560;
+extern unsigned char tick_cross_pictures;
 extern int common_button_pictures;
 extern unsigned char text_buffer;
 extern int control_pictures;
@@ -32,7 +32,7 @@ void show_race_stages_panel(void)
     disable_race_menus();
     hide_race_windows();
     control_pictures = common_button_pictures;
-    load_file(s_tickcros_edy_00715948, &DAT_006b9560, 0xdc0);
+    load_file(s_tickcros_edy_00715948, &tick_cross_pictures, 0xdc0);
     LoadStringA(app_instance, 0x12a2, &text_buffer, 0xff);
     title = (int)&text_buffer;
     open_panel(title, 0x1c0, 0x140, 0, draw_race_stages_panel, race_stages_panel_action);

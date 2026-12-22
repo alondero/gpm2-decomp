@@ -9,10 +9,10 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern char DAT_0046d3d0[];
-extern int DAT_0057b294;
+extern int packet_count;
 extern int network_player;
 extern int network_mode;
-extern int DAT_00589fdc;
+extern int setup_is_for_testing;
 extern short page_context;
 extern int DAT_0066d1a4;
 extern int DAT_00680f60;
@@ -57,26 +57,26 @@ extern int show_page_busy();
 extern int draw_control();
 extern int find_control();
 extern int stop_page_key_timers();
-extern int FUN_00450770();
+extern int release_control();
 extern int icon_bar_action();
 extern int draw_mechanics_bar();
-extern int FUN_00455c60();
-extern int FUN_00455db0();
+extern int set_default_gears();
+extern int draw_gear_ratios();
 extern int FUN_00455f10();
 extern int FUN_00457b20();
-extern int FUN_00457ed0();
-extern int FUN_00459df0();
+extern int draw_wing_angles();
+extern int choose_next_seat();
 extern int draw_chassis_weight();
 extern int show_wind_tunnel_page();
 extern int show_copy_plans_panel();
 extern int show_staff_time_panel();
 extern int show_car_report_page();
-extern int FUN_00467da0();
-extern int FUN_0046aad0();
+extern int return_to_car_report();
+extern int fill_setup_fields();
 extern int FUN_0046af70();
 extern int FUN_0046afe0();
-extern int FUN_0046d020();
-extern int FUN_0046d070();
+extern int ideal_centre_of_gravity();
+extern int send_car_setup();
 extern int FUN_0046ec70();
 extern int setup_item_changed();
 extern int FUN_0046f080();
@@ -87,7 +87,7 @@ extern int save_or_load();
 extern int mechanics_have_work();
 extern int take_mechanics_work();
 extern int FUN_004f9f00();
-extern int FUN_005135d0();
+extern int open_pit_stops_page();
 extern int FUN_00518c80();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int abs();
@@ -171,17 +171,17 @@ void car_setup_page_action(void)
         else {
             if (page_context == 5) {
                 if (network_mode != 0 && network_player != 0) {
-                    DAT_0057b294 = 0;
+                    packet_count = 0;
                 }
-                FUN_005135d0(player_team, page_choice_2, 0);
+                open_pit_stops_page(player_team, page_choice_2, 0);
             }
             else {
                 if (page_context == 7) {
-                    if (DAT_00589fdc != 0) {
+                    if (setup_is_for_testing != 0) {
                         FUN_004f9f00();
                     }
                     else {
-                        FUN_00467da0();
+                        return_to_car_report();
                     }
                 }
                 else {
@@ -201,17 +201,17 @@ void car_setup_page_action(void)
         }
         else {
             if (save_or_load(0x200, (int)DAT_00717c7c) == 0) {
-                FUN_0046aad0();
+                fill_setup_fields();
                 show_page_busy(0);
                 if (network_mode != 0) {
-                    FUN_0046d070(0xfe, player_team, page_choice_2);
+                    send_car_setup(0xfe, player_team, page_choice_2);
                 }
             }
         }
         return;
     case 4:
-        if (FUN_00459df0(page_choice_2) != 0) {
-            FUN_0046aad0();
+        if (choose_next_seat(page_choice_2) != 0) {
+            fill_setup_fields();
             show_page_busy(0);
         }
         return;
@@ -245,7 +245,7 @@ void car_setup_page_action(void)
         break;
     }
     if (page_context == 6) {
-        FUN_00450770();
+        release_control();
         LoadStringA(app_instance, 0x1a05, (int)title_buffer, 0xff);
         _f.title_3 = (int)title_buffer;
         LoadStringA(app_instance, 0x1a06, (int)text_buffer, 0xff);
@@ -270,13 +270,13 @@ void car_setup_page_action(void)
                 if (take_mechanics_work(player_team, 0x19) != 0) {
                     (chassis[page_choice_1][page_choice_2].gears)++;
                     if (chassis[page_choice_1][page_choice_2].gears == 7) {
-                        FUN_00450770();
+                        release_control();
                     }
-                    FUN_00455c60();
+                    set_default_gears();
                     _f.local_14 = 1;
                 }
                 else {
-                    FUN_00450770();
+                    release_control();
                 }
             }
             else {
@@ -290,13 +290,13 @@ void car_setup_page_action(void)
                     if (take_mechanics_work(player_team, 0x19) != 0) {
                         (chassis[page_choice_1][page_choice_2].gears)--;
                         if (chassis[page_choice_1][page_choice_2].gears == 4) {
-                            FUN_00450770();
+                            release_control();
                         }
-                        FUN_00455c60();
+                        set_default_gears();
                         _f.local_14 = 1;
                     }
                     else {
-                        FUN_00450770();
+                        release_control();
                     }
                 }
                 else {
@@ -311,7 +311,7 @@ void car_setup_page_action(void)
                             FUN_00455f10(1);
                         }
                         else {
-                            FUN_00450770();
+                            release_control();
                         }
                     }
                     else {
@@ -326,7 +326,7 @@ void car_setup_page_action(void)
                             _f.local_10 = (_f.local_10 < 7 ? _f.local_10 : 7) > 4 ? (_f.local_10 < 7 ? _f.local_10 : 7) : 4;
                             if (chassis[page_choice_1][page_choice_2].gears != _f.local_10 && take_mechanics_work(player_team, 0x19) != 0) {
                                 chassis[page_choice_1][page_choice_2].gears = _f.local_10;
-                                FUN_00455c60();
+                                set_default_gears();
                             }
                             _f.local_14 = 1;
                         }
@@ -336,7 +336,7 @@ void car_setup_page_action(void)
             if (_f.local_14 == 1) {
                 _f.control = 0;
                 _f.local_24 = 0x69 / (chassis[page_choice_1][page_choice_2].gears - 1);
-                FUN_00455db0(1);
+                draw_gear_ratios(1);
                 _f.control = find_control(4);
                 sprintf((int)(page_text + _f.control * 0x32), (int)DAT_00717c80, chassis[page_choice_1][page_choice_2].gears);
                 draw_control(_f.control, 0);
@@ -358,7 +358,7 @@ void car_setup_page_action(void)
                 }
                 else {
                     draw_control(active_control, 0);
-                    FUN_00450770();
+                    release_control();
                 }
             }
             else {
@@ -369,7 +369,7 @@ void car_setup_page_action(void)
                     }
                     else {
                         draw_control(active_control, 0);
-                        FUN_00450770();
+                        release_control();
                     }
                 }
                 else {
@@ -408,14 +408,14 @@ void car_setup_page_action(void)
                                 _f.local_8 = 1;
                             }
                             else {
-                                FUN_00450770();
+                                release_control();
                             }
                         }
                     }
                 }
             }
             if (_f.local_8 != 0) {
-                FUN_00457ed0(4, 1);
+                draw_wing_angles(4, 1);
                 _f.local_10 = find_control(0xd);
                 sprintf((int)(page_text + _f.local_10 * 0x32), (int)DAT_00717c84, chassis[page_choice_1][page_choice_2].front_wing);
                 draw_control(_f.local_10, 0);
@@ -436,7 +436,7 @@ void car_setup_page_action(void)
                 }
                 else {
                     draw_control(active_control, 0);
-                    FUN_00450770();
+                    release_control();
                 }
             }
             else {
@@ -447,7 +447,7 @@ void car_setup_page_action(void)
                     }
                     else {
                         draw_control(active_control, 0);
-                        FUN_00450770();
+                        release_control();
                     }
                 }
                 else {
@@ -488,11 +488,11 @@ void car_setup_page_action(void)
                     _f.local_8 = 1;
                 }
                 else {
-                    FUN_00450770();
+                    release_control();
                 }
             }
             if (_f.local_8 != 0) {
-                FUN_00457ed0(4, 1);
+                draw_wing_angles(4, 1);
                 _f.local_10 = find_control(0x17);
                 sprintf((int)(page_text + _f.local_10 * 0x32), (int)DAT_00717c88, chassis[page_choice_1][page_choice_2].rear_wing);
                 draw_control(_f.local_10, 0);
@@ -572,7 +572,7 @@ void car_setup_page_action(void)
             FUN_0046afe0(1);
             setup_item_changed(page_choice_1, page_choice_2, 3);
             if (network_mode != 0) {
-                FUN_0046d070(0xfe, page_choice_1, page_choice_2);
+                send_car_setup(0xfe, page_choice_1, page_choice_2);
             }
             return;
         case 0x28:
@@ -586,7 +586,7 @@ void car_setup_page_action(void)
                 }
                 else {
                     draw_control(active_control, 0);
-                    FUN_00450770();
+                    release_control();
                 }
             }
             else {
@@ -597,7 +597,7 @@ void car_setup_page_action(void)
                     }
                     else {
                         draw_control(active_control, 0);
-                        FUN_00450770();
+                        release_control();
                     }
                 }
                 else {
@@ -622,13 +622,13 @@ void car_setup_page_action(void)
                 draw_chassis_weight(page_choice_1, page_choice_2, 0x15b, 0x19b, 1);
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 if (chassis[page_choice_1][page_choice_2].ballast == 0) {
-                    chassis[page_choice_1][page_choice_2].centre_of_gravity = FUN_0046d020(page_choice_1, page_choice_2);
-                    FUN_0046aad0();
+                    chassis[page_choice_1][page_choice_2].centre_of_gravity = ideal_centre_of_gravity(page_choice_1, page_choice_2);
+                    fill_setup_fields();
                     FUN_0046af70(1);
                     setup_item_changed(page_choice_1, page_choice_2, 2);
                 }
                 if (network_mode != 0) {
-                    FUN_0046d070(0xfe, page_choice_1, page_choice_2);
+                    send_car_setup(0xfe, page_choice_1, page_choice_2);
                 }
             }
             return;
@@ -664,7 +664,7 @@ void car_setup_page_action(void)
                     }
                     else {
                         draw_control(active_control, 0);
-                        FUN_00450770();
+                        release_control();
                     }
                 }
                 DAT_00680f60 = (DAT_00680f60 < 0x152 ? DAT_00680f60 : 0x152) > 0xce ? (DAT_00680f60 < 0x152 ? DAT_00680f60 : 0x152) : 0xce;
@@ -673,7 +673,7 @@ void car_setup_page_action(void)
                 draw_mechanics_bar(0x56, 0x3a, 1);
                 setup_item_changed(page_choice_1, page_choice_2, 2);
                 if (network_mode != 0) {
-                    FUN_0046d070(0xfe, page_choice_1, page_choice_2);
+                    send_car_setup(0xfe, page_choice_1, page_choice_2);
                 }
             }
             return;

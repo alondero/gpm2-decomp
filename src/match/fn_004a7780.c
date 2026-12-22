@@ -11,7 +11,7 @@ int free_track_pictures();
 int free_race_cars();
 int calloc();
 
-void FUN_004a7780()
+void allocate_race()
 {
     free_race_cars();
     free_track_pictures();

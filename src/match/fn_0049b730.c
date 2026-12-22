@@ -3,11 +3,11 @@
 
 #include "car.h"
 
-extern short DAT_00645dd8;
+extern short car_ahead;
 extern short car_count;
-extern int FUN_00403710();
+extern int points_are_close();
 
-char FUN_0049b730(int car, int param_2, int param_3)
+char FUN_0049b730(int car, int other_x, int other_y)
 {
     int the_car;
     int local_1;
@@ -18,45 +18,45 @@ char FUN_0049b730(int car, int param_2, int param_3)
     }
     switch (cars[car].heading) {
     case 2:
-        param_2 -= local_1;
+        other_x -= local_1;
     case 0:
     case 1:
     case 0xf:
-        param_3 += local_1;
+        other_y += local_1;
         break;
     case 6:
-        param_2 -= local_1;
+        other_x -= local_1;
     case 7:
     case 8:
     case 9:
-        param_3 -= local_1;
+        other_y -= local_1;
         break;
     case 0xa:
-        param_3 -= local_1;
+        other_y -= local_1;
     case 3:
     case 4:
     case 5:
-        param_2 -= local_1;
+        other_x -= local_1;
         break;
     case 0xe:
-        param_3 += local_1;
+        other_y += local_1;
     case 0xb:
     case 0xc:
     case 0xd:
-        param_2 += local_1;
+        other_x += local_1;
         break;
     }
-    if (param_2 < 0) {
-        param_2 = 0;
+    if (other_x < 0) {
+        other_x = 0;
     }
-    if (param_3 < 0) {
-        param_3 = 0;
+    if (other_y < 0) {
+        other_y = 0;
     }
-    if (param_2 > 0x27e) {
-        param_2 = 0x27e;
+    if (other_x > 0x27e) {
+        other_x = 0x27e;
     }
-    if (param_3 > 0x1b7) {
-        param_3 = 0x1b7;
+    if (other_y > 0x1b7) {
+        other_y = 0x1b7;
     }
     for (the_car = 0; car_count > the_car; the_car++) {
         if (cars[the_car].status >= 8) {
@@ -89,8 +89,8 @@ char FUN_0049b730(int car, int param_2, int param_3)
         if (cars[the_car].hidden != 0) {
             continue;
         }
-        if (FUN_00403710(cars[the_car].x, cars[the_car].y, param_2, param_3, 5) == 1) {
-            DAT_00645dd8 = the_car;
+        if (points_are_close(cars[the_car].x, cars[the_car].y, other_x, other_y, 5) == 1) {
+            car_ahead = the_car;
             return 1;
         }
     }

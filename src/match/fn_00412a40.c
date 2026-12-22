@@ -3,7 +3,7 @@
 
 int show_main_page();
 
-void FUN_00412a40()
+void leave_staff_pages()
 {
     show_main_page();
 }

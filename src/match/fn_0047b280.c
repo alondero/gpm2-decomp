@@ -20,10 +20,10 @@ extern int app_instance;
 extern int panel_width;
 extern int panel_control_count;
 extern char interest_wanted;
-extern char DAT_00717f90;
-extern char DAT_00717fe8;
-extern char DAT_00718040;
-extern char DAT_00718098;
+extern char sponsor_zone_x;
+extern char sponsor_zone_y;
+extern char sponsor_zone_width;
+extern char sponsor_zone_height;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_buttons(unsigned char buttons);
 int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
@@ -106,14 +106,14 @@ void show_sponsor_offers_panel(void)
         text_3 = (int)&text_buffer;
         show_message(main_window, text_3, title_8, 0);
         disable_control(find_control(page_choice_3));
-        restore_area(*(unsigned int *)(&DAT_00717f90 + page_choice_3 * 4),
-            *(unsigned int *)(&DAT_00717fe8 + page_choice_3 * 4),
-            *(unsigned int *)(&DAT_00718040 + page_choice_3 * 4),
-            *(unsigned int *)(&DAT_00718098 + page_choice_3 * 4));
-        show_area(*(unsigned int *)(&DAT_00717f90 + page_choice_3 * 4),
-            *(unsigned int *)(&DAT_00717fe8 + page_choice_3 * 4),
-            *(unsigned int *)(&DAT_00718040 + page_choice_3 * 4),
-            *(unsigned int *)(&DAT_00718098 + page_choice_3 * 4));
+        restore_area(*(unsigned int *)(&sponsor_zone_x + page_choice_3 * 4),
+            *(unsigned int *)(&sponsor_zone_y + page_choice_3 * 4),
+            *(unsigned int *)(&sponsor_zone_width + page_choice_3 * 4),
+            *(unsigned int *)(&sponsor_zone_height + page_choice_3 * 4));
+        show_area(*(unsigned int *)(&sponsor_zone_x + page_choice_3 * 4),
+            *(unsigned int *)(&sponsor_zone_y + page_choice_3 * 4),
+            *(unsigned int *)(&sponsor_zone_width + page_choice_3 * 4),
+            *(unsigned int *)(&sponsor_zone_height + page_choice_3 * 4));
     }
     else {
         DAT_0067dc25 = 0;

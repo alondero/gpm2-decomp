@@ -6,7 +6,7 @@
 #include "control.h"
 #include "team.h"
 
-extern unsigned int DAT_0068040c;
+extern unsigned int kept_choice;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
@@ -71,6 +71,6 @@ void show_pick_internal_part_panel(int param_1)
             panel_controls[panel_control_count - 1].key = this_keys[row_2];
         }
     }
-    DAT_0068040c = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
+    kept_choice = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
     show_panel(0);
 }

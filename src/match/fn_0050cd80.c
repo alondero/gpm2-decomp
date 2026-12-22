@@ -18,7 +18,6 @@ extern int unused_0;
 extern char compare_unsigned[];
 extern int network_player;
 extern int network_mode;
-extern int DAT_00638ba8;
 extern short first_finisher;
 extern char car_incident[];
 extern short DAT_0066d200;
@@ -37,7 +36,7 @@ extern int FUN_00511300();
 extern int part_can_fail();
 extern int FUN_0051f8a0();
 extern int FUN_00521730();
-extern int FUN_00522da0();
+extern int add_race_time();
 extern int memset();
 extern int qsort();
 extern int rand();
@@ -111,7 +110,7 @@ void FUN_0050cd80(void)
         for (this_car = 0; car_count > this_car; this_car++) {
             FUN_0049d630(this_car);
             *(char *)((char *)&local_2 + this_car * 6) = (char)this_car;
-            *(int *)((char *)&local_3 + this_car * 6) = *(short *)(this_car * 0x606 + DAT_00638ba8 + 0x3a) + *(short *)(this_car * 0x606 + DAT_00638ba8 + 0x2e) * 2;
+            *(int *)((char *)&local_3 + this_car * 6) = cars[this_car].corner_speed[0] + cars[this_car].straight_speed[0] * 2;
             local_19 = *(short *)(DAT_006b4802 + cars[this_car].seat * 0x90 + cars[this_car].team * 0x1b0);
             *(int *)((char *)&local_3 + this_car * 6) = (unsigned int)local_19 / 0x64 * 2 - (unsigned int)cars[this_car].field_5a2 / 0xa;
             if ((unsigned int)*(int *)((char *)&local_3 + this_car * 6) < 0) {
@@ -479,7 +478,7 @@ void FUN_0050cd80(void)
         }
         for (this_car = 0; this_car < 0x27; this_car++) {
             if (cars[this_car].status < 8 || cars[this_car].status == 0x19) {
-                FUN_00522da0((int)DAT_0069cbb0, this_car, cars[this_car].race_hours, cars[this_car].race_minutes, cars[this_car].race_seconds, cars[this_car].race_fraction, cars[this_car].lap);
+                add_race_time((int)DAT_0069cbb0, this_car, cars[this_car].race_hours, cars[this_car].race_minutes, cars[this_car].race_seconds, cars[this_car].race_fraction, cars[this_car].lap);
                 for (p = 0; p < 0x13; p++) {
                     if (part_can_fail(cars[this_car].team, cars[this_car].seat, p) != 0 && teams[cars[this_car].team].control == 1) {
                         condition_2 = (int)(&chassis[cars[this_car].team][cars[this_car].seat].condition[p]);

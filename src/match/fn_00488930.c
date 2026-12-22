@@ -14,11 +14,11 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_0;
-extern unsigned int DAT_0054df34;
+extern unsigned int prefers_two_cars_page;
 extern int network_player;
 extern int network_mode;
-extern unsigned short DAT_00645fe0;
-extern unsigned short DAT_00645fe2;
+extern unsigned short view_follows_focus;
+extern unsigned short view_car;
 extern unsigned short DAT_0064604a;
 extern unsigned char car_incident;
 extern unsigned char pit_is_busy;
@@ -28,7 +28,7 @@ extern unsigned short DAT_00662c78;
 extern short car_count;
 extern unsigned char DAT_0066d1c0;
 extern short DAT_0066d262;
-extern unsigned char DAT_0066d3b2;
+extern unsigned char picking_car_on_track;
 extern short track_points;
 extern unsigned char session_type;
 extern short track_path;
@@ -52,8 +52,8 @@ int FUN_00489770(void);
 int FUN_00489800(void);
 int FUN_00489940(int car);
 unsigned int point_beside_car(int car, int offset);
-int FUN_00516ca0(int record);
-int FUN_00526e60(void);
+int reset_tyre_pressure(int car);
+int choose_race_drivers(void);
 int memset();
 
 void FUN_00488930(int param_1)
@@ -77,17 +77,17 @@ void FUN_00488930(int param_1)
         (&pit_is_busy)[this_row] = 0;
     }
     _DAT_0066d40c = (unsigned int)session_track.fastest_lap_minutes * 6000 + (unsigned int)session_track.fastest_lap_seconds * 100 + session_track.fastest_lap_fraction / 10;
-    DAT_00645fe0 = 1;
+    view_follows_focus = 1;
     if ((network_mode != 0) && (network_player != 0)) {
-        DAT_00645fe2 = network_player * 3;
+        view_car = network_player * 3;
     }
     else {
-        DAT_00645fe2 = 0;
+        view_car = 0;
     }
     _DAT_0064604c = 0;
     cars_on_track = 0;
-    DAT_0054df34 = 0;
-    DAT_0066d3b2 = 0;
+    prefers_two_cars_page = 0;
+    picking_car_on_track = 0;
     DAT_00661137 = 0;
     FUN_00489770();
     if (session_type != 5) {
@@ -168,7 +168,7 @@ void FUN_00488930(int param_1)
             cars[this_row].tyres[0].laps = 0;
             cars[this_row].tyre_set = 0;
             cars[this_row].fuel_to_add = 0;
-            FUN_00516ca0(this_row);
+            reset_tyre_pressure(this_row);
             if ((((team_transport[cars[this_row].team].flags
                 & 1) != 0) ||
                 (team_transport[cars[this_row].team].taken[3] <=
@@ -194,7 +194,7 @@ void FUN_00488930(int param_1)
     }
     load_page_picture(s_racepan_pcx_0071889c, 0, 0, 0x280, 0x1cc, 0x14);
     DAT_00662c78 = track_points / 0xdc / 2;
-    FUN_00526e60();
+    choose_race_drivers();
     DAT_0064604a = 0xffff;
     _DAT_0066d3b0 = 0;
     _DAT_006514d0 = 0;

@@ -6,7 +6,7 @@
 extern short focus_car;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-int FUN_004a1850(void);
+int refresh_windows(void);
 unsigned int time_is_faster(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 int FUN_00520490(unsigned int faster, int car);
 int memcpy();
@@ -45,6 +45,6 @@ void FUN_004a18f0(int car)
     memset((void *)((int)cars[car].lap_speed), 0, 0x118);
     memset((void *)((int)cars[car].lap_zone), 0, 4);
     if (((race_flags & 7) != 3) && (focus_car == car)) {
-        FUN_004a1850();
+        refresh_windows();
     }
 }

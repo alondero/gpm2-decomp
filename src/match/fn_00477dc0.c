@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00477dc0.
 
-extern unsigned int DAT_00589fdc;
+extern unsigned int setup_is_for_testing;
 extern unsigned short page_context;
 extern unsigned int active_control;
 int load_internals_page(void);
 int load_externals_page(void);
 int load_driver_aids_page(void);
 int load_car_setup_page(void);
-int FUN_00477e50(void);
+int open_acquire_technology_page(void);
 
 void research_menu_page_action(void)
 {
@@ -24,11 +24,11 @@ void research_menu_page_action(void)
         load_driver_aids_page();
         break;
     case 4:
-        DAT_00589fdc = 0;
+        setup_is_for_testing = 0;
         load_car_setup_page();
         break;
     case 5:
-        FUN_00477e50();
+        open_acquire_technology_page();
         break;
     }
 }

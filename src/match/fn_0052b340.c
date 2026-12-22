@@ -11,7 +11,7 @@ extern short two_cars_view_on;
 extern short player_team;
 extern int active_control;
 void send_packet();
-void FUN_00519760();
+void return_to_race_page();
 void FUN_0052b420();
 void show_select_car_panel();
 void open_two_cars_page();
@@ -27,7 +27,7 @@ void lap_times_page_action(void)
         if (two_cars_view_on != 0) {
             open_two_cars_page();
         } else {
-            FUN_00519760();
+            return_to_race_page();
         }
         break;
     case 2:

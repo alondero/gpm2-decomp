@@ -23,7 +23,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
 int draw_negotiation_strip(void);
-int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
+int draw_contract_details(int param_1, unsigned int text, unsigned int races);
 int FUN_004f16f0(int team);
 int sprintf();
 
@@ -124,11 +124,11 @@ void draw_fuel_contract_page(void)
         e = e + 0x26;
     }
     if (teams[player_team].fuel_supplier != 5) {
-        FUN_004f05b0(teams[player_team].fuel_supplier,
+        draw_contract_details(teams[player_team].fuel_supplier,
             fuel_suppliers[(unsigned int)teams[player_team].fuel_supplier].name,
             teams[player_team].fuel_races_left);
     }
     else {
-        FUN_004f05b0(0xffffffff, 0, 0);
+        draw_contract_details(0xffffffff, 0, 0);
     }
 }

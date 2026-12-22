@@ -19,7 +19,7 @@ extern int enable_race_menus();
 extern int show_race_windows();
 extern int car_out_panel_action();
 extern int FUN_00528030();
-extern int FUN_00528050();
+extern int cars_out_waiting();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
 
@@ -29,14 +29,14 @@ void show_car_out_panel(void)
     int the_text;
     int text_2;
 
-    if (FUN_00528050() <= car_out_shown) {
+    if (cars_out_waiting() <= car_out_shown) {
         FUN_00528030();
         resume_race_clock();
     }
     else {
         if (cars_out[car_out_shown].kind == 0x1c) {
             if (show_pit_board_panel(cars_out[car_out_shown].car) == 0) {
-                if (FUN_00528050() <= car_out_shown + 1) {
+                if (cars_out_waiting() <= car_out_shown + 1) {
                     car_out_panel_action();
                     return;
                     FUN_00528030();

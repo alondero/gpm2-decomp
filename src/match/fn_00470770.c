@@ -6,8 +6,8 @@ extern int text_field_bottom;
 extern int mouse_x;
 extern int mouse_y;
 extern unsigned char ui_mode;
-int FUN_0046f490(int control);
-int FUN_00470100(void);
+int edit_page_text_field(int control);
+int place_text_cursor(void);
 
 void FUN_00470770(int control)
 {
@@ -19,8 +19,8 @@ void FUN_00470770(int control)
     mouse_x = text_field_right;
     mouse_y = text_field_bottom;
     ui_mode = 0xc;
-    FUN_0046f490(control);
-    FUN_00470100();
+    edit_page_text_field(control);
+    place_text_cursor();
     mouse_x = old_mouse_x;
     mouse_y = old_mouse_y;
 }

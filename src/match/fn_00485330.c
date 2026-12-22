@@ -6,7 +6,7 @@
 extern unsigned int network_player;
 extern int network_mode;
 extern int race_list_owner;
-extern unsigned char DAT_0066d3b2;
+extern unsigned char picking_car_on_track;
 extern int page_event;
 extern unsigned char player_team;
 extern char ui_mode;
@@ -37,7 +37,7 @@ void pick_car_on_track_page_action(void)
         if ((network_mode != 0) && ((network_player + 0) == race_list_owner)) {
             send_packet(100, 0, 0xfe, 0, &player_team, 1);
         }
-        DAT_0066d3b2 = 0;
+        picking_car_on_track = 0;
         send_link_lobby_packet();
         page_background = 0xff;
         show_race_page();

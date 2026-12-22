@@ -39,12 +39,12 @@ int FUN_004a3e30(void);
 int FUN_004a41b0(void);
 int draw_race_announcement_page(void);
 int race_announcement_page_action(void);
-int FUN_004a7780(void);
+int allocate_race(void);
 int save_or_load(int mode, char *name);
 int play_music(int tune);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-int FUN_00531b40(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
-int FUN_00538980(int param_1);
+int send_plain_race_text(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
+int start_link_poll_timer(int fast);
 int memset();
 
 void show_race_announcement_page(void)
@@ -57,9 +57,9 @@ void show_race_announcement_page(void)
     if ((network_mode != 0) && (page_choice_1 == 0)) {
         race_flags = 0;
         memset(&DAT_0066d1b4, 0, 4);
-        FUN_004a7780();
+        allocate_race();
         FUN_004a3e30();
-        FUN_00538980(1);
+        start_link_poll_timer(1);
     }
     DAT_00645dd7 = 0;
     memset(&car_incident, 0, 0x27);
@@ -108,7 +108,7 @@ void show_race_announcement_page(void)
             save_or_load(1, s_Backup_Gps_00718aa8);
             LoadStringA(app_instance, 0x3b4d, &text_buffer, 0xff);
             the_backup_text = &text_buffer;
-            FUN_00531b40(0xfe, main_window, the_backup_text, s_Grand_Prix_Manager_2_00715030, 0);
+            send_plain_race_text(0xfe, main_window, the_backup_text, s_Grand_Prix_Manager_2_00715030, 0);
             for (the_loop = 0; the_loop < 8; the_loop = the_loop + 1) {
                 (&DAT_0064604f)[the_loop] = 0;
             }

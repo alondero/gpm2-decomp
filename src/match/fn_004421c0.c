@@ -5,8 +5,8 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned char DAT_006973d8;
-extern unsigned char DAT_006973d9;
+extern unsigned char chosen_circuit;
+extern unsigned char chosen_country;
 extern unsigned int page_choice_1;
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
@@ -29,8 +29,8 @@ void show_choose_circuit_page(void)
     i = 0;
     control_pictures = page_button_pictures + 0x400;
     load_file(s_contcanc_edy_00717170, control_pictures, 0x2940);
-    DAT_006973d8 = teams[page_choice_1].home_circuit;
-    DAT_006973d9 = teams[page_choice_1].home_country;
+    chosen_circuit = teams[page_choice_1].home_circuit;
+    chosen_country = teams[page_choice_1].home_country;
     open_page(draw_choose_circuit_page, choose_circuit_page_action, no_key_action);
     add_control(0, &DAT_00717180, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, &DAT_00717184, 500, 0x199, 0, 0x401b, 0, 3, 0);

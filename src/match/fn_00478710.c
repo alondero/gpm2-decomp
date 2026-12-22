@@ -9,7 +9,7 @@ extern unsigned char DAT_00717ea8;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int add_icon_bar(void);
 int draw_research_project_page(void);
@@ -30,7 +30,7 @@ void show_research_project_page(void)
         y = local_8 * 0x14 + 0x82;
         add_control(0, &DAT_00717ea4, iVar2 + 0x82, y - 2, 0, 0, 0, 0, 8);
         add_control(0, &DAT_00717ea8, iVar2 + 0x6e, y - 2, 0, 0, 0, 0, 0x10);
-        FUN_0044e980(0, iVar2 - 4, y, 0x87, 0x10);
+        add_press_hotspot(0, iVar2 - 4, y, 0x87, 0x10);
     }
     add_icon_bar();
     show_page(0);

@@ -13,11 +13,11 @@ extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
-int FUN_00409670(int param_1, int x, int y, int width, int height, int param_6, int param_7);
+int draw_see_through_picture(int picture, int x, int y, int width, int height, int pictures, int shade);
 int draw_page_background(char background);
-int FUN_00454370(int redraw);
-int FUN_00454760(int component, int redraw);
-int FUN_00454f30(int component);
+int draw_car_name_button(int redraw);
+int redraw_internal_part(int component, int redraw);
+int draw_component(int component);
 int draw_page_title(void);
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 
@@ -40,15 +40,15 @@ void draw_internals_page(void)
     text_colour = 0xdc;
     if (page_context == 6) {
         for (the_row = 0; the_row < 9; the_row = the_row + 1) {
-            FUN_00409670(the_row * 2 + 1, page_controls[the_row + 5].left,
+            draw_see_through_picture(the_row * 2 + 1, page_controls[the_row + 5].left,
                 page_controls[the_row + 5].top, 0x3c, 0x2c, page_button_pictures,
                 0x700);
         }
     }
     for (the_row = 0; the_row < 0xb; the_row = the_row + 1) {
-        FUN_00454f30(the_row);
+        draw_component(the_row);
     }
-    FUN_00454760(0xffffffff, 0);
+    redraw_internal_part(0xffffffff, 0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x19f0, &text_buffer, 0xff);
     text_2 = (int)&text_buffer;
@@ -71,6 +71,6 @@ void draw_internals_page(void)
     draw_picture(0, 0x34, 0x6f, 5, 0x2c, page_button_pictures + 0xe2e0);
     draw_bar(0x32, 0xac, 0x50, 8, 0x50, 100, 4);
     if (page_context != 6) {
-        FUN_00454370(0);
+        draw_car_name_button(0);
     }
 }

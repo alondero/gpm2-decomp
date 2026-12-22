@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005068a0.
 
-extern char DAT_00542310[];
+extern char packet_buffer[];
 extern char DAT_00542311;
 extern char link_choice[];
 extern int DAT_0054e7f2;
@@ -16,8 +16,8 @@ extern int DAT_0071b974;
 extern char DAT_0071ba80[];
 extern int send_packet();
 extern int wait_for_network();
-extern int FUN_00509060();
-extern int FUN_00509fa0();
+extern int write_link_packet();
+extern int copy_file();
 __declspec(dllimport) int __stdcall Sleep(int);
 __declspec(dllimport) int __stdcall _hread(int, int, int);
 __declspec(dllimport) int __stdcall _lclose(int);
@@ -53,7 +53,7 @@ void send_file(int target, int name, int param_3)
     DAT_0055dc3c = target;
     DAT_0071b974 = 0;
     DAT_0055d414 = 0;
-    FUN_00509060(4, 0);
+    write_link_packet(4, 0);
     return;
 LAB_00506937:
     ;
@@ -66,11 +66,11 @@ LAB_00506937:
         name_9 = name;
     }
     sprintf((int)this_text, "%sTempFile.Pl%d", (int)(link_choice + 0x34), network_player);
-    FUN_00509fa0(name, (int)this_text);
-    *(char *)DAT_00542310 = 2;
+    copy_file(name, (int)this_text);
+    *(char *)packet_buffer = 2;
     DAT_00542311 = (char)param_3;
-    sprintf((int)(DAT_00542310 + 2), (int)DAT_0071ba80, network_player);
-    send_packet(0x17, 0, target, 0, (int)DAT_00542310, 0x80);
+    sprintf((int)(packet_buffer + 2), (int)DAT_0071ba80, network_player);
+    send_packet(0x17, 0, target, 0, (int)packet_buffer, 0x80);
     return;
 LAB_005069e7:
     ;

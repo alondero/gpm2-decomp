@@ -3,13 +3,13 @@
 
 extern char draw_advice_panel[];
 extern char advice_panel_action[];
-extern char DAT_005c80fa;
+extern char advice_number;
 extern unsigned short game_options;
 extern int panel_y;
 extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
-extern char DAT_00716122[];
+extern char advice_seen[];
 extern int open_panel();
 extern int add_panel_buttons();
 extern int show_panel();
@@ -44,7 +44,7 @@ void show_advice_panel(int advice)
         if ((game_options & 8) == 0) {
             return;
         }
-        if ((*(int *)(DAT_00716122 + player_team * 4) & 1 << advice - 0x14) != 0) {
+        if ((*(int *)(advice_seen + player_team * 4) & 1 << advice - 0x14) != 0) {
             return;
         }
     case 0x25:
@@ -136,7 +136,7 @@ void show_advice_panel(int advice)
     title_l = (int)text_buffer;
     open_panel(title_l, width_9, height_2, 0, (int)draw_advice_panel, (int)advice_panel_action);
     panel_y = 0x3c;
-    DAT_005c80fa = (char)advice;
+    advice_number = (char)advice;
     add_panel_buttons(1);
     show_panel(0);
 }

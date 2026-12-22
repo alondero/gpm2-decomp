@@ -13,7 +13,7 @@ int load_team_logo(void);
 int reset_sponsors(void);
 int FUN_0043cad0(void);
 int find_driver(unsigned int team, unsigned int seat);
-int FUN_00444910(void);
+int move_players_first(void);
 int FUN_00447820(void);
 int FUN_00447990(void);
 int FUN_00447bd0(void);
@@ -22,7 +22,7 @@ int FUN_004724d0(void);
 int FUN_004f1b80(void);
 int rand();
 
-void FUN_0043c3a0(void)
+void set_up_new_game(void)
 {
     int the_values[11];
     int the_result;
@@ -78,7 +78,7 @@ void FUN_0043c3a0(void)
         teams[10].field_006 = 0x10;
         teams[10].engine_seasons = 3;
     }
-    FUN_00444910();
+    move_players_first();
     reset_sponsors();
     if (teams[the_row].scenario != 0) {
         teams[the_row].difficulty = game_difficulty;

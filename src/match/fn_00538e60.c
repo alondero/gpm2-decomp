@@ -6,7 +6,7 @@ int FUN_00538440(int, int, int, int, int);
 void FUN_00538f30();
 void FUN_005391f0();
 
-int FUN_00538e60(void)
+int poll_link_messages(void)
 {
     int the_result;
     unsigned int the_rate;

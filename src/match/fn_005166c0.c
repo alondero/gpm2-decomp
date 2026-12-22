@@ -12,7 +12,7 @@ extern int control_pictures;
 extern int page_button_pictures;
 int team_car();
 void load_race_pictures();
-void FUN_0050c2f0();
+void load_car_speeds();
 void open_two_cars_page();
 void open_race_page();
 void resume_race_clock();
@@ -24,7 +24,7 @@ void FUN_005166c0()
     race_team = page_choice_1;
     control_pictures = page_button_pictures;
     load_race_pictures();
-    FUN_0050c2f0();
+    load_car_speeds();
     if (two_cars_view_on != 0) {
         open_two_cars_page();
     } else {

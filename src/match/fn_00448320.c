@@ -5,7 +5,7 @@ extern char panel_text[];
 extern int panel_control;
 extern char DAT_00716258;
 extern char DAT_00716259;
-extern char DAT_0071625a;
+extern char time_limit_minutes;
 extern int show_panel();
 extern int close_panel();
 extern int show_main_page();
@@ -49,25 +49,25 @@ void time_control_panel_action(void)
         return;
     case 4:
         if ((char)atoi((int)(panel_text + 0x12c)) > 1) {
-            DAT_0071625a = atoi((int)(panel_text + 0x12c));
+            time_limit_minutes = atoi((int)(panel_text + 0x12c));
         }
         else {
-            DAT_0071625a = 1;
+            time_limit_minutes = 1;
         }
         enable_control(6, 0);
         show_panel(0);
         return;
     case 5:
-        DAT_0071625a = 0;
+        time_limit_minutes = 0;
         shade_control(6, 0);
         show_panel(0);
         return;
     case 6:
         if ((char)atoi((int)(panel_text + 0x12c)) > 1) {
-            DAT_0071625a = atoi((int)(panel_text + 0x12c));
+            time_limit_minutes = atoi((int)(panel_text + 0x12c));
         }
         else {
-            DAT_0071625a = 1;
+            time_limit_minutes = 1;
         }
         return;
     }

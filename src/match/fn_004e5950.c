@@ -5,7 +5,7 @@ extern int network_mode;
 int add_news();
 int send_packet();
 
-void FUN_004e5950(int story, int subject, int other_subject)
+void send_news(int story, int subject, int other_subject)
 {
     int data[3];
 

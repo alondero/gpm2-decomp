@@ -18,10 +18,10 @@ extern char DAT_00678a02[];
 extern int track_picture;
 extern char team_logo[];
 extern char page_background;
-extern int FUN_00409430();
+extern int draw_half_size_picture();
 extern int load_backdrop();
 extern int restore_screen();
-extern int FUN_00481230();
+extern int refresh_weather_button();
 extern int FUN_004815c0();
 extern int draw_race_buttons();
 extern int update_race_panel();
@@ -112,9 +112,9 @@ void FUN_00481270(int param_1)
         FUN_004a1840();
         draw_race_buttons(0xff, 0);
         update_race_panel(0xffff, 0);
-        FUN_00481230(0);
+        refresh_weather_button(0);
         if ((race_flags & 8) != 0) {
-            FUN_00409430(0, 0x52, 0x1a9, 0x20, 0x20, (int)team_logo);
+            draw_half_size_picture(0, 0x52, 0x1a9, 0x20, 0x20, (int)team_logo);
         }
         if (network_mode != 0) {
             if (network_player == 0) {

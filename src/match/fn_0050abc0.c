@@ -9,7 +9,7 @@ void start_waiting_cursor();
 int stop_waiting_cursor();
 int draw_two_cars_page();
 
-void FUN_0050abc0()
+void refresh_race_pages()
 {
     if (network_mode != 0) {
         if (network_player == 0) {

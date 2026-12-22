@@ -3,7 +3,7 @@
 
 extern unsigned char DAT_0071be94;
 extern int network_mode;
-extern unsigned char DAT_006510d0;
+extern unsigned char tv_report;
 extern int current_music;
 void wait_for_network();
 void enable_race_menus();
@@ -12,7 +12,7 @@ void show_windows();
 void FUN_00520e30();
 void activate_window();
 void close_panel();
-void FUN_00481230();
+void refresh_weather_button();
 void play_silence();
 void FUN_0040fa50();
 void load_backdrop();
@@ -37,10 +37,10 @@ void tv_report_panel_action(void)
     show_windows();
     FUN_00520e30();
     activate_window(0);
-    if (DAT_006510d0 == 0x14) {
+    if (tv_report == 0x14) {
         close_panel(0);
-        FUN_00481230(1);
-    } else if (DAT_006510d0 >= 1 && DAT_006510d0 <= 0xa) {
+        refresh_weather_button(1);
+    } else if (tv_report >= 1 && tv_report <= 0xa) {
         play_silence();
         FUN_0040fa50(1);
         load_backdrop("dumrace.pcx", 0x104);

@@ -12,7 +12,7 @@ extern unsigned int panel_x;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_title(int param_1);
-int FUN_00446ac0(int x, int y, int param_3, int param_4, int param_5, int param_6, int redraw);
+int draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int param_6, int redraw);
 int FUN_00446d90(int redraw);
 
 void draw_scenarios_panel(void)
@@ -24,7 +24,7 @@ void draw_scenarios_panel(void)
     i = 0;
     draw_panel_title(0);
     for (; i < 5; i = i + 1) {
-        FUN_00446ac0(panel_x + 0x14, i * 0x23 + panel_y + 0x37, 3, page_choice_1 == i,
+        draw_wide_button(panel_x + 0x14, i * 0x23 + panel_y + 0x37, 3, page_choice_1 == i,
             1, i, 0);
     }
     FUN_00446d90(0);

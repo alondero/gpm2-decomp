@@ -16,11 +16,11 @@ int draw_text();
 int text_width(int text, unsigned int font);
 int draw_page_background(char background);
 int draw_control(int control, unsigned int flags);
-int FUN_00454370(int redraw);
+int draw_car_name_button(int redraw);
 int draw_mechanics_bar(unsigned int x, unsigned int y, unsigned int redraw);
-int FUN_00455db0(int redraw);
+int draw_gear_ratios(int redraw);
 int FUN_00457b20(int param_1, int redraw);
-int FUN_00457ed0(int param_1, int param_2);
+int draw_wing_angles(int param_1, int redraw);
 int draw_chassis_weight(int team, int seat, int x, int y, int redraw);
 int draw_page_title(void);
 int FUN_0046af70(int redraw);
@@ -42,8 +42,8 @@ void draw_car_setup_page(void)
 
     draw_page_background(0x5c);
     draw_page_title();
-    FUN_00455db0(0);
-    FUN_00457ed0(4, 0);
+    draw_gear_ratios(0);
+    draw_wing_angles(4, 0);
     FUN_00457b20(4, 0);
     FUN_0046afe0(0);
     FUN_0046af70(0);
@@ -72,7 +72,7 @@ void draw_car_setup_page(void)
     LoadStringA(app_instance, 0x1a19, &text_buffer, 0xff);
     text_7 = (int)&text_buffer;
     draw_text(text_7, 0xb7, 0x137, 0);
-    FUN_00454370(0);
+    draw_car_name_button(0);
     draw_chassis_weight(page_choice_1, page_choice_2, 0x15b, 0x19b, 0);
     draw_mechanics_bar(0x56, 0x3a, 0);
     if (page_context == 6) {

@@ -6,7 +6,7 @@ extern int DAT_0055d5c8;
 extern int DAT_0055d5d0;
 extern int (*DAT_0055d69c)(int);
 void set_cursor();
-void FUN_0050a6f0();
+void stop_notice_timer();
 int release_input();
 __declspec(dllimport) int __stdcall DestroyWindow(int);
 
@@ -15,7 +15,7 @@ void close_notice()
     if (notice_window != 0) {
         DestroyWindow(notice_window);
         notice_window = 0;
-        FUN_0050a6f0();
+        stop_notice_timer();
         set_cursor(0x7f00);
         if (DAT_0055d69c != 0) {
             DAT_0055d69c(DAT_0055d5c8 == 0);

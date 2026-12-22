@@ -3,7 +3,7 @@
 
 int show_main_page();
 
-void FUN_004e8400()
+void leave_results_pages()
 {
     show_main_page();
 }

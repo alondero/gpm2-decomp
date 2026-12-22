@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052bcb0.
 
-extern int DAT_0054df34;
+extern int prefers_two_cars_page;
 extern int network_player;
 extern int network_mode;
 extern short two_cars_view_on;
@@ -12,7 +12,7 @@ void show_two_cars_page();
 
 void open_two_cars_page()
 {
-    if (DAT_0054df34 == 0) {
+    if (prefers_two_cars_page == 0) {
         open_race_page();
     } else {
         if (network_mode != 0) {

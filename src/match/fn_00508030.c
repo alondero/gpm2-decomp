@@ -3,10 +3,10 @@
 
 #include "network.h"
 
-extern unsigned char DAT_0054e7fa;
+extern unsigned char has_baton;
 extern int DAT_0055dbcc;
 extern unsigned char DAT_0055dbd0;
-extern int DAT_0057b294;
+extern int packet_count;
 extern int network_player;
 extern int DAT_0057b3c8;
 extern int DAT_0057b3cc;
@@ -17,12 +17,12 @@ void FUN_00508030()
     DAT_0057b3c8 = 0xa;
     DAT_0055dbcc = 0xa;
     DAT_0057b3cc = 0;
-    DAT_0057b294 = 0;
+    packet_count = 0;
     DAT_0055dbd0 = 0;
     DAT_0071b940 = 0;
     if (link_players[network_player].is_host == 1) {
-        DAT_0054e7fa = 1;
+        has_baton = 1;
     } else {
-        DAT_0054e7fa = 0;
+        has_baton = 0;
     }
 }

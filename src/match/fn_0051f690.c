@@ -5,10 +5,10 @@
 
 extern int DAT_0054dfb0;
 extern int DAT_0054e134;
-extern signed char DAT_00645de0[];
+extern signed char car_has_stalled[];
 extern unsigned char *DAT_00638ba8;
 extern unsigned short grid_slots[];
-void FUN_0051f4e0();
+void put_car_in_pit();
 
 void FUN_0051f690(void)
 {
@@ -17,7 +17,7 @@ void FUN_0051f690(void)
 
     DAT_0054dfb0 = 0;
     for (car = 0; car < 0x27; car++) {
-        if (DAT_00645de0[car] == 1) {
+        if (car_has_stalled[car] == 1) {
             DAT_0054dfb0 = 1;
             DAT_0054e134 = car;
             cars[car].state = 0x85;
@@ -25,7 +25,7 @@ void FUN_0051f690(void)
             jj = 0x82;
             cars[car].track_position = grid_slots[jj];
             jj++;
-            FUN_0051f4e0(car, 0xa);
+            put_car_in_pit(car, 0xa);
             cars[car].laps_since_pit = 1;
             DAT_00638ba8[car * 0x606 + 0x21] = 1;
         }

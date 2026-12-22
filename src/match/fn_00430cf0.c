@@ -18,7 +18,7 @@ int work_out_insurance(unsigned int team);
 unsigned char * newest_part(int team, int component);
 int memset();
 
-void FUN_00430cf0(void)
+void clear_team_season(void)
 {
     int component;
     int team;

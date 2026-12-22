@@ -9,7 +9,7 @@ extern unsigned int app_instance;
 extern int panel_control_count;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int frame_controls(int first, int last, unsigned int flags);
-int FUN_00452f10(unsigned int engine, int redraw);
+int draw_engine_row(unsigned int engine, int redraw);
 
 void draw_next_engine_panel(void)
 {
@@ -23,6 +23,6 @@ void draw_next_engine_panel(void)
     draw_panel_text(the_text, 0x14, 0x1e, 0, 0xdc);
     frame_controls(2, panel_control_count - 1, 0);
     for (; i < 0x10; i = i + 1) {
-        FUN_00452f10(i, 0);
+        draw_engine_row(i, 0);
     }
 }

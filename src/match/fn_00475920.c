@@ -12,7 +12,7 @@ extern unsigned char DAT_00717e38;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int add_icon_bar(void);
 int draw_design_spending_page(void);
@@ -55,7 +55,7 @@ void show_design_spending_page(void)
         the_ypos = the_row * 0x14 + 0x82;
         add_control(0, &DAT_00717e34, this_xbase + 0xd2, the_ypos - 2, 0, local_8[the_row * 2], 0, 0, 8);
         add_control(0, &DAT_00717e38, this_xbase + 0xbe, the_ypos - 2, 0, local_8[the_row * 2 + 1], 0, 0, 0x10);
-        FUN_0044e980(0, this_xbase + 0x46, the_ypos, 0x78, 0x10);
+        add_press_hotspot(0, this_xbase + 0x46, the_ypos, 0x78, 0x10);
     }
     add_icon_bar();
     show_page(0);

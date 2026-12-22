@@ -1,16 +1,16 @@
 // MATCH: exact
 extern unsigned short race_flags;
-void FUN_00511b00();
+void add_driver_message();
 
 void FUN_00513120(int first, int second)
 {
-    int pp;
+    int message;
 
-    pp = first * 2 + 1;
+    message = first * 2 + 1;
     if (second == 0) {
-        pp++;
+        message++;
     }
     if ((race_flags & 0x100) != 0) {
-        FUN_00511b00(pp);
+        add_driver_message(message);
     }
 }

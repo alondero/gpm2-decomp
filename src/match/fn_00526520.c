@@ -5,8 +5,8 @@
 #include "car.h"
 
 extern int network_mode;
-extern short DAT_00645fe0;
-extern char DAT_0066e4e0[];
+extern short view_follows_focus;
+extern char coverage_flags[];
 extern short two_cars_view_on;
 extern char session_started;
 extern char ui_mode;
@@ -38,7 +38,7 @@ void tv_coverage_page_action(void)
     case 1:
         send_link_lobby_packet();
         if (network_mode != 0) {
-            send_packet(0x3d, 0, 0xfc, 0, (int)DAT_0066e4e0, 0x27);
+            send_packet(0x3d, 0, 0xfc, 0, (int)coverage_flags, 0x27);
             dim_control(1, 1);
             set_cursor(0x7f02);
         }
@@ -61,7 +61,7 @@ void tv_coverage_page_action(void)
         }
         switch (the_control_value) {
         case -2:
-            DAT_00645fe0 = 1;
+            view_follows_focus = 1;
             set_controls_on(active_control, active_control, 1, 1);
             set_controls_on(active_control + 1, active_control + 1, 0, 1);
             draw_control(active_control, 0);
@@ -69,7 +69,7 @@ void tv_coverage_page_action(void)
             FUN_00526450(1);
             break;
         case -3:
-            DAT_00645fe0 = 0;
+            view_follows_focus = 0;
             set_controls_on(active_control - 1, active_control - 1, 0, 1);
             set_controls_on(active_control, active_control, 1, 1);
             draw_control(active_control, 0);
@@ -86,11 +86,11 @@ void tv_coverage_page_action(void)
             if (local_8 == 3) {
                 if (page_controls[active_control].picture == 0x63) {
                     the_picture = 0xb;
-                    *(char *)(DAT_0066e4e0 + the_car) = 0;
+                    *(char *)(coverage_flags + the_car) = 0;
                 }
                 else {
                     the_picture = 0xd;
-                    *(char *)(DAT_0066e4e0 + the_car) = 0xff;
+                    *(char *)(coverage_flags + the_car) = 0xff;
                 }
                 for (i = 1; i <= 3; i++) {
                     page_controls[active_control - i].pressed_picture = the_picture - 1;
@@ -99,7 +99,7 @@ void tv_coverage_page_action(void)
                 }
             }
             else {
-                *(char *)(DAT_0066e4e0 + the_car) = *(unsigned char *)(DAT_0066e4e0 + the_car) ^ 1 << (char)local_8;
+                *(char *)(coverage_flags + the_car) = *(unsigned char *)(coverage_flags + the_car) ^ 1 << (char)local_8;
             }
             if ((the_control_value & 0xff) == 3) {
                 the_picture += 0x56;

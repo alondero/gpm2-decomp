@@ -27,7 +27,7 @@ extern char DAT_00719030[];
 extern int DAT_0071b630;
 extern int close_panel();
 extern int FUN_004078a0();
-extern int FUN_004078d0();
+extern int restart_timers();
 extern int load_team_logo();
 extern int show_message();
 extern int stop_race_clock();
@@ -289,7 +289,7 @@ int save_or_load(int mode, int name)
         if (network_mode != 0 && network_player == 0 && network_mode == 2 && the_result == 0 && local_9 != 0) {
             FUN_0050a340(0xfe, 1, 0, 0);
         }
-        FUN_004078d0();
+        restart_timers();
     }
     DAT_0071b630 = 0;
     _chdrive(DAT_0061b264);

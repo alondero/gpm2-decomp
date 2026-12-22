@@ -32,7 +32,7 @@ extern int draw_page_background();
 extern int trim_name();
 extern int money_text();
 extern int chassis_cost();
-extern int FUN_004d0030();
+extern int chassis_order_cost();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcat();
@@ -149,7 +149,7 @@ void draw_buy_parts_page(void)
     LoadStringA(app_instance, 0x26f7, (int)text_buffer, 0xff);
     text_6 = (int)text_buffer;
     x = draw_text(text_6, 0x28, y, 0) + 5;
-    amount_4 = FUN_004d0030(player_team, 1);
+    amount_4 = chassis_order_cost(player_team, 1);
     LoadStringA(app_instance, 0x26f4, (int)text_buffer, 0xff);
     format_p = (int)text_buffer;
     sprintf((int)trimmed_2, format_p, season_c + 0x7cc, money_text(amount_4));

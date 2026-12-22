@@ -5,7 +5,7 @@
 
 extern int network_player;
 extern char network_players[];
-extern int DAT_0069c8c0;
+extern int link_dialog;
 extern char link_team_player[];
 extern int list_link_players();
 extern int send_link_teams();
@@ -41,7 +41,7 @@ int add_link_player(int message)
     this_buffer += 0xe;
     *(int *)(this_buffer) = link_players[network_player].connection;
     this_buffer += 4;
-    list_link_teams(GetDlgItem(DAT_0069c8c0, 0x3f5));
+    list_link_teams(GetDlgItem(link_dialog, 0x3f5));
     sprintf((int)the_text, "sending DP_MSG_INITIAL_TEAM to %d", *(int *)network_players);
     no_action((int)the_text);
     send_direct_play(link_players[network_player].connection, *(int *)(message + 8), 1, (int)the_data, 0x16);

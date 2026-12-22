@@ -31,7 +31,7 @@ extern char s_peracc_pcx_00715ef0[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int load_backdrop(char *name, unsigned int flags);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
-int FUN_004415c0(unsigned int param_1, unsigned int team);
+int find_department_head(unsigned int kind, unsigned int team);
 char * trim_name(char *name, char *trimmed);
 int FUN_004cd6a0();
 int sprintf();
@@ -74,7 +74,7 @@ void draw_letter_page(void)
     switchval_2 = (unsigned char)(&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
     if (page_context == 10) {
         FUN_004cd6a0((int)player_team, (int)staff_kind,
-            FUN_004415c0((int)staff_kind, (int)player_team), the_skill);
+            find_department_head((int)staff_kind, (int)player_team), the_skill);
     }
     switch(switchval_2) {
     case 0:

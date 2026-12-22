@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f8c20.
 
-extern int DAT_0071b328;
-extern char DAT_0071b320;
+extern int windows_shown_count;
+extern char windows_are_shown;
 
-void FUN_004f8c20()
+void raise_windows_count()
 {
-    if (++DAT_0071b328 >= 0) {
-        DAT_0071b320 = 1;
+    if (++windows_shown_count >= 0) {
+        windows_are_shown = 1;
     } else {
-        DAT_0071b320 = 0;
+        windows_are_shown = 0;
     }
 }

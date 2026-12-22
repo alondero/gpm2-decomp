@@ -22,10 +22,10 @@ extern int draw_grouped_number();
 extern int draw_text();
 extern int draw_panel_text();
 extern int draw_page_background();
-extern int FUN_0041db30();
-extern int FUN_0041dcd0();
+extern int draw_assistant_counts();
+extern int draw_department_wages();
 extern int FUN_00422870();
-extern int FUN_004253d0();
+extern int draw_offer_bar();
 extern int draw_negotiation_strip();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -166,10 +166,10 @@ void draw_staff_page(void)
     text_colour = 0xb;
     switch (staff_kind) {
     case 4:
-        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, designers[page_subject].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, designers[page_subject].race_bonus, 0x21, 0);
-        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, designers[page_subject].championship_bonus, 0x27, 0);
-        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, designers[page_subject].salary, 0x1e, 0);
+        draw_offer_bar(0x105, 0x9b, 0x18, 0xe, designers[page_subject].contract_length, 0x24, 0);
+        draw_offer_bar(0xd7, 0xb5, 0x46, 0xe, designers[page_subject].race_bonus, 0x21, 0);
+        draw_offer_bar(0xd7, 0xc8, 0x46, 0xe, designers[page_subject].championship_bonus, 0x27, 0);
+        draw_offer_bar(0x50, 0x9b, 0x3c, 0xe, designers[page_subject].salary, 0x1e, 0);
         sprintf((int)_f.text_33, "%d / %d", designers[page_subject].contract_left, designers[page_subject].contract_length);
         draw_text((int)_f.text_33, 0x109, 0x9b, 0);
         draw_grouped_number(designers[page_subject].race_bonus, 0xdc, 0xb5, 0);
@@ -191,10 +191,10 @@ void draw_staff_page(void)
         draw_text(*(int *)(DAT_0071cd88 + designers[page_subject].morale * 4), _f.x + 5, 0x177, 0);
         break;
     case 5:
-        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, engineers[page_subject].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, engineers[page_subject].race_bonus, 0x21, 0);
-        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, engineers[page_subject].championship_bonus, 0x27, 0);
-        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, engineers[page_subject].salary, 0x1e, 0);
+        draw_offer_bar(0x105, 0x9b, 0x18, 0xe, engineers[page_subject].contract_length, 0x24, 0);
+        draw_offer_bar(0xd7, 0xb5, 0x46, 0xe, engineers[page_subject].race_bonus, 0x21, 0);
+        draw_offer_bar(0xd7, 0xc8, 0x46, 0xe, engineers[page_subject].championship_bonus, 0x27, 0);
+        draw_offer_bar(0x50, 0x9b, 0x3c, 0xe, engineers[page_subject].salary, 0x1e, 0);
         sprintf((int)_f.text_33, (int)DAT_00715dd0, engineers[page_subject].contract_left, engineers[page_subject].contract_length);
         draw_text((int)_f.text_33, 0x109, 0x9b, 0);
         draw_grouped_number(engineers[page_subject].race_bonus, 0xdc, 0xb5, 0);
@@ -216,9 +216,9 @@ void draw_staff_page(void)
         draw_text(*(int *)(DAT_0071cd88 + engineers[page_subject].morale * 4), _f.x + 5, 0x177, 0);
         break;
     case 7:
-        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, commercial_managers[page_subject].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, commercial_managers[page_subject].commission, 0x21, 0);
-        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, commercial_managers[page_subject].salary, 0x1e, 0);
+        draw_offer_bar(0x105, 0x9b, 0x18, 0xe, commercial_managers[page_subject].contract_length, 0x24, 0);
+        draw_offer_bar(0xd7, 0xb5, 0x46, 0xe, commercial_managers[page_subject].commission, 0x21, 0);
+        draw_offer_bar(0x50, 0x9b, 0x3c, 0xe, commercial_managers[page_subject].salary, 0x1e, 0);
         sprintf((int)_f.text_33, (int)DAT_00715dd8, commercial_managers[page_subject].contract_left, commercial_managers[page_subject].contract_length);
         draw_text((int)_f.text_33, 0x109, 0x9b, 0);
         draw_grouped_number(commercial_managers[page_subject].commission, 0xdc, 0xb5, 0);
@@ -239,10 +239,10 @@ void draw_staff_page(void)
         draw_text(*(int *)(DAT_0071cd88 + commercial_managers[page_subject].morale * 4), _f.x + 5, 0x177, 0);
         break;
     case 6:
-        FUN_004253d0(0x105, 0x9b, 0x18, 0xe, mechanics[page_subject].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, mechanics[page_subject].race_bonus, 0x21, 0);
-        FUN_004253d0(0xd7, 0xc8, 0x46, 0xe, mechanics[page_subject].championship_bonus, 0x27, 0);
-        FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, mechanics[page_subject].salary, 0x1e, 0);
+        draw_offer_bar(0x105, 0x9b, 0x18, 0xe, mechanics[page_subject].contract_length, 0x24, 0);
+        draw_offer_bar(0xd7, 0xb5, 0x46, 0xe, mechanics[page_subject].race_bonus, 0x21, 0);
+        draw_offer_bar(0xd7, 0xc8, 0x46, 0xe, mechanics[page_subject].championship_bonus, 0x27, 0);
+        draw_offer_bar(0x50, 0x9b, 0x3c, 0xe, mechanics[page_subject].salary, 0x1e, 0);
         sprintf((int)_f.text_33, (int)DAT_00715de0, mechanics[page_subject].contract_left, mechanics[page_subject].contract_length);
         draw_text((int)_f.text_33, 0x109, 0x9b, 0);
         draw_grouped_number(mechanics[page_subject].race_bonus, 0xdc, 0xb5, 0);
@@ -265,6 +265,6 @@ void draw_staff_page(void)
         break;
     }
     draw_negotiation_strip();
-    FUN_0041db30(0);
-    FUN_0041dcd0(0);
+    draw_assistant_counts(0);
+    draw_department_wages(0);
 }

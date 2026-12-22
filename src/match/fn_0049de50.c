@@ -9,6 +9,10 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
+extern int unused_3;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern int unused_0;
 extern int unused_1;
 extern int network_player;
@@ -20,7 +24,6 @@ extern short focus_car;
 extern short first_finisher;
 extern char DAT_00651256[];
 extern char DAT_00651258[];
-extern char DAT_0065125c[];
 extern char DAT_0066d200[];
 extern short car_count;
 extern short race_view_on;
@@ -54,10 +57,10 @@ extern int redraw_whole_window();
 extern int push_window();
 extern int pop_window();
 extern int send_packet();
-extern int FUN_005209f0();
+extern int queue_tv_event();
 extern int last_split_passed();
 extern int split_time();
-extern int FUN_00522750();
+extern int gap_between_cars();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int abs();
 extern int sprintf();
@@ -225,7 +228,7 @@ void FUN_0049de50(void)
                     if (cars[_f.other_car].state != 0x82 && (cars[_f.other_car].lane_marker == 0x71 || cars[_f.other_car].lane_marker == 0x72 || cars[_f.other_car].lane_marker == 0x3e8)) {
                         _f.car_3 = car_in_place(cars[_f.other_car].position + 1);
                         if (*(unsigned char *)(_f.local_258 + _f.other_car) != _f.car_3) {
-                            FUN_005209f0(_f.car_3, _f.other_car, 1);
+                            queue_tv_event(_f.car_3, _f.other_car, 1);
                         }
                     }
                     break;
@@ -235,7 +238,7 @@ void FUN_0049de50(void)
                         if (cars[_f.other_car].state != 0x82 && cars[_f.other_car].state != 0x84 && cars[_f.other_car].state != 0x85 && cars[_f.other_car].state != 0x86) {
                             _f.car_3 = car_in_place(cars[_f.other_car].position - 1);
                             if ((cars[_f.car_3].lane_marker == 0x71 || cars[_f.car_3].lane_marker == 0x72 || cars[_f.car_3].lane_marker == 0x3e8) && *(unsigned char *)(_f.local_460 + _f.other_car) != _f.car_3) {
-                                FUN_005209f0(_f.other_car, _f.car_3, 0xa);
+                                queue_tv_event(_f.other_car, _f.car_3, 0xa);
                             }
                         }
                         break;
@@ -275,7 +278,7 @@ void FUN_0049de50(void)
                 *(int *)(_f.local_140 + _f.other_car * 4) = -3;
             }
             else {
-                *(int *)(_f.local_39c + _f.other_car * 4) = *(short *)(DAT_0065125c + _f.car_8 * 0xe) / 0x64 + *(short *)(DAT_00651256 + _f.car_8 * 0xe) * 0x57e40 + ((short (*)[7])DAT_00651258)[_f.car_8][0] * 0x1770 + ((&race_times[_f.car_8].seconds)[0] + 0) * 0x64;
+                *(int *)(_f.local_39c + _f.other_car * 4) = race_times[_f.car_8].fraction / 0x64 + *(short *)(DAT_00651256 + _f.car_8 * 0xe) * 0x57e40 + ((short (*)[7])DAT_00651258)[_f.car_8][0] * 0x1770 + ((&race_times[_f.car_8].seconds)[0] + 0) * 0x64;
                 *(int *)(_f.local_140 + _f.other_car * 4) = race_times[_f.car_8].laps;
             }
         }
@@ -376,7 +379,7 @@ void FUN_0049de50(void)
                             }
                         }
                         else {
-                            *(struct block_12 *)&_f.local_210 = *(struct block_12 *)(FUN_00522750((int)_f.local_4bc, _f.car_4, _f.car_5));
+                            *(struct block_12 *)&_f.local_210 = *(struct block_12 *)(gap_between_cars((int)_f.local_4bc, _f.car_4, _f.car_5));
                             if (_f.local_210 == 0) {
                                 if (_f.j == 0) {
                                     _f.text_8 = 0;

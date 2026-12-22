@@ -6,14 +6,14 @@
 
 extern char ui_mode;
 extern int main_window;
-extern int DAT_0071755c;
-int FUN_00450770(void);
+extern int message_box_state;
+int release_control(void);
 
 void FUN_00450650(void)
 {
     KillTimer(main_window, 10);
-    if (DAT_0071755c == 1) {
-        FUN_00450770();
+    if (message_box_state == 1) {
+        release_control();
     }
     else {
         switch ((int)ui_mode) {

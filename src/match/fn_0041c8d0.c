@@ -23,19 +23,19 @@ extern int app_instance;
 extern short current_year;
 extern int active_control;
 extern int advance_game();
-extern int FUN_00412a40();
-extern int FUN_0041b640();
+extern int leave_staff_pages();
+extern int draw_term_values();
 extern int FUN_0041d550();
-extern int FUN_0041db30();
-extern int FUN_0041dcd0();
+extern int draw_assistant_counts();
+extern int draw_department_wages();
 extern int count_assistants();
-extern int FUN_0041e2a0();
+extern int find_salary_ranges();
 extern int FUN_0041e790();
 extern int show_recruitment_panel();
 extern int FUN_00428040();
 extern int refresh_area();
 extern int show_message();
-extern int FUN_00450770();
+extern int release_control();
 extern int icon_bar_action();
 extern int next_page_text_field();
 extern int FUN_004c1620();
@@ -63,7 +63,7 @@ void staff_page_action(void)
     local_8 = 1;
     switch (active_control) {
     case -1:
-        FUN_0041b640();
+        draw_term_values();
         refresh_area(0xe1, 0x112, 0x110, 0x11f);
         next_page_text_field(1, 5);
         return;
@@ -124,36 +124,36 @@ void staff_page_action(void)
             if (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
                 unsaved_changes = 1;
                 (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xa - active_control) * 2))++;
-                FUN_0041e2a0();
-                FUN_0041db30(2);
-                FUN_0041dcd0(2);
+                find_salary_ranges();
+                draw_assistant_counts(2);
+                draw_department_wages(2);
             }
             break;
         case 5:
             if (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
                 unsaved_changes = 1;
                 (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xa - active_control) * 2))++;
-                FUN_0041e2a0();
-                FUN_0041db30(2);
-                FUN_0041dcd0(2);
+                find_salary_ranges();
+                draw_assistant_counts(2);
+                draw_department_wages(2);
             }
             break;
         case 6:
             if (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xa - active_control) * 2) < 0x32) {
                 unsaved_changes = 1;
                 (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xa - active_control) * 2))++;
-                FUN_0041e2a0();
-                FUN_0041db30(2);
-                FUN_0041dcd0(2);
+                find_salary_ranges();
+                draw_assistant_counts(2);
+                draw_department_wages(2);
             }
             break;
         case 7:
             if (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xa - active_control) * 2) < 0x32) {
                 unsaved_changes = 1;
                 (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xa - active_control) * 2))++;
-                FUN_0041e2a0();
-                FUN_0041db30(2);
-                FUN_0041dcd0(2);
+                find_salary_ranges();
+                draw_assistant_counts(2);
+                draw_department_wages(2);
             }
             break;
         }
@@ -167,7 +167,7 @@ void staff_page_action(void)
         case 4:
             if (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
                 if (count_assistants(player_team, staff_kind) == 1) {
-                    FUN_00450770();
+                    release_control();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
                     the_title = (int)title_buffer;
                     LoadStringA(app_instance, 0x1934, (int)text_buffer, 0xff);
@@ -178,16 +178,16 @@ void staff_page_action(void)
                     FUN_004c18f0(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
                     (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xf - active_control) * 2))--;
-                    FUN_0041e2a0();
-                    FUN_0041db30(2);
-                    FUN_0041dcd0(2);
+                    find_salary_ranges();
+                    draw_assistant_counts(2);
+                    draw_department_wages(2);
                 }
             }
             break;
         case 5:
             if (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
                 if (count_assistants(player_team, staff_kind) == 2) {
-                    FUN_00450770();
+                    release_control();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
                     title_4 = (int)title_buffer;
                     LoadStringA(app_instance, 0x1936, (int)text_buffer, 0xff);
@@ -198,16 +198,16 @@ void staff_page_action(void)
                     FUN_004c1b80(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
                     (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xf - active_control) * 2))--;
-                    FUN_0041e2a0();
-                    FUN_0041db30(2);
-                    FUN_0041dcd0(2);
+                    find_salary_ranges();
+                    draw_assistant_counts(2);
+                    draw_department_wages(2);
                 }
             }
             break;
         case 6:
             if (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
                 if (count_assistants(player_team, staff_kind) == 3) {
-                    FUN_00450770();
+                    release_control();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
                     title_7 = (int)title_buffer;
                     LoadStringA(app_instance, 0x1937, (int)text_buffer, 0xff);
@@ -218,16 +218,16 @@ void staff_page_action(void)
                     FUN_004c1620(player_team, 0xf - active_control, 1);
                     unsaved_changes = 1;
                     (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xf - active_control) * 2))--;
-                    FUN_0041e2a0();
-                    FUN_0041db30(2);
-                    FUN_0041dcd0(2);
+                    find_salary_ranges();
+                    draw_assistant_counts(2);
+                    draw_department_wages(2);
                 }
             }
             break;
         case 7:
             if (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xf - active_control) * 2) > 0) {
                 if (count_assistants(player_team, staff_kind) == 1) {
-                    FUN_00450770();
+                    release_control();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
                     title_8 = (int)title_buffer;
                     LoadStringA(app_instance, 0x1938, (int)text_buffer, 0xff);
@@ -237,9 +237,9 @@ void staff_page_action(void)
                 else {
                     unsaved_changes = 1;
                     (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xf - active_control) * 2))--;
-                    FUN_0041e2a0();
-                    FUN_0041db30(2);
-                    FUN_0041dcd0(2);
+                    find_salary_ranges();
+                    draw_assistant_counts(2);
+                    draw_department_wages(2);
                 }
             }
             break;
@@ -248,7 +248,7 @@ void staff_page_action(void)
     case 0x11:
         FUN_0041e790(staff_kind, page_subject, 2);
     case 0x10:
-        FUN_00412a40();
+        leave_staff_pages();
         return;
     case 0x12:
         local_8 = 1;

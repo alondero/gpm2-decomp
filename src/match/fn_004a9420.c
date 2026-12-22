@@ -26,8 +26,8 @@ extern int driver_name();
 extern int draw_picture();
 extern int FUN_004a9060();
 extern int draw_qualifying_times_page();
-extern int FUN_004aad90();
-extern int FUN_004c32f0();
+extern int slowest_allowed_time();
+extern int time_is_longer();
 extern int car_is_running();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
@@ -45,14 +45,14 @@ void draw_session_times_page(void)
         int local_234;
         int local_230;
         int local_22c;
-        char local_228[28];
+        char result[28];
         int grid_slot;
         int y;
         int x;
         char local_200[8];
-        short local_1f8;
-        short local_1f6;
-        short local_1f4;
+        short other_minutes;
+        short other_seconds;
+        short other_fraction;
         char pad_1[22];
         char local_1dc[208];
         int local_10c;
@@ -68,7 +68,7 @@ void draw_session_times_page(void)
     _f.local_4 = 1;
     FUN_004a9060();
     if (qualifying_count != 0) {
-        *(struct block_26 *)_f.local_200 = *(struct block_26 *)(FUN_004aad90((int)_f.local_228));
+        *(struct block_26 *)_f.local_200 = *(struct block_26 *)(slowest_allowed_time((int)_f.result));
     }
     page_controls[1].value = 0;
     draw_qualifying_times_page();
@@ -130,7 +130,7 @@ void draw_session_times_page(void)
             _f.y = _f.local_234 + 0x98;
             text_colour = 0xb;
             if (cars[_f.car].qualifying_minutes != 0x270f) {
-                if (FUN_004c32f0(0, qualifying_times[_f.grid_slot].minutes, qualifying_times[_f.grid_slot].seconds, qualifying_times[_f.grid_slot].fraction, 0, _f.local_1f8, _f.local_1f6, _f.local_1f4) != 0) {
+                if (time_is_longer(0, qualifying_times[_f.grid_slot].minutes, qualifying_times[_f.grid_slot].seconds, qualifying_times[_f.grid_slot].fraction, 0, _f.other_minutes, _f.other_seconds, _f.other_fraction) != 0) {
                     *(short *)(DAT_006b1cb2 + _f.grid_slot * 0x1a) = 2;
                     text_colour = 0x64;
                 }
@@ -193,7 +193,7 @@ void draw_session_times_page(void)
     if (qualifying_count != 0) {
         LoadStringA(app_instance, 0x2670, (int)text_buffer, 0xff);
         _f.format = (int)text_buffer;
-        sprintf((int)_f.text_2, _f.format, _f.local_1f8, _f.local_1f6, _f.local_1f4);
+        sprintf((int)_f.text_2, _f.format, _f.other_minutes, _f.other_seconds, _f.other_fraction);
         text_colour = 0xdc;
         draw_text((int)_f.text_2, 8, 0x178, 0);
     }

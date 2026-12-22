@@ -3,7 +3,7 @@
 
 extern int DAT_005498d0;
 extern int DAT_005498dc;
-extern int DAT_005498e4;
+extern int dde_topic;
 extern int DAT_0054a890;
 extern int DAT_0054b950;
 extern int teams_topic;
@@ -14,7 +14,7 @@ extern int packet_topic;
 extern int DAT_0054cca8;
 extern int DAT_0054ce7c;
 extern int DAT_0054ce80;
-extern int DAT_0054df30;
+extern int here_we_go_topic;
 int __stdcall DdeCreateStringHandleA(int, int, int);
 
 int FUN_00535c10(int instance)
@@ -39,8 +39,8 @@ int FUN_00535c10(int instance)
     if (packet_topic == 0) {
         return 0;
     }
-    DAT_005498e4 = DdeCreateStringHandleA(instance, (int)&DAT_0054ce80, 0);
-    if (DAT_005498e4 == 0) {
+    dde_topic = DdeCreateStringHandleA(instance, (int)&DAT_0054ce80, 0);
+    if (dde_topic == 0) {
         return 0;
     }
     DAT_0054cc10 = DdeCreateStringHandleA(instance, "PLAYER_READY", 0);
@@ -51,8 +51,8 @@ int FUN_00535c10(int instance)
     if (DAT_0054ce7c == 0) {
         return 0;
     }
-    DAT_0054df30 = DdeCreateStringHandleA(instance, "GPM_HERE_WE_GO", 0);
-    if (DAT_0054df30 == 0) {
+    here_we_go_topic = DdeCreateStringHandleA(instance, "GPM_HERE_WE_GO", 0);
+    if (here_we_go_topic == 0) {
         return 0;
     }
     DAT_0054cca8 = DdeCreateStringHandleA(instance, "GPM_SERVER_YOU_CAN_SEND", 0);

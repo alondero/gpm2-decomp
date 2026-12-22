@@ -10,8 +10,8 @@ extern int panel_control;
 int close_panel(unsigned char flags);
 int show_main_page(void);
 int show_career_options_page(void);
-int FUN_0043c3a0(void);
-int FUN_00446ac0(int x, int y, int param_3, int param_4, int param_5, int param_6, int redraw);
+int set_up_new_game(void);
+int draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int param_6, int redraw);
 int FUN_00446d90(int redraw);
 
 void scenarios_panel_action(void)
@@ -22,7 +22,7 @@ void scenarios_panel_action(void)
     case 0:
         teams[0].scenario = (char)(page_choice_1 + 1);
         close_panel(4);
-        FUN_0043c3a0();
+        set_up_new_game();
         show_main_page();
         break;
     case 1:
@@ -37,8 +37,8 @@ void scenarios_panel_action(void)
         if (panel_control - 2 != page_choice_1) {
             old = page_choice_1;
             page_choice_1 = panel_control - 2;
-            FUN_00446ac0(panel_x + 0x14, old * 0x23 + panel_y + 0x37, 3, 0, 1, old, 1);
-            FUN_00446ac0(panel_x + 0x14, page_choice_1 * 0x23 + panel_y + 0x37, 3, 1, 1, page_choice_1,
+            draw_wide_button(panel_x + 0x14, old * 0x23 + panel_y + 0x37, 3, 0, 1, old, 1);
+            draw_wide_button(panel_x + 0x14, page_choice_1 * 0x23 + panel_y + 0x37, 3, 1, 1, page_choice_1,
                 1);
             FUN_00446d90(1);
         }

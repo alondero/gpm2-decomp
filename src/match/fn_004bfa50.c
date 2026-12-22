@@ -14,7 +14,7 @@ extern unsigned char DAT_006ad15e;
 extern unsigned char designer_names;
 extern unsigned char commercial_manager_names;
 extern unsigned char DAT_006b3d3e;
-int FUN_0041d4d0(int param_1, unsigned int param_2);
+int team_with_next_staff(int kind, unsigned int person);
 unsigned char * next_contract(int team, int role);
 unsigned int driver_has_next_contract(unsigned int driver);
 int find_designer(int team);
@@ -133,13 +133,13 @@ void FUN_004bfa50(void)
                     default:
                         break;
                     }
-                    if (FUN_0041d4d0(contract_m + 4, person_6) == 0xe &&
+                    if (team_with_next_staff(contract_m + 4, person_6) == 0xe &&
                         (rand() * 2) / 0x7fff == 0) {
                     }
                     else {
                         switch(contract_m) {
                         case 0:
-                            while (FUN_0041d4d0(4, this_auStack_1f4[the_count]) != 0xe) {
+                            while (team_with_next_staff(4, this_auStack_1f4[the_count]) != 0xe) {
                                 the_count = the_count + 1;
                                 if (the_count >= 0x20) {
                                     the_count = 0;
@@ -148,7 +148,7 @@ void FUN_004bfa50(void)
                             person_6 = this_auStack_1f4[the_count];
                             break;
                         case 1:
-                            while (FUN_0041d4d0(5, auStack_3b0_9[count_4]) != 0xe) {
+                            while (team_with_next_staff(5, auStack_3b0_9[count_4]) != 0xe) {
                                 count_4 = count_4 + 1;
                                 if (count_4 >= 0x20) {
                                     count_4 = 0;
@@ -157,7 +157,7 @@ void FUN_004bfa50(void)
                             person_6 = auStack_3b0_9[count_4];
                             break;
                         case 2:
-                            while (FUN_0041d4d0(6, auStack_8[count_5]) != 0xe) {
+                            while (team_with_next_staff(6, auStack_8[count_5]) != 0xe) {
                                 count_5 = count_5 + 1;
                                 if (count_5 >= 0x20) {
                                     count_5 = 0;
@@ -166,7 +166,7 @@ void FUN_004bfa50(void)
                             person_6 = auStack_8[count_5];
                             break;
                         case 3:
-                            while (FUN_0041d4d0(7, auStack_6b4_7[count_2]) != 0xe) {
+                            while (team_with_next_staff(7, auStack_6b4_7[count_2]) != 0xe) {
                                 count_2 = count_2 + 1;
                                 if (count_2 >= 0x20) {
                                     count_2 = 0;

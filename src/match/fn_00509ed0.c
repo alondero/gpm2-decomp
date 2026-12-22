@@ -2,11 +2,11 @@
 // Oracle function at virtual address 0x00509ed0.
 
 extern int network_mode;
-void FUN_00509f00();
+void show_awaiting_data_notice();
 
-void FUN_00509ed0()
+void wait_for_other_players()
 {
     if (network_mode == 0x63 || network_mode == 1) {
-        FUN_00509f00();
+        show_awaiting_data_notice();
     }
 }

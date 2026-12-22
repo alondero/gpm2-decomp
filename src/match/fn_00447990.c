@@ -4,7 +4,7 @@
 #include "engine.h"
 #include "team.h"
 
-unsigned int FUN_004f1b20(int param_1, int param_2);
+unsigned int fuel_price(int supplier, int races);
 
 void FUN_00447990(void)
 {
@@ -38,7 +38,7 @@ void FUN_00447990(void)
             }
             teams[team].fuel_races_left = 0x10;
             teams[team].fuel_races = teams[team].fuel_races_left;
-            teams[team].fuel_cost = FUN_004f1b20(teams[team].fuel_supplier, teams[team].fuel_races);
+            teams[team].fuel_cost = fuel_price(teams[team].fuel_supplier, teams[team].fuel_races);
             local_1c[count] = local_1c[count] + 1;
         }
     }

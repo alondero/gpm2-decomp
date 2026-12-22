@@ -23,7 +23,7 @@ int add_control(unsigned int value, unsigned int label, unsigned int x, int y, i
 int show_page(unsigned int flags);
 int disable_control(int control);
 int add_icon_bar(void);
-int FUN_004b3d40(int team);
+int play_position_tune(int team);
 int draw_high_scores_page(void);
 int high_scores_page_action(void);
 int FUN_004e5490(void);
@@ -32,7 +32,7 @@ void show_high_scores_page(void)
 {
     if (page_context != 0) {
         control_pictures = page_button_pictures;
-        FUN_004b3d40((int)player_team);
+        play_position_tune((int)player_team);
         load_file(s_contcanc_edy_0071ab8c, control_pictures, 0x14a0);
     }
     load_file_block(s_cfghots_edy_0071ab9c, control_pictures + 0x14a0, 0x14a0, 2);

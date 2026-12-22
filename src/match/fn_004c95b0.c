@@ -12,11 +12,11 @@ extern int book_payment();
 extern int FUN_004c9870();
 extern int newest_part();
 extern int FUN_004c9d00();
-extern int FUN_004d1c00();
+extern int set_ideal_suspension();
 extern int memcpy();
 extern int rand();
 
-void FUN_004c95b0(void)
+void give_teams_parts(void)
 {
     int the_part;
     int i;
@@ -71,9 +71,9 @@ void FUN_004c95b0(void)
         FUN_004c9870(the_team, 0);
         memcpy((int)(chassis[the_team][1].part), (int)(chassis[the_team]), 0x90);
         memcpy((int)(chassis[the_team][2].part), (int)(chassis[the_team]), 0x90);
-        FUN_004d1c00(the_team, 0);
-        FUN_004d1c00(the_team, 1);
-        FUN_004d1c00(the_team, 2);
+        set_ideal_suspension(the_team, 0);
+        set_ideal_suspension(the_team, 1);
+        set_ideal_suspension(the_team, 2);
         book_payment(the_team, 0xf, FUN_00460130(the_team, 0) * 3);
     }
 }

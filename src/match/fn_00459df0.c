@@ -7,7 +7,7 @@ extern int page_choice_2;
 int next_seat_with_car(int seat);
 int next_running_seat(unsigned int team, int seat);
 
-unsigned int FUN_00459df0(int seat)
+unsigned int choose_next_seat(int seat)
 {
     if (page_context == 5) {
         page_choice_2 = next_running_seat(page_choice_1, seat + 1);

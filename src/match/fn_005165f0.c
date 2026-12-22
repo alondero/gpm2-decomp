@@ -12,7 +12,7 @@ extern int app_instance;
 void dim_control();
 void send_packet();
 void open_notice();
-void FUN_0050a6f0();
+void stop_notice_timer();
 void load_race_pictures();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -28,7 +28,7 @@ void FUN_005165f0(void)
     LoadStringA(app_instance, 0x3b21, (int)text_buffer, 0xff);
     text = (int)text_buffer;
     open_notice(text, 1, 0);
-    FUN_0050a6f0();
+    stop_notice_timer();
     send_packet(0x37, 0, 0xfc, 0, &focus_car, 2);
     return;
 }

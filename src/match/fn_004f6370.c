@@ -10,8 +10,8 @@
 #include "car.h"
 
 extern short focus_car;
-extern unsigned short DAT_00645fe0;
-extern short DAT_00645fe2;
+extern unsigned short view_follows_focus;
+extern short view_car;
 extern char text_buffer;
 extern int app_instance;
 extern char s__s____s_0071b350[];
@@ -20,7 +20,7 @@ unsigned int car_is_running(int car);
 int sprintf();
 int strcpy();
 
-void FUN_004f6370(char *text)
+void helicopter_view_title(char *text)
 {
     int car_2;
     int this_text;
@@ -33,9 +33,9 @@ void FUN_004f6370(char *text)
         strcpy(text, this_text);
     }
     else {
-        if (DAT_00645fe0 == 0) {
-            if (car_is_running((int)DAT_00645fe2) == 1) {
-                car_2 = (int)DAT_00645fe2;
+        if (view_follows_focus == 0) {
+            if (car_is_running((int)view_car) == 1) {
+                car_2 = (int)view_car;
             }
         }
         LoadStringA(app_instance, 0x2521, &text_buffer, 0xff);

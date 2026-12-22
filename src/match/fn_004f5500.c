@@ -3,7 +3,7 @@
 
 int redraw_window(int window);
 
-void FUN_004f5500(void)
+void redraw_small_windows(void)
 {
     int window;
 

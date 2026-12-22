@@ -8,7 +8,7 @@
 
 extern unsigned char DAT_0069c880;
 extern unsigned int page_choice_1;
-extern unsigned char DAT_006b4748;
+extern unsigned char icon_bar_icons;
 extern unsigned char DAT_006b4757;
 extern unsigned char DAT_006ba681;
 extern unsigned char text_buffer;
@@ -45,7 +45,7 @@ void show_toolbar_options_page(void)
     i = 0;
     DAT_0071540c = DAT_006b4757;
     for (; i < 10; i = i + 1) {
-        *(unsigned short *)(&DAT_0069c880 + i * 4) = (unsigned short)(unsigned char)(&DAT_006b4748)[i];
+        *(unsigned short *)(&DAT_0069c880 + i * 4) = (unsigned short)(unsigned char)(&icon_bar_icons)[i];
     }
     FUN_0040ed20();
     control_pictures = page_button_pictures;

@@ -3,7 +3,7 @@
 
 extern int network_player;
 extern int network_mode;
-extern int (*DAT_0057b2f6)(char *, int);
+extern int (*link_packet_handler)(char *, int);
 void FUN_00504130();
 
 void FUN_005040e0()
@@ -14,7 +14,7 @@ void FUN_005040e0()
         if (network_player == 0) {
             *(int *)(aa + 2) = 0x4f;
             *(int *)(aa + 10) = 0;
-            DAT_0057b2f6(aa, 0);
+            link_packet_handler(aa, 0);
         } else {
             FUN_00504130();
         }

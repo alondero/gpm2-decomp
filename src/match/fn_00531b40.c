@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00531b40.
 
-int FUN_00531b70();
+int send_race_text();
 
-void FUN_00531b40(int target, int handle, int first, int second, int flags)
+void send_plain_race_text(int target, int handle, int first, int second, int flags)
 {
-    FUN_00531b70(0, target, handle, first, second, flags);
+    send_race_text(0, target, handle, first, second, flags);
 }

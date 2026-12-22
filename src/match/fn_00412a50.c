@@ -16,12 +16,12 @@ int load_team_drivers_page(void);
 int show_injured_drivers_page(void);
 int show_staff_page(void);
 
-void FUN_00412a50(unsigned int param_1)
+void FUN_00412a50(unsigned int icon)
 {
     text_colour = 0xb;
     control_pictures = page_button_pictures;
     load_file(s_persbutt_edy_00715ca8, control_pictures, 0x6720);
-    switch(param_1) {
+    switch(icon) {
     case 0:
         staff_kind = 4;
         show_staff_page();

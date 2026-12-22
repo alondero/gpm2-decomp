@@ -29,9 +29,9 @@ extern char component_names[];
 extern int draw_panel_text();
 extern int draw_shadowed_picture();
 extern int frame_controls();
-extern int FUN_0045b510();
+extern int part_rating();
 extern int part_name();
-extern int FUN_00476d50();
+extern int technology_cost();
 extern int prefixed_money_text();
 extern int newest_part();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -89,7 +89,7 @@ void draw_acquire_part_panel(void)
             draw_panel_text((int)_f.text_6, _f.x, 0xe6, 0, 0x64);
             _f.other_part = newest_part(page_choice_1, page_choice_3);
             draw_shadowed_picture((page_choice_3 - DAT_00681188) * 2 + 1, _f.x_2 + panel_x, panel_y + 0xe8, 0x3c, 0x2c, page_button_pictures);
-            _f.local_b0 = FUN_0045b510(page_choice_1, page_choice_3, _f.other_part);
+            _f.local_b0 = part_rating(page_choice_1, page_choice_3, _f.other_part);
             if (*(unsigned char *)(DAT_0069f16c + page_choice_1 * 0xe78 + _f.other_part + page_choice_3 * 0x10) == *(unsigned char *)(part_count + page_choice_3) - 1) {
                 _f.other_part = *(unsigned char *)(part_count + page_choice_3) - 1;
             }
@@ -99,7 +99,7 @@ void draw_acquire_part_panel(void)
             draw_panel_text((int)_f.text_6, _f.x, 0xf6, 0, 0xdc);
             _f.other_part = newest_part(player_team, page_choice_3);
             draw_shadowed_picture((page_choice_3 - DAT_00681188) * 2 + 1, _f.x_2 + panel_x, panel_y + 0xe6, 0x3c, 0x2c, page_button_pictures);
-            _f.local_b0 = FUN_0045b510(player_team, page_choice_3, _f.other_part);
+            _f.local_b0 = part_rating(player_team, page_choice_3, _f.other_part);
             if (*(unsigned char *)(DAT_0069f16c + player_team * 0xe78 + _f.other_part + page_choice_3 * 0x10) == *(unsigned char *)(part_count + page_choice_3) - 1) {
                 _f.other_part = *(unsigned char *)(part_count + page_choice_3) - 1;
             }
@@ -142,7 +142,7 @@ void draw_acquire_part_panel(void)
             _f.colour = 0xb;
         }
         if (page_draw == (int)draw_driver_aids_page) {
-            _f.amount = FUN_00476d50(page_choice_1, _f.i - DAT_00681188);
+            _f.amount = technology_cost(page_choice_1, _f.i - DAT_00681188);
         }
         else {
             if (DAT_006909da == 1) {

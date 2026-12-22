@@ -6,7 +6,7 @@ extern int glyph_index;
 extern int glyph_x;
 extern int glyph_y;
 
-void FUN_00408fa0(int param_1)
+void draw_tile(int pictures)
 {
     int screen;
     int this_screen;
@@ -26,15 +26,15 @@ void FUN_00408fa0(int param_1)
                 if (glyph_y + 0x10 > 0x1cb) {
                 }
                 else {
-                    param_1 += glyph_index << 8;
+                    pictures += glyph_index << 8;
                     this_screen += glyph_y * 0x280 + glyph_x;
                     screen = this_screen;
                     for (j = 0; j < 0x10; j++) {
                         for (i = 0; i < 0x10; i++) {
-                            if (*(unsigned char *)(param_1) != 0) {
-                                *(char *)(this_screen) = *(char *)(param_1);
+                            if (*(unsigned char *)(pictures) != 0) {
+                                *(char *)(this_screen) = *(char *)(pictures);
                             }
-                            param_1++;
+                            pictures++;
                             this_screen++;
                         }
                         this_screen -= 0x10;

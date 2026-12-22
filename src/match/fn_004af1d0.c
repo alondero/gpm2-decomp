@@ -30,15 +30,15 @@ extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_00716250[];
+extern char currency_choice[];
 extern char DAT_007191b8[];
 extern char DAT_007191c8[];
 extern char manager_names[];
-extern int FUN_00430c60();
-extern int FUN_0044c070();
+extern int set_engine_acceleration();
+extern int log_players();
 extern int show_message();
 extern int FUN_004ada40();
-extern int FUN_005032e0();
+extern int swap_teams();
 extern int send_packet();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall _lread(int, int, int);
@@ -156,7 +156,7 @@ int FUN_004af1d0(int file)
         }
         _lread(file, (int)DAT_0069eb30, 0xca90);
         _lread(file, (int)DAT_006adb20, 0x3504);
-        _lread(file, (int)DAT_00716250, 0xc);
+        _lread(file, (int)currency_choice, 0xc);
         _lread(file, (int)points_for_place, 0x2c);
         _lread(file, (int)team_names, 0x118);
         _lread(file, (int)driver_names, 0x67b);
@@ -174,14 +174,14 @@ int FUN_004af1d0(int file)
         _lread(file, (int)DAT_006adb20, 0x3504);
         _lread(file, (int)DAT_0069def0, 0x200);
         if (strcmp((int)DAT_0061b270, (int)DAT_007191c8) != 0) {
-            FUN_00430c60();
+            set_engine_acceleration();
         }
         if (network_mode == 2 && network_player == 0) {
             for (c = 0; ((&network_players)[0] + 0) > c; c++) {
                 if (*(int *)(local_50_b + c * 4) != c) {
                     for (p = 0; network_players > p; p++) {
                         if (*(int *)(local_50_b + p * 4) == c) {
-                            FUN_005032e0(p, c);
+                            swap_teams(p, c);
                             size_9 = *(int *)(local_50_b + c * 4);
                             *(int *)(local_50_b + c * 4) = *(int *)(local_50_b + p * 4);
                             *(int *)(local_50_b + p * 4) = size_9;
@@ -191,7 +191,7 @@ int FUN_004af1d0(int file)
                 }
             }
             if (DAT_00589fa8 != 0) {
-                FUN_0044c070();
+                log_players();
             }
         }
         return 1;

@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-extern char DAT_00697430[];
+extern char chosen_value[];
 extern int page_choice_2;
 extern int page_choice_3;
 extern int panel_control;
@@ -28,24 +28,24 @@ void swap_team_panel_action(void)
     case 0:
         switch (page_choice_2) {
         case 1:
-            _f.person = find_designer(*(int *)DAT_00697430);
+            _f.person = find_designer(*(int *)chosen_value);
             designers[_f.person].team = designers[page_choice_3].team;
-            designers[page_choice_3].team = *(char *)DAT_00697430;
+            designers[page_choice_3].team = *(char *)chosen_value;
             break;
         case 2:
-            _f.person = find_engineer(*(int *)DAT_00697430);
+            _f.person = find_engineer(*(int *)chosen_value);
             engineers[_f.person].team = engineers[page_choice_3].team;
-            engineers[page_choice_3].team = *(char *)DAT_00697430;
+            engineers[page_choice_3].team = *(char *)chosen_value;
             break;
         case 3:
-            _f.person = find_mechanic(*(int *)DAT_00697430);
+            _f.person = find_mechanic(*(int *)chosen_value);
             mechanics[_f.person].team = mechanics[page_choice_3].team;
-            mechanics[page_choice_3].team = *(char *)DAT_00697430;
+            mechanics[page_choice_3].team = *(char *)chosen_value;
             break;
         case 4:
-            _f.person = find_commercial_manager(*(int *)DAT_00697430);
+            _f.person = find_commercial_manager(*(int *)chosen_value);
             commercial_managers[_f.person].team = commercial_managers[page_choice_3].team;
-            commercial_managers[page_choice_3].team = *(char *)DAT_00697430;
+            commercial_managers[page_choice_3].team = *(char *)chosen_value;
             break;
         }
     case 1:
@@ -53,10 +53,10 @@ void swap_team_panel_action(void)
         show_customise_engine_panel(page_choice_2);
         return;
     default:
-        _f.team = *(int *)DAT_00697430;
-        *(int *)DAT_00697430 = panel_control - 2;
-        if (_f.team != *(int *)DAT_00697430) {
-            FUN_00441290(*(int *)DAT_00697430, 1);
+        _f.team = *(int *)chosen_value;
+        *(int *)chosen_value = panel_control - 2;
+        if (_f.team != *(int *)chosen_value) {
+            FUN_00441290(*(int *)chosen_value, 1);
             FUN_00441290(_f.team, 1);
         }
         return;

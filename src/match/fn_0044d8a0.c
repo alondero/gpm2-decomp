@@ -6,10 +6,10 @@
 
 extern unsigned char race_page_open;
 extern unsigned int window_handle;
-extern unsigned int DAT_0071755c;
+extern unsigned int message_box_state;
 extern unsigned int current_window;
 int FUN_004078a0(void);
-int FUN_004078d0(void);
+int restart_timers(void);
 int activate_window(int window);
 int store_window(int window, unsigned int handle);
 int FUN_004f8950(void);
@@ -24,14 +24,14 @@ int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned in
     this_second = window_handle;
     FUN_004078a0();
     store_window(current_window, window_handle);
-    DAT_0071755c = 1;
+    message_box_state = 1;
     MessageBeep(flags & 0xffff);
     the_result = MessageBoxA((HWND)0x0, text, title, (unsigned int)(unsigned short)flags | 0x2000);
     activate_window(0);
     FUN_004f8950();
-    DAT_0071755c = 0;
+    message_box_state = 0;
     if (race_page_open == 1) {
-        FUN_004078d0();
+        restart_timers();
     }
     return the_result;
 }

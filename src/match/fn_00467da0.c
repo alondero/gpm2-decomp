@@ -4,7 +4,7 @@
 extern unsigned char DAT_00681190;
 void show_car_report_page();
 
-void FUN_00467da0()
+void return_to_car_report()
 {
     if (DAT_00681190 == 1) {
         show_car_report_page(4);

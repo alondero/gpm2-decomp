@@ -6,7 +6,7 @@
 
 extern int DAT_0068ec62;
 
-void FUN_0051f4e0(int car, int team)
+void put_car_in_pit(int car, int team)
 {
     cars[car].x =
         course.pit_points[course.pit_places[team]].x - 4;

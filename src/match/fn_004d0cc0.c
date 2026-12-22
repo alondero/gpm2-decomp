@@ -30,7 +30,7 @@ extern int show_seat_and_car_page();
 extern int book_payment();
 extern int prefixed_money_text();
 extern int next_event();
-extern int FUN_004d0030();
+extern int chassis_order_cost();
 extern int FUN_004d0200();
 extern int FUN_004d15d0();
 extern int FUN_004d1de0();
@@ -160,7 +160,7 @@ void buy_parts_page_action(void)
                 else {
                     season_m = teams[player_team].chassis_year - 0x7cc;
                 }
-                this_amount = FUN_004d0030(player_team, 1);
+                this_amount = chassis_order_cost(player_team, 1);
                 if ((unsigned int)teams[player_team].cash > this_amount) {
                     LoadStringA(app_instance, 0x26f2, (int)text_buffer, 0xff);
                     format_l = (int)text_buffer;

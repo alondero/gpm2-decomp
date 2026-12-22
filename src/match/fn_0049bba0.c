@@ -24,7 +24,7 @@ extern short DAT_0067d830;
 extern char DAT_006b4780[];
 extern int fitted_part();
 extern int update_race_panel();
-extern int FUN_00487130();
+extern int compound_for_weather();
 extern int gearbox_is_strong_enough();
 extern int cooling_is_good_enough();
 extern int FUN_0049d3a0();
@@ -32,7 +32,7 @@ extern int FUN_0049d630();
 extern int play_commentary();
 extern int part_can_fail();
 extern int report_car_incident();
-extern int FUN_0051f7e0();
+extern int plan_incident();
 extern int FUN_0051f8a0();
 extern int car_number();
 extern int add_car_out();
@@ -95,7 +95,7 @@ void FUN_0049bba0(int car)
                 }
             }
         }
-        if (FUN_00487130() != *(unsigned char *)(tyres_2)) {
+        if (compound_for_weather() != *(unsigned char *)(tyres_2)) {
             report_car_incident(car, car_number(car), 0x79, 0);
         }
         cars[car].field_5a2 = (cars[car].stability - 0x64) * 5 + cars[car].field_5a4;
@@ -103,10 +103,10 @@ void FUN_0049bba0(int car)
             (cars[car].stability)--;
         }
         if (cars[car].stability >= 0x78) {
-            FUN_0051f7e0(car, 3);
+            plan_incident(car, 3);
         }
         if (cars[car].stability <= 0x50) {
-            FUN_0051f7e0(car, 0xc);
+            plan_incident(car, 0xc);
         }
         if (cars[car].laps_since_pit >= 0 && (session_type != 5 || cars[car].lap > 1)) {
             if (*(char *)(tyres_2 + 2) < count_8) {
@@ -178,7 +178,7 @@ void FUN_0049bba0(int car)
                     }
                     else {
                         *(short *)(local_13) = 0;
-                        FUN_0051f7e0(car, 4);
+                        plan_incident(car, 4);
                         play_commentary(0x42, 0, 9, (char)drivers[cars[car].driver].id, 0, 0, 0);
                     }
                 }
@@ -210,7 +210,7 @@ void FUN_0049bba0(int car)
             case 6:
                 if (weather_now <= 1 && rand() * 3 / 0x7fff == 0) {
                     if (cars[car].lap < 5) {
-                        cars[car].tyres[cars[car].tyre_set].compound = FUN_00487130();
+                        cars[car].tyres[cars[car].tyre_set].compound = compound_for_weather();
                     }
                     else {
                         cars[car].pit_request = 1;
@@ -220,7 +220,7 @@ void FUN_0049bba0(int car)
             default:
                 if (weather_now > 1 && rand() * 3 / 0x7fff == 0) {
                     if (cars[car].lap < 5) {
-                        cars[car].tyres[cars[car].tyre_set].compound = FUN_00487130();
+                        cars[car].tyres[cars[car].tyre_set].compound = compound_for_weather();
                     }
                     else {
                         cars[car].pit_request = 1;
@@ -246,7 +246,7 @@ void FUN_0049bba0(int car)
                 report_car_incident(car, car_number(car), 0x66, 0);
             }
             if ((char)FUN_0051f8a0(car) == 1) {
-                FUN_0051f7e0(car, 0xc);
+                plan_incident(car, 0xc);
                 play_commentary(0x42, 0, 9, (char)drivers[cars[car].driver].id, 0, 0, 0);
             }
             else {
@@ -254,7 +254,7 @@ void FUN_0049bba0(int car)
                     switch (*(unsigned char *)(tyres_2)) {
                         break;
                     default:
-                        FUN_0051f7e0(car, 0xc);
+                        plan_incident(car, 0xc);
                         play_commentary(0x42, 0, 9, (char)drivers[cars[car].driver].id, 0, 0, 0);
                         break;
                     case 6:
@@ -265,12 +265,12 @@ void FUN_0049bba0(int car)
         }
         if (DAT_0067d830 > 0xb && cars[car].lap > 0x2f) {
             if (gearbox_is_strong_enough(the_team, other_seat, engines[teams[the_team].engine].horsepower) == 0 && ((teams[the_team].control == 0 && rand() * 0x78 / 0x7fff == 1) || (teams[the_team].control == 1 && rand() * 0xb / 0x7fff == 1))) {
-                FUN_0051f7e0(car, 9);
+                plan_incident(car, 9);
                 *(int *)(other_part_l + 0x84) |= 0x20;
                 play_commentary(0x45, 0, 0xb, (char)drivers[cars[car].driver].id, 0, 0, 0);
             }
             if (cooling_is_good_enough(the_team, car) == 0 && ((teams[the_team].control == 0 && rand() * 0x78 / 0x7fff == 1) || (teams[the_team].control == 1 && rand() * 9 / 0x7fff == 1))) {
-                FUN_0051f7e0(car, 0x47);
+                plan_incident(car, 0x47);
                 *(int *)(other_part_l + 0x84) |= 0x40;
                 play_commentary(0x45, 0, 0xc, (char)drivers[cars[car].driver].id, 0, 0, 0);
             }
@@ -320,7 +320,7 @@ void FUN_0049bba0(int car)
                 count_8 = 2;
             }
             if (count_8 != 0) {
-                FUN_0051f7e0(car, count_8);
+                plan_incident(car, count_8);
             }
         }
     }

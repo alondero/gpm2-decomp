@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00511c50.
 
-extern unsigned char DAT_00638b80[];
+extern unsigned char driver_message_first[];
 extern short focus_car;
-extern char DAT_00645db0[];
-extern unsigned char DAT_00645e40[];
-extern unsigned char DAT_0066e510[];
-extern short DAT_0067dbd4;
+extern char driver_message_shown[];
+extern unsigned char driver_messages[];
+extern unsigned char driver_message_next[];
+extern short race_message_shown;
 void show_race_message();
 
 void FUN_00511c50(void)
@@ -15,12 +15,12 @@ void FUN_00511c50(void)
     int mm;
     int *jj;
 
-    mm = DAT_00638b80[focus_car];
-    pp = DAT_0066e510[focus_car];
-    jj = (int *)&DAT_00645db0[focus_car];
-    if (DAT_0067dbd4 > 0) {
-        DAT_0067dbd4--;
-        show_race_message(0, DAT_0067dbd4);
+    mm = driver_message_first[focus_car];
+    pp = driver_message_next[focus_car];
+    jj = (int *)&driver_message_shown[focus_car];
+    if (race_message_shown > 0) {
+        race_message_shown--;
+        show_race_message(0, race_message_shown);
     }
     if (mm == pp + 0) {
         return;
@@ -32,5 +32,5 @@ void FUN_00511c50(void)
     if (*jj == 10) {
         *jj = 0;
     }
-    show_race_message(1, DAT_00645e40[*jj + focus_car * 10] + 1000);
+    show_race_message(1, driver_messages[*jj + focus_car * 10] + 1000);
 }

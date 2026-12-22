@@ -5,12 +5,12 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_005b03e4;
+extern int movie_file;
 extern unsigned int DAT_005b03ec;
 extern int DAT_005b04ac;
 extern int DAT_005b08dc;
 extern int wanted_music;
-extern int DAT_0071b1cc;
+extern int movie;
 extern int _DAT_005b04b4;
 int stop_movie(int run_callback);
 int FUN_004eded0(void);
@@ -22,7 +22,7 @@ void FUN_004ee1b0(void)
         if (DAT_005b03ec != 0) {
             DAT_005b04ac = 1;
             FUN_004ee240();
-            _llseek((&DAT_005b03e4)[0], *(LONG *)(DAT_0071b1cc + 0x54), 0);
+            _llseek((&movie_file)[0], *(LONG *)(movie + 0x54), 0);
             FUN_004eded0();
         }
         else {

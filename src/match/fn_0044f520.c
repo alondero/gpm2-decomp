@@ -15,7 +15,7 @@ extern unsigned int active_control;
 int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
 int FUN_004505d0(void);
-int FUN_0046f490(int control);
+int edit_page_text_field(int control);
 
 void FUN_0044f520(void)
 {
@@ -38,7 +38,7 @@ void FUN_0044f520(void)
                     (*page_handler)();
                     active_control = selected;
                 }
-                FUN_0046f490(active_control);
+                edit_page_text_field(active_control);
             }
             else if ((page_controls[active_control].type == 9) ||
                 (page_controls[active_control].type == 10)) {

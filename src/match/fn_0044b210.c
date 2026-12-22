@@ -27,7 +27,7 @@ int show_panel(unsigned char flags);
 char FUN_0044b3c0();
 int draw_link_play_panel(void);
 int link_play_panel_action(void);
-unsigned int FUN_00504ca0(void);
+unsigned int tell_players_leaving(void);
 int __stdcall DirectPlayEnumerateA_0053a048(int param_1, int param_2);
 
 void show_link_play_panel(void)
@@ -39,7 +39,7 @@ void show_link_play_panel(void)
     int the_cache;
 
     the_zero = 0;
-    FUN_00504ca0();
+    tell_players_leaving();
     page_choice_1 = link_choice;
     control_pictures = page_button_pictures;
     load_file(s_callcanc_edy_00717448, control_pictures, 0x5280);

@@ -3,7 +3,7 @@
 
 char mouse_is_inside(unsigned int left, int top, unsigned int right, int bottom);
 
-unsigned int FUN_00409c50(void)
+unsigned int menu_title_at_mouse(void)
 {
     int result;
 

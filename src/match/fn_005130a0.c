@@ -1,17 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005130a0.
 
-extern unsigned char DAT_00638b80[];
+extern unsigned char driver_message_first[];
 extern short focus_car;
-extern unsigned char DAT_00645db0[];
-extern unsigned char DAT_00645e40[];
-extern unsigned char DAT_0066e510[];
+extern unsigned char driver_message_shown[];
+extern unsigned char driver_messages[];
+extern unsigned char driver_message_next[];
 void show_race_message();
 
-void FUN_005130a0()
+void show_driver_message()
 {
-    if (DAT_00638b80[0 + focus_car] == DAT_0066e510[focus_car]) {
+    if (driver_message_first[0 + focus_car] == driver_message_next[focus_car]) {
     } else {
-        show_race_message(1, DAT_00645e40[DAT_00645db0[focus_car] + focus_car * 10] + 0x3e8);
+        show_race_message(1, driver_messages[driver_message_shown[focus_car] + focus_car * 10] + 0x3e8);
     }
 }

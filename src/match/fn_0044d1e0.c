@@ -6,7 +6,7 @@ extern char link_choice[];
 extern char network_player;
 extern int DAT_0069c8b4;
 extern int main_window;
-extern int FUN_00402ac0();
+extern int run_timer();
 extern int show_career_options_page();
 extern int list_link_teams();
 extern int centre_window();
@@ -21,7 +21,7 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int strcpy();
 extern int strlen();
 
-int __stdcall FUN_0044d1e0(int handle, int param_2, int param_3, int param_4)
+int __stdcall FUN_0044d1e0(int handle, int param_2, int timer, int param_4)
 {
 #pragma pack(push, 1)
     struct {
@@ -51,12 +51,12 @@ int __stdcall FUN_0044d1e0(int handle, int param_2, int param_3, int param_4)
         strcpy((int)(link_choice + 0xfc), *(int *)(DAT_005487d8 + 0x30) + _f.length);
         return 1;
     case 0x113:
-        FUN_00402ac0(param_3);
+        run_timer(timer);
         break;
     case 0x111:
-        switch (param_3 & 0xffff) {
+        switch (timer & 0xffff) {
         case 0x3f5:
-            switch ((unsigned int)param_3 >> 0x10 & 0xffff) {
+            switch ((unsigned int)timer >> 0x10 & 0xffff) {
             case 1:
                 _f.data = 4;
                 _f.player = network_player;

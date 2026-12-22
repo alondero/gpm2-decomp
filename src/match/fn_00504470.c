@@ -13,7 +13,7 @@
 #include "team.h"
 
 extern unsigned char DAT_005498d8;
-extern unsigned char DAT_0054cb58;
+extern unsigned char dde_queue_length;
 extern unsigned char DAT_0054ccf2;
 extern unsigned int link_choice;
 extern unsigned int network_player;
@@ -21,7 +21,7 @@ extern unsigned int network_players;
 extern unsigned int network_mode;
 extern unsigned int DAT_00589fa8;
 extern unsigned char DAT_00589fd8;
-extern unsigned char DAT_0069c94c;
+extern unsigned char difficulty_choice;
 extern unsigned char team_names;
 extern unsigned char game_folder;
 extern unsigned char DAT_0071b928;
@@ -29,8 +29,8 @@ extern unsigned int DAT_0071c8c4;
 extern unsigned int DAT_0071c8cc;
 extern unsigned int _DAT_00589fd4;
 extern char s__s_SaveGame_Net_0071b92c[];
-int FUN_0043c3a0(void);
-int FUN_00444910(void);
+int set_up_new_game(void);
+int move_players_first(void);
 int save_or_load(int mode, char *name);
 int send_file(unsigned int param_1, LPCSTR name, unsigned char param_3);
 int show_waiting_notice(void);
@@ -63,8 +63,8 @@ void FUN_00504470(int param_1)
     network_mode = 2;
     link_choice = 2;
     if (DAT_0071c8c4 != 0) {
-        DAT_0054cb58 = 0;
-        DAT_005498d8 = DAT_0054cb58;
+        dde_queue_length = 0;
+        DAT_005498d8 = dde_queue_length;
         f.local_d4 = DAT_0071c8cc + 1;
         network_players = f.local_d4;
         network_player = 0;
@@ -91,12 +91,12 @@ void FUN_00504470(int param_1)
             link_players[f.j].is_host = 0;
             teams[f.team].control = 1;
             if (f.j == 0) {
-                teams[f.team].difficulty = DAT_0069c94c;
+                teams[f.team].difficulty = difficulty_choice;
             }
             else {
                 teams[f.team].difficulty = (&DAT_0054ccf2)[f.j * 0x46];
             }
-            FUN_00444910();
+            move_players_first();
         }
         for (f.i = 1; f.i < 4; f.i = f.i + 1) {
             if (link_machines[f.i].conversation != 0) {
@@ -127,7 +127,7 @@ void FUN_00504470(int param_1)
         }
     send_done:
         ;
-        FUN_0043c3a0();
+        set_up_new_game();
         if (param_1 == 2) {
             save_or_load(8, &DAT_0071b928);
         }

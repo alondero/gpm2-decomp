@@ -5,14 +5,14 @@
 
 extern int unused_0;
 extern int unused_1;
-extern short DAT_0069ced0;
+extern short engine_capacity;
 extern char newest_legal_part[];
 extern char next_legal_part[];
 extern char DAT_0069cef7;
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
 extern unsigned short next_banned_driver_aids;
-extern short DAT_0069cf00;
+extern short next_engine_capacity;
 extern short DAT_0069cf02;
 extern char part_count[];
 extern int FUN_004c3a00();
@@ -80,13 +80,13 @@ void FUN_004c34b0(void)
             DAT_0069cf02 = DAT_0069cf02 + 0x19;
         }
     }
-    DAT_0069cf00 = DAT_0069ced0;
+    next_engine_capacity = engine_capacity;
     if (rand() * 0x14 / 0x7fff == 1) {
-        DAT_0069cf00 = DAT_0069cf00 - 5;
+        next_engine_capacity = next_engine_capacity - 5;
     }
     else {
         if (rand() * 0x28 / 0x7fff == 1) {
-            DAT_0069cf00 = DAT_0069cf00 + 5;
+            next_engine_capacity = next_engine_capacity + 5;
         }
     }
     next_banned_driver_aids = (short)banned_driver_aids;

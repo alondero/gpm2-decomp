@@ -18,13 +18,13 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
 extern int testing_car;
-extern int DAT_0058a5fc;
+extern int test_seat;
 extern unsigned short race_flags;
 extern unsigned char page_text;
 extern char DAT_00692fac;
 extern unsigned char DAT_0069eb30;
-extern char DAT_006b47d6;
 extern char DAT_006b4804;
 extern short player_team;
 extern int window_handle;
@@ -67,7 +67,7 @@ void FUN_004fc400(int param_1)
     out_3 = (unsigned short *)((char *)rec_4 + 0x1a);
     *rec_4 = cars[testing_car].driver;
     car_2 = (int)*rec_4;
-    strcpy(this_text, (char *)(teams[(int)player_team].setup_name[DAT_0058a5fc]));
+    strcpy(this_text, (char *)(teams[(int)player_team].setup_name[test_seat]));
     the_cache = strrchr(this_text, 0x5c);
     if (the_cache == (char *)0x0) {
         the_cache = strrchr(this_text, 0x3a);
@@ -86,7 +86,7 @@ void FUN_004fc400(int param_1)
     rec_4[10] = last_lap_times[testing_car].seconds;
     rec_4[0xb] = last_lap_times[testing_car].fraction;
     rec_4[0x15] = (short)param_1;
-    if (*(int *)(&DAT_006b4804 + DAT_0058a5fc * 0x90 + (int)player_team * 0x1b0) != 0) {
+    if (*(int *)(&DAT_006b4804 + test_seat * 0x90 + (int)player_team * 0x1b0) != 0) {
         *out_3 = 0x2723;
         out_3 = out_3 + 2;
     }
@@ -155,8 +155,8 @@ void FUN_004fc400(int param_1)
         }
     }
     for (the_counter = 0; the_counter < 0x13; the_counter = the_counter + 1) {
-        if ((part_can_be_changed((int)player_team, DAT_0058a5fc, the_counter) != 0) &&
-            ((unsigned char)(&DAT_006b47d6)[the_counter + (int)player_team * 0x1b0 + DAT_0058a5fc * 0x90] == 0)) {
+        if ((part_can_be_changed((int)player_team, test_seat, the_counter) != 0) &&
+            (chassis[(int)player_team][test_seat].field_56[the_counter] == 0)) {
             *out_3 = 0x2724;
             *(short *)(out_3 + 1) = (short)the_counter;
             out_3 = out_3 + 2;
@@ -187,7 +187,7 @@ void FUN_004fc400(int param_1)
         *out_3 = 0x2726;
         out_3 = out_3 + 2;
     }
-    if (chassis[(int)player_team][DAT_0058a5fc].season_built ==
+    if (chassis[(int)player_team][test_seat].season_built ==
         teams[(int)player_team].newest_chassis) {
         if (teams[(int)player_team].chassis_test_laps < 300) {
             *out_3 = 0x2727;

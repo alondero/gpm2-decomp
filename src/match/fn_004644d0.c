@@ -34,7 +34,7 @@ int FUN_00464030(void);
 int FUN_00464750(void);
 int FUN_00464920(void);
 int FUN_00464cd0(int team, int other_team, int param_3);
-int FUN_00476d50(int team, int line);
+int technology_cost(int team, int line);
 unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
 int strcpy();
@@ -59,7 +59,7 @@ void FUN_004644d0(void)
     local_8 = FUN_00464cd0(page_choice_1, (int)player_team, page_choice_3);
     if (local_8 == -1) {
         if (page_draw == draw_driver_aids_page) {
-            local_1 = FUN_00476d50(page_choice_1, page_choice_3 - 0x13);
+            local_1 = technology_cost(page_choice_1, page_choice_3 - 0x13);
         }
         else {
             local_1 = parts[(unsigned int)(unsigned char)(&part_count)[page_choice_3] + page_choice_3 * 0x10 - 1].cost;

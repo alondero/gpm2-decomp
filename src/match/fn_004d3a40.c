@@ -1,16 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d3a40.
 
+#include "speed.h"
 #include "staff.h"
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_00680f90;
-extern unsigned char DAT_00680f9c;
-extern unsigned char DAT_00680fa8;
-extern unsigned char DAT_006907e0;
-extern unsigned char DAT_006907ec;
-extern unsigned char DAT_006907f8;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned char mechanic_names;
@@ -131,14 +126,14 @@ void FUN_004d3a40(void)
         draw_text(text, 0x145, y, 0);
         y = y + 0xf;
         draw_text(s_Car_speeds__0071a348, 0x145, y, 0);
-        draw_number((int)*(short *)(&DAT_006907e0 + page_choice_3 * 0x24), 400, y, 0);
-        draw_number((int)*(short *)(&DAT_00680f90 + page_choice_3 * 0x24), 0x1ae, y, 0);
+        draw_number((int)straight_speeds[page_choice_3][0].speed[0], 400, y, 0);
+        draw_number((int)corner_speeds[page_choice_3][0].speed[0], 0x1ae, y, 0);
         y = y + 0xf;
-        draw_number((int)*(short *)(&DAT_006907ec + page_choice_3 * 0x24), 400, y, 0);
-        draw_number((int)*(short *)(&DAT_00680f9c + page_choice_3 * 0x24), 0x1ae, y, 0);
+        draw_number((int)straight_speeds[page_choice_3][1].speed[0], 400, y, 0);
+        draw_number((int)corner_speeds[page_choice_3][1].speed[0], 0x1ae, y, 0);
         y = y + 0xf;
-        draw_number((int)*(short *)(&DAT_006907f8 + page_choice_3 * 0x24), 400, y, 0);
-        draw_number((int)*(short *)(&DAT_00680fa8 + page_choice_3 * 0x24), 0x1ae, y, 0);
+        draw_number((int)straight_speeds[page_choice_3][2].speed[0], 400, y, 0);
+        draw_number((int)corner_speeds[page_choice_3][2].speed[0], 0x1ae, y, 0);
         sprintf(text, s_MU_points__Race____ld_R_D____ld_0071a354,
             teams[page_choice_3].mechanics.available,
             teams[page_choice_3].mechanics.output);

@@ -5,7 +5,7 @@
 
 int FUN_00522d30();
 
-int FUN_00522ca0(int param_1, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap, int param_8)
+int FUN_00522ca0(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap, int param_8)
 {
     short buffer[13];
 
@@ -17,5 +17,5 @@ int FUN_00522ca0(int param_1, int car, int race_hours, int race_minutes, int rac
     buffer[5] = race_seconds;
     buffer[6] = race_fraction;
     buffer[7] = lap;
-    return FUN_00522d30(param_1, buffer);
+    return FUN_00522d30(times, buffer);
 }

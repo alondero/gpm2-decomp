@@ -8,7 +8,7 @@ extern int panel_x;
 extern char ui_mode;
 extern char panel_flags;
 extern char team_bar_shown;
-int FUN_00407980(void);
+int resume_page_timer(void);
 int FUN_00408280(unsigned int flags);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
@@ -24,7 +24,7 @@ void close_panel(int flags)
         }
         ui_mode = 11;
         text_colour = 10;
-        FUN_00407980();
+        resume_page_timer();
         panel_x = 0;
         panel_y = 0;
         (*(unsigned char *)((char *)&team_bar_shown + 0)) = DAT_006e8b00;

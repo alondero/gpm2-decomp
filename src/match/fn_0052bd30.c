@@ -13,7 +13,7 @@ typedef int code();
 
 extern int network_player;
 extern int network_mode;
-extern short DAT_0061b262;
+extern short race_screen;
 extern short race_team;
 extern short race_view_on;
 extern char shown_cars;
@@ -46,7 +46,7 @@ int load_backdrop(char *name, unsigned int flags);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int find_control(int value);
 int disable_control(int control);
@@ -58,11 +58,11 @@ int stop_movie(int run_callback);
 int close_windows(void);
 int store_window(int window, unsigned int handle);
 HCURSOR set_cursor(LPCSTR cursor_id);
-int FUN_0050abc0(void);
+int refresh_race_pages(void);
 unsigned int car_is_running(int car);
-int FUN_00526e60(void);
+int choose_race_drivers(void);
 int draw_two_cars_page(void);
-int FUN_0052c4f0(void);
+int weather_button_picture(void);
 int two_cars_page_action(void);
 int sprintf();
 
@@ -84,7 +84,7 @@ void show_two_cars_page(void)
     local_15[6] = 0x2b;
     local_15[7] = 0x2f;
     local_15[8] = 0;
-    FUN_00526e60();
+    choose_race_drivers();
     DAT_0071be78 = 0;
     for (i = 0; i < 3; i = i + 1) {
         player_team = race_team;
@@ -104,7 +104,7 @@ void show_two_cars_page(void)
     control_pictures = page_button_pictures;
     load_file(s_studbutt_edy_0071c5a4, control_pictures, 0x2940);
     load_file(s_lrgslide_edy_0071c5b4, scratch_buffer + 25000, 300);
-    DAT_0061b262 = 7;
+    race_screen = 7;
     open_page((void *)draw_two_cars_page, (void *)two_cars_page_action, (void *)no_key_action);
     add_control(1, &DAT_0071c5c4, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     add_control(2, &DAT_0071c5c8, 500, 0x199, 2, 0x400d, 0, 3, 0);
@@ -169,7 +169,7 @@ void show_two_cars_page(void)
     }
     this_consty = 0x19c;
     the_xpos = 0xd5;
-    local_15[7] = FUN_0052c4f0();
+    local_15[7] = weather_button_picture();
     for (i = 0; i < 8; i = i + 1) {
         the_xpos = the_xpos + 0x1e;
         add_control(i + 0x1e, &DAT_0071c5e4, the_xpos, this_consty, 1, 0, 0, local_15[i], 0x11);
@@ -182,9 +182,9 @@ LAB_0052c2f7:
     for (i = 0; i < 2; i = i + 1) {
         if (*(short *)(&shown_cars + i * 2) != -1) {
             the_xpos = ((unsigned int)i < 1 ? 252 : 450) - 1;
-            FUN_0044e980(i + 0x3c, the_xpos, this_consty, 0x32, 0x1e);
-            FUN_0044e980(i + 0x3e, the_xpos + 0x3c, this_consty, 0x32, 0x1e);
-            FUN_0044e980(i + 0x40, the_xpos + 0x78, this_consty, 0x32, 0x1e);
+            add_press_hotspot(i + 0x3c, the_xpos, this_consty, 0x32, 0x1e);
+            add_press_hotspot(i + 0x3e, the_xpos + 0x3c, this_consty, 0x32, 0x1e);
+            add_press_hotspot(i + 0x40, the_xpos + 0x78, this_consty, 0x32, 0x1e);
         }
     }
     add_hotspot(5, 0x115, 0x25, 0x140, 200);
@@ -193,6 +193,6 @@ LAB_0052c2f7:
     show_page(0);
     store_window(0, main_window);
     set_cursor(0x7f00);
-    FUN_0050abc0();
+    refresh_race_pages();
     start_race_clock();
 }

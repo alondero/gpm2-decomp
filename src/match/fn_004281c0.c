@@ -20,8 +20,8 @@ extern char designer_names[];
 extern char commercial_manager_names[];
 extern char DAT_006b3d3e[];
 extern int asking_price;
-extern int DAT_006b7424;
-extern int DAT_006b7568;
+extern int offered_driver;
+extern int replaced_driver;
 extern char DAT_006b7574;
 extern char text_buffer[];
 extern short player_team;
@@ -40,7 +40,7 @@ extern int contract_value();
 extern int FUN_004290b0();
 extern int driver_can_be_approached();
 extern int FUN_004297a0();
-extern int FUN_00429910();
+extern int sign_contract();
 extern int find_driver();
 extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -88,24 +88,24 @@ void FUN_004281c0(void)
         break;
     }
     if (staff_kind == 8) {
-        DAT_006b7424 = page_choice_1;
-        DAT_006b7568 = find_driver(player_team, page_choice_3) - 1;
-        if (DAT_006b7568 >= 0) {
-            DAT_0069c920 = driver_name(DAT_006b7568);
+        offered_driver = page_choice_1;
+        replaced_driver = find_driver(player_team, page_choice_3) - 1;
+        if (replaced_driver >= 0) {
+            DAT_0069c920 = driver_name(replaced_driver);
         }
-        if (DAT_006b7568 >= 0 && drivers[DAT_006b7424].contract_races_left <= 0 && drivers[DAT_006b7568].contract_races_left <= 0) {
-            FUN_00429910();
+        if (replaced_driver >= 0 && drivers[offered_driver].contract_races_left <= 0 && drivers[replaced_driver].contract_races_left <= 0) {
+            sign_contract();
             load_team_drivers_page();
         }
         else {
-            if (DAT_006b7568 >= 0) {
-                if (drivers[DAT_006b7568].team == player_team) {
+            if (replaced_driver >= 0) {
+                if (drivers[replaced_driver].team == player_team) {
                     asking_price = 0;
-                    if (drivers[DAT_006b7568].contract_races > 0) {
-                        asking_price = contract_value(DAT_006b7568);
+                    if (drivers[replaced_driver].contract_races > 0) {
+                        asking_price = contract_value(replaced_driver);
                     }
-                    if (drivers[DAT_006b7424].team != 0xe && drivers[DAT_006b7424].contract_races > 0) {
-                        asking_price = (unsigned int)drivers[DAT_006b7424].salary / drivers[DAT_006b7424].contract_races * drivers[DAT_006b7424].contract_races_left + asking_price;
+                    if (drivers[offered_driver].team != 0xe && drivers[offered_driver].contract_races > 0) {
+                        asking_price = (unsigned int)drivers[offered_driver].salary / drivers[offered_driver].contract_races * drivers[offered_driver].contract_races_left + asking_price;
                     }
                     asking_price = asking_price / 0x3e8 * 0x3e8;
                 }
@@ -117,7 +117,7 @@ void FUN_004281c0(void)
                 asking_price = 0;
                 DAT_0069c920 = 0;
             }
-            if (DAT_006b7568 == -1 && driver_can_be_approached(DAT_006b7424) == 1) {
+            if (replaced_driver == -1 && driver_can_be_approached(offered_driver) == 1) {
                 LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
                 title_3 = (int)text_buffer;
                 open_panel(title_3, 0x140, 0xc0, 0, (int)DAT_00428990, (int)DAT_004289f0);
@@ -125,12 +125,12 @@ void FUN_004281c0(void)
                 show_panel(0);
             }
             else {
-                if (DAT_006b7568 != DAT_006b7424) {
+                if (replaced_driver != offered_driver) {
                     LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
                     the_title = (int)text_buffer;
                     open_panel(the_title, 0x140, 0xe0, 0, (int)DAT_00428a40, (int)DAT_00429170);
-                    local_164 = FUN_004290b0(DAT_006b7568);
-                    if (page_subject != 0xe && driver_can_be_approached(DAT_006b7424) == 1) {
+                    local_164 = FUN_004290b0(replaced_driver);
+                    if (page_subject != 0xe && driver_can_be_approached(offered_driver) == 1) {
                         LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
                         label_5 = (int)text_buffer;
                         add_panel_control(0, label_5, 0, 0, 2, 0x79, 1, 0, 0x6000);
@@ -154,7 +154,7 @@ void FUN_004281c0(void)
                 else {
                     LoadStringA(app_instance, 0x238e, (int)text_buffer, 0xff);
                     format_2 = (int)text_buffer;
-                    sprintf((int)this_text, format_2, driver_name(DAT_006b7424));
+                    sprintf((int)this_text, format_2, driver_name(offered_driver));
                     LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
                     title_m = (int)title_buffer;
                     show_message(main_window, (int)this_text, title_m, 0);
@@ -165,6 +165,6 @@ void FUN_004281c0(void)
         }
     }
     else {
-        FUN_00429910();
+        sign_contract();
     }
 }

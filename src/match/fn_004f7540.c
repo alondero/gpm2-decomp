@@ -14,7 +14,7 @@ int restore_area(int x, int y, int width, int height);
 int FUN_0049d8e0(void);
 int FUN_0049daa0(void);
 int FUN_0049de50(void);
-int FUN_004a1450(void);
+int draw_race_name_bar(void);
 
 void FUN_004f7540(void)
 {
@@ -23,7 +23,7 @@ void FUN_004f7540(void)
     int text_4;
 
     restore_area(0, 0, 0x13a, 0xe2);
-    FUN_004a1450();
+    draw_race_name_bar();
     if (((session_type == 1) || (session_type == 3)) || (session_type == 4)) {
         LoadStringA(app_instance, session_type + 0x261, &text_buffer, 0xff);
         text_3 = (int)&text_buffer;

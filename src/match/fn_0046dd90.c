@@ -20,8 +20,8 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 unsigned int fit_part(int team, int seat, int component, int part, int param_5);
 unsigned int take_spare_parts(int team, int work);
-int FUN_0046daa0(int team, int seat);
-unsigned int FUN_0046db80(int team, int work, unsigned int param_3);
+int send_fitted_parts(int team, int seat);
+unsigned int can_refit_car(int team, int work, unsigned int amount);
 int reload_part_pictures(void);
 unsigned char * money_text(unsigned int amount);
 unsigned int part_can_be_changed(unsigned int team, unsigned int seat, int component);
@@ -49,7 +49,7 @@ void FUN_0046dd90(int team, int seat, int param_3, int param_4)
             f.work = f.work + 10;
         }
     }
-    if (FUN_0046db80(team, f.work, f.amount) != 0) {
+    if (can_refit_car(team, f.work, f.amount) != 0) {
         LoadStringA(app_instance, 0x26fc, &text_buffer, 0xff);
         f.cached_format = (int)&text_buffer;
         sprintf(f.text, (char *)f.cached_format, money_text(f.amount));
@@ -67,7 +67,7 @@ void FUN_0046dd90(int team, int seat, int param_3, int param_4)
                     }
                 }
             }
-            FUN_0046daa0(team, seat);
+            send_fitted_parts(team, seat);
             close_panel(4);
             reload_part_pictures();
         }

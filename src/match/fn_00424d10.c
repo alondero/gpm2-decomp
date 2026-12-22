@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00424d10.
 
 extern short page_context;
-extern int DAT_006b7420;
+extern int letter_staff_kind;
 int close_panel(unsigned char flags);
 int load_team_drivers_page(void);
 int show_staff_page(void);
@@ -15,7 +15,7 @@ void letter_page_action(void)
         next_event();
     }
     else {
-        switch (DAT_006b7420) {
+        switch (letter_staff_kind) {
         case 8:
             load_team_drivers_page();
             break;

@@ -6,23 +6,23 @@ extern int network_players[];
 extern int network_mode;
 extern short race_team;
 extern unsigned char focus_car;
-extern unsigned char DAT_00646057[];
+extern unsigned char player_focus_cars[];
 extern short player_team;
-void FUN_0050be40();
+void focus_on_team();
 
-void FUN_0050bd90()
+void focus_on_players()
 {
     int i;
 
     if (network_mode != 0 && network_player == 0) {
         for (i = 0; network_players[0] > i; i++) {
-            FUN_0050be40(i);
-            DAT_00646057[i] = focus_car;
+            focus_on_team(i);
+            player_focus_cars[i] = focus_car;
         }
         race_team = network_player;
-        FUN_0050be40(race_team);
+        focus_on_team(race_team);
     } else {
         race_team = player_team;
-        FUN_0050be40(player_team);
+        focus_on_team(player_team);
     }
 }

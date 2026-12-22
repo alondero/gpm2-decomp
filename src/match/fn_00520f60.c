@@ -3,15 +3,15 @@
 
 extern int network_player;
 extern int network_mode;
-extern short DAT_0066d1ac;
-extern short DAT_0066d266;
+extern short teams_to_run_count;
+extern short teams_run;
 extern unsigned char session_type;
 void show_area();
 void draw_bar();
 void restore_area();
 void send_race_action();
 
-void FUN_00520f60(int pp, int mm, int now)
+void draw_session_progress(int done, int total, int now)
 {
     int the_xx;
     int x;
@@ -22,8 +22,8 @@ void FUN_00520f60(int pp, int mm, int now)
     x = 0x1e;
     y = 0x1ac;
     if (session_type == 2) {
-        if (mm != 0) {
-            the_value = pp * the_xx / mm;
+        if (total != 0) {
+            the_value = done * the_xx / total;
         } else {
             the_value = 0;
         }
@@ -33,7 +33,7 @@ void FUN_00520f60(int pp, int mm, int now)
             show_area(x, y, 0x8d, 0x1c);
         }
         if (network_mode != 0 && network_player + 0 == 0) {
-            send_race_action(0, 0, 0x67, DAT_0066d266, DAT_0066d1ac);
+            send_race_action(0, 0, 0x67, teams_run, teams_to_run_count);
         }
     }
 }

@@ -3,7 +3,7 @@
 
 int close_panel();
 int resume_race_clock();
-int FUN_0050abc0();
+int refresh_race_pages();
 int enable_race_menus();
 int show_race_windows();
 
@@ -13,5 +13,5 @@ void weather_report_panel_action()
     show_race_windows();
     resume_race_clock();
     enable_race_menus();
-    FUN_0050abc0();
+    refresh_race_pages();
 }

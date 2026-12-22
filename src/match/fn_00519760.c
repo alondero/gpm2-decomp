@@ -8,7 +8,7 @@ extern unsigned char page_background;
 void open_race_page();
 void resume_race_clock();
 
-void FUN_00519760()
+void return_to_race_page()
 {
     if (network_mode != 0) {
         page_background = 0xff;

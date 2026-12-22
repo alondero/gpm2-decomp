@@ -29,13 +29,13 @@ int trim_name(int name, int trimmed);
 int update_race_panel(unsigned int mask, unsigned int now);
 int FUN_00484bc0(int car);
 int start_race_clock(void);
-int FUN_00489aa0(unsigned int seat, int team);
+int send_car_out(unsigned int seat, int team);
 int restore_area(int x, int y, int width, int height);
-int FUN_004a1850(void);
+int refresh_windows(void);
 int store_window(int window, unsigned int handle);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 unsigned int FUN_0052fb30(int car, UINT string_id);
-int FUN_00531b40(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
+int send_plain_race_text(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
 int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 int sprintf();
 int strcpy();
@@ -93,7 +93,7 @@ void FUN_0052f410(void)
                     (cars[focus_car].team != network_player)) {
                     LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
                     frame.title_2 = (int)&title_buffer;
-                    FUN_00531b40((int)cars[focus_car].team, main_window,
+                    send_plain_race_text((int)cars[focus_car].team, main_window,
                         frame.text, frame.title_2, 0);
                 }
                 else {
@@ -128,8 +128,8 @@ void FUN_0052f410(void)
                 }
                 cars[focus_car].laps_since_pit = 0;
                 race_flags = race_flags & 0xff7f;
-                FUN_004a1850();
-                FUN_00489aa0((int)race_seat, (int)race_team);
+                refresh_windows();
+                send_car_out((int)race_seat, (int)race_team);
                 if ((network_mode != 0) && (network_player == 0)) {
                     send_race_action(0, 0, 0x74, (int)focus_car, 0);
                 }

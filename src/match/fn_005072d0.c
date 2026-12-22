@@ -12,10 +12,10 @@ extern char DAT_0055d550[];
 extern int DAT_0055d5b0;
 extern char DAT_0055dbb0[];
 extern int chat_window;
-extern int DAT_0057b2d6;
+extern int log_list;
 extern int network_player;
-extern int DAT_0057b2f2;
-extern int DAT_0057b2f6;
+extern int link_event_handler;
+extern int link_packet_handler;
 extern int DAT_0057b2fa;
 extern int main_window;
 extern int DAT_0071b958;
@@ -30,7 +30,7 @@ __declspec(dllimport) int __stdcall BringWindowToTop(int);
 __declspec(dllimport) int __stdcall MessageBeep(int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void FUN_005072d0(int param_1, int lparam)
+void link_event(int event, int lparam)
 {
     int lparam_2;
     int this_lparam;
@@ -48,11 +48,11 @@ void FUN_005072d0(int param_1, int lparam)
     lparam_5 = lparam;
     lparam_4 = lparam_2;
     this_lparam = lparam_2;
-    switch (*(int *)(param_1 + 2)) {
+    switch (*(int *)(event + 2)) {
     case 0:
-        wparam_l = SendMessageA(DAT_0057b2d6, 0x180, 0, lparam);
-        SendMessageA(DAT_0057b2d6, 0x186, wparam_l, 0);
-        if (((&network_player)[0] + 0) != *(int *)(param_1 + 0xa)) {
+        wparam_l = SendMessageA(log_list, 0x180, 0, lparam);
+        SendMessageA(log_list, 0x186, wparam_l, 0);
+        if (((&network_player)[0] + 0) != *(int *)(event + 0xa)) {
             if (DAT_0071b958 != 0) {
                 MessageBeep(0);
             }
@@ -65,7 +65,7 @@ void FUN_005072d0(int param_1, int lparam)
         }
         return;
     case 8:
-        *(char *)(DAT_0055d444 + *(int *)(param_1 + 0xa) + *(int *)(lparam) * 0x32) = 1;
+        *(char *)(DAT_0055d444 + *(int *)(event + 0xa) + *(int *)(lparam) * 0x32) = 1;
         (*(int *)(DAT_0055d43c + *(int *)(lparam) * 0x32))--;
         if (*(int *)(DAT_0055d43c + *(int *)(lparam) * 0x32) == 0) {
             FUN_00504bb0(*(int *)(lparam));
@@ -75,22 +75,22 @@ void FUN_005072d0(int param_1, int lparam)
         }
         return;
     case 0xa:
-        send_packet(9, 0, *(int *)(param_1 + 0xa), 0, *(int *)(lparam));
+        send_packet(9, 0, *(int *)(event + 0xa), 0, *(int *)(lparam));
         return;
     case 9:
         return;
     case 1:
         return;
     case 3:
-        if (DAT_0057b2f2 != 0) {
-            (*(int (*)())DAT_0057b2f2)(lparam_2, (int)&data);
+        if (link_event_handler != 0) {
+            (*(int (*)())link_event_handler)(lparam_2, (int)&data);
         }
-        send_packet(4, 0, *(int *)(param_1 + 0xa), 0, (int)&data);
+        send_packet(4, 0, *(int *)(event + 0xa), 0, (int)&data);
         return;
     case 4:
         *(int *)(this_lparam + 0x14) = 1;
         *(int *)(this_lparam + 0x10) = DAT_0055d540;
-        *(struct block_24 *)(DAT_0055d550 + *(int *)(param_1 + 0xa) * 0x18) = *(struct block_24 *)(this_lparam);
+        *(struct block_24 *)(DAT_0055d550 + *(int *)(event + 0xa) * 0x18) = *(struct block_24 *)(this_lparam);
         DAT_0055d54c++;
         if ((DAT_0055d548 + 0) <= DAT_0055d54c && DAT_0055d5b0 != 0 && DAT_0055d548 != 0) {
             (*(int (*)())DAT_0055d5b0)((int)DAT_0055d530);
@@ -98,23 +98,23 @@ void FUN_005072d0(int param_1, int lparam)
         return;
     case 5:
         if (DAT_0057b2fa != 0) {
-            (*(int (*)())DAT_0057b2fa)(param_1, lparam_5 + 4, (int)&data);
+            (*(int (*)())DAT_0057b2fa)(event, lparam_5 + 4, (int)&data);
         }
-        send_packet(6, 0, *(int *)(param_1 + 0xa), 0, this_data, data);
+        send_packet(6, 0, *(int *)(event + 0xa), 0, this_data, data);
         return;
     case 6:
         if (*(int *)DAT_0055dbb0 != 0) {
-            (*(int (*)())*(int *)DAT_0055dbb0)(param_1, (int)(DAT_0055dbb0 + 4), lparam);
+            (*(int (*)())*(int *)DAT_0055dbb0)(event, (int)(DAT_0055dbb0 + 4), lparam);
         }
         return;
     case 7:
-        if (DAT_0057b2f2 != 0) {
-            (*(int (*)())DAT_0057b2f2)(lparam_2, (int)&data);
+        if (link_event_handler != 0) {
+            (*(int (*)())link_event_handler)(lparam_2, (int)&data);
         }
         return;
     default:
-        if (DAT_0057b2f6 != 0) {
-            (*(int (*)())DAT_0057b2f6)(param_1, lparam);
+        if (link_packet_handler != 0) {
+            (*(int (*)())link_packet_handler)(event, lparam);
         }
         return;
     }

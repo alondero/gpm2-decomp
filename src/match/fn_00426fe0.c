@@ -11,8 +11,8 @@
 extern int page_choice_1;
 extern int page_choice_2;
 extern char team_names;
-extern int DAT_006b742c;
-extern int DAT_006ba6e4;
+extern int letter_y;
+extern int offer_control_count;
 extern unsigned char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -21,8 +21,8 @@ extern char DAT_00715f34;
 extern char DAT_00715f38;
 int draw_text();
 unsigned char * driver_name(int driver);
-int FUN_00417310(int team, int param_2);
-unsigned int FUN_0042b1d0(unsigned int team, unsigned int param_2);
+int driver_will_not_talk(int team, int driver);
+unsigned int contract_races_to_come(unsigned int team, unsigned int role);
 int refresh_area(int x, int y, int width, int height);
 int shade_control(int control, int redraw);
 int restore_control_area(int control, int redraw);
@@ -47,7 +47,7 @@ void FUN_00426fe0(int letter_number, unsigned int amount, unsigned int param_3)
     else {
         text_colour = 100;
         i = draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14,
-            0x1e, DAT_006b742c + 0xf, 0);
+            0x1e, letter_y + 0xf, 0);
         if (drivers[page_choice_1].pays_to_drive != 0) {
             LoadStringA(app_instance, 0x2769, &text_buffer, 0xff);
             slot1_2 = &text_buffer;
@@ -58,32 +58,32 @@ void FUN_00426fe0(int letter_number, unsigned int amount, unsigned int param_3)
             slot0_2 = &text_buffer;
             sprintf(this_text, slot0_2, prefixed_money_text(&DAT_00715f38, amount), param_3);
         }
-        DAT_006b742c = DAT_006b742c + 0xf;
-        draw_text(this_text, i + 10, DAT_006b742c, 0);
+        letter_y = letter_y + 0xf;
+        draw_text(this_text, i + 10, letter_y, 0);
         text_colour = 0xb;
         this_name = driver_name(page_choice_1);
-        i = draw_text(last_name(this_name), 0x1e, DAT_006b742c + 0xf, 0);
+        i = draw_text(last_name(this_name), 0x1e, letter_y + 0xf, 0);
         if (letter_number == 0x4b) {
-            local_1 = FUN_0042b1d0((int)player_team, page_choice_2);
+            local_1 = contract_races_to_come((int)player_team, page_choice_2);
             LoadStringA(app_instance, 0x3af5, &text_buffer, 0xff);
             slot2_2 = &text_buffer;
             sprintf(this_text, slot2_2, local_1);
-            DAT_006b742c = DAT_006b742c + 0xf;
-            draw_text(this_text, i + 10, DAT_006b742c, 0);
+            letter_y = letter_y + 0xf;
+            draw_text(this_text, i + 10, letter_y, 0);
         }
         else {
-            DAT_006b742c = DAT_006b742c + 0xf;
+            letter_y = letter_y + 0xf;
             LoadStringA(app_instance, letter_number + 700, &text_buffer, 0xff);
             slot3_2 = &text_buffer;
-            draw_text(slot3_2, i + 10, DAT_006b742c, 0);
+            draw_text(slot3_2, i + 10, letter_y, 0);
         }
-        if (FUN_00417310((int)player_team, page_choice_1) == 0) {
-            DAT_006b742c = DAT_006b742c + 0xf;
+        if (driver_will_not_talk((int)player_team, page_choice_1) == 0) {
+            letter_y = letter_y + 0xf;
             LoadStringA(app_instance, 0x19ab, &text_buffer, 0xff);
             slot4_2 = &text_buffer;
-            draw_text(slot4_2, i + 10, DAT_006b742c, 0);
-            shade_control(DAT_006ba6e4 - 1, 0);
-            restore_control_area(DAT_006ba6e4 - 1, 1);
+            draw_text(slot4_2, i + 10, letter_y, 0);
+            shade_control(offer_control_count - 1, 0);
+            restore_control_area(offer_control_count - 1, 1);
         }
         refresh_area(0x1e, 0xfa, 0x1c2, 0x1ea);
     }

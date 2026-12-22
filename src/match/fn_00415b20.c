@@ -9,7 +9,7 @@ extern int network_mode;
 extern int page_choice_2;
 extern char DAT_0069ec20;
 extern char unsaved_changes;
-extern unsigned char DAT_006b7588;
+extern unsigned char chosen_seat;
 extern short player_team;
 extern int panel_control;
 int close_panel(int flags);
@@ -30,7 +30,7 @@ void driver_new_role_panel_action(void)
 
     switch(panel_control) {
     case 0:
-        if (DAT_006b7588 == page_choice_2) {
+        if (chosen_seat == page_choice_2) {
             close_panel(0);
             if (network_mode != 0) {
                 show_page(0);
@@ -41,13 +41,13 @@ void driver_new_role_panel_action(void)
             close_panel(4);
             first = *(unsigned int *)(&DAT_0069ec20 + (int)player_team * 0xe78 + (page_choice_2 + 0x40000000 - 0x40000000) * 4);
             *(unsigned int *)(&DAT_0069ec20 + (int)player_team * 0xe78 + (page_choice_2 + 0x40000000 - 0x40000000) * 4) =
-                teams[(int)player_team].insurance_policy[(unsigned int)DAT_006b7588];
-            teams[(int)player_team].insurance_policy[(unsigned int)DAT_006b7588] = first;
-            first = find_driver((int)player_team, DAT_006b7588) - 1;
+                teams[(int)player_team].insurance_policy[(unsigned int)chosen_seat];
+            teams[(int)player_team].insurance_policy[(unsigned int)chosen_seat] = first;
+            first = find_driver((int)player_team, chosen_seat) - 1;
             second = find_driver((int)player_team, page_choice_2) - 1;
-            drivers[second].seat = DAT_006b7588;
+            drivers[second].seat = chosen_seat;
             drivers[first].seat = (unsigned char)page_choice_2;
-            if ((int)(unsigned int)DAT_006b7588 < (int)page_choice_2) {
+            if ((int)(unsigned int)chosen_seat < (int)page_choice_2) {
                 if ((char)drivers[second].morale < 4) {
                     drivers[second].morale++;
                 }
@@ -82,7 +82,7 @@ void driver_new_role_panel_action(void)
         break;
     default:
         if ((panel_control != 3) || (find_driver((int)player_team, 2) != 0)) {
-            DAT_006b7588 = panel_control - 1;
+            chosen_seat = panel_control - 1;
             draw_driver_new_role_panel();
             refresh_panel();
         }

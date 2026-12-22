@@ -3,11 +3,11 @@
 
 #include "team.h"
 
-int FUN_00417310(int team, int param_2)
+int driver_will_not_talk(int team, int driver)
 {
     unsigned char *entry;
 
-    entry = &teams[team].driver_talks[param_2];
+    entry = &teams[team].driver_talks[driver];
     if (!((int)*entry < 5)) {
         return 0;
     }

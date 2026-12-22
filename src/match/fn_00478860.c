@@ -15,7 +15,7 @@ extern short player_team;
 extern char text_colour;
 extern int page_button_pictures;
 extern int app_instance;
-extern unsigned char *PTR_s_Active_Suspension_0071e6f8;
+extern unsigned char *research_line_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -48,7 +48,7 @@ void draw_research_project_page(void)
     unsigned int local_8;
 
     draw_page_background(0x14);
-    strcpy(this_text, (&PTR_s_Active_Suspension_0071e6f8)[page_choice_2]);
+    strcpy(this_text, (&research_line_names)[page_choice_2]);
     upper_case(this_text);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x17ed, &text_buffer, 0xff);

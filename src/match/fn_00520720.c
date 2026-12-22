@@ -5,7 +5,7 @@
 
 extern unsigned char *DAT_00638ba8;
 extern int DAT_0069eb3b[];
-int FUN_00514530();
+int laps_to_next_stop();
 
 void FUN_00520720()
 {
@@ -18,7 +18,7 @@ void FUN_00520720()
         if (((unsigned char *)&DAT_0069eb3b[
             cars[the_car].team * 926])[0] == 0 &&
             DAT_00638ba8[the_car * 0x606 + 0x514] < 8) {
-            DAT_00638ba8[the_car * 0x606 + 0x7e] = FUN_00514530(the_car);
+            DAT_00638ba8[the_car * 0x606 + 0x7e] = laps_to_next_stop(the_car);
         }
     }
 }

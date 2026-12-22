@@ -12,9 +12,9 @@ extern unsigned int DAT_00697444;
 extern unsigned int DAT_0069c8bc;
 extern unsigned char DAT_0069c8cd;
 extern unsigned int DAT_0069c8f8;
-extern unsigned char DAT_0069c93e;
-extern unsigned short DAT_0069c944;
-extern unsigned short DAT_0069c946;
+extern unsigned char menu_row;
+extern unsigned short menu_left;
+extern unsigned short menu_top;
 extern unsigned char DAT_0069c948;
 extern unsigned char drop_down_menu;
 extern unsigned int panel_y;
@@ -29,11 +29,11 @@ extern unsigned char DAT_00717440;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
 int show_panel(unsigned char flags);
-int FUN_00407420(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_panel_drag_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int text_width(int text, unsigned int font);
 int draw_toolbar_menu_panel(void);
 int toolbar_menu_panel_action(void);
-int FUN_0044ac50(int control, unsigned char param_2);
+int draw_toolbar_button(int control, unsigned char flags);
 
 void show_toolbar_menu_panel(int control, unsigned char param_2, unsigned int param_3)
 {
@@ -52,7 +52,7 @@ void show_toolbar_menu_panel(int control, unsigned char param_2, unsigned int pa
     tt = page_controls[control].top;
     right_9 = page_controls[control].right;
     DAT_00697444 = control;
-    FUN_0044ac50(DAT_00697444, 0x42);
+    draw_toolbar_button(DAT_00697444, 0x42);
     DAT_00697440 = 0x50;
     for (; i < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[param_2]; i = i + 1) {
         LoadStringA(app_instance, *(int *)(&DAT_00716fd0 + (unsigned int)param_2 * 4) + i, &text_buffer,
@@ -87,7 +87,7 @@ void show_toolbar_menu_panel(int control, unsigned char param_2, unsigned int pa
     DAT_0069c8cd = 0;
     DAT_0069c8f8 = 0;
     drop_down_menu = param_2;
-    DAT_0069c93e = 0xff;
+    menu_row = 0xff;
     dd = *(int *)(&DAT_00716fd0 + (unsigned int)param_2 * 4);
     DAT_0069c948 = 0;
     DAT_0069c8bc = param_3;
@@ -96,14 +96,14 @@ void show_toolbar_menu_panel(int control, unsigned char param_2, unsigned int pa
     panel_flags = panel_flags | 4;
     panel_x = 0;
     panel_y = 0;
-    DAT_0069c944 = (unsigned short)left_2;
-    DAT_0069c946 = (unsigned short)tt;
+    menu_left = (unsigned short)left_2;
+    menu_top = (unsigned short)tt;
     for (i = 0; i < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[param_2]; i = i + 1)
     {
-        FUN_00407420(i, DAT_0069c944, tt, DAT_00697440, 0x10);
+        add_panel_drag_hotspot(i, menu_left, tt, DAT_00697440, 0x10);
         tt = tt + 0x10;
     }
-    FUN_00407420(0xffffffff, 0, 0, 0x280, 0x1cc);
+    add_panel_drag_hotspot(0xffffffff, 0, 0, 0x280, 0x1cc);
     add_panel_hotspot_key(0x15, 0, 0, 1, 1, 0x4026);
     add_panel_hotspot_key(0x16, 0, 0, 1, 1, 0x4028);
     add_panel_hotspot_key(0x17, 0, 0, 1, 1, 0x400d);

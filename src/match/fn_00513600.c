@@ -14,7 +14,7 @@ int next_running_seat();
 int team_car();
 void FUN_00489940();
 
-void FUN_00513600(int team, int seat, int param_3)
+void choose_pit_car(int team, int seat, int context)
 {
     page_choice_1 = team;
     page_choice_2 = next_running_seat(team, seat);
@@ -22,6 +22,6 @@ void FUN_00513600(int team, int seat, int param_3)
     FUN_00489940(page_choice_3);
     DAT_0054dfcc = team;
     DAT_0054dfc4 = seat;
-    DAT_0054dfc0 = param_3;
+    DAT_0054dfc0 = context;
     DAT_0054dfa4 = cars[page_choice_3].tyre_set;
 }

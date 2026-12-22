@@ -6,11 +6,11 @@
 
 extern unsigned char DAT_0054df40;
 extern unsigned int DAT_0061b250;
-extern unsigned int DAT_0061b258;
+extern unsigned int restart_sound;
 extern unsigned int DAT_00647488;
-extern unsigned char DAT_006510d0;
+extern unsigned char tv_report;
 extern short race_view_on;
-extern unsigned char DAT_0066dea0;
+extern unsigned char tv_event_kind;
 extern unsigned short race_flags;
 extern unsigned int DAT_00695f00;
 extern unsigned int main_window;
@@ -32,7 +32,7 @@ unsigned int FUN_00517340(void);
 int draw_tv_report_panel(void);
 int tv_report_panel_action(void);
 int FUN_00518580(void);
-unsigned int FUN_00520e50(void);
+unsigned int tv_events_waiting(void);
 int FUN_00520e70(void);
 
 void show_tv_report_panel(void)
@@ -43,14 +43,14 @@ void show_tv_report_panel(void)
 
     this_dead_low = -1;
     the_dead_high = -1;
-    if (((race_flags & 8) != 0) || (FUN_00520e50() == 0) || (race_view_on == 0)) goto function_done;
+    if (((race_flags & 8) != 0) || (tv_events_waiting() == 0) || (race_view_on == 0)) goto function_done;
     if (((int)DAT_00695f00 == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page)) goto function_done;
     FUN_00518580();
     FUN_00520e70();
     stop_race_clock();
     DAT_0054df40 = 0;
     hide_windows();
-    DAT_006510d0 = DAT_0066dea0;
+    tv_report = tv_event_kind;
     DAT_00647488 = 0;
     open_panel(&DAT_0071bfc8, 0, 0, 1, (void *)draw_tv_report_panel, (void *)tv_report_panel_action);
     panel_flags = panel_flags | 0x20;
@@ -60,14 +60,14 @@ void show_tv_report_panel(void)
     panel_controls[panel_control_count - 1].key = 0x4020;
     store_window(0, main_window);
     show_panel(0);
-    the_dispatch = DAT_006510d0;
+    the_dispatch = tv_report;
     goto dispatch_test;
 dispatch_dead0:
     goto function_done;
 dispatch_body:
     stop_wave();
     DAT_0061b250 = 0;
-    DAT_0061b258 = 0;
+    restart_sound = 0;
     FUN_0040faa0(1);
     load_backdrop(s_tv_set_pcx_0071bfcc, 0x20);
     if (FUN_00517340() == 0) {

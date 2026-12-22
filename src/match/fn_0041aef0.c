@@ -9,7 +9,7 @@ extern char ui_mode;
 extern int panel_control;
 extern int active_control;
 int advance_game(char key);
-int FUN_00412a40(void);
+int leave_staff_pages(void);
 int FUN_0041ac80(int param_1, int redraw);
 int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);
@@ -25,7 +25,7 @@ void injured_drivers_page_action(void)
         advance_game(0);
         break;
     case 1:
-        FUN_00412a40();
+        leave_staff_pages();
         break;
     case 2:
         if (ui_mode == '\n') {

@@ -4,7 +4,7 @@
 #include "track.h"
 
 extern int network_mode;
-extern unsigned short DAT_0061b262;
+extern unsigned short race_screen;
 extern char *DAT_00638ba8;
 extern unsigned short page_context;
 extern unsigned short first_finisher;
@@ -19,7 +19,7 @@ extern unsigned short race_flags;
 extern unsigned char DAT_0067d9c6;
 extern int page_choice_1;
 extern unsigned char stages_to_play;
-int FUN_00486220();
+int prepare_session();
 int FUN_004877e0();
 int FUN_00487f10();
 int show_qualifying_times_page();
@@ -30,7 +30,7 @@ int show_race_list_page();
 int FUN_0051f7a0();
 int FUN_00522300();
 
-void FUN_0050add0(int param_1)
+void begin_session(int restored)
 {
     int car;
 
@@ -39,12 +39,12 @@ void FUN_0050add0(int param_1)
     set_session_started(0);
     race_flags = 0;
     laps_to_run = ((race_flags & 8) != 0 || session_type != 5) ? 3 : session_track.laps;
-    if (param_1 != 0 && session_type >= 4) {
+    if (restored != 0 && session_type >= 4) {
         DAT_00661137 = 1;
     }
     if (network_mode != 0) {
     } else {
-        FUN_00522300(param_1);
+        FUN_00522300(restored);
     }
     DAT_00651240 = 0;
     if (session_type == 4) {
@@ -80,16 +80,16 @@ void FUN_0050add0(int param_1)
         ((stages_to_play >> 3) & 1) != 0)) {
         DAT_0066d268 = 1;
         session_type--;
-        FUN_00486220();
+        prepare_session();
         session_type++;
         DAT_0067d9c6 = 1;
         page_context = 0;
         page_choice_1 = 0xc;
         DAT_00651240 = 1;
-        DAT_0061b262 = 4;
+        race_screen = 4;
         show_race_list_page();
     } else {
-        FUN_00486220();
+        prepare_session();
         show_start_lights_page();
     }
 }

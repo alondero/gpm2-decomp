@@ -16,7 +16,7 @@
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern short focus_car;
-extern short DAT_00645dd8;
+extern short car_ahead;
 extern char car_incident;
 extern char pit_is_busy;
 extern short race_view_on;
@@ -30,9 +30,9 @@ unsigned char * driver_name(int driver);
 int FUN_004816c0(unsigned char car);
 int FUN_004816f0(void);
 int update_race_panel(unsigned int mask, unsigned int now);
-unsigned int FUN_00487130(void);
+unsigned int compound_for_weather(void);
 unsigned int FUN_004972e0(int car);
-char FUN_0049b730(int car, int param_2, int param_3);
+char FUN_0049b730(int car, int other_x, int other_y);
 int FUN_0049de50(void);
 unsigned int point_beside_car(int car, int offset);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
@@ -40,7 +40,7 @@ unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
 int FUN_005207e0(int car);
 int FUN_00520980(int car);
-int FUN_005209f0(int car, int other_car, int param_3);
+int queue_tv_event(int car, int other_car, int event);
 int FUN_00524aa0(int x, int y);
 int FUN_00528bb0(int car);
 int report_incident(unsigned int incident, int car, int other_car);
@@ -48,7 +48,7 @@ unsigned int FUN_0052fd50(int driver, int param_2, int fuel_to_add);
 int FUN_0052ffd0(int car, int param_2);
 int FUN_00530560(int value);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
-int FUN_00531b70(unsigned char param_1, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
+int send_race_text(unsigned char kind, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
 int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 int rand();
 int sprintf();
@@ -82,13 +82,13 @@ void FUN_00495a20(int car)
             course.pit_points[cars[car].pit_position].y - 4) == 1) &&
             (cars[car].state == 0x85)) {
             if (cars[car].track_position <
-                cars[DAT_00645dd8].track_position) {
+                cars[car_ahead].track_position) {
                 --cars[car].pit_progress;
                 cars[car].pit_position = (short)f.local_a8;
                 goto LAB_00495e91;
             }
-            if ((cars[DAT_00645dd8].track_position ==
-                cars[car].track_position) && (DAT_00645dd8 < car)) {
+            if ((cars[car_ahead].track_position ==
+                cars[car].track_position) && (car_ahead < car)) {
                 --cars[car].pit_progress;
                 cars[car].pit_position = (short)f.local_a8;
                 goto LAB_00495e91;
@@ -125,7 +125,7 @@ LAB_00495e91:
             {
                 if (cars[car].pit_request == 3) {
                     report_incident(0x10, car, 0);
-                    FUN_005209f0(car, 0, 8);
+                    queue_tv_event(car, 0, 8);
                 }
                 cars[car].stop_counter = 0;
                 (&pit_is_busy)[cars[car].team] = 0;
@@ -267,7 +267,7 @@ LAB_00495e91:
                 else {
                     cars[car].fuel_laps = 0x1e;
                 }
-                *f.local_ac = FUN_00487130();
+                *f.local_ac = compound_for_weather();
             }
         }
         return;
@@ -323,7 +323,7 @@ LAB_00495e91:
                 if (network_mode != 0) {
                     LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
                     f.local_str2 = &text_buffer;
-                    FUN_00531b70(1, 0xfb, main_window, f.local_9c, f.local_str2, 0);
+                    send_race_text(1, 0xfb, main_window, f.local_9c, f.local_str2, 0);
                 }
                 else if (race_view_on != 0) {
                     LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);

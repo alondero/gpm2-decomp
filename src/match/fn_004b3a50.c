@@ -8,9 +8,9 @@ typedef DWORD MCIERROR;
 #undef strcmp
 
 extern int current_music;
-extern int DAT_0061b23c;
+extern int sound_is_playing;
 extern int DAT_0061b250;
-extern int DAT_0061b258;
+extern int restart_sound;
 extern int DAT_0061b25c;
 extern int main_window;
 extern unsigned char DAT_007191f8;
@@ -27,14 +27,14 @@ void FUN_004b3a50(void)
 {
     char *name;
 
-    if (DAT_0061b23c != 0) {
+    if (sound_is_playing != 0) {
     }
     else {
         if (DAT_0061b250 == 1) {
             name = (char *)&DAT_007192c0 + 0xb;
             FUN_004b3690(1, name);
         }
-        else if (DAT_0061b258 == 1) {
+        else if (restart_sound == 1) {
             if (strcmp(&DAT_007191f8, &DAT_007194a0) != 0) {
                 if ((current_music == 0x24) || (current_music == 0x25)) {
                     play_music(0x23, 0);

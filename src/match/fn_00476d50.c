@@ -6,7 +6,7 @@
 struct block_8 { char bytes[8]; };
 extern struct block_8 FUN_004c2d30();
 
-int FUN_00476d50(int team, int line)
+int technology_cost(int team, int line)
 {
     int local_64_a;
     int local_60_b;

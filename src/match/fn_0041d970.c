@@ -13,7 +13,7 @@ extern int page_subject;
 extern char staff_kind;
 extern char DAT_00715df8;
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_004a6230(unsigned int prefix, unsigned int amount, int right, unsigned int y, unsigned int font);
+int draw_money_right(unsigned int prefix, unsigned int amount, int right, unsigned int y, unsigned int font);
 int atol();
 
 void FUN_0041d970(int control, int param_2)
@@ -42,7 +42,7 @@ void FUN_0041d970(int control, int param_2)
         break;
     }
     text_colour = 0xb;
-    FUN_004a6230(&DAT_00715df8, value_2, page_controls[control].right,
+    draw_money_right(&DAT_00715df8, value_2, page_controls[control].right,
         page_controls[control].top + 2, 0);
     if ((param_2 & 2) != 0) {
         refresh_area(page_controls[control].left,

@@ -10,7 +10,7 @@ extern unsigned char session_type;
 int rand();
 void report_car_incident();
 
-void FUN_0051f7e0(int car, int incident)
+void plan_incident(int car, int incident)
 {
     if (session_type == 4 || cars[car].state == 0x84) {
         return;

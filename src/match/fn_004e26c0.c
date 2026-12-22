@@ -5,7 +5,7 @@
 
 extern short minimum_weight;
 
-int FUN_004e26c0(int first, int second)
+int ideal_brake_balance(int first, int second)
 {
     int local;
 

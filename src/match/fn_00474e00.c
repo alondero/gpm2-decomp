@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00474e00.
 
-extern short DAT_00716250;
+extern short currency_choice;
 extern char s__c__ld_00717dc8[];
 int sprintf();
 int strcpy();
@@ -12,10 +12,10 @@ void FUN_00474e00(int param_1, char *text)
     char the_currency;
 
     the_currency = '$';
-    if (DAT_00716250 == 1) {
+    if (currency_choice == 1) {
         the_currency = -0x5d;
     }
-    else if (DAT_00716250 == 2) {
+    else if (currency_choice == 2) {
         the_currency = 'Y';
     }
     sprintf(the_buffer, s__c__ld_00717dc8, (int)the_currency, param_1);

@@ -4,11 +4,11 @@
 #include "event.h"
 
 extern unsigned char event_count;
-extern int DAT_005ca098;
+extern int events_to_run;
 
 void FUN_004cbc60(int buffer)
 {
     events[event_count] = *(struct event *)buffer;
-    DAT_005ca098++;
+    events_to_run++;
     event_count++;
 }

@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0050a3d0.
 
 extern int network_mode;
-extern int DAT_0057b294;
+extern int packet_count;
 extern unsigned char DAT_0053ecd0[];
 int sprintf();
 int memmove();
@@ -10,7 +10,7 @@ void FUN_00535a00();
 void log_network_text();
 int FUN_00535870();
 
-void FUN_0050a3d0(void)
+void cull_packets(void)
 {
     int type_8;
     char after_8[52];
@@ -29,11 +29,11 @@ void FUN_0050a3d0(void)
     }
     goto done;
 continuation:
-    sprintf(before_2, "$s B4 cull=%d", DAT_0057b294);
+    sprintf(before_2, "$s B4 cull=%d", packet_count);
     log_network_text(before_2);
-    the_remaining = DAT_0057b294 * 0x7f;
+    the_remaining = packet_count * 0x7f;
     record_8 = (int)DAT_0053ecd0;
-    for (i = 0; i < DAT_0057b294; i++) {
+    for (i = 0; i < packet_count; i++) {
         type_8 = *(unsigned char *)(record_8 + 4);
         the_ptr5 = record_8 + 5;
         the_ptr17 = record_8 + 0x17;
@@ -48,14 +48,14 @@ continuation:
         }
     delete:
         memmove(record_8, record_8 + 0x7f, the_remaining - 0x7f);
-        DAT_0057b294--;
-        if (DAT_0057b294 < 0) {
-            DAT_0057b294 = 0;
+        packet_count--;
+        if (packet_count < 0) {
+            packet_count = 0;
         }
     loopend:
         the_remaining -= 0x7f;
     }
-    sprintf(after_8, "$s after cull=%d", DAT_0057b294);
+    sprintf(after_8, "$s after cull=%d", packet_count);
     log_network_text(after_8);
 done:
     ;

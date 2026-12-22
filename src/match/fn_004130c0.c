@@ -7,7 +7,7 @@ extern int app_instance;
 int FUN_00413100();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
-void FUN_004130c0()
+void ask_file_name()
 {
     DAT_0053e044 = (int)FUN_00413100;
     DialogBoxParamA(app_instance, "EditText", main_window, DAT_0053e044, 0);

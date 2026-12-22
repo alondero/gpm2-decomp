@@ -10,8 +10,8 @@ extern short page_context;
 extern char newest_legal_part;
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
-extern int DAT_006b7420;
-extern int DAT_006b7584;
+extern int letter_staff_kind;
+extern int illegal_letter_number;
 extern short player_team;
 extern char part_count;
 extern int active_control;
@@ -33,7 +33,7 @@ void illegal_car_letter_page_action(void)
     if (active_control == 0) {
         return;
     }
-    switch(DAT_006b7584) {
+    switch(illegal_letter_number) {
     case 10:
         if (active_control == 2) {
             chassis[player_team][events[(unsigned int)event_index].values[1]].driver_aids =
@@ -80,7 +80,7 @@ void illegal_car_letter_page_action(void)
         show_vacancy_panel();
     }
     else {
-        switch(DAT_006b7420) {
+        switch(letter_staff_kind) {
         case 8:
             load_team_drivers_page();
             break;

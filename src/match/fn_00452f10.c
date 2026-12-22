@@ -30,7 +30,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int sprintf();
 int strcpy();
 
-void FUN_00452f10(unsigned int engine, int redraw)
+void draw_engine_row(unsigned int engine, int redraw)
 {
     int row_2;
     char this_text[200];

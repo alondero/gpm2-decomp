@@ -11,8 +11,8 @@ extern unsigned int framebuffer;
 extern unsigned int memory_dc;
 extern unsigned int palette;
 extern unsigned int window_handle;
-extern unsigned int DAT_00717604;
-extern unsigned char DAT_0071b320;
+extern unsigned int old_bitmap;
+extern unsigned char windows_are_shown;
 extern unsigned int current_window;
 extern char s_GPM_2_0071b318[];
 int FUN_004013c0(void);
@@ -67,7 +67,7 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
         return 0;
     }
     dc_2 = (HDC)FUN_0044dfc0();
-    old_object_2 = SelectObject(dc_2, DAT_00717604);
+    old_object_2 = SelectObject(dc_2, old_bitmap);
     SelectObject(dc_2, old_object_2);
     use_palette(dc_2, palette, 0);
     window_handle = 0;
@@ -108,10 +108,10 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
         (windows[current_window].saved_screen != 0)) {
         restore_window(current_window);
         if ((flags & 0x100) != 0) {
-            DAT_0071b320 = 0;
+            windows_are_shown = 0;
         }
         else {
-            DAT_0071b320 = 1;
+            windows_are_shown = 1;
         }
     }
     else {

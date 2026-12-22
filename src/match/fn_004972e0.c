@@ -33,7 +33,7 @@ extern char DAT_0063881a;
 extern char DAT_0063881c;
 extern int DAT_00638ba8;
 extern short focus_car;
-extern short DAT_00645fc6;
+extern short leader_lap;
 extern char DAT_0064666f;
 extern short first_finisher;
 extern char car_incident;
@@ -53,7 +53,7 @@ extern short DAT_0066d16e;
 extern short DAT_0066d170;
 extern short DAT_0066d172;
 extern unsigned char DAT_0066d188;
-extern short DAT_0066d24e;
+extern short cars_finished;
 extern short track_points;
 extern char DAT_0066d3e0;
 extern char DAT_0066d3e2;
@@ -62,11 +62,11 @@ extern char DAT_0066d3e6;
 extern char DAT_0066d3e8;
 extern short race_view_on;
 extern unsigned char session_type;
-extern char DAT_0066dea0;
-extern char DAT_0066dea4;
-extern char DAT_0066dea8;
+extern char tv_event_kind;
+extern char tv_event_car;
+extern char tv_event_other_car;
 extern unsigned short race_flags;
-extern int DAT_0066e50c;
+extern int coverage_queue_length;
 extern char DAT_0066e540;
 extern short cars_on_track;
 extern short two_cars_view_on;
@@ -99,12 +99,12 @@ extern short _DAT_0064604c;
 unsigned char * driver_name(int driver);
 int setup_becomes_known(int team, int seat);
 int update_race_panel(unsigned int mask, unsigned int now);
-int FUN_00487130();
+int compound_for_weather();
 int FUN_004952d0(int car);
 int record_split_time(int car, int split);
 int FUN_0049bba0(int car);
 int car_in_place(int place);
-int FUN_004a1850(void);
+int refresh_windows(void);
 int FUN_004a18f0(int car);
 char FUN_004aba40(int car);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
@@ -114,13 +114,13 @@ int find_window(int kind);
 int FUN_004fc400(int param_1);
 void FUN_0050ca80(int car, int param_2, int param_3);
 int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
-int FUN_0051f7e0(int car, unsigned char param_2);
-int FUN_00522da0(int param_1, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
+int plan_incident(int car, unsigned char incident);
+int add_race_time(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
 int car_number(int car);
 int FUN_0052e550(unsigned int car, unsigned int other_car, unsigned int pit_request);
 int report_incident(unsigned int incident, int car, int other_car);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
-int FUN_00531b70(unsigned char param_1, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
+int send_race_text(unsigned char kind, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
 int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 int rand();
 int sprintf();
@@ -233,10 +233,10 @@ char FUN_004972e0(int car)
                 (int)cars[car].position, 0, 0);
         }
     }
-    if ((short)DAT_00645fc6 < (short)(unsigned short)cars[car].lap) {
-        DAT_00645fc6 = (unsigned short)cars[car].lap;
+    if ((short)leader_lap < (short)(unsigned short)cars[car].lap) {
+        leader_lap = (unsigned short)cars[car].lap;
         if (((network_mode != 0) && (network_player == 0)) && (session_type == 5)) {
-            send_race_action(1, 0, 0x65, DAT_00645fc6, 0);
+            send_race_action(1, 0, 0x65, leader_lap, 0);
             update_race_panel(1, 1);
         }
         if (session_type == 5) {
@@ -289,7 +289,7 @@ char FUN_004972e0(int car)
                 }
             }
         }
-        if ((DAT_00645fc6 == 3) && (session_type == 5)) {
+        if ((leader_lap == 3) && (session_type == 5)) {
             for (this_car = 0; this_car < 0x27; this_car = this_car + 1) {
                 if (cars[this_car].status >= 8) {
                     continue;
@@ -324,7 +324,7 @@ char FUN_004972e0(int car)
                     if (network_mode != 0) {
                         LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
                         slot1_2 = &text_buffer;
-                        FUN_00531b70(1, 0xfb, main_window, this_text, slot1_2, 0);
+                        send_race_text(1, 0xfb, main_window, this_text, slot1_2, 0);
                     }
                     else {
                         if (race_view_on != 0) {
@@ -433,7 +433,7 @@ lap_valid_done:
                 FUN_0049bba0(car);
                 FUN_0049bba0(car);
             }
-            FUN_0050ca80(car, FUN_00487130(), 0);
+            FUN_0050ca80(car, compound_for_weather(), 0);
         }
         if ((time_is_faster(0, (int)cars[car].lap_minutes,
             (int)cars[car].lap_seconds,
@@ -495,7 +495,7 @@ lap_valid_done:
                         play_commentary(0x49, 0, 2, (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
                     }
                 }
-                FUN_00522da0(&qualifying_times[0], car, 0,
+                add_race_time(&qualifying_times[0], car, 0,
                     (int)cars[car].lap_minutes,
                     (int)cars[car].lap_seconds,
                     (int)cars[car].lap_fraction, 0);
@@ -536,7 +536,7 @@ lap_valid_done:
             if (network_mode != 0) {
                 LoadStringA(app_instance, 0x23ad, &text_buffer, 0xff);
                 slot6_2 = &text_buffer;
-                FUN_00531b70(1, 0xfb, main_window, text_4, slot6_2, 0);
+                send_race_text(1, 0xfb, main_window, text_4, slot6_2, 0);
             }
             else {
                 if (race_view_on != 0) {
@@ -590,7 +590,7 @@ lap_valid_done:
             if (network_mode != 0) {
                 LoadStringA(app_instance, 0x23ad, &text_buffer, 0xff);
                 slot10_2 = &text_buffer;
-                FUN_00531b70(1, 0xfb, main_window, text_d, slot10_2, 0);
+                send_race_text(1, 0xfb, main_window, text_d, slot10_2, 0);
             }
             else {
                 if (race_view_on != 0) {
@@ -628,7 +628,7 @@ lap_valid_done:
     }
     if ((((race_flags & 7) != 3) && (focus_car == car)) &&
         (((race_flags & 7) == 1 || ((race_flags & 7) == 2)))) {
-        FUN_004a1850();
+        refresh_windows();
     }
     if (((session_type == 2) &&
         (cars[car].lap_target <=
@@ -645,18 +645,18 @@ lap_valid_done:
         else {
             if (session_type == 5) {
                 cars[car].state = 0x87;
-                DAT_0066d24e++;
-                FUN_00522da0(&race_finishers[0], car, (int)cars[car].race_hours
+                cars_finished++;
+                add_race_time(&race_finishers[0], car, (int)cars[car].race_hours
                     , (int)cars[car].race_minutes,
                     (int)cars[car].race_seconds,
                     (int)cars[car].race_fraction,
                     cars[car].lap);
                 if ((first_finisher == -1) || 0) {
                     first_finisher = (short)car;
-                    *(unsigned int *)(&DAT_0066dea0 + DAT_0066e50c * 0x10) = 9;
-                    *(int *)(&DAT_0066dea4 + DAT_0066e50c * 0x10) = car;
-                    *(unsigned int *)(&DAT_0066dea8 + DAT_0066e50c * 0x10) = 0xffffffff;
-                    DAT_0066e50c = DAT_0066e50c + 1;
+                    *(unsigned int *)(&tv_event_kind + coverage_queue_length * 0x10) = 9;
+                    *(int *)(&tv_event_car + coverage_queue_length * 0x10) = car;
+                    *(unsigned int *)(&tv_event_other_car + coverage_queue_length * 0x10) = 0xffffffff;
+                    coverage_queue_length = coverage_queue_length + 1;
                     FUN_0052e550(6, car, 0);
                     for (this_car = 0; this_car < 0x27; this_car = this_car + 1) {
                         if (cars[this_car].status >= 8) {
@@ -716,9 +716,9 @@ lap_valid_done:
         ((7 < cars[car].position && (0xe < cars_on_track)))) &&
         (5 < teams[cars[car].team].last_position))
         && ((rand() * 0x3d) / 0x7fff == 0)))) {
-        FUN_0051f7e0(car, (rand() * 5) / 0x7fff + 5);
+        plan_incident(car, (rand() * 5) / 0x7fff + 5);
     }
-    FUN_004a1850();
+    refresh_windows();
     if (((network_mode != 0) && (network_player == 0)) &&
         (teams[cars[car].team].control == 1)) {
         send_race_action(1, car, 0x69, 0, 0);

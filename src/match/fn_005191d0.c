@@ -16,7 +16,7 @@ void hide_and_fade();
 int no_key_action();
 void stop_waiting_cursor();
 void stop_movie();
-void FUN_004f8bf0();
+void lower_windows_count();
 void show_live_results_page();
 void show_tv_coverage_page();
 void load_lap_times_page();
@@ -35,7 +35,7 @@ void show_race_list_page(void)
     }
     stop_waiting_cursor();
     stop_movie(0);
-    FUN_004f8bf0();
+    lower_windows_count();
     race_page_open = 0;
     control_pictures = page_button_pictures;
     switch (page_choice_1) {

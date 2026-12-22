@@ -25,14 +25,14 @@ extern int FUN_00414700();
 extern int FUN_00414a10();
 extern int show_driver_new_role_panel();
 extern int show_pick_driver_to_hire_panel();
-extern int FUN_00416e90();
+extern int open_driver_offer();
 extern int contract_value();
 extern int contract_is_signed();
 extern int signed_person();
 extern int driver_has_next_contract();
 extern int FUN_0042b140();
-extern int FUN_0042b1d0();
-extern int FUN_0042b270();
+extern int contract_races_to_come();
+extern int next_contract_salary();
 extern int send_driver_teams();
 extern int find_driver();
 extern int show_message();
@@ -116,7 +116,7 @@ void FUN_00414cd0(void)
             }
             else {
                 if (contract_is_signed(*(short *)player_team, page_choice_2) != 0) {
-                    _f.local_9c = FUN_0042b1d0(*(short *)player_team, page_choice_2);
+                    _f.local_9c = contract_races_to_come(*(short *)player_team, page_choice_2);
                     _f.driver = signed_person(*(short *)player_team, page_choice_2);
                     LoadStringA(app_instance, 0x3af4, (int)text_buffer, 0xff);
                     _f.format_7 = (int)text_buffer;
@@ -138,7 +138,7 @@ void FUN_00414cd0(void)
                 else {
                     page_choice_1 = _f.driver;
                     close_panel(4);
-                    FUN_00416e90();
+                    open_driver_offer();
                 }
             }
         }
@@ -163,7 +163,7 @@ void FUN_00414cd0(void)
         }
         else {
             if (contract_is_signed(*(short *)player_team, page_choice_2) != 0) {
-                _f.local_9c = FUN_0042b1d0(*(short *)player_team, page_choice_2);
+                _f.local_9c = contract_races_to_come(*(short *)player_team, page_choice_2);
                 _f.driver = signed_person(*(short *)player_team, page_choice_2);
                 if (_f.local_9c != 0) {
                     LoadStringA(app_instance, 0x3af4, (int)text_buffer, 0xff);
@@ -202,7 +202,7 @@ void FUN_00414cd0(void)
             _f.control_value_2 = page_controls[active_control].value;
         }
         if (_f.control_value_2 == 1) {
-            _f.amount = FUN_0042b270(*(short *)player_team, page_choice_2);
+            _f.amount = next_contract_salary(*(short *)player_team, page_choice_2);
             LoadStringA(app_instance, 0x1fdf, (int)text_buffer, 0xff);
             _f.format_2 = (int)text_buffer;
             sprintf((int)_f.text_4, _f.format_2, money_text(_f.amount));

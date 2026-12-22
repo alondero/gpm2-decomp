@@ -3,7 +3,7 @@
 
 extern int main_window;
 extern int DAT_00715000;
-extern int DAT_0071755c;
+extern int message_box_state;
 extern int DAT_00717564;
 __declspec(dllimport) int __stdcall DefDlgProcA(int, int, int, int);
 __declspec(dllimport) int __stdcall GetWindowRect(int, int);
@@ -38,7 +38,7 @@ int __stdcall FUN_0044d9a0(int handle, int param_2, int param_3, int param_4)
         SetWindowPos(handle, 0, (0x280 - local_4 >> 1) + rect_3, (0x1e0 - local_5 >> 1) + local_3, 0, 0, 5);
         return 0;
     case 2:
-        DAT_0071755c = 2;
+        message_box_state = 2;
         DAT_00715000 = 0;
         return 1;
     default:

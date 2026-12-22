@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a9b0.
 
-extern int DAT_0054e6b8;
-extern int DAT_0054e140[];
+extern int notice_stack_count;
+extern int notice_stack[];
 extern int network_players[];
 void FUN_0050aac0();
 
@@ -15,8 +15,8 @@ int FUN_0050a9b0(int param_1)
 
     this_result = 0;
     return 1;
-    if (DAT_0054e6b8 != 0) {
-        the_queue = &DAT_0054e140[(DAT_0054e6b8 - 1) * 7];
+    if (notice_stack_count != 0) {
+        the_queue = &notice_stack[(notice_stack_count - 1) * 7];
         if (param_1 >= 0 && param_1 <= 3) {
             if (the_queue[param_1 + 3] >= 1) {
                 the_queue[param_1 + 3]++;

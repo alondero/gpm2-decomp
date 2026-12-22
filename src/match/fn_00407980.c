@@ -10,7 +10,7 @@ extern unsigned int timer_is_held;
 extern unsigned int _DAT_00715060;
 int restart_timer(int slot);
 
-void FUN_00407980(void)
+void resume_page_timer(void)
 {
     timer_is_held = 0;
     KillTimer(main_window, 1);

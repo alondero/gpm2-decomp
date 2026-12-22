@@ -5,7 +5,7 @@
 #include "driver.h"
 
 extern char DAT_006adb20[];
-extern int DAT_006b7580;
+extern int marked_driver_row;
 extern char text_colour;
 extern int draw_text();
 extern int driver_name_from_byte();
@@ -24,7 +24,7 @@ void FUN_0042a4c0(int control, int redraw)
     }
     the_driver = panel_controls[control].value;
     the_buffer = (int)(&drivers[the_driver]);
-    if ((DAT_006b7580 + 0) == control) {
+    if ((marked_driver_row + 0) == control) {
         text_colour = 0xdc;
         memcpy((int)(DAT_006adb20 + 0x3504), the_buffer, 0xae);
     }

@@ -5,9 +5,9 @@
 
 extern char DAT_00651b80[];
 extern char page_text[];
-extern int DAT_00692f6c;
+extern int toolbar_pictures;
 extern int focused_control;
-extern char DAT_006b9560[];
+extern char tick_cross_pictures[];
 extern char DAT_006db300[];
 extern char text_colour;
 extern char panel_pictures[];
@@ -18,11 +18,11 @@ extern int draw_line();
 extern int draw_picture();
 extern int draw_shadowed_picture();
 extern int FUN_00409980();
-extern int FUN_0044ac50();
+extern int draw_toolbar_button();
 extern int refresh_area();
 extern int show_area();
 extern int FUN_0044f3c0();
-extern int FUN_0046f3a0();
+extern int draw_page_text_field();
 
 void draw_control(int control, int flags)
 {
@@ -101,7 +101,7 @@ void draw_control(int control, int flags)
                         }
                         else {
                             if (page_controls[control].type == 3) {
-                                FUN_0046f3a0(control, page_controls[control].text_x, (int)(page_text + control * 0x32), page_controls[control].pressed_picture);
+                                draw_page_text_field(control, page_controls[control].text_x, (int)(page_text + control * 0x32), page_controls[control].pressed_picture);
                                 if ((flags & 4) != 0) {
                                     return;
                                 }
@@ -110,7 +110,7 @@ void draw_control(int control, int flags)
                             }
                             else {
                                 if (page_controls[control].type == 0xb) {
-                                    FUN_0044ac50(control, 0);
+                                    draw_toolbar_button(control, 0);
                                     if (focused_control == control) {
                                         FUN_0044f3c0(control, flags, 0);
                                     }
@@ -141,7 +141,7 @@ void draw_control(int control, int flags)
             else {
                 if (page_controls[control].value == 0x81) {
                     if (picture_6 >= 0) {
-                        FUN_00409980(picture_6, f, h, 0x3c, 0x2c, DAT_00692f6c, 0xe);
+                        FUN_00409980(picture_6, f, h, 0x3c, 0x2c, toolbar_pictures, 0xe);
                     }
                     else {
                         FUN_00409980(-picture_6 - 1, f, h, 0x3c, 0x2c, large_buttons, 0xe);
@@ -149,14 +149,14 @@ void draw_control(int control, int flags)
                 }
                 else {
                     if (picture_6 >= 0) {
-                        draw_shadowed_picture(picture_6, f, h, 0x3c, 0x2c, DAT_00692f6c);
+                        draw_shadowed_picture(picture_6, f, h, 0x3c, 0x2c, toolbar_pictures);
                     }
                     else {
                         draw_shadowed_picture(-picture_6 - 1, f, h, 0x3c, 0x2c, large_buttons);
                     }
                 }
                 if ((page_controls[control].flags & 2) != 0) {
-                    draw_picture(0, f + 0xa, h + 4, 0x28, 0x24, (int)DAT_006b9560);
+                    draw_picture(0, f + 0xa, h + 4, 0x28, 0x24, (int)tick_cross_pictures);
                 }
                 if (focused_control == control) {
                     left_8 -= 5;

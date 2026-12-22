@@ -8,7 +8,7 @@ extern unsigned int page_choice_2;
 extern unsigned int page_subject;
 extern unsigned int active_control;
 int advance_game(char key);
-int FUN_00412a40(void);
+int leave_staff_pages(void);
 int FUN_004148b0(void);
 int FUN_00414a10(void);
 int show_pick_driver_to_view_panel(void);
@@ -50,7 +50,7 @@ void team_drivers_page_action(void)
             show_contract_expired_panel();
         }
         else {
-            FUN_00412a40();
+            leave_staff_pages();
         }
         bVar1 = 0;
         break;

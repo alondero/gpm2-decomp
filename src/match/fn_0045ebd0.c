@@ -6,7 +6,7 @@
 #include "control.h"
 #include "team.h"
 
-extern unsigned int DAT_0068040c;
+extern unsigned int kept_choice;
 extern unsigned int page_choice_1;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
@@ -45,7 +45,7 @@ void show_other_car_designs_panel(void)
     the_table[0xd] = 0x79;
     the_table[0xe] = 0x75;
     the_table[0xf] = 0x69;
-    DAT_0068040c = page_choice_1;
+    kept_choice = page_choice_1;
     cache_9 = page_choice_1;
     LoadStringA(app_instance, 0x1ac2, &text_buffer, 0xff);
     this_address = (int)&text_buffer;

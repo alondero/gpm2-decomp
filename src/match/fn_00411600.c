@@ -5,7 +5,7 @@ extern int network_player;
 extern int network_mode;
 extern char unsaved_changes;
 extern char text_buffer[];
-extern char DAT_006dc700;
+extern char menus_are_on;
 extern int main_window;
 extern int app_instance;
 extern char DAT_00715c14[];
@@ -39,7 +39,7 @@ void FUN_00411600(int mode)
     else {
     LAB_004116d0:
         ;
-        DAT_006dc700 = 0;
+        menus_are_on = 0;
         if (save_or_load(mode, (int)DAT_00715c14) == 0) {
             unsaved_changes = 0;
         }

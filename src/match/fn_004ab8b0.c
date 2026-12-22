@@ -4,7 +4,7 @@
 #include "course.h"
 #include "car.h"
 
-extern char DAT_00638d00[];
+extern char car_pictures[];
 extern int track_picture;
 extern char DAT_006811a0[];
 extern int draw_picture();
@@ -37,7 +37,7 @@ void FUN_004ab8b0(void)
             _f.local_1c = _f.local_10;
             break;
         }
-        draw_picture(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)DAT_00638d00);
+        draw_picture(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)car_pictures);
         cars[0].x = _f.local_8;
         cars[0].y = _f.local_c;
         cars[0].heading = *(short *)(_f.local_4 + 4);
@@ -53,7 +53,7 @@ void FUN_004ab8b0(void)
             _f.local_c = _f.local_12;
             break;
         }
-        draw_picture(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)DAT_00638d00);
+        draw_picture(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)car_pictures);
         _f.local_4 += 0xe;
     }
 }

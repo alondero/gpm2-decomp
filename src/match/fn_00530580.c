@@ -18,7 +18,7 @@ extern int palette_is_black();
 extern int load_backdrop();
 extern int restore_screen();
 extern int show_area();
-extern int FUN_00481230();
+extern int refresh_weather_button();
 extern int FUN_004940e0();
 extern int FUN_00494860();
 extern int restore_area();
@@ -66,7 +66,7 @@ void FUN_00530580(int data)
     if (redraw_a != 0) {
         if (local_4 == 1) {
             FUN_00494860();
-            FUN_00481230(0);
+            refresh_weather_button(0);
         }
         else {
             if (local_4 == 0) {

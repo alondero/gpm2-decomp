@@ -12,20 +12,20 @@ typedef struct { unsigned char b[26]; } _copy_26;
 extern char DAT_0067db30;
 extern short DAT_006b1cb2;
 extern short qualifying_count;
-unsigned int * FUN_004aad90(unsigned int *param_1);
-unsigned int FUN_004c32f0(int param_1, int minutes, int seconds, int fraction, int param_5, int param_6, int param_7, int param_8);
+unsigned int * slowest_allowed_time(unsigned int *result);
+unsigned int time_is_longer(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 int car_is_running(int car);
 
 void FUN_004a9060(void)
 {
 #pragma pack(push, 1)
     struct {
-        unsigned char local_48 [28];
+        unsigned char result [28];
         int grid_slot;
         unsigned int local_28 [2];
-        short local_20;
-        short local_1e;
-        short local_1c;
+        short other_minutes;
+        short other_seconds;
+        short other_fraction;
         unsigned char _pad1[14];
         unsigned int local_c;
         int car;
@@ -35,7 +35,7 @@ void FUN_004a9060(void)
     _f.grid_slot = 0;
     _f.local_c = 0;
     if (qualifying_count != 0) {
-        *(_copy_26 *)(_f.local_28) = *(_copy_26 *)((unsigned int *)FUN_004aad90(_f.local_48));
+        *(_copy_26 *)(_f.local_28) = *(_copy_26 *)((unsigned int *)slowest_allowed_time(_f.result));
     }
     for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot = _f.grid_slot + 1) {
         for (_f.car = 0; _f.car < 0x27; _f.car = _f.car + 1) {
@@ -63,10 +63,10 @@ void FUN_004a9060(void)
         }
         if (_f.car < 0x27) {
             if (cars[_f.car].qualifying_minutes != 9999) {
-                if (FUN_004c32f0(0, (int)qualifying_times[_f.grid_slot].minutes,
+                if (time_is_longer(0, (int)qualifying_times[_f.grid_slot].minutes,
                     (int)qualifying_times[_f.grid_slot].seconds,
-                    (int)qualifying_times[_f.grid_slot].fraction, 0, (int)_f.local_20,
-                    (int)_f.local_1e, (int)_f.local_1c) != 0) {
+                    (int)qualifying_times[_f.grid_slot].fraction, 0, (int)_f.other_minutes,
+                    (int)_f.other_seconds, (int)_f.other_fraction) != 0) {
                     (&DAT_006b1cb2)[_f.grid_slot * 0xd] = 2;
                 }
                 else {

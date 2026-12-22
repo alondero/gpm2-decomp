@@ -10,13 +10,13 @@ extern short player_team;
 extern int page_button_pictures;
 extern int active_control;
 int advance_game(char key);
-int FUN_0040b450(char param_1, unsigned char param_2);
+int FUN_0040b450(char icon, unsigned char param_2);
 int next_player_team(void);
 int start_time_limit(void);
 int show_toolbar_menu_panel(int control, unsigned char param_2, unsigned int param_3);
 int show_page(unsigned int flags);
 int icon_bar_action(void);
-int FUN_00451200(int param_1);
+int icon_bar_choice(int icon);
 int show_all_news(unsigned int story);
 
 void FUN_0040b310(void)
@@ -41,10 +41,10 @@ void FUN_0040b310(void)
         show_all_news(0);
         break;
     case 7:
-        FUN_00451200(0x1c);
+        icon_bar_choice(0x1c);
         break;
     case 9:
-        FUN_00451200(0x20);
+        icon_bar_choice(0x20);
         break;
     case 0xc:
         next_player_team();

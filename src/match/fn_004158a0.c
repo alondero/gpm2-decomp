@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern char page_choice_2;
-extern char DAT_006b7588;
+extern char chosen_seat;
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
@@ -23,7 +23,7 @@ void show_driver_new_role_panel(void)
     int title;
     int label;
 
-    DAT_006b7588 = (unsigned char)page_choice_2;
+    chosen_seat = (unsigned char)page_choice_2;
     LoadStringA(app_instance, 0x79, &text_buffer, 0xff);
     title = (int)&text_buffer;
     open_panel(title, 0x100, 0xd8, 0, draw_driver_new_role_panel, driver_new_role_panel_action);

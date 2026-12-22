@@ -5,16 +5,16 @@ extern int page_handler;
 extern int panel_handler;
 extern char ui_mode;
 extern int panel_control;
-extern int DAT_0071755c;
+extern int message_box_state;
 extern int active_control;
 int panel_control_under_mouse();
 int control_under_mouse();
-int FUN_00450770();
+int release_control();
 
 void FUN_004506e0(void)
 {
-    if (DAT_0071755c == 1) {
-        FUN_00450770();
+    if (message_box_state == 1) {
+        release_control();
     }
     else {
         switch ((int)ui_mode) {

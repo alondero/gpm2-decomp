@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005389e0.
 
-int FUN_00538e60();
+int poll_link_messages();
 
 void __stdcall FUN_005389e0(int a)
 {
     while (1) {
-        FUN_00538e60();
+        poll_link_messages();
     }
 }

@@ -6,16 +6,16 @@
 
 extern char draw_race_page[];
 extern short focus_car;
-extern unsigned short DAT_00645fe0;
-extern short DAT_00645fe2;
-extern unsigned char DAT_00661100;
+extern unsigned short view_follows_focus;
+extern short view_car;
+extern unsigned char race_speed;
 extern unsigned char session_type;
 extern int page_draw;
 extern int pressed_key;
 extern int current_window;
 extern int update_race_panel();
-extern int FUN_004f6460();
-extern int FUN_004f6650();
+extern int refresh_helicopter_title();
+extern int draw_helicopter_view();
 extern int send_packet();
 extern int car_is_running();
 
@@ -34,19 +34,19 @@ void FUN_00480d60(void)
     if (page_draw == (int)draw_race_page && current_window == 0) {
         switch (pressed_key) {
         case 0x25:
-            DAT_00661100 = DAT_00661100 - 8 > 8 ? DAT_00661100 - 8 : 8;
+            race_speed = race_speed - 8 > 8 ? race_speed - 8 : 8;
             update_race_panel(0x20, 1);
             data_2 = 0;
             local_9 = 0x6d;
-            local_13 = DAT_00661100;
+            local_13 = race_speed;
             send_packet(0x33, 0, 0xfe, 0, (int)&data_2, 0xc);
             break;
         case 0x27:
-            DAT_00661100 = DAT_00661100 + 8 < 0x38 ? DAT_00661100 + 8 : 0x38;
+            race_speed = race_speed + 8 < 0x38 ? race_speed + 8 : 0x38;
             update_race_panel(0x20, 1);
             this_data = 0;
             local_1 = 0x6d;
-            local_18 = DAT_00661100;
+            local_18 = race_speed;
             send_packet(0x33, 0, 0xfe, 0, (int)&this_data, 0xc);
             break;
         }
@@ -55,11 +55,11 @@ void FUN_00480d60(void)
         if (windows[current_window].kind == 1) {
             switch (pressed_key) {
             case 0x27:
-                if (DAT_00645fe0 != 0) {
-                    DAT_00645fe2 = focus_car;
+                if (view_follows_focus != 0) {
+                    view_car = focus_car;
                 }
-                DAT_00645fe0 = 0;
-                other_car_7 = DAT_00645fe2;
+                view_follows_focus = 0;
+                other_car_7 = view_car;
                 car_2 = other_car_7;
                 do {
                     other_car_7++;
@@ -72,16 +72,16 @@ void FUN_00480d60(void)
                 } while (other_car_7 != car_2);
             LAB_00480f46:
                 ;
-                DAT_00645fe2 = other_car_7;
-                FUN_004f6460();
-                FUN_004f6650();
+                view_car = other_car_7;
+                refresh_helicopter_title();
+                draw_helicopter_view();
                 break;
             case 0x25:
-                if (DAT_00645fe0 != 0) {
-                    DAT_00645fe2 = focus_car;
+                if (view_follows_focus != 0) {
+                    view_car = focus_car;
                 }
-                DAT_00645fe0 = 0;
-                other_car_7 = DAT_00645fe2;
+                view_follows_focus = 0;
+                other_car_7 = view_car;
                 car_2 = other_car_7;
                 do {
                     this_car = other_car_7;
@@ -95,9 +95,9 @@ void FUN_00480d60(void)
                 } while (other_car_7 != car_2);
             LAB_00481003:
                 ;
-                DAT_00645fe2 = other_car_7;
-                FUN_004f6460();
-                FUN_004f6650();
+                view_car = other_car_7;
+                refresh_helicopter_title();
+                draw_helicopter_view();
                 break;
             }
             pressed_key = 0;

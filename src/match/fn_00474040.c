@@ -21,7 +21,7 @@ int show_panel(int flags);
 int add_panel_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int draw_loan_amount_panel(void);
 int loan_amount_panel_action(void);
-int FUN_00475610(void);
+int largest_loan(void);
 int sprintf();
 
 void show_loan_amount_panel(int param_1)
@@ -64,7 +64,7 @@ void show_loan_amount_panel(int param_1)
         add_panel_control(0, this_slot5, 0, 0, 3, 0x6d, 1, 0, 0x5000);
     }
     if (param_1 == 1) {
-        sprintf(this_text, &DAT_00717dc0, FUN_00475610());
+        sprintf(this_text, &DAT_00717dc0, largest_loan());
         add_panel_text_field(0x55, 0x46, 0xaa, 0x58, 0, 8, this_text, 0);
     }
     else {

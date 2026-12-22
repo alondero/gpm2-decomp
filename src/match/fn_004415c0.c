@@ -6,9 +6,9 @@ int find_engineer(int team);
 int find_mechanic(int team);
 int find_commercial_manager(int team);
 
-void FUN_004415c0(unsigned int param_1, unsigned int team)
+void find_department_head(unsigned int kind, unsigned int team)
 {
-    switch(param_1) {
+    switch(kind) {
     case 4:
         find_designer(team);
         break;

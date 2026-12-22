@@ -12,12 +12,12 @@
 extern char grid_slots;
 extern short track_path;
 extern char DAT_00678a02;
-extern char DAT_006be700;
+extern char file_name_buffer;
 extern short track_number;
 extern char s_tracks_track_d_ttd_00718a88[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
-int FUN_004130c0(void);
+int ask_file_name(void);
 int show_page(unsigned int flags);
 unsigned int point_beside_car(int car, int offset);
 int sprintf();
@@ -62,13 +62,13 @@ void FUN_004a39e0(int param_1)
             cars[row_o].lane_offset;
         the_packed_index = the_packed_index + 1;
     }
-    strcpy(&DAT_006be700, text_5);
-    FUN_004130c0(0);
+    strcpy(&file_name_buffer, text_5);
+    ask_file_name(0);
     if ((param_1 == 2) || (param_1 == 4)) {
-        save_file(&DAT_006be700, &grid_slots, 0x140);
+        save_file(&file_name_buffer, &grid_slots, 0x140);
     }
     else {
-        load_file(&DAT_006be700, &grid_slots, 0x140);
+        load_file(&file_name_buffer, &grid_slots, 0x140);
     }
     if ((param_1 == 1) || (param_1 == 3)) {
         for (row_o = 0; row_o < the_count; row_o = row_o + 1) {

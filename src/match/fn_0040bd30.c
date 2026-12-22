@@ -7,7 +7,7 @@ extern short page_context;
 extern char flag_picture[];
 extern int page_choice_1;
 extern char team_names[];
-extern char DAT_006b4700[];
+extern char main_picture_file[];
 extern char manufacturer_names[];
 extern char team_logo[];
 extern short player_team;
@@ -38,7 +38,7 @@ extern int restore_screen();
 extern int FUN_004129e0();
 extern int FUN_00450820();
 extern int FUN_004f16f0();
-extern int FUN_00519640();
+extern int draw_race_flag();
 extern int memcpy();
 extern int strcat();
 
@@ -568,7 +568,7 @@ void draw_page_background(char background)
     case 0x2d:
         local_14 = 0;
     case 1:
-        strcat((int)&this_name, (int)DAT_006b4700);
+        strcat((int)&this_name, (int)main_picture_file);
         local_15 = 0xe0;
         local_530 = 1;
         x_a = 0xa;
@@ -624,7 +624,7 @@ void draw_page_background(char background)
             draw_picture(0, 0x222, 0x14, 0x40, 0x20, (int)flag_picture);
             break;
         case 0x21:
-            FUN_00519640();
+            draw_race_flag();
             break;
         }
         save_screen();

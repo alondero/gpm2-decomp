@@ -8,14 +8,14 @@ extern int common_button_pictures;
 extern int control_pictures;
 extern int page_button_pictures;
 void stop_waiting_cursor();
-void FUN_004f8bf0();
+void lower_windows_count();
 void load_backdrop();
 void show_lap_times_page();
 
 void load_lap_times_page()
 {
     stop_waiting_cursor();
-    FUN_004f8bf0();
+    lower_windows_count();
     race_page_open = 0;
     page_choice_1 = focus_car;
     control_pictures = page_button_pictures;

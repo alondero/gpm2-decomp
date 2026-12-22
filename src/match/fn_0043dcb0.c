@@ -4,7 +4,7 @@
 #include "control.h"
 #include "team.h"
 
-extern char DAT_00697430[];
+extern char chosen_value[];
 extern int page_choice_1;
 extern int page_choice_2;
 extern int mouse_x;
@@ -15,9 +15,9 @@ extern int panel_control;
 extern int close_panel();
 extern int refresh_panel();
 extern int draw_picture();
-extern int FUN_0043cc80();
-extern int FUN_0043dc10();
-extern int FUN_00443f30();
+extern int restart_teams_panel();
+extern int draw_outline();
+extern int return_to_teams_panel();
 extern int show_quick_start_page();
 extern int shade_box();
 
@@ -31,18 +31,18 @@ void team_logo_panel_action(void)
     int local_c;
 
     local_1 = (mouse_x - panel_controls[2].left) / 0x26;
-    the_picture = *(int *)DAT_00697430;
+    the_picture = *(int *)chosen_value;
     switch (panel_control) {
     case 0:
-        teams[page_choice_1].logo = *(char *)DAT_00697430;
+        teams[page_choice_1].logo = *(char *)chosen_value;
     case 1:
         close_panel(4);
         if (page_choice_2 == 0) {
-            FUN_0043cc80();
+            restart_teams_panel();
         }
         else {
             if (page_choice_2 == 1) {
-                FUN_00443f30();
+                return_to_teams_panel();
             }
             else {
                 if (page_choice_2 == 2) {
@@ -52,47 +52,47 @@ void team_logo_panel_action(void)
         }
         return;
     case 2:
-        *(int *)DAT_00697430 = local_1;
+        *(int *)chosen_value = local_1;
         break;
     case 3:
-        *(int *)DAT_00697430 = local_1 + 8;
+        *(int *)chosen_value = local_1 + 8;
         break;
     case 4:
-        *(int *)DAT_00697430 = local_1 + 0x10;
+        *(int *)chosen_value = local_1 + 0x10;
         break;
     case 5:
-        *(int *)DAT_00697430 = local_1 + 0x18;
+        *(int *)chosen_value = local_1 + 0x18;
         break;
     case 6:
-        *(int *)DAT_00697430 = local_1 + 0x20;
+        *(int *)chosen_value = local_1 + 0x20;
         break;
     case 7:
-        if (*(int *)DAT_00697430 % 8 != 0) {
-            (*(int *)DAT_00697430)--;
+        if (*(int *)chosen_value % 8 != 0) {
+            (*(int *)chosen_value)--;
         }
         else {
             panel_control = 0;
         }
         break;
     case 8:
-        if (*(int *)DAT_00697430 % 8 != 7) {
-            (*(int *)DAT_00697430)++;
+        if (*(int *)chosen_value % 8 != 7) {
+            (*(int *)chosen_value)++;
         }
         else {
             panel_control = 0;
         }
         break;
     case 9:
-        if (*(int *)DAT_00697430 > 7) {
-            *(int *)DAT_00697430 -= 8;
+        if (*(int *)chosen_value > 7) {
+            *(int *)chosen_value -= 8;
         }
         else {
             panel_control = 0;
         }
         break;
     case 0xa:
-        if (*(int *)DAT_00697430 < 0x20) {
-            *(int *)DAT_00697430 += 8;
+        if (*(int *)chosen_value < 0x20) {
+            *(int *)chosen_value += 8;
         }
         else {
             panel_control = 0;
@@ -106,9 +106,9 @@ void team_logo_panel_action(void)
         n = the_picture / 8 * 0x26 + local_c;
         shade_box(k - 2, n - 2, 0x24, 0x24, 0x700);
         draw_picture(the_picture, k, n, 0x20, 0x20, graphics_buffer);
-        k = *(int *)DAT_00697430 % 8 * 0x26 + local_3;
-        n = *(int *)DAT_00697430 / 8 * 0x26 + local_c;
-        FUN_0043dc10(k - 2, n - 2, 0x24, 0x24, 0xb);
+        k = *(int *)chosen_value % 8 * 0x26 + local_3;
+        n = *(int *)chosen_value / 8 * 0x26 + local_c;
+        draw_outline(k - 2, n - 2, 0x24, 0x24, 0xb);
         refresh_panel();
     }
 }

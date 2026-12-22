@@ -19,16 +19,16 @@ extern int teams_topic;
 extern char computer_name[];
 extern int DAT_0054cc10;
 extern int DAT_0054cc1c;
-extern unsigned char DAT_0054cc30;
-extern int DAT_0054df30;
-extern int DAT_0069c94c;
+extern unsigned char dde_dialog_result;
+extern int here_we_go_topic;
+extern int difficulty_choice;
 extern char short_team_names[];
 extern int DAT_0071c8d8;
 extern int dde_conversation;
 extern char DAT_0071cb90[];
 extern int centre_window();
 extern int show_waiting_notice();
-extern int FUN_005352d0();
+extern int close_dde();
 extern int FUN_00536700();
 extern int FUN_00536cd0();
 extern int wait_for_messages();
@@ -53,11 +53,11 @@ int __stdcall FUN_00536360(int handle, int param_2, int param_3, int param_4)
         if (link_machines[0].name[0] == 0) {
             break;
         }
-        DAT_0054b9c6 = DAT_0069c94c;
+        DAT_0054b9c6 = difficulty_choice;
         strcpy((int)DAT_0054b990, (int)computer_name);
         DdeClientTransaction((int)DAT_0054b990, 0x3f, dde_conversation, DAT_0054cc10, 1, 0x4090, -1, 0);
         DdeClientTransaction(0, 0, dde_conversation, teams_topic, 1, 0x8048, -1, 0);
-        if (DAT_0054cc30 != 0) {
+        if (dde_dialog_result != 0) {
             show_waiting_notice();
         }
         break;
@@ -92,12 +92,12 @@ int __stdcall FUN_00536360(int handle, int param_2, int param_3, int param_4)
             DdeClientTransaction((int)the_text, lstrlenA((int)the_text) + 5, dde_conversation, DAT_005498dc, 1, 0x4090, -1, 0);
             wait_for_messages(0x7d0);
             DdeClientTransaction(0, 0, dde_conversation, teams_topic, 1, 0x8048, -1, 0);
-            DdeClientTransaction(0, 0, dde_conversation, DAT_0054df30, 1, 0x8048, -1, 0);
-            FUN_005352d0(0, 0, 0, 0);
+            DdeClientTransaction(0, 0, dde_conversation, here_we_go_topic, 1, 0x8048, -1, 0);
+            close_dde(0, 0, 0, 0);
             DAT_0071c8d8 = 0;
-            DAT_0054cc30 = 0;
+            dde_dialog_result = 0;
             clear_machines();
-            DAT_0054cc30 = 0;
+            dde_dialog_result = 0;
             EndDialog(handle, 0);
             return 1;
         }

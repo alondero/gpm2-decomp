@@ -20,7 +20,7 @@ int save_or_load(int mode, char *name);
 int show_waiting_notice(void);
 int wait_for_network(unsigned int timeout);
 
-void FUN_004114f0(unsigned char *name)
+void load_saved_game(unsigned char *name)
 {
     struct { int string_ptr; unsigned char local_8 [4]; } f;
 

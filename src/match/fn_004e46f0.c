@@ -8,7 +8,7 @@ extern unsigned int active_control;
 int advance_game(char key);
 int show_page(unsigned int flags);
 int icon_bar_action(void);
-int FUN_004d71a0(void);
+int leave_office_pages(void);
 
 void personnel_summary_page_action(void)
 {
@@ -19,7 +19,7 @@ void personnel_summary_page_action(void)
         advance_game(0);
         break;
     case 1:
-        FUN_004d71a0();
+        leave_office_pages();
         break;
     case 2:
         do {

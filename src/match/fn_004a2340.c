@@ -30,7 +30,7 @@ extern char DAT_00718a70;
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_press_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 unsigned int point_beside_car(int car, int offset);
 int draw_grid_editor_page(void);
@@ -145,11 +145,11 @@ void show_grid_editor_page(void)
     LoadStringA(app_instance, 0x1c0b, &text_buffer, 0xff);
     the_text7 = (int)&text_buffer;
     add_control(0xb, the_text7, 0x168, 0xf, 2, 0x70, 3, 0, 0);
-    FUN_0044e980(999, 0, 0, 6, 4);
+    add_press_hotspot(999, 0, 0, 6, 4);
     add_control(0xf, &DAT_00718a64, 500, 0x3c, 2, 0x2d, 3, 0, 0x10);
     add_control(0x10, &DAT_00718a68, 0x212, 0x3c, 2, 0x3d, 3, 0, 8);
     add_control(0x19, &DAT_00718a6c, 400, 0x3c, 2, 0x71, 3, 0, 0x10);
     add_control(0x1a, &DAT_00718a70, 0x1ae, 0x3c, 2, 0x77, 3, 0, 8);
-    FUN_0044e980(0xc, 0, 0, 0x280, 0x1e0);
+    add_press_hotspot(0xc, 0, 0, 0x280, 0x1e0);
     show_page(0);
 }

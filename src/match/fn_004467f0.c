@@ -7,7 +7,7 @@ extern unsigned char DAT_0069c8b8;
 extern int panel_control;
 extern char game_difficulty;
 extern int close_panel();
-extern int FUN_00444910();
+extern int move_players_first();
 extern int next_human_team();
 extern int show_quick_start_page();
 extern int FUN_00446680();
@@ -23,7 +23,7 @@ void select_team_panel_action(void)
         teams[the_team].control = 0;
         teams[DAT_0069c8b8].control = 1;
         teams[DAT_0069c8b8].difficulty = game_difficulty;
-        FUN_00444910();
+        move_players_first();
     case 1:
         close_panel(4);
         show_quick_start_page();

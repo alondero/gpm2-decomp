@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern unsigned char newest_legal_part;
-int FUN_00430bb0(int team, int seat);
+int name_chassis(int team, int seat);
 unsigned char fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 unsigned char * newest_part(int team, int component);
 
@@ -15,7 +15,7 @@ void FUN_004d0200(int team, int seat, int season)
     int part;
 
     chassis[team][seat].season_built = season;
-    FUN_00430bb0(team, seat);
+    name_chassis(team, seat);
     for (component = 0; component < 0x13; component = component + 1) {
         part = newest_part(team, component);
         part = (unsigned int)teams[team].part_owned[component][part];

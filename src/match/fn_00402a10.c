@@ -6,19 +6,19 @@
 extern int window_dc;
 extern int main_window;
 extern int palette;
-int FUN_004076a0();
+int cancel_delayed_call();
 int stop_page_timer();
 int play_silence();
 int stop_movie();
-int FUN_00504ca0();
+int tell_players_leaving();
 
 void FUN_00402a10(void)
 {
-    FUN_00504ca0();
+    tell_players_leaving();
     stop_movie(0);
     play_silence();
     stop_page_timer();
-    FUN_004076a0();
+    cancel_delayed_call();
     WinHelpA((HWND)main_window, "gpmhelp.hlp", 2, 0);
     if (palette != 0) {
         DeleteObject(SelectPalette((HDC)window_dc, (HPALETTE)GetStockObject(0xf), 0));

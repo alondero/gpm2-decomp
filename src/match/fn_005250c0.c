@@ -3,11 +3,11 @@
 
 int push_window();
 int pop_window();
-int FUN_005250f0();
+int draw_editor_positions();
 
-void FUN_005250c0(int redraw)
+void refresh_editor_positions(int redraw)
 {
     push_window(1);
-    FUN_005250f0(redraw);
+    draw_editor_positions(redraw);
     pop_window();
 }

@@ -6,8 +6,8 @@
 #include <windows.h>
 #undef strcpy
 
-extern unsigned char DAT_00718040;
-extern unsigned char DAT_00718098;
+extern unsigned char sponsor_zone_width;
+extern unsigned char sponsor_zone_height;
 extern char s_spons_bleftarm_edy_007185b8[];
 extern char s_spons_brghtarm_edy_007185f0[];
 extern char s_spons_car_top1_edy_00718568[];
@@ -28,11 +28,11 @@ extern char s_spons_visor_edy_00718520[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int strcpy();
 
-void FUN_0047a1a0(int param_1, unsigned int block, unsigned int buffer)
+void FUN_0047a1a0(int position, unsigned int block, unsigned int buffer)
 {
     char name [60];
 
-    switch(param_1) {
+    switch(position) {
     case 0:
         strcpy(name, s_spons_visor_edy_00718520);
         break;
@@ -91,6 +91,6 @@ void FUN_0047a1a0(int param_1, unsigned int block, unsigned int buffer)
         break;
     }
     load_file_block(name, buffer,
-        *(int *)(&DAT_00718098 + param_1 * 4) * *(int *)(&DAT_00718040 + param_1 * 4) &
+        *(int *)(&sponsor_zone_height + position * 4) * *(int *)(&sponsor_zone_width + position * 4) &
         0xffff, block);
 }

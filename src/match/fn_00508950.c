@@ -7,12 +7,12 @@ extern char DAT_0053e892;
 extern char DAT_0053e893;
 extern char DAT_0053e894;
 extern char DAT_0053e895[];
-extern char DAT_00542310[];
+extern char packet_buffer[];
 extern unsigned char DAT_00542311;
 extern unsigned char DAT_00542312;
 extern char DAT_00542313;
 extern char DAT_00542314;
-extern char DAT_0054e7fa;
+extern char has_baton;
 extern char DAT_0055d6a0[];
 extern char DAT_0055dc20[];
 extern char DAT_0055dc40[];
@@ -20,22 +20,22 @@ extern char DAT_0056c820[];
 extern char DAT_0056c821;
 extern int link_app;
 extern char network_player[];
-extern int DAT_0057b2f6;
+extern int link_packet_handler;
 extern int DAT_0057b3cc;
-extern char DAT_0069c94c;
+extern char difficulty_choice;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
-extern int DAT_0071b944;
+extern int link_is_blocked;
 extern int DAT_0071b994;
 extern int DAT_0071b998;
 extern int DAT_0071b99c;
 struct block_32 { char bytes[32]; };
 extern int show_message();
 extern int send_packet();
-extern int FUN_005072d0();
+extern int link_event();
 extern int close_notice();
-extern int FUN_00509060();
+extern int write_link_packet();
 extern int FUN_005094c0();
 extern int FUN_00509780();
 extern int log_network_text();
@@ -89,7 +89,7 @@ LAB_005089ce:
         _f.local_2c = 0;
         _f.local_14 = 0;
         do {
-            memcpy((int)(DAT_00542310 + _f.local_2c), (int)DAT_0055d6a0, *(int *)(_f.local_3c + 0x18));
+            memcpy((int)(packet_buffer + _f.local_2c), (int)DAT_0055d6a0, *(int *)(_f.local_3c + 0x18));
             _f.local_2c = (int)((unsigned int)(*(int *)(_f.local_3c + 0x18)) + _f.local_2c);
             if (_f.local_2c < 5) {
                 _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, 5 - _f.local_2c, 0xc8);
@@ -103,10 +103,10 @@ LAB_005089ce:
         }
     }
     else {
-        memcpy((int)DAT_00542310, (int)DAT_0055d6a0, 5);
+        memcpy((int)packet_buffer, (int)DAT_0055d6a0, 5);
     }
     if ((unsigned int)*(int *)(_f.local_3c + 0x18) > 0) {
-        _f.size = *(char *)DAT_00542310;
+        _f.size = *(char *)packet_buffer;
         _f.local_c = DAT_00542311;
         _f.local_4 = DAT_00542312;
         _f.local_8 = DAT_00542313;
@@ -123,7 +123,7 @@ LAB_005089ce:
                 _f.local_2c = 0;
                 _f.local_14 = 0;
                 do {
-                    memcpy((int)(DAT_00542310 + _f.local_2c), (int)DAT_0055d6a0, *(int *)(_f.local_3c + 0x18));
+                    memcpy((int)(packet_buffer + _f.local_2c), (int)DAT_0055d6a0, *(int *)(_f.local_3c + 0x18));
                     _f.local_2c = (int)((unsigned int)(*(int *)(_f.local_3c + 0x18)) + _f.local_2c);
                     if (_f.size > _f.local_2c) {
                         _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, _f.size - _f.local_2c, 0xc8);
@@ -137,10 +137,10 @@ LAB_005089ce:
                 }
             }
             else {
-                memcpy((int)DAT_00542310, (int)DAT_0055d6a0, _f.size);
+                memcpy((int)packet_buffer, (int)DAT_0055d6a0, _f.size);
             }
             if ((unsigned int)*(int *)(_f.local_3c + 0x18) > 0) {
-                *(char *)(DAT_00542310 + *(int *)(_f.local_3c + 0x18)) = 0;
+                *(char *)(packet_buffer + *(int *)(_f.local_3c + 0x18)) = 0;
             }
             _f.local_c <<= 8;
             _f.local_4 &= 0xff;
@@ -157,7 +157,7 @@ LAB_005089ce:
             }
             else {
                 for (_f.i = 0; _f.i < _f.size; _f.i++) {
-                    *(char *)(DAT_0053e895 + _f.i) = *(char *)(DAT_00542310 + _f.i);
+                    *(char *)(DAT_0053e895 + _f.i) = *(char *)(packet_buffer + _f.i);
                 }
                 _f.local_38 = FUN_0053a1d0(_f.size + 5, 0, (int)DAT_0053e890) & 0xffff;
                 if (_f.local_c != _f.local_38) {
@@ -173,14 +173,14 @@ LAB_005089ce:
                     case 7:
                         if (*(int *)network_player != 0) {
                             DAT_0057b3cc = 0;
-                            DAT_0054e7fa = 1;
-                            FUN_00509060(1, 0);
+                            has_baton = 1;
+                            write_link_packet(1, 0);
                             return;
                         }
                     case 1:
                         log_network_text("Baton = YES");
                         DAT_0057b3cc = 0;
-                        DAT_0054e7fa = 1;
+                        has_baton = 1;
                         if (DAT_0071b994 > 0) {
                             DAT_0071b994++;
                             if (DAT_0071b994 > 5 && DAT_0071b99c == 0) {
@@ -191,17 +191,17 @@ LAB_005089ce:
                                 LoadStringA(app_instance, 0x3b63, (int)text_buffer, 0xff);
                                 _f.text = (int)text_buffer;
                                 show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
-                                DAT_0071b944 = 1;
+                                link_is_blocked = 1;
                                 FUN_005094c0(0x64, 0x64);
                                 if (*(int *)network_player != 0) {
                                     _f.data = *(char *)network_player;
-                                    _f.local_43 = DAT_0069c94c;
+                                    _f.local_43 = difficulty_choice;
                                     send_packet(0x72, 0, 0xfc, 0, (int)&_f.data, 2);
                                 }
                             }
                             else {
                                 if (DAT_0071b994 == 2 && *(int *)network_player == 0) {
-                                    FUN_00509060(0xa, 0);
+                                    write_link_packet(0xa, 0);
                                 }
                             }
                         }
@@ -219,12 +219,12 @@ LAB_005089ce:
                         FUN_00509c50();
                         return;
                     case 2:
-                        FUN_005072d0((int)(DAT_0053e890 + 5), (int)(DAT_0053e890 + 0x17));
+                        link_event((int)(DAT_0053e890 + 5), (int)(DAT_0053e890 + 0x17));
                         return;
                     case 3:
                         if (_f.local_8 == 0x63) {
                             log_network_text("In M_SPLIT_MESSAGE_END");
-                            FUN_005072d0((int)DAT_0055dc40, (int)(DAT_0055dc40 + 0x12));
+                            link_event((int)DAT_0055dc40, (int)(DAT_0055dc40 + 0x12));
                         }
                         else {
                             log_network_text("In M_SPLIT_MESSAGE");
@@ -238,7 +238,7 @@ LAB_005089ce:
                         }
                         _f.local_26 = *(unsigned char *)DAT_0053e895;
                         _f.local_22 = _f.size - 1;
-                        (*(int (*)())DAT_0057b2f6)((int)_f.local_28, (int)(DAT_0053e890 + 6));
+                        (*(int (*)())link_packet_handler)((int)_f.local_28, (int)(DAT_0053e890 + 6));
                         return;
                     }
                 }

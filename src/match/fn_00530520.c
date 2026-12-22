@@ -3,7 +3,7 @@ extern int active_control;
 extern short two_cars_view_on;
 void send_link_lobby_packet();
 void open_two_cars_page();
-void FUN_00519760();
+void return_to_race_page();
 
 void fastest_pit_times_page_action()
 {
@@ -12,7 +12,7 @@ void fastest_pit_times_page_action()
         if (two_cars_view_on != 0) {
             open_two_cars_page();
         } else {
-            FUN_00519760();
+            return_to_race_page();
         }
     }
 }

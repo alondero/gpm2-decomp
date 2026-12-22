@@ -24,7 +24,7 @@ int show_constructors_championship_page(void);
 int show_drivers_points_page(void);
 int show_past_winners_page(void);
 
-void FUN_004e8470(unsigned int param_1)
+void FUN_004e8470(unsigned int icon)
 {
     int the_title;
     int the_message;
@@ -32,7 +32,7 @@ void FUN_004e8470(unsigned int param_1)
     control_pictures = page_button_pictures;
     load_file(s_general_edy_0071aff8, control_pictures, 0x7bc0);
     page_choice_1 = (int)(short)player_team;
-    switch(param_1) {
+    switch(icon) {
     case 0:
         show_drivers_championship_page();
         break;

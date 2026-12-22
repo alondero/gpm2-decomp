@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005135d0.
 
-int FUN_00513600();
+int choose_pit_car();
 int show_pit_stops_page();
 
-void FUN_005135d0(int team, int seat, int a3)
+void open_pit_stops_page(int team, int seat, int context)
 {
-    FUN_00513600(team, seat, a3);
+    choose_pit_car(team, seat, context);
     show_pit_stops_page();
 }

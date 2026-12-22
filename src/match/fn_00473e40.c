@@ -16,7 +16,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int icon_bar_action(void);
 int FUN_004707d0();
 int show_loan_amount_panel(int param_1);
-int FUN_00475610(void);
+int largest_loan(void);
 
 void bank_loans_page_action(void)
 {
@@ -47,7 +47,7 @@ void bank_loans_page_action(void)
         }
         break;
     case 3:
-        if (FUN_00475610() < 1) {
+        if (largest_loan() < 1) {
             if ((unsigned int)teams[player_team].loan > 0) {
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 this_caption2 = &title_buffer;

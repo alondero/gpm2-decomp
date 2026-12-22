@@ -12,7 +12,7 @@ extern int active_control;
 extern int advance_game();
 extern int show_page();
 extern int icon_bar_action();
-extern int FUN_004757b0();
+extern int leave_research_pages();
 extern int FUN_00476520();
 extern int unshared_line_percent();
 
@@ -48,7 +48,7 @@ void design_spending_page_action(void)
         show_page(0);
         return;
     case 3:
-        FUN_004757b0();
+        leave_research_pages();
         return;
     case 4:
         if (teams[player_team].line_share[page_choice_1].overall < 0x64) {

@@ -3,11 +3,11 @@
 
 extern char currency_symbol;
 extern char currency_glyph;
-extern short DAT_00716250;
+extern short currency_choice;
 
-void FUN_0043d790(void)
+void set_currency_symbols(void)
 {
-    switch ((int)DAT_00716250) {
+    switch ((int)currency_choice) {
     case 0:
         currency_glyph = 0x24;
         currency_symbol = 0x24;

@@ -7,7 +7,7 @@ extern int DAT_0071c464;
 int draw_text();
 int clear_screen();
 int save_screen();
-int FUN_005250f0();
+int draw_editor_positions();
 
 void FUN_00524fb0()
 {
@@ -18,5 +18,5 @@ void FUN_00524fb0()
     draw_text(&DAT_0071c460, 3, 0x73, 0);
     draw_text(&DAT_0071c464, 3, 0x91, 0);
     save_screen();
-    FUN_005250f0(0);
+    draw_editor_positions(0);
 }

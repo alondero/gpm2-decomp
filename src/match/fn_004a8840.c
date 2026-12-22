@@ -7,7 +7,7 @@
 #undef atoi
 
 extern unsigned short DAT_0066d262;
-extern unsigned char DAT_006be700;
+extern unsigned char file_name_buffer;
 extern unsigned short track_number;
 extern unsigned short _DAT_006514ce;
 extern unsigned short _DAT_0066d3cc;
@@ -27,14 +27,14 @@ unsigned int __stdcall FUN_004a8840(HWND handle, short param_2, short param_3, u
         CheckDlgButton(handle, 0x3eb, 0);
         CheckDlgButton(handle, 0x3ec, 0);
         CheckDlgButton(handle, 0x3ed, 1);
-        SendMessageA(control, 0xc, 0, (int)&DAT_006be700);
+        SendMessageA(control, 0xc, 0, (int)&file_name_buffer);
         return 1;
     case 0x111:
         switch ((unsigned short)param_3) {
         case 1:
             control = GetDlgItem(handle, 1000);
-            SendMessageA(control, 0xd, 0x28, (int)&DAT_006be700);
-            track_number = (unsigned short)atoi(&DAT_006be700);
+            SendMessageA(control, 0xd, 0x28, (int)&file_name_buffer);
+            track_number = (unsigned short)atoi(&file_name_buffer);
             _DAT_0066d3cc = (short)IsDlgButtonChecked(handle, 0x3f0);
             DAT_0066d262 = (short)IsDlgButtonChecked(handle, 0x3f1);
             _DAT_006514ce = (short)IsDlgButtonChecked(handle, 0x3f2);

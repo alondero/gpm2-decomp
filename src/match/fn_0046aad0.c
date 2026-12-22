@@ -19,7 +19,7 @@ extern unsigned char DAT_00717c74;
 int find_control(int value);
 int sprintf();
 
-void FUN_0046aad0(void)
+void fill_setup_fields(void)
 {
     int control;
 

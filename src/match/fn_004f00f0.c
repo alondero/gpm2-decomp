@@ -21,7 +21,7 @@ extern unsigned char *supplier_bars;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
 int draw_negotiation_strip(void);
-int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
+int draw_contract_details(int param_1, unsigned int text, unsigned int races);
 int sprintf();
 
 void draw_tyre_contract_page(void)
@@ -102,11 +102,11 @@ void draw_tyre_contract_page(void)
     final_y_7 = 0xcb;
     final_x_7 = 0x171;
     if (teams[player_team].tyre_supplier != 5) {
-        FUN_004f05b0((unsigned int)teams[player_team].tyre_supplier,
+        draw_contract_details((unsigned int)teams[player_team].tyre_supplier,
             tyre_suppliers[(unsigned int)teams[player_team].tyre_supplier].name,
             (unsigned int)teams[player_team].tyre_races_left);
     }
     else {
-        FUN_004f05b0(-1, 0, 0);
+        draw_contract_details(-1, 0, 0);
     }
 }

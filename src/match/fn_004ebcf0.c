@@ -5,7 +5,7 @@ extern short page_context;
 extern int active_control;
 int start_session(int session);
 int next_event(void);
-int FUN_004e8400(void);
+int leave_results_pages(void);
 
 void drivers_podium_page_action(void)
 {
@@ -17,7 +17,7 @@ outer_body:
     do {
         switch ((int)page_context) {
         case 0:
-            FUN_004e8400();
+            leave_results_pages();
             break;
         case 10:
             next_event();

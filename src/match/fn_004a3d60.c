@@ -4,7 +4,7 @@
 extern int page_choice_1;
 int show_race_announcement_page();
 
-void FUN_004a3d60()
+void announce_next_race()
 {
     page_choice_1 = 1;
     show_race_announcement_page();

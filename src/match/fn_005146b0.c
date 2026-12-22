@@ -24,12 +24,12 @@ extern unsigned int DAT_0071be90;
 extern unsigned char *component_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-unsigned int FUN_00487130(void);
+unsigned int compound_for_weather(void);
 int restore_area(int x, int y, int width, int height);
 int rand();
 int sprintf();
 
-void FUN_005146b0(int redraw)
+void draw_driver_comments(int redraw)
 {
     char *slot6_2;
     char *slot5_2;
@@ -68,7 +68,7 @@ void FUN_005146b0(int redraw)
         }
         else {
             the_compound = (unsigned int)cars[page_choice_3].tyres[(unsigned int)cars[page_choice_3].tyre_set].compound;
-            if (FUN_00487130() != the_compound) {
+            if (compound_for_weather() != the_compound) {
                 if (the_compound == 6) {
                     LoadStringA(app_instance, 0x3b68, &text_buffer, 0xff);
                     slot3_2 = &text_buffer;

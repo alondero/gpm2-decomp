@@ -32,9 +32,9 @@ int draw_live_results_page(void);
 int live_results_page_action(void);
 int FUN_0051bd80(void);
 int FUN_0051c0e0(void);
-int FUN_00522300(int param_1);
+int FUN_00522300(int restored);
 int remove_system_menu(void);
-int FUN_00531520(int record);
+int send_team_cars(int team);
 unsigned int wait_for_messages(unsigned int timeout);
 
 void show_live_results_page(int param_1)
@@ -46,7 +46,7 @@ void show_live_results_page(int param_1)
     }
     if (((network_mode != 0) && (network_player == 0)) && (param_1 == 0xc)) {
         FUN_00522300(0);
-        FUN_00531520(1);
+        send_team_cars(1);
         wait_for_messages(0x4b0);
         data = 1;
         send_packet(0x1d, 0, 0xfe, 0, &data, 4);

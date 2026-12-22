@@ -11,7 +11,7 @@ int send_packet();
 void FUN_005328d0(int arg);
 void show_race_list_page();
 
-void FUN_00532820()
+void request_race_list_page()
 {
     int data[4];
 

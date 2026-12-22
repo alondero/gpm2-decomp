@@ -3,7 +3,7 @@
 
 extern signed char weather_now;
 
-int FUN_004d1d60(int arg)
+int ideal_tyre_pressure(int arg)
 {
     int value;
 

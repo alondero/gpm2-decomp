@@ -21,7 +21,7 @@ extern char commercial_manager_names[];
 extern char points_for_place[];
 extern char DAT_006b3d30[];
 extern char manufacturer_names[];
-extern char DAT_00716250[];
+extern char currency_choice[];
 extern char DAT_007191d8[];
 extern char manager_names[];
 extern int FUN_004adac0();
@@ -56,7 +56,7 @@ int FUN_004afd40(int file)
     if (_lwrite(file, (int)DAT_006adb20, 0x3504) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00716250, 0xc) == -1) {
+    if (_lwrite(file, (int)currency_choice, 0xc) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)points_for_place, 0x2c) == -1) {

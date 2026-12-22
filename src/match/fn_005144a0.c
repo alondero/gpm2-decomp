@@ -4,7 +4,7 @@
 extern char text_colour;
 extern int page_choice_3;
 void restore_area();
-int FUN_00514530();
+int laps_to_next_stop();
 int sprintf();
 void draw_text();
 void show_area();
@@ -18,7 +18,7 @@ void FUN_005144a0(int redraw)
         restore_area(0xfb, 0x72, 0x16, 0x10);
     }
     text_colour = 0xb;
-    the_value = FUN_00514530(page_choice_3);
+    the_value = laps_to_next_stop(page_choice_3);
     sprintf(the_text, "%d", the_value);
     draw_text(the_text, 0xfb, 0x72, 0);
     if (redraw != 0) {

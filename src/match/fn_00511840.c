@@ -9,7 +9,7 @@ extern int DAT_00638ba8;
 extern short focus_car;
 int FUN_0049d630(void);
 
-void FUN_00511840(unsigned int setting, int value)
+void set_race_slider(unsigned int setting, int value)
 {
     unsigned char *pit_wish;
     int this_quickness;

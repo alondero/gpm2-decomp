@@ -5,7 +5,7 @@
 
 extern char DAT_0042a450[];
 extern char DAT_0042a9b0[];
-extern int DAT_006b7580;
+extern int marked_driver_row;
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -41,7 +41,7 @@ void FUN_0042a220(void)
     the_label = (int)text_buffer;
     add_panel_control(0, the_label, 0, 0, 2, 0x66, 2, 0, 0x5000);
     count_7 = 0;
-    DAT_006b7580 = 2;
+    marked_driver_row = 2;
     for (driver_2 = 0; driver_2 < 0x4e; driver_2++) {
         local_8 = (int)(&drivers[driver_2]);
         if (driver_is_known(driver_2) == 0) {

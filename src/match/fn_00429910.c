@@ -20,7 +20,7 @@ extern char DAT_0069eef5;
 extern char engineer_names;
 extern char designer_names;
 extern char commercial_manager_names;
-extern int DAT_006b7420;
+extern int letter_staff_kind;
 extern char DAT_006b7574;
 extern short player_team;
 extern int page_subject;
@@ -35,7 +35,7 @@ int atol();
 int memcpy();
 int strcpy();
 
-void FUN_00429910(void)
+void sign_contract(void)
 {
     struct {
         unsigned char team;
@@ -111,7 +111,7 @@ void FUN_00429910(void)
             frame.local_eb = staff_kind - 4;
             send_packet(0x48, 0, 0xfb, 0, &frame.team, 0x36);
         }
-        DAT_006b7420 = (int)staff_kind;
+        letter_staff_kind = (int)staff_kind;
         page_choice_1 = (int)player_team;
         show_letter_page();
     }

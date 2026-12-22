@@ -25,7 +25,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int icon_bar_action(void);
 int add_to_ledger(int team, int item, int amount);
-int FUN_004757b0(void);
+int leave_research_pages(void);
 int FUN_00477030(void);
 unsigned int FUN_004777f0(int team, int other_team);
 int show_research_menu_page(void);
@@ -114,7 +114,7 @@ void acquire_technology_page_action(void)
         }
         break;
     case 2:
-        FUN_004757b0();
+        leave_research_pages();
         break;
     default:
         if (((ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value) != page_choice_1) && ((ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value) < 100)) {

@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004810e0.
 
-extern int DAT_0061b258;
+extern int restart_sound;
 extern unsigned char DAT_00718784;
 extern int play_music();
 extern int window_is_open();
 
 void play_race_tune(void)
 {
-    DAT_0061b258 = 1;
+    restart_sound = 1;
     if (window_is_open(1) == 0) {
         switch (DAT_00718784) {
         case 0:

@@ -3,11 +3,11 @@
 
 #include "team.h"
 
-unsigned int FUN_004d14f0(int team);
+unsigned int team_has_test_car(int team);
 
 void FUN_004d1570(int team)
 {
-    if (FUN_004d14f0(team) != 0) {
+    if (team_has_test_car(team) != 0) {
         teams[team].engine_test_laps = 200;
     }
     else {

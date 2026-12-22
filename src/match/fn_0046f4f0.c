@@ -3,12 +3,12 @@
 
 #include "control.h"
 
-extern unsigned int DAT_0068039c;
+extern unsigned int text_field_cursor;
 extern unsigned int panel_y;
 extern unsigned char panel_text;
 extern unsigned int panel_control_count;
 int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
-int FUN_0046f310(int control, unsigned int text_x, unsigned int text, unsigned int param_4);
+int draw_panel_text_field(int control, unsigned int length, unsigned int text, unsigned int flags);
 int strcpy();
 
 void add_panel_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x,
@@ -27,6 +27,6 @@ void add_panel_text_field(int left, int top, int right, int bottom, int text_y, 
     }
     panel_controls[panel_control_count - 1].picture =
         panel_controls[panel_control_count - 1].picture + panel_y;
-    FUN_0046f310(panel_control_count - 1, text_x, text, length);
-    DAT_0068039c = 0;
+    draw_panel_text_field(panel_control_count - 1, text_x, text, length);
+    text_field_cursor = 0;
 }

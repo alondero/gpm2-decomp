@@ -7,7 +7,7 @@ extern int network_mode;
 extern int page_choice_1;
 extern int page_choice_2;
 extern unsigned char DAT_006b7575;
-extern unsigned char DAT_006b7588;
+extern unsigned char chosen_seat;
 extern int mouse_x;
 extern char text_buffer[];
 extern short player_team;
@@ -21,7 +21,7 @@ extern int active_control;
 extern int close_panel();
 extern int refresh_panel();
 extern int draw_pick_driver_to_hire_panel();
-extern int FUN_00416e90();
+extern int open_driver_offer();
 extern int driver_can_be_approached();
 extern int FUN_0042a220();
 extern int FUN_0042aa90();
@@ -45,7 +45,7 @@ void pick_driver_to_hire_panel_action(void)
     int local_14;
     int local_8;
 
-    local_8 = DAT_006b7588;
+    local_8 = chosen_seat;
     switch (panel_control) {
     case 0:
         close_panel(0);
@@ -56,10 +56,10 @@ void pick_driver_to_hire_panel_action(void)
         return;
     case 1:
         driver_2 = find_driver(page_subject, DAT_006b7575) - 1;
-        if (DAT_006b7588 == 0xd) {
+        if (chosen_seat == 0xd) {
         }
         else {
-            page_subject = DAT_006b7588;
+            page_subject = chosen_seat;
             driver_2 = find_driver(page_subject, DAT_006b7575) - 1;
             local_9 = find_driver(player_team, page_choice_2) - 1;
             if (local_9 == -1 && driver_2 >= 0 && driver_can_be_approached(driver_2) == 0) {
@@ -81,7 +81,7 @@ void pick_driver_to_hire_panel_action(void)
                     if (driver_2 >= 0) {
                         close_panel(4);
                         page_choice_1 = driver_2;
-                        FUN_00416e90();
+                        open_driver_offer();
                     }
                 }
             }
@@ -124,7 +124,7 @@ void pick_driver_to_hire_panel_action(void)
                 show_message(main_window, the_text, title_7, 0);
             }
             else {
-                DAT_006b7588 = (char)local_14;
+                chosen_seat = (char)local_14;
                 DAT_006b7575 = (char)other_seat;
                 draw_pick_driver_to_hire_panel();
                 refresh_panel();

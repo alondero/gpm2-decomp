@@ -11,15 +11,15 @@
 extern int unused_0;
 extern unsigned char DAT_0053ecd0;
 extern unsigned char DAT_00541ea8;
-extern char DAT_0054e7fa;
-extern int DAT_0057b294;
+extern char has_baton;
+extern int packet_count;
 extern unsigned char DAT_0057b2fe;
 extern char s_BATON_BACK___message_sent_for_im_0071bdc4[];
 extern char s_Stored_Packets_Sent_0071bdb0[];
 extern char s_packet_bin____d_0071be18[];
 extern char s_packet_bin____d__done__d_0071bdfc[];
-char FUN_00508590(char param_1);
-int FUN_00509060(unsigned char param_1, int param_2);
+char FUN_00508590(char kind);
+int write_link_packet(unsigned char kind, int size);
 int log_network_text(LPARAM lparam);
 int memmove();
 int sprintf();
@@ -34,7 +34,7 @@ void FUN_00509780(void)
     unsigned char *packet_2;
     int the_copy_index;
 
-    if (DAT_0057b294 < 1) {
+    if (packet_count < 1) {
         goto queue_done;
     }
     {
@@ -52,24 +52,24 @@ void FUN_00509780(void)
             }
             *out_4 = 0;
             if (FUN_00508590(tag_4) == 0) {
-                for (the_copy_index = 0; the_copy_index < DAT_0057b294 - packet_index_9; the_copy_index = the_copy_index + 1) {
+                for (the_copy_index = 0; the_copy_index < packet_count - packet_index_9; the_copy_index = the_copy_index + 1) {
                     memmove(&DAT_0053ecd0 + the_copy_index * 0x7f, &DAT_0053ecd0 + (packet_index_9 + the_copy_index) * 0x7f, 0x7f);
                 }
-                if ((DAT_0057b294 -= packet_index_9) < 0) {
-                    DAT_0057b294 = 0;
+                if ((packet_count -= packet_index_9) < 0) {
+                    packet_count = 0;
                 }
-                if (DAT_0054e7fa == 1) {
-                    FUN_00509060(1, 0);
+                if (has_baton == 1) {
+                    write_link_packet(1, 0);
                     log_network_text(s_BATON_BACK___message_sent_for_im_0071bdc4);
                 }
-                sprintf(done_text_3, s_packet_bin____d__done__d_0071bdfc, DAT_0057b294, packet_index_9);
+                sprintf(done_text_3, s_packet_bin____d__done__d_0071bdfc, packet_count, packet_index_9);
                 log_network_text(done_text_3);
                 return;
             }
             packet_index_9 = packet_index_9 + 1;
-        } while (packet_index_9 < DAT_0057b294);
-        DAT_0057b294 = 0;
-        sprintf(the_final_text, s_packet_bin____d_0071be18, DAT_0057b294);
+        } while (packet_index_9 < packet_count);
+        packet_count = 0;
+        sprintf(the_final_text, s_packet_bin____d_0071be18, packet_count);
         log_network_text(the_final_text);
     }
 queue_done:

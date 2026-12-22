@@ -10,11 +10,11 @@ extern int network_mode;
 extern short race_team;
 extern short focus_car;
 extern char weather_now;
-extern char DAT_00661100;
+extern char race_speed;
 extern char DAT_0066d260;
 extern short car_count;
 extern char target_weather;
-extern short DAT_0066d3bc;
+extern short race_ticks;
 extern char DAT_0066d3d0;
 extern char session_type;
 extern unsigned short race_flags;
@@ -25,18 +25,18 @@ extern int page_choice_1;
 extern short race_index;
 extern short player_team;
 extern short _DAT_0066de62;
-int FUN_0045c0a0(int param_1);
-int FUN_00486220(void);
+int work_out_performance(int for_race);
+int prepare_session(void);
 int FUN_00487180(void);
 int FUN_00488930(int param_1);
 int FUN_00489800(void);
 int FUN_004952d0(int car);
 int team_car(int seat, int team);
 int wait_for_network(unsigned int timeout);
-int FUN_0050add0(int param_1);
+int begin_session(int restored);
 int next_running_seat(unsigned int team, int seat);
-int FUN_0050bd90(void);
-int FUN_0050be40(unsigned int team);
+int focus_on_players(void);
+int focus_on_team(unsigned int team);
 int FUN_0051dff0(int param_1, unsigned int param_2, unsigned int c, unsigned int param_4);
 int remove_system_menu(void);
 int add_system_menu(void);
@@ -50,13 +50,13 @@ void FUN_00480090(void)
     int this_loop;
 
     mode_2 = page_choice_1;
-    FUN_0045c0a0(1);
+    work_out_performance(1);
     if (((mode_2 == 2) || (mode_2 == 8)) || (mode_2 == 4)) {
-        FUN_0050bd90();
-        FUN_0050be40((int)player_team);
+        focus_on_players();
+        focus_on_team((int)player_team);
         FUN_0052bc30();
         FUN_0051dff0(0, 0, 0, 0);
-        DAT_0066d3bc = 0;
+        race_ticks = 0;
         _DAT_0066de62 = 0;
         DAT_0066d3d0 = 0x14;
         DAT_0066d260 = 0;
@@ -109,14 +109,14 @@ void FUN_00480090(void)
     }
     car_count = 0;
     DAT_0067d830 = car_count;
-    FUN_00486220();
+    prepare_session();
     if ((race_flags & 8) != 0) {
         FUN_00487180();
     }
     race_seat = 0;
     race_seat = next_running_seat((int)race_team, 0);
     focus_car = team_car((int)race_seat, (int)race_team);
-    DAT_00661100 = 9;
+    race_speed = 9;
     if (mode_2 == 8) {
     }
     else {
@@ -126,10 +126,10 @@ void FUN_00480090(void)
         else {
             add_system_menu();
             if (mode_2 == 1) {
-                FUN_0050add0(1);
+                begin_session(1);
             }
             else {
-                FUN_0050add0(0);
+                begin_session(0);
             }
         }
     }

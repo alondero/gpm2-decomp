@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-unsigned int FUN_004f2d30(int param_1, int param_2);
+unsigned int security_price(int supplier, int races);
 
 void FUN_00447d40(void)
 {
@@ -15,7 +15,7 @@ void FUN_00447d40(void)
                 (char)((int)(unsigned int)teams[team].quality >> 1);
             teams[team].security_races = 0x10;
             teams[team].security_races_left = teams[team].security_races;
-            teams[team].security_cost = FUN_004f2d30(teams[team].security_adviser, 0x10);
+            teams[team].security_cost = security_price(teams[team].security_adviser, 0x10);
         }
     }
 }

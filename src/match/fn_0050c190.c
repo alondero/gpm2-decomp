@@ -5,7 +5,7 @@
 #include "driver.h"
 
 int find_driver();
-void FUN_0050c2f0();
+void load_car_speeds();
 
 void FUN_0050c190(int car)
 {
@@ -27,5 +27,5 @@ void FUN_0050c190(int car)
     cars[car].qualifying_seconds = 0x270f;
     cars[car].qualifying_fraction = 0x270f;
     cars[car].grid_slot = 0;
-    FUN_0050c2f0();
+    load_car_speeds();
 }

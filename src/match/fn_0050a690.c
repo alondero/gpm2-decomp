@@ -4,7 +4,7 @@
 extern int network_mode;
 extern unsigned char session_type;
 int FUN_005025b0();
-int FUN_00502670();
+int finish_network_transfer();
 int start_network_transfer();
 int close_notice();
 
@@ -15,7 +15,7 @@ void __stdcall FUN_0050a690(int param_1, int param_2, int param_3, int param_4)
     if (network_mode != 0) {
         if (session_type != 0) {
             header[4] = 0x75;
-            start_network_transfer(0xfe, 0, header, FUN_00502670);
+            start_network_transfer(0xfe, 0, header, finish_network_transfer);
         } else {
             close_notice();
             FUN_005025b0();

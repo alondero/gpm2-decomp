@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern unsigned short DAT_0061b262;
+extern unsigned short race_screen;
 extern char session_type;
 extern int active_control;
 int FUN_004aa140(void);
@@ -23,7 +23,7 @@ void qualifying_times_page_action(void)
                     cars[car].status + 20;
             }
         }
-        DAT_0061b262 = 6;
+        race_screen = 6;
         FUN_004aa140();
     }
 }

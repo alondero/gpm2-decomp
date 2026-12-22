@@ -5,7 +5,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int text_width(int text, unsigned int font);
 int shade_area(int x, int y, int width, int height, int shade);
 
-void FUN_00443340(unsigned int text, unsigned int x, unsigned int y, int width,
+void draw_shaded_text(unsigned int text, unsigned int x, unsigned int y, int width,
     unsigned int shade)
 {
     int result;

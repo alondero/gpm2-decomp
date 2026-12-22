@@ -9,7 +9,7 @@
 
 extern unsigned int DAT_0054dfb0;
 extern unsigned int DAT_0054e134;
-extern char DAT_00645de0;
+extern char car_has_stalled;
 extern unsigned char session_type;
 int rand();
 
@@ -71,7 +71,7 @@ int FUN_00494890(int car)
                             (int)cars[the_car].grid_slot) break;
                     }
                 }
-                if (((&DAT_00645de0)[the_car] == 0) && (the_car < 0x26)) {
+                if (((&car_has_stalled)[the_car] == 0) && (the_car < 0x26)) {
                     if (cars[the_car].laps_since_pit ==
                         cars[car].laps_since_pit) {
                         if ((int)cars[the_car].track_position <=

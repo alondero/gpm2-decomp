@@ -9,7 +9,7 @@ extern unsigned char session_type;
 extern signed char session_started;
 extern unsigned char DAT_006b479a[];
 
-void FUN_00516ca0(int record)
+void reset_tyre_pressure(int record)
 {
     DAT_00638ba8[record * 0x606 + 0x5a1] = 0x61;
     if (session_type == 5 && session_started != 0 && weather_now != 0) {

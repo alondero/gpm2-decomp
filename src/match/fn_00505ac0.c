@@ -6,7 +6,7 @@ extern int DAT_0053e888;
 extern int DAT_00542390;
 extern int DAT_005423ac;
 extern int chat_window;
-extern int DAT_0057b2d6;
+extern int log_list;
 extern int DAT_0057b2da;
 extern int DAT_0057b2de;
 extern char text_buffer[];
@@ -73,7 +73,7 @@ int __stdcall FUN_00505ac0(int handle, int message, int wparam, int lparam)
         GetTextMetricsA(dc_2, (int)&the_metrics);
         GetClientRect(handle, (int)rect_2);
         DAT_005423ac = CreateWindowExA(0, (int)DAT_0071ba58, 0, 0x50600000, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
-        DAT_0057b2d6 = DAT_005423ac;
+        log_list = DAT_005423ac;
         DAT_0053e888 = FUN_0050a790(handle);
         DAT_0057b2da = DAT_0053e888;
         LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);

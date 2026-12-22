@@ -13,13 +13,13 @@ extern char draw_start_lights_page[];
 extern char DAT_0050b920[];
 extern int network_player;
 extern short focus_car;
-extern short DAT_00645fc6;
+extern short leader_lap;
 extern char weather_now;
 extern char DAT_0064604f[];
-extern char DAT_00646057[];
-extern char DAT_00661100;
-extern short DAT_0066d1ac;
-extern short DAT_0066d266;
+extern char player_focus_cars[];
+extern char race_speed;
+extern short teams_to_run_count;
+extern short teams_run;
 extern char target_weather;
 extern char session_type;
 extern short two_cars_view_on;
@@ -36,11 +36,11 @@ extern int load_external_part_pictures();
 extern int load_internal_part_pictures();
 extern int part_name();
 extern int fit_part();
-extern int FUN_0045c0a0();
-extern int FUN_0046aad0();
+extern int work_out_performance();
+extern int fill_setup_fields();
 extern int FUN_0046d0f0();
 extern int open_race_page();
-extern int FUN_00481230();
+extern int refresh_weather_button();
 extern int draw_race_buttons();
 extern int update_race_panel();
 extern int FUN_00484bc0();
@@ -136,11 +136,11 @@ void FUN_00532e50(int buffer)
             }
             return;
         case 0x6d:
-            DAT_00661100 = *(char *)(buffer);
+            race_speed = *(char *)(buffer);
             update_race_panel(0x20, 1);
             return;
         case 0x65:
-            DAT_00645fc6 = *(int *)(buffer);
+            leader_lap = *(int *)(buffer);
             update_race_panel(1, 1);
             return;
         case 5:
@@ -159,12 +159,12 @@ void FUN_00532e50(int buffer)
             buffer += 4;
             weather_now = *(char *)(buffer);
             buffer += 4;
-            FUN_00481230(1);
+            refresh_weather_button(1);
             return;
         case 0x67:
-            DAT_0066d266 = *(int *)(buffer);
+            teams_run = *(int *)(buffer);
             buffer += 4;
-            DAT_0066d1ac = *(int *)(buffer);
+            teams_to_run_count = *(int *)(buffer);
             buffer += 4;
             update_race_panel(0x200, 1);
             return;
@@ -213,7 +213,7 @@ void FUN_00532e50(int buffer)
             }
         LAB_0053349a:
             ;
-            FUN_0045c0a0(1);
+            work_out_performance(1);
             return;
         case 0x6c:
         case 0x72:
@@ -234,14 +234,14 @@ void FUN_00532e50(int buffer)
             this_part = (int)(chassis[local_9][seat_6].part);
             FUN_0046d0f0(this_buffer);
             if (page_draw == (int)draw_car_setup_page && local_9 == page_choice_1 && seat_6 == page_choice_2) {
-                FUN_0046aad0();
+                fill_setup_fields();
                 show_page(0);
             }
-            FUN_0045c0a0(1);
+            work_out_performance(1);
             return;
         case 9:
             chassis[cars[car_4].team][cars[car_4].seat].driver_aids = *(int *)(buffer);
-            FUN_0045c0a0(1);
+            work_out_performance(1);
             return;
         case 0xa:
             stop_race_clock();
@@ -323,7 +323,7 @@ void FUN_00532e50(int buffer)
             }
             return;
         case 0xf:
-            *(char *)(DAT_00646057 + *(int *)(buffer)) = (char)car_4;
+            *(char *)(player_focus_cars + *(int *)(buffer)) = (char)car_4;
             return;
         case 0x73:
             start_page_timer((int)DAT_0050b920, 8);

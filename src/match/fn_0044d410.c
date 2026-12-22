@@ -19,9 +19,9 @@ extern unsigned char DAT_006a98db;
 extern unsigned char DAT_006aa753;
 extern int network_game;
 extern char s_sending_DP_MSG_NET_MACHINE_00717540[];
-int FUN_0043c3a0(void);
-int FUN_00444910(void);
-int FUN_0044c070(void);
+int set_up_new_game(void);
+int move_players_first(void);
+int log_players(void);
 int no_action(void);
 char send_link_packet(int target, unsigned int data, unsigned int size);
 int memcpy();
@@ -55,7 +55,7 @@ void start_link_game(unsigned char param_1)
             (network_game, link_players[f.machine].connection,
             f.network, &f.length);
         strcpy(link_machines[f.machine].name, (char *)f.network[2]);
-        FUN_00444910();
+        move_players_first();
     }
     for (f.machine = 0; (network_players + 0) > f.machine; f.machine = f.machine + 1) {
         strcpy(link_players[f.machine].name,
@@ -64,12 +64,12 @@ void start_link_game(unsigned char param_1)
     teams[13].control = 2;
     teams[12].control = 2;
     teams[11].control = 2;
-    FUN_0043c3a0();
+    set_up_new_game();
     no_action(s_sending_DP_MSG_NET_MACHINE_00717540);
     f.ac = 8;
     f.ab = (unsigned char)network_players;
     f.aa = param_1;
     memcpy(f.buffer, &link_players[0], 0x88);
     send_link_packet(0xfb, &f.ac, 0x8b);
-    FUN_0044c070();
+    log_players();
 }

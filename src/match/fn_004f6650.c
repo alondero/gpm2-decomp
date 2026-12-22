@@ -8,8 +8,8 @@
 
 extern unsigned char *DAT_00590102;
 extern short focus_car;
-extern unsigned short DAT_00645fe0;
-extern short DAT_00645fe2;
+extern unsigned short view_follows_focus;
+extern short view_car;
 extern int memory_dc;
 int show_page(int flags);
 int find_window(int kind);
@@ -18,7 +18,7 @@ int push_window(unsigned int window);
 int pop_window(void);
 int car_is_running(int car);
 
-void FUN_004f6650(void)
+void draw_helicopter_view(void)
 {
     int dd;
     int car;
@@ -36,8 +36,8 @@ void FUN_004f6650(void)
         the_rect.right = the_rect.right - the_rect.left;
         the_rect.bottom = the_rect.bottom - the_rect.top;
         car = (int)focus_car;
-        if ((DAT_00645fe0 == 0) && (car_is_running((int)DAT_00645fe2) == 1)) {
-            car = (int)DAT_00645fe2;
+        if ((view_follows_focus == 0) && (car_is_running((int)view_car) == 1)) {
+            car = (int)view_car;
         }
         x_3 = (int)cars[car].x -
             (the_rect.right / 4);

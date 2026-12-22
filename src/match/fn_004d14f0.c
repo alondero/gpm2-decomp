@@ -5,7 +5,7 @@
 
 int find_driver(unsigned int team, unsigned int seat);
 
-unsigned int FUN_004d14f0(int team)
+unsigned int team_has_test_car(int team)
 {
     if (find_driver(team, 2) == 0) {
         return 0;

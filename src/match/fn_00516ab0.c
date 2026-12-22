@@ -6,7 +6,7 @@ extern int DAT_0054e138;
 extern int page_choice_3;
 extern unsigned char *DAT_00638ba8;
 void close_panel();
-void FUN_00514b30();
+void draw_tyre_sets();
 
 void pit_job_menu_panel_action(void)
 {
@@ -23,7 +23,7 @@ tail:
     do {
         close_panel(0);
         if (panel_control != 0) {
-            FUN_00514b30(1);
+            draw_tyre_sets(1);
         }
         goto end;
     dead_end_jump: goto end;

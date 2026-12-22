@@ -25,7 +25,7 @@ struct engine {
     char fuel_supplier;                 /* +0x12 FUN_004cbd90 gives it to teams the computer runs */
     char unknown_13;                    /* +0x13 */
     short contract_type;                /* +0x14 2 asks the most of a team, 0 the least (FUN_004523e0) */
-    short field_16;                     /* +0x16 1000 to 1500; feeds car performance in FUN_0045c0a0 */
+    short acceleration;                 /* +0x16 1000 to 1500; FUN_0045c0a0 starts cars[].acceleration from it */
     char unknown_18[8];                 /* +0x18 */
 };
 

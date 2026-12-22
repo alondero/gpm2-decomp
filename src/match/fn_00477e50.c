@@ -2,12 +2,12 @@
 // Oracle function at virtual address 0x00477e50.
 
 extern short page_context;
-int FUN_00475730();
+int load_research_pictures();
 int show_acquire_technology_page();
 
-void FUN_00477e50()
+void open_acquire_technology_page()
 {
     page_context = 0;
-    FUN_00475730();
+    load_research_pictures();
     show_acquire_technology_page();
 }

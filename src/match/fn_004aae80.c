@@ -11,8 +11,8 @@ typedef struct { unsigned char b[26]; } _copy_26;
 #pragma pack(pop)
 extern char DAT_006b1cb0;
 extern short qualifying_count;
-unsigned int * FUN_004aad90(unsigned int *param_1);
-unsigned int FUN_004c32f0(int param_1, int minutes, int seconds, int fraction, int param_5, int param_6, int param_7, int param_8);
+unsigned int * slowest_allowed_time(unsigned int *result);
+unsigned int time_is_longer(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 
 void FUN_004aae80(void)
 {
@@ -31,11 +31,11 @@ void FUN_004aae80(void)
         int count;
     } f;
 
-    *(_copy_26 *)(f.a2c) = *(_copy_26 *)((unsigned int *)FUN_004aad90(f.ec));
+    *(_copy_26 *)(f.a2c) = *(_copy_26 *)((unsigned int *)slowest_allowed_time(f.ec));
     f.local_10 = (int)qualifying_count;
     f.count = 0;
     for (f.d0 = 0; 0 + (int)qualifying_count > f.d0; f.d0++) {
-        if (FUN_004c32f0(0, (int)qualifying_times[f.d0].minutes,
+        if (time_is_longer(0, (int)qualifying_times[f.d0].minutes,
             (int)qualifying_times[f.d0].seconds,
             (int)qualifying_times[f.d0].fraction, 0, (int)f.s24, (int)f.s22,
             (int)f.s20) != 0) {

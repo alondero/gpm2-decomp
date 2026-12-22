@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x005088d0.
 
 extern unsigned char DAT_00541eac;
-extern int DAT_0057b294;
+extern int packet_count;
 extern unsigned char DAT_0071b940;
 extern int DAT_0071b974;
 void wait_for_network();
@@ -16,7 +16,7 @@ int FUN_005088d0()
             wait_for_network(0x7d0);
             DAT_0071b974 = 1;
             DAT_0071b940 = 0;
-            DAT_0057b294 = 0;
+            packet_count = 0;
             FUN_00509b20();
             return 1;
         }

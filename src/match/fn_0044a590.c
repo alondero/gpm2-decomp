@@ -7,9 +7,9 @@
 
 extern unsigned int DAT_0069743c;
 extern int DAT_00697450;
-extern char DAT_0069c93e;
-extern unsigned short DAT_0069c944;
-extern unsigned short DAT_0069c946;
+extern char menu_row;
+extern unsigned short menu_left;
+extern unsigned short menu_top;
 extern unsigned char drop_down_menu;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -32,12 +32,12 @@ void FUN_0044a590(int param_1, int redraw)
     int the_copy;
 
     the_string_id = *(int *)(&DAT_00716fd0 + (unsigned int)drop_down_menu * 4) + param_1;
-    i = (unsigned int)DAT_0069c944 + 1;
-    j = (param_1 * 0x10 + 0) + (unsigned int)DAT_0069c946 + 1;
+    i = (unsigned int)menu_left + 1;
+    j = (param_1 * 0x10 + 0) + (unsigned int)menu_top + 1;
     the_width = (panel_controls[0].right - i) - 2;
     the_copy = j;
     this_picture = param_1 * 2 + DAT_0069743c;
-    if (DAT_0069c93e != param_1) {
+    if (menu_row != param_1) {
         shade_area(i, j, the_width, 0x10, 0x600);
         draw_shadowed_picture(this_picture + 1, i, j, 0x10, 0x10, &DAT_00697450);
         text_colour = 0xb;

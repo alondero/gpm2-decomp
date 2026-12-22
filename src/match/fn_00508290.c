@@ -5,7 +5,7 @@ extern int DAT_0055d424;
 int close_notice();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_00508290()
+void close_timed_notice()
 {
     KillTimer(0, DAT_0055d424);
     close_notice();

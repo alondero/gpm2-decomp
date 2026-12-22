@@ -16,12 +16,12 @@ int best_team_vote_page_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int show_page(unsigned int flags);
-int FUN_004b3d40(int team);
+int play_position_tune(int team);
 
 void show_best_team_vote_page(void)
 {
     control_pictures = page_button_pictures;
-    FUN_004b3d40((int)player_team);
+    play_position_tune((int)player_team);
     load_file(s_contcanc_edy_00715bf4, control_pictures, 0x14a0);
     open_page(draw_best_team_vote_page, best_team_vote_page_action, no_key_action);
     add_control(2, &DAT_00715c04, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);

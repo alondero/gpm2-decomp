@@ -6,7 +6,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern char DAT_0069ced0[];
+extern char engine_capacity[];
 extern char mechanic_names[];
 extern char team_names[];
 extern char engine_names[];
@@ -16,7 +16,7 @@ extern char driver_names[];
 extern char commercial_manager_names[];
 extern char points_for_place[];
 extern char manufacturer_names[];
-extern char DAT_00716250[];
+extern char currency_choice[];
 extern char DAT_007191a8[];
 extern char manager_names[];
 extern int FUN_004adac0();
@@ -37,11 +37,11 @@ int FUN_004ae600(int file)
     the_buffer = 3;
     _lwrite(file, (int)&the_buffer, 2);
     the_count = 0x12;
-    if (_lwrite(file, (int)DAT_0069ced0, 0x60) == -1) {
+    if (_lwrite(file, (int)engine_capacity, 0x60) == -1) {
         return 0;
     }
     the_count += 0x60;
-    if (_lwrite(file, (int)DAT_00716250, 0xc) == -1) {
+    if (_lwrite(file, (int)currency_choice, 0xc) == -1) {
         return 0;
     }
     the_count += 0xc;

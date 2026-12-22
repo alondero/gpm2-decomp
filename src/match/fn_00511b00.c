@@ -1,32 +1,32 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00511b00.
 
-extern unsigned char DAT_00638b80[];
-extern unsigned char DAT_00645db0[];
-extern unsigned char DAT_00645e40[];
+extern unsigned char driver_message_first[];
+extern unsigned char driver_message_shown[];
+extern unsigned char driver_messages[];
 extern short focus_car;
-extern unsigned char DAT_0066e510[];
-extern unsigned char DAT_0067dbe0[];
+extern unsigned char driver_message_next[];
+extern unsigned char last_driver_message[];
 void show_race_message();
 
-void FUN_00511b00(int param_1)
+void add_driver_message(int message)
 {
     int pp;
 
     pp = 0;
-    if (DAT_0067dbe0[focus_car] != param_1 || param_1 == 7 || param_1 == 8) {
-        show_race_message(1, param_1 + 0x3e8);
-        DAT_00645e40[focus_car * 10 + DAT_0066e510[focus_car]] = param_1;
-        DAT_0067dbe0[focus_car] = param_1;
-        DAT_00645db0[focus_car] = DAT_0066e510[focus_car];
-        DAT_0066e510[focus_car]++;
-        if (DAT_0066e510[focus_car] == 10) {
-            DAT_0066e510[focus_car] = 0;
+    if (last_driver_message[focus_car] != message || message == 7 || message == 8) {
+        show_race_message(1, message + 0x3e8);
+        driver_messages[focus_car * 10 + driver_message_next[focus_car]] = message;
+        last_driver_message[focus_car] = message;
+        driver_message_shown[focus_car] = driver_message_next[focus_car];
+        driver_message_next[focus_car]++;
+        if (driver_message_next[focus_car] == 10) {
+            driver_message_next[focus_car] = 0;
         }
-        if (DAT_00638b80[0 + focus_car] == DAT_0066e510[focus_car]) {
-            DAT_00638b80[focus_car]++;
-            if (DAT_00638b80[focus_car] == 10) {
-                DAT_00638b80[focus_car] = 0;
+        if (driver_message_first[0 + focus_car] == driver_message_next[focus_car]) {
+            driver_message_first[focus_car]++;
+            if (driver_message_first[focus_car] == 10) {
+                driver_message_first[focus_car] = 0;
             }
         }
     }

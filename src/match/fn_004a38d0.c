@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern char DAT_00638d00[];
+extern char car_pictures[];
 extern short focus_car;
 extern int mouse_x;
 extern int mouse_y;
@@ -35,6 +35,6 @@ void FUN_004a38d0(void)
     _f.x = *(short *)_f.local_1c;
     _f.y = _f.local_1a;
     restore_area(_f.x, _f.y, 8, 8);
-    draw_picture(cars[focus_car].heading, _f.x, _f.y, 8, 8, (int)DAT_00638d00);
+    draw_picture(cars[focus_car].heading, _f.x, _f.y, 8, 8, (int)car_pictures);
     show_area(0, 0, 0x280, 0x1cc);
 }

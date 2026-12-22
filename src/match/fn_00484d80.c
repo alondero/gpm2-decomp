@@ -6,7 +6,7 @@
 extern int network_player;
 extern unsigned int network_mode;
 extern unsigned int race_list_owner;
-extern unsigned char DAT_0066d3b2;
+extern unsigned char picking_car_on_track;
 extern unsigned char race_page_open;
 extern unsigned int main_window;
 extern unsigned int control_count;
@@ -14,7 +14,7 @@ int no_key_action(void);
 int save_screen(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
-int FUN_0044e9c0(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_drag_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_page(unsigned int flags);
 int disable_control(int control);
 int update_race_panel(unsigned int mask, unsigned int now);
@@ -33,7 +33,7 @@ void show_pick_car_on_track_page(void)
     int x;
 
     race_page_open = 0;
-    DAT_0066d3b2 = 1;
+    picking_car_on_track = 1;
     update_race_panel(0x40, 0);
     stop_race_clock();
     open_page(draw_pick_car_on_track_page, pick_car_on_track_page_action, no_key_action);
@@ -47,7 +47,7 @@ void show_pick_car_on_track_page(void)
             if (x + 0x13 >= 0x280) {
                 x = 0x26d;
             }
-            FUN_0044e9c0(car, x, (int)cars[car].y, 0x12, 0xd);
+            add_drag_hotspot(car, x, (int)cars[car].y, 0x12, 0xd);
         }
     }
     show_page(0);

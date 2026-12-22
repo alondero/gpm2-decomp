@@ -8,7 +8,7 @@ extern int network_mode;
 extern int fitted_part();
 extern int send_packet();
 
-void FUN_0046daa0(int team, int seat)
+void send_fitted_parts(int team, int seat)
 {
     int data_2;
     char the_data[44];

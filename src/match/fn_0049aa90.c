@@ -6,7 +6,7 @@
 #include "driver.h"
 
 extern int network_mode;
-extern short DAT_00645dd8;
+extern short car_ahead;
 extern char car_incident[];
 extern short car_count;
 extern short track_points;
@@ -17,19 +17,19 @@ extern int track_picture;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
-extern int FUN_00403710();
+extern int points_are_close();
 extern int driver_name();
 extern int FUN_004972e0();
 extern int point_beside_car();
 extern int play_commentary();
 extern int report_incident();
 extern int show_network_message();
-extern int FUN_00531b70();
+extern int send_race_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 extern int sprintf();
 
-int FUN_0049aa90(int car, int param_2, int param_3)
+int FUN_0049aa90(int car, int other_x, int other_y)
 {
 #pragma pack(push, 1)
     struct {
@@ -79,7 +79,7 @@ int FUN_0049aa90(int car, int param_2, int param_3)
         if (cars[_f.car].hidden != 0) {
             continue;
         }
-        if (FUN_00403710(cars[_f.car].x, cars[_f.car].y, param_2, param_3, 9) == 1) {
+        if (points_are_close(cars[_f.car].x, cars[_f.car].y, other_x, other_y, 9) == 1) {
             if (cars[_f.car].track_position > cars[car].track_position) {
                 _f.track_position = cars[_f.car].track_position - cars[car].track_position;
             }
@@ -94,7 +94,7 @@ int FUN_0049aa90(int car, int param_2, int param_3)
             }
             if (session_type == 5) {
                 if (cars[_f.car].position < cars[car].position) {
-                    DAT_00645dd8 = _f.car;
+                    car_ahead = _f.car;
                     return 1;
                 }
             }
@@ -141,13 +141,13 @@ int FUN_0049aa90(int car, int param_2, int param_3)
                                 _f.local_6c = 0;
                             }
                             if (_f.local_6c == 0) {
-                                DAT_00645dd8 = _f.car;
+                                car_ahead = _f.car;
                                 return 1;
                             }
                         }
                         if (cars[_f.car].orders == 1) {
-                            DAT_00645dd8 = _f.car;
-                            play_commentary(0x3d, 0, 1, (char)drivers[cars[DAT_00645dd8].driver].id, 0, 0, 0);
+                            car_ahead = _f.car;
+                            play_commentary(0x3d, 0, 1, (char)drivers[cars[car_ahead].driver].id, 0, 0, 0);
                             if (rand() * 0x64 / 0x7fff == 0) {
                                 cars[_f.car].pit_request = 3;
                                 report_incident(0xa, _f.car, -1);
@@ -157,7 +157,7 @@ int FUN_0049aa90(int car, int param_2, int param_3)
                                 if (network_mode != 0) {
                                     LoadStringA(app_instance, 0x2308, (int)text_buffer, 0xff);
                                     _f.text_2 = (int)text_buffer;
-                                    FUN_00531b70(1, 0xfb, main_window, (int)_f.text_3, _f.text_2, 0);
+                                    send_race_text(1, 0xfb, main_window, (int)_f.text_3, _f.text_2, 0);
                                 }
                                 else {
                                     if (race_view_on != 0) {
@@ -175,8 +175,8 @@ int FUN_0049aa90(int car, int param_2, int param_3)
                         if (cars[_f.car].gear > 0) {
                             (cars[_f.car].gear)--;
                         }
-                        if (cars[DAT_00645dd8].position > 5 && *(char *)(car_incident + DAT_00645dd8) == 0 && rand() * 0x1f / 0x7fff == 0 && cars[DAT_00645dd8].state != 0x84 && cars[DAT_00645dd8].state != 0x85 && cars[DAT_00645dd8].lap > 0xa) {
-                            play_commentary(0x3d, 0, 2, (char)drivers[cars[DAT_00645dd8].driver].id, 0, 0, 0);
+                        if (cars[car_ahead].position > 5 && *(char *)(car_incident + car_ahead) == 0 && rand() * 0x1f / 0x7fff == 0 && cars[car_ahead].state != 0x84 && cars[car_ahead].state != 0x85 && cars[car_ahead].lap > 0xa) {
+                            play_commentary(0x3d, 0, 2, (char)drivers[cars[car_ahead].driver].id, 0, 0, 0);
                         }
                     }
                     else {
@@ -186,7 +186,7 @@ int FUN_0049aa90(int car, int param_2, int param_3)
                     }
                 }
                 else {
-                    DAT_00645dd8 = _f.car;
+                    car_ahead = _f.car;
                     return 1;
                 }
             }

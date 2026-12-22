@@ -7,16 +7,16 @@
 #include "chassis.h"
 
 extern int unused_0;
-unsigned int FUN_00457d80(int value);
-int FUN_004d1d60(int param_1);
+unsigned int tyre_pressure_step(int pressure);
+int ideal_tyre_pressure(int pressure);
 
 unsigned int FUN_004e2aa0(int team, int seat)
 {
     int first;
     int second;
 
-    first = FUN_00457d80((int)chassis[team][seat].tyre_pressure);
-    second = FUN_004d1d60((int)session_track.tyre_pressure);
+    first = tyre_pressure_step((int)chassis[team][seat].tyre_pressure);
+    second = ideal_tyre_pressure((int)session_track.tyre_pressure);
     if (second < first) {
         return 1;
     }

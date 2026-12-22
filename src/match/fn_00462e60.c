@@ -4,7 +4,7 @@
 extern char DAT_006909da;
 void show_acquire_part_panel();
 
-void FUN_00462e60(char param_1)
+void open_acquire_part_panel(char param_1)
 {
     DAT_006909da = param_1;
     show_acquire_part_panel();

@@ -8,7 +8,7 @@ extern char DAT_005487d4;
 extern int link_window;
 extern int network_player;
 extern int network_players;
-extern int DAT_0069c8c0;
+extern int link_dialog;
 extern char link_team_player[];
 extern char text_buffer[];
 extern int app_instance;
@@ -41,7 +41,7 @@ int __stdcall FUN_0044ca00(int handle, int param_2, int param_3, int param_4)
         centre_window(handle, link_window);
         memset((int)link_team_player, 0x64, 0xe);
         *(char *)link_team_player = 0;
-        DAT_0069c8c0 = handle;
+        link_dialog = handle;
         DAT_0053e114 = GetDlgItem(handle, 0x3f7);
         SetWindowTextA(DAT_0053e114, (int)(link_players[0].name));
         LoadStringA(app_instance, 0x3e92, (int)text_buffer, 0xff);
@@ -90,7 +90,7 @@ int __stdcall FUN_0044ca00(int handle, int param_2, int param_3, int param_4)
             start_link_game(local_8);
             break;
         case 2:
-            DAT_0069c8c0 = 0;
+            link_dialog = 0;
             EndDialog(handle, 0);
             close_direct_play_session();
             stop_link_play();

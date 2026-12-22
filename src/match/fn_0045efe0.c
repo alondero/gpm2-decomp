@@ -6,7 +6,7 @@
 #include "control.h"
 #include "team.h"
 
-extern int DAT_0068040c;
+extern int kept_choice;
 extern int page_draw;
 extern int page_choice_1;
 extern char text_buffer;
@@ -34,7 +34,7 @@ void other_car_designs_panel_action(void)
 
     switch (panel_control) {
     case 1:
-        page_choice_1 = DAT_0068040c;
+        page_choice_1 = kept_choice;
         close_panel(0);
         break;
     case 0:
@@ -48,7 +48,7 @@ void other_car_designs_panel_action(void)
         else {
             page_choice_1 = panel_controls[page_choice_1 + 2].value;
             close_panel(0);
-            if ((&DAT_0068040c)[0] != page_choice_1) {
+            if ((&kept_choice)[0] != page_choice_1) {
                 if (page_draw == draw_internals_page) {
                     load_internal_part_pictures();
                     if (player_team == page_choice_1) {

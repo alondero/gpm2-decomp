@@ -26,10 +26,10 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int FUN_004432a0(unsigned int age, unsigned int x, unsigned int y, unsigned int width, unsigned int font);
 int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_00452350(unsigned int engine);
+int count_engine_teams(unsigned int engine);
 char * trim_name(char *name, char *trimmed);
 int restore_area(int x, int y, int width, int height);
-int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
+int draw_contract_details(int param_1, unsigned int text, unsigned int races);
 
 void FUN_00451a80(int redraw)
 {
@@ -83,7 +83,7 @@ void FUN_00451a80(int redraw)
             text_colour = 10;
             text_colour = 0xe0;
         }
-        if (FUN_00452350(teams[page_choice_2].engine) != 0) {
+        if (count_engine_teams(teams[page_choice_2].engine) != 0) {
             trim_name(&manufacturer_names +
                 engines[(unsigned int)teams[page_choice_2].engine].manufacturer *
                 0x14, filename_6);
@@ -99,12 +99,12 @@ void FUN_00451a80(int redraw)
             }
         }
         if (teams[player_team].engine_seasons == 0) {
-            FUN_004f05b0(0xffffffff,
+            draw_contract_details(0xffffffff,
                 &manufacturer_names + (unsigned int)teams[player_team].engine * 0x14,
                 value_4);
         }
         else {
-            FUN_004f05b0(0, &manufacturer_names + (unsigned int)teams[player_team].engine * 0x14,
+            draw_contract_details(0, &manufacturer_names + (unsigned int)teams[player_team].engine * 0x14,
                 value_4);
         }
         show_area(0x1e, 0x148, 200, 0x3c);

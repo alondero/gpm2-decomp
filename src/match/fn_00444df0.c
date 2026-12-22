@@ -15,10 +15,10 @@
 extern char DAT_0069c880;
 extern char DAT_0069c882;
 extern char DAT_0069c910;
-extern char DAT_006b4700;
+extern char main_picture_file;
 extern short DAT_006b470e;
-extern char DAT_006b4710;
-extern char DAT_006b472c;
+extern char main_button_x;
+extern char main_button_y;
 extern char page_background;
 extern char DAT_007172a8;
 extern char DAT_007172b0;
@@ -59,17 +59,17 @@ void FUN_00444df0(void)
         _itoa(DAT_006b470e + 1, text_9, 10);
         strcat(this_text, text_9);
         strcat(this_text, &DAT_007172b0);
-        strcpy(&DAT_006b4700, this_text);
+        strcpy(&main_picture_file, this_text);
         the_coord = window_handle;
         activate_window(0);
         show_page(0);
         break;
     case 8:
         for (this_loop = 0; this_loop < 0xb; this_loop = this_loop + 1) {
-            *(unsigned short *)(&DAT_006b4710 + this_loop * 2) = *(unsigned short *)(&DAT_0069c880 + this_loop * 4);
-            *(unsigned short *)(&DAT_006b472c + this_loop * 2) = *(unsigned short *)(&DAT_0069c882 + this_loop * 4);
+            *(unsigned short *)(&main_button_x + this_loop * 2) = *(unsigned short *)(&DAT_0069c880 + this_loop * 4);
+            *(unsigned short *)(&main_button_y + this_loop * 2) = *(unsigned short *)(&DAT_0069c882 + this_loop * 4);
         }
-        strcpy(&DAT_006b4700, &DAT_0069c910);
+        strcpy(&main_picture_file, &DAT_0069c910);
     case 7:
         close_window(1);
         show_main_page();

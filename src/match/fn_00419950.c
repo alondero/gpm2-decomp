@@ -31,7 +31,7 @@ extern int DAT_006b7434;
 extern short player_team;
 extern int FUN_00426f00();
 extern int contract_is_signed();
-extern int FUN_0042b1d0();
+extern int contract_races_to_come();
 
 int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, int param_6, int role)
 {
@@ -47,7 +47,7 @@ int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, in
     int this_morale;
     int driver_talks_n;
 
-    if (contract_is_signed(team, role) != 0 && (local_14_b = FUN_0042b1d0(player_team, role)) != 0 && local_14_b < param_4) {
+    if (contract_is_signed(team, role) != 0 && (local_14_b = contract_races_to_come(player_team, role)) != 0 && local_14_b < param_4) {
         return 0x4b;
     }
     driver_talks_n = (int)(&teams[team].driver_talks[(&driver)[0]]);

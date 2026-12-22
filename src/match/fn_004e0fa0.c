@@ -8,11 +8,11 @@
 #undef strcat
 #undef strcpy
 
-extern unsigned char DAT_005c80fa;
+extern unsigned char advice_number;
 extern unsigned char DAT_005c8100;
 extern short player_team;
 extern unsigned char media_folder;
-extern unsigned char DAT_00716122;
+extern unsigned char advice_seen;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int FUN_004e1190(char *format);
@@ -20,7 +20,7 @@ int strcat();
 int strcpy();
 
 unsigned int
-FUN_004e0fa0(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
+draw_text_file(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
     unsigned int colour)
 {
     char the_name [100];
@@ -29,7 +29,7 @@ FUN_004e0fa0(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
     int a;
     HFILE file_2;
 
-    switch (DAT_005c80fa) {
+    switch (advice_number) {
     case 0x25:
     case 0x26:
     case 0x27:
@@ -62,14 +62,14 @@ FUN_004e0fa0(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
         *ww = 0;
         break;
     }
-    switch (DAT_005c80fa) {
+    switch (advice_number) {
     case 0x25:
     case 0x26:
     case 0x27:
     case 0x28:
         break;
     default:
-        *(unsigned int *)(&DAT_00716122 + player_team * 4) |= 1 << (DAT_005c80fa - 0x14);
+        *(unsigned int *)(&advice_seen + player_team * 4) |= 1 << (advice_number - 0x14);
     }
     FUN_004e1190(&DAT_005c8100);
     return draw_panel_text(&DAT_005c8100, x, y, font, colour);

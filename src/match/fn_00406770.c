@@ -12,7 +12,7 @@ extern int panel_control_count;
 extern unsigned char panel_flags;
 int FUN_00405830(int param_1, int param_2, int param_3, int param_4, unsigned int text);
 int draw_panel_control(int control, unsigned char flags);
-int FUN_004079d0(unsigned int param_1);
+int run_page_timer(unsigned int param_1);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void show_panel(int flags)
@@ -29,7 +29,7 @@ void show_panel(int flags)
     for (; control + 0 < panel_control_count; control = control + 1) {
         draw_panel_control(control, 4);
     }
-    FUN_004079d0(5);
+    run_page_timer(5);
     if ((flags & 4) == 0) {
         refresh_area(0, 0, 0x280, 0x1cb);
     }

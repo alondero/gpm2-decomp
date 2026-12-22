@@ -13,7 +13,7 @@ extern unsigned int panel_event;
 int draw_panel_control(int control, unsigned char flags);
 int panel_control_under_mouse(void);
 int FUN_004505d0(void);
-int FUN_0046f430(int control);
+int edit_panel_text_field(int control);
 
 void FUN_00406ec0(void)
 {
@@ -28,7 +28,7 @@ void FUN_00406ec0(void)
                     panel_control = 9999;
                 }
                 else if (panel_controls[panel_control].type == 3) {
-                    FUN_0046f430(panel_control);
+                    edit_panel_text_field(panel_control);
                 }
                 else if ((panel_controls[panel_control].type == 9) ||
                     (panel_controls[panel_control].type == 10)) {

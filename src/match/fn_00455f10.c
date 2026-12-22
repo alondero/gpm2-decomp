@@ -19,7 +19,7 @@ extern int page_choice_2;
 extern int page_choice_1;
 extern int active_control;
 extern int draw_mechanics_bar();
-extern int FUN_00455db0();
+extern int draw_gear_ratios();
 extern int setup_item_changed();
 extern int FUN_0046f160();
 extern int take_mechanics_work();
@@ -67,5 +67,5 @@ LAB_00456044:
         local_4_l = chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3 + 1] - 5;
     }
     chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3] = local_4_l;
-    FUN_00455db0(1);
+    draw_gear_ratios(1);
 }

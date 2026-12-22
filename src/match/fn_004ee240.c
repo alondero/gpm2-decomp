@@ -4,20 +4,20 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_005b03e4;
-extern unsigned int DAT_0071b1cc;
-unsigned int FUN_004ee7d0(LPVOID param_1, int param_2);
+extern unsigned int movie_file;
+extern unsigned int movie;
+unsigned int read_movie(LPVOID buffer, int size);
 
 int FUN_004ee240(void)
 {
     int result;
-    int local_14 [4];
+    int buffer [4];
 
-    _llseek(DAT_005b03e4, *(LONG *)(DAT_0071b1cc + 0x50), 0);
-    result = FUN_004ee7d0(local_14, 0x10);
+    _llseek(movie_file, *(LONG *)(movie + 0x50), 0);
+    result = read_movie(buffer, 0x10);
     if (result < 0) {
         return result;
     }
-    *(int *)(DAT_0071b1cc + 0x54) = *(int *)(DAT_0071b1cc + 0x50) + local_14[0];
+    *(int *)(movie + 0x54) = *(int *)(movie + 0x50) + buffer[0];
     return 0;
 }

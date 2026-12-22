@@ -6,7 +6,7 @@
 #include "track.h"
 
 extern short page_context;
-extern char DAT_006b9560;
+extern char tick_cross_pictures;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -42,7 +42,7 @@ void draw_choose_circuit_page(void)
         draw_centred_text(the_text, i + 0x22, j + 0x46, 0);
         if (page_context == 7) {
             if (FUN_00442a60((int)player_team, the_counter) == 0) {
-                draw_picture(0, i + 0xc, j + 0xe, 0x28, 0x24, &DAT_006b9560);
+                draw_picture(0, i + 0xc, j + 0xe, 0x28, 0x24, &tick_cross_pictures);
             }
         }
     }

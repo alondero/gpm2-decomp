@@ -7,7 +7,7 @@
 #undef sprintf
 
 extern char weather_now;
-extern unsigned char DAT_006510d0;
+extern unsigned char tv_report;
 extern char target_weather;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -53,7 +53,7 @@ void draw_tv_report_panel(void)
     local_8[0x17] = 2;
     local_8[0x18] = 2;
     activate_window(0);
-    switch ((int)(unsigned char)DAT_006510d0) {
+    switch ((int)(unsigned char)tv_report) {
     case 0x14:
         text_colour = 0xb;
         sprintf(this_name, s_weat_d_pcx_0071c098, target_weather + 1);

@@ -3,7 +3,7 @@
 
 extern int car_out_count;
 
-int FUN_00528050()
+int cars_out_waiting()
 {
     return car_out_count;
 }

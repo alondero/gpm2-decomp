@@ -6,22 +6,22 @@ extern char ui_mode;
 void close_panel();
 void resume_race_clock();
 void show_tv_report_panel();
-int FUN_00520e50();
+int tv_events_waiting();
 void enable_race_menus();
 void show_race_windows();
 void show_car_out_panel();
 void FUN_00528030();
-int FUN_00528050();
+int cars_out_waiting();
 
 void car_out_panel_action()
 {
     car_out_shown++;
-    if (FUN_00528050() <= car_out_shown) {
+    if (cars_out_waiting() <= car_out_shown) {
         if (ui_mode == 0xa) {
             close_panel(0);
         }
         FUN_00528030();
-        if (FUN_00520e50() != 0) {
+        if (tv_events_waiting() != 0) {
             show_tv_report_panel();
         } else {
             show_race_windows();

@@ -30,8 +30,8 @@ extern int start_race_clock();
 extern int stop_race_clock();
 extern int play_commentary();
 extern int activate_window();
-extern int FUN_00511840();
-extern int FUN_00511b00();
+extern int set_race_slider();
+extern int add_driver_message();
 extern int enable_race_menus();
 extern int show_race_windows();
 extern int draw_two_cars_panel();
@@ -56,17 +56,17 @@ void driver_orders_panel_action(void)
         if (cars[focus_car].orders != DAT_0054e130) {
             switch (cars[focus_car].orders) {
             case 5:
-                FUN_00511840(0, 2);
-                FUN_00511840(1, 2);
-                FUN_00511840(2, 2);
+                set_race_slider(0, 2);
+                set_race_slider(1, 2);
+                set_race_slider(2, 2);
                 if (rand() * 0x64 / 0x7fff == 0) {
                     play_commentary(0x3d, 0, 6, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
                 break;
             case 8:
-                FUN_00511840(0, 0x17);
-                FUN_00511840(1, 0x17);
-                FUN_00511840(2, 0x17);
+                set_race_slider(0, 0x17);
+                set_race_slider(1, 0x17);
+                set_race_slider(2, 0x17);
                 if (rand() * 0x64 / 0x7fff == 0) {
                     play_commentary(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
@@ -75,9 +75,9 @@ void driver_orders_panel_action(void)
                 value_2 = *(char *)(DAT_006adb34 + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) < *(char *)(DAT_006adb2c + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) ? *(char *)(DAT_006adb34 + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) : *(char *)(DAT_006adb2c + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae);
                 value_2 = value_2 * 3;
                 value_2 += 0x17;
-                FUN_00511840(0, value_2);
-                FUN_00511840(1, value_2);
-                FUN_00511840(2, value_2);
+                set_race_slider(0, value_2);
+                set_race_slider(1, value_2);
+                set_race_slider(2, value_2);
                 if (rand() * 0x64 / 0x7fff == 0) {
                     play_commentary(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
@@ -121,7 +121,7 @@ void driver_orders_panel_action(void)
         the_text = (int)text_buffer;
         if (show_message(main_window, the_text, the_title, 0x34) == 6) {
             cars[focus_car].pit_request = 2;
-            FUN_00511b00(7);
+            add_driver_message(7);
             if (network_mode != 0 && network_player != 0) {
                 send_race_action(0, focus_car, 5, cars[focus_car].pit_request, 0);
             }

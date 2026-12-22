@@ -12,7 +12,7 @@ extern short player_team;
 extern char ui_mode;
 extern int main_window;
 extern unsigned char team_bar_shown;
-int FUN_00409cf0();
+int open_menu();
 int close_menu();
 int FUN_0044ac00();
 int FUN_00523440();
@@ -34,15 +34,15 @@ int FUN_00402590(unsigned short param_1, int param_2)
             close_menu();
         }
         if (aa[0] == param_1 || ff[0] == param_1) {
-            FUN_00409cf0(1);
+            open_menu(1);
             return 0;
         }
         else if (aa[1] == param_1 || ff[1] == param_1) {
-            FUN_00409cf0(2);
+            open_menu(2);
             return 0;
         }
         else if (aa[2] == param_1 || ff[2] == param_1) {
-            FUN_00409cf0(3);
+            open_menu(3);
             return 0;
         }
     } else {

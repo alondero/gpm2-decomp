@@ -12,8 +12,8 @@ extern int scratch_buffer;
 extern int panel_control;
 extern int active_control;
 extern int close_panel();
-extern int FUN_0043cc80();
-extern int FUN_00443f30();
+extern int restart_teams_panel();
+extern int return_to_teams_panel();
 extern int FUN_00447270();
 extern int FUN_00447300();
 extern int shade_control();
@@ -41,11 +41,11 @@ void car_colours_panel_action(void)
     case 0:
         close_panel(4);
         if (page_context == 1) {
-            FUN_00443f30();
+            return_to_teams_panel();
         }
         else {
             if (page_context == 2) {
-                FUN_0043cc80();
+                restart_teams_panel();
             }
         }
         return;

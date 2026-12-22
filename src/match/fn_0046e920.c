@@ -13,9 +13,9 @@ extern int close_panel();
 extern int show_message();
 extern int fit_part();
 extern int take_spare_parts();
-extern int FUN_0046daa0();
-extern int FUN_0046db80();
-extern int FUN_0046e8c0();
+extern int send_fitted_parts();
+extern int can_refit_car();
+extern int part_can_be_chosen();
 extern int reload_part_pictures();
 extern int money_text();
 extern int newest_part();
@@ -35,13 +35,13 @@ void FUN_0046e920(int team, int seat, int param_3, int param_4)
     amount = 0;
     work_3 = 0;
     for (the_component = param_3; (the_component + 0) < param_4; the_component++) {
-        if (FUN_0046e8c0(team, seat, the_component) != 0) {
+        if (part_can_be_chosen(team, seat, the_component) != 0) {
             the_part = newest_part(team, the_component);
             amount += parts[teams[team].part_owned[the_component][the_part] + (the_component << 4)].cost;
             work_3 += 0xa;
         }
     }
-    if (FUN_0046db80(team, work_3, amount) != 0) {
+    if (can_refit_car(team, work_3, amount) != 0) {
         LoadStringA(app_instance, 0x2719, (int)text_buffer, 0xff);
         format = (int)text_buffer;
         sprintf((int)text_9, format, money_text(amount));
@@ -49,14 +49,14 @@ void FUN_0046e920(int team, int seat, int param_3, int param_4)
         title = (int)title_buffer;
         if (show_message(main_window, (int)text_9, title, 1) == 1) {
             for (the_component = param_3; (the_component + 0) < param_4; the_component++) {
-                if (FUN_0046e8c0(team, seat, the_component) != 0) {
+                if (part_can_be_chosen(team, seat, the_component) != 0) {
                     the_part = newest_part(team, the_component);
                     if (fit_part(team, seat, the_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][the_part]))[the_component][0], 0) == 0 && take_spare_parts(team, ((unsigned char (*)[16])(&teams[team].part_owned[0][the_part]))[the_component][0]) != 0) {
                         fit_part(team, seat, the_component, teams[team].part_owned[the_component][*(char *)(newest_legal_part + the_component)], 0);
                     }
                 }
             }
-            FUN_0046daa0(team, seat);
+            send_fitted_parts(team, seat);
             close_panel(4);
             reload_part_pictures();
         }

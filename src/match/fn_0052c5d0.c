@@ -11,7 +11,7 @@ extern int unused_1;
 extern char draw_two_cars_page[];
 extern short focus_car;
 extern char DAT_00662c80[];
-extern short DAT_0066d24e;
+extern short cars_finished;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char shown_cars[];
@@ -217,7 +217,7 @@ void draw_two_cars_panel(int mask, int now)
                                         draw_text((int)DAT_0071c608, _f.x, _f.y, 0);
                                     }
                                     else {
-                                        _f.local_78 = cars[focus_car].position + DAT_0066d24e;
+                                        _f.local_78 = cars[focus_car].position + cars_finished;
                                         if (_f.local_78 < 9) {
                                             draw_number(_f.local_78 + 1, _f.x + 2, _f.y, 0);
                                         }

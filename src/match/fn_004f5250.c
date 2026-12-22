@@ -7,7 +7,7 @@
 
 extern unsigned int page_draw;
 extern unsigned int _DAT_0066d264;
-int FUN_0044e090(HDC dc);
+int free_memory_dc(HDC dc);
 int play_race_tune(void);
 int draw_race_page(void);
 int draw_race_buttons(unsigned int param_1, int redraw);
@@ -19,7 +19,7 @@ int send_race_action(unsigned int param_1, unsigned int car, unsigned int action
 void destroy_window(int window)
 {
     if (window != 0) {
-        FUN_0044e090(windows[window].memory_dc);
+        free_memory_dc(windows[window].memory_dc);
         GlobalFree(*(HGLOBAL *)(&windows[window].saved_screen_memory));
         windows[window].saved_screen_memory = 0;
         windows[window].saved_screen = 0;

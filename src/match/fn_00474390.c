@@ -28,7 +28,7 @@ int show_page(unsigned int flags);
 int FUN_00473450(void);
 int FUN_00473900(char param_1);
 int book_payment(unsigned int team, int item, int amount);
-int FUN_00475610(void);
+int largest_loan(void);
 char *money_text(int amount);
 char *money_text_2(int amount);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
@@ -139,7 +139,7 @@ void loan_amount_panel_action(void)
                     teams[player_team].loan_races_left, 0xffffffff);
             }
             else {
-                s.avail = FUN_00475610();
+                s.avail = largest_loan();
                 if (s.local_8 == 0) {
                     LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                     s.c100 = (int)&title_buffer;

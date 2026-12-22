@@ -7,9 +7,9 @@
 extern unsigned char network_player;
 extern int network_players;
 extern int network_mode;
-extern unsigned char DAT_006dc700;
-extern int DAT_007153f4;
-extern int DAT_007153f8;
+extern unsigned char menus_are_on;
+extern int link_timer_procedure;
+extern int link_timer;
 int FUN_00411980(void);
 int FUN_004119b0(void);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
@@ -26,15 +26,15 @@ void FUN_004118c0(int param_1)
         send_packet(0x83, 0, 0xfc, 0, &local_4[0], 2);
     }
     else {
-        send_packet(0x13, 0, 0xfe, 0, &DAT_006dc700, 1);
+        send_packet(0x13, 0, 0xfe, 0, &menus_are_on, 1);
     }
     set_cursor(0x7f02);
     hold_input();
     if (param_1 != 0) {
-        DAT_007153f4 = FUN_00411980;
+        link_timer_procedure = FUN_00411980;
     }
     else {
-        DAT_007153f4 = FUN_004119b0;
+        link_timer_procedure = FUN_004119b0;
     }
-    DAT_007153f8 = SetTimer((HWND)0x0, 0, 6000, DAT_007153f4);
+    link_timer = SetTimer((HWND)0x0, 0, 6000, link_timer_procedure);
 }

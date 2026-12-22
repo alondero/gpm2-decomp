@@ -8,7 +8,7 @@
 #include "driver.h"
 
 extern int unused_0;
-extern int DAT_0058a600;
+extern int test_team;
 extern int DAT_00638ba8;
 extern char DAT_006adb8b;
 extern char DAT_006b47fa;
@@ -33,8 +33,8 @@ int next_seat_with_car(int seat)
         if ((((char)drivers[result_2 - 1].absence_races == 0) &&
             (chassis[player_team][candidate_4].season_built >= 0)) &&
             (chassis[player_team][candidate_4].engine_fitted != 0)) {
-            cars[DAT_0058a600 * 3 + candidate_4].status = 1;
-            cars[DAT_0058a600 * 3 + candidate_4].state = 8;
+            cars[test_team * 3 + candidate_4].status = 1;
+            cars[test_team * 3 + candidate_4].state = 8;
             return candidate_4;
         }
     loop_end:

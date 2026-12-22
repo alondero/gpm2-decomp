@@ -17,13 +17,13 @@ int show_diary_page(void);
 int show_rules_page(void);
 int show_personnel_summary_page(void);
 
-void FUN_004d71d0(unsigned int param_1)
+void FUN_004d71d0(unsigned int icon)
 {
     control_pictures = page_button_pictures;
     load_file(s_handfont_edy_0071a804, &letter_font, 0xe000);
     load_file(s_general_edy_0071a814, control_pictures, 0xb9a0);
     load_file(s_resulcar_edy_0071a820, graphics_buffer, 0xd4f8);
-    switch(param_1) {
+    switch(icon) {
     case 0:
         show_personnel_summary_page();
         break;

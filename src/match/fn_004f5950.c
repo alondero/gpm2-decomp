@@ -7,8 +7,8 @@ extern int mouse_x;
 extern int mouse_y;
 extern int palette;
 extern int window_handle;
-extern int DAT_0071755c;
-extern int DAT_00717608;
+extern int message_box_state;
+extern int page_is_opening;
 extern int current_window;
 extern int __stdcall FUN_00401710(int, int, int, int);
 extern int use_palette();
@@ -74,10 +74,10 @@ int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
         EndPaint(handle, (int)the_paint);
         return 0;
     case 6:
-        if (DAT_00717608 != 0) {
+        if (page_is_opening != 0) {
             return 0;
         }
-        switch (DAT_0071755c) {
+        switch (message_box_state) {
         case 1:
             break;
         case 2:

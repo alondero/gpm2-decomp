@@ -16,7 +16,7 @@ int find_driver(unsigned int team, unsigned int seat);
 int FUN_004a1580(void);
 int sprintf();
 
-void FUN_004a1450(void)
+void draw_race_name_bar(void)
 {
     int driver;
     char text [92];

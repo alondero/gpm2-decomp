@@ -3,10 +3,10 @@
 
 extern short DAT_00647458;
 extern int DAT_00661138;
-extern int DAT_0066d1b0;
+extern int track_write_point;
 extern char track_path[];
 extern int saved_screen;
-extern char DAT_006be700[];
+extern char file_name_buffer[];
 extern int framebuffer;
 extern short track_number;
 extern char DAT_00718bf0[];
@@ -16,7 +16,7 @@ void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int save_file();
 extern int FUN_00412f40();
-extern int FUN_004130c0();
+extern int ask_file_name();
 extern int refresh_area();
 extern int sprintf();
 extern int strcpy();
@@ -36,9 +36,9 @@ void FUN_004a83c0(void)
 
     *(struct block_19 *)the_text = *(struct block_19 *)DAT_00718bf0;
     memset(((the_text + 0x13)), 0, 0xb);
-    DAT_0066d1b0 = (int)track_path;
-    DAT_00661138 = DAT_0066d1b0;
-    DAT_0066d1b0 += 4;
+    track_write_point = (int)track_path;
+    DAT_00661138 = track_write_point;
+    track_write_point += 4;
     x = FUN_00412f40(x, 0x27e, 1);
     x_2 = x;
     y = FUN_00412f40(y, 0x1cc, 1);
@@ -46,10 +46,10 @@ void FUN_004a83c0(void)
     x_3 = FUN_00412f40(x, 0x27e, 1);
     y_4 = FUN_00412f40(y, 0x1cc, 1);
     DAT_00647458 = 0;
-    *(short *)(DAT_0066d1b0) = x;
-    DAT_0066d1b0 += 2;
-    *(short *)(DAT_0066d1b0) = y;
-    DAT_0066d1b0 += 2;
+    *(short *)(track_write_point) = x;
+    track_write_point += 2;
+    *(short *)(track_write_point) = y;
+    track_write_point += 2;
     do {
         do {
             for (local_4_l = -1; local_4_l < 2; local_4_l++) {
@@ -62,10 +62,10 @@ void FUN_004a83c0(void)
                         y += p;
                         p = 3;
                         local_4_l = p;
-                        *(short *)(DAT_0066d1b0) = x;
-                        DAT_0066d1b0 += 2;
-                        *(short *)(DAT_0066d1b0) = y;
-                        DAT_0066d1b0 += 2;
+                        *(short *)(track_write_point) = x;
+                        track_write_point += 2;
+                        *(short *)(track_write_point) = y;
+                        track_write_point += 2;
                         DAT_00647458++;
                         local_c_g = y * 0x280 + x;
                         *(char *)(local_c_g + saved_screen) = 0x10;
@@ -78,7 +78,7 @@ void FUN_004a83c0(void)
     } while (y_3 != y);
     *(short *)(DAT_00661138) = DAT_00647458 - 2;
     sprintf((int)the_text, (int)DAT_00718c04, track_number);
-    strcpy((int)DAT_006be700, (int)the_text);
-    FUN_004130c0(0);
-    save_file((int)DAT_006be700, DAT_00661138, DAT_0066d1b0 - DAT_00661138 >> 1 << 1);
+    strcpy((int)file_name_buffer, (int)the_text);
+    ask_file_name(0);
+    save_file((int)file_name_buffer, DAT_00661138, track_write_point - DAT_00661138 >> 1 << 1);
 }

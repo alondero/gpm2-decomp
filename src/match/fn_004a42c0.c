@@ -6,7 +6,7 @@
 extern int network_player;
 extern int network_mode;
 extern char last_grand_prix[];
-extern char DAT_005c80fa;
+extern char advice_number;
 extern char flag_picture[];
 extern int page_choice_1;
 extern int page_choice_2;
@@ -32,7 +32,7 @@ extern int draw_picture();
 extern int draw_page_background();
 extern int FUN_004a4260();
 extern int FUN_004a4af0();
-extern int FUN_004e0fa0();
+extern int draw_text_file();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
@@ -86,8 +86,8 @@ void draw_race_announcement_page(void)
             text_17 = (int)text_buffer;
             draw_text(text_17, 0x24, 0xcb, 6);
             sprintf((int)text_9, "cirkit%d.txt", *(short *)(season_tracks + race_index * 2));
-            DAT_005c80fa = 0;
-            FUN_004e0fa0((int)text_9, 0x24, 0xe3, 0, 0xdc);
+            advice_number = 0;
+            draw_text_file((int)text_9, 0x24, 0xe3, 0, 0xdc);
         }
         else {
             if (page_choice_1 == 2) {
@@ -99,8 +99,8 @@ void draw_race_announcement_page(void)
                 text_2 = (int)text_buffer;
                 draw_text(text_2, 0x24, 0xcb, 6);
                 sprintf((int)text_9, (int)DAT_00718ad4, page_choice_2);
-                DAT_005c80fa = 0;
-                FUN_004e0fa0((int)text_9, 0x24, 0xe3, 0, 0xdc);
+                advice_number = 0;
+                draw_text_file((int)text_9, 0x24, 0xe3, 0, 0xdc);
             }
         }
     }

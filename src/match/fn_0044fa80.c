@@ -42,7 +42,7 @@ extern int pressed_key;
 extern int control_count;
 extern int active_control;
 unsigned int FUN_00407560(unsigned int key, unsigned int param_2);
-int FUN_0040a750(void);
+int show_help(void);
 int draw_control(int control, unsigned int flags);
 int FUN_0044f460(int control, int param_2);
 int hide_control_label(void);
@@ -64,7 +64,7 @@ void FUN_0044fa80(void)
     }
     {
         if (pressed_key == 0x70) {
-            FUN_0040a750();
+            show_help();
         }
         else if (pressed_key == 9) {
             candidate = focused_control + 1;

@@ -1,17 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a1850.
 
-void FUN_004f6460();
-void FUN_004f5500();
+void refresh_helicopter_title();
+void redraw_small_windows();
 void restore_window();
 
-void FUN_004a1850()
+void refresh_windows()
 {
     int aa;
 
     aa = 0;
-    FUN_004f6460();
-    FUN_004f5500();
+    refresh_helicopter_title();
+    redraw_small_windows();
     restore_window(0);
     return;
 }

@@ -15,7 +15,7 @@ extern unsigned char DAT_00651256;
 extern unsigned char DAT_00651258;
 extern unsigned char DAT_0065125a;
 extern unsigned char DAT_0065125c;
-int FUN_00522ca0(int param_1, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
+int FUN_00522ca0(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
 
 void FUN_0050ffe0(void)
 {

@@ -7,7 +7,7 @@
 extern int page_choice_1;
 extern int page_choice_2;
 extern unsigned short banned_driver_aids;
-extern unsigned char DAT_006b9560;
+extern unsigned char tick_cross_pictures;
 extern int graphics_buffer;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -40,10 +40,10 @@ void FUN_00459650(unsigned int line, int redraw)
         if ((teams[page_choice_1].line_progress[line] != 0) &&
             ((1 << line &
             (unsigned int)chassis[page_choice_1][page_choice_2].driver_aids) != 0)) {
-            draw_picture(1, local_4c[line + 9] - 0x29, local_4c[line] + 2, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(1, local_4c[line + 9] - 0x29, local_4c[line] + 2, 0x28, 0x24, &tick_cross_pictures);
         }
         else {
-            draw_picture(0, local_4c[line + 9] - 0x29, local_4c[line] + 2, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(0, local_4c[line + 9] - 0x29, local_4c[line] + 2, 0x28, 0x24, &tick_cross_pictures);
         }
     }
     if (banned_driver_aids & 1 << line) {

@@ -6,7 +6,7 @@
 extern char DAT_006b2250[];
 extern char DAT_006b3690[];
 extern char invented_names[];
-extern char DAT_006b9560[];
+extern char tick_cross_pictures[];
 extern short player_team;
 extern char menu_mode;
 extern unsigned char DAT_00715f8f;
@@ -34,7 +34,7 @@ extern int load_file();
 extern int load_backdrop();
 extern int FUN_0042cbc0();
 extern int load_large_buttons();
-extern int FUN_0042cc20();
+extern int reset_game_data();
 extern int FUN_0043a250();
 extern int FUN_0043ae60();
 extern int FUN_0043b340();
@@ -195,7 +195,7 @@ void FUN_0042bf70(void)
     *(char *)((local_4_l + 2)) = 0x80;
     *(char *)((local_4_l + 3)) = 0;
     player_team = 0;
-    load_file((int)DAT_007162f8, (int)DAT_006b9560, 0x10e0);
+    load_file((int)DAT_007162f8, (int)tick_cross_pictures, 0x10e0);
     FUN_0043b340();
     FUN_0043ae60();
     for (i = 0; i < 0x32; i++) {
@@ -374,7 +374,7 @@ void FUN_0042bf70(void)
             parts[i + 160].cost = -1;
         }
     }
-    FUN_0042cc20();
+    reset_game_data();
     load_backdrop((int)DAT_00716308, 0x104);
     menu_mode = 0xb;
     FUN_0042cbc0();

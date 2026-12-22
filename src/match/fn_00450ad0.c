@@ -3,12 +3,12 @@
 
 #include "control.h"
 
-extern char DAT_006909f8[];
+extern char last_icon[];
 extern int page_flags;
-extern int DAT_00692f64;
-extern int DAT_00692f68;
-extern int DAT_00695ef4;
-extern int DAT_00695f0c;
+extern int icon_label_x;
+extern int icon_label_y;
+extern int icon_at_mouse;
+extern int icon_label;
 extern int page_event;
 extern char ui_mode;
 extern int main_window;
@@ -16,12 +16,12 @@ extern int icon_bar_pictures;
 extern int panel_flags;
 extern int panel_event;
 extern char active_control[];
-extern int DAT_00717614;
+extern int icon_label_is_shown;
 extern unsigned char DAT_0071761c;
 extern char DAT_00717620;
 extern int draw_picture();
 extern int show_area();
-extern int FUN_00451200();
+extern int icon_bar_choice();
 extern int hide_control_label();
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
@@ -32,36 +32,36 @@ void icon_bar_action(void)
 
     if (page_controls[*(int *)active_control].value > 0xc8) {
         if (ui_mode == 0xa ? panel_event == 4 : page_event == 4) {
-            if ((DAT_00695ef4 + 0) == DAT_00695f0c && DAT_00695ef4 != -1) {
+            if ((icon_at_mouse + 0) == icon_label && icon_at_mouse != -1) {
                 local_1 = 1;
             }
             else {
                 local_1 = 0;
             }
             hide_control_label();
-            if (DAT_00695ef4 != -1) {
-                draw_picture(page_controls[*(int *)DAT_006909f8].pressed_picture, page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14, icon_bar_pictures);
-                show_area(page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14);
+            if (icon_at_mouse != -1) {
+                draw_picture(page_controls[*(int *)last_icon].pressed_picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
+                show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
             }
             if (local_1 != 0) {
-                *(int *)DAT_006909f8 = DAT_00695ef4 + 1;
-                if (*(int *)DAT_006909f8 >= 0 && *(int *)DAT_006909f8 <= 0x30) {
-                    if (*(int *)DAT_006909f8 == 0x2a) {
-                        *(int *)DAT_006909f8 = DAT_0071761c;
+                *(int *)last_icon = icon_at_mouse + 1;
+                if (*(int *)last_icon >= 0 && *(int *)last_icon <= 0x30) {
+                    if (*(int *)last_icon == 0x2a) {
+                        *(int *)last_icon = DAT_0071761c;
                         DAT_0071761c = DAT_00717620;
-                        DAT_00717620 = *(char *)DAT_006909f8;
+                        DAT_00717620 = *(char *)last_icon;
                     }
                     else {
                         DAT_0071761c = DAT_00717620;
-                        DAT_00717620 = *(char *)DAT_006909f8;
+                        DAT_00717620 = *(char *)last_icon;
                     }
-                    FUN_00451200(*(int *)DAT_006909f8);
+                    icon_bar_choice(*(int *)last_icon);
                 }
-                DAT_00695ef4 = -1;
+                icon_at_mouse = -1;
                 return;
             }
             else {
-                DAT_00695ef4 = -1;
+                icon_at_mouse = -1;
             }
         }
         if (ui_mode == 0xa ? panel_event == 1 : page_event == 1) {
@@ -69,28 +69,28 @@ void icon_bar_action(void)
             hide_control_label();
             *(int *)active_control = local_2;
             SetTimer(main_window, 0xc, 0x1f4, 0);
-            DAT_00695f0c = page_controls[*(int *)active_control].value - 0xc9;
-            DAT_00692f64 = page_controls[*(int *)active_control].left;
-            DAT_00692f68 = page_controls[*(int *)active_control].top;
-            DAT_00717614 = 1;
+            icon_label = page_controls[*(int *)active_control].value - 0xc9;
+            icon_label_x = page_controls[*(int *)active_control].left;
+            icon_label_y = page_controls[*(int *)active_control].top;
+            icon_label_is_shown = 1;
         }
         if (ui_mode == 0xa ? panel_event == 5 : page_event == 5) {
-            DAT_00695ef4 = page_controls[*(int *)active_control].value - 0xc9;
-            DAT_00695f0c = DAT_00695ef4;
-            *(int *)DAT_006909f8 = *(int *)active_control;
-            DAT_00692f64 = page_controls[*(int *)active_control].left;
-            DAT_00692f68 = page_controls[*(int *)active_control].top;
-            DAT_00717614 = 1;
+            icon_at_mouse = page_controls[*(int *)active_control].value - 0xc9;
+            icon_label = icon_at_mouse;
+            *(int *)last_icon = *(int *)active_control;
+            icon_label_x = page_controls[*(int *)active_control].left;
+            icon_label_y = page_controls[*(int *)active_control].top;
+            icon_label_is_shown = 1;
         }
-        if (((ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) || (ui_mode == 0xa ? panel_event == 5 : page_event == 5)) && DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c && !(ui_mode == 0xa ? panel_event == 3 : page_event == 3)) {
-            draw_picture(page_controls[*(int *)DAT_006909f8].picture, page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14, icon_bar_pictures);
-            show_area(page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14);
+        if (((ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) || (ui_mode == 0xa ? panel_event == 5 : page_event == 5)) && icon_at_mouse != -1 && (icon_at_mouse + 0) == icon_label && !(ui_mode == 0xa ? panel_event == 3 : page_event == 3)) {
+            draw_picture(page_controls[*(int *)last_icon].picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
+            show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
         }
         if (ui_mode == 0xa ? panel_event == 3 : page_event == 3) {
             hide_control_label();
-            if (DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c) {
-                draw_picture(page_controls[*(int *)DAT_006909f8].pressed_picture, page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14, icon_bar_pictures);
-                show_area(page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14);
+            if (icon_at_mouse != -1 && (icon_at_mouse + 0) == icon_label) {
+                draw_picture(page_controls[*(int *)last_icon].pressed_picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
+                show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
             }
         }
     }
@@ -107,7 +107,7 @@ void icon_bar_action(void)
                     DAT_0071761c = DAT_00717620;
                     DAT_00717620 = *(char *)active_control;
                 }
-                FUN_00451200(*(int *)active_control);
+                icon_bar_choice(*(int *)active_control);
             }
         }
     }

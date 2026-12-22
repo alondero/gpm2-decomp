@@ -3,26 +3,26 @@
 
 extern int DAT_006be6e4;
 
-int FUN_00403710(int param_1, int param_2, int param_3, int param_4, int param_5)
+int points_are_close(int x, int y, int other_x, int other_y, int distance)
 {
-    if (param_3 < param_1) {
-        param_1 -= param_3;
+    if (other_x < x) {
+        x -= other_x;
     } else {
-        param_1 = param_3 - param_1;
+        x = other_x - x;
     }
-    if (param_4 < (param_2 + 0)) {
-        param_2 -= param_4;
+    if (other_y < (y + 0)) {
+        y -= other_y;
     } else {
-        param_2 = param_4 - param_2;
+        y = other_y - y;
     }
-    DAT_006be6e4 = param_1;
-    if (param_2 > param_1) {
-        DAT_006be6e4 = param_2;
+    DAT_006be6e4 = x;
+    if (y > x) {
+        DAT_006be6e4 = y;
     }
-    if (param_5 < (param_1 + 0)) {
+    if (distance < (x + 0)) {
         return 0;
     }
-    if (param_5 < (param_2 + 0)) {
+    if (distance < (y + 0)) {
         return 0;
     }
     return 1;

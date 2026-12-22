@@ -3,7 +3,7 @@
 
 #include "track.h"
 
-extern unsigned int DAT_0069c8fc;
+extern unsigned int calendar_race;
 extern unsigned short season_tracks;
 extern unsigned char text_colour;
 extern char s__d___s_00717200[];
@@ -23,7 +23,7 @@ void FUN_00443bd0(int param_1, int redraw)
     if (redraw != 0) {
         shade_area(the_width, i, 0x82, 0x10, 0x700);
     }
-    if ((DAT_0069c8fc + 0) == param_1) {
+    if ((calendar_race + 0) == param_1) {
         text_colour = 0xdc;
     }
     else {

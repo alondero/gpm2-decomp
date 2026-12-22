@@ -6,14 +6,14 @@
 #include "window.h"
 
 int find_window(int kind);
-int FUN_004f6370(char *text);
+int helicopter_view_title(char *text);
 
-void FUN_004f6460(void)
+void refresh_helicopter_title(void)
 {
     int window;
     CHAR text [200];
 
-    FUN_004f6370(text);
+    helicopter_view_title(text);
     window = find_window(1);
     if (window != -1) {
         SetWindowTextA(*(HWND *)((int)&windows[window].handle), text);

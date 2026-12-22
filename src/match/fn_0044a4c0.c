@@ -3,8 +3,8 @@
 
 #include "control.h"
 
-extern unsigned short DAT_0069c944;
-extern unsigned short DAT_0069c946;
+extern unsigned short menu_left;
+extern unsigned short menu_top;
 extern unsigned char drop_down_menu;
 extern int DAT_0069743c;
 extern int DAT_00716fd0;
@@ -24,8 +24,8 @@ void draw_toolbar_menu_panel(void)
 
     this_row = 0;
     unused_table = (&DAT_00716fd0)[drop_down_menu];
-    x = (unsigned int)DAT_0069c944;
-    h = (unsigned int)DAT_0069c946;
+    x = (unsigned int)menu_left;
+    h = (unsigned int)menu_top;
     width_a = panel_controls[0].right - x;
     the_ycopy = h;
     unused_global = DAT_0069743c;

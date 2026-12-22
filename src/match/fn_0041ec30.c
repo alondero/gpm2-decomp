@@ -26,7 +26,7 @@ extern char DAT_00715dfc;
 extern unsigned char *PTR_s_Fair_0071cd30;
 extern unsigned char *PTR_s_xxxxxxxxxx_007160f0;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
-int FUN_0041d4d0(int param_1, unsigned int param_2);
+int team_with_next_staff(int kind, unsigned int person);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int strcpy();
 
@@ -76,7 +76,7 @@ void FUN_0041ec30(int param_1, int redraw)
             this_color = 0xdc;
         }
         else {
-            if (FUN_0041d4d0((int)staff_kind, the_row) != 0xe) {
+            if (team_with_next_staff((int)staff_kind, the_row) != 0xe) {
                 this_color = 100;
             }
             else {

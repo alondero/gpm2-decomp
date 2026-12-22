@@ -5,7 +5,7 @@
 
 extern unsigned int testing_car;
 int FUN_004fb150(int redraw);
-int FUN_00516ca0(int record);
+int reset_tyre_pressure(int car);
 
 void FUN_004fb070(char param_1)
 {
@@ -19,7 +19,7 @@ void FUN_004fb070(char param_1)
             cars[testing_car].tyres[0].compound = 6;
         }
         cars[testing_car].tyre_set = 0;
-        FUN_00516ca0(testing_car);
+        reset_tyre_pressure(testing_car);
     }
     FUN_004fb150(1);
 }

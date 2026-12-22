@@ -23,7 +23,7 @@ extern char staff_kind;
 extern int main_window;
 extern int app_instance;
 extern int count_assistants();
-extern int FUN_0041fa00();
+extern int invent_replacement();
 extern int hire_assistant();
 extern int find_designer();
 extern int find_engineer();
@@ -254,7 +254,7 @@ void FUN_004c9e00(void)
             if (*(int *)(_f.local_670 + _f.team * 4) != -1) {
                 if (*(int *)(_f.local_800 + _f.team * 4) == -1) {
                     staff_kind = 4;
-                    FUN_0041fa00();
+                    invent_replacement();
                     _f.local_7c8 = hire_assistant(4, 0);
                     FUN_004cce10(_f.team, 4, _f.local_7c8);
                 }
@@ -266,7 +266,7 @@ void FUN_004c9e00(void)
             if (*(int *)(_f.local_498 + _f.team * 4) != -1) {
                 if (*(int *)(_f.local_6a8 + _f.team * 4) == -1) {
                     staff_kind = 5;
-                    FUN_0041fa00();
+                    invent_replacement();
                     _f.local_7c8 = hire_assistant(staff_kind, 0);
                     FUN_004cce10(_f.team, 5, _f.local_7c8);
                 }
@@ -278,7 +278,7 @@ void FUN_004c9e00(void)
             if (*(int *)(_f.local_634 + _f.team * 4) != -1) {
                 if (*(int *)(_f.local_700 + _f.team * 4) == -1) {
                     staff_kind = 6;
-                    FUN_0041fa00();
+                    invent_replacement();
                     _f.local_7c8 = hire_assistant(6, 0);
                     FUN_004cce10(_f.team, 6, _f.local_7c8);
                 }
@@ -290,7 +290,7 @@ void FUN_004c9e00(void)
             if (*(int *)(_f.local_7bc + _f.team * 4) != -1) {
                 if (*(int *)(_f.local_5fc + _f.team * 4) == -1) {
                     staff_kind = 7;
-                    FUN_0041fa00();
+                    invent_replacement();
                     _f.local_7c8 = hire_assistant(7, 0);
                     FUN_004cce10(_f.team, 7, _f.local_7c8);
                 }

@@ -7,7 +7,7 @@
 extern int DAT_006909fc;
 extern int DAT_00690a00;
 extern int DAT_00690a08;
-extern int DAT_00692f6c;
+extern int toolbar_pictures;
 extern int DAT_00695ef0;
 extern int DAT_00695f00;
 extern int DAT_00695f04;
@@ -56,5 +56,5 @@ void restore_window(int window)
     memcpy((int)&page_controls[0], (int)(windows[window].controls), 0x2f80);
     memcpy((int)&DAT_00692f30, (int)(windows[window].field_2fdc), 0x32);
     memcpy((int)&page_text, (int)(windows[window].text), 0x251c);
-    DAT_00692f6c = windows[window].field_552a;
+    toolbar_pictures = windows[window].field_552a;
 }

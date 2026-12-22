@@ -8,7 +8,7 @@ extern short page_context;
 extern int DAT_006909e0;
 extern int page_choice_3;
 extern char newest_legal_part[];
-extern char DAT_006b9560[];
+extern char tick_cross_pictures[];
 extern short player_team;
 extern int graphics_buffer;
 extern char team_bar_shown;
@@ -18,7 +18,7 @@ extern int load_file();
 extern int load_file_block();
 extern int draw_bevel();
 extern int draw_picture();
-extern int FUN_00409670();
+extern int draw_see_through_picture();
 extern int load_backdrop();
 extern int FUN_0045b1e0();
 extern int sprintf();
@@ -27,7 +27,7 @@ void draw_part_shelf_panel(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_84;
+        int shade;
         int local_80;
         int local_7c;
         int part;
@@ -154,15 +154,15 @@ void draw_part_shelf_panel(void)
         if (parts[(page_choice_3 << 4) + _f.part].cost >= 0 && *(unsigned char *)(_f.part_owned) != 0x10) {
             if (((&DAT_006909e0)[0] + 0) == _f.part) {
                 _f.local_74 = 0xb;
-                _f.local_84 = 0;
+                _f.shade = 0;
             }
             else {
                 _f.local_74 = 0xa;
-                _f.local_84 = 0x700;
+                _f.shade = 0x700;
             }
             _f.top = *(unsigned char *)((char *)&_f.local_58 + _f.part) + ((int *)DAT_007176c8)[_f.part >> 2];
             _f.left = *(unsigned char *)((char *)&_f.local_48 + _f.part) + (_f.part & 3) * 0x45 + 0xb6;
-            FUN_00409670(_f.local_7c * 2, _f.left, _f.top, 0x3c, 0x2c, graphics_buffer, _f.local_84);
+            draw_see_through_picture(_f.local_7c * 2, _f.left, _f.top, 0x3c, 0x2c, graphics_buffer, _f.shade);
             draw_bevel(_f.left, _f.top, _f.left + 0x3c, _f.top + 0x2c, _f.local_74, _f.local_74, 0);
         }
         _f.part_owned++;
@@ -175,7 +175,7 @@ void draw_part_shelf_panel(void)
         if (parts[(page_choice_3 << 4) + _f.part].cost >= 0 && teams[player_team].part_owned[page_choice_3][_f.part] != 0x10 && *(char *)(newest_legal_part + page_choice_3) < _f.part) {
             _f.left = *(unsigned char *)((char *)&_f.local_48 + _f.part) + (_f.part & 3) * 0x45 + 0xb6;
             _f.top = *(unsigned char *)((char *)&_f.local_58 + _f.part) + ((int *)DAT_007176c8)[_f.part >> 2];
-            draw_picture(2, _f.left + 0xf, _f.top + 9, 0x28, 0x24, (int)DAT_006b9560);
+            draw_picture(2, _f.left + 0xf, _f.top + 9, 0x28, 0x24, (int)tick_cross_pictures);
         }
     }
     FUN_0045b1e0(0, 0);

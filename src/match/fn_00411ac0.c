@@ -5,9 +5,9 @@
 #include <windows.h>
 
 extern unsigned int network_mode;
-extern unsigned char DAT_006dc700;
+extern unsigned char menus_are_on;
 extern unsigned int main_window;
-extern unsigned int DAT_0071b944;
+extern unsigned int link_is_blocked;
 int FUN_004103e0(void);
 int FUN_004118c0(int param_1);
 int play_silence(void);
@@ -17,7 +17,7 @@ void FUN_00411ac0(void)
 {
     if (FUN_004103e0() == 1) {
         play_silence();
-        if ((DAT_0071b944 == 0) && (network_mode == 1)) {
+        if ((link_is_blocked == 0) && (network_mode == 1)) {
             DestroyWindow(main_window);
         }
         else if (network_mode != 0) {
@@ -29,6 +29,6 @@ void FUN_00411ac0(void)
         }
     }
     else {
-        DAT_006dc700 = 1;
+        menus_are_on = 1;
     }
 }

@@ -8,7 +8,7 @@
 #include "control.h"
 #include "driver.h"
 
-extern unsigned int DAT_006b7580;
+extern unsigned int marked_driver_row;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -40,7 +40,7 @@ void FUN_0042a680(int redraw)
 
     the_row = 0;
     draw_box(0x24, 0x143, 0x108, 0x5f, 0);
-    the_row = panel_controls[DAT_006b7580].value;
+    the_row = panel_controls[marked_driver_row].value;
     the_base = (int)&drivers[the_row];
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x268a, &text_buffer, 0xff);

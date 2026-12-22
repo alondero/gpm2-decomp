@@ -7,7 +7,7 @@ extern char text_buffer[];
 extern int app_instance;
 extern int panel_flags;
 extern char DAT_00716258;
-extern char DAT_0071625a;
+extern char time_limit_minutes;
 extern char DAT_00717338[];
 extern char DAT_0071733c[];
 extern int open_panel();
@@ -44,12 +44,12 @@ int show_time_control_panel(void)
     add_panel_text_field(0x8c, 0x46, 0xb4, 0x58, 0, 2, (int)this_text, 0);
     add_panel_hotspot(0, 0xe6, 0x46, 0x78, 0x14);
     add_panel_hotspot(0, 0xe6, 0x5f, 0x78, 0x14);
-    sprintf((int)this_text, (int)DAT_0071733c, DAT_0071625a);
+    sprintf((int)this_text, (int)DAT_0071733c, time_limit_minutes);
     add_panel_text_field(0x159, 0x46, 0x181, 0x58, 0, 2, (int)this_text, 0);
     if (DAT_00716258 == 0) {
         disable_control(3);
     }
-    if (DAT_0071625a == 0) {
+    if (time_limit_minutes == 0) {
         disable_control(6);
     }
     show_panel(0);

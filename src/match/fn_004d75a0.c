@@ -22,7 +22,7 @@ extern int active_control;
 int advance_game(char key);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int icon_bar_action(void);
-int FUN_004d71a0(void);
+int leave_office_pages(void);
 int show_mail_list_page(void);
 int show_mail_message_page(void);
 int FUN_004de500(int team, int kind);
@@ -54,7 +54,7 @@ void mail_list_page_action(void)
         }
         break;
     case 2:
-        FUN_004d71a0();
+        leave_office_pages();
         break;
     default:
         if (ui_mode == '\n') {

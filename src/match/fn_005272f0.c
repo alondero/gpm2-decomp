@@ -24,7 +24,7 @@ int restore_window(int window);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int draw_pit_stops_page(void);
 int show_car_out_panel(void);
-unsigned int FUN_00528050(void);
+unsigned int cars_out_waiting(void);
 int memcpy();
 int strcpy();
 int strlen();
@@ -42,7 +42,7 @@ void FUN_005272f0(void)
         int local_8;
     } f;
 
-    f.local_8 = FUN_00528050();
+    f.local_8 = cars_out_waiting();
     if (((f.local_8 == 0) || (race_view_on == 0))) goto function_end;
     if ((((int)DAT_00695f00 == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page))) goto function_end;
     {

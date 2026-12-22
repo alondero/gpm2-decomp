@@ -16,11 +16,11 @@ extern unsigned char text_buffer;
 extern int app_instance;
 extern int network_game;
 extern char s__s____s_00717488[];
-int FUN_00509ad0(LPARAM lparam);
+int log_link_text(LPARAM text);
 int memset();
 int sprintf();
 
-void FUN_0044c070(void)
+void log_players(void)
 {
     int text;
 
@@ -31,7 +31,7 @@ void FUN_0044c070(void)
 
     LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
     text = (int)&text_buffer;
-    FUN_00509ad0(text);
+    log_link_text(text);
     for (team = 0; team < (&network_players)[0]; team = team + 1) {
         mm = 200;
         (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)network_game + 0x54))
@@ -39,8 +39,8 @@ void FUN_0044c070(void)
             &mm);
         sprintf(lparam_2, s__s____s_00717488, ww[2],
             &team_names + (unsigned int)teams[team].name * 0x14);
-        FUN_00509ad0(lparam_2);
+        log_link_text(lparam_2);
     }
     memset(lparam_2, 0x2d, 199);
-    FUN_00509ad0(lparam_2);
+    log_link_text(lparam_2);
 }

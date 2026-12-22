@@ -9,12 +9,12 @@ extern int FUN_004ed9a0();
 extern int FUN_004edb60();
 extern int FUN_004edb80();
 
-int FUN_004edd70(int param_1, int param_2)
+int FUN_004edd70(int buffer, int param_2)
 {
     int i;
     int local_1;
 
-    for (i = 0; *(short *)(param_1 + 6) > i; i++) {
+    for (i = 0; *(short *)(buffer + 6) > i; i++) {
         local_1 = param_2;
         param_2 += *(int *)(local_1);
         switch (*(unsigned short *)(local_1 + 4)) {

@@ -10,13 +10,13 @@ extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int strcpy();
 
-void FUN_0043d6a0(int param_1, char *text)
+void currency_name(int currency, char *text)
 {
     int this_text;
     int the_text;
     int text_2;
 
-    switch (param_1) {
+    switch (currency) {
     case 0:
         LoadStringA(app_instance, 0x1180, &text_buffer, 0xff);
         this_text = (int)&text_buffer;

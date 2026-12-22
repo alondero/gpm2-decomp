@@ -11,7 +11,7 @@ int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);
 int icon_bar_action(void);
 int show_high_scores_page(void);
-int FUN_004e8400(void);
+int leave_results_pages(void);
 
 void past_winners_page_action(void)
 {
@@ -22,7 +22,7 @@ void past_winners_page_action(void)
         }
         break;
     case 1:
-        FUN_004e8400();
+        leave_results_pages();
         break;
     case 2:
         show_high_scores_page();

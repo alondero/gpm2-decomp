@@ -24,7 +24,7 @@ extern unsigned char DAT_006e8f00;
 extern unsigned int main_window;
 extern unsigned int memory_dc;
 extern unsigned char DAT_00715004;
-extern unsigned int DAT_00717604;
+extern unsigned int old_bitmap;
 extern unsigned int _DAT_006dc710;
 extern char s_APPICON_007150f8[];
 extern char s_Grand_Prix_Manager_2_00715030[];
@@ -121,7 +121,7 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *tex
     ShowWindow(main_window, param_3);
     memory_dc = FUN_0044dfc0();
     DAT_006dfa20 = memory_dc;
-    f.object = SelectObject(memory_dc, DAT_00717604);
+    f.object = SelectObject(memory_dc, old_bitmap);
     SelectObject(memory_dc, f.object);
     framebuffer = WinGGetDIBPointer(f.object, &DAT_006e8f00);
     DAT_0058aa10 = framebuffer;

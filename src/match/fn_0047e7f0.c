@@ -3,7 +3,7 @@
 
 #include "sponsor.h"
 
-extern unsigned int DAT_006b742c;
+extern unsigned int letter_y;
 extern unsigned int sponsor_order;
 
 void sort_sponsors(void)
@@ -23,7 +23,7 @@ void sort_sponsors(void)
             if (sponsors[(&sponsor_order)[i]].wealth == j) {
                 local_1 = (&sponsor_order)[i];
                 for (k = i + 1; local_8 >= k; k = k + 1) {
-                    (&DAT_006b742c)[k] = (&sponsor_order)[k];
+                    (&letter_y)[k] = (&sponsor_order)[k];
                 }
                 (&sponsor_order)[local_8] = local_1;
                 local_8 = local_8 - 1;

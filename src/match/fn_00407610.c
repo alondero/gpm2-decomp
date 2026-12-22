@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00407610.
 
 extern char text_colour;
-extern short DAT_00716250;
+extern short currency_choice;
 int draw_grouped_number(long number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 
@@ -14,10 +14,10 @@ void FUN_00407610(int number, unsigned int x, unsigned int y, unsigned int font)
     text[0] = 0x24;
     text[1] = 0;
     old_colour = text_colour;
-    if (DAT_00716250 == 1) {
+    if (currency_choice == 1) {
         text[0] = 0x7b;
     }
-    else if (DAT_00716250 == 2) {
+    else if (currency_choice == 2) {
         text[0] = 0x7c;
     }
     x = draw_text(text, x, y, font) + 5;

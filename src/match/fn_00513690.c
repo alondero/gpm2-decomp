@@ -15,7 +15,7 @@
 extern int unused_0;
 extern unsigned int DAT_0054dfc0;
 extern unsigned int network_mode;
-extern unsigned short DAT_0061b262;
+extern unsigned short race_screen;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char session_started;
@@ -60,7 +60,7 @@ int disable_control(int control);
 int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int activate_window(int window);
 int store_window(int window, unsigned int handle);
-int FUN_004f8bf0(void);
+int lower_windows_count(void);
 int stop_waiting_cursor(void);
 int FUN_005134f0(int player, int slot);
 int draw_pit_stops_page(void);
@@ -92,9 +92,9 @@ void show_pit_stops_page(void)
         remove_system_menu();
     }
     stop_waiting_cursor();
-    FUN_004f8bf0();
+    lower_windows_count();
     activate_window(0);
-    DAT_0061b262 = 3;
+    race_screen = 3;
     load_backdrop(s_dumgame_pcx_0071bf10, 0x104);
     load_team_logo();
     control_pictures = graphics_buffer;

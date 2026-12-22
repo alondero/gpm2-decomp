@@ -20,10 +20,10 @@ extern char DAT_007179fc[];
 extern int close_panel();
 extern int draw_team_bar();
 extern int show_message();
-extern int FUN_00454370();
+extern int draw_car_name_button();
 extern int draw_mechanics_bar();
 extern int FUN_0045fc30();
-extern int FUN_0046d070();
+extern int send_car_setup();
 extern int reload_part_pictures();
 extern int save_or_load();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -64,7 +64,7 @@ void copy_plans_panel_action(void)
     }
     switch (control_a) {
     case 0:
-        FUN_00454370(1);
+        draw_car_name_button(1);
         break;
     case 1:
         count_9 = 0;
@@ -171,7 +171,7 @@ void copy_plans_panel_action(void)
         }
         else {
             if (network_mode != 0) {
-                FUN_0046d070(0xfe, page_choice_1, page_choice_2);
+                send_car_setup(0xfe, page_choice_1, page_choice_2);
             }
             local_14 = 1;
         }

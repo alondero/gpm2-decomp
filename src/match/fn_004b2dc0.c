@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-void FUN_004b2dc0(char *sound)
+void play_system_sound(char *sound)
 {
     sndPlaySoundA(sound, 3);
 }

@@ -4,7 +4,7 @@
 unsigned int raised_price(unsigned int price, int percent, unsigned int step);
 unsigned int discounted_price(unsigned int price, int discount, unsigned int step);
 
-unsigned int FUN_004f1dc0(unsigned int price, int percent, unsigned int step)
+unsigned int change_price(unsigned int price, int percent, unsigned int step)
 {
     if (percent >= 0) {
         price = raised_price(price, percent, step);

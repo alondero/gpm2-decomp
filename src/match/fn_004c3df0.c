@@ -10,7 +10,7 @@ extern int DAT_005ca004;
 extern unsigned char event_count;
 extern int DAT_005ca00c;
 extern unsigned char event_index;
-extern int DAT_005ca098;
+extern int events_to_run;
 extern short page_context;
 extern int page_choice_1;
 extern char race_index[];
@@ -33,8 +33,8 @@ extern int start_time_limit();
 extern int show_engine_contract_page();
 extern int show_finance_page();
 extern int add_to_ledger();
-extern int FUN_004a3d60();
-extern int FUN_004a3d80();
+extern int announce_next_race();
+extern int go_to_race();
 extern int save_or_load();
 extern int play_music();
 extern int FUN_004bc0b0();
@@ -115,7 +115,7 @@ void next_event(void)
                 }
                 else {
                     if (find_ended_team() == -1) {
-                        FUN_004a3d60();
+                        announce_next_race();
                     }
                 }
                 if (network_mode != 0) {
@@ -138,7 +138,7 @@ void next_event(void)
         case 2:
             load_icon_bar();
             page_choice_1 = 0;
-            FUN_004a3d80();
+            go_to_race();
             break;
         }
     }
@@ -379,7 +379,7 @@ void next_event(void)
             }
             break;
         }
-        DAT_005ca098++;
+        events_to_run++;
         if (local_8 == 1) {
             next_event();
         }

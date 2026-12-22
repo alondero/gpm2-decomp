@@ -7,7 +7,7 @@ extern short DAT_006ba6ec;
 extern short DAT_006ba6ee;
 int save_or_restore_area(int x, int y, int width, int height, unsigned char flags);
 
-void FUN_0040adf0(void)
+void restore_menu_area(void)
 {
     if (DAT_006ba6e8 >= 0) {
         save_or_restore_area((int)DAT_006ba6e8, (int)DAT_006ba6ea, (int)DAT_006ba6ec - (int)DAT_006ba6e8,

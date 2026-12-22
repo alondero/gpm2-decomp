@@ -10,7 +10,7 @@ int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);
 int icon_bar_action(void);
-int FUN_004d71a0(void);
+int leave_office_pages(void);
 
 void rules_page_action(void)
 {
@@ -19,7 +19,7 @@ void rules_page_action(void)
         advance_game(0);
         break;
     case 1:
-        FUN_004d71a0();
+        leave_office_pages();
         break;
     case 2:
         if (teams[0].scenario != 0) {

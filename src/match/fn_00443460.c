@@ -4,11 +4,11 @@
 #include "track.h"
 #include "team.h"
 
-extern int DAT_00589fdc;
+extern int setup_is_for_testing;
 extern short page_context;
 extern int DAT_0066d1a4;
-extern unsigned char DAT_006973d8;
-extern char DAT_006973d9;
+extern unsigned char chosen_circuit;
+extern char chosen_country;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char DAT_006b6604[];
@@ -19,11 +19,11 @@ extern int main_window;
 extern int app_instance;
 extern int active_control;
 extern int draw_page_background();
-extern int FUN_0043cc80();
+extern int restart_teams_panel();
 extern int FUN_004428c0();
 extern int FUN_00442a60();
-extern int FUN_00443160();
-extern int FUN_00443f30();
+extern int cost_of_testing();
+extern int return_to_teams_panel();
 extern int show_area();
 extern int show_message();
 extern int load_car_setup_page();
@@ -49,27 +49,27 @@ void choose_circuit_page_action(void)
     int local_12;
     char text_9[200];
 
-    local_12 = DAT_006973d8;
+    local_12 = chosen_circuit;
     local_8 = local_12 % 5 * 0x51 + 0x21;
     local_9 = (local_12 / 5 & 3) * 0x64 + 0x32;
     switch (active_control) {
         return;
     case 1:
         if (page_context == 0) {
-            teams[page_choice_1].home_circuit = (char)DAT_006973d8;
-            teams[page_choice_1].home_country = DAT_006973d9;
+            teams[page_choice_1].home_circuit = (char)chosen_circuit;
+            teams[page_choice_1].home_country = chosen_country;
         }
         else {
-            this_amount = FUN_00443160(player_team, DAT_006973d8);
+            this_amount = cost_of_testing(player_team, chosen_circuit);
             if ((unsigned int)teams[player_team].cash >= this_amount) {
                 LoadStringA(app_instance, 0x1da6, (int)text_buffer, 0xff);
                 format_6 = (int)text_buffer;
-                sprintf((int)text_9, format_6, (int)(tracks[DAT_006973d8].name), money_text(this_amount), money_text_2(0x7d0));
+                sprintf((int)text_9, format_6, (int)(tracks[chosen_circuit].name), money_text(this_amount), money_text_2(0x7d0));
                 LoadStringA(app_instance, 0x1d9c, (int)title_buffer, 0xff);
                 title_3 = (int)title_buffer;
                 if (show_message(main_window, (int)text_9, title_3, 4) == 6) {
-                    book_payment(player_team, 0x15, FUN_00443160(player_team, DAT_006973d8));
-                    FUN_00518d50(1, DAT_006973d8);
+                    book_payment(player_team, 0x15, cost_of_testing(player_team, chosen_circuit));
+                    FUN_00518d50(1, chosen_circuit);
                 }
             }
             else {
@@ -86,16 +86,16 @@ void choose_circuit_page_action(void)
         if (page_context == 0) {
             draw_page_background(0x63);
             if (page_choice_2 == 0) {
-                FUN_0043cc80();
+                restart_teams_panel();
             }
             else {
-                FUN_00443f30();
+                return_to_teams_panel();
             }
         }
         else {
             if (DAT_0066d1a4 == 1) {
                 page_context = 0;
-                DAT_00589fdc = 0;
+                setup_is_for_testing = 0;
                 load_car_setup_page();
             }
             else {
@@ -113,8 +113,8 @@ void choose_circuit_page_action(void)
             return;
         }
         restore_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
-        DAT_006973d8 = active_control - 3;
-        DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
+        chosen_circuit = active_control - 3;
+        chosen_country = *(char *)(DAT_006b6604 + chosen_circuit * 0x94);
         FUN_004428c0(1);
         show_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
         return;

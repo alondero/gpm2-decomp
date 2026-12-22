@@ -6,8 +6,8 @@
 #include "control.h"
 
 extern int unused_0;
-extern unsigned char DAT_00690a04;
-int FUN_00451200(int param_1);
+extern unsigned char page_has_icon_bar;
+int icon_bar_choice(int icon);
 
 void FUN_004088f0(unsigned int param_1, unsigned int param_2)
 {
@@ -16,7 +16,7 @@ void FUN_004088f0(unsigned int param_1, unsigned int param_2)
 
     control = 0;
     local_8 = 0x70;
-    if (DAT_00690a04 != 0) {
+    if (page_has_icon_bar != 0) {
     scan:
         control = control + 1;
         if (page_controls[control].value < 100) goto scan;
@@ -25,7 +25,7 @@ void FUN_004088f0(unsigned int param_1, unsigned int param_2)
             local_8 = local_8 + 1;
         }
         if ((param_2 == local_8) && (200 < page_controls[control].value)) {
-            FUN_00451200(page_controls[control].value - 200);
+            icon_bar_choice(page_controls[control].value - 200);
         }
     }
 }

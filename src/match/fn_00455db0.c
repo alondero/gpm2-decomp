@@ -16,7 +16,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_00455db0(int redraw)
+void draw_gear_ratios(int redraw)
 {
     struct {
         int text;

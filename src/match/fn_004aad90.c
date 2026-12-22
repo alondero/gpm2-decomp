@@ -9,7 +9,7 @@
 typedef struct { unsigned char b[26]; } _copy_26;
 #pragma pack(pop)
 
-unsigned int * FUN_004aad90(unsigned int *param_1)
+unsigned int * slowest_allowed_time(unsigned int *result)
 {
 #pragma pack(push, 1)
     struct {
@@ -28,6 +28,6 @@ unsigned int * FUN_004aad90(unsigned int *param_1)
     _f.local_1c = (short)((unsigned int)_f.local_8 / 60000);
     _f.local_1a = (short)((unsigned int)_f.local_8 / 1000 - _f.local_1c * 0x3c);
     _f.local_18 = (short)((unsigned int)_f.local_8 % 1000);
-    *(_copy_26 *)(param_1) = *(_copy_26 *)(_f.local_24);
-    return param_1;
+    *(_copy_26 *)(result) = *(_copy_26 *)(_f.local_24);
+    return result;
 }

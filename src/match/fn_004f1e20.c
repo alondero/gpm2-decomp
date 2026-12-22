@@ -18,7 +18,7 @@ int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned char * money_text(unsigned int amount);
-unsigned int FUN_004f2010(int param_1, int param_2);
+unsigned int spares_price(int supplier, int races);
 int atoi();
 int sprintf();
 
@@ -31,7 +31,7 @@ void FUN_004f1e20(int redraw)
     if (redraw != 0) {
         shade_area(panel_x + 0x12, panel_y + 0xab, 0xc3, 0x10, 0x700);
     }
-    value_2 = FUN_004f2010(page_choice_2, atoi(&(&panel_text)[200]));
+    value_2 = spares_price(page_choice_2, atoi(&(&panel_text)[200]));
     LoadStringA(app_instance, 0x3aa7, &text_buffer, 0xff);
     the_hidden = (int)&text_buffer;
     sprintf(the_buffer, the_hidden, money_text(value_2));

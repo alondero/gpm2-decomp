@@ -7,7 +7,7 @@
 extern int sponsor_order;
 extern char staff_kind;
 
-void FUN_0041e2a0(void)
+void find_salary_ranges(void)
 {
     int this_min1;
     int out_2;

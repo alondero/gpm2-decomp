@@ -7,19 +7,19 @@
 
 extern int network_players;
 extern int DAT_00638ba8;
-extern char DAT_00646057[];
-extern char DAT_00646670[];
+extern char player_focus_cars[];
+extern char lap_positions[];
 extern char car_incident[];
 extern char DAT_00651254[];
 extern char DAT_00651258[];
 extern char DAT_0065125a[];
 extern char DAT_0065125c[];
 extern char laps_to_run;
-extern char DAT_0066e4e0[];
+extern char coverage_flags[];
 extern char DAT_0066e540[];
 extern char fastest_pit_times[];
 extern int send_packet();
-extern int FUN_00526e60();
+extern int choose_race_drivers();
 extern int memcpy();
 
 void FUN_00531c30(int target, int team, int param_3)
@@ -46,7 +46,7 @@ void FUN_00531c30(int target, int team, int param_3)
     _f.local_328 = param_3 % 3;
     for (_f.target_2 = 0; ((&network_players)[0] + 0) > _f.target_2; _f.target_2++) {
         _f.target = (char)target;
-        _f.car = *(unsigned char *)(DAT_00646057 + _f.target_2);
+        _f.car = *(unsigned char *)(player_focus_cars + _f.target_2);
         if (((&target)[0] + 0) == _f.target_2) {
             _f.car = param_3;
         }
@@ -136,7 +136,7 @@ void FUN_00531c30(int target, int team, int param_3)
         case 5:
             _f.lap = cars[_f.car].lap;
             _f.lap_2 = cars[_f.car].lap;
-            memcpy((int)&_f.buffer_2, (int)(DAT_00646670 + _f.car * 0x5a), _f.lap);
+            memcpy((int)&_f.buffer_2, (int)(lap_positions + _f.car * 0x5a), _f.lap);
             _f.data = (int)&_f.target;
             _f.lap += 3;
             break;
@@ -205,10 +205,10 @@ void FUN_00531c30(int target, int team, int param_3)
             _f.lap = 0x310;
             break;
         case 0xa:
-            FUN_00526e60();
-            _f.data = (int)DAT_0066e4e0;
+            choose_race_drivers();
+            _f.data = (int)coverage_flags;
             _f.buffer = (int)&_f.lap_2;
-            memcpy(_f.buffer, (int)DAT_0066e4e0, 0x27);
+            memcpy(_f.buffer, (int)coverage_flags, 0x27);
             _f.lap = 0x29;
             _f.target = 0x78;
             break;

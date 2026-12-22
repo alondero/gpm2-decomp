@@ -3,7 +3,7 @@
 
 typedef int code();
 
-extern unsigned int DAT_0054df34;
+extern unsigned int prefers_two_cars_page;
 extern unsigned int network_player;
 extern int network_players;
 extern unsigned int network_mode;
@@ -22,7 +22,7 @@ int show_race_page(void);
 int change_screen(code *param_1, int param_2);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int open_two_cars_page(void);
-int FUN_00531520(int record);
+int send_team_cars(int team);
 int FUN_00531890(int param_1, unsigned int target);
 int set_window_title(int mode);
 
@@ -31,14 +31,14 @@ void open_race_page(void)
     int the_values[5];
     int this_loop;
 
-    if (DAT_0054df34 != 0) {
+    if (prefers_two_cars_page != 0) {
         open_two_cars_page();
     }
     else {
         if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
             the_values[0] = 0;
             for (this_loop = 1; network_players > this_loop; this_loop = this_loop + 1) {
-                FUN_00531520(this_loop);
+                send_team_cars(this_loop);
                 FUN_00531890(2, this_loop, 0);
                 the_values[1] = (int)*(short *)(this_loop * 0x1212 + 0xc + DAT_00638ba8);
                 the_values[2] = (int)*(short *)((this_loop * 3 + 1) * 0x606 + 0xc + DAT_00638ba8);

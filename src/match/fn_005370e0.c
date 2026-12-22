@@ -17,11 +17,11 @@ extern int DAT_0054b980;
 extern int teams_topic;
 extern char computer_name[];
 extern int DAT_0054cc14;
-extern char DAT_0054cc30;
+extern char dde_dialog_result;
 extern int packet_topic;
 extern int DAT_0054ce7c;
 extern char DAT_0054cf80[];
-extern int DAT_0054df30;
+extern int here_we_go_topic;
 extern char link_choice[];
 extern char text_buffer[];
 extern int app_instance;
@@ -120,11 +120,11 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
                 SetWindowTextA(handle, (int)DAT_0054b850);
                 strcpy((int)(link_choice + 0xfc), (int)DAT_0054b960);
                 DAT_0071c8d8 = 3;
-                DAT_0054cc30 = 1;
+                dde_dialog_result = 1;
                 DdeClientTransaction((int)computer_name, lstrlenA((int)computer_name) + 1, dde_conversation, DAT_0054cc14, 1, 0x4090, -1, 0);
                 DdeClientTransaction(0, 0, dde_conversation, packet_topic, 1, 0x1038, -1, 0);
                 DdeClientTransaction(0, 0, dde_conversation, teams_topic, 1, 0x1038, -1, 0);
-                DdeClientTransaction(0, 0, dde_conversation, DAT_0054df30, 1, 0x1038, -1, 0);
+                DdeClientTransaction(0, 0, dde_conversation, here_we_go_topic, 1, 0x1038, -1, 0);
                 DdeClientTransaction(0, 0, dde_conversation, DAT_0054a890, 1, 0x20b0, -1, 0);
                 EndDialog(handle, 0);
                 DAT_0054b980 = (int)DAT_00536360;
@@ -133,7 +133,7 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
             return 0;
         case 2:
             EndDialog(handle, 0);
-            DAT_0054cc30 = 0;
+            dde_dialog_result = 0;
             return 0;
         }
         break;

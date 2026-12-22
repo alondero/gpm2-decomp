@@ -13,18 +13,18 @@ extern int main_window;
 extern int app_instance;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_car_design_page(void);
-int FUN_00475730(void);
+int load_research_pictures(void);
 int show_acquire_technology_page(void);
 int FUN_00477e70(void);
 
-void FUN_00475820(int param_1)
+void FUN_00475820(int icon)
 {
     int the_title;
     int text;
 
     text_colour = 0xb;
-    FUN_00475730();
-    switch (param_1) {
+    load_research_pictures();
+    switch (icon) {
     case 0:
         FUN_00477e70();
         break;

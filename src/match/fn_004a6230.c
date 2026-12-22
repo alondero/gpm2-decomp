@@ -6,7 +6,7 @@ int draw_text();
 int text_width(int text, unsigned int font);
 int format_money(char currency, char *text, char *prefix, unsigned int amount);
 
-void FUN_004a6230(unsigned int prefix, unsigned int amount, int right, unsigned int y,
+void draw_money_right(unsigned int prefix, unsigned int amount, int right, unsigned int y,
     unsigned int font)
 {
     unsigned char text [120];

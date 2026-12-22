@@ -2,15 +2,15 @@
 // Oracle function at virtual address 0x00475710.
 
 void show_main_page();
-void FUN_00475730();
-void FUN_004757b0();
+void load_research_pictures();
+void leave_research_pages();
 
 void FUN_00475710()
 {
     show_main_page();
     goto done;
-    FUN_00475730();
-    FUN_004757b0();
+    load_research_pictures();
+    leave_research_pages();
 done:
     ;
 }

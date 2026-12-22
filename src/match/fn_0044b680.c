@@ -13,16 +13,16 @@ extern int panel_control;
 extern int active_control;
 extern int close_panel();
 extern int show_career_options_page();
-extern int FUN_00446ac0();
+extern int draw_wide_button();
 extern int show_link_play_panel();
 extern int FUN_0044b490();
 extern int FUN_0044b5d0();
 extern int show_link_team_selection_panel();
-extern int FUN_004fce80();
+extern int use_game_link_handlers();
 extern int FUN_005030d0();
 extern int FUN_00503700();
 extern int FUN_00504470();
-extern int FUN_00504ca0();
+extern int tell_players_leaving();
 extern int create_chat_window();
 extern int FUN_00533ff0();
 
@@ -107,15 +107,15 @@ void FUN_0044b680(void)
             break;
         case 2:
             link_choice = 2;
-            FUN_004fce80();
+            use_game_link_handlers();
             local_8 = FUN_00533ff0();
             switch (local_8) {
             case 3:
-                FUN_00504ca0();
+                tell_players_leaving();
                 show_career_options_page();
                 break;
             case 0:
-                FUN_00504ca0();
+                tell_players_leaving();
                 break;
             case 1:
             case 2:
@@ -151,8 +151,8 @@ void FUN_0044b680(void)
         if (panel_control - 2 != page_choice_1) {
             local_8 = page_choice_1;
             page_choice_1 = panel_control - 2;
-            FUN_00446ac0(panel_controls[local_8 + 2].left, (local_8 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, local_8 - 1, 1);
-            FUN_00446ac0(panel_controls[page_choice_1 + 2].left, (page_choice_1 - 1) * 0x1e + panel_y + 0x20, 3, 1, 0x3a9a, page_choice_1 - 1, 1);
+            draw_wide_button(panel_controls[local_8 + 2].left, (local_8 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, local_8 - 1, 1);
+            draw_wide_button(panel_controls[page_choice_1 + 2].left, (page_choice_1 - 1) * 0x1e + panel_y + 0x20, 3, 1, 0x3a9a, page_choice_1 - 1, 1);
             FUN_0044b5d0(1);
             FUN_0044b490(1);
         }

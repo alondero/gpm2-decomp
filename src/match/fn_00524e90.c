@@ -6,7 +6,7 @@ extern char ui_mode;
 extern int panel_flags;
 extern int active_control;
 void FUN_00524f00();
-void FUN_005250c0();
+void refresh_editor_positions();
 
 void track_edit_page_action()
 {
@@ -20,7 +20,7 @@ void track_edit_page_action()
         }
         if (pp != 0) {
             FUN_00524f00(0);
-            FUN_005250c0(1);
+            refresh_editor_positions(1);
         }
     }
 }

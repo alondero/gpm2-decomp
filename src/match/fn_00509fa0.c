@@ -11,7 +11,7 @@ extern int _write();
 extern int free();
 extern int malloc();
 
-int FUN_00509fa0(int name, int text)
+int copy_file(int name, int text)
 {
     int local_8;
     int size_9;

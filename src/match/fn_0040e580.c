@@ -6,7 +6,7 @@ extern char advice_options_panel_action[];
 extern unsigned short game_options;
 extern char text_buffer[];
 extern int app_instance;
-extern int DAT_00716122;
+extern int advice_seen;
 extern int DAT_00716126;
 extern int DAT_0071612a;
 extern int DAT_0071612e;
@@ -28,7 +28,7 @@ void show_advice_options_panel(void)
     }
     else {
         game_options = game_options | 8;
-        DAT_00716122 = 0;
+        advice_seen = 0;
         DAT_00716126 = 0;
         DAT_0071612a = 0;
         DAT_0071612e = 0;

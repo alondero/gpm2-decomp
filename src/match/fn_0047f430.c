@@ -7,10 +7,10 @@ int FUN_0047e770(void);
 int FUN_0047e7d0(void);
 int show_sponsor_contracts_page(void);
 
-void FUN_0047f430(unsigned int param_1)
+void FUN_0047f430(unsigned int icon)
 {
     FUN_0047e770();
-    switch(param_1) {
+    switch(icon) {
     case 0:
         FUN_0047e7d0();
         break;

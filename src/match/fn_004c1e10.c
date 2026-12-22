@@ -9,7 +9,7 @@ extern short race_index;
 struct block_8 { char bytes[8]; };
 extern int find_designer();
 extern struct block_8 FUN_004c2d30();
-extern int FUN_004d14f0();
+extern int team_has_test_car();
 extern int send_mail();
 extern int rand();
 
@@ -111,7 +111,7 @@ void FUN_004c1e10(int team)
                 local_7c_a <<= 2;
                 local_20_c <<= 2;
             }
-            if (FUN_004d14f0(team) != 0) {
+            if (team_has_test_car(team) != 0) {
                 local_18_c = local_18_c * 0x69;
                 local_7c_a = local_7c_a * 0x69;
                 local_20_c = local_20_c * 0x69;

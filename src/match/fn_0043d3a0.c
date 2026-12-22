@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef strcat
 
-extern unsigned char DAT_00697439;
+extern unsigned char new_game_is_open;
 extern int page_choice_1;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
@@ -25,8 +25,8 @@ extern char s_gptmp__tm_00717048[];
 int close_panel(int flags);
 int show_main_page(void);
 int load_team_logo();
-int FUN_00430b50(void);
-int FUN_0043c3a0(void);
+int name_every_chassis(void);
+int set_up_new_game(void);
 int show_winning_points_panel(void);
 int show_customise_engine_panel(int param_1);
 int show_race_calendar_page(void);
@@ -53,11 +53,11 @@ void customise_game_panel_action(void)
     switch(panel_control) {
     case 0:
         close_panel(4);
-        FUN_00430b50();
+        name_every_chassis();
         page_background = 0xff;
         load_team_logo();
-        if (DAT_00697439 == 1) {
-            FUN_0043c3a0();
+        if (new_game_is_open == 1) {
+            set_up_new_game();
             if (show_time_control_panel() == 1) {
                 start_time_limit();
             }
@@ -68,7 +68,7 @@ void customise_game_panel_action(void)
         else {
             show_main_page();
         }
-        DAT_00697439 = 0;
+        new_game_is_open = 0;
         break;
     case 1:
         page_choice_1 = 0;

@@ -12,7 +12,7 @@ extern unsigned char *country_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_page_background(char background);
-int FUN_004428f0(int redraw);
+int draw_chosen_circuit(int redraw);
 int FUN_00443bd0(int param_1, int redraw);
 int draw_box(int x, int y, int width, int height, int style);
 char * trim_name(char *name, char *trimmed);
@@ -45,5 +45,5 @@ void draw_race_calendar_page(void)
     for (the_counter = 0; the_counter < 0x10; the_counter = the_counter + 2 - 1) {
         FUN_00443bd0(the_counter, 0);
     }
-    FUN_004428f0(1);
+    draw_chosen_circuit(1);
 }

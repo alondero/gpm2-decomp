@@ -18,7 +18,7 @@ int no_key_action(void);
 int palette_is_black(void);
 int FUN_004118c0(int param_1);
 int load_backdrop(char *name, unsigned int flags);
-int FUN_0042cc20(void);
+int reset_game_data(void);
 int show_career_options_page(void);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int resume_race_clock(void);
@@ -46,7 +46,7 @@ void FUN_004117b0(void)
             if (iVar1 != 0) {
                 fade_to_black(no_key_action);
             }
-            FUN_0042cc20();
+            reset_game_data();
             show_career_options_page();
             if (iVar1 != 0) {
                 load_backdrop(s_dumgame_pcx_00715c18, 0x104);

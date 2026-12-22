@@ -5,7 +5,7 @@ extern int DAT_0071b948;
 extern int DAT_0071b94c;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_0050a6f0()
+void stop_notice_timer()
 {
     if (DAT_0071b948 != 0) {
     }

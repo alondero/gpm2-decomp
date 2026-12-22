@@ -8,17 +8,17 @@ typedef int code();
 
 extern int network_player;
 extern int network_mode;
-extern short DAT_00651596;
-extern short DAT_00651b0c;
+extern short ticks_between_cars;
+extern short ticks_to_next_car;
 extern char target_weather;
 extern short race_view_on;
 extern unsigned short race_flags;
 extern char race_page_open;
 int no_key_action(void);
 int palette_is_black(void);
-unsigned int FUN_00487130(void);
+unsigned int compound_for_weather(void);
 int start_race_clock(void);
-int FUN_00489aa0(unsigned int seat, int team);
+int send_car_out(unsigned int seat, int team);
 int FUN_00489dd0(unsigned int seat, int team);
 int fade_to_black(code *callback);
 int show_qualifying_times_page(int busy);
@@ -37,8 +37,8 @@ void FUN_0050c600(void)
     if (palette_is_black() != 0) {
         fade_to_black(no_key_action);
     }
-    DAT_00651596 = 0x23;
-    DAT_00651b0c = DAT_00651596;
+    ticks_between_cars = 0x23;
+    ticks_to_next_car = ticks_between_cars;
     for (car = 0; car < 0x27; car = car + 1) {
         if ((teams[cars[car].team].control == 1) &&
             (cars[car].best_minutes == 9999) &&
@@ -53,12 +53,12 @@ void FUN_0050c600(void)
                 }
                 else {
                     if (!(target_weather < 2)) {
-                        FUN_0050ca80(car, FUN_00487130(), 0);
+                        FUN_0050ca80(car, compound_for_weather(), 0);
                     }
                     if (cars[car].fuel_laps < 5) {
                         cars[car].fuel_laps = 5;
                     }
-                    FUN_00489aa0(cars[car].seat,
+                    send_car_out(cars[car].seat,
                         (int)cars[car].team);
                     FUN_00489dd0(cars[car].seat,
                         (int)cars[car].team);

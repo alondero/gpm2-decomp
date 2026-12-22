@@ -11,7 +11,7 @@ extern int unused_0;
 extern unsigned int network_player;
 extern int network_mode;
 extern short page_context;
-extern unsigned int DAT_0068040c;
+extern unsigned int kept_choice;
 extern int page_choice_1;
 extern unsigned int page_choice_2;
 extern int page_choice_3;
@@ -24,8 +24,8 @@ int close_panel(int flags);
 int draw_team_bar(unsigned int redraw);
 int load_external_part_pictures(void);
 int load_internal_part_pictures(void);
-int FUN_00454760(int component, int redraw);
-int FUN_004548b0(int param_1, int redraw);
+int redraw_internal_part(int component, int redraw);
+int redraw_external_part(int param_1, int redraw);
 int FUN_00456520(int part, int redraw);
 int fitted_part(int team, int seat, unsigned int component, int part, int mode);
 int draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw);
@@ -47,7 +47,7 @@ void pick_internal_part_panel_action(void)
     case 0:
         part_name(page_choice_1, page_choice_2, page_choice_3, 0, &the_part);
         if (fit_part(page_choice_1, page_choice_2, page_choice_3, the_part, 1) == 0) {
-            fitted_part(page_choice_1, page_choice_2, page_choice_3, DAT_0068040c, 1);
+            fitted_part(page_choice_1, page_choice_2, page_choice_3, kept_choice, 1);
         }
         else {
             unsaved_changes = 1;
@@ -65,18 +65,18 @@ void pick_internal_part_panel_action(void)
         close_panel(0);
         if (0xb <= page_choice_3) {
             load_external_part_pictures();
-            FUN_004548b0(page_choice_3 - 0xb, 1);
+            redraw_external_part(page_choice_3 - 0xb, 1);
             draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
         }
         else {
             load_internal_part_pictures();
-            FUN_00454760(page_choice_3, 1);
+            redraw_internal_part(page_choice_3, 1);
             draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
         }
         draw_team_bar(1);
         break;
     case 1:
-        fitted_part(page_choice_1, page_choice_2, page_choice_3, DAT_0068040c, 1);
+        fitted_part(page_choice_1, page_choice_2, page_choice_3, kept_choice, 1);
         close_panel(0);
         break;
     case 2:

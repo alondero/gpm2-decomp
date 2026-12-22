@@ -3,14 +3,14 @@
 
 #include "control.h"
 
-extern unsigned int DAT_006803c0;
-int FUN_0046f8b0(int left, unsigned int top, unsigned int right, unsigned int bottom, unsigned int picture, unsigned int text_x, char *text, unsigned int param_8);
+extern unsigned int text_field_control;
+int open_text_field(int left, unsigned int top, unsigned int right, unsigned int bottom, unsigned int text_y, unsigned int length, char *text, unsigned int flags);
 
-void FUN_0046f210(int control, unsigned int text_x, unsigned int text, unsigned int param_4)
+void open_panel_text_field(int control, unsigned int text_x, unsigned int text, unsigned int flags)
 {
-    FUN_0046f8b0(panel_controls[control].left, panel_controls[control].top,
+    open_text_field(panel_controls[control].left, panel_controls[control].top,
         panel_controls[control].right, panel_controls[control].bottom,
         panel_controls[control].picture, text_x, text,
-        panel_controls[control].pressed_picture | param_4);
-    DAT_006803c0 = control;
+        panel_controls[control].pressed_picture | flags);
+    text_field_control = control;
 }

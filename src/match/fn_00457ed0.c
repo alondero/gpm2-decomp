@@ -29,7 +29,7 @@ extern double cos();
 extern double sin();
 extern int sprintf();
 
-void FUN_00457ed0(int param_1, int param_2)
+void draw_wing_angles(int param_1, int redraw)
 {
     char text[40];
     int old_object_4;
@@ -74,7 +74,7 @@ void FUN_00457ed0(int param_1, int param_2)
             x = 0x234;
         }
     }
-    if (param_2 != 0) {
+    if (redraw != 0) {
         if (param_1 == 4) {
             restore_area(x_4 - 2, 0xb2, 0x41, 0x41);
             restore_area(x - 2, 0xb2, 0x41, 0x41);
@@ -160,7 +160,7 @@ void FUN_00457ed0(int param_1, int param_2)
     }
     DeleteObject(SelectObject(memory_dc, old_object_4));
     DeleteObject(SelectObject(memory_dc, old_object_n));
-    if (param_2 != 0) {
+    if (redraw != 0) {
         if (param_1 == 4) {
             show_area(x_4 - 2, 0xb2, 0x41, 0x46);
             show_area(x - 2, 0xb2, 0x41, 0x46);

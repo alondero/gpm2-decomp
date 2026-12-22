@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00450890.
 
-int FUN_004508f0();
+int make_icon_bar();
 
 void FUN_00450890()
 {
-    FUN_004508f0(0x15, 1);
+    make_icon_bar(0x15, 1);
 }

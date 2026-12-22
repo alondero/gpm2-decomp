@@ -27,7 +27,7 @@ extern int show_career_options_page();
 extern int FUN_00446c30();
 extern int FUN_0044c8e0();
 extern int show_message();
-extern int FUN_004fce80();
+extern int use_game_link_handlers();
 extern int set_cursor();
 extern int hold_input();
 extern int release_input();
@@ -119,7 +119,7 @@ void link_play_panel_action(void)
                 }
                 set_cursor(0x7f02);
                 if (FUN_005387b0((int)DAT_00717480, 0) != 0) {
-                    FUN_004fce80();
+                    use_game_link_handlers();
                     p = 1;
                 }
                 else {
@@ -153,7 +153,7 @@ void link_play_panel_action(void)
                     DAT_0054e7f6 = local_d8_h;
                 }
                 if (FUN_005387b0((int)text_9, 1) != 0) {
-                    FUN_004fce80();
+                    use_game_link_handlers();
                     FUN_0044c8e0();
                     p = 1;
                 }

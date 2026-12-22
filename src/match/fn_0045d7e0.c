@@ -1,22 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045d7e0.
 
+#include "speed.h"
 #include "control.h"
 #include "track.h"
 #include "chassis.h"
 #include "team.h"
 
-extern char DAT_0045e370[];
+extern char wind_tunnel_step[];
 extern int network_mode;
 extern char DAT_00680600[];
 extern char DAT_00680602[];
-extern char DAT_00680f90[];
 extern short DAT_00681192;
 extern char DAT_006907de[];
-extern char DAT_006907e0[];
 extern unsigned char DAT_006909d8;
 extern char DAT_006909d9;
-extern int DAT_006909dc;
+extern int wind_tunnel_state;
 extern unsigned short DAT_006909e4;
 extern unsigned char DAT_006909e6;
 extern int page_event;
@@ -40,19 +39,19 @@ extern int panel_event;
 extern int active_control;
 extern char DAT_007179e8[];
 extern int start_page_timer();
-extern int FUN_004078d0();
+extern int restart_timers();
 extern int stop_page_timer();
 extern int advance_game();
 extern int show_message();
 extern int show_page();
 extern int icon_bar_action();
 extern int show_externals_page();
-extern int FUN_00457ed0();
-extern int FUN_0045c0a0();
+extern int draw_wing_angles();
+extern int work_out_performance();
 extern int show_car_setup_page();
 extern int FUN_0046f080();
 extern int book_payment();
-extern int FUN_004e2bd0();
+extern int wing_angle_for_weather();
 extern int wing_reference_angle();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall _lclose(int);
@@ -107,17 +106,17 @@ void wind_tunnel_page_action(void)
         }
         break;
     case 2:
-        if (DAT_006909dc == 0) {
+        if (wind_tunnel_state == 0) {
             DAT_006909e6 = 1;
             _f.local_c = current_track.wing_angle;
             current_track.wing_angle = 1;
-            _f.local_4 = FUN_004e2bd0();
+            _f.local_4 = wing_angle_for_weather();
             _f.local_10 = wing_reference_angle();
             _f.front_wing = chassis[player_team][page_choice_2].front_wing;
             _f.rear_wing = chassis[player_team][page_choice_2].rear_wing;
             chassis[player_team][page_choice_2].front_wing = 0;
             chassis[player_team][page_choice_2].rear_wing = 0;
-            FUN_0045c0a0(0);
+            work_out_performance(0);
             chassis[player_team][page_choice_2].front_wing = _f.front_wing;
             chassis[player_team][page_choice_2].rear_wing = _f.rear_wing;
             current_track.wing_angle = _f.local_c;
@@ -145,21 +144,21 @@ void wind_tunnel_page_action(void)
             else {
                 _f.local_14 -= _f.front_wing * 0x3c;
             }
-            *(short *)(DAT_006907e0 + player_team * 0x24 + page_choice_2 * 0xc) = _f.local_14 / 0x64;
-            *(short *)(DAT_00680f90 + player_team * 0x24 + page_choice_2 * 0xc) = ((0xb4 - chassis[player_team][page_choice_2].front_wing) + chassis[player_team][page_choice_2].rear_wing >> 1) + *(short *)(DAT_006b47fc + player_team * 0x1b0 + page_choice_2 * 0x90) / 0x64 + 0x28;
-            if (*(short *)(DAT_006907e0 + player_team * 0x24 + page_choice_2 * 0xc) - 0xa <= *(short *)(DAT_00680f90 + player_team * 0x24 + page_choice_2 * 0xc)) {
-                *(short *)(DAT_00680f90 + player_team * 0x24 + page_choice_2 * 0xc) = *(short *)(DAT_006907e0 + player_team * 0x24 + page_choice_2 * 0xc) - 0xa;
+            straight_speeds[player_team][page_choice_2].speed[0] = _f.local_14 / 0x64;
+            corner_speeds[player_team][page_choice_2].speed[0] = ((0xb4 - chassis[player_team][page_choice_2].front_wing) + chassis[player_team][page_choice_2].rear_wing >> 1) + *(short *)(DAT_006b47fc + player_team * 0x1b0 + page_choice_2 * 0x90) / 0x64 + 0x28;
+            if (straight_speeds[player_team][page_choice_2].speed[0] - 0xa <= corner_speeds[player_team][page_choice_2].speed[0]) {
+                corner_speeds[player_team][page_choice_2].speed[0] = straight_speeds[player_team][page_choice_2].speed[0] - 0xa;
             }
-            DAT_006909dc = 1;
+            wind_tunnel_state = 1;
             DAT_006909e4 = 0;
             DAT_00681192 = 0x18;
             DAT_006909d9 = 0;
-            start_page_timer((int)DAT_0045e370, 0xa);
+            start_page_timer((int)wind_tunnel_step, 0xa);
         }
         break;
     case 3:
         stop_page_timer();
-        DAT_006909dc = 0;
+        wind_tunnel_state = 0;
         show_page(0);
         break;
     case 6:
@@ -186,7 +185,7 @@ void wind_tunnel_page_action(void)
             return;
         }
     }
-    if (DAT_006909dc == 0) {
+    if (wind_tunnel_state == 0) {
         switch (active_control) {
         case 4:
             if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * DAT_007140a0 >= DAT_007140a8) {
@@ -212,7 +211,7 @@ void wind_tunnel_page_action(void)
                 _f.local_20 = 0;
             }
             chassis[page_choice_1][page_choice_2].front_wing = (int)*(double *)_f.local_24;
-            FUN_00457ed0(1, 1);
+            draw_wing_angles(1, 1);
             break;
         case 5:
             if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * DAT_007140a0 >= DAT_007140a8) {
@@ -238,7 +237,7 @@ void wind_tunnel_page_action(void)
                 _f.local_38 = 0;
             }
             chassis[page_choice_1][page_choice_2].rear_wing = (int)*(double *)_f.local_3c;
-            FUN_00457ed0(1, 1);
+            draw_wing_angles(1, 1);
             break;
         }
         if ((active_control == 4 || active_control == 5) && (network_mode == 2 || (_f.local_50 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0)) {
@@ -253,7 +252,7 @@ void wind_tunnel_page_action(void)
             _f.text = (int)text_buffer;
             show_message(main_window, _f.text, _f.title, 0x10);
             active_control = 0x270f;
-            FUN_004078d0();
+            restart_timers();
         }
     }
 }

@@ -26,8 +26,8 @@ extern char s_str_00718770[];
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_004568d0(int param_1);
-int FUN_0045b510(int team, int component, int other_part);
+int percentage_of_race(int percent);
+int part_rating(int team, int component, int part);
 unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
 unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
@@ -83,7 +83,7 @@ void FUN_00456520(int part, int redraw)
                 draw_panel_text(this_text, 0x6e, part * 0x12 + 0x32, 0, the_colour);
                 LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
                 the_cached_12e0 = (int)&text_buffer;
-                sprintf(text_9, (char *)the_cached_12e0, FUN_004568d0((unsigned int)(unsigned char)s_str_00718770[part]));
+                sprintf(text_9, (char *)the_cached_12e0, percentage_of_race((unsigned int)(unsigned char)s_str_00718770[part]));
                 draw_panel_text(text_9, 0xaa, part * 0x12 + 0x32, 0, the_colour);
             }
             else {
@@ -93,7 +93,7 @@ void FUN_00456520(int part, int redraw)
                     (int)*(short *)(&DAT_006b2254 + (page_choice_3 * 0x10 + 0 + local_15) * 6));
                 draw_panel_text(text_9, 0x104, part * 0x12 + 0x32, 0, the_colour);
                 draw_panel_text(this_text, 0x82, part * 0x12 + 0x32, 0, the_colour);
-                merged_temp_3 = FUN_0045b510(page_choice_1, page_choice_3, part);
+                merged_temp_3 = part_rating(page_choice_1, page_choice_3, part);
                 sprintf(text_9, s__d____0071781c, merged_temp_3);
                 draw_panel_text(text_9, 200, part * 0x12 + 0x32, 0, the_colour);
             }

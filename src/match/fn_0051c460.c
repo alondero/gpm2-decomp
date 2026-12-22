@@ -21,7 +21,7 @@ extern int unused_1;
 extern int unused_0;
 extern short focus_car;
 extern char car_incident;
-extern short DAT_0066d24e;
+extern short cars_finished;
 extern char team_names;
 extern char text_buffer;
 extern char text_colour;
@@ -39,7 +39,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int draw_aligned_text();
 int car_in_place(int place);
 char * last_name(char *name);
-int * FUN_00522750(int *param_1, int car, int other_car);
+int * gap_between_cars(int *param_1, int car, int other_car);
 unsigned int FUN_00522ac0(int car, int other_car, char *text, unsigned char param_4);
 int car_number(int car);
 int sprintf();
@@ -165,7 +165,7 @@ void FUN_0051c460(void)
     f.driver = (int)cars[focus_car].driver;
     f.name = last_name(driver_name(f.driver));
     f.team = (int)cars[focus_car].team;
-    f.local_148 = (int)cars[focus_car].position + (int)DAT_0066d24e;
+    f.local_148 = (int)cars[focus_car].position + (int)cars_finished;
     f.picture = f.local_148;
     for (f.car = 0; f.car < 0x1a; f.car = f.car + 1) {
         if (f.local_2ac[f.car + 1] == (int)focus_car) break;
@@ -178,7 +178,7 @@ void FUN_0051c460(void)
     f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
         0x43, f.y + 0x20, 0);
     text_colour = 0xdc;
-    f.local_150 = *(struct time_value *)FUN_00522750((int *)f.local_2ec, (int)focus_car, (int)focus_car);
+    f.local_150 = *(struct time_value *)gap_between_cars((int *)f.local_2ec, (int)focus_car, (int)focus_car);
     sprintf(f.text_7, s___2d___2d___3d_0071c280, (int)f.local_150.minutes, (int)f.local_150.seconds,
         (int)f.local_150.milliseconds);
     f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
@@ -210,13 +210,13 @@ void FUN_0051c460(void)
     draw_number(f.number, f.x, f.y + 0x20, 0);
     draw_picture(teams[f.team].livery, 0x165, f.y + 0x30, 0x80, 0x1e, graphics_buffer);
     if (0 < f.picture) {
-        f.car = car_in_place((f.picture - 1) - (int)DAT_0066d24e);
+        f.car = car_in_place((f.picture - 1) - (int)cars_finished);
         f.driver = (int)cars[f.car].driver;
         f.name = last_name(driver_name(f.driver));
         f.team = (int)cars[f.car].team;
         f.local_148 = (int)cars[f.car].position;
         f.y = 100;
-        draw_picture((int)(&DAT_0066d24e)[0] + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
+        draw_picture((int)(&cars_finished)[0] + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
         f.x = draw_aligned_text(f.name, 0x43, f.y, 0xdc, 0, 0);
         text_colour = 0xb;
         f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
@@ -296,14 +296,14 @@ void FUN_0051c460(void)
         draw_picture(teams[f.team].livery, 0x165, f.y + 0x30, 0x80, 0x1e, graphics_buffer);
     }
     if (f.picture < 0x19) {
-        f.car = car_in_place((f.picture + 1) - (int)DAT_0066d24e);
+        f.car = car_in_place((f.picture + 1) - (int)cars_finished);
         if ((&car_incident)[f.car] == 0) {
             f.driver = (int)cars[f.car].driver;
             f.name = last_name(driver_name(f.driver));
             f.team = (int)cars[f.car].team;
             f.local_148 = (int)cars[f.car].position;
             f.y = 300;
-            draw_picture((int)(&DAT_0066d24e)[0] + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
+            draw_picture((int)(&cars_finished)[0] + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
             f.x = draw_aligned_text(f.name, 0x43, f.y, 0xdc, 0, 0);
             text_colour = 0xb;
             f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,

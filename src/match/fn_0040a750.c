@@ -4,7 +4,7 @@
 
 extern HWND main_window;
 
-void FUN_0040a750()
+void show_help()
 {
     WinHelpA(main_window, "gpmhelp.hlp", 3, 0);
 }

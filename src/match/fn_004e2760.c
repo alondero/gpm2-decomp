@@ -8,7 +8,7 @@ extern int unused_0;
 extern short DAT_006b47aa;
 extern short DAT_006b479c;
 
-int FUN_004e2760(int first, int second)
+int top_gear_is_wrong(int first, int second)
 {
     int i;
     int jj;

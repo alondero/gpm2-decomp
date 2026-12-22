@@ -19,7 +19,7 @@ extern char DAT_0066dc40[];
 extern char DAT_0066e540[];
 extern char shown_cars[];
 extern char DAT_0069cbb0[];
-extern char DAT_0069ced0[];
+extern char engine_capacity[];
 extern char race_index[];
 extern char DAT_006ac440[];
 extern char season_number[];
@@ -51,7 +51,7 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)DAT_00716118, 0x132) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0069ced0, 0x60) == -1) {
+    if (_lwrite(file, (int)engine_capacity, 0x60) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)player_team, 2) == -1) {

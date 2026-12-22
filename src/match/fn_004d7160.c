@@ -7,7 +7,7 @@ extern unsigned char letter_font;
 void show_main_page();
 void random_music();
 void load_file();
-void FUN_004d71a0();
+void leave_office_pages();
 
 void FUN_004d7160()
 {
@@ -16,5 +16,5 @@ void FUN_004d7160()
     random_music();
     control_pictures = page_button_pictures;
     load_file("handfont.edy", (int)&letter_font, 0xe000);
-    FUN_004d71a0();
+    leave_office_pages();
 }

@@ -4,14 +4,14 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_00717604;
+extern unsigned int old_bitmap;
 
-void FUN_0044e090(HDC dc)
+void free_memory_dc(HDC dc)
 {
     HGDIOBJ ho;
 
-    if ((dc != (HDC)0x0) && (DAT_00717604 != (HGDIOBJ)0x0)) {
-        ho = SelectObject(dc, DAT_00717604);
+    if ((dc != (HDC)0x0) && (old_bitmap != (HGDIOBJ)0x0)) {
+        ho = SelectObject(dc, old_bitmap);
         DeleteObject(ho);
         DeleteDC(dc);
     }

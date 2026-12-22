@@ -34,11 +34,11 @@ int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
 int restore_screen(void);
 int load_helmet(unsigned int driver);
-int FUN_004a7e80(int team, int seat, int place, unsigned int flags);
+int draw_team_car(int team, int seat, int place, unsigned int flags);
 int FUN_005144a0(int redraw);
-int FUN_005146b0(int redraw);
+int draw_driver_comments(int redraw);
 int FUN_00514a50(int draw);
-int FUN_00514b30(int redraw);
+int draw_tyre_sets(int redraw);
 int car_number(int car);
 int sprintf();
 
@@ -74,7 +74,7 @@ void draw_pit_stops_page(void)
     else {
         restore_screen();
     }
-    FUN_004a7e80(page_choice_1, page_choice_2, 2, 0x7fff);
+    draw_team_car(page_choice_1, page_choice_2, 2, 0x7fff);
     load_backdrop(s_pit_men_pcx_0071bf7c, 0x34);
     text_colour = 10;
     draw_text(&team_names + (unsigned int)teams[page_choice_1].name * 0x14,
@@ -150,12 +150,12 @@ void draw_pit_stops_page(void)
         LoadStringA(app_instance, 0x1c9b, &text_buffer, 0xff);
         c_a0_4 = (int)&text_buffer;
         draw_centred_text((char *)c_a0_4, 0x139, p, 0);
-        FUN_00514b30(0);
+        draw_tyre_sets(0);
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x1c9d, &text_buffer, 0xff);
         the_c_a4 = (int)&text_buffer;
         draw_text((char *)the_c_a4, 0x33, 0x97, 0);
-        FUN_005146b0(0);
+        draw_driver_comments(0);
         FUN_00514a50(0);
     }
 }

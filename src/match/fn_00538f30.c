@@ -9,7 +9,7 @@ extern int DAT_005487dc;
 extern int network_player;
 extern int network_players;
 extern int DAT_0069c8b4;
-extern int DAT_0069c8c0;
+extern int link_dialog;
 extern char link_team_player[];
 extern int show_career_options_page();
 extern int add_link_player();
@@ -85,7 +85,7 @@ void FUN_00538f30(int param_1)
                                 link_players[_f.i] = link_players[_f.i + 1];
                             }
                             list_link_players();
-                            list_link_teams(GetDlgItem(DAT_0069c8c0, 0x3f5));
+                            list_link_teams(GetDlgItem(link_dialog, 0x3f5));
                             break;
                         }
                     }

@@ -7,7 +7,7 @@ extern int DAT_0055d69c;
 extern int DAT_0055dc38;
 extern int link_window;
 extern int link_app;
-extern int (*DAT_0057b2f6)();
+extern int (*link_packet_handler)();
 extern int page_flags;
 extern int page_event;
 extern int DAT_0071b978;
@@ -15,7 +15,7 @@ extern char DAT_0071b98c;
 extern int DAT_0071b9a0;
 extern int DAT_0071b9a4;
 extern int DAT_0071b9a8;
-int FUN_00450a70();
+int clear_icon_bar();
 int FUN_00507650();
 void FUN_005080d0();
 void __fastcall FUN_0053a4e0(int value);
@@ -48,8 +48,8 @@ void FUN_00509c50(void)
     DAT_0055d414 = 0;
     DAT_0071b978 = 0;
     *(int *)(the_qq + 2) = DAT_0055dc38;
-    DAT_0057b2f6(the_qq, 0);
-    FUN_00450a70();
+    link_packet_handler(the_qq, 0);
+    clear_icon_bar();
     page_flags = 0x10;
     page_event = 3;
 }

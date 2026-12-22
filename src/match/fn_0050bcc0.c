@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0050bcc0.
 
 extern int network_mode;
-extern short DAT_0066d3bc;
+extern short race_ticks;
 extern short DAT_0066de62;
 extern unsigned char DAT_0066d260;
 extern short DAT_0067d82e;
@@ -10,31 +10,31 @@ extern short two_cars_view_on;
 extern char session_started;
 extern int control_pictures;
 extern int page_button_pictures;
-void FUN_004076a0();
+void cancel_delayed_call();
 void open_race_page();
 void resume_race_clock();
-void FUN_0050bd90();
-void FUN_0050be40();
-void FUN_0050c2f0();
+void focus_on_players();
+void focus_on_team();
+void load_car_speeds();
 void load_race_pictures();
 void add_system_menu();
 void open_two_cars_page();
 void send_car_action();
 
-void FUN_0050bcc0(void)
+void show_race_session(void)
 {
-    FUN_004076a0();
+    cancel_delayed_call();
     if (network_mode != 0) {
         send_car_action(0, 0, 0x73, 0, 0);
     }
-    FUN_0050bd90();
-    FUN_0050be40(0);
-    DAT_0066d3bc = 0;
+    focus_on_players();
+    focus_on_team(0);
+    race_ticks = 0;
     DAT_0066de62 = 0;
     DAT_0066d260 = 0;
     DAT_0067d82e = 0;
     control_pictures = page_button_pictures;
-    FUN_0050c2f0();
+    load_car_speeds();
     if (two_cars_view_on != 0) {
         open_two_cars_page();
     } else {

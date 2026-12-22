@@ -31,8 +31,8 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(int flags);
 char *money_text(int amount);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
-unsigned int FUN_004f1dc0(unsigned int price, int percent, unsigned int step);
-unsigned int FUN_004f1b20(unsigned int param_1, int param_2);
+unsigned int change_price(unsigned int price, int percent, unsigned int step);
+unsigned int fuel_price(unsigned int supplier, int races);
 unsigned int FUN_004f08e0(unsigned int team, unsigned int param_2, int param_3);
 int send_staff_change(int team, int param_2, int param_3, int param_4);
 int atoi();
@@ -61,7 +61,7 @@ void FUN_004f3d40(void)
             this_amount = (unsigned int)teams[player_team].fuel_races_left *
                 teams[player_team].fuel_cost;
         }
-        the_price = FUN_004f1b20(page_choice_2, the_entered);
+        the_price = fuel_price(page_choice_2, the_entered);
         amount_a = atol(&panel_text + 0xfa);
         LoadStringA(app_instance, 0x270d, &text_buffer, 0xff);
         format_9 = (int)&text_buffer;
@@ -74,7 +74,7 @@ void FUN_004f3d40(void)
             sprintf((char *)strchr(this_text, 0), this_format, money_text(this_amount),
                 (int)(fuel_suppliers[(unsigned int)teams[page_choice_1].fuel_supplier].name));
         }
-        the_price = FUN_004f1dc0(the_price, (int)teams[player_team].fuel_haggle, 100);
+        the_price = change_price(the_price, (int)teams[player_team].fuel_haggle, 100);
         if (0 + amount_a >= the_price) {
             LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
             this_title = (int)&title_buffer;

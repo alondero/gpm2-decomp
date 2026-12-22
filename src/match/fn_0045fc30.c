@@ -31,7 +31,7 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned int flags);
 int chassis_parts_score(int team, int seat);
-int FUN_0046d070(unsigned int target, unsigned int team, unsigned int seat);
+int send_car_setup(unsigned int target, unsigned int team, unsigned int seat);
 int clear_car_report(int team, int seat);
 int FUN_004b24d0(int part, int other_part);
 int mechanics_have_work(int team, int work);
@@ -105,7 +105,7 @@ unsigned int FUN_0045fc30(int team, int seat, int other_team, int other_seat)
         }
         clear_car_report(other_team, other_seat);
         if (network_mode != 0) {
-            FUN_0046d070(0xfe, other_team, other_seat);
+            send_car_setup(0xfe, other_team, other_seat);
         }
     }
     return 1;

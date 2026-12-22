@@ -3,8 +3,8 @@
 
 extern unsigned short race_view_on;
 extern unsigned char session_type;
-extern unsigned char DAT_00697439;
-extern unsigned short DAT_00716250;
+extern unsigned char new_game_is_open;
+extern unsigned short currency_choice;
 extern unsigned char DAT_00717040;
 extern unsigned int active_control;
 extern unsigned short _DAT_00716252;
@@ -19,7 +19,7 @@ void career_options_page_action(void)
     _DAT_00716254 = 10;
     switch(active_control) {
     case 1:
-        DAT_00716250 = 0;
+        currency_choice = 0;
         _DAT_00716252 = 0x1a;
         _DAT_00716254 = 10;
         show_difficulty_panel(0);
@@ -37,7 +37,7 @@ void career_options_page_action(void)
         break;
     case 5:
         if (save_or_load(8, &DAT_00717040) == 0) {
-            DAT_00697439 = 0;
+            new_game_is_open = 0;
             if (session_type != 0) {
             }
             else {

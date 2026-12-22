@@ -2,28 +2,28 @@
 // Oracle function at virtual address 0x00523440.
 
 extern unsigned char session_type;
-extern short DAT_0061b262;
+extern short race_screen;
 void stop_race_clock();
-void FUN_004114f0();
+void load_saved_game();
 void FUN_00411600();
 void FUN_00411700();
-void FUN_00411a40();
+void ask_to_leave_race();
 void show_sound_options_panel();
 void show_race_stages_panel();
 void show_race_news_options_panel();
-void FUN_0040a750();
+void show_help();
 void show_advice_options_panel();
 void show_credits_panel();
 void FUN_0040a770();
 
 int FUN_00523440(unsigned int param_1)
 {
-    if (session_type > 0 && param_1 < 0xa23f && DAT_0061b262 == 2) {
+    if (session_type > 0 && param_1 < 0xa23f && race_screen == 2) {
         stop_race_clock();
     }
     switch (param_1) {
     case 0x9c57:
-        FUN_004114f0(0);
+        load_saved_game(0);
         break;
     case 0x9c58:
         FUN_00411600(4);
@@ -35,7 +35,7 @@ int FUN_00523440(unsigned int param_1)
         FUN_00411700();
         break;
     case 0x9c55:
-        FUN_00411a40();
+        ask_to_leave_race();
         break;
     case 0x9c4b:
         show_sound_options_panel(1);
@@ -47,7 +47,7 @@ int FUN_00523440(unsigned int param_1)
         show_race_news_options_panel();
         break;
     case 0x9c5e:
-        FUN_0040a750();
+        show_help();
         break;
     case 0x9c4f:
         show_advice_options_panel();

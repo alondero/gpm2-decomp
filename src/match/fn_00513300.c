@@ -11,7 +11,7 @@ extern unsigned int DAT_0071be78;
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int FUN_005134f0(int player, int slot);
 int show_pit_stops(int team, unsigned int seat, int param_3);
-int FUN_00531520(int record);
+int send_team_cars(int team);
 
 void FUN_00513300(int target, unsigned int seat, unsigned int param_3)
 {
@@ -49,7 +49,7 @@ void FUN_00513300(int target, unsigned int seat, unsigned int param_3)
     local_12 = 0;
     local_8 = 0;
     if (network_mode != 0) {
-        FUN_00531520(target);
+        send_team_cars(target);
         local_38 = FUN_005134f0(target, 0);
         local_10 = FUN_005134f0(target, 1);
         local_5 = FUN_005134f0(target, 2);

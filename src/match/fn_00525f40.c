@@ -12,7 +12,7 @@ extern int app_instance;
 extern int draw_text();
 extern int driver_name();
 extern int draw_picture();
-extern int FUN_00409430();
+extern int draw_half_size_picture();
 extern int draw_page_background();
 extern int draw_aligned_text();
 extern int FUN_00526450();
@@ -83,7 +83,7 @@ void draw_tv_coverage_page(void)
                 else {
                     local_1 = count_l * 0x14;
                 }
-                FUN_00409430(teams[the_other_team >> 1].logo, c, local_1 + 0x57, 0x20, 0x20, graphics_buffer);
+                draw_half_size_picture(teams[the_other_team >> 1].logo, c, local_1 + 0x57, 0x20, 0x20, graphics_buffer);
                 if (count_l >= count_k) {
                     local_3c = (count_l - count_k) * 0x14;
                 }

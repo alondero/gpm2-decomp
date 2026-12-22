@@ -12,12 +12,12 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int draw_control(int control, unsigned int flags);
 int FUN_00454a30(int param_1, int param_2, int redraw);
 int FUN_00454e70(unsigned int team);
-int FUN_00454f30(int component);
+int draw_component(int component);
 int draw_mechanics_bar(unsigned int x, unsigned int y, unsigned int redraw);
 int draw_chassis_weight(int team, int seat, int x, int y, int redraw);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_004548b0(int param_1, int redraw)
+void redraw_external_part(int param_1, int redraw)
 {
     int the_width;
     int k;
@@ -35,7 +35,7 @@ void FUN_004548b0(int param_1, int redraw)
     if (param_1 >= 0) {
         restore_area(k - 0xb, n, the_width + 0x12, this_height + 0x1a);
         draw_control(param_1 + 5, 4);
-        FUN_00454f30(param_1 + 0xb);
+        draw_component(param_1 + 0xb);
         show_area(k - 0xb, n, the_width + 0x12, this_height + 0x1a);
         FUN_00454a30(param_1, param_1, redraw);
     }

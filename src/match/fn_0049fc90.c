@@ -29,7 +29,7 @@ extern int FUN_0049fa30();
 extern int FUN_004f7540();
 extern int last_split_passed();
 extern int split_time();
-extern int FUN_00522750();
+extern int gap_between_cars();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
@@ -181,7 +181,7 @@ void FUN_0049fc90(void)
                         text_j = 0;
                     }
                     else {
-                        *(struct block_12 *)&local_13 = *(struct block_12 *)(FUN_00522750((int)local_5, other_car_m, car_4));
+                        *(struct block_12 *)&local_13 = *(struct block_12 *)(gap_between_cars((int)local_5, other_car_m, car_4));
                         if (local_13 != 0) {
                             LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
                             text_7 = (int)text_buffer;

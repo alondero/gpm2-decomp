@@ -21,7 +21,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(int flags);
 int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);
-int show_sponsor_deal_page(int block, unsigned int param_2, unsigned int param_3, unsigned char param_4);
+int show_sponsor_deal_page(int block, unsigned int position, unsigned int param_3, unsigned char param_4);
 int next_event(void);
 int show_new_mail_page(void);
 int FUN_004d8130(int team, int param_2, unsigned int control);

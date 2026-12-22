@@ -22,7 +22,7 @@ int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int wi
 int show_panel(unsigned char flags);
 int draw_recruitment_panel(void);
 int recruitment_panel_action(void);
-int FUN_004415c0(unsigned int param_1, unsigned int team);
+int find_department_head(unsigned int kind, unsigned int team);
 int sprintf();
 
 void show_recruitment_panel(void)
@@ -35,7 +35,7 @@ void show_recruitment_panel(void)
 
     the_index = 0;
     page_choice_1 = 0;
-    page_choice_2 = FUN_004415c0((int)staff_kind, (int)player_team);
+    page_choice_2 = find_department_head((int)staff_kind, (int)player_team);
     LoadStringA(app_instance, 0x193c, &text_buffer, 0xff);
     this_format = (int)&text_buffer;
     sprintf(this_text, this_format);

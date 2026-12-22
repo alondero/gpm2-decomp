@@ -14,7 +14,7 @@ int __stdcall DdeNameService(int, int, int, int);
 int __stdcall DdeFreeStringHandle(int, int);
 void clear_machines();
 
-int FUN_005352d0()
+int close_dde()
 {
     int pp;
 

@@ -7,11 +7,11 @@ extern short race_seat;
 extern int page_choice_1;
 extern int page_choice_2;
 int team_car();
-int FUN_0050bb50();
+int next_running_seat_after();
 
-void FUN_0050be40(int team)
+void focus_on_team(int team)
 {
-    page_choice_2 = FUN_0050bb50(team, 2);
+    page_choice_2 = next_running_seat_after(team, 2);
     race_seat = page_choice_2;
     page_choice_1 = team;
     race_team = page_choice_1;

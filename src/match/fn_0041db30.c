@@ -9,10 +9,10 @@ extern char text_colour;
 extern int page_subject;
 extern char staff_kind;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
-int FUN_004253d0(int x, int y, int width, int height, int value, int param_6, int drawn);
+int draw_offer_bar(int x, int y, int width, int height, int value, int term, int drawn);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0041db30(int param_1)
+void draw_assistant_counts(int redraw)
 {
     int colourbase_4;
     int value_2;
@@ -34,11 +34,11 @@ void FUN_0041db30(int param_1)
             break;
         }
         colourbase_4 = (4 - this_loop) * 6;
-        FUN_004253d0(0x82, this_loop * 0x14 + 0x112, 0x2d, 0xd, value_2, colourbase_4 + 3, 0);
+        draw_offer_bar(0x82, this_loop * 0x14 + 0x112, 0x2d, 0xd, value_2, colourbase_4 + 3, 0);
         text_colour = 0xb;
         draw_number(value_2, 0x96, this_loop * 0x14 + 0x112, 0);
     }
-    if ((param_1 & 2) != 0) {
+    if ((redraw & 2) != 0) {
         refresh_area(0x82, 0x112, 0xaf, 0x188);
     }
 }

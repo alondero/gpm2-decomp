@@ -11,7 +11,7 @@ extern int DAT_005498c4;
 extern int DAT_005498d4;
 extern int DAT_0054b840;
 extern char computer_name[];
-extern char DAT_0054cc30;
+extern char dde_dialog_result;
 extern char DAT_0054ccb0[];
 extern int network_player;
 extern char short_team_names[];
@@ -51,7 +51,7 @@ int __stdcall FUN_005361a0(int handle, int param_2, int param_3, int param_4)
         case 2:
         case 0x3eb:
             EndDialog(handle, 0);
-            DAT_0054cc30 = 0;
+            dde_dialog_result = 0;
             return 1;
         }
         break;

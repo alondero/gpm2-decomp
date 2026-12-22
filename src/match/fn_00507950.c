@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00507950.
 
 extern unsigned char DAT_0055dbd0;
-int FUN_00509060();
+int write_link_packet();
 int _stricmp();
 
 void __fastcall FUN_00507950(char *param_1)
@@ -13,7 +13,7 @@ void __fastcall FUN_00507950(char *param_1)
     if (_stricmp(param_1, "GetPad: timeout on ZPAD") == 0) {
         DAT_0055dbd0++;
         if (DAT_0055dbd0 >= 3) {
-            FUN_00509060(4, 0);
+            write_link_packet(4, 0);
         }
     }
 }

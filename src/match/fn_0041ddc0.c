@@ -3,9 +3,9 @@
 
 #include "staff.h"
 
-unsigned int FUN_0041ddc0(unsigned int param_1, int person)
+unsigned int staff_salary(unsigned int kind, int person)
 {
-    switch(param_1) {
+    switch(kind) {
     case 4:
         return designers[person].salary;
         break;

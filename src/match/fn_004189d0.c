@@ -14,8 +14,8 @@ extern int page_choice_2;
 extern int page_choice_3;
 extern int asking_price;
 extern char DAT_006b7418;
-extern int DAT_006b7420;
-extern int DAT_006b7578;
+extern int letter_staff_kind;
+extern int letter_subject;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -90,15 +90,15 @@ void driver_offer_page_action(void)
             if (letter_number_6 != 0) {
                 FUN_00426fe0(letter_number_6, atol((int)(page_text + 0x32)), atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)));
                 if (letter_number_6 == 0x47) {
-                    DAT_006b7420 = 8;
-                    DAT_006b7578 = page_choice_1;
+                    letter_staff_kind = 8;
+                    letter_subject = page_choice_1;
                     show_illegal_car_letter_page(letter_number_6);
                     FUN_00419450(player_team, page_choice_1, page_choice_3);
                 }
                 else {
                     if (letter_number_6 == 0x48 && drivers[page_choice_1].team != player_team) {
-                        DAT_006b7420 = 8;
-                        DAT_006b7578 = page_choice_1;
+                        letter_staff_kind = 8;
+                        letter_subject = page_choice_1;
                         show_illegal_car_letter_page(letter_number_6);
                     }
                 }

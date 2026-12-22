@@ -16,7 +16,7 @@ extern char DAT_00680f70;
 extern int page_choice_1;
 extern char DAT_006b47ae;
 extern char DAT_006b47fa;
-extern char DAT_006b9560;
+extern char tick_cross_pictures;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -30,7 +30,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int draw_page_background(char background);
 int save_screen(void);
 int find_driver(unsigned int team, unsigned int seat);
-int FUN_004a7e80(int team, int seat, int place, unsigned int flags);
+int draw_team_car(int team, int seat, int place, unsigned int flags);
 int car_is_legal(int team, int seat, unsigned int *problems);
 unsigned int part_can_be_changed(unsigned int team, unsigned int seat, int component);
 char * last_name(char *name);
@@ -66,7 +66,7 @@ void draw_seat_and_car_page(void)
     if (modeflag_7 != 0) {
         for (row_n = 0; row_n < 3; row_n = row_n + 1) {
             if (*(short *)((&DAT_006b47fa + ((player_team * 0x1b0) + 0) + row_n * 0x90)) >= 0) {
-                FUN_004a7e80((int)player_team, row_n, row_n, 0x7fff);
+                draw_team_car((int)player_team, row_n, row_n, 0x7fff);
             }
         }
         for (row_n = 0; row_n < 3; row_n = row_n + 1) {
@@ -113,7 +113,7 @@ void draw_seat_and_car_page(void)
             }
             draw_picture(this_scan, iconx_5, 0xdd, 0x40, 0x40, graphics_buffer);
             if ((char)drivers[the_driver].absence_races != 0) {
-                draw_picture(0, iconx_5 + 0xc, 0xeb, 0x28, 0x24, &DAT_006b9560);
+                draw_picture(0, iconx_5 + 0xc, 0xeb, 0x28, 0x24, &tick_cross_pictures);
             }
             text_colour = 0xb;
             strcpy(the_text, (char *)driver_name(the_driver));

@@ -11,10 +11,10 @@ extern int unused_2;
 extern char DAT_005181a0[];
 extern char DAT_0054df40[];
 extern int DAT_00647488;
-extern unsigned char DAT_006510d0;
-extern char DAT_0066dea0[];
-extern char DAT_0066dea4[];
-extern char DAT_0066dea8[];
+extern unsigned char tv_report;
+extern char tv_event_kind[];
+extern char tv_event_car[];
+extern char tv_event_other_car[];
 extern int window_dc;
 extern char text_buffer[];
 extern char text_colour;
@@ -27,7 +27,7 @@ extern int driver_name();
 extern int fill_area();
 extern int play_commentary();
 extern int play_movie();
-extern int FUN_00520e50();
+extern int tv_events_waiting();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 extern int sprintf();
@@ -57,17 +57,17 @@ int FUN_00517340(void)
     local_8 = 0;
     do {
         local_8 = 0;
-        DAT_006510d0 = *(char *)(DAT_0066dea0 + (DAT_00647488 << 4));
-        car_4 = *(int *)(DAT_0066dea4 + (DAT_00647488 << 4));
-        other_car_8 = *(int *)(DAT_0066dea8 + (DAT_00647488 << 4));
+        tv_report = *(char *)(tv_event_kind + (DAT_00647488 << 4));
+        car_4 = *(int *)(tv_event_car + (DAT_00647488 << 4));
+        other_car_8 = *(int *)(tv_event_other_car + (DAT_00647488 << 4));
         for (b = 0; (DAT_00647488 + 0) > b; b++) {
-            if (*(int *)(DAT_0066dea0 + (b << 4)) == DAT_006510d0 && *(int *)(DAT_0066dea4 + (b << 4)) == car_4 && *(int *)(DAT_0066dea8 + (b << 4)) == other_car_8) {
+            if (*(int *)(tv_event_kind + (b << 4)) == tv_report && *(int *)(tv_event_car + (b << 4)) == car_4 && *(int *)(tv_event_other_car + (b << 4)) == other_car_8) {
                 local_8 = 1;
             }
         }
         if (local_8 != 0) {
             DAT_00647488++;
-            if (FUN_00520e50() <= DAT_00647488) {
+            if (tv_events_waiting() <= DAT_00647488) {
                 return 0;
             }
         }
@@ -78,13 +78,13 @@ int FUN_00517340(void)
     if (car_4 != -1) {
         team_2 = cars[car_4].team;
     }
-    if (FUN_00520e50() <= DAT_00647488) {
+    if (tv_events_waiting() <= DAT_00647488) {
         return 0;
     }
-    if (DAT_006510d0 == 3) {
-        DAT_006510d0 = 1;
+    if (tv_report == 3) {
+        tv_report = 1;
     }
-    switch (DAT_006510d0) {
+    switch (tv_report) {
     case 1:
     case 3:
         sprintf((int)text_9, "flis\\%c%cpal.fli", teams[team_2].livery + 0x41, teams[this_other_team].livery + 0x41);
@@ -122,7 +122,7 @@ int FUN_00517340(void)
     }
     else {
         strcpy((int)DAT_0054df40, (int)text_9);
-        switch (DAT_006510d0) {
+        switch (tv_report) {
         case 6:
             LoadStringA(app_instance, 0x2420, (int)text_buffer, 0xff);
             format = (int)text_buffer;
@@ -163,7 +163,7 @@ int FUN_00517340(void)
         fill_area(0x9e, 0x15e, 0x13b, 0x10, 0xe);
         draw_centred_text((int)this_text, 0x140, 0x160, 0);
         WinGBitBlt(window_dc, 0x7d, 0x15e, 0x17f, 0x14, memory_dc, 0x7d, 0x15e);
-        switch (DAT_006510d0) {
+        switch (tv_report) {
         case 6:
             play_commentary(0x3c, 1, 1, (char)drivers[cars[car_4].driver].id, (char)drivers[cars[other_car_8].driver].id, 0, 0);
             break;

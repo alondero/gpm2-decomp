@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040dd00.
 
-extern unsigned char DAT_006b9560;
+extern unsigned char tick_cross_pictures;
 extern unsigned int panel_y;
 extern unsigned int panel_x;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -12,7 +12,7 @@ void FUN_0040dd00(unsigned int picture, int param_2, int redraw)
 {
     fill_area(panel_x + 0xb4, param_2 * 0x30 + 0x1e + panel_y, 0x28, 0x24, 0xe);
     draw_picture(picture, panel_x + 0xb4, param_2 * 0x30 + 0x1e + panel_y, 0x28, 0x24,
-        &DAT_006b9560);
+        &tick_cross_pictures);
     if (redraw != 0) {
         show_area(panel_x + 0xb4, param_2 * 0x30 + 0x1e + panel_y, 0x28, 0x24);
     }

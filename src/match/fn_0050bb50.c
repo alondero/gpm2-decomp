@@ -3,7 +3,7 @@
 
 int next_running_seat();
 
-int FUN_0050bb50(int team, int seat)
+int next_running_seat_after(int team, int seat)
 {
     int seat_index;
     int this_seat;

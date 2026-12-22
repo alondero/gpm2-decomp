@@ -14,7 +14,7 @@ extern int network_player;
 extern int network_mode;
 extern unsigned char DAT_0064604e;
 extern unsigned char DAT_006514ec;
-extern unsigned short DAT_0066d264;
+extern unsigned short helicopter_view_on;
 extern unsigned short race_flags;
 extern int page_choice_1;
 extern short race_index;
@@ -34,7 +34,7 @@ int count_assistants(unsigned int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
 int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e980(int value, int x, int y, int width, int height);
+int add_press_hotspot(int value, int x, int y, int width, int height);
 int show_page(int flags);
 int disable_control(int control);
 int start_session(int session);
@@ -42,7 +42,7 @@ int plan_transport(void);
 int draw_transport_page(void);
 int transport_page_action(void);
 int cost_of_transport(int team);
-int FUN_004a7780();
+int allocate_race();
 int FUN_004a8310(void);
 int set_cursor(int cursor_id);
 int FUN_00530970();
@@ -85,7 +85,7 @@ void show_transport_page(void)
         page_choice_1 = (int)player_team;
     }
     else {
-        FUN_004a7780();
+        allocate_race();
     }
     if ((network_mode != 0) && (network_player != 0)) {
         set_cursor(0x7f02);
@@ -188,7 +188,7 @@ void show_transport_page(void)
         start_session(4);
     }
     else {
-        DAT_0066d264 = 0;
+        helicopter_view_on = 0;
         race_flags = race_flags & 0xffef;
         DAT_0064604e = 0;
         open_page((void *)draw_transport_page, (void *)transport_page_action, (void *)no_key_action);
@@ -207,7 +207,7 @@ void show_transport_page(void)
             }
             add_control(0, &DAT_00718b28, jj + 0x82, y_2 - 2, 0, pp[the_team * 2], 0, 0, 8);
             add_control(0, &DAT_00718b2c, jj + 0x6e, y_2 - 2, 0, pp[the_team * 2 + 1], 0, 0, 0x10);
-            FUN_0044e980(0, jj - 10, y_2, 0x78, 0x10);
+            add_press_hotspot(0, jj - 10, y_2, 0x78, 0x10);
         }
         add_control(0, &DAT_00718b30, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
         add_control(0, &DAT_00718b34, 500, 0x199, 2, 0x401b, 1, 9, 0);

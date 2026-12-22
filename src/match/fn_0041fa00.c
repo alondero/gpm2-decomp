@@ -19,7 +19,7 @@ int find_commercial_manager(int team);
 int rand();
 int strcpy();
 
-void FUN_0041fa00(void)
+void invent_replacement(void)
 {
     int person;
 

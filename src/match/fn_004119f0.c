@@ -4,15 +4,15 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_007153f4;
-extern unsigned int DAT_007153f8;
+extern unsigned int link_timer_procedure;
+extern unsigned int link_timer;
 
-void FUN_004119f0(void)
+void stop_link_timer(void)
 {
-    if (DAT_007153f4 != 0) {
+    if (link_timer_procedure != 0) {
     }
-    DAT_007153f4 = 0;
-    if ((DAT_007153f8 != 0) && (KillTimer((HWND)0x0, DAT_007153f8) != 0)) {
-        DAT_007153f8 = 0;
+    link_timer_procedure = 0;
+    if ((link_timer != 0) && (KillTimer((HWND)0x0, link_timer) != 0)) {
+        link_timer = 0;
     }
 }

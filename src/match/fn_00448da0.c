@@ -5,9 +5,9 @@
 #include <windows.h>
 #include "control.h"
 
-extern char DAT_0069c93e;
-extern unsigned short DAT_0069c944;
-extern unsigned short DAT_0069c946;
+extern char menu_row;
+extern unsigned short menu_left;
+extern unsigned short menu_top;
 extern unsigned char drop_down_menu;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -35,13 +35,13 @@ void draw_drop_down_panel(void)
 
     row_k = 0;
     the_string_id = *(UINT *)(&DAT_00716880 + (unsigned int)drop_down_menu * 4);
-    i = (unsigned int)DAT_0069c944;
-    j = (unsigned int)DAT_0069c946;
+    i = (unsigned int)menu_left;
+    j = (unsigned int)menu_top;
     the_width = panel_controls[0].right - i;
     this_height = j;
     for (; row_k < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)drop_down_menu * 2);
         row_k = row_k + 1) {
-        if (DAT_0069c93e == row_k) {
+        if (menu_row == row_k) {
             fill_area(i, j, the_width, 0x10, 0xb);
             text_colour = 10;
         }

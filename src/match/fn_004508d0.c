@@ -3,10 +3,10 @@
 
 #include "control.h"
 
-void FUN_004508f0();
+void make_icon_bar();
 
 void FUN_004508d0()
 {
     page_controls[0].flags |= 1;
-    FUN_004508f0(0, 0);
+    make_icon_bar(0, 0);
 }

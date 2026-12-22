@@ -4,11 +4,11 @@
 extern char DAT_00541ea8[];
 extern unsigned char DAT_00541eac;
 extern unsigned char DAT_00541eaf;
-extern char DAT_00542310[];
+extern char packet_buffer[];
 extern unsigned char DAT_00542311;
 extern int link_app;
 extern int network_player;
-extern int DAT_0057b2f6;
+extern int link_packet_handler;
 extern unsigned char DAT_0057b2fe;
 extern int DAT_0071b974;
 extern unsigned char DAT_0071b9e4;
@@ -16,12 +16,12 @@ struct block_18 { char bytes[18]; };
 extern int notice_is_open();
 extern int wait_for_network();
 extern int FUN_005088d0();
-extern int FUN_005094f0();
+extern int store_packet();
 extern int log_network_text();
 extern int FUN_00509b20();
 extern int __fastcall FUN_0053a060(int, int, int, int);
 
-char FUN_00508590(char param_1)
+char FUN_00508590(char kind)
 {
 #pragma pack(push, 1)
     struct {
@@ -54,12 +54,12 @@ LAB_00508617:
     ;
     _f.local_8 = 0xab;
     (*(int (__fastcall *)(int, int))*(int *)(_f.local_c + 0x24))(_f.local_c, _f.local_8);
-    FUN_0053a060(_f.local_c, (int)DAT_00542310, 1, 0xc8);
+    FUN_0053a060(_f.local_c, (int)packet_buffer, 1, 0xc8);
     if ((unsigned int)*(int *)(_f.local_c + 0x18) > 0) {
-        *(char *)(DAT_00542310 + *(int *)(_f.local_c + 0x18)) = 0;
+        *(char *)(packet_buffer + *(int *)(_f.local_c + 0x18)) = 0;
     }
-    if (*(unsigned char *)DAT_00542310 != 0x83) {
-        if (*(unsigned char *)DAT_00542310 == 0xab) {
+    if (*(unsigned char *)packet_buffer != 0x83) {
+        if (*(unsigned char *)packet_buffer == 0xab) {
             log_network_text("Receipt says hello!");
         }
         _f.count++;
@@ -69,7 +69,7 @@ LAB_00508617:
                 DAT_0071b9e4 = 0;
                 return 0;
             }
-            FUN_005094f0();
+            store_packet();
             DAT_0071b9e4 = 0;
             return 0;
         }
@@ -79,11 +79,11 @@ LAB_00508617:
         }
     }
     (*(int (__fastcall *)(int, int, int))*(int *)(_f.local_c + 0x58))(_f.local_c, (int)DAT_00541ea8, DAT_0057b2fe);
-    FUN_0053a060(_f.local_c, (int)DAT_00542310, 2, 0xc8);
+    FUN_0053a060(_f.local_c, (int)packet_buffer, 2, 0xc8);
     if ((unsigned int)*(int *)(_f.local_c + 0x18) > 0) {
-        *(char *)(DAT_00542310 + *(int *)(_f.local_c + 0x18)) = 0;
+        *(char *)(packet_buffer + *(int *)(_f.local_c + 0x18)) = 0;
     }
-    if (*(unsigned char *)DAT_00542310 != 0x97) {
+    if (*(unsigned char *)packet_buffer != 0x97) {
     LAB_0050873d:
         ;
         _f.count++;
@@ -93,14 +93,14 @@ LAB_00508617:
                 DAT_0071b9e4 = 0;
                 return 0;
             }
-            FUN_005094f0();
+            store_packet();
             DAT_0071b9e4 = 0;
             return 0;
         }
         log_network_text("Retry no ED_OK.");
         goto LAB_00508617;
     }
-    if (DAT_00542311 != param_1) {
+    if (DAT_00542311 != kind) {
         log_network_text("Retry incorrect message reply value.");
         goto LAB_0050873d;
     }
@@ -117,7 +117,7 @@ LAB_00508617:
             DAT_0071b974 = 1;
             FUN_00509b20();
         }
-        if (DAT_0057b2f6 != 0) {
+        if (link_packet_handler != 0) {
             *(struct block_18 *)&_f.local_24 = *(struct block_18 *)(DAT_00541ea8 + 5);
             _f.local_16 = _f.local_22;
             _f.local_22 = 0xc;
@@ -128,7 +128,7 @@ LAB_00508617:
             else {
                 _f.local_1a = 0;
             }
-            (*(int (*)())DAT_0057b2f6)((int)&_f.local_24, (int)(DAT_00541ea8 + 5));
+            (*(int (*)())link_packet_handler)((int)&_f.local_24, (int)(DAT_00541ea8 + 5));
         }
         break;
     }

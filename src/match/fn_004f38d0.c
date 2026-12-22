@@ -20,8 +20,8 @@ extern int show_page();
 extern int money_text();
 extern int send_mail();
 extern int FUN_004f07e0();
-extern int FUN_004f0f30();
-extern int FUN_004f1dc0();
+extern int tyre_price();
+extern int change_price();
 extern int send_staff_change();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int atoi();
@@ -51,7 +51,7 @@ void FUN_004f38d0(void)
         if (teams[player_team].tyre_supplier != 5) {
             local_8 = teams[page_choice_1].tyre_races_left * teams[page_choice_1].tyre_cost;
         }
-        the_price = FUN_004f0f30(*(int *)page_choice_2, entered_l);
+        the_price = tyre_price(*(int *)page_choice_2, entered_l);
         this_amount = atol((int)(panel_text + 0xfa));
         LoadStringA(app_instance, 0x270d, (int)text_buffer, 0xff);
         format_7 = (int)text_buffer;
@@ -62,7 +62,7 @@ void FUN_004f38d0(void)
             this_format = (int)text_buffer;
             sprintf(strchr((int)this_text, 0), this_format, money_text(local_8), (int)(tyre_suppliers[teams[page_choice_1].tyre_supplier].name));
         }
-        the_price = FUN_004f1dc0(the_price, teams[player_team].tyre_haggle, 0x64);
+        the_price = change_price(the_price, teams[player_team].tyre_haggle, 0x64);
         if ((unsigned int)this_amount >= the_price) {
             LoadStringA(app_instance, 0x2221, (int)title_buffer, 0xff);
             title = (int)title_buffer;

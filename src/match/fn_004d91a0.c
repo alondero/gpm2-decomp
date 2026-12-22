@@ -19,7 +19,7 @@ extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
 extern char component_names[];
-extern char DAT_0071e6f8[];
+extern char research_line_names[];
 extern int draw_text();
 extern int draw_coloured_panel_text();
 extern int find_designer();
@@ -104,7 +104,7 @@ void FUN_004d91a0(int team)
     case 0:
         LoadStringA(app_instance, 0xbb9, (int)text_buffer, 0xff);
         format_8 = (int)text_buffer;
-        sprintf((int)text_9, format_8, *(int *)(DAT_0071e6f8 + *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) * 4));
+        sprintf((int)text_9, format_8, *(int *)(research_line_names + *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) * 4));
         draw_text((int)text_9, 0x78, a, 0);
         a += 0x10;
         string_id_l = *(int *)(DAT_005beb9a + team * 0xb7c + page_choice_3 * 0x2a);

@@ -7,7 +7,7 @@
 #undef sprintf
 #include "car.h"
 
-extern char DAT_00638d00;
+extern char car_pictures;
 extern short focus_car;
 extern char text_buffer;
 extern int app_instance;
@@ -43,7 +43,7 @@ void draw_grid_editor_page(void)
     for (; the_counter < 0x1a; the_counter = the_counter + 1) {
         draw_picture((int)cars[the_counter].heading,
             (int)cars[the_counter].x,
-            (int)cars[the_counter].y, 8, 8, &DAT_00638d00);
+            (int)cars[the_counter].y, 8, 8, &car_pictures);
         draw_number((int)cars[the_counter].x, 0x14, the_counter * 0xf + 0x14, 0);
         draw_number((int)cars[the_counter].y, 0x46, the_counter * 0xf + 0x14, 0);
     }

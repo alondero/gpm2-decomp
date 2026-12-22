@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ed300.
 
-extern unsigned int DAT_005b03d8;
+extern unsigned int movie_picture;
 extern short DAT_005b03dc;
 extern unsigned int DAT_005b03ec;
 extern unsigned char DAT_005b03f0;
@@ -19,14 +19,14 @@ extern unsigned int DAT_005b08d4;
 extern unsigned int DAT_005b08dc;
 extern unsigned int DAT_005b0a84;
 extern unsigned int window_dc;
-extern unsigned int DAT_0071b1cc;
+extern unsigned int movie;
 extern unsigned short _DAT_005b0478;
 extern unsigned short _DAT_005b047a;
 extern unsigned int _DAT_005b04b4;
 extern unsigned int _DAT_005b04bc;
 extern char s_flis_6b_fli_0071b1d0[];
 int FUN_004ed4e0(void);
-int FUN_004edbb0(int param_1, char *text);
+int FUN_004edbb0(int buffer, char *text);
 int stop_movie(int run_callback);
 int FUN_004eded0(void);
 int FUN_004ee2b0(char *name);
@@ -66,11 +66,11 @@ play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned i
         }
         DAT_005b04b0 = 0;
         DAT_005b08d4 = 0;
-        DAT_005b03d8 = DAT_005b0480;
+        movie_picture = DAT_005b0480;
         DAT_005b08d0 = (unsigned int)DAT_005b03f8;
         DAT_005b0a84 = (unsigned int)DAT_005b03fa;
-        DAT_0071b1cc = &DAT_005b03f0;
-        DAT_005b08dc = (unsigned int)*(unsigned short *)((char *)DAT_0071b1cc + 6);
+        movie = &DAT_005b03f0;
+        DAT_005b08dc = (unsigned int)*(unsigned short *)((char *)movie + 6);
         if (_stricmp(name, s_flis_6b_fli_0071b1d0) == 0) {
             DAT_005b08dc = 0x27;
         }

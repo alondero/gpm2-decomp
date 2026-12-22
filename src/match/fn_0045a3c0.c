@@ -6,7 +6,7 @@
 #include "part.h"
 #include "team.h"
 
-extern unsigned int DAT_0068040c;
+extern unsigned int kept_choice;
 extern unsigned int DAT_006909e0;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
@@ -22,7 +22,7 @@ extern unsigned char *component_names;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int show_panel(unsigned char flags);
-int FUN_00407420(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int add_panel_drag_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 int draw_part_shelf_panel(void);
 int part_shelf_panel_action(void);
@@ -60,13 +60,13 @@ void show_part_shelf_panel(void)
     for (; frame.second < 0x10; frame.second = frame.second + 1) {
         if ((parts[page_choice_3 * 0x10 + frame.second].cost >= 0) &&
             (teams[player_team].part_owned[page_choice_3][frame.second] != 16)) {
-            FUN_00407420(teams[player_team].part_owned[page_choice_3][frame.second],
+            add_panel_drag_hotspot(teams[player_team].part_owned[page_choice_3][frame.second],
                 ((frame.second & 3) * 0x45 + 0xb6) - panel_x,
                 DAT_007176c8[frame.second >> 2] - panel_y, 0x42, 0x44);
         }
         else {
         }
     }
-    DAT_0068040c = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
+    kept_choice = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
     show_panel(0);
 }

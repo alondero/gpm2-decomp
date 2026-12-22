@@ -10,7 +10,7 @@ int FUN_00401490();
 int FUN_004015f0();
 int show_career_options_page();
 int FUN_004eea60();
-int FUN_00538e60();
+int poll_link_messages();
 
 int __stdcall FUN_00401510(int param_1, int param_2, int text, int param_4)
 {
@@ -34,7 +34,7 @@ int __stdcall FUN_00401510(int param_1, int param_2, int text, int param_4)
             FUN_004015f0();
         } else {
             if (network_mode != 0) {
-                FUN_00538e60();
+                poll_link_messages();
             }
             if (FUN_004015f0() != 0) {
                 WaitMessage();

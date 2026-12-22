@@ -13,7 +13,7 @@ extern int DAT_006b74d0;
 extern short player_team;
 extern char staff_kind;
 extern int count_assistants();
-extern int FUN_0041e2a0();
+extern int find_salary_ranges();
 
 int FUN_00423180(int team, int role, int person, int param_4, int param_5, int param_6, int param_7)
 {
@@ -32,7 +32,7 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
     } _f;
 #pragma pack(pop)
 
-    FUN_0041e2a0();
+    find_salary_ranges();
     switch (role) {
     case 4:
         _f.staff_talks = (int)(&teams[team].staff_talks[0][person]);
@@ -100,7 +100,7 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
     if ((team + 0) == _f.team) {
         if (_f.salary < param_4) {
             staff_kind = (char)role;
-            FUN_0041e2a0();
+            find_salary_ranges();
             _f.local_18 = DAT_006b74b0 >> 2;
             _f.local_18 = (teams[_f.team].position >> 2) * _f.local_18;
             _f.local_18 = _f.local_18 / 0x20;
@@ -183,7 +183,7 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
     }
     if (teams[_f.team].position < 3) {
         staff_kind = (char)role;
-        FUN_0041e2a0();
+        find_salary_ranges();
         if (role == 7) {
             if (param_6 > 9) {
             }

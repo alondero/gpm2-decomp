@@ -4,7 +4,7 @@
 int contract_is_signed(int team, int role);
 unsigned char * next_contract(int team, int role);
 
-unsigned int FUN_0042b270(unsigned int team, unsigned int role)
+unsigned int next_contract_salary(unsigned int team, unsigned int role)
 {
     int contract;
 

@@ -17,7 +17,7 @@ extern int undim_control();
 extern int icon_bar_action();
 extern int start_session();
 extern int next_event();
-extern int FUN_004e8400();
+extern int leave_results_pages();
 
 void championship_page_action(void)
 {
@@ -33,7 +33,7 @@ void championship_page_action(void)
     case 1:
         switch (page_context) {
         case 0:
-            FUN_004e8400();
+            leave_results_pages();
             break;
         case 0xa:
             next_event();

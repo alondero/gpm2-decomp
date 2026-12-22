@@ -17,7 +17,7 @@ int restore_area(int x, int y, int width, int height);
 int FUN_0049d8e0(void);
 int FUN_0049dce0(void);
 int FUN_0049fc90(void);
-int FUN_004a1450(void);
+int draw_race_name_bar(void);
 int find_window(int kind);
 
 void FUN_004f7710(void)
@@ -28,7 +28,7 @@ void FUN_004f7710(void)
     if (((local_10[3] != -1) && (windows[current_window].in_use != 0)) &&
         (windows[current_window].handle != 0)) {
         restore_area(0, 0, 0x13a, 0xe2);
-        FUN_004a1450();
+        draw_race_name_bar();
         fill_area(0x1a, 0x22, 0x108, 0x8a, 0xb);
         if (((session_type == 1) || (session_type == 3)) || (session_type == 4)) {
             LoadStringA((&app_instance)[0], session_type + 0x261, &text_buffer, 0xff);

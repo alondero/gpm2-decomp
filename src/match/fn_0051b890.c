@@ -4,7 +4,7 @@
 #include "car.h"
 
 extern short focus_car;
-extern char DAT_00646670[];
+extern char lap_positions[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -56,14 +56,14 @@ void FUN_0051b890(void)
     draw_line(local_48 - 6, local_9 + 1, 0x212, local_9 + 1, 0xa);
     draw_line(local_48 - 6, local_9 - local_54, local_48 - 6, local_9 + 1, 0xa);
     for (h = 1; h < 0x53; h++) {
-        if (*(char *)(DAT_00646670 + h + focus_car * 0x5a) > 0x1b || cars[focus_car].lap <= h) {
+        if (*(char *)(lap_positions + h + focus_car * 0x5a) > 0x1b || cars[focus_car].lap <= h) {
             break;
         }
-        local_14 = 0x1b - *(char *)(DAT_00646670 + h + focus_car * 0x5a) << 3;
+        local_14 = 0x1b - *(char *)(lap_positions + h + focus_car * 0x5a) << 3;
         FUN_0047c3e0(h * 7 + 0x18, local_9, 4, -local_14, 4, 6, 0xdc, 0xca, 0xbc);
         if ((h - 1) / 5 * 5 == h - 1) {
             text_colour = 0xdc;
-            sprintf((int)text_9, (int)DAT_0071c268, *(char *)(DAT_00646670 + h + focus_car * 0x5a) + 1);
+            sprintf((int)text_9, (int)DAT_0071c268, *(char *)(lap_positions + h + focus_car * 0x5a) + 1);
             draw_text((int)text_9, h * 7 + 0x1b, 0x6e, 0);
             text_colour = 0xb;
             sprintf((int)text_9, (int)DAT_0071c26c, h);

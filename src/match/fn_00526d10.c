@@ -6,8 +6,8 @@
 extern int panel_control;
 extern int active_control;
 extern short DAT_00646048;
-extern short DAT_00645fe0;
-extern short DAT_00645fe2;
+extern short view_follows_focus;
+extern short view_car;
 extern short DAT_00645fe6[];
 extern signed char ui_mode;
 void close_panel();
@@ -27,8 +27,8 @@ void pick_focus_car_panel_action(void)
         close_panel(0);
         enable_race_menus();
         if (panel_control == 0) {
-            DAT_00645fe2 = DAT_00645fe6[DAT_00646048];
-            DAT_00645fe0 = 0;
+            view_car = DAT_00645fe6[DAT_00646048];
+            view_follows_focus = 0;
             the_jj = find_control(-3);
             set_controls_on(the_jj, the_jj, 1, 1);
             draw_control(the_jj, 0);

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045c0a0.
 
+#include "speed.h"
 #include "engine.h"
 #include "track.h"
 #include "car.h"
@@ -11,7 +12,6 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_0;
-extern char DAT_006907e0[];
 extern short minimum_weight;
 extern unsigned char season_number;
 extern char part_count[];
@@ -28,19 +28,19 @@ extern unsigned char DAT_00715f91;
 extern unsigned char DAT_00715f92;
 extern int find_driver();
 extern int fitted_part();
-extern int FUN_00457d80();
-extern int FUN_0046d020();
+extern int tyre_pressure_step();
+extern int ideal_centre_of_gravity();
 extern int FUN_0049d640();
 extern int part_can_be_changed();
-extern int FUN_004d1cb0();
-extern int FUN_004d1d60();
-extern int FUN_004e26c0();
-extern int FUN_004e2760();
-extern int FUN_005235a0();
+extern int ideal_suspension();
+extern int ideal_tyre_pressure();
+extern int ideal_brake_balance();
+extern int top_gear_is_wrong();
+extern int copy_performance_to_cars();
 
-void FUN_0045c0a0(int param_1)
+void work_out_performance(int for_race)
 {
-    int local_d0_i;
+    int speed_2;
     int the_part;
     int local_cc_g;
     char local_c4_h[4];
@@ -63,7 +63,7 @@ void FUN_0045c0a0(int param_1)
     int driver_a;
     int local_8;
     int local_e0_m;
-    int local_4_l;
+    int acceleration_3;
 
     local_10_f = 0;
     local_8 = DAT_00715f8e * 0xa;
@@ -87,7 +87,7 @@ void FUN_0045c0a0(int param_1)
                     fitted_part(team_4, seat, component_7, the_part, 1);
                 }
             }
-            local_d0_i = (int)(DAT_006907e0 + team_4 * 0x24 + seat * 0xc);
+            speed_2 = (int)(straight_speeds[team_4][seat].speed);
             driver_a = find_driver(team_4, seat) - 1;
             *(int *)(part_2 + 0x84) = 0;
             local_24_b = 0;
@@ -116,10 +116,10 @@ void FUN_0045c0a0(int param_1)
             }
             if (teams[team_4].control == 1) {
                 *(char *)(part_2 + 0x8d) = 0;
-                if (param_1 != 0 && driver_a != -1) {
+                if (for_race != 0 && driver_a != -1) {
                     the_part = (char)drivers[driver_a].quickness;
                     for (component_7 = 0; component_7 < 4; component_7++) {
-                        local_b0_h = FUN_004d1cb0(current_track.suspension, the_part, component_7);
+                        local_b0_h = ideal_suspension(current_track.suspension, the_part, component_7);
                         if (*(unsigned char *)(component_7 + part_2 + 0x89) > local_b0_h) {
                             *(char *)(part_2 + 0x8d) = (*(unsigned char *)(component_7 + part_2 + 0x89) - (unsigned char)local_b0_h) + *(unsigned char *)(part_2 + 0x8d);
                             *(int *)(part_2 + 0x84) |= 0x800;
@@ -147,23 +147,23 @@ void FUN_0045c0a0(int param_1)
                     local_c0_h -= (0x64 - teams[team_4].engine_test_laps) * 3 / 2;
                 }
             }
-            local_4_l = engines[teams[team_4].engine].field_16;
-            local_4_l -= (DAT_00715f86 - *(unsigned char *)(part_2 + 6)) * 0x32;
+            acceleration_3 = engines[teams[team_4].engine].acceleration;
+            acceleration_3 -= (DAT_00715f86 - *(unsigned char *)(part_2 + 6)) * 0x32;
             if ((*(unsigned short *)(part_2 + 0x14) & 4) != 0) {
-                local_4_l += teams[team_4].line_progress[2] * 5 + 0x1f4;
+                acceleration_3 += teams[team_4].line_progress[2] * 5 + 0x1f4;
             }
             if ((*(unsigned short *)(part_2 + 0x14) & 0x20) != 0 && (*(unsigned short *)(part_2 + 0x14) & 0x40) == 0) {
-                local_4_l += teams[team_4].line_progress[5] + 0x32;
+                acceleration_3 += teams[team_4].line_progress[5] + 0x32;
             }
             if ((*(unsigned short *)(part_2 + 0x14) & 0x40) != 0) {
-                local_4_l += teams[team_4].line_progress[6] * 0x19 / 0xa + 0x7d;
+                acceleration_3 += teams[team_4].line_progress[6] * 0x19 / 0xa + 0x7d;
             }
             local_b4_h = 0;
             local_ac_g = 0;
             local_b4_h += ((DAT_00715f87 - *(unsigned char *)(part_2 + 8)) + 1) * 0xf;
             local_b4_h += ((DAT_00715f83 - *(unsigned char *)(part_2 + 3)) + 1) * 0x1e;
             local_b4_h += ((DAT_00715f84 - *(unsigned char *)(part_2 + 4)) + 1) * 0x3c;
-            if (teams[team_4].control == 1 && param_1 != 0 && driver_a >= 0 && (char)drivers[driver_a].experience < 2) {
+            if (teams[team_4].control == 1 && for_race != 0 && driver_a >= 0 && (char)drivers[driver_a].experience < 2) {
                 local_b4_h += 0x1f4;
             }
             if ((*(unsigned short *)(part_2 + 0x14) & 8) != 0) {
@@ -201,7 +201,7 @@ void FUN_0045c0a0(int param_1)
                 local_ac_g += local_e0_m;
             }
             the_part = *(short *)(part_2 + 0x1a);
-            if (FUN_004d1d60(session_track.tyre_pressure) == FUN_00457d80(the_part)) {
+            if (ideal_tyre_pressure(session_track.tyre_pressure) == tyre_pressure_step(the_part)) {
             }
             else {
                 local_c0_h -= 0x2bc;
@@ -219,7 +219,7 @@ void FUN_0045c0a0(int param_1)
                 if (the_part < 0x5a) {
                     the_part = (0x5a - the_part) / 7;
                     local_b4_h += the_part * 0xaa / 0x50;
-                    local_4_l += the_part * 0xaa / 0x50;
+                    acceleration_3 += the_part * 0xaa / 0x50;
                 }
                 else {
                     if (the_part > 0xaa) {
@@ -229,13 +229,13 @@ void FUN_0045c0a0(int param_1)
                         if (the_part > 0x5a) {
                             the_part = (the_part - 0x5a) / 7;
                             local_b4_h -= the_part * 0xaa / 0x50;
-                            local_4_l -= the_part * 0xaa / 0x50;
+                            acceleration_3 -= the_part * 0xaa / 0x50;
                         }
                     }
                 }
             }
             if (teams[team_4].control == 1) {
-                local_cc_g = FUN_004e26c0(team_4, seat);
+                local_cc_g = ideal_brake_balance(team_4, seat);
                 the_part = *(short *)(part_2 + 0x2c);
                 if (local_cc_g > the_part) {
                     local_b4_h += (local_cc_g - the_part) * 0x3e8 / 0x12c;
@@ -244,7 +244,7 @@ void FUN_0045c0a0(int param_1)
                     local_b4_h += (the_part - local_cc_g) * 0x3e8 / 0x12c;
                 }
                 if (*(short *)(part_2 + 0x76) > 0) {
-                    local_cc_g = *(short *)(part_2 + 0x72) - FUN_0046d020(team_4, seat);
+                    local_cc_g = *(short *)(part_2 + 0x72) - ideal_centre_of_gravity(team_4, seat);
                     if (local_cc_g > 0) {
                         local_b4_h += local_cc_g * 0x1f4 / 0x1e;
                     }
@@ -257,7 +257,7 @@ void FUN_0045c0a0(int param_1)
                 *(int *)local_c4_h = FUN_0049d640(0, *(short *)(part_2 + 0x16), *(short *)(part_2 + 0x18));
                 local_b4_h -= *(short *)((local_c4_h + 2)) * 0x2d;
                 local_c0_h += *(short *)local_c4_h * 0x3c;
-                the_part = FUN_004e2760(team_4, seat);
+                the_part = top_gear_is_wrong(team_4, seat);
                 if (the_part > 0) {
                     local_c0_h -= the_part * 0x3e8;
                 }
@@ -290,13 +290,13 @@ void FUN_0045c0a0(int param_1)
             *(short *)(part_2 + 0x82) = local_c0_h;
             *(short *)(part_2 + 0x7c) = local_b4_h;
             *(short *)(part_2 + 0x7e) = local_ac_g;
-            if (local_4_l < 0x384) {
-                local_4_l = 0x384 - (0x384 - local_4_l) / 4;
+            if (acceleration_3 < 0x384) {
+                acceleration_3 = 0x384 - (0x384 - acceleration_3) / 4;
             }
-            *(short *)(part_2 + 0x80) = local_4_l;
+            *(short *)(part_2 + 0x80) = acceleration_3;
         }
     }
     if ((int)&cars[0] != 0) {
-        FUN_005235a0();
+        copy_performance_to_cars();
     }
 }

@@ -7,14 +7,14 @@
 #undef strcpy
 
 extern unsigned int current_music;
-extern unsigned int DAT_0061b258;
+extern unsigned int restart_sound;
 extern unsigned short game_options;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern char s_end_play_music_sample_00719448[];
 extern char s_play_music_sample__early_exit_00719428[];
 int FUN_004b3690(unsigned int param_1, LPCSTR name);
-int FUN_004b81e0(void);
+int pause_for_sound(void);
 int strcpy();
 
 void play_music(int tune)
@@ -24,11 +24,11 @@ void play_music(int tune)
 
     tune = tune > 0 ? tune : 0;
     if ((game_options & 1) != 0) {
-        if ((tune + 0 == current_music) && (DAT_0061b258 == 0)) {
-            FUN_004b81e0(s_play_music_sample__early_exit_00719428);
+        if ((tune + 0 == current_music) && (restart_sound == 0)) {
+            pause_for_sound(s_play_music_sample__early_exit_00719428);
             return;
         }
-        DAT_0061b258 = 1;
+        restart_sound = 1;
         LoadStringA(app_instance, tune + 16999, &text_buffer, 0xff);
         the_text = (int)&text_buffer;
         strcpy(text, the_text);
@@ -36,7 +36,7 @@ void play_music(int tune)
         current_music = tune;
     }
     else {
-        DAT_0061b258 = 0;
+        restart_sound = 0;
     }
-    FUN_004b81e0(s_end_play_music_sample_00719448);
+    pause_for_sound(s_end_play_music_sample_00719448);
 }

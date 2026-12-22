@@ -36,8 +36,8 @@ extern int close_panel();
 extern int draw_team_bar();
 extern int load_external_part_pictures();
 extern int load_internal_part_pictures();
-extern int FUN_00454760();
-extern int FUN_004548b0();
+extern int redraw_internal_part();
+extern int redraw_external_part();
 extern int show_pick_internal_part_panel();
 extern int fitted_part();
 extern int draw_chassis_weight();
@@ -91,12 +91,12 @@ void part_shelf_panel_action(void)
             }
             if (page_choice_3 >= 0xb) {
                 load_external_part_pictures();
-                FUN_004548b0(page_choice_3 - 0xb, 1);
+                redraw_external_part(page_choice_3 - 0xb, 1);
                 draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
             }
             else {
                 load_internal_part_pictures();
-                FUN_00454760(page_choice_3, 1);
+                redraw_internal_part(page_choice_3, 1);
                 draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
             }
             draw_team_bar(1);

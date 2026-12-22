@@ -23,9 +23,9 @@ extern int advance_game();
 extern int draw_team_bar();
 extern int show_message();
 extern int FUN_00450650();
-extern int FUN_00450770();
+extern int release_control();
 extern int icon_bar_action();
-extern int FUN_00453950();
+extern int leave_car_pages();
 extern int show_manufacturing_page();
 extern int FUN_00461de0();
 extern int FUN_00461ed0();
@@ -77,7 +77,7 @@ void manufacturing_page_action(void)
         advance_game(0);
         return;
     case 1:
-        FUN_00453950();
+        leave_car_pages();
         return;
     case 2:
         if (page_choice_1 == 0) {
@@ -114,7 +114,7 @@ void manufacturing_page_action(void)
         }
         else {
             if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(part_count + local_12) - 1 + player_team * 0xe78) + local_12 * 0x10) == *(unsigned char *)(part_count + local_12) - 1) {
-                FUN_00450770();
+                release_control();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
                 title_3 = (int)title_buffer;
@@ -125,7 +125,7 @@ void manufacturing_page_action(void)
             }
             else {
                 if (teams[player_team].part_stage[local_12] >= 0xa) {
-                    FUN_00450770();
+                    release_control();
                     active_control = 0x270f;
                     LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
                     title = (int)title_buffer;
@@ -165,7 +165,7 @@ void manufacturing_page_action(void)
                 format_2 = (int)text_buffer;
                 sprintf((int)text_9, format_2, money_text(this_amount));
                 control_a = active_control;
-                FUN_00450770();
+                release_control();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x1d28, (int)text_buffer, 0xff);
                 title_m = (int)text_buffer;
@@ -178,7 +178,7 @@ void manufacturing_page_action(void)
                 }
                 else {
                     local_13 = 0;
-                    FUN_00450770();
+                    release_control();
                 }
             }
             if (local_13 != 0) {
@@ -207,7 +207,7 @@ void manufacturing_page_action(void)
                 FUN_00462050(this_control_value, 1);
                 FUN_00461ed0(1);
                 if (local_13 == 2) {
-                    FUN_00450770();
+                    release_control();
                 }
             }
         }

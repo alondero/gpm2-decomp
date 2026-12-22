@@ -13,7 +13,7 @@ void close_notice();
 void next_event();
 int find_ended_team();
 void FUN_004d20a0();
-void FUN_004a3d60();
+void announce_next_race();
 void FUN_004accc0();
 int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
@@ -48,7 +48,7 @@ void FUN_00502130(int command)
         if (find_ended_team() != -1) {
             FUN_004d20a0();
         } else {
-            FUN_004a3d60();
+            announce_next_race();
         }
         break;
     default:

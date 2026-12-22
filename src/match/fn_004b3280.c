@@ -11,7 +11,7 @@ extern int DAT_005f3180;
 extern int DAT_0061b234;
 extern int DAT_0061b24c;
 
-char FUN_004b3280(unsigned int param_1, LPCSTR name)
+char FUN_004b3280(unsigned int tune, LPCSTR name)
 {
     HFILE hFile;
 

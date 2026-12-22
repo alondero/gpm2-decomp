@@ -5,24 +5,24 @@
 
 extern unsigned char DAT_006510d1;
 extern unsigned char session_type;
-extern char DAT_0066dea0[];
-extern char DAT_0066dea4[];
-extern char DAT_0066dea8[];
-extern char DAT_0066e4e0[];
-extern int DAT_0066e50c;
+extern char tv_event_kind[];
+extern char tv_event_car[];
+extern char tv_event_other_car[];
+extern char coverage_flags[];
+extern int coverage_queue_length;
 extern int report_incident();
 
-void FUN_005209f0(int car, int other_car, int param_3)
+void queue_tv_event(int car, int other_car, int event)
 {
     int local_8;
     int the_other_driver;
     int other_team;
     int other_team_5;
-    int local_1;
+    int event_n;
     int this_driver;
 
     other_team_5 = -1;
-    local_1 = param_3;
+    event_n = event;
     if (other_car != -1) {
         other_team_5 = cars[other_car].team;
         this_driver = cars[other_car].driver;
@@ -32,7 +32,7 @@ void FUN_005209f0(int car, int other_car, int param_3)
         the_other_driver = cars[car].driver;
     }
     if (session_type == 5) {
-        switch (param_3) {
+        switch (event) {
         case 2:
         case 4:
         case 5:
@@ -49,7 +49,7 @@ void FUN_005209f0(int car, int other_car, int param_3)
                 return;
             }
             else {
-                switch (param_3) {
+                switch (event) {
                 case 7:
                     local_8 = 1;
                     report_incident(4, car, other_car);
@@ -72,7 +72,7 @@ void FUN_005209f0(int car, int other_car, int param_3)
         }
     }
     else {
-        if (param_3 == 0x14) {
+        if (event == 0x14) {
             local_8 = 0;
             report_incident(0xb, -1, -1);
         }
@@ -80,20 +80,20 @@ void FUN_005209f0(int car, int other_car, int param_3)
             return;
         }
     }
-    if (((other_car == -1 && (car == -1 || (1 << (char)local_8 & *(unsigned char *)(DAT_0066e4e0 + car)) != 0)) || (other_car != -1 && (1 << (char)local_8 & *(unsigned char *)(DAT_0066e4e0 + other_car)) != 0) || param_3 == 0x14) && DAT_006510d1 != 9 && (DAT_006510d1 == 0 || DAT_006510d1 == 1 || DAT_006510d1 == 0xa || param_3 == 0x14)) {
-        if (local_1 == 1 || local_1 == 0xa) {
+    if (((other_car == -1 && (car == -1 || (1 << (char)local_8 & *(unsigned char *)(coverage_flags + car)) != 0)) || (other_car != -1 && (1 << (char)local_8 & *(unsigned char *)(coverage_flags + other_car)) != 0) || event == 0x14) && DAT_006510d1 != 9 && (DAT_006510d1 == 0 || DAT_006510d1 == 1 || DAT_006510d1 == 0xa || event == 0x14)) {
+        if (event_n == 1 || event_n == 0xa) {
             if (cars[car].state == 0x86 || cars[car].state == 0x84 || cars[car].state == 0x85 || cars[car].state == 0x82) {
                 return;
             }
         }
         else {
-            if ((local_1 == 7 || local_1 == 8) && cars[car].pit_wish == 0x64) {
+            if ((event_n == 7 || event_n == 8) && cars[car].pit_wish == 0x64) {
                 return;
             }
         }
-        *(int *)(DAT_0066dea0 + (DAT_0066e50c << 4)) = param_3;
-        *(int *)(DAT_0066dea4 + (DAT_0066e50c << 4)) = car;
-        *(int *)(DAT_0066dea8 + (DAT_0066e50c << 4)) = other_car;
-        DAT_0066e50c++;
+        *(int *)(tv_event_kind + (coverage_queue_length << 4)) = event;
+        *(int *)(tv_event_car + (coverage_queue_length << 4)) = car;
+        *(int *)(tv_event_other_car + (coverage_queue_length << 4)) = other_car;
+        coverage_queue_length++;
     }
 }

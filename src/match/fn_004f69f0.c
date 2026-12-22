@@ -7,7 +7,7 @@ extern short focus_car;
 extern int current_window;
 int fill_area(int x, int y, int width, int height, int colour);
 int FUN_004a0c50(int car);
-int FUN_004a1450(void);
+int draw_race_name_bar(void);
 int find_window(int kind);
 int push_window(int window);
 int pop_window(void);
@@ -25,7 +25,7 @@ void FUN_004f69f0(void)
         }
         if ((windows[current_window].in_use != 0) &&
             (windows[current_window].handle != 0)) {
-            FUN_004a1450();
+            draw_race_name_bar();
             fill_area(0x1a, 0x22, 0x108, 0x8a, 10);
             FUN_004a0c50((int)focus_car);
         }

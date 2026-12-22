@@ -11,7 +11,7 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_0;
-extern unsigned char DAT_005c80fa;
+extern unsigned char advice_number;
 extern char DAT_005c8100[];
 extern char DAT_005c948a;
 extern char DAT_005c948b;
@@ -31,17 +31,17 @@ extern char DAT_0071aa84[];
 extern char DAT_0071aa88[];
 extern char component_names[];
 extern char sponsor_names[];
-extern char DAT_0071e6f8[];
+extern char research_line_names[];
 extern int part_name();
 extern int trim_name();
 extern int sponsor_is_available();
-extern int FUN_004e2630();
+extern int brake_balance_error();
 extern int FUN_004e2710();
-extern int FUN_004e2760();
+extern int top_gear_is_wrong();
 extern int FUN_004e2960();
 extern int FUN_004e2aa0();
-extern int FUN_004e2b20();
-extern int FUN_004e2bd0();
+extern int centre_of_gravity_error();
+extern int wing_angle_for_weather();
 extern int wing_reference_angle();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
@@ -151,7 +151,7 @@ void FUN_004e1190(int format)
     _f.local_1894 = 0x19;
     _f.name = 0;
     _f.local_173c = 0;
-    switch (DAT_005c80fa) {
+    switch (advice_number) {
     case 0x26:
     case 0x27:
         DAT_005c948b = 0;
@@ -162,8 +162,8 @@ void FUN_004e1190(int format)
             strcpy((int)DAT_005c8100, _f.text_21);
             return;
         }
-        if (DAT_005c80fa == 0x26) {
-            switch (FUN_004e2630(player_team, DAT_00680404)) {
+        if (advice_number == 0x26) {
+            switch (brake_balance_error(player_team, DAT_00680404)) {
             case 1:
                 LoadStringA(app_instance, 0x23b6, (int)text_buffer, 0xff);
                 _f.text_20 = (int)text_buffer;
@@ -179,7 +179,7 @@ void FUN_004e1190(int format)
                 DAT_005c948b = 1;
                 break;
             }
-            if (FUN_004e2760(player_team, DAT_00680404) > 0) {
+            if (top_gear_is_wrong(player_team, DAT_00680404) > 0) {
                 switch (FUN_004e2960(player_team, DAT_00680404)) {
                 case 1:
                     LoadStringA(app_instance, 0x3b5a, (int)text_buffer, 0xff);
@@ -229,7 +229,7 @@ void FUN_004e1190(int format)
                 DAT_005c948b = 1;
             }
             else {
-                switch (FUN_004e2b20(player_team, DAT_00680404)) {
+                switch (centre_of_gravity_error(player_team, DAT_00680404)) {
                 case 1:
                     LoadStringA(app_instance, 0x23b8, (int)text_buffer, 0xff);
                     _f.text_11 = (int)text_buffer;
@@ -263,7 +263,7 @@ void FUN_004e1190(int format)
                 _f.local_173c = 1;
                 DAT_005c948b = 1;
             }
-            _f.roll = FUN_004e2bd0();
+            _f.roll = wing_angle_for_weather();
             if (chassis[player_team][DAT_00680404].front_wing < _f.roll) {
                 LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
                 _f.text_7 = (int)text_buffer;
@@ -282,12 +282,12 @@ void FUN_004e1190(int format)
             }
         }
         _f.roll = rand() * 0x14 / 0x7fff;
-        if (DAT_005c80fa == 0x26) {
+        if (advice_number == 0x26) {
             _f.local_1398 = 0;
             _f.local_4 = 7;
         }
         else {
-            if (DAT_005c80fa == 0x27) {
+            if (advice_number == 0x27) {
                 _f.local_1398 = 0xb;
                 _f.local_4 = 0x12;
             }
@@ -398,7 +398,7 @@ void FUN_004e1190(int format)
         for (_f.component = 0; _f.component < 9; _f.component++) {
             if ((1 << _f.component & ((&banned_driver_aids)[0] + 0)) != 0) {
                 _f.roll++;
-                strcat((int)&_f.text_25, *(int *)(DAT_0071e6f8 + _f.component * 4));
+                strcat((int)&_f.text_25, *(int *)(research_line_names + _f.component * 4));
                 strcat((int)&_f.text_25, (int)DAT_0071aa7c);
                 if (_f.roll % 3 == 0) {
                     strcat((int)&_f.text_25, (int)DAT_0071aa80);
@@ -413,10 +413,10 @@ void FUN_004e1190(int format)
         for (_f.j = 0; _f.j < 9; _f.j++) {
             _f.local_c = teams[player_team].line_progress[_f.j] / 0xa * *(int *)((char *)&_f.local_18b4 + _f.j * 4) + *(int *)((char *)&_f.local_1890 + _f.j * 4);
             if ((unsigned int)teams[player_team].line_done[_f.j].design >= _f.local_c >> 1) {
-                strcat((int)&_f.text_23, *(int *)(DAT_0071e6f8 + _f.j * 4));
+                strcat((int)&_f.text_23, *(int *)(research_line_names + _f.j * 4));
                 strcat((int)&_f.text_23, (int)DAT_0071aa84);
                 if ((unsigned int)teams[player_team].line_done[_f.j].engineering >= _f.local_c >> 1) {
-                    strcat((int)&_f.text_24, *(int *)(DAT_0071e6f8 + _f.j * 4));
+                    strcat((int)&_f.text_24, *(int *)(research_line_names + _f.j * 4));
                     strcat((int)&_f.text_24, (int)DAT_0071aa88);
                 }
             }

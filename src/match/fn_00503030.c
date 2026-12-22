@@ -3,7 +3,7 @@
 
 extern int DAT_00589fcc;
 extern int session_started;
-void FUN_00508290();
+void close_timed_notice();
 
 void FUN_00503030(int *param_1, int *param_2, int *param_3)
 {
@@ -19,7 +19,7 @@ void FUN_00503030(int *param_1, int *param_2, int *param_3)
     case 1:
         *param_3 = 1;
         *(int *)((char *)param_3 + 0xc) = (int)&DAT_00589fcc;
-        FUN_00508290();
+        close_timed_notice();
         break;
     case 0x3a:
         *param_3 = 1;

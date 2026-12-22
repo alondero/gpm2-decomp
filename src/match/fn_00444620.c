@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern short page_context;
-extern char DAT_00697439;
+extern char new_game_is_open;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char team_names[];
@@ -19,14 +19,14 @@ extern int active_control;
 extern char manager_names[];
 extern int close_panel();
 extern int show_main_page();
-extern int FUN_00430b50();
-extern int FUN_0043c3a0();
+extern int name_every_chassis();
+extern int set_up_new_game();
 extern int FUN_0043cca0();
 extern int show_customise_game_panel();
 extern int show_team_logo_panel();
 extern int show_choose_engine_panel();
 extern int show_choose_circuit_page();
-extern int FUN_00444910();
+extern int move_players_first();
 extern int show_car_colours_panel();
 extern int show_time_control_panel();
 extern int next_panel_text_field();
@@ -48,7 +48,7 @@ void customise_teams_panel_action(void)
         return;
     case 0:
         close_panel(4);
-        FUN_00444910();
+        move_players_first();
         show_customise_game_panel();
         return;
     case 1:
@@ -92,13 +92,13 @@ void customise_teams_panel_action(void)
         }
         else {
             close_panel(4);
-            FUN_00444910();
-            FUN_0043c3a0();
-            FUN_00430b50();
+            move_players_first();
+            set_up_new_game();
+            name_every_chassis();
             if (show_time_control_panel() == 0) {
                 show_main_page();
             }
-            DAT_00697439 = 0;
+            new_game_is_open = 0;
         }
         return;
     case 0x20:

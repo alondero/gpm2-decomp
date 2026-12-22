@@ -37,10 +37,10 @@ extern int FUN_00463ea0();
 extern int FUN_00464470();
 extern int FUN_004644d0();
 extern int book_payment();
-extern int FUN_00476d50();
+extern int technology_cost();
 extern int prefixed_money_text();
 extern int send_mail();
-extern int FUN_004e5950();
+extern int send_news();
 extern int show_news_flash_page();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -75,7 +75,7 @@ void acquire_part_panel_action(void)
         if (FUN_00464470(player_team, page_choice_1, page_choice_3) == 1) {
             show_panel(4);
             if (page_draw == (int)draw_driver_aids_page) {
-                local_9 = FUN_00476d50(page_choice_1, page_choice_3 - 0x13);
+                local_9 = technology_cost(page_choice_1, page_choice_3 - 0x13);
             }
             else {
                 local_9 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 1].cost >> 3;
@@ -101,9 +101,9 @@ void acquire_part_panel_action(void)
         else {
             if (FUN_00463ea0(player_team) != 0) {
                 close_panel(4);
-                FUN_004e5950(0x28, player_team, page_choice_1);
+                send_news(0x28, player_team, page_choice_1);
                 local_8 = teams[player_team].offences * 0x61a8 + 0x186a0;
-                FUN_004e5950(0x27, player_team, (unsigned int)local_8 / 0x3e8);
+                send_news(0x27, player_team, (unsigned int)local_8 / 0x3e8);
                 book_payment(player_team, 0x18, -local_8);
                 show_news_flash_page(0x20, local_8, (int)DAT_00475710);
             }
@@ -114,7 +114,7 @@ void acquire_part_panel_action(void)
                 LoadStringA(app_instance, 0x1ede, (int)title_buffer, 0xff);
                 this_title = (int)title_buffer;
                 show_message(main_window, (int)text_9, this_title, 0);
-                FUN_004e5950(0x21, page_choice_1, 0);
+                send_news(0x21, page_choice_1, 0);
                 send_mail(page_choice_1, 0, 8, -1);
             }
             (teams[player_team].offences)++;

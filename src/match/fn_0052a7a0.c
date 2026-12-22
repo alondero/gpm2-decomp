@@ -6,7 +6,7 @@ extern int network_mode;
 extern short two_cars_view_on;
 extern int active_control;
 int send_packet();
-void FUN_00519760();
+void return_to_race_page();
 void open_two_cars_page();
 
 void car_data_page_action()
@@ -25,7 +25,7 @@ void car_data_page_action()
             }
             open_two_cars_page();
         } else {
-            FUN_00519760();
+            return_to_race_page();
         }
     }
 }

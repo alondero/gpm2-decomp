@@ -4,10 +4,10 @@
 #include "control.h"
 #include "track.h"
 
-extern unsigned char DAT_006973d8;
-extern char DAT_006973d9;
+extern unsigned char chosen_circuit;
+extern char chosen_country;
 extern char DAT_006973f0[];
-extern int DAT_0069c8fc;
+extern int calendar_race;
 extern char season_tracks[];
 extern char DAT_006b6604[];
 extern char ui_mode;
@@ -15,7 +15,7 @@ extern char page_background;
 extern int panel_control;
 extern int active_control;
 extern int show_customise_game_panel();
-extern int FUN_004428f0();
+extern int draw_chosen_circuit();
 extern int FUN_00443bd0();
 extern int show_area();
 extern int restore_area();
@@ -28,7 +28,7 @@ void race_calendar_page_action(void)
     int local_c;
     int local_10;
 
-    i = DAT_006973d8;
+    i = chosen_circuit;
     local_c = i % 5 * 0x51 + 0x21;
     local_10 = (i / 5 & 3) * 0x64 + 0x32;
     switch (active_control) {
@@ -50,25 +50,25 @@ void race_calendar_page_action(void)
             control_value_o = page_controls[active_control].value;
         }
         if (control_value_o == 1) {
-            local_1 = DAT_0069c8fc;
-            DAT_0069c8fc = active_control - 0x17;
-            if ((DAT_0069c8fc + 0) != local_1) {
+            local_1 = calendar_race;
+            calendar_race = active_control - 0x17;
+            if ((calendar_race + 0) != local_1) {
                 FUN_00443bd0(local_1, 1);
-                FUN_00443bd0(DAT_0069c8fc, 1);
+                FUN_00443bd0(calendar_race, 1);
                 restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
                 show_area(local_c - 4, local_10 - 4, 0x48, 0x48);
-                DAT_006973d8 = *(char *)(season_tracks + DAT_0069c8fc * 2);
-                DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
-                FUN_004428f0(1);
+                chosen_circuit = *(char *)(season_tracks + calendar_race * 2);
+                chosen_country = *(char *)(DAT_006b6604 + chosen_circuit * 0x94);
+                draw_chosen_circuit(1);
             }
         }
         else {
             restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
-            DAT_006973d8 = active_control - 3;
-            DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
-            *(short *)(season_tracks + DAT_0069c8fc * 2) = DAT_006973d8;
-            FUN_004428f0(1);
-            FUN_00443bd0(DAT_0069c8fc, 1);
+            chosen_circuit = active_control - 3;
+            chosen_country = *(char *)(DAT_006b6604 + chosen_circuit * 0x94);
+            *(short *)(season_tracks + calendar_race * 2) = chosen_circuit;
+            draw_chosen_circuit(1);
+            FUN_00443bd0(calendar_race, 1);
             show_area(local_c - 4, local_10 - 4, 0x48, 0x48);
         }
         return;

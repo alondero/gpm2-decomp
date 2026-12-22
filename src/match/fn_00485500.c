@@ -5,7 +5,7 @@
 
 extern int network_mode;
 extern short car_count;
-extern char DAT_0066d3b2;
+extern char picking_car_on_track;
 extern int active_control;
 extern char DAT_00718788;
 char mouse_is_inside(int left, int top, int right, int bottom);
@@ -46,7 +46,7 @@ void FUN_00485500(void)
         show_page(0);
         break;
     default:
-        DAT_0066d3b2 = 0;
+        picking_car_on_track = 0;
         if (network_mode != 0) {
             the_packettype = 6;
             this_packetzero = 0;

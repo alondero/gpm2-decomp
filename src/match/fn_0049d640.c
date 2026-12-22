@@ -9,7 +9,7 @@ struct pair49d640
     short second;
 };
 
-int FUN_004e2bd0(void);
+int wing_angle_for_weather(void);
 int wing_reference_angle(void);
 
 struct pair49d640 FUN_0049d640(int unused, int x, int y)
@@ -23,7 +23,7 @@ struct pair49d640 FUN_0049d640(int unused, int x, int y)
 
     dd = 0;
     tt = 0;
-    pp = FUN_004e2bd0();
+    pp = wing_angle_for_weather();
     jj = wing_reference_angle();
     if (pp > x || jj > (y + 0))
     {

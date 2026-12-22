@@ -13,7 +13,7 @@ extern char s_general_edy_00717de0[];
 extern char s_mecheads_edy_00717dec[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 
-void FUN_00475730(void)
+void load_research_pictures(void)
 {
     control_pictures = page_button_pictures;
     load_file(s_general_edy_00717de0, page_button_pictures, 0x9060);

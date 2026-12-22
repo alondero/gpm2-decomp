@@ -15,7 +15,7 @@ extern unsigned int DAT_0054dfb0;
 extern unsigned int DAT_0054e134;
 extern unsigned int network_mode;
 extern short grid_slots;
-extern unsigned char DAT_00645de0;
+extern unsigned char car_has_stalled;
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned char text_buffer;
@@ -24,14 +24,14 @@ extern unsigned int app_instance;
 unsigned char * driver_name(int driver);
 int restore_area(int x, int y, int width, int height);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
-int FUN_0051f4e0(int car, int team);
+int put_car_in_pit(int car, int team);
 int report_incident(unsigned int incident, int car, int other_car);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
-int FUN_00531b70(unsigned char param_1, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
+int send_race_text(unsigned char kind, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
 int rand();
 int sprintf();
 
-void FUN_0051eff0(void)
+void stall_cars(void)
 {
     int counter_9;
     int this_format;
@@ -71,14 +71,14 @@ void FUN_0051eff0(void)
             else if (session_type == 4) {
                 DAT_0054dfb0 = 1;
                 DAT_0054e134 = loop_4;
-                (&DAT_00645de0)[loop_4] = 1;
+                (&car_has_stalled)[loop_4] = 1;
                 cars[loop_4].state = 0x13;
                 counter_9 = 0x82;
                 cars[loop_4].track_position = (&grid_slots)[counter_9];
                 counter_9 = counter_9 + 1;
                 restore_area((int)cars[loop_4].x,
                     (int)cars[loop_4].y, 8, 8);
-                FUN_0051f4e0(loop_4, 10);
+                put_car_in_pit(loop_4, 10);
                 LoadStringA(app_instance, 0x2346, &text_buffer, 0xff);
                 this_format = (int)&text_buffer;
                 sprintf(text_9, this_format, driver_name((int)cars[loop_4].driver));
@@ -87,7 +87,7 @@ void FUN_0051eff0(void)
             if (network_mode != 0) {
                 LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
                 the_text = (int)&text_buffer;
-                FUN_00531b70(1, 0xfb, main_window, text_9, the_text, 0);
+                send_race_text(1, 0xfb, main_window, text_9, the_text, 0);
             }
             else if (race_view_on != 0) {
                 LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);

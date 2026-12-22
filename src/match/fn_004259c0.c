@@ -13,9 +13,9 @@ extern char team_names[];
 extern char engineer_names[];
 extern char designer_names[];
 extern char commercial_manager_names[];
-extern int DAT_006b7424;
-extern int DAT_006b7578;
-extern int DAT_006b7584;
+extern int offered_driver;
+extern int letter_subject;
+extern int illegal_letter_number;
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -23,7 +23,7 @@ extern char staff_kind;
 extern int app_instance;
 extern char manager_names[];
 extern char DAT_0071d30c[];
-extern char DAT_0071e6f8[];
+extern char research_line_names[];
 extern int draw_text();
 extern int driver_name();
 extern int draw_page_background();
@@ -86,7 +86,7 @@ void draw_illegal_car_letter_page(void)
     sprintf((int)local_8, format, *(int *)(manager_names + teams[player_team].manager * 4));
     draw_text((int)local_8, 0x91, 0x5e, 0);
     a += 0xf;
-    switch (DAT_006b7584) {
+    switch (illegal_letter_number) {
     case 0xa:
         driver_a = find_driver(player_team, events[event_index].values[1]) - 1;
         trim_name(driver_name(driver_a), (int)trimmed_5);
@@ -105,7 +105,7 @@ void draw_illegal_car_letter_page(void)
             if ((local_15 & 1 << (char)c) != 0) {
                 if (c < 9) {
                     a += 0xf;
-                    draw_text(*(int *)(DAT_0071e6f8 + c * 4), p, a, 0);
+                    draw_text(*(int *)(research_line_names + c * 4), p, a, 0);
                 }
                 else {
                     a += 0xf;
@@ -152,41 +152,41 @@ void draw_illegal_car_letter_page(void)
         text_o = (int)text_buffer;
         strcpy((int)local_8, text_o);
         if (staff_kind == 8) {
-            text_9 = *(int *)(manager_names + teams[drivers[DAT_006b7578].team].manager * 4);
+            text_9 = *(int *)(manager_names + teams[drivers[letter_subject].team].manager * 4);
         }
         else {
-            text_9 = *(int *)(manager_names + teams[DAT_006b7578].manager * 4);
+            text_9 = *(int *)(manager_names + teams[letter_subject].manager * 4);
         }
         sprintf(strchr((int)local_8, 0), " %s", text_9);
         trim_name((int)local_8, (int)local_8);
         if (staff_kind == 8) {
             LoadStringA(app_instance, 0x199f, (int)text_buffer, 0xff);
             format_9 = (int)text_buffer;
-            sprintf(strchr((int)local_8, 0), format_9, (int)(team_names + teams[drivers[DAT_006b7578].team].name * 0x14));
+            sprintf(strchr((int)local_8, 0), format_9, (int)(team_names + teams[drivers[letter_subject].team].name * 0x14));
         }
         else {
             LoadStringA(app_instance, 0x199f, (int)text_buffer, 0xff);
             this_format = (int)text_buffer;
-            sprintf(strchr((int)local_8, 0), this_format, (int)(team_names + teams[DAT_006b7578].name * 0x14));
+            sprintf(strchr((int)local_8, 0), this_format, (int)(team_names + teams[letter_subject].name * 0x14));
         }
         trim_name((int)local_8, (int)local_8);
         a += 0xf;
         draw_text((int)local_8, 0x91, a, 0);
         switch (staff_kind) {
         case 4:
-            other_name = (int)(designer_names + (char)designers[DAT_006b7578].id * 0x14);
+            other_name = (int)(designer_names + (char)designers[letter_subject].id * 0x14);
             break;
         case 5:
-            other_name = (int)(engineer_names + (char)engineers[DAT_006b7578].id * 0x14);
+            other_name = (int)(engineer_names + (char)engineers[letter_subject].id * 0x14);
             break;
         case 6:
-            other_name = (int)(mechanic_names + (char)mechanics[DAT_006b7578].id * 0x14);
+            other_name = (int)(mechanic_names + (char)mechanics[letter_subject].id * 0x14);
             break;
         case 7:
-            other_name = (int)(commercial_manager_names + (char)commercial_managers[DAT_006b7578].id * 0x14);
+            other_name = (int)(commercial_manager_names + (char)commercial_managers[letter_subject].id * 0x14);
             break;
         case 8:
-            other_name = driver_name(DAT_006b7578);
+            other_name = driver_name(letter_subject);
             break;
         }
         trim_name(other_name, (int)trimmed_2);
@@ -211,21 +211,21 @@ void draw_illegal_car_letter_page(void)
     case 0x4a:
         LoadStringA(app_instance, 0x2437, (int)text_buffer, 0xff);
         format_l = (int)text_buffer;
-        sprintf((int)local_8, format_l, drivers[DAT_006b7424].contract_races_left);
+        sprintf((int)local_8, format_l, drivers[offered_driver].contract_races_left);
         a += 0x1e;
         draw_text((int)local_8, 0x91, a, 0);
         a += 0x37;
-        draw_coloured_panel_text(driver_name(DAT_006b7424), 0x91, a, 0xb);
+        draw_coloured_panel_text(driver_name(offered_driver), 0x91, a, 0xb);
         a += 0xf;
-        draw_text(driver_name(DAT_006b7424), 0x91, a, 0);
+        draw_text(driver_name(offered_driver), 0x91, a, 0);
         return;
     case 0x49:
         LoadStringA(app_instance, 0x2436, (int)text_buffer, 0xff);
         format_m = (int)text_buffer;
-        sprintf((int)local_8, format_m, drivers[DAT_006b7424].contract_races_left, driver_name(DAT_006b7424));
+        sprintf((int)local_8, format_m, drivers[offered_driver].contract_races_left, driver_name(offered_driver));
         a += 0x1e;
         draw_text((int)local_8, 0x91, a, 0);
-        text_9 = *(int *)(manager_names + teams[drivers[DAT_006b7424].team].manager * 4);
+        text_9 = *(int *)(manager_names + teams[drivers[offered_driver].team].manager * 4);
         a += 0x2d;
         draw_coloured_panel_text(text_9, 0x91, a, 0xb);
         a += 0xf;

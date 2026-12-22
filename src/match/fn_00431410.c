@@ -3,7 +3,7 @@
 
 #include "engine.h"
 
-int FUN_00430c60(void);
+int set_engine_acceleration(void);
 int FUN_00431780(void);
 
 void FUN_00431410(void)
@@ -138,5 +138,5 @@ void FUN_00431410(void)
     engines[14].horsepower = 0x28a;
     engines[15].horsepower = 700;
     FUN_00431780();
-    FUN_00430c60();
+    set_engine_acceleration();
 }

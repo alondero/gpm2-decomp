@@ -8,7 +8,7 @@ extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned short race_flags;
 
-void FUN_005235a0(void)
+void copy_performance_to_cars(void)
 {
     int local_20[7];
     int part_index;

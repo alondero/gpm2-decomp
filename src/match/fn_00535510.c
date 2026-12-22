@@ -5,14 +5,14 @@
 #include <windows.h>
 typedef void *HDDEDATA;
 
-extern int DAT_00548900[];
+extern int dde_queue[];
 extern int DAT_005498f0[];
-extern int DAT_0054a8a0[];
-extern int DAT_0054bb60[];
-extern int DAT_0054cf90[];
-extern unsigned char DAT_00661100;
+extern int dde_queue_machine[];
+extern int dde_queue_data[];
+extern int dde_queue_size[];
+extern unsigned char race_speed;
 extern unsigned char session_type;
-extern int DAT_0054cb58;
+extern int dde_queue_length;
 int update_race_panel(unsigned int mask, unsigned int now);
 int FUN_00535760(int param_1, int param_2, int param_3, int param_4);
 void FUN_00535a00(void);
@@ -36,20 +36,20 @@ void FUN_00535510(int param_1, char *param_2, int param_3)
         break;
     }
 LAB_00535666:
-    DAT_0054cf90[DAT_0054cb58] = param_3;
-    DAT_0054bb60[DAT_0054cb58] = (int)param_2;
-    DAT_0054a8a0[DAT_0054cb58] = param_1;
-    DAT_005498f0[DAT_0054cb58] = *(int *)(local_4 + 2);
-    DAT_00548900[DAT_0054cb58] = FUN_00535b30(DAT_0054cb58);
-    if (DAT_00548900[DAT_0054cb58] != 0) {
-        DAT_0054cb58 = DAT_0054cb58 + 1;
-        if (DAT_0054cb58 >= 1000) {
-            DAT_0054cb58 = DAT_0054cb58 - 1;
+    dde_queue_size[dde_queue_length] = param_3;
+    dde_queue_data[dde_queue_length] = (int)param_2;
+    dde_queue_machine[dde_queue_length] = param_1;
+    DAT_005498f0[dde_queue_length] = *(int *)(local_4 + 2);
+    dde_queue[dde_queue_length] = FUN_00535b30(dde_queue_length);
+    if (dde_queue[dde_queue_length] != 0) {
+        dde_queue_length = dde_queue_length + 1;
+        if (dde_queue_length >= 1000) {
+            dde_queue_length = dde_queue_length - 1;
         }
-        if (0x19 < DAT_0054cb58) {
+        if (0x19 < dde_queue_length) {
             FUN_00535a00();
             if (session_type != 0) {
-                DAT_00661100 = 8;
+                race_speed = 8;
                 update_race_panel(0x20, 1);
             }
         }
@@ -57,7 +57,7 @@ LAB_00535666:
     else {
         FUN_00535a00();
         if (session_type != 0) {
-            DAT_00661100 = 8;
+            race_speed = 8;
             update_race_panel(0x20, 1);
         }
     }

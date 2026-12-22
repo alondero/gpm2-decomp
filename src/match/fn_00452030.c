@@ -23,7 +23,7 @@ int show_engine_suppliers_panel(void);
 int show_next_engine_panel(void);
 int next_page_text_field(int first, int last);
 int next_event(void);
-int FUN_004ef350();
+int leave_supplier_pages();
 int send_staff_change();
 int sprintf();
 
@@ -83,7 +83,7 @@ void engine_contract_page_action(void)
             next_event();
         }
         else {
-            FUN_004ef350();
+            leave_supplier_pages();
         }
         break;
     default:

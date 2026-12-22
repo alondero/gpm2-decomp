@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern int page_choice_1;
-extern char DAT_006b4748[];
+extern char icon_bar_icons[];
 extern char DAT_006b4757;
 extern int DAT_006ba648;
 extern char DAT_006ba680[];
@@ -120,12 +120,12 @@ void toolbar_options_page_action(void)
         _f.count = 0;
         for (_f.i = 0; _f.i < 0x30; _f.i++) {
             if (*(unsigned char *)(DAT_006ba681 + _f.i * 2) != 0) {
-                *(char *)(DAT_006b4748 + _f.count) = *(char *)(DAT_006ba680 + _f.i * 2);
+                *(char *)(icon_bar_icons + _f.count) = *(char *)(DAT_006ba680 + _f.i * 2);
                 _f.count++;
             }
         }
         for (_f.i = _f.count; _f.i < 0xc; _f.i++) {
-            *(char *)(DAT_006b4748 + _f.i) = 0xfa;
+            *(char *)(icon_bar_icons + _f.i) = 0xfa;
         }
         DAT_006b4757 = DAT_0071540c;
         show_main_page();

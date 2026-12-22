@@ -12,7 +12,7 @@ extern unsigned char DAT_007168d8;
 int find_engineer(int team);
 int find_mechanic(int team);
 
-unsigned int FUN_00443160(int team, unsigned int track)
+unsigned int cost_of_testing(int team, unsigned int track)
 {
     int loop_2;
     int the_sum;

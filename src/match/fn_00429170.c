@@ -6,10 +6,10 @@
 
 extern int page_choice_1;
 extern int asking_price;
-extern int DAT_006b7420;
-extern int DAT_006b7424;
-extern int DAT_006b7568;
-extern int DAT_006b7578;
+extern int letter_staff_kind;
+extern int offered_driver;
+extern int replaced_driver;
+extern int letter_subject;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -24,8 +24,8 @@ extern int load_team_drivers_page();
 extern int show_illegal_car_letter_page();
 extern int driver_can_be_approached();
 extern int FUN_004297a0();
-extern int FUN_00429910();
-extern int FUN_0042b270();
+extern int sign_contract();
+extern int next_contract_salary();
 extern int show_message();
 extern int book_payment();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -47,11 +47,11 @@ void FUN_00429170(void)
     int seat_index;
 
     if (panel_control == 0) {
-        if (driver_can_be_approached(DAT_006b7424) == 0) {
+        if (driver_can_be_approached(offered_driver) == 0) {
             FUN_004297a0();
             LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);
             format = (int)text_buffer;
-            sprintf((int)this_text, format, driver_name(DAT_006b7424));
+            sprintf((int)this_text, format, driver_name(offered_driver));
             LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
             the_title = (int)title_buffer;
             show_message(main_window, (int)this_text, the_title, 0);
@@ -76,8 +76,8 @@ void FUN_00429170(void)
                 break;
             case 8:
                 if (page_subject != 0xe && drivers[page_choice_1].contract_races_left >= 8) {
-                    DAT_006b7420 = 8;
-                    DAT_006b7578 = page_choice_1;
+                    letter_staff_kind = 8;
+                    letter_subject = page_choice_1;
                     show_illegal_car_letter_page(0x48);
                     return;
                 }
@@ -85,7 +85,7 @@ void FUN_00429170(void)
                 break;
             }
             (teams[player_team].dismissals)++;
-            FUN_00429910();
+            sign_contract();
         }
         else {
             close_panel(0);
@@ -99,20 +99,20 @@ void FUN_00429170(void)
     else {
         if (panel_control == 1) {
             if (page_subject != 0xe) {
-                if (driver_can_be_approached(DAT_006b7424) == 0) {
+                if (driver_can_be_approached(offered_driver) == 0) {
                     close_panel(0);
                     return;
                 }
-                if (drivers[DAT_006b7568].contract_races_left == drivers[DAT_006b7424].contract_races_left) {
-                    team_3 = drivers[DAT_006b7568].team;
-                    seat_index = drivers[DAT_006b7568].seat;
-                    this_amount = FUN_0042b270(team_3, seat_index);
+                if (drivers[replaced_driver].contract_races_left == drivers[offered_driver].contract_races_left) {
+                    team_3 = drivers[replaced_driver].team;
+                    seat_index = drivers[replaced_driver].seat;
+                    this_amount = next_contract_salary(team_3, seat_index);
                     if ((unsigned int)teams[team_3].cash > this_amount) {
                         book_payment(team_3, 0xe, this_amount);
                         FUN_004297a0();
                         LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);
                         this_format = (int)text_buffer;
-                        sprintf((int)this_text, this_format, driver_name(DAT_006b7424));
+                        sprintf((int)this_text, this_format, driver_name(offered_driver));
                         LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
                         title = (int)title_buffer;
                         show_message(main_window, (int)this_text, title, 0);
@@ -127,7 +127,7 @@ void FUN_00429170(void)
                 }
                 else {
                     close_panel(4);
-                    if (drivers[DAT_006b7568].contract_races_left > drivers[DAT_006b7424].contract_races_left) {
+                    if (drivers[replaced_driver].contract_races_left > drivers[offered_driver].contract_races_left) {
                         show_illegal_car_letter_page(0x4a);
                     }
                     else {

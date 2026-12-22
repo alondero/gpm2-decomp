@@ -11,7 +11,7 @@ int load_backdrop(char *name, unsigned int flags);
 int FUN_00479d40(unsigned int team, unsigned int seat, int param_3);
 int sprintf();
 
-void FUN_004a7e80(int team, int seat, int other_seat, unsigned int flags)
+void draw_team_car(int team, int seat, int other_seat, unsigned int flags)
 {
     char name [52];
 

@@ -62,7 +62,7 @@ extern int draw_page_background();
 extern int load_helmet();
 extern int find_driver();
 extern int part_name();
-extern int FUN_0045c0a0();
+extern int work_out_performance();
 extern int draw_page_title();
 extern int FUN_00467c90();
 extern int FUN_0049d120();
@@ -247,7 +247,7 @@ void draw_mechanics_report_page(void)
     _f.local_214 = 0xb;
     _f.local_210 = 1;
     _f.local_20c = 0x11;
-    FUN_0045c0a0(0);
+    work_out_performance(0);
     memset((int)_f.buffer, 0, 0x1e0);
     for (_f.local_7f4 = 0; _f.local_7f4 < 0x28; _f.local_7f4++) {
         *(int *)(_f.local_744 + _f.local_7f4 * 0xc) = 0x7fff;

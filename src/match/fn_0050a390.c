@@ -3,7 +3,7 @@
 
 extern int network_mode;
 void FUN_00535a00();
-void FUN_0050a3d0();
+void cull_packets();
 
 void FUN_0050a390()
 {
@@ -11,7 +11,7 @@ void FUN_0050a390()
         if (network_mode == 2) {
             FUN_00535a00();
         } else {
-            FUN_0050a3d0();
+            cull_packets();
         }
     }
 }

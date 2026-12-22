@@ -10,11 +10,11 @@ typedef struct {
 } Car4870a0;
 
 extern Car4870a0 *DAT_00638ba8;
-int FUN_00487130();
+int compound_for_weather();
 
-void FUN_004870a0(int car)
+void fit_weather_tyres(int car)
 {
-    DAT_00638ba8[car].byte_0517 = FUN_00487130();
+    DAT_00638ba8[car].byte_0517 = compound_for_weather();
     DAT_00638ba8[car].byte_0519 = 100;
     DAT_00638ba8[car].byte_0518 = 0;
     DAT_00638ba8[car].byte_0511 = 0;

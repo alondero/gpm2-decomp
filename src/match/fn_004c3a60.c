@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c3a60.
 
-extern short DAT_0069ced0;
-extern short DAT_0069ced2;
+extern short engine_capacity;
+extern short last_engine_capacity;
 extern char newest_legal_part;
 extern char next_legal_part;
 extern short minimum_weight;
 extern short banned_driver_aids;
 extern short next_banned_driver_aids;
-extern short DAT_0069cf00;
+extern short next_engine_capacity;
 extern short DAT_0069cf02;
 extern int DAT_0069cf08;
 extern char races_in_season;
@@ -30,10 +30,10 @@ void FUN_004c3a60(void)
         }
         *(unsigned char *)((int)&newest_legal_part + the_loop) = (&next_legal_part)[the_loop];
     }
-    if (DAT_0069cf00 != DAT_0069ced0) {
+    if (next_engine_capacity != engine_capacity) {
         the_mask = the_mask | 0x20000000;
-        DAT_0069ced2 = DAT_0069ced0;
-        DAT_0069ced0 = DAT_0069cf00;
+        last_engine_capacity = engine_capacity;
+        engine_capacity = next_engine_capacity;
     }
     if ((minimum_weight + 0) != DAT_0069cf02) {
         the_mask = the_mask | 0x10000000;

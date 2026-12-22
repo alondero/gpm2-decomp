@@ -18,13 +18,13 @@ int refresh_panel(void);
 int draw_team_bar(int redraw);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_acquire_part_panel(void);
-int FUN_004641b0(int team, int param_2);
+int stop_making_part(int team, int component);
 unsigned int copy_better_parts(int team, int other_team, int component);
-int FUN_00464bd0(int team, int other_team, int param_3, unsigned char param_4);
+int send_acquired_part(int team, int other_team, int component, unsigned char param_4);
 int book_payment(unsigned int team, int item, int amount);
-int FUN_00477e50(void);
+int open_acquire_technology_page(void);
 int newest_part(int team, int component);
-int FUN_004e5950(unsigned int story, unsigned int subject, unsigned int other_subject);
+int send_news(unsigned int story, unsigned int subject, unsigned int other_subject);
 
 void FUN_00464030(void)
 {
@@ -40,13 +40,13 @@ void FUN_00464030(void)
         show_message(main_window, text, the_title, 0);
         if (book_payment((int)player_team, 0x16, asking_price) != 3) {
             copy_better_parts(page_choice_1, (int)player_team, page_choice_3);
-            FUN_00464bd0(page_choice_1, (int)player_team, page_choice_3, 1);
+            send_acquired_part(page_choice_1, (int)player_team, page_choice_3, 1);
             draw_team_bar(1);
-            FUN_004e5950(0x26, page_choice_1, 0);
+            send_news(0x26, page_choice_1, 0);
             if (newest_part(page_choice_1, page_choice_3) >= newest_part((int)player_team, page_choice_3)) {
-                FUN_004641b0((int)player_team, page_choice_3);
+                stop_making_part((int)player_team, page_choice_3);
             }
-            FUN_00477e50();
+            open_acquire_technology_page();
         }
         else {
             refresh_panel();

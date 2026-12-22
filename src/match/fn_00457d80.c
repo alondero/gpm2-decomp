@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00457d80.
 
-int FUN_00457d80(int value)
+int tyre_pressure_step(int value)
 {
     int result;
 

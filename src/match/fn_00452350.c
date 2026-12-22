@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_00452350(unsigned int engine)
+int count_engine_teams(unsigned int engine)
 {
     int the_team;
     int the_result;

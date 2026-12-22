@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00445380.
 
-extern unsigned char DAT_006b4710;
-extern unsigned char DAT_006b472c;
+extern unsigned char main_button_x;
+extern unsigned char main_button_y;
 
 void FUN_00445380(int param_1)
 {
@@ -121,7 +121,7 @@ void FUN_00445380(int param_1)
     local_1[0x6c] = 7;
     local_1[0x6d] = 0x82;
     for (; i < 0xb; i = i + 1) {
-        *(unsigned short *)(&DAT_006b4710 + i * 2) = *(unsigned short *)((int)local_1 + param_1 * 0x2c + i * 4);
-        *(unsigned short *)(&DAT_006b472c + i * 2) = *(unsigned short *)((int)local_1 + param_1 * 0x2c + i * 4 + 2);
+        *(unsigned short *)(&main_button_x + i * 2) = *(unsigned short *)((int)local_1 + param_1 * 0x2c + i * 4);
+        *(unsigned short *)(&main_button_y + i * 2) = *(unsigned short *)((int)local_1 + param_1 * 0x2c + i * 4 + 2);
     }
 }

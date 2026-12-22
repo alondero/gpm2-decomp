@@ -5,7 +5,7 @@
 
 extern short player_team;
 
-int FUN_00475610(void)
+int largest_loan(void)
 {
     int the_result;
 
