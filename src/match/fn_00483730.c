@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.0%, 13 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00483730. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_0050beb0[];
@@ -104,6 +104,7 @@ void FUN_00483730(void)
 {
 #pragma pack(push, 1)
   struct {
+    int local_c8;
     int local_c4;
     int local_c0;
     int local_bc;
@@ -115,7 +116,7 @@ void FUN_00483730(void)
     int local_a4;
     int local_a0;
     int local_9c;
-    char pad_1[4];
+    int local_98;
     char local_94[100];
     int local_30;
     int local_2c;
@@ -151,7 +152,7 @@ void FUN_00483730(void)
   case 1:
     if ((DAT_0066e508 & 8) != 0 && *(short *)(DAT_00638ba8 + 0x1a) > 0 && (DAT_0066e508 & 0x80) != 0) {
       _f.local_14 = 0x82;
-      for (_f.local_c = 0; (DAT_0066d26a + 0) > _f.local_c; _f.local_c++) {
+      for (_f.local_c = 0; DAT_0066d26a > _f.local_c; _f.local_c++) {
         *(short *)(_f.local_c * 0x606 + DAT_00638ba8 + 4) = *(short *)(DAT_00638bb0 + _f.local_14 * 2);
         _f.local_14++;
         *(short *)(_f.local_c * 0x606 + DAT_00638ba8) = *(short *)(DAT_00638bb0 + _f.local_14 * 2);
@@ -208,7 +209,7 @@ void FUN_00483730(void)
     DAT_00661100 = (DAT_006be730 - *(int *)(DAT_00692f74 + (DAT_00717610 << 6))) + 2;
     DAT_00661100 = DAT_00661100 > 8 ? DAT_00661100 : 8;
     FUN_00482840(0x20, 1);
-    if (DAT_0057b2ee != 0 && !(DAT_006e8ef0 == 0xa ? DAT_0071508c & 4 : DAT_00690a00 & 4)) {
+    if (DAT_0057b2ee != 0 && !((_f.local_98 = DAT_006e8ef0 == 0xa ? DAT_0071508c & 4 : DAT_00690a00 & 4) != 0)) {
       _f.local_20 = 0;
       _f.local_1c = 0x6d;
       _f.local_18 = DAT_00661100;
@@ -351,11 +352,11 @@ void FUN_00483730(void)
   case 0x28:
     if (DAT_00645d00 >= 0 && FUN_0051ef20(DAT_00645d00) != 0) {
       _f.local_24 = 0;
-      _f.local_2c = *(short *)(DAT_00645d00 * 0x606 + _f.local_4 * 2 + DAT_00638ba8 + 0x22);
+      _f.local_2c = *(short *)(DAT_00645d00 * 0x606 + (_f.local_4 - 0x26) * 2 + DAT_00638ba8 + 0x6e);
       _f.local_28 = (DAT_006be730 - *(int *)(DAT_00692f74 + (DAT_00717610 << 6))) - 2;
       FUN_00511840(_f.local_4 - 0x26, _f.local_28);
-      if ((_f.local_2c + 0) != _f.local_28) {
-        if ((_f.local_2c + 0) > _f.local_28) {
+      if (_f.local_2c != _f.local_28) {
+        if (_f.local_2c > _f.local_28) {
           _f.local_24 = 1;
         }
         FUN_00513120(_f.local_4 - 0x26, _f.local_24);
@@ -408,7 +409,7 @@ void FUN_00483730(void)
   case 0x39:
   case 0x3a:
     _f.local_10 = DAT_00717610 - (_f.local_4 - 0x37);
-    ((char (*)[1542])(_f.local_4 + 0x27))[DAT_00645d00][DAT_00638ba8] = atoi((int)(DAT_00690a10 + DAT_00717610 * 0x32));
+    *(char *)((int)((unsigned int)_f.local_4 - 0x37) + DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x5e) = atoi((int)(DAT_00690a10 + DAT_00717610 * 0x32));
     if (DAT_0067db2b != 0) {
       FUN_004875a0();
     }
@@ -423,12 +424,12 @@ void FUN_00483730(void)
     if (_f.local_4 >= 0x50) {
       _f.local_c = _f.local_4 - 0x50;
       _f.local_10 = DAT_00717610 - _f.local_c;
-      if (*(unsigned char *)(DAT_00645d00 * 0x606 + _f.local_c + DAT_00638ba8 + 0x5e) == 0xff && (_f.local_c == 0 || ((unsigned char (*)[1542])(_f.local_c + 0x5d))[((&DAT_00645d00)[0] + 0)][DAT_00638ba8] != 0xff)) {
+      if (*(unsigned char *)(DAT_00645d00 * 0x606 + _f.local_c + DAT_00638ba8 + 0x5e) == 0xff && (_f.local_c == 0 || *(unsigned char *)(DAT_00645d00 * 0x606 + (int)((unsigned int)_f.local_c + -1) + DAT_00638ba8 + 0x5e) != 0xff)) {
         if (_f.local_c == 0) {
           _f.local_30 = *(unsigned char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x21) + 0xa;
         }
         else {
-          _f.local_30 = ((unsigned char (*)[1542])(_f.local_c + 0x5d))[((&DAT_00645d00)[0] + 0)][DAT_00638ba8] + 0xa;
+          _f.local_30 = *(unsigned char *)(DAT_00645d00 * 0x606 + (int)((unsigned int)_f.local_c + -1) + DAT_00638ba8 + 0x5e) + 0xa;
         }
         if (*(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x1e) < _f.local_30) {
           _f.local_30 = *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x1e);
@@ -447,7 +448,7 @@ void FUN_00483730(void)
     }
     break;
   case 0x7d:
-    for (_f.local_8 = 0; (DAT_0068ec62 + 0) > _f.local_8; _f.local_8++) {
+    for (_f.local_8 = 0; ((&DAT_0068ec62)[0] + 0) > _f.local_8; _f.local_8++) {
       *(short *)(DAT_0068ec6e + _f.local_8 * 0xe) >>= 1;
     }
     sprintf((int)_f.local_94, "tracks\\file%d.trd", DAT_00718778);
@@ -537,12 +538,12 @@ void FUN_00483730(void)
     case 0x2e:
       FUN_00487760();
       if (DAT_006e8ef0 == 0xa) {
-        *(int *)(((char *)&_f - 4)) = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        _f.local_c8 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
       }
       else {
-        *(int *)(((char *)&_f - 4)) = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+        _f.local_c8 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
       }
-      DAT_0069c994 = *(int *)(((char *)&_f - 4)) - 0x29;
+      DAT_0069c994 = _f.local_c8 - 0x29;
       DAT_00645d02 = 1;
       FUN_00532820();
       break;

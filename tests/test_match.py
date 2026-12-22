@@ -576,3 +576,9 @@ def test_assembly_errors_are_reported_per_file(session, tmp_path, monkeypatch):
     path.write_text(".386\n.model flat\n_TEXT SEGMENT\nbogus eax\n_TEXT ENDS\nEND\n", encoding="utf-8")
     _, _, report = session.evaluate_sources([path])
     assert "bogus" in report[path]["error"] or "error" in report[path]["error"]
+
+
+def test_import_jumps_are_not_part_of_the_last_game_function(session):
+    """The linker placed the import jumps right after the last function; no source line makes them."""
+    code = match.oracle_extent(session.oracle, session.inventory, 0x00539830)
+    assert code == bytes.fromhex("558bec535657a0eab25700e9000000005f5e5bc9c3")

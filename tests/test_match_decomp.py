@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from tools import match, match_decomp
+from tools import match, match_decomp, match_spell
 
 ORACLE = Path(__file__).resolve().parents[1] / "GPM2" / "GPM2.EXE"
 needs_oracle = pytest.mark.skipif(not ORACLE.is_file(), reason="oracle executable not present")
@@ -104,6 +104,23 @@ def test_control_flow_is_recovered_in_source_form(session, stdcall):
     (0x004DE6B0, "operand order that only the declaration order can give"),
     (0x00478E80, "return and then break, in a switch that ends the function"),
     (0x004092F0, "product of three parameters, two of them multiplied apart"),
+    (0x00506C40, "calls that pass arguments in registers"),
+    (0x00525AE0, "ternary made with an add-with-carry"),
+    (0x004110D0, "neighbouring values tested apart"),
+    (0x00538F30, "switch whose default only breaks"),
+    (0x00401710, "case that does nothing but shifts the compare tree"),
+    (0x0050B630, "loop that steps a pointer in its condition"),
+    (0x00440B00, "ternary whose arms are compared as values"),
+    (0x00470100, "variable stepped after its use as an index"),
+    (0x0047F2A0, "sum of a table and two scaled indexes, loaded in a given order"),
+    (0x00534030, "nested ifs instead of a condition with a comma"),
+    (0x004ED9A0, "conditional jump back to the head of a loop"),
+    (0x004EE5F0, "wrong lines solved in small copies of the function"),
+    (0x0052B7E0, "wrong lines solved in small copies of the function"),
+    (0x00526520, "wrong lines solved in small copies of the function"),
+    (0x005053E0, "wrong lines solved in small copies of the function"),
+    (0x00508950, "arguments pushed inside a branch"),
+    (0x00539830, "last game function, followed by the import jumps"),
 ])
 def test_known_functions_decompile_exactly(session, stdcall, va, why):
     _, results, failures = match_decomp.attempt([va], "test", 100)
@@ -174,7 +191,32 @@ def test_a_failing_search_keeps_the_plain_result(monkeypatch):
     def broken(*_):
         raise IndexError("search went wrong")
 
-    monkeypatch.setattr(match_decomp, "refine", broken)
-    sources, results, failures = match_decomp.attempt([0x004A7600], "test", 60)
-    assert failures == {} and 0x004A7600 in sources
-    assert "search went wrong" in results[0x004A7600][2]
+    monkeypatch.setattr(match_spell, "respell", broken)
+    sources, results, failures = match_decomp.attempt([0x00525AE0], "test", 60)
+    assert failures == {} and 0x00525AE0 in sources
+    assert "search went wrong" in results[0x00525AE0][2]
+
+
+@needs_oracle
+@needs_compiler
+def test_unused_declarations_can_settle_the_order_of_a_product(session, stdcall):
+    writer = match_decomp.decompile(session, 0x00409980, stdcall)
+    assert not match_decomp.evaluate(session, {0x00409980: writer.source()}, "test-pad")[0x00409980][0]
+    assert match_decomp.shifted(session, 0x00409980, writer)
+    assert writer.padding and match_decomp.evaluate(session, {0x00409980: writer.source()}, "test-pad")[0x00409980][0]
+
+
+@needs_oracle
+@needs_compiler
+def test_a_function_whose_result_is_a_byte_may_be_declared_so(session, stdcall):
+    writer = match_decomp.readings(session, 0x004B2F80, stdcall)[0][1]()
+    assert writer.narrow_results() == {"FUN_004b3280"}
+    writer.narrow_returns = writer.narrow_results()
+    match_spell.respell(session, 0x004B2F80, writer, match_decomp.WORK / "test-narrow")
+    assert match_decomp.evaluate(session, {0x004B2F80: writer.source()}, "test-narrow")[0x004B2F80][0]
+
+
+def test_neighbouring_wrong_lines_share_the_oracle_instructions():
+    ours = [["load a", "add b", "store c"], ["load d", "store e"]]
+    wanted = ["before", "load a", "sub b", "store c", "load d", "neg", "store e", "after"]
+    assert match_spell.shared_out(ours, wanted, 1, 7) == [1, 4, 7]

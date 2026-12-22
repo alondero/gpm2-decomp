@@ -1,4 +1,4 @@
-// MATCH: partial (masked 83.0%, 18 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004edd70. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern short DAT_005b04a8;
@@ -45,12 +45,7 @@ int FUN_004edd70(int param_1, int param_2)
     case 0x10:
       FUN_004edb80(_f.local_4 + 6);
       break;
-    case 5:
-    case 6:
-    case 8:
-    case 9:
-    case 0xa:
-    case 0xe:
+    default:
       break;
     }
   }

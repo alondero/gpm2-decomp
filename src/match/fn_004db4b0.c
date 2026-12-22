@@ -1,4 +1,4 @@
-// MATCH: partial (masked 96.8%, 10 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004db4b0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_005beb92[];
@@ -76,7 +76,7 @@ void FUN_004db4b0(int param_1)
       FUN_004039a0((int)_f.local_c8, _f.local_d0, _f.local_dc, 0);
       _f.local_dc += 3;
       for (_f.local_d4 = 0; _f.local_d4 < 0x11 && _f.local_e0 < 3; _f.local_d4++) {
-        if ((*(int *)(DAT_005beb92 + ((&param_1)[0] + 0) * 0xb7c + DAT_0069c99c * 0x2a + _f.local_d8 * 4) & 1 << (char)_f.local_d4) != 0) {
+        if ((*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((param_1 + 0) * 0xb7c) + DAT_0069c99c * 0x2a) + _f.local_d8 * 4) & 1 << _f.local_d4) != 0) {
           _f.local_dc += 0x10;
           FUN_004039a0(*(int *)(DAT_0071d330 + _f.local_d4 * 4), _f.local_d0, _f.local_dc, 0);
           _f.local_e0++;
@@ -85,7 +85,7 @@ void FUN_004db4b0(int param_1)
       if (_f.local_e0 >= 3) {
         _f.local_e4 = 1;
       }
-      if (*(int *)(DAT_005beb92 + ((&param_1)[0] + 0) * 0xb7c + DAT_0069c99c * 0x2a + _f.local_d8 * 4) == 0) {
+      if (*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((param_1 + 0) * 0xb7c) + DAT_0069c99c * 0x2a) + _f.local_d8 * 4) == 0) {
         _f.local_dc += 0x10;
         LoadStringA(DAT_006f7348, 0xfd8, (int)DAT_006dace0, 0xff);
         _f.local_100 = (int)DAT_006dace0;

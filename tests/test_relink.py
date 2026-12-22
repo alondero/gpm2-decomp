@@ -55,14 +55,16 @@ def test_import_names_are_canonicalised_to_period_library_symbols():
 
 
 def relink_prerequisites():
-    return (
-        match.ORACLE.is_file()
-        and relink.linker_path().is_file()
-        and any((ROOT / "src" / "scaffold").glob("asm_*.asm"))
-    )
+    if not (match.ORACLE.is_file() and relink.linker_path().is_file()):
+        return False
+    try:
+        relink.exact_source_selection(match.Session())
+    except RuntimeError:
+        return False
+    return True
 
 
-@pytest.mark.skipif(not relink_prerequisites(), reason="oracle, MSVC 2.0 linker, or generated scaffolds missing")
+@pytest.mark.skipif(not relink_prerequisites(), reason="oracle, MSVC 2.0 linker, or a source for some function missing")
 def test_oracle_order_relink_reproduces_the_whole_text_section():
     assert relink.main(["--strict"]) == 0
     report = json.loads((ROOT / "build" / "relink" / "report.json").read_text(encoding="utf-8"))

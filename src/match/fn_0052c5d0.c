@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.6%, 6 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0052c5d0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_0052c400[];
@@ -58,11 +58,12 @@ void FUN_0052c5d0(int param_1, int param_2)
 {
 #pragma pack(push, 1)
   struct {
+    int local_c4;
     int local_c0;
     int local_bc;
     int local_b8;
     int local_b4;
-    char pad_1[4];
+    int local_b0;
     int local_ac;
     int local_a8;
     int local_a4;
@@ -81,7 +82,7 @@ void FUN_0052c5d0(int param_1, int param_2)
     short local_6c;
     short local_6a;
     short local_68;
-    char pad_2[2];
+    char pad_1[2];
     int local_64;
     int local_60;
     char local_5c[2];
@@ -89,7 +90,7 @@ void FUN_0052c5d0(int param_1, int param_2)
     short local_58;
     short local_56;
     short local_54;
-    char pad_3[2];
+    char pad_2[2];
     int local_50;
     char local_4c[52];
     int local_18;
@@ -126,7 +127,7 @@ void FUN_0052c5d0(int param_1, int param_2)
           if ((param_1 & 1) != 0) {
             _f.local_78 = FUN_0044ff50(0x3c);
             _f.local_80 = 0x148;
-            _f.local_7c = _f.local_98 == 0 ? 0xfb : 0x1c1;
+            _f.local_7c = (_f.local_98 == 0 ? 0xfc : 0x1c2) - 1;
             FUN_0049d850(_f.local_7c - 2, _f.local_80, 0xb4, 0x19);
             _f.local_74 = *(int *)(DAT_00692f80 + (_f.local_78 << 6)) - *(int *)(DAT_00692f78 + (_f.local_78 << 6));
             if (_f.local_a4 != 0) {
@@ -261,7 +262,7 @@ void FUN_0052c5d0(int param_1, int param_2)
         _f.local_9c = 0;
         for (; _f.local_9c < 0x1a; _f.local_9c++, _f.local_78++, _f.local_80 += 0xf) {
           _f.local_64 = FUN_004a0a20(_f.local_78);
-          if (*(short *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0xc) != _f.local_78 || !(*(unsigned char *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x514) == DAT_0066dc37 || *(unsigned char *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x514) == DAT_0066dc37 + 0x14 ? 1 : 0)) {
+          if (*(short *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0xc) != _f.local_78 || !((_f.local_b0 = *(unsigned char *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x514) == DAT_0066dc37 || *(unsigned char *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x514) == DAT_0066dc37 + 0x14 ? 1 : 0) != 0)) {
             break;
           }
           _f.local_50 = *(short *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x22);
@@ -314,7 +315,7 @@ void FUN_0052c5d0(int param_1, int param_2)
                   sprintf((int)_f.local_4c, "%.1d:%.2d:%.2d.%.3d", _f.local_6e, _f.local_6c, _f.local_6a, _f.local_68);
                 }
                 else {
-                  if (*(unsigned char *)(_f.local_90 * 0x606 + DAT_00638ba8 + 0x21) == *(unsigned char *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x21)) {
+                  if ((*(unsigned char *)(_f.local_90 * 0x606 + DAT_00638ba8 + 0x21) + 0) == *(unsigned char *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x21)) {
                     _f.local_a8 = _f.local_5a - _f.local_6e;
                     _f.local_94 = _f.local_58 - _f.local_6c;
                     _f.local_4 = _f.local_56 - _f.local_6a;
@@ -347,8 +348,8 @@ void FUN_0052c5d0(int param_1, int param_2)
                   }
                   else {
                     LoadStringA(DAT_006f7348, 0x3adc, (int)DAT_006dace0, 0xff);
-                    *(int *)(((char *)&_f - 4)) = (int)DAT_006dace0;
-                    sprintf((int)_f.local_4c, *(int *)(((char *)&_f - 4)), *(unsigned char *)(_f.local_90 * 0x606 + DAT_00638ba8 + 0x21) - *(unsigned char *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x21));
+                    _f.local_c4 = (int)DAT_006dace0;
+                    sprintf((int)_f.local_4c, _f.local_c4, *(unsigned char *)(_f.local_90 * 0x606 + DAT_00638ba8 + 0x21) - *(unsigned char *)(_f.local_64 * 0x606 + DAT_00638ba8 + 0x21));
                   }
                 }
               }

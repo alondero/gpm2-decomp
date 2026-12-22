@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.9%, 0 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00470100. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_0068039c;
@@ -29,7 +29,6 @@ void FUN_00470100(void)
 {
 #pragma pack(push, 1)
   struct {
-    char pad_1[4];
     int local_c;
     int local_8;
     int local_4;
@@ -43,9 +42,7 @@ void FUN_00470100(void)
     DAT_0068039c = 0;
     while (_f.local_c-- >= 0 && _f.local_8 <= DAT_006be730) {
       DAT_0068039c = _f.local_4;
-      *(int *)(((char *)&_f - 4)) = _f.local_4;
-      _f.local_4++;
-      _f.local_8 += FUN_00404210(*(char *)(DAT_006803d0 + *(int *)(((char *)&_f - 4))));
+      _f.local_8 += FUN_00404210(*(char *)(DAT_006803d0 + _f.local_4++));
     }
     FUN_00470430((int)DAT_006803d0, DAT_006803c4 | 7);
     DAT_006803c9 = 0;

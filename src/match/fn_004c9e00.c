@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.3%, 10 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004c9e00. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_0057b2ee;
@@ -318,11 +318,11 @@ void FUN_004c9e00(void)
   for (_f.local_7c4 = 0; _f.local_7c4 < 0xd; _f.local_7c4++) {
     for (_f.local_7c0 = 0; _f.local_7c0 < 5; _f.local_7c0++) {
       _f.local_824 = FUN_00441650(_f.local_7c4);
-      ((short (*)[38])DAT_006b3d4c)[_f.local_824][_f.local_7c0] = *(int *)(_f.local_460 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
+      ((short (*)[38])(DAT_006b3d4c + _f.local_7c0 * 2))[_f.local_824][0] = ((int (*)[20])_f.local_460)[_f.local_7c4][((&_f.local_7c0)[0] + 0)];
       _f.local_828 = FUN_004416b0(_f.local_7c4);
       *(short *)(DAT_006ac4fc + _f.local_828 * 0x4c + _f.local_7c0 * 2) = *(int *)(_f.local_44c + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
       _f.local_82c = FUN_00441710(_f.local_7c4);
-      *(short *)(DAT_006ad16c + _f.local_7c0 * 2 + _f.local_82c * 0x4c) = *(int *)(_f.local_438 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
+      ((short (*)[38])(DAT_006ad16c + _f.local_7c0 * 2))[_f.local_82c][0] = ((int (*)[20])_f.local_438)[_f.local_7c4][((&_f.local_7c0)[0] + 0)];
       _f.local_830 = FUN_00441770(_f.local_7c4);
       *(short *)(DAT_0069d25e + _f.local_830 * 0x4e + _f.local_7c0 * 2) = *(int *)(_f.local_424 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
     }
@@ -353,7 +353,7 @@ void FUN_004c9e00(void)
         for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
           if (*(short *)(DAT_006b3d4c + _f.local_7c0 * 2 + FUN_00441650(_f.local_7c4) * 0x4c) != 0) {
             _f.local_834 = FUN_00441650(_f.local_7c4);
-            (*(short *)(DAT_006b3d4c + _f.local_834 * 0x4c + _f.local_7c0 * 2))--;
+            (*(short *)((int)((unsigned int)(int)DAT_006b3d4c + ((_f.local_7c0 + 0) * 2)) + _f.local_834 * 0x4c))--;
             break;
           }
         }
@@ -371,7 +371,7 @@ void FUN_004c9e00(void)
         for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
           if (*(short *)(DAT_006ad16c + _f.local_7c0 * 2 + FUN_00441710(_f.local_7c4) * 0x4c) != 0) {
             _f.local_83c = FUN_00441710(_f.local_7c4);
-            (*(short *)(DAT_006ad16c + _f.local_83c * 0x4c + _f.local_7c0 * 2))--;
+            (*(short *)((int)((unsigned int)(int)DAT_006ad16c + ((_f.local_7c0 + 0) * 2)) + _f.local_83c * 0x4c))--;
           }
         }
       }

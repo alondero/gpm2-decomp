@@ -1,4 +1,4 @@
-// MATCH: partial (masked 88.7%, 343 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004b4010. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_0057b2e6;
@@ -124,32 +124,7 @@ void FUN_004b4010(int param_1, int param_2, int param_3, int param_4, int param_
           param_3 = 0x27;
         }
         break;
-      case 2:
-      case 4:
-      case 6:
-      case 7:
-      case 8:
-      case 9:
-      case 0xa:
-      case 0xc:
-      case 0xd:
-      case 0xe:
-      case 0xf:
-      case 0x11:
-      case 0x12:
-      case 0x13:
-      case 0x14:
-      case 0x15:
-      case 0x16:
-      case 0x17:
-      case 0x18:
-      case 0x19:
-      case 0x1a:
-      case 0x1b:
-      case 0x1c:
-      case 0x1d:
-      case 0x1e:
-      case 0x1f:
+      default:
         break;
       }
       switch (param_3) {
@@ -1072,49 +1047,47 @@ void FUN_004b4010(int param_1, int param_2, int param_3, int param_4, int param_
         break;
       }
       break;
+    default:
       return;
     }
     if (DAT_0067d9d6 == 0) {
       if (DAT_0066d40a == 0 && param_1 == 0x49 && param_2 == 1) {
-        goto LAB_004b6377;
-      }
-      if (DAT_0066d40a == 0) {
-        return;
-      }
-      if (DAT_0066dc37 != 1 && DAT_0066dc37 != 3) {
-        goto LAB_004b6377;
-      }
-    }
-    else {
-LAB_004b6377:
-      ;
-      if (DAT_0057b2ee != 0 && (param_2 & 4) == 0) {
-        if (DAT_0057b2e6 == 0) {
-          _f.local_20 = param_1;
-          _f.local_1c = param_2;
-          _f.local_18 = param_3;
-          _f.local_14 = param_4;
-          _f.local_10 = param_5;
-          _f.local_c = param_6;
-          _f.local_8 = param_7;
-          FUN_00506c40(0x52, 0, 0xfe, 0, (int)&_f.local_20, 0x1c);
-        }
-        else {
-          if ((param_2 & 2) == 0) {
-            return;
-          }
-          param_2 = 0;
-        }
-      }
-      if ((DAT_006b4754 & 0x100) == 0) {
       }
       else {
-        if (DAT_0061b260 == 0) {
-          DAT_005caf60 = 0;
-          FUN_004b2e70(0x32, 0);
+        if (DAT_0066d40a == 0) {
+          return;
         }
-        FUN_004b81e0("do speech");
+        if (DAT_0066dc37 == 1 || DAT_0066dc37 == 3) {
+          return;
+        }
       }
+    }
+    if (DAT_0057b2ee != 0 && (param_2 & 4) == 0) {
+      if (DAT_0057b2e6 == 0) {
+        _f.local_20 = param_1;
+        _f.local_1c = param_2;
+        _f.local_18 = param_3;
+        _f.local_14 = param_4;
+        _f.local_10 = param_5;
+        _f.local_c = param_6;
+        _f.local_8 = param_7;
+        FUN_00506c40(0x52, 0, 0xfe, 0, (int)&_f.local_20, 0x1c);
+      }
+      else {
+        if ((param_2 & 2) == 0) {
+          return;
+        }
+        param_2 = 0;
+      }
+    }
+    if ((DAT_006b4754 & 0x100) == 0) {
+    }
+    else {
+      if (DAT_0061b260 == 0) {
+        DAT_005caf60 = 0;
+        FUN_004b2e70(0x32, 0);
+      }
+      FUN_004b81e0("do speech");
     }
   }
 }

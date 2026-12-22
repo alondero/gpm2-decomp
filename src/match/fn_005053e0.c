@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.3%, 3 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x005053e0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_0053e878[];
@@ -130,7 +130,7 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
       *(int *)DAT_0053e878 = 0;
       DAT_0053e87c = 0;
       DAT_0053e880 = (DAT_0053ecb8 << 3) + DAT_0053ecc0 < 0x190 ? (DAT_0053ecb8 << 3) + DAT_0053ecc0 : 0x190;
-      DAT_0053e880 = DAT_0053e880 > DAT_00541e98 * 3 ? DAT_0053e880 : DAT_00541e98 * 3;
+      DAT_0053e880 = ((&DAT_0053e880)[0] + 0) > DAT_00541e98 * 3 ? ((&DAT_0053e880)[0] + 0) : DAT_00541e98 * 3;
       SetWindowPos(param_1, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
       FUN_00503930(param_1, DAT_006e932c);
     }

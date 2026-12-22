@@ -1,4 +1,4 @@
-// MATCH: partial (masked 88.0%, 41 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004c34b0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern short DAT_0069ced0;
@@ -19,21 +19,17 @@ extern int rand();
 
 void FUN_004c34b0(void)
 {
-#pragma pack(push, 1)
-  struct {
-    int local_10;
-    int local_c;
-    int local_8;
-    int local_4;
-  } _f;
-#pragma pack(pop)
+  int local_10_f;
+  int local_c_g;
+  int local_8;
+  int local_4_l;
 
-  _f.local_c = 0;
-  _f.local_10 = 0;
-  for (; _f.local_c < 0x13; _f.local_c++) {
-    *(char *)(DAT_0069cee7 + _f.local_c) = *(char *)(DAT_0069ced4 + _f.local_c);
+  local_c_g = 0;
+  local_10_f = 0;
+  for (; local_c_g < 0x13; local_c_g++) {
+    *(char *)(DAT_0069cee7 + local_c_g) = *(char *)(DAT_0069ced4 + local_c_g);
   }
-  for (_f.local_c = 0; _f.local_c < 3; _f.local_c++) {
+  for (local_c_g = 0; local_c_g < 3; local_c_g++) {
     do {
       do {
         do {
@@ -41,17 +37,17 @@ void FUN_004c34b0(void)
             do {
               do {
                 do {
-                  _f.local_4 = rand() * 0x13 / 0x7fff;
-                } while (_f.local_4 == 0x12);
-              } while (_f.local_4 == 0xa);
-            } while (_f.local_4 == 0xb);
-          } while (_f.local_4 == 0x10);
-        } while (_f.local_4 >= 0x13);
-      } while (_f.local_4 == 8);
-    } while (_f.local_4 == 9);
-    *(char *)(DAT_0069cee7 + _f.local_4) = *(char *)(DAT_0069cee7 + _f.local_4) - (rand() * 3 / 0x7fff + 1);
-    if (*(char *)(DAT_0069cee7 + _f.local_4) < 2) {
-      *(char *)(DAT_0069cee7 + _f.local_4) = 2;
+                  local_4_l = rand() * 0x13 / 0x7fff;
+                } while (local_4_l == 0x12);
+              } while (local_4_l == 0xa);
+            } while (local_4_l == 0xb);
+          } while (local_4_l == 0x10);
+        } while (local_4_l >= 0x13);
+      } while (local_4_l == 8);
+    } while (local_4_l == 9);
+    *(char *)(DAT_0069cee7 + local_4_l) = *(char *)(DAT_0069cee7 + local_4_l) - (rand() * 3 / 0x7fff + 1);
+    if (*(char *)(DAT_0069cee7 + local_4_l) < 2) {
+      *(char *)(DAT_0069cee7 + local_4_l) = 2;
     }
   }
   do {
@@ -61,17 +57,17 @@ void FUN_004c34b0(void)
           do {
             do {
               do {
-                _f.local_4 = rand() * 0x13 / 0x7fff;
-              } while (_f.local_4 == 0x12);
-            } while (_f.local_4 == 0xa);
-          } while (_f.local_4 == 0xb);
-        } while (_f.local_4 == 0x10);
-      } while (_f.local_4 >= 0x13);
-    } while (_f.local_4 == 8);
-  } while (_f.local_4 == 9);
-  *(char *)(DAT_0069cee7 + _f.local_4) = rand() * 3 / 0x7fff + *(char *)(DAT_0069cee7 + _f.local_4) + 1;
-  if (*(char *)(DAT_0069cee7 + ((&_f.local_4)[0] + 0)) >= *(unsigned char *)(DAT_00715f80 + _f.local_4) - 1) {
-    *(char *)(DAT_0069cee7 + _f.local_4) = *(unsigned char *)(DAT_00715f80 + _f.local_4) - 1;
+                local_4_l = rand() * 0x13 / 0x7fff;
+              } while (local_4_l == 0x12);
+            } while (local_4_l == 0xa);
+          } while (local_4_l == 0xb);
+        } while (local_4_l == 0x10);
+      } while (local_4_l >= 0x13);
+    } while (local_4_l == 8);
+  } while (local_4_l == 9);
+  *(char *)(DAT_0069cee7 + local_4_l) = rand() * 3 / 0x7fff + *(char *)(DAT_0069cee7 + local_4_l) + 1;
+  if (((&*(char *)(DAT_0069cee7 + local_4_l))[0] + 0) >= *(unsigned char *)(DAT_00715f80 + local_4_l) - 1) {
+    *(char *)(DAT_0069cee7 + local_4_l) = *(unsigned char *)(DAT_00715f80 + local_4_l) - 1;
   }
   DAT_0069cf02 = DAT_0069cefa;
   if (rand() * 6 / 0x7fff == 1 && DAT_0069cf02 > 0x1f4) {
@@ -92,33 +88,33 @@ void FUN_004c34b0(void)
     }
   }
   DAT_0069cefe = (short)DAT_0069cefc;
-  _f.local_8 = FUN_004c3bb0(0);
-  _f.local_4 = rand() * 2 / 0x7fff + 1;
-  for (_f.local_c = 0; _f.local_c < 9; _f.local_c++) {
-    if (FUN_004c3a00(_f.local_c) != 0 && (1 << (char)_f.local_c & DAT_0069cefc) == 0) {
-      DAT_0069cefe = DAT_0069cefe ^ 1 << (char)_f.local_c;
-      _f.local_4 = 1;
+  local_8 = FUN_004c3bb0(0);
+  local_4_l = rand() * 2 / 0x7fff + 1;
+  for (local_c_g = 0; local_c_g < 9; local_c_g++) {
+    if (FUN_004c3a00(local_c_g) != 0 && (1 << local_c_g & (DAT_0069cefc + 0)) == 0) {
+      DAT_0069cefe = (DAT_0069cefe + 0) ^ 1 << local_c_g;
+      local_4_l = 1;
       break;
     }
   }
-  for (_f.local_c = 0; _f.local_c < 9 && _f.local_4 > 0; _f.local_c++) {
-    if (*(unsigned char *)(DAT_0069f050 + _f.local_c + _f.local_8 * 0xe78) >= 0x14 && (1 << (char)_f.local_c & DAT_0069cefc) == 0) {
-      DAT_0069cefe = DAT_0069cefe ^ 1 << (char)_f.local_c;
-      _f.local_4--;
+  for (local_c_g = 0; local_c_g < 9 && local_4_l > 0; local_c_g++) {
+    if (*(unsigned char *)(DAT_0069f050 + local_c_g + local_8 * 0xe78) >= 0x14 && (1 << local_c_g & (DAT_0069cefc + 0)) == 0) {
+      DAT_0069cefe = (DAT_0069cefe + 0) ^ 1 << local_c_g;
+      local_4_l--;
       break;
     }
   }
-  for (_f.local_c = 0xf; _f.local_c >= 0; _f.local_c--) {
-    _f.local_8 = FUN_004c3bb0(_f.local_c);
-    if (*(unsigned char *)(DAT_0069eb3b + _f.local_8 * 0xe78) != 2) {
+  for (local_c_g = 0xf; local_c_g >= 0; local_c_g--) {
+    local_8 = FUN_004c3bb0(local_c_g);
+    if (*(unsigned char *)(DAT_0069eb3b + local_8 * 0xe78) != 2) {
       break;
     }
   }
-  _f.local_4 = rand() * 2 / 0x7fff + 1;
-  for (_f.local_c = 0; _f.local_c < 9 && _f.local_4 > 0; _f.local_c++) {
-    if (*(unsigned char *)(DAT_0069f050 + _f.local_c + _f.local_8 * 0xe78) >= 0xa && (FUN_004c3a00(_f.local_c) == 0 || (1 << (char)_f.local_c & DAT_0069cefc) != 0) && ((1 << (char)_f.local_c & DAT_0069cefe) != 0 || (1 << (char)_f.local_c & DAT_0069cefc) != 0)) {
-      DAT_0069cefe = DAT_0069cefe & ~(1 << (char)_f.local_c);
-      _f.local_4--;
+  local_4_l = rand() * 2 / 0x7fff + 1;
+  for (local_c_g = 0; local_c_g < 9 && local_4_l > 0; local_c_g++) {
+    if (*(unsigned char *)(DAT_0069f050 + local_c_g + local_8 * 0xe78) >= 0xa && (FUN_004c3a00(local_c_g) == 0 || (1 << local_c_g & (DAT_0069cefc + 0)) != 0) && ((1 << local_c_g & (DAT_0069cefe + 0)) != 0 || (1 << local_c_g & (DAT_0069cefc + 0)) != 0)) {
+      DAT_0069cefe = (DAT_0069cefe + 0) & ~(1 << local_c_g);
+      local_4_l--;
       break;
     }
   }

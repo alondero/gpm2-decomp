@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.9%, 0 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0049fc90. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_00638ba8;
@@ -40,12 +40,13 @@ void FUN_0049fc90(void)
 {
 #pragma pack(push, 1)
   struct {
+    int local_2ac;
     int local_2a8;
     char local_2a4[12];
     int local_298;
     int local_294;
     int local_290;
-    char pad_1[4];
+    int local_28c;
     int local_288;
     int local_284;
     int local_280;
@@ -66,9 +67,9 @@ void FUN_0049fc90(void)
     int local_11c;
     int local_118;
     short local_114;
-    char pad_2[10];
+    char pad_1[10];
     char local_108;
-    char pad_3[99];
+    char pad_2[99];
     char local_a4[4];
     char local_a0[152];
     int local_8;
@@ -95,7 +96,7 @@ void FUN_0049fc90(void)
     _f.local_8 = -1;
     _f.local_288 = 0;
     do {
-      if (*(short *)(_f.local_288 * 0x606 + DAT_00638ba8 + 0xc) == _f.local_274 && (*(unsigned char *)(_f.local_288 * 0x606 + DAT_00638ba8 + 0x514) == 5 || *(unsigned char *)(_f.local_288 * 0x606 + DAT_00638ba8 + 0x514) == 0x19 ? 1 : 0)) {
+      if (*(short *)(_f.local_288 * 0x606 + DAT_00638ba8 + 0xc) == _f.local_274 && (_f.local_28c = *(unsigned char *)(_f.local_288 * 0x606 + DAT_00638ba8 + 0x514) == 5 || *(unsigned char *)(_f.local_288 * 0x606 + DAT_00638ba8 + 0x514) == 0x19 ? 1 : 0) != 0) {
         _f.local_8 = _f.local_288;
         goto LAB_0049fe1a;
       }
@@ -107,7 +108,7 @@ LAB_0049fe1a:
     ;
     if (_f.local_8 != -1) {
       *(int *)(_f.local_26c + _f.local_274 * 4) = _f.local_8;
-      *(int *)(_f.local_1cc + _f.local_274 * 4) = *(short *)(DAT_00651258 + ((&_f.local_8)[0] + 0) * 0xe) * 0x1770 + ((short (*)[7])DAT_0065125a)[((&_f.local_8)[0] + 0)][0] * 0x64 + *(short *)(DAT_00651256 + _f.local_8 * 0xe) * 0x57e40 + *(short *)(DAT_0065125c + _f.local_8 * 0xe) / 0x64;
+      *(int *)(_f.local_1cc + _f.local_274 * 4) = (int)((unsigned int)*(short *)(DAT_00651258 + _f.local_8 * 0xe) * 0x1770 + *(short *)(DAT_0065125a + _f.local_8 * 0xe) * 0x64) + *(short *)(DAT_00651256 + _f.local_8 * 0xe) * 0x57e40 + *(short *)(DAT_0065125c + _f.local_8 * 0xe) / 0x64;
       *(int *)(_f.local_a4 + _f.local_274 * 4) = *(short *)(DAT_00651254 + _f.local_8 * 0xe);
     }
     else {
@@ -118,7 +119,7 @@ LAB_0049fe1a:
   }
   for (_f.local_274 = 0; _f.local_274 < 0x26; _f.local_274++) {
     for (_f.local_280 = 0; _f.local_280 < 0x26; _f.local_280++) {
-      if (*(int *)(_f.local_a0 + _f.local_280 * 4) > *(int *)(_f.local_a4 + _f.local_280 * 4)) {
+      if ((*(int *)(_f.local_a0 + _f.local_280 * 4) + 0) > *(int *)(_f.local_a4 + _f.local_280 * 4)) {
         _f.local_278 = *(int *)(_f.local_1c8 + _f.local_280 * 4);
         *(int *)(_f.local_1c8 + _f.local_280 * 4) = *(int *)(_f.local_1cc + _f.local_280 * 4);
         *(int *)(_f.local_1cc + _f.local_280 * 4) = _f.local_278;
@@ -130,7 +131,7 @@ LAB_0049fe1a:
         *(int *)(_f.local_26c + _f.local_280 * 4) = _f.local_12c;
         continue;
       }
-      if (*(int *)(_f.local_a0 + _f.local_280 * 4) == *(int *)(_f.local_a4 + _f.local_280 * 4) && *(int *)(_f.local_1c8 + _f.local_280 * 4) < *(int *)(_f.local_1cc + _f.local_280 * 4)) {
+      if (*(int *)(_f.local_a0 + ((&_f.local_280)[0] + 0) * 4) == *(int *)(_f.local_a4 + _f.local_280 * 4) && *(int *)(_f.local_1c8 + ((&_f.local_280)[0] + 0) * 4) < *(int *)(_f.local_1cc + _f.local_280 * 4)) {
         _f.local_278 = *(int *)(_f.local_1c8 + _f.local_280 * 4);
         *(int *)(_f.local_1c8 + _f.local_280 * 4) = *(int *)(_f.local_1cc + _f.local_280 * 4);
         *(int *)(_f.local_1cc + _f.local_280 * 4) = _f.local_278;
@@ -207,8 +208,8 @@ LAB_0049fe1a:
   }
   if ((*(short *)(_f.local_1d0 * 0x606 + DAT_00638ba8 + 0x1a) <= 1 && *(unsigned char *)(_f.local_1d0 * 0x606 + DAT_00638ba8 + 0x21) > 1) || *(short *)(_f.local_1d0 * 0x606 + DAT_00638ba8 + 6) == 0x8d) {
     LoadStringA(DAT_006f7348, 0x1c01, (int)DAT_006dace0, 0xff);
-    *(int *)(((char *)&_f - 4)) = (int)DAT_006dace0;
-    strcpy((int)&_f.local_108, *(int *)(((char *)&_f - 4)));
+    _f.local_2ac = (int)DAT_006dace0;
+    strcpy((int)&_f.local_108, _f.local_2ac);
   }
   else {
     if ((DAT_0066e508 & 8) != 0) {

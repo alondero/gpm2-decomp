@@ -1,4 +1,4 @@
-// MATCH: partial (masked 96.6%, 8 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0052b7e0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_00638ba8;
@@ -43,14 +43,14 @@ void FUN_0052b7e0(void)
         else {
           _f.local_8 = _f.local_4 << 4;
         }
-        FUN_00406de0(FUN_004087b0(*(short *)(*(int *)(DAT_006e574c + (DAT_0069c998 << 6)) * 0x606 + DAT_00638ba8 + 0x22)), ((_f.local_4 < 0xd) - 1 & 0xcd) + 0x19, _f.local_8 + 0x24, 0, 0xb);
+        FUN_00406de0(FUN_004087b0(*(short *)(*(int *)(DAT_006e574c + (DAT_0069c998 << 6)) * 0x606 + DAT_00638ba8 + 0x22)), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_8 + 0x24, 0, 0xb);
         if (_f.local_4 >= 0xd) {
           _f.local_c = _f.local_4 - 0xd << 4;
         }
         else {
           _f.local_c = _f.local_4 << 4;
         }
-        FUN_0044d6a0(((_f.local_4 < 0xd) - 1 & 0xcd) + DAT_006e8eec + 0x19, _f.local_c - -0x24 + DAT_006be744, 0x96, 0x10);
+        FUN_0044d6a0((_f.local_4 < 0xd ? 0x23 : 0xf0) + DAT_006e8eec - 0xa, (int)((unsigned int)_f.local_c + 0x24) + DAT_006be744, 0x96, 0x10);
       }
       DAT_0069c998 = DAT_00715090;
       _f.local_4 = DAT_0069c998 - 2;
@@ -60,14 +60,14 @@ void FUN_0052b7e0(void)
       else {
         _f.local_10 = _f.local_4 << 4;
       }
-      FUN_00406de0(FUN_004087b0(*(short *)(*(int *)(DAT_006e574c + (DAT_0069c998 << 6)) * 0x606 + DAT_00638ba8 + 0x22)), ((_f.local_4 < 0xd) - 1 & 0xcd) + 0x19, _f.local_10 + 0x24, 0, 0x64);
+      FUN_00406de0(FUN_004087b0(*(short *)(*(int *)(DAT_006e574c + (DAT_0069c998 << 6)) * 0x606 + DAT_00638ba8 + 0x22)), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_10 + 0x24, 0, 0x64);
       if (_f.local_4 >= 0xd) {
         _f.local_14 = _f.local_4 - 0xd << 4;
       }
       else {
         _f.local_14 = _f.local_4 << 4;
       }
-      FUN_0044d6a0(((_f.local_4 < 0xd) - 1 & 0xcd) + DAT_006e8eec + 0x19, _f.local_14 - -0x24 + DAT_006be744, 0x96, 0x10);
+      FUN_0044d6a0((_f.local_4 < 0xd ? 0x23 : 0xf0) + DAT_006e8eec - 0xa, (int)((unsigned int)_f.local_14 + 0x24) + DAT_006be744, 0x96, 0x10);
     }
     return;
   }

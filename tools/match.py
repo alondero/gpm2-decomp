@@ -53,6 +53,8 @@ PROGRESS = ROOT / "PROGRESS.html"
 # Functions at or above this virtual address come from the C runtime import
 # library (start-up code and import thunks), not from game source files.
 GAME_CODE_END = 0x00539888
+# The linker put the import jumps between the last game function and the C runtime.
+IMPORT_THUNK_START = 0x00539846
 VA_SUFFIX = re.compile(r"_([0-9a-fA-F]{8})(?:@\d+)?$")
 STAMP = re.compile(r"^(?://|;) MATCH: (\w+)[^\n]*\n")
 REL_DIR32, REL_DIR32NB, REL_REL32 = 6, 7, 0x14
@@ -141,6 +143,8 @@ def oracle_extent(oracle, inventory, va):
     """Oracle bytes of the function at va: up to the next inventoried function, without int3 padding."""
     index = bisect.bisect_right(inventory, va)
     end = inventory[index] if index < len(inventory) else oracle.text_end
+    if va < IMPORT_THUNK_START:
+        end = min(end, IMPORT_THUNK_START)
     return (oracle.read(va, end - va) or b"").rstrip(b"\xcc")
 
 

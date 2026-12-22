@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.1%, 4 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00505fb0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_0057b2e6;
@@ -61,7 +61,7 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
         CheckDlgButton(param_1, _f.local_30 + 0x405, 2);
       }
       else {
-        if ((1 << (char)_f.local_30 & ((&DAT_0071b970)[0] + 0)) != 0) {
+        if ((1 << _f.local_30 & DAT_0071b970) != 0) {
           CheckDlgButton(param_1, _f.local_30 + 0x405, 1);
         }
         else {
@@ -113,7 +113,7 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
       if (((&DAT_0057b2e6)[0] + 0) == param_3 - 0x405) {
         return 0;
       }
-      if ((unsigned int)DAT_0057b2ea <= param_3 - 0x405) {
+      if (((&DAT_0057b2ea)[0] + 0u) <= param_3 - 0x405) {
         return 0;
       }
       CheckDlgButton(param_1, param_3, IsDlgButtonChecked(param_1, param_3) == 0 ? 1 : 0);
@@ -122,7 +122,7 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
       _f.local_8 = 0;
       for (_f.local_30 = 0; ((&DAT_0057b2ea)[0] + 0) > _f.local_30; _f.local_30++) {
         if (IsDlgButtonChecked(param_1, _f.local_30 + 0x405) != 0) {
-          _f.local_8 = ((unsigned char)_f.local_8 + 0) | 1 << (char)_f.local_30;
+          _f.local_8 = (unsigned char)_f.local_8 | 1 << _f.local_30;
         }
       }
       DAT_0071b970 = _f.local_8;
@@ -177,12 +177,9 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
     case 2:
       EndDialog(param_1, 1);
       return 1;
-      break;
+    case 3:
+      ;
     }
-    goto LAB_005064fb;
-  default:
-LAB_005064fb:
-    ;
     break;
   }
   return 0;

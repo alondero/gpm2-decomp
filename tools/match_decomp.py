@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import match, match_debug, match_masm
+from tools import match, match_debug, match_masm, match_spell
 
 WORK = match.OUT / "decomp"
 FTOL = 0x00539C3C
@@ -53,10 +53,10 @@ class Unsupported(Exception):
 
 class Node:
     """Expression or statement. Identity matters: two registers holding one Node hold one evaluated value."""
-    __slots__ = ("op", "a", "v", "size", "signed", "factored")
+    __slots__ = ("op", "a", "v", "size", "signed", "factored", "fast")
 
     def __init__(self, op, *a, v=None, size=4, signed=True):
-        self.op, self.a, self.v, self.size, self.signed, self.factored = op, list(a), v, size, signed, None
+        self.op, self.a, self.v, self.size, self.signed, self.factored, self.fast = op, list(a), v, size, signed, None, False
 
 
 def const(value):
@@ -117,6 +117,10 @@ def binary(op, a, b):
             return multiply(x, m + n)
         if is_const(b) and a.op == "bin" and a.v == "+" and is_const(a.a[1]):
             return binary("+", a.a[0], const(a.a[1].v + b.v))
+        if a.op == "bin" and a.v == "-" and n > 1 and a.a[1] is y:
+            return binary("+", a.a[0], multiply(y, n - 1))  # p - x + 175 * x, from p + 174 * x
+        if b.op == "bin" and b.v == "-" and m > 1 and b.a[1] is x:
+            return binary("+", multiply(x, m - 1), b.a[0])
         if b.op == "and" and b.a[0].op == "sign" and b.a[0].a[0] is a:
             return Node("bias", a, v=b.a[1].v + 1)
     elif op == "-":
@@ -145,7 +149,7 @@ def shift_right(node, count, signed):
     if is_const(count, 0) and node.op == "and" and is_const(node.a[1]) and node.a[1].v < 0:
         bits = (-node.a[1].v).bit_length() - 1
         if 1 << bits == -node.a[1].v:
-            return multiply(Node("bin", node.a[0], const(bits), v=">>"), 1 << bits)
+            return Node("shl", Node("bin", node.a[0], const(bits), v=">>"), const(bits))
     if signed and node.op == "bias" and is_const(count) and 1 << count.v == node.v:
         return Node("bin", node.a[0], const(node.v), v="/")
     return Node("bin", node if signed else Node("unsigned", node), count, v=">>")
@@ -166,11 +170,14 @@ def postponed(statements, cond, temps):
         value = value.a[0]
     if value.op != "load" or not alike(value.a[0], step.a[0]):
         return statements
+    signed = True
     while tested.op in ("zext", "sext", "and", "raw", "trunc"):
+        signed = signed and tested.op not in ("zext", "and")
         tested = tested.a[0]
     if tested.op != "load" or not alike(tested.a[0], copy.a[0]):
         return statements
     first.a[0] = step
+    step.signed = signed
     temps[copy.a[0].v] = 4
     return statements[:-2]
 
@@ -183,11 +190,16 @@ def advanced(statements, cond):
     first = cond
     while first.op == "logic":
         first = first.a[0]
-    if first.op != "cmp" or step.op != "step" or copy.op != "assign" or copy.v != "=" or first.a[0].op != "load" \
-            or not alike(first.a[0].a[0], copy.a[0]) or copy.a[1].op != "load" or copy.a[1].a[0].op != "load" \
-            or not alike(copy.a[1].a[0].a[0], step.a[0]):
+    if copy.op != "assign":
         return statements
-    copy.a[1].a[0] = step
+    source = copy.a[1]
+    while source.op in ("raw", "trunc"):
+        source = source.a[0]
+    if first.op != "cmp" or step.op != "step" or copy.v != "=" or first.a[0].op != "load" \
+            or not alike(first.a[0].a[0], copy.a[0]) or source.op != "load" or source.a[0].op != "load" \
+            or not alike(source.a[0].a[0], step.a[0]):
+        return statements
+    copy.a[1] = Node("load", step, size=source.size, signed=source.signed)
     first.a[0] = copy
     return statements[:-2]
 
@@ -241,8 +253,9 @@ class Ins:
 
 
 class Decompiler:
-    def __init__(self, session, va, stdcall, ternaries=True):
-        self.session, self.va, self.stdcall, self.ternaries = session, va, stdcall, ternaries
+    def __init__(self, session, va, stdcall, ternaries=True, nested_ifs=True, chosen_values=False):
+        self.chosen_values = chosen_values
+        self.session, self.va, self.stdcall, self.ternaries, self.nested_ifs = session, va, stdcall, ternaries, nested_ifs
         layout = match_masm.discover(session, va)
         import capstone
         engine = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
@@ -255,6 +268,7 @@ class Decompiler:
         self.index = {ins.address: i for i, ins in enumerate(self.ins)}
         self.regs, self.pushes, self.fp, self.flags = {}, [], [], None
         self.temps, self.targets, self.gotos = {}, set(), set()
+        self.unread = {}
         self.case_at = collections.defaultdict(list)
         self.loops = {}
         self.returns_value = False
@@ -283,6 +297,7 @@ class Decompiler:
         return node
 
     def read_reg(self, name):
+        self.unread.pop(FULL[name], None)
         node = self.use(self.regs.get(FULL[name]))
         if name in ("ah", "bh", "ch", "dh"):
             if node.op == "and" and is_const(node.a[1], 0xFFFF):
@@ -309,6 +324,7 @@ class Decompiler:
             elif node.op == "const":
                 node = Node("raw", node, size=1 if name.endswith("l") else 2)
         self.regs[full] = node
+        self.unread[full] = len(self.ins)
 
     def address(self, op):
         _, base, index, scale, disp, relocated, _ = op
@@ -412,6 +428,15 @@ class Decompiler:
             return self.session.oracle.import_names.get(kind[4])
         return None
 
+    def popped(self, target):
+        """Number of stack arguments a function removes itself, or None."""
+        extent = match.oracle_extent(self.session.oracle, self.session.inventory, target)
+        if extent[-3:-2] == b"\xc2" and extent[-1] == 0:
+            return extent[-2] // 4
+        sizes = {instruction[2] for instruction in match.disassemble(extent, target) if instruction[2].startswith("ret")}
+        size = sizes.pop().split() if len(sizes) == 1 else ()
+        return int(size[1], 0) // 4 if len(size) == 2 and int(size[1], 0) < 0x40 else None
+
     def call(self, i, out):
         ins = self.ins[i]
         following = self.ins[i + 1] if i + 1 < len(self.ins) else None
@@ -423,6 +448,12 @@ class Decompiler:
             return i + 1
         name = self.import_name(ins)
         pointer = None
+        # Unoptimised code never loads a register for nothing: an unread ecx is the first argument of a `__fastcall`.
+        fast = []
+        if cleanup == 0 and name is None and "ecx" in self.unread and self.regs.get("ecx") is not None \
+                and not (ins.target is None and "ecx" in ins.ops[0][1:3]):
+            fast = ["ecx"] + (["edx"] if "edx" in self.unread and self.regs.get("edx") is not None and "edx" not in (ins.ops[0][1:3] if ins.target is None else ()) else [])
+            fast = [self.use(self.regs[register]) for register in fast]
         if name is None and ins.target is None:
             pointer = self.value(ins.ops[0])
             name = "indirect"
@@ -433,9 +464,7 @@ class Decompiler:
         count = cleanup // 4
         arity = self.stdcall.get(name)
         if arity is None and name.startswith("FUN_") and cleanup == 0:
-            tail = match.oracle_extent(self.session.oracle, self.session.inventory, ins.target)[-3:]
-            if len(tail) == 3 and tail[0] == 0xC2 and tail[2] == 0:
-                arity = tail[1] // 4
+            arity = self.popped(ins.target)
         is_stdcall = cleanup == 0 and arity is not None
         if is_stdcall:
             count = arity
@@ -444,10 +473,12 @@ class Decompiler:
         if count > len(self.pushes):
             raise Unsupported("call pops more arguments than were pushed at 0x%08x" % ins.address)
         arguments = [node for node in (self.pushes.pop() for _ in range(count)) if node.op != "half"]
-        node = Node("call", *arguments, v=(name, pointer))
+        node = Node("call", *fast, *arguments, v=(name, pointer))
+        node.fast = bool(fast)
+        self.unread = {}
         if pointer is None:
             table = self.imports if not name.startswith("FUN_") else self.functions
-            entry = table.setdefault(name, {"stdcall": is_stdcall, "dll": ins.target is None, "calls": [], "double": False})
+            entry = table.setdefault(name, {"stdcall": is_stdcall and not fast, "fast": bool(fast), "dll": ins.target is None, "calls": [], "double": False})
             entry["calls"].append(node)
         for register in ("eax", "ecx", "edx"):
             self.regs[register] = None
@@ -483,6 +514,8 @@ class Decompiler:
         """Run one straight-line instruction; returns the next index."""
         ins = self.ins[i]
         m, ops = ins.m, ins.ops
+        if m.startswith("rep"):
+            self.unread.clear()  # string instructions use ecx, esi and edi without naming them
         if m == "mov":
             if ops[0][0] == "reg":
                 self.write_reg(ops[0][1], self.value(ops[1]))
@@ -509,7 +542,11 @@ class Decompiler:
                 out.append(Node("fill", node, v=size[0]))
                 return size[1]
             self.write_reg(ops[0][1], node)
+        elif m == "adc" and ops[0][0] == "reg" and is_const(self.value(ops[1]), -1) and is_const(self.regs.get(FULL[ops[0][1]]), 0) \
+                and self.flags and self.flags[0] == "cmp" and is_const(self.flags[2], 1):
+            self.regs[FULL[ops[0][1]]] = Node("unmask", Node("cmp", self.flags[1], const(0), v="=="))
         elif m in ("xor", "sub") and ops[0][0] == "reg" and ops[0] == ops[1]:
+            self.unread[FULL[ops[0][1]]] = i
             zero = const(0)
             self.regs[FULL[ops[0][1]]] = zero if ops[0][2] == 4 else Node("raw", zero, size=ops[0][2])
         elif m == "sub" and ops[0][:2] == ("reg", "esp") and ops[1][1] == 8 and self.ins[i + 1].text == "fstp qword ptr [esp]":
@@ -608,11 +645,14 @@ class Decompiler:
 
     @staticmethod
     def offset_mask(node, amount):
-        """Add a constant, folding `cmp; sbb` masks into the ternary they come from."""
+        """Add a constant, folding `cmp; sbb` masks into the ternary they come from.
+
+        The compiler adds once to finish a ternary, so a second addition was written in the source.
+        """
         if node.op == "mask":
-            return Node("ternary", node.a[0], const(amount - 1), const(amount))
-        if node.op == "ternary" and is_const(node.a[1]) and is_const(node.a[2]):
-            return Node("ternary", node.a[0], const(node.a[1].v + amount), const(node.a[2].v + amount))
+            return Node("ternary", node.a[0], const(amount - 1), const(amount), v="done")
+        if node.op == "ternary" and node.v != "done" and is_const(node.a[1]) and is_const(node.a[2]):
+            return Node("ternary", node.a[0], const(node.a[1].v + amount), const(node.a[2].v + amount), v="done")
         if node.op == "raw":
             node = node.a[0]
         return binary("+", node, const(amount))
@@ -628,8 +668,10 @@ class Decompiler:
         right = self.value(ops[1]) if len(ops) > 1 else const(1)
         if right.op == "trunc":
             right = right.a[0]
-        if m in ("shl", "sar", "shr") and right.op == "load" and right.size == 1 and right.a[0].op == "laddr":
-            right = Node("load", right.a[0])
+        if m in ("shl", "sar", "shr"):
+            count = right.a[0] if right.op == "raw" else right
+            if count.op == "load" and count.size == 1 and count.a[0].op == "laddr":
+                right = Node("load", count.a[0])
         if ops[0][0] == "mem":
             address = self.address(ops[0])
             statement = Node("assign", address, right, v=symbol + "=", size=ops[0][6], signed=m != "shr")
@@ -647,6 +689,10 @@ class Decompiler:
                 node = left if right.v == (1 << (8 * left.size)) - 1 else Node("and", left, right)
         elif left.op == "mask" and is_const(right) and m == "and":
             node = Node("ternary", left.a[0], right, const(0))
+        elif left.op == "unmask" and is_const(right) and m == "and":
+            node = Node("ternary", left.a[0], const(0), right, v="done")  # an addition after this one was written in the source
+        elif m == "and" and is_const(right) and left.op == "bin" and left.v == "+" and left.a[0].op == "cmp" and is_const(left.a[1], -1):
+            node = Node("ternary", left.a[0], const(0), right)
         elif left.op in ("mask", "ternary") and is_const(right) and m in ("add", "sub"):
             node = self.offset_mask(left, right.v if m == "add" else -right.v)
         elif m == "shl":
@@ -814,6 +860,12 @@ class Decompiler:
         if node.op == "cmp":
             return None
         spot = ("mem", "ebp", None, 1, slot & 0xFFFFFFFF, False, 4)
+        if self.chosen_values and node.op == "ternary" and join + 1 < limit and self.ins[join].m == "cmp" and self.ins[join].ops[0] == spot \
+                and self.ins[join].ops[1][0] == "imm" and self.is_jcc(join + 1) and sum(spot in ins.ops for ins in self.ins) == 3:
+            self.temps[slot] = 4  # (c ? a : b) == 1
+            self.forget()
+            self.flags = ("cmp", node, const(self.ins[join].ops[1][1]))
+            return self.jump_condition(self.ins[join + 1]), join + 1
         if join + 1 >= limit or self.ins[join].m != "cmp" or self.ins[join].ops[0] != spot \
                 or self.ins[join].ops[1][:2] != ("imm", 0) or self.ins[join + 1].m not in ("je", "jne"):
             return None
@@ -822,6 +874,7 @@ class Decompiler:
             return None
         self.temps[slot] = 4
         self.forget()
+        node = Node("held", node, v=slot)
         return node if self.ins[join + 1].m == "jne" else negate(node), join + 1
 
     def condition_chain(self, i, limit, plain=False):
@@ -860,6 +913,8 @@ class Decompiler:
                         break
                     out = postponed(out, taken, self.temps)
                     taken = comma(out, taken) if out else taken
+                    if taken.op == "comma" and self.nested_ifs:
+                        break  # the compiler would store the condition before the comma in a temporary
                 items.append((taken, self.ins[position].target, position + 1))
             except Unsupported:
                 break
@@ -942,7 +997,8 @@ class Decompiler:
                     self.forget()
             back = self.last_back_jump(i, end)
             if back is not None:
-                i = self.loop(i, back, out)
+                finish = self.loop(i, back, out)
+                i = i if finish is None else finish
                 continue
             ins = self.ins[i]
             if ins.m == "jmp":
@@ -970,6 +1026,7 @@ class Decompiler:
             body = self.nested(i, back, None, None)
             condition = self.jump_condition(self.ins[back])
             self.forget()
+            condition = self.joined_tests(body, condition, self.at(finish), self.at(i))
             out.append(Node("dowhile", condition, v=body))
         else:
             start = i
@@ -980,6 +1037,18 @@ class Decompiler:
                 condition, body_start = found[0], found[2]
             else:
                 self.restore(state)
+            jumps = {self.is_jcc(k) for k in range(body_start, back) if self.ins[k].target == self.at(finish) and self.ins[k].m.startswith("j")
+                     and not (self.ins[k].m == "jmp" and self.ins[k - 1].m == "jmp" and self.at(k) not in self.targets)}
+            if jumps == {True}:
+                # `break` is a plain jump, so a test that skips the jump back belongs to `if (...) { ...; goto head; }`.
+                self.back_jumps[self.at(i)].remove(back)
+                if not self.back_jumps[self.at(i)]:
+                    del self.back_jumps[self.at(i)]
+                self.loops.pop(i, None)
+                if saved is not None:
+                    self.loops[i] = saved
+                self.restore(state)
+                return None
             body = self.end_label(back, self.nested(body_start, back, self.at(finish), self.at(start)))
             self.forget()
             out.append(Node("while", condition, v=body))
@@ -988,6 +1057,21 @@ class Decompiler:
         else:
             self.loops[i] = saved
         return finish
+
+    def joined_tests(self, body, condition, leave, head):
+        """`do { ... } while (a && b)`: the tests in front of the closing jump leave the loop or start it again."""
+        if len(body) > 1 and body[-1].op == "step" and body[-2].op == "if":
+            trial = comma([body[-1]], condition)  # } while (a && ++b < 10);
+            if trial.op != "comma":
+                body.pop()
+                condition = trial
+        while body and body[-1].op == "if" and body[-1].v[1] is None and [node.op for node in body[-1].v[0]] == ["goto"]:
+            target = body[-1].v[0][0].v
+            if target not in (leave, head):
+                break
+            test = body.pop().a[0]
+            condition = Node("logic", negate(test), condition, v="&&") if target == leave else Node("logic", test, condition, v="||")
+        return condition
 
     def nested(self, start, end, breaks, continues):
         self.breaks.append(breaks)
@@ -1095,6 +1179,10 @@ class Decompiler:
             finally:
                 self.commas = before
             destination = self.index.get(target)
+            shared = destination is not None and any(
+                self.is_jcc(j) and self.ins[j].target == target for j in range(after, destination - 1))
+        else:
+            shared = False
         if destination is None or destination < after or destination > end:
             self.gotos.add(target)
             out.append(Node("if", negate(condition), v=([Node("goto", v=target)], None)))
@@ -1110,6 +1198,8 @@ class Decompiler:
             if last.target == self.epilogue_address and self.returns_value and not (
                     destination - 2 >= after and self.ins[destination - 2].m == "jmp"):
                 otherwise = None
+            if shared and self.nested_ifs:
+                otherwise = None  # a test inside the body goes to the same place, so that place is no else arm
         held = (self.pushes, self.fp)
         clamp = self.clamp(condition, after, destination)
         if clamp is not None:
@@ -1170,7 +1260,7 @@ class Decompiler:
         if spot not in self.ins[dispatch].ops:
             if self.ins[dispatch].m != "jmp" or sum(spot in ins.ops for ins in self.ins) != 1:
                 return None
-        cases, default, last, explicit = {}, None, dispatch, set()
+        cases, default, last, explicit, alone = {}, None, dispatch, set(), set()
         unsigned = False
         seen, work = set(), [(dispatch, 0, None, None)]
         while work:
@@ -1223,6 +1313,7 @@ class Decompiler:
                     elif ins.m == "je":
                         cases[compared] = ins.target
                         explicit.add(compared)
+                        alone.add(compared)
                         low = compared + 1 if low == compared else low
                     elif ins.m in ("ja", "jg"):
                         default, high = ins.target, compared
@@ -1266,12 +1357,31 @@ class Decompiler:
             expression = Node("unsigned", expression)
         self.temps[slot] = 4
         body_end = dispatch
-        if self.ins[dispatch - 1].m == "jmp" and self.ins[dispatch - 1].target == after and dispatch - 1 > i \
+        exits = {after} | ({self.ins[finish].target} if finish < len(self.ins) and self.ins[finish].m == "jmp" and not self.case_at.get(after) else set())
+        if self.ins[dispatch - 1].m == "jmp" and self.ins[dispatch - 1].target in exits and dispatch - 1 > i \
                 and self.at(dispatch - 1) not in cases.values() and default != self.at(dispatch - 1):
             body_end = dispatch - 1
+        if default in exits and not i < self.index.get(default, 0) < body_end:
+            default = after
+        # The compiler sends a case whose first statement is a jump straight to where that jump goes.
+        idle = {}
+        for k in range(i + 1, body_end):
+            if self.ins[k].m == "jmp" and (k == i + 1 or self.ins[k - 1].m == "jmp") and self.at(k) not in cases.values() and self.at(k) != default:
+                idle.setdefault(self.ins[k].target, []).append(self.at(k))
+        table = [target for value, target in cases.items() if value not in explicit]
+        for target in sorted(set(table)):
+            if table.count(target) > 1 and default not in table and i < self.index.get(target, 0) < body_end \
+                    and self.ins[self.index[target]].m == "jmp" and self.ins[self.index[target]].target == default:
+                default = target
+                break
+        else:
+            if default != after and not i < self.index.get(default, 0) < body_end and idle.get(default):
+                default = idle[default].pop()
         trailing = []
         for value in sorted(cases):
             target = cases[value]
+            if target != after and target != default and not i < self.index.get(target, 0) < body_end and idle.get(target):
+                target = idle[target].pop(0)
             if target == default and value not in explicit:
                 continue
             if target == after:
@@ -1289,25 +1399,39 @@ class Decompiler:
         self.continues.pop()
         # `case 5: break;` after another break: the case goes straight to the end, but its own jump is still there.
         ends = ("break", "return", "goto", "continue")
-        idle = [k for k in range(1, len(body)) if body[k].op in ("break", "return") and body[k - 1].op in ends]
-        for position, k in reversed(list(enumerate(idle))):
-            if position < len(trailing):
-                values = trailing[position:] if position == len(idle) - 1 else [trailing[position]]
+        idle = [k for k in range(len(body)) if body[k].op in ("break", "return") and (k == 0 or body[k - 1].op in ends)]
+        if idle:
+            # Neighbouring values are compared together when they share a label, so separate tests mean separate cases.
+            groups = [[] for _ in idle]
+            for position, value in enumerate(trailing):
+                place = min(position, len(idle) - 1)
+                if groups[place] and groups[place][-1] == value - 1 and {value - 1, value} <= alone:
+                    place = 0
+                groups[place].append(value)
+            for k, values in reversed(list(zip(idle, groups))):
                 body[k:k] = [Node("case", v="case %s:" % number(value)) for value in values]
-                trailing = trailing[:position]
+            trailing = []
         if trailing:
             body += [Node("case", v="case %s:" % number(value)) for value in trailing]
         for label in self.case_at.pop(self.at(body_end), []) if body_end != dispatch else []:
             body.append(Node("case", v=label))
             body.append(Node("break"))
-        if default == after and len(body) > 1 and body[-1].op == "break" and body[-2].op in ("break", "return", "goto", "continue"):
+        sparse = len(cases) > 3 and len(explicit) == len(cases) and max(cases) - min(cases) < 255
+        if sparse and default == after and body and body[0].op in ("break", "return") and not body[0].a:
+            # Four values this close would use a jump table; tests mean another value further away ends the switch.
+            body[:1] = [Node("case", v="case %s:" % number(min(cases) + 256)), Node("break")]
+        elif default == after and len(body) > 1 and body[-1].op == "break" and self.at(body_end - 1) not in self.targets and body[-2].op in ("break", "return", "goto", "continue"):
             body[-1:] = [Node("case", v="default:"), Node("break")]
+        elif default == after and body and body[0].op in ("break", "return") and not body[0].a:
+            body.insert(0, Node("case", v="default:"))
         for k in range(1, len(body)):
             # Of two returns in a row the compiler drops the second; its jump is there because it was a break.
             if after == self.epilogue_address and all(node.op == "return" and not node.a for node in body[k - 1:k + 1]):
                 body[k] = Node("break")
         self.forget()
         out.append(Node("switch", expression, v=body))
+        if finish + 1 < len(self.ins) and self.ins[finish].m == "jmp" and self.ins[finish].target == self.at(finish + 1) and after not in self.targets:
+            return finish + 1  # the switch leaves a jump to the next instruction behind
         return finish
 
     # -- whole function -------------------------------------------------------------
@@ -1340,10 +1464,61 @@ class Decompiler:
                 self.back_jumps[ins.target].insert(0, j)
             if ins.target == self.epilogue_address and ins.m == "jmp" and self.sets_eax(j - 1):
                 self.returns_value = True
+        for head, jumps in self.back_jumps.items():
+            # `if (c) goto head;`: the jump back is skipped by the test in front of it, so it closes no loop.
+            jumps[:] = [j for j in jumps if not (self.ins[j].m == "jmp" and self.is_jcc(j - 1) and self.ins[j - 1].target == self.at(j + 1))]
+        self.back_jumps = collections.defaultdict(list, {head: jumps for head, jumps in self.back_jumps.items() if jumps})
         self.body = self.block(i, epilogue)
         if self.pushes:
             raise Unsupported("arguments left on the stack")
+        self.name_held_values()
+        self.fold_steps(self.body)
         return self
+
+    def fold_steps(self, statements):
+        """`t = n; n++; f(a[t]);` is `f(a[n++]);` when t lies among the compiler's temporaries."""
+        shallowest = max(self.temps, default=None)
+        if shallowest is None:
+            return
+        nodes = list(walk(self.body))
+        uses = collections.Counter(node.v for node in nodes if node.op == "laddr")
+        lists = [statements] + [part for node in nodes if isinstance(node.v, (list, tuple)) for part in ([node.v] if isinstance(node.v, list) else node.v)
+                                if isinstance(part, list)]
+        for body in lists:
+            k = 0
+            while k + 2 < len(body):
+                copy, step, user = body[k:k + 3]
+                k += 1
+                if copy.op != "assign" or copy.v != "=" or step.op != "step" or copy.a[0].op != "laddr" or copy.a[0].v >= shallowest \
+                        or uses[copy.a[0].v] != 2 or copy.a[1].op != "load" or not alike(copy.a[1].a[0], step.a[0]):
+                    continue
+                for node in walk([user]):
+                    for position, part in enumerate(node.a):
+                        if isinstance(part, Node) and part.op == "load" and alike(part.a[0], copy.a[0]):
+                            node.a[position] = step
+                            self.temps[copy.a[0].v] = 4
+                            del body[k - 1:k + 1]
+                            break
+                    else:
+                        continue
+                    break
+
+    def name_held_values(self):
+        """Tell compiler temporaries from variables that are assigned inside a condition.
+
+        The compiler puts its temporaries below every variable, so a value held above one is a variable.
+        """
+        nodes = list(walk(self.body))
+        deepest = min((node.v for node in nodes if node.op == "laddr" and node.v not in self.temps), default=0)
+        for node in nodes:
+            if node.op != "held":
+                continue
+            value = node.a[0]
+            if node.v > deepest:
+                self.temps.pop(node.v, None)
+                node.op, node.a, node.v = "cmp", [Node("assign", Node("laddr", v=node.v), value, v="="), const(0)], "!="
+            else:
+                node.op, node.a, node.v, node.size, node.signed = value.op, value.a, value.v, value.size, value.signed
 
 
 # --------------------------------------------------------------------------
@@ -1377,15 +1552,16 @@ class Lines(list):
         super().__init__()
         self.writer = writer
 
-    def append(self, text):
+    def append(self, text, node=None):
         line = Line(text)
         line.nodes, self.writer.touched = tuple(self.writer.touched), []
+        line.node = node
         super().append(line)
 
 
 class Line(str):
-    """One line of C, with the expression nodes on it that have alternative spellings."""
-    nodes = ()
+    """One line of C, with the statement it starts (or, for do-while, ends) and the nodes on it that have other spellings."""
+    nodes, node = (), None
 
 
 def bucket(name):
@@ -1404,6 +1580,7 @@ class Writer:
         self.choices, self.touched, self.keys = {}, [], {}
         self.oracle = function.session.oracle
         self.items, self.order, self.names, self.externs = None, [], {}, []
+        self.narrow_returns, self.padding = set(), 0
         self.scan()
 
     # -- variables --
@@ -1416,7 +1593,7 @@ class Writer:
                 floating = node.op in ("fload", "fassign")
                 kind = (node.size, True if floating or node.op != "load" else node.signed, floating)
                 if node.op != "load" and not floating:
-                    kind = (node.size, None, floating)
+                    kind = (node.size, None if node.signed else False, floating)
                 if spot.op == "laddr":
                     self.slots.setdefault(spot.v, []).append(kind)
                 elif spot.op == "addr":
@@ -1449,6 +1626,11 @@ class Writer:
         for offset, kinds in self.slots.items():
             if -size <= offset < 0 or (offset < 0 and offset in self.f.temps):
                 self.locals[offset] = self.pick(kinds) if kinds else None
+        self.blocks = {node.a[0].v for node in walk(self.f.body) if node.op == "receive" and node.a[0].op == "laddr" and node.a[0].v in self.locals}
+        for offset in self.blocks:
+            self.locals[offset] = None
+            for inside in range(1, 8):
+                self.locals.pop(offset + inside, None)
         self.locals = dict(sorted(self.locals.items()))
         order = list(self.locals)
         for position, offset in enumerate(order):
@@ -1527,7 +1709,8 @@ class Writer:
                 return "(%s %s %s)" % (name, "+" if spot.v >= holder else "-", number(abs(spot.v - holder))), ("array", 0)
             if spot.v not in self.locals:
                 return "((char *)&_f - %s)" % number(-spot.v - self.f.frame + sum(self.temps_size())), ("array", 0)
-            return "%slocal_%x" % ("" if self.single() else "_f.", -spot.v), self.locals[spot.v]
+            name = "%slocal_%x" % ("" if self.single() else "_f.", -spot.v)
+            return "((char *)&%s)" % name if spot.v in self.blocks else name, self.locals[spot.v]
         if spot.op == "addr":
             return "DAT_%08x" % spot.v, self.scalar_globals.get(spot.v, ("array", 0))
         return None
@@ -1542,7 +1725,12 @@ class Writer:
                 if declared[0] == node.size and (store or floating or declared[1] == node.signed or node.size == 4):
                     return name
                 if not store and not floating and declared[0] >= node.size:
-                    return "(%s)%s" % (self.type_name(*kind), name)
+                    key = self.keys.setdefault(("part", id(node.a[0])), Node("key", node.a[0]))
+                    k = self.choose(key, 5)
+                    if k == 4:
+                        return "(%s & %s)" % (name, number((1 << 8 * node.size) - 1))
+                    part = self.type_name(node.size, node.signed != bool(k % 2))
+                    return ("*(%s *)&%s" if k > 1 else "(%s)%s") % (part, name)
         forms = self.subscripts(node.a[0], node.size)
         if forms:
             # The address node already keys the order of its sum, so the access has a key of its own.
@@ -1596,7 +1784,7 @@ class Writer:
             name, kind = self.variable(spot)
             return name if kind[0] == "array" else "&" + name
         if spot.size == 0:
-            return "DAT_%08x + 4" % (spot.v - 4)
+            return ("(char *)&DAT_%08x + 4" if spot.v - 4 in self.scalar_globals else "DAT_%08x + 4") % (spot.v - 4)
         return "&DAT_%08x" % spot.v if spot.v in self.scalar_globals else "DAT_%08x" % spot.v
 
     def terms(self, node):
@@ -1637,10 +1825,46 @@ class Writer:
             return "(%s)" % text if level > 9 else text
         if style == "* 1":
             return "%s * 1" % self.expr(node, 11)
+        if style == "[0]" and node.op == "unsigned":
+            inner = self.expr(node.a[0], 13)
+            return "((&%s)[0] + 0u)" % inner if node.a[0].op == "load" and not inner.startswith("(") else "(%s + 0u)" % inner
         text = self.expr(node, 10)
         if style == "[0]" and node.op == "load" and not text.startswith("("):
             return "((&%s)[0] + 0)" % text
         return "(%s + 0)" % text
+
+    @staticmethod
+    def divisors(node, amount):
+        """Factors of a product, smaller than the whole, that also divide a constant."""
+        factor = abs(scaled(node)[1])
+        return [part for part in range(2, min(factor, 65)) if factor % part == 0 and amount % part == 0]
+
+    def grouped(self, node):
+        """Whether the oracle adds up a group of terms before adding it to the rest."""
+        return node.op == "bin" and node.v == "+" and (
+            (node.a[1].op == "bin" and node.a[1].v == "+") or self.grouped(node.a[0]) or self.grouped(node.a[1]))
+
+    def tree(self, node, head, flip, first=None):
+        """A sum with the grouping the oracle uses. head is the text of the first address in it.
+
+        The compiler flattens nested sums unless a cast to and from unsigned keeps a group apart.
+        flip selects the order inside the groups (bit 0) and whether the cast is there (bit 1 clear).
+        """
+        first = first or next((part for part in self.terms(node) if head is not None and part.op in ("laddr", "addr")), node)
+        if node is first and head is not None:
+            return head
+        if node.op != "bin" or node.v != "+":
+            return self.expr(node, 11)
+        left, right = node.a
+        text = self.tree(right, head, flip, first)
+        if right.op == "bin" and right.v == "+":
+            if any(part is first for part in self.terms(right)) and head is not None:
+                text = "(%s)" % text
+            else:
+                parts = [self.expr(part, 12) for part in self.terms(right)]
+                parts = parts[::-1] if flip & 1 else parts
+                text = "(%s)" % " + ".join(parts) if flip & 2 else "(int)((unsigned int)%s)" % " + ".join(parts)
+        return "%s + %s" % (self.tree(left, head, flip, first), text)
 
     def scaled_shift(self, node, amount):
         """k * x + amount written as (x + amount / k) * k, or None."""
@@ -1654,8 +1878,23 @@ class Writer:
         real = [part for part in parts if part.op != "const"]
         amount = sum(part.v for part in parts if part.op == "const")
         count = len(real)
-        orders = list(itertools.permutations(range(count))) if count <= 3 else [tuple(range(count)), tuple(reversed(range(count)))]
+        orders = list(itertools.permutations(range(count))) if count <= 5 else [tuple(range(count)), tuple(reversed(range(count)))]
         spellings = [(order, None, None) for order in orders]
+        if count > 3:
+            orders = [orders[0], orders[-1]]
+        kept = [place for place, part in enumerate(parts) if part.op == "const"]
+        if len(kept) > 1 and count <= 4:
+            size, shift = sum(part.op != "const" for part in parts[:kept[-2]]), sum(part.v for part in parts[:kept[-1]] if part.op == "const")
+            spellings[1:1] = [(order, pin, "kept") for pin in (None, "pin") for order in itertools.permutations(range(size))]
+            # The constant can also belong to one index: (x - 6) * 3 + ... + 0x517
+            spellings[1:1] = [(order, (k, flat), "kept") for flat in (True, False) for order in orders for k in range(count)
+                              if scaled(real[k])[1] != 1 and shift % scaled(real[k])[1] == 0]
+        nested = self.grouped(node)
+        if nested:
+            spellings[1:1] = [(orders[0], flip, "tree") for flip in (0, 1, 2, 3)]
+        if amount:
+            # k * x + c kept together while a smaller factor multiplies both: (x * 16 + 14) * 3
+            spellings += [(order, (k, part), "part") for order in orders for k in range(count) for part in self.divisors(real[k], amount)]
         if head is not None and count > 1:
             spellings += [(order, None, "group") for order in orders]
         if amount:
@@ -1669,16 +1908,85 @@ class Writer:
             spellings += [(order, None, "frame") for order in orders]
         if head is None and amount and count > 1:
             spellings += [(order, None, "middle") for order in orders]
+        if head is not None and 1 < count < 5:
+            # The address and one index added first: the other index is loaded after it.
+            spellings += [(order, (size, pin), "anchor") for size in range(1, count) for order in (itertools.permutations(range(count)) if size > 1 else orders)
+                          for pin in (True, False)]
+        if head is None and 2 < count < 6 and not amount:
+            # Every partial sum in a group of its own: the only spelling that fixes the order of all the terms.
+            spellings[1:1] = [(order, None, "chain") for order in itertools.permutations(range(count))]
+        if head is None and count > 1:
+            spellings += [(order, pin, "whole") for order in orders for pin in (None, *order)]
+        if 1 < count + (head is not None) and count < 6:
+            # Some terms added up on their own; the constant stays where it is written.
+            spellings += [(order, (size, place), "apart") for order in itertools.permutations(range(count)) for size in range(1, count + 1)
+                          for place in ((0, 1, 2, 3) if amount else (0,)) if size + (place > 0) > 1 and (size < count or head is not None)
+                          and not (place > 1 and size == 1)]
+            spellings += [(order, (size, place, "pin"), "apart") for order in orders for size in range(1, count + 1)
+                          for place in ((0, 2) if amount else (0,)) if size + (place > 0) > 1 and (size < count or head is not None)]
         if head is None and amount and parts[-1].op != "const":
             spellings.append((orders[0], None, "early"))
         order, chosen, style = spellings[self.choose(node, len(spellings))]
         if style == "early":
             text = "".join(" - %s" % number(-part.v) if part.op == "const" else " + " + self.expr(part, 11) for part in parts)
             return text[3:] if text.startswith(" + ") else "0" + text
+        if style == "chain":
+            text = "(%s)" % self.wrapped(real[order[0]], 11, "+ 0")
+            for k in order[1:-1]:
+                text = "(int)((unsigned int)%s + %s)" % (text, self.expr(real[k], 11))
+            return "%s + %s" % (text, self.expr(real[order[-1]], 11))
+        if style == "anchor":
+            texts = [self.expr(real[k], 11) for k in order]
+            size, pin = chosen
+            texts[0] = "(%s)" % self.wrapped(real[order[0]], 11, "+ 0") if pin else texts[0]
+            return "(int)((unsigned int)(int)%s + %s) + %s" % (head if " " not in head else "(%s)" % head, " + ".join(texts[:size]), " + ".join(texts[size:])) + (
+                " %s %s" % ("-" if amount < 0 else "+", number(abs(amount))) if amount else "")
+        if style == "whole":
+            texts = [self.wrapped(real[k], 11, "+ 0") if k == chosen else self.expr(real[k], 11) for k in order]
+            shift = " %s %s" % ("-" if amount < 0 else "+", number(abs(amount))) if amount else ""
+            return "(int)((unsigned int)(%s) + %s%s)" % (texts[0], " + ".join(texts[1:]), shift)
+        if style == "kept":
+            # The compiler adds constants together unless one is inside a group of its own.
+            inner = [part for part in parts[:kept[-2]] if part.op != "const"]
+            shift = sum(part.v for part in parts[:kept[-1]] if part.op == "const")
+            if chosen == "pin" and order:
+                texts = ["(%s)" % self.wrapped(inner[order[0]], 11, "+ 0")] + [self.expr(inner[k], 11) for k in order[1:]]
+                group = "(int)((unsigned int)%s %s %s)" % (" + ".join(texts), "-" if shift < 0 else "+", number(abs(shift)))
+                others = [self.expr(part, 11) for part in parts[kept[-2]:] if part.op != "const"]
+                return " + ".join(([head] if head is not None else []) + [group] + others + [number(parts[kept[-1]].v)])
+            if chosen is not None and chosen != "pin":
+                k, flat = chosen
+                texts = [self.scaled_shift(real[position], shift) if position == k else self.expr(real[position], 11) for position in order]
+                texts = texts if flat or count < 3 else [texts[0], "(%s)" % " + ".join(texts[1:])]
+                return " + ".join(([head] if head is not None else []) + texts + [number(parts[kept[-1]].v)])
+            group = "(int)((unsigned int)%s %s %s)" % (" + ".join(self.expr(inner[k], 11) for k in order), "-" if shift < 0 else "+", number(abs(shift)))
+            others = [self.expr(part, 11) for part in parts[kept[-2]:] if part.op != "const"]
+            return " + ".join(([head] if head is not None else []) + [group] + others + [number(parts[kept[-1]].v)])
+        if style == "apart":
+            size, place = chosen[:2]
+            group = [self.expr(real[position], 11) for position in order[:size]]
+            if len(chosen) > 2:
+                group[0] = "(%s)" % self.wrapped(real[order[0]], 11, "+ 0")
+            shift = " %s %s" % ("-" if amount < 0 else "+", number(abs(amount)))
+            if place == 3:
+                group[0] = "(%s%s)" % (group[0], shift)
+            elif place:
+                group[0 if place == 1 else -1] += shift
+            others = [self.expr(real[position], 11) for position in order[size:]]
+            group = "(int)((unsigned int)%s)" % " + ".join(group)
+            return " + ".join(([head] if head is not None else []) + [group] + others) + (shift if amount and not place else "")
+        if style == "tree":
+            return self.tree(node, head, chosen)
         texts = []
+        if style == "part":
+            chosen, part = chosen
+            base, factor = scaled(real[chosen])
         for position in order:
             if position != chosen:
                 texts.append(self.expr(real[position], 11))
+            elif style == "part":
+                texts.append("(%s * %s %s %s) * %s" % (self.expr(base, 11), number(factor // part), "-" if amount < 0 else "+",
+                                                      number(abs(amount // part)), number(part)))
             elif style == "shift":
                 texts.append(self.scaled_shift(real[position], amount))
             else:
@@ -1687,7 +1995,7 @@ class Writer:
             texts[0] = "%s %s %s" % (texts[0], "-" if amount < 0 else "+", number(abs(amount)))
             return " + ".join(texts)
         inner = " + ".join(texts)
-        rest = 0 if style == "shift" else amount
+        rest = 0 if style in ("shift", "part") else amount
         if style == "frame":
             rest += frame_offset
         if rest:
@@ -1704,7 +2012,11 @@ class Writer:
 
     def pair(self, node, symbol, left, right, level):
         """A commutative pair of operands, optionally with one operand's order pinned."""
-        k = self.choose(node, 10) if not is_const(left) and not is_const(right) else 0
+        k = self.choose(node, 14 if symbol in "&|^" else 10) if not is_const(left) and not is_const(right) else 0
+        if k >= 10:
+            left, right = (right, left) if k > 11 else (left, right)
+            first = self.wrapped(left, level, "[0]" if k % 2 else "+ 0")
+            return "(%s | 0) %s %s" % (first, symbol, self.expr(right, level + 1))  # keeps an operand in front of a shift
         if k >= 5:
             left, right, k = right, left, k - 5
             symbol = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}.get(symbol, symbol)
@@ -1755,7 +2067,10 @@ class Writer:
         if op == "raw":
             return self.render(node.a[0])
         if op == "trunc":
-            return "(%s)%s" % (self.INTEGER[node.size], self.expr(node.a[0], 12)), 12
+            k = self.choose(node, 3)
+            if k == 2:
+                return "%s & %s" % (self.expr(node.a[0], 6), number((1 << 8 * node.size) - 1)), 6
+            return "(%s%s)%s" % ("unsigned " if k else "", self.INTEGER[node.size], self.expr(node.a[0], 12)), 12
         if op == "sext":
             return "(%s)%s" % (self.INTEGER[node.size], self.expr(node.a[0], 12)), 12
         if op == "zext":
@@ -1789,10 +2104,18 @@ class Writer:
                     return "(int)" + self.pointer(node), 12
                 return self.sum(node, parts, None), 10
             level = PRECEDENCE[node.v]
+            if node.v == ">>" and node.a[0].op == "unsigned" and self.choose(node, 2):
+                return "(int)(%s >> %s)" % (self.expr(node.a[0], level), self.expr(node.a[1], level + 1)), 12
             factors = self.product(node) if node.v == "*" else []
             if len(factors) == 3:
                 orders = list(itertools.permutations(factors))
-                k = self.choose(node, 2 * len(orders) + 3)
+                k = self.choose(node, 4 * len(orders) + 3)
+                if k >= 3 * len(orders) + 3:
+                    first, second, last = orders[k - 3 * len(orders) - 3]
+                    return "(int)(%s * %s * (unsigned int)%s)" % (self.wrapped(first, 11, "[0]"), self.expr(second, 12), self.expr(last, 13)), 12
+                if k >= 2 * len(orders) + 3:
+                    first, second, last = orders[k - 2 * len(orders) - 3]
+                    return "(int)((unsigned int)(%s) * %s) * %s" % (self.wrapped(first, 12, "+ 0"), self.expr(second, 13), self.expr(last, 13)), level
                 if k >= 2 * len(orders):
                     # The casts keep the compiler from sorting all three factors together.
                     last = factors[k - 2 * len(orders)]
@@ -1804,8 +2127,15 @@ class Writer:
                 return " * ".join(self.expr(factor, 12) for factor in order), level
             if node.v in "*^|":
                 return self.pair(node, node.v, node.a[0], node.a[1], level), level
-            return "%s %s %s" % (self.expr(node.a[0], level), node.v, self.expr(node.a[1], level + 1)), level
+            k = self.choose(node, 5) if node.v == "-" and not any(is_const(side) for side in node.a) else 0
+            if k == 4:
+                return "(int)((unsigned int)%s - %s)" % (self.expr(node.a[0], 12), self.expr(node.a[1], 12)), 12
+            sides = [self.wrapped(side, 11, "[0]") if k >> bit & 1 else self.expr(side, level + bit) for bit, side in enumerate(node.a)]
+            return "%s %s %s" % (sides[0], node.v, sides[1]), level
         if op == "neg":
+            base, factor = scaled(node.a[0])
+            if factor != 1 and self.choose(node, 2):
+                return "%s * %s" % (self.expr(base, 11), number(-factor)), 11
             return "-" + self.expr(node.a[0], 13), 12
         if op == "not":
             return "~" + self.expr(node.a[0], 13), 12
@@ -1822,9 +2152,9 @@ class Writer:
         if op == "lnot":
             return "!" + self.expr(node.a[0], 13), 12
         if op == "ternary":
-            k = self.choose(node, 5 if self.clamped(node) else 3)
+            k = self.choose(node, 9 if self.clamped(node) else 3)
             if k > 2:
-                return self.pinned_clamp(node, node.a[k - 2]), 1
+                return self.pinned_clamp(node, node.a[1 + (k - 3) % 2], (k - 3) // 2), 1
             arms = [self.expr(node.a[1], 2), self.expr(node.a[2], 1)]
             if k == 1:
                 arms = ["(int)" + self.expr(arm, 12) for arm in node.a[1:]]
@@ -1849,27 +2179,41 @@ class Writer:
         cond = node.a[0]
         return cond.op == "cmp" and all(any(alike(arm, side) for side in cond.a) for arm in node.a[1:])
 
-    def pinned_clamp(self, node, pinned):
+    def pinned_clamp(self, node, pinned, style):
         def text(operand, level):
             inner = self.expr(operand, 13)
+            if alike(operand, pinned) and style:
+                return self.wrapped(operand, level, "[0]" if style == 1 else "+ 0")
             if alike(operand, pinned) and operand.op == "load" and not inner.startswith("("):
                 return "(&%s)[0]" % inner
             return self.expr(operand, level)
 
         cond, level = node.a[0], PRECEDENCE[node.a[0].v]
+        if not cond.signed and pinned.op == "load":
+            whole = "*(unsigned int *)%s" % self.pointer(pinned.a[0])
+            sides = [whole if alike(side, pinned) else self.expr(side, 10) for side in (*cond.a, *node.a[1:])]
+            return "%s %s %s ? %s : %s" % (sides[0], cond.v, *sides[1:])
         return "%s %s %s ? %s : %s" % (text(cond.a[0], level), cond.v, text(cond.a[1], level + 1), text(node.a[1], 2), text(node.a[2], 1))
 
     def compare(self, node):
         level = PRECEDENCE[node.v]
         left, right = node.a
+        if node.signed and any(side.op == "bin" and side.v in "/%" and side.a[0].op == "unsigned" for side in node.a):
+            sides = [Node("cast", side, v="int") if side.op == "bin" and side.v in "/%" and side.a[0].op == "unsigned" else side for side in node.a]
+            left, right = self.keys.setdefault(("quotient", id(node)), sides)
         if not node.signed:
-            left = Node("unsigned", left) if left.size == 4 else left
+            left = self.keys.setdefault(("unsigned", id(node)), Node("unsigned", left)) if left.size == 4 else left
+            if left.size != 4 and self.choose(self.keys.setdefault(("wide", id(node)), Node("key", node)), 2):
+                left = self.keys.setdefault(("unsigned", id(node)), Node("unsigned", left))
         return self.pair(node, node.v, left, right, level)
 
     def call(self, node):
         name, pointer = node.v
         if pointer is not None:
-            name = "(*(int (*)())%s)" % self.expr(pointer, 12)
+            narrow = [argument.op == "raw" for argument in node.a]
+            types = ", ".join(self.INTEGER[argument.size] if argument.op == "raw" else "int" for argument in node.a) if any(narrow) else ""
+            types = types or ", ".join(["int"] * len(node.a)) if node.fast else types
+            name = "(*(int (%s*)(%s))%s)" % ("__fastcall " if node.fast else "", types, self.expr(pointer, 12))
         arguments = []
         for argument in node.a:
             text = self.expr(argument, 1)
@@ -1887,14 +2231,52 @@ class Writer:
             found = self.variable(value.a[0])
             if found and found[1][0] == 4 and not found[1][2]:
                 return "%s %s %s" % (target, node.v, found[0])
-        return "%s %s %s" % (target, node.v, self.expr(value, 0))
+        text = self.expr(value, 0)
+        if node.v != "=" and self.choose(node, 2):
+            text = "(int)(%s)" % text
+        return "%s %s %s" % (target, node.v, text)
 
     # -- statements --
+
+    def line(self, node):
+        """The line of C that holds all of a statement's own expressions."""
+        op = node.op
+        if op == "assign":
+            return self.assignment(node) + ";"
+        if op == "fassign":
+            return "%s = %s;" % (self.access(node, store=True), self.expr(node.a[1]))
+        if op in ("step", "call"):
+            return self.expr(node) + ";"
+        if op == "copy":
+            self.f.structs.add(node.v)
+            return "*(struct block_%d *)%s = *(struct block_%d *)%s;" % (node.v, self.pointer(node.a[0]), node.v, self.pointer(node.a[1]))
+        if op == "fill":
+            self.f.fills = True
+            return "memset(%s, 0, %s);" % (self.pointer(node.a[0]), number(node.v))
+        if op == "receive" and self.items is None and node.a[0].op == "laddr" and node.a[0].v in self.blocks and self.locals[node.a[0].v] == ("array", 8):
+            return "_f.local_%x = %s;" % (-node.a[0].v, self.expr(node.a[1]))
+        if op == "receive":
+            return "*(struct block_8 *)%s = %s;" % (self.pointer(node.a[0]), self.expr(node.a[1]))
+        if op == "return":
+            return "return %s;" % self.expr(node.a[0]) if node.a else "return;"
+        if op == "if":
+            return "if (%s) {" % self.expr(node.a[0])
+        if op == "while":
+            return "while (%s) {" % (self.expr(node.a[0]) if node.a[0] is not None else "1")
+        if op == "dowhile":
+            return "} while (%s);" % self.expr(node.a[0])
+        if op == "for":
+            start, condition, step, _ = node.v
+            return "for (%s; %s; %s) {" % (self.expr(start) if start else "", self.expr(condition) if condition else "",
+                                           ", ".join(self.expr(item) for item in step))
+        if op == "switch":
+            return "switch (%s) {" % self.expr(node.a[0])
+        raise Unsupported("statement `%s`" % op)
 
     def statements(self, nodes, depth):
         pad = "  " * depth
         lines = Lines(self)
-        for node in nodes:
+        for position, node in enumerate(nodes):
             op = node.op
             if op == "label":
                 if node.v in self.f.gotos:
@@ -1904,57 +2286,33 @@ class Writer:
                 lines.append("  " * (depth - 1) + node.v)
                 if node is nodes[-1]:
                     lines.append(pad + ";")
-            elif op == "assign":
-                lines.append(pad + self.assignment(node) + ";")
-            elif op == "fassign":
-                target = self.access(node, store=True)
-                lines.append("%s%s = %s;" % (pad, target, self.expr(node.a[1])))
-            elif op in ("step", "call"):
-                lines.append(pad + self.expr(node) + ";")
-            elif op == "copy":
-                self.f.structs.add(node.v)
-                lines.append("%s*(struct block_%d *)%s = *(struct block_%d *)%s;" % (
-                    pad, node.v, self.pointer(node.a[0]), node.v, self.pointer(node.a[1])))
-            elif op == "fill":
-                self.f.fills = True
-                lines.append("%smemset(%s, 0, %s);" % (pad, self.pointer(node.a[0]), number(node.v)))
-            elif op == "receive":
-                lines.append("%s*(struct block_8 *)%s = %s;" % (pad, self.pointer(node.a[0]), self.expr(node.a[1])))
-            elif op == "return":
-                lines.append(pad + ("return %s;" % self.expr(node.a[0]) if node.a else "return;"))
+            elif op == "blank":
+                lines.append(pad + ";")
             elif op in ("break", "continue"):
                 lines.append(pad + op + ";")
             elif op == "goto":
-                lines.append(pad + "goto LAB_%08x;" % node.v)
+                following = nodes[position + 1] if position + 1 < len(nodes) else None
+                twice = following is not None and following.op == "goto" and following.v == node.v
+                lines.append(pad + ("{ goto LAB_%08x; }" if twice else "goto LAB_%08x;") % node.v)  # of two in a row the compiler drops one
             elif op == "if":
                 then, other = node.v
-                lines.append("%sif (%s) {" % (pad, self.expr(node.a[0])))
+                lines.append(pad + self.line(node), node)
                 lines += self.statements(then, depth + 1)
                 lines.append(pad + "}")
                 if other is not None:
                     lines.append(pad + "else {")
                     lines += self.statements(other, depth + 1)
                     lines.append(pad + "}")
-            elif op == "while":
-                lines.append("%swhile (%s) {" % (pad, self.expr(node.a[0]) if node.a[0] is not None else "1"))
-                lines += self.statements(node.v, depth + 1)
+            elif op in ("while", "for", "switch"):
+                lines.append(pad + self.line(node), node)
+                lines += self.statements(node.v[3] if op == "for" else node.v, depth + 1)
                 lines.append(pad + "}")
             elif op == "dowhile":
                 lines.append(pad + "do {")
                 lines += self.statements(node.v, depth + 1)
-                lines.append("%s} while (%s);" % (pad, self.expr(node.a[0])))
-            elif op == "for":
-                start, condition, step, body = node.v
-                lines.append("%sfor (%s; %s; %s) {" % (pad, self.expr(start) if start else "", self.expr(condition) if condition else "",
-                                                       ", ".join(self.expr(item) for item in step)))
-                lines += self.statements(body, depth + 1)
-                lines.append(pad + "}")
-            elif op == "switch":
-                lines.append("%sswitch (%s) {" % (pad, self.expr(node.a[0])))
-                lines += self.statements(node.v, depth + 1)
-                lines.append(pad + "}")
+                lines.append(pad + self.line(node), node)
             else:
-                raise Unsupported("statement `%s`" % op)
+                lines.append(pad + self.line(node), node)
         return lines
 
     def frame(self):
@@ -1975,7 +2333,10 @@ class Writer:
             if offset > cursor:
                 pads += 1
                 fields.append("    char pad_%d[%d];" % (pads, offset - cursor))
-            if kind[0] == "array":
+            if offset in self.blocks and kind == ("array", 8):
+                fields.append("    struct block_8 local_%x;" % -offset)
+                cursor = offset + 8
+            elif kind[0] == "array":
                 fields.append("    char local_%x[%d];" % (-offset, kind[1]))
                 cursor = offset + kind[1]
             else:
@@ -1985,6 +2346,11 @@ class Writer:
             pads += 1
             fields.append("    char pad_%d[%d];" % (pads, -cursor))
         return ["#pragma pack(push, 1)", "  struct {"] + fields + ["  } _f;", "#pragma pack(pop)"]
+
+    def narrow_results(self):
+        """Functions of the game with a result that is used as a signed byte; they may be declared to return one."""
+        names = {child.v[0] for node in walk(self.f.body) if node.op in ("sext", "trunc") and node.size == 1 for child in node.a if child.op == "call"}
+        return names & set(self.f.functions)
 
     def temps_size(self):
         return self.f.temps.values()
@@ -1996,17 +2362,19 @@ class Writer:
                 if name == "FUN_%08x" % self.f.va:
                     continue
                 counts = {len(call.a) for call in entry["calls"]}
-                result = "double" if entry["double"] else "struct block_8" if entry.get("struct") else "int"
+                result = "char" if name in self.narrow_returns else "double" if entry["double"] else "struct block_8" if entry.get("struct") else "int"
                 narrow = {}
                 for call in entry["calls"]:
                     for position, argument in enumerate(call.a):
                         if argument.op == "raw":
                             narrow[position] = self.INTEGER[argument.size]
                 parameters = ""
-                if entry["stdcall"] or (narrow and len(counts) == 1):
+                if narrow and len(counts) > 1 and not entry["stdcall"] and max(narrow) < min(counts):
+                    parameters = ", ".join(narrow.get(position, "int") for position in range(max(narrow) + 1)) + ", ..."
+                if entry["stdcall"] or entry["fast"] or (narrow and len(counts) == 1):
                     parameters = ", ".join(narrow.get(position, "int") for position in range(max(counts))) or "void"
                 lines.append("%s%s %s%s(%s);" % ("__declspec(dllimport) " if entry["dll"] else "extern ", result,
-                                                 "__stdcall " if entry["stdcall"] else "", name, parameters))
+                                                 "__stdcall " if entry["stdcall"] else "__fastcall " if entry["fast"] else "", name, parameters))
         return lines
 
     def source(self):
@@ -2026,6 +2394,9 @@ class Writer:
         if self.f.fills:
             lines += ["void *memset(void *, int, unsigned int);", "#pragma intrinsic(memset)"]
         lines += self.prototypes()
+        if self.padding:
+            lines.append("// Unused: the compiler orders the factors of a long product by where it has stored them, which these shift.")
+            lines += ["extern int unused_%d;" % k for k in range(1, self.padding + 1)]
         count = max([(base - 4) // 4 for base in self.params], default=0)
         convention = ""
         if self.f.callee_pops:
@@ -2033,8 +2404,10 @@ class Writer:
         parameters = ", ".join("%s param_%d" % (self.type_name(*self.params.get(4 + 4 * k, (4, True, False))), k) for k in range(1, count + 1))
         lines += ["", "%s %sFUN_%08x(%s)" % ("struct block_8" if self.f.returns_struct else self.INTEGER[self.f.return_size] if self.f.returns_value else "void", convention, self.f.va, parameters or "void"), "{"]
         lines += self.frame()
+        self.head = list(lines)
         lines += [""] + body + ["}", ""]
         self.alternatives = {number_: line.nodes for number_, line in enumerate(lines, 1) if getattr(line, "nodes", ())}
+        self.placed = {number_: line.node for number_, line in enumerate(lines, 1) if getattr(line, "node", None) is not None}
         return "\n".join(lines)
 
 
@@ -2055,15 +2428,30 @@ def stdcall_arity():
     return arity
 
 
-def decompile(session, va, stdcall, ternaries=True):
+def decompile(session, va, stdcall, ternaries=True, nested_ifs=True, chosen_values=False):
     try:
-        writer = Writer(Decompiler(session, va, stdcall, ternaries).run())
+        writer = Writer(Decompiler(session, va, stdcall, ternaries, nested_ifs, chosen_values).run())
         writer.source()
         return writer
     except Unsupported:
         if not ternaries:
             raise
-        return decompile(session, va, stdcall, False)
+        return decompile(session, va, stdcall, False, nested_ifs, chosen_values)
+
+
+def readings(session, va, stdcall):
+    """The different ways to read a function's control flow: [(source, function that decompiles it again)]."""
+    found, problem = {}, None
+    for nested_ifs, chosen_values in ((True, False), (False, False), (True, True)):
+        def again(nested_ifs=nested_ifs, chosen_values=chosen_values):
+            return decompile(session, va, stdcall, nested_ifs=nested_ifs, chosen_values=chosen_values)
+        try:
+            found.setdefault(again().source(), again)
+        except Unsupported as reason:
+            problem = problem or reason
+    if not found:
+        raise problem
+    return list(found.items())
 
 
 JUMP = re.compile(r"(j\w+|call) 0x[0-9a-f]+$")
@@ -2185,59 +2573,66 @@ def reorder(session, va, writer, rounds=10, width=48):
     return state
 
 
-def refine(session, va, writer, rounds=4, width=40):
-    """Choose the best spelling of each wrong source line.
+def shifted(session, va, writer, width=40, spellings=30):
+    """Try unused declarations in front of the function; returns whether some number of them makes it exact.
 
-    Statements compile independently at /Od, so one build tests one alternative
-    on every wrong line at once: the number of builds depends on the spellings
-    per line, not on the size of the function.
+    The declarations and the spelling of the wrong line decide the order together, so other spellings get a shorter search.
     """
-    def build(choice_sets):
-        return trial_builds(session, va, writer, [lambda choices=choices: setattr(writer, "choices", choices) for choices in choice_sets])
+    folder = WORK / "refine"
+    folder.mkdir(parents=True, exist_ok=True)
+    chosen = writer.choices
+    writer.choices, writer.padding = {}, 0
+    path = folder / ("pad_%08x.c" % va)
+    path.write_text(writer.source(), encoding="ascii")
+    state = line_differences(session, [path], va)[path]
+    nodes = [writer.placed[line] for line in (state[1] if state else ()) if line in writer.placed and writer.placed[line].op != "switch"]
+    others = [choices for node in nodes[:2] for choices, _ in match_spell.variants(writer, node, {}, spellings)]
+    trials = [(choices, count) for choices in (chosen, {}) for count in range(1, width + 1)]
+    trials += [(choices, count) for choices in others for count in range(1, 13)]
+    for start in range(0, len(trials), 2 * width):
+        paths = []
+        for index, (choices, count) in enumerate(trials[start:start + 2 * width]):
+            writer.choices, writer.padding = dict(choices), count
+            paths.append(folder / ("pad_%08x_%d.c" % (va, index)))
+            paths[-1].write_text(writer.source(), encoding="ascii")
+        results = line_differences(session, paths, va)
+        for path in paths:
+            path.unlink()
+        for (choices, count), path in zip(trials[start:], paths):
+            if results[path] is not None and results[path][0] == 0:
+                writer.choices, writer.padding = dict(choices), count
+                return True
+    writer.choices, writer.padding = chosen, 0
+    return False
 
-    best = dict(writer.choices)
-    state = build([best])[0]
-    for _ in range(rounds):
-        if state is None or not state[0]:
-            break
-        writer.choices = best
-        writer.source()
-        candidates = {}
-        for line in state[1]:
-            nodes = writer.alternatives.get(line, ())
-            single = [{id(node): k} for node, count in nodes for k in range(count) if k != best.get(id(node), 0)]
-            single.sort(key=lambda change: next(iter(change.values())))
-            several = [{**a, **b} for a, b in itertools.combinations(single, 2) if not a.keys() & b.keys()] if len(nodes) > 1 else []
-            if single:
-                candidates[line] = (single + several)[:width]
-        if not candidates:
-            break
-        trials = []
-        for index in range(max(len(options) for options in candidates.values())):
-            choices = dict(best)
-            for options in candidates.values():
-                if index < len(options):
-                    choices.update(options[index])
-            trials.append(choices)
-        outcomes = build(trials)
-        merged, improved = dict(best), False
-        for line, options in candidates.items():
-            scored = [(outcomes[index][1].get(line, 0), index) for index in range(len(options)) if outcomes[index] is not None]
-            if scored and min(scored)[0] < state[1][line]:
-                merged.update(options[min(scored)[1]])
-                improved = True
-        if not improved:
-            break
-        after = build([merged])[0]
-        if after is None or after[0] >= state[0]:
-            whole = [(outcome[0], index) for index, outcome in enumerate(outcomes) if outcome is not None]
-            if not whole or min(whole)[0] >= state[0]:
-                break
-            merged = trials[min(whole)[1]]
-            after = outcomes[min(whole)[1]]
-        best, state = merged, after
-    writer.choices = best
-    return writer.source()
+
+def hidden_cases(session, va, writer, width=60):
+    """Find a `case` that does nothing beside the ones the tests name.
+
+    The compiler tests the middle value first, counting cases that do the same as
+    no case at all, though it writes no test for them. Returns whether the function became exact.
+    """
+    for switch in [node for node in walk(writer.f.body) if node.op == "switch"]:
+        body = switch.v
+        values = sorted(int(node.v[5:-1], 0) for node in body if node.op == "case" and node.v != "default:")
+        if len(values) < 4 or any(node.v == "default:" for node in body if node.op == "case"):
+            continue
+        extra = [value for value in sorted({value + 1 for value in values} | {values[0] - 1}) if value not in values and value >= 0][:width]
+        folder = WORK / "refine"
+        folder.mkdir(parents=True, exist_ok=True)
+        paths = []
+        for value in extra:
+            body += [Node("blank"), Node("case", v="case %s:" % number(value))]
+            paths.append(folder / ("hc_%08x_%x.c" % (va, value)))
+            paths[-1].write_text(writer.source(), encoding="ascii")
+            del body[-2:]
+        results = line_differences(session, paths, va)
+        for value, path in zip(extra, paths):
+            path.unlink()
+            if results[path] is not None and results[path][0] == 0:
+                body += [Node("blank"), Node("case", v="case %s:" % number(value))]
+                return True
+    return False
 
 
 def evaluate(session, sources, tag="run"):
@@ -2271,27 +2666,45 @@ def attempt(targets, tag, refining=0):
     if _WORKER is None:
         _WORKER = (match.Session(), stdcall_arity())
     session, stdcall = _WORKER
-    writers, sources, failures = {}, {}, {}
+    options, sources, failures = {}, {}, {}
     for va in targets:
         try:
-            writers[va] = decompile(session, va, stdcall)
-            sources[va] = writers[va].source()
+            options[va] = readings(session, va, stdcall)
         except (Unsupported, match_masm.Unsupported) as problem:
             failures[va] = "unsupported: %s" % problem
         except (KeyError, IndexError, AttributeError, TypeError, struct.error, RecursionError, ValueError) as problem:
             failures[va] = "internal: %s %s" % (type(problem).__name__, problem)
-    results = evaluate(session, sources, tag) if sources else {}
+    results = {}
+    for turn in range(max(map(len, options.values()), default=0)):
+        batch = {va: found[turn][0] for va, found in options.items() if len(found) > turn}
+        for va, state in evaluate(session, batch, tag).items():
+            if va not in results or (not results[va][0] and state[1] is not None and (results[va][1] is None or state[1] < results[va][1])):
+                results[va], sources[va], options[va][0] = state, batch[va], options[va][turn]
+    again_from = {va: found[0][1] for va, found in options.items()}
     again, separate = {}, {}
     for va, state in results.items():
         if not state[0] and state[1] is not None and state[1] <= refining:
             try:
-                source = refine(session, va, writers[va])
+                packed = again_from[va]()
+                left = match_spell.respell(session, va, packed, WORK / "refine")
+                if left is not None and state[1] < 60 and not evaluate(session, {va: packed.source()}, tag)[va][0]:
+                    if not (left == 0 and hidden_cases(session, va, packed)) and state[1] < 10:
+                        shifted(session, va, packed)
+                source = packed.source()
+                if packed.narrow_results():
+                    typed = again_from[va]()
+                    typed.narrow_returns = typed.narrow_results()
+                    match_spell.respell(session, va, typed, WORK / "refine")
+                    candidates = {name: evaluate(session, {va: some.source()}, tag + name)[va] for name, some in (("int", packed), ("char", typed))}
+                    if candidates["char"][0] or (candidates["char"][1] is not None and candidates["char"][1] < candidates["int"][1]):
+                        source = typed.source()
                 if source != sources[va]:
                     again[va] = source
-                plain = decompile(session, va, stdcall)
+                plain = again_from[va]()
                 if plain.split():
                     reorder(session, va, plain)
-                    separate[va] = refine(session, va, plain)
+                    match_spell.respell(session, va, plain, WORK / "refine")
+                    separate[va] = plain.source()
             except (Unsupported, KeyError, IndexError, AttributeError, TypeError, ValueError) as problem:
                 results[va] = (state[0], state[1], "search stopped: %s %s" % (type(problem).__name__, problem))
     for improved in (again, separate):
@@ -2341,7 +2754,7 @@ def main(argv=None):
     parser.add_argument("--sample", type=int, default=1, help="with --measure, use one function in N")
     parser.add_argument("--workers", type=int, help="processes to use (default: up to 10, at most half the processors)")
     parser.add_argument("--quick", action="store_true", help="skip the search over alternative spellings")
-    parser.add_argument("--refine", type=int, default=100, help="search spellings only below this many masked differences (default 100)")
+    parser.add_argument("--refine", type=int, default=600, help="search spellings only below this many masked differences (default 600)")
     parser.add_argument("--partials", action="store_true", help="save results with fewer masked differences than the existing partial")
     parser.add_argument("--list", action="store_true", help="print one line per function")
     arguments = parser.parse_args(argv)

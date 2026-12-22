@@ -1,4 +1,4 @@
-// MATCH: partial (masked 98.2%, 6 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00412380. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_006b7600;
@@ -30,7 +30,7 @@ int FUN_00412380(int param_1, int param_2, int param_3, int param_4, int param_5
       while ((local_1c + 0) < param_4) {
         local_c_g = *(char *)(param_2);
         param_2++;
-        if ((char)(local_c_g & 0xc0) == 0xc0) {
+        if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
           local_18_b = local_c_g & 0x3f;
           local_c_g = *(char *)(param_2);
           param_2++;
@@ -73,7 +73,7 @@ int FUN_00412380(int param_1, int param_2, int param_3, int param_4, int param_5
         while ((local_1c + 0) < param_4) {
           local_c_g = *(char *)(param_2);
           param_2++;
-          if ((char)(local_c_g & 0xc0) == 0xc0) {
+          if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
             local_18_b = local_c_g & 0x3f;
             local_c_g = *(char *)(param_2);
             param_2++;
@@ -99,7 +99,7 @@ int FUN_00412380(int param_1, int param_2, int param_3, int param_4, int param_5
         while ((local_1c + 0) < param_4) {
           local_c_g = *(char *)(param_2);
           param_2++;
-          if ((char)(local_c_g & 0xc0) == 0xc0) {
+          if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
             local_18_b = local_c_g & 0x3f;
             local_c_g = *(char *)(param_2);
             param_2++;

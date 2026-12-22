@@ -1,4 +1,4 @@
-// MATCH: partial (masked 75.2%, 30 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004110d0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int strlen();
@@ -31,28 +31,7 @@ int FUN_004110d0(int param_1)
     case 0x3b:
       _f.local_8 = 1;
       break;
-    case 0x21:
-    case 0x22:
-    case 0x23:
-    case 0x24:
-    case 0x25:
-    case 0x26:
-    case 0x27:
-    case 0x28:
-    case 0x29:
-    case 0x2b:
-    case 0x2d:
-    case 0x2f:
-    case 0x30:
-    case 0x31:
-    case 0x32:
-    case 0x33:
-    case 0x34:
-    case 0x35:
-    case 0x36:
-    case 0x37:
-    case 0x38:
-    case 0x39:
+    default:
       break;
     }
     _f.local_4++;

@@ -1,4 +1,4 @@
-// MATCH: partial (masked 62.9%, 154 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00538f30. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_005487d0;
@@ -41,7 +41,8 @@ void FUN_00538f30(int param_1)
 #pragma pack(pop)
 
   switch ((unsigned int)*(int *)(param_1)) {
-    return;
+  case 0x103:
+    break;
   case 3:
     _f.local_8 = param_1;
     if (DAT_0057b2e6 == 0) {
@@ -74,7 +75,7 @@ void FUN_00538f30(int param_1)
       else {
         if (DAT_0057b2e6 == 0) {
           _f.local_d8 = param_1;
-          for (_f.local_ec = 0; DAT_0057b2ea > _f.local_ec; _f.local_ec++) {
+          for (_f.local_ec = 0; ((&DAT_0057b2ea)[0] + 0) > _f.local_ec; _f.local_ec++) {
             if (*(int *)(DAT_00589f1c + _f.local_ec * 0x22) == *(int *)(_f.local_d8 + 8)) {
               *(char *)(DAT_0069c930 + *(unsigned char *)(DAT_00589f21 + _f.local_ec * 0x22)) = 0x64;
               _f.local_e8 = 7;
@@ -82,7 +83,7 @@ void FUN_00538f30(int param_1)
               memcpy((int)_f.local_e6, (int)DAT_0069c930, 0xe);
               FUN_005397a0(0xfb, (int)&_f.local_e8, 0x10);
               DAT_0057b2ea--;
-              for (; DAT_0057b2ea - 1 > _f.local_ec; _f.local_ec++) {
+              for (; (DAT_0057b2ea - 1 + 0) > _f.local_ec; _f.local_ec++) {
                 *(struct block_34 *)(DAT_00589f00 + _f.local_ec * 0x22) = *(struct block_34 *)(DAT_00589f00 + (_f.local_ec + 1) * 0x22);
               }
               FUN_0044cea0();
@@ -97,5 +98,7 @@ void FUN_00538f30(int param_1)
       }
     }
     return;
+  case 6:
+    ;
   }
 }

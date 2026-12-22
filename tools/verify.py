@@ -37,7 +37,8 @@ def test_parts():
     shards = min(6, max(1, (os.cpu_count() or 2) // 3))
     boot = "tests/test_boot_input_timer.py"
     parts = [([boot], "%d/%d" % (index, shards) if shards > 1 else None) for index in range(shards)]
-    return parts + [(["tests", "--ignore=" + boot], None)]
+    decompiler = "tests/test_match_decomp.py"
+    return parts + [([decompiler], None), (["tests", "--ignore=" + boot, "--ignore=" + decompiler], None)]
 
 
 def run_parts(parts):

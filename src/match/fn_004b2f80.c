@@ -1,4 +1,4 @@
-// MATCH: partial (masked 98.9%, 2 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004b2f80. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_005cafd4;
@@ -9,7 +9,7 @@ extern char DAT_005f3190[];
 extern int DAT_0061b234;
 extern int DAT_0061b248;
 extern int DAT_0061b24c;
-extern int FUN_004b3280();
+extern char FUN_004b3280();
 extern int FUN_004b3f80();
 __declspec(dllimport) int __stdcall _hread(int, int, int);
 __declspec(dllimport) int __stdcall _lclose(int);
@@ -26,7 +26,7 @@ char FUN_004b2f80(int param_1, int param_2, int param_3)
     char local_1f8[228];
     int local_114;
     char local_110[252];
-    int local_14;
+    unsigned int local_14;
     int local_10;
     int local_c;
     int local_8;
@@ -89,7 +89,7 @@ char FUN_004b2f80(int param_1, int param_2, int param_3)
   _f.local_8 += 0x38;
   _f.local_4 = (int)DAT_005f3190;
   for (_f.local_200 = 0; _f.local_200 < DAT_0061b234; _f.local_200++) {
-    _f.local_14 = *(unsigned char *)(_f.local_4) + *(unsigned char *)(_f.local_8);
+    _f.local_14 = ((&*(unsigned char *)(_f.local_4))[0] + 0) + *(unsigned char *)(_f.local_8);
     *(unsigned int *)&_f.local_14 >>= 1;
     *(char *)(_f.local_8) = (char)_f.local_14;
     _f.local_8++;

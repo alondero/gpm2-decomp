@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.5%, 8 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0049de50. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_0057b2e6;
@@ -62,6 +62,8 @@ void FUN_0049de50(void)
 {
 #pragma pack(push, 1)
   struct {
+    int local_4c8;
+    int local_4c4;
     int local_4c0;
     char local_4bc[12];
     int local_4b0;
@@ -69,7 +71,8 @@ void FUN_0049de50(void)
     int local_4a8;
     int local_4a4;
     int local_4a0;
-    char pad_1[8];
+    int local_49c;
+    int local_498;
     unsigned char local_494;
     char local_493[27];
     int local_478;
@@ -97,22 +100,22 @@ void FUN_0049de50(void)
     int local_218;
     int local_214;
     short local_210;
-    char pad_2[2];
+    char pad_1[2];
     short local_20c;
     short local_20a;
     short local_208;
-    char pad_3[1];
+    char pad_2[1];
     unsigned char local_205;
     char local_204[156];
     int local_168;
     int local_164;
     char local_160;
-    char pad_4[31];
+    char pad_3[31];
     char local_140[4];
     char local_13c[152];
     int local_a4;
     int local_a0;
-    char pad_5[152];
+    char pad_4[152];
     int local_4;
   } _f;
 #pragma pack(pop)
@@ -140,7 +143,7 @@ void FUN_0049de50(void)
       *(char *)(_f.local_460 + _f.local_46c) = FUN_004a0a20(*(short *)(_f.local_46c * 0x606 + DAT_00638ba8 + 0xc) - 1);
       *(char *)(_f.local_258 + _f.local_46c) = FUN_004a0a20(*(short *)(_f.local_46c * 0x606 + DAT_00638ba8 + 0xc) + 1);
       *(int *)(_f.local_438 + _f.local_46c * 4) = _f.local_46c;
-      if (!(*(unsigned char *)(_f.local_46c * 0x606 + DAT_00638ba8 + 0x514) == 5 || *(unsigned char *)(_f.local_46c * 0x606 + DAT_00638ba8 + 0x514) == 0x19 ? 1 : 0)) {
+      if (!((_f.local_498 = *(unsigned char *)(_f.local_46c * 0x606 + DAT_00638ba8 + 0x514) == 5 || *(unsigned char *)(_f.local_46c * 0x606 + DAT_00638ba8 + 0x514) == 0x19 ? 1 : 0) != 0)) {
         *(int *)(_f.local_39c + _f.local_46c * 4) = -3;
         *(int *)(_f.local_140 + _f.local_46c * 4) = -3;
       }
@@ -161,7 +164,7 @@ void FUN_0049de50(void)
     }
     for (_f.local_46c = 0; _f.local_46c < 0x26; _f.local_46c++) {
       for (_f.local_474 = 0; _f.local_474 < 0x26; _f.local_474++) {
-        if (*(int *)(_f.local_13c + ((&_f.local_474)[0] + 0) * 4) > *(int *)(_f.local_140 + _f.local_474 * 4)) {
+        if ((*(int *)(_f.local_13c + _f.local_474 * 4) + 0) > *(int *)(_f.local_140 + _f.local_474 * 4)) {
           _f.local_468 = *(int *)(_f.local_398 + _f.local_474 * 4);
           *(int *)(_f.local_398 + _f.local_474 * 4) = *(int *)(_f.local_39c + _f.local_474 * 4);
           *(int *)(_f.local_39c + _f.local_474 * 4) = _f.local_468;
@@ -173,7 +176,7 @@ void FUN_0049de50(void)
           *(int *)(_f.local_438 + _f.local_474 * 4) = _f.local_230;
           continue;
         }
-        if (*(int *)(_f.local_13c + ((&_f.local_474)[0] + 0) * 4) == *(int *)(_f.local_140 + _f.local_474 * 4) && *(int *)(_f.local_398 + _f.local_474 * 4) >= *(int *)(_f.local_39c + _f.local_474 * 4)) {
+        if (*(int *)(_f.local_13c + ((&_f.local_474)[0] + 0) * 4) == *(int *)(_f.local_140 + _f.local_474 * 4) && *(int *)(_f.local_398 + ((&_f.local_474)[0] + 0) * 4) >= *(int *)(_f.local_39c + _f.local_474 * 4)) {
           _f.local_468 = *(int *)(_f.local_398 + _f.local_474 * 4);
           *(int *)(_f.local_398 + _f.local_474 * 4) = *(int *)(_f.local_39c + _f.local_474 * 4);
           *(int *)(_f.local_39c + _f.local_474 * 4) = _f.local_468;
@@ -255,25 +258,25 @@ void FUN_0049de50(void)
     }
     DAT_006dd4f8 = 0xa;
     _f.local_218 = FUN_004a1f20(DAT_0067db2c, DAT_00638cf0);
-    if (DAT_00645d00 != _f.local_218) {
+    if ((DAT_00645d00 + 0) != _f.local_218) {
       DAT_00645d00 = _f.local_218;
     }
     for (_f.local_46c = 0; _f.local_46c < 0x27; _f.local_46c++) {
       _f.local_a4 = *(int *)((char *)&_f.local_a0 + _f.local_46c * 4);
       _f.local_a4 = _f.local_46c;
       *(int *)(_f.local_438 + _f.local_46c * 4) = _f.local_a4;
-      if (!(*(unsigned char *)(_f.local_a4 * 0x606 + DAT_00638ba8 + 0x514) == 5 || *(unsigned char *)(_f.local_a4 * 0x606 + DAT_00638ba8 + 0x514) == 0x19 ? 1 : 0)) {
+      if (!((_f.local_49c = *(unsigned char *)(_f.local_a4 * 0x606 + DAT_00638ba8 + 0x514) == 5 || *(unsigned char *)(_f.local_a4 * 0x606 + DAT_00638ba8 + 0x514) == 0x19 ? 1 : 0) != 0)) {
         *(int *)(_f.local_39c + _f.local_46c * 4) = -3;
         *(int *)(_f.local_140 + _f.local_46c * 4) = -3;
       }
       else {
-        *(int *)(_f.local_39c + _f.local_46c * 4) = *(short *)(DAT_0065125a + _f.local_a4 * 0xe) * 0x64 + *(short *)(DAT_00651258 + _f.local_a4 * 0xe) * 0x1770 + *(short *)(DAT_00651256 + _f.local_a4 * 0xe) * 0x57e40 + *(short *)(DAT_0065125c + _f.local_a4 * 0xe) / 0x64;
+        *(int *)(_f.local_39c + _f.local_46c * 4) = *(short *)(DAT_0065125c + _f.local_a4 * 0xe) / 0x64 + *(short *)(DAT_00651256 + _f.local_a4 * 0xe) * 0x57e40 + ((short (*)[7])DAT_00651258)[_f.local_a4][0] * 0x1770 + ((&*(short *)(DAT_0065125a + _f.local_a4 * 0xe))[0] + 0) * 0x64;
         *(int *)(_f.local_140 + _f.local_46c * 4) = *(short *)(DAT_00651254 + _f.local_a4 * 0xe);
       }
     }
     for (_f.local_46c = 0; _f.local_46c < 0x26; _f.local_46c++) {
       for (_f.local_474 = 0; _f.local_474 < 0x26; _f.local_474++) {
-        if (*(int *)(_f.local_13c + ((&_f.local_474)[0] + 0) * 4) > *(int *)(_f.local_140 + _f.local_474 * 4)) {
+        if ((*(int *)(_f.local_13c + _f.local_474 * 4) + 0) > *(int *)(_f.local_140 + _f.local_474 * 4)) {
           _f.local_468 = *(int *)(_f.local_398 + _f.local_474 * 4);
           *(int *)(_f.local_398 + _f.local_474 * 4) = *(int *)(_f.local_39c + _f.local_474 * 4);
           *(int *)(_f.local_39c + _f.local_474 * 4) = _f.local_468;
@@ -285,7 +288,7 @@ void FUN_0049de50(void)
           *(int *)(_f.local_438 + _f.local_474 * 4) = _f.local_230;
           continue;
         }
-        if (*(int *)(_f.local_13c + ((&_f.local_474)[0] + 0) * 4) == *(int *)(_f.local_140 + _f.local_474 * 4) && *(int *)(_f.local_398 + _f.local_474 * 4) < *(int *)(_f.local_39c + _f.local_474 * 4)) {
+        if (*(int *)(_f.local_13c + ((&_f.local_474)[0] + 0) * 4) == *(int *)(_f.local_140 + _f.local_474 * 4) && *(int *)(_f.local_398 + ((&_f.local_474)[0] + 0) * 4) < *(int *)(_f.local_39c + _f.local_474 * 4)) {
           _f.local_468 = *(int *)(_f.local_398 + _f.local_474 * 4);
           *(int *)(_f.local_398 + _f.local_474 * 4) = *(int *)(_f.local_39c + _f.local_474 * 4);
           *(int *)(_f.local_39c + _f.local_474 * 4) = _f.local_468;
@@ -325,9 +328,9 @@ void FUN_0049de50(void)
     else {
       _f.local_4a0 = _f.local_228;
     }
-    _f.local_4 = ((&_f.local_470)[0] + 0) + _f.local_4a0;
+    _f.local_4 = _f.local_470 + _f.local_4a0;
     _f.local_260 = 0x20;
-    for (; _f.local_4 > _f.local_470; _f.local_470++) {
+    for (; (_f.local_4 + 0) > _f.local_470; _f.local_470++) {
       _f.local_260 += 0xf;
       _f.local_22c = *(int *)((char *)&_f.local_a0 + _f.local_21c * 4);
       FUN_00427b70(0x1e, _f.local_260, 0x104, 0xf, 0xb);
@@ -374,7 +377,7 @@ void FUN_0049de50(void)
                   _f.local_160 = 0;
                 }
                 else {
-                  if (_f.local_205 != 0 && (_f.local_25c + 0) != _f.local_22c) {
+                  if (_f.local_205 != 0 && _f.local_25c != _f.local_22c) {
                     FUN_004039a0((int)DAT_00718994, 0xd2, _f.local_260, 0);
                   }
                   else {
@@ -402,8 +405,8 @@ void FUN_0049de50(void)
     if (_f.local_218 == 0 && DAT_0066dc37 == 5 && DAT_0066d26a != 0) {
       if ((char)FUN_004aba40(_f.local_25c) != 0 || (*(short *)(_f.local_25c * 0x606 + DAT_00638ba8 + 0x1a) <= 0 && *(unsigned char *)(_f.local_25c * 0x606 + DAT_00638ba8 + 0x21) > 1 && *(unsigned char *)(_f.local_25c * 0x606 + DAT_00638ba8 + 0x5a0) == 0) || *(short *)(_f.local_25c * 0x606 + DAT_00638ba8 + 6) == 0x8d) {
         LoadStringA(DAT_006f7348, 0x2671, (int)DAT_006dace0, 0xff);
-        *(int *)(((char *)&_f - 4)) = (int)DAT_006dace0;
-        strcpy((int)&_f.local_160, *(int *)(((char *)&_f - 4)));
+        _f.local_4c4 = (int)DAT_006dace0;
+        strcpy((int)&_f.local_160, _f.local_4c4);
       }
       else {
         if ((DAT_0066e508 & 8) != 0) {
@@ -413,8 +416,8 @@ void FUN_0049de50(void)
           _f.local_470 = FUN_00522490(_f.local_25c);
           if (*(short *)(_f.local_25c * 0x606 + DAT_00638ba8 + 0x1a) <= 1 && *(short *)(_f.local_25c * 0x606 + DAT_00638ba8 + 0x57c) == -1) {
             LoadStringA(DAT_006f7348, 0x2672, (int)DAT_006dace0, 0xff);
-            *(int *)(((char *)&_f - 8)) = (int)DAT_006dace0;
-            strcpy((int)&_f.local_160, *(int *)(((char *)&_f - 8)));
+            _f.local_4c8 = (int)DAT_006dace0;
+            strcpy((int)&_f.local_160, _f.local_4c8);
           }
           else {
             _f.local_224 = FUN_005226a0(_f.local_25c, _f.local_470);

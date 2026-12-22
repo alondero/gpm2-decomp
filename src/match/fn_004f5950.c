@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.4%, 2 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004f5950. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_0058abc0[];
@@ -84,8 +84,8 @@ int __stdcall FUN_004f5950(int param_1, int param_2, int param_3, int param_4)
       return 0;
     }
     switch (DAT_0071755c) {
-      break;
     case 1:
+      break;
     case 2:
       break;
     default:

@@ -1,4 +1,4 @@
-// MATCH: partial (masked 97.0%, 12 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00440b00. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_00692f9c[];
@@ -38,10 +38,6 @@ void FUN_00440b00(void)
 {
 #pragma pack(push, 1)
   struct {
-    int local_20;
-    int local_1c;
-    int local_18;
-    int local_14;
     int local_10;
     int local_c;
     int local_8;
@@ -84,95 +80,65 @@ void FUN_00440b00(void)
       }
     }
   default:
-    if (DAT_006e8ef0 == 0xa) {
-      _f.local_14 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
-    }
-    else {
-      _f.local_14 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
-    }
-    if (_f.local_14 != 1) {
-      if (DAT_006e8ef0 == 0xa) {
-        _f.local_18 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+    if ((DAT_006e8ef0 == 0xa ? *(int *)(DAT_006e574c + (DAT_00715090 << 6)) : *(int *)(DAT_00692f9c + (DAT_00717610 << 6))) == 1 || (DAT_006e8ef0 == 0xa ? *(int *)(DAT_006e574c + (DAT_00715090 << 6)) : *(int *)(DAT_00692f9c + (DAT_00717610 << 6))) == 2) {
+      _f.local_10 = (DAT_00715090 - _f.local_8) / 2;
+      switch (DAT_0069c998) {
+      case 1:
+        _f.local_4 = (int)(DAT_006b3d30 + _f.local_10 * 0x4c + 0x10);
+        break;
+      case 2:
+        _f.local_4 = (int)(DAT_006ac4e0 + _f.local_10 * 0x4c + 0x10);
+        break;
+      case 3:
+        _f.local_4 = (int)(DAT_006ad150 + _f.local_10 * 0x4c + 0x10);
+        break;
+      case 4:
+        _f.local_4 = (int)(DAT_0069d240 + _f.local_10 * 0x4e + 0x10);
+        break;
+      case 5:
+        _f.local_4 = (int)(DAT_0069def0 + (_f.local_10 << 5) + 0x11);
+        break;
+      }
+      if ((DAT_006e8ef0 == 0xa ? *(int *)(DAT_006e574c + (DAT_00715090 << 6)) : *(int *)(DAT_00692f9c + (DAT_00717610 << 6))) == 1 && *(unsigned char *)(_f.local_4) > 0) {
+        (*(char *)(_f.local_4))--;
       }
       else {
-        _f.local_18 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+        if ((DAT_006e8ef0 == 0xa ? *(int *)(DAT_006e574c + (DAT_00715090 << 6)) : *(int *)(DAT_00692f9c + (DAT_00717610 << 6))) == 2 && *(unsigned char *)(_f.local_4) < 9) {
+          (*(char *)(_f.local_4))++;
+        }
       }
-      if (_f.local_18 != 2) {
-        goto LAB_00440e3f;
-      }
-    }
-    _f.local_10 = (DAT_00715090 - _f.local_8) / 2;
-    switch (DAT_0069c998) {
-    case 1:
-      _f.local_4 = (int)(DAT_006b3d30 + _f.local_10 * 0x4c + 0x10);
-      break;
-    case 2:
-      _f.local_4 = (int)(DAT_006ac4e0 + _f.local_10 * 0x4c + 0x10);
-      break;
-    case 3:
-      _f.local_4 = (int)(DAT_006ad150 + _f.local_10 * 0x4c + 0x10);
-      break;
-    case 4:
-      _f.local_4 = (int)(DAT_0069d240 + _f.local_10 * 0x4e + 0x10);
-      break;
-    case 5:
-      _f.local_4 = (int)(DAT_0069def0 + (_f.local_10 << 5) + 0x11);
-      break;
-    }
-    if (DAT_006e8ef0 == 0xa) {
-      _f.local_1c = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+      _f.local_10 <<= 1;
+      _f.local_10 += _f.local_8;
+      FUN_00409ad0(*(int *)(DAT_006e5724 + (_f.local_10 << 6)) + 0x14, *(int *)(DAT_006e5728 + (_f.local_10 << 6)), 0x50, 0x14, 0x400);
+      FUN_00440850((_f.local_10 - _f.local_8) / 2, 1);
     }
     else {
-      _f.local_1c = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
-    }
-    if (_f.local_1c == 1 && *(unsigned char *)(_f.local_4) > 0) {
-      (*(char *)(_f.local_4))--;
-    }
-    else {
-      if (DAT_006e8ef0 == 0xa) {
-        _f.local_20 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+      if (DAT_0069c998 == 5) {
+        _f.local_10 = DAT_00715090 - 2 >> 1;
+        DAT_00715090 = _f.local_10 * 2 + 2;
       }
       else {
-        _f.local_20 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+        _f.local_10 = DAT_00715090 - 3;
       }
-      if (_f.local_20 == 2 && *(unsigned char *)(_f.local_4) < 9) {
-        (*(char *)(_f.local_4))++;
+      switch (DAT_0069c998) {
+      case 1:
+        strcpy((int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+        break;
+      case 2:
+        strcpy((int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+        break;
+      case 3:
+        strcpy((int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+        break;
+      case 4:
+        strcpy((int)(DAT_006b30e0 + *(char *)(DAT_0069d240 + _f.local_10 * 0x4e) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+        break;
+      case 5:
+        strcpy((int)(DAT_0069e890 + *(char *)(DAT_0069def0 + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+        strcpy((int)(DAT_006b60d0 + *(char *)(DAT_0069defd + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + (DAT_00715090 + 1) * 0x32));
+        break;
       }
     }
-    _f.local_10 <<= 1;
-    _f.local_10 += _f.local_8;
-    FUN_00409ad0(*(int *)(DAT_006e5724 + (_f.local_10 << 6)) + 0x14, *(int *)(DAT_006e5728 + (_f.local_10 << 6)), 0x50, 0x14, 0x400);
-    FUN_00440850((_f.local_10 - _f.local_8) / 2, 1);
-    goto LAB_00441020;
-LAB_00440e3f:
-    ;
-    if (DAT_0069c998 == 5) {
-      _f.local_10 = DAT_00715090 - 2 >> 1;
-      DAT_00715090 = _f.local_10 * 2 + 2;
-    }
-    else {
-      _f.local_10 = DAT_00715090 - 3;
-    }
-    switch (DAT_0069c998) {
-    case 1:
-      strcpy((int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
-      break;
-    case 2:
-      strcpy((int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
-      break;
-    case 3:
-      strcpy((int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
-      break;
-    case 4:
-      strcpy((int)(DAT_006b30e0 + *(char *)(DAT_0069d240 + _f.local_10 * 0x4e) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
-      break;
-    case 5:
-      strcpy((int)(DAT_0069e890 + *(char *)(DAT_0069def0 + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
-      strcpy((int)(DAT_006b60d0 + *(char *)(DAT_0069defd + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + (DAT_00715090 + 1) * 0x32));
-      break;
-    }
-LAB_00441020:
-    ;
     return;
   }
 }

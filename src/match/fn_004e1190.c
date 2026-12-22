@@ -1,4 +1,4 @@
-// MATCH: partial (masked 98.7%, 17 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004e1190. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern unsigned char DAT_005c80fa;
@@ -371,7 +371,7 @@ void FUN_004e1190(int param_1)
       }
       else {
         for (_f.local_18c8 = 0; _f.local_18c8 < 0x1a; _f.local_18c8++) {
-          if ((_f.local_18c4 == -1 || *(int *)(DAT_006b2e42 + _f.local_18c8 * 0x1a) > *(int *)(DAT_006b2e42 + _f.local_18c4 * 0x1a)) && (unsigned int)*(int *)(DAT_006b2e46 + _f.local_18c8 * 0x1a) >> 1 <= *(int *)(DAT_006b2e42 + _f.local_18c8 * 0x1a)) {
+          if ((_f.local_18c4 == -1 || *(int *)(DAT_006b2e42 + _f.local_18c8 * 0x1a) > *(int *)(DAT_006b2e42 + _f.local_18c4 * 0x1a)) && (int)((unsigned int)*(int *)(DAT_006b2e46 + _f.local_18c8 * 0x1a) >> 1) <= *(int *)(DAT_006b2e42 + _f.local_18c8 * 0x1a)) {
             _f.local_18c4 = _f.local_18c8;
           }
         }
@@ -397,7 +397,7 @@ void FUN_004e1190(int param_1)
     _f.local_1730 = 0;
     _f.local_1604 = 0;
     for (_f.local_18bc = 0; _f.local_18bc < 9; _f.local_18bc++) {
-      if ((1 << (char)_f.local_18bc & DAT_0069cefc) != 0) {
+      if ((1 << _f.local_18bc & ((&DAT_0069cefc)[0] + 0)) != 0) {
         _f.local_1604++;
         strcat((int)&_f.local_14cc, *(int *)(DAT_0071e6f8 + _f.local_18bc * 4));
         strcat((int)&_f.local_14cc, (int)DAT_0071aa7c);
@@ -461,9 +461,7 @@ void FUN_004e1190(int param_1)
     sprintf((int)_f.local_1394, param_1, (int)&_f.local_14cc, (int)&_f.local_15f8, (int)&_f.local_1730);
     strcpy(param_1, (int)_f.local_1394);
     return;
-  case 0x22:
-  case 0x23:
-  case 0x24:
+  default:
     return;
   }
 }

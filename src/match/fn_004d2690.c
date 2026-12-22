@@ -1,4 +1,4 @@
-// MATCH: partial (masked 95.9%, 19 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x004d2690. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_004d3950[];
@@ -70,6 +70,7 @@ void FUN_004d2690(void)
   _f.local_4 = 0;
   _f.local_8 = 0;
   switch (DAT_00717610) {
+  case 0:
     return;
   }
   if (DAT_00715068 != 0 && DAT_00719a10 != 0) {
@@ -222,7 +223,7 @@ LAB_004d2a76:
       _f.local_20 = atoi((int)(DAT_00690a10 + 0x64));
       _f.local_24 = atoi((int)(DAT_00690a10 + 0x96));
       _f.local_28 = atoi((int)(DAT_00690a10 + 0xc8));
-      DAT_00719a10 = GlobalAlloc(0, _f.local_28 * _f.local_24 * _f.local_20);
+      DAT_00719a10 = GlobalAlloc(0, (int)((unsigned int)((_f.local_28 + 0)) * _f.local_24) * _f.local_20);
       DAT_00719a14 = GlobalLock(DAT_00719a10);
       if (_f.local_20 == 0 || _f.local_24 == 0 || _f.local_28 == 0) {
         MessageBeep(0);
@@ -234,9 +235,9 @@ LAB_004d2a76:
         else {
           FUN_00427b70(0xe6, 0x3c, 0x168, 0xfa, 0xb);
           sprintf((int)_f.local_18, "%s.edy", (int)(DAT_00690a10 + 0x32));
-          FUN_00403340((int)_f.local_18, DAT_00719a14, _f.local_28 * _f.local_24 * _f.local_20);
-          for (_f.local_1c = 0; (unsigned int)0xfa / _f.local_24 > _f.local_1c && (unsigned int)(_f.local_30 & 0xffff) < _f.local_28; _f.local_1c++) {
-            for (_f.local_2c = 0; (unsigned int)0x140 / _f.local_20 > _f.local_2c && (unsigned int)(_f.local_30 & 0xffff) < _f.local_28; _f.local_2c++) {
+          FUN_00403340((int)_f.local_18, DAT_00719a14, (int)((unsigned int)((_f.local_28 + 0)) * _f.local_24) * _f.local_20);
+          for (_f.local_1c = 0; (int)((unsigned int)0xfa / _f.local_24) > _f.local_1c && (unsigned int)(_f.local_30 & 0xffff) < _f.local_28; _f.local_1c++) {
+            for (_f.local_2c = 0; (int)((unsigned int)0x140 / _f.local_20) > _f.local_2c && (unsigned int)(_f.local_30 & 0xffff) < _f.local_28; _f.local_2c++) {
               _f.local_3c = _f.local_30;
               _f.local_30++;
               FUN_004091c0(_f.local_3c, _f.local_20 * _f.local_2c + 0xe6, _f.local_24 * _f.local_1c + 0x3c, _f.local_20, _f.local_24, DAT_00719a14);

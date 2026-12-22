@@ -1,4 +1,4 @@
-// MATCH: partial (masked 93.0%, 17 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00508590. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_00541ea8[];
@@ -19,7 +19,7 @@ extern int FUN_005088d0();
 extern int FUN_005094f0();
 extern int FUN_00509a90();
 extern int FUN_00509b20();
-extern int __stdcall FUN_0053a060(int, int);
+extern int __fastcall FUN_0053a060(int, int, int, int);
 
 char FUN_00508590(char param_1)
 {
@@ -34,7 +34,7 @@ char FUN_00508590(char param_1)
     char pad_3[2];
     int local_10;
     int local_c;
-    char local_8;
+    unsigned char local_8;
     char pad_4[3];
     int local_4;
   } _f;
@@ -50,44 +50,40 @@ char FUN_00508590(char param_1)
     return 1;
   }
   DAT_0071b9e4 = 1;
-  while (1) {
-    while (1) {
-      _f.local_8 = 0xab;
-      (*(int (*)())*(int *)(_f.local_c + 0x24))();
-      FUN_0053a060(1, 0xc8);
-      if ((unsigned int)*(int *)(_f.local_c + 0x18) > 0) {
-        *(char *)(DAT_00542310 + *(int *)(_f.local_c + 0x18)) = 0;
-      }
-      if (*(unsigned char *)DAT_00542310 == 0x83) {
-        goto LAB_005086e7;
-      }
-      if (*(unsigned char *)DAT_00542310 == 0xab) {
-        FUN_00509a90("Receipt says hello!");
-      }
-      _f.local_10++;
-      if (_f.local_10 > 3) {
-        FUN_00509a90(" Link Not Responding.");
-        if (FUN_005088d0() != 0) {
-          DAT_0071b9e4 = 0;
-          return 0;
-        }
-        FUN_005094f0();
+LAB_00508617:
+  ;
+  _f.local_8 = 0xab;
+  (*(int (__fastcall *)(int, int))*(int *)(_f.local_c + 0x24))(_f.local_c, _f.local_8);
+  FUN_0053a060(_f.local_c, (int)DAT_00542310, 1, 0xc8);
+  if ((unsigned int)*(int *)(_f.local_c + 0x18) > 0) {
+    *(char *)(DAT_00542310 + *(int *)(_f.local_c + 0x18)) = 0;
+  }
+  if (*(unsigned char *)DAT_00542310 != 0x83) {
+    if (*(unsigned char *)DAT_00542310 == 0xab) {
+      FUN_00509a90("Receipt says hello!");
+    }
+    _f.local_10++;
+    if (_f.local_10 > 3) {
+      FUN_00509a90(" Link Not Responding.");
+      if (FUN_005088d0() != 0) {
         DAT_0071b9e4 = 0;
         return 0;
-        break;
       }
+      FUN_005094f0();
+      DAT_0071b9e4 = 0;
+      return 0;
+    }
+    else {
       FUN_00509a90("Retry no ED_LISTEN.");
+      goto LAB_00508617;
     }
-LAB_005086e7:
-    ;
-    (*(int (*)())*(int *)(_f.local_c + 0x58))(DAT_0057b2fe);
-    FUN_0053a060(2, 0xc8);
-    if ((unsigned int)*(int *)(_f.local_c + 0x18) > 0) {
-      *(char *)(DAT_00542310 + *(int *)(_f.local_c + 0x18)) = 0;
-    }
-    if (*(unsigned char *)DAT_00542310 == 0x97) {
-      goto LAB_00508797;
-    }
+  }
+  (*(int (__fastcall *)(int, int, int))*(int *)(_f.local_c + 0x58))(_f.local_c, (int)DAT_00541ea8, DAT_0057b2fe);
+  FUN_0053a060(_f.local_c, (int)DAT_00542310, 2, 0xc8);
+  if ((unsigned int)*(int *)(_f.local_c + 0x18) > 0) {
+    *(char *)(DAT_00542310 + *(int *)(_f.local_c + 0x18)) = 0;
+  }
+  if (*(unsigned char *)DAT_00542310 != 0x97) {
 LAB_0050873d:
     ;
     _f.local_10++;
@@ -102,9 +98,8 @@ LAB_0050873d:
       return 0;
     }
     FUN_00509a90("Retry no ED_OK.");
+    goto LAB_00508617;
   }
-LAB_00508797:
-  ;
   if (DAT_00542311 != param_1) {
     FUN_00509a90("Retry incorrect message reply value.");
     goto LAB_0050873d;

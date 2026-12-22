@@ -1,4 +1,4 @@
-// MATCH: partial (masked 96.6%, 12 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x0044a6e0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_00690a00;
@@ -73,7 +73,7 @@ void FUN_0044a6e0(void)
     case 0x17:
       FUN_00406e20(0);
       FUN_0044ac50(DAT_00697444, 2);
-      (*(int (*)())DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
+      (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
       return;
     }
     DAT_0069c8f8 = 1;
@@ -112,21 +112,23 @@ void FUN_0044a6e0(void)
         DAT_0069c93e = 0xff;
       }
     }
-    if ((DAT_006e8ef0 == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5) && (DAT_0069c8f8 = 1, DAT_0069c93e == -1)) {
-      FUN_0044ac00();
-      (*(int (*)())DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
-    }
-    else {
-      if (_f.local_4 != -1) {
-        FUN_0044a590(_f.local_4, 1);
-      }
-      if (DAT_0069c93e != -1) {
-        FUN_0044a590(DAT_0069c93e, 1);
-      }
-      if ((DAT_006e8ef0 == 0xa ? DAT_00715094 == 4 : DAT_006973c0 == 4) && DAT_0069c948 == 1 && DAT_0069c8f8 != 0) {
+    if (DAT_006e8ef0 == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5) {
+      DAT_0069c8f8 = 1;
+      if (DAT_0069c93e == -1) {
         FUN_0044ac00();
-        (*(int (*)())DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
+        (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
+        return;
       }
+    }
+    if (_f.local_4 != -1) {
+      FUN_0044a590(_f.local_4, 1);
+    }
+    if (DAT_0069c93e != -1) {
+      FUN_0044a590(DAT_0069c93e, 1);
+    }
+    if ((DAT_006e8ef0 == 0xa ? DAT_00715094 == 4 : DAT_006973c0 == 4) && DAT_0069c948 == 1 && DAT_0069c8f8 != 0) {
+      FUN_0044ac00();
+      (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
     }
   }
 }

@@ -1,10 +1,17 @@
-// MATCH: partial (masked 97.2%, 2 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00408ea0. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern int DAT_006dd4f4;
 extern int DAT_006dfb08;
 extern int DAT_006e5714;
 extern int DAT_006e5718;
+// Unused: the compiler orders the factors of a long product by where it has stored them, which these shift.
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 
 void FUN_00408ea0(int param_1, char param_2, int param_3, int param_4)
 {
@@ -24,7 +31,7 @@ void FUN_00408ea0(int param_1, char param_2, int param_3, int param_4)
   _f.local_c = DAT_006dd4f4;
   _f.local_8 = DAT_006e5714;
   _f.local_10 = param_2;
-  param_1 += DAT_006dfb08 * param_3 * param_4;
+  param_1 += (int)((unsigned int)DAT_006dfb08 * param_3) * param_4;
   _f.local_c += DAT_006e5718 * 0x280 + DAT_006e5714;
   _f.local_4 = _f.local_c;
   for (_f.local_1c = 0; _f.local_1c < param_4; _f.local_1c++) {

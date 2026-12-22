@@ -71,9 +71,9 @@ Status (started): the asset-driven vertical slice loads `.trk`/`.ttd`/`.trd` tra
 
 - Ladder rung 5: reconstructed source compiles and links to the oracle's bytes.
 - Toolchain identified from the executable: Visual C++ 2.0, debug configuration, optimisation off. Confirm the exact compiler version and flags with the first EXACT function.
-- Stage 1 (active): match the 2,277 game functions (1,262,784 bytes) one by one in `src/match/`. Measure with the "decompiled to C" line of `python tools/match.py status`.
-- Scaffolds (done 2026-12-17): every function without exact C has a byte- and relocation-exact assembly scaffold in `src/scaffold/`, so the "rebuildable" line is 100%. Scaffolds are replaced by C one function at a time.
-- Stage 2 (in progress): `python tools/relink.py --strict` now links all 2,277 exact-C/scaffold function objects in oracle order with the original linker (`toolchain/msvc20/BIN/link.exe`, version 2.50, as in the oracle header) and reproduces the whole `.text` section byte for byte. The run still uses local oracle-derived scaffolds for initialised data, `.idata` and the post-game runtime/import tail; replacing those with reconstructed data, import-library and C runtime inputs is the remaining link-stage work. The relink is a whole-program check for every later C replacement.
+- Stage 1 (done 2026-12-22): all 2,277 game functions (1,262,717 bytes) have exact C in `src/match/`. Check with the "decompiled to C" line of `python tools/match.py status`.
+- Scaffolds (done 2026-12-17): every function without exact C has a byte- and relocation-exact assembly scaffold in `src/scaffold/`, so the "rebuildable" line is 100%. All of them have since been replaced by C.
+- Stage 2 (in progress): `python tools/relink.py --strict` now links all 2,277 function objects, all from C, in oracle order with the original linker (`toolchain/msvc20/BIN/link.exe`, version 2.50, as in the oracle header) and reproduces the whole `.text` section byte for byte. The run still uses local oracle-derived scaffolds for initialised data, `.idata` and the post-game runtime/import tail; replacing those with reconstructed data, import-library and C runtime inputs is the remaining link-stage work. The relink is a whole-program check for every later C replacement.
 
 ### M8 — modern port
 
@@ -92,7 +92,7 @@ Status (started): the asset-driven vertical slice loads `.trk`/`.ttd`/`.trd` tra
 
 ## Next concrete tasks
 
-The active task is function matching (`docs/MATCHING.md`). The list below is the earlier behavioural backlog, kept for reference.
+Function matching (`docs/MATCHING.md`) is complete; `NEXT_SESSION_PROMPT.md` names the current task. The list below is the earlier behavioural backlog, kept for reference.
 
 1. Rename startup functions and important globals in the Ghidra project; the byte-checked startup chain is documented in `docs/STARTUP-PLATFORM.md`.
 2. Export and inspect `FUN_00401710`, `FUN_004015f0`, `FUN_00403110`, `FUN_0044d760` and renderer callers in detail.

@@ -1,27 +1,21 @@
-# Next session: the last 69 functions, then readable code
+# Next session: every function matches; choose what follows
 
-Exact C is at **80.68%** (1,018,756 of 1,262,784 bytes, 2,208 of 2,277 functions). 69 functions (244,028 bytes) remain.
-
-## How to work
-
-1. Read "The loop" and "What the decompiler knows" in `docs/MATCHING.md`. Search the rest of that file; do not read it whole.
-2. `python tools/match_decomp.py --list --partials --workers 12` retries everything unmatched (about 3 minutes) and saves the closest result for each.
-3. `python tools/match.py lines 0xVA` shows the wrong lines. Look for a cause shared by several functions and teach it to the tool.
-4. Check with `python tools/match_decomp.py --measure --sample 8 --quick` (seconds; expect 211 or more exact) and add a test to `tests/test_match_decomp.py`.
-
-Raising `--refine` beyond its default of 100, or adding spellings at random, has stopped paying off. New patterns still do.
-
-## Known causes, by function
-
-- **No masked differences, layout only:** `0x470100`, `0x49fc90` (3 KB), `0x45d7e0` (order of compiler temporaries), `0x470920` (6 KB), `0x5126f0` (one `ja` target).
-- **Three-factor product order:** `0x408ea0`, `0x409980`; also check `0x45c0a0` (5 KB).
-- **`je` kept where we emit `jne` + `jmp`, or a loop test:** `0x4de2e0`, `0x4f5950`.
-- **`add [x], eax` with an unsigned divide on the right:** `0x47d490`.
-- **`and eax, 0xffff` on a reused `short` parameter slot:** `0x4ee5f0`.
-- **Constant kept in `lea` rather than moved into the address:** `0x462210`.
-- **Row index loaded before the column index:** `0x4a7600`, `0x47f2a0`.
-- **Not decompiled:** `0x508950`, `0x509060` (arguments pushed inside a branch), `0x525ae0` (`adc eax, -1`), `0x539830` (nonstandard epilogue).
+Exact C is at **100%**: all 2,277 game functions, 1,262,717 bytes. `python tools/relink.py --strict` links them, with no assembly scaffolds, into the oracle's `.text` section byte for byte.
 
 ## Decision for Adam
 
-The generated C is exact but uses addresses for names and byte offsets for structures. The port needs readable code. Naming can start now on the exact functions, because the byte check catches any mistake.
+Ask which of these comes first; neither has been started.
+
+1. **Readable code.** The C is exact but uses addresses for names and byte offsets for structures. The port needs names, structures and types. The byte check catches any mistake, so this can go function by function, starting with the global tables most functions share.
+2. **The rest of the executable.** The relink still copies initialised data, the import table and the C runtime from the oracle. Rebuilding those completes the byte-matching milestone (M7 in `docs/ROADMAP.md`) but does little for the port.
+
+## How to work
+
+- After any change in `src/match/`: `python tools/match.py check` (seconds), and `python tools/relink.py --strict` before handing over.
+- Search "What the decompiler knows" and the codegen facts in `docs/MATCHING.md` before rewriting an expression. Many odd spellings, such as `((&x)[0] + 0)` or `(int)((unsigned int)a + b)`, are there only to keep an order. Names matter too: the name of a local decides its stack slot.
+- `python tools/match_decomp.py 0xVA` writes a function again from the oracle. `--measure --sample 8 --quick` checks the tool itself (expect 214 or more).
+
+## Known oddities
+
+- `fn_00408ea0.c` and `fn_00409980.c` start with unused declarations that settle the order of a product. They stand in for whatever the original source file declared there.
+- One function per file is our layout, not the original one. `python tools/tu_boundaries.py` has evidence for the original files.

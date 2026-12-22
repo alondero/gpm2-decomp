@@ -22,7 +22,7 @@ from tools.pe_inventory import PEImage  # noqa: E402
 
 OUT = ROOT / "build" / "relink"
 GAME_TEXT_START = 0x00401000
-IMPORT_THUNK_START = 0x00539846
+IMPORT_THUNK_START = match.IMPORT_THUNK_START
 FINAL_GAME_FUNCTION = 0x00539830
 REL_DIR32 = 6
 REL_DIR32NB = 7
@@ -282,6 +282,7 @@ class Merger:
         self.imp_symbols = imp_symbols
         self.direct_symbols = direct_symbols
         self.defined_names = defined_names
+        self.named_symbols = session.table
         self.thunk_vas = {name: va for va, name in session.oracle.thunk_names.items()}
         self.import_vas = {name: va for va, name in session.oracle.import_names.items()}
         self.import_vas["DirectPlayCreate"] = 0x00720510
@@ -326,7 +327,7 @@ class Merger:
             length = len(code)
             if va == FINAL_GAME_FUNCTION:
                 length = IMPORT_THUNK_START - va
-                code = code[:length]
+                code = code[:length].ljust(length, b"\xcc")
             layouts.append((va, object_path, parsed, code_section, code, va - first_va, length))
 
         end = max(base + length for _va, _path, _parsed, _section, _code, base, length in layouts)
@@ -378,6 +379,11 @@ class Merger:
                     else:
                         name = normalize_external(symbol["name"], self.oracle, self.imp_symbols, self.direct_symbols)
                     new_index = functions.get(name) or add_external(name)
+                    if name in self.named_symbols:
+                        # Names the compiler itself refers to, such as its stack probe.
+                        original_va = self.named_symbols[name]
+                        if original_va >= IMPORT_THUNK_START and self.oracle.section_name(original_va) == ".text":
+                            self.tail_symbols[name] = original_va
                     data_va, _ = va_and_decoration(name)
                     if name.startswith("__imp__"):
                         import_base = name[7:].split("@")[0]

@@ -17,7 +17,7 @@ The oracle is an unoptimised debug build, so each C statement becomes a fixed, r
 | All 2,277 game functions start `push ebp; mov ebp, esp` and keep every local variable on the stack | No optimiser ran |
 | Functions are 16-byte aligned with `int3` (0xCC) padding | Function boundaries are exact |
 
-Game code is `0x00401000`–`0x00539887`: 2,277 functions, 1,262,784 bytes. Code from `0x00539888` up is C runtime start-up and import thunks and comes from the compiler's libraries.
+Game code is `0x00401000`–`0x00539845`: 2,277 functions, 1,262,717 bytes. The linker's import jumps start at `0x00539846`; the 67 bytes from there to `0x00539887` were counted as part of the last function until 2026-12-22. Code from `0x00539888` up is C runtime start-up and import thunks and comes from the compiler's libraries.
 
 ## Compiler
 
@@ -93,6 +93,19 @@ These facts were proven with small probe files and are built into `tools/match_d
 - **Operand order comes from the declaration order.** Of two locals (or two globals) the compiler loads the one declared last, however the expression is written. Between a local, a parameter and a global the written order decides. Name and declaration order are independent, so any layout can be combined with any operand order.
 - **Two `jmp`s to the end in a row** come from `return; break;` in a switch that ends the function. The compiler drops the second of two `return`s. `case N: break;` after another `break` also leaves a second jump.
 - **Three-factor products** `a * b * c` are sorted together by that same ranking. `(int)((unsigned int)a * b) * c` keeps `c` apart, so it always comes last. Pins such as `(&a)[0]` do nothing here. The ranking is the symbol's position in the compiler's memory, which also depends on what was compiled earlier in the same file: a probe that puts many functions in one file can show orders that a file with one function never gives, so test a candidate in its own file.
+- **Unused declarations can settle a product.** Where no spelling gives the order, a number of `extern int unused_N;` lines in front of the function does, because they move the symbols in memory. `shifted` tries this last; the lines are a stand-in for whatever the original file declared there.
+- **Calls that load `ecx` (and `edx`) and nothing reads them** are `__fastcall`: those are the first two arguments, and the caller does not clean up the stack.
+- **`cmp x, 1; mov eax, 0; adc eax, -1; and eax, 2; add eax, 0xb`** is `(x == 0 ? 0 : 2) + 0xb`.
+- **Switches.** Four or more values within a range of 255 give a jump table; tests instead of a table mean one more `case`, often one that does nothing. Such cases also move the middle of the compare tree (`hidden_cases` tries them). Neighbouring values tested with separate `je`s have a `break` each. A table entry that leads to `jmp default` is an explicit `default: break;`.
+- **`A && (statement, B)`** always stores `A` in a temporary. If the oracle has no temporary, the source had nested `if`s.
+- **A conditional jump back to the head of a loop** is `if (c) { ...; goto head; }`. Of two equal `goto`s in a row the compiler drops the second, unless the first is in braces.
+- **Sums.** `(int)((unsigned int)a + b)` keeps a group together. Putting every partial sum in such a group fixes the order of all the terms. `*(T *)((int)((unsigned int)(int)TABLE + ((&a)[0] + 0) * k) + b * m)` loads `a` first.
+- **`(unsigned char)(x & 0xc0) == 0xc0`** compares `al`; **`(x & 0xff) == 3`** compares the byte in memory; **`(char)x == 3`** uses `movsx`.
+- **A callee declared as returning `char`** can change which register holds its result, compared with a cast of an `int` result.
+- **An 8-byte structure returned by a call** is stored straight into a local of its own, but through `lea ecx` into a member of a larger structure.
+
+**The line solver** (`tools/match_spell.py`) handles whatever is still wrong. It lines each wrong C line up with the oracle's instructions, compiles up to 3,000 spellings of just those lines in small copies of the function, and confirms the ones that agree in full builds. It runs when a function has fewer than `--refine` (default 600) differences.
+
 - **Two frame styles follow from this.** The tool first puts all locals in one packed struct `_f`, with fields named by oracle offset. That fixes the layout but forces one operand order. If lines are still wrong it gives each local its own variable, picks names by bucket, and searches the declaration order. Compiler temporaries sit below the locals and must be left out of both.
 
 ## More automatic tools

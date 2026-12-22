@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.4%, 6 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00401710. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_00407550[];
@@ -478,6 +478,8 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
     free(param_4);
     return 0;
   case 0x84:
+    ;
+  case 0x85:
     ;
   }
   return DefWindowProcA(param_1, param_2 & 0xffff, param_3, param_4);

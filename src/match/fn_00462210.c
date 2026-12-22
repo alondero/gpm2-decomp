@@ -1,4 +1,4 @@
-// MATCH: partial (masked 99.5%, 2 differ)
+// MATCH: exact
 // Oracle function at virtual address 0x00462210. Written by tools/match_decomp.py from the oracle's instructions.
 
 extern char DAT_00692f74[];
@@ -122,7 +122,7 @@ void FUN_00462210(void)
       FUN_00450ad0();
     }
     else {
-      if (((unsigned char (*)[16])(DAT_0069f16c + *(unsigned char *)(DAT_00715f80 + _f.local_134) + DAT_006dc7e0 * 0xe78 - 1))[_f.local_134][0] == *(unsigned char *)(DAT_00715f80 + _f.local_134) - 1) {
+      if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(DAT_00715f80 + _f.local_134) - 1 + DAT_006dc7e0 * 0xe78) + _f.local_134 * 0x10) == *(unsigned char *)(DAT_00715f80 + _f.local_134) - 1) {
         FUN_00450770();
         DAT_00717610 = 0x270f;
         LoadStringA(DAT_006f7348, 0x67, (int)DAT_006e8a00, 0xff);
