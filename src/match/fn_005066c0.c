@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x005066c0. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x005066c0.
 
 extern int DAT_0057b2d2;
 __declspec(dllimport) int __stdcall DestroyWindow(int);

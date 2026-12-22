@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00509f00. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00509f00.
 
 struct promptlocal { int mm; int rect[4]; };
 extern char DAT_006dace0[];

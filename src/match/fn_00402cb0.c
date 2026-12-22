@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00402cb0. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00402cb0.
 #include <windows.h>
 
 extern HWND DAT_006e932c;

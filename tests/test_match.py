@@ -582,3 +582,69 @@ def test_import_jumps_are_not_part_of_the_last_game_function(session):
     """The linker placed the import jumps right after the last function; no source line makes them."""
     code = match.oracle_extent(session.oracle, session.inventory, 0x00539830)
     assert code == bytes.fromhex("558bec535657a0eab25700e9000000005f5e5bc9c3")
+
+
+# --------------------------------------------------------------------------
+# Readable names and shared headers
+# --------------------------------------------------------------------------
+
+def use_ledger(tmp_path, monkeypatch, text):
+    (tmp_path / "names.tsv").write_text(text, encoding="utf-8")
+    monkeypatch.setattr(match, "SRC", tmp_path)
+
+
+def test_ledger_names_resolve_like_address_suffixes(tmp_path, monkeypatch):
+    use_ledger(tmp_path, monkeypatch, "# comment\nname\taddress\tevidence\nteams\t0x0069eb30\tsave block\nrun_race\t0x00401350\tx\n")
+    assert match.symbol_va("_teams") == 0x0069EB30
+    assert match.symbol_va("_run_race@8") == match.symbol_va("@run_race@8") == match.symbol_va("run_race") == 0x00401350
+    assert match.symbol_va("_FUN_004ac150") == 0x004AC150
+    assert match.symbol_va("_teams_unknown") is None
+
+
+def test_ledger_rejects_a_name_or_address_used_twice(tmp_path, monkeypatch):
+    use_ledger(tmp_path, monkeypatch, "teams\t0x0069eb30\ta\nteams\t0x0069eb31\tb\n")
+    with pytest.raises(ValueError, match="teams"):
+        match.symbol_va("_teams")
+    other = tmp_path / "other"
+    other.mkdir()
+    use_ledger(other, monkeypatch, "teams\t0x0069eb30\ta\nsquads\t0x0069eb30\tb\n")
+    with pytest.raises(ValueError, match="0x0069eb30"):
+        match.symbol_va("_teams")
+
+
+def test_object_with_ledger_names_is_exact(session, tmp_path, monkeypatch):
+    use_ledger(tmp_path, monkeypatch, "startup_step\t0x%08x\tx\nhelper\t0x%08x\tx\n" % (VA, CALLEE))
+    code, relocations = object_from_oracle(session, callee_name="_helper")
+    result, = session.evaluate_object(build_object(bytes(code), relocations, "_startup_step"))
+    assert result["va"] == VA and result["exact"], result["problems"]
+
+
+def test_functions_defined_under_ledger_names_are_found(tmp_path, monkeypatch):
+    use_ledger(tmp_path, monkeypatch, "startup_step\t0x%08x\tx\nhelper\t0x%08x\tx\n" % (VA, CALLEE))
+    path = tmp_path / "fn_00401350.c"
+    path.write_text("extern int helper(int a);\nint __stdcall startup_step(int a)\n{\n    return helper(a);\n}\n", encoding="utf-8")
+    assert match.defined_function_vas([path]) == {VA}
+
+
+def test_only_sources_that_include_a_header_are_recompiled_when_it_changes(tmp_path, monkeypatch):
+    monkeypatch.setattr(match, "OUT", tmp_path / "out")
+    monkeypatch.setattr(match, "SRC", tmp_path)
+    built = []
+
+    def runner(sources, output):
+        for source in sources:
+            built.append(Path(source).name)
+            (Path(output) / (Path(source).stem + ".obj")).write_bytes(b"x")
+        return SimpleNamespace(stdout="", stderr="")
+
+    monkeypatch.setattr(match, "find_compiler", lambda config: ("original", "fake", runner))
+    (tmp_path / "types.h").write_text("typedef int T;", encoding="utf-8")
+    (tmp_path / "team.h").write_text('#include "types.h"\n', encoding="utf-8")
+    user, other = tmp_path / "fn_a.c", tmp_path / "fn_b.c"
+    user.write_text('#include "team.h"\nT a;', encoding="utf-8")
+    other.write_text("int b;", encoding="utf-8")
+    match.compile_sources([user, other], config={})
+    built.clear()
+    (tmp_path / "types.h").write_text("typedef long T;", encoding="utf-8")
+    match.compile_sources([user, other], config={})
+    assert built == ["fn_a.c"]

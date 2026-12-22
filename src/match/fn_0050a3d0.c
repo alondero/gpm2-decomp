@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x0050a3d0. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x0050a3d0.
 
 extern int DAT_0057b2ee;
 extern int DAT_0057b294;
@@ -31,7 +31,7 @@ void FUN_0050a3d0(void)
     }
     goto done;
 continuation:
-    sprintf(f.before,"$s B4 cull=%d",DAT_0057b294);
+    sprintf(f.before, "$s B4 cull=%d", DAT_0057b294);
     FUN_00509a90(f.before);
     f.remaining = DAT_0057b294 * 0x7f;
     f.record = (int)DAT_0053ecd0;
@@ -48,16 +48,16 @@ continuation:
             f.record += 0x7f;
             goto loopend;
         }
-delete:
-        memmove(f.record,f.record + 0x7f,f.remaining - 0x7f);
+    delete:
+        memmove(f.record, f.record + 0x7f, f.remaining - 0x7f);
         DAT_0057b294--;
         if (DAT_0057b294 < 0) {
             DAT_0057b294 = 0;
         }
-loopend:
+    loopend:
         f.remaining -= 0x7f;
     }
-    sprintf(f.after,"$s after cull=%d",DAT_0057b294);
+    sprintf(f.after, "$s after cull=%d", DAT_0057b294);
     FUN_00509a90(f.after);
 done:
     ;

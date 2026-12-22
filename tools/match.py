@@ -199,9 +199,38 @@ class CoffObject:
         return min(later + [limit])
 
 
+_ledgers = {}
+
+
+def ledger_names():
+    """{readable name: virtual address} from src/match/names.tsv, read once per source folder."""
+    path = SRC / "names.tsv"
+    if path not in _ledgers:
+        names, taken = {}, {}
+        for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else ():
+            fields = line.split("\t")
+            if line.startswith("#") or len(fields) < 2 or not re.fullmatch(r"0x[0-9a-fA-F]{8}", fields[1]):
+                continue
+            name, va = fields[0], int(fields[1], 16)
+            if name in names:
+                raise ValueError("%s: %s is listed twice" % (path, name))
+            if va in taken:
+                raise ValueError("%s: 0x%08x is both %s and %s" % (path, va, taken[va], name))
+            names[name], taken[va] = va, name
+        _ledgers[path] = names
+    return _ledgers[path]
+
+
 def symbol_va(name):
+    """Virtual address a name stands for: its eight-digit suffix, or its row in names.tsv. Accepts link names."""
     found = VA_SUFFIX.search(name)
-    return int(found[1], 16) if found else None
+    if found:
+        return int(found[1], 16)
+    names = ledger_names()
+    if not names:
+        return None
+    bare = name.split("@")[1] if name.startswith("@") else name.split("@")[0]
+    return names.get(bare[1:] if bare.startswith("_") else bare)
 
 
 def load_symbol_table():
@@ -597,10 +626,12 @@ def find_compiler(config):
             def run_original(sources, output, root=root, binary=binary):
                 env = dict(os.environ)
                 env["PATH"] = str(binary.parent) + os.pathsep + env.get("PATH", "")
-                env["INCLUDE"] = compiler_env_path(root / "INCLUDE")
+                # src/match is searched too, so a candidate compiled from build/ finds the project headers.
+                folders = [compiler_env_path(root / "INCLUDE"), compiler_env_path(SRC)]
+                env["INCLUDE"] = ";".join(folders)
                 env["LIB"] = compiler_env_path(root / "LIB")
                 response = output / "compile.rsp"
-                include_flags = [] if os.name == "nt" else ["/I%s" % env["INCLUDE"]]
+                include_flags = [] if os.name == "nt" else ["/I%s" % folder for folder in folders]
                 response.write_text("\n".join(
                     config["original"]["flags"]
                     + include_flags
@@ -668,6 +699,25 @@ def assemble_sources(paths, config, objects):
     return results
 
 
+# Compilers running at once; never more than half the processors.
+MAX_WORKERS = 8
+INCLUDE_LINE = re.compile(rb'(?m)^\s*#\s*include\s+"([^"]+)"')
+
+
+def included_headers(content, folder, seen=None):
+    """Contents of every project header a source includes, directly or through another header."""
+    seen = {} if seen is None else seen
+    for name in INCLUDE_LINE.findall(content):
+        for place in (folder, SRC):
+            header = Path(place) / name.decode("ascii")
+            if header.is_file():
+                if header not in seen:
+                    seen[header] = header.read_bytes()
+                    included_headers(seen[header], header.parent, seen)
+                break
+    return b"".join(seen.values())
+
+
 def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
     """Compile changed sources. Returns (compiler kind, description, {path: object path or error text}).
 
@@ -684,11 +734,11 @@ def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
     assembly = [path for path in paths if Path(path).suffix.lower() == ".asm"]
     paths = [path for path in paths if Path(path).suffix.lower() != ".asm"]
     assembled = assemble_sources(assembly, config, objects) if assembly else {}
-    headers = b"".join(sorted(header.read_bytes() for header in SRC.glob("*.h")))
-    salt = json.dumps([kind, description, config], sort_keys=True).encode() + headers
+    salt = json.dumps([kind, description, config], sort_keys=True).encode()
     results, stale = {}, []
     for path in paths:
-        key = hashlib.sha1(salt + path.read_bytes()).hexdigest()
+        content = path.read_bytes()
+        key = hashlib.sha1(salt + included_headers(content, path.parent) + content).hexdigest()
         obj, key_file = objects / (path.stem + ".obj"), objects / (path.stem + ".key")
         if obj.is_file() and key_file.is_file() and key_file.read_text() == key:
             results[path] = obj
@@ -720,9 +770,9 @@ def compile_sources(paths, config=None, extra_flags=(), cache="obj"):
         return batch_results
 
     if stale:
-        workers = min(8, max(1, (os.cpu_count() or 2) // 2))
+        workers = min(MAX_WORKERS, max(1, (os.cpu_count() or 2) // 2))
         if len(stale) >= 24 and workers > 1:
-            chunk_size = max(12, min(48, (len(stale) + workers - 1) // workers))
+            chunk_size = max(6, min(24, (len(stale) + workers - 1) // workers))
             chunks = [stale[i:i + chunk_size] for i in range(0, len(stale), chunk_size)]
             with concurrent.futures.ThreadPoolExecutor(max_workers=min(workers, len(chunks))) as pool:
                 for batch_results in pool.map(run_batch, chunks):
@@ -853,7 +903,7 @@ def scaffold_files():
     return sorted(list(SCAFFOLD.glob("asm_*.c")) + list(SCAFFOLD.glob("asm_*.asm")))
 
 
-FUNCTION_HEAD = re.compile(r"\b(\w+_[0-9a-fA-F]{8})(?:@\d+)?\s*\(")
+FUNCTION_HEAD = re.compile(r"\b([A-Za-z_]\w*)(?:@\d+)?\s*\(")
 PROC_HEAD = re.compile(r"(?mi)^(\w+_[0-9a-fA-F]{8})(?:@\d+)?\s+PROC\b")
 
 
@@ -874,7 +924,7 @@ def defined_function_vas(paths):
         for number, line in enumerate(lines):
             if line[:1].isspace():
                 continue
-            found = FUNCTION_HEAD.search(line)
+            found = next((head for head in FUNCTION_HEAD.finditer(line) if symbol_va(head[1]) is not None), None)
             if found is None:
                 continue
             tail = "\n".join([line[found.end():]] + lines[number + 1:number + 24])

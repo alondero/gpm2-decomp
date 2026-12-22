@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00502130. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00502130.
 
 extern int DAT_0057b2e6;
 extern short DAT_006dc7e0;
@@ -16,7 +16,7 @@ void FUN_004d20a0();
 void FUN_004a3d60();
 void FUN_004accc0();
 int FUN_0044d760();
-__declspec(dllimport) int __stdcall LoadStringA(int instance,int id,char *buffer,int length);
+__declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int length);
 
 void FUN_00502130(int command)
 {
@@ -36,9 +36,9 @@ void FUN_00502130(int command)
         break;
     case 0x20:
         if (DAT_0057b2e6 != 0) {
-            LoadStringA(DAT_006f7348,0x3b5e,(char *)DAT_006dace0,0xff);
+            LoadStringA(DAT_006f7348, 0x3b5e, (char *)DAT_006dace0, 0xff);
             text = (char *)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c,text,"Grand Prix Manager 2",0);
+            FUN_0044d760(DAT_006e932c, text, "Grand Prix Manager 2", 0);
         }
         DAT_00715080 = 0xff;
         FUN_004accc0();

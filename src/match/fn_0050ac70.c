@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x0050ac70. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x0050ac70.
 
 extern int DAT_0057b2ee;
 extern int DAT_0071b9f0;
@@ -9,7 +9,7 @@ void FUN_00533c90();
 void FUN_00509e50();
 int FUN_00507c30();
 void FUN_0050ab30();
-__declspec(dllimport) int __stdcall KillTimer(int,int);
+__declspec(dllimport) int __stdcall KillTimer(int, int);
 
 void FUN_0050ac70()
 {
@@ -17,7 +17,7 @@ void FUN_0050ac70()
     }
     DAT_0071b9f0 = 0;
     if (DAT_0071b9f4 != 0) {
-        if (KillTimer(0,DAT_0071b9f4) != 0) {
+        if (KillTimer(0, DAT_0071b9f4) != 0) {
             DAT_0071b9f4 = 0;
         }
     }

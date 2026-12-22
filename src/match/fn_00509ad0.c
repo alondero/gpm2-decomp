@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00509ad0. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00509ad0.
 
 extern int DAT_0057b2d6;
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);

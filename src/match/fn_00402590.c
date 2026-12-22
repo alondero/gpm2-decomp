@@ -2,7 +2,7 @@
 // STUCK: oracle emits dead end-of-then jumps after each return-0 in the
 // else-if chain (jmp chain-end unreachable); VC2 prunes them in every
 // structural variant tried (flat chain, nested braces, independent ifs).
-// Oracle function at virtual address 0x00402590. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00402590.
 
 #include <windows.h>
 

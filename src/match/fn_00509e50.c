@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00509e50. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00509e50.
 
 union wordhandle { int h; short w; };
 extern int DAT_006e932c;

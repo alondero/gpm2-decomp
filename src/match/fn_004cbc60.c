@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x004cbc60. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x004cbc60.
 
 struct rec44 { int x[11]; };
 extern char DAT_005ca180[];

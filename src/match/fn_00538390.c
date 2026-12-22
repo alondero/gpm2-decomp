@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00538390. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00538390.
 
 struct Fun00538390Guid {
     int a;
@@ -18,7 +18,7 @@ struct Fun00538390Query {
 
 struct Fun00538390Vtbl {
     int unused[24];
-    int (__stdcall *method)(void *,struct Fun00538390Query *,int);
+    int (__stdcall *method)(void *, struct Fun00538390Query *, int);
 };
 
 struct Fun00538390Object {
@@ -37,7 +37,7 @@ int FUN_00538390(struct Fun00538390Guid *first)
     } s;
 
     s.result = 0x80004005;
-    memset(&s.query,0,0x50);
+    memset(&s.query, 0, 0x50);
     s.query.size = 0x50;
     if (first != 0) {
         s.query.first = *first;
@@ -46,7 +46,7 @@ int FUN_00538390(struct Fun00538390Guid *first)
         s.query.second = *DAT_00548778;
     }
     if (DAT_0071eaa4 != 0) {
-        s.result = DAT_0071eaa4->vtbl->method(DAT_0071eaa4,&s.query,1);
+        s.result = DAT_0071eaa4->vtbl->method(DAT_0071eaa4, &s.query, 1);
     }
     return s.result;
 }

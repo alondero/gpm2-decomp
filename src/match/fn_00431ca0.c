@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00431ca0. Lifted from the oracle's assembly by tools/match_lift.py.
+// Oracle function at virtual address 0x00431ca0.
 
 extern unsigned char DAT_006adb24;
 extern unsigned char DAT_006adb2a;

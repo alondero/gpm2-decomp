@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x004ee750. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x004ee750.
 
 __declspec(dllimport) int __stdcall GlobalUnlock(int);
 __declspec(dllimport) int __stdcall GlobalFree(int);

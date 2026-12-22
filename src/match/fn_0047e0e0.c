@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x0047e0e0. Written by tools/match_decomp.py from the oracle's instructions.
+// Oracle function at virtual address 0x0047e0e0.
 
 extern int DAT_006e8ed0;
 extern unsigned short DAT_00718494;
@@ -12,106 +12,106 @@ extern int FUN_0049d850();
 void FUN_0047e0e0(void)
 {
 #pragma pack(push, 1)
-  struct {
-    unsigned char local_28;
-    char pad_1[3];
-    unsigned char local_24;
-    char pad_2[3];
-    unsigned char local_20;
-    char pad_3[3];
-    unsigned char local_1c;
-    char pad_4[3];
-    char local_18;
-    char local_17;
-    char local_16;
-    char local_15;
-    char local_14;
-    char local_13;
-    char local_12;
-    char local_11;
-    char local_10;
-    char local_f;
-    char local_e;
-    char local_d;
-    char local_c;
-    char local_b;
-    char local_a;
-    char local_9;
-    char local_8;
-    char local_7;
-    char local_6;
-    char local_5;
-    char local_4;
-    char local_3;
-    char local_2;
-    char local_1;
-  } _f;
+    struct {
+        unsigned char local_28;
+        char pad_1[3];
+        unsigned char local_24;
+        char pad_2[3];
+        unsigned char local_20;
+        char pad_3[3];
+        unsigned char local_1c;
+        char pad_4[3];
+        char local_18;
+        char local_17;
+        char local_16;
+        char local_15;
+        char local_14;
+        char local_13;
+        char local_12;
+        char local_11;
+        char local_10;
+        char local_f;
+        char local_e;
+        char local_d;
+        char local_c;
+        char local_b;
+        char local_a;
+        char local_9;
+        char local_8;
+        char local_7;
+        char local_6;
+        char local_5;
+        char local_4;
+        char local_3;
+        char local_2;
+        char local_1;
+    } _f;
 #pragma pack(pop)
 
-  _f.local_18 = 0;
-  _f.local_17 = 1;
-  _f.local_16 = 2;
-  _f.local_15 = 3;
-  _f.local_14 = 4;
-  _f.local_13 = 7;
-  _f.local_12 = 5;
-  _f.local_11 = 6;
-  _f.local_10 = 7;
-  _f.local_f = 8;
-  _f.local_e = 9;
-  _f.local_d = 7;
-  _f.local_c = 7;
-  _f.local_b = 9;
-  _f.local_a = 8;
-  _f.local_9 = 7;
-  _f.local_8 = 6;
-  _f.local_7 = 7;
-  _f.local_6 = 4;
-  _f.local_5 = 3;
-  _f.local_4 = 2;
-  _f.local_3 = 1;
-  _f.local_2 = 0;
-  _f.local_1 = 0xff;
-  FUN_0049d850(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
-  FUN_004091c0((unsigned char)DAT_007184a0, DAT_00718494, 0x1a0, 0x18, 0x18, DAT_006e8ed0 + 0x6720);
-  FUN_0044d6a0(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
-  switch (DAT_00718498) {
-  case 0:
-    DAT_00718494 = DAT_00718494 + 3;
-    if (DAT_00718494 >= 0x1da) {
-      DAT_00718498 = 1;
+    _f.local_18 = 0;
+    _f.local_17 = 1;
+    _f.local_16 = 2;
+    _f.local_15 = 3;
+    _f.local_14 = 4;
+    _f.local_13 = 7;
+    _f.local_12 = 5;
+    _f.local_11 = 6;
+    _f.local_10 = 7;
+    _f.local_f = 8;
+    _f.local_e = 9;
+    _f.local_d = 7;
+    _f.local_c = 7;
+    _f.local_b = 9;
+    _f.local_a = 8;
+    _f.local_9 = 7;
+    _f.local_8 = 6;
+    _f.local_7 = 7;
+    _f.local_6 = 4;
+    _f.local_5 = 3;
+    _f.local_4 = 2;
+    _f.local_3 = 1;
+    _f.local_2 = 0;
+    _f.local_1 = 0xff;
+    FUN_0049d850(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
+    FUN_004091c0((unsigned char)DAT_007184a0, DAT_00718494, 0x1a0, 0x18, 0x18, DAT_006e8ed0 + 0x6720);
+    FUN_0044d6a0(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
+    switch (DAT_00718498) {
+    case 0:
+        DAT_00718494 = DAT_00718494 + 3;
+        if (DAT_00718494 >= 0x1da) {
+            DAT_00718498 = 1;
+        }
+        _f.local_1c = DAT_007184a0;
+        DAT_007184a0++;
+        if (_f.local_1c == 5) {
+            DAT_007184a0 = 0;
+        }
+        return;
+    case 1:
+        _f.local_20 = DAT_007184a0;
+        DAT_007184a0++;
+        if (_f.local_20 == 0xc) {
+            DAT_00718498 = 2;
+        }
+        return;
+    case 2:
+        DAT_00718494 = DAT_00718494 - 3;
+        if (DAT_00718494 <= 0x127) {
+            DAT_00718498 = 3;
+        }
+        _f.local_24 = DAT_007184a0;
+        DAT_007184a0++;
+        if (_f.local_24 == 0x11) {
+            DAT_007184a0 = 0xd;
+        }
+        return;
+    case 3:
+        _f.local_28 = DAT_007184a0;
+        DAT_007184a0++;
+        if (_f.local_28 == 0x18) {
+            DAT_00718498 = 0;
+            DAT_007184a0 = 0;
+        }
+        return;
     }
-    _f.local_1c = DAT_007184a0;
-    DAT_007184a0++;
-    if (_f.local_1c == 5) {
-      DAT_007184a0 = 0;
-    }
-    return;
-  case 1:
-    _f.local_20 = DAT_007184a0;
-    DAT_007184a0++;
-    if (_f.local_20 == 0xc) {
-      DAT_00718498 = 2;
-    }
-    return;
-  case 2:
-    DAT_00718494 = DAT_00718494 - 3;
-    if (DAT_00718494 <= 0x127) {
-      DAT_00718498 = 3;
-    }
-    _f.local_24 = DAT_007184a0;
-    DAT_007184a0++;
-    if (_f.local_24 == 0x11) {
-      DAT_007184a0 = 0xd;
-    }
-    return;
-  case 3:
-    _f.local_28 = DAT_007184a0;
-    DAT_007184a0++;
-    if (_f.local_28 == 0x18) {
-      DAT_00718498 = 0;
-      DAT_007184a0 = 0;
-    }
-    return;
-  }
 }

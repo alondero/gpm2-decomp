@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x0043cc80. Written by tools/match_auto.py.
+// Oracle function at virtual address 0x0043cc80.
 
 int FUN_00443f50();
 

@@ -1,0 +1,107 @@
+"""Tests for tools/match_read.py: rewriting exact C into readable C."""
+from pathlib import Path
+
+import pytest
+
+from tools import match, match_read
+
+GHIDRA = r'''// MATCH: exact
+// Oracle function at virtual address 0x004c3bb0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
+
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+typedef unsigned char undefined;
+typedef unsigned int undefined4;
+typedef unsigned char byte;
+typedef unsigned int uint;
+typedef int code();
+#define true 1
+#define CONCAT11(a, b) ((unsigned short)(((unsigned int)(unsigned char)(a) << 8) | (unsigned char)(b)))
+#define halt_baddata() 0
+
+extern unsigned char DAT_0069f2a6;
+extern int DAT_0069f2b0;
+undefined4 FUN_004c3c40(uint param_1);
+
+undefined4 FUN_004c3bb0(int param_1)
+
+{
+  int local_8;
+  
+  for (local_8 = 0; local_8 < 0xd; local_8++) {
+  if ((byte)(&DAT_0069f2a6)[local_8 * 0xe78] == '\x01') {
+  if (param_1)
+  return local_8;
+  }
+  }
+  switch(param_1) {
+  case 1:
+  sprintf(x, "undefined4 true\0", true);
+  break;
+  }
+out:
+  ;
+}
+'''
+
+
+def test_tidy_removes_the_pseudocode_prologue_and_invented_types():
+    text = match_read.tidy(GHIDRA)
+    for gone in ("typedef", "CONCAT11", "halt_baddata", "byte)", "uint ", "Starter written", "DAT_0069f2b0", "FUN_004c3c40"):
+        assert gone not in text, gone
+    assert text.startswith("// MATCH: exact\n// Oracle function at virtual address 0x004c3bb0.\n")
+    assert "unsigned int FUN_004c3bb0(int param_1)\n{\n    int local_8;\n" in text
+
+
+def test_tidy_leaves_strings_alone_and_turns_byte_constants_into_numbers():
+    text = match_read.tidy(GHIDRA)
+    assert '"undefined4 true\\0", 1)' in text
+    assert "* 0xe78] == 1)" in text
+    assert match_read.plain_constants(r"a = '\xff'; b = '\0'; c = '\t'; d = 'A'; e = '\n';") == r"a = -1; b = 0; c = 9; d = 'A'; e = '\n';"
+
+
+def test_tidy_indents_by_nesting():
+    text = match_read.tidy(GHIDRA)
+    assert "        if ((unsigned char)" in text
+    assert "            if (param_1)\n                return local_8;\n        }\n    }\n" in text
+    assert "    switch(param_1) {\n    case 1:\n        sprintf(" in text
+    assert "\nout:\n    ;\n}" in text
+
+
+def test_tidy_keeps_declarations_that_only_settle_operand_order():
+    source = "// MATCH: exact\n\nextern int unused_1;\nextern int DAT_0069f2b0;\n\nint FUN_004c3bb0(void)\n{\n  return 1;\n}\n"
+    assert "unused_1" in match_read.tidy(source) and "DAT_0069f2b0" not in match_read.tidy(source)
+
+
+def test_subtractions_and_comma_spacing():
+    assert match_read.subtractions("a = b + -1; c = b + -d; s = \"x + -1\";") == "a = b - 1; c = b + -d; s = \"x + -1\";"
+    assert "f(1, 2, \",x\")" in match_read.tidy("int FUN_004c3bb0(int a,int b)\n{\n  f(1,2,\",x\");\n}\n")
+
+
+def test_windows_header_stays_when_something_undeclared_is_called():
+    source = '#include <windows.h>\n\nint FUN_004c3bb0(int a)\n{\n    return %s(a);\n}\n'
+    assert "windows.h" not in match_read.without_windows(source % "FUN_004c3bb0")
+    assert match_read.without_windows(source % "GetTickCount") is None
+    assert match_read.without_windows((source % "FUN_004c3bb0").replace("int a", "HWND a")) is None
+
+
+@pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")
+def test_settle_keeps_the_first_exact_rewrite_and_rejects_others(tmp_path, monkeypatch):
+    source = match.SRC / "fn_004c3bb0.c"
+    original = source.read_text(encoding="utf-8")
+    copy = tmp_path / source.name
+    copy.write_text(original, encoding="utf-8")
+    wrong = original.replace("0xd", "0xe") if "0xd" in original else original.replace("13", "14")
+    commented = original + "/* same code */\n"
+    session = match.Session()
+    assert match_read.settle(session, {copy: [wrong, commented]}) == {copy: 1}
+    assert copy.read_text(encoding="utf-8") == commented
+    assert match_read.settle(session, {copy: [wrong]}) == {copy: None}
+    assert copy.read_text(encoding="utf-8") == commented
+
+
+def test_tidy_has_nothing_to_propose_for_a_tidy_file():
+    once = match_read.tidy_proposals(GHIDRA)
+    assert any("unused_0" in text for text in once) and "unused_0" not in once[0]
+    assert match_read.tidy_proposals(match_read.subtractions(match_read.tidy(GHIDRA))) == []

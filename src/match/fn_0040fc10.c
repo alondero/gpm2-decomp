@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x0040fc10. Written by tools/match_auto.py.
+// Oracle function at virtual address 0x0040fc10.
 
 extern int DAT_00715ad0;
 extern int DAT_00715ad4;

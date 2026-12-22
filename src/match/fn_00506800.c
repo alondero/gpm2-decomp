@@ -1,10 +1,10 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00506800. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00506800.
 
 extern int DAT_0057b2e6[];
 extern int DAT_0057b2ea[];
 
-#pragma pack(push,1)
+#pragma pack(push, 1)
 struct player_record {
     char data[34];
 };

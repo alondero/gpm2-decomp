@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x005391f0. Written by tools/match_decomp.py from the oracle's instructions.
+// Oracle function at virtual address 0x005391f0.
 
 extern char DAT_005487d4;
 extern int DAT_005487d8;
@@ -43,129 +43,129 @@ extern int sprintf();
 void FUN_005391f0(int param_1)
 {
 #pragma pack(push, 1)
-  struct {
-    int local_1b0;
-    char pad_1[4];
-    int local_1a8;
-    char pad_2[200];
-    int local_dc;
-    char local_d8;
-    char local_d7;
-    char local_d6;
-    char pad_3[5];
-    int local_d0;
-    char local_cc[200];
-    int local_4;
-  } _f;
+    struct {
+        int local_1b0;
+        char pad_1[4];
+        int local_1a8;
+        char pad_2[200];
+        int local_dc;
+        char local_d8;
+        char local_d7;
+        char local_d6;
+        char pad_3[5];
+        int local_d0;
+        char local_cc[200];
+        int local_4;
+    } _f;
 #pragma pack(pop)
 
-  _f.local_d0 = param_1;
-  switch (*(unsigned char *)(param_1)) {
-  case 1:
-    return;
-  case 9:
-    FUN_00509e50(0x7f00);
-    FUN_0050ab30();
-    _f.local_4 = FUN_00538260();
-    if (_f.local_4 >= 0) {
-      LoadStringA(DAT_006f7348, 0x3e98, (int)DAT_006dace0, 0xff);
-      _f.local_1b0 = (int)DAT_006dace0;
-      sprintf((int)_f.local_cc, _f.local_1b0, *(int *)(DAT_005487d8 + 0x30));
-      FUN_0044d760(DAT_006e932c, (int)_f.local_cc, "Grand Prix Manager 2", 0);
+    _f.local_d0 = param_1;
+    switch (*(unsigned char *)(param_1)) {
+    case 1:
+        return;
+    case 9:
+        FUN_00509e50(0x7f00);
+        FUN_0050ab30();
+        _f.local_4 = FUN_00538260();
+        if (_f.local_4 >= 0) {
+            LoadStringA(DAT_006f7348, 0x3e98, (int)DAT_006dace0, 0xff);
+            _f.local_1b0 = (int)DAT_006dace0;
+            sprintf((int)_f.local_cc, _f.local_1b0, *(int *)(DAT_005487d8 + 0x30));
+            FUN_0044d760(DAT_006e932c, (int)_f.local_cc, "Grand Prix Manager 2", 0);
+        }
+        FUN_00538730();
+        return;
+    case 4:
+        _f.local_d0++;
+        _f.local_1a8 = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        _f.local_dc = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        if (*(unsigned char *)(DAT_0069c930 + _f.local_dc) >= 0x64) {
+            *(char *)(DAT_0069c930 + _f.local_dc) = (char)_f.local_1a8;
+            *(char *)(DAT_0069c930 + *(unsigned char *)(DAT_00589f21 + _f.local_1a8 * 0x22)) = 0x64;
+            *(char *)(DAT_00589f21 + _f.local_1a8 * 0x22) = (char)_f.local_dc;
+        }
+        else {
+            _f.local_dc = *(unsigned char *)(DAT_00589f21 + _f.local_1a8 * 0x22);
+        }
+        FUN_0044cfd0();
+        FUN_0044cea0();
+        FUN_0044d030(GetDlgItem(DAT_0069c8c0, 0x3f5));
+        return;
+    case 2:
+        _f.local_d0++;
+        DAT_0057b2ea = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
+        FUN_0044d030(GetDlgItem(DAT_0069c8b4, 0x3f5));
+        sprintf((int)_f.local_cc, "dplay data: num=%d", DAT_0057b2ea);
+        FUN_00509b10((int)_f.local_cc);
+        return;
+    case 7:
+        _f.local_d0++;
+        _f.local_dc = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        if (((&*(int *)DAT_0057b2e6)[0] + 0) > _f.local_dc) {
+            (*(int *)DAT_0057b2e6)--;
+            *(struct block_34 *)(DAT_00589f00 + *(int *)DAT_0057b2e6 * 0x22) = *(struct block_34 *)(DAT_00589f00 + (*(int *)DAT_0057b2e6 + 1) * 0x22);
+        }
+        memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
+        FUN_0044d030(GetDlgItem(DAT_0069c8b4, 0x3f5));
+        return;
+    case 3:
+        _f.local_d0++;
+        _f.local_dc = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        *(int *)DAT_0057b2e6 = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        sprintf((int)_f.local_cc, (int)DAT_0071eb24, DAT_0057b2ea);
+        FUN_00509b10((int)_f.local_cc);
+        *(char *)(DAT_00589f21 + *(int *)DAT_0057b2e6 * 0x22) = (char)_f.local_dc;
+        *(char *)(DAT_00589f20 + *(int *)DAT_0057b2e6 * 0x22) = DAT_0069c94c;
+        *(int *)(DAT_00589f1c + *(int *)DAT_0057b2e6 * 0x22) = DAT_005487dc;
+        *(char *)(DAT_00589f00 + *(int *)DAT_0057b2e6 * 0x22) = 0;
+        sprintf((int)_f.local_cc, "index=%d\tid=%ld", *(int *)DAT_0057b2e6, DAT_005487dc);
+        FUN_00509b10((int)_f.local_cc);
+        memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
+        _f.local_d0 += 0xe;
+        *(int *)DAT_00589f1c = *(int *)(_f.local_d0);
+        FUN_0050ab30();
+        FUN_00509e50(0x7f00);
+        _f.local_d8 = 6;
+        _f.local_d7 = *(char *)DAT_0057b2e6;
+        _f.local_d6 = DAT_0069c94c;
+        FUN_005397a0(0xfc, (int)&_f.local_d8, 3);
+        FUN_0044d190();
+        return;
+    case 8:
+        FUN_00509b10("DP_MSG_NET_MACHINE rcv'd");
+        _f.local_d0++;
+        DAT_0057b2ea = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        sprintf((int)_f.local_cc, (int)DAT_0071eb58, DAT_0057b2ea);
+        FUN_00509b10((int)_f.local_cc);
+        _f.local_dc = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        memcpy((int)DAT_00589f00, _f.local_d0, 0x88);
+        PostMessageA(DAT_0069c8b4, 0x10, 0, 0);
+        FUN_005050f0();
+        DAT_005487d4 = 1;
+        if (_f.local_dc == 2) {
+            FUN_00507c60();
+        }
+        return;
+    case 6:
+        _f.local_d0++;
+        _f.local_dc = *(unsigned char *)(_f.local_d0);
+        _f.local_d0++;
+        *(char *)(DAT_00589f20 + _f.local_dc * 0x22) = *(char *)(_f.local_d0);
+        _f.local_d0++;
+        FUN_00509b10("Diff rcv");
+        return;
+    default:
+        _f.local_d0++;
+        FUN_005072d0(_f.local_d0, _f.local_d0 + 0x12);
+        return;
     }
-    FUN_00538730();
-    return;
-  case 4:
-    _f.local_d0++;
-    _f.local_1a8 = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    _f.local_dc = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    if (*(unsigned char *)(DAT_0069c930 + _f.local_dc) >= 0x64) {
-      *(char *)(DAT_0069c930 + _f.local_dc) = (char)_f.local_1a8;
-      *(char *)(DAT_0069c930 + *(unsigned char *)(DAT_00589f21 + _f.local_1a8 * 0x22)) = 0x64;
-      *(char *)(DAT_00589f21 + _f.local_1a8 * 0x22) = (char)_f.local_dc;
-    }
-    else {
-      _f.local_dc = *(unsigned char *)(DAT_00589f21 + _f.local_1a8 * 0x22);
-    }
-    FUN_0044cfd0();
-    FUN_0044cea0();
-    FUN_0044d030(GetDlgItem(DAT_0069c8c0, 0x3f5));
-    return;
-  case 2:
-    _f.local_d0++;
-    DAT_0057b2ea = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
-    FUN_0044d030(GetDlgItem(DAT_0069c8b4, 0x3f5));
-    sprintf((int)_f.local_cc, "dplay data: num=%d", DAT_0057b2ea);
-    FUN_00509b10((int)_f.local_cc);
-    return;
-  case 7:
-    _f.local_d0++;
-    _f.local_dc = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    if (((&*(int *)DAT_0057b2e6)[0] + 0) > _f.local_dc) {
-      (*(int *)DAT_0057b2e6)--;
-      *(struct block_34 *)(DAT_00589f00 + *(int *)DAT_0057b2e6 * 0x22) = *(struct block_34 *)(DAT_00589f00 + (*(int *)DAT_0057b2e6 + 1) * 0x22);
-    }
-    memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
-    FUN_0044d030(GetDlgItem(DAT_0069c8b4, 0x3f5));
-    return;
-  case 3:
-    _f.local_d0++;
-    _f.local_dc = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    *(int *)DAT_0057b2e6 = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    sprintf((int)_f.local_cc, (int)DAT_0071eb24, DAT_0057b2ea);
-    FUN_00509b10((int)_f.local_cc);
-    *(char *)(DAT_00589f21 + *(int *)DAT_0057b2e6 * 0x22) = (char)_f.local_dc;
-    *(char *)(DAT_00589f20 + *(int *)DAT_0057b2e6 * 0x22) = DAT_0069c94c;
-    *(int *)(DAT_00589f1c + *(int *)DAT_0057b2e6 * 0x22) = DAT_005487dc;
-    *(char *)(DAT_00589f00 + *(int *)DAT_0057b2e6 * 0x22) = 0;
-    sprintf((int)_f.local_cc, "index=%d\tid=%ld", *(int *)DAT_0057b2e6, DAT_005487dc);
-    FUN_00509b10((int)_f.local_cc);
-    memcpy((int)DAT_0069c930, _f.local_d0, 0xe);
-    _f.local_d0 += 0xe;
-    *(int *)DAT_00589f1c = *(int *)(_f.local_d0);
-    FUN_0050ab30();
-    FUN_00509e50(0x7f00);
-    _f.local_d8 = 6;
-    _f.local_d7 = *(char *)DAT_0057b2e6;
-    _f.local_d6 = DAT_0069c94c;
-    FUN_005397a0(0xfc, (int)&_f.local_d8, 3);
-    FUN_0044d190();
-    return;
-  case 8:
-    FUN_00509b10("DP_MSG_NET_MACHINE rcv'd");
-    _f.local_d0++;
-    DAT_0057b2ea = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    sprintf((int)_f.local_cc, (int)DAT_0071eb58, DAT_0057b2ea);
-    FUN_00509b10((int)_f.local_cc);
-    _f.local_dc = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    memcpy((int)DAT_00589f00, _f.local_d0, 0x88);
-    PostMessageA(DAT_0069c8b4, 0x10, 0, 0);
-    FUN_005050f0();
-    DAT_005487d4 = 1;
-    if (_f.local_dc == 2) {
-      FUN_00507c60();
-    }
-    return;
-  case 6:
-    _f.local_d0++;
-    _f.local_dc = *(unsigned char *)(_f.local_d0);
-    _f.local_d0++;
-    *(char *)(DAT_00589f20 + _f.local_dc * 0x22) = *(char *)(_f.local_d0);
-    _f.local_d0++;
-    FUN_00509b10("Diff rcv");
-    return;
-  default:
-    _f.local_d0++;
-    FUN_005072d0(_f.local_d0, _f.local_d0 + 0x12);
-    return;
-  }
 }

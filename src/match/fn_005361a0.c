@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x005361a0. Written by tools/match_decomp.py from the oracle's instructions.
+// Oracle function at virtual address 0x005361a0.
 
 extern char DAT_00536840[];
 extern char DAT_005370e0[];
@@ -23,38 +23,37 @@ extern int strcpy();
 
 int __stdcall FUN_005361a0(int param_1, int param_2, int param_3, int param_4)
 {
-
-  switch (param_2) {
-  case 0x110:
-    DAT_005498c4 = 2;
-    FUN_00503930(param_1, DAT_005424ec);
-    return 1;
-  case 0x111:
-    switch ((unsigned int)param_3) {
-    case 0x3ee:
-      EndDialog(param_1, 0);
-      DAT_0071c8c4 = 0;
-      DAT_0057b2e6 = 1;
-      DAT_0054b840 = (int)DAT_005370e0;
-      DialogBoxParamA(DAT_005488f8, 0x6b, DAT_005424ec, DAT_0054b840, 0);
-      return 1;
-    case 0x3ef:
-      DAT_0071c8d8 = 2;
-      strcpy((int)DAT_0054ccb0, (int)DAT_0054cb90);
-      DAT_0054ccc4 = 0;
-      strcpy((int)(DAT_0054ccb0 + 0x18), (int)DAT_0071c810);
-      DAT_0071c8c4 = 1;
-      EndDialog(param_1, 0);
-      DAT_005498d4 = (int)DAT_00536840;
-      DialogBoxParamA(DAT_005488f8, 0x67, DAT_005424ec, DAT_005498d4, 0);
-      return 1;
-    case 2:
-    case 0x3eb:
-      EndDialog(param_1, 0);
-      DAT_0054cc30 = 0;
-      return 1;
+    switch (param_2) {
+    case 0x110:
+        DAT_005498c4 = 2;
+        FUN_00503930(param_1, DAT_005424ec);
+        return 1;
+    case 0x111:
+        switch ((unsigned int)param_3) {
+        case 0x3ee:
+            EndDialog(param_1, 0);
+            DAT_0071c8c4 = 0;
+            DAT_0057b2e6 = 1;
+            DAT_0054b840 = (int)DAT_005370e0;
+            DialogBoxParamA(DAT_005488f8, 0x6b, DAT_005424ec, DAT_0054b840, 0);
+            return 1;
+        case 0x3ef:
+            DAT_0071c8d8 = 2;
+            strcpy((int)DAT_0054ccb0, (int)DAT_0054cb90);
+            DAT_0054ccc4 = 0;
+            strcpy((int)(DAT_0054ccb0 + 0x18), (int)DAT_0071c810);
+            DAT_0071c8c4 = 1;
+            EndDialog(param_1, 0);
+            DAT_005498d4 = (int)DAT_00536840;
+            DialogBoxParamA(DAT_005488f8, 0x67, DAT_005424ec, DAT_005498d4, 0);
+            return 1;
+        case 2:
+        case 0x3eb:
+            EndDialog(param_1, 0);
+            DAT_0054cc30 = 0;
+            return 1;
+        }
+        break;
     }
-    break;
-  }
-  return 0;
+    return 0;
 }

@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x004e2760. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x004e2760.
 
 extern short DAT_006b47aa;
 extern short DAT_006b479c;
@@ -51,7 +51,7 @@ int FUN_004e2760(int first, int second)
     for (; (int)(short)*(short *)((char *)&DAT_006b47aa + first * 432 + second * 144) - 2 > ww; ww = ww + 1)
     {
         mm = (int)(short)*(short *)((char *)&DAT_006b479c + ((ww + 1) * 2 + first * 432) + second * 144) -
-             (int)(short)*(short *)((char *)&DAT_006b479c + (ww * 2 + first * 432) + second * 144);
+            (int)(short)*(short *)((char *)&DAT_006b479c + (ww * 2 + first * 432) + second * 144);
         if (mm > (jj + 0))
         {
             pp += 2;

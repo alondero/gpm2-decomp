@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00487180. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00487180.
 
 typedef struct {
     char pad_0000[0x0006];

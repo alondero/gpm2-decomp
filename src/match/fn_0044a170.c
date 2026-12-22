@@ -1,48 +1,8 @@
 // MATCH: exact
-// Oracle function at virtual address 0x0044a170. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
+// Oracle function at virtual address 0x0044a170.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
-typedef unsigned int undefined3;
-typedef unsigned int undefined4;
-typedef unsigned char byte;
-typedef unsigned int uint3;
-typedef int int3;
-typedef double undefined8;
-typedef double longlong;
-typedef double ulonglong;
-typedef unsigned char uchar;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long ulong;
-typedef double float10;
-typedef char bool;
-typedef int code();
-#define true 1
-#define false 0
-#define CONCAT11(a, b) ((unsigned short)(((unsigned int)(unsigned char)(a) << 8) | (unsigned char)(b)))
-#define CONCAT12(a, b) (((unsigned int)(unsigned char)(a) << 16) | (unsigned short)(b))
-#define CONCAT13(a, b) (((unsigned int)(unsigned char)(a) << 24) | ((unsigned int)(b) & 0xffffff))
-#define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
-#define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
-#define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
-#define SUB41(gg, n) ((unsigned char)((unsigned int)(gg) >> ((n) * 8)))
-#define SUB42(gg, n) ((unsigned short)((unsigned int)(gg) >> ((n) * 8)))
-#define SUB21(gg, n) ((unsigned char)((unsigned int)(gg) >> ((n) * 8)))
-#define ZEXT14(gg) ((unsigned int)(unsigned char)(gg))
-#define ZEXT24(gg) ((unsigned int)(unsigned short)(gg))
-#define ZEXT12(gg) ((unsigned short)(unsigned char)(gg))
-#define SEXT14(gg) ((int)(char)(gg))
-#define SEXT24(gg) ((int)(short)(gg))
-#define SEXT12(gg) ((short)(char)(gg))
-#define ROUND(gg) ((int)(gg))
-#define TRUNC(gg) ((int)(gg))
-#define NAN(gg) 0
-#define halt_baddata() 0
 
 extern unsigned char DAT_00692f74;
 extern unsigned char DAT_00692f78;
@@ -68,90 +28,89 @@ extern unsigned int DAT_00715090;
 extern unsigned char DAT_00716fc0;
 extern unsigned char DAT_00716fd0;
 extern unsigned char DAT_00717440;
-int FUN_00405b30(char *param_1,uint param_2,uint param_3,byte param_4,undefined4 param_5, undefined4 param_6);
-int FUN_004066b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5,undefined4 param_6);
-int FUN_00406770(byte param_1);
-int FUN_00407420(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5);
-int FUN_00407d40(int param_1,undefined4 param_2);
+int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int FUN_004066b0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
+int FUN_00406770(unsigned char param_1);
+int FUN_00407420(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int FUN_00407d40(int param_1, unsigned int param_2);
 int FUN_0044a4c0(void);
 int FUN_0044a6e0(void);
-int FUN_0044ac50(int param_1,byte param_2);
+int FUN_0044ac50(int param_1, unsigned char param_2);
 
-void FUN_0044a170(int param_1,byte param_2,undefined4 param_3)
-
+void FUN_0044a170(int param_1, unsigned char param_2, unsigned int param_3)
 {
-  char *aa;
-  int qq;
-  int dd;
-  int tt;
-  int gg;
-  int ww;
-  int jj;
-  int mm;
-  int pp;
+    char *aa;
+    int qq;
+    int dd;
+    int tt;
+    int gg;
+    int ww;
+    int jj;
+    int mm;
+    int pp;
 
-  qq = 0;
-  gg = *(int *)(&DAT_00692f74 + param_1 * 0x40);
-  tt = *(int *)(&DAT_00692f78 + param_1 * 0x40);
-  pp = *(int *)(&DAT_00692f7c + param_1 * 0x40);
-  DAT_00697444 = param_1;
-  FUN_0044ac50(DAT_00697444,0x42);
-  DAT_00697440 = 0x50;
-  for (; qq < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; qq = qq + 1) {
-    LoadStringA(DAT_006f7348,*(int *)(&DAT_00716fd0 + (uint)param_2 * 4) + qq,&DAT_006dace0,
-                0xff);
-    aa = &DAT_006dace0;
-    jj = FUN_00407d40(aa,0) + 0x20;
-    if ((DAT_00697440 + 0) < jj) {
-      DAT_00697440 = jj;
+    qq = 0;
+    gg = *(int *)(&DAT_00692f74 + param_1 * 0x40);
+    tt = *(int *)(&DAT_00692f78 + param_1 * 0x40);
+    pp = *(int *)(&DAT_00692f7c + param_1 * 0x40);
+    DAT_00697444 = param_1;
+    FUN_0044ac50(DAT_00697444, 0x42);
+    DAT_00697440 = 0x50;
+    for (; qq < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[param_2]; qq = qq + 1) {
+        LoadStringA(DAT_006f7348, *(int *)(&DAT_00716fd0 + (unsigned int)param_2 * 4) + qq, &DAT_006dace0,
+            0xff);
+        aa = &DAT_006dace0;
+        jj = FUN_00407d40(aa, 0) + 0x20;
+        if ((DAT_00697440 + 0) < jj) {
+            DAT_00697440 = jj;
+        }
     }
-  }
-  DAT_0069743c = 0;
-  for (qq = 0; qq < (int)(uint)param_2; qq = qq + 1) {
-    DAT_0069743c = DAT_0069743c + (uint)(byte)(&DAT_00716fc0)[qq] * 2;
-  }
-  if (DAT_00697440 + gg > 0x27e) {
-    gg = pp - DAT_00697440;
-  }
-  if (gg < 0) {
-    gg = 0;
-  }
-  ww = (uint)(byte)(&DAT_00716fc0)[param_2] * 0x10;
-  if (0x1cb < *(int *)(&DAT_00692f80 + param_1 * 0x40) + ww) {
-    tt = *(int *)(&DAT_00692f78 + param_1 * 0x40) - ww;
-  }
-  else {
-    tt = *(int *)(&DAT_00692f80 + param_1 * 0x40);
-  }
-  if (tt < 0x15) {
-    tt = 0x15;
-  }
-  mm = DAT_00697440;
-  DAT_0069c8cd = 0;
-  DAT_0069c8f8 = 0;
-  DAT_0069c990 = param_2;
-  DAT_0069c93e = 0xff;
-  dd = *(int *)(&DAT_00716fd0 + (uint)param_2 * 4);
-  DAT_0069c948 = 0;
-  DAT_0069c8bc = param_3;
-  FUN_00405b30(&DAT_00717440,0,0,1,(void *)FUN_0044a4c0,(void *)FUN_0044a6e0);
-  DAT_0071508c = DAT_0071508c | 0x20;
-  DAT_0071508c = DAT_0071508c | 4;
-  DAT_006e8eec = 0;
-  DAT_006be744 = 0;
-  DAT_0069c944 = (undefined2)gg;
-  DAT_0069c946 = (undefined2)tt;
-  for (qq = 0; qq < (int)(uint)(byte)(&DAT_00716fc0)[param_2]; qq = qq + 1)
-  {
-    FUN_00407420(qq,DAT_0069c944,tt,DAT_00697440,0x10);
-    tt = tt + 0x10;
-  }
-  FUN_00407420(0xffffffff,0,0,0x280,0x1cc);
-  FUN_004066b0(0x15,0,0,1,1,0x4026);
-  FUN_004066b0(0x16,0,0,1,1,0x4028);
-  FUN_004066b0(0x17,0,0,1,1,0x400d);
-  FUN_004066b0(0x17,0,0,1,1,0x4020);
-  FUN_004066b0(0x18,0,0,1,1,0x401b);
-  FUN_00406770(0);
-  DAT_00715090 = (uint)(byte)(&DAT_00716fc0)[param_2];
+    DAT_0069743c = 0;
+    for (qq = 0; qq < (int)(unsigned int)param_2; qq = qq + 1) {
+        DAT_0069743c = DAT_0069743c + (unsigned int)(unsigned char)(&DAT_00716fc0)[qq] * 2;
+    }
+    if (DAT_00697440 + gg > 0x27e) {
+        gg = pp - DAT_00697440;
+    }
+    if (gg < 0) {
+        gg = 0;
+    }
+    ww = (unsigned int)(unsigned char)(&DAT_00716fc0)[param_2] * 0x10;
+    if (0x1cb < *(int *)(&DAT_00692f80 + param_1 * 0x40) + ww) {
+        tt = *(int *)(&DAT_00692f78 + param_1 * 0x40) - ww;
+    }
+    else {
+        tt = *(int *)(&DAT_00692f80 + param_1 * 0x40);
+    }
+    if (tt < 0x15) {
+        tt = 0x15;
+    }
+    mm = DAT_00697440;
+    DAT_0069c8cd = 0;
+    DAT_0069c8f8 = 0;
+    DAT_0069c990 = param_2;
+    DAT_0069c93e = 0xff;
+    dd = *(int *)(&DAT_00716fd0 + (unsigned int)param_2 * 4);
+    DAT_0069c948 = 0;
+    DAT_0069c8bc = param_3;
+    FUN_00405b30(&DAT_00717440, 0, 0, 1, (void *)FUN_0044a4c0, (void *)FUN_0044a6e0);
+    DAT_0071508c = DAT_0071508c | 0x20;
+    DAT_0071508c = DAT_0071508c | 4;
+    DAT_006e8eec = 0;
+    DAT_006be744 = 0;
+    DAT_0069c944 = (unsigned short)gg;
+    DAT_0069c946 = (unsigned short)tt;
+    for (qq = 0; qq < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[param_2]; qq = qq + 1)
+    {
+        FUN_00407420(qq, DAT_0069c944, tt, DAT_00697440, 0x10);
+        tt = tt + 0x10;
+    }
+    FUN_00407420(0xffffffff, 0, 0, 0x280, 0x1cc);
+    FUN_004066b0(0x15, 0, 0, 1, 1, 0x4026);
+    FUN_004066b0(0x16, 0, 0, 1, 1, 0x4028);
+    FUN_004066b0(0x17, 0, 0, 1, 1, 0x400d);
+    FUN_004066b0(0x17, 0, 0, 1, 1, 0x4020);
+    FUN_004066b0(0x18, 0, 0, 1, 1, 0x401b);
+    FUN_00406770(0);
+    DAT_00715090 = (unsigned int)(unsigned char)(&DAT_00716fc0)[param_2];
 }

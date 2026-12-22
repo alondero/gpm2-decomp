@@ -1,7 +1,7 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00511610. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00511610.
 
-int FUN_00511610(unsigned int *param_1,unsigned int *param_2)
+int FUN_00511610(unsigned int *param_1, unsigned int *param_2)
 {
     unsigned int pp;
     unsigned int mm;

@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00537b30. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00537b30.
 
 extern int DAT_0057b2e6;
 int FUN_00537ac0();

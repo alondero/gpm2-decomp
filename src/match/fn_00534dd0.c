@@ -1,14 +1,14 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00534dd0. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00534dd0.
 
 extern int DAT_0071c7fc;
 int realloc();
 
-int FUN_00534dd0(int *param_1,int param_2)
+int FUN_00534dd0(int *param_1, int param_2)
 {
     int pp;
 
-    pp = realloc(*param_1,param_2);
+    pp = realloc(*param_1, param_2);
     if (pp == 0) {
         return 8;
     }

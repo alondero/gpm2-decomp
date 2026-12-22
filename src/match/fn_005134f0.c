@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x005134f0. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x005134f0.
 
 extern unsigned char DAT_0054e124[];
 extern int DAT_0057b2e6;
@@ -9,13 +9,13 @@ extern unsigned char DAT_0066dc37;
 extern char DAT_0067db2b;
 int FUN_0050bb50();
 
-int FUN_005134f0(int player,int slot)
+int FUN_005134f0(int player, int slot)
 {
     int pp;
     int mm;
 
     mm = player * 3 + slot;
-    pp = FUN_0050bb50(player,slot);
+    pp = FUN_0050bb50(player, slot);
     if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
         return DAT_0054e124[slot];
         goto ret1;
@@ -32,5 +32,4 @@ int FUN_005134f0(int player,int slot)
     }
 ret1:
     return 1;
-
 }

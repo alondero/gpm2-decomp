@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00534e70. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00534e70.
 
 #include <windows.h>
 

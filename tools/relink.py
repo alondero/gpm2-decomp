@@ -121,7 +121,11 @@ def write_coff(path, sections, symbols):
 
 def va_and_decoration(name):
     found = VA_DECORATED.search(name)
-    return (int(found.group(1), 16), found.group(2) or "") if found else (None, None)
+    if found:
+        return int(found.group(1), 16), found.group(2) or ""
+    va = match.symbol_va(name)
+    decoration = re.search(r"@\d+$", name)
+    return (va, decoration.group(0) if decoration else "") if va is not None else (None, None)
 
 
 def archive_objects(path):

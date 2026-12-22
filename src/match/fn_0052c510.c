@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x0052c510. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x0052c510.
 
 extern int DAT_0058ac3c[];
 extern int DAT_0058ac40[];
@@ -11,7 +11,7 @@ int FUN_0044ff50();
 int FUN_0052c4f0();
 void FUN_0044eb90();
 
-void FUN_0052c510(int apply,unsigned int flags)
+void FUN_0052c510(int apply, unsigned int flags)
 {
     struct {
         int slot;
@@ -30,7 +30,7 @@ void FUN_0052c510(int apply,unsigned int flags)
         DAT_0058ac3c[s.slot * 16] = DAT_00692f90[s.slot * 16];
         DAT_0058ac40[s.slot * 16] = DAT_00692f94[s.slot * 16];
         if (apply != 0) {
-            FUN_0044eb90(s.slot,flags < 1 ? 4 : 0);
+            FUN_0044eb90(s.slot, flags < 1 ? 4 : 0);
         }
     }
 }

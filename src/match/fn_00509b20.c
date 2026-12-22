@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00509b20. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00509b20.
 
 extern char DAT_0055d414;
 extern int DAT_0055d5cc;
@@ -28,7 +28,7 @@ int FUN_005079b0();
 void FUN_00509f70();
 void __fastcall FUN_0053a4e0(int value);
 int FUN_0053a290();
-__declspec(dllimport) int __stdcall CreateDialogParamA(int instance,int name,int owner,int proc,int param);
+__declspec(dllimport) int __stdcall CreateDialogParamA(int instance, int name, int owner, int proc, int param);
 __declspec(dllimport) int __stdcall DestroyWindow(int window);
 
 void FUN_00509b20(void)
@@ -55,8 +55,8 @@ void FUN_00509b20(void)
     DAT_0055d69c = 0;
     FUN_0053a4e0(DAT_0071b9a4);
     f.cb = (int)FUN_00507650;
-    DAT_0071b9a8 = CreateDialogParamA(0,0x6d,f.owner,f.cb,1);
-    f.rr = FUN_0053a290(*(int *)(f.state + 0x866),(int)&DAT_0054e800,(int)FUN_00507950,(int)FUN_005079b0,0);
+    DAT_0071b9a8 = CreateDialogParamA(0, 0x6d, f.owner, f.cb, 1);
+    f.rr = FUN_0053a290(*(int *)(f.state + 0x866), (int)&DAT_0054e800, (int)FUN_00507950, (int)FUN_005079b0, 0);
     DestroyWindow(DAT_0071b9a8);
     DAT_0071b98c = 0;
     DAT_0071b978 = 0;
@@ -65,7 +65,7 @@ void FUN_00509b20(void)
     DAT_0071b974 = 0;
     if (DAT_0055dc3c == 0xfb) {
         *(int *)(f.qq + 2) = DAT_0055dc38;
-        DAT_0057b2f6(f.qq,0);
+        DAT_0057b2f6(f.qq, 0);
         FUN_00450a70();
         DAT_00690a00 = 0x10;
         DAT_006973c0 = 3;

@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00518d50. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00518d50.
 
 extern unsigned char DAT_006b3d28;
 extern short DAT_0066d250;
@@ -21,7 +21,7 @@ void FUN_0040b0a0();
 void FUN_0046ef50();
 void FUN_00465780();
 
-#pragma pack(push,1)
+#pragma pack(push, 1)
 struct copy_record {
     char data[148];
 };
@@ -30,7 +30,7 @@ struct copy_record {
 extern struct copy_record DAT_0066d110;
 extern struct copy_record DAT_006ac440;
 
-void FUN_00518d50(int param_1,int param_2)
+void FUN_00518d50(int param_1, int param_2)
 {
     int pp;
 
@@ -54,7 +54,7 @@ void FUN_00518d50(int param_1,int param_2)
         DAT_0069ec0c[DAT_006dc7e0 * 3704] = 0;
         DAT_0069ec0d[DAT_006dc7e0 * 3704] = 3;
         DAT_0069ec0e[DAT_006dc7e0 * 3704]++;
-        FUN_0046ef50(DAT_006dc7e0,param_2);
+        FUN_0046ef50(DAT_006dc7e0, param_2);
         DAT_00645d02 = 7;
         FUN_00465780(4);
     } else {

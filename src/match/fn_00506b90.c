@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00506b90. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00506b90.
 
 struct Fun00506b90Copy {
     int words[6];
@@ -12,7 +12,7 @@ extern int DAT_0055d564[];
 extern int DAT_0055d5b0;
 int FUN_00506c40();
 
-void FUN_00506b90(int a,int flags,int source,int mode)
+void FUN_00506b90(int a, int flags, int source, int mode)
 {
     struct {
         int pp;
@@ -32,5 +32,5 @@ void FUN_00506b90(int a,int flags,int source,int mode)
         s.type = 3;
         flags |= 2;
     }
-    FUN_00506c40(s.type,1,a,flags,DAT_0055d530,0x84);
+    FUN_00506c40(s.type, 1, a, flags, DAT_0055d530, 0x84);
 }

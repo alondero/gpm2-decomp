@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00507f10. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00507f10.
 
 struct rec24 { int x[6]; };
 extern int DAT_0055dbb0[];

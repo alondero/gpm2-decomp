@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00526d10. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x00526d10.
 
 extern int DAT_00715090;
 extern int DAT_00717610;
@@ -32,11 +32,11 @@ void FUN_00526d10(void)
             DAT_00645fe2 = DAT_00645fe6[DAT_00646048];
             DAT_00645fe0 = 0;
             f.jj = FUN_0044ff50(-3);
-            FUN_00473090(f.jj,f.jj,1,1);
-            FUN_0044eb90(f.jj,0);
+            FUN_00473090(f.jj, f.jj, 1, 1);
+            FUN_0044eb90(f.jj, 0);
             f.jj = FUN_0044ff50(-2);
-            FUN_00473090(f.jj,f.jj,0,1);
-            FUN_0044eb90(f.jj,0);
+            FUN_00473090(f.jj, f.jj, 0, 1);
+            FUN_0044eb90(f.jj, 0);
             FUN_00526450(1);
         }
     } else {
@@ -47,8 +47,8 @@ void FUN_00526d10(void)
             DAT_00646048 = (short)DAT_00692f9c[DAT_00717610 * 16];
         }
         if ((DAT_00646048 + 0) != f.ii) {
-            FUN_00526b70(DAT_00646048,1);
-            FUN_00526b70(f.ii,1);
+            FUN_00526b70(DAT_00646048, 1);
+            FUN_00526b70(f.ii, 1);
         }
     }
 }

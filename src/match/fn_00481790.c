@@ -1,66 +1,21 @@
 // MATCH: exact
-// Oracle function at virtual address 0x00481790. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
-
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
-typedef unsigned int undefined3;
-typedef unsigned int undefined4;
-typedef unsigned char byte;
-typedef unsigned int uint3;
-typedef int int3;
-typedef double undefined8;
-typedef double longlong;
-typedef double ulonglong;
-typedef unsigned char uchar;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long ulong;
-typedef double float10;
-typedef char bool;
-typedef int code();
-#define true 1
-#define false 0
-#define CONCAT11(a, b) ((unsigned short)(((unsigned int)(unsigned char)(a) << 8) | (unsigned char)(b)))
-#define CONCAT12(a, b) (((unsigned int)(unsigned char)(a) << 16) | (unsigned short)(b))
-#define CONCAT13(a, b) (((unsigned int)(unsigned char)(a) << 24) | ((unsigned int)(b) & 0xffffff))
-#define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
-#define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
-#define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB21(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT14(x) ((unsigned int)(unsigned char)(x))
-#define ZEXT24(x) ((unsigned int)(unsigned short)(x))
-#define ZEXT12(x) ((unsigned short)(unsigned char)(x))
-#define SEXT14(x) ((int)(x))
-#define SEXT24(x) ((int)(x))
-#define SEXT12(x) ((short)(byte)(x))
-#define ROUND(x) ((int)(x))
-#define TRUNC(x) ((int)(x))
-#define NAN(x) 0
-#define halt_baddata() 0
+// Oracle function at virtual address 0x00481790.
 
 extern int DAT_00638ba8;
 extern unsigned char DAT_006510e0;
 int FUN_004816f0(void);
 int FUN_00481710(int param_1);
-int FUN_005131c0(int param_1,undefined4 param_2,undefined4 param_3);
+int FUN_005131c0(int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_005166c0(void);
 
 void FUN_00481790(void)
-
 {
-  
-  if (FUN_004816f0() != 0) {
-    FUN_005131c0((int)*(short *)((uint)(&DAT_006510e0)[0] * 0x606 - -0x24 + DAT_00638ba8),
-                 *(undefined1 *)((uint)DAT_006510e0 * 0x606 - -0x26 + DAT_00638ba8),1);
-    FUN_00481710(0);
-  }
-  else {
-    FUN_005166c0();
-  }
+    if (FUN_004816f0() != 0) {
+        FUN_005131c0((int)*(short *)((unsigned int)(&DAT_006510e0)[0] * 0x606 - -0x24 + DAT_00638ba8),
+            *(unsigned char *)((unsigned int)DAT_006510e0 * 0x606 - -0x26 + DAT_00638ba8), 1);
+        FUN_00481710(0);
+    }
+    else {
+        FUN_005166c0();
+    }
 }

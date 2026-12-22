@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x0049d640. Workflow: docs/MATCHING.md
+// Oracle function at virtual address 0x0049d640.
 // Local names chosen from the VC2 slot-ordering palette (pp mm jj ww gg tt)
 // so hash-bucket allocation matches the oracle layout.
 
