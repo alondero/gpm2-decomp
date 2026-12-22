@@ -219,7 +219,7 @@ class Decompiler:
         self.returns_value = False
         self.breaks, self.continues = [], []
         self.functions, self.imports = {}, {}
-        self.structs = set()
+        self.structs, self.fills = set(), False
         self.joined, self.labelled = None, set()
         self.return_size, self.commas, self.returns_struct = 4, False, False
 
@@ -244,7 +244,9 @@ class Decompiler:
     def read_reg(self, name):
         node = self.use(self.regs.get(FULL[name]))
         if name in ("ah", "bh", "ch", "dh"):
-            raise Unsupported("high byte register")
+            if node.op == "and" and is_const(node.a[1], 0xFFFF):
+                return Node("hibyte", node.a[0], v=True)
+            return Node("hibyte", node, v=False)
         if len(name) == 2 and node.op != "const":
             size = 1 if name.endswith("l") else 2
             if node.size == size and node.op == "load":
@@ -383,6 +385,8 @@ class Decompiler:
             name = "indirect"
         elif name is None:
             name = "FUN_%08x" % ins.target
+        if name == "memset" and ins.target is not None and any(other.m.startswith("rep stosd") for other in self.ins):
+            name = "FUN_%08x" % ins.target  # the name itself is taken by the inline version
         count = cleanup // 4
         arity = self.stdcall.get(name)
         if arity is None and name.startswith("FUN_") and cleanup == 0:
@@ -396,7 +400,7 @@ class Decompiler:
             count = len(self.pushes)
         if count > len(self.pushes):
             raise Unsupported("call pops more arguments than were pushed at 0x%08x" % ins.address)
-        arguments = [self.pushes.pop() for _ in range(count)]
+        arguments = [node for node in (self.pushes.pop() for _ in range(count)) if node.op != "half"]
         node = Node("call", *arguments, v=(name, pointer))
         if pointer is None:
             table = self.imports if not name.startswith("FUN_") else self.functions
@@ -434,7 +438,9 @@ class Decompiler:
         elif m in ("movsx", "movzx"):
             source = self.value(ops[1])
             size = ops[1][2] if ops[1][0] == "reg" else ops[1][6]
-            if ops[1][0] == "mem":
+            if FULL[ops[0][1]] != ops[0][1]:
+                self.regs[FULL[ops[0][1]]] = Node("raw", Node("load", *source.a, size=source.size, signed=m == "movsx") if source.op == "load" else source, size=2)
+            elif ops[1][0] == "mem":
                 source.signed = m == "movsx"
                 self.regs[FULL[ops[0][1]]] = source
             else:
@@ -445,6 +451,10 @@ class Decompiler:
         elif m in ("xor", "sub") and ops[0][0] == "reg" and ops[0] == ops[1]:
             zero = const(0)
             self.regs[FULL[ops[0][1]]] = zero if ops[0][2] == 4 else Node("raw", zero, size=ops[0][2])
+        elif m == "sub" and ops[0][:2] == ("reg", "esp") and ops[1][1] == 8 and self.ins[i + 1].text == "fstp qword ptr [esp]":
+            # One double argument fills two stack slots.
+            self.pushes += [self.pop_fp(out), Node("half")]
+            return i + 2
         elif m in ("add", "sub", "and", "or", "xor", "shl", "sar", "shr", "imul"):
             self.arithmetic(ins, out)
         elif m in ("inc", "dec"):
@@ -520,6 +530,13 @@ class Decompiler:
                 self.pushes.append(self.value(ops[0]))
         elif m == "call":
             return self.call(i, out)
+        elif m.startswith("rep stosd"):
+            count, value = self.use(self.regs.get("ecx")), self.use(self.regs.get("eax"))
+            if not is_const(count) or not is_const(value, 0):
+                raise Unsupported("variable fill")
+            out.append(Node("fill", self.use(self.regs.get("edi")), v=count.v * 4))
+        elif m in ("stosw", "stosb") and out and out[-1].op == "fill":
+            out[-1].v += 2 if m == "stosw" else 1
         elif m.startswith("rep movsd") or m in ("movsw", "movsb", "movsd"):
             self.string_move(ins, out)
         elif m.startswith("f"):
@@ -625,12 +642,18 @@ class Decompiler:
             self.fp.append(Node("neg", self.pop_fp(out)))
         elif m in ("fst", "fstp") and memory:
             address = self.address(memory)
-            out.append(Node("fassign", address, self.pop_fp(out), size=memory[6]))
+            statement = Node("fassign", address, self.pop_fp(out), size=memory[6])
+            if self.flags and self.flags[0] == "fcom" and self.flags[1] is statement.a[1]:
+                self.flags = ("fcom", statement, self.flags[2])
+                return i + 1
+            out.append(statement)
             if m == "fst":
                 self.fp.append(Node("fload", address, size=memory[6]))
         elif m in ("fcomp", "fcom") and memory:
             left = self.pop_fp(out)
             self.flags = ("fcom", left, Node("fload", self.address(memory), size=memory[6]))
+            if m == "fcom":
+                self.fp.append(left)
         elif m == "fcompp":
             left, right = self.pop_fp(out), self.pop_fp(out)
             self.flags = ("fcom", left, right)
@@ -695,6 +718,8 @@ class Decompiler:
             try:
                 while position < limit and not self.ins[position].m.startswith("j"):
                     position = self.execute(position, out)
+                    if self.at(position) in self.back_jumps:
+                        raise Unsupported("loop head")
                 if position >= limit or not self.is_jcc(position) or self.pushes != states[0][1]:
                     break
                 taken = self.jump_condition(self.ins[position])
@@ -794,6 +819,14 @@ class Decompiler:
                 i = self.execute(i, out)
         return out
 
+    def end_label(self, i, body):
+        """Label the end of a body whose closing jump, absorbed by the statement around it, is itself a target."""
+        address = self.at(i)
+        if address in self.targets and address not in self.labelled:
+            self.labelled.add(address)
+            body.append(Node("label", v=address))
+        return body
+
     def loop(self, i, back, out):
         """while, for(;;) and do-while loops whose first instruction is i."""
         saved = self.loops.get(i)
@@ -813,7 +846,7 @@ class Decompiler:
                 condition, body_start = found[0], found[2]
             else:
                 self.restore(state)
-            body = self.nested(body_start, back, self.at(finish), self.at(start))
+            body = self.end_label(back, self.nested(body_start, back, self.at(finish), self.at(start)))
             self.forget()
             out.append(Node("while", condition, v=body))
         if saved is None:
@@ -888,20 +921,21 @@ class Decompiler:
 
     def for_loop(self, i, test, back, out):
         head = i + 1
+        out += [Node("case", v=label) for label in self.case_at.pop(self.at(test), [])]
         saved = self.loops.get(head)
         self.loops[head] = back
         finish = back + 1
         self.forget()
         step = self.block(head, test)
         step = [node for node in step if node.op != "label"]
-        if any(node.op not in ("assign", "step", "call") for node in step):
+        if any(node.op not in ("assign", "fassign", "step", "call") for node in step):
             raise Unsupported("loop step with control flow at 0x%08x" % self.at(head))
         self.forget()
         condition, body_start = None, test
         found = self.leading_condition(test, back)
         if found is not None and self.reaches(self.at(finish), found[1]):
             condition, body_start = found[0], found[2]
-        body = self.nested(body_start, back, self.at(finish), self.at(head))
+        body = self.end_label(back, self.nested(body_start, back, self.at(finish), self.at(head)))
         self.forget()
         start = None
         if out and step and out[-1].op == "assign" and out[-1].v == "=" and step[-1].op in ("assign", "step") and alike(out[-1].a[0], step[-1].a[0]):
@@ -945,13 +979,15 @@ class Decompiler:
         held = (self.pushes, self.fp)
         clamp = self.clamp(condition, after, destination)
         if clamp is not None:
-            self.regs, self.joined = {"eax": clamp}, target
+            self.regs, self.joined = clamp, target
             return destination
         self.pushes, self.fp = [], []
         self.regs = {}
         then = self.block(after, destination - 1 if otherwise is not None else destination)
         left = self.regs.get("eax")
         self.forget()
+        if otherwise is not None:
+            self.end_label(destination - 1, then)
         other = None
         if otherwise is not None:
             other = self.block(destination, otherwise)
@@ -968,11 +1004,8 @@ class Decompiler:
         return otherwise if otherwise is not None else destination
 
     def clamp(self, condition, start, stop):
-        """`x < y ? x : y`: the jump skips only a load of eax, which already holds the other arm."""
-        old = self.regs.get("eax")
-        if old is None or old.op in ("ref", "raw") or stop - start > 6:
-            return None
-        if not any(value is old or alike(value, old) for value in condition.a):
+        """`x < y ? x : y`: the jump skips only a load of a register that already holds the other arm. Returns the registers."""
+        if stop - start > 6:
             return None
         state, trial, position = self.snapshot(), [], start
         try:
@@ -980,9 +1013,12 @@ class Decompiler:
                 position = self.execute(position, trial)
         except Unsupported:
             position = -1
-        new = self.regs.get("eax")
-        if position == stop and not trial and new is not None and new is not old and new.op != "ref" and self.pushes == state[1]:
-            return Node("ternary", negate(condition), old, new)
+        if position == stop and not trial and self.pushes == state[1] and self.ins[stop - 1].ops:
+            register = FULL.get(self.ins[stop - 1].ops[0][1])
+            old, new = state[0].get(register), self.regs.get(register)
+            if old is not None and new is not None and new is not old and old.op not in ("ref", "raw") and new.op != "ref" \
+                    and any(value is old or alike(value, old) for value in condition.a if isinstance(value, Node)):
+                return dict(state[0], **{register: Node("ternary", negate(condition), old, new)})
         self.restore(state)
         return None
 
@@ -998,12 +1034,14 @@ class Decompiler:
         slot = out[-1].a[0].v
         spot = ("mem", "ebp", None, 1, slot & 0xFFFFFFFF, False, 4)
         if spot not in self.ins[dispatch].ops:
-            return None
+            if self.ins[dispatch].m != "jmp" or sum(spot in ins.ops for ins in self.ins) != 1:
+                return None
         cases, default, last, explicit = {}, None, dispatch, set()
         unsigned = False
         seen, work = set(), [(dispatch, 0, None, None)]
         while work:
-            position, bias, compared, bound = work.pop()
+            position, bias, low, high = work.pop()
+            compared = bound = None
             while position < end and position not in seen:
                 ins = self.ins[position]
                 if ins.m in ("cmp", "sub", "dec", "inc", "add", "mov") and spot not in ins.ops:
@@ -1040,12 +1078,35 @@ class Decompiler:
                     inside = target >= dispatch and target < end and spot in self.ins[target].ops and self.ins[target].m in ("cmp", "sub", "dec")
                     if inside:
                         unsigned = unsigned or ins.m in UNSIGNED_JUMPS
-                        work.append((target, bias, None, None))
+                        if ins.m in ("jg", "ja"):
+                            work.append((target, bias, compared + 1, high))
+                            high = compared
+                        elif ins.m in ("jl", "jb"):
+                            work.append((target, bias, low, compared - 1))
+                            low = compared
+                        else:
+                            work.append((target, bias, low, high))
                     elif ins.m == "je":
                         cases[compared] = ins.target
                         explicit.add(compared)
-                    elif ins.m == "ja":
-                        default = ins.target
+                        low = compared + 1 if low == compared else low
+                    elif ins.m in ("ja", "jg"):
+                        default, high = ins.target, compared
+                    elif ins.m in ("jl", "jb"):
+                        unsigned = unsigned or ins.m == "jb"
+                        low = compared
+                    elif ins.m in ("jle", "jbe", "jge", "jae"):
+                        unsigned = unsigned or ins.m in ("jbe", "jae")
+                        first, final = (low, compared) if ins.m in ("jle", "jbe") else (compared, high)
+                        if first is None or final is None or final - first > 512:
+                            return None
+                        for value in range(first, final + 1):
+                            cases[value] = ins.target
+                            explicit.add(value)
+                        if ins.m in ("jle", "jbe"):
+                            low = compared + 1
+                        else:
+                            high = compared - 1
                     elif ins.m == "jmp":
                         default = ins.target
                     else:
@@ -1062,6 +1123,9 @@ class Decompiler:
         after = self.at(finish)
         # Tables sit between the dispatch and the code that follows it.
         if default is None:
+            return None
+        # The compiler's copy of the switch value is read by the dispatch code and nothing else.
+        if sum(spot in ins.ops for ins in self.ins) != 1 + sum(spot in self.ins[k].ops for k in seen):
             return None
         expression = out.pop().a[1]
         if unsigned:
@@ -1090,8 +1154,7 @@ class Decompiler:
         self.breaks.pop()
         self.continues.pop()
         if trailing:
-            body += [Node("break")] if body and body[-1].op != "break" else []
-            body += [Node("case", v="case %s:" % number(value)) for value in trailing] + [Node("break")]
+            body += [Node("case", v="case %s:" % number(value)) for value in trailing]
         for label in self.case_at.pop(self.at(body_end), []) if body_end != dispatch else []:
             body.append(Node("case", v=label))
             body.append(Node("break"))
@@ -1227,8 +1290,9 @@ class Writer:
             if offset == base:
                 self.params[base] += self.slots[offset]
         self.locals = {}
+        size = self.f.frame - sum(self.temps_size())
         for offset, kinds in self.slots.items():
-            if offset < 0:
+            if -size <= offset < 0 or (offset < 0 and offset in self.f.temps):
                 self.locals[offset] = self.pick(kinds) if kinds else None
         self.locals = dict(sorted(self.locals.items()))
         order = list(self.locals)
@@ -1262,6 +1326,8 @@ class Writer:
             if spot.v > 0:
                 base = 8 + (spot.v - 8) // 4 * 4
                 return ("param_%d" % ((spot.v - 4) // 4), self.params[base]) if spot.v == base else None
+            if spot.v not in self.locals:
+                return "((char *)&_f - %s)" % number(-spot.v - self.f.frame + sum(self.temps_size())), ("array", 0)
             return "%slocal_%x" % ("" if self.single() else "_f.", -spot.v), self.locals[spot.v]
         if spot.op == "addr":
             return "DAT_%08x" % spot.v, self.scalar_globals.get(spot.v, ("array", 0))
@@ -1444,6 +1510,10 @@ class Writer:
             return "(%s)%s" % (self.INTEGER[node.size], self.expr(node.a[0], 12)), 12
         if op == "zext":
             return "(unsigned %s)%s" % (self.INTEGER[node.size], self.expr(node.a[0], 12)), 12
+        if op == "hibyte":
+            if node.v:
+                return "(unsigned char)(((unsigned short)%s >> 8) & 0xff)" % self.expr(node.a[0], 12), 12
+            return "%s >> 8" % self.expr(node.a[0], 9), 9
         if op == "unsigned":
             return "(unsigned int)%s" % self.expr(node.a[0], 12), 12
         if op == "cast":
@@ -1497,7 +1567,9 @@ class Writer:
         if op == "lnot":
             return "!" + self.expr(node.a[0], 13), 12
         if op == "ternary":
-            k = self.choose(node, 3)
+            k = self.choose(node, 5 if self.clamped(node) else 3)
+            if k > 2:
+                return self.pinned_clamp(node, node.a[k - 2]), 1
             arms = [self.expr(node.a[1], 2), self.expr(node.a[2], 1)]
             if k == 1:
                 arms = ["(int)" + self.expr(arm, 12) for arm in node.a[1:]]
@@ -1508,11 +1580,29 @@ class Writer:
             return self.call(node), 14
         if op == "assign":
             return self.assignment(node), 0
+        if op == "fassign":
+            return "%s = %s" % (self.access(node, store=True), self.expr(node.a[1])), 0
         if op in ("step", "prestep"):
             text = self.access(Node("load", node.a[0], size=node.size), store=True)
             text = "(%s)" % text if text.startswith("*") else text
             return (text + node.v, 13) if op == "step" else (node.v + text, 12)
         raise Unsupported("expression `%s`" % op)
+
+    @staticmethod
+    def clamped(node):
+        """Whether a ternary picks one of the two values its condition compares."""
+        cond = node.a[0]
+        return cond.op == "cmp" and all(any(alike(arm, side) for side in cond.a) for arm in node.a[1:])
+
+    def pinned_clamp(self, node, pinned):
+        def text(operand, level):
+            inner = self.expr(operand, 13)
+            if alike(operand, pinned) and operand.op == "load" and not inner.startswith("("):
+                return "(&%s)[0]" % inner
+            return self.expr(operand, level)
+
+        cond, level = node.a[0], PRECEDENCE[node.a[0].v]
+        return "%s %s %s ? %s : %s" % (text(cond.a[0], level), cond.v, text(cond.a[1], level + 1), text(node.a[1], 2), text(node.a[2], 1))
 
     def compare(self, node):
         level = PRECEDENCE[node.v]
@@ -1570,6 +1660,9 @@ class Writer:
                 self.f.structs.add(node.v)
                 lines.append("%s*(struct block_%d *)%s = *(struct block_%d *)%s;" % (
                     pad, node.v, self.pointer(node.a[0]), node.v, self.pointer(node.a[1])))
+            elif op == "fill":
+                self.f.fills = True
+                lines.append("%smemset(%s, 0, %s);" % (pad, self.pointer(node.a[0]), number(node.v)))
             elif op == "receive":
                 lines.append("%s*(struct block_8 *)%s = %s;" % (pad, self.pointer(node.a[0]), self.expr(node.a[1])))
             elif op == "return":
@@ -1670,6 +1763,8 @@ class Writer:
             lines.append("extern %s DAT_%s;" % (self.type_name(*kind), name) if kind else "extern char DAT_%s[];" % name)
         for size in sorted(self.f.structs):
             lines.append("struct block_%d { char bytes[%d]; };" % (size, size))
+        if self.f.fills:
+            lines += ["void *memset(void *, int, unsigned int);", "#pragma intrinsic(memset)"]
         lines += self.prototypes()
         count = max([(base - 4) // 4 for base in self.params], default=0)
         convention = ""
