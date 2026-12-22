@@ -4,16 +4,16 @@
 #include "car.h"
 
 extern int unused_0;
-unsigned int FUN_00489a20(int param_1);
+unsigned int FUN_00489a20(int car);
 
-void FUN_00489940(int param_1)
+void FUN_00489940(int car)
 {
-    cars[param_1].fuel_capacity = FUN_00489a20(param_1);
-    if ((int)cars[param_1].fuel_capacity <
-        (int)((unsigned int)cars[param_1].fuel_to_add +
-        (int)cars[param_1].fuel_laps)) {
-        cars[param_1].fuel_laps =
-            cars[param_1].fuel_capacity;
-        cars[param_1].fuel_to_add = 0;
+    cars[car].fuel_capacity = FUN_00489a20(car);
+    if ((int)cars[car].fuel_capacity <
+        (int)((unsigned int)cars[car].fuel_to_add +
+        (int)cars[car].fuel_laps)) {
+        cars[car].fuel_laps =
+            cars[car].fuel_capacity;
+        cars[car].fuel_to_add = 0;
     }
 }

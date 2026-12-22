@@ -11,43 +11,43 @@ extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int frame_controls(int first, int last, unsigned int flags);
 
 void draw_build_facility_panel(void)
 {
     struct {
-        int jj;
-        int mm;
-        int local_14;
-        int local_10;
-        UINT local_c;
-        unsigned int local_8;
+        int text;
+        int text_2;
+        int y;
+        int facility;
+        UINT string_id;
+        unsigned int colour;
     } f;
 
-    f.local_10 = 0;
-    f.local_14 = 0x32;
-    f.local_c = 0x1cca;
+    f.facility = 0;
+    f.y = 0x32;
+    f.string_id = 0x1cca;
     frame_controls(2, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x1cd6, &text_buffer, 0xff);
-    f.mm = (int)&text_buffer;
-    draw_panel_text(f.mm, 0x14, 0x1e, 0, 0xdc);
-    for (; f.local_10 < 6; f.local_10 = f.local_10 + 1) {
-        if (teams[player_team].facility_state[f.local_10] == 0) {
-            if (f.local_10 == page_choice_1) {
-                f.local_8 = 0xdc;
+    f.text_2 = (int)&text_buffer;
+    draw_panel_text(f.text_2, 0x14, 0x1e, 0, 0xdc);
+    for (; f.facility < 6; f.facility = f.facility + 1) {
+        if (teams[player_team].facility_state[f.facility] == 0) {
+            if (f.facility == page_choice_1) {
+                f.colour = 0xdc;
             }
             else {
-                f.local_8 = 0xb;
+                f.colour = 0xb;
             }
-            LoadStringA(app_instance, f.local_c, &text_buffer, 0xff);
-            f.jj = (int)&text_buffer;
-            draw_panel_text(f.jj, 0x14, f.local_14, 0, f.local_8);
-            f.local_14 = f.local_14 + 0x12;
+            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
+            f.text = (int)&text_buffer;
+            draw_panel_text(f.text, 0x14, f.y, 0, f.colour);
+            f.y = f.y + 0x12;
         }
-        f.local_c = f.local_c + 1;
+        f.string_id = f.string_id + 1;
     }
-    if (f.local_14 == 0x32) {
+    if (f.y == 0x32) {
         page_choice_2 = 1;
     }
 }

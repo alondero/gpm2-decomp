@@ -8,21 +8,21 @@ extern int app_instance;
 void update_race_panel(int mask, int now);
 void draw_text();
 void redraw_text();
-void show_area(int a1, int a2, int a3, int a4);
+void show_area(int x, int y, int width, int height);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
 void FUN_00512ff0(int object)
 {
-    int pp;
+    int text;
 
     LoadStringA(app_instance, object + 0x44c, text_buffer, 0xff);
-    pp = (int)text_buffer;
+    text = (int)text_buffer;
     text_colour = 0xb;
     if (session_type == 2) {
         update_race_panel(0x200, 0);
-        draw_text(pp, 0x23, 0x1b6, 0);
+        draw_text(text, 0x23, 0x1b6, 0);
     } else {
-        redraw_text(pp, 0x23, 0x1b6, 0x87, 0);
+        redraw_text(text, 0x23, 0x1b6, 0x87, 0);
     }
     show_area(0x23, 0x1b6, 0x87, 0x10);
 }

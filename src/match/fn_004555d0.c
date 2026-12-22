@@ -14,13 +14,13 @@ extern char text_colour;
 extern int app_instance;
 extern char DAT_00717810;
 int draw_text();
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int text_width(int param_1, unsigned int param_2);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int text_width(int text, unsigned int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int strcpy();
 
-void FUN_004555d0(int param_1, int param_2, int param_3, int param_4, int param_5)
+void draw_department_bar(int department, int x, int y, int redraw, int label)
 {
     struct {
         int cache;
@@ -30,37 +30,37 @@ void FUN_004555d0(int param_1, int param_2, int param_3, int param_4, int param_
 
     f.saved = (int)text_colour;
     text_colour = 0xb;
-    if (param_5 != 0) {
+    if (label != 0) {
         LoadStringA(app_instance, 0x3b05, &text_buffer, 0xff);
         f.cache = (int)&text_buffer;
         strcpy(f.text, f.cache);
-        draw_text(f.text, param_2 - (text_width(f.text, 0) + 0x19), param_3 + 3, 0);
+        draw_text(f.text, x - (text_width(f.text, 0) + 0x19), y + 3, 0);
     }
     if (player_team == page_choice_1) {
-        switch (param_1) {
+        switch (department) {
         case 0:
-            draw_bar(param_2 + 2, param_3 + 1, 0x50, 0x10,
+            draw_bar(x + 2, y + 1, 0x50, 0x10,
                 teams[player_team].design.available,
                 teams[player_team].design.capacity, 4);
             break;
         case 1:
-            draw_bar(param_2 + 2, param_3 + 1, 0x50, 0x10,
+            draw_bar(x + 2, y + 1, 0x50, 0x10,
                 teams[player_team].engineering.available,
                 teams[player_team].engineering.capacity, 4);
             break;
         case 2:
-            draw_bar(param_2 + 2, param_3 + 1, 0x50, 0x10,
+            draw_bar(x + 2, y + 1, 0x50, 0x10,
                 teams[player_team].mechanics.available,
                 teams[player_team].mechanics.capacity, 4);
             break;
         }
     }
     else {
-        draw_bar(param_2 + 2, param_3 + 1, 0x50, 0x10, 100, 100, 4);
-        draw_centred_text(&DAT_00717810, param_2 + 0x2d, param_3 + 3, 0);
+        draw_bar(x + 2, y + 1, 0x50, 0x10, 100, 100, 4);
+        draw_centred_text(&DAT_00717810, x + 0x2d, y + 3, 0);
     }
-    if (param_4 != 0) {
-        show_area(param_2, param_3, 0x55, 0x21);
+    if (redraw != 0) {
+        show_area(x, y, 0x55, 0x21);
     }
     text_colour = (unsigned char)f.saved;
 }

@@ -11,15 +11,15 @@ extern unsigned int control_count;
 extern unsigned char DAT_00717e60;
 extern unsigned char DAT_00717e64;
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int show_page(unsigned int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int show_page(unsigned int flags);
 int add_icon_bar(void);
-unsigned int FUN_00464e40(unsigned int param_1);
+unsigned int FUN_00464e40(unsigned int team);
 int draw_acquire_technology_page(void);
 int acquire_technology_page_action(void);
-int show_advice_panel(int param_1);
+int show_advice_panel(int advice);
 
 void show_acquire_technology_page(void)
 {

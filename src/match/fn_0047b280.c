@@ -24,34 +24,34 @@ extern char DAT_00717f90;
 extern char DAT_00717fe8;
 extern char DAT_00718040;
 extern char DAT_00718098;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_buttons(unsigned char param_1);
-int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int show_panel(unsigned char param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int find_control(int param_1);
-int disable_control(int param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_buttons(unsigned char buttons);
+int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int show_panel(unsigned char flags);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int find_control(int value);
+int disable_control(int control);
 int draw_sponsor_offers_panel(void);
 int sponsor_offers_panel_action(void);
-unsigned int FUN_0047e350(int param_1, unsigned int param_2);
-unsigned int FUN_0047e590(int param_1, int param_2, int param_3);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+unsigned int FUN_0047e350(int team, unsigned int param_2);
+unsigned int FUN_0047e590(int team, int param_2, int param_3);
+int restore_area(int x, int y, int width, int height);
 
 void show_sponsor_offers_panel(void)
 {
     struct frame {
-        int ss;
-        int ff;
-        unsigned int vv;
-        int local_50;
+        int title;
+        int text;
+        unsigned int title_2;
+        int i;
         unsigned int local_4c [16];
         int local_c;
-        int local_8;
+        int count;
     } f;
 
-    f.local_50 = 0;
-    f.local_8 = 0;
+    f.i = 0;
+    f.count = 0;
     f.local_4c[0] = 0x31;
     f.local_4c[1] = 0x32;
     f.local_4c[2] = 0x33;
@@ -68,19 +68,19 @@ void show_sponsor_offers_panel(void)
     f.local_4c[0xd] = 0x79;
     f.local_4c[0xe] = 0x75;
     f.local_4c[0xf] = 0x69;
-    for (f.local_50 = 0; f.local_50 < 10; f.local_50 = f.local_50 + 1) {
-        (&DAT_0067dc30)[f.local_50] = 0xff;
+    for (f.i = 0; f.i < 10; f.i = f.i + 1) {
+        (&DAT_0067dc30)[f.i] = 0xff;
     }
-    for (f.local_50 = 0; f.local_50 < 0x1a; f.local_50 = f.local_50 + 1) {
-        if (FUN_0047e350((int)player_team, f.local_50, 1) == 1) {
-            *(unsigned int *)(&DAT_0067dc40 + f.local_8 * 4) =
-                FUN_0047e590((int)player_team, f.local_50, page_choice_3);
-            if (*(int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + f.local_50 * 0x1a) * 4) == 0) {
+    for (f.i = 0; f.i < 0x1a; f.i = f.i + 1) {
+        if (FUN_0047e350((int)player_team, f.i, 1) == 1) {
+            *(unsigned int *)(&DAT_0067dc40 + f.count * 4) =
+                FUN_0047e590((int)player_team, f.i, page_choice_3);
+            if (*(int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + f.i * 0x1a) * 4) == 0) {
                 f.local_c = 4;
             }
             else {
-                f.local_c = (int)((unsigned int)teams[player_team].sponsor_interest[f.local_50] << 4)
-                    / *(int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + f.local_50 * 0x1a) * 4);
+                f.local_c = (int)((unsigned int)teams[player_team].sponsor_interest[f.i] << 4)
+                    / *(int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + f.i * 0x1a) * 4);
             }
             if (f.local_c < 4) {
                 f.local_c = 4;
@@ -91,22 +91,22 @@ void show_sponsor_offers_panel(void)
             f.local_c >>= 1;
             f.local_c <<= 1;
             f.local_c = 0x14 - f.local_c;
-            (&DAT_0067dc10)[f.local_8] = (unsigned char)f.local_c;
-            *(int *)(&DAT_0067dc40 + f.local_8 * 4) = *(int *)(&DAT_0067dc40 + f.local_8 * 4) * f.local_c;
-            *(unsigned int *)(&DAT_0067dc40 + f.local_8 * 4) = *(unsigned int *)(&DAT_0067dc40 + f.local_8 * 4) >> 4;
-            if (1000 < *(unsigned int *)(&DAT_0067dc40 + f.local_8 * 4)) {
-                (&DAT_0067dc30)[f.local_8] = (unsigned char)f.local_50;
-                f.local_8 = f.local_8 + 1;
-                if (f.local_8 == 10) break;
+            (&DAT_0067dc10)[f.count] = (unsigned char)f.local_c;
+            *(int *)(&DAT_0067dc40 + f.count * 4) = *(int *)(&DAT_0067dc40 + f.count * 4) * f.local_c;
+            *(unsigned int *)(&DAT_0067dc40 + f.count * 4) = *(unsigned int *)(&DAT_0067dc40 + f.count * 4) >> 4;
+            if (1000 < *(unsigned int *)(&DAT_0067dc40 + f.count * 4)) {
+                (&DAT_0067dc30)[f.count] = (unsigned char)f.i;
+                f.count = f.count + 1;
+                if (f.count == 10) break;
             }
         }
     }
-    if (f.local_8 == 0) {
+    if (f.count == 0) {
         LoadStringA(app_instance, 0x1ef1, &title_buffer, 0xff);
-        f.vv = (int)&title_buffer;
+        f.title_2 = (int)&title_buffer;
         LoadStringA(app_instance, 0x1f72, &text_buffer, 0xff);
-        f.ff = (int)&text_buffer;
-        show_message(main_window, f.ff, f.vv, 0);
+        f.text = (int)&text_buffer;
+        show_message(main_window, f.text, f.title_2, 0);
         disable_control(find_control(page_choice_3));
         restore_area(*(unsigned int *)(&DAT_00717f90 + page_choice_3 * 4),
             *(unsigned int *)(&DAT_00717fe8 + page_choice_3 * 4),
@@ -120,12 +120,12 @@ void show_sponsor_offers_panel(void)
     else {
         DAT_0067dc25 = 0;
         LoadStringA(app_instance, 0x18a6, &text_buffer, 0xff);
-        f.ss = (int)&text_buffer;
-        open_panel(f.ss, 0x140, 0x180, 4, draw_sponsor_offers_panel, sponsor_offers_panel_action);
+        f.title = (int)&text_buffer;
+        open_panel(f.title, 0x140, 0x180, 4, draw_sponsor_offers_panel, sponsor_offers_panel_action);
         add_panel_buttons(2);
-        for (f.local_50 = 0; f.local_50 < 10; f.local_50 = f.local_50 + 1) {
-            add_panel_hotspot((&DAT_0067dc30)[f.local_50], 0x12, f.local_50 * 0x12 + 0x32, panel_width - 0x24, 0x12);
-            panel_controls[panel_control_count - 1].key = f.local_4c[f.local_50];
+        for (f.i = 0; f.i < 10; f.i = f.i + 1) {
+            add_panel_hotspot((&DAT_0067dc30)[f.i], 0x12, f.i * 0x12 + 0x32, panel_width - 0x24, 0x12);
+            panel_controls[panel_control_count - 1].key = f.local_4c[f.i];
         }
         show_panel(0);
     }

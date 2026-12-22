@@ -9,20 +9,20 @@ extern short player_team;
 
 void FUN_00473900(char param_1)
 {
-    int local_c;
-    int local_8;
+    int i;
+    int loan_remaining;
 
     if (param_1 == 0) {
         teams[player_team].loan_remaining =
             *(int *)((int)&DAT_0069f500 + player_team * 0xe78) +
             *(int *)((int)&DAT_0069f4e4 + player_team * 0xe78);
         teams[player_team].loan_interest = 0;
-        local_8 = teams[player_team].loan_remaining;
-        for (local_c = 0; local_c < 0x20; local_c = local_c + 1) {
+        loan_remaining = teams[player_team].loan_remaining;
+        for (i = 0; i < 0x20; i = i + 1) {
             teams[player_team].loan_interest =
                 teams[player_team].loan_interest +
-                (int)((unsigned int)teams[player_team].loan_rate * local_8) / 0x640;
-            local_8 = local_8 - local_8 / 0x20;
+                (int)((unsigned int)teams[player_team].loan_rate * loan_remaining) / 0x640;
+            loan_remaining = loan_remaining - loan_remaining / 0x20;
         }
         teams[player_team].field_9c4 =
             teams[player_team].loan_interest +
@@ -41,17 +41,17 @@ void FUN_00473900(char param_1)
             *(int *)((int)&DAT_0069f500 + player_team * 0xe78) -
             teams[player_team].loan_repay;
         teams[player_team].loan_interest = 0;
-        local_8 = teams[player_team].loan_remaining;
+        loan_remaining = teams[player_team].loan_remaining;
         if (teams[player_team].loan_remaining == 0) {
             teams[player_team].loan_rate = 10;
             teams[player_team].loan_races_left = 0;
             teams[player_team].loan = 0;
         }
-        for (local_c = 0; local_c < 0x20; local_c = local_c + 1) {
+        for (i = 0; i < 0x20; i = i + 1) {
             teams[player_team].loan_interest =
                 teams[player_team].loan_interest +
-                (int)((unsigned int)teams[player_team].loan_rate * local_8) / 0x640;
-            local_8 = local_8 - local_8 / 0x20;
+                (int)((unsigned int)teams[player_team].loan_rate * loan_remaining) / 0x640;
+            loan_remaining = loan_remaining - loan_remaining / 0x20;
         }
         teams[player_team].field_9c4 =
             teams[player_team].loan_interest +

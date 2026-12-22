@@ -6,11 +6,11 @@
 
 typedef struct { unsigned int values[4]; } rectangle_004129e0;
 extern rectangle_004129e0 DAT_006b7600;
-unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
+unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
 
-void FUN_004129e0(unsigned int param_1, unsigned int *param_2, unsigned int param_3)
+void FUN_004129e0(unsigned int name, unsigned int *param_2, unsigned int param_3)
 {
     DAT_006b7600 = *(rectangle_004129e0 *)param_2;
-    load_page_picture(param_1, 0, 0, 0x280, 0x1cc, param_3 | 0x200);
+    load_page_picture(name, 0, 0, 0x280, 0x1cc, param_3 | 0x200);
     return;
 }

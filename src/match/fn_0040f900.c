@@ -13,8 +13,8 @@ extern unsigned int framebuffer;
 extern char s_c__gpm2_work_map_d_dat_00715a00[];
 extern char s_c__gpm2_work_new3_allcols_pcx_007159c0[];
 extern char s_c__gpm2_work_new3_mapcols_pcx_007159e0[];
-unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3);
-int load_backdrop(char *param_1, unsigned int param_2);
+unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
+int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
 int memset();
 int sprintf();
@@ -22,32 +22,32 @@ int sprintf();
 void FUN_0040f900(void)
 {
     unsigned char tt;
-    unsigned int qq;
-    int aa;
-    unsigned char *gg;
-    unsigned char ww [256];
-    unsigned char jj [256];
-    unsigned char *mm;
-    char pp [100];
+    unsigned int j;
+    int i;
+    unsigned char *the_screen;
+    unsigned char buffer [256];
+    unsigned char the_buffer [256];
+    unsigned char *saved_o;
+    char other_name [100];
 
-    gg = framebuffer;
-    mm = saved_screen;
+    the_screen = framebuffer;
+    saved_o = saved_screen;
     load_backdrop(s_c__gpm2_work_new3_allcols_pcx_007159c0, 0);
     save_screen();
     load_backdrop(s_c__gpm2_work_new3_mapcols_pcx_007159e0, 0);
-    for (aa = 0; aa < 0xc; aa = aa + 1) {
-        memset(ww, 0xe, 0x100);
-        memset(jj, 0, 0x100);
-        for (qq = 0; qq < 0x280; qq = qq + 1) {
-            tt = *mm;
-            if (jj[tt] == 0) {
-                ww[tt] = *gg;
-                jj[tt] = 1;
+    for (i = 0; i < 0xc; i = i + 1) {
+        memset(buffer, 0xe, 0x100);
+        memset(the_buffer, 0, 0x100);
+        for (j = 0; j < 0x280; j = j + 1) {
+            tt = *saved_o;
+            if (the_buffer[tt] == 0) {
+                buffer[tt] = *the_screen;
+                the_buffer[tt] = 1;
             }
-            mm = mm + 1;
-            gg = gg + 1;
+            saved_o = saved_o + 1;
+            the_screen = the_screen + 1;
         }
-        sprintf(pp, s_c__gpm2_work_map_d_dat_00715a00, aa);
-        save_file(pp, ww, 0x100);
+        sprintf(other_name, s_c__gpm2_work_map_d_dat_00715a00, i);
+        save_file(other_name, buffer, 0x100);
     }
 }

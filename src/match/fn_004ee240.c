@@ -10,13 +10,13 @@ unsigned int FUN_004ee7d0(LPVOID param_1, int param_2);
 
 int FUN_004ee240(void)
 {
-    int iVar1;
+    int result;
     int local_14 [4];
 
     _llseek(DAT_005b03e4, *(LONG *)(DAT_0071b1cc + 0x50), 0);
-    iVar1 = FUN_004ee7d0(local_14, 0x10);
-    if (iVar1 < 0) {
-        return iVar1;
+    result = FUN_004ee7d0(local_14, 0x10);
+    if (result < 0) {
+        return result;
     }
     *(int *)(DAT_0071b1cc + 0x54) = *(int *)(DAT_0071b1cc + 0x50) + local_14[0];
     return 0;

@@ -3,7 +3,7 @@
 
 extern short page_context;
 extern int DAT_006b7420;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int load_team_drivers_page(void);
 int show_staff_page(void);
 int next_event(void);

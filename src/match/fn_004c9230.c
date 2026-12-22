@@ -10,7 +10,7 @@ extern char DAT_0069eed0[];
 extern char DAT_0069f050[];
 extern int rand();
 
-void FUN_004c9230(int param_1, int param_2)
+void FUN_004c9230(int team, int last_position)
 {
 #pragma pack(push, 1)
     struct {
@@ -24,7 +24,7 @@ void FUN_004c9230(int param_1, int param_2)
         int local_10;
         int local_c;
         int local_8;
-        int local_4;
+        int i;
     } _f;
 #pragma pack(pop)
 
@@ -37,41 +37,41 @@ void FUN_004c9230(int param_1, int param_2)
     _f.local_10 = -1;
     _f.local_c = -1;
     _f.local_8 = -1;
-    if (param_2 < 3) {
-        teams[param_1].line_share[0].overall = 0x28;
+    if (last_position < 3) {
+        teams[team].line_share[0].overall = 0x28;
     }
     else {
-        if (param_2 < 6) {
-            teams[param_1].line_share[0].overall = 0x19;
+        if (last_position < 6) {
+            teams[team].line_share[0].overall = 0x19;
         }
         else {
-            if (param_2 < 0xb) {
-                teams[param_1].line_share[0].overall = 0xa;
+            if (last_position < 0xb) {
+                teams[team].line_share[0].overall = 0xa;
             }
             else {
-                ((short (*)[1852])DAT_0069ee9c)[param_1][0] = 0;
+                ((short (*)[1852])DAT_0069ee9c)[team][0] = 0;
             }
         }
     }
-    teams[param_1].line_share[0].overall = teams[(&param_1)[0]].line_share[0].overall + rand() * 5 / 0x7fff;
-    teams[param_1].line_share[1].overall = teams[param_1].line_share[0].overall;
-    teams[param_1].line_share[2].overall = teams[param_1].line_share[0].overall;
-    for (_f.local_4 = 0; teams[param_1].line_share[0].active_lines > _f.local_4; _f.local_4++) {
-        _f.local_2c = *(int *)((char *)&_f.local_28 + _f.local_4 * 4);
-        if (_f.local_2c == -1 || *(unsigned char *)(DAT_0069f050 + _f.local_2c + param_1 * 0xe78) >= 0x32) {
-            _f.local_2c = teams[param_1].line_share[0].active_lines * rand() / 0x7fff;
+    teams[team].line_share[0].overall = teams[(&team)[0]].line_share[0].overall + rand() * 5 / 0x7fff;
+    teams[team].line_share[1].overall = teams[team].line_share[0].overall;
+    teams[team].line_share[2].overall = teams[team].line_share[0].overall;
+    for (_f.i = 0; teams[team].line_share[0].active_lines > _f.i; _f.i++) {
+        _f.local_2c = *(int *)((char *)&_f.local_28 + _f.i * 4);
+        if (_f.local_2c == -1 || *(unsigned char *)(DAT_0069f050 + _f.local_2c + team * 0xe78) >= 0x32) {
+            _f.local_2c = teams[team].line_share[0].active_lines * rand() / 0x7fff;
         }
-        if (*(unsigned char *)(DAT_0069f050 + _f.local_2c + param_1 * 0xe78) < 0x64) {
-            ((short *)(DAT_0069eea0 + param_1 * 0xe78))[_f.local_2c] = 0x64;
-            ((short *)(DAT_0069eeb8 + param_1 * 0xe78))[_f.local_2c] = 0x64;
-            ((short *)(DAT_0069eed0 + param_1 * 0xe78))[_f.local_2c] = 0x64;
+        if (*(unsigned char *)(DAT_0069f050 + _f.local_2c + team * 0xe78) < 0x64) {
+            ((short *)(DAT_0069eea0 + team * 0xe78))[_f.local_2c] = 0x64;
+            ((short *)(DAT_0069eeb8 + team * 0xe78))[_f.local_2c] = 0x64;
+            ((short *)(DAT_0069eed0 + team * 0xe78))[_f.local_2c] = 0x64;
             break;
         }
         _f.local_2c = -2;
     }
     if (_f.local_2c == -2) {
-        teams[param_1].line_share[2].overall = 0;
-        teams[param_1].line_share[1].overall = teams[param_1].line_share[2].overall;
-        teams[param_1].line_share[0].overall = teams[param_1].line_share[1].overall;
+        teams[team].line_share[2].overall = 0;
+        teams[team].line_share[1].overall = teams[team].line_share[2].overall;
+        teams[team].line_share[0].overall = teams[team].line_share[1].overall;
     }
 }

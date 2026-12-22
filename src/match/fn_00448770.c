@@ -7,15 +7,15 @@ extern unsigned char DAT_00647457;
 extern unsigned int DAT_00697434;
 extern unsigned char DAT_00715080;
 extern char s_dumgame_pcx_00717350[];
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int no_key_action(void);
 int show_main_page(void);
-int load_backdrop(char *param_1, unsigned int param_2);
+int load_backdrop(char *name, unsigned int flags);
 int FUN_0042bf40(void);
 int start_time_limit(void);
-int update_race_panel(unsigned int param_1, unsigned int param_2);
+int update_race_panel(unsigned int mask, unsigned int now);
 int resume_race_clock(void);
-int fade_to_black(code *param_1);
+int fade_to_black(code *callback);
 
 void team_to_play_panel_action(void)
 {

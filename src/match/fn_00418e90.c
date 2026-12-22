@@ -3,17 +3,17 @@
 
 #include "driver.h"
 
-int contract_value(int param_1)
+int contract_value(int driver)
 {
-    int local_8;
+    int salary;
 
-    if (drivers[param_1].contract_races == drivers[param_1].contract_races_left) {
-        local_8 = drivers[param_1].salary;
+    if (drivers[driver].contract_races == drivers[driver].contract_races_left) {
+        salary = drivers[driver].salary;
     }
     else {
-        local_8 = (drivers[param_1].salary /
-            (unsigned int)drivers[param_1].contract_races) *
-            (unsigned int)drivers[param_1].contract_races_left;
+        salary = (drivers[driver].salary /
+            (unsigned int)drivers[driver].contract_races) *
+            (unsigned int)drivers[driver].contract_races_left;
     }
-    return local_8;
+    return salary;
 }

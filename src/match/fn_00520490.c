@@ -7,12 +7,12 @@
 
 extern unsigned int DAT_00638ba8;
 
-void FUN_00520490(unsigned int param_1, int param_2)
+void FUN_00520490(unsigned int param_1, int car)
 {
 #pragma pack(push, 1)
     struct {
         int bVar1;
-        int local_80;
+        int sample;
         int aiStack_7c [5];
         int aiStack_68 [5];
         int aiStack_54 [5];
@@ -22,37 +22,37 @@ void FUN_00520490(unsigned int param_1, int param_2)
     } _f;
 #pragma pack(pop)
 
-    for (_f.local_80 = 0; _f.local_80 < 5; _f.local_80 = _f.local_80 + 1) {
-        _f.aiStack_7c[_f.local_80] = 0;
-        _f.aiStack_68[_f.local_80] = 0;
-        _f.aiStack_54[_f.local_80] = 0;
-        _f.aiStack_40[_f.local_80] = 0;
-        _f.aiStack_2c[_f.local_80] = 0;
-        _f.aiStack_18[_f.local_80] = 0;
+    for (_f.sample = 0; _f.sample < 5; _f.sample = _f.sample + 1) {
+        _f.aiStack_7c[_f.sample] = 0;
+        _f.aiStack_68[_f.sample] = 0;
+        _f.aiStack_54[_f.sample] = 0;
+        _f.aiStack_40[_f.sample] = 0;
+        _f.aiStack_2c[_f.sample] = 0;
+        _f.aiStack_18[_f.sample] = 0;
     }
-    for (_f.local_80 = 0; _f.local_80 < 0x118; _f.local_80 = _f.local_80 + 1) {
-        if ((0 < cars[param_2].best_speed[_f.local_80]) &&
-            (0 < cars[param_2].lap_speed[_f.local_80])) {
-            _f.bVar1 = cars[param_2].best_zone[_f.local_80];
+    for (_f.sample = 0; _f.sample < 0x118; _f.sample = _f.sample + 1) {
+        if ((0 < cars[car].best_speed[_f.sample]) &&
+            (0 < cars[car].lap_speed[_f.sample])) {
+            _f.bVar1 = cars[car].best_zone[_f.sample];
             _f.aiStack_7c[_f.bVar1] =
-                _f.aiStack_7c[_f.bVar1] + (int)*(unsigned char *)((char *)(param_2 * 0x606 + DAT_00638ba8 + 0x19a) + _f.local_80);
+                _f.aiStack_7c[_f.bVar1] + (int)*(unsigned char *)((char *)(car * 0x606 + DAT_00638ba8 + 0x19a) + _f.sample);
             _f.aiStack_54[_f.bVar1] = _f.aiStack_54[_f.bVar1] + 1;
-            _f.bVar1 = cars[param_2].lap_zone[_f.local_80];
+            _f.bVar1 = cars[car].lap_zone[_f.sample];
             _f.aiStack_68[_f.bVar1] =
-                _f.aiStack_68[_f.bVar1] + (int)*(unsigned char *)((char *)(param_2 * 0x606 + DAT_00638ba8 + 0x82) + _f.local_80);
+                _f.aiStack_68[_f.bVar1] + (int)*(unsigned char *)((char *)(car * 0x606 + DAT_00638ba8 + 0x82) + _f.sample);
             _f.aiStack_40[_f.bVar1] = _f.aiStack_40[_f.bVar1] + 1;
         }
     }
-    for (_f.local_80 = 0; _f.local_80 < 5; _f.local_80 = _f.local_80 + 1) {
-        if (0 < _f.aiStack_54[_f.local_80]) {
-            _f.aiStack_2c[_f.local_80] = _f.aiStack_7c[_f.local_80] / _f.aiStack_54[_f.local_80];
+    for (_f.sample = 0; _f.sample < 5; _f.sample = _f.sample + 1) {
+        if (0 < _f.aiStack_54[_f.sample]) {
+            _f.aiStack_2c[_f.sample] = _f.aiStack_7c[_f.sample] / _f.aiStack_54[_f.sample];
         }
-        if (0 < _f.aiStack_40[_f.local_80]) {
-            _f.aiStack_18[_f.local_80] = _f.aiStack_68[_f.local_80] / _f.aiStack_40[_f.local_80];
+        if (0 < _f.aiStack_40[_f.sample]) {
+            _f.aiStack_18[_f.sample] = _f.aiStack_68[_f.sample] / _f.aiStack_40[_f.sample];
         }
     }
-    for (_f.local_80 = 0x109; _f.local_80 < 0x10e; _f.local_80 = _f.local_80 + 1) {
-        cars[param_2].lap_zone[_f.local_80] = _f.aiStack_18[_f.local_80 - 0x109];
-        cars[param_2].best_zone[_f.local_80] = _f.aiStack_2c[_f.local_80 - 0x109];
+    for (_f.sample = 0x109; _f.sample < 0x10e; _f.sample = _f.sample + 1) {
+        cars[car].lap_zone[_f.sample] = _f.aiStack_18[_f.sample - 0x109];
+        cars[car].best_zone[_f.sample] = _f.aiStack_2c[_f.sample - 0x109];
     }
 }

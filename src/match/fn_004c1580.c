@@ -3,19 +3,19 @@
 
 #include "staff.h"
 
-int FUN_004c1580(int param_1)
+int FUN_004c1580(int mechanic)
 {
-    int local_c;
-    int local_8;
+    int the_assistant;
+    int result;
 
-    local_c = 0;
-    if ((param_1 < 0) || (param_1 >= 0x20)) {
-        param_1 = 0;
+    the_assistant = 0;
+    if ((mechanic < 0) || (mechanic >= 0x20)) {
+        mechanic = 0;
     }
-    local_8 = (char)mechanics[param_1].ability * 0x32;
-    for (; local_c < 5; local_c = local_c + 1) {
-        local_8 = local_8 + (int)mechanics[param_1].assistants[local_c] *
-            (local_c + 1) * 0x14;
+    result = (char)mechanics[mechanic].ability * 0x32;
+    for (; the_assistant < 5; the_assistant = the_assistant + 1) {
+        result = result + (int)mechanics[mechanic].assistants[the_assistant] *
+            (the_assistant + 1) * 0x14;
     }
-    return local_8;
+    return result;
 }

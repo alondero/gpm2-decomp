@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-void FUN_0043bb90(LPCSTR param_1)
+void FUN_0043bb90(LPCSTR name)
 {
     struct {
         unsigned int loop;
@@ -12,7 +12,7 @@ void FUN_0043bb90(LPCSTR param_1)
         HFILE handle;
     } f;
 
-    f.handle = _lopen(param_1, 0);
+    f.handle = _lopen(name, 0);
     _lread(f.handle, f.bytes, 0x100);
     _lclose(f.handle);
     for (f.loop = 0; f.loop < 0x100; f.loop = f.loop + 1) {
@@ -20,7 +20,7 @@ void FUN_0043bb90(LPCSTR param_1)
             f.bytes[f.loop] = 0x12;
         }
     }
-    f.handle = _lcreat(param_1, 0);
+    f.handle = _lcreat(name, 0);
     _lwrite(f.handle, (LPCCH)f.bytes, 0x100);
     _lclose(f.handle);
 }

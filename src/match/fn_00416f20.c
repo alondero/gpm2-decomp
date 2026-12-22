@@ -27,23 +27,23 @@ extern int control_count;
 extern char s_25000_00715d00[];
 int no_key_action(void);
 int ignore_key(void);
-int FUN_00417310(int param_1, int param_2);
+int FUN_00417310(int team, int param_2);
 int draw_driver_offer_page(void);
 int driver_offer_page_action(void);
-int find_driver(unsigned int param_1, unsigned int param_2);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
-int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int find_driver(unsigned int team, unsigned int seat);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
+int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int sprintf();
 
 void show_driver_offer_page(void)
 {
-    int iVar1;
-    char local_9c [152];
+    int driver;
+    char text [152];
 
-    iVar1 = find_driver((int)player_team, page_choice_2) - 1;
+    driver = find_driver((int)player_team, page_choice_2) - 1;
     DAT_006b742c = 0xf4;
     unsaved_changes = 1;
     if (page_context == 10) {
@@ -52,21 +52,21 @@ void show_driver_offer_page(void)
     else {
         open_page(draw_driver_offer_page, driver_offer_page_action, ignore_key);
     }
-    if (iVar1 < 0) {
+    if (driver < 0) {
         add_text_field(0x226, 0x104, 0x264, 0x114, 0, 8, s_25000_00715d00, 0x100);
         add_text_field(0x238, 0x11e, 0x264, 0x12e, 0, 2, &DAT_00715d08, 0x100);
         add_text_field(0x21b, 0x138, 0x264, 0x148, 0, 8, &DAT_00715d0c, 0x100);
         add_text_field(0x21b, 0x14c, 0x264, 0x15c, 0, 8, &DAT_00715d10, 0x100);
     }
     else {
-        sprintf(local_9c, &DAT_00715d18, drivers[iVar1].salary);
-        add_text_field(0x226, 0x104, 0x264, 0x114, 0, 8, local_9c, 0x100);
-        sprintf(local_9c, &DAT_00715d1c, (unsigned int)drivers[iVar1].contract_races);
-        add_text_field(0x238, 0x11e, 0x264, 0x12e, 0, 2, local_9c, 0x100);
-        sprintf(local_9c, &DAT_00715d20, drivers[iVar1].race_bonus);
-        add_text_field(0x21b, 0x138, 0x264, 0x148, 0, 8, local_9c, 0x100);
-        sprintf(local_9c, &DAT_00715d24, drivers[iVar1].championship_bonus);
-        add_text_field(0x21b, 0x14c, 0x264, 0x15c, 0, 8, local_9c, 0x100);
+        sprintf(text, &DAT_00715d18, drivers[driver].salary);
+        add_text_field(0x226, 0x104, 0x264, 0x114, 0, 8, text, 0x100);
+        sprintf(text, &DAT_00715d1c, (unsigned int)drivers[driver].contract_races);
+        add_text_field(0x238, 0x11e, 0x264, 0x12e, 0, 2, text, 0x100);
+        sprintf(text, &DAT_00715d20, drivers[driver].race_bonus);
+        add_text_field(0x21b, 0x138, 0x264, 0x148, 0, 8, text, 0x100);
+        sprintf(text, &DAT_00715d24, drivers[driver].championship_bonus);
+        add_text_field(0x21b, 0x14c, 0x264, 0x15c, 0, 8, text, 0x100);
     }
     if (drivers[page_choice_1].pays_to_drive != 0) {
         disable_control(control_count - 1);

@@ -13,21 +13,21 @@ extern unsigned char DAT_005c8100;
 extern short player_team;
 extern unsigned char DAT_00715008;
 extern unsigned char DAT_00716122;
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_004e1190(char *param_1);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int FUN_004e1190(char *format);
 int strcat();
 int strcpy();
 
 unsigned int
-FUN_004e0fa0(LPCSTR param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4,
-    unsigned int param_5)
+FUN_004e0fa0(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
+    unsigned int colour)
 {
-    char gg [100];
+    char the_name [100];
     char *ww;
-    UINT jj;
-    int mm;
-    HFILE pp;
+    UINT bytes_read_6;
+    int a;
+    HFILE file_2;
 
     switch (DAT_005c80fa) {
     case 0x25:
@@ -36,20 +36,20 @@ FUN_004e0fa0(LPCSTR param_1, unsigned int param_2, unsigned int param_3, unsigne
         DAT_005c8100 = 0;
         break;
     default:
-        load_file(param_1, &DAT_005c8100, 5000);
-        pp = _lopen(param_1, 0);
-        if (pp == -1) {
-            strcpy(gg, &DAT_00715008);
-            strcat(gg, param_1);
-            pp = _lopen(gg, 0);
-            if (pp == -1) {
+        load_file(name, &DAT_005c8100, 5000);
+        file_2 = _lopen(name, 0);
+        if (file_2 == -1) {
+            strcpy(the_name, &DAT_00715008);
+            strcat(the_name, name);
+            file_2 = _lopen(the_name, 0);
+            if (file_2 == -1) {
                 return 0;
             }
         }
-        jj = _lread(pp, &DAT_005c8100, 5000);
-        _lclose(pp);
+        bytes_read_6 = _lread(file_2, &DAT_005c8100, 5000);
+        _lclose(file_2);
         ww = &DAT_005c8100;
-        for (mm = 0; mm < ((int)jj + 0); mm = mm + 1) {
+        for (a = 0; a < ((int)bytes_read_6 + 0); a = a + 1) {
             if (*ww == '\r') {
                 *ww++ = ' ';
             }
@@ -72,5 +72,5 @@ FUN_004e0fa0(LPCSTR param_1, unsigned int param_2, unsigned int param_3, unsigne
         *(unsigned int *)(&DAT_00716122 + player_team * 4) |= 1 << (DAT_005c80fa - 0x14);
     }
     FUN_004e1190(&DAT_005c8100);
-    return draw_panel_text(&DAT_005c8100, param_2, param_3, param_4, param_5);
+    return draw_panel_text(&DAT_005c8100, x, y, font, colour);
 }

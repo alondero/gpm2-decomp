@@ -5,34 +5,34 @@ extern char DAT_006dbc60[];
 int draw_text();
 int _ltoa();
 
-void FUN_00403830(int param_1, int param_2, int param_3, int param_4)
+void draw_grouped_number(int number, int x, int y, int font)
 {
     char pp;
     char *mm;
-    int ii;
+    int i;
 
-    _ltoa(param_1, DAT_006dbc60, 0xa);
+    _ltoa(number, DAT_006dbc60, 0xa);
     mm = DAT_006dbc60;
-    for (ii = 0; ii < 0x11; ii++) {
+    for (i = 0; i < 0x11; i++) {
         if (*mm == 0) {
             break;
         }
         mm++;
     }
-    pp = (char)((ii - 1) / 3);
+    pp = (char)((i - 1) / 3);
     if (pp > 0) {
-        DAT_006dbc60[ii + pp] = 0;
+        DAT_006dbc60[i + pp] = 0;
         while (pp > 0) {
-            ii--;
-            DAT_006dbc60[ii + pp] = DAT_006dbc60[ii];
-            ii--;
-            DAT_006dbc60[ii + pp] = DAT_006dbc60[ii];
-            ii--;
-            DAT_006dbc60[ii + pp] = DAT_006dbc60[ii];
+            i--;
+            DAT_006dbc60[i + pp] = DAT_006dbc60[i];
+            i--;
+            DAT_006dbc60[i + pp] = DAT_006dbc60[i];
+            i--;
+            DAT_006dbc60[i + pp] = DAT_006dbc60[i];
             pp--;
-            DAT_006dbc60[ii + pp] = 0x2c;
+            DAT_006dbc60[i + pp] = 0x2c;
         }
     }
-    draw_text(DAT_006dbc60, param_2, param_3, param_4);
+    draw_text(DAT_006dbc60, x, y, font);
     return;
 }

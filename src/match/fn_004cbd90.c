@@ -7,76 +7,76 @@
 extern unsigned char races_in_season;
 extern short race_index;
 extern unsigned char season_number;
-int add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3);
-unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
-int FUN_004f0da0(unsigned char param_1);
-int FUN_004f1c20(unsigned char param_1);
-int FUN_004f1f20(int param_1);
+int add_event(unsigned char kind, unsigned char team, unsigned char next);
+unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
+int FUN_004f0da0(unsigned char tyre_supplier);
+int FUN_004f1c20(unsigned char tyre_supplier);
+int FUN_004f1f20(int parts_supplier);
 
-void FUN_004cbd90(int param_1)
+void FUN_004cbd90(int team)
 {
-    --teams[param_1].fuel_races_left;
-    if (teams[param_1].fuel_races_left == 0) {
-        if (teams[param_1].control == 1) {
-            send_mail(param_1, 0, 0xe, 4, teams[param_1].fuel_supplier, 0xffffffff);
+    --teams[team].fuel_races_left;
+    if (teams[team].fuel_races_left == 0) {
+        if (teams[team].control == 1) {
+            send_mail(team, 0, 0xe, 4, teams[team].fuel_supplier, 0xffffffff);
             if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)(&races_in_season)[0])) {
-                add_event(0x12, param_1, 1, 0xffffffff);
+                add_event(0x12, team, 1, 0xffffffff);
             }
-            teams[param_1].fuel_supplier = 5;
+            teams[team].fuel_supplier = 5;
         }
-        else if (teams[param_1].control == 0) {
-            teams[param_1].fuel_supplier =
-                engines[(unsigned int)teams[param_1].engine].fuel_supplier;
-            teams[param_1].fuel_races = FUN_004f1c20(teams[param_1].fuel_supplier);
-            teams[param_1].fuel_races_left = teams[param_1].fuel_races;
+        else if (teams[team].control == 0) {
+            teams[team].fuel_supplier =
+                engines[(unsigned int)teams[team].engine].fuel_supplier;
+            teams[team].fuel_races = FUN_004f1c20(teams[team].fuel_supplier);
+            teams[team].fuel_races_left = teams[team].fuel_races;
         }
     }
-    --teams[param_1].tyre_races_left;
-    if (teams[param_1].tyre_races_left == 0) {
-        if (teams[param_1].control == 1) {
-            send_mail(param_1, 0, 0xe, 1, teams[param_1].tyre_supplier, 0xffffffff);
+    --teams[team].tyre_races_left;
+    if (teams[team].tyre_races_left == 0) {
+        if (teams[team].control == 1) {
+            send_mail(team, 0, 0xe, 1, teams[team].tyre_supplier, 0xffffffff);
             if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)(&races_in_season)[0])) {
-                add_event(0x16, param_1, 1, 0xffffffff);
+                add_event(0x16, team, 1, 0xffffffff);
             }
-            teams[param_1].tyre_supplier = 5;
+            teams[team].tyre_supplier = 5;
         }
-        else if (teams[param_1].control == 0) {
-            teams[param_1].tyre_supplier =
-                (char)((int)(unsigned int)teams[param_1].quality >> 1);
-            teams[param_1].tyre_races = FUN_004f0da0(teams[param_1].tyre_supplier);
-            teams[param_1].tyre_races_left = teams[param_1].tyre_races;
+        else if (teams[team].control == 0) {
+            teams[team].tyre_supplier =
+                (char)((int)(unsigned int)teams[team].quality >> 1);
+            teams[team].tyre_races = FUN_004f0da0(teams[team].tyre_supplier);
+            teams[team].tyre_races_left = teams[team].tyre_races;
         }
     }
-    --teams[param_1].parts_races_left;
-    if (teams[param_1].parts_races_left == 0) {
-        if (teams[param_1].control == 1) {
-            send_mail(param_1, 0, 0xe, 0, teams[param_1].parts_supplier, 0xffffffff);
+    --teams[team].parts_races_left;
+    if (teams[team].parts_races_left == 0) {
+        if (teams[team].control == 1) {
+            send_mail(team, 0, 0xe, 0, teams[team].parts_supplier, 0xffffffff);
             if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)(&races_in_season)[0])) {
-                add_event(0x23, param_1, 1, 0xffffffff);
+                add_event(0x23, team, 1, 0xffffffff);
             }
-            teams[param_1].parts_supplier = 5;
+            teams[team].parts_supplier = 5;
         }
-        else if (teams[param_1].control == 0) {
-            teams[param_1].parts_supplier =
-                (char)((int)(unsigned int)teams[param_1].quality >> 1);
-            teams[param_1].parts_races = FUN_004f1f20(teams[param_1].parts_supplier);
-            teams[param_1].parts_races_left = teams[param_1].parts_races;
+        else if (teams[team].control == 0) {
+            teams[team].parts_supplier =
+                (char)((int)(unsigned int)teams[team].quality >> 1);
+            teams[team].parts_races = FUN_004f1f20(teams[team].parts_supplier);
+            teams[team].parts_races_left = teams[team].parts_races;
         }
     }
-    --teams[param_1].security_races_left;
-    if (teams[param_1].security_races_left == 0) {
-        if (teams[param_1].control == 1) {
-            send_mail(param_1, 0, 8, 0, teams[param_1].security_adviser, 0xffffffff);
+    --teams[team].security_races_left;
+    if (teams[team].security_races_left == 0) {
+        if (teams[team].control == 1) {
+            send_mail(team, 0, 8, 0, teams[team].security_adviser, 0xffffffff);
             if ((season_number != 9) || (race_index + 1 < (int)(unsigned int)(&races_in_season)[0])) {
-                add_event(0x24, param_1, 1, 0xffffffff);
+                add_event(0x24, team, 1, 0xffffffff);
             }
-            teams[param_1].security_adviser = 5;
+            teams[team].security_adviser = 5;
         }
-        else if (teams[param_1].control == 0) {
-            teams[param_1].security_adviser =
-                (char)((int)(unsigned int)teams[param_1].quality >> 1);
-            teams[param_1].security_races = 0x10;
-            teams[param_1].security_races_left = teams[param_1].security_races;
+        else if (teams[team].control == 0) {
+            teams[team].security_adviser =
+                (char)((int)(unsigned int)teams[team].quality >> 1);
+            teams[team].security_races = 0x10;
+            teams[team].security_races_left = teams[team].security_races;
         }
     }
 }

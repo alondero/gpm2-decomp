@@ -8,38 +8,38 @@ unsigned int FUN_004f1b20(int param_1, int param_2);
 
 void FUN_00447990(void)
 {
-    int local_20;
+    int team;
     int local_1c [5];
-    int local_8;
+    int count;
 
     local_1c[0] = 0;
     local_1c[1] = 0;
     local_1c[2] = 0;
     local_1c[3] = 0;
     local_1c[4] = 0;
-    for (local_20 = 0; local_20 < 0xd; local_20 = local_20 + 1) {
-        if ((teams[local_20].control == 0) || (teams[local_20].difficulty == 0))
+    for (team = 0; team < 0xd; team = team + 1) {
+        if ((teams[team].control == 0) || (teams[team].difficulty == 0))
         {
-            local_8 = (int)(unsigned int)teams[local_20].quality >> 1;
-            while (local_1c[local_8] >= 4) {
-                if (local_8 == 4) {
-                    local_8 = 0;
+            count = (int)(unsigned int)teams[team].quality >> 1;
+            while (local_1c[count] >= 4) {
+                if (count == 4) {
+                    count = 0;
                 }
                 else {
-                    local_8 = local_8 + 1;
+                    count = count + 1;
                 }
             }
-            if (teams[local_20].engine != 16) {
-                teams[local_20].fuel_supplier =
-                    engines[(unsigned int)teams[local_20].engine].fuel_supplier;
+            if (teams[team].engine != 16) {
+                teams[team].fuel_supplier =
+                    engines[(unsigned int)teams[team].engine].fuel_supplier;
             }
             else {
-                teams[local_20].fuel_supplier = (unsigned char)local_8;
+                teams[team].fuel_supplier = (unsigned char)count;
             }
-            teams[local_20].fuel_races_left = 0x10;
-            teams[local_20].fuel_races = teams[local_20].fuel_races_left;
-            teams[local_20].fuel_cost = FUN_004f1b20(teams[local_20].fuel_supplier, teams[local_20].fuel_races);
-            local_1c[local_8] = local_1c[local_8] + 1;
+            teams[team].fuel_races_left = 0x10;
+            teams[team].fuel_races = teams[team].fuel_races_left;
+            teams[team].fuel_cost = FUN_004f1b20(teams[team].fuel_supplier, teams[team].fuel_races);
+            local_1c[count] = local_1c[count] + 1;
         }
     }
 }

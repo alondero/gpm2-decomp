@@ -11,16 +11,16 @@ extern unsigned char DAT_00717ac4;
 extern unsigned char DAT_00717ac8;
 extern char s_des_ad_edy_00717ab4[];
 extern char s_general_edy_00717aa8[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_page(unsigned int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
 int add_icon_bar(void);
 int draw_car_design_page(void);
 int car_design_page_action(void);
-int show_advice_panel(int param_1);
+int show_advice_panel(int advice);
 
 void show_car_design_page(void)
 {

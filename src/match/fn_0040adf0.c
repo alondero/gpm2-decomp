@@ -5,7 +5,7 @@ extern short DAT_006ba6e8;
 extern short DAT_006ba6ea;
 extern short DAT_006ba6ec;
 extern short DAT_006ba6ee;
-int FUN_004082b0(int param_1, int param_2, int param_3, int param_4, unsigned char param_5);
+int FUN_004082b0(int x, int y, int width, int height, unsigned char flags);
 
 void FUN_0040adf0(void)
 {

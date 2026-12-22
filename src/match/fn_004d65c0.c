@@ -6,9 +6,9 @@ void FUN_004d6600();
 
 void FUN_004d65c0()
 {
-    int aa;
+    int data;
 
-    aa = 4;
-    send_packet(0xfc, 0, 0xfe, 0, &aa, 4);
+    data = 4;
+    send_packet(0xfc, 0, 0xfe, 0, &data, 4);
     FUN_004d6600();
 }

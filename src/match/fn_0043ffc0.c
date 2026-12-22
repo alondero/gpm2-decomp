@@ -7,9 +7,9 @@ extern unsigned int page_choice_2;
 extern unsigned int DAT_0069c9a0;
 extern unsigned int panel_control;
 extern unsigned int _DAT_0069c9a0;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int show_customise_driver_panel(void);
-int FUN_0043fe60(unsigned int param_1, int param_2);
+int FUN_0043fe60(unsigned int picture, int redraw);
 
 void driver_nationality_panel_action(void)
 {

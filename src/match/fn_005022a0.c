@@ -5,10 +5,10 @@ void send_packet();
 
 void FUN_005022a0(int param_1, int param_2, int param_3)
 {
-    int aa[3];
+    int data[3];
 
-    aa[0] = param_1;
-    aa[1] = param_2;
-    aa[2] = param_3;
-    send_packet(0x35, 0, 0xfc, 0, aa, 0xc);
+    data[0] = param_1;
+    data[1] = param_2;
+    data[2] = param_3;
+    send_packet(0x35, 0, 0xfc, 0, data, 0xc);
 }

@@ -29,19 +29,19 @@ void FUN_00502670(int param_1)
 {
 #pragma pack(push, 1)
     struct {
-        int local_14;
-        int local_10;
+        int text;
+        int i;
         int local_c;
         int local_8;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_10 = 0;
+    _f.i = 0;
     _f.local_8 = 1;
     _f.local_4 = *(int *)(param_1 + 0x10);
     _f.local_c = param_1 + 0x20;
-    for (; _f.local_10 < 4; _f.local_10++) {
+    for (; _f.i < 4; _f.i++) {
         if (*(int *)(_f.local_c + 0x14) != 0) {
             switch (_f.local_4) {
             case 0:
@@ -95,8 +95,8 @@ void FUN_00502670(int param_1)
             FUN_004a3e30();
             if (_f.local_8 != 0) {
                 LoadStringA(app_instance, 0x3b26, (int)text_buffer, 0xff);
-                _f.local_14 = (int)text_buffer;
-                show_message(main_window, _f.local_14, "Grand Prix Manager 2", 0);
+                _f.text = (int)text_buffer;
+                show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
                 if (ui_mode == 0xb && page_draw == (int)draw_illegal_car_letter_page && DAT_006b7584 == 0xa) {
                     player_team = network_player;
                     show_main_page();

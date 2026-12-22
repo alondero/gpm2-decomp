@@ -11,8 +11,8 @@ extern short page_context;
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
-int FUN_00407c70(int param_1);
-int FUN_00465570(unsigned int param_1);
+int FUN_00407c70(int team);
+int FUN_00465570(unsigned int text);
 int sprintf();
 
 void FUN_004654a0(void)
@@ -20,7 +20,7 @@ void FUN_004654a0(void)
     struct {
         char *title7;
         char *title5;
-        char local_cc[200];
+        char text[200];
     } s;
 
     if (page_context == 5) {
@@ -31,8 +31,8 @@ void FUN_004654a0(void)
     else if (page_context == 7) {
         LoadStringA(app_instance, 0x2700, &text_buffer, 0xff);
         s.title7 = &text_buffer;
-        sprintf(s.local_cc, s.title7, session_track.name);
-        FUN_00465570(s.local_cc);
+        sprintf(s.text, s.title7, session_track.name);
+        FUN_00465570(s.text);
         FUN_00407c70((int)player_team);
     }
 }

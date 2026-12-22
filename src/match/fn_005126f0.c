@@ -22,65 +22,65 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strchr();
 
-void FUN_005126f0(int param_1, int param_2, int param_3, int param_4)
+void FUN_005126f0(int car, int other_car, int incident, int component)
 {
 #pragma pack(push, 1)
     struct {
-        int local_f8;
-        int local_f4;
-        int local_f0;
-        int local_ec;
-        int local_e8;
-        int local_e4;
-        int local_e0;
-        int local_dc;
-        int local_d8;
-        int local_d4;
-        int local_d0;
-        int local_cc;
-        int local_c8;
-        int local_c4;
-        int local_c0;
-        int local_bc;
-        int local_b8;
-        int local_b4;
-        int local_b0;
-        int local_ac;
-        int local_a8;
-        int local_a4;
-        int local_a0;
-        int local_9c;
-        char local_98[152];
+        int format;
+        int format_2;
+        int format_3;
+        int format_4;
+        int format_5;
+        int format_6;
+        int format_7;
+        int format_8;
+        int format_9;
+        int format_10;
+        int format_11;
+        int format_12;
+        int format_13;
+        int format_14;
+        int format_15;
+        int format_16;
+        int format_17;
+        int format_18;
+        int format_19;
+        int text;
+        int format_20;
+        int name;
+        int incident;
+        int number;
+        char text_2[152];
     } _f;
 #pragma pack(pop)
 
-    _f.local_a0 = param_3;
-    _f.local_9c = car_number(param_1);
-    _f.local_a4 = last_name(driver_name(cars[param_1].driver));
-    switch (param_3) {
+    _f.incident = incident;
+    _f.number = car_number(car);
+    _f.name = last_name(driver_name(cars[car].driver));
+    switch (incident) {
     case 0x67:
     case 0x69:
     case 0x6a:
     case 0x71:
-        if (session_type != 5 && teams[cars[param_1].team].control == 1 && *(unsigned char *)(DAT_00651b50 + param_1) == 0) {
+        if (session_type != 5 && teams[cars[car].team].control == 1 && *(unsigned char *)(DAT_00651b50 + car) == 0) {
             LoadStringA(app_instance, 0x242d, (int)text_buffer, 0xff);
-            _f.local_a8 = (int)text_buffer;
-            sprintf((int)_f.local_98, _f.local_a8, _f.local_a4);
-            if (*(char *)(car_incident + param_1) == 0) {
-                *(char *)(car_incident + param_1) = 1;
-                FUN_00521d40(*(char *)(car_incident + param_1), strchr((int)_f.local_98, 0));
+            _f.format_20 = (int)text_buffer;
+            sprintf((int)_f.text_2, _f.format_20, _f.name);
+            if (*(char *)(car_incident + car) == 0) {
+                *(char *)(car_incident + car) = 1;
+                FUN_00521d40(*(char *)(car_incident + car), strchr((int)_f.text_2, 0));
             }
             else {
-                FUN_00521d40(*(char *)(car_incident + param_1), strchr((int)_f.local_98, 0));
+                FUN_00521d40(*(char *)(car_incident + car), strchr((int)_f.text_2, 0));
             }
-            if (session_type == 2 && race_view_on == 0 && *(char *)(car_incident + param_1) == 2) {
+            if (session_type == 2 && race_view_on == 0 && *(char *)(car_incident + car) == 2) {
             }
             else {
                 LoadStringA(app_instance, 0x2404, (int)text_buffer, 0xff);
-                _f.local_ac = (int)text_buffer;
-                FUN_00531b00(main_window, (int)_f.local_98, _f.local_ac, 0);
+                _f.text = (int)text_buffer;
+                FUN_00531b00(main_window, (int)_f.text_2, _f.text, 0);
             }
-            *(char *)(DAT_00651b50 + param_1) = 1;
+            *(char *)(DAT_00651b50 + car) = 1;
         }
     case 0x68:
         break;
@@ -89,104 +89,104 @@ void FUN_005126f0(int param_1, int param_2, int param_3, int param_4)
             return;
         }
     }
-    switch (param_3) {
+    switch (incident) {
     case 0x77:
         LoadStringA(app_instance, 0x26ba, (int)text_buffer, 0xff);
-        _f.local_b0 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_b0, _f.local_9c);
+        _f.format_19 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_19, _f.number);
         break;
     case 0x76:
         LoadStringA(app_instance, 0x26bb, (int)text_buffer, 0xff);
-        _f.local_b4 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_b4, _f.local_9c);
+        _f.format_18 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_18, _f.number);
         break;
     case 0x65:
         LoadStringA(app_instance, 0x230b, (int)text_buffer, 0xff);
-        _f.local_b8 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_b8, _f.local_9c);
+        _f.format_17 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_17, _f.number);
         break;
     case 0x66:
         LoadStringA(app_instance, 0x230c, (int)text_buffer, 0xff);
-        _f.local_bc = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_bc, _f.local_9c);
+        _f.format_16 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_16, _f.number);
         break;
     case 0x73:
         LoadStringA(app_instance, 0x230d, (int)text_buffer, 0xff);
-        _f.local_c0 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_c0);
+        _f.format_15 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_15);
         break;
     case 0x67:
         LoadStringA(app_instance, 0x230e, (int)text_buffer, 0xff);
-        _f.local_c4 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_c4, _f.local_a4);
+        _f.format_14 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_14, _f.name);
         break;
     case 0x68:
         LoadStringA(app_instance, 0x230f, (int)text_buffer, 0xff);
-        _f.local_c8 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_c8, _f.local_a4);
+        _f.format_13 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_13, _f.name);
         break;
     case 0x69:
         LoadStringA(app_instance, 0x2310, (int)text_buffer, 0xff);
-        _f.local_cc = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_cc, _f.local_a4);
+        _f.format_12 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_12, _f.name);
         break;
     case 0x6a:
         LoadStringA(app_instance, 0x2311, (int)text_buffer, 0xff);
-        _f.local_d0 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_d0, _f.local_a4);
+        _f.format_11 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_11, _f.name);
         break;
     case 0x6b:
         LoadStringA(app_instance, 0x230f, (int)text_buffer, 0xff);
-        _f.local_d4 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_d4, _f.local_a4);
+        _f.format_10 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_10, _f.name);
         break;
     case 0x6c:
         LoadStringA(app_instance, 0x2313, (int)text_buffer, 0xff);
-        _f.local_d8 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_d8, _f.local_a4);
+        _f.format_9 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_9, _f.name);
         break;
     case 0x6f:
         LoadStringA(app_instance, 0x2314, (int)text_buffer, 0xff);
-        _f.local_dc = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_dc, _f.local_a4);
+        _f.format_8 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_8, _f.name);
         break;
     case 0x70:
         LoadStringA(app_instance, 0x2317, (int)text_buffer, 0xff);
-        _f.local_e0 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_e0, _f.local_9c);
+        _f.format_7 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_7, _f.number);
         break;
     case 0x71:
         LoadStringA(app_instance, 0x2318, (int)text_buffer, 0xff);
-        _f.local_e4 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_e4, _f.local_a4);
+        _f.format_6 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_6, _f.name);
         break;
     case 0x72:
         LoadStringA(app_instance, 0x2319, (int)text_buffer, 0xff);
-        _f.local_e8 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_e8, _f.local_9c);
+        _f.format_5 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_5, _f.number);
         break;
     case 0x74:
         LoadStringA(app_instance, 0x231a, (int)text_buffer, 0xff);
-        _f.local_ec = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_ec, _f.local_9c, *(int *)(component_names + param_4 * 4));
+        _f.format_4 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_4, _f.number, *(int *)(component_names + component * 4));
         break;
     case 0x75:
         LoadStringA(app_instance, 0x25e8, (int)text_buffer, 0xff);
-        _f.local_f0 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_f0, _f.local_9c);
+        _f.format_3 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_3, _f.number);
         break;
     case 0x78:
         LoadStringA(app_instance, 0x2747, (int)text_buffer, 0xff);
-        _f.local_f4 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_f4, _f.local_9c);
+        _f.format_2 = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format_2, _f.number);
         break;
     case 0x79:
         LoadStringA(app_instance, 0x2748, (int)text_buffer, 0xff);
-        _f.local_f8 = (int)text_buffer;
-        sprintf((int)_f.local_98, _f.local_f8, _f.local_9c);
+        _f.format = (int)text_buffer;
+        sprintf((int)_f.text_2, _f.format, _f.number);
         break;
     default:
         return;
     }
-    FUN_00512f50((int)_f.local_98);
+    FUN_00512f50((int)_f.text_2);
 }

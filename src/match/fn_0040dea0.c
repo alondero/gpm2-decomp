@@ -10,10 +10,10 @@ extern unsigned char text_buffer;
 extern int control_pictures;
 extern int app_instance;
 extern unsigned char DAT_0071596c;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_buttons(unsigned char param_1);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_buttons(unsigned char buttons);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int show_panel(unsigned char flags);
 int draw_race_news_options_panel(void);
 int race_news_options_panel_action(void);
 int disable_race_menus(void);
@@ -21,21 +21,21 @@ int hide_race_windows(void);
 
 void show_race_news_options_panel(void)
 {
-    int iVar1;
+    int title;
 
-    int local_8;
+    int h;
 
-    local_8 = 0;
+    h = 0;
     disable_race_menus();
     hide_race_windows();
     control_pictures = common_button_pictures;
     LoadStringA(app_instance, 0x12ac, &text_buffer, 0xff);
-    iVar1 = (int)&text_buffer;
-    open_panel(iVar1, 0x180, 0x100, 0, draw_race_news_options_panel, race_news_options_panel_action);
+    title = (int)&text_buffer;
+    open_panel(title, 0x180, 0x100, 0, draw_race_news_options_panel, race_news_options_panel_action);
     add_panel_buttons(1);
-    for (; local_8 < 4; local_8 = local_8 + 1) {
-        add_panel_control(0, &DAT_0071596c, 0xb4, local_8 * 0x30 + 0x1e, 0x3c, 0x6d, 0,
-            (((int)(unsigned int)game_options >> (local_8 + 4)) & 1) == 0 ? 1 : 3, 0);
+    for (; h < 4; h = h + 1) {
+        add_panel_control(0, &DAT_0071596c, 0xb4, h * 0x30 + 0x1e, 0x3c, 0x6d, 0,
+            (((int)(unsigned int)game_options >> (h + 4)) & 1) == 0 ? 1 : 3, 0);
     }
     show_panel(0);
 }

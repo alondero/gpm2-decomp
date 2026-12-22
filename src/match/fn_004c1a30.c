@@ -10,10 +10,10 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-int find_designer(int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int find_designer(int team);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004c1a30(int param_1, int param_2)
+unsigned int FUN_004c1a30(int team, int param_2)
 {
     struct {
         int helper;
@@ -21,8 +21,8 @@ unsigned int FUN_004c1a30(int param_1, int param_2)
         char *first;
     } frame;
 
-    if (param_2 < teams[param_1].design.available) {
-        teams[param_1].design.available = teams[param_1].design.available - param_2;
+    if (param_2 < teams[team].design.available) {
+        teams[team].design.available = teams[team].design.available - param_2;
     }
     else {
         LoadStringA(app_instance, 0x1b01, &title_buffer, 0xff);
@@ -30,10 +30,10 @@ unsigned int FUN_004c1a30(int param_1, int param_2)
         LoadStringA(app_instance, 0x1b00, &text_buffer, 0xff);
         frame.second = &text_buffer;
         show_message(main_window, frame.second, frame.first, 0);
-        ++teams[param_1].field_627;
-        if (teams[param_1].field_627 == 25) {
-            if (0 < designers[find_designer(param_1)].morale) {
-                frame.helper = find_designer(param_1);
+        ++teams[team].field_627;
+        if (teams[team].field_627 == 25) {
+            if (0 < designers[find_designer(team)].morale) {
+                frame.helper = find_designer(team);
                 --designers[frame.helper].morale;
             }
         }

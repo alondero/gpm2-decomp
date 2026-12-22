@@ -9,16 +9,16 @@
 extern int DAT_00589fe0;
 extern unsigned int scratch_buffer;
 int stop_page_timer();
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(int a1, int a2, int a3, int a4);
-int show_page(int a1);
-int restore_area(int p1, int row, int width, int height);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(int x, int y, int width, int height);
+int show_page(int flags);
+int restore_area(int x, int y, int width, int height);
 
 void FUN_004faa90(void)
 {
-    int ww;
-    int mm;
-    int jj;
+    int j;
+    int i;
+    int pictures;
     int pp [64];
 
     pp[0] = 0;
@@ -64,25 +64,25 @@ void FUN_004faa90(void)
     memset(pp + 0x28, 0, 0x18 * 4);
     restore_area(0x113, 0x4c, 0x40, 0x40);
     if (DAT_00589fe0 < 5) {
-        for (mm = 0; mm < 8; mm = mm + 1) {
-            for (ww = 0; ww < 8; ww = ww + 1) {
-                jj = scratch_buffer + 0x1000;
-                jj = jj +
-                    *(int *)((int)pp + (DAT_00589fe0 * 8) * 4 + ww * 4) * 0x40 + mm * 0x200;
-                if (((int (*)[8])pp)[DAT_00589fe0][ww] >= 0) {
-                    draw_picture(0, 0x113, mm * 8 + ww + 0x4c, 0x40, 1, (char *)jj);
+        for (i = 0; i < 8; i = i + 1) {
+            for (j = 0; j < 8; j = j + 1) {
+                pictures = scratch_buffer + 0x1000;
+                pictures = pictures +
+                    *(int *)((int)pp + (DAT_00589fe0 * 8) * 4 + j * 4) * 0x40 + i * 0x200;
+                if (((int (*)[8])pp)[DAT_00589fe0][j] >= 0) {
+                    draw_picture(0, 0x113, i * 8 + j + 0x4c, 0x40, 1, (char *)pictures);
                 }
             }
         }
     }
     else if (DAT_00589fe0 < 10) {
-        for (mm = 0; mm < 8; mm = mm + 1) {
-            for (ww = 0; ww < 8; ww = ww + 1) {
-                jj = scratch_buffer;
-                jj = jj +
-                    ((int (*)[8])pp)[9 - DAT_00589fe0][ww] * 0x40 + mm * 0x200;
-                if (((int (*)[8])pp)[9 - DAT_00589fe0][ww] >= 0) {
-                    draw_picture(0, 0x113, mm * 8 + ww + 0x4c, 0x40, 1, (char *)jj);
+        for (i = 0; i < 8; i = i + 1) {
+            for (j = 0; j < 8; j = j + 1) {
+                pictures = scratch_buffer;
+                pictures = pictures +
+                    ((int (*)[8])pp)[9 - DAT_00589fe0][j] * 0x40 + i * 0x200;
+                if (((int (*)[8])pp)[9 - DAT_00589fe0][j] >= 0) {
+                    draw_picture(0, 0x113, i * 8 + j + 0x4c, 0x40, 1, (char *)pictures);
                 }
             }
         }

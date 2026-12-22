@@ -13,12 +13,12 @@ extern unsigned int DAT_0066d1a8;
 extern short race_view_on;
 extern unsigned short race_flags;
 extern unsigned char DAT_00692fac[];
-int draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int find_control(int param_1);
-int window_is_open(int param_1);
+int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int find_control(int value);
+int window_is_open(int kind);
 
-void draw_race_buttons(unsigned int param_1, int param_2)
+void draw_race_buttons(unsigned int param_1, int redraw)
 {
     struct frame {
         int sprite;
@@ -42,7 +42,7 @@ LAB_0048242e:
         }
         draw_shadowed_picture(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
-        if (param_2 != 0) {
+        if (redraw != 0) {
             show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
@@ -56,7 +56,7 @@ NEXT0:
         }
         draw_shadowed_picture(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
-        if (param_2 != 0) {
+        if (redraw != 0) {
             show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
@@ -70,7 +70,7 @@ NEXT1:
         }
         draw_shadowed_picture(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
-        if (param_2 != 0) {
+        if (redraw != 0) {
             show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
@@ -84,7 +84,7 @@ NEXT2:
         }
         draw_shadowed_picture(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
-        if (param_2 != 0) {
+        if (redraw != 0) {
             show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
@@ -98,7 +98,7 @@ NEXT3:
         }
         draw_shadowed_picture(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
-        if (param_2 != 0) {
+        if (redraw != 0) {
             show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
@@ -117,7 +117,7 @@ NEXT4:
                 draw_shadowed_picture(0x24, page_controls[f.index].left,
                     page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
             }
-            if (param_2 != 0) {
+            if (redraw != 0) {
                 show_area(page_controls[f.index].left,
                     page_controls[f.index].top, 0x1e, 0x1c);
             }

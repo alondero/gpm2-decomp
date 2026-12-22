@@ -22,13 +22,13 @@ extern int FUN_004555a0();
 extern int FUN_00455db0();
 extern int FUN_0046edc0();
 extern int FUN_0046f160();
-extern int FUN_004c17b0();
+extern int take_mechanics_work();
 extern int abs();
 
 void FUN_00455f10(void)
 {
     int local_14_b;
-    int local_10_f;
+    int p;
     int local_c_g;
     int local_8;
     int local_4_l;
@@ -36,13 +36,13 @@ void FUN_00455f10(void)
     local_c_g = 0x3e7;
     local_4_l = mouse_x - 0x66;
     local_14_b = 0;
-    local_10_f = 0;
+    p = 0;
     if (ui_mode == 0xa ? panel_flags & 1 : page_flags & 1) {
-        for (; chassis[page_choice_1][page_choice_2].gears - 1 > local_10_f; local_10_f++) {
-            local_8 = abs(local_4_l - chassis[page_choice_1][page_choice_2].gear_ratio[local_10_f]);
+        for (; chassis[page_choice_1][page_choice_2].gears - 1 > p; p++) {
+            local_8 = abs(local_4_l - chassis[page_choice_1][page_choice_2].gear_ratio[p]);
             if (local_8 < local_c_g) {
                 local_c_g = local_8;
-                page_choice_3 = local_10_f;
+                page_choice_3 = p;
             }
         }
         DAT_0053e17c = page_choice_3;
@@ -53,7 +53,7 @@ void FUN_00455f10(void)
 LAB_00456044:
     ;
     if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && chassis[page_choice_1][page_choice_2].gear_ratio[DAT_0053e17c] != DAT_0053e180) {
-        FUN_004c17b0(player_team, 1);
+        take_mechanics_work(player_team, 1);
         FUN_004555a0(0x56, 0x3a, 1);
         FUN_0046edc0(page_choice_1, page_choice_2, 1);
         if (network_mode != 0) {

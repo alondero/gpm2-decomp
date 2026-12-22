@@ -11,51 +11,51 @@ extern short focus_car;
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
 extern int memory_dc;
-int show_page(int a1);
-int find_window(int param_1);
-int FUN_004f60b0(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned char param_6);
-int push_window(unsigned int param_1);
+int show_page(int flags);
+int find_window(int kind);
+int FUN_004f60b0(int window, int x, int y, int width, int height, unsigned char flags);
+int push_window(unsigned int window);
 int pop_window(void);
 int car_is_running(int car);
 
 void FUN_004f6650(void)
 {
     int dd;
-    int qq;
-    RECT tt;
-    int gg;
-    int ww;
-    int jj;
-    int mm;
-    int pp;
+    int car;
+    RECT the_rect;
+    int y_3;
+    int x_3;
+    int height_2;
+    int width_9;
+    int window_2;
 
     dd = 1;
-    pp = find_window(1);
-    if ((0 < pp) && (windows[pp].in_use != 0)) {
-        GetClientRect(*(HWND *)((int)&windows[pp].handle), &tt);
-        tt.right = tt.right - tt.left;
-        tt.bottom = tt.bottom - tt.top;
-        qq = (int)focus_car;
+    window_2 = find_window(1);
+    if ((0 < window_2) && (windows[window_2].in_use != 0)) {
+        GetClientRect(*(HWND *)((int)&windows[window_2].handle), &the_rect);
+        the_rect.right = the_rect.right - the_rect.left;
+        the_rect.bottom = the_rect.bottom - the_rect.top;
+        car = (int)focus_car;
         if ((DAT_00645fe0 == 0) && (car_is_running((int)DAT_00645fe2) == 1)) {
-            qq = (int)DAT_00645fe2;
+            car = (int)DAT_00645fe2;
         }
-        ww = (int)cars[qq].x -
-            (tt.right / 4);
-        gg = (int)cars[qq].y -
-            (tt.bottom / 4);
-        if (ww < 0) {
-            ww = 0;
+        x_3 = (int)cars[car].x -
+            (the_rect.right / 4);
+        y_3 = (int)cars[car].y -
+            (the_rect.bottom / 4);
+        if (x_3 < 0) {
+            x_3 = 0;
         }
-        if (gg < 0) {
-            gg = 0;
+        if (y_3 < 0) {
+            y_3 = 0;
         }
-        mm = tt.right / 2;
-        jj = tt.bottom / 2;
-        if (mm + ww >= 640) {
-            ww = 0x280 - mm;
+        width_9 = the_rect.right / 2;
+        height_2 = the_rect.bottom / 2;
+        if (width_9 + x_3 >= 640) {
+            x_3 = 0x280 - width_9;
         }
-        if (jj + gg >= 400) {
-            gg = 400 - jj;
+        if (height_2 + y_3 >= 400) {
+            y_3 = 400 - height_2;
         }
         if (*DAT_00590102 == 0) {
             if (push_window(0) == -1) {
@@ -67,7 +67,7 @@ void FUN_004f6650(void)
             }
         }
         memory_dc = windows[0].memory_dc;
-        FUN_004f60b0(pp, ww, gg, mm, jj, 6);
-        memory_dc = windows[pp].memory_dc;
+        FUN_004f60b0(window_2, x_3, y_3, width_9, height_2, 6);
+        memory_dc = windows[window_2].memory_dc;
     }
 }

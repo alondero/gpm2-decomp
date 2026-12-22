@@ -4,27 +4,27 @@
 #include "driver.h"
 
 int FUN_004279b0(void);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int team, unsigned int seat);
 
-int FUN_004278d0(int param_1)
+int FUN_004278d0(int driver)
 {
     struct {
         int second;
         int first;
-        int uVar1;
-        int iVar2;
+        int team;
+        int driver;
         int result;
     } s;
 
-    s.iVar2 = FUN_004279b0();
-    s.uVar1 = drivers[s.iVar2].team;
-    s.first = find_driver(s.uVar1, 1);
+    s.driver = FUN_004279b0();
+    s.team = drivers[s.driver].team;
+    s.first = find_driver(s.team, 1);
     drivers[s.first - 1].seat = 2;
-    s.second = find_driver(s.uVar1, 0);
+    s.second = find_driver(s.team, 0);
     drivers[s.second - 1].seat = 1;
-    drivers[param_1].team = s.uVar1;
-    drivers[param_1].seat = 0;
-    s.result = s.iVar2;
+    drivers[driver].team = s.team;
+    drivers[driver].seat = 0;
+    s.result = s.driver;
     if (s.result >= 0) {
     }
     return s.result;

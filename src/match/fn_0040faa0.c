@@ -3,7 +3,7 @@
 
 int FUN_0040fae0();
 
-void FUN_0040faa0(int a1)
+void FUN_0040faa0(int redraw)
 {
-    FUN_0040fae0("remapcol.dat", a1);
+    FUN_0040fae0("remapcol.dat", redraw);
 }

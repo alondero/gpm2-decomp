@@ -7,14 +7,14 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_text(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned char * driver_name(int param_1);
-int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_0044b000(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(int text, unsigned int x, unsigned int y, unsigned int font);
+unsigned char * driver_name(int driver);
+int find_driver(unsigned int team, unsigned int seat);
+int shade_box(unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int shade);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_004497d0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4,
-    unsigned char param_5, int param_6)
+void FUN_004497d0(unsigned int team, unsigned int seat, unsigned int x, unsigned int y,
+    unsigned char param_5, int redraw)
 {
     struct {
         int cache;
@@ -23,19 +23,19 @@ void FUN_004497d0(unsigned int param_1, unsigned int param_2, unsigned int param
     } f;
 
     f.saved = (int)(char)text_colour;
-    FUN_0044b000(param_3, param_4, 0x6a, 0xf, 0x700);
+    shade_box(x, y, 0x6a, 0xf, 0x700);
     text_colour = param_5;
-    f.result = find_driver(param_1, param_2) - 1;
+    f.result = find_driver(team, seat) - 1;
     if (f.result == -1) {
         LoadStringA(app_instance, 0x125c, &text_buffer, 0xff);
         f.cache = (int)&text_buffer;
-        draw_text(f.cache, param_3, param_4, 0);
+        draw_text(f.cache, x, y, 0);
     }
     else {
-        draw_text((int)driver_name(f.result), param_3, param_4, 0);
+        draw_text((int)driver_name(f.result), x, y, 0);
     }
     text_colour = (unsigned char)f.saved;
-    if (param_6 != 0) {
-        show_area(param_3, param_4, 0x7e, 0x10);
+    if (redraw != 0) {
+        show_area(x, y, 0x7e, 0x10);
     }
 }

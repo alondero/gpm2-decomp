@@ -3,16 +3,16 @@
 
 extern unsigned char DAT_006b4748;
 extern unsigned int icon_bar_pictures;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 
 void FUN_00450820(void)
 {
-    int local_8;
+    int count;
 
-    local_8 = 0;
-    while ((local_8 < 10 && ((unsigned char)(&DAT_006b4748)[local_8] != 0xfa))) {
-        draw_picture((unsigned int)(unsigned char)(&DAT_006b4748)[local_8] * 2 + 1, local_8 * 0x14, 0x15, 0x14, 0x14,
+    count = 0;
+    while ((count < 10 && ((unsigned char)(&DAT_006b4748)[count] != 0xfa))) {
+        draw_picture((unsigned int)(unsigned char)(&DAT_006b4748)[count] * 2 + 1, count * 0x14, 0x15, 0x14, 0x14,
             icon_bar_pictures);
-        local_8 = local_8 + 1;
+        count = count + 1;
     }
 }

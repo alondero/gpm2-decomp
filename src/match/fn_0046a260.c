@@ -44,22 +44,22 @@ extern char DAT_00717c60;
 extern char DAT_00717c64;
 int no_key_action(void);
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
+int disable_control(int control);
 int add_icon_bar(void);
 int FUN_0046aad0(void);
 int draw_car_setup_page(void);
 int car_setup_page_action(void);
-int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int sprintf();
 
 void show_car_setup_page(void)
 {
-    int local_d0;
-    char local_cc [200];
+    int control;
+    char this_text [200];
 
     control_pictures = page_button_pictures;
     if ((page_context == 5) || (page_context == 7)) {
@@ -97,25 +97,25 @@ void show_car_setup_page(void)
         disable_control(control_count - 2);
         disable_control(control_count - 1);
     }
-    sprintf(local_cc, &DAT_00717c0c,
+    sprintf(this_text, &DAT_00717c0c,
         (int)chassis[page_choice_1][page_choice_2].gears);
     add_control(1, &DAT_00717c10, 0x4a, 0x8c, 4, 0x4026, 0, 0, 8);
     add_control(2, &DAT_00717c14, 0x36, 0x8c, 4, 0x4028, 0, 0, 0x10);
-    add_text_field(0x13, 0x8c, 0x35, 0xa0, 0, 3, local_cc, 0);
+    add_text_field(0x13, 0x8c, 0x35, 0xa0, 0, 3, this_text, 0);
     page_controls[control_count - 1].value = 4;
     FUN_0044e980(3, 0x69, 0x66, 0x65, 0x3c);
-    sprintf(local_cc, &DAT_00717c18,
+    sprintf(this_text, &DAT_00717c18,
         (int)chassis[page_choice_1][page_choice_2].front_wing);
     add_control(0xb, &DAT_00717c1c, 0xa8, 199, 4, 0x4026, 0, 0, 8);
     add_control(0xc, &DAT_00717c20, 0x94, 199, 4, 0x4028, 0, 0, 0x10);
-    add_text_field(0x94, 0xdc, 0xbc, 0xee, 0, 3, local_cc, 0);
+    add_text_field(0x94, 0xdc, 0xbc, 0xee, 0, 3, this_text, 0);
     page_controls[control_count - 1].value = 0xd;
     FUN_0044e980(0xe, 0xc5, 0xb9, 0x41, 0x41);
-    sprintf(local_cc, &DAT_00717c24,
+    sprintf(this_text, &DAT_00717c24,
         (int)chassis[page_choice_1][page_choice_2].rear_wing);
     add_control(0x15, &DAT_00717c28, 0x15b, 199, 4, 0x4026, 0, 0, 8);
     add_control(0x16, &DAT_00717c2c, 0x147, 199, 4, 0x4028, 0, 0, 0x10);
-    add_text_field(0x147, 0xdc, 0x16d, 0xee, 0, 3, local_cc, 0);
+    add_text_field(0x147, 0xdc, 0x16d, 0xee, 0, 3, this_text, 0);
     page_controls[control_count - 1].value = 0x17;
     FUN_0044e980(0x18, 0x179, 0xb9, 0x3c, 0x3c);
     FUN_0044e980(0x20, 0x1c1, 0x106, 0x5a, 0x5a);
@@ -129,9 +129,9 @@ void show_car_setup_page(void)
     add_control(0x33, &DAT_00717c44, 0x1b, 0x147, 0, 0, 0, 0, 0x10);
     add_control(0x28, &DAT_00717c48, 0xfc, 0x147, 0, 0, 0, 0, 8);
     add_control(0x29, &DAT_00717c4c, 0xe8, 0x147, 0, 0, 0, 0, 0x10);
-    sprintf(local_cc, &DAT_00717c50,
+    sprintf(this_text, &DAT_00717c50,
         (int)chassis[page_choice_1][page_choice_2].ballast);
-    add_text_field(0xb8, 0x147, 0xe7, 0x15b, 0, 3, local_cc, 0);
+    add_text_field(0xb8, 0x147, 0xe7, 0x15b, 0, 3, this_text, 0);
     page_controls[control_count - 1].value = 0x2a;
     add_control(0x3c, &DAT_00717c54, 0x43, 0x39, 1, 0, 0, 0x57, 0x8000);
     if (((page_context == 5) || (page_context == 6)) || (page_context == 7)) {
@@ -143,10 +143,10 @@ void show_car_setup_page(void)
     add_control(0x49, &DAT_00717c64, 0x178, 0x86, 1, 0, 0, 0, 0x20);
     FUN_0046aad0();
     if (page_context == 6) {
-        for (local_d0 = 5; local_d0 < (control_count + 0); local_d0 = local_d0 + 1) {
-            if ((page_controls[local_d0].type == 9) ||
-                (page_controls[local_d0].type == 3)) {
-                disable_control(local_d0);
+        for (control = 5; control < (control_count + 0); control = control + 1) {
+            if ((page_controls[control].type == 9) ||
+                (page_controls[control].type == 3)) {
+                disable_control(control);
             }
         }
         disable_control(5);

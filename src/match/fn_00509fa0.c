@@ -11,52 +11,52 @@ extern int _write();
 extern int free();
 extern int malloc();
 
-int FUN_00509fa0(int param_1, int param_2)
+int FUN_00509fa0(int name, int text)
 {
 #pragma pack(push, 1)
     struct {
         int local_10;
-        int local_c;
+        int buffer;
         int local_8;
-        int local_4;
+        int size;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = 0xff00;
-    _f.local_10 = _open(param_1, 0x8000);
+    _f.size = 0xff00;
+    _f.local_10 = _open(name, 0x8000);
     if (_f.local_10 == -1) {
         return *(int *)(_errno());
     }
-    _f.local_8 = _open(param_2, 0x8502, 0x180);
+    _f.local_8 = _open(text, 0x8502, 0x180);
     if (*(int *)(_errno()) == 0x11) {
-        _f.local_8 = _open(param_2, 0x8302, 0x180);
+        _f.local_8 = _open(text, 0x8302, 0x180);
     }
     if (_f.local_8 == -1) {
         return *(int *)(_errno());
     }
-    if ((unsigned int)_filelength(_f.local_10) < _f.local_4) {
-        _f.local_4 = _filelength(_f.local_10);
+    if ((unsigned int)_filelength(_f.local_10) < _f.size) {
+        _f.size = _filelength(_f.local_10);
     }
-    _f.local_c = malloc(_f.local_4);
-    if (_f.local_c == 0) {
-        _f.local_4 = 0x2ee0;
-        _f.local_c = malloc(_f.local_4);
-        if (_f.local_c == 0) {
+    _f.buffer = malloc(_f.size);
+    if (_f.buffer == 0) {
+        _f.size = 0x2ee0;
+        _f.buffer = malloc(_f.size);
+        if (_f.buffer == 0) {
             return 0xc;
         }
     }
     while (_eof(_f.local_10) == 0) {
-        _f.local_4 = _read(_f.local_10, _f.local_c, _f.local_4);
-        if (_f.local_4 == -1) {
+        _f.size = _read(_f.local_10, _f.buffer, _f.size);
+        if (_f.size == -1) {
             return *(int *)(_errno());
         }
-        _f.local_4 = _write(_f.local_8, _f.local_c, _f.local_4);
-        if (_f.local_4 == -1) {
+        _f.size = _write(_f.local_8, _f.buffer, _f.size);
+        if (_f.size == -1) {
             return *(int *)(_errno());
         }
     }
     _close(_f.local_10);
     _close(_f.local_8);
-    free(_f.local_c);
+    free(_f.buffer);
     return 0;
 }

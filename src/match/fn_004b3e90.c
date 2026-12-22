@@ -17,27 +17,27 @@ int __stdcall sndPlaySoundA(int, int);
 int strcat();
 int strcpy();
 
-unsigned int FUN_004b3e90(LPCSTR param_1, unsigned int param_2)
+unsigned int FUN_004b3e90(LPCSTR name, unsigned int param_2)
 {
-    char local_6c [100];
-    HFILE local_8;
+    char the_name [100];
+    HFILE file;
 
     if ((game_options & 1) != 0) {
-        local_8 = _lopen(param_1, 0);
-        if (local_8 == -1) {
-            strcpy(local_6c, &DAT_00715008);
-            strcat(local_6c, &DAT_007194c0);
-            strcat(local_6c, param_1);
-            local_8 = _lopen(local_6c, 0);
-            if (local_8 == -1) {
+        file = _lopen(name, 0);
+        if (file == -1) {
+            strcpy(the_name, &DAT_00715008);
+            strcat(the_name, &DAT_007194c0);
+            strcat(the_name, name);
+            file = _lopen(the_name, 0);
+            if (file == -1) {
                 return 0;
             }
         }
         else {
-            strcpy(local_6c, param_1);
+            strcpy(the_name, name);
         }
-        _lclose(local_8);
-        sndPlaySoundA(local_6c, param_2 | 2);
+        _lclose(file);
+        sndPlaySoundA(the_name, param_2 | 2);
         return 1;
     }
     else {

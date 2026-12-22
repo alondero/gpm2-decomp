@@ -5,21 +5,21 @@
 
 extern short track_points;
 
-int FUN_004a0930(int param_1, int param_2)
+int FUN_004a0930(int car, int other_car)
 {
-    int iVar1;
+    int result;
 
-    if (param_2 == -1) {
+    if (other_car == -1) {
         return 100;
     }
-    if (cars[param_2].track_position <
-        cars[param_1].track_position) {
-        iVar1 = ((int)cars[param_2].track_position + (int)track_points) -
-            (int)cars[param_1].track_position;
+    if (cars[other_car].track_position <
+        cars[car].track_position) {
+        result = ((int)cars[other_car].track_position + (int)track_points) -
+            (int)cars[car].track_position;
     }
     else {
-        iVar1 = (int)cars[param_2].track_position -
-            (int)cars[param_1].track_position;
+        result = (int)cars[other_car].track_position -
+            (int)cars[car].track_position;
     }
-    return iVar1;
+    return result;
 }

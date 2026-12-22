@@ -9,12 +9,12 @@ extern int page_choice_2;
 int team_car();
 int FUN_0050bb50();
 
-void FUN_0050be40(int param_1)
+void FUN_0050be40(int team)
 {
-    page_choice_2 = FUN_0050bb50(param_1, 2);
+    page_choice_2 = FUN_0050bb50(team, 2);
     race_seat = page_choice_2;
-    page_choice_1 = param_1;
+    page_choice_1 = team;
     race_team = page_choice_1;
-    focus_car = param_1 * 3;
+    focus_car = team * 3;
     focus_car = team_car(page_choice_2, page_choice_1);
 }

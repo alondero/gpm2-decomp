@@ -6,9 +6,9 @@
 extern unsigned char event_index;
 extern short player_team;
 extern unsigned int panel_control;
-int close_panel(unsigned char param_1);
-int FUN_00419450(int param_1, int param_2, unsigned char param_3);
-int FUN_00426e40(unsigned int param_1, int param_2);
+int close_panel(unsigned char flags);
+int FUN_00419450(int team, int driver, unsigned char param_3);
+int hire_assistant(unsigned int role, int person);
 int next_event(void);
 int contract_expired_panel_action(void);
 
@@ -21,7 +21,7 @@ void vacancy_panel_action(void)
                 events[(unsigned int)event_index].values[1]);
         }
         else {
-            FUN_00426e40(events[(unsigned int)event_index].kind - 9, (int)player_team);
+            hire_assistant(events[(unsigned int)event_index].kind - 9, (int)player_team);
         }
         next_event();
     }

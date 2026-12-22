@@ -8,23 +8,23 @@ extern unsigned char text_buffer;
 extern char text_colour;
 extern unsigned int app_instance;
 extern char s_td_winp2_pcx_0071595c[];
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int palette_is_black(void);
-int load_backdrop(char *param_1, unsigned int param_2);
+int load_backdrop(char *name, unsigned int flags);
 
 void draw_race_stages_panel(void)
 {
-    int local_8;
-    int mm;
-    int jj;
-    int ww;
+    int e;
+    int text;
+    int the_text;
+    int text_3;
 
-    local_8 = 0;
+    e = 0;
     load_backdrop(s_td_winp2_pcx_0071595c, 0x34);
-    for (; local_8 < 5; local_8 = local_8 + 1) {
-        LoadStringA(app_instance, local_8 + 0x262, &text_buffer, 0xff);
-        mm = (int)&text_buffer;
-        draw_panel_text(mm, 0x14, local_8 * 0x30 + 0x28, 0, 0xdc);
+    for (; e < 5; e = e + 1) {
+        LoadStringA(app_instance, e + 0x262, &text_buffer, 0xff);
+        text = (int)&text_buffer;
+        draw_panel_text(text, 0x14, e * 0x30 + 0x28, 0, 0xdc);
     }
     if (palette_is_black() != 0) {
         text_colour = -0x24;
@@ -33,9 +33,9 @@ void draw_race_stages_panel(void)
         text_colour = -0x24;
     }
     LoadStringA(app_instance, 0x12a3, &text_buffer, 0xff);
-    jj = (int)&text_buffer;
-    draw_panel_text(jj, 0xfa, 0x28, 0, (int)text_colour);
+    the_text = (int)&text_buffer;
+    draw_panel_text(the_text, 0xfa, 0x28, 0, (int)text_colour);
     LoadStringA(app_instance, 0x12a4, &text_buffer, 0xff);
-    ww = (int)&text_buffer;
-    draw_panel_text(ww, 0xfa, 0x38, 0, (int)text_colour);
+    text_3 = (int)&text_buffer;
+    draw_panel_text(text_3, 0xfa, 0x38, 0, (int)text_colour);
 }

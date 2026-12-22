@@ -4,8 +4,8 @@
 #include "car.h"
 
 extern unsigned int DAT_0058a5f8;
-int FUN_004fb150(int param_1);
-int FUN_00516ca0(int param_1);
+int FUN_004fb150(int redraw);
+int FUN_00516ca0(int record);
 
 void FUN_004fb070(char param_1)
 {

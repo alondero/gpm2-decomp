@@ -34,7 +34,7 @@ extern int memset();
 extern int sprintf();
 extern int strlen();
 
-int send_packet(int param_1, int param_2, int param_3, int param_4, int param_5)
+int send_packet(int type, int param_2, int target, int flags, int data)
 {
 #pragma pack(push, 1)
     struct {
@@ -50,24 +50,24 @@ int send_packet(int param_1, int param_2, int param_3, int param_4, int param_5)
         int local_4c;
         int local_48;
         int local_44;
-        char local_40;
+        char buffer;
         char pad_5[1];
-        int local_3e;
-        int local_3a;
-        int local_36;
-        int local_32;
+        int type;
+        int size;
+        int player;
+        int result;
         char pad_6[2];
         int local_2c;
         int local_28;
         int local_24;
         int local_20;
         char pad_7[4];
-        int local_18;
-        int local_14;
+        int lparam;
+        int other_player;
         char pad_8[4];
-        int local_c;
-        int local_8;
-        int local_4;
+        int text;
+        int i;
+        int player_3;
     } _f;
 #pragma pack(pop)
 
@@ -99,104 +99,104 @@ LAB_00506c8e:
         if (network_mode == 2) {
         }
     }
-    _f.local_4c = (int)&param_5;
+    _f.local_4c = (int)&data;
     FUN_005080d0();
     if (network_mode == 0x63 || network_mode == 1) {
         (*(int (__fastcall *)(int))*(int *)(*(int *)(_f.local_28 + 0x866) + 0x54))(*(int *)(_f.local_28 + 0x866));
     }
     DAT_0055dc00 = 0;
-    switch (param_3) {
+    switch (target) {
     case 0xfb:
     case 0xfe:
-        _f.local_14 = 0;
-        _f.local_4 = network_players - 1;
+        _f.other_player = 0;
+        _f.player_3 = network_players - 1;
         break;
     case 0xfd:
-        _f.local_14 = 1;
-        _f.local_4 = network_players - 1;
+        _f.other_player = 1;
+        _f.player_3 = network_players - 1;
         break;
     case 0xfc:
-        _f.local_4 = 0;
-        _f.local_14 = _f.local_4;
+        _f.player_3 = 0;
+        _f.other_player = _f.player_3;
         break;
     case 0xff:
-        _f.local_4 = network_player;
-        _f.local_14 = _f.local_4;
+        _f.player_3 = network_player;
+        _f.other_player = _f.player_3;
         break;
     default:
-        _f.local_4 = param_3;
-        _f.local_14 = _f.local_4;
-        if (param_3 < 0 || (network_players + 0) <= param_3) {
+        _f.player_3 = target;
+        _f.other_player = _f.player_3;
+        if (target < 0 || (network_players + 0) <= target) {
             return 0;
         }
         break;
     }
-    _f.local_40 = 0x1f;
-    _f.local_3e = param_1;
-    _f.local_36 = network_player;
-    switch (param_1) {
+    _f.buffer = 0x1f;
+    _f.type = type;
+    _f.player = network_player;
+    switch (type) {
     case 0:
         _f.local_4c += 4;
-        _f.local_c = *(int *)(_f.local_4c - 4);
-        _f.local_18 = _f.local_c;
-        _f.local_3a = strlen(_f.local_c) + 1;
+        _f.text = *(int *)(_f.local_4c - 4);
+        _f.lparam = _f.text;
+        _f.size = strlen(_f.text) + 1;
         break;
     case 9:
-        param_4 |= 8;
+        flags |= 8;
         break;
     case 0xa:
         _f.local_4c += 4;
         _f.local_44 = *(int *)(_f.local_4c - 4);
-        _f.local_18 = (int)&_f.local_44;
-        _f.local_3a = 4;
+        _f.lparam = (int)&_f.local_44;
+        _f.size = 4;
         break;
     case 1:
         _f.local_4c += 4;
-        _f.local_18 = *(int *)(_f.local_4c - 4);
-        _f.local_3a = 0;
+        _f.lparam = *(int *)(_f.local_4c - 4);
+        _f.size = 0;
         break;
     case 8:
         _f.local_4c += 4;
         _f.local_44 = *(int *)(_f.local_4c - 4);
-        _f.local_18 = (int)&_f.local_44;
-        _f.local_3a = 4;
+        _f.lparam = (int)&_f.local_44;
+        _f.size = 4;
         break;
     case 3:
     case 7:
         _f.local_4c += 4;
         _f.local_2c = *(int *)(_f.local_4c - 4);
-        _f.local_18 = _f.local_2c;
-        _f.local_3a = 0x84;
+        _f.lparam = _f.local_2c;
+        _f.size = 0x84;
         break;
     case 4:
         _f.local_4c += 4;
         _f.local_48 = *(int *)(_f.local_4c - 4);
-        _f.local_18 = _f.local_48;
-        _f.local_3a = 0x18;
+        _f.lparam = _f.local_48;
+        _f.size = 0x18;
         break;
     case 5:
         _f.local_4c += 4;
-        _f.local_18 = *(int *)(_f.local_4c - 4);
-        _f.local_3a = 0x1c;
+        _f.lparam = *(int *)(_f.local_4c - 4);
+        _f.size = 0x1c;
         break;
     case 6:
         _f.local_4c += 4;
-        _f.local_18 = *(int *)(_f.local_4c - 4);
+        _f.lparam = *(int *)(_f.local_4c - 4);
         _f.local_4c += 4;
-        _f.local_3a = *(int *)(_f.local_4c - 4);
+        _f.size = *(int *)(_f.local_4c - 4);
         break;
     default:
         _f.local_4c += 4;
-        _f.local_18 = *(int *)(_f.local_4c - 4);
+        _f.lparam = *(int *)(_f.local_4c - 4);
         _f.local_4c += 4;
-        _f.local_3a = *(int *)(_f.local_4c - 4);
+        _f.size = *(int *)(_f.local_4c - 4);
         break;
     }
-    *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.local_40;
-    DAT_0054e8c8 = _f.local_18;
-    if (param_1 == 3) {
-        for (_f.local_8 = _f.local_14; _f.local_4 >= _f.local_8; _f.local_8++) {
-            if ((((&network_player)[0] + 0) == _f.local_8 && param_3 != 0xfe) || ((&network_player)[0] + 0) != _f.local_8) {
+    *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.buffer;
+    DAT_0054e8c8 = _f.lparam;
+    if (type == 3) {
+        for (_f.i = _f.other_player; _f.player_3 >= _f.i; _f.i++) {
+            if ((((&network_player)[0] + 0) == _f.i && target != 0xfe) || ((&network_player)[0] + 0) != _f.i) {
                 (*(int *)(_f.local_2c + 0x18))++;
                 if (_f.local_2c != (int)DAT_0055d530) {
                     DAT_0055d548++;
@@ -210,27 +210,27 @@ LAB_00506c8e:
         DAT_0056c6cc = 0;
     }
     memset((int)DAT_0054e9a0, 0, 0x10);
-    for (_f.local_8 = _f.local_14; _f.local_4 >= _f.local_8; _f.local_8++) {
-        if (((&network_player)[0] + 0) == _f.local_8) {
-            if (param_3 != 0xfe) {
+    for (_f.i = _f.other_player; _f.player_3 >= _f.i; _f.i++) {
+        if (((&network_player)[0] + 0) == _f.i) {
+            if (target != 0xfe) {
                 no_action("Self-Process msg:");
-                FUN_005072d0((int)&_f.local_40, _f.local_18);
+                FUN_005072d0((int)&_f.buffer, _f.lparam);
             }
         }
         else {
-            *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.local_40;
-            DAT_0054e8c8 = _f.local_18;
-            sprintf((int)DAT_0054e9b0, "chunk size=%d  type=%d", _f.local_3a, _f.local_3e);
+            *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.buffer;
+            DAT_0054e8c8 = _f.lparam;
+            sprintf((int)DAT_0054e9b0, "chunk size=%d  type=%d", _f.size, _f.type);
             no_action((int)DAT_0054e9b0);
             *(char *)DAT_0054e9b0 = 0;
-            memcpy((int)(DAT_0054e9b0 + 1), (int)&_f.local_40, 0x12);
-            memcpy((int)(DAT_0054e9b0 + 0x13), DAT_0054e8c8, _f.local_3a);
-            if (_f.local_3e == 0x17) {
+            memcpy((int)(DAT_0054e9b0 + 1), (int)&_f.buffer, 0x12);
+            memcpy((int)(DAT_0054e9b0 + 0x13), DAT_0054e8c8, _f.size);
+            if (_f.type == 0x17) {
                 no_action("Send SM_MSG_LOAD_NET_FILE");
             }
-            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.local_8 * 0x22), 1, (int)DAT_0054e9b0, _f.local_3a + 0x13);
+            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.i * 0x22), 1, (int)DAT_0054e9b0, _f.size + 0x13);
             goto LAB_005071e3;
-            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.local_8 * 0x22), 0, (int)DAT_0054e9b0, _f.local_3a + 0x13);
+            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.i * 0x22), 0, (int)DAT_0054e9b0, _f.size + 0x13);
         LAB_005071e3:
             ;
             if (_f.local_58 >= 0) {
@@ -253,10 +253,10 @@ LAB_00506c8e:
     }
     _f.local_4c = 0;
     DAT_0071b9e0 = 0;
-    if ((param_4 & 8) != 0) {
+    if ((flags & 8) != 0) {
         GlobalUnlock(*(int *)(DAT_0055d44c + _f.local_20 * 0x32));
     }
     if ((param_2 & 1) != 0) {
     }
-    return _f.local_32;
+    return _f.result;
 }

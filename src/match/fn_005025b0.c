@@ -13,22 +13,22 @@ int send_packet();
 
 void FUN_005025b0()
 {
-    int pp;
+    int count;
 
-    pp = 0;
+    count = 0;
     if (DAT_0056c6c8[0] == 0 && DAT_0056c6cc == 0) {
         return;
     }
     while (DAT_0056c6c8[0] > DAT_0056c6cc) {
         DAT_0056c6cc++;
-        DAT_0056c6e4[pp * 6] = 1;
+        DAT_0056c6e4[count * 6] = 1;
         if (DAT_0056c6c0 == 0x75) {
-            DAT_0056c6d0[pp * 6] = 0;
+            DAT_0056c6d0[count * 6] = 0;
         } else {
-            DAT_0056c6d0[pp * 6] = 1;
+            DAT_0056c6d0[count * 6] = 1;
         }
         FUN_00502670(&DAT_0056c6b0);
-        pp++;
+        count++;
     }
     send_packet(0x78, 0, 0xfe, 0, &player_team, 2);
 }

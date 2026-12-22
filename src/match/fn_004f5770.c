@@ -4,17 +4,17 @@
 #include "window.h"
 
 int FUN_004f5ec0(void);
-int push_window(int param_1);
+int push_window(int window);
 int pop_window(void);
 
-void redraw_window(int param_1)
+void redraw_window(int window)
 {
     int iVar1;
 
     iVar1 = 1;
-    if (((0 <= param_1) && (windows[param_1].handle != 0)) &&
-        (windows[param_1].in_use != 0)) {
-        if (push_window(param_1) == -1) {
+    if (((0 <= window) && (windows[window].handle != 0)) &&
+        (windows[window].in_use != 0)) {
+        if (push_window(window) == -1) {
             iVar1 = 0;
         }
         FUN_004f5ec0();

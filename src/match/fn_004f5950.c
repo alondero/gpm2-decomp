@@ -26,56 +26,56 @@ __declspec(dllimport) int __stdcall GetWindowRect(int, int);
 __declspec(dllimport) int __stdcall IsIconic(int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-int __stdcall FUN_004f5950(int param_1, int param_2, int param_3, int param_4)
+int __stdcall FUN_004f5950(int handle, int param_2, int wparam, int lparam)
 {
 #pragma pack(push, 1)
     struct {
-        int local_70;
-        char local_6c[8];
+        int window;
+        char rect[8];
         int local_64;
         int local_60;
-        int local_5c;
-        char local_58[8];
+        int lparam;
+        char rect_2[8];
         int local_50;
         int local_4c;
-        int local_48;
-        int local_44;
-        char local_40[64];
+        int dc;
+        int other_window;
+        char paint[64];
     } _f;
 #pragma pack(pop)
 
     switch (param_2 & 0xffff) {
     case 0x200:
-        if (param_1 == window_handle) {
-            return FUN_00401710(param_1, param_2, param_3, param_4);
+        if (handle == window_handle) {
+            return FUN_00401710(handle, param_2, wparam, lparam);
         }
         else {
             return 0;
         }
     case 0x100:
     case 0x101:
-        if (windows[current_window].handle != param_1) {
-            SendMessageA(param_1, 6, 1, param_1);
+        if (windows[current_window].handle != handle) {
+            SendMessageA(handle, 6, 1, handle);
         }
-        return FUN_00401710(param_1, param_2, param_3, param_4);
+        return FUN_00401710(handle, param_2, wparam, lparam);
     case 0x201:
     case 0x202:
     case 0x204:
     case 0x205:
-        if (windows[current_window].handle != param_1) {
+        if (windows[current_window].handle != handle) {
             SendMessageA(window_handle, 6, 0, window_handle);
-            SendMessageA(param_1, 6, 1, param_1);
+            SendMessageA(handle, 6, 1, handle);
         }
-        mouse_x = param_4 & 0xffff;
-        mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
-        return FUN_00401710(param_1, param_2, param_3, param_4);
+        mouse_x = lparam & 0xffff;
+        mouse_y = (unsigned int)lparam >> 0x10 & 0xffff;
+        return FUN_00401710(handle, param_2, wparam, lparam);
     case 0xf:
-        _f.local_48 = BeginPaint(param_1, (int)_f.local_40);
+        _f.dc = BeginPaint(handle, (int)_f.paint);
         if (palette != 0) {
-            use_palette(_f.local_48, palette, 0);
+            use_palette(_f.dc, palette, 0);
         }
-        FUN_004f5dc0(param_1);
-        EndPaint(param_1, (int)_f.local_40);
+        FUN_004f5dc0(handle);
+        EndPaint(handle, (int)_f.paint);
         return 0;
     case 6:
         if (DAT_00717608 != 0) {
@@ -87,14 +87,14 @@ int __stdcall FUN_004f5950(int param_1, int param_2, int param_3, int param_4)
         case 2:
             break;
         default:
-            if (param_3 == 1 || param_3 == 2) {
-                _f.local_70 = FUN_004f5e30(param_1);
-                restore_window(_f.local_70);
+            if (wparam == 1 || wparam == 2) {
+                _f.window = FUN_004f5e30(handle);
+                restore_window(_f.window);
             }
             else {
-                if (param_1 == window_handle) {
-                    _f.local_70 = FUN_004f5e30(param_1);
-                    store_window(_f.local_70, param_1);
+                if (handle == window_handle) {
+                    _f.window = FUN_004f5e30(handle);
+                    store_window(_f.window, handle);
                     window_handle = 0;
                     current_window = 0;
                 }
@@ -104,30 +104,30 @@ int __stdcall FUN_004f5950(int param_1, int param_2, int param_3, int param_4)
         return 0;
         return 0;
     case 5:
-        if (param_3 == 1) {
+        if (wparam == 1) {
             break;
         }
     case 3:
-        if (IsIconic(param_1) == 0) {
-            _f.local_44 = FUN_004f5e30(param_1);
-            GetWindowRect(windows[_f.local_44].handle, (int)_f.local_6c);
-            GetClientRect(windows[_f.local_44].handle, (int)_f.local_58);
+        if (IsIconic(handle) == 0) {
+            _f.other_window = FUN_004f5e30(handle);
+            GetWindowRect(windows[_f.other_window].handle, (int)_f.rect);
+            GetClientRect(windows[_f.other_window].handle, (int)_f.rect_2);
             _f.local_64 = _f.local_50;
             _f.local_60 = _f.local_4c;
-            FUN_004f8ab0(windows[_f.local_44].kind, (int)_f.local_6c);
+            FUN_004f8ab0(windows[_f.other_window].kind, (int)_f.rect);
         }
         break;
     case 0x24:
-        _f.local_44 = FUN_004f5e30(param_1);
-        if (_f.local_44 != -1) {
-            _f.local_5c = param_4;
-            *(int *)(_f.local_5c + 0x20) = windows[_f.local_44].width;
-            *(int *)(_f.local_5c + 0x24) = windows[_f.local_44].height;
+        _f.other_window = FUN_004f5e30(handle);
+        if (_f.other_window != -1) {
+            _f.lparam = lparam;
+            *(int *)(_f.lparam + 0x20) = windows[_f.other_window].width;
+            *(int *)(_f.lparam + 0x24) = windows[_f.other_window].height;
         }
         return 0;
     case 0x10:
         destroy_window(current_window);
         return 0;
     }
-    return DefWindowProcA(param_1, param_2 & 0xffff, param_3, param_4);
+    return DefWindowProcA(handle, param_2 & 0xffff, wparam, lparam);
 }

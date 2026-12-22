@@ -8,9 +8,9 @@ extern unsigned char session_type;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int text_width(int param_1, unsigned int param_2);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int text_width(int text, unsigned int font);
+int restore_area(int x, int y, int width, int height);
 int FUN_0049d8e0(void);
 int FUN_0049daa0(void);
 int FUN_0049de50(void);
@@ -18,20 +18,20 @@ int FUN_004a1450(void);
 
 void FUN_004f7540(void)
 {
-    int iVar1;
-    int ff;
-    int ss;
+    int the_width;
+    int text_3;
+    int text_4;
 
     restore_area(0, 0, 0x13a, 0xe2);
     FUN_004a1450();
     if (((session_type == 1) || (session_type == 3)) || (session_type == 4)) {
         LoadStringA(app_instance, session_type + 0x261, &text_buffer, 0xff);
-        ff = (int)&text_buffer;
-        iVar1 = text_width(ff, 10);
+        text_3 = (int)&text_buffer;
+        the_width = text_width(text_3, 10);
         text_colour = 10;
         LoadStringA(app_instance, session_type + 0x261, &text_buffer, 0xff);
-        ss = (int)&text_buffer;
-        draw_text(ss, 0x9d - iVar1 / 2, 0x5a, 10);
+        text_4 = (int)&text_buffer;
+        draw_text(text_4, 0x9d - the_width / 2, 0x5a, 10);
     }
     else {
         FUN_0049d8e0();

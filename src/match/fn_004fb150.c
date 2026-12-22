@@ -9,28 +9,28 @@ extern int DAT_0058a5f8;
 extern unsigned char text_buffer;
 extern char text_colour;
 extern int app_instance;
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int redraw_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_004fb150(int param_1)
+void FUN_004fb150(int redraw)
 {
-    int iVar1;
-    int ff;
+    int text;
+    int the_text;
 
     text_colour = 0xb;
     if (cars[DAT_0058a5f8].tyres[0].compound == 6) {
         LoadStringA(app_instance, 0x3b3f, &text_buffer, 0xff);
-        iVar1 = (int)&text_buffer;
-        redraw_text(iVar1, 0x9d, 0x83, 100, 0);
+        text = (int)&text_buffer;
+        redraw_text(text, 0x9d, 0x83, 100, 0);
     }
     else {
         LoadStringA(app_instance, 0x3b3e, &text_buffer, 0xff);
-        ff = (int)&text_buffer;
-        redraw_text(ff, 0x9d, 0x83, 100, 0);
+        the_text = (int)&text_buffer;
+        redraw_text(the_text, 0x9d, 0x83, 100, 0);
     }
     draw_bevel(0x99, 0x80, 0x104, 0x93, 10, 0xb, 0);
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0x99, 0x82, 0x69, 0x10);
     }
 }

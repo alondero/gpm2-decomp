@@ -4,8 +4,8 @@
 int toggle_control();
 int set_controls_on();
 
-void FUN_00473050(int a1, int a2, int a3, int a4)
+void FUN_00473050(int first, int last, int control, int style)
 {
-    set_controls_on(a1, a2, 0, a4);
-    toggle_control(a3, a4);
+    set_controls_on(first, last, 0, style);
+    toggle_control(control, style);
 }

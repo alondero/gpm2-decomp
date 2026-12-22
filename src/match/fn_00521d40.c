@@ -6,121 +6,121 @@ extern int app_instance;
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
 
-void FUN_00521d40(int param_1, int param_2)
+void FUN_00521d40(int param_1, int text)
 {
 #pragma pack(push, 1)
     struct {
-        int local_48;
-        int local_44;
-        int local_40;
-        int local_3c;
-        int local_38;
-        int local_34;
-        int local_30;
-        int local_2c;
-        int local_28;
-        int local_24;
-        int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
+        int text;
+        int text_2;
+        int text_3;
+        int text_4;
+        int text_5;
+        int text_6;
+        int text_7;
+        int text_8;
+        int text_9;
+        int text_10;
+        int text_11;
+        int text_12;
+        int text_13;
+        int text_14;
+        int text_15;
+        int text_16;
+        int text_17;
+        int text_18;
     } _f;
 #pragma pack(pop)
 
     switch (param_1) {
     case 1:
         LoadStringA(app_instance, 0x2324, (int)text_buffer, 0xff);
-        _f.local_4 = (int)text_buffer;
-        strcpy(param_2, _f.local_4);
+        _f.text_18 = (int)text_buffer;
+        strcpy(text, _f.text_18);
         return;
     case 2:
         LoadStringA(app_instance, 0x2325, (int)text_buffer, 0xff);
-        _f.local_8 = (int)text_buffer;
-        strcpy(param_2, _f.local_8);
+        _f.text_17 = (int)text_buffer;
+        strcpy(text, _f.text_17);
         return;
     case 0xa:
         LoadStringA(app_instance, 0x2357, (int)text_buffer, 0xff);
-        _f.local_c = (int)text_buffer;
-        strcpy(param_2, _f.local_c);
+        _f.text_16 = (int)text_buffer;
+        strcpy(text, _f.text_16);
         return;
     case 0xb:
         LoadStringA(app_instance, 0x2326, (int)text_buffer, 0xff);
-        _f.local_10 = (int)text_buffer;
-        strcpy(param_2, _f.local_10);
+        _f.text_15 = (int)text_buffer;
+        strcpy(text, _f.text_15);
         return;
     case 0xc:
         LoadStringA(app_instance, 0x2327, (int)text_buffer, 0xff);
-        _f.local_14 = (int)text_buffer;
-        strcpy(param_2, _f.local_14);
+        _f.text_14 = (int)text_buffer;
+        strcpy(text, _f.text_14);
         return;
     case 3:
         LoadStringA(app_instance, 0x2328, (int)text_buffer, 0xff);
-        _f.local_18 = (int)text_buffer;
-        strcpy(param_2, _f.local_18);
+        _f.text_13 = (int)text_buffer;
+        strcpy(text, _f.text_13);
         return;
     case 4:
         LoadStringA(app_instance, 0x2329, (int)text_buffer, 0xff);
-        _f.local_1c = (int)text_buffer;
-        strcpy(param_2, _f.local_1c);
+        _f.text_12 = (int)text_buffer;
+        strcpy(text, _f.text_12);
         return;
     case 5:
         LoadStringA(app_instance, 0x232a, (int)text_buffer, 0xff);
-        _f.local_20 = (int)text_buffer;
-        strcpy(param_2, _f.local_20);
+        _f.text_11 = (int)text_buffer;
+        strcpy(text, _f.text_11);
         return;
     case 6:
         LoadStringA(app_instance, 0x232b, (int)text_buffer, 0xff);
-        _f.local_24 = (int)text_buffer;
-        strcpy(param_2, _f.local_24);
+        _f.text_10 = (int)text_buffer;
+        strcpy(text, _f.text_10);
         return;
     case 7:
         LoadStringA(app_instance, 0x232c, (int)text_buffer, 0xff);
-        _f.local_28 = (int)text_buffer;
-        strcpy(param_2, _f.local_28);
+        _f.text_9 = (int)text_buffer;
+        strcpy(text, _f.text_9);
         return;
     case 8:
         LoadStringA(app_instance, 0x232d, (int)text_buffer, 0xff);
-        _f.local_2c = (int)text_buffer;
-        strcpy(param_2, _f.local_2c);
+        _f.text_8 = (int)text_buffer;
+        strcpy(text, _f.text_8);
         return;
     case 9:
         LoadStringA(app_instance, 0x232e, (int)text_buffer, 0xff);
-        _f.local_30 = (int)text_buffer;
-        strcpy(param_2, _f.local_30);
+        _f.text_7 = (int)text_buffer;
+        strcpy(text, _f.text_7);
         return;
     case 0xd:
         LoadStringA(app_instance, 0x232f, (int)text_buffer, 0xff);
-        _f.local_34 = (int)text_buffer;
-        strcpy(param_2, _f.local_34);
+        _f.text_6 = (int)text_buffer;
+        strcpy(text, _f.text_6);
         return;
     case 0xe:
         LoadStringA(app_instance, 0x2330, (int)text_buffer, 0xff);
-        _f.local_38 = (int)text_buffer;
-        strcpy(param_2, _f.local_38);
+        _f.text_5 = (int)text_buffer;
+        strcpy(text, _f.text_5);
         return;
     case 0xf:
         LoadStringA(app_instance, 0x2331, (int)text_buffer, 0xff);
-        _f.local_3c = (int)text_buffer;
-        strcpy(param_2, _f.local_3c);
+        _f.text_4 = (int)text_buffer;
+        strcpy(text, _f.text_4);
         return;
     case 0x46:
         LoadStringA(app_instance, 0x2408, (int)text_buffer, 0xff);
-        _f.local_40 = (int)text_buffer;
-        strcpy(param_2, _f.local_40);
+        _f.text_3 = (int)text_buffer;
+        strcpy(text, _f.text_3);
         return;
     case 0x11:
         LoadStringA(app_instance, 0x276e, (int)text_buffer, 0xff);
-        _f.local_44 = (int)text_buffer;
-        strcpy(param_2, _f.local_44);
+        _f.text_2 = (int)text_buffer;
+        strcpy(text, _f.text_2);
         return;
     default:
         LoadStringA(app_instance, 0x2332, (int)text_buffer, 0xff);
-        _f.local_48 = (int)text_buffer;
-        strcpy(param_2, _f.local_48);
+        _f.text = (int)text_buffer;
+        strcpy(text, _f.text);
         return;
     }
 }

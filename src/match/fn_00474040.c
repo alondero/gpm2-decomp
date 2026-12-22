@@ -15,10 +15,10 @@ extern int panel_x;
 extern int app_instance;
 extern char DAT_00717dc0;
 extern char DAT_00717dc4;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int show_panel(int param_1);
-int add_panel_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int open_panel(char *title, unsigned int width, unsigned int height, int place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int show_panel(int flags);
+int add_panel_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int draw_loan_amount_panel(void);
 int loan_amount_panel_action(void);
 int FUN_00475610(void);
@@ -34,7 +34,7 @@ void show_loan_amount_panel(int param_1)
         char *slot1;
         char *slot0;
     } s;
-    char local_54 [80];
+    char this_text [80];
 
     page_choice_1 = param_1;
     if (param_1 == 1) {
@@ -66,12 +66,12 @@ void show_loan_amount_panel(int param_1)
         add_panel_control(0, s.slot5, 0, 0, 3, 0x6d, 1, 0, 0x5000);
     }
     if (param_1 == 1) {
-        sprintf(local_54, &DAT_00717dc0, FUN_00475610());
-        add_panel_text_field(0x55, 0x46, 0xaa, 0x58, 0, 8, local_54, 0);
+        sprintf(this_text, &DAT_00717dc0, FUN_00475610());
+        add_panel_text_field(0x55, 0x46, 0xaa, 0x58, 0, 8, this_text, 0);
     }
     else {
-        sprintf(local_54, &DAT_00717dc4, teams[player_team].loan_remaining);
-        add_panel_text_field(0x55, 0x46, 0xaa, 0x58, 0, 8, local_54, 0);
+        sprintf(this_text, &DAT_00717dc4, teams[player_team].loan_remaining);
+        add_panel_text_field(0x55, 0x46, 0xaa, 0x58, 0, 8, this_text, 0);
     }
     show_panel(0);
 }

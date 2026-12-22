@@ -3,41 +3,41 @@
 
 #include "driver.h"
 
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int team, unsigned int seat);
 
-unsigned int FUN_004ce1c0(int param_1)
+unsigned int FUN_004ce1c0(int driver)
 {
-    int mm;
-    int pp;
-    int jj;
-    int ww;
+    int team;
+    int the_driver_number;
+    int driver_number;
+    int driver_number_index;
 
-    if ((char)drivers[param_1].absence_races != 0) {
+    if ((char)drivers[driver].absence_races != 0) {
         return 0;
     }
-    if (drivers[param_1].contract_races_left < 4) {
+    if (drivers[driver].contract_races_left < 4) {
         return 0;
     }
-    mm = drivers[param_1].team;
-    if (mm >= 0xe) {
+    team = drivers[driver].team;
+    if (team >= 0xe) {
         return 0;
     }
-    pp = find_driver(mm, 0);
-    jj = find_driver(mm, 1);
-    ww = find_driver(mm, 2);
-    if ((((drivers[param_1].seat == 0) &&
-        ((char)drivers[jj - 1].absence_races == 0)) && (ww != 0)) &&
-        ((char)drivers[ww - 1].absence_races == 0)) {
+    the_driver_number = find_driver(team, 0);
+    driver_number = find_driver(team, 1);
+    driver_number_index = find_driver(team, 2);
+    if ((((drivers[driver].seat == 0) &&
+        ((char)drivers[driver_number - 1].absence_races == 0)) && (driver_number_index != 0)) &&
+        ((char)drivers[driver_number_index - 1].absence_races == 0)) {
         return 1;
     }
-    if (((drivers[param_1].seat == 1) &&
-        ((char)drivers[pp - 1].absence_races == 0)) &&
-        ((ww != 0 && ((char)drivers[ww - 1].absence_races == 0)))) {
+    if (((drivers[driver].seat == 1) &&
+        ((char)drivers[the_driver_number - 1].absence_races == 0)) &&
+        ((driver_number_index != 0 && ((char)drivers[driver_number_index - 1].absence_races == 0)))) {
         return 1;
     }
-    if (((drivers[param_1].seat == 2) &&
-        ((char)drivers[pp - 1].absence_races == 0)) &&
-        ((char)drivers[ww - 1].absence_races == 0)) {
+    if (((drivers[driver].seat == 2) &&
+        ((char)drivers[the_driver_number - 1].absence_races == 0)) &&
+        ((char)drivers[driver_number_index - 1].absence_races == 0)) {
         return 1;
     }
     return 0;

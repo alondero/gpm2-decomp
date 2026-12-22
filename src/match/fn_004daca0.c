@@ -17,139 +17,139 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-void FUN_004daca0(int param_1)
+void FUN_004daca0(int team)
 {
 #pragma pack(push, 1)
     struct {
-        int local_120;
-        int local_11c;
-        int local_118;
-        int local_114;
-        int local_110;
-        int local_10c;
-        int local_108;
-        int local_104;
-        int local_100;
-        int local_fc;
-        int local_f8;
-        int local_f4;
-        int local_f0;
-        int local_ec;
-        int local_e8;
-        int local_e4;
-        int local_e0;
-        int local_dc;
-        int local_d8;
-        int local_d4;
-        int local_d0;
-        int local_cc;
-        char local_c8[200];
+        int text;
+        int text_2;
+        int text_3;
+        int text_4;
+        int format;
+        int format_2;
+        int format_3;
+        int format_4;
+        int format_5;
+        int format_6;
+        int format_7;
+        int text_5;
+        int text_6;
+        int format_8;
+        int text_7;
+        int format_9;
+        int format_10;
+        int text_8;
+        int format_11;
+        int y;
+        int x;
+        int absence_races;
+        char text_9[200];
     } _f;
 #pragma pack(pop)
 
-    _f.local_d4 = 0x68;
+    _f.y = 0x68;
     LoadStringA(app_instance, 0xfaa, (int)text_buffer, 0xff);
-    _f.local_d8 = (int)text_buffer;
-    sprintf((int)_f.local_c8, _f.local_d8);
-    draw_text((int)_f.local_c8, 0x78, 0x57, 0);
-    _f.local_d4 += 0x10;
+    _f.format_11 = (int)text_buffer;
+    sprintf((int)_f.text_9, _f.format_11);
+    draw_text((int)_f.text_9, 0x78, 0x57, 0);
+    _f.y += 0x10;
     LoadStringA(app_instance, 0xfab, (int)text_buffer, 0xff);
-    _f.local_dc = (int)text_buffer;
-    _f.local_d0 = draw_text(_f.local_dc, 0x78, _f.local_d4, 0);
-    _f.local_d4 += 0x10;
-    switch (mail[param_1][page_choice_3].values[1]) {
+    _f.text_8 = (int)text_buffer;
+    _f.x = draw_text(_f.text_8, 0x78, _f.y, 0);
+    _f.y += 0x10;
+    switch (mail[team][page_choice_3].values[1]) {
     case 0:
         LoadStringA(app_instance, 0xfc1, (int)text_buffer, 0xff);
-        _f.local_e0 = (int)text_buffer;
-        sprintf((int)_f.local_c8, _f.local_e0, driver_name(mail[param_1][page_choice_3].values[0]));
-        _f.local_d4 += 0x10;
-        _f.local_d0 = draw_text((int)_f.local_c8, 0x78, _f.local_d4, 0);
-        _f.local_cc = (char)drivers[mail[param_1][page_choice_3].values[0]].absence_races;
+        _f.format_10 = (int)text_buffer;
+        sprintf((int)_f.text_9, _f.format_10, driver_name(mail[team][page_choice_3].values[0]));
+        _f.y += 0x10;
+        _f.x = draw_text((int)_f.text_9, 0x78, _f.y, 0);
+        _f.absence_races = (char)drivers[mail[team][page_choice_3].values[0]].absence_races;
         LoadStringA(app_instance, 0xfc2, (int)text_buffer, 0xff);
-        _f.local_e4 = (int)text_buffer;
-        sprintf((int)_f.local_c8, _f.local_e4, _f.local_cc);
-        _f.local_d4 += 0x10;
-        _f.local_d0 = draw_text((int)_f.local_c8, 0x78, _f.local_d4, 0);
+        _f.format_9 = (int)text_buffer;
+        sprintf((int)_f.text_9, _f.format_9, _f.absence_races);
+        _f.y += 0x10;
+        _f.x = draw_text((int)_f.text_9, 0x78, _f.y, 0);
         break;
     default:
-        if ((unsigned int)mail[param_1][page_choice_3].values[1] >= 0x64) {
-            _f.local_d4 += 0x10;
+        if ((unsigned int)mail[team][page_choice_3].values[1] >= 0x64) {
+            _f.y += 0x10;
             LoadStringA(app_instance, 0xc80, (int)text_buffer, 0xff);
-            _f.local_e8 = (int)text_buffer;
-            _f.local_d0 = draw_text(_f.local_e8, 0x78, _f.local_d4, 0);
+            _f.text_7 = (int)text_buffer;
+            _f.x = draw_text(_f.text_7, 0x78, _f.y, 0);
             LoadStringA(app_instance, 0xc81, (int)text_buffer, 0xff);
-            _f.local_ec = (int)text_buffer;
-            sprintf((int)_f.local_c8, _f.local_ec, driver_name(mail[param_1][page_choice_3].values[0]));
-            _f.local_d4 += 0x10;
-            _f.local_d0 = draw_text((int)_f.local_c8, 0x78, _f.local_d4, 0);
-            _f.local_d4 += 0x10;
+            _f.format_8 = (int)text_buffer;
+            sprintf((int)_f.text_9, _f.format_8, driver_name(mail[team][page_choice_3].values[0]));
+            _f.y += 0x10;
+            _f.x = draw_text((int)_f.text_9, 0x78, _f.y, 0);
+            _f.y += 0x10;
             LoadStringA(app_instance, 0xc82, (int)text_buffer, 0xff);
-            _f.local_f0 = (int)text_buffer;
-            _f.local_d0 = draw_text(_f.local_f0, 0x78, _f.local_d4, 0);
+            _f.text_6 = (int)text_buffer;
+            _f.x = draw_text(_f.text_6, 0x78, _f.y, 0);
         }
         else {
-            _f.local_d4 += 0x10;
+            _f.y += 0x10;
             LoadStringA(app_instance, 0xfac, (int)text_buffer, 0xff);
-            _f.local_f4 = (int)text_buffer;
-            _f.local_d0 = draw_text(_f.local_f4, 0x78, _f.local_d4, 0);
+            _f.text_5 = (int)text_buffer;
+            _f.x = draw_text(_f.text_5, 0x78, _f.y, 0);
             LoadStringA(app_instance, 0xfad, (int)text_buffer, 0xff);
-            _f.local_f8 = (int)text_buffer;
-            sprintf((int)_f.local_c8, _f.local_f8, driver_name(mail[param_1][page_choice_3].values[0]));
-            _f.local_d4 += 0x10;
-            _f.local_d0 = draw_text((int)_f.local_c8, 0x78, _f.local_d4, 0);
-            switch (mail[param_1][page_choice_3].values[1]) {
+            _f.format_7 = (int)text_buffer;
+            sprintf((int)_f.text_9, _f.format_7, driver_name(mail[team][page_choice_3].values[0]));
+            _f.y += 0x10;
+            _f.x = draw_text((int)_f.text_9, 0x78, _f.y, 0);
+            switch (mail[team][page_choice_3].values[1]) {
             case 1:
                 LoadStringA(app_instance, 0xfae, (int)text_buffer, 0xff);
-                _f.local_fc = (int)text_buffer;
-                sprintf((int)_f.local_c8, _f.local_fc);
+                _f.format_6 = (int)text_buffer;
+                sprintf((int)_f.text_9, _f.format_6);
                 break;
             case 2:
                 LoadStringA(app_instance, 0xfaf, (int)text_buffer, 0xff);
-                _f.local_100 = (int)text_buffer;
-                sprintf((int)_f.local_c8, _f.local_100);
+                _f.format_5 = (int)text_buffer;
+                sprintf((int)_f.text_9, _f.format_5);
                 break;
             case 3:
                 LoadStringA(app_instance, 0xfb0, (int)text_buffer, 0xff);
-                _f.local_104 = (int)text_buffer;
-                sprintf((int)_f.local_c8, _f.local_104);
+                _f.format_4 = (int)text_buffer;
+                sprintf((int)_f.text_9, _f.format_4);
                 break;
             case 4:
                 LoadStringA(app_instance, 0xfb1, (int)text_buffer, 0xff);
-                _f.local_108 = (int)text_buffer;
-                sprintf((int)_f.local_c8, _f.local_108);
+                _f.format_3 = (int)text_buffer;
+                sprintf((int)_f.text_9, _f.format_3);
                 break;
             case 5:
                 LoadStringA(app_instance, 0xfbe, (int)text_buffer, 0xff);
-                _f.local_10c = (int)text_buffer;
-                sprintf((int)_f.local_c8, _f.local_10c);
+                _f.format_2 = (int)text_buffer;
+                sprintf((int)_f.text_9, _f.format_2);
                 break;
             default:
                 LoadStringA(app_instance, 0xfbf, (int)text_buffer, 0xff);
-                _f.local_110 = (int)text_buffer;
-                sprintf((int)_f.local_c8, _f.local_110);
+                _f.format = (int)text_buffer;
+                sprintf((int)_f.text_9, _f.format);
                 break;
             }
-            _f.local_d0 = draw_text((int)_f.local_c8, _f.local_d0, _f.local_d4, 0);
+            _f.x = draw_text((int)_f.text_9, _f.x, _f.y, 0);
         }
         break;
     }
-    if (mail[param_1][page_choice_3].values[1] == 0x64) {
+    if (mail[team][page_choice_3].values[1] == 0x64) {
         LoadStringA(app_instance, 0xc83, (int)text_buffer, 0xff);
-        _f.local_114 = (int)text_buffer;
-        strcpy((int)_f.local_c8, _f.local_114);
+        _f.text_4 = (int)text_buffer;
+        strcpy((int)_f.text_9, _f.text_4);
     }
     else {
         LoadStringA(app_instance, 0xfc0, (int)text_buffer, 0xff);
-        _f.local_118 = (int)text_buffer;
-        strcpy((int)_f.local_c8, _f.local_118);
+        _f.text_3 = (int)text_buffer;
+        strcpy((int)_f.text_9, _f.text_3);
     }
-    _f.local_d4 += 0x20;
-    _f.local_d0 = draw_text((int)_f.local_c8, 0x78, _f.local_d4, 0);
+    _f.y += 0x20;
+    _f.x = draw_text((int)_f.text_9, 0x78, _f.y, 0);
     LoadStringA(app_instance, 0xfca, (int)text_buffer, 0xff);
-    _f.local_11c = (int)text_buffer;
-    draw_coloured_panel_text(_f.local_11c, 0x122, _f.local_d4 + 0x20, 0xb);
+    _f.text_2 = (int)text_buffer;
+    draw_coloured_panel_text(_f.text_2, 0x122, _f.y + 0x20, 0xb);
     text_colour = 0xb;
     LoadStringA(app_instance, 0xfca, (int)text_buffer, 0xff);
-    _f.local_120 = (int)text_buffer;
-    draw_text(_f.local_120, 0x122, _f.local_d4 + 0x32, 0);
+    _f.text = (int)text_buffer;
+    draw_text(_f.text, 0x122, _f.y + 0x32, 0);
 }

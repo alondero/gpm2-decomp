@@ -7,8 +7,8 @@
 extern char page_text;
 extern short player_team;
 extern char DAT_0071b600;
-int draw_control(int param_1, unsigned int param_2);
-int FUN_004fb250(int param_1);
+int draw_control(int control, unsigned int flags);
+int FUN_004fb250(int redraw);
 int sprintf();
 
 void FUN_004faff0(char param_1)

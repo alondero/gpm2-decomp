@@ -3,13 +3,13 @@
 
 int strrchr();
 
-int last_name(int param_1)
+int last_name(int name)
 {
-    int aa;
+    int result;
 
-    aa = strrchr(param_1, 0x20) + 1;
-    if (aa == 1) {
-        aa = param_1;
+    result = strrchr(name, 0x20) + 1;
+    if (result == 1) {
+        result = name;
     }
-    return aa;
+    return result;
 }

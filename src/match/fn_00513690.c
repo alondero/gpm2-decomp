@@ -49,20 +49,20 @@ extern unsigned char DAT_0071bf64;
 extern unsigned char DAT_0071bf68;
 extern char s_dumgame_pcx_0071bf10[];
 extern char s_pitbutts_edy_0071bf1c[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int load_team_logo(void);
-int load_backdrop(char *param_1, unsigned int param_2);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int dim_control(int param_1, int param_2);
-int disable_control(int param_1);
-int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
-int activate_window(int param_1);
-int store_window(int param_1, unsigned int param_2);
+int load_backdrop(char *name, unsigned int flags);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int dim_control(int control, int redraw);
+int disable_control(int control);
+int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
+int activate_window(int window);
+int store_window(int window, unsigned int handle);
 int FUN_004f8bf0(void);
 int FUN_0050ac70(void);
-int FUN_005134f0(int param_1, int param_2);
+int FUN_005134f0(int player, int slot);
 int draw_pit_stops_page(void);
 int FUN_00514450(void);
 int pit_stops_page_action(void);
@@ -74,7 +74,7 @@ int strcpy();
 void show_pit_stops_page(void)
 {
     struct {
-        int ff;
+        int label;
         unsigned int loop;
         int saved;
         int x;
@@ -113,8 +113,8 @@ void show_pit_stops_page(void)
     open_page(draw_pit_stops_page, pit_stops_page_action, FUN_00514450);
     add_control(0, &DAT_0071bf2c, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     LoadStringA(app_instance, 0x1c93, &text_buffer, 0xff);
-    frame.ff = (int)&text_buffer;
-    add_control(0, frame.ff, 0x113, 0x6b, 2, 100, 1, 0, 0);
+    frame.label = (int)&text_buffer;
+    add_control(0, frame.label, 0x113, 0x6b, 2, 100, 1, 0, 0);
     if (FUN_005134f0(page_choice_1, page_choice_2) == 0) {
         disable_control(control_count - 1);
     }

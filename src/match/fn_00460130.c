@@ -3,17 +3,17 @@
 
 #include "part.h"
 
-int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
+int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 
-int FUN_00460130(unsigned int param_1, unsigned int param_2)
+int FUN_00460130(unsigned int team, unsigned int seat)
 {
-    int local_c;
-    int local_8;
+    int component;
+    int result;
 
-    local_8 = 0;
-    local_c = 0;
-    for (local_c = 0; local_c < 0x13; local_c = local_c + 1) {
-        local_8 = local_8 + parts[fitted_part(param_1, param_2, local_c, 0, 2) + local_c * 0x10].cost;
+    result = 0;
+    component = 0;
+    for (component = 0; component < 0x13; component = component + 1) {
+        result = result + parts[fitted_part(team, seat, component, 0, 2) + component * 0x10].cost;
     }
-    return local_8;
+    return result;
 }

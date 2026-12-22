@@ -12,10 +12,10 @@ extern int app_instance;
 extern int active_control;
 extern char s_Grand_Prix_Manager_2_00715030[];
 extern char s_records_dat_0071abbc[];
-unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(unsigned int param_1);
-int shade_control(int param_1, int param_2);
+unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(unsigned int flags);
+int shade_control(int control, int redraw);
 int icon_bar_action(void);
 int next_event(void);
 int FUN_004cf1e0(void);
@@ -24,7 +24,7 @@ int show_past_winners_page(void);
 
 void high_scores_page_action(void)
 {
-    int iVar1;
+    int text;
 
     switch (active_control) {
     case 0:
@@ -42,8 +42,8 @@ void high_scores_page_action(void)
         break;
     case 2:
         LoadStringA(app_instance, 0x3b84, &text_buffer, 0xff);
-        iVar1 = (int)&text_buffer;
-        if (show_message(main_window, iVar1, s_Grand_Prix_Manager_2_00715030, 1) == 1) {
+        text = (int)&text_buffer;
+        if (show_message(main_window, text, s_Grand_Prix_Manager_2_00715030, 1) == 1) {
             shade_control(2, 0);
             FUN_004e54c0();
             save_file(s_records_dat_0071abbc, &DAT_005be7c0, 0x3c2);

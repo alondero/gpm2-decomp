@@ -15,10 +15,10 @@ extern unsigned int app_instance;
 extern unsigned char DAT_00716850;
 extern unsigned char DAT_00716880;
 extern unsigned char *PTR_s_xxxxx_00715fc0;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int shade_area(int x, int y, int width, int height, int shade);
+int fill_area(int x, int y, int width, int height, int colour);
 
 void draw_drop_down_panel(void)
 {

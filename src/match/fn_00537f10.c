@@ -5,11 +5,11 @@ extern int network_game;
 
 int FUN_00537f10()
 {
-    int pp;
+    int result;
 
-    pp = 0x80004005;
+    result = 0x80004005;
     if (network_game != 0) {
-        pp = (*(int (__stdcall **)(int))(*(int *)network_game + 0x10))(network_game);
+        result = (*(int (__stdcall **)(int))(*(int *)network_game + 0x10))(network_game);
     }
-    return pp;
+    return result;
 }

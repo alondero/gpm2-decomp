@@ -23,7 +23,7 @@ void FUN_00535470();
 
 void FUN_00534cb0(int param_1)
 {
-    int ii;
+    int i;
 
     FUN_00535420();
     if (FUN_0050a9b0(param_1) == 0) {
@@ -32,11 +32,11 @@ void FUN_00534cb0(int param_1)
     if (DAT_0054cb58[0] != 0) {
         FUN_00537b30(DAT_00548900[DAT_005498d8]);
         DAT_0054cb58[0]--;
-        for (ii = 0; ii < (DAT_0054cb58[0] + 0); ii++) {
-            DAT_00548900[ii] = DAT_00548904[ii];
-            DAT_0054cf90[ii] = DAT_0054cf94[ii];
-            DAT_0054bb60[ii] = DAT_0054bb64[ii];
-            DAT_0054a8a0[ii] = DAT_0054a8a4[ii];
+        for (i = 0; i < (DAT_0054cb58[0] + 0); i++) {
+            DAT_00548900[i] = DAT_00548904[i];
+            DAT_0054cf90[i] = DAT_0054cf94[i];
+            DAT_0054bb60[i] = DAT_0054bb64[i];
+            DAT_0054a8a0[i] = DAT_0054a8a4[i];
         }
         DAT_00548900[DAT_0054cb58[0]] = 0;
     }

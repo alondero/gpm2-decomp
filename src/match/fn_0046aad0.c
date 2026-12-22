@@ -16,26 +16,26 @@ extern unsigned char DAT_00717c68;
 extern unsigned char DAT_00717c6c;
 extern unsigned char DAT_00717c70;
 extern unsigned char DAT_00717c74;
-int find_control(int param_1);
+int find_control(int value);
 int sprintf();
 
 void FUN_0046aad0(void)
 {
-    int iVar1;
+    int control;
 
     DAT_0068118c = (*(short *)(&DAT_006b47ac + page_choice_1 * 0x1b0 + page_choice_2 * 0x90) *
         0x1fc) / 0x80 + 0x18;
     DAT_00680f60 = 0x152 - *(short *)(&DAT_006b47f2 + page_choice_2 * 0x90 + page_choice_1 * 0x1b0);
-    iVar1 = find_control(4);
-    sprintf(&page_text + iVar1 * 0x32, &DAT_00717c68,
+    control = find_control(4);
+    sprintf(&page_text + control * 0x32, &DAT_00717c68,
         (int)*(short *)(&DAT_006b47aa + page_choice_2 * 0x90 + page_choice_1 * 0x1b0));
-    iVar1 = find_control(0x2a);
-    sprintf(&page_text + iVar1 * 0x32, &DAT_00717c6c,
+    control = find_control(0x2a);
+    sprintf(&page_text + control * 0x32, &DAT_00717c6c,
         (int)*(short *)(&DAT_006b47f6 + page_choice_2 * 0x90 + page_choice_1 * 0x1b0));
-    iVar1 = find_control(0x17);
-    sprintf(&page_text + iVar1 * 0x32, &DAT_00717c70,
+    control = find_control(0x17);
+    sprintf(&page_text + control * 0x32, &DAT_00717c70,
         (int)*(short *)(&DAT_006b4798 + page_choice_2 * 0x90 + page_choice_1 * 0x1b0));
-    iVar1 = find_control(0xd);
-    sprintf(&page_text + iVar1 * 0x32, &DAT_00717c74,
+    control = find_control(0xd);
+    sprintf(&page_text + control * 0x32, &DAT_00717c74,
         (int)*(short *)(&DAT_006b4796 + page_choice_2 * 0x90 + page_choice_1 * 0x1b0));
 }

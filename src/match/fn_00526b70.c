@@ -12,12 +12,12 @@ extern char text_colour;
 extern int panel_x;
 extern char DAT_0071c4f0;
 int draw_panel_text();
-unsigned char * driver_name(int param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int car_number(int param_1);
+unsigned char * driver_name(int driver);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int car_number(int car);
 int sprintf();
 
-void FUN_00526b70(int param_1, int param_2)
+void FUN_00526b70(int param_1, int redraw)
 {
     struct {
         int columnbase;
@@ -57,7 +57,7 @@ void FUN_00526b70(int param_1, int param_2)
     draw_panel_text(&team_names +
         (unsigned int)teams[cars[frame.carid].team].name
         * 0x14, frame.x + 0x8c, frame.y, 0, (int)text_colour);
-    if (param_2 != 0) {
+    if (redraw != 0) {
         show_area(frame.x + panel_x, (panel_y + sizeof(char) - 1) + frame.y, 200, 0x10);
     }
 }

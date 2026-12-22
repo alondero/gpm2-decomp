@@ -12,14 +12,14 @@ extern char ui_mode;
 extern int pressed_key;
 extern int panel_control;
 extern int active_control;
-int FUN_00470430(char *param_1, unsigned int param_2);
+int FUN_00470430(char *text, unsigned int param_2);
 int memmove();
 int strcpy();
 int strlen();
 
 void FUN_00470270(int param_1)
 {
-    int local_8;
+    int count;
 
     ui_mode = DAT_006e89ef;
     if ((param_1 == 1) && ((&DAT_006803d0)[0] != 0)) {
@@ -27,13 +27,13 @@ void FUN_00470270(int param_1)
             strcpy(DAT_006803b8, &DAT_006803d0);
         }
         else {
-            local_8 = 0;
-            while (((int)strlen(&DAT_006803d0) > local_8) && ((&DAT_006803d0)[local_8] != 0)) {
-                if ((&DAT_006803d0)[local_8] == ',') {
-                    memmove(&DAT_006803d0 + local_8, &(&DAT_006803d0)[local_8 + 1], strlen(&(&DAT_006803d0)[local_8 + 1]) + 1);
+            count = 0;
+            while (((int)strlen(&DAT_006803d0) > count) && ((&DAT_006803d0)[count] != 0)) {
+                if ((&DAT_006803d0)[count] == ',') {
+                    memmove(&DAT_006803d0 + count, &(&DAT_006803d0)[count + 1], strlen(&(&DAT_006803d0)[count + 1]) + 1);
                 }
                 else {
-                    local_8 = local_8 + 1;
+                    count = count + 1;
                 }
             }
             strcpy(DAT_006803b8, &DAT_006803d0);

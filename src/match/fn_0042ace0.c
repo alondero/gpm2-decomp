@@ -7,29 +7,29 @@ extern char DAT_00715f70[];
 extern char DAT_00715f74[];
 extern char DAT_00715f78[];
 extern char DAT_00715f7c[];
-extern int FUN_00403830();
+extern int draw_grouped_number();
 extern int draw_text();
 extern int draw_money();
 
-int FUN_0042ace0(int param_1, int param_2, int param_3, int param_4)
+int FUN_0042ace0(int driver, int x, int y, int param_4)
 {
-    if (drivers[param_1].pays_to_drive != 0) {
-        param_2 = draw_text((int)DAT_00715f70, param_2, param_3, 0);
+    if (drivers[driver].pays_to_drive != 0) {
+        x = draw_text((int)DAT_00715f70, x, y, 0);
         if (param_4 != 0) {
-            param_2 = draw_money((int)DAT_00715f74, drivers[param_1].salary, param_2, param_3, 0);
+            x = draw_money((int)DAT_00715f74, drivers[driver].salary, x, y, 0);
         }
         else {
-            param_2 = FUN_00403830(drivers[param_1].salary, param_2, param_3, 0);
+            x = draw_grouped_number(drivers[driver].salary, x, y, 0);
         }
-        return draw_text((int)DAT_00715f78, param_2, param_3, 0);
+        return draw_text((int)DAT_00715f78, x, y, 0);
     }
     else {
         if (param_4 != 0) {
-            param_2 = draw_money((int)DAT_00715f7c, drivers[param_1].salary, param_2, param_3, 0);
+            x = draw_money((int)DAT_00715f7c, drivers[driver].salary, x, y, 0);
         }
         else {
-            param_2 = FUN_00403830(drivers[param_1].salary, param_2, param_3, 0);
+            x = draw_grouped_number(drivers[driver].salary, x, y, 0);
         }
-        return param_2;
+        return x;
     }
 }

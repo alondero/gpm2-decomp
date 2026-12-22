@@ -13,15 +13,15 @@ extern char DAT_00716258;
 extern char DAT_0071625a;
 extern unsigned char DAT_00717340;
 extern unsigned char DAT_00717348;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 
 void draw_time_control_panel(void)
 {
     struct {
-        int cc;
-        int ss;
-        int ff;
+        int text;
+        int text_2;
+        int text_3;
         int first;
         int counter;
         int values[6];
@@ -75,13 +75,13 @@ void draw_time_control_panel(void)
             }
         }
         LoadStringA(app_instance, local_2c.counter + 0x856, &text_buffer, 0xff);
-        local_2c.ff = (int)&text_buffer;
-        draw_panel_text(local_2c.ff, 0xff, local_2c.counter * 0x19 + 0x46, 0, 0xb);
+        local_2c.text_3 = (int)&text_buffer;
+        draw_panel_text(local_2c.text_3, 0xff, local_2c.counter * 0x19 + 0x46, 0, 0xb);
     }
     LoadStringA(app_instance, 0x127b, &text_buffer, 0xff);
-    local_2c.ss = (int)&text_buffer;
-    draw_panel_text(local_2c.ss, 0x32, 0x23, 0, 100);
+    local_2c.text_2 = (int)&text_buffer;
+    draw_panel_text(local_2c.text_2, 0x32, 0x23, 0, 100);
     LoadStringA(app_instance, 0x127c, &text_buffer, 0xff);
-    local_2c.cc = (int)&text_buffer;
-    draw_panel_text(local_2c.cc, 0x10e, 0x23, 0, 100);
+    local_2c.text = (int)&text_buffer;
+    draw_panel_text(local_2c.text, 0x10e, 0x23, 0, 100);
 }

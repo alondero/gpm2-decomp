@@ -5,9 +5,9 @@ void FUN_00509370(char);
 
 void FUN_005093a0(unsigned int param_1, char *param_2)
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < param_1; pp = pp + 1) {
+    for (i = 0; i < param_1; i = i + 1) {
         FUN_00509370(*param_2);
         param_2 = param_2 + 1;
     }

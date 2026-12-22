@@ -9,7 +9,7 @@ int FUN_00480090(void);
 int FUN_004a8720(void);
 int FUN_00518b90(void);
 
-void start_session(int param_1)
+void start_session(int session)
 {
     int pp;
     int mm;
@@ -20,15 +20,15 @@ void start_session(int param_1)
     ww = 0;
     mm = 0;
     jj = 0;
-    if ((param_1 == 4) || (param_1 == 8)) {
+    if ((session == 4) || (session == 8)) {
         race_flags = 0;
     }
-    else if (param_1 == 2) {
+    else if (session == 2) {
         race_flags = race_flags | 8;
     }
     FUN_004a8720();
     FUN_00518b90();
     control_pictures = page_button_pictures;
-    page_choice_1 = param_1;
+    page_choice_1 = session;
     FUN_00480090();
 }

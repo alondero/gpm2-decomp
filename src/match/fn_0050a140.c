@@ -12,7 +12,7 @@ int FUN_0050a1d0();
 int strcpy();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
-void FUN_0050a140(int param_1, int param_2)
+void FUN_0050a140(int text, int text_2)
 {
     int aa[2];
 
@@ -20,8 +20,8 @@ void FUN_0050a140(int param_1, int param_2)
     aa[1] = DAT_0057b2c4;
     if (DAT_0056c744 != 0) {
     } else {
-        strcpy(DAT_0054e8d0, param_1);
-        strcpy(DAT_0057b300, param_2);
+        strcpy(DAT_0054e8d0, text);
+        strcpy(DAT_0057b300, text_2);
         DAT_0056c740 = (int)FUN_0050a1d0;
         DialogBoxParamA(aa[1], 0x88, main_window, DAT_0056c740, 0);
         DAT_0056c744 = 0;

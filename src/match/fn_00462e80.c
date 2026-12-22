@@ -18,12 +18,12 @@ extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_buttons(unsigned char param_1);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int show_panel(unsigned char param_1);
-int disable_control(int param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_buttons(unsigned char buttons);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int show_panel(unsigned char flags);
+int disable_control(int control);
 int draw_internals_page(void);
 int draw_externals_page(void);
 int draw_acquire_part_panel(void);
@@ -32,15 +32,15 @@ int acquire_part_panel_action(void);
 void show_acquire_part_panel(void)
 {
     struct {
-        int cache3;
-        int cache2;
-        int cache1;
-        int local_4c;
-        int local_48;
+        int label;
+        int title;
+        int title_2;
+        int count;
+        int i;
         unsigned int local_44[16];
     } f;
 
-    f.local_48 = 0;
+    f.i = 0;
     f.local_44[0] = 0x31;
     f.local_44[1] = 0x32;
     f.local_44[2] = 0x33;
@@ -72,28 +72,28 @@ void show_acquire_part_panel(void)
     }
     if (DAT_006909da == 2) {
         LoadStringA(app_instance, 0x2431, &text_buffer, 0xff);
-        f.cache1 = (int)&text_buffer;
-        open_panel(f.cache1, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
+        f.title_2 = (int)&text_buffer;
+        open_panel(f.title_2, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
     }
     else {
         LoadStringA(app_instance, 0x242c, &text_buffer, 0xff);
-        f.cache2 = (int)&text_buffer;
-        open_panel(f.cache2, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
+        f.title = (int)&text_buffer;
+        open_panel(f.title, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
     }
     panel_y = panel_y - 8;
     add_panel_buttons(1);
     LoadStringA(app_instance, 0x12f4, &text_buffer, 0xff);
-    f.cache3 = (int)&text_buffer;
-    add_panel_control(0, f.cache3, 0, 0, 2, 0x79, 1, 0, 0x5000);
+    f.label = (int)&text_buffer;
+    add_panel_control(0, f.label, 0, 0, 2, 0x79, 1, 0, 0x5000);
     disable_control(panel_control_count - 1);
-    f.local_4c = 0;
-    for (; f.local_48 < (int)(unsigned int)DAT_00681194; f.local_48 = f.local_48 + 1) {
-        if ((((DAT_00681188 != 0x13) || ((&DAT_0069f050)[page_choice_1 * 0xe78 + f.local_48] != 0)) &&
-            ((unsigned int)DAT_00681188 + f.local_48 != 0x12)) && ((unsigned int)DAT_00681188 + f.local_48 != 0x10)) {
-            add_panel_hotspot((unsigned int)DAT_00681188 + f.local_48, 0x10, f.local_4c * 0x12 + 0x32, panel_width - 0x20,
+    f.count = 0;
+    for (; f.i < (int)(unsigned int)DAT_00681194; f.i = f.i + 1) {
+        if ((((DAT_00681188 != 0x13) || ((&DAT_0069f050)[page_choice_1 * 0xe78 + f.i] != 0)) &&
+            ((unsigned int)DAT_00681188 + f.i != 0x12)) && ((unsigned int)DAT_00681188 + f.i != 0x10)) {
+            add_panel_hotspot((unsigned int)DAT_00681188 + f.i, 0x10, f.count * 0x12 + 0x32, panel_width - 0x20,
                 0x12);
-            panel_controls[panel_control_count - 1].key = f.local_44[f.local_4c];
-            f.local_4c = f.local_4c + 1;
+            panel_controls[panel_control_count - 1].key = f.local_44[f.count];
+            f.count = f.count + 1;
         }
     }
     show_panel(0);

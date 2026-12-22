@@ -20,17 +20,17 @@ extern unsigned int main_window;
 extern int active_control;
 int show_main_page(void);
 int start_time_limit(void);
-int draw_control(int param_1, unsigned int param_2);
-int toggle_control(int param_1, int param_2);
+int draw_control(int control, unsigned int flags);
+int toggle_control(int control, int style);
 int show_banned_teams_page(void);
 int show_diary_page(void);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
-int send_race_action(int param_1, int param_2, int param_3, int param_4, int param_5);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+int send_race_action(int param_1, int car, int action, int param_4, int param_5);
 
 void race_announcement_page_action(void)
 {
-    int jj;
-    unsigned int mm [8];
+    int target;
+    unsigned int the_data [8];
     int pp;
 
     pp = 0;
@@ -73,13 +73,13 @@ void race_announcement_page_action(void)
         toggle_control(active_control, 2);
         draw_control(active_control, 0);
         if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
-            mm[0] = 0;
-            mm[1] = 0x72;
-            mm[2] = (unsigned int)stages_to_play;
-            mm[3] = (unsigned int)session_type;
-            for (jj = 1; jj < (network_players + 0); jj = jj + 1) {
-                if ((&DAT_0066d1b4)[jj] != 0) {
-                    send_packet(0x33, 0, jj, 0, mm, 0x20);
+            the_data[0] = 0;
+            the_data[1] = 0x72;
+            the_data[2] = (unsigned int)stages_to_play;
+            the_data[3] = (unsigned int)session_type;
+            for (target = 1; target < (network_players + 0); target = target + 1) {
+                if ((&DAT_0066d1b4)[target] != 0) {
+                    send_packet(0x33, 0, target, 0, the_data, 0x20);
                 }
             }
         }

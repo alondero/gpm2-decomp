@@ -6,11 +6,11 @@
 int send_packet();
 int FUN_00531720();
 
-void FUN_00531840(int param_1, int param_2)
+void FUN_00531840(int target, int car)
 {
-    char aa[24];
+    char data[24];
 
-    aa[0] = param_2;
-    FUN_00531720((int)&cars[param_2], &aa[1]);
-    send_packet(0x1e, 0, param_1, 0, aa, 0x17);
+    data[0] = car;
+    FUN_00531720((int)&cars[car], &data[1]);
+    send_packet(0x1e, 0, target, 0, data, 0x17);
 }

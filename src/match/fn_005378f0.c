@@ -5,11 +5,11 @@ __declspec(dllimport) int __stdcall GetWindowLongA(int, int);
 __declspec(dllimport) int __stdcall SetWindowLongA(int, int, int);
 __declspec(dllimport) int __stdcall RedrawWindow(int, int, int, int);
 
-void FUN_005378f0(int param_1)
+void FUN_005378f0(int handle)
 {
-    if ((GetWindowLongA(param_1, -0x10) & 0x80000) != 0) {
+    if ((GetWindowLongA(handle, -0x10) & 0x80000) != 0) {
     } else {
-        SetWindowLongA(param_1, -0x10, GetWindowLongA(param_1, -0x10) + 0x80000);
-        RedrawWindow(param_1, 0, 0, 0x401);
+        SetWindowLongA(handle, -0x10, GetWindowLongA(handle, -0x10) + 0x80000);
+        RedrawWindow(handle, 0, 0, 0x401);
     }
 }

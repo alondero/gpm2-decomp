@@ -15,13 +15,13 @@ extern char s__d__s_00717dd0[];
 int sprintf();
 int strchr();
 
-char * FUN_00475400(char *param_1, unsigned int param_2, int param_3, int param_4)
+char * date_text(char *text_2, unsigned int day, int month, int year)
 {
     int text;
 
-    LoadStringA(app_instance, param_3 + 0x834, &text_buffer, 0xff);
+    LoadStringA(app_instance, month + 0x834, &text_buffer, 0xff);
     text = (int)&text_buffer;
-    sprintf(param_1, s__d__s_00717dd0, param_2, text);
-    sprintf(strchr(param_1, 0), s___2d_00717dd8, param_4 % 100);
-    return param_1;
+    sprintf(text_2, s__d__s_00717dd0, day, text);
+    sprintf(strchr(text_2, 0), s___2d_00717dd8, year % 100);
+    return text_2;
 }

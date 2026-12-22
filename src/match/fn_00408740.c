@@ -4,16 +4,16 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3)
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background)
 {
     HPALETTE ho;
 
-    if ((param_2 != (HPALETTE)0x0) && (param_1 != (HDC)0x0)) {
-        ho = SelectPalette(param_1, param_2, param_3);
-        if (ho != param_2) {
+    if ((new_palette != (HPALETTE)0x0) && (dc != (HDC)0x0)) {
+        ho = SelectPalette(dc, new_palette, background);
+        if (ho != new_palette) {
             DeleteObject(ho);
         }
-        return RealizePalette(param_1);
+        return RealizePalette(dc);
     }
     return 0;
 }

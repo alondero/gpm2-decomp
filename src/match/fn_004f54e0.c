@@ -3,7 +3,7 @@
 
 int redraw_window();
 
-void FUN_004f54e0(int a1)
+void FUN_004f54e0(int window)
 {
-    redraw_window(a1);
+    redraw_window(window);
 }

@@ -5,17 +5,17 @@
 
 int FUN_00522d30();
 
-int FUN_00522ca0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8)
+int FUN_00522ca0(int param_1, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap, int param_8)
 {
-    short aa[13];
+    short buffer[13];
 
-    aa[0] = param_2;
-    aa[1] = cars[param_2].driver;
-    aa[2] = cars[param_2].team;
-    aa[3] = param_3;
-    aa[4] = param_4;
-    aa[5] = param_5;
-    aa[6] = param_6;
-    aa[7] = param_7;
-    return FUN_00522d30(param_1, aa);
+    buffer[0] = car;
+    buffer[1] = cars[car].driver;
+    buffer[2] = cars[car].team;
+    buffer[3] = race_hours;
+    buffer[4] = race_minutes;
+    buffer[5] = race_seconds;
+    buffer[6] = race_fraction;
+    buffer[7] = lap;
+    return FUN_00522d30(param_1, buffer);
 }

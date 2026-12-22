@@ -8,7 +8,7 @@ int _itoa();
 int strcat();
 int strcpy();
 
-void FUN_004b7d20(int param_1, char param_2)
+void add_ord_sound(int number_2, char append)
 {
     struct {
         char text[20];
@@ -16,10 +16,10 @@ void FUN_004b7d20(int param_1, char param_2)
     } local_20;
 
     strcpy(local_20.text, &DAT_007197c0);
-    _itoa(param_1, local_20.number, 10);
+    _itoa(number_2, local_20.number, 10);
     strcat(local_20.text, local_20.number);
     strcat(local_20.text, s__wav__007197c4);
-    if (param_2 == 0) {
+    if (append == 0) {
         strcpy(&commentary_text, local_20.text);
     }
     else {

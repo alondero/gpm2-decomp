@@ -1,15 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004efa60.
 
+#include "control.h"
 #include "team.h"
 
 extern short page_context;
-extern char DAT_00692f9c[];
 extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer[];
 extern short player_team;
-extern char DAT_006e574c[];
 extern char title_buffer[];
 extern char ui_mode;
 extern int main_window;
@@ -35,10 +34,10 @@ void spares_contract_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
+        int control_value;
+        int control_value_2;
+        int text;
+        int title;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -52,10 +51,10 @@ void spares_contract_page_action(void)
     case 1:
         if (teams[player_team].parts_supplier == 5) {
             LoadStringA(app_instance, 0x2221, (int)title_buffer, 0xff);
-            _f.local_8 = (int)title_buffer;
+            _f.title = (int)title_buffer;
             LoadStringA(app_instance, 0x22e3, (int)text_buffer, 0xff);
-            _f.local_c = (int)text_buffer;
-            show_message(main_window, _f.local_c, _f.local_8, 0);
+            _f.text = (int)text_buffer;
+            show_message(main_window, _f.text, _f.title, 0);
         }
         else {
             if (page_context == 0xa) {
@@ -68,12 +67,12 @@ void spares_contract_page_action(void)
         return;
     default:
         if (ui_mode == 0xa) {
-            _f.local_10 = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value_2 = panel_controls[panel_control].value;
         }
         else {
-            _f.local_10 = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value_2 = page_controls[active_control].value;
         }
-        if (_f.local_10 > 0x64) {
+        if (_f.control_value_2 > 0x64) {
             icon_bar_action();
         }
         else {
@@ -101,12 +100,12 @@ void spares_contract_page_action(void)
             return;
         }
         if (ui_mode == 0xa) {
-            _f.local_14 = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_14 = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        if (_f.local_14 < 0x64) {
+        if (_f.control_value < 0x64) {
             _f.local_4 = active_control - 2;
             if (FUN_004efe60(page_choice_1, _f.local_4) != 0) {
                 teams[page_choice_1].parts_supplier = (char)_f.local_4;

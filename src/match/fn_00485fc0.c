@@ -5,24 +5,24 @@
 
 extern short car_count;
 
-unsigned int FUN_00485fc0(int param_1)
+unsigned int FUN_00485fc0(int car)
 {
-    if ((param_1 < 0) || (car_count < param_1)) {
+    if ((car < 0) || (car_count < car)) {
         return 0;
     }
-    if (cars[param_1].state == 0x87) {
+    if (cars[car].state == 0x87) {
         return 0;
     }
-    if (cars[param_1].state == 0x82) {
+    if (cars[car].state == 0x82) {
         return 0;
     }
-    if (cars[param_1].state == 0x8d) {
+    if (cars[car].state == 0x8d) {
         return 0;
     }
-    if (cars[param_1].state == 0x13) {
+    if (cars[car].state == 0x13) {
         return 0;
     }
-    if (cars[param_1].state == 0x8e) {
+    if (cars[car].state == 0x8e) {
         return 0;
     }
     return 1;

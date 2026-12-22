@@ -18,21 +18,21 @@ extern char DAT_00705cf0[];
 extern int scratch_buffer;
 extern int FUN_00408ea0();
 
-void FUN_00408c30(char param_1, char param_2, int param_3, int param_4)
+void FUN_00408c30(char colour, char font, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
-        int local_14;
-        int local_10;
+        int i;
+        int j;
         int local_c;
-        int local_8;
-        int local_4;
+        int screen;
+        int screen_2;
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = framebuffer;
+    _f.screen = framebuffer;
     _f.local_c = (int)DAT_006e9340;
-    switch (param_2) {
+    switch (font) {
     case 2:
         _f.local_c = (int)DAT_006cccd0;
         break;
@@ -86,27 +86,27 @@ void FUN_00408c30(char param_1, char param_2, int param_3, int param_4)
             }
             else {
                 if (((&param_3)[0] + 0) + glyph_x > 0x27f) {
-                    FUN_00408ea0(_f.local_c, (unsigned char)param_1, param_3, param_4);
+                    FUN_00408ea0(_f.local_c, (unsigned char)colour, param_3, param_4);
                 }
                 else {
                     _f.local_c += (int)((unsigned int)param_4 * param_3) * glyph_index;
-                    _f.local_8 += glyph_y * 0x280 + glyph_x;
-                    _f.local_4 = _f.local_8;
-                    for (_f.local_14 = 0; ((&param_4)[0] + 0) > _f.local_14; _f.local_14++) {
-                        for (_f.local_10 = 0; ((&param_3)[0] + 0) > _f.local_10; _f.local_10++) {
+                    _f.screen += glyph_y * 0x280 + glyph_x;
+                    _f.screen_2 = _f.screen;
+                    for (_f.i = 0; ((&param_4)[0] + 0) > _f.i; _f.i++) {
+                        for (_f.j = 0; ((&param_3)[0] + 0) > _f.j; _f.j++) {
                             if (*(unsigned char *)(_f.local_c) == 0xf) {
-                                *(char *)(_f.local_8) = param_1;
+                                *(char *)(_f.screen) = colour;
                             }
                             else {
                                 if (*(unsigned char *)(_f.local_c) != 0) {
-                                    *(char *)(_f.local_8) = *(char *)(_f.local_c);
+                                    *(char *)(_f.screen) = *(char *)(_f.local_c);
                                 }
                             }
                             _f.local_c++;
-                            _f.local_8++;
+                            _f.screen++;
                         }
-                        _f.local_8 -= param_3;
-                        _f.local_8 += 0x280;
+                        _f.screen -= param_3;
+                        _f.screen += 0x280;
                     }
                 }
             }

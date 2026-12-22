@@ -4,47 +4,47 @@
 #include "control.h"
 
 extern char ui_mode;
-int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_box(int x, int y, int width, int height, int style);
 
-void frame_controls(int param_1, int param_2, unsigned int param_3)
+void frame_controls(int first, int last, unsigned int flags)
 {
     struct {
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
+        int y;
+        int x;
+        int height;
+        int width;
     } f;
 
     if (ui_mode == '\n') {
-        f.local_10 = panel_controls[param_1].left - 2;
-        f.local_14 = panel_controls[param_1].top - 2;
-        f.local_8 = panel_controls[param_2].right - (panel_controls[param_1].left - 2);
-        f.local_c = panel_controls[param_2].bottom - (panel_controls[param_1].top - 2);
+        f.x = panel_controls[first].left - 2;
+        f.y = panel_controls[first].top - 2;
+        f.width = panel_controls[last].right - (panel_controls[first].left - 2);
+        f.height = panel_controls[last].bottom - (panel_controls[first].top - 2);
     }
     else {
-        f.local_10 = page_controls[param_1].left - 2;
-        f.local_14 = page_controls[param_1].top - 2;
-        f.local_8 = page_controls[param_2].right -
-            (page_controls[param_1].left - 2);
-        f.local_c = page_controls[param_2].bottom -
-            (page_controls[param_1].top - 2);
+        f.x = page_controls[first].left - 2;
+        f.y = page_controls[first].top - 2;
+        f.width = page_controls[last].right -
+            (page_controls[first].left - 2);
+        f.height = page_controls[last].bottom -
+            (page_controls[first].top - 2);
     }
-    if ((param_3 & 2) != 0) {
-        param_3 = param_3 & 0xfffffffd;
+    if ((flags & 2) != 0) {
+        flags = flags & 0xfffffffd;
         if (ui_mode == '\n') {
-            f.local_8 = panel_controls[param_2].right <= panel_controls[param_1].right ?
-                panel_controls[param_1].right : panel_controls[param_2].right;
-            f.local_c = panel_controls[param_2].bottom <= panel_controls[param_1].bottom ?
-                panel_controls[param_1].bottom : panel_controls[param_2].bottom;
+            f.width = panel_controls[last].right <= panel_controls[first].right ?
+                panel_controls[first].right : panel_controls[last].right;
+            f.height = panel_controls[last].bottom <= panel_controls[first].bottom ?
+                panel_controls[first].bottom : panel_controls[last].bottom;
         }
         else {
-            f.local_8 = page_controls[param_2].right <= page_controls[param_1].right ?
-                page_controls[param_1].right : page_controls[param_2].right;
-            f.local_c = page_controls[param_2].bottom <= page_controls[param_1].bottom ?
-                page_controls[param_1].bottom : page_controls[param_2].bottom;
+            f.width = page_controls[last].right <= page_controls[first].right ?
+                page_controls[first].right : page_controls[last].right;
+            f.height = page_controls[last].bottom <= page_controls[first].bottom ?
+                page_controls[first].bottom : page_controls[last].bottom;
         }
-        f.local_8 = f.local_8 - f.local_10;
-        f.local_c = f.local_c - f.local_14;
+        f.width = f.width - f.x;
+        f.height = f.height - f.y;
     }
-    draw_box(f.local_10, f.local_14, f.local_8, f.local_c, param_3);
+    draw_box(f.x, f.y, f.width, f.height, flags);
 }

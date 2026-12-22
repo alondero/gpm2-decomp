@@ -1,32 +1,23 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044e240.
 
+#include "control.h"
+
 extern int page_width;
-extern char DAT_00692f70[];
-extern char DAT_00692f74[];
-extern char DAT_00692f78[];
-extern char DAT_00692f7c[];
-extern char DAT_00692f80[];
-extern char DAT_00692f90[];
-extern char DAT_00692f94[];
-extern char DAT_00692f98[];
-extern char DAT_00692f9c[];
-extern char DAT_00692fa8[];
-extern char DAT_00692fac[];
 extern int page_height;
 extern int page_x;
 extern int page_y;
 extern int control_count;
-extern int FUN_00450380();
+extern int set_up_control();
 
-void add_control(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9)
+void add_control(int value, int label, int x, int y, int tiles, int key, int key_position, int picture, int flags)
 {
 #pragma pack(push, 1)
     struct {
         int local_14;
         int local_10;
         int local_c;
-        int local_8;
+        int label;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -34,42 +25,42 @@ void add_control(int param_1, int param_2, int param_3, int param_4, int param_5
     _f.local_4 = 0;
     _f.local_10 = 0x1a;
     _f.local_c = 0;
-    _f.local_8 = param_2;
-    *(int *)(DAT_00692f98 + (control_count << 6)) = param_5 - 2;
-    *(int *)(DAT_00692f9c + (control_count << 6)) = param_1;
-    *(int *)(DAT_00692fac + (control_count << 6)) = 0;
-    _f.local_14 = param_5 - 2 << 5;
-    param_5 <<= 5;
-    if (param_9 == 0x81) {
+    _f.label = label;
+    page_controls[control_count].tiles = tiles - 2;
+    page_controls[control_count].value = value;
+    page_controls[control_count].flags = 0;
+    _f.local_14 = tiles - 2 << 5;
+    tiles <<= 5;
+    if (flags == 0x81) {
         _f.local_4 = 1;
-        param_9 = 0;
+        flags = 0;
     }
-    if ((param_9 & 0x80) != 0) {
-        param_3 = 0x10;
+    if ((flags & 0x80) != 0) {
+        x = 0x10;
     }
     else {
-        if ((*(int *)((char *)&param_9 + 1) & 1) != 0) {
-            param_3 = page_width - 0x50 - _f.local_14;
+        if ((*(int *)((char *)&flags + 1) & 1) != 0) {
+            x = page_width - 0x50 - _f.local_14;
         }
         else {
-            if ((*(int *)((char *)&param_9 + 1) & 2) != 0) {
-                param_3 = (unsigned int)(page_width - 0x40 - _f.local_14) >> 1;
+            if ((*(int *)((char *)&flags + 1) & 2) != 0) {
+                x = (unsigned int)(page_width - 0x40 - _f.local_14) >> 1;
             }
             else {
-                if ((*(int *)((char *)&param_9 + 1) & 0x10) != 0) {
-                    param_3 = (page_width - 0x50 - _f.local_14) - 0x4a;
+                if ((*(int *)((char *)&flags + 1) & 0x10) != 0) {
+                    x = (page_width - 0x50 - _f.local_14) - 0x4a;
                 }
                 else {
-                    if ((*(int *)((char *)&param_9 + 1) & 0x20) != 0) {
-                        param_3 = (page_width - 0x50 - _f.local_14) - 0x94;
+                    if ((*(int *)((char *)&flags + 1) & 0x20) != 0) {
+                        x = (page_width - 0x50 - _f.local_14) - 0x94;
                     }
                     else {
-                        if ((*(int *)((char *)&param_9 + 1) & 4) != 0) {
-                            param_3 = (unsigned int)(page_width - param_5 * 2) / 3;
+                        if ((*(int *)((char *)&flags + 1) & 4) != 0) {
+                            x = (unsigned int)(page_width - tiles * 2) / 3;
                         }
                         else {
-                            if ((*(int *)((char *)&param_9 + 1) & 8) != 0) {
-                                param_3 = (unsigned int)(page_width - param_5 * 2) / 3 * 2 + param_5;
+                            if ((*(int *)((char *)&flags + 1) & 8) != 0) {
+                                x = (unsigned int)(page_width - tiles * 2) / 3 * 2 + tiles;
                             }
                         }
                     }
@@ -77,51 +68,51 @@ void add_control(int param_1, int param_2, int param_3, int param_4, int param_5
             }
         }
     }
-    if ((*(int *)((char *)&param_9 + 1) & 0x40) != 0) {
-        param_4 = page_height - 0x2d;
+    if ((*(int *)((char *)&flags + 1) & 0x40) != 0) {
+        y = page_height - 0x2d;
     }
-    if ((param_9 & 4) != 0) {
-        *(int *)(DAT_00692f70 + (control_count << 6)) = 4;
+    if ((flags & 4) != 0) {
+        page_controls[control_count].type = 4;
     }
     else {
-        if (param_9 == 0x11) {
-            *(int *)(DAT_00692f70 + (control_count << 6)) = 0x11;
-            param_5 = 0x1e;
+        if (flags == 0x11) {
+            page_controls[control_count].type = 0x11;
+            tiles = 0x1e;
             _f.local_10 = 0x1c;
-            param_9 = 0;
+            flags = 0;
         }
         else {
-            if ((param_9 & 2) != 0) {
-                *(int *)(DAT_00692f70 + (control_count << 6)) = 2;
-                param_5 = 0x20;
+            if ((flags & 2) != 0) {
+                page_controls[control_count].type = 2;
+                tiles = 0x20;
                 _f.local_14 = -0x20;
             }
             else {
-                if ((param_9 & 8) != 0) {
-                    *(int *)(DAT_00692f70 + (control_count << 6)) = 8;
-                    param_5 = 0x14;
+                if ((flags & 8) != 0) {
+                    page_controls[control_count].type = 8;
+                    tiles = 0x14;
                     _f.local_10 = 0x14;
                 }
                 else {
-                    if ((param_9 & 0x10) != 0) {
-                        *(int *)(DAT_00692f70 + (control_count << 6)) = 0x10;
-                        param_5 = 0x14;
+                    if ((flags & 0x10) != 0) {
+                        page_controls[control_count].type = 0x10;
+                        tiles = 0x14;
                         _f.local_10 = 0x14;
                     }
                     else {
-                        if ((param_9 & 0x20) != 0) {
-                            *(int *)(DAT_00692f70 + (control_count << 6)) = 0x20;
-                            param_5 = 0x14;
+                        if ((flags & 0x20) != 0) {
+                            page_controls[control_count].type = 0x20;
+                            tiles = 0x14;
                             _f.local_10 = 0x14;
                         }
                         else {
-                            if ((param_9 & -0x8000) != 0) {
-                                *(int *)(DAT_00692f70 + (control_count << 6)) = -0x8000;
-                                param_5 = (*(int *)(DAT_00692f98 + (control_count << 6)) + 2) * 0x14;
+                            if ((flags & -0x8000) != 0) {
+                                page_controls[control_count].type = -0x8000;
+                                tiles = (page_controls[control_count].tiles + 2) * 0x14;
                                 _f.local_10 = 0x14;
                             }
                             else {
-                                *(int *)(DAT_00692f70 + (control_count << 6)) = 1;
+                                page_controls[control_count].type = 1;
                             }
                         }
                     }
@@ -129,41 +120,41 @@ void add_control(int param_1, int param_2, int param_3, int param_4, int param_5
             }
         }
     }
-    *(int *)(DAT_00692f74 + (control_count << 6)) = param_3 + page_x;
-    *(int *)(DAT_00692f78 + (control_count << 6)) = param_4 + page_y;
-    *(int *)(DAT_00692f7c + (control_count << 6)) = *(int *)(DAT_00692f74 + (control_count << 6)) + param_5;
-    *(int *)(DAT_00692f80 + (control_count << 6)) = *(int *)(DAT_00692f78 + (control_count << 6)) + _f.local_10;
-    if ((param_9 & 2) != 0) {
-        *(int *)(DAT_00692fa8 + (control_count << 6)) = *(int *)(DAT_00692f74 + (control_count << 6)) + _f.local_14 + 0x40;
+    page_controls[control_count].left = x + page_x;
+    page_controls[control_count].top = y + page_y;
+    page_controls[control_count].right = page_controls[control_count].left + tiles;
+    page_controls[control_count].bottom = page_controls[control_count].top + _f.local_10;
+    if ((flags & 2) != 0) {
+        page_controls[control_count].field_38 = page_controls[control_count].left + _f.local_14 + 0x40;
     }
     else {
-        *(int *)(DAT_00692fa8 + (control_count << 6)) = *(int *)(DAT_00692f7c + (control_count << 6));
+        page_controls[control_count].field_38 = page_controls[control_count].right;
     }
-    switch (*(int *)(DAT_00692f70 + (control_count << 6))) {
+    switch (page_controls[control_count].type) {
     case 1:
-        *(int *)(DAT_00692f90 + (control_count << 6)) = 0xc;
-        *(int *)(DAT_00692f94 + (control_count << 6)) = 9;
+        page_controls[control_count].pressed_picture = 0xc;
+        page_controls[control_count].picture = 9;
         break;
     case 2:
-        *(int *)(DAT_00692f90 + (control_count << 6)) = 0x12;
-        *(int *)(DAT_00692f94 + (control_count << 6)) = 0xf;
+        page_controls[control_count].pressed_picture = 0x12;
+        page_controls[control_count].picture = 0xf;
         break;
     case 8:
-        *(int *)(DAT_00692f90 + (control_count << 6)) = 3;
-        *(int *)(DAT_00692f94 + (control_count << 6)) = 2;
+        page_controls[control_count].pressed_picture = 3;
+        page_controls[control_count].picture = 2;
         break;
     case 0x10:
-        *(int *)(DAT_00692f90 + (control_count << 6)) = 5;
-        *(int *)(DAT_00692f94 + (control_count << 6)) = 4;
+        page_controls[control_count].pressed_picture = 5;
+        page_controls[control_count].picture = 4;
         break;
     case 0x20:
-        *(int *)(DAT_00692f90 + (control_count << 6)) = 1;
-        *(int *)(DAT_00692f94 + (control_count << 6)) = 0;
+        page_controls[control_count].pressed_picture = 1;
+        page_controls[control_count].picture = 0;
         break;
     }
-    FUN_00450380(control_count, param_2, param_6, param_7, param_8, param_9, 0);
+    set_up_control(control_count, label, key, key_position, picture, flags, 0);
     if (_f.local_4 != 0) {
-        *(int *)(DAT_00692f9c + (control_count << 6)) = 0x81;
+        page_controls[control_count].value = 0x81;
     }
     control_count++;
 }

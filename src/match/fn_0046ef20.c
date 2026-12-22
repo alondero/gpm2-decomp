@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-void FUN_0046ef20(int param_1, char param_2)
+void FUN_0046ef20(int team, char param_2)
 {
-    teams[param_1].field_e47 = param_2;
+    teams[team].field_e47 = param_2;
 }

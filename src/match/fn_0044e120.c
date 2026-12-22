@@ -28,7 +28,7 @@ int no_key_action(void);
 int stop_page_timer(void);
 int FUN_00451550(void);
 
-void FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4)
+void start_page(unsigned int draw, unsigned int handler, unsigned int key_handler, int stop_timer)
 {
     DAT_00717608 = 1;
     FUN_00451550();
@@ -37,9 +37,9 @@ void FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param
     page_flags = 0;
     page_event = 0;
     active_control = 9999;
-    page_draw = param_1;
-    page_handler = param_2;
-    page_key_handler = param_3;
+    page_draw = draw;
+    page_handler = handler;
+    page_key_handler = key_handler;
     page_right_click = no_key_action;
     panel_x = 0;
     panel_y = 0;
@@ -55,7 +55,7 @@ void FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param
     page_controls[0].bottom = 0x13;
     page_controls[0].flags = 0;
     DAT_00692f6c = control_pictures;
-    if (param_4 != 0) {
+    if (stop_timer != 0) {
         stop_page_timer();
     }
     page_after_draw = 0;

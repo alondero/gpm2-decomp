@@ -5,11 +5,11 @@ int rand();
 
 int FUN_004035a0(int param_1)
 {
-    int aa;
+    int the_roll;
     int bb;
 
     bb = 0x7fff;
-    aa = 0;
+    the_roll = 0;
     if (param_1 < 2) {
         return 0;
     }
@@ -17,14 +17,14 @@ int FUN_004035a0(int param_1)
     if (bb < 1) {
         return 0;
     }
-    aa = rand();
-    bb = aa * param_1 / bb;
-    aa = bb;
-    if (aa < 0) {
+    the_roll = rand();
+    bb = the_roll * param_1 / bb;
+    the_roll = bb;
+    if (the_roll < 0) {
         return 0;
     }
-    if (aa >= param_1) {
+    if (the_roll >= param_1) {
         return 0;
     }
-    return aa;
+    return the_roll;
 }

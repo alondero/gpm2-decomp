@@ -8,31 +8,31 @@ extern int network_mode;
 extern int fitted_part();
 extern int send_packet();
 
-void FUN_0046daa0(int param_1, int param_2)
+void FUN_0046daa0(int team, int seat)
 {
 #pragma pack(push, 1)
     struct {
-        int local_38;
-        int local_34;
-        char local_30[44];
-        int local_4;
+        int component;
+        int part;
+        char data[44];
+        int data_2;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (int)_f.local_30;
-    _f.local_34 = (int)(chassis[param_1][param_2].part);
+    _f.data_2 = (int)_f.data;
+    _f.part = (int)(chassis[team][seat].part);
     if (network_mode != 0) {
-        *(char *)(_f.local_4) = (char)param_1;
-        _f.local_4++;
-        *(char *)(_f.local_4) = (char)param_2;
-        _f.local_4++;
-        for (_f.local_38 = 0; _f.local_38 < 0x13; _f.local_38++) {
-            *(char *)(_f.local_4) = fitted_part(param_1, param_2, _f.local_38, 0, 2);
-            _f.local_4++;
-            *(char *)(_f.local_4) = *(char *)(_f.local_34 + _f.local_38 * 2 + 0x2e);
-            _f.local_4++;
+        *(char *)(_f.data_2) = (char)team;
+        _f.data_2++;
+        *(char *)(_f.data_2) = (char)seat;
+        _f.data_2++;
+        for (_f.component = 0; _f.component < 0x13; _f.component++) {
+            *(char *)(_f.data_2) = fitted_part(team, seat, _f.component, 0, 2);
+            _f.data_2++;
+            *(char *)(_f.data_2) = *(char *)(_f.part + _f.component * 2 + 0x2e);
+            _f.data_2++;
         }
-        *(int *)(_f.local_4) = teams[param_1].cash;
-        send_packet(0x68, 0, 0xfe, 0, (int)_f.local_30, 0x2c);
+        *(int *)(_f.data_2) = teams[team].cash;
+        send_packet(0x68, 0, 0xfe, 0, (int)_f.data, 0x2c);
     }
 }

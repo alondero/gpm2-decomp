@@ -53,16 +53,16 @@ extern char s_Width_0071a264[];
 extern char s_str_0071a024[];
 extern char s_str_0071a02c[];
 extern char s_str_0071a034[];
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_004d38a0(int param_1, int param_2);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
+int draw_text(unsigned char *text, int x, int y, int font);
+int fill_area(int x, int y, int width, int height, int colour);
+int FUN_004d38a0(int team, int redraw);
 
 void FUN_004d2dd0(unsigned int param_1)
 {
-    int local_8;
+    int team;
 
-    local_8 = 0;
+    team = 0;
     text_colour = 0xb;
     switch(param_1) {
     case 0:
@@ -89,33 +89,33 @@ void FUN_004d2dd0(unsigned int param_1)
         break;
     case 2:
         draw_text(s_OPTION_13___DRIVER_AIDS_0071a0c8, 0xfa, 0x23, 0);
-        for (; local_8 < 9; local_8 = local_8 + 1) {
-            draw_number(local_8 + 1, 200, local_8 * 0x14 + 0x50, 0);
-            draw_text((&PTR_s_Active_Suspension_0071e6f8)[local_8], 0xdc, local_8 * 0x14 + 0x50, 0);
-            FUN_004d38a0(local_8, 0);
+        for (; team < 9; team = team + 1) {
+            draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
+            draw_text((&PTR_s_Active_Suspension_0071e6f8)[team], 0xdc, team * 0x14 + 0x50, 0);
+            FUN_004d38a0(team, 0);
         }
         draw_text(s_Return_to_main_menu_0071a0e0, 0x1b8, 300, 0);
         break;
     case 3:
         draw_text(s_OPTION_13___CAR_INTERNALS_0071a0f4, 0xfa, 0x23, 0);
-        for (; local_8 < 0xb; local_8 = local_8 + 1) {
-            draw_number(local_8 + 1, 200, local_8 * 0x14 + 0x50, 0);
-            if (local_8 == 10) {
-                draw_text(s_Ballast_0071a110, 0xdc, local_8 * 0x14 + 0x50, 0);
+        for (; team < 0xb; team = team + 1) {
+            draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
+            if (team == 10) {
+                draw_text(s_Ballast_0071a110, 0xdc, team * 0x14 + 0x50, 0);
             }
             else {
-                draw_text((&component_names)[local_8], 0xdc, local_8 * 0x14 + 0x50, 0);
+                draw_text((&component_names)[team], 0xdc, team * 0x14 + 0x50, 0);
             }
-            FUN_004d38a0(local_8, 0);
+            FUN_004d38a0(team, 0);
         }
         draw_text(s_Return_to_main_menu_0071a118, 0x1b8, 300, 0);
         break;
     case 4:
         draw_text(s_OPTION_13___CAR_EXTERNALS_0071a12c, 0xfa, 0x23, 0);
-        for (; local_8 < 6; local_8 = local_8 + 1) {
-            draw_number(local_8 + 1, 200, local_8 * 0x14 + 0x50, 0);
-            draw_text((&PTR_s_Side_Pods_0071d35c)[local_8], 0xdc, local_8 * 0x14 + 0x50, 0);
-            FUN_004d38a0(local_8, 0);
+        for (; team < 6; team = team + 1) {
+            draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
+            draw_text((&PTR_s_Side_Pods_0071d35c)[team], 0xdc, team * 0x14 + 0x50, 0);
+            FUN_004d38a0(team, 0);
         }
         draw_text(s_Return_to_main_menu_0071a148, 0x1b8, 300, 0);
         break;
@@ -123,55 +123,55 @@ void FUN_004d2dd0(unsigned int param_1)
         switch(page_choice_2) {
         case 0:
             draw_text(s_OPTION_13___TEAM_DATA_0071a15c, 0xfa, 0x23, 0);
-            for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                draw_text(&team_names + (unsigned int)teams[local_8].name * 0x14, 100,
-                    local_8 * 0xf + 0x3c, 0);
+            for (; team < 0x10; team = team + 1) {
+                draw_text(&team_names + (unsigned int)teams[team].name * 0x14, 100,
+                    team * 0xf + 0x3c, 0);
             }
             break;
         case 1:
             draw_text(s_OPTION_13___DESIGNERS_0071a174, 0xfa, 0x23, 0);
-            for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                draw_text(&designer_names + local_8 * 0x14, 100, local_8 * 0xf + 0x3c, 0);
+            for (; team < 0x10; team = team + 1) {
+                draw_text(&designer_names + team * 0x14, 100, team * 0xf + 0x3c, 0);
             }
             break;
         case 2:
             draw_text(s_OPTION_13___ENGINEERS_0071a18c, 0xfa, 0x23, 0);
-            for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                draw_text(&engineer_names + local_8 * 0x14, 100, local_8 * 0xf + 0x3c, 0);
+            for (; team < 0x10; team = team + 1) {
+                draw_text(&engineer_names + team * 0x14, 100, team * 0xf + 0x3c, 0);
             }
             break;
         case 3:
             draw_text(s_OPTION_13___COMMERCIAL_0071a1a4, 0xfa, 0x23, 0);
-            for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                draw_text(&commercial_manager_names + local_8 * 0x14, 100, local_8 * 0xf + 0x3c, 0);
+            for (; team < 0x10; team = team + 1) {
+                draw_text(&commercial_manager_names + team * 0x14, 100, team * 0xf + 0x3c, 0);
             }
             break;
         case 4:
             draw_text(s_OPTION_13___MECHANIC_0071a1bc, 0xfa, 0x23, 0);
-            for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                draw_text(&mechanic_names + local_8 * 0x14, 100, local_8 * 0xf + 0x3c, 0);
+            for (; team < 0x10; team = team + 1) {
+                draw_text(&mechanic_names + team * 0x14, 100, team * 0xf + 0x3c, 0);
             }
             break;
         case 5:
             draw_text(s_OPTION_13___DRIVERS__page_1__0071a1d4, 0xe6, 0x23, 0);
-            for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                draw_text(&driver_names + local_8 * 0x15, 100, local_8 * 0xf + 0x3c, 0);
+            for (; team < 0x10; team = team + 1) {
+                draw_text(&driver_names + team * 0x15, 100, team * 0xf + 0x3c, 0);
             }
             break;
         case 6:
             draw_text(s_OPTION_13___DRIVERS__page_2__0071a1f4, 0xe6, 0x23, 0);
-            for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                draw_text(&driver_names + (local_8 + 0x10) * 0x15, 100, local_8 * 0xf + 0x3c, 0);
+            for (; team < 0x10; team = team + 1) {
+                draw_text(&driver_names + (team + 0x10) * 0x15, 100, team * 0xf + 0x3c, 0);
             }
             break;
         case 7:
             draw_text(s_OPTION_13___DRIVERS__page_3__0071a214, 0xe6, 0x23, 0);
-            for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                draw_text(&driver_names + (local_8 + 0x20) * 0x15, 100, local_8 * 0xf + 0x3c, 0);
+            for (; team < 0x10; team = team + 1) {
+                draw_text(&driver_names + (team + 0x20) * 0x15, 100, team * 0xf + 0x3c, 0);
             }
             break;
         }
-        draw_text(s_Next____0071a234, 100, local_8 * 0xf + 0x3c, 0);
+        draw_text(s_Next____0071a234, 100, team * 0xf + 0x3c, 0);
         fill_area(0x140, 0x37, 0x104, 0x104, 10);
         break;
     case 0xb:

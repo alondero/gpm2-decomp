@@ -19,21 +19,21 @@ int sprintf();
 
 void FUN_0044cea0(void)
 {
-    char *gg;
-    HWND ww;
-    int jj;
+    char *the_text;
+    HWND handle;
+    int h;
     int mm;
-    char pp[200];
+    char lparam_2[200];
 
-    ww = DAT_0069c8c0;
-    SendMessageA(GetDlgItem(ww, 0x3f4), 0x184, 0, 0);
-    for (jj = 1; (&network_players)[0] > jj; jj = jj + 1) {
+    handle = DAT_0069c8c0;
+    SendMessageA(GetDlgItem(handle, 0x3f4), 0x184, 0, 0);
+    for (h = 1; (&network_players)[0] > h; h = h + 1) {
         LoadStringA(app_instance, 0x3e95, &text_buffer, 0xff);
-        gg = &text_buffer;
-        sprintf(pp, s__s__s__s_00717518, &link_players + jj * 0x22 + 4, gg,
+        the_text = &text_buffer;
+        sprintf(lparam_2, s__s__s__s_00717518, &link_players + h * 0x22 + 4, the_text,
             &team_names +
-            (unsigned int)teams[(unsigned int)(unsigned char)(&DAT_00589f21)[jj * 0x22]].name * 0x14
+            (unsigned int)teams[(unsigned int)(unsigned char)(&DAT_00589f21)[h * 0x22]].name * 0x14
             );
-        mm = SendDlgItemMessageA(ww, 0x3f4, 0x180, 0, (LPARAM)pp);
+        mm = SendDlgItemMessageA(handle, 0x3f4, 0x180, 0, (LPARAM)lparam_2);
     }
 }

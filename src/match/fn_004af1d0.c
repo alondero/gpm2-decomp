@@ -47,94 +47,94 @@ extern int strcmp();
 extern int strcpy();
 extern int strncmp();
 
-int FUN_004af1d0(int param_1)
+int FUN_004af1d0(int file)
 {
-    int local_2a0_b;
-    int local_29c_i;
-    int local_298_j;
-    int local_294;
-    int local_290_k;
-    int local_28c_i;
-    int local_288;
-    int local_284_k;
-    int local_280_k;
-    short local_27c_i;
+    int the_text;
+    int title;
+    int this_title;
+    int text_a;
+    int text;
+    int this_format;
+    int the_title;
+    int this_text;
+    int title_a;
+    short c;
     char local_278_k[16];
-    char local_268_k[280];
+    char buffer_a[280];
     short local_150_l;
-    char local_14c_j[252];
+    char text_9[252];
     char local_50_b[16];
-    short local_40_b;
-    short local_3c_p;
-    int local_38_b;
+    short data_p;
+    short size_9;
+    int p;
     char local_34_b[52];
 
-    local_3c_p = 0xe;
-    _lread(param_1, (int)local_14c_j, local_3c_p);
-    if (strncmp((int)local_14c_j, (int)DAT_007191b8, 5) != 0) {
+    size_9 = 0xe;
+    _lread(file, (int)text_9, size_9);
+    if (strncmp((int)text_9, (int)DAT_007191b8, 5) != 0) {
         LoadStringA(app_instance, 0x17b4, (int)title_buffer, 0xff);
-        local_280_k = (int)title_buffer;
+        title_a = (int)title_buffer;
         LoadStringA(app_instance, 0x17b3, (int)text_buffer, 0xff);
-        local_284_k = (int)text_buffer;
-        show_message(main_window, local_284_k, local_280_k, 0);
+        this_text = (int)text_buffer;
+        show_message(main_window, this_text, title_a, 0);
         return 0;
     }
     else {
-        strcpy((int)DAT_0061b270, (int)local_14c_j);
-        _lread(param_1, (int)&local_27c_i, 2);
-        _lread(param_1, (int)&local_150_l, 2);
-        _lread(param_1, (int)&local_27c_i, 2);
-        local_40_b = local_27c_i;
-        _lread(param_1, (int)&local_3c_p, 2);
-        if (local_27c_i != 0) {
+        strcpy((int)DAT_0061b270, (int)text_9);
+        _lread(file, (int)&c, 2);
+        _lread(file, (int)&local_150_l, 2);
+        _lread(file, (int)&c, 2);
+        data_p = c;
+        _lread(file, (int)&size_9, 2);
+        if (c != 0) {
             DAT_0061b33c = 1;
             LoadStringA(app_instance, 0x3b1b, (int)title_buffer, 0xff);
-            local_288 = (int)title_buffer;
+            the_title = (int)title_buffer;
             LoadStringA(app_instance, 0x3b16, (int)text_buffer, 0xff);
-            local_28c_i = (int)text_buffer;
-            sprintf((int)local_14c_j, local_28c_i, local_3c_p, local_288);
-            if (((&network_mode)[0] + 0) == local_27c_i && (network_players + 0) == local_3c_p) {
+            this_format = (int)text_buffer;
+            sprintf((int)text_9, this_format, size_9, the_title);
+            if (((&network_mode)[0] + 0) == c && (network_players + 0) == size_9) {
                 LoadStringA(app_instance, 0x3b1e, (int)text_buffer, 0xff);
-                local_290_k = (int)text_buffer;
-                strcat((int)local_14c_j, local_290_k);
+                text = (int)text_buffer;
+                strcat((int)text_9, text);
             }
             else {
                 LoadStringA(app_instance, 0x3b1f, (int)text_buffer, 0xff);
-                local_294 = (int)text_buffer;
-                strcat((int)local_14c_j, local_294);
+                text_a = (int)text_buffer;
+                strcat((int)text_9, text_a);
                 LoadStringA(app_instance, 0x3b17, (int)title_buffer, 0xff);
-                local_298_j = (int)title_buffer;
-                show_message(main_window, (int)local_14c_j, local_298_j, 0);
+                this_title = (int)title_buffer;
+                show_message(main_window, (int)text_9, this_title, 0);
                 return 0;
             }
         }
-        memcpy((int)local_268_k, (int)DAT_0054ccb0, 0x118);
-        for (local_27c_i = 0; local_27c_i < 4; local_27c_i++) {
-            *(int *)(local_278_k + local_27c_i * 4) = 0;
+        memcpy((int)buffer_a, (int)DAT_0054ccb0, 0x118);
+        for (c = 0; c < 4; c++) {
+            *(int *)(local_278_k + c * 4) = 0;
         }
-        for (local_27c_i = 0; local_27c_i < 4; local_27c_i++) {
-            _lread(param_1, (int)local_34_b, 0x14);
-            *(int *)(local_50_b + local_27c_i * 4) = -1;
-            for (local_38_b = 0; network_players > local_38_b; local_38_b++) {
-                if (strcmp((int)local_34_b, (int)(DAT_0054ccb0 + local_38_b * 0x46)) == 0) {
-                    *(int *)(local_50_b + local_27c_i * 4) = local_38_b;
-                    *(int *)(local_278_k + local_38_b * 4) = 1;
+        for (c = 0; c < 4; c++) {
+            _lread(file, (int)local_34_b, 0x14);
+            *(int *)(local_50_b + c * 4) = -1;
+            for (p = 0; network_players > p; p++) {
+                if (strcmp((int)local_34_b, (int)(DAT_0054ccb0 + p * 0x46)) == 0) {
+                    *(int *)(local_50_b + c * 4) = p;
+                    *(int *)(local_278_k + p * 4) = 1;
                 }
             }
         }
         if (network_player == 0 && network_players >= 3) {
             if (local_150_l == 0) {
-                for (local_27c_i = 0; local_27c_i < 4; local_27c_i++) {
-                    *(int *)(local_50_b + local_27c_i * 4) = -1;
-                    *(int *)(local_278_k + local_27c_i * 4) = 0;
+                for (c = 0; c < 4; c++) {
+                    *(int *)(local_50_b + c * 4) = -1;
+                    *(int *)(local_278_k + c * 4) = 0;
                 }
             }
-            for (local_27c_i = 0; ((&network_players)[0] + 0) > local_27c_i; local_27c_i++) {
-                if (*(int *)(local_50_b + local_27c_i * 4) == -1) {
-                    for (local_38_b = 0; network_players > local_38_b; local_38_b++) {
-                        if (*(int *)(local_278_k + local_38_b * 4) == 0) {
-                            *(int *)(local_50_b + local_27c_i * 4) = local_38_b;
-                            *(int *)(local_278_k + local_38_b * 4) = 1;
+            for (c = 0; ((&network_players)[0] + 0) > c; c++) {
+                if (*(int *)(local_50_b + c * 4) == -1) {
+                    for (p = 0; network_players > p; p++) {
+                        if (*(int *)(local_278_k + p * 4) == 0) {
+                            *(int *)(local_50_b + c * 4) = p;
+                            *(int *)(local_278_k + p * 4) = 1;
                             break;
                         }
                     }
@@ -142,48 +142,48 @@ int FUN_004af1d0(int param_1)
             }
         }
         DAT_0061b33c = 0;
-        if (network_mode != 0 && local_40_b == 0) {
+        if (network_mode != 0 && data_p == 0) {
             LoadStringA(app_instance, 0x3b17, (int)title_buffer, 0xff);
-            local_29c_i = (int)title_buffer;
+            title = (int)title_buffer;
             LoadStringA(app_instance, 0x3b1c, (int)text_buffer, 0xff);
-            local_2a0_b = (int)text_buffer;
-            if (show_message(main_window, local_2a0_b, local_29c_i, 4) == 7) {
+            the_text = (int)text_buffer;
+            if (show_message(main_window, the_text, title, 4) == 7) {
                 return 0;
             }
-            send_packet(0x73, 0, 0xfe, 0, (int)&local_40_b, 2);
+            send_packet(0x73, 0, 0xfe, 0, (int)&data_p, 2);
         }
-        _lread(param_1, (int)DAT_0069eb30, 0xca90);
-        _lread(param_1, (int)DAT_006adb20, 0x3504);
-        _lread(param_1, (int)DAT_00716250, 0xc);
-        _lread(param_1, (int)points_for_place, 0x2c);
-        _lread(param_1, (int)team_names, 0x118);
-        _lread(param_1, (int)driver_names, 0x67b);
-        _lread(param_1, (int)designer_names, 0x294);
-        _lread(param_1, (int)engineer_names, 0x294);
-        _lread(param_1, (int)mechanic_names, 0x294);
-        _lread(param_1, (int)commercial_manager_names, 0x294);
-        _lread(param_1, (int)engine_names, 0x140);
-        _lread(param_1, (int)manufacturer_names, 0x140);
-        FUN_004ada40(param_1, (int)manager_names, 0x10);
-        _lread(param_1, (int)DAT_006b3d30, 0x980);
-        _lread(param_1, (int)DAT_006ac4e0, 0x980);
-        _lread(param_1, (int)DAT_006ad150, 0x980);
-        _lread(param_1, (int)DAT_0069d240, 0x9c0);
-        _lread(param_1, (int)DAT_006adb20, 0x3504);
-        _lread(param_1, (int)DAT_0069def0, 0x200);
+        _lread(file, (int)DAT_0069eb30, 0xca90);
+        _lread(file, (int)DAT_006adb20, 0x3504);
+        _lread(file, (int)DAT_00716250, 0xc);
+        _lread(file, (int)points_for_place, 0x2c);
+        _lread(file, (int)team_names, 0x118);
+        _lread(file, (int)driver_names, 0x67b);
+        _lread(file, (int)designer_names, 0x294);
+        _lread(file, (int)engineer_names, 0x294);
+        _lread(file, (int)mechanic_names, 0x294);
+        _lread(file, (int)commercial_manager_names, 0x294);
+        _lread(file, (int)engine_names, 0x140);
+        _lread(file, (int)manufacturer_names, 0x140);
+        FUN_004ada40(file, (int)manager_names, 0x10);
+        _lread(file, (int)DAT_006b3d30, 0x980);
+        _lread(file, (int)DAT_006ac4e0, 0x980);
+        _lread(file, (int)DAT_006ad150, 0x980);
+        _lread(file, (int)DAT_0069d240, 0x9c0);
+        _lread(file, (int)DAT_006adb20, 0x3504);
+        _lread(file, (int)DAT_0069def0, 0x200);
         if (strcmp((int)DAT_0061b270, (int)DAT_007191c8) != 0) {
             FUN_00430c60();
         }
         if (network_mode == 2 && network_player == 0) {
-            for (local_27c_i = 0; ((&network_players)[0] + 0) > local_27c_i; local_27c_i++) {
-                if (*(int *)(local_50_b + local_27c_i * 4) != local_27c_i) {
-                    for (local_38_b = 0; network_players > local_38_b; local_38_b++) {
-                        if (*(int *)(local_50_b + local_38_b * 4) == local_27c_i) {
-                            FUN_005032e0(local_38_b, local_27c_i);
-                            local_3c_p = *(int *)(local_50_b + local_27c_i * 4);
-                            *(int *)(local_50_b + local_27c_i * 4) = *(int *)(local_50_b + local_38_b * 4);
-                            *(int *)(local_50_b + local_38_b * 4) = local_3c_p;
-                            local_38_b = network_players;
+            for (c = 0; ((&network_players)[0] + 0) > c; c++) {
+                if (*(int *)(local_50_b + c * 4) != c) {
+                    for (p = 0; network_players > p; p++) {
+                        if (*(int *)(local_50_b + p * 4) == c) {
+                            FUN_005032e0(p, c);
+                            size_9 = *(int *)(local_50_b + c * 4);
+                            *(int *)(local_50_b + c * 4) = *(int *)(local_50_b + p * 4);
+                            *(int *)(local_50_b + p * 4) = size_9;
+                            p = network_players;
                         }
                     }
                 }

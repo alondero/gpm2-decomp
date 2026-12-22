@@ -15,11 +15,11 @@ extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
 extern unsigned char game_folder;
 extern char s__s_DataFile_tmp_0071b918[];
-int FUN_004415c0(unsigned int param_1, unsigned int param_2);
-int send_file(unsigned int param_1, LPCSTR param_2, unsigned char param_3);
+int FUN_004415c0(unsigned int param_1, unsigned int team);
+int send_file(unsigned int param_1, LPCSTR name, unsigned char param_3);
 int sprintf();
 
-void FUN_00504160(unsigned int param_1, int param_2, unsigned int param_3)
+void FUN_00504160(unsigned int param_1, int team, unsigned int param_3)
 {
     struct {
         CHAR output[24];
@@ -33,15 +33,15 @@ void FUN_00504160(unsigned int param_1, int param_2, unsigned int param_3)
 
     sprintf(f.path, s__s_DataFile_tmp_0071b918, &game_folder);
     f.file = _lcreat(f.path, 0);
-    _lwrite(f.file, (LPCCH)&param_2, 4);
-    _lwrite(f.file, &teams[param_2], 0xe78);
-    _lwrite(f.file, &DAT_006515b0 + param_2 * 0x62, 0x62);
-    _lwrite(f.file, chassis[param_2], 0x90);
-    _lwrite(f.file, chassis[param_2][1].part, 0x90);
-    _lwrite(f.file, chassis[param_2][2].part, 0x90);
+    _lwrite(f.file, (LPCCH)&team, 4);
+    _lwrite(f.file, &teams[team], 0xe78);
+    _lwrite(f.file, &DAT_006515b0 + team * 0x62, 0x62);
+    _lwrite(f.file, chassis[team], 0x90);
+    _lwrite(f.file, chassis[team][1].part, 0x90);
+    _lwrite(f.file, chassis[team][2].part, 0x90);
     f.cursor = f.output;
     for (f.outer = 0; f.outer < 4; f.outer = f.outer + 1) {
-        f.result = FUN_004415c0(f.outer + 4, param_2);
+        f.result = FUN_004415c0(f.outer + 4, team);
         *f.cursor = (CHAR)f.result;
         f.cursor = f.cursor + 1;
         switch(f.outer) {

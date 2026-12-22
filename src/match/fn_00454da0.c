@@ -6,9 +6,9 @@
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
+int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 
-int FUN_00454da0(unsigned int param_1)
+int FUN_00454da0(unsigned int team)
 {
     struct frame {
         int helper;
@@ -24,7 +24,7 @@ int FUN_00454da0(unsigned int param_1)
     f.save998 = page_choice_2;
     f.save99c = page_choice_3;
     f.sum = 0;
-    page_choice_1 = param_1;
+    page_choice_1 = team;
     for (; f.counter <= 7; f.counter = f.counter + 1) {
         for (page_choice_2 = 0; page_choice_2 < 3; page_choice_2 = page_choice_2 + 1) {
             f.helper = fitted_part(page_choice_1, page_choice_2, f.counter, 0, 2);

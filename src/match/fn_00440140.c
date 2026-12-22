@@ -9,8 +9,8 @@ extern unsigned int page_choice_2;
 extern unsigned char DAT_006adb2b;
 extern unsigned char ui_mode;
 int show_customise_driver_panel(void);
-int FUN_00448940(int param_1, int param_2);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int FUN_00448940(int control, int param_2);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int memcpy();
 
 void FUN_00440140(char param_1, unsigned char param_2)

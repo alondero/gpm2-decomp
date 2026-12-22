@@ -5,22 +5,22 @@
 
 extern short focus_car;
 extern int current_window;
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_004a0c50(int param_1);
+int fill_area(int x, int y, int width, int height, int colour);
+int FUN_004a0c50(int car);
 int FUN_004a1450(void);
-int find_window(int param_1);
-int push_window(int param_1);
+int find_window(int kind);
+int push_window(int window);
 int pop_window(void);
 
 void FUN_004f69f0(void)
 {
-    int pp;
+    int window_2;
     int mm;
 
-    pp = find_window(3);
+    window_2 = find_window(3);
     mm = 1;
-    if (pp != -1) {
-        if (push_window(pp) == -1) {
+    if (window_2 != -1) {
+        if (push_window(window_2) == -1) {
             mm = 0;
         }
         if ((windows[current_window].in_use != 0) &&

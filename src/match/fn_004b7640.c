@@ -10,7 +10,7 @@ int _itoa();
 int strcat();
 int strcpy();
 
-void FUN_004b7640(int param_1, char param_2, char param_3)
+void add_qual_sound(int number_2, char append, char variant)
 {
     struct {
         char text[20];
@@ -18,9 +18,9 @@ void FUN_004b7640(int param_1, char param_2, char param_3)
     } f;
 
     strcpy(f.text, &DAT_00719700);
-    _itoa(param_1, f.number, 10);
+    _itoa(number_2, f.number, 10);
     strcat(f.text, f.number);
-    switch ((int)param_3) {
+    switch ((int)variant) {
     case 1:
         strcat(f.text, &DAT_00719708);
         break;
@@ -31,7 +31,7 @@ void FUN_004b7640(int param_1, char param_2, char param_3)
         break;
     }
     strcat(f.text, s__wav__00719710);
-    if (param_2 == 0) {
+    if (append == 0) {
         strcpy(&commentary_text, f.text);
     }
     else {

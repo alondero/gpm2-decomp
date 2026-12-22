@@ -3,7 +3,7 @@
 
 int start_timer();
 
-void FUN_004077b0(int a1, int a2)
+void FUN_004077b0(int callback, int rate)
 {
-    start_timer(a1, a2, 1);
+    start_timer(callback, rate, 1);
 }

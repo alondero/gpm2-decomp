@@ -11,7 +11,7 @@ int FUN_0050a9b0(int param_1)
     struct {
         int unused;
         int result;
-        int ii;
+        int i;
         int *queue;
     } f;
 
@@ -29,8 +29,8 @@ int FUN_0050a9b0(int param_1)
             }
         }
         f.unused = 0;
-        for (f.ii = 0; f.ii < (network_players[0] + 0); f.ii++) {
-            if (f.queue[f.ii + 3] == 1) {
+        for (f.i = 0; f.i < (network_players[0] + 0); f.i++) {
+            if (f.queue[f.i + 3] == 1) {
                 return 0;
             }
         }

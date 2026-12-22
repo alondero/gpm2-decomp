@@ -28,10 +28,10 @@ void FUN_00538f30(int param_1)
 {
 #pragma pack(push, 1)
     struct {
-        int local_ec;
-        char local_e8;
+        int i;
+        char data;
         char local_e7;
-        char local_e6[14];
+        char buffer[14];
         int local_d8;
         char local_d4;
         char pad_1[203];
@@ -75,16 +75,16 @@ void FUN_00538f30(int param_1)
             else {
                 if (network_player == 0) {
                     _f.local_d8 = param_1;
-                    for (_f.local_ec = 0; ((&network_players)[0] + 0) > _f.local_ec; _f.local_ec++) {
-                        if (*(int *)(DAT_00589f1c + _f.local_ec * 0x22) == *(int *)(_f.local_d8 + 8)) {
-                            *(char *)(DAT_0069c930 + *(unsigned char *)(DAT_00589f21 + _f.local_ec * 0x22)) = 0x64;
-                            _f.local_e8 = 7;
-                            _f.local_e7 = (char)_f.local_ec;
-                            memcpy((int)_f.local_e6, (int)DAT_0069c930, 0xe);
-                            FUN_005397a0(0xfb, (int)&_f.local_e8, 0x10);
+                    for (_f.i = 0; ((&network_players)[0] + 0) > _f.i; _f.i++) {
+                        if (*(int *)(DAT_00589f1c + _f.i * 0x22) == *(int *)(_f.local_d8 + 8)) {
+                            *(char *)(DAT_0069c930 + *(unsigned char *)(DAT_00589f21 + _f.i * 0x22)) = 0x64;
+                            _f.data = 7;
+                            _f.local_e7 = (char)_f.i;
+                            memcpy((int)_f.buffer, (int)DAT_0069c930, 0xe);
+                            FUN_005397a0(0xfb, (int)&_f.data, 0x10);
                             network_players--;
-                            for (; (network_players - 1 + 0) > _f.local_ec; _f.local_ec++) {
-                                *(struct block_34 *)(link_players + _f.local_ec * 0x22) = *(struct block_34 *)(link_players + (_f.local_ec + 1) * 0x22);
+                            for (; (network_players - 1 + 0) > _f.i; _f.i++) {
+                                *(struct block_34 *)(link_players + _f.i * 0x22) = *(struct block_34 *)(link_players + (_f.i + 1) * 0x22);
                             }
                             FUN_0044cea0();
                             FUN_0044d030(GetDlgItem(DAT_0069c8c0, 0x3f5));

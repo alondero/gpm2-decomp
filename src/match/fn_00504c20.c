@@ -5,15 +5,15 @@ extern char DAT_0055d430[];
 
 int FUN_00504c20()
 {
-    int pp;
+    int count;
 
-    pp = 0;
-    while (*(int *)&DAT_0055d430[pp * 50] == 1 && pp < 5) {
-        pp++;
+    count = 0;
+    while (*(int *)&DAT_0055d430[count * 50] == 1 && count < 5) {
+        count++;
     }
-    if (pp >= 5) {
+    if (count >= 5) {
         return -1;
     } else {
-        return pp;
+        return count;
     }
 }

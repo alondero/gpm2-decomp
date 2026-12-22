@@ -16,12 +16,12 @@ extern int add_news();
 
 void finish_career(void)
 {
-    int local_4;
+    int team;
 
     if (network_mode != 0) {
-        for (local_4 = 0; (network_players + 0) > local_4; local_4++) {
-            teams[local_4].total_points = teams[local_4].total_points + teams[local_4].points;
-            teams[local_4].points = 0;
+        for (team = 0; (network_players + 0) > team; team++) {
+            teams[team].total_points = teams[team].total_points + teams[team].points;
+            teams[team].points = 0;
         }
         FUN_004d20a0();
     }

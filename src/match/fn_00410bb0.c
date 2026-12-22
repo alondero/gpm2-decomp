@@ -5,11 +5,11 @@ int FUN_00410bb0(unsigned char param_1)
 {
 #pragma pack(push, 1)
     struct {
-        int local_4;
+        int result;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = 9;
+    _f.result = 9;
     switch (param_1) {
     case 0xc6:
         return 0x2a;
@@ -88,5 +88,5 @@ int FUN_00410bb0(unsigned char param_1)
     case 0xed:
         return 0x31;
     }
-    return _f.local_4;
+    return _f.result;
 }

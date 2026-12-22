@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
+unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
 void FUN_004e4860(void)
 {

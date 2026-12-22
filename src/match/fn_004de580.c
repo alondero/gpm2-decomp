@@ -6,16 +6,16 @@
 extern unsigned char mail_count;
 int abs();
 
-int FUN_004de580(int param_1, int param_2, int param_3, int param_4)
+int FUN_004de580(int team, int param_2, int param_3, int param_4)
 {
     struct {
-        int local_c;
+        int message;
         int local_8;
     } s;
 
     s.local_8 = 0;
     if (param_4 == 1) {
-        s.local_8 = *(short *)(&mail_count + param_1 * 2) - 1;
+        s.local_8 = *(short *)(&mail_count + team * 2) - 1;
     }
     if ((s.local_8 + 0) == param_3) {
         return -1;
@@ -23,20 +23,20 @@ int FUN_004de580(int param_1, int param_2, int param_3, int param_4)
     if (param_2 < 0) {
         param_2 = -param_2;
     }
-    s.local_c = param_4 + param_3;
+    s.message = param_4 + param_3;
     if (param_4 == 1) {
-        for (; (s.local_c + 0) <= s.local_8; s.local_c = s.local_c + 1) {
-            if (abs((int)mail[param_1][s.local_c].kind) == param_2) {
-                return s.local_c;
+        for (; (s.message + 0) <= s.local_8; s.message = s.message + 1) {
+            if (abs((int)mail[team][s.message].kind) == param_2) {
+                return s.message;
             }
             else {
             }
         }
     }
     else {
-        for (; s.local_c >= 0; s.local_c = s.local_c - 1) {
-            if (abs((int)mail[param_1][s.local_c].kind) == param_2) {
-                return s.local_c;
+        for (; s.message >= 0; s.message = s.message - 1) {
+            if (abs((int)mail[team][s.message].kind) == param_2) {
+                return s.message;
             }
         }
     }

@@ -11,34 +11,34 @@ extern short car_count;
 extern char text_buffer;
 extern int main_window;
 extern int app_instance;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004b05b0(HFILE param_1)
+unsigned int FUN_004b05b0(HFILE file)
 {
-    int local_10;
-    unsigned int local_c;
-    int local_8;
-    int ii;
-    int vv;
+    int text_6;
+    unsigned int this_buffer;
+    int team;
+    int car_n;
+    int title_k;
 
-    _lread(param_1, &local_8, 4);
-    _lread(param_1, &local_c, 4);
-    if ((cars[focus_car].team != local_8) ||
+    _lread(file, &team, 4);
+    _lread(file, &this_buffer, 4);
+    if ((cars[focus_car].team != team) ||
         (drivers[cars[focus_car].driver].seat !=
-        local_c)) {
+        this_buffer)) {
         LoadStringA(app_instance, 0x17b6, &text_buffer, 0xff);
-        vv = (int)&text_buffer;
+        title_k = (int)&text_buffer;
         LoadStringA(app_instance, 0x17b5, &text_buffer, 0xff);
-        local_10 = (int)&text_buffer;
-        show_message(main_window, local_10, vv, 0x30);
+        text_6 = (int)&text_buffer;
+        show_message(main_window, text_6, title_k, 0x30);
         return 1;
     }
-    for (ii = 0; ii < car_count; ii = ii + 1) {
-        if ((cars[ii].team == local_8) &&
-            (drivers[cars[ii].driver].seat ==
-            local_c)) {
-            _lread(param_1, (LPVOID)((int)cars[ii].best_speed), 0x118);
-            _lread(param_1, (LPVOID)((int)cars[ii].best_zone), 0x118);
+    for (car_n = 0; car_n < car_count; car_n = car_n + 1) {
+        if ((cars[car_n].team == team) &&
+            (drivers[cars[car_n].driver].seat ==
+            this_buffer)) {
+            _lread(file, (LPVOID)((int)cars[car_n].best_speed), 0x118);
+            _lread(file, (LPVOID)((int)cars[car_n].best_zone), 0x118);
             return 1;
         }
     }

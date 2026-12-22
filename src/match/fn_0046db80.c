@@ -11,12 +11,12 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-unsigned char * money_text(unsigned int param_1);
-unsigned char * money_text_2(unsigned int param_1);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+unsigned char * money_text(unsigned int amount);
+unsigned char * money_text_2(unsigned int amount);
 int sprintf();
 
-unsigned int FUN_0046db80(int param_1, int param_2, unsigned int param_3)
+unsigned int FUN_0046db80(int team, int work, unsigned int amount)
 {
     struct {
         char *body3;
@@ -25,26 +25,26 @@ unsigned int FUN_0046db80(int param_1, int param_2, unsigned int param_3)
         char *format;
         char *second;
         char *first;
-        char local_cc[200];
+        char text[200];
     } s;
 
-    if (teams[param_1].mechanics.available < param_2) {
+    if (teams[team].mechanics.available < work) {
         LoadStringA(app_instance, 0x26fa, &title_buffer, 0xff);
         s.first = &title_buffer;
         LoadStringA(app_instance, 0x26f9, &text_buffer, 0xff);
         s.second = &text_buffer;
         show_message(main_window, s.second, s.first, 0);
     }
-    else if (teams[param_1].cash < param_3) {
+    else if (teams[team].cash < amount) {
         LoadStringA(app_instance, 0x26fb, &text_buffer, 0xff);
         s.format = &text_buffer;
-        sprintf(s.local_cc, s.format, money_text(param_3), money_text_2(teams[param_1].cash));
+        sprintf(s.text, s.format, money_text(amount), money_text_2(teams[team].cash));
         LoadStringA(app_instance, 0x26fa, &title_buffer, 0xff);
         s.title2 = &title_buffer;
-        show_message(main_window, s.local_cc, s.title2, 0);
+        show_message(main_window, s.text, s.title2, 0);
     }
     else {
-        if ((param_3 == 0) || (param_2 == 0)) {
+        if ((amount == 0) || (work == 0)) {
             LoadStringA(app_instance, 0x26fa, &title_buffer, 0xff);
             s.title3 = &title_buffer;
             LoadStringA(app_instance, 0x26fd, &text_buffer, 0xff);

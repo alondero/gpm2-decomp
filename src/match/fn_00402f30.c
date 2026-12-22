@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00402f30.
 
-void FUN_00402f30(int *param_1, int param_2, int param_3, int param_4)
+void FUN_00402f30(int *param_1, int screen, int param_3, int param_4)
 {
     int pp;
     int mm;
-    int jj;
+    int b;
     int ww;
     int gg;
 
@@ -13,11 +13,11 @@ void FUN_00402f30(int *param_1, int param_2, int param_3, int param_4)
     ww = 0x27e;
     mm = param_1[2];
     if (mm > 0) {
-        pp = (mm - 1 - param_3) * gg + param_2;
+        pp = (mm - 1 - param_3) * gg + screen;
     } else {
-        pp = (param_3 + 0) * gg + param_2;
+        pp = (param_3 + 0) * gg + screen;
     }
-    for (jj = 0; ww > (jj + 0); jj++) {
+    for (b = 0; ww > (b + 0); b++) {
         *(char *)pp = (char)param_4;
         pp++;
     }

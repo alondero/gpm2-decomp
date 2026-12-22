@@ -6,16 +6,16 @@
 extern unsigned char DAT_00680420;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
 
-void FUN_00458be0(int param_1)
+void FUN_00458be0(int redraw)
 {
     restore_area(0xf, 0x65, 200, 0xc);
     draw_picture(0, (int)chassis[page_choice_1][page_choice_2].centre_of_gravity, 0x65,
         0x14, 0xc, &DAT_00680420);
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0xf, 0x65, 200, 0xd);
     }
 }

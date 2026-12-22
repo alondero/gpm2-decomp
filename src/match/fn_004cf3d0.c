@@ -10,28 +10,28 @@ extern unsigned char event_index;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned int app_instance;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_buttons(unsigned char param_1);
-int show_panel(unsigned char param_1);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_buttons(unsigned char buttons);
+int show_panel(unsigned char flags);
+int find_driver(unsigned int team, unsigned int seat);
 int next_event(void);
 int draw_contract_expired_panel(void);
 int contract_expired_panel_action(void);
 
 void show_contract_expired_panel(void)
 {
-    int iVar1;
-    int ff;
+    int driver_index;
+    int title;
 
-    iVar1 = find_driver((int)player_team, events[(unsigned int)event_index].values[1]) - 1;
+    driver_index = find_driver((int)player_team, events[(unsigned int)event_index].values[1]) - 1;
     if ((events[(unsigned int)event_index].kind == 17) &&
-        ((iVar1 < 0 || ((int)drivers[iVar1].contract_races_left > 0)))) {
+        ((driver_index < 0 || ((int)drivers[driver_index].contract_races_left > 0)))) {
         next_event();
     }
     else {
         LoadStringA(app_instance, 0x1b6c, &text_buffer, 0xff);
-        ff = (int)&text_buffer;
-        open_panel(ff, 0x1e0, 0x100, 0, draw_contract_expired_panel, contract_expired_panel_action);
+        title = (int)&text_buffer;
+        open_panel(title, 0x1e0, 0x100, 0, draw_contract_expired_panel, contract_expired_panel_action);
         add_panel_buttons(1);
         show_panel(0);
     }

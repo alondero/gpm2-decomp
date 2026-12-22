@@ -24,16 +24,16 @@ extern unsigned char DAT_00717150;
 extern unsigned char DAT_00717154;
 extern unsigned char DAT_00717158;
 extern char s_custom_pcx_00717140[];
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_panel(unsigned char param_1);
-int load_backdrop(char *param_1, unsigned int param_2);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
+int show_panel(unsigned char flags);
+int load_backdrop(char *name, unsigned int flags);
 int draw_customise_engine_panel(void);
 int customise_engine_panel_action(void);
-int add_customise_buttons(unsigned char param_1);
-int add_panel_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
-char * trim_name(char *param_1, char *param_2);
+int add_customise_buttons(unsigned char buttons);
+int add_panel_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
+char * trim_name(char *name, char *trimmed);
 
 void show_customise_engine_panel(int param_1)
 {

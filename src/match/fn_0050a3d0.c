@@ -16,7 +16,7 @@ void FUN_0050a3d0(void)
         char after[52];
         char before[100];
         int ptr17;
-        int ii;
+        int i;
         int ptr5;
         int remaining;
         int type;
@@ -35,7 +35,7 @@ continuation:
     log_network_text(f.before);
     f.remaining = DAT_0057b294 * 0x7f;
     f.record = (int)DAT_0053ecd0;
-    for (f.ii = 0; f.ii < DAT_0057b294; f.ii++) {
+    for (f.i = 0; f.i < DAT_0057b294; f.i++) {
         f.type = *(unsigned char *)(f.record + 4);
         f.ptr5 = f.record + 5;
         f.ptr17 = f.record + 0x17;

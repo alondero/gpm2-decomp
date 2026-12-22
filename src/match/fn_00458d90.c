@@ -19,22 +19,22 @@ extern char DAT_00717950;
 extern char DAT_00717954;
 int no_key_action(void);
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
 int add_icon_bar(void);
 int draw_driver_aids_page(void);
 int driver_aids_page_action(void);
-int show_advice_panel(int param_1);
+int show_advice_panel(int advice);
 
 void show_driver_aids_page(void)
 {
-    int local_50;
-    char *ss;
+    int value_n;
+    char *label_n;
     unsigned int local_4c [18];
 
-    local_50 = 0;
+    value_n = 0;
     local_4c[9] = 0x87;
     local_4c[10] = 300;
     local_4c[0xb] = 0x1d1;
@@ -66,8 +66,8 @@ void show_driver_aids_page(void)
     else {
         add_control(0, &DAT_00717948, 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
         LoadStringA(app_instance, 0x19e7, &text_buffer, 0xff);
-        ss = &text_buffer;
-        add_control(0, ss, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
+        label_n = &text_buffer;
+        add_control(0, label_n, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
         disable_control(control_count - 1);
     }
     if ((page_context == 5) || (page_context == 7)) {
@@ -79,10 +79,10 @@ void show_driver_aids_page(void)
     if ((page_context == 5) || (page_context == 6)) {
         disable_control(control_count - 1);
     }
-    for (; local_50 < 9; local_50 = local_50 + 1) {
-        add_control(local_50, &DAT_00717954, local_4c[local_50 + 9], local_4c[local_50], 0, local_50 + 0x31,
-            0, local_50 * 2 + 1, 0);
-        if ((teams[page_choice_1].line_progress[local_50] != 0) && (player_team == page_choice_1)
+    for (; value_n < 9; value_n = value_n + 1) {
+        add_control(value_n, &DAT_00717954, local_4c[value_n + 9], local_4c[value_n], 0, value_n + 0x31,
+            0, value_n * 2 + 1, 0);
+        if ((teams[page_choice_1].line_progress[value_n] != 0) && (player_team == page_choice_1)
             ) {
         }
         else {

@@ -3,15 +3,15 @@
 
 #include <windows.h>
 
-int FUN_004033d0(char *param_1, void *param_2, int param_3)
+int FUN_004033d0(char *name, void *param_2, int param_3)
 {
     char buf[100];
     int fd;
 
-    fd = _lopen(param_1, 0);
+    fd = _lopen(name, 0);
     if (fd == -1) {
         strcpy(buf, "c:\\gpm\\");
-        strcat(buf, param_1);
+        strcat(buf, name);
         fd = _lopen(buf, 0);
         if (fd == -1) {
             return 0;

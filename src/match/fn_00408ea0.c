@@ -13,42 +13,42 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 
-void FUN_00408ea0(int param_1, char param_2, int param_3, int param_4)
+void FUN_00408ea0(int param_1, char colour, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
-        int local_1c;
-        int local_18;
+        int i;
+        int j;
         int local_14;
-        char local_10;
+        char colour;
         char pad_1[3];
-        int local_c;
+        int screen;
         int local_8;
-        int local_4;
+        int screen_2;
     } _f;
 #pragma pack(pop)
 
-    _f.local_c = framebuffer;
+    _f.screen = framebuffer;
     _f.local_8 = glyph_x;
-    _f.local_10 = param_2;
+    _f.colour = colour;
     param_1 += (int)((unsigned int)glyph_index * param_3) * param_4;
-    _f.local_c += glyph_y * 0x280 + glyph_x;
-    _f.local_4 = _f.local_c;
-    for (_f.local_1c = 0; _f.local_1c < param_4; _f.local_1c++) {
+    _f.screen += glyph_y * 0x280 + glyph_x;
+    _f.screen_2 = _f.screen;
+    for (_f.i = 0; _f.i < param_4; _f.i++) {
         _f.local_14 = glyph_x;
-        for (_f.local_18 = 0; _f.local_18 < param_3 && _f.local_14 < 0x280; _f.local_18++) {
+        for (_f.j = 0; _f.j < param_3 && _f.local_14 < 0x280; _f.j++) {
             if (*(unsigned char *)(param_1) == 0xf) {
-                *(char *)(_f.local_c) = _f.local_10;
+                *(char *)(_f.screen) = _f.colour;
             }
             else {
                 if (*(unsigned char *)(param_1) != 0) {
-                    *(char *)(_f.local_c) = *(char *)(param_1);
+                    *(char *)(_f.screen) = *(char *)(param_1);
                 }
             }
             param_1++;
-            _f.local_c++;
+            _f.screen++;
         }
-        _f.local_c -= param_3;
-        _f.local_c += 0x280;
+        _f.screen -= param_3;
+        _f.screen += 0x280;
     }
 }

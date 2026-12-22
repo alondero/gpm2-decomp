@@ -10,28 +10,28 @@ extern char s_cars_carovr_d_pcx_007184c0[];
 extern char s_cars_suitcl_d_pcx_007184d4[];
 extern char s_spondeal_pcx_007184b0[];
 int FUN_00409c40(void);
-int load_backdrop(char *param_1, unsigned int param_2);
-int FUN_0047a060(int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_0047b0f0(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
+int load_backdrop(char *name, unsigned int flags);
+int FUN_0047a060(int team, int seat, int param_3, unsigned int param_4, int redraw);
+int sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int races);
 int sprintf();
 
 void FUN_00479850(void)
 {
-    int local_d0;
-    char local_cc [200];
+    int j;
+    char name [200];
 
     if ((DAT_006ba644 != 0) && (0x61 <= pressed_key) && (pressed_key <= 0x7a)) {
-        local_d0 = 0;
+        j = 0;
         load_backdrop(s_spondeal_pcx_007184b0, 0x34);
-        sprintf(local_cc, s_cars_carovr_d_pcx_007184c0, (unsigned int)teams[player_team].livery)
+        sprintf(name, s_cars_carovr_d_pcx_007184c0, (unsigned int)teams[player_team].livery)
             ;
-        load_backdrop(local_cc, 0x34);
-        sprintf(local_cc, s_cars_suitcl_d_pcx_007184d4, (unsigned int)teams[player_team].livery)
+        load_backdrop(name, 0x34);
+        sprintf(name, s_cars_suitcl_d_pcx_007184d4, (unsigned int)teams[player_team].livery)
             ;
-        load_backdrop(local_cc, 0x74);
-        for (; local_d0 < 0x16; local_d0 = local_d0 + 1) {
-            FUN_0047b0f0(pressed_key - 0x61, (int)player_team, local_d0, 20000, 2);
-            FUN_0047a060(0, 0, local_d0, 0xffffffff, 1);
+        load_backdrop(name, 0x74);
+        for (; j < 0x16; j = j + 1) {
+            sign_sponsor(pressed_key - 0x61, (int)player_team, j, 20000, 2);
+            FUN_0047a060(0, 0, j, 0xffffffff, 1);
         }
     }
     else {

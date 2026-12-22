@@ -26,9 +26,9 @@ extern int active_control;
 extern int window_handle;
 int show_main_page(void);
 int FUN_00445380(int param_1);
-int show_page(unsigned int param_1);
-int activate_window(int param_1);
-int close_window(int param_1);
+int show_page(unsigned int flags);
+int activate_window(int window);
+int close_window(int window);
 int _itoa();
 int strcat();
 int strcpy();
@@ -38,8 +38,8 @@ void FUN_00444df0(void)
     struct {
         int coord;
         int loop;
-        char local_6c[52];
-        char local_38[52];
+        char text[52];
+        char text_2[52];
     } f;
 
     f.loop = 0;
@@ -57,11 +57,11 @@ void FUN_00444df0(void)
         if ((DAT_006b470e < 0) || (0x13 < DAT_006b470e)) {
             DAT_006b470e = 0;
         }
-        strcpy(f.local_6c, &DAT_007172a8);
-        _itoa((&DAT_006b470e)[0] + 1, f.local_38, 10);
-        strcat(f.local_6c, f.local_38);
-        strcat(f.local_6c, &DAT_007172b0);
-        strcpy(&DAT_006b4700, f.local_6c);
+        strcpy(f.text, &DAT_007172a8);
+        _itoa((&DAT_006b470e)[0] + 1, f.text_2, 10);
+        strcat(f.text, f.text_2);
+        strcat(f.text, &DAT_007172b0);
+        strcpy(&DAT_006b4700, f.text);
         f.coord = window_handle;
         activate_window(0);
         show_page(0);

@@ -16,22 +16,22 @@ extern int push_window();
 extern int pop_window();
 extern int send_race_action();
 
-void FUN_004f6bb0(int param_1, int param_2)
+void FUN_004f6bb0(int car, int param_2)
 {
 #pragma pack(push, 1)
     struct {
         int local_c;
-        int local_8;
+        int window;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = find_window(7);
+    _f.window = find_window(7);
     _f.local_4 = 4;
-    if (_f.local_8 != -1) {
-        push_window(_f.local_8);
+    if (_f.window != -1) {
+        push_window(_f.window);
         if (windows[current_window].in_use != 0 && windows[current_window].handle != 0) {
-            FUN_004f7070(param_1, param_2, 1);
+            FUN_004f7070(car, param_2, 1);
             if (param_2 == 0) {
                 FUN_004a1450();
                 FUN_004f5fd0();
@@ -44,7 +44,7 @@ void FUN_004f6bb0(int param_1, int param_2)
         _f.local_4--;
         if (_f.local_c == 0) {
             _f.local_4 = 4;
-            send_race_action(0, param_1, 0x6a, 0, 0);
+            send_race_action(0, car, 0x6a, 0, 0);
         }
     }
 }

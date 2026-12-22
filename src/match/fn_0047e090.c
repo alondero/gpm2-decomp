@@ -6,11 +6,11 @@ extern int app_instance;
 int strcpy();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_0047e090(int param_1, int param_2)
+void FUN_0047e090(int param_1, int text)
 {
-    int pp;
+    int the_text;
 
     LoadStringA(app_instance, param_1 + 0x901, (int)text_buffer, 0xff);
-    pp = (int)text_buffer;
-    strcpy(param_2, pp);
+    the_text = (int)text_buffer;
+    strcpy(text, the_text);
 }

@@ -5,9 +5,9 @@ extern unsigned int page_choice_2;
 extern unsigned int active_control;
 extern unsigned char DAT_0071aa98;
 extern unsigned char DAT_0071aa9c;
-int advance_game(char param_1);
-int show_page(unsigned int param_1);
-int FUN_00450380(int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6);
+int advance_game(char key);
+int show_page(unsigned int flags);
+int set_up_control(int control, char *label, unsigned int key, int key_position, int picture, unsigned int flags);
 int show_achievement_page(void);
 
 void achievement_graph_page_action(void)
@@ -22,10 +22,10 @@ void achievement_graph_page_action(void)
     case 2:
         page_choice_2 = 1 - page_choice_2;
         if (page_choice_2 != 0) {
-            FUN_00450380(2, &DAT_0071aa98, 0, 0, 0xb, 0, 0);
+            set_up_control(2, &DAT_0071aa98, 0, 0, 0xb, 0, 0);
         }
         else {
-            FUN_00450380(2, &DAT_0071aa9c, 0, 0, 9, 0, 0);
+            set_up_control(2, &DAT_0071aa9c, 0, 0, 9, 0, 0);
         }
         show_page(0);
         break;

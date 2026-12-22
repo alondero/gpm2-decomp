@@ -11,14 +11,14 @@ extern int DAT_005f3180;
 extern int DAT_0061b234;
 extern int DAT_0061b24c;
 
-char FUN_004b3280(unsigned int param_1, LPCSTR param_2)
+char FUN_004b3280(unsigned int param_1, LPCSTR name)
 {
     HFILE hFile;
 
     if ((0x27100 < DAT_0061b234) || (DAT_0061b234 < 1)) {
         return 0;
     }
-    hFile = _lopen(param_2, 0);
+    hFile = _lopen(name, 0);
     if (hFile == -1) {
         return 0;
     }

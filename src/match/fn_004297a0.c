@@ -8,7 +8,7 @@ extern unsigned int network_mode;
 extern unsigned char page_text;
 extern unsigned char DAT_006b7424;
 extern unsigned int DAT_006b7568;
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int atoi();
 int atol();
 int memcpy();

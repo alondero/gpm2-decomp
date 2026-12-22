@@ -20,13 +20,13 @@ extern unsigned char DAT_00715080;
 extern unsigned char DAT_0071becc;
 extern char s_pit_boy_pcx_0071bec0[];
 int no_key_action(void);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int palette_is_black(void);
-int load_backdrop(char *param_1, unsigned int param_2);
+int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int fade_to_black(code *param_1);
-int FUN_0050b630(char *param_1, int param_2, unsigned int param_3);
+int fill_area(int x, int y, int width, int height, int colour);
+int fade_to_black(code *callback);
+int FUN_0050b630(char *text, int x, unsigned int y);
 int strcpy();
 
 void draw_start_lights_page(void)

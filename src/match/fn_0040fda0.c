@@ -25,30 +25,30 @@ extern int panel_control;
 extern char part_count;
 extern char DAT_007191f0;
 extern char s_WAVTEST_TXT_00715b20[];
-int draw_panel_control(int param_1, unsigned char param_2);
-int close_panel(unsigned char param_1);
+int draw_panel_control(int control, unsigned char flags);
+int close_panel(unsigned char flags);
 int refresh_panel(void);
-unsigned int change_cash(int param_1, int param_2);
-int draw_team_bar(int param_1);
+unsigned int change_cash(int team, int amount);
+int draw_team_bar(int redraw);
 int FUN_0040fbc0(void);
 int draw_cheat_panel(void);
 int FUN_004b2e70(int param_1, int param_2);
-unsigned int FUN_004bf7b0(int param_1, int param_2);
-int newest_part(int param_1, int param_2);
+unsigned int FUN_004bf7b0(int team, int param_2);
+int newest_part(int team, int component);
 
 void cheat_panel_action(void)
 {
     struct frame {
         int row;
         int hfile;
-        int cache1;
-        int cache2;
+        int team;
+        int other_team;
         int inner;
     } f;
 
     f.row = 0;
-    f.cache1 = (int)player_team;
-    f.cache2 = (int)player_team;
+    f.team = (int)player_team;
+    f.other_team = (int)player_team;
     if (((panel_control < 5) && (0 < panel_control)) || (6 < panel_control)) {
         MessageBeep(0);
     }

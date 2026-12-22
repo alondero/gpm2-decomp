@@ -9,19 +9,19 @@ int FUN_0044dae0();
 
 void FUN_00402e20(void)
 {
-    int pp;
+    int d;
     PALETTEENTRY pe[256];
 
-    for (pp = 0; pp < 0x100; pp++) {
-        pe[pp].peGreen = 0;
-        pe[pp].peRed = pe[pp].peGreen;
-        pe[pp].peBlue = pe[pp].peRed;
-        pe[pp].peFlags = 0;
+    for (d = 0; d < 0x100; d++) {
+        pe[d].peGreen = 0;
+        pe[d].peRed = pe[d].peGreen;
+        pe[d].peBlue = pe[d].peRed;
+        pe[d].peFlags = 0;
     }
-    for (pp = 0xa; pp < 0xf6; pp++) {
-        pe[pp].peBlue = (unsigned char)(DAT_006e8bd0[pp * 3] << 2);
-        pe[pp].peGreen = (unsigned char)(DAT_006e8bd0[pp * 3 + 1] << 2);
-        pe[pp].peRed = (unsigned char)(DAT_006e8bd0[pp * 3 + 2] << 2);
+    for (d = 0xa; d < 0xf6; d++) {
+        pe[d].peBlue = (unsigned char)(DAT_006e8bd0[d * 3] << 2);
+        pe[d].peGreen = (unsigned char)(DAT_006e8bd0[d * 3 + 1] << 2);
+        pe[d].peRed = (unsigned char)(DAT_006e8bd0[d * 3 + 2] << 2);
     }
     if (palette != 0) {
         DeleteObject((HPALETTE)palette);

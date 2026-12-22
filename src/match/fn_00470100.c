@@ -18,7 +18,7 @@ extern char ui_mode;
 extern int pressed_key;
 extern int panel_control;
 extern int active_control;
-extern int FUN_00404210(char);
+extern int label_letter_width(char);
 extern int FUN_00406ec0();
 extern int FUN_0044f520();
 extern int FUN_00470270();
@@ -29,20 +29,20 @@ void FUN_00470100(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
+        int length;
         int local_8;
         int local_4;
     } _f;
 #pragma pack(pop)
 
     if ((DAT_006803a0 + 0) <= mouse_x && (DAT_006803a8 + 0) >= mouse_x && DAT_006803a4 <= mouse_y && DAT_006803ac >= mouse_y) {
-        _f.local_c = strlen((int)DAT_006803d0);
+        _f.length = strlen((int)DAT_006803d0);
         _f.local_8 = DAT_006803b0;
         _f.local_4 = 0;
         DAT_0068039c = 0;
-        while (_f.local_c-- >= 0 && _f.local_8 <= mouse_x) {
+        while (_f.length-- >= 0 && _f.local_8 <= mouse_x) {
             DAT_0068039c = _f.local_4;
-            _f.local_8 += FUN_00404210(*(char *)(DAT_006803d0 + _f.local_4++));
+            _f.local_8 += label_letter_width(*(char *)(DAT_006803d0 + _f.local_4++));
         }
         FUN_00470430((int)DAT_006803d0, DAT_006803c4 | 7);
         DAT_006803c9 = 0;

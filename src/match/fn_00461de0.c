@@ -7,12 +7,12 @@ extern short player_team;
 extern char text_colour;
 extern char s__d____00717a90[];
 extern char s__d____00717a98[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_00461de0(int param_1)
+void FUN_00461de0(int redraw)
 {
     struct {
         int percent;
@@ -27,7 +27,7 @@ void FUN_00461de0(int param_1)
     restore_area(0x119, 0x65, 0x28, 0x14);
     sprintf(f.text, s__d____00717a98, 100 - f.percent);
     draw_text(f.text, 0x119, 0x65, 0);
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0xb4, 0x50, 0x28, 0x10);
         show_area(0x119, 0x5f, 0x28, 0x14);
     }

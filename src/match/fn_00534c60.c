@@ -4,15 +4,15 @@
 extern int DAT_0071c7fc;
 int malloc();
 
-int FUN_00534c60(int *param_1, int param_2)
+int allocate(int *pointer, int size)
 {
-    int pp;
+    int buffer;
 
-    pp = malloc(param_2);
-    if (pp == 0) {
+    buffer = malloc(size);
+    if (buffer == 0) {
         return 8;
     }
-    *param_1 = pp;
+    *pointer = buffer;
     DAT_0071c7fc++;
     return 0;
 }

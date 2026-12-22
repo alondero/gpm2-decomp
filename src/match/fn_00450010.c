@@ -5,13 +5,13 @@ extern char ui_mode;
 extern char DAT_00692fac[];
 extern char DAT_006e575c[];
 
-void disable_control(int param_1)
+void disable_control(int control)
 {
-    if (param_1 != -1) {
+    if (control != -1) {
         if (ui_mode == 0xb) {
-            *(int *)&DAT_00692fac[param_1 * 64] |= 1;
+            *(int *)&DAT_00692fac[control * 64] |= 1;
         } else {
-            *(int *)&DAT_006e575c[param_1 * 64] |= 1;
+            *(int *)&DAT_006e575c[control * 64] |= 1;
         }
     }
 }

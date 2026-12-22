@@ -9,10 +9,10 @@ extern int unused_0;
 extern int unused_1;
 extern unsigned char DAT_006b6604;
 extern unsigned char DAT_007168d8;
-int find_engineer(int param_1);
-int find_mechanic(int param_1);
+int find_engineer(int team);
+int find_mechanic(int team);
 
-unsigned int FUN_00443160(int param_1, unsigned int param_2)
+unsigned int FUN_00443160(int team, unsigned int track)
 {
     struct {
         unsigned int result;
@@ -24,19 +24,19 @@ unsigned int FUN_00443160(int param_1, unsigned int param_2)
 
     f.result = 50000;
     f.sum = 0;
-    f.first = find_engineer(param_1);
-    f.second = find_mechanic(param_1);
+    f.first = find_engineer(team);
+    f.second = find_mechanic(team);
     for (f.loop = 0; f.loop < 5; f.loop = f.loop + 1) {
         f.sum = f.sum +
             ((int)mechanics[f.second].assistants[f.loop] +
             (int)engineers[f.first].assistants[f.loop]);
     }
     f.result = f.result + f.sum * 500;
-    if ((unsigned int)teams[param_1].home_circuit != param_2) {
+    if ((unsigned int)teams[team].home_circuit != track) {
         f.result = f.result +
             (unsigned int)(*(int *)(&DAT_007168d8 +
-            (unsigned int)teams[param_1].home_country * 4 +
-            tracks[param_2].country * 0x54) * f.sum) / 100;
+            (unsigned int)teams[team].home_country * 4 +
+            tracks[track].country * 0x54) * f.sum) / 100;
     }
     else {
         f.result = f.result / 10;

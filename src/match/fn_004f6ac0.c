@@ -6,23 +6,23 @@
 extern int DAT_005b01f8;
 extern short focus_car;
 extern int current_window;
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int fill_area(int x, int y, int width, int height, int colour);
 int FUN_004a1450(void);
-int find_window(int param_1);
+int find_window(int kind);
 int FUN_004f6ce0(void);
-int FUN_004f7070(int param_1, int param_2);
-int push_window(int param_1);
+int FUN_004f7070(int car, int param_2);
+int push_window(int window);
 int pop_window(void);
 
 void FUN_004f6ac0(void)
 {
-    int pp;
+    int window_2;
     int mm;
 
-    pp = find_window(7);
+    window_2 = find_window(7);
     mm = 1;
-    if (pp != -1) {
-        if (push_window(pp) == -1) {
+    if (window_2 != -1) {
+        if (push_window(window_2) == -1) {
             mm = 0;
         }
         if ((windows[current_window].in_use != 0) &&

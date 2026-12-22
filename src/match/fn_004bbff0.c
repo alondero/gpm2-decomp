@@ -6,11 +6,11 @@
 extern unsigned char DAT_005ca150;
 extern unsigned int DAT_005ca174;
 
-void FUN_004bbff0(int param_1, int *param_2, int *param_3)
+void FUN_004bbff0(int team, int *param_2, int *param_3)
 {
     int local_8;
 
-    switch(teams[param_1].last_position) {
+    switch(teams[team].last_position) {
     case 0:
     case 1:
     case 2:

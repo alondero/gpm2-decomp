@@ -5,11 +5,11 @@
 
 extern short minimum_weight;
 
-int FUN_004e2c60(int param_1, int param_2)
+int FUN_004e2c60(int team, int seat)
 {
     int qq;
 
-    qq = ((int)chassis[param_1][param_2].weight - (int)minimum_weight)
+    qq = ((int)chassis[team][seat].weight - (int)minimum_weight)
         / 10;
     if (qq >= 5) {
         return 1;

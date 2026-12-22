@@ -60,39 +60,39 @@ extern int sprintf();
 extern int strcpy();
 extern int strlen();
 
-int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
+int __stdcall FUN_005053e0(int handle, int message, int wparam, int lparam)
 {
 #pragma pack(push, 1)
     struct {
-        int local_58;
-        int local_54;
+        int format;
+        int text;
         int local_50;
         int local_4c;
         int local_48;
-        int local_44;
+        int dc;
         int local_40;
         int local_3c;
         int local_38;
-        char local_34[52];
+        char text_2[52];
     } _f;
 #pragma pack(pop)
 
-    switch ((unsigned int)param_2) {
+    switch ((unsigned int)message) {
     case 0x100:
-        switch (param_3) {
+        switch (wparam) {
         case 0xd:
         case 0x1b:
         case 0x20:
             SetFocus(DAT_00541e80);
             DestroyWindow(DAT_00541e80);
-            DestroyWindow(param_1);
+            DestroyWindow(handle);
             return 0;
         default:
             break;
         }
         break;
     case 0x84:
-        _f.local_38 = DefWindowProcA(param_1, param_2, param_3, param_4);
+        _f.local_38 = DefWindowProcA(handle, message, wparam, lparam);
         switch (_f.local_38) {
         case 0xa:
         case 0xb:
@@ -107,7 +107,7 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
         break;
     case 0xf:
         DAT_0053ecc4 = GetDialogBaseUnits();
-        DAT_00541e9c = BeginPaint(param_1, (int)DAT_005422b0);
+        DAT_00541e9c = BeginPaint(handle, (int)DAT_005422b0);
         DAT_005423a8 = CreateFontA(DAT_0071b9dc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, DAT_0071b9fc);
         DAT_0053eccc = SelectObject(DAT_00541e9c, DAT_005423a8);
         GetTextExtentPoint32A(DAT_00541e9c, (int)DAT_0071ba48, 1, (int)&_f.local_40);
@@ -131,8 +131,8 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
             DAT_0053e87c = 0;
             DAT_0053e880 = (DAT_0053ecb8 << 3) + DAT_0053ecc0 < 0x190 ? (DAT_0053ecb8 << 3) + DAT_0053ecc0 : 0x190;
             DAT_0053e880 = ((&DAT_0053e880)[0] + 0) > DAT_00541e98 * 3 ? ((&DAT_0053e880)[0] + 0) : DAT_00541e98 * 3;
-            SetWindowPos(param_1, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
-            centre_window(param_1, main_window);
+            SetWindowPos(handle, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
+            centre_window(handle, main_window);
         }
         DAT_0053ecc8 = SetBkMode(DAT_00541e9c, 1);
         if (DAT_00542308 == DAT_00542304) {
@@ -140,8 +140,8 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
             DrawTextA(DAT_00541e9c, (int)(DAT_0057b3d0 + 4), strlen((int)(DAT_0057b3d0 + 4)), (int)DAT_0053e878, 0x101);
         }
         else {
-            SetWindowPos(param_1, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
-            centre_window(param_1, main_window);
+            SetWindowPos(handle, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
+            centre_window(handle, main_window);
             DAT_0053e87c += 0xa;
             *(int *)DAT_0053e878 += 0xa;
             DrawTextA(DAT_00541e9c, (int)(DAT_0057b3d0 + 4), strlen((int)(DAT_0057b3d0 + 4)), (int)DAT_0053e878, 0x110);
@@ -149,40 +149,40 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
         SetBkMode(DAT_00541e9c, DAT_0053ecc8);
         DeleteObject(SelectObject(DAT_00541e9c, DAT_0053eccc));
         ShowWindow(DAT_00541e80, 5);
-        SetFocus(param_1);
-        EndPaint(param_1, (int)DAT_005422b0);
+        SetFocus(handle);
+        EndPaint(handle, (int)DAT_005422b0);
         return 0;
     case 0x111:
-        DestroyWindow(param_1);
+        DestroyWindow(handle);
         return 0;
     case 2:
         *(int *)DAT_0057b3d0 = 0;
         break;
     case 1:
-        centre_window(param_1, main_window);
+        centre_window(handle, main_window);
         LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-        _f.local_54 = (int)text_buffer;
-        strcpy((int)_f.local_34, _f.local_54);
-        DAT_00541e80 = CreateWindowExA(0, "button", (int)_f.local_34, 0x40000001, 0, 0, 0x4b, 0x14, param_1, 0, GetWindowLongA(main_window, -6), 0);
+        _f.text = (int)text_buffer;
+        strcpy((int)_f.text_2, _f.text);
+        DAT_00541e80 = CreateWindowExA(0, "button", (int)_f.text_2, 0x40000001, 0, 0, 0x4b, 0x14, handle, 0, GetWindowLongA(main_window, -6), 0);
         GetWindowRect(DAT_00541e80, (int)DAT_005423f8);
         DAT_00541e98 = DAT_00542400 - *(int *)DAT_005423f8;
         return 0;
     case 5:
-        if (param_3 == 0 || param_3 == 2) {
-            _f.local_44 = GetDC(param_1);
-            GetTextMetricsA(_f.local_44, (int)DAT_005423b0);
-            _f.local_48 = param_4 & 0xffff;
-            _f.local_4c = (unsigned int)param_4 >> 0x10 & 0xffff;
+        if (wparam == 0 || wparam == 2) {
+            _f.dc = GetDC(handle);
+            GetTextMetricsA(_f.dc, (int)DAT_005423b0);
+            _f.local_48 = lparam & 0xffff;
+            _f.local_4c = (unsigned int)lparam >> 0x10 & 0xffff;
             LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-            _f.local_58 = (int)text_buffer;
-            sprintf((int)_f.local_34, _f.local_58);
-            GetTextExtentPoint32A(_f.local_44, (int)_f.local_34, strlen((int)_f.local_34), (int)&_f.local_40);
+            _f.format = (int)text_buffer;
+            sprintf((int)_f.text_2, _f.format);
+            GetTextExtentPoint32A(_f.dc, (int)_f.text_2, strlen((int)_f.text_2), (int)&_f.local_40);
             _f.local_50 = _f.local_40 * 2 + 0x14;
             SetWindowPos(DAT_00541e80, 0, (_f.local_48 - DAT_00541e98) / 2, _f.local_4c - (*(int *)DAT_005423b0 + 0xf), _f.local_50 + 0xa, *(int *)DAT_005423b0 + 0xa, 4);
-            ReleaseDC(param_1, _f.local_44);
+            ReleaseDC(handle, _f.dc);
             return 0;
         }
         break;
     }
-    return DefWindowProcA(param_1, param_2, param_3, param_4);
+    return DefWindowProcA(handle, message, wparam, lparam);
 }

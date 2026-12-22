@@ -5,7 +5,7 @@ extern char DAT_00715074;
 extern unsigned char *PTR_s__Help_0071ccc0;
 extern unsigned char *PTR_s__Open____0071cc00;
 extern unsigned char *PTR_s__Sound_0071cc78;
-int FUN_0040a980(int param_1, int param_2, int param_3, unsigned int param_4, char *param_5);
+int FUN_0040a980(int x, int y, int param_3, unsigned int param_4, char *param_5);
 
 void FUN_0040a8e0(void)
 {

@@ -3,8 +3,8 @@
 
 extern short DAT_0071615a[];
 
-int FUN_00411260(int param_1, int param_2)
+int FUN_00411260(int season, int points)
 {
-    DAT_0071615a[param_1] = param_2;
-    return param_2;
+    DAT_0071615a[season] = points;
+    return points;
 }

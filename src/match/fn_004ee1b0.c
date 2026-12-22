@@ -12,7 +12,7 @@ extern int DAT_005b08dc;
 extern int DAT_007191ec;
 extern int DAT_0071b1cc;
 extern int _DAT_005b04b4;
-int stop_movie(int param_1);
+int stop_movie(int run_callback);
 int FUN_004eded0(void);
 int FUN_004ee240(void);
 

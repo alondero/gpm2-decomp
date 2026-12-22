@@ -7,10 +7,10 @@
 extern char team_names;
 extern short qualifying_count;
 extern char s___2d___2d___3d_0071895c[];
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
-unsigned char * driver_name(int param_1);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+unsigned char * driver_name(int driver);
+int fill_area(int x, int y, int width, int height, int colour);
 int FUN_004f5fd0(void);
 int sprintf();
 

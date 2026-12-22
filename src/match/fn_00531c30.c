@@ -22,207 +22,207 @@ extern int send_packet();
 extern int FUN_00526e60();
 extern int memcpy();
 
-void FUN_00531c30(int param_1, int param_2, int param_3)
+void FUN_00531c30(int target, int team, int param_3)
 {
 #pragma pack(push, 1)
     struct {
-        int local_340;
-        int local_33c;
-        int local_338;
+        int lap;
+        int car;
+        int other_car;
         int local_334;
-        int local_330;
-        int local_32c;
+        int data;
+        int buffer;
         int local_328;
-        unsigned char local_324;
-        char local_323;
-        char local_322;
-        char local_321;
+        unsigned char target;
+        char car_3;
+        char lap_2;
+        char buffer_2;
         char local_320[796];
-        int local_4;
+        int target_2;
     } _f;
 #pragma pack(pop)
 
     _f.local_334 = param_3 / 3;
     _f.local_328 = param_3 % 3;
-    for (_f.local_4 = 0; ((&network_players)[0] + 0) > _f.local_4; _f.local_4++) {
-        _f.local_324 = (char)param_1;
-        _f.local_33c = *(unsigned char *)(DAT_00646057 + _f.local_4);
-        if (((&param_1)[0] + 0) == _f.local_4) {
-            _f.local_33c = param_3;
+    for (_f.target_2 = 0; ((&network_players)[0] + 0) > _f.target_2; _f.target_2++) {
+        _f.target = (char)target;
+        _f.car = *(unsigned char *)(DAT_00646057 + _f.target_2);
+        if (((&target)[0] + 0) == _f.target_2) {
+            _f.car = param_3;
         }
-        switch (param_2) {
+        switch (team) {
         case 0:
-            _f.local_322 = DAT_0066d252;
-            _f.local_321 = 0x27;
-            _f.local_32c = (int)_f.local_320;
-            for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
-                *(char *)(_f.local_32c) = cars[_f.local_338].status;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(DAT_00651254 + _f.local_338 * 0xe);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(DAT_00651258 + _f.local_338 * 0xe);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(DAT_0065125a + _f.local_338 * 0xe);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = race_times[_f.local_338].fraction >> 8;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(DAT_0065125c + _f.local_338 * 0xe);
-                _f.local_32c++;
+            _f.lap_2 = DAT_0066d252;
+            _f.buffer_2 = 0x27;
+            _f.buffer = (int)_f.local_320;
+            for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
+                *(char *)(_f.buffer) = cars[_f.other_car].status;
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(DAT_00651254 + _f.other_car * 0xe);
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(DAT_00651258 + _f.other_car * 0xe);
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(DAT_0065125a + _f.other_car * 0xe);
+                _f.buffer++;
+                *(char *)(_f.buffer) = race_times[_f.other_car].fraction >> 8;
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(DAT_0065125c + _f.other_car * 0xe);
+                _f.buffer++;
             }
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_340 = _f.local_32c - (int)&_f.local_324;
+            _f.data = (int)&_f.target;
+            _f.lap = _f.buffer - (int)&_f.target;
             break;
         case 1:
-            _f.local_322 = DAT_0066d252;
-            _f.local_321 = 0x27;
-            _f.local_32c = (int)_f.local_320;
-            for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
-                *(char *)(_f.local_32c) = cars[_f.local_338].status;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 6);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = cars[_f.local_338].lap;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(car_incident + _f.local_338);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(DAT_00651258 + _f.local_338 * 0xe);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(DAT_0065125a + _f.local_338 * 0xe);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = race_times[_f.local_338].fraction >> 8;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(DAT_0065125c + _f.local_338 * 0xe);
-                _f.local_32c++;
+            _f.lap_2 = DAT_0066d252;
+            _f.buffer_2 = 0x27;
+            _f.buffer = (int)_f.local_320;
+            for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
+                *(char *)(_f.buffer) = cars[_f.other_car].status;
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 6);
+                _f.buffer++;
+                *(char *)(_f.buffer) = cars[_f.other_car].lap;
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(car_incident + _f.other_car);
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(DAT_00651258 + _f.other_car * 0xe);
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(DAT_0065125a + _f.other_car * 0xe);
+                _f.buffer++;
+                *(char *)(_f.buffer) = race_times[_f.other_car].fraction >> 8;
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(DAT_0065125c + _f.other_car * 0xe);
+                _f.buffer++;
             }
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_340 = _f.local_32c - (int)&_f.local_324;
+            _f.data = (int)&_f.target;
+            _f.lap = _f.buffer - (int)&_f.target;
             break;
         case 2:
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_340 = 2;
+            _f.data = (int)&_f.target;
+            _f.lap = 2;
             break;
         case 3:
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_32c = (int)&_f.local_322;
-            for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
-                *(char *)(_f.local_32c) = cars[_f.local_338].status;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = cars[_f.local_338].best_lap_number;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = cars[_f.local_338].lap;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x4f4);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x4f6);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = cars[_f.local_338].best_fraction >> 8;
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x4f8);
-                _f.local_32c++;
+            _f.data = (int)&_f.target;
+            _f.buffer = (int)&_f.lap_2;
+            for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
+                *(char *)(_f.buffer) = cars[_f.other_car].status;
+                _f.buffer++;
+                *(char *)(_f.buffer) = cars[_f.other_car].best_lap_number;
+                _f.buffer++;
+                *(char *)(_f.buffer) = cars[_f.other_car].lap;
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0x4f4);
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0x4f6);
+                _f.buffer++;
+                *(char *)(_f.buffer) = cars[_f.other_car].best_fraction >> 8;
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0x4f8);
+                _f.buffer++;
             }
-            _f.local_340 = _f.local_32c - (int)&_f.local_324;
+            _f.lap = _f.buffer - (int)&_f.target;
             break;
         case 4:
         case 0xb:
-            if (((&param_1)[0] + 0) == _f.local_4) {
-                _f.local_33c = param_3;
+            if (((&target)[0] + 0) == _f.target_2) {
+                _f.car = param_3;
             }
-            _f.local_340 = cars[_f.local_33c].lap * 0xc;
-            _f.local_322 = cars[_f.local_33c].lap;
-            memcpy((int)&_f.local_321, (int)(DAT_0066e540 + _f.local_33c * 0x438), _f.local_340);
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_340 += 3;
+            _f.lap = cars[_f.car].lap * 0xc;
+            _f.lap_2 = cars[_f.car].lap;
+            memcpy((int)&_f.buffer_2, (int)(DAT_0066e540 + _f.car * 0x438), _f.lap);
+            _f.data = (int)&_f.target;
+            _f.lap += 3;
             break;
         case 5:
-            _f.local_340 = cars[_f.local_33c].lap;
-            _f.local_322 = cars[_f.local_33c].lap;
-            memcpy((int)&_f.local_321, (int)(DAT_00646670 + _f.local_33c * 0x5a), _f.local_340);
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_340 += 3;
+            _f.lap = cars[_f.car].lap;
+            _f.lap_2 = cars[_f.car].lap;
+            memcpy((int)&_f.buffer_2, (int)(DAT_00646670 + _f.car * 0x5a), _f.lap);
+            _f.data = (int)&_f.target;
+            _f.lap += 3;
             break;
         case 6:
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_32c = (int)&_f.local_322;
-            *(char *)(_f.local_32c) = (char)_f.local_33c;
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = cars[_f.local_33c].status;
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = cars[_f.local_33c].fuel_laps;
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x1e);
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = cars[_f.local_33c].lap;
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x4ea);
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x4ec);
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = *(unsigned char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x4f0) >> 8;
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x4f0);
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[0];
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[1];
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[2];
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[3];
-            _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(car_incident + _f.local_33c);
-            _f.local_32c++;
-            memcpy(_f.local_32c, (int)(chassis[cars[_f.local_33c].team][cars[_f.local_33c].seat].condition), 0x28);
-            _f.local_32c += 0x28;
-            _f.local_340 = _f.local_32c - (int)&_f.local_324;
+            _f.data = (int)&_f.target;
+            _f.buffer = (int)&_f.lap_2;
+            *(char *)(_f.buffer) = (char)_f.car;
+            _f.buffer++;
+            *(char *)(_f.buffer) = cars[_f.car].status;
+            _f.buffer++;
+            *(char *)(_f.buffer) = cars[_f.car].fuel_laps;
+            _f.buffer++;
+            *(char *)(_f.buffer) = *(char *)(_f.car * 0x606 + DAT_00638ba8 + 0x1e);
+            _f.buffer++;
+            *(char *)(_f.buffer) = cars[_f.car].lap;
+            _f.buffer++;
+            *(char *)(_f.buffer) = *(char *)(_f.car * 0x606 + DAT_00638ba8 + 0x4ea);
+            _f.buffer++;
+            *(char *)(_f.buffer) = *(char *)(_f.car * 0x606 + DAT_00638ba8 + 0x4ec);
+            _f.buffer++;
+            *(char *)(_f.buffer) = *(unsigned char *)(_f.car * 0x606 + DAT_00638ba8 + 0x4f0) >> 8;
+            _f.buffer++;
+            *(char *)(_f.buffer) = *(char *)(_f.car * 0x606 + DAT_00638ba8 + 0x4f0);
+            _f.buffer++;
+            *(char *)(_f.buffer) = cars[_f.car].pit_lap[0];
+            _f.buffer++;
+            *(char *)(_f.buffer) = cars[_f.car].pit_lap[1];
+            _f.buffer++;
+            *(char *)(_f.buffer) = cars[_f.car].pit_lap[2];
+            _f.buffer++;
+            *(char *)(_f.buffer) = cars[_f.car].pit_lap[3];
+            _f.buffer++;
+            *(char *)(_f.buffer) = *(char *)(car_incident + _f.car);
+            _f.buffer++;
+            memcpy(_f.buffer, (int)(chassis[cars[_f.car].team][cars[_f.car].seat].condition), 0x28);
+            _f.buffer += 0x28;
+            _f.lap = _f.buffer - (int)&_f.target;
             break;
         case 8:
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_32c = (int)&_f.local_322;
-            _f.local_340 = 0x4e;
-            for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 6);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0xc);
-                _f.local_32c++;
+            _f.data = (int)&_f.target;
+            _f.buffer = (int)&_f.lap_2;
+            _f.lap = 0x4e;
+            for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
+                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 6);
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0xc);
+                _f.buffer++;
             }
             break;
         case 7:
-            _f.local_330 = (int)&_f.local_324;
-            _f.local_32c = (int)&_f.local_322;
-            _f.local_340 = 0x75;
-            for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 6);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0xc);
-                _f.local_32c++;
-                *(char *)(_f.local_32c) = cars[_f.local_338].status;
-                _f.local_32c++;
+            _f.data = (int)&_f.target;
+            _f.buffer = (int)&_f.lap_2;
+            _f.lap = 0x75;
+            for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
+                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 6);
+                _f.buffer++;
+                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0xc);
+                _f.buffer++;
+                *(char *)(_f.buffer) = cars[_f.other_car].status;
+                _f.buffer++;
             }
             break;
         case 9:
-            _f.local_330 = (int)&_f.local_324;
-            memcpy((int)&_f.local_322, (int)DAT_0069cf30, 0x30e);
-            _f.local_340 = 0x310;
+            _f.data = (int)&_f.target;
+            memcpy((int)&_f.lap_2, (int)DAT_0069cf30, 0x30e);
+            _f.lap = 0x310;
             break;
         case 0xa:
             FUN_00526e60();
-            _f.local_330 = (int)DAT_0066e4e0;
-            _f.local_32c = (int)&_f.local_322;
-            memcpy(_f.local_32c, (int)DAT_0066e4e0, 0x27);
-            _f.local_340 = 0x29;
-            _f.local_324 = 0x78;
+            _f.data = (int)DAT_0066e4e0;
+            _f.buffer = (int)&_f.lap_2;
+            memcpy(_f.buffer, (int)DAT_0066e4e0, 0x27);
+            _f.lap = 0x29;
+            _f.target = 0x78;
             break;
         }
-        _f.local_323 = (char)_f.local_33c;
-        if (_f.local_340 < 2) {
-            _f.local_340 = 2;
+        _f.car_3 = (char)_f.car;
+        if (_f.lap < 2) {
+            _f.lap = 2;
         }
-        if (_f.local_324 == 0x78) {
-            send_packet(param_2 + 0x22, 0, param_1, 0, _f.local_330, _f.local_340);
+        if (_f.target == 0x78) {
+            send_packet(team + 0x22, 0, target, 0, _f.data, _f.lap);
             return;
         }
         else {
-            send_packet(param_2 + 0x22, 0, _f.local_4, 0, _f.local_330, _f.local_340);
+            send_packet(team + 0x22, 0, _f.target_2, 0, _f.data, _f.lap);
         }
     }
 }

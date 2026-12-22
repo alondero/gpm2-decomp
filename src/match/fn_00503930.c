@@ -13,16 +13,16 @@ __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 __declspec(dllimport) int __stdcall GetDesktopWindow();
 __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, int);
 
-void centre_window(int param_1, int param_2)
+void centre_window(int handle, int other_handle)
 {
-    struct rect16 aa;
-    struct rect16 bb;
+    struct rect16 rect;
+    struct rect16 the_rect;
 
-    GetClientRect(param_2, &aa);
-    GetClientRect(param_1, &bb);
-    bb.bottom += GetSystemMetrics(8) * 2;
-    bb.bottom += GetSystemMetrics(4);
-    bb.right += GetSystemMetrics(7) * 2;
-    GetClientRect(GetDesktopWindow(), &aa);
-    SetWindowPos(param_1, 0, (aa.right - bb.right) / 2, (aa.bottom - bb.bottom) / 3, 0, 0, 1);
+    GetClientRect(other_handle, &rect);
+    GetClientRect(handle, &the_rect);
+    the_rect.bottom += GetSystemMetrics(8) * 2;
+    the_rect.bottom += GetSystemMetrics(4);
+    the_rect.right += GetSystemMetrics(7) * 2;
+    GetClientRect(GetDesktopWindow(), &rect);
+    SetWindowPos(handle, 0, (rect.right - the_rect.right) / 2, (rect.bottom - the_rect.bottom) / 3, 0, 0, 1);
 }

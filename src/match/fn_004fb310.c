@@ -15,14 +15,14 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern char s__d___2d___3d_0071b604[];
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
-unsigned char * driver_name(int param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+unsigned char * driver_name(int driver);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int sprintf();
 int strcpy();
 
-void FUN_004fb310(int param_1)
+void FUN_004fb310(int redraw)
 {
     struct {
         int empty_format;
@@ -78,7 +78,7 @@ void FUN_004fb310(int param_1)
         draw_text(f.text, f.time_x, f.y, 0);
         f.y = f.y + 0xf;
     }
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0x2d, 0xb4, 300, 0xfa);
     }
 }

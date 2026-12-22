@@ -8,11 +8,11 @@ int load_team_logo(void);
 
 void FUN_0040d7b0(void)
 {
-    int local_8;
+    int team;
 
     player_team = 0;
     load_team_logo();
-    for (local_8 = 0; local_8 < 0xe; local_8 = local_8 + 1) {
-        teams[local_8].difficulty = 0;
+    for (team = 0; team < 0xe; team = team + 1) {
+        teams[team].difficulty = 0;
     }
 }

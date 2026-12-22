@@ -5,13 +5,13 @@ extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 int FUN_004f9db0(int param_1);
-int next_running_seat(unsigned int param_1, int param_2);
+int next_running_seat(unsigned int team, int seat);
 
-unsigned int FUN_00459df0(int param_1)
+unsigned int FUN_00459df0(int seat)
 {
     if (page_context == 5) {
-        page_choice_2 = next_running_seat(page_choice_1, param_1 + 1);
-        if (param_1 == page_choice_2) {
+        page_choice_2 = next_running_seat(page_choice_1, seat + 1);
+        if (seat == page_choice_2) {
             return 0;
         }
         else {

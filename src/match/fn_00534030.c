@@ -52,10 +52,10 @@ extern int DAT_0071c8cc;
 extern int DAT_0071c8d8;
 extern int DAT_0071c8dc;
 extern int DAT_0071c8e4;
-extern int FUN_00505030();
-extern int FUN_00534c60();
+extern int show_message_window();
+extern int allocate();
 extern int FUN_00534cb0();
-extern int FUN_00534e40();
+extern int release();
 extern int FUN_005352d0();
 extern int FUN_00535bb0();
 extern int FUN_00535ee0();
@@ -81,24 +81,24 @@ extern int memcpy();
 extern int strcpy();
 __declspec(dllimport) int wsprintfA();
 
-int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8)
+int __stdcall FUN_00534030(int param_1, int param_2, int lparam, int param_4, int param_5, int param_6, int param_7, int param_8)
 {
 #pragma pack(push, 1)
     struct {
-        int local_248;
-        int local_244;
-        int local_240;
+        int text;
+        int text_2;
+        int result;
         int local_23c;
         char local_238[11];
         int local_22d;
         char pad_1[9];
         int local_220;
-        char local_21c[200];
-        char local_154[200];
-        int local_8c;
-        int local_88;
+        char title[200];
+        char text_3[200];
+        int i;
+        int lparam;
         char local_84[128];
-        int local_4;
+        int wparam;
     } _f;
 #pragma pack(pop)
 
@@ -122,19 +122,19 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
         if (param_2 != 1) {
             return 0;
         }
-        _f.local_4 = DdeGetData(param_6, 0, 0, 0);
+        _f.wparam = DdeGetData(param_6, 0, 0, 0);
         if (DdeCmpStringHandles(param_5, DAT_0054ba50) == 0) {
             switch (DAT_005498c4) {
             case 4:
                 DdeGetData(param_6, (int)DAT_0054ccb0, DAT_0071c8c0 << 2, 0);
                 if (*(char *)DAT_0054ccb0 == 0) {
                     LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
-                    _f.local_244 = (int)text_buffer;
-                    strcpy((int)_f.local_154, _f.local_244);
+                    _f.text_2 = (int)text_buffer;
+                    strcpy((int)_f.text_3, _f.text_2);
                     LoadStringA(app_instance, 0x3b53, (int)text_buffer, 0xff);
-                    _f.local_248 = (int)text_buffer;
-                    strcpy((int)_f.local_21c, _f.local_248);
-                    DAT_005498c8 = FUN_00505030((int)_f.local_154, (int)_f.local_21c);
+                    _f.text = (int)text_buffer;
+                    strcpy((int)_f.title, _f.text);
+                    DAT_005498c8 = show_message_window((int)_f.text_3, (int)_f.title);
                     DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054ba50, 1, 0x8048, -1, 0);
                     DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054df30, 1, 0x8048, -1, 0);
                     FUN_005352d0(0, 0, 0, 0);
@@ -162,10 +162,10 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
                 }
             }
             else {
-                if (FUN_00534c60((int)&_f.local_88, _f.local_4) == 0) {
-                    DdeGetData(param_6, _f.local_88, _f.local_4, 0);
-                    PostMessageA(DAT_005424ec, 0x466, _f.local_4, _f.local_88);
-                    FUN_00534e40((int)&_f.local_88);
+                if (allocate((int)&_f.lparam, _f.wparam) == 0) {
+                    DdeGetData(param_6, _f.lparam, _f.wparam, 0);
+                    PostMessageA(DAT_005424ec, 0x466, _f.wparam, _f.lparam);
+                    release((int)&_f.lparam);
                     FUN_00537620(param_6);
                 }
             }
@@ -177,7 +177,7 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
             DAT_005498b8 = 1;
             break;
         default:
-            FUN_00537770(param_3);
+            FUN_00537770(lparam);
             break;
         }
         break;
@@ -200,7 +200,7 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
         }
         return 1;
     case 0x8072:
-        DAT_0071c8e4 = param_3;
+        DAT_0071c8e4 = lparam;
         return 0;
     case 0x4090:
         if (param_2 != 1) {
@@ -211,33 +211,33 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
             FUN_00534cb0(_f.local_220);
             return 0x8000;
         }
-        _f.local_4 = DdeGetData(param_6, 0, 0, 0);
-        if (FUN_00534c60((int)&_f.local_88, _f.local_4) == 0) {
-            DdeGetData(param_6, _f.local_88, _f.local_4, 0);
+        _f.wparam = DdeGetData(param_6, 0, 0, 0);
+        if (allocate((int)&_f.lparam, _f.wparam) == 0) {
+            DdeGetData(param_6, _f.lparam, _f.wparam, 0);
             if (DdeCmpStringHandles(param_5, DAT_0054cc14) == 0) {
                 *(int *)DAT_0054ccac = FUN_00535bb0();
-                strcpy((int)(DAT_0054ccb0 + *(int *)DAT_0054ccac * 0x46), _f.local_88);
-                *(int *)(DAT_0054ccc4 + *(int *)DAT_0054ccac * 0x46) = param_3;
+                strcpy((int)(DAT_0054ccb0 + *(int *)DAT_0054ccac * 0x46), _f.lparam);
+                *(int *)(DAT_0054ccc4 + *(int *)DAT_0054ccac * 0x46) = lparam;
                 DAT_0054cb00 = FUN_00537a20();
                 strcpy((int)(DAT_0054ccb0 + *(int *)DAT_0054ccac * 0x46 + 0x18), (int)(DAT_0071c810 + DAT_0054cb00 * 0xa));
                 FUN_00536b90(DAT_0054ce74);
                 FUN_00536700(DAT_0054ce74);
                 DAT_0071c8cc++;
-                PostMessageA(DAT_005424ec, 0x464, 0, param_3);
+                PostMessageA(DAT_005424ec, 0x464, 0, lparam);
             }
             else {
                 if (DdeCmpStringHandles(param_5, DAT_0054b950) == 0) {
-                    DAT_0054cb5c = FUN_00535ee0(param_3);
-                    wsprintfA((int)(DAT_0054ccb0 + DAT_0054cb5c * 0x46 + 0x18), _f.local_88);
+                    DAT_0054cb5c = FUN_00535ee0(lparam);
+                    wsprintfA((int)(DAT_0054ccb0 + DAT_0054cb5c * 0x46 + 0x18), _f.lparam);
                     FUN_00536b90(DAT_0054ce74);
                     FUN_00536700(DAT_0054ce74);
                     DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054ba50);
                 }
                 else {
                     if (DdeCmpStringHandles(param_5, DAT_0054cc10) == 0) {
-                        DAT_0054cb5c = FUN_00535f40(_f.local_88);
-                        *(short *)(DAT_0054ccf2 + DAT_0054cb5c * 0x46) = *(int *)(_f.local_88 + 0x36);
-                        *(short *)(DAT_0054ccf4 + DAT_0054cb5c * 0x46) = *(int *)(_f.local_88 + 0x32);
+                        DAT_0054cb5c = FUN_00535f40(_f.lparam);
+                        *(short *)(DAT_0054ccf2 + DAT_0054cb5c * 0x46) = *(int *)(_f.lparam + 0x36);
+                        *(short *)(DAT_0054ccf4 + DAT_0054cb5c * 0x46) = *(int *)(_f.lparam + 0x32);
                     }
                     else {
                         if (DdeCmpStringHandles(param_5, DAT_0054ce7c) == 0) {
@@ -247,18 +247,18 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
                         }
                         else {
                             if (DdeCmpStringHandles(param_5, DAT_005498dc) == 0) {
-                                DAT_0054cb5c = FUN_00535f40(_f.local_88);
+                                DAT_0054cb5c = FUN_00535f40(_f.lparam);
                                 memcpy((int)DAT_005487e0, (int)DAT_0054ccb0, 0x118);
                                 *(int *)DAT_0054cb88 = 0;
-                                for (_f.local_8c = 0; _f.local_8c < 4; _f.local_8c++) {
-                                    *(int *)(DAT_0054ccc4 + _f.local_8c * 0x46) = 0;
-                                    *(char *)(DAT_0054ccb0 + _f.local_8c * 0x46) = 0;
-                                    if (_f.local_8c == DAT_0054cb5c) {
+                                for (_f.i = 0; _f.i < 4; _f.i++) {
+                                    *(int *)(DAT_0054ccc4 + _f.i * 0x46) = 0;
+                                    *(char *)(DAT_0054ccb0 + _f.i * 0x46) = 0;
+                                    if (_f.i == DAT_0054cb5c) {
                                         continue;
                                     }
-                                    strcpy((int)(DAT_0054ccb0 + *(int *)DAT_0054cb88 * 0x46), (int)(DAT_005487e0 + _f.local_8c * 0x46));
-                                    *(int *)(DAT_0054ccc4 + *(int *)DAT_0054cb88 * 0x46) = *(int *)(DAT_005487f4 + _f.local_8c * 0x46);
-                                    strcpy((int)(DAT_0054ccb0 + *(int *)DAT_0054cb88 * 0x46 + 0x18), (int)(DAT_005487e0 + _f.local_8c * 0x46 + 0x18));
+                                    strcpy((int)(DAT_0054ccb0 + *(int *)DAT_0054cb88 * 0x46), (int)(DAT_005487e0 + _f.i * 0x46));
+                                    *(int *)(DAT_0054ccc4 + *(int *)DAT_0054cb88 * 0x46) = *(int *)(DAT_005487f4 + _f.i * 0x46);
+                                    strcpy((int)(DAT_0054ccb0 + *(int *)DAT_0054cb88 * 0x46 + 0x18), (int)(DAT_005487e0 + _f.i * 0x46 + 0x18));
                                     *(char *)(DAT_0054ccf0 + *(int *)DAT_0054cb88 * 0x46) = *(char *)DAT_0054cb88;
                                     (*(int *)DAT_0054cb88)++;
                                 }
@@ -268,7 +268,7 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
                                 DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054ba50);
                             }
                             else {
-                                PostMessageA(DAT_005424ec, 0x466, _f.local_4, _f.local_88);
+                                PostMessageA(DAT_005424ec, 0x466, _f.wparam, _f.lparam);
                                 DdeGetData(param_6, (int)_f.local_238, 0x16, 0);
                                 _f.local_23c = _f.local_22d;
                                 FUN_00534cb0(_f.local_23c);
@@ -278,7 +278,7 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
                     }
                 }
             }
-            FUN_00534e40((int)&_f.local_88);
+            release((int)&_f.lparam);
             return 0x8000;
         }
         break;
@@ -286,15 +286,15 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
         return 1;
     case 0x2022:
         if (DdeCmpStringHandles(param_5, DAT_0054cca4) == 0) {
-            if (param_3 == 0) {
+            if (lparam == 0) {
                 break;
             }
-            if (*(int *)(DAT_0054ccc4 + *(int *)(DAT_0054a8a0 + DAT_005498d8 * 4) * 0x46) == param_3) {
-                _f.local_8c = DAT_005498d8;
-                if (DAT_0071c800 != 0 && *(int *)(DAT_00548900 + _f.local_8c * 4) != 0) {
-                    _f.local_240 = *(int *)(DAT_00548900 + _f.local_8c * 4);
+            if (*(int *)(DAT_0054ccc4 + *(int *)(DAT_0054a8a0 + DAT_005498d8 * 4) * 0x46) == lparam) {
+                _f.i = DAT_005498d8;
+                if (DAT_0071c800 != 0 && *(int *)(DAT_00548900 + _f.i * 4) != 0) {
+                    _f.result = *(int *)(DAT_00548900 + _f.i * 4);
                     DAT_0071c800 = 0;
-                    return _f.local_240;
+                    return _f.result;
                 }
             }
         }

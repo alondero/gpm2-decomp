@@ -13,9 +13,9 @@ int FUN_004f6650(void);
 
 void FUN_004f64d0(void)
 {
-    int iVar1;
-    int local_c;
-    int iVar2;
+    int the_car;
+    int car;
+    int this_car;
 
     switch (pressed_key) {
     case 0x25:
@@ -23,17 +23,17 @@ void FUN_004f64d0(void)
             DAT_00645fe2 = focus_car;
         }
         DAT_00645fe0 = 0;
-        iVar1 = (int)DAT_00645fe2;
-        local_c = iVar1;
+        the_car = (int)DAT_00645fe2;
+        car = the_car;
         do {
-            iVar1 = iVar1 + 1;
-            if (iVar1 >= 39) {
-                iVar1 = 0;
+            the_car = the_car + 1;
+            if (the_car >= 39) {
+                the_car = 0;
             }
-            if (cars[iVar1].status == session_type) {
+            if (cars[the_car].status == session_type) {
                 break;
             }
-        } while (local_c != iVar1);
+        } while (car != the_car);
         FUN_004f6460();
         FUN_004f6650();
         break;
@@ -42,18 +42,18 @@ void FUN_004f64d0(void)
             DAT_00645fe2 = focus_car;
         }
         DAT_00645fe0 = 0;
-        iVar1 = (int)DAT_00645fe2;
-        local_c = iVar1;
+        the_car = (int)DAT_00645fe2;
+        car = the_car;
         do {
-            iVar2 = iVar1;
-            iVar1 = iVar1 - 1;
-            if (iVar2 <= 0) {
-                iVar1 = 0x26;
+            this_car = the_car;
+            the_car = the_car - 1;
+            if (this_car <= 0) {
+                the_car = 0x26;
             }
-            if (cars[iVar1].status == session_type) {
+            if (cars[the_car].status == session_type) {
                 break;
             }
-        } while (local_c != iVar1);
+        } while (car != the_car);
         FUN_004f6460();
         FUN_004f6650();
         break;

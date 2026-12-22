@@ -11,7 +11,7 @@ extern unsigned char DAT_00629da0;
 int FUN_004b2b00(void);
 int _unlink();
 
-unsigned int compress_file(LPCSTR param_1, LPCSTR param_2)
+unsigned int compress_file(LPCSTR name, LPCSTR other_name)
 {
     struct frame {
         HFILE input;
@@ -28,8 +28,8 @@ unsigned int compress_file(LPCSTR param_1, LPCSTR param_2)
     f.end_marker[0] = 'Z';
     f.start_marker[0] = 'X';
     f.failed = 0;
-    f.input = _lopen(param_1, 0x10);
-    f.output = _lcreat(param_2, 0);
+    f.input = _lopen(name, 0x10);
+    f.output = _lcreat(other_name, 0);
     if ((f.input == -1) || (f.output == -1)) {
         _lclose(f.output);
         _lclose(f.input);
@@ -66,7 +66,7 @@ unsigned int compress_file(LPCSTR param_1, LPCSTR param_2)
     _lclose(f.output);
     _lclose(f.input);
     if (f.failed != 0) {
-        _unlink(param_2);
+        _unlink(other_name);
         return 0;
     }
     return 1;

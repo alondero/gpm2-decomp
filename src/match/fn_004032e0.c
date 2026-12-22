@@ -6,12 +6,12 @@ int load_file();
 int strcpy();
 int strcat();
 
-void FUN_004032e0(char *param_1, int param_2, int param_3)
+void FUN_004032e0(char *text, int buffer, int size)
 {
     char local[260];
 
     strcpy(local, DAT_006dadf0);
-    strcat(local, param_1);
-    load_file(local, param_2, param_3);
+    strcat(local, text);
+    load_file(local, buffer, size);
     return;
 }

@@ -4,7 +4,7 @@
 extern int DAT_006dbc60;
 int _itoa();
 
-void FUN_004030f0(int a1)
+void FUN_004030f0(int number)
 {
-    _itoa(a1, &DAT_006dbc60, 0xa);
+    _itoa(number, &DAT_006dbc60, 0xa);
 }

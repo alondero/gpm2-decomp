@@ -21,9 +21,9 @@ void show_advice_options_panel(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
-        int local_8;
-        int local_4;
+        int label;
+        int label_2;
+        int title;
     } _f;
 #pragma pack(pop)
 
@@ -41,13 +41,13 @@ void show_advice_options_panel(void)
     disable_race_menus();
     hide_race_windows();
     LoadStringA(app_instance, 0x12c0, (int)text_buffer, 0xff);
-    _f.local_4 = (int)text_buffer;
-    open_panel(_f.local_4, 0x184, 0x164, 0, (int)draw_advice_options_panel, (int)advice_options_panel_action);
+    _f.title = (int)text_buffer;
+    open_panel(_f.title, 0x184, 0x164, 0, (int)draw_advice_options_panel, (int)advice_options_panel_action);
     LoadStringA(app_instance, 0x12c1, (int)text_buffer, 0xff);
-    _f.local_8 = (int)text_buffer;
-    add_panel_control(0, _f.local_8, 0xbe, 0x12c, 2, 0x79, 1, 0, 0);
+    _f.label_2 = (int)text_buffer;
+    add_panel_control(0, _f.label_2, 0xbe, 0x12c, 2, 0x79, 1, 0, 0);
     LoadStringA(app_instance, 0x12c2, (int)text_buffer, 0xff);
-    _f.local_c = (int)text_buffer;
-    add_panel_control(0, _f.local_c, 0x118, 0x12c, 2, 0x6e, 1, 0, 0);
+    _f.label = (int)text_buffer;
+    add_panel_control(0, _f.label, 0x118, 0x12c, 2, 0x6e, 1, 0, 0);
     show_panel(0);
 }

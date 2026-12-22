@@ -12,7 +12,7 @@ extern int control_count;
 extern int main_window;
 extern unsigned char DAT_0071c170[];
 int palette_is_black();
-void FUN_004a2050();
+void hide_and_fade();
 int no_key_action();
 void FUN_0050ac70();
 void stop_movie();
@@ -31,7 +31,7 @@ void store_window();
 void show_race_list_page(void)
 {
     if (palette_is_black() != 0) {
-        FUN_004a2050((int)no_key_action, 0);
+        hide_and_fade((int)no_key_action, 0);
     }
     FUN_0050ac70();
     stop_movie(0);

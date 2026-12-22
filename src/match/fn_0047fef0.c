@@ -4,11 +4,11 @@
 extern unsigned int DAT_0067dc3c;
 extern unsigned int page_choice_2;
 extern unsigned int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int show_main_page(void);
-int show_page(unsigned int param_1);
-int dim_control(int param_1, int param_2);
-int undim_control(int param_1, int param_2);
+int show_page(unsigned int flags);
+int dim_control(int control, int redraw);
+int undim_control(int control, int redraw);
 int icon_bar_action(void);
 int show_sponsorship_revenue_panel(void);
 int show_sponsors_time_page(void);

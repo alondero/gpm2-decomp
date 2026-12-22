@@ -43,16 +43,16 @@ void driver_orders_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
+        int text;
+        int title;
+        int value;
+        int control;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = panel_control;
+    _f.control = panel_control;
     activate_window(0);
-    switch (_f.local_4) {
+    switch (_f.control) {
     case 0:
         close_panel(0);
         show_race_windows();
@@ -76,12 +76,12 @@ void driver_orders_panel_action(void)
                 }
                 break;
             case 7:
-                _f.local_8 = *(char *)(DAT_006adb34 + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) < *(char *)(DAT_006adb2c + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) ? *(char *)(DAT_006adb34 + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) : *(char *)(DAT_006adb2c + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae);
-                _f.local_8 = _f.local_8 * 3;
-                _f.local_8 += 0x17;
-                FUN_00511840(0, _f.local_8);
-                FUN_00511840(1, _f.local_8);
-                FUN_00511840(2, _f.local_8);
+                _f.value = *(char *)(DAT_006adb34 + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) < *(char *)(DAT_006adb2c + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) ? *(char *)(DAT_006adb34 + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) : *(char *)(DAT_006adb2c + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae);
+                _f.value = _f.value * 3;
+                _f.value += 0x17;
+                FUN_00511840(0, _f.value);
+                FUN_00511840(1, _f.value);
+                FUN_00511840(2, _f.value);
                 if (rand() * 0x64 / 0x7fff == 0) {
                     play_commentary(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
@@ -120,10 +120,10 @@ void driver_orders_panel_action(void)
     case 0xb:
         stop_race_clock();
         LoadStringA(app_instance, 0x1bfb, (int)title_buffer, 0xff);
-        _f.local_c = (int)title_buffer;
+        _f.title = (int)title_buffer;
         LoadStringA(app_instance, 0x2304, (int)text_buffer, 0xff);
-        _f.local_10 = (int)text_buffer;
-        if (show_message(main_window, _f.local_10, _f.local_c, 0x34) == 6) {
+        _f.text = (int)text_buffer;
+        if (show_message(main_window, _f.text, _f.title, 0x34) == 6) {
             cars[focus_car].pit_request = 2;
             FUN_00511b00(7);
             if (network_mode != 0 && network_player != 0) {

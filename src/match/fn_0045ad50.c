@@ -1,9 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045ad50.
 
+#include "control.h"
 #include "part.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern int unused_0;
 extern int network_player;
 extern int network_mode;
@@ -31,12 +40,12 @@ extern int FUN_00454760();
 extern int FUN_004548b0();
 extern int show_pick_internal_part_panel();
 extern int fitted_part();
-extern int FUN_0045a1d0();
+extern int draw_chassis_weight();
 extern int FUN_0045aa80();
 extern int FUN_0045b1e0();
 extern int FUN_0045bae0();
 extern int send_race_action();
-extern int FUN_005329d0();
+extern int send_car_action();
 
 void part_shelf_panel_action(void)
 {
@@ -45,18 +54,18 @@ void part_shelf_panel_action(void)
         int local_1c;
         int local_18;
         int local_14;
-        int local_10;
+        int car;
         int local_c;
-        int local_8;
+        int i;
         int local_4;
     } _f;
 #pragma pack(pop)
 
     if (ui_mode == 0xa) {
-        _f.local_c = *(int *)(DAT_006e574c + (panel_control << 6));
+        _f.local_c = panel_controls[panel_control].value;
     }
     else {
-        _f.local_c = *(int *)(DAT_00692f9c + (active_control << 6));
+        _f.local_c = page_controls[active_control].value;
     }
     switch (panel_control) {
     case 0:
@@ -70,25 +79,25 @@ void part_shelf_panel_action(void)
                 unsaved_changes = 1;
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, _f.local_c, 1);
                 if (network_mode != 0 && network_player != 0 && page_context == 5) {
-                    _f.local_10 = page_choice_1 * 3 + page_choice_2;
-                    send_race_action(0, _f.local_10, 6, page_choice_3, _f.local_c);
+                    _f.car = page_choice_1 * 3 + page_choice_2;
+                    send_race_action(0, _f.car, 6, page_choice_3, _f.local_c);
                 }
                 else {
                     if (network_mode != 0 && page_context == 0) {
-                        _f.local_10 = page_choice_1 * 3 + page_choice_2;
-                        FUN_005329d0(0, _f.local_10, 0xc9, page_choice_3, _f.local_c);
+                        _f.car = page_choice_1 * 3 + page_choice_2;
+                        send_car_action(0, _f.car, 0xc9, page_choice_3, _f.local_c);
                     }
                 }
             }
             if (page_choice_3 >= 0xb) {
                 FUN_00453a20();
                 FUN_004548b0(page_choice_3 - 0xb, 1);
-                FUN_0045a1d0(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
+                draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
             }
             else {
                 FUN_00453b20();
                 FUN_00454760(page_choice_3, 1);
-                FUN_0045a1d0(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
+                draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
             }
             draw_team_bar(1);
         }
@@ -152,17 +161,17 @@ void part_shelf_panel_action(void)
                 }
                 if (_f.local_1c != 0) {
                     FUN_0045b1e0(panel_control - 1, 1);
-                    for (_f.local_8 = 0; _f.local_8 < 0x10; _f.local_8++) {
-                        if (*(unsigned char *)(DAT_0069f16c + page_choice_1 * 0xe78 + _f.local_8 + page_choice_3 * 0x10) == _f.local_c) {
+                    for (_f.i = 0; _f.i < 0x10; _f.i++) {
+                        if (*(unsigned char *)(DAT_0069f16c + page_choice_1 * 0xe78 + _f.i + page_choice_3 * 0x10) == _f.local_c) {
                             break;
                         }
                     }
-                    if (((&DAT_006909e0)[0] + 0) != _f.local_8) {
+                    if (((&DAT_006909e0)[0] + 0) != _f.i) {
                         _f.local_4 = DAT_006909e0;
                         DAT_006909e0 = -1;
                         FUN_0045aa80(_f.local_4);
-                        DAT_006909e0 = _f.local_8;
-                        FUN_0045aa80(_f.local_8);
+                        DAT_006909e0 = _f.i;
+                        FUN_0045aa80(_f.i);
                     }
                 }
             }

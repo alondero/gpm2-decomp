@@ -5,17 +5,17 @@
 #include <windows.h>
 #include "window.h"
 
-int find_window(int param_1);
-int FUN_004f6370(char *param_1);
+int find_window(int kind);
+int FUN_004f6370(char *text);
 
 void FUN_004f6460(void)
 {
-    int iVar1;
-    CHAR local_cc [200];
+    int window;
+    CHAR text [200];
 
-    FUN_004f6370(local_cc);
-    iVar1 = find_window(1);
-    if (iVar1 != -1) {
-        SetWindowTextA(*(HWND *)((int)&windows[iVar1].handle), local_cc);
+    FUN_004f6370(text);
+    window = find_window(1);
+    if (window != -1) {
+        SetWindowTextA(*(HWND *)((int)&windows[window].handle), text);
     }
 }

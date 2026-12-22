@@ -11,7 +11,7 @@ extern char DAT_0071c900[];
 int FUN_00534f80();
 int FUN_005351e0();
 
-int FUN_00534e70(int param_1, char *param_2, int param_3, int param_4)
+int FUN_00534e70(int handle, char *param_2, int param_3, int param_4)
 {
     struct {
         char *error1;
@@ -36,13 +36,13 @@ int FUN_00534e70(int param_1, char *param_2, int param_3, int param_4)
     if (f.zero != 0) {
         LoadStringA(app_instance, 0x3e8b, text_buffer, 0xff);
         f.error2 = text_buffer;
-        FUN_00534f80(param_1, f.error2, f.zero);
+        FUN_00534f80(handle, f.error2, f.zero);
         return 0;
     }
     if (FUN_005351e0() == 0) {
         LoadStringA(app_instance, 0x3e8c, text_buffer, 0xff);
         f.error1 = text_buffer;
-        MessageBoxA(param_1, f.error1, "Grand Prix Manager 2", 0);
+        MessageBoxA(handle, f.error1, "Grand Prix Manager 2", 0);
         return 0;
     }
     return 1;

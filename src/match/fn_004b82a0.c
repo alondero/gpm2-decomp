@@ -136,7 +136,7 @@ extern int change_cash();
 extern int load_team_logo();
 extern int FUN_0041a3d0();
 extern int FUN_0041a610();
-extern int FUN_0042ae40();
+extern int contract_is_signed();
 extern int find_designer();
 extern int find_engineer();
 extern int find_mechanic();
@@ -189,42 +189,45 @@ extern int FUN_0051fa20();
 extern int memset();
 extern int rand();
 
+// Below the declarations, because above them it would change the operand order.
+#include "engine.h"
+
 void FUN_004b82a0(void)
 {
-    int local_7c_c;
+    int this_designer;
     int local_78_d;
     int local_74_d;
-    int local_70_d;
+    int roll_m;
     int local_6c_c;
     int local_68_d;
     int local_64_d;
     int local_60_e;
     int local_5c_c;
     int local_58_d;
-    int local_54_e;
-    int local_50_e;
+    int loan_f;
+    int loan_6;
     int local_4c_c;
-    int local_48_e;
+    int loan;
     int local_44_e;
-    int local_40_e;
-    int local_3c_c;
-    int local_30_d;
-    int local_2c_b;
+    int c;
+    int facility_l;
+    int team_2;
+    int roll_l;
     char local_28_d;
-    int local_24_d;
-    int local_4_l;
-    int local_1c;
-    int local_18_c;
-    int local_14_c;
-    int local_10_g;
+    int the_designer;
+    int amount;
+    int component_5;
+    int driver_2;
+    int person_9;
+    int engineer_a;
     int local_20;
     int local_38_e;
-    int local_34_e;
+    int manager;
     int local_c_h;
     int local_8_m;
 
     local_28_d = 0;
-    local_4_l = 0;
+    amount = 0;
     set_cursor(0x7f02);
     DAT_005caf40 = *(char *)race_index;
     *(struct track *)DAT_005ca0b0 = current_track;
@@ -276,13 +279,13 @@ void FUN_004b82a0(void)
             continue;
         }
         *(short *)(mail_count + player_team * 2) = 0;
-        for (local_3c_c = 0; local_3c_c < 6; local_3c_c++) {
-            if (teams[player_team].facility_state[local_3c_c] == 1) {
-                (teams[player_team].facility_races_left[local_3c_c])--;
-                if (teams[player_team].facility_races_left[local_3c_c] == 0) {
-                    teams[player_team].facility_state[local_3c_c] = 2;
+        for (facility_l = 0; facility_l < 6; facility_l++) {
+            if (teams[player_team].facility_state[facility_l] == 1) {
+                (teams[player_team].facility_races_left[facility_l])--;
+                if (teams[player_team].facility_races_left[facility_l] == 0) {
+                    teams[player_team].facility_state[facility_l] = 2;
                 }
-                send_mail(player_team, 0, 1, 5, local_3c_c, teams[player_team].facility_races_left[local_3c_c], -1);
+                send_mail(player_team, 0, 1, 5, facility_l, teams[player_team].facility_races_left[facility_l], -1);
             }
         }
         FUN_00474f00(player_team);
@@ -299,29 +302,29 @@ void FUN_004b82a0(void)
         (teams[player_team].field_0df)++;
         if (teams[player_team].field_0df == 4) {
             teams[player_team].field_0df = 0;
-            local_24_d = find_designer(player_team);
-            if (designers[local_24_d].morale > 0) {
-                (designers[local_24_d].morale)--;
+            the_designer = find_designer(player_team);
+            if (designers[the_designer].morale > 0) {
+                (designers[the_designer].morale)--;
             }
-            local_14_c = find_mechanic(player_team);
-            if (mechanics[local_14_c].morale > 0) {
-                (mechanics[local_14_c].morale)--;
+            person_9 = find_mechanic(player_team);
+            if (mechanics[person_9].morale > 0) {
+                (mechanics[person_9].morale)--;
             }
-            local_14_c = find_engineer(player_team);
-            if (engineers[local_14_c].morale > 0) {
-                (engineers[local_14_c].morale)--;
+            person_9 = find_engineer(player_team);
+            if (engineers[person_9].morale > 0) {
+                (engineers[person_9].morale)--;
             }
-            local_14_c = find_driver(player_team, 0) - 1;
-            if (local_14_c >= 0 && (char)drivers[local_14_c].morale > 0) {
-                (drivers[local_14_c].morale)--;
+            person_9 = find_driver(player_team, 0) - 1;
+            if (person_9 >= 0 && (char)drivers[person_9].morale > 0) {
+                (drivers[person_9].morale)--;
             }
-            local_14_c = find_driver(player_team, 1) - 1;
-            if (local_14_c >= 0 && (char)drivers[local_14_c].morale > 0) {
-                (drivers[local_14_c].morale)--;
+            person_9 = find_driver(player_team, 1) - 1;
+            if (person_9 >= 0 && (char)drivers[person_9].morale > 0) {
+                (drivers[person_9].morale)--;
             }
-            local_14_c = find_driver(player_team, 2) - 1;
-            if (local_14_c >= 0 && (char)drivers[local_14_c].morale > 0) {
-                (drivers[local_14_c].morale)--;
+            person_9 = find_driver(player_team, 2) - 1;
+            if (person_9 >= 0 && (char)drivers[person_9].morale > 0) {
+                (drivers[person_9].morale)--;
             }
         }
         teams[player_team].tests_today = 0;
@@ -332,15 +335,15 @@ void FUN_004b82a0(void)
                     teams[player_team].sponsor[local_38_e] = 0xff;
                 }
                 if (teams[player_team].sponsor_races[local_38_e] != 0) {
-                    local_4_l = (unsigned int)*(int *)(DAT_0069ed3e + (local_38_e << 2) + player_team * 0xe78) / teams[player_team].sponsor_races[local_38_e];
-                    change_cash(player_team, local_4_l);
+                    amount = (unsigned int)teams[player_team].sponsor_value[local_38_e] / teams[player_team].sponsor_races[local_38_e];
+                    change_cash(player_team, amount);
                     if (teams[player_team].field_2c2[local_38_e] == 1) {
-                        add_to_ledger(player_team, 4, local_4_l);
+                        add_to_ledger(player_team, 4, amount);
                     }
                     else {
-                        add_to_ledger(player_team, 3, local_4_l);
+                        add_to_ledger(player_team, 3, amount);
                     }
-                    book_payment(player_team, 0xa, (unsigned int)(commercial_managers[find_commercial_manager(player_team)].commission * local_4_l) / 0x64);
+                    book_payment(player_team, 0xa, (unsigned int)(commercial_managers[find_commercial_manager(player_team)].commission * amount) / 0x64);
                 }
             }
         }
@@ -351,7 +354,7 @@ void FUN_004b82a0(void)
                     teams[player_team].goods_state[local_38_e] = 0xff;
                 }
                 if (teams[player_team].goods_races[local_38_e] != 0) {
-                    book_payment(player_team, 5, (unsigned int)*(int *)(DAT_0069ee24 + (local_38_e << 2) + player_team * 0xe78) / teams[player_team].goods_races[local_38_e]);
+                    book_payment(player_team, 5, (unsigned int)teams[player_team].goods_value[local_38_e] / teams[player_team].goods_races[local_38_e]);
                 }
             }
             else {
@@ -361,10 +364,10 @@ void FUN_004b82a0(void)
                         teams[player_team].goods_state[local_38_e] = 0xff;
                     }
                     if (teams[player_team].goods_races[local_38_e] != 0) {
-                        book_payment(player_team, 0x1d, (unsigned int)*(int *)(DAT_0069ee24 + (local_38_e << 2) + player_team * 0xe78) / teams[player_team].goods_races[local_38_e]);
-                        for (local_40_e = 0; local_40_e < 0x1a; local_40_e++) {
-                            if (teams[player_team].field_100[local_40_e][0] != 0) {
-                                teams[player_team].sponsor_interest[local_40_e] = teams[player_team].sponsor_interest[local_40_e] + *(unsigned char *)(DAT_00718278 + local_40_e * 0x14 + local_38_e);
+                        book_payment(player_team, 0x1d, (unsigned int)teams[player_team].goods_value[local_38_e] / teams[player_team].goods_races[local_38_e]);
+                        for (c = 0; c < 0x1a; c++) {
+                            if (teams[player_team].field_100[c][0] != 0) {
+                                teams[player_team].sponsor_interest[c] = teams[player_team].sponsor_interest[c] + *(unsigned char *)(DAT_00718278 + c * 0x14 + local_38_e);
                             }
                         }
                     }
@@ -396,10 +399,10 @@ void FUN_004b82a0(void)
             if (teams[player_team].loan_races_left == 0) {
                 local_44_e = teams[player_team].loan_interest + teams[player_team].loan;
                 local_44_e = (int)((unsigned int)local_44_e - (teams[player_team].loan - teams[player_team].loan_remaining));
-                local_48_e = teams[player_team].loan;
+                loan = teams[player_team].loan;
                 for (local_4c_c = 0; local_4c_c < 0x1f; local_4c_c++) {
-                    local_44_e -= teams[player_team].loan_rate * local_48_e / 0x640;
-                    local_48_e -= local_48_e / 0x20;
+                    local_44_e -= teams[player_team].loan_rate * loan / 0x640;
+                    loan -= loan / 0x20;
                 }
                 book_payment(player_team, 0x19, local_44_e);
             }
@@ -414,14 +417,14 @@ void FUN_004b82a0(void)
             }
             teams[player_team].loan_remaining = teams[player_team].loan_remaining > 0 ? teams[player_team].loan_remaining : 0;
             if (teams[player_team].loan_races_left == 1) {
-                local_50_e = teams[player_team].loan_interest + teams[player_team].loan;
-                local_50_e = (int)((unsigned int)local_50_e - (teams[player_team].loan - teams[player_team].loan_remaining));
-                local_54_e = teams[player_team].loan;
+                loan_6 = teams[player_team].loan_interest + teams[player_team].loan;
+                loan_6 = (int)((unsigned int)loan_6 - (teams[player_team].loan - teams[player_team].loan_remaining));
+                loan_f = teams[player_team].loan;
                 for (local_58_d = 0; local_58_d < 0x1f; local_58_d++) {
-                    local_50_e -= teams[player_team].loan_rate * local_54_e / 0x640;
-                    local_54_e -= local_54_e / 0x20;
+                    loan_6 -= teams[player_team].loan_rate * loan_f / 0x640;
+                    loan_f -= loan_f / 0x20;
                 }
-                teams[player_team].loan_instalment = local_50_e;
+                teams[player_team].loan_instalment = loan_6;
             }
             else {
                 teams[player_team].loan_instalment = teams[player_team].loan_rate * teams[player_team].loan_remaining / 0x640 + ((unsigned int)teams[player_team].loan >> 5);
@@ -434,30 +437,30 @@ void FUN_004b82a0(void)
                 teams[player_team].field_9c4 = 0;
             }
         }
-        local_24_d = find_designer(player_team);
-        local_10_g = find_engineer(player_team);
-        local_14_c = find_mechanic(player_team);
-        local_34_e = find_commercial_manager(player_team);
+        the_designer = find_designer(player_team);
+        engineer_a = find_engineer(player_team);
+        person_9 = find_mechanic(player_team);
+        manager = find_commercial_manager(player_team);
         local_20 = 0;
         for (local_38_e = 0; local_38_e < 5; local_38_e++) {
-            local_20 += commercial_managers[local_34_e].assistants[local_38_e] + engineers[local_10_g].assistants[local_38_e] + mechanics[local_14_c].assistants[local_38_e] + designers[local_24_d].assistants[local_38_e];
+            local_20 += commercial_managers[manager].assistants[local_38_e] + engineers[engineer_a].assistants[local_38_e] + mechanics[person_9].assistants[local_38_e] + designers[the_designer].assistants[local_38_e];
         }
         local_20 += 6;
         if (find_driver(player_team, 2) != 0) {
             local_20++;
         }
-        local_4_l = 5;
-        local_4_l = local_20 * local_20 * local_4_l;
-        book_payment(player_team, 0x1b, local_4_l);
+        amount = 5;
+        amount = local_20 * local_20 * amount;
+        book_payment(player_team, 0x1b, amount);
         local_8_m = 0;
         for (local_38_e = 0; local_38_e < 6; local_38_e++) {
-            local_30_d = teams[player_team].facility_state[local_38_e];
-            if (local_30_d != 0) {
-                local_8_m += *(int *)(DAT_007176b0 + local_30_d * 4);
+            team_2 = teams[player_team].facility_state[local_38_e];
+            if (team_2 != 0) {
+                local_8_m += *(int *)(DAT_007176b0 + team_2 * 4);
             }
         }
-        local_4_l += local_8_m;
-        book_payment(player_team, 0x1b, local_4_l);
+        amount += local_8_m;
+        book_payment(player_team, 0x1b, amount);
         local_64_d = 0;
         local_60_e = 0;
         local_5c_c = 0;
@@ -497,8 +500,8 @@ void FUN_004b82a0(void)
                     if ((teams[player_team].chassis_percent - local_20) * (races_in_season - *(short *)race_index) + teams[player_team].chassis_percent < 0x64) {
                         send_mail(player_team, 0, 1, 1, -1);
                         if ((rand() << 2) / 0x7fff == 0 && designers[find_designer(player_team)].morale > 0) {
-                            local_7c_c = find_designer(player_team);
-                            (designers[local_7c_c].morale)--;
+                            this_designer = find_designer(player_team);
+                            (designers[this_designer].morale)--;
                         }
                     }
                     else {
@@ -537,10 +540,10 @@ void FUN_004b82a0(void)
                 (teams[player_team].part_stage[local_38_e])++;
                 if (teams[player_team].part_stages_needed[local_38_e] <= teams[player_team].part_stage[local_38_e]) {
                     FUN_004bf7b0(player_team, local_38_e);
-                    for (local_3c_c = 0; local_3c_c < 0x10; local_3c_c++) {
-                        if (parts[(local_38_e << 4) + local_3c_c].cost >= 0 && ((unsigned char (*)[16])(&teams[player_team].part_owned[0][local_3c_c]))[local_38_e][0] == 0x10) {
-                            ((char (*)[16])(&teams[player_team].part_owned[0][local_3c_c]))[local_38_e][0] = *(unsigned char *)(part_count + local_38_e) - 1;
-                            parts[(*(unsigned char *)(part_count + local_38_e) + (local_38_e << 4)) - 1].score = parts[(local_38_e << 4) + local_3c_c].score;
+                    for (facility_l = 0; facility_l < 0x10; facility_l++) {
+                        if (parts[(local_38_e << 4) + facility_l].cost >= 0 && ((unsigned char (*)[16])(&teams[player_team].part_owned[0][facility_l]))[local_38_e][0] == 0x10) {
+                            ((char (*)[16])(&teams[player_team].part_owned[0][facility_l]))[local_38_e][0] = *(unsigned char *)(part_count + local_38_e) - 1;
+                            parts[(*(unsigned char *)(part_count + local_38_e) + (local_38_e << 4)) - 1].score = parts[(local_38_e << 4) + facility_l].score;
                             break;
                         }
                     }
@@ -551,7 +554,7 @@ void FUN_004b82a0(void)
                         FUN_004bf7b0(player_team, local_38_e);
                         if (*(unsigned char *)(part_count + local_38_e) - 2 == newest_part(player_team, local_38_e)) {
                             *(char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(part_count + local_38_e) - 1) + player_team * 0xe78 + local_38_e * 0x10) = *(unsigned char *)(part_count + local_38_e) - 1;
-                            parts[(*(unsigned char *)(part_count + local_38_e) + (local_38_e << 4)) - 1].score = parts[(local_38_e << 4) + local_3c_c].score;
+                            parts[(*(unsigned char *)(part_count + local_38_e) + (local_38_e << 4)) - 1].score = parts[(local_38_e << 4) + facility_l].score;
                         }
                         else {
                             teams[player_team].part_stage[15] = 0;
@@ -573,14 +576,14 @@ void FUN_004b82a0(void)
                 local_20 = 1;
             }
             if (rand() * 5 / 0x7fff == 0) {
-                local_2c_b = rand() * 5 / 0x7fff;
+                roll_l = rand() * 5 / 0x7fff;
             }
             else {
                 if (rand() * 5 / 0x7fff == 0) {
-                    local_2c_b = -(rand() * 5 / 0x7fff);
+                    roll_l = -(rand() * 5 / 0x7fff);
                 }
                 else {
-                    local_2c_b = 0;
+                    roll_l = 0;
                 }
             }
             for (local_38_e = 0; local_38_e < 3; local_38_e++) {
@@ -592,7 +595,7 @@ void FUN_004b82a0(void)
                     page_choice_2 = local_38_e;
                     FUN_00455c60();
                 }
-                chassis[player_team][local_38_e].tyre_pressure = local_2c_b + 0x5a;
+                chassis[player_team][local_38_e].tyre_pressure = roll_l + 0x5a;
             }
         }
         if (teams[player_team].control == 0) {
@@ -603,111 +606,111 @@ void FUN_004b82a0(void)
             teams[player_team].cash_last_season = teams[player_team].cash;
         }
         add_event(0x14, player_team, 1, -1);
-        local_30_d = 0;
+        team_2 = 0;
         local_38_e = player_team;
         if (*(short *)race_index == 7 || *(short *)race_index == 0xf) {
             local_20 = designers[find_designer(local_38_e)].contract_left;
             if (local_20 == 1 && teams[local_38_e].contracts[0].person == 0x21) {
-                local_30_d |= 1;
+                team_2 |= 1;
             }
             local_20 = engineers[find_engineer(local_38_e)].contract_left;
             if (local_20 == 1 && teams[local_38_e].contracts[1].person == 0x21) {
-                local_30_d |= 2;
+                team_2 |= 2;
             }
             local_20 = mechanics[find_mechanic(local_38_e)].contract_left;
             if (local_20 == 1 && teams[local_38_e].contracts[2].person == 0x21) {
-                local_30_d |= 4;
+                team_2 |= 4;
             }
             local_20 = commercial_managers[find_commercial_manager(local_38_e)].contract_left;
             if (local_20 == 1 && teams[local_38_e].contracts[3].person == 0x21) {
-                local_30_d |= 8;
+                team_2 |= 8;
             }
         }
         local_c_h = find_driver(local_38_e, 0) - 1;
         if (local_c_h >= 0) {
             local_20 = drivers[local_c_h].contract_races_left;
-            if (local_20 > 0 && local_20 < 3 && FUN_0042ae40(local_38_e, 0) == 0) {
-                local_30_d |= 0x10;
+            if (local_20 > 0 && local_20 < 3 && contract_is_signed(local_38_e, 0) == 0) {
+                team_2 |= 0x10;
             }
         }
         local_c_h = find_driver(local_38_e, 1) - 1;
         if (local_c_h >= 0) {
             local_20 = drivers[local_c_h].contract_races_left;
-            if (local_20 > 0 && local_20 < 3 && FUN_0042ae40(local_38_e, 1) == 0) {
-                local_30_d |= 0x20;
+            if (local_20 > 0 && local_20 < 3 && contract_is_signed(local_38_e, 1) == 0) {
+                team_2 |= 0x20;
             }
         }
         local_c_h = find_driver(local_38_e, 2);
         if (local_c_h > 0) {
             local_20 = drivers[local_c_h - 1].contract_races_left;
-            if (local_20 > 1 && local_20 < 4 && FUN_0042ae40(local_38_e, 2) == 0) {
-                local_30_d |= 0x40;
+            if (local_20 > 1 && local_20 < 4 && contract_is_signed(local_38_e, 2) == 0) {
+                team_2 |= 0x40;
             }
         }
-        if (local_30_d != 0) {
-            send_mail(player_team, 0, 7, 0, local_30_d, -1);
+        if (team_2 != 0) {
+            send_mail(player_team, 0, 7, 0, team_2, -1);
         }
     }
     if (rand() * 0xa / 0x7fff < 6) {
-        local_30_d = FUN_004ab610();
-        player_team = rand() * local_30_d / 0x7fff;
+        team_2 = FUN_004ab610();
+        player_team = rand() * team_2 / 0x7fff;
     }
     else {
-        local_30_d = FUN_004ab760();
-        player_team = rand() * local_30_d / 0x7fff + FUN_004ab610();
+        team_2 = FUN_004ab760();
+        player_team = rand() * team_2 / 0x7fff + FUN_004ab610();
     }
     if (teams[player_team].control == 1 || teams[player_team].control == 0) {
-        local_30_d = (teams[player_team].security_adviser >> 1) + 2;
-        if (rand() * local_30_d / 0x7fff == 0) {
+        team_2 = (teams[player_team].security_adviser >> 1) + 2;
+        if (rand() * team_2 / 0x7fff == 0) {
             do {
                 do {
-                    local_1c = rand() * 0x13 / 0x7fff;
-                } while (FUN_004ce4c0(local_1c) == 0);
-            } while (local_1c == 0xa);
-            local_30_d = newest_part(player_team, local_1c);
-            if (local_30_d > 1) {
-                add_news(0x2c, player_team, local_1c);
+                    component_5 = rand() * 0x13 / 0x7fff;
+                } while (FUN_004ce4c0(component_5) == 0);
+            } while (component_5 == 0xa);
+            team_2 = newest_part(player_team, component_5);
+            if (team_2 > 1) {
+                add_news(0x2c, player_team, component_5);
             }
         }
     }
     if (*(short *)race_index < 0xd && teams[FUN_004c3bb0(0)].points - teams[FUN_004c3bb0(1)].points > 0x1e && rand() * 6 / 0x7fff == 1) {
         local_74_d = 0;
-        local_70_d = 0;
+        roll_m = 0;
         for (local_38_e = rand() * 3 / 0x7fff + 1; local_38_e > 0; local_38_e--) {
-            local_70_d = rand() * 0x13 / 0x7fff;
-            if (local_70_d == 0xb) {
-                local_70_d++;
+            roll_m = rand() * 0x13 / 0x7fff;
+            if (roll_m == 0xb) {
+                roll_m++;
             }
             else {
-                if (local_70_d == 0x12) {
-                    local_70_d--;
+                if (roll_m == 0x12) {
+                    roll_m--;
                 }
                 else {
-                    if (local_70_d == 0xa) {
-                        local_70_d = 7;
+                    if (roll_m == 0xa) {
+                        roll_m = 7;
                     }
                     else {
-                        if (local_70_d == 8) {
-                            local_70_d = 5;
+                        if (roll_m == 8) {
+                            roll_m = 5;
                         }
                         else {
-                            if (local_70_d == 9) {
-                                local_70_d = 7;
+                            if (roll_m == 9) {
+                                roll_m = 7;
                             }
                             else {
-                                if (local_70_d == 0x10) {
-                                    local_70_d = 5;
+                                if (roll_m == 0x10) {
+                                    roll_m = 5;
                                 }
                             }
                         }
                     }
                 }
             }
-            local_6c_c = *(char *)(newest_legal_part + local_70_d) - (rand() * 3 / 0x7fff + 1);
+            local_6c_c = *(char *)(newest_legal_part + roll_m) - (rand() * 3 / 0x7fff + 1);
             if (local_6c_c > 1) {
-                *(char *)(newest_legal_part + local_70_d) = (char)local_6c_c;
-                *(char *)(next_legal_part + local_70_d) = *(char *)(newest_legal_part + local_70_d);
-                local_74_d |= 1 << (char)(local_70_d + 9);
+                *(char *)(newest_legal_part + roll_m) = (char)local_6c_c;
+                *(char *)(next_legal_part + roll_m) = *(char *)(newest_legal_part + roll_m);
+                local_74_d |= 1 << (char)(roll_m + 9);
             }
         }
         DAT_0069cf08 |= local_74_d;
@@ -728,18 +731,18 @@ void FUN_004b82a0(void)
     if (*(short *)race_index == 0xd) {
         local_20 = 0x10 - FUN_004ab680();
         if (local_20 > 0xd && rand() * 2 / 0x7fff == 0) {
-            local_18_c = 0x3e7;
+            driver_2 = 0x3e7;
             for (local_38_e = 0; local_38_e < 0xd; local_38_e++) {
-                if (teams[local_38_e].control == 0 && teams[local_38_e].points < (local_18_c & 0xffff)) {
-                    local_30_d = local_38_e;
-                    local_18_c = teams[local_38_e].points;
+                if (teams[local_38_e].control == 0 && teams[local_38_e].points < (driver_2 & 0xffff)) {
+                    team_2 = local_38_e;
+                    driver_2 = teams[local_38_e].points;
                 }
             }
-            if (teams[local_30_d].points == 0 && drivers[find_driver(local_30_d, 0) - 1].season_points == 0 && drivers[find_driver(local_30_d, 1) - 1].season_points == 0) {
-                local_18_c = find_driver(local_30_d, 2) - 1;
-                if (local_18_c >= 0 && drivers[local_18_c].season_points == 0) {
-                    add_news(0x24, local_30_d, 0);
-                    teams[local_30_d].control = 2;
+            if (teams[team_2].points == 0 && drivers[find_driver(team_2, 0) - 1].season_points == 0 && drivers[find_driver(team_2, 1) - 1].season_points == 0) {
+                driver_2 = find_driver(team_2, 2) - 1;
+                if (driver_2 >= 0 && drivers[driver_2].season_points == 0) {
+                    add_news(0x24, team_2, 0);
+                    teams[team_2].control = 2;
                 }
             }
         }
@@ -812,16 +815,16 @@ void FUN_004b82a0(void)
                 }
             }
             if (*(short *)race_index == 0xb || *(short *)race_index == 0xd || *(short *)race_index == 0xf) {
-                for (local_10_g = 0; local_10_g < 0x10; local_10_g++) {
-                    local_2c_b = 1;
-                    if (*(int *)(DAT_0069def6 + (local_10_g << 5)) == 0) {
+                for (engineer_a = 0; engineer_a < 0x10; engineer_a++) {
+                    roll_l = 1;
+                    if (engines[engineer_a].price == 0) {
                         for (local_20 = 0; local_20 < 0xd; local_20++) {
-                            if (teams[local_20].position < 5 && teams[local_20].engine == local_10_g) {
-                                local_2c_b = 0;
+                            if (teams[local_20].position < 5 && teams[local_20].engine == engineer_a) {
+                                roll_l = 0;
                             }
                         }
                     }
-                    if (local_2c_b == 1) {
+                    if (roll_l == 1) {
                     }
                 }
             }

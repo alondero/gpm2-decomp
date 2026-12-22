@@ -11,13 +11,13 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 void show_waiting_notice()
 {
     int pp;
-    int mm;
+    int text;
 
     pp = ui_mode;
     ui_mode = 0xb;
     LoadStringA(app_instance, 0x3b58, text_buffer, 0xff);
-    mm = (int)text_buffer;
-    show_notice(mm, 1, 0);
+    text = (int)text_buffer;
+    show_notice(text, 1, 0);
     FUN_0050a6f0();
     ui_mode = pp;
 }

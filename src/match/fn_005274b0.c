@@ -27,9 +27,9 @@ void show_car_out_panel(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_d0;
-        int local_cc;
-        char local_c8[200];
+        int text;
+        int text_2;
+        char title[200];
     } _f;
 #pragma pack(pop)
 
@@ -62,16 +62,16 @@ void show_car_out_panel(void)
             switch (*(int *)(DAT_0066d274 + DAT_0066d3ac * 0xc)) {
             case 0x1b:
                 LoadStringA(app_instance, 0x2701, (int)text_buffer, 0xff);
-                _f.local_cc = (int)text_buffer;
-                strcpy((int)_f.local_c8, _f.local_cc);
+                _f.text_2 = (int)text_buffer;
+                strcpy((int)_f.title, _f.text_2);
                 break;
             default:
                 LoadStringA(app_instance, 0x26da, (int)text_buffer, 0xff);
-                _f.local_d0 = (int)text_buffer;
-                strcpy((int)_f.local_c8, _f.local_d0);
+                _f.text = (int)text_buffer;
+                strcpy((int)_f.title, _f.text);
                 break;
             }
-            open_panel((int)_f.local_c8, 0x140, 0x100, 0, (int)draw_car_out_panel, (int)car_out_panel_action);
+            open_panel((int)_f.title, 0x140, 0x100, 0, (int)draw_car_out_panel, (int)car_out_panel_action);
             add_panel_buttons(1);
             show_panel(0);
             store_window(0, main_window);

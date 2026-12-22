@@ -19,20 +19,20 @@ extern unsigned char ui_mode;
 int FUN_00470100(void);
 int strcpy();
 
-void FUN_0046f8b0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, char *param_7, unsigned int param_8)
+void FUN_0046f8b0(unsigned int left, unsigned int top, unsigned int right, unsigned int bottom, unsigned int picture, unsigned int text_x, char *text, unsigned int param_8)
 {
-    DAT_006803a0 = param_1;
-    DAT_006803a4 = param_2;
-    DAT_006803a8 = param_3;
-    DAT_006803ac = param_4;
+    DAT_006803a0 = left;
+    DAT_006803a4 = top;
+    DAT_006803a8 = right;
+    DAT_006803ac = bottom;
     DAT_006803b0 = DAT_006803a0 + 5;
-    DAT_006803b4 = param_5;
-    DAT_006803bc = param_6;
+    DAT_006803b4 = picture;
+    DAT_006803bc = text_x;
     DAT_006803c8 = 0;
     DAT_006e89ef = ui_mode;
     ui_mode = 0xc;
-    strcpy(&DAT_006803d0, param_7);
-    DAT_006803b8 = param_7;
+    strcpy(&DAT_006803d0, text);
+    DAT_006803b8 = text;
     DAT_006803c4 = param_8 | 0x10;
     DAT_006803c8 = 1;
     mouse_x = DAT_006803a8;

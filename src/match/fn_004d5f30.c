@@ -12,7 +12,7 @@ extern unsigned char DAT_0071a7c8;
 extern char s_NO_SPACE_IN_COMBO_BOX_0071a7cc[];
 int FUN_004d6120(int param_1);
 
-unsigned int __stdcall FUN_004d5f30(HWND param_1, unsigned int param_2, unsigned int param_3, int param_4)
+unsigned int __stdcall FUN_004d5f30(HWND handle, unsigned int param_2, unsigned int param_3, int param_4)
 {
     struct {
         WPARAM local_c;
@@ -21,11 +21,11 @@ unsigned int __stdcall FUN_004d5f30(HWND param_1, unsigned int param_2, unsigned
 
     switch((unsigned short)param_2) {
     case 0x110:
-        s.pHVar1 = GetDlgItem(param_1, 0x3ee);
+        s.pHVar1 = GetDlgItem(handle, 0x3ee);
         for (s.local_c = 0; (int)s.local_c < 2; s.local_c = s.local_c + 1) {
         }
         SendMessageA(s.pHVar1, 0x186, 0, 0);
-        s.pHVar1 = GetDlgItem(param_1, 0x3ff);
+        s.pHVar1 = GetDlgItem(handle, 0x3ff);
         SendMessageA(s.pHVar1, 0x14b, 0, 0);
         for (s.local_c = 0; (int)s.local_c < 0xe; s.local_c = s.local_c + 1) {
             if (SendMessageA(s.pHVar1, 0x143, s.local_c,
@@ -39,12 +39,12 @@ unsigned int __stdcall FUN_004d5f30(HWND param_1, unsigned int param_2, unsigned
     case 0x111:
         switch((unsigned short)param_3) {
         case 1:
-            s.pHVar1 = GetDlgItem(param_1, 0x3ff);
+            s.pHVar1 = GetDlgItem(handle, 0x3ff);
             player_team = (unsigned short)SendMessageA(s.pHVar1, 0x147, 0, 0);
-            s.pHVar1 = GetDlgItem(param_1, 0x3ee);
+            s.pHVar1 = GetDlgItem(handle, 0x3ee);
             FUN_004d6120(SendMessageA(s.pHVar1, 0x188, 0, 0));
         case 2:
-            EndDialog(param_1, 0);
+            EndDialog(handle, 0);
             return 1;
         }
         break;

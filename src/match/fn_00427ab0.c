@@ -9,18 +9,18 @@ int FUN_00427ab0(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_4;
+        int driver;
     } _f;
 #pragma pack(pop)
 
-    for (_f.local_4 = 0; _f.local_4 < 0x4e; _f.local_4++) {
-        if (drivers[_f.local_4].team == 0xe && driver_has_next_contract(_f.local_4) == 0) {
-            return _f.local_4;
+    for (_f.driver = 0; _f.driver < 0x4e; _f.driver++) {
+        if (drivers[_f.driver].team == 0xe && driver_has_next_contract(_f.driver) == 0) {
+            return _f.driver;
         }
     }
-    for (_f.local_4 = 0; _f.local_4 < 0x4e; _f.local_4++) {
-        if (drivers[_f.local_4].team == 0xe) {
-            return _f.local_4;
+    for (_f.driver = 0; _f.driver < 0x4e; _f.driver++) {
+        if (drivers[_f.driver].team == 0xe) {
+            return _f.driver;
         }
     }
 }

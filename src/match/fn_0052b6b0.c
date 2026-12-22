@@ -18,14 +18,14 @@ void draw_select_car_panel(void)
         int yy;
         int driver;
         int count;
-        int ii;
+        int i;
         int color;
     } f;
 
     f.count = 0;
     draw_box(panel_x + 0x12, panel_y + 0x22, panel_width - 0x24, 0xeb, 1);
-    for (f.ii = 0; f.ii < 0x1a; f.ii++) {
-        f.driver = teams[f.ii >> 1].race_driver[f.ii & 1];
+    for (f.i = 0; f.i < 0x1a; f.i++) {
+        f.driver = teams[f.i >> 1].race_driver[f.i & 1];
         if (f.driver >= 0) {
             if ((page_choice_2 - 2 + 0) == f.count) {
                 f.color = 100;

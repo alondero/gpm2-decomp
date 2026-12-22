@@ -15,7 +15,7 @@ extern unsigned int app_instance;
 int FUN_0042cc20(void);
 int show_career_options_page(void);
 int FUN_00444910(void);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int FUN_004a3d60(void);
 int FUN_004ab610(void);
 int finish_career(void);

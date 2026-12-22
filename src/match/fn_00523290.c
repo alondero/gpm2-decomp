@@ -10,12 +10,12 @@ __declspec(dllimport) int __stdcall ModifyMenuA(int, int, int, int, int);
 
 void FUN_00523290()
 {
-    int pp;
+    int menu_8;
     int mm;
-    int jj;
+    int text;
 
-    pp = GetSystemMenu(main_window, 0);
+    menu_8 = GetSystemMenu(main_window, 0);
     LoadStringA(app_instance, 0x2523, text_buffer, 0xff);
-    jj = (int)text_buffer;
-    ModifyMenuA(mm, 7, 0x401, 0, jj);
+    text = (int)text_buffer;
+    ModifyMenuA(mm, 7, 0x401, 0, text);
 }

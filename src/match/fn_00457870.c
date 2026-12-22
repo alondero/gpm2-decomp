@@ -10,29 +10,29 @@ extern char text_buffer;
 extern char text_colour;
 extern int page_button_pictures;
 extern int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
-int draw_page_background(char param_1);
-int FUN_00454370(int param_1);
-int FUN_004548b0(int param_1, int param_2);
-int FUN_00454a30(int param_1, int param_2, int param_3);
-int FUN_00454f30(int param_1);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int FUN_00409670(int param_1, int x, int y, int width, int height, int param_6, int param_7);
+int draw_page_background(char background);
+int FUN_00454370(int redraw);
+int FUN_004548b0(int param_1, int redraw);
+int FUN_00454a30(int param_1, int param_2, int redraw);
+int FUN_00454f30(int component);
 int FUN_004654a0(void);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 
 void draw_externals_page(void)
 {
     struct frame {
         int ccccc;
         int cccc;
-        int cc;
-        int ss;
-        int ff;
-        int vv;
+        int text;
+        int text_2;
+        int text_3;
+        int text_4;
         int hidden_10;
-        int local_10;
+        int i;
         int ybase;
         int hidden_4;
     } f;
@@ -45,30 +45,30 @@ void draw_externals_page(void)
     FUN_004548b0(0xffffffff, 0);
     FUN_00454a30(0, 6, 0);
     if (page_context == 6) {
-        for (f.local_10 = 0; f.local_10 < 8; f.local_10 = f.local_10 + 1) {
-            if (f.local_10 + 0xb != 0x10) {
-                FUN_00409670(f.local_10 * 2 + 1, page_controls[f.local_10 + 5].left,
-                    page_controls[f.local_10 + 5].top, 0x3c, 0x2c, page_button_pictures,
+        for (f.i = 0; f.i < 8; f.i = f.i + 1) {
+            if (f.i + 0xb != 0x10) {
+                FUN_00409670(f.i * 2 + 1, page_controls[f.i + 5].left,
+                    page_controls[f.i + 5].top, 0x3c, 0x2c, page_button_pictures,
                     0x700);
             }
         }
     }
-    for (f.local_10 = 0; f.local_10 < 8; f.local_10 = f.local_10 + 1) {
-        FUN_00454f30(f.local_10 + 0xb);
+    for (f.i = 0; f.i < 8; f.i = f.i + 1) {
+        FUN_00454f30(f.i + 0xb);
     }
     text_colour = 0xb;
     LoadStringA(app_instance, 0x19f0, &text_buffer, 0xff);
-    f.vv = (int)&text_buffer;
-    draw_text(f.vv, 0xf, 0x60, 0);
+    f.text_4 = (int)&text_buffer;
+    draw_text(f.text_4, 0xf, 0x60, 0);
     LoadStringA(app_instance, 0x19f1, &text_buffer, 0xff);
-    f.ff = (int)&text_buffer;
-    draw_centred_text(f.ff, 0x5a, f.ybase + 0xf0, 0);
+    f.text_3 = (int)&text_buffer;
+    draw_centred_text(f.text_3, 0x5a, f.ybase + 0xf0, 0);
     LoadStringA(app_instance, 0x19f2, &text_buffer, 0xff);
-    f.ss = (int)&text_buffer;
-    draw_centred_text(f.ss, 0x5a, f.ybase + 0x12a, 0);
+    f.text_2 = (int)&text_buffer;
+    draw_centred_text(f.text_2, 0x5a, f.ybase + 0x12a, 0);
     LoadStringA(app_instance, 0x19f3, &text_buffer, 0xff);
-    f.cc = (int)&text_buffer;
-    draw_centred_text(f.cc, 0x5a, f.ybase + 0x14a, 0);
+    f.text = (int)&text_buffer;
+    draw_centred_text(f.text, 0x5a, f.ybase + 0x14a, 0);
     LoadStringA(app_instance, 0x19f4, &text_buffer, 0xff);
     f.cccc = (int)&text_buffer;
     draw_text(f.cccc, 0xf, f.ybase + 0x102, 0);

@@ -11,7 +11,7 @@
 int strcpy();
 int strlen();
 
-unsigned int FUN_004adac0(HFILE param_1, int param_2, int param_3)
+unsigned int FUN_004adac0(HFILE file, int param_2, int param_3)
 {
     struct {
         char text[52];
@@ -20,11 +20,11 @@ unsigned int FUN_004adac0(HFILE param_1, int param_2, int param_3)
 
     while (param_3-- > 0) {
         frame.len = (short)(strlen(*(char **)(param_2 + param_3 * 4)) + 1);
-        if (_lwrite(param_1, (LPCCH)&frame.len, 2) == 0xffffffff) {
+        if (_lwrite(file, (LPCCH)&frame.len, 2) == 0xffffffff) {
             return 0;
         }
         strcpy(frame.text, *(char **)(param_2 + param_3 * 4));
-        if (_lwrite(param_1, frame.text, (int)frame.len) == 0xffffffff) {
+        if (_lwrite(file, frame.text, (int)frame.len) == 0xffffffff) {
             return 0;
         }
     }

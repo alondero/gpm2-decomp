@@ -11,29 +11,29 @@
 extern char DAT_005be7c0;
 extern short DAT_005beb80;
 extern char s_records_dat_0071abd4[];
-unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3);
+unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
 unsigned int FUN_004e5610();
 int memmove();
 int qsort();
 
-void FUN_004e5540(int param_1)
+void FUN_004e5540(int data)
 {
     int index;
 
-    if ((int)(&DAT_005be7c0 + 0) + 0x384 != param_1) {
-        memmove((int)(&DAT_005be7c0 + 0) + 0x384, param_1, 0x3c);
+    if ((int)(&DAT_005be7c0 + 0) + 0x384 != data) {
+        memmove((int)(&DAT_005be7c0 + 0) + 0x384, data, 0x3c);
     }
     qsort(&DAT_005be7c0, 0x10, 0x3c, FUN_004e5610);
-    param_1 = (int)&DAT_005be7c0;
+    data = (int)&DAT_005be7c0;
     for (index = 0; index < 0xf; index = index + 1) {
-        if ((unsigned int)(unsigned char)*(char *)(param_1 + 0x3a) != 0) {
-            *(char *)(param_1 + 0x3a) = 0;
+        if ((unsigned int)(unsigned char)*(char *)(data + 0x3a) != 0) {
+            *(char *)(data + 0x3a) = 0;
             if ((int)DAT_005beb80 < 0xf) {
                 ++DAT_005beb80;
             }
         }
         else {
-            param_1 = param_1 + 0x3c;
+            data = data + 0x3c;
         }
     }
     save_file(s_records_dat_0071abd4, &DAT_005be7c0, 0x3c2);

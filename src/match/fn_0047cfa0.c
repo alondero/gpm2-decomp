@@ -1,19 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047cfa0.
 
+#include "control.h"
 #include "window.h"
 #include "team.h"
 
 extern int DAT_0067dc3c;
 extern int DAT_00690a00;
-extern char DAT_00692f9c[];
 extern int DAT_006973c0;
 extern int page_choice_3;
 extern char unsaved_changes;
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
-extern char DAT_006e574c[];
 extern char title_buffer[];
 extern char ui_mode;
 extern int main_window;
@@ -44,15 +43,15 @@ void merchandise_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_24;
-        int local_20;
+        int text;
+        int title;
         int local_1c;
         int local_18;
         int local_14;
-        int local_10;
+        int control_value;
         char local_c;
         char pad_1[3];
-        int local_8;
+        int amount;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -72,12 +71,12 @@ void merchandise_page_action(void)
         return;
     default:
         if (ui_mode == 0xa) {
-            _f.local_10 = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_10 = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        if (_f.local_10 >= 0x64) {
+        if (_f.control_value >= 0x64) {
             icon_bar_action();
             return;
         }
@@ -120,10 +119,10 @@ void merchandise_page_action(void)
             if (_f.local_18 != 0) {
                 _f.local_4 = page_choice_3;
                 if (ui_mode == 0xa) {
-                    page_choice_3 = *(int *)(DAT_006e574c + (panel_control << 6));
+                    page_choice_3 = panel_controls[panel_control].value;
                 }
                 else {
-                    page_choice_3 = *(int *)(DAT_00692f9c + (active_control << 6));
+                    page_choice_3 = page_controls[active_control].value;
                 }
                 FUN_0047ccf0(_f.local_4, 0, 1);
                 FUN_0047ccf0(page_choice_3, 1, 1);
@@ -144,15 +143,15 @@ void merchandise_page_action(void)
                     if (teams[player_team].goods_state[page_choice_3] != 0xff) {
                         FUN_0047d490(1);
                         LoadStringA(app_instance, 0x18c8, (int)title_buffer, 0xff);
-                        _f.local_20 = (int)title_buffer;
+                        _f.title = (int)title_buffer;
                         LoadStringA(app_instance, 0x18c7, (int)text_buffer, 0xff);
-                        _f.local_24 = (int)text_buffer;
-                        show_message(main_window, _f.local_24, _f.local_20, 0);
+                        _f.text = (int)text_buffer;
+                        show_message(main_window, _f.text, _f.title, 0);
                     }
                     else {
                         _f.local_c = *(char *)(DAT_00718240 + page_choice_3);
-                        _f.local_8 = FUN_0047d350(player_team, page_choice_3, (unsigned char)_f.local_c);
-                        if (FUN_0047da40(player_team, page_choice_3, _f.local_8, _f.local_c) != 0) {
+                        _f.amount = FUN_0047d350(player_team, page_choice_3, (unsigned char)_f.local_c);
+                        if (FUN_0047da40(player_team, page_choice_3, _f.amount, _f.local_c) != 0) {
                             unsaved_changes = 1;
                             FUN_0047ccf0(page_choice_3, 1, 1);
                             FUN_0047c780();

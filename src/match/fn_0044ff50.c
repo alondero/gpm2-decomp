@@ -5,13 +5,13 @@
 
 extern int control_count;
 
-int find_control(int param_1)
+int find_control(int value)
 {
-    int local_8;
+    int control;
 
-    for (local_8 = 0; local_8 < control_count; local_8 = local_8 + 1) {
-        if (page_controls[local_8].value == param_1) {
-            return local_8;
+    for (control = 0; control < control_count; control = control + 1) {
+        if (page_controls[control].value == value) {
+            return control;
         }
     }
     return -1;

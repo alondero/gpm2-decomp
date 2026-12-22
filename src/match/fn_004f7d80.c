@@ -34,41 +34,41 @@ extern int control_count;
 extern int active_control;
 int memcpy();
 
-void store_window(int param_1, unsigned int param_2)
+void store_window(int window, unsigned int handle)
 {
-    if (param_1 == 0) {
-        windows[param_1].handle = main_window;
-        windows[param_1].framebuffer = DAT_0058aa10;
-        windows[param_1].saved_screen = DAT_006b75ec;
-        windows[param_1].memory_dc = DAT_006dfa20;
+    if (window == 0) {
+        windows[window].handle = main_window;
+        windows[window].framebuffer = DAT_0058aa10;
+        windows[window].saved_screen = DAT_006b75ec;
+        windows[window].memory_dc = DAT_006dfa20;
     }
     else {
-        windows[param_1].handle = param_2;
-        windows[param_1].memory_dc = memory_dc;
-        windows[param_1].framebuffer = framebuffer;
-        windows[param_1].saved_screen = saved_screen;
+        windows[window].handle = handle;
+        windows[window].memory_dc = memory_dc;
+        windows[window].framebuffer = framebuffer;
+        windows[window].saved_screen = saved_screen;
     }
-    windows[param_1].in_use = 1;
-    windows[param_1].page_right_click = DAT_006909fc;
-    windows[param_1].page_after_draw = DAT_006b741c;
-    windows[param_1].page_draw = DAT_00695f00;
-    windows[param_1].page_handler = DAT_00695f04;
-    windows[param_1].page_key_handler = DAT_00695f08;
-    windows[param_1].panel_draw = DAT_006be6f0;
-    windows[param_1].panel_handler = DAT_006be6f4;
-    windows[param_1].field_34 = DAT_006be6f8;
-    windows[param_1].control_count = control_count;
-    windows[param_1].focused_control = DAT_00695f14;
-    windows[param_1].active_control = active_control;
-    windows[param_1].page_flags = DAT_00690a00;
-    windows[param_1].page_event = DAT_006973c0;
-    windows[param_1].page_x = DAT_00695f10;
-    windows[param_1].page_y = DAT_00695f18;
-    windows[param_1].page_width = DAT_00690a08;
-    windows[param_1].page_height = DAT_00695ef0;
-    windows[param_1].ui_mode = (int)ui_mode;
-    memcpy((int)(windows[param_1].controls), (int)&page_controls[0], 0x2f80);
-    memcpy((int)(windows[param_1].field_2fdc), (int)&DAT_00692f30, 0x32);
-    memcpy((int)(windows[param_1].text), (int)&page_text, 0x251c);
-    windows[param_1].field_552a = DAT_00692f6c;
+    windows[window].in_use = 1;
+    windows[window].page_right_click = DAT_006909fc;
+    windows[window].page_after_draw = DAT_006b741c;
+    windows[window].page_draw = DAT_00695f00;
+    windows[window].page_handler = DAT_00695f04;
+    windows[window].page_key_handler = DAT_00695f08;
+    windows[window].panel_draw = DAT_006be6f0;
+    windows[window].panel_handler = DAT_006be6f4;
+    windows[window].field_34 = DAT_006be6f8;
+    windows[window].control_count = control_count;
+    windows[window].focused_control = DAT_00695f14;
+    windows[window].active_control = active_control;
+    windows[window].page_flags = DAT_00690a00;
+    windows[window].page_event = DAT_006973c0;
+    windows[window].page_x = DAT_00695f10;
+    windows[window].page_y = DAT_00695f18;
+    windows[window].page_width = DAT_00690a08;
+    windows[window].page_height = DAT_00695ef0;
+    windows[window].ui_mode = (int)ui_mode;
+    memcpy((int)(windows[window].controls), (int)&page_controls[0], 0x2f80);
+    memcpy((int)(windows[window].field_2fdc), (int)&DAT_00692f30, 0x32);
+    memcpy((int)(windows[window].text), (int)&page_text, 0x251c);
+    windows[window].field_552a = DAT_00692f6c;
 }

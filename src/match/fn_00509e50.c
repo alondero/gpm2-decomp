@@ -10,17 +10,17 @@ __declspec(dllimport) int __stdcall LoadCursorA(int, int);
 __declspec(dllimport) int __stdcall SetClassLongA(int, int, int);
 __declspec(dllimport) int __stdcall SetCursor(int);
 
-int set_cursor(int param_1)
+int set_cursor(int cursor_id)
 {
     union wordhandle pp;
-    int mm;
+    int result;
 
     ShowCursor(0);
-    mm = GetClassLongA(main_window, -0xc);
-    DestroyCursor(mm);
-    pp.w = LoadCursorA(0, param_1);
+    result = GetClassLongA(main_window, -0xc);
+    DestroyCursor(result);
+    pp.w = LoadCursorA(0, cursor_id);
     SetClassLongA(main_window, -0xc, pp.h & 0xffff);
-    mm = SetCursor(pp.h);
+    result = SetCursor(pp.h);
     ShowCursor(1);
-    return mm;
+    return result;
 }

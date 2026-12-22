@@ -12,21 +12,21 @@ extern unsigned char DAT_00715008;
 int strcat();
 int strcpy();
 
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3)
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size)
 {
-    char local_6c [100];
-    HFILE local_8;
+    char the_name [100];
+    HFILE file;
 
-    local_8 = _lopen(param_1, 0);
-    if (local_8 == -1) {
-        strcpy(local_6c, &DAT_00715008);
-        strcat(local_6c, param_1);
-        local_8 = _lopen(local_6c, 0);
-        if (local_8 == -1) {
+    file = _lopen(name, 0);
+    if (file == -1) {
+        strcpy(the_name, &DAT_00715008);
+        strcat(the_name, name);
+        file = _lopen(the_name, 0);
+        if (file == -1) {
             return 0;
         }
     }
-    _lread(local_8, param_2, param_3);
-    _lclose(local_8);
+    _lread(file, buffer, size);
+    _lclose(file);
     return 1;
 }

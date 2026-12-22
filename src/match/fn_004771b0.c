@@ -18,35 +18,35 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-unsigned int change_cash(int param_1, int param_2);
-int advance_game(char param_1);
-int draw_team_bar(int param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int change_cash(int team, int amount);
+int advance_game(char key);
+int draw_team_bar(int redraw);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int icon_bar_action(void);
-int add_to_ledger(int param_1, int param_2, int param_3);
+int add_to_ledger(int team, int item, int amount);
 int FUN_004757b0(void);
 int FUN_00477030(void);
-unsigned int FUN_004777f0(int param_1, int param_2);
+unsigned int FUN_004777f0(int team, int other_team);
 int show_research_menu_page(void);
-unsigned char * money_text(unsigned int param_1);
+unsigned char * money_text(unsigned int amount);
 int sprintf();
 
 void acquire_technology_page_action(void)
 {
     struct frame {
-        char *pcVar12;
-        char *pcVar11;
-        char *pcVar10;
-        char *pcVar9;
-        char *pcVar8;
-        char *pcVar7;
-        char *pcVar6;
-        char *pcVar5;
-        char *pcVar4;
-        char *pcVar3;
-        char *pcVar2;
-        char *pcVar1;
+        char *text_2;
+        char *title;
+        char *text_3;
+        char *title_2;
+        char *text_4;
+        char *title_3;
+        char *title_4;
+        char *format;
+        char *text_5;
+        char *title_5;
+        char *text_6;
+        char *title_6;
         char text[200];
     } f;
 
@@ -57,27 +57,27 @@ void acquire_technology_page_action(void)
     case 1:
         if (page_choice_1 == -1) {
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            f.pcVar1 = &title_buffer;
+            f.title_6 = &title_buffer;
             LoadStringA(app_instance, 0x1edf, &text_buffer, 0xff);
-            f.pcVar2 = &text_buffer;
-            show_message(main_window, f.pcVar2, f.pcVar1, 0);
+            f.text_6 = &text_buffer;
+            show_message(main_window, f.text_6, f.title_6, 0);
         }
         else if (0 < (int)(unsigned int)teams[player_team].field_0e0) {
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            f.pcVar3 = &title_buffer;
+            f.title_5 = &title_buffer;
             LoadStringA(app_instance, 0x1edd, &text_buffer, 0xff);
-            f.pcVar4 = &text_buffer;
-            show_message(main_window, f.pcVar4, f.pcVar3, 0);
+            f.text_5 = &text_buffer;
+            show_message(main_window, f.text_5, f.title_5, 0);
         }
         else {
             LoadStringA(app_instance, 0x1ee0, &text_buffer, 0xff);
-            f.pcVar5 = &text_buffer;
-            sprintf(f.text, f.pcVar5,
+            f.format = &text_buffer;
+            sprintf(f.text, f.format,
                 &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
                 money_text((6 - (unsigned int)teams[page_choice_1].security_adviser) * 10000));
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            f.pcVar6 = &title_buffer;
-            if (show_message(main_window, f.text, f.pcVar6, 4) == 6) {
+            f.title_4 = &title_buffer;
+            if (show_message(main_window, f.text, f.title_4, 4) == 6) {
                 add_to_ledger((int)player_team, 0x16,
                     (6 - (unsigned int)teams[page_choice_1].security_adviser) * 10000);
                 if ((6 - (unsigned int)teams[page_choice_1].security_adviser) * 10000 <
@@ -86,30 +86,30 @@ void acquire_technology_page_action(void)
                         (6 - (unsigned int)teams[page_choice_1].security_adviser) * -10000);
                     if (FUN_004777f0((int)player_team, page_choice_1) == 0) {
                         LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-                        f.pcVar7 = &title_buffer;
+                        f.title_3 = &title_buffer;
                         LoadStringA(app_instance, 0x1ee1, &text_buffer, 0xff);
-                        f.pcVar8 = &text_buffer;
-                        show_message(main_window, f.pcVar8, f.pcVar7, 0);
+                        f.text_4 = &text_buffer;
+                        show_message(main_window, f.text_4, f.title_3, 0);
                         teams[player_team].enquiries =
                             teams[player_team].enquiries |
                             1 << (unsigned char)page_choice_1;
                     }
                     else {
                         LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-                        f.pcVar9 = &title_buffer;
+                        f.title_2 = &title_buffer;
                         LoadStringA(app_instance, 0x25ee, &text_buffer, 0xff);
-                        f.pcVar10 = &text_buffer;
-                        show_message(main_window, f.pcVar10, f.pcVar9, 0);
+                        f.text_3 = &text_buffer;
+                        show_message(main_window, f.text_3, f.title_2, 0);
                         show_research_menu_page();
                         return;
                     }
                 }
                 else {
                     LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-                    f.pcVar11 = &title_buffer;
+                    f.title = &title_buffer;
                     LoadStringA(app_instance, 0x3b6a, &text_buffer, 0xff);
-                    f.pcVar12 = &text_buffer;
-                    show_message(main_window, f.pcVar12, f.pcVar11, 0);
+                    f.text_2 = &text_buffer;
+                    show_message(main_window, f.text_2, f.title, 0);
                 }
                 draw_team_bar(1);
             }

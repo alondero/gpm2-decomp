@@ -6,7 +6,7 @@ extern char s__c__ld_00717dc8[];
 int sprintf();
 int strcpy();
 
-void FUN_00474e00(int param_1, char *param_2)
+void FUN_00474e00(int param_1, char *text)
 {
     struct {
         char currency;
@@ -22,5 +22,5 @@ void FUN_00474e00(int param_1, char *param_2)
         local_38.currency = 'Y';
     }
     sprintf(local_38.buffer, s__c__ld_00717dc8, (int)local_38.currency, param_1);
-    strcpy(param_2, local_38.buffer);
+    strcpy(text, local_38.buffer);
 }

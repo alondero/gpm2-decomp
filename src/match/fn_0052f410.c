@@ -22,32 +22,32 @@ extern char text_buffer;
 extern char title_buffer;
 extern int main_window;
 extern int app_instance;
-unsigned char * driver_name(int param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int FUN_0044d6d0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int trim_name(int param_1, int param_2);
-int update_race_panel(unsigned int param_1, unsigned int param_2);
-int FUN_00484bc0(int param_1);
+unsigned char * driver_name(int driver);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+unsigned int FUN_0044d6d0(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
+int trim_name(int name, int trimmed);
+int update_race_panel(unsigned int mask, unsigned int now);
+int FUN_00484bc0(int car);
 int start_race_clock(void);
-int FUN_00489aa0(unsigned int param_1, int param_2);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int FUN_00489aa0(unsigned int seat, int team);
+int restore_area(int x, int y, int width, int height);
 int FUN_004a1850(void);
-int store_window(int param_1, unsigned int param_2);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
-unsigned int FUN_0052fb30(int param_1, UINT param_2);
-int FUN_00531b40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int send_race_action(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int store_window(int window, unsigned int handle);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int FUN_0052fb30(int car, UINT string_id);
+int FUN_00531b40(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
+int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 int sprintf();
 int strcpy();
 
 void FUN_0052f410(void)
 {
     struct {
-        int ss;
-        int cc;
-        int ff;
-        int vv;
-        int ii;
+        int title;
+        int title_2;
+        int format;
+        int text_2;
+        int text_3;
         int cccc;
         int sprite;
         char name[52];
@@ -77,29 +77,29 @@ void FUN_0052f410(void)
                 }
                 else if (session_type == 2) {
                     LoadStringA(app_instance, 0x240e, &text_buffer, 0xff);
-                    frame.ii = (int)&text_buffer;
-                    strcpy(frame.message, frame.ii);
+                    frame.text_3 = (int)&text_buffer;
+                    strcpy(frame.message, frame.text_3);
                 }
                 else {
                     LoadStringA(app_instance, 0x2410, &text_buffer, 0xff);
-                    frame.vv = (int)&text_buffer;
-                    strcpy(frame.message, frame.vv);
+                    frame.text_2 = (int)&text_buffer;
+                    strcpy(frame.message, frame.text_2);
                 }
                 trim_name((int)driver_name((int)cars[focus_car].driver), (int)frame.name);
                 LoadStringA(app_instance, 0x1bf5, &text_buffer, 0xff);
-                frame.ff = (int)&text_buffer;
-                sprintf(frame.text, frame.ff, frame.name, frame.message);
+                frame.format = (int)&text_buffer;
+                sprintf(frame.text, frame.format, frame.name, frame.message);
                 if ((network_mode != 0) && (network_player == 0) &&
                     (cars[focus_car].team != network_player)) {
                     LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
-                    frame.cc = (int)&title_buffer;
+                    frame.title_2 = (int)&title_buffer;
                     FUN_00531b40((int)cars[focus_car].team, main_window,
-                        frame.text, frame.cc, 0);
+                        frame.text, frame.title_2, 0);
                 }
                 else {
                     LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
-                    frame.ss = (int)&title_buffer;
-                    FUN_0044d6d0(main_window, frame.text, frame.ss, 0);
+                    frame.title = (int)&title_buffer;
+                    FUN_0044d6d0(main_window, frame.text, frame.title, 0);
                 }
             }
             else if ((cars[focus_car].state == 0x8d) &&

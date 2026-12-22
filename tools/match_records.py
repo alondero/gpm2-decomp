@@ -222,11 +222,29 @@ class Finder:
             return words[0], size if array else 1, not array, array
         return None
 
+    def shift(self, first, last):
+        """(place of the <<, constant) when items[first:last] is anything shifted left by a constant."""
+        index, found = first, None
+        while index < last:
+            word = self.items[index][1]
+            if word in OPEN:
+                index = self.partner[index]
+            elif word == "<<" and found is None:
+                found = index
+            elif word in BREAKS:
+                return None
+            index += 1
+        value = number(self.source(found + 1, last)) if found not in (None, first) and found + 1 < last else None
+        return (found, value) if value is not None and 0 <= value < 16 else None
+
     def add(self, total, first, last, sign, scale):
         """Add items[first:last] * sign * scale to the sum. False when it cannot be read."""
         first, last = self.unwrap(first, last)
         if first >= last:
             return False
+        shift = self.shift(first, last)
+        if shift:
+            return self.add(total, first, shift[0], sign, scale << shift[1])
         terms = split_terms(self.items, self.partner, first, last)
         if terms is None:
             return False

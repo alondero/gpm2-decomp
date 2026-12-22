@@ -3,23 +3,23 @@
 
 extern char DAT_0069eea0;
 extern short player_team;
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
+int restore_area(int x, int y, int width, int height);
 
-void FUN_00475ec0(int param_1, int param_2, int param_3)
+void FUN_00475ec0(int param_1, int role, int param_3)
 {
-    unsigned int iVar1;
-    int kk;
-    kk = 0x82;
+    unsigned int y;
+    int x;
+    x = 0x82;
 
-    iVar1 = param_2 * 0x14 + 0x82;
-    restore_area(kk, iVar1, 100, 0x10);
-    restore_area(kk + 0xa0, iVar1, 0x28, 0x10);
-    draw_bar(kk, iVar1, 100, 0x10,
-        (int)*(short *)(&DAT_0069eea0 + (player_team * 0xe78 + param_1 * 2) + param_2 * 0x18),
+    y = role * 0x14 + 0x82;
+    restore_area(x, y, 100, 0x10);
+    restore_area(x + 0xa0, y, 0x28, 0x10);
+    draw_bar(x, y, 100, 0x10,
+        (int)*(short *)(&DAT_0069eea0 + (player_team * 0xe78 + param_1 * 2) + role * 0x18),
         100, 0);
     if ((param_3 & 2) != 0) {
-        refresh_area(kk, iVar1, kk + 0xc8, iVar1 + 0x10);
+        refresh_area(x, y, x + 0xc8, y + 0x10);
     }
 }

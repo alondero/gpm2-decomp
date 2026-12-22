@@ -14,19 +14,19 @@ int no_key_action(void);
 int ignore_key(void);
 int draw_team_drivers_page(void);
 int team_drivers_page_action(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
 
 void show_team_drivers_page(void)
 {
-    int pp;
-    int mm;
-    int jj;
-    int ww;
-    int gg;
-    int tt;
+    int label_2;
+    int label_3;
+    int label_4;
+    int the_label;
+    int label_5;
+    int label;
 
     if (page_context == 10) {
         open_page(draw_team_drivers_page, team_drivers_page_action, no_key_action);
@@ -35,23 +35,23 @@ void show_team_drivers_page(void)
         open_page(draw_team_drivers_page, team_drivers_page_action, ignore_key);
     }
     LoadStringA(app_instance, 0x18e2, &text_buffer, 0xff);
-    pp = (int)&text_buffer;
-    add_control(0, pp, 0x154, 0x1a9, 3, 0x6e, 1, 0, 0);
+    label_2 = (int)&text_buffer;
+    add_control(0, label_2, 0x154, 0x1a9, 3, 0x6e, 1, 0, 0);
     LoadStringA(app_instance, 0x18e3, &text_buffer, 0xff);
-    mm = (int)&text_buffer;
-    add_control(0, mm, 0x1c2, 0x1a9, 3, 0x6c, 1, 0, 0);
+    label_3 = (int)&text_buffer;
+    add_control(0, label_3, 0x1c2, 0x1a9, 3, 0x6c, 1, 0, 0);
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    jj = (int)&text_buffer;
-    add_control(0, jj, 0x230, 0x1a9, 2, 0x6f, 1, 0, 0);
+    label_4 = (int)&text_buffer;
+    add_control(0, label_4, 0x230, 0x1a9, 2, 0x6f, 1, 0, 0);
     LoadStringA(app_instance, 0xcb, &text_buffer, 0xff);
-    gg = (int)&text_buffer;
-    add_control(0, gg, 5, 0x183, 3, 0x31, 0, 0, 0);
+    label_5 = (int)&text_buffer;
+    add_control(0, label_5, 5, 0x183, 3, 0x31, 0, 0, 0);
     LoadStringA(app_instance, 0xcb, &text_buffer, 0xff);
-    ww = (int)&text_buffer;
-    add_control(0, ww, 0xdd, 0x183, 3, 0x32, 0, 0, 0);
+    the_label = (int)&text_buffer;
+    add_control(0, the_label, 0xdd, 0x183, 3, 0x32, 0, 0, 0);
     LoadStringA(app_instance, 0xcb, &text_buffer, 0xff);
-    tt = (int)&text_buffer;
-    add_control(0, tt, 0x1b0, 0x183, 3, 0x33, 0, 0, 0);
+    label = (int)&text_buffer;
+    add_control(0, label, 0x1b0, 0x183, 3, 0x33, 0, 0, 0);
     if (player_team != page_subject) {
         disable_control(control_count - 3);
         disable_control(control_count - 2);

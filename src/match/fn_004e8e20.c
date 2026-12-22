@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e8e20.
 
+#include "control.h"
+
 extern short page_context;
-extern char DAT_00692f9c[];
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int team_bar_shown;
@@ -23,8 +23,8 @@ void championship_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_8;
-        int local_4;
+        int control_value;
+        int control_value_2;
     } _f;
 #pragma pack(pop)
 
@@ -49,12 +49,12 @@ void championship_page_action(void)
         return;
     case 2:
         if (ui_mode == 0xa) {
-            _f.local_4 = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value_2 = panel_controls[panel_control].value;
         }
         else {
-            _f.local_4 = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value_2 = page_controls[active_control].value;
         }
-        if (_f.local_4 > 0x64) {
+        if (_f.control_value_2 > 0x64) {
             icon_bar_action();
             return;
         }
@@ -73,12 +73,12 @@ void championship_page_action(void)
         return;
     case 3:
         if (ui_mode == 0xa) {
-            _f.local_8 = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_8 = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        if (_f.local_8 > 0x64) {
+        if (_f.control_value > 0x64) {
             icon_bar_action();
             return;
         }

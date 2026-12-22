@@ -16,41 +16,41 @@ extern unsigned char DAT_0071b320;
 extern unsigned int current_window;
 extern char s_GPM_2_0071b318[];
 int FUN_004013c0(void);
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 HDC FUN_0044dfc0(void);
-int FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4);
-unsigned int FUN_004f4bd0(int param_1, unsigned int param_2, int *param_3, unsigned char param_4, LPCSTR param_5, unsigned int param_6);
-int activate_window(int param_1);
-int destroy_window(int param_1);
-int store_window(int param_1, unsigned int param_2);
-int restore_window(int param_1);
+int start_page(unsigned int draw, unsigned int handler, unsigned int key_handler, int stop_timer);
+unsigned int FUN_004f4bd0(int window, unsigned int kind, int *place, unsigned char flags, LPCSTR title, unsigned int draw);
+int activate_window(int window);
+int destroy_window(int window);
+int store_window(int window, unsigned int handle);
+int restore_window(int window);
 int FUN_004f8570(void);
 int FUN_004f8620(void);
 int __stdcall WinGGetDIBPointer(int, int);
 
 unsigned int
-open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5,
-    unsigned int param_6, unsigned int param_7)
+open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw,
+    unsigned int handler, unsigned int key_handler)
 {
 #pragma pack(push, 1)
     struct {
         int local_448;
-        int local_444;
+        int window;
         unsigned char local_440 [1064];
-        int local_18;
-        HDC local_14;
+        int other_window;
+        HDC dc;
         int local_10;
-        HGDIOBJ local_c;
-        int local_8;
+        HGDIOBJ old_object;
+        int window_3;
     } _f;
 #pragma pack(pop)
 
-    _f.local_444 = 0;
+    _f.window = 0;
     _f.local_10 = 1;
-    _f.local_8 = current_window;
-    for (; _f.local_444 < 7; _f.local_444 = _f.local_444 + 1) {
-        if (windows[_f.local_444].in_use == 0) {
-            current_window = _f.local_444;
+    _f.window_3 = current_window;
+    for (; _f.window < 7; _f.window = _f.window + 1) {
+        if (windows[_f.window].in_use == 0) {
+            current_window = _f.window;
             _f.local_10 = 0;
             break;
         }
@@ -58,46 +58,46 @@ open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param
     if (_f.local_10 != 0) {
         return 0;
     }
-    _f.local_18 = current_window;
-    for (_f.local_444 = 0; _f.local_444 < 7; _f.local_444 = _f.local_444 + 1) {
-        if ((windows[_f.local_444].in_use != 0) &&
-            (windows[_f.local_444].kind == param_1)) {
-            current_window = _f.local_444;
-            activate_window(_f.local_444);
+    _f.other_window = current_window;
+    for (_f.window = 0; _f.window < 7; _f.window = _f.window + 1) {
+        if ((windows[_f.window].in_use != 0) &&
+            (windows[_f.window].kind == kind)) {
+            current_window = _f.window;
+            activate_window(_f.window);
             return 0;
         }
     }
     if (current_window == 0) {
         return 0;
     }
-    _f.local_14 = (HDC)FUN_0044dfc0();
-    _f.local_c = SelectObject(_f.local_14, DAT_00717604);
-    SelectObject(_f.local_14, _f.local_c);
-    use_palette(_f.local_14, palette, 0);
+    _f.dc = (HDC)FUN_0044dfc0();
+    _f.old_object = SelectObject(_f.dc, DAT_00717604);
+    SelectObject(_f.dc, _f.old_object);
+    use_palette(_f.dc, palette, 0);
     window_handle = 0;
-    memory_dc = _f.local_14;
-    framebuffer = WinGGetDIBPointer(_f.local_c, _f.local_440);
-    if ((param_4 & 4) != 0) {
-        FUN_0044e120(param_5, param_6, param_7, 0);
+    memory_dc = _f.dc;
+    framebuffer = WinGGetDIBPointer(_f.old_object, _f.local_440);
+    if ((flags & 4) != 0) {
+        start_page(draw, handler, key_handler, 0);
     }
     store_window(current_window, 0);
-    if (param_3 == (char *)0x0) {
-        param_3 = s_GPM_2_0071b318;
+    if (title == (char *)0x0) {
+        title = s_GPM_2_0071b318;
     }
-    if ((param_4 & 4) != 0) {
-        _f.local_448 = FUN_004f4bd0(current_window, param_1, param_2, param_4, param_3, (void *)FUN_004f8570,
+    if ((flags & 4) != 0) {
+        _f.local_448 = FUN_004f4bd0(current_window, kind, place, flags, title, (void *)FUN_004f8570,
             (void *)FUN_004f8620);
     }
-    else if ((param_4 & 2) != 0) {
-        _f.local_448 = FUN_004f4bd0(current_window, param_1, param_2, param_4, param_3, param_5, param_6);
+    else if ((flags & 2) != 0) {
+        _f.local_448 = FUN_004f4bd0(current_window, kind, place, flags, title, draw, handler);
     }
-    windows[current_window].kind = param_1;
-    *(HDC *)((int)&windows[current_window].memory_dc) = _f.local_14;
+    windows[current_window].kind = kind;
+    *(HDC *)((int)&windows[current_window].memory_dc) = _f.dc;
     windows[current_window].handle = _f.local_448;
     windows[current_window].framebuffer = framebuffer;
-    windows[current_window].flags = param_4;
-    windows[current_window].previous = _f.local_8;
-    if ((param_4 & 4) != 0) {
+    windows[current_window].flags = flags;
+    windows[current_window].previous = _f.window_3;
+    if ((flags & 4) != 0) {
         windows[current_window].control_count = 1;
     }
     else {
@@ -111,7 +111,7 @@ open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param
         (windows[current_window].framebuffer != 0) &&
         (windows[current_window].saved_screen != 0)) {
         restore_window(current_window);
-        if ((param_4 & 0x100) != 0) {
+        if ((flags & 0x100) != 0) {
             DAT_0071b320 = 0;
         }
         else {

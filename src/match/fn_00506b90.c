@@ -15,15 +15,15 @@ int send_packet();
 void FUN_00506b90(int a, int flags, int source, int mode)
 {
     struct {
-        int pp;
+        int i;
         int type;
     } s;
 
     DAT_0055d5b0 = mode;
     DAT_0055d548 = 0;
     DAT_0055d54c = 0;
-    for (s.pp = 0; s.pp < 4; s.pp++) {
-        DAT_0055d564[s.pp * 6] = 0;
+    for (s.i = 0; s.i < 4; s.i++) {
+        DAT_0055d564[s.i * 6] = 0;
     }
     *(struct Fun00506b90Copy *)DAT_0055d530 = *(struct Fun00506b90Copy *)source;
     if (mode == 0) {

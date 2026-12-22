@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-unsigned int FUN_004a1b80(int param_1, int param_2)
+unsigned int FUN_004a1b80(int car, int offset)
 {
     struct {
         short result[2];
@@ -11,36 +11,36 @@ unsigned int FUN_004a1b80(int param_1, int param_2)
         int x;
     } s;
 
-    s.x = (int)cars[param_1].x;
-    s.y = (int)cars[param_1].y;
-    switch((int)cars[param_1].heading) {
+    s.x = (int)cars[car].x;
+    s.y = (int)cars[car].y;
+    switch((int)cars[car].heading) {
     case 2:
     case 3:
-        s.y = s.y - param_2;
+        s.y = s.y - offset;
     case 0:
     case 1:
-        s.x = s.x - param_2;
+        s.x = s.x - offset;
         break;
     case 6:
     case 7:
-        s.x = s.x + param_2;
+        s.x = s.x + offset;
     case 4:
     case 5:
-        s.y = s.y - param_2;
+        s.y = s.y - offset;
         break;
     case 10:
     case 0xb:
-        s.y = s.y + param_2;
+        s.y = s.y + offset;
     case 8:
     case 9:
-        s.x = s.x + param_2;
+        s.x = s.x + offset;
         break;
     case 0xe:
     case 0xf:
-        s.x = s.x - param_2;
+        s.x = s.x - offset;
     case 0xc:
     case 0xd:
-        s.y = s.y + param_2;
+        s.y = s.y + offset;
         break;
     }
     if (s.x < 3) {

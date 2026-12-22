@@ -15,10 +15,10 @@ extern unsigned char text_colour;
 extern int app_instance;
 extern unsigned int _DAT_00645fcc;
 int draw_text();
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-unsigned char * driver_name(int param_1);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int car_number(int param_1);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+unsigned char * driver_name(int driver);
+int shade_area(int x, int y, int width, int height, int shade);
+int car_number(int car);
 int sprintf();
 
 void draw_car_details_panel(void)
@@ -31,7 +31,7 @@ void draw_car_details_panel(void)
         int height;
         int x;
         int width;
-        char local_68 [100];
+        char text [100];
     } f;
 
     f.width = 0x6e;
@@ -70,23 +70,23 @@ void draw_car_details_panel(void)
         f.x, f.y, 0);
     LoadStringA(app_instance, 0x25e6, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
-    sprintf(f.local_68, f.slot0, car_number(_DAT_00645fcc));
+    sprintf(f.text, f.slot0, car_number(_DAT_00645fcc));
     f.y = f.y + 0x10;
-    draw_text(f.local_68, f.x, f.y, 0);
+    draw_text(f.text, f.x, f.y, 0);
     if (session_type == 5) {
         if (((cars[_DAT_00645fcc].state == 0x84) ||
             (cars[_DAT_00645fcc].state == 0x85)) ||
             (cars[_DAT_00645fcc].state == 0x86)) {
             LoadStringA(app_instance, 0x3b99, &text_buffer, 0xff);
             f.slot1 = &text_buffer;
-            sprintf(f.local_68, f.slot1);
+            sprintf(f.text, f.slot1);
         }
         else {
             LoadStringA(app_instance, 0x25e7, &text_buffer, 0xff);
             f.slot2 = &text_buffer;
-            sprintf(f.local_68, f.slot2, cars[_DAT_00645fcc].position + 1);
+            sprintf(f.text, f.slot2, cars[_DAT_00645fcc].position + 1);
         }
         f.y = f.y + 0x10;
-        draw_text(f.local_68, f.x, f.y, 0);
+        draw_text(f.text, f.x, f.y, 0);
     }
 }

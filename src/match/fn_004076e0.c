@@ -3,7 +3,7 @@
 
 int FUN_00407700();
 
-void FUN_004076e0(int a1, int a2)
+void FUN_004076e0(int callback, int milliseconds)
 {
-    FUN_00407700(a1, a2, 0);
+    FUN_00407700(callback, milliseconds, 0);
 }

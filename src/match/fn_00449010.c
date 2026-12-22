@@ -23,11 +23,11 @@ extern int panel_control;
 extern unsigned int panel_event;
 extern unsigned char DAT_00716850;
 extern int active_control;
-int close_panel(int param_1);
+int close_panel(int flags);
 int FUN_004074b0(void);
-int draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
+int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int draw_drop_down_panel(void);
-int show_area(int a1, int a2, int a3, int a4);
+int show_area(int x, int y, int width, int height);
 
 void drop_down_panel_action(void)
 {

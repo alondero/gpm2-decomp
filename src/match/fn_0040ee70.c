@@ -2,15 +2,15 @@
 // Oracle function at virtual address 0x0040ee70.
 
 extern unsigned char text_colour;
-int FUN_0040eec0(int param_1, int param_2);
+int FUN_0040eec0(int param_1, int redraw);
 
 void FUN_0040ee70(void)
 {
-    int local_8;
+    int i;
 
     text_colour = 0xb;
-    for (local_8 = 0; local_8 < 0x2a; local_8 = local_8 + 1) {
-        FUN_0040eec0(local_8, 0);
+    for (i = 0; i < 0x2a; i = i + 1) {
+        FUN_0040eec0(i, 0);
     }
     text_colour = 10;
 }

@@ -4,20 +4,20 @@
 int strcpy();
 int strlen();
 
-char * trim_name(char *param_1, char *param_2)
+char * trim_name(char *name, char *trimmed)
 {
     int local_8;
 
-    local_8 = strlen(param_1) - 1;
-    strcpy(param_2, param_1);
+    local_8 = strlen(name) - 1;
+    strcpy(trimmed, name);
     while (local_8 >= 0) {
-        if (param_2[local_8] == ' ') {
-            param_2[local_8] = 0;
+        if (trimmed[local_8] == ' ') {
+            trimmed[local_8] = 0;
             local_8 = local_8 - 1;
         }
         else {
             local_8 = -1;
         }
     }
-    return param_2;
+    return trimmed;
 }

@@ -7,11 +7,11 @@ extern char DAT_00715c44;
 int load_page_picture();
 int strncmp();
 
-void load_backdrop(char *param_1, int param_2)
+void load_backdrop(char *name, int flags)
 {
-    if ((staff_kind == 0xb) && (strncmp(param_1, &DAT_00715c44, 3) != 0)) {
+    if ((staff_kind == 0xb) && (strncmp(name, &DAT_00715c44, 3) != 0)) {
         team_bar_shown = 0;
     }
-    load_page_picture(param_1, 0, 0, 0x280, 0x1cc, param_2);
+    load_page_picture(name, 0, 0, 0x280, 0x1cc, flags);
     return;
 }

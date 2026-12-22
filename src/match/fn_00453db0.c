@@ -36,20 +36,20 @@ extern char DAT_007177c8;
 extern char DAT_007177cc;
 int no_key_action(void);
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page_busy(unsigned int param_1);
-int dim_control(int param_1, int param_2);
-int disable_control(int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page_busy(unsigned int flags);
+int dim_control(int control, int redraw);
+int disable_control(int control);
 int add_icon_bar(void);
 int draw_internals_page(void);
 int internals_page_action(void);
-int show_advice_panel(int param_1);
+int show_advice_panel(int advice);
 
 void show_internals_page(void)
 {
     HCURSOR local_pad;
-    int local_c;
+    int i;
     char *hCursor;
 
     local_pad = SetCursor(LoadCursorA((HINSTANCE)0x0, (LPCSTR)0x7f02));
@@ -116,8 +116,8 @@ void show_internals_page(void)
         add_icon_bar();
     }
     else if (page_context == 6) {
-        for (local_c = 0; local_c < 0xb; local_c = local_c + 1) {
-            disable_control(local_c + 5);
+        for (i = 0; i < 0xb; i = i + 1) {
+            disable_control(i + 5);
         }
     }
     else if ((page_context == 5) || (page_context == 7)) {

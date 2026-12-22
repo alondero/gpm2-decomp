@@ -10,7 +10,7 @@ extern char DAT_0069ed3e;
 extern short player_team;
 extern short current_year;
 int FUN_004bbf50(void);
-int FUN_004bbff0(int param_1, int *param_2, int *param_3);
+int FUN_004bbff0(int team, int *param_2, int *param_3);
 int rand();
 
 void FUN_004bbd30(void)

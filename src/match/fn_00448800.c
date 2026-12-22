@@ -6,13 +6,13 @@ extern char text_colour;
 extern char team_bar_shown;
 extern char DAT_0071625a;
 extern char s__d____d_00717360[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
 int FUN_004488f0(void);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_00448800(int param_1, int param_2)
+void FUN_00448800(int param_1, int redraw)
 {
     struct frame {
         int value;
@@ -34,7 +34,7 @@ void FUN_00448800(int param_1, int param_2)
         sprintf(f.text, s__d____d_00717360, (unsigned int)DAT_0069c900, f.value);
         text_colour = 10;
         draw_text(f.text, f.xpos, 4, 7);
-        if (param_2 != 0) {
+        if (redraw != 0) {
             show_area(f.xpos, 4, 0x28, 0x14);
         }
         text_colour = (char)f.saved;

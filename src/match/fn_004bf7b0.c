@@ -11,7 +11,7 @@ struct timing_entry_004bf7b0 { int value; char pad[2]; };
 extern struct timing_entry_004bf7b0 DAT_006b2250[];
 extern unsigned char part_count;
 
-unsigned int FUN_004bf7b0(int param_1, int param_2)
+unsigned int FUN_004bf7b0(int team, int param_2)
 {
     struct {
         int slot;
@@ -20,7 +20,7 @@ unsigned int FUN_004bf7b0(int param_1, int param_2)
     } f;
 
     f.slot = 0;
-    f.part = (unsigned char *)((int)(&DAT_0069eb30 + param_1 * 0xe78 + param_2 * 0x10) + 0x63c);
+    f.part = (unsigned char *)((int)(&DAT_0069eb30 + team * 0xe78 + param_2 * 0x10) + 0x63c);
     f.found = 0;
     if ((param_2 != 10) && (param_2 != 0x12)) {
         for (; f.slot < 0x10; f.slot = f.slot + 1) {

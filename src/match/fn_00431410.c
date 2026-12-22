@@ -9,12 +9,12 @@ int FUN_00431780(void);
 void FUN_00431410(void)
 {
     unsigned char gg [16];
-    int ww;
+    int this_engine;
     unsigned char jj [16];
     unsigned int mm [16];
     unsigned char pp [32];
 
-    ww = 0;
+    this_engine = 0;
     gg[0] = 9;
     gg[1] = 4;
     gg[2] = 0xf;
@@ -95,15 +95,15 @@ void FUN_00431410(void)
     jj[0xd] = 2;
     jj[0xe] = 0xe;
     jj[0xf] = 0xf;
-    for (; ww < 0x10; ww = ww + 1) {
-        engines[ww].country = (unsigned short)gg[ww];
-        engines[ww].contract_type = (unsigned short)pp[ww];
-        engines[ww].price = 0;
-        if (engines[ww].contract_type < 2) {
-            engines[ww].price = mm[ww];
+    for (; this_engine < 0x10; this_engine = this_engine + 1) {
+        engines[this_engine].country = (unsigned short)gg[this_engine];
+        engines[this_engine].contract_type = (unsigned short)pp[this_engine];
+        engines[this_engine].price = 0;
+        if (engines[this_engine].contract_type < 2) {
+            engines[this_engine].price = mm[this_engine];
         }
-        engines[ww].quality = pp[ww + 0x10];
-        engines[ww].manufacturer = jj[ww];
+        engines[this_engine].quality = pp[this_engine + 0x10];
+        engines[this_engine].manufacturer = jj[this_engine];
     }
     engines[0].weight = 0x87;
     engines[1].weight = 0x7d;

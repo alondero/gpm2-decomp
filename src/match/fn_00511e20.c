@@ -19,15 +19,15 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
 void show_weather_report_panel()
 {
-    int pp;
+    int title;
 
     FUN_0050ac70();
     stop_race_clock();
     disable_race_menus();
     hide_race_windows();
     LoadStringA(app_instance, 0x23a7, text_buffer, 0xff);
-    pp = (int)text_buffer;
-    open_panel(pp, 0x140, 0x100, 0, draw_weather_report_panel, weather_report_panel_action);
+    title = (int)text_buffer;
+    open_panel(title, 0x140, 0x100, 0, draw_weather_report_panel, weather_report_panel_action);
     panel_flags |= 0x20;
     add_panel_area(0, 0, 0, 0x280, 0x1cc);
     show_panel(0);

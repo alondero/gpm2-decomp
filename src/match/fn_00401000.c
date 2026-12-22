@@ -40,21 +40,21 @@ int FUN_00408990(void);
 int FUN_0040fba0(void);
 int FUN_0042b4e0(void);
 int FUN_0042bf70(void);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int FUN_0044ddc0(void);
 HDC FUN_0044dfc0(void);
 int FUN_004ac130(void);
 int FUN_004f4a50(void);
-int store_window(int param_1, unsigned int param_2);
-int restore_window(int param_1);
+int store_window(int window, unsigned int handle);
+int restore_window(int window);
 int FUN_004f8990(void);
-char FUN_005048f0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+char FUN_005048f0(unsigned int param_1, unsigned int handle, unsigned int param_3);
 int __stdcall WinGGetDIBPointer(int, int);
 int srand();
 int strcpy();
 int time();
 
-unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *param_4)
+unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *text)
 {
     struct {
         int caps;
@@ -72,9 +72,9 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *par
 
     DAT_00715004 = 1;
     _DAT_006dc710 = 0;
-    if (*param_4 != 0) {
+    if (*text != 0) {
         DAT_006dc714 = 1;
-        strcpy((char *)((int *)&_DAT_006dc710 + 2), param_4);
+        strcpy((char *)((int *)&_DAT_006dc710 + 2), text);
     }
     else {
         DAT_006dc714 = 0;

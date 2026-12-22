@@ -17,7 +17,7 @@ struct pair49d640 FUN_0049d640(int unused, int x, int y)
     int pp;
     int mm;
     int jj;
-    struct pair49d640 ww;
+    struct pair49d640 result_4;
     int dd;
     int tt;
 
@@ -73,7 +73,7 @@ struct pair49d640 FUN_0049d640(int unused, int x, int y)
     {
         dd -= mm - 0xa;
     }
-    ww.first = (short)dd;
-    ww.second = (short)tt;
-    return ww;
+    result_4.first = (short)dd;
+    result_4.second = (short)tt;
+    return result_4;
 }

@@ -11,41 +11,41 @@ extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_0069eb3b;
 extern unsigned int panel_y;
 extern unsigned int panel_x;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_00445cf0(unsigned int param_1, int param_2, int param_3, unsigned char param_4, int param_5, char param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int FUN_00445cf0(unsigned int team, int param_2, int seat, unsigned char param_4, int param_5, char redraw);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00416b90(int param_1, int param_2)
+void FUN_00416b90(int team, int param_2)
 {
     struct {
         unsigned int local_18;
-        int local_14;
-        int local_10;
-        int local_8;
-        int xx;
+        int count;
+        int team;
+        int colour;
+        int y;
     } s;
 
-    s.xx = 0x41;
-    s.local_10 = 0;
-    s.local_14 = 0;
+    s.y = 0x41;
+    s.team = 0;
+    s.count = 0;
     if (param_2 != 0) {
-        s.local_8 = 0xdc;
+        s.colour = 0xdc;
         s.local_18 = 0xdc;
     }
     else {
-        s.local_8 = 0xdc;
+        s.colour = 0xdc;
         s.local_18 = 0xb;
     }
-    for (; s.local_10 < param_1 + 0; s.local_10 = s.local_10 + 1) {
-        if (teams[s.local_10].control != 2) {
-            s.xx = s.xx + 0x10;
-            s.local_14 = s.local_14 + 1;
+    for (; s.team < team + 0; s.team = s.team + 1) {
+        if (teams[s.team].control != 2) {
+            s.y = s.y + 0x10;
+            s.count = s.count + 1;
         }
     }
-    draw_panel_text(&team_names + (unsigned int)teams[s.local_10].name * 0x14, 0x14, s.xx, 0,
-        s.local_8);
-    FUN_00445cf0(param_1, s.local_14, 0, s.local_18, 0xffffffe2, 0);
-    FUN_00445cf0(param_1, s.local_14, 1, s.local_18, 0xffffffe2, 0);
-    FUN_00445cf0(param_1, s.local_14, 2, s.local_18, 0xffffffe2, 0);
-    show_area(panel_x + 0x14, panel_y * 1 + s.xx, 600, 0x10);
+    draw_panel_text(&team_names + (unsigned int)teams[s.team].name * 0x14, 0x14, s.y, 0,
+        s.colour);
+    FUN_00445cf0(team, s.count, 0, s.local_18, 0xffffffe2, 0);
+    FUN_00445cf0(team, s.count, 1, s.local_18, 0xffffffe2, 0);
+    FUN_00445cf0(team, s.count, 2, s.local_18, 0xffffffe2, 0);
+    show_area(panel_x + 0x14, panel_y * 1 + s.y, 600, 0x10);
 }

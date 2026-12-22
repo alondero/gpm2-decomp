@@ -4,9 +4,9 @@
 extern int DAT_005b03e4;
 __declspec(dllimport) int __stdcall _lopen(int, int);
 
-int FUN_004ee790(int param_1)
+int FUN_004ee790(int name)
 {
-    DAT_005b03e4 = _lopen(param_1, 0);
+    DAT_005b03e4 = _lopen(name, 0);
     if (DAT_005b03e4 == -1) {
         return -4;
     }

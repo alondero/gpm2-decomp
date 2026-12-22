@@ -6,9 +6,9 @@ void write_news_story();
 
 void FUN_004e8390()
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < 0x36; pp = pp + 1) {
-        write_news_story(latest_news, 5, pp, 0);
+    for (i = 0; i < 0x36; i = i + 1) {
+        write_news_story(latest_news, 5, i, 0);
     }
 }

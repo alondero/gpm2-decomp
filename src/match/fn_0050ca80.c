@@ -4,21 +4,21 @@
 extern unsigned char *DAT_00638ba8;
 void FUN_0050cbb0();
 
-void FUN_0050ca80(int param_1, int param_2, int param_3)
+void FUN_0050ca80(int car, int param_2, int param_3)
 {
-    int ii;
+    int i;
 
-    for (ii = 0; ii < 6; ii++) {
-        if (DAT_00638ba8[ii * 3 + param_1 * 0x606 + 0x517] == 0 || param_2 == 6) {
+    for (i = 0; i < 6; i++) {
+        if (DAT_00638ba8[i * 3 + car * 0x606 + 0x517] == 0 || param_2 == 6) {
             if (param_2 == 6) {
-                ii = 7;
+                i = 7;
             }
-            DAT_00638ba8[ii * 3 + param_1 * 0x606 + 0x517] = param_2;
-            DAT_00638ba8[param_1 * 0x606 + 0x511] = ii;
-            DAT_00638ba8[ii * 3 + param_1 * 0x606 + 0x518] = 0;
-            DAT_00638ba8[ii * 3 + param_1 * 0x606 + 0x519] = 100;
+            DAT_00638ba8[i * 3 + car * 0x606 + 0x517] = param_2;
+            DAT_00638ba8[car * 0x606 + 0x511] = i;
+            DAT_00638ba8[i * 3 + car * 0x606 + 0x518] = 0;
+            DAT_00638ba8[i * 3 + car * 0x606 + 0x519] = 100;
             if (param_3 != 0) {
-                FUN_0050cbb0(param_1);
+                FUN_0050cbb0(car);
             }
             break;
         }

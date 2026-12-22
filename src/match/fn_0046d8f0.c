@@ -7,14 +7,14 @@ extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int panel_control;
 extern unsigned char DAT_007176e0;
-int draw_panel_control(int param_1, unsigned char param_2);
-int close_panel(unsigned char param_1);
+int draw_panel_control(int control, unsigned char flags);
+int close_panel(unsigned char flags);
 int draw_externals_page(void);
-int FUN_0046dd90(int param_1, int param_2, int param_3, int param_4);
-int FUN_0046e0b0(int param_1, unsigned int param_2, int param_3, int param_4);
-int FUN_0046e4c0(int param_1, unsigned int param_2, int param_3, int param_4);
-int FUN_0046e920(int param_1, unsigned int param_2, int param_3, int param_4);
-int set_controls_on(int param_1, int param_2, int param_3, int param_4);
+int FUN_0046dd90(int team, int seat, int param_3, int param_4);
+int FUN_0046e0b0(int team, unsigned int seat, int param_3, int param_4);
+int FUN_0046e4c0(int team, unsigned int seat, int param_3, int param_4);
+int FUN_0046e920(int team, unsigned int seat, int param_3, int param_4);
+int set_controls_on(int first, int last, int on, int style);
 
 void new_parts_panel_action(void)
 {

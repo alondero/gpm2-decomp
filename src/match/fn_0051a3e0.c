@@ -25,10 +25,10 @@ extern int app_instance;
 extern char DAT_0071c238;
 extern char s___2d__0071c230[];
 int draw_text();
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int text_width(int param_1, unsigned int param_2);
-unsigned char * driver_name(int param_1);
-int FUN_00521d40(unsigned int param_1, char *param_2);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int text_width(int text, unsigned int font);
+unsigned char * driver_name(int driver);
+int FUN_00521d40(unsigned int param_1, char *text);
 int sprintf();
 int strcpy();
 

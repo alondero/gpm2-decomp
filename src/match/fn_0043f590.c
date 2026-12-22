@@ -8,7 +8,7 @@ extern unsigned char panel_text;
 extern unsigned int scratch_buffer;
 extern unsigned int panel_control;
 int show_customise_driver_panel(void);
-int FUN_0046f700(int param_1, int param_2);
+int next_panel_text_field(int first, int last);
 int atoi();
 
 void driver_history_panel_action(void)
@@ -20,7 +20,7 @@ void driver_history_panel_action(void)
 
     s.loop = 0;
     if (panel_control == -1) {
-        FUN_0046f700(2, 8);
+        next_panel_text_field(2, 8);
     }
     else if (panel_control == 0) {
         for (; s.loop < 7; s.loop = s.loop + 1) {

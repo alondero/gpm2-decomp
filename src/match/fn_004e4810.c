@@ -3,9 +3,9 @@
 
 int draw_text();
 
-int FUN_004e4810(int param_1, int param_2, int param_3, int param_4)
+int draw_text_pair(int label, int text, int x, int y)
 {
-    param_3 = draw_text(param_1, param_3, param_4, 4);
-    param_3 = draw_text(param_2, param_3 + 3, param_4, 6);
-    return param_3;
+    x = draw_text(label, x, y, 4);
+    x = draw_text(text, x + 3, y, 6);
+    return x;
 }

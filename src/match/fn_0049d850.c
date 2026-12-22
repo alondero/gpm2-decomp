@@ -7,20 +7,20 @@ extern unsigned int framebuffer;
 extern int saved_screen;
 extern int framebuffer;
 
-void restore_area(int p1, int row, int width, int height)
+void restore_area(int x, int row, int width, int height)
 {
-    int dd;
-    int nn;
+    int saved_2;
+    int screen;
     int rr;
-    int ii;
+    int k;
 
-    dd = saved_screen;
-    nn = framebuffer;
-    ii = 0;
-    rr = row * 0x280 + p1;
+    saved_2 = saved_screen;
+    screen = framebuffer;
+    k = 0;
+    rr = row * 0x280 + x;
     for (; height >= 0; height--) {
-        for (ii = width; ii >= 0; ii--) {
-            *(char *)(rr + nn) = *(char *)(rr + dd);
+        for (k = width; k >= 0; k--) {
+            *(char *)(rr + screen) = *(char *)(rr + saved_2);
             rr++;
         }
         rr += 0x27f;

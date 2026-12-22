@@ -23,21 +23,21 @@ extern char s___gps_00718cc8[];
 extern char s___gps_007190a8[];
 extern char s_tmp_back_zzz_007190b0[];
 extern char s_tmp_back_zzz_007190c0[];
-int FUN_004ad080(unsigned int param_1, int param_2);
-int ask_open_name(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-unsigned int read_save_file(LPCSTR param_1, int param_2, int param_3);
-unsigned int write_save_file(LPCSTR param_1, int param_2, int param_3);
+int FUN_004ad080(unsigned int handle, int mode);
+int ask_open_name(unsigned int handle, unsigned int param_2, unsigned int param_3);
+unsigned int read_save_file(LPCSTR name, int mode, int param_3);
+unsigned int write_save_file(LPCSTR name, int mode, int param_3);
 int _chdir();
 int _chdrive();
 int strcmp();
 int strcpy();
 
-int FUN_004acee0(int param_1)
+int FUN_004acee0(int mode)
 {
-    int local_8;
+    int result;
 
-    local_8 = 4;
-    if (param_1 == 8) {
+    result = 4;
+    if (mode == 8) {
         if (strcmp(&DAT_00718dd0, &DAT_007190a0) != 0) {
             strcpy(s___gps_00718cc8, &DAT_00718dd0);
         }
@@ -48,7 +48,7 @@ int FUN_004acee0(int param_1)
     else {
         strcpy(s___gps_00718cc8, s___gcf_00718ed8);
     }
-    if (param_1 != 2) {
+    if (mode != 2) {
         _chdrive(game_drive);
         _chdir(&DAT_00718dd0);
     }
@@ -56,23 +56,23 @@ int FUN_004acee0(int param_1)
         _chdrive(game_drive);
         _chdir(s___gcf_00718ed8);
     }
-    FUN_004ad080(main_window, param_1);
+    FUN_004ad080(main_window, mode);
     if (ask_open_name(main_window, s___gps_00718cc8, &DAT_0053e258) != 0) {
         write_save_file(s_tmp_back_zzz_007190b0, 1, 0);
-        local_8 = read_save_file(s___gps_00718cc8, param_1, 0);
-        if (local_8 != 0) {
+        result = read_save_file(s___gps_00718cc8, mode, 0);
+        if (result != 0) {
             _chdrive(game_drive);
             _chdir(&game_folder);
-            local_8 = read_save_file(s_tmp_back_zzz_007190c0, 8, 0);
-            if (local_8 != 0) {
+            result = read_save_file(s_tmp_back_zzz_007190c0, 8, 0);
+            if (result != 0) {
                 MessageBeep(0);
             }
         }
     }
     else {
-        local_8 = 2;
+        result = 2;
     }
     _chdrive(game_drive);
     _chdir(&game_folder);
-    return local_8;
+    return result;
 }

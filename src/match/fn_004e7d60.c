@@ -21,10 +21,10 @@ extern unsigned char DAT_0071ac70;
 extern char DAT_0071ac74;
 extern char s_Click_Me_For_A_Cheat__0071afc0[];
 int show_main_page(void);
-int show_page(unsigned int param_1);
-int dim_control(int param_1, int param_2);
-int undim_control(int param_1, int param_2);
-int enable_control(int param_1, int param_2);
+int show_page(unsigned int flags);
+int dim_control(int control, int redraw);
+int undim_control(int control, int redraw);
+int enable_control(int control, int redraw);
 int icon_bar_action(void);
 int next_event(void);
 int show_career_end_page(void);
@@ -33,16 +33,16 @@ int memcpy();
 
 void news_page_action(void)
 {
-    HMENU hh;
-    int local_c;
+    HMENU the_menu;
+    int the_control_value;
 
     if (ui_mode == '\n') {
-        local_c = panel_controls[panel_control].value;
+        the_control_value = panel_controls[panel_control].value;
     }
     else {
-        local_c = page_controls[active_control].value;
+        the_control_value = page_controls[active_control].value;
     }
-    switch(local_c) {
+    switch(the_control_value) {
     case 1:
         if (DAT_0071ac70 != 0) {
             DAT_0071ac70 = 0;
@@ -77,9 +77,9 @@ void news_page_action(void)
         show_page(0);
         break;
     case 4:
-        hh = GetSystemMenu(main_window, 0);
-        AppendMenuA(hh, 0x800, 100, (LPCSTR)0x0);
-        AppendMenuA(hh, 0, 100, s_Click_Me_For_A_Cheat__0071afc0);
+        the_menu = GetSystemMenu(main_window, 0);
+        AppendMenuA(the_menu, 0x800, 100, (LPCSTR)0x0);
+        AppendMenuA(the_menu, 0, 100, s_Click_Me_For_A_Cheat__0071afc0);
         break;
     case 5:
         FUN_004d21d0();

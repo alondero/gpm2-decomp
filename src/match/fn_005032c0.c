@@ -3,7 +3,7 @@
 
 int FUN_005032e0();
 
-void FUN_005032c0(int a1, int a2)
+void FUN_005032c0(int team, int other_team)
 {
-    FUN_005032e0(a2, a1);
+    FUN_005032e0(other_team, team);
 }

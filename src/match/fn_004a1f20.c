@@ -5,28 +5,28 @@
 
 extern short focus_car;
 
-int team_car(int param_1, int param_2)
+int team_car(int seat, int team)
 {
 #pragma pack(push, 1)
     struct {
-        int local_8;
-        int local_4;
+        int car;
+        int other_car;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = focus_car;
-    _f.local_8 = 0;
-    _f.local_8 = param_2 * 3 + param_1;
-    if (cars[_f.local_8].state == 0x8e || cars[_f.local_8].status >= 8) {
+    _f.other_car = focus_car;
+    _f.car = 0;
+    _f.car = team * 3 + seat;
+    if (cars[_f.car].state == 0x8e || cars[_f.car].status >= 8) {
         return focus_car;
     }
     else {
-        return _f.local_8;
+        return _f.car;
     }
-    for (; _f.local_8 < 0x27; _f.local_8++) {
-        if (cars[_f.local_8].team == param_2 && cars[_f.local_8].seat == param_1 && cars[_f.local_8].state != 0x8e) {
-            return _f.local_8;
+    for (; _f.car < 0x27; _f.car++) {
+        if (cars[_f.car].team == team && cars[_f.car].seat == seat && cars[_f.car].state != 0x8e) {
+            return _f.car;
         }
     }
-    return _f.local_4;
+    return _f.other_car;
 }

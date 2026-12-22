@@ -6,11 +6,11 @@
 
 extern short player_team;
 
-unsigned int helmet_number(int param_1)
+unsigned int helmet_number(int driver)
 {
     unsigned int local_3c [14];
 
-    local_3c[0xd] = (unsigned int)drivers[param_1].helmet;
+    local_3c[0xd] = (unsigned int)drivers[driver].helmet;
     if (local_3c[0xd] == 99) {
         local_3c[0] = 6;
         local_3c[1] = 10;
@@ -25,10 +25,10 @@ unsigned int helmet_number(int param_1)
         local_3c[10] = 0x25;
         local_3c[0xb] = 0x2b;
         local_3c[0xc] = 0x2c;
-        if ((drivers[param_1].team < 0xd) &&
-            (teams[(unsigned int)drivers[param_1].team].control != 2)) {
+        if ((drivers[driver].team < 0xd) &&
+            (teams[(unsigned int)drivers[driver].team].control != 2)) {
             local_3c[0xd] =
-                (unsigned int)teams[(unsigned int)drivers[param_1].team].livery;
+                (unsigned int)teams[(unsigned int)drivers[driver].team].livery;
         }
         else {
             local_3c[0xd] = (unsigned int)teams[player_team].livery;

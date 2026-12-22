@@ -13,46 +13,46 @@ extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
 extern char s________00717960[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00459eb0(int param_1, int param_2);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int chassis_parts_score(int team, int seat);
+int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_0045a1d0(unsigned int param_1, int param_2, int param_3, int param_4, int param_5)
+void draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw)
 {
-    char pp [32];
-    char *mm;
-    char *jj;
-    char *ww;
-    char *tt;
+    char this_text [32];
+    char *text;
+    char *the_text;
+    char *format_a;
+    char *format_2;
 
-    chassis[param_1][param_2].weight = FUN_00459eb0(param_1, param_2);
-    restore_area(param_3, param_4, 0x8f, 0x2d);
+    chassis[team][seat].weight = chassis_parts_score(team, seat);
+    restore_area(x, y, 0x8f, 0x2d);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1a4a, &text_buffer, 0xff);
-    mm = &text_buffer;
-    draw_text(mm, param_3 + 5, param_4 + 5, 0);
+    text = &text_buffer;
+    draw_text(text, x + 5, y + 5, 0);
     LoadStringA(app_instance, 0x1a4b, &text_buffer, 0xff);
-    jj = &text_buffer;
-    draw_text(jj, param_3 + 5, param_4 + 0x19, 0);
+    the_text = &text_buffer;
+    draw_text(the_text, x + 5, y + 0x19, 0);
     text_colour = 0xb;
     if (page_context == 6) {
-        sprintf(pp, s________00717960);
+        sprintf(this_text, s________00717960);
     }
     else {
         LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
-        ww = &text_buffer;
-        sprintf(pp, ww, (int)chassis[param_1][param_2].weight
+        format_a = &text_buffer;
+        sprintf(this_text, format_a, (int)chassis[team][seat].weight
             );
     }
-    draw_text(pp, param_3 + 100, param_4 + 5, 0);
+    draw_text(this_text, x + 100, y + 5, 0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
-    tt = &text_buffer;
-    sprintf(pp, tt, (int)minimum_weight);
-    draw_text(pp, param_3 + 100, param_4 + 0x19, 0);
-    if (param_5 != 0) {
-        show_area(param_3 - 1, param_4 - 1, 0x90, 0x2e);
+    format_2 = &text_buffer;
+    sprintf(this_text, format_2, (int)minimum_weight);
+    draw_text(this_text, x + 100, y + 0x19, 0);
+    if (redraw != 0) {
+        show_area(x - 1, y - 1, 0x90, 0x2e);
     }
 }

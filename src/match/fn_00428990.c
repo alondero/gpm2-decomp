@@ -7,7 +7,7 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 
 void FUN_00428990(void)
 {

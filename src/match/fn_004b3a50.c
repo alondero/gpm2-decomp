@@ -17,22 +17,22 @@ extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern unsigned char DAT_007194a0;
 int FUN_004810e0(void);
-int play_music(int param_1);
-int FUN_004b3690(unsigned int param_1, LPCSTR param_2);
-MCIERROR FUN_004b3770(unsigned char param_1, unsigned int param_2, unsigned int param_3);
+int play_music(int tune);
+int FUN_004b3690(unsigned int param_1, LPCSTR name);
+MCIERROR FUN_004b3770(unsigned char param_1, unsigned int handle, unsigned int param_3);
 int FUN_004b38b0(void);
 int strcmp();
 
 void FUN_004b3a50(void)
 {
-    char *local_4;
+    char *name;
 
     if (DAT_0061b23c != 0) {
     }
     else {
         if (DAT_0061b250 == 1) {
-            local_4 = (char *)&DAT_007192c0 + 0xb;
-            FUN_004b3690(1, local_4);
+            name = (char *)&DAT_007192c0 + 0xb;
+            FUN_004b3690(1, name);
         }
         else if (DAT_0061b258 == 1) {
             if (strcmp(&DAT_007191f8, &DAT_007194a0) != 0) {
@@ -49,7 +49,7 @@ void FUN_004b3a50(void)
                     FUN_004b38b0();
                 }
                 else {
-                    local_4 = (char *)&DAT_007191f8 + 0xb;
+                    name = (char *)&DAT_007191f8 + 0xb;
                     play_music(current_music + 1, 9);
                 }
             }

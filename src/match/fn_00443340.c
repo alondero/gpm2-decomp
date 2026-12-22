@@ -1,20 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00443340.
 
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int text_width(int param_1, unsigned int param_2);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_text(unsigned char *text, int x, int y, int font);
+int text_width(int text, unsigned int font);
+int shade_area(int x, int y, int width, int height, int shade);
 
-void FUN_00443340(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4,
-    unsigned int param_5)
+void FUN_00443340(unsigned int text, unsigned int x, unsigned int y, int width,
+    unsigned int shade)
 {
     int result;
     int height;
 
-    result = text_width(param_1, 0);
+    result = text_width(text, 0);
     height = 0x10;
-    shade_area(param_2, param_3, param_4, height, param_5);
-    param_4 = result <= param_4 ? param_4 : result;
-    draw_text(param_1, param_2, param_3, 0);
+    shade_area(x, y, width, height, shade);
+    width = result <= width ? width : result;
+    draw_text(text, x, y, 0);
     return;
 }

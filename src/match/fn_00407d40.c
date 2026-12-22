@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00407d40.
 
-int FUN_00403d60(unsigned char param_1, int param_2);
+int letter_width(unsigned char letter, int font);
 
-int text_width(int param_1, unsigned int param_2)
+int text_width(int text, unsigned int font)
 {
     struct {
         int acc;
@@ -13,8 +13,8 @@ int text_width(int param_1, unsigned int param_2)
 
     frame.acc = 0;
     frame.index = 0;
-    while ((frame.ch = *(char *)(frame.index++ + param_1)) != 0) {
-        frame.acc += FUN_00403d60(frame.ch, param_2);
+    while ((frame.ch = *(char *)(frame.index++ + text)) != 0) {
+        frame.acc += letter_width(frame.ch, font);
     }
     return frame.acc;
 }

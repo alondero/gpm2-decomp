@@ -3,13 +3,13 @@
 
 int memcpy();
 
-int FUN_004e77e0(int param_1, void *param_2)
+int FUN_004e77e0(int param_1, void *buffer)
 {
     if (*(short *)(param_1 + 0x3660) >= 0x3a) {
         return 0;
     }
     else {
-        memcpy((void *)(*(short *)(param_1 + 0x3660) * 0xf0 + param_1), param_2, 0xf0);
+        memcpy((void *)(*(short *)(param_1 + 0x3660) * 0xf0 + param_1), buffer, 0xf0);
         (*(short *)(param_1 + 0x3660))++;
     }
     return 1;

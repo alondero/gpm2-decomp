@@ -7,7 +7,7 @@ extern char DAT_006bd6e0[];
 extern int draw_picture();
 extern int palette_is_black();
 
-void FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
+void FUN_00409670(int param_1, int x, int y, int width, int height, int param_6, int param_7)
 {
 #pragma pack(push, 1)
     struct {
@@ -25,15 +25,15 @@ void FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_
         int local_20;
         int local_1c;
         int local_18;
-        int local_14;
-        int local_10;
+        int i;
+        int j;
         int local_c;
-        int local_8;
+        int saved;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = saved_screen;
+    _f.saved = saved_screen;
     _f.local_4 = param_6;
     _f.local_c = (int)DAT_006ba800;
     _f.local_48 = 0;
@@ -50,25 +50,25 @@ void FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_
     _f.local_1c = 0xe00;
     _f.local_18 = 0xf00;
     _f.local_4c = (int)&_f.local_48;
-    _f.local_8 += param_3 * 0x280 + param_2;
-    _f.local_4 += param_5 * param_4 * param_1;
+    _f.saved += y * 0x280 + x;
+    _f.local_4 += height * width * param_1;
     if (palette_is_black() != 0) {
         _f.local_4c = (int)&_f.local_30;
     }
-    for (_f.local_14 = 0; _f.local_14 < param_5; _f.local_14++) {
-        for (_f.local_10 = 0; _f.local_10 < param_4; _f.local_10++) {
+    for (_f.i = 0; _f.i < height; _f.i++) {
+        for (_f.j = 0; _f.j < width; _f.j++) {
             if (*(unsigned char *)(_f.local_4) <= 6 && *(unsigned char *)(_f.local_4) != 0) {
-                *(char *)(_f.local_c) = *(char *)(DAT_006bd6e0 + *(unsigned char *)(_f.local_8) + param_7);
+                *(char *)(_f.local_c) = *(char *)(DAT_006bd6e0 + *(unsigned char *)(_f.saved) + param_7);
             }
             else {
                 *(char *)(_f.local_c) = *(char *)(_f.local_4);
             }
-            _f.local_8++;
+            _f.saved++;
             _f.local_4++;
             _f.local_c++;
         }
-        _f.local_8 += 0x280;
-        _f.local_8 -= param_4;
+        _f.saved += 0x280;
+        _f.saved -= width;
     }
-    draw_picture(0, param_2, param_3, param_4, param_5, (int)DAT_006ba800);
+    draw_picture(0, x, y, width, height, (int)DAT_006ba800);
 }

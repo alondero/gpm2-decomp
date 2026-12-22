@@ -17,16 +17,16 @@ extern int panel_flags;
 extern int panel_control;
 extern char DAT_00716850;
 extern char DAT_00717378;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int show_panel(unsigned char param_1);
-int close_panel(unsigned char param_1);
-int FUN_00407420(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int show_panel(unsigned char flags);
+int close_panel(unsigned char flags);
+int FUN_00407420(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int draw_drop_down_panel(void);
 int drop_down_panel_action(void);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void show_drop_down_panel(int param_1, unsigned char param_2, unsigned int param_3)
+void show_drop_down_panel(int control, unsigned char param_2, unsigned int param_3)
 {
     struct {
         int loop;
@@ -37,20 +37,20 @@ void show_drop_down_panel(int param_1, unsigned char param_2, unsigned int param
     } frame;
 
     frame.loop = 0;
-    frame.x = page_controls[param_1].left;
-    frame.y = page_controls[param_1].top;
-    frame.width = page_controls[param_1].right - frame.x;
+    frame.x = page_controls[control].left;
+    frame.y = page_controls[control].top;
+    frame.width = page_controls[control].right - frame.x;
     DAT_0069c8cd = 0;
     if (ui_mode == '\n') {
-        frame.x = panel_controls[param_1].left;
-        frame.y = panel_controls[param_1].top;
-        frame.width = panel_controls[param_1].right - frame.x;
-        if (panel_controls[param_1].bottom - panel_controls[param_1].top == 0x20) {
+        frame.x = panel_controls[control].left;
+        frame.y = panel_controls[control].top;
+        frame.width = panel_controls[control].right - frame.x;
+        if (panel_controls[control].bottom - panel_controls[control].top == 0x20) {
             DAT_0069c8cd = 1;
         }
         close_panel(4);
     }
-    else if (page_controls[param_1].bottom - page_controls[param_1].top ==
+    else if (page_controls[control].bottom - page_controls[control].top ==
         0x20) {
         DAT_0069c8cd = 1;
     }

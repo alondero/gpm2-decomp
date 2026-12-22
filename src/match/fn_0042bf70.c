@@ -45,8 +45,8 @@ extern int strlen();
 
 void FUN_0042bf70(void)
 {
-    int local_128_l;
-    int local_124_l;
+    int j;
+    int i;
     int local_120;
     int local_11c_k;
     int local_118_l;
@@ -86,8 +86,8 @@ void FUN_0042bf70(void)
     int local_74_a;
     int local_70_a;
     int local_6c_p;
-    char local_68_a[32];
-    char local_48_b[4];
+    char buffer_a[32];
+    char text_9[4];
     char local_44_b[4];
     int local_40_b;
     char local_3c_p[8];
@@ -139,11 +139,11 @@ void FUN_0042bf70(void)
     local_74_a = 3;
     local_70_a = 2;
     local_6c_p = 3;
-    memset(local_68_a, 0, 0x20);
-    *(char *)local_48_b = 0x80;
-    *(char *)((local_48_b + 1)) = 0x80;
-    *(char *)((local_48_b + 2)) = 0x80;
-    *(char *)((local_48_b + 3)) = 0x80;
+    memset(buffer_a, 0, 0x20);
+    *(char *)text_9 = 0x80;
+    *(char *)((text_9 + 1)) = 0x80;
+    *(char *)((text_9 + 2)) = 0x80;
+    *(char *)((text_9 + 3)) = 0x80;
     *(char *)local_44_b = 0x80;
     *(char *)((local_44_b + 1)) = 0;
     *(char *)local_3c_p = 0x81;
@@ -198,35 +198,35 @@ void FUN_0042bf70(void)
     load_file((int)DAT_007162f8, (int)DAT_006b9560, 0x10e0);
     FUN_0043b340();
     FUN_0043ae60();
-    for (local_124_l = 0; local_124_l < 0x32; local_124_l++) {
-        trim_name((int)(DAT_006b3940 + local_124_l * 0x14), (int)(DAT_006b3940 + local_124_l * 0x14));
+    for (i = 0; i < 0x32; i++) {
+        trim_name((int)(DAT_006b3940 + i * 0x14), (int)(DAT_006b3940 + i * 0x14));
     }
-    for (local_124_l = 0; local_124_l < 0x1a; local_124_l++) {
-        trim_name(*(int *)(DAT_0071e380 + local_124_l * 4), *(int *)(DAT_0071e380 + local_124_l * 4));
+    for (i = 0; i < 0x1a; i++) {
+        trim_name(*(int *)(DAT_0071e380 + i * 4), *(int *)(DAT_0071e380 + i * 4));
     }
-    for (local_124_l = 0; local_124_l < 0xd; local_124_l++) {
-        trim_name(*(int *)(manager_names + local_124_l * 4), *(int *)(manager_names + local_124_l * 4));
-        trim_name((int)(DAT_006b3690 + local_124_l * 0x14), (int)(DAT_006b3690 + local_124_l * 0x14));
+    for (i = 0; i < 0xd; i++) {
+        trim_name(*(int *)(manager_names + i * 4), *(int *)(manager_names + i * 4));
+        trim_name((int)(DAT_006b3690 + i * 0x14), (int)(DAT_006b3690 + i * 0x14));
     }
-    for (local_124_l = 0; local_124_l < 5; local_124_l++) {
-        strcpy(*(int *)(DAT_00715fc0 + local_124_l * 4), (int)local_48_b);
-        *(char *)(*(int *)(DAT_00715fc0 + local_124_l * 4) + local_124_l + 1) = 0;
-        strcpy(*(int *)(DAT_0071cd88 + local_124_l * 4), *(int *)(DAT_00715fc0 + local_124_l * 4));
+    for (i = 0; i < 5; i++) {
+        strcpy(*(int *)(DAT_00715fc0 + i * 4), (int)text_9);
+        *(char *)(*(int *)(DAT_00715fc0 + i * 4) + i + 1) = 0;
+        strcpy(*(int *)(DAT_0071cd88 + i * 4), *(int *)(DAT_00715fc0 + i * 4));
     }
-    for (local_124_l = 0; local_124_l < 0xa; local_124_l++) {
-        strcpy(*(int *)(DAT_00716050 + local_124_l * 4), (int)(local_3c_p + local_124_l * 6));
-        strcpy(*(int *)(DAT_0071cd30 + local_124_l * 4), *(int *)(DAT_00716050 + local_124_l * 4));
-        strcpy(*(int *)(DAT_0071ce00 + local_124_l * 4), *(int *)(DAT_00716050 + local_124_l * 4));
-        strcpy(*(int *)(DAT_007160f0 + local_124_l * 4), *(int *)(DAT_00716050 + local_124_l * 4));
-        for (local_128_l = 0; strlen(*(int *)(DAT_00716050 + local_124_l * 4)) > local_128_l; local_128_l++) {
-            *(char *)(*(int *)(DAT_007160f0 + local_124_l * 4) + local_128_l) = *(char *)(*(int *)(DAT_007160f0 + local_124_l * 4) + local_128_l) + 2;
+    for (i = 0; i < 0xa; i++) {
+        strcpy(*(int *)(DAT_00716050 + i * 4), (int)(local_3c_p + i * 6));
+        strcpy(*(int *)(DAT_0071cd30 + i * 4), *(int *)(DAT_00716050 + i * 4));
+        strcpy(*(int *)(DAT_0071ce00 + i * 4), *(int *)(DAT_00716050 + i * 4));
+        strcpy(*(int *)(DAT_007160f0 + i * 4), *(int *)(DAT_00716050 + i * 4));
+        for (j = 0; strlen(*(int *)(DAT_00716050 + i * 4)) > j; j++) {
+            *(char *)(*(int *)(DAT_007160f0 + i * 4) + j) = *(char *)(*(int *)(DAT_007160f0 + i * 4) + j) + 2;
         }
     }
     FUN_00537cf0();
-    for (local_128_l = 0; local_128_l < 0x13; local_128_l++) {
+    for (j = 0; j < 0x13; j++) {
         local_40_b = 3;
         local_a4_h = 2;
-        switch (local_128_l) {
+        switch (j) {
         case 0:
             local_a0_h = 0x1f4;
             local_9c_p = 0xc8;
@@ -329,49 +329,49 @@ void FUN_0042bf70(void)
             local_a4_h = 1;
             break;
         }
-        *(int *)(DAT_006b2250 + local_128_l * 0x60) = local_a0_h;
-        for (local_124_l = 1; local_124_l < 0xf; local_124_l++) {
-            parts[(local_128_l << 4) + local_124_l].cost = parts[((local_128_l << 4) + local_124_l) - 1].cost + local_9c_p;
-            if (local_124_l % local_40_b == 0) {
-                parts[(local_128_l << 4) + local_124_l].cost += local_120;
+        *(int *)(DAT_006b2250 + j * 0x60) = local_a0_h;
+        for (i = 1; i < 0xf; i++) {
+            parts[(j << 4) + i].cost = parts[((j << 4) + i) - 1].cost + local_9c_p;
+            if (i % local_40_b == 0) {
+                parts[(j << 4) + i].cost += local_120;
             }
         }
-        *(int *)(DAT_006b2250 + ((local_128_l * 0x10 + 0xf) * 3) * 2) = *(int *)(DAT_006b2250 + ((local_128_l * 0x10 + 0xe) * 3) * 2) * local_a4_h;
+        *(int *)(DAT_006b2250 + ((j * 0x10 + 0xf) * 3) * 2) = *(int *)(DAT_006b2250 + ((j * 0x10 + 0xe) * 3) * 2) * local_a4_h;
     }
     parts[DAT_00715f8f + 239].cost = 0;
     FUN_0043a250();
-    for (local_124_l = 0; local_124_l < 0x10; local_124_l++) {
-        if (*(char *)(*(int *)(DAT_0071d940 + local_124_l * 4)) == 0x2d) {
-            parts[local_124_l + 176].score = 0xffff;
-            parts[local_124_l + 176].cost = -1;
+    for (i = 0; i < 0x10; i++) {
+        if (*(char *)(*(int *)(DAT_0071d940 + i * 4)) == 0x2d) {
+            parts[i + 176].score = 0xffff;
+            parts[i + 176].cost = -1;
         }
-        if (*(char *)(*(int *)(DAT_0071ddf8 + local_124_l * 4)) == 0x2d) {
-            parts[local_124_l + 208].score = 0xffff;
-            parts[local_124_l + 208].cost = -1;
+        if (*(char *)(*(int *)(DAT_0071ddf8 + i * 4)) == 0x2d) {
+            parts[i + 208].score = 0xffff;
+            parts[i + 208].cost = -1;
         }
-        if (*(char *)(*(int *)(DAT_0071dea0 + local_124_l * 4)) == 0x2d) {
-            parts[local_124_l + 224].score = 0xffff;
-            parts[local_124_l + 224].cost = -1;
+        if (*(char *)(*(int *)(DAT_0071dea0 + i * 4)) == 0x2d) {
+            parts[i + 224].score = 0xffff;
+            parts[i + 224].cost = -1;
         }
-        if (*(char *)(*(int *)(DAT_0071e058 + local_124_l * 4)) == 0x2d) {
-            parts[local_124_l + 272].score = 0xffff;
-            parts[local_124_l + 272].cost = -1;
+        if (*(char *)(*(int *)(DAT_0071e058 + i * 4)) == 0x2d) {
+            parts[i + 272].score = 0xffff;
+            parts[i + 272].cost = -1;
         }
-        if (*(char *)(*(int *)(DAT_0071dfc0 + local_124_l * 4)) == 0x2d) {
-            parts[local_124_l + 256].score = 0xffff;
-            parts[local_124_l + 256].cost = -1;
+        if (*(char *)(*(int *)(DAT_0071dfc0 + i * 4)) == 0x2d) {
+            parts[i + 256].score = 0xffff;
+            parts[i + 256].cost = -1;
         }
-        if (*(char *)(*(int *)(DAT_0071df40 + local_124_l * 4)) == 0x2d) {
-            parts[local_124_l + 240].score = 0xffff;
-            parts[local_124_l + 240].cost = -1;
+        if (*(char *)(*(int *)(DAT_0071df40 + i * 4)) == 0x2d) {
+            parts[i + 240].score = 0xffff;
+            parts[i + 240].cost = -1;
         }
-        if (*(char *)(*(int *)(DAT_0071e1a0 + local_124_l * 4)) == 0x2d) {
-            parts[local_124_l + 288].score = 0xffff;
-            parts[local_124_l + 288].cost = -1;
+        if (*(char *)(*(int *)(DAT_0071e1a0 + i * 4)) == 0x2d) {
+            parts[i + 288].score = 0xffff;
+            parts[i + 288].cost = -1;
         }
-        if (*(char *)(*(int *)(DAT_0071e110 + local_124_l * 4)) == 0x2d) {
-            parts[local_124_l + 160].score = 0xffff;
-            parts[local_124_l + 160].cost = -1;
+        if (*(char *)(*(int *)(DAT_0071e110 + i * 4)) == 0x2d) {
+            parts[i + 160].score = 0xffff;
+            parts[i + 160].cost = -1;
         }
     }
     FUN_0042cc20();

@@ -14,7 +14,7 @@ extern int graphics_buffer;
 extern int _DAT_006b7570;
 extern char s_flagpics_edy_00715ce0[];
 extern char s_persbutt_edy_00715cd0[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_team_drivers_page(void);
 
 void load_team_drivers_page(void)

@@ -17,9 +17,9 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int show_main_page(void);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int icon_bar_action(void);
 int show_sponsor_offers_panel(void);
 int show_sponsors_time_page(void);
@@ -28,10 +28,10 @@ int FUN_004d77a0(void);
 void sponsor_zones_page_action(void)
 {
     struct {
-        int ss;
-        int ff;
-        int local_c;
-        int local_8;
+        int text;
+        int title;
+        int control_value;
+        int control_value_2;
     } frame;
 
     if (page_choice_2 == 0) {
@@ -51,30 +51,30 @@ void sponsor_zones_page_action(void)
             break;
         default:
             if (ui_mode == '\n') {
-                frame.local_8 = panel_controls[panel_control].value;
+                frame.control_value_2 = panel_controls[panel_control].value;
             }
             else {
-                frame.local_8 = page_controls[active_control].value;
+                frame.control_value_2 = page_controls[active_control].value;
             }
-            if (frame.local_8 >= 100) {
+            if (frame.control_value_2 >= 100) {
                 FUN_004d77a0();
                 icon_bar_action();
                 break;
             }
             {
                 if (ui_mode == '\n') {
-                    frame.local_c = panel_controls[panel_control].value;
+                    frame.control_value = panel_controls[panel_control].value;
                 }
                 else {
-                    frame.local_c = page_controls[active_control].value;
+                    frame.control_value = page_controls[active_control].value;
                 }
-                page_choice_3 = frame.local_c - 0x14;
+                page_choice_3 = frame.control_value - 0x14;
                 if (teams[player_team].sponsor[page_choice_3] != 0xff) {
                     LoadStringA(app_instance, 0x187b, &title_buffer, 0xff);
-                    frame.ff = (int)&title_buffer;
+                    frame.title = (int)&title_buffer;
                     LoadStringA(app_instance, 0x187a, &text_buffer, 0xff);
-                    frame.ss = (int)&text_buffer;
-                    show_message(main_window, frame.ss, frame.ff, 0);
+                    frame.text = (int)&text_buffer;
+                    show_message(main_window, frame.text, frame.title, 0);
                 }
                 else {
                     show_sponsor_offers_panel();

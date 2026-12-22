@@ -7,7 +7,7 @@
 extern unsigned char text_buffer;
 extern char text_colour;
 extern unsigned int app_instance;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int palette_is_black(void);
 
 void draw_race_news_options_panel(void)
@@ -18,12 +18,12 @@ void draw_race_news_options_panel(void)
         char *slot1;
         char *slot0;
     } s;
-    int local_8;
+    int c;
 
-    for (local_8 = 0; local_8 < 4; local_8 = local_8 + 1) {
-        LoadStringA(app_instance, local_8 + 0x21f5, &text_buffer, 0xff);
+    for (c = 0; c < 4; c = c + 1) {
+        LoadStringA(app_instance, c + 0x21f5, &text_buffer, 0xff);
         s.slot0 = &text_buffer;
-        draw_panel_text(s.slot0, 0x14, local_8 * 0x30 + 0x28, 0, 0xdc);
+        draw_panel_text(s.slot0, 0x14, c * 0x30 + 0x28, 0, 0xdc);
     }
     if (palette_is_black() != 0) {
         text_colour = -0x24;

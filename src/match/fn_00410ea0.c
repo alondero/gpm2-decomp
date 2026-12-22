@@ -7,9 +7,9 @@
 extern unsigned char DAT_006ba6e2;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_buttons(unsigned char param_1);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_buttons(unsigned char buttons);
+int show_panel(unsigned char flags);
 int FUN_00407810(unsigned int param_1, unsigned int param_2);
 int draw_credits_panel(void);
 int credits_panel_action(void);
@@ -20,15 +20,15 @@ int hide_race_windows(void);
 
 void show_credits_panel(void)
 {
-    char *ff;
+    char *title;
 
     disable_race_menus();
     hide_race_windows();
     DAT_006ba6e2 = 0;
     FUN_004eede0();
     LoadStringA(app_instance, 0x2520, &text_buffer, 0xff);
-    ff = &text_buffer;
-    open_panel(ff, 0x11a, 0x130, 0, draw_credits_panel, credits_panel_action);
+    title = &text_buffer;
+    open_panel(title, 0x11a, 0x130, 0, draw_credits_panel, credits_panel_action);
     add_panel_buttons(1);
     show_panel(0);
     FUN_00410f70(0);

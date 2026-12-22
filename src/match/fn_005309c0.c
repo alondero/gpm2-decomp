@@ -23,16 +23,16 @@ extern char s___2d__0071c7ac[];
 extern char s___2d___2d___3d_0071c7c0[];
 extern char s__________0071c7b4[];
 int draw_text();
-unsigned char * driver_name(int param_1);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+unsigned char * driver_name(int driver);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_qualifying_times_page(void);
 int close_notice(void);
-int set_cursor(int param_1);
+int set_cursor(int cursor_id);
 int sprintf();
 int strcpy();
 
-void FUN_005309c0(unsigned char *param_1)
+void FUN_005309c0(unsigned char *name)
 {
 #pragma pack(push, 1)
     struct {
@@ -50,7 +50,7 @@ void FUN_005309c0(unsigned char *param_1)
     } fr;
 #pragma pack(pop)
 
-    fr.cursor = param_1;
+    fr.cursor = name;
     fr.base = fr.cursor;
     close_notice();
     draw_qualifying_times_page();

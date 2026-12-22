@@ -12,19 +12,19 @@ extern unsigned char team_names;
 extern unsigned int DAT_006b7430;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
+int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text();
 unsigned char * driver_name();
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
 
-void FUN_0041ac80(int param_1, int param_2)
+void FUN_0041ac80(int param_1, int redraw)
 {
     struct {
-        int ff;
-        int ii;
-        int vv;
+        int text;
+        int text_2;
+        int text_3;
         int row;
         int y;
         int x;
@@ -49,24 +49,24 @@ void FUN_0041ac80(int param_1, int param_2)
             * 0x14, 0x9b, frame.y, 0, 0xb);
         if (drivers[(&DAT_006b7430)[frame.row]].absence_cause == 0) {
             LoadStringA(app_instance, 0x23b3, &text_buffer, 0xff);
-            frame.vv = (int)&text_buffer;
-            draw_panel_text(frame.vv, 0xfa, frame.y, 0, 0xb);
+            frame.text_3 = (int)&text_buffer;
+            draw_panel_text(frame.text_3, 0xfa, frame.y, 0, 0xb);
         }
         else {
             LoadStringA(app_instance, 0x235e, &text_buffer, 0xff);
-            frame.ii = (int)&text_buffer;
-            draw_panel_text(frame.ii, 0xfa, frame.y, 0, 0xb);
+            frame.text_2 = (int)&text_buffer;
+            draw_panel_text(frame.text_2, 0xfa, frame.y, 0, 0xb);
         }
         if (drivers[(&DAT_006b7430)[frame.row]].absence_cause == 'd') {
             LoadStringA(app_instance, 0xc85, &text_buffer, 0xff);
-            frame.ff = (int)&text_buffer;
-            draw_text(frame.ff, frame.x, frame.y, 0);
+            frame.text = (int)&text_buffer;
+            draw_text(frame.text, frame.x, frame.y, 0);
         }
         else {
             draw_number((int)(char)drivers[(&DAT_006b7430)[frame.row]].absence_races, frame.x, frame.y, 0);
         }
     }
-    if (param_2 != 0) {
+    if (redraw != 0) {
         show_area(0x1e, 100, 0x176, 0xcd);
     }
 }

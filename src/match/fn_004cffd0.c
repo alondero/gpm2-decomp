@@ -5,16 +5,16 @@
 #include <windows.h>
 
 extern short player_team;
-int FUN_004cff40(int param_1, int param_2);
+int chassis_cost(int team, int seat);
 
 int FUN_004cffd0(unsigned int param_1, int param_2)
 {
-    int local_c;
-    int local_8;
+    int seat;
+    int result;
 
-    local_8 = 0;
-    for (local_c = 0; local_c < param_2; local_c = local_c + 1) {
-        local_8 = local_8 + FUN_004cff40((int)player_team, local_c);
+    result = 0;
+    for (seat = 0; seat < param_2; seat = seat + 1) {
+        result = result + chassis_cost((int)player_team, seat);
     }
-    return local_8;
+    return result;
 }

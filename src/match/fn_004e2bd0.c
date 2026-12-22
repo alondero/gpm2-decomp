@@ -7,11 +7,11 @@ extern int _DAT_00645fca;
 
 unsigned int FUN_004e2bd0(void)
 {
-    int local_8;
+    int result;
 
-    local_8 = (unsigned int)current_track.wing_angle;
+    result = (unsigned int)current_track.wing_angle;
     if (_DAT_00645fca >= 2) {
-        local_8 = local_8 + 5;
+        result = result + 5;
     }
-    return local_8;
+    return result;
 }

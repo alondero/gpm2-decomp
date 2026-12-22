@@ -8,7 +8,7 @@ extern unsigned int pressed_key;
 extern unsigned int panel_flags;
 extern unsigned int panel_control;
 extern unsigned int panel_event;
-int draw_panel_control(int param_1, unsigned char param_2);
+int draw_panel_control(int control, unsigned char flags);
 int FUN_004074b0(void);
 int FUN_00450620(void);
 

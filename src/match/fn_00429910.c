@@ -27,9 +27,9 @@ extern int page_subject;
 extern char staff_kind;
 int load_team_drivers_page(void);
 int show_letter_page(void);
-int FUN_00427330(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned char param_5, unsigned int param_6, unsigned int param_7);
+int FUN_00427330(int driver, unsigned int team, unsigned int seat, unsigned int param_4, unsigned char param_5, unsigned int param_6, unsigned int param_7);
 int FUN_0042b430(void);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int atoi();
 int atol();
 int memcpy();
@@ -38,29 +38,29 @@ int strcpy();
 void FUN_00429910(void)
 {
     struct {
-        unsigned char local_ec;
+        unsigned char team;
         unsigned char local_eb;
-        unsigned char local_ea [52];
+        unsigned char buffer [52];
         unsigned char local_b6 [2];
-        unsigned char local_b4;
+        unsigned char driver;
         unsigned char local_b3;
-        unsigned char local_b2 [174];
-        int local_8;
+        unsigned char buffer_2 [174];
+        int other_driver;
     } frame;
 
     if (staff_kind == 8) {
-        frame.local_8 = FUN_00427330(page_choice_1, (int)player_team, page_choice_3,
+        frame.other_driver = FUN_00427330(page_choice_1, (int)player_team, page_choice_3,
             atol(&page_text + 0x32), atoi(&page_text + 0x64),
             atol(&page_text + 0x96), atol(&page_text + 0xc8));
         if (network_mode != 0) {
-            memcpy(frame.local_b2, &drivers[page_choice_1], 0xae);
-            frame.local_b4 = (unsigned char)page_choice_1;
+            memcpy(frame.buffer_2, &drivers[page_choice_1], 0xae);
+            frame.driver = (unsigned char)page_choice_1;
             frame.local_b3 = 0;
-            send_packet(0x4b, 0, 0xfb, 0, &frame.local_b4, 0xb0);
-            if (frame.local_8 != -1) {
-                frame.local_b4 = (unsigned char)frame.local_8;
-                memcpy(frame.local_b2, &drivers[frame.local_8], 0xae);
-                send_packet(0x4b, 0, 0xfb, 0, &frame.local_b4, 0xb0);
+            send_packet(0x4b, 0, 0xfb, 0, &frame.driver, 0xb0);
+            if (frame.other_driver != -1) {
+                frame.driver = (unsigned char)frame.other_driver;
+                memcpy(frame.buffer_2, &drivers[frame.other_driver], 0xae);
+                send_packet(0x4b, 0, 0xfb, 0, &frame.driver, 0xb0);
             }
             FUN_0042b430();
         }
@@ -106,10 +106,10 @@ void FUN_00429910(void)
             break;
         }
         if (network_mode != 0) {
-            memcpy(frame.local_ea, (char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3b4), 0x34);
-            frame.local_ec = (unsigned char)player_team;
+            memcpy(frame.buffer, (char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3b4), 0x34);
+            frame.team = (unsigned char)player_team;
             frame.local_eb = staff_kind - 4;
-            send_packet(0x48, 0, 0xfb, 0, &frame.local_ec, 0x36);
+            send_packet(0x48, 0, 0xfb, 0, &frame.team, 0x36);
         }
         DAT_006b7420 = (int)staff_kind;
         page_choice_1 = (int)player_team;

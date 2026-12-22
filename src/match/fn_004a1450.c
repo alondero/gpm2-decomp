@@ -9,27 +9,27 @@ extern short race_seat;
 extern char team_names;
 extern unsigned char text_colour;
 extern char DAT_00718a48;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-unsigned char * driver_name(int param_1);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+unsigned char * driver_name(int driver);
+int fill_area(int x, int y, int width, int height, int colour);
+int find_driver(unsigned int team, unsigned int seat);
 int FUN_004a1580(void);
 int sprintf();
 
 void FUN_004a1450(void)
 {
-    int iVar1;
-    char local_60 [92];
+    int driver;
+    char text [92];
 
-    iVar1 = find_driver((int)race_team, (int)race_seat) - 1;
+    driver = find_driver((int)race_team, (int)race_seat) - 1;
     if (race_view_on == 0) {
     }
     else {
         fill_area(0x1a, 6, 0x82, 0xe, 0xe);
         fill_area(0xa6, 6, 0x7f, 0xe, 0xb9);
         text_colour = 0xdc;
-        sprintf(local_60, &DAT_00718a48, driver_name(iVar1));
-        draw_text(local_60, 0x1c, 5, 0);
+        sprintf(text, &DAT_00718a48, driver_name(driver));
+        draw_text(text, 0x1c, 5, 0);
         draw_text(&team_names + (unsigned int)teams[race_team].name * 0x14, 0xa8, 5, 0);
         FUN_004a1580();
     }

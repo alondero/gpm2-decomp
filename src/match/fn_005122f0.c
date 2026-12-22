@@ -8,9 +8,9 @@ extern short car_count;
 extern char team_names;
 extern char DAT_0071bf00;
 int draw_panel_text();
-unsigned char * driver_name(int param_1);
+unsigned char * driver_name(int driver);
 unsigned int compare_unsigned();
-int car_number(int param_1);
+int car_number(int car);
 int qsort();
 int sprintf();
 

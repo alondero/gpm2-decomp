@@ -4,7 +4,7 @@
 typedef int code();
 
 int no_key_action(void);
-int fade_to_black(code *param_1);
+int fade_to_black(code *callback);
 int FUN_004ef280(void);
 
 void FUN_004eeb00(void)

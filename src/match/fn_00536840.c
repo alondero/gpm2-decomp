@@ -37,38 +37,38 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int sprintf();
 extern int strcpy();
 
-int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
+int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
-        int local_8;
+        int text;
+        int text_2;
         int local_4;
     } _f;
 #pragma pack(pop)
 
     switch (param_2) {
     case 0x110:
-        centre_window(param_1, DAT_005424ec);
+        centre_window(handle, DAT_005424ec);
         DAT_005498c4 = 3;
         DAT_005498a0 = 1;
-        DAT_0054ce74 = param_1;
-        FUN_00536b90(param_1);
-        FUN_00536700(param_1);
+        DAT_0054ce74 = handle;
+        FUN_00536b90(handle);
+        FUN_00536700(handle);
         sprintf((int)DAT_005424f0, (int)DAT_0071cb98, (int)DAT_0054cb90);
-        DAT_0054247c = GetDlgItem(param_1, 0x3f7);
+        DAT_0054247c = GetDlgItem(handle, 0x3f7);
         SetWindowTextA(DAT_0054247c, (int)DAT_005424f0);
         LoadStringA(app_instance, 0x3e92, (int)text_buffer, 0xff);
-        _f.local_8 = (int)text_buffer;
-        SetWindowTextA(param_1, _f.local_8);
+        _f.text_2 = (int)text_buffer;
+        SetWindowTextA(handle, _f.text_2);
         return 1;
     case 0x111:
         switch ((unsigned int)param_3) {
         case 0x3f5:
             switch ((unsigned int)param_4 >> 0x10 & 0xffff) {
             case 1:
-                DAT_0054cc1c = SendDlgItemMessageA(param_1, 0x3f5, 0x147, 0, 0);
-                DAT_0054cc1c = SendDlgItemMessageA(param_1, 0x3f5, 0x150, DAT_0054cc1c, 0);
+                DAT_0054cc1c = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
+                DAT_0054cc1c = SendDlgItemMessageA(handle, 0x3f5, 0x150, DAT_0054cc1c, 0);
                 FUN_00536cd0(_f.local_4);
                 strcpy((int)(DAT_0054ccb0 + 0x18), (int)(DAT_0071c810 + DAT_0054cc1c * 0xa));
                 DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054ba50);
@@ -79,9 +79,9 @@ int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
         case 0x3e9:
             if (DAT_0071c8cc == 0) {
                 LoadStringA(app_instance, 0x3e94, (int)text_buffer, 0xff);
-                _f.local_c = (int)text_buffer;
-                if (MessageBoxA(param_1, _f.local_c, "Grand Prix Manager 2", 0x24) == 6) {
-                    EndDialog(param_1, 0);
+                _f.text = (int)text_buffer;
+                if (MessageBoxA(handle, _f.text, "Grand Prix Manager 2", 0x24) == 6) {
+                    EndDialog(handle, 0);
                     DAT_0054cc30 = 3;
                 }
                 else {
@@ -93,7 +93,7 @@ int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
                 DAT_005498a0 = 0;
                 DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054df30);
                 wait_for_messages(0x7d0);
-                EndDialog(param_1, 0);
+                EndDialog(handle, 0);
                 if (param_3 == 3) {
                     DAT_0054cc30 = 2;
                 }
@@ -103,7 +103,7 @@ int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
             }
             return 1;
         case 2:
-            EndDialog(param_1, 0);
+            EndDialog(handle, 0);
             DAT_0054cc30 = 0;
             *(char *)DAT_0054ccb0 = 0;
             DAT_005498b4 = 1;

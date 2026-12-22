@@ -11,6 +11,7 @@ costs nothing.
     python tools/match_read.py names      # names from src/match/names.tsv instead of addresses
     python tools/match_read.py padding    # after editing a header: make including it leave operand order alone
     python tools/match_read.py records    # members of the tables declared in src/match/*.h instead of byte offsets
+    python tools/match_read.py variables  # parameters and locals named after what they hold (tools/match_variables.py)
 """
 import argparse
 import re
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import match, match_records  # noqa: E402
+from tools import match, match_records, match_variables  # noqa: E402
 
 CACHE = "obj-read"
 NOT_CODE = re.compile(r'("(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|/\*.*?\*/|//[^\n]*)', re.S)
@@ -469,10 +470,21 @@ def declaration(name):
     return re.compile(r"(?m)^extern [^\n;(]*?\b%s\b[^\n;]*;\n" % name)
 
 
-def rename_proposals(text):
-    """The text with every address that names.tsv lists written as its name. Tables belong to the records pass."""
+def plain_names():
+    """{address: name} from names.tsv, without the tables, which belong to the records pass."""
     tables = set(match_records.Headers().tables)
-    names = {va: name for name, va in match.ledger_names().items() if name not in tables}
+    return {va: name for name, va in match.ledger_names().items() if name not in tables}
+
+
+def name_pass():
+    """The proposals function of the names pass. It reads the headers once for all files."""
+    names = plain_names()
+    return lambda text: rename_proposals(text, names)
+
+
+def rename_proposals(text, names=None):
+    """The text with every address that names.tsv lists written as its name."""
+    names = plain_names() if names is None else names
     code = code_only(text)
     used = set(IDENTIFIER.findall(code))
     fresh, joined = {}, {}
@@ -500,16 +512,30 @@ def rename_proposals(text):
 
 
 # --------------------------------------------------------------------------
+# Variables: parameters and locals named after what they hold
+# --------------------------------------------------------------------------
+
+def variable_pass():
+    """The proposals function of the variables pass. It reads every source once, because meanings spread through calls."""
+    meanings = match_variables.all_meanings()
+
+    def proposals(text):
+        versions = match_variables.proposals(text, meanings)
+        return versions + [shifted(version, count) for version in versions[:1] for count in SHIFTS if "unused_" not in text]
+    return proposals
+
+
+# --------------------------------------------------------------------------
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = {"names": rename_proposals, "tidy": tidy_proposals}
+PASSES = {"names": name_pass, "tidy": lambda: tidy_proposals, "variables": variable_pass}
 
 
 def run_pass(name, paths, session, log=print):
-    proposals = {}
+    proposals, propose = {}, PASSES[name]()
     for path in paths:
-        texts = PASSES[name](path.read_text(encoding="utf-8"))
+        texts = propose(path.read_text(encoding="utf-8"))
         if texts:
             proposals[path] = texts
     result = settle(session, proposals, log)
@@ -536,8 +562,9 @@ def main(argv=None):
     else:
         paths = [path for path in match.source_files() if match.read_stamp(path) == "exact"][::arguments.sample]
     if arguments.show and arguments.action != "records":
+        propose = PASSES[arguments.action]()
         for path in paths:
-            texts = PASSES[arguments.action](path.read_text(encoding="utf-8"))
+            texts = propose(path.read_text(encoding="utf-8"))
             print(texts[0] if texts else "%s: nothing to change" % path.name)
         return 0
     if arguments.action == "records":

@@ -8,7 +8,7 @@ extern unsigned char session_type;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
 
 void FUN_0049d8e0(void)
 {

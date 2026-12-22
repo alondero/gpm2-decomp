@@ -13,29 +13,29 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-char FUN_0040b590(int param_1, int param_2)
+char FUN_0040b590(int team, int param_2)
 {
 #pragma pack(push, 1)
     struct {
-        int local_290;
-        int local_28c;
-        int local_288;
-        int local_284;
-        int local_280;
-        int local_27c;
-        int local_278;
-        int local_274;
+        int text;
+        int text_2;
+        int text_3;
+        int text_4;
+        int text_5;
+        int text_6;
+        int text_7;
+        int text_8;
         int local_270;
-        char local_26c[100];
+        char format[100];
         int local_208;
-        int local_204;
-        char local_200[100];
+        int title;
+        char format_2[100];
         int local_19c;
-        char local_198[100];
+        char format_3[100];
         int local_134;
-        char local_130;
+        char text_9;
         char pad_1[199];
-        char local_68[100];
+        char format_4[100];
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -47,68 +47,68 @@ char FUN_0040b590(int param_1, int param_2)
     _f.local_4 = 0;
     if (param_2 == 1) {
         LoadStringA(app_instance, 0x21f1, (int)text_buffer, 0xff);
-        _f.local_274 = (int)text_buffer;
-        strcpy((int)_f.local_26c, _f.local_274);
+        _f.text_8 = (int)text_buffer;
+        strcpy((int)_f.format, _f.text_8);
         LoadStringA(app_instance, 0x21f3, (int)text_buffer, 0xff);
-        _f.local_278 = (int)text_buffer;
-        strcpy((int)_f.local_200, _f.local_278);
+        _f.text_7 = (int)text_buffer;
+        strcpy((int)_f.format_2, _f.text_7);
         LoadStringA(app_instance, 0x21f2, (int)text_buffer, 0xff);
-        _f.local_27c = (int)text_buffer;
-        strcpy((int)_f.local_68, _f.local_27c);
+        _f.text_6 = (int)text_buffer;
+        strcpy((int)_f.format_4, _f.text_6);
         LoadStringA(app_instance, 0x21f4, (int)text_buffer, 0xff);
-        _f.local_280 = (int)text_buffer;
-        strcpy((int)_f.local_198, _f.local_280);
+        _f.text_5 = (int)text_buffer;
+        strcpy((int)_f.format_3, _f.text_5);
         LoadStringA(app_instance, 0x21f0, (int)title_buffer, 0xff);
-        _f.local_204 = (int)title_buffer;
+        _f.title = (int)title_buffer;
     }
     else {
         LoadStringA(app_instance, 0x21eb, (int)text_buffer, 0xff);
-        _f.local_284 = (int)text_buffer;
-        strcpy((int)_f.local_26c, _f.local_284);
+        _f.text_4 = (int)text_buffer;
+        strcpy((int)_f.format, _f.text_4);
         LoadStringA(app_instance, 0x21ed, (int)text_buffer, 0xff);
-        _f.local_288 = (int)text_buffer;
-        strcpy((int)_f.local_200, _f.local_288);
+        _f.text_3 = (int)text_buffer;
+        strcpy((int)_f.format_2, _f.text_3);
         LoadStringA(app_instance, 0x21ef, (int)text_buffer, 0xff);
-        _f.local_28c = (int)text_buffer;
-        strcpy((int)_f.local_68, _f.local_28c);
+        _f.text_2 = (int)text_buffer;
+        strcpy((int)_f.format_4, _f.text_2);
         LoadStringA(app_instance, 0x21ee, (int)text_buffer, 0xff);
-        _f.local_290 = (int)text_buffer;
-        strcpy((int)_f.local_198, _f.local_290);
+        _f.text = (int)text_buffer;
+        strcpy((int)_f.format_3, _f.text);
         LoadStringA(app_instance, 0x21ec, (int)title_buffer, 0xff);
-        _f.local_204 = (int)title_buffer;
+        _f.title = (int)title_buffer;
     }
-    _f.local_130 = 0;
-    if (param_1 > -1) {
-        if (teams[param_1].parts_supplier == 5) {
-            sprintf((int)&_f.local_130, (int)_f.local_26c, (int)(team_names + teams[param_1].name * 0x14));
+    _f.text_9 = 0;
+    if (team > -1) {
+        if (teams[team].parts_supplier == 5) {
+            sprintf((int)&_f.text_9, (int)_f.format, (int)(team_names + teams[team].name * 0x14));
         }
-        if (teams[param_1].tyre_supplier == 5) {
-            sprintf((int)&_f.local_130, (int)_f.local_200, (int)(team_names + teams[param_1].name * 0x14));
+        if (teams[team].tyre_supplier == 5) {
+            sprintf((int)&_f.text_9, (int)_f.format_2, (int)(team_names + teams[team].name * 0x14));
         }
-        if (teams[param_1].fuel_supplier == 5) {
-            sprintf((int)&_f.local_130, (int)_f.local_68, (int)(team_names + teams[param_1].name * 0x14));
+        if (teams[team].fuel_supplier == 5) {
+            sprintf((int)&_f.text_9, (int)_f.format_4, (int)(team_names + teams[team].name * 0x14));
         }
-        if (teams[param_1].engine_seasons == 4) {
-            sprintf((int)&_f.local_130, (int)_f.local_198, (int)(team_names + teams[param_1].name * 0x14));
+        if (teams[team].engine_seasons == 4) {
+            sprintf((int)&_f.text_9, (int)_f.format_3, (int)(team_names + teams[team].name * 0x14));
         }
     }
     else {
-        for (param_1 = 0; param_1 < 0xd; param_1++) {
-            if (teams[param_1].control == 1) {
-                if (teams[param_1].parts_supplier == 5) {
-                    sprintf((int)&_f.local_130, (int)_f.local_26c, (int)(team_names + teams[param_1].name * 0x14));
+        for (team = 0; team < 0xd; team++) {
+            if (teams[team].control == 1) {
+                if (teams[team].parts_supplier == 5) {
+                    sprintf((int)&_f.text_9, (int)_f.format, (int)(team_names + teams[team].name * 0x14));
                 }
                 else {
-                    if (teams[param_1].tyre_supplier == 5) {
-                        sprintf((int)&_f.local_130, (int)_f.local_200, (int)(team_names + teams[param_1].name * 0x14));
+                    if (teams[team].tyre_supplier == 5) {
+                        sprintf((int)&_f.text_9, (int)_f.format_2, (int)(team_names + teams[team].name * 0x14));
                     }
                     else {
-                        if (teams[param_1].fuel_supplier == 5) {
-                            sprintf((int)&_f.local_130, (int)_f.local_68, (int)(team_names + teams[param_1].name * 0x14));
+                        if (teams[team].fuel_supplier == 5) {
+                            sprintf((int)&_f.text_9, (int)_f.format_4, (int)(team_names + teams[team].name * 0x14));
                         }
                         else {
-                            if (teams[param_1].engine_seasons == 4) {
-                                sprintf((int)&_f.local_130, (int)_f.local_198, (int)(team_names + teams[param_1].name * 0x14));
+                            if (teams[team].engine_seasons == 4) {
+                                sprintf((int)&_f.text_9, (int)_f.format_3, (int)(team_names + teams[team].name * 0x14));
                             }
                         }
                     }
@@ -116,8 +116,8 @@ char FUN_0040b590(int param_1, int param_2)
             }
         }
     }
-    if (_f.local_130 != 0) {
-        show_message(main_window, (int)&_f.local_130, _f.local_204, 0);
+    if (_f.text_9 != 0) {
+        show_message(main_window, (int)&_f.text_9, _f.title, 0);
         return 0;
     }
     else {

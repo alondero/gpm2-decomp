@@ -16,73 +16,73 @@ extern int strchr();
 extern int strncpy();
 extern int tolower();
 
-void FUN_004f9850(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+void FUN_004f9850(int param_1, int param_2, int text, int param_4, int text_2, int param_6)
 {
 #pragma pack(push, 1)
     struct {
-        char local_1b0;
+        char letter;
         char pad_1[3];
-        int local_1ac;
+        int text;
         int local_1a8;
         char local_1a4[200];
         int local_dc;
-        char local_d8[200];
-        int local_10;
+        char lparam[200];
+        int text_2;
         int local_c;
-        int local_8;
+        int wparam;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_10 = (int)_f.local_1a4;
-    _f.local_1ac = (int)_f.local_d8;
+    _f.text_2 = (int)_f.local_1a4;
+    _f.text = (int)_f.lparam;
     if ((param_1 & DAT_0058aa20) != 0 && DAT_0058aa38 != 0) {
-        *(char *)(_f.local_1ac) = 0;
+        *(char *)(_f.text) = 0;
         if ((DAT_0058aa24 & 1) != 0) {
-            strcat(_f.local_1ac, FUN_004f9bd0(param_1));
+            strcat(_f.text, FUN_004f9bd0(param_1));
         }
         if ((DAT_0058aa24 & 4) != 0) {
-            strcat(_f.local_1ac, param_3);
+            strcat(_f.text, text);
         }
         if ((DAT_0058aa24 & 8) != 0) {
-            sprintf(strchr(_f.local_1ac, 0), "(%d)", param_4);
+            sprintf(strchr(_f.text, 0), "(%d)", param_4);
         }
-        strcat(_f.local_1ac, " : ");
+        strcat(_f.text, " : ");
         if ((DAT_0058aa24 & 2) != 0) {
-            sprintf(strchr(_f.local_1ac, 0), "(%s)     ", param_2);
+            sprintf(strchr(_f.text, 0), "(%s)     ", param_2);
         }
         if ((DAT_0058aa24 & 0x10) != 0) {
-            strncpy(_f.local_10, (int)_f.local_d8, 0xc7);
-            strncpy(_f.local_10, param_5, 0xc7);
+            strncpy(_f.text_2, (int)_f.lparam, 0xc7);
+            strncpy(_f.text_2, text_2, 0xc7);
             _f.local_dc = (int)&param_6;
-            while ((_f.local_1a8 = strchr(_f.local_10, 0x25)) != 0) {
+            while ((_f.local_1a8 = strchr(_f.text_2, 0x25)) != 0) {
                 *(char *)(_f.local_1a8) = 0;
-                strcat(_f.local_1ac, _f.local_10);
+                strcat(_f.text, _f.text_2);
                 _f.local_1a8++;
-                _f.local_10 = _f.local_1a8;
-                _f.local_1b0 = tolower(*(char *)(_f.local_10));
-                _f.local_10++;
-                if (_f.local_1b0 == 0x63) {
+                _f.text_2 = _f.local_1a8;
+                _f.letter = tolower(*(char *)(_f.text_2));
+                _f.text_2++;
+                if (_f.letter == 0x63) {
                     _f.local_dc += 4;
-                    sprintf(strchr(_f.local_1ac, 0), (int)DAT_0071b580, *(char *)(_f.local_dc - 4));
+                    sprintf(strchr(_f.text, 0), (int)DAT_0071b580, *(char *)(_f.local_dc - 4));
                 }
                 else {
-                    if (_f.local_1b0 == 0x64) {
+                    if (_f.letter == 0x64) {
                         _f.local_dc += 4;
-                        sprintf(strchr(_f.local_1ac, 0), (int)DAT_0071b584, *(int *)(_f.local_dc - 4));
+                        sprintf(strchr(_f.text, 0), (int)DAT_0071b584, *(int *)(_f.local_dc - 4));
                     }
                     else {
-                        if (_f.local_1b0 == 0x6c && *(char *)(_f.local_10) == 0x64) {
+                        if (_f.letter == 0x6c && *(char *)(_f.text_2) == 0x64) {
                             _f.local_dc += 4;
-                            sprintf(strchr(_f.local_1ac, 0), (int)DAT_0071b588, *(int *)(_f.local_dc - 4));
-                            _f.local_10++;
+                            sprintf(strchr(_f.text, 0), (int)DAT_0071b588, *(int *)(_f.local_dc - 4));
+                            _f.text_2++;
                         }
                         else {
-                            if (_f.local_1b0 == 0x73) {
+                            if (_f.letter == 0x73) {
                                 _f.local_dc += 4;
                                 _f.local_c = *(int *)(_f.local_dc - 4);
                                 while (*(char *)(_f.local_c) != 0) {
-                                    _f.local_4 = strchr(_f.local_1ac, 0);
+                                    _f.local_4 = strchr(_f.text, 0);
                                     *(char *)(_f.local_4) = *(char *)(_f.local_c);
                                     _f.local_4++;
                                     *(char *)(_f.local_4) = 0;
@@ -93,13 +93,13 @@ void FUN_004f9850(int param_1, int param_2, int param_3, int param_4, int param_
                     }
                 }
             }
-            strcat(_f.local_1ac, _f.local_10);
+            strcat(_f.text, _f.text_2);
         }
-        SendMessageA(DAT_0058aa34, 0x181, -1, (int)_f.local_d8);
-        _f.local_8 = SendMessageA(DAT_0058aa34, 0x18b, 0, 0);
-        _f.local_8--;
-        SendMessageA(DAT_0058aa34, 0x186, _f.local_8, 0);
-        if (_f.local_8 > 0xc8) {
+        SendMessageA(DAT_0058aa34, 0x181, -1, (int)_f.lparam);
+        _f.wparam = SendMessageA(DAT_0058aa34, 0x18b, 0, 0);
+        _f.wparam--;
+        SendMessageA(DAT_0058aa34, 0x186, _f.wparam, 0);
+        if (_f.wparam > 0xc8) {
             SendMessageA(DAT_0058aa34, 0x182, 0, 0);
         }
     }

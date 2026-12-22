@@ -9,25 +9,25 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int panel_x;
 extern int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int param_1);
 
 void draw_driver_salary_panel(void)
 {
-    int local_8;
-    char *pcVar1;
-    char *pcVar2;
+    int e;
+    char *text;
+    char *the_text;
 
-    local_8 = 0;
+    e = 0;
     draw_panel_title(0);
     LoadStringA(app_instance, 0x11b3, &text_buffer, 0xff);
-    pcVar1 = &text_buffer;
-    draw_panel_text(pcVar1, 0x14, 0x23, 0, 0xdc);
+    text = &text_buffer;
+    draw_panel_text(text, 0x14, 0x23, 0, 0xdc);
     text_colour = 0xdc;
-    for (; local_8 < 3; local_8 = local_8 + 1) {
-        LoadStringA(app_instance, local_8 + 0x3aee, &text_buffer, 0xff);
-        pcVar2 = &text_buffer;
-        draw_text(pcVar2, panel_x + 0x14, local_8 * 0x19 + panel_y + 0x3c, 0);
+    for (; e < 3; e = e + 1) {
+        LoadStringA(app_instance, e + 0x3aee, &text_buffer, 0xff);
+        the_text = &text_buffer;
+        draw_text(the_text, panel_x + 0x14, e * 0x19 + panel_y + 0x3c, 0);
     }
 }

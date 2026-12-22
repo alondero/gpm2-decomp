@@ -8,15 +8,15 @@ extern unsigned int DAT_006b7434;
 
 void FUN_00426f00(void)
 {
-    int local_8;
+    int driver;
 
-    for (local_8 = 0; local_8 < 0x4e; local_8 = local_8 + 1) {
-        if (drivers[local_8].team != 2) {
-            if (DAT_006b7430 < drivers[local_8].race_bonus) {
-                DAT_006b7430 = drivers[local_8].race_bonus;
+    for (driver = 0; driver < 0x4e; driver = driver + 1) {
+        if (drivers[driver].team != 2) {
+            if (DAT_006b7430 < drivers[driver].race_bonus) {
+                DAT_006b7430 = drivers[driver].race_bonus;
             }
-            if (DAT_006b7434 < drivers[local_8].championship_bonus) {
-                DAT_006b7434 = drivers[local_8].championship_bonus;
+            if (DAT_006b7434 < drivers[driver].championship_bonus) {
+                DAT_006b7434 = drivers[driver].championship_bonus;
             }
         }
     }

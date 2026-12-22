@@ -3,14 +3,14 @@
 
 #include "window.h"
 
-int FUN_004f5e30(int param_1)
+int FUN_004f5e30(int handle)
 {
-    int local_8;
+    int window;
 
-    for (local_8 = 0; local_8 < 7; local_8 = local_8 + 1) {
-        if ((windows[local_8].in_use != 0) &&
-            (windows[local_8].handle == param_1)) {
-            return local_8;
+    for (window = 0; window < 7; window = window + 1) {
+        if ((windows[window].in_use != 0) &&
+            (windows[window].handle == handle)) {
+            return window;
         }
     }
     return -1;

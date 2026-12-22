@@ -5,18 +5,18 @@
 #include "team.h"
 
 extern unsigned char DAT_006b4780;
-int FUN_0049d370(int param_1);
+int FUN_0049d370(int line);
 
-unsigned int FUN_0049d120(int param_1, int param_2)
+unsigned int FUN_0049d120(int team, int param_2)
 {
-    int local_c;
+    int i;
     unsigned char *p;
 
-    p = &DAT_006b4780 + param_1 * 0x1b0 + param_2 * 0x90;
-    for (local_c = 0; local_c < 9; local_c = local_c + 1) {
-        if (((FUN_0049d370(local_c) == 1) &&
-            (((unsigned int)*(unsigned short *)(p + 0x14) & (1 << local_c)) != 0)) &&
-            (teams[param_1].line_progress[local_c] / 10 > (unsigned char)p[6] + 1)) {
+    p = &DAT_006b4780 + team * 0x1b0 + param_2 * 0x90;
+    for (i = 0; i < 9; i = i + 1) {
+        if (((FUN_0049d370(i) == 1) &&
+            (((unsigned int)*(unsigned short *)(p + 0x14) & (1 << i)) != 0)) &&
+            (teams[team].line_progress[i] / 10 > (unsigned char)p[6] + 1)) {
             return 1;
         }
     }

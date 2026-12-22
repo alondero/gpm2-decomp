@@ -3,9 +3,9 @@
 
 extern unsigned short game_options;
 extern unsigned int panel_control;
-int draw_panel_control(int param_1, unsigned char param_2);
-int close_panel(unsigned char param_1);
-int toggle_control(int param_1, int param_2);
+int draw_panel_control(int control, unsigned char flags);
+int close_panel(unsigned char flags);
+int toggle_control(int control, int style);
 int enable_race_menus(void);
 int show_race_windows(void);
 

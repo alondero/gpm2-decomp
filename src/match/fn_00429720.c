@@ -3,12 +3,12 @@
 
 #include "driver.h"
 
-unsigned int FUN_00429720(int param_1)
+unsigned int FUN_00429720(int driver)
 {
-    if (0xe <= drivers[param_1].team) {
+    if (0xe <= drivers[driver].team) {
         return 1;
     }
-    if (8 < drivers[param_1].contract_races_left) {
+    if (8 < drivers[driver].contract_races_left) {
         return 0;
     }
     return 1;

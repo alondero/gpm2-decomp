@@ -6,11 +6,11 @@ extern int DAT_006b742c;
 extern char staff_kind;
 extern int DAT_00715ca4;
 int show_main_page(void);
-int draw_page_background(char param_1);
-int FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3);
-int show_illegal_car_letter_page(int param_1);
-int FUN_00426fe0(int param_1, unsigned int param_2, unsigned int param_3);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_page_background(char background);
+int FUN_00424d80(int letter_number, unsigned int amount, unsigned int param_3);
+int show_illegal_car_letter_page(int letter_number);
+int FUN_00426fe0(int letter_number, unsigned int amount, unsigned int param_3);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void FUN_0042a090(void)
 {

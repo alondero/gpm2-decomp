@@ -4,25 +4,25 @@
 extern int DAT_00589fe0;
 extern int scratch_buffer;
 int stop_page_timer(void);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int show_page(unsigned int param_1);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
 
 void FUN_004faf00(void)
 {
-    int pp;
-    int mm;
+    int the_pictures;
+    int height;
 
-    mm = DAT_00589fe0 << 2;
-    mm = (mm < 0x40 ? mm : 0x40) > 0 ? (mm < 0x40 ? mm : 0x40) : 0;
-    if (0x40 - mm != 0) {
-        pp = scratch_buffer + 0x1000;
-        draw_picture(0, 0x113, mm + 0x4c, 0x40, 0x40 - mm, pp);
+    height = DAT_00589fe0 << 2;
+    height = (height < 0x40 ? height : 0x40) > 0 ? (height < 0x40 ? height : 0x40) : 0;
+    if (0x40 - height != 0) {
+        the_pictures = scratch_buffer + 0x1000;
+        draw_picture(0, 0x113, height + 0x4c, 0x40, 0x40 - height, the_pictures);
     }
-    if (mm != 0) {
-        pp = scratch_buffer;
-        pp = pp + (0x40 - mm) * 0x40;
-        draw_picture(0, 0x113, 0x4c, 0x40, mm, pp);
+    if (height != 0) {
+        the_pictures = scratch_buffer;
+        the_pictures = the_pictures + (0x40 - height) * 0x40;
+        draw_picture(0, 0x113, 0x4c, 0x40, height, the_pictures);
     }
     DAT_00589fe0 = DAT_00589fe0 + 1;
     show_area(0x113, 0x4c, 0x40, 0x40);

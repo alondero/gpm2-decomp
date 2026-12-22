@@ -32,79 +32,79 @@ void copy_plans_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_44;
-        int local_40;
-        int local_3c;
-        int local_38;
-        int local_34;
-        int local_30;
-        int local_2c;
-        int local_28;
-        int local_24;
-        int local_20;
-        int local_1c;
-        int local_18;
+        int text;
+        int title;
+        int text_2;
+        int title_2;
+        int text_3;
+        int title_3;
+        int text_4;
+        int title_4;
+        int text_5;
+        int title_5;
+        int count;
+        int i;
         int local_14;
         int local_10;
         int local_c;
-        int local_8;
-        int local_4;
+        int control;
+        int team;
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = panel_control;
+    _f.control = panel_control;
     _f.local_c = page_choice_2;
     _f.local_14 = 0;
     close_panel(0);
     if (page_context == 6) {
-        _f.local_4 = player_team;
+        _f.team = player_team;
         _f.local_c = 2;
     }
     else {
-        _f.local_4 = page_choice_1;
+        _f.team = page_choice_1;
     }
-    if (_f.local_8 != 0) {
+    if (_f.control != 0) {
         unsaved_changes = 1;
     }
-    switch (_f.local_8) {
+    switch (_f.control) {
     case 0:
         FUN_00454370(1);
         break;
     case 1:
-        _f.local_1c = 0;
-        _f.local_10 = _f.local_1c;
+        _f.count = 0;
+        _f.local_10 = _f.count;
         if (page_context == 6) {
-            for (_f.local_18 = 0; _f.local_18 < 3; _f.local_18++) {
+            for (_f.i = 0; _f.i < 3; _f.i++) {
                 _f.local_10++;
-                if (FUN_0045fc30(page_choice_1, page_choice_2, _f.local_4, _f.local_18) != 0) {
-                    _f.local_1c++;
+                if (FUN_0045fc30(page_choice_1, page_choice_2, _f.team, _f.i) != 0) {
+                    _f.count++;
                 }
             }
         }
         else {
-            for (_f.local_18 = 0; _f.local_18 < 3; _f.local_18++) {
-                if (_f.local_18 != page_choice_2) {
+            for (_f.i = 0; _f.i < 3; _f.i++) {
+                if (_f.i != page_choice_2) {
                     _f.local_10++;
-                    if (FUN_0045fc30(page_choice_1, page_choice_2, _f.local_4, _f.local_18) != 0) {
-                        _f.local_1c++;
+                    if (FUN_0045fc30(page_choice_1, page_choice_2, _f.team, _f.i) != 0) {
+                        _f.count++;
                     }
                 }
             }
         }
-        if (_f.local_1c == _f.local_10) {
+        if (_f.count == _f.local_10) {
             LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-            _f.local_20 = (int)title_buffer;
+            _f.title_5 = (int)title_buffer;
             LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
-            _f.local_24 = (int)text_buffer;
-            show_message(main_window, _f.local_24, _f.local_20, 0);
+            _f.text_5 = (int)text_buffer;
+            show_message(main_window, _f.text_5, _f.title_5, 0);
         }
         else {
-            if (_f.local_1c != 0) {
+            if (_f.count != 0) {
                 LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-                _f.local_28 = (int)title_buffer;
+                _f.title_4 = (int)title_buffer;
                 LoadStringA(app_instance, 0x3bb0, (int)text_buffer, 0xff);
-                _f.local_2c = (int)text_buffer;
-                show_message(main_window, _f.local_2c, _f.local_28, 0);
+                _f.text_4 = (int)text_buffer;
+                show_message(main_window, _f.text_4, _f.title_4, 0);
                 goto LAB_0045f8ab;
             }
         }
@@ -115,53 +115,53 @@ void copy_plans_panel_action(void)
     case 2:
         switch (_f.local_c) {
         case 0:
-            _f.local_18 = 1;
+            _f.i = 1;
             break;
         case 1:
-            _f.local_18 = 0;
+            _f.i = 0;
             break;
         case 2:
-            _f.local_18 = 0;
+            _f.i = 0;
             break;
         }
-        if (FUN_0045fc30(page_choice_1, page_choice_2, _f.local_4, _f.local_18) != 0) {
+        if (FUN_0045fc30(page_choice_1, page_choice_2, _f.team, _f.i) != 0) {
             LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-            _f.local_30 = (int)title_buffer;
+            _f.title_3 = (int)title_buffer;
             LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
-            _f.local_34 = (int)text_buffer;
-            show_message(main_window, _f.local_34, _f.local_30, 0);
+            _f.text_3 = (int)text_buffer;
+            show_message(main_window, _f.text_3, _f.title_3, 0);
         }
         FUN_004555a0(0x56, 0x3a, 1);
         break;
     case 3:
         switch (_f.local_c) {
         case 0:
-            _f.local_18 = 2;
+            _f.i = 2;
             break;
         case 1:
-            _f.local_18 = 2;
+            _f.i = 2;
             break;
         case 2:
-            _f.local_18 = 1;
+            _f.i = 1;
             break;
         }
-        if (FUN_0045fc30(page_choice_1, page_choice_2, _f.local_4, _f.local_18) != 0) {
+        if (FUN_0045fc30(page_choice_1, page_choice_2, _f.team, _f.i) != 0) {
             LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-            _f.local_38 = (int)title_buffer;
+            _f.title_2 = (int)title_buffer;
             LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
-            _f.local_3c = (int)text_buffer;
-            show_message(main_window, _f.local_3c, _f.local_38, 0);
+            _f.text_2 = (int)text_buffer;
+            show_message(main_window, _f.text_2, _f.title_2, 0);
         }
         _f.local_14 = 1;
         break;
     case 4:
         if (page_context == 6) {
-            if (FUN_0045fc30(page_choice_1, page_choice_2, _f.local_4, 2) != 0) {
+            if (FUN_0045fc30(page_choice_1, page_choice_2, _f.team, 2) != 0) {
                 LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
-                _f.local_40 = (int)title_buffer;
+                _f.title = (int)title_buffer;
                 LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
-                _f.local_44 = (int)text_buffer;
-                show_message(main_window, _f.local_44, _f.local_40, 0);
+                _f.text = (int)text_buffer;
+                show_message(main_window, _f.text, _f.title, 0);
             }
         }
         else {

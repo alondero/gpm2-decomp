@@ -8,8 +8,8 @@ __declspec(dllimport) int __stdcall GetClientRect(int, int *);
 
 void FUN_004f5fd0()
 {
-    int aa[4];
+    int rect[4];
 
-    GetClientRect(window_handle, aa);
-    FUN_004f60b0(current_window, aa[0], aa[1], aa[2] - aa[0], aa[3] - aa[1], 0);
+    GetClientRect(window_handle, rect);
+    FUN_004f60b0(current_window, rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1], 0);
 }

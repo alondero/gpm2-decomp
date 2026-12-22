@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004e5330(int param_1);
+int FUN_004e5330(int other_team);
 int rand();
 
 void FUN_004e5700(void)

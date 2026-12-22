@@ -3,13 +3,13 @@
 
 #include "staff.h"
 
-int find_designer(int param_1)
+int find_designer(int team)
 {
-    int local_8;
+    int designer;
 
-    for (local_8 = 0; local_8 < 0x20; local_8++) {
-        if ((char)designers[local_8].team == param_1) {
-            return local_8;
+    for (designer = 0; designer < 0x20; designer++) {
+        if ((char)designers[designer].team == team) {
+            return designer;
         }
     }
     return 0xe;

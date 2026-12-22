@@ -1,14 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00449c40.
 
+#include "control.h"
 #include "team.h"
 
 extern int DAT_006973e0;
 extern char DAT_00697439;
 extern int DAT_0069c94c;
 extern char page_choice_1[];
-extern char DAT_006e5724[];
-extern char DAT_006e5728[];
 extern int panel_control;
 extern short game_difficulty;
 extern int close_panel();
@@ -60,8 +59,8 @@ void difficulty_panel_action(void)
         local_4 = *(int *)page_choice_1;
         *(int *)page_choice_1 = panel_control - 2;
         if (*(int *)page_choice_1 != local_4) {
-            FUN_00446ac0(*(int *)(DAT_006e5724 + (local_4 + 2 << 6)), *(int *)(DAT_006e5728 + (local_4 + 2 << 6)), 4, 0, 0x1cbb, local_4, 1);
-            FUN_00446ac0(*(int *)(DAT_006e5724 + (*(int *)page_choice_1 + 2 << 6)), *(int *)(DAT_006e5728 + (*(int *)page_choice_1 + 2 << 6)), 4, 1, 0x1cbb, *(int *)page_choice_1, 1);
+            FUN_00446ac0(panel_controls[local_4 + 2].left, panel_controls[local_4 + 2].top, 4, 0, 0x1cbb, local_4, 1);
+            FUN_00446ac0(panel_controls[*(int *)page_choice_1 + 2].left, panel_controls[*(int *)page_choice_1 + 2].top, 4, 1, 0x1cbb, *(int *)page_choice_1, 1);
         }
         return;
     }

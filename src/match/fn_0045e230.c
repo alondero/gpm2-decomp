@@ -11,20 +11,20 @@ extern unsigned int DAT_00680f80;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int redraw_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
+int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_0045e230(unsigned char param_1)
+void FUN_0045e230(unsigned char redraw)
 {
-    int iVar1;
-    int iVar2;
+    int format_a;
+    int format_2;
     unsigned int uVar1;
-    char local_2c [40];
+    char text [40];
 
-    if (param_1 != 0) {
+    if (redraw != 0) {
         restore_area(0x50, 0x5a, 0xdc, 0x46);
     }
     draw_bar(0x50, 0x5d, 0x96, 0x14, DAT_00680f80, 0xeb, 0xc);
@@ -32,15 +32,15 @@ void FUN_0045e230(unsigned char param_1)
     text_colour = 0xb;
     uVar1 = DAT_00680f80;
     LoadStringA(app_instance, 0x1a94, &text_buffer, 0xff);
-    iVar1 = (int)&text_buffer;
-    sprintf(local_2c, iVar1, uVar1);
-    redraw_text(local_2c, 0xec, 0x62, 0x28, 0);
+    format_a = (int)&text_buffer;
+    sprintf(text, format_a, uVar1);
+    redraw_text(text, 0xec, 0x62, 0x28, 0);
     uVar1 = DAT_00680f7c;
     LoadStringA(app_instance, 0x1a94, &text_buffer, 0xff);
-    iVar2 = (int)&text_buffer;
-    sprintf(local_2c, iVar2, uVar1);
-    redraw_text(local_2c, 0xec, 0x7e, 0x28, 0);
-    if (param_1 != 0) {
+    format_2 = (int)&text_buffer;
+    sprintf(text, format_2, uVar1);
+    redraw_text(text, 0xec, 0x7e, 0x28, 0);
+    if (redraw != 0) {
         show_area(0x50, 0x5a, 0xdc, 0x46);
     }
 }

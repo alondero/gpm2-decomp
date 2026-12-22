@@ -4,16 +4,16 @@
 #include "driver.h"
 #include "team.h"
 
-int driver_is_known(int param_1)
+int driver_is_known(int driver)
 {
-    if ((char)drivers[param_1].experience != 0) {
+    if ((char)drivers[driver].experience != 0) {
         return 1;
     }
-    if (drivers[param_1].races != 0) {
+    if (drivers[driver].races != 0) {
         return 1;
     }
-    if ((drivers[param_1].team < 0xd) &&
-        (teams[(unsigned int)drivers[param_1].team].control != 2)) {
+    if ((drivers[driver].team < 0xd) &&
+        (teams[(unsigned int)drivers[driver].team].control != 2)) {
         return 1;
     }
     return 0;

@@ -5,11 +5,11 @@
 
 extern char ui_mode;
 
-void toggle_control(int param_1, int param_2)
+void toggle_control(int control, int style)
 {
     int local_8;
     local_8 = 0xb4;
-    switch (param_2) {
+    switch (style) {
     case 0:
         local_8 = 0xb4;
         break;
@@ -21,11 +21,11 @@ void toggle_control(int param_1, int param_2)
         break;
     }
     if (ui_mode == '\n') {
-        panel_controls[param_1].picture = local_8 - panel_controls[param_1].picture;
-        panel_controls[param_1].pressed_picture = panel_controls[param_1].picture - 1;
+        panel_controls[control].picture = local_8 - panel_controls[control].picture;
+        panel_controls[control].pressed_picture = panel_controls[control].picture - 1;
     }
     else {
-        page_controls[param_1].picture = local_8 - page_controls[param_1].picture;
-        page_controls[param_1].pressed_picture = page_controls[param_1].picture - 1;
+        page_controls[control].picture = local_8 - page_controls[control].picture;
+        page_controls[control].pressed_picture = page_controls[control].picture - 1;
     }
 }

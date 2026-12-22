@@ -6,10 +6,10 @@
 extern char team_names;
 extern char DAT_006daf00;
 extern short player_team;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
+int fill_area(int x, int y, int width, int height, int colour);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void FUN_0040d6a0(int param_1)
 {

@@ -16,8 +16,8 @@ extern unsigned char title_buffer;
 extern unsigned int app_instance;
 extern unsigned char *manager_names;
 extern char s_td_pman2_pcx_007199c0[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int load_backdrop(char *param_1, unsigned int param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int load_backdrop(char *name, unsigned int flags);
 int sprintf();
 
 void draw_contract_expired_panel(void)

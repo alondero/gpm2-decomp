@@ -13,12 +13,12 @@ int FUN_004edd70(int param_1, int param_2)
 {
 #pragma pack(push, 1)
     struct {
-        int local_8;
+        int i;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    for (_f.local_8 = 0; *(short *)(param_1 + 6) > _f.local_8; _f.local_8++) {
+    for (_f.i = 0; *(short *)(param_1 + 6) > _f.i; _f.i++) {
         _f.local_4 = param_2;
         param_2 += *(int *)(_f.local_4);
         switch (*(unsigned short *)(_f.local_4 + 4)) {

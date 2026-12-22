@@ -11,9 +11,9 @@ extern unsigned char text_buffer;
 extern char staff_kind;
 extern int app_instance;
 extern short current_year;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_0041ec30(int param_1, int param_2);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int FUN_0041ec30(int param_1, int redraw);
+int frame_controls(int first, int last, unsigned int flags);
 int sprintf();
 
 void draw_recruitment_panel(void)

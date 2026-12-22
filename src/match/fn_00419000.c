@@ -16,27 +16,27 @@ extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int load_team_drivers_page(void);
 int FUN_0042b430(void);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(unsigned int param_1);
-int book_payment(unsigned int param_1, int param_2, int param_3);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(unsigned int flags);
+int book_payment(unsigned int team, int item, int amount);
 
 void FUN_00419000(void)
 {
-    int pp;
-    int mm;
-    int jj;
-    int ww;
+    int the_title;
+    int text;
+    int title;
+    int the_text;
     switch (panel_control) {
     case 0: {
             if (drivers[page_choice_1].seat == 2) {
                 LoadStringA(app_instance, 0x12e, &title_buffer, 0xff);
-                pp = (int)&title_buffer;
+                the_title = (int)&title_buffer;
                 LoadStringA(app_instance, 0x2768, &text_buffer, 0xff);
-                mm = (int)&text_buffer;
-                show_message(main_window, mm, pp, 0);
+                text = (int)&text_buffer;
+                show_message(main_window, text, the_title, 0);
             }
             if (DAT_006b7414 < (unsigned int)teams[player_team].cash) {
                 close_panel(4);
@@ -53,10 +53,10 @@ void FUN_00419000(void)
             else {
                 close_panel(0);
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
-                jj = (int)&title_buffer;
+                title = (int)&title_buffer;
                 LoadStringA(app_instance, 0x2419, &text_buffer, 0xff);
-                ww = (int)&text_buffer;
-                show_message(main_window, ww, jj, 0);
+                the_text = (int)&text_buffer;
+                show_message(main_window, the_text, title, 0);
             }
         }
         break;

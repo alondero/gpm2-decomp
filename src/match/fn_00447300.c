@@ -9,29 +9,29 @@ extern unsigned int page_choice_2;
 extern unsigned char team_names;
 extern unsigned char text_colour;
 extern unsigned int graphics_buffer;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int shade_area(int x, int y, int width, int height, int shade);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00447300(int param_1, int param_2)
+void FUN_00447300(int team, int redraw)
 {
-    int iVar1;
+    int y;
 
-    iVar1 = param_1 * 0x1e + 0x41;
-    if (page_choice_2 == param_1) {
+    y = team * 0x1e + 0x41;
+    if (page_choice_2 == team) {
         text_colour = 0xdc;
     }
     else {
         text_colour = 0xb;
     }
-    if (param_1 >= 0) {
-        shade_area(0x1d, iVar1, 0x15e, 0x1e, 0x400);
-        draw_text(&team_names + (unsigned int)teams[param_1].name * 0x14, 0x1d,
-            iVar1 + 5, 9);
-        draw_picture(teams[param_1].livery, 0xcd, iVar1, 0x80, 0x1e, graphics_buffer);
+    if (team >= 0) {
+        shade_area(0x1d, y, 0x15e, 0x1e, 0x400);
+        draw_text(&team_names + (unsigned int)teams[team].name * 0x14, 0x1d,
+            y + 5, 9);
+        draw_picture(teams[team].livery, 0xcd, y, 0x80, 0x1e, graphics_buffer);
     }
-    if (param_2 != 0) {
-        show_area(0x19, iVar1, 0x15e, 0x1e);
+    if (redraw != 0) {
+        show_area(0x19, y, 0x15e, 0x1e);
     }
 }

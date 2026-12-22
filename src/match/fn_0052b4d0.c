@@ -11,16 +11,16 @@ int send_packet();
 
 void FUN_0052b4d0(int param_1)
 {
-    int aa[3];
+    int data[3];
 
     page_choice_1 = param_1;
     if (network_mode != 0 && network_player != 0) {
         focus_car = page_choice_1;
         set_cursor(0x7f02);
-        aa[0] = 7;
-        aa[1] = 0xb;
-        aa[2] = (unsigned char)focus_car;
-        send_packet(0x1d, 0, 0xfc, 0, aa, 0xc);
+        data[0] = 7;
+        data[1] = 0xb;
+        data[2] = (unsigned char)focus_car;
+        send_packet(0x1d, 0, 0xfc, 0, data, 0xc);
     } else {
         show_page(0);
     }

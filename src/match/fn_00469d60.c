@@ -4,7 +4,7 @@
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
 extern unsigned int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int show_main_page(void);
 int show_driver_new_role_panel(void);
 int icon_bar_action(void);

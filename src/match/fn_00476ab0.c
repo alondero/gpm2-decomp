@@ -3,15 +3,15 @@
 
 #include "team.h"
 
-int FUN_00476ab0(int param_1, int param_2)
+int unshared_line_percent(int team, int role)
 {
-    int local_c;
-    int local_8;
+    int i;
+    int result;
 
-    local_8 = 100;
-    for (local_c = 0; local_c < teams[param_1].line_share[param_2].active_lines;
-        local_c = local_c + 1) {
-        local_8 = local_8 - teams[param_1].line_share[param_2].line[local_c];
+    result = 100;
+    for (i = 0; i < teams[team].line_share[role].active_lines;
+        i = i + 1) {
+        result = result - teams[team].line_share[role].line[i];
     }
-    return local_8;
+    return result;
 }

@@ -17,41 +17,41 @@ extern int app_instance;
 extern int panel_width;
 extern int panel_control_count;
 extern int panel_flags;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int show_panel(unsigned char param_1);
-int add_customise_buttons(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int show_panel(unsigned char flags);
+int add_customise_buttons(unsigned char buttons);
 int draw_link_team_selection_panel(void);
 int link_team_selection_panel_action(void);
-int disable_control(int param_1);
-int store_window(int param_1, unsigned int param_2);
+int disable_control(int control);
+int store_window(int window, unsigned int handle);
 
 void show_link_team_selection_panel(void)
 {
-    int ff;
-    int ss;
-    int local_8;
+    int title;
+    int label;
+    int value_2;
 
-    local_8 = 0;
+    value_2 = 0;
     DAT_0069cba4 = 0xff;
     page_choice_1 = network_player;
     teams[0].control = 0;
     LoadStringA(app_instance, 0x1ac3, &text_buffer, 0xff);
-    ff = (int)&text_buffer;
-    open_panel(ff, 0x158, 0x140, 0, draw_link_team_selection_panel, link_team_selection_panel_action);
+    title = (int)&text_buffer;
+    open_panel(title, 0x158, 0x140, 0, draw_link_team_selection_panel, link_team_selection_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);
     LoadStringA(app_instance, 0x3b23, &text_buffer, 0xff);
-    ss = (int)&text_buffer;
-    add_panel_control(0, ss, 0x19, 0x10e, 4, 0x6c, 1, 0, 0);
+    label = (int)&text_buffer;
+    add_panel_control(0, label, 0x19, 0x10e, 4, 0x6c, 1, 0, 0);
     if (network_player != 0) {
         disable_control(panel_control_count - 1);
     }
-    for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        add_panel_hotspot(local_8, 0x12, local_8 * 0x11 + 0x1e, panel_width - 0x24, 0x10);
+    for (value_2 = 0; value_2 < 0xd; value_2 = value_2 + 1) {
+        add_panel_hotspot(value_2, 0x12, value_2 * 0x11 + 0x1e, panel_width - 0x24, 0x10);
     }
     show_panel(0);
     store_window(0, main_window);

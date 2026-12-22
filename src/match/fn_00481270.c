@@ -36,8 +36,8 @@ void FUN_00481270(int param_1)
         int local_24;
         int local_20;
         int local_1c;
-        int local_18;
-        int local_14;
+        int count;
+        int count_2;
         int local_10;
         unsigned char local_c;
         char local_b;
@@ -50,7 +50,7 @@ void FUN_00481270(int param_1)
 #pragma pack(pop)
 
     _f.local_28 = 0;
-    _f.local_18 = 0;
+    _f.count = 0;
     _f.local_c = 0xb4;
     _f.local_b = 0xb8;
     _f.local_a = 0xbb;
@@ -59,8 +59,8 @@ void FUN_00481270(int param_1)
     if (DAT_00715080 != 0x12) {
         FUN_004815c0(param_1);
         _f.local_4 = 0;
-        _f.local_14 = _f.local_4;
-        _f.local_10 = _f.local_14;
+        _f.count_2 = _f.local_4;
+        _f.local_10 = _f.count_2;
         _f.local_1c = _f.local_c;
         memset((int)DAT_00651110, _f.local_1c, 0x12c);
         memset((int)DAT_00647490, 0, 0x9c40);
@@ -78,13 +78,13 @@ void FUN_00481270(int param_1)
                     *(int *)(DAT_00647490 + _f.local_10 * 4) = 0;
                 }
             }
-            _f.local_14++;
-            if ((DAT_00662c78 + 0) <= _f.local_14) {
-                _f.local_14 = 0;
+            _f.count_2++;
+            if ((DAT_00662c78 + 0) <= _f.count_2) {
+                _f.count_2 = 0;
                 _f.local_24 = (*(short *)(DAT_006811aa + (_f.local_28 >> 1) * 0xe) - 0x7d0) / 0x1388;
                 _f.local_24 = (_f.local_24 < 4 ? _f.local_24 : 4) > 0 ? (_f.local_24 < 4 ? _f.local_24 : 4) : 0;
-                *(char *)(DAT_00651110 + _f.local_18) = *(char *)((char *)&_f.local_c + _f.local_24);
-                _f.local_18++;
+                *(char *)(DAT_00651110 + _f.count) = *(char *)((char *)&_f.local_c + _f.local_24);
+                _f.count++;
             }
             _f.local_24 = (*(short *)(DAT_006811aa + (_f.local_28 >> 1) * 0xe) - 0x7d0) / 0x1388;
             _f.local_24 = (_f.local_24 < 4 ? _f.local_24 : 4) > 0 ? (_f.local_24 < 4 ? _f.local_24 : 4) : 0;

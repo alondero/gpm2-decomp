@@ -5,8 +5,8 @@ extern int network_mode;
 extern int DAT_006973d4;
 extern int main_window;
 extern int DAT_00715000;
-extern int FUN_0044d8a0();
-extern int FUN_00505030();
+extern int show_message_box();
+extern int show_message_window();
 __declspec(dllimport) int __stdcall PostMessageA(int, int, int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 __declspec(dllimport) int __stdcall SetWindowLongA(int, int, int);
@@ -15,29 +15,29 @@ extern int strchr();
 extern int strcpy();
 extern int strlen();
 
-int show_message(int param_1, int param_2, int param_3, int param_4)
+int show_message(int handle, int text, int title, int flags)
 {
-    int local_4;
+    int lparam;
 
     if (DAT_00715000 != 0) {
         SetWindowLongA(DAT_00715000, -4, DAT_006973d4);
         SendMessageA(DAT_00715000, 0x112, 0xf060, 0);
         DAT_00715000 = 0;
     }
-    if (network_mode != 0 && ((unsigned short)param_4 & 0xf) == 0) {
-        local_4 = malloc(strlen(param_3) + strlen(param_2) + 2);
-        strcpy(local_4, param_2);
-        strcpy(strchr(local_4, 0) + 1, param_3);
-        PostMessageA(main_window, 0x46b, 0, local_4);
+    if (network_mode != 0 && ((unsigned short)flags & 0xf) == 0) {
+        lparam = malloc(strlen(title) + strlen(text) + 2);
+        strcpy(lparam, text);
+        strcpy(strchr(lparam, 0) + 1, title);
+        PostMessageA(main_window, 0x46b, 0, lparam);
         return 1;
     }
     else {
-        if (((unsigned short)param_4 & 0xf) == 0) {
-            FUN_00505030(param_2, param_3);
+        if (((unsigned short)flags & 0xf) == 0) {
+            show_message_window(text, title);
             return 1;
         }
         else {
-            return FUN_0044d8a0(param_1, param_2, param_3, param_4);
+            return show_message_box(handle, text, title, flags);
         }
     }
 }

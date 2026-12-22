@@ -16,18 +16,18 @@ void FUN_004c99d0(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_68;
-        int local_64;
-        int local_60;
-        int local_5c;
-        int local_58;
-        int local_54;
+        int manager;
+        int mechanic;
+        int engineer;
+        int designer;
+        int roll;
+        int i;
         int local_50;
-        unsigned char local_4c;
+        unsigned char team;
         char pad_1[3];
         int local_48;
         int local_44;
-        int local_40;
+        int assistant;
         char local_3c;
         char local_3b;
         char local_3a;
@@ -38,14 +38,14 @@ void FUN_004c99d0(void)
         char local_35;
         char local_34;
         char pad_2[3];
-        int local_30;
+        int roll_2;
         char local_2c[16];
         int local_1c;
         int local_18;
-        int local_14;
+        int roll_3;
         int local_10;
         int local_c;
-        int local_8;
+        int roll_4;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -61,22 +61,22 @@ void FUN_004c99d0(void)
     _f.local_35 = 0xff;
     _f.local_34 = 0xff;
     _f.local_10 = FUN_004c9d00(_f.local_48);
-    for (_f.local_54 = 0; _f.local_54 <= _f.local_10; _f.local_54++) {
-        _f.local_4c = *(char *)(_f.local_48);
+    for (_f.i = 0; _f.i <= _f.local_10; _f.i++) {
+        _f.team = *(char *)(_f.local_48);
         _f.local_48++;
-        if (_f.local_54 < 3) {
+        if (_f.i < 3) {
             _f.local_4 = 0x1e;
             _f.local_18 = 4;
             _f.local_44 = 0x14;
         }
         else {
-            if (_f.local_54 < 6) {
+            if (_f.i < 6) {
                 _f.local_4 = 0xa;
                 _f.local_18 = 3;
                 _f.local_44 = 0x14;
             }
             else {
-                if (_f.local_54 < 0xb) {
+                if (_f.i < 0xb) {
                     _f.local_4 = 5;
                     _f.local_18 = 1;
                     _f.local_44 = 5;
@@ -88,27 +88,27 @@ void FUN_004c99d0(void)
                 }
             }
         }
-        _f.local_8 = rand() * _f.local_44 / 0x7fff + rand() * 2 / 0x7fff + _f.local_4 - rand() * 2 / 0x7fff;
-        _f.local_30 = rand() * _f.local_44 / 0x7fff + rand() * 2 / 0x7fff + _f.local_4 - rand() * 2 / 0x7fff;
-        _f.local_14 = rand() * _f.local_44 / 0x7fff + rand() * 2 / 0x7fff + _f.local_4 - rand() * 2 / 0x7fff;
-        _f.local_58 = rand() * _f.local_44 / 0x7fff + rand() * 2 / 0x7fff + _f.local_18 - rand() * 2 / 0x7fff;
-        for (_f.local_40 = 4; _f.local_40 >= 0; _f.local_40--) {
-            _f.local_1c = _f.local_8 < 0xa ? _f.local_8 : 0xa;
-            _f.local_4 = _f.local_30 < 0xa ? _f.local_30 : 0xa;
-            _f.local_c = _f.local_14 < 0xa ? _f.local_14 : 0xa;
-            _f.local_50 = _f.local_58 < 0xa ? _f.local_58 : 0xa;
-            _f.local_5c = find_designer(_f.local_4c);
-            designers[_f.local_5c].assistants[_f.local_40] = _f.local_1c;
-            _f.local_60 = find_engineer(_f.local_4c);
-            *(short *)(DAT_006ac4fc + _f.local_60 * 0x4c + (_f.local_40 + 0) * 2) = _f.local_4;
-            _f.local_64 = find_mechanic(_f.local_4c);
-            mechanics[_f.local_64].assistants[_f.local_40] = _f.local_c;
-            _f.local_68 = find_commercial_manager(_f.local_4c);
-            commercial_managers[_f.local_68].assistants[_f.local_40] = _f.local_50;
-            _f.local_8 -= _f.local_1c;
-            _f.local_30 -= _f.local_4;
-            _f.local_14 -= _f.local_c;
-            _f.local_58 -= _f.local_50;
+        _f.roll_4 = rand() * _f.local_44 / 0x7fff + rand() * 2 / 0x7fff + _f.local_4 - rand() * 2 / 0x7fff;
+        _f.roll_2 = rand() * _f.local_44 / 0x7fff + rand() * 2 / 0x7fff + _f.local_4 - rand() * 2 / 0x7fff;
+        _f.roll_3 = rand() * _f.local_44 / 0x7fff + rand() * 2 / 0x7fff + _f.local_4 - rand() * 2 / 0x7fff;
+        _f.roll = rand() * _f.local_44 / 0x7fff + rand() * 2 / 0x7fff + _f.local_18 - rand() * 2 / 0x7fff;
+        for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
+            _f.local_1c = _f.roll_4 < 0xa ? _f.roll_4 : 0xa;
+            _f.local_4 = _f.roll_2 < 0xa ? _f.roll_2 : 0xa;
+            _f.local_c = _f.roll_3 < 0xa ? _f.roll_3 : 0xa;
+            _f.local_50 = _f.roll < 0xa ? _f.roll : 0xa;
+            _f.designer = find_designer(_f.team);
+            designers[_f.designer].assistants[_f.assistant] = _f.local_1c;
+            _f.engineer = find_engineer(_f.team);
+            *(short *)(DAT_006ac4fc + _f.engineer * 0x4c + (_f.assistant + 0) * 2) = _f.local_4;
+            _f.mechanic = find_mechanic(_f.team);
+            mechanics[_f.mechanic].assistants[_f.assistant] = _f.local_c;
+            _f.manager = find_commercial_manager(_f.team);
+            commercial_managers[_f.manager].assistants[_f.assistant] = _f.local_50;
+            _f.roll_4 -= _f.local_1c;
+            _f.roll_2 -= _f.local_4;
+            _f.roll_3 -= _f.local_c;
+            _f.roll -= _f.local_50;
         }
     }
 }

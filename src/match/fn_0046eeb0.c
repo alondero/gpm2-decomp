@@ -3,11 +3,11 @@
 
 void FUN_0046ee00();
 
-void FUN_0046eeb0(int param_1)
+void FUN_0046eeb0(int team)
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < 3; pp = pp + 1) {
-        FUN_0046ee00(param_1, pp);
+    for (i = 0; i < 3; i = i + 1) {
+        FUN_0046ee00(team, i);
     }
 }

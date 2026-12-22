@@ -9,13 +9,13 @@ void log_network_text();
 
 char FUN_005092d0(char param_1)
 {
-    char pp;
-    pp = 0;
-    pp = FUN_00508490(param_1);
+    char result;
+    result = 0;
+    result = FUN_00508490(param_1);
     switch (param_1) {
     case 1:
     case 7:
-        if (pp == 1) {
+        if (result == 1) {
             log_network_text("Baton = NO");
             DAT_0054e7fa = 0;
             DAT_0066d254 = 0;
@@ -25,5 +25,5 @@ char FUN_005092d0(char param_1)
         }
         break;
     }
-    return pp;
+    return result;
 }

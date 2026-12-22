@@ -26,17 +26,17 @@ extern char DAT_00717f90;
 extern char DAT_00717fe8;
 extern char DAT_00718040;
 extern char DAT_00718098;
-void close_panel(int param_1);
+void close_panel(int flags);
 void refresh_panel();
-int find_commercial_manager(int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int find_control(int param_1);
-void disable_control(int param_1);
+int find_commercial_manager(int team);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int find_control(int value);
+void disable_control(int control);
 void FUN_0047a030();
-void FUN_0047b0f0(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
+void sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int races);
 void draw_sponsor_offers_panel(void);
-void restore_area(int p1, int row, int width, int height);
-char *money_text(int param_1);
+void restore_area(int x, int y, int width, int height);
+char *money_text(int amount);
 int rand();
 int sprintf();
 
@@ -45,7 +45,7 @@ void sponsor_offers_panel_action(void)
     struct {
         char *fmt1;
         char *msg;
-        int iVar2;
+        int manager;
         char *arg0;
         char *fmt0;
         char buf[300];
@@ -63,7 +63,7 @@ void sponsor_offers_panel_action(void)
         if (show_message(main_window, s.buf, s.arg0, 4) == 6) {
             close_panel(0);
             disable_control(find_control(page_choice_3 + 0x14));
-            FUN_0047b0f0((&DAT_0067dc30)[DAT_0067dc25], (int)player_team, page_choice_3,
+            sign_sponsor((&DAT_0067dc30)[DAT_0067dc25], (int)player_team, page_choice_3,
                 *(unsigned int *)(&DAT_0067dc40 + (unsigned int)DAT_0067dc25 * 4),
                 (&DAT_0067dc10)[DAT_0067dc25]);
             unsaved_changes = 1;
@@ -76,8 +76,8 @@ void sponsor_offers_panel_action(void)
         else {
             if (((rand() * 2) / 0x7fff == 0) &&
                 (0 < commercial_managers[find_commercial_manager((int)player_team)].morale)) {
-                s.iVar2 = find_commercial_manager((int)player_team);
-                (commercial_managers[s.iVar2].morale)--;
+                s.manager = find_commercial_manager((int)player_team);
+                (commercial_managers[s.manager].morale)--;
             }
             LoadStringA(app_instance, 0x1ef1, &title_buffer, 0xff);
             s.msg = &title_buffer;

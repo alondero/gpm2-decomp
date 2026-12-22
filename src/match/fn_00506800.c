@@ -14,14 +14,14 @@ extern struct player_record link_players[];
 
 int FUN_00506800(int param_1)
 {
-    int pp;
+    int i;
 
     if (network_players[0] <= param_1) {
         return -1;
     }
-    for (pp = param_1; network_players[0] > pp; pp++) {
-        link_players[pp] = link_players[pp + 1];
-        if (pp + 1 == network_player[0] + 0) {
+    for (i = param_1; network_players[0] > i; i++) {
+        link_players[i] = link_players[i + 1];
+        if (i + 1 == network_player[0] + 0) {
             network_player[0]--;
         }
     }

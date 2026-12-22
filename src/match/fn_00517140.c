@@ -11,12 +11,12 @@ void FUN_00512ff0();
 
 void FUN_00517140()
 {
-    int pp;
+    int metadata_0024_4;
     int mm;
 
     mm = control_under_mouse();
     if (mm != 9999) {
-        pp = DAT_00692f78[mm].metadata_0024;
-        FUN_00512ff0(pp + 0x190);
+        metadata_0024_4 = DAT_00692f78[mm].metadata_0024;
+        FUN_00512ff0(metadata_0024_4 + 0x190);
     }
 }

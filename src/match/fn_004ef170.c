@@ -11,8 +11,8 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int fill_area(int x, int y, int width, int height, int colour);
 int strchr();
 int strcpy();
 

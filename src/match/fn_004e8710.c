@@ -20,10 +20,10 @@ extern char s_2_00_00_000_0071b020[];
 extern char s___2d__0071b018[];
 extern char s__d___2d___2d___3d_0071b02c[];
 int draw_text();
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int text_width(int param_1, unsigned int param_2);
-unsigned char * driver_name(int param_1);
-int draw_page_background(char param_1);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int text_width(int text, unsigned int font);
+unsigned char * driver_name(int driver);
+int draw_page_background(char background);
 int sprintf();
 int strcpy();
 

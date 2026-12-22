@@ -14,13 +14,13 @@ extern unsigned char DAT_006515a0;
 extern unsigned char DAT_006515fa;
 extern unsigned char session_type;
 extern unsigned short DAT_0067d82c;
-int draw_race_buttons(unsigned int param_1, int param_2);
-int update_race_panel(unsigned int param_1, unsigned int param_2);
-int team_car(int param_1, int param_2);
-int FUN_0051f4e0(int param_1, int param_2);
-int send_race_action(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_race_buttons(unsigned int param_1, int redraw);
+int update_race_panel(unsigned int mask, unsigned int now);
+int team_car(int seat, int team);
+int FUN_0051f4e0(int car, int team);
+int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
-void FUN_00489aa0(unsigned int param_1, int param_2)
+void FUN_00489aa0(unsigned int seat, int team)
 {
     struct {
         int result;
@@ -37,12 +37,12 @@ void FUN_00489aa0(unsigned int param_1, int param_2)
     frame.dead10 = 0;
     frame.saved = (int)focus_car;
     focus_car = 0xffff;
-    frame.result = team_car(param_1, param_2);
+    frame.result = team_car(seat, team);
     focus_car = frame.saved;
     if (frame.result == -1) {
-        param_1 = 2;
+        seat = 2;
         focus_car = 0xffff;
-        frame.result = team_car(param_1, param_2);
+        frame.result = team_car(seat, team);
         focus_car = frame.saved;
         if (frame.result == -1) return;
     }
@@ -59,7 +59,7 @@ void FUN_00489aa0(unsigned int param_1, int param_2)
     cars[frame.result].flags =
         cars[frame.result].flags & 0xffffffef;
     cars[frame.result].state = 0x85;
-    (&DAT_006515fa)[param_2 * 0x62]++;
+    (&DAT_006515fa)[team * 0x62]++;
 
     if (teams[cars[frame.result].team].control == 0) {
         cars[frame.result].fuel_laps = 5;
@@ -70,7 +70,7 @@ void FUN_00489aa0(unsigned int param_1, int param_2)
     }
 session_flags:
     ;
-    if ((network_mode != 0) && (network_player != param_2)) goto skip_session;
+    if ((network_mode != 0) && (network_player != team)) goto skip_session;
     if (focus_car == frame.result) {
         update_race_panel(0xffff, 1);
         draw_race_buttons(0, 1);

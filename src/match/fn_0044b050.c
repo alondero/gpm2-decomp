@@ -7,12 +7,12 @@
 extern unsigned int memory_dc;
 extern unsigned int palette;
 
-void FUN_0044b050(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+void FUN_0044b050(int x, int y, int width, int height, int param_5, int param_6)
 {
-    RECT uu;
-    HBRUSH hh;
+    RECT this_rect;
+    HBRUSH brush;
     HBITMAP xx;
-    PALETTEENTRY kk [256];
+    PALETTEENTRY the_colours [256];
     BITMAP nn;
     unsigned int aa;
     unsigned int qq;
@@ -32,14 +32,14 @@ void FUN_0044b050(int param_1, int param_2, int param_3, int param_4, int param_
     jj = 0x7f;
     mm = 0xff;
     pp = 0xff;
-    GetPaletteEntries(palette, 0, 0x100, kk);
-    aa = RGB(kk[param_6].peRed, kk[param_6].peGreen, kk[param_6].peBlue);
+    GetPaletteEntries(palette, 0, 0x100, the_colours);
+    aa = RGB(the_colours[param_6].peRed, the_colours[param_6].peGreen, the_colours[param_6].peBlue);
     SetTextColor(memory_dc, aa);
-    uu.left = param_1;
-    uu.top = param_2;
-    uu.right = param_3 + param_1;
-    uu.bottom = param_4 + param_2;
-    aa = RGB(kk[param_5].peRed, kk[param_5].peGreen, kk[param_5].peBlue);
+    this_rect.left = x;
+    this_rect.top = y;
+    this_rect.right = width + x;
+    this_rect.bottom = height + y;
+    aa = RGB(the_colours[param_5].peRed, the_colours[param_5].peGreen, the_colours[param_5].peBlue);
     SetBkColor(memory_dc, aa);
     SetBkMode(memory_dc, 2);
     nn.bmType = 0;
@@ -50,8 +50,8 @@ void FUN_0044b050(int param_1, int param_2, int param_3, int param_4, int param_
     nn.bmBitsPixel = 1;
     nn.bmBits = &qq;
     xx = CreateBitmapIndirect(&nn);
-    hh = CreatePatternBrush(xx);
-    FillRect(memory_dc, &uu, hh);
-    DeleteObject(hh);
+    brush = CreatePatternBrush(xx);
+    FillRect(memory_dc, &this_rect, brush);
+    DeleteObject(brush);
     DeleteObject(xx);
 }

@@ -7,14 +7,14 @@ int rand();
 
 void FUN_004d1630(void)
 {
-    int local_8;
+    int team;
 
-    for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        if (teams[local_8].control != 2) {
-            teams[local_8].tyre_haggle = (rand() * 10) / 0x7fff - 5;
-            teams[local_8].fuel_haggle = (rand() * 10) / 0x7fff - 5;
-            teams[local_8].parts_haggle = (rand() * 10) / 0x7fff - 5;
-            teams[local_8].security_haggle = (rand() * 10) / 0x7fff - 5;
+    for (team = 0; team < 0xd; team = team + 1) {
+        if (teams[team].control != 2) {
+            teams[team].tyre_haggle = (rand() * 10) / 0x7fff - 5;
+            teams[team].fuel_haggle = (rand() * 10) / 0x7fff - 5;
+            teams[team].parts_haggle = (rand() * 10) / 0x7fff - 5;
+            teams[team].security_haggle = (rand() * 10) / 0x7fff - 5;
         }
     }
 }

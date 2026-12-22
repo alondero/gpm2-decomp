@@ -21,23 +21,23 @@ extern unsigned char session_type;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned char * driver_name(int param_1);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
-int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
-int FUN_0051f4e0(int param_1, int param_2);
-int FUN_0052e690(unsigned int param_1, int param_2, int param_3);
-int FUN_00531b00(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00531b70(unsigned char param_1, unsigned int param_2, unsigned int param_3, char *param_4, char *param_5, unsigned char param_6);
+unsigned char * driver_name(int driver);
+int restore_area(int x, int y, int width, int height);
+int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
+int FUN_0051f4e0(int car, int team);
+int FUN_0052e690(unsigned int incident, int car, int other_car);
+int FUN_00531b00(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
+int FUN_00531b70(unsigned char param_1, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
 int rand();
 int sprintf();
 
 void FUN_0051eff0(void)
 {
     struct {
-        int cache4;
-        int cache3;
-        int cache2;
-        int cache1;
+        int text_2;
+        int text_3;
+        int format;
+        int format_2;
         int loop;
         int random;
         int flag;
@@ -59,8 +59,8 @@ void FUN_0051eff0(void)
             if (session_type == 5) {
                 cars[f.loop].state = 0x8f;
                 LoadStringA(app_instance, 0x2345, &text_buffer, 0xff);
-                f.cache1 = (int)&text_buffer;
-                sprintf(f.text, f.cache1, driver_name((int)cars[f.loop].driver));
+                f.format_2 = (int)&text_buffer;
+                sprintf(f.text, f.format_2, driver_name((int)cars[f.loop].driver));
                 race_times[f.loop].driver =
                     cars[f.loop].driver;
                 race_times[f.loop].team =
@@ -82,19 +82,19 @@ void FUN_0051eff0(void)
                     (int)cars[f.loop].y, 8, 8);
                 FUN_0051f4e0(f.loop, 10);
                 LoadStringA(app_instance, 0x2346, &text_buffer, 0xff);
-                f.cache2 = (int)&text_buffer;
-                sprintf(f.text, f.cache2, driver_name((int)cars[f.loop].driver));
+                f.format = (int)&text_buffer;
+                sprintf(f.text, f.format, driver_name((int)cars[f.loop].driver));
             }
             FUN_0052e690(0xc, f.loop, 0xffffffff);
             if (network_mode != 0) {
                 LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
-                f.cache3 = (int)&text_buffer;
-                FUN_00531b70(1, 0xfb, main_window, f.text, f.cache3, 0);
+                f.text_3 = (int)&text_buffer;
+                FUN_00531b70(1, 0xfb, main_window, f.text, f.text_3, 0);
             }
             else if (race_view_on != 0) {
                 LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
-                f.cache4 = (int)&text_buffer;
-                FUN_00531b00(main_window, f.text, f.cache4, 0);
+                f.text_2 = (int)&text_buffer;
+                FUN_00531b00(main_window, f.text, f.text_2, 0);
             }
             f.flag = 1;
         }

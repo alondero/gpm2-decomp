@@ -3,11 +3,11 @@
 
 #include "team.h"
 
-int play_music(int param_1);
+int play_music(int tune);
 
-void FUN_004b3d40(int param_1)
+void FUN_004b3d40(int team)
 {
-    switch(teams[param_1].position) {
+    switch(teams[team].position) {
     case 0:
         play_music(0x20, 0);
         break;

@@ -14,15 +14,15 @@ extern unsigned char text_buffer;
 extern unsigned char panel_text;
 extern int panel_x;
 extern int app_instance;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned char * money_text(unsigned int param_1);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int shade_area(int x, int y, int width, int height, int shade);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+unsigned char * money_text(unsigned int amount);
 unsigned int FUN_004f0f30(int param_1, int param_2);
 int atoi();
 int sprintf();
 
-void FUN_004f0ca0(int param_1)
+void FUN_004f0ca0(int redraw)
 {
     struct {
         int hidden;
@@ -30,7 +30,7 @@ void FUN_004f0ca0(int param_1)
         int value;
     } local_f0;
 
-    if (param_1 != 0) {
+    if (redraw != 0) {
         shade_area(panel_x + 0x12, panel_y + 0xab, 0xc3, 0x10, 0x700);
     }
     local_f0.value = FUN_004f0f30(page_choice_2, atoi(&(&panel_text)[200]));
@@ -38,7 +38,7 @@ void FUN_004f0ca0(int param_1)
     local_f0.hidden = (int)&text_buffer;
     sprintf(local_f0.buffer, local_f0.hidden, money_text(local_f0.value));
     draw_panel_text(local_f0.buffer, 0x12, 0xab, 0, 0xdc);
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(panel_x + 0x12, panel_y + 0xab, 0xc3, 0x10);
     }
 }

@@ -7,7 +7,7 @@ extern int page_choice_1;
 extern short player_team;
 extern int active_control;
 extern char s_dumgame_pcx_00718890[];
-int load_backdrop(char *param_1, unsigned int param_2);
+int load_backdrop(char *name, unsigned int flags);
 int load_internals_page(void);
 int load_externals_page(void);
 int load_driver_aids_page(void);

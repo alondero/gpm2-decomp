@@ -23,31 +23,31 @@ int strcpy();
 
 void FUN_0043b0e0(void)
 {
-    int local_8;
+    int i;
 
-    for (local_8 = 0; local_8 <= 0x4e; local_8 = local_8 + 1) {
-        strcpy(&driver_names + local_8 * 0x15, &DAT_0069e210 + local_8 * 0x15);
+    for (i = 0; i <= 0x4e; i = i + 1) {
+        strcpy(&driver_names + i * 0x15, &DAT_0069e210 + i * 0x15);
     }
-    for (local_8 = 0; local_8 <= 0x20; local_8 = local_8 + 1) {
-        strcpy(&designer_names + local_8 * 0x14, &DAT_006b6350 + local_8 * 0x14);
+    for (i = 0; i <= 0x20; i = i + 1) {
+        strcpy(&designer_names + i * 0x14, &DAT_006b6350 + i * 0x14);
     }
-    for (local_8 = 0; local_8 <= 0x20; local_8 = local_8 + 1) {
-        strcpy(&engineer_names + local_8 * 0x14, &DAT_006b1380 + local_8 * 0x14);
+    for (i = 0; i <= 0x20; i = i + 1) {
+        strcpy(&engineer_names + i * 0x14, &DAT_006b1380 + i * 0x14);
     }
-    for (local_8 = 0; local_8 <= 0x20; local_8 = local_8 + 1) {
-        strcpy(&mechanic_names + local_8 * 0x14, &DAT_006b1fb0 + local_8 * 0x14);
+    for (i = 0; i <= 0x20; i = i + 1) {
+        strcpy(&mechanic_names + i * 0x14, &DAT_006b1fb0 + i * 0x14);
     }
-    for (local_8 = 0; local_8 <= 0x20; local_8 = local_8 + 1) {
-        strcpy(&commercial_manager_names + local_8 * 0x14, &DAT_006b7180 + local_8 * 0x14);
+    for (i = 0; i <= 0x20; i = i + 1) {
+        strcpy(&commercial_manager_names + i * 0x14, &DAT_006b7180 + i * 0x14);
     }
-    for (local_8 = 0; local_8 < 0xe; local_8 = local_8 + 1) {
-        strcpy(&team_names + local_8 * 0x14, &DAT_0069e9d0 + local_8 * 0x14);
+    for (i = 0; i < 0xe; i = i + 1) {
+        strcpy(&team_names + i * 0x14, &DAT_0069e9d0 + i * 0x14);
     }
-    for (local_8 = 0; local_8 < 0x10; local_8 = local_8 + 1) {
-        strcpy(&engine_names + local_8 * 0x14, &DAT_006b6210 + local_8 * 0x14);
-        strcpy(&manufacturer_names + local_8 * 0x14, &DAT_006b3800 + local_8 * 0x14);
+    for (i = 0; i < 0x10; i = i + 1) {
+        strcpy(&engine_names + i * 0x14, &DAT_006b6210 + i * 0x14);
+        strcpy(&manufacturer_names + i * 0x14, &DAT_006b3800 + i * 0x14);
     }
-    for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        strcpy((&manager_names)[local_8], &DAT_006b3690 + local_8 * 0x14);
+    for (i = 0; i < 0xd; i = i + 1) {
+        strcpy((&manager_names)[i], &DAT_006b3690 + i * 0x14);
     }
 }

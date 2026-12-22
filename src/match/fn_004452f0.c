@@ -5,7 +5,7 @@ extern unsigned char DAT_006b4710;
 extern unsigned char DAT_006b472c;
 extern int DAT_006be73c;
 extern unsigned int DAT_006f7378;
-int draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
+int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 
 void FUN_004452f0(int param_1)
 {

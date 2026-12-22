@@ -4,8 +4,8 @@
 extern char DAT_006510e0[];
 extern unsigned char DAT_0067dbcc;
 
-void FUN_004816c0(char param_1)
+void FUN_004816c0(char car)
 {
-    DAT_006510e0[DAT_0067dbcc] = param_1;
+    DAT_006510e0[DAT_0067dbcc] = car;
     DAT_0067dbcc++;
 }

@@ -7,10 +7,10 @@ extern unsigned char DAT_005c9488;
 extern unsigned char DAT_005c9489;
 extern short page_context;
 extern unsigned int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int show_mail_list_page(void);
 int show_new_mail_page(void);
-int FUN_004de6b0(int param_1);
+int FUN_004de6b0(int team);
 int abs();
 
 void FUN_004de850(void)

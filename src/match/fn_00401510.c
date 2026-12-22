@@ -12,11 +12,11 @@ int show_career_options_page();
 int FUN_004eea60();
 int FUN_00538e60();
 
-int __stdcall FUN_00401510(int param_1, int param_2, int param_3, int param_4)
+int __stdcall FUN_00401510(int param_1, int param_2, int text, int param_4)
 {
     MSG msg;
 
-    if (FUN_00401000(param_1, param_2, param_4, param_3) == 0) {
+    if (FUN_00401000(param_1, param_2, param_4, text) == 0) {
         return 0;
     }
     if (DAT_006dc714 != 0) {

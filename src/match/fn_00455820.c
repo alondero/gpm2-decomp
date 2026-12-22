@@ -17,27 +17,27 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int FUN_0042cbf0();
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page_busy(int a1);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page_busy(int flags);
 int FUN_00450770(void);
 int icon_bar_action(void);
 int FUN_00453950();
 int FUN_00453b20(void);
-unsigned int FUN_00459df0(int param_1);
+unsigned int FUN_00459df0(int seat);
 int show_part_shelf_panel(void);
 int show_other_car_designs_panel(void);
 int show_copy_plans_panel(void);
 int FUN_00462e60(char param_1);
 int show_staff_time_panel(int param_1);
-int FUN_004655a0(int param_1, int param_2);
-int show_car_report_page(int param_1);
+int FUN_004655a0(int team, int seat);
+int show_car_report_page(int value);
 int FUN_00467da0();
 int show_new_parts_panel(void);
 int show_research_menu_page(void);
-int start_session(int param_1);
-int FUN_005135d0(int a1, int a2, int a3);
+int start_session(int session);
+int FUN_005135d0(int team, int seat, int a3);
 
 void internals_page_action(void)
 {

@@ -8,9 +8,9 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004f08e0(unsigned int param_1, unsigned int param_2, int param_3)
+unsigned int FUN_004f08e0(unsigned int team, unsigned int param_2, int param_3)
 {
     struct {
         char *high_message;

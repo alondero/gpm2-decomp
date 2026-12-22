@@ -11,25 +11,25 @@ extern unsigned char season_number;
 extern unsigned char DAT_006adb2b;
 int FUN_0042be60(void);
 int FUN_00430cf0(void);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int team, unsigned int seat);
 int FUN_004724d0(void);
 int FUN_004bc6b0(void);
 int FUN_004bedf0(void);
 int FUN_004bf170(void);
-int add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3);
-int FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char param_3);
+int add_event(unsigned char kind, unsigned char team, unsigned char next);
+int FUN_004cbb90(unsigned char param_1, unsigned char team, unsigned char param_3);
 int FUN_004d1630(void);
 int rand();
 
 void FUN_004bc0b0(void)
 {
-    int tt;
+    int roll;
     int dd;
-    int ww;
-    int gg;
-    int jj;
-    int mm;
-    int pp;
+    int leadership_9;
+    int a;
+    int driver_2;
+    int driver_a;
+    int other_seat;
 
     for (dd = 0; dd < 0xd; dd = dd + 1) {
         if ((teams[dd].control == 1) &&
@@ -40,8 +40,8 @@ void FUN_004bc0b0(void)
     }
     for (dd = 0; dd < 0x4e; dd = dd + 1) {
         if (drivers[dd].pays_to_drive == 1) {
-            jj = (rand() * 3) / 0x7fff;
-            switch (jj) {
+            driver_2 = (rand() * 3) / 0x7fff;
+            switch (driver_2) {
             case 1:
                 if (500000 < drivers[dd].asking_price) {
                     drivers[dd].asking_price =
@@ -59,8 +59,8 @@ void FUN_004bc0b0(void)
     }
     for (dd = 0; dd < 0x4e; dd = dd + 1) {
         if (drivers[dd].pays_to_drive == 1) {
-            jj = (rand() * 3) / 0x7fff;
-            switch (jj) {
+            driver_2 = (rand() * 3) / 0x7fff;
+            switch (driver_2) {
             case 1:
                 if (500000 < drivers[dd].asking_price) {
                     drivers[dd].asking_price =
@@ -92,15 +92,15 @@ void FUN_004bc0b0(void)
     FUN_004724d0();
     FUN_004bf170();
     for (dd = 0; dd < 0xd; dd = dd + 1) {
-        mm = find_driver(dd, pp);
-        ww = (int)(char)drivers[mm].leadership;
-        for (pp = 1; pp < 3; pp = pp + 1) {
-            jj = find_driver(dd, pp);
-            if (jj-- != 0) {
-                for (gg = 0; gg < ww; gg = gg + 1) {
-                    tt = (rand() * 0xc) / 0x7fff;
-                    if ((char)(&DAT_006adb2b)[tt + jj * 0xae] < 4) {
-                        ++(&DAT_006adb2b)[tt + jj * 0xae];
+        driver_a = find_driver(dd, other_seat);
+        leadership_9 = (int)(char)drivers[driver_a].leadership;
+        for (other_seat = 1; other_seat < 3; other_seat = other_seat + 1) {
+            driver_2 = find_driver(dd, other_seat);
+            if (driver_2-- != 0) {
+                for (a = 0; a < leadership_9; a = a + 1) {
+                    roll = (rand() * 0xc) / 0x7fff;
+                    if ((char)(&DAT_006adb2b)[roll + driver_2 * 0xae] < 4) {
+                        ++(&DAT_006adb2b)[roll + driver_2 * 0xae];
                     }
                 }
             }

@@ -29,7 +29,7 @@ extern int show_driver_nationality_panel();
 extern int FUN_00440070();
 extern int show_customise_drivers_panel();
 extern int show_message();
-extern int FUN_0046f700();
+extern int next_panel_text_field();
 extern int toggle_control();
 extern int trim_name();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -42,12 +42,12 @@ void customise_driver_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_1a8;
-        int local_1a4;
-        char local_1a0[200];
-        char local_d8[200];
-        int local_10;
-        int local_c;
+        int title;
+        int format;
+        char trimmed[200];
+        char text[200];
+        int entered;
+        int driver;
         int local_8;
         int local_4;
     } _f;
@@ -55,7 +55,7 @@ void customise_driver_panel_action(void)
 
     switch (panel_control) {
     case -1:
-        FUN_0046f700(0x1b, 0x1d);
+        next_panel_text_field(0x1b, 0x1d);
         return;
     case 0:
     case 0x1a:
@@ -84,19 +84,19 @@ void customise_driver_panel_action(void)
         show_customise_drivers_panel();
         return;
     case 0x1c:
-        _f.local_10 = atoi((int)(panel_text + 0x578));
-        _f.local_c = FUN_00440070(_f.local_10);
-        if (_f.local_c == -1 || _f.local_c == page_choice_2) {
-            *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78) = (char)_f.local_10;
+        _f.entered = atoi((int)(panel_text + 0x578));
+        _f.driver = FUN_00440070(_f.entered);
+        if (_f.driver == -1 || _f.driver == page_choice_2) {
+            *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78) = (char)_f.entered;
         }
         else {
-            trim_name(driver_name(_f.local_c), (int)_f.local_1a0);
+            trim_name(driver_name(_f.driver), (int)_f.trimmed);
             LoadStringA(app_instance, 0x235d, (int)text_buffer, 0xff);
-            _f.local_1a4 = (int)text_buffer;
-            sprintf((int)_f.local_d8, _f.local_1a4, (int)_f.local_1a0);
+            _f.format = (int)text_buffer;
+            sprintf((int)_f.text, _f.format, (int)_f.trimmed);
             LoadStringA(app_instance, 0x116d, (int)text_buffer, 0xff);
-            _f.local_1a8 = (int)text_buffer;
-            show_message(main_window, (int)_f.local_d8, _f.local_1a8, 0);
+            _f.title = (int)text_buffer;
+            show_message(main_window, (int)_f.text, _f.title, 0);
             sprintf((int)(panel_text + 0x578), (int)DAT_007170f8, *(unsigned char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78));
             draw_panel_control(0x1c, 0);
         }

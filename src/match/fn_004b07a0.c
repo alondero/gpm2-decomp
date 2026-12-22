@@ -8,7 +8,7 @@ extern short focus_car;
 
 void FUN_004b07a0()
 {
-    int pp;
+    int seat;
 
-    pp = drivers[cars[focus_car].driver].seat;
+    seat = drivers[cars[focus_car].driver].seat;
 }

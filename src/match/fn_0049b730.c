@@ -7,20 +7,20 @@ extern short DAT_00645dd8;
 extern short car_count;
 extern int FUN_00403710();
 
-char FUN_0049b730(int param_1, int param_2, int param_3)
+char FUN_0049b730(int car, int param_2, int param_3)
 {
 #pragma pack(push, 1)
     struct {
-        int local_8;
+        int car;
         int local_4;
     } _f;
 #pragma pack(pop)
 
     _f.local_4 = 3;
-    if (cars[param_1].state == 0x8c || cars[param_1].state == 0x80) {
+    if (cars[car].state == 0x8c || cars[car].state == 0x80) {
         return 0;
     }
-    switch (cars[param_1].heading) {
+    switch (cars[car].heading) {
     case 2:
         param_2 -= _f.local_4;
     case 0:
@@ -62,39 +62,39 @@ char FUN_0049b730(int param_1, int param_2, int param_3)
     if (param_3 > 0x1b7) {
         param_3 = 0x1b7;
     }
-    for (_f.local_8 = 0; (car_count + 0) > _f.local_8; _f.local_8++) {
-        if (cars[_f.local_8].status >= 8) {
+    for (_f.car = 0; (car_count + 0) > _f.car; _f.car++) {
+        if (cars[_f.car].status >= 8) {
             continue;
         }
-        if (cars[_f.local_8].state == 0xf) {
+        if (cars[_f.car].state == 0xf) {
             continue;
         }
-        if (cars[_f.local_8].state == 0x87) {
+        if (cars[_f.car].state == 0x87) {
             continue;
         }
-        if (cars[_f.local_8].state == 0x82) {
+        if (cars[_f.car].state == 0x82) {
             continue;
         }
-        if (cars[_f.local_8].state == 0x8d) {
+        if (cars[_f.car].state == 0x8d) {
             continue;
         }
-        if (cars[_f.local_8].state == 0x85) {
+        if (cars[_f.car].state == 0x85) {
             continue;
         }
-        if (cars[_f.local_8].state == 0x13) {
+        if (cars[_f.car].state == 0x13) {
             continue;
         }
-        if (cars[_f.local_8].state == 0x8e) {
+        if (cars[_f.car].state == 0x8e) {
             continue;
         }
-        if (((&param_1)[0] + 0) == _f.local_8) {
+        if (((&car)[0] + 0) == _f.car) {
             continue;
         }
-        if (cars[_f.local_8].hidden != 0) {
+        if (cars[_f.car].hidden != 0) {
             continue;
         }
-        if (FUN_00403710(cars[_f.local_8].x, cars[_f.local_8].y, param_2, param_3, 5) == 1) {
-            DAT_00645dd8 = _f.local_8;
+        if (FUN_00403710(cars[_f.car].x, cars[_f.car].y, param_2, param_3, 5) == 1) {
+            DAT_00645dd8 = _f.car;
             return 1;
         }
     }

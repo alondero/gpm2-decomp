@@ -15,9 +15,9 @@ extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned int active_control;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int book_payment(unsigned int param_1, int param_2, int param_3);
-unsigned char * money_text(unsigned int param_1);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int book_payment(unsigned int team, int item, int amount);
+unsigned char * money_text(unsigned int amount);
 int sprintf();
 
 void news_flash_page_action(void)

@@ -3,16 +3,16 @@
 
 #include "driver.h"
 
-void FUN_004277a0(int param_1, int param_2)
+void FUN_004277a0(int driver, int other_driver)
 {
     unsigned char uVar1;
 
-    uVar1 = drivers[param_1].team;
-    drivers[param_1].team = drivers[param_2].team;
-    drivers[param_2].team = uVar1;
-    uVar1 = drivers[param_1].seat;
-    drivers[param_1].seat = drivers[param_2].seat;
-    drivers[param_2].seat = uVar1;
-    drivers[param_2].contract_races = 1;
-    drivers[param_2].contract_races_left = drivers[param_2].contract_races;
+    uVar1 = drivers[driver].team;
+    drivers[driver].team = drivers[other_driver].team;
+    drivers[other_driver].team = uVar1;
+    uVar1 = drivers[driver].seat;
+    drivers[driver].seat = drivers[other_driver].seat;
+    drivers[other_driver].seat = uVar1;
+    drivers[other_driver].contract_races = 1;
+    drivers[other_driver].contract_races_left = drivers[other_driver].contract_races;
 }

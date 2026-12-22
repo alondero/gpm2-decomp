@@ -4,7 +4,7 @@
 extern int DAT_005b03d8;
 int memcpy();
 
-void FUN_004edb80(int a1)
+void FUN_004edb80(int buffer)
 {
-    memcpy(DAT_005b03d8, a1, 0xfa00);
+    memcpy(DAT_005b03d8, buffer, 0xfa00);
 }

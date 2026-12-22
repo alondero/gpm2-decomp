@@ -10,21 +10,21 @@
 extern int memory_dc;
 extern int palette;
 extern int current_window;
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-void FUN_004f8630(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
+void show_window_area(int x, unsigned int y, unsigned int width, unsigned int height)
 {
-    int pp;
-    int jj;
-    int mm;
+    int dc;
+    int handle;
+    int the_y;
 
-    mm = param_2;
+    the_y = y;
     if (current_window >= 0) {
-        jj = *(HWND *)((int)&windows[current_window].handle);
-        pp = GetDC(jj);
-        use_palette(pp, palette, 0);
-        WinGBitBlt(pp, param_1, param_2, param_3, param_4, memory_dc, param_1, mm);
-        ReleaseDC(jj, pp);
+        handle = *(HWND *)((int)&windows[current_window].handle);
+        dc = GetDC(handle);
+        use_palette(dc, palette, 0);
+        WinGBitBlt(dc, x, y, width, height, memory_dc, x, the_y);
+        ReleaseDC(handle, dc);
     }
 }

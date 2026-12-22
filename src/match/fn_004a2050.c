@@ -3,15 +3,15 @@
 
 typedef int code();
 
-int fade_to_black(code *param_1);
+int fade_to_black(code *callback);
 int hide_windows(void);
 int show_windows(void);
 
-void FUN_004a2050(unsigned int param_1, int param_2)
+void hide_and_fade(unsigned int callback, int show)
 {
     hide_windows();
-    fade_to_black(param_1);
-    if (param_2 != 0) {
+    fade_to_black(callback);
+    if (show != 0) {
         show_windows();
     }
 }

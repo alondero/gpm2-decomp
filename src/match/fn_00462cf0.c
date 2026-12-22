@@ -12,18 +12,18 @@ extern short player_team;
 extern char ui_mode;
 extern unsigned int panel_control;
 extern int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int icon_bar_action(void);
 int FUN_00453950(void);
-int FUN_00462c10(int param_1);
+int FUN_00462c10(int redraw);
 
 void car_design_page_action(void)
 {
-    short *mm;
+    short *this_line_share;
     int pp;
-    int jj;
+    int the_control_value;
 
-    mm = (short *)(teams[player_team].line_share);
+    this_line_share = (short *)(teams[player_team].line_share);
     switch(active_control) {
     case 0:
         advance_game(0);
@@ -32,33 +32,33 @@ void car_design_page_action(void)
         FUN_00453950();
         break;
     case 2:
-        if (0 < *mm) {
-            (*mm)--;
+        if (0 < *this_line_share) {
+            (*this_line_share)--;
             unsaved_changes = 1;
         }
         FUN_00462c10(1);
         break;
     case 3:
-        if (*mm < 100) {
-            (*mm)++;
+        if (*this_line_share < 100) {
+            (*this_line_share)++;
             unsaved_changes = 1;
         }
         FUN_00462c10(1);
         break;
     case 4:
         pp = mouse_x - 0x14;
-        *mm = 100 - max(0, min(pp, 100));
+        *this_line_share = 100 - max(0, min(pp, 100));
         unsaved_changes = 1;
         FUN_00462c10(1);
         break;
     default:
         if (ui_mode == '\n') {
-            jj = panel_controls[panel_control].value;
+            the_control_value = panel_controls[panel_control].value;
         }
         else {
-            jj = page_controls[active_control].value;
+            the_control_value = page_controls[active_control].value;
         }
-        if (jj >= 100) {
+        if (the_control_value >= 100) {
             icon_bar_action();
         }
         break;

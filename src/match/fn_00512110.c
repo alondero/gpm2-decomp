@@ -17,14 +17,14 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
 void show_driver_messages_panel()
 {
-    int pp;
+    int title;
 
     stop_race_clock();
     disable_race_menus();
     hide_race_windows();
     LoadStringA(app_instance, 0x23a7, text_buffer, 0xff);
-    pp = (int)text_buffer;
-    open_panel(pp, 0x140, 0x100, 0, draw_driver_messages_panel, driver_messages_panel_action);
+    title = (int)text_buffer;
+    open_panel(title, 0x140, 0x100, 0, draw_driver_messages_panel, driver_messages_panel_action);
     add_panel_buttons(1);
     show_panel(0);
     store_window(0, main_window);

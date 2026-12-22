@@ -9,12 +9,12 @@ extern int panel_y[];
 extern int panel_x;
 void FUN_00427c90();
 
-void draw_coloured_panel_text(int param_1, int param_2, int param_3, char param_4)
+void draw_coloured_panel_text(int text, int x, int y, char colour)
 {
-    int pp;
+    int old_colour;
 
-    pp = text_colour;
-    text_colour = param_4;
-    FUN_00427c90(param_1, param_2 + panel_x, panel_y[0] + param_3);
-    text_colour = pp;
+    old_colour = text_colour;
+    text_colour = colour;
+    FUN_00427c90(text, x + panel_x, panel_y[0] + y);
+    text_colour = old_colour;
 }

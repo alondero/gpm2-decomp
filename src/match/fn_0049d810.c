@@ -10,11 +10,11 @@ extern int framebuffer;
 void FUN_0049d810(int param_1, int param_2)
 {
     int jj;
-    int mm;
-    int pp;
+    int screen_8;
+    int saved_n;
 
-    pp = saved_screen;
-    mm = framebuffer;
+    saved_n = saved_screen;
+    screen_8 = framebuffer;
     jj = param_2 * 640 + param_1;
-    *(char *)(jj + mm) = *(char *)((&jj)[0] + pp);
+    *(char *)(jj + screen_8) = *(char *)((&jj)[0] + saved_n);
 }

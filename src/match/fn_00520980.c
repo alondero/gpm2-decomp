@@ -6,9 +6,9 @@
 extern int DAT_0069eb3b[];
 int FUN_00514530();
 
-void FUN_00520980(int param_1)
+void FUN_00520980(int car)
 {
-    if (*(unsigned char *)&DAT_0069eb3b[cars[param_1].team * 926] == 0) {
-        cars[param_1].fuel_laps = FUN_00514530(param_1);
+    if (*(unsigned char *)&DAT_0069eb3b[cars[car].team * 926] == 0) {
+        cars[car].fuel_laps = FUN_00514530(car);
     }
 }

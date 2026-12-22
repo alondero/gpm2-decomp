@@ -5,8 +5,8 @@ extern char panel_text[];
 int strcpy();
 void draw_panel_control();
 
-void FUN_00406da0(int param_1, int param_2)
+void FUN_00406da0(int control, int text)
 {
-    strcpy(&panel_text[param_1 * 50], param_2);
-    draw_panel_control(param_1, 0);
+    strcpy(&panel_text[control * 50], text);
+    draw_panel_control(control, 0);
 }

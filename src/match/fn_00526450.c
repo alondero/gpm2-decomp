@@ -10,7 +10,7 @@ extern unsigned char text_colour;
 void restore_area();
 int driver_name();
 void draw_text();
-void show_area(int a1, int a2, int a3, int a4);
+void show_area(int x, int y, int width, int height);
 
 void FUN_00526450(int draw)
 {

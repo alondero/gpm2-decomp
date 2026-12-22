@@ -8,14 +8,14 @@ extern char DAT_006dfa4e[];
 extern int qsort();
 extern int rand();
 
-int FUN_004777f0(int param_1, int param_2)
+int FUN_004777f0(int team, int other_team)
 {
 #pragma pack(push, 1)
     struct {
         char local_bc[4];
         char local_b8[28];
-        int local_9c;
-        int local_98;
+        int i;
+        int j;
         int local_94;
         int local_90;
         int local_8c;
@@ -52,7 +52,7 @@ int FUN_004777f0(int param_1, int param_2)
         int local_10;
         int local_c;
         int local_8;
-        int local_4;
+        int k;
     } _f;
 #pragma pack(pop)
 
@@ -92,19 +92,19 @@ int FUN_004777f0(int param_1, int param_2)
     _f.local_10 = 0xf;
     _f.local_c = 0x1e;
     _f.local_8 = 0x32;
-    for (_f.local_9c = 0; _f.local_9c < 5; _f.local_9c++) {
-        *(char *)(_f.local_b8 + _f.local_9c * 6) = (char)_f.local_9c;
-        *(int *)(_f.local_bc + _f.local_9c * 6) = 0xa - *(short *)(DAT_006dfa4e + _f.local_9c * 0x24);
+    for (_f.i = 0; _f.i < 5; _f.i++) {
+        *(char *)(_f.local_b8 + _f.i * 6) = (char)_f.i;
+        *(int *)(_f.local_bc + _f.i * 6) = 0xa - *(short *)(DAT_006dfa4e + _f.i * 0x24);
     }
     qsort((int)_f.local_bc, 5, 6, (int)compare_unsigned);
-    for (_f.local_4 = 0; _f.local_4 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_4 * 6) != teams[param_1].security_adviser; _f.local_4++) {
+    for (_f.k = 0; _f.k < 5 && *(unsigned char *)(_f.local_b8 + _f.k * 6) != teams[team].security_adviser; _f.k++) {
     }
-    for (_f.local_98 = 0; _f.local_98 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_98 * 6) != teams[param_2].security_adviser; _f.local_98++) {
+    for (_f.j = 0; _f.j < 5 && *(unsigned char *)(_f.local_b8 + _f.j * 6) != teams[other_team].security_adviser; _f.j++) {
     }
-    if ((1 << (char)param_2 & teams[param_1].enquiries) != 0) {
+    if ((1 << (char)other_team & teams[team].enquiries) != 0) {
         return 0;
     }
-    if (*(int *)((char *)&_f.local_94 + (_f.local_98 << 2) + (_f.local_4 + 0) * 0x18) > rand() * 0x64 / 0x7fff) {
+    if (*(int *)((char *)&_f.local_94 + (_f.j << 2) + (_f.k + 0) * 0x18) > rand() * 0x64 / 0x7fff) {
         return 1;
     }
     else {

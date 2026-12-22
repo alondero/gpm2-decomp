@@ -10,17 +10,17 @@ int FUN_004aa140(void);
 
 void qualifying_times_page_action(void)
 {
-    int local_8;
+    int car;
 
-    local_8 = 0;
+    car = 0;
     if (active_control != 0) {
         session_type++;
 
-        for (local_8 = 0; local_8 < 0x27; local_8 = local_8 + 1) {
-            if ((cars[local_8].best_minutes == 9999) &&
-                (cars[local_8].status < 8)) {
-                cars[local_8].status =
-                    cars[local_8].status + 20;
+        for (car = 0; car < 0x27; car = car + 1) {
+            if ((cars[car].best_minutes == 9999) &&
+                (cars[car].status < 8)) {
+                cars[car].status =
+                    cars[car].status + 20;
             }
         }
         DAT_0061b262 = 6;

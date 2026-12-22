@@ -11,14 +11,14 @@ void FUN_004013c0(void)
 {
     RGBQUAD rgb[256];
     PALETTEENTRY pe[256];
-    int ii;
+    int i;
 
     GetPaletteEntries((HPALETTE)palette, 0, 0x100, pe);
-    for (ii = 0; ii < 0x100; ii++) {
-        rgb[ii].rgbRed = pe[ii].peRed;
-        rgb[ii].rgbGreen = pe[ii].peGreen;
-        rgb[ii].rgbBlue = pe[ii].peBlue;
-        rgb[ii].rgbReserved = 0;
+    for (i = 0; i < 0x100; i++) {
+        rgb[i].rgbRed = pe[i].peRed;
+        rgb[i].rgbGreen = pe[i].peGreen;
+        rgb[i].rgbBlue = pe[i].peBlue;
+        rgb[i].rgbReserved = 0;
     }
     WinGSetDIBColorTable(memory_dc, 0, 0x100, rgb);
 }

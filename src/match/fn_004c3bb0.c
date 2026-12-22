@@ -3,13 +3,13 @@
 
 #include "team.h"
 
-int FUN_004c3bb0(int param_1)
+int FUN_004c3bb0(int position)
 {
-    int local_8;
+    int team;
 
-    for (local_8 = 0; local_8 < 0xd; local_8++) {
-        if (teams[local_8].position == param_1) {
-            return local_8;
+    for (team = 0; team < 0xd; team++) {
+        if (teams[team].position == position) {
+            return team;
         }
     }
 }

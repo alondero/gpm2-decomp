@@ -10,28 +10,28 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern int app_instance;
-int find_engineer(int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int find_engineer(int team);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004c1cc0(int param_1, int param_2)
+unsigned int FUN_004c1cc0(int team, int param_2)
 {
-    char *pcVar3;
-    char *pcVar4;
+    char *the_title;
+    char *text;
 
-    if (param_2 < teams[param_1].engineering.available) {
-        teams[param_1].engineering.available = teams[param_1].engineering.available - param_2;
+    if (param_2 < teams[team].engineering.available) {
+        teams[team].engineering.available = teams[team].engineering.available - param_2;
     }
     else {
         LoadStringA(app_instance, 0x1b03, &title_buffer, 0xff);
-        pcVar3 = &title_buffer;
+        the_title = &title_buffer;
         LoadStringA(app_instance, 0x1b02, &text_buffer, 0xff);
-        pcVar4 = &text_buffer;
-        show_message(main_window, pcVar4, pcVar3, 0);
-        teams[param_1].field_628++;
+        text = &text_buffer;
+        show_message(main_window, text, the_title, 0);
+        teams[team].field_628++;
 
-        if (teams[param_1].field_628 == 25) {
-            if (0 < engineers[find_engineer(param_1)].morale) {
-                (engineers[find_engineer(param_1)].morale)--;
+        if (teams[team].field_628 == 25) {
+            if (0 < engineers[find_engineer(team)].morale) {
+                (engineers[find_engineer(team)].morale)--;
             }
         }
         return 0;

@@ -1,0 +1,301 @@
+# What functions take and return. tools/match_variables.py names parameters from this, and the variables passed to them.
+# A - marks one whose meaning is not proven. Windows and C library functions are listed for the variables they reveal.
+function	result	parameters	evidence
+draw_centred_text	-	text x y font	moves x left by half of text_width
+draw_aligned_text	-	text x y colour width flags	flags 2 right-aligned, 4 centred
+draw_panel_text	-	text x y font colour	adds panel_x and panel_y, then draw_text
+draw_coloured_panel_text	-	text x y colour	sets text_colour around the call
+draw_money	-	prefix amount x y font	format_money, then draw_text
+redraw_text	-	text x y width font	restores the area, then draw_text
+FUN_00427c90	-	text x y	draws each character with draw_letter
+draw_grouped_number	-	number x y font	draw_text of a number with thousands separators
+text_width	width	text font	sums letter_width over the text
+letter_width	width	letter font	width of one character
+label_letter_width	width	letter	width of one character in the control font
+draw_text_pair	-	label text x y	two draw_text calls, the second after the first
+show_area	-	x y width height	WinGBitBlt from memory to the window
+refresh_area	-	x y width height	calls show_area
+show_window_area	-	x y width height	WinGBitBlt
+restore_area	-	x y width height	copies saved_screen to framebuffer, 640 bytes a row
+shade_area	-	x y width height shade	shade is an offset into the shading table DAT_006bd6e0
+fill_area	-	x y width height colour	FillRect with a palette entry
+shade_box	-	x y width height shade	calls shade_area
+draw_box	-	x y width height style	shade_area, then draw_bevel
+draw_bevel	-	left top right bottom dark light flags	flags 1 swaps the two colours
+draw_line	-	left top right bottom colour	draw_horizontal_line and draw_vertical_line draw the straight ones
+draw_horizontal_line	-	x y length	horizontal line in glyph_index
+draw_vertical_line	-	x y length	vertical line in glyph_index
+draw_pixel	-	x y	one pixel in glyph_index
+fill_rectangle	-	left top right bottom colour	one draw_line for every row
+draw_bar	-	x y width height value maximum flags	the filled part is value * width / maximum
+draw_picture	-	picture x y width height pictures	pictures holds blocks of width * height bytes; 0 is transparent
+draw_shadowed_picture	-	picture x y width height pictures	like draw_picture
+load_page_picture	-	name x y width height flags	opens a .pcx file
+load_backdrop	-	name flags	load_page_picture over the whole page
+FUN_004082b0	-	x y width height flags	BitBlt to and from a spare bitmap: 1 keeps, 2 puts back
+load_file	-	name buffer size	_lopen, _lread
+load_file_block	-	name buffer size block	_llseek to block * size
+save_file	-	name buffer size	_lcreat, _lwrite
+load_helmet	-	driver	helmet_number reads drivers
+helmet_number	helmet	driver	reads drivers[].helmet
+show_page	-	flags	draw_page
+show_page_busy	-	flags	show_page under the hourglass
+show_panel	-	flags	4 leaves the screen as it is
+close_panel	-	flags	4 leaves the screen as it is
+open_page	-	draw handler key_handler	start_page stores them in page_draw, page_handler, page_key_handler
+open_panel	-	title width height place draw handler	stores them in panel_title, panel_width, panel_height, panel_draw, panel_handler
+add_control	-	value label x y tiles key key_position picture flags	set_up_control finds the key at key_position in the label
+add_panel_control	-	value label x y tiles key key_position picture flags	same as add_control
+set_up_control	-	control label key key_position picture flags	fills in page_controls[control]
+add_hotspot	-	value x y width height	add_control without a label
+add_panel_hotspot	-	value x y width height	add_panel_control without a label
+FUN_0044e980	-	value x y width height	add_hotspot, then type 9
+add_hotspot_key	-	value x y width height key	add_hotspot, then .key
+add_panel_hotspot_key	-	value x y width height key	add_panel_hotspot, then .key
+add_panel_area	-	value left top right bottom	sets the four edges
+add_text_field	-	left top right bottom text_y text_x text length	add_hotspot, then type 3
+add_panel_text_field	-	left top right bottom text_y text_x text length	like add_text_field
+find_control	control	value	compares page_controls[].value
+draw_control	-	control flags	
+draw_panel_control	-	control flags	
+disable_control	-	control	sets flag 1
+enable_control	-	control redraw	clears flag 1
+dim_control	-	control redraw	disable_control, then flag 2
+undim_control	-	control redraw	
+shade_control	-	control redraw	shade_area over the control
+toggle_control	-	control style	swaps the on and off pictures; three styles of picture
+set_controls_on	-	first last on style	on picks the picture two further on
+frame_controls	-	first last flags	draw_box around two controls and all between
+restore_control_area	-	control redraw	restore_area over the control
+next_panel_text_field	-	first last	moves to the next panel text field
+next_page_text_field	-	first last	moves to the next page text field
+store_window	-	window handle	windows[window].handle
+restore_window	-	window	
+activate_window	-	window	BringWindowToTop
+push_window	-	window	
+redraw_window	-	window	
+close_window	-	window	
+find_window	window	kind	compares windows[].kind
+centre_window	-	handle other_handle	SetWindowPos of the first
+show_message	-	handle text title flags	MessageBoxA through show_message_box
+show_message_box	-	handle text title flags	MessageBoxA
+show_message_window	-	text title	message window for network games
+open_notice	-	text - -	copies the text to the dialog's record
+set_cursor	cursor	cursor_id	LoadCursorA
+use_palette	-	dc new_palette background	SelectPalette
+fade_to_black	-	callback	called when the screen is black
+start_timer	-	callback rate slot	1000 / rate milliseconds
+start_page_timer	-	callback rate	start_timer in slot 0
+wait_for_network	-	timeout	wait_for_messages
+driver_name	name	driver	reads drivers[driver].id
+trim_name	name	name trimmed	copies without the spaces at the end
+last_name	name	name	strrchr of a space
+upper_case	-	text	
+money_text	text	amount	format_money with the currency symbol
+prefixed_money_text	text	prefix amount	format_money
+format_money	-	currency text prefix amount	
+find_driver	driver_number	team seat	index in drivers plus one; 0 is nobody
+find_designer	designer	team	compares designers[].team
+find_engineer	engineer	team	compares engineers[].team
+find_mechanic	mechanic	team	compares mechanics[].team
+find_commercial_manager	manager	team	compares commercial_managers[].team
+newest_part	part	team component	last entry of teams[team].part_owned[component] in use
+newest_legal_part	part	-	
+fitted_part	part	team seat component part mode	reads chassis[team][seat].part[component]
+part_name	name	team seat component - part	
+FUN_004ce400	-	team seat component	passes them to part_name
+FUN_004ce4c0	-	component	leaves out components 8, 9 and 16
+chassis_parts_score	-	team seat	sums parts[].score over the chassis
+chassis_cost	cost	team seat	adds engines[].price when no engine is fitted
+team_car	car	seat team	
+car_in_place	car	place	compares cars[].position
+car_number	number	car	
+car_is_running	-	car	
+car_incident	-	car	
+next_running_seat	seat	team seat	team_car for each seat in turn
+book_payment	-	team item amount	add_to_ledger and change_cash
+add_to_ledger	-	team item amount	teams[team].race_ledger[item]
+change_cash	-	team amount	teams[team].cash
+driver_has_next_contract	-	driver	compares teams[].contracts[].person
+contract_is_signed	-	team role	teams[team].contracts[role + 4].is_signed
+next_contract	contract	team role	address of teams[team].contracts[role + 4]
+mechanics_have_work	-	team work	compares teams[team].mechanics.available
+take_mechanics_work	-	team work	takes work from teams[team].mechanics.available
+FUN_0041de80	-	team role	sums the assistants of one department
+discounted_price	price	price discount step	takes discount percent off, rounded up to a step
+add_event	-	kind team next	events[].kind, .team, .next
+send_mail	-	team	first index of mail
+add_news	-	story	
+send_race_action	-	- car action	
+send_car_action	-	- car action	reads cars[car] for the action
+send_file	-	- name -	copies the part after the last backslash
+FUN_0052e690	-	incident car other_car	
+play_music	-	tune	string 16999 + tune is the file name
+start_session	-	session	
+set_window_title	-	mode	
+stop_movie	-	run_callback	calls DAT_005b047c
+mouse_is_inside	-	left top right bottom	whether the mouse is inside
+update_race_panel	-	mask now	
+draw_two_cars_panel	-	mask now	
+draw_race_panel	-	mask now	
+allocate	-	pointer size	malloc
+release	-	pointer	free
+draw_text	x	text x y font	draw_glyph picks the glyph size from the font number; returns the x after the text
+draw_number	x	number x y font	_itoa, then draw_text
+draw_letter	-	letter x y font	glyph_index is the letter less 32
+draw_glyph	-	colour font	
+play_commentary	-	kind flags - - - - -	
+send_packet	-	type - target flags data	switch on the target: 0xfb to 0xff are groups of players
+start_page	-	draw handler key_handler stop_timer	stores the first three; the last calls stop_page_timer
+advance_game	-	key	0x25 and 0x27 are the arrow keys
+save_or_load	-	mode name	bits of the mode choose what is done with the file
+hire_assistant	-	role person	switch over the four staff tables, 4 designers to 7 commercial managers
+FUN_004244a0	-	role person	the same switch
+FUN_004cce10	-	team role person	the same switch
+unshared_line_percent	-	team role	
+draw_team_bar	-	redraw	
+show_advice_panel	-	advice	switch on what to advise
+FUN_004d1c00	-	team seat	find_driver(team, seat)
+FUN_004253d0	-	x y width height value - drawn	the filled part depends on value and a range from DAT_006b7430
+FUN_00511840	-	setting value	cars[focus_car] settings from 0x6e, two bytes each
+FUN_0050b630	-	text x y	
+FUN_0046db80	-	team work -	compares teams[team].mechanics.available
+add_d_sound	-	number append	append 0 starts the list again
+add_and_sound	-	number append	append 0 starts the list again
+add_t_sound	-	number append	append 0 starts the list again
+add_number_sound	-	number append	append 0 starts the list again
+add_lap_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_fpits_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_pit_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_fover_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_fspin_sound	-	number append	append 0 starts the list again
+add_fblow_sound	-	number append	append 0 starts the list again
+add_ftyre_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_ftwoc_sound	-	number append	append 0 starts the list again
+add_ftens_sound	-	number append	append 0 starts the list again
+add_fcheq_sound	-	number append	append 0 starts the list again
+add_false_sound	-	number append	append 0 starts the list again
+add_stall_sound	-	number append	append 0 starts the list again
+add_reti_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_pass_sound	-	number append	append 0 starts the list again
+add_early_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_midd_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_endd_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_weat_sound	-	number append	append 0 starts the list again
+add_form_sound	-	number append	append 0 starts the list again
+add_qual_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_intro_sound	-	number append	append 0 starts the list again
+add_seas_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_send_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_race_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_rend_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_time_sound	-	number append variant	append 0 starts the list again; variant picks the letter after the number
+add_ord_sound	-	number append	append 0 starts the list again
+add_th_sound	-	number append	append 0 starts the list again
+add_pos_sound	-	number append	append 0 starts the list again
+add_g_sound	-	number append	append 0 starts the list again
+play_movie	-	name script rate x y flags callback	keeps x, y and the callback
+sign_sponsor	-	sponsor team slot amount races	teams[team].sponsor[slot]
+date_text	text	text day month year	
+car_is_legal	-	team seat problems	
+draw_department_bar	-	department x y redraw label	switch over design, engineering and mechanics; label adds a caption
+FUN_004555a0	-	x y redraw	draw_department_bar for mechanics
+hide_and_fade	-	callback show	show brings the windows back
+draw_page_background	-	background	switch over the page kinds
+add_panel_buttons	-	buttons	bits: 1 and 4 add string 0x12f0, 2 adds two buttons
+add_customise_buttons	-	buttons	bits like those of add_panel_buttons
+open_window	-	kind place title flags draw handler key_handler	
+draw_race_buttons	-	- redraw	
+FUN_005126f0	-	car other_car incident	switch over the incident
+FUN_004a1b80	-	car offset	moves the map position sideways by offset
+draw_chassis_weight	-	team seat x y redraw	stores chassis_parts_score in chassis[team][seat].weight and draws it
+show_illegal_car_letter_page	-	letter_number	
+FUN_005131c0	-	team seat	
+FUN_00513600	-	team seat	
+FUN_004f60b0	-	window x y width height flags	
+show_qualifying_times_page	-	busy	disables the last button and shows the hourglass
+FUN_004ee590	-	x y pixels count	copies a run of pixels
+FUN_00405410	-	x y width height step	steps along a sloping line
+FUN_004cd1d0	-	team role person	switch over the four staff tables
+FUN_00459df0	-	seat	compares with next_running_seat
+FUN_005397a0	-	target data size	
+FUN_0044dae0	-	colours count	copies count colours of four bytes
+FUN_004a7e80	-	team seat place flags	loads cars\carovr<livery>.pcx in one of three places
+FUN_00452f10	-	engine redraw	
+FUN_0045c000	-	team work	
+FUN_00522750	-	- car other_car	
+FUN_00407700	-	callback milliseconds slot	SetTimer 3
+SendMessageA	-	handle message wparam lparam	Windows
+PostMessageA	-	handle message wparam lparam	Windows
+DefWindowProcA	-	handle message wparam lparam	Windows
+SetWindowLongA	-	handle - -	Windows
+GetWindowLongA	-	handle -	Windows
+GetClientRect	-	handle rect	Windows
+GetWindowRect	-	handle rect	Windows
+SetWindowPos	-	handle - x y width height -	Windows
+ShowWindow	-	handle -	Windows
+EndDialog	-	handle -	Windows
+GetDlgItem	item_handle	handle item	Windows
+SetDlgItemTextA	-	handle item text	Windows
+GetDlgItemTextA	-	handle item text size	Windows
+SetWindowTextA	-	handle text	Windows
+InvalidateRect	-	handle - -	Windows
+DestroyWindow	-	handle	Windows
+BeginPaint	dc	handle paint	Windows
+EndPaint	-	handle paint	Windows
+GetDC	dc	handle	Windows
+ReleaseDC	-	handle dc	Windows
+CreateCompatibleDC	dc	dc	Windows
+DeleteDC	-	dc	Windows
+CreateSolidBrush	brush	-	Windows
+SetTimer	timer	handle - - -	Windows
+KillTimer	-	handle -	Windows
+_lopen	file	name -	Windows
+_lcreat	file	name -	Windows
+_lread	bytes_read	file buffer size	Windows
+_lwrite	bytes_written	file buffer size	Windows
+_lclose	-	file	Windows
+_llseek	-	file offset -	Windows
+MessageBoxA	-	handle text title flags	Windows
+GetTickCount	ticks	-	Windows
+strlen	length	text	C library
+malloc	buffer	size	C library
+rand	roll	-	C library
+SendDlgItemMessageA	-	handle item message wparam lparam	Windows
+DialogBoxParamA	-	- - handle - lparam	Windows
+CallWindowProcA	-	- handle message wparam lparam	Windows
+LoadStringA	length	- string_id text size	Windows
+GetPaletteEntries	-	- - - colours	Windows
+SelectObject	old_object	dc object	Windows
+FillRect	-	dc rect brush	Windows
+DrawTextA	-	dc text length rect flags	Windows
+TextOutA	-	dc x y text length	Windows
+GetTextMetricsA	-	dc metrics	Windows
+BitBlt	-	dc x y width height source_dc - - -	Windows
+GetSystemMenu	menu	handle -	Windows
+GetMenu	menu	handle	Windows
+InsertMenuA	-	menu	Windows
+EnableMenuItem	-	menu	Windows
+CreatePopupMenu	menu	-	Windows
+GetFocus	handle	-	Windows
+GetParent	handle	handle	Windows
+fopen	stream	name -	C library
+fclose	-	stream	C library
+fgets	-	text size stream	C library
+fprintf	-	stream format	C library
+sprintf	-	text format	C library
+strcpy	-	text text	C library
+strcat	-	text text	C library
+strncpy	-	text text length	C library
+strcmp	-	text text	C library
+strchr	-	text letter	C library
+strrchr	-	text letter	C library
+memset	-	buffer - size	C library
+memcpy	-	buffer buffer size	C library
+_itoa	-	number text -	C library
+atoi	entered	text	C library
+toupper	letter	letter	C library
+tolower	letter	letter	C library
+atan2	angle	-	C library
+sin	-	angle	C library
+cos	-	angle	C library

@@ -5,8 +5,8 @@ extern char page_text[];
 int strcpy();
 void draw_control();
 
-void FUN_0044f4a0(int param_1, int param_2)
+void FUN_0044f4a0(int control, int text)
 {
-    strcpy(&page_text[param_1 * 50], param_2);
-    draw_control(param_1, 0);
+    strcpy(&page_text[control * 50], text);
+    draw_control(control, 0);
 }

@@ -3,10 +3,10 @@
 
 #include "window.h"
 
-unsigned int FUN_004f5810(int param_1)
+unsigned int FUN_004f5810(int window)
 {
-    if ((((param_1 >= 0) && (param_1 < 7)) && (windows[param_1].handle != 0))
-        && (windows[param_1].in_use != 0)) {
+    if ((((window >= 0) && (window < 7)) && (windows[window].handle != 0))
+        && (windows[window].in_use != 0)) {
         return 1;
         goto end;
     }

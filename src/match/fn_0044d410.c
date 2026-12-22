@@ -22,7 +22,7 @@ int FUN_0043c3a0(void);
 int FUN_00444910(void);
 int FUN_0044c070(void);
 int no_action(void);
-char FUN_005397a0(int param_1, unsigned int param_2, unsigned int param_3);
+char FUN_005397a0(int target, unsigned int data, unsigned int size);
 int memcpy();
 int strcpy();
 
@@ -35,7 +35,7 @@ void FUN_0044d410(unsigned char param_1)
         unsigned char ac;
         unsigned char ab;
         unsigned char aa;
-        unsigned char a9[136];
+        unsigned char buffer[136];
         unsigned int length;
         int counter;
         unsigned char pad[16];
@@ -68,7 +68,7 @@ void FUN_0044d410(unsigned char param_1)
     f.ac = 8;
     f.ab = (unsigned char)network_players;
     f.aa = param_1;
-    memcpy(f.a9, &link_players, 0x88);
+    memcpy(f.buffer, &link_players, 0x88);
     FUN_005397a0(0xfb, &f.ac, 0x8b);
     FUN_0044c070();
 }

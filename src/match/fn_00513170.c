@@ -7,12 +7,12 @@ extern int control_count[];
 
 int FUN_00513170(int param_1)
 {
-    int pp;
+    int control;
 
-    pp = 0;
-    for (; control_count[0] > pp; pp++) {
-        if (page_controls[pp].value == param_1) {
-            return pp;
+    control = 0;
+    for (; control_count[0] > control; control++) {
+        if (page_controls[control].value == param_1) {
+            return control;
         }
     }
 }

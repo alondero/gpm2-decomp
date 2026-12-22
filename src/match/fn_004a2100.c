@@ -13,13 +13,13 @@ extern unsigned int framebuffer;
 extern unsigned char ui_mode;
 extern unsigned int memory_dc;
 extern unsigned int palette;
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int FUN_0040fba0(void);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0044dae0(int param_1, int param_2);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int FUN_0044dae0(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
-void fade_to_black(code *param_1)
+void fade_to_black(code *callback_2)
 {
     struct {
         code *callback;
@@ -33,7 +33,7 @@ void fade_to_black(code *param_1)
 
     f.saved_mode = framebuffer;
     f.cursor = f.dest;
-    f.callback = param_1;
+    f.callback = callback_2;
     GetPaletteEntries(palette, 0, 0x100, f.source);
     for (f.outer = 0; f.outer < 0x100; f.outer = f.outer + 1) {
         f.dest[f.outer].peBlue = f.source[f.outer].peRed;

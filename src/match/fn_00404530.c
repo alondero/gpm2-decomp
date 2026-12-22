@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00404530.
 
-unsigned int FUN_00404530(unsigned char param_1)
+unsigned int FUN_00404530(unsigned char letter)
 {
-    unsigned int local_8;
+    unsigned int result;
 
-    local_8 = 0;
-    switch(param_1) {
+    result = 0;
+    switch(letter) {
     case 0x49:
-        local_8 = 2;
+        result = 2;
         break;
     case 0x21:
     case 0x27:
@@ -19,7 +19,7 @@ unsigned int FUN_00404530(unsigned char param_1)
     case 0x6c:
     case 0xa1:
     case 0xa6:
-        local_8 = 3;
+        result = 3;
         break;
     case 0x28:
     case 0x29:
@@ -31,7 +31,7 @@ unsigned int FUN_00404530(unsigned char param_1)
     case 0xb9:
     case 0xcc:
     case 0xcd:
-        local_8 = 4;
+        result = 4;
         break;
     case 0x20:
     case 0x2d:
@@ -53,14 +53,14 @@ unsigned int FUN_00404530(unsigned char param_1)
     case 0xed:
     case 0xee:
     case 0xef:
-        local_8 = 5;
+        result = 5;
         break;
     case 0x3d:
     case 0xb2:
     case 0xb3:
     case 0xb6:
     case 0xb8:
-        local_8 = 6;
+        result = 6;
         break;
     case 0x24:
     case 0x26:
@@ -98,7 +98,7 @@ unsigned int FUN_00404530(unsigned char param_1)
     case 0xfb:
     case 0xfc:
     case 0xfe:
-        local_8 = 8;
+        result = 8;
         break;
     case 0x23:
     case 0x45:
@@ -110,7 +110,7 @@ unsigned int FUN_00404530(unsigned char param_1)
     case 0xb5:
     case 0xfd:
     case 0xff:
-        local_8 = 9;
+        result = 9;
         break;
     case 0x41:
     case 0x42:
@@ -139,7 +139,7 @@ unsigned int FUN_00404530(unsigned char param_1)
     case 0xdb:
     case 0xdc:
     case 0xde:
-        local_8 = 0xa;
+        result = 0xa;
         break;
     case 0x4d:
     case 0x4f:
@@ -154,7 +154,7 @@ unsigned int FUN_00404530(unsigned char param_1)
     case 0xc5:
     case 0xc7:
     case 0xdd:
-        local_8 = 0xb;
+        result = 0xb;
         break;
     case 0x25:
     case 0x6d:
@@ -168,19 +168,19 @@ unsigned int FUN_00404530(unsigned char param_1)
     case 0xd5:
     case 0xd6:
     case 0xf8:
-        local_8 = 0xc;
+        result = 0xc;
         break;
     case 0xa5:
     case 0xc6:
     case 0xe6:
-        local_8 = 0xd;
+        result = 0xd;
         break;
     case 0x57:
-        local_8 = 0x10;
+        result = 0x10;
         break;
     default:
-        local_8 = 7;
+        result = 7;
         break;
     }
-    return local_8;
+    return result;
 }

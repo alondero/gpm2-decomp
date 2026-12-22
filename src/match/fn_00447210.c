@@ -3,17 +3,17 @@
 
 extern unsigned int _DAT_0069c850;
 int draw_panel_title(int param_1);
-int FUN_00447270(int param_1);
-int FUN_00447300(int param_1, int param_2);
+int FUN_00447270(int redraw);
+int FUN_00447300(int team, int redraw);
 
 void draw_car_colours_panel(void)
 {
-    int local_8;
+    int i;
 
-    local_8 = 0;
+    i = 0;
     _DAT_0069c850 = draw_panel_title(0);
-    for (; local_8 < 0xd; local_8 = local_8 + 1) {
-        FUN_00447300(local_8, 0);
+    for (; i < 0xd; i = i + 1) {
+        FUN_00447300(i, 0);
     }
     FUN_00447270(0);
 }

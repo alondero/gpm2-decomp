@@ -10,19 +10,19 @@ void update_race_panel();
 void draw_text();
 void show_area();
 
-void FUN_00512650(int param_1)
+void FUN_00512650(int text)
 {
-    int pp;
+    int y;
 
-    pp = 0x1b6;
+    y = 0x1b6;
     if (page_draw == (int)draw_race_page) {
         if (ui_mode == 0xb) {
-            restore_area(0x23, pp, 0x87, 0x10);
+            restore_area(0x23, y, 0x87, 0x10);
             if (session_type == 2) {
                 update_race_panel(0x200, 0);
             }
-            draw_text(param_1, 0x23, pp, 0);
-            show_area(0x23, pp, 0x87, 0x12);
+            draw_text(text, 0x23, y, 0);
+            show_area(0x23, y, 0x87, 0x12);
         }
     }
 }

@@ -31,16 +31,16 @@ int FUN_00504db0(HINSTANCE param_1);
 int calloc();
 int strcpy();
 
-int FUN_005048f0(unsigned int param_1, unsigned int param_2, unsigned int param_3)
+int FUN_005048f0(unsigned int param_1, unsigned int handle, unsigned int param_3)
 {
     unsigned int *puVar1;
-    int bVar4;
-    int local_10;
+    int result;
+    int n;
 
-    bVar4 = 0;
+    result = 0;
     network_players = 0;
     network_mode = 0;
-    link_window = param_2;
+    link_window = handle;
     DAT_0057b2c4 = param_1;
     DAT_0057b2f6 = 0;
     DAT_0057b2f2 = 0;
@@ -91,11 +91,11 @@ int FUN_005048f0(unsigned int param_1, unsigned int param_2, unsigned int param_
     _DAT_0054e6d8 = 1;
     strcpy(&(&DAT_0054e6c0)[0x20], &DAT_0071ba00);
     FUN_00503d30(&DAT_0054e6c0);
-    for (local_10 = 0; local_10 < 5; local_10 = local_10 + 1) {
-        *(unsigned int *)(&DAT_0055d430 + local_10 * 0x32) = 0;
+    for (n = 0; n < 5; n = n + 1) {
+        *(unsigned int *)(&DAT_0055d430 + n * 0x32) = 0;
     }
     if (FUN_00504db0(param_1) != 0) {
-        bVar4 = 1;
+        result = 1;
     }
-    return bVar4;
+    return result;
 }

@@ -4,25 +4,25 @@
 #include "control.h"
 
 extern unsigned char DAT_00695f20;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0044f3c0(int param_1, char param_2, int param_3)
+void FUN_0044f3c0(int control, char flags, int redraw)
 {
-    unsigned int uVar1;
-    unsigned int uVar2;
+    unsigned int x;
+    unsigned int y;
 
-    uVar1 = page_controls[param_1].left;
-    uVar2 = page_controls[param_1].top;
-    if (param_1 != 0) {
-        if ((param_2 & 0x40) == 0x40) {
-            draw_picture(0, uVar1, uVar2, 0x3c, 0x2c, &DAT_00695f20);
+    x = page_controls[control].left;
+    y = page_controls[control].top;
+    if (control != 0) {
+        if ((flags & 0x40) == 0x40) {
+            draw_picture(0, x, y, 0x3c, 0x2c, &DAT_00695f20);
         }
         else {
-            draw_picture(1, uVar1, uVar2, 0x3c, 0x2c, &DAT_00695f20);
+            draw_picture(1, x, y, 0x3c, 0x2c, &DAT_00695f20);
         }
-        if (param_3 != 0) {
-            show_area(uVar1, uVar2, 0x3c, 0x2c);
+        if (redraw != 0) {
+            show_area(x, y, 0x3c, 0x2c);
         }
     }
 }

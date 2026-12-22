@@ -9,7 +9,7 @@
 
 int rand();
 
-unsigned int FUN_00463ea0(int param_1)
+unsigned int FUN_00463ea0(int team)
 {
     struct {
         int group;
@@ -46,8 +46,8 @@ unsigned int FUN_00463ea0(int param_1)
     f.a[0x1c] = 0x50;
     f.a[0x1d] = 0x5a;
     f.a[0x1e] = 100;
-    f.group = (unsigned int)teams[param_1].security_adviser;
-    f.a[0] = (unsigned int)teams[param_1].offences;
+    f.group = (unsigned int)teams[team].security_adviser;
+    f.a[0] = (unsigned int)teams[team].offences;
     if (f.a[0] == 0) {
         return 0;
     }

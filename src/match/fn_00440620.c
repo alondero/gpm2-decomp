@@ -10,10 +10,10 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int panel_x;
 extern int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_title(int param_1);
-int FUN_00440850(int param_1, int param_2);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+int FUN_00440850(int param_1, int redraw);
+int frame_controls(int first, int last, unsigned int flags);
 
 void draw_customise_engine_panel(void)
 {

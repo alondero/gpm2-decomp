@@ -30,18 +30,18 @@ int FUN_00486220(void);
 int FUN_00487180(void);
 int FUN_00488930(int param_1);
 int FUN_00489800(void);
-int FUN_004952d0(int param_1);
-int team_car(int param_1, int param_2);
-int wait_for_network(unsigned int param_1);
+int FUN_004952d0(int car);
+int team_car(int seat, int team);
+int wait_for_network(unsigned int timeout);
 int FUN_0050add0(int param_1);
-int next_running_seat(unsigned int param_1, int param_2);
+int next_running_seat(unsigned int team, int seat);
 int FUN_0050bd90(void);
-int FUN_0050be40(unsigned int param_1);
-int FUN_0051dff0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int FUN_0050be40(unsigned int team);
+int FUN_0051dff0(int param_1, unsigned int param_2, unsigned int c, unsigned int param_4);
 int FUN_00523130(void);
 int FUN_00523150(void);
 int FUN_0052bc30(void);
-int FUN_005329d0(int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
+int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 int rand();
 
 void FUN_00480090(void)
@@ -91,7 +91,7 @@ void FUN_00480090(void)
             weather_now = target_weather;
         }
         if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
-            FUN_005329d0(1, 0, 0x66, (int)target_weather, (int)weather_now);
+            send_car_action(1, 0, 0x66, (int)target_weather, (int)weather_now);
             wait_for_network(0x5dc);
         }
         FUN_00488930(0);

@@ -5,11 +5,11 @@
 
 int rand();
 
-void FUN_0050cbb0(int param_1)
+void FUN_0050cbb0(int car)
 {
-    int pp;
+    int tyres;
 
-    pp = (int)&cars[param_1].tyres[cars[param_1].tyre_set];
-    *(char *)(pp + 1) = 3;
-    *(char *)(pp + 2) = rand() * 10 / 0x7fff + 0x23;
+    tyres = (int)&cars[car].tyres[cars[car].tyre_set];
+    *(char *)(tyres + 1) = 3;
+    *(char *)(tyres + 2) = rand() * 10 / 0x7fff + 0x23;
 }

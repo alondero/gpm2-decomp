@@ -16,18 +16,18 @@ extern int main_window;
 extern int app_instance;
 extern char DAT_006f7390;
 extern int active_control;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_main_page(void);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int restore_area(int x, int y, int width, int height);
 int FUN_005270f0(void);
 
 void FUN_00518fc0(void)
 {
     struct {
-        int ff;
-        int vv;
+        int text;
+        int title;
         int bit;
         int state;
     } frame;
@@ -58,10 +58,10 @@ void FUN_00518fc0(void)
         }
         if (frame.state == -1) {
             LoadStringA(app_instance, 0x1d9c, &title_buffer, 0xff);
-            frame.vv = (int)&title_buffer;
+            frame.title = (int)&title_buffer;
             LoadStringA(app_instance, 0x1d9d, &text_buffer, 0xff);
-            frame.ff = (int)&text_buffer;
-            show_message(main_window, frame.ff, frame.vv, 0);
+            frame.text = (int)&text_buffer;
+            show_message(main_window, frame.text, frame.title, 0);
         }
         else {
             page_choice_1 = page_choice_1 ^ 1 << frame.bit;

@@ -10,7 +10,7 @@ extern int draw_panel_control();
 extern int close_panel();
 extern int refresh_panel();
 extern int show_customise_game_panel();
-extern int FUN_0046f700();
+extern int next_panel_text_field();
 extern int atoi();
 extern int sprintf();
 
@@ -19,10 +19,10 @@ void winning_points_panel_action(void)
 #pragma pack(push, 1)
     struct {
         int local_18;
-        int local_14;
+        int i;
         int local_10;
         int local_c;
-        int local_8;
+        int entered;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -32,11 +32,11 @@ void winning_points_panel_action(void)
     _f.local_4 = scratch_buffer;
     switch (panel_control) {
     case -1:
-        FUN_0046f700(2, 0x16);
+        next_panel_text_field(2, 0x16);
         return;
     case 1:
-        for (_f.local_14 = 0; _f.local_14 < 0x15; _f.local_14++) {
-            *(short *)(points_for_place + _f.local_14 * 2) = *(int *)(_f.local_4);
+        for (_f.i = 0; _f.i < 0x15; _f.i++) {
+            *(short *)(points_for_place + _f.i * 2) = *(int *)(_f.local_4);
             _f.local_4 += 4;
         }
     case 0:
@@ -45,9 +45,9 @@ void winning_points_panel_action(void)
         return;
     default:
         _f.local_c = panel_control - 2;
-        _f.local_8 = atoi((int)(panel_text + panel_control * 0x32));
-        _f.local_8 = _f.local_8 < 0x55 ? _f.local_8 : 0x55;
-        *(short *)(points_for_place + _f.local_c * 2) = _f.local_8;
+        _f.entered = atoi((int)(panel_text + panel_control * 0x32));
+        _f.entered = _f.entered < 0x55 ? _f.entered : 0x55;
+        *(short *)(points_for_place + _f.local_c * 2) = _f.entered;
         sprintf((int)(panel_text + panel_control * 0x32), (int)DAT_007170d0, *(short *)(points_for_place + _f.local_c * 2));
         draw_panel_control(panel_control, 0);
         refresh_panel();

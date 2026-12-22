@@ -7,10 +7,10 @@ int memcpy();
 
 void FUN_00412720()
 {
-    int aa;
-    int nn;
+    int the_screen;
+    int this_buffer;
 
-    aa = framebuffer;
-    nn = DAT_0067d820;
-    memcpy(nn, aa, 0x47b80);
+    the_screen = framebuffer;
+    this_buffer = DAT_0067d820;
+    memcpy(this_buffer, the_screen, 0x47b80);
 }

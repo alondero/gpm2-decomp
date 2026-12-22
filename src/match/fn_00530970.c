@@ -10,11 +10,11 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_00530970()
 {
-    int pp;
+    int text;
 
     LoadStringA(app_instance, 0x3b21, (int)text_buffer, 0xff);
-    pp = (int)text_buffer;
-    open_notice(pp, 1, 0);
+    text = (int)text_buffer;
+    open_notice(text, 1, 0);
     FUN_005040e0();
     FUN_00518b90();
 }

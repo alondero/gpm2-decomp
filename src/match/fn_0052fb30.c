@@ -13,41 +13,41 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int book_payment(unsigned int param_1, int param_2, int param_3);
-int FUN_004a8dd0(int param_1, int param_2, unsigned int *param_3);
-int FUN_00531b40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int book_payment(unsigned int team, int item, int amount);
+int car_is_legal(int team, int seat, unsigned int *problems);
+int FUN_00531b40(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
 int rand();
 
-unsigned int FUN_0052fb30(int param_1, UINT param_2)
+unsigned int FUN_0052fb30(int car, UINT string_id)
 {
-    int pp;
-    int mm;
-    int jj;
-    int ww;
-    unsigned char local_8 [4];
+    int the_title;
+    int text;
+    int title;
+    int the_text;
+    unsigned char problems [4];
 
-    if ((FUN_004a8dd0((int)cars[param_1].team,
-        cars[param_1].seat, local_8) == 0 &&
-        (10000 < (unsigned int)teams[cars[param_1].team].cash)
+    if ((car_is_legal((int)cars[car].team,
+        cars[car].seat, problems) == 0 &&
+        (10000 < (unsigned int)teams[cars[car].team].cash)
         ) && ((rand() * 3) / 0x7fff == 0)) {
-        if (teams[cars[param_1].team].control == 1) {
+        if (teams[cars[car].team].control == 1) {
             if (network_mode != 0) {
                 LoadStringA(app_instance, 0x2404, &title_buffer, 0xff);
-                pp = (int)&title_buffer;
-                LoadStringA(app_instance, param_2, &text_buffer, 0xff);
-                mm = (int)&text_buffer;
-                FUN_00531b40((int)cars[param_1].team, main_window,
-                    mm, pp, 0);
+                the_title = (int)&title_buffer;
+                LoadStringA(app_instance, string_id, &text_buffer, 0xff);
+                text = (int)&text_buffer;
+                FUN_00531b40((int)cars[car].team, main_window,
+                    text, the_title, 0);
             }
             else {
                 LoadStringA(app_instance, 0x2404, &title_buffer, 0xff);
-                jj = (int)&title_buffer;
-                LoadStringA(app_instance, param_2, &text_buffer, 0xff);
-                ww = (int)&text_buffer;
-                show_message(main_window, ww, jj, 0);
+                title = (int)&title_buffer;
+                LoadStringA(app_instance, string_id, &text_buffer, 0xff);
+                the_text = (int)&text_buffer;
+                show_message(main_window, the_text, title, 0);
             }
-            book_payment((int)cars[param_1].team, 0x18, 10000);
+            book_payment((int)cars[car].team, 0x18, 10000);
         }
         return 0;
     }

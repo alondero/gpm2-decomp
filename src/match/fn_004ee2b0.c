@@ -28,24 +28,24 @@ int strcat();
 int strcmp();
 int strcpy();
 
-unsigned int FUN_004ee2b0(char *param_1)
+unsigned int FUN_004ee2b0(char *name)
 {
     struct frame {
         char path[200];
         char line[80];
     } f;
 
-    if (((param_1 == (char *)0x0) || (*param_1 == 0)) ||
-        (strcmp(param_1, &DAT_0071b1e8) == 0)) {
-        if (param_1 == (char *)0x0) {
+    if (((name == (char *)0x0) || (*name == 0)) ||
+        (strcmp(name, &DAT_0071b1e8) == 0)) {
+        if (name == (char *)0x0) {
         }
         DAT_005b03e8 = 0;
         return 1;
     }
-    DAT_005b03e8 = fopen(param_1, &DAT_0071b1f0);
+    DAT_005b03e8 = fopen(name, &DAT_0071b1f0);
     if (DAT_005b03e8 == 0) {
         strcpy(f.path, &DAT_00715008);
-        strcat(f.path, param_1);
+        strcat(f.path, name);
         DAT_005b03e8 = fopen(f.path, &DAT_0071b1f4);
         if (DAT_005b03e8 == 0) {
             return 0;

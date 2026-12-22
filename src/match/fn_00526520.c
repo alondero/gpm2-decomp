@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00526520.
 
+#include "control.h"
 #include "car.h"
 
 extern int network_mode;
@@ -8,10 +9,6 @@ extern short DAT_00645fe0;
 extern char DAT_0066e4e0[];
 extern short two_cars_view_on;
 extern char session_started;
-extern char DAT_00692f90[];
-extern char DAT_00692f94[];
-extern char DAT_00692f9c[];
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
@@ -31,11 +28,11 @@ void tv_coverage_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
+        int car;
+        int team;
+        int i;
+        int picture;
+        int control_value;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -61,12 +58,12 @@ void tv_coverage_page_action(void)
         return;
     default:
         if (ui_mode == 0xa) {
-            _f.local_8 = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_8 = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        switch (_f.local_8) {
+        switch (_f.control_value) {
         case -2:
             DAT_00645fe0 = 1;
             set_controls_on(active_control, active_control, 1, 1);
@@ -87,41 +84,41 @@ void tv_coverage_page_action(void)
             show_pick_focus_car_panel();
             break;
         default:
-            _f.local_18 = _f.local_8 / 0xff;
-            _f.local_14 = cars[_f.local_18].team;
-            _f.local_4 = _f.local_8 & 0xff;
+            _f.car = _f.control_value / 0xff;
+            _f.team = cars[_f.car].team;
+            _f.local_4 = _f.control_value & 0xff;
             if (_f.local_4 == 3) {
-                if (*(int *)(DAT_00692f94 + (active_control << 6)) == 0x63) {
-                    _f.local_c = 0xb;
-                    *(char *)(DAT_0066e4e0 + _f.local_18) = 0;
+                if (page_controls[active_control].picture == 0x63) {
+                    _f.picture = 0xb;
+                    *(char *)(DAT_0066e4e0 + _f.car) = 0;
                 }
                 else {
-                    _f.local_c = 0xd;
-                    *(char *)(DAT_0066e4e0 + _f.local_18) = 0xff;
+                    _f.picture = 0xd;
+                    *(char *)(DAT_0066e4e0 + _f.car) = 0xff;
                 }
-                for (_f.local_10 = 1; _f.local_10 <= 3; _f.local_10++) {
-                    *(int *)(DAT_00692f90 + (active_control - _f.local_10 << 6)) = _f.local_c - 1;
-                    *(int *)(DAT_00692f94 + (active_control - _f.local_10 << 6)) = _f.local_c;
-                    draw_control(active_control - _f.local_10, 0);
+                for (_f.i = 1; _f.i <= 3; _f.i++) {
+                    page_controls[active_control - _f.i].pressed_picture = _f.picture - 1;
+                    page_controls[active_control - _f.i].picture = _f.picture;
+                    draw_control(active_control - _f.i, 0);
                 }
             }
             else {
-                *(char *)(DAT_0066e4e0 + _f.local_18) = *(unsigned char *)(DAT_0066e4e0 + _f.local_18) ^ 1 << (char)_f.local_4;
+                *(char *)(DAT_0066e4e0 + _f.car) = *(unsigned char *)(DAT_0066e4e0 + _f.car) ^ 1 << (char)_f.local_4;
             }
-            if ((_f.local_8 & 0xff) == 3) {
-                _f.local_c += 0x56;
+            if ((_f.control_value & 0xff) == 3) {
+                _f.picture += 0x56;
             }
             else {
-                _f.local_c = *(int *)(DAT_00692f94 + (active_control << 6));
-                if (_f.local_c == 0xb) {
-                    _f.local_c = 0xd;
+                _f.picture = page_controls[active_control].picture;
+                if (_f.picture == 0xb) {
+                    _f.picture = 0xd;
                 }
                 else {
-                    _f.local_c = 0xb;
+                    _f.picture = 0xb;
                 }
             }
-            *(int *)(DAT_00692f90 + (active_control << 6)) = _f.local_c - 1;
-            *(int *)(DAT_00692f94 + (active_control << 6)) = _f.local_c;
+            page_controls[active_control].pressed_picture = _f.picture - 1;
+            page_controls[active_control].picture = _f.picture;
             draw_control(active_control, 0);
             break;
         }

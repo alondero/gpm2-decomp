@@ -7,22 +7,22 @@
 extern char text_buffer;
 extern unsigned int app_instance;
 extern int panel_control_count;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
-int FUN_0045ee00(int param_1, int param_2);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int frame_controls(int first, int last, unsigned int flags);
+int FUN_0045ee00(int param_1, int redraw);
 
 void draw_other_car_designs_panel(void)
 {
-    int iVar1;
+    int the_text;
 
-    int local_8;
+    int i;
 
-    local_8 = 0;
+    i = 0;
     frame_controls(2, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x1ac3, &text_buffer, 0xff);
-    iVar1 = (int)&text_buffer;
-    draw_panel_text(iVar1, 0x14, 0x1e, 0, 0xdc);
-    for (; (local_8 < 0xd && (local_8 < panel_control_count - 2)); local_8 = local_8 + 1) {
-        FUN_0045ee00(local_8, 0);
+    the_text = (int)&text_buffer;
+    draw_panel_text(the_text, 0x14, 0x1e, 0, 0xdc);
+    for (; (i < 0xd && (i < panel_control_count - 2)); i = i + 1) {
+        FUN_0045ee00(i, 0);
     }
 }

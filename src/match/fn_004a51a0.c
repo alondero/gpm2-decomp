@@ -13,8 +13,8 @@ extern unsigned char DAT_006514e8;
 extern unsigned char DAT_006514ea;
 extern unsigned char DAT_006514ec;
 extern unsigned char DAT_0066e4e0;
-int FUN_0041de80(unsigned int param_1, int param_2);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int FUN_0041de80(unsigned int team, int role);
+int find_driver(unsigned int team, unsigned int seat);
 
 void FUN_004a51a0(void)
 {

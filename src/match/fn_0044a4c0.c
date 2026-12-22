@@ -9,8 +9,8 @@ extern unsigned char DAT_0069c990;
 extern int DAT_0069743c;
 extern int DAT_00716fd0;
 extern unsigned char DAT_00716fc0;
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int FUN_0044a590(int param_1, int param_2);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int FUN_0044a590(int param_1, int redraw);
 
 void draw_toolbar_menu_panel(void)
 {

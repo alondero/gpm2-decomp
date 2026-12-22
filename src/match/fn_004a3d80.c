@@ -12,7 +12,7 @@ extern unsigned int page_choice_1;
 int FUN_004a3e10(void);
 int show_race_announcement_page(void);
 int FUN_00502670();
-int FUN_00506b90(unsigned int param_1, unsigned int param_2, unsigned int *param_3, int param_4);
+int FUN_00506b90(unsigned int a, unsigned int flags, unsigned int *param_3, int param_4);
 int FUN_00509ed0(void);
 
 void FUN_004a3d80(void)

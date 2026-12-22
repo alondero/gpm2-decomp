@@ -30,20 +30,20 @@ extern unsigned char part_count;
 extern char DAT_00717808;
 extern char DAT_0071780c;
 extern unsigned char *component_names;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int text_width(int param_1, unsigned int param_2);
-void draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
-int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
-int FUN_0045b510(int param_1, int param_2, int param_3);
-unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
-int newest_part(int param_1, int param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int text_width(int text, unsigned int font);
+void draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
+int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
+int FUN_0045b510(int team, int component, int other_part);
+unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
+int newest_part(int team, int component);
 int sprintf();
 int strcpy();
 size_t strlen();
 int strrchr();
 
-void FUN_00454f30(int param_1)
+void FUN_00454f30(int component)
 {
     struct {
         char *pc;
@@ -70,32 +70,32 @@ void FUN_00454f30(int param_1)
     f.sign = 0;
     f.signnul = 0;
     f.unused15 = 0xf;
-    if (param_1 < 0xb) {
-        f.row = param_1 + 5;
+    if (component < 0xb) {
+        f.row = component + 5;
         text_colour = 0xb;
     }
     else {
-        f.row = param_1 - 6;
+        f.row = component - 6;
         text_colour = 0xb;
     }
-    if (((param_1 == 9) || (param_1 == 8)) || (param_1 == 0x10)) {
+    if (((component == 9) || (component == 8)) || (component == 0x10)) {
     }
     else {
-        if (param_1 == 10) {
+        if (component == 10) {
             text_colour = 0xb;
             f.row = f.row - 2;
         }
-        strcpy(f.text, (&component_names)[param_1]);
+        strcpy(f.text, (&component_names)[component]);
         draw_text(f.text,
             (page_controls[f.row].left + 0x1e) - (text_width((int)f.text, 0) >> 1),
             page_controls[f.row].top - 0xe, 0);
         if (page_context != 6) {
-            f.otherrank = fitted_part(page_choice_1, page_choice_2, param_1, 0, 2);
-            sprintf(f.text, &DAT_00717808, part_name(page_choice_1, page_choice_2, param_1, f.otherrank, (unsigned int *)&f.rank));
+            f.otherrank = fitted_part(page_choice_1, page_choice_2, component, 0, 2);
+            sprintf(f.text, &DAT_00717808, part_name(page_choice_1, page_choice_2, component, f.otherrank, (unsigned int *)&f.rank));
         }
         else {
-            f.offer = newest_part(page_choice_1, param_1);
-            sprintf(f.text, &DAT_0071780c, part_name(0, 0, param_1, f.offer, (unsigned int *)&f.rank));
+            f.offer = newest_part(page_choice_1, component);
+            sprintf(f.text, &DAT_0071780c, part_name(0, 0, component, f.offer, (unsigned int *)&f.rank));
         }
         if ((0xc < strlen(f.text)) && (strrchr(f.text, 0x20) != (char *)0x0)) {
             f.pc = strrchr(f.text, 0x20);
@@ -103,28 +103,28 @@ void FUN_00454f30(int param_1)
         }
         f.halfwidth = text_width((int)f.text, 0) >> 1;
         if (((page_context == 0) || (page_context == 6)) &&
-            ((player_team != page_choice_1 && (param_1 != 10)))) {
+            ((player_team != page_choice_1 && (component != 10)))) {
             f.savedcolor = (int)text_colour;
             f.zero = 0;
             f.yrow = page_controls[f.row].bottom;
             if (page_context == 6) {
-                f.rank = newest_part((int)player_team, param_1);
-                f.otherrank = newest_part(page_choice_1, param_1);
+                f.rank = newest_part((int)player_team, component);
+                f.otherrank = newest_part(page_choice_1, component);
             }
             else {
-                part_name((int)player_team, page_choice_2, param_1, 0, (unsigned int *)&f.rank);
-                for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&part_count)[param_1]; f.scan = f.scan + 1) {
-                    if (teams[(int)player_team].part_owned[param_1][(unsigned int)f.scan] == f.rank) break;
+                part_name((int)player_team, page_choice_2, component, 0, (unsigned int *)&f.rank);
+                for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&part_count)[component]; f.scan = f.scan + 1) {
+                    if (teams[(int)player_team].part_owned[component][(unsigned int)f.scan] == f.rank) break;
                 }
                 f.rank = f.scan;
-                part_name(page_choice_1, page_choice_2, param_1, 0, (unsigned int *)&f.otherrank);
-                for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&part_count)[param_1]; f.scan = f.scan + 1) {
-                    if (teams[page_choice_1].part_owned[param_1][(unsigned int)f.scan] == f.otherrank) break;
+                part_name(page_choice_1, page_choice_2, component, 0, (unsigned int *)&f.otherrank);
+                for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&part_count)[component]; f.scan = f.scan + 1) {
+                    if (teams[page_choice_1].part_owned[component][(unsigned int)f.scan] == f.otherrank) break;
                 }
                 f.otherrank = f.scan;
             }
-            f.first = FUN_0045b510((int)player_team, param_1, f.rank);
-            f.second = FUN_0045b510(page_choice_1, param_1, f.otherrank);
+            f.first = FUN_0045b510((int)player_team, component, f.rank);
+            f.second = FUN_0045b510(page_choice_1, component, f.otherrank);
             if (f.first == (f.second + 0)) {
                 f.sign = 0x3d;
             }
@@ -149,16 +149,16 @@ void FUN_00454f30(int param_1)
         }
         draw_text(f.text, (page_controls[f.row].left + 0x1e) - f.halfwidth,
             page_controls[f.row].bottom - 1, 0);
-        if ((param_1 != 10) && (page_context != 6)) {
+        if ((component != 10) && (page_context != 6)) {
             draw_bar(page_controls[f.row].left - 6,
                 page_controls[f.row].bottom + 0xe, 0x44, 8,
-                (int)((short (*)[3][0x48])&DAT_006b47ae)[page_choice_1][page_choice_2][param_1], 100, 4);
-            part_name(page_choice_1, page_choice_2, param_1, 0, (unsigned int *)&f.rank);
+                (int)((short (*)[3][0x48])&DAT_006b47ae)[page_choice_1][page_choice_2][component], 100, 4);
+            part_name(page_choice_1, page_choice_2, component, 0, (unsigned int *)&f.rank);
             for (f.scan2 = 0; (int)f.scan2 < 0x10; f.scan2 = f.scan2 + 1) {
-                if (((unsigned char (*)[0x10])(&DAT_0069f16c + page_choice_1 * 0xe78 + f.scan2))[param_1][0] == f.rank) break;
+                if (((unsigned char (*)[0x10])(&DAT_0069f16c + page_choice_1 * 0xe78 + f.scan2))[component][0] == f.rank) break;
             }
             f.rank = f.scan2;
-            f.rank = FUN_0045b510(page_choice_1, param_1, f.rank) / 10;
+            f.rank = FUN_0045b510(page_choice_1, component, f.rank) / 10;
             f.rank = (f.rank < 9 ? f.rank : 9) > 0 ? (f.rank < 9 ? f.rank : 9) : 0;
             draw_shadowed_picture(f.rank, page_controls[f.row].left - 7,
                 page_controls[f.row].top, 5, 0x2c, page_button_pictures + 0xe2e0);

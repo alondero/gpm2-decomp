@@ -7,15 +7,15 @@ extern unsigned int page_choice_3;
 extern unsigned char DAT_0071a8c0;
 extern unsigned char DAT_0071a8c4;
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
 int FUN_004de820(void);
 int FUN_004de850(void);
 
-void show_mail_from(unsigned char param_1, unsigned int param_2)
+void show_mail_from(unsigned char team, unsigned int param_2)
 {
-    DAT_005c9489 = param_1;
+    DAT_005c9489 = team;
     DAT_005c9488 = (unsigned char)param_2;
     page_choice_3 = param_2;
     open_page(FUN_004de820, FUN_004de850, ignore_key);

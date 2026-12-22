@@ -13,31 +13,31 @@ extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int refresh_panel(void);
-int draw_team_bar(int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int draw_team_bar(int redraw);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_acquire_part_panel(void);
-int FUN_004641b0(int param_1, int param_2);
-unsigned int FUN_00464a80(int param_1, int param_2, int param_3);
-int FUN_00464bd0(int param_1, int param_2, int param_3, unsigned char param_4);
-int book_payment(unsigned int param_1, int param_2, int param_3);
+int FUN_004641b0(int team, int param_2);
+unsigned int FUN_00464a80(int team, int other_team, int component);
+int FUN_00464bd0(int team, int other_team, int param_3, unsigned char param_4);
+int book_payment(unsigned int team, int item, int amount);
 int FUN_00477e50(void);
-int newest_part(int param_1, int param_2);
-int FUN_004e5950(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int newest_part(int team, int component);
+int FUN_004e5950(unsigned int story, unsigned int param_2, unsigned int param_3);
 
 void FUN_00464030(void)
 {
-    int pp;
-    int mm;
+    int the_title;
+    int text;
 
     if (panel_control == 1) {
         close_panel(0);
         LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-        pp = (int)&title_buffer;
+        the_title = (int)&title_buffer;
         LoadStringA(app_instance, 0x960, &text_buffer, 0xff);
-        mm = (int)&text_buffer;
-        show_message(main_window, mm, pp, 0);
+        text = (int)&text_buffer;
+        show_message(main_window, text, the_title, 0);
         if (book_payment((int)player_team, 0x16, DAT_006b7414) != 3) {
             FUN_00464a80(page_choice_1, (int)player_team, page_choice_3);
             FUN_00464bd0(page_choice_1, (int)player_team, page_choice_3, 1);

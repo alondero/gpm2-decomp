@@ -27,35 +27,35 @@ extern unsigned char DAT_00717280;
 extern unsigned char DAT_00717284;
 extern char s_cfgmain_edy_0071725c[];
 extern char s_general_edy_00717250[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int draw_main_picture_page(void);
 int FUN_00444d80(void);
 int main_picture_page_action(void);
 int FUN_00444df0(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
-unsigned int open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
-int store_window(int param_1, unsigned int param_2);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
+int disable_control(int control);
+unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
+int store_window(int window, unsigned int handle);
 int strcpy();
 
 void show_main_picture_page(void)
 {
     struct {
         RECT rect;
-        int local_18;
-        int local_14;
+        int i;
+        int place;
         int local_10;
         int local_c;
         int local_8;
     } frame;
 
-    for (frame.local_18 = 0; frame.local_18 < 0xb; frame.local_18 = frame.local_18 + 1) {
-        *(unsigned short *)(&DAT_0069c880 + frame.local_18 * 4) = *(unsigned short *)(&DAT_006b4710 + frame.local_18 * 2);
-        *(unsigned short *)(&DAT_0069c882 + frame.local_18 * 4) = *(unsigned short *)(&DAT_006b472c + frame.local_18 * 2);
+    for (frame.i = 0; frame.i < 0xb; frame.i = frame.i + 1) {
+        *(unsigned short *)(&DAT_0069c880 + frame.i * 4) = *(unsigned short *)(&DAT_006b4710 + frame.i * 2);
+        *(unsigned short *)(&DAT_0069c882 + frame.i * 4) = *(unsigned short *)(&DAT_006b472c + frame.i * 2);
     }
     strcpy(&DAT_0069c910, &DAT_006b4700);
     control_pictures = page_button_pictures;
@@ -69,15 +69,15 @@ void show_main_picture_page(void)
     if (0x280 < frame.rect.right) {
         GetWindowRect(main_window, &frame.rect);
         frame.local_10 = frame.rect.bottom + 2;
-        frame.local_14 = ((frame.rect.right - frame.rect.left) - 0x23a >> 1) + frame.rect.left;
+        frame.place = ((frame.rect.right - frame.rect.left) - 0x23a >> 1) + frame.rect.left;
     }
     else {
         frame.local_10 = 0;
-        frame.local_14 = frame.local_10;
+        frame.place = frame.local_10;
     }
     frame.local_c = 0x232;
     frame.local_8 = 0x35;
-    if (open_window(10, &frame.local_14, 0, 0xd4, FUN_00444d80, FUN_00444df0, no_key_action) != 0) {
+    if (open_window(10, &frame.place, 0, 0xd4, FUN_00444d80, FUN_00444df0, no_key_action) != 0) {
         disable_control(0);
         add_control(0, &DAT_00717268, 5, 5, 0, 0x20, 0, 0xd, 0x81);
         add_control(0, &DAT_0071726c, 0x4b, 5, 0, 0x31, 0, 3, 0x81);

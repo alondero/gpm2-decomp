@@ -10,11 +10,11 @@ extern unsigned int DAT_0071755c;
 extern unsigned int current_window;
 int FUN_004078a0(void);
 int FUN_004078d0(void);
-int activate_window(int param_1);
-int store_window(int param_1, unsigned int param_2);
+int activate_window(int window);
+int store_window(int window, unsigned int handle);
 int FUN_004f8950(void);
 
-int FUN_0044d8a0(unsigned int param_1, LPCSTR param_2, LPCSTR param_3, unsigned int param_4)
+int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned int flags)
 {
     struct {
         int result;
@@ -27,8 +27,8 @@ int FUN_0044d8a0(unsigned int param_1, LPCSTR param_2, LPCSTR param_3, unsigned 
     FUN_004078a0();
     store_window(current_window, window_handle);
     DAT_0071755c = 1;
-    MessageBeep(param_4 & 0xffff);
-    s.result = MessageBoxA((HWND)0x0, param_2, param_3, (unsigned int)(unsigned short)param_4 | 0x2000);
+    MessageBeep(flags & 0xffff);
+    s.result = MessageBoxA((HWND)0x0, text, title, (unsigned int)(unsigned short)flags | 0x2000);
     activate_window(0);
     FUN_004f8950();
     DAT_0071755c = 0;

@@ -11,28 +11,28 @@ void draw_bar();
 void restore_area();
 void send_race_action();
 
-void FUN_00520f60(int pp, int mm, int jj)
+void FUN_00520f60(int pp, int mm, int now)
 {
     struct frame {
-        int vv;
-        int zz;
-        int yy;
+        int value;
+        int y;
+        int x;
         int xx;
     } f;
 
     f.xx = 0x86;
-    f.yy = 0x1e;
-    f.zz = 0x1ac;
+    f.x = 0x1e;
+    f.y = 0x1ac;
     if (session_type == 2) {
         if (mm != 0) {
-            f.vv = (pp + 0) * f.xx / mm;
+            f.value = (pp + 0) * f.xx / mm;
         } else {
-            f.vv = 0;
+            f.value = 0;
         }
-        restore_area(f.yy, f.zz, 0x8d, 0x1c);
-        draw_bar(f.yy + 4, f.zz + 5, f.xx, 0x15, f.vv, f.xx, 4);
-        if (jj != 0) {
-            show_area(f.yy, f.zz, 0x8d, 0x1c);
+        restore_area(f.x, f.y, 0x8d, 0x1c);
+        draw_bar(f.x + 4, f.y + 5, f.xx, 0x15, f.value, f.xx, 4);
+        if (now != 0) {
+            show_area(f.x, f.y, 0x8d, 0x1c);
         }
         if (network_mode != 0 && network_player + 0 == 0) {
             send_race_action(0, 0, 0x67, DAT_0066d266, DAT_0066d1ac);

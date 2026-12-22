@@ -25,12 +25,12 @@ extern int app_instance;
 extern char s___2d___2d___3d_00718c7c[];
 extern char s___2d___2d___3d_00718c8c[];
 int draw_text();
-unsigned char * driver_name(int param_1);
-int draw_page_background(char param_1);
+unsigned char * driver_name(int driver);
+int draw_page_background(char background);
 unsigned int * FUN_004aad90(unsigned int *param_1);
-int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
-unsigned int FUN_004c32f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
+unsigned int FUN_004c32f0(int param_1, int minutes, int seconds, int fraction, int param_5, int param_6, int param_7, int param_8);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int rand();
 int sprintf();
 
@@ -45,7 +45,7 @@ void draw_failed_to_qualify_page(void)
 {
     struct {
         int cache26d5;
-        int cache2670;
+        int format;
         int cache26d4;
         int cache3b2e;
         int cache26d3;
@@ -218,8 +218,8 @@ void draw_failed_to_qualify_page(void)
     }
     text_colour = 100;
     LoadStringA(app_instance, 0x2670, &text_buffer, 0xff);
-    f.cache2670 = (int)&text_buffer;
-    sprintf(f.text, f.cache2670, (int)*(short *)(f.current_record + 8),
+    f.format = (int)&text_buffer;
+    sprintf(f.text, f.format, (int)*(short *)(f.current_record + 8),
         (int)*(short *)(f.current_record + 10), (int)*(short *)(f.current_record + 12));
     draw_text(f.text, 0x32, f.y + 0x20, 0);
     LoadStringA(app_instance, 0x26d5, &text_buffer, 0xff);

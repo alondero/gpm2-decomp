@@ -17,25 +17,25 @@ extern char s_dumgame_pcx_00715c18[];
 int no_key_action(void);
 int palette_is_black(void);
 int FUN_004118c0(int param_1);
-int load_backdrop(char *param_1, unsigned int param_2);
+int load_backdrop(char *name, unsigned int flags);
 int FUN_0042cc20(void);
 int show_career_options_page(void);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int resume_race_clock(void);
-int fade_to_black(code *param_1);
+int fade_to_black(code *callback);
 int close_windows(void);
 
 void FUN_004117b0(void)
 {
     int iVar1;
-    int ff;
-    int ss;
+    int title_k;
+    int text_7;
 
     LoadStringA(app_instance, 0x12ed, &title_buffer, 0xff);
-    ff = (int)&title_buffer;
+    title_k = (int)&title_buffer;
     LoadStringA(app_instance, 0x12ec, &text_buffer, 0xff);
-    ss = (int)&text_buffer;
-    if (show_message(main_window, ss, ff, 0x31) == 1) {
+    text_7 = (int)&text_buffer;
+    if (show_message(main_window, text_7, title_k, 0x31) == 1) {
         if (network_mode != 0) {
             FUN_004118c0(0);
         }

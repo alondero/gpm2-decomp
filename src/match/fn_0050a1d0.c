@@ -8,17 +8,17 @@ extern int DAT_00541e7c;
 extern unsigned char DAT_0054e8d0[];
 extern int DAT_0057b300;
 extern int main_window;
-void centre_window(int dialog, int parent);
+void centre_window(int handle, int other_handle);
 void FUN_00509970();
 int strlen(char *text);
-__declspec(dllimport) int __stdcall SetWindowTextA(int window, int text);
-__declspec(dllimport) int __stdcall ShowWindow(int window, int mode);
-__declspec(dllimport) int __stdcall EndDialog(int dialog, int result);
-__declspec(dllimport) int __stdcall BeginPaint(int window, int *paint);
-__declspec(dllimport) int __stdcall GetClientRect(int window, int *rect);
+__declspec(dllimport) int __stdcall SetWindowTextA(int handle, int text);
+__declspec(dllimport) int __stdcall ShowWindow(int handle, int mode);
+__declspec(dllimport) int __stdcall EndDialog(int handle, int result);
+__declspec(dllimport) int __stdcall BeginPaint(int handle, int *paint);
+__declspec(dllimport) int __stdcall GetClientRect(int handle, int *rect);
 __declspec(dllimport) int __stdcall SetTextColor(int dc, int color);
-__declspec(dllimport) int __stdcall DrawTextA(int dc, char *text, int length, int *rect, int format);
-__declspec(dllimport) int __stdcall EndPaint(int window, int *paint);
+__declspec(dllimport) int __stdcall DrawTextA(int dc, char *text, int length, int *rect, int flags);
+__declspec(dllimport) int __stdcall EndPaint(int handle, int *paint);
 
 int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lparam)
 {

@@ -3,7 +3,7 @@
 
 #include "chassis.h"
 
-unsigned int FUN_00464eb0(int param_1, int param_2)
+unsigned int FUN_00464eb0(int team, int seat)
 {
     struct {
         short *cursor;
@@ -11,7 +11,7 @@ unsigned int FUN_00464eb0(int param_1, int param_2)
     } f;
 
     f.index = 0;
-    f.cursor = (short *)((int)(chassis[param_1][param_2].part) + 0x2e);
+    f.cursor = (short *)((int)(chassis[team][seat].part) + 0x2e);
     for (; f.index < 0x13; f.index = f.index + 1) {
         if (*f.cursor++ != 0) {
             return 0;

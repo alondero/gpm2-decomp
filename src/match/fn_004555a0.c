@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004555a0.
 
-int FUN_004555d0();
+int draw_department_bar();
 
-void FUN_004555a0(int a1, int a2, int a3)
+void FUN_004555a0(int x, int y, int redraw)
 {
-    FUN_004555d0(2, a1, a2, a3, 1);
+    draw_department_bar(2, x, y, redraw, 1);
 }

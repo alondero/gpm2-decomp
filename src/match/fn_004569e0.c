@@ -22,47 +22,47 @@ extern unsigned char unsaved_changes;
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-int close_panel(int param_1);
-int draw_team_bar(unsigned int param_1);
+int close_panel(int flags);
+int draw_team_bar(unsigned int redraw);
 int FUN_00453a20(void);
 int FUN_00453b20(void);
-int FUN_00454760(int param_1, int param_2);
-int FUN_004548b0(int param_1, int param_2);
-int FUN_00456520(int param_1, int param_2);
-int fitted_part(int param_1, int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_0045a1d0(unsigned int param_1, int param_2, int param_3, int param_4, int param_5);
+int FUN_00454760(int component, int redraw);
+int FUN_004548b0(int param_1, int redraw);
+int FUN_00456520(int part, int redraw);
+int fitted_part(int team, int seat, unsigned int component, int part, int mode);
+int draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw);
 int show_part_shelf_panel(void);
-unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
-unsigned int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int send_race_action(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_005329d0(int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
+unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned int FUN_0045bae0(int team, int seat, int component, int param_4, int param_5);
+int send_race_action(int param_1, int car, int action, int param_4, int param_5);
+int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 
 void pick_internal_part_panel_action(void)
 {
     struct {
         unsigned int local_18;
-        unsigned int local_14;
-        int local_10;
-        int local_c;
-        unsigned int local_8;
+        unsigned int control_value;
+        int control_value_2;
+        int car;
+        unsigned int part;
     } s;
 
     switch (panel_control) {
     case 0:
-        part_name(page_choice_1, page_choice_2, page_choice_3, 0, &s.local_8);
-        if (FUN_0045bae0(page_choice_1, page_choice_2, page_choice_3, s.local_8, 1) == 0) {
+        part_name(page_choice_1, page_choice_2, page_choice_3, 0, &s.part);
+        if (FUN_0045bae0(page_choice_1, page_choice_2, page_choice_3, s.part, 1) == 0) {
             fitted_part(page_choice_1, page_choice_2, page_choice_3, DAT_0068040c, 1);
         }
         else {
             unsaved_changes = 1;
             if ((network_mode != 0) && ((network_player != 0) && (page_context == 5))) {
-                s.local_c = page_choice_1 * 3 + page_choice_2;
-                send_race_action(0, s.local_c, 6, page_choice_3, s.local_8);
+                s.car = page_choice_1 * 3 + page_choice_2;
+                send_race_action(0, s.car, 6, page_choice_3, s.part);
             }
             else {
                 if ((network_mode != 0) && (page_context == 0)) {
-                    s.local_c = page_choice_1 * 3 + page_choice_2;
-                    FUN_005329d0(0, s.local_c, 0xc9, page_choice_3, s.local_8);
+                    s.car = page_choice_1 * 3 + page_choice_2;
+                    send_car_action(0, s.car, 0xc9, page_choice_3, s.part);
                 }
             }
         }
@@ -70,12 +70,12 @@ void pick_internal_part_panel_action(void)
         if (0xb <= page_choice_3) {
             FUN_00453a20();
             FUN_004548b0(page_choice_3 - 0xb, 1);
-            FUN_0045a1d0(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
+            draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
         }
         else {
             FUN_00453b20();
             FUN_00454760(page_choice_3, 1);
-            FUN_0045a1d0(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
+            draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
         }
         draw_team_bar(1);
         break;
@@ -89,28 +89,28 @@ void pick_internal_part_panel_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            s.local_10 = panel_controls[panel_control].value;
+            s.control_value_2 = panel_controls[panel_control].value;
         }
         else {
-            s.local_10 = page_controls[active_control].value;
+            s.control_value_2 = page_controls[active_control].value;
         }
-        if (parts[page_choice_3 * 0x10 + s.local_10].cost >= 0) {
-            s.local_8 = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0xffffffff, 2);
+        if (parts[page_choice_3 * 0x10 + s.control_value_2].cost >= 0) {
+            s.part = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0xffffffff, 2);
             if (ui_mode == '\n') {
-                s.local_14 = panel_controls[panel_control].value;
+                s.control_value = panel_controls[panel_control].value;
             }
             else {
-                s.local_14 = page_controls[active_control].value;
+                s.control_value = page_controls[active_control].value;
             }
-            if (s.local_14 != (s.local_8 + 0)) {
+            if (s.control_value != (s.part + 0)) {
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, 0xffffffff, 1);
-                s.local_c = 0;
-                while ((s.local_c < 0x10 &&
-                    ((unsigned char)(&DAT_0069f16c)[(page_choice_1 * 0xe78 + s.local_c + 0x40000000 - 0x40000000) + page_choice_3 * 0x10] !=
-                    s.local_8))) {
-                    s.local_c = s.local_c + 1;
+                s.car = 0;
+                while ((s.car < 0x10 &&
+                    ((unsigned char)(&DAT_0069f16c)[(page_choice_1 * 0xe78 + s.car + 0x40000000 - 0x40000000) + page_choice_3 * 0x10] !=
+                    s.part))) {
+                    s.car = s.car + 1;
                 }
-                FUN_00456520(s.local_c, 1);
+                FUN_00456520(s.car, 1);
                 if (ui_mode == '\n') {
                     s.local_18 = panel_controls[panel_control].value;
                 }

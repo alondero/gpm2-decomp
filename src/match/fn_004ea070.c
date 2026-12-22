@@ -34,11 +34,11 @@ extern char DAT_0071b0dc;
 extern char DAT_0071b0e0;
 extern char s___2d__0071b0cc[];
 int draw_text();
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int text_width();
-unsigned char * driver_name(int param_1);
-int draw_page_background(char param_1);
-int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
+unsigned char * driver_name(int driver);
+int draw_page_background(char background);
+int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
 int sprintf();
 int strcpy();
 
@@ -62,7 +62,7 @@ void draw_drivers_points_page(void)
         int dead;
         int position;
         char text [100];
-        unsigned int local_c;
+        unsigned int driver;
         int local_8;
     } fr;
 #pragma pack(pop)
@@ -113,7 +113,7 @@ void draw_drivers_points_page(void)
     }
     for (fr.row = page_choice_2[0]; (fr.row < page_choice_2[0] + 0x10) && (page_choice_3[0] > fr.row);
         fr.row = fr.row + 1) {
-        fr.local_c = (unsigned int)*(unsigned short *)(&DAT_006b7430 + fr.row);
+        fr.driver = (unsigned int)*(unsigned short *)(&DAT_006b7430 + fr.row);
         fr.position = (unsigned int)(unsigned short)((unsigned int)(&DAT_006b7430)[fr.row] >> 0x10);
         fr.y = fr.rowcount * 0x10 + 0x78;
         if ((fr.same == 0) || (fr.row == (page_choice_2[0] + 0))) {
@@ -123,17 +123,17 @@ void draw_drivers_points_page(void)
             strcpy(fr.text, &DAT_0071b0d4);
         }
         fr.same = (unsigned int)(unsigned short)((&DAT_006b7434)[fr.row] >> 0x10) == fr.position;
-        if ((drivers[fr.local_c].team < 0xe) &&
-            (teams[(unsigned int)drivers[fr.local_c].team].control == 1)) {
+        if ((drivers[fr.driver].team < 0xe) &&
+            (teams[(unsigned int)drivers[fr.driver].team].control == 1)) {
             text_colour = 0xdc;
         }
         else {
             text_colour = 0xb;
         }
         draw_text(fr.text, fr.xconst, fr.y, 0);
-        draw_text(driver_name(fr.local_c), fr.xconst + 0x16, fr.y, 0);
+        draw_text(driver_name(fr.driver), fr.xconst + 0x16, fr.y, 0);
         draw_text(&team_names +
-            (unsigned int)teams[(unsigned int)drivers[fr.local_c].team].name *
+            (unsigned int)teams[(unsigned int)drivers[fr.driver].team].name *
             0x14, 0xc9, fr.y, 0);
         for (fr.dead = 0, fr.local_8 = 0; fr.local_8 < (int)(unsigned int)races_in_season; fr.local_8 = fr.local_8 + 1) {
             if ((int)race_index <= fr.local_8) {
@@ -141,13 +141,13 @@ void draw_drivers_points_page(void)
             }
             else {
                 if (page_choice_1 == 0) {
-                    fr.temp = drivers[fr.local_c].race_points[fr.local_8];
+                    fr.temp = drivers[fr.driver].race_points[fr.local_8];
                 }
                 else {
-                    fr.temp = drivers[fr.local_c].result[fr.local_8] + 1;
+                    fr.temp = drivers[fr.driver].result[fr.local_8] + 1;
                 }
                 sprintf(fr.text, &DAT_0071b0dc, (unsigned int)fr.temp);
-                fr.temp = drivers[fr.local_c].result[fr.local_8] + 1;
+                fr.temp = drivers[fr.driver].result[fr.local_8] + 1;
                 if ((fr.temp == 0) || (fr.temp == 0x100)) {
                     strcpy(fr.text, &DAT_0071b0e0);
                 }

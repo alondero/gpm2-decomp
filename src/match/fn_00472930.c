@@ -11,24 +11,24 @@ extern char text_colour;
 extern int app_instance;
 extern char DAT_00717d84;
 extern char DAT_00717d88;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 
 void FUN_00472930(void)
 {
-    int iVar1;
-    int iVar2;
+    int text;
+    int the_text;
 
-    unsigned int uVar1;
+    unsigned int x_2;
 
     LoadStringA(app_instance, 0x223b, &text_buffer, 0xff);
-    iVar1 = (int)&text_buffer;
-    uVar1 = draw_panel_text(iVar1, 0x22, 0x100, 0, 0xdc);
+    text = (int)&text_buffer;
+    x_2 = draw_panel_text(text, 0x22, 0x100, 0, 0xdc);
     text_colour = 0xb;
-    draw_money(&DAT_00717d84, 0x3d09, uVar1, 0x100, 0);
+    draw_money(&DAT_00717d84, 0x3d09, x_2, 0x100, 0);
     LoadStringA(app_instance, 0x223c, &text_buffer, 0xff);
-    iVar2 = (int)&text_buffer;
-    uVar1 = draw_panel_text(iVar2, 0x22, 0x112, 0, 0xdc);
+    the_text = (int)&text_buffer;
+    x_2 = draw_panel_text(the_text, 0x22, 0x112, 0, 0xdc);
     text_colour = 0xb;
-    draw_money(&DAT_00717d88, teams[(&player_team)[0]].insurance_cost, uVar1, 0x112, 0);
+    draw_money(&DAT_00717d88, teams[(&player_team)[0]].insurance_cost, x_2, 0x112, 0);
 }

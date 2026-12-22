@@ -7,11 +7,11 @@
 extern unsigned int panel_y;
 extern unsigned char text_colour;
 extern unsigned int panel_x;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
 
-void draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5)
+void draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour)
 {
-    text_colour = param_5;
-    draw_text(param_1, panel_x + param_2, panel_y + param_3, param_4);
+    text_colour = colour;
+    draw_text(text, panel_x + x, panel_y + y, font);
     return;
 }

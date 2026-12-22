@@ -7,13 +7,13 @@ extern short page_context;
 extern unsigned int page_choice_2;
 extern unsigned int page_subject;
 extern unsigned int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int FUN_00412a40(void);
 int FUN_004148b0(void);
 int FUN_00414a10(void);
 int show_pick_driver_to_view_panel(void);
 int FUN_00416e20(void);
-int show_page(unsigned int param_1);
+int show_page(unsigned int flags);
 int show_contract_expired_panel(void);
 
 void team_drivers_page_action(void)

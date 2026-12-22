@@ -23,15 +23,15 @@ void FUN_00480d60(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_24;
-        int local_20;
+        int car;
+        int data;
         int local_1c;
         int local_18;
-        int local_14;
+        int data_2;
         int local_10;
         int local_c;
-        int local_8;
-        int local_4;
+        int other_car;
+        int car_3;
     } _f;
 #pragma pack(pop)
 
@@ -40,18 +40,18 @@ void FUN_00480d60(void)
         case 0x25:
             DAT_00661100 = DAT_00661100 - 8 > 8 ? DAT_00661100 - 8 : 8;
             update_race_panel(0x20, 1);
-            _f.local_14 = 0;
+            _f.data_2 = 0;
             _f.local_10 = 0x6d;
             _f.local_c = DAT_00661100;
-            send_packet(0x33, 0, 0xfe, 0, (int)&_f.local_14, 0xc);
+            send_packet(0x33, 0, 0xfe, 0, (int)&_f.data_2, 0xc);
             break;
         case 0x27:
             DAT_00661100 = DAT_00661100 + 8 < 0x38 ? DAT_00661100 + 8 : 0x38;
             update_race_panel(0x20, 1);
-            _f.local_20 = 0;
+            _f.data = 0;
             _f.local_1c = 0x6d;
             _f.local_18 = DAT_00661100;
-            send_packet(0x33, 0, 0xfe, 0, (int)&_f.local_20, 0xc);
+            send_packet(0x33, 0, 0xfe, 0, (int)&_f.data, 0xc);
             break;
         }
     }
@@ -63,20 +63,20 @@ void FUN_00480d60(void)
                     DAT_00645fe2 = focus_car;
                 }
                 DAT_00645fe0 = 0;
-                _f.local_8 = DAT_00645fe2;
-                _f.local_4 = _f.local_8;
+                _f.other_car = DAT_00645fe2;
+                _f.car_3 = _f.other_car;
                 do {
-                    _f.local_8++;
-                    if (_f.local_8 >= 0x27) {
-                        _f.local_8 = 0;
+                    _f.other_car++;
+                    if (_f.other_car >= 0x27) {
+                        _f.other_car = 0;
                     }
-                    if (cars[_f.local_8].status == session_type && car_is_running(_f.local_8) != 0) {
+                    if (cars[_f.other_car].status == session_type && car_is_running(_f.other_car) != 0) {
                         goto LAB_00480f46;
                     }
-                } while (_f.local_8 != _f.local_4);
+                } while (_f.other_car != _f.car_3);
             LAB_00480f46:
                 ;
-                DAT_00645fe2 = _f.local_8;
+                DAT_00645fe2 = _f.other_car;
                 FUN_004f6460();
                 FUN_004f6650();
                 break;
@@ -85,21 +85,21 @@ void FUN_00480d60(void)
                     DAT_00645fe2 = focus_car;
                 }
                 DAT_00645fe0 = 0;
-                _f.local_8 = DAT_00645fe2;
-                _f.local_4 = _f.local_8;
+                _f.other_car = DAT_00645fe2;
+                _f.car_3 = _f.other_car;
                 do {
-                    _f.local_24 = _f.local_8;
-                    _f.local_8--;
-                    if (_f.local_24 <= 0) {
-                        _f.local_8 = 0x26;
+                    _f.car = _f.other_car;
+                    _f.other_car--;
+                    if (_f.car <= 0) {
+                        _f.other_car = 0x26;
                     }
-                    if (cars[_f.local_8].status == session_type && car_is_running(_f.local_8) != 0) {
+                    if (cars[_f.other_car].status == session_type && car_is_running(_f.other_car) != 0) {
                         goto LAB_00481003;
                     }
-                } while (_f.local_8 != _f.local_4);
+                } while (_f.other_car != _f.car_3);
             LAB_00481003:
                 ;
-                DAT_00645fe2 = _f.local_8;
+                DAT_00645fe2 = _f.other_car;
                 FUN_004f6460();
                 FUN_004f6650();
                 break;

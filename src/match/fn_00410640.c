@@ -13,8 +13,8 @@ extern short player_team;
 extern unsigned char text_colour;
 extern int app_instance;
 extern short current_year;
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int draw_page_background(char param_1);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int draw_page_background(char background);
 char * FUN_0040f7c0();
 int FUN_004108b0();
 int sprintf();
@@ -23,12 +23,12 @@ void draw_best_team_vote_page(void)
 {
 #pragma pack(push, 1)
     struct {
-        int ii;
-        int vv;
-        int ff;
-        unsigned char local_12c [12];
+        int format;
+        int format_2;
+        int format_3;
+        unsigned char text [12];
         unsigned int local_120;
-        char local_11c [280];
+        char text_2 [280];
     } _f;
 #pragma pack(pop)
 
@@ -36,23 +36,23 @@ void draw_best_team_vote_page(void)
     draw_page_background(0x5a);
     text_colour = 10;
     LoadStringA(app_instance, 0x241b, &text_buffer, 0xff);
-    _f.ff = (int)&text_buffer;
-    sprintf(_f.local_11c, _f.ff,
+    _f.format_3 = (int)&text_buffer;
+    sprintf(_f.text_2, _f.format_3,
         &team_names + (unsigned int)teams[player_team].name * 0x14, (int)current_year
         );
-    draw_centred_text(_f.local_11c, 0x140, 0x191, 8);
+    draw_centred_text(_f.text_2, 0x140, 0x191, 8);
     if (FUN_004108b0((int)player_team) >= 9) {
         LoadStringA(app_instance, 0x241d, &text_buffer, 0xff);
-        _f.vv = (int)&text_buffer;
-        sprintf(_f.local_11c, _f.vv,
+        _f.format_2 = (int)&text_buffer;
+        sprintf(_f.text_2, _f.format_2,
             &team_names + (unsigned int)teams[player_team].name * 0x14);
     }
     else {
         LoadStringA(app_instance, 0x241c, &text_buffer, 0xff);
-        _f.ii = (int)&text_buffer;
-        sprintf(_f.local_11c, _f.ii,
+        _f.format = (int)&text_buffer;
+        sprintf(_f.text_2, _f.format,
             &team_names + (unsigned int)teams[player_team].name * 0x14,
-            FUN_0040f7c0(10 - FUN_004108b0((int)player_team), _f.local_12c));
+            FUN_0040f7c0(10 - FUN_004108b0((int)player_team), _f.text));
     }
-    draw_centred_text(_f.local_11c, 0x140, 0x1b2, 8);
+    draw_centred_text(_f.text_2, 0x140, 0x1b2, 8);
 }

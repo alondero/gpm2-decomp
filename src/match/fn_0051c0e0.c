@@ -21,23 +21,23 @@ extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
 extern unsigned int active_control;
-unsigned char * driver_name(int param_1);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
-int upper_case(unsigned char *param_1);
+unsigned char * driver_name(int driver);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
+int upper_case(unsigned char *text);
 int restore_screen(void);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_control(int param_1, unsigned int param_2);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
-char * last_name(char *param_1);
+int restore_area(int x, int y, int width, int height);
+char * last_name(char *name);
 int strcpy();
 
 void FUN_0051c0e0(void)
 {
     struct {
-        int cache2;
-        int cache1;
+        int text_2;
+        int text_3;
         int row;
         int textptr;
         int width;
@@ -92,12 +92,12 @@ void FUN_0051c0e0(void)
     strcpy(f.text, &DAT_005b0af0);
     upper_case(f.text);
     LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
-    f.cache1 = (int)&text_buffer;
-    f.width = draw_aligned_text(f.cache1, 0x15, 0x1b, 10, 0, 0);
+    f.text_3 = (int)&text_buffer;
+    f.width = draw_aligned_text(f.text_3, 0x15, 0x1b, 10, 0, 0);
     draw_aligned_text(f.text, f.width, 0x1b, 10, 0, 0);
     LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
-    f.cache2 = (int)&text_buffer;
-    f.width = draw_aligned_text(f.cache2, 0x13, 0x19, 0xdc, 0, 0);
+    f.text_2 = (int)&text_buffer;
+    f.width = draw_aligned_text(f.text_2, 0x13, 0x19, 0xdc, 0, 0);
     draw_aligned_text(f.text, f.width, 0x19, 0xe0, 0, 0);
     show_area(0x13, 0x19, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);

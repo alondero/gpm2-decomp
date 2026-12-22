@@ -9,59 +9,59 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
 int sprintf();
 
-void FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3)
+void FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3)
 {
 #pragma pack(push, 1)
     struct {
-        char * pcache5;
-        char * pcache4;
-        char * pcache3;
-        char * pcache2;
-        char * pcache1;
-        char * pcache0;
-        unsigned int uVar1;
-        char local_d4 [200];
-        unsigned int local_c;
-        int local_8;
+        char * text;
+        char * text_2;
+        char * format;
+        char * text_3;
+        char * text_4;
+        char * text_5;
+        unsigned int x;
+        char text_6 [200];
+        unsigned int x_2;
+        int y;
     } _f;
 #pragma pack(pop)
 
-    _f.local_c = 0x1e;
-    _f.local_8 = 0x148;
+    _f.x_2 = 0x1e;
+    _f.y = 0x148;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x22e4, &text_buffer, 0xff);
-    _f.pcache0 = &text_buffer;
-    draw_text(_f.pcache0, _f.local_c, _f.local_8, 0);
+    _f.text_5 = &text_buffer;
+    draw_text(_f.text_5, _f.x_2, _f.y, 0);
     text_colour = 0xdc;
     if (param_1 != -1) {
-        _f.local_8 = _f.local_8 + 0x10;
+        _f.y = _f.y + 0x10;
         LoadStringA(app_instance, 0x22e6, &text_buffer, 0xff);
-        _f.pcache1 = &text_buffer;
-        _f.uVar1 = draw_text(_f.pcache1, _f.local_c, _f.local_8, 0);
+        _f.text_4 = &text_buffer;
+        _f.x = draw_text(_f.text_4, _f.x_2, _f.y, 0);
         text_colour = 0xb;
-        draw_text(param_2, _f.uVar1, _f.local_8, 0);
+        draw_text(text, _f.x, _f.y, 0);
         text_colour = 0xdc;
-        _f.local_8 = _f.local_8 + 0x10;
+        _f.y = _f.y + 0x10;
         LoadStringA(app_instance, 0x22e7, &text_buffer, 0xff);
-        _f.pcache2 = &text_buffer;
-        _f.uVar1 = draw_text(_f.pcache2, _f.local_c, _f.local_8, 0);
+        _f.text_3 = &text_buffer;
+        _f.x = draw_text(_f.text_3, _f.x_2, _f.y, 0);
         text_colour = 0xb;
         LoadStringA(app_instance, 0x22e8, &text_buffer, 0xff);
-        _f.pcache3 = &text_buffer;
-        sprintf(_f.local_d4, _f.pcache3, param_3);
-        draw_text(_f.local_d4, _f.uVar1, _f.local_8, 0);
+        _f.format = &text_buffer;
+        sprintf(_f.text_6, _f.format, param_3);
+        draw_text(_f.text_6, _f.x, _f.y, 0);
     }
     else {
-        _f.local_8 = _f.local_8 + 0x10;
+        _f.y = _f.y + 0x10;
         LoadStringA(app_instance, 0x22e6, &text_buffer, 0xff);
-        _f.pcache4 = &text_buffer;
-        _f.uVar1 = draw_text(_f.pcache4, _f.local_c, _f.local_8, 0);
+        _f.text_2 = &text_buffer;
+        _f.x = draw_text(_f.text_2, _f.x_2, _f.y, 0);
         text_colour = 0xb;
         LoadStringA(app_instance, 0x22e9, &text_buffer, 0xff);
-        _f.pcache5 = &text_buffer;
-        draw_text(_f.pcache5, _f.uVar1, _f.local_8, 0);
+        _f.text = &text_buffer;
+        draw_text(_f.text, _f.x, _f.y, 0);
     }
 }

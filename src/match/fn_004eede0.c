@@ -17,36 +17,36 @@ int strncpy();
 
 void FUN_004eede0(void)
 {
-    int iVar1;
+    int text;
 
     struct {
-        int local_18;
-        int local_14;
+        int count;
+        int count_2;
         int bVar1;
         int local_c;
     } s;
-    char local_8 [4];
+    char this_text [4];
 
-    s.local_14 = 0;
-    s.local_18 = 0;
+    s.count_2 = 0;
+    s.count = 0;
     s.local_c = 0;
     s.bVar1 = 0;
     do {
-        LoadStringA(app_instance, s.local_14 + 5000, &text_buffer, 0xff);
-        iVar1 = (int)&text_buffer;
-        strncpy(local_8, iVar1, 3);
-        if (local_8[0] == '-') {
-            *(int *)(&DAT_005b0310 + s.local_18 * 4) = s.local_c;
-            *(int *)(&DAT_005b0240 + s.local_18 * 4) = s.local_14 - s.local_c;
-            s.local_18 = s.local_18 + 1;
-            s.local_c = s.local_14 + 1;
+        LoadStringA(app_instance, s.count_2 + 5000, &text_buffer, 0xff);
+        text = (int)&text_buffer;
+        strncpy(this_text, text, 3);
+        if (this_text[0] == '-') {
+            *(int *)(&DAT_005b0310 + s.count * 4) = s.local_c;
+            *(int *)(&DAT_005b0240 + s.count * 4) = s.count_2 - s.local_c;
+            s.count = s.count + 1;
+            s.local_c = s.count_2 + 1;
         }
-        else if (local_8[0] == '!') {
+        else if (this_text[0] == '!') {
             s.bVar1 = 1;
         }
-        s.local_14 = s.local_14 + 1;
+        s.count_2 = s.count_2 + 1;
     } while (s.bVar1 == 0);
-    DAT_005b0234 = s.local_18;
+    DAT_005b0234 = s.count;
     DAT_005b022c = 0;
     _DAT_005b0228 = 0;
 }

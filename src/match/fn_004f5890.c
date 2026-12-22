@@ -4,7 +4,7 @@
 int FUN_004f5810();
 int find_window();
 
-int window_is_open(int param_1)
+int window_is_open(int kind)
 {
-    return FUN_004f5810(find_window(param_1));
+    return FUN_004f5810(find_window(kind));
 }

@@ -3,21 +3,21 @@
 
 #include "team.h"
 
-int FUN_0047b0f0(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-unsigned int FUN_0047e350(int param_1, unsigned int param_2);
-unsigned int FUN_0047e590(int param_1, int param_2, int param_3);
+int sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int races);
+unsigned int FUN_0047e350(int team, unsigned int param_2);
+unsigned int FUN_0047e590(int team, int param_2, int param_3);
 
-unsigned int FUN_0047b040(int param_1, int param_2, unsigned int param_3, int param_4, int param_5)
+unsigned int FUN_0047b040(int sponsor, int team, unsigned int slot, int amount, int races)
 {
     int offer;
 
-    teams[param_2].sponsor_offers[param_1]++;
-    if (FUN_0047e350(param_2, param_1, 0x10) == 0) {
+    teams[team].sponsor_offers[sponsor]++;
+    if (FUN_0047e350(team, sponsor, 0x10) == 0) {
         return 0;
     }
-    offer = FUN_0047e590(param_2, param_1, param_3);
-    if (param_4 / param_5 <= offer >> 4) {
-        FUN_0047b0f0(param_1, param_2, param_3, param_4, param_5);
+    offer = FUN_0047e590(team, sponsor, slot);
+    if (amount / races <= offer >> 4) {
+        sign_sponsor(sponsor, team, slot, amount, races);
         return 1;
     }
     else {

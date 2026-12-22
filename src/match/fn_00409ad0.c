@@ -5,32 +5,32 @@ extern int saved_screen;
 extern char DAT_006bd6e0[];
 extern int framebuffer;
 
-void shade_area(int param_1, int param_2, int param_3, int param_4, int param_5)
+void shade_area(int x, int y, int width, int height, int shade)
 {
 #pragma pack(push, 1)
     struct {
-        int local_14;
-        int local_10;
-        int local_c;
+        int screen;
+        int i;
+        int j;
         int local_8;
-        int local_4;
+        int saved;
     } _f;
 #pragma pack(pop)
 
     _f.local_8 = 0;
-    _f.local_4 = saved_screen;
-    _f.local_14 = framebuffer;
-    _f.local_4 += param_2 * 0x280 + param_1;
-    _f.local_14 += param_2 * 0x280 + param_1;
-    for (_f.local_10 = 0; _f.local_10 < param_4; _f.local_10++) {
-        for (_f.local_c = 0; _f.local_c < param_3; _f.local_c++) {
-            *(char *)(_f.local_14) = *(char *)(DAT_006bd6e0 + *(unsigned char *)(_f.local_4) + param_5);
-            _f.local_4++;
-            _f.local_14++;
+    _f.saved = saved_screen;
+    _f.screen = framebuffer;
+    _f.saved += y * 0x280 + x;
+    _f.screen += y * 0x280 + x;
+    for (_f.i = 0; _f.i < height; _f.i++) {
+        for (_f.j = 0; _f.j < width; _f.j++) {
+            *(char *)(_f.screen) = *(char *)(DAT_006bd6e0 + *(unsigned char *)(_f.saved) + shade);
+            _f.saved++;
+            _f.screen++;
         }
-        _f.local_4 += 0x280;
-        _f.local_4 -= param_3;
-        _f.local_14 += 0x280;
-        _f.local_14 -= param_3;
+        _f.saved += 0x280;
+        _f.saved -= width;
+        _f.screen += 0x280;
+        _f.screen -= width;
     }
 }

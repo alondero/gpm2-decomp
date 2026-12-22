@@ -15,27 +15,27 @@ int FUN_004d6b20(int param_1)
         int local_10;
         int local_c;
         int local_8;
-        int local_4;
+        int i;
     } _f;
 #pragma pack(pop)
 
     _f.local_10 = *(int *)(DAT_005c94a0 + param_1 * 0xc);
     _f.local_14 = *(int *)(DAT_005c94a4 + param_1 * 0xc);
-    for (_f.local_4 = 0; ((&network_players)[0] + 0) > _f.local_4; _f.local_4++) {
-        if (((&param_1)[0] + 0) != _f.local_4) {
-            _f.local_8 = *(int *)(DAT_005c94a0 + _f.local_4 * 0xc);
-            _f.local_c = *(int *)(DAT_005c94a4 + _f.local_4 * 0xc);
+    for (_f.i = 0; ((&network_players)[0] + 0) > _f.i; _f.i++) {
+        if (((&param_1)[0] + 0) != _f.i) {
+            _f.local_8 = *(int *)(DAT_005c94a0 + _f.i * 0xc);
+            _f.local_c = *(int *)(DAT_005c94a4 + _f.i * 0xc);
             if (((_f.local_8 + 0) <= _f.local_10 && _f.local_8 + 0x10 >= _f.local_10 && (_f.local_c + 0) <= _f.local_14 && _f.local_c + 0x10 >= _f.local_14) || (_f.local_10 + 0x10 >= _f.local_8 && _f.local_10 + 0x10 <= _f.local_8 + 0x10 && (_f.local_c + 0) <= _f.local_14 && _f.local_c + 0x10 >= _f.local_14) || (_f.local_10 + 0x10 >= _f.local_8 && _f.local_10 + 0x10 <= _f.local_8 + 0x10 && _f.local_14 + 0x10 >= _f.local_c && (_f.local_c + 0x10 + 0) >= _f.local_14 + 0x10) || ((_f.local_8 + 0) <= _f.local_10 && _f.local_8 + 0x10 >= _f.local_10 && _f.local_14 + 0x10 >= _f.local_c && (_f.local_c + 0x10 + 0) >= _f.local_14 + 0x10)) {
-                return _f.local_4 + 1;
+                return _f.i + 1;
             }
         }
     }
     _f.local_8 = _f.local_10;
     _f.local_c = _f.local_14;
-    for (_f.local_4 = 0; _f.local_4 < 4; _f.local_4++) {
+    for (_f.i = 0; _f.i < 4; _f.i++) {
         _f.local_10 = _f.local_8;
         _f.local_14 = _f.local_c;
-        switch (_f.local_4) {
+        switch (_f.i) {
         case 1:
             _f.local_10 += 0x10;
             break;

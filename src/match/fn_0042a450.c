@@ -4,17 +4,17 @@
 extern int panel_x;
 extern int panel_width;
 extern int panel_control_count;
-int FUN_0042a4c0(int param_1, int param_2);
-int FUN_0042a680(int param_1);
-int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
+int FUN_0042a4c0(int control, int redraw);
+int FUN_0042a680(int redraw);
+int draw_box(int x, int y, int width, int height, int style);
 
 void FUN_0042a450(void)
 {
-    int local_8;
+    int i;
 
     draw_box(panel_x + 0x14, 0x41, panel_width - 0x28, 0xee, 1);
-    for (local_8 = 2; local_8 < panel_control_count; local_8 = local_8 + 1) {
-        FUN_0042a4c0(local_8, 0);
+    for (i = 2; i < panel_control_count; i = i + 1) {
+        FUN_0042a4c0(i, 0);
     }
     FUN_0042a680(0);
 }

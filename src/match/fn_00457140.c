@@ -18,11 +18,11 @@ extern char s_newparts_edy_00717880[];
 extern char s_plusneg_edy_00717850[];
 extern char s_thermom_edy_00717844[];
 extern char s_windtunn_edy_00717834[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
+unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int FUN_00453a20(void);
 int show_externals_page(void);
-int next_running_seat(unsigned int param_1, int param_2);
+int next_running_seat(unsigned int team, int seat);
 
 void load_externals_page(void)
 {

@@ -6,39 +6,39 @@
 extern int unused_0;
 extern unsigned int page_draw;
 int draw_driver_aids_page(void);
-unsigned char * newest_part(int param_1, int param_2);
+unsigned char * newest_part(int team, int component);
 
-int FUN_00464cd0(int param_1, int param_2, int param_3)
+int FUN_00464cd0(int team, int other_team, int param_3)
 {
     int pp;
     int mm;
-    int gg;
-    int ww;
+    int component;
+    int result;
     int jj;
 
-    gg = 0;
+    component = 0;
     jj = 0;
-    ww = -1;
+    result = -1;
     if (page_draw == (void *)draw_driver_aids_page) {
-        for (gg = 0x13; gg < 0x1c; gg = gg + 1) {
-            pp = (int)teams[param_2].line_progress[gg];
-            mm = (int)teams[param_1].line_progress[gg];
-            if (((mm <= pp) && (jj < pp - mm)) && ((&gg)[0] != param_3)) {
+        for (component = 0x13; component < 0x1c; component = component + 1) {
+            pp = (int)teams[other_team].line_progress[component];
+            mm = (int)teams[team].line_progress[component];
+            if (((mm <= pp) && (jj < pp - mm)) && ((&component)[0] != param_3)) {
                 jj = pp - mm;
-                ww = gg;
+                result = component;
             }
         }
     }
     else {
-        for (; gg < 0x13; gg = gg + 1) {
-            pp = newest_part(param_2, gg);
-            mm = newest_part(param_1, gg);
-            if (((((mm <= pp) && (jj < pp - mm)) && (gg != 8)) &&
-                ((gg != 9 && (gg != 10)))) && (gg + 0 != param_3)) {
+        for (; component < 0x13; component = component + 1) {
+            pp = newest_part(other_team, component);
+            mm = newest_part(team, component);
+            if (((((mm <= pp) && (jj < pp - mm)) && (component != 8)) &&
+                ((component != 9 && (component != 10)))) && (component + 0 != param_3)) {
                 jj = pp - mm;
-                ww = gg;
+                result = component;
             }
         }
     }
-    return ww;
+    return result;
 }

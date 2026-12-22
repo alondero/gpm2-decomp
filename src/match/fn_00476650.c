@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00476650.
 
+#include "control.h"
 #include "team.h"
 
-extern char DAT_00692f74[];
 extern int page_choice_1;
 extern char DAT_0069eea0[];
 extern int mouse_x;
@@ -14,7 +14,7 @@ extern int show_page();
 extern int icon_bar_action();
 extern int FUN_004757b0();
 extern int FUN_00476520();
-extern int FUN_00476ab0();
+extern int unshared_line_percent();
 
 void design_spending_page_action(void)
 {
@@ -75,7 +75,7 @@ void design_spending_page_action(void)
     case 0x18:
     case 0x1b:
     case 0x1e:
-        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + page_choice_1 * 0x18) < 0x64 && FUN_00476ab0(player_team, page_choice_1) > 0) {
+        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + page_choice_1 * 0x18) < 0x64 && unshared_line_percent(player_team, page_choice_1) > 0) {
             (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + page_choice_1 * 0x18))++;
         }
         return;
@@ -101,8 +101,8 @@ void design_spending_page_action(void)
     case 0x1a:
     case 0x1d:
     case 0x20:
-        _f.local_18 = mouse_x - (*(int *)(DAT_00692f74 + (active_control << 6)) + 0xa);
-        _f.local_10 = FUN_00476ab0(player_team, page_choice_1);
+        _f.local_18 = mouse_x - (page_controls[active_control].left + 0xa);
+        _f.local_10 = unshared_line_percent(player_team, page_choice_1);
         _f.local_c = *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18);
         _f.local_14 = (active_control - 8) / 3;
         _f.local_8 = 0x82;

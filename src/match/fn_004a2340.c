@@ -29,11 +29,11 @@ extern char DAT_00718a68;
 extern char DAT_00718a6c;
 extern char DAT_00718a70;
 int no_key_action(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_page(unsigned int param_1);
-unsigned int FUN_004a1b80(int param_1, int param_2);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
+unsigned int FUN_004a1b80(int car, int offset);
 int draw_grid_editor_page(void);
 int grid_editor_page_action(void);
 int FUN_00518b90(void);
@@ -48,12 +48,12 @@ void show_grid_editor_page(void)
         int text3;
         int text2;
         int text1;
-        unsigned int local_10;
+        unsigned int car;
         unsigned int result;
-        int local_8;
+        int count;
     } s;
 
-    s.local_10 = 0;
+    s.car = 0;
     control_pictures = page_button_pictures;
     FUN_00518b90();
     DAT_00715080 = 0;
@@ -61,66 +61,66 @@ void show_grid_editor_page(void)
     LoadStringA(app_instance, 0x1c09, &text_buffer, 0xff);
     s.text1 = (int)&text_buffer;
     if (MessageBoxA(main_window, s.text1, &DAT_00718a4c, 4) == 6) {
-        for (; (int)s.local_10 < 0x1a; s.local_10 = s.local_10 + 1) {
-            cars[s.local_10].track_position = track_points - ((int)s.local_10 * 0xc + 2);
-            cars[s.local_10].x =
-                (&track_path)[cars[s.local_10].track_position] - 4;
-            cars[s.local_10].y =
-                *(short *)(&DAT_00678a02 + cars[s.local_10].track_position * 2) - 0xd;
-            cars[s.local_10].heading = 4;
-            if ((s.local_10 & 1) != 0) {
-                cars[s.local_10].lane_offset = 4;
-                cars[s.local_10].lane_target = 4;
+        for (; (int)s.car < 0x1a; s.car = s.car + 1) {
+            cars[s.car].track_position = track_points - ((int)s.car * 0xc + 2);
+            cars[s.car].x =
+                (&track_path)[cars[s.car].track_position] - 4;
+            cars[s.car].y =
+                *(short *)(&DAT_00678a02 + cars[s.car].track_position * 2) - 0xd;
+            cars[s.car].heading = 4;
+            if ((s.car & 1) != 0) {
+                cars[s.car].lane_offset = 4;
+                cars[s.car].lane_target = 4;
             }
             else {
-                cars[s.local_10].lane_offset = 0xfffc;
-                cars[s.local_10].lane_target = 0xfffc;
+                cars[s.car].lane_offset = 0xfffc;
+                cars[s.car].lane_target = 0xfffc;
             }
-            s.result = FUN_004a1b80(s.local_10, (int)cars[s.local_10].lane_target);
-            cars[s.local_10].x = ((unsigned short *)&s.result)[0];
-            cars[s.local_10].y = ((unsigned short *)&s.result)[1];
+            s.result = FUN_004a1b80(s.car, (int)cars[s.car].lane_target);
+            cars[s.car].x = ((unsigned short *)&s.result)[0];
+            cars[s.car].y = ((unsigned short *)&s.result)[1];
         }
     }
     else {
-        s.local_8 = 0;
-        for (; (int)s.local_10 < (int)car_count; s.local_10 = s.local_10 + 1) {
-            cars[s.local_10].track_position =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].x =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].y =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].heading =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].lane_target =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].lane_offset =
-                cars[s.local_10].lane_target;
+        s.count = 0;
+        for (; (int)s.car < (int)car_count; s.car = s.car + 1) {
+            cars[s.car].track_position =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].x =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].y =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].heading =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].lane_target =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].lane_offset =
+                cars[s.car].lane_target;
         }
-        s.local_8 = 0x82;
-        for (; (int)s.local_10 < 3; s.local_10 = s.local_10 + 1) {
-            cars[s.local_10].track_position =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].x =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].y =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].heading =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].lane_target =
-                *(unsigned short *)(&grid_slots + s.local_8 * 2);
-            s.local_8 = s.local_8 + 1;
-            cars[s.local_10].lane_offset =
-                cars[s.local_10].lane_target;
+        s.count = 0x82;
+        for (; (int)s.car < 3; s.car = s.car + 1) {
+            cars[s.car].track_position =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].x =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].y =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].heading =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].lane_target =
+                *(unsigned short *)(&grid_slots + s.count * 2);
+            s.count = s.count + 1;
+            cars[s.car].lane_offset =
+                cars[s.car].lane_target;
         }
     }
     car_count = 0x27;

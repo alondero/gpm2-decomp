@@ -6,16 +6,16 @@ extern int DAT_0056c6a4;
 extern int DAT_0056c6a8;
 extern int DAT_0057b2ce;
 extern int main_window;
-void centre_window(int dialog, int parent);
+void centre_window(int handle, int other_handle);
 int send_packet();
-__declspec(dllimport) int __stdcall SetWindowTextA(int window, int text);
-__declspec(dllimport) int __stdcall ShowWindow(int window, int mode);
-__declspec(dllimport) int __stdcall SetTimer(int window, int id, int delay, int proc);
-__declspec(dllimport) int __stdcall BeginPaint(int window, int *paint);
-__declspec(dllimport) int __stdcall GetClientRect(int window, int *rect);
-__declspec(dllimport) int __stdcall EndPaint(int window, int *paint);
-__declspec(dllimport) int __stdcall EndDialog(int dialog, int result);
-__declspec(dllimport) int __stdcall KillTimer(int window, int id);
+__declspec(dllimport) int __stdcall SetWindowTextA(int handle, int text);
+__declspec(dllimport) int __stdcall ShowWindow(int handle, int mode);
+__declspec(dllimport) int __stdcall SetTimer(int handle, int id, int delay, int proc);
+__declspec(dllimport) int __stdcall BeginPaint(int handle, int *paint);
+__declspec(dllimport) int __stdcall GetClientRect(int handle, int *rect);
+__declspec(dllimport) int __stdcall EndPaint(int handle, int *paint);
+__declspec(dllimport) int __stdcall EndDialog(int handle, int result);
+__declspec(dllimport) int __stdcall KillTimer(int handle, int id);
 
 int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lparam)
 {

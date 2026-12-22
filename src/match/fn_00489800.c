@@ -22,25 +22,25 @@ extern char s_tinycars_edy_007188cc[];
 extern char s_tracks_file_d_trd_007188f0[];
 extern char s_tracks_track_d_trk_007188b8[];
 extern char s_tracks_track_d_ttd_007188dc[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
+unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int sprintf();
 
 void FUN_00489800(void)
 {
-    char local_68 [100];
+    char name [100];
 
     load_file_block(s_flagpics_edy_007188a8, &DAT_0066d410, 0x800,
         tracks[track_number - 1].country);
-    sprintf(local_68, s_tracks_track_d_trk_007188b8, (int)track_number);
-    load_file(local_68, &track_path, 20000);
+    sprintf(name, s_tracks_track_d_trk_007188b8, (int)track_number);
+    load_file(name, &track_path, 20000);
     load_file(s_tinycars_edy_007188cc, scratch_buffer, 0x5a68);
-    sprintf(local_68, s_tracks_track_d_ttd_007188dc, (int)track_number);
-    load_file(local_68, &grid_slots, 0x140);
+    sprintf(name, s_tracks_track_d_ttd_007188dc, (int)track_number);
+    load_file(name, &grid_slots, 0x140);
     track_points = track_path * 2;
     _DAT_00638800 = 0x16b;
-    sprintf(local_68, s_tracks_file_d_trd_007188f0, (int)track_number);
-    load_file(local_68, &DAT_006811a0, 0xf63e);
+    sprintf(name, s_tracks_file_d_trd_007188f0, (int)track_number);
+    load_file(name, &DAT_006811a0, 0xf63e);
     DAT_0066d258 = (int)track_points / 3;
     DAT_0066d25c = (track_points * 2) / 3;
     DAT_0066d258 &= -2;

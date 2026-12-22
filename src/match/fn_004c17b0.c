@@ -10,32 +10,32 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern int app_instance;
-int find_mechanic(int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_004c1760(int param_1, int param_2);
+int find_mechanic(int team);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int mechanics_have_work(int team, int work);
 
-unsigned int FUN_004c17b0(int param_1, int param_2)
+unsigned int take_mechanics_work(int team, int work)
 {
-    char *pcVar3;
-    char *pcVar4;
+    char *the_title;
+    char *text;
 
-    if (FUN_004c1760(param_1, param_2) == 0) {
+    if (mechanics_have_work(team, work) == 0) {
         LoadStringA(app_instance, 0x1aff, &title_buffer, 0xff);
-        pcVar3 = &title_buffer;
+        the_title = &title_buffer;
         LoadStringA(app_instance, 0x1afe, &text_buffer, 0xff);
-        pcVar4 = &text_buffer;
-        show_message(main_window, pcVar4, pcVar3, 0);
-        teams[param_1].field_626++;
+        text = &text_buffer;
+        show_message(main_window, text, the_title, 0);
+        teams[team].field_626++;
 
-        if (teams[param_1].field_626 == 25) {
-            if (0 < mechanics[find_mechanic(param_1)].morale) {
-                (mechanics[find_mechanic(param_1)].morale)--;
+        if (teams[team].field_626 == 25) {
+            if (0 < mechanics[find_mechanic(team)].morale) {
+                (mechanics[find_mechanic(team)].morale)--;
             }
         }
         return 0;
     }
     else {
-        teams[param_1].mechanics.available = teams[param_1].mechanics.available - param_2;
+        teams[team].mechanics.available = teams[team].mechanics.available - work;
     }
     return 1;
 }

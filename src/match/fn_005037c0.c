@@ -4,15 +4,15 @@
 extern int DAT_0054e6c0;
 extern int main_window;
 extern int DAT_0071b828;
-void centre_window(int parent, int dialog);
+void centre_window(int handle, int other_handle);
 unsigned int strlen(char *text);
-int strcat(char *dest, char *src);
-__declspec(dllimport) int __stdcall GetDlgItem(int dialog, int item);
-__declspec(dllimport) int __stdcall SetWindowTextA(int window, char *text);
+int strcat(char *text, char *text_2);
+__declspec(dllimport) int __stdcall GetDlgItem(int handle, int item);
+__declspec(dllimport) int __stdcall SetWindowTextA(int handle, char *text);
 __declspec(dllimport) int __stdcall GetWindowTextA(int window, char *text, int length);
-__declspec(dllimport) int __stdcall EndDialog(int dialog, int result);
-__declspec(dllimport) int __stdcall GetDC(int window);
-__declspec(dllimport) int __stdcall ReleaseDC(int window, int dc);
+__declspec(dllimport) int __stdcall EndDialog(int handle, int result);
+__declspec(dllimport) int __stdcall GetDC(int handle);
+__declspec(dllimport) int __stdcall ReleaseDC(int handle, int dc);
 
 int __stdcall FUN_005037c0(int dialog, int message, int wparam, int lparam)
 {

@@ -11,13 +11,13 @@ extern int unused_0;
 extern unsigned char season_number;
 extern unsigned char DAT_006b47fa;
 
-int FUN_004cff40(int param_1, int param_2)
+int chassis_cost(int team, int seat)
 {
-    int local_8;
+    int result;
 
-    local_8 = (unsigned int)season_number * 10000 + 250000;
-    if ((param_2 < 3) && (*(short *)(&DAT_006b47fa + param_1 * 0x1b0 + param_2 * 0x90) == -1)) {
-        local_8 = local_8 + engines[(unsigned int)teams[param_1].engine].price;
+    result = (unsigned int)season_number * 10000 + 250000;
+    if ((seat < 3) && (*(short *)(&DAT_006b47fa + team * 0x1b0 + seat * 0x90) == -1)) {
+        result = result + engines[(unsigned int)teams[team].engine].price;
     }
-    return local_8;
+    return result;
 }

@@ -24,16 +24,16 @@ extern int graphics_buffer;
 extern int app_instance;
 extern int scratch_buffer;
 extern char DAT_00715080;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-unsigned char * driver_name(int param_1);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_page_background(char param_1);
+int draw_text(unsigned char *text, int x, int y, int font);
+unsigned char * driver_name(int driver);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_page_background(char background);
 int save_screen(void);
-int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_004a7e80(int param_1, int param_2, int param_3, unsigned int param_4);
-int FUN_004a8dd0(int param_1, int param_2, unsigned int *param_3);
-unsigned int FUN_004ce400(unsigned int param_1, unsigned int param_2, int param_3);
-char * last_name(char *param_1);
+int find_driver(unsigned int team, unsigned int seat);
+int FUN_004a7e80(int team, int seat, int place, unsigned int flags);
+int car_is_legal(int team, int seat, unsigned int *problems);
+unsigned int FUN_004ce400(unsigned int team, unsigned int seat, int component);
+char * last_name(char *name);
 int strcpy();
 int strrchr();
 
@@ -74,7 +74,7 @@ void draw_seat_and_car_page(void)
         for (f.row = 0; f.row < 3; f.row = f.row + 1) {
             if (*(short *)((&DAT_006b47fa + ((player_team * 0x1b0) + 0) + f.row * 0x90)) >= 0) {
                 if (!((unsigned int)teams[player_team].absent == 0 &&
-                    (FUN_004a8dd0((int)player_team, f.row, f.out) != 0))) {
+                    (car_is_legal((int)player_team, f.row, f.out) != 0))) {
                     f.status = 3;
                 }
                 else {

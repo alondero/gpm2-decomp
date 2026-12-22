@@ -11,7 +11,7 @@ extern char s_des_ad_edy_00717dfc[];
 extern char s_flasks_edy_00717e08[];
 extern char s_general_edy_00717de0[];
 extern char s_mecheads_edy_00717dec[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 
 void FUN_00475730(void)
 {

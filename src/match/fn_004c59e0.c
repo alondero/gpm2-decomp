@@ -8,38 +8,38 @@ extern unsigned char roll_length;
 extern char car_incident[];
 extern short finisher_count;
 
-void FUN_004c59e0(int param_1)
+void FUN_004c59e0(int team)
 {
 #pragma pack(push, 1)
     struct {
-        int local_24;
-        int local_20;
+        int car;
+        int other_car;
         char local_1c[28];
     } _f;
 #pragma pack(pop)
 
-    _f.local_20 = 0;
-    _f.local_24 = 0;
+    _f.other_car = 0;
+    _f.car = 0;
     if (roll_length > 0x1a) {
         roll_length = 0x1a;
     }
-    for (; _f.local_20 < 0x27; _f.local_20++) {
-        if (cars[_f.local_20].team == param_1) {
-            for (_f.local_24 = 0; _f.local_24 < 0x27; _f.local_24++) {
-                if ((cars[_f.local_24].position + 0) > cars[_f.local_20].position && cars[_f.local_24].status < 8) {
-                    (cars[_f.local_24].position)--;
+    for (; _f.other_car < 0x27; _f.other_car++) {
+        if (cars[_f.other_car].team == team) {
+            for (_f.car = 0; _f.car < 0x27; _f.car++) {
+                if ((cars[_f.car].position + 0) > cars[_f.other_car].position && cars[_f.car].status < 8) {
+                    (cars[_f.car].position)--;
                 }
             }
-            for (_f.local_24 = 0; finisher_count - 1 > _f.local_24; _f.local_24++) {
-                if (race_finishers[_f.local_24].car == _f.local_20) {
-                    *(struct finisher *)_f.local_1c = race_finishers[_f.local_24];
-                    race_finishers[_f.local_24] = race_finishers[_f.local_24 + 1];
-                    race_finishers[_f.local_24 + 1] = *(struct finisher *)_f.local_1c;
+            for (_f.car = 0; finisher_count - 1 > _f.car; _f.car++) {
+                if (race_finishers[_f.car].car == _f.other_car) {
+                    *(struct finisher *)_f.local_1c = race_finishers[_f.car];
+                    race_finishers[_f.car] = race_finishers[_f.car + 1];
+                    race_finishers[_f.car + 1] = *(struct finisher *)_f.local_1c;
                 }
             }
-            cars[_f.local_20].position = roll_length - 1;
-            cars[_f.local_20].state = 0x82;
-            *(char *)(car_incident + _f.local_20) = 0x46;
+            cars[_f.other_car].position = roll_length - 1;
+            cars[_f.other_car].state = 0x82;
+            *(char *)(car_incident + _f.other_car) = 0x46;
         }
     }
 }

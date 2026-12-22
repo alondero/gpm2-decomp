@@ -10,14 +10,14 @@ extern unsigned char DAT_00717e30;
 extern unsigned char DAT_00717e34;
 extern unsigned char DAT_00717e38;
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_page(unsigned int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
 int add_icon_bar(void);
 int draw_design_spending_page(void);
 int design_spending_page_action(void);
-int show_advice_panel(int param_1);
+int show_advice_panel(int advice);
 
 void show_design_spending_page(void)
 {

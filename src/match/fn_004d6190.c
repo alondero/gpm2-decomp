@@ -13,7 +13,7 @@ int rand();
 void FUN_004d6190(void)
 {
     struct {
-        unsigned int local_34;
+        unsigned int buffer;
         unsigned int local_30;
         unsigned int local_2c;
         unsigned int local_28;
@@ -27,7 +27,7 @@ void FUN_004d6190(void)
         unsigned int local_8;
     } s;
 
-    s.local_34 = 0x14;
+    s.buffer = 0x14;
     s.local_30 = 0x14;
     s.local_2c = 100;
     s.local_28 = 0x25c;
@@ -40,7 +40,7 @@ void FUN_004d6190(void)
     s.local_c = 0x19e;
     s.local_8 = 100;
     DAT_005c9490 = (rand() * network_players) / 0x7fff;
-    memcpy(&DAT_005c94a0, &s.local_34, 0x30);
+    memcpy(&DAT_005c94a0, &s.buffer, 0x30);
     if (network_mode != 0) {
         FUN_004d6240();
     }

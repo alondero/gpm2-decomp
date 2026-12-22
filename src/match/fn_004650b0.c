@@ -16,60 +16,60 @@ extern char text_colour;
 extern int app_instance;
 extern char s__d____00717af0[];
 extern char s__d____00717af8[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
+int shade_area(int x, int y, int width, int height, int shade);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int sprintf();
 
 void draw_staff_time_panel(void)
 {
     struct {
-        int ww;
-        int jj;
-        int mm;
-        int pp;
-        int tt;
-        int gg;
-        unsigned int uVar1;
-        char local_10[12];
+        int text;
+        int text_2;
+        int text_3;
+        int text_4;
+        int text_5;
+        int text_6;
+        unsigned int x;
+        char text_7[12];
     } s;
 
     shade_area(0xad, 0x52, 0x126, 0x23, 0x600);
     if (DAT_00680408 == 0) {
         LoadStringA(app_instance, 0x26cb, &text_buffer, 0xff);
-        s.gg = (int)&text_buffer;
-        s.uVar1 = draw_panel_text(s.gg, 0x14, 0x1e, 0, 0xdc);
+        s.text_6 = (int)&text_buffer;
+        s.x = draw_panel_text(s.text_6, 0x14, 0x1e, 0, 0xdc);
     }
     else if (DAT_00680408 == 1) {
         LoadStringA(app_instance, 0x2776, &text_buffer, 0xff);
-        s.tt = (int)&text_buffer;
-        s.uVar1 = draw_panel_text(s.tt, 0x14, 0x1e, 0, 0xdc);
+        s.text_5 = (int)&text_buffer;
+        s.x = draw_panel_text(s.text_5, 0x14, 0x1e, 0, 0xdc);
     }
     else {
         LoadStringA(app_instance, 0x2230, &text_buffer, 0xff);
-        s.pp = (int)&text_buffer;
-        s.uVar1 = draw_panel_text(s.pp, 0x14, 0x1e, 0, 0xdc);
+        s.text_4 = (int)&text_buffer;
+        s.x = draw_panel_text(s.text_4, 0x14, 0x1e, 0, 0xdc);
     }
     text_colour = 0xb;
-    sprintf(s.local_10, s__d____00717af0,
+    sprintf(s.text_7, s__d____00717af0,
         100 - teams[player_team].line_share[DAT_00680408].overall);
-    s.uVar1 = draw_text(s.local_10, s.uVar1, panel_y + 0x1e, 0);
+    s.x = draw_text(s.text_7, s.x, panel_y + 0x1e, 0);
     text_colour = -0x24;
     LoadStringA(app_instance, 0x2231, &text_buffer, 0xff);
-    s.mm = (int)&text_buffer;
-    s.uVar1 = draw_text(s.mm, s.uVar1, panel_y + 0x1e, 0);
+    s.text_3 = (int)&text_buffer;
+    s.x = draw_text(s.text_3, s.x, panel_y + 0x1e, 0);
     LoadStringA(app_instance, 0x2232, &text_buffer, 0xff);
-    s.jj = (int)&text_buffer;
-    s.uVar1 = draw_panel_text(s.jj, 0x14, 0x2e, 0, (int)text_colour);
+    s.text_2 = (int)&text_buffer;
+    s.x = draw_panel_text(s.text_2, 0x14, 0x2e, 0, (int)text_colour);
     text_colour = 0xb;
-    sprintf(s.local_10, s__d____00717af8,
+    sprintf(s.text_7, s__d____00717af8,
         (int)teams[player_team].line_share[DAT_00680408].overall);
-    s.uVar1 = draw_text(s.local_10, s.uVar1, panel_y + 0x2e, 0);
+    s.x = draw_text(s.text_7, s.x, panel_y + 0x2e, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x2233, &text_buffer, 0xff);
-    s.ww = (int)&text_buffer;
-    s.uVar1 = draw_text(s.ww, s.uVar1, panel_y + 0x2e, 0);
+    s.text = (int)&text_buffer;
+    s.x = draw_text(s.text, s.x, panel_y + 0x2e, 0);
     draw_bar(panel_controls[1].left, panel_controls[1].top, 0x66, 0x14,
         100 - teams[player_team].line_share[DAT_00680408].overall, 100, 4);
 }

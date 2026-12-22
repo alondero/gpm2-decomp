@@ -8,13 +8,13 @@ extern unsigned int DAT_006e86a0;
 
 void FUN_00408210(void)
 {
-    int local_8;
+    int i;
 
-    for (local_8 = 0; local_8 < 0xe; local_8 = local_8 + 1) {
-        if ((&DAT_006e86a0)[local_8] != 0) {
-            GlobalUnlock((HGLOBAL)(&DAT_006e86a0)[local_8]);
-            GlobalFree((HGLOBAL)(&DAT_006e86a0)[local_8]);
-            (&DAT_006e86a0)[local_8] = 0;
+    for (i = 0; i < 0xe; i = i + 1) {
+        if ((&DAT_006e86a0)[i] != 0) {
+            GlobalUnlock((HGLOBAL)(&DAT_006e86a0)[i]);
+            GlobalFree((HGLOBAL)(&DAT_006e86a0)[i]);
+            (&DAT_006e86a0)[i] = 0;
         }
     }
 }

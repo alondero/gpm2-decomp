@@ -6,7 +6,7 @@
 
 extern char DAT_0069ec20;
 
-void FUN_00474f00(unsigned int param_1)
+void FUN_00474f00(unsigned int team)
 {
     struct {
         int adjusted;
@@ -17,11 +17,11 @@ void FUN_00474f00(unsigned int param_1)
 
     local.index = 0;
     local.unused = 0;
-    teams[param_1].insurance_premium[0] = 0;
-    teams[param_1].insurance_premium[1] = 0;
-    teams[param_1].insurance_premium[2] = 0;
+    teams[team].insurance_premium[0] = 0;
+    teams[team].insurance_premium[1] = 0;
+    teams[team].insurance_premium[2] = 0;
     for (; local.index < 0x4e; local.index = local.index + 1) {
-        if (drivers[local.index].team == param_1) {
+        if (drivers[local.index].team == team) {
             local.factor = 0;
             teams[(unsigned int)drivers[local.index].team].insurance_premium[(unsigned int)drivers[local.index].seat] = 0;
             if (((&DAT_0069ec20)
@@ -48,7 +48,7 @@ void FUN_00474f00(unsigned int param_1)
             }
         }
     }
-    teams[param_1].insurance_cost =
-        (teams[param_1].insurance_premium[1] * 1) + (teams[param_1].insurance_premium[0] * 1) +
-        teams[param_1].insurance_premium[2] + 0x3d09;
+    teams[team].insurance_cost =
+        (teams[team].insurance_premium[1] * 1) + (teams[team].insurance_premium[0] * 1) +
+        teams[team].insurance_premium[2] + 0x3d09;
 }

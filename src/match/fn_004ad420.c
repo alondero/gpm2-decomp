@@ -9,9 +9,9 @@ extern int DAT_0053e1c4;
 extern int DAT_0053e1cc;
 int __stdcall FUN_00539b3a();
 
-int ask_open_name(int param_1, int param_2, int param_3)
+int ask_open_name(int handle, int param_2, int param_3)
 {
-    DAT_0053e194 = param_1;
+    DAT_0053e194 = handle;
     if ((DAT_0053e1ac == 0) || (*(char *)DAT_0053e1ac == 0)) {
         DAT_0053e1ac = DAT_0053e1cc;
     }

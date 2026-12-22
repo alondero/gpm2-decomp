@@ -9,7 +9,7 @@ extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern char s_sponbutt_edy_007186c0[];
 extern char s_sponpics_edy_007186d0[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int FUN_0047e7f0(void);
 
 void FUN_0047e770(void)

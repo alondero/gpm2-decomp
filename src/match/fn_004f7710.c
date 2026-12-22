@@ -10,15 +10,15 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int app_instance;
 extern int current_window;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int text_width(int param_1, unsigned int param_2);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int text_width(int text, unsigned int font);
+int fill_area(int x, int y, int width, int height, int colour);
+int restore_area(int x, int y, int width, int height);
 int FUN_0049d8e0(void);
 int FUN_0049dce0(void);
 int FUN_0049fc90(void);
 int FUN_004a1450(void);
-int find_window(int param_1);
+int find_window(int kind);
 
 void FUN_004f7710(void)
 {

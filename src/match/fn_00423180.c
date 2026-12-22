@@ -15,131 +15,131 @@ extern char staff_kind;
 extern int FUN_0041de80();
 extern int FUN_0041e2a0();
 
-int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
+int FUN_00423180(int team, int role, int person, int param_4, int param_5, int param_6, int param_7)
 {
 #pragma pack(push, 1)
     struct {
-        int local_28;
-        int local_24;
-        int local_20;
-        int local_1c;
+        int race_bonus;
+        int morale;
+        int contract_left;
+        int team;
         int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
+        int championship_bonus;
+        int salary;
+        int age;
+        int staff_talks;
+        int ability;
     } _f;
 #pragma pack(pop)
 
     FUN_0041e2a0();
-    switch (param_2) {
+    switch (role) {
     case 4:
-        _f.local_8 = (int)(&teams[param_1].staff_talks[0][param_3]);
-        _f.local_10 = designers[param_3].salary;
-        _f.local_20 = designers[param_3].contract_left;
-        _f.local_1c = (char)designers[param_3].team;
-        _f.local_28 = designers[param_3].race_bonus;
-        _f.local_14 = designers[param_3].championship_bonus;
-        _f.local_24 = designers[param_3].morale;
-        _f.local_4 = (char)designers[param_3].ability;
-        _f.local_c = designers[param_3].age;
+        _f.staff_talks = (int)(&teams[team].staff_talks[0][person]);
+        _f.salary = designers[person].salary;
+        _f.contract_left = designers[person].contract_left;
+        _f.team = (char)designers[person].team;
+        _f.race_bonus = designers[person].race_bonus;
+        _f.championship_bonus = designers[person].championship_bonus;
+        _f.morale = designers[person].morale;
+        _f.ability = (char)designers[person].ability;
+        _f.age = designers[person].age;
         break;
     case 5:
-        _f.local_8 = (int)(&teams[param_1].staff_talks[2][param_3]);
-        _f.local_10 = engineers[param_3].salary;
-        _f.local_20 = engineers[param_3].contract_left;
-        _f.local_1c = (char)engineers[param_3].team;
-        _f.local_28 = engineers[param_3].race_bonus;
-        _f.local_14 = engineers[param_3].championship_bonus;
-        _f.local_24 = engineers[param_3].morale;
-        _f.local_4 = (char)engineers[param_3].ability;
-        _f.local_c = engineers[param_3].age;
+        _f.staff_talks = (int)(&teams[team].staff_talks[2][person]);
+        _f.salary = engineers[person].salary;
+        _f.contract_left = engineers[person].contract_left;
+        _f.team = (char)engineers[person].team;
+        _f.race_bonus = engineers[person].race_bonus;
+        _f.championship_bonus = engineers[person].championship_bonus;
+        _f.morale = engineers[person].morale;
+        _f.ability = (char)engineers[person].ability;
+        _f.age = engineers[person].age;
         break;
     case 6:
-        _f.local_8 = (int)(&teams[param_1].staff_talks[1][param_3]);
-        _f.local_10 = mechanics[param_3].salary;
-        _f.local_20 = mechanics[param_3].contract_left;
-        _f.local_1c = (char)mechanics[param_3].team;
-        _f.local_28 = mechanics[param_3].race_bonus;
-        _f.local_14 = mechanics[param_3].championship_bonus;
-        _f.local_24 = mechanics[param_3].morale;
-        _f.local_4 = (char)mechanics[param_3].ability;
-        _f.local_c = mechanics[param_3].age;
+        _f.staff_talks = (int)(&teams[team].staff_talks[1][person]);
+        _f.salary = mechanics[person].salary;
+        _f.contract_left = mechanics[person].contract_left;
+        _f.team = (char)mechanics[person].team;
+        _f.race_bonus = mechanics[person].race_bonus;
+        _f.championship_bonus = mechanics[person].championship_bonus;
+        _f.morale = mechanics[person].morale;
+        _f.ability = (char)mechanics[person].ability;
+        _f.age = mechanics[person].age;
         break;
     case 7:
-        _f.local_8 = (int)(&teams[param_1].staff_talks[3][param_3]);
-        _f.local_10 = commercial_managers[param_3].salary;
-        _f.local_20 = commercial_managers[param_3].contract_left;
-        _f.local_1c = (char)commercial_managers[param_3].team;
-        _f.local_28 = commercial_managers[param_3].race_bonus;
-        _f.local_14 = commercial_managers[param_3].championship_bonus;
-        _f.local_24 = commercial_managers[param_3].morale;
-        _f.local_4 = (char)commercial_managers[param_3].ability;
-        _f.local_c = commercial_managers[param_3].age;
+        _f.staff_talks = (int)(&teams[team].staff_talks[3][person]);
+        _f.salary = commercial_managers[person].salary;
+        _f.contract_left = commercial_managers[person].contract_left;
+        _f.team = (char)commercial_managers[person].team;
+        _f.race_bonus = commercial_managers[person].race_bonus;
+        _f.championship_bonus = commercial_managers[person].championship_bonus;
+        _f.morale = commercial_managers[person].morale;
+        _f.ability = (char)commercial_managers[person].ability;
+        _f.age = commercial_managers[person].age;
         break;
     }
-    if (*(unsigned char *)(_f.local_8) >= 3) {
-        if ((param_1 + 0) == _f.local_1c && _f.local_20 == 0) {
+    if (*(unsigned char *)(_f.staff_talks) >= 3) {
+        if ((team + 0) == _f.team && _f.contract_left == 0) {
             return 0x47;
         }
         else {
             return -1;
         }
     }
-    if (*(unsigned char *)(_f.local_8) >= 2) {
+    if (*(unsigned char *)(_f.staff_talks) >= 2) {
         page_choice_2 = 1;
     }
     else {
         page_choice_2 = 0;
     }
-    (*(char *)(_f.local_8))++;
+    (*(char *)(_f.staff_talks))++;
     if (param_5 > 5) {
         return 0xe;
     }
-    if ((param_1 + 0) == _f.local_1c) {
-        if (_f.local_10 < param_4) {
-            staff_kind = (char)param_2;
+    if ((team + 0) == _f.team) {
+        if (_f.salary < param_4) {
+            staff_kind = (char)role;
             FUN_0041e2a0();
             _f.local_18 = DAT_006b74b0 >> 2;
-            _f.local_18 = (teams[_f.local_1c].position >> 2) * _f.local_18;
+            _f.local_18 = (teams[_f.team].position >> 2) * _f.local_18;
             _f.local_18 = _f.local_18 / 0x20;
             _f.local_18 += DAT_006b74a8;
             if (((&param_4)[0] + 0) < _f.local_18) {
                 return 7;
             }
-            _f.local_18 = (teams[_f.local_1c].position - teams[_f.local_1c].last_position) + 1;
-            if (_f.local_18 > 0 && (_f.local_18 * 5 + 0x64) * _f.local_10 / 0x64 > param_4) {
+            _f.local_18 = (teams[_f.team].position - teams[_f.team].last_position) + 1;
+            if (_f.local_18 > 0 && (_f.local_18 * 5 + 0x64) * _f.salary / 0x64 > param_4) {
                 return 1;
             }
             return 0;
         }
         return 7;
     }
-    if (_f.local_10 > param_4) {
-        if (param_4 * 0x64 / 0x5a >= _f.local_10) {
+    if (_f.salary > param_4) {
+        if (param_4 * 0x64 / 0x5a >= _f.salary) {
             return 7;
         }
-        if (param_4 * 0x64 / 0x4b >= _f.local_10) {
+        if (param_4 * 0x64 / 0x4b >= _f.salary) {
             return 8;
         }
-        if (_f.local_24 < 2) {
+        if (_f.morale < 2) {
             return 9;
         }
         return 1;
     }
-    if ((param_1 + 0) == _f.local_1c) {
+    if ((team + 0) == _f.team) {
         if (param_5 < 1) {
             return 0xa;
         }
-        if (((&param_6)[0] + 0) < _f.local_28 || ((&param_7)[0] + 0) < _f.local_14) {
+        if (((&param_6)[0] + 0) < _f.race_bonus || ((&param_7)[0] + 0) < _f.championship_bonus) {
             return 5;
         }
     }
     if (param_5 < 1) {
         return 2;
     }
-    switch (_f.local_24) {
+    switch (_f.morale) {
     case 0:
         _f.local_18 = 0x32;
         break;
@@ -156,39 +156,39 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
         _f.local_18 = 0x6e;
         break;
     }
-    if (param_1 == 0xd) {
-        _f.local_18 = _f.local_4 * 0x14 + 0x14;
+    if (team == 0xd) {
+        _f.local_18 = _f.ability * 0x14 + 0x14;
     }
-    _f.local_18 += (teams[_f.local_1c].position - teams[param_1].position) * 0xa;
+    _f.local_18 += (teams[_f.team].position - teams[team].position) * 0xa;
     _f.local_18 = _f.local_18 > 1 ? _f.local_18 : 1;
-    if (_f.local_10 * _f.local_18 / 0x64 >= param_4) {
-        if (_f.local_24 >= 2) {
+    if (_f.salary * _f.local_18 / 0x64 >= param_4) {
+        if (_f.morale >= 2) {
             return 8;
         }
-        if (_f.local_24 > 1 && FUN_0041de80(_f.local_1c, param_2) >= FUN_0041de80(param_1, param_2)) {
+        if (_f.morale > 1 && FUN_0041de80(_f.team, role) >= FUN_0041de80(team, role)) {
             return 6;
         }
     }
-    if (teams[param_1].position - teams[_f.local_1c].position > 5) {
+    if (teams[team].position - teams[_f.team].position > 5) {
         return 4;
     }
-    if (_f.local_24 > 2) {
+    if (_f.morale > 2) {
         _f.local_18 = 2;
-        if (teams[_f.local_1c].position < teams[param_1].position) {
+        if (teams[_f.team].position < teams[team].position) {
             _f.local_18 = 3;
         }
         if (((&param_5)[0] + 0) < _f.local_18) {
             return 3;
         }
     }
-    if (teams[_f.local_1c].position < 3) {
-        staff_kind = (char)param_2;
+    if (teams[_f.team].position < 3) {
+        staff_kind = (char)role;
         FUN_0041e2a0();
-        if (param_2 == 7) {
+        if (role == 7) {
             if (param_6 > 9) {
             }
             else {
-                if ((unsigned int)((unsigned int)(teams[_f.local_1c].sponsor_income * param_6) / 0x64) < DAT_006b74b8 * 0x4b / 0x64) {
+                if ((unsigned int)((unsigned int)(teams[_f.team].sponsor_income * param_6) / 0x64) < DAT_006b74b8 * 0x4b / 0x64) {
                     return 5;
                 }
             }
@@ -202,14 +202,14 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
     if (staff_kind == 7) {
     }
     else {
-        if (((&param_6)[0] + 0) < _f.local_28 || ((&param_7)[0] + 0) < _f.local_14) {
+        if (((&param_6)[0] + 0) < _f.race_bonus || ((&param_7)[0] + 0) < _f.championship_bonus) {
             return 5;
         }
     }
     if (teams[player_team].dismissals > 5) {
         return 0xc;
     }
-    if (_f.local_c >= 0x41) {
+    if (_f.age >= 0x41) {
         return 0xd;
     }
     return 0;

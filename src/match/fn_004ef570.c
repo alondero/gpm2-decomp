@@ -19,22 +19,22 @@ extern unsigned int app_instance;
 extern unsigned char DAT_0071b29c;
 extern unsigned char DAT_0071b2a0;
 extern unsigned char *PTR_DAT_0071ce00;
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int draw_page_background(char param_1);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
+int draw_page_background(char background);
 int FUN_00429f90(void);
-int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
+int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
 int sprintf();
 
 void draw_spares_contract_page(void)
 {
     struct {
-        int cache6;
-        int cache5;
-        int cache4;
-        int cache3;
-        int cache2;
-        int cache1;
+        int text_2;
+        int text_3;
+        int format;
+        int text_4;
+        int text_5;
+        int text_6;
         int inner;
         int outer;
         int y;
@@ -47,26 +47,26 @@ void draw_spares_contract_page(void)
     draw_page_background(0x1c);
     FUN_00429f90();
     LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
-    f.cache1 = (int)&text_buffer;
-    f.temp = draw_panel_text(f.cache1, 0x1e, 0x35, 4, 0xb) + 10;
+    f.text_6 = (int)&text_buffer;
+    f.temp = draw_panel_text(f.text_6, 0x1e, 0x35, 4, 0xb) + 10;
     LoadStringA(app_instance, 0x1a2c, &text_buffer, 0xff);
-    f.cache2 = (int)&text_buffer;
-    draw_panel_text(f.cache2, f.temp, 0x35, 6, 0xb);
+    f.text_5 = (int)&text_buffer;
+    draw_panel_text(f.text_5, f.temp, 0x35, 6, 0xb);
     f.y = 0x43;
     LoadStringA(app_instance, 0x1a2d, &text_buffer, 0xff);
-    f.cache3 = (int)&text_buffer;
-    draw_panel_text(f.cache3, 199, f.y, 0, 0xdc);
+    f.text_4 = (int)&text_buffer;
+    draw_panel_text(f.text_4, 199, f.y, 0, 0xdc);
     LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
-    f.cache4 = (int)&text_buffer;
-    sprintf(f.text, f.cache4, (unsigned int)currency_glyph);
+    f.format = (int)&text_buffer;
+    sprintf(f.text, f.format, (unsigned int)currency_glyph);
     draw_panel_text(f.text, 0x122, f.y, 0, 0xdc);
     f.temp = 0x15e;
     LoadStringA(app_instance, 0x1a2f, &text_buffer, 0xff);
-    f.cache5 = (int)&text_buffer;
-    draw_panel_text(f.cache5, f.temp, f.y, 0, 0xdc);
+    f.text_3 = (int)&text_buffer;
+    draw_panel_text(f.text_3, f.temp, f.y, 0, 0xdc);
     LoadStringA(app_instance, 0x1a30, &text_buffer, 0xff);
-    f.cache6 = (int)&text_buffer;
-    draw_panel_text(f.cache6, f.temp, f.y + 0xc, 0, 0xdc);
+    f.text_2 = (int)&text_buffer;
+    draw_panel_text(f.text_2, f.temp, f.y + 0xc, 0, 0xdc);
     f.y = f.y + 0x19;
     for (; f.outer < 5; f.outer = f.outer + 1) {
         if (teams[page_choice_1].parts_supplier == f.outer) {

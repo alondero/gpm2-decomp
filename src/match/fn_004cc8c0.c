@@ -19,17 +19,17 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned char * driver_name(int param_1);
-int FUN_00427580(int param_1, int param_2);
-unsigned char * FUN_0042aef0(int param_1, int param_2);
-unsigned int driver_has_next_contract(unsigned int param_1);
-int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_0044d8a0(unsigned int param_1, LPCSTR param_2, LPCSTR param_3, unsigned int param_4);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned char * driver_name(int driver);
+int FUN_00427580(int driver, int other_driver);
+unsigned char * next_contract(int team, int role);
+unsigned int driver_has_next_contract(unsigned int driver);
+int find_driver(unsigned int team, unsigned int seat);
+int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned int flags);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int rand();
 int sprintf();
 
-void FUN_004cc8c0(int param_1, int param_2)
+void FUN_004cc8c0(int team, int other_team)
 {
     struct {
         int caption_string;
@@ -47,7 +47,7 @@ void FUN_004cc8c0(int param_1, int param_2)
         int slot;
     } f;
 
-    for (f.row = param_1; f.row <= param_2; f.row = f.row + 1) {
+    for (f.row = team; f.row <= other_team; f.row = f.row + 1) {
         f.count = 0;
         f.out = f.values;
         if (teams[f.row].control != 2) {
@@ -71,7 +71,7 @@ void FUN_004cc8c0(int param_1, int param_2)
                     }
                     else {
                         if (driver_has_next_contract(f.slot) != 0) {
-                            f.compound = (int)FUN_0042aef0(f.row, f.session);
+                            f.compound = (int)next_contract(f.row, f.session);
                             if (*(short *)(f.compound + 0x32) > 0) {
                                 f.durability = (int)*(short *)(f.compound + 0x32);
                             }
@@ -94,7 +94,7 @@ void FUN_004cc8c0(int param_1, int param_2)
                     message_body:
                         LoadStringA(app_instance, 0x2201, &text_buffer, 0xff);
                         f.caption_string = (int)&text_buffer;
-                        FUN_0044d8a0(main_window, f.text, f.caption_string, 0);
+                        show_message_box(main_window, f.text, f.caption_string, 0);
                     message_done:
                         ;
                         *f.out = f.session;

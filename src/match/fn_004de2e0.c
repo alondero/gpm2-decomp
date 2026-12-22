@@ -13,56 +13,56 @@ extern int show_message();
 extern int FUN_004de6b0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-int send_mail(int param_1, int param_2, int param_3, int param_4)
+int send_mail(int team, int param_2, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
+        int text;
+        int title;
+        int count;
+        int count_2;
         int local_8;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_c = 0;
-    if (*(short *)(mail_count + param_1 * 2) == 0x46) {
+    _f.count_2 = 0;
+    if (*(short *)(mail_count + team * 2) == 0x46) {
         return 1;
     }
-    if (teams[param_1].control != 1 && teams[param_1].control != 5) {
+    if (teams[team].control != 1 && teams[team].control != 5) {
         return 0;
     }
     _f.local_8 = (int)&param_4;
     do {
         _f.local_8 += 4;
         _f.local_4 = *(int *)(_f.local_8 - 4);
-        ((int *)(mail[param_1][*(short *)(mail_count + param_1 * 2)].values))[_f.local_c] = _f.local_4;
-        _f.local_c++;
-    } while (_f.local_4 != -1 && (unsigned int)_f.local_c < 0xa);
+        ((int *)(mail[team][*(short *)(mail_count + team * 2)].values))[_f.count_2] = _f.local_4;
+        _f.count_2++;
+    } while (_f.local_4 != -1 && (unsigned int)_f.count_2 < 0xa);
 LAB_004de3c6:
     ;
     _f.local_8 = 0;
-    mail[param_1][*(short *)(mail_count + param_1 * 2)].kind = param_3;
-    (*(short *)(mail_count + param_1 * 2))++;
-    if (*(short *)(mail_count + param_1 * 2) == 0x46) {
+    mail[team][*(short *)(mail_count + team * 2)].kind = param_3;
+    (*(short *)(mail_count + team * 2))++;
+    if (*(short *)(mail_count + team * 2) == 0x46) {
         LoadStringA(app_instance, 0x101e, (int)title_buffer, 0xff);
-        _f.local_14 = (int)title_buffer;
+        _f.title = (int)title_buffer;
         LoadStringA(app_instance, 0x101d, (int)text_buffer, 0xff);
-        _f.local_18 = (int)text_buffer;
-        if (show_message(main_window, _f.local_18, _f.local_14, 0x34) == 6) {
-            _f.local_10 = 0;
+        _f.text = (int)text_buffer;
+        if (show_message(main_window, _f.text, _f.title, 0x34) == 6) {
+            _f.count = 0;
             goto LAB_004de4bb;
         LAB_004de48f:
             ;
-            ((short (*)[21])(mail[param_1]))[_f.local_10][0] = 0xffff;
-            _f.local_10++;
+            ((short (*)[21])(mail[team]))[_f.count][0] = 0xffff;
+            _f.count++;
         LAB_004de4bb:
             ;
-            if (_f.local_10 < 0x14) {
+            if (_f.count < 0x14) {
                 goto LAB_004de48f;
             }
-            FUN_004de6b0(param_1);
+            FUN_004de6b0(team);
         }
         else {
             return 1;

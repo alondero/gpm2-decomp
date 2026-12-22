@@ -6,25 +6,25 @@
 
 extern char mail_count;
 extern short player_team;
-int FUN_004de6b0(int param_1);
+int FUN_004de6b0(int team);
 
 void FUN_004d77a0(void)
 {
-    int local_c;
-    int local_8;
+    int the_message;
+    int i;
 
-    for (local_c = 0; *(short *)(&mail_count + (&player_team)[0] * 2) > local_c; local_c = local_c + 1) {
-        if (((mail[player_team][local_c].kind == 4) &&
-            (mail[player_team][local_c].values[0] == 0)) &&
-            (teams[player_team].sponsor[mail[player_team][local_c].values[2]] !=
+    for (the_message = 0; *(short *)(&mail_count + (&player_team)[0] * 2) > the_message; the_message = the_message + 1) {
+        if (((mail[player_team][the_message].kind == 4) &&
+            (mail[player_team][the_message].values[0] == 0)) &&
+            (teams[player_team].sponsor[mail[player_team][the_message].values[2]] !=
             0xff)) {
-            for (local_8 = 0; local_8 < 0x16; local_8 = local_8 + 1) {
-                if (teams[player_team].sponsor[local_8] == 0xff) {
-                    mail[player_team][local_c].values[2] = local_8;
+            for (i = 0; i < 0x16; i = i + 1) {
+                if (teams[player_team].sponsor[i] == 0xff) {
+                    mail[player_team][the_message].values[2] = i;
                     return;
                 }
             }
-            mail[player_team][local_c].kind = 0xffff;
+            mail[player_team][the_message].kind = 0xffff;
         }
     }
     FUN_004de6b0((int)player_team);

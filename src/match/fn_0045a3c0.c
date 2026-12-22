@@ -19,20 +19,20 @@ extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern int DAT_007176c8[];
 extern unsigned char *component_names;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int show_panel(unsigned char param_1);
-int FUN_00407420(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int show_panel(unsigned char flags);
+int FUN_00407420(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 int draw_part_shelf_panel(void);
 int part_shelf_panel_action(void);
 
 void show_part_shelf_panel(void)
 {
     struct {
-        int cc;
-        int ss;
-        int ff;
+        int label;
+        int label_2;
+        int label_3;
         int scan;
         int second;
     } frame;
@@ -42,14 +42,14 @@ void show_part_shelf_panel(void)
         part_shelf_panel_action);
     panel_y = panel_y - 8;
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    frame.ff = (int)&text_buffer;
-    add_panel_control(0, frame.ff, 0, 0x156, 2, 0x6f, 1, 0, 0x100);
+    frame.label_3 = (int)&text_buffer;
+    add_panel_control(0, frame.label_3, 0, 0x156, 2, 0x6f, 1, 0, 0x100);
     LoadStringA(app_instance, 0x12f1, &text_buffer, 0xff);
-    frame.ss = (int)&text_buffer;
-    add_panel_control(0, frame.ss, 0, 0x156, 2, 99, 1, 0, 0x1000);
+    frame.label_2 = (int)&text_buffer;
+    add_panel_control(0, frame.label_2, 0, 0x156, 2, 99, 1, 0, 0x1000);
     LoadStringA(app_instance, 0x1ef3, &text_buffer, 0xff);
-    frame.cc = (int)&text_buffer;
-    add_panel_control(0, frame.cc, 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
+    frame.label = (int)&text_buffer;
+    add_panel_control(0, frame.label, 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
     DAT_006909e0 = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
     for (frame.scan = 0; frame.scan < 0x10; frame.scan++) {
         if ((unsigned char)(&DAT_0069f16c)[page_choice_3 * 0x10 + page_choice_1 * 0xe78 + frame.scan] == DAT_006909e0) {

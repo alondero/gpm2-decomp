@@ -12,78 +12,78 @@ extern int FUN_005126f0();
 extern int car_number();
 extern int rand();
 
-int FUN_0049d3a0(int param_1, int param_2)
+int FUN_0049d3a0(int param_1, int car)
 {
 #pragma pack(push, 1)
     struct {
-        int local_8;
-        int local_4;
+        int result;
+        int tyre_pressure;
     } _f;
 #pragma pack(pop)
 
     switch (param_1) {
     case 6:
-        _f.local_8 = 1;
+        _f.result = 1;
         if (weather_now == 0) {
-            _f.local_8 = 0x14;
+            _f.result = 0x14;
         }
         else {
             if (weather_now == 1) {
-                _f.local_8 = 3;
+                _f.result = 3;
             }
         }
-        if (param_2 != -1) {
-            if (teams[cars[param_2].team].control != 1) {
-                if (weather_now <= 1 && cars[param_2].lap >= 5) {
-                    cars[param_2].pit_request = 1;
+        if (car != -1) {
+            if (teams[cars[car].team].control != 1) {
+                if (weather_now <= 1 && cars[car].lap >= 5) {
+                    cars[car].pit_request = 1;
                 }
             }
             else {
                 if (FUN_00487130() != 6) {
-                    FUN_005126f0(param_2, car_number(param_2), 0x65, 0);
+                    FUN_005126f0(car, car_number(car), 0x65, 0);
                 }
             }
         }
         break;
     case 8:
-        _f.local_8 = 5;
+        _f.result = 5;
         break;
     case 9:
         if (session_type == 2) {
-            _f.local_8 = 6;
+            _f.result = 6;
         }
         else {
-            _f.local_8 = 3;
+            _f.result = 3;
         }
         break;
     case 0xa:
-        _f.local_8 = 2;
+        _f.result = 2;
         break;
     case 0xb:
-        _f.local_8 = 1;
+        _f.result = 1;
         break;
     case 7:
-        _f.local_8 = 0xa;
+        _f.result = 0xa;
         break;
     }
-    if (param_2 != -1) {
-        _f.local_4 = chassis[cars[param_2].team][cars[param_2].seat].tyre_pressure;
-        if (_f.local_4 < -0x5a) {
-            _f.local_4 = 0xb4;
+    if (car != -1) {
+        _f.tyre_pressure = chassis[cars[car].team][cars[car].seat].tyre_pressure;
+        if (_f.tyre_pressure < -0x5a) {
+            _f.tyre_pressure = 0xb4;
         }
-        if (_f.local_4 < 0) {
-            _f.local_4 = 0;
+        if (_f.tyre_pressure < 0) {
+            _f.tyre_pressure = 0;
         }
-        if (_f.local_4 < 0x5a) {
+        if (_f.tyre_pressure < 0x5a) {
             if (rand() * 3 / 0x7fff == 0) {
-                _f.local_8--;
+                _f.result--;
             }
         }
         else {
-            if (_f.local_4 > 0x5a && rand() * 3 / 0x7fff == 0) {
-                _f.local_8++;
+            if (_f.tyre_pressure > 0x5a && rand() * 3 / 0x7fff == 0) {
+                _f.result++;
             }
         }
     }
-    return _f.local_8;
+    return _f.result;
 }

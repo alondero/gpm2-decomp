@@ -15,8 +15,8 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00506b90(unsigned int param_1, unsigned int param_2, unsigned int *param_3, int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int FUN_00506b90(unsigned int a, unsigned int flags, unsigned int *param_3, int param_4);
 int close_notice(void);
 int strcpy();
 

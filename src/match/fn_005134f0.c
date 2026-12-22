@@ -12,19 +12,19 @@ int FUN_0050bb50();
 
 int FUN_005134f0(int player, int slot)
 {
-    int pp;
+    int other_seat;
     int mm;
 
     mm = player * 3 + slot;
-    pp = FUN_0050bb50(player, slot);
+    other_seat = FUN_0050bb50(player, slot);
     if (network_mode != 0 && network_player != 0) {
         return DAT_0054e124[slot];
         goto ret1;
     }
     if (session_started != 0 || session_type != 5) {
         if (session_type < 5) {
-            if (pp + 0 != slot) {
-                if (cars[player * 3 + pp].state == 0x8d) {
+            if (other_seat + 0 != slot) {
+                if (cars[player * 3 + other_seat].state == 0x8d) {
                     goto ret1;
                 }
             }

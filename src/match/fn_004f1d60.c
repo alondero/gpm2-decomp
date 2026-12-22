@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f1d60.
 
-unsigned int FUN_004f1d60(unsigned int param_1, int param_2, unsigned int param_3)
+unsigned int discounted_price(unsigned int price, int discount, unsigned int step)
 {
-    param_1 = (100 - param_2) * param_1;
-    param_1 = param_1 / 100;
-    if ((1 < param_3) && ((param_1 / param_3) * param_3 != param_1)) {
-        param_1 = (param_1 / param_3 + 1) * param_3;
+    price = (100 - discount) * price;
+    price = price / 100;
+    if ((1 < step) && ((price / step) * step != price)) {
+        price = (price / step + 1) * step;
     }
-    return param_1;
+    return price;
 }

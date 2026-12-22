@@ -11,7 +11,7 @@ extern unsigned char DAT_007180f0;
 int load_team_logo(void);
 int FUN_00430f10(void);
 int FUN_0043cad0(void);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int team, unsigned int seat);
 int FUN_00444910(void);
 int FUN_00447820(void);
 int FUN_00447990(void);

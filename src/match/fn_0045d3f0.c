@@ -36,46 +36,46 @@ extern int _DAT_00645fca;
 extern char s_continue_edy_007179bc[];
 extern char s_tunnel1_wtd_007179b0[];
 extern char s_windbutt_edy_007179cc[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
-int find_designer(int param_1);
-int find_engineer(int param_1);
-int find_mechanic(int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_page(unsigned int param_1);
+int find_designer(int team);
+int find_engineer(int team);
+int find_mechanic(int team);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
 int add_icon_bar(void);
 int FUN_0045c0a0(int param_1);
 int draw_wind_tunnel_page(void);
 int wind_tunnel_page_action(void);
-unsigned char * money_text(unsigned int param_1);
-unsigned int FUN_004c17b0(int param_1, int param_2);
+unsigned char * money_text(unsigned int amount);
+unsigned int take_mechanics_work(int team, int work);
 int sprintf();
 
 void show_wind_tunnel_page(void)
 {
     struct {
-        int vv;
-        int ff;
+        int title;
+        int format;
         HFILE hFile;
         char uVar1;
         char pad[3];
-        char local_cc[200];
+        char text[200];
     } frame;
 
     if (teams[player_team].facility_state[3] != 2) {
         LoadStringA(app_instance, 0x1d24, &text_buffer, 0xff);
-        frame.ff = (int)&text_buffer;
-        sprintf(frame.local_cc, frame.ff, money_text(50000));
+        frame.format = (int)&text_buffer;
+        sprintf(frame.text, frame.format, money_text(50000));
         LoadStringA(app_instance, 0x1d25, &text_buffer, 0xff);
-        frame.vv = (int)&text_buffer;
-        if (show_message(main_window, frame.local_cc, frame.vv, 4) == 7) {
+        frame.title = (int)&text_buffer;
+        if (show_message(main_window, frame.text, frame.title, 4) == 7) {
             return;
         }
     }
-    FUN_004c17b0((int)player_team, 0x32);
+    take_mechanics_work((int)player_team, 0x32);
     frame.uVar1 = current_track.wing_angle;
     current_track.wing_angle = 1;
     _DAT_00645fca = 0;

@@ -12,25 +12,25 @@ extern unsigned int main_window;
 extern unsigned int control_count;
 int no_key_action(void);
 int save_screen(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_0044e9c0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
-int update_race_panel(unsigned int param_1, unsigned int param_2);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int FUN_0044e9c0(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
+int disable_control(int control);
+int update_race_panel(unsigned int mask, unsigned int now);
 int draw_pick_car_on_track_page(void);
 int pick_car_on_track_page_action(void);
 int stop_race_clock(void);
-int redraw_window(int param_1);
-int find_window(int param_1);
-int store_window(int param_1, unsigned int param_2);
+int redraw_window(int window);
+int find_window(int kind);
+int store_window(int window, unsigned int handle);
 int FUN_0050ac70(void);
-unsigned int car_is_running(int param_1);
+unsigned int car_is_running(int car);
 
 void show_pick_car_on_track_page(void)
 {
-    int local_c;
-    int local_8;
+    int car;
+    int x;
 
     race_page_open = 0;
     DAT_0066d3b2 = 1;
@@ -41,13 +41,13 @@ void show_pick_car_on_track_page(void)
     if (((network_mode != 0) && (race_list_owner != 200)) && ((&network_player)[0] != race_list_owner)) {
         disable_control(control_count - 1);
     }
-    for (local_c = 0; local_c < 0x27; local_c = local_c + 1) {
-        if (car_is_running(local_c) != 0) {
-            local_8 = (int)cars[local_c].x;
-            if (local_8 + 0x13 >= 0x280) {
-                local_8 = 0x26d;
+    for (car = 0; car < 0x27; car = car + 1) {
+        if (car_is_running(car) != 0) {
+            x = (int)cars[car].x;
+            if (x + 0x13 >= 0x280) {
+                x = 0x26d;
             }
-            FUN_0044e9c0(local_c, local_8, (int)cars[local_c].y, 0x12, 0xd);
+            FUN_0044e9c0(car, x, (int)cars[car].y, 0x12, 0xd);
         }
     }
     show_page(0);

@@ -20,7 +20,7 @@ extern char s_packet_bin____d_0071be18[];
 extern char s_packet_bin____d__done__d_0071bdfc[];
 char FUN_00508590(char param_1);
 int FUN_00509060(unsigned char param_1, int param_2);
-int log_network_text(LPARAM param_1);
+int log_network_text(LPARAM lparam);
 int memmove();
 int sprintf();
 

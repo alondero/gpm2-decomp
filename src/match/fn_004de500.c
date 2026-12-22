@@ -8,20 +8,20 @@
 extern int unused_0;
 extern unsigned char mail_count;
 
-int FUN_004de500(int param_1, int param_2)
+int FUN_004de500(int team, int kind)
 {
-    int iVar1;
-    int local_c;
-    int local_8;
+    int message;
+    int this_count;
+    int count;
 
-    local_8 = 0;
-    local_c = 0;
-    while (local_c < *(short *)(&mail_count + param_1 * 2)) {
-        iVar1 = local_c;
-        local_c = local_c + 1;
-        if (mail[param_1][iVar1].kind == param_2) {
-            local_8 = local_8 + 1;
+    count = 0;
+    this_count = 0;
+    while (this_count < *(short *)(&mail_count + team * 2)) {
+        message = this_count;
+        this_count = this_count + 1;
+        if (mail[team][message].kind == kind) {
+            count = count + 1;
         }
     }
-    return local_8;
+    return count;
 }

@@ -16,47 +16,47 @@ extern int page_subject;
 extern int app_instance;
 extern unsigned char DAT_00717674;
 extern unsigned char DAT_00717678;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-char * trim_name(char *param_1, char *param_2);
-int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+char * trim_name(char *name, char *trimmed);
+int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 
 void draw_engine_terms_panel(void)
 {
-    int iVar1;
-    int local_e8;
+    int text_4;
+    int x;
     unsigned int uVar1;
-    int ff;
-    int cc;
-    int ss;
+    int text_5;
+    int text_8;
+    int format_2;
     int cccc;
-    char local_e4 [132];
-    unsigned char local_60 [92];
+    char text [132];
+    unsigned char trimmed_2 [92];
 
     uVar1 = 0;
     LoadStringA(app_instance, 0x2222, &text_buffer, 0xff);
     cccc = (int)&text_buffer;
-    sprintf(local_e4, cccc, trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, local_60));
-    draw_panel_text(local_e4, 0x14, 0x1e, 0, 100);
+    sprintf(text, cccc, trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, trimmed_2));
+    draw_panel_text(text, 0x14, 0x1e, 0, 100);
     if (engines[page_subject].price == 0) {
         LoadStringA(app_instance, 0x2223, &text_buffer, 0xff);
-        iVar1 = (int)&text_buffer;
-        draw_panel_text(iVar1, 0x14, 0x3c, 0, 0xdc);
+        text_4 = (int)&text_buffer;
+        draw_panel_text(text_4, 0x14, 0x3c, 0, 0xdc);
     }
     else {
         LoadStringA(app_instance, 0x2224, &text_buffer, 0xff);
-        ff = (int)&text_buffer;
-        draw_panel_text(ff, 0x14, 0x3c, 0, 0xdc);
+        text_5 = (int)&text_buffer;
+        draw_panel_text(text_5, 0x14, 0x3c, 0, 0xdc);
         LoadStringA(app_instance, 0x2225, &text_buffer, 0xff);
-        ss = (int)&text_buffer;
-        sprintf(local_e4, ss, (unsigned int)currency_glyph);
-        local_e8 = draw_panel_text(local_e4, 0x14, 0x4b, 0, 0xdc);
+        format_2 = (int)&text_buffer;
+        sprintf(text, format_2, (unsigned int)currency_glyph);
+        x = draw_panel_text(text, 0x14, 0x4b, 0, 0xdc);
         text_colour = 0xb;
-        local_e8 = draw_money(&DAT_00717674, engines[page_subject].price, local_e8,
+        x = draw_money(&DAT_00717674, engines[page_subject].price, x,
             panel_y + 0x4b, 0);
-        draw_panel_text(&DAT_00717678, local_e8, 0x4b, 0, 0xdc);
+        draw_panel_text(&DAT_00717678, x, 0x4b, 0, 0xdc);
         LoadStringA(app_instance, 0x2226, &text_buffer, 0xff);
-        cc = (int)&text_buffer;
-        draw_panel_text(cc, 0x14, 0x6e, 0, 0xdc);
+        text_8 = (int)&text_buffer;
+        draw_panel_text(text_8, 0x14, 0x6e, 0, 0xdc);
     }
 }

@@ -8,23 +8,23 @@ extern unsigned int DAT_006b7430;
 void FUN_0047e7f0(void)
 {
     struct {
-        int local_18;
-        int local_14;
-        int local_10;
+        int i;
+        int j;
+        int k;
         unsigned int uVar1;
         int local_8;
     } s;
 
     s.local_8 = 0x19;
-    for (s.local_10 = 0; s.local_10 < 0x1a; s.local_10 = s.local_10 + 1) {
-        (&DAT_006b7430)[s.local_10] = s.local_10;
+    for (s.k = 0; s.k < 0x1a; s.k = s.k + 1) {
+        (&DAT_006b7430)[s.k] = s.k;
     }
-    for (s.local_14 = 4; s.local_14 >= 0; s.local_14 = s.local_14 - 1) {
-        for (s.local_10 = 0x19; s.local_10 >= 0; s.local_10 = s.local_10 - 1) {
-            if (*(short *)(&DAT_006b2e40 + (&DAT_006b7430)[s.local_10] * 0x1a) == s.local_14) {
-                s.uVar1 = (&DAT_006b7430)[s.local_10];
-                for (s.local_18 = s.local_10 + 1; s.local_8 >= (s.local_18 + 0); s.local_18 = s.local_18 + 1) {
-                    (&DAT_006b742c)[s.local_18] = (&DAT_006b7430)[s.local_18];
+    for (s.j = 4; s.j >= 0; s.j = s.j - 1) {
+        for (s.k = 0x19; s.k >= 0; s.k = s.k - 1) {
+            if (*(short *)(&DAT_006b2e40 + (&DAT_006b7430)[s.k] * 0x1a) == s.j) {
+                s.uVar1 = (&DAT_006b7430)[s.k];
+                for (s.i = s.k + 1; s.local_8 >= (s.i + 0); s.i = s.i + 1) {
+                    (&DAT_006b742c)[s.i] = (&DAT_006b7430)[s.i];
                 }
                 (&DAT_006b7430)[s.local_8] = s.uVar1;
                 s.local_8 = s.local_8 - 1;

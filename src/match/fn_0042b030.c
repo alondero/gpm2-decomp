@@ -3,18 +3,18 @@
 
 #include "team.h"
 
-void FUN_0042b030(unsigned int param_1, int *param_2, int *param_3)
+void FUN_0042b030(unsigned int person, int *param_2, int *param_3)
 {
-    int local_c;
-    int local_8;
+    int other_team;
+    int i;
 
-    for (local_c = 0, local_8 = 0; local_c < 0xd; local_c = local_c + 1) {
-        if (teams[local_c].control != 2) {
-            for (local_8 = 0; local_8 < 3; local_8 = local_8 + 1) {
-                if ((teams[local_c].contracts[local_8 + 4].is_signed != 0) &&
-                    (teams[local_c].contracts[local_8 + 4].person == param_1)) {
-                    *param_2 = local_c;
-                    *param_3 = local_8;
+    for (other_team = 0, i = 0; other_team < 0xd; other_team = other_team + 1) {
+        if (teams[other_team].control != 2) {
+            for (i = 0; i < 3; i = i + 1) {
+                if ((teams[other_team].contracts[i + 4].is_signed != 0) &&
+                    (teams[other_team].contracts[i + 4].person == person)) {
+                    *param_2 = other_team;
+                    *param_3 = i;
                 }
             }
         }

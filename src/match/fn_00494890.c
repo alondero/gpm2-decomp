@@ -13,138 +13,138 @@ extern unsigned char session_type;
 extern short DAT_006811a0;
 int rand();
 
-int FUN_00494890(int param_1)
+int FUN_00494890(int car)
 {
-    int mm;
-    int ww;
-    int tt;
-    unsigned short *jj;
+    int speed_2;
+    int team;
+    int the_car;
+    unsigned short *part_index;
     int pp;
 
-    ww = (int)cars[param_1].team;
-    jj = (unsigned short *)(chassis[ww][(unsigned int)cars[param_1].seat].part);
+    team = (int)cars[car].team;
+    part_index = (unsigned short *)(chassis[team][(unsigned int)cars[car].seat].part);
     if (session_type == 5) {
-        if ((cars[param_1].lap < 1) &&
-            (5 < cars[param_1].position)) {
-            if (4000 < cars[param_1].speed) {
-                cars[param_1].speed = 4000;
-                return (int)cars[param_1].speed;
+        if ((cars[car].lap < 1) &&
+            (5 < cars[car].position)) {
+            if (4000 < cars[car].speed) {
+                cars[car].speed = 4000;
+                return (int)cars[car].speed;
             }
         }
-        else if ((cars[param_1].lap == 1) &&
-            ((int)cars[param_1].track_position <
-            cars[param_1].position * 0x32 + 700)) {
-            cars[param_1].speed =
-                10000 - cars[param_1].position * 100;
-            return (int)cars[param_1].speed;
+        else if ((cars[car].lap == 1) &&
+            ((int)cars[car].track_position <
+            cars[car].position * 0x32 + 700)) {
+            cars[car].speed =
+                10000 - cars[car].position * 100;
+            return (int)cars[car].speed;
         }
     }
     else if (session_type == 4) {
-        if ((cars[param_1].laps_since_pit == 0) ||
-            (cars[param_1].track_position < 700)) {
-            mm = 10000 - cars[param_1].position * 300;
+        if ((cars[car].laps_since_pit == 0) ||
+            (cars[car].track_position < 700)) {
+            speed_2 = 10000 - cars[car].position * 300;
         }
         else {
-            mm = 7000;
+            speed_2 = 7000;
         }
-        if ((0 < cars[param_1].grid_slot) &&
-            ((cars[param_1].laps_since_pit == 0 ||
-            (cars[param_1].track_position < 1000)))) {
+        if ((0 < cars[car].grid_slot) &&
+            ((cars[car].laps_since_pit == 0 ||
+            (cars[car].track_position < 1000)))) {
             pp = 1;
             if ((DAT_0054dfb0 != 0) &&
-                (cars[param_1].grid_slot - 1 ==
+                (cars[car].grid_slot - 1 ==
                 (int)cars[DAT_0054e134].grid_slot)) {
                 pp = 2;
             }
-            if (!(0 < (int)cars[param_1].grid_slot - pp)) {
+            if (!(0 < (int)cars[car].grid_slot - pp)) {
             }
             else {
-                for (tt = 0; tt < 0x26; tt = tt + 1) {
-                    if ((int)cars[param_1].grid_slot - pp ==
-                        (int)cars[tt].grid_slot) break;
+                for (the_car = 0; the_car < 0x26; the_car = the_car + 1) {
+                    if ((int)cars[car].grid_slot - pp ==
+                        (int)cars[the_car].grid_slot) break;
                 }
-                if (8 < cars[tt].status) {
+                if (8 < cars[the_car].status) {
                     pp = pp + 1;
-                    if (!(0 < (int)cars[param_1].grid_slot - pp)) goto LAB_00494e88;
-                    for (tt = 0; tt < 0x26; tt = tt + 1) {
-                        if ((int)cars[param_1].grid_slot - pp ==
-                            (int)cars[tt].grid_slot) break;
+                    if (!(0 < (int)cars[car].grid_slot - pp)) goto LAB_00494e88;
+                    for (the_car = 0; the_car < 0x26; the_car = the_car + 1) {
+                        if ((int)cars[car].grid_slot - pp ==
+                            (int)cars[the_car].grid_slot) break;
                     }
                 }
-                if (((&DAT_00645de0)[tt] == 0) && (tt < 0x26)) {
-                    if (cars[tt].laps_since_pit ==
-                        cars[param_1].laps_since_pit) {
-                        if ((int)cars[tt].track_position <=
-                            cars[param_1].track_position + 0x30) {
-                            mm = 0;
+                if (((&DAT_00645de0)[the_car] == 0) && (the_car < 0x26)) {
+                    if (cars[the_car].laps_since_pit ==
+                        cars[car].laps_since_pit) {
+                        if ((int)cars[the_car].track_position <=
+                            cars[car].track_position + 0x30) {
+                            speed_2 = 0;
                         }
                     }
-                    else if (cars[tt].laps_since_pit <
-                        cars[param_1].laps_since_pit) {
-                        mm = 0;
+                    else if (cars[the_car].laps_since_pit <
+                        cars[car].laps_since_pit) {
+                        speed_2 = 0;
                     }
-                    else if ((int)cars[tt].track_position + DAT_006811a0 * 2 <=
-                        cars[param_1].track_position + 0x30) {
-                        mm = 0;
+                    else if ((int)cars[the_car].track_position + DAT_006811a0 * 2 <=
+                        cars[car].track_position + 0x30) {
+                        speed_2 = 0;
                     }
                 }
             }
         }
     LAB_00494e88:
-        cars[param_1].speed = mm;
-        return (int)cars[param_1].speed;
+        cars[car].speed = speed_2;
+        return (int)cars[car].speed;
     }
-    mm = (int)cars[param_1].speed;
-    if ((cars[param_1].gear == 0) &&
-        ((jj[10] & 2) != 0)) {
-        mm += (int)((unsigned int)teams[ww].line_progress[1] * 100 + 500);
+    speed_2 = (int)cars[car].speed;
+    if ((cars[car].gear == 0) &&
+        ((part_index[10] & 2) != 0)) {
+        speed_2 += (int)((unsigned int)teams[team].line_progress[1] * 100 + 500);
     }
-    mm += cars[param_1].score;
-    if ((session_type == 5) && (cars[param_1].laps_since_pit < 1)) {
-        mm -= 0x514;
+    speed_2 += cars[car].score;
+    if ((session_type == 5) && (cars[car].laps_since_pit < 1)) {
+        speed_2 -= 0x514;
     }
-    if ((session_type == 5) && (cars[param_1].laps_since_pit == 1)) {
-        mm -= 800;
+    if ((session_type == 5) && (cars[car].laps_since_pit == 1)) {
+        speed_2 -= 800;
     }
-    if (((session_type == 5) && (cars[param_1].laps_since_pit == 2)) &&
-        (2 < cars[param_1].lap)) {
-        mm -= 400;
+    if (((session_type == 5) && (cars[car].laps_since_pit == 2)) &&
+        (2 < cars[car].lap)) {
+        speed_2 -= 400;
     }
-    if (cars[param_1].braking == 1) {
-        switch((char)drivers[cars[param_1].driver].quickness) {
+    if (cars[car].braking == 1) {
+        switch((char)drivers[cars[car].driver].quickness) {
         case 0:
-            mm -= 1000;
+            speed_2 -= 1000;
             break;
         case 1:
-            mm -= 500;
+            speed_2 -= 500;
             break;
         case 2:
-            mm -= 200;
+            speed_2 -= 200;
             break;
         case 3:
-            mm -= 100;
+            speed_2 -= 100;
             break;
         default:
             break;
         }
     }
-    if ((1 < cars[param_1].lap) &&
-        ((cars[param_1].lane_marker == 0x71 ||
-        (cars[param_1].lane_marker == 0x72)))) {
-        mm += (char)drivers[cars[param_1].driver].overtaking * 100;
+    if ((1 < cars[car].lap) &&
+        ((cars[car].lane_marker == 0x71 ||
+        (cars[car].lane_marker == 0x72)))) {
+        speed_2 += (char)drivers[cars[car].driver].overtaking * 100;
     }
-    if (((char)drivers[cars[param_1].driver].morale == 0) &&
-        (1 < cars[param_1].lap)) {
-        mm -= 500;
+    if (((char)drivers[cars[car].driver].morale == 0) &&
+        (1 < cars[car].lap)) {
+        speed_2 -= 500;
     }
-    if (cars[param_1].orders == 4) {
-        mm += 500;
-        if ((((rand() * 1000) / 0x7fff) == 0) && (cars[param_1].pit_wish < 2)) {
-            cars[param_1].pit_wish = 2;
+    if (cars[car].orders == 4) {
+        speed_2 += 500;
+        if ((((rand() * 1000) / 0x7fff) == 0) && (cars[car].pit_wish < 2)) {
+            cars[car].pit_wish = 2;
         }
     }
-    if (mm < 3000) {
-        mm = 4000;
+    if (speed_2 < 3000) {
+        speed_2 = 4000;
     }
-    return mm;
+    return speed_2;
 }

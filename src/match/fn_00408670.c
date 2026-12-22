@@ -14,19 +14,19 @@ void FUN_00408670(void)
 {
     struct {
         HFILE hFile;
-        int local_f2c;
+        int i;
         HFILE hFile_00;
-        char local_f24[32];
-        CHAR local_f04[3840];
+        char name[32];
+        CHAR buffer[3840];
     } s;
 
-    s.local_f2c = 0;
+    s.i = 0;
     s.hFile = _lopen(s_resulcar_edy_00715348, 0);
-    for (; s.local_f2c < 0x10; s.local_f2c = s.local_f2c + 1) {
-        _lread(s.hFile, s.local_f04, 0xf00);
-        sprintf(s.local_f24, s_tc_rc_d_edy_00715358, s.local_f2c);
-        s.hFile_00 = _lcreat(s.local_f24, 0);
-        _lwrite(s.hFile_00, s.local_f04, 0xf00);
+    for (; s.i < 0x10; s.i = s.i + 1) {
+        _lread(s.hFile, s.buffer, 0xf00);
+        sprintf(s.name, s_tc_rc_d_edy_00715358, s.i);
+        s.hFile_00 = _lcreat(s.name, 0);
+        _lwrite(s.hFile_00, s.buffer, 0xf00);
         _lclose(s.hFile_00);
     }
     _lclose(s.hFile);

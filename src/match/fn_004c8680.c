@@ -13,10 +13,10 @@ extern short race_index;
 extern unsigned char DAT_006b4794;
 extern unsigned char DAT_006b47f4;
 extern unsigned char part_count;
-unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
-void add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3, ...);
-int newest_part(int param_1, int param_2);
-void add_news(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+void add_event(unsigned char kind, unsigned char team, unsigned char next, ...);
+int newest_part(int team, int component);
+void add_news(unsigned int story, unsigned int param_2, unsigned int param_3);
 int rand();
 
 void FUN_004c8680(int param_1)

@@ -41,7 +41,7 @@ void FUN_004d6ed0(void)
         char local_34[4];
         int local_30;
         double local_2c;
-        int local_24;
+        int screen;
         double local_20;
         char local_18[4];
         int local_14;
@@ -51,7 +51,7 @@ void FUN_004d6ed0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_24 = framebuffer;
+    _f.screen = framebuffer;
     return;
     *(int *)_f.local_18 = 0;
     _f.local_14 = 0x40740000;
@@ -88,7 +88,7 @@ void FUN_004d6ed0(void)
                 else {
                     _f.local_70 = (int)_f.local_2c * 0x280;
                     _f.local_70 += (int)_f.local_8;
-                    *(char *)(_f.local_70 * 1 + _f.local_24) = *(char *)(_f.local_7c + saved_screen);
+                    *(char *)(_f.local_70 * 1 + _f.screen) = *(char *)(_f.local_7c + saved_screen);
                 }
                 _f.local_7c++;
             }

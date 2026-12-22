@@ -12,14 +12,14 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern unsigned char *country_names;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_page_background(char param_1);
-int FUN_004428c0(unsigned int param_1);
-unsigned int FUN_00442a60(int param_1, unsigned int param_2);
-int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
-char * trim_name(char *param_1, char *param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_page_background(char background);
+int FUN_004428c0(unsigned int redraw);
+unsigned int FUN_00442a60(int team, unsigned int home_circuit);
+int draw_box(int x, int y, int width, int height, int style);
+char * trim_name(char *name, char *trimmed);
 
 void draw_choose_circuit_page(void)
 {

@@ -8,11 +8,11 @@ extern short race_index;
 
 int FUN_004568d0(int param_1)
 {
-    int iVar1;
+    int laps;
 
-    iVar1 = tracks[(short)(&season_tracks)[race_index]].laps;
-    iVar1 = iVar1 + 1;
-    iVar1 = iVar1 * param_1;
-    iVar1 = iVar1 / 100;
-    return iVar1;
+    laps = tracks[(short)(&season_tracks)[race_index]].laps;
+    laps = laps + 1;
+    laps = laps * param_1;
+    laps = laps / 100;
+    return laps;
 }

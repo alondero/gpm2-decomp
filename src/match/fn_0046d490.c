@@ -14,10 +14,10 @@ extern unsigned int page_choice_2;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int find_control(int param_1);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_box(int x, int y, int width, int height, int style);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int find_control(int value);
 
 void FUN_0046d490(int param_1, int param_2)
 {

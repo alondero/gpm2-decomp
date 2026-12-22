@@ -3,7 +3,7 @@
 
 int FUN_00531b70();
 
-void FUN_00531b40(int a1, int a2, int a3, int a4, int a5)
+void FUN_00531b40(int target, int handle, int first, int second, int flags)
 {
-    FUN_00531b70(0, a1, a2, a3, a4, a5);
+    FUN_00531b70(0, target, handle, first, second, flags);
 }

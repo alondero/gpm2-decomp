@@ -6,7 +6,7 @@
 
 #include "team.h"
 
-void FUN_0046edc0(int param_1, int param_2, int param_3)
+void FUN_0046edc0(int team, int param_2, int param_3)
 {
-    teams[param_1].field_e48[(&param_3)[0]][param_2] = 0;
+    teams[team].field_e48[(&param_3)[0]][param_2] = 0;
 }

@@ -36,13 +36,13 @@ extern int active_control;
 extern char DAT_0071b5f8;
 extern char DAT_0071b5fc;
 extern int _DAT_00589fe4;
-int start_page_timer(int a1, int a2);
-int load_helmet(int param_1);
-int show_drop_down_panel(int param_1, unsigned char param_2, unsigned int param_3);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(int a1);
-int draw_control(int param_1, unsigned int param_2);
-int show_car_report_page(int param_1);
+int start_page_timer(int callback, int rate);
+int load_helmet(int driver);
+int show_drop_down_panel(int control, unsigned char param_2, unsigned int param_3);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(int flags);
+int draw_control(int control, unsigned int flags);
+int show_car_report_page(int value);
 int load_car_setup_page(void);
 int FUN_004f9db0(int param_1);
 int FUN_004faa90(void);
@@ -59,12 +59,12 @@ int sprintf();
 
 void testing_page_action(void)
 {
-    int ff;
-    int ss;
+    int the_title;
+    int text;
     struct {
         int iVar3;
         int sVar1;
-        unsigned int uVar2;
+        unsigned int entered;
     } s;
 
     page_context = 7;
@@ -96,10 +96,10 @@ void testing_page_action(void)
         }
         else {
             LoadStringA(app_instance, 0x2733, &title_buffer, 0xff);
-            ff = (int)&title_buffer;
+            the_title = (int)&title_buffer;
             LoadStringA(app_instance, 0x2732, &text_buffer, 0xff);
-            ss = (int)&text_buffer;
-            show_message(main_window, ss, ff, 0);
+            text = (int)&text_buffer;
+            show_message(main_window, text, the_title, 0);
         }
         break;
     case 8:
@@ -132,17 +132,17 @@ void testing_page_action(void)
         }
         break;
     case 9:
-        s.uVar2 = atoi(&page_text + 0x1c2);
+        s.entered = atoi(&page_text + 0x1c2);
         break;
     case 10:
-        s.uVar2 = atoi(&page_text + 0x1c2);
-        sprintf(&page_text + 0x1c2, &DAT_0071b5f8, s.uVar2 + 1);
+        s.entered = atoi(&page_text + 0x1c2);
+        sprintf(&page_text + 0x1c2, &DAT_0071b5f8, s.entered + 1);
         draw_control(9, 0);
         break;
     case 0xb:
-        s.uVar2 = atoi(&page_text + 0x1c2);
-        if (1 < (int)s.uVar2) {
-            sprintf(&page_text + 0x1c2, &DAT_0071b5fc, s.uVar2 - 1);
+        s.entered = atoi(&page_text + 0x1c2);
+        if (1 < (int)s.entered) {
+            sprintf(&page_text + 0x1c2, &DAT_0071b5fc, s.entered - 1);
             draw_control(9, 0);
         }
         break;

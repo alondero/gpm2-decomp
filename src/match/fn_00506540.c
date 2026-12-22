@@ -14,12 +14,12 @@ int strlen();
 int strcat();
 void send_packet();
 void activate_window();
-__declspec(dllimport) int __stdcall SendMessageA(int window, int message, int wparam, int lparam);
+__declspec(dllimport) int __stdcall SendMessageA(int handle, int message, int wparam, int lparam);
 __declspec(dllimport) int __stdcall MessageBeep(int type);
 
 void FUN_00506540(void)
 {
-    int ii;
+    int target;
     struct rest {
         int len;
         char temp[200];
@@ -32,9 +32,9 @@ void FUN_00506540(void)
     f.len += SendMessageA(DAT_0057b2da, 0xc4, 0, (int)f.temp);
     strcat(f.buf, f.temp);
     f.buf[f.len] = 0;
-    for (ii = 0; !(ii >= network_players[0]); ii++) {
-        if (ii == network_player[0] || ((1 << ii) & DAT_0071b970) != 0) {
-            send_packet(0, 1, ii, 0, (int)f.buf);
+    for (target = 0; !(target >= network_players[0]); target++) {
+        if (target == network_player[0] || ((1 << target) & DAT_0071b970) != 0) {
+            send_packet(0, 1, target, 0, (int)f.buf);
         }
     }
     if (DAT_0071b968 != 0) {

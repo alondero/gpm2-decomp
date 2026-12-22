@@ -3,9 +3,9 @@
 
 #include "team.h"
 
-int FUN_004c1760(int param_1, int param_2)
+int mechanics_have_work(int team, int work)
 {
-    if (teams[param_1].mechanics.available >= param_2) {
+    if (teams[team].mechanics.available >= work) {
         return 1;
     } else {
         return 0;

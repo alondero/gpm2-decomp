@@ -10,8 +10,8 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-int close_panel(unsigned char param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int close_panel(unsigned char flags);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_race_results_page(void);
 
 void FUN_004e85a0(void)

@@ -38,9 +38,9 @@ int __stdcall DdeCreateStringHandleA(int, int, int);
 int __stdcall DdeFreeStringHandle(int, int);
 int __stdcall DdeInitializeA(int, int, int, int);
 int __stdcall DdeNameService(int, int, int, int);
-int set_cursor(int param_1);
+int set_cursor(int cursor_id);
 HDDEDATA FUN_00534030();
-int FUN_00534e70(int param_1, char *param_2, int param_3, int param_4);
+int FUN_00534e70(int handle, char *param_2, int param_3, int param_4);
 int FUN_00535c10(int instance);
 int FUN_00536d70();
 

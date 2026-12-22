@@ -22,7 +22,7 @@ extern char s_Grand_Prix_Manager_2_00715030[];
 extern char s__defaults_gcf_0071708c[];
 extern char s_c__mps_gpm2_0071706c[];
 extern char s_gptmp__tm_00717048[];
-int close_panel(int param_1);
+int close_panel(int flags);
 int show_main_page(void);
 int load_team_logo();
 int FUN_00430b50(void);
@@ -35,8 +35,8 @@ int show_swap_drivers_panel(void);
 unsigned int show_time_control_panel(void);
 int start_time_limit(void);
 int show_customise_drivers_panel(void);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int save_or_load(int param_1, char *param_2);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int save_or_load(int mode, char *name);
 int strcat();
 
 void customise_game_panel_action(void)
@@ -46,7 +46,7 @@ void customise_game_panel_action(void)
         char * text3;
         char * text2;
         char * text1;
-        CHAR local_cc [200];
+        CHAR name [200];
     } _f;
 #pragma pack(pop)
 
@@ -108,10 +108,10 @@ void customise_game_panel_action(void)
         break;
     case 0xb:
         GetPrivateProfileStringA
-            (s_GPM_PATHS_00717080, &DAT_00717078, s_c__mps_gpm2_0071706c, _f.local_cc, 200,
+            (s_GPM_PATHS_00717080, &DAT_00717078, s_c__mps_gpm2_0071706c, _f.name, 200,
             s_GPM2MICP_INI_0071705c);
-        strcat(_f.local_cc, s__defaults_gcf_0071708c);
-        if (save_or_load(0x10, _f.local_cc) == 0) {
+        strcat(_f.name, s__defaults_gcf_0071708c);
+        if (save_or_load(0x10, _f.name) == 0) {
             LoadStringA(app_instance, 0x3bad, &text_buffer, 0xff);
             _f.text3 = &text_buffer;
             show_message(main_window, _f.text3, s_Grand_Prix_Manager_2_00715030, 0);

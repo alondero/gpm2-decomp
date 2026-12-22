@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x004d0090.
 
 extern short player_team;
-int FUN_004cff40(int param_1, int param_2);
+int chassis_cost(int team, int seat);
 
 int FUN_004d0090(unsigned int param_1, int param_2)
 {
-    int local_c;
-    int local_8;
+    int seat;
+    int result;
 
-    local_8 = 0;
-    for (local_c = 0; (&local_c)[0] < param_2; local_c++) {
-        local_8 = local_8 + (FUN_004cff40((int)player_team, local_c) - FUN_004cff40((int)player_team, 10));
+    result = 0;
+    for (seat = 0; (&seat)[0] < param_2; seat++) {
+        result = result + (chassis_cost((int)player_team, seat) - chassis_cost((int)player_team, 10));
     }
-    return local_8;
+    return result;
 }

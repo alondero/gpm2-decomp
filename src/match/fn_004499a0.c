@@ -12,30 +12,30 @@ extern int panel_x;
 extern int app_instance;
 extern int panel_flags;
 extern short _DAT_00716256;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_hotspot_key(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
+int show_panel(unsigned char flags);
 int draw_difficulty_panel(void);
 int difficulty_panel_action(void);
-int add_customise_buttons(unsigned char param_1);
+int add_customise_buttons(unsigned char buttons);
 
 void show_difficulty_panel(unsigned int param_1)
 {
-    int iVar1;
+    int title;
 
-    int local_8;
+    int value_2;
 
     DAT_006973e0 = param_1;
     page_choice_1 = (int)_DAT_00716256;
     LoadStringA(app_instance, 0x3b0f, &text_buffer, 0xff);
-    iVar1 = (int)&text_buffer;
-    open_panel(iVar1, 0x118, 0x140, 0, draw_difficulty_panel, difficulty_panel_action);
+    title = (int)&text_buffer;
+    open_panel(title, 0x118, 0x140, 0, draw_difficulty_panel, difficulty_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0x22;
     panel_y = 0x53;
     add_customise_buttons(2);
-    for (local_8 = 0; local_8 < 5; local_8 = local_8 + 1) {
-        add_panel_hotspot_key(local_8, 0, local_8 * 0x20 + 0x1e, 0xc0, 0x1c, local_8 + 0x31);
+    for (value_2 = 0; value_2 < 5; value_2 = value_2 + 1) {
+        add_panel_hotspot_key(value_2, 0, value_2 * 0x20 + 0x1e, 0xc0, 0x1c, value_2 + 0x31);
     }
     add_panel_hotspot_key(10, 0, 0, 1, 1, 0x4009);
     show_panel(0);

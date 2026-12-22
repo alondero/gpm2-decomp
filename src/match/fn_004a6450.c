@@ -8,7 +8,7 @@ int sprintf();
 int strcpy();
 int strlen();
 
-void format_money(char param_1, char *param_2, char *param_3, unsigned int param_4)
+void format_money(char currency, char *text, char *prefix, unsigned int amount)
 {
     struct {
         unsigned char len;
@@ -29,7 +29,7 @@ void format_money(char param_1, char *param_2, char *param_3, unsigned int param
 
     s.scan = memchr(s.buf, 0, 100);
     s.zero = 0;
-    sprintf(s.buf, &DAT_00718b64, param_4);
+    sprintf(s.buf, &DAT_00718b64, amount);
     s.len = (unsigned char)strlen(s.buf);
     s.count = (unsigned char)((s.len - 1) / 3);
     if (0 < s.count) {
@@ -45,10 +45,10 @@ void format_money(char param_1, char *param_2, char *param_3, unsigned int param
             s.buf[(unsigned int)(s.len + 0) + (unsigned int)s.count] = ',';
         }
     }
-    if (*param_3 == '~') {
-        strcpy(param_2, s.buf);
+    if (*prefix == '~') {
+        strcpy(text, s.buf);
     }
     else {
-        sprintf(param_2, s__s_c_s_00718b68, param_3, (int)param_1, s.buf);
+        sprintf(text, s__s_c_s_00718b68, prefix, (int)currency, s.buf);
     }
 }

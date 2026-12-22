@@ -4,19 +4,19 @@
 #include "engine.h"
 #include "team.h"
 
-int book_payment(unsigned int param_1, int param_2, int param_3);
-int FUN_004d1570(int param_1);
+int book_payment(unsigned int team, int item, int amount);
+int FUN_004d1570(int team);
 
-void FUN_004c0fd0(int param_1, int param_2)
+void FUN_004c0fd0(int team, int engine)
 {
-    teams[param_1].older_engine = teams[param_1].previous_engine;
-    teams[param_1].previous_engine = teams[param_1].engine;
-    teams[param_1].engine = (unsigned char)param_2;
-    teams[param_1].engine_races_left = 0x10;
-    teams[param_1].engine_seasons = 1;
-    teams[param_1].field_006 = 3;
-    if (teams[param_1].engine != teams[param_1].previous_engine) {
-        FUN_004d1570(param_1);
+    teams[team].older_engine = teams[team].previous_engine;
+    teams[team].previous_engine = teams[team].engine;
+    teams[team].engine = (unsigned char)engine;
+    teams[team].engine_races_left = 0x10;
+    teams[team].engine_seasons = 1;
+    teams[team].field_006 = 3;
+    if (teams[team].engine != teams[team].previous_engine) {
+        FUN_004d1570(team);
     }
-    book_payment(param_1, 0x10, engines[param_2].price * 3);
+    book_payment(team, 0x10, engines[engine].price * 3);
 }

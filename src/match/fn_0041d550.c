@@ -16,26 +16,26 @@ int FUN_00412b30(void);
 int FUN_0041b640(void);
 int FUN_0041dcd0(unsigned char param_1);
 int FUN_0041e2a0(void);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int atol();
 int sprintf();
 
 void FUN_0041d550(int param_1)
 {
-    int local_8;
+    int i;
 
-    local_8 = 1;
+    i = 1;
     switch(staff_kind) {
     case 4:
         if (param_1 != 0) {
-            for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
-                *(long *)(&DAT_006b3d56 + (5 - local_8) * 4 + page_subject * 0x4c) = atol(&page_text + local_8 * 0x32);
+            for (i = 1; i < 6; i = i + 1) {
+                *(long *)(&DAT_006b3d56 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
             FUN_00412b30();
         }
-        for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
-            sprintf(&page_text + local_8 * 0x32, &DAT_00715de8,
-                *(unsigned int *)(&DAT_006b3d56 + (5 - local_8) * 4 + page_subject * 0x4c));
+        for (i = 1; i < 6; i = i + 1) {
+            sprintf(&page_text + i * 0x32, &DAT_00715de8,
+                *(unsigned int *)(&DAT_006b3d56 + (5 - i) * 4 + page_subject * 0x4c));
         }
         FUN_0041e2a0();
         FUN_0041b640();
@@ -44,14 +44,14 @@ void FUN_0041d550(int param_1)
         break;
     case 5:
         if (param_1 != 0) {
-            for (; local_8 < 6; local_8 = local_8 + 1) {
-                *(long *)(&DAT_006ac506 + (5 - local_8) * 4 + page_subject * 0x4c) = atol(&page_text + local_8 * 0x32);
+            for (; i < 6; i = i + 1) {
+                *(long *)(&DAT_006ac506 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
             FUN_00412b30();
         }
-        for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
-            sprintf(&page_text + local_8 * 0x32, &DAT_00715dec,
-                *(unsigned int *)(&DAT_006ac506 + (5 - local_8) * 4 + page_subject * 0x4c));
+        for (i = 1; i < 6; i = i + 1) {
+            sprintf(&page_text + i * 0x32, &DAT_00715dec,
+                *(unsigned int *)(&DAT_006ac506 + (5 - i) * 4 + page_subject * 0x4c));
         }
         FUN_0041e2a0();
         FUN_0041b640();
@@ -60,14 +60,14 @@ void FUN_0041d550(int param_1)
         break;
     case 6:
         if (param_1 != 0) {
-            for (; local_8 < 6; local_8 = local_8 + 1) {
-                *(long *)(&DAT_006ad176 + (5 - local_8) * 4 + page_subject * 0x4c) = atol(&page_text + local_8 * 0x32);
+            for (; i < 6; i = i + 1) {
+                *(long *)(&DAT_006ad176 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
             FUN_00412b30();
         }
-        for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
-            sprintf(&page_text + local_8 * 0x32, &DAT_00715df0,
-                *(unsigned int *)(&DAT_006ad176 + (5 - local_8) * 4 + page_subject * 0x4c));
+        for (i = 1; i < 6; i = i + 1) {
+            sprintf(&page_text + i * 0x32, &DAT_00715df0,
+                *(unsigned int *)(&DAT_006ad176 + (5 - i) * 4 + page_subject * 0x4c));
         }
         FUN_0041e2a0();
         FUN_0041b640();
@@ -76,14 +76,14 @@ void FUN_0041d550(int param_1)
         break;
     case 7:
         if (param_1 != 0) {
-            for (; local_8 < 6; local_8 = local_8 + 1) {
-                *(long *)(&DAT_0069d268 + (5 - local_8) * 4 + page_subject * 0x4e) = atol(&page_text + local_8 * 0x32);
+            for (; i < 6; i = i + 1) {
+                *(long *)(&DAT_0069d268 + (5 - i) * 4 + page_subject * 0x4e) = atol(&page_text + i * 0x32);
             }
             FUN_00412b30();
         }
-        for (local_8 = 1; local_8 < 6; local_8 = local_8 + 1) {
-            sprintf(&page_text + local_8 * 0x32, &DAT_00715df4,
-                *(unsigned int *)(&DAT_0069d268 + (5 - local_8) * 4 + page_subject * 0x4e));
+        for (i = 1; i < 6; i = i + 1) {
+            sprintf(&page_text + i * 0x32, &DAT_00715df4,
+                *(unsigned int *)(&DAT_0069d268 + (5 - i) * 4 + page_subject * 0x4e));
         }
         FUN_0041e2a0();
         FUN_0041b640();

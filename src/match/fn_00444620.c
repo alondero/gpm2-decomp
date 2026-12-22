@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00444620.
 
+#include "control.h"
+
 extern short page_context;
-extern char DAT_00692f9c[];
 extern char DAT_00697439;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -11,7 +12,6 @@ extern char DAT_0069eb30[];
 extern char DAT_0069eb31[];
 extern int mouse_y;
 extern char panel_text[];
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern char DAT_00717248[];
@@ -29,7 +29,7 @@ extern int show_choose_circuit_page();
 extern int FUN_00444910();
 extern int show_car_colours_panel();
 extern int show_time_control_panel();
-extern int FUN_0046f700();
+extern int next_panel_text_field();
 extern int save_or_load();
 extern int strcpy();
 
@@ -37,18 +37,18 @@ void customise_teams_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
-        int local_8;
-        int local_4;
+        int control_value;
+        int y;
+        int team;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (mouse_y - 0x57) / 0x12;
-    _f.local_8 = _f.local_4 * 0x12 + 0x57;
+    _f.team = (mouse_y - 0x57) / 0x12;
+    _f.y = _f.team * 0x12 + 0x57;
     page_choice_2 = 1;
     switch (panel_control) {
     case -1:
-        FUN_0046f700(5, 0x1e);
+        next_panel_text_field(5, 0x1e);
         return;
     case 0:
         close_panel(4);
@@ -56,40 +56,40 @@ void customise_teams_panel_action(void)
         show_customise_game_panel();
         return;
     case 1:
-        if (_f.local_4 < 0xd) {
+        if (_f.team < 0xd) {
             close_panel(4);
-            page_choice_1 = _f.local_4;
+            page_choice_1 = _f.team;
             show_team_logo_panel();
         }
         return;
     case 2:
-        if (_f.local_4 < 0xd) {
-            FUN_0043cca0(_f.local_8, _f.local_4);
+        if (_f.team < 0xd) {
+            FUN_0043cca0(_f.y, _f.team);
         }
         return;
     case 3:
-        if (_f.local_4 < 0xd) {
+        if (_f.team < 0xd) {
             close_panel(4);
-            page_choice_1 = _f.local_4;
+            page_choice_1 = _f.team;
             show_choose_engine_panel();
         }
         return;
     case 4:
-        if (_f.local_4 < 0xd) {
+        if (_f.team < 0xd) {
             close_panel(4);
-            page_choice_1 = _f.local_4;
+            page_choice_1 = _f.team;
             page_context = 0;
             show_choose_circuit_page();
         }
         return;
     case 0x1f:
         if (ui_mode == 0xa) {
-            _f.local_c = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_c = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        if (_f.local_c == 1) {
+        if (_f.control_value == 1) {
             close_panel(4);
             page_context = 1;
             show_car_colours_panel();
@@ -114,9 +114,9 @@ void customise_teams_panel_action(void)
         show_car_colours_panel();
         return;
     default:
-        _f.local_8 = panel_control - 1 | 1;
-        strcpy((int)(team_names + *(unsigned char *)(DAT_0069eb30 + (_f.local_8 - 5 >> 1) * 0xe78) * 0x14), (int)(panel_text + _f.local_8 * 0x32));
-        strcpy(*(int *)(manager_names + *(unsigned char *)(DAT_0069eb31 + (_f.local_8 - 5 >> 1) * 0xe78) * 4), (int)(panel_text + (_f.local_8 + 1) * 0x32));
+        _f.y = panel_control - 1 | 1;
+        strcpy((int)(team_names + *(unsigned char *)(DAT_0069eb30 + (_f.y - 5 >> 1) * 0xe78) * 0x14), (int)(panel_text + _f.y * 0x32));
+        strcpy(*(int *)(manager_names + *(unsigned char *)(DAT_0069eb31 + (_f.y - 5 >> 1) * 0xe78) * 4), (int)(panel_text + (_f.y + 1) * 0x32));
         return;
     }
 }

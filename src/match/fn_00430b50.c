@@ -1,16 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00430b50.
 
-int FUN_00430bb0(int param_1, int param_2);
+int FUN_00430bb0(int team, int seat);
 
 void FUN_00430b50(void)
 {
-    int local_c;
-    int local_8;
+    int j;
+    int i;
 
-    for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        for (local_c = 0; local_c < 3; local_c = local_c + 1) {
-            FUN_00430bb0(local_8, local_c);
+    for (i = 0; i < 0xd; i = i + 1) {
+        for (j = 0; j < 3; j = j + 1) {
+            FUN_00430bb0(i, j);
         }
     }
 }

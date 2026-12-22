@@ -49,14 +49,14 @@ void FUN_00502a10(int param_1, int param_2)
 {
 #pragma pack(push, 1)
     struct {
-        int local_f0;
-        int local_ec;
+        int text;
+        int data;
         int local_e8;
-        int local_e4;
+        int i;
         char local_e0[16];
         int local_d0;
         char pad_1[4];
-        char local_c8[200];
+        char name[200];
     } _f;
 #pragma pack(pop)
 
@@ -105,13 +105,13 @@ void FUN_00502a10(int param_1, int param_2)
             teams[*(int *)(param_1)].control = 1;
             *(int *)(DAT_00589fb0 + *(int *)(param_1 + 4) * 4) = *(int *)(param_1);
             _f.local_e8 = *(int *)(param_1);
-            _f.local_ec = *(int *)(param_1 + 4);
-            send_packet(0x5e, 0, 0xfb, 0, (int)&_f.local_ec, 8);
+            _f.data = *(int *)(param_1 + 4);
+            send_packet(0x5e, 0, 0xfb, 0, (int)&_f.data, 8);
             DAT_00589fc4++;
             if ((network_players + 0) == DAT_00589fc4) {
                 close_notice();
-                for (_f.local_e4 = 0; ((&network_players)[0] + 0) > _f.local_e4; _f.local_e4++) {
-                    FUN_005032c0(*(int *)(DAT_00589fb0 + _f.local_e4 * 4), _f.local_e4);
+                for (_f.i = 0; ((&network_players)[0] + 0) > _f.i; _f.i++) {
+                    FUN_005032c0(*(int *)(DAT_00589fb0 + _f.i * 4), _f.i);
                     if (DAT_00589fb4 == 0) {
                         DAT_00589fb4 = *(int *)DAT_00589fb0;
                     }
@@ -119,8 +119,8 @@ void FUN_00502a10(int param_1, int param_2)
                 FUN_0043c3a0();
                 _f.local_d0 = 4;
                 FUN_00506b90(0xfe, 0, (int)_f.local_e0, 0);
-                sprintf((int)_f.local_c8, (int)DAT_0071b80c, (int)game_folder, "GpGame.mod");
-                save_or_load(1, (int)_f.local_c8);
+                sprintf((int)_f.name, (int)DAT_0071b80c, (int)game_folder, "GpGame.mod");
+                save_or_load(1, (int)_f.name);
                 send_file(0xfb, (int)DAT_0071b814, 0x46);
             }
         }
@@ -163,8 +163,8 @@ void FUN_00502a10(int param_1, int param_2)
         else {
             *(int *)(param_2) = 0;
             LoadStringA(app_instance, 0x3b27, (int)text_buffer, 0xff);
-            _f.local_f0 = (int)text_buffer;
-            show_message(main_window, _f.local_f0, "Grand Prix Manager 2", 0);
+            _f.text = (int)text_buffer;
+            show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
         }
         return;
     }

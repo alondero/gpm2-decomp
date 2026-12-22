@@ -3,17 +3,17 @@
 
 extern unsigned char DAT_0071b320;
 extern unsigned int DAT_0071b324;
-int activate_window(int param_1);
-int show_window(int param_1);
+int activate_window(int window);
+int show_window(int window);
 
 void show_windows(void)
 {
-    int local_8;
+    int i;
 
-    local_8 = 1;
+    i = 1;
     if (DAT_0071b320 != 0) {
-        for (; local_8 < 7; local_8 = local_8 + 1) {
-            show_window(local_8);
+        for (; i < 7; i = i + 1) {
+            show_window(i);
         }
     }
     activate_window(DAT_0071b324);

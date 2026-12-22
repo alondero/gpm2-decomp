@@ -7,17 +7,17 @@ int strcmp();
 
 int FUN_00537a20()
 {
-    int pp;
-    int mm;
+    int i;
+    int j;
 
-    for (mm = 0; mm < 0xd; mm++) {
-        for (pp = 0; pp < 4; pp++) {
-            if (strcmp((char *)&((short *)DAT_0054ccb0)[pp * 35] + 0x18, &DAT_0071c810[mm * 10]) == 0) {
+    for (j = 0; j < 0xd; j++) {
+        for (i = 0; i < 4; i++) {
+            if (strcmp((char *)&((short *)DAT_0054ccb0)[i * 35] + 0x18, &DAT_0071c810[j * 10]) == 0) {
                 break;
             }
         }
-        if (pp == 4) {
-            return mm;
+        if (i == 4) {
+            return j;
         }
     }
 }

@@ -12,25 +12,25 @@ int FUN_00514530();
 void FUN_00522300(int param_1)
 {
     int aa;
-    int nn;
+    int car;
 
-    for (nn = 0; nn < 0x27; nn++) {
-        if (teams[cars[nn].team].control == 1) {
+    for (car = 0; car < 0x27; car++) {
+        if (teams[cars[car].team].control == 1) {
             aa = 0;
             switch (session_type) {
             case 5:
                 if (param_1 != 0) {
                     aa = 0;
                 } else {
-                    if (cars[nn].fuel_laps <= 5) {
-                        aa = FUN_00489a20(nn);
+                    if (cars[car].fuel_laps <= 5) {
+                        aa = FUN_00489a20(car);
                     }
                 }
-                aa = FUN_00514530(nn);
+                aa = FUN_00514530(car);
                 break;
             case 4:
-                if (cars[nn].fuel_laps <= 5) {
-                    aa = FUN_00514530(nn);
+                if (cars[car].fuel_laps <= 5) {
+                    aa = FUN_00514530(car);
                 }
                 break;
             case 1:
@@ -42,7 +42,7 @@ void FUN_00522300(int param_1)
                 break;
             }
             if (aa != 0) {
-                DAT_00638ba8[nn * 0x606 + 0x7e] = (unsigned char)aa;
+                DAT_00638ba8[car * 0x606 + 0x7e] = (unsigned char)aa;
             }
         }
     }

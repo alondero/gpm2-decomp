@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045d7e0.
 
+#include "control.h"
 #include "track.h"
 #include "chassis.h"
 #include "team.h"
@@ -18,7 +19,6 @@ extern char DAT_006909d9;
 extern int DAT_006909dc;
 extern unsigned short DAT_006909e4;
 extern unsigned char DAT_006909e6;
-extern char DAT_00692f9c[];
 extern int page_event;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -28,7 +28,6 @@ extern int mouse_x;
 extern int mouse_y;
 extern char text_buffer[];
 extern short player_team;
-extern char DAT_006e574c[];
 extern char title_buffer[];
 extern char ui_mode;
 extern int main_window;
@@ -65,8 +64,8 @@ void wind_tunnel_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_58;
-        int local_54;
+        int text;
+        int title;
         int local_50;
         char local_4c[4];
         int local_48;
@@ -80,14 +79,14 @@ void wind_tunnel_page_action(void)
         int local_28;
         char local_24[4];
         int local_20;
-        int local_1c;
-        int local_18;
+        int control_value;
+        int file;
         int local_14;
         int local_10;
         char local_c;
         char pad_1[3];
-        short local_8;
-        short local_6;
+        short front_wing;
+        short rear_wing;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -114,37 +113,37 @@ void wind_tunnel_page_action(void)
             current_track.wing_angle = 1;
             _f.local_4 = FUN_004e2bd0();
             _f.local_10 = FUN_004e2c10();
-            _f.local_8 = chassis[player_team][page_choice_2].front_wing;
-            _f.local_6 = chassis[player_team][page_choice_2].rear_wing;
+            _f.front_wing = chassis[player_team][page_choice_2].front_wing;
+            _f.rear_wing = chassis[player_team][page_choice_2].rear_wing;
             chassis[player_team][page_choice_2].front_wing = 0;
             chassis[player_team][page_choice_2].rear_wing = 0;
             FUN_0045c0a0(0);
-            chassis[player_team][page_choice_2].front_wing = _f.local_8;
-            chassis[player_team][page_choice_2].rear_wing = _f.local_6;
+            chassis[player_team][page_choice_2].front_wing = _f.front_wing;
+            chassis[player_team][page_choice_2].rear_wing = _f.rear_wing;
             current_track.wing_angle = _f.local_c;
             _f.local_14 = (*(short *)(DAT_006b4802 + player_team * 0x1b0 + page_choice_2 * 0x90) / 0x64 + 0x32) * 0x64;
-            if (_f.local_8 != _f.local_4) {
-                if (_f.local_8 > _f.local_4) {
-                    _f.local_8 = _f.local_8 - _f.local_4 >> 1;
+            if (_f.front_wing != _f.local_4) {
+                if (_f.front_wing > _f.local_4) {
+                    _f.front_wing = _f.front_wing - _f.local_4 >> 1;
                 }
                 else {
-                    _f.local_8 = _f.local_4 - _f.local_8 >> 1;
+                    _f.front_wing = _f.local_4 - _f.front_wing >> 1;
                 }
             }
-            if (_f.local_6 != _f.local_10) {
-                if (_f.local_6 > _f.local_10) {
-                    _f.local_6 = _f.local_6 - _f.local_10 >> 1;
+            if (_f.rear_wing != _f.local_10) {
+                if (_f.rear_wing > _f.local_10) {
+                    _f.rear_wing = _f.rear_wing - _f.local_10 >> 1;
                 }
                 else {
-                    _f.local_6 = _f.local_10 - _f.local_6 >> 1;
+                    _f.rear_wing = _f.local_10 - _f.rear_wing >> 1;
                 }
-                _f.local_8 = ((&_f.local_6)[0] + 0) + _f.local_8;
+                _f.front_wing = ((&_f.rear_wing)[0] + 0) + _f.front_wing;
             }
-            if (_f.local_8 < 0xa) {
-                _f.local_14 -= _f.local_8 * 0x50;
+            if (_f.front_wing < 0xa) {
+                _f.local_14 -= _f.front_wing * 0x50;
             }
             else {
-                _f.local_14 -= _f.local_8 * 0x3c;
+                _f.local_14 -= _f.front_wing * 0x3c;
             }
             *(short *)(DAT_006907e0 + player_team * 0x24 + page_choice_2 * 0xc) = _f.local_14 / 0x64;
             *(short *)(DAT_00680f90 + player_team * 0x24 + page_choice_2 * 0xc) = ((0xb4 - chassis[player_team][page_choice_2].front_wing) + chassis[player_team][page_choice_2].rear_wing >> 1) + *(short *)(DAT_006b47fc + player_team * 0x1b0 + page_choice_2 * 0x90) / 0x64 + 0x28;
@@ -170,19 +169,19 @@ void wind_tunnel_page_action(void)
         *(short *)DAT_006907de = (short)DAT_006909e4;
         break;
     case 7:
-        _f.local_18 = _lcreat((int)DAT_007179e8, 0);
-        _lwrite(_f.local_18, (int)DAT_006907de, 2);
-        _lwrite(_f.local_18, (int)DAT_00680600, 0x960);
-        _lclose(_f.local_18);
+        _f.file = _lcreat((int)DAT_007179e8, 0);
+        _lwrite(_f.file, (int)DAT_006907de, 2);
+        _lwrite(_f.file, (int)DAT_00680600, 0x960);
+        _lclose(_f.file);
         break;
     default:
         if (ui_mode == 0xa) {
-            _f.local_1c = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_1c = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        if (_f.local_1c >= 0x64) {
+        if (_f.control_value >= 0x64) {
             icon_bar_action();
             return;
         }
@@ -249,10 +248,10 @@ void wind_tunnel_page_action(void)
     else {
         if (active_control >= 4 && active_control <= 5) {
             LoadStringA(app_instance, 0x1a93, (int)title_buffer, 0xff);
-            _f.local_54 = (int)title_buffer;
+            _f.title = (int)title_buffer;
             LoadStringA(app_instance, 0x1a92, (int)text_buffer, 0xff);
-            _f.local_58 = (int)text_buffer;
-            show_message(main_window, _f.local_58, _f.local_54, 0x10);
+            _f.text = (int)text_buffer;
+            show_message(main_window, _f.text, _f.title, 0x10);
             active_control = 0x270f;
             FUN_004078d0();
         }

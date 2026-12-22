@@ -7,18 +7,18 @@ extern unsigned int main_window;
 extern unsigned int panel_flags;
 extern unsigned char DAT_0071888c;
 extern unsigned int _DAT_00645fcc;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_hotspot_key(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
+int show_panel(unsigned char flags);
 int draw_car_details_panel(void);
 int car_details_panel_action(void);
-int redraw_window(int param_1);
-int find_window(int param_1);
-int store_window(int param_1, unsigned int param_2);
+int redraw_window(int window);
+int find_window(int kind);
+int store_window(int window, unsigned int handle);
 
-void show_car_details_panel(unsigned int param_1)
+void show_car_details_panel(unsigned int car)
 {
-    _DAT_00645fcc = param_1;
+    _DAT_00645fcc = car;
     open_panel(&DAT_0071888c, 100, 0x32, 1, draw_car_details_panel, car_details_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_y = 0;

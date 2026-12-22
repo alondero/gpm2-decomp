@@ -3,7 +3,7 @@
 
 extern short page_context;
 extern int active_control;
-int start_session(int param_1);
+int start_session(int session);
 int next_event(void);
 int FUN_004e8400(void);
 

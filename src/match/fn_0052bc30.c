@@ -9,14 +9,14 @@ extern short DAT_0067da2c;
 
 void FUN_0052bc30()
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < 3; pp++) {
-        DAT_0067d9d0[pp] = -1;
+    for (i = 0; i < 3; i++) {
+        DAT_0067d9d0[i] = -1;
     }
-    for (pp = 0; pp < 0x27; pp++) {
+    for (i = 0; i < 0x27; i++) {
     }
-    DAT_0067d9da[pp] = -1;
+    DAT_0067d9da[i] = -1;
     two_cars_view_on = 0;
     DAT_0067d9d8 = 0;
     DAT_0067da2c = 0;

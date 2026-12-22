@@ -33,17 +33,17 @@ void recruitment_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_f8;
-        int local_f4;
-        int local_f0;
-        int local_ec;
+        int title;
+        int format;
+        int text;
+        int text_2;
         int local_e8;
         char pad_1[4];
         int local_e0;
         char pad_2[4];
         int local_d8;
         char pad_3[4];
-        char local_d0[200];
+        char text_3[200];
         int local_8;
         int local_4;
     } _f;
@@ -60,15 +60,15 @@ void recruitment_panel_action(void)
         panel_controls[1].key = 0x70;
         if (page_choice_1 == 0) {
             LoadStringA(app_instance, 0x23fa, (int)text_buffer, 0xff);
-            _f.local_ec = (int)text_buffer;
-            strcpy((int)(panel_text + 0x32), _f.local_ec);
+            _f.text_2 = (int)text_buffer;
+            strcpy((int)(panel_text + 0x32), _f.text_2);
             panel_controls[1].field_30 = 7;
             panel_controls[1].field_34 = 0;
         }
         else {
             LoadStringA(app_instance, 0x12f3, (int)text_buffer, 0xff);
-            _f.local_f0 = (int)text_buffer;
-            strcpy((int)(panel_text + 0x32), _f.local_f0);
+            _f.text = (int)text_buffer;
+            strcpy((int)(panel_text + 0x32), _f.text);
             panel_controls[1].key = 0x6e;
             panel_controls[1].field_30 = 7;
             panel_controls[1].field_34 = 0;
@@ -96,11 +96,11 @@ void recruitment_panel_action(void)
                 _f.local_8++;
             }
             LoadStringA(app_instance, 0x2009, (int)text_buffer, 0xff);
-            _f.local_f4 = (int)text_buffer;
-            sprintf((int)_f.local_d0, _f.local_f4, _f.local_8);
+            _f.format = (int)text_buffer;
+            sprintf((int)_f.text_3, _f.format, _f.local_8);
             LoadStringA(app_instance, 0x850, (int)title_buffer, 0xff);
-            _f.local_f8 = (int)title_buffer;
-            show_message(main_window, (int)_f.local_d0, _f.local_f8, 0);
+            _f.title = (int)title_buffer;
+            show_message(main_window, (int)_f.text_3, _f.title, 0);
             return;
         }
         if (network_mode != 0 && _f.local_8 < 0x20) {

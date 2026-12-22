@@ -6,12 +6,12 @@ int load_backdrop();
 int strcpy();
 int strcat();
 
-void FUN_00411d30(int param_1, int param_2)
+void FUN_00411d30(int name, int flags)
 {
-    char aa[260];
+    char text[260];
 
-    strcpy(aa, DAT_006dadf0);
-    strcat(aa, param_1);
-    load_backdrop(param_1, param_2);
+    strcpy(text, DAT_006dadf0);
+    strcat(text, name);
+    load_backdrop(name, flags);
     return;
 }

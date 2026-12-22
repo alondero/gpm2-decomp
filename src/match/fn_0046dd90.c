@@ -15,59 +15,59 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-int close_panel(unsigned char param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
-unsigned int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5);
-unsigned int FUN_0045c000(int param_1, int param_2);
-int FUN_0046daa0(int param_1, int param_2);
-unsigned int FUN_0046db80(int param_1, int param_2, unsigned int param_3);
+int close_panel(unsigned char flags);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
+unsigned int FUN_0045bae0(int team, int seat, int component, int param_4, int param_5);
+unsigned int FUN_0045c000(int team, int work);
+int FUN_0046daa0(int team, int seat);
+unsigned int FUN_0046db80(int team, int work, unsigned int param_3);
 int FUN_0046ec20(void);
-unsigned char * money_text(unsigned int param_1);
-unsigned int FUN_004ce400(unsigned int param_1, unsigned int param_2, int param_3);
+unsigned char * money_text(unsigned int amount);
+unsigned int FUN_004ce400(unsigned int team, unsigned int seat, int component);
 int sprintf();
 
-void FUN_0046dd90(int param_1, int param_2, int param_3, int param_4)
+void FUN_0046dd90(int team, int seat, int param_3, int param_4)
 {
     struct frame {
         int cached_title;
         int cached_format;
-        int local_dc;
-        int local_d8;
-        int local_d4;
-        int iVar1;
-        char local_cc [200];
+        int component;
+        int amount;
+        int work;
+        int part;
+        char text [200];
     } f;
 
-    f.local_d8 = 0;
-    f.local_d4 = 0;
-    for (f.local_dc = param_3; f.local_dc < param_4; f.local_dc = f.local_dc + 1) {
-        if ((FUN_004ce400(param_1, param_2, f.local_dc) != 0) &&
-            (chassis[param_1][param_2].condition[f.local_dc] != 100)) {
-            f.iVar1 = fitted_part(param_1, param_2, f.local_dc, 0, 2);
-            f.local_d8 = f.local_d8 + parts[f.local_dc * 0x10 + f.iVar1].cost;
-            f.local_d4 = f.local_d4 + 10;
+    f.amount = 0;
+    f.work = 0;
+    for (f.component = param_3; f.component < param_4; f.component = f.component + 1) {
+        if ((FUN_004ce400(team, seat, f.component) != 0) &&
+            (chassis[team][seat].condition[f.component] != 100)) {
+            f.part = fitted_part(team, seat, f.component, 0, 2);
+            f.amount = f.amount + parts[f.component * 0x10 + f.part].cost;
+            f.work = f.work + 10;
         }
     }
-    if (FUN_0046db80(param_1, f.local_d4, f.local_d8) != 0) {
+    if (FUN_0046db80(team, f.work, f.amount) != 0) {
         LoadStringA(app_instance, 0x26fc, &text_buffer, 0xff);
         f.cached_format = (int)&text_buffer;
-        sprintf(f.local_cc, (char *)f.cached_format, money_text(f.local_d8));
+        sprintf(f.text, (char *)f.cached_format, money_text(f.amount));
         LoadStringA(app_instance, 0x26fa, &title_buffer, 0xff);
         f.cached_title = (int)&title_buffer;
-        if (show_message(main_window, f.local_cc, (char *)f.cached_title, 1) == 1) {
-            for (f.local_dc = param_3; f.local_dc < param_4; f.local_dc = f.local_dc + 1) {
-                if ((FUN_004ce400(param_1, param_2, f.local_dc) != 0) &&
-                    (chassis[param_1][param_2].condition[f.local_dc] != 100)) {
-                    f.iVar1 = fitted_part(param_1, param_2, f.local_dc, 0, 2);
-                    if (FUN_0045bae0(param_1, param_2, f.local_dc, f.iVar1, 0) == 0) {
-                        if (FUN_0045c000(param_1, (int)(unsigned char)(&DAT_0069f16c + (param_1 * 0x39e * 4 + (&f.iVar1)[0]))[f.local_dc * 0x10]) != 0) {
-                            FUN_0045bae0(param_1, param_2, f.local_dc, (int)(unsigned char)((char *)&teams[param_1].part_owned[0][(int)(char)(&newest_legal_part)[f.local_dc]])[f.local_dc * 0x10], 0);
+        if (show_message(main_window, f.text, (char *)f.cached_title, 1) == 1) {
+            for (f.component = param_3; f.component < param_4; f.component = f.component + 1) {
+                if ((FUN_004ce400(team, seat, f.component) != 0) &&
+                    (chassis[team][seat].condition[f.component] != 100)) {
+                    f.part = fitted_part(team, seat, f.component, 0, 2);
+                    if (FUN_0045bae0(team, seat, f.component, f.part, 0) == 0) {
+                        if (FUN_0045c000(team, (int)(unsigned char)(&DAT_0069f16c + (team * 0x39e * 4 + (&f.part)[0]))[f.component * 0x10]) != 0) {
+                            FUN_0045bae0(team, seat, f.component, (int)(unsigned char)((char *)&teams[team].part_owned[0][(int)(char)(&newest_legal_part)[f.component]])[f.component * 0x10], 0);
                         }
                     }
                 }
             }
-            FUN_0046daa0(param_1, param_2);
+            FUN_0046daa0(team, seat);
             close_panel(4);
             FUN_0046ec20();
         }

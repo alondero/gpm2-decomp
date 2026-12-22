@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d2690.
 
+#include "control.h"
+
 extern char DAT_004d3950[];
 extern char DAT_004d4f30[];
 extern char page_text[];
-extern char DAT_00692f9c[];
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int main_window;
 extern int DAT_00715068;
@@ -29,7 +29,7 @@ extern int fill_area();
 extern int show_area();
 extern int show_message();
 extern int show_page();
-extern int FUN_0046f7d0();
+extern int next_page_text_field();
 extern int FUN_004d2240();
 extern int FUN_004d3660();
 extern int FUN_004d38a0();
@@ -52,16 +52,16 @@ void FUN_004d2690(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_3c;
-        int local_38;
-        int local_34;
-        int local_30;
-        int local_2c;
-        int local_28;
+        int picture;
+        int control_value;
+        int control_value_2;
+        int count;
+        int i;
+        int entered;
         int local_24;
         int local_20;
-        int local_1c;
-        char local_18[16];
+        int j;
+        char name[16];
         int local_8;
         int local_4;
     } _f;
@@ -80,24 +80,24 @@ void FUN_004d2690(void)
     }
     if (active_control >= 0) {
         if (ui_mode == 0xa) {
-            _f.local_34 = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value_2 = panel_controls[panel_control].value;
         }
         else {
-            _f.local_34 = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value_2 = page_controls[active_control].value;
         }
-        switch (_f.local_34) {
+        switch (_f.control_value_2) {
         case 0x66:
             show_main_page();
             return;
         case 0x64:
         case 0x65:
             if (ui_mode == 0xa) {
-                _f.local_38 = *(int *)(DAT_006e574c + (panel_control << 6));
+                _f.control_value = panel_controls[panel_control].value;
             }
             else {
-                _f.local_38 = *(int *)(DAT_00692f9c + (active_control << 6));
+                _f.control_value = page_controls[active_control].value;
             }
-            FUN_004d3660(0x65 - _f.local_38);
+            FUN_004d3660(0x65 - _f.control_value);
             return;
         }
     }
@@ -219,13 +219,13 @@ void FUN_004d2690(void)
         return;
     case 0xb:
         if (active_control == 5 || active_control == 6) {
-            _f.local_30 = 0;
+            _f.count = 0;
             _f.local_20 = atoi((int)(page_text + 0x64));
             _f.local_24 = atoi((int)(page_text + 0x96));
-            _f.local_28 = atoi((int)(page_text + 0xc8));
-            DAT_00719a10 = GlobalAlloc(0, (int)((unsigned int)((_f.local_28 + 0)) * _f.local_24) * _f.local_20);
+            _f.entered = atoi((int)(page_text + 0xc8));
+            DAT_00719a10 = GlobalAlloc(0, (int)((unsigned int)((_f.entered + 0)) * _f.local_24) * _f.local_20);
             DAT_00719a14 = GlobalLock(DAT_00719a10);
-            if (_f.local_20 == 0 || _f.local_24 == 0 || _f.local_28 == 0) {
+            if (_f.local_20 == 0 || _f.local_24 == 0 || _f.entered == 0) {
                 MessageBeep(0);
             }
             else {
@@ -234,13 +234,13 @@ void FUN_004d2690(void)
                 }
                 else {
                     fill_area(0xe6, 0x3c, 0x168, 0xfa, 0xb);
-                    sprintf((int)_f.local_18, "%s.edy", (int)(page_text + 0x32));
-                    load_file((int)_f.local_18, DAT_00719a14, (int)((unsigned int)((_f.local_28 + 0)) * _f.local_24) * _f.local_20);
-                    for (_f.local_1c = 0; (int)((unsigned int)0xfa / _f.local_24) > _f.local_1c && (unsigned int)(_f.local_30 & 0xffff) < _f.local_28; _f.local_1c++) {
-                        for (_f.local_2c = 0; (int)((unsigned int)0x140 / _f.local_20) > _f.local_2c && (unsigned int)(_f.local_30 & 0xffff) < _f.local_28; _f.local_2c++) {
-                            _f.local_3c = _f.local_30;
-                            _f.local_30++;
-                            draw_picture(_f.local_3c, _f.local_20 * _f.local_2c + 0xe6, _f.local_24 * _f.local_1c + 0x3c, _f.local_20, _f.local_24, DAT_00719a14);
+                    sprintf((int)_f.name, "%s.edy", (int)(page_text + 0x32));
+                    load_file((int)_f.name, DAT_00719a14, (int)((unsigned int)((_f.entered + 0)) * _f.local_24) * _f.local_20);
+                    for (_f.j = 0; (int)((unsigned int)0xfa / _f.local_24) > _f.j && (unsigned int)(_f.count & 0xffff) < _f.entered; _f.j++) {
+                        for (_f.i = 0; (int)((unsigned int)0x140 / _f.local_20) > _f.i && (unsigned int)(_f.count & 0xffff) < _f.entered; _f.i++) {
+                            _f.picture = _f.count;
+                            _f.count++;
+                            draw_picture(_f.picture, _f.local_20 * _f.i + 0xe6, _f.local_24 * _f.j + 0x3c, _f.local_20, _f.local_24, DAT_00719a14);
                         }
                     }
                     show_area(0xe6, 0x3c, 0x168, 0xfa);
@@ -257,7 +257,7 @@ void FUN_004d2690(void)
         }
         else {
             if (active_control == -1) {
-                FUN_0046f7d0(1, 4);
+                next_page_text_field(1, 4);
             }
         }
         return;

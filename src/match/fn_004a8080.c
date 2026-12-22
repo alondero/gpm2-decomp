@@ -7,7 +7,7 @@ extern unsigned int active_control;
 extern char s_dumgame_pcx_00718bd0[];
 int FUN_004076a0(void);
 int stop_page_timer(void);
-int load_backdrop(char *param_1, unsigned int param_2);
+int load_backdrop(char *name, unsigned int flags);
 int FUN_004a3cf0(void);
 int FUN_004a80f0(void);
 int FUN_004b3430(void);

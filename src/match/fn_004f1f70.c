@@ -3,17 +3,17 @@
 
 #include "team.h"
 
-int FUN_004f1f70(unsigned char param_1)
+int FUN_004f1f70(unsigned char parts_supplier)
 {
-    int local_c;
-    int local_8;
+    int team;
+    int count;
 
-    local_8 = 0;
-    for (local_c = 0; local_c < 0xd; local_c = local_c + 1) {
-        if ((teams[local_c].control != 2) &&
-            (teams[local_c].parts_supplier == param_1)) {
-            local_8 = local_8 + 1;
+    count = 0;
+    for (team = 0; team < 0xd; team = team + 1) {
+        if ((teams[team].control != 2) &&
+            (teams[team].parts_supplier == parts_supplier)) {
+            count = count + 1;
         }
     }
-    return local_8;
+    return count;
 }

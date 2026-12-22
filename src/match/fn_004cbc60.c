@@ -6,9 +6,9 @@
 extern unsigned char event_count;
 extern int DAT_005ca098;
 
-void FUN_004cbc60(int param_1)
+void FUN_004cbc60(int buffer)
 {
-    events[event_count] = *(struct event *)param_1;
+    events[event_count] = *(struct event *)buffer;
     DAT_005ca098++;
     event_count++;
 }

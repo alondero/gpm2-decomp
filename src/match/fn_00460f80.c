@@ -19,14 +19,14 @@ extern int app_instance;
 extern int panel_control;
 extern int active_control;
 extern char DAT_00717680;
-void show_panel(int param_1);
-void close_panel(int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
+void show_panel(int flags);
+void close_panel(int flags);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
 int show_build_facility_panel(void);
-void book_payment(unsigned int param_1, int param_2, int param_3);
-char * money_text(int param_1);
+void book_payment(unsigned int team, int item, int amount);
+char * money_text(int amount);
 int sprintf();
 
 void build_facility_panel_action(void)

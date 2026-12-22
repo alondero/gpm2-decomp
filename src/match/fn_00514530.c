@@ -10,7 +10,7 @@ extern int DAT_00638ba8;
 int FUN_00514530(int car)
 {
     struct frame {
-        int ii;
+        int i;
         int best;
         int score;
     } f;
@@ -20,9 +20,9 @@ int FUN_00514530(int car)
     } else {
         f.best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1c];
     }
-    for (f.ii = 0; f.ii < 4; f.ii++) {
-        if (((unsigned char *)DAT_00638ba8)[f.ii + car * 0x606 + 0x5e] != 0xff) {
-            f.score = ((unsigned char *)DAT_00638ba8)[f.ii + car * 0x606 + 0x5e] - ((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x21];
+    for (f.i = 0; f.i < 4; f.i++) {
+        if (((unsigned char *)DAT_00638ba8)[f.i + car * 0x606 + 0x5e] != 0xff) {
+            f.score = ((unsigned char *)DAT_00638ba8)[f.i + car * 0x606 + 0x5e] - ((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x21];
             if (f.best > (f.score + 0) && f.score > 0) {
                 f.best = f.score;
             }

@@ -11,7 +11,7 @@ extern unsigned char text_colour;
 extern unsigned char title_buffer;
 extern int main_window;
 extern int app_instance;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_car_design_page(void);
 int FUN_00475730(void);
 int show_acquire_technology_page(void);
@@ -19,8 +19,8 @@ int FUN_00477e70(void);
 
 void FUN_00475820(int param_1)
 {
-    int iVar1;
-    int iVar2;
+    int the_title;
+    int text;
 
     text_colour = 0xb;
     FUN_00475730();
@@ -34,10 +34,10 @@ void FUN_00475820(int param_1)
     case 2:
         if (teams[player_team].field_0e0 > 0) {
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            iVar1 = (int)&title_buffer;
+            the_title = (int)&title_buffer;
             LoadStringA(app_instance, 0x1edd, &text_buffer, 0xff);
-            iVar2 = (int)&text_buffer;
-            show_message(main_window, iVar2, iVar1, 0);
+            text = (int)&text_buffer;
+            show_message(main_window, text, the_title, 0);
         }
         else {
             show_acquire_technology_page();

@@ -8,18 +8,18 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
 
 void draw_new_parts_panel(void)
 {
-    int iVar1;
-    int iVar2;
-    int ff;
+    int the_left;
+    int this_top;
+    int text;
 
-    iVar1 = panel_controls[5].left;
-    iVar2 = panel_controls[5].top;
+    the_left = panel_controls[5].left;
+    this_top = panel_controls[5].top;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b73, &text_buffer, 0xff);
-    ff = (int)&text_buffer;
-    draw_text(ff, iVar1 + 0x1e, iVar2 + 1, 0);
+    text = (int)&text_buffer;
+    draw_text(text, the_left + 0x1e, this_top + 1, 0);
 }

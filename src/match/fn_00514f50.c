@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00514f50.
 
-int FUN_00514f50(int param_1)
+int FUN_00514f50(int compound)
 {
     int aa[12];
 
@@ -17,5 +17,5 @@ int FUN_00514f50(int param_1)
     aa[9] = 2;
     aa[10] = 3;
     aa[11] = 4;
-    return aa[param_1] + 0x1dc4;
+    return aa[compound] + 0x1dc4;
 }

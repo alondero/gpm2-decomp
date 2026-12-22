@@ -10,11 +10,11 @@ void FUN_0052b420(int step)
     struct {
         int result;
         int value;
-        int pp;
+        int i;
     } s;
 
     s.value = page_choice_1;
-    for (s.pp = 0; s.pp < 0x1a; s.pp++) {
+    for (s.i = 0; s.i < 0x1a; s.i++) {
         s.value += step;
         if (s.value < 0) {
             s.value = 0x26;

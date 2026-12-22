@@ -6,14 +6,14 @@ extern short DAT_0067dbd4;
 int strcpy();
 void FUN_00512530();
 
-void FUN_00512f50(char *param_1)
+void FUN_00512f50(char *text)
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < 9; pp++) {
-        strcpy(&DAT_00646080[pp * 151], &DAT_00646080[(pp + 1) * 151]);
+    for (i = 0; i < 9; i++) {
+        strcpy(&DAT_00646080[i * 151], &DAT_00646080[(i + 1) * 151]);
     }
-    strcpy(DAT_00646080 + 0x54f, param_1);
+    strcpy(DAT_00646080 + 0x54f, text);
     DAT_0067dbd4 = 9;
     FUN_00512530(0, DAT_0067dbd4);
 }

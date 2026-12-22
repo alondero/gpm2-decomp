@@ -7,27 +7,27 @@ extern char DAT_006b2e30;
 extern char DAT_006b2e34;
 extern char DAT_006b2e36;
 extern char DAT_006b2e42;
-unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int memcpy();
 
-void FUN_0047b0f0(int param_1, int param_2, int param_3, int param_4, unsigned int param_5)
+void sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int races)
 {
-    unsigned char local_1c [28];
+    unsigned char data [28];
 
-    teams[param_2].sponsor[param_3] = (unsigned char)param_1;
-    teams[param_2].sponsor_value[param_3] = param_4;
-    teams[param_2].sponsor_races_left[param_3] = (unsigned char)param_5;
-    teams[param_2].sponsor_races[param_3] = (unsigned char)param_5;
-    teams[param_2].field_2c2[param_3] = 0;
-    teams[param_2].sponsor_count++;
+    teams[team].sponsor[slot] = (unsigned char)sponsor;
+    teams[team].sponsor_value[slot] = amount;
+    teams[team].sponsor_races_left[slot] = (unsigned char)races;
+    teams[team].sponsor_races[slot] = (unsigned char)races;
+    teams[team].field_2c2[slot] = 0;
+    teams[team].sponsor_count++;
 
-    teams[param_2].sponsor_income = teams[param_2].sponsor_income + param_4;
-    *(short *)(&DAT_006b2e34 + param_1 * 0x1a) = (short)param_2;
-    *(int *)(&DAT_006b2e36 + param_1 * 0x1a) = *(int *)(&DAT_006b2e36 + param_1 * 0x1a) + param_4;
-    *(int *)(&DAT_006b2e42 + param_1 * 0x1a) = *(int *)(&DAT_006b2e42 + param_1 * 0x1a) - param_4;
-    local_1c[0] = (unsigned char)param_1;
-    memcpy(local_1c + 2, &DAT_006b2e30 + param_1 * 0x1a, 0x1a);
-    send_packet(0x4e, 0, 0xfe, 0, local_1c, 0x1c);
-    send_mail(param_2, 0, 3, param_1, param_3, param_4, param_5);
+    teams[team].sponsor_income = teams[team].sponsor_income + amount;
+    *(short *)(&DAT_006b2e34 + sponsor * 0x1a) = (short)team;
+    *(int *)(&DAT_006b2e36 + sponsor * 0x1a) = *(int *)(&DAT_006b2e36 + sponsor * 0x1a) + amount;
+    *(int *)(&DAT_006b2e42 + sponsor * 0x1a) = *(int *)(&DAT_006b2e42 + sponsor * 0x1a) - amount;
+    data[0] = (unsigned char)sponsor;
+    memcpy(data + 2, &DAT_006b2e30 + sponsor * 0x1a, 0x1a);
+    send_packet(0x4e, 0, 0xfe, 0, data, 0x1c);
+    send_mail(team, 0, 3, sponsor, slot, amount, races);
 }

@@ -14,37 +14,37 @@ extern int unused_6;
 extern int unused_7;
 extern unsigned char part_count;
 int FUN_00430f10(void);
-int FUN_00474f00(unsigned int param_1);
-unsigned char * newest_part(int param_1, int param_2);
+int FUN_00474f00(unsigned int team);
+unsigned char * newest_part(int team, int component);
 int memset();
 
 void FUN_00430cf0(void)
 {
-    int local_c;
-    int local_8;
+    int component;
+    int team;
 
-    for (local_8 = 0; local_8 < 0xe; local_8 = local_8 + 1) {
-        teams[local_8].enquiries = 0;
-        teams[local_8].offences = 0;
-        teams[local_8].sponsor_count = 0;
-        for (local_c = 0; local_c < 0x13; local_c = local_c + 1) {
-            teams[local_8].part_allocation[local_c] = 0;
-            teams[local_8].part_facility_hired[local_c] = 0;
-            if (teams[local_8].part_stage[local_c] == teams[local_8].part_stages_needed[local_c]) {
-                if ((&part_count)[local_c] - 1 == newest_part(local_8, local_c)) {
+    for (team = 0; team < 0xe; team = team + 1) {
+        teams[team].enquiries = 0;
+        teams[team].offences = 0;
+        teams[team].sponsor_count = 0;
+        for (component = 0; component < 0x13; component = component + 1) {
+            teams[team].part_allocation[component] = 0;
+            teams[team].part_facility_hired[component] = 0;
+            if (teams[team].part_stage[component] == teams[team].part_stages_needed[component]) {
+                if ((&part_count)[component] - 1 == newest_part(team, component)) {
                 }
                 else {
-                    teams[local_8].part_stage[local_c] = 0;
+                    teams[team].part_stage[component] = 0;
                 }
             }
         }
-        FUN_00474f00(local_8);
-        teams[local_8].season_wins = 0;
-        teams[local_8].season_seconds = 0;
-        teams[local_8].season_thirds = 0;
+        FUN_00474f00(team);
+        teams[team].season_wins = 0;
+        teams[team].season_seconds = 0;
+        teams[team].season_thirds = 0;
     }
     FUN_00430f10();
-    for (local_8 = 0; local_8 < 0x4e; local_8 = local_8 + 1) {
-        memset(drivers[local_8].result, -1, 0x11);
+    for (team = 0; team < 0x4e; team = team + 1) {
+        memset(drivers[team].result, -1, 0x11);
     }
 }

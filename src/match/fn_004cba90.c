@@ -8,23 +8,23 @@ extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned char team_names;
 extern unsigned char DAT_00719908;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int strcat();
 int strcpy();
 
-void FUN_004cba90(int param_1, unsigned int param_2, unsigned int param_3, char *param_4, unsigned int param_5
+void FUN_004cba90(int team, unsigned int handle, unsigned int text, char *text_2, unsigned int flags
     )
 {
-    char local_d0 [200];
+    char title [200];
     int local_8;
 
     local_8 = 0;
-    if (teams[param_1].control == 1) {
-        strcpy(local_d0, param_4);
-        strcat(local_d0, &DAT_00719908);
-        strcat(local_d0, &team_names + (unsigned int)teams[param_1].name * 0x14);
+    if (teams[team].control == 1) {
+        strcpy(title, text_2);
+        strcat(title, &DAT_00719908);
+        strcat(title, &team_names + (unsigned int)teams[team].name * 0x14);
         if (network_mode != 0) {
-            if (network_player == param_1) {
+            if (network_player == team) {
                 local_8 = 1;
             }
             else {
@@ -34,7 +34,7 @@ void FUN_004cba90(int param_1, unsigned int param_2, unsigned int param_3, char 
             local_8 = 1;
         }
         if (local_8 != 0) {
-            show_message(param_2, param_3, local_d0, param_5);
+            show_message(handle, text, title, flags);
         }
     }
 }

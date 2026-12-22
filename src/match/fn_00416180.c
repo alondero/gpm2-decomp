@@ -15,10 +15,10 @@ extern char text_colour;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
 int draw_panel_text();
-unsigned char * driver_name(int param_1);
-unsigned int driver_has_next_contract(unsigned int param_1);
-int find_driver(unsigned int param_1, unsigned int param_2);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+unsigned char * driver_name(int driver);
+unsigned int driver_has_next_contract(unsigned int driver);
+int find_driver(unsigned int team, unsigned int seat);
+int frame_controls(int first, int last, unsigned int flags);
 
 void draw_pick_driver_to_hire_panel(void)
 {

@@ -8,9 +8,9 @@ extern char DAT_006b3d4c;
 extern char text_colour;
 extern int page_subject;
 extern char staff_kind;
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004253d0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
+int FUN_004253d0(int x, int y, int width, int height, int value, int param_6, int drawn);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void FUN_0041db30(int param_1)
 {

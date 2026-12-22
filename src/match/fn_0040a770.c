@@ -12,23 +12,23 @@ extern int main_window;
 extern int app_instance;
 extern char s_1_02b_00715414[];
 extern char s__s__s__s_0071541c[];
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int sprintf();
 
 void FUN_0040a770(void)
 {
-    int iVar1;
-    int ff;
-    int ss;
+    int the_title;
+    int text;
+    int title;
 
-    char local_194 [400];
+    char this_text [400];
 
     LoadStringA(app_instance, 0x251c, &title_buffer, 0xff);
-    iVar1 = (int)&title_buffer;
+    the_title = (int)&title_buffer;
     LoadStringA(app_instance, 0x1298, &text_buffer, 0xff);
-    ff = (int)&text_buffer;
-    sprintf(local_194, s__s__s__s_0071541c, ff, s_1_02b_00715414, iVar1);
+    text = (int)&text_buffer;
+    sprintf(this_text, s__s__s__s_0071541c, text, s_1_02b_00715414, the_title);
     LoadStringA(app_instance, 0x1299, &title_buffer, 0xff);
-    ss = (int)&title_buffer;
-    show_message(main_window, local_194, ss, 0x30);
+    title = (int)&title_buffer;
+    show_message(main_window, this_text, title, 0x30);
 }

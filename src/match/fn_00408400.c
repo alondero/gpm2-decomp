@@ -22,31 +22,31 @@ extern int toupper();
 
 int FUN_00408400(void)
 {
-    int local_170_k;
-    int local_16c_j;
-    int local_168_k;
-    int local_164_k;
-    char local_160[200];
-    char local_98_a[4];
-    unsigned char local_94_a;
+    int title;
+    int this_format;
+    int f;
+    int file;
+    char this_name[200];
+    char buffer[4];
+    unsigned char letter;
     char local_90_a;
     char local_8c_p[16];
-    char local_7c_p[20];
-    char local_68_a[100];
+    char buffer_a[20];
+    char text_9[100];
     int local_4_l;
 
     local_4_l = 0;
     GetPrivateProfileStringA((int)DAT_007152f8, "CD", "d:\\", (int)&local_90_a, 0x14, (int)DAT_007152e0);
-    local_94_a = game_folder;
+    letter = game_folder;
     *(char *)DAT_00715008 = local_90_a;
     sprintf((int)(DAT_00715008 + 1), ":\\gpm2\\tunnel1.wtd");
     while (local_4_l == 0) {
-        if (toupper(*(char *)DAT_00715008) == toupper(local_94_a)) {
+        if (toupper(*(char *)DAT_00715008) == toupper(letter)) {
         }
         else {
-            local_4_l = load_file((int)DAT_00715008, (int)local_7c_p, 0x14);
+            local_4_l = load_file((int)DAT_00715008, (int)buffer_a, 0x14);
         }
-        if (load_file("clear.bat", (int)local_7c_p, 2) != 0) {
+        if (load_file("clear.bat", (int)buffer_a, 2) != 0) {
             if (local_4_l == 0) {
                 *(char *)DAT_00715008 = 0;
             }
@@ -54,24 +54,24 @@ int FUN_00408400(void)
         }
         else {
             if (local_4_l != 0) {
-                for (local_168_k = 0; local_168_k < 4; local_168_k++) {
-                    sprintf((int)local_160, "%c:\\gpm2\\wal\\ig%d_m.wav", *(char *)DAT_00715008, local_168_k + 1);
-                    local_164_k = _lopen((int)local_160, 0);
-                    _llseek(local_164_k, 0x1ea45c, 0);
-                    if (_lread(local_164_k, (int)local_98_a, 2) != 2) {
+                for (f = 0; f < 4; f++) {
+                    sprintf((int)this_name, "%c:\\gpm2\\wal\\ig%d_m.wav", *(char *)DAT_00715008, f + 1);
+                    file = _lopen((int)this_name, 0);
+                    _llseek(file, 0x1ea45c, 0);
+                    if (_lread(file, (int)buffer, 2) != 2) {
                         local_4_l = 0;
                     }
-                    _lclose(local_164_k);
+                    _lclose(file);
                 }
             }
         }
         if (local_4_l == 0) {
             LoadStringA(app_instance, 0x21fc, (int)text_buffer, 0xff);
-            local_16c_j = (int)text_buffer;
-            sprintf((int)local_68_a, local_16c_j, *(char *)DAT_00715008);
+            this_format = (int)text_buffer;
+            sprintf((int)text_9, this_format, *(char *)DAT_00715008);
             LoadStringA(app_instance, 0x21fd, (int)title_buffer, 0xff);
-            local_170_k = (int)title_buffer;
-            if (show_message(main_window, (int)local_68_a, local_170_k, 5) == 2) {
+            title = (int)title_buffer;
+            if (show_message(main_window, (int)text_9, title, 5) == 2) {
                 local_4_l = 1;
                 *(char *)DAT_00715008 = 0;
                 return 0;

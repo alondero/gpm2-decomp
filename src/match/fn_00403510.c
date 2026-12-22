@@ -8,21 +8,21 @@
 
 int _chmod();
 
-unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3)
+unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size)
 {
-    HFILE local_8;
+    HFILE file;
 
-    local_8 = _lcreat(param_1, 0);
-    if (local_8 == -1) {
-        if (_chmod(param_1, 0x180) != 0) {
+    file = _lcreat(name, 0);
+    if (file == -1) {
+        if (_chmod(name, 0x180) != 0) {
             MessageBeep(0);
         }
-        local_8 = _lcreat(param_1, 0);
-        if (local_8 == -1) {
+        file = _lcreat(name, 0);
+        if (file == -1) {
             return 0;
         }
     }
-    _lwrite(local_8, param_2, param_3);
-    _lclose(local_8);
+    _lwrite(file, buffer, size);
+    _lclose(file);
     return 1;
 }

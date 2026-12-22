@@ -12,40 +12,40 @@ void FUN_004ed780(int param_1)
 {
 #pragma pack(push, 1)
     struct {
-        int local_1c;
-        char local_18;
+        int pixels;
+        char count;
         char pad_1[3];
         int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
+        int y;
+        int x;
+        int pixels_2;
         int local_4;
     } _f;
 #pragma pack(pop)
 
     _f.local_14 = DAT_005b0a84;
-    _f.local_8 = param_1;
-    _f.local_10 = DAT_005b08d4;
+    _f.pixels_2 = param_1;
+    _f.y = DAT_005b08d4;
     _f.local_4 = DAT_005b08d0 + DAT_005b04b0;
     while (--_f.local_14 >= 0) {
-        _f.local_c = DAT_005b04b0;
-        _f.local_8++;
-        _f.local_18 = 0;
-        while (((_f.local_c += _f.local_18) + 0) < _f.local_4) {
-            _f.local_18 = *(char *)(_f.local_8);
-            _f.local_8++;
-            if (_f.local_18 >= 0) {
-                _f.local_1c = _f.local_8;
-                _f.local_8++;
-                FUN_004ee5f0(_f.local_c, _f.local_10, *(char *)(_f.local_1c), _f.local_18);
+        _f.x = DAT_005b04b0;
+        _f.pixels_2++;
+        _f.count = 0;
+        while (((_f.x += _f.count) + 0) < _f.local_4) {
+            _f.count = *(char *)(_f.pixels_2);
+            _f.pixels_2++;
+            if (_f.count >= 0) {
+                _f.pixels = _f.pixels_2;
+                _f.pixels_2++;
+                FUN_004ee5f0(_f.x, _f.y, *(char *)(_f.pixels), _f.count);
             }
             else {
-                _f.local_18 = -_f.local_18;
-                FUN_004ee590(_f.local_c, _f.local_10, _f.local_8, _f.local_18);
-                _f.local_8 += _f.local_18;
+                _f.count = -_f.count;
+                FUN_004ee590(_f.x, _f.y, _f.pixels_2, _f.count);
+                _f.pixels_2 += _f.count;
             }
         }
-        _f.local_10++;
+        _f.y++;
     }
     return;
 }

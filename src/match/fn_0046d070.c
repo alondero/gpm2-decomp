@@ -5,18 +5,18 @@ extern int network_mode;
 int FUN_0046d250();
 int send_packet();
 
-void FUN_0046d070(int param_1, int param_2, int param_3)
+void FUN_0046d070(int target, int team, int seat)
 {
-    char aa[128];
-    int pp;
+    char data[128];
+    int the_data;
 
-    pp = (int)aa;
+    the_data = (int)data;
     if (network_mode != 0) {
-        *(int *)&aa[0] = 0;
-        *(int *)&aa[4] = 7;
-        *(int *)&aa[8] = param_2;
-        *(int *)&aa[12] = param_3;
-        pp = FUN_0046d250(&aa[16], param_2, param_3);
+        *(int *)&data[0] = 0;
+        *(int *)&data[4] = 7;
+        *(int *)&data[8] = team;
+        *(int *)&data[12] = seat;
+        the_data = FUN_0046d250(&data[16], team, seat);
     }
-    send_packet(0x33, 0, param_1, 0, aa, 0x80);
+    send_packet(0x33, 0, target, 0, data, 0x80);
 }

@@ -3,8 +3,8 @@
 
 #include "team.h"
 
-int FUN_004449a0(int param_1);
-int FUN_005032e0(unsigned int param_1, unsigned int param_2);
+int FUN_004449a0(int team);
+int FUN_005032e0(unsigned int team, unsigned int other_team);
 
 void FUN_00444910(void)
 {

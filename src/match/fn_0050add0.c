@@ -32,7 +32,7 @@ int FUN_00522300();
 
 void FUN_0050add0(int param_1)
 {
-    int local_4;
+    int car;
 
     FUN_0050ac70();
     DAT_00651b48 = 0;
@@ -69,8 +69,8 @@ void FUN_0050add0(int param_1)
         first_finisher = 0xffff;
     }
     if (session_type < 4) {
-        for (local_4 = 0; local_4 < car_count; local_4++) {
-            DAT_00638ba8[local_4 * 0x606 + 0x16] = 0;
+        for (car = 0; car < car_count; car++) {
+            DAT_00638ba8[car * 0x606 + 0x16] = 0;
         }
     }
     if (((stages_to_play >> 2) & 1) != 0 &&

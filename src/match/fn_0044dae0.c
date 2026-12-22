@@ -6,7 +6,7 @@
 
 #pragma intrinsic(memset)
 
-void FUN_0044dae0(int param_1, int param_2)
+void FUN_0044dae0(int colours, int count_2)
 {
     struct {
         int half;
@@ -23,10 +23,10 @@ void FUN_0044dae0(int param_1, int param_2)
     memset(f.palette, 0, 0x400);
     f.dc = GetDC((HWND)0);
     if (GetSystemPaletteUse(f.dc) == 2) {
-        for (f.index = 0; f.index < param_2; f.index = f.index + 1) {
-            f.palette[f.index * 4] = *(unsigned char *)(param_1 + 2 + f.index * 4);
-            f.palette[f.index * 4 + 1] = *(unsigned char *)(param_1 + 1 + f.index * 4);
-            f.palette[f.index * 4 + 2] = *(unsigned char *)(param_1 + f.index * 4);
+        for (f.index = 0; f.index < count_2; f.index = f.index + 1) {
+            f.palette[f.index * 4] = *(unsigned char *)(colours + 2 + f.index * 4);
+            f.palette[f.index * 4 + 1] = *(unsigned char *)(colours + 1 + f.index * 4);
+            f.palette[f.index * 4 + 2] = *(unsigned char *)(colours + f.index * 4);
             f.palette[f.index * 4 + 3] = 1;
         }
         for (; f.index < 0x100; f.index = f.index + 1) {
@@ -48,15 +48,15 @@ void FUN_0044dae0(int param_1, int param_2)
         for (f.index = 0; f.index < f.half; f.index = f.index + 1) {
             f.palette[f.index * 4 + 3] = 0;
         }
-        f.remaining = param_2 - f.half;
+        f.remaining = count_2 - f.half;
         goto copy2_test;
     copy2_inc:
         f.index = f.index + 1;
     copy2_test:
         if (((f.index + 0) * 1) < f.remaining) {
-            f.palette[f.index * 4] = *(unsigned char *)(param_1 + 2 + f.index * 4);
-            f.palette[f.index * 4 + 1] = *(unsigned char *)(param_1 + 1 + f.index * 4);
-            f.palette[f.index * 4 + 2] = *(unsigned char *)(param_1 + f.index * 4);
+            f.palette[f.index * 4] = *(unsigned char *)(colours + 2 + f.index * 4);
+            f.palette[f.index * 4 + 1] = *(unsigned char *)(colours + 1 + f.index * 4);
+            f.palette[f.index * 4 + 2] = *(unsigned char *)(colours + f.index * 4);
             f.palette[f.index * 4 + 3] = 1;
             goto copy2_inc;
         }

@@ -4,9 +4,9 @@
 #include "team.h"
 
 extern unsigned int network_mode;
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
-void FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char param_3, int param_4, ...)
+void FUN_004cbb90(unsigned char param_1, unsigned char team, unsigned char param_3, int param_4, ...)
 {
     struct {
         unsigned char counter;
@@ -19,11 +19,11 @@ void FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char pa
     } frame;
 
     frame.counter = 0;
-    if ((teams[(unsigned int)param_2].control != 1) || (param_2 == 0)) {
+    if ((teams[(unsigned int)team].control != 1) || (team == 0)) {
     }
     else {
         frame.first = param_1;
-        frame.second = param_2;
+        frame.second = team;
         frame.third = param_3;
         frame.cursor = &param_4;
         do {
@@ -34,7 +34,7 @@ void FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char pa
         } while (frame.value != -1 && (unsigned int)frame.counter < 10);
         frame.cursor = 0;
         if (network_mode != 0) {
-            send_packet(0x53, 0, param_2, 0, &frame.first, 0x2c);
+            send_packet(0x53, 0, team, 0, &frame.first, 0x2c);
         }
     }
 }

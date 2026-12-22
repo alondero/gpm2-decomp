@@ -19,8 +19,8 @@ void FUN_0041f930(int param_1)
 {
 #pragma pack(push, 1)
     struct {
-        int local_8;
-        int local_4;
+        int text;
+        int title;
     } _f;
 #pragma pack(pop)
 
@@ -37,9 +37,9 @@ void FUN_0041f930(int param_1)
     else {
         show_area(0, 0, 0x280, 0x1cc);
         LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-        _f.local_4 = (int)title_buffer;
+        _f.title = (int)title_buffer;
         LoadStringA(app_instance, 0x3aa3, (int)text_buffer, 0xff);
-        _f.local_8 = (int)text_buffer;
-        show_message(main_window, _f.local_8, _f.local_4, 0);
+        _f.text = (int)text_buffer;
+        show_message(main_window, _f.text, _f.title, 0);
     }
 }

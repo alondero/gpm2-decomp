@@ -3,7 +3,7 @@
 
 int draw_page();
 
-void show_page(int a1)
+void show_page(int flags)
 {
-    draw_page(a1);
+    draw_page(flags);
 }

@@ -7,11 +7,11 @@ int strcmp();
 
 int FUN_00535fb0(int param_1)
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < 0xd; pp++) {
-        if (strcmp((char *)&((short *)DAT_0054ccb0)[param_1 * 35] + 0x18, &DAT_0071c810[pp * 10]) == 0) {
-            return pp;
+    for (i = 0; i < 0xd; i++) {
+        if (strcmp((char *)&((short *)DAT_0054ccb0)[param_1 * 35] + 0x18, &DAT_0071c810[i * 10]) == 0) {
+            return i;
         }
     }
     return 0;

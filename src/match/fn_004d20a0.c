@@ -7,21 +7,21 @@ int FUN_004d2150(void);
 
 void FUN_004d20a0(void)
 {
-    int local_24;
-    int local_20;
+    int team;
+    int count_7;
     int local_1c [5];
     int local_8;
 
-    for (local_24 = 0; local_24 < 4; local_24 = local_24 + 1) {
-        local_1c[local_24] = 0;
+    for (team = 0; team < 4; team = team + 1) {
+        local_1c[team] = 0;
     }
-    local_20 = 0;
-    for (local_24 = 0; local_24 < 4; local_24 = local_24 + 1) {
-        if (teams[local_24].control == 5) {
-            local_1c[local_20] = local_24;
-            local_20 = local_20 + 1;
+    count_7 = 0;
+    for (team = 0; team < 4; team = team + 1) {
+        if (teams[team].control == 5) {
+            local_1c[count_7] = team;
+            count_7 = count_7 + 1;
         }
     }
-    local_8 = local_20;
+    local_8 = count_7;
     FUN_004d2150(local_1c);
 }

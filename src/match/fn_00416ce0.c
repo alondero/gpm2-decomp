@@ -9,15 +9,15 @@ extern int page_subject;
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int FUN_004148b0(void);
-int FUN_00416b90(int param_1, int param_2);
+int FUN_00416b90(int team, int param_2);
 int FUN_00416e20(void);
-int show_page(unsigned int param_1);
+int show_page(unsigned int flags);
 
 void pick_driver_to_view_panel_action(void)
 {
-    unsigned int local_8;
+    unsigned int control_value;
 
     switch (panel_control) {
     case 0:
@@ -35,12 +35,12 @@ void pick_driver_to_view_panel_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            local_8 = panel_controls[panel_control].value;
+            control_value = panel_controls[panel_control].value;
         }
         else {
-            local_8 = page_controls[active_control].value;
+            control_value = page_controls[active_control].value;
         }
-        if (page_subject != local_8) {
+        if (page_subject != control_value) {
             FUN_00416b90(page_subject, 0);
             if (ui_mode == '\n') {
                 page_subject = panel_controls[panel_control].value;

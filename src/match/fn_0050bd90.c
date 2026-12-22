@@ -12,12 +12,12 @@ void FUN_0050be40();
 
 void FUN_0050bd90()
 {
-    int pp;
+    int i;
 
     if (network_mode != 0 && network_player == 0) {
-        for (pp = 0; network_players[0] > pp; pp++) {
-            FUN_0050be40(pp);
-            DAT_00646057[pp] = focus_car;
+        for (i = 0; network_players[0] > i; i++) {
+            FUN_0050be40(i);
+            DAT_00646057[i] = focus_car;
         }
         race_team = network_player;
         FUN_0050be40(race_team);

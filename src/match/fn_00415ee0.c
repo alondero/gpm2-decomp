@@ -12,14 +12,14 @@ extern int panel_y;
 extern unsigned char text_buffer;
 extern short player_team;
 extern int app_instance;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int show_panel(int param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, int place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int show_panel(int flags);
 int draw_pick_driver_to_hire_panel(void);
 int pick_driver_to_hire_panel_action(void);
-unsigned int driver_has_next_contract(unsigned int param_1);
-int find_driver(unsigned int param_1, unsigned int param_2);
+unsigned int driver_has_next_contract(unsigned int driver);
+int find_driver(unsigned int team, unsigned int seat);
 
 void show_pick_driver_to_hire_panel(void)
 {
@@ -29,13 +29,13 @@ void show_pick_driver_to_hire_panel(void)
         char *text2;
         char *text1;
         char *text0;
-        int local_14;
+        int team;
         int bVar1;
-        int local_c;
+        int y;
         int iVar2;
     } f;
 
-    f.local_14 = 0;
+    f.team = 0;
     f.bVar1 = 0;
     DAT_006b7588 = player_team == 0;
     DAT_006b7575 = (char)page_choice_2;
@@ -70,11 +70,11 @@ void show_pick_driver_to_hire_panel(void)
     LoadStringA(app_instance, 0x2738, &text_buffer, 0xff);
     f.text4 = &text_buffer;
     add_panel_control(0, f.text4, 0x10e, 0, 3, 0x65, 1, 0, 0x4000);
-    f.local_c = panel_y + 0x1c;
-    for (; f.local_14 < 0xd; f.local_14 = f.local_14 + 1) {
-        if (((player_team + 0) != f.local_14) && (teams[f.local_14].control != 2)) {
-            add_panel_hotspot(f.local_14, 0xb0, f.local_c, 400, 0x10);
-            f.local_c = f.local_c + 0x10;
+    f.y = panel_y + 0x1c;
+    for (; f.team < 0xd; f.team = f.team + 1) {
+        if (((player_team + 0) != f.team) && (teams[f.team].control != 2)) {
+            add_panel_hotspot(f.team, 0xb0, f.y, 400, 0x10);
+            f.y = f.y + 0x10;
         }
     }
     show_panel(0);

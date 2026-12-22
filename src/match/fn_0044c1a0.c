@@ -15,8 +15,8 @@
 extern int network_players;
 extern unsigned char text_buffer;
 extern int app_instance;
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
-int FUN_00509ad0(LPARAM param_1);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+int FUN_00509ad0(LPARAM lparam);
 int memset();
 int strchr();
 int strcpy();
@@ -24,26 +24,26 @@ int strlen();
 
 void FUN_0044c1a0(void)
 {
-    int jj;
-    int mm;
+    int the_text;
+    int i;
 
     struct frame {
-        char local_2c4 [500];
+        char data [500];
         int local_d0;
-        char local_cc [200];
+        char text [200];
     } pp;
 
-    pp.local_2c4[0] = 0;
+    pp.data[0] = 0;
     pp.local_d0 = 0;
     LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
-    jj = (int)&text_buffer;
-    FUN_00509ad0(jj);
-    for (mm = 0; (&network_players)[0] > mm; mm = mm + 1) {
-        FUN_00509ad0(pp.local_cc);
-        strcpy(strchr(pp.local_2c4, 0) + 1, pp.local_cc);
-        pp.local_d0 = strlen(pp.local_cc) + 1;
+    the_text = (int)&text_buffer;
+    FUN_00509ad0(the_text);
+    for (i = 0; (&network_players)[0] > i; i = i + 1) {
+        FUN_00509ad0(pp.text);
+        strcpy(strchr(pp.data, 0) + 1, pp.text);
+        pp.local_d0 = strlen(pp.text) + 1;
     }
-    memset(pp.local_cc, 0x2d, 0xc6);
-    FUN_00509ad0(pp.local_cc);
-    send_packet(0x67, 0, 0xfe, 0, pp.local_2c4, pp.local_d0);
+    memset(pp.text, 0x2d, 0xc6);
+    FUN_00509ad0(pp.text);
+    send_packet(0x67, 0, 0xfe, 0, pp.data, pp.local_d0);
 }

@@ -9,19 +9,19 @@
 
 extern int DAT_006dfa20;
 extern int palette;
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
 void FUN_004f8b70(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
 {
-    HDC pp;
+    HDC dc_8;
     int mm;
-    HWND jj;
+    HWND handle;
 
     mm = param_2;
-    jj = windows[0].handle;
-    pp = GetDC(jj);
-    use_palette(pp, palette, 0);
-    WinGBitBlt(pp, param_1, param_2, param_3, param_4, DAT_006dfa20, param_1, mm);
-    ReleaseDC(jj, pp);
+    handle = windows[0].handle;
+    dc_8 = GetDC(handle);
+    use_palette(dc_8, palette, 0);
+    WinGBitBlt(dc_8, param_1, param_2, param_3, param_4, DAT_006dfa20, param_1, mm);
+    ReleaseDC(handle, dc_8);
 }

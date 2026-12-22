@@ -12,7 +12,7 @@ extern int pressed_key;
 extern int DAT_00715404;
 extern int _DAT_00715400;
 int FUN_0040adf0(void);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void FUN_0040a840(void)
 {

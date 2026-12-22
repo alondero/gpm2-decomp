@@ -11,7 +11,7 @@
 int strcpy();
 int strlen();
 
-void FUN_004ada40(HFILE param_1, int param_2, int param_3)
+void FUN_004ada40(HFILE file, int param_2, int param_3)
 {
     struct {
         short len[2];
@@ -20,8 +20,8 @@ void FUN_004ada40(HFILE param_1, int param_2, int param_3)
 
     while (param_3-- > 0) {
         frame.len[0] = (short)(strlen(*(char **)(param_2 + param_3 * 4)) + 1);
-        _lread(param_1, frame.len, 2);
-        _lread(param_1, frame.text, (int)frame.len[0]);
+        _lread(file, frame.len, 2);
+        _lread(file, frame.text, (int)frame.len[0]);
         strcpy(*(char **)(param_2 + param_3 * 4), frame.text);
     }
 }

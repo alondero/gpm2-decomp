@@ -7,8 +7,8 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int restore_area(int x, int y, int width, int height);
 
 void FUN_00422940(void)
 {

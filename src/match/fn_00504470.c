@@ -35,8 +35,8 @@ extern unsigned int _DAT_00589fd4;
 extern char s__s_SaveGame_Net_0071b92c[];
 int FUN_0043c3a0(void);
 int FUN_00444910(void);
-int save_or_load(int param_1, char *param_2);
-int send_file(unsigned int param_1, LPCSTR param_2, unsigned char param_3);
+int save_or_load(int mode, char *name);
+int send_file(unsigned int param_1, LPCSTR name, unsigned char param_3);
 int show_waiting_notice(void);
 int FUN_005354c0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int memcpy();
@@ -47,8 +47,8 @@ void FUN_00504470(int param_1)
 {
 #pragma pack(push, 1)
     struct frame {
-        int local_1b8;
-        unsigned int local_1b4;
+        int i;
+        unsigned int j;
         unsigned char local_4[2];
         unsigned int local_1ae;
         unsigned int local_1aa;
@@ -56,14 +56,14 @@ void FUN_00504470(int param_1)
         unsigned int local_1a2;
         unsigned char local_19e_pad[2];
         unsigned char local_19c;
-        unsigned char local_19b [199];
+        unsigned char buffer [199];
         int local_d4;
-        int local_d0;
-        char local_cc [200];
+        int team;
+        char name [200];
     } f;
 #pragma pack(pop)
 
-    f.local_1b4 = 0;
+    f.j = 0;
     network_mode = 2;
     DAT_0054e6c0 = 2;
     if (DAT_0071c8c4 != 0) {
@@ -72,18 +72,18 @@ void FUN_00504470(int param_1)
         f.local_d4 = DAT_0071c8cc + 1;
         network_players = f.local_d4;
         network_player = 0;
-        for (f.local_d0 = 0; f.local_d0 < 0xe; f.local_d0 = f.local_d0 + 1) {
-            teams[f.local_d0].control = 0;
+        for (f.team = 0; f.team < 0xe; f.team = f.team + 1) {
+            teams[f.team].control = 0;
         }
-        for (f.local_1b4 = 0; (int)f.local_1b4 < f.local_d4 + 0; f.local_1b4 = f.local_1b4 + 1) {
-            f.local_d0 = 0;
+        for (f.j = 0; (int)f.j < f.local_d4 + 0; f.j = f.j + 1) {
+            f.team = 0;
             goto player_scan_test;
         player_scan_increment:
-            f.local_d0 = f.local_d0 + 1;
+            f.team = f.team + 1;
         player_scan_test:
-            if (f.local_d0 < 0xd) {
-                if (strcmp(&team_names + (unsigned int)teams[f.local_d0].name * 0x14,
-                    &DAT_0054ccb0 + f.local_1b4 * 0x46 + 0x18) == 0) {
+            if (f.team < 0xd) {
+                if (strcmp(&team_names + (unsigned int)teams[f.team].name * 0x14,
+                    &DAT_0054ccb0 + f.j * 0x46 + 0x18) == 0) {
                 }
                 else {
                     goto player_scan_increment;
@@ -91,42 +91,42 @@ void FUN_00504470(int param_1)
             }
         player_scan_done:
             ;
-            *(short *)(&DAT_00589f02 + f.local_1b4 * 0x22) = (short)f.local_1b4;
-            (&link_players)[f.local_1b4 * 0x22] = 0;
-            teams[f.local_d0].control = 1;
-            if (f.local_1b4 == 0) {
-                teams[f.local_d0].difficulty = DAT_0069c94c;
+            *(short *)(&DAT_00589f02 + f.j * 0x22) = (short)f.j;
+            (&link_players)[f.j * 0x22] = 0;
+            teams[f.team].control = 1;
+            if (f.j == 0) {
+                teams[f.team].difficulty = DAT_0069c94c;
             }
             else {
-                teams[f.local_d0].difficulty = (&DAT_0054ccf2)[f.local_1b4 * 0x46];
+                teams[f.team].difficulty = (&DAT_0054ccf2)[f.j * 0x46];
             }
             FUN_00444910();
         }
-        for (f.local_1b8 = 1; f.local_1b8 < 4; f.local_1b8 = f.local_1b8 + 1) {
-            if (*(int *)((int)&DAT_0054ccc4 + f.local_1b8 * 0x46) != 0) {
-                teams[*(short *)(&DAT_0054ccf4 + f.local_1b8 * 0x46)].difficulty =
-                    (&DAT_0054ccf2)[f.local_1b8 * 0x46];
+        for (f.i = 1; f.i < 4; f.i = f.i + 1) {
+            if (*(int *)((int)&DAT_0054ccc4 + f.i * 0x46) != 0) {
+                teams[*(short *)(&DAT_0054ccf4 + f.i * 0x46)].difficulty =
+                    (&DAT_0054ccf2)[f.i * 0x46];
             }
         }
         teams[13].control = 2;
         teams[12].control = 2;
         teams[11].control = 2;
         link_players = 1;
-        f.local_1b4 = 1;
+        f.j = 1;
         goto send_test;
     send_increment:
-        f.local_1b4 = f.local_1b4 + 1;
+        f.j = f.j + 1;
     send_test:
-        if ((f.local_d4 + 0) > (int)f.local_1b4) {
+        if ((f.local_d4 + 0) > (int)f.j) {
             f.local_4[0] = 0x1f;
             f.local_4[1] = 0;
             f.local_1ae = 0x16;
             f.local_1aa = 0;
             f.local_1a6 = 0;
-            f.local_1a2 = f.local_d4 << 8 | f.local_1b4;
-            f.local_19c = (unsigned char)f.local_1b4;
-            memcpy(f.local_19b, &f.local_4[0], 0x12);
-            FUN_005354c0(f.local_1b4, &f.local_19c, 0x13);
+            f.local_1a2 = f.local_d4 << 8 | f.j;
+            f.local_19c = (unsigned char)f.j;
+            memcpy(f.buffer, &f.local_4[0], 0x12);
+            FUN_005354c0(f.j, &f.local_19c, 0x13);
             goto send_increment;
         }
     send_done:
@@ -138,9 +138,9 @@ void FUN_00504470(int param_1)
         DAT_00589fa8 = 1;
         DAT_00589fd8 = 0;
         _DAT_00589fd4 = 1;
-        sprintf(f.local_cc, s__s_SaveGame_Net_0071b92c, &game_folder);
-        save_or_load(1, f.local_cc);
-        send_file(0xfb, f.local_cc, 0x62);
+        sprintf(f.name, s__s_SaveGame_Net_0071b92c, &game_folder);
+        save_or_load(1, f.name);
+        send_file(0xfb, f.name, 0x62);
         show_waiting_notice();
         DAT_00589fa8 = 0;
     }

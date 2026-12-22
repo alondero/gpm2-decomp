@@ -7,20 +7,20 @@ extern unsigned int framebuffer;
 extern int saved_screen;
 extern int framebuffer;
 
-void FUN_0046ecc0(int p1, int row, int width, int height)
+void FUN_0046ecc0(int x, int row, int width, int height)
 {
-    int dd;
-    int nn;
+    int screen;
+    int the_saved;
     int rr;
-    int ii;
+    int k;
 
-    nn = saved_screen;
-    dd = framebuffer;
-    ii = 0;
-    rr = row * 0x280 + p1;
+    the_saved = saved_screen;
+    screen = framebuffer;
+    k = 0;
+    rr = row * 0x280 + x;
     for (; height >= 0; height--) {
-        for (ii = width; ii >= 0; ii--) {
-            *(char *)(rr + nn) = *(char *)(rr + dd);
+        for (k = width; k >= 0; k--) {
+            *(char *)(rr + the_saved) = *(char *)(rr + screen);
             rr++;
         }
         rr += 0x27f;

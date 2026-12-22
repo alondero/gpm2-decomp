@@ -10,9 +10,9 @@ extern int panel_control;
 extern char game_difficulty;
 extern int active_control;
 extern short _DAT_00716254;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int show_career_options_page(void);
-int FUN_0043c0e0(int param_1, int param_2);
+int FUN_0043c0e0(int param_1, int redraw);
 int FUN_0043c3a0(void);
 int FUN_0043cc80(void);
 

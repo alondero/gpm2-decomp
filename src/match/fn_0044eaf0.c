@@ -9,27 +9,27 @@ extern int (*page_after_draw)();
 extern int DAT_00717608;
 extern int control_count;
 int FUN_004079d0(unsigned int param_1);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_control(int param_1, unsigned int param_2);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_control(int control, unsigned int flags);
 int FUN_00451140(void);
 
-void draw_page(int param_1)
+void draw_page(int flags)
 {
-    int local_8;
+    int control;
 
-    local_8 = 0;
+    control = 0;
     (*page_draw)();
     if (DAT_00690a04 != 0) {
         FUN_00451140();
     }
-    for (; local_8 < control_count; local_8 = local_8 + 1) {
-        draw_control(local_8, 4);
+    for (; control < control_count; control = control + 1) {
+        draw_control(control, 4);
     }
     FUN_004079d0(4);
     if (page_after_draw != (code *)0x0) {
         (*page_after_draw)();
     }
-    if ((param_1 & 4) == 0) {
+    if ((flags & 4) == 0) {
         refresh_area(0, 0, 0x280, 0x1cb);
     }
     DAT_00717608 = 0;

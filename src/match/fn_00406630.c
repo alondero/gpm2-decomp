@@ -5,13 +5,13 @@
 
 extern unsigned int panel_control_count;
 extern unsigned char DAT_007152c8;
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 
-void add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5)
+void add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height)
 {
-    add_panel_control(param_1, &DAT_007152c8, param_2, param_3, 0, 0, 0, 0, 4);
+    add_panel_control(value, &DAT_007152c8, x, y, 0, 0, 0, 0, 4);
     panel_controls[panel_control_count - 1].right =
-        panel_controls[panel_control_count - 1].left + param_4;
+        panel_controls[panel_control_count - 1].left + width;
     panel_controls[panel_control_count - 1].bottom =
-        panel_controls[panel_control_count - 1].top + param_5;
+        panel_controls[panel_control_count - 1].top + height;
 }

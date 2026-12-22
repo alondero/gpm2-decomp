@@ -20,21 +20,21 @@ extern char DAT_007170b0;
 extern char DAT_007170b4;
 extern char DAT_007170b8;
 extern char DAT_007170bc;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int show_panel(unsigned char flags);
 int draw_winning_points_panel(void);
 int winning_points_panel_action(void);
-int add_customise_buttons(unsigned char param_1);
-int add_panel_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int add_customise_buttons(unsigned char buttons);
+int add_panel_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int sprintf();
 
 void show_winning_points_panel(void)
 {
     struct {
         int address;
-        int local_18;
+        int i;
         int *local_14;
-        char local_10[12];
+        char text[12];
     } f;
 
     f.local_14 = scratch_buffer;
@@ -45,21 +45,21 @@ void show_winning_points_panel(void)
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);
-    for (f.local_18 = 0; f.local_18 < 0x16; f.local_18 = f.local_18 + 1) {
-        *f.local_14 = (int)*(short *)(&points_for_place + f.local_18 * 2);
+    for (f.i = 0; f.i < 0x16; f.i = f.i + 1) {
+        *f.local_14 = (int)*(short *)(&points_for_place + f.i * 2);
         f.local_14 = f.local_14 + 1;
     }
-    for (f.local_18 = 0; f.local_18 < 10; f.local_18 = f.local_18 + 1) {
-        sprintf(f.local_10, &DAT_007170b0, (int)*(short *)(&points_for_place + f.local_18 * 2));
-        add_panel_text_field(0x46, f.local_18 * 0x12 + 0x36, 0x69, f.local_18 * 0x12 + 0x46, 0, 2, f.local_10, 0);
+    for (f.i = 0; f.i < 10; f.i = f.i + 1) {
+        sprintf(f.text, &DAT_007170b0, (int)*(short *)(&points_for_place + f.i * 2));
+        add_panel_text_field(0x46, f.i * 0x12 + 0x36, 0x69, f.i * 0x12 + 0x46, 0, 2, f.text, 0);
     }
-    for (f.local_18 = 0; f.local_18 < 10; f.local_18 = f.local_18 + 1) {
-        sprintf(f.local_10, &DAT_007170b4, (int)*(short *)(&DAT_006b37e4 + f.local_18 * 2));
-        add_panel_text_field(0xe6, f.local_18 * 0x12 + 0x36, 0x109, f.local_18 * 0x12 + 0x46, 0, 2, f.local_10, 0);
+    for (f.i = 0; f.i < 10; f.i = f.i + 1) {
+        sprintf(f.text, &DAT_007170b4, (int)*(short *)(&DAT_006b37e4 + f.i * 2));
+        add_panel_text_field(0xe6, f.i * 0x12 + 0x36, 0x109, f.i * 0x12 + 0x46, 0, 2, f.text, 0);
     }
-    sprintf(f.local_10, &DAT_007170b8, (int)DAT_006b37f8);
-    add_panel_text_field(0x46, 0x129, 0x6e, 0x139, 0, 2, f.local_10, 0);
-    sprintf(f.local_10, &DAT_007170bc, (int)points_for_pole);
-    add_panel_text_field(0x46, 0x14c, 0x6e, 0x15c, 0, 2, f.local_10, 0);
+    sprintf(f.text, &DAT_007170b8, (int)DAT_006b37f8);
+    add_panel_text_field(0x46, 0x129, 0x6e, 0x139, 0, 2, f.text, 0);
+    sprintf(f.text, &DAT_007170bc, (int)points_for_pole);
+    add_panel_text_field(0x46, 0x14c, 0x6e, 0x15c, 0, 2, f.text, 0);
     show_panel(0);
 }

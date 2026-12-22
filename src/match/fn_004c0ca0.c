@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern int unused_0;
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int team, unsigned int seat);
 
 void FUN_004c0ca0(void)
 {

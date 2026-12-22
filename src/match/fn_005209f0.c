@@ -12,28 +12,28 @@ extern char DAT_0066e4e0[];
 extern int DAT_0066e50c;
 extern int FUN_0052e690();
 
-void FUN_005209f0(int param_1, int param_2, int param_3)
+void FUN_005209f0(int car, int other_car, int param_3)
 {
 #pragma pack(push, 1)
     struct {
-        int local_18;
-        int local_14;
-        int local_10;
+        int driver;
+        int team;
+        int other_team;
         int local_c;
-        int local_8;
+        int other_driver;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_10 = -1;
+    _f.other_team = -1;
     _f.local_c = param_3;
-    if (param_2 != -1) {
-        _f.local_10 = cars[param_2].team;
-        _f.local_18 = cars[param_2].driver;
+    if (other_car != -1) {
+        _f.other_team = cars[other_car].team;
+        _f.driver = cars[other_car].driver;
     }
-    if (param_1 != -1) {
-        _f.local_14 = cars[param_1].team;
-        _f.local_8 = cars[param_1].driver;
+    if (car != -1) {
+        _f.team = cars[car].team;
+        _f.other_driver = cars[car].driver;
     }
     if (session_type == 5) {
         switch (param_3) {
@@ -41,7 +41,7 @@ void FUN_005209f0(int param_1, int param_2, int param_3)
         case 4:
         case 5:
         case 6:
-            FUN_0052e690(5, param_1, param_2);
+            FUN_0052e690(5, car, other_car);
             _f.local_4 = 0;
             break;
         case 0x14:
@@ -49,14 +49,14 @@ void FUN_005209f0(int param_1, int param_2, int param_3)
             FUN_0052e690(0xb, -1, -1);
             break;
         default:
-            if (cars[param_1].state == 0x82) {
+            if (cars[car].state == 0x82) {
                 return;
             }
             else {
                 switch (param_3) {
                 case 7:
                     _f.local_4 = 1;
-                    FUN_0052e690(4, param_1, param_2);
+                    FUN_0052e690(4, car, other_car);
                     break;
                 case 3:
                     _f.local_4 = 2;
@@ -65,7 +65,7 @@ void FUN_005209f0(int param_1, int param_2, int param_3)
                     _f.local_4 = 1;
                     break;
                 case 1:
-                    FUN_0052e690(3, param_1, param_2);
+                    FUN_0052e690(3, car, other_car);
                     _f.local_4 = 2;
                     break;
                 case 0xa:
@@ -84,20 +84,20 @@ void FUN_005209f0(int param_1, int param_2, int param_3)
             return;
         }
     }
-    if (((param_2 == -1 && (param_1 == -1 || (1 << (char)_f.local_4 & *(unsigned char *)(DAT_0066e4e0 + param_1)) != 0)) || (param_2 != -1 && (1 << (char)_f.local_4 & *(unsigned char *)(DAT_0066e4e0 + param_2)) != 0) || param_3 == 0x14) && DAT_006510d1 != 9 && (DAT_006510d1 == 0 || DAT_006510d1 == 1 || DAT_006510d1 == 0xa || param_3 == 0x14)) {
+    if (((other_car == -1 && (car == -1 || (1 << (char)_f.local_4 & *(unsigned char *)(DAT_0066e4e0 + car)) != 0)) || (other_car != -1 && (1 << (char)_f.local_4 & *(unsigned char *)(DAT_0066e4e0 + other_car)) != 0) || param_3 == 0x14) && DAT_006510d1 != 9 && (DAT_006510d1 == 0 || DAT_006510d1 == 1 || DAT_006510d1 == 0xa || param_3 == 0x14)) {
         if (_f.local_c == 1 || _f.local_c == 0xa) {
-            if (cars[param_1].state == 0x86 || cars[param_1].state == 0x84 || cars[param_1].state == 0x85 || cars[param_1].state == 0x82) {
+            if (cars[car].state == 0x86 || cars[car].state == 0x84 || cars[car].state == 0x85 || cars[car].state == 0x82) {
                 return;
             }
         }
         else {
-            if ((_f.local_c == 7 || _f.local_c == 8) && cars[param_1].pit_wish == 0x64) {
+            if ((_f.local_c == 7 || _f.local_c == 8) && cars[car].pit_wish == 0x64) {
                 return;
             }
         }
         *(int *)(DAT_0066dea0 + (DAT_0066e50c << 4)) = param_3;
-        *(int *)(DAT_0066dea4 + (DAT_0066e50c << 4)) = param_1;
-        *(int *)(DAT_0066dea8 + (DAT_0066e50c << 4)) = param_2;
+        *(int *)(DAT_0066dea4 + (DAT_0066e50c << 4)) = car;
+        *(int *)(DAT_0066dea8 + (DAT_0066e50c << 4)) = other_car;
         DAT_0066e50c++;
     }
 }

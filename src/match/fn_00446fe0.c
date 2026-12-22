@@ -23,32 +23,32 @@ extern unsigned char DAT_00717330;
 extern char s_abort_edy_0071730c[];
 extern char s_custom_pcx_00717300[];
 extern char s_resulcar_edy_00717318[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_panel(unsigned char param_1);
-int load_backdrop(char *param_1, unsigned int param_2);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
+int show_panel(unsigned char flags);
+int load_backdrop(char *name, unsigned int flags);
 int draw_car_colours_panel(void);
 int car_colours_panel_action(void);
-int disable_control(int param_1);
+int disable_control(int control);
 
 void show_car_colours_panel(void)
 {
     struct {
         char *text;
-        int local_14;
+        int team;
         int limit;
         int saved_y;
         int saved_x;
         int *out;
     } s;
 
-    s.local_14 = 0;
+    s.team = 0;
     s.out = (int *)scratch_buffer;
     s.limit = 3;
-    for (; s.local_14 < 0xd; s.local_14 = s.local_14 + 1) {
-        *s.out = (unsigned int)teams[s.local_14].livery;
+    for (; s.team < 0xd; s.team = s.team + 1) {
+        *s.out = (unsigned int)teams[s.team].livery;
         s.out = s.out + 1;
     }
     page_choice_2 = 0xffffffff;
@@ -73,9 +73,9 @@ void show_car_colours_panel(void)
     disable_control(panel_control_count - 1);
     panel_x = s.saved_x;
     panel_y = s.saved_y;
-    s.local_14 = 0;
-    for (; s.local_14 < 0xd; s.local_14 = s.local_14 + 1) {
-        add_panel_area(s.local_14, 0x14, s.local_14 * 0x1e + 0x41, 0x140, s.local_14 * 0x1e + 0x5f);
+    s.team = 0;
+    for (; s.team < 0xd; s.team = s.team + 1) {
+        add_panel_area(s.team, 0x14, s.team * 0x1e + 0x41, 0x140, s.team * 0x1e + 0x5f);
     }
     show_panel(0);
 }

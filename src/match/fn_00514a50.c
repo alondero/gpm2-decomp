@@ -12,14 +12,14 @@ void FUN_00514a50(int draw)
 {
     int pp;
     int mm;
-    int jj;
+    int i;
 
     mm = 0x4d;
     pp = 0xab;
     text_colour = 0xb;
-    jj = 0;
-    for (; jj < 4; jj++) {
-        if (DAT_00638ba8[(&jj)[0] + page_choice_3 * 0x606 + 0x5e] == 0xff) {
+    i = 0;
+    for (; i < 4; i++) {
+        if (DAT_00638ba8[(&i)[0] + page_choice_3 * 0x606 + 0x5e] == 0xff) {
             restore_area(mm, pp, 0x28, 0x14);
             draw_bevel(mm, pp, mm + 0x28, pp + 0x12, 0xb, 0xa, 0);
         } else {

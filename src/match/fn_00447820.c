@@ -7,15 +7,15 @@ unsigned int FUN_004f0f30(int param_1, int param_2);
 
 void FUN_00447820(void)
 {
-    int local_8;
+    int team;
 
-    for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        if ((teams[local_8].control == 0) || (teams[local_8].difficulty == 0)) {
-            teams[local_8].tyre_supplier =
-                (char)((int)(unsigned int)teams[local_8].quality >> 1);
-            teams[local_8].tyre_races = 0x10;
-            teams[local_8].tyre_races_left = teams[local_8].tyre_races;
-            teams[local_8].tyre_cost = FUN_004f0f30(teams[local_8].tyre_supplier, teams[local_8].tyre_races);
+    for (team = 0; team < 0xd; team = team + 1) {
+        if ((teams[team].control == 0) || (teams[team].difficulty == 0)) {
+            teams[team].tyre_supplier =
+                (char)((int)(unsigned int)teams[team].quality >> 1);
+            teams[team].tyre_races = 0x10;
+            teams[team].tyre_races_left = teams[team].tyre_races;
+            teams[team].tyre_cost = FUN_004f0f30(teams[team].tyre_supplier, teams[team].tyre_races);
         }
     }
 }

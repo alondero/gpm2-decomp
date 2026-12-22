@@ -6,9 +6,9 @@
 extern unsigned char DAT_006515b0;
 extern unsigned char DAT_006515d6[];
 extern unsigned int page_choice_1;
-int find_designer(int param_1);
-int find_engineer(int param_1);
-int find_mechanic(int param_1);
+int find_designer(int team);
+int find_engineer(int team);
+int find_mechanic(int team);
 
 void FUN_004a7350(void)
 {

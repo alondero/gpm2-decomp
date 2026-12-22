@@ -14,7 +14,7 @@ extern int DAT_0058a600;
 extern int DAT_00638ba8;
 extern int page_choice_2;
 extern short player_team;
-int team_car(int param_1, int param_2);
+int team_car(int seat, int team);
 int FUN_004f9db0(int param_1);
 int FUN_004f9f00(void);
 int FUN_004fbcb0(void);

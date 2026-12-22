@@ -7,11 +7,11 @@ int send_packet();
 void FUN_00533b50()
 {
     int pp;
-    int mm;
+    int data;
 
     if (network_mode != 0) {
-        mm = 6;
+        data = 6;
         pp = 0;
-        send_packet(0x1d, 0, 0xfe, 0, &mm, 8);
+        send_packet(0x1d, 0, 0xfe, 0, &data, 8);
     }
 }

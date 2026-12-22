@@ -7,9 +7,9 @@ extern short race_index;
 extern unsigned char DAT_007181f0;
 extern unsigned char DAT_00718480;
 
-unsigned int FUN_0047d350(int param_1, int param_2, int param_3)
+unsigned int FUN_0047d350(int team, int param_2, int param_3)
 {
-    unsigned int local_4c;
+    unsigned int result;
     int local_48 [17];
 
     local_48[0] = 0x8c;
@@ -29,15 +29,15 @@ unsigned int FUN_0047d350(int param_1, int param_2, int param_3)
     local_48[0xe] = 0x5a;
     local_48[0xf] = 0x5a;
     local_48[0x10] = 0x5a;
-    local_4c = *(int *)(&DAT_007181f0 + param_2 * 4) * param_3 * 1000;
+    result = *(int *)(&DAT_007181f0 + param_2 * 4) * param_3 * 1000;
     if (5 < race_index) {
         if (((&DAT_00718480)[param_2] & 8) != 0) {
-            local_4c = local_48[0x10 - (unsigned int)teams[param_1].position] * local_4c;
+            result = local_48[0x10 - (unsigned int)teams[team].position] * result;
         }
         else {
-            local_4c = local_48[teams[param_1].position] * local_4c;
+            result = local_48[teams[team].position] * result;
         }
-        local_4c = local_4c / 100;
+        result = result / 100;
     }
-    return local_4c;
+    return result;
 }

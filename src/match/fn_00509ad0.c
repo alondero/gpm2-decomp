@@ -4,10 +4,10 @@
 extern int DAT_0057b2d6;
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void FUN_00509ad0(int param_1)
+void FUN_00509ad0(int lparam)
 {
-    int pp;
+    int wparam;
 
-    pp = SendMessageA(DAT_0057b2d6, 0x180, 0, param_1);
-    SendMessageA(DAT_0057b2d6, 0x186, pp, 0);
+    wparam = SendMessageA(DAT_0057b2d6, 0x180, 0, lparam);
+    SendMessageA(DAT_0057b2d6, 0x186, wparam, 0);
 }

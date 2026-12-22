@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_0042ae40(int param_1, int param_2)
+int contract_is_signed(int team, int role)
 {
-    return teams[param_1].contracts[param_2 + 4].is_signed;
+    return teams[team].contracts[role + 4].is_signed;
 }

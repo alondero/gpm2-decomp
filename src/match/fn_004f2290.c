@@ -21,11 +21,11 @@ extern unsigned char DAT_0071b2d8;
 extern unsigned char DAT_0071b2dc;
 extern unsigned char DAT_0071b2e0;
 extern unsigned char *PTR_DAT_0071ce00;
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int draw_page_background(char param_1);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
+int draw_page_background(char background);
 int FUN_00429f90(void);
-int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
+int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
 int sprintf();
 
 void draw_security_contract_page(void)

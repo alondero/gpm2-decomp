@@ -12,33 +12,33 @@ extern char DAT_00713d54[];
 extern char DAT_00713d58[];
 extern char DAT_00713d5c[];
 extern char DAT_00713d60[];
-extern int FUN_00403630();
+extern int mouse_is_inside();
 
 int FUN_0040ac00(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
-        int local_8;
-        int local_4;
+        int i;
+        int old_mouse_y;
+        int old_mouse_x;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = mouse_x;
-    _f.local_8 = mouse_y;
-    for (_f.local_c = 0; _f.local_c < 0xf; _f.local_c++) {
-        if (*(int *)(DAT_00713d50 + _f.local_c * 0x14) == 0 && *(int *)(DAT_00713d54 + _f.local_c * 0x14) == 0) {
+    _f.old_mouse_x = mouse_x;
+    _f.old_mouse_y = mouse_y;
+    for (_f.i = 0; _f.i < 0xf; _f.i++) {
+        if (*(int *)(DAT_00713d50 + _f.i * 0x14) == 0 && *(int *)(DAT_00713d54 + _f.i * 0x14) == 0) {
             return 0x270f;
         }
-        if ((char)FUN_00403630(*(int *)(DAT_00713d50 + _f.local_c * 0x14), *(int *)(DAT_00713d54 + _f.local_c * 0x14), *(int *)(DAT_00713d58 + _f.local_c * 0x14), *(int *)(DAT_00713d5c + _f.local_c * 0x14)) == 1) {
+        if ((char)mouse_is_inside(*(int *)(DAT_00713d50 + _f.i * 0x14), *(int *)(DAT_00713d54 + _f.i * 0x14), *(int *)(DAT_00713d58 + _f.i * 0x14), *(int *)(DAT_00713d5c + _f.i * 0x14)) == 1) {
             DAT_006f737c = 0;
-            if (DAT_006dc708 == 1 && (DAT_006f7340 + 0) < _f.local_c) {
+            if (DAT_006dc708 == 1 && (DAT_006f7340 + 0) < _f.i) {
                 DAT_006f737c = 1;
-                DAT_006e89f0 = *(int *)(DAT_00713d60 + _f.local_c * 0x14);
+                DAT_006e89f0 = *(int *)(DAT_00713d60 + _f.i * 0x14);
                 return 7;
             }
             else {
-                return _f.local_c;
+                return _f.i;
             }
         }
     }

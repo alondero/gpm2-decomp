@@ -6,25 +6,25 @@
 extern unsigned int DAT_0068039c;
 extern unsigned char page_text;
 extern unsigned int control_count;
-int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_0046f3a0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int FUN_0046f3a0(int control, unsigned int text_x, unsigned int text, unsigned int length);
 int strcpy();
 
-void add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6,
-    char *param_7, unsigned int param_8)
+void add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x,
+    char *text, unsigned int length)
 {
-    add_hotspot(0, param_1, param_2, param_3 - param_1, param_4 - param_2);
-    strcpy(&page_text + (control_count - 1) * 50, param_7);
+    add_hotspot(0, left, top, right - left, bottom - top);
+    strcpy(&page_text + (control_count - 1) * 50, text);
     page_controls[control_count - 1].type = 3;
-    page_controls[control_count - 1].text_x = param_6;
-    page_controls[control_count - 1].pressed_picture = param_8;
-    page_controls[control_count - 1].field_38 = param_3;
-    if (param_5 == 0) {
-        page_controls[control_count - 1].picture = param_2 + 2;
+    page_controls[control_count - 1].text_x = text_x;
+    page_controls[control_count - 1].pressed_picture = length;
+    page_controls[control_count - 1].field_38 = right;
+    if (text_y == 0) {
+        page_controls[control_count - 1].picture = top + 2;
     }
     else {
-        page_controls[control_count - 1].picture = param_5;
+        page_controls[control_count - 1].picture = text_y;
     }
-    FUN_0046f3a0(control_count - 1, param_6, param_7, param_8);
+    FUN_0046f3a0(control_count - 1, text_x, text, length);
     DAT_0068039c = 0;
 }

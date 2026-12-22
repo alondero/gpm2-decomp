@@ -3,27 +3,27 @@
 
 #include "driver.h"
 
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int team, unsigned int seat);
 
-int FUN_0041a750(unsigned int param_1)
+int FUN_0041a750(unsigned int team)
 {
-    int iVar1;
-    int iVar2;
-    int iVar3;
-    int local_8;
+    int the_driver;
+    int driver;
+    int driver_number_index;
+    int result;
 
-    iVar1 = find_driver(param_1, 0) - 1;
-    iVar2 = find_driver(param_1, 1) - 1;
-    iVar3 = find_driver(param_1, 2);
-    local_8 = 0;
-    if ((iVar1 >= 0) && (drivers[iVar1].pays_to_drive == 1)) {
-        local_8 = drivers[iVar1].salary + (unsigned int)local_8;
+    the_driver = find_driver(team, 0) - 1;
+    driver = find_driver(team, 1) - 1;
+    driver_number_index = find_driver(team, 2);
+    result = 0;
+    if ((the_driver >= 0) && (drivers[the_driver].pays_to_drive == 1)) {
+        result = drivers[the_driver].salary + (unsigned int)result;
     }
-    if ((iVar2 >= 0) && (drivers[iVar2].pays_to_drive == 1)) {
-        local_8 = drivers[iVar2].salary + (unsigned int)local_8;
+    if ((driver >= 0) && (drivers[driver].pays_to_drive == 1)) {
+        result = drivers[driver].salary + (unsigned int)result;
     }
-    if ((0 < iVar3) && (drivers[iVar3 - 1].pays_to_drive == 1)) {
-        local_8 = drivers[iVar3 - 1].salary + (unsigned int)local_8;
+    if ((0 < driver_number_index) && (drivers[driver_number_index - 1].pays_to_drive == 1)) {
+        result = drivers[driver_number_index - 1].salary + (unsigned int)result;
     }
-    return local_8;
+    return result;
 }

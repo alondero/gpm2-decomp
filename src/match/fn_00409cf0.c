@@ -10,7 +10,7 @@ extern int DAT_00715404;
 extern int DAT_00715408;
 unsigned int FUN_00409c50(void);
 int FUN_0040a8e0(void);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int FUN_00451550(void);
 
 void FUN_00409cf0(char param_1)

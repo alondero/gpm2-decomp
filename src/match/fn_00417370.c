@@ -11,8 +11,8 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void FUN_00417370(int param_1)
 {

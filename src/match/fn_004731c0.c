@@ -5,30 +5,30 @@
 
 extern char ui_mode;
 
-unsigned int FUN_004731c0(int param_1, int param_2)
+unsigned int FUN_004731c0(int control, int param_2)
 {
-    int local_8;
+    int picture;
 
     switch (param_2) {
     case 0:
-        local_8 = 0x5b;
+        picture = 0x5b;
         break;
     case 1:
-        local_8 = 0xd;
+        picture = 0xd;
         break;
     case 2:
-        local_8 = 3;
+        picture = 3;
         break;
     }
     if (ui_mode == '\n') {
-        if (panel_controls[param_1].picture == local_8) {
+        if (panel_controls[control].picture == picture) {
             return 1;
         }
         else {
             return 0;
         }
     }
-    else if (page_controls[param_1].picture == local_8) {
+    else if (page_controls[control].picture == picture) {
         return 1;
     }
     else {

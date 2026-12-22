@@ -39,27 +39,27 @@ extern char DAT_0071c5e4;
 extern char s_dumgame_pcx_0071c598[];
 extern char s_lrgslide_edy_0071c5b4[];
 extern char s_studbutt_edy_0071c5a4[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int palette_is_black(void);
-int load_backdrop(char *param_1, unsigned int param_2);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_page(unsigned int param_1);
-int find_control(int param_1);
-int disable_control(int param_1);
-int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int load_backdrop(char *name, unsigned int flags);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int FUN_0044e980(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int show_page(unsigned int flags);
+int find_control(int value);
+int disable_control(int control);
+int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int start_race_clock(void);
-int fade_to_black(code *param_1);
+int fade_to_black(code *callback);
 int FUN_004ab610(void);
-int stop_movie(int param_1);
+int stop_movie(int run_callback);
 int close_windows(void);
-int store_window(int param_1, unsigned int param_2);
-HCURSOR set_cursor(LPCSTR param_1);
+int store_window(int window, unsigned int handle);
+HCURSOR set_cursor(LPCSTR cursor_id);
 int FUN_0050abc0(void);
-unsigned int car_is_running(int param_1);
+unsigned int car_is_running(int car);
 int FUN_00526e60(void);
 int draw_two_cars_page(void);
 int FUN_0052c4f0(void);
@@ -69,12 +69,12 @@ int sprintf();
 void show_two_cars_page(void)
 {
     struct frame {
-        int local_44;
-        int local_40;
+        int i;
+        int stop;
         int consty;
         int xpos;
         unsigned int local_34 [9];
-        char local_10 [12];
+        char text [12];
     } f;
 
     f.local_34[0] = 7;
@@ -88,10 +88,10 @@ void show_two_cars_page(void)
     f.local_34[8] = 0;
     FUN_00526e60();
     DAT_0071be78 = 0;
-    for (f.local_44 = 0; f.local_44 < 3; f.local_44 = f.local_44 + 1) {
+    for (f.i = 0; f.i < 3; f.i = f.i + 1) {
         player_team = race_team;
-        *(short *)(&DAT_0067d9d0 + f.local_44 * 2) =
-            (short)teams[player_team].race_driver[f.local_44];
+        *(short *)(&DAT_0067d9d0 + f.i * 2) =
+            (short)teams[player_team].race_driver[f.i];
     }
     if (DAT_0067d9d2 == -1) {
         DAT_0067d9d2 = DAT_0067d9d4;
@@ -114,55 +114,55 @@ void show_two_cars_page(void)
         disable_control(control_count - 1);
     }
     f.consty = 0x177;
-    for (f.local_44 = 0; f.local_44 < 2; f.local_44 = f.local_44 + 1) {
-        if (f.local_44 == 0) {
+    for (f.i = 0; f.i < 2; f.i = f.i + 1) {
+        if (f.i == 0) {
             f.xpos = 0xf6;
         }
         else {
             f.xpos = 0x1b9;
         }
         f.xpos = f.xpos + 0x1e;
-        add_control(f.local_44 + 10, &DAT_0071c5cc, f.xpos, f.consty, 1, 0, 0, 1, 0x11);
+        add_control(f.i + 10, &DAT_0071c5cc, f.xpos, f.consty, 1, 0, 0, 1, 0x11);
         f.xpos = f.xpos + 0x1e;
-        add_control(f.local_44 + 0xc, &DAT_0071c5d0, f.xpos, f.consty, 1, 0, 0, 3, 0x11);
+        add_control(f.i + 0xc, &DAT_0071c5d0, f.xpos, f.consty, 1, 0, 0, 3, 0x11);
         f.xpos = f.xpos + 0x1e;
-        add_control(f.local_44 + 0xe, &DAT_0071c5d4, f.xpos, f.consty, 1, f.local_44 + 0x31, 0, 0x1f, 0x11);
+        add_control(f.i + 0xe, &DAT_0071c5d4, f.xpos, f.consty, 1, f.i + 0x31, 0, 0x1f, 0x11);
         f.xpos = f.xpos + 0x1e;
-        add_control(f.local_44 + 0x10, &DAT_0071c5d8, f.xpos, f.consty, 1, f.local_44 + 0x31, 0, 0x21, 0x11);
+        add_control(f.i + 0x10, &DAT_0071c5d8, f.xpos, f.consty, 1, f.i + 0x31, 0, 0x21, 0x11);
         f.xpos = f.xpos + 0x1e;
-        add_control(f.local_44 + 0x12, &DAT_0071c5dc, f.xpos, f.consty, 1, f.local_44 + 0x31, 0, 0x23, 0x11);
+        add_control(f.i + 0x12, &DAT_0071c5dc, f.xpos, f.consty, 1, f.i + 0x31, 0, 0x23, 0x11);
     }
     f.consty = 0x164;
-    for (f.local_44 = 0; f.local_44 < 2; f.local_44 = f.local_44 + 1) {
-        if (*(short *)(&DAT_0067d9d0 + f.local_44 * 2) != -1) {
-            if (f.local_44 == 0) {
+    for (f.i = 0; f.i < 2; f.i = f.i + 1) {
+        if (*(short *)(&DAT_0067d9d0 + f.i * 2) != -1) {
+            if (f.i == 0) {
                 f.xpos = 0x11e;
             }
             else {
                 f.xpos = 0x1e2;
             }
-            for (f.local_40 = 0; f.local_40 < 4; f.local_40 = f.local_40 + 1) {
-                sprintf(f.local_10, &DAT_0071c5e0,
-                    (unsigned int)cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40]);
-                add_text_field(f.xpos, f.consty, f.xpos + 0x19, f.consty + 0x10, f.consty, 2, f.local_10, 0x580);
-                page_controls[control_count - 1].value = f.local_44 * 5 + f.local_40 + 0x28;
-                if ((car_is_running((int)*(short *)(&DAT_0067d9d0 + f.local_44 * 2)) == 0) ||
-                    (cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40] == 0xff)) {
+            for (f.stop = 0; f.stop < 4; f.stop = f.stop + 1) {
+                sprintf(f.text, &DAT_0071c5e0,
+                    (unsigned int)cars[*(short *)(&DAT_0067d9d0 + f.i * 2)].pit_lap[f.stop]);
+                add_text_field(f.xpos, f.consty, f.xpos + 0x19, f.consty + 0x10, f.consty, 2, f.text, 0x580);
+                page_controls[control_count - 1].value = f.i * 5 + f.stop + 0x28;
+                if ((car_is_running((int)*(short *)(&DAT_0067d9d0 + f.i * 2)) == 0) ||
+                    (cars[*(short *)(&DAT_0067d9d0 + f.i * 2)].pit_lap[f.stop] == 0xff)) {
                     disable_control(control_count - 1);
                 }
                 f.xpos = f.xpos + 0x27;
             }
-            if (f.local_44 == 0) {
+            if (f.i == 0) {
                 f.xpos = 0x11e;
             }
             else {
                 f.xpos = 0x1e2;
             }
-            for (f.local_40 = 0; f.local_40 < 4; f.local_40 = f.local_40 + 1) {
-                add_hotspot(f.local_44 * 5 + f.local_40 + 0x32, f.xpos, f.consty, 0x14, 0x10);
+            for (f.stop = 0; f.stop < 4; f.stop = f.stop + 1) {
+                add_hotspot(f.i * 5 + f.stop + 0x32, f.xpos, f.consty, 0x14, 0x10);
                 page_controls[control_count - 1].field_38 = f.xpos + 0x14;
-                if ((car_is_running((int)*(short *)(&DAT_0067d9d0 + f.local_44 * 2)) == 0) ||
-                    (cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40] != 0xff)) {
+                if ((car_is_running((int)*(short *)(&DAT_0067d9d0 + f.i * 2)) == 0) ||
+                    (cars[*(short *)(&DAT_0067d9d0 + f.i * 2)].pit_lap[f.stop] != 0xff)) {
                     disable_control(control_count - 1);
                 }
                 f.xpos = f.xpos + 0x27;
@@ -172,21 +172,21 @@ void show_two_cars_page(void)
     f.consty = 0x19c;
     f.xpos = 0xd5;
     f.local_34[7] = FUN_0052c4f0();
-    for (f.local_44 = 0; f.local_44 < 8; f.local_44 = f.local_44 + 1) {
+    for (f.i = 0; f.i < 8; f.i = f.i + 1) {
         f.xpos = f.xpos + 0x1e;
-        add_control(f.local_44 + 0x1e, &DAT_0071c5e4, f.xpos, f.consty, 1, 0, 0, f.local_34[f.local_44], 0x11);
+        add_control(f.i + 0x1e, &DAT_0071c5e4, f.xpos, f.consty, 1, 0, 0, f.local_34[f.i], 0x11);
     }
     if ((network_mode != 0) || (FUN_004ab610() == 0)) {
         disable_control(find_control(0x1e));
     }
 LAB_0052c2f7:
     f.consty = 0x146;
-    for (f.local_44 = 0; f.local_44 < 2; f.local_44 = f.local_44 + 1) {
-        if (*(short *)(&DAT_0067d9d0 + f.local_44 * 2) != -1) {
-            f.xpos = ((unsigned int)f.local_44 < 1 ? 252 : 450) - 1;
-            FUN_0044e980(f.local_44 + 0x3c, f.xpos, f.consty, 0x32, 0x1e);
-            FUN_0044e980(f.local_44 + 0x3e, f.xpos + 0x3c, f.consty, 0x32, 0x1e);
-            FUN_0044e980(f.local_44 + 0x40, f.xpos + 0x78, f.consty, 0x32, 0x1e);
+    for (f.i = 0; f.i < 2; f.i = f.i + 1) {
+        if (*(short *)(&DAT_0067d9d0 + f.i * 2) != -1) {
+            f.xpos = ((unsigned int)f.i < 1 ? 252 : 450) - 1;
+            FUN_0044e980(f.i + 0x3c, f.xpos, f.consty, 0x32, 0x1e);
+            FUN_0044e980(f.i + 0x3e, f.xpos + 0x3c, f.consty, 0x32, 0x1e);
+            FUN_0044e980(f.i + 0x40, f.xpos + 0x78, f.consty, 0x32, 0x1e);
         }
     }
     add_hotspot(5, 0x115, 0x25, 0x140, 200);

@@ -17,7 +17,7 @@ extern int newest_part();
 extern int sprintf();
 extern int strcpy();
 
-void FUN_00454a30(int param_1, int param_2, int param_3)
+void FUN_00454a30(int param_1, int param_2, int redraw)
 {
 #pragma pack(push, 1)
     struct {
@@ -25,17 +25,17 @@ void FUN_00454a30(int param_1, int param_2, int param_3)
         int local_78;
         int local_74;
         int local_70;
-        int local_6c;
-        int local_68;
+        int i;
+        int part;
         int local_64;
         int local_60;
-        int local_5c;
-        int local_58;
-        int local_54;
-        int local_50;
-        char local_4c[20];
-        int local_38;
-        int local_34;
+        int y;
+        int x;
+        int height;
+        int width;
+        char name[20];
+        int y_2;
+        int x_2;
         int local_30;
         int local_2c;
         int local_28;
@@ -51,11 +51,11 @@ void FUN_00454a30(int param_1, int param_2, int param_3)
     } _f;
 #pragma pack(pop)
 
-    _f.local_34 = 0x280;
+    _f.x_2 = 0x280;
     _f.local_60 = 0;
-    _f.local_38 = 0x1e0;
+    _f.y_2 = 0x1e0;
     _f.local_64 = 0;
-    _f.local_6c = param_1;
+    _f.i = param_1;
     _f.local_20 = 0x94;
     _f.local_1c = 0x12c;
     _f.local_18 = 0x148;
@@ -72,64 +72,64 @@ void FUN_00454a30(int param_1, int param_2, int param_3)
     _f.local_c = 0x2f;
     _f.local_8 = 0x40;
     _f.local_4 = 0x4b;
-    for (; ((&param_2)[0] + 0) >= _f.local_6c; _f.local_6c++) {
+    for (; ((&param_2)[0] + 0) >= _f.i; _f.i++) {
         if (page_context == 6) {
-            _f.local_68 = newest_part(page_choice_1, _f.local_6c + 0xb);
+            _f.part = newest_part(page_choice_1, _f.i + 0xb);
         }
         else {
-            _f.local_68 = fitted_part(page_choice_1, page_choice_2, _f.local_6c + 0xb, 0, 2);
+            _f.part = fitted_part(page_choice_1, page_choice_2, _f.i + 0xb, 0, 2);
         }
-        sprintf((int)_f.local_4c, "extover%d.edy", _f.local_6c);
-        switch (_f.local_6c) {
+        sprintf((int)_f.name, "extover%d.edy", _f.i);
+        switch (_f.i) {
         case 1:
-            _f.local_58 = 0x145;
-            _f.local_5c = 0x92;
-            _f.local_50 = 0x5d;
-            _f.local_54 = 0x4d;
-            _f.local_58 = 0x1ba;
-            _f.local_5c = 0x8c;
+            _f.x = 0x145;
+            _f.y = 0x92;
+            _f.width = 0x5d;
+            _f.height = 0x4d;
+            _f.x = 0x1ba;
+            _f.y = 0x8c;
             break;
         case 7:
-            _f.local_68 = fitted_part(page_choice_1, page_choice_2, 0xd, 0, 2);
-            strcpy((int)_f.local_4c, "extover2.edy");
+            _f.part = fitted_part(page_choice_1, page_choice_2, 0xd, 0, 2);
+            strcpy((int)_f.name, "extover2.edy");
         case 2:
             if (chassis[page_choice_1][page_choice_2].part[18] == 1) {
-                strcpy((int)_f.local_4c, "extovera.edy");
+                strcpy((int)_f.name, "extovera.edy");
             }
-            _f.local_58 = 0xf2;
-            _f.local_5c = 0x11b;
-            _f.local_50 = 0xb8;
-            _f.local_54 = 0x83;
+            _f.x = 0xf2;
+            _f.y = 0x11b;
+            _f.width = 0xb8;
+            _f.height = 0x83;
             break;
         case 3:
-            _f.local_58 = 0x1fb;
-            _f.local_5c = 0x42;
-            _f.local_50 = 0x6a;
-            _f.local_54 = 0x50;
+            _f.x = 0x1fb;
+            _f.y = 0x42;
+            _f.width = 0x6a;
+            _f.height = 0x50;
             break;
         case 6:
-            _f.local_58 = 0xf0;
-            _f.local_5c = 0xd7;
-            _f.local_50 = 0x99;
-            _f.local_54 = 0x61;
-            _f.local_58 = 0x16f;
-            _f.local_5c = 0xd1;
+            _f.x = 0xf0;
+            _f.y = 0xd7;
+            _f.width = 0x99;
+            _f.height = 0x61;
+            _f.x = 0x16f;
+            _f.y = 0xd1;
             break;
         default:
-            _f.local_58 = 0;
+            _f.x = 0;
             break;
         }
-        if (_f.local_58 != 0) {
-            load_file_block((int)_f.local_4c, scratch_buffer, (unsigned short)((_f.local_54 & 0xffff) * (_f.local_50 & 0xffff)), _f.local_68);
-            draw_picture(0, _f.local_58, _f.local_5c, _f.local_50, _f.local_54, scratch_buffer);
-            _f.local_34 = (&_f.local_34)[0] < _f.local_58 ? (&_f.local_34)[0] : _f.local_58;
-            _f.local_38 = (&_f.local_38)[0] < _f.local_5c ? (&_f.local_38)[0] : _f.local_5c;
-            _f.local_60 = _f.local_50 * 1 + _f.local_58 > _f.local_60 ? _f.local_50 * 1 + _f.local_58 : _f.local_60;
-            _f.local_64 = _f.local_54 + _f.local_5c > _f.local_64 ? _f.local_54 + _f.local_5c : _f.local_64;
-            FUN_0046ecc0(_f.local_58, _f.local_5c, _f.local_50, _f.local_54);
+        if (_f.x != 0) {
+            load_file_block((int)_f.name, scratch_buffer, (unsigned short)((_f.height & 0xffff) * (_f.width & 0xffff)), _f.part);
+            draw_picture(0, _f.x, _f.y, _f.width, _f.height, scratch_buffer);
+            _f.x_2 = (&_f.x_2)[0] < _f.x ? (&_f.x_2)[0] : _f.x;
+            _f.y_2 = (&_f.y_2)[0] < _f.y ? (&_f.y_2)[0] : _f.y;
+            _f.local_60 = _f.width * 1 + _f.x > _f.local_60 ? _f.width * 1 + _f.x : _f.local_60;
+            _f.local_64 = _f.height + _f.y > _f.local_64 ? _f.height + _f.y : _f.local_64;
+            FUN_0046ecc0(_f.x, _f.y, _f.width, _f.height);
         }
     }
-    if (param_3 != 0) {
-        show_area(_f.local_34, _f.local_38, _f.local_60 - _f.local_34, _f.local_64 - _f.local_38);
+    if (redraw != 0) {
+        show_area(_f.x_2, _f.y_2, _f.local_60 - _f.x_2, _f.local_64 - _f.y_2);
     }
 }

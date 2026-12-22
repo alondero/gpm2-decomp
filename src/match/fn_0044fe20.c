@@ -4,19 +4,19 @@
 #include "control.h"
 
 extern int control_count;
-int draw_control(int param_1, unsigned int param_2);
-int disable_control(int param_1);
+int draw_control(int control, unsigned int flags);
+int disable_control(int control);
 
-void dim_control(int param_1, int param_2)
+void dim_control(int control, int redraw)
 {
-    if ((param_1 >= 0) && (param_1 < control_count)) {
-        disable_control(param_1);
-        page_controls[param_1].flags = page_controls[param_1].flags | 2;
-        if (param_2 != 0) {
-            draw_control(param_1, 0);
+    if ((control >= 0) && (control < control_count)) {
+        disable_control(control);
+        page_controls[control].flags = page_controls[control].flags | 2;
+        if (redraw != 0) {
+            draw_control(control, 0);
         }
         else {
-            draw_control(param_1, 4);
+            draw_control(control, 4);
         }
     }
 }

@@ -11,11 +11,11 @@ extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
-int text_width(int param_1, unsigned int param_2);
-unsigned char * driver_name(int param_1);
-int car_in_place(int param_1);
+int text_width(int text, unsigned int font);
+unsigned char * driver_name(int driver);
+int car_in_place(int place);
 
 void FUN_0049fa30(void)
 {

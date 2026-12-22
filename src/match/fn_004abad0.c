@@ -4,7 +4,7 @@
 #include "car.h"
 #include "driver.h"
 
-int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
 int rand();
 
 void FUN_004abad0(void)

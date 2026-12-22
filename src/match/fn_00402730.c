@@ -29,21 +29,21 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall ReleaseDC(int, int);
 extern int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-int __stdcall FUN_00402730(int param_1, int param_2, int param_3, int param_4)
+int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
 {
 #pragma pack(push, 1)
     struct {
-        int local_50;
-        int local_4c;
-        int local_48;
-        int local_44;
-        char local_40[64];
+        int text;
+        int title;
+        int dc;
+        int result;
+        char paint[64];
     } _f;
 #pragma pack(pop)
 
     switch (param_2 & 0xffff) {
     case 0x113:
-        FUN_00402ac0(param_3);
+        FUN_00402ac0(wparam);
         break;
     case 0x100:
     case 0x201:
@@ -52,46 +52,46 @@ int __stdcall FUN_00402730(int param_1, int param_2, int param_3, int param_4)
         stop_movie(1);
         break;
     case 0x3b9:
-        if (param_3 == 1) {
+        if (wparam == 1) {
             DAT_0061b23c = 0;
         }
-        FUN_004b3a50(param_4 & 0xffff);
+        FUN_004b3a50(lparam & 0xffff);
         break;
     case 0x112:
-        if (FUN_00402590(param_4, param_3) != 0) {
+        if (FUN_00402590(lparam, wparam) != 0) {
             break;
         }
         else {
             return 0;
         }
     case 0x311:
-        if (param_3 == param_1) {
+        if (wparam == handle) {
             break;
         }
     case 0x30f:
-        _f.local_48 = GetDC(param_1);
-        _f.local_44 = use_palette(window_dc, palette, 0);
-        ReleaseDC(param_1, _f.local_48);
-        if (_f.local_44 != 0) {
-            InvalidateRect(param_1, 0, 1);
+        _f.dc = GetDC(handle);
+        _f.result = use_palette(window_dc, palette, 0);
+        ReleaseDC(handle, _f.dc);
+        if (_f.result != 0) {
+            InvalidateRect(handle, 0, 1);
         }
-        return _f.local_44;
+        return _f.result;
     case 0xf:
-        _f.local_48 = BeginPaint(param_1, (int)_f.local_40);
+        _f.dc = BeginPaint(handle, (int)_f.paint);
         if (palette != 0) {
-            use_palette(_f.local_48, palette, 1);
+            use_palette(_f.dc, palette, 1);
         }
         WinGBitBlt(window_dc, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
         FUN_004ee0c0();
-        EndPaint(param_1, (int)_f.local_40);
+        EndPaint(handle, (int)_f.paint);
         return 0;
     case 0x10:
         FUN_004ed4c0();
         LoadStringA(app_instance, 0x12ef, (int)title_buffer, 0xff);
-        _f.local_4c = (int)title_buffer;
+        _f.title = (int)title_buffer;
         LoadStringA(app_instance, 0x12ee, (int)text_buffer, 0xff);
-        _f.local_50 = (int)text_buffer;
-        if (show_message(param_1, _f.local_50, _f.local_4c, 0x31) == 1) {
+        _f.text = (int)text_buffer;
+        if (show_message(handle, _f.text, _f.title, 0x31) == 1) {
             FUN_00402a10();
         }
         else {
@@ -102,5 +102,5 @@ int __stdcall FUN_00402730(int param_1, int param_2, int param_3, int param_4)
         FUN_004b3f60();
         return 0;
     }
-    return DefWindowProcA(param_1, param_2 & 0xffff, param_3, param_4);
+    return DefWindowProcA(handle, param_2 & 0xffff, wparam, lparam);
 }

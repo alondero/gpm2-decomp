@@ -25,16 +25,16 @@ extern unsigned char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern char DAT_0071b30c;
-int close_panel(int param_1);
-unsigned int change_cash(int param_1, int param_2);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(int a1);
-char *money_text(int param_1);
-unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
-unsigned int FUN_004f09e0(unsigned int param_1, unsigned int param_2, int param_3);
-unsigned int FUN_004f1dc0(unsigned int param_1, int param_2, unsigned int param_3);
+int close_panel(int flags);
+unsigned int change_cash(int team, int amount);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(int flags);
+char *money_text(int amount);
+unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
+unsigned int FUN_004f09e0(unsigned int team, unsigned int param_2, int param_3);
+unsigned int FUN_004f1dc0(unsigned int price, int param_2, unsigned int step);
 unsigned int FUN_004f2010(int param_1, int param_2);
-int FUN_00504890(int param_1, int param_2, int param_3, int param_4);
+int FUN_00504890(int team, int param_2, int param_3, int param_4);
 int atoi();
 int atol();
 int sprintf();
@@ -47,52 +47,52 @@ void FUN_004f4190(void)
     struct {
         int ccccc;
         int cccc;
-        int cc;
-        int ss;
-        int ff;
-        unsigned int uVar3;
-        int iVar1;
-        char local_138 [300];
-        int local_c;
-        unsigned int local_8;
+        int title;
+        int format;
+        int format_2;
+        unsigned int amount;
+        int entered;
+        char text [300];
+        int amount_2;
+        unsigned int price;
     } _f;
 #pragma pack(pop)
 
-    _f.local_c = 0;
-    _f.iVar1 = atoi(&panel_text + 0xc8);
-    if (FUN_004f09e0((int)player_team, page_choice_2, _f.iVar1) != 0) {
+    _f.amount_2 = 0;
+    _f.entered = atoi(&panel_text + 0xc8);
+    if (FUN_004f09e0((int)player_team, page_choice_2, _f.entered) != 0) {
         if (teams[page_choice_1].parts_supplier != 5) {
-            _f.local_c = (unsigned int)teams[page_choice_1].parts_races_left *
+            _f.amount_2 = (unsigned int)teams[page_choice_1].parts_races_left *
                 teams[page_choice_1].parts_cost;
         }
-        _f.local_8 = FUN_004f2010(page_choice_2, _f.iVar1);
-        _f.uVar3 = atol(&panel_text + 0xfa);
+        _f.price = FUN_004f2010(page_choice_2, _f.entered);
+        _f.amount = atol(&panel_text + 0xfa);
         LoadStringA(app_instance, 0x270d, &text_buffer, 0xff);
-        _f.ff = (int)&text_buffer;
-        sprintf(_f.local_138, _f.ff, _f.iVar1, money_text(_f.uVar3));
-        if (((teams[player_team].parts_supplier != 5) && (_f.local_c != 0)) &&
+        _f.format_2 = (int)&text_buffer;
+        sprintf(_f.text, _f.format_2, _f.entered, money_text(_f.amount));
+        if (((teams[player_team].parts_supplier != 5) && (_f.amount_2 != 0)) &&
             (0 < teams[player_team].parts_races_left)) {
-            strcat(_f.local_138, &DAT_0071b30c);
+            strcat(_f.text, &DAT_0071b30c);
             LoadStringA(app_instance, 0x2711, &text_buffer, 0xff);
-            _f.ss = (int)&text_buffer;
-            sprintf((char *)strchr(_f.local_138, 0), _f.ss, money_text(_f.local_c),
+            _f.format = (int)&text_buffer;
+            sprintf((char *)strchr(_f.text, 0), _f.format, money_text(_f.amount_2),
                 (int)(&DAT_006be750 +
                 (unsigned int)teams[page_choice_1].parts_supplier * 0x24));
         }
-        _f.local_8 = FUN_004f1dc0(_f.local_8, (int)teams[player_team].parts_haggle, 100);
-        if (0 + _f.uVar3 >= _f.local_8) {
+        _f.price = FUN_004f1dc0(_f.price, (int)teams[player_team].parts_haggle, 100);
+        if (0 + _f.amount >= _f.price) {
             LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-            _f.cc = (int)&title_buffer;
-            if (show_message(main_window, _f.local_138, _f.cc, 1) == 1) {
-                if (_f.local_c != 0) {
-                    change_cash((int)player_team, -_f.local_c);
+            _f.title = (int)&title_buffer;
+            if (show_message(main_window, _f.text, _f.title, 1) == 1) {
+                if (_f.amount_2 != 0) {
+                    change_cash((int)player_team, -_f.amount_2);
                 }
-                teams[player_team].parts_races = (char)_f.iVar1;
+                teams[player_team].parts_races = (char)_f.entered;
                 teams[player_team].parts_races_left = teams[player_team].parts_races;
                 teams[player_team].parts_supplier = (char)page_choice_2;
-                teams[player_team].parts_cost = _f.uVar3;
+                teams[player_team].parts_cost = _f.amount;
                 send_mail((int)player_team, 0, 0xe, 5, teams[player_team].parts_supplier, 0xffffffff);
-                FUN_00504890((int)player_team, 3, page_choice_2, _f.iVar1);
+                FUN_00504890((int)player_team, 3, page_choice_2, _f.entered);
                 close_panel(0);
                 show_page(0);
             }

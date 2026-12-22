@@ -7,10 +7,10 @@ int memcpy();
 
 void restore_screen()
 {
-    int aa;
-    int nn;
+    int saved_2;
+    int screen;
 
-    aa = saved_screen;
-    nn = framebuffer;
-    memcpy(nn, aa, 0x47b80);
+    saved_2 = saved_screen;
+    screen = framebuffer;
+    memcpy(screen, saved_2, 0x47b80);
 }

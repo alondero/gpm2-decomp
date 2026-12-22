@@ -30,13 +30,13 @@ extern short player_team;
 extern int window_handle;
 extern int control_count;
 extern int current_window;
-int FUN_0046ed50(int param_1, int param_2);
+int FUN_0046ed50(int team, int seat);
 int stop_race_clock(void);
 unsigned int FUN_004c3230(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
-int FUN_004ce400(int first, int second, int index);
-int store_window(int param_1, unsigned int param_2);
+int FUN_004ce400(int team, int seat, int component);
+int store_window(int window, unsigned int handle);
 int show_test_report_page();
-int set_cursor(int param_1);
+int set_cursor(int cursor_id);
 int atoi();
 int rand();
 int strcpy();
@@ -49,7 +49,7 @@ void FUN_004fc400(int param_1)
         int counter;
         int flag;
         char text [200];
-        unsigned int local_18;
+        unsigned int training_area;
         short *rec;
         unsigned short *out;
         short *rowptr;
@@ -93,11 +93,11 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     if (param_1 != 0) {
-        f.local_18 = (unsigned int)teams[(int)player_team].training_area;
-        teams[(int)player_team].training_result[f.local_18] =
-            teams[(int)player_team].training_result[f.local_18] + 4;
+        f.training_area = (unsigned int)teams[(int)player_team].training_area;
+        teams[(int)player_team].training_result[f.training_area] =
+            teams[(int)player_team].training_result[f.training_area] + 4;
         FUN_0046ed50((int)player_team, drivers[f.car].seat);
-        switch(f.local_18) {
+        switch(f.training_area) {
         case 1:
             if ((teams[(int)player_team].test_laps > 10) &&
                 ((rand() * 3) / 0x7fff == 0)) {

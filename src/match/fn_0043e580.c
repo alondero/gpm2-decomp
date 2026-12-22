@@ -22,22 +22,22 @@ extern unsigned char DAT_007170e8;
 extern unsigned char DAT_007170ec;
 extern unsigned char DAT_007170f0;
 extern unsigned char *country_names;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int show_panel(unsigned char param_1);
-unsigned char * driver_name(int param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int show_panel(unsigned char flags);
+unsigned char * driver_name(int driver);
 int draw_customise_driver_panel(void);
 int customise_driver_panel_action(void);
-int add_customise_buttons(unsigned char param_1);
+int add_customise_buttons(unsigned char buttons);
 int add_panel_text_field();
 int sprintf();
 
 void show_customise_driver_panel(void)
 {
     struct {
-        int cache3;
-        int cache2;
-        int cache1;
+        int label;
+        int label_2;
+        int format;
         int loop;
         int y;
         char text[72];
@@ -49,8 +49,8 @@ void show_customise_driver_panel(void)
     f.x2 = 0x159;
     f.y = 0x32;
     LoadStringA(app_instance, 0x11b2, &text_buffer, 0xff);
-    f.cache1 = (int)&text_buffer;
-    sprintf(f.text, f.cache1, driver_name(page_choice_2));
+    f.format = (int)&text_buffer;
+    sprintf(f.text, f.format, driver_name(page_choice_2));
     open_panel(f.text, 0x220, 0x140, 8, draw_customise_driver_panel, customise_driver_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
@@ -78,10 +78,10 @@ void show_customise_driver_panel(void)
     add_panel_control(0, &DAT_007170f0, 0x1d8, 0xeb, 1, 0, 0,
         (((drivers[page_choice_2].pays_to_drive == 0) ? -1 : 0) & 0xfffffffe) + 0x5b, 0x8000);
     LoadStringA(app_instance, 0x3ae5, &text_buffer, 0xff);
-    f.cache2 = (int)&text_buffer;
-    add_panel_control(0, f.cache2, 0, 0, 2, 0x6e, 1, 0, 0x4100);
+    f.label_2 = (int)&text_buffer;
+    add_panel_control(0, f.label_2, 0, 0, 2, 0x6e, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x3ae6, &text_buffer, 0xff);
-    f.cache3 = (int)&text_buffer;
-    add_panel_control(0, f.cache3, 0xf1, 0, 2, 0x6e, 1, 0, 0x5000);
+    f.label = (int)&text_buffer;
+    add_panel_control(0, f.label, 0xf1, 0, 2, 0x6e, 1, 0, 0x5000);
     show_panel(0);
 }

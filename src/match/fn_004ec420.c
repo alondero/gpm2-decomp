@@ -12,22 +12,22 @@ void FUN_004ec420(void)
 {
     int local_1dc;
     unsigned char abStack_1d8 [464];
-    int local_8;
+    int driver_2;
 
     page_choice_1 = 0;
-    for (local_8 = 0; local_8 < 0x4e; local_8 = local_8 + 1) {
-        abStack_1d8[local_8 * 6] = (unsigned char)local_8;
-        *(unsigned int *)((int)&local_1dc + local_8 * 6) =
-            0xffffff - (unsigned int)drivers[local_8].season_points;
-        if (drivers[local_8].season_races != 0) {
-            *(int *)((int)&local_1dc + local_8 * 6) =
-                *(int *)((int)&local_1dc + local_8 * 6) - 0x14;
+    for (driver_2 = 0; driver_2 < 0x4e; driver_2 = driver_2 + 1) {
+        abStack_1d8[driver_2 * 6] = (unsigned char)driver_2;
+        *(unsigned int *)((int)&local_1dc + driver_2 * 6) =
+            0xffffff - (unsigned int)drivers[driver_2].season_points;
+        if (drivers[driver_2].season_races != 0) {
+            *(int *)((int)&local_1dc + driver_2 * 6) =
+                *(int *)((int)&local_1dc + driver_2 * 6) - 0x14;
             page_choice_1 = page_choice_1 + 1;
         }
     }
     qsort(&local_1dc, 0x4e, 6, compare_unsigned);
-    for (local_8 = 0; local_8 < 0x4e; local_8 = local_8 + 1) {
-        *(unsigned char **)(&DAT_005b0b10 + local_8 * 4) =
-            &drivers[(unsigned int)abStack_1d8[local_8 * 6]];
+    for (driver_2 = 0; driver_2 < 0x4e; driver_2 = driver_2 + 1) {
+        *(unsigned char **)(&DAT_005b0b10 + driver_2 * 4) =
+            &drivers[(unsigned int)abStack_1d8[driver_2 * 6]];
     }
 }

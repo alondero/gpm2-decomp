@@ -19,17 +19,17 @@ extern unsigned int scratch_buffer;
 extern unsigned char DAT_00715cf0;
 extern unsigned short current_year;
 extern unsigned char *PTR_s_xxxxx_00715fc0;
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00403830(long param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
+int draw_grouped_number(long number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
-unsigned char * driver_name(int param_1);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_page_background(char param_1);
-int load_helmet(unsigned int param_1);
-int FUN_00414700(unsigned int param_1, int param_2, int param_3);
+unsigned char * driver_name(int driver);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_page_background(char background);
+int load_helmet(unsigned int driver);
+int FUN_00414700(unsigned int team, int seat, int redraw);
 int FUN_00429f90(void);
-unsigned int FUN_0042ace0(int param_1, unsigned int param_2, unsigned int param_3, int param_4);
-int find_driver(unsigned int param_1, unsigned int param_2);
+unsigned int FUN_0042ace0(int driver, unsigned int x, unsigned int y, int param_4);
+int find_driver(unsigned int team, unsigned int seat);
 int sprintf();
 
 void draw_team_drivers_page(void)
@@ -258,7 +258,7 @@ void draw_team_drivers_page(void)
             f.chain = draw_text(&DAT_00715cf0, f.chain, 0x14f, 0);
             draw_number(drivers[f.rank].contract_races, f.chain, 0x14f, 0);
             if (drivers[f.rank].race_bonus != 0) {
-                FUN_00403830(drivers[f.rank].race_bonus, f.x + 0x78, 0x15e, 0);
+                draw_grouped_number(drivers[f.rank].race_bonus, f.x + 0x78, 0x15e, 0);
             }
             else {
                 LoadStringA(app_instance, 0x2672, &text_buffer, 0xff);
@@ -266,7 +266,7 @@ void draw_team_drivers_page(void)
                 draw_text(f.slot33, f.x + 0x78, 0x15e, 0);
             }
             if (drivers[f.rank].championship_bonus != 0) {
-                FUN_00403830(drivers[f.rank].championship_bonus, f.x + 0x78, 0x16d, 0);
+                draw_grouped_number(drivers[f.rank].championship_bonus, f.x + 0x78, 0x16d, 0);
             }
             else {
                 LoadStringA(app_instance, 0x2672, &text_buffer, 0xff);

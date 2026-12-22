@@ -10,29 +10,29 @@ extern char text_buffer;
 extern char title_buffer;
 extern int app_instance;
 extern short _DAT_00716256;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int param_1);
-int FUN_0043c0e0(int param_1, int param_2);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+int FUN_0043c0e0(int param_1, int redraw);
+int frame_controls(int first, int last, unsigned int flags);
 int sprintf();
 
 void draw_team_selection_panel(void)
 {
-    int iVar1;
-    int cc;
-    int local_134;
-    char local_130 [300];
+    int title;
+    int format_2;
+    int h;
+    char text [300];
 
-    local_134 = 0;
+    h = 0;
     draw_panel_title(0);
     frame_controls(2, 0xe, 1);
     LoadStringA((&app_instance)[0], (int)_DAT_00716256 + 0x1cbb, &title_buffer, 0xff);
-    iVar1 = (int)&title_buffer;
+    title = (int)&title_buffer;
     LoadStringA(app_instance, 0x1ac6, &text_buffer, 0xff);
-    cc = (int)&text_buffer;
-    sprintf(local_130, cc, iVar1);
-    draw_panel_text(local_130, 0x14, 0x10e, 0, 0xdc);
-    for (; local_134 < 0xd; local_134 = local_134 + 1) {
-        FUN_0043c0e0(local_134, 0);
+    format_2 = (int)&text_buffer;
+    sprintf(text, format_2, title);
+    draw_panel_text(text, 0x14, 0x10e, 0, 0xdc);
+    for (; h < 0xd; h = h + 1) {
+        FUN_0043c0e0(h, 0);
     }
 }

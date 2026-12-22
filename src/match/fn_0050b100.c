@@ -56,11 +56,11 @@ void show_start_lights_page(void)
     struct {
         unsigned char local_24;
         char pad_1[3];
-        int local_20;
+        int data;
         int local_1c;
-        char local_18[12];
-        char local_c[8];
-        int local_4;
+        char name[12];
+        char buffer[8];
+        int car;
     } _f;
 #pragma pack(pop)
 
@@ -69,23 +69,23 @@ void show_start_lights_page(void)
     DAT_00651596 = DAT_0067db28;
     DAT_00651b0c = DAT_00651596;
     FUN_00486220();
-    for (_f.local_4 = 0; _f.local_4 < 0x27; _f.local_4++) {
-        if (cars[_f.local_4].status < 8) {
-            cars[_f.local_4].status = (char)session_type;
+    for (_f.car = 0; _f.car < 0x27; _f.car++) {
+        if (cars[_f.car].status < 8) {
+            cars[_f.car].status = (char)session_type;
         }
     }
     if ((stages_to_play >> session_type - 1 & 1) != 0) {
-        *(struct block_12 *)_f.local_18 = *(struct block_12 *)DAT_0071bea4;
-        memset(_f.local_c, 0, 8);
-        load_file((int)_f.local_18, graphics_buffer, 0x2e40);
+        *(struct block_12 *)_f.name = *(struct block_12 *)DAT_0071bea4;
+        memset(_f.buffer, 0, 8);
+        load_file((int)_f.name, graphics_buffer, 0x2e40);
         load_file("stlites.edy", graphics_buffer + 0x4e20, 0x1a40);
         if (session_type == 5) {
             play_music(0x2f, 0);
         }
         if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
-            _f.local_20 = 4;
+            _f.data = 4;
             _f.local_1c = session_type;
-            send_packet(0x1d, 0, 0xfe, 0, (int)&_f.local_20, 8);
+            send_packet(0x1d, 0, 0xfe, 0, (int)&_f.data, 8);
         }
         control_pictures = page_button_pictures;
         DAT_0061b26e = 0;

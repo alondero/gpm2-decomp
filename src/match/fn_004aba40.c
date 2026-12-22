@@ -3,11 +3,11 @@
 
 #include "car.h"
 
-unsigned char FUN_004aba40(int param_1)
+unsigned char FUN_004aba40(int car)
 {
-    if (((int)cars[param_1].state == 0x84) ||
-        ((int)cars[param_1].state == 0x85) ||
-        ((int)cars[param_1].state == 0x86)) {
+    if (((int)cars[car].state == 0x84) ||
+        ((int)cars[car].state == 0x85) ||
+        ((int)cars[car].state == 0x86)) {
         return 1;
     }
     else {

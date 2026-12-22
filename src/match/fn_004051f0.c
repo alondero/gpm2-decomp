@@ -4,15 +4,15 @@
 extern int framebuffer;
 extern char glyph_index;
 
-void FUN_004051f0(int param_1, int param_2)
+void draw_pixel(int x, int y)
 {
-    int jj;
-    int mm;
-    int pp;
+    int screen;
+    int x_2;
+    int this_y;
 
-    jj = framebuffer;
-    mm = param_1;
-    pp = param_2;
-    jj += pp * 640 + mm;
-    *(char *)jj = glyph_index;
+    screen = framebuffer;
+    x_2 = x;
+    this_y = y;
+    screen += this_y * 640 + x_2;
+    *(char *)screen = glyph_index;
 }

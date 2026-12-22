@@ -5,12 +5,12 @@ extern char DAT_0054ccc4[];
 
 int FUN_00535ee0(int param_1)
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < 3; pp++) {
-        if (*(int *)&DAT_0054ccc4[pp * 70] == param_1) {
+    for (i = 0; i < 3; i++) {
+        if (*(int *)&DAT_0054ccc4[i * 70] == param_1) {
             break;
         }
     }
-    return pp;
+    return i;
 }

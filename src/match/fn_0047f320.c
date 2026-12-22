@@ -8,13 +8,13 @@ extern int DAT_006b7430;
 extern short player_team;
 extern char text_colour;
 extern char s__d____00718720[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
+int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_0047f320(int param_1, int param_2)
+void FUN_0047f320(int param_1, int redraw)
 {
     struct {
         int row;
@@ -32,7 +32,7 @@ void FUN_0047f320(int param_1, int param_2)
     text_colour = 0xb;
     sprintf(f.text, s__d____00718720, f.value);
     draw_text(f.text, f.left + 0x96, f.row, 0);
-    if (param_2 != 0) {
+    if (redraw != 0) {
         show_area(f.left, f.row, 200, 0x11);
     }
 }

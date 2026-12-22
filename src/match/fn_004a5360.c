@@ -55,35 +55,35 @@ extern char DAT_00718b2c;
 extern char DAT_00718b30;
 extern char DAT_00718b34;
 int no_key_action();
-int FUN_0041de80(unsigned int param_1, int param_2);
-int find_driver(unsigned int param_1, unsigned int param_2);
-int open_page(int a1, int a2, int a3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e980(int param_1, int param_2, int param_3, int param_4, int param_5);
-int show_page(int a1);
-int disable_control(int param_1);
-int start_session(int param_1);
+int FUN_0041de80(unsigned int team, int role);
+int find_driver(unsigned int team, unsigned int seat);
+int open_page(int draw, int handler, int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int FUN_0044e980(int value, int x, int y, int width, int height);
+int show_page(int flags);
+int disable_control(int control);
+int start_session(int session);
 int FUN_004a51a0(void);
 int draw_transport_page(void);
 int transport_page_action(void);
 int FUN_004a7600(int param_1);
 int FUN_004a7780();
 int FUN_004a8310(void);
-int set_cursor(int param_1);
+int set_cursor(int cursor_id);
 int FUN_00530970();
 
 void show_transport_page(void)
 {
     int dd;
     int gg;
-    int qq;
-    int tt;
-    int ww;
+    int the_team;
+    int team_4;
+    int y_2;
     int jj;
-    int mm;
+    int count;
     unsigned int pp [18];
 
-    tt = 0;
+    team_4 = 0;
     pp[0] = 0x31;
     pp[1] = 0x71;
     pp[2] = 0x32;
@@ -121,66 +121,66 @@ void show_transport_page(void)
     if ((race_index == 0) && (current_year == 0x7cc)) {
         FUN_004a51a0();
     }
-    for (; tt < 0xd; tt = tt + 1) {
-        dd = *(short *)(&DAT_006514e0 + tt * 0xe);
-        *(short *)(&DAT_006515bc + tt * 0x62) = FUN_0041de80(tt, 4) + 1;
-        if (*(short *)(&DAT_006515bc + tt * 0x62) < dd) {
-            dd = *(short *)(&DAT_006515bc + tt * 0x62);
+    for (; team_4 < 0xd; team_4 = team_4 + 1) {
+        dd = *(short *)(&DAT_006514e0 + team_4 * 0xe);
+        *(short *)(&DAT_006515bc + team_4 * 0x62) = FUN_0041de80(team_4, 4) + 1;
+        if (*(short *)(&DAT_006515bc + team_4 * 0x62) < dd) {
+            dd = *(short *)(&DAT_006515bc + team_4 * 0x62);
         }
-        *(short *)(&DAT_006515b0 + tt * 0x62) = dd;
-        dd = *(short *)(&DAT_006514e2 + tt * 0xe);
-        *(short *)(&DAT_006515be + tt * 0x62) = FUN_0041de80(tt, 5) + 1;
-        if (*(short *)(&DAT_006515be + tt * 0x62) < dd) {
-            dd = *(short *)(&DAT_006515be + tt * 0x62);
+        *(short *)(&DAT_006515b0 + team_4 * 0x62) = dd;
+        dd = *(short *)(&DAT_006514e2 + team_4 * 0xe);
+        *(short *)(&DAT_006515be + team_4 * 0x62) = FUN_0041de80(team_4, 5) + 1;
+        if (*(short *)(&DAT_006515be + team_4 * 0x62) < dd) {
+            dd = *(short *)(&DAT_006515be + team_4 * 0x62);
         }
-        *(short *)(&DAT_006515b2 + tt * 0x62) = dd;
-        dd = *(short *)(&DAT_006514e4 + tt * 0xe);
-        *(short *)(&DAT_006515c0 + tt * 0x62) = FUN_0041de80(tt, 6) + 1;
-        if (*(short *)(&DAT_006515c0 + tt * 0x62) < dd) {
-            dd = *(short *)(&DAT_006515c0 + tt * 0x62);
+        *(short *)(&DAT_006515b2 + team_4 * 0x62) = dd;
+        dd = *(short *)(&DAT_006514e4 + team_4 * 0xe);
+        *(short *)(&DAT_006515c0 + team_4 * 0x62) = FUN_0041de80(team_4, 6) + 1;
+        if (*(short *)(&DAT_006515c0 + team_4 * 0x62) < dd) {
+            dd = *(short *)(&DAT_006515c0 + team_4 * 0x62);
         }
-        *(short *)(&DAT_006515b4 + tt * 0x62) = dd;
-        mm = 0;
-        for (qq = 0; qq < 3; qq = qq + 1) {
-            if (chassis[tt][qq].season_built != -1) {
-                mm = mm + 1;
+        *(short *)(&DAT_006515b4 + team_4 * 0x62) = dd;
+        count = 0;
+        for (the_team = 0; the_team < 3; the_team = the_team + 1) {
+            if (chassis[team_4][the_team].season_built != -1) {
+                count = count + 1;
             }
         }
-        dd = *(short *)(&DAT_006514e6 + tt * 0xe);
-        if (find_driver(tt, 2) != 0) {
-            *(unsigned short *)(&DAT_006515c2 + tt * 0x62) = 3;
+        dd = *(short *)(&DAT_006514e6 + team_4 * 0xe);
+        if (find_driver(team_4, 2) != 0) {
+            *(unsigned short *)(&DAT_006515c2 + team_4 * 0x62) = 3;
         }
         else {
-            *(unsigned short *)(&DAT_006515c2 + tt * 0x62) = 2;
+            *(unsigned short *)(&DAT_006515c2 + team_4 * 0x62) = 2;
         }
-        if (*(short *)(&DAT_006515c2 + tt * 0x62) < dd) {
-            dd = *(short *)(&DAT_006515c2 + tt * 0x62);
+        if (*(short *)(&DAT_006515c2 + team_4 * 0x62) < dd) {
+            dd = *(short *)(&DAT_006515c2 + team_4 * 0x62);
         }
-        *(short *)(&DAT_006515b6 + tt * 0x62) = dd;
-        *(short *)(&DAT_006515c4 + tt * 0x62) = (short)mm;
-        *(short *)(&DAT_006515b8 + tt * 0x62) =
-            min(*(short *)(&DAT_006514e8 + tt * 0xe), mm);
-        *(unsigned short *)(&DAT_006515c6 + tt * 0x62) = 100;
-        *(unsigned short *)(&DAT_006515ba + tt * 0x62) =
-            *(unsigned short *)(&DAT_006514ea + tt * 0xe);
-        (&DAT_0065160f)[tt * 0x62] = 0;
-        (&DAT_00651611)[tt * 0x62] = 0;
-        for (qq = 0; qq < 0x1a; qq = qq + 1) {
-            if (*(short *)(&DAT_006b2e34 + qq * 0x1a) == tt) {
-                ++(&DAT_0065160f)[tt * 0x62];
-                if (*(short *)(&DAT_006b2e32 + qq * 0x1a) == current_track.country) {
-                    (&DAT_00651611)[tt * 0x62] = 1;
+        *(short *)(&DAT_006515b6 + team_4 * 0x62) = dd;
+        *(short *)(&DAT_006515c4 + team_4 * 0x62) = (short)count;
+        *(short *)(&DAT_006515b8 + team_4 * 0x62) =
+            min(*(short *)(&DAT_006514e8 + team_4 * 0xe), count);
+        *(unsigned short *)(&DAT_006515c6 + team_4 * 0x62) = 100;
+        *(unsigned short *)(&DAT_006515ba + team_4 * 0x62) =
+            *(unsigned short *)(&DAT_006514ea + team_4 * 0xe);
+        (&DAT_0065160f)[team_4 * 0x62] = 0;
+        (&DAT_00651611)[team_4 * 0x62] = 0;
+        for (the_team = 0; the_team < 0x1a; the_team = the_team + 1) {
+            if (*(short *)(&DAT_006b2e34 + the_team * 0x1a) == team_4) {
+                ++(&DAT_0065160f)[team_4 * 0x62];
+                if (*(short *)(&DAT_006b2e32 + the_team * 0x1a) == current_track.country) {
+                    (&DAT_00651611)[team_4 * 0x62] = 1;
                 }
             }
         }
-        (&DAT_00651610)[tt * 0x62] = (&DAT_006514ec)[tt * 0xe];
-        *(unsigned short *)(&DAT_006515d4 + tt * 0x62) = 0;
+        (&DAT_00651610)[team_4 * 0x62] = (&DAT_006514ec)[team_4 * 0xe];
+        *(unsigned short *)(&DAT_006515d4 + team_4 * 0x62) = 0;
         gg = *(int *)(&DAT_007168d8 +
-            (unsigned int)teams[tt].home_country * 0x54 + current_track.country * 4);
-        *(unsigned int *)(&DAT_006515c8 + tt * 0x62) = (unsigned int)(gg * 0x12) / 100 / 20;
-        *(unsigned int *)(&DAT_006515cc + tt * 0x62) = (unsigned int)(gg * 0x36) / 100 / 3;
-        *(unsigned int *)(&DAT_006515d0 + tt * 0x62) = (unsigned int)(gg * 0x1c) / 100 / 100;
-        teams[tt].transport_cost = 0;
+            (unsigned int)teams[team_4].home_country * 0x54 + current_track.country * 4);
+        *(unsigned int *)(&DAT_006515c8 + team_4 * 0x62) = (unsigned int)(gg * 0x12) / 100 / 20;
+        *(unsigned int *)(&DAT_006515cc + team_4 * 0x62) = (unsigned int)(gg * 0x36) / 100 / 3;
+        *(unsigned int *)(&DAT_006515d0 + team_4 * 0x62) = (unsigned int)(gg * 0x1c) / 100 / 100;
+        teams[team_4].transport_cost = 0;
     }
     page_choice_1 = -1;
     if (network_mode != 0) {
@@ -193,17 +193,17 @@ void show_transport_page(void)
         }
     }
     else {
-        for (qq = 0; qq < 0xd; qq = qq + 1) {
-            if (teams[qq].absent != 0) {
-                *(unsigned short *)(&DAT_006515d4 + qq * 0x62) = 1;
+        for (the_team = 0; the_team < 0xd; the_team = the_team + 1) {
+            if (teams[the_team].absent != 0) {
+                *(unsigned short *)(&DAT_006515d4 + the_team * 0x62) = 1;
             }
             else {
-                if (teams[qq].control == 1) {
-                    page_choice_1 = qq;
-                    qq = 0xd;
+                if (teams[the_team].control == 1) {
+                    page_choice_1 = the_team;
+                    the_team = 0xd;
                 }
                 else {
-                    teams[qq].transport_cost = FUN_004a7600(qq);
+                    teams[the_team].transport_cost = FUN_004a7600(the_team);
                 }
             }
         }
@@ -217,22 +217,22 @@ void show_transport_page(void)
         race_flags = race_flags & 0xffef;
         DAT_0064604e = 0;
         open_page((void *)draw_transport_page, (void *)transport_page_action, (void *)no_key_action);
-        for (qq = 0; qq < 7; qq = qq + 1) {
+        for (the_team = 0; the_team < 7; the_team = the_team + 1) {
             jj = 0x78;
-            if (qq >= 4) {
-                if (qq >= 6) {
-                    ww = qq * 0x14 + 0xa0;
+            if (the_team >= 4) {
+                if (the_team >= 6) {
+                    y_2 = the_team * 0x14 + 0xa0;
                 }
                 else {
-                    ww = qq * 0x14 + 0x82;
+                    y_2 = the_team * 0x14 + 0x82;
                 }
             }
             else {
-                ww = qq * 0x14 + 100;
+                y_2 = the_team * 0x14 + 100;
             }
-            add_control(0, &DAT_00718b28, jj + 0x82, ww - 2, 0, pp[qq * 2], 0, 0, 8);
-            add_control(0, &DAT_00718b2c, jj + 0x6e, ww - 2, 0, pp[qq * 2 + 1], 0, 0, 0x10);
-            FUN_0044e980(0, jj - 10, ww, 0x78, 0x10);
+            add_control(0, &DAT_00718b28, jj + 0x82, y_2 - 2, 0, pp[the_team * 2], 0, 0, 8);
+            add_control(0, &DAT_00718b2c, jj + 0x6e, y_2 - 2, 0, pp[the_team * 2 + 1], 0, 0, 0x10);
+            FUN_0044e980(0, jj - 10, y_2, 0x78, 0x10);
         }
         add_control(0, &DAT_00718b30, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
         add_control(0, &DAT_00718b34, 500, 0x199, 2, 0x401b, 1, 9, 0);

@@ -7,28 +7,28 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_page_background(char param_1);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_page_background(char background);
 int FUN_0040ee70(void);
 int FUN_0040f750(void);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int first, int last, unsigned int flags);
 
 void draw_toolbar_options_page(void)
 {
-    int ff;
-    int ss;
+    int text;
+    int the_text;
     draw_page_background(0x38);
     frame_controls(7, 7, 1);
     frame_controls(8, 8, 1);
     frame_controls(9, 9, 1);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x21f9, &text_buffer, 0xff);
-    ff = (int)&text_buffer;
-    draw_text(ff, 0x1e, 0x2a, 4);
+    text = (int)&text_buffer;
+    draw_text(text, 0x1e, 0x2a, 4);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1d62, &text_buffer, 0xff);
-    ss = (int)&text_buffer;
-    draw_text(ss, 0x37, 0x172, 0);
+    the_text = (int)&text_buffer;
+    draw_text(the_text, 0x37, 0x172, 0);
     FUN_0040ee70();
     FUN_0040f750();
 }

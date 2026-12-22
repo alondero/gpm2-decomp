@@ -17,22 +17,22 @@ extern unsigned char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int active_control;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(int a1);
-int dim_control(int param_1, int param_2);
-int undim_control(int param_1, int param_2);
-int show_sponsor_deal_page(int param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(int flags);
+int dim_control(int control, int redraw);
+int undim_control(int control, int redraw);
+int show_sponsor_deal_page(int block, unsigned int param_2, unsigned int param_3, unsigned char param_4);
 int next_event(void);
 int show_new_mail_page(void);
-int FUN_004d8130(int param_1, int param_2, unsigned int param_3);
+int FUN_004d8130(int team, int param_2, unsigned int control);
 
 void new_mail_page_action(void)
 {
-    int pp;
-    char *jj;
-    char *mm;
+    int team;
+    char *text;
+    char *the_title;
 
-    pp = (int)player_team;
+    team = (int)player_team;
     switch(active_control) {
     case 0:
         break;
@@ -57,17 +57,17 @@ void new_mail_page_action(void)
         show_page(0);
         break;
     case 3:
-        show_sponsor_deal_page(*(unsigned int *)(&DAT_005beb96 + (pp * 1) * 0xb7c + page_choice_3 * 0x2a),
-            *(unsigned int *)(&DAT_005beb9a + (pp * 1) * 0xb7c + page_choice_3 * 0x2a),
-            *(unsigned int *)(&DAT_005beb9e + (pp * 1) * 0xb7c + page_choice_3 * 0x2a),
-            *(unsigned int *)(&DAT_005beba2 + (pp * 1) * 0xb7c + page_choice_3 * 0x2a));
+        show_sponsor_deal_page(*(unsigned int *)(&DAT_005beb96 + (team * 1) * 0xb7c + page_choice_3 * 0x2a),
+            *(unsigned int *)(&DAT_005beb9a + (team * 1) * 0xb7c + page_choice_3 * 0x2a),
+            *(unsigned int *)(&DAT_005beb9e + (team * 1) * 0xb7c + page_choice_3 * 0x2a),
+            *(unsigned int *)(&DAT_005beba2 + (team * 1) * 0xb7c + page_choice_3 * 0x2a));
         break;
     case 4:
         LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);
-        mm = &title_buffer;
+        the_title = &title_buffer;
         LoadStringA(app_instance, 0x23a3, &text_buffer, 0xff);
-        jj = &text_buffer;
-        if (show_message(main_window, jj, mm, 0x31) == 1) {
+        text = &text_buffer;
+        if (show_message(main_window, text, the_title, 0x31) == 1) {
             *(unsigned short *)(&mail_count + player_team * 2) = 0;
             show_new_mail_page();
         }

@@ -23,11 +23,11 @@ extern char DAT_0071b5bc;
 extern char DAT_0071b5c0;
 extern char DAT_0071b5c4;
 extern char DAT_0071b5c8;
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
-int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
+int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int FUN_004fa1c0(void);
 int draw_testing_page(void);
 int testing_page_action(void);
@@ -35,9 +35,9 @@ int sprintf();
 
 void show_testing_page(void)
 {
-    int iVar1;
+    int label;
 
-    char local_18 [20];
+    char text [20];
 
     open_page(draw_testing_page, testing_page_action, FUN_004fa1c0);
     add_control(0, &DAT_0071b59c, 0x23a, 0xd1, 0, 0x69, 0, 7, 0);
@@ -51,10 +51,10 @@ void show_testing_page(void)
     add_control(0, &DAT_0071b5b0, 500, 0x199, 0, 0x72, 0, 5, 0);
     add_control(0, &DAT_0071b5b4, 0x1ae, 0x199, 0, 0x73, 0, 0x13, 0);
     LoadStringA(app_instance, 0x1c93, &text_buffer, 0xff);
-    iVar1 = (int)&text_buffer;
-    add_control(0, iVar1, 0x113, 0x90, 2, 100, 1, 0, 0);
-    sprintf(local_18, &DAT_0071b5b8, (unsigned int)teams[player_team].test_laps);
-    add_text_field(0x83, 100, 0xab, 0x78, 0, 3, local_18, 0);
+    label = (int)&text_buffer;
+    add_control(0, label, 0x113, 0x90, 2, 100, 1, 0, 0);
+    sprintf(text, &DAT_0071b5b8, (unsigned int)teams[player_team].test_laps);
+    add_text_field(0x83, 100, 0xab, 0x78, 0, 3, text, 0);
     add_control(0, &DAT_0071b5bc, 0xc0, 100, 2, 0, 0, 0, 8);
     add_control(0, &DAT_0071b5c0, 0xac, 100, 2, 0, 0, 0, 0x10);
     add_control(0, &DAT_0071b5c4, 0x82, 0x80, 2, 0, 0, 0, 0x20);

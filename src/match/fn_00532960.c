@@ -8,9 +8,9 @@ extern int network_mode;
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-void FUN_005329d0();
+void send_car_action();
 
-void send_race_action(int param_1, int param_2, int param_3, int param_4, int param_5)
+void send_race_action(int param_1, int car, int action, int param_4, int param_5)
 {
     if (network_mode == 0 || (race_view_on == 0 && session_type != 5)) {
         return;
@@ -18,5 +18,5 @@ void send_race_action(int param_1, int param_2, int param_3, int param_4, int pa
     if ((race_flags & 8) != 0) {
         return;
     }
-    FUN_005329d0(param_1, param_2, param_3, param_4, param_5);
+    send_car_action(param_1, car, action, param_4, param_5);
 }

@@ -8,10 +8,10 @@ __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
 int FUN_00538a50()
 {
-    int pp;
+    int result_a;
     int mm;
 
     mm = (int)FUN_00538a90;
-    pp = DialogBoxParamA(DAT_006be6fc, 0x8c, link_window, mm, 0);
-    return pp;
+    result_a = DialogBoxParamA(DAT_006be6fc, 0x8c, link_window, mm, 0);
+    return result_a;
 }

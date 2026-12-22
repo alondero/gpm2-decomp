@@ -10,23 +10,23 @@ extern unsigned int panel_x;
 extern unsigned int panel_height;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int fill_area(int x, int y, int width, int height, int colour);
 
 void draw_choose_seat_panel(void)
 {
-    int iVar1;
+    int the_text;
 
-    int local_8;
+    int i;
 
-    local_8 = 0;
+    i = 0;
     fill_area(panel_x, panel_y, panel_width, panel_height, 0x1e);
     draw_bevel(panel_x, panel_y, panel_width + panel_x, panel_height + panel_y, 10,
         10, 0);
-    for (; local_8 < 3; local_8 = local_8 + 1) {
-        LoadStringA(app_instance, local_8 + 0x134, &text_buffer, 0xff);
-        iVar1 = (int)&text_buffer;
-        draw_panel_text(iVar1, 8, local_8 * 0x10 + 5, 0, 0xdc);
+    for (; i < 3; i = i + 1) {
+        LoadStringA(app_instance, i + 0x134, &text_buffer, 0xff);
+        the_text = (int)&text_buffer;
+        draw_panel_text(the_text, 8, i * 0x10 + 5, 0, 0xdc);
     }
 }

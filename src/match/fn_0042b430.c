@@ -4,7 +4,7 @@
 #include "driver.h"
 
 extern unsigned int network_mode;
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
 void FUN_0042b430(void)
 {

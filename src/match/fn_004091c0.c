@@ -5,47 +5,47 @@ extern int DAT_006ba6f4;
 extern int DAT_006be6e0;
 extern int framebuffer;
 
-void draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+void draw_picture(int picture, int x, int y, int width, int height, int pictures)
 {
 #pragma pack(push, 1)
     struct {
-        int local_10;
-        int local_c;
-        int local_8;
+        int i;
+        int j;
+        int pictures;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = param_6;
-    if (param_1 < 0) {
+    _f.pictures = pictures;
+    if (picture < 0) {
     }
     else {
         DAT_006ba6f4 = framebuffer;
         DAT_006be6e0 = framebuffer;
-        if (param_2 < 0) {
+        if (x < 0) {
         }
         else {
-            if (param_4 + param_2 > 0x27f) {
+            if (width + x > 0x27f) {
             }
             else {
-                if (param_3 < 0) {
+                if (y < 0) {
                 }
                 else {
-                    if (param_5 + param_3 > 0x1cb) {
+                    if (height + y > 0x1cb) {
                     }
                     else {
-                        param_6 += param_5 * param_4 * param_1;
-                        DAT_006ba6f4 += param_3 * 0x280 + param_2;
+                        pictures += height * width * picture;
+                        DAT_006ba6f4 += y * 0x280 + x;
                         _f.local_4 = DAT_006ba6f4;
-                        for (_f.local_10 = 0; ((&param_5)[0] + 0) > _f.local_10; _f.local_10++) {
-                            for (_f.local_c = 0; ((&param_4)[0] + 0) > _f.local_c; _f.local_c++) {
-                                if (*(unsigned char *)(param_6) != 0) {
-                                    *(char *)(DAT_006ba6f4) = *(char *)(param_6);
+                        for (_f.i = 0; ((&height)[0] + 0) > _f.i; _f.i++) {
+                            for (_f.j = 0; ((&width)[0] + 0) > _f.j; _f.j++) {
+                                if (*(unsigned char *)(pictures) != 0) {
+                                    *(char *)(DAT_006ba6f4) = *(char *)(pictures);
                                 }
-                                param_6++;
+                                pictures++;
                                 DAT_006ba6f4++;
                             }
-                            DAT_006ba6f4 -= param_4;
+                            DAT_006ba6f4 -= width;
                             DAT_006ba6f4 += 0x280;
                         }
                     }

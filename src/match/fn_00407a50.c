@@ -3,27 +3,27 @@
 
 #include "team.h"
 
-unsigned int change_cash(int param_1, int param_2)
+unsigned int change_cash(int team, int amount)
 {
-    if ((0 < param_2) &&
-        ((unsigned int)(teams[param_1].cash + param_2) <
-        teams[param_1].cash)) {
-        teams[param_1].cash = 0xffffffff;
+    if ((0 < amount) &&
+        ((unsigned int)(teams[team].cash + amount) <
+        teams[team].cash)) {
+        teams[team].cash = 0xffffffff;
         return 2;
     }
-    if ((param_2 < 0) && (teams[param_1].cash < (unsigned int)-param_2)) {
-        teams[param_1].cash = 0;
+    if ((amount < 0) && (teams[team].cash < (unsigned int)-amount)) {
+        teams[team].cash = 0;
         return 3;
     }
-    if (param_2 != 0) {
-        teams[param_1].cash =
-            teams[param_1].cash + param_2;
+    if (amount != 0) {
+        teams[team].cash =
+            teams[team].cash + amount;
     }
     else {
         return 3;
     }
-    if ((unsigned int)teams[param_1].cash <= 0) {
-        teams[param_1].cash = 0;
+    if ((unsigned int)teams[team].cash <= 0) {
+        teams[team].cash = 0;
         return 3;
     }
     return 0;

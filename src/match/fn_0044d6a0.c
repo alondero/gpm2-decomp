@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d6a0.
 
-int FUN_004f8630();
+int show_window_area();
 
-void show_area(int a1, int a2, int a3, int a4)
+void show_area(int x, int y, int width, int height)
 {
-    FUN_004f8630(a1, a2, a3, a4);
+    show_window_area(x, y, width, height);
 }

@@ -3,24 +3,24 @@
 
 extern int strrchr();
 
-void add_gps_extension(int param_1)
+void add_gps_extension(int text)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
+        int i;
         int local_8;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = strrchr(param_1, 0x5c);
-    _f.local_c = 0;
+    _f.local_4 = strrchr(text, 0x5c);
+    _f.i = 0;
     _f.local_8 = _f.local_4;
     if (_f.local_8 == 0) {
     }
     else {
         _f.local_8++;
-        for (_f.local_c = 0; _f.local_c < 8; _f.local_c++) {
+        for (_f.i = 0; _f.i < 8; _f.i++) {
             if (*(char *)(_f.local_8) == 0) {
                 break;
             }

@@ -9,7 +9,7 @@ extern short two_cars_view_on;
 extern unsigned char race_page_open;
 int palette_is_black();
 void FUN_004a20c0(void (*param_1)(), int param_2);
-void FUN_00513600(int param_1, int param_2, int param_3);
+void FUN_00513600(int team, int seat, int param_3);
 void show_pit_stops_page();
 void FUN_00516460();
 

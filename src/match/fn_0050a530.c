@@ -10,7 +10,7 @@ void FUN_00504cf0();
 void close_notice();
 void show_message();
 void show_career_options_page();
-__declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int size);
+__declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 
 void FUN_0050a530(char param_1)
 {

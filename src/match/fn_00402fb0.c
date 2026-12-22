@@ -7,24 +7,24 @@ void FUN_00402f30();
 
 void FUN_00402fb0(void)
 {
-    int pp;
-    int jj;
-    int ii;
+    int screen;
+    int i;
+    int j;
 
-    pp = framebuffer;
-    for (ii = 0xa; ii < 0xf6; ii++) {
-        for (jj = 0; jj < 0x27e; jj++) {
-            *(char *)pp = (char)ii;
-            pp++;
+    screen = framebuffer;
+    for (j = 0xa; j < 0xf6; j++) {
+        for (i = 0; i < 0x27e; i++) {
+            *(char *)screen = (char)j;
+            screen++;
         }
-        pp += 2;
+        screen += 2;
     }
-    for (ii = 0xa; ii < 0xe8; ii++) {
-        for (jj = 0; jj < 0x27e; jj++) {
-            *(char *)pp = (char)ii;
-            pp++;
+    for (j = 0xa; j < 0xe8; j++) {
+        for (i = 0; i < 0x27e; i++) {
+            *(char *)screen = (char)j;
+            screen++;
         }
-        pp += 2;
+        screen += 2;
     }
     FUN_00402f30(DAT_006e8f00, framebuffer, 0, 0xff);
     FUN_00402f30(DAT_006e8f00, framebuffer, 2, 0xff);

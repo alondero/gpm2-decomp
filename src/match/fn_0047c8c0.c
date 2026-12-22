@@ -11,23 +11,23 @@ extern int DAT_00718150;
 extern int DAT_0071819c;
 extern int DAT_007181a0;
 extern int DAT_007181ec;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0047c8c0(unsigned int param_1)
+void FUN_0047c8c0(unsigned int redraw)
 {
-    int local_8;
+    int i;
 
-    for (local_8 = 0; local_8 < 0x14; local_8 = local_8 + 1) {
-        if ((&DAT_00680380)[local_8] == 0) {
-            draw_picture(0, (&DAT_00718150)[local_8] - 4, (&DAT_007181a0)[local_8] - 2, 0x28, 0x24,
+    for (i = 0; i < 0x14; i = i + 1) {
+        if ((&DAT_00680380)[i] == 0) {
+            draw_picture(0, (&DAT_00718150)[i] - 4, (&DAT_007181a0)[i] - 2, 0x28, 0x24,
                 &DAT_006b9560);
         }
-        if (teams[player_team].goods_state[local_8] != 0xff) {
-            draw_picture(0, (&DAT_00718150)[local_8], (&DAT_007181a0)[local_8], 0x20, 0x20, &DAT_006daf00);
+        if (teams[player_team].goods_state[i] != 0xff) {
+            draw_picture(0, (&DAT_00718150)[i], (&DAT_007181a0)[i], 0x20, 0x20, &DAT_006daf00);
         }
     }
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(DAT_00718150, DAT_007181a0, (DAT_0071819c - DAT_00718150) + 0x20,
             (DAT_007181ec - DAT_007181a0) + 0x20);
     }

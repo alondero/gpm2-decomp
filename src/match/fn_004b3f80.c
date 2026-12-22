@@ -9,20 +9,20 @@ extern char s_spchexc__007194d8[];
 int strcat();
 int strcpy();
 
-void FUN_004b3f80(char *param_1)
+void FUN_004b3f80(char *text)
 {
-    char local_64[100];
+    char the_text[100];
 
     if (DAT_007191f0 == 1) {
-        strcpy(local_64, s_spchexc__007194d8);
-        local_64[8] = 0;
+        strcpy(the_text, s_spchexc__007194d8);
+        the_text[8] = 0;
     }
     else {
-        strcpy(local_64, &DAT_00715008);
-        local_64[3] = 0;
-        strcat(local_64, s_gpm2_spchexc__007194e4);
+        strcpy(the_text, &DAT_00715008);
+        the_text[3] = 0;
+        strcat(the_text, s_gpm2_spchexc__007194e4);
     }
-    strcat(local_64, param_1);
-    strcpy(&DAT_005cafe0, local_64);
+    strcat(the_text, text);
+    strcpy(&DAT_005cafe0, the_text);
     return;
 }

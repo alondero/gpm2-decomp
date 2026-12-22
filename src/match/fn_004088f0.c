@@ -11,21 +11,21 @@ int FUN_00451200(int param_1);
 
 void FUN_004088f0(unsigned int param_1, unsigned int param_2)
 {
-    int local_c;
+    int control;
     unsigned int local_8;
 
-    local_c = 0;
+    control = 0;
     local_8 = 0x70;
     if (DAT_00690a04 != 0) {
     scan:
-        local_c = local_c + 1;
-        if (page_controls[local_c].value < 100) goto scan;
+        control = control + 1;
+        if (page_controls[control].value < 100) goto scan;
         while (local_8 < param_2) {
-            local_c = local_c + 1;
+            control = control + 1;
             local_8 = local_8 + 1;
         }
-        if ((param_2 == local_8) && (200 < page_controls[local_c].value)) {
-            FUN_00451200(page_controls[local_c].value - 200);
+        if ((param_2 == local_8) && (200 < page_controls[control].value)) {
+            FUN_00451200(page_controls[control].value - 200);
         }
     }
 }

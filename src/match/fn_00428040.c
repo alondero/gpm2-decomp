@@ -14,14 +14,14 @@ void FUN_00428040(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_4;
+        int title;
     } _f;
 #pragma pack(pop)
 
     return;
     LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
-    _f.local_4 = (int)text_buffer;
-    open_panel(_f.local_4, 0x1e0, 0x100, 0, (int)DAT_004280b0, (int)DAT_00428180);
+    _f.title = (int)text_buffer;
+    open_panel(_f.title, 0x1e0, 0x100, 0, (int)DAT_004280b0, (int)DAT_00428180);
     add_panel_buttons(0x10);
     show_panel(0);
 }

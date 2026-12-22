@@ -4,17 +4,17 @@
 #include "mail.h"
 
 extern unsigned char mail_count;
-int FUN_004de6b0(int param_1);
+int FUN_004de6b0(int team);
 int abs();
 
-void FUN_004d8450(unsigned int param_1, int param_2)
+void FUN_004d8450(unsigned int team, int param_2)
 {
-    int local_8;
+    int message;
 
-    for (local_8 = 0; local_8 < *(short *)(&mail_count + param_1 * 2); local_8 = local_8 + 1) {
-        if (abs((int)mail[param_1][local_8].kind) == param_2) {
-            mail[param_1][local_8].kind = -abs((int)mail[param_1][local_8].kind);
+    for (message = 0; message < *(short *)(&mail_count + team * 2); message = message + 1) {
+        if (abs((int)mail[team][message].kind) == param_2) {
+            mail[team][message].kind = -abs((int)mail[team][message].kind);
         }
     }
-    FUN_004de6b0(param_1);
+    FUN_004de6b0(team);
 }

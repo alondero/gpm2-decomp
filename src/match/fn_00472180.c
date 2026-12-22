@@ -40,19 +40,19 @@ void show_insurance_page(void)
         int local_28;
         int local_24;
         int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
+        int seat;
+        int x;
+        int x_2;
+        int x_3;
         int local_c;
         int local_8;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_18 = 0x69;
-    _f.local_14 = 0xb9;
-    _f.local_10 = 0x110;
+    _f.x = 0x69;
+    _f.x_2 = 0xb9;
+    _f.x_3 = 0x110;
     _f.local_c = 0x68;
     _f.local_8 = 0x9a;
     _f.local_4 = 0xcc;
@@ -70,28 +70,28 @@ void show_insurance_page(void)
     load_file("okadvice.edy", control_pictures, 0x2940);
     open_page((int)draw_insurance_page, (int)insurance_page_action, (int)ignore_key);
     add_control(0, (int)DAT_00717d70, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-    for (_f.local_1c = 0; _f.local_1c < 3; _f.local_1c++) {
-        if ((teams[player_team].insurance_policy[_f.local_1c] & 1) != 0 && find_driver(player_team, _f.local_1c) != 0) {
+    for (_f.seat = 0; _f.seat < 3; _f.seat++) {
+        if ((teams[player_team].insurance_policy[_f.seat] & 1) != 0 && find_driver(player_team, _f.seat) != 0) {
             _f.local_20 = 2;
         }
         else {
             _f.local_20 = 0;
         }
-        add_control(0, (int)DAT_00717d74, _f.local_18, *(int *)((char *)&_f.local_c + _f.local_1c * 4), 1, 0, 0, _f.local_20 + 0x59, 0x8000);
-        if ((teams[player_team].insurance_policy[_f.local_1c] & 2) != 0 && find_driver(player_team, _f.local_1c) != 0) {
+        add_control(0, (int)DAT_00717d74, _f.x, *(int *)((char *)&_f.local_c + _f.seat * 4), 1, 0, 0, _f.local_20 + 0x59, 0x8000);
+        if ((teams[player_team].insurance_policy[_f.seat] & 2) != 0 && find_driver(player_team, _f.seat) != 0) {
             _f.local_24 = 2;
         }
         else {
             _f.local_24 = 0;
         }
-        add_control(0, (int)DAT_00717d78, _f.local_14, *(int *)((char *)&_f.local_c + _f.local_1c * 4), 1, 0, 0, _f.local_24 + 0x59, 0x8000);
-        if ((teams[player_team].insurance_policy[_f.local_1c] & 4) != 0 && find_driver(player_team, _f.local_1c) != 0) {
+        add_control(0, (int)DAT_00717d78, _f.x_2, *(int *)((char *)&_f.local_c + _f.seat * 4), 1, 0, 0, _f.local_24 + 0x59, 0x8000);
+        if ((teams[player_team].insurance_policy[_f.seat] & 4) != 0 && find_driver(player_team, _f.seat) != 0) {
             _f.local_28 = 2;
         }
         else {
             _f.local_28 = 0;
         }
-        add_control(0, (int)DAT_00717d7c, _f.local_10, *(int *)((char *)&_f.local_c + _f.local_1c * 4), 1, 0, 0, _f.local_28 + 0x59, 0x8000);
+        add_control(0, (int)DAT_00717d7c, _f.x_3, *(int *)((char *)&_f.local_c + _f.seat * 4), 1, 0, 0, _f.local_28 + 0x59, 0x8000);
     }
     add_icon_bar();
     show_page(0);

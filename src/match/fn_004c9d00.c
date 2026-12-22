@@ -14,20 +14,20 @@ int qsort();
 
 int FUN_004c9d00(unsigned char *param_1)
 {
-    unsigned int local_74;
+    unsigned int the_team;
     unsigned int local_70 [26];
     size_t local_8;
 
-    for (local_74 = 0, local_8 = 0; (int)local_74 < 0xd; local_74 = local_74 + 1) {
-        if (teams[local_74].control == 0) {
-            local_70[local_8 * 2] = local_74;
-            local_70[local_8 * 2 + 1] = (unsigned int)teams[local_74].last_position;
+    for (the_team = 0, local_8 = 0; (int)the_team < 0xd; the_team = the_team + 1) {
+        if (teams[the_team].control == 0) {
+            local_70[local_8 * 2] = the_team;
+            local_70[local_8 * 2 + 1] = (unsigned int)teams[the_team].last_position;
             local_8 = local_8 + 1;
         }
     }
     qsort(local_70, local_8, 8, FUN_004c9de0);
-    for (local_74 = 0; (int)local_74 < (int)local_8; local_74 = local_74 + 1) {
-        *param_1 = (char)local_70[local_74 * 2];
+    for (the_team = 0; (int)the_team < (int)local_8; the_team = the_team + 1) {
+        *param_1 = (char)local_70[the_team * 2];
         param_1 = param_1 + 1;
     }
     return local_8 - 1;

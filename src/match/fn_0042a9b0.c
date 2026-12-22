@@ -8,15 +8,15 @@ extern unsigned int DAT_006b7428;
 extern unsigned int DAT_006b7580;
 extern unsigned int page_subject;
 extern unsigned int panel_control;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int show_pick_driver_to_hire_panel(void);
 int FUN_00416e90(void);
-int FUN_0042a4c0(int param_1, int param_2);
-int FUN_0042a680(int param_1);
+int FUN_0042a4c0(int control, int redraw);
+int FUN_0042a680(int redraw);
 
 void FUN_0042a9b0(void)
 {
-    int iVar1;
+    int control;
 
     switch (panel_control) {
     case 0:
@@ -32,9 +32,9 @@ void FUN_0042a9b0(void)
         FUN_00416e90();
         break;
     default:
-        iVar1 = DAT_006b7580;
+        control = DAT_006b7580;
         DAT_006b7580 = panel_control;
-        FUN_0042a4c0(iVar1, 1);
+        FUN_0042a4c0(control, 1);
         FUN_0042a4c0(DAT_006b7580, 1);
         FUN_0042a680(1);
         break;

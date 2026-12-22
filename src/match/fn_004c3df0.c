@@ -79,11 +79,11 @@ void next_event(void)
 {
 #pragma pack(push, 1)
     struct {
-        char local_104[240];
-        int local_14;
+        char name[240];
+        int team;
         int local_10;
         int local_c;
-        int local_8;
+        int kind;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -105,9 +105,9 @@ void next_event(void)
             if (network_mode != 0 && network_player != 0) {
             }
             else {
-                for (_f.local_14 = 0; _f.local_14 < 0xd; _f.local_14++) {
-                    if (teams[_f.local_14].control == 1 && ((unsigned int)teams[_f.local_14].cash <= 0 || season_number == 0xa || (season_number == 3 && teams[0].scenario != 0))) {
-                        teams[_f.local_14].control = 5;
+                for (_f.team = 0; _f.team < 0xd; _f.team++) {
+                    if (teams[_f.team].control == 1 && ((unsigned int)teams[_f.team].cash <= 0 || season_number == 0xa || (season_number == 3 && teams[0].scenario != 0))) {
+                        teams[_f.team].control = 5;
                     }
                 }
             }
@@ -156,8 +156,8 @@ void next_event(void)
         if (network_mode != 0 && ((&network_player)[0] + 0) != player_team) {
             _f.local_10 = 1;
         }
-        _f.local_8 = events[event_index].kind;
-        switch (_f.local_8) {
+        _f.kind = events[event_index].kind;
+        switch (_f.kind) {
         case 1:
         case 2:
         case 3:
@@ -170,16 +170,16 @@ void next_event(void)
                 }
                 _f.local_4 = 1;
                 if (network_mode != 0 && network_player == 0) {
-                    sprintf((int)_f.local_104, (int)DAT_007198dc, (int)game_folder);
-                    save_or_load(1, (int)_f.local_104);
-                    send_file(0xfb, (int)_f.local_104, 0x41);
+                    sprintf((int)_f.name, (int)DAT_007198dc, (int)game_folder);
+                    save_or_load(1, (int)_f.name);
+                    send_file(0xfb, (int)_f.name, 0x41);
                     _f.local_4 = 0;
                     DAT_005ca00c = 0;
                     DAT_005ca004 = 0;
                 }
             }
             else {
-                if (_f.local_10 != 0 && _f.local_8 == 2) {
+                if (_f.local_10 != 0 && _f.kind == 2) {
                     _f.local_4 = 1;
                 }
                 else {
@@ -318,8 +318,8 @@ void next_event(void)
             break;
         case 0x1b:
             show_season_end_page();
-            for (_f.local_14 = 0; _f.local_14 < 0xd; _f.local_14++) {
-                FUN_004c2ff0(_f.local_14);
+            for (_f.team = 0; _f.team < 0xd; _f.team++) {
+                FUN_004c2ff0(_f.team);
             }
             break;
         case 0x19:

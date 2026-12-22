@@ -20,10 +20,10 @@ extern char DAT_0071b2a8;
 extern char DAT_0071b2ac;
 extern char DAT_0071b2b0;
 extern unsigned char *PTR_DAT_0071ce00;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int draw_page_background(char param_1);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
+int draw_page_background(char background);
 int FUN_00429f90(void);
-int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
+int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
 int sprintf();
 
 void draw_tyre_contract_page(void)

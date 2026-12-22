@@ -13,9 +13,9 @@ extern char DAT_0069f16c;
 extern int control_pictures;
 extern char s_part_part10_edy_00717708[];
 extern char s_part_part_d_edy_007176f8[];
-unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
-int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
-unsigned char * newest_part(int param_1, int param_2);
+unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
+int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
+unsigned char * newest_part(int team, int component);
 int sprintf();
 
 void FUN_00453b20(void)

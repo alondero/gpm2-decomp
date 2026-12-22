@@ -20,47 +20,47 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int advance_game(char param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(int a1);
+int advance_game(char key);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(int flags);
 int icon_bar_action(void);
 int FUN_00453950();
-int FUN_00459650(unsigned int param_1, int param_2);
-unsigned int FUN_00459df0(int param_1);
-int FUN_00459eb0(int param_1, int param_2);
-int FUN_0045a1d0(unsigned int param_1, int param_2, int param_3, int param_4, int param_5);
+int FUN_00459650(unsigned int line, int redraw);
+unsigned int FUN_00459df0(int seat);
+int chassis_parts_score(int team, int seat);
+int draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw);
 int show_other_car_designs_panel(void);
 int show_copy_plans_panel(void);
 int FUN_00462e60(char param_1);
-int FUN_004655a0(int param_1, int param_2);
+int FUN_004655a0(int team, int seat);
 int FUN_00467da0();
 int show_research_menu_page(void);
-int start_session(int param_1);
-int FUN_0049d370(int param_1);
-int FUN_005135d0(int a1, int a2, int a3);
-int send_race_action(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_005329d0(int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
+int start_session(int session);
+int FUN_0049d370(int line);
+int FUN_005135d0(int team, int seat, int a3);
+int send_race_action(int param_1, int car, int action, int param_4, int param_5);
+int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 
 void driver_aids_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        unsigned int local_30;
-        int local_2c;
-        unsigned int local_28;
+        unsigned int control_value;
+        int control_value_2;
+        unsigned int control_value_3;
         char * text2;
         char * caption2;
-        int local_1c;
+        int control_value_4;
         char * text;
         char * caption;
         int row;
-        int iVar2;
+        int driver_aids;
         int local_8;
     } _f;
 #pragma pack(pop)
 
     _f.local_8 = 0;
-    _f.iVar2 = 0;
+    _f.driver_aids = 0;
     switch(active_control) {
     case 0:
         if ((page_context != 5) && (page_context != 7)) {
@@ -118,12 +118,12 @@ void driver_aids_page_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            _f.local_1c = panel_controls[panel_control].value;
+            _f.control_value_4 = panel_controls[panel_control].value;
         }
         else {
-            _f.local_1c = page_controls[active_control].value;
+            _f.control_value_4 = page_controls[active_control].value;
         }
-        if (_f.local_1c >= 100) {
+        if (_f.control_value_4 >= 100) {
             icon_bar_action();
             return;
         }
@@ -139,38 +139,38 @@ void driver_aids_page_action(void)
                 if (FUN_004655a0(page_choice_1, page_choice_2) != 0) {
                     unsaved_changes = 1;
                     if (ui_mode == '\n') {
-                        _f.local_28 = panel_controls[panel_control].value;
+                        _f.control_value_3 = panel_controls[panel_control].value;
                     }
                     else {
-                        _f.local_28 = page_controls[active_control].value;
+                        _f.control_value_3 = page_controls[active_control].value;
                     }
-                    if (FUN_0049d370(_f.local_28) != 0) {
+                    if (FUN_0049d370(_f.control_value_3) != 0) {
                         chassis[page_choice_1][page_choice_2].field_56[6] = 0;
                     }
                     if (ui_mode == '\n') {
-                        _f.local_2c = panel_controls[panel_control].value;
+                        _f.control_value_2 = panel_controls[panel_control].value;
                     }
                     else {
-                        _f.local_2c = page_controls[active_control].value;
+                        _f.control_value_2 = page_controls[active_control].value;
                     }
                     chassis[page_choice_1][page_choice_2].driver_aids =
                         chassis[page_choice_1][page_choice_2].driver_aids ^
-                        (1 << _f.local_2c);
+                        (1 << _f.control_value_2);
                     chassis[page_choice_1][page_choice_2].weight =
-                        FUN_00459eb0(page_choice_1, page_choice_2);
+                        chassis_parts_score(page_choice_1, page_choice_2);
                     if (ui_mode == '\n') {
-                        _f.local_30 = panel_controls[panel_control].value;
+                        _f.control_value = panel_controls[panel_control].value;
                     }
                     else {
-                        _f.local_30 = page_controls[active_control].value;
+                        _f.control_value = page_controls[active_control].value;
                     }
-                    FUN_00459650(_f.local_30, 1);
-                    FUN_0045a1d0(page_choice_1, page_choice_2, 0xf, 0x31, 1);
+                    FUN_00459650(_f.control_value, 1);
+                    draw_chassis_weight(page_choice_1, page_choice_2, 0xf, 0x31, 1);
                 }
                 if ((network_mode != 0) && (page_context == 0)) {
                     _f.row = page_choice_1 * 3 + page_choice_2;
-                    _f.iVar2 = chassis[page_choice_1][page_choice_2].driver_aids;
-                    FUN_005329d0(0, _f.row, 0xca, _f.iVar2, 0);
+                    _f.driver_aids = chassis[page_choice_1][page_choice_2].driver_aids;
+                    send_car_action(0, _f.row, 0xca, _f.driver_aids, 0);
                 }
             }
         }

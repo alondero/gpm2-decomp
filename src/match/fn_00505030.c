@@ -11,7 +11,7 @@ __declspec(dllimport) int __stdcall ShowWindow(int, int);
 __declspec(dllimport) int __stdcall BringWindowToTop(int);
 __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, int);
 
-int FUN_00505030(char *copy, char *title)
+int show_message_window(char *copy, char *title)
 {
     strcpy((char *)&DAT_0057b3d0 + 4, copy);
     if (DAT_0057b3d0 != 0) {

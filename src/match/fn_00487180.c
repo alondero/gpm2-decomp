@@ -58,46 +58,46 @@ int FUN_00489540();
 void FUN_00487180()
 {
     int pp;
-    int mm;
+    int i;
 
-    mm = 0;
+    i = 0;
     DAT_006515b6[player_team].word_0000 = 3;
     DAT_006515b6[player_team].word_0002 = DAT_006515b6[player_team].word_0000;
     DAT_006515b6[player_team].word_001e = 0;
     car_count = 0x27;
-    for (; mm < 0x27; mm++) {
-        DAT_00638ba8[mm].team_0024 = mm / 3;
-        DAT_00638ba8[mm].seat_0026 = mm % 3;
-        DAT_00638ba8[mm].driver_0022 = find_driver(DAT_00638ba8[mm].team_0024, DAT_00638ba8[mm].seat_0026) - 1;
-        DAT_00638ba8[mm].word_0028 = 0;
-        DAT_00638ba8[mm].word_0064 = 0;
-        DAT_00638ba8[mm].word_0078 = 0;
-        DAT_00638ba8[mm].byte_005e = 0xff;
-        DAT_00638ba8[mm].byte_005f = 0xff;
-        DAT_00638ba8[mm].byte_0060 = 0xff;
-        DAT_00638ba8[mm].byte_0061 = 0xff;
-        DAT_00638ba8[mm].word_001c = 0x5a;
+    for (; i < 0x27; i++) {
+        DAT_00638ba8[i].team_0024 = i / 3;
+        DAT_00638ba8[i].seat_0026 = i % 3;
+        DAT_00638ba8[i].driver_0022 = find_driver(DAT_00638ba8[i].team_0024, DAT_00638ba8[i].seat_0026) - 1;
+        DAT_00638ba8[i].word_0028 = 0;
+        DAT_00638ba8[i].word_0064 = 0;
+        DAT_00638ba8[i].word_0078 = 0;
+        DAT_00638ba8[i].byte_005e = 0xff;
+        DAT_00638ba8[i].byte_005f = 0xff;
+        DAT_00638ba8[i].byte_0060 = 0xff;
+        DAT_00638ba8[i].byte_0061 = 0xff;
+        DAT_00638ba8[i].word_001c = 0x5a;
         pp = 0;
-        if (DAT_00638ba8[mm].team_0024 == DAT_0066d3e0) {
+        if (DAT_00638ba8[i].team_0024 == DAT_0066d3e0) {
             pp = 1;
-        } else if (DAT_00638ba8[mm].team_0024 == DAT_0066d3ea) {
+        } else if (DAT_00638ba8[i].team_0024 == DAT_0066d3ea) {
             pp = 1;
-        } else if (DAT_00638ba8[mm].team_0024 == DAT_0066d3f4) {
+        } else if (DAT_00638ba8[i].team_0024 == DAT_0066d3f4) {
             pp = 1;
-        } else if (DAT_00638ba8[mm].team_0024 == DAT_0066d3fe) {
+        } else if (DAT_00638ba8[i].team_0024 == DAT_0066d3fe) {
             pp = 1;
         }
-        if (pp == 0 || FUN_00489540(mm) == 0) {
-            DAT_00638ba8[mm].state_0006 = 0x8e;
+        if (pp == 0 || FUN_00489540(i) == 0) {
+            DAT_00638ba8[i].state_0006 = 0x8e;
         } else {
-            DAT_00638ba8[mm].state_0006 = 0x8d;
+            DAT_00638ba8[i].state_0006 = 0x8d;
         }
-        DAT_00651250[mm].word_0000 = DAT_00638ba8[mm].driver_0022;
-        DAT_00651250[mm].word_0002 = DAT_00638ba8[mm].team_0024;
-        DAT_00651250[mm].word_0004 = 0;
-        DAT_00651250[mm].word_0006 = 0;
-        DAT_00651250[mm].word_0008 = 0;
-        DAT_00651250[mm].word_000a = 0;
-        DAT_00651250[mm].word_000c = 0;
+        DAT_00651250[i].word_0000 = DAT_00638ba8[i].driver_0022;
+        DAT_00651250[i].word_0002 = DAT_00638ba8[i].team_0024;
+        DAT_00651250[i].word_0004 = 0;
+        DAT_00651250[i].word_0006 = 0;
+        DAT_00651250[i].word_0008 = 0;
+        DAT_00651250[i].word_000a = 0;
+        DAT_00651250[i].word_000c = 0;
     }
 }

@@ -12,7 +12,7 @@ extern int active_control;
 extern unsigned char *manager_names;
 extern char s_flitest_007172e8[];
 extern char s_flitest_007172f0[];
-int close_panel(int param_1);
+int close_panel(int flags);
 int show_main_page(void);
 int FUN_00430b50(void);
 int show_career_options_page(void);
@@ -21,8 +21,8 @@ int show_team_logo_panel(void);
 int show_select_team_panel(void);
 int FUN_00449e00();
 int FUN_00449e50(void);
-int FUN_0046f7d0(int param_1, int param_2);
-unsigned int FUN_004ed300(char *param_1, unsigned int param_2, int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
+int next_page_text_field(int first, int last);
+unsigned int play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned int y, unsigned int flags, unsigned int callback);
 int _stricmp();
 int strcpy();
 
@@ -34,7 +34,7 @@ void quick_start_page_action(void)
     case 0:
         break;
     case -1:
-        FUN_0046f7d0(3, 4);
+        next_page_text_field(3, 4);
         break;
     case 1:
         close_panel(4);
@@ -59,7 +59,7 @@ void quick_start_page_action(void)
         break;
     case 6:
         if (_stricmp(&team_names, s_flitest_007172f0) == 0) {
-            FUN_004ed300(manager_names, &DAT_007172f8, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50);
+            play_movie(manager_names, &DAT_007172f8, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50);
         }
         else {
             close_panel(4);

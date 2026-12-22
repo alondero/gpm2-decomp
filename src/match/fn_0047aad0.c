@@ -21,8 +21,8 @@ extern int app_instance;
 extern char DAT_00718678;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
 extern unsigned char *country_names;
-int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_line(int left, int top, int right, int bottom, unsigned int colour);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int sprintf();
 
 void FUN_0047aad0(void)
@@ -30,12 +30,12 @@ void FUN_0047aad0(void)
     struct {
         int cache_fallback;
         int post;
-        int cache1899;
-        int cache1898;
-        int cache1897;
-        int cache1896;
-        int cache1895;
-        int cache1894;
+        int format;
+        int text_2;
+        int text_3;
+        int text_4;
+        int text_5;
+        int text_6;
         int count;
         int scan;
         int flag;
@@ -52,12 +52,12 @@ void FUN_0047aad0(void)
     f.group = 0;
     f.y = 0x46;
     LoadStringA(app_instance, 0x1894, &text_buffer, 0xff);
-    f.cache1894 = (int)&text_buffer;
-    draw_panel_text(f.cache1894, 0x14, 0x20, 0, 0xdc);
+    f.text_6 = (int)&text_buffer;
+    draw_panel_text(f.text_6, 0x14, 0x20, 0, 0xdc);
     draw_panel_text((&country_names)[current_track.country], 0x14, 0x2e, 0, 100);
     LoadStringA(app_instance, 0x1895, &text_buffer, 0xff);
-    f.cache1895 = (int)&text_buffer;
-    draw_panel_text(f.cache1895, 0x14, 0x3c, 0, 0xdc);
+    f.text_5 = (int)&text_buffer;
+    draw_panel_text(f.text_5, 0x14, 0x3c, 0, 0xdc);
     for (f.scan = 0; f.scan < 0x1a; f.scan = f.scan + 1) {
         if (*(short *)(&DAT_006b2e32 + f.scan * 0x1a) == current_track.country) {
             f.y = f.y + 0xe;
@@ -69,16 +69,16 @@ void FUN_0047aad0(void)
         }
     }
     LoadStringA(app_instance, 0x1896, &text_buffer, 0xff);
-    f.cache1896 = (int)&text_buffer;
-    draw_panel_text(f.cache1896, 0x14, f.y + 0x1e, 0, 0xdc);
+    f.text_4 = (int)&text_buffer;
+    draw_panel_text(f.text_4, 0x14, f.y + 0x1e, 0, 0xdc);
     LoadStringA(app_instance, 0x1897, &text_buffer, 0xff);
-    f.cache1897 = (int)&text_buffer;
-    draw_panel_text(f.cache1897, 0x14, f.y + 0x2c, 0, 0xdc);
+    f.text_3 = (int)&text_buffer;
+    draw_panel_text(f.text_3, 0x14, f.y + 0x2c, 0, 0xdc);
     draw_line(0x131, panel_y + 0x32, 0x131, panel_y + 0xeb, 0xb);
     draw_line(0x132, panel_y + 0x32, 0x132, panel_y + 0xeb, 100);
     LoadStringA(app_instance, 0x1898, &text_buffer, 0xff);
-    f.cache1898 = (int)&text_buffer;
-    draw_panel_text(f.cache1898, 0xd7, 0x20, 0, 0xdc);
+    f.text_2 = (int)&text_buffer;
+    draw_panel_text(f.text_2, 0xd7, 0x20, 0, 0xdc);
     for (f.scan = 0; f.scan < 0x1e; f.scan = f.scan + 1) {
         if (teams[player_team].sponsor[f.scan] != 0xff) {
             f.pairs[f.count * 2] = (unsigned int)teams[player_team].sponsor[f.scan];
@@ -105,8 +105,8 @@ void FUN_0047aad0(void)
                         f.displayed = f.displayed + 1;
                         if (f.flag == 1) {
                             LoadStringA(app_instance, 0x1899, &text_buffer, 0xff);
-                            f.cache1899 = (int)&text_buffer;
-                            sprintf(f.text, f.cache1899, f.pairs[f.scan * 2 + 1]);
+                            f.format = (int)&text_buffer;
+                            sprintf(f.text, f.format, f.pairs[f.scan * 2 + 1]);
                             draw_panel_text(f.text, 0x17c, f.y, 0, 0xb);
                         }
                         else {

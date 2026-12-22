@@ -4,18 +4,18 @@
 extern int mouse_x;
 extern int mouse_y;
 
-char FUN_00403630(int param_1, int param_2, int param_3, int param_4)
+char mouse_is_inside(int left, int top, int right, int bottom)
 {
-    if (param_1 > (mouse_x + 0)) {
+    if (left > (mouse_x + 0)) {
         return 0;
     }
-    if (param_3 < (mouse_x + 0)) {
+    if (right < (mouse_x + 0)) {
         return 0;
     }
-    if (mouse_y < (param_2 + 0)) {
+    if (mouse_y < (top + 0)) {
         return 0;
     }
-    if (mouse_y > (param_4 + 0)) {
+    if (mouse_y > (bottom + 0)) {
         return 0;
     }
     return 1;

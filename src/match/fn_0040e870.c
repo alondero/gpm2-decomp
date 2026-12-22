@@ -7,7 +7,7 @@ extern unsigned int _DAT_00716122;
 extern unsigned int _DAT_00716126;
 extern unsigned int _DAT_0071612a;
 extern unsigned int _DAT_0071612e;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int enable_race_menus(void);
 int show_race_windows(void);
 

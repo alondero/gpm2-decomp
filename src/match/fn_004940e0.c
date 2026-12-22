@@ -8,64 +8,64 @@ extern int network_mode;
 extern short race_team;
 extern unsigned char DAT_00638d00;
 extern unsigned short race_flags;
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-unsigned int car_is_running(int param_1);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+unsigned int car_is_running(int car);
 
-unsigned int FUN_004940e0(unsigned int param_1)
+unsigned int FUN_004940e0(unsigned int car)
 {
     int local_c;
-    int local_8;
+    int picture;
 
-    if ((car_is_running(param_1) != 0) && (cars[param_1].hidden == 0)) {
-        local_8 = (unsigned int)teams[cars[param_1].team].livery
-            * 0x10 + (int)cars[param_1].heading;
+    if ((car_is_running(car) != 0) && (cars[car].hidden == 0)) {
+        picture = (unsigned int)teams[cars[car].team].livery
+            * 0x10 + (int)cars[car].heading;
         if ((race_flags & 0x10) != 0) {
-            if (cars[param_1].team != race_team) {
+            if (cars[car].team != race_team) {
                 local_c = 0;
-                local_8 = cars[param_1].heading + 0x50;
+                picture = cars[car].heading + 0x50;
                 if ((network_mode != 0) &&
-                    (teams[cars[param_1].team].control == 1)) {
+                    (teams[cars[car].team].control == 1)) {
                     local_c = 4;
                 }
             }
             else {
-                local_c = cars[param_1].seat + 1;
+                local_c = cars[car].seat + 1;
             }
         }
-        if ((cars[param_1].track_position & 3) != 0) {
-            draw_picture(local_8, (int)cars[param_1].x,
-                (int)cars[param_1].y, 8, 8, &DAT_00638d00);
+        if ((cars[car].track_position & 3) != 0) {
+            draw_picture(picture, (int)cars[car].x,
+                (int)cars[car].y, 8, 8, &DAT_00638d00);
         }
         else {
-            draw_picture(local_8, (int)cars[param_1].x,
-                (int)cars[param_1].y, 8, 8, &DAT_00638d00 + 0x36b0);
+            draw_picture(picture, (int)cars[car].x,
+                (int)cars[car].y, 8, 8, &DAT_00638d00 + 0x36b0);
         }
         if ((race_flags & 0x10) != 0) {
             switch(local_c) {
             case 1:
-                draw_bevel((int)cars[param_1].x,
-                    (int)cars[param_1].y,
-                    cars[param_1].x + 7,
-                    cars[param_1].y + 7, 0xe0, 0xe0, 0);
+                draw_bevel((int)cars[car].x,
+                    (int)cars[car].y,
+                    cars[car].x + 7,
+                    cars[car].y + 7, 0xe0, 0xe0, 0);
                 break;
             case 2:
-                draw_bevel((int)cars[param_1].x,
-                    (int)cars[param_1].y,
-                    cars[param_1].x + 7,
-                    cars[param_1].y + 7, 0xdc, 0xdc, 0);
+                draw_bevel((int)cars[car].x,
+                    (int)cars[car].y,
+                    cars[car].x + 7,
+                    cars[car].y + 7, 0xdc, 0xdc, 0);
                 break;
             case 3:
-                draw_bevel((int)cars[param_1].x,
-                    (int)cars[param_1].y,
-                    cars[param_1].x + 7,
-                    cars[param_1].y + 7, 0xb, 0xb, 0);
+                draw_bevel((int)cars[car].x,
+                    (int)cars[car].y,
+                    cars[car].x + 7,
+                    cars[car].y + 7, 0xb, 0xb, 0);
                 break;
             case 4:
-                draw_bevel((int)cars[param_1].x,
-                    (int)cars[param_1].y,
-                    cars[param_1].x + 7,
-                    cars[param_1].y + 7, 0x16, 0x16, 0);
+                draw_bevel((int)cars[car].x,
+                    (int)cars[car].y,
+                    cars[car].x + 7,
+                    cars[car].y + 7, 0x16, 0x16, 0);
                 break;
             }
         }

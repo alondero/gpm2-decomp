@@ -13,22 +13,22 @@ extern unsigned int control_pictures;
 extern unsigned char DAT_0071afe4;
 extern unsigned short _DAT_005b42f0;
 extern char s_general_edy_0071afd8[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int write_news_story(unsigned int param_1, unsigned int param_2, int param_3, unsigned int param_4);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int write_news_story(unsigned int param_1, unsigned int story, int driver, unsigned int team);
 int draw_news_flash_page(void);
 int news_flash_page_action(void);
 
-void show_news_flash_page(unsigned char param_1, unsigned int param_2, unsigned int param_3)
+void show_news_flash_page(unsigned char story, unsigned int param_2, unsigned int param_3)
 {
     DAT_005b42f4 = param_3;
-    DAT_005bb142 = param_1;
+    DAT_005bb142 = story;
     DAT_005bb148 = param_2;
     _DAT_005b42f0 = 0;
-    write_news_story(&DAT_005b0c90, param_1, 0, 0);
+    write_news_story(&DAT_005b0c90, story, 0, 0);
     DAT_005bb144 = &DAT_005b0c90;
     load_file(s_general_edy_0071afd8, control_pictures, 0x14a0);
     open_page(draw_news_flash_page, news_flash_page_action, no_key_action);

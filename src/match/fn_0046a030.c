@@ -8,9 +8,9 @@ extern int page_choice_3;
 extern short player_team;
 extern char DAT_00715080;
 extern int panel_control;
-int close_panel(int param_1);
+int close_panel(int flags);
 int refresh_panel();
-int show_page_busy(int a1);
+int show_page_busy(int flags);
 int draw_swap_car_panel(void);
 
 void swap_car_panel_action(void)

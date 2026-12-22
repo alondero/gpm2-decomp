@@ -3,13 +3,13 @@
 
 void draw_control();
 
-void FUN_0044f460(int param_1, int param_2)
+void FUN_0044f460(int control, int param_2)
 {
-    if (param_1 != 0) {
+    if (control != 0) {
         if (param_2 != 0) {
-            draw_control(param_1, 0);
+            draw_control(control, 0);
         } else {
-            draw_control(param_1, 4);
+            draw_control(control, 4);
         }
     }
 }

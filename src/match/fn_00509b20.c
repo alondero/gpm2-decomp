@@ -29,7 +29,7 @@ void FUN_00509f70();
 void __fastcall FUN_0053a4e0(int value);
 int FUN_0053a290();
 __declspec(dllimport) int __stdcall CreateDialogParamA(int instance, int name, int owner, int proc, int param);
-__declspec(dllimport) int __stdcall DestroyWindow(int window);
+__declspec(dllimport) int __stdcall DestroyWindow(int handle);
 
 void FUN_00509b20(void)
 {

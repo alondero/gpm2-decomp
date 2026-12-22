@@ -1,17 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047f4a0.
 
+#include "control.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
 extern int DAT_0067dc3c;
-extern char DAT_00692f74[];
-extern char DAT_00692f9c[];
 extern int page_choice_1;
 extern char unsaved_changes;
 extern char DAT_006b7430[];
 extern int mouse_x;
 extern short player_team;
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
@@ -30,7 +30,7 @@ extern int show_advice_panel();
 
 void sponsors_time_page_action(void)
 {
-    int local_20_b;
+    int control_value;
     int local_1c_a;
     int local_18_b;
     int local_14_b;
@@ -85,17 +85,17 @@ void sponsors_time_page_action(void)
         return;
     default:
         if (ui_mode == 0xa) {
-            local_20_b = *(int *)(DAT_006e574c + (panel_control << 6));
+            control_value = panel_controls[panel_control].value;
         }
         else {
-            local_20_b = *(int *)(DAT_00692f9c + (active_control << 6));
+            control_value = page_controls[active_control].value;
         }
-        if (local_20_b >= 0x64) {
+        if (control_value >= 0x64) {
             icon_bar_action();
         }
         else {
             unsaved_changes = 1;
-            local_4_l = (mouse_x - *(int *)(DAT_00692f74 + (active_control << 6))) - 0x19;
+            local_4_l = (mouse_x - page_controls[active_control].left) - 0x19;
             local_14_b = (active_control - 0xa) / 3;
             local_18_b = *(int *)(DAT_006b7430 + (page_choice_1 + local_14_b) * 4);
             local_8 = (int)(teams[player_team].field_100[local_18_b]);

@@ -8,7 +8,7 @@ extern int page_choice_1;
 extern short player_team;
 extern int page_subject;
 extern unsigned char staff_kind;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int load_team_drivers_page(void);
 int show_recruitment_panel(void);
 

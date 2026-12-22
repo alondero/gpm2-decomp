@@ -12,124 +12,124 @@ extern unsigned char DAT_0069f318;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
-int FUN_004244a0(unsigned int param_1, int param_2);
-int find_designer(int param_1);
-int find_engineer(int param_1);
-int find_mechanic(int param_1);
-int find_commercial_manager(int param_1);
+int FUN_004244a0(unsigned int role, int person);
+int find_designer(int team);
+int find_engineer(int team);
+int find_mechanic(int team);
+int find_commercial_manager(int team);
 
-void FUN_00423b40(int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5,
+void FUN_00423b40(int role, int person, int team, unsigned int param_4, unsigned int param_5,
     unsigned int param_6, unsigned int param_7)
 {
     struct {
-        int local_18;
+        int assistant;
         int cached;
-        int uVar1;
+        int assistants;
         int iVar3;
-        unsigned int uVar2;
+        unsigned int assistant_salary;
     } frame;
 
-    frame.iVar3 = find_designer(param_3);
-    frame.cached = (char)designers[param_2].team;
-    switch(param_1) {
+    frame.iVar3 = find_designer(team);
+    frame.cached = (char)designers[person].team;
+    switch(role) {
     case 4:
         designers[frame.iVar3].last_team = designers[frame.iVar3].team;
-        designers[param_2].last_team = designers[param_2].team;
+        designers[person].last_team = designers[person].team;
         designers[frame.iVar3].contract_length = 1;
-        designers[frame.iVar3].team = designers[param_2].team;
-        designers[param_2].team = (unsigned char)param_3;
-        designers[param_2].salary = param_4;
-        designers[param_2].contract_length = param_5;
-        designers[param_2].contract_left = (unsigned char)param_5;
-        designers[param_2].race_bonus = param_6;
-        designers[param_2].championship_bonus = param_7;
-        for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
-            frame.uVar1 = *(short *)(&DAT_006b3d4c + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2);
-            frame.uVar2 = designers[frame.iVar3].assistant_salary[frame.local_18];
-            *(short *)(&DAT_006b3d4c + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2) =
-                designers[param_2].assistants[frame.local_18];
-            designers[frame.iVar3].assistant_salary[frame.local_18] =
-                designers[param_2].assistant_salary[frame.local_18];
-            designers[param_2].assistants[frame.local_18] = frame.uVar1;
-            designers[param_2].assistant_salary[frame.local_18] = frame.uVar2;
+        designers[frame.iVar3].team = designers[person].team;
+        designers[person].team = (unsigned char)team;
+        designers[person].salary = param_4;
+        designers[person].contract_length = param_5;
+        designers[person].contract_left = (unsigned char)param_5;
+        designers[person].race_bonus = param_6;
+        designers[person].championship_bonus = param_7;
+        for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
+            frame.assistants = *(short *)(&DAT_006b3d4c + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2);
+            frame.assistant_salary = designers[frame.iVar3].assistant_salary[frame.assistant];
+            *(short *)(&DAT_006b3d4c + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2) =
+                designers[person].assistants[frame.assistant];
+            designers[frame.iVar3].assistant_salary[frame.assistant] =
+                designers[person].assistant_salary[frame.assistant];
+            designers[person].assistants[frame.assistant] = frame.assistants;
+            designers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
-        (&DAT_0069f2b5)[(param_2 + 0x40000000 - 0x40000000) + param_3 * 0xe78] = 0;
-        FUN_004244a0(param_1, frame.iVar3);
+        (&DAT_0069f2b5)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
+        FUN_004244a0(role, frame.iVar3);
         break;
     case 5:
-        frame.iVar3 = find_engineer(param_3);
-        frame.cached = (char)engineers[param_2].team;
+        frame.iVar3 = find_engineer(team);
+        frame.cached = (char)engineers[person].team;
         engineers[frame.iVar3].last_team = engineers[frame.iVar3].team;
-        engineers[param_2].last_team = engineers[param_2].team;
+        engineers[person].last_team = engineers[person].team;
         engineers[frame.iVar3].contract_length = 1;
-        engineers[frame.iVar3].team = engineers[param_2].team;
-        engineers[param_2].team = (unsigned char)param_3;
-        engineers[param_2].salary = param_4;
-        engineers[param_2].contract_length = param_5;
-        engineers[param_2].race_bonus = param_6;
-        engineers[param_2].championship_bonus = param_7;
-        for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
-            frame.uVar1 = *(short *)(&DAT_006ac4fc + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2);
-            frame.uVar2 = engineers[frame.iVar3].assistant_salary[frame.local_18];
-            *(short *)(&DAT_006ac4fc + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2) =
-                engineers[param_2].assistants[frame.local_18];
-            engineers[frame.iVar3].assistant_salary[frame.local_18] =
-                engineers[param_2].assistant_salary[frame.local_18];
-            engineers[param_2].assistants[frame.local_18] = frame.uVar1;
-            engineers[param_2].assistant_salary[frame.local_18] = frame.uVar2;
+        engineers[frame.iVar3].team = engineers[person].team;
+        engineers[person].team = (unsigned char)team;
+        engineers[person].salary = param_4;
+        engineers[person].contract_length = param_5;
+        engineers[person].race_bonus = param_6;
+        engineers[person].championship_bonus = param_7;
+        for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
+            frame.assistants = *(short *)(&DAT_006ac4fc + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2);
+            frame.assistant_salary = engineers[frame.iVar3].assistant_salary[frame.assistant];
+            *(short *)(&DAT_006ac4fc + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2) =
+                engineers[person].assistants[frame.assistant];
+            engineers[frame.iVar3].assistant_salary[frame.assistant] =
+                engineers[person].assistant_salary[frame.assistant];
+            engineers[person].assistants[frame.assistant] = frame.assistants;
+            engineers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
-        (&DAT_0069f2f7)[(param_2 + 0x40000000 - 0x40000000) + param_3 * 0xe78] = 0;
-        FUN_004244a0(param_1, frame.iVar3);
+        (&DAT_0069f2f7)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
+        FUN_004244a0(role, frame.iVar3);
         break;
     case 6:
-        frame.iVar3 = find_mechanic(param_3);
-        frame.cached = (char)mechanics[param_2].team;
+        frame.iVar3 = find_mechanic(team);
+        frame.cached = (char)mechanics[person].team;
         mechanics[frame.iVar3].last_team = mechanics[frame.iVar3].team;
-        mechanics[param_2].last_team = mechanics[param_2].team;
+        mechanics[person].last_team = mechanics[person].team;
         mechanics[frame.iVar3].contract_length = 1;
-        mechanics[frame.iVar3].team = mechanics[param_2].team;
-        mechanics[param_2].team = (unsigned char)param_3;
-        mechanics[param_2].salary = param_4;
-        mechanics[param_2].contract_length = param_5;
-        mechanics[param_2].race_bonus = param_6;
-        mechanics[param_2].championship_bonus = param_7;
-        for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
-            frame.uVar1 = *(short *)(&DAT_006ad16c + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2);
-            frame.uVar2 = mechanics[frame.iVar3].assistant_salary[frame.local_18];
-            *(short *)(&DAT_006ad16c + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2) =
-                mechanics[param_2].assistants[frame.local_18];
-            mechanics[frame.iVar3].assistant_salary[frame.local_18] =
-                mechanics[param_2].assistant_salary[frame.local_18];
-            mechanics[param_2].assistants[frame.local_18] = frame.uVar1;
-            mechanics[param_2].assistant_salary[frame.local_18] = frame.uVar2;
+        mechanics[frame.iVar3].team = mechanics[person].team;
+        mechanics[person].team = (unsigned char)team;
+        mechanics[person].salary = param_4;
+        mechanics[person].contract_length = param_5;
+        mechanics[person].race_bonus = param_6;
+        mechanics[person].championship_bonus = param_7;
+        for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
+            frame.assistants = *(short *)(&DAT_006ad16c + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2);
+            frame.assistant_salary = mechanics[frame.iVar3].assistant_salary[frame.assistant];
+            *(short *)(&DAT_006ad16c + (frame.iVar3 * 0x13) * 4 + frame.assistant * 2) =
+                mechanics[person].assistants[frame.assistant];
+            mechanics[frame.iVar3].assistant_salary[frame.assistant] =
+                mechanics[person].assistant_salary[frame.assistant];
+            mechanics[person].assistants[frame.assistant] = frame.assistants;
+            mechanics[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
-        (&DAT_0069f2d6)[(param_2 + 0x40000000 - 0x40000000) + param_3 * 0xe78] = 0;
-        FUN_004244a0(param_1, frame.iVar3);
+        (&DAT_0069f2d6)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
+        FUN_004244a0(role, frame.iVar3);
         break;
     case 7:
-        frame.iVar3 = find_commercial_manager(param_3);
-        frame.cached = (char)commercial_managers[param_2].team;
+        frame.iVar3 = find_commercial_manager(team);
+        frame.cached = (char)commercial_managers[person].team;
         commercial_managers[frame.iVar3].last_team = commercial_managers[frame.iVar3].team;
-        commercial_managers[param_2].last_team = commercial_managers[param_2].team;
+        commercial_managers[person].last_team = commercial_managers[person].team;
         commercial_managers[frame.iVar3].contract_length = 1;
-        commercial_managers[frame.iVar3].team = commercial_managers[param_2].team;
-        commercial_managers[param_2].team = (unsigned char)param_3;
-        commercial_managers[param_2].salary = param_4;
-        commercial_managers[param_2].contract_length = param_5;
-        commercial_managers[param_2].commission = (unsigned char)param_6;
-        for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
-            frame.uVar1 = commercial_managers[frame.iVar3].assistants[frame.local_18];
-            frame.uVar2 = commercial_managers[frame.iVar3].assistant_salary[frame.local_18];
-            commercial_managers[frame.iVar3].assistants[frame.local_18] =
-                commercial_managers[param_2].assistants[frame.local_18];
-            commercial_managers[frame.iVar3].assistant_salary[frame.local_18] =
-                commercial_managers[param_2].assistant_salary[frame.local_18];
-            commercial_managers[param_2].assistants[frame.local_18] = frame.uVar1;
-            commercial_managers[param_2].assistant_salary[frame.local_18] = frame.uVar2;
+        commercial_managers[frame.iVar3].team = commercial_managers[person].team;
+        commercial_managers[person].team = (unsigned char)team;
+        commercial_managers[person].salary = param_4;
+        commercial_managers[person].contract_length = param_5;
+        commercial_managers[person].commission = (unsigned char)param_6;
+        for (frame.assistant = 0; frame.assistant < 5; frame.assistant = frame.assistant + 1) {
+            frame.assistants = commercial_managers[frame.iVar3].assistants[frame.assistant];
+            frame.assistant_salary = commercial_managers[frame.iVar3].assistant_salary[frame.assistant];
+            commercial_managers[frame.iVar3].assistants[frame.assistant] =
+                commercial_managers[person].assistants[frame.assistant];
+            commercial_managers[frame.iVar3].assistant_salary[frame.assistant] =
+                commercial_managers[person].assistant_salary[frame.assistant];
+            commercial_managers[person].assistants[frame.assistant] = frame.assistants;
+            commercial_managers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
-        (&DAT_0069f318)[(param_2 + 0x40000000 - 0x40000000) + param_3 * 0xe78] = 0;
-        FUN_004244a0(param_1, frame.iVar3);
+        (&DAT_0069f318)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
+        FUN_004244a0(role, frame.iVar3);
         break;
     }
-    (&DAT_0069eee4)[(param_1 - 4) * 0x34 + param_3 * 0xe78] = 0x21;
+    (&DAT_0069eee4)[(role - 4) * 0x34 + team * 0xe78] = 0x21;
 }

@@ -11,19 +11,19 @@ int close_notice(void);
 
 void FUN_004d0140(void)
 {
-    int local_c;
-    int local_8;
+    int the_seat;
+    int seat;
 
-    local_c = -1;
-    for (local_8 = 0; local_8 < 3; local_8 = local_8 + 1) {
-        if ((chassis[player_team][local_8].season_built <
+    the_seat = -1;
+    for (seat = 0; seat < 3; seat = seat + 1) {
+        if ((chassis[player_team][seat].season_built <
             (short)(unsigned short)season_number) ||
-            (chassis[player_team][local_8].engine_fitted == 0)) {
-            local_c = local_8;
+            (chassis[player_team][seat].engine_fitted == 0)) {
+            the_seat = seat;
         }
     }
     close_notice();
-    if (local_c != -1) {
+    if (the_seat != -1) {
         show_buy_parts_page();
     }
     else {

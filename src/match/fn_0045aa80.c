@@ -17,11 +17,11 @@ extern short player_team;
 extern int graphics_buffer;
 extern int DAT_007176c8[];
 extern char s_part_part_d_edy_00717988[];
-unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int FUN_00409670(int param_1, int x, int y, int width, int height, int param_6, int param_7);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int sprintf();
 
 void FUN_0045aa80(unsigned int param_1)
@@ -29,10 +29,10 @@ void FUN_0045aa80(unsigned int param_1)
     struct frame {
         int cache_100;
         unsigned int local_100;
-        int iVar1;
+        int y;
         unsigned char local_f8 [16];
         unsigned int local_e8;
-        int local_e4;
+        int x;
         unsigned int local_e0;
         unsigned char local_dc [216];
     } f;
@@ -84,13 +84,13 @@ void FUN_0045aa80(unsigned int param_1)
             f.local_100 = 10;
             f.local_e8 = 0x700;
         }
-        f.iVar1 = (*(&DAT_007176c8[0] + ((int)param_1 >> 2)) | 0) + (unsigned int)f.local_f8[param_1];
-        f.local_e4 = (unsigned int)f.local_dc[param_1] + (param_1 & 3) * 0x45 + 0xb6;
-        FUN_00409670(0, f.local_e4, f.iVar1, 0x3c, 0x2c, graphics_buffer, f.local_e8);
-        draw_bevel(f.local_e4, f.iVar1, f.local_e4 + 0x3c, f.iVar1 + 0x2c, f.local_100, f.local_100, 0);
+        f.y = (*(&DAT_007176c8[0] + ((int)param_1 >> 2)) | 0) + (unsigned int)f.local_f8[param_1];
+        f.x = (unsigned int)f.local_dc[param_1] + (param_1 & 3) * 0x45 + 0xb6;
+        FUN_00409670(0, f.x, f.y, 0x3c, 0x2c, graphics_buffer, f.local_e8);
+        draw_bevel(f.x, f.y, f.x + 0x3c, f.y + 0x2c, f.local_100, f.local_100, 0);
         if ((int)*(char *)((int)&newest_legal_part + page_choice_3) < (int)param_1) {
-            draw_picture(2, f.local_e4 + 0xf, f.iVar1 + 9, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(2, f.x + 0xf, f.y + 9, 0x28, 0x24, &DAT_006b9560);
         }
-        show_area(f.local_e4, f.iVar1, 0x3d, 0x2d);
+        show_area(f.x, f.y, 0x3d, 0x2d);
     }
 }

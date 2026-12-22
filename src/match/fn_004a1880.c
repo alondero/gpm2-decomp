@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004a1880.
 
 extern unsigned char DAT_00651110;
-int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
+int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 
 void FUN_004a1880(void)
 {

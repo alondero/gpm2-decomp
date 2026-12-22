@@ -3,22 +3,22 @@
 
 #include <windows.h>
 
-int load_file_block(char *param_1, void *param_2, int param_3, char param_4)
+int load_file_block(char *name, void *buffer, int size, char block)
 {
     char buf[200];
     int fd;
 
-    fd = _lopen(param_1, 0);
+    fd = _lopen(name, 0);
     if (fd == -1) {
         strcpy(buf, "c:\\gpm\\");
-        strcat(buf, param_1);
+        strcat(buf, name);
         fd = _lopen(buf, 0);
         if (fd == -1) {
             return 0;
         }
     }
-    _llseek(fd, param_4 * param_3, 0);
-    _lread(fd, param_2, param_3);
+    _llseek(fd, block * size, 0);
+    _lread(fd, buffer, size);
     _lclose(fd);
     return 1;
 }

@@ -34,22 +34,22 @@ int FUN_004eded0(void)
     struct {
         int local_24;
         int iVar1;
-        int local_20;
+        int i;
         int local_1c[2];
         int local_14[4];
     } _f;
 #pragma pack(pop)
 
-    _f.local_20 = FUN_004ee7d0(_f.local_14, 0x10);
-    if (_f.local_20 >= 0) {
+    _f.i = FUN_004ee7d0(_f.local_14, 0x10);
+    if (_f.i >= 0) {
         if ((_f.local_14[1] & 0xffff) == 0xf1fa) {
             _f.iVar1 = _f.local_14[0] - 0x10;
-            if ((0 < _f.iVar1) && ((_f.local_20 = FUN_004ee700(_f.local_1c, _f.iVar1)) >= 0)) {
-                _f.local_20 = FUN_004ee820(_f.local_1c, _f.iVar1);
-                if (_f.local_20 >= 0) {
-                    _f.local_20 = FUN_004edd70(_f.local_14, _f.local_1c[0]);
+            if ((0 < _f.iVar1) && ((_f.i = FUN_004ee700(_f.local_1c, _f.iVar1)) >= 0)) {
+                _f.i = FUN_004ee820(_f.local_1c, _f.iVar1);
+                if (_f.i >= 0) {
+                    _f.i = FUN_004edd70(_f.local_14, _f.local_1c[0]);
                     if (DAT_005b03e8 != 0 && (DAT_005b04ac + 0 == DAT_005b08d8)) {
-                        for (_f.local_20 = 0; (DAT_005b04a4[0] + 0x40000000 - 0x40000000) > _f.local_20; _f.local_20 = _f.local_20 + 1) {
+                        for (_f.i = 0; (DAT_005b04a4[0] + 0x40000000 - 0x40000000) > _f.i; _f.i = _f.i + 1) {
                         }
                     }
                 }
@@ -76,8 +76,8 @@ int FUN_004eded0(void)
             }
         }
         else {
-            _f.local_20 = -3;
+            _f.i = -3;
         }
     }
-    return _f.local_20;
+    return _f.i;
 }

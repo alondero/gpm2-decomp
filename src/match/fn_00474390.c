@@ -19,19 +19,19 @@ extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-int show_panel(unsigned char param_1);
-int close_panel(unsigned char param_1);
-int draw_team_bar(int param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(unsigned int param_1);
+int show_panel(unsigned char flags);
+int close_panel(unsigned char flags);
+int draw_team_bar(int redraw);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(unsigned int flags);
 int FUN_00473450(void);
 int FUN_00473900(char param_1);
-int book_payment(unsigned int param_1, int param_2, int param_3);
+int book_payment(unsigned int team, int item, int amount);
 int FUN_00475610(void);
-char *money_text(int param_1);
-char *money_text_2(int param_1);
-unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
+char *money_text(int amount);
+char *money_text_2(int amount);
+unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 int atol();
 int sprintf();
 
@@ -60,7 +60,7 @@ void loan_amount_panel_action(void)
         int avail;
         unsigned short result;
         unsigned short result_pad;
-        char local_d4[200];
+        char text[200];
         int local_c;
         unsigned int local_8;
     } s;
@@ -104,18 +104,18 @@ void loan_amount_panel_action(void)
                 if (0 < teams[player_team].loan_remaining) {
                     LoadStringA(app_instance, 0x2266, &text_buffer, 0xff);
                     s.cec = (int)&text_buffer;
-                    sprintf(s.local_d4, (char *)s.cec, money_text(teams[player_team].loan_remaining),
+                    sprintf(s.text, (char *)s.cec, money_text(teams[player_team].loan_remaining),
                         teams[player_team].loan_races_left,
                         money_text_2(teams[player_team].loan_instalment));
                 }
                 else {
                     LoadStringA(app_instance, 0x2265, &text_buffer, 0xff);
                     s.cf0 = (int)&text_buffer;
-                    sprintf(s.local_d4, (char *)s.cf0, money_text(s.local_c));
+                    sprintf(s.text, (char *)s.cf0, money_text(s.local_c));
                 }
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 s.cf4 = (int)&title_buffer;
-                s.result = show_message(main_window, s.local_d4, (char *)s.cf4, 4);
+                s.result = show_message(main_window, s.text, (char *)s.cf4, 4);
                 if (s.result == 7) {
                     close_panel(0);
                     teams[player_team].loan_borrow = s.local_8;
@@ -173,12 +173,12 @@ void loan_amount_panel_action(void)
                 FUN_00473900(0);
                 LoadStringA(app_instance, 0x226b, &text_buffer, 0xff);
                 s.c118 = (int)&text_buffer;
-                sprintf(s.local_d4, (char *)s.c118, money_text(teams[player_team].loan_remaining),
+                sprintf(s.text, (char *)s.c118, money_text(teams[player_team].loan_remaining),
                     teams[player_team].loan_races_left,
                     money_text_2(teams[player_team].loan_instalment));
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 s.c11c = (int)&title_buffer;
-                s.result = show_message(main_window, s.local_d4, (char *)s.c11c, 4);
+                s.result = show_message(main_window, s.text, (char *)s.c11c, 4);
                 if (s.result == 7) {
                     teams[player_team].loan_repay = s.local_8;
                     *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) =

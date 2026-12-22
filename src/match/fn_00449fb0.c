@@ -16,7 +16,7 @@ extern char DAT_00717438[];
 extern char DAT_0071743c[];
 extern int add_panel_control();
 
-void add_customise_buttons(int param_1)
+void add_customise_buttons(int buttons)
 {
 #pragma pack(push, 1)
     struct {
@@ -31,24 +31,24 @@ void add_customise_buttons(int param_1)
     panel_y = 0;
     control_pictures = common_button_pictures;
     DAT_006f7374 = control_pictures;
-    if ((param_1 & 1) != 0 || (param_1 & 4) != 0) {
+    if ((buttons & 1) != 0 || (buttons & 4) != 0) {
         add_panel_control(0, (int)DAT_00717420, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
     }
-    if ((param_1 & 2) != 0) {
+    if ((buttons & 2) != 0) {
         add_panel_control(0, (int)DAT_00717424, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
         add_panel_control(0, (int)DAT_00717428, 0x1f4, 0x199, 2, 0x401b, 1, 9, 0);
     }
     else {
-        if ((param_1 & 4) != 0) {
+        if ((buttons & 4) != 0) {
             add_panel_control(0, (int)DAT_0071742c, 0, 0, 2, 0x4025, 1, 0xd, 0);
             add_panel_control(0, (int)DAT_00717430, 0, 0, 2, 0x4027, 1, 0xf, 0);
         }
         else {
-            if ((param_1 & 8) != 0) {
+            if ((buttons & 8) != 0) {
                 add_panel_control(0, (int)DAT_00717434, 0, 0, 2, 0x400d, 1, 5, 0);
             }
             else {
-                if ((param_1 & 0x10) != 0) {
+                if ((buttons & 0x10) != 0) {
                     add_panel_control(0, (int)DAT_00717438, 0, 0, 2, 0x400d, 1, 5, 0);
                     add_panel_control(0, (int)DAT_0071743c, 0, 0, 2, 0x401b, 1, 9, 0);
                 }

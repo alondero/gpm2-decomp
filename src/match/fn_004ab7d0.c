@@ -11,18 +11,18 @@ extern Team4ab7d0 DAT_0069eb30[];
 
 int FUN_004ab7d0(int first, int maximum)
 {
-    int pp;
-    int mm;
+    int the_result;
+    int the_quality_0776;
 
-    mm = -1;
-    pp = -1;
+    the_quality_0776 = -1;
+    the_result = -1;
     for (; first < 13; first++) {
         if (DAT_0069eb30[first].quality_0776 <= maximum &&
-            DAT_0069eb30[first].quality_0776 > mm &&
+            DAT_0069eb30[first].quality_0776 > the_quality_0776 &&
             DAT_0069eb30[first].control_000b == 0) {
-            mm = DAT_0069eb30[first].quality_0776;
-            pp = first;
+            the_quality_0776 = DAT_0069eb30[first].quality_0776;
+            the_result = first;
         }
     }
-    return pp;
+    return the_result;
 }

@@ -13,8 +13,8 @@ void FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_
     struct frame {
         HBRUSH brush_second;
         HBRUSH brush_first;
-        PALETTEENTRY local_430 [256];
-        HGDIOBJ local_30;
+        PALETTEENTRY colours [256];
+        HGDIOBJ old_object;
         int local_2c;
         int coord [8];
         int local_8;
@@ -22,9 +22,9 @@ void FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_
 
     f.local_8 = param_3 + param_1;
     f.local_2c = param_2;
-    GetPaletteEntries(palette, 0, 0x100, f.local_430);
-    f.brush_first = CreateSolidBrush(RGB(f.local_430[param_7].peRed, f.local_430[param_7].peGreen, f.local_430[param_7].peBlue));
-    f.local_30 = SelectObject(memory_dc, f.brush_first);
+    GetPaletteEntries(palette, 0, 0x100, f.colours);
+    f.brush_first = CreateSolidBrush(RGB(f.colours[param_7].peRed, f.colours[param_7].peGreen, f.colours[param_7].peBlue));
+    f.old_object = SelectObject(memory_dc, f.brush_first);
     SelectObject(memory_dc, GetStockObject(7));
     param_2 = param_2 + param_4;
     param_4 = -param_4;
@@ -37,7 +37,7 @@ void FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_
     f.coord[6] = param_3 + param_1;
     f.coord[7] = param_2;
     Polygon(memory_dc, (POINT *)f.coord, 4);
-    f.brush_second = CreateSolidBrush(RGB(f.local_430[param_9].peRed, f.local_430[param_9].peGreen, f.local_430[param_9].peBlue));
+    f.brush_second = CreateSolidBrush(RGB(f.colours[param_9].peRed, f.colours[param_9].peGreen, f.colours[param_9].peBlue));
     DeleteObject(SelectObject(memory_dc, f.brush_second));
     f.coord[0] = param_3 + param_1;
     f.coord[1] = f.local_2c;
@@ -47,13 +47,13 @@ void FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_
     if (param_4 == 0) {
     }
     else {
-        f.brush_first = CreateSolidBrush(RGB(f.local_430[param_8].peRed, f.local_430[param_8].peGreen, f.local_430[param_8].peBlue));
+        f.brush_first = CreateSolidBrush(RGB(f.colours[param_8].peRed, f.colours[param_8].peGreen, f.colours[param_8].peBlue));
         DeleteObject(SelectObject(memory_dc, f.brush_first));
         f.coord[2] = param_1;
         f.coord[3] = f.local_2c;
         f.coord[4] = param_1;
         f.coord[5] = param_2;
         Polygon(memory_dc, (POINT *)f.coord, 4);
-        DeleteObject(SelectObject(memory_dc, f.local_30));
+        DeleteObject(SelectObject(memory_dc, f.old_object));
     }
 }

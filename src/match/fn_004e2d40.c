@@ -64,13 +64,13 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern char DAT_0071aa94;
-int draw_number(int a1, int a2, int a3, int a4);
-int FUN_00403950(char *param_1, int param_2, int param_3, int param_4);
-int draw_text(byte *param_1,int param_2,int param_3,int param_4);
+int draw_number(int number, int x, int y, int font);
+int FUN_00403950(char *text, int x, int y, int font);
+int draw_text(byte *text, int x, int y, int font);
 int draw_line();
-int draw_page_background(char param_1);
-int FUN_004111c0(int param_1, int param_2);
-int FUN_0047c3e0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6, int param_7,int param_8,int param_9);
+int draw_page_background(char background);
+int FUN_004111c0(int team, int param_2);
+int FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9);
 int sprintf();
 int strcpy();
 
@@ -98,7 +98,7 @@ void draw_achievement_graph_page(void)
     int drivers;
     int xbase;
     int ybase;
-    char local_68 [92];
+    char text [92];
     undefined4 local_c;
     uint local_8;
   } f;
@@ -129,25 +129,25 @@ void draw_achievement_graph_page(void)
       case 1:
         LoadStringA(app_instance,0x105e,&text_buffer,0xff);
         f.slot1 = &text_buffer;
-        strcpy(f.local_68,f.slot1);
+        strcpy(f.text,f.slot1);
         break;
       case 2:
         LoadStringA(app_instance,0x105f,&text_buffer,0xff);
         f.slot2 = &text_buffer;
-        strcpy(f.local_68,f.slot2);
+        strcpy(f.text,f.slot2);
         break;
       case 3:
         LoadStringA(app_instance,0x1060,&text_buffer,0xff);
         f.slot3 = &text_buffer;
-        strcpy(f.local_68,f.slot3);
+        strcpy(f.text,f.slot3);
         break;
       default:
         LoadStringA(app_instance,0x1061,&text_buffer,0xff);
         f.slot4 = &text_buffer;
-        sprintf(f.local_68,f.slot4,f.loop);
+        sprintf(f.text,f.slot4,f.loop);
         break;
       }
-      draw_line(draw_text(f.local_68,f.xbase,f.rowy - 8,0) + 2,f.rowy + 1,0x3c,f.rowy + 1,10);
+      draw_line(draw_text(f.text,f.xbase,f.rowy - 8,0) + 2,f.rowy + 1,0x3c,f.rowy + 1,10);
       f.rowy = f.rowy - 0x10;
     }
   }
@@ -186,8 +186,8 @@ void draw_achievement_graph_page(void)
       f.barheight = ((f.widtharea + 0) * f.helper) / f.scaledmax;
     }
     FUN_0047c3e0(f.loop * 0x23 + 0x3c,f.ybase,0x1e,-f.barheight,8,0xc,0xdc,0xca,0xbc);
-    sprintf(f.local_68,&DAT_0071aa94,f.loop + 0x7cc);
-    FUN_00403950(f.local_68,f.loop * 0x23 + 0x43,0x168,0);
+    sprintf(f.text,&DAT_0071aa94,f.loop + 0x7cc);
+    FUN_00403950(f.text,f.loop * 0x23 + 0x43,0x168,0);
   }
   text_colour = 0xdc;
   LoadStringA(app_instance,0x1062,&text_buffer,0xff);

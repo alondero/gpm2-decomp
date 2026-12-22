@@ -11,8 +11,8 @@ extern unsigned char text_buffer;
 extern unsigned short player_team;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int frame_controls(int first, int last, unsigned int flags);
 
 void draw_sell_facility_panel(void)
 {

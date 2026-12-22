@@ -3,15 +3,15 @@
 
 #include "team.h"
 
-int FUN_00474e70(int param_1)
+int FUN_00474e70(int team)
 {
 #pragma pack(push, 1)
     struct {
-        int local_4;
+        int insurance_premium;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (unsigned int)teams[param_1].insurance_premium[0] / teams[param_1].insurance_premium[1];
-    _f.local_4 += (unsigned int)teams[param_1].insurance_premium[2] / teams[param_1].insurance_policy[0];
-    return _f.local_4;
+    _f.insurance_premium = (unsigned int)teams[team].insurance_premium[0] / teams[team].insurance_premium[1];
+    _f.insurance_premium += (unsigned int)teams[team].insurance_premium[2] / teams[team].insurance_policy[0];
+    return _f.insurance_premium;
 }

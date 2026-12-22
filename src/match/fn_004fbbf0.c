@@ -5,7 +5,7 @@ extern unsigned int DAT_0058a5f8;
 extern unsigned int DAT_0058a5fc;
 extern unsigned int DAT_0058a600;
 extern unsigned int active_control;
-int team_car(int param_1, int param_2);
+int team_car(int seat, int team);
 int FUN_004f9db0(int param_1);
 int show_testing_page(void);
 int FUN_004fbcb0(void);

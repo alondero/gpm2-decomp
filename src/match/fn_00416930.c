@@ -10,58 +10,58 @@ extern unsigned char text_buffer;
 extern int page_subject;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_00445cf0(unsigned int param_1, int param_2, int param_3, unsigned char param_4, int param_5, char param_6);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int FUN_00445cf0(unsigned int team, int param_2, int seat, unsigned char param_4, int param_5, char redraw);
+int frame_controls(int first, int last, unsigned int flags);
 
 void draw_pick_driver_to_view_panel(void)
 {
     struct {
-        int cc;
-        int ss;
-        int ff;
-        int vv;
-        int ii;
+        int text;
+        int text_2;
+        int text_3;
+        int text_4;
+        int text_5;
         int local_14;
-        int local_10;
-        int local_c;
-        int local_4;
+        int count;
+        int team;
+        int colour;
     } frame;
 
-    frame.local_c = 0;
-    frame.local_10 = 0;
+    frame.team = 0;
+    frame.count = 0;
     frame_controls(2, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x1915, &text_buffer, 0xff);
-    frame.ii = (int)&text_buffer;
-    draw_panel_text(frame.ii, 0x14, 0x24, 0, 0xdc);
+    frame.text_5 = (int)&text_buffer;
+    draw_panel_text(frame.text_5, 0x14, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x134, &text_buffer, 0xff);
-    frame.vv = (int)&text_buffer;
-    draw_panel_text(frame.vv, 0xb4, 0x24, 0, 0xdc);
+    frame.text_4 = (int)&text_buffer;
+    draw_panel_text(frame.text_4, 0xb4, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x135, &text_buffer, 0xff);
-    frame.ff = (int)&text_buffer;
-    draw_panel_text(frame.ff, 0x140, 0x24, 0, 0xdc);
+    frame.text_3 = (int)&text_buffer;
+    draw_panel_text(frame.text_3, 0x140, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
-    frame.ss = (int)&text_buffer;
-    draw_panel_text(frame.ss, 0x1cc, 0x24, 0, 0xdc);
-    for (; frame.local_c < 0xd; frame.local_c = frame.local_c + 1) {
-        if (teams[frame.local_c].control != 2) {
-            if (frame.local_c == page_subject + 0 + 0) {
-                frame.local_4 = 0xdc;
+    frame.text_2 = (int)&text_buffer;
+    draw_panel_text(frame.text_2, 0x1cc, 0x24, 0, 0xdc);
+    for (; frame.team < 0xd; frame.team = frame.team + 1) {
+        if (teams[frame.team].control != 2) {
+            if (frame.team == page_subject + 0 + 0) {
+                frame.colour = 0xdc;
                 frame.local_14 = 0xdc;
             }
             else {
-                frame.local_4 = 0xdc;
+                frame.colour = 0xdc;
                 frame.local_14 = 0xb;
             }
-            draw_panel_text(&team_names + (unsigned int)teams[frame.local_c].name * 0x14, 0x14,
-                frame.local_10 * 0x10 + 0x41, 0, frame.local_4);
-            FUN_00445cf0(frame.local_c, frame.local_10, 0, frame.local_14, 0xffffffe2, 0);
-            FUN_00445cf0(frame.local_c, frame.local_10, 1, frame.local_14, 0xffffffe2, 0);
-            FUN_00445cf0(frame.local_c, frame.local_10, 2, frame.local_14, 0xffffffe2, 0);
-            frame.local_10 = frame.local_10 + 1;
+            draw_panel_text(&team_names + (unsigned int)teams[frame.team].name * 0x14, 0x14,
+                frame.count * 0x10 + 0x41, 0, frame.colour);
+            FUN_00445cf0(frame.team, frame.count, 0, frame.local_14, 0xffffffe2, 0);
+            FUN_00445cf0(frame.team, frame.count, 1, frame.local_14, 0xffffffe2, 0);
+            FUN_00445cf0(frame.team, frame.count, 2, frame.local_14, 0xffffffe2, 0);
+            frame.count = frame.count + 1;
         }
     }
     LoadStringA(app_instance, 0x1916, &text_buffer, 0xff);
-    frame.cc = (int)&text_buffer;
-    draw_panel_text(frame.cc, 0x14, 0x154, 0, 0xdc);
+    frame.text = (int)&text_buffer;
+    draw_panel_text(frame.text, 0x14, 0x154, 0, 0xdc);
 }

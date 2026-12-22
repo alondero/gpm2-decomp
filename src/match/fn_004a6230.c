@@ -3,15 +3,15 @@
 
 extern unsigned char currency_glyph;
 int draw_text();
-int text_width(int param_1, unsigned int param_2);
-int format_money(char param_1, char *param_2, char *param_3, unsigned int param_4);
+int text_width(int text, unsigned int font);
+int format_money(char currency, char *text, char *prefix, unsigned int amount);
 
-void FUN_004a6230(unsigned int param_1, unsigned int param_2, int param_3, unsigned int param_4,
-    unsigned int param_5)
+void FUN_004a6230(unsigned int prefix, unsigned int amount, int right, unsigned int y,
+    unsigned int font)
 {
-    unsigned char local_7c [120];
+    unsigned char text [120];
 
-    format_money(currency_glyph, local_7c, param_1, param_2);
-    draw_text(local_7c, param_3 - text_width(local_7c, param_5), param_4, param_5);
+    format_money(currency_glyph, text, prefix, amount);
+    draw_text(text, right - text_width(text, font), y, font);
     return;
 }

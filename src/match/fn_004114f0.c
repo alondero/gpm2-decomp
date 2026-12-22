@@ -15,18 +15,18 @@ extern unsigned int app_instance;
 extern char s_Grand_Prix_Manager_2_00715030[];
 int load_team_logo(void);
 int FUN_00411b80(unsigned int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int save_or_load(int param_1, char *param_2);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int save_or_load(int mode, char *name);
 int show_waiting_notice(void);
-int wait_for_network(unsigned int param_1);
+int wait_for_network(unsigned int timeout);
 
-void FUN_004114f0(unsigned char *param_1)
+void FUN_004114f0(unsigned char *name)
 {
     struct { int string_ptr; unsigned char local_8 [4]; } f;
 
     f.local_8[0] = 0;
-    if (param_1 == (unsigned char *)0x0) {
-        param_1 = f.local_8;
+    if (name == (unsigned char *)0x0) {
+        name = f.local_8;
     }
     if ((network_mode != 0) && (network_player != 0)) {
         LoadStringA(app_instance, 0x3b20, &text_buffer, 0xff);
@@ -35,7 +35,7 @@ void FUN_004114f0(unsigned char *param_1)
     }
     else {
         DAT_00589fa8 = 1;
-        if (save_or_load(8, param_1) == 0) {
+        if (save_or_load(8, name) == 0) {
             if ((network_mode != 0) && (network_player == 0)) {
                 DAT_00589fd8 = 1;
                 wait_for_network(2000);

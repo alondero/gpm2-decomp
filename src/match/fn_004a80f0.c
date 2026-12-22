@@ -9,7 +9,7 @@
 #include "chassis.h"
 
 extern char car_incident;
-int FUN_005115b0(int param_1, int param_2, int param_3);
+int FUN_005115b0(int team, int seat, int component);
 int rand();
 
 void FUN_004a80f0(void)

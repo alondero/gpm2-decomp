@@ -3,16 +3,16 @@
 
 extern short car_count;
 extern unsigned short race_flags;
-int FUN_0048a090(unsigned char param_1);
+int FUN_0048a090(unsigned char car);
 
 void FUN_0048a030(void)
 {
-    unsigned char local_8;
+    unsigned char i;
 
-    local_8 = 0;
+    i = 0;
     if ((race_flags & 8) != 0) {
-        for (local_8 = 0; (short)(unsigned short)local_8 < car_count; local_8++) {
-            FUN_0048a090(local_8);
+        for (i = 0; (short)(unsigned short)i < car_count; i++) {
+            FUN_0048a090(i);
         }
     }
 }

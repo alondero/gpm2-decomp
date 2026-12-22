@@ -6,17 +6,17 @@ extern int framebuffer;
 extern int FUN_0043dc10();
 extern int show_area();
 
-void FUN_004428f0(int param_1)
+void FUN_004428f0(int redraw)
 {
 #pragma pack(push, 1)
     struct {
-        int local_24;
+        int i;
         int local_20;
         int local_1c;
         int local_18;
         int local_14;
-        int local_10;
-        int local_c;
+        int j;
+        int screen;
         int local_8;
         int local_4;
     } _f;
@@ -26,15 +26,15 @@ void FUN_004428f0(int param_1)
     _f.local_14 = _f.local_8 % 5 * 0x51 + 0x21;
     _f.local_18 = (_f.local_8 / 5 & 3) * 0x64 + 0x32;
     _f.local_20 = 0;
-    _f.local_c = framebuffer;
+    _f.screen = framebuffer;
     _f.local_1c = _f.local_18 * 0x280 + _f.local_14;
     FUN_0043dc10(_f.local_14 - 4, _f.local_18 - 4, 0x48, 0x48, 0xb);
     FUN_0043dc10(_f.local_14 - 2, _f.local_18 - 2, 0x44, 0x44, 0xb);
     FUN_0043dc10(_f.local_14 - 1, _f.local_18 - 1, 0x42, 0x42, 0xa);
     FUN_0043dc10(_f.local_14 - 3, _f.local_18 - 3, 0x46, 0x46, 0xa);
-    _f.local_4 = _f.local_1c * 1 + _f.local_c;
-    for (_f.local_24 = 0; _f.local_24 < 0x40; _f.local_24++) {
-        for (_f.local_10 = 0; _f.local_10 < 0x40; _f.local_10++) {
+    _f.local_4 = _f.local_1c * 1 + _f.screen;
+    for (_f.i = 0; _f.i < 0x40; _f.i++) {
+        for (_f.j = 0; _f.j < 0x40; _f.j++) {
             if (*(unsigned char *)(_f.local_4) == 0x23) {
                 *(char *)(_f.local_4) = 0xb;
             }
@@ -43,7 +43,7 @@ void FUN_004428f0(int param_1)
         _f.local_4 -= 0x40;
         _f.local_4 += 0x280;
     }
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(_f.local_14 - 4, _f.local_18 - 4, 0x48, 0x48);
     }
 }

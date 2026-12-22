@@ -10,16 +10,16 @@ extern unsigned int app_instance;
 extern char s_racepan2_pcx_0071b358[];
 extern char s_racepan2_pcx_0071b368[];
 int no_key_action(void);
-unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
+unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
 int save_screen(void);
-int show_page(unsigned int param_1);
+int show_page(unsigned int flags);
 int FUN_004a1450(void);
 int FUN_004a1880(void);
 int FUN_004f69f0(void);
 int FUN_004f6ac0(void);
 int FUN_004f6ce0(void);
-unsigned int open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
-int send_race_action(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
+int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void FUN_004f6880(void)
 {

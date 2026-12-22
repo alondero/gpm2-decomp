@@ -21,10 +21,10 @@ int FUN_0050ab80();
 int set_cursor();
 int strcpy();
 __declspec(dllimport) int __stdcall CreateDialogParamA(int instance, int name, int owner, int proc, int param);
-__declspec(dllimport) int __stdcall GetWindowLongA(int window, int index);
-__declspec(dllimport) int __stdcall SetTimer(int window, int id, int interval, int proc);
+__declspec(dllimport) int __stdcall GetWindowLongA(int handle, int index);
+__declspec(dllimport) int __stdcall SetTimer(int handle, int id, int interval, int proc);
 
-int open_notice(int param_1, int param_2, int param_3)
+int open_notice(int text, int param_2, int param_3)
 {
     int owner;
 
@@ -33,7 +33,7 @@ int open_notice(int param_1, int param_2, int param_3)
         return 0;
     }
     close_notice();
-    strcpy((char *)&DAT_0055d5c0 + 0x14, param_1);
+    strcpy((char *)&DAT_0055d5c0 + 0x14, text);
     DAT_0055d5c0 = (int)FUN_00507650;
     notice_window = CreateDialogParamA(GetWindowLongA(owner, -6), 0x6d, owner, DAT_0055d5c0, 2);
     DAT_0055d5cc = param_2;

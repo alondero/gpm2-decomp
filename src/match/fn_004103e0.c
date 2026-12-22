@@ -19,7 +19,7 @@ extern unsigned char DAT_00715410;
 extern unsigned char DAT_00715be8;
 extern unsigned char DAT_00715bec;
 extern unsigned char DAT_00715bf0;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int start_race_clock(void);
 int close_windows(void);
 int hide_windows(void);

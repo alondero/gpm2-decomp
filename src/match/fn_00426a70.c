@@ -18,17 +18,17 @@ extern int active_control;
 int load_team_drivers_page(void);
 int show_pick_driver_to_hire_panel(void);
 int show_staff_page(void);
-unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
-unsigned int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5);
+unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned int FUN_0045bae0(int team, int seat, int component, int param_4, int param_5);
 int next_event(void);
-unsigned char * newest_part(int param_1, int param_2);
+unsigned char * newest_part(int team, int component);
 int show_vacancy_panel(void);
 
 void illegal_car_letter_page_action(void)
 {
-    int local_10;
-    int local_c;
-    int local_8;
+    int component;
+    int this_part;
+    int the_part;
 
     if (active_control == 0) {
         return;
@@ -39,21 +39,21 @@ void illegal_car_letter_page_action(void)
             chassis[player_team][events[(unsigned int)event_index].values[1]].driver_aids =
                 chassis[player_team][events[(unsigned int)event_index].values[1]].driver_aids &
                 ~banned_driver_aids;
-            for (local_10 = 0; local_10 < 0x13; local_10 = local_10 + 1) {
+            for (component = 0; component < 0x13; component = component + 1) {
                 part_name((int)player_team, events[(unsigned int)event_index].values[1],
-                    local_10, 0, &local_8);
-                if ((unsigned char)(&part_count)[local_10] - 1 == local_8) {
-                    local_8 = newest_part((int)player_team, local_10);
+                    component, 0, &the_part);
+                if ((unsigned char)(&part_count)[component] - 1 == the_part) {
+                    the_part = newest_part((int)player_team, component);
                 }
-                if (*(char *)((int)&newest_legal_part + local_10) < local_8) {
-                    local_c = newest_part((int)player_team, local_10);
-                    if (*(char *)((int)&newest_legal_part + local_10) < local_c) {
-                        local_c = (int)*(char *)((int)&newest_legal_part + local_10);
+                if (*(char *)((int)&newest_legal_part + component) < the_part) {
+                    this_part = newest_part((int)player_team, component);
+                    if (*(char *)((int)&newest_legal_part + component) < this_part) {
+                        this_part = (int)*(char *)((int)&newest_legal_part + component);
                     }
                     teams[player_team].mechanics.available =
                         teams[player_team].mechanics.available + 10;
                     FUN_0045bae0((int)player_team,
-                        events[(unsigned int)event_index].values[1], local_10, local_c
+                        events[(unsigned int)event_index].values[1], component, this_part
                         , 0);
                 }
             }

@@ -5,10 +5,10 @@ extern unsigned char DAT_0069c900;
 extern unsigned char DAT_006ba645;
 extern unsigned char ui_mode;
 extern unsigned char DAT_0071625a;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int next_player_team(void);
 int show_team_to_play_panel(unsigned int param_1);
-int FUN_00448800(int param_1, int param_2);
+int FUN_00448800(int param_1, int redraw);
 int stop_time_limit(void);
 
 void FUN_00448590(void)

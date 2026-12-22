@@ -9,13 +9,13 @@ extern unsigned int page_choice_2;
 
 void FUN_00447770(unsigned char param_1)
 {
-    int local_8;
+    int team;
 
-    for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        if (((&page_choice_2)[0] != local_8) &&
-            (teams[local_8].livery == teams[page_choice_2].livery)) {
-            teams[local_8].livery = param_1;
-            local_8 = 0xe;
+    for (team = 0; team < 0xd; team = team + 1) {
+        if (((&page_choice_2)[0] != team) &&
+            (teams[team].livery == teams[page_choice_2].livery)) {
+            teams[team].livery = param_1;
+            team = 0xe;
         }
     }
 }

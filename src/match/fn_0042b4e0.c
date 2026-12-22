@@ -18,7 +18,7 @@ extern unsigned int _DAT_0071612a;
 extern unsigned int _DAT_0071612e;
 extern char s_main3_pcx_007162d0[];
 extern char s_scr_cfg_scg_007162dc[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int FUN_00411cd0(void);
 int FUN_0042bf40(void);
 int FUN_00445380(int param_1);
@@ -28,10 +28,10 @@ int strcpy();
 
 void FUN_0042b4e0(void)
 {
-    int local_30;
+    int i;
     unsigned int local_2c [10];
 
-    local_30 = 0;
+    i = 0;
     local_2c[0] = 0;
     local_2c[1] = 1;
     local_2c[2] = 2;
@@ -59,11 +59,11 @@ void FUN_0042b4e0(void)
     _DAT_0071612e = 0xffffffff;
     FUN_00445380(0);
     FUN_0042bf40();
-    for (local_30 = 0; local_30 < 0xc; local_30 = local_30 + 1) {
-        (&DAT_006b4748)[local_30] = 0xfa;
+    for (i = 0; i < 0xc; i = i + 1) {
+        (&DAT_006b4748)[i] = 0xfa;
     }
-    for (local_30 = 0; local_30 < 10; local_30 = local_30 + 1) {
-        (&DAT_006b4748)[local_30] = *(unsigned char *)(local_2c + local_30);
+    for (i = 0; i < 10; i = i + 1) {
+        (&DAT_006b4748)[i] = *(unsigned char *)(local_2c + i);
     }
     DAT_006b4757 = 1;
     load_file(s_scr_cfg_scg_007162dc, &DAT_006b4700, 0x76);

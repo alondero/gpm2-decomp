@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d7b20.
 
+#include "control.h"
 #include "mail.h"
 
 extern int unused_0;
@@ -9,13 +10,11 @@ extern char DAT_005beb9a[];
 extern char DAT_005beb9e[];
 extern char DAT_005beba2[];
 extern short page_context;
-extern char DAT_00692f9c[];
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char unsaved_changes;
 extern short player_team;
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
@@ -36,24 +35,24 @@ void mail_message_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
+        int control_value;
         int local_8;
-        int local_4;
+        int team;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = player_team;
+    _f.team = player_team;
     if (active_control == 0 && page_context != 0xa) {
         advance_game(0);
     }
     else {
         if (ui_mode == 0xa) {
-            _f.local_c = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_c = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        switch (_f.local_c) {
+        switch (_f.control_value) {
         case 2:
             if (abs(mail[player_team][page_choice_3].kind) == 0) {
                 FUN_004d8530(player_team, page_choice_3);
@@ -101,7 +100,7 @@ void mail_message_page_action(void)
             }
             return;
         case 5:
-            show_sponsor_deal_page(*(int *)(DAT_005beb96 + _f.local_4 * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beb9a + _f.local_4 * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beb9e + _f.local_4 * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beba2 + _f.local_4 * 0xb7c + (page_choice_3 + 0) * 0x2a));
+            show_sponsor_deal_page(*(int *)(DAT_005beb96 + _f.team * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beb9a + _f.team * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beb9e + _f.team * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beba2 + _f.team * 0xb7c + (page_choice_3 + 0) * 0x2a));
             return;
         default:
             icon_bar_action();

@@ -26,59 +26,59 @@ extern unsigned int panel_control;
 extern unsigned char DAT_00716fc0;
 extern unsigned char DAT_00716fd0;
 extern unsigned char DAT_00717440;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_hotspot_key(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
-int show_panel(unsigned char param_1);
-int FUN_00407420(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int text_width(int param_1, unsigned int param_2);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
+int show_panel(unsigned char flags);
+int FUN_00407420(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int text_width(int text, unsigned int font);
 int draw_toolbar_menu_panel(void);
 int toolbar_menu_panel_action(void);
-int FUN_0044ac50(int param_1, unsigned char param_2);
+int FUN_0044ac50(int control, unsigned char param_2);
 
-void show_toolbar_menu_panel(int param_1, unsigned char param_2, unsigned int param_3)
+void show_toolbar_menu_panel(int control, unsigned char param_2, unsigned int param_3)
 {
-    char *aa;
-    int qq;
+    char *the_text;
+    int i;
     int dd;
     int tt;
-    int gg;
+    int left_2;
     int ww;
     int jj;
     int mm;
-    int pp;
+    int right_9;
 
-    qq = 0;
-    gg = page_controls[param_1].left;
-    tt = page_controls[param_1].top;
-    pp = page_controls[param_1].right;
-    DAT_00697444 = param_1;
+    i = 0;
+    left_2 = page_controls[control].left;
+    tt = page_controls[control].top;
+    right_9 = page_controls[control].right;
+    DAT_00697444 = control;
     FUN_0044ac50(DAT_00697444, 0x42);
     DAT_00697440 = 0x50;
-    for (; qq < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[param_2]; qq = qq + 1) {
-        LoadStringA(app_instance, *(int *)(&DAT_00716fd0 + (unsigned int)param_2 * 4) + qq, &text_buffer,
+    for (; i < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[param_2]; i = i + 1) {
+        LoadStringA(app_instance, *(int *)(&DAT_00716fd0 + (unsigned int)param_2 * 4) + i, &text_buffer,
             0xff);
-        aa = &text_buffer;
-        jj = text_width(aa, 0) + 0x20;
+        the_text = &text_buffer;
+        jj = text_width(the_text, 0) + 0x20;
         if ((DAT_00697440 + 0) < jj) {
             DAT_00697440 = jj;
         }
     }
     DAT_0069743c = 0;
-    for (qq = 0; qq < (int)(unsigned int)param_2; qq = qq + 1) {
-        DAT_0069743c = DAT_0069743c + (unsigned int)(unsigned char)(&DAT_00716fc0)[qq] * 2;
+    for (i = 0; i < (int)(unsigned int)param_2; i = i + 1) {
+        DAT_0069743c = DAT_0069743c + (unsigned int)(unsigned char)(&DAT_00716fc0)[i] * 2;
     }
-    if (DAT_00697440 + gg > 0x27e) {
-        gg = pp - DAT_00697440;
+    if (DAT_00697440 + left_2 > 0x27e) {
+        left_2 = right_9 - DAT_00697440;
     }
-    if (gg < 0) {
-        gg = 0;
+    if (left_2 < 0) {
+        left_2 = 0;
     }
     ww = (unsigned int)(unsigned char)(&DAT_00716fc0)[param_2] * 0x10;
-    if (0x1cb < page_controls[param_1].bottom + ww) {
-        tt = page_controls[param_1].top - ww;
+    if (0x1cb < page_controls[control].bottom + ww) {
+        tt = page_controls[control].top - ww;
     }
     else {
-        tt = page_controls[param_1].bottom;
+        tt = page_controls[control].bottom;
     }
     if (tt < 0x15) {
         tt = 0x15;
@@ -96,11 +96,11 @@ void show_toolbar_menu_panel(int param_1, unsigned char param_2, unsigned int pa
     panel_flags = panel_flags | 4;
     panel_x = 0;
     panel_y = 0;
-    DAT_0069c944 = (unsigned short)gg;
+    DAT_0069c944 = (unsigned short)left_2;
     DAT_0069c946 = (unsigned short)tt;
-    for (qq = 0; qq < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[param_2]; qq = qq + 1)
+    for (i = 0; i < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[param_2]; i = i + 1)
     {
-        FUN_00407420(qq, DAT_0069c944, tt, DAT_00697440, 0x10);
+        FUN_00407420(i, DAT_0069c944, tt, DAT_00697440, 0x10);
         tt = tt + 0x10;
     }
     FUN_00407420(0xffffffff, 0, 0, 0x280, 0x1cc);

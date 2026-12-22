@@ -1,27 +1,27 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00409c50.
 
-char FUN_00403630(unsigned int param_1, int param_2, unsigned int param_3, int param_4);
+char mouse_is_inside(unsigned int left, int top, unsigned int right, int bottom);
 
 unsigned int FUN_00409c50(void)
 {
-    int local_8;
+    int result;
 
-    if (FUN_00403630(10, 0, 0x2f, 0x13) == 1) {
-        local_8 = 1;
+    if (mouse_is_inside(10, 0, 0x2f, 0x13) == 1) {
+        result = 1;
     }
     else {
-        if (FUN_00403630(0x32, 0, 100, 0x13) == 1) {
-            local_8 = 2;
+        if (mouse_is_inside(0x32, 0, 100, 0x13) == 1) {
+            result = 2;
         }
         else {
-            if (FUN_00403630(0x73, 0, 0xbe, 0x13) == 1) {
-                local_8 = 3;
+            if (mouse_is_inside(0x73, 0, 0xbe, 0x13) == 1) {
+                result = 3;
             }
             else {
-                local_8 = 0;
+                result = 0;
             }
         }
     }
-    return local_8;
+    return result;
 }

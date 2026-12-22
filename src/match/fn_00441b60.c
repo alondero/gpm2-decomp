@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00441b60.
 
+#include "engine.h"
 #include "staff.h"
 
 extern int unused_0;
 extern char DAT_00697430[];
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_0069df01[];
 extern int panel_control;
 extern int close_panel();
 extern int show_customise_engine_panel();
@@ -33,7 +33,7 @@ void quality_ratings_panel_action(void)
             commercial_managers[page_choice_3].ability = *(char *)DAT_00697430;
             break;
         case 5:
-            *(char *)(DAT_0069df01 + (page_choice_3 << 5)) = *(char *)DAT_00697430;
+            engines[page_choice_3].quality = *(char *)DAT_00697430;
             break;
         }
     case 1:

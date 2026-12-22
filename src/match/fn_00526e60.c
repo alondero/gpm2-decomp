@@ -8,55 +8,55 @@
 extern int network_player;
 extern int network_mode;
 extern short focus_car;
-int team_car(int param_1, int param_2);
-int wait_for_network(unsigned int param_1);
-int FUN_00508fc0(unsigned int param_1, void *param_2, size_t param_3, int param_4);
-int FUN_0050bb50(unsigned int param_1, int param_2);
+int team_car(int seat, int team);
+int wait_for_network(unsigned int timeout);
+int FUN_00508fc0(unsigned int type, void *data, size_t size, int param_4);
+int FUN_0050bb50(unsigned int team, int seat);
 
 void FUN_00526e60(void)
 {
-    unsigned char dd [44];
-    unsigned char *tt;
+    unsigned char data [44];
+    unsigned char *the_data;
     int gg;
-    int ww;
-    int jj;
-    int mm;
-    int pp;
+    int team;
+    int c;
+    int car_2;
+    int other_seat;
 
-    mm = (int)focus_car;
+    car_2 = (int)focus_car;
     if ((network_mode != 0) && (network_player != 0)) {
     }
     else {
-        for (ww = 0; ww < 0xd; ww = ww + 1) {
-            pp = 2;
-            for (jj = 0; jj < 3; jj = jj + 1) {
-                pp = FUN_0050bb50(ww, pp);
-                if (pp == 2) {
+        for (team = 0; team < 0xd; team = team + 1) {
+            other_seat = 2;
+            for (c = 0; c < 3; c = c + 1) {
+                other_seat = FUN_0050bb50(team, other_seat);
+                if (other_seat == 2) {
                     gg = -1;
                 }
                 else {
                     focus_car = -1;
-                    gg = team_car(pp, ww);
-                    if ((jj != 0) && (teams[ww].race_driver[0] == gg)) {
+                    gg = team_car(other_seat, team);
+                    if ((c != 0) && (teams[team].race_driver[0] == gg)) {
                         gg = -1;
                     }
                 }
-                teams[ww].race_driver[jj] = (unsigned char)gg;
+                teams[team].race_driver[c] = (unsigned char)gg;
             }
         }
         if ((network_mode != 0) && (network_player == 0)) {
-            tt = dd;
-            for (ww = 0; ww < 0xe; ww = ww + 1) {
-                *tt = teams[ww].race_driver[0];
-                tt = tt + 1;
-                *tt = teams[ww].race_driver[1];
-                tt = tt + 1;
-                *tt = teams[ww].race_driver[2];
-                tt = tt + 1;
+            the_data = data;
+            for (team = 0; team < 0xe; team = team + 1) {
+                *the_data = teams[team].race_driver[0];
+                the_data = the_data + 1;
+                *the_data = teams[team].race_driver[1];
+                the_data = the_data + 1;
+                *the_data = teams[team].race_driver[2];
+                the_data = the_data + 1;
             }
-            FUN_00508fc0(0x3b, dd, 0x2a, 0);
+            FUN_00508fc0(0x3b, data, 0x2a, 0);
             wait_for_network(0x5dc);
         }
-        focus_car = (short)mm;
+        focus_car = (short)car_2;
     }
 }

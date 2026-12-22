@@ -28,13 +28,13 @@ __declspec(dllimport) int __stdcall SelectObject(int, int);
 extern double cos();
 extern double sin();
 
-void FUN_00457b20(int param_1, int param_2)
+void FUN_00457b20(int param_1, int redraw)
 {
 #pragma pack(push, 1)
     struct {
-        int local_30;
-        int local_2c;
-        int local_28;
+        int text;
+        int y;
+        int x;
         int local_24;
         char local_20[4];
         int local_1c;
@@ -42,12 +42,12 @@ void FUN_00457b20(int param_1, int param_2)
         int local_14;
         char local_10[4];
         int local_c;
-        int local_8;
-        int local_4;
+        int old_object;
+        int tyre_pressure;
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = SelectObject(memory_dc, CreatePen(0, 2, 0xffffff));
+    _f.old_object = SelectObject(memory_dc, CreatePen(0, 2, 0xffffff));
     if (param_1 == 4) {
         _f.local_18 = 0x1ed;
         _f.local_24 = 0x12d;
@@ -56,34 +56,34 @@ void FUN_00457b20(int param_1, int param_2)
         _f.local_18 = 0x102;
         _f.local_24 = 0x48;
     }
-    _f.local_4 = chassis[page_choice_1][page_choice_2].tyre_pressure;
-    if (param_2 != 0) {
+    _f.tyre_pressure = chassis[page_choice_1][page_choice_2].tyre_pressure;
+    if (redraw != 0) {
         restore_area(_f.local_18 - 0x2e, _f.local_24 - 0x2e, 0x5c, 0x5c);
     }
     if (param_1 == 4) {
-        _f.local_28 = 0x137;
-        _f.local_2c = 0x147;
-        shade_area(_f.local_28, _f.local_2c, 0x55, 0x14, 0x700);
-        draw_bevel(_f.local_28, _f.local_2c, _f.local_28 + 0x54, _f.local_2c + 0x13, 0xb, 0xa, 0);
-        *(short *)&_f.local_14 = FUN_00457e40(FUN_00457d80(_f.local_4));
+        _f.x = 0x137;
+        _f.y = 0x147;
+        shade_area(_f.x, _f.y, 0x55, 0x14, 0x700);
+        draw_bevel(_f.x, _f.y, _f.x + 0x54, _f.y + 0x13, 0xb, 0xa, 0);
+        *(short *)&_f.local_14 = FUN_00457e40(FUN_00457d80(_f.tyre_pressure));
         text_colour = 0xb;
         LoadStringA(app_instance, _f.local_14 & 0xffff, (int)text_buffer, 0xff);
-        _f.local_30 = (int)text_buffer;
-        draw_text(_f.local_30, _f.local_28 + 4, _f.local_2c + 2, 0);
-        if (param_2 != 0) {
-            show_area(_f.local_28, _f.local_2c, 0x55, 0x14);
+        _f.text = (int)text_buffer;
+        draw_text(_f.text, _f.x + 4, _f.y + 2, 0);
+        if (redraw != 0) {
+            show_area(_f.x, _f.y, 0x55, 0x14);
         }
     }
-    *(double *)_f.local_10 = (double)_f.local_4 * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_10 = (double)_f.tyre_pressure * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_10 = cos(*(int *)_f.local_10, _f.local_c);
     *(double *)_f.local_10 = *(double *)_f.local_10 * DAT_00714068;
-    *(double *)_f.local_20 = (double)_f.local_4 * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_20 = (double)_f.tyre_pressure * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_20 = -sin(*(int *)_f.local_20, _f.local_1c);
     *(double *)_f.local_20 = *(double *)_f.local_20 * DAT_00714068;
     MoveToEx(memory_dc, _f.local_18, _f.local_24, 0);
     LineTo(memory_dc, _f.local_18 + (int)*(double *)_f.local_10, _f.local_24 + (int)*(double *)_f.local_20);
-    DeleteObject(SelectObject(memory_dc, _f.local_8));
-    if (param_2 != 0) {
+    DeleteObject(SelectObject(memory_dc, _f.old_object));
+    if (redraw != 0) {
         show_area(_f.local_18 - 0x2e, _f.local_24 - 0x2e, 0x5e, 0x5e);
     }
 }

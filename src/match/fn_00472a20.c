@@ -21,16 +21,16 @@ extern int main_window;
 extern int app_instance;
 extern int active_control;
 extern char DAT_00717cd0;
-int advance_game(char param_1);
+int advance_game(char key);
 int show_main_page(void);
-int find_driver(unsigned int param_1, unsigned int param_2);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(unsigned int param_1);
+int find_driver(unsigned int team, unsigned int seat);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(unsigned int flags);
 int icon_bar_action(void);
-int toggle_control(int param_1, int param_2);
-int FUN_00474f00(unsigned int param_1);
-int FUN_004d8450(int param_1, int param_2);
-unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
+int toggle_control(int control, int style);
+int FUN_00474f00(unsigned int team);
+int FUN_004d8450(int team, int param_2);
+unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
 void insurance_page_action(void)
 {

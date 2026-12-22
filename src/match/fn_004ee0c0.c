@@ -16,7 +16,7 @@ extern int DAT_005b08d0;
 extern int DAT_005b0a84;
 extern int window_dc;
 extern int palette;
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 int __stdcall WinGStretchBlt(int, int, int, int, int, int, int, int, int, int);
 

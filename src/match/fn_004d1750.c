@@ -15,11 +15,11 @@ void FUN_004d1750(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_7c;
-        char local_78[36];
-        int local_54;
-        int local_50;
-        char local_4c[76];
+        int team;
+        char buffer[36];
+        int part;
+        int component;
+        char buffer_2[76];
     } _f;
 #pragma pack(pop)
 
@@ -32,39 +32,39 @@ void FUN_004d1750(void)
     default:
         return;
     }
-    memset((int)_f.local_78, 0, 0x24);
-    memset((int)_f.local_4c, 0, 0x4c);
-    for (_f.local_7c = 0; _f.local_7c < 0xd; _f.local_7c++) {
-        if (teams[_f.local_7c].control == 1) {
-            for (_f.local_50 = 0; _f.local_50 < 9; _f.local_50++) {
-                if (teams[_f.local_7c].line_progress[_f.local_50] > *(int *)(_f.local_78 + _f.local_50 * 4)) {
-                    *(int *)(_f.local_78 + _f.local_50 * 4) = teams[_f.local_7c].line_progress[_f.local_50];
+    memset((int)_f.buffer, 0, 0x24);
+    memset((int)_f.buffer_2, 0, 0x4c);
+    for (_f.team = 0; _f.team < 0xd; _f.team++) {
+        if (teams[_f.team].control == 1) {
+            for (_f.component = 0; _f.component < 9; _f.component++) {
+                if (teams[_f.team].line_progress[_f.component] > *(int *)(_f.buffer + _f.component * 4)) {
+                    *(int *)(_f.buffer + _f.component * 4) = teams[_f.team].line_progress[_f.component];
                 }
             }
-            for (_f.local_50 = 0; _f.local_50 < 0x13; _f.local_50++) {
-                _f.local_54 = newest_part(_f.local_7c, _f.local_50);
-                if (*(unsigned char *)(DAT_0069f16c + (_f.local_50 << 4) + ((&_f.local_7c)[0] + 0) * 0xe78 + _f.local_54) != _f.local_54) {
-                    *(int *)(_f.local_4c + _f.local_50 * 4) = _f.local_54;
+            for (_f.component = 0; _f.component < 0x13; _f.component++) {
+                _f.part = newest_part(_f.team, _f.component);
+                if (*(unsigned char *)(DAT_0069f16c + (_f.component << 4) + ((&_f.team)[0] + 0) * 0xe78 + _f.part) != _f.part) {
+                    *(int *)(_f.buffer_2 + _f.component * 4) = _f.part;
                 }
             }
         }
     }
-    for (_f.local_7c = 0; _f.local_7c < 0xd; _f.local_7c++) {
-        if (teams[_f.local_7c].control == 0) {
-            for (_f.local_50 = 0; _f.local_50 < 9; _f.local_50++) {
-                if (teams[_f.local_7c].line_progress[_f.local_50] <= 0x5a && (teams[_f.local_7c].line_progress[_f.local_50] + 0x14 < *(int *)(_f.local_78 + _f.local_50 * 4) || (teams[_f.local_7c].line_progress[_f.local_50] >= 0x50 && *(int *)(_f.local_78 + _f.local_50 * 4) >= 0x50))) {
-                    teams[_f.local_7c].line_progress[_f.local_50] = teams[_f.local_7c].line_progress[_f.local_50] + 0xa;
+    for (_f.team = 0; _f.team < 0xd; _f.team++) {
+        if (teams[_f.team].control == 0) {
+            for (_f.component = 0; _f.component < 9; _f.component++) {
+                if (teams[_f.team].line_progress[_f.component] <= 0x5a && (teams[_f.team].line_progress[_f.component] + 0x14 < *(int *)(_f.buffer + _f.component * 4) || (teams[_f.team].line_progress[_f.component] >= 0x50 && *(int *)(_f.buffer + _f.component * 4) >= 0x50))) {
+                    teams[_f.team].line_progress[_f.component] = teams[_f.team].line_progress[_f.component] + 0xa;
                 }
             }
-            if (rand() * 3 / 0x7fff + 3 > teams[_f.local_7c].quality) {
-                for (_f.local_50 = 0; _f.local_50 < 0x13; _f.local_50++) {
-                    if (*(int *)(_f.local_4c + _f.local_50 * 4) != 0) {
-                        _f.local_54 = newest_part(_f.local_7c, _f.local_50);
-                        if (*(unsigned char *)(DAT_0069f16c + (_f.local_50 << 4) + ((&_f.local_7c)[0] + 0) * 0xe78 + _f.local_54) == _f.local_54) {
-                            teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1] = *(unsigned char *)(part_count + _f.local_50) - 1;
-                            fitted_part(_f.local_7c, 0, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
-                            fitted_part(_f.local_7c, 1, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
-                            fitted_part(_f.local_7c, 2, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
+            if (rand() * 3 / 0x7fff + 3 > teams[_f.team].quality) {
+                for (_f.component = 0; _f.component < 0x13; _f.component++) {
+                    if (*(int *)(_f.buffer_2 + _f.component * 4) != 0) {
+                        _f.part = newest_part(_f.team, _f.component);
+                        if (*(unsigned char *)(DAT_0069f16c + (_f.component << 4) + ((&_f.team)[0] + 0) * 0xe78 + _f.part) == _f.part) {
+                            teams[_f.team].part_owned[_f.component][_f.part + 1] = *(unsigned char *)(part_count + _f.component) - 1;
+                            fitted_part(_f.team, 0, _f.component, teams[_f.team].part_owned[_f.component][_f.part + 1], 1);
+                            fitted_part(_f.team, 1, _f.component, teams[_f.team].part_owned[_f.component][_f.part + 1], 1);
+                            fitted_part(_f.team, 2, _f.component, teams[_f.team].part_owned[_f.component][_f.part + 1], 1);
                         }
                     }
                 }

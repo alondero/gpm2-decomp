@@ -26,41 +26,41 @@ extern unsigned int _DAT_005b04b4;
 extern unsigned int _DAT_005b04bc;
 extern char s_flis_6b_fli_0071b1d0[];
 int FUN_004ed4e0(void);
-int FUN_004edbb0(int param_1, char *param_2);
-int stop_movie(int param_1);
+int FUN_004edbb0(int param_1, char *text);
+int stop_movie(int run_callback);
 int FUN_004eded0(void);
-int FUN_004ee2b0(char *param_1);
+int FUN_004ee2b0(char *name);
 unsigned int FUN_004ee970(unsigned int param_1);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 int _stricmp();
 
 unsigned int
-FUN_004ed300(char *param_1, unsigned int param_2, int param_3, unsigned int param_4, unsigned int param_5,
-    unsigned int param_6, unsigned int param_7)
+play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned int y,
+    unsigned int flags, unsigned int callback)
 {
     int iVar1;
 
     stop_movie(0);
-    DAT_005b047c = param_7;
+    DAT_005b047c = callback;
     _DAT_005b04b4 = 0;
     DAT_005b03ec = 0;
-    _DAT_005b04bc = param_6;
-    iVar1 = FUN_004edbb0(&DAT_005b03f0, param_1);
-    if ((iVar1 >= 0) && (0 < FUN_004ee2b0(param_2))) {
+    _DAT_005b04bc = flags;
+    iVar1 = FUN_004edbb0(&DAT_005b03f0, name);
+    if ((iVar1 >= 0) && (0 < FUN_004ee2b0(script))) {
         if (FUN_004ee970(&DAT_005b04d0) == 0) {
             stop_movie(1);
             return 0;
         }
         WinGSetDIBColorTable(window_dc, 0, 0x100, &DAT_005b04d0);
-        if ((param_6 & 0x200) != 0) {
+        if ((flags & 0x200) != 0) {
             _DAT_005b0478 = 0;
             _DAT_005b047a = 0;
             DAT_005b04b8 = 0xa0;
             DAT_005b04c4 = 0x82;
         }
         else {
-            DAT_005b04b8 = param_4;
-            DAT_005b04c4 = param_5;
+            DAT_005b04b8 = x;
+            DAT_005b04c4 = y;
             _DAT_005b0478 = 0;
             _DAT_005b047a = 0;
         }
@@ -71,12 +71,12 @@ FUN_004ed300(char *param_1, unsigned int param_2, int param_3, unsigned int para
         DAT_005b0a84 = (unsigned int)DAT_005b03fa;
         DAT_0071b1cc = &DAT_005b03f0;
         DAT_005b08dc = (unsigned int)*(unsigned short *)((char *)DAT_0071b1cc + 6);
-        if (_stricmp(param_1, s_flis_6b_fli_0071b1d0) == 0) {
+        if (_stricmp(name, s_flis_6b_fli_0071b1d0) == 0) {
             DAT_005b08dc = 0x27;
         }
         DAT_005b04ac = 1;
         FUN_004eded0();
-        DAT_005b03dc = (unsigned short)(1000 / (int)param_3);
+        DAT_005b03dc = (unsigned short)(1000 / (int)rate);
         if (FUN_004ed4e0() == 1) {
             return 1;
         }

@@ -5,14 +5,14 @@ extern char DAT_0054ccb0[];
 
 int FUN_00535bb0()
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < 4; pp++) {
-        if (DAT_0054ccb0[pp * 70] != 0) {
+    for (i = 0; i < 4; i++) {
+        if (DAT_0054ccb0[i * 70] != 0) {
             continue;
         } else {
             break;
         }
     }
-    return pp;
+    return i;
 }

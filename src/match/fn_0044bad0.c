@@ -1,20 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044bad0.
 
+#include "control.h"
+
+extern int unused_0;
 extern int DAT_00548778;
 extern char DAT_005487c0[];
 extern int DAT_0054e6c0;
 extern int DAT_0054e7f2;
 extern int DAT_0054e7f6;
-extern char DAT_00692f9c[];
 extern int DAT_006973dc;
 extern char DAT_0069c8d0[];
 extern int page_choice_1;
 extern char DAT_0069c9b0[];
 extern int panel_y;
 extern char text_buffer[];
-extern char DAT_006e5724[];
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -46,30 +46,30 @@ extern int strstr();
 
 void link_play_panel_action(void)
 {
-    int local_e4_h;
-    int local_e0_h;
-    int local_dc_f;
+    int the_text;
+    int text;
+    int control_value;
     int local_d8_h;
-    int local_d4_h;
-    char local_d0_h[200];
+    int p;
+    char text_9[200];
     int local_8;
     int local_4_l;
 
     if (ui_mode == 0xa) {
-        local_dc_f = *(int *)(DAT_006e574c + (panel_control << 6));
+        control_value = panel_controls[panel_control].value;
     }
     else {
-        local_dc_f = *(int *)(DAT_00692f9c + (active_control << 6));
+        control_value = page_controls[active_control].value;
     }
-    if (local_dc_f == 0xa) {
-        local_d4_h = page_choice_1;
-        local_d4_h++;
-        if ((local_d4_h + 0) >= DAT_006973dc) {
-            local_d4_h = 0;
+    if (control_value == 0xa) {
+        p = page_choice_1;
+        p++;
+        if ((p + 0) >= DAT_006973dc) {
+            p = 0;
         }
-        panel_control = local_d4_h + 5;
+        panel_control = p + 5;
         link_play_panel_action();
-        page_choice_1 = local_d4_h;
+        page_choice_1 = p;
     }
     else {
         if (panel_control >= 0 && panel_control <= 2) {
@@ -97,8 +97,8 @@ void link_play_panel_action(void)
                 }
                 DAT_0054e7f6 = 0x7530;
             }
-            for (local_d4_h = 0; (local_d4_h + 0) < DAT_006973dc; local_d4_h++) {
-                free(*(int *)(DAT_0069c8d0 + local_d4_h * 4));
+            for (p = 0; (p + 0) < DAT_006973dc; p++) {
+                free(*(int *)(DAT_0069c8d0 + p * 4));
             }
         }
         switch (panel_control) {
@@ -107,7 +107,7 @@ void link_play_panel_action(void)
             show_career_options_page();
             return;
         case 1:
-            local_d4_h = 0;
+            p = 0;
             set_cursor(0x7f02);
             FUN_0050ab10();
             if (FUN_005386a0() != 0) {
@@ -120,7 +120,7 @@ void link_play_panel_action(void)
                 set_cursor(0x7f02);
                 if (FUN_005387b0((int)DAT_00717480, 0) != 0) {
                     FUN_004fce80();
-                    local_d4_h = 1;
+                    p = 1;
                 }
                 else {
                     FUN_00538730();
@@ -134,17 +134,17 @@ void link_play_panel_action(void)
                 close_panel(4);
                 show_career_options_page();
             }
-            if (local_d4_h == 0) {
+            if (p == 0) {
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
-                local_e0_h = (int)text_buffer;
-                show_message(main_window, local_e0_h, "Grand Prix Manager 2", 0);
+                text = (int)text_buffer;
+                show_message(main_window, text, "Grand Prix Manager 2", 0);
             }
             return;
         case 2:
-            local_d4_h = 0;
-            strcpy((int)local_d0_h, "GPM2 - ");
-            local_4_l = 0xc8 - strlen((int)local_d0_h);
-            GetComputerNameA(strchr((int)local_d0_h, 0), (int)&local_4_l);
+            p = 0;
+            strcpy((int)text_9, "GPM2 - ");
+            local_4_l = 0xc8 - strlen((int)text_9);
+            GetComputerNameA(strchr((int)text_9, 0), (int)&local_4_l);
             if (FUN_005386a0() != 0) {
                 local_d8_h = FUN_00538320();
                 local_d8_h -= 0x12;
@@ -152,20 +152,20 @@ void link_play_panel_action(void)
                 if ((unsigned int)DAT_0054e7f6 > local_d8_h) {
                     DAT_0054e7f6 = local_d8_h;
                 }
-                if (FUN_005387b0((int)local_d0_h, 1) != 0) {
+                if (FUN_005387b0((int)text_9, 1) != 0) {
                     FUN_004fce80();
                     FUN_0044c8e0();
-                    local_d4_h = 1;
+                    p = 1;
                 }
             }
             else {
                 close_panel(4);
                 show_career_options_page();
             }
-            if (local_d4_h == 0) {
+            if (p == 0) {
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
-                local_e4_h = (int)text_buffer;
-                show_message(main_window, local_e4_h, "Grand Prix Manager 2", 0);
+                the_text = (int)text_buffer;
+                show_message(main_window, the_text, "Grand Prix Manager 2", 0);
                 FUN_00538730();
             }
             return;
@@ -173,8 +173,8 @@ void link_play_panel_action(void)
             if (panel_control - 5 != page_choice_1) {
                 local_8 = page_choice_1;
                 page_choice_1 = panel_control - 5;
-                FUN_00446c30(*(int *)(DAT_006e5724 + (local_8 + 5 << 6)), local_8 * 0x1e + panel_y + 0x20, 5, 0, 0x3a9a, local_8, 1);
-                FUN_00446c30(*(int *)(DAT_006e5724 + (page_choice_1 + 5 << 6)), page_choice_1 * 0x1e + panel_y + 0x20, 5, 1, 0x3a9a, page_choice_1, 1);
+                FUN_00446c30(panel_controls[local_8 + 5].left, local_8 * 0x1e + panel_y + 0x20, 5, 0, 0x3a9a, local_8, 1);
+                FUN_00446c30(panel_controls[page_choice_1 + 5].left, page_choice_1 * 0x1e + panel_y + 0x20, 5, 1, 0x3a9a, page_choice_1, 1);
             }
             return;
         }

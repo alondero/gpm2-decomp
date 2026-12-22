@@ -5,22 +5,22 @@
 
 extern int unused_0;
 extern unsigned char DAT_005c948a;
-int FUN_0046d020(int param_1, int param_2);
+int FUN_0046d020(int first, int second);
 
-unsigned int FUN_004e2b20(int param_1, int param_2)
+unsigned int FUN_004e2b20(int team, int seat)
 {
-    int sVar1;
+    int centre_of_gravity;
     int iVar2;
 
-    if (0 < chassis[param_1][param_2].ballast) {
-        sVar1 = chassis[param_1][param_2].centre_of_gravity;
-        iVar2 = FUN_0046d020(param_1, param_2);
-        if (sVar1 < iVar2) {
+    if (0 < chassis[team][seat].ballast) {
+        centre_of_gravity = chassis[team][seat].centre_of_gravity;
+        iVar2 = FUN_0046d020(team, seat);
+        if (centre_of_gravity < iVar2) {
             DAT_005c948a = 1;
             return 1;
         }
         else {
-            if (iVar2 < sVar1) {
+            if (iVar2 < centre_of_gravity) {
                 DAT_005c948a = 1;
                 return 2;
             }

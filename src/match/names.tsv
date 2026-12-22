@@ -835,3 +835,76 @@ mail	0x005beb90	mail.h (FUN_004de2e0)
 parts	0x006b2250	part.h (docs/CAR-COMPONENTS.md)
 race_times	0x00651250	result.h; total time of each car (FUN_004972e0)
 last_lap_times	0x00638810	result.h; last lap of each car (FUN_004972e0)
+add_d_sound	0x004b6450	adds "dN.wav" to commentary_text
+add_and_sound	0x004b64e0	adds "andN.wav" to commentary_text
+add_t_sound	0x004b6570	adds "tN.wav" to commentary_text
+add_number_sound	0x004b6600	adds "N.wav" to commentary_text
+add_lap_sound	0x004b6680	adds "lapN.wav" to commentary_text
+add_fpits_sound	0x004b67a0	adds "fpitsN.wav" to commentary_text
+add_pit_sound	0x004b68c0	adds "pitN.wav" to commentary_text
+add_fover_sound	0x004b69e0	adds "foverN.wav" to commentary_text
+add_fspin_sound	0x004b6b00	adds "fspinN.wav" to commentary_text
+add_fblow_sound	0x004b6b90	adds "fblowN.wav" to commentary_text
+add_ftyre_sound	0x004b6c20	adds "ftyreN.wav" to commentary_text
+add_ftwoc_sound	0x004b6d40	adds "ftwocN.wav" to commentary_text
+add_ftens_sound	0x004b6dd0	adds "ftensN.wav" to commentary_text
+add_fcheq_sound	0x004b6e60	adds "fcheqN.wav" to commentary_text
+add_false_sound	0x004b6ef0	adds "falseN.wav" to commentary_text
+add_stall_sound	0x004b6f80	adds "stallN.wav" to commentary_text
+add_reti_sound	0x004b7010	adds "retiN.wav" to commentary_text
+add_pass_sound	0x004b7130	adds "passN.wav" to commentary_text
+add_early_sound	0x004b71c0	adds "earlyN.wav" to commentary_text
+add_midd_sound	0x004b72e0	adds "middN.wav" to commentary_text
+add_endd_sound	0x004b7400	adds "enddN.wav" to commentary_text
+add_weat_sound	0x004b7520	adds "weatN.wav" to commentary_text
+add_form_sound	0x004b75b0	adds "formN.wav" to commentary_text
+add_qual_sound	0x004b7640	adds "qualN.wav" to commentary_text
+add_intro_sound	0x004b7720	adds "introN.wav" to commentary_text
+add_seas_sound	0x004b77b0	adds "seasN.wav" to commentary_text
+add_send_sound	0x004b7890	adds "sendN.wav" to commentary_text
+add_race_sound	0x004b79b0	adds "raceN.wav" to commentary_text
+add_rend_sound	0x004b7ae0	adds "rendN.wav" to commentary_text
+add_time_sound	0x004b7c00	adds "timeN.wav" to commentary_text
+add_ord_sound	0x004b7d20	adds "ordN.wav" to commentary_text
+add_th_sound	0x004b7db0	adds "thN.wav" to commentary_text
+add_pos_sound	0x004b7e50	adds "posN.wav" to commentary_text
+add_g_sound	0x004b8150	adds "gN.wav" to commentary_text
+draw_letter	0x00408b00	sets glyph_index, glyph_x and glyph_y, then draws in text_colour
+draw_glyph	0x00408b40	draws glyph_index at glyph_x, glyph_y in the font asked for
+letter_width	0x00403d60	text_width adds these up
+label_letter_width	0x00404210	set_up_control adds these up to centre a control's label
+draw_horizontal_line	0x00405230	writes glyph_index to neighbouring bytes of framebuffer
+draw_vertical_line	0x00405280	writes glyph_index every 640 bytes of framebuffer
+draw_pixel	0x004051f0	writes glyph_index to one byte of framebuffer
+fill_rectangle	0x00407da0	draw_line for every row
+show_window_area	0x004f8630	WinGBitBlt from memory_dc to the window
+draw_grouped_number	0x00403830	draw_text of a number with a separator every three digits
+draw_text_pair	0x004e4810	draw_text twice, the second three pixels after the first
+discounted_price	0x004f1d60	takes a percentage off and rounds up to a step
+contract_is_signed	0x0042ae40	teams[].contracts[role + 4].is_signed
+next_contract	0x0042aef0	address of teams[].contracts[role + 4]
+mechanics_have_work	0x004c1760	teams[].mechanics.available covers the amount
+take_mechanics_work	0x004c17b0	takes the amount from teams[].mechanics.available, or shows a message
+allocate	0x00534c60	malloc, counted in DAT_0071c7fc
+release	0x00534e40	free, counted in DAT_0071c7fc
+mouse_is_inside	0x00403630	compares mouse_x and mouse_y with four edges
+show_message_box	0x0044d8a0	MessageBoxA
+show_message_window	0x00505030	creates or reuses the CMBClass window
+restore_control_area	0x00451620	restore_area over one control
+next_panel_text_field	0x0046f700	moves panel_control on, skipping disabled controls
+next_page_text_field	0x0046f7d0	moves active_control on, skipping disabled controls
+chassis_parts_score	0x00459eb0	sums parts[].score over chassis[][].part
+draw_chassis_weight	0x0045a1d0	stores the sum in chassis[][].weight and draws it
+chassis_cost	0x004cff40	adds engines[].price when no engine is fitted
+send_car_action	0x005329d0	builds the packet send_race_action sends
+start_page	0x0044e120	open_page: resets page_controls and stores the page functions
+set_up_control	0x00450380	fills in the label, key and pictures of page_controls[]
+shade_box	0x0044b000	shade_area
+hire_assistant	0x00426e40	adds one to assistants[0] of the staff member
+unshared_line_percent	0x00476ab0	100 less every line_share[].line[] in use
+play_movie	0x004ed300	opens the file, starts the timer that stop_movie ends, keeps the callback for the end
+sign_sponsor	0x0047b0f0	fills teams[].sponsor, .sponsor_value and .sponsor_races, then mails the team
+date_text	0x00475400	day, month name (string 0x834 + month), two figures of the year
+car_is_legal	0x004a8dd0	banned driver aids, newest_legal_part and minimum_weight; the third parameter gets a bit for each problem
+draw_department_bar	0x004555d0	draw_bar of teams[].design, .engineering or .mechanics available
+hide_and_fade	0x004a2050	hide_windows, then fade_to_black

@@ -5,15 +5,15 @@
 
 extern unsigned char DAT_0069ed20;
 
-int FUN_0047e000(int param_1)
+int FUN_0047e000(int team)
 {
-    int local_c;
-    int local_8;
+    int i;
+    int result;
 
-    for (local_c = 0, local_8 = 0; local_c < 0x1e; local_c++) {
-        if (teams[param_1].sponsor[local_c] != 0xff) {
-            local_8 = local_8 + teams[param_1].sponsor_value[local_c];
+    for (i = 0, result = 0; i < 0x1e; i++) {
+        if (teams[team].sponsor[i] != 0xff) {
+            result = result + teams[team].sponsor_value[i];
         }
     }
-    return local_8;
+    return result;
 }

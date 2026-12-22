@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00403e30.
 
-unsigned int FUN_00403e30(unsigned char param_1)
+unsigned int FUN_00403e30(unsigned char letter)
 {
     unsigned int local_8;
 
     local_8 = 0;
-    switch(param_1) {
+    switch(letter) {
     case 0x21:
     case 0x2c:
     case 0x2e:

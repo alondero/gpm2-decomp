@@ -16,12 +16,12 @@ extern unsigned int memory_dc;
 extern unsigned int window_handle;
 extern unsigned int current_window;
 extern unsigned char DAT_0071b344;
-int activate_window(int param_1);
-int restore_window(int param_1);
+int activate_window(int window);
+int restore_window(int window);
 
 int pop_window(void)
 {
-    int iVar1;
+    int window;
 
     if (DAT_0071b344 != 0) {
         --DAT_0071b344;
@@ -29,9 +29,9 @@ int pop_window(void)
             MessageBeep(0);
             return current_window;
         }
-        iVar1 = *(int *)(&DAT_0058aae0 + (unsigned int)DAT_0071b344 * 4);
-        if ((IsWindowVisible(*(HWND *)((int)&windows[iVar1].handle)) != 0) || (iVar1 == 0)) {
-            current_window = iVar1;
+        window = *(int *)(&DAT_0058aae0 + (unsigned int)DAT_0071b344 * 4);
+        if ((IsWindowVisible(*(HWND *)((int)&windows[window].handle)) != 0) || (window == 0)) {
+            current_window = window;
             window_handle = *(unsigned int *)(&DAT_005b01d0 + (unsigned int)DAT_0071b344 * 4);
             memory_dc = *(unsigned int *)(&DAT_005b0140 + (unsigned int)DAT_0071b344 * 4);
             framebuffer = *(unsigned int *)(&DAT_005b0170 + (unsigned int)DAT_0071b344 * 4);

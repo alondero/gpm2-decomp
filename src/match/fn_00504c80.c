@@ -5,8 +5,8 @@ int FUN_00504c20();
 
 int FUN_00504c80()
 {
-    int aa;
+    int result;
 
-    aa = FUN_00504c20();
-    return aa;
+    result = FUN_00504c20();
+    return result;
 }

@@ -4,12 +4,12 @@
 #include "car.h"
 
 int FUN_00531720();
-void FUN_00508fc0(int param_1, int param_2, int param_3, int param_4);
+void FUN_00508fc0(int type, int data, int size, int param_4);
 
 void FUN_00531520(int record)
 {
     struct {
-        int pp;
+        int seat;
         int pos;
         unsigned char buffer[152];
         unsigned char *out;
@@ -18,8 +18,8 @@ void FUN_00531520(int record)
     s.out = s.buffer;
     *s.out = record;
     s.out++;
-    for (s.pp = 0; s.pp < 3; s.pp++) {
-        s.pos = (int)&cars[record * 3 + s.pp];
+    for (s.seat = 0; s.seat < 3; s.seat++) {
+        s.pos = (int)&cars[record * 3 + s.seat];
         s.out = (unsigned char *)FUN_00531720(s.pos, s.out);
     }
     FUN_00508fc0(0x3e, s.buffer, (int)s.out - (int)s.buffer, 1);

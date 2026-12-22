@@ -15,7 +15,7 @@ extern char s_Phil_McDonnell_0071ac5c[];
 extern char s_Speed_Team_0071abfc[];
 extern char s_Thomas_Kirky_0071ac40[];
 extern char s_Williams_0071ac34[];
-int FUN_004e5330(int param_1);
+int FUN_004e5330(int other_team);
 int FUN_004e54c0(void);
 int strcpy();
 

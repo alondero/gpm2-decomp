@@ -9,14 +9,14 @@ extern unsigned int page_choice_2;
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int icon_bar_action(void);
 int FUN_004a3d80(void);
 int FUN_004d71a0();
 
 void diary_page_action(void)
 {
-    int local_8;
+    int control_value;
 
     switch (active_control) {
     case 0:
@@ -27,12 +27,12 @@ void diary_page_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            local_8 = panel_controls[panel_control].value;
+            control_value = panel_controls[panel_control].value;
         }
         else {
-            local_8 = page_controls[active_control].value;
+            control_value = page_controls[active_control].value;
         }
-        if (local_8 >= 100) {
+        if (control_value >= 100) {
             icon_bar_action();
         }
         else {

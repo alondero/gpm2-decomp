@@ -5,20 +5,20 @@ __declspec(dllimport) int __stdcall BeginPaint(int, int *);
 __declspec(dllimport) int __stdcall EndPaint(int, int *);
 __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
 
-int __stdcall FUN_00505a40(int param_1, int param_2, int param_3, int param_4)
+int __stdcall FUN_00505a40(int handle, int message, int wparam, int lparam)
 {
     struct {
         int hdc;
         int paint[16];
     } aa;
 
-    switch (param_2) {
+    switch (message) {
     case 0xf:
-        aa.hdc = BeginPaint(param_1, aa.paint);
-        EndPaint(param_1, aa.paint);
+        aa.hdc = BeginPaint(handle, aa.paint);
+        EndPaint(handle, aa.paint);
         break;
     case 1:
         break;
     }
-    return DefWindowProcA(param_1, param_2, param_3, param_4);
+    return DefWindowProcA(handle, message, wparam, lparam);
 }

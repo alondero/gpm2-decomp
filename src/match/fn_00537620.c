@@ -7,10 +7,10 @@ extern int DAT_0071c8e4;
 extern int DAT_0054cca8;
 int __stdcall DdeGetData(int, int, int, int);
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
-int FUN_00534c60();
+int allocate();
 void wait_for_network();
 void FUN_005354c0();
-void FUN_00534e40();
+void release();
 void FUN_005072d0();
 
 void FUN_00537620(int param_1)
@@ -26,7 +26,7 @@ void FUN_00537620(int param_1)
     } f;
 
     f.data = DdeGetData(param_1, 0, 0, 0);
-    if (FUN_00534c60(&f.ptr, f.data) == 0) {
+    if (allocate(&f.ptr, f.data) == 0) {
         DdeGetData(param_1, f.ptr, f.data, 0);
         f.type = *(signed char *)f.ptr;
         if ((network_player + 0) != f.type) {
@@ -36,13 +36,13 @@ void FUN_00537620(int param_1)
                 wait_for_network(0x5dc);
             }
             FUN_005354c0(*(signed char *)f.ptr, f.ptr, f.data);
-            FUN_00534e40(&f.ptr);
+            release(&f.ptr);
             goto done;
         }
         DAT_0071c7f8 = 0;
         f.type = 1;
         FUN_005072d0((f.type * 1) + f.ptr, (f.type * 1) + f.ptr + 0x12);
-        FUN_00534e40(&f.ptr);
+        release(&f.ptr);
     }
     if (network_player != 0 && DAT_0071c7f8 == 0) {
         f.service = network_player;

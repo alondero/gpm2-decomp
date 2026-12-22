@@ -13,7 +13,7 @@ typedef struct { unsigned int values[37]; } fixture_record_004a41b0;
 extern fixture_record_004a41b0 DAT_006ac440;
 extern int pressed_key;
 int ignore_key(void);
-int show_page(unsigned int param_1);
+int show_page(unsigned int flags);
 
 void FUN_004a41b0(void)
 {

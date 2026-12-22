@@ -8,9 +8,9 @@ extern char ui_mode;
 extern int panel_control;
 extern unsigned int team_bar_shown;
 extern int active_control;
-int advance_game(char param_1);
+int advance_game(char key);
 int icon_bar_action(void);
-int start_session(int param_1);
+int start_session(int session);
 int free_race_cars(void);
 int next_event(void);
 int FUN_004e8400();
@@ -18,7 +18,7 @@ int show_retirements_page();
 
 void race_results_page_action(void)
 {
-    int local_8;
+    int control_value;
 
     switch (active_control) {
     case 0:
@@ -42,12 +42,12 @@ void race_results_page_action(void)
         break;
     case 2:
         if (ui_mode == '\n') {
-            local_8 = panel_controls[panel_control].value;
+            control_value = panel_controls[panel_control].value;
         }
         else {
-            local_8 = page_controls[active_control].value;
+            control_value = page_controls[active_control].value;
         }
-        if (100 < local_8) {
+        if (100 < control_value) {
             icon_bar_action();
         }
         else {

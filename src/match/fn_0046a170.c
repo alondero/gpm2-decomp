@@ -14,9 +14,9 @@ extern char s_carset_edy_00717ba8[];
 extern char s_intmini_edy_00717bc4[];
 extern char s_plusneg_edy_00717bd0[];
 extern char s_windtunn_edy_00717bb4[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_car_setup_page(void);
-int next_running_seat(unsigned int param_1, int param_2);
+int next_running_seat(unsigned int team, int seat);
 
 void load_car_setup_page(void)
 {

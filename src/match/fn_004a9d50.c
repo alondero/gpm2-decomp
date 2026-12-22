@@ -11,9 +11,9 @@ extern unsigned char session_type;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_page_background(char param_1);
-int draw_wrapped_text(char *param_1, unsigned int param_2, int param_3, unsigned char param_4, int param_5, int param_6);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_page_background(char background);
+int draw_wrapped_text(char *text, unsigned int x, int y, unsigned char param_4, int font, int param_6);
 int sprintf();
 
 void draw_qualifying_times_page(void)

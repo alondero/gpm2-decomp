@@ -11,25 +11,25 @@ void FUN_004bba90(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_10;
-        int local_c;
-        int local_8;
+        int seat;
+        int team;
+        int part;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    for (_f.local_c = 0; _f.local_c < 0xd; _f.local_c++) {
-        if (teams[_f.local_c].control == 1) {
+    for (_f.team = 0; _f.team < 0xd; _f.team++) {
+        if (teams[_f.team].control == 1) {
             continue;
         }
         _f.local_4 = FUN_004e2c10();
-        _f.local_4 -= teams[_f.local_c].quality + rand() * 0xa / 0x7fff + 4;
-        for (_f.local_10 = 0; _f.local_10 < 3; _f.local_10++) {
-            _f.local_8 = (int)(chassis[_f.local_c][_f.local_10].part);
-            *(short *)(_f.local_8 + 0x18) = _f.local_4;
-            *(short *)(_f.local_8 + 0x16) = *(short *)(_f.local_8 + 0x18) - 7;
-            if (*(short *)(_f.local_8 + 0x16) < 5) {
-                *(short *)(_f.local_8 + 0x16) = 5;
+        _f.local_4 -= teams[_f.team].quality + rand() * 0xa / 0x7fff + 4;
+        for (_f.seat = 0; _f.seat < 3; _f.seat++) {
+            _f.part = (int)(chassis[_f.team][_f.seat].part);
+            *(short *)(_f.part + 0x18) = _f.local_4;
+            *(short *)(_f.part + 0x16) = *(short *)(_f.part + 0x18) - 7;
+            if (*(short *)(_f.part + 0x16) < 5) {
+                *(short *)(_f.part + 0x16) = 5;
             }
         }
     }

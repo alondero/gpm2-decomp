@@ -15,11 +15,11 @@ extern char DAT_00678a02;
 extern char DAT_006be700;
 extern short track_number;
 extern char s_tracks_track_d_ttd_00718a88[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-unsigned int save_file(LPCSTR param_1, LPCCH param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
+unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
 int FUN_004130c0(void);
-int show_page(unsigned int param_1);
-unsigned int FUN_004a1b80(int param_1, int param_2);
+int show_page(unsigned int flags);
+unsigned int FUN_004a1b80(int car, int offset);
 int sprintf();
 int strcpy();
 

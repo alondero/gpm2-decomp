@@ -5,7 +5,7 @@ extern unsigned int current_music;
 extern unsigned int DAT_0061b258;
 extern short race_index;
 extern char s_play_main_tune_music_007194a8[];
-int play_music(int param_1);
+int play_music(int tune);
 int FUN_004b81e0(void);
 int rand();
 

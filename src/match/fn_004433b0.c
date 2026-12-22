@@ -4,30 +4,30 @@
 extern int panel_y;
 extern int panel_x;
 extern char ui_mode;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int text_width(int param_1, unsigned int param_2);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int text_width(int text, unsigned int font);
+int fill_area(int x, int y, int width, int height, int colour);
+int restore_area(int x, int y, int width, int height);
 
-void redraw_text(unsigned int param_1, int param_2, int param_3, int param_4, unsigned int param_5)
+void redraw_text(unsigned int text, int x, int y, int width, unsigned int font)
 {
     struct {
-        int kk;
+        int height;
         int result;
     } s;
 
-    s.result = text_width(param_1, param_5);
-    s.kk = 0x10;
+    s.result = text_width(text, font);
+    s.height = 0x10;
     if (ui_mode == '\n') {
-        param_2 = param_2 + panel_x;
-        param_3 = param_3 + panel_y;
-        fill_area(param_2, param_3, param_4, s.kk, 0xe);
+        x = x + panel_x;
+        y = y + panel_y;
+        fill_area(x, y, width, s.height, 0xe);
     }
     else {
-        restore_area(param_2, param_3, param_4, s.kk);
+        restore_area(x, y, width, s.height);
     }
-    param_4 = param_4 < s.result ? s.result : param_4;
-    draw_text(param_1, param_2, param_3, param_5);
+    width = width < s.result ? s.result : width;
+    draw_text(text, x, y, font);
     goto end;
 end:
     ;

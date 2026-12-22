@@ -10,7 +10,7 @@ extern int (*page_handler)();
 extern unsigned int page_event;
 extern unsigned int pressed_key;
 extern unsigned int active_control;
-int draw_control(int param_1, unsigned int param_2);
+int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
 int FUN_00450620(void);
 

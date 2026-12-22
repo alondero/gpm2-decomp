@@ -4,9 +4,9 @@
 int show_page();
 int set_cursor();
 
-void show_page_busy(int a1)
+void show_page_busy(int flags)
 {
     set_cursor(0x7f02);
-    show_page(a1);
+    show_page(flags);
     set_cursor(0x7f00);
 }

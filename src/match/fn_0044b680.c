@@ -1,14 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044b680.
 
+#include "control.h"
+
 extern int DAT_0054e6c0;
 extern int network_players;
 extern int DAT_00589fc4;
-extern char DAT_00692f9c[];
 extern int page_choice_1;
 extern int panel_y;
-extern char DAT_006e5724[];
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
@@ -31,8 +30,8 @@ void FUN_0044b680(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
-        int local_8;
+        int control_value;
+        int control_value_2;
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -69,12 +68,12 @@ void FUN_0044b680(void)
         }
     }
     if (ui_mode == 0xa) {
-        _f.local_8 = *(int *)(DAT_006e574c + (panel_control << 6));
+        _f.control_value_2 = panel_controls[panel_control].value;
     }
     else {
-        _f.local_8 = *(int *)(DAT_00692f9c + (active_control << 6));
+        _f.control_value_2 = page_controls[active_control].value;
     }
-    if (_f.local_8 == 0xa) {
+    if (_f.control_value_2 == 0xa) {
         if (page_choice_1 == 1) {
             panel_control = 4;
         }
@@ -86,12 +85,12 @@ void FUN_0044b680(void)
     }
     else {
         if (ui_mode == 0xa) {
-            _f.local_c = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_c = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        if (_f.local_c == 0xb) {
+        if (_f.control_value == 0xb) {
             panel_control = 0;
             FUN_0044b680();
         }
@@ -156,8 +155,8 @@ void FUN_0044b680(void)
         if (panel_control - 2 != page_choice_1) {
             _f.local_4 = page_choice_1;
             page_choice_1 = panel_control - 2;
-            FUN_00446ac0(*(int *)(DAT_006e5724 + (_f.local_4 + 2 << 6)), (_f.local_4 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, _f.local_4 - 1, 1);
-            FUN_00446ac0(*(int *)(DAT_006e5724 + (page_choice_1 + 2 << 6)), (page_choice_1 - 1) * 0x1e + panel_y + 0x20, 3, 1, 0x3a9a, page_choice_1 - 1, 1);
+            FUN_00446ac0(panel_controls[_f.local_4 + 2].left, (_f.local_4 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, _f.local_4 - 1, 1);
+            FUN_00446ac0(panel_controls[page_choice_1 + 2].left, (page_choice_1 - 1) * 0x1e + panel_y + 0x20, 3, 1, 0x3a9a, page_choice_1 - 1, 1);
             FUN_0044b5d0(1);
             FUN_0044b490(1);
         }

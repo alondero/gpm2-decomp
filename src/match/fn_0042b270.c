@@ -1,16 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0042b270.
 
-int FUN_0042ae40(int param_1, int param_2);
-unsigned char * FUN_0042aef0(int param_1, int param_2);
+int contract_is_signed(int team, int role);
+unsigned char * next_contract(int team, int role);
 
-unsigned int FUN_0042b270(unsigned int param_1, unsigned int param_2)
+unsigned int FUN_0042b270(unsigned int team, unsigned int role)
 {
-    int iVar1;
+    int contract;
 
-    if (FUN_0042ae40(param_1, param_2) != 0) {
-        iVar1 = FUN_0042aef0(param_1, param_2);
-        return *(unsigned int *)(iVar1 + 2);
+    if (contract_is_signed(team, role) != 0) {
+        contract = next_contract(team, role);
+        return *(unsigned int *)(contract + 2);
     }
     else {
         return 0;

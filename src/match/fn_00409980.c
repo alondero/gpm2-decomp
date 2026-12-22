@@ -12,7 +12,7 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 
-void FUN_00409980(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
+void FUN_00409980(int picture, int x, int y, int width, int height, int param_6, int param_7)
 {
 #pragma pack(push, 1)
     struct {
@@ -30,8 +30,8 @@ void FUN_00409980(int param_1, int param_2, int param_3, int param_4, int param_
         int local_1c;
         int local_18;
         int local_14;
-        int local_10;
-        int local_c;
+        int i;
+        int j;
         int local_8;
         int local_4;
     } _f;
@@ -53,9 +53,9 @@ void FUN_00409980(int param_1, int param_2, int param_3, int param_4, int param_
     _f.local_18 = 0xe00;
     _f.local_14 = 0xf00;
     _f.local_48 = (int)&_f.local_44;
-    _f.local_4 += param_1 * param_4 * param_5;
-    for (_f.local_10 = 0; _f.local_10 < param_5; _f.local_10++) {
-        for (_f.local_c = 0; _f.local_c < param_4; _f.local_c++) {
+    _f.local_4 += picture * width * height;
+    for (_f.i = 0; _f.i < height; _f.i++) {
+        for (_f.j = 0; _f.j < width; _f.j++) {
             if (*(unsigned char *)(_f.local_4) <= 6 && *(unsigned char *)(_f.local_4) != 0) {
                 *(char *)(_f.local_8) = *(char *)(DAT_006bd6e0 + *(int *)(_f.local_48 + *(unsigned char *)(_f.local_4) * 4) + param_7);
             }
@@ -66,5 +66,5 @@ void FUN_00409980(int param_1, int param_2, int param_3, int param_4, int param_
             _f.local_8++;
         }
     }
-    draw_picture(0, param_2, param_3, param_4, param_5, (int)DAT_006ba800);
+    draw_picture(0, x, y, width, height, (int)DAT_006ba800);
 }

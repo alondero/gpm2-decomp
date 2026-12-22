@@ -5,10 +5,10 @@
 #include <windows.h>
 #include "window.h"
 
-void hide_window(int param_1)
+void hide_window(int window)
 {
-    if (((param_1 >= 0) && (windows[param_1].handle != 0)) &&
-        (windows[param_1].in_use != 0)) {
-        ShowWindow(*(HWND *)((int)&windows[param_1].handle), 0);
+    if (((window >= 0) && (windows[window].handle != 0)) &&
+        (windows[window].in_use != 0)) {
+        ShowWindow(*(HWND *)((int)&windows[window].handle), 0);
     }
 }

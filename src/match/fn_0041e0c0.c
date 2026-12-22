@@ -16,41 +16,41 @@ extern int find_engineer();
 extern int find_mechanic();
 extern int find_commercial_manager();
 
-int FUN_0041e0c0(int param_1, int param_2)
+int FUN_0041e0c0(int team, int param_2)
 {
-    int local_c_g;
-    int local_8;
-    int local_4_l;
+    int person;
+    int assistant;
+    int result_2;
 
-    local_c_g = find_designer(param_1);
-    local_8 = 0;
-    local_4_l = 0;
+    person = find_designer(team);
+    assistant = 0;
+    result_2 = 0;
     switch (param_2) {
     case 5:
-        local_c_g = find_engineer(param_1);
+        person = find_engineer(team);
         break;
     case 6:
-        local_c_g = find_mechanic(param_1);
+        person = find_mechanic(team);
         break;
     case 7:
-        local_c_g = find_commercial_manager(param_1);
+        person = find_commercial_manager(team);
         break;
     }
-    for (; local_8 < 5; local_8++) {
+    for (; assistant < 5; assistant++) {
         switch (param_2) {
         case 4:
-            local_4_l += designers[local_c_g].assistants[local_8] * designers[local_c_g].assistant_salary[local_8];
+            result_2 += designers[person].assistants[assistant] * designers[person].assistant_salary[assistant];
             break;
         case 5:
-            local_4_l += engineers[local_c_g].assistants[local_8] * engineers[local_c_g].assistant_salary[local_8];
+            result_2 += engineers[person].assistants[assistant] * engineers[person].assistant_salary[assistant];
             break;
         case 6:
-            local_4_l += ((int *)(mechanics[local_c_g].assistant_salary))[local_8] * mechanics[local_c_g].assistants[local_8];
+            result_2 += ((int *)(mechanics[person].assistant_salary))[assistant] * mechanics[person].assistants[assistant];
             break;
         case 7:
-            local_4_l += commercial_managers[local_c_g].assistants[local_8] * commercial_managers[local_c_g].assistant_salary[local_8];
+            result_2 += commercial_managers[person].assistants[assistant] * commercial_managers[person].assistant_salary[assistant];
             break;
         }
     }
-    return local_4_l;
+    return result_2;
 }

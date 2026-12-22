@@ -35,17 +35,17 @@ void FUN_0045e370(void)
         char pad_1[3];
         int local_30;
         int local_2c;
-        int local_28;
-        int local_24;
+        int y;
+        int x;
         int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
+        int bottom;
+        int top;
+        int right;
+        int left;
+        int front_wing;
         unsigned char local_8;
         char pad_2[3];
-        int local_4;
+        int rear_wing;
     } _f;
 #pragma pack(pop)
 
@@ -108,37 +108,37 @@ void FUN_0045e370(void)
             }
         }
     }
-    _f.local_24 = 0x3e7;
-    _f.local_28 = 0x3e7;
-    _f.local_14 = 0;
-    _f.local_1c = 0;
+    _f.x = 0x3e7;
+    _f.y = 0x3e7;
+    _f.right = 0;
+    _f.bottom = 0;
     _f.local_20 = 0;
     _f.local_30 = 0;
     glyph_index = 0xb;
     for (_f.local_2c = DAT_006909e4; DAT_00681192 - 0x18 > _f.local_2c; _f.local_2c += 0x18) {
-        _f.local_10 = *(unsigned short *)(DAT_00680600 + _f.local_2c * 4);
-        _f.local_18 = *(unsigned short *)(DAT_00680602 + _f.local_2c * 4);
-        _f.local_14 = *(unsigned short *)(DAT_00680620 + _f.local_2c * 4);
-        _f.local_1c = *(unsigned short *)(DAT_00680622 + _f.local_2c * 4);
-        _f.local_24 = (_f.local_10 < _f.local_14 ? _f.local_10 : _f.local_14) < _f.local_24 ? (_f.local_10 < _f.local_14 ? _f.local_10 : _f.local_14) : _f.local_24;
-        _f.local_28 = ((&_f.local_18)[0] < _f.local_1c ? (&_f.local_18)[0] : _f.local_1c) < _f.local_28 ? ((&_f.local_18)[0] < _f.local_1c ? (&_f.local_18)[0] : _f.local_1c) : _f.local_28;
-        _f.local_20 = (_f.local_20 > _f.local_14 ? _f.local_20 : _f.local_14) > _f.local_10 ? (_f.local_20 > _f.local_14 ? _f.local_20 : _f.local_14) : _f.local_10;
-        _f.local_30 = (_f.local_30 > _f.local_1c ? _f.local_30 : _f.local_1c) > _f.local_18 ? (_f.local_30 > _f.local_1c ? _f.local_30 : _f.local_1c) : _f.local_18;
-        draw_line(_f.local_10, _f.local_18, _f.local_14, _f.local_1c, 0xdc);
-        draw_line(_f.local_10 + 5, _f.local_18 - 0xa, _f.local_14 + 5, _f.local_1c - 0xa, 0xb);
-        draw_line(_f.local_10 + 3, _f.local_18 - 5, _f.local_14 + 3, _f.local_1c - 5, 0xa);
+        _f.left = *(unsigned short *)(DAT_00680600 + _f.local_2c * 4);
+        _f.top = *(unsigned short *)(DAT_00680602 + _f.local_2c * 4);
+        _f.right = *(unsigned short *)(DAT_00680620 + _f.local_2c * 4);
+        _f.bottom = *(unsigned short *)(DAT_00680622 + _f.local_2c * 4);
+        _f.x = (_f.left < _f.right ? _f.left : _f.right) < _f.x ? (_f.left < _f.right ? _f.left : _f.right) : _f.x;
+        _f.y = ((&_f.top)[0] < _f.bottom ? (&_f.top)[0] : _f.bottom) < _f.y ? ((&_f.top)[0] < _f.bottom ? (&_f.top)[0] : _f.bottom) : _f.y;
+        _f.local_20 = (_f.local_20 > _f.right ? _f.local_20 : _f.right) > _f.left ? (_f.local_20 > _f.right ? _f.local_20 : _f.right) : _f.left;
+        _f.local_30 = (_f.local_30 > _f.bottom ? _f.local_30 : _f.bottom) > _f.top ? (_f.local_30 > _f.bottom ? _f.local_30 : _f.bottom) : _f.top;
+        draw_line(_f.left, _f.top, _f.right, _f.bottom, 0xdc);
+        draw_line(_f.left + 5, _f.top - 0xa, _f.right + 5, _f.bottom - 0xa, 0xb);
+        draw_line(_f.left + 3, _f.top - 5, _f.right + 3, _f.bottom - 5, 0xa);
     }
     show_area(0x1e, 0x8c, 0x258, 0xc8);
     for (_f.local_2c = DAT_006909e4; DAT_00681192 - 0x18 > _f.local_2c; _f.local_2c += 0x18) {
-        _f.local_10 = *(unsigned short *)(DAT_00680600 + _f.local_2c * 4);
-        _f.local_18 = *(unsigned short *)(DAT_00680602 + _f.local_2c * 4);
-        _f.local_14 = *(unsigned short *)(DAT_00680620 + _f.local_2c * 4);
-        _f.local_1c = *(unsigned short *)(DAT_00680622 + _f.local_2c * 4);
-        _f.local_24 = _f.local_10 < _f.local_14 ? _f.local_10 : _f.local_14;
-        _f.local_28 = ((&_f.local_18)[0] < _f.local_1c ? (&_f.local_18)[0] : _f.local_1c) - 0xa;
-        _f.local_20 = (_f.local_10 > _f.local_14 ? _f.local_10 : _f.local_14) + 5;
-        _f.local_30 = ((&_f.local_18)[0] > _f.local_1c ? (&_f.local_18)[0] : _f.local_1c) + 5;
-        restore_area(_f.local_24, _f.local_28, _f.local_20 - _f.local_24, _f.local_30 - _f.local_28);
+        _f.left = *(unsigned short *)(DAT_00680600 + _f.local_2c * 4);
+        _f.top = *(unsigned short *)(DAT_00680602 + _f.local_2c * 4);
+        _f.right = *(unsigned short *)(DAT_00680620 + _f.local_2c * 4);
+        _f.bottom = *(unsigned short *)(DAT_00680622 + _f.local_2c * 4);
+        _f.x = _f.left < _f.right ? _f.left : _f.right;
+        _f.y = ((&_f.top)[0] < _f.bottom ? (&_f.top)[0] : _f.bottom) - 0xa;
+        _f.local_20 = (_f.left > _f.right ? _f.left : _f.right) + 5;
+        _f.local_30 = ((&_f.top)[0] > _f.bottom ? (&_f.top)[0] : _f.bottom) + 5;
+        restore_area(_f.x, _f.y, _f.local_20 - _f.x, _f.local_30 - _f.y);
     }
     DAT_006909e4 = DAT_006909e4 + 8;
     if (DAT_006909dc == 3) {
@@ -189,22 +189,22 @@ void FUN_0045e370(void)
         else {
             DAT_00680f80 = *(short *)(DAT_006907e0 + player_team * 0x24 + page_choice_2 * 0xc);
             DAT_00680f7c = *(short *)(DAT_00680f90 + player_team * 0x24 + page_choice_2 * 0xc);
-            _f.local_c = chassis[player_team][page_choice_2].front_wing;
-            _f.local_4 = chassis[player_team][page_choice_2].rear_wing;
-            if (_f.local_c < 1 && _f.local_4 < 1) {
+            _f.front_wing = chassis[player_team][page_choice_2].front_wing;
+            _f.rear_wing = chassis[player_team][page_choice_2].rear_wing;
+            if (_f.front_wing < 1 && _f.rear_wing < 1) {
                 DAT_00680f80 -= 0x19;
                 DAT_00680f7c -= 0x19;
             }
-            if ((_f.local_4 + 0) < _f.local_c) {
-                if (_f.local_c - _f.local_4 > 0x1e) {
-                    DAT_00680f80 -= (_f.local_c - _f.local_4) + 0xf >> 2;
-                    DAT_00680f7c -= (_f.local_c - _f.local_4) + 0xf >> 2;
+            if ((_f.rear_wing + 0) < _f.front_wing) {
+                if (_f.front_wing - _f.rear_wing > 0x1e) {
+                    DAT_00680f80 -= (_f.front_wing - _f.rear_wing) + 0xf >> 2;
+                    DAT_00680f7c -= (_f.front_wing - _f.rear_wing) + 0xf >> 2;
                 }
             }
             else {
-                if (_f.local_4 - _f.local_c > 0x1e) {
-                    DAT_00680f80 -= (_f.local_4 - _f.local_c) + 0xf >> 2;
-                    DAT_00680f7c -= (_f.local_4 - _f.local_c) + 0xf >> 2;
+                if (_f.rear_wing - _f.front_wing > 0x1e) {
+                    DAT_00680f80 -= (_f.rear_wing - _f.front_wing) + 0xf >> 2;
+                    DAT_00680f7c -= (_f.rear_wing - _f.front_wing) + 0xf >> 2;
                 }
             }
             FUN_0045e230(1);

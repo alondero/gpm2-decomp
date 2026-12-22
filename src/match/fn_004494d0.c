@@ -12,21 +12,21 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_line(int left, int top, int right, int bottom, unsigned int colour);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int param_1);
-int FUN_004497d0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned char param_5, int param_6);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
+int FUN_004497d0(unsigned int team, unsigned int seat, unsigned int x, unsigned int y, unsigned char param_5, int redraw);
+int frame_controls(int first, int last, unsigned int flags);
 
 void draw_customise_drivers_panel(void)
 {
     struct {
         int ccccc;
         int cccc;
-        int cc;
-        int ss;
-        int ff;
+        int text;
+        int text_2;
+        int text_3;
         int row;
         int position;
         int x1;
@@ -43,14 +43,14 @@ void draw_customise_drivers_panel(void)
     frame_controls(2, 2, 1);
     frame_controls(3, 3, 1);
     LoadStringA(app_instance, 0x2689, &text_buffer, 0xff);
-    frame.ff = (int)&text_buffer;
-    draw_panel_text(frame.ff, 0x14, 0x14, 0, 0xdc);
+    frame.text_3 = (int)&text_buffer;
+    draw_panel_text(frame.text_3, 0x14, 0x14, 0, 0xdc);
     LoadStringA(app_instance, 0x124c, &text_buffer, 0xff);
-    frame.ss = (int)&text_buffer;
-    draw_panel_text(frame.ss, 0x14, 0x28, 0, 0xdc);
+    frame.text_2 = (int)&text_buffer;
+    draw_panel_text(frame.text_2, 0x14, 0x28, 0, 0xdc);
     LoadStringA(app_instance, 0x124d, &text_buffer, 0xff);
-    frame.cc = (int)&text_buffer;
-    draw_panel_text(frame.cc, 0xb4, 0x28, 0, 0xdc);
+    frame.text = (int)&text_buffer;
+    draw_panel_text(frame.text, 0xb4, 0x28, 0, 0xdc);
     LoadStringA(app_instance, 0x124e, &text_buffer, 0xff);
     frame.cccc = (int)&text_buffer;
     draw_panel_text(frame.cccc, 0x140, 0x28, 0, 0xdc);

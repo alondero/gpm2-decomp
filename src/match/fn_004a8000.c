@@ -4,9 +4,9 @@
 extern int page_choice_1;
 extern int scratch_buffer;
 extern unsigned char DAT_00718794;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
 
 void FUN_004a8000(void)
 {

@@ -12,38 +12,38 @@ extern short DAT_006811a2;
 extern short DAT_006811a4;
 extern unsigned short DAT_0068ec6a;
 extern unsigned short DAT_0068ec6c;
-int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_line(int left, int top, int right, int bottom, unsigned int colour);
+int restore_area(int x, int y, int width, int height);
 
-void FUN_004f7070(unsigned int param_1, int param_2)
+void FUN_004f7070(unsigned int car, int param_2)
 {
     int local_c;
     int local_8;
 
-    if ((((cars[param_1].state != 0x87) &&
-        (cars[param_1].state != 0x82)) &&
-        (cars[param_1].state != 0x8d)) &&
-        (cars[param_1].state != 0x8e)) {
-        if (((cars[param_1].state == 0x84) ||
-            (cars[param_1].state == 0x86)) ||
-            (cars[param_1].state == 0x85)) {
-            local_8 = ((short)(&DAT_0068ec6a)[cars[param_1].pit_position * 7] *
+    if ((((cars[car].state != 0x87) &&
+        (cars[car].state != 0x82)) &&
+        (cars[car].state != 0x8d)) &&
+        (cars[car].state != 0x8e)) {
+        if (((cars[car].state == 0x84) ||
+            (cars[car].state == 0x86)) ||
+            (cars[car].state == 0x85)) {
+            local_8 = ((short)(&DAT_0068ec6a)[cars[car].pit_position * 7] *
                 0x10b) / 0x280 + 0x18;
-            local_c = ((short)(&DAT_0068ec6c)[cars[param_1].pit_position * 7] *
+            local_c = ((short)(&DAT_0068ec6c)[cars[car].pit_position * 7] *
                 0x93) / 0x1cc + 0x23;
         }
         else {
-            if ((((int)cars[param_1].track_position >> 1) + 0xc >= (int)DAT_006811a0)
-                || (cars[param_1].track_position < 0xc)) {
+            if ((((int)cars[car].track_position >> 1) + 0xc >= (int)DAT_006811a0)
+                || (cars[car].track_position < 0xc)) {
                 local_8 = (DAT_006811a2 * 0x10b) / 0x280 + 0x18;
                 local_c = (DAT_006811a4 * 0x93) / 0x1cc + 0x23;
             }
             else {
                 local_8 = (*(short *)((int)&DAT_006811a2 +
-                    ((int)cars[param_1].track_position >> 1) * 0xe)
+                    ((int)cars[car].track_position >> 1) * 0xe)
                     * 0x10b) / 0x280 + 0x18;
                 local_c = (*(short *)((int)&DAT_006811a4 +
-                    ((int)cars[param_1].track_position >> 1) * 0xe)
+                    ((int)cars[car].track_position >> 1) * 0xe)
                     * 0x93) / 0x1cc + 0x23;
             }
         }

@@ -22,12 +22,12 @@ void draw_pit_repair_panel(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_7c;
-        int local_78;
-        int local_74;
-        int local_70;
+        int text;
+        int format;
+        int text_2;
+        int format_2;
         int local_6c;
-        char local_68[100];
+        char text_3[100];
         int local_4;
     } _f;
 #pragma pack(pop)
@@ -35,14 +35,14 @@ void draw_pit_repair_panel(void)
     _f.local_4 = (char)mechanics[find_mechanic(page_choice_1)].ability >> 1;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1cb9, (int)text_buffer, 0xff);
-    _f.local_70 = (int)text_buffer;
-    sprintf((int)_f.local_68, _f.local_70, *(int *)(component_names + *(unsigned char *)(DAT_0071be80 + DAT_0071be90) * 4));
-    draw_panel_text((int)_f.local_68, 0x23, 0x1e, 0, 0xb);
+    _f.format_2 = (int)text_buffer;
+    sprintf((int)_f.text_3, _f.format_2, *(int *)(component_names + *(unsigned char *)(DAT_0071be80 + DAT_0071be90) * 4));
+    draw_panel_text((int)_f.text_3, 0x23, 0x1e, 0, 0xb);
     switch (_f.local_4) {
     case 0:
         LoadStringA(app_instance, 0x899, (int)text_buffer, 0xff);
-        _f.local_74 = (int)text_buffer;
-        strcpy((int)_f.local_68, _f.local_74);
+        _f.text_2 = (int)text_buffer;
+        strcpy((int)_f.text_3, _f.text_2);
         break;
     case 1:
         _f.local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) * rand() / 0x7fff;
@@ -65,11 +65,11 @@ void draw_pit_repair_panel(void)
     }
     if (_f.local_4 != 0) {
         LoadStringA(app_instance, 0x89a, (int)text_buffer, 0xff);
-        _f.local_78 = (int)text_buffer;
-        sprintf((int)_f.local_68, _f.local_78, _f.local_6c / 0xa);
+        _f.format = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format, _f.local_6c / 0xa);
     }
-    draw_panel_text((int)_f.local_68, 0x23, 0x2e, 0, 0xb);
+    draw_panel_text((int)_f.text_3, 0x23, 0x2e, 0, 0xb);
     LoadStringA(app_instance, 0x1cba, (int)text_buffer, 0xff);
-    _f.local_7c = (int)text_buffer;
-    draw_panel_text(_f.local_7c, 0x23, 0x3c, 0, 0x64);
+    _f.text = (int)text_buffer;
+    draw_panel_text(_f.text, 0x23, 0x3c, 0, 0x64);
 }

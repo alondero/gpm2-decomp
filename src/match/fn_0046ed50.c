@@ -7,14 +7,14 @@
 
 extern int unused_0;
 extern unsigned char DAT_0069f978;
-int FUN_0046efc0(int param_1, int param_2);
+int FUN_0046efc0(int team, int seat);
 
-void FUN_0046ed50(int param_1, int param_2)
+void FUN_0046ed50(int team, int seat)
 {
-    int local_8;
+    int i;
 
-    for (local_8 = 0; local_8 < 6; local_8 = local_8 + 1) {
-        teams[param_1].field_e48[local_8][param_2] = 1;
+    for (i = 0; i < 6; i = i + 1) {
+        teams[team].field_e48[i][seat] = 1;
     }
-    FUN_0046efc0(param_1, param_2);
+    FUN_0046efc0(team, seat);
 }

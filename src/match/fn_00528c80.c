@@ -14,10 +14,10 @@ void load_backdrop();
 void no_key_action();
 void car_data_page_action();
 void draw_car_data_page();
-void open_page(int a1, int a2, int a3);
+void open_page(int draw, int handler, int key_handler);
 void add_control();
-void disable_control(int param_1);
-void show_page(int a1);
+void disable_control(int control);
+void show_page(int flags);
 
 void show_car_data_page()
 {

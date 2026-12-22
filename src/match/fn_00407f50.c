@@ -10,7 +10,7 @@ extern unsigned int DAT_006e86a0;
 extern unsigned char title_buffer;
 extern unsigned int app_instance;
 int FUN_004080c0(void);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
 unsigned int FUN_00407f50(void)
 {

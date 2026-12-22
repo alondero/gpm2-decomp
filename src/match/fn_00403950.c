@@ -3,14 +3,14 @@
 
 int draw_text();
 
-void FUN_00403950(char *param_1, int param_2, int param_3, int param_4)
+void FUN_00403950(char *text, int x, int y, int font)
 {
     char buf[2];
 
     buf[0] = 0;
     buf[1] = 0;
-    while (buf[0] = *param_1++) {
-        draw_text(buf, param_2, param_3, param_4);
-        param_3 += 0xa;
+    while (buf[0] = *text++) {
+        draw_text(buf, x, y, font);
+        y += 0xa;
     }
 }

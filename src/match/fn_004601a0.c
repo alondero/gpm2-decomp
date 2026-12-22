@@ -17,23 +17,23 @@ extern char DAT_00717a3c;
 extern char s_beingblt_edy_00717a20[];
 extern char s_facility_edy_00717a00[];
 extern char s_siteover_edy_00717a10[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
 int add_icon_bar(void);
 int draw_facilities_page(void);
 int facilities_page_action(void);
-int show_advice_panel(int param_1);
+int show_advice_panel(int advice);
 
 void show_facilities_page(void)
 {
-    int cVar1;
-    int local_c;
+    int facility_state;
+    int the_facility;
 
-    local_c = 0;
+    the_facility = 0;
     control_pictures = page_button_pictures;
     load_file(s_facility_edy_00717a00, control_pictures, 0x5280);
     load_file(s_siteover_edy_00717a10, graphics_buffer, 0xc60c);
@@ -42,11 +42,11 @@ void show_facilities_page(void)
     add_control(0, &DAT_00717a30, 0x23a, 0x199, 5, 0x400d, 0, 1, 0);
     add_control(0, &DAT_00717a34, 0x168, 0x199, 5, 99, 0, 5, 0);
     add_control(0, &DAT_00717a38, 0x122, 0x199, 5, 0x73, 0, 7, 0);
-    for (local_c = 0; local_c < 6; local_c = local_c + 1) {
-        cVar1 = teams[player_team].facility_state[local_c];
-        add_control(local_c, &DAT_00717a3c, 0xd2, local_c * 0x14 + 0x5c, 1, 0, 0,
-            (cVar1 == 2 ? 2 : 0) + 0x59, 0x8000);
-        if (cVar1 == 1) {
+    for (the_facility = 0; the_facility < 6; the_facility = the_facility + 1) {
+        facility_state = teams[player_team].facility_state[the_facility];
+        add_control(the_facility, &DAT_00717a3c, 0xd2, the_facility * 0x14 + 0x5c, 1, 0, 0,
+            (facility_state == 2 ? 2 : 0) + 0x59, 0x8000);
+        if (facility_state == 1) {
             disable_control(control_count - 1);
         }
     }

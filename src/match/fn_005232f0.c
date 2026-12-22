@@ -8,15 +8,15 @@ __declspec(dllimport) int __stdcall EnableMenuItem(int, int, int);
 
 void disable_race_menus()
 {
-    int pp;
-    int mm;
+    int the_menu;
+    int menu;
 
-    pp = GetSystemMenu(main_window, 0);
-    mm = GetSubMenu(pp, 7);
-    EnableMenuItem(mm, 0x9c4b, 1);
-    EnableMenuItem(mm, 0x9c4c, 1);
-    EnableMenuItem(mm, 0x9c4d, 1);
-    mm = GetSubMenu(pp, 8);
-    EnableMenuItem(mm, 0x9c4f, 1);
-    EnableMenuItem(mm, 0x9c5f, 1);
+    the_menu = GetSystemMenu(main_window, 0);
+    menu = GetSubMenu(the_menu, 7);
+    EnableMenuItem(menu, 0x9c4b, 1);
+    EnableMenuItem(menu, 0x9c4c, 1);
+    EnableMenuItem(menu, 0x9c4d, 1);
+    menu = GetSubMenu(the_menu, 8);
+    EnableMenuItem(menu, 0x9c4f, 1);
+    EnableMenuItem(menu, 0x9c5f, 1);
 }

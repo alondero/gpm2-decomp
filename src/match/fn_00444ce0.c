@@ -8,27 +8,27 @@ extern unsigned char text_buffer;
 extern char text_colour;
 extern int app_instance;
 extern char s_mtcstrip_pcx_00717288[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_page_background(char param_1);
-int load_backdrop(char *param_1, unsigned int param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_page_background(char background);
+int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
 int FUN_004452f0(int param_1);
 
 void draw_main_picture_page(void)
 {
-    int iVar1;
+    int the_text;
 
-    int local_8;
+    int i;
 
-    local_8 = 0;
+    i = 0;
     draw_page_background(0x2d);
     save_screen();
     load_backdrop(s_mtcstrip_pcx_00717288, 0x24);
-    for (; local_8 < 0xb; local_8 = local_8 + 1) {
-        FUN_004452f0(local_8);
+    for (; i < 0xb; i = i + 1) {
+        FUN_004452f0(i);
     }
     text_colour = 10;
     LoadStringA(app_instance, 0x1248, &text_buffer, 0xff);
-    iVar1 = (int)&text_buffer;
-    draw_text(iVar1, 10, 3, 7);
+    the_text = (int)&text_buffer;
+    draw_text(the_text, 10, 3, 7);
 }

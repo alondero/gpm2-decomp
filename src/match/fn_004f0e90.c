@@ -6,8 +6,8 @@ int rand();
 
 void FUN_004f0e90(void)
 {
-    char jj;
-    int mm;
+    char roll;
+    int i;
     char pp [12];
 
     pp[0] = 0;
@@ -20,11 +20,11 @@ void FUN_004f0e90(void)
     pp[7] = 0;
     pp[8] = 0;
     pp[9] = 0;
-    for (mm = 0; mm < 4; mm = mm + 1) {
+    for (i = 0; i < 4; i = i + 1) {
     choose_unique:
-        jj = (char)((rand() * 10) / 0x7fff);
-        if (pp[jj] == -1) goto choose_unique;
-        *(short *)(&DAT_006bec2e + mm * 0x24) = (short)jj;
-        pp[jj] = -1;
+        roll = (char)((rand() * 10) / 0x7fff);
+        if (pp[roll] == -1) goto choose_unique;
+        *(short *)(&DAT_006bec2e + i * 0x24) = (short)roll;
+        pp[roll] = -1;
     }
 }

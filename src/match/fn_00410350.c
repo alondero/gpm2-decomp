@@ -8,9 +8,9 @@ extern short player_team;
 extern int panel_x;
 extern char DAT_00715be4;
 extern char s_Money__00715bdc[];
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
-int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int draw_box(int x, int y, int width, int height, int style);
+int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 
 void draw_cheat_panel(void)
 {

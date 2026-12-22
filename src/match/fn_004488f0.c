@@ -6,8 +6,8 @@ void draw_picture();
 
 void FUN_004488f0()
 {
-    char aa[1680];
+    char pictures[1680];
 
-    load_file("timearea.edy", aa, 0x690);
-    draw_picture(0, 0xf5, 0, 0x50, 0x15, aa);
+    load_file("timearea.edy", pictures, 0x690);
+    draw_picture(0, 0xf5, 0, 0x50, 0x15, pictures);
 }

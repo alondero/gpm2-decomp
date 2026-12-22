@@ -24,7 +24,7 @@ extern char DAT_00718c30;
 extern unsigned short _DAT_006514ce;
 extern unsigned short _DAT_0066d3cc;
 extern char s_tracks_track_d_ttd_00718c18[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int __stdcall FUN_004a8840();
 int sprintf();
 

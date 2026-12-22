@@ -11,7 +11,7 @@ extern int page_subject;
 extern int page_button_pictures;
 extern char staff_kind;
 extern char s_persbutt_edy_00715ca8[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int load_team_drivers_page(void);
 int show_injured_drivers_page(void);
 int show_staff_page(void);

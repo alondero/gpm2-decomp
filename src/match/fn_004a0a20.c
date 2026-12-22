@@ -5,7 +5,7 @@
 
 extern unsigned char session_type;
 
-int car_in_place(int param_1)
+int car_in_place(int place)
 {
     struct {
         int valid;
@@ -18,7 +18,7 @@ int car_in_place(int param_1)
     f.unused1 = 0;
     f.unused2 = 0;
     do {
-        if (cars[f.index].position == param_1) {
+        if (cars[f.index].position == place) {
             if ((cars[f.index].status == session_type) ||
                 ((unsigned int)cars[f.index].status == session_type + 0x14)) {
                 f.valid = 1;

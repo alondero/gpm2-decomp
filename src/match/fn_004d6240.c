@@ -8,10 +8,10 @@ int memcpy();
 
 void FUN_004d6240()
 {
-    char aa[64];
+    char data[64];
 
-    *(int *)&aa[0] = 2;
-    *(int *)&aa[4] = DAT_005c9490;
-    memcpy(&aa[8], DAT_005c94a0, 0x30);
-    send_packet(0xfe, 0, 0xfb, 0, aa, 0x40);
+    *(int *)&data[0] = 2;
+    *(int *)&data[4] = DAT_005c9490;
+    memcpy(&data[8], DAT_005c94a0, 0x30);
+    send_packet(0xfe, 0, 0xfb, 0, data, 0x40);
 }

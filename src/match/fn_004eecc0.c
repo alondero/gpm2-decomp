@@ -10,28 +10,28 @@ extern unsigned char DAT_005b0230;
 extern unsigned short roll_y;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
-int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
-int upper_case(unsigned char *param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
+int upper_case(unsigned char *text);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int strcpy();
 
 void FUN_004eecc0(void)
 {
-    int ww;
+    int text;
 
     int jj;
-    int mm;
-    char pp [100];
+    int this_y;
+    char text_9 [100];
 
-    mm = (unsigned int)roll_y;
+    this_y = (unsigned int)roll_y;
     jj = (unsigned int)DAT_005b0230;
-    while ((mm < 0x168) && (jj < 0x6a)) {
+    while ((this_y < 0x168) && (jj < 0x6a)) {
         LoadStringA(app_instance, jj + 5000, &text_buffer, 0xff);
-        ww = (int)&text_buffer;
-        strcpy(pp, ww);
-        upper_case(pp);
-        draw_aligned_text(pp, 0x14, mm, 0xdc, 0, 0);
-        mm = mm + 0x23;
+        text = (int)&text_buffer;
+        strcpy(text_9, text);
+        upper_case(text_9);
+        draw_aligned_text(text_9, 0x14, this_y, 0xdc, 0, 0);
+        this_y = this_y + 0x23;
         jj = jj + 1;
     }
     roll_y = roll_y - 4;

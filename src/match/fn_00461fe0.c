@@ -5,7 +5,7 @@
 
 extern int page_choice_1;
 
-int FUN_00461fe0(int param_1)
+int FUN_00461fe0(int team)
 {
     struct {
         int loop;
@@ -17,7 +17,7 @@ int FUN_00461fe0(int param_1)
     frame.dead = page_choice_1;
     frame.score = 100;
     for (; frame.loop < 0x13; frame.loop = frame.loop + 1) {
-        frame.score -= teams[param_1].part_allocation[frame.loop];
+        frame.score -= teams[team].part_allocation[frame.loop];
     }
     return frame.score;
 }

@@ -12,7 +12,7 @@ extern char text_colour;
 extern int page_subject;
 extern int page_button_pictures;
 extern char s_okadvice_edy_0071b288[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_engine_contract_page(void);
 int show_spares_contract_page(void);
 int show_tyre_contract_page(void);

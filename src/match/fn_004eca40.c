@@ -20,24 +20,24 @@ void FUN_004eca40(void)
     struct {
         unsigned char table[80];
         int pad;
-        int local_c;
+        int team;
         int local_8;
     } s;
 
     s.local_8 = 0;
     page_choice_1 = 0;
-    for (s.local_c = 0; s.local_c < 0xd; s.local_c = s.local_c + 1) {
-        if (teams[s.local_c].control != 2) {
-            s.table[page_choice_1 * 6 + 4] = (unsigned char)s.local_c;
+    for (s.team = 0; s.team < 0xd; s.team = s.team + 1) {
+        if (teams[s.team].control != 2) {
+            s.table[page_choice_1 * 6 + 4] = (unsigned char)s.team;
             *(unsigned int *)(s.table + page_choice_1 * 6) =
-                0xffffff - (unsigned int)teams[s.local_c].points;
+                0xffffff - (unsigned int)teams[s.team].points;
             page_choice_1 = page_choice_1 + 1;
         }
     }
     qsort(s.table, page_choice_1, 6, compare_unsigned);
-    for (s.local_c = 0; s.local_c < ((int)page_choice_1 + 0); s.local_c = s.local_c + 1) {
-        *(unsigned char **)(&DAT_005b0bd0 + s.local_c * 4) =
-            &teams[(unsigned int)s.table[s.local_c * 6 + 4]];
-        (&DAT_005b0ab0)[s.local_c] = s.table[s.local_c * 6 + 4];
+    for (s.team = 0; s.team < ((int)page_choice_1 + 0); s.team = s.team + 1) {
+        *(unsigned char **)(&DAT_005b0bd0 + s.team * 4) =
+            &teams[(unsigned int)s.table[s.team * 6 + 4]];
+        (&DAT_005b0ab0)[s.team] = s.table[s.team * 6 + 4];
     }
 }

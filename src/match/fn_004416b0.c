@@ -3,13 +3,13 @@
 
 #include "staff.h"
 
-int find_engineer(int param_1)
+int find_engineer(int team)
 {
-    int local_8;
+    int engineer;
 
-    for (local_8 = 0; local_8 < 0x20; local_8++) {
-        if ((char)engineers[local_8].team == param_1) {
-            return local_8;
+    for (engineer = 0; engineer < 0x20; engineer++) {
+        if ((char)engineers[engineer].team == team) {
+            return engineer;
         }
     }
     return 0xe;

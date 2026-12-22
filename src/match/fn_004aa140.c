@@ -10,11 +10,11 @@ int FUN_00526e60(void);
 void FUN_004aa140(void)
 {
     int bVar1;
-    int local_c;
+    int i;
 
     bVar1 = 0;
-    for (local_c = 0; local_c < qualifying_count; local_c++) {
-        if ((&DAT_006b1cb2)[local_c * 0xd] == 2) {
+    for (i = 0; i < qualifying_count; i++) {
+        if ((&DAT_006b1cb2)[i * 0xd] == 2) {
             bVar1 = 1;
         }
     }

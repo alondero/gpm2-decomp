@@ -3,11 +3,11 @@
 
 int FUN_004f1f70(char);
 
-int FUN_004f1f20(char param_1)
+int FUN_004f1f20(char parts_supplier)
 {
     int pp;
 
-    pp = FUN_004f1f70(param_1);
+    pp = FUN_004f1f70(parts_supplier);
     if (pp >= 5) {
         return 0x10;
     } else {

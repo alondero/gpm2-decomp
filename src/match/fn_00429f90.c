@@ -9,22 +9,22 @@ extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
 extern char s_mtcstrip_pcx_00715f44[];
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int load_backdrop(char *param_1, unsigned int param_2);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int load_backdrop(char *name, unsigned int flags);
 
 void FUN_00429f90(void)
 {
-    int pp;
-    int ff;
+    int this_old_colour;
+    int text;
 
-    pp = text_colour;
+    this_old_colour = text_colour;
     if (page_context != 10) {
     }
     else {
         load_backdrop(s_mtcstrip_pcx_00715f44, 0x24);
         text_colour = 10;
         LoadStringA(app_instance, 0x2210, &text_buffer, 0xff);
-        ff = (int)&text_buffer;
-        draw_centred_text(ff, 300, 4, 7);
+        text = (int)&text_buffer;
+        draw_centred_text(text, 300, 4, 7);
     }
 }

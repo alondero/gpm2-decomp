@@ -4,8 +4,8 @@
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-int draw_panel_control(int param_1, unsigned char param_2);
-int draw_control(int param_1, unsigned int param_2);
+int draw_panel_control(int control, unsigned char flags);
+int draw_control(int control, unsigned int flags);
 int FUN_00450620(void);
 
 void FUN_00450770(void)

@@ -4,9 +4,9 @@
 #include "team.h"
 
 extern unsigned char part_count;
-unsigned char * newest_part(int param_1, int param_2);
+unsigned char * newest_part(int team, int component);
 
-int FUN_0045b510(int param_1, int param_2, int param_3)
+int FUN_0045b510(int team, int component, int other_part)
 {
     struct {
         int skill;
@@ -15,22 +15,22 @@ int FUN_0045b510(int param_1, int param_2, int param_3)
     } f;
 
     f.result = 0;
-    f.part = (unsigned int)teams[param_1].part_owned[param_2][param_3];
-    if ((unsigned int)(unsigned char)(&part_count)[param_2] - 1 == f.part) {
-        f.skill = newest_part(param_1, param_2);
-        if ((unsigned int)(unsigned char)(&part_count)[param_2] - 1 == f.skill) {
+    f.part = (unsigned int)teams[team].part_owned[component][other_part];
+    if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == f.part) {
+        f.skill = newest_part(team, component);
+        if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == f.skill) {
             ++f.skill;
         }
-        f.result = (f.skill * 100) / (int)(unsigned int)(unsigned char)(&part_count)[param_2];
+        f.result = (f.skill * 100) / (int)(unsigned int)(unsigned char)(&part_count)[component];
         f.result = f.result + 5;
     }
     else {
-        if (param_3 != 0) {
-            f.result = ((param_3 + 1) * 100) /
-                (int)(unsigned int)(unsigned char)(&part_count)[param_2];
+        if (other_part != 0) {
+            f.result = ((other_part + 1) * 100) /
+                (int)(unsigned int)(unsigned char)(&part_count)[component];
         }
         else {
-            if (param_3 == 0) {
+            if (other_part == 0) {
                 f.result = 1;
             }
         }

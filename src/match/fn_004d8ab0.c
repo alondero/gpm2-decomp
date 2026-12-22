@@ -16,13 +16,13 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_coloured_panel_text(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
+int find_driver(unsigned int team, unsigned int seat);
 int sprintf();
 int strcpy();
 
-void FUN_004d8ab0(int param_1)
+void FUN_004d8ab0(int team)
 {
     struct {
         char *slot_a18_second;
@@ -47,7 +47,7 @@ void FUN_004d8ab0(int param_1)
         unsigned int flags;
         int row;
         char text [300];
-        unsigned int local_c;
+        unsigned int contract_races_left;
         int index;
     } fr;
 
@@ -59,13 +59,13 @@ void FUN_004d8ab0(int param_1)
     fr.slot_a15 = &text_buffer;
     sprintf(fr.text, fr.slot_a15,
         (&PTR_s_Alonso_Oil_0071e380)
-        [*(int *)&((unsigned char (*)[0xb7c])(&DAT_005beb92 + page_choice_3 * 0x2a))[param_1][0]]);
+        [*(int *)&((unsigned char (*)[0xb7c])(&DAT_005beb92 + page_choice_3 * 0x2a))[team][0]]);
     draw_text(fr.text, 0x78, 0x57, 0);
     fr.row = fr.row + 0x14;
     LoadStringA(app_instance, 0x8fd, &text_buffer, 0xff);
     fr.slot_8fd = &text_buffer;
     draw_text(fr.slot_8fd, 0x78, fr.row, 0);
-    fr.flags = *(unsigned int *)&((unsigned char (*)[0xb7c])(&DAT_005beb96 + page_choice_3 * 0x2a))[param_1][0];
+    fr.flags = *(unsigned int *)&((unsigned char (*)[0xb7c])(&DAT_005beb96 + page_choice_3 * 0x2a))[team][0];
     if ((fr.flags & 1) != 0) {
         fr.row = fr.row + 0x10;
         LoadStringA(app_instance, 0x66, &text_buffer, 0xff);
@@ -95,11 +95,11 @@ void FUN_004d8ab0(int param_1)
         LoadStringA(app_instance, 0x134, &text_buffer, 0xff);
         fr.slot_134 = &text_buffer;
         draw_text(fr.slot_134, 0x96, fr.row, 0);
-        fr.local_c = (unsigned int)drivers[find_driver(param_1, 0) - 1].contract_races_left;
+        fr.contract_races_left = (unsigned int)drivers[find_driver(team, 0) - 1].contract_races_left;
         LoadStringA(app_instance, 0xa16, &text_buffer, 0xff);
         fr.slot_a16_first = &text_buffer;
-        sprintf(fr.text, fr.slot_a16_first, fr.local_c);
-        if (fr.local_c == 1) {
+        sprintf(fr.text, fr.slot_a16_first, fr.contract_races_left);
+        if (fr.contract_races_left == 1) {
             LoadStringA(app_instance, 0x8fc, &text_buffer, 0xff);
             fr.slot_8fc_first = &text_buffer;
             strcpy(fr.text, fr.slot_8fc_first);
@@ -111,11 +111,11 @@ void FUN_004d8ab0(int param_1)
         LoadStringA(app_instance, 0x135, &text_buffer, 0xff);
         fr.slot_135 = &text_buffer;
         draw_text(fr.slot_135, 0x96, fr.row, 0);
-        fr.local_c = (unsigned int)drivers[find_driver(param_1, 1) - 1].contract_races_left;
+        fr.contract_races_left = (unsigned int)drivers[find_driver(team, 1) - 1].contract_races_left;
         LoadStringA(app_instance, 0xa16, &text_buffer, 0xff);
         fr.slot_a16_second = &text_buffer;
-        sprintf(fr.text, fr.slot_a16_second, fr.local_c);
-        if (fr.local_c == 1) {
+        sprintf(fr.text, fr.slot_a16_second, fr.contract_races_left);
+        if (fr.contract_races_left == 1) {
             LoadStringA(app_instance, 0x8fc, &text_buffer, 0xff);
             fr.slot_8fc_second = &text_buffer;
             strcpy(fr.text, fr.slot_8fc_second);
@@ -127,13 +127,13 @@ void FUN_004d8ab0(int param_1)
         LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
         fr.slot_136 = &text_buffer;
         draw_text(fr.slot_136, 0x96, fr.row, 0);
-        fr.index = find_driver(param_1, 2) - 1;
+        fr.index = find_driver(team, 2) - 1;
         if (fr.index >= 0) {
-            fr.local_c = (unsigned int)drivers[fr.index].contract_races_left;
+            fr.contract_races_left = (unsigned int)drivers[fr.index].contract_races_left;
             LoadStringA(app_instance, 0xa16, &text_buffer, 0xff);
             fr.slot_a16_third = &text_buffer;
-            sprintf(fr.text, fr.slot_a16_third, fr.local_c);
-            if (fr.local_c == 1) {
+            sprintf(fr.text, fr.slot_a16_third, fr.contract_races_left);
+            if (fr.contract_races_left == 1) {
                 LoadStringA(app_instance, 0x8fc, &text_buffer, 0xff);
                 fr.slot_8fc_third = &text_buffer;
                 strcpy(fr.text, fr.slot_8fc_third);

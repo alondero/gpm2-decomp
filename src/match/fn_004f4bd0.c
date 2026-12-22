@@ -20,7 +20,7 @@ __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 __declspec(dllimport) int __stdcall GetVersion(void);
 __declspec(dllimport) int __stdcall ShowWindow(int, int);
 
-int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+int FUN_004f4bd0(int window, int kind, int place, int flags, int title, int draw)
 {
 #pragma pack(push, 1)
     struct {
@@ -46,8 +46,8 @@ int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5
     _f.local_24 = -0x80000000;
     _f.local_20 = 0xf0;
     _f.local_1c = 0xf0;
-    if (windows[param_1].handle == 0) {
-        _f.local_4 = FUN_004f89e0(param_2);
+    if (windows[window].handle == 0) {
+        _f.local_4 = FUN_004f89e0(kind);
         if (_f.local_4 != -1) {
             _f.local_18 = (int)(DAT_0058ab30 + _f.local_4 * 0x14 + 4);
             _f.local_2c = GetVersion();
@@ -63,11 +63,11 @@ int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5
         }
         else {
             _f.local_18 = (int)&_f.local_28;
-            if (param_3 != 0) {
-                *(int *)(_f.local_18) = *(int *)(param_3);
-                *(int *)(_f.local_18 + 4) = *(int *)(param_3 + 4);
-                *(int *)(_f.local_18 + 8) = *(int *)(param_3 + 8);
-                *(int *)(_f.local_18 + 0xc) = *(int *)(param_3 + 0xc);
+            if (place != 0) {
+                *(int *)(_f.local_18) = *(int *)(place);
+                *(int *)(_f.local_18 + 4) = *(int *)(place + 4);
+                *(int *)(_f.local_18 + 8) = *(int *)(place + 8);
+                *(int *)(_f.local_18 + 0xc) = *(int *)(place + 0xc);
             }
             if (FUN_0050a740() == 0) {
                 *(int *)(_f.local_18 + 8) -= 4;
@@ -82,7 +82,7 @@ int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5
         DAT_005b0214 = _f.local_10;
         DAT_005b0218 = _f.local_4;
         DAT_005b021c = _f.local_c;
-        if ((param_4 & 0x10) != 0) {
+        if ((flags & 0x10) != 0) {
             _f.local_4 += GetSystemMetrics(5) * 2;
             _f.local_c += GetSystemMetrics(6);
         }
@@ -92,42 +92,42 @@ int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5
             _f.local_c -= GetSystemMetrics(6);
         }
         _f.local_c += GetSystemMetrics(4);
-        if ((param_4 & 0x20) != 0 && param_3 != 0) {
-            if ((param_4 & 0x10) != 0) {
-                *(int *)(param_3 + 8) += GetSystemMetrics(5) * 2;
-                *(int *)(param_3 + 0xc) += GetSystemMetrics(6);
+        if ((flags & 0x20) != 0 && place != 0) {
+            if ((flags & 0x10) != 0) {
+                *(int *)(place + 8) += GetSystemMetrics(5) * 2;
+                *(int *)(place + 0xc) += GetSystemMetrics(6);
             }
             else {
-                *(int *)(param_3 + 8) += GetSystemMetrics(7) * 2;
-                *(int *)(param_3 + 0xc) += GetSystemMetrics(8) * 2;
-                *(int *)(param_3 + 0xc) -= GetSystemMetrics(6);
+                *(int *)(place + 8) += GetSystemMetrics(7) * 2;
+                *(int *)(place + 0xc) += GetSystemMetrics(8) * 2;
+                *(int *)(place + 0xc) -= GetSystemMetrics(6);
             }
-            *(int *)(param_3 + 0xc) += GetSystemMetrics(4);
-            windows[param_1].width = *(int *)(param_3 + 8);
-            windows[param_1].height = *(int *)(param_3 + 0xc);
+            *(int *)(place + 0xc) += GetSystemMetrics(4);
+            windows[window].width = *(int *)(place + 8);
+            windows[window].height = *(int *)(place + 0xc);
         }
         else {
-            windows[param_1].width = 0x27e;
-            windows[param_1].height = 0x1cc;
+            windows[window].width = 0x27e;
+            windows[window].height = 0x1cc;
         }
         _f.local_14 = 0xcf0000;
-        if ((param_4 & 0x10) != 0) {
+        if ((flags & 0x10) != 0) {
             _f.local_14 &= -0x50001;
         }
-        if ((param_4 & 0x40) != 0) {
+        if ((flags & 0x40) != 0) {
             _f.local_14 &= -0x80001;
         }
-        if ((param_4 & 0x80) != 0) {
+        if ((flags & 0x80) != 0) {
             _f.local_14 &= -0x20001;
         }
-        windows[param_1].handle = CreateWindowExA(0, "ChildClass", param_5, _f.local_14, _f.local_8, _f.local_10, _f.local_4, _f.local_c, main_window, 0, DAT_006be6fc, 0);
-        windows[param_1].previous = current_window;
-        *(int *)(DAT_0058ab10 + param_1 * 4) = param_6;
+        windows[window].handle = CreateWindowExA(0, "ChildClass", title, _f.local_14, _f.local_8, _f.local_10, _f.local_4, _f.local_c, main_window, 0, DAT_006be6fc, 0);
+        windows[window].previous = current_window;
+        *(int *)(DAT_0058ab10 + window * 4) = draw;
     }
-    if (windows[param_1].handle != 0) {
-        windows[param_1].kind = param_2;
-        ShowWindow(windows[param_1].handle, 1);
-        activate_window(param_1);
+    if (windows[window].handle != 0) {
+        windows[window].kind = kind;
+        ShowWindow(windows[window].handle, 1);
+        activate_window(window);
     }
-    return windows[param_1].handle;
+    return windows[window].handle;
 }

@@ -8,14 +8,14 @@ int send_packet();
 
 void FUN_004d6660()
 {
-    int aa[3];
+    int data[3];
 
     if (network_player == 0) {
         FUN_004d66d0(network_player, pressed_key);
     } else {
-        aa[0] = 3;
-        aa[1] = network_player;
-        aa[2] = pressed_key;
-        send_packet(0xfc, 0, 0xfc, 0, aa, 0xc);
+        data[0] = 3;
+        data[1] = network_player;
+        data[2] = pressed_key;
+        send_packet(0xfc, 0, 0xfc, 0, data, 0xc);
     }
 }

@@ -6,7 +6,7 @@
 struct block_8 { char bytes[8]; };
 extern struct block_8 FUN_004c2d30();
 
-int FUN_00476d50(int param_1, int param_2)
+int FUN_00476d50(int team, int line)
 {
     int local_64_a;
     int local_60_b;
@@ -17,7 +17,7 @@ int FUN_00476d50(int param_1, int param_2)
     int local_4c_p;
     int local_48_b;
     int local_44_b;
-    int local_40_b;
+    int result_a;
     short local_3c_p;
     int local_38_b;
     int local_34_b;
@@ -52,16 +52,16 @@ int FUN_00476d50(int param_1, int param_2)
     local_4c_p = 0x32;
     local_48_b = 0xa;
     local_44_b = 0x19;
-    *(struct block_8 *)local_10_f = FUN_004c2d30(param_1, param_2);
+    *(struct block_8 *)local_10_f = FUN_004c2d30(team, line);
     local_3c_p = *(short *)local_10_f + 1;
     local_4_l = local_c_g + 1;
     local_14_b = *(short *)((local_10_f + 2)) + 1;
-    if (teams[param_1].line_progress[param_2] != 0) {
-        *(short *)&local_8 = teams[param_1].line_progress[param_2] / 0xa * *(int *)((char *)&local_64_a + param_2 * 4) + *(int *)((char *)&local_38_b + param_2 * 4);
-        local_40_b = (local_8 & 0xffff) * 0x64;
+    if (teams[team].line_progress[line] != 0) {
+        *(short *)&local_8 = teams[team].line_progress[line] / 0xa * *(int *)((char *)&local_64_a + line * 4) + *(int *)((char *)&local_38_b + line * 4);
+        result_a = (local_8 & 0xffff) * 0x64;
     }
     else {
-        local_40_b = 0x3e8;
+        result_a = 0x3e8;
     }
-    return local_40_b;
+    return result_a;
 }

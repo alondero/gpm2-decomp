@@ -5,13 +5,13 @@
 
 int FUN_0041a890(void)
 {
-    int local_c;
-    int local_8;
+    int driver;
+    int result;
 
-    for (local_c = 0, local_8 = 0; local_c < 0x4e; local_c = local_c + 1) {
-        if ((char)drivers[local_c].absence_races != 0) {
-            local_8 = local_8 + 1;
+    for (driver = 0, result = 0; driver < 0x4e; driver = driver + 1) {
+        if ((char)drivers[driver].absence_races != 0) {
+            result = result + 1;
         }
     }
-    return local_8;
+    return result;
 }

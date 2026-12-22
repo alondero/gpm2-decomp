@@ -10,14 +10,14 @@ void FUN_00408fa0(int param_1)
 {
 #pragma pack(push, 1)
     struct {
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
+        int i;
+        int j;
+        int screen;
+        int screen_2;
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = framebuffer;
+    _f.screen = framebuffer;
     if (glyph_x < 0) {
     }
     else {
@@ -31,18 +31,18 @@ void FUN_00408fa0(int param_1)
                 }
                 else {
                     param_1 += glyph_index << 8;
-                    _f.local_8 += glyph_y * 0x280 + glyph_x;
-                    _f.local_4 = _f.local_8;
-                    for (_f.local_10 = 0; _f.local_10 < 0x10; _f.local_10++) {
-                        for (_f.local_c = 0; _f.local_c < 0x10; _f.local_c++) {
+                    _f.screen += glyph_y * 0x280 + glyph_x;
+                    _f.screen_2 = _f.screen;
+                    for (_f.i = 0; _f.i < 0x10; _f.i++) {
+                        for (_f.j = 0; _f.j < 0x10; _f.j++) {
                             if (*(unsigned char *)(param_1) != 0) {
-                                *(char *)(_f.local_8) = *(char *)(param_1);
+                                *(char *)(_f.screen) = *(char *)(param_1);
                             }
                             param_1++;
-                            _f.local_8++;
+                            _f.screen++;
                         }
-                        _f.local_8 -= 0x10;
-                        _f.local_8 += 0x280;
+                        _f.screen -= 0x10;
+                        _f.screen += 0x280;
                     }
                 }
             }

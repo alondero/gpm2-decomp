@@ -60,9 +60,9 @@ extern char s_sending_SM_MSG_LOADED_GAME_START_007174bc[];
 int FUN_00402aa0(void);
 int show_main_page(void);
 undefined4 FUN_0044ca00();
-int save_or_load(int param_1,char *param_2);
-int send_file(undefined4 param_1,LPCSTR param_2,undefined1 param_3);
-undefined4 send_packet(int param_1,int param_2,int param_3,uint param_4);
+int save_or_load(int mode, char *name);
+int send_file(undefined4 param_1, LPCSTR name, undefined1 param_3);
+undefined4 send_packet(int type, int param_2, int target, uint flags);
 int show_waiting_notice(void);
 int no_action(void);
 int sprintf();
@@ -71,30 +71,30 @@ int sprintf();
 void FUN_0044c8e0(void)
 
 {
-  INT_PTR local_d4;
+  INT_PTR data;
   code *local_d0;
-  char local_cc [200];
+  char name [200];
   
   FUN_00402aa0();
   local_d0 = (void *)FUN_0044ca00;
-  local_d4 = DialogBoxParamA(DAT_0057b2c4,(LPSTR)0x67,link_window,(void *)local_d0,0);
-  if (local_d4 == 1) {
+  data = DialogBoxParamA(DAT_0057b2c4,(LPSTR)0x67,link_window,(void *)local_d0,0);
+  if (data == 1) {
   }
-  else if (local_d4 == 2) {
+  else if (data == 2) {
     save_or_load(8,&DAT_007174a8);
   }
-  if (local_d4 != 0) {
-    sprintf(local_cc,s__s_SaveGame_Net_007174ac,&game_folder);
-    save_or_load(1,local_cc);
+  if (data != 0) {
+    sprintf(name,s__s_SaveGame_Net_007174ac,&game_folder);
+    save_or_load(1,name);
     DAT_00589fd8 = 0;
     _DAT_00589fd4 = 1;
     no_action(s_sending_SM_MSG_LOADED_GAME_START_007174bc);
-    send_packet(0x82,0,0xfc,0,&local_d4,1);
+    send_packet(0x82,0,0xfc,0,&data,1);
     no_action(s_sending_FILE_007174e0);
-    if (local_d4 == 1) {
+    if (data == 1) {
       show_main_page();
     }
-    send_file(0xfe,local_cc,0x62);
+    send_file(0xfe,name,0x62);
     show_waiting_notice();
   }
 }

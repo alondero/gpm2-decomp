@@ -19,27 +19,27 @@ extern char DAT_0071c1a4;
 extern char s_dumgame_pcx_0071c198[];
 extern char s_redbloks_edy_0071c188[];
 extern char s_resulcar_edy_0071c178[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
-int start_page_timer(unsigned int param_1, unsigned int param_2);
-int load_backdrop(char *param_1, unsigned int param_2);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+int start_page_timer(unsigned int callback, unsigned int rate);
+int load_backdrop(char *name, unsigned int flags);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int draw_live_results_page(void);
 int live_results_page_action(void);
 int FUN_0051bd80(void);
 int FUN_0051c0e0(void);
 int FUN_00522300(int param_1);
 int FUN_00523130(void);
-int FUN_00531520(int param_1);
-unsigned int wait_for_messages(unsigned int param_1);
+int FUN_00531520(int record);
+unsigned int wait_for_messages(unsigned int timeout);
 
 void show_live_results_page(int param_1)
 {
-    unsigned int local_8;
+    unsigned int data;
 
     if (network_mode != 0) {
         FUN_00523130();
@@ -48,8 +48,8 @@ void show_live_results_page(int param_1)
         FUN_00522300(0);
         FUN_00531520(1);
         wait_for_messages(0x4b0);
-        local_8 = 1;
-        send_packet(0x1d, 0, 0xfe, 0, &local_8, 4);
+        data = 1;
+        send_packet(0x1d, 0, 0xfe, 0, &data, 4);
     }
     DAT_0054dfbc = param_1;
     roll_row = 0;

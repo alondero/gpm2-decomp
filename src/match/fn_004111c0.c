@@ -3,7 +3,7 @@
 
 extern short DAT_0069f3e0[];
 
-int FUN_004111c0(int param_1, int param_2)
+int FUN_004111c0(int team, int param_2)
 {
-    return *(short *)((char *)DAT_0069f3e0 + param_1 * 3704 + param_2 * 28);
+    return *(short *)((char *)DAT_0069f3e0 + team * 3704 + param_2 * 28);
 }

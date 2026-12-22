@@ -13,7 +13,7 @@ extern int FUN_004d14f0();
 extern int send_mail();
 extern int rand();
 
-void FUN_004c1e10(int param_1)
+void FUN_004c1e10(int team)
 {
     int local_ec;
     int local_e4_i;
@@ -21,7 +21,7 @@ void FUN_004c1e10(int param_1)
     int local_e8_i;
     char local_dc_g[8];
     int local_c_g;
-    int local_d4_i;
+    int a;
     int local_d0_i;
     int local_cc_g;
     int local_c8_i;
@@ -45,7 +45,7 @@ void FUN_004c1e10(int param_1)
     int local_80_b;
     int local_7c_a;
     int local_78_b;
-    int local_74_b;
+    int line_progress_n;
     int local_70_b;
     int local_6c_a;
     int local_68_b;
@@ -56,7 +56,7 @@ void FUN_004c1e10(int param_1)
     int local_54_c;
     int local_50_c;
     char local_4c_a[40];
-    int local_24_c;
+    int count_7;
     int local_20_c;
     int local_1c;
     int local_18_c;
@@ -95,11 +95,11 @@ void FUN_004c1e10(int param_1)
     local_ac_h = 0xa;
     local_a8_i = 0xa;
     local_4_l = 0;
-    local_24_c = 0;
-    for (local_d4_i = 0; local_d4_i < 9; local_d4_i++) {
-        *(int *)(local_4c_a + local_d4_i * 4) = teams[param_1].line_progress[local_d4_i] / 0xa;
-        if (teams[param_1].line_progress[local_d4_i] < 0x64) {
-            *(struct block_8 *)local_dc_g = FUN_004c2d30(param_1, local_d4_i);
+    count_7 = 0;
+    for (a = 0; a < 9; a++) {
+        *(int *)(local_4c_a + a * 4) = teams[team].line_progress[a] / 0xa;
+        if (teams[team].line_progress[a] < 0x64) {
+            *(struct block_8 *)local_dc_g = FUN_004c2d30(team, a);
             local_7c_a = *(short *)local_dc_g;
             local_10_g = local_7c_a;
             local_18_c = *(short *)((local_dc_g + 4));
@@ -111,7 +111,7 @@ void FUN_004c1e10(int param_1)
                 local_7c_a <<= 2;
                 local_20_c <<= 2;
             }
-            if (FUN_004d14f0(param_1) != 0) {
+            if (FUN_004d14f0(team) != 0) {
                 local_18_c = local_18_c * 0x69;
                 local_7c_a = local_7c_a * 0x69;
                 local_20_c = local_20_c * 0x69;
@@ -119,52 +119,52 @@ void FUN_004c1e10(int param_1)
                 local_7c_a = (unsigned int)local_7c_a / 0x64;
                 local_20_c = (unsigned int)local_20_c / 0x64;
             }
-            local_14_c = teams[param_1].line_progress[local_d4_i] / 0xa * *(int *)((char *)&local_a4_i + local_d4_i * 4) + *(int *)((char *)&local_70_b + local_d4_i * 4);
+            local_14_c = teams[team].line_progress[a] / 0xa * *(int *)((char *)&local_a4_i + a * 4) + *(int *)((char *)&local_70_b + a * 4);
             *(unsigned int *)&local_14_c >>= 2;
-            local_74_b = teams[param_1].line_progress[local_d4_i];
-            while (teams[param_1].line_progress[local_d4_i] / 0xa * 0xa + 0xa > local_74_b) {
-                local_80_b = *(int *)((char *)&local_d0_i + local_74_b / 0xa * 4);
-                local_74_b += local_80_b;
-                local_24_c++;
-                if (local_24_c > 0xa) {
+            line_progress_n = teams[team].line_progress[a];
+            while (teams[team].line_progress[a] / 0xa * 0xa + 0xa > line_progress_n) {
+                local_80_b = *(int *)((char *)&local_d0_i + line_progress_n / 0xa * 4);
+                line_progress_n += local_80_b;
+                count_7++;
+                if (count_7 > 0xa) {
                     break;
                 }
             }
-            if (local_24_c != 0) {
-                local_14_c = local_14_c * local_24_c;
+            if (count_7 != 0) {
+                local_14_c = local_14_c * count_7;
             }
-            teams[param_1].line_needed[local_d4_i].design = local_14_c;
-            teams[param_1].line_needed[local_d4_i].engineering = local_14_c;
-            teams[param_1].line_needed[local_d4_i].mechanics = local_14_c;
-            if ((unsigned int)teams[param_1].line_done[local_d4_i].design < local_14_c) {
-                teams[param_1].line_done[local_d4_i].design += local_7c_a;
+            teams[team].line_needed[a].design = local_14_c;
+            teams[team].line_needed[a].engineering = local_14_c;
+            teams[team].line_needed[a].mechanics = local_14_c;
+            if ((unsigned int)teams[team].line_done[a].design < local_14_c) {
+                teams[team].line_done[a].design += local_7c_a;
             }
-            if ((unsigned int)teams[param_1].line_done[local_d4_i].design >= (unsigned int)local_14_c >> 1) {
-                if ((unsigned int)teams[param_1].line_done[local_d4_i].engineering < local_14_c) {
-                    teams[param_1].line_done[local_d4_i].engineering += local_18_c;
+            if ((unsigned int)teams[team].line_done[a].design >= (unsigned int)local_14_c >> 1) {
+                if ((unsigned int)teams[team].line_done[a].engineering < local_14_c) {
+                    teams[team].line_done[a].engineering += local_18_c;
                 }
-                if ((unsigned int)teams[param_1].line_done[local_d4_i].engineering >= (unsigned int)local_14_c >> 1) {
-                    if ((unsigned int)teams[param_1].line_done[local_d4_i].mechanics < (unsigned int)local_14_c >> 2) {
-                        teams[param_1].line_done[local_d4_i].mechanics += local_20_c;
+                if ((unsigned int)teams[team].line_done[a].engineering >= (unsigned int)local_14_c >> 1) {
+                    if ((unsigned int)teams[team].line_done[a].mechanics < (unsigned int)local_14_c >> 2) {
+                        teams[team].line_done[a].mechanics += local_20_c;
                     }
-                    if (((unsigned int)teams[param_1].line_done[local_d4_i].design < local_14_c || (unsigned int)teams[param_1].line_done[local_d4_i].engineering < local_14_c) && (unsigned int)teams[param_1].line_done[local_d4_i].mechanics >= (unsigned int)(local_14_c * 0x5a) / 0x190) {
-                        teams[param_1].line_done[local_d4_i].mechanics = (unsigned int)(local_14_c * 0x5a) / 0x190;
+                    if (((unsigned int)teams[team].line_done[a].design < local_14_c || (unsigned int)teams[team].line_done[a].engineering < local_14_c) && (unsigned int)teams[team].line_done[a].mechanics >= (unsigned int)(local_14_c * 0x5a) / 0x190) {
+                        teams[team].line_done[a].mechanics = (unsigned int)(local_14_c * 0x5a) / 0x190;
                     }
                 }
             }
             local_c_g = 0;
-            if ((unsigned int)teams[param_1].line_done[local_d4_i].design >= local_14_c) {
+            if ((unsigned int)teams[team].line_done[a].design >= local_14_c) {
                 local_c_g |= 1;
             }
             else {
                 local_c_g |= 2;
             }
-            if ((unsigned int)teams[param_1].line_done[local_d4_i].design >= (unsigned int)local_14_c >> 1) {
-                if ((unsigned int)teams[param_1].line_done[local_d4_i].engineering >= local_14_c) {
+            if ((unsigned int)teams[team].line_done[a].design >= (unsigned int)local_14_c >> 1) {
+                if ((unsigned int)teams[team].line_done[a].engineering >= local_14_c) {
                     local_c_g |= 4;
                 }
                 else {
-                    if ((unsigned int)teams[param_1].line_done[local_d4_i].engineering > 0) {
+                    if ((unsigned int)teams[team].line_done[a].engineering > 0) {
                         local_c_g |= 8;
                     }
                     else {
@@ -172,17 +172,17 @@ void FUN_004c1e10(int param_1)
                     }
                 }
             }
-            if ((unsigned int)teams[param_1].line_done[local_d4_i].design >= local_14_c && (unsigned int)teams[param_1].line_done[local_d4_i].engineering >= local_14_c && (unsigned int)teams[param_1].line_done[local_d4_i].mechanics >= (unsigned int)local_14_c >> 2) {
-                teams[param_1].line_progress[local_d4_i] = *(unsigned char *)((char *)&local_d0_i + teams[param_1].line_progress[local_d4_i] / 0xa * 4) + teams[param_1].line_progress[local_d4_i];
-                if (teams[param_1].line_progress[local_d4_i] / 0xa != *(int *)(local_4c_a + local_d4_i * 4)) {
+            if ((unsigned int)teams[team].line_done[a].design >= local_14_c && (unsigned int)teams[team].line_done[a].engineering >= local_14_c && (unsigned int)teams[team].line_done[a].mechanics >= (unsigned int)local_14_c >> 2) {
+                teams[team].line_progress[a] = *(unsigned char *)((char *)&local_d0_i + teams[team].line_progress[a] / 0xa * 4) + teams[team].line_progress[a];
+                if (teams[team].line_progress[a] / 0xa != *(int *)(local_4c_a + a * 4)) {
                     local_c_g |= 0x20;
-                    teams[param_1].line_done[local_d4_i].mechanics = 0;
-                    teams[param_1].line_done[local_d4_i].engineering = teams[param_1].line_done[local_d4_i].mechanics;
-                    teams[param_1].line_done[local_d4_i].design = teams[param_1].line_done[local_d4_i].engineering;
-                    if (teams[param_1].line_progress[local_d4_i] >= 0x64) {
-                        teams[param_1].line_share[0].line[local_d4_i] = 0;
-                        teams[param_1].line_share[1].line[local_d4_i] = 0;
-                        teams[param_1].line_share[2].line[local_d4_i] = 0;
+                    teams[team].line_done[a].mechanics = 0;
+                    teams[team].line_done[a].engineering = teams[team].line_done[a].mechanics;
+                    teams[team].line_done[a].design = teams[team].line_done[a].engineering;
+                    if (teams[team].line_progress[a] >= 0x64) {
+                        teams[team].line_share[0].line[a] = 0;
+                        teams[team].line_share[1].line[a] = 0;
+                        teams[team].line_share[2].line[a] = 0;
                     }
                 }
                 else {
@@ -190,7 +190,7 @@ void FUN_004c1e10(int param_1)
                 }
             }
             else {
-                if ((unsigned int)teams[param_1].line_done[local_d4_i].mechanics > 0) {
+                if ((unsigned int)teams[team].line_done[a].mechanics > 0) {
                     local_c_g |= 0x40;
                 }
             }
@@ -200,33 +200,33 @@ void FUN_004c1e10(int param_1)
                 local_e8_i = 0;
                 local_ec = 0;
                 local_e4_i = local_c_g;
-                if ((unsigned int)teams[param_1].line_done[local_d4_i].design < local_14_c) {
+                if ((unsigned int)teams[team].line_done[a].design < local_14_c) {
                     if (local_7c_a == 0) {
                         local_c_g |= 0x80;
                     }
                     else {
-                        local_e0_i = (unsigned int)(local_14_c - teams[param_1].line_done[local_d4_i].design) / local_10_g;
+                        local_e0_i = (unsigned int)(local_14_c - teams[team].line_done[a].design) / local_10_g;
                     }
                 }
-                if ((unsigned int)teams[param_1].line_done[local_d4_i].engineering < local_14_c) {
+                if ((unsigned int)teams[team].line_done[a].engineering < local_14_c) {
                     if (local_18_c == 0) {
                         local_c_g |= 0x100;
                     }
                     else {
-                        local_e8_i = (unsigned int)(local_14_c - teams[param_1].line_done[local_d4_i].engineering) / local_78_b;
+                        local_e8_i = (unsigned int)(local_14_c - teams[team].line_done[a].engineering) / local_78_b;
                     }
                 }
-                if ((unsigned int)teams[param_1].line_done[local_d4_i].mechanics < (unsigned int)local_14_c >> 2) {
+                if ((unsigned int)teams[team].line_done[a].mechanics < (unsigned int)local_14_c >> 2) {
                     if (local_20_c == 0) {
                         local_c_g |= 0x200;
                     }
                     else {
-                        local_ec = (unsigned int)(((unsigned int)local_14_c >> 2) - teams[param_1].line_done[local_d4_i].mechanics) / local_8;
+                        local_ec = (unsigned int)(((unsigned int)local_14_c >> 2) - teams[team].line_done[a].mechanics) / local_8;
                     }
                 }
                 if (local_c_g == local_e4_i) {
                     local_1c = (local_e8_i >> 1 > local_e0_i >> 1 ? local_e8_i >> 1 : local_e0_i >> 1) + (local_e8_i >> 1 > local_ec ? local_e8_i >> 1 : local_ec) + (local_e0_i >> 1);
-                    switch ((char)designers[find_designer(param_1)].ability) {
+                    switch ((char)designers[find_designer(team)].ability) {
                     case 0:
                     case 1:
                         local_1c = -3;
@@ -251,15 +251,15 @@ void FUN_004c1e10(int param_1)
                     }
                 }
             }
-            if (teams[param_1].line_progress[local_d4_i] > 0x64) {
-                teams[param_1].line_progress[local_d4_i] = 0x64;
+            if (teams[team].line_progress[a] > 0x64) {
+                teams[team].line_progress[a] = 0x64;
             }
-            if (teams[param_1].line_share[0].line[local_d4_i] != 0 || teams[param_1].line_share[1].line[local_d4_i] != 0 || teams[param_1].line_share[2].line[local_d4_i] != 0) {
-                send_mail(param_1, 0, 1, 0, local_d4_i, local_c_g, local_1c, teams[param_1].line_done[local_d4_i].design, teams[param_1].line_done[local_d4_i].engineering, teams[param_1].line_done[local_d4_i].mechanics, local_14_c, *(int *)((char *)&local_d0_i + teams[param_1].line_progress[local_d4_i] / 0xa * 4), -1);
+            if (teams[team].line_share[0].line[a] != 0 || teams[team].line_share[1].line[a] != 0 || teams[team].line_share[2].line[a] != 0) {
+                send_mail(team, 0, 1, 0, a, local_c_g, local_1c, teams[team].line_done[a].design, teams[team].line_done[a].engineering, teams[team].line_done[a].mechanics, local_14_c, *(int *)((char *)&local_d0_i + teams[team].line_progress[a] / 0xa * 4), -1);
             }
         }
-        if (teams[param_1].line_progress[local_d4_i] > 0x64) {
-            teams[param_1].line_progress[local_d4_i] = 0x64;
+        if (teams[team].line_progress[a] > 0x64) {
+            teams[team].line_progress[a] = 0x64;
         }
     }
 }

@@ -41,10 +41,10 @@ extern int focused_control;
 extern int pressed_key;
 extern int control_count;
 extern int active_control;
-unsigned int FUN_00407560(unsigned int param_1, unsigned int param_2);
+unsigned int FUN_00407560(unsigned int key, unsigned int param_2);
 int FUN_0040a750(void);
-int draw_control(int param_1, unsigned int param_2);
-int FUN_0044f460(int param_1, int param_2);
+int draw_control(int control, unsigned int flags);
+int FUN_0044f460(int control, int param_2);
 int FUN_00451550(void);
 int tolower();
 

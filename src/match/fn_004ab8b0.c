@@ -14,7 +14,7 @@ void FUN_004ab8b0(void)
 #pragma pack(push, 1)
     struct {
         int local_1c;
-        int local_18;
+        int i;
         char local_14[2];
         short local_12;
         int local_10;
@@ -25,7 +25,7 @@ void FUN_004ab8b0(void)
 #pragma pack(pop)
 
     _f.local_4 = (int)(DAT_006811a0 + 2);
-    for (_f.local_18 = 0; (*(short *)DAT_006811a0 + 0) > _f.local_18; _f.local_18++) {
+    for (_f.i = 0; (*(short *)DAT_006811a0 + 0) > _f.i; _f.i++) {
         _f.local_8 = *(short *)(_f.local_4);
         _f.local_c = *(short *)(_f.local_4 + 2);
         _f.local_10 = *(unsigned char *)(_f.local_c * 0x280 + _f.local_8 + DAT_0067d820);

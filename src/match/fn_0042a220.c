@@ -24,41 +24,41 @@ void FUN_0042a220(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
+        int text;
+        int title;
+        int label;
+        int label_2;
+        int title_2;
+        int count;
+        int driver;
         int local_4;
     } _f;
 #pragma pack(pop)
 
     LoadStringA(app_instance, 0x1914, (int)text_buffer, 0xff);
-    _f.local_10 = (int)text_buffer;
-    open_panel(_f.local_10, 0, 0, 1, (int)DAT_0042a450, (int)DAT_0042a9b0);
+    _f.title_2 = (int)text_buffer;
+    open_panel(_f.title_2, 0, 0, 1, (int)DAT_0042a450, (int)DAT_0042a9b0);
     LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-    _f.local_14 = (int)text_buffer;
-    add_panel_control(0, _f.local_14, 0, 0, 2, 0x6f, 1, 0, 0x4100);
+    _f.label_2 = (int)text_buffer;
+    add_panel_control(0, _f.label_2, 0, 0, 2, 0x6f, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x1ef1, (int)text_buffer, 0xff);
-    _f.local_18 = (int)text_buffer;
-    add_panel_control(0, _f.local_18, 0, 0, 2, 0x66, 2, 0, 0x5000);
-    _f.local_c = 0;
+    _f.label = (int)text_buffer;
+    add_panel_control(0, _f.label, 0, 0, 2, 0x66, 2, 0, 0x5000);
+    _f.count = 0;
     DAT_006b7580 = 2;
-    for (_f.local_8 = 0; _f.local_8 < 0x4e; _f.local_8++) {
-        _f.local_4 = (int)(&drivers[_f.local_8]);
-        if (driver_is_known(_f.local_8) == 0) {
-            add_panel_area(_f.local_8, _f.local_c % 4 * 0x96 + 0x2d, _f.local_c / 4 * 0x11 + 0x46, _f.local_c % 4 * 0x96 + 0xb9, _f.local_c / 4 * 0x11 + 0x56);
-            _f.local_c++;
+    for (_f.driver = 0; _f.driver < 0x4e; _f.driver++) {
+        _f.local_4 = (int)(&drivers[_f.driver]);
+        if (driver_is_known(_f.driver) == 0) {
+            add_panel_area(_f.driver, _f.count % 4 * 0x96 + 0x2d, _f.count / 4 * 0x11 + 0x46, _f.count % 4 * 0x96 + 0xb9, _f.count / 4 * 0x11 + 0x56);
+            _f.count++;
         }
     }
-    if (_f.local_c == 0) {
+    if (_f.count == 0) {
         LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-        _f.local_1c = (int)title_buffer;
+        _f.title = (int)title_buffer;
         LoadStringA(app_instance, 0x2739, (int)text_buffer, 0xff);
-        _f.local_20 = (int)text_buffer;
-        show_message(main_window, _f.local_20, _f.local_1c, 0);
+        _f.text = (int)text_buffer;
+        show_message(main_window, _f.text, _f.title, 0);
         close_panel(4);
         show_pick_driver_to_hire_panel();
     }

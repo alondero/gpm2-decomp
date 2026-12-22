@@ -6,15 +6,15 @@ extern int page_choice_3;
 extern short player_team;
 extern int page_subject;
 extern int panel_control;
-int close_panel(unsigned char param_1);
-unsigned int FUN_004523e0(int param_1, unsigned int param_2);
-int FUN_00452f10(unsigned int param_1, int param_2);
+int close_panel(unsigned char flags);
+unsigned int FUN_004523e0(int team, unsigned int engine);
+int FUN_00452f10(unsigned int engine, int redraw);
 int show_engine_reply_panel(void);
 int show_engine_terms_panel(void);
 
 void next_engine_panel_action(void)
 {
-    int iVar1;
+    int engine;
 
     switch (panel_control) {
     case 1:
@@ -32,9 +32,9 @@ void next_engine_panel_action(void)
         page_subject = DAT_0068040c;
         break;
     default:
-        iVar1 = page_subject;
+        engine = page_subject;
         page_subject = panel_control - 2;
-        FUN_00452f10(iVar1, 1);
+        FUN_00452f10(engine, 1);
         FUN_00452f10(page_subject, 1);
         break;
     }

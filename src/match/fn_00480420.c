@@ -20,11 +20,11 @@ extern unsigned int DAT_0071b634;
 extern unsigned int _DAT_0066d3b8;
 int show_race_page(void);
 int change_screen(code *param_1, int param_2);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int open_two_cars_page(void);
-int FUN_00531520(int param_1);
-int FUN_00531890(int param_1, unsigned int param_2);
-int set_window_title(int param_1);
+int FUN_00531520(int record);
+int FUN_00531890(int param_1, unsigned int target);
+int set_window_title(int mode);
 
 void open_race_page(void)
 {

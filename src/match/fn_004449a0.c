@@ -3,13 +3,13 @@
 
 #include "team.h"
 
-int FUN_004449a0(int param_1)
+int FUN_004449a0(int team)
 {
     do {
-        param_1 = param_1 + 1;
-        if (teams[param_1].control == 1) {
-            return param_1;
+        team = team + 1;
+        if (teams[team].control == 1) {
+            return team;
         }
-    } while (param_1 < 0xd);
+    } while (team < 0xd);
     return 0;
 }

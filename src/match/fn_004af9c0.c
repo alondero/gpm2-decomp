@@ -52,59 +52,59 @@ int FUN_00430c60(void);
 int memset();
 int strcpy();
 
-unsigned int FUN_004af9c0(HFILE param_1)
+unsigned int FUN_004af9c0(HFILE file)
 {
-    unsigned char local_10 [4];
-    int local_c;
-    short local_8 [2];
+    unsigned char this_buffer [4];
+    int team;
+    short buffer [2];
 
-    _lread(param_1, local_10, 2);
-    _lread(param_1, local_8, 2);
-    _lread(param_1, &DAT_00716118, 0x132);
-    _lread(param_1, &DAT_0069ced0, 0x60);
-    _lread(param_1, &player_team, 2);
-    _lread(param_1, &DAT_005b0af0, 0x14);
-    _lread(param_1, &DAT_006b2e30, 0x2a4);
-    _lread(param_1, chassis[0], 0x17a0);
-    _lread(param_1, &DAT_006bec10, 0xb4);
-    _lread(param_1, &DAT_006be750, 0xb4);
-    _lread(param_1, &DAT_006dfa30, 0xd8);
-    _lread(param_1, &DAT_006b2cd0, 0x154);
-    _lread(param_1, current_track.name, 0x94);
-    _lread(param_1, tracks[0].name, 0xb90);
-    _lread(param_1, session_track.name, 0x94);
-    _lread(param_1, &race_index, 2);
-    _lread(param_1, &season_number, 1);
-    _lread(param_1, &mail_count, 0x1a);
-    _lread(param_1, mail[0], 0x954c);
-    _lread(param_1, &DAT_0071ac6c, 1);
-    _lread(param_1, &DAT_005b7980, 0x69);
-    _lread(param_1, &DAT_006e8b10, 0xb4);
-    _lread(param_1, &race_results[0], 0x222);
-    _lread(param_1, &DAT_0066d3c0, 6);
-    _lread(param_1, &DAT_006514e0, 0xb6);
-    _lread(param_1, &latest_news, 0x3662);
-    _lread(param_1, &race_news, 0x3662);
-    _lread(param_1, &DAT_005bb150, 0x3662);
-    _lread(param_1, &DAT_0066e540, 0xa488);
-    _lread(param_1, &DAT_00662c80, 0xa488);
-    _lread(param_1, &DAT_0067d9d0, 0x126);
-    _lread(param_1, &car_incident, 0x27);
-    _lread(param_1, &race_finishers[0], 0x30e);
-    if (local_8[0] >= 3) {
-        _lread(param_1, &DAT_00661110, 0x27);
+    _lread(file, this_buffer, 2);
+    _lread(file, buffer, 2);
+    _lread(file, &DAT_00716118, 0x132);
+    _lread(file, &DAT_0069ced0, 0x60);
+    _lread(file, &player_team, 2);
+    _lread(file, &DAT_005b0af0, 0x14);
+    _lread(file, &DAT_006b2e30, 0x2a4);
+    _lread(file, chassis[0], 0x17a0);
+    _lread(file, &DAT_006bec10, 0xb4);
+    _lread(file, &DAT_006be750, 0xb4);
+    _lread(file, &DAT_006dfa30, 0xd8);
+    _lread(file, &DAT_006b2cd0, 0x154);
+    _lread(file, current_track.name, 0x94);
+    _lread(file, tracks[0].name, 0xb90);
+    _lread(file, session_track.name, 0x94);
+    _lread(file, &race_index, 2);
+    _lread(file, &season_number, 1);
+    _lread(file, &mail_count, 0x1a);
+    _lread(file, mail[0], 0x954c);
+    _lread(file, &DAT_0071ac6c, 1);
+    _lread(file, &DAT_005b7980, 0x69);
+    _lread(file, &DAT_006e8b10, 0xb4);
+    _lread(file, &race_results[0], 0x222);
+    _lread(file, &DAT_0066d3c0, 6);
+    _lread(file, &DAT_006514e0, 0xb6);
+    _lread(file, &latest_news, 0x3662);
+    _lread(file, &race_news, 0x3662);
+    _lread(file, &DAT_005bb150, 0x3662);
+    _lread(file, &DAT_0066e540, 0xa488);
+    _lread(file, &DAT_00662c80, 0xa488);
+    _lread(file, &DAT_0067d9d0, 0x126);
+    _lread(file, &car_incident, 0x27);
+    _lread(file, &race_finishers[0], 0x30e);
+    if (buffer[0] >= 3) {
+        _lread(file, &DAT_00661110, 0x27);
     }
     else {
         memset(&DAT_00661110, 0, 0x27);
     }
-    _lread(param_1, &session_type, 1);
+    _lread(file, &session_type, 1);
     current_track = tracks[(short)(&season_tracks)[race_index]];
     DAT_0054df34 = (int)two_cars_view_on;
     FUN_00430c60();
     if (network_mode != 0) {
-        for (local_c = 0; local_c < (&network_players)[0]; local_c = 1 + local_c) {
-            strcpy((&link_players + local_c * 0x22) + 4,
-                &team_names + (unsigned int)teams[local_c].name * 0x14);
+        for (team = 0; team < (&network_players)[0]; team = 1 + team) {
+            strcpy((&link_players + team * 0x22) + 4,
+                &team_names + (unsigned int)teams[team].name * 0x14);
         }
     }
     return 1;

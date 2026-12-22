@@ -22,14 +22,14 @@ extern unsigned int active_control;
 extern unsigned char DAT_0071b1a0;
 extern unsigned char DAT_0071b1a4;
 extern unsigned char DAT_0071b1a8;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
-int FUN_004111c0(int param_1, int param_2);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
+int FUN_004111c0(int team, int param_2);
 int restore_screen(void);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_control(int param_1, unsigned int param_2);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int restore_area(int x, int y, int width, int height);
 int sprintf();
 
 void FUN_004ecb70(void)

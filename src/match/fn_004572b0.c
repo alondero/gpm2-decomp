@@ -37,21 +37,21 @@ extern char DAT_007178dc;
 extern char DAT_007178e0;
 int no_key_action(void);
 int ignore_key(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page_busy(unsigned int param_1);
-int dim_control(int param_1, int param_2);
-int disable_control(int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page_busy(unsigned int flags);
+int dim_control(int control, int redraw);
+int disable_control(int control);
 int add_icon_bar(void);
 int draw_externals_page(void);
 int externals_page_action(void);
-int show_advice_panel(int param_1);
+int show_advice_panel(int advice);
 
 void show_externals_page(void)
 {
-    unsigned int iVar1;
+    unsigned int label;
 
-    int local_8;
+    int control;
 
     control_pictures = page_button_pictures;
     if ((page_context == 5) || (page_context == 7)) {
@@ -67,8 +67,8 @@ void show_externals_page(void)
     else {
         add_control(0, &DAT_00717898, 0x23a, 0x167, 0, 0x6c, 0, 0xfffffff5, 0);
         LoadStringA(app_instance, 0x19e7, &text_buffer, 0xff);
-        iVar1 = (int)&text_buffer;
-        add_control(0, iVar1, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
+        label = (int)&text_buffer;
+        add_control(0, label, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
         disable_control(-1 + control_count);
     }
     if ((page_context == 5) || (page_context == 7)) {
@@ -110,8 +110,8 @@ void show_externals_page(void)
         add_control(0, &DAT_007178e0, 0x23a, 0x103, 4, 0x6e, 0, 0xfffffff3, 0);
     }
     if (page_context == 6) {
-        for (local_8 = 5; local_8 < control_count + 0; local_8 = local_8 + 1) {
-            disable_control(local_8);
+        for (control = 5; control < control_count + 0; control = control + 1) {
+            disable_control(control);
         }
     }
     else if ((page_context == 5) || (page_context == 7)) {

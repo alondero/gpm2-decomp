@@ -3,8 +3,8 @@
 
 extern char DAT_0069f3e0[];
 
-int FUN_00411200(int param_1, int param_2, int param_3)
+int FUN_00411200(int team, int season, int points)
 {
-    *(short *)&DAT_0069f3e0[param_1 * 3704 + param_2 * 28] = param_3;
-    return param_3;
+    *(short *)&DAT_0069f3e0[team * 3704 + season * 28] = points;
+    return points;
 }

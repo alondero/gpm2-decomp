@@ -9,15 +9,15 @@ extern Team4ab760 DAT_0069eb30[];
 
 int FUN_004ab760()
 {
-    int pp;
-    int mm;
+    int count;
+    int i;
 
-    mm = 0;
-    pp = 0;
-    for (; mm < 13; mm++) {
-        if (DAT_0069eb30[mm].control_000b == 0) {
-            pp++;
+    i = 0;
+    count = 0;
+    for (; i < 13; i++) {
+        if (DAT_0069eb30[i].control_000b == 0) {
+            count++;
         }
     }
-    return pp;
+    return count;
 }

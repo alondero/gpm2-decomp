@@ -7,11 +7,11 @@ extern unsigned char DAT_006b472c;
 void FUN_00445380(int param_1)
 {
     struct frame {
-        int local_e4;
+        int i;
         unsigned short local_e0 [110];
     } f;
 
-    f.local_e4 = 0;
+    f.i = 0;
     f.local_e0[0] = 0x1ea;
     f.local_e0[1] = 0x98;
     f.local_e0[2] = 0x235;
@@ -122,8 +122,8 @@ void FUN_00445380(int param_1)
     f.local_e0[0x6b] = 0xe6;
     f.local_e0[0x6c] = 7;
     f.local_e0[0x6d] = 0x82;
-    for (; f.local_e4 < 0xb; f.local_e4 = f.local_e4 + 1) {
-        *(unsigned short *)(&DAT_006b4710 + f.local_e4 * 2) = *(unsigned short *)((int)f.local_e0 + param_1 * 0x2c + f.local_e4 * 4);
-        *(unsigned short *)(&DAT_006b472c + f.local_e4 * 2) = *(unsigned short *)((int)f.local_e0 + param_1 * 0x2c + f.local_e4 * 4 + 2);
+    for (; f.i < 0xb; f.i = f.i + 1) {
+        *(unsigned short *)(&DAT_006b4710 + f.i * 2) = *(unsigned short *)((int)f.local_e0 + param_1 * 0x2c + f.i * 4);
+        *(unsigned short *)(&DAT_006b472c + f.i * 2) = *(unsigned short *)((int)f.local_e0 + param_1 * 0x2c + f.i * 4 + 2);
     }
 }

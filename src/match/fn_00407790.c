@@ -3,7 +3,7 @@
 
 int start_timer();
 
-void start_page_timer(int a1, int a2)
+void start_page_timer(int callback, int rate)
 {
-    start_timer(a1, a2, 0);
+    start_timer(callback, rate, 0);
 }

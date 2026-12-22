@@ -9,16 +9,16 @@ extern short car_count;
 extern int panel_control;
 extern int active_control;
 extern int _DAT_00645fcc;
-int close_panel(unsigned char param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int close_panel(unsigned char flags);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int FUN_00485500(void);
-int show_car_details_panel(unsigned int param_1);
-unsigned int FUN_00485fc0(int param_1);
-int redraw_window(int param_1);
-int find_window(int param_1);
-int push_window(int param_1);
+int show_car_details_panel(unsigned int car);
+unsigned int FUN_00485fc0(int car);
+int redraw_window(int window);
+int find_window(int kind);
+int push_window(int window);
 int pop_window(void);
-int car_number(int param_1);
+int car_number(int car);
 
 void car_details_panel_action(void)
 {

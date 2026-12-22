@@ -5,14 +5,14 @@
 
 void FUN_004724d0(void)
 {
-    int local_8;
+    int team;
 
-    for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        teams[local_8].insurance_premium[0] = 0;
-        teams[local_8].insurance_premium[1] = 0;
-        teams[local_8].insurance_premium[2] = 0;
-        teams[local_8].insurance_policy[0] = 1;
-        teams[local_8].insurance_policy[1] = 1;
-        teams[local_8].insurance_policy[2] = 1;
+    for (team = 0; team < 0xd; team = team + 1) {
+        teams[team].insurance_premium[0] = 0;
+        teams[team].insurance_premium[1] = 0;
+        teams[team].insurance_premium[2] = 0;
+        teams[team].insurance_policy[0] = 1;
+        teams[team].insurance_policy[1] = 1;
+        teams[team].insurance_policy[2] = 1;
     }
 }

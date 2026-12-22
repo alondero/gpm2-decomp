@@ -11,7 +11,7 @@ int draw_two_cars_page();
 void close_notice();
 int open_notice();
 
-int show_notice(int param_1, int param_2, int param_3)
+int show_notice(int text, int param_2, int param_3)
 {
     close_notice();
     if (ui_mode == 0xa) {
@@ -24,5 +24,5 @@ int show_notice(int param_1, int param_2, int param_3)
             return 0;
         }
     }
-    open_notice(param_1, param_2, param_3);
+    open_notice(text, param_2, param_3);
 }

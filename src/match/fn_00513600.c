@@ -14,14 +14,14 @@ int next_running_seat();
 int team_car();
 void FUN_00489940();
 
-void FUN_00513600(int param_1, int param_2, int param_3)
+void FUN_00513600(int team, int seat, int param_3)
 {
-    page_choice_1 = param_1;
-    page_choice_2 = next_running_seat(param_1, param_2);
-    page_choice_3 = team_car(param_2, param_1);
+    page_choice_1 = team;
+    page_choice_2 = next_running_seat(team, seat);
+    page_choice_3 = team_car(seat, team);
     FUN_00489940(page_choice_3);
-    DAT_0054dfcc = param_1;
-    DAT_0054dfc4 = param_2;
+    DAT_0054dfcc = team;
+    DAT_0054dfc4 = seat;
     DAT_0054dfc0 = param_3;
     DAT_0054dfa4 = cars[page_choice_3].tyre_set;
 }

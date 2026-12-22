@@ -22,15 +22,15 @@ extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
 extern unsigned int active_control;
 extern unsigned char DAT_0071be7c;
-unsigned char * driver_name(int param_1);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
-int upper_case(unsigned char *param_1);
+unsigned char * driver_name(int driver);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
+int upper_case(unsigned char *text);
 int restore_screen(void);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_control(int param_1, unsigned int param_2);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
-char * last_name(char *param_1);
+char * last_name(char *name);
 int strcpy();
 
 void FUN_0051bd80(void)

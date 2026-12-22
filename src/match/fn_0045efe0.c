@@ -15,22 +15,22 @@ extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-int close_panel(unsigned char param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page_busy(unsigned int param_1);
-int shade_control(int param_1, int param_2);
-int enable_control(int param_1, int param_2);
+int close_panel(unsigned char flags);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page_busy(unsigned int flags);
+int shade_control(int control, int redraw);
+int enable_control(int control, int redraw);
 int FUN_00453a20(void);
 int FUN_00453b20(void);
 int draw_internals_page(void);
 int draw_externals_page(void);
-int FUN_0045ee00(int param_1, int param_2);
+int FUN_0045ee00(int param_1, int redraw);
 
 void other_car_designs_panel_action(void)
 {
     struct {
-        int ss;
-        int ff;
+        int text;
+        int title;
         int previous;
     } frame;
 
@@ -42,10 +42,10 @@ void other_car_designs_panel_action(void)
     case 0:
         if (teams[panel_controls[page_choice_1 + 2].value].control == 2) {
             LoadStringA(app_instance, 0x1ac5, &title_buffer, 0xff);
-            frame.ff = (int)&title_buffer;
+            frame.title = (int)&title_buffer;
             LoadStringA(app_instance, 0x8ac, &text_buffer, 0xff);
-            frame.ss = (int)&text_buffer;
-            show_message(main_window, frame.ss, frame.ff, 0);
+            frame.text = (int)&text_buffer;
+            show_message(main_window, frame.text, frame.title, 0);
         }
         else {
             page_choice_1 = panel_controls[page_choice_1 + 2].value;

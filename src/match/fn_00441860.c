@@ -14,20 +14,20 @@ extern int panel_x;
 extern int app_instance;
 extern int panel_width;
 extern int _DAT_00697430;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
+int show_panel(unsigned char flags);
 int draw_quality_ratings_panel(void);
 int quality_ratings_panel_action(void);
-int add_customise_buttons(unsigned char param_1);
+int add_customise_buttons(unsigned char buttons);
 
 void show_quality_ratings_panel(void)
 {
-    int iVar1;
+    int title;
 
-    int local_8;
+    int value_2;
 
-    local_8 = 0;
+    value_2 = 0;
     switch(page_choice_2) {
     case 1:
         _DAT_00697430 = (int)(char)designers[page_choice_3].ability;
@@ -46,14 +46,14 @@ void show_quality_ratings_panel(void)
         break;
     }
     LoadStringA(app_instance, 0x1202, &text_buffer, 0xff);
-    iVar1 = (int)&text_buffer;
-    open_panel(iVar1, 0x120, 0x120, 8, draw_quality_ratings_panel, quality_ratings_panel_action);
+    title = (int)&text_buffer;
+    open_panel(title, 0x120, 0x120, 8, draw_quality_ratings_panel, quality_ratings_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);
-    for (; local_8 < 10; local_8 = local_8 + 1) {
-        add_panel_area(local_8, panel_x + 0x12, local_8 * 0x12 + 100,
-            (&panel_x)[0] + panel_width - 0x12, local_8 * 0x12 + 0x76);
+    for (; value_2 < 10; value_2 = value_2 + 1) {
+        add_panel_area(value_2, panel_x + 0x12, value_2 * 0x12 + 100,
+            (&panel_x)[0] + panel_width - 0x12, value_2 * 0x12 + 0x76);
     }
     show_panel(0);
 }

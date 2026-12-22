@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00478e80.
 
+#include "control.h"
 #include "team.h"
 
-extern char DAT_00692f74[];
 extern int page_choice_2;
 extern char DAT_0069eea0[];
 extern char unsaved_changes;
@@ -21,18 +21,18 @@ extern int FUN_00450770();
 extern int icon_bar_action();
 extern int FUN_00475ec0();
 extern int FUN_00476390();
-extern int FUN_00476ab0();
+extern int unshared_line_percent();
 extern int show_research_projects_page();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void research_project_page_action(void)
 {
-    int local_3c_p;
-    int local_38_b;
-    int local_34_b;
-    int local_30_b;
-    int local_2c_p;
-    int local_28_b;
+    int the_text;
+    int title_7;
+    int text_2;
+    int title;
+    int text;
+    int the_title;
     int local_24_b;
     int local_20_b;
     int local_1c_a;
@@ -41,7 +41,7 @@ void research_project_page_action(void)
     int local_10_f;
     int local_c_g;
     int local_8;
-    int local_4_l;
+    int role_j;
 
     switch (active_control) {
     case 0:
@@ -72,19 +72,19 @@ void research_project_page_action(void)
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
             FUN_00450770();
             LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-            local_28_b = (int)title_buffer;
+            the_title = (int)title_buffer;
             LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-            local_2c_p = (int)text_buffer;
-            show_message(main_window, local_2c_p, local_28_b, 0);
+            text = (int)text_buffer;
+            show_message(main_window, text, the_title, 0);
         }
         else {
-            local_4_l = (active_control - 4) / 3;
-            if (*(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + local_4_l * 0x18) < 0x64 && FUN_00476ab0(player_team, local_4_l) > 0) {
-                (teams[player_team].line_share[local_4_l].line[page_choice_2])++;
+            role_j = (active_control - 4) / 3;
+            if (*(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18) < 0x64 && unshared_line_percent(player_team, role_j) > 0) {
+                (teams[player_team].line_share[role_j].line[page_choice_2])++;
             }
             unsaved_changes = 1;
-            FUN_00475ec0(page_choice_2, local_4_l, 2);
-            FUN_00476390(local_4_l, 1);
+            FUN_00475ec0(page_choice_2, role_j, 2);
+            FUN_00476390(role_j, 1);
         }
         return;
     case 5:
@@ -93,19 +93,19 @@ void research_project_page_action(void)
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
             FUN_00450770();
             LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-            local_30_b = (int)title_buffer;
+            title = (int)title_buffer;
             LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-            local_34_b = (int)text_buffer;
-            show_message(main_window, local_34_b, local_30_b, 0);
+            text_2 = (int)text_buffer;
+            show_message(main_window, text_2, title, 0);
         }
         else {
-            local_4_l = (active_control - 5) / 3;
-            if (*(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + local_4_l * 0x18) > 0) {
-                (teams[player_team].line_share[local_4_l].line[page_choice_2])--;
+            role_j = (active_control - 5) / 3;
+            if (*(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18) > 0) {
+                (teams[player_team].line_share[role_j].line[page_choice_2])--;
             }
             unsaved_changes = 1;
-            FUN_00475ec0(page_choice_2, local_4_l, 2);
-            FUN_00476390(local_4_l, 1);
+            FUN_00475ec0(page_choice_2, role_j, 2);
+            FUN_00476390(role_j, 1);
         }
         return;
     case 6:
@@ -114,16 +114,16 @@ void research_project_page_action(void)
         if (teams[player_team].line_progress[page_choice_2] == 0x64) {
             FUN_00450770();
             LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-            local_38_b = (int)title_buffer;
+            title_7 = (int)title_buffer;
             LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-            local_3c_p = (int)text_buffer;
-            show_message(main_window, local_3c_p, local_38_b, 0);
+            the_text = (int)text_buffer;
+            show_message(main_window, the_text, title_7, 0);
             return;
         }
-        local_4_l = (active_control - 6) / 3;
-        local_1c_a = mouse_x - (*(int *)(DAT_00692f74 + (active_control << 6)) + 4);
-        local_14_b = FUN_00476ab0(player_team, local_4_l);
-        local_10_f = *(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + local_4_l * 0x18);
+        role_j = (active_control - 6) / 3;
+        local_1c_a = mouse_x - (page_controls[active_control].left + 4);
+        local_14_b = unshared_line_percent(player_team, role_j);
+        local_10_f = *(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18);
         local_18_b = (active_control - 6) / 3;
         local_c_g = 0x82;
         local_8 = local_18_b * 0x14 + 0x82;
@@ -131,9 +131,9 @@ void research_project_page_action(void)
         if (local_1c_a - local_10_f > local_14_b) {
             local_1c_a = local_10_f + local_14_b;
         }
-        *(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + local_4_l * 0x18) = local_1c_a;
-        FUN_00475ec0(page_choice_2, local_4_l, 2);
-        FUN_00476390(local_4_l, 1);
+        *(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18) = local_1c_a;
+        FUN_00475ec0(page_choice_2, role_j, 2);
+        FUN_00476390(role_j, 1);
         unsaved_changes = 1;
         return;
         break;

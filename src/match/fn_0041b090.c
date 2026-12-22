@@ -33,25 +33,25 @@ int FUN_0041b640(void);
 int draw_staff_page(void);
 int staff_page_action(void);
 int FUN_0041e2a0(void);
-int FUN_0041e790(unsigned int param_1, int param_2, int param_3);
-int find_designer(int param_1);
-int find_engineer(int param_1);
-int find_mechanic(int param_1);
-int find_commercial_manager(int param_1);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
+int FUN_0041e790(unsigned int param_1, int person, int param_3);
+int find_designer(int team);
+int find_engineer(int team);
+int find_mechanic(int team);
+int find_commercial_manager(int team);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
 int add_icon_bar(void);
-int add_text_field(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int sprintf();
 
 void show_staff_page(void)
 {
-    int local_a0;
-    char local_9c [152];
+    int i;
+    char text [152];
 
-    local_a0 = 0;
+    i = 0;
     FUN_0041e2a0();
     switch(staff_kind) {
     case 4:
@@ -69,31 +69,31 @@ void show_staff_page(void)
     }
     FUN_0041e790((int)staff_kind, page_subject, 1);
     open_page(draw_staff_page, staff_page_action, ignore_key);
-    for (; local_a0 < 5; local_a0 = local_a0 + 1) {
+    for (; i < 5; i = i + 1) {
         switch(staff_kind) {
         case 4:
-            sprintf(local_9c, &DAT_00715d84,
-                *(unsigned int *)(&DAT_006b3d56 + (4 - local_a0) * 4 + page_subject * 0x4c));
-            add_text_field(0xe1, local_a0 * 0x14 + 0x110, 0x11b, local_a0 * 0x14 + 0x11e,
-                local_a0 * 0x14 + 0x112, 6, local_9c, 0x80);
+            sprintf(text, &DAT_00715d84,
+                *(unsigned int *)(&DAT_006b3d56 + (4 - i) * 4 + page_subject * 0x4c));
+            add_text_field(0xe1, i * 0x14 + 0x110, 0x11b, i * 0x14 + 0x11e,
+                i * 0x14 + 0x112, 6, text, 0x80);
             break;
         case 5:
-            sprintf(local_9c, &DAT_00715d88,
-                *(unsigned int *)(&DAT_006ac506 + (4 - local_a0) * 4 + page_subject * 0x4c));
-            add_text_field(0xe1, local_a0 * 0x14 + 0x110, 0x11b, local_a0 * 0x14 + 0x11e,
-                local_a0 * 0x14 + 0x112, 6, local_9c, 0x80);
+            sprintf(text, &DAT_00715d88,
+                *(unsigned int *)(&DAT_006ac506 + (4 - i) * 4 + page_subject * 0x4c));
+            add_text_field(0xe1, i * 0x14 + 0x110, 0x11b, i * 0x14 + 0x11e,
+                i * 0x14 + 0x112, 6, text, 0x80);
             break;
         case 6:
-            sprintf(local_9c, &DAT_00715d8c,
-                *(unsigned int *)(&DAT_006ad176 + (4 - local_a0) * 4 + page_subject * 0x4c));
-            add_text_field(0xe1, local_a0 * 0x14 + 0x110, 0x11b, local_a0 * 0x14 + 0x11e,
-                local_a0 * 0x14 + 0x112, 6, local_9c, 0x80);
+            sprintf(text, &DAT_00715d8c,
+                *(unsigned int *)(&DAT_006ad176 + (4 - i) * 4 + page_subject * 0x4c));
+            add_text_field(0xe1, i * 0x14 + 0x110, 0x11b, i * 0x14 + 0x11e,
+                i * 0x14 + 0x112, 6, text, 0x80);
             break;
         case 7:
-            sprintf(local_9c, &DAT_00715d90,
-                *(unsigned int *)(&DAT_0069d268 + (4 - local_a0) * 4 + page_subject * 0x4e));
-            add_text_field(0xe1, local_a0 * 0x14 + 0x110, 0x11b, local_a0 * 0x14 + 0x11e,
-                local_a0 * 0x14 + 0x112, 6, local_9c, 0x80);
+            sprintf(text, &DAT_00715d90,
+                *(unsigned int *)(&DAT_0069d268 + (4 - i) * 4 + page_subject * 0x4e));
+            add_text_field(0xe1, i * 0x14 + 0x110, 0x11b, i * 0x14 + 0x11e,
+                i * 0x14 + 0x112, 6, text, 0x80);
             break;
         }
         disable_control(control_count - 1);

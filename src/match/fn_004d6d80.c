@@ -6,7 +6,7 @@ extern unsigned int DAT_005c9490;
 extern unsigned char DAT_005c94a0;
 extern unsigned char DAT_005c94a4;
 extern unsigned char DAT_005c94a8;
-int show_page(unsigned int param_1);
+int show_page(unsigned int flags);
 int FUN_004d6240(void);
 int FUN_004d6b20(int param_1);
 int rand();

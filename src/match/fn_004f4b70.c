@@ -3,15 +3,15 @@
 
 #include "window.h"
 
-int close_window(int param_1);
+int close_window(int window);
 
-void FUN_004f4b70(int param_1)
+void FUN_004f4b70(int kind)
 {
-    int local_8;
+    int window;
 
-    for (local_8 = 0; local_8 < 7; local_8 = local_8 + 1) {
-        if (windows[local_8].kind == param_1) {
-            close_window(local_8);
+    for (window = 0; window < 7; window = window + 1) {
+        if (windows[window].kind == kind) {
+            close_window(window);
         }
     }
 }

@@ -9,18 +9,18 @@ int rand();
 void FUN_0042be60(void)
 {
     struct {
-        int local_10;
-        int uVar1;
-        int local_8;
+        int i;
+        int experience;
+        int j;
     } s;
 
-    for (s.local_10 = 0; s.local_10 < 0x1e; s.local_10 = s.local_10 + 1) {
-        if (drivers[s.local_10 + 48].races == 0) {
-            s.uVar1 = (int)(char)drivers[s.local_10 + 48].experience;
-            for (s.local_8 = 0; s.local_8 < 0xc; s.local_8 = s.local_8 + 1) {
-                (&DAT_006adb2b)[s.local_8 + (s.local_10 + 0x30) * 0xae] = (char)((rand() << 2) / 0x7fff);
+    for (s.i = 0; s.i < 0x1e; s.i = s.i + 1) {
+        if (drivers[s.i + 48].races == 0) {
+            s.experience = (int)(char)drivers[s.i + 48].experience;
+            for (s.j = 0; s.j < 0xc; s.j = s.j + 1) {
+                (&DAT_006adb2b)[s.j + (s.i + 0x30) * 0xae] = (char)((rand() << 2) / 0x7fff);
             }
-            drivers[s.local_10 + 48].experience = s.uVar1;
+            drivers[s.i + 48].experience = s.experience;
         }
     }
 }

@@ -10,12 +10,12 @@
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
-int redraw_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
+int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int sprintf();
 
-void FUN_00462c10(unsigned int param_1)
+void FUN_00462c10(unsigned int redraw)
 {
     struct {
         int address;
@@ -29,7 +29,7 @@ void FUN_00462c10(unsigned int param_1)
     local_6c.address = (int)&text_buffer;
     sprintf(local_6c.buffer, local_6c.address, 100 - local_6c.value, local_6c.value);
     redraw_text(local_6c.buffer, 0x14, 0x69, 200, 0);
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0x14, 0x69, 200, 0x29);
     }
 }

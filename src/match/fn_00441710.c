@@ -3,13 +3,13 @@
 
 #include "staff.h"
 
-int find_mechanic(int param_1)
+int find_mechanic(int team)
 {
-    int local_8;
+    int mechanic;
 
-    for (local_8 = 0; local_8 < 0x20; local_8++) {
-        if ((char)mechanics[local_8].team == param_1) {
-            return local_8;
+    for (mechanic = 0; mechanic < 0x20; mechanic++) {
+        if ((char)mechanics[mechanic].team == team) {
+            return mechanic;
         }
     }
     return 0xe;

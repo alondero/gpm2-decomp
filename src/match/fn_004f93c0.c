@@ -16,7 +16,7 @@ extern char s_X_Y____d__d_0071b558[];
 int sprintf();
 int strlen();
 
-void FUN_004f93c0(HDC param_1)
+void FUN_004f93c0(HDC dc)
 {
     struct {
         TEXTMETRICA metrics;
@@ -28,10 +28,10 @@ void FUN_004f93c0(HDC param_1)
     if ((DAT_0058aa20 & 0x20) == 0x20) {
         GetClientRect(DAT_0058aa38, &frame.client);
         GetWindowRect(DAT_0058aa38, &frame.window);
-        GetTextMetricsA(param_1, &frame.metrics);
+        GetTextMetricsA(dc, &frame.metrics);
         sprintf(frame.text, s_X_Y____d__d_0071b558, DAT_0058aa44 - frame.window.left, DAT_0058aa48 - frame.window.top);
-        SetBkColor(param_1, 0xaaaaaa);
+        SetBkColor(dc, 0xaaaaaa);
         frame.client.top = frame.client.bottom - (frame.metrics.tmHeight + 1);
-        ExtTextOutA(param_1, 2, frame.client.top, 2, &frame.client, frame.text, strlen(frame.text), 0);
+        ExtTextOutA(dc, 2, frame.client.top, 2, &frame.client, frame.text, strlen(frame.text), 0);
     }
 }

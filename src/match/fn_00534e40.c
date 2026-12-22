@@ -4,9 +4,9 @@
 extern int DAT_0071c7fc;
 int free();
 
-void FUN_00534e40(int *param_1)
+void release(int *pointer)
 {
-    free(*param_1);
-    *param_1 = 0;
+    free(*pointer);
+    *pointer = 0;
     DAT_0071c7fc--;
 }

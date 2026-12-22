@@ -6,7 +6,7 @@
 extern char driver_names[];
 extern char DAT_006b3940[];
 
-int driver_name(int param_1)
+int driver_name(int driver)
 {
 #pragma pack(push, 1)
     struct {
@@ -15,7 +15,7 @@ int driver_name(int param_1)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = drivers[param_1].id;
+    _f.local_4 = drivers[driver].id;
     if (_f.local_4 < 0) {
         _f.local_4 = -_f.local_4;
         _f.local_4--;

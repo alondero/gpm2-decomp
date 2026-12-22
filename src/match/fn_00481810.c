@@ -7,15 +7,15 @@ extern unsigned int network_mode;
 extern unsigned char DAT_0064604e;
 extern unsigned char session_type;
 extern unsigned int main_window;
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int find_control(int param_1);
-int disable_control(int param_1);
-int enable_control(int param_1, int param_2);
-int draw_race_buttons(unsigned int param_1, int param_2);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
-int store_window(int param_1, unsigned int param_2);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int find_control(int value);
+int disable_control(int control);
+int enable_control(int control, int redraw);
+int draw_race_buttons(unsigned int param_1, int redraw);
+int restore_area(int x, int y, int width, int height);
+int store_window(int window, unsigned int handle);
 
-void FUN_00481810(int param_1)
+void FUN_00481810(int redraw)
 {
     int local_2dc [152];
     int local_7c [30];
@@ -201,7 +201,7 @@ void FUN_00481810(int param_1)
     local_2dc[0x95] = 2;
     local_2dc[0x96] = 2;
     local_2dc[0x97] = find_control(0x46) + 1;
-    if (param_1 != 0) {
+    if (redraw != 0) {
         restore_area(page_controls[local_2dc[0x97]].left,
             page_controls[local_2dc[0x97]].top, 0x96, 0x1c);
     }
@@ -220,7 +220,7 @@ void FUN_00481810(int param_1)
                 }
                 page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_2dc[0x6a])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                enable_control(local_2dc[0x97], param_1);
+                enable_control(local_2dc[0x97], redraw);
             }
         }
         else {
@@ -241,7 +241,7 @@ void FUN_00481810(int param_1)
                         page_controls[local_2dc[0x97]].pressed_picture =
                             page_controls[local_2dc[0x97]].picture - 1;
                     }
-                    enable_control(local_2dc[0x97], param_1);
+                    enable_control(local_2dc[0x97], redraw);
                 }
             }
         }
@@ -265,7 +265,7 @@ void FUN_00481810(int param_1)
                 }
                 page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_2dc[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                enable_control(local_2dc[0x97], param_1);
+                enable_control(local_2dc[0x97], redraw);
             }
         }
         else {
@@ -286,13 +286,13 @@ void FUN_00481810(int param_1)
                         page_controls[local_2dc[0x97]].pressed_picture =
                             page_controls[local_2dc[0x97]].picture - 1;
                     }
-                    enable_control(local_2dc[0x97], param_1);
+                    enable_control(local_2dc[0x97], redraw);
                 }
             }
         }
     }
-    if (param_1 != 0) {
-        draw_race_buttons(0, param_1);
+    if (redraw != 0) {
+        draw_race_buttons(0, redraw);
         local_2dc[0x97] = find_control(0x46) + 1;
         show_area(page_controls[local_2dc[0x97]].left,
             page_controls[local_2dc[0x97]].top, 0x96, 0x1c);

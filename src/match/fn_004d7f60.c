@@ -12,14 +12,14 @@ extern char DAT_0071a880;
 extern char DAT_0071a884;
 extern char DAT_0071a888;
 int no_key_action(void);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int dim_control(int param_1, int param_2);
-int disable_control(int param_1);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int dim_control(int control, int redraw);
+int disable_control(int control);
 int next_event(void);
 int draw_mail_message_page(void);
-int FUN_004d8130(int param_1, int param_2, unsigned int param_3);
+int FUN_004d8130(int team, int param_2, unsigned int control);
 int new_mail_page_action(void);
 
 void show_new_mail_page(void)

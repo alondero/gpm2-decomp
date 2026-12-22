@@ -20,34 +20,34 @@ void draw_team_logo_panel(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
+        int text;
+        int picture;
+        int i;
+        int j;
+        int logo;
         int local_8;
         int local_4;
     } _f;
 #pragma pack(pop)
 
-    _f.local_10 = 0;
-    _f.local_14 = 0;
-    _f.local_18 = -1;
+    _f.j = 0;
+    _f.i = 0;
+    _f.picture = -1;
     _f.local_8 = panel_x + 0x19;
     _f.local_4 = panel_y + 0x37;
     draw_panel_title(0);
     frame_controls(2, 6, 1);
     LoadStringA(app_instance, 0x118b, (int)text_buffer, 0xff);
-    _f.local_1c = (int)text_buffer;
-    draw_panel_text(_f.local_1c, 0x14, 0x23, 0, 0xdc);
-    for (; _f.local_14 < 5; _f.local_14++) {
-        for (_f.local_10 = 0; _f.local_10 < 8; _f.local_10++) {
-            _f.local_18++;
-            draw_picture(_f.local_18, _f.local_10 * 0x26 + _f.local_8, _f.local_14 * 0x26 + _f.local_4, 0x20, 0x20, graphics_buffer);
+    _f.text = (int)text_buffer;
+    draw_panel_text(_f.text, 0x14, 0x23, 0, 0xdc);
+    for (; _f.i < 5; _f.i++) {
+        for (_f.j = 0; _f.j < 8; _f.j++) {
+            _f.picture++;
+            draw_picture(_f.picture, _f.j * 0x26 + _f.local_8, _f.i * 0x26 + _f.local_4, 0x20, 0x20, graphics_buffer);
         }
     }
-    _f.local_c = teams[page_choice_1].logo;
-    _f.local_10 = _f.local_c % 8 * 0x26 + _f.local_8;
-    _f.local_14 = _f.local_c / 8 * 0x26 + _f.local_4;
-    FUN_0043dc10(_f.local_10 - 2, _f.local_14 - 2, 0x24, 0x24, 0xb);
+    _f.logo = teams[page_choice_1].logo;
+    _f.j = _f.logo % 8 * 0x26 + _f.local_8;
+    _f.i = _f.logo / 8 * 0x26 + _f.local_4;
+    FUN_0043dc10(_f.j - 2, _f.i - 2, 0x24, 0x24, 0xb);
 }

@@ -1,18 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00475390.
 
-unsigned int change_cash(int param_1, int param_2);
-int add_to_ledger(int param_1, int param_2, int param_3);
+unsigned int change_cash(int team, int amount);
+int add_to_ledger(int team, int item, int amount);
 
-void book_payment(unsigned int param_1, int param_2, int param_3)
+void book_payment(unsigned int team, int item, int amount)
 {
-    add_to_ledger(param_1, param_2, param_3);
-    if (((param_2 <= 9) || (param_2 == 0x1c)) || (param_2 == 0x1e)) {
-        change_cash(param_1, param_3);
+    add_to_ledger(team, item, amount);
+    if (((item <= 9) || (item == 0x1c)) || (item == 0x1e)) {
+        change_cash(team, amount);
         return;
     }
     else {
-        change_cash(param_1, -param_3);
+        change_cash(team, -amount);
         return;
     }
 }

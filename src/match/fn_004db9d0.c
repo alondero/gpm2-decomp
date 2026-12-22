@@ -16,64 +16,64 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char DAT_0071a894;
 extern unsigned char *manager_names;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_coloured_panel_text(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
-char * trim_name(char *param_1, char *param_2);
-unsigned char * prefixed_money_text(unsigned int param_1, unsigned int param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
+char * trim_name(char *name, char *trimmed);
+unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
 
-void FUN_004db9d0(int param_1)
+void FUN_004db9d0(int team)
 {
     struct {
-        int cache8;
-        int cache7;
-        int cache6;
-        int cache5;
-        int cache4;
-        int cache3;
-        int cache2;
-        int cache1;
-        unsigned char local_104[52];
-        int local_d0;
-        char local_cc[200];
+        int text;
+        int text_2;
+        int text_3;
+        int format;
+        int format_2;
+        int text_4;
+        int text_5;
+        int format_3;
+        unsigned char trimmed[52];
+        int y;
+        char text_6[200];
     } f;
 
-    f.local_d0 = 0x7c;
+    f.y = 0x7c;
     LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
-    f.cache1 = (int)&text_buffer;
-    sprintf(f.local_cc, f.cache1,
-        trim_name((&manager_names)[teams[param_1].manager],
-        f.local_104));
-    draw_text(f.local_cc, 0x78, f.local_d0, 0);
-    f.local_d0 = f.local_d0 + 0x10;
+    f.format_3 = (int)&text_buffer;
+    sprintf(f.text_6, f.format_3,
+        trim_name((&manager_names)[teams[team].manager],
+        f.trimmed));
+    draw_text(f.text_6, 0x78, f.y, 0);
+    f.y = f.y + 0x10;
     LoadStringA(app_instance, 0xfe6, &text_buffer, 0xff);
-    f.cache2 = (int)&text_buffer;
-    draw_text(f.cache2, 0x78, 100, 0);
+    f.text_5 = (int)&text_buffer;
+    draw_text(f.text_5, 0x78, 100, 0);
     LoadStringA(app_instance, 0xfe7, &text_buffer, 0xff);
-    f.cache3 = (int)&text_buffer;
-    draw_text(f.cache3, 0x78, 0x57, 0);
+    f.text_4 = (int)&text_buffer;
+    draw_text(f.text_4, 0x78, 0x57, 0);
     LoadStringA(app_instance, 0xfe9, &text_buffer, 0xff);
-    f.cache4 = (int)&text_buffer;
-    sprintf(f.local_cc, f.cache4,
+    f.format_2 = (int)&text_buffer;
+    sprintf(f.text_6, f.format_2,
         prefixed_money_text(&DAT_0071a894,
-        mail[param_1][page_choice_3].values[0]));
-    f.local_d0 = f.local_d0 + 0x10;
-    draw_text(f.local_cc, 0x78, f.local_d0, 0);
+        mail[team][page_choice_3].values[0]));
+    f.y = f.y + 0x10;
+    draw_text(f.text_6, 0x78, f.y, 0);
     LoadStringA(app_instance, 0xfea, &text_buffer, 0xff);
-    f.cache5 = (int)&text_buffer;
-    sprintf(f.local_cc, f.cache5,
-        tracks[mail[param_1][page_choice_3].values[1]].name);
-    f.local_d0 = f.local_d0 + 0x10;
-    draw_text(f.local_cc, 0x78, f.local_d0, 0);
+    f.format = (int)&text_buffer;
+    sprintf(f.text_6, f.format,
+        tracks[mail[team][page_choice_3].values[1]].name);
+    f.y = f.y + 0x10;
+    draw_text(f.text_6, 0x78, f.y, 0);
     LoadStringA(app_instance, 0xfec, &text_buffer, 0xff);
-    f.cache6 = (int)&text_buffer;
-    draw_coloured_panel_text(f.cache6, 0x122, f.local_d0 + 0x20, 0xb);
+    f.text_3 = (int)&text_buffer;
+    draw_coloured_panel_text(f.text_3, 0x122, f.y + 0x20, 0xb);
     text_colour = 0xb;
     LoadStringA(app_instance, 0xfec, &text_buffer, 0xff);
-    f.cache7 = (int)&text_buffer;
-    draw_text(f.cache7, 0x122, f.local_d0 + 0x32, 0);
-    f.local_d0 = f.local_d0 + 0x40;
+    f.text_2 = (int)&text_buffer;
+    draw_text(f.text_2, 0x122, f.y + 0x32, 0);
+    f.y = f.y + 0x40;
     LoadStringA(app_instance, 0xfed, &text_buffer, 0xff);
-    f.cache8 = (int)&text_buffer;
-    draw_text(f.cache8, 0x78, f.local_d0, 0);
+    f.text = (int)&text_buffer;
+    draw_text(f.text, 0x78, f.y, 0);
 }

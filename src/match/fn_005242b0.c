@@ -20,7 +20,7 @@ void FUN_005242b0(void)
 #pragma pack(push, 1)
     struct {
         int local_2c;
-        int local_28;
+        int i;
         int local_24;
         int local_20;
         int local_1c;
@@ -39,24 +39,24 @@ void FUN_005242b0(void)
     _f.local_10 = 0x3e80;
     _f.local_c = 0x32c8;
     _f.local_8 = 0x2710;
-    _f.local_28 = 0;
+    _f.i = 0;
     _f.local_20 = 1;
     _f.local_1c = _f.local_18;
     _f.local_2c = 0;
     if (show_message(main_window, "Are you sure. This clear out all information in the data file?", "Track Edit", 1) == 2) {
     }
     else {
-        for (; ; _f.local_28++) {
+        for (; ; _f.i++) {
             if (*(short *)(_f.local_4) == 0) {
-                DAT_006811a0 = _f.local_28;
+                DAT_006811a0 = _f.i;
                 return;
             }
-            *(short *)(DAT_006811a2 + _f.local_28 * 0xe) = *(short *)(_f.local_4);
+            *(short *)(DAT_006811a2 + _f.i * 0xe) = *(short *)(_f.local_4);
             _f.local_4 += 2;
-            *(short *)(DAT_006811a4 + _f.local_28 * 0xe) = *(short *)(_f.local_4);
+            *(short *)(DAT_006811a4 + _f.i * 0xe) = *(short *)(_f.local_4);
             _f.local_4 += 2;
-            *(short *)(DAT_006811a8 + _f.local_28 * 0xe) = 0;
-            _f.local_24 = *(unsigned char *)(*(short *)(DAT_006811a4 + _f.local_28 * 0xe) * 0x280 + *(short *)(DAT_006811a2 + _f.local_28 * 0xe) + DAT_0067d820);
+            *(short *)(DAT_006811a8 + _f.i * 0xe) = 0;
+            _f.local_24 = *(unsigned char *)(*(short *)(DAT_006811a4 + _f.i * 0xe) * 0x280 + *(short *)(DAT_006811a2 + _f.i * 0xe) + DAT_0067d820);
             if (_f.local_24 >= 0x61 && _f.local_24 <= 0x68) {
                 _f.local_2c = _f.local_24 - 0x61;
             }
@@ -66,12 +66,12 @@ void FUN_005242b0(void)
                 }
                 else {
                     if (_f.local_24 == 0x70) {
-                        DAT_0068ec66 = _f.local_28;
+                        DAT_0068ec66 = _f.i;
                         FUN_005244d0();
                     }
                     else {
                         if (_f.local_24 >= 0x71 && _f.local_24 <= 0x73) {
-                            *(short *)(DAT_006811a8 + _f.local_28 * 0xe) = _f.local_24;
+                            *(short *)(DAT_006811a8 + _f.i * 0xe) = _f.local_24;
                         }
                         else {
                             if (_f.local_24 == 0x75) {
@@ -81,9 +81,9 @@ void FUN_005242b0(void)
                     }
                 }
             }
-            *(short *)(DAT_006811ac + _f.local_28 * 0xe) = _f.local_20;
-            *(short *)(DAT_006811aa + _f.local_28 * 0xe) = _f.local_1c;
-            *(short *)(DAT_006811a6 + _f.local_28 * 0xe) = _f.local_2c;
+            *(short *)(DAT_006811ac + _f.i * 0xe) = _f.local_20;
+            *(short *)(DAT_006811aa + _f.i * 0xe) = _f.local_1c;
+            *(short *)(DAT_006811a6 + _f.i * 0xe) = _f.local_2c;
         }
     }
 }

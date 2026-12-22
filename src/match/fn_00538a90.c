@@ -24,13 +24,13 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int sprintf();
 struct block_16 { char bytes[16]; };
 
-int __stdcall FUN_00538a90(int param_1, int param_2, int param_3, int param_4)
+int __stdcall FUN_00538a90(int handle, int param_2, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
-        int local_d8;
+        int text;
         int local_d4;
-        char local_d0[200];
+        char lparam[200];
         int local_8;
         int local_4;
     } _f;
@@ -38,36 +38,36 @@ int __stdcall FUN_00538a90(int param_1, int param_2, int param_3, int param_4)
 
     switch (param_2) {
     case 0x110:
-        centre_window(param_1, link_window);
-        DAT_005425c8 = GetDlgItem(param_1, 0x3ee);
+        centre_window(handle, link_window);
+        DAT_005425c8 = GetDlgItem(handle, 0x3ee);
         _f.local_8 = FUN_00538170(0, (int)DAT_00538da0, DAT_005425c8, 0);
         if (_f.local_8 < 0) {
-            EndDialog(param_1, 0);
+            EndDialog(handle, 0);
             return 0;
         }
         _f.local_d4 = SendMessageA(DAT_005425c8, 0x18b, 0, 0);
         DAT_005425c4 = 0;
         if (_f.local_d4 != 0) {
-            sprintf((int)_f.local_d0, (int)DAT_0071eb08, "GPM2 - ", (int)(DAT_0054e6c0 + 0xfc));
-            DAT_005425c4 = SendMessageA(DAT_005425c8, 0x18c, -1, (int)_f.local_d0);
+            sprintf((int)_f.lparam, (int)DAT_0071eb08, "GPM2 - ", (int)(DAT_0054e6c0 + 0xfc));
+            DAT_005425c4 = SendMessageA(DAT_005425c8, 0x18c, -1, (int)_f.lparam);
             if (DAT_005425c4 == -1) {
                 DAT_005425c4 = 0;
                 SendMessageA(DAT_005425c8, 0x186, 0, 0);
             }
-            SetFocus(GetDlgItem(param_1, 1));
+            SetFocus(GetDlgItem(handle, 1));
         }
         else {
-            EnableWindow(GetDlgItem(param_1, 1), 0);
-            SetFocus(GetDlgItem(param_1, 2));
+            EnableWindow(GetDlgItem(handle, 1), 0);
+            SetFocus(GetDlgItem(handle, 2));
         }
         LoadStringA(app_instance, 0x3e82, (int)text_buffer, 0xff);
-        _f.local_d8 = (int)text_buffer;
-        SetWindowTextA(param_1, _f.local_d8);
+        _f.text = (int)text_buffer;
+        SetWindowTextA(handle, _f.text);
         break;
     case 0x111:
         if (((unsigned int)param_3 >> 0x10 & 0xffff) == 1) {
             DAT_005425c4 = SendMessageA(DAT_005425c8, 0x188, 0, 0);
-            EnableWindow(GetDlgItem(param_1, 1), 1);
+            EnableWindow(GetDlgItem(handle, 1), 1);
             return 1;
         }
         else {
@@ -77,7 +77,7 @@ int __stdcall FUN_00538a90(int param_1, int param_2, int param_3, int param_4)
         }
         switch (param_3 & 0xffff) {
         case 1:
-            if (IsWindowEnabled(GetDlgItem(param_1, 1)) == 0) {
+            if (IsWindowEnabled(GetDlgItem(handle, 1)) == 0) {
                 return 0;
             }
             _f.local_4 = SendMessageA(DAT_005425c8, 0x199, DAT_005425c4, 0);
@@ -86,7 +86,7 @@ int __stdcall FUN_00538a90(int param_1, int param_2, int param_3, int param_4)
             }
         case 2:
             FUN_00538620(DAT_005425c8);
-            EndDialog(param_1, param_3 == 1 ? 1 : 0);
+            EndDialog(handle, param_3 == 1 ? 1 : 0);
             break;
         }
         break;

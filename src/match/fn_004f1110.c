@@ -21,12 +21,12 @@ extern char DAT_0071b2b8;
 extern char DAT_0071b2bc;
 extern char DAT_0071b2c0;
 extern unsigned char *PTR_DAT_0071ce00;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int draw_page_background(char param_1);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
+int draw_page_background(char background);
 int FUN_00429f90(void);
-int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_004f16f0(int param_1);
+int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
+int FUN_004f16f0(int team);
 int sprintf();
 
 void draw_fuel_contract_page(void)
@@ -47,7 +47,7 @@ void draw_fuel_contract_page(void)
         int y;
         int x;
         int helper;
-        char local_4c [68];
+        char text [68];
         int count;
     } f;
 
@@ -66,8 +66,8 @@ void draw_fuel_contract_page(void)
     draw_panel_text(f.slot2, 0xe4, f.y, 0, 0xdc);
     LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
     f.slot3 = &text_buffer;
-    sprintf(f.local_4c, f.slot3, (unsigned int)currency_glyph);
-    draw_panel_text(f.local_4c, 0x140, f.y, 0, 0xdc);
+    sprintf(f.text, f.slot3, (unsigned int)currency_glyph);
+    draw_panel_text(f.text, 0x140, f.y, 0, 0xdc);
     f.x = 0x18b;
     LoadStringA(app_instance, 0x1a2f, &text_buffer, 0xff);
     f.slot4 = &text_buffer;
@@ -92,12 +92,12 @@ void draw_fuel_contract_page(void)
         draw_panel_text((&PTR_DAT_0071ce00)[*(short *)(&DAT_006e8b2e + f.outer * 0x24)], 0xe4, f.y, 0,
             (int)(signed char)text_colour);
         if (teams[player_team].fuel_supplier == f.outer) {
-            sprintf(f.local_4c, &DAT_0071b2b8, teams[player_team].fuel_cost);
+            sprintf(f.text, &DAT_0071b2b8, teams[player_team].fuel_cost);
         }
         else {
-            sprintf(f.local_4c, &DAT_0071b2bc, *(unsigned int *)(&DAT_006e8b30 + f.outer * 0x24));
+            sprintf(f.text, &DAT_0071b2bc, *(unsigned int *)(&DAT_006e8b30 + f.outer * 0x24));
         }
-        draw_text(f.local_4c, 0x14f, f.y, (int)(signed char)text_colour);
+        draw_text(f.text, 0x14f, f.y, (int)(signed char)text_colour);
         f.count = 0;
         for (f.driver = 0; f.driver < 0xd; f.driver = f.driver + 1) {
             if ((teams[f.driver].control != 2) &&
@@ -106,8 +106,8 @@ void draw_fuel_contract_page(void)
             }
         }
         f.helper = FUN_004f16f0((int)player_team);
-        sprintf(f.local_4c, &DAT_0071b2c0, f.count);
-        draw_panel_text(f.local_4c, 0x195, f.y, 0, (int)(signed char)text_colour);
+        sprintf(f.text, &DAT_0071b2c0, f.count);
+        draw_panel_text(f.text, 0x195, f.y, 0, (int)(signed char)text_colour);
         if ((f.helper < 0x10) && ((int)engines[f.helper].fuel_supplier == f.outer)) {
             draw_text(&engine_names + engines[f.helper].name * 0x14, 0x1d2, f.y, 0);
         }

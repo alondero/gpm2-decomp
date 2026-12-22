@@ -9,13 +9,13 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *country_names;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int draw_page_background(char param_1);
-int FUN_004428f0(int param_1);
-int FUN_00443bd0(int param_1, int param_2);
-int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
-char * trim_name(char *param_1, char *param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int draw_page_background(char background);
+int FUN_004428f0(int redraw);
+int FUN_00443bd0(int param_1, int redraw);
+int draw_box(int x, int y, int width, int height, int style);
+char * trim_name(char *name, char *trimmed);
 
 void draw_race_calendar_page(void)
 {

@@ -11,13 +11,13 @@ void open_two_cars_page();
 
 void car_data_page_action()
 {
-    int aa[2];
+    int data[2];
 
     if (active_control != 0) {
         if (network_mode != 0) {
-            aa[0] = 6;
-            aa[1] = 0;
-            send_packet(0x1d, 0, 0xfe, 0, aa, 8);
+            data[0] = 6;
+            data[1] = 0;
+            send_packet(0x1d, 0, 0xfe, 0, data, 8);
         }
         if (two_cars_view_on != 0) {
             if (network_mode != 0 && network_player != 0) {

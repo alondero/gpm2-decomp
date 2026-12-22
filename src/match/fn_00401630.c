@@ -8,14 +8,14 @@ extern int page_subject;
 extern int memory_dc;
 extern char DAT_00715070;
 int draw_number();
-int FUN_00407da0();
+int fill_rectangle();
 extern int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
 int FUN_00401630(int param_1, int param_2)
 {
     if (memory_dc != 0) {
         if (DAT_00715070 == 1) {
-            FUN_00407da0(0x208, 0xb9, 0x226, 0xd4, 0xb);
+            fill_rectangle(0x208, 0xb9, 0x226, 0xd4, 0xb);
             draw_number(mouse_x, 0x20d, 0xbe, 0xa);
             draw_number(mouse_y, 0x20d, 0xcb, 0xa);
             draw_number(player_team, 0x20d, 0xdf, 0);

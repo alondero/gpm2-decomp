@@ -14,7 +14,7 @@ extern int DAT_0069cf08;
 extern char races_in_season;
 extern short race_index;
 extern char season_number;
-int add_event(unsigned char param_1, unsigned char param_2, unsigned char param_3);
+int add_event(unsigned char kind, unsigned char team, unsigned char next);
 
 void FUN_004c3a60(void)
 {

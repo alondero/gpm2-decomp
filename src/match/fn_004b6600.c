@@ -7,18 +7,18 @@ int _itoa();
 int strcat();
 int strcpy();
 
-void FUN_004b6600(int param_1, char param_2)
+void add_number_sound(int number, char append)
 {
-    char local_10 [20];
-    char local_24 [12];
+    char the_text [20];
+    char text [12];
 
-    _itoa(param_1, local_24, 10);
-    strcpy(local_10, local_24);
-    strcat(local_10, s__wav__00719538);
-    if (param_2 == 0) {
-        strcpy(&commentary_text, local_10);
+    _itoa(number, text, 10);
+    strcpy(the_text, text);
+    strcat(the_text, s__wav__00719538);
+    if (append == 0) {
+        strcpy(&commentary_text, the_text);
     }
     else {
-        strcat(&commentary_text, local_10);
+        strcat(&commentary_text, the_text);
     }
 }

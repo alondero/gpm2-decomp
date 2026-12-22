@@ -14,10 +14,10 @@ extern unsigned char DAT_0069e0f1;
 extern char s__c_c__2d__3d_00716340[];
 int sprintf();
 
-void FUN_00430bb0(int param_1, int param_2)
+void FUN_00430bb0(int team, int seat)
 {
-    sprintf((char *)((int)chassis[param_1][param_2].part) + 0x6a, s__c_c__2d__3d_00716340,
-        (int)(char)(&team_names)[(unsigned int)teams[param_1].name * 0x14],
-        (int)(char)(&DAT_0069e0f1)[(unsigned int)teams[param_1].name * 0x14], 0,
-        chassis[param_1][param_2].season_built + 1);
+    sprintf((char *)((int)chassis[team][seat].part) + 0x6a, s__c_c__2d__3d_00716340,
+        (int)(char)(&team_names)[(unsigned int)teams[team].name * 0x14],
+        (int)(char)(&DAT_0069e0f1)[(unsigned int)teams[team].name * 0x14], 0,
+        chassis[team][seat].season_built + 1);
 }

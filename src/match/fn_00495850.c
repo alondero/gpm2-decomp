@@ -9,38 +9,38 @@ extern unsigned char session_type;
 extern char DAT_006b4794[];
 extern int team_car();
 
-int FUN_00495850(int param_1, int param_2)
+int FUN_00495850(int team, int param_2)
 {
-    int local_10_f;
-    int local_c_g;
-    int local_8;
+    int car;
+    int i;
+    int result;
     int local_4_l;
 
-    local_4_l = *(unsigned short *)(DAT_006b4794 + param_1 * 0x1b0 + param_2 * 0x90);
-    local_c_g = 0;
-    local_8 = 0;
-    for (; local_c_g < 9; local_c_g++) {
-        if ((local_4_l & 1 << (char)local_c_g) != 0) {
-            switch (local_c_g) {
+    local_4_l = *(unsigned short *)(DAT_006b4794 + team * 0x1b0 + param_2 * 0x90);
+    i = 0;
+    result = 0;
+    for (; i < 9; i++) {
+        if ((local_4_l & 1 << (char)i) != 0) {
+            switch (i) {
             case 2:
-                local_8 += teams[param_1].line_progress[local_c_g] / 0xa + 4;
+                result += teams[team].line_progress[i] / 0xa + 4;
                 break;
             case 5:
                 if ((local_4_l & 0x40) == 0) {
-                    local_8 += teams[param_1].line_progress[local_c_g] / 0xa;
+                    result += teams[team].line_progress[i] / 0xa;
                 }
                 break;
             case 6:
-                local_8 += teams[param_1].line_progress[local_c_g] / 0xa + 2;
+                result += teams[team].line_progress[i] / 0xa + 2;
                 break;
             case 1:
-                local_10_f = team_car(local_10_f, param_1);
-                if (session_type == 5 && cars[local_10_f].laps_since_pit == 1) {
-                    local_8 += teams[param_1].line_progress[local_c_g] / 0xa;
+                car = team_car(car, team);
+                if (session_type == 5 && cars[car].laps_since_pit == 1) {
+                    result += teams[team].line_progress[i] / 0xa;
                 }
                 break;
             }
         }
     }
-    return local_8;
+    return result;
 }

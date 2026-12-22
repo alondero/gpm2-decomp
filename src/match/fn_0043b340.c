@@ -26,7 +26,7 @@ extern unsigned char DAT_006b3940;
 extern unsigned char manufacturer_names;
 extern unsigned char DAT_00716830;
 extern char s_persname_dat_00716834[];
-char * trim_name(char *param_1, char *param_2);
+char * trim_name(char *name, char *trimmed);
 int fclose();
 int fgets();
 int fopen();

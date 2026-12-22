@@ -8,13 +8,13 @@ extern unsigned char DAT_005c9570;
 
 void FUN_004d1fa0(void)
 {
-    int local_c;
-    int local_8;
+    int component;
+    int the_part;
 
-    for (local_c = 0; local_c < 0x13; local_c = local_c + 1) {
-        for (local_8 = 0; local_8 < 0x10; local_8 = local_8 + 1) {
-            *(unsigned int *)(&DAT_005c9570 + local_c * 0x68 + local_8 * 4) =
-                (unsigned int)teams[0].part_owned[local_c][local_8];
+    for (component = 0; component < 0x13; component = component + 1) {
+        for (the_part = 0; the_part < 0x10; the_part = the_part + 1) {
+            *(unsigned int *)(&DAT_005c9570 + component * 0x68 + the_part * 4) =
+                (unsigned int)teams[0].part_owned[component][the_part];
         }
     }
 }

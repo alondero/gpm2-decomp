@@ -13,7 +13,7 @@ extern char DAT_0067db30;
 extern short DAT_006b1cb2;
 extern short qualifying_count;
 unsigned int * FUN_004aad90(unsigned int *param_1);
-unsigned int FUN_004c32f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
+unsigned int FUN_004c32f0(int param_1, int minutes, int seconds, int fraction, int param_5, int param_6, int param_7, int param_8);
 int car_is_running(int car);
 
 void FUN_004a9060(void)
@@ -21,60 +21,60 @@ void FUN_004a9060(void)
 #pragma pack(push, 1)
     struct {
         unsigned char local_48 [28];
-        int local_2c;
+        int grid_slot;
         unsigned int local_28 [2];
         short local_20;
         short local_1e;
         short local_1c;
         unsigned char _pad1[14];
         unsigned int local_c;
-        int local_8;
+        int car;
     } _f;
 #pragma pack(pop)
 
-    _f.local_2c = 0;
+    _f.grid_slot = 0;
     _f.local_c = 0;
     if (qualifying_count != 0) {
         *(_copy_26 *)(_f.local_28) = *(_copy_26 *)((unsigned int *)FUN_004aad90(_f.local_48));
     }
-    for (_f.local_2c = 0; _f.local_2c < 0x1a; _f.local_2c = _f.local_2c + 1) {
-        for (_f.local_8 = 0; _f.local_8 < 0x27; _f.local_8 = _f.local_8 + 1) {
-            *(unsigned int *)(&DAT_0067db30 + _f.local_8 * 4) = 0;
+    for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot = _f.grid_slot + 1) {
+        for (_f.car = 0; _f.car < 0x27; _f.car = _f.car + 1) {
+            *(unsigned int *)(&DAT_0067db30 + _f.car * 4) = 0;
         }
     }
-    for (_f.local_2c = 0; _f.local_2c < 0x1a; _f.local_2c = _f.local_2c + 1) {
-        for (_f.local_8 = 0; _f.local_8 < 0x27; _f.local_8 = _f.local_8 + 1) {
-            if (((cars[_f.local_8].grid_slot == _f.local_2c) &&
-                (*(int *)(&DAT_0067db30 + _f.local_8 * 4) == 0)) &&
-                (cars[_f.local_8].status < 8)) {
-                *(unsigned int *)(&DAT_0067db30 + _f.local_8 * 4) = 1;
+    for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot = _f.grid_slot + 1) {
+        for (_f.car = 0; _f.car < 0x27; _f.car = _f.car + 1) {
+            if (((cars[_f.car].grid_slot == _f.grid_slot) &&
+                (*(int *)(&DAT_0067db30 + _f.car * 4) == 0)) &&
+                (cars[_f.car].status < 8)) {
+                *(unsigned int *)(&DAT_0067db30 + _f.car * 4) = 1;
                 break;
             }
         }
-        if (_f.local_8 >= 39) {
-            for (_f.local_8 = 0; _f.local_8 < 0x27; _f.local_8 = _f.local_8 + 1) {
-                if (((*(int *)(&DAT_0067db30 + _f.local_8 * 4) == 0) &&
-                    car_is_running(_f.local_8) != 0) &&
-                    (cars[_f.local_8].status < 8)) {
-                    *(unsigned int *)(&DAT_0067db30 + _f.local_8 * 4) = 1;
+        if (_f.car >= 39) {
+            for (_f.car = 0; _f.car < 0x27; _f.car = _f.car + 1) {
+                if (((*(int *)(&DAT_0067db30 + _f.car * 4) == 0) &&
+                    car_is_running(_f.car) != 0) &&
+                    (cars[_f.car].status < 8)) {
+                    *(unsigned int *)(&DAT_0067db30 + _f.car * 4) = 1;
                     break;
                 }
             }
         }
-        if (_f.local_8 < 0x27) {
-            if (cars[_f.local_8].qualifying_minutes != 9999) {
-                if (FUN_004c32f0(0, (int)qualifying_times[_f.local_2c].minutes,
-                    (int)qualifying_times[_f.local_2c].seconds,
-                    (int)qualifying_times[_f.local_2c].fraction, 0, (int)_f.local_20,
+        if (_f.car < 0x27) {
+            if (cars[_f.car].qualifying_minutes != 9999) {
+                if (FUN_004c32f0(0, (int)qualifying_times[_f.grid_slot].minutes,
+                    (int)qualifying_times[_f.grid_slot].seconds,
+                    (int)qualifying_times[_f.grid_slot].fraction, 0, (int)_f.local_20,
                     (int)_f.local_1e, (int)_f.local_1c) != 0) {
-                    (&DAT_006b1cb2)[_f.local_2c * 0xd] = 2;
+                    (&DAT_006b1cb2)[_f.grid_slot * 0xd] = 2;
                 }
                 else {
-                    (&DAT_006b1cb2)[_f.local_2c * 0xd] = 1;
+                    (&DAT_006b1cb2)[_f.grid_slot * 0xd] = 1;
                 }
             }
             else {
-                (&DAT_006b1cb2)[_f.local_2c * 0xd] = 0;
+                (&DAT_006b1cb2)[_f.grid_slot * 0xd] = 0;
             }
         }
     }

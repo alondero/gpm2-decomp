@@ -17,35 +17,35 @@ void add_panel_buttons();
 void add_panel_hotspot();
 void show_panel();
 void store_window();
-__declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int size);
+__declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 
 void show_select_car_panel(void)
 {
-    int pp;
-    int mm;
-    int jj;
+    int p;
+    int count_7;
+    int race_driver_n;
     int ww;
-    int gg;
+    int title_a;
 
-    mm = 0;
+    count_7 = 0;
     page_choice_2 = page_choice_1;
     LoadStringA(app_instance, 0x277b, (char *)text_buffer, 0xff);
-    gg = (int)text_buffer;
-    open_panel(gg, 0x1e2, 0x170, 0, (int)draw_select_car_panel, (int)select_car_panel_action);
+    title_a = (int)text_buffer;
+    open_panel(title_a, 0x1e2, 0x170, 0, (int)draw_select_car_panel, (int)select_car_panel_action);
     add_panel_buttons(2);
-    for (pp = 0; pp < 0x1a; pp++) {
-        jj = teams[pp >> 1].race_driver[pp & 1];
-        if (jj >= 0) {
-            if (jj == page_choice_1) {
+    for (p = 0; p < 0x1a; p++) {
+        race_driver_n = teams[p >> 1].race_driver[p & 1];
+        if (race_driver_n >= 0) {
+            if (race_driver_n == page_choice_1) {
                 page_choice_2 = panel_control_count;
             }
-            if (mm >= 0xd) {
-                ww = (mm - 0xd) * 16;
+            if (count_7 >= 0xd) {
+                ww = (count_7 - 0xd) * 16;
             } else {
-                ww = mm * 16;
+                ww = count_7 * 16;
             }
-            add_panel_hotspot(jj, (mm < 0xd ? 0x23 : 0xf0) - 0xa, ww + 0x24, 0xc8, 0x10);
-            mm++;
+            add_panel_hotspot(race_driver_n, (count_7 < 0xd ? 0x23 : 0xf0) - 0xa, ww + 0x24, 0xc8, 0x10);
+            count_7++;
         }
     }
     show_panel(0);

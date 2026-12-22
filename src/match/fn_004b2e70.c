@@ -21,7 +21,7 @@ extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern unsigned int _DAT_005cb114;
 extern char s_end_of_play_speech_007193c0[];
-unsigned int FUN_004b2f80(unsigned int param_1, char *param_2, unsigned int param_3);
+unsigned int FUN_004b2f80(unsigned int param_1, char *text, unsigned int param_3);
 int FUN_004b38b0(void);
 int FUN_004b81e0(void);
 int __stdcall sndPlaySoundA(int, int);
@@ -29,16 +29,16 @@ int strcpy();
 
 void FUN_004b2e70(int param_1, int param_2)
 {
-    char local_68 [100];
+    char text [100];
 
     if ((game_options & 0x100) != 0) {
         if (((param_1 == current_music) && (DAT_0061b258 == 0)) && (param_2 != -1)) {
             return;
         }
         if ((char)FUN_004b2f80(param_1, &commentary_text, param_2) == 1) {
-            strcpy(local_68, &commentary_text);
-            strcpy(&DAT_007192c0, local_68);
-            strcpy(&DAT_007191f8, local_68);
+            strcpy(text, &commentary_text);
+            strcpy(&DAT_007192c0, text);
+            strcpy(&DAT_007191f8, text);
             DAT_0061b254 = 0;
             DAT_007191ec = DAT_0061b248;
             SetTimer(main_window, 0x47, 100, (TIMERPROC)0x0);

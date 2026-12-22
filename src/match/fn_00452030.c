@@ -15,13 +15,13 @@ extern int main_window;
 extern int app_instance;
 extern short current_year;
 extern int active_control;
-int advance_game(char param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(int a1);
+int advance_game(char key);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(int flags);
 int icon_bar_action(void);
 int show_engine_suppliers_panel(void);
 int show_next_engine_panel(void);
-int FUN_0046f7d0(int param_1, int param_2);
+int next_page_text_field(int first, int last);
 int next_event(void);
 int FUN_004ef350();
 int FUN_00504890();
@@ -35,7 +35,7 @@ void engine_contract_page_action(void)
         char * caption;
         char * format2;
         char * format1;
-        char local_d0 [200];
+        char text_2 [200];
         int local_8;
     } _f;
 #pragma pack(pop)
@@ -43,7 +43,7 @@ void engine_contract_page_action(void)
     _f.local_8 = 1;
     switch(active_control) {
     case 0xffffffff:
-        FUN_0046f7d0(5, 6);
+        next_page_text_field(5, 6);
         _f.local_8 = 0;
         break;
     case 0:
@@ -62,10 +62,10 @@ void engine_contract_page_action(void)
         if (teams[player_team].engine_races_left < 0x10) {
             LoadStringA(app_instance, 0x2220, &text_buffer, 0xff);
             _f.format1 = &text_buffer;
-            sprintf(_f.local_d0, _f.format1, current_year + 1);
+            sprintf(_f.text_2, _f.format1, current_year + 1);
             LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
             _f.format2 = &text_buffer;
-            show_message(main_window, _f.local_d0, _f.format2, 0);
+            show_message(main_window, _f.text_2, _f.format2, 0);
             return;
         }
         show_next_engine_panel();

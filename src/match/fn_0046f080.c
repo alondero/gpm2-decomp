@@ -6,15 +6,15 @@
 extern int network_mode;
 int send_packet();
 
-void FUN_0046f080(int param_1, int param_2)
+void FUN_0046f080(int team, int param_2)
 {
-    char aa[4];
+    char data[4];
 
     if (network_mode != 0) {
-        aa[0] = param_1;
-        aa[1] = param_2;
-        aa[2] = *((char *)&chassis[param_1][0].front_wing + param_2 * 144);
-        aa[3] = *((char *)&chassis[param_1][0].rear_wing + param_2 * 144);
-        send_packet(0x6a, 0, 0xfe, 0, aa, 4);
+        data[0] = team;
+        data[1] = param_2;
+        data[2] = *((char *)&chassis[team][0].front_wing + param_2 * 144);
+        data[3] = *((char *)&chassis[team][0].rear_wing + param_2 * 144);
+        send_packet(0x6a, 0, 0xfe, 0, data, 4);
     }
 }

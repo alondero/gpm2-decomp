@@ -3,7 +3,7 @@
 
 int show_area();
 
-void refresh_area(int a1, int a2, int a3, int a4)
+void refresh_area(int x, int y, int width, int height)
 {
-    show_area(a1, a2, a3, a4);
+    show_area(x, y, width, height);
 }

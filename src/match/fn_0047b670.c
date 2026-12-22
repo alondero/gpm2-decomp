@@ -18,41 +18,41 @@ extern unsigned int app_instance;
 extern unsigned int panel_control_count;
 extern unsigned char DAT_00718680;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int frame_controls(int param_1, int param_2, unsigned int param_3);
-int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int frame_controls(int first, int last, unsigned int flags);
+int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 
 void draw_sponsor_offers_panel(void)
 {
-    unsigned int local_34;
-    int uVar1;
-    int ff;
-    int ss;
-    char local_2c [40];
+    unsigned int i;
+    int colour_2;
+    int text_3;
+    int format_2;
+    char text [40];
 
-    local_34 = 0;
+    i = 0;
     frame_controls(2, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x18a7, &text_buffer, 0xff);
-    ff = (int)&text_buffer;
-    draw_panel_text(ff, 0x14, 0x1e, 0, 0xdc);
-    for (; (int)local_34 < 10; local_34 = local_34 + 1) {
-        if ((&DAT_0067dc30)[local_34] != 0xff) {
-            if (DAT_0067dc25 == local_34) {
-                uVar1 = 100;
+    text_3 = (int)&text_buffer;
+    draw_panel_text(text_3, 0x14, 0x1e, 0, 0xdc);
+    for (; (int)i < 10; i = i + 1) {
+        if ((&DAT_0067dc30)[i] != 0xff) {
+            if (DAT_0067dc25 == i) {
+                colour_2 = 100;
             }
             else {
-                uVar1 = 0xb;
+                colour_2 = 0xb;
             }
-            draw_panel_text((&PTR_s_Alonso_Oil_0071e380)[(unsigned char)(&DAT_0067dc30)[local_34]], 0x14,
-                local_34 * 0x12 + 0x32, 0, uVar1);
-            text_colour = uVar1;
-            draw_money(&DAT_00718680, *(unsigned int *)(&DAT_0067dc40 + local_34 * 4), panel_x + 0x82,
-                local_34 * 0x12 + 0x33 - 1 + panel_y, 0);
+            draw_panel_text((&PTR_s_Alonso_Oil_0071e380)[(unsigned char)(&DAT_0067dc30)[i]], 0x14,
+                i * 0x12 + 0x32, 0, colour_2);
+            text_colour = colour_2;
+            draw_money(&DAT_00718680, *(unsigned int *)(&DAT_0067dc40 + i * 4), panel_x + 0x82,
+                i * 0x12 + 0x33 - 1 + panel_y, 0);
             LoadStringA(app_instance, 0x18a8, &text_buffer, 0xff);
-            ss = (int)&text_buffer;
-            sprintf(local_2c, ss, (unsigned int)(unsigned char)(&DAT_0067dc10)[local_34]);
-            draw_panel_text(local_2c, 0xdc, local_34 * 0x12 + 0x32, 0, uVar1);
+            format_2 = (int)&text_buffer;
+            sprintf(text, format_2, (unsigned int)(unsigned char)(&DAT_0067dc10)[i]);
+            draw_panel_text(text, 0xdc, i * 0x12 + 0x32, 0, colour_2);
         }
     }
 }

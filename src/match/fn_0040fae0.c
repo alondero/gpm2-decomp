@@ -6,10 +6,10 @@
 
 extern unsigned short DAT_00645ddc;
 extern unsigned int framebuffer;
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_0040fae0(unsigned int param_1, int param_2)
+void FUN_0040fae0(unsigned int name, int redraw)
 {
     struct {
         int counter;
@@ -20,14 +20,14 @@ void FUN_0040fae0(unsigned int param_1, int param_2)
 
     f.dead_pointer = (int)f.table;
     f.font = (unsigned char *)framebuffer;
-    load_file(param_1, f.table, 0x100);
+    load_file(name, f.table, 0x100);
     for (f.counter = 0; f.counter < 0x47b80; f.counter = f.counter + 1) {
         DAT_00645ddc = (unsigned short)*f.font;
         DAT_00645ddc = (unsigned short)f.table[(short)DAT_00645ddc];
         *f.font = (unsigned char)DAT_00645ddc;
         f.font = f.font + 1;
     }
-    if (param_2 != 0) {
+    if (redraw != 0) {
         show_area(0, 0, 0x280, 0x1cc);
     }
 }

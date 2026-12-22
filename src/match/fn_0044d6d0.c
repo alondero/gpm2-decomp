@@ -5,11 +5,11 @@ extern unsigned int current_window;
 extern char race_page_open;
 extern char session_started;
 extern int window_handle;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int resume_race_clock(void);
 int stop_race_clock(void);
 
-unsigned int FUN_0044d6d0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
+unsigned int FUN_0044d6d0(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags)
 {
     struct {
         char saved;
@@ -24,7 +24,7 @@ unsigned int FUN_0044d6d0(unsigned int param_1, unsigned int param_2, unsigned i
     f.saved = race_page_open;
     race_page_open = 0;
     stop_race_clock();
-    f.result = show_message(window_handle, param_2, param_3, param_4);
+    f.result = show_message(window_handle, text, title, flags);
     race_page_open = f.saved;
     if ((int)(char)session_started == 1) {
         if ((unsigned int)(unsigned char)race_page_open == 1) {

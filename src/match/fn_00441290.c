@@ -11,31 +11,31 @@ extern unsigned int DAT_006e57a4;
 extern unsigned int DAT_006e57ac;
 extern unsigned int panel_x;
 extern unsigned int _DAT_00697430;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_line(int left, int top, int right, int bottom, unsigned int colour);
+int shade_area(int x, int y, int width, int height, int shade);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00441290(int param_1, int param_2)
+void FUN_00441290(int team, int redraw)
 {
-    int iVar3;
-    int iVar4;
+    int x;
+    int y;
 
-    iVar3 = panel_x + 0x14;
-    iVar4 = param_1 * 0x12 + 100;
-    if (param_2 != 0) {
-        shade_area(iVar3, iVar4, 100, 0x10, 0x700);
+    x = panel_x + 0x14;
+    y = team * 0x12 + 100;
+    if (redraw != 0) {
+        shade_area(x, y, 100, 0x10, 0x700);
     }
-    if (_DAT_00697430 == param_1) {
+    if (_DAT_00697430 == team) {
         text_colour = 0xdc;
     }
     else {
         text_colour = 0xb;
     }
-    draw_text(&team_names + (unsigned int)teams[param_1].name * 0x14, iVar3 + 3,
-        iVar4, 0);
-    draw_line(panel_controls[2].left, iVar4 + 0x10, panel_controls[2].right, iVar4 + 0x10, 0xe);
-    if (param_2 != 0) {
-        show_area(iVar3, iVar4, 100, 0x10);
+    draw_text(&team_names + (unsigned int)teams[team].name * 0x14, x + 3,
+        y, 0);
+    draw_line(panel_controls[2].left, y + 0x10, panel_controls[2].right, y + 0x10, 0xe);
+    if (redraw != 0) {
+        show_area(x, y, 100, 0x10);
     }
 }

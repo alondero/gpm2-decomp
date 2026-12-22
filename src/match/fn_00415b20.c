@@ -12,13 +12,13 @@ extern char unsaved_changes;
 extern unsigned char DAT_006b7588;
 extern short player_team;
 extern int panel_control;
-int close_panel(int param_1);
+int close_panel(int flags);
 int refresh_panel();
 int draw_driver_new_role_panel(void);
 int FUN_0042b430(void);
-int find_driver(unsigned int param_1, unsigned int param_2);
-int show_page_busy(int a1);
-int show_page(int a1);
+int find_driver(unsigned int team, unsigned int seat);
+int show_page_busy(int flags);
+int show_page(int flags);
 int FUN_005022a0(int param_1, int param_2, int param_3);
 
 void driver_new_role_panel_action(void)

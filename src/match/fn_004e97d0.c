@@ -18,19 +18,19 @@ extern unsigned char DAT_0071b090;
 extern unsigned char DAT_0071b09c;
 extern char s___2d__0071b094[];
 int draw_text();
-int text_width(int param_1, unsigned int param_2);
-int draw_page_background(char param_1);
-int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
+int text_width(int text, unsigned int font);
+int draw_page_background(char background);
+int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
 int sprintf();
 int strcpy();
 
 void draw_constructors_championship_page(void)
 {
     struct {
-        int cc;
-        int ss;
-        int ff;
-        int vv;
+        int text_2;
+        int text_3;
+        int text_4;
+        int format;
         int rows;
         int outer;
         int y;
@@ -45,20 +45,20 @@ void draw_constructors_championship_page(void)
     draw_page_background(0x24);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1bbd, &text_buffer, 0xff);
-    frame.vv = (int)&text_buffer;
-    sprintf(frame.text, frame.vv, (int)current_year);
+    frame.format = (int)&text_buffer;
+    sprintf(frame.text, frame.format, (int)current_year);
     draw_aligned_text(frame.text, 0x27, 0x37, 10, 0, 0);
     draw_aligned_text(frame.text, 0x25, 0x35, 0xe0, 0, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1bbe, &text_buffer, 0xff);
-    frame.ff = (int)&text_buffer;
-    draw_text(frame.ff, 0xa8, 0x78, 0);
+    frame.text_4 = (int)&text_buffer;
+    draw_text(frame.text_4, 0xa8, 0x78, 0);
     LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    frame.ss = (int)&text_buffer;
-    draw_text(frame.ss, 0xcf, 0x78, 0);
+    frame.text_3 = (int)&text_buffer;
+    draw_text(frame.text_3, 0xcf, 0x78, 0);
     LoadStringA(app_instance, 0x1197, &text_buffer, 0xff);
-    frame.cc = (int)&text_buffer;
-    draw_text(frame.cc, 0x1b8, 0x78, 0);
+    frame.text_2 = (int)&text_buffer;
+    draw_text(frame.text_2, 0x1b8, 0x78, 0);
     text_colour = 0xb;
     for (; (int)frame.outer < 0x10; frame.outer = frame.outer + 1) {
         frame.seen = 0;

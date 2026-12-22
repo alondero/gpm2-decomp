@@ -4,13 +4,13 @@
 #include "control.h"
 
 extern unsigned int DAT_006803c0;
-int FUN_0046f8b0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
+int FUN_0046f8b0(int left, unsigned int top, unsigned int right, unsigned int bottom, unsigned int picture, unsigned int text_x, char *text, unsigned int param_8);
 
-void FUN_0046f210(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
+void FUN_0046f210(int control, unsigned int text_x, unsigned int text, unsigned int param_4)
 {
-    FUN_0046f8b0(panel_controls[param_1].left, panel_controls[param_1].top,
-        panel_controls[param_1].right, panel_controls[param_1].bottom,
-        panel_controls[param_1].picture, param_2, param_3,
-        panel_controls[param_1].pressed_picture | param_4);
-    DAT_006803c0 = param_1;
+    FUN_0046f8b0(panel_controls[control].left, panel_controls[control].top,
+        panel_controls[control].right, panel_controls[control].bottom,
+        panel_controls[control].picture, text_x, text,
+        panel_controls[control].pressed_picture | param_4);
+    DAT_006803c0 = control;
 }

@@ -7,13 +7,13 @@ extern unsigned char DAT_0054b9d0[];
 extern int DAT_0054cc2c;
 extern unsigned char text_buffer[];
 extern int app_instance;
-void centre_window(int dialog, int parent);
+void centre_window(int handle, int other_handle);
 int FUN_005361a0();
-__declspec(dllimport) int __stdcall SendDlgItemMessageA(int dialog, int item, int message, int wparam, int lparam);
-__declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int length);
-__declspec(dllimport) int __stdcall MessageBoxA(int window, char *text, char *title, int type);
-__declspec(dllimport) int __stdcall EndDialog(int dialog, int result);
-__declspec(dllimport) int __stdcall DialogBoxParamA(int instance, int template, int parent, int proc, int param);
+__declspec(dllimport) int __stdcall SendDlgItemMessageA(int handle, int item, int message, int wparam, int lparam);
+__declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
+__declspec(dllimport) int __stdcall MessageBoxA(int handle, char *text, char *title, int flags);
+__declspec(dllimport) int __stdcall EndDialog(int handle, int result);
+__declspec(dllimport) int __stdcall DialogBoxParamA(int instance, int template, int handle, int proc, int lparam);
 
 int __stdcall FUN_00536030(int dialog, int message, int wparam, int lparam)
 {

@@ -27,28 +27,28 @@ void fia_notice_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_16c;
-        int local_168;
-        int local_164;
-        int local_160;
-        int local_15c;
-        int local_158;
-        int local_154;
-        int local_150;
-        int local_14c;
-        int local_148;
-        int local_144;
+        int title;
+        int format;
+        int title_2;
+        int format_2;
+        int text;
+        int title_3;
+        int text_2;
+        int title_4;
+        int text_3;
+        int title_5;
+        int roll;
         int local_140;
-        char local_13c[300];
+        char text_4[300];
         int local_10;
         int local_c;
-        int local_8;
-        int local_4;
+        int amount;
+        int amount_2;
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = events[event_index].values[3];
-    _f.local_4 = events[event_index].values[4];
+    _f.amount = events[event_index].values[3];
+    _f.amount_2 = events[event_index].values[4];
     _f.local_c = events[event_index].values[5];
     switch (active_control) {
         return;
@@ -65,59 +65,59 @@ void fia_notice_page_action(void)
     case 2:
         if (active_control == 2) {
             LoadStringA(app_instance, 0x2199, (int)title_buffer, 0xff);
-            _f.local_148 = (int)title_buffer;
+            _f.title_5 = (int)title_buffer;
             LoadStringA(app_instance, 0x2198, (int)text_buffer, 0xff);
-            _f.local_14c = (int)text_buffer;
-            if (show_message(main_window, _f.local_14c, _f.local_148, 4) == 6) {
-                _f.local_144 = rand() * 6 / 0x7fff;
+            _f.text_3 = (int)text_buffer;
+            if (show_message(main_window, _f.text_3, _f.title_5, 4) == 6) {
+                _f.roll = rand() * 6 / 0x7fff;
                 _f.local_140 = events[event_index].values[2];
-                switch (_f.local_144) {
+                switch (_f.roll) {
                 case 0:
                     LoadStringA(app_instance, 0x2199, (int)title_buffer, 0xff);
-                    _f.local_150 = (int)title_buffer;
+                    _f.title_4 = (int)title_buffer;
                     LoadStringA(app_instance, 0x219a, (int)text_buffer, 0xff);
-                    _f.local_154 = (int)text_buffer;
-                    show_message(main_window, _f.local_154, _f.local_150, 0);
+                    _f.text_2 = (int)text_buffer;
+                    show_message(main_window, _f.text_2, _f.title_4, 0);
                     _f.local_c = 0;
-                    _f.local_8 = _f.local_c;
-                    _f.local_4 = _f.local_8;
+                    _f.amount = _f.local_c;
+                    _f.amount_2 = _f.amount;
                     break;
                 case 1:
                 case 2:
                     LoadStringA(app_instance, 0x2199, (int)title_buffer, 0xff);
-                    _f.local_158 = (int)title_buffer;
+                    _f.title_3 = (int)title_buffer;
                     LoadStringA(app_instance, 0x219b, (int)text_buffer, 0xff);
-                    _f.local_15c = (int)text_buffer;
-                    show_message(main_window, _f.local_15c, _f.local_158, 0);
+                    _f.text = (int)text_buffer;
+                    show_message(main_window, _f.text, _f.title_3, 0);
                     break;
                 default:
-                    if (_f.local_8 == 0) {
-                        _f.local_8 = 0xc350;
+                    if (_f.amount == 0) {
+                        _f.amount = 0xc350;
                         LoadStringA(app_instance, 0x219c, (int)text_buffer, 0xff);
-                        _f.local_160 = (int)text_buffer;
-                        sprintf((int)_f.local_13c, _f.local_160, money_text(_f.local_8));
+                        _f.format_2 = (int)text_buffer;
+                        sprintf((int)_f.text_4, _f.format_2, money_text(_f.amount));
                         LoadStringA(app_instance, 0x2199, (int)title_buffer, 0xff);
-                        _f.local_164 = (int)title_buffer;
-                        show_message(main_window, (int)_f.local_13c, _f.local_164, 0);
+                        _f.title_2 = (int)title_buffer;
+                        show_message(main_window, (int)_f.text_4, _f.title_2, 0);
                     }
                     else {
-                        _f.local_8 <<= 1;
+                        _f.amount <<= 1;
                         LoadStringA(app_instance, 0x219d, (int)text_buffer, 0xff);
-                        _f.local_168 = (int)text_buffer;
-                        sprintf((int)_f.local_13c, _f.local_168, money_text(_f.local_8));
+                        _f.format = (int)text_buffer;
+                        sprintf((int)_f.text_4, _f.format, money_text(_f.amount));
                         LoadStringA(app_instance, 0x2199, (int)title_buffer, 0xff);
-                        _f.local_16c = (int)title_buffer;
-                        show_message(main_window, (int)_f.local_13c, _f.local_16c, 0);
+                        _f.title = (int)title_buffer;
+                        show_message(main_window, (int)_f.text_4, _f.title, 0);
                     }
                     break;
                 }
             }
         }
-        if (_f.local_8 != 0) {
-            book_payment(player_team, 0x18, _f.local_8);
+        if (_f.amount != 0) {
+            book_payment(player_team, 0x18, _f.amount);
         }
-        if (_f.local_4 != 0) {
-            teams[player_team].absent = (char)_f.local_4;
+        if (_f.amount_2 != 0) {
+            teams[player_team].absent = (char)_f.amount_2;
         }
         if (_f.local_c != 0) {
             FUN_004c59e0(player_team);
@@ -127,10 +127,10 @@ void fia_notice_page_action(void)
             FUN_004c59e0(player_team);
             _f.local_10 = 1;
         }
-        if (_f.local_8 != 0) {
+        if (_f.amount != 0) {
             _f.local_10 = 0;
         }
-        if (_f.local_4 != 0) {
+        if (_f.amount_2 != 0) {
             _f.local_10 = 2;
         }
         if (_f.local_10 != -1) {

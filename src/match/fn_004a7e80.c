@@ -7,41 +7,41 @@
 extern unsigned char season_number;
 extern char s_cars_carovr_d_pcx_00718ba8[];
 extern char s_cars_scars_d_pcx_00718bbc[];
-int load_backdrop(char *param_1, unsigned int param_2);
-int FUN_00479d40(unsigned int param_1, unsigned int param_2, int param_3);
+int load_backdrop(char *name, unsigned int flags);
+int FUN_00479d40(unsigned int team, unsigned int seat, int param_3);
 int sprintf();
 
-void FUN_004a7e80(int param_1, int param_2, int param_3, unsigned int param_4)
+void FUN_004a7e80(int team, int seat, int other_seat, unsigned int flags)
 {
-    char local_38 [52];
+    char name [52];
 
-    if (param_4 != 0) {
-        param_4 = 0x7fff;
+    if (flags != 0) {
+        flags = 0x7fff;
     }
-    sprintf(local_38, s_cars_carovr_d_pcx_00718ba8, (unsigned int)teams[param_1].livery);
-    if (param_3 == 0) {
-        load_backdrop(local_38, 0x34);
+    sprintf(name, s_cars_carovr_d_pcx_00718ba8, (unsigned int)teams[team].livery);
+    if (other_seat == 0) {
+        load_backdrop(name, 0x34);
     }
-    else if (param_3 == 1) {
-        load_backdrop(local_38, 0x35);
+    else if (other_seat == 1) {
+        load_backdrop(name, 0x35);
     }
-    else if (param_3 == 2) {
-        load_backdrop(local_38, 0x74);
+    else if (other_seat == 2) {
+        load_backdrop(name, 0x74);
     }
-    if (((param_4 & 2) != 0) &&
-        (chassis[param_1][param_2].season_built < (short)(unsigned short)season_number)) {
-        sprintf(local_38, s_cars_scars_d_pcx_00718bbc, (unsigned int)teams[param_1].livery);
-        if (param_3 == 0) {
-            load_backdrop(local_38, 0x34);
+    if (((flags & 2) != 0) &&
+        (chassis[team][seat].season_built < (short)(unsigned short)season_number)) {
+        sprintf(name, s_cars_scars_d_pcx_00718bbc, (unsigned int)teams[team].livery);
+        if (other_seat == 0) {
+            load_backdrop(name, 0x34);
         }
-        else if (param_3 == 1) {
-            load_backdrop(local_38, 0x35);
+        else if (other_seat == 1) {
+            load_backdrop(name, 0x35);
         }
-        else if (param_3 == 2) {
-            load_backdrop(local_38, 0x74);
+        else if (other_seat == 2) {
+            load_backdrop(name, 0x74);
         }
     }
-    if ((param_4 & 1) != 0) {
-        FUN_00479d40(param_1, param_3, 0);
+    if ((flags & 1) != 0) {
+        FUN_00479d40(team, other_seat, 0);
     }
 }

@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int newest_part(int param_1, int param_2)
+int newest_part(int team, int component)
 {
     struct {
         int count;
@@ -11,7 +11,7 @@ int newest_part(int param_1, int param_2)
     } frame;
 
     frame.count = 0;
-    frame.ptr = teams[param_1].part_owned[param_2];
+    frame.ptr = teams[team].part_owned[component];
     for (; frame.count < 0x10; frame.count++) {
         if (*frame.ptr++ == 0x10) {
             return frame.count - 1;

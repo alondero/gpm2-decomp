@@ -10,32 +10,32 @@ extern char unsaved_changes;
 extern int mouse_x;
 extern short player_team;
 extern int panel_control;
-int close_panel(int param_1);
+int close_panel(int flags);
 int refresh_panel();
 int draw_staff_time_panel(void);
 
 void staff_time_panel_action(void)
 {
-    short *psVar2;
+    short *line_share;
 
-    psVar2 = (short *)(&teams[player_team].line_share[DAT_00680408]);
+    line_share = (short *)(&teams[player_team].line_share[DAT_00680408]);
     switch(panel_control) {
     case 0:
         close_panel(0);
         break;
     case 1:
-        *psVar2 = (panel_controls[1].right - mouse_x) - 10;
+        *line_share = (panel_controls[1].right - mouse_x) - 10;
         break;
     case 2:
-        (*psVar2)--;
+        (*line_share)--;
         break;
     case 3:
-        (*psVar2)++;
+        (*line_share)++;
         break;
     }
     if (panel_control != 0) {
-        *psVar2 = ((*psVar2 < 100 ? *psVar2 : 100) > 0) ?
-            (*psVar2 < 100 ? *psVar2 : 100) : 0;
+        *line_share = ((*line_share < 100 ? *line_share : 100) > 0) ?
+            (*line_share < 100 ? *line_share : 100) : 0;
         unsaved_changes = 1;
         draw_staff_time_panel();
         refresh_panel();

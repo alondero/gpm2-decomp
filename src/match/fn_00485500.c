@@ -8,15 +8,15 @@ extern short car_count;
 extern char DAT_0066d3b2;
 extern int active_control;
 extern char DAT_00718788;
-char FUN_00403630(int param_1, int param_2, int param_3, int param_4);
+char mouse_is_inside(int left, int top, int right, int bottom);
 int show_race_page(void);
-void show_page(int param_1);
+void show_page(int flags);
 int draw_pick_car_on_track_page(void);
-int show_car_details_panel(unsigned int param_1);
-unsigned int FUN_00485fc0(int param_1);
+int show_car_details_panel(unsigned int car);
+unsigned int FUN_00485fc0(int car);
 int resume_race_clock(void);
-int restore_window(int param_1);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+int restore_window(int window);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
 void FUN_00485500(void)
 {
@@ -30,7 +30,7 @@ void FUN_00485500(void)
     case 1:
         for (frame.index = (int)car_count - 1; frame.index >= 0; frame.index = frame.index - 1) {
             if (FUN_00485fc0(frame.index) != 0) {
-                if (FUN_00403630(cars[frame.index].x - 1,
+                if (mouse_is_inside(cars[frame.index].x - 1,
                     cars[frame.index].y - 1,
                     cars[frame.index].x + 0x11,
                     cars[frame.index].y + 0xc) != 0) {

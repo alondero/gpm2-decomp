@@ -13,20 +13,20 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern char s_weat_d_pcx_0071c098[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00407da0(unsigned int param_1, int param_2, unsigned int param_3, int param_4, unsigned int param_5);
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, int param_7);
-int load_backdrop(char *param_1, unsigned int param_2);
-int activate_window(int param_1);
+int draw_text(unsigned char *text, int x, int y, int font);
+int fill_rectangle(unsigned int left, int top, unsigned int right, int bottom, unsigned int colour);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, int flags);
+int load_backdrop(char *name, unsigned int flags);
+int activate_window(int window);
 int sprintf();
 
 void draw_tv_report_panel(void)
 {
 #pragma pack(push, 1)
     struct {
-        int iVar1;
-        char local_80 [20];
-        int local_6c;
+        int text;
+        char name [20];
+        int top;
         int local_68 [25];
     } _f;
 #pragma pack(pop)
@@ -60,16 +60,16 @@ void draw_tv_report_panel(void)
     switch ((int)(unsigned char)DAT_006510d0) {
     case 0x14:
         text_colour = 0xb;
-        sprintf(_f.local_80, s_weat_d_pcx_0071c098, target_weather + 1);
-        load_backdrop(_f.local_80, 0x34);
-        _f.local_6c = 0x102;
-        FUN_00407da0(0x9d, _f.local_6c, 0x13d, _f.local_6c + 0x10, 0x19);
-        draw_bevel(0x9d, _f.local_6c, 0x13d, _f.local_6c + 0x10, 0xb, 0xb, 0);
+        sprintf(_f.name, s_weat_d_pcx_0071c098, target_weather + 1);
+        load_backdrop(_f.name, 0x34);
+        _f.top = 0x102;
+        fill_rectangle(0x9d, _f.top, 0x13d, _f.top + 0x10, 0x19);
+        draw_bevel(0x9d, _f.top, 0x13d, _f.top + 0x10, 0xb, 0xb, 0);
         text_colour = 0xb;
         LoadStringA((&app_instance)[0], (_f.local_68 + ((int)weather_now + 0))[(int)target_weather * 5] + 0x26b6, &text_buffer,
             0xff);
-        _f.iVar1 = (int)&text_buffer;
-        draw_text(_f.iVar1, 0xa0, _f.local_6c + 1, 0);
+        _f.text = (int)&text_buffer;
+        draw_text(_f.text, 0xa0, _f.top + 1, 0);
         break;
     }
 }

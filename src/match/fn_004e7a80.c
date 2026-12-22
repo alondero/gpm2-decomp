@@ -3,7 +3,7 @@
 
 extern unsigned char DAT_006ba644;
 extern unsigned int pressed_key;
-int add_news(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_news(unsigned int story, unsigned int param_2, unsigned int param_3);
 int FUN_004e82b0(void);
 int FUN_004e8320(void);
 int FUN_004e8390(void);

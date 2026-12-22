@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5b00.
 
+#include "engine.h"
 #include "driver.h"
 #include "team.h"
 
 extern char DAT_005b7980[];
 extern char DAT_005b7981[];
 extern int page_choice_1;
-extern char DAT_0069def0[];
 extern char team_names[];
 extern unsigned char season_number;
 extern char manufacturer_names[];
@@ -62,463 +62,463 @@ extern int rand();
 extern int sprintf();
 extern int strcpy();
 
-void write_news_story(int param_1, int param_2, int param_3, int param_4)
+void write_news_story(int param_1, int story, int driver, int team)
 {
 #pragma pack(push, 1)
     struct {
-        int local_3fc;
-        int local_3f8;
-        int local_3f4;
-        int local_3f0;
-        int local_3ec;
-        int local_3e8;
-        int local_3e4;
-        int local_3e0;
-        int local_3dc;
-        int local_3d8;
-        int local_3d4;
-        int local_3d0;
-        int local_3cc;
-        int local_3c8;
-        int local_3c4;
-        int local_3c0;
-        int local_3bc;
-        int local_3b8;
-        int local_3b4;
-        int local_3b0;
-        int local_3ac;
-        int local_3a8;
-        int local_3a4;
-        int local_3a0;
-        int local_39c;
-        int local_398;
-        int local_394;
-        int local_390;
-        int local_38c;
-        int local_388;
-        int local_384;
-        int local_380;
-        int local_37c;
-        int local_378;
-        int local_374;
-        int local_370;
-        int local_36c;
-        int local_368;
-        int local_364;
-        int local_360;
-        int local_35c;
-        int local_358;
-        int local_354;
-        int local_350;
-        int local_34c;
-        int local_348;
-        int local_344;
-        int local_340;
-        int local_33c;
-        int local_338;
-        int local_334;
-        int local_330;
-        int local_32c;
-        int local_328;
-        int local_324;
-        int local_320;
-        int local_31c;
-        int local_318;
-        int local_314;
+        int format;
+        int format_2;
+        int format_3;
+        int format_4;
+        int format_5;
+        int format_6;
+        int format_7;
+        int format_8;
+        int format_9;
+        int format_10;
+        int format_11;
+        int format_12;
+        int format_13;
+        int format_14;
+        int format_15;
+        int format_16;
+        int format_17;
+        int format_18;
+        int format_19;
+        int format_20;
+        int format_21;
+        int format_22;
+        int format_23;
+        int format_24;
+        int format_25;
+        int format_26;
+        int format_27;
+        int format_28;
+        int format_29;
+        int format_30;
+        int format_31;
+        int format_32;
+        int format_33;
+        int format_34;
+        int format_35;
+        int format_36;
+        int format_37;
+        int format_38;
+        int format_39;
+        int format_40;
+        int format_41;
+        int format_42;
+        int format_43;
+        int format_44;
+        int format_45;
+        int format_46;
+        int format_47;
+        int format_48;
+        int format_49;
+        int format_50;
+        int format_51;
+        int format_52;
+        int format_53;
+        int format_54;
+        int format_55;
+        int format_56;
+        int format_57;
+        int format_58;
+        int format_59;
         int local_310;
         int local_30c;
         int local_308;
-        int local_304;
-        int local_300;
-        char local_2fc[92];
-        int local_2a0;
+        int trimmed;
+        int trimmed_2;
+        char trimmed_3[92];
+        int team;
         int local_29c;
-        int local_298;
+        int trimmed_4;
         int local_294;
-        char local_290[72];
+        char trimmed_5[72];
         char local_248[240];
-        char local_158[60];
-        char local_11c[72];
-        char local_d4[32];
-        int local_b4;
-        char local_b0[92];
-        char local_54[72];
+        char trimmed_6[60];
+        char trimmed_7[72];
+        char text[32];
+        int text_2;
+        char text_3[92];
+        char trimmed_8[72];
         int local_c;
-        int local_8;
-        int local_4;
+        int other_team;
+        int amount;
     } _f;
 #pragma pack(pop)
 
-    _f.local_2a0 = param_3;
-    _f.local_8 = param_4;
+    _f.team = driver;
+    _f.other_team = team;
     _f.local_c = 0;
-    if (_f.local_2a0 < 0xd) {
-        trim_name((int)(team_names + teams[_f.local_2a0].name * 0x14), (int)_f.local_54);
-        _f.local_304 = (int)_f.local_54;
-        trim_name(*(int *)(manager_names + teams[_f.local_2a0].manager * 4), (int)_f.local_158);
+    if (_f.team < 0xd) {
+        trim_name((int)(team_names + teams[_f.team].name * 0x14), (int)_f.trimmed_8);
+        _f.trimmed = (int)_f.trimmed_8;
+        trim_name(*(int *)(manager_names + teams[_f.team].manager * 4), (int)_f.trimmed_6);
     }
-    if (param_4 < 0xd) {
-        trim_name((int)(team_names + teams[param_4].name * 0x14), (int)_f.local_11c);
-        _f.local_298 = (int)_f.local_11c;
+    if (team < 0xd) {
+        trim_name((int)(team_names + teams[team].name * 0x14), (int)_f.trimmed_7);
+        _f.trimmed_4 = (int)_f.trimmed_7;
     }
-    trim_name(driver_name(_f.local_2a0), (int)_f.local_290);
-    _f.local_300 = (int)_f.local_290;
-    switch (param_2) {
+    trim_name(driver_name(_f.team), (int)_f.trimmed_5);
+    _f.trimmed_2 = (int)_f.trimmed_5;
+    switch (story) {
     case 0x1a:
         LoadStringA(app_instance, 0x10cc, (int)text_buffer, 0xff);
         _f.local_308 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_308);
+        sprintf((int)_f.text_3, _f.local_308);
         if (rand() * 2 / 0x7fff == 0) {
-            strcpy((int)_f.local_d4, "imgd355.pcx");
+            strcpy((int)_f.text, "imgd355.pcx");
         }
         else {
-            strcpy((int)_f.local_d4, "imgd361.pcx");
+            strcpy((int)_f.text, "imgd361.pcx");
         }
         break;
     case 0x36:
         LoadStringA(app_instance, 0x276d, (int)text_buffer, 0xff);
         _f.local_30c = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_30c);
-        strcpy((int)_f.local_d4, "img28.pcx");
+        sprintf((int)_f.text_3, _f.local_30c);
+        strcpy((int)_f.text, "img28.pcx");
         break;
     case 1:
         LoadStringA(app_instance, 0x10cd, (int)text_buffer, 0xff);
         _f.local_310 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_310, current_year);
-        strcpy((int)_f.local_d4, "img87.pcx");
+        sprintf((int)_f.text_3, _f.local_310, current_year);
+        strcpy((int)_f.text, "img87.pcx");
         break;
     case 2:
         LoadStringA(app_instance, 0x10ce, (int)text_buffer, 0xff);
-        _f.local_314 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_314, _f.local_300);
-        strcpy((int)_f.local_d4, "img72.pcx");
+        _f.format_59 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_59, _f.trimmed_2);
+        strcpy((int)_f.text, "img72.pcx");
         _f.local_c = 3;
         break;
     case 3:
         LoadStringA(app_instance, 0x10cf, (int)text_buffer, 0xff);
-        _f.local_318 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_318, _f.local_300);
+        _f.format_58 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_58, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071acb4);
+        strcpy((int)_f.text, (int)DAT_0071acb4);
         break;
     case 4:
         LoadStringA(app_instance, 0x10d0, (int)text_buffer, 0xff);
-        _f.local_31c = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_31c, _f.local_300);
+        _f.format_57 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_57, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, "img24.pcx");
+        strcpy((int)_f.text, "img24.pcx");
         break;
     case 5:
         LoadStringA(app_instance, 0x10d1, (int)text_buffer, 0xff);
-        _f.local_320 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_320, _f.local_300);
+        _f.format_56 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_56, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, "img77.pcx");
+        strcpy((int)_f.text, "img77.pcx");
         break;
     case 6:
         LoadStringA(app_instance, 0x10d2, (int)text_buffer, 0xff);
-        _f.local_324 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_324, _f.local_300, param_4);
+        _f.format_55 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_55, _f.trimmed_2, team);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071acd8);
+        strcpy((int)_f.text, (int)DAT_0071acd8);
         break;
     case 0x30:
         LoadStringA(app_instance, 0x273e, (int)text_buffer, 0xff);
-        _f.local_328 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_328, _f.local_300);
+        _f.format_54 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_54, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071ace4);
+        strcpy((int)_f.text, (int)DAT_0071ace4);
         break;
     case 0x31:
         LoadStringA(app_instance, 0x273f, (int)text_buffer, 0xff);
-        _f.local_32c = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_32c, _f.local_300);
+        _f.format_53 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_53, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071acf0);
+        strcpy((int)_f.text, (int)DAT_0071acf0);
         break;
     case 0x32:
         LoadStringA(app_instance, 0x2740, (int)text_buffer, 0xff);
-        _f.local_330 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_330, _f.local_300);
+        _f.format_52 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_52, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071acfc);
+        strcpy((int)_f.text, (int)DAT_0071acfc);
         break;
     case 0x33:
         LoadStringA(app_instance, 0x2741, (int)text_buffer, 0xff);
-        _f.local_334 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_334, _f.local_300);
+        _f.format_51 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_51, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071ad08);
+        strcpy((int)_f.text, (int)DAT_0071ad08);
         break;
     case 7:
         LoadStringA(app_instance, 0x10d3, (int)text_buffer, 0xff);
-        _f.local_338 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_338, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071ad14);
+        _f.format_50 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_50, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071ad14);
         break;
     case 8:
         LoadStringA(app_instance, 0x10d4, (int)text_buffer, 0xff);
-        _f.local_33c = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_33c, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071ad20);
+        _f.format_49 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_49, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071ad20);
         break;
     case 9:
         LoadStringA(app_instance, 0x10d5, (int)text_buffer, 0xff);
-        _f.local_340 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_340, _f.local_300);
-        strcpy((int)_f.local_d4, (int)DAT_0071ad2c);
+        _f.format_48 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_48, _f.trimmed_2);
+        strcpy((int)_f.text, (int)DAT_0071ad2c);
         _f.local_c = 3;
         break;
     case 0x34:
         LoadStringA(app_instance, 0x2743, (int)text_buffer, 0xff);
-        _f.local_344 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_344, _f.local_300, (int)_f.local_11c);
-        strcpy((int)_f.local_d4, "img25.pcx");
+        _f.format_47 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_47, _f.trimmed_2, (int)_f.trimmed_7);
+        strcpy((int)_f.text, "img25.pcx");
         _f.local_c = 3;
         break;
     case 0x35:
         LoadStringA(app_instance, 0x2744, (int)text_buffer, 0xff);
-        _f.local_348 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_348, _f.local_300, (int)_f.local_11c);
-        strcpy((int)_f.local_d4, (int)DAT_0071ad44);
+        _f.format_46 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_46, _f.trimmed_2, (int)_f.trimmed_7);
+        strcpy((int)_f.text, (int)DAT_0071ad44);
         _f.local_c = 3;
         break;
     case 0xa:
         LoadStringA(app_instance, 0x10d6, (int)text_buffer, 0xff);
-        _f.local_34c = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_34c, _f.local_300);
-        strcpy((int)_f.local_d4, (int)DAT_0071ad50);
+        _f.format_45 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_45, _f.trimmed_2);
+        strcpy((int)_f.text, (int)DAT_0071ad50);
         _f.local_c = 3;
         break;
     case 0xb:
         LoadStringA(app_instance, 0x10d7, (int)text_buffer, 0xff);
-        _f.local_350 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_350, _f.local_304);
+        _f.format_44 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_44, _f.trimmed);
         _f.local_c = 1;
-        strcpy((int)_f.local_d4, (int)DAT_0071ad5c);
+        strcpy((int)_f.text, (int)DAT_0071ad5c);
         break;
     case 0xc:
         LoadStringA(app_instance, 0x10d8, (int)text_buffer, 0xff);
-        _f.local_354 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_354, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071ad68);
+        _f.format_43 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_43, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071ad68);
         _f.local_c = 1;
         break;
     case 0xd:
-        trim_name((int)(manufacturer_names + *(char *)(DAT_0069def0 + (*(unsigned char *)(DAT_005b7981 + page_choice_1 * 3) << 5)) * 0x14), (int)_f.local_2fc);
+        trim_name((int)(manufacturer_names + engines[*(unsigned char *)(DAT_005b7981 + page_choice_1 * 3)].name * 0x14), (int)_f.trimmed_3);
         LoadStringA(app_instance, 0x10d9, (int)text_buffer, 0xff);
-        _f.local_358 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_358, (int)_f.local_2fc);
-        strcpy((int)_f.local_d4, (int)DAT_0071ad74);
+        _f.format_42 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_42, (int)_f.trimmed_3);
+        strcpy((int)_f.text, (int)DAT_0071ad74);
         break;
     case 0xe:
         LoadStringA(app_instance, 0x10da, (int)text_buffer, 0xff);
-        _f.local_35c = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_35c, _f.local_304);
-        strcpy((int)_f.local_d4, "img78.pcx");
+        _f.format_41 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_41, _f.trimmed);
+        strcpy((int)_f.text, "img78.pcx");
         break;
     case 0xf:
         LoadStringA(app_instance, 0x10db, (int)text_buffer, 0xff);
-        _f.local_360 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_360, _f.local_304);
-        strcpy((int)_f.local_d4, "img74.pcx");
+        _f.format_40 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_40, _f.trimmed);
+        strcpy((int)_f.text, "img74.pcx");
         break;
     case 0x10:
-        switch (_f.local_8 & 3) {
+        switch (_f.other_team & 3) {
         case 0:
             LoadStringA(app_instance, 0x10dc, (int)text_buffer, 0xff);
-            _f.local_364 = (int)text_buffer;
-            sprintf((int)_f.local_b0, _f.local_364, _f.local_304);
+            _f.format_39 = (int)text_buffer;
+            sprintf((int)_f.text_3, _f.format_39, _f.trimmed);
             break;
         case 1:
             LoadStringA(app_instance, 0x10dd, (int)text_buffer, 0xff);
-            _f.local_368 = (int)text_buffer;
-            sprintf((int)_f.local_b0, _f.local_368, _f.local_304);
+            _f.format_38 = (int)text_buffer;
+            sprintf((int)_f.text_3, _f.format_38, _f.trimmed);
             break;
         default:
             LoadStringA(app_instance, 0x10de, (int)text_buffer, 0xff);
-            _f.local_36c = (int)text_buffer;
-            sprintf((int)_f.local_b0, _f.local_36c, _f.local_304);
+            _f.format_37 = (int)text_buffer;
+            sprintf((int)_f.text_3, _f.format_37, _f.trimmed);
             break;
         }
-        sprintf((int)_f.local_d4, "13%c.pcx", teams[param_3].livery + 0x41);
+        sprintf((int)_f.text, "13%c.pcx", teams[driver].livery + 0x41);
         break;
     case 0x11:
         LoadStringA(app_instance, 0x10df, (int)text_buffer, 0xff);
-        _f.local_370 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_370, _f.local_300);
+        _f.format_36 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_36, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071ada4);
+        strcpy((int)_f.text, (int)DAT_0071ada4);
         break;
     case 0x12:
         LoadStringA(app_instance, 0x10e0, (int)text_buffer, 0xff);
-        _f.local_374 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_374, _f.local_300);
+        _f.format_35 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_35, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071adb0);
+        strcpy((int)_f.text, (int)DAT_0071adb0);
         break;
     case 0x37:
         LoadStringA(app_instance, 0x2774, (int)text_buffer, 0xff);
-        _f.local_378 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_378);
-        strcpy((int)_f.local_d4, "img31.pcx");
+        _f.format_34 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_34);
+        strcpy((int)_f.text, "img31.pcx");
         break;
     case 0x38:
         LoadStringA(app_instance, 0x2781, (int)text_buffer, 0xff);
-        _f.local_37c = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_37c, _f.local_300);
+        _f.format_33 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_33, _f.trimmed_2);
         _f.local_c = 3;
-        strcpy((int)_f.local_d4, (int)DAT_0071adc8);
+        strcpy((int)_f.text, (int)DAT_0071adc8);
         break;
     case 0x13:
         LoadStringA(app_instance, 0x10e1, (int)text_buffer, 0xff);
-        _f.local_380 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_380, _f.local_304);
-        sprintf((int)_f.local_d4, (int)DAT_0071add4, teams[param_3].livery + 0x41, teams[param_3].livery + 0x61);
+        _f.format_32 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_32, _f.trimmed);
+        sprintf((int)_f.text, (int)DAT_0071add4, teams[driver].livery + 0x41, teams[driver].livery + 0x61);
         break;
     case 0x14:
         LoadStringA(app_instance, 0x10e2, (int)text_buffer, 0xff);
-        _f.local_384 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_384, _f.local_300);
-        strcpy((int)_f.local_d4, (int)DAT_0071ade0);
+        _f.format_31 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_31, _f.trimmed_2);
+        strcpy((int)_f.text, (int)DAT_0071ade0);
         _f.local_c = 3;
         break;
     case 0x15:
-        if ((char)drivers[param_3].absence_races <= 1 || (char)drivers[param_3].absence_races > 0xc8) {
-            drivers[param_3].absence_races = 2;
+        if ((char)drivers[driver].absence_races <= 1 || (char)drivers[driver].absence_races > 0xc8) {
+            drivers[driver].absence_races = 2;
         }
-        if (_f.local_8 == 0) {
+        if (_f.other_team == 0) {
             LoadStringA(app_instance, 0x23b4, (int)text_buffer, 0xff);
-            _f.local_388 = (int)text_buffer;
-            sprintf((int)_f.local_b0, _f.local_388, _f.local_300, (char)drivers[param_3].absence_races);
+            _f.format_30 = (int)text_buffer;
+            sprintf((int)_f.text_3, _f.format_30, _f.trimmed_2, (char)drivers[driver].absence_races);
         }
         else {
-            if (_f.local_8 == 0x64) {
+            if (_f.other_team == 0x64) {
                 LoadStringA(app_instance, 0xc84, (int)text_buffer, 0xff);
-                _f.local_38c = (int)text_buffer;
-                sprintf((int)_f.local_b0, _f.local_38c, _f.local_300);
+                _f.format_29 = (int)text_buffer;
+                sprintf((int)_f.text_3, _f.format_29, _f.trimmed_2);
             }
             else {
                 LoadStringA(app_instance, 0x10e3, (int)text_buffer, 0xff);
-                _f.local_390 = (int)text_buffer;
-                sprintf((int)_f.local_b0, _f.local_390, _f.local_300, (char)drivers[param_3].absence_races - 1);
+                _f.format_28 = (int)text_buffer;
+                sprintf((int)_f.text_3, _f.format_28, _f.trimmed_2, (char)drivers[driver].absence_races - 1);
             }
         }
-        strcpy((int)_f.local_d4, (int)DAT_0071adec);
+        strcpy((int)_f.text, (int)DAT_0071adec);
         _f.local_c = 3;
         break;
     case 0x16:
         LoadStringA(app_instance, 0x10f4, (int)text_buffer, 0xff);
-        _f.local_394 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_394, (int)_f.local_158, _f.local_304);
-        strcpy((int)_f.local_d4, "imgd317.pcx");
+        _f.format_27 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_27, (int)_f.trimmed_6, _f.trimmed);
+        strcpy((int)_f.text, "imgd317.pcx");
         break;
     case 0x17:
         LoadStringA(app_instance, 0x10f5, (int)text_buffer, 0xff);
-        _f.local_398 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_398, _f.local_304, (int)_f.local_158);
-        strcpy((int)_f.local_d4, "img16.pcx");
+        _f.format_26 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_26, _f.trimmed, (int)_f.trimmed_6);
+        strcpy((int)_f.text, "img16.pcx");
         break;
     case 0x18:
         LoadStringA(app_instance, 0x10f6, (int)text_buffer, 0xff);
-        _f.local_39c = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_39c, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae10);
+        _f.format_25 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_25, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071ae10);
         break;
     case 0x19:
         LoadStringA(app_instance, 0x10f7, (int)text_buffer, 0xff);
-        _f.local_3a0 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3a0, (int)_f.local_158);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae1c);
+        _f.format_24 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_24, (int)_f.trimmed_6);
+        strcpy((int)_f.text, (int)DAT_0071ae1c);
         break;
     case 0x1f:
         LoadStringA(app_instance, 0x10f7, (int)text_buffer, 0xff);
-        _f.local_3a4 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3a4, _f.local_300);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae28);
+        _f.format_23 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_23, _f.trimmed_2);
+        strcpy((int)_f.text, (int)DAT_0071ae28);
         _f.local_c = 3;
         break;
     case 0x1b:
         LoadStringA(app_instance, 0x10f8, (int)text_buffer, 0xff);
-        _f.local_3a8 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3a8, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae34);
+        _f.format_22 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_22, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071ae34);
         break;
     case 0x1c:
         LoadStringA(app_instance, 0x10f9, (int)text_buffer, 0xff);
-        _f.local_3ac = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3ac, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae40);
+        _f.format_21 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_21, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071ae40);
         break;
     case 0x1d:
         LoadStringA(app_instance, 0x10fa, (int)text_buffer, 0xff);
-        _f.local_3b0 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3b0, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae4c);
+        _f.format_20 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_20, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071ae4c);
         break;
     case 0x20:
         LoadStringA(app_instance, 0x10fc, (int)text_buffer, 0xff);
-        _f.local_3b4 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3b4);
-        strcpy((int)_f.local_d4, "img12519.pcx");
+        _f.format_19 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_19);
+        strcpy((int)_f.text, "img12519.pcx");
         break;
     case 0x2a:
         LoadStringA(app_instance, 0x271c, (int)text_buffer, 0xff);
-        _f.local_3b8 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3b8);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae68);
+        _f.format_18 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_18);
+        strcpy((int)_f.text, (int)DAT_0071ae68);
         break;
     case 0x2b:
         LoadStringA(app_instance, 0x271d, (int)text_buffer, 0xff);
-        _f.local_3bc = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3bc);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae78);
+        _f.format_17 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_17);
+        strcpy((int)_f.text, (int)DAT_0071ae78);
         break;
     case 0x2c:
         LoadStringA(app_instance, 0x271e, (int)text_buffer, 0xff);
-        _f.local_3c0 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3c0, _f.local_304, *(int *)(component_names + param_4 * 4));
-        strcpy((int)_f.local_d4, (int)DAT_0071ae88);
+        _f.format_16 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_16, _f.trimmed, *(int *)(component_names + team * 4));
+        strcpy((int)_f.text, (int)DAT_0071ae88);
         break;
     case 0x21:
         LoadStringA(app_instance, 0x10fd, (int)text_buffer, 0xff);
-        _f.local_3c4 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3c4, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071ae98);
+        _f.format_15 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_15, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071ae98);
         break;
     case 0x1e:
         LoadStringA(app_instance, 0x2393, (int)text_buffer, 0xff);
-        _f.local_3c8 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3c8, _f.local_304);
-        strcpy((int)_f.local_d4, "imgd377.pcx");
+        _f.format_14 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_14, _f.trimmed);
+        strcpy((int)_f.text, "imgd377.pcx");
         break;
     case 0x22:
         if (season_number == 0) {
             LoadStringA(app_instance, 0x1101, (int)text_buffer, 0xff);
-            _f.local_3cc = (int)text_buffer;
-            sprintf((int)_f.local_b0, _f.local_3cc, _f.local_304);
-            strcpy((int)_f.local_d4, "img12501.pcx");
+            _f.format_13 = (int)text_buffer;
+            sprintf((int)_f.text_3, _f.format_13, _f.trimmed);
+            strcpy((int)_f.text, "img12501.pcx");
         }
         else {
-            if ((short)teams[_f.local_2a0].history[season_number - 1].position > (short)teams[_f.local_2a0].history[season_number].position) {
+            if ((short)teams[_f.team].history[season_number - 1].position > (short)teams[_f.team].history[season_number].position) {
                 LoadStringA(app_instance, 0x1100, (int)text_buffer, 0xff);
-                _f.local_3d0 = (int)text_buffer;
-                sprintf((int)_f.local_b0, _f.local_3d0, _f.local_304);
-                strcpy((int)_f.local_d4, (int)DAT_0071aec4);
+                _f.format_12 = (int)text_buffer;
+                sprintf((int)_f.text_3, _f.format_12, _f.trimmed);
+                strcpy((int)_f.text, (int)DAT_0071aec4);
             }
             else {
-                if ((short)teams[_f.local_2a0].history[season_number - 1].position == (short)teams[_f.local_2a0].history[season_number].position) {
+                if ((short)teams[_f.team].history[season_number - 1].position == (short)teams[_f.team].history[season_number].position) {
                     LoadStringA(app_instance, 0x2745, (int)text_buffer, 0xff);
-                    _f.local_3d4 = (int)text_buffer;
-                    sprintf((int)_f.local_b0, _f.local_3d4, _f.local_304);
-                    strcpy((int)_f.local_d4, (int)DAT_0071aed0);
+                    _f.format_11 = (int)text_buffer;
+                    sprintf((int)_f.text_3, _f.format_11, _f.trimmed);
+                    strcpy((int)_f.text, (int)DAT_0071aed0);
                 }
                 else {
-                    if ((short)teams[_f.local_2a0].history[season_number - 1].position < (short)teams[_f.local_2a0].history[season_number].position) {
+                    if ((short)teams[_f.team].history[season_number - 1].position < (short)teams[_f.team].history[season_number].position) {
                         LoadStringA(app_instance, 0x1102, (int)text_buffer, 0xff);
-                        _f.local_3d8 = (int)text_buffer;
-                        sprintf((int)_f.local_b0, _f.local_3d8, _f.local_304);
-                        strcpy((int)_f.local_d4, "img88.pcx");
+                        _f.format_10 = (int)text_buffer;
+                        sprintf((int)_f.text_3, _f.format_10, _f.trimmed);
+                        strcpy((int)_f.text, "img88.pcx");
                     }
                 }
             }
@@ -526,72 +526,72 @@ void write_news_story(int param_1, int param_2, int param_3, int param_4)
         break;
     case 0x23:
         LoadStringA(app_instance, 0x2742, (int)text_buffer, 0xff);
-        _f.local_3dc = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3dc, _f.local_304);
-        sprintf((int)_f.local_d4, (int)DAT_0071aee8, teams[param_3].livery + 0x41);
+        _f.format_9 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_9, _f.trimmed);
+        sprintf((int)_f.text, (int)DAT_0071aee8, teams[driver].livery + 0x41);
         break;
     case 0x24:
         LoadStringA(app_instance, 0x10f6, (int)text_buffer, 0xff);
-        _f.local_3e0 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3e0, _f.local_304);
-        sprintf((int)_f.local_d4, (int)DAT_0071aef4, teams[param_3].livery + 0x41);
+        _f.format_8 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_8, _f.trimmed);
+        sprintf((int)_f.text, (int)DAT_0071aef4, teams[driver].livery + 0x41);
         break;
     case 0x25:
         LoadStringA(app_instance, 0x25f3, (int)text_buffer, 0xff);
-        _f.local_3e4 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3e4, _f.local_304, _f.local_298);
-        strcpy((int)_f.local_d4, "img32.pcx");
+        _f.format_7 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_7, _f.trimmed, _f.trimmed_4);
+        strcpy((int)_f.text, "img32.pcx");
         _f.local_c = 1;
         break;
     case 0x26:
         LoadStringA(app_instance, 0x25f4, (int)text_buffer, 0xff);
-        _f.local_3e8 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3e8, _f.local_304);
-        strcpy((int)_f.local_d4, (int)DAT_0071af10);
+        _f.format_6 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_6, _f.trimmed);
+        strcpy((int)_f.text, (int)DAT_0071af10);
         break;
     case 0x28:
         LoadStringA(app_instance, 0x25f5, (int)text_buffer, 0xff);
-        _f.local_3ec = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3ec, _f.local_304, _f.local_298);
-        strcpy((int)_f.local_d4, (int)DAT_0071af20);
+        _f.format_5 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_5, _f.trimmed, _f.trimmed_4);
+        strcpy((int)_f.text, (int)DAT_0071af20);
         break;
     case 0x27:
-        _f.local_4 = param_4 * 0x3e8;
+        _f.amount = team * 0x3e8;
         LoadStringA(app_instance, 0x25f6, (int)text_buffer, 0xff);
-        _f.local_3f0 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3f0, _f.local_304, money_text(_f.local_4));
-        strcpy((int)_f.local_d4, (int)DAT_0071af30);
+        _f.format_4 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_4, _f.trimmed, money_text(_f.amount));
+        strcpy((int)_f.text, (int)DAT_0071af30);
         break;
     case 0x2d:
         LoadStringA(app_instance, 0x273b, (int)text_buffer, 0xff);
-        _f.local_3f4 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3f4);
-        strcpy((int)_f.local_d4, "imgd367.pcx");
+        _f.format_3 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_3);
+        strcpy((int)_f.text, "imgd367.pcx");
         break;
     case 0x2e:
         LoadStringA(app_instance, 0x273d, (int)text_buffer, 0xff);
-        _f.local_3f8 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3f8, current_year + 1);
-        strcpy((int)_f.local_d4, "img80.pcx");
+        _f.format_2 = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format_2, current_year + 1);
+        strcpy((int)_f.text, "img80.pcx");
         _f.local_c = 1;
         break;
     case 0x2f:
         LoadStringA(app_instance, 0x273c, (int)text_buffer, 0xff);
-        _f.local_3fc = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3fc);
-        strcpy((int)_f.local_d4, "imgd316.pcx");
+        _f.format = (int)text_buffer;
+        sprintf((int)_f.text_3, _f.format);
+        strcpy((int)_f.text, "imgd316.pcx");
         break;
     default:
-        sprintf((int)_f.local_b0, "Story %d not implemented!", *(unsigned char *)(DAT_005b7980 + page_choice_1 * 3));
+        sprintf((int)_f.text_3, "Story %d not implemented!", *(unsigned char *)(DAT_005b7980 + page_choice_1 * 3));
     }
-    _f.local_b4 = (int)_f.local_248;
-    strcpy(_f.local_b4, (int)_f.local_b0);
-    strcpy(_f.local_b4 + 0xc8, (int)_f.local_d4);
-    *(short *)(_f.local_b4 + 0xdc) = _f.local_294;
-    *(short *)(_f.local_b4 + 0xde) = _f.local_29c;
-    *(short *)(_f.local_b4 + 0xe6) = param_2;
-    *(short *)(_f.local_b4 + 0xe8) = param_3;
-    *(short *)(_f.local_b4 + 0xea) = param_4;
-    *(int *)(_f.local_b4 + 0xec) = _f.local_c;
-    FUN_004e77e0(param_1, _f.local_b4);
+    _f.text_2 = (int)_f.local_248;
+    strcpy(_f.text_2, (int)_f.text_3);
+    strcpy(_f.text_2 + 0xc8, (int)_f.text);
+    *(short *)(_f.text_2 + 0xdc) = _f.local_294;
+    *(short *)(_f.text_2 + 0xde) = _f.local_29c;
+    *(short *)(_f.text_2 + 0xe6) = story;
+    *(short *)(_f.text_2 + 0xe8) = driver;
+    *(short *)(_f.text_2 + 0xea) = team;
+    *(int *)(_f.text_2 + 0xec) = _f.local_c;
+    FUN_004e77e0(param_1, _f.text_2);
 }

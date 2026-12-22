@@ -15,30 +15,30 @@ extern unsigned int control_count;
 extern unsigned char DAT_00718c44;
 extern char s_dumgame_pcx_00718c38[];
 int no_key_action(void);
-int load_backdrop(char *param_1, unsigned int param_2);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int disable_control(int param_1);
+int load_backdrop(char *name, unsigned int flags);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int disable_control(int control);
 int draw_session_times_page(void);
 int draw_qualifying_times_page(void);
 int qualifying_times_page_action(void);
 int close_windows(void);
-int store_window(int param_1, unsigned int param_2);
-HCURSOR set_cursor(LPCSTR param_1);
+int store_window(int window, unsigned int handle);
+HCURSOR set_cursor(LPCSTR cursor_id);
 int FUN_00523130(void);
 
-void show_qualifying_times_page(int param_1)
+void show_qualifying_times_page(int busy)
 {
-    int local_8;
+    int i;
 
     close_windows();
     if (network_mode != 0) {
         FUN_00523130();
     }
     load_backdrop(s_dumgame_pcx_00718c38, 0x104);
-    for (local_8 = 0; local_8 < 0x27; local_8 = local_8 + 1) {
-        *(unsigned int *)(&DAT_0067db30 + local_8 * 4) = 0;
+    for (i = 0; i < 0x27; i = i + 1) {
+        *(unsigned int *)(&DAT_0067db30 + i * 4) = 0;
     }
     control_pictures = common_button_pictures;
     if ((network_mode != 0) && (network_player != 0)) {
@@ -48,12 +48,12 @@ void show_qualifying_times_page(int param_1)
         open_page(draw_session_times_page, qualifying_times_page_action, no_key_action);
     }
     add_control(2, &DAT_00718c44, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
-    if (param_1 != 0) {
+    if (busy != 0) {
         disable_control(control_count - 1);
         set_cursor((LPCSTR)0x7f02);
     }
     show_page(0);
-    DAT_00651b48 = (unsigned short)param_1;
+    DAT_00651b48 = (unsigned short)busy;
     store_window(0, main_window);
     FUN_00523130();
 }

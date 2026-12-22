@@ -17,22 +17,22 @@ extern char DAT_00715d7c;
 extern char DAT_00715d80;
 extern int control_count;
 extern char s_general_edy_00715d6c[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
 int FUN_0041a8f0(void);
 int draw_injured_drivers_page(void);
 int injured_drivers_page_action(void);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int show_page(unsigned int param_1);
-int dim_control(int param_1, int param_2);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
+int show_page(unsigned int flags);
+int dim_control(int control, int redraw);
 int add_icon_bar(void);
 
 void show_injured_drivers_page(void)
 {
-    int pp;
-    int mm;
+    int the_title;
+    int text;
 
     control_pictures = page_button_pictures;
     load_file(s_general_edy_00715d6c, control_pictures, 0x7bc0);
@@ -40,10 +40,10 @@ void show_injured_drivers_page(void)
     page_choice_2 = FUN_0041a8f0();
     if (page_choice_2 == 0) {
         LoadStringA(app_instance, 0x1922, &title_buffer, 0xff);
-        pp = (int)&title_buffer;
+        the_title = (int)&title_buffer;
         LoadStringA(app_instance, 0xce, &text_buffer, 0xff);
-        mm = (int)&text_buffer;
-        show_message(main_window, mm, pp, 0x30);
+        text = (int)&text_buffer;
+        show_message(main_window, text, the_title, 0x30);
     }
     else {
         open_page(draw_injured_drivers_page, injured_drivers_page_action, ignore_key);

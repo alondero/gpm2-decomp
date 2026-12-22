@@ -8,7 +8,7 @@ int _itoa();
 int strcat();
 int strcpy();
 
-void FUN_004b6e60(int param_1, char param_2)
+void add_fcheq_sound(int number_2, char append)
 {
     struct {
         char text[20];
@@ -16,10 +16,10 @@ void FUN_004b6e60(int param_1, char param_2)
     } local_20;
 
     strcpy(local_20.text, s_fcheq_00719620);
-    _itoa(param_1, local_20.number, 10);
+    _itoa(number_2, local_20.number, 10);
     strcat(local_20.text, local_20.number);
     strcat(local_20.text, s__wav__00719628);
-    if (param_2 == 0) {
+    if (append == 0) {
         strcpy(&commentary_text, local_20.text);
     }
     else {

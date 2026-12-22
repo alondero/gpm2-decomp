@@ -14,7 +14,7 @@ extern char DAT_006adb8b;
 extern char DAT_006b47fa;
 extern unsigned char DAT_006b4808;
 extern short player_team;
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int team, unsigned int seat);
 
 int FUN_004f9db0(int param_1)
 {

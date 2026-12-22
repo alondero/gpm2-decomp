@@ -16,23 +16,23 @@ extern unsigned int app_instance;
 extern unsigned char DAT_0071a898;
 extern unsigned char DAT_0071a89c;
 extern unsigned char *manager_names;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_coloured_panel_text(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
-int find_commercial_manager(int param_1);
-char * trim_name(char *param_1, char *param_2);
-int FUN_0047e090(int param_1, char *param_2);
-unsigned char * prefixed_money_text(unsigned int param_1, unsigned int param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
+int find_commercial_manager(int team);
+char * trim_name(char *name, char *trimmed);
+int FUN_0047e090(int param_1, char *text);
+unsigned char * prefixed_money_text(unsigned int prefix, unsigned int amount);
 int sprintf();
 
-void FUN_004dc120(int param_1)
+void FUN_004dc120(int team)
 {
     struct {
-        int cache1012;
-        int cache1015;
-        int cache1011;
-        int cache1010;
+        int format;
+        int format_2;
+        int format_3;
+        int format_4;
         int cache100f;
-        int cache2411;
+        int text_2;
         int cache100e;
         int cacheinitial;
         unsigned char temp1[32];
@@ -46,54 +46,54 @@ void FUN_004dc120(int param_1)
     f.row = 0x7c;
     LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
     f.cacheinitial = (int)&text_buffer;
-    sprintf(f.text, f.cacheinitial, trim_name((&manager_names)[teams[param_1].manager], f.temp1));
+    sprintf(f.text, f.cacheinitial, trim_name((&manager_names)[teams[team].manager], f.temp1));
     draw_text(f.text, 0x78, f.row, 0);
     f.row = f.row + 0x10;
-    switch ((unsigned int)mail[param_1][page_choice_3].values[0]) {
+    switch ((unsigned int)mail[team][page_choice_3].values[0]) {
     case 0:
     case 1:
-        if (mail[param_1][page_choice_3].values[0] == 1) {
+        if (mail[team][page_choice_3].values[0] == 1) {
             LoadStringA(app_instance, 0x100e, &text_buffer, 0xff);
             f.cache100e = (int)&text_buffer;
             draw_text(f.cache100e, 0x78, 100, 0);
         }
         else {
             LoadStringA(app_instance, 0x2411, &text_buffer, 0xff);
-            f.cache2411 = (int)&text_buffer;
-            draw_text(f.cache2411, 0x78, 100, 0);
+            f.text_2 = (int)&text_buffer;
+            draw_text(f.text_2, 0x78, 100, 0);
         }
-        FUN_0047e090(mail[param_1][page_choice_3].values[1], f.temp2);
+        FUN_0047e090(mail[team][page_choice_3].values[1], f.temp2);
         LoadStringA(app_instance, 0x100f, &text_buffer, 0xff);
         f.cache100f = (int)&text_buffer;
         sprintf(f.text, f.cache100f, f.temp2);
         f.row = f.row + 0x10;
         draw_text(f.text, 0x78, f.row, 0);
         LoadStringA(app_instance, 0x1010, &text_buffer, 0xff);
-        f.cache1010 = (int)&text_buffer;
-        sprintf(f.text, f.cache1010,
-            mail[param_1][page_choice_3].values[3]);
+        f.format_4 = (int)&text_buffer;
+        sprintf(f.text, f.format_4,
+            mail[team][page_choice_3].values[3]);
         f.row = f.row + 0x10;
         draw_text(f.text, 0x78, f.row, 0);
-        if (mail[param_1][page_choice_3].values[0] == 1) {
+        if (mail[team][page_choice_3].values[0] == 1) {
             LoadStringA(app_instance, 0x1011, &text_buffer, 0xff);
-            f.cache1011 = (int)&text_buffer;
-            sprintf(f.text, f.cache1011,
+            f.format_3 = (int)&text_buffer;
+            sprintf(f.text, f.format_3,
                 prefixed_money_text(&DAT_0071a898,
-                mail[param_1][page_choice_3].values[2]));
+                mail[team][page_choice_3].values[2]));
         }
         else {
             LoadStringA(app_instance, 0x1015, &text_buffer, 0xff);
-            f.cache1015 = (int)&text_buffer;
-            sprintf(f.text, f.cache1015,
+            f.format_2 = (int)&text_buffer;
+            sprintf(f.text, f.format_2,
                 prefixed_money_text(&DAT_0071a89c,
-                mail[param_1][page_choice_3].values[2]));
+                mail[team][page_choice_3].values[2]));
         }
         f.row = f.row + 0x10;
         draw_text(f.text, 0x78, f.row, 0);
-        f.ptr = (int)(&commercial_manager_names + find_commercial_manager(param_1) * 0x14);
+        f.ptr = (int)(&commercial_manager_names + find_commercial_manager(team) * 0x14);
         LoadStringA(app_instance, 0x1012, &text_buffer, 0xff);
-        f.cache1012 = (int)&text_buffer;
-        sprintf(f.text, f.cache1012, f.ptr);
+        f.format = (int)&text_buffer;
+        sprintf(f.text, f.format, f.ptr);
         draw_text(f.text, 0x78, 0x57, 0);
         f.row = f.row + 0x20;
         break;

@@ -17,10 +17,10 @@ extern char text_colour;
 extern int app_instance;
 extern char DAT_00717d80;
 int draw_panel_text();
-unsigned char * driver_name(int param_1);
-int draw_page_background(char param_1);
+unsigned char * driver_name(int driver);
+int draw_page_background(char background);
 int FUN_00472930(void);
-int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 
 void draw_insurance_page(void)

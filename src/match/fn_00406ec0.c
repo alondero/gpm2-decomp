@@ -10,10 +10,10 @@ extern int panel_control_count;
 extern unsigned int panel_flags;
 extern int panel_control;
 extern unsigned int panel_event;
-int draw_panel_control(int param_1, unsigned char param_2);
+int draw_panel_control(int control, unsigned char flags);
 int FUN_004074b0(void);
 int FUN_004505d0(void);
-int FUN_0046f430(int param_1);
+int FUN_0046f430(int control);
 
 void FUN_00406ec0(void)
 {

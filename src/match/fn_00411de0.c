@@ -22,19 +22,19 @@ extern unsigned int palette;
 extern unsigned char DAT_00715008;
 extern char s_I_don_t_think_this_is_a_real_PCX_00715c54[];
 extern char s_PCX_loader_00715c48[];
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
-unsigned int FUN_00412380(unsigned char *param_1, unsigned char *param_2, int param_3, int param_4, int param_5, unsigned int param_6);
-int FUN_004127b0(int param_1);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044dae0(int param_1, int param_2);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
+unsigned int FUN_00412380(unsigned char *screen, unsigned char *param_2, int param_3, int width, int height, unsigned int flags);
+int FUN_004127b0(int colours);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int FUN_0044dae0(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 int free();
 int malloc();
 int strcat();
 int strcpy();
 
-unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6)
+unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height_2, unsigned int flags)
 {
     struct frame {
         size_t file_size;
@@ -55,13 +55,13 @@ unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int par
     } f;
 
     f.screen = framebuffer;
-    f.file = _lopen(param_1, 0);
+    f.file = _lopen(name, 0);
     if (f.file == -1) {
         strcpy(f.filename, &DAT_00715008);
-        strcat(f.filename, param_1);
+        strcat(f.filename, name);
         f.file = _lopen(f.filename, 0);
         if (f.file == -1) {
-            if ((param_6 & 0x20) == 0) {
+            if ((flags & 0x20) == 0) {
                 for (f.counter_or_read = 0; (int)f.counter_or_read < 0x47b80; f.counter_or_read = f.counter_or_read + 1) {
                     *f.screen = 0x11;
                     f.screen = f.screen + 1;
@@ -73,7 +73,7 @@ unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int par
     f.counter_or_read = _lread(f.file, f.header, 0x80);
     if (((char)f.header[0] != 0xa0) && ((char)f.header[1] != 5)) {
         _lclose(f.file);
-        if ((param_6 & 8) != 0) {
+        if ((flags & 8) != 0) {
             if (show_message(main_window, s_I_don_t_think_this_is_a_real_PCX_00715c54,
                 s_PCX_loader_00715c48, 0x31) == 2) {
                 return 0;
@@ -83,28 +83,28 @@ unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int par
         return 0;
     }
 valid_header:
-    if (param_5 == 0) {
-        param_5 = 0x1cc;
+    if (height_2 == 0) {
+        height_2 = 0x1cc;
     }
-    if (param_4 == 0) {
-        param_4 = 0x280;
+    if (width == 0) {
+        width = 0x280;
     }
     f.height = (int)*(short *)(f.header + 10);
-    if ((param_5 + 0) < f.height) {
-        f.height = param_5;
+    if ((height_2 + 0) < f.height) {
+        f.height = height_2;
     }
     f.file_size = _llseek(f.file, 0, 2);
-    if ((param_6 & 2) != 0) {
-        f.screen = f.screen + (((param_5 - 1) - f.height) / 2) * 0x280;
+    if ((flags & 2) != 0) {
+        f.screen = f.screen + (((height_2 - 1) - f.height) / 2) * 0x280;
     }
-    f.screen = f.screen + param_3 * 0x280;
+    f.screen = f.screen + y * 0x280;
     f.row_width = (int)*(short *)(f.header + 0x42);
-    if ((param_6 & 1) != 0) {
-        f.x_start = (param_4 - f.row_width) / 2;
+    if ((flags & 1) != 0) {
+        f.x_start = (width - f.row_width) / 2;
         f.x_end = (f.x_start | 0) + f.row_width;
     }
     else {
-        if ((param_6 & 0x40) != 0) {
+        if ((flags & 0x40) != 0) {
             f.x_start = 0x280 - f.row_width;
             f.x_end = 0x280;
         }
@@ -113,8 +113,8 @@ valid_header:
             f.x_end = f.row_width;
         }
     }
-    f.x_start = f.x_start + param_2;
-    f.x_end = f.x_end + param_2;
+    f.x_start = f.x_start + x;
+    f.x_end = f.x_end + x;
     f.encoded_cursor = malloc(f.file_size);
     f.encoded_allocation = f.encoded_cursor;
     if (f.encoded_cursor == (void *)0x0) {
@@ -124,7 +124,7 @@ valid_header:
     _llseek(f.file, 0x80, 0);
     _hread(f.file, f.encoded_cursor, f.file_size - 0x80);
     _lclose(f.file);
-    if (((param_6 & 0x10) == 0) || ((param_6 & 0x80) != 0)) {
+    if (((flags & 0x10) == 0) || ((flags & 0x80) != 0)) {
         f.encoded_cursor += f.file_size - 0x80;
         f.encoded_cursor -= 0x300;
         GetPaletteEntries(palette, 0, 0x100, f.system_palette);
@@ -154,16 +154,16 @@ valid_header:
         WinGSetDIBColorTable(memory_dc, 0, 0x100, f.color_table);
     }
     f.encoded_cursor = f.encoded_allocation;
-    if (((param_6 & 0x100) == 0) || 0) {
-        FUN_00412380(f.screen, f.encoded_cursor, f.x_start, f.x_end, f.height, param_6);
+    if (((flags & 0x100) == 0) || 0) {
+        FUN_00412380(f.screen, f.encoded_cursor, f.x_start, f.x_end, f.height, flags);
     }
     free(f.encoded_allocation);
-    if ((param_6 & 0x80) != 0) {
+    if ((flags & 0x80) != 0) {
         FUN_004127b0(f.color_table);
     }
     else {
-        if ((param_6 & 4) == 0) {
-            show_area(param_2, param_3, f.row_width, f.height);
+        if ((flags & 4) == 0) {
+            show_area(x, y, f.row_width, f.height);
         }
     }
     return 1;

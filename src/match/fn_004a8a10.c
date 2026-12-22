@@ -5,10 +5,10 @@
 
 void FUN_004a8a10(void)
 {
-    int local_8;
+    int i;
 
-    for (local_8 = 0; local_8 < 0x14; local_8 = local_8 + 1) {
-        chassis[0][0].condition[local_8] = 100;
+    for (i = 0; i < 0x14; i = i + 1) {
+        chassis[0][0].condition[i] = 100;
     }
     chassis[0][0].part[0] = 0xf;
     chassis[0][0].part[1] = 0xf;

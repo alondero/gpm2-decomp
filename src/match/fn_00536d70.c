@@ -7,11 +7,11 @@ extern char DAT_0054ccc4[];
 
 void FUN_00536d70()
 {
-    int pp;
+    int i;
 
-    for (pp = 0; pp < 4; pp++) {
-        DAT_0054ccb0[pp * 70] = 0;
-        *(int *)&DAT_0054ccc4[pp * 70] = 0;
-        DAT_0054ccc8[pp * 70] = 0;
+    for (i = 0; i < 4; i++) {
+        DAT_0054ccb0[i * 70] = 0;
+        *(int *)&DAT_0054ccc4[i * 70] = 0;
+        DAT_0054ccc8[i * 70] = 0;
     }
 }

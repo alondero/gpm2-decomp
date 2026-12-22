@@ -12,7 +12,7 @@ int _itoa();
 int strcat();
 int strcpy();
 
-void FUN_004b79b0(int param_1, char param_2, char param_3)
+void add_race_sound(int number_2, char append, char variant)
 {
     struct {
         char text[20];
@@ -20,11 +20,11 @@ void FUN_004b79b0(int param_1, char param_2, char param_3)
     } local_20;
 
     strcpy(local_20.text, &DAT_00719760);
-    if (0 < param_1) {
-        _itoa(param_1, local_20.number, 10);
+    if (0 < number_2) {
+        _itoa(number_2, local_20.number, 10);
         strcat(local_20.text, local_20.number);
     }
-    switch(param_3) {
+    switch(variant) {
     case 1:
         strcat(local_20.text, &DAT_00719768);
         break;
@@ -41,7 +41,7 @@ void FUN_004b79b0(int param_1, char param_2, char param_3)
         break;
     }
     strcat(local_20.text, s__wav__00719778);
-    if (param_2 == 0) {
+    if (append == 0) {
         strcpy(&commentary_text, local_20.text);
     }
     else {

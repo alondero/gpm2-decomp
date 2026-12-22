@@ -4,12 +4,12 @@
 extern int DAT_006b7430;
 extern int DAT_006b7434;
 extern char DAT_006b7438;
-int FUN_00407da0(unsigned int param_1, int param_2, unsigned int param_3, int param_4, unsigned int param_5);
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int fill_rectangle(unsigned int left, int top, unsigned int right, int bottom, unsigned int colour);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int restore_area(int x, int y, int width, int height);
 
-void FUN_004253d0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6,
-    int param_7)
+void FUN_004253d0(int x, int y, int width, int height, int value, int param_6,
+    int drawn)
 {
     struct {
         int iVar2;
@@ -17,24 +17,24 @@ void FUN_004253d0(int param_1, int param_2, int param_3, int param_4, int param_
         int iVar1;
     } s;
 
-    s.iVar1 = param_3 + param_1 - 2;
-    s.iVar2 = param_3 - 5;
+    s.iVar1 = width + x - 2;
+    s.iVar2 = width - 5;
     if (*(int *)(&DAT_006b7438 + param_6 * 4) != 0) {
-        s.local_c = ((param_5 - (&DAT_006b7430)[param_6]) * s.iVar2) / *(int *)(&DAT_006b7438 + param_6 * 4)
+        s.local_c = ((value - (&DAT_006b7430)[param_6]) * s.iVar2) / *(int *)(&DAT_006b7438 + param_6 * 4)
             ;
         s.local_c = (s.local_c < s.iVar2 ? s.local_c : s.iVar2) > 0 ? (s.local_c < s.iVar2 ? s.local_c : s.iVar2) : 0;
     }
     else {
-        if (param_5 >= (int)(&DAT_006b7434)[param_6]) {
+        if (value >= (int)(&DAT_006b7434)[param_6]) {
             s.local_c = s.iVar2;
         }
         else {
             s.local_c = 0;
         }
     }
-    restore_area(param_1, param_2, param_3, param_4);
-    if (param_7 != 0) {
-        FUN_00407da0(s.iVar1 - s.local_c, param_2 + 2, s.iVar1 + 1, param_4 + param_2 - 2, 0xe0);
-        draw_bevel(s.iVar1 - s.local_c, param_2 + 1, s.iVar1 + 1, param_4 + param_2 - 1, 10, 10, 0);
+    restore_area(x, y, width, height);
+    if (drawn != 0) {
+        fill_rectangle(s.iVar1 - s.local_c, y + 2, s.iVar1 + 1, height + y - 2, 0xe0);
+        draw_bevel(s.iVar1 - s.local_c, y + 1, s.iVar1 + 1, height + y - 1, 10, 10, 0);
     }
 }

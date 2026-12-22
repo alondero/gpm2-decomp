@@ -18,14 +18,14 @@ extern unsigned int panel_event;
 extern int active_control;
 extern unsigned int _DAT_00645fcc;
 int restore_screen();
-int show_area(int a1, int a2, int a3, int a4);
+int show_area(int x, int y, int width, int height);
 int show_race_page(void);
 int draw_car_details_panel(void);
 int resume_race_clock(void);
-int redraw_window(int param_1);
-int find_window(int param_1);
-int restore_window(int param_1);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
+int redraw_window(int window);
+int find_window(int kind);
+int restore_window(int window);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int FUN_00533b50();
 
 void pick_car_on_track_page_action(void)
@@ -34,7 +34,7 @@ void pick_car_on_track_page_action(void)
     struct {
         int local_c;
         int local_8;
-        int local_4;
+        int control_value;
     } _f;
 #pragma pack(pop)
 
@@ -52,10 +52,10 @@ void pick_car_on_track_page_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            _f.local_4 = panel_controls[panel_control].value;
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_4 = page_controls[active_control].value;
+            _f.control_value = page_controls[active_control].value;
         }
         if (ui_mode == '\n') {
             _f.local_8 = panel_event == 1;
@@ -64,7 +64,7 @@ void pick_car_on_track_page_action(void)
             _f.local_8 = page_event == 1;
         }
         if (_f.local_8) {
-            _DAT_00645fcc = _f.local_4;
+            _DAT_00645fcc = _f.control_value;
             draw_car_details_panel();
         }
         else {

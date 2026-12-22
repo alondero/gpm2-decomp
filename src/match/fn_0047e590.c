@@ -9,7 +9,7 @@ extern char DAT_006b2e46;
 extern char DAT_00717ec8;
 extern char DAT_007180f0;
 
-unsigned int FUN_0047e590(int param_1, int param_2, int param_3)
+unsigned int FUN_0047e590(int team, int param_2, int param_3)
 {
     struct {
         unsigned int value;
@@ -35,7 +35,7 @@ unsigned int FUN_0047e590(int param_1, int param_2, int param_3)
         frame.percent = 100;
     }
     else {
-        frame.percent = ((unsigned int)teams[param_1].sponsor_interest[param_2] * 100) /
+        frame.percent = ((unsigned int)teams[team].sponsor_interest[param_2] * 100) /
             *(unsigned int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + param_2 * 0x1a) * 4);
         frame.percent = frame.percent < 100 ? frame.percent : 100;
     }

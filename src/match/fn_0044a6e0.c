@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044a6e0.
 
+#include "control.h"
+
 extern int page_flags;
 extern char DAT_00692f9c[];
 extern int page_event;
@@ -27,27 +29,27 @@ void toolbar_menu_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
-        int local_8;
+        int control_value;
+        int control_value_2;
         int local_4;
     } _f;
 #pragma pack(pop)
 
     _f.local_4 = DAT_0069c93e;
     if (ui_mode == 0xa) {
-        _f.local_8 = *(int *)(DAT_006e574c + (panel_control << 6));
+        _f.control_value_2 = panel_controls[panel_control].value;
     }
     else {
-        _f.local_8 = *(int *)(DAT_00692f9c + (active_control << 6));
+        _f.control_value_2 = page_controls[active_control].value;
     }
-    if (_f.local_8 > 0x14) {
+    if (_f.control_value_2 > 0x14) {
         if (ui_mode == 0xa) {
-            _f.local_c = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_c = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        switch (_f.local_c) {
+        switch (_f.control_value) {
         case 0x15:
             if (DAT_0069c93e == -1) {
                 DAT_0069c93e = *(unsigned char *)(DAT_00716fc0 + DAT_0069c990) - 1;

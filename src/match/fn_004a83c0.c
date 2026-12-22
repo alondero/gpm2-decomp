@@ -23,62 +23,62 @@ extern int strcpy();
 
 void FUN_004a83c0(void)
 {
-    char local_44_c[32];
-    int local_24_c;
-    int local_1c_a;
-    int local_18_b;
-    int local_14_b;
-    int local_10_f;
+    char the_text[32];
+    int y;
+    int y_4;
+    int y_3;
+    int x_3;
+    int x_2;
     int local_c_g;
-    int local_8;
-    int local_20_c;
+    int p;
+    int x;
     int local_4_l;
 
-    *(struct block_19 *)local_44_c = *(struct block_19 *)DAT_00718bf0;
-    memset(((local_44_c + 0x13)), 0, 0xb);
+    *(struct block_19 *)the_text = *(struct block_19 *)DAT_00718bf0;
+    memset(((the_text + 0x13)), 0, 0xb);
     DAT_0066d1b0 = (int)track_path;
     DAT_00661138 = DAT_0066d1b0;
     DAT_0066d1b0 += 4;
-    local_20_c = FUN_00412f40(local_20_c, 0x27e, 1);
-    local_10_f = local_20_c;
-    local_24_c = FUN_00412f40(local_24_c, 0x1cc, 1);
-    local_18_b = local_24_c;
-    local_14_b = FUN_00412f40(local_20_c, 0x27e, 1);
-    local_1c_a = FUN_00412f40(local_24_c, 0x1cc, 1);
+    x = FUN_00412f40(x, 0x27e, 1);
+    x_2 = x;
+    y = FUN_00412f40(y, 0x1cc, 1);
+    y_3 = y;
+    x_3 = FUN_00412f40(x, 0x27e, 1);
+    y_4 = FUN_00412f40(y, 0x1cc, 1);
     DAT_00647458 = 0;
-    *(short *)(DAT_0066d1b0) = local_20_c;
+    *(short *)(DAT_0066d1b0) = x;
     DAT_0066d1b0 += 2;
-    *(short *)(DAT_0066d1b0) = local_24_c;
+    *(short *)(DAT_0066d1b0) = y;
     DAT_0066d1b0 += 2;
     do {
         do {
             for (local_4_l = -1; local_4_l < 2; local_4_l++) {
-                for (local_8 = -1; local_8 < 2; local_8++) {
-                    local_c_g = (((&local_8)[0] + 0) + local_24_c) * 0x280 + (int)((unsigned int)local_4_l + local_20_c);
-                    if (((*(unsigned char *)(local_c_g + saved_screen) >= 0x60 && *(unsigned char *)(local_c_g + saved_screen) <= 0x6d) || *(unsigned char *)(local_c_g + saved_screen) == 0x70 || *(unsigned char *)(local_c_g + saved_screen) == 0x71 || *(unsigned char *)(local_c_g + saved_screen) == 0x72 || *(unsigned char *)(local_c_g + saved_screen) == 0x73 ? 1 : 0) && (local_4_l != 0 || local_8 != 0) && (local_4_l + local_20_c != local_14_b || local_8 + local_24_c != local_1c_a)) {
-                        local_14_b = local_20_c;
-                        local_1c_a = local_24_c;
-                        local_20_c += local_4_l;
-                        local_24_c += local_8;
-                        local_8 = 3;
-                        local_4_l = local_8;
-                        *(short *)(DAT_0066d1b0) = local_20_c;
+                for (p = -1; p < 2; p++) {
+                    local_c_g = (((&p)[0] + 0) + y) * 0x280 + (int)((unsigned int)local_4_l + x);
+                    if (((*(unsigned char *)(local_c_g + saved_screen) >= 0x60 && *(unsigned char *)(local_c_g + saved_screen) <= 0x6d) || *(unsigned char *)(local_c_g + saved_screen) == 0x70 || *(unsigned char *)(local_c_g + saved_screen) == 0x71 || *(unsigned char *)(local_c_g + saved_screen) == 0x72 || *(unsigned char *)(local_c_g + saved_screen) == 0x73 ? 1 : 0) && (local_4_l != 0 || p != 0) && (local_4_l + x != x_3 || p + y != y_4)) {
+                        x_3 = x;
+                        y_4 = y;
+                        x += local_4_l;
+                        y += p;
+                        p = 3;
+                        local_4_l = p;
+                        *(short *)(DAT_0066d1b0) = x;
                         DAT_0066d1b0 += 2;
-                        *(short *)(DAT_0066d1b0) = local_24_c;
+                        *(short *)(DAT_0066d1b0) = y;
                         DAT_0066d1b0 += 2;
                         DAT_00647458++;
-                        local_c_g = local_24_c * 0x280 + local_20_c;
+                        local_c_g = y * 0x280 + x;
                         *(char *)(local_c_g + saved_screen) = 0x10;
                         *(char *)(local_c_g + framebuffer) = 0xb;
-                        refresh_area(local_20_c, local_24_c, 2, 2);
+                        refresh_area(x, y, 2, 2);
                     }
                 }
             }
-        } while (local_10_f != local_20_c);
-    } while (local_18_b != local_24_c);
+        } while (x_2 != x);
+    } while (y_3 != y);
     *(short *)(DAT_00661138) = DAT_00647458 - 2;
-    sprintf((int)local_44_c, (int)DAT_00718c04, track_number);
-    strcpy((int)DAT_006be700, (int)local_44_c);
+    sprintf((int)the_text, (int)DAT_00718c04, track_number);
+    strcpy((int)DAT_006be700, (int)the_text);
     FUN_004130c0(0);
     save_file((int)DAT_006be700, DAT_00661138, DAT_0066d1b0 - DAT_00661138 >> 1 << 1);
 }

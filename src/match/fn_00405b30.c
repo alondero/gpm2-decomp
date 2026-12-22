@@ -19,13 +19,13 @@ extern unsigned char team_bar_shown;
 extern unsigned int current_window;
 extern unsigned int _DAT_006e8b00;
 int FUN_00407980(void);
-int FUN_00408280(unsigned int param_1);
-int upper_case(unsigned char *param_1);
+int FUN_00408280(unsigned int flags);
+int upper_case(unsigned char *text);
 int FUN_00451550(void);
-int activate_window(int param_1);
+int activate_window(int window);
 int strcpy();
 
-void open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6)
+void open_panel(char *title, unsigned int width, unsigned int height, int place, unsigned int draw, unsigned int handler)
 {
     if (current_window != 0) {
         activate_window(0);
@@ -36,17 +36,17 @@ void open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int p
     panel_flags = 0;
     panel_event = 0;
     panel_control = 9999;
-    panel_draw = param_5;
-    panel_handler = param_6;
-    strcpy(&panel_title, param_1);
+    panel_draw = draw;
+    panel_handler = handler;
+    strcpy(&panel_title, title);
     upper_case(&panel_title);
-    panel_width = param_2 & 0xffe0;
-    panel_height = param_3 & 0xffe0;
-    if ((param_4 & 2) != 0) {
+    panel_width = width & 0xffe0;
+    panel_height = height & 0xffe0;
+    if ((place & 2) != 0) {
         panel_x = 0x28;
     }
     else {
-        if ((param_4 & 4) != 0) {
+        if ((place & 4) != 0) {
             panel_x = 600 - panel_width;
         }
         else {
@@ -54,7 +54,7 @@ void open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int p
         }
     }
     panel_y = 0x32;
-    if ((param_4 & 1) != 0) {
+    if ((place & 1) != 0) {
         panel_x = 0x10;
         panel_y = 0x20;
         panel_width = 0x260;
@@ -63,7 +63,7 @@ void open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int p
     DAT_006f7374 = control_pictures;
     FUN_00407980();
     ui_mode = 10;
-    if ((param_4 & 8) != 0) {
+    if ((place & 8) != 0) {
         panel_flags = panel_flags | 8;
     }
     else {

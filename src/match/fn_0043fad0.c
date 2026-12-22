@@ -8,24 +8,24 @@ extern unsigned char panel_text;
 extern unsigned int scratch_buffer;
 extern unsigned int panel_control;
 int show_customise_driver_panel(void);
-int FUN_0046f700(int param_1, int param_2);
+int next_panel_text_field(int first, int last);
 int atol();
 
 void driver_salary_panel_action(void)
 {
     struct {
-        int local_c;
+        int i;
         long lVar1;
     } s;
 
-    s.local_c = 0;
+    s.i = 0;
     if (panel_control == -1) {
-        FUN_0046f700(2, 4);
+        next_panel_text_field(2, 4);
     }
     else if (panel_control == 0) {
-        for (; s.local_c < 3; s.local_c = s.local_c + 1) {
-            s.lVar1 = atol(&panel_text + (s.local_c + 2) * 50);
-            switch (s.local_c) {
+        for (; s.i < 3; s.i = s.i + 1) {
+            s.lVar1 = atol(&panel_text + (s.i + 2) * 50);
+            switch (s.i) {
             case 0:
                 drivers[page_choice_2].salary = s.lVar1;
                 drivers[page_choice_2].asking_price =

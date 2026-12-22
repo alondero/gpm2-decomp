@@ -4,12 +4,12 @@
 #include "driver.h"
 #include "team.h"
 
-int FUN_00427580(int param_1, int param_2);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int FUN_00427580(int driver, int other_driver);
+int find_driver(unsigned int team, unsigned int seat);
 int memcpy();
 int rand();
 
-void FUN_00419450(unsigned char param_1, int param_2, unsigned char param_3)
+void FUN_00419450(unsigned char team, int driver, unsigned char param_3)
 {
     struct {
         int temp0;
@@ -24,19 +24,19 @@ void FUN_00419450(unsigned char param_1, int param_2, unsigned char param_3)
     do {
         frame.target = (rand() * 0x1e) / 0x7fff + 0x1e;
     } while (drivers[frame.target].team <= 0xd);
-    if (0x4e <= param_2) {
+    if (0x4e <= driver) {
     high_scan_loop:
-        param_2 = param_2 - 1;
-        if (param_2 >= 0) {
-            if (drivers[param_2].team != 0xe) goto high_scan_loop;
+        driver = driver - 1;
+        if (driver >= 0) {
+            if (drivers[driver].team != 0xe) goto high_scan_loop;
         }
     high_scan_done:
         ;
     }
     else {
-        if (drivers[param_2].team == 0xe) goto low_done;
+        if (drivers[driver].team == 0xe) goto low_done;
     low_candidate:
-        if (param_2 != 0x4e) {
+        if (driver != 0x4e) {
             frame.value = 0x7fff;
             for (frame.loop = 0; frame.loop < 0xd; frame.loop = frame.loop + 1) {
                 if ((teams[frame.loop].control == 0) &&
@@ -52,7 +52,7 @@ void FUN_00419450(unsigned char param_1, int param_2, unsigned char param_3)
             drivers[frame.temp0 - 1].seat = 1;
             frame.value = find_driver(frame.bestindex, 2) - 1;
             if (0 <= frame.value) {
-                memcpy(&drivers[frame.value], &drivers[param_2], 0xae);
+                memcpy(&drivers[frame.value], &drivers[driver], 0xae);
                 drivers[frame.value].team = (unsigned char)frame.bestindex;
                 drivers[frame.value].seat = 0;
             }
@@ -60,12 +60,12 @@ void FUN_00419450(unsigned char param_1, int param_2, unsigned char param_3)
     low_done:
         ;
     }
-    FUN_00427580(frame.target + 0x1e, param_2);
-    if (drivers[param_2].team != 14) {
-        drivers[param_2].team = param_1;
-        drivers[param_2].seat = param_3;
+    FUN_00427580(frame.target + 0x1e, driver);
+    if (drivers[driver].team != 14) {
+        drivers[driver].team = team;
+        drivers[driver].seat = param_3;
     }
-    drivers[param_2].absence_races = 0;
-    drivers[param_2].latest_position = 0xff;
-    teams[(unsigned int)drivers[param_2].team].driver_talks[param_2] = 0;
+    drivers[driver].absence_races = 0;
+    drivers[driver].latest_position = 0xff;
+    teams[(unsigned int)drivers[driver].team].driver_talks[driver] = 0;
 }

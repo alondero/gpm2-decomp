@@ -9,7 +9,7 @@ extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned int _DAT_005ca098;
 int start_events(void);
-int FUN_00509d50(unsigned int param_1, unsigned int param_2, unsigned int param_3, LPCCH param_4, UINT param_5);
+int FUN_00509d50(unsigned int target, unsigned int type, unsigned int buffer_2, LPCCH buffer, UINT size);
 
 void FUN_004c3d30(void)
 {

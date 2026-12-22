@@ -7,20 +7,20 @@
 extern unsigned int memory_dc;
 extern unsigned int palette;
 
-void fill_area(int param_1, int param_2, int param_3, int param_4, int param_5)
+void fill_area(int x, int y, int width, int height, int colour)
 {
     struct {
-        RECT local_418;
-        HBRUSH local_408;
-        PALETTEENTRY local_404[256];
+        RECT rect;
+        HBRUSH brush;
+        PALETTEENTRY colours[256];
     } s;
 
-    GetPaletteEntries(palette, 0, 0x100, s.local_404);
-    s.local_408 = CreateSolidBrush(RGB(s.local_404[param_5].peRed, s.local_404[param_5].peGreen, s.local_404[param_5].peBlue));
-    s.local_418.left = param_1;
-    s.local_418.top = param_2;
-    s.local_418.right = param_3 + param_1;
-    s.local_418.bottom = param_4 + param_2;
-    FillRect(memory_dc, &s.local_418, s.local_408);
-    DeleteObject(s.local_408);
+    GetPaletteEntries(palette, 0, 0x100, s.colours);
+    s.brush = CreateSolidBrush(RGB(s.colours[colour].peRed, s.colours[colour].peGreen, s.colours[colour].peBlue));
+    s.rect.left = x;
+    s.rect.top = y;
+    s.rect.right = width + x;
+    s.rect.bottom = height + y;
+    FillRect(memory_dc, &s.rect, s.brush);
+    DeleteObject(s.brush);
 }

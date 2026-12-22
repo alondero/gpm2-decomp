@@ -3,7 +3,7 @@
 
 int close_window();
 
-void FUN_004f4b10(int a1)
+void FUN_004f4b10(int window)
 {
-    close_window(a1);
+    close_window(window);
 }

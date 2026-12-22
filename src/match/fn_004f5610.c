@@ -9,12 +9,12 @@ extern int page_draw;
 extern char ui_mode;
 int draw_race_page(void);
 
-void show_window(int param_1)
+void show_window(int window)
 {
-    if ((((param_1 >= 0) && (windows[param_1].handle != 0)) &&
-        (windows[param_1].in_use != 0)) &&
-        ((windows[param_1].kind != 1 ||
+    if ((((window >= 0) && (windows[window].handle != 0)) &&
+        (windows[window].in_use != 0)) &&
+        ((windows[window].kind != 1 ||
         ((ui_mode == 11 && (page_draw == draw_race_page)))))) {
-        ShowWindow(*(HWND *)((int)&windows[param_1].handle), 5);
+        ShowWindow(*(HWND *)((int)&windows[window].handle), 5);
     }
 }

@@ -6,13 +6,13 @@ extern unsigned char DAT_006b2e36;
 
 int FUN_0047bae0(int param_1)
 {
-    int local_c;
-    int local_8;
+    int i;
+    int result;
 
-    for (local_c = 0, local_8 = 0; local_c < 0x1a; local_c = local_c + 1) {
-        if (*(short *)(&DAT_006b2e34 + local_c * 0x1a) == param_1) {
-            local_8 = local_8 + *(int *)(&DAT_006b2e36 + local_c * 0x1a);
+    for (i = 0, result = 0; i < 0x1a; i = i + 1) {
+        if (*(short *)(&DAT_006b2e34 + i * 0x1a) == param_1) {
+            result = result + *(int *)(&DAT_006b2e36 + i * 0x1a);
         }
     }
-    return local_8;
+    return result;
 }

@@ -11,25 +11,25 @@ void FUN_0051fad0(void);
 
 void FUN_0051fad0(void)
 {
-    int ii;
-    int jj;
+    int team;
+    int count;
 
-    ii = 0;
-    jj = 0;
-    for (; ii < 0xd && jj < 4; ii++) {
-        if (teams[ii].home_circuit == DAT_0066d250 || ((rand() << 2) / 0x7fff) == 0) {
-            if (teams[ii].control == 0) {
-                DAT_0066d3e0[jj * 10] = ii;
-                DAT_0066d3e0[jj * 10 + 2] = 0;
-                *(short *)(DAT_0066d3e0 + jj * 10 + 4) = 0x270f;
-                *(short *)(DAT_0066d3e0 + jj * 10 + 6) = 0x270f;
-                *(short *)(DAT_0066d3e0 + jj * 10 + 8) = 0x270f;
-                DAT_0066d3e0[jj * 10 + 1] = 0;
-                jj++;
+    team = 0;
+    count = 0;
+    for (; team < 0xd && count < 4; team++) {
+        if (teams[team].home_circuit == DAT_0066d250 || ((rand() << 2) / 0x7fff) == 0) {
+            if (teams[team].control == 0) {
+                DAT_0066d3e0[count * 10] = team;
+                DAT_0066d3e0[count * 10 + 2] = 0;
+                *(short *)(DAT_0066d3e0 + count * 10 + 4) = 0x270f;
+                *(short *)(DAT_0066d3e0 + count * 10 + 6) = 0x270f;
+                *(short *)(DAT_0066d3e0 + count * 10 + 8) = 0x270f;
+                DAT_0066d3e0[count * 10 + 1] = 0;
+                count++;
             }
         }
     }
-    if (jj < 4) {
+    if (count < 4) {
         FUN_0051fad0();
     }
     DAT_0066d3e0[0] = player_team;

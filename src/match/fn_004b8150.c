@@ -8,7 +8,7 @@ int _itoa();
 int strcat();
 int strcpy();
 
-void FUN_004b8150(int param_1, char param_2)
+void add_g_sound(int number_2, char append)
 {
     struct {
         char text[20];
@@ -16,11 +16,11 @@ void FUN_004b8150(int param_1, char param_2)
     } local_20;
 
     strcpy(local_20.text, &DAT_00719848);
-    --param_1;
-    _itoa(param_1, local_20.number, 10);
+    --number_2;
+    _itoa(number_2, local_20.number, 10);
     strcat(local_20.text, local_20.number);
     strcat(local_20.text, s__wav__0071984c);
-    if (param_2 == 0) {
+    if (append == 0) {
         strcpy(&commentary_text, local_20.text);
     }
     else {

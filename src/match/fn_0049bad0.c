@@ -5,19 +5,19 @@
 
 extern short car_count;
 
-void FUN_0049bad0(int param_1)
+void FUN_0049bad0(int car)
 {
-    int local_8;
+    int the_car;
 
-    local_8 = 0;
+    the_car = 0;
     goto test;
 loop:
-    cars[local_8].field_010 = 0;
-    local_8 = local_8 + 1;
+    cars[the_car].field_010 = 0;
+    the_car = the_car + 1;
 test:
-    if (local_8 < car_count) goto loop;
-    cars[local_8].state = 0x82;
-    cars[param_1].heading = 0xc;
-    cars[param_1].x = param_1 * 0xc + 0x14;
-    cars[param_1].y = 0x186;
+    if (the_car < car_count) goto loop;
+    cars[the_car].state = 0x82;
+    cars[car].heading = 0xc;
+    cars[car].x = car * 0xc + 0x14;
+    cars[car].y = 0x186;
 }

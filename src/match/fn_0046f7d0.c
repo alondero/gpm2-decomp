@@ -9,30 +9,30 @@ extern int mouse_y;
 extern int pressed_key;
 extern int active_control;
 extern int DAT_00717ca4;
-int FUN_0046f490(int param_1);
+int FUN_0046f490(int control);
 
-void FUN_0046f7d0(int param_1, int param_2)
+void next_page_text_field(int first, int last)
 {
-    unsigned int uVar1;
-    unsigned int uVar2;
+    unsigned int old_mouse_x;
+    unsigned int old_mouse_y;
 
-    uVar1 = mouse_x;
-    uVar2 = mouse_y;
-    if (param_2 + 1 == DAT_00717ca4) {
-        DAT_00717ca4 = param_1;
+    old_mouse_x = mouse_x;
+    old_mouse_y = mouse_y;
+    if (last + 1 == DAT_00717ca4) {
+        DAT_00717ca4 = first;
     }
     while (((&DAT_00692fac)[DAT_00717ca4 * 0x40] & 1) == 1) {
         DAT_00717ca4 = DAT_00717ca4 + 1;
-        if (param_2 + 1 == DAT_00717ca4) {
-            DAT_00717ca4 = param_1;
+        if (last + 1 == DAT_00717ca4) {
+            DAT_00717ca4 = first;
         }
     }
     active_control = DAT_00717ca4;
     mouse_x = page_controls[DAT_00717ca4].left + 2;
     mouse_y = page_controls[DAT_00717ca4].top + 2;
     FUN_0046f490(DAT_00717ca4);
-    mouse_x = uVar1;
-    mouse_y = uVar2;
+    mouse_x = old_mouse_x;
+    mouse_y = old_mouse_y;
     active_control = 9999;
     pressed_key = 0;
 }

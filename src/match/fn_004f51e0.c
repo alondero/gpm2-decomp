@@ -3,12 +3,12 @@
 
 #include "window.h"
 
-int destroy_window(int param_1);
+int destroy_window(int window);
 
-void close_window(int param_1)
+void close_window(int window)
 {
-    if (((param_1 >= 0) && (windows[param_1].handle != 0)) &&
-        (windows[param_1].in_use != 0)) {
-        destroy_window(param_1);
+    if (((window >= 0) && (windows[window].handle != 0)) &&
+        (windows[window].in_use != 0)) {
+        destroy_window(window);
     }
 }

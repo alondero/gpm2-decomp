@@ -8,25 +8,25 @@ int team_car();
 
 int next_running_seat(int mode, int start)
 {
-    int pp;
-    int mm;
-    int jj;
-    int ww;
+    int seat_index;
+    int other_car;
+    int i;
+    int this_car;
 
-    jj = 0;
-    ww = focus_car;
+    i = 0;
+    this_car = focus_car;
     focus_car = 0xffff;
-    for (; jj < 3; jj++) {
-        pp = jj + start;
-        if (pp > 2) {
-            pp -= 3;
+    for (; i < 3; i++) {
+        seat_index = i + start;
+        if (seat_index > 2) {
+            seat_index -= 3;
         }
-        mm = team_car(pp, mode);
-        if (focus_car != mm && cars[mm].status < 8) {
-            focus_car = ww;
-            return pp;
+        other_car = team_car(seat_index, mode);
+        if (focus_car != other_car && cars[other_car].status < 8) {
+            focus_car = this_car;
+            return seat_index;
         }
     }
-    focus_car = ww;
+    focus_car = this_car;
     return start;
 }

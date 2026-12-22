@@ -12,17 +12,17 @@ extern short player_team;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned short current_year;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_page_background(char param_1);
-int FUN_00462c10(int param_1);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_page_background(char background);
+int FUN_00462c10(int redraw);
 int sprintf();
 
 void draw_car_design_page(void)
 {
-    int ff;
-    int cc;
-    int ss;
-    char local_6c [100];
+    int format;
+    int format_2;
+    int this_format;
+    char this_text [100];
     int local_8;
 
     local_8 = (short)current_year + 1;
@@ -32,19 +32,19 @@ void draw_car_design_page(void)
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1d7e, &text_buffer, 0xff);
-    ff = (int)&text_buffer;
-    sprintf(local_6c, ff, local_8);
-    draw_text(local_6c, 0x14, 0x37, 6);
+    format = (int)&text_buffer;
+    sprintf(this_text, format, local_8);
+    draw_text(this_text, 0x14, 0x37, 6);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1d7f, &text_buffer, 0xff);
-    ss = (int)&text_buffer;
-    sprintf(local_6c, ss, local_8);
-    draw_text(local_6c, 0x14, 0x47, 0);
+    this_format = (int)&text_buffer;
+    sprintf(this_text, this_format, local_8);
+    draw_text(this_text, 0x14, 0x47, 0);
     LoadStringA(app_instance, 0x1d81, &text_buffer, 0xff);
-    cc = (int)&text_buffer;
-    sprintf(local_6c, cc, local_8,
+    format_2 = (int)&text_buffer;
+    sprintf(this_text, format_2, local_8,
         ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) > 0 ?
         ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) : 0);
-    draw_text(local_6c, 0x14, 0x92, 0);
+    draw_text(this_text, 0x14, 0x92, 0);
     FUN_00462c10(0);
 }

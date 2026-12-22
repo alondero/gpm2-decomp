@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00479d40.
 
-int FUN_0047a060(int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
+int FUN_0047a060(int team, int seat, int param_3, unsigned int param_4, int redraw);
 
-void FUN_00479d40(unsigned int param_1, unsigned int param_2, int param_3)
+void FUN_00479d40(unsigned int team, unsigned int seat, int param_3)
 {
     unsigned int local_60 [23];
 
@@ -31,11 +31,11 @@ void FUN_00479d40(unsigned int param_1, unsigned int param_2, int param_3)
     local_60[0xf] = 0x12;
     local_60[0x10] = 0x13;
     for (; local_60[0x11] < 5; local_60[0x11] = local_60[0x11] + 1) {
-        FUN_0047a060(param_1, param_2, local_60[local_60[0x11] + 0x12], 0xffffffff, 0);
+        FUN_0047a060(team, seat, local_60[local_60[0x11] + 0x12], 0xffffffff, 0);
     }
     if (param_3 != 0) {
         for (local_60[0x11] = 0; local_60[0x11] < 0x11; local_60[0x11] = local_60[0x11] + 1) {
-            FUN_0047a060(param_1, param_2, local_60[local_60[0x11]], 0xffffffff, 0);
+            FUN_0047a060(team, seat, local_60[local_60[0x11]], 0xffffffff, 0);
         }
     }
 }

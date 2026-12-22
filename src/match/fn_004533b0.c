@@ -12,23 +12,23 @@ extern unsigned char text_buffer;
 extern int page_subject;
 extern int app_instance;
 extern unsigned char *nationality_names;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int sprintf();
 
 void draw_engine_reply_panel(void)
 {
-    int cc;
+    int format_2;
 
-    int local_d4;
-    UINT local_d0;
-    char local_cc [200];
+    int i;
+    UINT the_string_id;
+    char text [200];
 
-    for (local_d4 = 0, local_d0 = page_choice_3 * 3 + 0x8c6; local_d4 < 3; local_d4 = local_d4 + 1) {
-        LoadStringA(app_instance, local_d0, &text_buffer, 0xff);
-        cc = (int)&text_buffer;
-        sprintf(local_cc, cc,
+    for (i = 0, the_string_id = page_choice_3 * 3 + 0x8c6; i < 3; i = i + 1) {
+        LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
+        format_2 = (int)&text_buffer;
+        sprintf(text, format_2,
             (&nationality_names)[engines[page_subject].country]);
-        draw_panel_text(local_cc, 0x12, local_d4 * 0x10 + 0x20, 0, 0xdc);
-        local_d0 = local_d0 + 1;
+        draw_panel_text(text, 0x12, i * 0x10 + 0x20, 0, 0xdc);
+        the_string_id = the_string_id + 1;
     }
 }

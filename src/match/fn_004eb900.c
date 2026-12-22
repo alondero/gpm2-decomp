@@ -16,19 +16,19 @@ extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
 int draw_centred_text();
-unsigned char * driver_name(int param_1);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_page_background(char param_1);
-int load_helmet(unsigned int param_1);
-char * last_name(char *param_1);
+unsigned char * driver_name(int driver);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_page_background(char background);
+int load_helmet(unsigned int driver);
+char * last_name(char *name);
 int strchr();
 int strcpy();
 
 void draw_drivers_podium_page(void)
 {
     struct frame {
-        int cache2392;
-        int cache2391;
+        int text_2;
+        int text_3;
         int cache22fa;
         int y;
         char *split;
@@ -62,11 +62,11 @@ void draw_drivers_podium_page(void)
     draw_picture(0, 0x10f, 0x16b, 0x40, 0x40, scratch_buffer);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x2391, &text_buffer, 0xff);
-    f.cache2391 = (int)&text_buffer;
-    draw_centred_text(f.cache2391, f.xleft, 0x144, 4);
+    f.text_3 = (int)&text_buffer;
+    draw_centred_text(f.text_3, f.xleft, 0x144, 4);
     LoadStringA(app_instance, 0x2392, &text_buffer, 0xff);
-    f.cache2392 = (int)&text_buffer;
-    draw_centred_text(f.cache2392, f.xright, 0x155, 4);
+    f.text_2 = (int)&text_buffer;
+    draw_centred_text(f.text_2, f.xright, 0x155, 4);
     if ((unsigned int)teams[(unsigned int)drivers[race_results[1].driver].team].control == 1) {
         text_colour = 0xe0;
     }

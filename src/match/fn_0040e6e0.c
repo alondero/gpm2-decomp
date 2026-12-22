@@ -10,9 +10,9 @@ extern unsigned char text_colour;
 extern int app_instance;
 extern char s_per_grp_pcx_0071597c[];
 extern char s_td_pman_pcx_00715988[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
 int palette_is_black(void);
-int load_backdrop(char *param_1, int param_2);
+int load_backdrop(char *name, int flags);
 
 void draw_advice_options_panel(void)
 {

@@ -3,12 +3,12 @@
 
 #include "team.h"
 
-int FUN_0042ae40(int param_1, int param_2);
+int contract_is_signed(int team, int role);
 
-unsigned int FUN_0042ae80(int param_1, int param_2)
+unsigned int FUN_0042ae80(int team, int role)
 {
-    if (FUN_0042ae40(param_1, param_2) != 0) {
-        return (unsigned int)teams[param_1].contracts[param_2 + 4].person;
+    if (contract_is_signed(team, role) != 0) {
+        return (unsigned int)teams[team].contracts[role + 4].person;
     }
     else {
         return 0xffffffff;

@@ -2,65 +2,65 @@
 // Oracle function at virtual address 0x00405530.
 
 extern int glyph_index;
-extern int FUN_00405230();
-extern int FUN_00405280();
+extern int draw_horizontal_line();
+extern int draw_vertical_line();
 extern int FUN_00405410();
 extern int FUN_004054a0();
 
-void draw_line(int param_1, int param_2, int param_3, int param_4, int param_5)
+void draw_line(int left, int top, int right, int bottom, int colour)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
+        int height;
         int local_8;
-        int local_4;
+        int width;
     } _f;
 #pragma pack(pop)
 
-    glyph_index = param_5;
-    if (param_4 == param_2) {
-        if (param_3 < param_1) {
-            _f.local_8 = param_1;
-            param_1 = param_3;
-            param_3 = _f.local_8;
+    glyph_index = colour;
+    if (bottom == top) {
+        if (right < left) {
+            _f.local_8 = left;
+            left = right;
+            right = _f.local_8;
         }
-        FUN_00405230(param_1, param_2, param_3 - param_1);
+        draw_horizontal_line(left, top, right - left);
     }
     else {
-        if (param_3 == param_1) {
-            if (param_4 < param_2) {
-                _f.local_8 = param_2;
-                param_2 = param_4;
-                param_4 = _f.local_8;
+        if (right == left) {
+            if (bottom < top) {
+                _f.local_8 = top;
+                top = bottom;
+                bottom = _f.local_8;
             }
-            FUN_00405280(param_1, param_2, param_4 - param_2);
+            draw_vertical_line(left, top, bottom - top);
         }
         else {
-            if (param_4 < param_2) {
-                _f.local_8 = param_2;
-                param_2 = param_4;
-                param_4 = _f.local_8;
-                _f.local_8 = param_1;
-                param_1 = param_3;
-                param_3 = _f.local_8;
+            if (bottom < top) {
+                _f.local_8 = top;
+                top = bottom;
+                bottom = _f.local_8;
+                _f.local_8 = left;
+                left = right;
+                right = _f.local_8;
             }
-            _f.local_4 = param_3 - param_1;
-            _f.local_c = param_4 - param_2;
-            if (_f.local_4 > 0) {
-                if ((_f.local_c + 0) < _f.local_4) {
-                    FUN_00405410(param_1, param_2, _f.local_4, _f.local_c, 1);
+            _f.width = right - left;
+            _f.height = bottom - top;
+            if (_f.width > 0) {
+                if ((_f.height + 0) < _f.width) {
+                    FUN_00405410(left, top, _f.width, _f.height, 1);
                 }
                 else {
-                    FUN_004054a0(param_1, param_2, _f.local_4, _f.local_c, 1);
+                    FUN_004054a0(left, top, _f.width, _f.height, 1);
                 }
             }
             else {
-                _f.local_4 = -_f.local_4;
-                if ((_f.local_c + 0) < _f.local_4) {
-                    FUN_00405410(param_1, param_2, _f.local_4, _f.local_c, -1);
+                _f.width = -_f.width;
+                if ((_f.height + 0) < _f.width) {
+                    FUN_00405410(left, top, _f.width, _f.height, -1);
                 }
                 else {
-                    FUN_004054a0(param_1, param_2, _f.local_4, _f.local_c, -1);
+                    FUN_004054a0(left, top, _f.width, _f.height, -1);
                 }
             }
         }

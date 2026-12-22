@@ -32,7 +32,7 @@ char FUN_00508590(char param_1)
         int local_1a;
         int local_16;
         char pad_3[2];
-        int local_10;
+        int count;
         int local_c;
         unsigned char local_8;
         char pad_4[3];
@@ -41,7 +41,7 @@ char FUN_00508590(char param_1)
 #pragma pack(pop)
 
     _f.local_c = *(int *)(DAT_0057b2ca + 0x866);
-    _f.local_10 = 0;
+    _f.count = 0;
     if (DAT_0071b9e4 != 0) {
         return 0;
     }
@@ -62,8 +62,8 @@ LAB_00508617:
         if (*(unsigned char *)DAT_00542310 == 0xab) {
             log_network_text("Receipt says hello!");
         }
-        _f.local_10++;
-        if (_f.local_10 > 3) {
+        _f.count++;
+        if (_f.count > 3) {
             log_network_text(" Link Not Responding.");
             if (FUN_005088d0() != 0) {
                 DAT_0071b9e4 = 0;
@@ -86,8 +86,8 @@ LAB_00508617:
     if (*(unsigned char *)DAT_00542310 != 0x97) {
     LAB_0050873d:
         ;
-        _f.local_10++;
-        if (_f.local_10 > 3) {
+        _f.count++;
+        if (_f.count > 3) {
             log_network_text(" Link Not ReplyingXXX.");
             if (FUN_005088d0() != 0) {
                 DAT_0071b9e4 = 0;

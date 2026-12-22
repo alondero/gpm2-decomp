@@ -7,7 +7,7 @@ extern int page_choice_3;
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int FUN_00417370(unsigned char param_1);
 int FUN_004174c0(unsigned char param_1);
 

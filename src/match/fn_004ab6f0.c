@@ -5,13 +5,13 @@
 
 int FUN_004ab6f0(void)
 {
-    int local_c;
-    int local_8;
+    int the_team;
+    int the_result;
 
-    for (local_c = 0, local_8 = 0; local_c < 0xd; local_c = local_c + 1) {
-        if (teams[local_c].control != 2) {
-            local_8 = local_8 + 1;
+    for (the_team = 0, the_result = 0; the_team < 0xd; the_team = the_team + 1) {
+        if (teams[the_team].control != 2) {
+            the_result = the_result + 1;
         }
     }
-    return local_8;
+    return the_result;
 }

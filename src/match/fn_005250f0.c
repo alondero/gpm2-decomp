@@ -12,18 +12,18 @@ extern char DAT_006f7390;
 extern char s_L_pos____d_0071c470[];
 extern char s_R_pos____d_0071c47c[];
 extern char s_Total____d_0071c488[];
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_005250f0(int param_1)
+void FUN_005250f0(int redraw)
 {
-    char local_24 [32];
+    char text [32];
 
-    if (param_1 != 0) {
+    if (redraw != 0) {
         restore_area(0x14, 0x73, 0x6e, 0x46);
     }
     draw_picture((int)(short)(&DAT_006811a6)[DAT_0054dfac * 7], 0x14, 0x73, 8, 8, &DAT_00638d00);
@@ -36,13 +36,13 @@ void FUN_005250f0(int param_1)
         ;
     draw_picture(*(short *)(&DAT_006811ac + DAT_0054dfc8 * 0xe) != 0, 100, 0x91, 0x14, 0x14, &DAT_006f7390)
         ;
-    sprintf(local_24, s_L_pos____d_0071c470, DAT_0054dfac);
-    draw_text(local_24, 0x14, 0xa7, 0);
-    sprintf(local_24, s_R_pos____d_0071c47c, DAT_0054dfc8);
-    draw_text(local_24, 0x78, 0xa7, 0);
-    sprintf(local_24, s_Total____d_0071c488, (int)DAT_006811a0);
-    draw_text(local_24, 0xdc, 0xa7, 0);
-    if (param_1 != 0) {
+    sprintf(text, s_L_pos____d_0071c470, DAT_0054dfac);
+    draw_text(text, 0x14, 0xa7, 0);
+    sprintf(text, s_R_pos____d_0071c47c, DAT_0054dfc8);
+    draw_text(text, 0x78, 0xa7, 0);
+    sprintf(text, s_Total____d_0071c488, (int)DAT_006811a0);
+    draw_text(text, 0xdc, 0xa7, 0);
+    if (redraw != 0) {
         show_area(0x14, 0x73, 200, 100);
     }
 }

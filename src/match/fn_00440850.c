@@ -11,56 +11,56 @@ extern unsigned char team_names;
 extern unsigned char text_colour;
 extern unsigned int panel_x;
 extern unsigned char *PTR_s_Fair_0071cd30;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_line(int left, int top, int right, int bottom, unsigned int colour);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00440850(int param_1, int param_2)
+void FUN_00440850(int param_1, int redraw)
 {
     struct {
         int height;
-        int iVar1;
-        unsigned char *local_c;
-        unsigned char *local_8;
+        int y;
+        unsigned char *text;
+        unsigned char *text_2;
     } s;
 
     s.height = 0x14;
     switch(page_choice_2) {
     case 1:
-        s.local_8 = &team_names +
+        s.text_2 = &team_names +
             (unsigned int)teams[(char)designers[param_1].team].name * 0x14;
-        s.local_c = (&PTR_s_Fair_0071cd30)[(char)designers[param_1].ability];
+        s.text = (&PTR_s_Fair_0071cd30)[(char)designers[param_1].ability];
         break;
     case 2:
-        s.local_8 = &team_names +
+        s.text_2 = &team_names +
             (unsigned int)teams[(char)engineers[param_1].team].name * 0x14;
-        s.local_c = (&PTR_s_Fair_0071cd30)[(char)engineers[param_1].ability];
+        s.text = (&PTR_s_Fair_0071cd30)[(char)engineers[param_1].ability];
         break;
     case 3:
-        s.local_8 = &team_names +
+        s.text_2 = &team_names +
             (unsigned int)teams[(char)mechanics[param_1].team].name * 0x14;
-        s.local_c = (&PTR_s_Fair_0071cd30)[(char)mechanics[param_1].ability];
+        s.text = (&PTR_s_Fair_0071cd30)[(char)mechanics[param_1].ability];
         break;
     case 4:
-        s.local_8 = &team_names +
+        s.text_2 = &team_names +
             (unsigned int)teams[(char)commercial_managers[param_1].team].name * 0x14;
-        s.local_c = (&PTR_s_Fair_0071cd30)[(char)commercial_managers[param_1].ability];
+        s.text = (&PTR_s_Fair_0071cd30)[(char)commercial_managers[param_1].ability];
         break;
     case 5:
-        s.local_c = (&PTR_s_Fair_0071cd30)[(char)engines[param_1].quality];
+        s.text = (&PTR_s_Fair_0071cd30)[(char)engines[param_1].quality];
         break;
     }
     text_colour = 0xb;
-    s.iVar1 = s.height * param_1 + 0x4f;
+    s.y = s.height * param_1 + 0x4f;
     if (page_choice_2 != 5) {
-        draw_text(s.local_8, panel_x + 200, s.iVar1, 0);
-        draw_text(s.local_c, 0x15d, s.iVar1, 0);
+        draw_text(s.text_2, panel_x + 200, s.y, 0);
+        draw_text(s.text, 0x15d, s.y, 0);
     }
     else {
-        draw_text(s.local_c, 0x1c1, s.iVar1, 0);
+        draw_text(s.text, 0x1c1, s.y, 0);
     }
-    draw_line(panel_controls[2].left, s.iVar1 + 0x10, panel_controls[2].right, s.iVar1 + 0x10, 0xe);
-    if (param_2 != 0) {
-        show_area(0x15d, s.iVar1, 200, s.height);
+    draw_line(panel_controls[2].left, s.y + 0x10, panel_controls[2].right, s.y + 0x10, 0xe);
+    if (redraw != 0) {
+        show_area(0x15d, s.y, 200, s.height);
     }
 }

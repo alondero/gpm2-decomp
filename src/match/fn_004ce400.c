@@ -3,8 +3,8 @@
 
 extern unsigned char part_count[];
 
-int FUN_004ce4c0(int index);
-int part_name(int first, int second, int index, int zero, int *out);
+int FUN_004ce4c0(int component);
+int part_name(int team, int seat, int component, int zero, int *part);
 
 int FUN_004ce400(int first, int second, int index)
 {

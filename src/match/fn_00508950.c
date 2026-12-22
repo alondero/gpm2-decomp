@@ -50,15 +50,15 @@ void FUN_00508950(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_48;
-        char local_44;
+        int text;
+        char data;
         char local_43;
         char pad_1[2];
-        int local_40;
+        int size;
         int local_3c;
         int local_38;
         int local_34;
-        int local_30;
+        int i;
         int local_2c;
         char local_28[2];
         int local_26;
@@ -76,7 +76,7 @@ void FUN_00508950(void)
     _f.local_38 = 0;
     _f.local_c = 0;
     _f.local_4 = 0;
-    _f.local_40 = 0;
+    _f.size = 0;
     _f.local_14 = 0;
     do {
         (*(int (__fastcall *)(int, int))*(int *)(_f.local_3c + 0x24))(_f.local_3c, 0x83);
@@ -106,18 +106,18 @@ LAB_005089ce:
         memcpy((int)DAT_00542310, (int)DAT_0055d6a0, 5);
     }
     if ((unsigned int)*(int *)(_f.local_3c + 0x18) > 0) {
-        _f.local_40 = *(char *)DAT_00542310;
+        _f.size = *(char *)DAT_00542310;
         _f.local_c = DAT_00542311;
         _f.local_4 = DAT_00542312;
         _f.local_8 = DAT_00542313;
         _f.local_10 = DAT_00542314;
-        if (_f.local_40 > 5) {
-            _f.local_40 -= 5;
+        if (_f.size > 5) {
+            _f.size -= 5;
         }
-        if ((unsigned int)_f.local_40 > 0x500) {
+        if ((unsigned int)_f.size > 0x500) {
         }
         else {
-            _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, _f.local_40, 0xc8);
+            _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, _f.size, 0xc8);
             if (_f.local_34 != 0) {
                 log_network_text("Didn't read size bytes in body.");
                 _f.local_2c = 0;
@@ -125,19 +125,19 @@ LAB_005089ce:
                 do {
                     memcpy((int)(DAT_00542310 + _f.local_2c), (int)DAT_0055d6a0, *(int *)(_f.local_3c + 0x18));
                     _f.local_2c = (int)((unsigned int)(*(int *)(_f.local_3c + 0x18)) + _f.local_2c);
-                    if (_f.local_40 > _f.local_2c) {
-                        _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, _f.local_40 - _f.local_2c, 0xc8);
+                    if (_f.size > _f.local_2c) {
+                        _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, _f.size - _f.local_2c, 0xc8);
                     }
-                } while (_f.local_40 > _f.local_2c && ++_f.local_14 < 0xa);
+                } while (_f.size > _f.local_2c && ++_f.local_14 < 0xa);
             LAB_00508b97:
                 ;
-                if (_f.local_40 != _f.local_2c) {
+                if (_f.size != _f.local_2c) {
                     log_network_text("Could not read the msg body with retries, exiting...");
                     return;
                 }
             }
             else {
-                memcpy((int)DAT_00542310, (int)DAT_0055d6a0, _f.local_40);
+                memcpy((int)DAT_00542310, (int)DAT_0055d6a0, _f.size);
             }
             if ((unsigned int)*(int *)(_f.local_3c + 0x18) > 0) {
                 *(char *)(DAT_00542310 + *(int *)(_f.local_3c + 0x18)) = 0;
@@ -145,21 +145,21 @@ LAB_005089ce:
             _f.local_c <<= 8;
             _f.local_4 &= 0xff;
             _f.local_c += _f.local_4;
-            *(char *)DAT_0053e890 = _f.local_40 + 5;
+            *(char *)DAT_0053e890 = _f.size + 5;
             DAT_0053e891 = 0;
             DAT_0053e892 = 0;
             DAT_0053e893 = (char)_f.local_8;
             DAT_0053e894 = (char)_f.local_10;
-            if (_f.local_40 < 1) {
+            if (_f.size < 1) {
                 *(char *)DAT_0056c820 = 0xa1;
                 FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
                 log_network_text("Error in Size.");
             }
             else {
-                for (_f.local_30 = 0; _f.local_30 < _f.local_40; _f.local_30++) {
-                    *(char *)(DAT_0053e895 + _f.local_30) = *(char *)(DAT_00542310 + _f.local_30);
+                for (_f.i = 0; _f.i < _f.size; _f.i++) {
+                    *(char *)(DAT_0053e895 + _f.i) = *(char *)(DAT_00542310 + _f.i);
                 }
-                _f.local_38 = FUN_0053a1d0(_f.local_40 + 5, 0, (int)DAT_0053e890) & 0xffff;
+                _f.local_38 = FUN_0053a1d0(_f.size + 5, 0, (int)DAT_0053e890) & 0xffff;
                 if (_f.local_c != _f.local_38) {
                     *(char *)DAT_0056c820 = 0xa1;
                     FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
@@ -189,14 +189,14 @@ LAB_005089ce:
                                 DAT_0071b99c = 0;
                                 close_notice();
                                 LoadStringA(app_instance, 0x3b63, (int)text_buffer, 0xff);
-                                _f.local_48 = (int)text_buffer;
-                                show_message(main_window, _f.local_48, "Grand Prix Manager 2", 0);
+                                _f.text = (int)text_buffer;
+                                show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
                                 DAT_0071b944 = 1;
                                 FUN_005094c0(0x64, 0x64);
                                 if (*(int *)network_player != 0) {
-                                    _f.local_44 = *(char *)network_player;
+                                    _f.data = *(char *)network_player;
                                     _f.local_43 = DAT_0069c94c;
-                                    send_packet(0x72, 0, 0xfc, 0, (int)&_f.local_44, 2);
+                                    send_packet(0x72, 0, 0xfc, 0, (int)&_f.data, 2);
                                 }
                             }
                             else {
@@ -233,11 +233,11 @@ LAB_005089ce:
                         return;
                     case 5:
                     case 6:
-                        if (_f.local_40 > 0x78) {
-                            _f.local_40 = 0x78;
+                        if (_f.size > 0x78) {
+                            _f.size = 0x78;
                         }
                         _f.local_26 = *(unsigned char *)DAT_0053e895;
-                        _f.local_22 = _f.local_40 - 1;
+                        _f.local_22 = _f.size - 1;
                         (*(int (*)())DAT_0057b2f6)((int)_f.local_28, (int)(DAT_0053e890 + 6));
                         return;
                     }

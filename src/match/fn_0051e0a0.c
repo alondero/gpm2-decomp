@@ -15,20 +15,20 @@ void FUN_0051e0a0(int mode)
     struct frame {
         int action;
         int yy;
-        int ii;
-        int xx;
+        int i;
+        int driver;
     } f;
 
-    f.ii = 0;
-    f.xx = DAT_0054dfe4[f.ii * 4];
-    f.yy = DAT_0054dfe8[f.ii * 4];
-    f.action = DAT_0054dfec[f.ii * 4];
-    for (; f.ii < 0x14; f.ii++) {
-        switch (DAT_0054dfe0[f.ii * 4]) {
+    f.i = 0;
+    f.driver = DAT_0054dfe4[f.i * 4];
+    f.yy = DAT_0054dfe8[f.i * 4];
+    f.action = DAT_0054dfec[f.i * 4];
+    for (; f.i < 0x14; f.i++) {
+        switch (DAT_0054dfe0[f.i * 4]) {
         case 1:
             if (mode == 1) {
-                add_news(0x15, f.xx, f.yy);
-                send_mail(drivers[f.xx].team, 0, 9, f.xx, f.yy, f.action, -1);
+                add_news(0x15, f.driver, f.yy);
+                send_mail(drivers[f.driver].team, 0, 9, f.driver, f.yy, f.action, -1);
             }
             break;
         case 2:

@@ -9,11 +9,11 @@ extern int page_choice_2;
 extern unsigned short banned_driver_aids;
 extern unsigned char DAT_006b9560;
 extern int graphics_buffer;
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
 
-void FUN_00459650(unsigned int param_1, int param_2)
+void FUN_00459650(unsigned int line, int redraw)
 {
     int local_4c [18];
 
@@ -35,25 +35,25 @@ void FUN_00459650(unsigned int param_1, int param_2)
     local_4c[6] = 0x136;
     local_4c[7] = 0x136;
     local_4c[8] = 0x136;
-    restore_area(local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x28);
-    if (teams[page_choice_1].line_progress[param_1] != 0) {
-        if ((teams[page_choice_1].line_progress[param_1] != 0) &&
-            ((1 << param_1 &
+    restore_area(local_4c[line + 9] - 0x29, local_4c[line] + 2, 0x28, 0x28);
+    if (teams[page_choice_1].line_progress[line] != 0) {
+        if ((teams[page_choice_1].line_progress[line] != 0) &&
+            ((1 << line &
             (unsigned int)chassis[page_choice_1][page_choice_2].driver_aids) != 0)) {
-            draw_picture(1, local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(1, local_4c[line + 9] - 0x29, local_4c[line] + 2, 0x28, 0x24, &DAT_006b9560);
         }
         else {
-            draw_picture(0, local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(0, local_4c[line + 9] - 0x29, local_4c[line] + 2, 0x28, 0x24, &DAT_006b9560);
         }
     }
-    if (banned_driver_aids & 1 << param_1) {
-        draw_picture(3, local_4c[param_1 + 9] + 0x41, local_4c[param_1] + 2, 0x28, 0x2c, graphics_buffer + 15000
+    if (banned_driver_aids & 1 << line) {
+        draw_picture(3, local_4c[line + 9] + 0x41, local_4c[line] + 2, 0x28, 0x2c, graphics_buffer + 15000
             );
     }
     else {
-        restore_area(local_4c[param_1 + 9] + 0x41, local_4c[param_1] + 2, 0x26, 0x28);
+        restore_area(local_4c[line + 9] + 0x41, local_4c[line] + 2, 0x26, 0x28);
     }
-    if (param_2 != 0) {
-        show_area(local_4c[param_1 + 9] - 0x28, local_4c[param_1] + 2, 0xbe, 0x46);
+    if (redraw != 0) {
+        show_area(local_4c[line + 9] - 0x28, local_4c[line] + 2, 0xbe, 0x46);
     }
 }

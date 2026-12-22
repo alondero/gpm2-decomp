@@ -11,9 +11,9 @@ extern char s_The_CloseDebugWindow_function_ha_0071b4c0[];
 
 unsigned int FUN_004f8ea0(void)
 {
-    unsigned int local_8;
+    unsigned int result;
 
-    local_8 = 0;
+    result = 0;
     if (DAT_0058aa38 != (HWND)0x0) {
         if ((DAT_0058aa30 & 0x20) == 0x20) {
             MessageBoxA(DAT_0058aa38, s_The_CloseDebugWindow_function_ha_0071b4c0, s_Debug_Window_0071b4b0, 0
@@ -21,8 +21,8 @@ unsigned int FUN_004f8ea0(void)
         }
         else {
             DestroyWindow(DAT_0058aa38);
-            local_8 = 1;
+            result = 1;
         }
     }
-    return local_8;
+    return result;
 }

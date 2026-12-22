@@ -4,10 +4,10 @@
 #include "driver.h"
 #include "team.h"
 
-unsigned int FUN_0042b2c0(unsigned int param_1)
+unsigned int FUN_0042b2c0(unsigned int driver)
 {
-    if ((drivers[param_1].team >= 0xd) ||
-        (teams[(unsigned int)drivers[param_1].team].control == 2)) {
+    if ((drivers[driver].team >= 0xd) ||
+        (teams[(unsigned int)drivers[driver].team].control == 2)) {
         return 1;
     } else {
         return 0;

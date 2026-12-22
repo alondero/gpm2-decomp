@@ -8,22 +8,22 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int FUN_004f2d90(unsigned int param_1, unsigned int param_2, int param_3)
+unsigned int FUN_004f2d90(unsigned int team, unsigned int param_2, int param_3)
 {
-    int ff;
-    int ss;
+    int the_title;
+    int text;
 
     if (param_3 < 1) {
     }
     else {
         if (param_3 > 0x10) {
             LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-            ff = (int)&title_buffer;
+            the_title = (int)&title_buffer;
             LoadStringA(app_instance, 0x2712, &text_buffer, 0xff);
-            ss = (int)&text_buffer;
-            show_message(main_window, ss, ff, 0);
+            text = (int)&text_buffer;
+            show_message(main_window, text, the_title, 0);
         }
         else {
             return 1;

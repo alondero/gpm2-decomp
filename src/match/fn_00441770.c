@@ -3,13 +3,13 @@
 
 #include "staff.h"
 
-int find_commercial_manager(int param_1)
+int find_commercial_manager(int team)
 {
-    int local_8;
+    int manager;
 
-    for (local_8 = 0; local_8 < 0x20; local_8 = local_8 + 1) {
-        if ((char)commercial_managers[local_8].team == param_1) {
-            return local_8;
+    for (manager = 0; manager < 0x20; manager = manager + 1) {
+        if ((char)commercial_managers[manager].team == team) {
+            return manager;
         }
     }
     return 0xe;

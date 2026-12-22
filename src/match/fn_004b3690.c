@@ -16,33 +16,33 @@ extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern char s_gpm2_wal__0071946c[];
 extern char s_gpm2_wav__00719460[];
-MCIERROR FUN_004b3770(unsigned char param_1, unsigned int param_2, unsigned int param_3);
+MCIERROR FUN_004b3770(unsigned char param_1, unsigned int handle, unsigned int param_3);
 int strcat();
 int strcpy();
 
-void FUN_004b3690(unsigned int param_1, LPCSTR param_2)
+void FUN_004b3690(unsigned int param_1, LPCSTR name)
 {
-    char local_6c [100];
-    HFILE local_8;
+    char text [100];
+    HFILE file;
 
-    local_8 = _lopen(param_2, 0);
-    if (local_8 == -1) {
-        strcpy(local_6c, &DAT_00715008);
-        local_6c[3] = 0;
+    file = _lopen(name, 0);
+    if (file == -1) {
+        strcpy(text, &DAT_00715008);
+        text[3] = 0;
         if ((game_options & 2) != 0) {
-            strcat(local_6c, s_gpm2_wav__00719460);
+            strcat(text, s_gpm2_wav__00719460);
         }
         else {
-            strcat(local_6c, s_gpm2_wal__0071946c);
+            strcat(text, s_gpm2_wal__0071946c);
         }
     }
     else {
-        local_6c[0] = 0;
+        text[0] = 0;
     }
-    _lclose(local_8);
-    strcat(local_6c, param_2);
-    strcpy(&DAT_007192c0, local_6c);
-    strcpy(&DAT_007191f8, local_6c);
-    FUN_004b3770(0, main_window, local_6c);
+    _lclose(file);
+    strcat(text, name);
+    strcpy(&DAT_007192c0, text);
+    strcpy(&DAT_007191f8, text);
+    FUN_004b3770(0, main_window, text);
     return;
 }

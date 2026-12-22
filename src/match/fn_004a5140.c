@@ -9,11 +9,11 @@ int send_packet();
 
 void banned_teams_page_action()
 {
-    int pp;
+    int data;
 
     if (network_mode != 0 && network_player == 0) {
-        pp = 0xb;
-        send_packet(0x1d, 0, 0xfe, 0, &pp, 4);
+        data = 0xb;
+        send_packet(0x1d, 0, 0xfe, 0, &data, 4);
     }
     if (active_control != 0) {
         show_transport_page();

@@ -8,9 +8,9 @@ extern char weather_now;
 extern unsigned char session_type;
 extern short minimum_weight;
 
-void FUN_004952d0(int param_1)
+void FUN_004952d0(int car)
 {
-    char local_90_a;
+    char condition;
     int local_8c_p;
     int local_88_a;
     int local_84_a;
@@ -43,11 +43,11 @@ void FUN_004952d0(int param_1)
     int local_18_b;
     int local_14_b;
     int local_10_f;
-    int local_c_g;
+    int compound_9;
     int local_8;
-    int local_4_l;
+    int wet_weather_3;
 
-    local_90_a = cars[param_1].tyres[cars[param_1].tyre_set].condition;
+    condition = cars[car].tyres[cars[car].tyre_set].condition;
     local_14_b = 0;
     local_8c_p = 0x32;
     local_88_a = 0x19;
@@ -80,54 +80,54 @@ void FUN_004952d0(int param_1)
     local_1c_a = 0x12;
     local_18_b = 0x19;
     local_10_f = 0;
-    if (cars[param_1].driver == -1) {
+    if (cars[car].driver == -1) {
     }
     else {
-        local_4_l = (char)drivers[cars[param_1].driver].wet_weather;
-        local_c_g = cars[param_1].tyres[cars[param_1].tyre_set].compound;
+        wet_weather_3 = (char)drivers[cars[car].driver].wet_weather;
+        compound_9 = cars[car].tyres[cars[car].tyre_set].compound;
         if (weather_now >= 2) {
             local_10_f += weather_now * 0x7530 + 0xfa0;
-            if (weather_now > local_4_l) {
-                local_14_b -= (weather_now - local_4_l) * 0x19;
-                if (local_c_g != 6) {
-                    local_14_b -= (weather_now - local_4_l) * 0xc8;
+            if (weather_now > wet_weather_3) {
+                local_14_b -= (weather_now - wet_weather_3) * 0x19;
+                if (compound_9 != 6) {
+                    local_14_b -= (weather_now - wet_weather_3) * 0xc8;
                 }
             }
-            local_10_f += *(int *)((char *)&local_8c_p + (local_c_g - 6) * 0x14 + weather_now * 4) * 0x2710;
+            local_10_f += *(int *)((char *)&local_8c_p + (compound_9 - 6) * 0x14 + weather_now * 4) * 0x2710;
         }
         else {
-            local_10_f += *(int *)((char *)&local_8c_p + (local_c_g - 6) * 0x14 + weather_now * 4) * 0x1f4;
+            local_10_f += *(int *)((char *)&local_8c_p + (compound_9 - 6) * 0x14 + weather_now * 4) * 0x1f4;
         }
-        local_8 = cars[param_1].weight - minimum_weight;
-        local_8 += cars[param_1].fuel_laps * 2;
-        if (cars[param_1].fuel_laps > 7) {
-            local_8 += (cars[param_1].fuel_laps - 7) * 0x64;
+        local_8 = cars[car].weight - minimum_weight;
+        local_8 += cars[car].fuel_laps * 2;
+        if (cars[car].fuel_laps > 7) {
+            local_8 += (cars[car].fuel_laps - 7) * 0x64;
         }
-        if (cars[param_1].laps_since_pit < 5 && session_type == 5) {
-            local_10_f += (5 - cars[param_1].laps_since_pit) * 0x1770;
+        if (cars[car].laps_since_pit < 5 && session_type == 5) {
+            local_10_f += (5 - cars[car].laps_since_pit) * 0x1770;
         }
         local_10_f += local_8 * 0x16;
         local_14_b -= local_10_f / 0x64;
         if (weather_now >= 2) {
         }
         else {
-            if (local_90_a < 0xb) {
+            if (condition < 0xb) {
                 local_14_b -= 0x7d0;
             }
             else {
-                if (local_90_a < 0x1b) {
+                if (condition < 0x1b) {
                     local_14_b -= 0x3e8;
                 }
                 else {
-                    if (local_90_a < 0x25) {
+                    if (condition < 0x25) {
                         local_14_b -= 0x1f4;
                     }
                     else {
-                        if (local_90_a < 0x38) {
+                        if (condition < 0x38) {
                             local_14_b -= 0x12c;
                         }
                         else {
-                            if (local_90_a < 0x62) {
+                            if (condition < 0x62) {
                             }
                             else {
                                 local_14_b -= 0x1f4;
@@ -137,6 +137,6 @@ void FUN_004952d0(int param_1)
                 }
             }
         }
-        cars[param_1].score = local_14_b;
+        cars[car].score = local_14_b;
     }
 }

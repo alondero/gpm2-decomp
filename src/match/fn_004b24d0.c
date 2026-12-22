@@ -1,41 +1,41 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b24d0.
 
-int FUN_004b24d0(int param_1, int param_2)
+int FUN_004b24d0(int part, int other_part)
 {
-    int local_c;
-    int local_8;
+    int i;
+    int count;
 
-    local_8 = 0;
-    if (*(short *)(param_2 + 0x2a) != *(short *)(param_1 + 0x2a)) {
-        local_8 = local_8 + 0x19;
+    count = 0;
+    if (*(short *)(other_part + 0x2a) != *(short *)(part + 0x2a)) {
+        count = count + 0x19;
     }
     else {
-        for (local_c = 0; local_c < *(short *)(param_2 + 0x2a); local_c = local_c + 1) {
-            if (*(short *)(param_2 + 0x1c + local_c * 2) != *(short *)(param_1 + 0x1c + local_c * 2)) {
-                local_8 = local_8 + 1;
+        for (i = 0; i < *(short *)(other_part + 0x2a); i = i + 1) {
+            if (*(short *)(other_part + 0x1c + i * 2) != *(short *)(part + 0x1c + i * 2)) {
+                count = count + 1;
             }
         }
     }
-    if (*(short *)(param_2 + 0x16) != *(short *)(param_1 + 0x16)) {
-        local_8 = local_8 + ((int)*(short *)(param_2 + 0x18) - (int)*(short *)(param_1 + 0x18));
+    if (*(short *)(other_part + 0x16) != *(short *)(part + 0x16)) {
+        count = count + ((int)*(short *)(other_part + 0x18) - (int)*(short *)(part + 0x18));
     }
-    if (*(short *)(param_2 + 0x18) != *(short *)(param_1 + 0x18)) {
-        local_8 = local_8 + ((int)*(short *)(param_2 + 0x18) - (int)*(short *)(param_1 + 0x18));
+    if (*(short *)(other_part + 0x18) != *(short *)(part + 0x18)) {
+        count = count + ((int)*(short *)(other_part + 0x18) - (int)*(short *)(part + 0x18));
     }
-    if (*(short *)(param_2 + 0x2c) != *(short *)(param_1 + 0x2c)) {
-        local_8 = local_8 + 5;
+    if (*(short *)(other_part + 0x2c) != *(short *)(part + 0x2c)) {
+        count = count + 5;
     }
-    for (local_c = 0; local_c < 4; local_c = local_c + 1) {
-        if (*(unsigned char *)(local_c + 0x89 + param_2) != *(unsigned char *)(local_c + 0x89 + param_1)) {
-            local_8 = local_8 + 10;
+    for (i = 0; i < 4; i = i + 1) {
+        if (*(unsigned char *)(i + 0x89 + other_part) != *(unsigned char *)(i + 0x89 + part)) {
+            count = count + 10;
         }
     }
-    if (*(short *)(param_2 + 0x72) != *(short *)(param_1 + 0x72)) {
-        local_8 = local_8 + 5;
+    if (*(short *)(other_part + 0x72) != *(short *)(part + 0x72)) {
+        count = count + 5;
     }
-    if (*(short *)(param_2 + 0x76) != *(short *)(param_1 + 0x76)) {
-        local_8 = local_8 + 5;
+    if (*(short *)(other_part + 0x76) != *(short *)(part + 0x76)) {
+        count = count + 5;
     }
-    return local_8;
+    return count;
 }

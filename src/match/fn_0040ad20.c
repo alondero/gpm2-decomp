@@ -8,7 +8,7 @@ int FUN_00409cf0(char param_1);
 int FUN_0040ac00(void);
 int FUN_0040adf0(void);
 int FUN_0040ae50(int param_1);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void FUN_0040ad20(void)
 {

@@ -9,8 +9,8 @@ void FUN_004092f0(int param_1, int param_2, int param_3, int param_4, int param_
 {
 #pragma pack(push, 1)
     struct {
-        int local_14;
-        int local_10;
+        int i;
+        int j;
         int local_c;
         int local_8;
         char local_4;
@@ -40,8 +40,8 @@ void FUN_004092f0(int param_1, int param_2, int param_3, int param_4, int param_
                         param_6 += (int)((unsigned int)param_4 * param_1) * param_5;
                         DAT_006ba6f4 += param_3 * 0x280 + param_2;
                         _f.local_8 = DAT_006ba6f4;
-                        for (_f.local_14 = 0; _f.local_14 < param_5; _f.local_14++) {
-                            for (_f.local_10 = 0; ((&param_4)[0] + 0) > _f.local_10; _f.local_10++) {
+                        for (_f.i = 0; _f.i < param_5; _f.i++) {
+                            for (_f.j = 0; ((&param_4)[0] + 0) > _f.j; _f.j++) {
                                 if (*(unsigned char *)(param_6) != 0) {
                                     *(char *)(DAT_006ba6f4) = *(char *)(param_6);
                                 }

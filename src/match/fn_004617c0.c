@@ -3,15 +3,15 @@
 
 #include "team.h"
 
-int FUN_004617c0(int param_1)
+int FUN_004617c0(int team)
 {
-    int local_c;
-    int local_8;
+    int the_facility;
+    int the_result;
 
-    for (local_c = 0, local_8 = 0; local_c < 6; local_c = local_c + 1) {
-        if (teams[param_1].facility_state[local_c] == 2) {
-            local_8 = local_8 + 1;
+    for (the_facility = 0, the_result = 0; the_facility < 6; the_facility = the_facility + 1) {
+        if (teams[team].facility_state[the_facility] == 2) {
+            the_result = the_result + 1;
         }
     }
-    return local_8;
+    return the_result;
 }

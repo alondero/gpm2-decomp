@@ -12,10 +12,10 @@ extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_buttons(unsigned char param_1);
-int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_buttons(unsigned char buttons);
+int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int show_panel(unsigned char flags);
 int draw_other_car_designs_panel(void);
 int other_car_designs_panel_action(void);
 

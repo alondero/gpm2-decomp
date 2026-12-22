@@ -111,381 +111,381 @@ extern char track_number[];
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 extern int _msize();
 
-int write_race_state(int param_1)
+int write_race_state(int file)
 {
 #pragma pack(push, 1)
     struct {
-        int local_8;
-        short local_4;
+        int buffer;
+        short buffer_2;
         char pad_1[2];
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = 1;
-    if (_lwrite(param_1, (int)&_f.local_4, 2) == -1) {
+    _f.buffer_2 = 1;
+    if (_lwrite(file, (int)&_f.buffer_2, 2) == -1) {
         return 0;
     }
-    _f.local_4 = 0;
-    if (_lwrite(param_1, (int)&_f.local_4, 2) == -1) {
+    _f.buffer_2 = 0;
+    if (_lwrite(file, (int)&_f.buffer_2, 2) == -1) {
         return 0;
     }
-    *(short *)&_f.local_8 = _msize(DAT_0066e53c);
-    if (_lwrite(param_1, (int)&_f.local_8, 2) == -1) {
+    *(short *)&_f.buffer = _msize(DAT_0066e53c);
+    if (_lwrite(file, (int)&_f.buffer, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)&cars[0], _f.local_8 & 0xffff) == -1) {
+    if (_lwrite(file, (int)&cars[0], _f.buffer & 0xffff) == -1) {
         return 0;
     }
-    *(short *)&_f.local_8 = 0x55c;
-    if (_lwrite(param_1, (int)&_f.local_8, 2) == -1) {
+    *(short *)&_f.buffer = 0x55c;
+    if (_lwrite(file, (int)&_f.buffer, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006515b0, _f.local_8 & 0xffff) == -1) {
+    if (_lwrite(file, (int)DAT_006515b0, _f.buffer & 0xffff) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006907e0, 0x1f8) == -1) {
+    if (_lwrite(file, (int)DAT_006907e0, 0x1f8) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00680f90, 0x1f8) == -1) {
+    if (_lwrite(file, (int)DAT_00680f90, 0x1f8) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)first_finisher, 2) == -1) {
+    if (_lwrite(file, (int)first_finisher, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)target_weather, 1) == -1) {
+    if (_lwrite(file, (int)target_weather, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00661137, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00661137, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651240, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00651240, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)focus_car, 2) == -1) {
+    if (_lwrite(file, (int)focus_car, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)race_seat, 2) == -1) {
+    if (_lwrite(file, (int)race_seat, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)race_team, 2) == -1) {
+    if (_lwrite(file, (int)race_team, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)track_number, 2) == -1) {
+    if (_lwrite(file, (int)track_number, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00662c78, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00662c78, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651110, 0x12c) == -1) {
+    if (_lwrite(file, (int)DAT_00651110, 0x12c) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066dc40, 0x222) == -1) {
+    if (_lwrite(file, (int)DAT_0066dc40, 0x222) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651250, 0x222) == -1) {
+    if (_lwrite(file, (int)DAT_00651250, 0x222) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638810, 0x222) == -1) {
+    if (_lwrite(file, (int)DAT_00638810, 0x222) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00646670, 0xdb6) == -1) {
+    if (_lwrite(file, (int)DAT_00646670, 0xdb6) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066dc10, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_0066dc10, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)car_incident, 0x27) == -1) {
+    if (_lwrite(file, (int)car_incident, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645de0, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_00645de0, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645fc6, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00645fc6, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067dbd0, 4) == -1) {
+    if (_lwrite(file, (int)DAT_0067dbd0, 4) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)race_flags, 2) == -1) {
+    if (_lwrite(file, (int)race_flags, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d200, 0x4e) == -1) {
+    if (_lwrite(file, (int)DAT_0066d200, 0x4e) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00661137, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00661137, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638a40, 0x138) == -1) {
+    if (_lwrite(file, (int)DAT_00638a40, 0x138) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651b50, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_00651b50, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)race_page_open, 1) == -1) {
+    if (_lwrite(file, (int)race_page_open, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)roll_length, 1) == -1) {
+    if (_lwrite(file, (int)roll_length, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067d9c6, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0067d9c6, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d268, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0066d268, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00718768, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00718768, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0071876c, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0071876c, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651474, 4) == -1) {
+    if (_lwrite(file, (int)DAT_00651474, 4) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d264, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d264, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)first_finisher, 2) == -1) {
+    if (_lwrite(file, (int)first_finisher, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d24e, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d24e, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638a32, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00638a32, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006514e0, 0xb6) == -1) {
+    if (_lwrite(file, (int)DAT_006514e0, 0xb6) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067dbd0, 4) == -1) {
+    if (_lwrite(file, (int)DAT_0067dbd0, 4) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00661208, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00661208, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00646080, 0x5e6) == -1) {
+    if (_lwrite(file, (int)DAT_00646080, 0x5e6) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067dbd4, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0067dbd4, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00647430, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_00647430, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d3b2, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0066d3b2, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645dd8, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00645dd8, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006515a0, 0x10) == -1) {
+    if (_lwrite(file, (int)DAT_006515a0, 0x10) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651b78, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00651b78, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d26c, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d26c, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d408, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d408, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)session_started, 1) == -1) {
+    if (_lwrite(file, (int)session_started, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d40c, 4) == -1) {
+    if (_lwrite(file, (int)DAT_0066d40c, 4) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0061b26c, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0061b26c, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006510d1, 1) == -1) {
+    if (_lwrite(file, (int)DAT_006510d1, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638a33, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00638a33, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d261, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0066d261, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006610f8, 1) == -1) {
+    if (_lwrite(file, (int)DAT_006610f8, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)grid_slots, 0x140) == -1) {
+    if (_lwrite(file, (int)grid_slots, 0x140) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651110, 0x12c) == -1) {
+    if (_lwrite(file, (int)DAT_00651110, 0x12c) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651240, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00651240, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00646670, 0xdb6) == -1) {
+    if (_lwrite(file, (int)DAT_00646670, 0xdb6) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d3cc, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d3cc, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d262, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d262, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006514ce, 2) == -1) {
+    if (_lwrite(file, (int)DAT_006514ce, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d250, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d250, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d3d0, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0066d3d0, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00647457, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00647457, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d260, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0066d260, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067d82e, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0067d82e, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)weather_now, 1) == -1) {
+    if (_lwrite(file, (int)weather_now, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d3bc, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d3bc, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)target_weather, 1) == -1) {
+    if (_lwrite(file, (int)target_weather, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006510d0, 1) == -1) {
+    if (_lwrite(file, (int)DAT_006510d0, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066de70, 0x28) == -1) {
+    if (_lwrite(file, (int)DAT_0066de70, 0x28) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d3c0, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d3c0, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067d82c, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0067d82c, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066e507, 1) == -1) {
+    if (_lwrite(file, (int)DAT_0066e507, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651596, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00651596, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651b0c, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00651b0c, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006510d2, 2) == -1) {
+    if (_lwrite(file, (int)DAT_006510d2, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0064745a, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0064745a, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066120a, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066120a, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d266, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d266, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d1ac, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d1ac, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00661100, 1) == -1) {
+    if (_lwrite(file, (int)DAT_00661100, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)car_count, 2) == -1) {
+    if (_lwrite(file, (int)car_count, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651b10, 0xe) == -1) {
+    if (_lwrite(file, (int)DAT_00651b10, 0xe) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0069cbb0, 0x30e) == -1) {
+    if (_lwrite(file, (int)DAT_0069cbb0, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006b1ca0, 0x30e) == -1) {
+    if (_lwrite(file, (int)DAT_006b1ca0, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006b3380, 0x30e) == -1) {
+    if (_lwrite(file, (int)DAT_006b3380, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0069cf30, 0x30e) == -1) {
+    if (_lwrite(file, (int)DAT_0069cf30, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067d840, 0x186) == -1) {
+    if (_lwrite(file, (int)DAT_0067d840, 0x186) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645e40, 0x186) == -1) {
+    if (_lwrite(file, (int)DAT_00645e40, 0x186) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006789d0, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_006789d0, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645db0, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_00645db0, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645e10, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_00645e10, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638b80, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_00638b80, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00651b20, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_00651b20, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066e510, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_0066e510, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067db00, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_0067db00, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0067dbe0, 0x27) == -1) {
+    if (_lwrite(file, (int)DAT_0067dbe0, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d252, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d252, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)page_context, 2) == -1) {
+    if (_lwrite(file, (int)page_context, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006514d0, 2) == -1) {
+    if (_lwrite(file, (int)DAT_006514d0, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645dac, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00645dac, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d3b0, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0066d3b0, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638800, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00638800, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645fc8, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00645fc8, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)race_flags, 2) == -1) {
+    if (_lwrite(file, (int)race_flags, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00662c78, 2) == -1) {
+    if (_lwrite(file, (int)DAT_00662c78, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)focus_car, 2) == -1) {
+    if (_lwrite(file, (int)focus_car, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)race_team, 2) == -1) {
+    if (_lwrite(file, (int)race_team, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)race_seat, 2) == -1) {
+    if (_lwrite(file, (int)race_seat, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)pole_driver, 1) == -1) {
+    if (_lwrite(file, (int)pole_driver, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0061b26e, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0061b26e, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0061b262, 2) == -1) {
+    if (_lwrite(file, (int)DAT_0061b262, 2) == -1) {
         return 0;
     }
     return 1;

@@ -5,11 +5,11 @@
 
 int find_ended_team(void)
 {
-    int local_8;
+    int team;
 
-    for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        if (teams[local_8].control == 5) {
-            return local_8;
+    for (team = 0; team < 0xd; team = team + 1) {
+        if (teams[team].control == 5) {
+            return team;
         }
     }
     return -1;

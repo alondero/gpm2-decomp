@@ -4,7 +4,7 @@
 extern int DAT_005ca010;
 int memcpy();
 
-void FUN_004cb710(int a1, int a2)
+void FUN_004cb710(int buffer, int size)
 {
-    memcpy(&DAT_005ca010, a1, a2);
+    memcpy(&DAT_005ca010, buffer, size);
 }

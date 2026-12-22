@@ -6,7 +6,7 @@ extern int DAT_006b7604;
 extern int DAT_006b7608;
 extern int DAT_006b760c;
 
-int FUN_00412380(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+int FUN_00412380(int screen, int param_2, int param_3, int width, int height, int flags)
 {
     int local_18_b;
     int local_14_b;
@@ -14,20 +14,20 @@ int FUN_00412380(int param_1, int param_2, int param_3, int param_4, int param_5
     unsigned char local_c_g;
     int local_8;
     int local_4_l;
-    int local_20_c;
+    int i;
     int local_1c;
 
-    if ((*(int *)((char *)&param_6 + 1) & 2) != 0) {
+    if ((*(int *)((char *)&flags + 1) & 2) != 0) {
         local_4_l = DAT_006b7600;
         local_8 = DAT_006b7608 + local_4_l;
         local_10_f = DAT_006b7604;
         local_14_b = DAT_006b760c + local_10_f;
     }
-    param_1 += param_3;
-    if ((*(int *)((char *)&param_6 + 1) & 2) != 0) {
-        for (local_20_c = 0; (local_20_c + 0) < param_5; local_20_c++) {
+    screen += param_3;
+    if ((*(int *)((char *)&flags + 1) & 2) != 0) {
+        for (i = 0; (i + 0) < height; i++) {
             local_1c = param_3;
-            while ((local_1c + 0) < param_4) {
+            while ((local_1c + 0) < width) {
                 local_c_g = *(char *)(param_2);
                 param_2++;
                 if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
@@ -36,41 +36,41 @@ int FUN_00412380(int param_1, int param_2, int param_3, int param_4, int param_5
                     param_2++;
                     if (local_c_g != 0) {
                         while (local_18_b-- != 0) {
-                            if (local_1c >= local_4_l && local_1c <= local_8 && local_20_c >= local_10_f && local_20_c <= local_14_b) {
-                                *(char *)(param_1) = (char)local_c_g;
-                                param_1++;
+                            if (local_1c >= local_4_l && local_1c <= local_8 && i >= local_10_f && i <= local_14_b) {
+                                *(char *)(screen) = (char)local_c_g;
+                                screen++;
                             }
                             else {
-                                param_1++;
+                                screen++;
                             }
                             local_1c++;
                         }
                     }
                     else {
                         local_1c += local_18_b;
-                        param_1 += local_18_b;
+                        screen += local_18_b;
                     }
                 }
                 else {
-                    if (local_1c >= local_4_l && local_1c <= local_8 && local_20_c >= local_10_f && local_20_c <= local_14_b && local_c_g != 0) {
-                        *(char *)(param_1) = (char)local_c_g;
-                        param_1++;
+                    if (local_1c >= local_4_l && local_1c <= local_8 && i >= local_10_f && i <= local_14_b && local_c_g != 0) {
+                        *(char *)(screen) = (char)local_c_g;
+                        screen++;
                     }
                     else {
-                        param_1++;
+                        screen++;
                     }
                     local_1c++;
                 }
             }
-            param_1 -= param_4 - param_3;
-            param_1 += 0x280;
+            screen -= width - param_3;
+            screen += 0x280;
         }
     }
     else {
-        if ((param_6 & 0x20) == 0) {
-            for (local_20_c = 0; (local_20_c + 0) < param_5; local_20_c++) {
+        if ((flags & 0x20) == 0) {
+            for (i = 0; (i + 0) < height; i++) {
                 local_1c = param_3;
-                while ((local_1c + 0) < param_4) {
+                while ((local_1c + 0) < width) {
                     local_c_g = *(char *)(param_2);
                     param_2++;
                     if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
@@ -79,24 +79,24 @@ int FUN_00412380(int param_1, int param_2, int param_3, int param_4, int param_5
                         param_2++;
                         local_1c += local_18_b;
                         while (local_18_b-- != 0) {
-                            *(char *)(param_1) = (char)local_c_g;
-                            param_1++;
+                            *(char *)(screen) = (char)local_c_g;
+                            screen++;
                         }
                     }
                     else {
-                        *(char *)(param_1) = (char)local_c_g;
-                        param_1++;
+                        *(char *)(screen) = (char)local_c_g;
+                        screen++;
                         local_1c++;
                     }
                 }
-                param_1 -= param_4 - param_3;
-                param_1 += 0x280;
+                screen -= width - param_3;
+                screen += 0x280;
             }
         }
         else {
-            for (local_20_c = 0; (local_20_c + 0) < param_5; local_20_c++) {
+            for (i = 0; (i + 0) < height; i++) {
                 local_1c = param_3;
-                while ((local_1c + 0) < param_4) {
+                while ((local_1c + 0) < width) {
                     local_c_g = *(char *)(param_2);
                     param_2++;
                     if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
@@ -106,27 +106,27 @@ int FUN_00412380(int param_1, int param_2, int param_3, int param_4, int param_5
                         local_1c += local_18_b;
                         if (local_c_g != 0) {
                             while (local_18_b-- != 0) {
-                                *(char *)(param_1) = (char)local_c_g;
-                                param_1++;
+                                *(char *)(screen) = (char)local_c_g;
+                                screen++;
                             }
                         }
                         else {
-                            param_1 += local_18_b;
+                            screen += local_18_b;
                         }
                     }
                     else {
                         if (local_c_g != 0) {
-                            *(char *)(param_1) = (char)local_c_g;
-                            param_1++;
+                            *(char *)(screen) = (char)local_c_g;
+                            screen++;
                         }
                         else {
-                            param_1++;
+                            screen++;
                         }
                         local_1c++;
                     }
                 }
-                param_1 -= param_4 - param_3;
-                param_1 += 0x280;
+                screen -= width - param_3;
+                screen += 0x280;
             }
         }
     }

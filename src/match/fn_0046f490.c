@@ -7,12 +7,12 @@ extern unsigned int DAT_006803c4;
 extern unsigned char page_text;
 extern unsigned int active_control;
 extern unsigned int DAT_00717ca4;
-int FUN_0046f290(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int FUN_0046f290(int control, unsigned int text_x, unsigned int text, unsigned int param_4);
 
-void FUN_0046f490(int param_1)
+void FUN_0046f490(int control)
 {
     DAT_006803c4 = 0;
     DAT_00717ca4 = active_control;
-    FUN_0046f290(param_1, page_controls[param_1].text_x,
-        &page_text + param_1 * 0x32, DAT_006803c4 | 2);
+    FUN_0046f290(control, page_controls[control].text_x,
+        &page_text + control * 0x32, DAT_006803c4 | 2);
 }

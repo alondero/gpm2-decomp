@@ -17,10 +17,10 @@ extern char s_extext_edy_00717918[];
 extern char s_general_edy_00717930[];
 extern char s_lrgdaid_edy_007178f0[];
 extern char s_plusneg_edy_0071790c[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
+unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int show_driver_aids_page(void);
-int next_running_seat(unsigned int param_1, int param_2);
+int next_running_seat(unsigned int team, int seat);
 
 void load_driver_aids_page(void)
 {

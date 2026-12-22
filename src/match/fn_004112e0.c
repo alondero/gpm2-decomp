@@ -8,12 +8,12 @@ extern int palette;
 
 int palette_is_black(void)
 {
-    PALETTEENTRY local_8;
+    PALETTEENTRY colours;
 
     if ((&palette)[0] != (HPALETTE)0x0) {
-        GetPaletteEntries(palette, 0x68, 1, &local_8);
+        GetPaletteEntries(palette, 0x68, 1, &colours);
     }
-    if (local_8.peRed == 0) {
+    if (colours.peRed == 0) {
         return 1;
     }
     else {

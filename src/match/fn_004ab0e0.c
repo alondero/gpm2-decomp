@@ -17,13 +17,13 @@ extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern short _DAT_0064604c;
-unsigned char * driver_name(int param_1);
-int enable_control(int param_1, int param_2);
+unsigned char * driver_name(int driver);
+int enable_control(int control, int redraw);
 int FUN_004ab2b0(void);
-HCURSOR set_cursor(LPCSTR param_1);
+HCURSOR set_cursor(LPCSTR cursor_id);
 int FUN_00523150(void);
-unsigned int FUN_0052fb30(int param_1, UINT param_2);
-int FUN_00531b00(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+unsigned int FUN_0052fb30(int car, UINT string_id);
+int FUN_00531b00(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
 int sprintf();
 
 void FUN_004ab0e0(void)

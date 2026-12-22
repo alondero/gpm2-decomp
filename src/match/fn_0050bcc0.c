@@ -19,13 +19,13 @@ void FUN_0050c2f0();
 void FUN_00518b90();
 void FUN_00523150();
 void open_two_cars_page();
-void FUN_005329d0();
+void send_car_action();
 
 void FUN_0050bcc0(void)
 {
     FUN_004076a0();
     if (network_mode != 0) {
-        FUN_005329d0(0, 0, 0x73, 0, 0);
+        send_car_action(0, 0, 0x73, 0, 0);
     }
     FUN_0050bd90();
     FUN_0050be40(0);

@@ -5,9 +5,9 @@ void FUN_0041d970();
 
 void FUN_0041b640()
 {
-    int aa;
+    int i;
 
-    for (aa = 1; aa < 6; aa++) {
-        FUN_0041d970(aa, 0);
+    for (i = 1; i < 6; i++) {
+        FUN_0041d970(i, 0);
     }
 }

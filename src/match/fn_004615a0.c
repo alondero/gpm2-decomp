@@ -19,26 +19,26 @@ extern int app_instance;
 extern int panel_control;
 extern int active_control;
 extern char DAT_00717698;
-int show_panel(int param_1);
-int close_panel(int param_1);
-unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int show_page(int a1);
-int enable_control(int param_1, int param_2);
+int show_panel(int flags);
+int close_panel(int flags);
+unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
+int show_page(int flags);
+int enable_control(int control, int redraw);
 int show_sell_facility_panel(void);
-int set_controls_on(int param_1, int param_2, unsigned int param_3, int param_4);
-int book_payment(unsigned int param_1, int param_2, int param_3);
-char *money_text(int param_1);
+int set_controls_on(int first, int last, unsigned int on, int style);
+int book_payment(unsigned int team, int item, int amount);
+char *money_text(int amount);
 int sprintf();
 
 void sell_facility_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int vv;
-        int ii;
-        int ff;
+        int title;
+        int format;
+        int title_2;
         int local_d4;
-        char local_cc [200];
+        char text [200];
     } _f;
 #pragma pack(pop)
 
@@ -58,13 +58,13 @@ void sell_facility_panel_action(void)
         break;
     case 1:
         LoadStringA(app_instance, page_choice_1 + 0x1cca, &title_buffer, 0xff);
-        _f.ff = (int)&title_buffer;
+        _f.title_2 = (int)&title_buffer;
         LoadStringA(app_instance, 0x1cdb, &text_buffer, 0xff);
-        _f.ii = (int)&text_buffer;
-        sprintf(_f.local_cc, _f.ii, _f.ff, money_text(*(unsigned int *)(&DAT_00717698 + page_choice_1 * 4)));
+        _f.format = (int)&text_buffer;
+        sprintf(_f.text, _f.format, _f.title_2, money_text(*(unsigned int *)(&DAT_00717698 + page_choice_1 * 4)));
         LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
-        _f.vv = (int)&text_buffer;
-        if (show_message(main_window, _f.local_cc, _f.vv, 4) == 6) {
+        _f.title = (int)&text_buffer;
+        if (show_message(main_window, _f.text, _f.title, 4) == 6) {
             unsaved_changes = 1;
             book_payment((int)player_team, 0x1c, *(unsigned int *)(&DAT_00717698 + page_choice_1 * 4));
             teams[player_team].facility_state[page_choice_1] = 0;

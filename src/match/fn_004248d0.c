@@ -28,11 +28,11 @@ extern int app_instance;
 extern char DAT_00715efc;
 extern unsigned char *manager_names;
 extern char s_peracc_pcx_00715ef0[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int load_backdrop(char *param_1, unsigned int param_2);
-int draw_coloured_panel_text(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
-int FUN_004415c0(unsigned int param_1, unsigned int param_2);
-char * trim_name(char *param_1, char *param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+int load_backdrop(char *name, unsigned int flags);
+int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
+int FUN_004415c0(unsigned int param_1, unsigned int team);
+char * trim_name(char *name, char *trimmed);
 int FUN_004cd6a0();
 int sprintf();
 int strcat();
@@ -54,7 +54,7 @@ void draw_letter_page(void)
         int y;
         int switchval;
         UINT stringid;
-        char local_cc [200];
+        char text [200];
     } f;
 
     f.y = 0x41;
@@ -65,12 +65,12 @@ void draw_letter_page(void)
     load_backdrop(s_peracc_pcx_00715ef0, 0x34);
     LoadStringA(app_instance, 0x1979, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
-    strcpy(f.local_cc, f.slot0);
+    strcpy(f.text, f.slot0);
     trim_name((&manager_names)[teams[player_team].manager],
-        strchr(f.local_cc, 0));
-    strcat(f.local_cc, &DAT_00715efc);
+        strchr(f.text, 0));
+    strcat(f.text, &DAT_00715efc);
     text_colour = 0xb;
-    draw_text(f.local_cc, panel_x + 0x1e, 0x32, 0);
+    draw_text(f.text, panel_x + 0x1e, 0x32, 0);
     f.skill = (unsigned char)(&DAT_0069eee4)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
     f.rowptr = &DAT_0069eb30 + (staff_kind - 4) * 0x34 + player_team * 0xe78 + 0x3c6;
     f.switchval = (unsigned char)(&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
@@ -110,10 +110,10 @@ void draw_letter_page(void)
         f.oldid = f.stringid++;
         LoadStringA(app_instance, f.oldid, &text_buffer, 0xff);
         f.slot1 = &text_buffer;
-        sprintf(f.local_cc, f.slot1,
+        sprintf(f.text, f.slot1,
             &team_names + (unsigned int)teams[player_team].name * 0x14);
         f.y = f.y + 0x10;
-        draw_text(f.local_cc, panel_x + 0x1e, f.y, 0);
+        draw_text(f.text, panel_x + 0x1e, f.y, 0);
     }
     f.y = f.y + 0x10;
     f.y = f.y + 0x10;

@@ -19,8 +19,8 @@ void swap_team_panel_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_8;
-        int local_4;
+        int team;
+        int person;
     } _f;
 #pragma pack(pop)
 
@@ -28,23 +28,23 @@ void swap_team_panel_action(void)
     case 0:
         switch (page_choice_2) {
         case 1:
-            _f.local_4 = find_designer(*(int *)DAT_00697430);
-            designers[_f.local_4].team = designers[page_choice_3].team;
+            _f.person = find_designer(*(int *)DAT_00697430);
+            designers[_f.person].team = designers[page_choice_3].team;
             designers[page_choice_3].team = *(char *)DAT_00697430;
             break;
         case 2:
-            _f.local_4 = find_engineer(*(int *)DAT_00697430);
-            engineers[_f.local_4].team = engineers[page_choice_3].team;
+            _f.person = find_engineer(*(int *)DAT_00697430);
+            engineers[_f.person].team = engineers[page_choice_3].team;
             engineers[page_choice_3].team = *(char *)DAT_00697430;
             break;
         case 3:
-            _f.local_4 = find_mechanic(*(int *)DAT_00697430);
-            mechanics[_f.local_4].team = mechanics[page_choice_3].team;
+            _f.person = find_mechanic(*(int *)DAT_00697430);
+            mechanics[_f.person].team = mechanics[page_choice_3].team;
             mechanics[page_choice_3].team = *(char *)DAT_00697430;
             break;
         case 4:
-            _f.local_4 = find_commercial_manager(*(int *)DAT_00697430);
-            commercial_managers[_f.local_4].team = commercial_managers[page_choice_3].team;
+            _f.person = find_commercial_manager(*(int *)DAT_00697430);
+            commercial_managers[_f.person].team = commercial_managers[page_choice_3].team;
             commercial_managers[page_choice_3].team = *(char *)DAT_00697430;
             break;
         }
@@ -53,11 +53,11 @@ void swap_team_panel_action(void)
         show_customise_engine_panel(page_choice_2);
         return;
     default:
-        _f.local_8 = *(int *)DAT_00697430;
+        _f.team = *(int *)DAT_00697430;
         *(int *)DAT_00697430 = panel_control - 2;
-        if (_f.local_8 != *(int *)DAT_00697430) {
+        if (_f.team != *(int *)DAT_00697430) {
             FUN_00441290(*(int *)DAT_00697430, 1);
-            FUN_00441290(_f.local_8, 1);
+            FUN_00441290(_f.team, 1);
         }
         return;
     }

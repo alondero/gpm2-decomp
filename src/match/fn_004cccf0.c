@@ -14,17 +14,17 @@ int sprintf();
 
 void FUN_004cccf0(void)
 {
-    char local_d4 [200];
-    int local_c;
-    int local_8;
+    char the_text [200];
+    int the_driver;
+    int driver_index;
 
-    for (local_8 = 0; local_8 < 0x4e; local_8 = local_8 + 1) {
-        for (local_c = 0; local_c < 0x4e; local_c = local_c + 1) {
-            if (((drivers[local_c].team == drivers[local_8].team) &&
-                (drivers[local_c].seat == drivers[local_8].seat)) &&
-                ((local_c + 0) != local_8)) {
-                sprintf(local_d4, s_drivers__d_and__d_point_to_the_s_0071990c, local_c, local_8);
-                MessageBoxA(main_window, local_d4, s_ERROR_0071993c, 0);
+    for (driver_index = 0; driver_index < 0x4e; driver_index = driver_index + 1) {
+        for (the_driver = 0; the_driver < 0x4e; the_driver = the_driver + 1) {
+            if (((drivers[the_driver].team == drivers[driver_index].team) &&
+                (drivers[the_driver].seat == drivers[driver_index].seat)) &&
+                ((the_driver + 0) != driver_index)) {
+                sprintf(the_text, s_drivers__d_and__d_point_to_the_s_0071990c, the_driver, driver_index);
+                MessageBoxA(main_window, the_text, s_ERROR_0071993c, 0);
             }
         }
     }

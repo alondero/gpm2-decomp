@@ -31,94 +31,94 @@ extern int sprintf();
 extern int strcpy();
 extern int strncmp();
 
-void FUN_00442b50(int param_1)
+void FUN_00442b50(int redraw)
 {
 #pragma pack(push, 1)
     struct {
-        int local_b4;
-        int local_b0;
-        int local_ac;
-        int local_a8;
-        int local_a4;
-        int local_a0;
-        int local_9c;
-        int local_98;
-        int local_94;
+        int format;
+        int text;
+        int text_2;
+        int text_3;
+        int text_4;
+        int amount;
+        int y;
+        int i;
+        int amount_2;
         int local_90;
         int local_8c;
-        int local_88;
-        char local_84[132];
+        int track;
+        char text_5[132];
     } _f;
 #pragma pack(pop)
 
-    _f.local_88 = DAT_006973d8;
-    _f.local_8c = _f.local_88 % 5 * 0x51 + 0x21;
-    _f.local_90 = (_f.local_88 / 5 & 3) * 0x64 + 0x32;
-    _f.local_94 = 0;
-    _f.local_9c = 0x66;
+    _f.track = DAT_006973d8;
+    _f.local_8c = _f.track % 5 * 0x51 + 0x21;
+    _f.local_90 = (_f.track / 5 & 3) * 0x64 + 0x32;
+    _f.amount_2 = 0;
+    _f.y = 0x66;
     text_colour = 0xb;
-    _f.local_9c += 0x20;
-    FUN_00443340((int)(tracks[_f.local_88].name), 0x1f4, _f.local_9c, 0x6a, 0x700);
-    _f.local_9c += 0x20;
-    FUN_00443340(*(int *)(country_names + tracks[_f.local_88].country * 4), 0x1f4, _f.local_9c, 0x6a, 0x700);
-    _f.local_9c += 0x20;
-    FUN_00443340((int)(tracks[_f.local_88].last_winner), 0x1f4, _f.local_9c, 0x6a, 0x700);
+    _f.y += 0x20;
+    FUN_00443340((int)(tracks[_f.track].name), 0x1f4, _f.y, 0x6a, 0x700);
+    _f.y += 0x20;
+    FUN_00443340(*(int *)(country_names + tracks[_f.track].country * 4), 0x1f4, _f.y, 0x6a, 0x700);
+    _f.y += 0x20;
+    FUN_00443340((int)(tracks[_f.track].last_winner), 0x1f4, _f.y, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    _f.local_a4 = (int)text_buffer;
-    if (strncmp((int)(tracks[_f.local_88].qualifying_record_driver), _f.local_a4, 0xa) != 0) {
-        sprintf((int)_f.local_84, "%.2d:%.2d:%.3d", tracks[_f.local_88].qualifying_record_minutes, tracks[_f.local_88].qualifying_record_seconds, tracks[_f.local_88].qualifying_record_fraction);
+    _f.text_4 = (int)text_buffer;
+    if (strncmp((int)(tracks[_f.track].qualifying_record_driver), _f.text_4, 0xa) != 0) {
+        sprintf((int)_f.text_5, "%.2d:%.2d:%.3d", tracks[_f.track].qualifying_record_minutes, tracks[_f.track].qualifying_record_seconds, tracks[_f.track].qualifying_record_fraction);
     }
     else {
-        strcpy((int)_f.local_84, "----");
+        strcpy((int)_f.text_5, "----");
     }
-    _f.local_9c += 0x20;
-    FUN_00443340((int)_f.local_84, 0x1f4, _f.local_9c, 0x6a, 0x700);
+    _f.y += 0x20;
+    FUN_00443340((int)_f.text_5, 0x1f4, _f.y, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    _f.local_a8 = (int)text_buffer;
-    if (strncmp((int)(tracks[_f.local_88].lap_record_driver), _f.local_a8, 0xa) != 0) {
-        _f.local_9c += 0x10;
-        FUN_00443340((int)(tracks[_f.local_88].qualifying_record_driver), 0x1f4, _f.local_9c, 0x6a, 0x700);
+    _f.text_3 = (int)text_buffer;
+    if (strncmp((int)(tracks[_f.track].lap_record_driver), _f.text_3, 0xa) != 0) {
+        _f.y += 0x10;
+        FUN_00443340((int)(tracks[_f.track].qualifying_record_driver), 0x1f4, _f.y, 0x6a, 0x700);
     }
     else {
-        _f.local_9c += 0x10;
-        FUN_00443340((int)DAT_007171a0, 0x1f4, _f.local_9c, 0x6a, 0x700);
+        _f.y += 0x10;
+        FUN_00443340((int)DAT_007171a0, 0x1f4, _f.y, 0x6a, 0x700);
     }
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    _f.local_ac = (int)text_buffer;
-    if (strncmp((int)(tracks[_f.local_88].lap_record_driver), _f.local_ac, 0xa) != 0) {
-        sprintf((int)_f.local_84, (int)DAT_007171a8, tracks[_f.local_88].lap_record_minutes, tracks[_f.local_88].lap_record_seconds, tracks[_f.local_88].lap_record_fraction);
+    _f.text_2 = (int)text_buffer;
+    if (strncmp((int)(tracks[_f.track].lap_record_driver), _f.text_2, 0xa) != 0) {
+        sprintf((int)_f.text_5, (int)DAT_007171a8, tracks[_f.track].lap_record_minutes, tracks[_f.track].lap_record_seconds, tracks[_f.track].lap_record_fraction);
     }
     else {
-        strcpy((int)_f.local_84, (int)DAT_007171b8);
+        strcpy((int)_f.text_5, (int)DAT_007171b8);
     }
-    _f.local_9c += 0x20;
-    FUN_00443340((int)_f.local_84, 0x1f4, _f.local_9c, 0x6a, 0x700);
+    _f.y += 0x20;
+    FUN_00443340((int)_f.text_5, 0x1f4, _f.y, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    _f.local_b0 = (int)text_buffer;
-    if (strncmp((int)(tracks[_f.local_88].lap_record_driver), _f.local_b0, 0xa) != 0) {
-        _f.local_9c += 0x10;
-        FUN_00443340((int)(tracks[_f.local_88].lap_record_driver), 0x1f4, _f.local_9c, 0x6a, 0x700);
+    _f.text = (int)text_buffer;
+    if (strncmp((int)(tracks[_f.track].lap_record_driver), _f.text, 0xa) != 0) {
+        _f.y += 0x10;
+        FUN_00443340((int)(tracks[_f.track].lap_record_driver), 0x1f4, _f.y, 0x6a, 0x700);
     }
     else {
-        _f.local_9c += 0x10;
-        FUN_00443340((int)DAT_007171c0, 0x1f4, _f.local_9c, 0x6a, 0x700);
+        _f.y += 0x10;
+        FUN_00443340((int)DAT_007171c0, 0x1f4, _f.y, 0x6a, 0x700);
     }
     if (page_context == 0) {
-        for (_f.local_98 = 0; _f.local_98 < 0x10; _f.local_98++) {
-            _f.local_94 = (int)((unsigned int)(*(int *)(DAT_007168d8 + (((short *)season_tracks)[_f.local_98] << 2) + tracks[_f.local_88].country * 0x54)) + _f.local_94);
+        for (_f.i = 0; _f.i < 0x10; _f.i++) {
+            _f.amount_2 = (int)((unsigned int)(*(int *)(DAT_007168d8 + (((short *)season_tracks)[_f.i] << 2) + tracks[_f.track].country * 0x54)) + _f.amount_2);
         }
-        _f.local_9c += 0x30;
-        FUN_004a6290((int)DAT_007171c8, _f.local_94, 0x1f4, _f.local_9c, 0x6a, 0x700);
+        _f.y += 0x30;
+        FUN_004a6290((int)DAT_007171c8, _f.amount_2, 0x1f4, _f.y, 0x6a, 0x700);
     }
     else {
-        _f.local_a0 = FUN_00443160(player_team, DAT_006973d8);
+        _f.amount = FUN_00443160(player_team, DAT_006973d8);
         LoadStringA(app_instance, 0x129a, (int)text_buffer, 0xff);
-        _f.local_b4 = (int)text_buffer;
-        sprintf((int)_f.local_84, _f.local_b4, prefixed_money_text((int)DAT_007171d0, _f.local_a0), FUN_004a6420((int)DAT_007171cc, 0x7d0));
-        _f.local_9c += 0x20;
-        FUN_004a6290((int)DAT_007171d4, _f.local_a0, 0x1f4, _f.local_9c, 0x6a, 0x700);
+        _f.format = (int)text_buffer;
+        sprintf((int)_f.text_5, _f.format, prefixed_money_text((int)DAT_007171d0, _f.amount), FUN_004a6420((int)DAT_007171cc, 0x7d0));
+        _f.y += 0x20;
+        FUN_004a6290((int)DAT_007171d4, _f.amount, 0x1f4, _f.y, 0x6a, 0x700);
     }
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0x1d6, 0x37, 0x96, 0x172);
     }
 }

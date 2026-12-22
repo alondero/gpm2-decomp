@@ -15,8 +15,8 @@ extern unsigned char DAT_005b04d3;
 extern unsigned int window_dc;
 extern unsigned int memory_dc;
 extern unsigned int palette;
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
-int FUN_0044dae0(int param_1, int param_2);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
+int FUN_0044dae0(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
 void FUN_004ed5e0(short *param_1)

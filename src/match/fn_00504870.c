@@ -5,9 +5,9 @@ extern int network_player;
 
 void FUN_00504870()
 {
-    int aa;
+    int player;
     char pp;
 
-    aa = network_player;
+    player = network_player;
     pp = 3;
 }

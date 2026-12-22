@@ -1,11 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00462210.
 
+#include "control.h"
 #include "part.h"
 #include "team.h"
 
-extern char DAT_00692f74[];
-extern char DAT_00692f9c[];
 extern int page_choice_1;
 extern int page_choice_2;
 extern char DAT_0069f16c[];
@@ -13,7 +12,6 @@ extern char unsaved_changes;
 extern int mouse_x;
 extern char text_buffer[];
 extern short player_team;
-extern char DAT_006e574c[];
 extern char title_buffer[];
 extern char ui_mode;
 extern int main_window;
@@ -42,42 +40,42 @@ void manufacturing_page_action(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_174;
-        int local_170;
-        int local_16c;
-        int local_168;
-        int local_164;
-        int local_160;
-        int local_15c;
+        int title;
+        int format;
+        int text;
+        int title_2;
+        int text_2;
+        int title_3;
+        int control_value;
         int local_158;
         int local_154;
-        int local_150;
-        int local_14c;
+        int control_value_2;
+        int amount;
         int local_148;
-        int local_144;
+        int part_allocation;
         int local_140;
         int local_13c;
-        int local_138;
+        int line_share;
         int local_134;
-        int local_130;
-        char local_12c[300];
+        int control;
+        char text_3[300];
     } _f;
 #pragma pack(pop)
 
     _f.local_148 = active_control - 5;
     _f.local_13c = _f.local_148 % 3;
     if (ui_mode == 0xa) {
-        _f.local_150 = *(int *)(DAT_006e574c + (panel_control << 6));
+        _f.control_value_2 = panel_controls[panel_control].value;
     }
     else {
-        _f.local_150 = *(int *)(DAT_00692f9c + (active_control << 6));
+        _f.control_value_2 = page_controls[active_control].value;
     }
-    _f.local_134 = _f.local_150 + page_choice_1;
-    _f.local_144 = (int)(&teams[player_team].part_allocation[_f.local_134]);
-    _f.local_138 = (int)(&teams[player_team].line_share[1]);
+    _f.local_134 = _f.control_value_2 + page_choice_1;
+    _f.part_allocation = (int)(&teams[player_team].part_allocation[_f.local_134]);
+    _f.line_share = (int)(&teams[player_team].line_share[1]);
     _f.local_140 = 0;
-    _f.local_14c = 0;
-    _f.local_130 = active_control;
+    _f.amount = 0;
+    _f.control = active_control;
     switch (active_control) {
     case 0:
         advance_game(0);
@@ -97,25 +95,25 @@ void manufacturing_page_action(void)
         show_manufacturing_page();
         return;
     case 3:
-        if (*(short *)(_f.local_138) > 0) {
-            (*(short *)(_f.local_138))--;
+        if (*(short *)(_f.line_share) > 0) {
+            (*(short *)(_f.line_share))--;
         }
         FUN_00461de0(1);
         return;
     case 4:
-        if (*(short *)(_f.local_138) < 0x64) {
-            (*(short *)(_f.local_138))++;
+        if (*(short *)(_f.line_share) < 0x64) {
+            (*(short *)(_f.line_share))++;
         }
         FUN_00461de0(1);
         return;
     default:
         if (ui_mode == 0xa) {
-            _f.local_15c = *(int *)(DAT_006e574c + (panel_control << 6));
+            _f.control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.local_15c = *(int *)(DAT_00692f9c + (active_control << 6));
+            _f.control_value = page_controls[active_control].value;
         }
-        if (_f.local_15c >= 0x64) {
+        if (_f.control_value >= 0x64) {
             icon_bar_action();
         }
         else {
@@ -123,10 +121,10 @@ void manufacturing_page_action(void)
                 FUN_00450770();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-                _f.local_160 = (int)title_buffer;
+                _f.title_3 = (int)title_buffer;
                 LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-                _f.local_164 = (int)text_buffer;
-                show_message(main_window, _f.local_164, _f.local_160, 0);
+                _f.text_2 = (int)text_buffer;
+                show_message(main_window, _f.text_2, _f.title_3, 0);
                 return;
             }
             else {
@@ -134,10 +132,10 @@ void manufacturing_page_action(void)
                     FUN_00450770();
                     active_control = 0x270f;
                     LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-                    _f.local_168 = (int)title_buffer;
+                    _f.title_2 = (int)title_buffer;
                     LoadStringA(app_instance, 0x23a6, (int)text_buffer, 0xff);
-                    _f.local_16c = (int)text_buffer;
-                    show_message(main_window, _f.local_16c, _f.local_168, 0);
+                    _f.text = (int)text_buffer;
+                    show_message(main_window, _f.text, _f.title_2, 0);
                     return;
                 }
             }
@@ -163,23 +161,23 @@ void manufacturing_page_action(void)
                 }
             }
             if (_f.local_140 == 2) {
-                _f.local_14c = parts[(*(unsigned char *)(part_count + _f.local_134) + (_f.local_134 << 4)) - 1].cost * 2;
-                if ((unsigned int)_f.local_14c < 0x3e8) {
-                    _f.local_14c = 0x3e8;
+                _f.amount = parts[(*(unsigned char *)(part_count + _f.local_134) + (_f.local_134 << 4)) - 1].cost * 2;
+                if ((unsigned int)_f.amount < 0x3e8) {
+                    _f.amount = 0x3e8;
                 }
                 LoadStringA(app_instance, 0x1d27, (int)text_buffer, 0xff);
-                _f.local_170 = (int)text_buffer;
-                sprintf((int)_f.local_12c, _f.local_170, money_text(_f.local_14c));
-                _f.local_130 = active_control;
+                _f.format = (int)text_buffer;
+                sprintf((int)_f.text_3, _f.format, money_text(_f.amount));
+                _f.control = active_control;
                 FUN_00450770();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x1d28, (int)text_buffer, 0xff);
-                _f.local_174 = (int)text_buffer;
-                if (show_message(main_window, (int)_f.local_12c, _f.local_174, 4) == 6) {
-                    book_payment(player_team, 0xf, _f.local_14c);
+                _f.title = (int)text_buffer;
+                if (show_message(main_window, (int)_f.text_3, _f.title, 4) == 6) {
+                    book_payment(player_team, 0xf, _f.amount);
                     teams[player_team].part_facility_hired[_f.local_134] = 1;
                     draw_team_bar(1);
-                    active_control = _f.local_130;
+                    active_control = _f.control;
                     FUN_00450650();
                 }
                 else {
@@ -190,27 +188,27 @@ void manufacturing_page_action(void)
             if (_f.local_140 != 0) {
                 unsaved_changes = 1;
                 if (_f.local_13c == 2) {
-                    _f.local_158 = (mouse_x - *(int *)(DAT_00692f74 + (active_control << 6))) - 0x19;
-                    _f.local_154 = FUN_00461fe0(player_team) + *(unsigned char *)(_f.local_144);
+                    _f.local_158 = (mouse_x - page_controls[active_control].left) - 0x19;
+                    _f.local_154 = FUN_00461fe0(player_team) + *(unsigned char *)(_f.part_allocation);
                     _f.local_158 = ((&_f.local_154)[0] < _f.local_158 ? (&_f.local_154)[0] : _f.local_158) > 0 ? ((&_f.local_154)[0] < _f.local_158 ? (&_f.local_154)[0] : _f.local_158) : 0;
                     if (_f.local_154 - _f.local_158 > 0) {
-                        *(char *)(_f.local_144) = (char)_f.local_158;
+                        *(char *)(_f.part_allocation) = (char)_f.local_158;
                     }
                     else {
-                        *(char *)(_f.local_144) = (char)_f.local_154;
+                        *(char *)(_f.part_allocation) = (char)_f.local_154;
                     }
                 }
                 else {
                     if (_f.local_13c == 0 && FUN_00461fe0(player_team) > 0) {
-                        (*(char *)(_f.local_144))++;
+                        (*(char *)(_f.part_allocation))++;
                     }
                     else {
-                        if (_f.local_13c == 1 && *(unsigned char *)(_f.local_144) > 0) {
-                            (*(char *)(_f.local_144))--;
+                        if (_f.local_13c == 1 && *(unsigned char *)(_f.part_allocation) > 0) {
+                            (*(char *)(_f.part_allocation))--;
                         }
                     }
                 }
-                FUN_00462050(_f.local_150, 1);
+                FUN_00462050(_f.control_value_2, 1);
                 FUN_00461ed0(1);
                 if (_f.local_140 == 2) {
                     FUN_00450770();

@@ -7,9 +7,9 @@ extern unsigned int DAT_0068040c;
 extern unsigned int page_choice_2;
 extern unsigned int page_subject;
 extern unsigned int panel_control;
-int close_panel(unsigned char param_1);
-int show_page(unsigned int param_1);
-int FUN_00452f10(unsigned int param_1, int param_2);
+int close_panel(unsigned char flags);
+int show_page(unsigned int flags);
+int FUN_00452f10(unsigned int engine, int redraw);
 
 void engine_suppliers_panel_action(void)
 {

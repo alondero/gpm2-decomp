@@ -9,8 +9,8 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, char *);
 
 void FUN_004b8200()
 {
-    char aa[200];
+    char text[200];
 
-    sprintf(aa, "S-ON:restart_sound=%d    last_music_index=%d", DAT_0061b258, current_music);
-    SetWindowTextA(main_window, aa);
+    sprintf(text, "S-ON:restart_sound=%d    last_music_index=%d", DAT_0061b258, current_music);
+    SetWindowTextA(main_window, text);
 }

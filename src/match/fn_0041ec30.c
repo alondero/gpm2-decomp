@@ -25,12 +25,12 @@ extern int panel_width;
 extern char DAT_00715dfc;
 extern unsigned char *PTR_s_Fair_0071cd30;
 extern unsigned char *PTR_s_xxxxxxxxxx_007160f0;
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int FUN_0041d4d0(int param_1, unsigned int param_2);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int strcpy();
 
-void FUN_0041ec30(int param_1, int param_2)
+void FUN_0041ec30(int param_1, int redraw)
 {
     struct {
         int cache;
@@ -139,7 +139,7 @@ void FUN_0041ec30(int param_1, int param_2)
     else {
         draw_panel_text((&PTR_s_Fair_0071cd30)[frame.value], frame.x, frame.y, 0, frame.color);
     }
-    if (param_2 != 0) {
+    if (redraw != 0) {
         show_area(panel_x, frame.y + panel_y, panel_width, 0x10);
     }
 }

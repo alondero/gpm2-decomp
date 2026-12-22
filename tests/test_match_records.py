@@ -54,6 +54,9 @@ def test_layout_is_read_from_the_header(headers):
 
 @pytest.mark.parametrize("before, after, declaration", [
     ("x = *(int *)(DAT_00600002 + i * 0x24)", "x = squads[i].cash", "extern char DAT_00600002[];\n"),
+    ("x = *(unsigned short *)(DAT_00600006 + (j << 1) + i * 0x24)", "x = squads[i].work[j]", "extern char DAT_00600006[];\n"),
+    ("x = *(unsigned short *)(DAT_00600006 + (j + 1 << 1) + i * 0x24)", "x = squads[i].work[j + 1]", "extern char DAT_00600006[];\n"),
+    ("x = *(unsigned short *)(DAT_00600006 + ((j - 1) << 1) + i * 0x24)", "x = squads[i].work[j - 1]", "extern char DAT_00600006[];\n"),
     ("*(char *)(DAT_00600000 + i * 0x24) = 1", "squads[i].control = 1", "extern char DAT_00600000[];\n"),
     ("x = (unsigned int)(unsigned char)(&DAT_00600000)[i * 0x24]", "x = (unsigned int)squads[i].control", "extern char DAT_00600000;\n"),
     ("--(&DAT_00600001)[i * 0x24]", "--squads[i].mood", "extern char DAT_00600001;\n"),

@@ -13,38 +13,38 @@ extern int draw_text();
 extern int show_area();
 extern int restore_area();
 
-void FUN_004d6340(int param_1)
+void FUN_004d6340(int redraw)
 {
 #pragma pack(push, 1)
     struct {
-        int local_c;
-        int local_8;
-        int local_4;
+        int team;
+        int y;
+        int x;
     } _f;
 #pragma pack(pop)
 
     return;
-    _f.local_4 = 0x14;
-    _f.local_8 = 0x190;
+    _f.x = 0x14;
+    _f.y = 0x190;
     restore_area(0, 0x190, 0x27e, 0x26);
-    for (_f.local_c = 0; (network_players + 0) > _f.local_c; _f.local_c++) {
-        if ((network_player + 0) == _f.local_c) {
+    for (_f.team = 0; (network_players + 0) > _f.team; _f.team++) {
+        if ((network_player + 0) == _f.team) {
             text_colour = 0xe0;
         }
         else {
             text_colour = 0x19;
         }
-        draw_text((int)(team_names + teams[_f.local_c].name * 0x14), _f.local_4, _f.local_8, 0);
-        if (_f.local_c == DAT_005c9490) {
-            draw_text("IT!", _f.local_4 + 0xc8, _f.local_8, 0);
+        draw_text((int)(team_names + teams[_f.team].name * 0x14), _f.x, _f.y, 0);
+        if (_f.team == DAT_005c9490) {
+            draw_text("IT!", _f.x + 0xc8, _f.y, 0);
         }
-        _f.local_8 += 0x14;
-        if (_f.local_c == 1) {
-            _f.local_4 = 0x140;
-            _f.local_8 = 0x190;
+        _f.y += 0x14;
+        if (_f.team == 1) {
+            _f.x = 0x140;
+            _f.y = 0x190;
         }
     }
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0, 0x190, 0x280, 0x28);
     }
 }

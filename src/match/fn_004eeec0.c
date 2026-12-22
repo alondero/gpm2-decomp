@@ -19,9 +19,9 @@ extern int app_instance;
 extern int DAT_0071b208;
 extern int _DAT_005b0228;
 extern char s_main_d_pcx_0071b25c[];
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int load_backdrop(char *param_1, unsigned int param_2);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int load_backdrop(char *name, unsigned int flags);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int show_title_page(void);
 int sprintf();
 

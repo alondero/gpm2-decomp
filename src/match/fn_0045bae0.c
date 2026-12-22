@@ -19,100 +19,100 @@ extern char DAT_007179a0[];
 extern char component_names[];
 extern int load_file_block();
 extern int show_message();
-extern int FUN_0044d8a0();
+extern int show_message_box();
 extern int fitted_part();
-extern int FUN_00459eb0();
+extern int chassis_parts_score();
 extern int FUN_0045c000();
 extern int book_payment();
-extern int FUN_004c17b0();
+extern int take_mechanics_work();
 extern int newest_part();
 extern int FUN_004ce4c0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5)
+int FUN_0045bae0(int team, int seat, int component, int param_4, int param_5)
 {
 #pragma pack(push, 1)
     struct {
-        int local_110;
-        int local_10c;
-        int local_108;
-        int local_104;
-        int local_100;
-        int local_fc;
-        int local_f8;
+        int text;
+        int title;
+        int title_2;
+        int format;
+        int title_3;
+        int format_2;
+        int part;
         int local_f4;
-        int local_f0;
-        int local_ec;
-        char local_e8[232];
+        int component;
+        int result;
+        char name[232];
     } _f;
 #pragma pack(pop)
 
-    _f.local_ec = 0;
-    if (FUN_004ce4c0(param_3) == 0) {
+    _f.result = 0;
+    if (FUN_004ce4c0(component) == 0) {
         return 0;
     }
-    if (*(unsigned char *)(part_count + param_3) - 1 == param_4) {
-        _f.local_f8 = newest_part(param_1, param_3);
+    if (*(unsigned char *)(part_count + component) - 1 == param_4) {
+        _f.part = newest_part(team, component);
     }
     else {
-        _f.local_f8 = param_4;
+        _f.part = param_4;
     }
-    if (_f.local_f8 >= 0x10) {
+    if (_f.part >= 0x10) {
         return 0;
     }
-    if (*(char *)(newest_legal_part + param_3) < _f.local_f8 && teams[param_1].control == 1) {
+    if (*(char *)(newest_legal_part + component) < _f.part && teams[team].control == 1) {
         LoadStringA(app_instance, 0x1a50, (int)text_buffer, 0xff);
-        _f.local_fc = (int)text_buffer;
-        sprintf((int)_f.local_e8, _f.local_fc, *(int *)(component_names + param_3 * 4));
+        _f.format_2 = (int)text_buffer;
+        sprintf((int)_f.name, _f.format_2, *(int *)(component_names + component * 4));
         LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
-        _f.local_100 = (int)title_buffer;
-        if (show_message(main_window, (int)_f.local_e8, _f.local_100, 0x104) == 7) {
+        _f.title_3 = (int)title_buffer;
+        if (show_message(main_window, (int)_f.name, _f.title_3, 0x104) == 7) {
             return 0;
         }
     }
-    if (FUN_0045c000(param_1, param_4) == 0) {
+    if (FUN_0045c000(team, param_4) == 0) {
         LoadStringA(app_instance, 0x3bb1, (int)text_buffer, 0xff);
-        _f.local_104 = (int)text_buffer;
-        sprintf((int)_f.local_e8, _f.local_104, *(int *)(component_names + param_3 * 4));
+        _f.format = (int)text_buffer;
+        sprintf((int)_f.name, _f.format, *(int *)(component_names + component * 4));
         LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
-        _f.local_108 = (int)title_buffer;
-        FUN_0044d8a0(main_window, (int)_f.local_e8, _f.local_108, 0);
+        _f.title_2 = (int)title_buffer;
+        show_message_box(main_window, (int)_f.name, _f.title_2, 0);
         return 0;
     }
-    _f.local_f4 = parts[(param_3 << 4) + param_4].cost;
-    if ((unsigned int)teams[param_1].cash >= _f.local_f4 && FUN_004c17b0(param_1, 0xa) == 1) {
-        _f.local_ec = 1;
-        book_payment(param_1, 0xf, _f.local_f4);
-        chassis[param_1][param_2].condition[param_3] = 0x64;
-        if (teams[param_1].best_part[param_3] < _f.local_f8 && param_3 != 0xa) {
-            chassis[param_1][param_2].field_56[param_3] = 0;
+    _f.local_f4 = parts[(component << 4) + param_4].cost;
+    if ((unsigned int)teams[team].cash >= _f.local_f4 && take_mechanics_work(team, 0xa) == 1) {
+        _f.result = 1;
+        book_payment(team, 0xf, _f.local_f4);
+        chassis[team][seat].condition[component] = 0x64;
+        if (teams[team].best_part[component] < _f.part && component != 0xa) {
+            chassis[team][seat].field_56[component] = 0;
         }
-        chassis[param_1][param_2].weight = FUN_00459eb0(param_1, param_2);
-        fitted_part(param_1, param_2, param_3, param_4, 1);
-        teams[param_1].best_part[param_3] = teams[param_1].best_part[param_3] > _f.local_f8 ? teams[param_1].best_part[param_3] : _f.local_f8;
-        if (param_5 == 1 && teams[param_1].control == 1) {
-            if (param_3 >= 0xb) {
-                _f.local_f0 = param_3 - 0xb;
+        chassis[team][seat].weight = chassis_parts_score(team, seat);
+        fitted_part(team, seat, component, param_4, 1);
+        teams[team].best_part[component] = teams[team].best_part[component] > _f.part ? teams[team].best_part[component] : _f.part;
+        if (param_5 == 1 && teams[team].control == 1) {
+            if (component >= 0xb) {
+                _f.component = component - 0xb;
             }
             else {
-                _f.local_f0 = param_3;
+                _f.component = component;
             }
-            sprintf((int)_f.local_e8, (int)DAT_007179a0, param_3);
-            load_file_block((int)_f.local_e8, _f.local_f0 * 0x14a0 + control_pictures, 0x14a0, param_4);
+            sprintf((int)_f.name, (int)DAT_007179a0, component);
+            load_file_block((int)_f.name, _f.component * 0x14a0 + control_pictures, 0x14a0, param_4);
         }
     }
     else {
-        if (teams[param_1].control == 1) {
-            _f.local_f4 = parts[(param_3 << 4) + param_4].cost;
-            if ((unsigned int)teams[param_1].cash < _f.local_f4) {
+        if (teams[team].control == 1) {
+            _f.local_f4 = parts[(component << 4) + param_4].cost;
+            if ((unsigned int)teams[team].cash < _f.local_f4) {
                 LoadStringA(app_instance, 0x1a53, (int)title_buffer, 0xff);
-                _f.local_10c = (int)title_buffer;
+                _f.title = (int)title_buffer;
                 LoadStringA(app_instance, 0x1a52, (int)text_buffer, 0xff);
-                _f.local_110 = (int)text_buffer;
-                show_message(main_window, _f.local_110, _f.local_10c, 0);
+                _f.text = (int)text_buffer;
+                show_message(main_window, _f.text, _f.title, 0);
             }
         }
     }
-    return _f.local_ec;
+    return _f.result;
 }

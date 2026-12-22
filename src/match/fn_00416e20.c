@@ -3,8 +3,8 @@
 
 extern short player_team;
 extern int page_subject;
-int shade_control(int param_1, int param_2);
-int enable_control(int param_1, int param_2);
+int shade_control(int control, int redraw);
+int enable_control(int control, int redraw);
 
 void FUN_00416e20(void)
 {

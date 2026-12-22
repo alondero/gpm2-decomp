@@ -9,13 +9,13 @@ extern unsigned char text_buffer;
 extern int panel_x;
 extern int app_instance;
 extern int panel_flags;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int show_panel(unsigned char param_1);
-int draw_page_background(char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int show_panel(unsigned char flags);
+int draw_page_background(char background);
 int draw_customise_game_panel(void);
 int customise_game_panel_action(void);
-int add_customise_buttons(unsigned char param_1);
+int add_customise_buttons(unsigned char buttons);
 
 void show_customise_game_panel(void)
 {

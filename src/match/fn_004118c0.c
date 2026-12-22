@@ -12,8 +12,8 @@ extern int DAT_007153f4;
 extern int DAT_007153f8;
 int FUN_00411980(void);
 int FUN_004119b0(void);
-unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
-HCURSOR set_cursor(LPCSTR param_1);
+unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+HCURSOR set_cursor(LPCSTR cursor_id);
 int FUN_0050ab10(void);
 
 void FUN_004118c0(int param_1)

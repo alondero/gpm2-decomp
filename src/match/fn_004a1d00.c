@@ -8,8 +8,8 @@ extern short race_team;
 extern short focus_car;
 extern unsigned short race_flags;
 extern short race_seat;
-int team_car(int param_1, int param_2);
-int next_running_seat(unsigned int param_1, int param_2);
+int team_car(int seat, int team);
+int next_running_seat(unsigned int team, int seat);
 
 void show_next_car(void)
 {

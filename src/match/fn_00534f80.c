@@ -28,73 +28,73 @@ extern char s_DMLERR_UNFOUND_QUEUE_ID_0071ca80[];
 extern char s_Grand_Prix_Manager_2_00715030[];
 int strcpy();
 
-void FUN_00534f80(HWND param_1, unsigned int param_2, int param_3)
+void FUN_00534f80(HWND handle, unsigned int text, int param_3)
 {
-    char local_84 [128];
+    char the_text [128];
 
     if (param_3 == 0) {
     }
     else {
         switch(param_3) {
         case 0x4000:
-            strcpy(local_84, s_DMLERR_ADVACKTIMEOUT_0071c908);
+            strcpy(the_text, s_DMLERR_ADVACKTIMEOUT_0071c908);
             break;
         case 0x4001:
-            strcpy(local_84, s_DMLERR_BUSY_0071c920);
+            strcpy(the_text, s_DMLERR_BUSY_0071c920);
             break;
         case 0x4002:
-            strcpy(local_84, s_DMLERR_DATAACKTIMEOUT_0071c92c);
+            strcpy(the_text, s_DMLERR_DATAACKTIMEOUT_0071c92c);
             break;
         case 0x4003:
-            strcpy(local_84, s_DMLERR_DLL_NOT_INITIALIZED_0071c944);
+            strcpy(the_text, s_DMLERR_DLL_NOT_INITIALIZED_0071c944);
             break;
         case 0x4004:
-            strcpy(local_84, s_DMLERR_DLL_USAGE_0071c960);
+            strcpy(the_text, s_DMLERR_DLL_USAGE_0071c960);
             break;
         case 0x4005:
-            strcpy(local_84, s_DMLERR_EXECACKTIMEOUT_0071c974);
+            strcpy(the_text, s_DMLERR_EXECACKTIMEOUT_0071c974);
             break;
         case 0x4006:
-            strcpy(local_84, s_DMLERR_INVALIDPARAMETER_0071c98c);
+            strcpy(the_text, s_DMLERR_INVALIDPARAMETER_0071c98c);
             break;
         case 0x4007:
-            strcpy(local_84, s_DMLERR_LOW_MEMORY_0071c9a4);
+            strcpy(the_text, s_DMLERR_LOW_MEMORY_0071c9a4);
             break;
         case 0x4008:
-            strcpy(local_84, s_DMLERR_MEMORY_ERROR_0071c9b8);
+            strcpy(the_text, s_DMLERR_MEMORY_ERROR_0071c9b8);
             break;
         case 0x4009:
-            strcpy(local_84, s_DMLERR_NOTPROCESSED_0071c9cc);
+            strcpy(the_text, s_DMLERR_NOTPROCESSED_0071c9cc);
             break;
         case 0x400a:
-            strcpy(local_84, s_DMLERR_NO_CONV_ESTABLISHED_0071c9e0);
+            strcpy(the_text, s_DMLERR_NO_CONV_ESTABLISHED_0071c9e0);
             break;
         case 0x400b:
-            strcpy(local_84, s_DMLERR_POKEACKTIMEOUT_0071c9fc);
+            strcpy(the_text, s_DMLERR_POKEACKTIMEOUT_0071c9fc);
             break;
         case 0x400c:
-            strcpy(local_84, s_DMLERR_POSTMSG_FAILED_0071ca14);
+            strcpy(the_text, s_DMLERR_POSTMSG_FAILED_0071ca14);
             break;
         case 0x400d:
-            strcpy(local_84, s_DMLERR_REENTRANCY_0071ca2c);
+            strcpy(the_text, s_DMLERR_REENTRANCY_0071ca2c);
             break;
         case 0x400e:
-            strcpy(local_84, s_DMLERR_SERVER_DIED_0071ca40);
+            strcpy(the_text, s_DMLERR_SERVER_DIED_0071ca40);
             break;
         case 0x400f:
-            strcpy(local_84, s_DMLERR_SYS_ERROR_0071ca54);
+            strcpy(the_text, s_DMLERR_SYS_ERROR_0071ca54);
             break;
         case 0x4010:
-            strcpy(local_84, s_DMLERR_UNADVACKTIMEOUT_0071ca68);
+            strcpy(the_text, s_DMLERR_UNADVACKTIMEOUT_0071ca68);
             break;
         case 0x4011:
-            strcpy(local_84, s_DMLERR_UNFOUND_QUEUE_ID_0071ca80);
+            strcpy(the_text, s_DMLERR_UNFOUND_QUEUE_ID_0071ca80);
             break;
         default:
-            strcpy(local_84, &DAT_0071ca98);
+            strcpy(the_text, &DAT_0071ca98);
             break;
         }
-        MessageBoxA(param_1, local_84, s_Grand_Prix_Manager_2_00715030, 0);
+        MessageBoxA(handle, the_text, s_Grand_Prix_Manager_2_00715030, 0);
     }
 LAB_005351d1:
     ;

@@ -6,10 +6,10 @@ int rand();
 
 unsigned int FUN_00464470(void)
 {
-    int iVar1;
+    int roll;
 
-    iVar1 = (rand() * 10) / 0x7fff;
-    if ((iVar1 < 4) || (DAT_00680396 == 1)) {
+    roll = (rand() * 10) / 0x7fff;
+    if ((roll < 4) || (DAT_00680396 == 1)) {
         DAT_00680396 = 1;
         return 0;
     }

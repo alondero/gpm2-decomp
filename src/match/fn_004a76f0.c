@@ -7,7 +7,7 @@ extern unsigned char DAT_00651611;
 
 int FUN_004a76f0(int param_1)
 {
-    int iVar1;
+    int result;
 
     int local_8;
 
@@ -15,6 +15,6 @@ int FUN_004a76f0(int param_1)
     if ((&DAT_00651611)[param_1 * 0x62] == 1) {
         local_8 = local_8 + 2;
     }
-    iVar1 = (unsigned char)(&DAT_00651610)[param_1 * 0x62] * local_8 * 1000;
-    return iVar1;
+    result = (unsigned char)(&DAT_00651610)[param_1 * 0x62] * local_8 * 1000;
+    return result;
 }

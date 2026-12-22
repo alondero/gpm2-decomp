@@ -3,12 +3,12 @@
 
 #include "team.h"
 
-int FUN_004522f0(int param_1, unsigned int param_2)
+int FUN_004522f0(int team, unsigned int engine)
 {
     int local_4;
 
     local_4 = 0;
-    if (teams[param_1].engine == param_2) {
+    if (teams[team].engine == engine) {
         return 1;
     }
     else {

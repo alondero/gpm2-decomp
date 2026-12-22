@@ -14,12 +14,12 @@ extern char text_colour;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned int DAT_00717614;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int text_width(int param_1, unsigned int param_2);
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int FUN_004082b0(int param_1, int param_2, int param_3, int param_4, unsigned char param_5);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int text_width(int text, unsigned int font);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int FUN_004082b0(int x, int y, int width, int height, unsigned char flags);
+int shade_area(int x, int y, int width, int height, int shade);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int strcpy();
 
 void FUN_00451410(void)

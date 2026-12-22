@@ -12,9 +12,9 @@ extern short page_context;
 extern int page_choice_2;
 extern char text_buffer;
 extern int app_instance;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int show_panel(unsigned char flags);
 int draw_copy_plans_panel(void);
 int copy_plans_panel_action(void);
 int strcat();
@@ -38,22 +38,22 @@ void show_copy_plans_panel(void)
         char *slot0;
         int unused;
         int mode;
-        char local_a0[52];
-        char local_6c[52];
-        char local_38[52];
+        char label[52];
+        char label_2[52];
+        char label_3[52];
     } frame;
 
     frame.unused = 0;
     frame.mode = page_choice_2;
     LoadStringA(app_instance, 0x1af4, &text_buffer, 0xff);
     frame.slot0 = &text_buffer;
-    strcpy(frame.local_38, frame.slot0);
+    strcpy(frame.label_3, frame.slot0);
     LoadStringA(app_instance, 0x1af4, &text_buffer, 0xff);
     frame.slot1 = &text_buffer;
-    strcpy(frame.local_6c, frame.slot1);
+    strcpy(frame.label_2, frame.slot1);
     LoadStringA(app_instance, 0x1af4, &text_buffer, 0xff);
     frame.slot2 = &text_buffer;
-    strcpy(frame.local_a0, frame.slot2);
+    strcpy(frame.label, frame.slot2);
     if (page_context == 6) {
         frame.mode = 2;
     }
@@ -61,29 +61,29 @@ void show_copy_plans_panel(void)
     case 0:
         LoadStringA(app_instance, 0x1af5, &text_buffer, 0xff);
         frame.slot3 = &text_buffer;
-        strcat(frame.local_38, frame.slot3);
+        strcat(frame.label_3, frame.slot3);
         LoadStringA(app_instance, 0x1af6, &text_buffer, 0xff);
         frame.slot4 = &text_buffer;
-        strcat(frame.local_6c, frame.slot4);
+        strcat(frame.label_2, frame.slot4);
         break;
     case 1:
         LoadStringA(app_instance, 0x1af7, &text_buffer, 0xff);
         frame.slot5 = &text_buffer;
-        strcat(frame.local_38, frame.slot5);
+        strcat(frame.label_3, frame.slot5);
         LoadStringA(app_instance, 0x1af6, &text_buffer, 0xff);
         frame.slot6 = &text_buffer;
-        strcat(frame.local_6c, frame.slot6);
+        strcat(frame.label_2, frame.slot6);
         break;
     case 2:
         LoadStringA(app_instance, 0x1af7, &text_buffer, 0xff);
         frame.slot7 = &text_buffer;
-        strcat(frame.local_38, frame.slot7);
+        strcat(frame.label_3, frame.slot7);
         LoadStringA(app_instance, 0x1af5, &text_buffer, 0xff);
         frame.slot8 = &text_buffer;
-        strcat(frame.local_6c, frame.slot8);
+        strcat(frame.label_2, frame.slot8);
         LoadStringA(app_instance, 0x1af6, &text_buffer, 0xff);
         frame.slot9 = &text_buffer;
-        strcat(frame.local_a0, frame.slot9);
+        strcat(frame.label, frame.slot9);
         break;
     }
     LoadStringA(app_instance, 0x1af8, &text_buffer, 0xff);
@@ -95,10 +95,10 @@ void show_copy_plans_panel(void)
     LoadStringA(app_instance, 0x1af9, &text_buffer, 0xff);
     frame.slot12 = &text_buffer;
     add_panel_control(0, frame.slot12, 0, 0x28, 5, 0x31, 0, 0, 0x200);
-    add_panel_control(0, frame.local_38, 0, 0x50, 5, 0x32, 0, 0, 0x200);
-    add_panel_control(0, frame.local_6c, 0, 0x78, 5, 0x33, 0, 0, 0x200);
+    add_panel_control(0, frame.label_3, 0, 0x50, 5, 0x32, 0, 0, 0x200);
+    add_panel_control(0, frame.label_2, 0, 0x78, 5, 0x33, 0, 0, 0x200);
     if (page_context == 6) {
-        add_panel_control(0, frame.local_a0, 0, 0xa0, 5, 0x34, 0, 0, 0x200);
+        add_panel_control(0, frame.label, 0, 0xa0, 5, 0x34, 0, 0, 0x200);
     }
     show_panel(0);
 }

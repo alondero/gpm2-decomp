@@ -5,13 +5,13 @@ int rand();
 
 int FUN_00427750(int param_1)
 {
-    int pp;
+    int roll;
 
-    pp = -param_1;
-    pp++;
-    if (pp > 0x30) {
-        pp = rand() * 48 / 0x7fff;
+    roll = -param_1;
+    roll++;
+    if (roll > 0x30) {
+        roll = rand() * 48 / 0x7fff;
     }
-    pp = pp + 0x30;
-    return pp;
+    roll = roll + 0x30;
+    return roll;
 }

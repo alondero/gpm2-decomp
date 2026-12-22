@@ -11,13 +11,13 @@ void FUN_005131c0();
 
 void FUN_00513270()
 {
-    int pp;
+    int i;
 
     if (network_mode != 0) {
         if (network_player == 0) {
             DAT_00718758 = 1;
-            for (pp = 0; network_players[0] > pp; pp++) {
-                FUN_00513300(pp, FUN_0051bd00(pp), 1);
+            for (i = 0; network_players[0] > i; i++) {
+                FUN_00513300(i, FUN_0051bd00(i), 1);
             }
             DAT_00718758 = 0;
         }

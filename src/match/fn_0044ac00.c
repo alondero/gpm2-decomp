@@ -4,9 +4,9 @@
 extern int DAT_00697444;
 extern int panel_draw;
 extern char ui_mode;
-int close_panel(unsigned char param_1);
+int close_panel(unsigned char flags);
 int draw_toolbar_menu_panel(void);
-int FUN_0044ac50(int param_1, unsigned char param_2);
+int FUN_0044ac50(int control, unsigned char param_2);
 
 void FUN_0044ac00(void)
 {

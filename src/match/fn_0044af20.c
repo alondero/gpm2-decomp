@@ -1,30 +1,30 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044af20.
 
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int FUN_0044b000(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int shade_box(unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int shade);
 
-void draw_box(int param_1, int param_2, int param_3, int param_4, int param_5)
+void draw_box(int x, int y, int width, int height, int style)
 {
-    unsigned int local_c;
-    unsigned int local_8;
-    switch (param_5) {
+    unsigned int light;
+    unsigned int dark;
+    switch (style) {
     case 0:
-        local_8 = 0xb;
-        local_c = 10;
-        param_5 = 0x700;
+        dark = 0xb;
+        light = 10;
+        style = 0x700;
         break;
     case 1:
-        local_8 = 0x14;
-        local_c = 10;
-        param_5 = 0x700;
+        dark = 0x14;
+        light = 10;
+        style = 0x700;
         break;
     case 3:
-        local_8 = 0xb;
-        local_c = 10;
-        param_5 = 0x700;
+        dark = 0xb;
+        light = 10;
+        style = 0x700;
         break;
     }
-    FUN_0044b000(param_1, param_2, param_3, param_4, param_5);
-    draw_bevel(param_1, param_2, param_3 + param_1, param_4 + param_2, local_8, local_c, 0);
+    shade_box(x, y, width, height, style);
+    draw_bevel(x, y, width + x, height + y, dark, light, 0);
 }

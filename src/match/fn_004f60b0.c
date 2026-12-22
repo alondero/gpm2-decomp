@@ -12,61 +12,61 @@
 extern unsigned int memory_dc;
 extern unsigned int palette;
 extern unsigned int current_window;
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
-int push_window(int param_1);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
+int push_window(int window);
 int pop_window(void);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 int __stdcall WinGStretchBlt(int, int, int, int, int, int, int, int, int, int);
 
-void FUN_004f60b0(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned char param_6)
+void FUN_004f60b0(int window, int x, int y, int width, int height, unsigned char flags)
 {
     struct {
         int local_30;
-        RECT local_2c;
+        RECT rect;
         unsigned int local_1c;
-        HDC local_18;
+        HDC dc;
         RECT rc;
     } s;
 
     s.local_30 = 0;
     s.local_1c = 1;
-    if (((0 <= param_1) && (windows[param_1].handle != 0)) &&
-        (windows[param_1].in_use != 0)) {
-        if (param_1 + 0 == current_window) {
+    if (((0 <= window) && (windows[window].handle != 0)) &&
+        (windows[window].in_use != 0)) {
+        if (window + 0 == current_window) {
             s.local_1c = 0;
         }
         if (s.local_1c != 0) {
-            push_window(param_1);
+            push_window(window);
         }
-        GetClientRect(*(HWND *)((int)&windows[param_1].handle), &s.local_2c);
-        s.rc = s.local_2c;
-        s.local_18 = GetDC(*(HWND *)((int)&windows[param_1].handle));
-        if ((param_6 & 4) == 4) {
+        GetClientRect(*(HWND *)((int)&windows[window].handle), &s.rect);
+        s.rc = s.rect;
+        s.dc = GetDC(*(HWND *)((int)&windows[window].handle));
+        if ((flags & 4) == 4) {
         }
         else {
-            s.local_2c.left = s.local_2c.left < param_2 ? s.local_2c.left : param_2;
-            s.local_2c.top = s.local_2c.top < param_3 ? s.local_2c.top : param_3;
-            s.local_2c.right = s.local_2c.right - s.local_2c.left;
-            s.local_2c.bottom = s.local_2c.bottom - s.local_2c.top;
-            s.local_2c.right = s.local_2c.right < param_4 ? s.local_2c.right : param_4;
-            s.local_2c.bottom = s.local_2c.bottom < param_5 ? s.local_2c.bottom : param_5;
+            s.rect.left = s.rect.left < x ? s.rect.left : x;
+            s.rect.top = s.rect.top < y ? s.rect.top : y;
+            s.rect.right = s.rect.right - s.rect.left;
+            s.rect.bottom = s.rect.bottom - s.rect.top;
+            s.rect.right = s.rect.right < width ? s.rect.right : width;
+            s.rect.bottom = s.rect.bottom < height ? s.rect.bottom : height;
         }
-        if ((param_6 & 1) == 1) {
+        if ((flags & 1) == 1) {
             s.local_30 = 0x1cc;
         }
-        if (0x5af < s.local_2c.bottom + s.local_30) {
-            s.local_2c.bottom = 0x5af - s.local_30;
+        if (0x5af < s.rect.bottom + s.local_30) {
+            s.rect.bottom = 0x5af - s.local_30;
         }
-        use_palette(s.local_18, palette, 0);
-        if ((param_6 & 2) == 2) {
-            WinGStretchBlt(s.local_18, s.local_2c.left, s.local_2c.top, s.local_2c.right, s.local_2c.bottom, memory_dc
-                , param_2, param_3, param_4, param_5);
+        use_palette(s.dc, palette, 0);
+        if ((flags & 2) == 2) {
+            WinGStretchBlt(s.dc, s.rect.left, s.rect.top, s.rect.right, s.rect.bottom, memory_dc
+                , x, y, width, height);
         }
         else {
-            WinGBitBlt(s.local_18, s.local_2c.left, s.local_2c.top, s.local_2c.right, s.local_2c.bottom, memory_dc,
-                param_2, s.local_30 + param_3);
+            WinGBitBlt(s.dc, s.rect.left, s.rect.top, s.rect.right, s.rect.bottom, memory_dc,
+                x, s.local_30 + y);
         }
-        ReleaseDC(*(HWND *)((int)&windows[param_1].handle), s.local_18);
+        ReleaseDC(*(HWND *)((int)&windows[window].handle), s.dc);
         if (s.local_1c != 0) {
             pop_window();
         }

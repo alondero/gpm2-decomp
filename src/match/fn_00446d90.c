@@ -10,29 +10,29 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_box(int param_1, int param_2, int param_3, int param_4, int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_box(int x, int y, int width, int height, int style);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_00446d90(int param_1)
+void FUN_00446d90(int redraw)
 {
     struct {
         int text;
-        int local_10;
-        int iVar3;
-        int iVar2;
+        int i;
+        int y;
+        int x;
     } s;
 
-    s.iVar2 = panel_x + 0xbe;
-    s.iVar3 = panel_y + 0x37;
-    draw_box(s.iVar2, s.iVar3, 0x10d, 0xaa, 0);
+    s.x = panel_x + 0xbe;
+    s.y = panel_y + 0x37;
+    draw_box(s.x, s.y, 0x10d, 0xaa, 0);
     text_colour = 0xdc;
-    for (s.local_10 = 0; s.local_10 < 7; s.local_10 = s.local_10 + 1) {
-        LoadStringA(app_instance, page_choice_1 * 7 + s.local_10 + 7, &text_buffer, 0xff);
+    for (s.i = 0; s.i < 7; s.i = s.i + 1) {
+        LoadStringA(app_instance, page_choice_1 * 7 + s.i + 7, &text_buffer, 0xff);
         s.text = (int)&text_buffer;
-        draw_text(s.text, s.iVar2 + 5, s.local_10 * 0x10 + s.iVar3 + 3, 0);
+        draw_text(s.text, s.x + 5, s.i * 0x10 + s.y + 3, 0);
     }
-    if (param_1 != 0) {
-        show_area(s.iVar2, s.iVar3, 0x10d, 0xaa);
+    if (redraw != 0) {
+        show_area(s.x, s.y, 0x10d, 0xaa);
     }
 }

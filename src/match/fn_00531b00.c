@@ -4,8 +4,8 @@
 int FUN_0044d6d0();
 int FUN_00531b40();
 
-void FUN_00531b00(int a1, int a2, int a3, int a4)
+void FUN_00531b00(int handle, int text, int title, int flags)
 {
-    FUN_00531b40(0xfe, a1, a2, a3, a4);
-    FUN_0044d6d0(a1, a2, a3, a4);
+    FUN_00531b40(0xfe, handle, text, title, flags);
+    FUN_0044d6d0(handle, text, title, flags);
 }

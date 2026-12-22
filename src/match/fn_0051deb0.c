@@ -9,25 +9,25 @@ void add_hotspot();
 
 void FUN_0051deb0(void)
 {
-    int pp;
+    int p;
     int mm;
-    int jj;
+    int i;
 
-    jj = 0;
-    for (; jj < 3; jj++) {
+    i = 0;
+    for (; i < 3; i++) {
         mm = 0;
-        add_hotspot(0, 0x52, jj * 21 + 0x78, 0x258, 0x14);
-        pp = 0;
-        for (; pp < 0xd; pp++) {
-            if (*(unsigned char *)&DAT_0069eb3b[pp * 926] == 1) {
-                mm |= 1 << pp;
+        add_hotspot(0, 0x52, i * 21 + 0x78, 0x258, 0x14);
+        p = 0;
+        for (; p < 0xd; p++) {
+            if (*(unsigned char *)&DAT_0069eb3b[p * 926] == 1) {
+                mm |= 1 << p;
             }
         }
-        DAT_0066d3c0[jj] = mm;
+        DAT_0066d3c0[i] = mm;
     }
-    jj = 0;
-    for (; jj < 0x27; jj++) {
-        DAT_0066e4e0[jj] = 7;
+    i = 0;
+    for (; i < 0x27; i++) {
+        DAT_0066e4e0[i] = 7;
     }
     DAT_00645fe4 = 1;
 }

@@ -7,15 +7,15 @@
 
 extern int unused_0;
 extern int control_count;
-int enable_control(int param_1, int param_2);
+int enable_control(int control, int redraw);
 
-void FUN_0044ffb0(int param_1, unsigned int param_2)
+void FUN_0044ffb0(int param_1, unsigned int redraw)
 {
-    int local_8;
+    int control;
 
-    for (local_8 = 0; local_8 < control_count; local_8 = local_8 + 1) {
-        if (page_controls[local_8].value == param_1) {
-            enable_control(local_8, param_2);
+    for (control = 0; control < control_count; control = control + 1) {
+        if (page_controls[control].value == param_1) {
+            enable_control(control, redraw);
         }
     }
 }

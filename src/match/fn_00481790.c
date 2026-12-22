@@ -6,7 +6,7 @@
 extern unsigned char DAT_006510e0;
 int FUN_004816f0(void);
 int FUN_00481710(int param_1);
-int FUN_005131c0(int param_1, unsigned int param_2, unsigned int param_3);
+int FUN_005131c0(int team, unsigned int seat, unsigned int param_3);
 int FUN_005166c0(void);
 
 void FUN_00481790(void)

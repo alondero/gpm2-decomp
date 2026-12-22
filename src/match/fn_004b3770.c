@@ -18,7 +18,7 @@ int FUN_004b38b0(void);
 int __stdcall mciGetErrorStringA(int, int, int);
 int __stdcall mciSendCommandA(int, int, int, int);
 
-MCIERROR FUN_004b3770(int param_1, unsigned int param_2, unsigned int param_3)
+MCIERROR FUN_004b3770(int param_1, unsigned int handle, unsigned int param_3)
 {
     struct frame {
         unsigned char local_f0 [4];
@@ -26,12 +26,12 @@ MCIERROR FUN_004b3770(int param_1, unsigned int param_2, unsigned int param_3)
         char *local_e8;
         unsigned int local_e4;
         unsigned int gap_dc;
-        unsigned int local_dc;
+        unsigned int handle;
         unsigned int local_d8;
         unsigned int gap_d0;
         CHAR local_d0 [199];
         unsigned char pad_5;
-        MCIERROR local_8;
+        MCIERROR result;
     } f;
 
     Sleep(3);
@@ -39,16 +39,16 @@ MCIERROR FUN_004b3770(int param_1, unsigned int param_2, unsigned int param_3)
     if (DAT_007191f4 == 0) {
         f.local_e8 = s_waveaudio_00719478;
         f.local_e4 = param_3;
-        f.local_8 = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)f.local_f0);
-        if (f.local_8 != 0) {
-            mciGetErrorStringA(f.local_8, f.local_d0, 200);
-            return f.local_8;
+        f.result = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)f.local_f0);
+        if (f.result != 0) {
+            mciGetErrorStringA(f.result, f.local_d0, 200);
+            return f.result;
         }
         else {
             DAT_007191f4 = f.local_ec;
         }
     }
-    f.local_dc = param_2;
+    f.handle = handle;
     if ((param_1 & 1) != 0) {
         f.local_d8 = DAT_0061b230;
     }
@@ -56,11 +56,11 @@ MCIERROR FUN_004b3770(int param_1, unsigned int param_2, unsigned int param_3)
         f.local_d8 = 0;
     }
     Sleep(3);
-    f.local_8 = mciSendCommandA((unsigned int)DAT_007191f4, 0x806, 1, (DWORD_PTR)&f.local_dc);
-    if (f.local_8 != 0) {
+    f.result = mciSendCommandA((unsigned int)DAT_007191f4, 0x806, 1, (DWORD_PTR)&f.handle);
+    if (f.result != 0) {
         DAT_0061b23c = 0;
-        mciGetErrorStringA(f.local_8, f.local_d0, 200);
-        return f.local_8;
+        mciGetErrorStringA(f.result, f.local_d0, 200);
+        return f.result;
     }
     else {
         DAT_0061b23c = 1;

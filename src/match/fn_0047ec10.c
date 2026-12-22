@@ -19,14 +19,14 @@ extern char DAT_00717ec8;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
 extern unsigned char *country_names;
 extern unsigned char *PTR_s_xxxxxxxxxx_00716050;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_page_background(char param_1);
-unsigned int FUN_0047e350(int param_1, unsigned int param_2);
-int FUN_0047f0a0(int param_1);
-int FUN_0047f1a0(int param_1);
-int FUN_0047f320(int param_1, int param_2);
-unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_page_background(char background);
+unsigned int FUN_0047e350(int team, unsigned int param_2);
+int FUN_0047f0a0(int redraw);
+int FUN_0047f1a0(int redraw);
+int FUN_0047f320(int param_1, int redraw);
+unsigned int draw_text_pair(unsigned int label, unsigned int text, unsigned int x, unsigned int y);
 
 void draw_sponsors_time_page(void)
 {
@@ -42,16 +42,16 @@ void draw_sponsors_time_page(void)
         char *slot1;
         char *slot0;
         int local_20;
-        int local_1c;
+        int i;
         int local_y;
         int local_14;
         int local_row;
-        int local_c;
-        int local_8;
+        int x;
+        int j;
     } f;
 
     f.local_20 = 0;
-    f.local_1c = page_choice_1;
+    f.i = page_choice_1;
     draw_page_background(0xd);
     FUN_0047f0a0(0);
     FUN_0047f1a0(0);
@@ -72,29 +72,29 @@ void draw_sponsors_time_page(void)
     LoadStringA(app_instance, 0x1f45, &text_buffer, 0xff);
     f.slot4 = &text_buffer;
     draw_text(f.slot4, 500, f.local_y, 0);
-    for (; (f.local_20 < 10 && (f.local_1c < 0x1a)); f.local_20 = f.local_20 + 1, f.local_1c = f.local_1c + 1) {
+    for (; (f.local_20 < 10 && (f.i < 0x1a)); f.local_20 = f.local_20 + 1, f.i = f.i + 1) {
         FUN_0047f320(f.local_20, 0);
         f.local_y = f.local_20 * 0x14 + 0x9b;
         text_colour = 0xb;
-        draw_text((&PTR_s_Alonso_Oil_0071e380)[(&DAT_006b7430)[f.local_1c]], 0x32, f.local_y, 0);
-        f.local_c = 0x89;
+        draw_text((&PTR_s_Alonso_Oil_0071e380)[(&DAT_006b7430)[f.i]], 0x32, f.local_y, 0);
+        f.x = 0x89;
         f.local_row = f.local_20 * 0x14 + 0x9c;
-        for (f.local_8 = 0; f.local_8 < 5 - *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a);
-            f.local_8 = f.local_8 + 1) {
-            draw_picture(0, f.local_c, f.local_row, 0x10, 0x10, control_pictures + 0xa500);
-            f.local_c = f.local_c + 0xe;
+        for (f.j = 0; f.j < 5 - *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.i] * 0x1a);
+            f.j = f.j + 1) {
+            draw_picture(0, f.x, f.local_row, 0x10, 0x10, control_pictures + 0xa500);
+            f.x = f.x + 0xe;
         }
         draw_text((&country_names)
-            [*(short *)(&DAT_006b2e32 + (&DAT_006b7430)[f.local_1c] * 0x1a)], 0xdc, f.local_y, 0);
-        if (FUN_0047e350((int)player_team, (&DAT_006b7430)[f.local_1c], 0x10) != 0) {
+            [*(short *)(&DAT_006b2e32 + (&DAT_006b7430)[f.i] * 0x1a)], 0xdc, f.local_y, 0);
+        if (FUN_0047e350((int)player_team, (&DAT_006b7430)[f.i], 0x10) != 0) {
             if (*(int *)(&DAT_00717ec8 +
-                *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a) * 4) != 0) {
+                *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.i] * 0x1a) * 4) != 0) {
                 f.local_14 = (int)((int)
                     (unsigned int)
-                    ((unsigned int)teams[player_team].sponsor_interest[(&DAT_006b7430)[f.local_1c]] * 10) /
+                    ((unsigned int)teams[player_team].sponsor_interest[(&DAT_006b7430)[f.i]] * 10) /
                     (int)
                     *(int *)(&DAT_00717ec8 +
-                    *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a) * 4));
+                    *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.i] * 0x1a) * 4));
                 f.local_14 = ((f.local_14 < 9 ? f.local_14 : 9) > 0) ?
                     (f.local_14 < 9 ? f.local_14 : 9) : 0;
             }
@@ -112,7 +112,7 @@ void draw_sponsors_time_page(void)
     f.cache_e8a00 = &title_buffer;
     LoadStringA(app_instance, 0x3b3c, &text_buffer, 0xff);
     f.slot5 = &text_buffer;
-    FUN_004e4810(f.slot5, f.cache_e8a00, 0x1e, 0x40);
+    draw_text_pair(f.slot5, f.cache_e8a00, 0x1e, 0x40);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1f46, &text_buffer, 0xff);
     f.slot6 = &text_buffer;

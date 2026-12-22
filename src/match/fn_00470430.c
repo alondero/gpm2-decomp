@@ -9,20 +9,20 @@ extern unsigned int DAT_006803ac;
 extern unsigned int DAT_006803b0;
 extern unsigned int DAT_006803b4;
 extern unsigned char text_colour;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00404210(unsigned char param_1);
-int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
+int label_letter_width(unsigned char letter);
+int draw_line(int left, int top, int right, int bottom, unsigned int colour);
+int shade_area(int x, int y, int width, int height, int shade);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
 int strlen();
 
-void FUN_00470430(char *param_1, unsigned int param_2)
+void FUN_00470430(char *text, unsigned int param_2)
 {
     struct {
-        int local_18;
+        int left;
         unsigned int local_14;
-        int local_10;
+        int width;
         int y;
         int offset;
     } s;
@@ -67,22 +67,22 @@ void FUN_00470430(char *param_1, unsigned int param_2)
         }
     }
     if ((param_2 & 4) != 0) {
-        s.local_18 = DAT_006803b0;
+        s.left = DAT_006803b0;
         s.local_14 = DAT_0068039c;
-        s.local_10 = 0;
+        s.width = 0;
         while (0 < (int)s.local_14--) {
-            s.local_18 = s.local_18 + FUN_00404210(param_1[s.local_10++]);
+            s.left = s.left + label_letter_width(text[s.width++]);
         }
-        if (strlen(param_1) <= DAT_0068039c) {
-            s.local_10 = 5;
+        if (strlen(text) <= DAT_0068039c) {
+            s.width = 5;
         }
         else {
-            s.local_10 = FUN_00404210(param_1[DAT_0068039c]);
+            s.width = label_letter_width(text[DAT_0068039c]);
         }
-        draw_line(s.local_18, DAT_006803b4 + 0xc, s.local_10 + s.local_18, DAT_006803b4 + 0xc, 0xb);
+        draw_line(s.left, DAT_006803b4 + 0xc, s.width + s.left, DAT_006803b4 + 0xc, 0xb);
     }
     text_colour = 0xb;
-    draw_text(param_1, DAT_006803b0, DAT_006803b4, 0);
+    draw_text(text, DAT_006803b0, DAT_006803b4, 0);
     if ((param_2 & 2) != 0) {
         refresh_area(DAT_006803a0, DAT_006803a4, DAT_006803a8, DAT_006803ac);
     }

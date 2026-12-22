@@ -16,7 +16,7 @@ void FUN_004d20a0();
 void FUN_004a3d60();
 void FUN_004accc0();
 int show_message();
-__declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int length);
+__declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 
 void FUN_00502130(int command)
 {

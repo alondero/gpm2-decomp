@@ -14,7 +14,7 @@ struct session_order_entry {
 };
 #pragma pack(pop)
 
-void FUN_00516750(int param_1)
+void FUN_00516750(int team)
 {
     int outer;
     struct frame {
@@ -24,7 +24,7 @@ void FUN_00516750(int param_1)
     } f;
 
     for (outer = 0; outer < 2; outer++) {
-        f.result = team_car(outer, param_1);
+        f.result = team_car(outer, team);
         for (f.inner = 0; f.inner < 4; f.inner++) {
             f.entries[f.inner].value = f.inner;
             f.entries[f.inner].score = DAT_00638ba8[f.result * 0x606 + f.inner + 0x5e];

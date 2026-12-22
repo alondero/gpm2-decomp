@@ -8,10 +8,10 @@ extern unsigned char DAT_006515fa;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern unsigned short DAT_0067d82c;
-int FUN_0048a090(unsigned char param_1);
-int team_car(int param_1, int param_2);
+int FUN_0048a090(unsigned char car);
+int team_car(int seat, int team);
 
-void FUN_00489dd0(int param_1, int param_2)
+void FUN_00489dd0(int seat, int team)
 {
     struct {
         int result;
@@ -23,16 +23,16 @@ void FUN_00489dd0(int param_1, int param_2)
     f.unused_4 = 0;
     f.unused_c = 0;
     f.original = (short)focus_car;
-    if (param_2 == 0x10) {
+    if (team == 0x10) {
         return;
     }
     focus_car = 0xffff;
-    f.result = team_car(param_1, param_2);
+    f.result = team_car(seat, team);
     focus_car = (short)f.original;
     if (f.result == -1) {
-        param_1 = 2;
+        seat = 2;
         focus_car = 0xffff;
-        f.result = team_car(param_1, param_2);
+        f.result = team_car(seat, team);
         focus_car = (short)f.original;
         if (f.result == -1) {
             return;
@@ -58,5 +58,5 @@ void FUN_00489dd0(int param_1, int param_2)
     cars[f.result].flags =
         (unsigned short)((int)cars[f.result].flags & -0x11);
     cars[f.result].state = 0x85;
-    ++(&DAT_006515fa)[param_2 * 0x62];
+    ++(&DAT_006515fa)[team * 0x62];
 }

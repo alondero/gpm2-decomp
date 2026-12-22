@@ -16,11 +16,11 @@ extern short player_team;
 extern unsigned int app_instance;
 extern unsigned char DAT_00718670;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-char * trim_name(char *param_1, char *param_2);
+int draw_text(unsigned char *text, int x, int y, int font);
+char * trim_name(char *name, char *trimmed);
 int draw_sponsor_zones_page(void);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
-char * prefixed_money_text(int param_1, int param_2);
+int restore_area(int x, int y, int width, int height);
+char * prefixed_money_text(int prefix, int amount);
 int sprintf();
 
 void draw_sponsor_deal_page(void)

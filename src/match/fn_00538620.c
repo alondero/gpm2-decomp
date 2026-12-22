@@ -4,15 +4,15 @@
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 void free();
 
-void FUN_00538620(int param_1)
+void FUN_00538620(int handle)
 {
     int pp;
     int mm;
-    int jj;
+    int wparam;
 
-    pp = SendMessageA(param_1, 0x18b, 0, 0);
-    for (jj = 0; jj < (pp + 0); jj++) {
-        mm = SendMessageA(param_1, 0x199, jj, 0);
+    pp = SendMessageA(handle, 0x18b, 0, 0);
+    for (wparam = 0; wparam < (pp + 0); wparam++) {
+        mm = SendMessageA(handle, 0x199, wparam, 0);
         if (mm != 0) {
             free(mm);
         }

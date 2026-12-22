@@ -20,18 +20,18 @@ extern int app_instance;
 extern unsigned char *PTR_s_xxxxxxxxxx_00716050;
 extern char s________0071764c[];
 extern char s_compicon_edy_00717654[];
-unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_004432a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int redraw_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00452350(unsigned int param_1);
-char * trim_name(char *param_1, char *param_2);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
-int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
+unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
+int draw_text(unsigned char *text, int x, int y, int font);
+int FUN_004432a0(unsigned int age, unsigned int x, unsigned int y, unsigned int width, unsigned int font);
+int redraw_text(unsigned int text, int x, int y, unsigned int width, unsigned int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int FUN_00452350(unsigned int engine);
+char * trim_name(char *name, char *trimmed);
+int restore_area(int x, int y, int width, int height);
+int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
 
-void FUN_00451a80(int param_1)
+void FUN_00451a80(int redraw)
 {
     struct {
         int tempy;
@@ -111,7 +111,7 @@ void FUN_00451a80(int param_1)
         }
         show_area(0x1e, 0x148, 200, 0x3c);
     }
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0x9b, 0x50, 0xfa, 300);
     }
 }

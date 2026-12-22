@@ -5,8 +5,8 @@
 
 extern unsigned int page_choice_1;
 extern unsigned int active_control;
-int advance_game(char param_1);
-int show_page(unsigned int param_1);
+int advance_game(char key);
+int show_page(unsigned int flags);
 int icon_bar_action(void);
 int FUN_004d71a0(void);
 

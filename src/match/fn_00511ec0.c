@@ -15,11 +15,11 @@ extern char text_colour;
 extern int app_instance;
 extern char s_weat_d_pcx_0071bef0[];
 extern char s_weatpic_d_pcx_0071bee0[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int load_backdrop(char *param_1, unsigned int param_2);
-unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int load_backdrop(char *name, unsigned int flags);
+unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
+int fill_area(int x, int y, int width, int height, int colour);
 int sprintf();
 
 void draw_weather_report_panel(void)

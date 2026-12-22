@@ -3,16 +3,16 @@
 
 #include "window.h"
 
-int activate_window(int param_1);
+int activate_window(int window);
 
 void FUN_004f5050(void)
 {
-    int local_8;
+    int window;
 
-    for (local_8 = 0; local_8 < 7; local_8 = local_8 + 1) {
-        if ((windows[local_8].handle != 0) &&
-            (windows[local_8].in_use != 0)) {
-            activate_window(local_8);
+    for (window = 0; window < 7; window = window + 1) {
+        if ((windows[window].handle != 0) &&
+            (windows[window].in_use != 0)) {
+            activate_window(window);
             return;
         }
     }

@@ -16,11 +16,11 @@ extern unsigned char DAT_007176b0;
 extern unsigned char DAT_00717a40;
 extern unsigned char DAT_00717a44;
 extern unsigned char DAT_00717a48;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_page_background(char param_1);
-int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_page_background(char background);
+int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 
 void draw_facilities_page(void)
 {

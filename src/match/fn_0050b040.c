@@ -9,11 +9,11 @@ int send_packet();
 
 void set_session_started(int param_1)
 {
-    int pp;
+    int data;
 
     if (network_mode != 0 && network_player == 0 && session_started != param_1 && (race_flags & 8) == 0) {
-        pp = param_1;
-        send_packet(0x88, 0, 0xfe, 0, &pp, 4);
+        data = param_1;
+        send_packet(0x88, 0, 0xfe, 0, &data, 4);
     }
     session_started = param_1;
 }

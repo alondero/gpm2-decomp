@@ -5,13 +5,13 @@
 
 extern unsigned int control_count;
 extern unsigned char DAT_00717624;
-int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 
-void add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5)
+void add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height)
 {
-    add_control(param_1, &DAT_00717624, param_2, param_3, 0, 0, 0, 0, 4);
+    add_control(value, &DAT_00717624, x, y, 0, 0, 0, 0, 4);
     page_controls[control_count - 1].right =
-        page_controls[control_count - 1].left + param_4;
+        page_controls[control_count - 1].left + width;
     page_controls[control_count - 1].bottom =
-        page_controls[control_count - 1].top + param_5;
+        page_controls[control_count - 1].top + height;
 }

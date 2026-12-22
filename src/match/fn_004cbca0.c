@@ -10,13 +10,13 @@ int FUN_0041fa00(void);
 int rand();
 int strcpy();
 
-void FUN_004cbca0(int param_1, int param_2)
+void FUN_004cbca0(int team, int param_2)
 {
     int pointer;
 
     staff_kind = (unsigned char)param_2;
     FUN_0041fa00();
-    pointer = (int)&DAT_0069eb30 + param_1 * 0xe78 + (param_2 - 4) * 0x34 + 0x3b4;
+    pointer = (int)&DAT_0069eb30 + team * 0xe78 + (param_2 - 4) * 0x34 + 0x3b4;
     *(char *)pointer = 0x20;
     *(char *)(pointer + 6) = 1;
     *(int *)(pointer + 2) = 25000;

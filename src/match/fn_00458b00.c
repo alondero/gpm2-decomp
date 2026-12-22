@@ -5,9 +5,9 @@
 
 extern short page_context;
 extern char DAT_006dfb10;
-int draw_shadowed_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
+int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 
-void FUN_00458b00(int param_1, int param_2)
+void FUN_00458b00(int control, int param_2)
 {
     struct {
         int temp;
@@ -16,8 +16,8 @@ void FUN_00458b00(int param_1, int param_2)
         int part;
     } f;
 
-    f.x = page_controls[param_1].left;
-    f.y = page_controls[param_1].top;
+    f.x = page_controls[control].left;
+    f.y = page_controls[control].top;
     f.part = 0xc;
     if (((int)(short)page_context == 5) || ((int)(short)page_context == 7)) {
         param_2 = param_2 + 1;

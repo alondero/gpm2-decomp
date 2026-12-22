@@ -174,12 +174,25 @@ python tools/match_read.py padding       # after editing any header
 python tools/match_read.py records       # members instead of byte offsets
 python tools/match_read.py names         # names instead of addresses
 python tools/match_read.py tidy          # plain C types, indentation, unused declarations
+python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match.py check              # everything still exact
 ```
 
 Each pass writes a file only when the result is EXACT. `records` tests all uses in a file together, then splits the set until it has found the ones that change the code; those stay as byte offsets and are listed. Uses that are exact alone can still clash with each other, so it then joins the pieces again and keeps the largest set that agrees.
 
 `records` handles three kinds of use: an address sum (`*(short *)(DAT_0069def2 + i * 0x20)`), a fixed address inside a table (`DAT_006ac4b8` is `current_track.laps`), and a copy of a whole record through an invented type (`*(struct block_148 *)a = *(struct block_148 *)b`).
+
+**Naming variables.** `variables` (`tools/match_variables.py`) works out what each variable holds: the table it indexes, the parameter it is passed to, the member or call it is set from. Meanings spread through calls in both directions. The best way to help it is a row in `src/match/signatures.tsv`, which says what a function's parameters are; one row can name variables in a hundred files.
+
+```powershell
+python tools/match_variables.py --missing    # called functions with unnamed parameters, most called first
+python tools/match_variables.py 0x4c17b0     # the votes behind each name in one function
+```
+
+- A parameter, or a member of an invented `_f` structure, can take any name.
+- A plain local's name decides its stack slot (`match_decomp.bucket`). `rename_locals` therefore tries several spellings (`team`, `the_team`, `team_index`, `team_2`) and takes the best set that leaves every slot alone. That is why a lone local may be called `the_text`.
+- Only names that tools gave (`param_1`, `local_8`, `iVar1`, `pp`) are replaced. To correct a wrong name, fix the row in `signatures.tsv` or the rule, then edit the name in the file by hand. Declarations of other functions follow `signatures.tsv` on every run.
+- The byte check cannot see a misleading name, so read a sample of the files after changing a rule.
 
 **Why headers carry padding.** The compiler orders the operands of some sums by where their symbols sit in its memory. It allocates symbols in blocks, so a header moves every later symbol unless it fills a whole number of blocks (about 14.5 declarations). The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own. If no number of those helps, the headers go below the file's own declarations, which then keep their places; a comment in the file says so (`fn_004c5be0.c`).
 

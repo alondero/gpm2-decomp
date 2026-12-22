@@ -4,12 +4,12 @@ int send_packet();
 
 void FUN_00533bf0(int value)
 {
-    int pp;
-    int mm;
+    int this_team;
+    int data;
 
     if (network_mode != 0) {
-        mm = 5;
-        pp = value;
-        send_packet(0x1d, 0, 0xfb, 0, &mm, 8);
+        data = 5;
+        this_team = value;
+        send_packet(0x1d, 0, 0xfb, 0, &data, 8);
     }
 }

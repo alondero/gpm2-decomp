@@ -11,11 +11,11 @@ int FUN_004d64d0(int param_1, unsigned char param_2);
 
 void FUN_004d62f0(void)
 {
-    int local_8;
+    int i;
 
     restore_screen();
-    for (local_8 = 0; local_8 < network_players; local_8 = local_8 + 1) {
-        FUN_004d64d0(local_8, 0);
+    for (i = 0; i < network_players; i = i + 1) {
+        FUN_004d64d0(i, 0);
     }
     FUN_004d6340(0);
 }

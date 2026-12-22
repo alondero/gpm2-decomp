@@ -4,7 +4,7 @@
 extern unsigned int DAT_00715068;
 extern unsigned int DAT_0071506c;
 extern unsigned int _DAT_00715060;
-int FUN_00407840(int param_1);
+int FUN_00407840(int slot);
 
 void FUN_004078d0(void)
 {

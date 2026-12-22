@@ -4,8 +4,8 @@
 #include "driver.h"
 #include "team.h"
 
-unsigned int driver_has_next_contract(unsigned int param_1);
-int find_driver(unsigned int param_1, unsigned int param_2);
+unsigned int driver_has_next_contract(unsigned int driver);
+int find_driver(unsigned int team, unsigned int seat);
 int rand();
 
 void FUN_004bf8a0(void)

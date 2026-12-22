@@ -5,7 +5,7 @@
 
 void FUN_0043a250(void)
 {
-    int local_4d0;
+    int i;
     int local_4cc [306];
 
     local_4cc[0x130] = 0;
@@ -315,8 +315,8 @@ void FUN_0043a250(void)
     local_4cc[0x12e] = 0xffffffff;
     local_4cc[0x12f] = 0xffffffff;
     for (; local_4cc[0x130] < 0x13; local_4cc[0x130] = local_4cc[0x130] + 1) {
-        for (local_4d0 = 0; local_4d0 < 0x10; local_4d0 = local_4d0 + 1) {
-            parts[local_4cc[0x130] * 0x10 + local_4d0].score =
+        for (i = 0; i < 0x10; i = i + 1) {
+            parts[local_4cc[0x130] * 0x10 + i].score =
                 (short)local_4cc[local_4cc[0x131]];
             local_4cc[0x131] = local_4cc[0x131] + 1;
         }

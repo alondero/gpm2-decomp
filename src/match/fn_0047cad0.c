@@ -15,49 +15,49 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern char DAT_00718698;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
-int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_text(unsigned char *text, int x, int y, int font);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int restore_area(int x, int y, int width, int height);
+int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 
-void FUN_0047cad0(int param_1)
+void FUN_0047cad0(int redraw)
 {
     struct {
-        int tt;
-        int ww;
-        int gg;
-        int jj;
+        int text;
+        int text_2;
+        int i;
+        int x;
         unsigned int mm;
-        int pp;
+        int amount;
     } s;
 
-    s.pp = 0;
-    for (s.gg = 0; s.gg < 0x14; s.gg = s.gg + 1) {
-        if ((unsigned char)(&DAT_0069ee10)[player_team * 0xe78 + s.gg] < 0x1a) {
+    s.amount = 0;
+    for (s.i = 0; s.i < 0x14; s.i = s.i + 1) {
+        if ((unsigned char)(&DAT_0069ee10)[player_team * 0xe78 + s.i] < 0x1a) {
             s.mm = (unsigned int)races_in_season - (int)race_index;
-            if ((int)(unsigned int)(unsigned char)(&DAT_0069ee74)[player_team * 0xe78 + s.gg] > (int)s.mm) {
+            if ((int)(unsigned int)(unsigned char)(&DAT_0069ee74)[player_team * 0xe78 + s.i] > (int)s.mm) {
             }
             else {
-                s.mm = (unsigned int)(unsigned char)(&DAT_0069ee74)[player_team * 0xe78 + s.gg];
+                s.mm = (unsigned int)(unsigned char)(&DAT_0069ee74)[player_team * 0xe78 + s.i];
             }
-            s.pp = ((unsigned int *)(&DAT_0069ee24 + player_team * 0xe78))[s.gg] /
-                (unsigned int)(unsigned char)(&DAT_0069ee88)[player_team * 0xe78 + s.gg] * s.mm + s.pp;
+            s.amount = ((unsigned int *)(&DAT_0069ee24 + player_team * 0xe78))[s.i] /
+                (unsigned int)(unsigned char)(&DAT_0069ee88)[player_team * 0xe78 + s.i] * s.mm + s.amount;
         }
     }
-    if (param_1 != 0) {
+    if (redraw != 0) {
         restore_area(0x14, 0x19a, 0x15e, 0x20);
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x18cf, &text_buffer, 0xff);
-    s.ww = (int)&text_buffer;
-    s.jj = draw_text(s.ww, 0x14, 0x19a, 0);
+    s.text_2 = (int)&text_buffer;
+    s.x = draw_text(s.text_2, 0x14, 0x19a, 0);
     text_colour = 0xb;
-    s.jj = draw_money(&DAT_00718698, s.pp, s.jj + 4, 0x19a, 0);
+    s.x = draw_money(&DAT_00718698, s.amount, s.x + 4, 0x19a, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x18d0, &text_buffer, 0xff);
-    s.tt = (int)&text_buffer;
-    draw_text(s.tt, 0x14, 0x1aa, 0);
-    if (param_1 != 0) {
+    s.text = (int)&text_buffer;
+    draw_text(s.text, 0x14, 0x1aa, 0);
+    if (redraw != 0) {
         show_area(0x14, 0x19a, 0x15e, 0x20);
     }
 }

@@ -18,7 +18,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_005165f0(void)
 {
-    int pp;
+    int text;
 
     focus_car = page_choice_3;
     race_team = cars[page_choice_3].team;
@@ -26,8 +26,8 @@ void FUN_005165f0(void)
     FUN_00518b90();
     dim_control(1, 1);
     LoadStringA(app_instance, 0x3b21, (int)text_buffer, 0xff);
-    pp = (int)text_buffer;
-    open_notice(pp, 1, 0);
+    text = (int)text_buffer;
+    open_notice(text, 1, 0);
     FUN_0050a6f0();
     send_packet(0x37, 0, 0xfc, 0, &focus_car, 2);
     return;

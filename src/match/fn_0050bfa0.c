@@ -5,41 +5,41 @@
 #include "driver.h"
 
 extern short player_team;
-int find_designer(int param_1);
-int find_engineer(int param_1);
-int find_mechanic(int param_1);
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_designer(int team);
+int find_engineer(int team);
+int find_mechanic(int team);
+int find_driver(unsigned int team, unsigned int seat);
 int rand();
 
 void FUN_0050bfa0(void)
 {
-    int iVar1;
-    int iVar2;
+    int person;
+    int this_designer;
 
     if ((rand() * 2) / 0x7fff == 0) {
-        iVar2 = find_designer((int)player_team);
-        if (designers[iVar2].morale < 4) {
-            (designers[iVar2].morale)++;
+        this_designer = find_designer((int)player_team);
+        if (designers[this_designer].morale < 4) {
+            (designers[this_designer].morale)++;
         }
-        iVar1 = find_mechanic((int)player_team);
-        if (mechanics[iVar1].morale < 4) {
-            (mechanics[iVar1].morale)++;
+        person = find_mechanic((int)player_team);
+        if (mechanics[person].morale < 4) {
+            (mechanics[person].morale)++;
         }
-        iVar1 = find_engineer((int)player_team);
-        if (engineers[iVar1].morale < 4) {
-            (engineers[iVar1].morale)++;
+        person = find_engineer((int)player_team);
+        if (engineers[person].morale < 4) {
+            (engineers[person].morale)++;
         }
-        iVar1 = find_driver((int)player_team, 0) - 1;
-        if ((char)drivers[iVar1].morale < 4) {
-            drivers[iVar1].morale++;
+        person = find_driver((int)player_team, 0) - 1;
+        if ((char)drivers[person].morale < 4) {
+            drivers[person].morale++;
         }
-        iVar1 = find_driver((int)player_team, 1) - 1;
-        if ((char)drivers[iVar1].morale < 4) {
-            drivers[iVar1].morale++;
+        person = find_driver((int)player_team, 1) - 1;
+        if ((char)drivers[person].morale < 4) {
+            drivers[person].morale++;
         }
-        iVar1 = find_driver((int)player_team, 2) - 1;
-        if ((iVar1 >= 0) && ((char)drivers[iVar1].morale < 4)) {
-            drivers[iVar1].morale++;
+        person = find_driver((int)player_team, 2) - 1;
+        if ((person >= 0) && ((char)drivers[person].morale < 4)) {
+            drivers[person].morale++;
         }
     }
 }

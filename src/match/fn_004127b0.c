@@ -8,48 +8,48 @@ extern unsigned int window_dc;
 extern unsigned int framebuffer;
 extern unsigned int main_window;
 extern unsigned int palette;
-UINT use_palette(HDC param_1, HPALETTE param_2, BOOL param_3);
-int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0044dae0(int param_1, int param_2);
+UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
+int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int FUN_0044dae0(int colours, int count);
 
-void FUN_004127b0(int param_1)
+void FUN_004127b0(int colours)
 {
-    unsigned char ww [1024];
-    unsigned int gg;
-    int jj;
-    HDC mm;
-    unsigned int pp;
+    unsigned char the_colours [1024];
+    unsigned int c;
+    int b;
+    HDC dc_8;
+    unsigned int screen_8;
 
-    pp = framebuffer;
-    for (gg = 0; gg < 0x100; gg = gg + 1) {
-        ww[gg * 4 + 2] = 0;
-        ww[gg * 4 + 1] = 0;
-        ww[gg * 4] = 0;
-        ww[gg * 4 + 3] = 0;
+    screen_8 = framebuffer;
+    for (c = 0; c < 0x100; c = c + 1) {
+        the_colours[c * 4 + 2] = 0;
+        the_colours[c * 4 + 1] = 0;
+        the_colours[c * 4] = 0;
+        the_colours[c * 4 + 3] = 0;
     }
-    mm = GetDC(main_window);
-    for (gg = 0; gg < 0x3c; gg = gg + 1) {
+    dc_8 = GetDC(main_window);
+    for (c = 0; c < 0x3c; c = c + 1) {
         if (palette != (HGDIOBJ)0x0) {
             DeleteObject(palette);
         }
-        palette = (HGDIOBJ)FUN_0044dae0(ww, 0x100);
+        palette = (HGDIOBJ)FUN_0044dae0(the_colours, 0x100);
         use_palette(window_dc, palette, 0);
-        for (jj = 0; jj < 0x100; jj = jj + 1) {
-            ww[jj * 4 + 2] = ww[jj * 4 + 2] + 5;
-            if (*(unsigned char *)(param_1 + 2 + jj * 4) < ww[jj * 4 + 2]) {
-                ww[jj * 4 + 2] = *(unsigned char *)(param_1 + 2 + jj * 4);
+        for (b = 0; b < 0x100; b = b + 1) {
+            the_colours[b * 4 + 2] = the_colours[b * 4 + 2] + 5;
+            if (*(unsigned char *)(colours + 2 + b * 4) < the_colours[b * 4 + 2]) {
+                the_colours[b * 4 + 2] = *(unsigned char *)(colours + 2 + b * 4);
             }
-            ww[jj * 4] = ww[jj * 4] + 5;
-            if (*(unsigned char *)(param_1 + jj * 4) < ww[jj * 4]) {
-                ww[jj * 4] = *(unsigned char *)(param_1 + jj * 4);
+            the_colours[b * 4] = the_colours[b * 4] + 5;
+            if (*(unsigned char *)(colours + b * 4) < the_colours[b * 4]) {
+                the_colours[b * 4] = *(unsigned char *)(colours + b * 4);
             }
-            ww[jj * 4 + 1] = ww[jj * 4 + 1] + 5;
-            if (*(unsigned char *)(param_1 + 1 + jj * 4) < ww[jj * 4 + 1]) {
-                ww[jj * 4 + 1] = *(unsigned char *)(param_1 + 1 + jj * 4);
+            the_colours[b * 4 + 1] = the_colours[b * 4 + 1] + 5;
+            if (*(unsigned char *)(colours + 1 + b * 4) < the_colours[b * 4 + 1]) {
+                the_colours[b * 4 + 1] = *(unsigned char *)(colours + 1 + b * 4);
             }
-            ww[jj * 4 + 3] = 0;
+            the_colours[b * 4 + 3] = 0;
         }
     }
-    ReleaseDC(main_window, mm);
+    ReleaseDC(main_window, dc_8);
     refresh_area(0, 0, 0x280, 0x1cc);
 }

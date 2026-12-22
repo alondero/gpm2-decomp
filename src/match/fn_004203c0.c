@@ -92,18 +92,18 @@ extern int control_count;
 extern unsigned char *PTR_s_Fair_0071cd30;
 extern unsigned char *PTR_s_Very_Low_0071cd88;
 extern char s_compicon_edy_00715e54[];
-unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
-int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
+int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
-int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int draw_page_background(char param_1);
+int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
+int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
+int draw_page_background(char background);
 int FUN_00422870(void);
 int FUN_00422940(void);
 int FUN_00429f90(void);
-int disable_control(int param_1);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
-int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int disable_control(int control);
+int restore_area(int x, int y, int width, int height);
+int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 
 void draw_staff_offer_page(void)
@@ -169,90 +169,90 @@ void draw_staff_offer_page(void)
     } ii;
     int bb;
     int rr;
-    unsigned char *ll;
-    int oo;
-    unsigned char ee [1024];
+    unsigned char *text_4;
+    int team_k;
+    unsigned char pictures [1024];
     int uu;
     int hh;
-    unsigned int xx;
+    unsigned int x;
     int kk;
-    unsigned int nn;
+    unsigned int the_x;
     int aa;
-    char qq [160];
+    char text_m [160];
     int dd;
     int tt;
     int gg;
-    int ww;
+    int x_3;
     int jj;
-    unsigned int mm;
+    unsigned int x_2;
     char pp;
 
     pp = 0;
-    xx = 0x153;
-    nn = 0x24;
-    gg = xx - nn;
-    ww = 0;
-    mm = 0x1d0;
+    x = 0x153;
+    the_x = 0x24;
+    gg = x - the_x;
+    x_3 = 0;
+    x_2 = 0x1d0;
     draw_page_background(7);
     FUN_00429f90();
     text_colour = 0xb;
     bb = 0;
     switch(staff_kind) {
     case 4:
-        oo = (int)(char)designers[page_choice_1].team;
+        team_k = (int)(char)designers[page_choice_1].team;
         break;
     case 5:
-        oo = (int)(char)engineers[page_choice_1].team;
+        team_k = (int)(char)engineers[page_choice_1].team;
         break;
     case 6:
-        oo = (int)(char)mechanics[page_choice_1].team;
+        team_k = (int)(char)mechanics[page_choice_1].team;
         break;
     case 7:
-        oo = (int)(char)commercial_managers[page_choice_1].team;
+        team_k = (int)(char)commercial_managers[page_choice_1].team;
         break;
     }
-    if ((oo < 0xd) && (teams[oo].control != 2)) {
-        load_file_block(s_compicon_edy_00715e54, ee, 0x400,
-            teams[oo].logo
+    if ((team_k < 0xd) && (teams[team_k].control != 2)) {
+        load_file_block(s_compicon_edy_00715e54, pictures, 0x400,
+            teams[team_k].logo
             );
         bb = 1;
     }
     if (bb) {
-        draw_picture(0, 0x23a, 0x3c, 0x20, 0x20, ee);
+        draw_picture(0, 0x23a, 0x3c, 0x20, 0x20, pictures);
     }
     draw_picture(0, 0x104, 0x3c, 0x20, 0x20, &DAT_006daf00);
     LoadStringA(app_instance, 0x26aa, &text_buffer, 0xff);
     ii.slot0 = &text_buffer;
-    draw_panel_text(ii.slot0, mm, 0xf4, 0, 0xb);
+    draw_panel_text(ii.slot0, x_2, 0xf4, 0, 0xb);
     LoadStringA(app_instance, 0x26ac, &text_buffer, 0xff);
     ii.slot1 = &text_buffer;
-    draw_panel_text(ii.slot1, mm, 0x105, 0, 0xc1);
+    draw_panel_text(ii.slot1, x_2, 0x105, 0, 0xc1);
     LoadStringA(app_instance, 0x2690, &text_buffer, 0xff);
     ii.slot2 = &text_buffer;
-    draw_panel_text(ii.slot2, mm, 0x11f, 0, 0xc1);
+    draw_panel_text(ii.slot2, x_2, 0x11f, 0, 0xc1);
     LoadStringA(app_instance, 0x2691, &text_buffer, 0xff);
     ii.slot3 = &text_buffer;
-    jj = draw_panel_text(ii.slot3, mm, 0x138, 0, 0xc1);
+    jj = draw_panel_text(ii.slot3, x_2, 0x138, 0, 0xc1);
     if (staff_kind != 7) {
         LoadStringA(app_instance, 0x26a7, &text_buffer, 0xff);
         ii.slot4 = &text_buffer;
         draw_panel_text(ii.slot4, jj + 2, 0x138, 0, 100);
         LoadStringA(app_instance, 0x26a8, &text_buffer, 0xff);
         ii.slot5 = &text_buffer;
-        draw_panel_text(ii.slot5, mm, 0x14e, 0, 100);
+        draw_panel_text(ii.slot5, x_2, 0x14e, 0, 100);
     }
     LoadStringA(app_instance, 0x268a, &text_buffer, 0xff);
     ii.slot6 = &text_buffer;
-    draw_panel_text(ii.slot6, xx, 0x3c, 4, 0xb);
+    draw_panel_text(ii.slot6, x, 0x3c, 4, 0xb);
     LoadStringA(app_instance, 0x268b, &text_buffer, 0xff);
     ii.slot7 = &text_buffer;
-    uu = draw_panel_text(ii.slot7, xx, 0x68, 0, 0xc1);
+    uu = draw_panel_text(ii.slot7, x, 0x68, 0, 0xc1);
     LoadStringA(app_instance, 0x268c, &text_buffer, 0xff);
     ii.slot8 = &text_buffer;
-    jj = draw_panel_text(ii.slot8, xx, 0x75, 0, 0xc1);
+    jj = draw_panel_text(ii.slot8, x, 0x75, 0, 0xc1);
     LoadStringA(app_instance, 0x268d, &text_buffer, 0xff);
     ii.slot9 = &text_buffer;
-    tt = draw_panel_text(ii.slot9, xx, 0x83, 0, 0xc1);
+    tt = draw_panel_text(ii.slot9, x, 0x83, 0, 0xc1);
     LoadStringA(app_instance, 0x26ab, &text_buffer, 0xff);
     ii.slot10 = &text_buffer;
     hh = draw_panel_text(ii.slot10, 0x182, 0x83, 0, 0xc1);
@@ -261,13 +261,13 @@ void draw_staff_offer_page(void)
     rr = draw_panel_text(ii.slot11, 0x1f0, 0x83, 0, 0xc1);
     LoadStringA(app_instance, 0x268f, &text_buffer, 0xff);
     ii.slot12 = &text_buffer;
-    dd = draw_panel_text(ii.slot12, xx, 0x9c, 0, 0xc1);
+    dd = draw_panel_text(ii.slot12, x, 0x9c, 0, 0xc1);
     LoadStringA(app_instance, 0x2690, &text_buffer, 0xff);
     ii.slot13 = &text_buffer;
     aa = draw_panel_text(ii.slot13, 0x1c4, 0x9c, 0, 0xc1);
     LoadStringA(app_instance, 0x2691, &text_buffer, 0xff);
     ii.slot14 = &text_buffer;
-    kk = draw_panel_text(ii.slot14, xx, 0xb5, 0, 0xc1);
+    kk = draw_panel_text(ii.slot14, x, 0xb5, 0, 0xc1);
     if (staff_kind != 7) {
         LoadStringA(app_instance, 0x2692, &text_buffer, 0xff);
         ii.slot15 = &text_buffer;
@@ -278,16 +278,16 @@ void draw_staff_offer_page(void)
     }
     LoadStringA(app_instance, 0x268a, &text_buffer, 0xff);
     ii.slot17 = &text_buffer;
-    draw_panel_text(ii.slot17, nn, 0x3c, 4, 0xb);
+    draw_panel_text(ii.slot17, the_x, 0x3c, 4, 0xb);
     LoadStringA(app_instance, 0x268b, &text_buffer, 0xff);
     ii.slot18 = &text_buffer;
-    uu = draw_panel_text(ii.slot18, nn, 0x68, 0, 0xc1);
+    uu = draw_panel_text(ii.slot18, the_x, 0x68, 0, 0xc1);
     LoadStringA(app_instance, 0x268c, &text_buffer, 0xff);
     ii.slot19 = &text_buffer;
-    jj = draw_panel_text(ii.slot19, nn, 0x75, 0, 0xc1);
+    jj = draw_panel_text(ii.slot19, the_x, 0x75, 0, 0xc1);
     LoadStringA(app_instance, 0x268d, &text_buffer, 0xff);
     ii.slot20 = &text_buffer;
-    tt = draw_panel_text(ii.slot20, nn, 0x83, 0, 0xc1);
+    tt = draw_panel_text(ii.slot20, the_x, 0x83, 0, 0xc1);
     LoadStringA(app_instance, 0x26ab, &text_buffer, 0xff);
     ii.slot21 = &text_buffer;
     hh = draw_panel_text(ii.slot21, 0x54, 0x83, 0, 0xc1);
@@ -296,13 +296,13 @@ void draw_staff_offer_page(void)
     rr = draw_panel_text(ii.slot22, 0xc3, 0x83, 0, 0xc1);
     LoadStringA(app_instance, 0x268f, &text_buffer, 0xff);
     ii.slot23 = &text_buffer;
-    dd = draw_panel_text(ii.slot23, nn, 0x9c, 0, 0xc1);
+    dd = draw_panel_text(ii.slot23, the_x, 0x9c, 0, 0xc1);
     LoadStringA(app_instance, 0x2690, &text_buffer, 0xff);
     ii.slot24 = &text_buffer;
     aa = draw_panel_text(ii.slot24, 0x96, 0x9c, 0, 0xc1);
     LoadStringA(app_instance, 0x2691, &text_buffer, 0xff);
     ii.slot25 = &text_buffer;
-    kk = draw_panel_text(ii.slot25, nn, 0xb5, 0, 0xc1);
+    kk = draw_panel_text(ii.slot25, the_x, 0xb5, 0, 0xc1);
     if (staff_kind != 7) {
         LoadStringA(app_instance, 0x2692, &text_buffer, 0xff);
         ii.slot26 = &text_buffer;
@@ -339,12 +339,12 @@ void draw_staff_offer_page(void)
             );
         draw_text((&PTR_s_Fair_0071cd30)[(char)designers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
-        ll = &designer_names + (char)designers[page_choice_1].id * 0x14;
-        draw_text(ll, jj + gg + 5, 0x75, 0);
+        text_4 = &designer_names + (char)designers[page_choice_1].id * 0x14;
+        draw_text(text_4, jj + gg + 5, 0x75, 0);
         if (page_choice_1 == 0x20) {
             LoadStringA(app_instance, 0x1fef, &text_buffer, 0xff);
             ii.slot29 = &text_buffer;
-            sprintf(qq, ii.slot29,
+            sprintf(text_m, ii.slot29,
                 &team_names +
                 (unsigned int)teams[(char)designers[page_choice_1].team].name * 0x14
                 );
@@ -352,25 +352,25 @@ void draw_staff_offer_page(void)
         else if (teams[(char)designers[page_choice_1].team].control == 2) {
             LoadStringA(app_instance, 0x1950, &text_buffer, 0xff);
             ii.slot30 = &text_buffer;
-            sprintf(qq, ii.slot30, &team_names + 0x104);
+            sprintf(text_m, ii.slot30, &team_names + 0x104);
         }
         else {
             LoadStringA(app_instance, 0x1950, &text_buffer, 0xff);
             ii.slot31 = &text_buffer;
-            sprintf(qq, ii.slot31,
+            sprintf(text_m, ii.slot31,
                 &team_names +
                 (unsigned int)teams[(char)designers[page_choice_1].team].name * 0x14
                 );
         }
-        draw_text(qq, uu + gg + 5, 0x68, 0);
+        draw_text(text_m, uu + gg + 5, 0x68, 0);
         LoadStringA(app_instance, 0x1953, &text_buffer, 0xff);
         ii.slot32 = &text_buffer;
-        sprintf(qq, ii.slot32, (int)current_year);
-        draw_text(qq, nn, 0x51, 6);
+        sprintf(text_m, ii.slot32, (int)current_year);
+        draw_text(text_m, the_x, 0x51, 6);
         LoadStringA(app_instance, 0x1953, &text_buffer, 0xff);
         ii.slot33 = &text_buffer;
-        sprintf(qq, ii.slot33, current_year + 1);
-        draw_text(qq, xx, 0x51, 6);
+        sprintf(text_m, ii.slot33, current_year + 1);
+        draw_text(text_m, x, 0x51, 6);
         draw_money(&DAT_00715e70, designers[page_choice_1].salary,
             dd + gg + 5, 0x9c, 0);
         draw_number(designers[page_choice_1].contract_length, aa + gg + 5, 0x9c, 0
@@ -407,12 +407,12 @@ void draw_staff_offer_page(void)
             );
         draw_text((&PTR_s_Fair_0071cd30)[(char)engineers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
-        ll = &engineer_names + (char)engineers[page_choice_1].id * 0x14;
-        draw_text(ll, jj + gg + 5, 0x75, 0);
+        text_4 = &engineer_names + (char)engineers[page_choice_1].id * 0x14;
+        draw_text(text_4, jj + gg + 5, 0x75, 0);
         if (page_choice_1 == 0x20) {
             LoadStringA(app_instance, 0x1ff0, &text_buffer, 0xff);
             ii.slot35 = &text_buffer;
-            sprintf(qq, ii.slot35,
+            sprintf(text_m, ii.slot35,
                 &team_names +
                 (unsigned int)teams[(char)engineers[page_choice_1].team].name * 0x14
                 );
@@ -420,25 +420,25 @@ void draw_staff_offer_page(void)
         else if (teams[(char)engineers[page_choice_1].team].control == 2) {
             LoadStringA(app_instance, 0x1955, &text_buffer, 0xff);
             ii.slot36 = &text_buffer;
-            sprintf(qq, ii.slot36, &team_names + 0x104);
+            sprintf(text_m, ii.slot36, &team_names + 0x104);
         }
         else {
             LoadStringA(app_instance, 0x1955, &text_buffer, 0xff);
             ii.slot37 = &text_buffer;
-            sprintf(qq, ii.slot37,
+            sprintf(text_m, ii.slot37,
                 &team_names +
                 (unsigned int)teams[(char)engineers[page_choice_1].team].name * 0x14
                 );
         }
-        draw_text(qq, uu + gg + 5, 0x68, 0);
+        draw_text(text_m, uu + gg + 5, 0x68, 0);
         LoadStringA(app_instance, 0x1958, &text_buffer, 0xff);
         ii.slot38 = &text_buffer;
-        sprintf(qq, ii.slot38, (int)current_year);
-        draw_text(qq, nn, 0x51, 6);
+        sprintf(text_m, ii.slot38, (int)current_year);
+        draw_text(text_m, the_x, 0x51, 6);
         LoadStringA(app_instance, 0x1958, &text_buffer, 0xff);
         ii.slot39 = &text_buffer;
-        sprintf(qq, ii.slot39, current_year + 1);
-        draw_text(qq, xx, 0x51, 6);
+        sprintf(text_m, ii.slot39, current_year + 1);
+        draw_text(text_m, x, 0x51, 6);
         draw_money(&DAT_00715e88, engineers[page_choice_1].salary,
             dd + gg + 5, 0x9c, 0);
         draw_number(engineers[page_choice_1].contract_length, aa + gg + 5, 0x9c, 0
@@ -475,12 +475,12 @@ void draw_staff_offer_page(void)
             );
         draw_text((&PTR_s_Fair_0071cd30)[(char)mechanics[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
-        ll = &mechanic_names + (char)mechanics[page_choice_1].id * 0x14;
-        draw_text(ll, jj + gg + 5, 0x75, 0);
+        text_4 = &mechanic_names + (char)mechanics[page_choice_1].id * 0x14;
+        draw_text(text_4, jj + gg + 5, 0x75, 0);
         if (page_choice_1 == 0x20) {
             LoadStringA(app_instance, 0x1ff1, &text_buffer, 0xff);
             ii.slot41 = &text_buffer;
-            sprintf(qq, ii.slot41,
+            sprintf(text_m, ii.slot41,
                 &team_names +
                 (unsigned int)teams[(char)mechanics[page_choice_1].team].name * 0x14
                 );
@@ -488,25 +488,25 @@ void draw_staff_offer_page(void)
         else if (teams[(char)mechanics[page_choice_1].team].control == 2) {
             LoadStringA(app_instance, 0x195a, &text_buffer, 0xff);
             ii.slot42 = &text_buffer;
-            sprintf(qq, ii.slot42, &team_names + 0x104);
+            sprintf(text_m, ii.slot42, &team_names + 0x104);
         }
         else {
             LoadStringA(app_instance, 0x195a, &text_buffer, 0xff);
             ii.slot43 = &text_buffer;
-            sprintf(qq, ii.slot43,
+            sprintf(text_m, ii.slot43,
                 &team_names +
                 (unsigned int)teams[(char)mechanics[page_choice_1].team].name * 0x14
                 );
         }
-        draw_text(qq, uu + gg + 5, 0x68, 0);
+        draw_text(text_m, uu + gg + 5, 0x68, 0);
         LoadStringA(app_instance, 0x195d, &text_buffer, 0xff);
         ii.slot44 = &text_buffer;
-        sprintf(qq, ii.slot44, (int)current_year);
-        draw_text(qq, nn, 0x51, 6);
+        sprintf(text_m, ii.slot44, (int)current_year);
+        draw_text(text_m, the_x, 0x51, 6);
         LoadStringA(app_instance, 0x195d, &text_buffer, 0xff);
         ii.slot45 = &text_buffer;
-        sprintf(qq, ii.slot45, current_year + 1);
-        draw_text(qq, xx, 0x51, 6);
+        sprintf(text_m, ii.slot45, current_year + 1);
+        draw_text(text_m, x, 0x51, 6);
         draw_money(&DAT_00715ea0, mechanics[page_choice_1].salary,
             dd + gg + 5, 0x9c, 0);
         draw_number(mechanics[page_choice_1].contract_length, aa + gg + 5, 0x9c, 0
@@ -542,12 +542,12 @@ void draw_staff_offer_page(void)
             );
         draw_text((&PTR_s_Fair_0071cd30)[(char)commercial_managers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
-        ll = &commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14;
-        draw_text(ll, jj + gg + 5, 0x75, 0);
+        text_4 = &commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14;
+        draw_text(text_4, jj + gg + 5, 0x75, 0);
         if (page_choice_1 == 0x20) {
             LoadStringA(app_instance, 0x1ff2, &text_buffer, 0xff);
             ii.slot47 = &text_buffer;
-            sprintf(qq, ii.slot47,
+            sprintf(text_m, ii.slot47,
                 &team_names +
                 (unsigned int)teams[(char)commercial_managers[page_choice_1].team].name * 0x14
                 );
@@ -555,25 +555,25 @@ void draw_staff_offer_page(void)
         else if (teams[(char)commercial_managers[page_choice_1].team].control == 2) {
             LoadStringA(app_instance, 0x195f, &text_buffer, 0xff);
             ii.slot48 = &text_buffer;
-            sprintf(qq, ii.slot48, &team_names + 0x104);
+            sprintf(text_m, ii.slot48, &team_names + 0x104);
         }
         else {
             LoadStringA(app_instance, 0x195f, &text_buffer, 0xff);
             ii.slot49 = &text_buffer;
-            sprintf(qq, ii.slot49,
+            sprintf(text_m, ii.slot49,
                 &team_names +
                 (unsigned int)teams[(char)commercial_managers[page_choice_1].team].name * 0x14
                 );
         }
-        draw_text(qq, uu + gg + 5, 0x68, 0);
+        draw_text(text_m, uu + gg + 5, 0x68, 0);
         LoadStringA(app_instance, 0x1962, &text_buffer, 0xff);
         ii.slot50 = &text_buffer;
-        sprintf(qq, ii.slot50, (int)current_year);
-        draw_text(qq, nn, 0x51, 6);
+        sprintf(text_m, ii.slot50, (int)current_year);
+        draw_text(text_m, the_x, 0x51, 6);
         LoadStringA(app_instance, 0x1962, &text_buffer, 0xff);
         ii.slot51 = &text_buffer;
-        sprintf(qq, ii.slot51, current_year + 1);
-        draw_text(qq, xx, 0x51, 6);
+        sprintf(text_m, ii.slot51, current_year + 1);
+        draw_text(text_m, x, 0x51, 6);
         draw_money(&DAT_00715eb4, commercial_managers[page_choice_1].salary,
             dd + gg + 5, 0x9c, 0);
         draw_number(commercial_managers[page_choice_1].contract_length, aa + gg + 5, 0x9c, 0
@@ -610,8 +610,8 @@ void draw_staff_offer_page(void)
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x1969, &text_buffer, 0xff);
         ii.slot56 = &text_buffer;
-        ww = draw_text(ii.slot56, 0x1e, 0xf4, 0);
+        x_3 = draw_text(ii.slot56, 0x1e, 0xf4, 0);
         text_colour = 0xb;
-        draw_text(ll, ww + 4, 0xf4, 0);
+        draw_text(text_4, x_3 + 4, 0xf4, 0);
     }
 }

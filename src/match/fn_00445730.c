@@ -20,14 +20,14 @@ extern unsigned char DAT_007172c4;
 extern unsigned char DAT_007172c8;
 extern unsigned char DAT_007172cc;
 extern char s_abort_edy_007172b8[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int show_panel(unsigned char param_1);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
+int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
+int show_panel(unsigned char flags);
 int draw_swap_drivers_panel(void);
 int swap_drivers_panel_action(void);
-int disable_control(int param_1);
+int disable_control(int control);
 
 void show_swap_drivers_panel(void)
 {

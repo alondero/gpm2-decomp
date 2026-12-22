@@ -9,20 +9,20 @@ int FUN_00475610(void)
 {
 #pragma pack(push, 1)
     struct {
-        int local_4;
+        int result;
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (unsigned int)(teams[player_team].cash - teams[player_team].loan) >> 2;
+    _f.result = (unsigned int)(teams[player_team].cash - teams[player_team].loan) >> 2;
     if ((unsigned int)teams[player_team].cash < teams[player_team].loan) {
-        _f.local_4 = 0;
+        _f.result = 0;
     }
     else {
-        _f.local_4 = _f.local_4 / 0x3e8 * 0x3e8;
-        _f.local_4 -= teams[player_team].loan;
-        if (_f.local_4 < 1) {
-            _f.local_4 = 0;
+        _f.result = _f.result / 0x3e8 * 0x3e8;
+        _f.result -= teams[player_team].loan;
+        if (_f.result < 1) {
+            _f.result = 0;
         }
     }
-    return _f.local_4;
+    return _f.result;
 }

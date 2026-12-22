@@ -3,25 +3,25 @@
 
 int next_running_seat();
 
-int FUN_0050bb50(int param_1, int param_2)
+int FUN_0050bb50(int team, int seat)
 {
-    int pp;
-    int mm;
-    int jj;
+    int seat_index;
+    int this_seat;
+    int i;
 
-    jj = 0;
-    mm = param_2;
-    for (; jj < 3; jj++) {
-        if (param_2 == 2) {
-            param_2 = 0;
+    i = 0;
+    this_seat = seat;
+    for (; i < 3; i++) {
+        if (seat == 2) {
+            seat = 0;
         } else {
-            param_2++;
+            seat++;
         }
-        pp = next_running_seat(param_1, param_2);
-        param_2 = pp;
-        if (mm != pp) {
+        seat_index = next_running_seat(team, seat);
+        seat = seat_index;
+        if (this_seat != seat_index) {
             break;
         }
     }
-    return param_2;
+    return seat;
 }

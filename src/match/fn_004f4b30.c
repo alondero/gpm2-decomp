@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f4b30.
 
-int close_window(int param_1);
+int close_window(int window);
 
 void close_windows(void)
 {
-    int local_8;
+    int window;
 
-    for (local_8 = 0; local_8 < 7; local_8 = local_8 + 1) {
-        close_window(local_8);
+    for (window = 0; window < 7; window = window + 1) {
+        close_window(window);
     }
 }

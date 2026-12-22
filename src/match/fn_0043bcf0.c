@@ -11,7 +11,7 @@ extern unsigned short _DAT_00716252;
 extern unsigned short _DAT_00716254;
 int show_main_page(void);
 int show_difficulty_panel(unsigned int param_1);
-int save_or_load(int param_1, char *param_2);
+int save_or_load(int mode, char *name);
 int play_commentary();
 
 void career_options_page_action(void)

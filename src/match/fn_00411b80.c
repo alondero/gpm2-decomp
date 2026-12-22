@@ -10,11 +10,11 @@ int sprintf();
 
 void FUN_00411b80(int param_1)
 {
-    char aa[200];
+    char name[200];
 
     DAT_00589fc8 = param_1;
-    sprintf(aa, "%s\\SaveGame.GPS", game_folder);
-    save_or_load(1, aa);
+    sprintf(name, "%s\\SaveGame.GPS", game_folder);
+    save_or_load(1, name);
     wait_for_network(0x7d0);
-    send_file(0xfe, aa, param_1);
+    send_file(0xfe, name, param_1);
 }

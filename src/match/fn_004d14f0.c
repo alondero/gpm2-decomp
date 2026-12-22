@@ -3,17 +3,17 @@
 
 #include "chassis.h"
 
-int find_driver(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int team, unsigned int seat);
 
-unsigned int FUN_004d14f0(int param_1)
+unsigned int FUN_004d14f0(int team)
 {
-    if (find_driver(param_1, 2) == 0) {
+    if (find_driver(team, 2) == 0) {
         return 0;
     }
-    if (chassis[param_1][2].season_built < 0) {
+    if (chassis[team][2].season_built < 0) {
         return 0;
     }
-    if ((unsigned int)chassis[param_1][2].engine_fitted == 0) {
+    if ((unsigned int)chassis[team][2].engine_fitted == 0) {
         return 0;
     }
     return 1;

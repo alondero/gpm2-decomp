@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00404ba0.
 
-unsigned int FUN_00404ba0(unsigned char param_1)
+unsigned int FUN_00404ba0(unsigned char letter)
 {
-    unsigned int local_8;
+    unsigned int result;
 
-    local_8 = 0;
-    switch(param_1) {
+    result = 0;
+    switch(letter) {
     case 0x7c:
-        local_8 = 3;
+        result = 3;
         break;
     case 0x21:
     case 0x28:
@@ -22,7 +22,7 @@ unsigned int FUN_00404ba0(unsigned char param_1)
     case 0xa1:
     case 0xa6:
     case 0xb7:
-        local_8 = 4;
+        result = 4;
         break;
     case 0x20:
     case 0x2f:
@@ -36,7 +36,7 @@ unsigned int FUN_00404ba0(unsigned char param_1)
     case 0xb4:
     case 0xb9:
     case 0xba:
-        local_8 = 5;
+        result = 5;
         break;
     case -83:
     case 0x2d:
@@ -67,7 +67,7 @@ unsigned int FUN_00404ba0(unsigned char param_1)
     case 0xee:
     case 0xef:
     case 0xf7:
-        local_8 = 6;
+        result = 6;
         break;
     case -41:
     case 0x24:
@@ -102,7 +102,7 @@ unsigned int FUN_00404ba0(unsigned char param_1)
     case 0xf8:
     case 0xfd:
     case 0xff:
-        local_8 = 8;
+        result = 8;
         break;
     case -93:
     case 0x23:
@@ -129,7 +129,7 @@ unsigned int FUN_00404ba0(unsigned char param_1)
     case 0xcb:
     case 0xd1:
     case 0xdf:
-        local_8 = 9;
+        result = 9;
         break;
     case 0x43:
     case 0x44:
@@ -152,7 +152,7 @@ unsigned int FUN_00404ba0(unsigned char param_1)
     case 0xdc:
     case 0xdd:
     case 0xe6:
-        local_8 = 0xa;
+        result = 0xa;
         break;
     case 0x47:
     case 0x4b:
@@ -165,7 +165,7 @@ unsigned int FUN_00404ba0(unsigned char param_1)
     case 0xd5:
     case 0xd6:
     case 0xd8:
-        local_8 = 0xb;
+        result = 0xb;
         break;
     case 0x25:
     case 0x40:
@@ -173,16 +173,16 @@ unsigned int FUN_00404ba0(unsigned char param_1)
     case 0xae:
     case 0xbc:
     case 0xbd:
-        local_8 = 0xc;
+        result = 0xc;
         break;
     case 0x4d:
     case 0x57:
     case 0xbe:
-        local_8 = 0xd;
+        result = 0xd;
         break;
     default:
-        local_8 = 7;
+        result = 7;
         break;
     }
-    return local_8;
+    return result;
 }

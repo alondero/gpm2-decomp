@@ -6,8 +6,8 @@ extern char DAT_0069eaf0[];
 extern int DAT_00718b5c;
 int format_money(char, int, int, int);
 
-char *money_text(int param_1)
+char *money_text(int amount)
 {
-    format_money(currency_symbol, DAT_0069eaf0, &DAT_00718b5c, param_1);
+    format_money(currency_symbol, DAT_0069eaf0, &DAT_00718b5c, amount);
     return DAT_0069eaf0;
 }

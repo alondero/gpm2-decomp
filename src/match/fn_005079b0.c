@@ -25,35 +25,35 @@ void __fastcall FUN_005079b0(int param_1)
 {
     struct frame {
         int string_ptr;
-        RECT local_128;
-        TEXTMETRICA local_118;
-        HDC local_e0;
-        char local_dc [200];
-        RECT local_14;
+        RECT rect;
+        TEXTMETRICA metrics;
+        HDC dc;
+        char text [200];
+        RECT rect_2;
     } f;
 
-    f.local_e0 = GetDC(DAT_0071b9a8);
-    GetClientRect(DAT_0071b9a8, &f.local_128);
-    GetTextMetricsA(f.local_e0, &f.local_118);
-    f.local_14.left = f.local_128.left + 0xf;
-    f.local_14.right = (f.local_128.right - f.local_128.left) - f.local_14.left * 2;
-    f.local_14.top = f.local_118.tmHeight * 3 + 5;
-    f.local_14.bottom = (f.local_14.top * 1) + f.local_118.tmHeight / 2 + f.local_118.tmHeight;
+    f.dc = GetDC(DAT_0071b9a8);
+    GetClientRect(DAT_0071b9a8, &f.rect);
+    GetTextMetricsA(f.dc, &f.metrics);
+    f.rect_2.left = f.rect.left + 0xf;
+    f.rect_2.right = (f.rect.right - f.rect.left) - f.rect_2.left * 2;
+    f.rect_2.top = f.metrics.tmHeight * 3 + 5;
+    f.rect_2.bottom = (f.rect_2.top * 1) + f.metrics.tmHeight / 2 + f.metrics.tmHeight;
     if (*(int *)(param_1 + 0xc) != DAT_0055dbec) {
-        FillRect(f.local_e0, &f.local_14, GetStockObject(4));
+        FillRect(f.dc, &f.rect_2, GetStockObject(4));
         if ((*(int *)(param_1 + 0xc) <= *(int *)(param_1 + 0x10)) && (0 < *(int *)(param_1 + 0x10)) &&
             (0 < *(int *)(param_1 + 0xc))) {
-            f.local_14.right = (*(int *)(param_1 + 0xc) * f.local_14.right) / *(int *)(param_1 + 0x10);
-            if (f.local_14.left <= (f.local_14.right + 0)) {
-                FillRect(f.local_e0, &f.local_14, GetStockObject(2));
+            f.rect_2.right = (*(int *)(param_1 + 0xc) * f.rect_2.right) / *(int *)(param_1 + 0x10);
+            if (f.rect_2.left <= (f.rect_2.right + 0)) {
+                FillRect(f.dc, &f.rect_2, GetStockObject(2));
             }
         }
         LoadStringA(app_instance, 0x3e83, &text_buffer, 0xff);
         f.string_ptr = (int)&text_buffer;
-        sprintf(f.local_dc, f.string_ptr, *(unsigned int *)(param_1 + 0xc), *(unsigned int *)(param_1 + 0x10));
-        TextOutA(f.local_e0, f.local_14.left, (f.local_14.top - f.local_118.tmHeight) - 0x14, f.local_dc, strlen(f.local_dc));
+        sprintf(f.text, f.string_ptr, *(unsigned int *)(param_1 + 0xc), *(unsigned int *)(param_1 + 0x10));
+        TextOutA(f.dc, f.rect_2.left, (f.rect_2.top - f.metrics.tmHeight) - 0x14, f.text, strlen(f.text));
     }
-    ReleaseDC(DAT_0071b9a8, f.local_e0);
+    ReleaseDC(DAT_0071b9a8, f.dc);
     _DAT_0055dbe4 = *(unsigned int *)(param_1 + 0x30);
     _DAT_0055dbe8 = *(unsigned int *)(param_1 + 0x40);
     DAT_0055dbec = *(unsigned int *)(param_1 + 0xc);

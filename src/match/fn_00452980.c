@@ -11,21 +11,21 @@ extern unsigned int page_subject;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
-int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int add_panel_buttons(unsigned char param_1);
-int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int show_panel(unsigned char param_1);
+int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
+int add_panel_buttons(unsigned char buttons);
+int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
+int show_panel(unsigned char flags);
 int draw_engine_suppliers_panel(void);
 int engine_suppliers_panel_action(void);
 
 void show_engine_suppliers_panel(void)
 {
-    int jj;
+    int title;
 
-    int mm;
+    int value_2;
     unsigned int pp [16];
 
-    mm = 0;
+    value_2 = 0;
     pp[0] = 0x31;
     pp[1] = 0x32;
     pp[2] = 0x33;
@@ -44,16 +44,16 @@ void show_engine_suppliers_panel(void)
     pp[0xf] = 0x69;
     DAT_0068040c = page_subject;
     LoadStringA(app_instance, 0x17a2, &text_buffer, 0xff);
-    jj = (int)&text_buffer;
-    open_panel(jj, 0x140, 0x180, 0, (void *)draw_engine_suppliers_panel, (void *)engine_suppliers_panel_action);
+    title = (int)&text_buffer;
+    open_panel(title, 0x140, 0x180, 0, (void *)draw_engine_suppliers_panel, (void *)engine_suppliers_panel_action);
     add_panel_buttons(2);
     panel_controls[1].top = panel_controls[1].top + 2;
     panel_controls[1].bottom = panel_controls[1].bottom + 2;
     panel_controls[0].top = panel_controls[0].top + 2;
     panel_controls[0].bottom = panel_controls[0].bottom + 2;
-    for (mm = 0; mm < 0x10; mm = mm + 1) {
-        add_panel_hotspot(mm, 0x12, mm * 0x12 + 0x32, panel_width - 0x24, 0x10);
-        panel_controls[panel_control_count - 1].key = pp[mm];
+    for (value_2 = 0; value_2 < 0x10; value_2 = value_2 + 1) {
+        add_panel_hotspot(value_2, 0x12, value_2 * 0x12 + 0x32, panel_width - 0x24, 0x10);
+        panel_controls[panel_control_count - 1].key = pp[value_2];
     }
     show_panel(0);
 }

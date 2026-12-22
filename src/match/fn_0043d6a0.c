@@ -10,29 +10,29 @@ extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int strcpy();
 
-void FUN_0043d6a0(int param_1, char *param_2)
+void FUN_0043d6a0(int param_1, char *text)
 {
     struct {
-        int cache2;
-        int cache1;
-        int cache0;
+        int text;
+        int text_2;
+        int text_3;
     } f;
 
     switch (param_1) {
     case 0:
         LoadStringA(app_instance, 0x1180, &text_buffer, 0xff);
-        f.cache0 = (int)&text_buffer;
-        strcpy(param_2, f.cache0);
+        f.text_3 = (int)&text_buffer;
+        strcpy(text, f.text_3);
         break;
     case 1:
         LoadStringA(app_instance, 0x1181, &text_buffer, 0xff);
-        f.cache1 = (int)&text_buffer;
-        strcpy(param_2, f.cache1);
+        f.text_2 = (int)&text_buffer;
+        strcpy(text, f.text_2);
         break;
     case 2:
         LoadStringA(app_instance, 0x1182, &text_buffer, 0xff);
-        f.cache2 = (int)&text_buffer;
-        strcpy(param_2, f.cache2);
+        f.text = (int)&text_buffer;
+        strcpy(text, f.text);
         break;
     }
 }

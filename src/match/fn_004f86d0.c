@@ -16,11 +16,11 @@ extern int memory_dc;
 extern int window_handle;
 extern int current_window;
 extern unsigned char DAT_0071b344;
-int restore_window(int param_1);
+int restore_window(int window);
 
-int push_window(unsigned int param_1)
+int push_window(unsigned int window)
 {
-    if ((DAT_0071b344 == 10) || (param_1 == -1)) {
+    if ((DAT_0071b344 == 10) || (window == -1)) {
         if (DAT_0071b344 == 10) {
             MessageBeep(0x10);
         }
@@ -31,13 +31,13 @@ int push_window(unsigned int param_1)
     *(unsigned int *)(&DAT_005b0170 + (unsigned int)DAT_0071b344 * 4) = framebuffer;
     *(unsigned int *)(&DAT_005b01a0 + (unsigned int)DAT_0071b344 * 4) = saved_screen;
     *(int *)(&DAT_0058aae0 + (unsigned int)DAT_0071b344 * 4) = current_window;
-    current_window = param_1;
-    window_handle = windows[param_1].handle;
-    memory_dc = windows[param_1].memory_dc;
-    framebuffer = windows[param_1].framebuffer;
-    saved_screen = windows[param_1].saved_screen;
-    restore_window(param_1);
+    current_window = window;
+    window_handle = windows[window].handle;
+    memory_dc = windows[window].memory_dc;
+    framebuffer = windows[window].framebuffer;
+    saved_screen = windows[window].saved_screen;
+    restore_window(window);
     DAT_0071b344++;
 
-    return param_1;
+    return window;
 }

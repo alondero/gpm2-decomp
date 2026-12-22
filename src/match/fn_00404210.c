@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00404210.
 
-unsigned int FUN_00404210(unsigned char param_1)
+unsigned int label_letter_width(unsigned char letter)
 {
     unsigned int local_8;
 
     local_8 = 0;
-    switch(param_1) {
+    switch(letter) {
     case 0x80:
     case 0x82:
         local_8 = 0xf;

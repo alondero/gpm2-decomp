@@ -3,16 +3,16 @@
 
 extern unsigned int network_player;
 int no_key_action(void);
-int FUN_004f6370(char *param_1);
+int FUN_004f6370(char *text);
 int FUN_004f6650(void);
-unsigned int open_window(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
-int send_race_action(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
+int send_race_action(unsigned int param_1, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void FUN_004f6310(void)
 {
-    unsigned char local_cc [200];
+    unsigned char text [200];
 
-    FUN_004f6370(local_cc);
+    FUN_004f6370(text);
     send_race_action(0, 0, 0xc, 4, network_player);
-    open_window(1, 0, local_cc, 3, FUN_004f6650, no_key_action, no_key_action);
+    open_window(1, 0, text, 3, FUN_004f6650, no_key_action, no_key_action);
 }

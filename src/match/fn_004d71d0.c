@@ -11,7 +11,7 @@ extern unsigned char DAT_00705cf0;
 extern char s_general_edy_0071a814[];
 extern char s_handfont_edy_0071a804[];
 extern char s_resulcar_edy_0071a820[];
-unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_mail_list_page(void);
 int show_diary_page(void);
 int show_rules_page(void);

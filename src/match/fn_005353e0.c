@@ -8,9 +8,9 @@ void log_network_text();
 
 void __stdcall FUN_005353e0(int param_1, int param_2, int param_3, int param_4)
 {
-    char aa[100];
+    char text[100];
 
-    sprintf(aa, "q_dde_ptr = %d", DAT_0054cb58);
-    log_network_text(aa);
+    sprintf(text, "q_dde_ptr = %d", DAT_0054cb58);
+    log_network_text(text);
     DAT_0071c800 = 1;
 }

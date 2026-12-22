@@ -4,7 +4,7 @@
 extern unsigned int framebuffer;
 extern unsigned char glyph_index;
 
-void FUN_00405280(int param_1, int param_2, int param_3)
+void draw_vertical_line(int x_2, int y_2, int length)
 {
     struct {
         char *position;
@@ -13,12 +13,12 @@ void FUN_00405280(int param_1, int param_2, int param_3)
     } f;
 
     f.position = (char *)framebuffer;
-    f.x = param_1;
-    f.y = param_2;
+    f.x = x_2;
+    f.y = y_2;
     f.position = f.position + (f.y * 0x280 + f.x);
     do {
         *f.position = glyph_index;
         f.position = f.position + 0x280;
-        --param_3;
-    } while (0 < param_3);
+        --length;
+    } while (0 < length);
 }

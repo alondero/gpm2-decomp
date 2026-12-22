@@ -13,22 +13,22 @@ extern char text_colour;
 extern unsigned int app_instance;
 extern unsigned char DAT_0071bf98;
 extern char s__d____0071bf9c[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
-int restore_area(int param_1, int param_2, int param_3, int param_4);
-int FUN_00514f50(int param_1);
+int draw_text(unsigned char *text, int x, int y, int font);
+int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
+int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
+int restore_area(int x, int y, int width, int height);
+int FUN_00514f50(int compound);
 int sprintf();
 
-void FUN_00514b30(int param_1)
+void FUN_00514b30(int redraw)
 {
     struct {
-        int cache5;
-        int cache4;
-        int cache3;
-        int cache1;
+        int text_2;
+        int text_3;
+        int format;
+        int text_4;
         int loop;
         int y;
         int temp;
@@ -39,7 +39,7 @@ void FUN_00514b30(int param_1)
     } f;
 
     f.loop = 0;
-    if (param_1 != 0) {
+    if (redraw != 0) {
         restore_area(0x9a, 0xdc, 0xbe, 0xb4);
         restore_area(0x32, 0xdc, 0x46, 0xb4);
     }
@@ -60,26 +60,26 @@ void FUN_00514b30(int param_1)
         }
         if (f.loop == 7) {
             LoadStringA(app_instance, 0x1ca5, &text_buffer, 0xff);
-            f.cache1 = (int)&text_buffer;
-            draw_text(f.cache1, 0x33, f.y, 0);
+            f.text_4 = (int)&text_buffer;
+            draw_text(f.text_4, 0x33, f.y, 0);
         }
         else {
             LoadStringA(app_instance, 0x1ca6, &text_buffer, 0xff);
-            f.cache3 = (int)&text_buffer;
-            sprintf(f.text, f.cache3, f.loop + 1);
+            f.format = (int)&text_buffer;
+            sprintf(f.text, f.format, f.loop + 1);
             f.temp = draw_text(f.text, 0x33, f.y, 0);
         }
         if ((unsigned int)cars[page_choice_3].tyres[f.loop].compound != 0) {
             if (f.loop == 7) {
                 LoadStringA(app_instance, 0x1ca7, &text_buffer, 0xff);
-                f.cache4 = (int)&text_buffer;
-                draw_text(f.cache4, 0x9c, f.y, 0);
+                f.text_3 = (int)&text_buffer;
+                draw_text(f.text_3, 0x9c, f.y, 0);
             }
             else {
                 f.uid = FUN_00514f50((unsigned int)cars[page_choice_3].tyres[f.loop].compound);
                 LoadStringA(app_instance, f.uid, &text_buffer, 0xff);
-                f.cache5 = (int)&text_buffer;
-                f.temp = draw_text(f.cache5, 0x9c, f.y, 0);
+                f.text_2 = (int)&text_buffer;
+                f.temp = draw_text(f.text_2, 0x9c, f.y, 0);
             }
             sprintf(f.text, &DAT_0071bf98,
                 (unsigned int)cars[page_choice_3].tyres[f.loop].laps);
@@ -93,7 +93,7 @@ void FUN_00514b30(int param_1)
         }
         f.y = f.y + 0x16;
     }
-    if (param_1 != 0) {
+    if (redraw != 0) {
         show_area(0x99, 0xdc, 0xbe, 0xb4);
         show_area(0x32, 0xdc, 0x50, 0xb4);
     }

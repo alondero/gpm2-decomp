@@ -13,11 +13,11 @@ extern unsigned char DAT_007173e4;
 extern unsigned char DAT_007173f0;
 extern unsigned char DAT_00717414;
 extern char s_f__gpm2_flis__s_cpal_fli_007173f8[];
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_text(unsigned char *text, int x, int y, int font);
+int fill_area(int x, int y, int width, int height, int colour);
 int show_career_options_page(void);
-int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int FUN_004ed300(char *param_1, unsigned int param_2, int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
+int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+unsigned int play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned int y, unsigned int flags, unsigned int callback);
 int sprintf();
 int strcpy();
 
@@ -26,8 +26,8 @@ void FUN_00449e50(void)
     struct {
         int flag;
         unsigned char *local_3c[7];
-        char local_20[20];
-        char local_c[8];
+        char text[20];
+        char text_2[8];
     } f;
 
     f.local_3c[0] = &DAT_00717398;
@@ -39,18 +39,18 @@ void FUN_00449e50(void)
     f.local_3c[6] = &DAT_007173f0;
     f.flag = 0;
     if (DAT_0069c8c4 >= 7) {
-        f.local_c[0] = DAT_0069c8c4 + 0x3a;
-        f.local_c[1] = 0;
+        f.text_2[0] = DAT_0069c8c4 + 0x3a;
+        f.text_2[1] = 0;
     }
     else {
-        strcpy(f.local_c, f.local_3c[DAT_0069c8c4]);
+        strcpy(f.text_2, f.local_3c[DAT_0069c8c4]);
     }
-    sprintf(f.local_20, s_f__gpm2_flis__s_cpal_fli_007173f8, f.local_c, DAT_0069c8cc + 0x41);
+    sprintf(f.text, s_f__gpm2_flis__s_cpal_fli_007173f8, f.text_2, DAT_0069c8cc + 0x41);
     fill_area(0, 0, 100, 0x14, 0xb);
     text_colour = 10;
-    draw_text(f.local_20, 2, 2, 0);
+    draw_text(f.text, 2, 2, 0);
     show_area(0, 0, 100, 0x14);
-    if (FUN_004ed300(f.local_20, &DAT_00717414, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50) == 0) {
+    if (play_movie(f.text, &DAT_00717414, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50) == 0) {
         if (0x13 < DAT_0069c8c4) {
             show_career_options_page();
         }

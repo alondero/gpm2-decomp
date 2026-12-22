@@ -7,25 +7,25 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *text, int x, int y, int font);
 
 void FUN_004280b0(void)
 {
-    int ff;
-    int cc;
-    int ss;
-    int kk;
-    kk = 200;
+    int this_text;
+    int the_text;
+    int text;
+    int this_y;
+    this_y = 200;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x19b4, &text_buffer, 0xff);
-    ff = (int)&text_buffer;
-    draw_text(ff, 0x15e, kk, 0);
-    kk = kk + 0x10;
+    this_text = (int)&text_buffer;
+    draw_text(this_text, 0x15e, this_y, 0);
+    this_y = this_y + 0x10;
     LoadStringA(app_instance, 0x19b5, &text_buffer, 0xff);
-    ss = (int)&text_buffer;
-    draw_text(ss, 0x15e, kk, 0);
-    kk = kk + 0x10;
+    text = (int)&text_buffer;
+    draw_text(text, 0x15e, this_y, 0);
+    this_y = this_y + 0x10;
     LoadStringA(app_instance, 0x19b6, &text_buffer, 0xff);
-    cc = (int)&text_buffer;
-    draw_text(cc, 0x15e, kk, 0);
+    the_text = (int)&text_buffer;
+    draw_text(the_text, 0x15e, this_y, 0);
 }

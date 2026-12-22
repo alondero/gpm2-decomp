@@ -12,11 +12,11 @@ extern unsigned int DAT_0061b258;
 extern unsigned short game_options;
 extern unsigned short DAT_007191f4;
 extern char s_play_fx_sample_007193b0[];
-int FUN_004b3690(unsigned int param_1, LPCSTR param_2);
+int FUN_004b3690(unsigned int param_1, LPCSTR name);
 int FUN_004b81e0(void);
 int __stdcall mciSendCommandA(int, int, int, int);
 
-void FUN_004b2de0(unsigned int param_1, int param_2)
+void FUN_004b2de0(unsigned int name, int param_2)
 {
     struct {
         int pad_low;
@@ -37,6 +37,6 @@ void FUN_004b2de0(unsigned int param_1, int param_2)
         DAT_0061b230 = s.result;
         DAT_0061b258 = 1;
         FUN_004b81e0(s_play_fx_sample_007193b0);
-        FUN_004b3690(param_2, param_1);
+        FUN_004b3690(param_2, name);
     }
 }

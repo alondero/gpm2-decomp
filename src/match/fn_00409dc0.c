@@ -42,16 +42,16 @@ extern int show_message();
 extern int FUN_004ab610();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void advance_game(char param_1)
+void advance_game(char key)
 {
 #pragma pack(push, 1)
     struct {
-        int local_24;
-        int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
+        int text;
+        int title;
+        int text_2;
+        int title_2;
+        int text_3;
+        int title_3;
         char local_c;
         char pad_1[3];
         int local_8;
@@ -65,10 +65,10 @@ void advance_game(char param_1)
     if (team_bar_shown == 0) {
     }
     else {
-        if (param_1 == 0 && FUN_00409c50() != 0) {
+        if (key == 0 && FUN_00409c50() != 0) {
             _f.local_8 = 1;
         }
-        switch (param_1) {
+        switch (key) {
         case 0x25:
             if (DAT_00715074 == 2) {
                 _f.local_c = 1;
@@ -121,7 +121,7 @@ void advance_game(char param_1)
             if (DAT_00715408 == 0x270f) {
                 return;
             }
-            param_1 = DAT_00715408 + 1;
+            key = DAT_00715408 + 1;
             break;
         }
         if (_f.local_8 == 1) {
@@ -131,17 +131,17 @@ void advance_game(char param_1)
             DAT_00715400 = 0;
         }
         else {
-            if (param_1 == 0x20) {
+            if (key == 0x20) {
                 FUN_0040a840();
             }
             switch (DAT_00715074) {
             case 1:
-                if (param_1 == 0) {
+                if (key == 0) {
                     DAT_00715408 = FUN_0040ac00();
                 }
                 else {
                     _f.local_4 = 0x270f;
-                    switch (param_1) {
+                    switch (key) {
                     case 1:
                     case 0x4f:
                     case 0x6f:
@@ -201,12 +201,12 @@ void advance_game(char param_1)
                 }
                 break;
             case 2:
-                if (param_1 == 0) {
+                if (key == 0) {
                     DAT_00715408 = FUN_0040ac00();
                 }
                 else {
                     _f.local_4 = 0x270f;
-                    switch (param_1) {
+                    switch (key) {
                     case 1:
                     case 0x53:
                     case 0x73:
@@ -243,18 +243,18 @@ void advance_game(char param_1)
                     FUN_0040a840();
                     if (network_mode != 0) {
                         LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                        _f.local_10 = (int)title_buffer;
+                        _f.title_3 = (int)title_buffer;
                         LoadStringA(app_instance, 0x3aa5, (int)text_buffer, 0xff);
-                        _f.local_14 = (int)text_buffer;
-                        show_message(main_window, _f.local_14, _f.local_10, 0);
+                        _f.text_3 = (int)text_buffer;
+                        show_message(main_window, _f.text_3, _f.title_3, 0);
                     }
                     else {
                         if (teams[0].scenario != 0 || FUN_004ab610() != 1) {
                             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                            _f.local_18 = (int)title_buffer;
+                            _f.title_2 = (int)title_buffer;
                             LoadStringA(app_instance, 0x2433, (int)text_buffer, 0xff);
-                            _f.local_1c = (int)text_buffer;
-                            show_message(main_window, _f.local_1c, _f.local_18, 0);
+                            _f.text_2 = (int)text_buffer;
+                            show_message(main_window, _f.text_2, _f.title_2, 0);
                         }
                         else {
                             if (DAT_0071505c != 0 || (race_index == 0 && current_year == 0x7cc)) {
@@ -264,10 +264,10 @@ void advance_game(char param_1)
                             }
                             else {
                                 LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                                _f.local_20 = (int)title_buffer;
+                                _f.title = (int)title_buffer;
                                 LoadStringA(app_instance, 0x23a2, (int)text_buffer, 0xff);
-                                _f.local_24 = (int)text_buffer;
-                                show_message(main_window, _f.local_24, _f.local_20, 0);
+                                _f.text = (int)text_buffer;
+                                show_message(main_window, _f.text, _f.title, 0);
                             }
                         }
                     }
@@ -289,12 +289,12 @@ void advance_game(char param_1)
                 }
                 break;
             case 3:
-                if (param_1 == 0) {
+                if (key == 0) {
                     DAT_00715408 = FUN_0040ac00();
                 }
                 else {
                     _f.local_4 = 0x270f;
-                    switch (param_1) {
+                    switch (key) {
                     case 1:
                     case 0x48:
                     case 0x68:

@@ -16,57 +16,57 @@ extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
 extern unsigned char DAT_006b4780;
 
-void FUN_005022e0(LPCSTR param_1)
+void FUN_005022e0(LPCSTR name)
 {
     struct frame {
-        unsigned char local_30 [24];
-        unsigned char *local_18;
-        int local_14;
-        int local_10;
+        unsigned char buffer [24];
+        unsigned char *buffer_2;
+        int assistant;
+        int i;
         unsigned int local_c;
-        HFILE local_8;
+        HFILE file;
     } f;
 
-    f.local_8 = _lopen(param_1, 0);
-    if (f.local_8 != -1) {
-        _lread(f.local_8, &f.local_c, 4);
-        _lread(f.local_8, &teams[f.local_c], 0xe78);
-        _lread(f.local_8, &DAT_006515b0 + f.local_c * 0x62, 0x62);
-        _lread(f.local_8, chassis[f.local_c], 0x90);
-        _lread(f.local_8, (LPVOID)(((char *)chassis[f.local_c]) + 0x90), 0x90);
-        _lread(f.local_8, (LPVOID)(((char *)chassis[f.local_c]) + 0x120), 0x90);
-        _lread(f.local_8, f.local_30, 0x18);
-        f.local_18 = f.local_30;
-        for (f.local_10 = 0; f.local_10 < 4; f.local_10 = f.local_10 + 1) {
-            f.local_c = (unsigned int)*f.local_18;
-            f.local_18 = f.local_18 + 1;
-            switch(f.local_10) {
+    f.file = _lopen(name, 0);
+    if (f.file != -1) {
+        _lread(f.file, &f.local_c, 4);
+        _lread(f.file, &teams[f.local_c], 0xe78);
+        _lread(f.file, &DAT_006515b0 + f.local_c * 0x62, 0x62);
+        _lread(f.file, chassis[f.local_c], 0x90);
+        _lread(f.file, (LPVOID)(((char *)chassis[f.local_c]) + 0x90), 0x90);
+        _lread(f.file, (LPVOID)(((char *)chassis[f.local_c]) + 0x120), 0x90);
+        _lread(f.file, f.buffer, 0x18);
+        f.buffer_2 = f.buffer;
+        for (f.i = 0; f.i < 4; f.i = f.i + 1) {
+            f.local_c = (unsigned int)*f.buffer_2;
+            f.buffer_2 = f.buffer_2 + 1;
+            switch(f.i) {
             case 0:
-                for (f.local_14 = 0; f.local_14 < 5; f.local_14 = f.local_14 + 1) {
-                    designers[f.local_c].assistants[f.local_14] = (unsigned short)*f.local_18;
-                    f.local_18 = f.local_18 + 1;
+                for (f.assistant = 0; f.assistant < 5; f.assistant = f.assistant + 1) {
+                    designers[f.local_c].assistants[f.assistant] = (unsigned short)*f.buffer_2;
+                    f.buffer_2 = f.buffer_2 + 1;
                 }
                 break;
             case 1:
-                for (f.local_14 = 0; f.local_14 < 5; f.local_14 = f.local_14 + 1) {
-                    engineers[f.local_c].assistants[f.local_14] = (unsigned short)*f.local_18;
-                    f.local_18 = f.local_18 + 1;
+                for (f.assistant = 0; f.assistant < 5; f.assistant = f.assistant + 1) {
+                    engineers[f.local_c].assistants[f.assistant] = (unsigned short)*f.buffer_2;
+                    f.buffer_2 = f.buffer_2 + 1;
                 }
                 break;
             case 2:
-                for (f.local_14 = 0; f.local_14 < 5; f.local_14 = f.local_14 + 1) {
-                    mechanics[f.local_c].assistants[f.local_14] = (unsigned short)*f.local_18;
-                    f.local_18 = f.local_18 + 1;
+                for (f.assistant = 0; f.assistant < 5; f.assistant = f.assistant + 1) {
+                    mechanics[f.local_c].assistants[f.assistant] = (unsigned short)*f.buffer_2;
+                    f.buffer_2 = f.buffer_2 + 1;
                 }
                 break;
             case 3:
-                for (f.local_14 = 0; f.local_14 < 5; f.local_14 = f.local_14 + 1) {
-                    commercial_managers[f.local_c].assistants[f.local_14] = (unsigned short)*f.local_18;
-                    f.local_18 = f.local_18 + 1;
+                for (f.assistant = 0; f.assistant < 5; f.assistant = f.assistant + 1) {
+                    commercial_managers[f.local_c].assistants[f.assistant] = (unsigned short)*f.buffer_2;
+                    f.buffer_2 = f.buffer_2 + 1;
                 }
                 break;
             }
         }
-        _lclose(f.local_8);
+        _lclose(f.file);
     }
 }

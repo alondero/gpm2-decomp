@@ -8,7 +8,7 @@ extern unsigned int DAT_0058aa38;
 extern unsigned int DAT_0058aa40;
 extern unsigned int DAT_0058aa44;
 extern unsigned int DAT_0058aa48;
-int FUN_004f93c0(HDC param_1);
+int FUN_004f93c0(HDC dc);
 
 void __stdcall FUN_004f90d0(int param_1, WPARAM param_2, unsigned int *param_3)
 {
