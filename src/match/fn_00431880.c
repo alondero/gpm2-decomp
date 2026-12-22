@@ -3,12 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "driver.h"
 
 #pragma intrinsic(memset)
-
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb89;
 
 void FUN_00431880(void)
 {
@@ -174,8 +171,8 @@ void FUN_00431880(void)
     f.t54[0x2f] = 9;
     memset(f.zero_24, 0, 0x1e);
     for (f.counter = 0; f.counter < 0x30; f.counter = f.counter + 1) {
-        (&DAT_006adb22)[f.counter * 0xae] = f.f4[f.counter];
-        (&DAT_006adb21)[f.counter * 0xae] = f.a4[f.counter];
-        (&DAT_006adb89)[f.counter * 0xae] = f.t54[f.counter];
+        drivers[f.counter].seat = f.f4[f.counter];
+        drivers[f.counter].team = f.a4[f.counter];
+        drivers[f.counter].country = f.t54[f.counter];
     }
 }

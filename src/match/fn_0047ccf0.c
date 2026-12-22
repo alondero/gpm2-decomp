@@ -5,11 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_00680380;
-extern unsigned char DAT_0069ee10;
-extern unsigned char DAT_0069ee24;
-extern unsigned char DAT_0069ee88;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -59,20 +57,20 @@ void FUN_0047ccf0(int param_1, int param_2, int param_3)
         if ((&DAT_00680380)[param_1] == 0) {
         }
         else {
-            if ((&DAT_0069ee10)[DAT_006dc7e0 * 0xe78 + param_1] == 0xff) {
+            if (teams[DAT_006dc7e0].goods_state[param_1] == 0xff) {
             }
             else {
-                if ((&DAT_0069ee10)[DAT_006dc7e0 * 0xe78 + param_1] == 26) {
+                if (teams[DAT_006dc7e0].goods_state[param_1] == 26) {
                     LoadStringA(DAT_006f7348, 0x3b31, &DAT_006dace0, 0xff);
                     frame.ff = (int)&DAT_006dace0;
-                    sprintf(frame.text, frame.ff, FUN_004a6370(*(unsigned int *)(&DAT_0069ee24 + DAT_006dc7e0 * 0xe78 + param_1 * 4)),
-                        (&DAT_0069ee88)[DAT_006dc7e0 * 0xe78 + param_1]);
+                    sprintf(frame.text, frame.ff, FUN_004a6370(teams[DAT_006dc7e0].goods_value[param_1]),
+                        teams[DAT_006dc7e0].goods_races[param_1]);
                 }
                 else {
                     LoadStringA(DAT_006f7348, 0x3b2a, &DAT_006dace0, 0xff);
                     frame.ss = (int)&DAT_006dace0;
-                    sprintf(frame.text, frame.ss, FUN_004a6370(*(unsigned int *)(&DAT_0069ee24 + DAT_006dc7e0 * 0xe78 + param_1 * 4)),
-                        (&DAT_0069ee88)[DAT_006dc7e0 * 0xe78 + param_1]);
+                    sprintf(frame.text, frame.ss, FUN_004a6370(teams[DAT_006dc7e0].goods_value[param_1]),
+                        teams[DAT_006dc7e0].goods_races[param_1]);
                 }
                 FUN_004039a0(frame.text, 0x82, frame.row_y, 0);
             }

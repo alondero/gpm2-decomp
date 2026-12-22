@@ -7,11 +7,12 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "car.h"
+#include "driver.h"
 
 extern unsigned int DAT_0054dfb0;
 extern unsigned int DAT_0054e134;
 extern unsigned int DAT_0057b2ee;
-extern unsigned int DAT_00638ba8;
 extern short DAT_00638bb0;
 extern unsigned char DAT_00645de0;
 extern unsigned char DAT_00651250;
@@ -19,8 +20,6 @@ extern unsigned char DAT_00651252;
 extern unsigned char DAT_00651254;
 extern short DAT_0066d40a;
 extern unsigned char DAT_0066dc37;
-extern unsigned char DAT_006adb20;
-extern unsigned char DAT_006adb34;
 extern unsigned char DAT_006dace0;
 extern unsigned int DAT_006e932c;
 extern unsigned int DAT_006f7348;
@@ -50,44 +49,43 @@ void FUN_0051eff0(void)
 
     f.flag = 0;
     for (f.loop = 0; f.loop < 0x27; f.loop = f.loop + 1) {
-        if (*(unsigned char *)(f.loop * 0x606 + 0x514 + DAT_00638ba8) >= 8) continue;
-        if (*(short *)(f.loop * 0x606 + 6 + DAT_00638ba8) == 0x87) continue;
-        if (*(short *)(f.loop * 0x606 + 6 + DAT_00638ba8) == 0x82) continue;
-        if (*(short *)(f.loop * 0x606 + 6 + DAT_00638ba8) == 0x8d) continue;
-        if (*(short *)(f.loop * 0x606 + 6 + DAT_00638ba8) == 0x85) continue;
-        if (*(short *)(f.loop * 0x606 + 6 + DAT_00638ba8) == 0x13) continue;
-        if (*(short *)(f.loop * 0x606 + 6 + DAT_00638ba8) == 0x8e) continue;
-        f.random = ((int)(char)(&DAT_006adb34)[*(short *)(f.loop * 0x606 + 0x22 + DAT_00638ba8) * 0xae] * 0x23 + 0x1a) * rand() / 0x7fff;
+        if (cars[f.loop].status >= 8) continue;
+        if (cars[f.loop].state == 0x87) continue;
+        if (cars[f.loop].state == 0x82) continue;
+        if (cars[f.loop].state == 0x8d) continue;
+        if (cars[f.loop].state == 0x85) continue;
+        if (cars[f.loop].state == 0x13) continue;
+        if (cars[f.loop].state == 0x8e) continue;
+        f.random = ((int)(char)drivers[cars[f.loop].driver].experience * 0x23 + 0x1a) * rand() / 0x7fff;
         if ((f.random == 0) && (!f.flag)) {
             if (DAT_0066dc37 == 5) {
-                *(unsigned short *)(f.loop * 0x606 + 6 + DAT_00638ba8) = 0x8f;
+                cars[f.loop].state = 0x8f;
                 LoadStringA(DAT_006f7348, 0x2345, &DAT_006dace0, 0xff);
                 f.cache1 = (int)&DAT_006dace0;
-                sprintf(f.text, f.cache1, FUN_004087b0((int)*(short *)(f.loop * 0x606 + 0x22 + DAT_00638ba8)));
+                sprintf(f.text, f.cache1, FUN_004087b0((int)cars[f.loop].driver));
                 *(unsigned short *)(&DAT_00651250 + f.loop * 0xe) =
-                    *(unsigned short *)(f.loop * 0x606 + 0x22 + DAT_00638ba8);
+                    cars[f.loop].driver;
                 *(unsigned short *)(&DAT_00651252 + f.loop * 0xe) =
-                    *(unsigned short *)(f.loop * 0x606 + 0x24 + DAT_00638ba8);
+                    cars[f.loop].team;
                 *(unsigned short *)(&DAT_00651254 + f.loop * 0xe) =
-                    (unsigned short)*(unsigned char *)(f.loop * 0x606 + 0x21 + DAT_00638ba8);
-                FUN_004b4010(0x40, 0, 1, (int)(char)(&DAT_006adb20)
-                    [*(short *)(f.loop * 0x606 + 0x22 + DAT_00638ba8) * 0xae]
+                    (unsigned short)cars[f.loop].lap;
+                FUN_004b4010(0x40, 0, 1, (int)(char)drivers[cars[f.loop].driver].id
                     , 0, 0, 0);
             }
             else if (DAT_0066dc37 == 4) {
                 DAT_0054dfb0 = 1;
                 DAT_0054e134 = f.loop;
                 (&DAT_00645de0)[f.loop] = 1;
-                *(unsigned short *)(f.loop * 0x606 + 6 + DAT_00638ba8) = 0x13;
+                cars[f.loop].state = 0x13;
                 f.counter = 0x82;
-                *(unsigned short *)(f.loop * 0x606 + 4 + DAT_00638ba8) = (&DAT_00638bb0)[f.counter];
+                cars[f.loop].track_position = (&DAT_00638bb0)[f.counter];
                 f.counter = f.counter + 1;
-                FUN_0049d850((int)*(short *)(f.loop * 0x606 + DAT_00638ba8),
-                    (int)*(short *)(f.loop * 0x606 + 2 + DAT_00638ba8), 8, 8);
+                FUN_0049d850((int)cars[f.loop].x,
+                    (int)cars[f.loop].y, 8, 8);
                 FUN_0051f4e0(f.loop, 10);
                 LoadStringA(DAT_006f7348, 0x2346, &DAT_006dace0, 0xff);
                 f.cache2 = (int)&DAT_006dace0;
-                sprintf(f.text, f.cache2, FUN_004087b0((int)*(short *)(f.loop * 0x606 + 0x22 + DAT_00638ba8)));
+                sprintf(f.text, f.cache2, FUN_004087b0((int)cars[f.loop].driver));
             }
             FUN_0052e690(0xc, f.loop, 0xffffffff);
             if (DAT_0057b2ee != 0) {

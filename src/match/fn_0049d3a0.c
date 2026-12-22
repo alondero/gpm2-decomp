@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049d3a0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+#include "chassis.h"
+#include "team.h"
+
 extern char DAT_00645fca;
 extern unsigned char DAT_0066dc37;
-extern char DAT_0069eb3b[];
-extern char DAT_006b479a[];
 extern int FUN_00487130();
 extern int FUN_005126f0();
 extern int FUN_00527180();
@@ -32,9 +33,9 @@ int FUN_0049d3a0(int param_1, int param_2)
             }
         }
         if (param_2 != -1) {
-            if (*(unsigned char *)(DAT_0069eb3b + *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x24) * 0xe78) != 1) {
-                if (DAT_00645fca <= 1 && *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x21) >= 5) {
-                    *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x78) = 1;
+            if (teams[cars[param_2].team].control != 1) {
+                if (DAT_00645fca <= 1 && cars[param_2].lap >= 5) {
+                    cars[param_2].field_078 = 1;
                 }
             }
             else {
@@ -66,7 +67,7 @@ int FUN_0049d3a0(int param_1, int param_2)
         break;
     }
     if (param_2 != -1) {
-        _f.local_4 = *(short *)(DAT_006b479a + *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x26) * 0x90 + *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x24) * 0x1b0);
+        _f.local_4 = chassis[cars[param_2].team][cars[param_2].seat].tyre_pressure;
         if (_f.local_4 < -0x5a) {
             _f.local_4 = 0xb4;
         }

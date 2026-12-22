@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 extern int unused_0;
 extern unsigned int DAT_00638ba8;
@@ -31,8 +32,8 @@ void FUN_0050ffe0(void)
     dd = 0;
     for (aa = 0; aa < 0x27; aa = aa + 1) {
         ww[aa] = aa;
-        if ((*(unsigned char *)(aa * 0x606 + 0x514 + DAT_00638ba8) == 5) ||
-            (*(unsigned char *)(aa * 0x606 + 0x514 + DAT_00638ba8) == 25)) {
+        if ((cars[aa].status == 5) ||
+            (cars[aa].status == 25)) {
             kk = 1;
         }
         else {
@@ -50,7 +51,7 @@ void FUN_0050ffe0(void)
                 (int)(*(short *)(&DAT_0065125c + aa * 0xe) * 1) / 100 +
                 *(short *)(&DAT_00651258 + aa * 0xe) * 6000;
             gg[aa] =
-                gg[aa] + *(short *)(aa * 0x606 + 0xc + DAT_00638ba8) * 20000;
+                gg[aa] + cars[aa].position * 20000;
             pp[aa] = (int)*(short *)(&DAT_00651254 + aa * 0xe);
         }
     }
@@ -84,24 +85,24 @@ void FUN_0050ffe0(void)
         }
     }
     jj = ww[0];
-    *(unsigned short *)(jj * 0x606 + 0x4ea + DAT_00638ba8) = 2;
-    *(unsigned short *)(jj * 0x606 + 0x4ec + DAT_00638ba8) = 0;
-    *(unsigned short *)(jj * 0x606 + 0x4ee + DAT_00638ba8) = 0;
-    *(unsigned short *)(jj * 0x606 + 0x4f0 + DAT_00638ba8) = 0;
+    cars[jj].race_hours = 2;
+    cars[jj].race_minutes = 0;
+    cars[jj].race_seconds = 0;
+    cars[jj].race_fraction = 0;
     for (aa = 0; aa < dd; aa = aa + 1) {
         nn = ww[aa];
         if ((aa != 0) &&
-            (*(unsigned char *)((nn + 0) * 0x606 + 0x21 + DAT_00638ba8) ==
-            *(unsigned char *)(jj * 0x606 + 0x21 + DAT_00638ba8))) {
-            *(unsigned short *)(nn * 0x606 + 0x4ea + DAT_00638ba8) = 2;
-            *(unsigned short *)(nn * 0x606 + 0x4ec + DAT_00638ba8) = 0;
-            *(unsigned short *)(nn * 0x606 + 0x4ee + DAT_00638ba8) = 0;
-            *(unsigned short *)(nn * 0x606 + 0x4f0 + DAT_00638ba8) = 0;
+            (cars[nn].lap ==
+            cars[jj].lap)) {
+            cars[nn].race_hours = 2;
+            cars[nn].race_minutes = 0;
+            cars[nn].race_seconds = 0;
+            cars[nn].race_fraction = 0;
         }
-        FUN_00522ca0(&DAT_0069cbb0, nn, (int)*(short *)(nn * 0x606 + 0x4ea + DAT_00638ba8),
-            (int)*(short *)(nn * 0x606 + 0x4ec + DAT_00638ba8),
-            (int)*(short *)(nn * 0x606 + 0x4ee + DAT_00638ba8),
-            (int)*(short *)(nn * 0x606 + 0x4f0 + DAT_00638ba8),
-            *(unsigned char *)(nn * 0x606 + 0x21 + DAT_00638ba8));
+        FUN_00522ca0(&DAT_0069cbb0, nn, (int)cars[nn].race_hours,
+            (int)cars[nn].race_minutes,
+            (int)cars[nn].race_seconds,
+            (int)cars[nn].race_fraction,
+            cars[nn].lap);
     }
 }

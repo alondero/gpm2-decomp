@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043fca0.
 
+#include "driver.h"
+
 extern char DAT_0043fe10[];
 extern char DAT_0043ffc0[];
 extern int DAT_0069c998;
 extern int DAT_0069c9a0;
 extern int DAT_0069cba8;
-extern char DAT_006adb89[];
 extern int DAT_006be744;
 extern char DAT_006dace0[];
 extern int DAT_006e8eec;
@@ -40,7 +41,7 @@ void FUN_0043fca0(void)
     LoadStringA(DAT_006f7348, 0x11b2, (int)DAT_006dace0, 0xff);
     _f.local_74 = (int)DAT_006dace0;
     sprintf((int)_f.local_64, _f.local_74, FUN_004087b0(DAT_0069c998));
-    DAT_0069cba8 = *(unsigned char *)(DAT_006adb89 + DAT_0069c998 * 0xae);
+    DAT_0069cba8 = drivers[DAT_0069c998].country;
     DAT_0069c9a0 = DAT_0069cba8;
     FUN_00405b30((int)_f.local_64, 0x1a8, 0x180, 8, (int)DAT_0043fe10, (int)DAT_0043ffc0);
     DAT_0071508c |= 0x20;

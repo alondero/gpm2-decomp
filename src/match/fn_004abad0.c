@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004abad0.
 
-extern int DAT_00638ba8;
-extern unsigned char DAT_006adb20;
+#include "car.h"
+#include "driver.h"
+
 int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int rand();
 
@@ -21,8 +22,8 @@ void FUN_004abad0(void)
     f.table_count = 0;
     f.other_count = 0;
     for (f.index = 0; f.index < 0x27; f.index++) {
-        if ((*(unsigned char *)(f.index * 0x606 + 0x514 + DAT_00638ba8) == '') ||
-            (*(unsigned char *)(f.index * 0x606 + 0x514 + DAT_00638ba8) == '')) {
+        if ((cars[f.index].status == 5) ||
+            (cars[f.index].status == 25)) {
             f.valid = 1;
         }
         else {
@@ -32,9 +33,9 @@ void FUN_004abad0(void)
             goto scan_bottom;
         }
         f.active_count++;
-        if (*(short *)(f.index * 0x606 + 6 + DAT_00638ba8) == 0x82) {
+        if (cars[f.index].state == 0x82) {
             f.table[f.table_count] =
-                (int)(char)(&DAT_006adb20)[*(short *)(f.index * 0x606 + 0x22 + DAT_00638ba8) * 0xae];
+                (int)(char)drivers[cars[f.index].driver].id;
             f.table_count++;
         }
         else {

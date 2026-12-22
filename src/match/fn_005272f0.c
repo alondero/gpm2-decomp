@@ -9,12 +9,12 @@
 #undef memcpy
 #undef strcpy
 #undef strlen
+#include "car.h"
 
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ea;
 extern int DAT_0057b2ee;
 extern int DAT_0058abe0;
-extern int DAT_00638ba8;
 extern char DAT_00661140;
 extern char DAT_0066d270;
 extern int DAT_0066d3ac;
@@ -54,7 +54,7 @@ void FUN_005272f0(void)
                 f.local_228 = 0;
                 f.local_220 = (unsigned char)f.local_8;
                 for (f.local_224 = 0; f.local_224 < (int)(unsigned int)f.local_220; f.local_224 = f.local_224 + 1) {
-                    if (*(short *)(*(int *)(&DAT_0066d270 + f.local_224 * 0xc) * 0x606 + 0x24 + DAT_00638ba8) ==
+                    if (cars[*(int *)(&DAT_0066d270 + f.local_224 * 0xc)].team ==
                         f.local_c) {
                         memcpy(f.local_10, &DAT_0066d270 + f.local_224 * 0xc, f.local_14);
                         f.local_10 = f.local_10 + f.local_14;

@@ -5,9 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
-extern unsigned char DAT_0069eb66;
-extern unsigned char DAT_0069eb6c;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -28,7 +27,7 @@ void FUN_00462a80(void)
 
     local_8 = (short)DAT_00716120 + 1;
     FUN_0040bd30(0x43);
-    if (*(unsigned short *)(&DAT_0069eb66 + DAT_006dc7e0 * 0xe78) < DAT_00716120) {
+    if (teams[DAT_006dc7e0].chassis_year < DAT_00716120) {
         local_8 = local_8 - 1;
     }
     DAT_006dd4f8 = 0xdc;
@@ -44,8 +43,8 @@ void FUN_00462a80(void)
     LoadStringA(DAT_006f7348, 0x1d81, &DAT_006dace0, 0xff);
     cc = (int)&DAT_006dace0;
     sprintf(local_6c, cc, local_8,
-        ((int)(unsigned char)(&DAT_0069eb6c)[DAT_006dc7e0 * 0xe78] < 100 ? (int)(unsigned char)(&DAT_0069eb6c)[DAT_006dc7e0 * 0xe78] : 100) > 0 ?
-        ((int)(unsigned char)(&DAT_0069eb6c)[DAT_006dc7e0 * 0xe78] < 100 ? (int)(unsigned char)(&DAT_0069eb6c)[DAT_006dc7e0 * 0xe78] : 100) : 0);
+        ((int)teams[DAT_006dc7e0].chassis_percent < 100 ? (int)teams[DAT_006dc7e0].chassis_percent : 100) > 0 ?
+        ((int)teams[DAT_006dc7e0].chassis_percent < 100 ? (int)teams[DAT_006dc7e0].chassis_percent : 100) : 0);
     FUN_004039a0(local_6c, 0x14, 0x92, 0);
     FUN_00462c10(0);
 }

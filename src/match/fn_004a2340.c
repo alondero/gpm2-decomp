@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 extern int unused_0;
 extern int DAT_00638ba8;
@@ -61,65 +62,65 @@ void FUN_004a2340(void)
     s.text1 = (int)&DAT_006dace0;
     if (MessageBoxA(DAT_006e932c, s.text1, &DAT_00718a4c, 4) == 6) {
         for (; (int)s.local_10 < 0x1a; s.local_10 = s.local_10 + 1) {
-            *(short *)(s.local_10 * 0x606 + 4 + DAT_00638ba8) = DAT_0066d3b4 - ((int)s.local_10 * 0xc + 2);
-            *(short *)(s.local_10 * 0x606 + DAT_00638ba8) =
-                (&DAT_00678a00)[*(short *)(s.local_10 * 0x606 + 4 + DAT_00638ba8)] - 4;
-            *(short *)(s.local_10 * 0x606 + 2 + DAT_00638ba8) =
-                *(short *)(&DAT_00678a02 + *(short *)(s.local_10 * 0x606 + 4 + DAT_00638ba8) * 2) - 0xd;
-            *(unsigned short *)(s.local_10 * 0x606 + 10 + DAT_00638ba8) = 4;
+            cars[s.local_10].track_position = DAT_0066d3b4 - ((int)s.local_10 * 0xc + 2);
+            cars[s.local_10].x =
+                (&DAT_00678a00)[cars[s.local_10].track_position] - 4;
+            cars[s.local_10].y =
+                *(short *)(&DAT_00678a02 + cars[s.local_10].track_position * 2) - 0xd;
+            cars[s.local_10].heading = 4;
             if ((s.local_10 & 1) != 0) {
-                *(unsigned short *)(s.local_10 * 0x606 + 0x62 + DAT_00638ba8) = 4;
-                *(unsigned short *)(s.local_10 * 0x606 + 0x66 + DAT_00638ba8) = 4;
+                cars[s.local_10].lane_offset = 4;
+                cars[s.local_10].lane_target = 4;
             }
             else {
-                *(unsigned short *)(s.local_10 * 0x606 + 0x62 + DAT_00638ba8) = 0xfffc;
-                *(unsigned short *)(s.local_10 * 0x606 + 0x66 + DAT_00638ba8) = 0xfffc;
+                cars[s.local_10].lane_offset = 0xfffc;
+                cars[s.local_10].lane_target = 0xfffc;
             }
-            s.result = FUN_004a1b80(s.local_10, (int)*(short *)(s.local_10 * 0x606 + 0x66 + DAT_00638ba8));
-            *(unsigned short *)(s.local_10 * 0x606 + DAT_00638ba8) = ((unsigned short *)&s.result)[0];
-            *(unsigned short *)(s.local_10 * 0x606 + 2 + DAT_00638ba8) = ((unsigned short *)&s.result)[1];
+            s.result = FUN_004a1b80(s.local_10, (int)cars[s.local_10].lane_target);
+            cars[s.local_10].x = ((unsigned short *)&s.result)[0];
+            cars[s.local_10].y = ((unsigned short *)&s.result)[1];
         }
     }
     else {
         s.local_8 = 0;
         for (; (int)s.local_10 < (int)DAT_0066d26a; s.local_10 = s.local_10 + 1) {
-            *(unsigned short *)(s.local_10 * 0x606 + 4 + DAT_00638ba8) =
+            cars[s.local_10].track_position =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + DAT_00638ba8) =
+            cars[s.local_10].x =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + 2 + DAT_00638ba8) =
+            cars[s.local_10].y =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + 10 + DAT_00638ba8) =
+            cars[s.local_10].heading =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + 0x66 + DAT_00638ba8) =
+            cars[s.local_10].lane_target =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + 0x62 + DAT_00638ba8) =
-                *(unsigned short *)(s.local_10 * 0x606 + 0x66 + DAT_00638ba8);
+            cars[s.local_10].lane_offset =
+                cars[s.local_10].lane_target;
         }
         s.local_8 = 0x82;
         for (; (int)s.local_10 < 3; s.local_10 = s.local_10 + 1) {
-            *(unsigned short *)(s.local_10 * 0x606 + 4 + DAT_00638ba8) =
+            cars[s.local_10].track_position =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + DAT_00638ba8) =
+            cars[s.local_10].x =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + 2 + DAT_00638ba8) =
+            cars[s.local_10].y =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + 10 + DAT_00638ba8) =
+            cars[s.local_10].heading =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + 0x66 + DAT_00638ba8) =
+            cars[s.local_10].lane_target =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
-            *(unsigned short *)(s.local_10 * 0x606 + 0x62 + DAT_00638ba8) =
-                *(unsigned short *)(s.local_10 * 0x606 + 0x66 + DAT_00638ba8);
+            cars[s.local_10].lane_offset =
+                cars[s.local_10].lane_target;
         }
     }
     DAT_0066d26a = 0x27;

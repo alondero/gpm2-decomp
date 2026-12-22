@@ -1,9 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00495850.
 
-extern int DAT_00638ba8;
+#include "car.h"
+#include "chassis.h"
+#include "team.h"
+
 extern unsigned char DAT_0066dc37;
-extern char DAT_0069f050[];
 extern char DAT_006b4794[];
 extern int FUN_004a1f20();
 
@@ -21,20 +23,20 @@ int FUN_00495850(int param_1, int param_2)
         if ((local_4_l & 1 << (char)local_c_g) != 0) {
             switch (local_c_g) {
             case 2:
-                local_8 += *(unsigned char *)(DAT_0069f050 + local_c_g + param_1 * 0xe78) / 0xa + 4;
+                local_8 += teams[param_1].line_progress[local_c_g] / 0xa + 4;
                 break;
             case 5:
                 if ((local_4_l & 0x40) == 0) {
-                    local_8 += *(unsigned char *)(DAT_0069f050 + local_c_g + param_1 * 0xe78) / 0xa;
+                    local_8 += teams[param_1].line_progress[local_c_g] / 0xa;
                 }
                 break;
             case 6:
-                local_8 += *(unsigned char *)(DAT_0069f050 + local_c_g + param_1 * 0xe78) / 0xa + 2;
+                local_8 += teams[param_1].line_progress[local_c_g] / 0xa + 2;
                 break;
             case 1:
                 local_10_f = FUN_004a1f20(local_10_f, param_1);
-                if (DAT_0066dc37 == 5 && *(short *)(local_10_f * 0x606 + DAT_00638ba8 + 0x1a) == 1) {
-                    local_8 += *(unsigned char *)(DAT_0069f050 + local_c_g + param_1 * 0xe78) / 0xa;
+                if (DAT_0066dc37 == 5 && cars[local_10_f].laps_since_pit == 1) {
+                    local_8 += teams[param_1].line_progress[local_c_g] / 0xa;
                 }
                 break;
             }

@@ -5,10 +5,10 @@
 #define qsort qsort_hidden
 #include <windows.h>
 #undef qsort
+#include "team.h"
 
 extern short DAT_00645d02;
 extern int DAT_0069c994;
-extern char DAT_0069eb50;
 extern int DAT_006dc704;
 extern short DAT_006dc7e0;
 extern char DAT_006dfa30;
@@ -45,8 +45,8 @@ void FUN_004f2070(void)
     }
     qsort(&local_2c, 5, 6, FUN_00511610);
     DAT_0069c994 = (int)DAT_006dc7e0;
-    if (5 < (unsigned char)(&DAT_0069eb50)[DAT_0069c994 * 0xe78]) {
-        (&DAT_0069eb50)[DAT_0069c994 * 0xe78] = 5;
+    if (5 < teams[DAT_0069c994].security_adviser) {
+        teams[DAT_0069c994].security_adviser = 5;
     }
     DAT_006dc704 = DAT_006e8ed0;
     FUN_00403340(s_okadvice_edy_0071b2c4, DAT_006dc704, 0x2940);

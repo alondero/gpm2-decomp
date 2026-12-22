@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c95b0.
 
+#include "chassis.h"
+
 extern char DAT_0069ced4[];
 extern char DAT_006b4780[];
 extern char DAT_00715f80[];
@@ -71,8 +73,8 @@ void FUN_004c95b0(void)
             FUN_00456dc0(_f.local_24, 0, _f.local_20, _f.local_8, 1);
         }
         FUN_004c9870(_f.local_24, 0);
-        memcpy((int)(DAT_006b4780 + _f.local_24 * 0x1b0 + 0x90), (int)(DAT_006b4780 + _f.local_24 * 0x1b0), 0x90);
-        memcpy((int)(DAT_006b4780 + _f.local_24 * 0x1b0 + 0x120), (int)(DAT_006b4780 + _f.local_24 * 0x1b0), 0x90);
+        memcpy((int)(chassis[_f.local_24][1].part), (int)(chassis[_f.local_24]), 0x90);
+        memcpy((int)(chassis[_f.local_24][2].part), (int)(chassis[_f.local_24]), 0x90);
         FUN_004d1c00(_f.local_24, 0);
         FUN_004d1c00(_f.local_24, 1);
         FUN_004d1c00(_f.local_24, 2);

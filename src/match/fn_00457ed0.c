@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00457ed0.
 
+#include "chassis.h"
+
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_006b4796[];
-extern char DAT_006b4798[];
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -87,10 +87,10 @@ void FUN_00457ed0(int param_1, int param_2)
             FUN_0049d850(_f.local_14 - 2, 0x1a, 0x89, _f.local_10);
         }
     }
-    *(double *)_f.local_4c = (double)*(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_4c = (double)*(short *)(&chassis[DAT_0069c994][DAT_0069c998].front_wing) * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_4c = cos(*(int *)_f.local_4c, _f.local_48);
     *(double *)_f.local_4c = *(double *)_f.local_4c * DAT_00714070;
-    *(double *)_f.local_58 = (double)*(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_58 = (double)*(short *)(&chassis[DAT_0069c994][DAT_0069c998].front_wing) * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_58 = -sin(*(int *)_f.local_58, _f.local_54);
     if ((*(double *)_f.local_58 = *(double *)_f.local_58 * DAT_00714070) == DAT_00714078) {
         *(int *)_f.local_58 = 0;
@@ -100,17 +100,17 @@ void FUN_00457ed0(int param_1, int param_2)
         *(int *)_f.local_4c = 0;
         _f.local_48 = -0x40100000;
     }
-    if (*(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) != 0) {
+    if (chassis[DAT_0069c994][DAT_0069c998].front_wing != 0) {
         Pie(DAT_006f7380, _f.local_14 - 0x3c, _f.local_10 - 0x3c, _f.local_14 + 0x3c, _f.local_10 + 0x3c, _f.local_14 + 0x3c, _f.local_10, _f.local_14 + (int)*(double *)_f.local_4c, _f.local_10 + (int)*(double *)_f.local_58);
     }
     else {
         MoveToEx(DAT_006f7380, _f.local_14, _f.local_10, 0);
         LineTo(DAT_006f7380, _f.local_14 + 0x3c, _f.local_10);
     }
-    *(double *)_f.local_4c = (double)*(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_4c = (double)*(short *)(&chassis[DAT_0069c994][DAT_0069c998].rear_wing) * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_4c = cos(*(int *)_f.local_4c, _f.local_48);
     *(double *)_f.local_4c = *(double *)_f.local_4c * DAT_00714070;
-    *(double *)_f.local_58 = (double)*(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_58 = (double)*(short *)(&chassis[DAT_0069c994][DAT_0069c998].rear_wing) * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_58 = -sin(*(int *)_f.local_58, _f.local_54);
     *(double *)_f.local_58 = *(double *)_f.local_58 * DAT_00714070;
     if (*(double *)_f.local_4c <= DAT_00714088) {
@@ -121,7 +121,7 @@ void FUN_00457ed0(int param_1, int param_2)
         *(int *)_f.local_58 = 0;
         _f.local_54 = -0x40100000;
     }
-    if (*(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) != 0) {
+    if (chassis[DAT_0069c994][DAT_0069c998].rear_wing != 0) {
         Pie(DAT_006f7380, _f.local_44 - 0x3c, _f.local_10 - 0x3c, _f.local_44 + 0x3c, _f.local_10 + 0x3c, _f.local_44 + 0x3c, _f.local_10, _f.local_44 + (int)*(double *)_f.local_4c, _f.local_10 + (int)*(double *)_f.local_58);
     }
     else {
@@ -141,7 +141,7 @@ void FUN_00457ed0(int param_1, int param_2)
     }
     LoadStringA(DAT_006f7348, 0x1a1b, (int)DAT_006dace0, 0xff);
     _f.local_68 = (int)DAT_006dace0;
-    sprintf((int)_f.local_40, _f.local_68, *(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90));
+    sprintf((int)_f.local_40, _f.local_68, chassis[DAT_0069c994][DAT_0069c998].front_wing);
     if (param_1 == 4) {
         _f.local_5c = 0x96;
         _f.local_60 = 0x147;
@@ -158,7 +158,7 @@ void FUN_00457ed0(int param_1, int param_2)
         FUN_004039a0((int)_f.local_40, _f.local_14, (int)*(double *)_f.local_58, 0);
         LoadStringA(DAT_006f7348, 0x1a1c, (int)DAT_006dace0, 0xff);
         _f.local_74 = (int)DAT_006dace0;
-        sprintf((int)_f.local_40, _f.local_74, *(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90));
+        sprintf((int)_f.local_40, _f.local_74, chassis[DAT_0069c994][DAT_0069c998].rear_wing);
         DAT_006dd4f8 = 0xb;
         FUN_004039a0((int)_f.local_40, _f.local_44, (int)*(double *)_f.local_58, 0);
     }

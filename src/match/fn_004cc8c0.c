@@ -7,16 +7,14 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "driver.h"
+#include "team.h"
 
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ea;
 extern int DAT_0057b2ee;
 extern unsigned char DAT_0069cf0c;
 extern short DAT_0069eb24;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_006adb20;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb8e;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006e8a00;
 extern unsigned int DAT_006e932c;
@@ -52,23 +50,23 @@ void FUN_004cc8c0(int param_1, int param_2)
     for (f.row = param_1; f.row <= param_2; f.row = f.row + 1) {
         f.count = 0;
         f.out = f.values;
-        if ((&DAT_0069eb3b)[f.row * 0xe78] != 2) {
+        if (teams[f.row].control != 2) {
             for (f.session = 0; f.session < 3; f.session = f.session + 1) {
                 if ((FUN_004417d0(f.row, f.session) == 0) &&
-                    (((&DAT_0069eb3b)[f.row * 0xe78] == 0 || (f.session < 2)))) {
+                    ((teams[f.row].control == 0 || (f.session < 2)))) {
                     f.slot = 0;
-                    while ((((&DAT_006adb8e)[f.slot * 0xae] != 0 ||
-                        ((&DAT_006adb21)[f.slot * 0xae] != 14)) && (f.slot < 0x4e))) {
+                    while (((drivers[f.slot].retired != 0 ||
+                        (drivers[f.slot].team != 14)) && (f.slot < 0x4e))) {
                         f.slot = f.slot + 1;
                     }
                     if (f.slot >= 0x4e) {
                         f.slot = (int)(char)FUN_00427580(0xffffffff, f.slot);
                     }
                     else {
-                        f.record = &DAT_006adb20 + f.slot * 0xae;
+                        f.record = &drivers[f.slot];
                     }
                     f.durability = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)DAT_0069cf0c - (int)DAT_0069eb24);
-                    if ((&DAT_0069eb3b)[f.row * 0xe78] == 1) {
+                    if (teams[f.row].control == 1) {
                         f.durability = 1;
                     }
                     else {
@@ -86,7 +84,7 @@ void FUN_004cc8c0(int param_1, int param_2)
                     f.record[2] = (unsigned char)f.session;
                     f.record[9] = (unsigned char)f.durability;
                     f.record[8] = f.record[9];
-                    if ((&DAT_0069eb3b)[f.row * 0xe78] == 1) {
+                    if (teams[f.row].control == 1) {
                         LoadStringA(DAT_006f7348, f.session + 0x134, &DAT_006e8a00, 0xff);
                         f.name_string = (int)&DAT_006e8a00;
                         LoadStringA(DAT_006f7348, 0x23a0, &DAT_006dace0, 0xff);

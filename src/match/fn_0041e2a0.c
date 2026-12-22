@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern char DAT_0069d241;
 extern char DAT_0069d244;
@@ -12,7 +13,6 @@ extern char DAT_0069d256;
 extern char DAT_0069d25a;
 extern char DAT_0069d25e;
 extern char DAT_0069d268;
-extern char DAT_0069ed00;
 extern char DAT_006ac4e4;
 extern char DAT_006ac4e8;
 extern char DAT_006ac4f4;
@@ -109,14 +109,14 @@ void FUN_0041e2a0(void)
                     f.value = *(int *)(&DAT_0069d244 + f.inner * 0x4e);
                     *(unsigned int *)(&DAT_0069d256 + f.inner * 0x4e) =
                         ((unsigned int)(unsigned char)(&DAT_0069d254)[f.inner * 0x4e] *
-                        *(int *)(&DAT_0069ed00 + f.tyre * 0xe78)) / 100;
+                        teams[f.tyre].sponsor_income) / 100;
                     f.value2 = *(int *)(&DAT_0069d256 + f.inner * 0x4e);
                 }
                 else if (f.tyre < 0xd) {
                     f.value = *(int *)(&DAT_0069d248 + f.inner * 0x4e);
                     *(unsigned int *)(&DAT_0069d25a + f.inner * 0x4e) =
                         ((unsigned int)(unsigned char)(&DAT_0069d254)[f.inner * 0x4e] *
-                        *(int *)(&DAT_0069ed00 + f.tyre * 0xe78)) / 100;
+                        teams[f.tyre].sponsor_income) / 100;
                     f.value2 = *(int *)(&DAT_0069d25a + f.inner * 0x4e);
                 }
             default:

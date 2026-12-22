@@ -5,8 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "driver.h"
 
-extern unsigned char DAT_006adb20;
 extern unsigned int DAT_006b7580;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
@@ -43,7 +43,7 @@ void FUN_0042a680(int param_1)
     f.row = 0;
     FUN_0044af20(0x24, 0x143, 0x108, 0x5f, 0);
     f.row = *(int *)(&DAT_006e574c + DAT_006b7580 * 0x40);
-    f.base = f.row * 0xae + (int)&DAT_006adb20;
+    f.base = (int)&drivers[f.row];
     DAT_006dd4f8 = 0xdc;
     LoadStringA(DAT_006f7348, 0x268a, &DAT_006dace0, 0xff);
     f.cache1 = (int)&DAT_006dace0;

@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c34b0.
 
+#include "team.h"
+
 extern short DAT_0069ced0;
 extern char DAT_0069ced4[];
 extern char DAT_0069cee7[];
@@ -98,7 +100,7 @@ void FUN_004c34b0(void)
         }
     }
     for (local_c_g = 0; local_c_g < 9 && local_4_l > 0; local_c_g++) {
-        if (*(unsigned char *)(DAT_0069f050 + local_c_g + local_8 * 0xe78) >= 0x14 && (1 << local_c_g & (DAT_0069cefc + 0)) == 0) {
+        if (teams[local_8].line_progress[local_c_g] >= 0x14 && (1 << local_c_g & (DAT_0069cefc + 0)) == 0) {
             DAT_0069cefe = (DAT_0069cefe + 0) ^ 1 << local_c_g;
             local_4_l--;
             break;
@@ -106,13 +108,13 @@ void FUN_004c34b0(void)
     }
     for (local_c_g = 0xf; local_c_g >= 0; local_c_g--) {
         local_8 = FUN_004c3bb0(local_c_g);
-        if (*(unsigned char *)(DAT_0069eb3b + local_8 * 0xe78) != 2) {
+        if (teams[local_8].control != 2) {
             break;
         }
     }
     local_4_l = rand() * 2 / 0x7fff + 1;
     for (local_c_g = 0; local_c_g < 9 && local_4_l > 0; local_c_g++) {
-        if (*(unsigned char *)(DAT_0069f050 + local_c_g + local_8 * 0xe78) >= 0xa && (FUN_004c3a00(local_c_g) == 0 || (1 << local_c_g & (DAT_0069cefc + 0)) != 0) && ((1 << local_c_g & (DAT_0069cefe + 0)) != 0 || (1 << local_c_g & (DAT_0069cefc + 0)) != 0)) {
+        if (teams[local_8].line_progress[local_c_g] >= 0xa && (FUN_004c3a00(local_c_g) == 0 || (1 << local_c_g & (DAT_0069cefc + 0)) != 0) && ((1 << local_c_g & (DAT_0069cefe + 0)) != 0 || (1 << local_c_g & (DAT_0069cefc + 0)) != 0)) {
             DAT_0069cefe = (DAT_0069cefe + 0) & ~(1 << local_c_g);
             local_4_l--;
             break;

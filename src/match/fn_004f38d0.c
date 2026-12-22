@@ -1,13 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f38d0.
 
+#include "team.h"
+
 extern int DAT_0069c994;
 extern char DAT_0069c998[];
-extern char DAT_0069eb3c[];
-extern char DAT_0069eb3e[];
-extern char DAT_0069eb3f[];
-extern char DAT_0069eb40[];
-extern char DAT_0069f968[];
 extern char DAT_006bec10[];
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
@@ -55,21 +52,21 @@ void FUN_004f38d0(void)
     _f.local_13c = atoi((int)(DAT_006dd500 + 0xc8));
     _f.local_c = FUN_004f07e0(DAT_006dc7e0, *(int *)DAT_0069c998, _f.local_13c);
     if (_f.local_c != 0) {
-        if (*(unsigned char *)(DAT_0069eb3c + DAT_006dc7e0 * 0xe78) != 5) {
-            _f.local_8 = *(unsigned char *)(DAT_0069eb3f + DAT_0069c994 * 0xe78) * *(int *)(DAT_0069eb40 + DAT_0069c994 * 0xe78);
+        if (teams[DAT_006dc7e0].tyre_supplier != 5) {
+            _f.local_8 = teams[DAT_0069c994].tyre_races_left * teams[DAT_0069c994].tyre_cost;
         }
         _f.local_4 = FUN_004f0f30(*(int *)DAT_0069c998, _f.local_13c);
         _f.local_140 = atol((int)(DAT_006dd500 + 0xfa));
         LoadStringA(DAT_006f7348, 0x270d, (int)DAT_006dace0, 0xff);
         _f.local_144 = (int)DAT_006dace0;
         sprintf((int)_f.local_138, _f.local_144, _f.local_13c, FUN_004a6370(_f.local_140));
-        if (*(unsigned char *)(DAT_0069eb3c + DAT_006dc7e0 * 0xe78) != 5 && _f.local_8 != 0 && *(unsigned char *)(DAT_0069eb3f + DAT_006dc7e0 * 0xe78) > 0) {
+        if (teams[DAT_006dc7e0].tyre_supplier != 5 && _f.local_8 != 0 && teams[DAT_006dc7e0].tyre_races_left > 0) {
             strcat((int)_f.local_138, (int)DAT_0071b304);
             LoadStringA(DAT_006f7348, 0x2711, (int)DAT_006dace0, 0xff);
             _f.local_148 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_138, 0), _f.local_148, FUN_004a6370(_f.local_8), (int)(DAT_006bec10 + *(unsigned char *)(DAT_0069eb3c + DAT_0069c994 * 0xe78) * 0x24));
+            sprintf(strchr((int)_f.local_138, 0), _f.local_148, FUN_004a6370(_f.local_8), (int)(DAT_006bec10 + teams[DAT_0069c994].tyre_supplier * 0x24));
         }
-        _f.local_4 = FUN_004f1dc0(_f.local_4, *(short *)(DAT_0069f968 + DAT_006dc7e0 * 0xe78), 0x64);
+        _f.local_4 = FUN_004f1dc0(_f.local_4, teams[DAT_006dc7e0].tyre_haggle, 0x64);
         if ((unsigned int)_f.local_140 >= _f.local_4) {
             LoadStringA(DAT_006f7348, 0x2221, (int)DAT_006e8a00, 0xff);
             _f.local_14c = (int)DAT_006e8a00;
@@ -77,11 +74,11 @@ void FUN_004f38d0(void)
                 if (_f.local_8 != 0) {
                     FUN_00407a50(DAT_006dc7e0, -_f.local_8);
                 }
-                *(char *)(DAT_0069eb3e + DAT_006dc7e0 * 0xe78) = (char)_f.local_13c;
-                *(char *)(DAT_0069eb3f + DAT_006dc7e0 * 0xe78) = *(char *)(DAT_0069eb3e + DAT_006dc7e0 * 0xe78);
-                *(char *)(DAT_0069eb3c + DAT_006dc7e0 * 0xe78) = *(char *)DAT_0069c998;
-                *(int *)(DAT_0069eb40 + DAT_006dc7e0 * 0xe78) = _f.local_140;
-                FUN_004de2e0(DAT_006dc7e0, 0, 0xe, 2, *(unsigned char *)(DAT_0069eb3c + DAT_006dc7e0 * 0xe78), -1);
+                teams[DAT_006dc7e0].tyre_races = (char)_f.local_13c;
+                teams[DAT_006dc7e0].tyre_races_left = teams[DAT_006dc7e0].tyre_races;
+                teams[DAT_006dc7e0].tyre_supplier = *(char *)DAT_0069c998;
+                teams[DAT_006dc7e0].tyre_cost = _f.local_140;
+                FUN_004de2e0(DAT_006dc7e0, 0, 0xe, 2, teams[DAT_006dc7e0].tyre_supplier, -1);
                 FUN_00504890(DAT_006dc7e0, 1, *(int *)DAT_0069c998, _f.local_13c);
                 FUN_00406e20(0);
                 FUN_0044ead0(0);

@@ -1,7 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00522750.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
+extern int unused_0;
+extern int unused_1;
 struct block_12 { char bytes[12]; };
 extern int FUN_004c3230();
 extern int FUN_00522490();
@@ -35,7 +38,7 @@ int FUN_00522750(int param_1, int param_2, int param_3)
     }
     else {
         _f.local_4 = FUN_00522490(param_3);
-        if (_f.local_1c == -1 || (_f.local_4 < _f.local_1c && *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x21) == *(unsigned char *)(param_3 * 0x606 + DAT_00638ba8 + 0x21)) || (_f.local_4 > _f.local_1c && *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x21) - 1 == *(unsigned char *)(param_3 * 0x606 + DAT_00638ba8 + 0x21)) || *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x21) - 1 > *(unsigned char *)(param_3 * 0x606 + DAT_00638ba8 + 0x21)) {
+        if (_f.local_1c == -1 || (_f.local_4 < _f.local_1c && cars[param_2].lap == cars[param_3].lap) || (_f.local_4 > _f.local_1c && cars[param_2].lap - 1 == cars[param_3].lap) || cars[param_2].lap - 1 > cars[param_3].lap) {
             _f.local_18 = 0xffff;
         }
         else {

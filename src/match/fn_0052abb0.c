@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052abb0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
 extern char DAT_0066e540[];
 extern char DAT_0066e544[];
 extern char DAT_0066e546[];
@@ -104,7 +105,7 @@ void FUN_0052abb0(void)
     DAT_006dd4f8 = 0xb;
     LoadStringA(DAT_006f7348, 0x2766, (int)DAT_006dace0, 0xff);
     _f.local_ac = (int)DAT_006dace0;
-    sprintf((int)_f.local_44, _f.local_ac, FUN_004087b0(*(short *)(_f.local_9c * 0x606 + DAT_00638ba8 + 0x22)));
+    sprintf((int)_f.local_44, _f.local_ac, FUN_004087b0(cars[_f.local_9c].driver));
     FUN_004039a0((int)_f.local_44, _f.local_10 - 0x12, 0x12, 4);
     LoadStringA(DAT_006f7348, 0x2764, (int)DAT_006dace0, 0xff);
     _f.local_b0 = (int)DAT_006dace0;
@@ -121,7 +122,7 @@ void FUN_0052abb0(void)
         _f.local_bc = (int)DAT_006dace0;
         FUN_004039a0(_f.local_bc, *(int *)((char *)&_f.local_10 + _f.local_94 * 4) + 0x19, 0x28, 0);
     }
-    for (_f.local_94 = 0; *(unsigned char *)(_f.local_9c * 0x606 + DAT_00638ba8 + 0x21) > _f.local_94; _f.local_94++) {
+    for (_f.local_94 = 0; cars[_f.local_9c].lap > _f.local_94; _f.local_94++) {
         if (*(unsigned char *)(_f.local_80 + 0xb) == 1 && FUN_004c3230(0, *(short *)(_f.local_80 + 4), *(short *)(_f.local_80 + 6), *(short *)(_f.local_80 + 8), 0, _f.local_5c, _f.local_5a, _f.local_58) != 0) {
             _f.local_54 = _f.local_94;
             *(struct block_12 *)&_f.local_60 = *(struct block_12 *)(_f.local_80);
@@ -133,7 +134,7 @@ void FUN_0052abb0(void)
     _f.local_6c = _f.local_98;
     _f.local_84 = *(int *)((char *)&_f.local_10 + _f.local_98 * 4);
     _f.local_88 = 0x39;
-    for (_f.local_94 = 1; *(unsigned char *)(_f.local_9c * 0x606 + DAT_00638ba8 + 0x21) > _f.local_94; _f.local_94++) {
+    for (_f.local_94 = 1; cars[_f.local_9c].lap > _f.local_94; _f.local_94++) {
         if (_f.local_94 != 0) {
             if (_f.local_54 == _f.local_94) {
                 DAT_006dd4f8 = 0xdc;
@@ -204,7 +205,7 @@ void FUN_0052abb0(void)
             }
         }
     }
-    if (*(unsigned char *)(_f.local_9c * 0x606 + DAT_00638ba8 + 0x21) <= 1) {
+    if (cars[_f.local_9c].lap <= 1) {
         _f.local_48 = 0;
         _f.local_4a = _f.local_48;
         _f.local_4c = _f.local_4a;

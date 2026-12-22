@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047a060.
 
+#include "team.h"
+
 extern unsigned char DAT_0067dc70;
-extern unsigned char DAT_0069ed20;
 extern unsigned char DAT_00717f90;
 extern unsigned char DAT_00717fe8;
 extern unsigned char DAT_00718040;
@@ -17,7 +18,7 @@ void FUN_0047a060(unsigned int param_1, int param_2, int param_3, unsigned int p
     int local_8;
 
     if (param_4 == 0xffffffff) {
-        local_8 = (unsigned int)(unsigned char)(&DAT_0069ed20)[param_1 * 0xe78 + param_3];
+        local_8 = (unsigned int)teams[param_1].sponsor[param_3];
     }
     else {
         local_8 = param_4;

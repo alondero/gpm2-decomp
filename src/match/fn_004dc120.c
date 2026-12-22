@@ -5,13 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_005beb92;
 extern unsigned char DAT_005beb96;
 extern unsigned char DAT_005beb9a;
 extern unsigned char DAT_005beb9e;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_0069eb31;
 extern unsigned char DAT_006b30e0;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
@@ -49,7 +49,7 @@ void FUN_004dc120(int param_1)
     f.row = 0x7c;
     LoadStringA(DAT_006f7348, 0xfe8, &DAT_006dace0, 0xff);
     f.cacheinitial = (int)&DAT_006dace0;
-    sprintf(f.text, f.cacheinitial, FUN_00477ad0((&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[param_1 * 0xe78]], f.temp1));
+    sprintf(f.text, f.cacheinitial, FUN_00477ad0((&PTR_s_Flavio_Briatore_0071d168)[teams[param_1].manager], f.temp1));
     FUN_004039a0(f.text, 0x78, f.row, 0);
     f.row = f.row + 0x10;
     switch (*(unsigned int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + param_1 * 0xb7c)) {

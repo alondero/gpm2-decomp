@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00454a30.
 
+#include "chassis.h"
+
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
@@ -91,7 +93,7 @@ void FUN_00454a30(int param_1, int param_2, int param_3)
             _f.local_68 = FUN_00456dc0(DAT_0069c994, DAT_0069c998, 0xd, 0, 2);
             strcpy((int)_f.local_4c, "extover2.edy");
         case 2:
-            if (*(unsigned char *)(DAT_006b4792 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) == 1) {
+            if (chassis[DAT_0069c994][DAT_0069c998].part[18] == 1) {
                 strcpy((int)_f.local_4c, "extovera.edy");
             }
             _f.local_58 = 0xf2;

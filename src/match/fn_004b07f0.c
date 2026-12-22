@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b07f0.
 
+#include "car.h"
+
 extern char DAT_0061b262[];
 extern char DAT_0061b26c[];
 extern char DAT_0061b26e[];
@@ -11,7 +13,6 @@ extern char DAT_00638a33[];
 extern char DAT_00638a40[];
 extern char DAT_00638b80[];
 extern char DAT_00638ba7[];
-extern int DAT_00638ba8;
 extern char DAT_00638bb0[];
 extern char DAT_00638cf0[];
 extern char DAT_00645d00[];
@@ -132,7 +133,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)&_f.local_8, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, DAT_00638ba8, _f.local_8 & 0xffff) == -1) {
+    if (_lwrite(param_1, (int)&cars[0], _f.local_8 & 0xffff) == -1) {
         return 0;
     }
     *(short *)&_f.local_8 = 0x55c;

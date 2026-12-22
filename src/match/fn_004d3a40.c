@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d3a40.
 
+#include "driver.h"
+#include "team.h"
+
 extern unsigned char DAT_00680f90;
 extern unsigned char DAT_00680f9c;
 extern unsigned char DAT_00680fa8;
@@ -28,19 +31,6 @@ extern unsigned char DAT_0069d278;
 extern unsigned char DAT_0069dc50;
 extern unsigned char DAT_0069e0f0;
 extern unsigned char DAT_0069e890;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb35;
-extern unsigned char DAT_0069eb39;
-extern unsigned char DAT_0069eb3a;
-extern unsigned char DAT_0069f132;
-extern unsigned char DAT_0069f136;
-extern unsigned char DAT_0069f2a0;
-extern unsigned char DAT_0069f2a5;
-extern unsigned char DAT_0069f2a7;
-extern unsigned char DAT_0069f4e0;
-extern unsigned char DAT_0069f4e4;
-extern unsigned char DAT_0069f4e8;
-extern unsigned char DAT_0069f4ec;
 extern unsigned char DAT_006ac4e1;
 extern unsigned char DAT_006ac4e4;
 extern unsigned char DAT_006ac4e8;
@@ -74,12 +64,6 @@ extern unsigned char DAT_006ad17a;
 extern unsigned char DAT_006ad17e;
 extern unsigned char DAT_006ad182;
 extern unsigned char DAT_006ad186;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb28;
-extern unsigned char DAT_006adb36;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
 extern unsigned char DAT_006b10e0;
 extern unsigned char DAT_006b1620;
 extern unsigned char DAT_006b30e0;
@@ -163,48 +147,48 @@ void FUN_004d3a40(void)
     switch(DAT_0069c998) {
     case 0:
         mm = mm + 0xf;
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c99c * 0xe78] * 0x14, 0x145,
+        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_0069c99c].name * 0x14, 0x145,
             mm, 0);
-        sprintf(pp, s_Times_Cheated__d_0071a2a8, (unsigned int)(unsigned char)(&DAT_0069f2a0)[DAT_0069c99c * 0xe78]);
+        sprintf(pp, s_Times_Cheated__d_0071a2a8, (unsigned int)teams[DAT_0069c99c].times_cheated);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
-        FUN_00477ad0(&DAT_0069e890 + (unsigned int)(unsigned char)(&DAT_0069eb35)[DAT_0069c99c * 0xe78] * 0x14, jj);
-        FUN_00477ad0(&DAT_0069e890 + (unsigned int)(unsigned char)(&DAT_0069eb39)[DAT_0069c99c * 0xe78] * 0x14, ww)
+        FUN_00477ad0(&DAT_0069e890 + (unsigned int)teams[DAT_0069c99c].engine * 0x14, jj);
+        FUN_00477ad0(&DAT_0069e890 + (unsigned int)teams[DAT_0069c99c].previous_engine * 0x14, ww)
             ;
-        FUN_00477ad0(&DAT_0069e890 + (unsigned int)(unsigned char)(&DAT_0069eb3a)[DAT_0069c99c * 0xe78] * 0x14, gg)
+        FUN_00477ad0(&DAT_0069e890 + (unsigned int)teams[DAT_0069c99c].older_engine * 0x14, gg)
             ;
         mm = mm + 0xf;
         FUN_004039a0(s_Engine__0071a2bc, 0x145, mm, 0);
-        sprintf(pp, s_curr__d__s__0071a2c4, (unsigned int)(unsigned char)(&DAT_0069eb35)[DAT_0069c99c * 0xe78],
+        sprintf(pp, s_curr__d__s__0071a2c4, (unsigned int)teams[DAT_0069c99c].engine,
             jj);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x163, mm, 0);
-        sprintf(pp, s___1___d__s__0071a2d0, (unsigned int)(unsigned char)(&DAT_0069eb39)[DAT_0069c99c * 0xe78],
+        sprintf(pp, s___1___d__s__0071a2d0, (unsigned int)teams[DAT_0069c99c].previous_engine,
             ww);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x163, mm, 0);
-        sprintf(pp, s___2___d__s__0071a2dc, (unsigned int)(unsigned char)(&DAT_0069eb3a)[DAT_0069c99c * 0xe78],
+        sprintf(pp, s___2___d__s__0071a2dc, (unsigned int)teams[DAT_0069c99c].older_engine,
             gg);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x163, mm, 0);
-        sprintf(pp, s_Team_morale__d_0071a2e8, (unsigned int)(unsigned char)(&DAT_0069f2a5)[DAT_0069c99c * 0xe78]);
+        sprintf(pp, s_Team_morale__d_0071a2e8, (unsigned int)teams[DAT_0069c99c].morale);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         sprintf(pp, s_Cash_in_bank__ld_0071a2f8,
-            *(unsigned int *)(&DAT_0069f4ec + DAT_0069c99c * 0xe78));
+            teams[DAT_0069c99c].cash);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         sprintf(pp, s_Loan_amount__ld_0071a30c,
-            *(unsigned int *)(&DAT_0069f4e0 + DAT_0069c99c * 0xe78));
+            teams[DAT_0069c99c].loan);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
-        sprintf(pp, s_Borrow__ld_0071a31c, *(unsigned int *)(&DAT_0069f4e4 + DAT_0069c99c * 0xe78));
+        sprintf(pp, s_Borrow__ld_0071a31c, teams[DAT_0069c99c].loan_borrow);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
-        sprintf(pp, s_Repay__ld_0071a328, *(unsigned int *)(&DAT_0069f4e8 + DAT_0069c99c * 0xe78));
+        sprintf(pp, s_Repay__ld_0071a328, teams[DAT_0069c99c].loan_repay);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
-        sprintf(pp, s_Successive_wins__d_0071a334, (unsigned int)(unsigned char)(&DAT_0069f2a7)[DAT_0069c99c * 0xe78]
+        sprintf(pp, s_Successive_wins__d_0071a334, (unsigned int)teams[DAT_0069c99c].successive_wins
             );
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
@@ -219,8 +203,8 @@ void FUN_004d3a40(void)
         FUN_004037b0((int)*(short *)(&DAT_006907f8 + DAT_0069c99c * 0x24), 400, mm, 0);
         FUN_004037b0((int)*(short *)(&DAT_00680fa8 + DAT_0069c99c * 0x24), 0x1ae, mm, 0);
         sprintf(pp, s_MU_points__Race____ld_R_D____ld_0071a354,
-            *(unsigned int *)(&DAT_0069f136 + DAT_0069c99c * 0xe78),
-            *(unsigned int *)(&DAT_0069f132 + DAT_0069c99c * 0xe78));
+            teams[DAT_0069c99c].mechanics.available,
+            teams[DAT_0069c99c].mechanics.output);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         break;
@@ -367,59 +351,59 @@ void FUN_004d3a40(void)
     case 5:
         mm = mm + 0xf;
         FUN_004039a0(&DAT_006b1620 + DAT_0069c99c * 0x15, 0x145, mm, 0);
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_006adb21)[DAT_0069c99c * 0xae] * 0x14, 500,
+        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)drivers[DAT_0069c99c].team * 0x14, 500,
             mm, 0);
         sprintf(pp, s_Salary__ld_for__d_races__0071a668,
-            *(unsigned int *)(&DAT_006adb24 + DAT_0069c99c * 0xae),
-            (unsigned int)(unsigned char)(&DAT_006adb28)[DAT_0069c99c * 0xae]);
+            drivers[DAT_0069c99c].salary,
+            (unsigned int)drivers[DAT_0069c99c].contract_races);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         sprintf(pp, s_Bonus__race___ld__Bonus_champ____0071a684,
-            *(unsigned int *)(&DAT_006adb38 + DAT_0069c99c * 0xae),
-            *(unsigned int *)(&DAT_006adb3c + DAT_0069c99c * 0xae));
+            drivers[DAT_0069c99c].race_bonus,
+            drivers[DAT_0069c99c].championship_bonus);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
-        sprintf(pp, s_Morale____d__0071a6a8, (int)(char)(&DAT_006adb36)[DAT_0069c99c * 0xae]);
+        sprintf(pp, s_Morale____d__0071a6a8, (int)(char)drivers[DAT_0069c99c].morale);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         break;
     case 6:
         mm = mm + 0xf;
         FUN_004039a0(&DAT_006b1620 + (DAT_0069c99c + 0x10) * 0x15, 0x145, mm, 0);
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_006adb21)[(DAT_0069c99c + 0x10) * 0xae] * 0x14,
+        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)drivers[DAT_0069c99c + 16].team * 0x14,
             500, mm, 0);
         sprintf(pp, s_Salary__ld_for__d_races__0071a6b8,
-            *(unsigned int *)(&DAT_006adb24 + (DAT_0069c99c + 0x10) * 0xae),
-            (unsigned int)(unsigned char)(&DAT_006adb28)[(DAT_0069c99c + 0x10) * 0xae]);
+            drivers[DAT_0069c99c + 16].salary,
+            (unsigned int)drivers[DAT_0069c99c + 16].contract_races);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         sprintf(pp, s_Bonus__race___ld__Bonus_champ____0071a6d4,
-            *(unsigned int *)(&DAT_006adb38 + (DAT_0069c99c + 0x10) * 0xae),
-            *(unsigned int *)(&DAT_006adb3c + (DAT_0069c99c + 0x10) * 0xae));
+            drivers[DAT_0069c99c + 16].race_bonus,
+            drivers[DAT_0069c99c + 16].championship_bonus);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         sprintf(pp, s_Morale____d__0071a6f8,
-            (int)(char)(&DAT_006adb36)[(DAT_0069c99c + 0x10) * 0xae]);
+            (int)(char)drivers[DAT_0069c99c + 16].morale);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         break;
     case 7:
         mm = mm + 0xf;
         FUN_004039a0(&DAT_006b1620 + (DAT_0069c99c + 0x20) * 0x15, 0x145, mm, 0);
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_006adb21)[(DAT_0069c99c + 0x20) * 0xae] * 0x14,
+        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)drivers[DAT_0069c99c + 32].team * 0x14,
             500, mm, 0);
         sprintf(pp, s_Salary__ld_for__d_races__0071a708,
-            *(unsigned int *)(&DAT_006adb24 + (DAT_0069c99c + 0x20) * 0xae),
-            (unsigned int)(unsigned char)(&DAT_006adb28)[(DAT_0069c99c + 0x20) * 0xae]);
+            drivers[DAT_0069c99c + 32].salary,
+            (unsigned int)drivers[DAT_0069c99c + 32].contract_races);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         sprintf(pp, s_Bonus__race___ld__Bonus_champ____0071a724,
-            *(unsigned int *)(&DAT_006adb38 + (DAT_0069c99c + 0x20) * 0xae),
-            *(unsigned int *)(&DAT_006adb3c + (DAT_0069c99c + 0x20) * 0xae));
+            drivers[DAT_0069c99c + 32].race_bonus,
+            drivers[DAT_0069c99c + 32].championship_bonus);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         sprintf(pp, s_Morale____d__0071a748,
-            (int)(char)(&DAT_006adb36)[(DAT_0069c99c + 0x20) * 0xae]);
+            (int)(char)drivers[DAT_0069c99c + 32].morale);
         mm = mm + 0xf;
         FUN_004039a0(pp, 0x145, mm, 0);
         break;

@@ -1,17 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ae600.
 
+#include "driver.h"
+#include "team.h"
+
 extern char DAT_0069ced0[];
 extern char DAT_0069d240[];
 extern char DAT_0069dc50[];
 extern char DAT_0069def0[];
 extern char DAT_0069e0f0[];
 extern char DAT_0069e890[];
-extern char DAT_0069eb30[];
 extern char DAT_006ac4e0[];
 extern char DAT_006aceb0[];
 extern char DAT_006ad150[];
-extern char DAT_006adb20[];
 extern char DAT_006b10e0[];
 extern char DAT_006b1620[];
 extern char DAT_006b30e0[];
@@ -91,113 +92,113 @@ int FUN_004ae600(int param_1)
     _f.local_8 += 0x140;
     FUN_004adac0(param_1, (int)DAT_0071d168, 0x10);
     for (_f.local_c = 0; _f.local_c < 0xe; _f.local_c++) {
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c]), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 1), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c].manager), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 5), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c].engine), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 2), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c].logo), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 3), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c].livery), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 4), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c].field_004), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 0x28), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c].home_circuit), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 0x29), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c].home_country), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 0xb), 1) == -1) {
+        if (_lwrite(param_1, (int)(&teams[_f.local_c].control), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069eb30 + _f.local_c * 0xe78 + 0xaee), 3) == -1) {
+        if (_lwrite(param_1, (int)(teams[_f.local_c].car_number), 3) == -1) {
             return 0;
         }
         _f.local_8 += 3;
     }
     for (_f.local_c = 0; _f.local_c < 0x4e; _f.local_c++) {
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0xb), 0xc) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].character), 0xc) == -1) {
             return 0;
         }
         _f.local_8 += 0xc;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae), 1) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c]), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 1), 1) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].team), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 2), 1) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].seat), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0xa), 1) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].age), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x30), 1) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].field_30), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x2c), 4) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].field_2c), 4) == -1) {
             return 0;
         }
         _f.local_8 += 4;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 4), 4) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].salary), 4) == -1) {
             return 0;
         }
         _f.local_8 += 4;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x18), 4) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].race_bonus), 4) == -1) {
             return 0;
         }
         _f.local_8 += 4;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x1c), 4) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].championship_bonus), 4) == -1) {
             return 0;
         }
         _f.local_8 += 4;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x20), 2) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].races), 2) == -1) {
             return 0;
         }
         _f.local_8 += 2;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x22), 2) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].wins), 2) == -1) {
             return 0;
         }
         _f.local_8 += 2;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x24), 2) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].points), 2) == -1) {
             return 0;
         }
         _f.local_8 += 2;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x26), 2) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].poles), 2) == -1) {
             return 0;
         }
         _f.local_8 += 2;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x28), 2) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].fastest_laps), 2) == -1) {
             return 0;
         }
         _f.local_8 += 2;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x2a), 2) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].points_finishes), 2) == -1) {
             return 0;
         }
         _f.local_8 += 2;
-        if (_lwrite(param_1, (int)(DAT_006adb20 + _f.local_c * 0xae + 0x64), 1) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].championships), 1) == -1) {
             return 0;
         }
         _f.local_8++;

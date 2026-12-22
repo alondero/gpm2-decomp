@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "chassis.h"
 
 extern int DAT_0069c994;
 extern short DAT_0069ced0;
@@ -16,10 +17,6 @@ extern short DAT_0069cefa;
 extern unsigned short DAT_0069cefc;
 extern int DAT_0069cf08;
 extern unsigned char DAT_0069f2a4;
-extern char DAT_006b4794;
-extern char DAT_006b47f4;
-extern char DAT_006b4884;
-extern char DAT_006b4914;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -191,9 +188,9 @@ void FUN_004df870(void)
             eee = &DAT_006dace0;
             FUN_004039a0(eee, fff, 0x5f, 0);
         }
-        if (((*(short *)(&DAT_006b47f4 + DAT_006dc7e0 * 0x1b0) < DAT_0069cefa) ||
-            (*(short *)(&DAT_006b4884 + DAT_006dc7e0 * 0x1b0) < DAT_0069cefa)) ||
-            (*(short *)(&DAT_006b4914 + DAT_006dc7e0 * 0x1b0) < DAT_0069cefa)) {
+        if (((chassis[DAT_006dc7e0][0].weight < DAT_0069cefa) ||
+            (chassis[DAT_006dc7e0][1].weight < DAT_0069cefa)) ||
+            (chassis[DAT_006dc7e0][2].weight < DAT_0069cefa)) {
             FUN_004091c0(2, jj, 0x6d, 0x14, 0x14, &DAT_006f7390);
         }
         else {
@@ -222,7 +219,7 @@ void FUN_004df870(void)
                 ii = &DAT_006dace0;
                 FUN_004039a0(ii, fff, tt, 0);
             }
-            if (((1 << jjj & (unsigned int)*(unsigned short *)(&DAT_006b4794 + DAT_006dc7e0 * 0x1b0))
+            if (((1 << jjj & (unsigned int)chassis[DAT_006dc7e0][0].driver_aids)
                 != 0) && (mm != 0)) {
                 FUN_004091c0(2, jj, tt - 2, 0x14, 0x14, &DAT_006f7390);
             }

@@ -5,12 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "car.h"
+#include "team.h"
 
 extern int DAT_0057b2ee;
 extern short DAT_0061b262;
-extern int DAT_00638ba8;
 extern char DAT_0067db2a;
-extern unsigned char DAT_0069eb3b;
 extern short DAT_006b1ca2;
 extern short DAT_006b1cac;
 extern char DAT_006dace0;
@@ -60,8 +60,8 @@ void FUN_004ab0e0(void)
         }
     }
     for (local.index = 0; local.index < 0x27; local.index = local.index + 1) {
-        if ((*(unsigned char *)(local.index * 0x606 + 0x514 + DAT_00638ba8) < 8) &&
-            ((&DAT_0069eb3b)[*(short *)(local.index * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1)) {
+        if ((cars[local.index].status < 8) &&
+            (teams[cars[local.index].team].control == 1)) {
             FUN_0052fb30(local.index, 0x3b9a);
         }
     }

@@ -3,13 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "chassis.h"
 
 extern int unused_0;
 extern unsigned char DAT_00692f74;
 extern unsigned char DAT_00692f78;
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006b4809;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006f7348;
@@ -44,7 +44,7 @@ void FUN_0046d490(int param_1, int param_2)
         FUN_0044af20(*(int *)(&DAT_00692f74 + frame.row * 0x40) + 0x14,
             *(unsigned int *)(&DAT_00692f78 + frame.row * 0x40), 0x4a, 0x13, 0);
         LoadStringA(DAT_006f7348,
-            (unsigned char)(&DAT_006b4809)[((&frame.loop)[0] + DAT_0069c994 * 0x1b0) + DAT_0069c998 * 0x90] +
+            chassis[DAT_0069c994][DAT_0069c998].suspension[(&frame.loop)[0]] +
             0x3ab7, &DAT_006dace0, 0xff);
         frame.text = &DAT_006dace0;
         FUN_004039a0(frame.text, *(int *)(&DAT_00692f74 + frame.row * 0x40) + 0x18,

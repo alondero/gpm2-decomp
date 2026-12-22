@@ -5,6 +5,7 @@
 #define qsort qsort_hidden
 #include <windows.h>
 #undef qsort
+#include "team.h"
 
 extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_0069f2a8;
@@ -18,9 +19,9 @@ int FUN_004c9d00(unsigned char *param_1)
     size_t local_8;
 
     for (local_74 = 0, local_8 = 0; (int)local_74 < 0xd; local_74 = local_74 + 1) {
-        if ((&DAT_0069eb3b)[local_74 * 0xe78] == 0) {
+        if (teams[local_74].control == 0) {
             local_70[local_8 * 2] = local_74;
-            local_70[local_8 * 2 + 1] = (unsigned int)(unsigned char)(&DAT_0069f2a8)[local_74 * 0xe78];
+            local_70[local_8 * 2 + 1] = (unsigned int)teams[local_74].last_position;
             local_8 = local_8 + 1;
         }
     }

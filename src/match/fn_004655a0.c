@@ -5,11 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "chassis.h"
+#include "team.h"
 
 extern char DAT_0069def6;
-extern char DAT_0069eb35;
-extern char DAT_0069eb66;
-extern char DAT_006b47fa;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern int DAT_006e932c;
@@ -35,19 +34,19 @@ int FUN_004655a0(int param_1, int param_2)
 
     s.value = FUN_004cff40(param_1, param_2);
     s.result = 0;
-    if ((*(short *)(&DAT_006b47fa + param_2 * 0x90 + param_1 * 0x1b0) == -1) ||
-        (0xfe <= *(short *)(&DAT_006b47fa + param_2 * 0x90 + param_1 * 0x1b0))) {
+    if ((chassis[param_1][param_2].season_built == -1) ||
+        (0xfe <= chassis[param_1][param_2].season_built)) {
         LoadStringA(DAT_006f7348, 0x242b, &DAT_006dace0, 0xff);
         s.title1 = &DAT_006dace0;
         sprintf(s.text, s.title1, FUN_004a6370(s.value));
         LoadStringA(DAT_006f7348, 0x67, &DAT_006dace0, 0xff);
         s.title2 = &DAT_006dace0;
         if (FUN_0044d760(DAT_006e932c, s.text, s.title2, 4) == 6) {
-            FUN_004d0200(param_1, param_2, *(unsigned short *)(&DAT_0069eb66 + DAT_006dc7e0 * 0xe78) - 0x7cc);
+            FUN_004d0200(param_1, param_2, teams[DAT_006dc7e0].chassis_year - 0x7cc);
             FUN_00475390((int)DAT_006dc7e0, 0xf, FUN_004d0030(param_1, 1));
             FUN_00475390((int)DAT_006dc7e0, 0x10,
                 *(unsigned int *)
-                (&DAT_0069def6 + (unsigned int)(unsigned char)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x20));
+                (&DAT_0069def6 + (unsigned int)teams[DAT_006dc7e0].engine * 0x20));
             FUN_0046ec20();
             s.result = 1;
         }

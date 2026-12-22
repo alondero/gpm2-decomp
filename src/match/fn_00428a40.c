@@ -5,16 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "driver.h"
+#include "team.h"
 
 extern unsigned int DAT_0069c920;
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
 extern unsigned char DAT_0069eee4;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb29;
 extern int DAT_006b7414;
 extern int DAT_006b7424;
 extern unsigned int DAT_006b7568;
@@ -66,8 +64,8 @@ void FUN_00428a40(void)
     f.local_138 = DAT_006e8eec + 0x19;
     DAT_006dd4f8 = 0xb;
     if (DAT_006e9328 == 8) {
-        f.local_144 = (unsigned int)(unsigned char)(&DAT_006adb21)[DAT_006b7568 * 0xae];
-        f.local_8 = (unsigned int)(unsigned char)(&DAT_006adb22)[DAT_006b7568 * 0xae];
+        f.local_144 = (unsigned int)drivers[DAT_006b7568].team;
+        f.local_8 = (unsigned int)drivers[DAT_006b7568].seat;
         f.local_140 = FUN_0042b270(f.local_144, f.local_8);
         if (DAT_006e8b04 == 0xe) {
             if (FUN_0042b350(DAT_0069c994) != 0) {
@@ -113,8 +111,7 @@ void FUN_00428a40(void)
                 sprintf(f.local_134, f.slot5,
                     FUN_004087b0(DAT_0069c994),
                     &DAT_0069e0f0 +
-                    (unsigned int)(unsigned char)(&DAT_0069eb30)
-                    [(unsigned int)(unsigned char)(&DAT_006adb21)[DAT_0069c994 * 0xae] * 0xe78]
+                    (unsigned int)teams[(unsigned int)drivers[DAT_0069c994].team].name
                     * 0x14,
                     FUN_004087b0(DAT_0069c994));
                 FUN_004039a0(f.local_134, f.local_138, f.local_13c, 0);
@@ -132,7 +129,7 @@ void FUN_00428a40(void)
                 f.slot7 = &DAT_006dace0;
                 sprintf(f.local_134, f.slot7,
                     FUN_004087b0(DAT_0069c994),
-                    (unsigned int)(unsigned char)(&DAT_006adb29)[f.iVar1 * 0xae]);
+                    (unsigned int)drivers[f.iVar1].contract_races_left);
                 FUN_004039a0(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x10;
             }

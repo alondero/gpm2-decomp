@@ -3,11 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
-extern unsigned char DAT_0069eb32;
-extern unsigned char DAT_0069eb35;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb59;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006e8ed0;
@@ -67,10 +64,10 @@ void FUN_004442c0(void)
     DAT_006dd4f8 = 0xb;
     for (f.loop = 0; f.loop < 0xd; f.loop = f.loop + 1) {
         f.y = f.loop * 0x12 + 0x57;
-        FUN_00409430((&DAT_0069eb32)[f.loop * 0xe78], 0x20d, f.y, 0x20, 0x20, DAT_006f7344);
-        FUN_004091c0((&DAT_0069eb35)[f.loop * 0xe78], 0x1db, f.y, 0x10, 0x10, DAT_006f7344 + 0xa000);
-        FUN_004091c0((unsigned char)(&DAT_0069eb3b)[f.loop * 0xe78] + 2, 0x23f, f.y, 0x10, 0x10, DAT_006e8ed0);
+        FUN_00409430(teams[f.loop].logo, 0x20d, f.y, 0x20, 0x20, DAT_006f7344);
+        FUN_004091c0(teams[f.loop].engine, 0x1db, f.y, 0x10, 0x10, DAT_006f7344 + 0xa000);
+        FUN_004091c0(teams[f.loop].control + 2, 0x23f, f.y, 0x10, 0x10, DAT_006e8ed0);
         FUN_0044af20(0x181, f.y, 0x4f, 0x11, 1);
-        FUN_004039a0((&PTR_s_Brazil_0071e800)[(unsigned char)(&DAT_0069eb59)[f.loop * 0xe78]], 0x184, f.y + 1, 0);
+        FUN_004039a0((&PTR_s_Brazil_0071e800)[teams[f.loop].home_country], 0x184, f.y + 1, 0);
     }
 }

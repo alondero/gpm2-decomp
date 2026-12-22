@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004641b0.
 
+#include "team.h"
+
 extern char DAT_0069eb6d[];
 extern char DAT_0069eb80[];
 extern char DAT_0069ebcc[];
@@ -29,10 +31,10 @@ void FUN_004641b0(int param_1, int param_2)
 #pragma pack(pop)
 
     if (param_2 >= 0x13) {
-        if (*(short *)(DAT_0069ee7a + param_1 * 0xe78 + param_2 * 2) != 0 || *(short *)(DAT_0069ee92 + param_1 * 0xe78 + param_2 * 2) != 0 || *(short *)(DAT_0069eeaa + param_1 * 0xe78 + param_2 * 2) != 0) {
+        if (*(short *)(DAT_0069ee7a + param_1 * 0xe78 + param_2 * 2) != 0 || *(short *)(DAT_0069ee92 + param_1 * 0xe78 + param_2 * 2) != 0 || teams[param_1].line_share[0].line[param_2 + 5] != 0) {
             *(short *)(DAT_0069ee7a + param_1 * 0xe78 + param_2 * 2) = 0;
             *(short *)(DAT_0069ee92 + param_1 * 0xe78 + param_2 * 2) = 0;
-            *(short *)(DAT_0069eeaa + param_1 * 0xe78 + param_2 * 2) = 0;
+            teams[param_1].line_share[0].line[param_2 + 5] = 0;
             *(int *)(DAT_0069f05a + param_1 * 0xe78 + (param_2 - 0x13) * 0xc) = 0;
             *(int *)(DAT_0069f05e + param_1 * 0xe78 + (param_2 - 0x13) * 0xc) = 0;
             *(int *)(DAT_0069f062 + param_1 * 0xe78 + (param_2 - 0x13) * 0xc) = 0;
@@ -44,10 +46,10 @@ void FUN_004641b0(int param_1, int param_2)
         }
     }
     else {
-        if (*(unsigned char *)(DAT_0069ebcc + param_2 + param_1 * 0xe78) != 0) {
-            *(char *)(DAT_0069eb6d + param_2 + param_1 * 0xe78) = 0;
+        if (teams[param_1].part_allocation[param_2] != 0) {
+            teams[param_1].part_stage[param_2] = 0;
             *(short *)(DAT_0069eb80 + param_2 * 2 + (param_1 + 0) * 0xe78) = 0;
-            *(char *)(DAT_0069ebcc + param_2 + param_1 * 0xe78) = 0;
+            teams[param_1].part_allocation[param_2] = 0;
             LoadStringA(DAT_006f7348, 0x12d, (int)DAT_006e8a00, 0xff);
             _f.local_c = (int)DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x2412, (int)DAT_006dace0, 0xff);

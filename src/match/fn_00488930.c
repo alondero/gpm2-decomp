@@ -5,12 +5,15 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "car.h"
+#include "chassis.h"
 
+extern int unused_0;
+extern int unused_1;
 extern int unused_0;
 extern unsigned int DAT_0054df34;
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
-extern unsigned int DAT_00638ba8;
 extern unsigned short DAT_00645fe0;
 extern unsigned short DAT_00645fe2;
 extern unsigned short DAT_0064604a;
@@ -40,7 +43,6 @@ extern unsigned int DAT_0067dbd0;
 extern unsigned char DAT_006811a6;
 extern unsigned short DAT_0069d23c;
 extern unsigned short DAT_006b1cb2;
-extern unsigned char DAT_006b47f4;
 extern unsigned short _DAT_00645dac;
 extern unsigned short _DAT_00645fc8;
 extern unsigned short _DAT_0064604c;
@@ -103,101 +105,98 @@ void FUN_00488930(int param_1)
     }
     DAT_0069d23c = 0;
     for (f.row = 0; f.row < 0x27; f.row = f.row + 1) {
-        *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) = (short)((int)f.row / 3);
-        *(char *)(f.row * 0x606 + 0x26 + DAT_00638ba8) = (char)((int)f.row % 3);
-        *(short *)(f.row * 0x606 + 0x22 + DAT_00638ba8) =
-            FUN_004417d0((int)*(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8),
-            *(unsigned char *)(f.row * 0x606 + 0x26 + DAT_00638ba8)) - 1;
-        *(unsigned char *)(f.row * 0x606 + 0x2a + DAT_00638ba8) = 0;
-        *(unsigned short *)(f.row * 0x606 + 0x74 + DAT_00638ba8) =
-            *(short *)(f.row * 0x606 + 0x74 + DAT_00638ba8) & 0x220;
-        *(unsigned char *)(f.row * 0x606 + 0x21 + DAT_00638ba8) = 0;
-        *(unsigned char *)(f.row * 0x606 + 0x18 + DAT_00638ba8) = 0;
-        *(unsigned short *)(f.row * 0x606 + 0xe + DAT_00638ba8) = 0;
-        *(unsigned short *)(f.row * 0x606 + 0x6c + DAT_00638ba8) = 0x73;
-        *(unsigned short *)(f.row * 0x606 + 0x7a + DAT_00638ba8) = 1;
-        *(unsigned short *)(f.row * 0x606 + 0x28 + DAT_00638ba8) = 4;
-        *(unsigned short *)(f.row * 0x606 + 0x576 + DAT_00638ba8) =
-            *(unsigned short *)
-            (&DAT_006b47f4 +
-            *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x1b0 +
-            (unsigned int)*(unsigned char *)(f.row * 0x606 + 0x26 + DAT_00638ba8) * 0x90);
-        *(unsigned short *)(f.row * 0x606 + 0x50e + DAT_00638ba8) = 0;
-        *(unsigned char *)(f.row * 0x606 + 0x50d + DAT_00638ba8) = 0;
+        cars[f.row].team = (short)((int)f.row / 3);
+        cars[f.row].seat = (char)((int)f.row % 3);
+        cars[f.row].driver =
+            FUN_004417d0((int)cars[f.row].team,
+            cars[f.row].seat) - 1;
+        cars[f.row].field_02a = 0;
+        cars[f.row].field_074 =
+            cars[f.row].field_074 & 0x220;
+        cars[f.row].lap = 0;
+        cars[f.row].field_018 = 0;
+        cars[f.row].speed_step = 0;
+        cars[f.row].lane_marker = 0x73;
+        cars[f.row].braking = 1;
+        cars[f.row].speed_class = 4;
+        cars[f.row].field_576 =
+            chassis[cars[f.row].team][(unsigned int)cars[f.row].seat].weight;
+        cars[f.row].field_50e = 0;
+        cars[f.row].pit_wish = 0;
         (&DAT_00647460)[f.row] = 0;
-        *(unsigned short *)(f.row * 0x606 + 100 + DAT_00638ba8) = 0;
-        *(unsigned short *)(f.row * 0x606 + 0x78 + DAT_00638ba8) = 0;
-        *(unsigned char *)(f.row * 0x606 + 0x7e + DAT_00638ba8) = 5;
-        *(unsigned char *)(f.row * 0x606 + 0x510 + DAT_00638ba8) = 0;
+        cars[f.row].stop_counter = 0;
+        cars[f.row].field_078 = 0;
+        cars[f.row].fuel_laps = 5;
+        cars[f.row].field_510 = 0;
         FUN_00489940(f.row);
         if (param_1 != 1) {
-            *(unsigned short *)(f.row * 0x606 + 0x4fc + DAT_00638ba8) = 9999;
-            *(unsigned short *)(f.row * 0x606 + 0x4fe + DAT_00638ba8) = 9999;
-            *(unsigned short *)(f.row * 0x606 + 0x500 + DAT_00638ba8) = 9999;
-            *(unsigned short *)(f.row * 0x606 + 0x502 + DAT_00638ba8) = 0;
+            cars[f.row].qualifying_minutes = 9999;
+            cars[f.row].qualifying_seconds = 9999;
+            cars[f.row].qualifying_fraction = 9999;
+            cars[f.row].grid_slot = 0;
         }
         if (DAT_0066d262 == 0) {
-            *(short *)(f.row * 0x606 + 4 + DAT_00638ba8) = DAT_0066d3b4 - (f.row * 10 + 2);
-            *(short *)(f.row * 0x606 + DAT_00638ba8) =
-                (&DAT_00678a00)[*(short *)(f.row * 0x606 + 4 + DAT_00638ba8)] - 4;
-            *(short *)(f.row * 0x606 + 2 + DAT_00638ba8) =
-                *(short *)(&DAT_00678a02 + *(short *)(f.row * 0x606 + 4 + DAT_00638ba8) * 2) - 4;
-            *(unsigned short *)(f.row * 0x606 + 10 + DAT_00638ba8) =
+            cars[f.row].track_position = DAT_0066d3b4 - (f.row * 10 + 2);
+            cars[f.row].x =
+                (&DAT_00678a00)[cars[f.row].track_position] - 4;
+            cars[f.row].y =
+                *(short *)(&DAT_00678a02 + cars[f.row].track_position * 2) - 4;
+            cars[f.row].heading =
                 *(unsigned short *)((int)&DAT_006811a6 +
-                ((int)*(short *)(f.row * 0x606 + 4 + DAT_00638ba8) >> 1) * 0xe);
+                ((int)cars[f.row].track_position >> 1) * 0xe);
             if ((f.row & 1) != 0) {
-                *(unsigned short *)(f.row * 0x606 + 0x62 + DAT_00638ba8) = 4;
-                *(unsigned short *)(f.row * 0x606 + 0x66 + DAT_00638ba8) = 4;
+                cars[f.row].lane_offset = 4;
+                cars[f.row].lane_target = 4;
             }
             else {
-                *(unsigned short *)(f.row * 0x606 + 0x62 + DAT_00638ba8) = 0xfffc;
-                *(unsigned short *)(f.row * 0x606 + 0x66 + DAT_00638ba8) = 0xfffc;
+                cars[f.row].lane_offset = 0xfffc;
+                cars[f.row].lane_target = 0xfffc;
             }
-            f.coordinate_pair = (int)FUN_004a1b80(f.row, (int)*(short *)(f.row * 0x606 + 0x66 + DAT_00638ba8));
-            *(unsigned short *)(f.row * 0x606 + DAT_00638ba8) = *(unsigned short *)&f.coordinate_pair;
-            *(unsigned short *)(f.row * 0x606 + 2 + DAT_00638ba8) = *(unsigned short *)((int)&f.coordinate_pair + 2);
+            f.coordinate_pair = (int)FUN_004a1b80(f.row, (int)cars[f.row].lane_target);
+            cars[f.row].x = *(unsigned short *)&f.coordinate_pair;
+            cars[f.row].y = *(unsigned short *)((int)&f.coordinate_pair + 2);
         }
-        *(unsigned short *)(f.row * 0x606 + 0x6e + DAT_00638ba8) = 0x17;
-        *(unsigned short *)(f.row * 0x606 + 0x70 + DAT_00638ba8) = 0x17;
-        *(unsigned short *)(f.row * 0x606 + 0x72 + DAT_00638ba8) = 0x17;
+        cars[f.row].field_06e = 0x17;
+        cars[f.row].field_070 = 0x17;
+        cars[f.row].field_072 = 0x17;
         if (param_1 != 1) {
-            *(unsigned short *)(f.row * 0x606 + 0x4f8 + DAT_00638ba8) = 9999;
-            *(unsigned short *)(f.row * 0x606 + 0x4f6 + DAT_00638ba8) =
-                *(unsigned short *)(f.row * 0x606 + 0x4f8 + DAT_00638ba8);
-            *(unsigned short *)(f.row * 0x606 + 0x4f4 + DAT_00638ba8) =
-                *(unsigned short *)(f.row * 0x606 + 0x4f6 + DAT_00638ba8);
+            cars[f.row].best_fraction = 9999;
+            cars[f.row].best_seconds =
+                cars[f.row].best_fraction;
+            cars[f.row].best_minutes =
+                cars[f.row].best_seconds;
         }
-        memset((void *)(f.row * 0x606 + DAT_00638ba8 + 0x3ca), 0, 0xdc);
-        memset((void *)(f.row * 0x606 + DAT_00638ba8 + 0x19a), 0, 0xdc);
+        memset((void *)((int)cars[f.row].best_zone), 0, 0xdc);
+        memset((void *)((int)cars[f.row].best_speed), 0, 0xdc);
         if (param_1 != 1) {
             for (f.inner = 1; f.inner < 8; f.inner = f.inner + 1) {
-                *(unsigned char *)(f.inner * 3 + f.row * 0x606 + 0x517 + DAT_00638ba8) = 0;
+                cars[f.row].tyres[f.inner].compound = 0;
             }
-            *(unsigned char *)(f.row * 0x606 + 0x517 + DAT_00638ba8) = 9;
-            *(unsigned char *)(f.row * 0x606 + 0x519 + DAT_00638ba8) = 100;
-            *(unsigned char *)(f.row * 0x606 + 0x518 + DAT_00638ba8) = 0;
-            *(unsigned char *)(f.row * 0x606 + 0x511 + DAT_00638ba8) = 0;
-            *(unsigned char *)(f.row * 0x606 + 0x510 + DAT_00638ba8) = 0;
+            cars[f.row].tyres[0].compound = 9;
+            cars[f.row].tyres[0].condition = 100;
+            cars[f.row].tyres[0].laps = 0;
+            cars[f.row].tyre_set = 0;
+            cars[f.row].field_510 = 0;
             FUN_00516ca0(f.row);
-            if ((((*(short *)(&DAT_006515d4 + *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x62)
+            if ((((*(short *)(&DAT_006515d4 + cars[f.row].team * 0x62)
                 & 1) != 0) ||
-                (*(short *)(&DAT_006515b6 + *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x62) <=
-                (short)(unsigned short)*(unsigned char *)(f.row * 0x606 + 0x26 + DAT_00638ba8)) ||
-                (*(short *)(&DAT_006515b8 + *(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0x62) <=
-                (short)(unsigned short)*(unsigned char *)(f.row * 0x606 + 0x26 + DAT_00638ba8)) ||
+                (*(short *)(&DAT_006515b6 + cars[f.row].team * 0x62) <=
+                (short)(unsigned short)cars[f.row].seat) ||
+                (*(short *)(&DAT_006515b8 + cars[f.row].team * 0x62) <=
+                (short)(unsigned short)cars[f.row].seat) ||
                 (FUN_00489540(f.row) == 0))) {
-                *(unsigned short *)(f.row * 0x606 + 6 + DAT_00638ba8) = 0x8e;
-                *(unsigned char *)(f.row * 0x606 + 0x514 + DAT_00638ba8) = 100;
+                cars[f.row].state = 0x8e;
+                cars[f.row].status = 100;
                 goto LAB_00488afd;
             }
-            *(unsigned char *)(f.row * 0x606 + 0x514 + DAT_00638ba8) = 0;
+            cars[f.row].status = 0;
         }
     LAB_00488afd:
-        *(unsigned short *)(f.row * 0x606 + 0x5b0 + DAT_00638ba8) = 9999;
-        *(unsigned short *)(f.row * 0x606 + 0x5b2 + DAT_00638ba8) = 9999;
-        *(unsigned short *)(f.row * 0x606 + 0x5b4 + DAT_00638ba8) = 9999;
-        *(unsigned short *)(f.row * 0x606 + 0x5aa + DAT_00638ba8) = 9999;
-        memset((void *)(f.row * 0x606 + DAT_00638ba8 + 0x5b8), 0, 0x4e);
+        cars[f.row].field_5b0 = 9999;
+        cars[f.row].field_5b2 = 9999;
+        cars[f.row].field_5b4 = 9999;
+        cars[f.row].field_5aa = 9999;
+        memset((void *)((int)cars[f.row].field_5b8), 0, 0x4e);
     }
     for (f.row = 0; (int)f.row < 0x1e; f.row = f.row + 1) {
         (&DAT_006b1cb2)[f.row * 0xd] = 0;

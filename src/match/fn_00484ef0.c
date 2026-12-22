@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00484ef0.
 
+#include "car.h"
+
 extern int DAT_00638ba8;
 extern short DAT_00638cf0;
 extern short DAT_00645d00;
@@ -45,8 +47,8 @@ void FUN_00484ef0(void)
     FUN_0049d850(0, 0, 0x13a, 0xe6);
     for (; DAT_0066d26a > _f.local_1c; _f.local_1c++) {
         if (FUN_0051ef20(_f.local_1c) != 0) {
-            _f.local_10 = *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 2);
-            _f.local_c = *(short *)(_f.local_1c * 0x606 + DAT_00638ba8);
+            _f.local_10 = cars[_f.local_1c].y;
+            _f.local_c = cars[_f.local_1c].x;
             FUN_0049d850(_f.local_c, _f.local_10, 8, 8);
             DAT_006dd4f8 = 0xb;
             if ((_f.local_1c + 0) == _f.local_18) {
@@ -63,7 +65,7 @@ void FUN_00484ef0(void)
                         DAT_006dd4f8 = 0xa;
                     }
                     else {
-                        if ((*(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0xc) + 0) < *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 0xc)) {
+                        if ((cars[DAT_00645d00].position + 0) < cars[_f.local_1c].position) {
                             _f.local_4 = 0xb4;
                         }
                         else {
@@ -85,20 +87,20 @@ void FUN_00484ef0(void)
             if (_f.local_8 < 0xa) {
                 _f.local_c += 4;
             }
-            FUN_004037b0(_f.local_8, _f.local_c + 3, *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 2), 0);
+            FUN_004037b0(_f.local_8, _f.local_c + 3, cars[_f.local_1c].y, 0);
             goto LAB_0048531f;
-            if (*(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 6) == 0x84 || *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 6) == 0x85 || *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 6) == 0x86) {
-                FUN_004039a0((int)DAT_00718884, _f.local_c + 7, *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 2), 0);
+            if (cars[_f.local_1c].state == 0x84 || cars[_f.local_1c].state == 0x85 || cars[_f.local_1c].state == 0x86) {
+                FUN_004039a0((int)DAT_00718884, _f.local_c + 7, cars[_f.local_1c].y, 0);
             }
             else {
                 if (DAT_0066dc37 == 5) {
-                    if (*(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 0xc) < 9) {
+                    if (cars[_f.local_1c].position < 9) {
                         _f.local_c += 4;
                     }
-                    FUN_004037b0(*(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 0xc) + 1, _f.local_c + 3, *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 2), 0);
+                    FUN_004037b0(cars[_f.local_1c].position + 1, _f.local_c + 3, cars[_f.local_1c].y, 0);
                 }
                 else {
-                    FUN_004039a0((int)DAT_00718888, _f.local_c + 3, *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 2), 0);
+                    FUN_004039a0((int)DAT_00718888, _f.local_c + 3, cars[_f.local_1c].y, 0);
                 }
             }
         }

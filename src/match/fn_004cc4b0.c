@@ -1,15 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004cc4b0.
 
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069ef16;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb28;
-extern unsigned char DAT_006adb29;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
+#include "driver.h"
+#include "team.h"
+
 int FUN_0042ae40(int param_1, int param_2);
 unsigned int FUN_0042ae80(int param_1, int param_2);
 unsigned char * FUN_0042aef0(int param_1, int param_2);
@@ -33,30 +27,30 @@ void FUN_004cc4b0(void)
     f.local_148 = 0;
     for (f.local_c = 0; f.local_c < 0x4e; f.local_c = f.local_c + 1) {
         f.auStack_144[f.local_c] = 0;
-        --(&DAT_006adb29)[f.local_c * 0xae];
-        if ((&DAT_006adb29)[f.local_c * 0xae] == 0) {
+        --drivers[f.local_c].contract_races_left;
+        if (drivers[f.local_c].contract_races_left == 0) {
             f.auStack_288[f.local_c] = 1;
-            (&DAT_006adb21)[f.local_c * 0xae] = 0xe;
+            drivers[f.local_c].team = 0xe;
         }
         else {
             f.auStack_288[f.local_c] = 0;
         }
     }
     for (f.local_28c = 0; f.local_28c < 0xd; f.local_28c = f.local_28c + 1) {
-        if ((&DAT_0069eb3b)[f.local_28c * 0xe78] != 2) {
+        if (teams[f.local_28c].control != 2) {
             for (f.local_148 = 0; f.local_148 < 3; f.local_148 = f.local_148 + 1) {
                 if (FUN_0042ae40(f.local_28c, f.local_148) != 0) {
-                    --*(short *)(&DAT_0069ef16 + (f.local_148 + 4) * 0x34 + f.local_28c * 0xe78);
+                    --teams[f.local_28c].contracts[f.local_148 + 4].field_32;
                 }
             }
         }
     }
     for (f.local_28c = 0; f.local_28c < 0xd; f.local_28c = f.local_28c + 1) {
-        if ((&DAT_0069eb3b)[f.local_28c * 0xe78] != 2) {
+        if (teams[f.local_28c].control != 2) {
             for (f.local_148 = 0; f.local_148 < 3; f.local_148 = f.local_148 + 1) {
                 f.local_150 = FUN_004417d0(f.local_28c, f.local_148);
                 if (f.local_150 != 0) {
-                    if ((&DAT_006adb29)[(f.local_150 - 1) * 0xae] != 0) {
+                    if (drivers[f.local_150 - 1].contract_races_left != 0) {
                         f.local_150 = 0;
                     }
                     else {
@@ -69,14 +63,14 @@ void FUN_004cc4b0(void)
                 if ((f.local_150 != 0) && (FUN_0042ae40(f.local_28c, f.local_148) != 0)) {
                     f.local_14c = FUN_0042aef0(f.local_28c, f.local_148);
                     f.local_8 = FUN_0042ae80(f.local_28c, f.local_148);
-                    if ((&DAT_006adb21)[f.local_8 * 0xae] == 14) {
-                        (&DAT_006adb21)[f.local_8 * 0xae] = (unsigned char)f.local_28c;
-                        (&DAT_006adb22)[f.local_8 * 0xae] = (unsigned char)f.local_148;
-                        *(unsigned int *)(&DAT_006adb24 + f.local_8 * 0xae) = *(unsigned int *)(f.local_14c + 2);
-                        *(unsigned int *)(&DAT_006adb38 + f.local_8 * 0xae) = *(unsigned int *)(f.local_14c + 8);
-                        *(unsigned int *)(&DAT_006adb3c + f.local_8 * 0xae) = *(unsigned int *)(f.local_14c + 0xc);
-                        (&DAT_006adb28)[f.local_8 * 0xae] = *(unsigned char *)(f.local_14c + 6);
-                        (&DAT_006adb29)[f.local_8 * 0xae] = (&DAT_006adb28)[f.local_8 * 0xae];
+                    if (drivers[f.local_8].team == 14) {
+                        drivers[f.local_8].team = (unsigned char)f.local_28c;
+                        drivers[f.local_8].seat = (unsigned char)f.local_148;
+                        drivers[f.local_8].salary = *(unsigned int *)(f.local_14c + 2);
+                        drivers[f.local_8].race_bonus = *(unsigned int *)(f.local_14c + 8);
+                        drivers[f.local_8].championship_bonus = *(unsigned int *)(f.local_14c + 0xc);
+                        drivers[f.local_8].contract_races = *(unsigned char *)(f.local_14c + 6);
+                        drivers[f.local_8].contract_races_left = drivers[f.local_8].contract_races;
                         *(unsigned char *)(f.local_14c + 0x30) = 0;
                         goto inner_continue;
                     }

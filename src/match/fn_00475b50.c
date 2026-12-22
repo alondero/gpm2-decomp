@@ -3,12 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern int DAT_00692fd4;
 extern int DAT_00693014;
 extern int DAT_0069c994;
-extern char DAT_0069ee9e;
-extern char DAT_0069f050;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -87,12 +86,12 @@ void FUN_00475b50(void)
     LoadStringA(DAT_006f7348, 0x17f9, &DAT_006dace0, 0xff);
     _f.slot7 = &DAT_006dace0;
     FUN_004039a0(_f.slot7, 0x1e, 0x7a, 0);
-    for (_f.local_c = 0; _f.local_c < *(short *)(&DAT_0069ee9e + DAT_006dc7e0 * 0xe78 + DAT_0069c994 * 0x18)
+    for (_f.local_c = 0; _f.local_c < teams[DAT_006dc7e0].line_share[DAT_0069c994].active_lines
         ; _f.local_c = _f.local_c + 1) {
         FUN_00475ec0(_f.local_c, 0, 0);
         DAT_006dd4f8 = 100;
         FUN_004039a0((&PTR_s_Active_Suspension_0071e6f8)[_f.local_c], 0x32, _f.local_c * 0x14 + 0x82, 0);
-        FUN_004091c0((unsigned char)(&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + _f.local_c] / 0xb, 0x1e,
+        FUN_004091c0(teams[DAT_006dc7e0].line_progress[_f.local_c] / 0xb, 0x1e,
             _f.local_c * 0x14 + 0x7e, 0x10, 0x10, DAT_006f7344);
     }
     FUN_00476520(0);

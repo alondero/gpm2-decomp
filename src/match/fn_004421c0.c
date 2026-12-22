@@ -3,12 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned char DAT_006973d8;
 extern unsigned char DAT_006973d9;
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_0069eb58;
-extern unsigned char DAT_0069eb59;
 extern unsigned int DAT_006dc704;
 extern unsigned int DAT_006e8ed0;
 extern unsigned char DAT_00717180;
@@ -30,8 +29,8 @@ void FUN_004421c0(void)
     local_8 = 0;
     DAT_006dc704 = DAT_006e8ed0 + 0x400;
     FUN_00403340(s_contcanc_edy_00717170, DAT_006dc704, 0x2940);
-    DAT_006973d8 = (&DAT_0069eb58)[DAT_0069c994 * 0xe78];
-    DAT_006973d9 = (&DAT_0069eb59)[DAT_0069c994 * 0xe78];
+    DAT_006973d8 = teams[DAT_0069c994].home_circuit;
+    DAT_006973d9 = teams[DAT_0069c994].home_country;
     FUN_0044e0e0(FUN_00442300, FUN_00443460, FUN_00407550);
     FUN_0044e240(0, &DAT_00717180, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     FUN_0044e240(0, &DAT_00717184, 500, 0x199, 0, 0x401b, 0, 3, 0);

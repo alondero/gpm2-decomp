@@ -5,9 +5,9 @@
 #define qsort qsort_hidden
 #include <windows.h>
 #undef qsort
+#include "team.h"
 
 extern int DAT_0069c994;
-extern char DAT_0069f2a8;
 extern int DAT_006b7428;
 extern int DAT_006b7430;
 extern int DAT_006be744;
@@ -53,7 +53,7 @@ void FUN_0043be40(void)
     s.local_c[4] = 0xc;
     for (s.local_10 = 0; s.local_10 < 0xd; s.local_10 = s.local_10 + 1) {
         s.entries[s.local_10].value = (unsigned char)s.local_10;
-        s.entries[s.local_10].score = (unsigned int)(unsigned char)(&DAT_0069f2a8)[s.local_10 * 0xe78];
+        s.entries[s.local_10].score = (unsigned int)teams[s.local_10].last_position;
     }
     qsort(s.entries, 0xd, 6, FUN_00511610);
     for (s.local_10 = 0; s.local_10 < 0xd; s.local_10 = s.local_10 + 1) {

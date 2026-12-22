@@ -5,11 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern short DAT_00645d02;
-extern unsigned char DAT_0069eb35;
-extern unsigned char DAT_0069eb37;
-extern unsigned char DAT_0069eb38;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006e8a00;
@@ -61,7 +59,7 @@ void FUN_00452030(void)
         _f.local_8 = 0;
         break;
     case 2:
-        if ((unsigned char)(&DAT_0069eb38)[DAT_006dc7e0 * 0xe78] < 0x10) {
+        if (teams[DAT_006dc7e0].engine_races_left < 0x10) {
             LoadStringA(DAT_006f7348, 0x2220, &DAT_006dace0, 0xff);
             _f.format1 = &DAT_006dace0;
             sprintf(_f.local_d0, _f.format1, DAT_00716120 + 1);
@@ -75,15 +73,15 @@ void FUN_00452030(void)
         break;
     case 3:
         _f.local_8 = 0;
-        if ((&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] == 0) {
+        if (teams[DAT_006dc7e0].field_007 == 0) {
             LoadStringA(DAT_006f7348, 0x1784, &DAT_006e8a00, 0xff);
             _f.caption = &DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x92d, &DAT_006dace0, 0xff);
             _f.text = &DAT_006dace0;
             FUN_0044d760(DAT_006e932c, _f.text, _f.caption, 0);
             FUN_00504890((int)DAT_006dc7e0, 8, 0xe);
-            (&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] = 1;
-            (&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] = 0xe;
+            teams[DAT_006dc7e0].field_007 = 1;
+            teams[DAT_006dc7e0].engine = 0xe;
         }
         if (DAT_00645d02 == 10) {
             FUN_004c3df0();

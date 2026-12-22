@@ -5,9 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
-extern unsigned char DAT_0069f136;
-extern unsigned char DAT_0069f4ec;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006e8a00;
 extern unsigned int DAT_006e932c;
@@ -29,17 +28,17 @@ unsigned int FUN_0046db80(int param_1, int param_2, unsigned int param_3)
         char local_cc[200];
     } s;
 
-    if (*(int *)(&DAT_0069f136 + param_1 * 0xe78) < param_2) {
+    if (teams[param_1].mechanics.available < param_2) {
         LoadStringA(DAT_006f7348, 0x26fa, &DAT_006e8a00, 0xff);
         s.first = &DAT_006e8a00;
         LoadStringA(DAT_006f7348, 0x26f9, &DAT_006dace0, 0xff);
         s.second = &DAT_006dace0;
         FUN_0044d760(DAT_006e932c, s.second, s.first, 0);
     }
-    else if (*(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78) < param_3) {
+    else if (teams[param_1].cash < param_3) {
         LoadStringA(DAT_006f7348, 0x26fb, &DAT_006dace0, 0xff);
         s.format = &DAT_006dace0;
-        sprintf(s.local_cc, s.format, FUN_004a6370(param_3), FUN_004a63b0(*(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78)));
+        sprintf(s.local_cc, s.format, FUN_004a6370(param_3), FUN_004a63b0(teams[param_1].cash));
         LoadStringA(DAT_006f7348, 0x26fa, &DAT_006e8a00, 0xff);
         s.title2 = &DAT_006e8a00;
         FUN_0044d760(DAT_006e932c, s.local_cc, s.title2, 0);

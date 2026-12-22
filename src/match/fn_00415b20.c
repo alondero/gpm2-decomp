@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00415b20.
 
+#include "driver.h"
+#include "team.h"
+
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
 extern int DAT_0069c998;
 extern char DAT_0069ec20;
-extern unsigned char DAT_006adb22;
-extern char DAT_006adb36;
 extern char DAT_006b3d28;
 extern unsigned char DAT_006b7588;
 extern short DAT_006dc7e0;
@@ -42,34 +43,34 @@ void FUN_00415b20(void)
             FUN_00406e20(4);
             first = *(unsigned int *)(&DAT_0069ec20 + (int)DAT_006dc7e0 * 0xe78 + (DAT_0069c998 + 0x40000000 - 0x40000000) * 4);
             *(unsigned int *)(&DAT_0069ec20 + (int)DAT_006dc7e0 * 0xe78 + (DAT_0069c998 + 0x40000000 - 0x40000000) * 4) =
-                *(unsigned int *)(&DAT_0069ec20 + (int)DAT_006dc7e0 * 0xe78 + ((unsigned int)DAT_006b7588 + 0x40000000 - 0x40000000) * 4);
-            *(unsigned int *)(&DAT_0069ec20 + (int)DAT_006dc7e0 * 0xe78 + ((unsigned int)DAT_006b7588 + 0x40000000 - 0x40000000) * 4) = first;
+                teams[(int)DAT_006dc7e0].insurance_policy[(unsigned int)DAT_006b7588];
+            teams[(int)DAT_006dc7e0].insurance_policy[(unsigned int)DAT_006b7588] = first;
             first = FUN_004417d0((int)DAT_006dc7e0, DAT_006b7588) - 1;
             second = FUN_004417d0((int)DAT_006dc7e0, DAT_0069c998) - 1;
-            (&DAT_006adb22)[second * 0xae] = DAT_006b7588;
-            (&DAT_006adb22)[first * 0xae] = (unsigned char)DAT_0069c998;
+            drivers[second].seat = DAT_006b7588;
+            drivers[first].seat = (unsigned char)DAT_0069c998;
             if ((int)(unsigned int)DAT_006b7588 < (int)DAT_0069c998) {
-                if ((char)(&DAT_006adb36)[second * 0xae] < 4) {
-                    (&DAT_006adb36)[second * 0xae]++;
+                if ((char)drivers[second].morale < 4) {
+                    drivers[second].morale++;
                 }
-                if (0 < (char)(&DAT_006adb36)[first * 0xae]) {
-                    ((&DAT_006adb36)[first * 0xae])--;
+                if (0 < (char)drivers[first].morale) {
+                    (drivers[first].morale)--;
                 }
             }
             else {
-                if ((char)(&DAT_006adb36)[first * 0xae] < 4) {
-                    (&DAT_006adb36)[first * 0xae]++;
+                if ((char)drivers[first].morale < 4) {
+                    drivers[first].morale++;
                 }
-                if (0 < (char)(&DAT_006adb36)[second * 0xae]) {
-                    ((&DAT_006adb36)[second * 0xae])--;
+                if (0 < (char)drivers[second].morale) {
+                    (drivers[second].morale)--;
                 }
             }
-            if (((char)(&DAT_006adb36)[first * 0xae] < 0) ||
-                ('\n' < (char)(&DAT_006adb36)[first * 0xae])) {
-                (&DAT_006adb36)[first * 0xae] = 0;
+            if (((char)drivers[first].morale < 0) ||
+                ('\n' < (char)drivers[first].morale)) {
+                drivers[first].morale = 0;
             }
-            else if (4 < (char)(&DAT_006adb36)[first * 0xae]) {
-                (&DAT_006adb36)[first * 0xae] = 4;
+            else if (4 < (char)drivers[first].morale) {
+                drivers[first].morale = 4;
             }
             if (DAT_0057b2ee != 0) {
                 if (DAT_0057b2e6 != 0) {

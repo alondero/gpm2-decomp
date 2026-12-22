@@ -3,25 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern int unused_0;
-extern unsigned char DAT_0069eb5a;
-extern unsigned char DAT_0069eb5b;
-extern unsigned char DAT_0069ee9c;
-extern unsigned char DAT_0069eeb4;
-extern unsigned char DAT_0069eecc;
-extern unsigned char DAT_0069f132;
-extern unsigned char DAT_0069f136;
-extern unsigned char DAT_0069f13a;
-extern unsigned char DAT_0069f13e;
-extern unsigned char DAT_0069f142;
-extern unsigned char DAT_0069f146;
-extern unsigned char DAT_0069f14a;
-extern unsigned char DAT_0069f14e;
-extern unsigned char DAT_0069f152;
-extern unsigned char DAT_0069f156;
-extern unsigned char DAT_0069f157;
-extern unsigned char DAT_0069f158;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006b3d4c;
 int FUN_00441650(int param_1);
@@ -39,12 +23,12 @@ void FUN_004c1130(unsigned int param_1)
     pp = FUN_00441710(param_1);
     jj = 0;
     mm = FUN_004c1580(pp);
-    *(int *)(&DAT_0069f132 + param_1 * 0xe78) =
-        (*(short *)(&DAT_0069eecc + param_1 * 0xe78) * mm) / 100;
-    *(int *)(&DAT_0069f136 + param_1 * 0xe78) =
-        ((100 - *(short *)(&DAT_0069eecc + param_1 * 0xe78)) * mm) / 100;
-    *(unsigned int *)(&DAT_0069f13a + param_1 * 0xe78) =
-        *(unsigned int *)(&DAT_0069f136 + param_1 * 0xe78);
+    teams[param_1].mechanics.output =
+        (teams[param_1].line_share[2].overall * mm) / 100;
+    teams[param_1].mechanics.available =
+        ((100 - teams[param_1].line_share[2].overall) * mm) / 100;
+    teams[param_1].mechanics.capacity =
+        teams[param_1].mechanics.available;
     pp = FUN_00441650(param_1);
     if ((pp < 0) || (pp >= 0x20)) {
         pp = 0;
@@ -53,16 +37,16 @@ void FUN_004c1130(unsigned int param_1)
         mm = mm + (int)*(short *)(&DAT_006b3d4c + pp * 0x4c + jj * 2) *
             (jj + 1) * 0x14;
     }
-    if ((&DAT_0069eb5a)[param_1 * 0xe78] == '') {
+    if (teams[param_1].facility_state[0] == 2) {
         mm = mm * 3;
         mm = mm >> 1;
     }
-    *(int *)(&DAT_0069f13e + param_1 * 0xe78) =
-        (*(short *)(&DAT_0069ee9c + param_1 * 0xe78) * mm) / 100;
-    *(int *)(&DAT_0069f142 + param_1 * 0xe78) =
-        ((100 - *(short *)(&DAT_0069ee9c + param_1 * 0xe78)) * mm) / 100;
-    *(unsigned int *)(&DAT_0069f146 + param_1 * 0xe78) =
-        *(unsigned int *)(&DAT_0069f142 + param_1 * 0xe78);
+    teams[param_1].design.output =
+        (teams[param_1].line_share[0].overall * mm) / 100;
+    teams[param_1].design.available =
+        ((100 - teams[param_1].line_share[0].overall) * mm) / 100;
+    teams[param_1].design.capacity =
+        teams[param_1].design.available;
     pp = FUN_004416b0(param_1);
     if ((pp < 0) || (pp >= 0x20)) {
         pp = 0;
@@ -71,7 +55,7 @@ void FUN_004c1130(unsigned int param_1)
         mm = mm + (int)*(short *)(&DAT_006ac4fc + pp * 0x4c + jj * 2) *
             (jj + 1) * 0x14;
     }
-    if ((&DAT_0069eb5b)[param_1 * 0xe78] == '') {
+    if (teams[param_1].facility_state[1] == 2) {
         mm = mm * 3;
         mm = mm >> 1;
     }
@@ -79,13 +63,13 @@ void FUN_004c1130(unsigned int param_1)
         mm = mm * 0x6e;
         mm = mm / 100;
     }
-    *(int *)(&DAT_0069f14a + param_1 * 0xe78) =
-        (*(short *)(&DAT_0069eeb4 + param_1 * 0xe78) * mm) / 100;
-    *(int *)(&DAT_0069f14e + param_1 * 0xe78) =
-        ((100 - *(short *)(&DAT_0069eeb4 + param_1 * 0xe78)) * mm) / 100;
-    *(unsigned int *)(&DAT_0069f152 + param_1 * 0xe78) =
-        *(unsigned int *)(&DAT_0069f14e + param_1 * 0xe78);
-    (&DAT_0069f156)[param_1 * 0xe78] = 0;
-    (&DAT_0069f157)[param_1 * 0xe78] = 0;
-    (&DAT_0069f158)[param_1 * 0xe78] = 0;
+    teams[param_1].engineering.output =
+        (teams[param_1].line_share[1].overall * mm) / 100;
+    teams[param_1].engineering.available =
+        ((100 - teams[param_1].line_share[1].overall) * mm) / 100;
+    teams[param_1].engineering.capacity =
+        teams[param_1].engineering.available;
+    teams[param_1].field_626 = 0;
+    teams[param_1].field_627 = 0;
+    teams[param_1].field_628 = 0;
 }

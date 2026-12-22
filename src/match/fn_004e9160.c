@@ -7,6 +7,8 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "driver.h"
+#include "team.h"
 
 extern int unused_0;
 extern int DAT_0069c998;
@@ -92,8 +94,8 @@ void FUN_004e9160(void)
             strcpy(f.text, &DAT_0071b074);
         }
         f.same_high = (unsigned int)((unsigned int)(unsigned short)((&DAT_006b7434)[f.index] >> 0x10) == f.high);
-        if (((unsigned char)(&DAT_006adb21)[f.driver * 0xae] < 0xe) &&
-            ((&DAT_0069eb3b)[(unsigned int)(unsigned char)(&DAT_006adb21)[f.driver * 0xae] * 0xe78] == 1)) {
+        if ((drivers[f.driver].team < 0xe) &&
+            (teams[(unsigned int)drivers[f.driver].team].control == 1)) {
             DAT_006dd4f8 = 0xdc;
         }
         else {
@@ -101,17 +103,17 @@ void FUN_004e9160(void)
         }
         FUN_004039a0(f.text, f.x, f.y, 0);
         FUN_004039a0(FUN_004087b0(f.driver), 0xc3, f.y, 0);
-        if ((&DAT_006adb21)[f.driver * 0xae] == 14) {
+        if (drivers[f.driver].team == 14) {
             LoadStringA(DAT_006f7348, 0x22f9, &DAT_006dace0, 0xff);
             f.slot4 = &DAT_006dace0;
             FUN_004039a0(f.slot4, 0x14f, f.y, 0);
         }
         else {
             FUN_004039a0(&DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(unsigned int)(unsigned char)(&DAT_006adb21)[f.driver * 0xae] * 0xe78]
+                (unsigned int)teams[(unsigned int)drivers[f.driver].team].name
                 * 0x14, 0x14f, f.y, 0);
         }
-        sprintf(f.text, &DAT_0071b078, (unsigned int)*(unsigned short *)(&DAT_006adb5a + f.driver * 0xae));
+        sprintf(f.text, &DAT_0071b078, (unsigned int)drivers[f.driver].season_points);
         FUN_004039a0(f.text, 0x1c2, f.y, 0);
         f.row = f.row + 1;
     }
@@ -129,7 +131,7 @@ void FUN_004e9160(void)
         FUN_00414540(f.driver);
         FUN_004091c0(0, 0x204, 0x8c, 0x40, 0x40, DAT_00713cf0);
         DAT_006dd4f8 = 0xdc;
-        if (*(unsigned short *)(&DAT_006adb5a + f.row * 0xae) == *(unsigned short *)(&DAT_006adb5a + f.driver * 0xae)) {
+        if (drivers[f.row].season_points == drivers[f.driver].season_points) {
             LoadStringA(DAT_006f7348, 0x277f, &DAT_006dace0, 0xff);
             f.slot6 = &DAT_006dace0;
             FUN_00403d00(f.slot6, 0x224, 0xd2, 3);

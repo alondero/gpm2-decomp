@@ -3,12 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 extern char DAT_0058abc8;
 extern char DAT_0058abcc;
 extern unsigned char *DAT_00590102;
 extern int DAT_00590106;
-extern int DAT_00638ba8;
 extern short DAT_00645d00;
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
@@ -41,9 +41,9 @@ void FUN_004f6650(void)
         if ((DAT_00645fe0 == 0) && (FUN_0051ef20((int)DAT_00645fe2) == 1)) {
             qq = (int)DAT_00645fe2;
         }
-        ww = (int)*(short *)(qq * 0x606 + DAT_00638ba8) -
+        ww = (int)cars[qq].x -
             (tt.right / 4);
-        gg = (int)*(short *)(qq * 0x606 + 2 + DAT_00638ba8) -
+        gg = (int)cars[qq].y -
             (tt.bottom / 4);
         if (ww < 0) {
             ww = 0;

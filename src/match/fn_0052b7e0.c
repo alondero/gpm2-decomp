@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052b7e0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
 extern int DAT_0069c998;
 extern int DAT_006be744;
 extern char DAT_006e574c[];
@@ -43,7 +44,7 @@ void FUN_0052b7e0(void)
                 else {
                     _f.local_8 = _f.local_4 << 4;
                 }
-                FUN_00406de0(FUN_004087b0(*(short *)(*(int *)(DAT_006e574c + (DAT_0069c998 << 6)) * 0x606 + DAT_00638ba8 + 0x22)), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_8 + 0x24, 0, 0xb);
+                FUN_00406de0(FUN_004087b0(cars[*(int *)(DAT_006e574c + (DAT_0069c998 << 6))].driver), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_8 + 0x24, 0, 0xb);
                 if (_f.local_4 >= 0xd) {
                     _f.local_c = _f.local_4 - 0xd << 4;
                 }
@@ -60,7 +61,7 @@ void FUN_0052b7e0(void)
             else {
                 _f.local_10 = _f.local_4 << 4;
             }
-            FUN_00406de0(FUN_004087b0(*(short *)(*(int *)(DAT_006e574c + (DAT_0069c998 << 6)) * 0x606 + DAT_00638ba8 + 0x22)), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_10 + 0x24, 0, 0x64);
+            FUN_00406de0(FUN_004087b0(cars[*(int *)(DAT_006e574c + (DAT_0069c998 << 6))].driver), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_10 + 0x24, 0, 0x64);
             if (_f.local_4 >= 0xd) {
                 _f.local_14 = _f.local_4 - 0xd << 4;
             }

@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00445e60.
 
+#include "driver.h"
+
 extern int DAT_0069c994;
 extern char DAT_0069c998[];
 extern char DAT_0069c99c[];
-extern char DAT_006adb21[];
-extern char DAT_006adb22[];
 extern int DAT_006be734;
 extern int DAT_00713cf0;
 extern int DAT_00715090;
@@ -37,9 +37,9 @@ void FUN_00445e60(void)
     switch (DAT_00715090) {
     case 1:
         for (; _f.local_c < 0x4e; _f.local_c++) {
-            *(char *)(DAT_006adb21 + _f.local_c * 0xae) = *(char *)(_f.local_8);
+            drivers[_f.local_c].team = *(char *)(_f.local_8);
             _f.local_8++;
-            *(char *)(DAT_006adb22 + _f.local_c * 0xae) = *(char *)(_f.local_8);
+            drivers[_f.local_c].seat = *(char *)(_f.local_8);
             _f.local_8++;
         }
     case 0:
@@ -68,12 +68,12 @@ void FUN_00445e60(void)
                 _f.local_4 = FUN_004417d0(*(int *)DAT_0069c99c, *(int *)DAT_0069c998);
                 _f.local_14 = FUN_004417d0(_f.local_10, DAT_00715090 - 3);
                 if (_f.local_4 != 0) {
-                    *(char *)(DAT_006adb21 + (_f.local_4 - 1) * 0xae) = (char)_f.local_10;
-                    *(char *)(DAT_006adb22 + (_f.local_4 - 1) * 0xae) = DAT_00715090 - 3;
+                    drivers[_f.local_4 - 1].team = (char)_f.local_10;
+                    drivers[_f.local_4 - 1].seat = DAT_00715090 - 3;
                 }
                 if (_f.local_14 != 0) {
-                    *(char *)(DAT_006adb21 + (_f.local_14 - 1) * 0xae) = *(char *)DAT_0069c99c;
-                    *(char *)(DAT_006adb22 + (_f.local_14 - 1) * 0xae) = *(char *)DAT_0069c998;
+                    drivers[_f.local_14 - 1].team = *(char *)DAT_0069c99c;
+                    drivers[_f.local_14 - 1].seat = *(char *)DAT_0069c998;
                 }
                 FUN_00445cf0(_f.local_10, _f.local_10, DAT_00715090 - 3, 0xb, 0, 1);
                 FUN_00445cf0(*(int *)DAT_0069c99c, *(int *)DAT_0069c99c, *(int *)DAT_0069c998, 0xb, 0, 1);

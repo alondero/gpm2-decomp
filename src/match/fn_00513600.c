@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00513600.
 
+#include "car.h"
+
 extern int DAT_0054dfa4;
 extern int DAT_0054dfc0;
 extern int DAT_0054dfc4;
 extern int DAT_0054dfcc;
-extern int DAT_00638ba8;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
@@ -22,5 +23,5 @@ void FUN_00513600(int param_1, int param_2, int param_3)
     DAT_0054dfcc = param_1;
     DAT_0054dfc4 = param_2;
     DAT_0054dfc0 = param_3;
-    DAT_0054dfa4 = *(unsigned char *)(DAT_00638ba8 + DAT_0069c99c * 1542 + 0x511);
+    DAT_0054dfa4 = cars[DAT_0069c99c].tyre_set;
 }

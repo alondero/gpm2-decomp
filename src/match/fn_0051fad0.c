@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051fad0.
 
-extern unsigned char DAT_0069eb58[];
-extern unsigned char DAT_0069eb3b[];
+#include "team.h"
+
 extern short DAT_0066d250;
 extern unsigned char DAT_0066d3e0[];
 extern unsigned char DAT_006dc7e0;
@@ -17,8 +17,8 @@ void FUN_0051fad0(void)
     ii = 0;
     jj = 0;
     for (; ii < 0xd && jj < 4; ii++) {
-        if (DAT_0069eb58[ii * 3704] == DAT_0066d250 || ((rand() << 2) / 0x7fff) == 0) {
-            if (DAT_0069eb3b[ii * 3704] == 0) {
+        if (teams[ii].home_circuit == DAT_0066d250 || ((rand() << 2) / 0x7fff) == 0) {
+            if (teams[ii].control == 0) {
                 DAT_0066d3e0[jj * 10] = ii;
                 DAT_0066d3e0[jj * 10 + 2] = 0;
                 *(short *)(DAT_0066d3e0 + jj * 10 + 4) = 0x270f;

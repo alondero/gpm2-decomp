@@ -1,13 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047d490.
 
+#include "team.h"
+
 extern int DAT_0069c99c;
 extern unsigned char DAT_0069cf0c;
 extern short DAT_0069eb24;
-extern char DAT_0069ee10[];
 extern char DAT_0069ee24[];
-extern char DAT_0069ee74[];
-extern char DAT_0069ee88[];
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -45,7 +44,7 @@ void FUN_0047d490(int param_1)
     local_74_a = 0x11c;
     return;
     DAT_006dd4f8 = 0xdc;
-    if (*(unsigned char *)(DAT_0069ee10 + DAT_0069c99c + DAT_006dc7e0 * 0xe78) == 0x1a) {
+    if (teams[DAT_006dc7e0].goods_state[DAT_0069c99c] == 0x1a) {
         LoadStringA(DAT_006f7348, 0x1fa8, (int)DAT_006dace0, 0xff);
         local_78_a = (int)DAT_006dace0;
         sprintf((int)local_6c_p, local_78_a, FUN_004a63f0((int)DAT_007186a0, *(int *)(DAT_0069ee24 + (DAT_0069c99c << 2) + DAT_006dc7e0 * 0xe78)));
@@ -53,7 +52,7 @@ void FUN_0047d490(int param_1)
         FUN_004039a0((int)local_6c_p, 0x137, local_74_a, 0);
         LoadStringA(DAT_006f7348, 0x1faf, (int)DAT_006dace0, 0xff);
         local_7c_p = (int)DAT_006dace0;
-        sprintf((int)local_6c_p, local_7c_p, *(unsigned char *)(DAT_0069ee88 + DAT_0069c99c + DAT_006dc7e0 * 0xe78), *(unsigned char *)(DAT_0069ee74 + DAT_0069c99c + DAT_006dc7e0 * 0xe78));
+        sprintf((int)local_6c_p, local_7c_p, teams[DAT_006dc7e0].goods_races[DAT_0069c99c], teams[DAT_006dc7e0].goods_races_left[DAT_0069c99c]);
         local_74_a += 0x1e;
         FUN_004039a0((int)local_6c_p, 0x137, local_74_a, 0);
     }
@@ -67,7 +66,7 @@ void FUN_0047d490(int param_1)
         local_74_a += 0x10;
         local_70_a = FUN_004a61e0((int)DAT_007186a4, *(int *)(DAT_0069ee24 + (DAT_0069c99c << 2) + DAT_006dc7e0 * 0xe78), 0x137, local_74_a, 0);
         DAT_006dd4f8 = 0xdc;
-        if (*(unsigned char *)(DAT_0069ee88 + DAT_0069c99c + DAT_006dc7e0 * 0xe78) == 1) {
+        if (teams[DAT_006dc7e0].goods_races[DAT_0069c99c] == 1) {
             LoadStringA(DAT_006f7348, 0x18cc, (int)DAT_006dace0, 0xff);
             local_84_a = (int)DAT_006dace0;
             FUN_004039a0(local_84_a, local_70_a, local_74_a, 0);
@@ -77,7 +76,7 @@ void FUN_0047d490(int param_1)
             local_88_a = (int)DAT_006dace0;
             FUN_004039a0(local_88_a, local_70_a, local_74_a, 0);
             DAT_006dd4f8 = 0xb;
-            sprintf((int)local_6c_p, (int)DAT_007186a8, *(unsigned char *)(DAT_0069ee88 + DAT_0069c99c + DAT_006dc7e0 * 0xe78));
+            sprintf((int)local_6c_p, (int)DAT_007186a8, teams[DAT_006dc7e0].goods_races[DAT_0069c99c]);
             local_74_a += 0x10;
             local_70_a = FUN_004039a0((int)local_6c_p, 0x137, local_74_a, 0);
             DAT_006dd4f8 = 0xdc;
@@ -88,8 +87,8 @@ void FUN_0047d490(int param_1)
     }
     local_74_a = 0x14c;
     for (; local_8 < 0x14; local_8++) {
-        if (*(unsigned char *)(DAT_0069ee10 + local_8 + DAT_006dc7e0 * 0xe78) < 0x1a && *(unsigned char *)(DAT_0069ee74 + local_8 + DAT_006dc7e0 * 0xe78) + DAT_0069eb24 < DAT_0069cf0c) {
-            local_4_l += (int)((unsigned int)*(int *)(DAT_0069ee24 + (local_8 << 2) + DAT_006dc7e0 * 0xe78) / *(unsigned char *)(DAT_0069ee88 + local_8 + DAT_006dc7e0 * 0xe78) * *(unsigned char *)(DAT_0069ee74 + local_8 + DAT_006dc7e0 * 0xe78));
+        if (teams[DAT_006dc7e0].goods_state[local_8] < 0x1a && teams[DAT_006dc7e0].goods_races_left[local_8] + DAT_0069eb24 < DAT_0069cf0c) {
+            local_4_l += (int)((unsigned int)*(int *)(DAT_0069ee24 + (local_8 << 2) + DAT_006dc7e0 * 0xe78) / teams[DAT_006dc7e0].goods_races[local_8] * teams[DAT_006dc7e0].goods_races_left[local_8]);
         }
     }
     DAT_006dd4f8 = 0x64;

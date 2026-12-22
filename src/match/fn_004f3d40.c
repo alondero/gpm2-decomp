@@ -13,14 +13,10 @@
 #undef sprintf
 #undef strcat
 #undef strchr
+#include "team.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern unsigned char DAT_0069eb48;
-extern unsigned char DAT_0069eb4a;
-extern unsigned char DAT_0069eb4b;
-extern unsigned char DAT_0069eb4c;
-extern char DAT_0069f96a;
 extern char DAT_006e8b10;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -65,25 +61,25 @@ void FUN_004f3d40(void)
     _f.local_c = 0;
     _f.iVar1 = atoi(&DAT_006dd500 + 0xc8);
     if (FUN_004f08e0((int)DAT_006dc7e0, DAT_0069c998, _f.iVar1) != 0) {
-        if ((&DAT_0069eb48)[DAT_006dc7e0 * 0xe78] != '') {
-            _f.local_c = (unsigned int)(unsigned char)(&DAT_0069eb4b)[DAT_006dc7e0 * 0xe78] *
-                *(int *)(&DAT_0069eb4c + DAT_006dc7e0 * 0xe78);
+        if (teams[DAT_006dc7e0].fuel_supplier != 5) {
+            _f.local_c = (unsigned int)teams[DAT_006dc7e0].fuel_races_left *
+                teams[DAT_006dc7e0].fuel_cost;
         }
         _f.local_8 = FUN_004f1b20(DAT_0069c998, _f.iVar1);
         _f.uVar3 = atol(&DAT_006dd500 + 0xfa);
         LoadStringA(DAT_006f7348, 0x270d, &DAT_006dace0, 0xff);
         _f.ff = (int)&DAT_006dace0;
         sprintf(_f.local_138, _f.ff, _f.iVar1, FUN_004a6370(_f.uVar3));
-        if (((&DAT_0069eb48)[DAT_006dc7e0 * 0xe78] != '') &&
-            (0 < (unsigned char)(&DAT_0069eb4b)[DAT_006dc7e0 * 0xe78])) {
+        if ((teams[DAT_006dc7e0].fuel_supplier != 5) &&
+            (0 < teams[DAT_006dc7e0].fuel_races_left)) {
             strcat(_f.local_138, &DAT_0071b308);
             LoadStringA(DAT_006f7348, 0x2711, &DAT_006dace0, 0xff);
             _f.ss = (int)&DAT_006dace0;
             sprintf((char *)strchr(_f.local_138, 0), _f.ss, FUN_004a6370(_f.local_c),
                 (int)(&DAT_006e8b10 +
-                (unsigned int)(unsigned char)(&DAT_0069eb48)[DAT_0069c994 * 0xe78] * 0x24));
+                (unsigned int)teams[DAT_0069c994].fuel_supplier * 0x24));
         }
-        _f.local_8 = FUN_004f1dc0(_f.local_8, (int)*(short *)(&DAT_0069f96a + DAT_006dc7e0 * 0xe78), 100);
+        _f.local_8 = FUN_004f1dc0(_f.local_8, (int)teams[DAT_006dc7e0].fuel_haggle, 100);
         if (0 + _f.uVar3 >= _f.local_8) {
             LoadStringA(DAT_006f7348, 0x2221, &DAT_006e8a00, 0xff);
             _f.cc = (int)&DAT_006e8a00;
@@ -91,10 +87,10 @@ void FUN_004f3d40(void)
                 if (_f.local_c != 0) {
                     FUN_00407a50((int)DAT_006dc7e0, -_f.local_c);
                 }
-                (&DAT_0069eb4a)[DAT_006dc7e0 * 0xe78] = (char)_f.iVar1;
-                (&DAT_0069eb4b)[DAT_006dc7e0 * 0xe78] = (&DAT_0069eb4a)[DAT_006dc7e0 * 0xe78];
-                (&DAT_0069eb48)[DAT_006dc7e0 * 0xe78] = (char)DAT_0069c998;
-                *(unsigned int *)(&DAT_0069eb4c + DAT_006dc7e0 * 0xe78) = _f.uVar3;
+                teams[DAT_006dc7e0].fuel_races = (char)_f.iVar1;
+                teams[DAT_006dc7e0].fuel_races_left = teams[DAT_006dc7e0].fuel_races;
+                teams[DAT_006dc7e0].fuel_supplier = (char)DAT_0069c998;
+                teams[DAT_006dc7e0].fuel_cost = _f.uVar3;
                 FUN_004de2e0((int)DAT_006dc7e0, 0, 0xe, 3, DAT_0069c998, 0xffffffff);
                 FUN_00504890((int)DAT_006dc7e0, 2, DAT_0069c998, _f.iVar1);
                 FUN_00406e20(0);

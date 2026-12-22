@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005209f0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
 extern unsigned char DAT_006510d1;
 extern unsigned char DAT_0066dc37;
 extern char DAT_0066dea0[];
@@ -27,12 +28,12 @@ void FUN_005209f0(int param_1, int param_2, int param_3)
     _f.local_10 = -1;
     _f.local_c = param_3;
     if (param_2 != -1) {
-        _f.local_10 = *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x24);
-        _f.local_18 = *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x22);
+        _f.local_10 = cars[param_2].team;
+        _f.local_18 = cars[param_2].driver;
     }
     if (param_1 != -1) {
-        _f.local_14 = *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x24);
-        _f.local_8 = *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x22);
+        _f.local_14 = cars[param_1].team;
+        _f.local_8 = cars[param_1].driver;
     }
     if (DAT_0066dc37 == 5) {
         switch (param_3) {
@@ -48,7 +49,7 @@ void FUN_005209f0(int param_1, int param_2, int param_3)
             FUN_0052e690(0xb, -1, -1);
             break;
         default:
-            if (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 6) == 0x82) {
+            if (cars[param_1].state == 0x82) {
                 return;
             }
             else {
@@ -85,12 +86,12 @@ void FUN_005209f0(int param_1, int param_2, int param_3)
     }
     if (((param_2 == -1 && (param_1 == -1 || (1 << (char)_f.local_4 & *(unsigned char *)(DAT_0066e4e0 + param_1)) != 0)) || (param_2 != -1 && (1 << (char)_f.local_4 & *(unsigned char *)(DAT_0066e4e0 + param_2)) != 0) || param_3 == 0x14) && DAT_006510d1 != 9 && (DAT_006510d1 == 0 || DAT_006510d1 == 1 || DAT_006510d1 == 0xa || param_3 == 0x14)) {
         if (_f.local_c == 1 || _f.local_c == 0xa) {
-            if (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 6) == 0x86 || *(short *)(param_1 * 0x606 + DAT_00638ba8 + 6) == 0x84 || *(short *)(param_1 * 0x606 + DAT_00638ba8 + 6) == 0x85 || *(short *)(param_1 * 0x606 + DAT_00638ba8 + 6) == 0x82) {
+            if (cars[param_1].state == 0x86 || cars[param_1].state == 0x84 || cars[param_1].state == 0x85 || cars[param_1].state == 0x82) {
                 return;
             }
         }
         else {
-            if ((_f.local_c == 7 || _f.local_c == 8) && *(unsigned char *)(param_1 * 0x606 + DAT_00638ba8 + 0x50d) == 0x64) {
+            if ((_f.local_c == 7 || _f.local_c == 8) && cars[param_1].pit_wish == 0x64) {
                 return;
             }
         }

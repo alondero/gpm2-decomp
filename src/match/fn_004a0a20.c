@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a0a20.
 
-extern unsigned int DAT_00638ba8;
+#include "car.h"
+
 extern unsigned char DAT_0066dc37;
 
 int FUN_004a0a20(int param_1)
@@ -17,9 +18,9 @@ int FUN_004a0a20(int param_1)
     f.unused1 = 0;
     f.unused2 = 0;
     do {
-        if (*(short *)(f.index * 0x606 + 0xc + DAT_00638ba8) == param_1) {
-            if ((*(unsigned char *)(f.index * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37) ||
-                ((unsigned int)*(unsigned char *)(f.index * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37 + 0x14)) {
+        if (cars[f.index].position == param_1) {
+            if ((cars[f.index].status == DAT_0066dc37) ||
+                ((unsigned int)cars[f.index].status == DAT_0066dc37 + 0x14)) {
                 f.valid = 1;
             }
             else {

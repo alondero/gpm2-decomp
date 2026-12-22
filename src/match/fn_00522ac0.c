@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00522ac0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
 extern char DAT_006dace0[];
 extern int DAT_006f7348;
 extern char DAT_0071c320[];
@@ -37,7 +38,7 @@ int FUN_00522ac0(int param_1, int param_2, int param_3, int param_4)
     _f.local_14 = 0;
     *(struct block_12 *)&_f.local_c = *(struct block_12 *)(FUN_00522750((int)_f.local_20, param_1, param_2));
     if (_f.local_c == -1) {
-        _f.local_10 = *(unsigned char *)(param_1 * 0x606 + DAT_00638ba8 + 0x21) - *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x21);
+        _f.local_10 = cars[param_1].lap - cars[param_2].lap;
         if (_f.local_10 != 0) {
             LoadStringA(DAT_006f7348, 0x12e0, (int)DAT_006dace0, 0xff);
             _f.local_24 = (int)DAT_006dace0;

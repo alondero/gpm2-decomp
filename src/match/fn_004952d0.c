@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004952d0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+#include "driver.h"
+
 extern char DAT_00645fca;
 extern unsigned char DAT_0066dc37;
 extern short DAT_0069cefa;
-extern char DAT_006adb2e[];
 
 void FUN_004952d0(int param_1)
 {
@@ -46,7 +47,7 @@ void FUN_004952d0(int param_1)
     int local_8;
     int local_4_l;
 
-    local_90_a = *(char *)(*(unsigned char *)(param_1 * 0x606 + DAT_00638ba8 + 0x511) * 3 + param_1 * 0x606 + DAT_00638ba8 + 0x519);
+    local_90_a = cars[param_1].tyres[cars[param_1].tyre_set].condition;
     local_14_b = 0;
     local_8c_p = 0x32;
     local_88_a = 0x19;
@@ -79,11 +80,11 @@ void FUN_004952d0(int param_1)
     local_1c_a = 0x12;
     local_18_b = 0x19;
     local_10_f = 0;
-    if (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x22) == -1) {
+    if (cars[param_1].driver == -1) {
     }
     else {
-        local_4_l = *(char *)(DAT_006adb2e + *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x22) * 0xae);
-        local_c_g = *(unsigned char *)(*(unsigned char *)(param_1 * 0x606 + DAT_00638ba8 + 0x511) * 3 + param_1 * 0x606 + DAT_00638ba8 + 0x517);
+        local_4_l = (char)drivers[cars[param_1].driver].wet_weather;
+        local_c_g = cars[param_1].tyres[cars[param_1].tyre_set].compound;
         if (DAT_00645fca >= 2) {
             local_10_f += DAT_00645fca * 0x7530 + 0xfa0;
             if (DAT_00645fca > local_4_l) {
@@ -97,13 +98,13 @@ void FUN_004952d0(int param_1)
         else {
             local_10_f += *(int *)((char *)&local_8c_p + (local_c_g - 6) * 0x14 + DAT_00645fca * 4) * 0x1f4;
         }
-        local_8 = *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x576) - DAT_0069cefa;
-        local_8 += *(char *)(param_1 * 0x606 + DAT_00638ba8 + 0x7e) * 2;
-        if (*(char *)(param_1 * 0x606 + DAT_00638ba8 + 0x7e) > 7) {
-            local_8 += (*(char *)(param_1 * 0x606 + DAT_00638ba8 + 0x7e) - 7) * 0x64;
+        local_8 = cars[param_1].field_576 - DAT_0069cefa;
+        local_8 += cars[param_1].fuel_laps * 2;
+        if (cars[param_1].fuel_laps > 7) {
+            local_8 += (cars[param_1].fuel_laps - 7) * 0x64;
         }
-        if (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x1a) < 5 && DAT_0066dc37 == 5) {
-            local_10_f += (5 - *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x1a)) * 0x1770;
+        if (cars[param_1].laps_since_pit < 5 && DAT_0066dc37 == 5) {
+            local_10_f += (5 - cars[param_1].laps_since_pit) * 0x1770;
         }
         local_10_f += local_8 * 0x16;
         local_14_b -= local_10_f / 0x64;
@@ -136,6 +137,6 @@ void FUN_004952d0(int param_1)
                 }
             }
         }
-        *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x532) = local_14_b;
+        cars[param_1].score = local_14_b;
     }
 }

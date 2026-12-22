@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005185e0.
 
+#include "car.h"
+
 extern char DAT_00638818[];
 extern char DAT_0063881a[];
 extern char DAT_0063881c[];
-extern int DAT_00638ba8;
 extern short DAT_00651b78;
 extern char DAT_0066d110[];
 extern short DAT_0066d26a;
@@ -64,7 +65,7 @@ void FUN_005185e0(void)
     _f.local_e4 += 0x19;
     FUN_0050b630((int)_f.local_cc, _f.local_dc, _f.local_e4);
     if (DAT_0066dc37 == 5) {
-        _f.local_d0 = *(short *)(DAT_0069c994 * 0x606 + DAT_00638ba8 + 0xc) + 1;
+        _f.local_d0 = cars[DAT_0069c994].position + 1;
         LoadStringA(DAT_006f7348, 0x23be, (int)DAT_006dace0, 0xff);
         _f.local_f8 = (int)DAT_006dace0;
         sprintf((int)_f.local_cc, _f.local_f8, _f.local_d0);
@@ -82,13 +83,13 @@ void FUN_005185e0(void)
     sprintf((int)_f.local_cc, _f.local_fc, _f.local_e8, _f.local_4, _f.local_d4);
     _f.local_e4 += 0x1a;
     FUN_0050b630((int)_f.local_cc, _f.local_dc, _f.local_e4);
-    _f.local_d0 = *(short *)(DAT_0069c994 * 0x606 + DAT_00638ba8 + 0xc);
+    _f.local_d0 = cars[DAT_0069c994].position;
     for (_f.local_ec = 0; (DAT_0066d26a + 0) > _f.local_ec; _f.local_ec++) {
-        if (*(short *)(_f.local_ec * 0x606 + DAT_00638ba8 + 0xc) == _f.local_d0 - 1) {
+        if (cars[_f.local_ec].position == _f.local_d0 - 1) {
             _f.local_f0 = _f.local_ec;
         }
         else {
-            if (*(short *)(_f.local_ec * 0x606 + DAT_00638ba8 + 0xc) == _f.local_d0 + 1) {
+            if (cars[_f.local_ec].position == _f.local_d0 + 1) {
                 _f.local_e0 = _f.local_ec;
             }
         }

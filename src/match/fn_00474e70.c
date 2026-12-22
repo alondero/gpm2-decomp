@@ -1,10 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00474e70.
 
-extern char DAT_0069ec14[];
-extern char DAT_0069ec18[];
-extern char DAT_0069ec1c[];
-extern char DAT_0069ec20[];
+#include "team.h"
 
 int FUN_00474e70(int param_1)
 {
@@ -14,7 +11,7 @@ int FUN_00474e70(int param_1)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (unsigned int)*(int *)(DAT_0069ec14 + param_1 * 0xe78) / *(int *)(DAT_0069ec18 + param_1 * 0xe78);
-    _f.local_4 += (unsigned int)*(int *)(DAT_0069ec1c + param_1 * 0xe78) / *(int *)(DAT_0069ec20 + param_1 * 0xe78);
+    _f.local_4 = (unsigned int)teams[param_1].insurance_premium[0] / teams[param_1].insurance_premium[1];
+    _f.local_4 += (unsigned int)teams[param_1].insurance_premium[2] / teams[param_1].insurance_policy[0];
     return _f.local_4;
 }

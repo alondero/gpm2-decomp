@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned int DAT_0068040c;
 extern unsigned int DAT_006909e0;
@@ -58,8 +59,8 @@ void FUN_0045a3c0(void)
     DAT_006909e0 = frame.scan;
     for (; frame.second < 0x10; frame.second = frame.second + 1) {
         if ((*(int *)(&DAT_006b2250 + (DAT_0069c99c * 0x10 + frame.second) * 6) >= 0) &&
-            ((&DAT_0069f16c)[((DAT_006dc7e0 * 0x39e) * 4 + frame.second) + DAT_0069c99c * 0x10] != '')) {
-            FUN_00407420((&DAT_0069f16c)[((DAT_006dc7e0 * 0x39e) * 4 + frame.second) + DAT_0069c99c * 0x10],
+            (teams[DAT_006dc7e0].part_owned[DAT_0069c99c][frame.second] != 16)) {
+            FUN_00407420(teams[DAT_006dc7e0].part_owned[DAT_0069c99c][frame.second],
                 ((frame.second & 3) * 0x45 + 0xb6) - DAT_006e8eec,
                 DAT_007176c8[frame.second >> 2] - DAT_006be744, 0x42, 0x44);
         }

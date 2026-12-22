@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004467f0.
 
+#include "team.h"
+
 extern unsigned char DAT_0069c8b8;
-extern char DAT_0069eb3b[];
-extern char DAT_0069f98a[];
 extern int DAT_00715090;
 extern char DAT_00716256;
 extern int FUN_00406e20();
@@ -24,9 +24,9 @@ void FUN_004467f0(void)
     switch (DAT_00715090) {
     case 0:
         _f.local_8 = FUN_004449a0(0);
-        *(char *)(DAT_0069eb3b + _f.local_8 * 0xe78) = 0;
-        *(char *)(DAT_0069eb3b + DAT_0069c8b8 * 0xe78) = 1;
-        *(char *)(DAT_0069f98a + DAT_0069c8b8 * 0xe78) = DAT_00716256;
+        teams[_f.local_8].control = 0;
+        teams[DAT_0069c8b8].control = 1;
+        teams[DAT_0069c8b8].difficulty = DAT_00716256;
         FUN_00444910();
     case 1:
         FUN_00406e20(4);

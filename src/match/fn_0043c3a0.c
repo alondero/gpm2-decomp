@@ -5,27 +5,11 @@
 #define rand rand_hidden
 #include <windows.h>
 #undef rand
+#include "team.h"
 
 extern unsigned char DAT_005c80e0;
 extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb44;
-extern unsigned char DAT_0069eb45;
-extern unsigned char DAT_0069eb50;
-extern unsigned char DAT_0069eccc;
-extern unsigned char DAT_0069ed20;
-extern unsigned char DAT_0069ed3e;
-extern unsigned char DAT_0069edb6;
-extern unsigned char DAT_0069edd4;
-extern unsigned char DAT_0069edf2;
-extern unsigned char DAT_0069f050;
-extern unsigned char DAT_0069f2a3;
 extern unsigned char DAT_0069f2a4;
-extern unsigned char DAT_0069f4ec;
-extern unsigned char DAT_0069f504;
-extern unsigned char DAT_0069f508;
-extern unsigned char DAT_0069f50c;
-extern unsigned char DAT_0069f510;
-extern unsigned char DAT_0069f98a;
 extern unsigned char DAT_0069f9ad;
 extern unsigned char DAT_006a16a3;
 extern unsigned char DAT_006a338d;
@@ -77,11 +61,11 @@ void FUN_0043c3a0(void)
     f.values[7] = 2;
     f.values[8] = 1;
     f.values[9] = 1;
-    if ((&DAT_0069f2a4)[f.row * 0xe78] == 1) {
+    if (teams[f.row].field_774 == 1) {
         DAT_0069eb3b = 0;
         DAT_006a16a3 = 1;
     }
-    else if ((&DAT_0069f2a4)[f.row * 0xe78] == 3) {
+    else if (teams[f.row].field_774 == 3) {
         DAT_0069eb3b = 0;
         DAT_006a5efb = 1;
         f.result = FUN_004417d0(8, 0);
@@ -99,7 +83,7 @@ void FUN_0043c3a0(void)
             }
         }
     }
-    else if ((&DAT_0069f2a4)[f.row * 0xe78] == 4) {
+    else if (teams[f.row].field_774 == 4) {
         DAT_0069eb3b = 0;
         DAT_006a3393 = 1;
         DAT_006a338d = 0;
@@ -107,7 +91,7 @@ void FUN_0043c3a0(void)
         DAT_006a338e = 0x10;
         DAT_006a338f = 3;
     }
-    else if ((&DAT_0069f2a4)[f.row * 0xe78] == 5) {
+    else if (teams[f.row].field_774 == 5) {
         DAT_0069eb3b = 0;
         DAT_006a7beb = 1;
         DAT_006a7be5 = 0;
@@ -117,33 +101,33 @@ void FUN_0043c3a0(void)
     }
     FUN_00444910();
     FUN_00430f10();
-    if ((&DAT_0069f2a4)[f.row * 0xe78] != 0) {
-        (&DAT_0069f98a)[f.row * 0xe78] = DAT_00716256;
+    if (teams[f.row].field_774 != 0) {
+        teams[f.row].difficulty = DAT_00716256;
     }
     for (; f.row < 0xd; f.row = f.row + 1) {
         *(unsigned short *)(&DAT_005c80e0 + f.row * 2) = 0;
-        if ((&DAT_0069f98a)[f.row * 0xe78] == 0) {
-            *(unsigned int *)(&DAT_0069f4ec + f.row * 0xe78) = 20000000;
+        if (teams[f.row].difficulty == 0) {
+            teams[f.row].cash = 20000000;
         }
         else {
-            *(int *)(&DAT_0069f4ec + f.row * 0xe78) =
-                f.values[(unsigned char)(&DAT_0069f2a3)[f.row * 0xe78]] * 1000000;
-            *(unsigned int *)(&DAT_0069f4ec + f.row * 0xe78) =
-                (100 - (unsigned int)(unsigned char)(&DAT_0069f98a)[f.row * 0xe78] * 10) *
-                *(int *)(&DAT_0069f4ec + f.row * 0xe78);
-            *(unsigned int *)(&DAT_0069f4ec + f.row * 0xe78) =
-                *(unsigned int *)(&DAT_0069f4ec + f.row * 0xe78) / 100;
+            teams[f.row].cash =
+                f.values[teams[f.row].quality] * 1000000;
+            teams[f.row].cash =
+                (100 - (unsigned int)teams[f.row].difficulty * 10) *
+                teams[f.row].cash;
+            teams[f.row].cash =
+                (unsigned int)teams[f.row].cash / 100;
         }
-        *(unsigned int *)(&DAT_0069f50c + f.row * 0xe78) = *(unsigned int *)(&DAT_0069f4ec + f.row * 0xe78) >> 2;
-        *(unsigned int *)(&DAT_0069f504 + f.row * 0xe78) =
-            *(unsigned int *)(&DAT_0069f4ec + f.row * 0xe78);
-        *(unsigned int *)(&DAT_0069f508 + f.row * 0xe78) =
-            *(unsigned int *)(&DAT_0069f4ec + f.row * 0xe78);
-        (&DAT_0069f510)[f.row * 0xe78] = 10;
-        if ((&DAT_0069eb3b)[f.row * 0xe78] == 1) {
-            (&DAT_0069eb50)[f.row * 0xe78] = 5;
-            (&DAT_0069eb45)[f.row * 0xe78] = 10;
-            (&DAT_0069eb44)[f.row * 0xe78] = 4;
+        teams[f.row].field_9dc = (unsigned int)teams[f.row].cash >> 2;
+        teams[f.row].cash_last_race =
+            teams[f.row].cash;
+        teams[f.row].cash_last_season =
+            teams[f.row].cash;
+        teams[f.row].loan_rate = 10;
+        if (teams[f.row].control == 1) {
+            teams[f.row].security_adviser = 5;
+            teams[f.row].field_015 = 10;
+            teams[f.row].parts_supplier = 4;
         }
     }
     if (DAT_0069f2a4 == 1) {
@@ -154,7 +138,7 @@ void FUN_0043c3a0(void)
     }
     else if (DAT_0069f2a4 == 2) {
         for (f.row = 0; f.row < 9; f.row = f.row + 1) {
-            (&DAT_0069f050)[f.row] = 10;
+            teams[0].line_progress[f.row] = 10;
         }
     }
     if (DAT_0069f2a4 == 1) {
@@ -162,14 +146,14 @@ void FUN_0043c3a0(void)
         do {
             f.countdown = f.countdown + 1;
         } while (*(short *)(&DAT_006b2e40 + f.countdown * 0x1a) != 0);
-        *(unsigned short *)(&DAT_0069eccc + f.countdown * 2) = 31000;
+        teams[0].sponsor_interest[f.countdown] = 31000;
         for (f.row = 0; f.row < 0x1e; f.row = f.row + 1) {
             if (*(int *)(&DAT_007180f0 + f.row * 4) == 0) {
-                (&DAT_0069ed20)[f.row] = (unsigned char)f.countdown;
-                *(unsigned int *)(&DAT_0069ed3e + f.row * 4) = 1000000;
-                (&DAT_0069edb6)[f.row] = 0x11;
-                (&DAT_0069edd4)[f.row] = 0x11;
-                (&DAT_0069edf2)[f.row] = 0;
+                teams[0].sponsor[f.row] = (unsigned char)f.countdown;
+                teams[0].sponsor_value[f.row] = 1000000;
+                teams[0].sponsor_races_left[f.row] = 0x11;
+                teams[0].sponsor_races[f.row] = 0x11;
+                teams[0].field_2c2[f.row] = 0;
             }
         }
     }
@@ -185,8 +169,8 @@ void FUN_0043c3a0(void)
     for (f.row = 0; f.row < 0x1a; f.row++) {
         if ((*(short *)(&DAT_006b2e40 + f.row * 0x1a) == 4) && (f.countdown-- == 0)) {
             for (f.countdown = 0; f.countdown < 0xe; f.countdown++) {
-                if ((&DAT_0069eb3b)[f.countdown * 0xe78] == '') {
-                    *(unsigned short *)(&DAT_0069eccc + f.row * 2 + f.countdown * 0xe78) = 1;
+                if (teams[f.countdown].control == 1) {
+                    teams[f.countdown].sponsor_interest[f.row] = 1;
                 }
             }
             return;

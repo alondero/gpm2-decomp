@@ -5,15 +5,13 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "team.h"
 
 extern unsigned char DAT_005b0ae0;
 extern unsigned char DAT_005b0af0;
 extern int DAT_005b0b04;
 extern unsigned char DAT_00645dda;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb33;
-extern unsigned char DAT_0069eb3b;
 extern unsigned short DAT_006b1ca2;
 extern unsigned char DAT_006b1ca4;
 extern unsigned short DAT_006b1fac;
@@ -61,15 +59,15 @@ void FUN_0051c0e0(void)
         f.driver = (int)*(short *)(&DAT_006b1ca4 + f.row * 0x1a);
         f.textptr = (int)FUN_00520450(FUN_004087b0(f.temp));
         FUN_004091c0(f.row, 0x32, f.y - 3, 0x21, 0x21, DAT_00713cf0);
-        FUN_004091c0((&DAT_0069eb33)[f.driver * 0xe78], 0x1c2 - f.y, f.y, 0x80, 0x1e, DAT_006f7344);
+        FUN_004091c0(teams[f.driver].livery, 0x1c2 - f.y, f.y, 0x80, 0x1e, DAT_006f7344);
         f.y = f.y + 3;
-        if ((&DAT_0069eb3b)[f.driver * 0xe78] == 1) {
+        if (teams[f.driver].control == 1) {
             FUN_0040d810(f.textptr, 0x82, f.y, 0xe0, 0, 0);
         }
         else {
             FUN_0040d810(f.textptr, 0x82, f.y, 0xdc, 0, 0);
         }
-        FUN_0040d810(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[f.driver * 0xe78] * 0x14, 0x186, f.y, 0xe0, 0, 0);
+        FUN_0040d810(&DAT_0069e0f0 + (unsigned int)teams[f.driver].name * 0x14, 0x186, f.y, 0xe0, 0, 0);
         f.y = f.y + 0x20;
         f.row = f.row + 1;
     }

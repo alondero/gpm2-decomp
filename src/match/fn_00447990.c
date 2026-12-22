@@ -1,15 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00447990.
 
+#include "team.h"
+
 extern unsigned char DAT_0069df02;
-extern unsigned char DAT_0069eb35;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb48;
-extern unsigned char DAT_0069eb4a;
-extern unsigned char DAT_0069eb4b;
-extern unsigned char DAT_0069eb4c;
-extern unsigned char DAT_0069f2a3;
-extern unsigned char DAT_0069f98a;
 unsigned int FUN_004f1b20(int param_1, int param_2);
 
 void FUN_00447990(void)
@@ -24,9 +18,9 @@ void FUN_00447990(void)
     local_1c[3] = 0;
     local_1c[4] = 0;
     for (local_20 = 0; local_20 < 0xd; local_20 = local_20 + 1) {
-        if (((&DAT_0069eb3b)[local_20 * 0xe78] == 0) || ((&DAT_0069f98a)[local_20 * 0xe78] == 0))
+        if ((teams[local_20].control == 0) || (teams[local_20].difficulty == 0))
         {
-            local_8 = (int)(unsigned int)(unsigned char)(&DAT_0069f2a3)[local_20 * 0xe78] >> 1;
+            local_8 = (int)(unsigned int)teams[local_20].quality >> 1;
             while (local_1c[local_8] >= 4) {
                 if (local_8 == 4) {
                     local_8 = 0;
@@ -35,16 +29,16 @@ void FUN_00447990(void)
                     local_8 = local_8 + 1;
                 }
             }
-            if ((&DAT_0069eb35)[local_20 * 0xe78] != 16) {
-                (&DAT_0069eb48)[local_20 * 0xe78] =
-                    (&DAT_0069df02)[(unsigned int)(unsigned char)(&DAT_0069eb35)[local_20 * 0xe78] * 0x20];
+            if (teams[local_20].engine != 16) {
+                teams[local_20].fuel_supplier =
+                    (&DAT_0069df02)[(unsigned int)teams[local_20].engine * 0x20];
             }
             else {
-                (&DAT_0069eb48)[local_20 * 0xe78] = (unsigned char)local_8;
+                teams[local_20].fuel_supplier = (unsigned char)local_8;
             }
-            (&DAT_0069eb4b)[local_20 * 0xe78] = 0x10;
-            (&DAT_0069eb4a)[local_20 * 0xe78] = (&DAT_0069eb4b)[local_20 * 0xe78];
-            *(unsigned int *)(&DAT_0069eb4c + local_20 * 0xe78) = FUN_004f1b20((&DAT_0069eb48)[local_20 * 0xe78], (&DAT_0069eb4a)[local_20 * 0xe78]);
+            teams[local_20].fuel_races_left = 0x10;
+            teams[local_20].fuel_races = teams[local_20].fuel_races_left;
+            teams[local_20].fuel_cost = FUN_004f1b20(teams[local_20].fuel_supplier, teams[local_20].fuel_races);
             local_1c[local_8] = local_1c[local_8] + 1;
         }
     }

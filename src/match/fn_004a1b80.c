@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a1b80.
 
-extern unsigned int DAT_00638ba8;
+#include "car.h"
 
 unsigned int FUN_004a1b80(int param_1, int param_2)
 {
@@ -11,9 +11,9 @@ unsigned int FUN_004a1b80(int param_1, int param_2)
         int x;
     } s;
 
-    s.x = (int)*(short *)(param_1 * 0x606 + DAT_00638ba8);
-    s.y = (int)*(short *)(param_1 * 0x606 + 2 + DAT_00638ba8);
-    switch((int)*(short *)(param_1 * 0x606 + 10 + DAT_00638ba8)) {
+    s.x = (int)cars[param_1].x;
+    s.y = (int)cars[param_1].y;
+    switch((int)cars[param_1].heading) {
     case 2:
     case 3:
         s.y = s.y - param_2;

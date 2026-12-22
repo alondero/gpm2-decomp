@@ -1,23 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0042b670.
 
-extern unsigned char DAT_006adb20;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb28;
-extern unsigned char DAT_006adb29;
-extern unsigned char DAT_006adb2a;
+#include "driver.h"
+
 extern unsigned char DAT_006adb2b;
-extern unsigned char DAT_006adb34;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
-extern unsigned char DAT_006adb40;
-extern unsigned char DAT_006adb4c;
-extern unsigned char DAT_006adb50;
-extern unsigned char DAT_006adb7f;
-extern unsigned char DAT_006adb88;
-extern unsigned char DAT_006adb89;
 extern unsigned char DAT_006adbd7;
 extern unsigned char DAT_006af7b5;
 int memset();
@@ -105,48 +91,48 @@ void FUN_0042b670(void)
     frame.table[0x37] = 9;
     memset(frame.zero, 0, 0x60);
     for (frame.loop = 0x30, frame.index = 0; (int)frame.loop < 0x4e; frame.loop = frame.loop + 1, frame.index = frame.index + 1) {
-        (&DAT_006adb20)[frame.loop * 0xae] = (unsigned char)frame.loop;
-        (&DAT_006adb21)[frame.loop * 0xae] = 0xe;
-        (&DAT_006adb88)[frame.loop * 0xae] = (unsigned char)frame.loop;
-        (&DAT_006adb2a)[frame.loop * 0xae] = (rand() * 6) / 0x7fff + 0x12;
-        *(unsigned int *)(&DAT_006adb24 + frame.loop * 0xae) = 10000;
-        *(unsigned int *)(&DAT_006adb38 + frame.loop * 0xae) = 500;
-        *(unsigned int *)(&DAT_006adb3c + frame.loop * 0xae) = 5000;
-        (&DAT_006adb21)[frame.loop * 0xae] = 0xe;
-        (&DAT_006adb22)[frame.loop * 0xae] = 2;
-        (&DAT_006adb29)[frame.loop * 0xae] = 0;
-        (&DAT_006adb28)[frame.loop * 0xae] = 0;
-        (&DAT_006adb89)[frame.loop * 0xae] = (char)frame.table[frame.index + 0x1a];
-        (&DAT_006adb7f)[frame.loop * 0xae] = 0xff;
-        memset(&DAT_006adb20 + frame.loop * 0xae + 0x3c, -1, 0x11);
+        drivers[frame.loop].id = (unsigned char)frame.loop;
+        drivers[frame.loop].team = 0xe;
+        drivers[frame.loop].field_68 = (unsigned char)frame.loop;
+        drivers[frame.loop].age = (rand() * 6) / 0x7fff + 0x12;
+        drivers[frame.loop].salary = 10000;
+        drivers[frame.loop].race_bonus = 500;
+        drivers[frame.loop].championship_bonus = 5000;
+        drivers[frame.loop].team = 0xe;
+        drivers[frame.loop].seat = 2;
+        drivers[frame.loop].contract_races_left = 0;
+        drivers[frame.loop].contract_races = 0;
+        drivers[frame.loop].country = (char)frame.table[frame.index + 0x1a];
+        drivers[frame.loop].field_5f = 0xff;
+        memset(drivers[frame.loop].result, -1, 0x11);
     }
     for (frame.loop = 0; (int)frame.loop < 7; frame.loop = frame.loop + 1) {
         do {
             frame.values[0xc] = (rand() * 0x1e) / 0x7fff + 0x1e;
-        } while ((&DAT_006adb50)[frame.values[0xc] * 0xae] != 0);
+        } while (drivers[frame.values[0xc]].field_30 != 0);
         frame.random = (rand() * 6) / 0x7fff;
         frame.random = (frame.random < 7 ? frame.random : 7) > 1 ? (frame.random < 7 ? frame.random : 7) : 1;
-        (&DAT_006adb50)[frame.values[0xc] * 0xae] = 1;
-        *(int *)(&DAT_006adb4c + frame.values[0xc] * 0xae) = frame.random * 500000;
-        *(unsigned int *)(&DAT_006adb38 + frame.values[0xc] * 0xae) = 0;
-        *(unsigned int *)(&DAT_006adb3c + frame.values[0xc] * 0xae) = 0;
-        *(unsigned int *)(&DAT_006adb24 + frame.values[0xc] * 0xae) =
-            *(unsigned int *)(&DAT_006adb4c + frame.values[0xc] * 0xae);
+        drivers[frame.values[0xc]].field_30 = 1;
+        drivers[frame.values[0xc]].field_2c = frame.random * 500000;
+        drivers[frame.values[0xc]].race_bonus = 0;
+        drivers[frame.values[0xc]].championship_bonus = 0;
+        drivers[frame.values[0xc]].salary =
+            drivers[frame.values[0xc]].field_2c;
     }
     for (frame.loop = 0; frame.loop < 0xe; frame.loop = frame.loop + 1) {
-        (&DAT_006adb88)[frame.table[frame.loop + 0xc] * 0xae] = 99;
-        (&DAT_006adb2a)[frame.table[frame.loop + 0xc] * 0xae] = (rand() * 5) / 0x7fff + 0x12;
+        drivers[frame.table[frame.loop + 0xc]].field_68 = 99;
+        drivers[frame.table[frame.loop + 0xc]].age = (rand() * 5) / 0x7fff + 0x12;
         for (frame.index = 0; frame.index < 0xc; frame.index = frame.index + 1) {
             (&DAT_006adb2b)[frame.index + frame.table[frame.loop + 0xc] * 0xae] = (unsigned char)((rand() * 2) / 0x7fff);
         }
-        (&DAT_006adb34)[frame.table[frame.loop + 0xc] * 0xae] = 0;
-        *(unsigned short *)(&DAT_006adb40 + frame.table[frame.loop + 0xc] * 0xae) = 0;
-        (&DAT_006adb29)[frame.table[frame.loop + 0xc] * 0xae] = 0;
-        (&DAT_006adb28)[frame.table[frame.loop + 0xc] * 0xae] = 0;
+        drivers[frame.table[frame.loop + 0xc]].experience = 0;
+        drivers[frame.table[frame.loop + 0xc]].races = 0;
+        drivers[frame.table[frame.loop + 0xc]].contract_races_left = 0;
+        drivers[frame.table[frame.loop + 0xc]].contract_races = 0;
     }
     for (frame.loop = 0; frame.loop < 0xc; frame.loop = frame.loop + 1) {
-        (&DAT_006adb2a)[frame.table[frame.loop] * 0xae] = (char)frame.values[frame.loop];
-        (&DAT_006adb34)[frame.table[frame.loop] * 0xae] = (rand() * 3) / 0x7fff + 1;
+        drivers[frame.table[frame.loop]].age = (char)frame.values[frame.loop];
+        drivers[frame.table[frame.loop]].experience = (rand() * 3) / 0x7fff + 1;
     }
     DAT_006adbd7 = 0;
     DAT_006af7b5 = 0;

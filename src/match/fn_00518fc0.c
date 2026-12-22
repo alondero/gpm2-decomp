@@ -3,12 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern char DAT_0066d3e1;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069ec0e;
-extern char DAT_0069ec0f;
 extern char DAT_006ba645;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -39,8 +38,8 @@ void FUN_00518fc0(void)
         break;
     case 1:
         (&DAT_0066d3e1)[DAT_006dc7e0 * 10] = (unsigned char)DAT_0069c994;
-        (&DAT_0069ec0f)[DAT_006dc7e0 * 0xe78] = 0;
-        (&DAT_0069ec0e)[DAT_006dc7e0 * 0xe78]++;
+        teams[DAT_006dc7e0].field_0df = 0;
+        teams[DAT_006dc7e0].tests_today++;
         DAT_006ba645 = 1;
         FUN_005270f0();
         break;

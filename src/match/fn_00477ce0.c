@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern int DAT_0069c994;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006f7348;
@@ -37,7 +37,7 @@ void FUN_00477ce0(void)
     LoadStringA(DAT_006f7348, 0x1edc, &DAT_006dace0, 0xff);
     iVar2 = (int)&DAT_006dace0;
     sprintf(local_68, iVar2,
-        &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14);
+        &DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14);
     FUN_004039a0(local_68, 0x1e, 0x118, 0);
     (*(unsigned char *)((char *)&DAT_007153fc + 0)) = 0;
 }

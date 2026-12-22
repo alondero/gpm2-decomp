@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00484d80.
 
+#include "car.h"
+
 extern int DAT_0057b2e6;
 extern unsigned int DAT_0057b2ee;
 extern unsigned int DAT_00589fa4;
-extern unsigned int DAT_00638ba8;
 extern unsigned char DAT_0066d3b2;
 extern unsigned char DAT_0067db2a;
 extern unsigned int DAT_006e932c;
@@ -42,11 +43,11 @@ void FUN_00484d80(void)
     }
     for (local_c = 0; local_c < 0x27; local_c = local_c + 1) {
         if (FUN_0051ef20(local_c) != 0) {
-            local_8 = (int)*(short *)(local_c * 0x606 + DAT_00638ba8);
+            local_8 = (int)cars[local_c].x;
             if (local_8 + 0x13 >= 0x280) {
                 local_8 = 0x26d;
             }
-            FUN_0044e9c0(local_c, local_8, (int)*(short *)(local_c * 0x606 - -2 + DAT_00638ba8), 0x12, 0xd);
+            FUN_0044e9c0(local_c, local_8, (int)cars[local_c].y, 0x12, 0xd);
         }
     }
     FUN_0044ead0(0);

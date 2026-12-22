@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049d1f0.
 
-extern unsigned char DAT_006b4780;
+#include "chassis.h"
 
 int FUN_0049d1f0(int param_1, int param_2, int param_3)
 {
@@ -10,7 +10,7 @@ int FUN_0049d1f0(int param_1, int param_2, int param_3)
         int threshold;
     } f;
 
-    f.row = &DAT_006b4780 + param_1 * 0x1b0 + param_2 * 0x90;
+    f.row = chassis[param_1][param_2].part;
     f.threshold = (unsigned int)(unsigned char)f.row[2] * 0x19 + 0x294;
     if (*(short *)(f.row + 0x2a) == 6) {
         f.threshold = f.threshold + 10;

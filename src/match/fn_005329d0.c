@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005329d0.
 
+#include "car.h"
+
 extern int DAT_0057b2e6;
 extern char DAT_00638818[];
 extern char DAT_0063881a[];
 extern char DAT_0063881c[];
-extern int DAT_00638ba8;
 extern int FUN_00506c40();
 
 void FUN_005329d0(int param_1, int param_2, int param_3, int param_4, int param_5)
@@ -35,34 +36,34 @@ void FUN_005329d0(int param_1, int param_2, int param_3, int param_4, int param_
     }
     switch (param_3) {
     case 0x6a:
-        _f.local_1c = *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x80);
-        _f.local_18 = *(unsigned char *)(*(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x80) + param_2 * 0x606 + DAT_00638ba8 + 0x19a);
-        _f.local_14 = *(unsigned char *)(*(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x80) + param_2 * 0x606 + DAT_00638ba8 + 0x82);
-        _f.local_10 = *(short *)(param_2 * 0x606 + DAT_00638ba8 + 4);
+        _f.local_1c = cars[param_2].sample_count;
+        _f.local_18 = cars[param_2].best_speed[cars[param_2].sample_count];
+        _f.local_14 = cars[param_2].lap_speed[cars[param_2].sample_count];
+        _f.local_10 = cars[param_2].track_position;
         _f.local_28 = 0x18;
         break;
     case 4:
-        _f.local_1c = *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x16);
-        _f.local_18 = *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x6e);
-        _f.local_14 = *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x70);
-        _f.local_10 = *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0x72);
+        _f.local_1c = cars[param_2].field_016;
+        _f.local_18 = cars[param_2].field_06e;
+        _f.local_14 = cars[param_2].field_070;
+        _f.local_10 = cars[param_2].field_072;
         _f.local_28 = 0x18;
         break;
     case 0x69:
-        _f.local_1c = *(char *)(param_2 * 0x606 + DAT_00638ba8 + 0x7e);
-        _f.local_18 = *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x21);
-        _f.local_14 = *(char *)(*(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x511) * 3 + param_2 * 0x606 + DAT_00638ba8 + 0x519);
+        _f.local_1c = cars[param_2].fuel_laps;
+        _f.local_18 = cars[param_2].lap;
+        _f.local_14 = (char)cars[param_2].tyres[cars[param_2].tyre_set].condition;
         _f.local_28 = 0x14;
         break;
     case 0xb:
-        _f.local_1c = *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x5e);
-        _f.local_18 = *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x5f);
-        _f.local_14 = *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x60);
-        _f.local_10 = *(unsigned char *)(param_2 * 0x606 + DAT_00638ba8 + 0x61);
+        _f.local_1c = cars[param_2].pit_lap[0];
+        _f.local_18 = cars[param_2].pit_lap[1];
+        _f.local_14 = cars[param_2].pit_lap[2];
+        _f.local_10 = cars[param_2].pit_lap[3];
         _f.local_28 = 0x18;
         break;
     case 0x6b:
-        _f.local_1c = *(short *)(param_2 * 0x606 + DAT_00638ba8 + 0xc);
+        _f.local_1c = cars[param_2].position;
         _f.local_18 = *(short *)(DAT_00638818 + param_2 * 0xe);
         _f.local_14 = *(short *)(DAT_0063881a + param_2 * 0xe);
         _f.local_10 = *(short *)(DAT_0063881c + param_2 * 0xe);

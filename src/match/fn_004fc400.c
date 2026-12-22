@@ -11,31 +11,21 @@
 #undef rand
 #undef strcpy
 #undef strrchr
+#include "car.h"
+#include "chassis.h"
+#include "driver.h"
+#include "team.h"
 
 extern int DAT_0058a5f8;
 extern int DAT_0058a5fc;
 extern char DAT_00638818;
 extern char DAT_0063881a;
 extern char DAT_0063881c;
-extern int DAT_00638ba8;
 extern unsigned short DAT_0066e508;
 extern unsigned char DAT_00690a10;
 extern char DAT_00692fac;
 extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069ec05;
-extern unsigned char DAT_0069ec08;
-extern char DAT_0069ec0c;
-extern char DAT_0069ec0d;
-extern char DAT_0069f628;
-extern char DAT_0069f62a;
-extern char DAT_0069f62c;
-extern char DAT_0069f966;
-extern unsigned char DAT_006adb22;
-extern char DAT_006adb2c;
-extern char DAT_006adb2f;
-extern char DAT_006adb40;
 extern char DAT_006b47d6;
-extern char DAT_006b47fa;
 extern char DAT_006b4804;
 extern short DAT_006dc7e0;
 extern int DAT_00713d40;
@@ -75,13 +65,12 @@ void FUN_004fc400(int param_1)
     }
     FUN_004f7d80(DAT_0071b33c, DAT_00713d40);
     FUN_00487760();
-    f.rec = (short *)(&DAT_0069eb30 + (int)DAT_006dc7e0 * 0xe78 +
-        *(short *)(&DAT_0069f966 + (int)DAT_006dc7e0 * 0xe78) * 0x34 + 0xbc6);
+    f.rec = (short *)(teams[(int)DAT_006dc7e0].tests[teams[(int)DAT_006dc7e0].test_count].value);
     ((char *)f.rec)[0xc] = 0;
     f.out = (unsigned short *)((char *)f.rec + 0x1a);
-    *f.rec = *(short *)(DAT_0058a5f8 * 0x606 + 0x22 + DAT_00638ba8);
+    *f.rec = cars[DAT_0058a5f8].driver;
     f.car = (int)*f.rec;
-    strcpy(f.text, (char *)(&DAT_0069eb30 + (int)DAT_006dc7e0 * 0xe78 + DAT_0058a5fc * 0x42 + 0xafe));
+    strcpy(f.text, (char *)(teams[(int)DAT_006dc7e0].setup_name[DAT_0058a5fc]));
     f.cache = strrchr(f.text, 0x5c);
     if (f.cache == (char *)0x0) {
         f.cache = strrchr(f.text, 0x3a);
@@ -105,13 +94,13 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     if (param_1 != 0) {
-        f.local_18 = (unsigned int)(unsigned char)(&DAT_0069ec0c)[(int)DAT_006dc7e0 * 0xe78];
-        (&DAT_0069ec05)[(int)DAT_006dc7e0 * 0xe78 + f.local_18] =
-            (&DAT_0069ec05)[(int)DAT_006dc7e0 * 0xe78 + f.local_18] + 4;
-        FUN_0046ed50((int)DAT_006dc7e0, (&DAT_006adb22)[f.car * 0xae]);
+        f.local_18 = (unsigned int)teams[(int)DAT_006dc7e0].training_area;
+        teams[(int)DAT_006dc7e0].training_result[f.local_18] =
+            teams[(int)DAT_006dc7e0].training_result[f.local_18] + 4;
+        FUN_0046ed50((int)DAT_006dc7e0, drivers[f.car].seat);
         switch(f.local_18) {
         case 1:
-            if (((unsigned char)(&DAT_0069ec0d)[(int)DAT_006dc7e0 * 0xe78] > 10) &&
+            if ((teams[(int)DAT_006dc7e0].field_0dd > 10) &&
                 ((rand() * 3) / 0x7fff == 0)) {
                 *f.out = 0x3b40;
             }
@@ -122,9 +111,9 @@ void FUN_004fc400(int param_1)
             break;
         case 2:
             if (((rand() * 10) / 0x7fff == 0) &&
-                (0x1e < (unsigned char)(&DAT_0069ec0d)[(int)DAT_006dc7e0 * 0xe78])) {
-                if ((char)(&DAT_006adb2c)[f.car * 0xae] < 4) {
-                    (&DAT_006adb2c)[f.car * 0xae]++;
+                (0x1e < teams[(int)DAT_006dc7e0].field_0dd)) {
+                if ((char)drivers[f.car].quickness < 4) {
+                    drivers[f.car].quickness++;
                 }
                 *f.out = 0x3b42;
             }
@@ -135,7 +124,7 @@ void FUN_004fc400(int param_1)
             break;
         case 3:
             if (((rand() * 10) / 0x7fff == 0) ||
-                ((&DAT_0069ec08)[(int)DAT_006dc7e0 * 0xe78] != 0)) {
+                (teams[(int)DAT_006dc7e0].training_result[3] != 0)) {
                 *f.out = 0x3b44;
             }
             else {
@@ -145,8 +134,8 @@ void FUN_004fc400(int param_1)
             break;
         case 4:
             if ((rand() * 10) / 0x7fff == 0) {
-                if ((char)(&DAT_006adb2f)[f.car * 0xae] < 4) {
-                    (&DAT_006adb2f)[f.car * 0xae]++;
+                if ((char)drivers[f.car].stamina < 4) {
+                    drivers[f.car].stamina++;
                 }
                 *f.out = 0x3b49;
             }
@@ -156,7 +145,7 @@ void FUN_004fc400(int param_1)
             f.out = f.out + 2;
             break;
         case 5:
-            if (((unsigned char)(&DAT_0069ec0d)[(int)DAT_006dc7e0 * 0xe78] < 10) ||
+            if ((teams[(int)DAT_006dc7e0].field_0dd < 10) ||
                 ((rand() * 2) / 0x7fff == 0)) {
                 *f.out = 0x3b4c;
             }
@@ -178,15 +167,15 @@ void FUN_004fc400(int param_1)
             break;
         }
     }
-    if ((*(unsigned short *)(&DAT_006adb40 + f.car * 0xae) != 0) &&
+    if ((drivers[f.car].races != 0) &&
         (0x32 < atoi(&DAT_00690a10 + 0x1c2))) {
         *f.out = 0x2725;
         f.out = f.out + 2;
     }
     f.flag = 0;
-    if (0 < *(short *)(&DAT_0069f966 + (int)DAT_006dc7e0 * 0xe78)) {
+    if (0 < teams[(int)DAT_006dc7e0].test_count) {
         f.flag = 1;
-        for (f.counter = 0; f.counter < *(short *)(&DAT_0069f966 + (int)DAT_006dc7e0 * 0xe78);
+        for (f.counter = 0; f.counter < teams[(int)DAT_006dc7e0].test_count;
             f.counter = f.counter + 1) {
             f.rowptr = (short *)((char *)((int (*)[926])0)[(int)DAT_006dc7e0] + f.counter * 0x34 + (int)&DAT_0069eb30 + 0xbd4);
             if (FUN_004c3230(0, (int)f.rec[9], (int)f.rec[10], (int)f.rec[0xb], 0,
@@ -201,9 +190,9 @@ void FUN_004fc400(int param_1)
         *f.out = 0x2726;
         f.out = f.out + 2;
     }
-    if (*(short *)(&DAT_006b47fa + DAT_0058a5fc * 0x90 + (int)DAT_006dc7e0 * 0x1b0) ==
-        *(short *)(&DAT_0069f628 + (int)DAT_006dc7e0 * 0xe78)) {
-        if (*(unsigned short *)(&DAT_0069f62a + (int)DAT_006dc7e0 * 0xe78) < 300) {
+    if (chassis[(int)DAT_006dc7e0][DAT_0058a5fc].season_built ==
+        teams[(int)DAT_006dc7e0].field_af8) {
+        if (teams[(int)DAT_006dc7e0].field_afa < 300) {
             *f.out = 0x2727;
         }
         else {
@@ -212,7 +201,7 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     else {
-        if (*(unsigned short *)(&DAT_0069f62c + (int)DAT_006dc7e0 * 0xe78) < 100) {
+        if (teams[(int)DAT_006dc7e0].field_afc < 100) {
             *f.out = 0x272a;
         }
         else {
@@ -221,7 +210,7 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     ((char *)f.rec)[0xc] = (char)((int)f.out - (int)((char *)f.rec + 0x1a) >> 2);
-    ++*(short *)(&DAT_0069f966 + (int)DAT_006dc7e0 * 0xe78);
+    ++teams[(int)DAT_006dc7e0].test_count;
     FUN_004fb610();
     FUN_00509e50(0x7f00);
 }

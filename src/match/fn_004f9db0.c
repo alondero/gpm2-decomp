@@ -3,6 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
+#include "chassis.h"
+#include "driver.h"
 
 extern int unused_0;
 extern int DAT_0058a600;
@@ -29,11 +32,11 @@ int FUN_004f9db0(int param_1)
         }
         frame.result = FUN_004417d0((int)DAT_006dc7e0, frame.candidate);
         if (frame.result == 0) goto loop_end;
-        if ((((&DAT_006adb8b)[(frame.result - 1) * 0xae] == 0) &&
-            (*(short *)(&DAT_006b47fa + frame.candidate * 0x90 + DAT_006dc7e0 * 0x1b0) >= 0)) &&
-            ((&DAT_006b4808)[frame.candidate * 0x90 + DAT_006dc7e0 * 0x1b0] != 0)) {
-            *(unsigned char *)((DAT_0058a600 * 3 + frame.candidate) * 0x606 + 0x514 + DAT_00638ba8) = 1;
-            *(unsigned short *)((DAT_0058a600 * 3 + frame.candidate) * 0x606 + 6 + DAT_00638ba8) = 8;
+        if ((((char)drivers[frame.result - 1].field_6b == 0) &&
+            (chassis[DAT_006dc7e0][frame.candidate].season_built >= 0)) &&
+            (chassis[DAT_006dc7e0][frame.candidate].field_88 != 0)) {
+            cars[DAT_0058a600 * 3 + frame.candidate].status = 1;
+            cars[DAT_0058a600 * 3 + frame.candidate].state = 8;
             return frame.candidate;
         }
     loop_end:

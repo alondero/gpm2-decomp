@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045b510.
 
-extern unsigned char DAT_0069f16c;
+#include "team.h"
+
 extern unsigned char DAT_00715f80;
 unsigned char * FUN_004c9950(int param_1, int param_2);
 
@@ -14,7 +15,7 @@ int FUN_0045b510(int param_1, int param_2, int param_3)
     } f;
 
     f.result = 0;
-    f.part = (unsigned int)(unsigned char)(&DAT_0069f16c)[param_3 + param_2 * 0x10 + param_1 * 0xe78];
+    f.part = (unsigned int)teams[param_1].part_owned[param_2][param_3];
     if ((unsigned int)(unsigned char)(&DAT_00715f80)[param_2] - 1 == f.part) {
         f.skill = FUN_004c9950(param_1, param_2);
         if ((unsigned int)(unsigned char)(&DAT_00715f80)[param_2] - 1 == f.skill) {

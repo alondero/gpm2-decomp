@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00423180.
 
+#include "team.h"
+
 extern int DAT_0069c998;
 extern char DAT_0069d241[];
 extern char DAT_0069d244[];
@@ -11,10 +13,6 @@ extern char DAT_0069d252[];
 extern char DAT_0069d256[];
 extern char DAT_0069d25a[];
 extern char DAT_0069eb30[];
-extern char DAT_0069ed00[];
-extern char DAT_0069f2a2[];
-extern char DAT_0069f2a6[];
-extern char DAT_0069f2a8[];
 extern char DAT_006ac4e1[];
 extern char DAT_006ac4e4[];
 extern char DAT_006ac4ec[];
@@ -135,13 +133,13 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
             DAT_006e9328 = (char)param_2;
             FUN_0041e2a0();
             _f.local_18 = DAT_006b74b0 >> 2;
-            _f.local_18 = (*(unsigned char *)(DAT_0069f2a6 + _f.local_1c * 0xe78) >> 2) * _f.local_18;
+            _f.local_18 = (teams[_f.local_1c].position >> 2) * _f.local_18;
             _f.local_18 = _f.local_18 / 0x20;
             _f.local_18 += DAT_006b74a8;
             if (((&param_4)[0] + 0) < _f.local_18) {
                 return 7;
             }
-            _f.local_18 = (*(unsigned char *)(DAT_0069f2a6 + _f.local_1c * 0xe78) - *(unsigned char *)(DAT_0069f2a8 + _f.local_1c * 0xe78)) + 1;
+            _f.local_18 = (teams[_f.local_1c].position - teams[_f.local_1c].last_position) + 1;
             if (_f.local_18 > 0 && (_f.local_18 * 5 + 0x64) * _f.local_10 / 0x64 > param_4) {
                 return 1;
             }
@@ -192,7 +190,7 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
     if (param_1 == 0xd) {
         _f.local_18 = _f.local_4 * 0x14 + 0x14;
     }
-    _f.local_18 += (*(unsigned char *)(DAT_0069f2a6 + _f.local_1c * 0xe78) - *(unsigned char *)(DAT_0069f2a6 + param_1 * 0xe78)) * 0xa;
+    _f.local_18 += (teams[_f.local_1c].position - teams[param_1].position) * 0xa;
     _f.local_18 = _f.local_18 > 1 ? _f.local_18 : 1;
     if (_f.local_10 * _f.local_18 / 0x64 >= param_4) {
         if (_f.local_24 >= 2) {
@@ -202,26 +200,26 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
             return 6;
         }
     }
-    if (*(unsigned char *)(DAT_0069f2a6 + param_1 * 0xe78) - *(unsigned char *)(DAT_0069f2a6 + _f.local_1c * 0xe78) > 5) {
+    if (teams[param_1].position - teams[_f.local_1c].position > 5) {
         return 4;
     }
     if (_f.local_24 > 2) {
         _f.local_18 = 2;
-        if (*(unsigned char *)(DAT_0069f2a6 + _f.local_1c * 0xe78) < *(unsigned char *)(DAT_0069f2a6 + param_1 * 0xe78)) {
+        if (teams[_f.local_1c].position < teams[param_1].position) {
             _f.local_18 = 3;
         }
         if (((&param_5)[0] + 0) < _f.local_18) {
             return 3;
         }
     }
-    if (*(unsigned char *)(DAT_0069f2a6 + _f.local_1c * 0xe78) < 3) {
+    if (teams[_f.local_1c].position < 3) {
         DAT_006e9328 = (char)param_2;
         FUN_0041e2a0();
         if (param_2 == 7) {
             if (param_6 > 9) {
             }
             else {
-                if ((unsigned int)((unsigned int)(*(int *)(DAT_0069ed00 + _f.local_1c * 0xe78) * param_6) / 0x64) < DAT_006b74b8 * 0x4b / 0x64) {
+                if ((unsigned int)((unsigned int)(teams[_f.local_1c].sponsor_income * param_6) / 0x64) < DAT_006b74b8 * 0x4b / 0x64) {
                     return 5;
                 }
             }
@@ -239,7 +237,7 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
             return 5;
         }
     }
-    if (*(unsigned char *)(DAT_0069f2a2 + DAT_006dc7e0 * 0xe78) > 5) {
+    if (teams[DAT_006dc7e0].field_772 > 5) {
         return 0xc;
     }
     if (_f.local_c >= 0x41) {

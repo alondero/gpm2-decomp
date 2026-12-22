@@ -7,13 +7,13 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "team.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern unsigned char DAT_0069d240;
 extern char DAT_0069dc50;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
 extern unsigned char DAT_006ac4e0;
 extern char DAT_006aceb0;
 extern unsigned char DAT_006ad150;
@@ -65,7 +65,7 @@ void FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3)
         return;
     }
     DAT_006dd4f8 = 100;
-    fr.iVar2 = FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14, 0x1e
+    fr.iVar2 = FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14, 0x1e
         , DAT_006b742c + 0xf, 0);
     LoadStringA(DAT_006f7348, 0x197b, &DAT_006dace0, 0xff);
     fr.slot0 = &DAT_006dace0;

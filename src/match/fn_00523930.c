@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00523930.
 
-extern unsigned int DAT_00638ba8;
+#include "car.h"
+#include "chassis.h"
+#include "team.h"
+
 extern unsigned char DAT_0066dc37;
 extern short DAT_006811a0;
 extern short DAT_006811aa;
-extern unsigned char DAT_006b4780;
-extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_006ac4d1;
 int FUN_004a0a20(int param_1);
 
@@ -19,114 +20,112 @@ void FUN_00523930(int param_1)
         int speed;
     } frame;
 
-    frame.curve = (char *)&DAT_006b4780 +
-        (unsigned int)*(unsigned char *)(param_1 * 0x606 + 0x26 + DAT_00638ba8) * 0x90 +
-        *(short *)(param_1 * 0x606 + 0x24 + DAT_00638ba8) * 0x1b0;
+    frame.curve = chassis[cars[param_1].team][(unsigned int)cars[param_1].seat].part;
     frame.target = (int)*(short *)((int)&DAT_006811aa +
-        ((int)*(short *)(param_1 * 0x606 + 4 + DAT_00638ba8) >> 1) * 0xe);
-    if (*(short *)(param_1 * 0x606 + 0x7a + DAT_00638ba8) == 1) {
-        frame.target = frame.target - *(short *)(param_1 * 0x606 + 0x5a2 + DAT_00638ba8);
+        ((int)cars[param_1].track_position >> 1) * 0xe);
+    if (cars[param_1].braking == 1) {
+        frame.target = frame.target - cars[param_1].field_5a2;
     }
-    if (((DAT_0066dc37 == 5) && (*(short *)(param_1 * 0x606 + 0x1a + DAT_00638ba8) <= 1)) &&
-        (*(short *)(param_1 * 0x606 + 4 + DAT_00638ba8) < DAT_006811a0 >> 1)) {
-        *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
-            *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) +
-            *(short *)(FUN_004a0a20(0) * 0x606 + 0x53a + DAT_00638ba8) * 4;
+    if (((DAT_0066dc37 == 5) && (cars[param_1].laps_since_pit <= 1)) &&
+        (cars[param_1].track_position < DAT_006811a0 >> 1)) {
+        cars[param_1].field_536 =
+            cars[param_1].field_536 +
+            cars[FUN_004a0a20(0)].field_53a * 4;
         frame.target = (int)DAT_006811aa;
     }
-    *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
-        *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) +
-        (int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8);
-    if ((&DAT_0069eb3b)[*(short *)(param_1 * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
+    cars[param_1].field_536 =
+        cars[param_1].field_536 +
+        (int)cars[param_1].field_53a;
+    if (teams[cars[param_1].team].control == 1) {
         switch (*(short *)(frame.curve + 0x2a)) {
         case 6:
-            *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
-                *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) -
-                ((int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8) >> 2);
+            cars[param_1].field_536 =
+                cars[param_1].field_536 -
+                ((int)cars[param_1].field_53a >> 2);
             break;
         case 5:
-            *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
-                *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) -
-                ((int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8) >> 1);
+            cars[param_1].field_536 =
+                cars[param_1].field_536 -
+                ((int)cars[param_1].field_53a >> 1);
             break;
         case 4:
-            *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
-                *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) -
-                ((((int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8) >> 2) >> 2) + ((int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8) >> 1));
+            cars[param_1].field_536 =
+                cars[param_1].field_536 -
+                ((((int)cars[param_1].field_53a >> 2) >> 2) + ((int)cars[param_1].field_53a >> 1));
             if (DAT_006ac4d1 == 0) {
-                *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
-                    *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) -
-                    ((int)*(short *)(param_1 * 0x606 + 0x53a + DAT_00638ba8) >> 2);
+                cars[param_1].field_536 =
+                    cars[param_1].field_536 -
+                    ((int)cars[param_1].field_53a >> 2);
             }
             break;
         }
     }
-    if (14000 < *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8)) {
-        if (*(unsigned char *)(param_1 * 0x606 + 0x534 + DAT_00638ba8) <
-            *(unsigned char *)(param_1 * 0x606 + 0x535 + DAT_00638ba8)) {
-            (*(unsigned char *)(param_1 * 0x606 + 0x534 + DAT_00638ba8))++;
-            *(unsigned int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) = 8000;
-            if ((&DAT_0069eb3b)[*(short *)(param_1 * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
+    if (14000 < cars[param_1].field_536) {
+        if (cars[param_1].field_534 <
+            cars[param_1].field_535) {
+            (cars[param_1].field_534)++;
+            cars[param_1].field_536 = 8000;
+            if (teams[cars[param_1].team].control == 1) {
                 if (DAT_006ac4d1 == 0) {
                     if (*(short *)(frame.curve + 0x2a) == 5) {
-                        *(unsigned int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) = 2000;
+                        cars[param_1].field_536 = 2000;
                     }
                     else if (*(short *)(frame.curve + 0x2a) == 4) {
-                        *(unsigned int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) = 1000;
+                        cars[param_1].field_536 = 1000;
                     }
                 }
                 else if (*(short *)(frame.curve + 0x2a) == 4) {
-                    *(unsigned int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) = 4000;
+                    cars[param_1].field_536 = 4000;
                 }
             }
         }
-        else if (16000 < *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8)) {
-            *(unsigned int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) = 16000;
+        else if (16000 < cars[param_1].field_536) {
+            cars[param_1].field_536 = 16000;
         }
     }
-    frame.gear = (unsigned int)*(unsigned char *)(param_1 * 0x606 + 0x534 + DAT_00638ba8);
-    frame.speed = *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8) +
-        (unsigned int)((*(int *)(param_1 * 0x606 + frame.gear * 8 + 0x540 + DAT_00638ba8) -
-        *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8)) *
-        *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8)) / 16000;
+    frame.gear = (unsigned int)cars[param_1].field_534;
+    frame.speed = cars[param_1].field_53c[frame.gear].first +
+        (unsigned int)((cars[param_1].field_53c[frame.gear].second -
+        cars[param_1].field_53c[frame.gear].first) *
+        cars[param_1].field_536) / 16000;
     if (frame.target < frame.speed) {
-        if (*(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8) < frame.target) {
+        if (cars[param_1].field_53c[frame.gear].first < frame.target) {
             if (700 < frame.speed) {
                 frame.speed = frame.speed - 700;
             }
-            while ((frame.speed < *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8)) &&
+            while ((frame.speed < cars[param_1].field_53c[frame.gear].first) &&
                 (0 < (int)frame.gear)) {
                 frame.gear = frame.gear - 1;
             }
-            *(unsigned char *)(param_1 * 0x606 + 0x534 + DAT_00638ba8) = (unsigned char)frame.gear;
-            *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
-                ((frame.speed - *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8)) * 16000) /
-                (*(int *)(param_1 * 0x606 + frame.gear * 8 + 0x540 + DAT_00638ba8) -
-                *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8));
+            cars[param_1].field_534 = (unsigned char)frame.gear;
+            cars[param_1].field_536 =
+                ((frame.speed - cars[param_1].field_53c[frame.gear].first) * 16000) /
+                (cars[param_1].field_53c[frame.gear].second -
+                cars[param_1].field_53c[frame.gear].first);
         }
         else {
-            while ((frame.target < *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8)) &&
+            while ((frame.target < cars[param_1].field_53c[frame.gear].first) &&
                 (0 < (int)frame.gear)) {
                 frame.gear = frame.gear - 1;
             }
-            *(unsigned char *)(param_1 * 0x606 + 0x534 + DAT_00638ba8) = (unsigned char)frame.gear;
-            if (*(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) == 0) {
-                *(unsigned int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) = 1;
+            cars[param_1].field_534 = (unsigned char)frame.gear;
+            if (cars[param_1].field_536 == 0) {
+                cars[param_1].field_536 = 1;
             }
             else {
-                *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) =
-                    ((frame.target - *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8)) * 16000) /
-                    (*(int *)(param_1 * 0x606 + frame.gear * 8 + 0x540 + DAT_00638ba8) -
-                    *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8));
+                cars[param_1].field_536 =
+                    ((frame.target - cars[param_1].field_53c[frame.gear].first) * 16000) /
+                    (cars[param_1].field_53c[frame.gear].second -
+                    cars[param_1].field_53c[frame.gear].first);
             }
-            if (*(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) < 1000) {
-                *(unsigned int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8) = 1000;
+            if (cars[param_1].field_536 < 1000) {
+                cars[param_1].field_536 = 1000;
             }
         }
     }
-    frame.speed = *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8) +
-        (unsigned int)((*(int *)(param_1 * 0x606 + frame.gear * 8 + 0x540 + DAT_00638ba8) -
-        *(int *)(param_1 * 0x606 + frame.gear * 8 + 0x53c + DAT_00638ba8)) *
-        *(int *)(param_1 * 0x606 + 0x536 + DAT_00638ba8)) / 16000;
-    *(short *)(param_1 * 0x606 + 0x530 + DAT_00638ba8) = (short)frame.speed;
+    frame.speed = cars[param_1].field_53c[frame.gear].first +
+        (unsigned int)((cars[param_1].field_53c[frame.gear].second -
+        cars[param_1].field_53c[frame.gear].first) *
+        cars[param_1].field_536) / 16000;
+    cars[param_1].field_530 = (short)frame.speed;
 }

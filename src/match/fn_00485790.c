@@ -5,12 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "car.h"
+#include "team.h"
 
-extern unsigned int DAT_00638ba8;
 extern unsigned char DAT_0066dc37;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -37,8 +36,8 @@ void FUN_00485790(void)
 
     f.width = 0x6e;
     f.height = 0x44;
-    f.x = (int)*(short *)(_DAT_00645fcc * 0x606 + DAT_00638ba8) + 0x14;
-    f.y = (int)*(short *)(_DAT_00645fcc * 0x606 + 2 + DAT_00638ba8) + 0x14;
+    f.x = (int)cars[_DAT_00645fcc].x + 0x14;
+    f.y = (int)cars[_DAT_00645fcc].y + 0x14;
     if (f.x + f.width >= 0x27f) {
         f.x = 0x27f - f.width;
     }
@@ -51,24 +50,23 @@ void FUN_00485790(void)
     FUN_00409ad0(f.x, f.y, f.width, f.height, 0x700);
     FUN_00407de0(f.x, f.y, f.x + f.width, f.y + f.height, 10, 10, 0);
     f.x = f.x + 3;
-    if ((&DAT_0069eb3b)[*(short *)(_DAT_00645fcc * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
+    if (teams[cars[_DAT_00645fcc].team].control == 1) {
         DAT_006dd4f8 = 0x19;
     }
     else {
         DAT_006dd4f8 = 0xa;
     }
-    if ((&DAT_0069eb3b)[*(short *)(_DAT_00645fcc * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
+    if (teams[cars[_DAT_00645fcc].team].control == 1) {
         DAT_006dd4f8 = 0xdc;
     }
     else {
         DAT_006dd4f8 = 0xb;
     }
     f.y = f.y + 3;
-    FUN_004039a0(FUN_004087b0((int)*(short *)(_DAT_00645fcc * 0x606 + 0x22 + DAT_00638ba8)), f.x, f.y, 0);
+    FUN_004039a0(FUN_004087b0((int)cars[_DAT_00645fcc].driver), f.x, f.y, 0);
     f.y = f.y + 0x10;
     FUN_004039a0(&DAT_0069e0f0 +
-        (unsigned int)(unsigned char)(&DAT_0069eb30)
-        [*(short *)(_DAT_00645fcc * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] * 0x14,
+        (unsigned int)teams[cars[_DAT_00645fcc].team].name * 0x14,
         f.x, f.y, 0);
     LoadStringA(DAT_006f7348, 0x25e6, &DAT_006dace0, 0xff);
     f.slot0 = &DAT_006dace0;
@@ -76,9 +74,9 @@ void FUN_00485790(void)
     f.y = f.y + 0x10;
     FUN_004039a0(f.local_68, f.x, f.y, 0);
     if (DAT_0066dc37 == 5) {
-        if (((*(short *)(_DAT_00645fcc * 0x606 + 6 + DAT_00638ba8) == 0x84) ||
-            (*(short *)(_DAT_00645fcc * 0x606 + 6 + DAT_00638ba8) == 0x85)) ||
-            (*(short *)(_DAT_00645fcc * 0x606 + 6 + DAT_00638ba8) == 0x86)) {
+        if (((cars[_DAT_00645fcc].state == 0x84) ||
+            (cars[_DAT_00645fcc].state == 0x85)) ||
+            (cars[_DAT_00645fcc].state == 0x86)) {
             LoadStringA(DAT_006f7348, 0x3b99, &DAT_006dace0, 0xff);
             f.slot1 = &DAT_006dace0;
             sprintf(f.local_68, f.slot1);
@@ -86,7 +84,7 @@ void FUN_00485790(void)
         else {
             LoadStringA(DAT_006f7348, 0x25e7, &DAT_006dace0, 0xff);
             f.slot2 = &DAT_006dace0;
-            sprintf(f.local_68, f.slot2, *(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8) + 1);
+            sprintf(f.local_68, f.slot2, cars[_DAT_00645fcc].position + 1);
         }
         f.y = f.y + 0x10;
         FUN_004039a0(f.local_68, f.x, f.y, 0);

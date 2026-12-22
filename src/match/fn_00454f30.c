@@ -11,6 +11,7 @@
 #undef strcpy
 #undef strlen
 #undef strrchr
+#include "team.h"
 
 extern int unused_0;
 extern short DAT_00645d02;
@@ -112,12 +113,12 @@ void FUN_00454f30(int param_1)
             else {
                 FUN_0045b630((int)DAT_006dc7e0, DAT_0069c998, param_1, 0, (unsigned int *)&f.rank);
                 for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&DAT_00715f80)[param_1]; f.scan = f.scan + 1) {
-                    if ((&DAT_0069f16c)[(int)DAT_006dc7e0 * 0xe78 + param_1 * 0x10 + (unsigned int)f.scan] == f.rank) break;
+                    if (teams[(int)DAT_006dc7e0].part_owned[param_1][(unsigned int)f.scan] == f.rank) break;
                 }
                 f.rank = f.scan;
                 FUN_0045b630(DAT_0069c994, DAT_0069c998, param_1, 0, (unsigned int *)&f.otherrank);
                 for (f.scan = 0; (int)f.scan < (int)(unsigned int)(unsigned char)(&DAT_00715f80)[param_1]; f.scan = f.scan + 1) {
-                    if ((&DAT_0069f16c)[DAT_0069c994 * 0xe78 + param_1 * 0x10 + (unsigned int)f.scan] == f.otherrank) break;
+                    if (teams[DAT_0069c994].part_owned[param_1][(unsigned int)f.scan] == f.otherrank) break;
                 }
                 f.otherrank = f.scan;
             }

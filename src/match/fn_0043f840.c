@@ -5,11 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "driver.h"
 
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
 extern unsigned int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern unsigned int DAT_006e8eec;
@@ -49,13 +47,13 @@ void FUN_0043f840(void)
     for (; f.local_6c < 3; f.local_6c = f.local_6c + 1) {
         switch (f.local_6c) {
         case 0:
-            sprintf(f.local_68, &DAT_00717120, *(unsigned int *)(&DAT_006adb24 + DAT_0069c998 * 0xae));
+            sprintf(f.local_68, &DAT_00717120, drivers[DAT_0069c998].salary);
             break;
         case 1:
-            sprintf(f.local_68, &DAT_00717124, *(unsigned int *)(&DAT_006adb38 + DAT_0069c998 * 0xae));
+            sprintf(f.local_68, &DAT_00717124, drivers[DAT_0069c998].race_bonus);
             break;
         case 2:
-            sprintf(f.local_68, &DAT_00717128, *(unsigned int *)(&DAT_006adb3c + DAT_0069c998 * 0xae));
+            sprintf(f.local_68, &DAT_00717128, drivers[DAT_0069c998].championship_bonus);
             break;
         }
         FUN_0046f4f0(0xa5, f.local_6c * 0x19 + 0x3c, 0xf0, f.local_6c * 0x19 + 0x50, 0, 9, f.local_68, 0);

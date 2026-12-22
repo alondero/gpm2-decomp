@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e2d0.
 
+#include "car.h"
+
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ea;
 extern int DAT_0057b2ee;
@@ -27,18 +29,18 @@ void FUN_0052e2d0(void)
         f.local_170 = 0;
         for (f.local_174 = 0; f.local_174 < 0x1a; f.local_174 = f.local_174 + 1) {
             f.local_c = FUN_004a0a20(f.local_174);
-            if (*(short *)(f.local_c * 0x606 + 0xc + DAT_00638ba8) == f.local_174) {
+            if (cars[f.local_c].position == f.local_174) {
                 f.local_8 = &DAT_00662c80 +
                     f.local_c * 0x438 +
-                    ((unsigned int)*(unsigned char *)(f.local_c * 0x606 + 0x21 + DAT_00638ba8) - 1) * 3 * 4;
+                    ((unsigned int)cars[f.local_c].lap - 1) * 3 * 4;
                 *f.local_10 = (unsigned char)f.local_c;
                 f.local_10 = f.local_10 + 1;
                 *f.local_10 = *(unsigned char *)(f.local_c * 0x606 + 0x1a + DAT_00638ba8);
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = *(unsigned char *)(f.local_c * 0x606 + 0x21 + DAT_00638ba8);
+                *f.local_10 = cars[f.local_c].lap;
                 f.local_10 = f.local_10 + 1;
                 if ((*(short *)(f.local_8 + 4) == *(short *)(f.local_8 + 6)) &&
-                    ((*(short *)(f.local_8 + 4) == 0 && (1 < *(unsigned char *)(f.local_c * 0x606 + 0x21 + DAT_00638ba8)))))
+                    ((*(short *)(f.local_8 + 4) == 0 && (1 < cars[f.local_c].lap))))
                 {
                     *f.local_10 = 0x85;
                     f.local_10 = f.local_10 + 1;

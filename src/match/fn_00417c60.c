@@ -7,21 +7,12 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "driver.h"
+#include "team.h"
 
 extern int DAT_0069c994;
 extern unsigned int DAT_0069c99c;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb28;
-extern unsigned char DAT_006adb29;
-extern unsigned char DAT_006adb2a;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
-extern unsigned char DAT_006adb50;
-extern unsigned char DAT_006adb89;
-extern unsigned char DAT_006adb8a;
-extern char DAT_006adb8b;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -106,7 +97,7 @@ void FUN_00417c60(void)
     frame.local_84 = 0x153;
     frame.x24 = 0x24;
     frame.local_8 = 0x1d0;
-    if ((unsigned char)(&DAT_006adb21)[DAT_0069c994 * 0xae] == DAT_006dc7e0) {
+    if (drivers[DAT_0069c994].team == DAT_006dc7e0) {
         FUN_0040bd30(9);
         frame.local_84 = 0x24;
     }
@@ -116,7 +107,7 @@ void FUN_00417c60(void)
     LoadStringA(DAT_006f7348, 0x26aa, &DAT_006dace0, 0xff);
     frame.slot0 = &DAT_006dace0;
     FUN_00406de0(frame.slot0, frame.local_8, 0xf4, 0, 0xb);
-    if ((&DAT_006adb50)[DAT_0069c994 * 0xae] != 0) {
+    if (drivers[DAT_0069c994].field_30 != 0) {
         LoadStringA(DAT_006f7348, 0x276b, &DAT_006dace0, 0xff);
         frame.slot1 = &DAT_006dace0;
         FUN_00406de0(frame.slot1, frame.local_8, 0x105, 0, 0xc1);
@@ -129,7 +120,7 @@ void FUN_00417c60(void)
     LoadStringA(DAT_006f7348, 0x26a5, &DAT_006dace0, 0xff);
     frame.slot3 = &DAT_006dace0;
     FUN_00406de0(frame.slot3, frame.local_8, 0x11f, 0, 0xc1);
-    if ((&DAT_006adb50)[DAT_0069c994 * 0xae] == 0) {
+    if (drivers[DAT_0069c994].field_30 == 0) {
         LoadStringA(DAT_006f7348, 0x2691, &DAT_006dace0, 0xff);
         frame.slot4 = &DAT_006dace0;
         frame.local_c = FUN_00406de0(frame.slot4, frame.local_8, 0x138, 0, 0xc1);
@@ -167,7 +158,7 @@ void FUN_00417c60(void)
     LoadStringA(DAT_006f7348, 0x2679, &DAT_006dace0, 0xff);
     frame.slot14 = &DAT_006dace0;
     frame.iVar4 = FUN_00406de0(frame.slot14, frame.local_84, 0x91, 0, 0xc1);
-    if ((&DAT_006adb50)[DAT_0069c994 * 0xae] == 0) {
+    if (drivers[DAT_0069c994].field_30 == 0) {
         LoadStringA(DAT_006f7348, 0x2691, &DAT_006dace0, 0xff);
         frame.slot15 = &DAT_006dace0;
         frame.iVar5 = FUN_00406de0(frame.slot15, frame.local_84, 0xb4, 0, 0xc1);
@@ -182,11 +173,11 @@ void FUN_00417c60(void)
         FUN_0049d850(0x216, 0x134, 0x4f, 0x2a);
     }
     DAT_006dd4f8 = 0xb;
-    FUN_004037b0((&DAT_006adb2a)[DAT_0069c994 * 0xae], frame.local_24 + 5, 0x82, 0);
+    FUN_004037b0(drivers[DAT_0069c994].age, frame.local_24 + 5, 0x82, 0);
     FUN_004039a0(FUN_004087b0(DAT_0069c994), frame.local_c + 5, 0x73, 0);
-    FUN_004039a0((&PTR_s_Brazil_0071e800)[(unsigned char)(&DAT_006adb89)[DAT_0069c994 * 0xae]], frame.iVar4 + 5, 0x91, 0
+    FUN_004039a0((&PTR_s_Brazil_0071e800)[drivers[DAT_0069c994].country], frame.iVar4 + 5, 0x91, 0
         );
-    if ((unsigned char)(&DAT_006adb21)[DAT_0069c994 * 0xae] == DAT_006dc7e0) {
+    if (drivers[DAT_0069c994].team == DAT_006dc7e0) {
         LoadStringA(DAT_006f7348, 0x1920, &DAT_006dace0, 0xff);
         frame.slot18 = &DAT_006dace0;
         FUN_004039a0(frame.slot18, frame.x24, 0x51, 6);
@@ -202,17 +193,17 @@ void FUN_00417c60(void)
     FUN_00414540(DAT_0069c994);
     FUN_004091c0(0, frame.local_84 + 0xc9, 0x38, 0x40, 0x40, DAT_00713cf0);
     FUN_0042ace0(DAT_0069c994, frame.iVar2 + 5, 0xa1, 1);
-    sprintf(frame.local_74, s__d__d_00715d4c, (unsigned int)(unsigned char)(&DAT_006adb29)[DAT_0069c994 * 0xae],
-        (unsigned int)(unsigned char)(&DAT_006adb28)[DAT_0069c994 * 0xae]);
+    sprintf(frame.local_74, s__d__d_00715d4c, (unsigned int)drivers[DAT_0069c994].contract_races_left,
+        (unsigned int)drivers[DAT_0069c994].contract_races);
     FUN_004039a0(frame.local_74, frame.iVar3 + 5, 0xa1, 0);
-    if ((&DAT_006adb50)[DAT_0069c994 * 0xae] == 0) {
-        FUN_004a61e0(&DAT_00715d54, *(unsigned int *)(&DAT_006adb38 + DAT_0069c994 * 0xae), frame.iVar5 + 5,
+    if (drivers[DAT_0069c994].field_30 == 0) {
+        FUN_004a61e0(&DAT_00715d54, drivers[DAT_0069c994].race_bonus, frame.iVar5 + 5,
             0xb4, 0);
-        FUN_004a61e0(&DAT_00715d58, *(unsigned int *)(&DAT_006adb3c + DAT_0069c994 * 0xae), frame.iVar5 + 5,
+        FUN_004a61e0(&DAT_00715d58, drivers[DAT_0069c994].championship_bonus, frame.iVar5 + 5,
             0xc4, 0);
     }
     if (FUN_0042b2c0(DAT_0069c994) != 0) {
-        if ((unsigned char)(&DAT_006adb2a)[DAT_0069c994 * 0xae] >= 0x15) {
+        if (drivers[DAT_0069c994].age >= 0x15) {
             FUN_004039a0(&DAT_0069e0f0 + 0x104, frame.iVar1 + 5, 0x82, 0);
         }
         else {
@@ -223,8 +214,7 @@ void FUN_00417c60(void)
     }
     else {
         FUN_004039a0(&DAT_0069e0f0 +
-            (unsigned int)(unsigned char)(&DAT_0069eb30)
-            [(unsigned int)(unsigned char)(&DAT_006adb21)[DAT_0069c994 * 0xae] * 0xe78] * 0x14,
+            (unsigned int)teams[(unsigned int)drivers[DAT_0069c994].team].name * 0x14,
             frame.iVar1 + 5, 0x82, 0);
     }
     switch (DAT_0069c99c) {
@@ -244,12 +234,12 @@ void FUN_00417c60(void)
         strcpy(frame.local_20, frame.slot24);
         break;
     }
-    if ((unsigned char)(&DAT_006adb21)[DAT_0069c994 * 0xae] != DAT_006dc7e0) {
+    if (drivers[DAT_0069c994].team != DAT_006dc7e0) {
         frame.local_9c = FUN_004039a0(frame.local_20, frame.local_9c + 4, 100, 0) + 4;
     }
-    if ((&DAT_006adb8b)[DAT_0069c994 * 0xae] != 0) {
+    if ((char)drivers[DAT_0069c994].field_6b != 0) {
         frame.local_9c = FUN_004039a0(&DAT_00715d5c, frame.local_9c, 100, 0) + 4;
-        if ((&DAT_006adb8a)[DAT_0069c994 * 0xae] == 0) {
+        if (drivers[DAT_0069c994].field_6a == 0) {
             LoadStringA(DAT_006f7348, 0x23b3, &DAT_006dace0, 0xff);
             frame.slot25 = &DAT_006dace0;
             FUN_004039a0(frame.slot25, frame.local_9c, 100, 0);

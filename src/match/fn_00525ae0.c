@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00525ae0.
 
+#include "team.h"
+
 extern char DAT_00407550[];
 extern char DAT_00525f40[];
 extern char DAT_00526520[];
@@ -8,9 +10,6 @@ extern unsigned short DAT_00645fe0;
 extern unsigned short DAT_00645fe4;
 extern short DAT_0066d264;
 extern char DAT_0066e4e0[];
-extern char DAT_0069eb3b[];
-extern char DAT_0069f621[];
-extern char DAT_0069f622[];
 extern char DAT_006dace0[];
 extern int DAT_006dc704;
 extern int DAT_006e8ed0;
@@ -81,19 +80,19 @@ void FUN_00525ae0(void)
     _f.local_20 = 0;
     _f.local_18 = 0;
     for (_f.local_14 = 0; _f.local_14 < 0xd; _f.local_14++) {
-        if (*(unsigned char *)(DAT_0069eb3b + _f.local_14 * 0xe78) != 2) {
-            if (*(char *)(DAT_0069f621 + _f.local_14 * 0xe78) >= 0) {
+        if (teams[_f.local_14].control != 2) {
+            if (teams[_f.local_14].race_driver[0] >= 0) {
                 _f.local_18++;
             }
-            if (*(char *)(DAT_0069f622 + _f.local_14 * 0xe78) >= 0) {
+            if (teams[_f.local_14].race_driver[1] >= 0) {
                 _f.local_18++;
             }
         }
     }
     _f.local_18 = _f.local_1c & -2;
     for (_f.local_14 = 0; _f.local_1c * 2 > _f.local_14; _f.local_14++) {
-        if (*(unsigned char *)(DAT_0069eb3b + (_f.local_14 >> 1) * 0xe78) != 2) {
-            _f.local_24 = *(char *)(DAT_0069f621 + (_f.local_14 & 1) + (_f.local_14 >> 1) * 0xe78);
+        if (teams[_f.local_14 >> 1].control != 2) {
+            _f.local_24 = teams[_f.local_14 >> 1].race_driver[_f.local_14 & 1];
             if (_f.local_24 >= 0) {
                 _f.local_10 = 0;
                 for (_f.local_4 = 0; _f.local_4 < 4; _f.local_4++) {

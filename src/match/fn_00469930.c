@@ -7,12 +7,13 @@
 #include <windows.h>
 #undef strcpy
 #undef strrchr
+#include "chassis.h"
+#include "driver.h"
+#include "team.h"
 
 extern char DAT_00680f70;
 extern char DAT_00692f7c;
 extern int DAT_0069c994;
-extern unsigned char DAT_0069f2a1;
-extern char DAT_006adb8b;
 extern char DAT_006b47ae;
 extern char DAT_006b47fa;
 extern char DAT_006b9560;
@@ -72,7 +73,7 @@ void FUN_00469930(void)
         }
         for (f.row = 0; f.row < 3; f.row = f.row + 1) {
             if (*(short *)((&DAT_006b47fa + ((DAT_006dc7e0 * 0x1b0) + 0) + f.row * 0x90)) >= 0) {
-                if (!((unsigned int)(unsigned char)(&DAT_0069f2a1)[DAT_006dc7e0 * 0xe78] == 0 &&
+                if (!((unsigned int)teams[DAT_006dc7e0].absent == 0 &&
                     (FUN_004a8dd0((int)DAT_006dc7e0, f.row, f.out) != 0))) {
                     f.status = 3;
                 }
@@ -113,7 +114,7 @@ void FUN_00469930(void)
                 if (*(int *)(&DAT_00680f70 + f.scan * 4) == f.driver) break;
             }
             FUN_004091c0(f.scan, f.iconx, 0xdd, 0x40, 0x40, DAT_006f7344);
-            if ((&DAT_006adb8b)[f.driver * 0xae] != 0) {
+            if ((char)drivers[f.driver].field_6b != 0) {
                 FUN_004091c0(0, f.iconx + 0xc, 0xeb, 0x28, 0x24, &DAT_006b9560);
             }
             DAT_006dd4f8 = 0xb;

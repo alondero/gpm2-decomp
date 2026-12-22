@@ -5,8 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
-extern unsigned char DAT_0069f4ec;
 extern unsigned char DAT_006be76e;
 extern unsigned char DAT_006dace0;
 extern unsigned int DAT_006e932c;
@@ -26,7 +26,7 @@ int FUN_004efe60(int param_1, int param_2)
 
     f.cost = *(short *)(&DAT_006be76e + param_2 * 0x24);
     f.cost = f.cost * 1000000;
-    if (*(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78) >= f.cost) {
+    if (teams[param_1].cash >= f.cost) {
         return 1;
     }
     LoadStringA(DAT_006f7348, 0x2708, &DAT_006dace0, 0xff);

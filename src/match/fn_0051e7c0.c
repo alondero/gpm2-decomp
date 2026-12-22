@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051e7c0.
 
+#include "car.h"
+#include "driver.h"
+
 extern int DAT_0054e130;
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
@@ -9,7 +12,6 @@ extern short DAT_00645d00;
 extern short DAT_00645d02;
 extern short DAT_0067d9d6;
 extern char DAT_0067db2b;
-extern char DAT_006adb20[];
 extern char DAT_006adb2c[];
 extern char DAT_006adb34[];
 extern char DAT_006dace0[];
@@ -55,14 +57,14 @@ void FUN_0051e7c0(void)
         FUN_00406e20(0);
         FUN_005270a0();
         FUN_00523390();
-        if (*(unsigned char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x16) != DAT_0054e130) {
-            switch (*(unsigned char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x16)) {
+        if (cars[DAT_00645d00].field_016 != DAT_0054e130) {
+            switch (cars[DAT_00645d00].field_016) {
             case 5:
                 FUN_00511840(0, 2);
                 FUN_00511840(1, 2);
                 FUN_00511840(2, 2);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    FUN_004b4010(0x3d, 0, 6, *(char *)(DAT_006adb20 + *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+                    FUN_004b4010(0x3d, 0, 6, (char)drivers[cars[DAT_00645d00].driver].id, 0, 0, 0);
                 }
                 break;
             case 8:
@@ -70,7 +72,7 @@ void FUN_0051e7c0(void)
                 FUN_00511840(1, 0x17);
                 FUN_00511840(2, 0x17);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    FUN_004b4010(0x3d, 0, 9, *(char *)(DAT_006adb20 + *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+                    FUN_004b4010(0x3d, 0, 9, (char)drivers[cars[DAT_00645d00].driver].id, 0, 0, 0);
                 }
                 break;
             case 7:
@@ -81,7 +83,7 @@ void FUN_0051e7c0(void)
                 FUN_00511840(1, _f.local_8);
                 FUN_00511840(2, _f.local_8);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    FUN_004b4010(0x3d, 0, 9, *(char *)(DAT_006adb20 + *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+                    FUN_004b4010(0x3d, 0, 9, (char)drivers[cars[DAT_00645d00].driver].id, 0, 0, 0);
                 }
                 break;
             default:
@@ -89,13 +91,13 @@ void FUN_0051e7c0(void)
             }
         }
         if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
-            FUN_00532960(0, DAT_00645d00, 4, *(unsigned char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x16), 0);
+            FUN_00532960(0, DAT_00645d00, 4, cars[DAT_00645d00].field_016, 0);
         }
         if (DAT_00645d02 != 5) {
             if (DAT_0067db2b == 1) {
                 FUN_004875a0();
             }
-            switch (*(unsigned char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x16)) {
+            switch (cars[DAT_00645d00].field_016) {
             case 5:
             case 7:
             case 8:
@@ -112,7 +114,7 @@ void FUN_0051e7c0(void)
         return;
     case 1:
         FUN_00472f60(DAT_00715090, 1);
-        *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x74) = *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x74) ^ 0x200;
+        cars[DAT_00645d00].field_074 = cars[DAT_00645d00].field_074 ^ 0x200;
         FUN_00406830(DAT_00715090, 0);
         return;
     case 0xb:
@@ -122,15 +124,15 @@ void FUN_0051e7c0(void)
         LoadStringA(DAT_006f7348, 0x2304, (int)DAT_006dace0, 0xff);
         _f.local_10 = (int)DAT_006dace0;
         if (FUN_0044d760(DAT_006e932c, _f.local_10, _f.local_c, 0x34) == 6) {
-            *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x78) = 2;
+            cars[DAT_00645d00].field_078 = 2;
             FUN_00511b00(7);
             if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
-                FUN_00532960(0, DAT_00645d00, 5, *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x78), 0);
+                FUN_00532960(0, DAT_00645d00, 5, cars[DAT_00645d00].field_078, 0);
             }
         }
         return;
     default:
-        *(char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x16) = DAT_00715090 - 2;
+        cars[DAT_00645d00].field_016 = DAT_00715090 - 2;
         FUN_00406770(0);
         return;
     }

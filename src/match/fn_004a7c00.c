@@ -3,12 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
+#include "team.h"
 
-extern unsigned int DAT_00638ba8;
 extern unsigned char DAT_006610f8;
 extern unsigned int DAT_0069c994;
 extern unsigned short DAT_0069cbb0;
-extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006f7344;
 extern unsigned int DAT_00713cf0;
@@ -39,19 +39,19 @@ void FUN_004a7c00(void)
     FUN_00411d80(s_im0013_3_pcx_00718b8c, 4);
     for (f.loop = 0; f.loop < 3; f.loop = f.loop + 1) {
         f.row = (int)(short)(&DAT_0069cbb0)[f.loop * 0xd];
-        FUN_004a7e80((int)*(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8),
-            *(unsigned char *)(f.row * 0x606 + 0x26 + DAT_00638ba8), f.loop, 0x7fff);
-        f.temp = FUN_00520450(FUN_004087b0((int)*(short *)(f.row * 0x606 + 0x22 + DAT_00638ba8)));
+        FUN_004a7e80((int)cars[f.row].team,
+            cars[f.row].seat, f.loop, 0x7fff);
+        f.temp = FUN_00520450(FUN_004087b0((int)cars[f.row].driver));
         DAT_006dd4f8 = 10;
         FUN_00403d00(f.temp, f.loop * 0xd6 + 0x72, 0xb, 9);
         DAT_006dd4f8 = 0xdc;
         FUN_00403d00(f.temp, f.loop * 0xd6 + 0x70, 9, 9);
-        if ((&DAT_0069eb3b)[*(short *)(f.row * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
-            DAT_0069c994 = (int)*(short *)(f.row * 0x606 + 0xc + DAT_00638ba8);
+        if (teams[cars[f.row].team].control == 1) {
+            DAT_0069c994 = (int)cars[f.row].position;
         }
         DAT_006dd4f8 = 0xb;
         FUN_004039a0(FUN_0040f7c0(f.loop + 1, f.text), f.loop * 0xd6 + 0x37, 0x19a, 9);
-        FUN_00403460(s_helm1_edy_00718b9c, DAT_006f7344, 0x1000, FUN_00414580((int)*(short *)(f.row * 0x606 + 0x22 + DAT_00638ba8)));
+        FUN_00403460(s_helm1_edy_00718b9c, DAT_006f7344, 0x1000, FUN_00414580((int)cars[f.row].driver));
         FUN_004091c0(0, f.loop * 0xd6 + 0x78, 0x108, 0x40, 0x40, DAT_006f7344);
     }
     DAT_0069c994 = DAT_0069c994 * 0xd6;

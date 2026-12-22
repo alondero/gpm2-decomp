@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004efa60.
 
+#include "team.h"
+
 extern short DAT_00645d02;
 extern char DAT_00692f9c[];
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069eb44[];
-extern char DAT_0069eb45[];
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
 extern char DAT_006e574c[];
@@ -50,7 +50,7 @@ void FUN_004efa60(void)
         }
         return;
     case 1:
-        if (*(unsigned char *)(DAT_0069eb44 + DAT_006dc7e0 * 0xe78) == 5) {
+        if (teams[DAT_006dc7e0].parts_supplier == 5) {
             LoadStringA(DAT_006f7348, 0x2221, (int)DAT_006e8a00, 0xff);
             _f.local_8 = (int)DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x22e3, (int)DAT_006dace0, 0xff);
@@ -85,13 +85,13 @@ void FUN_004efa60(void)
             _f.local_4 = DAT_00717610 - 7;
             if (FUN_004731c0(DAT_00717610, 0) != 0) {
                 FUN_00472f60(DAT_00717610, 0);
-                *(char *)(DAT_0069eb45 + DAT_0069c994 * 0xe78) = 0xa;
+                teams[DAT_0069c994].field_015 = 0xa;
             }
             else {
                 if (FUN_004efe60(DAT_0069c994, _f.local_4) != 0) {
                     FUN_00473050(7, 0xb, DAT_00717610, 0);
-                    *(char *)(DAT_0069eb44 + DAT_0069c994 * 0xe78) = (char)_f.local_4;
-                    *(char *)(DAT_0069eb45 + DAT_0069c994 * 0xe78) = *(char *)(DAT_0069eb44 + DAT_0069c994 * 0xe78);
+                    teams[DAT_0069c994].parts_supplier = (char)_f.local_4;
+                    teams[DAT_0069c994].field_015 = teams[DAT_0069c994].parts_supplier;
                 }
                 else {
                     return;
@@ -109,13 +109,13 @@ void FUN_004efa60(void)
         if (_f.local_14 < 0x64) {
             _f.local_4 = DAT_00717610 - 2;
             if (FUN_004efe60(DAT_0069c994, _f.local_4) != 0) {
-                *(char *)(DAT_0069eb44 + DAT_0069c994 * 0xe78) = (char)_f.local_4;
+                teams[DAT_0069c994].parts_supplier = (char)_f.local_4;
                 FUN_00473090(7, 0xb, 0, 0);
-                if (*(unsigned char *)(DAT_0069eb45 + DAT_0069c994 * 0xe78) < 6) {
-                    *(char *)(DAT_0069eb45 + DAT_0069c994 * 0xe78) = *(char *)(DAT_0069eb44 + DAT_0069c994 * 0xe78);
-                    FUN_00472f60(*(unsigned char *)(DAT_0069eb44 + DAT_0069c994 * 0xe78) + 7, 0);
+                if (teams[DAT_0069c994].field_015 < 6) {
+                    teams[DAT_0069c994].field_015 = teams[DAT_0069c994].parts_supplier;
+                    FUN_00472f60(teams[DAT_0069c994].parts_supplier + 7, 0);
                 }
-                FUN_004de2e0(DAT_0069c994, 0, 0xe, 5, *(unsigned char *)(DAT_0069eb44 + DAT_0069c994 * 0xe78), -1);
+                FUN_004de2e0(DAT_0069c994, 0, 0xe, 5, teams[DAT_0069c994].parts_supplier, -1);
                 FUN_0044ead0(0);
             }
         }

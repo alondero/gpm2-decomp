@@ -3,14 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern short DAT_0066dc42;
 extern short DAT_0066dc50;
 extern short DAT_0066dc5e;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
-extern unsigned char DAT_0069eb33;
-extern unsigned char DAT_0069eb3b;
 extern char DAT_006dace0;
 extern char DAT_006dd4f8;
 extern int DAT_006f7344;
@@ -39,15 +37,15 @@ void FUN_004ebdf0(void)
     LoadStringA(DAT_006f7348, 0x22fa, &DAT_006dace0, 0xff);
     s.vv = (int)&DAT_006dace0;
     FUN_00403d00(s.vv, s.x2, s.yy, 4);
-    if ((&DAT_0069eb3b)[DAT_0066dc42 * 0xe78] == 1) {
+    if (teams[DAT_0066dc42].control == 1) {
         DAT_006dd4f8 = 0xe0;
     }
     else {
         DAT_006dd4f8 = 0xb;
     }
-    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0066dc42 * 0xe78] * 0x14, s.x2, s.yy + 0x12,
+    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)teams[DAT_0066dc42].name * 0x14, s.x2, s.yy + 0x12,
         4);
-    FUN_004091c0((&DAT_0069eb33)[DAT_0066dc42 * 0xe78], s.x2 - 0x36, 0x18b, 0x80, 0x1e, DAT_006f7344);
+    FUN_004091c0(teams[DAT_0066dc42].livery, s.x2 - 0x36, 0x18b, 0x80, 0x1e, DAT_006f7344);
     DAT_006dd4f8 = 0xb;
     LoadStringA(DAT_006f7348, 0x2391, &DAT_006dace0, 0xff);
     s.ff = (int)&DAT_006dace0;
@@ -55,22 +53,22 @@ void FUN_004ebdf0(void)
     LoadStringA(DAT_006f7348, 0x2392, &DAT_006dace0, 0xff);
     s.ss = (int)&DAT_006dace0;
     FUN_00403d00(s.ss, s.x3, 0x182, 4);
-    if ((&DAT_0069eb3b)[DAT_0066dc50 * 0xe78] == 1) {
+    if (teams[DAT_0066dc50].control == 1) {
         DAT_006dd4f8 = 0xe0;
     }
     else {
         DAT_006dd4f8 = 0xb;
     }
-    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0066dc50 * 0xe78] * 0x14, s.x1, 0x185, 4
+    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)teams[DAT_0066dc50].name * 0x14, s.x1, 0x185, 4
         );
-    FUN_004091c0((&DAT_0069eb33)[DAT_0066dc50 * 0xe78], s.x1 - 0x36, 0x1a9, 0x80, 0x1e, DAT_006f7344);
-    if ((&DAT_0069eb3b)[DAT_0066dc5e * 0xe78] == 1) {
+    FUN_004091c0(teams[DAT_0066dc50].livery, s.x1 - 0x36, 0x1a9, 0x80, 0x1e, DAT_006f7344);
+    if (teams[DAT_0066dc5e].control == 1) {
         DAT_006dd4f8 = 0xe0;
     }
     else {
         DAT_006dd4f8 = 0xb;
     }
-    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0066dc5e * 0xe78] * 0x14, s.x3, 0x194,
+    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)teams[DAT_0066dc5e].name * 0x14, s.x3, 0x194,
         4);
-    FUN_004091c0((&DAT_0069eb33)[DAT_0066dc5e * 0xe78], s.x3 - 0x36, 0x1a9, 0x80, 0x1e, DAT_006f7344);
+    FUN_004091c0(teams[DAT_0066dc5e].livery, s.x3 - 0x36, 0x1a9, 0x80, 0x1e, DAT_006f7344);
 }

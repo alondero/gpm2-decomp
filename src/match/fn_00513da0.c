@@ -5,13 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "car.h"
+#include "team.h"
 
 extern int DAT_00638ba8;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
 extern char DAT_006dace0;
 extern char DAT_006daf00;
 extern short DAT_006dc7e0;
@@ -78,19 +79,19 @@ void FUN_00513da0(void)
     FUN_004a7e80(DAT_0069c994, DAT_0069c998, 2, 0x7fff);
     FUN_00411d80(s_pit_men_pcx_0071bf7c, 0x34);
     DAT_006dd4f8 = 10;
-    FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14,
-        0x250 - FUN_00407d40(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14, 9),
+    FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14,
+        0x250 - FUN_00407d40(&DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14, 9),
         0xe, 9);
     DAT_006dd4f8 = 0xe0;
-    FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14,
-        0x24e - FUN_00407d40(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14, 9),
+    FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14,
+        0x24e - FUN_00407d40(&DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14, 9),
         0xc, 9);
     DAT_006dc7e0 = (unsigned short)DAT_0069c994;
     FUN_0040d760();
     FUN_004091c0(0, 600, 7, 0x20, 0x20, &DAT_006daf00);
     DAT_006dd4f8 = 0xdc;
     frame.y = 0x3d;
-    frame.driver = (int)*(short *)(DAT_0069c99c * 0x606 + 0x22 + DAT_00638ba8);
+    frame.driver = (int)cars[DAT_0069c99c].driver;
     sprintf(frame.text, &DAT_0071bf88, FUN_00527180(DAT_0069c99c));
     frame.width = FUN_004039a0(frame.text, 0x33, frame.y, 0);
     if (0x5f < frame.driver) {
@@ -103,7 +104,7 @@ void FUN_00513da0(void)
     LoadStringA(DAT_006f7348, 0x25ea, &DAT_006dace0, 0xff);
     frame.c_7c = (int)&DAT_006dace0;
     FUN_004039a0((char *)frame.c_7c, 0x33, 0x29, 4);
-    if (*(unsigned char *)(DAT_0069c99c * 0x606 + 0x514 + DAT_00638ba8) >= 8) {
+    if (cars[DAT_0069c99c].status >= 8) {
         DAT_006dd4f8 = 0xb;
         LoadStringA(DAT_006f7348, 0x2407, &DAT_006dace0, 0xff);
         frame.c_80 = (int)&DAT_006dace0;
@@ -115,20 +116,20 @@ void FUN_00513da0(void)
         LoadStringA(DAT_006f7348, 0x23ab, &DAT_006dace0, 0xff);
         frame.c_84 = (int)&DAT_006dace0;
         frame.width = FUN_004039a0((char *)frame.c_84, 0xc1, frame.y, 0);
-        if (*(short *)(DAT_0069c99c * 0x606 + 0x1e + DAT_00638ba8) <
-            (short)(unsigned short)*(unsigned char *)(DAT_0069c99c * 0x606 + 0x21 + DAT_00638ba8)) {
-            *(unsigned char *)(DAT_0069c99c * 0x606 + 0x21 + DAT_00638ba8) =
+        if (cars[DAT_0069c99c].lap_target <
+            (short)(unsigned short)cars[DAT_0069c99c].lap) {
+            cars[DAT_0069c99c].lap =
                 *(unsigned char *)(DAT_0069c99c * 0x606 + 0x1e + DAT_00638ba8);
         }
         DAT_006dd4f8 = 0xb;
-        FUN_004037b0(*(unsigned char *)(DAT_0069c99c * 0x606 + 0x21 + DAT_00638ba8), 0xfb, frame.y, 0);
+        FUN_004037b0(cars[DAT_0069c99c].lap, 0xfb, frame.y, 0);
         frame.y = frame.y + 0x12;
         DAT_006dd4f8 = 100;
         LoadStringA(DAT_006f7348, 0x1c9f, &DAT_006dace0, 0xff);
         frame.c_88 = (int)&DAT_006dace0;
         frame.width = FUN_004039a0((char *)frame.c_88, 0xc1, frame.y, 0);
         DAT_006dd4f8 = 0xb;
-        FUN_004037b0((int)*(short *)(DAT_0069c99c * 0x606 + 0x1e + DAT_00638ba8), 0xfb, frame.y, 0);
+        FUN_004037b0((int)cars[DAT_0069c99c].lap_target, 0xfb, frame.y, 0);
         LoadStringA(DAT_006f7348, 0x277c, &DAT_006dace0, 0xff);
         frame.c_8c = (int)&DAT_006dace0;
         frame.width = FUN_004039a0((char *)frame.c_8c, 0x33, 0x5a, 0);

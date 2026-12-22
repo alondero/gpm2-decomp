@@ -1,11 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047e350.
 
-extern char DAT_0069eb3b[];
-extern char DAT_0069eccc[];
+#include "team.h"
+
 extern char DAT_0069ed20[];
-extern char DAT_0069f2a4[];
-extern char DAT_0069f2a8[];
 extern char DAT_006b2e34[];
 extern char DAT_006b2e40[];
 extern char DAT_006b2e42[];
@@ -25,10 +23,10 @@ int FUN_0047e350(int param_1, int param_2)
 
     _f.local_4 = 0;
     _f.local_10 = 0;
-    if (*(short *)(DAT_006b2e34 + param_2 * 0x1a) < 0xe && *(unsigned char *)(DAT_0069eb3b + *(short *)(DAT_006b2e34 + param_2 * 0x1a) * 0xe78) == 1 && *(short *)(DAT_006b2e34 + param_2 * 0x1a) != param_1) {
+    if (*(short *)(DAT_006b2e34 + param_2 * 0x1a) < 0xe && teams[*(short *)(DAT_006b2e34 + param_2 * 0x1a)].control == 1 && *(short *)(DAT_006b2e34 + param_2 * 0x1a) != param_1) {
         return 0;
     }
-    if (*(unsigned char *)(DAT_0069f2a4 + _f.local_10 * 0xe78) == 3) {
+    if (teams[_f.local_10].field_774 == 3) {
         return 1;
     }
     _f.local_8 = 0;
@@ -40,11 +38,11 @@ int FUN_0047e350(int param_1, int param_2)
     if (_f.local_8 >= 5) {
         return 0;
     }
-    if (*(short *)(DAT_006b2e40 + param_2 * 0x1a) != 4 && 0xe - (4 - *(short *)(DAT_006b2e40 + param_2 * 0x1a)) * 2 <= *(unsigned char *)(DAT_0069f2a8 + param_1 * 0xe78)) {
+    if (*(short *)(DAT_006b2e40 + param_2 * 0x1a) != 4 && 0xe - (4 - *(short *)(DAT_006b2e40 + param_2 * 0x1a)) * 2 <= teams[param_1].last_position) {
         return 0;
     }
     *(short *)&_f.local_c = *(int *)(DAT_00717ec8 + *(short *)(DAT_006b2e40 + param_2 * 0x1a) * 4);
-    if (*(unsigned short *)(DAT_0069eccc + param_1 * 0xe78 + param_2 * 2) <= (unsigned short)_f.local_c >> 1) {
+    if (teams[param_1].sponsor_interest[param_2] <= (unsigned short)_f.local_c >> 1) {
         return 0;
     }
     if (*(int *)(DAT_006b2e42 + param_2 * 0x1a) <= 0x3e8) {

@@ -6,25 +6,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "driver.h"
 
 extern unsigned char DAT_00692f7c;
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb28;
-extern unsigned char DAT_006adb29;
-extern unsigned char DAT_006adb2a;
 extern unsigned char DAT_006adb2b;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
-extern unsigned char DAT_006adb40;
-extern unsigned char DAT_006adb42;
-extern unsigned char DAT_006adb44;
-extern unsigned char DAT_006adb46;
-extern unsigned char DAT_006adb48;
-extern unsigned char DAT_006adb4a;
-extern unsigned char DAT_006adb84;
-extern unsigned char DAT_006adb89;
-extern unsigned char DAT_006adb8a;
-extern unsigned char DAT_006adb8b;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006e8b04;
@@ -247,9 +232,9 @@ void FUN_004134c0(void)
             DAT_006dd4f8 = 0xb;
             f.x = f.x - 8;
             FUN_004039a0(FUN_004087b0(f.rank), f.x, 0x2d, 5);
-            FUN_004037b0((&DAT_006adb2a)[f.rank * 0xae], f.x + 0x1e, 0x3a, 3);
-            if ((char)(&DAT_006adb8b)[f.rank * 0xae] != 0) {
-                if ((unsigned char)(&DAT_006adb8a)[f.rank * 0xae] != 0) {
+            FUN_004037b0(drivers[f.rank].age, f.x + 0x1e, 0x3a, 3);
+            if ((char)drivers[f.rank].field_6b != 0) {
+                if (drivers[f.rank].field_6a != 0) {
                     LoadStringA(DAT_006f7348, 0x235e, &DAT_006dace0, 0xff);
                     f.slot31 = &DAT_006dace0;
                     FUN_004039a0(f.slot31, f.x + 0x32, 0x3a, 3);
@@ -260,28 +245,28 @@ void FUN_004134c0(void)
                     FUN_004039a0(f.slot32, f.x + 0x32, 0x3a, 3);
                 }
             }
-            FUN_004037b0(*(unsigned short *)(&DAT_006adb40 + f.rank * 0xae), f.x + 0x5f, 0x49, 3);
-            FUN_004037b0(*(unsigned short *)(&DAT_006adb42 + f.rank * 0xae), f.x + 0x5f, 0x58, 3);
-            FUN_004037b0(*(unsigned short *)(&DAT_006adb44 + f.rank * 0xae), f.x + 0x5f, 0x67, 3);
-            FUN_004037b0(*(unsigned short *)(&DAT_006adb46 + f.rank * 0xae), f.x + 0x5f, 0x76, 3);
-            FUN_004037b0(*(unsigned short *)(&DAT_006adb48 + f.rank * 0xae), f.x + 0x5f, 0x85, 3);
-            FUN_004037b0(*(unsigned short *)(&DAT_006adb4a + f.rank * 0xae), f.x + 0x5f, 0x94, 3);
-            FUN_004037b0((&DAT_006adb84)[f.rank * 0xae], f.x + 0x82, 0xa3, 3);
+            FUN_004037b0(drivers[f.rank].races, f.x + 0x5f, 0x49, 3);
+            FUN_004037b0(drivers[f.rank].wins, f.x + 0x5f, 0x58, 3);
+            FUN_004037b0(drivers[f.rank].points, f.x + 0x5f, 0x67, 3);
+            FUN_004037b0(drivers[f.rank].poles, f.x + 0x5f, 0x76, 3);
+            FUN_004037b0(drivers[f.rank].fastest_laps, f.x + 0x5f, 0x85, 3);
+            FUN_004037b0(drivers[f.rank].points_finishes, f.x + 0x5f, 0x94, 3);
+            FUN_004037b0(drivers[f.rank].championships, f.x + 0x82, 0xa3, 3);
             FUN_0042ace0(f.rank, f.x + 0x78, 0x140, 0);
-            f.accumulator = f.accumulator + *(unsigned int *)(&DAT_006adb24 + f.rank * 0xae);
-            f.chain = FUN_004037b0((&DAT_006adb29)[f.rank * 0xae], f.x + 0x78, 0x14f, 0);
+            f.accumulator = f.accumulator + (unsigned int)drivers[f.rank].salary;
+            f.chain = FUN_004037b0(drivers[f.rank].contract_races_left, f.x + 0x78, 0x14f, 0);
             f.chain = FUN_004039a0(&DAT_00715cf0, f.chain, 0x14f, 0);
-            FUN_004037b0((&DAT_006adb28)[f.rank * 0xae], f.chain, 0x14f, 0);
-            if (*(int *)(&DAT_006adb38 + f.rank * 0xae) != 0) {
-                FUN_00403830(*(unsigned int *)(&DAT_006adb38 + f.rank * 0xae), f.x + 0x78, 0x15e, 0);
+            FUN_004037b0(drivers[f.rank].contract_races, f.chain, 0x14f, 0);
+            if (drivers[f.rank].race_bonus != 0) {
+                FUN_00403830(drivers[f.rank].race_bonus, f.x + 0x78, 0x15e, 0);
             }
             else {
                 LoadStringA(DAT_006f7348, 0x2672, &DAT_006dace0, 0xff);
                 f.slot33 = &DAT_006dace0;
                 FUN_004039a0(f.slot33, f.x + 0x78, 0x15e, 0);
             }
-            if (*(int *)(&DAT_006adb3c + f.rank * 0xae) != 0) {
-                FUN_00403830(*(unsigned int *)(&DAT_006adb3c + f.rank * 0xae), f.x + 0x78, 0x16d, 0);
+            if (drivers[f.rank].championship_bonus != 0) {
+                FUN_00403830(drivers[f.rank].championship_bonus, f.x + 0x78, 0x16d, 0);
             }
             else {
                 LoadStringA(DAT_006f7348, 0x2672, &DAT_006dace0, 0xff);
@@ -290,7 +275,7 @@ void FUN_004134c0(void)
             }
             FUN_00414540(f.rank);
             FUN_004091c0(0, f.x + 0x82, 0x2d, 0x40, 0x40, DAT_00713cf0);
-            FUN_004091c0((&DAT_006adb89)[f.rank * 0xae], f.x + 0x82, 0x73, 0x40, 0x20, DAT_006f7344);
+            FUN_004091c0(drivers[f.rank].country, f.x + 0x82, 0x73, 0x40, 0x20, DAT_006f7344);
         }
     }
 }

@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00505fb0.
 
+#include "team.h"
+
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ea;
 extern char DAT_0069e0f0[];
-extern char DAT_0069eb30[];
 extern int DAT_006e932c;
 extern int DAT_0071b950;
 extern int DAT_0071b954;
@@ -69,7 +70,7 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
                 }
             }
             if (((&DAT_0057b2ea)[0] + 0) > _f.local_30) {
-                SetWindowTextA(GetDlgItem(param_1, _f.local_30 + 0x405), (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_30 * 0xe78) * 0x14));
+                SetWindowTextA(GetDlgItem(param_1, _f.local_30 + 0x405), (int)(DAT_0069e0f0 + teams[_f.local_30].name * 0x14));
             }
         }
         if (DAT_0071b958 != 0) {

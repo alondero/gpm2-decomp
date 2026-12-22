@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern int DAT_0068040c;
 extern int DAT_00695f00;
 extern int DAT_0069c994;
-extern unsigned char DAT_0069eb3b;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006e574c;
@@ -40,7 +40,7 @@ void FUN_0045efe0(void)
         FUN_00406e20(0);
         break;
     case 0:
-        if ((&DAT_0069eb3b)[*(int *)(&DAT_006e574c + (DAT_0069c994 + 2) * 0x40) * 0xe78] == 2) {
+        if (teams[*(int *)(&DAT_006e574c + (DAT_0069c994 + 2) * 0x40)].control == 2) {
             LoadStringA(DAT_006f7348, 0x1ac5, &DAT_006e8a00, 0xff);
             frame.ff = (int)&DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x8ac, &DAT_006dace0, 0xff);

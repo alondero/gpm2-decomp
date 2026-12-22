@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f7070.
 
+#include "car.h"
+
 extern int DAT_005b0138;
 extern int DAT_005b01f8;
 extern int DAT_005b0200;
-extern int DAT_00638ba8;
 extern short DAT_00645ddc;
 extern short DAT_006811a0;
 extern short DAT_006811a2;
@@ -19,30 +20,30 @@ void FUN_004f7070(unsigned int param_1, int param_2)
     int local_c;
     int local_8;
 
-    if ((((*(short *)(param_1 * 0x606 - -6 + DAT_00638ba8) != 0x87) &&
-        (*(short *)(param_1 * 0x606 - -6 + DAT_00638ba8) != 0x82)) &&
-        (*(short *)(param_1 * 0x606 - -6 + DAT_00638ba8) != 0x8d)) &&
-        (*(short *)(param_1 * 0x606 - -6 + DAT_00638ba8) != 0x8e)) {
-        if (((*(short *)(param_1 * 0x606 - -6 + DAT_00638ba8) == 0x84) ||
-            (*(short *)(param_1 * 0x606 - -6 + DAT_00638ba8) == 0x86)) ||
-            (*(short *)(param_1 * 0x606 - -6 + DAT_00638ba8) == 0x85)) {
-            local_8 = ((short)(&DAT_0068ec6a)[*(short *)(param_1 * 0x606 - -0x578 + DAT_00638ba8) * 7] *
+    if ((((cars[param_1].state != 0x87) &&
+        (cars[param_1].state != 0x82)) &&
+        (cars[param_1].state != 0x8d)) &&
+        (cars[param_1].state != 0x8e)) {
+        if (((cars[param_1].state == 0x84) ||
+            (cars[param_1].state == 0x86)) ||
+            (cars[param_1].state == 0x85)) {
+            local_8 = ((short)(&DAT_0068ec6a)[cars[param_1].pit_position * 7] *
                 0x10b) / 0x280 + 0x18;
-            local_c = ((short)(&DAT_0068ec6c)[*(short *)(param_1 * 0x606 - -0x578 + DAT_00638ba8) * 7] *
+            local_c = ((short)(&DAT_0068ec6c)[cars[param_1].pit_position * 7] *
                 0x93) / 0x1cc + 0x23;
         }
         else {
-            if ((((int)*(short *)(param_1 * 0x606 - -4 + DAT_00638ba8) >> 1) + 0xc >= (int)DAT_006811a0)
-                || (*(short *)(param_1 * 0x606 - -4 + DAT_00638ba8) < 0xc)) {
+            if ((((int)cars[param_1].track_position >> 1) + 0xc >= (int)DAT_006811a0)
+                || (cars[param_1].track_position < 0xc)) {
                 local_8 = (DAT_006811a2 * 0x10b) / 0x280 + 0x18;
                 local_c = (DAT_006811a4 * 0x93) / 0x1cc + 0x23;
             }
             else {
                 local_8 = (*(short *)((int)&DAT_006811a2 +
-                    ((int)*(short *)(param_1 * 0x606 - -4 + DAT_00638ba8) >> 1) * 0xe)
+                    ((int)cars[param_1].track_position >> 1) * 0xe)
                     * 0x10b) / 0x280 + 0x18;
                 local_c = (*(short *)((int)&DAT_006811a4 +
-                    ((int)*(short *)(param_1 * 0x606 - -4 + DAT_00638ba8) >> 1) * 0xe)
+                    ((int)cars[param_1].track_position >> 1) * 0xe)
                     * 0x93) / 0x1cc + 0x23;
             }
         }

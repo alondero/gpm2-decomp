@@ -7,11 +7,11 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "car.h"
 
 extern char DAT_00638818;
 extern char DAT_0063881a;
 extern char DAT_0063881c;
-extern int DAT_00638ba8;
 extern short DAT_00645d00;
 extern short DAT_0066d26a;
 extern char DAT_006dace0;
@@ -37,13 +37,13 @@ void FUN_004a1580(void)
     FUN_00427b70(0xa8, 0xb8, 0x78, 0xc, 0x28);
     DAT_006dd4f8 = 10;
     if (!(((DAT_00645d00 + 0) < DAT_0066d26a) &&
-        (*(short *)(DAT_00645d00 * 0x606 + 0x4e4 + DAT_00638ba8) != 9999))) {
+        (cars[DAT_00645d00].lap_minutes != 9999))) {
         LoadStringA(DAT_006f7348, 0x1c05, &DAT_006dace0, 0xff);
         s.ff = (int)&DAT_006dace0;
         sprintf(s.local_48, s.ff);
     }
     else {
-        if (*(short *)(DAT_00645d00 * 0x606 + 0x1a + DAT_00638ba8) < 1) {
+        if (cars[DAT_00645d00].laps_since_pit < 1) {
             LoadStringA(DAT_006f7348, 0x2671, &DAT_006dace0, 0xff);
             s.ii = (int)&DAT_006dace0;
             sprintf(s.local_48, s.ii);
@@ -57,12 +57,12 @@ void FUN_004a1580(void)
         }
     }
     FUN_004039a0(s.local_48, 0xab, 0xb7, 0);
-    if (*(short *)(DAT_00645d00 * 0x606 + 0x4f4 + DAT_00638ba8) != 9999) {
+    if (cars[DAT_00645d00].best_minutes != 9999) {
         LoadStringA(DAT_006f7348, 0x1c07, &DAT_006dace0, 0xff);
         s.cc = (int)&DAT_006dace0;
-        sprintf(s.local_48, s.cc, (int)*(short *)(DAT_00645d00 * 0x606 + 0x4f4 + DAT_00638ba8),
-            (int)*(short *)(DAT_00645d00 * 0x606 + 0x4f6 + DAT_00638ba8),
-            (int)*(short *)(DAT_00645d00 * 0x606 + 0x4f8 + DAT_00638ba8));
+        sprintf(s.local_48, s.cc, (int)cars[DAT_00645d00].best_minutes,
+            (int)cars[DAT_00645d00].best_seconds,
+            (int)cars[DAT_00645d00].best_fraction);
     }
     else {
         LoadStringA(DAT_006f7348, 0x1c08, &DAT_006dace0, 0xff);

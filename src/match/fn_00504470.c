@@ -9,6 +9,7 @@
 #undef memcpy
 #undef sprintf
 #undef strcmp
+#include "team.h"
 
 extern unsigned char DAT_005498d8;
 extern unsigned char DAT_0054cb58;
@@ -26,9 +27,6 @@ extern unsigned int DAT_00589fa8;
 extern unsigned char DAT_00589fd8;
 extern unsigned char DAT_0069c94c;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f98a;
 extern unsigned char DAT_006a8a63;
 extern unsigned char DAT_006a98db;
 extern unsigned char DAT_006aa753;
@@ -78,7 +76,7 @@ void FUN_00504470(int param_1)
         DAT_0057b2ea = f.local_d4;
         DAT_0057b2e6 = 0;
         for (f.local_d0 = 0; f.local_d0 < 0xe; f.local_d0 = f.local_d0 + 1) {
-            (&DAT_0069eb3b)[f.local_d0 * 0xe78] = 0;
+            teams[f.local_d0].control = 0;
         }
         for (f.local_1b4 = 0; (int)f.local_1b4 < f.local_d4 + 0; f.local_1b4 = f.local_1b4 + 1) {
             f.local_d0 = 0;
@@ -87,7 +85,7 @@ void FUN_00504470(int param_1)
             f.local_d0 = f.local_d0 + 1;
         player_scan_test:
             if (f.local_d0 < 0xd) {
-                if (strcmp(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[f.local_d0 * 0xe78] * 0x14,
+                if (strcmp(&DAT_0069e0f0 + (unsigned int)teams[f.local_d0].name * 0x14,
                     &DAT_0054ccb0 + f.local_1b4 * 0x46 + 0x18) == 0) {
                 }
                 else {
@@ -98,18 +96,18 @@ void FUN_00504470(int param_1)
             ;
             *(short *)(&DAT_00589f02 + f.local_1b4 * 0x22) = (short)f.local_1b4;
             (&DAT_00589f00)[f.local_1b4 * 0x22] = 0;
-            (&DAT_0069eb3b)[f.local_d0 * 0xe78] = 1;
+            teams[f.local_d0].control = 1;
             if (f.local_1b4 == 0) {
-                (&DAT_0069f98a)[f.local_d0 * 0xe78] = DAT_0069c94c;
+                teams[f.local_d0].difficulty = DAT_0069c94c;
             }
             else {
-                (&DAT_0069f98a)[f.local_d0 * 0xe78] = (&DAT_0054ccf2)[f.local_1b4 * 0x46];
+                teams[f.local_d0].difficulty = (&DAT_0054ccf2)[f.local_1b4 * 0x46];
             }
             FUN_00444910();
         }
         for (f.local_1b8 = 1; f.local_1b8 < 4; f.local_1b8 = f.local_1b8 + 1) {
             if (*(int *)((int)&DAT_0054ccc4 + f.local_1b8 * 0x46) != 0) {
-                (&DAT_0069f98a)[*(short *)(&DAT_0054ccf4 + f.local_1b8 * 0x46) * 0xe78] =
+                teams[*(short *)(&DAT_0054ccf4 + f.local_1b8 * 0x46)].difficulty =
                     (&DAT_0054ccf2)[f.local_1b8 * 0x46];
             }
         }

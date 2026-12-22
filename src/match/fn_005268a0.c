@@ -5,8 +5,8 @@
 #define qsort qsort_hidden
 #include <windows.h>
 #undef qsort
+#include "car.h"
 
-extern int DAT_00638ba8;
 extern short DAT_00645fe2;
 extern char DAT_00645fe6;
 extern short DAT_00646046;
@@ -41,7 +41,7 @@ void FUN_005268a0(void)
     f.local_f8 = 0;
     f.local_8 = 0;
     for (; f.local_f8 < (DAT_0066d26a + 0); f.local_f8 = f.local_f8 + 1) {
-        if ((*(unsigned char *)(f.local_f8 * 0x606 + 0x514 + DAT_00638ba8) < 8) && (f.local_f8 >= 0)) {
+        if ((cars[f.local_f8].status < 8) && (f.local_f8 >= 0)) {
             *(unsigned int *)((int)&f.local_f4 + f.local_8 * 6) = FUN_00527180(f.local_f8);
             f.abStack_f0[f.local_8 * 6] = (unsigned char)f.local_f8;
             f.local_8 = f.local_8 + 1;

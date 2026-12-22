@@ -5,11 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_005ca094;
 extern unsigned char DAT_005ca180;
 extern unsigned char DAT_005ca188;
-extern unsigned char DAT_0069eb31;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -41,10 +41,10 @@ void FUN_004cfb80(void)
     f.loop = 0;
     FUN_00411d80(s_td_pman2_pcx_007199d0, 0x34);
     DAT_006dd4f8 = 0xb;
-    FUN_004039a0((&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[DAT_006dc7e0 * 0xe78]], f.x,
+    FUN_004039a0((&PTR_s_Flavio_Briatore_0071d168)[teams[DAT_006dc7e0].manager], f.x,
         f.y, 0);
     f.y = f.y + 0x14;
-    if ((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == '') {
+    if ((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == 17) {
         LoadStringA(DAT_006f7348, *(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c) + 0x131,
             &DAT_006e8a00, 0xff);
         f.cache_d8 = (int)&DAT_006e8a00;
@@ -61,7 +61,7 @@ void FUN_004cfb80(void)
         sprintf(f.text, f.cache_e4, f.cache_e0);
     }
     FUN_004039a0(f.text, f.x, f.y, 0);
-    if ((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == '') {
+    if ((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == 17) {
         for (; f.loop < 2; f.loop = f.loop + 1) {
             f.y = f.y + 0x10;
             LoadStringA(DAT_006f7348, f.loop + 0x8bb, &DAT_006dace0, 0xff);

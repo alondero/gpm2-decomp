@@ -5,8 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "car.h"
 
-extern unsigned int DAT_00638ba8;
 extern unsigned int DAT_0069c99c;
 extern unsigned char DAT_006dace0;
 extern char DAT_006dd4f8;
@@ -45,12 +45,11 @@ void FUN_00514b30(int param_1)
     }
     f.y = 0x78;
     DAT_006dd4f8 = 0xdc;
-    f.base = (unsigned int)*(unsigned char *)(DAT_0069c99c * 0x606 + 0x511 + DAT_00638ba8) * 3 + DAT_0069c99c * 0x606 +
-        DAT_00638ba8 + 0x517;
+    f.base = (int)&cars[DAT_0069c99c].tyres[(unsigned int)cars[DAT_0069c99c].tyre_set];
     f.y = 0xe0;
     for (; f.loop < 8; f.loop = f.loop + 1) {
         FUN_00407de0(0x99, f.y - 2, 0x152, f.y + 0x12, 0xb, 10, 0);
-        if (((unsigned int)*(unsigned char *)(DAT_0069c99c * 0x606 + 0x511 + DAT_00638ba8) == f.loop) &&
+        if (((unsigned int)cars[DAT_0069c99c].tyre_set == f.loop) &&
             ((unsigned int)*(unsigned char *)f.base != 0)) {
             DAT_006dd4f8 = 100;
             f.color = (int)DAT_006dd4f8;
@@ -70,25 +69,25 @@ void FUN_00514b30(int param_1)
             sprintf(f.text, f.cache3, f.loop + 1);
             f.temp = FUN_004039a0(f.text, 0x33, f.y, 0);
         }
-        if ((unsigned int)*(unsigned char *)(f.loop * 3 + DAT_0069c99c * 0x606 + 0x517 + DAT_00638ba8) != 0) {
+        if ((unsigned int)cars[DAT_0069c99c].tyres[f.loop].compound != 0) {
             if (f.loop == 7) {
                 LoadStringA(DAT_006f7348, 0x1ca7, &DAT_006dace0, 0xff);
                 f.cache4 = (int)&DAT_006dace0;
                 FUN_004039a0(f.cache4, 0x9c, f.y, 0);
             }
             else {
-                f.uid = FUN_00514f50((unsigned int)*(unsigned char *)(f.loop * 3 + DAT_0069c99c * 0x606 + 0x517 + DAT_00638ba8));
+                f.uid = FUN_00514f50((unsigned int)cars[DAT_0069c99c].tyres[f.loop].compound);
                 LoadStringA(DAT_006f7348, f.uid, &DAT_006dace0, 0xff);
                 f.cache5 = (int)&DAT_006dace0;
                 f.temp = FUN_004039a0(f.cache5, 0x9c, f.y, 0);
             }
             sprintf(f.text, &DAT_0071bf98,
-                (unsigned int)*(unsigned char *)(f.loop * 3 + DAT_0069c99c * 0x606 + 0x518 + DAT_00638ba8));
+                (unsigned int)cars[DAT_0069c99c].tyres[f.loop].laps);
             f.temp = FUN_00403d00(f.text, 0xfa, f.y, 0);
             FUN_00476150(0x11b, f.y, 0x32, 0x10,
-                (int)*(char *)(f.loop * 3 + DAT_0069c99c * 0x606 + 0x519 + DAT_00638ba8), 100, 0x1c);
+                (int)(char)cars[DAT_0069c99c].tyres[f.loop].condition, 100, 0x1c);
             sprintf(f.text, s__d____0071bf9c,
-                (int)*(char *)(f.loop * 3 + DAT_0069c99c * 0x606 + 0x519 + DAT_00638ba8));
+                (int)(char)cars[DAT_0069c99c].tyres[f.loop].condition);
             DAT_006dd4f8 = (unsigned char)f.color;
             f.temp = FUN_00403d00(f.text, 0x139, f.y, 0);
         }

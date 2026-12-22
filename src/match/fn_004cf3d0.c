@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "driver.h"
 
 extern unsigned char DAT_005ca094;
 extern unsigned char DAT_005ca180;
 extern unsigned char DAT_005ca188;
-extern unsigned char DAT_006adb29;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned int DAT_006f7348;
@@ -26,7 +26,7 @@ void FUN_004cf3d0(void)
 
     iVar1 = FUN_004417d0((int)DAT_006dc7e0, *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)) - 1;
     if (((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == 17) &&
-        ((iVar1 < 0 || ((int)(unsigned char)(&DAT_006adb29)[iVar1 * 0xae] > 0)))) {
+        ((iVar1 < 0 || ((int)drivers[iVar1].contract_races_left > 0)))) {
         FUN_004c3df0();
     }
     else {

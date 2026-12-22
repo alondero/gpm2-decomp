@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00463a80.
 
+#include "team.h"
+
 extern char DAT_00459110[];
 extern char DAT_00464030[];
 extern char DAT_00475710[];
@@ -10,8 +12,6 @@ extern int DAT_00695f00;
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
 extern char DAT_0069e0f0[];
-extern char DAT_0069eb30[];
-extern char DAT_0069f624[];
 extern char DAT_006b2250[];
 extern int DAT_006b7414;
 extern int DAT_006be6f4;
@@ -108,7 +108,7 @@ void FUN_00463a80(void)
             if (FUN_00463ea0(DAT_006dc7e0) != 0) {
                 FUN_00406e20(4);
                 FUN_004e5950(0x28, DAT_006dc7e0, DAT_0069c994);
-                _f.local_4 = *(unsigned short *)(DAT_0069f624 + DAT_006dc7e0 * 0xe78) * 0x61a8 + 0x186a0;
+                _f.local_4 = teams[DAT_006dc7e0].offences * 0x61a8 + 0x186a0;
                 FUN_004e5950(0x27, DAT_006dc7e0, (unsigned int)_f.local_4 / 0x3e8);
                 FUN_00475390(DAT_006dc7e0, 0x18, -_f.local_4);
                 FUN_004e80b0(0x20, _f.local_4, (int)DAT_00475710);
@@ -116,14 +116,14 @@ void FUN_00463a80(void)
             else {
                 LoadStringA(DAT_006f7348, 0x1f39, (int)DAT_006dace0, 0xff);
                 _f.local_dc = (int)DAT_006dace0;
-                sprintf((int)_f.local_cc, _f.local_dc, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + DAT_0069c994 * 0xe78) * 0x14));
+                sprintf((int)_f.local_cc, _f.local_dc, (int)(DAT_0069e0f0 + teams[DAT_0069c994].name * 0x14));
                 LoadStringA(DAT_006f7348, 0x1ede, (int)DAT_006e8a00, 0xff);
                 _f.local_e0 = (int)DAT_006e8a00;
                 FUN_0044d760(DAT_006e932c, (int)_f.local_cc, _f.local_e0, 0);
                 FUN_004e5950(0x21, DAT_0069c994, 0);
                 FUN_004de2e0(DAT_0069c994, 0, 8, -1);
             }
-            (*(short *)(DAT_0069f624 + DAT_006dc7e0 * 0xe78))++;
+            (teams[DAT_006dc7e0].offences)++;
         }
         return;
     }

@@ -1,21 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004277a0.
 
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb28;
-extern unsigned char DAT_006adb29;
+#include "driver.h"
 
 void FUN_004277a0(int param_1, int param_2)
 {
     unsigned char uVar1;
 
-    uVar1 = (&DAT_006adb21)[param_1 * 0xae];
-    (&DAT_006adb21)[param_1 * 0xae] = (&DAT_006adb21)[param_2 * 0xae];
-    (&DAT_006adb21)[param_2 * 0xae] = uVar1;
-    uVar1 = (&DAT_006adb22)[param_1 * 0xae];
-    (&DAT_006adb22)[param_1 * 0xae] = (&DAT_006adb22)[param_2 * 0xae];
-    (&DAT_006adb22)[param_2 * 0xae] = uVar1;
-    (&DAT_006adb28)[param_2 * 0xae] = 1;
-    (&DAT_006adb29)[param_2 * 0xae] = (&DAT_006adb28)[param_2 * 0xae];
+    uVar1 = drivers[param_1].team;
+    drivers[param_1].team = drivers[param_2].team;
+    drivers[param_2].team = uVar1;
+    uVar1 = drivers[param_1].seat;
+    drivers[param_1].seat = drivers[param_2].seat;
+    drivers[param_2].seat = uVar1;
+    drivers[param_2].contract_races = 1;
+    drivers[param_2].contract_races_left = drivers[param_2].contract_races;
 }

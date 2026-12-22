@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047e590.
 
-extern char DAT_0069eccc;
-extern char DAT_0069f2a4;
+#include "team.h"
+
 extern char DAT_006b2e40;
 extern char DAT_006b2e42;
 extern char DAT_006b2e46;
@@ -35,11 +35,11 @@ unsigned int FUN_0047e590(int param_1, int param_2, int param_3)
         frame.percent = 100;
     }
     else {
-        frame.percent = ((unsigned int)*(unsigned short *)(&DAT_0069eccc + param_2 * 2 + param_1 * 0xe78) * 100) /
+        frame.percent = ((unsigned int)teams[param_1].sponsor_interest[param_2] * 100) /
             *(unsigned int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + param_2 * 0x1a) * 4);
         frame.percent = frame.percent < 100 ? frame.percent : 100;
     }
-    if (((unsigned char)(&DAT_0069f2a4)[frame.zero * 0xe78] == '') && (frame.percent < 10)) {
+    if ((teams[frame.zero].field_774 == 3) && (frame.percent < 10)) {
         frame.percent = 10;
     }
     frame.value = (frame.value + 0) * frame.percent;

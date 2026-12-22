@@ -7,12 +7,12 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "team.h"
 
 extern int DAT_00695f00;
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
 extern char DAT_006b2250;
 extern int DAT_006b7414;
 extern int DAT_006be6f4;
@@ -71,7 +71,7 @@ void FUN_004644d0(void)
         LoadStringA(DAT_006f7348, 0x1f3b, &DAT_006dace0, 0xff);
         s.ff = (int)&DAT_006dace0;
         sprintf(s.local_d0, s.ff,
-            &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14,
+            &DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14,
             FUN_004a63f0(&DAT_00717ae0, s.local_d4));
         DAT_006dd4f8 = 0xb;
         FUN_004039a0(s.local_d0, 0xaf, 0x140, 0);
@@ -82,7 +82,7 @@ void FUN_004644d0(void)
         LoadStringA(DAT_006f7348, 0x1f3d, &DAT_006dace0, 0xff);
         s.ss = (int)&DAT_006dace0;
         sprintf(s.local_d0, s.ss,
-            &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14,
+            &DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14,
             (&PTR_s_Electrical_System_0071d330)[s.local_8]);
         DAT_006dd4f8 = 0xb;
         FUN_004039a0(s.local_d0, 0xaf, 0x140, 0);

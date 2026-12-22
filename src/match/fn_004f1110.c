@@ -5,15 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_0069c874;
 extern unsigned char DAT_0069def0;
 extern unsigned char DAT_0069df02;
 extern char DAT_0069e890;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb48;
-extern unsigned char DAT_0069eb4b;
-extern char DAT_0069eb4c;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern signed char DAT_006dd4f8;
@@ -87,7 +84,7 @@ void FUN_004f1110(void)
     FUN_00406de0(f.slot7, 0x1d2, f.y + 0xc, 0, 0xdc);
     f.y = f.y + 0x19;
     for (; f.outer < 5; f.outer = f.outer + 1) {
-        if ((unsigned char)(&DAT_0069eb48)[DAT_006dc7e0 * 0xe78] == f.outer) {
+        if (teams[DAT_006dc7e0].fuel_supplier == f.outer) {
             DAT_006dd4f8 = 'd';
         }
         else {
@@ -95,8 +92,8 @@ void FUN_004f1110(void)
         }
         FUN_00406de0((&PTR_DAT_0071ce00)[*(short *)(&DAT_006e8b2e + f.outer * 0x24)], 0xe4, f.y, 0,
             (int)(signed char)DAT_006dd4f8);
-        if ((unsigned char)(&DAT_0069eb48)[DAT_006dc7e0 * 0xe78] == f.outer) {
-            sprintf(f.local_4c, &DAT_0071b2b8, *(unsigned int *)(&DAT_0069eb4c + DAT_006dc7e0 * 0xe78));
+        if (teams[DAT_006dc7e0].fuel_supplier == f.outer) {
+            sprintf(f.local_4c, &DAT_0071b2b8, teams[DAT_006dc7e0].fuel_cost);
         }
         else {
             sprintf(f.local_4c, &DAT_0071b2bc, *(unsigned int *)(&DAT_006e8b30 + f.outer * 0x24));
@@ -104,8 +101,8 @@ void FUN_004f1110(void)
         FUN_004039a0(f.local_4c, 0x14f, f.y, (int)(signed char)DAT_006dd4f8);
         f.count = 0;
         for (f.driver = 0; f.driver < 0xd; f.driver = f.driver + 1) {
-            if (((&DAT_0069eb3b)[f.driver * 0xe78] != 2) &&
-                ((unsigned char)(&DAT_0069eb48)[f.driver * 0xe78] == f.outer)) {
+            if ((teams[f.driver].control != 2) &&
+                (teams[f.driver].fuel_supplier == f.outer)) {
                 f.count = f.count + 1;
             }
         }
@@ -131,10 +128,10 @@ void FUN_004f1110(void)
         }
         f.y = f.y + 0x26;
     }
-    if ((&DAT_0069eb48)[DAT_006dc7e0 * 0xe78] != 5) {
-        FUN_004f05b0((&DAT_0069eb48)[DAT_006dc7e0 * 0xe78],
-            &DAT_006e8b10 + (unsigned int)(unsigned char)(&DAT_0069eb48)[DAT_006dc7e0 * 0xe78] * 0x24,
-            (&DAT_0069eb4b)[DAT_006dc7e0 * 0xe78]);
+    if (teams[DAT_006dc7e0].fuel_supplier != 5) {
+        FUN_004f05b0(teams[DAT_006dc7e0].fuel_supplier,
+            &DAT_006e8b10 + (unsigned int)teams[DAT_006dc7e0].fuel_supplier * 0x24,
+            teams[DAT_006dc7e0].fuel_races_left);
     }
     else {
         FUN_004f05b0(0xffffffff, 0, 0);

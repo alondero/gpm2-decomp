@@ -1,15 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00525f40.
 
-extern int DAT_00638ba8;
+#include "car.h"
+#include "team.h"
+
 extern int DAT_00693034;
 extern int DAT_00693038;
 extern int DAT_00693074;
 extern int DAT_00693078;
-extern char DAT_0069eb32[];
-extern char DAT_0069eb3b[];
 extern char DAT_0069f621[];
-extern char DAT_0069f622[];
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
 extern int DAT_006f7344;
@@ -60,11 +59,11 @@ void FUN_00525f40(void)
     _f.local_24 = 0xd;
     _f.local_20 = 0;
     for (_f.local_1c = 0; (_f.local_1c + 0) < _f.local_24; _f.local_1c++) {
-        if (*(unsigned char *)(DAT_0069eb3b + _f.local_1c * 0xe78) != 2) {
-            if (*(char *)(DAT_0069f621 + _f.local_1c * 0xe78) >= 0) {
+        if (teams[_f.local_1c].control != 2) {
+            if (teams[_f.local_1c].race_driver[0] >= 0) {
                 _f.local_20++;
             }
-            if (*(char *)(DAT_0069f622 + _f.local_1c * 0xe78) >= 0) {
+            if (teams[_f.local_1c].race_driver[1] >= 0) {
                 _f.local_20++;
             }
         }
@@ -74,11 +73,11 @@ void FUN_00525f40(void)
     _f.local_28 = 0;
     DAT_006dd4f8 = 0xb;
     for (_f.local_1c = 0; _f.local_10 > _f.local_1c; _f.local_1c++) {
-        if (*(unsigned char *)(DAT_0069eb3b + (_f.local_1c >> 1) * 0xe78) != 2) {
+        if (teams[_f.local_1c >> 1].control != 2) {
             _f.local_2c = *(char *)(DAT_0069f621 + (_f.local_1c & 1) + (_f.local_1c >> 1) * 0xe78);
             if (_f.local_2c >= 0) {
-                _f.local_8 = *(short *)(_f.local_2c * 0x606 + DAT_00638ba8 + 0x22);
-                _f.local_24 = *(short *)(_f.local_2c * 0x606 + DAT_00638ba8 + 0x24);
+                _f.local_8 = cars[_f.local_2c].driver;
+                _f.local_24 = cars[_f.local_2c].team;
                 _f.local_c = FUN_004087b0(_f.local_8);
                 if (_f.local_28 >= _f.local_20) {
                     _f.local_14 = 0x14a;
@@ -92,7 +91,7 @@ void FUN_00525f40(void)
                 else {
                     _f.local_38 = _f.local_28 * 0x14;
                 }
-                FUN_00409430(*(unsigned char *)(DAT_0069eb32 + (_f.local_1c >> 1) * 0xe78), _f.local_14, _f.local_38 + 0x57, 0x20, 0x20, DAT_006f7344);
+                FUN_00409430(teams[_f.local_1c >> 1].logo, _f.local_14, _f.local_38 + 0x57, 0x20, 0x20, DAT_006f7344);
                 if (_f.local_28 >= _f.local_20) {
                     _f.local_3c = (_f.local_28 - _f.local_20) * 0x14;
                 }

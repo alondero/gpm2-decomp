@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043ffc0.
 
+#include "driver.h"
+
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_0069c9a0;
-extern unsigned char DAT_006adb89;
 extern unsigned int DAT_00715090;
 extern unsigned int _DAT_0069c9a0;
 int FUN_00406e20(unsigned char param_1);
@@ -16,7 +17,7 @@ void FUN_0043ffc0(void)
 
     switch (DAT_00715090) {
     case 0:
-        (&DAT_006adb89)[DAT_0069c998 * 0xae] = DAT_0069c9a0;
+        drivers[DAT_0069c998].country = DAT_0069c9a0;
     case 1:
         FUN_00406e20(4);
         FUN_0043e580();

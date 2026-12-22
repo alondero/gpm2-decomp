@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bbba0.
 
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f2a6;
+#include "team.h"
+
 unsigned int FUN_00464a80(int param_1, int param_2, int param_3);
 int FUN_00464cd0(int param_1, int param_2, int param_3);
 int rand();
@@ -20,7 +20,7 @@ void FUN_004bbba0(void)
         s.local_10 = 0;
         do {
             s.local_8 = (rand() * 0xd) / 0x7fff;
-            if (((&DAT_0069eb3b)[s.local_8 * 0xe78] != 0) || ((unsigned char)(&DAT_0069f2a6)[s.local_8 * 0xe78] < 3)
+            if ((teams[s.local_8].control != 0) || (teams[s.local_8].position < 3)
                 ) {
                 s.local_8 = -1;
                 s.local_10 = s.local_10 + 1;
@@ -32,8 +32,8 @@ void FUN_004bbba0(void)
         s.local_10 = 0;
         do {
             s.local_c = (rand() * 0xd) / 0x7fff;
-            if (((&DAT_0069eb3b)[s.local_c * 0xe78] != 0) ||
-                ((int)(unsigned int)(unsigned char)(&DAT_0069f2a6)[s.local_c * 0xe78] < s.local_8)) {
+            if ((teams[s.local_c].control != 0) ||
+                ((int)(unsigned int)teams[s.local_c].position < s.local_8)) {
                 s.local_c = -1;
                 s.local_10 = s.local_10 + 1;
                 if (s.local_10 == 0x32) {

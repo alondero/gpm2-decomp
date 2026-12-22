@@ -3,13 +3,13 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "chassis.h"
 
 #pragma pack(push, 1)
 typedef struct { unsigned char b[144]; } _copy_144;
 #pragma pack(pop)
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern char DAT_006b4780;
 extern short DAT_006dc7e0;
 extern char DAT_00715080;
 extern int DAT_00715090;
@@ -29,9 +29,9 @@ void FUN_0046a030(void)
         }
         else {
             FUN_00406e20(4);
-            *(_copy_144 *)(local_94) = *(_copy_144 *)((unsigned int *)(&DAT_006b4780 + DAT_0069c998 * 0x90 + DAT_006dc7e0 * 0x1b0));
-            *(_copy_144 *)((unsigned int *)(&DAT_006b4780 + DAT_0069c998 * 0x90 + DAT_006dc7e0 * 0x1b0)) = *(_copy_144 *)((unsigned int *)(&DAT_006b4780 + DAT_0069c99c * 0x90 + DAT_006dc7e0 * 0x1b0));
-            *(_copy_144 *)((unsigned int *)(&DAT_006b4780 + DAT_0069c99c * 0x90 + DAT_006dc7e0 * 0x1b0)) = *(_copy_144 *)(local_94);
+            *(_copy_144 *)(local_94) = *(_copy_144 *)((unsigned int *)(chassis[DAT_006dc7e0][DAT_0069c998].part));
+            *(_copy_144 *)((unsigned int *)(chassis[DAT_006dc7e0][DAT_0069c998].part)) = *(_copy_144 *)((unsigned int *)(chassis[DAT_006dc7e0][DAT_0069c99c].part));
+            *(_copy_144 *)((unsigned int *)(chassis[DAT_006dc7e0][DAT_0069c99c].part)) = *(_copy_144 *)(local_94);
             DAT_00715080 = 0xff;
             FUN_0044ea90(0);
         }

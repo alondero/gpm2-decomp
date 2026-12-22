@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00440850.
 
+#include "team.h"
+
 extern unsigned int DAT_0069c998;
 extern unsigned char DAT_0069d241;
 extern unsigned char DAT_0069d250;
 extern unsigned char DAT_0069df01;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_006ac4e1;
 extern unsigned char DAT_006ac4f0;
 extern unsigned char DAT_006ad151;
@@ -35,22 +36,22 @@ void FUN_00440850(int param_1, int param_2)
     switch(DAT_0069c998) {
     case 1:
         s.local_8 = &DAT_0069e0f0 +
-            (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006b3d31)[param_1 * 0x4c] * 0xe78] * 0x14;
+            (unsigned int)teams[(char)(&DAT_006b3d31)[param_1 * 0x4c]].name * 0x14;
         s.local_c = (&PTR_s_Fair_0071cd30)[(char)(&DAT_006b3d40)[param_1 * 0x4c]];
         break;
     case 2:
         s.local_8 = &DAT_0069e0f0 +
-            (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006ac4e1)[param_1 * 0x4c] * 0xe78] * 0x14;
+            (unsigned int)teams[(char)(&DAT_006ac4e1)[param_1 * 0x4c]].name * 0x14;
         s.local_c = (&PTR_s_Fair_0071cd30)[(char)(&DAT_006ac4f0)[param_1 * 0x4c]];
         break;
     case 3:
         s.local_8 = &DAT_0069e0f0 +
-            (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006ad151)[param_1 * 0x4c] * 0xe78] * 0x14;
+            (unsigned int)teams[(char)(&DAT_006ad151)[param_1 * 0x4c]].name * 0x14;
         s.local_c = (&PTR_s_Fair_0071cd30)[(char)(&DAT_006ad160)[param_1 * 0x4c]];
         break;
     case 4:
         s.local_8 = &DAT_0069e0f0 +
-            (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_0069d241)[param_1 * 0x4e] * 0xe78] * 0x14;
+            (unsigned int)teams[(char)(&DAT_0069d241)[param_1 * 0x4e]].name * 0x14;
         s.local_c = (&PTR_s_Fair_0071cd30)[(char)(&DAT_0069d250)[param_1 * 0x4e]];
         break;
     case 5:

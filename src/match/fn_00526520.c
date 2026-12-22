@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00526520.
 
+#include "car.h"
+
 extern int DAT_0057b2ee;
-extern int DAT_00638ba8;
 extern short DAT_00645fe0;
 extern char DAT_0066e4e0[];
 extern short DAT_0067d9d6;
@@ -87,7 +88,7 @@ void FUN_00526520(void)
             break;
         default:
             _f.local_18 = _f.local_8 / 0xff;
-            _f.local_14 = *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x24);
+            _f.local_14 = cars[_f.local_18].team;
             _f.local_4 = _f.local_8 & 0xff;
             if (_f.local_4 == 3) {
                 if (*(int *)(DAT_00692f94 + (DAT_00717610 << 6)) == 0x63) {

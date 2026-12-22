@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
-extern int DAT_00638ba8;
 extern short DAT_0066d26a;
 extern int DAT_00715090;
 extern int DAT_00717610;
@@ -47,7 +47,7 @@ void FUN_00485b50(void)
                 if (FUN_00527180(_DAT_00645fcc) < f.baseline) {
                     if (f.threshold < FUN_00527180(_DAT_00645fcc)) {
                         f.selection = _DAT_00645fcc;
-                        f.threshold = (int)*(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8);
+                        f.threshold = (int)cars[_DAT_00645fcc].position;
                     }
                 }
             }
@@ -65,7 +65,7 @@ void FUN_00485b50(void)
                 if (f.baseline < FUN_00527180(_DAT_00645fcc)) {
                     if (FUN_00527180(_DAT_00645fcc) < f.threshold) {
                         f.selection = _DAT_00645fcc;
-                        f.threshold = (int)*(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8);
+                        f.threshold = (int)cars[_DAT_00645fcc].position;
                     }
                 }
             }
@@ -79,11 +79,11 @@ void FUN_00485b50(void)
         f.threshold = -1;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < DAT_0066d26a; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (((FUN_00485fc0(_DAT_00645fcc) != 0) &&
-                (((*(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8)) | 0) <
-                *(short *)(f.original * 0x606 + 0xc + DAT_00638ba8))) &&
-                (f.threshold < *(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8))) {
+                (((cars[_DAT_00645fcc].position) | 0) <
+                cars[f.original].position)) &&
+                (f.threshold < cars[_DAT_00645fcc].position)) {
                 f.selection = _DAT_00645fcc;
-                f.threshold = *(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8);
+                f.threshold = cars[_DAT_00645fcc].position;
             }
         }
         if (f.threshold == -1) {
@@ -95,11 +95,11 @@ void FUN_00485b50(void)
         f.threshold = 9999;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < DAT_0066d26a; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (((FUN_00485fc0(_DAT_00645fcc) != 0) &&
-                (*(short *)(f.original * 0x606 + 0xc + DAT_00638ba8) <
-                ((*(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8)) | 0))) &&
-                (*(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8) < f.threshold)) {
+                (cars[f.original].position <
+                ((cars[_DAT_00645fcc].position) | 0))) &&
+                (cars[_DAT_00645fcc].position < f.threshold)) {
                 f.selection = _DAT_00645fcc;
-                f.threshold = *(short *)(_DAT_00645fcc * 0x606 + 0xc + DAT_00638ba8);
+                f.threshold = cars[_DAT_00645fcc].position;
             }
         }
         if (f.threshold == 9999) {

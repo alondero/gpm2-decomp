@@ -3,10 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "driver.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
-extern char DAT_006adb21;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -26,7 +26,7 @@ void FUN_00417370(int param_1)
 
     local.top[0] = 0x2b;
     local.left = 0x153;
-    if ((unsigned char)(&DAT_006adb21)[DAT_0069c994 * 0xae] == DAT_006dc7e0) {
+    if (drivers[DAT_0069c994].team == DAT_006dc7e0) {
         local.left = 0x24;
     }
     DAT_006dd4f8 = 0xb;

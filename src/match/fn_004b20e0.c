@@ -1,18 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b20e0.
 
+#include "chassis.h"
+#include "team.h"
+
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069f136[];
-extern char DAT_0069f4ec[];
-extern char DAT_0069f556[];
-extern char DAT_0069f5d6[];
 extern int DAT_006abbc6;
 extern int DAT_006abf7c;
 extern int DAT_006abfe6;
 extern int DAT_006ac066;
 extern char DAT_006b4780[];
-extern char DAT_006b47f4[];
 extern char DAT_006b603c[];
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
@@ -52,10 +50,10 @@ int FUN_004b20e0(int param_1)
     _lread(param_1, _f.local_18, 0x90);
     *(struct block_144 *)(DAT_006b603c + 4) = *(struct block_144 *)(DAT_006b4780 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90);
     _f.local_c = (int)(DAT_006b4780 + 0x18c0);
-    DAT_006abf7c = *(int *)(DAT_0069f4ec + DAT_0069c994 * 0xe78);
-    DAT_006abfe6 = *(int *)(DAT_0069f556 + DAT_0069c994 * 0xe78);
-    DAT_006ac066 = *(int *)(DAT_0069f5d6 + DAT_0069c994 * 0xe78);
-    DAT_006abbc6 = *(int *)(DAT_0069f136 + DAT_0069c994 * 0xe78);
+    DAT_006abf7c = teams[DAT_0069c994].cash;
+    DAT_006abfe6 = teams[DAT_0069c994].race_ledger[15];
+    DAT_006ac066 = teams[DAT_0069c994].year_ledger[15];
+    DAT_006abbc6 = teams[DAT_0069c994].mechanics.available;
     _f.local_4 = FUN_004b24d0(_f.local_18, _f.local_c);
     if (FUN_004c1760(DAT_0069c994, _f.local_4) == 0) {
         LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
@@ -66,10 +64,10 @@ int FUN_004b20e0(int param_1)
     }
     else {
         FUN_004c17b0(DAT_0069c994, _f.local_4);
-        *(int *)(DAT_0069f136 + DAT_0069c994 * 0xe78) = DAT_006abbc6;
-        *(int *)(DAT_0069f4ec + DAT_0069c994 * 0xe78) = DAT_006abf7c;
-        *(int *)(DAT_0069f556 + DAT_0069c994 * 0xe78) = DAT_006abfe6;
-        *(int *)(DAT_0069f5d6 + DAT_0069c994 * 0xe78) = DAT_006ac066;
+        teams[DAT_0069c994].mechanics.available = DAT_006abbc6;
+        teams[DAT_0069c994].cash = DAT_006abf7c;
+        teams[DAT_0069c994].race_ledger[15] = DAT_006abfe6;
+        teams[DAT_0069c994].year_ledger[15] = DAT_006ac066;
         *(short *)(_f.local_c + 0x2a) = *(short *)(_f.local_18 + 0x2a);
         *(short *)(_f.local_c + 0x16) = *(short *)(_f.local_18 + 0x16);
         *(short *)(_f.local_c + 0x18) = *(short *)(_f.local_18 + 0x18);
@@ -85,7 +83,7 @@ int FUN_004b20e0(int param_1)
         *(short *)(_f.local_c + 0x76) = *(short *)(_f.local_18 + 0x76);
         *(short *)(_f.local_c + 0x74) = FUN_00459eb0(DAT_0069c994, DAT_0069c998);
         *(struct block_144 *)(DAT_006b4780 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = *(struct block_144 *)(DAT_006b603c + 4);
-        *(short *)(DAT_006b47f4 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = FUN_00459eb0(DAT_0069c994, DAT_0069c998);
+        chassis[DAT_0069c994][DAT_0069c998].weight = FUN_00459eb0(DAT_0069c994, DAT_0069c998);
         FUN_0046ee00(DAT_006dc7e0, DAT_0069c998);
         LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
         _f.local_24 = (int)DAT_006e8a00;

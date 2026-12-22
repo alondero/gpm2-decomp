@@ -1,19 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d0cc0.
 
+#include "chassis.h"
+#include "team.h"
+
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
 extern short DAT_00645d02;
 extern char DAT_00692f9c[];
 extern char DAT_0069def6[];
-extern char DAT_0069eb35[];
-extern char DAT_0069eb66[];
-extern char DAT_0069eb68[];
-extern char DAT_0069eb6c[];
-extern char DAT_0069f4ec[];
 extern unsigned char DAT_006adb1e;
-extern char DAT_006b47fa[];
-extern char DAT_006b4808[];
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
 extern char DAT_006e574c[];
@@ -82,14 +78,14 @@ void FUN_004d0cc0(void)
     case 1:
         _f.local_e0 = 0;
         for (_f.local_d8 = 0; _f.local_d8 < 3; _f.local_d8++) {
-            if (((short (*)[72])(DAT_006b47fa + DAT_006dc7e0 * 0x1b0))[_f.local_d8][0] < _f.local_d0) {
+            if (((short (*)[72])(&chassis[DAT_006dc7e0][0].season_built))[_f.local_d8][0] < _f.local_d0) {
                 _f.local_e0++;
             }
         }
-        if (*(unsigned char *)(DAT_0069eb6c + DAT_006dc7e0 * 0xe78) >= 0x64 && _f.local_e0 == 0 && *(unsigned short *)(DAT_0069eb66 + DAT_006dc7e0 * 0xe78) < _f.local_cc) {
-            *(char *)(DAT_0069eb6c + DAT_006dc7e0 * 0xe78) = 0;
-            *(short *)(DAT_0069eb68 + DAT_006dc7e0 * 0xe78) = 0;
-            *(short *)(DAT_0069eb66 + DAT_006dc7e0 * 0xe78) = _f.local_cc;
+        if (teams[DAT_006dc7e0].chassis_percent >= 0x64 && _f.local_e0 == 0 && teams[DAT_006dc7e0].chassis_year < _f.local_cc) {
+            teams[DAT_006dc7e0].chassis_percent = 0;
+            teams[DAT_006dc7e0].chassis_work = 0;
+            teams[DAT_006dc7e0].chassis_year = _f.local_cc;
             FUN_004d15d0(DAT_006dc7e0);
             LoadStringA(DAT_006f7348, 0x26ef, (int)DAT_006e8a00, 0xff);
             _f.local_e4 = (int)DAT_006e8a00;
@@ -123,7 +119,7 @@ void FUN_004d0cc0(void)
                 _f.local_e0 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
             }
             if ((DAT_00717610 & 1) != 0) {
-                if (((unsigned char (*)[144])(DAT_006b4808 + DAT_006dc7e0 * 0x1b0))[_f.local_e0][0] != 0) {
+                if (((unsigned char (*)[144])(&chassis[DAT_006dc7e0][0].field_88))[_f.local_e0][0] != 0) {
                     LoadStringA(DAT_006f7348, 0x26ef, (int)DAT_006e8a00, 0xff);
                     _f.local_f0 = (int)DAT_006e8a00;
                     LoadStringA(DAT_006f7348, 0x26ee, (int)DAT_006dace0, 0xff);
@@ -132,15 +128,15 @@ void FUN_004d0cc0(void)
                         return;
                     }
                 }
-                _f.local_d4 = *(int *)(DAT_0069def6 + (*(unsigned char *)(DAT_0069eb35 + DAT_006dc7e0 * 0xe78) << 5));
-                if ((unsigned int)*(int *)(DAT_0069f4ec + DAT_006dc7e0 * 0xe78) > _f.local_d4) {
+                _f.local_d4 = *(int *)(DAT_0069def6 + (teams[DAT_006dc7e0].engine << 5));
+                if ((unsigned int)teams[DAT_006dc7e0].cash > _f.local_d4) {
                     LoadStringA(DAT_006f7348, 0x26f3, (int)DAT_006dace0, 0xff);
                     _f.local_f8 = (int)DAT_006dace0;
                     sprintf((int)_f.local_c8, _f.local_f8, FUN_004a63f0((int)DAT_00719a08, _f.local_d4));
                     LoadStringA(DAT_006f7348, 0x26ef, (int)DAT_006e8a00, 0xff);
                     _f.local_fc = (int)DAT_006e8a00;
                     if (FUN_0044d760(DAT_006e932c, (int)_f.local_c8, _f.local_fc, 1) == 1) {
-                        ((char (*)[144])(DAT_006b4808 + DAT_006dc7e0 * 0x1b0))[_f.local_e0][0] = 1;
+                        ((char (*)[144])(&chassis[DAT_006dc7e0][0].field_88))[_f.local_e0][0] = 1;
                         FUN_00475390(DAT_006dc7e0, 0x10, _f.local_d4);
                         FUN_0044ead0(0);
                     }
@@ -154,7 +150,7 @@ void FUN_004d0cc0(void)
                 }
             }
             else {
-                if (((short (*)[72])(DAT_006b47fa + DAT_006dc7e0 * 0x1b0))[_f.local_e0][0] == _f.local_d0) {
+                if (((short (*)[72])(&chassis[DAT_006dc7e0][0].season_built))[_f.local_e0][0] == _f.local_d0) {
                     LoadStringA(DAT_006f7348, 0x26ef, (int)DAT_006e8a00, 0xff);
                     _f.local_108 = (int)DAT_006e8a00;
                     LoadStringA(DAT_006f7348, 0x26f0, (int)DAT_006dace0, 0xff);
@@ -163,14 +159,14 @@ void FUN_004d0cc0(void)
                         return;
                     }
                 }
-                if (*(unsigned char *)(DAT_0069eb6c + DAT_006dc7e0 * 0xe78) >= 0x64) {
+                if (teams[DAT_006dc7e0].chassis_percent >= 0x64) {
                     _f.local_dc = _f.local_d0;
                 }
                 else {
-                    _f.local_dc = *(unsigned short *)(DAT_0069eb66 + DAT_006dc7e0 * 0xe78) - 0x7cc;
+                    _f.local_dc = teams[DAT_006dc7e0].chassis_year - 0x7cc;
                 }
                 _f.local_d4 = FUN_004d0030(DAT_006dc7e0, 1);
-                if ((unsigned int)*(int *)(DAT_0069f4ec + DAT_006dc7e0 * 0xe78) > _f.local_d4) {
+                if ((unsigned int)teams[DAT_006dc7e0].cash > _f.local_d4) {
                     LoadStringA(DAT_006f7348, 0x26f2, (int)DAT_006dace0, 0xff);
                     _f.local_110 = (int)DAT_006dace0;
                     sprintf((int)_f.local_c8, _f.local_110, _f.local_dc + 0x7cc, FUN_004a63f0((int)DAT_00719a0c, _f.local_d4));

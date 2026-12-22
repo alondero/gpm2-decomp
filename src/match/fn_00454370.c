@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "chassis.h"
 
 extern short DAT_00645d02;
 extern char DAT_006b4780;
@@ -40,7 +41,7 @@ void FUN_00454370(unsigned int param_1)
         local_34 = local_34 - 0x20;
     }
     DAT_006dd4f8 = 0xb;
-    sprintf(local_30, &DAT_007177d0, (&DAT_006b4780 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) + 0x6a);
+    sprintf(local_30, &DAT_007177d0, (chassis[DAT_0069c994][DAT_0069c998].part) + 0x6a);
     local_34 = FUN_004039a0(local_30, local_34, 0x1b1, 0);
     DAT_006dd4f8 = 100;
     if (local_8 == 0) {

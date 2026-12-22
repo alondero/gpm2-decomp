@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a7e80.
 
-extern unsigned char DAT_0069eb33;
+#include "chassis.h"
+#include "team.h"
+
 extern unsigned char DAT_006adb1e;
-extern unsigned char DAT_006b47fa;
 extern char s_cars_carovr_d_pcx_00718ba8[];
 extern char s_cars_scars_d_pcx_00718bbc[];
 int FUN_00411d80(char *param_1, unsigned int param_2);
@@ -17,7 +18,7 @@ void FUN_004a7e80(int param_1, int param_2, int param_3, unsigned int param_4)
     if (param_4 != 0) {
         param_4 = 0x7fff;
     }
-    sprintf(local_38, s_cars_carovr_d_pcx_00718ba8, (unsigned int)(unsigned char)(&DAT_0069eb33)[param_1 * 0xe78]);
+    sprintf(local_38, s_cars_carovr_d_pcx_00718ba8, (unsigned int)teams[param_1].livery);
     if (param_3 == 0) {
         FUN_00411d80(local_38, 0x34);
     }
@@ -28,8 +29,8 @@ void FUN_004a7e80(int param_1, int param_2, int param_3, unsigned int param_4)
         FUN_00411d80(local_38, 0x74);
     }
     if (((param_4 & 2) != 0) &&
-        (*(short *)(&DAT_006b47fa + param_2 * 0x90 + param_1 * 0x1b0) < (short)(unsigned short)DAT_006adb1e)) {
-        sprintf(local_38, s_cars_scars_d_pcx_00718bbc, (unsigned int)(unsigned char)(&DAT_0069eb33)[param_1 * 0xe78]);
+        (chassis[param_1][param_2].season_built < (short)(unsigned short)DAT_006adb1e)) {
+        sprintf(local_38, s_cars_scars_d_pcx_00718bbc, (unsigned int)teams[param_1].livery);
         if (param_3 == 0) {
             FUN_00411d80(local_38, 0x34);
         }

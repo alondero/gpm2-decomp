@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern int DAT_0069c994;
-extern char DAT_0069eccc;
 extern char DAT_006b2e32;
 extern char DAT_006b2e40;
 extern int DAT_006b7430;
@@ -91,9 +91,7 @@ void FUN_0047ec10(void)
                 *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a) * 4) != 0) {
                 f.local_14 = (int)((int)
                     (unsigned int)
-                    ((unsigned int)*(unsigned short *)
-                    (&DAT_0069eccc + (&DAT_006b7430)[f.local_1c] * 2 + DAT_006dc7e0 * 0xe78
-                    ) * 10) /
+                    ((unsigned int)teams[DAT_006dc7e0].sponsor_interest[(&DAT_006b7430)[f.local_1c]] * 10) /
                     (int)
                     *(int *)(&DAT_00717ec8 +
                     *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a) * 4));

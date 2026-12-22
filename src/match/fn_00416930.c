@@ -3,10 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_006dace0;
 extern int DAT_006e8b04;
 extern unsigned int DAT_006f7348;
@@ -45,7 +44,7 @@ void FUN_00416930(void)
     frame.ss = (int)&DAT_006dace0;
     FUN_00406de0(frame.ss, 0x1cc, 0x24, 0, 0xdc);
     for (; frame.local_c < 0xd; frame.local_c = frame.local_c + 1) {
-        if ((&DAT_0069eb3b)[frame.local_c * 0xe78] != 2) {
+        if (teams[frame.local_c].control != 2) {
             if (frame.local_c == DAT_006e8b04 + 0 + 0) {
                 frame.local_4 = 0xdc;
                 frame.local_14 = 0xdc;
@@ -54,7 +53,7 @@ void FUN_00416930(void)
                 frame.local_4 = 0xdc;
                 frame.local_14 = 0xb;
             }
-            FUN_00406de0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[frame.local_c * 0xe78] * 0x14, 0x14,
+            FUN_00406de0(&DAT_0069e0f0 + (unsigned int)teams[frame.local_c].name * 0x14, 0x14,
                 frame.local_10 * 0x10 + 0x41, 0, frame.local_4);
             FUN_00445cf0(frame.local_c, frame.local_10, 0, frame.local_14, 0xffffffe2, 0);
             FUN_00445cf0(frame.local_c, frame.local_10, 1, frame.local_14, 0xffffffe2, 0);

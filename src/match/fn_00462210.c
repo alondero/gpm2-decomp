@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00462210.
 
+#include "team.h"
+
 extern char DAT_00692f74[];
 extern char DAT_00692f9c[];
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_0069eb30[];
-extern char DAT_0069eb5c[];
-extern char DAT_0069eb5e[];
 extern char DAT_0069eb6d[];
 extern char DAT_0069ebf2[];
 extern char DAT_0069f16c[];
@@ -77,7 +77,7 @@ void FUN_00462210(void)
     }
     _f.local_134 = _f.local_150 + DAT_0069c994;
     _f.local_144 = (int)(DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + _f.local_134 + 0x9c);
-    _f.local_138 = (int)(DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + 0x384);
+    _f.local_138 = (int)(&teams[DAT_006dc7e0].line_share[1]);
     _f.local_140 = 0;
     _f.local_14c = 0;
     _f.local_130 = DAT_00717610;
@@ -149,7 +149,7 @@ void FUN_00462210(void)
             }
             else {
                 if (_f.local_134 <= 7) {
-                    if (*(unsigned char *)(DAT_0069eb5e + DAT_006dc7e0 * 0xe78) != 2) {
+                    if (teams[DAT_006dc7e0].facility_state[4] != 2) {
                         _f.local_140 = 2;
                     }
                     else {
@@ -157,7 +157,7 @@ void FUN_00462210(void)
                     }
                 }
                 else {
-                    if (*(unsigned char *)(DAT_0069eb5c + DAT_006dc7e0 * 0xe78) != 2) {
+                    if (teams[DAT_006dc7e0].facility_state[2] != 2) {
                         _f.local_140 = 2;
                     }
                     else {

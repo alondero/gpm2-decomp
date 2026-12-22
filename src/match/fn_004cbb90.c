@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004cbb90.
 
+#include "team.h"
+
 extern unsigned int DAT_0057b2ee;
-extern unsigned char DAT_0069eb3b;
 unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
 
 void FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char param_3, int param_4, ...)
@@ -18,7 +19,7 @@ void FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char pa
     } frame;
 
     frame.counter = 0;
-    if (((&DAT_0069eb3b)[(unsigned int)param_2 * 0xe78] != 1) || (param_2 == 0)) {
+    if ((teams[(unsigned int)param_2].control != 1) || (param_2 == 0)) {
     }
     else {
         frame.first = param_1;

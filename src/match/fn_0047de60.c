@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047de60.
 
-extern char DAT_0069f2a6[];
+#include "team.h"
+
 extern char DAT_007181f0[];
 extern char DAT_00718240[];
 extern int FUN_0047df70();
@@ -18,7 +19,7 @@ int FUN_0047de60(int param_1, int param_2)
     } _f;
 #pragma pack(pop)
 
-    _f.local_c = *(unsigned char *)(DAT_0069f2a6 + param_1 * 0xe78);
+    _f.local_c = teams[param_1].position;
     _f.local_4 = *(unsigned char *)(DAT_00718240 + param_2) * *(int *)(DAT_007181f0 + param_2 * 4) * 0x3e8;
     _f.local_10 = _f.local_4 + FUN_0047df70(param_1);
     if (_f.local_c < 3) {

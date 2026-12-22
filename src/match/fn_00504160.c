@@ -5,14 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "chassis.h"
+#include "team.h"
 
 extern unsigned char DAT_006515b0;
 extern unsigned char DAT_0069d25e;
-extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
-extern unsigned char DAT_006b4780;
 extern unsigned char DAT_006dd3f0;
 extern char s__s_DataFile_tmp_0071b918[];
 int FUN_004415c0(unsigned int param_1, unsigned int param_2);
@@ -34,11 +34,11 @@ void FUN_00504160(unsigned int param_1, int param_2, unsigned int param_3)
     sprintf(f.path, s__s_DataFile_tmp_0071b918, &DAT_006dd3f0);
     f.file = _lcreat(f.path, 0);
     _lwrite(f.file, (LPCCH)&param_2, 4);
-    _lwrite(f.file, &DAT_0069eb30 + param_2 * 0xe78, 0xe78);
+    _lwrite(f.file, &teams[param_2], 0xe78);
     _lwrite(f.file, &DAT_006515b0 + param_2 * 0x62, 0x62);
-    _lwrite(f.file, &DAT_006b4780 + param_2 * 0x1b0, 0x90);
-    _lwrite(f.file, &DAT_006b4780 + param_2 * 0x1b0 + 0x90, 0x90);
-    _lwrite(f.file, &DAT_006b4780 + param_2 * 0x1b0 + 0x120, 0x90);
+    _lwrite(f.file, chassis[param_2], 0x90);
+    _lwrite(f.file, chassis[param_2][1].part, 0x90);
+    _lwrite(f.file, chassis[param_2][2].part, 0x90);
     f.cursor = f.output;
     for (f.outer = 0; f.outer < 4; f.outer = f.outer + 1) {
         f.result = FUN_004415c0(f.outer + 4, param_2);

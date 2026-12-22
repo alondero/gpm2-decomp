@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052b6b0.
 
-extern unsigned char *DAT_00638ba8;
-extern signed char DAT_0069f621[];
+#include "car.h"
+#include "team.h"
+
 extern int DAT_0069c998;
 extern int DAT_006be744;
 extern int DAT_006e8eec;
@@ -24,7 +25,7 @@ void FUN_0052b6b0(void)
     f.count = 0;
     FUN_0044af20(DAT_006e8eec + 0x12, DAT_006be744 + 0x22, DAT_006f734c - 0x24, 0xeb, 1);
     for (f.ii = 0; f.ii < 0x1a; f.ii++) {
-        f.driver = DAT_0069f621[(f.ii >> 1) * 3704 + (f.ii & 1)];
+        f.driver = teams[f.ii >> 1].race_driver[f.ii & 1];
         if (f.driver >= 0) {
             if ((DAT_0069c998 - 2 + 0) == f.count) {
                 f.color = 100;
@@ -36,7 +37,7 @@ void FUN_0052b6b0(void)
             } else {
                 f.yy = f.count * 16;
             }
-            FUN_00406de0(FUN_004087b0(*(short *)(DAT_00638ba8 + f.driver * 0x606 + 0x22)),
+            FUN_00406de0(FUN_004087b0(cars[f.driver].driver),
                 (f.count < 0xd ? 0x23 : 0xf0) - 0xa,
                 f.yy + 0x24,
                 0,

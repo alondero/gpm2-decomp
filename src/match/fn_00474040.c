@@ -5,9 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern int DAT_0069c994;
-extern char DAT_0069f500;
 extern int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -70,7 +70,7 @@ void FUN_00474040(int param_1)
         FUN_0046f4f0(0x55, 0x46, 0xaa, 0x58, 0, 8, local_54, 0);
     }
     else {
-        sprintf(local_54, &DAT_00717dc4, *(unsigned int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78));
+        sprintf(local_54, &DAT_00717dc4, teams[DAT_006dc7e0].loan_remaining);
         FUN_0046f4f0(0x55, 0x46, 0xaa, 0x58, 0, 8, local_54, 0);
     }
     FUN_00406770(0);

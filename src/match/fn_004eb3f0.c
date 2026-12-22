@@ -5,6 +5,7 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "team.h"
 
 extern unsigned char DAT_005b0ae0;
 extern unsigned char DAT_005b0af0;
@@ -12,9 +13,6 @@ extern int DAT_005b0b04;
 extern unsigned short DAT_0066dc40;
 extern short DAT_0066dc42;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb33;
-extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_006dace0;
 extern int DAT_006f7344;
 extern int DAT_006f7348;
@@ -57,14 +55,14 @@ void FUN_004eb3f0(void)
         if ((&DAT_0066dc42)[s.local_50 * 7] != -1) {
             s.name = FUN_00520450(FUN_004087b0(s.local_8));
             FUN_004091c0(s.local_50, 0x32, s.local_40 - 3, 0x21, 0x21, DAT_00713cf0);
-            FUN_004091c0((&DAT_0069eb33)[s.iVar1 * 0xe78], 0x1c2 - s.local_40, s.local_40, 0x80, 0x1e, DAT_006f7344);
-            if ((&DAT_0069eb3b)[s.iVar1 * 0xe78] == '') {
+            FUN_004091c0(teams[s.iVar1].livery, 0x1c2 - s.local_40, s.local_40, 0x80, 0x1e, DAT_006f7344);
+            if (teams[s.iVar1].control == 1) {
                 FUN_0040d810(s.name, 0x82, s.local_40, 0xe0, 0, 0);
             }
             else {
                 FUN_0040d810(s.name, 0x82, s.local_40, 0xdc, 0, 0);
             }
-            FUN_0040d810(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[s.iVar1 * 0xe78] * 0x14, 0x186, s.local_40,
+            FUN_0040d810(&DAT_0069e0f0 + (unsigned int)teams[s.iVar1].name * 0x14, 0x186, s.local_40,
                 0xe0, 0, 0);
         }
         s.local_40 = s.local_40 + 0x23;

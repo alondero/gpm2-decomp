@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 extern int DAT_0058a5f8;
-extern int DAT_00638ba8;
 extern unsigned char DAT_006dace0;
 extern char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -19,7 +19,7 @@ void FUN_004fb150(int param_1)
     int ff;
 
     DAT_006dd4f8 = 0xb;
-    if (*(unsigned char *)(DAT_0058a5f8 * 0x606 - -0x517 + DAT_00638ba8) == 6) {
+    if (cars[DAT_0058a5f8].tyres[0].compound == 6) {
         LoadStringA(DAT_006f7348, 0x3b3f, &DAT_006dace0, 0xff);
         iVar1 = (int)&DAT_006dace0;
         FUN_004433b0(iVar1, 0x9d, 0x83, 100, 0);

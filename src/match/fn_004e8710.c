@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "team.h"
 
 extern char DAT_00661110;
 extern short DAT_0066dc40;
@@ -17,8 +18,6 @@ extern short DAT_0066dc48;
 extern short DAT_0066dc4a;
 extern short DAT_0066dc4c;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
-extern char DAT_0069eb3b;
 extern char DAT_006dace0;
 extern char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -108,14 +107,14 @@ void FUN_004e8710(void)
             }
             frame.y = frame.row_offset + 0x98;
             DAT_006dd4f8 = 0xb;
-            if ((unsigned char)(&DAT_0069eb3b)[(&DAT_0066dc42)[frame.loop * 7] * 0xe78] == 1) {
+            if (teams[(&DAT_0066dc42)[frame.loop * 7]].control == 1) {
                 DAT_006dd4f8 = 0xdc;
             }
             sprintf(frame.text, s___2d__0071b018, frame.loop + 1);
             FUN_004039a0(frame.text, frame.x, frame.y, 0);
             FUN_004039a0(FUN_004087b0((int)(&DAT_0066dc40)[frame.loop * 7]), frame.x + 0x16, frame.y, 0);
             FUN_004039a0(&DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(&DAT_0066dc42)[frame.loop * 7] * 0xe78] * 0x14,
+                (unsigned int)teams[(&DAT_0066dc42)[frame.loop * 7]].name * 0x14,
                 frame.x + 0x87, frame.y, 0);
             if (2 <= (&DAT_0066dc46)[frame.loop * 7]) {
                 strcpy(frame.text, s_2_00_00_000_0071b020);

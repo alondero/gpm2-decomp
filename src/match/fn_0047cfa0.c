@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047cfa0.
 
+#include "team.h"
+
 extern int DAT_0058ac00;
 extern int DAT_0058ac04;
 extern int DAT_0058ac08;
@@ -9,7 +11,6 @@ extern int DAT_00690a00;
 extern char DAT_00692f9c[];
 extern int DAT_006973c0;
 extern int DAT_0069c99c;
-extern char DAT_0069ee10[];
 extern char DAT_006b3d28;
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
@@ -142,7 +143,7 @@ void FUN_0047cfa0(void)
                     DAT_00690a00 &= -5;
                     DAT_0058ac04 = DAT_00690a00;
                     ReleaseCapture();
-                    if (*(unsigned char *)(DAT_0069ee10 + DAT_0069c99c + DAT_006dc7e0 * 0xe78) != 0xff) {
+                    if (teams[DAT_006dc7e0].goods_state[DAT_0069c99c] != 0xff) {
                         FUN_0047d490(1);
                         LoadStringA(DAT_006f7348, 0x18c8, (int)DAT_006e8a00, 0xff);
                         _f.local_20 = (int)DAT_006e8a00;

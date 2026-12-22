@@ -1,7 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00527690.
 
-extern int DAT_00638ba8;
+#include "car.h"
+#include "chassis.h"
+#include "team.h"
+
 extern char DAT_00661140[];
 extern char DAT_0066d270[];
 extern char DAT_0066d274[];
@@ -10,7 +13,6 @@ extern int DAT_0066d3ac;
 extern char DAT_0069def0[];
 extern char DAT_0069def6[];
 extern char DAT_0069e890[];
-extern char DAT_0069eb35[];
 extern char DAT_006b47ae[];
 extern char DAT_006b4808[];
 extern char DAT_006dace0[];
@@ -65,9 +67,9 @@ void FUN_00527690(void)
     _f.local_4 = *(int *)(DAT_0066d274 + DAT_0066d3ac * 0xc);
     _f.local_dc = *(int *)(DAT_0066d278 + DAT_0066d3ac * 0xc);
     if (_f.local_c >= 0) {
-        _f.local_8 = *(short *)(_f.local_c * 0x606 + DAT_00638ba8 + 0x22);
-        _f.local_1ac = *(short *)(_f.local_c * 0x606 + DAT_00638ba8 + 0x24);
-        _f.local_d8 = *(unsigned char *)(_f.local_c * 0x606 + DAT_00638ba8 + 0x26);
+        _f.local_8 = cars[_f.local_c].driver;
+        _f.local_1ac = cars[_f.local_c].team;
+        _f.local_d8 = cars[_f.local_c].seat;
     }
     strcpy((int)_f.local_1a4, "outrace.pcx");
     switch (_f.local_4) {
@@ -95,8 +97,8 @@ void FUN_00527690(void)
         sprintf((int)_f.local_d4, _f.local_1f0, FUN_004087b0(_f.local_8), FUN_004087b0(_f.local_8));
         break;
     case 0x15:
-        FUN_00477ad0((int)(DAT_0069e890 + *(char *)(DAT_0069def0 + (*(unsigned char *)(DAT_0069eb35 + _f.local_1ac * 0xe78) << 5)) * 0x14), (int)_f.local_1e0);
-        if (*(int *)(DAT_0069def6 + (*(unsigned char *)(DAT_0069eb35 + _f.local_1ac * 0xe78) << 5)) == 0) {
+        FUN_00477ad0((int)(DAT_0069e890 + *(char *)(DAT_0069def0 + (teams[_f.local_1ac].engine << 5)) * 0x14), (int)_f.local_1e0);
+        if (*(int *)(DAT_0069def6 + (teams[_f.local_1ac].engine << 5)) == 0) {
             LoadStringA(DAT_006f7348, 0x26d6, (int)DAT_006dace0, 0xff);
             _f.local_1f4 = (int)DAT_006dace0;
             sprintf((int)_f.local_d4, _f.local_1f4, FUN_004087b0(_f.local_8), (int)_f.local_1e0);

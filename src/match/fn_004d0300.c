@@ -3,12 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern char DAT_0069def6;
-extern char DAT_0069eb33;
-extern char DAT_0069eb35;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern int DAT_006f7344;
@@ -43,11 +42,11 @@ void FUN_004d0300(void)
     s.y = 0x8f;
     s.flag = 0;
     FUN_00403460(s_resulcar_edy_007199f0, DAT_006f7344, 0xf00,
-        (&DAT_0069eb33)[DAT_006dc7e0 * 0xe78]);
+        teams[DAT_006dc7e0].livery);
     DAT_0069c994 = 0;
     FUN_0044e0e0(FUN_004d04d0, FUN_004d0cc0, FUN_00407550);
     FUN_0044e240(1, &DAT_00719a00, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-    if (*(int *)(&DAT_0069def6 + (unsigned int)(unsigned char)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] * 0x20) == 0) {
+    if (*(int *)(&DAT_0069def6 + (unsigned int)teams[DAT_006dc7e0].engine * 0x20) == 0) {
         s.flag = 1;
     }
     for (s.row = 0; s.row < 3; s.row = s.row + 1) {

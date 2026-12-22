@@ -5,15 +5,15 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "car.h"
+#include "team.h"
 
 extern int DAT_0058a5f8;
 extern int DAT_0058a5fc;
 extern int DAT_0058a600;
-extern int DAT_00638ba8;
 extern char DAT_00645fca;
 extern char DAT_0066d110;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -63,10 +63,10 @@ void FUN_004fa210(void)
         FUN_00411d80(s_pit_men_pcx_0071b5dc, 0x34);
         f.x = 0x2e;
         DAT_006dd4f8 = 10;
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0058a600 * 0xe78] * 0x14, f.x + 2, 0x1ab
+        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_0058a600].name * 0x14, f.x + 2, 0x1ab
             , 9);
         DAT_006dd4f8 = 0xe0;
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0058a600 * 0xe78] * 0x14, f.x, 0x1a9
+        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_0058a600].name * 0x14, f.x, 0x1a9
             , 9);
         DAT_006dc7e0 = (unsigned short)DAT_0058a600;
         FUN_0040d760();
@@ -100,7 +100,7 @@ void FUN_004fa210(void)
     if (DAT_0058a5fc == -1) {
     }
     else {
-        f.local8 = (int)*(short *)(DAT_0058a5f8 * 0x606 + 0x22 + DAT_00638ba8);
+        f.local8 = (int)cars[DAT_0058a5f8].driver;
         FUN_00414540(f.local8);
         FUN_004091c0(0, 0x113, 0x4c, 0x40, 0x40, DAT_00713cf0);
         DAT_006dd4f8 = 0xdc;

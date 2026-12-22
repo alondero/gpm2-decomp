@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047f320.
 
+#include "team.h"
+
 extern int DAT_0069c994;
-extern char DAT_0069ec30;
 extern int DAT_006b7430;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -24,8 +25,7 @@ void FUN_0047f320(int param_1, int param_2)
 
     f.left = 0x131;
     f.row = param_1 * 0x14 + 0x9b;
-    f.value = (unsigned int)(unsigned char)(&DAT_0069ec30)[(&DAT_006b7430)[DAT_0069c994 + param_1] * 6 +
-        DAT_006dc7e0 * 0xe78];
+    f.value = (unsigned int)teams[DAT_006dc7e0].field_100[(&DAT_006b7430)[DAT_0069c994 + param_1]][0];
     FUN_0049d850(f.left, f.row, 100, 0x10);
     FUN_0049d850(f.left + 0x96, f.row, 0x22, 0x10);
     FUN_00476150(f.left, f.row, 100, 0x10, f.value, 100, 4);

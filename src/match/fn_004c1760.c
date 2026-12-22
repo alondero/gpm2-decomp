@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c1760.
 
-extern int DAT_0069f136[];
+#include "team.h"
 
 int FUN_004c1760(int param_1, int param_2)
 {
-    if (DAT_0069f136[param_1 * 926] >= param_2) {
+    if (teams[param_1].mechanics.available >= param_2) {
         return 1;
     } else {
         return 0;

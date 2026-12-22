@@ -5,14 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
-extern char DAT_0069f4e0;
-extern char DAT_0069f4f0;
-extern char DAT_0069f4f4;
-extern char DAT_0069f4f8;
-extern char DAT_0069f4fc;
-extern char DAT_0069f500;
-extern char DAT_0069f510;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -56,14 +50,14 @@ void FUN_00473450(void)
     f.cache1 = (int)&DAT_006dace0;
     FUN_004039a0(f.cache1, f.x, f.y, 0);
     DAT_006dd4f8 = 0xb;
-    FUN_004a61e0(&DAT_00717da0, *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78), f.temp, f.y, 0);
+    FUN_004a61e0(&DAT_00717da0, teams[DAT_006dc7e0].loan, f.temp, f.y, 0);
     DAT_006dd4f8 = 0xdc;
     f.y = f.y + 0xe;
     LoadStringA(DAT_006f7348, 0x2257, &DAT_006dace0, 0xff);
     f.cache2 = (int)&DAT_006dace0;
     FUN_004039a0(f.cache2, f.x, f.y, 0);
     DAT_006dd4f8 = 0xb;
-    sprintf(f.text, &DAT_00717da4, 0x25, (unsigned int)(unsigned char)(&DAT_0069f510)[DAT_006dc7e0 * 0xe78]);
+    sprintf(f.text, &DAT_00717da4, 0x25, (unsigned int)teams[DAT_006dc7e0].loan_rate);
     FUN_004039a0(f.text, f.temp, f.y, 0);
     DAT_006dd4f8 = 0xdc;
     f.y = f.y + 0xe;
@@ -71,28 +65,28 @@ void FUN_00473450(void)
     f.cache3 = (int)&DAT_006dace0;
     FUN_004039a0(f.cache3, f.x, f.y, 0);
     DAT_006dd4f8 = 0xb;
-    FUN_004a61e0(&DAT_00717dac, *(unsigned int *)(&DAT_0069f4f0 + DAT_006dc7e0 * 0xe78), f.temp, f.y, 0);
+    FUN_004a61e0(&DAT_00717dac, teams[DAT_006dc7e0].loan_interest, f.temp, f.y, 0);
     DAT_006dd4f8 = 100;
     f.y = f.y + 0xe;
     LoadStringA(DAT_006f7348, 0x2259, &DAT_006dace0, 0xff);
     f.cache4 = (int)&DAT_006dace0;
     FUN_004039a0(f.cache4, f.x, f.y, 0);
     DAT_006dd4f8 = 0xb;
-    FUN_004a61e0(&DAT_00717db0, *(unsigned int *)(&DAT_0069f4f4 + DAT_006dc7e0 * 0xe78), f.temp, f.y, 0);
+    FUN_004a61e0(&DAT_00717db0, teams[DAT_006dc7e0].field_9c4, f.temp, f.y, 0);
     DAT_006dd4f8 = 0xdc;
     LoadStringA(DAT_006f7348, 0x225a, &DAT_006dace0, 0xff);
     f.cache5 = (int)&DAT_006dace0;
     f.temp = FUN_004039a0(f.cache5, f.x, 0x93, 0);
     f.temp = f.temp + 10;
     DAT_006dd4f8 = 0xb;
-    FUN_004037b0(*(unsigned int *)(&DAT_0069f4f8 + DAT_006dc7e0 * 0xe78), f.temp, 0x93, 0);
+    FUN_004037b0(teams[DAT_006dc7e0].loan_races_left, f.temp, 0x93, 0);
     DAT_006dd4f8 = 100;
     f.y = f.y + 0x2a;
     LoadStringA(DAT_006f7348, 0x225b, &DAT_006dace0, 0xff);
     f.cache6 = (int)&DAT_006dace0;
     FUN_004039a0(f.cache6, f.x, f.y, 0);
     DAT_006dd4f8 = 0xb;
-    FUN_004a61e0(&DAT_00717db4, *(unsigned int *)(&DAT_0069f4fc + DAT_006dc7e0 * 0xe78), f.width, f.y, 0);
+    FUN_004a61e0(&DAT_00717db4, teams[DAT_006dc7e0].loan_instalment, f.width, f.y, 0);
     DAT_006dd4f8 = 0xdc;
     f.y = f.y + 0xe;
     LoadStringA(DAT_006f7348, 0x225c, &DAT_006dace0, 0xff);
@@ -100,13 +94,13 @@ void FUN_00473450(void)
     FUN_004039a0(f.cache7, f.x, f.y, 0);
     DAT_006dd4f8 = 0xb;
     FUN_004a61e0(&DAT_00717db8,
-        *(int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) -
-        *(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78), f.width, f.y, 0);
+        teams[DAT_006dc7e0].loan -
+        teams[DAT_006dc7e0].loan_remaining, f.width, f.y, 0);
     DAT_006dd4f8 = 0xdc;
     f.y = f.y + 0xe;
     LoadStringA(DAT_006f7348, 0x225d, &DAT_006dace0, 0xff);
     f.cache8 = (int)&DAT_006dace0;
     FUN_004039a0(f.cache8, f.x, f.y, 0);
     DAT_006dd4f8 = 0xb;
-    FUN_004a61e0(&DAT_00717dbc, *(unsigned int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78), f.width, f.y, 0);
+    FUN_004a61e0(&DAT_00717dbc, teams[DAT_006dc7e0].loan_remaining, f.width, f.y, 0);
 }

@@ -7,6 +7,8 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "car.h"
+#include "team.h"
 
 extern int DAT_00638ba8;
 extern short DAT_00645d02;
@@ -112,8 +114,8 @@ void FUN_0051a3e0(void)
     FUN_004039a0(f.heading8, 0x263, 0x88, 0);
     for (f.row = 0; f.row < 0x27; f.row = f.row + 1) {
         f.order[f.row] = f.row;
-        if ((*(unsigned char *)(f.row * 0x606 + 0x514 + DAT_00638ba8) == 5) ||
-            (*(unsigned char *)(f.row * 0x606 + 0x514 + DAT_00638ba8) == 25)) {
+        if ((cars[f.row].status == 5) ||
+            (cars[f.row].status == 25)) {
             f.valid = 1;
         }
         else {
@@ -190,19 +192,19 @@ void FUN_0051a3e0(void)
         f.y = f.row_offset + 0x98;
         f.driver = f.order[f.row];
         DAT_006dd4f8 = 0xb;
-        if (*(short *)(f.driver * 0x606 + 6 + DAT_00638ba8) == 0x82) {
+        if (cars[f.driver].state == 0x82) {
             DAT_006dd4f8 = 100;
         }
-        if ((unsigned char)(&DAT_0069eb3b)[*(short *)(f.driver * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
+        if (teams[cars[f.driver].team].control == 1) {
             DAT_006dd4f8 = 0xdc;
         }
         sprintf(f.text, s___2d__0071c230, f.row + 1);
         FUN_004039a0(f.text, f.x, f.y, 0);
         FUN_004039a0(FUN_004087b0((int)*(short *)(&DAT_00651250 + f.driver * 0xe)), f.x + 0x16, f.y, 0);
         FUN_004039a0(&DAT_0069e0f0 +
-            (unsigned int)(unsigned char)(&DAT_0069eb30)[*(short *)(&DAT_00651252 + f.driver * 0xe) * 0xe78] * 0x14
+            (unsigned int)teams[*(short *)(&DAT_00651252 + f.driver * 0xe)].name * 0x14
             , f.x + 0x87, f.y, 0);
-        if (*(short *)(f.driver * 0x606 + 6 + DAT_00638ba8) == 0x82) {
+        if (cars[f.driver].state == 0x82) {
             FUN_00521d40((int)(char)(&DAT_00647460)[f.driver], f.text);
         }
         else {
@@ -211,7 +213,7 @@ void FUN_0051a3e0(void)
             sprintf(f.text, f.final_string);
         }
         FUN_004039a0(f.text, f.x + 0xdf, f.y, 0);
-        sprintf(f.text, &DAT_0071c238, (unsigned int)*(unsigned char *)(f.driver * 0x606 + 0x21 + DAT_00638ba8));
+        sprintf(f.text, &DAT_0071c238, (unsigned int)cars[f.driver].lap);
         FUN_004039a0(f.text, f.x + 0x12e - FUN_00407d40(f.text, 0), f.y, 0);
     }
 }

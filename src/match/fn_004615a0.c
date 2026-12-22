@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern char DAT_00692f9c;
 extern int DAT_0069c994;
-extern unsigned char DAT_0069eb5a;
 extern char DAT_006b3d28;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -68,7 +68,7 @@ void FUN_004615a0(void)
         if (FUN_0044d760(DAT_006e932c, _f.local_cc, _f.vv, 4) == 6) {
             DAT_006b3d28 = 1;
             FUN_00475390((int)DAT_006dc7e0, 0x1c, *(unsigned int *)(&DAT_00717698 + DAT_0069c994 * 4));
-            (&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + DAT_0069c994] = 0;
+            teams[DAT_006dc7e0].facility_state[DAT_0069c994] = 0;
             FUN_00406e20(4);
             FUN_00473090(DAT_0069c994 + 4, DAT_0069c994 + 4, 0, 0);
             FUN_00450270(DAT_0069c994 + 4, 0);

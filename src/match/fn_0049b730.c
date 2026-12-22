@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049b730.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
 extern short DAT_00645dd8;
 extern short DAT_0066d26a;
 extern int FUN_00403710();
@@ -16,10 +17,10 @@ char FUN_0049b730(int param_1, int param_2, int param_3)
 #pragma pack(pop)
 
     _f.local_4 = 3;
-    if (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 6) == 0x8c || *(short *)(param_1 * 0x606 + DAT_00638ba8 + 6) == 0x80) {
+    if (cars[param_1].state == 0x8c || cars[param_1].state == 0x80) {
         return 0;
     }
-    switch (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 0xa)) {
+    switch (cars[param_1].heading) {
     case 2:
         param_2 -= _f.local_4;
     case 0:
@@ -62,37 +63,37 @@ char FUN_0049b730(int param_1, int param_2, int param_3)
         param_3 = 0x1b7;
     }
     for (_f.local_8 = 0; (DAT_0066d26a + 0) > _f.local_8; _f.local_8++) {
-        if (*(unsigned char *)(_f.local_8 * 0x606 + DAT_00638ba8 + 0x514) >= 8) {
+        if (cars[_f.local_8].status >= 8) {
             continue;
         }
-        if (*(short *)(_f.local_8 * 0x606 + DAT_00638ba8 + 6) == 0xf) {
+        if (cars[_f.local_8].state == 0xf) {
             continue;
         }
-        if (*(short *)(_f.local_8 * 0x606 + DAT_00638ba8 + 6) == 0x87) {
+        if (cars[_f.local_8].state == 0x87) {
             continue;
         }
-        if (*(short *)(_f.local_8 * 0x606 + DAT_00638ba8 + 6) == 0x82) {
+        if (cars[_f.local_8].state == 0x82) {
             continue;
         }
-        if (*(short *)(_f.local_8 * 0x606 + DAT_00638ba8 + 6) == 0x8d) {
+        if (cars[_f.local_8].state == 0x8d) {
             continue;
         }
-        if (*(short *)(_f.local_8 * 0x606 + DAT_00638ba8 + 6) == 0x85) {
+        if (cars[_f.local_8].state == 0x85) {
             continue;
         }
-        if (*(short *)(_f.local_8 * 0x606 + DAT_00638ba8 + 6) == 0x13) {
+        if (cars[_f.local_8].state == 0x13) {
             continue;
         }
-        if (*(short *)(_f.local_8 * 0x606 + DAT_00638ba8 + 6) == 0x8e) {
+        if (cars[_f.local_8].state == 0x8e) {
             continue;
         }
         if (((&param_1)[0] + 0) == _f.local_8) {
             continue;
         }
-        if (*(unsigned char *)(_f.local_8 * 0x606 + DAT_00638ba8 + 0x18) != 0) {
+        if (cars[_f.local_8].field_018 != 0) {
             continue;
         }
-        if (FUN_00403710(*(short *)(_f.local_8 * 0x606 + DAT_00638ba8), *(short *)(_f.local_8 * 0x606 + DAT_00638ba8 + 2), param_2, param_3, 5) == 1) {
+        if (FUN_00403710(cars[_f.local_8].x, cars[_f.local_8].y, param_2, param_3, 5) == 1) {
             DAT_00645dd8 = _f.local_8;
             return 1;
         }

@@ -5,12 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern char DAT_005b0224;
 extern short DAT_00645d02;
 extern char DAT_00692f9c;
 extern int DAT_0069c998;
-extern unsigned char DAT_0069eb48;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006e574c;
@@ -56,7 +56,7 @@ void FUN_004f17c0(void)
         }
         break;
     case 1:
-        if ((&DAT_0069eb48)[DAT_006dc7e0 * 0xe78] == 5) {
+        if (teams[DAT_006dc7e0].fuel_supplier == 5) {
             LoadStringA(DAT_006f7348, 0x2221, &DAT_006e8a00, 0xff);
             _f.vv = (int)&DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x22f7, &DAT_006dace0, 0xff);

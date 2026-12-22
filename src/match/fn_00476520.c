@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00476520.
 
+#include "team.h"
+
 extern int DAT_0069c994;
-extern char DAT_0069ee9c;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
 extern char s__d____00717e50[];
@@ -21,7 +22,7 @@ void FUN_00476520(int param_1)
         int local_8;
     } s;
 
-    s.sVar1 = *(short *)(&DAT_0069ee9c + DAT_006dc7e0 * 0xe78 + DAT_0069c994 * 0x18);
+    s.sVar1 = teams[DAT_006dc7e0].line_share[DAT_0069c994].overall;
     if (DAT_0069c994 == 0) {
         s.local_34 = 0xc5;
     }

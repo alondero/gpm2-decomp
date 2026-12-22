@@ -1,15 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bbd30.
 
+#include "team.h"
+
 extern char DAT_005ca150;
 extern unsigned char DAT_0069cf0c;
 extern short DAT_0069eb24;
-extern unsigned char DAT_0069eb3b;
-extern char DAT_0069ed20;
 extern char DAT_0069ed3e;
-extern char DAT_0069edb6;
-extern char DAT_0069edd4;
-extern char DAT_0069edf2;
 extern short DAT_006dc7e0;
 extern short DAT_00716120;
 int FUN_004bbf50(void);
@@ -35,19 +32,19 @@ void FUN_004bbd30(void)
     else {
         FUN_004bbf50();
         for (DAT_006dc7e0 = 0; DAT_006dc7e0 < 0xd; DAT_006dc7e0++) {
-            if ((&DAT_0069eb3b)[DAT_006dc7e0 * 0xe78] == 0) {
+            if (teams[DAT_006dc7e0].control == 0) {
                 FUN_004bbff0((int)DAT_006dc7e0, s.vals + 5, s.vals + 6);
                 s.choice = s.vals[(rand() * 5) / 0x7fff];
-                if ((unsigned char)(&DAT_0069ed20)[DAT_006dc7e0 * 0xe78 + s.choice] == 0xff) {
-                    (&DAT_0069ed20)[DAT_006dc7e0 * 0xe78 + s.choice] =
+                if (teams[DAT_006dc7e0].sponsor[s.choice] == 0xff) {
+                    teams[DAT_006dc7e0].sponsor[s.choice] =
                         (char)(*(int *)(&DAT_005ca150 + s.vals[5] * 8) +
                         ((rand() * s.vals[6]) / 0x7fff));
                     ((unsigned int *)(&DAT_0069ed3e + DAT_006dc7e0 * 0xe78))[s.choice] = 0;
-                    (&DAT_0069edb6)[DAT_006dc7e0 * 0xe78 + s.choice] =
+                    teams[DAT_006dc7e0].sponsor_races_left[s.choice] =
                         (unsigned char)(DAT_0069cf0c - DAT_0069eb24) + 1;
-                    (&DAT_0069edd4)[DAT_006dc7e0 * 0xe78 + s.choice] =
+                    teams[DAT_006dc7e0].sponsor_races[s.choice] =
                         (unsigned char)(DAT_0069cf0c - DAT_0069eb24) + 1;
-                    (&DAT_0069edf2)[DAT_006dc7e0 * 0xe78 + s.choice] = 0;
+                    teams[DAT_006dc7e0].field_2c2[s.choice] = 0;
                 }
             }
         }

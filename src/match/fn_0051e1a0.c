@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 extern int DAT_0054e130;
-extern int DAT_00638ba8;
 extern short DAT_00645d00;
 extern short DAT_00645d02;
 extern unsigned char DAT_0066dc37;
@@ -57,8 +57,8 @@ void FUN_0051e1a0(void)
     } frame;
 
     frame.id = 0x2135;
-    if ((8 <= *(unsigned char *)(DAT_00645d00 * 0x606 + 0x514 + DAT_00638ba8)) ||
-        ((DAT_0066dc37 == 5) && (*(short *)(DAT_00645d00 * 0x606 + 6 + DAT_00638ba8) == 0x82))) {
+    if ((8 <= cars[DAT_00645d00].status) ||
+        ((DAT_0066dc37 == 5) && (cars[DAT_00645d00].state == 0x82))) {
         LoadStringA(DAT_006f7348, 0x2404, &DAT_006e8a00, 0xff);
         frame.error_title = &DAT_006e8a00;
         LoadStringA(DAT_006f7348, 0x3b70, &DAT_006dace0, 0xff);
@@ -66,7 +66,7 @@ void FUN_0051e1a0(void)
         FUN_0044d760(DAT_006e932c, frame.error_text, frame.error_title, 0);
     }
     else {
-        DAT_0054e130 = (unsigned int)*(unsigned char *)(DAT_00645d00 * 0x606 + 0x16 + DAT_00638ba8);
+        DAT_0054e130 = (unsigned int)cars[DAT_00645d00].field_016;
         FUN_00487760();
         FUN_005232f0();
         FUN_00527040();
@@ -75,7 +75,7 @@ void FUN_0051e1a0(void)
         FUN_00405b30(frame.fmt0, 0x1e0, 0x140, 0, FUN_0051e690, FUN_0051e7c0);
         FUN_00405c90(1);
         FUN_00405f00(0, &DAT_0071c2d8, 0x1a8, 0xf6, 1, 0x70, 0,
-            ((((unsigned int)*(short *)(DAT_00645d00 * 0x606 + 0x74 + DAT_00638ba8)) & 0x200) < 1 ? 2 : 0) + 0xb,
+            ((((unsigned int)cars[DAT_00645d00].field_074) & 0x200) < 1 ? 2 : 0) + 0xb,
             0x8000);
         LoadStringA(DAT_006f7348, 0x2342, &DAT_006dace0, 0xff);
         frame.fmt1 = &DAT_006dace0;

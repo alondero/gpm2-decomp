@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned int DAT_0069c994;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_006adb1e;
 extern unsigned char DAT_006b1620;
 extern unsigned char DAT_006b3940;
@@ -73,7 +73,7 @@ void FUN_004ea8e0(void)
     FUN_004039a0(f.cache6, 0x22f, 0x59, 0);
     while ((int)(unsigned int)DAT_006adb1e > f.index && f.rows < 0x10) {
         f.bytevalue = (unsigned int)(unsigned char)(&DAT_00716132)[f.index];
-        if ((unsigned int)(unsigned char)(&DAT_0069eb3b)[f.bytevalue * 0xe78] == 1) {
+        if ((unsigned int)teams[f.bytevalue].control == 1) {
             DAT_006dd4f8 = 0xdc;
         }
         else {
@@ -86,7 +86,7 @@ void FUN_004ea8e0(void)
         sprintf(f.text, &DAT_0071b110, FUN_00411240(f.index));
         FUN_004039a0((int)f.text, 0xee, f.y, 0);
         f.bytevalue = (unsigned int)(unsigned char)(&DAT_007161d2)[f.index];
-        if ((unsigned int)(unsigned char)(&DAT_0069eb3b)[f.bytevalue * 0xe78] == 1) {
+        if ((unsigned int)teams[f.bytevalue].control == 1) {
             DAT_006dd4f8 = 0xdc;
         }
         else {

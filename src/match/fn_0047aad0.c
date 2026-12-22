@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_0069ed20;
 extern char DAT_0069edb6;
@@ -78,9 +79,9 @@ void FUN_0047aad0(void)
     f.cache1898 = (int)&DAT_006dace0;
     FUN_00406de0(f.cache1898, 0xd7, 0x20, 0, 0xdc);
     for (f.scan = 0; f.scan < 0x1e; f.scan = f.scan + 1) {
-        if ((&DAT_0069ed20)[DAT_006dc7e0 * 0xe78 + f.scan] != 0xff) {
-            f.pairs[f.count * 2] = (unsigned int)(unsigned char)(&DAT_0069ed20)[DAT_006dc7e0 * 0xe78 + f.scan];
-            f.pairs[f.count * 2 + 1] = (unsigned int)(unsigned char)(&DAT_0069edb6)[DAT_006dc7e0 * 0xe78 + f.scan];
+        if (teams[DAT_006dc7e0].sponsor[f.scan] != 0xff) {
+            f.pairs[f.count * 2] = (unsigned int)teams[DAT_006dc7e0].sponsor[f.scan];
+            f.pairs[f.count * 2 + 1] = (unsigned int)teams[DAT_006dc7e0].sponsor_races_left[f.scan];
             f.count = f.count + 1;
         }
     }

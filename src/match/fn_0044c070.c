@@ -7,11 +7,11 @@
 #include <windows.h>
 #undef memset
 #undef sprintf
+#include "team.h"
 
 extern int DAT_0057b2ea;
 extern unsigned char DAT_00589f1c;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_006dace0;
 extern int DAT_006f7348;
 extern int DAT_0071eaa4;
@@ -38,7 +38,7 @@ void FUN_0044c070(void)
             (DAT_0071eaa4, *(unsigned int *)((int)&DAT_00589f1c + jj * 0x22), ww,
             &mm);
         sprintf(pp, s__s____s_00717488, ww[2],
-            &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[jj * 0xe78] * 0x14);
+            &DAT_0069e0f0 + (unsigned int)teams[jj].name * 0x14);
         FUN_00509ad0(pp);
     }
     memset(pp, 0x2d, 199);

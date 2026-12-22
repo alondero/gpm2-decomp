@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
-extern unsigned char DAT_0069eb5a;
 extern int DAT_006dc704;
 extern short DAT_006dc7e0;
 extern int DAT_006e8ed0;
@@ -43,7 +43,7 @@ void FUN_004601a0(void)
     FUN_0044e240(0, &DAT_00717a34, 0x168, 0x199, 5, 99, 0, 5, 0);
     FUN_0044e240(0, &DAT_00717a38, 0x122, 0x199, 5, 0x73, 0, 7, 0);
     for (local_c = 0; local_c < 6; local_c = local_c + 1) {
-        cVar1 = (&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + local_c];
+        cVar1 = teams[DAT_006dc7e0].facility_state[local_c];
         FUN_0044e240(local_c, &DAT_00717a3c, 0xd2, local_c * 0x14 + 0x5c, 1, 0, 0,
             (cVar1 == 2 ? 2 : 0) + 0x59, 0x8000);
         if (cVar1 == 1) {

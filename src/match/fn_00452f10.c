@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "team.h"
 
 extern unsigned char DAT_0069e0f0;
 extern unsigned char DAT_0069e890;
@@ -52,13 +53,13 @@ void FUN_00452f10(unsigned int param_1, int param_2)
     }
     frame.selected = -1;
     FUN_00406de0(&DAT_0069e890 + param_1 * 0x14, 0x14, param_1 * 0x12 + 0x32, 0, DAT_006dd4f8);
-    if ((unsigned char)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78] == param_1) {
+    if (teams[DAT_006dc7e0].engine == param_1) {
         frame.selected = (int)DAT_006dc7e0;
     }
     else {
         for (frame.row = 0; frame.row < 0xd; frame.row = frame.row + 1) {
-            if (((unsigned char)(&DAT_0069eb35)[frame.row * 0xe78] == param_1) &&
-                ((&DAT_0069eb3b)[frame.row * 0xe78] != 2)) {
+            if ((teams[frame.row].engine == param_1) &&
+                (teams[frame.row].control != 2)) {
                 frame.selected = frame.row;
                 break;
             }
@@ -68,17 +69,17 @@ void FUN_00452f10(unsigned int param_1, int param_2)
         FUN_00406de0(s_________00717664, 0x87, param_1 * 0x12 + 0x32, 0, DAT_006dd4f8);
     }
     else {
-        FUN_00406de0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[frame.selected * 0xe78] * 0x14, 0x87,
+        FUN_00406de0(&DAT_0069e0f0 + (unsigned int)teams[frame.selected].name * 0x14, 0x87,
             param_1 * 0x12 + 0x32, 0, DAT_006dd4f8);
     }
     if (frame.selected == -1) {
         strcpy(frame.text, s________0071766c);
     }
     else {
-        if ((&DAT_0069eb3b)[frame.selected * 0xe78] != 2) {
+        if (teams[frame.selected].control != 2) {
             LoadStringA(DAT_006f7348, 0x17a4, &DAT_006dace0, 0xff);
             frame.ff = (int)&DAT_006dace0;
-            sprintf(frame.text, frame.ff, (unsigned char)(&DAT_0069f2a6)[frame.selected * 0xe78] + 1);
+            sprintf(frame.text, frame.ff, teams[frame.selected].position + 1);
         }
         else {
             LoadStringA(DAT_006f7348, 0x17a5, &DAT_006dace0, 0xff);

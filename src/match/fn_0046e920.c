@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046e920.
 
+#include "team.h"
+
 extern char DAT_0069ced4[];
 extern char DAT_0069f16c[];
 extern char DAT_006b2250[];
@@ -50,8 +52,8 @@ void FUN_0046e920(int param_1, int param_2, int param_3, int param_4)
             for (local_d8_i = param_3; (local_d8_i + 0) < param_4; local_d8_i++) {
                 if (FUN_0046e8c0(param_1, param_2, local_d8_i) != 0) {
                     local_cc_f = FUN_004c9950(param_1, local_d8_i);
-                    if (FUN_0045bae0(param_1, param_2, local_d8_i, ((unsigned char (*)[16])(DAT_0069f16c + param_1 * 0xe78 + local_cc_f))[local_d8_i][0], 0) == 0 && FUN_0045c000(param_1, ((unsigned char (*)[16])(DAT_0069f16c + param_1 * 0xe78 + local_cc_f))[local_d8_i][0]) != 0) {
-                        FUN_0045bae0(param_1, param_2, local_d8_i, *(unsigned char *)(DAT_0069f16c + *(char *)(DAT_0069ced4 + local_d8_i) + param_1 * 0xe78 + local_d8_i * 0x10), 0);
+                    if (FUN_0045bae0(param_1, param_2, local_d8_i, ((unsigned char (*)[16])(&teams[param_1].part_owned[0][local_cc_f]))[local_d8_i][0], 0) == 0 && FUN_0045c000(param_1, ((unsigned char (*)[16])(&teams[param_1].part_owned[0][local_cc_f]))[local_d8_i][0]) != 0) {
+                        FUN_0045bae0(param_1, param_2, local_d8_i, teams[param_1].part_owned[local_d8_i][*(char *)(DAT_0069ced4 + local_d8_i)], 0);
                     }
                 }
             }

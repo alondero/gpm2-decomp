@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00477fe0.
 
+#include "team.h"
+
 extern char DAT_0069eea0[];
 extern char DAT_0069eeb8[];
 extern char DAT_0069eed0[];
-extern char DAT_0069f050[];
 extern char DAT_0069f05a[];
 extern char DAT_0069f0c6[];
 extern char DAT_006dace0[];
@@ -70,7 +71,7 @@ void FUN_00477fe0(void)
     _f.local_38 = (int)DAT_006dace0;
     FUN_004039a0(_f.local_38, 0x28, 0x46, 0);
     for (_f.local_24 = 0; _f.local_24 < 9; _f.local_24++) {
-        _f.local_c = *(unsigned char *)(DAT_0069f050 + _f.local_24 + DAT_006dc7e0 * 0xe78) / 0xa;
+        _f.local_c = teams[DAT_006dc7e0].line_progress[_f.local_24] / 0xa;
         if (_f.local_c != 0) {
             if (_f.local_c > 5) {
                 FUN_004039a0(DAT_00715fd0, 0xae, _f.local_18, 0);

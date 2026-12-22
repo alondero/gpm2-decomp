@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_005beb90;
 extern unsigned int DAT_0069c998;
@@ -57,11 +58,11 @@ void FUN_004d85a0(int param_1, int param_2)
     frame.number_format = (char *)&DAT_006dace0;
     sprintf(frame.text, frame.number_format, ((int)DAT_0069c998 >> 8) + 1, DAT_0069c998 & 0xff);
     FUN_004039a0(frame.text, 0x1a4, 0x37, 0);
-    FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[param_1 * 0xe78] * 0x14, 0x78, 0x37, 0);
+    FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[param_1].name * 0x14, 0x78, 0x37, 0);
     LoadStringA(DAT_006f7348, 0x9fc, &DAT_006dace0, 0xff);
     frame.name_format = (char *)&DAT_006dace0;
     sprintf(frame.text, frame.name_format,
-        (&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[param_1 * 0xe78]]);
+        (&PTR_s_Flavio_Briatore_0071d168)[teams[param_1].manager]);
     FUN_004039a0(frame.text, 0x78, 0x4b, 0);
     switch(frame.action) {
     case 0:

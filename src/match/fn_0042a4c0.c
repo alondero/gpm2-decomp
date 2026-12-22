@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0042a4c0.
 
+#include "driver.h"
+
 extern char DAT_006adb20[];
 extern int DAT_006b7580;
 extern char DAT_006dd4f8;
@@ -25,7 +27,7 @@ void FUN_0042a4c0(int param_1, int param_2)
         FUN_00409ad0((param_1 - 2) % 4 * 0x96 + 0x2d, (param_1 - 2) / 4 * 0x11 + 0x46, 0x6c, 0x10, 0x700);
     }
     _f.local_c = *(int *)(DAT_006e574c + (param_1 << 6));
-    _f.local_4 = (int)(DAT_006adb20 + _f.local_c * 0xae);
+    _f.local_4 = (int)(&drivers[_f.local_c]);
     if ((DAT_006b7580 + 0) == param_1) {
         DAT_006dd4f8 = 0xdc;
         memcpy((int)(DAT_006adb20 + 0x3504), _f.local_4, 0xae);

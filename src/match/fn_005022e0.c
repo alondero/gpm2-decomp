@@ -3,6 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "chassis.h"
+#include "team.h"
 
 extern int unused_0;
 extern unsigned char DAT_006515b0;
@@ -27,11 +29,11 @@ void FUN_005022e0(LPCSTR param_1)
     f.local_8 = _lopen(param_1, 0);
     if (f.local_8 != -1) {
         _lread(f.local_8, &f.local_c, 4);
-        _lread(f.local_8, &DAT_0069eb30 + f.local_c * 0xe78, 0xe78);
+        _lread(f.local_8, &teams[f.local_c], 0xe78);
         _lread(f.local_8, &DAT_006515b0 + f.local_c * 0x62, 0x62);
-        _lread(f.local_8, &DAT_006b4780 + f.local_c * 0x1b0, 0x90);
-        _lread(f.local_8, (LPVOID)((&DAT_006b4780 + f.local_c * 0x1b0) + 0x90), 0x90);
-        _lread(f.local_8, (LPVOID)((&DAT_006b4780 + f.local_c * 0x1b0) + 0x120), 0x90);
+        _lread(f.local_8, chassis[f.local_c], 0x90);
+        _lread(f.local_8, (LPVOID)(((char *)chassis[f.local_c]) + 0x90), 0x90);
+        _lread(f.local_8, (LPVOID)(((char *)chassis[f.local_c]) + 0x120), 0x90);
         _lread(f.local_8, f.local_30, 0x18);
         f.local_18 = f.local_30;
         for (f.local_10 = 0; f.local_10 < 4; f.local_10 = f.local_10 + 1) {

@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned char DAT_0069ced4;
 extern unsigned char DAT_0069f16c;
@@ -19,7 +20,7 @@ int FUN_0046e810(int param_1, unsigned int param_2)
     pp = 0;
     ww = 0x7fff;
     for (mm = 0; mm < *(char *)((int)&DAT_0069ced4 + param_2); mm = mm + 1) {
-        tt = (unsigned int)(unsigned char)(&DAT_0069f16c)[param_1 * 0xe78 + mm + param_2 * 0x10];
+        tt = (unsigned int)teams[param_1].part_owned[param_2][mm];
         jj = *(short *)(&DAT_006b2254 + (param_2 * 0x10 + tt) * 6);
         if (jj < ww) {
             ww = jj;

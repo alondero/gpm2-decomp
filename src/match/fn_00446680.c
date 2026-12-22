@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00446680.
 
+#include "team.h"
+
 extern unsigned char DAT_0069c8b8;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb31;
 extern unsigned int DAT_006be744;
 extern unsigned int DAT_006e57a4;
 extern unsigned int DAT_006e57ac;
@@ -30,9 +30,9 @@ void FUN_00446680(unsigned int param_1, int param_2)
     else {
         local_8 = 0xb;
     }
-    FUN_00406de0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[param_1 * 0xe78] * 0x14, 0x14,
+    FUN_00406de0(&DAT_0069e0f0 + (unsigned int)teams[param_1].name * 0x14, 0x14,
         param_1 * 0x10 + 0x20, 0, local_8);
-    FUN_00406de0((&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[param_1 * 0xe78]], 0x96,
+    FUN_00406de0((&PTR_s_Flavio_Briatore_0071d168)[teams[param_1].manager], 0x96,
         param_1 * 0x10 + 0x20, 0, local_8);
     if (param_1 != 0xc) {
         FUN_00405530(DAT_006e57a4, param_1 * 0x10 + DAT_006be744 + 0x2e, DAT_006e57ac,

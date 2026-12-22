@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046b130.
 
+#include "chassis.h"
+#include "team.h"
+
 extern char DAT_0046d3d0[];
 extern int DAT_0057b294;
 extern int DAT_0057b2e6;
@@ -19,14 +22,7 @@ extern char DAT_00692f9c[];
 extern int DAT_006973c0;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069f136[];
 extern char DAT_006b3d28;
-extern char DAT_006b4780[];
-extern char DAT_006b4796[];
-extern char DAT_006b4798[];
-extern char DAT_006b47aa[];
-extern char DAT_006b47f2[];
-extern char DAT_006b47f6[];
 extern int DAT_006be730;
 extern int DAT_006be734;
 extern char DAT_006dace0[];
@@ -270,10 +266,10 @@ void FUN_0046b130(void)
             else {
                 _f.local_3c = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
             }
-            if (_f.local_3c == 1 && *(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) < 7) {
+            if (_f.local_3c == 1 && chassis[DAT_0069c994][DAT_0069c998].gears < 7) {
                 if (FUN_004c17b0(DAT_006dc7e0, 0x19) != 0) {
-                    (*(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90))++;
-                    if (*(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) == 7) {
+                    (chassis[DAT_0069c994][DAT_0069c998].gears)++;
+                    if (chassis[DAT_0069c994][DAT_0069c998].gears == 7) {
                         FUN_00450770();
                     }
                     FUN_00455c60();
@@ -290,10 +286,10 @@ void FUN_0046b130(void)
                 else {
                     _f.local_40 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
                 }
-                if (_f.local_40 == 2 && *(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) > 4) {
+                if (_f.local_40 == 2 && chassis[DAT_0069c994][DAT_0069c998].gears > 4) {
                     if (FUN_004c17b0(DAT_006dc7e0, 0x19) != 0) {
-                        (*(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90))--;
-                        if (*(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) == 4) {
+                        (chassis[DAT_0069c994][DAT_0069c998].gears)--;
+                        if (chassis[DAT_0069c994][DAT_0069c998].gears == 4) {
                             FUN_00450770();
                         }
                         FUN_00455c60();
@@ -328,8 +324,8 @@ void FUN_0046b130(void)
                         if (_f.local_50 == 4) {
                             _f.local_10 = atoi((int)(DAT_00690a10 + DAT_00717610 * 0x32));
                             _f.local_10 = (_f.local_10 < 7 ? _f.local_10 : 7) > 4 ? (_f.local_10 < 7 ? _f.local_10 : 7) : 4;
-                            if (*(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) != _f.local_10 && FUN_004c17b0(DAT_006dc7e0, 0x19) != 0) {
-                                *(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = _f.local_10;
+                            if (chassis[DAT_0069c994][DAT_0069c998].gears != _f.local_10 && FUN_004c17b0(DAT_006dc7e0, 0x19) != 0) {
+                                chassis[DAT_0069c994][DAT_0069c998].gears = _f.local_10;
                                 FUN_00455c60();
                             }
                             _f.local_14 = 1;
@@ -339,10 +335,10 @@ void FUN_0046b130(void)
             }
             if (_f.local_14 == 1) {
                 _f.local_28 = 0;
-                _f.local_24 = 0x69 / (*(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) - 1);
+                _f.local_24 = 0x69 / (chassis[DAT_0069c994][DAT_0069c998].gears - 1);
                 FUN_00455db0(1);
                 _f.local_28 = FUN_0044ff50(4);
-                sprintf((int)(DAT_00690a10 + _f.local_28 * 0x32), (int)DAT_00717c80, *(short *)(DAT_006b47aa + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90));
+                sprintf((int)(DAT_00690a10 + _f.local_28 * 0x32), (int)DAT_00717c80, chassis[DAT_0069c994][DAT_0069c998].gears);
                 FUN_0044eb90(_f.local_28, 0);
                 FUN_004555a0(0x56, 0x3a, 1);
                 FUN_0046edc0(DAT_0069c994, DAT_0069c998, 1);
@@ -355,9 +351,9 @@ void FUN_0046b130(void)
         case 0xc:
         case 0xd:
         case 0xe:
-            if (_f.local_c == 0xb && *(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) < 0x5a) {
+            if (_f.local_c == 0xb && chassis[DAT_0069c994][DAT_0069c998].front_wing < 0x5a) {
                 if (FUN_004c17b0(DAT_006dc7e0, 1) != 0) {
-                    (*(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90))++;
+                    (chassis[DAT_0069c994][DAT_0069c998].front_wing)++;
                     _f.local_8 = 1;
                 }
                 else {
@@ -366,9 +362,9 @@ void FUN_0046b130(void)
                 }
             }
             else {
-                if (_f.local_c == 0xc && *(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) > 0) {
+                if (_f.local_c == 0xc && chassis[DAT_0069c994][DAT_0069c998].front_wing > 0) {
                     if (FUN_004c17b0(DAT_006dc7e0, 1) != 0) {
-                        (*(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90))--;
+                        (chassis[DAT_0069c994][DAT_0069c998].front_wing)--;
                         _f.local_8 = 1;
                     }
                     else {
@@ -380,12 +376,12 @@ void FUN_0046b130(void)
                     if (_f.local_c == 0xd && FUN_004c17b0(DAT_006dc7e0, 1) != 0) {
                         _f.local_10 = atoi((int)(DAT_00690a10 + DAT_00717610 * 0x32));
                         _f.local_10 = (_f.local_10 < 0x5a ? _f.local_10 : 0x5a) > 0 ? (_f.local_10 < 0x5a ? _f.local_10 : 0x5a) : 0;
-                        *(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = _f.local_10;
+                        chassis[DAT_0069c994][DAT_0069c998].front_wing = _f.local_10;
                         _f.local_8 = 1;
                     }
                     else {
                         if (_f.local_c == 0xe) {
-                            if (((_f.local_54 = DAT_006e8ef0 == 0xa ? DAT_0071508c & 1 : DAT_00690a00 & 1) != 0 && FUN_004c17b0(DAT_006dc7e0, 1) != 0) || *(int *)(DAT_0069f136 + DAT_0069c994 * 0xe78) != 0) {
+                            if (((_f.local_54 = DAT_006e8ef0 == 0xa ? DAT_0071508c & 1 : DAT_00690a00 & 1) != 0 && FUN_004c17b0(DAT_006dc7e0, 1) != 0) || teams[DAT_0069c994].mechanics.available != 0) {
                                 if (atan2((double)(DAT_006be734 - 0xef), (double)(DAT_006be730 - 0xc3)) * DAT_007140b0 >= DAT_007140a8) {
                                     *(int *)_f.local_64 = 0;
                                     _f.local_60 = 0x40568000;
@@ -408,7 +404,7 @@ void FUN_0046b130(void)
                                     *(int *)_f.local_5c = 0;
                                     _f.local_58 = 0;
                                 }
-                                *(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = (int)*(double *)_f.local_5c;
+                                chassis[DAT_0069c994][DAT_0069c998].front_wing = (int)*(double *)_f.local_5c;
                                 _f.local_8 = 1;
                             }
                             else {
@@ -421,7 +417,7 @@ void FUN_0046b130(void)
             if (_f.local_8 != 0) {
                 FUN_00457ed0(4, 1);
                 _f.local_10 = FUN_0044ff50(0xd);
-                sprintf((int)(DAT_00690a10 + _f.local_10 * 0x32), (int)DAT_00717c84, *(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90));
+                sprintf((int)(DAT_00690a10 + _f.local_10 * 0x32), (int)DAT_00717c84, chassis[DAT_0069c994][DAT_0069c998].front_wing);
                 FUN_0044eb90(_f.local_10, 0);
                 FUN_004555a0(0x56, 0x3a, 1);
                 FUN_0046edc0(DAT_0069c994, DAT_0069c998, 0);
@@ -433,9 +429,9 @@ void FUN_0046b130(void)
         case 0x15:
         case 0x16:
         case 0x17:
-            if (_f.local_c == 0x15 && *(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) < 0x5a) {
+            if (_f.local_c == 0x15 && chassis[DAT_0069c994][DAT_0069c998].rear_wing < 0x5a) {
                 if (FUN_004c17b0(DAT_006dc7e0, 1) != 0) {
-                    (*(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90))++;
+                    (chassis[DAT_0069c994][DAT_0069c998].rear_wing)++;
                     _f.local_8 = 1;
                 }
                 else {
@@ -444,9 +440,9 @@ void FUN_0046b130(void)
                 }
             }
             else {
-                if (_f.local_c == 0x16 && *(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) > 0) {
+                if (_f.local_c == 0x16 && chassis[DAT_0069c994][DAT_0069c998].rear_wing > 0) {
                     if (FUN_004c17b0(DAT_006dc7e0, 1) != 0) {
-                        (*(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90))--;
+                        (chassis[DAT_0069c994][DAT_0069c998].rear_wing)--;
                         _f.local_8 = 1;
                     }
                     else {
@@ -458,14 +454,14 @@ void FUN_0046b130(void)
                     if (_f.local_c == 0x17 && FUN_004c17b0(DAT_006dc7e0, 1) != 0) {
                         _f.local_10 = atoi((int)(DAT_00690a10 + DAT_00717610 * 0x32));
                         _f.local_10 = (_f.local_10 < 0x5a ? _f.local_10 : 0x5a) > 0 ? (_f.local_10 < 0x5a ? _f.local_10 : 0x5a) : 0;
-                        *(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = _f.local_10;
+                        chassis[DAT_0069c994][DAT_0069c998].rear_wing = _f.local_10;
                         _f.local_8 = 1;
                     }
                 }
             }
         case 0x18:
             if (_f.local_c == 0x18) {
-                if (((_f.local_74 = DAT_006e8ef0 == 0xa ? DAT_0071508c & 1 : DAT_00690a00 & 1) != 0 && FUN_004c17b0(DAT_006dc7e0, 1) != 0) || *(int *)(DAT_0069f136 + DAT_0069c994 * 0xe78) != 0) {
+                if (((_f.local_74 = DAT_006e8ef0 == 0xa ? DAT_0071508c & 1 : DAT_00690a00 & 1) != 0 && FUN_004c17b0(DAT_006dc7e0, 1) != 0) || teams[DAT_0069c994].mechanics.available != 0) {
                     if (atan2((double)(DAT_006be734 - 0xef), (double)(DAT_006be730 - 0x178)) * DAT_007140b0 >= DAT_007140a8) {
                         *(int *)_f.local_84 = 0;
                         _f.local_80 = 0x40568000;
@@ -488,7 +484,7 @@ void FUN_0046b130(void)
                         *(int *)_f.local_7c = 0;
                         _f.local_78 = 0;
                     }
-                    *(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = (int)*(double *)_f.local_7c;
+                    chassis[DAT_0069c994][DAT_0069c998].rear_wing = (int)*(double *)_f.local_7c;
                     _f.local_8 = 1;
                 }
                 else {
@@ -498,7 +494,7 @@ void FUN_0046b130(void)
             if (_f.local_8 != 0) {
                 FUN_00457ed0(4, 1);
                 _f.local_10 = FUN_0044ff50(0x17);
-                sprintf((int)(DAT_00690a10 + _f.local_10 * 0x32), (int)DAT_00717c88, *(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90));
+                sprintf((int)(DAT_00690a10 + _f.local_10 * 0x32), (int)DAT_00717c88, chassis[DAT_0069c994][DAT_0069c998].rear_wing);
                 FUN_0044eb90(_f.local_10, 0);
                 FUN_004555a0(0x56, 0x3a, 1);
                 FUN_0046edc0(DAT_0069c994, DAT_0069c998, 0);
@@ -510,7 +506,7 @@ void FUN_0046b130(void)
         case 0x1e:
         case 0x1f:
         case 0x20:
-            _f.local_4 = (int)(DAT_006b4780 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90 + 0x1a);
+            _f.local_4 = (int)(&chassis[DAT_0069c994][DAT_0069c998].tyre_pressure);
             _f.local_20 = *(short *)(_f.local_4);
             if (_f.local_c == 0x1e) {
                 (*(short *)(_f.local_4))--;
@@ -526,7 +522,7 @@ void FUN_0046b130(void)
                     }
                 }
                 else {
-                    if (((_f.local_94 = DAT_006e8ef0 == 0xa ? DAT_0071508c & 1 : DAT_00690a00 & 1) != 0 && FUN_004c17b0(DAT_006dc7e0, 1) != 0) || *(int *)(DAT_0069f136 + DAT_0069c994 * 0xe78) != 0) {
+                    if (((_f.local_94 = DAT_006e8ef0 == 0xa ? DAT_0071508c & 1 : DAT_00690a00 & 1) != 0 && FUN_004c17b0(DAT_006dc7e0, 1) != 0) || teams[DAT_0069c994].mechanics.available != 0) {
                         *(short *)(_f.local_4) = (int)(atan2((double)(DAT_006be734 - 0x12d), (double)(DAT_006be730 - 0x1ed)) * DAT_007140a0);
                     }
                 }
@@ -554,7 +550,7 @@ void FUN_0046b130(void)
         case 0x23:
         case 0x24:
         case 0x25:
-            _f.local_1c = (int)(DAT_006b4780 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90 + 0x2c);
+            _f.local_1c = (int)(&chassis[DAT_0069c994][DAT_0069c998].brake_balance);
             _f.local_20 = *(short *)(_f.local_1c);
             if (_f.local_c == 0x23) {
                 DAT_0068118c = DAT_006be730 - 8;
@@ -583,9 +579,9 @@ void FUN_0046b130(void)
         case 0x29:
         case 0x2a:
             _f.local_8 = 0;
-            if (_f.local_c == 0x28 && *(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) < 0x3e7) {
+            if (_f.local_c == 0x28 && chassis[DAT_0069c994][DAT_0069c998].ballast < 0x3e7) {
                 if (FUN_004c17b0(DAT_006dc7e0, 5) != 0) {
-                    (*(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90))++;
+                    (chassis[DAT_0069c994][DAT_0069c998].ballast)++;
                     _f.local_8 = 1;
                 }
                 else {
@@ -594,9 +590,9 @@ void FUN_0046b130(void)
                 }
             }
             else {
-                if (_f.local_c == 0x29 && *(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) > 0) {
+                if (_f.local_c == 0x29 && chassis[DAT_0069c994][DAT_0069c998].ballast > 0) {
                     if (FUN_004c17b0(DAT_006dc7e0, 5) != 0) {
-                        (*(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90))--;
+                        (chassis[DAT_0069c994][DAT_0069c998].ballast)--;
                         _f.local_8 = 1;
                     }
                     else {
@@ -605,15 +601,15 @@ void FUN_0046b130(void)
                     }
                 }
                 else {
-                    if (_f.local_c == 0x2a && *(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) != atoi((int)(DAT_00690a10 + DAT_00717610 * 0x32))) {
+                    if (_f.local_c == 0x2a && chassis[DAT_0069c994][DAT_0069c998].ballast != atoi((int)(DAT_00690a10 + DAT_00717610 * 0x32))) {
                         _f.local_10 = atoi((int)(DAT_00690a10 + DAT_00717610 * 0x32));
-                        _f.local_18 = abs(_f.local_10 - *(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90));
+                        _f.local_18 = abs(_f.local_10 - chassis[DAT_0069c994][DAT_0069c998].ballast);
                         if (FUN_004c17b0(DAT_006dc7e0, _f.local_18 * 5) != 0) {
                             _f.local_8 = 1;
-                            *(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = _f.local_10;
+                            chassis[DAT_0069c994][DAT_0069c998].ballast = _f.local_10;
                         }
                         else {
-                            sprintf((int)(DAT_00690a10 + DAT_00717610 * 0x32), (int)DAT_00717c8c, *(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90));
+                            sprintf((int)(DAT_00690a10 + DAT_00717610 * 0x32), (int)DAT_00717c8c, chassis[DAT_0069c994][DAT_0069c998].ballast);
                             FUN_0044eb90(DAT_00717610, 0);
                         }
                     }
@@ -621,12 +617,12 @@ void FUN_0046b130(void)
             }
             if (_f.local_8 != 0) {
                 _f.local_10 = FUN_0044ff50(0x2a);
-                sprintf((int)(DAT_00690a10 + _f.local_10 * 0x32), (int)DAT_00717c90, *(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90));
+                sprintf((int)(DAT_00690a10 + _f.local_10 * 0x32), (int)DAT_00717c90, chassis[DAT_0069c994][DAT_0069c998].ballast);
                 FUN_0044eb90(_f.local_10, 0);
                 FUN_0045a1d0(DAT_0069c994, DAT_0069c998, 0x15b, 0x19b, 1);
                 FUN_004555a0(0x56, 0x3a, 1);
-                if (*(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) == 0) {
-                    *(short *)(DAT_006b47f2 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = FUN_0046d020(DAT_0069c994, DAT_0069c998);
+                if (chassis[DAT_0069c994][DAT_0069c998].ballast == 0) {
+                    chassis[DAT_0069c994][DAT_0069c998].centre_of_gravity = FUN_0046d020(DAT_0069c994, DAT_0069c998);
                     FUN_0046aad0();
                     FUN_0046af70(1);
                     FUN_0046edc0(DAT_0069c994, DAT_0069c998, 2);
@@ -639,7 +635,7 @@ void FUN_0046b130(void)
         case 0x32:
         case 0x33:
         case 0x34:
-            if (*(short *)(DAT_006b47f6 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) == 0) {
+            if (chassis[DAT_0069c994][DAT_0069c998].ballast == 0) {
                 FUN_00450620();
                 FUN_0044eb90(DAT_00717610, 0);
                 DAT_00717610 = 0x270f;
@@ -672,7 +668,7 @@ void FUN_0046b130(void)
                     }
                 }
                 DAT_00680f60 = (DAT_00680f60 < 0x152 ? DAT_00680f60 : 0x152) > 0xce ? (DAT_00680f60 < 0x152 ? DAT_00680f60 : 0x152) : 0xce;
-                *(short *)(DAT_006b47f2 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = 0x152 - DAT_00680f60;
+                chassis[DAT_0069c994][DAT_0069c998].centre_of_gravity = 0x152 - DAT_00680f60;
                 FUN_0046af70(1);
                 FUN_004555a0(0x56, 0x3a, 1);
                 FUN_0046edc0(DAT_0069c994, DAT_0069c998, 2);

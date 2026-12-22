@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004290b0.
 
+#include "driver.h"
+
 extern unsigned char DAT_00690a10;
 extern unsigned char DAT_0069cf0c;
 extern short DAT_0069eb24;
-extern unsigned char DAT_006adb29;
 int atoi();
 
 unsigned int FUN_004290b0(int param_1)
@@ -14,7 +15,7 @@ unsigned int FUN_004290b0(int param_1)
 
     local_c = atoi(&DAT_00690a10 + 0x64);
     if (param_1 >= 0) {
-        iVar1 = (unsigned int)(unsigned char)(&DAT_006adb29)[param_1 * 0xae];
+        iVar1 = (unsigned int)drivers[param_1].contract_races_left;
     }
     else {
         iVar1 = 0;

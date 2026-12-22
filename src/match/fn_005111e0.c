@@ -1,6 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005111e0. Workflow: docs/MATCHING.md
 
+#include "car.h"
+#include "chassis.h"
+#include "team.h"
+
 extern unsigned char *DAT_00638ba8;
 extern unsigned char DAT_006b4780[];
 extern unsigned char DAT_0069eb3b[];
@@ -17,11 +21,11 @@ int FUN_005111e0(int car)
         int first;
     } f;
 
-    f.first = *(short *)(DAT_00638ba8 + car * 0x606 + 0x22);
-    f.second = *(short *)(DAT_00638ba8 + car * 0x606 + 0x24);
+    f.first = cars[car].driver;
+    f.second = cars[car].team;
     f.byte = DAT_00638ba8[car * 0x606 + 0x26];
     f.row = &DAT_006b4780[(f.second + 0) * 432 + f.byte * 144];
-    if (DAT_0069eb3b[f.second * 3704] != 1) {
+    if (teams[f.second].control != 1) {
         return 0;
     }
     if (FUN_0051f8a0(car) == 1) {

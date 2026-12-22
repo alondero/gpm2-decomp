@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046eef0.
 
-extern unsigned char DAT_0069f977[];
+#include "team.h"
 
 int FUN_0046eef0(int param_1)
 {
-    return DAT_0069f977[param_1 * 3704];
+    return teams[param_1].field_e47;
 }

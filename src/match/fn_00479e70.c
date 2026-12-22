@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
-extern unsigned char DAT_0069ed20;
 extern int DAT_0067dc3c;
 extern char DAT_00692f9c;
 extern int DAT_0069c998;
@@ -70,7 +70,7 @@ void FUN_00479e70(void)
                     frame.local_c = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
                 }
                 DAT_0069c99c = frame.local_c - 0x14;
-                if (*(unsigned char *)(&DAT_0069ed20 + DAT_006dc7e0 * 0xe78 + DAT_0069c99c) != 0xff) {
+                if (teams[DAT_006dc7e0].sponsor[DAT_0069c99c] != 0xff) {
                     LoadStringA(DAT_006f7348, 0x187b, &DAT_006e8a00, 0xff);
                     frame.ff = (int)&DAT_006e8a00;
                     LoadStringA(DAT_006f7348, 0x187a, &DAT_006dace0, 0xff);

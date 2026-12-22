@@ -3,6 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "chassis.h"
+#include "team.h"
 
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
@@ -37,14 +39,9 @@ extern unsigned short DAT_0066d264;
 extern unsigned short DAT_0066e508;
 extern int DAT_0069c994;
 extern short DAT_0069eb24;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb59;
-extern unsigned char DAT_0069f2a1;
-extern char DAT_0069f512;
 extern short DAT_006ac454;
 extern char DAT_006b2e32;
 extern char DAT_006b2e34;
-extern char DAT_006b47fa;
 extern int DAT_006be738;
 extern int DAT_006dc704;
 extern short DAT_006dc7e0;
@@ -144,7 +141,7 @@ void FUN_004a5360(void)
         *(short *)(&DAT_006515b4 + tt * 0x62) = dd;
         mm = 0;
         for (qq = 0; qq < 3; qq = qq + 1) {
-            if (*(short *)(&DAT_006b47fa + qq * 0x90 + tt * 0x1b0) != -1) {
+            if (chassis[tt][qq].season_built != -1) {
                 mm = mm + 1;
             }
         }
@@ -178,15 +175,15 @@ void FUN_004a5360(void)
         (&DAT_00651610)[tt * 0x62] = (&DAT_006514ec)[tt * 0xe];
         *(unsigned short *)(&DAT_006515d4 + tt * 0x62) = 0;
         gg = *(int *)(&DAT_007168d8 +
-            (unsigned int)(unsigned char)(&DAT_0069eb59)[tt * 0xe78] * 0x54 + DAT_006ac454 * 4);
+            (unsigned int)teams[tt].home_country * 0x54 + DAT_006ac454 * 4);
         *(unsigned int *)(&DAT_006515c8 + tt * 0x62) = (unsigned int)(gg * 0x12) / 100 / 20;
         *(unsigned int *)(&DAT_006515cc + tt * 0x62) = (unsigned int)(gg * 0x36) / 100 / 3;
         *(unsigned int *)(&DAT_006515d0 + tt * 0x62) = (unsigned int)(gg * 0x1c) / 100 / 100;
-        *(unsigned int *)(&DAT_0069f512 + tt * 0xe78) = 0;
+        teams[tt].transport_cost = 0;
     }
     DAT_0069c994 = -1;
     if (DAT_0057b2ee != 0) {
-        if ((&DAT_0069f2a1)[DAT_006dc7e0 * 0xe78] == 0) {
+        if (teams[DAT_006dc7e0].absent == 0) {
             DAT_0069c994 = (int)DAT_006dc7e0;
         }
         else {
@@ -196,16 +193,16 @@ void FUN_004a5360(void)
     }
     else {
         for (qq = 0; qq < 0xd; qq = qq + 1) {
-            if ((&DAT_0069f2a1)[qq * 0xe78] != 0) {
+            if (teams[qq].absent != 0) {
                 *(unsigned short *)(&DAT_006515d4 + qq * 0x62) = 1;
             }
             else {
-                if ((&DAT_0069eb3b)[qq * 0xe78] == 1) {
+                if (teams[qq].control == 1) {
                     DAT_0069c994 = qq;
                     qq = 0xd;
                 }
                 else {
-                    *(unsigned int *)(&DAT_0069f512 + qq * 0xe78) = FUN_004a7600(qq);
+                    teams[qq].transport_cost = FUN_004a7600(qq);
                 }
             }
         }

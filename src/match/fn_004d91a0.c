@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d91a0.
 
+#include "team.h"
+
 extern char DAT_005beb92[];
 extern char DAT_005beb96[];
 extern char DAT_005beb9a[];
@@ -9,7 +11,6 @@ extern char DAT_005beba6[];
 extern char DAT_005bebaa[];
 extern char DAT_005bebae[];
 extern int DAT_0069c99c;
-extern char DAT_0069f050[];
 extern char DAT_006aceb0[];
 extern char DAT_006b10e0[];
 extern char DAT_006dace0[];
@@ -222,10 +223,10 @@ void FUN_004d91a0(int param_1)
             FUN_004039a0(_f.local_26c, _f.local_104, _f.local_10c, 0);
             _f.local_10c += 0x10;
         }
-        if (*(unsigned char *)(DAT_0069f050 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + DAT_0069c99c * 0x2a) + DAT_006dc7e0 * 0xe78) >= 0xa) {
+        if (teams[DAT_006dc7e0].line_progress[*(int *)(DAT_005beb96 + param_1 * 0xb7c + DAT_0069c99c * 0x2a)] >= 0xa) {
             LoadStringA(DAT_006f7348, 0xbdb, (int)DAT_006dace0, 0xff);
             _f.local_270 = (int)DAT_006dace0;
-            sprintf((int)_f.local_100, _f.local_270, *(unsigned char *)(DAT_0069f050 + *(int *)(DAT_005beb96 + param_1 * 0xb7c + DAT_0069c99c * 0x2a) + DAT_006dc7e0 * 0xe78) / 0xa);
+            sprintf((int)_f.local_100, _f.local_270, teams[DAT_006dc7e0].line_progress[*(int *)(DAT_005beb96 + param_1 * 0xb7c + DAT_0069c99c * 0x2a)] / 0xa);
             _f.local_10c += 0x10;
             FUN_004039a0((int)_f.local_100, 0x78, _f.local_10c, 0);
         }

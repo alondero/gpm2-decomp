@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00464cd0.
 
+#include "team.h"
+
 extern unsigned int DAT_00695f00;
 extern unsigned char DAT_0069f050;
 int FUN_00459110(void);
@@ -19,8 +21,8 @@ int FUN_00464cd0(int param_1, int param_2, int param_3)
     ww = -1;
     if (DAT_00695f00 == (void *)FUN_00459110) {
         for (gg = 0x13; gg < 0x1c; gg = gg + 1) {
-            pp = (int)(unsigned char)(&DAT_0069f050)[param_2 * 0xe78 + gg];
-            mm = (int)(unsigned char)(&DAT_0069f050)[param_1 * 0xe78 + gg];
+            pp = (int)teams[param_2].line_progress[gg];
+            mm = (int)teams[param_1].line_progress[gg];
             if (((mm <= pp) && (jj < pp - mm)) && ((&gg)[0] != param_3)) {
                 jj = pp - mm;
                 ww = gg;

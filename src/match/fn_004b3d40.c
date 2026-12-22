@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b3d40.
 
-extern unsigned char DAT_0069f2a6;
+#include "team.h"
+
 int FUN_004b3530(int param_1);
 
 void FUN_004b3d40(int param_1)
 {
-    switch((&DAT_0069f2a6)[param_1 * 0xe78]) {
+    switch(teams[param_1].position) {
     case 0:
         FUN_004b3530(0x20, 0);
         break;

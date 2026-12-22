@@ -3,11 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern short DAT_00645d02;
 extern short DAT_0069eb24;
-extern unsigned char DAT_0069ec0e;
-extern unsigned char DAT_0069f98a;
 extern unsigned char DAT_006adb1e;
 extern char DAT_006dace0;
 extern int DAT_006dc704;
@@ -90,7 +89,7 @@ void FUN_00453db0(void)
     FUN_0044e240(0, &DAT_007177ac, 0x180, 0x14e, 4, 0x38, 0, 0xd, 0);
     FUN_0044e240(0, &DAT_007177b0, 0x163, 0x58, 4, 0x33, 0, 0xf, 0);
     FUN_0044e240(0, &DAT_007177b4, 0x20b, 0x58, 4, 0x35, 0, 0x11, 0);
-    if (((&DAT_0069f98a)[DAT_006dc7e0 * 0xe78] != 0) && (DAT_00645d02 != 6)) {
+    if ((teams[DAT_006dc7e0].difficulty != 0) && (DAT_00645d02 != 6)) {
         FUN_0044fe20(1, 0);
     }
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
@@ -103,7 +102,7 @@ void FUN_00453db0(void)
     }
     else {
         FUN_0044e240(0, &DAT_007177c4, 0x23a, 0x103, 4, 0x30, 0, 0x13, 0);
-        if ((((DAT_00645d02 == 0) && ((&DAT_0069ec0e)[DAT_006dc7e0 * 0xe78] == 0)) &&
+        if ((((DAT_00645d02 == 0) && (teams[DAT_006dc7e0].tests_today == 0)) &&
             (DAT_0069eb24 == 0)) && (DAT_006adb1e == 0)) {
             FUN_00450010(DAT_0071760c - 1);
         }

@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c9230.
 
+#include "team.h"
+
 extern char DAT_0069ee9c[];
-extern char DAT_0069ee9e[];
 extern char DAT_0069eea0[];
-extern char DAT_0069eeb4[];
 extern char DAT_0069eeb8[];
-extern char DAT_0069eecc[];
 extern char DAT_0069eed0[];
 extern char DAT_0069f050[];
 extern int rand();
@@ -39,28 +38,28 @@ void FUN_004c9230(int param_1, int param_2)
     _f.local_c = -1;
     _f.local_8 = -1;
     if (param_2 < 3) {
-        *(short *)(DAT_0069ee9c + param_1 * 0xe78) = 0x28;
+        teams[param_1].line_share[0].overall = 0x28;
     }
     else {
         if (param_2 < 6) {
-            *(short *)(DAT_0069ee9c + param_1 * 0xe78) = 0x19;
+            teams[param_1].line_share[0].overall = 0x19;
         }
         else {
             if (param_2 < 0xb) {
-                *(short *)(DAT_0069ee9c + param_1 * 0xe78) = 0xa;
+                teams[param_1].line_share[0].overall = 0xa;
             }
             else {
                 ((short (*)[1852])DAT_0069ee9c)[param_1][0] = 0;
             }
         }
     }
-    *(short *)(DAT_0069ee9c + param_1 * 0xe78) = *(short *)(DAT_0069ee9c + ((&param_1)[0] + 0) * 0xe78) + rand() * 5 / 0x7fff;
-    *(short *)(DAT_0069eeb4 + param_1 * 0xe78) = *(short *)(DAT_0069ee9c + param_1 * 0xe78);
-    *(short *)(DAT_0069eecc + param_1 * 0xe78) = *(short *)(DAT_0069ee9c + param_1 * 0xe78);
-    for (_f.local_4 = 0; *(short *)(DAT_0069ee9e + param_1 * 0xe78) > _f.local_4; _f.local_4++) {
+    teams[param_1].line_share[0].overall = teams[(&param_1)[0]].line_share[0].overall + rand() * 5 / 0x7fff;
+    teams[param_1].line_share[1].overall = teams[param_1].line_share[0].overall;
+    teams[param_1].line_share[2].overall = teams[param_1].line_share[0].overall;
+    for (_f.local_4 = 0; teams[param_1].line_share[0].active_lines > _f.local_4; _f.local_4++) {
         _f.local_2c = *(int *)((char *)&_f.local_28 + _f.local_4 * 4);
         if (_f.local_2c == -1 || *(unsigned char *)(DAT_0069f050 + _f.local_2c + param_1 * 0xe78) >= 0x32) {
-            _f.local_2c = *(short *)(DAT_0069ee9e + param_1 * 0xe78) * rand() / 0x7fff;
+            _f.local_2c = teams[param_1].line_share[0].active_lines * rand() / 0x7fff;
         }
         if (*(unsigned char *)(DAT_0069f050 + _f.local_2c + param_1 * 0xe78) < 0x64) {
             ((short *)(DAT_0069eea0 + param_1 * 0xe78))[_f.local_2c] = 0x64;
@@ -71,8 +70,8 @@ void FUN_004c9230(int param_1, int param_2)
         _f.local_2c = -2;
     }
     if (_f.local_2c == -2) {
-        *(short *)(DAT_0069eecc + param_1 * 0xe78) = 0;
-        *(short *)(DAT_0069eeb4 + param_1 * 0xe78) = *(short *)(DAT_0069eecc + param_1 * 0xe78);
-        *(short *)(DAT_0069ee9c + param_1 * 0xe78) = *(short *)(DAT_0069eeb4 + param_1 * 0xe78);
+        teams[param_1].line_share[2].overall = 0;
+        teams[param_1].line_share[1].overall = teams[param_1].line_share[2].overall;
+        teams[param_1].line_share[0].overall = teams[param_1].line_share[1].overall;
     }
 }

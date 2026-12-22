@@ -1,17 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5b00.
 
+#include "driver.h"
+#include "team.h"
+
 extern char DAT_005b7980[];
 extern char DAT_005b7981[];
 extern int DAT_0069c994;
 extern char DAT_0069def0[];
 extern char DAT_0069e0f0[];
-extern char DAT_0069eb30[];
-extern char DAT_0069eb31[];
-extern char DAT_0069eb33[];
 extern char DAT_0069f3e2[];
 extern unsigned char DAT_006adb1e;
-extern char DAT_006adb8b[];
 extern char DAT_006b60d0[];
 extern char DAT_006dace0[];
 extern int DAT_006f7348;
@@ -155,12 +154,12 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
     _f.local_8 = param_4;
     _f.local_c = 0;
     if (_f.local_2a0 < 0xd) {
-        FUN_00477ad0((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_2a0 * 0xe78) * 0x14), (int)_f.local_54);
+        FUN_00477ad0((int)(DAT_0069e0f0 + teams[_f.local_2a0].name * 0x14), (int)_f.local_54);
         _f.local_304 = (int)_f.local_54;
-        FUN_00477ad0(*(int *)(DAT_0071d168 + *(unsigned char *)(DAT_0069eb31 + _f.local_2a0 * 0xe78) * 4), (int)_f.local_158);
+        FUN_00477ad0(*(int *)(DAT_0071d168 + teams[_f.local_2a0].manager * 4), (int)_f.local_158);
     }
     if (param_4 < 0xd) {
-        FUN_00477ad0((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_4 * 0xe78) * 0x14), (int)_f.local_11c);
+        FUN_00477ad0((int)(DAT_0069e0f0 + teams[param_4].name * 0x14), (int)_f.local_11c);
         _f.local_298 = (int)_f.local_11c;
     }
     FUN_00477ad0(FUN_004087b0(_f.local_2a0), (int)_f.local_290);
@@ -343,7 +342,7 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
             sprintf((int)_f.local_b0, _f.local_36c, _f.local_304);
             break;
         }
-        sprintf((int)_f.local_d4, "13%c.pcx", *(unsigned char *)(DAT_0069eb33 + param_3 * 0xe78) + 0x41);
+        sprintf((int)_f.local_d4, "13%c.pcx", teams[param_3].livery + 0x41);
         break;
     case 0x11:
         LoadStringA(DAT_006f7348, 0x10df, (int)DAT_006dace0, 0xff);
@@ -376,7 +375,7 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
         LoadStringA(DAT_006f7348, 0x10e1, (int)DAT_006dace0, 0xff);
         _f.local_380 = (int)DAT_006dace0;
         sprintf((int)_f.local_b0, _f.local_380, _f.local_304);
-        sprintf((int)_f.local_d4, (int)DAT_0071add4, *(unsigned char *)(DAT_0069eb33 + param_3 * 0xe78) + 0x41, *(unsigned char *)(DAT_0069eb33 + param_3 * 0xe78) + 0x61);
+        sprintf((int)_f.local_d4, (int)DAT_0071add4, teams[param_3].livery + 0x41, teams[param_3].livery + 0x61);
         break;
     case 0x14:
         LoadStringA(DAT_006f7348, 0x10e2, (int)DAT_006dace0, 0xff);
@@ -386,13 +385,13 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
         _f.local_c = 3;
         break;
     case 0x15:
-        if (*(char *)(DAT_006adb8b + param_3 * 0xae) <= 1 || *(char *)(DAT_006adb8b + param_3 * 0xae) > 0xc8) {
-            *(char *)(DAT_006adb8b + param_3 * 0xae) = 2;
+        if ((char)drivers[param_3].field_6b <= 1 || (char)drivers[param_3].field_6b > 0xc8) {
+            drivers[param_3].field_6b = 2;
         }
         if (_f.local_8 == 0) {
             LoadStringA(DAT_006f7348, 0x23b4, (int)DAT_006dace0, 0xff);
             _f.local_388 = (int)DAT_006dace0;
-            sprintf((int)_f.local_b0, _f.local_388, _f.local_300, *(char *)(DAT_006adb8b + param_3 * 0xae));
+            sprintf((int)_f.local_b0, _f.local_388, _f.local_300, (char)drivers[param_3].field_6b);
         }
         else {
             if (_f.local_8 == 0x64) {
@@ -403,7 +402,7 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
             else {
                 LoadStringA(DAT_006f7348, 0x10e3, (int)DAT_006dace0, 0xff);
                 _f.local_390 = (int)DAT_006dace0;
-                sprintf((int)_f.local_b0, _f.local_390, _f.local_300, *(char *)(DAT_006adb8b + param_3 * 0xae) - 1);
+                sprintf((int)_f.local_b0, _f.local_390, _f.local_300, (char)drivers[param_3].field_6b - 1);
             }
         }
         strcpy((int)_f.local_d4, (int)DAT_0071adec);
@@ -502,21 +501,21 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
             strcpy((int)_f.local_d4, "img12501.pcx");
         }
         else {
-            if (*(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + (DAT_006adb1e - 1) * 0x1c) > *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
+            if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position > *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
                 LoadStringA(DAT_006f7348, 0x1100, (int)DAT_006dace0, 0xff);
                 _f.local_3d0 = (int)DAT_006dace0;
                 sprintf((int)_f.local_b0, _f.local_3d0, _f.local_304);
                 strcpy((int)_f.local_d4, (int)DAT_0071aec4);
             }
             else {
-                if (*(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + (DAT_006adb1e - 1) * 0x1c) == *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
+                if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position == *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
                     LoadStringA(DAT_006f7348, 0x2745, (int)DAT_006dace0, 0xff);
                     _f.local_3d4 = (int)DAT_006dace0;
                     sprintf((int)_f.local_b0, _f.local_3d4, _f.local_304);
                     strcpy((int)_f.local_d4, (int)DAT_0071aed0);
                 }
                 else {
-                    if (*(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + (DAT_006adb1e - 1) * 0x1c) < *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
+                    if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position < *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
                         LoadStringA(DAT_006f7348, 0x1102, (int)DAT_006dace0, 0xff);
                         _f.local_3d8 = (int)DAT_006dace0;
                         sprintf((int)_f.local_b0, _f.local_3d8, _f.local_304);
@@ -530,13 +529,13 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
         LoadStringA(DAT_006f7348, 0x2742, (int)DAT_006dace0, 0xff);
         _f.local_3dc = (int)DAT_006dace0;
         sprintf((int)_f.local_b0, _f.local_3dc, _f.local_304);
-        sprintf((int)_f.local_d4, (int)DAT_0071aee8, *(unsigned char *)(DAT_0069eb33 + param_3 * 0xe78) + 0x41);
+        sprintf((int)_f.local_d4, (int)DAT_0071aee8, teams[param_3].livery + 0x41);
         break;
     case 0x24:
         LoadStringA(DAT_006f7348, 0x10f6, (int)DAT_006dace0, 0xff);
         _f.local_3e0 = (int)DAT_006dace0;
         sprintf((int)_f.local_b0, _f.local_3e0, _f.local_304);
-        sprintf((int)_f.local_d4, (int)DAT_0071aef4, *(unsigned char *)(DAT_0069eb33 + param_3 * 0xe78) + 0x41);
+        sprintf((int)_f.local_d4, (int)DAT_0071aef4, teams[param_3].livery + 0x41);
         break;
     case 0x25:
         LoadStringA(DAT_006f7348, 0x25f3, (int)DAT_006dace0, 0xff);

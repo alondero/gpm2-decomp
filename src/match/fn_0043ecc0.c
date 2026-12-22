@@ -1,14 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043ecc0.
 
+#include "driver.h"
+#include "team.h"
+
 extern char DAT_0069c860[];
 extern int DAT_0069c998;
 extern char DAT_0069f61e[];
 extern char DAT_006adb20[];
 extern char DAT_006adb21[];
 extern char DAT_006adb22[];
-extern char DAT_006adb2a[];
-extern char DAT_006adb50[];
 extern char DAT_006b1620[];
 extern char DAT_006dace0[];
 extern char DAT_006dd500[];
@@ -68,16 +69,16 @@ void FUN_0043ecc0(void)
         return;
     case 0x1e:
         FUN_00472f60(DAT_00715090, 0);
-        if (*(unsigned char *)(DAT_006adb50 + DAT_0069c998 * 0xae) != 0) {
-            *(char *)(DAT_006adb50 + DAT_0069c998 * 0xae) = 0;
+        if (drivers[DAT_0069c998].field_30 != 0) {
+            drivers[DAT_0069c998].field_30 = 0;
         }
         else {
-            *(char *)(DAT_006adb50 + DAT_0069c998 * 0xae) = 1;
+            drivers[DAT_0069c998].field_30 = 1;
         }
         FUN_00406830(DAT_00715090, 1);
         return;
     case 1:
-        memcpy((int)(DAT_006adb20 + DAT_0069c998 * 0xae), DAT_00713cf0, 0xae);
+        memcpy((int)(&drivers[DAT_0069c998]), DAT_00713cf0, 0xae);
         strcpy(FUN_004087b0(DAT_0069c998), (int)DAT_0069c860);
         FUN_00406e20(4);
         FUN_00449390();
@@ -101,12 +102,12 @@ void FUN_0043ecc0(void)
         }
         return;
     case 0x1b:
-        strcpy((int)(DAT_006b1620 + *(char *)(DAT_006adb20 + DAT_0069c998 * 0xae) * 0x15), (int)(DAT_006dd500 + 0x546));
+        strcpy((int)(DAT_006b1620 + (char)drivers[DAT_0069c998].id * 0x15), (int)(DAT_006dd500 + 0x546));
         return;
     case 0x1d:
-        *(char *)(DAT_006adb2a + DAT_0069c998 * 0xae) = atoi((int)(DAT_006dd500 + 0x5aa));
-        *(char *)(DAT_006adb2a + DAT_0069c998 * 0xae) = (*(unsigned char *)(DAT_006adb2a + DAT_0069c998 * 0xae) < 0x2d ? *(unsigned char *)(DAT_006adb2a + DAT_0069c998 * 0xae) : 0x2d) > 0x12 ? (*(unsigned char *)(DAT_006adb2a + DAT_0069c998 * 0xae) < 0x2d ? *(unsigned char *)(DAT_006adb2a + DAT_0069c998 * 0xae) : 0x2d) : 0x12;
-        sprintf((int)(DAT_006dd500 + 0x5aa), (int)DAT_007170fc, *(unsigned char *)(DAT_006adb2a + DAT_0069c998 * 0xae));
+        drivers[DAT_0069c998].age = atoi((int)(DAT_006dd500 + 0x5aa));
+        drivers[DAT_0069c998].age = (drivers[DAT_0069c998].age < 0x2d ? drivers[DAT_0069c998].age : 0x2d) > 0x12 ? (drivers[DAT_0069c998].age < 0x2d ? drivers[DAT_0069c998].age : 0x2d) : 0x12;
+        sprintf((int)(DAT_006dd500 + 0x5aa), (int)DAT_007170fc, drivers[DAT_0069c998].age);
         FUN_00406830(0x1d, 0);
         return;
     case 0x1f:

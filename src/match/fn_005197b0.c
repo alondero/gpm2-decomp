@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005197b0.
 
+#include "car.h"
+#include "team.h"
+
 extern int DAT_00638ba8;
 extern char DAT_00651250[];
 extern char DAT_00651252[];
@@ -69,7 +72,7 @@ void FUN_005197b0(void)
     local_190_l = 0;
     for (local_234_m = 0; local_234_m < 0x27; local_234_m++) {
         *(int *)(local_22c_k + local_234_m * 4) = local_234_m;
-        if (!((local_240_m = *(unsigned char *)(local_234_m * 0x606 + DAT_00638ba8 + 0x514) == 5 || *(unsigned char *)(local_234_m * 0x606 + DAT_00638ba8 + 0x514) == 0x19 ? 1 : 0) != 0)) {
+        if (!((local_240_m = cars[local_234_m].status == 5 || cars[local_234_m].status == 0x19 ? 1 : 0) != 0)) {
             *(int *)(local_188_l + local_234_m * 4) = -3;
             *(int *)((char *)&local_a0_i + local_234_m * 4) = -3;
         }
@@ -163,13 +166,13 @@ void FUN_005197b0(void)
         local_18c_k = local_26c_l + 0x98;
         local_238_m = *(int *)(local_22c_k + local_234_m * 4);
         DAT_006dd4f8 = 0xb;
-        if (*(unsigned char *)(DAT_0069eb3b + *(short *)(DAT_00651252 + local_238_m * 0xe) * 0xe78) == 1) {
+        if (teams[*(short *)(DAT_00651252 + local_238_m * 0xe)].control == 1) {
             DAT_006dd4f8 = 0xdc;
         }
         sprintf((int)local_d4_i, (int)DAT_0071c200, local_234_m + 1);
         FUN_004039a0((int)local_d4_i, local_ec_c, local_18c_k, 0);
         FUN_004039a0(FUN_004087b0(*(short *)(DAT_00651250 + local_238_m * 0xe)), local_ec_c + 0x16, local_18c_k, 0);
-        FUN_004039a0((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + *(short *)(DAT_00651252 + local_238_m * 0xe) * 0xe78) * 0x14), local_ec_c + 0x87, local_18c_k, 0);
+        FUN_004039a0((int)(DAT_0069e0f0 + teams[*(short *)(DAT_00651252 + local_238_m * 0xe)].name * 0x14), local_ec_c + 0x87, local_18c_k, 0);
         if (local_234_m == 0) {
             sprintf((int)local_d4_i, (int)DAT_0071c208, *(short *)(DAT_00651256 + local_238_m * 0xe), *(short *)(DAT_00651258 + local_238_m * 0xe), *(short *)(DAT_0065125a + local_238_m * 0xe), *(short *)(DAT_0065125c + local_238_m * 0xe));
             local_d8_i = *(short *)(DAT_0065125a + ((&local_238_m)[0] + 0) * 0xe) * 0x64 + *(short *)(DAT_00651258 + ((&local_238_m)[0] + 0) * 0xe) * 0x1770 + *(short *)(DAT_00651256 + local_238_m * 0xe) * 0x57e40 + *(short *)(DAT_0065125c + local_238_m * 0xe) / 0x64;

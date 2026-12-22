@@ -1,11 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043fad0.
 
+#include "driver.h"
+
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
-extern unsigned char DAT_006adb4c;
 extern unsigned char DAT_006dd500;
 extern unsigned int DAT_00713cf0;
 extern unsigned int DAT_00715090;
@@ -29,18 +27,18 @@ void FUN_0043fad0(void)
             s.lVar1 = atol(&DAT_006dd500 + (s.local_c + 2) * 50);
             switch (s.local_c) {
             case 0:
-                *(long *)(&DAT_006adb24 + DAT_0069c998 * 0xae) = s.lVar1;
-                *(unsigned int *)(&DAT_006adb4c + DAT_0069c998 * 0xae) =
-                    *(unsigned int *)(&DAT_006adb24 + DAT_0069c998 * 0xae);
-                *(unsigned int *)(DAT_00713cf0 + 0x2c) = *(unsigned int *)(&DAT_006adb4c + DAT_0069c998 * 0xae);
-                *(unsigned int *)(DAT_00713cf0 + 4) = *(unsigned int *)(&DAT_006adb24 + DAT_0069c998 * 0xae);
+                drivers[DAT_0069c998].salary = s.lVar1;
+                drivers[DAT_0069c998].field_2c =
+                    drivers[DAT_0069c998].salary;
+                *(unsigned int *)(DAT_00713cf0 + 0x2c) = drivers[DAT_0069c998].field_2c;
+                *(unsigned int *)(DAT_00713cf0 + 4) = drivers[DAT_0069c998].salary;
                 break;
             case 1:
-                *(long *)(&DAT_006adb38 + DAT_0069c998 * 0xae) = s.lVar1;
+                drivers[DAT_0069c998].race_bonus = s.lVar1;
                 *(long *)(DAT_00713cf0 + 0x18) = s.lVar1;
                 break;
             case 2:
-                *(long *)(&DAT_006adb3c + DAT_0069c998 * 0xae) = s.lVar1;
+                drivers[DAT_0069c998].championship_bonus = s.lVar1;
                 *(long *)(DAT_00713cf0 + 0x1c) = s.lVar1;
                 break;
             }

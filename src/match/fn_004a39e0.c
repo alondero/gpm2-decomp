@@ -7,8 +7,8 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "car.h"
 
-extern int DAT_00638ba8;
 extern char DAT_00638bb0;
 extern short DAT_00678a00;
 extern char DAT_00678a02;
@@ -47,21 +47,21 @@ void FUN_004a39e0(int param_1)
     }
     frame.unpack_index = frame.packed_index;
     for (; frame.row < frame.count; frame.row = frame.row + 1) {
-        frame.helper_result = FUN_004a1b80(frame.row, (int)*(short *)(frame.row * 0x606 + 0x62 + DAT_00638ba8));
+        frame.helper_result = FUN_004a1b80(frame.row, (int)cars[frame.row].lane_offset);
         *(unsigned short *)(&DAT_00638bb0 + frame.packed_index * 2) =
-            *(unsigned short *)(frame.row * 0x606 + 4 + DAT_00638ba8);
+            cars[frame.row].track_position;
         frame.packed_index = frame.packed_index + 1;
         *(unsigned short *)(&DAT_00638bb0 + frame.packed_index * 2) =
-            *(unsigned short *)(frame.row * 0x606 + DAT_00638ba8);
+            cars[frame.row].x;
         frame.packed_index = frame.packed_index + 1;
         *(unsigned short *)(&DAT_00638bb0 + frame.packed_index * 2) =
-            *(unsigned short *)(frame.row * 0x606 + 2 + DAT_00638ba8);
+            cars[frame.row].y;
         frame.packed_index = frame.packed_index + 1;
         *(unsigned short *)(&DAT_00638bb0 + frame.packed_index * 2) =
-            *(unsigned short *)(frame.row * 0x606 + 10 + DAT_00638ba8);
+            cars[frame.row].heading;
         frame.packed_index = frame.packed_index + 1;
         *(unsigned short *)(&DAT_00638bb0 + frame.packed_index * 2) =
-            *(unsigned short *)(frame.row * 0x606 + 0x62 + DAT_00638ba8);
+            cars[frame.row].lane_offset;
         frame.packed_index = frame.packed_index + 1;
     }
     strcpy(&DAT_006be700, frame.text);
@@ -74,18 +74,18 @@ void FUN_004a39e0(int param_1)
     }
     if ((param_1 == 1) || (param_1 == 3)) {
         for (frame.row = 0; frame.row < frame.count; frame.row = frame.row + 1) {
-            *(unsigned short *)(frame.row * 0x606 + 4 + DAT_00638ba8) =
+            cars[frame.row].track_position =
                 *(unsigned short *)(&DAT_00638bb0 + frame.unpack_index * 2);
             frame.unpack_index = frame.unpack_index + 1;
-            *(unsigned short *)(frame.row * 0x606 + DAT_00638ba8) =
-                (&DAT_00678a00)[*(short *)(frame.row * 0x606 + 4 + DAT_00638ba8)];
-            *(unsigned short *)(frame.row * 0x606 + 2 + DAT_00638ba8) =
-                *(unsigned short *)(&DAT_00678a02 + *(short *)(frame.row * 0x606 + 4 + DAT_00638ba8) * 2);
+            cars[frame.row].x =
+                (&DAT_00678a00)[cars[frame.row].track_position];
+            cars[frame.row].y =
+                *(unsigned short *)(&DAT_00678a02 + cars[frame.row].track_position * 2);
             frame.unpack_index = frame.unpack_index + 2;
-            *(unsigned short *)(frame.row * 0x606 + 10 + DAT_00638ba8) =
+            cars[frame.row].heading =
                 *(unsigned short *)(&DAT_00638bb0 + frame.unpack_index * 2);
             frame.unpack_index = frame.unpack_index + 1;
-            *(unsigned short *)(frame.row * 0x606 + 0x62 + DAT_00638ba8) =
+            cars[frame.row].lane_offset =
                 *(unsigned short *)(&DAT_00638bb0 + frame.unpack_index * 2);
             frame.unpack_index = frame.unpack_index + 1;
         }

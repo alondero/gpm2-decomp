@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00472180.
 
+#include "team.h"
+
 extern char DAT_0040bd00[];
 extern char DAT_004725b0[];
 extern char DAT_00472a20[];
@@ -69,21 +71,21 @@ void FUN_00472180(void)
     FUN_0044e0e0((int)DAT_004725b0, (int)DAT_00472a20, (int)DAT_0040bd00);
     FUN_0044e240(0, (int)DAT_00717d70, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (_f.local_1c = 0; _f.local_1c < 3; _f.local_1c++) {
-        if ((*(int *)(DAT_0069ec20 + DAT_006dc7e0 * 0xe78 + _f.local_1c * 4) & 1) != 0 && FUN_004417d0(DAT_006dc7e0, _f.local_1c) != 0) {
+        if ((teams[DAT_006dc7e0].insurance_policy[_f.local_1c] & 1) != 0 && FUN_004417d0(DAT_006dc7e0, _f.local_1c) != 0) {
             _f.local_20 = 2;
         }
         else {
             _f.local_20 = 0;
         }
         FUN_0044e240(0, (int)DAT_00717d74, _f.local_18, *(int *)((char *)&_f.local_c + _f.local_1c * 4), 1, 0, 0, _f.local_20 + 0x59, 0x8000);
-        if ((*(int *)(DAT_0069ec20 + DAT_006dc7e0 * 0xe78 + _f.local_1c * 4) & 2) != 0 && FUN_004417d0(DAT_006dc7e0, _f.local_1c) != 0) {
+        if ((teams[DAT_006dc7e0].insurance_policy[_f.local_1c] & 2) != 0 && FUN_004417d0(DAT_006dc7e0, _f.local_1c) != 0) {
             _f.local_24 = 2;
         }
         else {
             _f.local_24 = 0;
         }
         FUN_0044e240(0, (int)DAT_00717d78, _f.local_14, *(int *)((char *)&_f.local_c + _f.local_1c * 4), 1, 0, 0, _f.local_24 + 0x59, 0x8000);
-        if ((*(int *)(DAT_0069ec20 + DAT_006dc7e0 * 0xe78 + _f.local_1c * 4) & 4) != 0 && FUN_004417d0(DAT_006dc7e0, _f.local_1c) != 0) {
+        if ((teams[DAT_006dc7e0].insurance_policy[_f.local_1c] & 4) != 0 && FUN_004417d0(DAT_006dc7e0, _f.local_1c) != 0) {
             _f.local_28 = 2;
         }
         else {

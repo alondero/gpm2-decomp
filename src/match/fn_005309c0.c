@@ -7,11 +7,10 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "team.h"
 
 extern unsigned char DAT_00645dda;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
 extern unsigned short DAT_006b1ca0;
 extern unsigned short DAT_006b1ca2;
 extern unsigned char DAT_006b1ca4;
@@ -97,7 +96,7 @@ void FUN_005309c0(unsigned char *param_1)
         }
         (&DAT_006b1cb2)[fr.row * 0xd] = (unsigned short)fr.cursor[3];
         if (fr.cursor[3] == 1) {
-            if ((&DAT_0069eb3b)[(unsigned int)fr.cursor[1] * 0xe78] == 1) {
+            if (teams[(unsigned int)fr.cursor[1]].control == 1) {
                 DAT_006dd4f8 = 0xdc;
             }
             else {
@@ -109,7 +108,7 @@ void FUN_005309c0(unsigned char *param_1)
         }
         FUN_004039a0(fr.text, fr.x, fr.y, 0);
         FUN_004039a0(FUN_004087b0((unsigned int)fr.cursor[0]), fr.x + 0x16, fr.y, 0);
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[(unsigned int)fr.cursor[1] * 0xe78] * 0x14,
+        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[(unsigned int)fr.cursor[1]].name * 0x14,
             fr.x + 0x8a, fr.y, 0);
         if (*(short *)(fr.cursor + 6) == 9999) {
             strcpy(fr.text, s__________0071c7b4);

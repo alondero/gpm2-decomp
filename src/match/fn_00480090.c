@@ -1,9 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00480090.
 
+#include "car.h"
+#include "team.h"
+
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
-extern int DAT_00638ba8;
 extern short DAT_00638cf0;
 extern short DAT_00645d00;
 extern char DAT_00645fca;
@@ -20,7 +22,6 @@ extern short DAT_0067d830;
 extern short DAT_0067db2c;
 extern int DAT_0069c994;
 extern short DAT_0069eb24;
-extern char DAT_0069eb3b;
 extern unsigned char DAT_006ac4d2;
 extern short DAT_006dc7e0;
 extern short _DAT_0066de62;
@@ -97,9 +98,9 @@ void FUN_00480090(void)
         if ((frame.mode == 4) || (frame.mode == 8)) {
             DAT_0066dc37 = 1;
             for (frame.loop = 0; frame.loop < 0x27; frame.loop = frame.loop + 1) {
-                if (((unsigned char)(&DAT_0069eb3b)[*(short *)(frame.loop * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1)
-                    || ('d' < *(char *)(frame.loop * 0x606 + 0x7e + DAT_00638ba8))) {
-                    *(unsigned char *)(frame.loop * 0x606 + 0x7e + DAT_00638ba8) = 7;
+                if ((teams[cars[frame.loop].team].control == 1)
+                    || ('d' < cars[frame.loop].fuel_laps)) {
+                    cars[frame.loop].fuel_laps = 7;
                 }
                 FUN_004952d0(frame.loop);
             }

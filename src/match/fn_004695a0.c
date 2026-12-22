@@ -3,10 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern char DAT_00680f70;
 extern int DAT_0069c994;
-extern char DAT_0069f61e;
 extern char DAT_006dace0;
 extern int DAT_006dc704;
 extern short DAT_006dc7e0;
@@ -78,7 +78,7 @@ void FUN_004695a0(void)
     s.graphics = DAT_006f7344;
     for (s.index = 0; s.index < 3; s.index = s.index + 1) {
         FUN_00403460(s_redbloks_edy_00717b7c, s.index * 0x441 + DAT_00713cf0, 0x441,
-            (&DAT_0069f61e)[DAT_006dc7e0 * 0xe78 + s.index]);
+            teams[DAT_006dc7e0].car_number[s.index]);
         s.result = FUN_004417d0((int)DAT_006dc7e0, s.index);
         if (s.result != 0) {
             s.result = s.result - 1;

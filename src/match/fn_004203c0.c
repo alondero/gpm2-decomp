@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern int unused_0;
 extern int DAT_0069c994;
@@ -209,9 +210,9 @@ void FUN_004203c0(void)
         oo = (int)(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e];
         break;
     }
-    if ((oo < 0xd) && ((&DAT_0069eb3b)[oo * 0xe78] != 2)) {
+    if ((oo < 0xd) && (teams[oo].control != 2)) {
         FUN_00403460(s_compicon_edy_00715e54, ee, 0x400,
-            (&DAT_0069eb32)[oo * 0xe78]
+            teams[oo].logo
             );
         bb = 1;
     }
@@ -344,10 +345,10 @@ void FUN_004203c0(void)
             ii.slot29 = &DAT_006dace0;
             sprintf(qq, ii.slot29,
                 &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c] * 0xe78] * 0x14
+                (unsigned int)teams[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c]].name * 0x14
                 );
         }
-        else if ((&DAT_0069eb3b)[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c] * 0xe78] == 2) {
+        else if (teams[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c]].control == 2) {
             LoadStringA(DAT_006f7348, 0x1950, &DAT_006dace0, 0xff);
             ii.slot30 = &DAT_006dace0;
             sprintf(qq, ii.slot30, &DAT_0069e0f0 + 0x104);
@@ -357,7 +358,7 @@ void FUN_004203c0(void)
             ii.slot31 = &DAT_006dace0;
             sprintf(qq, ii.slot31,
                 &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c] * 0xe78] * 0x14
+                (unsigned int)teams[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c]].name * 0x14
                 );
         }
         FUN_004039a0(qq, uu + gg + 5, 0x68, 0);
@@ -379,7 +380,7 @@ void FUN_004203c0(void)
             kk + gg + 6, 0xc9, 0);
         FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006b3d42 + DAT_0069c994 * 0x4c)],
             hh + gg + 5, 0x83, 0);
-        if ((&DAT_0069f2b5)[DAT_006dc7e0 * 0xe78 + DAT_0069c994] == 3) {
+        if (teams[DAT_006dc7e0].staff_talks[0][DAT_0069c994] == 3) {
             pp = 1;
         }
         break;
@@ -412,10 +413,10 @@ void FUN_004203c0(void)
             ii.slot35 = &DAT_006dace0;
             sprintf(qq, ii.slot35,
                 &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c] * 0xe78] * 0x14
+                (unsigned int)teams[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c]].name * 0x14
                 );
         }
-        else if ((&DAT_0069eb3b)[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c] * 0xe78] == 2) {
+        else if (teams[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c]].control == 2) {
             LoadStringA(DAT_006f7348, 0x1955, &DAT_006dace0, 0xff);
             ii.slot36 = &DAT_006dace0;
             sprintf(qq, ii.slot36, &DAT_0069e0f0 + 0x104);
@@ -425,7 +426,7 @@ void FUN_004203c0(void)
             ii.slot37 = &DAT_006dace0;
             sprintf(qq, ii.slot37,
                 &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c] * 0xe78] * 0x14
+                (unsigned int)teams[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c]].name * 0x14
                 );
         }
         FUN_004039a0(qq, uu + gg + 5, 0x68, 0);
@@ -447,7 +448,7 @@ void FUN_004203c0(void)
             kk + gg + 5, 0xc9, 0);
         FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006ac4f2 + DAT_0069c994 * 0x4c)],
             hh + gg + 5, 0x83, 0);
-        if ((&DAT_0069f2f7)[DAT_006dc7e0 * 0xe78 + DAT_0069c994] == 3) {
+        if (teams[DAT_006dc7e0].staff_talks[2][DAT_0069c994] == 3) {
             pp = 1;
         }
         break;
@@ -480,10 +481,10 @@ void FUN_004203c0(void)
             ii.slot41 = &DAT_006dace0;
             sprintf(qq, ii.slot41,
                 &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c] * 0xe78] * 0x14
+                (unsigned int)teams[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c]].name * 0x14
                 );
         }
-        else if ((&DAT_0069eb3b)[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c] * 0xe78] == 2) {
+        else if (teams[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c]].control == 2) {
             LoadStringA(DAT_006f7348, 0x195a, &DAT_006dace0, 0xff);
             ii.slot42 = &DAT_006dace0;
             sprintf(qq, ii.slot42, &DAT_0069e0f0 + 0x104);
@@ -493,7 +494,7 @@ void FUN_004203c0(void)
             ii.slot43 = &DAT_006dace0;
             sprintf(qq, ii.slot43,
                 &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c] * 0xe78] * 0x14
+                (unsigned int)teams[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c]].name * 0x14
                 );
         }
         FUN_004039a0(qq, uu + gg + 5, 0x68, 0);
@@ -515,7 +516,7 @@ void FUN_004203c0(void)
             kk + gg + 5, 0xc9, 0);
         FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006ad162 + DAT_0069c994 * 0x4c)],
             hh + gg + 6, 0x83, 0);
-        if ((&DAT_0069f2d6)[DAT_006dc7e0 * 0xe78 + DAT_0069c994] == 3) {
+        if (teams[DAT_006dc7e0].staff_talks[1][DAT_0069c994] == 3) {
             pp = 1;
         }
         break;
@@ -547,10 +548,10 @@ void FUN_004203c0(void)
             ii.slot47 = &DAT_006dace0;
             sprintf(qq, ii.slot47,
                 &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e] * 0xe78] * 0x14
+                (unsigned int)teams[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e]].name * 0x14
                 );
         }
-        else if ((&DAT_0069eb3b)[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e] * 0xe78] == 2) {
+        else if (teams[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e]].control == 2) {
             LoadStringA(DAT_006f7348, 0x195f, &DAT_006dace0, 0xff);
             ii.slot48 = &DAT_006dace0;
             sprintf(qq, ii.slot48, &DAT_0069e0f0 + 0x104);
@@ -560,7 +561,7 @@ void FUN_004203c0(void)
             ii.slot49 = &DAT_006dace0;
             sprintf(qq, ii.slot49,
                 &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e] * 0xe78] * 0x14
+                (unsigned int)teams[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e]].name * 0x14
                 );
         }
         FUN_004039a0(qq, uu + gg + 5, 0x68, 0);
@@ -588,7 +589,7 @@ void FUN_004203c0(void)
         LoadStringA(DAT_006f7348, 0x1965, &DAT_006dace0, 0xff);
         ii.slot53 = &DAT_006dace0;
         FUN_004039a0(ii.slot53, 499, 0x149, 0);
-        if ((&DAT_0069f318)[DAT_006dc7e0 * 0xe78 + DAT_0069c994] == 3) {
+        if (teams[DAT_006dc7e0].staff_talks[3][DAT_0069c994] == 3) {
             pp = 1;
         }
         break;

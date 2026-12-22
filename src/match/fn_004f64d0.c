@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
-extern unsigned int DAT_00638ba8;
 extern unsigned short DAT_00645d00;
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
@@ -32,7 +32,7 @@ void FUN_004f64d0(void)
             if (iVar1 >= 39) {
                 iVar1 = 0;
             }
-            if (*(unsigned char *)(iVar1 * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37) {
+            if (cars[iVar1].status == DAT_0066dc37) {
                 break;
             }
         } while (local_c != iVar1);
@@ -52,7 +52,7 @@ void FUN_004f64d0(void)
             if (iVar2 <= 0) {
                 iVar1 = 0x26;
             }
-            if (*(unsigned char *)(iVar1 * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37) {
+            if (cars[iVar1].status == DAT_0066dc37) {
                 break;
             }
         } while (local_c != iVar1);

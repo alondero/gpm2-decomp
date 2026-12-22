@@ -5,9 +5,8 @@
 #define rand rand_hidden
 #include <windows.h>
 #undef rand
+#include "team.h"
 
-extern unsigned char DAT_0069eb50;
-extern unsigned char DAT_0069f624;
 int rand();
 
 unsigned int FUN_00463ea0(int param_1)
@@ -47,8 +46,8 @@ unsigned int FUN_00463ea0(int param_1)
     f.a[0x1c] = 0x50;
     f.a[0x1d] = 0x5a;
     f.a[0x1e] = 100;
-    f.group = (unsigned int)(&DAT_0069eb50)[param_1 * 0xe78];
-    f.a[0] = (unsigned int)*(unsigned short *)(&DAT_0069f624 + param_1 * 0xe78);
+    f.group = (unsigned int)teams[param_1].security_adviser;
+    f.a[0] = (unsigned int)teams[param_1].offences;
     if (f.a[0] == 0) {
         return 0;
     }

@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
+#include "team.h"
 
-extern unsigned int DAT_00638ba8;
 extern unsigned short DAT_0066e508;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006f7348;
@@ -49,15 +49,14 @@ row_loop_test:
         {
             f.y = f.y + 0xf;
             f.car = FUN_004a0a20(f.row);
-            FUN_004039a0(FUN_004087b0((int)*(short *)(f.car * 0x606 + 0x22 + DAT_00638ba8)), 0x2e, f.y, 0);
+            FUN_004039a0(FUN_004087b0((int)cars[f.car].driver), 0x2e, f.y, 0);
             LoadStringA(DAT_006f7348, 0x1c02, &DAT_006dace0, 0xff);
             f.first_measure = (int)&DAT_006dace0;
             LoadStringA(DAT_006f7348, 0x1c02, &DAT_006dace0, 0xff);
             f.first_output = (int)&DAT_006dace0;
             FUN_004039a0(f.first_output, 0x11c - FUN_00407d40(f.first_measure, 0), f.y, 0);
             FUN_004039a0(&DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)
-                [*(short *)(f.car * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] * 0x14, 0x9f,
+                (unsigned int)teams[cars[f.car].team].name * 0x14, 0x9f,
                 f.y, 0);
             if (f.row != 0) {
                 LoadStringA(DAT_006f7348, 0x1c03, &DAT_006dace0, 0xff);

@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dc5f0.
 
+#include "team.h"
+
 extern char DAT_005beb92[];
 extern char DAT_005beb96[];
 extern char DAT_005beb9a[];
 extern char DAT_005beb9e[];
 extern char DAT_005beba2[];
 extern int DAT_0069c99c;
-extern char DAT_0069eb31[];
-extern char DAT_0069f4f8[];
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
 extern char DAT_006e8a00[];
@@ -56,7 +56,7 @@ void FUN_004dc5f0(int param_1)
     _f.local_cc = 0x7c;
     LoadStringA(DAT_006f7348, 0xfe8, (int)DAT_006dace0, 0xff);
     _f.local_f4 = (int)DAT_006dace0;
-    sprintf((int)_f.local_c8, _f.local_f4, FUN_00477ad0(*(int *)(DAT_0071d168 + *(unsigned char *)(DAT_0069eb31 + param_1 * 0xe78) * 4), (int)_f.local_f0));
+    sprintf((int)_f.local_c8, _f.local_f4, FUN_00477ad0(*(int *)(DAT_0071d168 + teams[param_1].manager * 4), (int)_f.local_f0));
     FUN_004039a0((int)_f.local_c8, 0x78, _f.local_cc, 0);
     _f.local_cc += 0x10;
     switch (((int (*)[735])(DAT_005beb92 + DAT_0069c99c * 0x2a))[param_1][0]) {
@@ -64,7 +64,7 @@ void FUN_004dc5f0(int param_1)
         LoadStringA(DAT_006f7348, 0x229e, (int)DAT_006dace0, 0xff);
         _f.local_f8 = (int)DAT_006dace0;
         FUN_004039a0(_f.local_f8, 0x78, 0x64, 0);
-        if ((unsigned int)*(int *)(DAT_0069f4f8 + param_1 * 0xe78) < 0x20) {
+        if ((unsigned int)teams[param_1].loan_races_left < 0x20) {
             LoadStringA(DAT_006f7348, 0x229f, (int)DAT_006dace0, 0xff);
             _f.local_fc = (int)DAT_006dace0;
             sprintf((int)_f.local_c8, _f.local_fc, FUN_004a63f0((int)DAT_0071a8a0, ((int (*)[735])(DAT_005beb96 + DAT_0069c99c * 0x2a))[param_1][0]));
@@ -94,7 +94,7 @@ void FUN_004dc5f0(int param_1)
         LoadStringA(DAT_006f7348, 0x22a3, (int)DAT_006dace0, 0xff);
         _f.local_10c = (int)DAT_006dace0;
         FUN_004039a0(_f.local_10c, 0x78, 0x64, 0);
-        if ((unsigned int)*(int *)(DAT_0069f4f8 + param_1 * 0xe78) > 0) {
+        if ((unsigned int)teams[param_1].loan_races_left > 0) {
             LoadStringA(DAT_006f7348, 0x22a4, (int)DAT_006dace0, 0xff);
             _f.local_110 = (int)DAT_006dace0;
             sprintf((int)_f.local_c8, _f.local_110, FUN_004a63f0((int)DAT_0071a8b0, ((int (*)[735])(DAT_005beb96 + DAT_0069c99c * 0x2a))[param_1][0]));

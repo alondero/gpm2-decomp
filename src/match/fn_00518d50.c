@@ -1,16 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00518d50.
 
+#include "team.h"
+
 extern unsigned char DAT_006b3d28;
 extern short DAT_0066d250;
 extern short DAT_006dc7e0;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern short DAT_00645d02;
-extern unsigned char DAT_0069f966[];
-extern unsigned char DAT_0069ec0c[];
-extern unsigned char DAT_0069ec0d[];
-extern unsigned char DAT_0069ec0e[];
 void FUN_004a7780();
 void FUN_0051fad0();
 void FUN_00480000();
@@ -50,10 +48,10 @@ void FUN_00518d50(int param_1, int param_2)
             return;
         }
         DAT_006ac440 = DAT_0066d110;
-        *(short *)(DAT_0069f966 + DAT_006dc7e0 * 3704) = 0;
-        DAT_0069ec0c[DAT_006dc7e0 * 3704] = 0;
-        DAT_0069ec0d[DAT_006dc7e0 * 3704] = 3;
-        DAT_0069ec0e[DAT_006dc7e0 * 3704]++;
+        teams[DAT_006dc7e0].test_count = 0;
+        teams[DAT_006dc7e0].training_area = 0;
+        teams[DAT_006dc7e0].field_0dd = 3;
+        teams[DAT_006dc7e0].tests_today++;
         FUN_0046ef50(DAT_006dc7e0, param_2);
         DAT_00645d02 = 7;
         FUN_00465780(4);

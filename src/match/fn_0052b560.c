@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052b560.
 
+#include "team.h"
+
 extern signed char DAT_0069f621[];
 extern int DAT_0069c994;
 extern int DAT_0069c998;
@@ -32,7 +34,7 @@ void FUN_0052b560(void)
     FUN_00405b30(gg, 0x1e2, 0x170, 0, (int)FUN_0052b6b0, (int)FUN_0052b7e0);
     FUN_00405c90(2);
     for (pp = 0; pp < 0x1a; pp++) {
-        jj = DAT_0069f621[((pp & 1) * 1) + (pp >> 1) * 3704];
+        jj = teams[pp >> 1].race_driver[pp & 1];
         if (jj >= 0) {
             if (jj == DAT_0069c994) {
                 DAT_0069c998 = DAT_00715088;

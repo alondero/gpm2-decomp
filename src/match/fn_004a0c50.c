@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a0c50.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
 extern short DAT_00638cf0;
 extern short DAT_0066d40a;
 extern unsigned char DAT_0066dc37;
@@ -27,9 +28,9 @@ void FUN_004a0c50(int param_1)
 #pragma pack(pop)
 
     _f.local_28 = 0;
-    _f.local_c = param_1 * 0x606 + DAT_00638ba8 + 0x82;
-    _f.local_2c = param_1 * 0x606 + DAT_00638ba8 + 0x19a;
-    if (DAT_0066d40a == 0 || *(unsigned char *)(param_1 * 0x606 + DAT_00638ba8 + 0x26) != DAT_0067db2c || *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x24) != DAT_00638cf0) {
+    _f.local_c = (int)cars[param_1].lap_speed;
+    _f.local_2c = (int)cars[param_1].best_speed;
+    if (DAT_0066d40a == 0 || cars[param_1].seat != DAT_0067db2c || cars[param_1].team != DAT_00638cf0) {
     }
     else {
         if (DAT_0066dc37 == 5) {
@@ -38,7 +39,7 @@ void FUN_004a0c50(int param_1)
         else {
             _f.local_8 = 0;
         }
-        if (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x1a) > _f.local_8) {
+        if (cars[param_1].laps_since_pit > _f.local_8) {
             _f.local_18 = 0x17;
             _f.local_14 = _f.local_18;
             _f.local_20 = 0x94;
@@ -55,14 +56,14 @@ void FUN_004a0c50(int param_1)
                 _f.local_24 = _f.local_1c;
             }
         }
-        _f.local_2c = param_1 * 0x606 + DAT_00638ba8 + 0x19a;
+        _f.local_2c = (int)cars[param_1].best_speed;
         _f.local_18 = 0x17;
         _f.local_14 = _f.local_18;
         _f.local_20 = 0xb6;
         _f.local_24 = _f.local_20;
-        _f.local_20 = 0xb6 - (*(unsigned char *)(param_1 * 0x606 + DAT_00638ba8 + 0x82) >> 1);
+        _f.local_20 = 0xb6 - (cars[param_1].lap_speed[0] >> 1);
         _f.local_24 = (*(unsigned char *)(_f.local_2c) - *(unsigned char *)(_f.local_c) >> 3) + 0x94;
-        for (_f.local_28 = 0; *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x80) > _f.local_28; _f.local_28++) {
+        for (_f.local_28 = 0; cars[param_1].sample_count > _f.local_28; _f.local_28++) {
             _f.local_1c = 0xb6 - (*(unsigned char *)(_f.local_c) >> 1);
             _f.local_1c = _f.local_1c < 0xaa ? _f.local_1c : 0xaa;
             _f.local_20 = _f.local_20 < 0xaa ? _f.local_20 : 0xaa;
@@ -73,12 +74,12 @@ void FUN_004a0c50(int param_1)
             _f.local_18 = _f.local_14;
             _f.local_14++;
         }
-        _f.local_c = param_1 * 0x606 + DAT_00638ba8 + 0x82;
-        _f.local_2c = param_1 * 0x606 + DAT_00638ba8 + 0x19a;
-        if (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x1a) > _f.local_8) {
+        _f.local_c = (int)cars[param_1].lap_speed;
+        _f.local_2c = (int)cars[param_1].best_speed;
+        if (cars[param_1].laps_since_pit > _f.local_8) {
             _f.local_18 = 0x17;
             _f.local_14 = _f.local_18;
-            for (_f.local_28 = 0; *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x80) > _f.local_28; _f.local_28++) {
+            for (_f.local_28 = 0; cars[param_1].sample_count > _f.local_28; _f.local_28++) {
                 _f.local_10 = *(unsigned char *)(_f.local_2c);
                 _f.local_4 = *(unsigned char *)(_f.local_c);
                 _f.local_1c = (_f.local_10 - _f.local_4) / 8 + 0x94;

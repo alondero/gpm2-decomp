@@ -6,11 +6,12 @@
 
 #include <windows.h>
 
+#include "team.h"
+
 extern short DAT_006dc7e0;
 extern char DAT_006e8ef0;
 extern int DAT_006e932c;
 extern unsigned char DAT_007153fc;
-extern int DAT_0069f4ec[];
 int FUN_00409cf0();
 int FUN_0040a840();
 int FUN_0044ac00();
@@ -48,7 +49,7 @@ int FUN_00402590(unsigned short param_1, int param_2)
         if (param_2 == 0x64) {
             GetSystemMenu((HWND)DAT_006e932c, 1);
             MessageBeep(0x10);
-            DAT_0069f4ec[DAT_006dc7e0 * 926] <<= 1;
+            teams[DAT_006dc7e0].cash <<= 1;
         }
     }
     if (FUN_00523440(param_2) != 0) {

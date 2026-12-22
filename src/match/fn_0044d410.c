@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d410.
 
+#include "team.h"
+
 extern unsigned char DAT_0054ccb0;
 extern int DAT_0057b2ea;
 extern unsigned char DAT_00589f00;
@@ -41,12 +43,12 @@ void FUN_0044d410(unsigned char param_1)
     } f;
 
     for (f.counter = 0; f.counter < 0xe; f.counter = f.counter + 1) {
-        (&DAT_0069eb3b)[f.counter * 0xe78] = 0;
+        teams[f.counter].control = 0;
     }
     for (f.machine = 0; (DAT_0057b2ea + 0) > f.machine; f.machine = f.machine + 1) {
         f.index = (unsigned int)(unsigned char)(&DAT_00589f21)[f.machine * 0x22];
-        (&DAT_0069f98a)[f.index * 0xe78] = (&DAT_00589f20)[f.machine * 0x22];
-        (&DAT_0069eb3b)[f.index * 0xe78] = 1;
+        teams[f.index].difficulty = (&DAT_00589f20)[f.machine * 0x22];
+        teams[f.index].control = 1;
         f.length = 200;
         f.result = (*(int (__stdcall **)(int, int, unsigned int *, unsigned int *))(*(int *)DAT_0071eaa4 + 0x54))
             (DAT_0071eaa4, *(unsigned int *)((int)&DAT_00589f1c + f.machine * 0x22),
@@ -56,7 +58,7 @@ void FUN_0044d410(unsigned char param_1)
     }
     for (f.machine = 0; (DAT_0057b2ea + 0) > f.machine; f.machine = f.machine + 1) {
         strcpy(&DAT_00589f00 + f.machine * 0x22 + 4,
-            &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[f.machine * 0xe78] * 0x14);
+            &DAT_0069e0f0 + (unsigned int)teams[f.machine].name * 0x14);
     }
     DAT_006aa753 = 2;
     DAT_006a98db = 2;

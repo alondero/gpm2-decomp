@@ -5,15 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "driver.h"
 
 extern int DAT_0069c998;
-extern unsigned char DAT_006adb40;
-extern unsigned char DAT_006adb42;
-extern unsigned char DAT_006adb44;
-extern unsigned char DAT_006adb46;
-extern unsigned char DAT_006adb48;
-extern unsigned char DAT_006adb4a;
-extern unsigned char DAT_006adb84;
 extern int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern int DAT_006e8eec;
@@ -55,25 +49,25 @@ void FUN_0043f200(void)
     for (; mm < 7; mm = mm + 1) {
         switch(mm) {
         case 0:
-            sprintf(pp, &DAT_00717100, (unsigned int)*(unsigned short *)(&DAT_006adb40 + (&DAT_0069c998)[0] * 0xae));
+            sprintf(pp, &DAT_00717100, (unsigned int)drivers[(&DAT_0069c998)[0]].races);
             break;
         case 1:
-            sprintf(pp, &DAT_00717104, (unsigned int)*(unsigned short *)(&DAT_006adb42 + DAT_0069c998 * 0xae));
+            sprintf(pp, &DAT_00717104, (unsigned int)drivers[DAT_0069c998].wins);
             break;
         case 2:
-            sprintf(pp, &DAT_00717108, (unsigned int)*(unsigned short *)(&DAT_006adb44 + DAT_0069c998 * 0xae));
+            sprintf(pp, &DAT_00717108, (unsigned int)drivers[DAT_0069c998].points);
             break;
         case 3:
-            sprintf(pp, &DAT_0071710c, (unsigned int)*(unsigned short *)(&DAT_006adb46 + DAT_0069c998 * 0xae));
+            sprintf(pp, &DAT_0071710c, (unsigned int)drivers[DAT_0069c998].poles);
             break;
         case 4:
-            sprintf(pp, &DAT_00717110, (unsigned int)*(unsigned short *)(&DAT_006adb48 + DAT_0069c998 * 0xae));
+            sprintf(pp, &DAT_00717110, (unsigned int)drivers[DAT_0069c998].fastest_laps);
             break;
         case 5:
-            sprintf(pp, &DAT_00717114, (unsigned int)*(unsigned short *)(&DAT_006adb4a + DAT_0069c998 * 0xae));
+            sprintf(pp, &DAT_00717114, (unsigned int)drivers[DAT_0069c998].points_finishes);
             break;
         case 6:
-            sprintf(pp, &DAT_00717118, (unsigned int)(unsigned char)(&DAT_006adb84)[DAT_0069c998 * 0xae]);
+            sprintf(pp, &DAT_00717118, (unsigned int)drivers[DAT_0069c998].championships);
             break;
         }
         FUN_0046f4f0(0xa5, mm * 0x19 + 0x3c, 0xf0, mm * 0x19 + 0x50, 0, 4, pp, 0);

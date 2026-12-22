@@ -7,6 +7,9 @@
 #include <windows.h>
 #undef atoi
 #undef sprintf
+#include "car.h"
+#include "chassis.h"
+#include "team.h"
 
 extern int DAT_0058a5f8;
 extern int DAT_0058a5fc;
@@ -71,9 +74,9 @@ void FUN_004fbcc0(void)
     f.durability = atoi(&DAT_00690a10 + 0x1c2);
     for (f.i = 0; f.i < 0x13; f.i = f.i + 1) {
         if (FUN_005115b0((int)DAT_006dc7e0, DAT_0058a5fc, f.i) != 0) {
-            if (*(short *)(&DAT_006b47ae + (DAT_006dc7e0 * 1) * 0x1b0 + f.i * 2 + DAT_0058a5fc * 0x90) < f.best) {
+            if (chassis[DAT_006dc7e0][DAT_0058a5fc].condition[f.i] < f.best) {
                 f.best_index = f.i;
-                f.best = *(short *)(&DAT_006b47ae + (DAT_006dc7e0 * 1) * 0x1b0 + f.i * 2 + DAT_0058a5fc * 0x90);
+                f.best = chassis[DAT_006dc7e0][DAT_0058a5fc].condition[f.i];
             }
         }
     }
@@ -125,33 +128,33 @@ void FUN_004fbcc0(void)
         *(unsigned int *)(&DAT_00692fac + f.i * 0x40) = *(unsigned int *)(&DAT_00692fac + f.i * 0x40) | 3;
     }
     FUN_0045c0a0(1);
-    if ((*(unsigned short *)(&DAT_0069f62a + f.car * 0xe78) < 300) &&
-        (*(short *)(&DAT_006b47fa + DAT_0058a5fc * 0x90 + DAT_006dc7e0 * 0x1b0) ==
-        *(short *)(&DAT_0069f628 + DAT_006dc7e0 * 0xe78))) {
-        *(short *)(&DAT_0069f62a + f.car * 0xe78) =
-            (short)(*(unsigned short *)(&DAT_0069f62a + f.car * 0xe78) + f.durability);
+    if ((teams[f.car].field_afa < 300) &&
+        (chassis[DAT_006dc7e0][DAT_0058a5fc].season_built ==
+        teams[DAT_006dc7e0].field_af8)) {
+        teams[f.car].field_afa =
+            (short)(teams[f.car].field_afa + f.durability);
     }
-    if (*(unsigned short *)(&DAT_0069f62c + f.car * 0xe78) < 100) {
-        *(short *)(&DAT_0069f62c + f.car * 0xe78) =
-            (short)(*(unsigned short *)(&DAT_0069f62c + f.car * 0xe78) + f.durability);
+    if (teams[f.car].field_afc < 100) {
+        teams[f.car].field_afc =
+            (short)(teams[f.car].field_afc + f.durability);
     }
-    (&DAT_0069ec0d)[f.car * 0xe78] = (unsigned char)f.durability;
+    teams[f.car].field_0dd = (unsigned char)f.durability;
     FUN_00475390(f.car, 0x15, f.durability * 2000);
     for (f.i = 0; f.i < 0x27; f.i = f.i + 1) {
-        *(unsigned char *)(f.i * 0x606 + 0x514 + DAT_00638ba8) = 8;
+        cars[f.i].status = 8;
     }
     FUN_004f7d80(DAT_0071b33c, DAT_00713d40);
     DAT_0066d40a = 0;
-    *(unsigned char *)(DAT_0058a5f8 * 0x606 + 0x511 + DAT_00638ba8) = 0;
-    *(unsigned char *)(DAT_0058a5f8 * 0x606 + 0x21 + DAT_00638ba8) = 0;
-    *(unsigned short *)(DAT_0058a5f8 * 0x606 + 0x1a + DAT_00638ba8) = 0xffff;
-    *(unsigned char *)(DAT_0058a5f8 * 0x606 + 0x50d + DAT_00638ba8) = 0;
-    *(unsigned char *)(DAT_0058a5f8 * 0x606 + 0x514 + DAT_00638ba8) = 0;
-    *(unsigned short *)(DAT_0058a5f8 * 0x606 + 0x7a + DAT_00638ba8) = 1;
-    *(unsigned char *)(DAT_0058a5f8 * 0x606 + 0x7e + DAT_00638ba8) = 5;
-    *(unsigned char *)(DAT_0058a5f8 * 0x606 + 0x5e + DAT_00638ba8) = 3;
-    *(unsigned char *)(DAT_0058a5f8 * 0x606 + 0x519 + DAT_00638ba8) = 0x5a;
-    *(unsigned char *)(DAT_0058a5f8 * 0x606 + 0x518 + DAT_00638ba8) = 3;
+    cars[DAT_0058a5f8].tyre_set = 0;
+    cars[DAT_0058a5f8].lap = 0;
+    cars[DAT_0058a5f8].laps_since_pit = 0xffff;
+    cars[DAT_0058a5f8].pit_wish = 0;
+    cars[DAT_0058a5f8].status = 0;
+    cars[DAT_0058a5f8].braking = 1;
+    cars[DAT_0058a5f8].fuel_laps = 5;
+    cars[DAT_0058a5f8].pit_lap[0] = 3;
+    cars[DAT_0058a5f8].tyres[0].condition = 0x5a;
+    cars[DAT_0058a5f8].tyres[0].laps = 3;
     FUN_005235a0();
     DAT_0067d82c = 0;
     DAT_00651596 = 0;

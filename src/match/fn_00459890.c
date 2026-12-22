@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "chassis.h"
 
 extern int DAT_0057b2ee;
 extern short DAT_00645d02;
@@ -10,9 +11,6 @@ extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_006b3d28;
-extern char DAT_006b4794;
-extern char DAT_006b47dc;
-extern char DAT_006b47f4;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006e574c;
@@ -102,7 +100,7 @@ void FUN_00459890(void)
         }
         else if (DAT_00645d02 == 5) {
             FUN_00532960(0, DAT_0069c994 * 3 + DAT_0069c998, 9,
-                *(unsigned short *)(&DAT_006b4794 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0), 0);
+                chassis[DAT_0069c994][DAT_0069c998].driver_aids, 0);
             FUN_005135d0((int)DAT_006dc7e0, DAT_0069c998, 0);
         }
         else if (DAT_00645d02 == 6) {
@@ -147,7 +145,7 @@ void FUN_00459890(void)
                         _f.local_28 = *(unsigned int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
                     }
                     if (FUN_0049d370(_f.local_28) != 0) {
-                        (&DAT_006b47dc)[DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0] = 0;
+                        chassis[DAT_0069c994][DAT_0069c998].field_56[6] = 0;
                     }
                     if (DAT_006e8ef0 == '\n') {
                         _f.local_2c = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
@@ -155,10 +153,10 @@ void FUN_00459890(void)
                     else {
                         _f.local_2c = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
                     }
-                    *(unsigned short *)(&DAT_006b4794 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0) =
-                        *(unsigned short *)(&DAT_006b4794 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0) ^
+                    chassis[DAT_0069c994][DAT_0069c998].driver_aids =
+                        chassis[DAT_0069c994][DAT_0069c998].driver_aids ^
                         (1 << _f.local_2c);
-                    *(unsigned short *)(&DAT_006b47f4 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0) =
+                    chassis[DAT_0069c994][DAT_0069c998].weight =
                         FUN_00459eb0(DAT_0069c994, DAT_0069c998);
                     if (DAT_006e8ef0 == '\n') {
                         _f.local_30 = *(unsigned int *)(&DAT_006e574c + DAT_00715090 * 0x40);
@@ -171,7 +169,7 @@ void FUN_00459890(void)
                 }
                 if ((DAT_0057b2ee != 0) && (DAT_00645d02 == 0)) {
                     _f.row = DAT_0069c994 * 3 + DAT_0069c998;
-                    _f.iVar2 = *(unsigned short *)(&DAT_006b4794 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0);
+                    _f.iVar2 = chassis[DAT_0069c994][DAT_0069c998].driver_aids;
                     FUN_005329d0(0, _f.row, 0xca, _f.iVar2, 0);
                 }
             }

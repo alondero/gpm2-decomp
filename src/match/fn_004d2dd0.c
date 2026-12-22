@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d2dd0.
 
+#include "team.h"
+
 extern int DAT_0069c998;
 extern char DAT_0069dc50;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
-extern char DAT_0069eb31;
 extern char DAT_006aceb0;
 extern char DAT_006b10e0;
 extern char DAT_006b1620;
@@ -73,9 +73,9 @@ void FUN_004d2dd0(unsigned int param_1)
         FUN_004039a0(s_str_0071a024, 0x122, 0x50, 0);
         FUN_004039a0(s_str_0071a02c, 0x122, 0x6e, 0);
         FUN_004039a0(s_str_0071a034, 0x122, 0x8c, 0);
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14, 0x15e, 0x50
+        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14, 0x15e, 0x50
             , 0);
-        FUN_004039a0((&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[DAT_006dc7e0 * 0xe78]],
+        FUN_004039a0((&PTR_s_Flavio_Briatore_0071d168)[teams[DAT_006dc7e0].manager],
             0x15e, 0x6e, 0);
         FUN_004039a0(s_Please_enter_your_password__0071a03c, 0x96, 0xd7, 0);
         break;
@@ -124,7 +124,7 @@ void FUN_004d2dd0(unsigned int param_1)
         case 0:
             FUN_004039a0(s_OPTION_13___TEAM_DATA_0071a15c, 0xfa, 0x23, 0);
             for (; local_8 < 0x10; local_8 = local_8 + 1) {
-                FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[local_8 * 0xe78] * 0x14, 100,
+                FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[local_8].name * 0x14, 100,
                     local_8 * 0xf + 0x3c, 0);
             }
             break;

@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern int DAT_0069c998;
 extern unsigned char DAT_0069cf0c;
@@ -15,12 +16,6 @@ extern char DAT_0069df01;
 extern char DAT_0069e0f0;
 extern char DAT_0069e890;
 extern short DAT_0069eb24;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb32;
-extern unsigned char DAT_0069eb35[];
-extern unsigned char DAT_0069eb37;
-extern unsigned char DAT_0069eb38[];
-extern unsigned char DAT_0069eb3b;
 extern char DAT_006b60d0;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -70,13 +65,13 @@ void FUN_00451a80(int param_1)
     FUN_004432a0((int)(char)(&DAT_0069defc)[DAT_006e8b04 * 0x20], frame.x, 0xb9, 0x28, 0);
     frame.count = 0;
     for (frame.driverloop = 0; frame.driverloop < 0xd; frame.driverloop = frame.driverloop + 1) {
-        if (((unsigned char)DAT_0069eb35[frame.driverloop * 0xe78] == DAT_006e8b04) &&
-            ((unsigned char)(&DAT_0069eb3b)[frame.driverloop * 0xe78] != 2)) {
+        if ((teams[frame.driverloop].engine == DAT_006e8b04) &&
+            (teams[frame.driverloop].control != 2)) {
             if (frame.driverloop != ((&DAT_0069c998)[0] + 0)) {
                 frame.count = frame.count + 1;
                 frame.tempy = frame.icons;
                 frame.icons = frame.icons + 1;
-                FUN_004433b0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[frame.driverloop * 0xe78] * 0x14, 0x11d,
+                FUN_004433b0(&DAT_0069e0f0 + (unsigned int)teams[frame.driverloop].name * 0x14, 0x11d,
                     frame.tempy * 0xf + 0x69, 100, 0);
             }
         }
@@ -90,33 +85,33 @@ void FUN_00451a80(int param_1)
     FUN_00477ad0(&DAT_006b60d0 + (char)(&DAT_0069defd)[DAT_006e8b04 * 0x20] * 0x14, frame.filename);
     if (0 <= DAT_0069c998) {
         FUN_00403460(s_compicon_edy_00717654, frame.bitmap, 0x400,
-            (&DAT_0069eb32)[DAT_0069c998 * 0xe78]);
-        if ((&DAT_0069eb3b)[DAT_0069c998 * 0xe78] != 2) {
+            teams[DAT_0069c998].logo);
+        if (teams[DAT_0069c998].control != 2) {
             DAT_006dd4f8 = 10;
             DAT_006dd4f8 = 0xe0;
         }
-        if (FUN_00452350(DAT_0069eb35[DAT_0069c998 * 0xe78]) != 0) {
+        if (FUN_00452350(teams[DAT_0069c998].engine) != 0) {
             FUN_00477ad0(&DAT_006b60d0 +
-                (char)(&DAT_0069defd)[(unsigned int)(unsigned char)DAT_0069eb35[DAT_0069c998 * 0xe78] * 0x20] *
+                (char)(&DAT_0069defd)[(unsigned int)teams[DAT_0069c998].engine * 0x20] *
                 0x14, frame.filename);
         }
     }
     FUN_0049d850(0x1e, 0x148, 200, 0x3c);
-    if ((unsigned char)DAT_0069eb35[DAT_006dc7e0 * 0xe78] == DAT_006e8b04) {
+    if (teams[DAT_006dc7e0].engine == DAT_006e8b04) {
         frame.value = (unsigned int)DAT_0069cf0c - (int)DAT_0069eb24;
-        if ((unsigned int)(unsigned char)DAT_0069eb38[DAT_006dc7e0 * 0xe78 - 3] ==
-            (unsigned int)(unsigned char)DAT_0069eb38[DAT_006dc7e0 * 0xe78]) {
-            if (DAT_0069eb38[DAT_006dc7e0 * 0xe78] != '') {
-                frame.value = frame.value + ((unsigned char)(&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] - 1) * 0x10;
+        if ((unsigned int)teams[DAT_006dc7e0].engine ==
+            (unsigned int)teams[DAT_006dc7e0].engine_races_left) {
+            if (teams[DAT_006dc7e0].engine_races_left != 16) {
+                frame.value = frame.value + (teams[DAT_006dc7e0].field_007 - 1) * 0x10;
             }
         }
-        if ((&DAT_0069eb37)[DAT_006dc7e0 * 0xe78] == 0) {
+        if (teams[DAT_006dc7e0].field_007 == 0) {
             FUN_004f05b0(0xffffffff,
-                &DAT_006b60d0 + (unsigned int)(unsigned char)DAT_0069eb35[DAT_006dc7e0 * 0xe78] * 0x14,
+                &DAT_006b60d0 + (unsigned int)teams[DAT_006dc7e0].engine * 0x14,
                 frame.value);
         }
         else {
-            FUN_004f05b0(0, &DAT_006b60d0 + (unsigned int)(unsigned char)DAT_0069eb35[DAT_006dc7e0 * 0xe78] * 0x14,
+            FUN_004f05b0(0, &DAT_006b60d0 + (unsigned int)teams[DAT_006dc7e0].engine * 0x14,
                 frame.value);
         }
         FUN_0044d6a0(0x1e, 0x148, 200, 0x3c);

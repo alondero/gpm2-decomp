@@ -7,17 +7,16 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "car.h"
+#include "driver.h"
+#include "team.h"
 
 extern char DAT_00638818;
 extern char DAT_0063881a;
 extern char DAT_0063881c;
-extern int DAT_00638ba8;
 extern short DAT_0064604a;
 extern char DAT_00661140;
 extern unsigned char DAT_0066e54b;
-extern unsigned char DAT_0069eb3b;
-extern char DAT_0069f621;
-extern char DAT_006adb20;
 extern short DAT_006b1ca0;
 extern short DAT_006b1ca2;
 extern char DAT_006b1ca4;
@@ -53,63 +52,63 @@ void FUN_00528120(void)
     f.local_cc[0] = 0;
     f.local_dc = 0;
     for (; (f.local_dc < 0xe && (!f.bVar1)); f.local_dc = f.local_dc + 1) {
-        if ((&DAT_0069eb3b)[f.local_dc * 0xe78] == 1) {
+        if (teams[f.local_dc].control == 1) {
             f.local_e0 = 0;
             for (; (f.local_e0 < 3 && (!f.bVar1)); f.local_e0 = f.local_e0 + 1) {
-                f.local_d0 = (int)(char)(&DAT_0069f621)[f.local_dc * 0xe78 + f.local_e0];
+                f.local_d0 = (int)teams[f.local_dc].race_driver[f.local_e0];
                 if (0 <= f.local_d0) {
-                    if (((*(short *)(f.local_d0 * 0x606 + 0x5a8 + DAT_00638ba8) == 0) &&
-                        (*(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8) < 0x1e)) &&
-                        ((&DAT_006b1cb2)[*(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8) * 0xd] == 2)) {
+                    if (((cars[f.local_d0].field_5a8 == 0) &&
+                        (cars[f.local_d0].grid_slot < 0x1e)) &&
+                        ((&DAT_006b1cb2)[cars[f.local_d0].grid_slot * 0xd] == 2)) {
                         LoadStringA(DAT_006f7348, 0x2702, &DAT_006dace0, 0xff);
                         f.pp = (int)&DAT_006dace0;
-                        sprintf(f.local_cc, f.pp, FUN_004087b0((int)*(short *)(f.local_d0 * 0x606 + 0x22 + DAT_00638ba8)));
-                        *(unsigned short *)(f.local_d0 * 0x606 + 0x5a8 + DAT_00638ba8) = 1;
+                        sprintf(f.local_cc, f.pp, FUN_004087b0((int)cars[f.local_d0].driver));
+                        cars[f.local_d0].field_5a8 = 1;
                         f.bVar1 = 1;
                     }
-                    else if ((*(short *)(f.local_d0 * 0x606 + 0x5aa + DAT_00638ba8) <
-                        *(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8)) &&
-                        (*(short *)(f.local_d0 * 0x606 + 0x5aa + DAT_00638ba8) != 9999)) {
+                    else if ((cars[f.local_d0].field_5aa <
+                        cars[f.local_d0].grid_slot) &&
+                        (cars[f.local_d0].field_5aa != 9999)) {
                         LoadStringA(DAT_006f7348, 0x2706, &DAT_006dace0, 0xff);
                         f.mm = (int)&DAT_006dace0;
-                        sprintf(f.local_cc, f.mm, FUN_004087b0((int)*(short *)(f.local_d0 * 0x606 + 0x22 + DAT_00638ba8)));
+                        sprintf(f.local_cc, f.mm, FUN_004087b0((int)cars[f.local_d0].driver));
                         f.bVar1 = 1;
                     }
-                    else if ((*(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8) <
-                        *(short *)(f.local_d0 * 0x606 + 0x5aa + DAT_00638ba8)) &&
-                        (*(short *)(f.local_d0 * 0x606 + 0x5aa + DAT_00638ba8) != 9999)) {
+                    else if ((cars[f.local_d0].grid_slot <
+                        cars[f.local_d0].field_5aa) &&
+                        (cars[f.local_d0].field_5aa != 9999)) {
                         LoadStringA(DAT_006f7348, 0x2705, &DAT_006dace0, 0xff);
                         f.jj = (int)&DAT_006dace0;
-                        sprintf(f.local_cc, f.jj, FUN_004087b0((int)*(short *)(f.local_d0 * 0x606 + 0x22 + DAT_00638ba8)));
+                        sprintf(f.local_cc, f.jj, FUN_004087b0((int)cars[f.local_d0].driver));
                         f.bVar1 = 1;
                     }
                     else {
                         if ((FUN_004c3230(0, (int)*(short *)(&DAT_00638818 + f.local_d0 * 0xe),
                             (int)*(short *)(&DAT_0063881a + f.local_d0 * 0xe),
                             (int)*(short *)(&DAT_0063881c + f.local_d0 * 0xe), 0,
-                            (int)*(short *)(f.local_d0 * 0x606 + 0x5b0 + DAT_00638ba8),
-                            (int)*(short *)(f.local_d0 * 0x606 + 0x5b2 + DAT_00638ba8),
-                            (int)*(short *)(f.local_d0 * 0x606 + 0x5b4 + DAT_00638ba8)) != 0) &&
-                            (*(short *)(f.local_d0 * 0x606 + 0x5b0 + DAT_00638ba8) != 9999) &&
-                            (0 < *(unsigned char *)(f.local_d0 * 0x606 + 0x21 + DAT_00638ba8)) &&
+                            (int)cars[f.local_d0].field_5b0,
+                            (int)cars[f.local_d0].field_5b2,
+                            (int)cars[f.local_d0].field_5b4) != 0) &&
+                            (cars[f.local_d0].field_5b0 != 9999) &&
+                            (0 < cars[f.local_d0].lap) &&
                             ((&DAT_0066e54b)
-                            [((((unsigned int)*(unsigned char *)(f.local_d0 * 0x606 + 0x21 + DAT_00638ba8)) - 1) * 3) * 4 +
+                            [((((unsigned int)cars[f.local_d0].lap) - 1) * 3) * 4 +
                             f.local_d0 * 0x438] == 1)) {
                             LoadStringA(DAT_006f7348, 0x2704, &DAT_006dace0, 0xff);
                             f.ww = (int)&DAT_006dace0;
-                            sprintf(f.local_cc, f.ww, FUN_004087b0((int)*(short *)(f.local_d0 * 0x606 + 0x22 + DAT_00638ba8)));
+                            sprintf(f.local_cc, f.ww, FUN_004087b0((int)cars[f.local_d0].driver));
                             f.bVar1 = 1;
                         }
                     }
-                    if ((*(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8) < 0x1e) &&
-                        ((&DAT_006b1cb2)[*(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8) * 0xd] != 0)) {
-                        *(unsigned short *)(f.local_d0 * 0x606 + 0x5aa + DAT_00638ba8) =
-                            *(unsigned short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8);
-                        *(unsigned short *)(f.local_d0 * 0x606 + 0x5b0 + DAT_00638ba8) =
+                    if ((cars[f.local_d0].grid_slot < 0x1e) &&
+                        ((&DAT_006b1cb2)[cars[f.local_d0].grid_slot * 0xd] != 0)) {
+                        cars[f.local_d0].field_5aa =
+                            cars[f.local_d0].grid_slot;
+                        cars[f.local_d0].field_5b0 =
                             *(unsigned short *)(&DAT_00638818 + f.local_d0 * 0xe);
-                        *(unsigned short *)(f.local_d0 * 0x606 + 0x5b2 + DAT_00638ba8) =
+                        cars[f.local_d0].field_5b2 =
                             *(unsigned short *)(&DAT_0063881a + f.local_d0 * 0xe);
-                        *(unsigned short *)(f.local_d0 * 0x606 + 0x5b4 + DAT_00638ba8) =
+                        cars[f.local_d0].field_5b4 =
                             *(unsigned short *)(&DAT_0063881c + f.local_d0 * 0xe);
                     }
                 }
@@ -122,27 +121,25 @@ void FUN_00528120(void)
         sprintf(f.local_cc, f.gg, FUN_004087b0((int)DAT_006b1ca2));
         DAT_0064604a = DAT_006b1ca0;
         f.bVar1 = 1;
-        FUN_004b4010(0x49, 0, 9, (int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae], 0, 0, 0);
+        FUN_004b4010(0x49, 0, 9, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
     }
     for (f.local_dc = 0; (f.local_dc < 0xe && (!f.bVar1)); f.local_dc = f.local_dc + 1) {
-        if ((&DAT_0069eb3b)[f.local_dc * 0xe78] == '') {
+        if (teams[f.local_dc].control == 1) {
             f.local_e0 = 0;
             for (; (f.local_e0 < 3 && (!f.bVar1)); f.local_e0 = f.local_e0 + 1) {
-                f.local_d0 = (int)(char)(&DAT_0069f621)[f.local_dc * 0xe78 + f.local_e0];
+                f.local_d0 = (int)teams[f.local_dc].race_driver[f.local_e0];
                 if ((0 <= f.local_d0) &&
-                    ((*(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8) < 0x1e &&
-                    ((&DAT_006b1cb2)[*(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8) * 0xd] != 0)))) {
-                    for (f.local_d8 = 0; f.local_d8 < *(short *)(f.local_d0 * 0x606 + 0x502 + DAT_00638ba8);
+                    ((cars[f.local_d0].grid_slot < 0x1e &&
+                    ((&DAT_006b1cb2)[cars[f.local_d0].grid_slot * 0xd] != 0)))) {
+                    for (f.local_d8 = 0; f.local_d8 < cars[f.local_d0].grid_slot;
                         f.local_d8 = f.local_d8 + 1) {
-                        if (((&DAT_0069eb3b)[*(short *)(&DAT_006b1ca4 + f.local_d8 * 0x1a) * 0xe78] == 0) &&
-                            (*(short *)(f.local_d0 * 0x606 + (&DAT_006b1ca0)[f.local_d8 * 0xd] * 2 + 0x5b8 +
-                            DAT_00638ba8) == 0)) {
-                            *(unsigned short *)
-                                (f.local_d0 * 0x606 + (&DAT_006b1ca0)[f.local_d8 * 0xd] * 2 + 0x5b8 + DAT_00638ba8) = 1;
+                        if ((teams[*(short *)(&DAT_006b1ca4 + f.local_d8 * 0x1a)].control == 0) &&
+                            (cars[f.local_d0].field_5b8[(&DAT_006b1ca0)[f.local_d8 * 0xd]] == 0)) {
+                            cars[f.local_d0].field_5b8[(&DAT_006b1ca0)[f.local_d8 * 0xd]] = 1;
                             LoadStringA(DAT_006f7348, 0x2703, &DAT_006dace0, 0xff);
                             f.tt = (int)&DAT_006dace0;
                             sprintf(f.local_cc, f.tt, FUN_004087b0((int)(&DAT_006b1ca2)[f.local_d8 * 0xd]),
-                                FUN_004087b0((int)*(short *)(f.local_d0 * 0x606 + 0x22 + DAT_00638ba8)));
+                                FUN_004087b0((int)cars[f.local_d0].driver));
                             f.bVar1 = 1;
                         }
                     }

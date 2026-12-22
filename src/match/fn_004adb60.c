@@ -7,6 +7,8 @@
 #include <windows.h>
 #undef strcpy
 #undef strncmp
+#include "driver.h"
+#include "team.h"
 
 extern unsigned char DAT_0061b270;
 extern unsigned char DAT_0069ced0;
@@ -15,11 +17,9 @@ extern unsigned char DAT_0069dc50;
 extern unsigned char DAT_0069e0f0;
 extern unsigned char DAT_0069e890;
 extern unsigned char DAT_0069def0;
-extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_006ac4e0;
 extern unsigned char DAT_006aceb0;
 extern unsigned char DAT_006ad150;
-extern unsigned char DAT_006adb20;
 extern unsigned char DAT_006b10e0;
 extern unsigned char DAT_006b1620;
 extern unsigned char DAT_006b30e0;
@@ -89,61 +89,61 @@ unsigned int FUN_004adb60(HFILE param_1)
         frame.total = frame.total + 0x140;
         FUN_004ada40(param_1, &PTR_s_Flavio_Briatore_0071d168, 0x10);
         for (frame.loop[0] = 0; frame.loop[0] < 0xe; frame.loop[0]++) {
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78, 1);
+            _lread(param_1, &teams[frame.loop[0]], 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 1, 1);
+            _lread(param_1, &teams[frame.loop[0]].manager, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 5, 1);
+            _lread(param_1, &teams[frame.loop[0]].engine, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 2, 1);
+            _lread(param_1, &teams[frame.loop[0]].logo, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 3, 1);
+            _lread(param_1, &teams[frame.loop[0]].livery, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 4, 1);
+            _lread(param_1, &teams[frame.loop[0]].field_004, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 0x28, 1);
+            _lread(param_1, &teams[frame.loop[0]].home_circuit, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 0x29, 1);
+            _lread(param_1, &teams[frame.loop[0]].home_country, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 0xb, 1);
+            _lread(param_1, &teams[frame.loop[0]].control, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069eb30 + frame.loop[0] * 0xe78 + 0xaee, 3);
+            _lread(param_1, teams[frame.loop[0]].car_number, 3);
             frame.total = frame.total + 3;
         }
         for (frame.loop[0] = 0; frame.loop[0] < 0x4e; frame.loop[0]++) {
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0xb, 0xc);
+            _lread(param_1, &drivers[frame.loop[0]].character, 0xc);
             frame.total = frame.total + 0xc;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae, 1);
+            _lread(param_1, &drivers[frame.loop[0]], 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 1, 1);
+            _lread(param_1, &drivers[frame.loop[0]].team, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 2, 1);
+            _lread(param_1, &drivers[frame.loop[0]].seat, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0xa, 1);
+            _lread(param_1, &drivers[frame.loop[0]].age, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x30, 1);
+            _lread(param_1, &drivers[frame.loop[0]].field_30, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x2c, 4);
+            _lread(param_1, &drivers[frame.loop[0]].field_2c, 4);
             frame.total = frame.total + 4;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 4, 4);
+            _lread(param_1, &drivers[frame.loop[0]].salary, 4);
             frame.total = frame.total + 4;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x18, 4);
+            _lread(param_1, &drivers[frame.loop[0]].race_bonus, 4);
             frame.total = frame.total + 4;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x1c, 4);
+            _lread(param_1, &drivers[frame.loop[0]].championship_bonus, 4);
             frame.total = frame.total + 4;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x20, 2);
+            _lread(param_1, &drivers[frame.loop[0]].races, 2);
             frame.total = frame.total + 2;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x22, 2);
+            _lread(param_1, &drivers[frame.loop[0]].wins, 2);
             frame.total = frame.total + 2;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x24, 2);
+            _lread(param_1, &drivers[frame.loop[0]].points, 2);
             frame.total = frame.total + 2;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x26, 2);
+            _lread(param_1, &drivers[frame.loop[0]].poles, 2);
             frame.total = frame.total + 2;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x28, 2);
+            _lread(param_1, &drivers[frame.loop[0]].fastest_laps, 2);
             frame.total = frame.total + 2;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x2a, 2);
+            _lread(param_1, &drivers[frame.loop[0]].points_finishes, 2);
             frame.total = frame.total + 2;
-            _lread(param_1, &DAT_006adb20 + frame.loop[0] * 0xae + 0x64, 1);
+            _lread(param_1, &drivers[frame.loop[0]].championships, 1);
             frame.total = frame.total + 1;
         }
         frame.limit = 0x10;

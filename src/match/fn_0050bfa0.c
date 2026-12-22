@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050bfa0.
 
+#include "driver.h"
+
 extern char DAT_006ac4f2;
 extern char DAT_006ad162;
-extern char DAT_006adb36;
 extern char DAT_006b3d42;
 extern short DAT_006dc7e0;
 int FUN_00441650(int param_1);
@@ -31,16 +32,16 @@ void FUN_0050bfa0(void)
             (*(short *)(&DAT_006ac4f2 + iVar1 * 0x4c))++;
         }
         iVar1 = FUN_004417d0((int)DAT_006dc7e0, 0) - 1;
-        if ((char)(&DAT_006adb36)[iVar1 * 0xae] < 4) {
-            (&DAT_006adb36)[iVar1 * 0xae]++;
+        if ((char)drivers[iVar1].morale < 4) {
+            drivers[iVar1].morale++;
         }
         iVar1 = FUN_004417d0((int)DAT_006dc7e0, 1) - 1;
-        if ((char)(&DAT_006adb36)[iVar1 * 0xae] < 4) {
-            (&DAT_006adb36)[iVar1 * 0xae]++;
+        if ((char)drivers[iVar1].morale < 4) {
+            drivers[iVar1].morale++;
         }
         iVar1 = FUN_004417d0((int)DAT_006dc7e0, 2) - 1;
-        if ((iVar1 >= 0) && ((char)(&DAT_006adb36)[iVar1 * 0xae] < 4)) {
-            (&DAT_006adb36)[iVar1 * 0xae]++;
+        if ((iVar1 >= 0) && ((char)drivers[iVar1].morale < 4)) {
+            drivers[iVar1].morale++;
         }
     }
 }

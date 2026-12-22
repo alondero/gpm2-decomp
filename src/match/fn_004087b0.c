@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004087b0.
 
-extern char DAT_006adb20[];
+#include "driver.h"
+
 extern char DAT_006b1620[];
 extern char DAT_006b3940[];
 
@@ -14,7 +15,7 @@ int FUN_004087b0(int param_1)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = *(char *)(DAT_006adb20 + param_1 * 0xae);
+    _f.local_4 = drivers[param_1].id;
     if (_f.local_4 < 0) {
         _f.local_4 = -_f.local_4;
         _f.local_4--;

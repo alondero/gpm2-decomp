@@ -5,12 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern int DAT_0069c994;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f2a6;
 extern int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern char DAT_006dd4f8;
@@ -39,9 +37,9 @@ void FUN_0045ee00(unsigned int param_1, int param_2)
     else {
         DAT_006dd4f8 = 11;
     }
-    FUN_00406de0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[iVar1 * 0xe78] * 0x14, 0x14,
+    FUN_00406de0(&DAT_0069e0f0 + (unsigned int)teams[iVar1].name * 0x14, 0x14,
         param_1 * 0x12 + 0x32, 0, (int)DAT_006dd4f8);
-    if ((&DAT_0069eb3b)[iVar1 * 0xe78] == 2) {
+    if (teams[iVar1].control == 2) {
         LoadStringA(DAT_006f7348, 0x17a5, &DAT_006dace0, 0xff);
         ff = (int)&DAT_006dace0;
         sprintf(local_2c, ff);
@@ -49,7 +47,7 @@ void FUN_0045ee00(unsigned int param_1, int param_2)
     else {
         LoadStringA(DAT_006f7348, 0x1ac4, &DAT_006dace0, 0xff);
         ss = (int)&DAT_006dace0;
-        sprintf(local_2c, ss, (unsigned char)(&DAT_0069f2a6)[iVar1 * 0xe78] + 1);
+        sprintf(local_2c, ss, teams[iVar1].position + 1);
     }
     FUN_00406de0(local_2c, 0xeb, param_1 * 0x12 + 0x32, 0, (int)DAT_006dd4f8);
     if (param_2 != 0) {

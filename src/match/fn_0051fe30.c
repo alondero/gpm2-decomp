@@ -5,6 +5,8 @@
 #define sprintf sprintf_hidden
 #define strcpy strcpy_hidden
 #include <windows.h>
+#include "team.h"
+
 #pragma intrinsic(memset)
 #undef sprintf
 #undef strcpy
@@ -16,9 +18,6 @@ extern unsigned char DAT_0066d3e4;
 extern unsigned char DAT_0066d3e6;
 extern unsigned char DAT_0066d3e8;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069ec11;
-extern unsigned char DAT_0069ec12;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -68,7 +67,7 @@ void FUN_0051fe30(void)
     LoadStringA(DAT_006f7348, 0x2349, &DAT_006dace0, 0xff);
     f.cache2349 = (int)&DAT_006dace0;
     f.x = FUN_004039a0(f.cache2349, 0x20, f.y, 0);
-    if ((&DAT_0069ec12)[DAT_006dc7e0 * 0xe78] != 0) {
+    if (teams[DAT_006dc7e0].field_0e2 != 0) {
         LoadStringA(DAT_006f7348, 0x234a, &DAT_006dace0, 0xff);
         f.cache_driver = (int)&DAT_006dace0;
         strcpy(f.driver, f.cache_driver);
@@ -78,8 +77,8 @@ void FUN_0051fe30(void)
             LoadStringA(DAT_006f7348, f.row + 0x234b, &DAT_006dace0, 0xff);
             f.cache_bits = (int)&DAT_006dace0;
             sprintf(f.text, f.cache_bits, f.driver);
-            (&DAT_0069ec11)[DAT_006dc7e0 * 0xe78] =
-                (&DAT_0069ec11)[DAT_006dc7e0 * 0xe78] | (unsigned char)(1 << (unsigned char)f.row);
+            teams[DAT_006dc7e0].field_0e1 =
+                teams[DAT_006dc7e0].field_0e1 | (unsigned char)(1 << (unsigned char)f.row);
             if (f.count == 1) {
                 f.y = f.y + 0x10;
                 LoadStringA(DAT_006f7348, 0x2352, &DAT_006e8a00, 0xff);
@@ -107,8 +106,7 @@ void FUN_0051fe30(void)
         f.x = FUN_004039a0(&DAT_0071c2ec, f.x, f.y, 0);
         DAT_006dd4f8 = 0xdc;
         f.x = FUN_004039a0(&DAT_0069e0f0 +
-            (unsigned int)(unsigned char)(&DAT_0069eb30)
-            [(unsigned int)(unsigned char)(&DAT_0066d3e0)[f.row * 10] * 0xe78] * 0x14,
+            (unsigned int)teams[(unsigned int)(unsigned char)(&DAT_0066d3e0)[f.row * 10]].name * 0x14,
             f.x, f.y, 0);
         f.y = f.y + 0x10;
         LoadStringA(DAT_006f7348, 0x2355, &DAT_006dace0, 0xff);

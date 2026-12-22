@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a10c0.
 
+#include "car.h"
+
 extern int DAT_00638ba8;
 extern short DAT_00645d00;
 extern short DAT_0066d40a;
@@ -27,9 +29,9 @@ void FUN_004a10c0(int param_1, int param_2)
     } _f;
 #pragma pack(pop)
 
-    _f.local_14 = param_1 * 0x606 + DAT_00638ba8 + 0x80;
-    _f.local_8 = *(short *)(_f.local_14) + param_1 * 0x606 + DAT_00638ba8 + 0x82;
-    _f.local_20 = *(short *)(_f.local_14) + param_1 * 0x606 + DAT_00638ba8 + 0x19a;
+    _f.local_14 = (int)&cars[param_1].sample_count;
+    _f.local_8 = (int)&cars[param_1].lap_speed[*(short *)(_f.local_14)];
+    _f.local_20 = (int)&cars[param_1].best_speed[*(short *)(_f.local_14)];
     if (*(short *)(_f.local_14) >= 0xdc) {
     }
     else {
@@ -47,8 +49,8 @@ void FUN_004a10c0(int param_1, int param_2)
         if (param_2 < 0) {
             param_2 = 0;
         }
-        *(char *)(*(short *)(_f.local_14) + param_1 * 0x606 + DAT_00638ba8 + 0x82) = (char)param_2;
-        *(char *)(*(short *)(_f.local_14) + param_1 * 0x606 + DAT_00638ba8 + 0x2b2) = *(char *)(param_1 * 0x606 + DAT_00638ba8 + 0x28);
+        cars[param_1].lap_speed[*(short *)(_f.local_14)] = (char)param_2;
+        cars[param_1].lap_zone[*(short *)(_f.local_14)] = *(char *)(param_1 * 0x606 + DAT_00638ba8 + 0x28);
         if (DAT_0066d40a == 0) {
             return;
         }
@@ -69,7 +71,7 @@ void FUN_004a10c0(int param_1, int param_2)
                     _f.local_10 = _f.local_10 < 0xaa ? _f.local_10 : 0xaa;
                     FUN_00405530(_f.local_18, _f.local_1c, _f.local_18 + 1, _f.local_10, 0x19);
                     FUN_00405530(_f.local_18 + 1, _f.local_1c, _f.local_18 + 2, _f.local_10, 0x19);
-                    if (*(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x1a) > _f.local_4) {
+                    if (cars[param_1].laps_since_pit > _f.local_4) {
                         if (*(short *)(_f.local_14) != 0) {
                             _f.local_1c = (*(unsigned char *)(_f.local_20 - 1) - *(unsigned char *)(_f.local_8 - 1) >> 3) + 0x94;
                         }

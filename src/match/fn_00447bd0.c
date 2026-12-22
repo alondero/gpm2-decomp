@@ -1,13 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00447bd0.
 
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb44;
-extern unsigned char DAT_0069f2a3;
-extern unsigned char DAT_0069f970;
-extern unsigned char DAT_0069f971;
-extern unsigned char DAT_0069f972;
-extern unsigned char DAT_0069f98a;
+#include "team.h"
+
 unsigned int FUN_004f2010(int param_1, int param_2);
 
 void FUN_00447bd0(void)
@@ -15,12 +10,12 @@ void FUN_00447bd0(void)
     int local_8;
 
     for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
-        if (((&DAT_0069eb3b)[local_8 * 0xe78] == 0) || ((&DAT_0069f98a)[local_8 * 0xe78] == 0)) {
-            (&DAT_0069eb44)[local_8 * 0xe78] =
-                (char)((int)(unsigned int)(unsigned char)(&DAT_0069f2a3)[local_8 * 0xe78] >> 1);
-            (&DAT_0069f970)[local_8 * 0xe78] = 0x10;
-            (&DAT_0069f971)[local_8 * 0xe78] = (&DAT_0069f970)[local_8 * 0xe78];
-            *(unsigned int *)(&DAT_0069f972 + local_8 * 0xe78) = FUN_004f2010((&DAT_0069eb44)[local_8 * 0xe78], (&DAT_0069f970)[local_8 * 0xe78]);
+        if ((teams[local_8].control == 0) || (teams[local_8].difficulty == 0)) {
+            teams[local_8].parts_supplier =
+                (char)((int)(unsigned int)teams[local_8].quality >> 1);
+            teams[local_8].parts_races = 0x10;
+            teams[local_8].parts_races_left = teams[local_8].parts_races;
+            teams[local_8].parts_cost = FUN_004f2010(teams[local_8].parts_supplier, teams[local_8].parts_races);
         }
     }
 }

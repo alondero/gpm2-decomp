@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "chassis.h"
 
 extern short DAT_00645d02;
 extern short DAT_0069cefa;
-extern char DAT_006b47f4;
 extern char DAT_006dace0;
 extern char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -27,7 +27,7 @@ void FUN_0045a1d0(unsigned int param_1, int param_2, int param_3, int param_4, i
     char *ww;
     char *tt;
 
-    *(unsigned short *)(&DAT_006b47f4 + param_2 * 0x90 + param_1 * 0x1b0) = FUN_00459eb0(param_1, param_2);
+    chassis[param_1][param_2].weight = FUN_00459eb0(param_1, param_2);
     FUN_0049d850(param_3, param_4, 0x8f, 0x2d);
     DAT_006dd4f8 = 0xdc;
     LoadStringA(DAT_006f7348, 0x1a4a, &DAT_006dace0, 0xff);
@@ -43,7 +43,7 @@ void FUN_0045a1d0(unsigned int param_1, int param_2, int param_3, int param_4, i
     else {
         LoadStringA(DAT_006f7348, 0x385, &DAT_006dace0, 0xff);
         ww = &DAT_006dace0;
-        sprintf(pp, ww, (int)*(short *)(&DAT_006b47f4 + param_2 * 0x90 + param_1 * 0x1b0)
+        sprintf(pp, ww, (int)chassis[param_1][param_2].weight
             );
     }
     FUN_004039a0(pp, param_3 + 100, param_4 + 5, 0);

@@ -1,6 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00517340.
 
+#include "car.h"
+#include "driver.h"
+#include "team.h"
+
 extern char DAT_005181a0[];
 extern char DAT_0054df40[];
 extern int DAT_00638ba8;
@@ -74,10 +78,10 @@ int FUN_00517340(void)
         }
     } while (_f.local_4 == 1);
     if (_f.local_d8 != -1) {
-        _f.local_d0 = *(short *)(_f.local_d8 * 0x606 + DAT_00638ba8 + 0x24);
+        _f.local_d0 = cars[_f.local_d8].team;
     }
     if (_f.local_e0 != -1) {
-        _f.local_dc = *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x24);
+        _f.local_dc = cars[_f.local_e0].team;
     }
     if (FUN_00520e50() <= DAT_00647488) {
         return 0;
@@ -88,31 +92,31 @@ int FUN_00517340(void)
     switch (DAT_006510d0) {
     case 1:
     case 3:
-        sprintf((int)_f.local_cc, "flis\\%c%cpal.fli", *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41, *(unsigned char *)(DAT_0069eb33 + _f.local_d0 * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, "flis\\%c%cpal.fli", teams[_f.local_dc].livery + 0x41, teams[_f.local_d0].livery + 0x41);
         break;
     case 0xa:
-        sprintf((int)_f.local_cc, (int)DAT_0071bfec, *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41, *(unsigned char *)(DAT_0069eb33 + _f.local_d0 * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, (int)DAT_0071bfec, teams[_f.local_dc].livery + 0x41, teams[_f.local_d0].livery + 0x41);
         break;
     case 7:
-        sprintf((int)_f.local_cc, "flis\\pits%cpal.fli", *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, "flis\\pits%cpal.fli", teams[_f.local_dc].livery + 0x41);
         break;
     case 8:
-        sprintf((int)_f.local_cc, "flis\\tens%cpal.fli", *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, "flis\\tens%cpal.fli", teams[_f.local_dc].livery + 0x41);
         break;
     case 9:
-        sprintf((int)_f.local_cc, "flis\\cheq%cpal.fli", *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, "flis\\cheq%cpal.fli", teams[_f.local_dc].livery + 0x41);
         break;
     case 2:
-        sprintf((int)_f.local_cc, "flis\\spin%cpal.fli", *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, "flis\\spin%cpal.fli", teams[_f.local_dc].livery + 0x41);
         break;
     case 4:
-        sprintf((int)_f.local_cc, "flis\\engb%cpal.fli", *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, "flis\\engb%cpal.fli", teams[_f.local_dc].livery + 0x41);
         break;
     case 6:
-        sprintf((int)_f.local_cc, "flis\\crsh%cpal.fli", *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, "flis\\crsh%cpal.fli", teams[_f.local_dc].livery + 0x41);
         break;
     case 5:
-        sprintf((int)_f.local_cc, "flis\\tyre%cpal.fli", *(unsigned char *)(DAT_0069eb33 + _f.local_dc * 0xe78) + 0x41);
+        sprintf((int)_f.local_cc, "flis\\tyre%cpal.fli", teams[_f.local_dc].livery + 0x41);
         break;
     }
     if (strcmp((int)_f.local_cc, (int)DAT_0054df40) == 0) {
@@ -127,37 +131,37 @@ int FUN_00517340(void)
         case 6:
             LoadStringA(DAT_006f7348, 0x2420, (int)DAT_006dace0, 0xff);
             _f.local_210 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_210, FUN_004087b0(*(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22)), FUN_004087b0(*(short *)(_f.local_d8 * 0x606 + DAT_00638ba8 + 0x22)));
+            sprintf((int)_f.local_20c, _f.local_210, FUN_004087b0(cars[_f.local_e0].driver), FUN_004087b0(cars[_f.local_d8].driver));
             break;
         case 1:
             LoadStringA(DAT_006f7348, 0x241e, (int)DAT_006dace0, 0xff);
             _f.local_214 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_214, FUN_004087b0(*(short *)(_f.local_d8 * 0x606 + DAT_00638ba8 + 0x22)));
+            sprintf((int)_f.local_20c, _f.local_214, FUN_004087b0(cars[_f.local_d8].driver));
             break;
         case 0xa:
             LoadStringA(DAT_006f7348, 0x2424, (int)DAT_006dace0, 0xff);
             _f.local_218 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_218, FUN_004087b0(*(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22)));
+            sprintf((int)_f.local_20c, _f.local_218, FUN_004087b0(cars[_f.local_e0].driver));
             break;
         case 7:
             LoadStringA(DAT_006f7348, 0x2421, (int)DAT_006dace0, 0xff);
             _f.local_21c = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_21c, FUN_004087b0(*(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22)));
+            sprintf((int)_f.local_20c, _f.local_21c, FUN_004087b0(cars[_f.local_e0].driver));
             break;
         case 8:
             LoadStringA(DAT_006f7348, 0x2422, (int)DAT_006dace0, 0xff);
             _f.local_220 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_220, FUN_004087b0(*(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22)));
+            sprintf((int)_f.local_20c, _f.local_220, FUN_004087b0(cars[_f.local_e0].driver));
             break;
         case 9:
             LoadStringA(DAT_006f7348, 0x2423, (int)DAT_006dace0, 0xff);
             _f.local_224 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_224, FUN_004087b0(*(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22)));
+            sprintf((int)_f.local_20c, _f.local_224, FUN_004087b0(cars[_f.local_e0].driver));
             break;
         default:
             LoadStringA(DAT_006f7348, 0x241f, (int)DAT_006dace0, 0xff);
             _f.local_228 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_228, FUN_004087b0(*(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22)));
+            sprintf((int)_f.local_20c, _f.local_228, FUN_004087b0(cars[_f.local_e0].driver));
             break;
         }
         DAT_006dd4f8 = 0xb;
@@ -166,31 +170,31 @@ int FUN_00517340(void)
         WinGBitBlt(DAT_006dacd0, 0x7d, 0x15e, 0x17f, 0x14, DAT_006f7380, 0x7d, 0x15e);
         switch (DAT_006510d0) {
         case 6:
-            FUN_004b4010(0x3c, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), *(char *)(DAT_006adb20 + *(short *)(_f.local_d8 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0);
+            FUN_004b4010(0x3c, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, (char)drivers[cars[_f.local_d8].driver].id, 0, 0);
             break;
         case 1:
-            FUN_004b4010(0x37, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_d8 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+            FUN_004b4010(0x37, 1, 1, (char)drivers[cars[_f.local_d8].driver].id, 0, 0, 0);
             break;
         case 0xa:
-            FUN_004b4010(0x38, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+            FUN_004b4010(0x38, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         case 7:
-            FUN_004b4010(0x34, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), *(unsigned char *)(DAT_0069eb30 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x24) * 0xe78), 0, 0);
+            FUN_004b4010(0x34, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, teams[cars[_f.local_e0].team].name, 0, 0);
             break;
         case 8:
-            FUN_004b4010(0x35, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), *(unsigned char *)(DAT_0069eb30 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x24) * 0xe78), 0, 0);
+            FUN_004b4010(0x35, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, teams[cars[_f.local_e0].team].name, 0, 0);
             break;
         case 9:
-            FUN_004b4010(0x36, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+            FUN_004b4010(0x36, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         case 4:
-            FUN_004b4010(0x3a, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+            FUN_004b4010(0x3a, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         case 5:
-            FUN_004b4010(0x3b, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+            FUN_004b4010(0x3b, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         default:
-            FUN_004b4010(0x39, 1, 1, *(char *)(DAT_006adb20 + *(short *)(_f.local_e0 * 0x606 + DAT_00638ba8 + 0x22) * 0xae), 0, 0, 0);
+            FUN_004b4010(0x39, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         }
     }

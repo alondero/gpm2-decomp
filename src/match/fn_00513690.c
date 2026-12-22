@@ -9,18 +9,19 @@
 #undef memcpy
 #undef sprintf
 #undef strcpy
+#include "car.h"
+#include "chassis.h"
 
+extern int unused_0;
 extern unsigned int DAT_0054dfc0;
 extern unsigned int DAT_0057b2ee;
 extern unsigned short DAT_0061b262;
-extern unsigned int DAT_00638ba8;
 extern unsigned char DAT_0066dc37;
 extern unsigned short DAT_0066e508;
 extern char DAT_0067db2b;
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006b47ae;
 extern unsigned char DAT_006dace0;
 extern unsigned int DAT_006dc704;
 extern unsigned int DAT_006e932c;
@@ -98,20 +99,14 @@ void FUN_00513690(void)
     FUN_0040d760();
     DAT_006dc704 = DAT_006f7344;
     FUN_00403340(s_pitbutts_edy_0071bf1c, DAT_006dc704, 0xb9a0);
-    memcpy((void *)(DAT_00713cf0 + 0x7bc0), (void *)(DAT_0069c99c * 0x606 + DAT_00638ba8), 0x606);
+    memcpy((void *)(DAT_00713cf0 + 0x7bc0), (void *)((int)&cars[DAT_0069c99c]), 0x606);
     DAT_0071be90 = 0xffffffff;
     if ((frame.saved != 0) && ((DAT_0066e508 & 0x200) != 0)) {
         for (; frame.loop < 4; frame.loop = frame.loop + 1) {
-            if ((*(short *)(&DAT_006b47ae +
-                DAT_0069c998 * 0x90 +
-                DAT_0069c994 * 0x1b0 + (unsigned int)(unsigned char)(&DAT_0071be80)[frame.loop] * 2) < 0x19) &&
-                (*(short *)(&DAT_006b47ae +
-                DAT_0069c998 * 0x90 +
-                DAT_0069c994 * 0x1b0 + (unsigned int)(unsigned char)(&DAT_0071be80)[frame.loop] * 2) < frame.threshold)) {
+            if ((chassis[DAT_0069c994][DAT_0069c998].condition[(unsigned int)(unsigned char)(&DAT_0071be80)[frame.loop]] < 0x19) &&
+                (chassis[DAT_0069c994][DAT_0069c998].condition[(unsigned int)(unsigned char)(&DAT_0071be80)[frame.loop]] < frame.threshold)) {
                 DAT_0071be90 = frame.loop;
-                frame.threshold = *(short *)(&DAT_006b47ae +
-                    DAT_0069c998 * 0x90 +
-                    DAT_0069c994 * 0x1b0 + (unsigned int)(unsigned char)(&DAT_0071be80)[DAT_0071be90] * 2);
+                frame.threshold = chassis[DAT_0069c994][DAT_0069c998].condition[(unsigned int)(unsigned char)(&DAT_0071be80)[DAT_0071be90]];
             }
         }
     }
@@ -123,11 +118,11 @@ void FUN_00513690(void)
     if (FUN_005134f0(DAT_0069c994, DAT_0069c998) == 0) {
         FUN_00450010(DAT_0071760c - 1);
     }
-    if (*(char *)(DAT_0069c99c * 0x606 + 0x7e + DAT_00638ba8) < 0) {
+    if (cars[DAT_0069c99c].fuel_laps < 0) {
         strcpy(frame.text, &DAT_0071bf30);
     }
     else {
-        sprintf(frame.text, &DAT_0071bf34, (int)*(char *)(DAT_0069c99c * 0x606 + 0x7e + DAT_00638ba8));
+        sprintf(frame.text, &DAT_0071bf34, (int)cars[DAT_0069c99c].fuel_laps);
     }
     FUN_0046f600(0x65, 0x5f, 0x8d, 0x73, 0, 2, frame.text, 0);
     FUN_0044e240(0, &DAT_0071bf38, 0xa2, 0x5f, 2, 0, 0, 0, 8);
@@ -139,12 +134,12 @@ void FUN_00513690(void)
     frame.y = 0xab;
     for (frame.loop = 0; (int)frame.loop < 4; frame.loop = frame.loop + 1) {
         FUN_0044e240(0, &DAT_0071bf44, frame.x, frame.y, 1, 0, 0,
-            0xd - (((*(unsigned char *)(frame.loop * 1 + DAT_0069c99c * 0x606 + 0x5e + DAT_00638ba8) ==
+            0xd - (((cars[DAT_0069c99c].pit_lap[frame.loop] ==
             0xff) ? -1 : 0) & 2), 0x8000);
         sprintf(frame.text, &DAT_0071bf48,
-            (unsigned int)*(unsigned char *)(frame.loop * 1 + DAT_0069c99c * 0x606 + 0x5e + DAT_00638ba8));
+            (unsigned int)cars[DAT_0069c99c].pit_lap[frame.loop]);
         FUN_0046f600(frame.x + 0x15, frame.y, frame.x + 0x3d, frame.y + 0x12, 0, 2, frame.text, 0);
-        if (*(unsigned char *)(frame.loop * 1 + DAT_0069c99c * 0x606 + 0x5e + DAT_00638ba8) == 0xff) {
+        if (cars[DAT_0069c99c].pit_lap[frame.loop] == 0xff) {
             FUN_00450010(DAT_0071760c - 1);
         }
         frame.x = frame.x + 0x4a;
@@ -174,7 +169,7 @@ void FUN_00513690(void)
     else {
         FUN_0044e240(0, &DAT_0071bf68, 0x23a, 0x9f, 0, 0, 0, 0xd, 0);
     }
-    if (*(unsigned char *)(DAT_0069c99c * 0x606 + 0x514 + DAT_00638ba8) >= 8) {
+    if (cars[DAT_0069c99c].status >= 8) {
         for (frame.loop = 2; (int)frame.loop < DAT_0071760c; frame.loop = frame.loop + 1) {
             FUN_00450010(frame.loop);
         }

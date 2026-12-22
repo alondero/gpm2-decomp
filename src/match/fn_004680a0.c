@@ -1,13 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004680a0.
 
+#include "chassis.h"
+#include "driver.h"
+
 extern short DAT_00645d02;
 extern char DAT_00645fca;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern unsigned char DAT_006ac4d3;
-extern char DAT_006adb2c[];
-extern char DAT_006b4780[];
 extern unsigned char DAT_006ba644;
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
@@ -126,7 +127,7 @@ void FUN_004680a0(void)
     _f.local_ec = 0x84;
     _f.local_dc = 0x10;
     _f.local_d8 = _f.local_ec;
-    _f.local_100 = (int)(DAT_006b4780 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90);
+    _f.local_100 = (int)(chassis[DAT_0069c994][DAT_0069c998].part);
     FUN_0040bd30(0x5b);
     FUN_004654a0();
     if (DAT_00645d02 == 7) {
@@ -387,7 +388,7 @@ void FUN_004680a0(void)
             _f.local_e4 = 0;
             _f.local_4 = FUN_004417d0(DAT_0069c994, DAT_0069c998) - 1;
             if (_f.local_4 != -1) {
-                _f.local_f8 = *(char *)(DAT_006adb2c + _f.local_4 * 0xae);
+                _f.local_f8 = (char)drivers[_f.local_4].quickness;
                 for (_f.local_104 = 0; _f.local_104 < 4; _f.local_104++) {
                     if (*(unsigned char *)(_f.local_104 * 1 + _f.local_100 + 0x89) != FUN_004d1cb0(DAT_006ac4d3, _f.local_f8, _f.local_104)) {
                         _f.local_e4++;

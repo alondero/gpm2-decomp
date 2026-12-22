@@ -3,10 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern char DAT_00692f9c;
 extern char DAT_006b3d28;
-extern char DAT_0069eb30;
 extern int DAT_006be730;
 extern short DAT_006dc7e0;
 extern char DAT_006e574c;
@@ -24,7 +24,7 @@ void FUN_00462cf0(void)
     int pp;
     int jj;
 
-    mm = (short *)(&DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + 0x36c);
+    mm = (short *)(teams[DAT_006dc7e0].line_share);
     switch(DAT_00717610) {
     case 0:
         FUN_00409dc0(0);

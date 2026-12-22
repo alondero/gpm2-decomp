@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051fc00.
 
+#include "driver.h"
+
 extern unsigned char DAT_0066d19c;
 extern unsigned char DAT_0066d19d;
 extern unsigned short DAT_0066d19e;
@@ -9,7 +11,6 @@ extern unsigned char DAT_0066d3e2;
 extern unsigned char DAT_0066d3e4;
 extern unsigned char DAT_0066d3e6;
 extern unsigned char DAT_0066d3e8;
-extern char DAT_006adb8b;
 extern unsigned char DAT_006ba645;
 extern unsigned char DAT_0071c2e0;
 int FUN_00407550(void);
@@ -63,7 +64,7 @@ void FUN_0051fc00(void)
             *(short *)(&DAT_0066d3e8 + f.loop * 10) = (short)f.local_10;
             f.local_14 = (unsigned int)((rand() << 2) / 0x7fff == 0);
             f.local_c = FUN_004417d0((&DAT_0066d3e0)[f.loop * 10], f.local_14) - 1;
-            if ((&DAT_006adb8b)[f.local_c * 0xae] != 0) {
+            if ((char)drivers[f.local_c].field_6b != 0) {
                 f.local_c = FUN_004417d0((&DAT_0066d3e0)[f.loop * 10], 1 - f.local_14) - 1;
             }
             (&DAT_0066d3e2)[f.loop * 10] = (unsigned char)f.local_c;

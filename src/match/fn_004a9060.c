@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 #pragma pack(push, 1)
 typedef struct { unsigned char b[26]; } _copy_26;
 #pragma pack(pop)
-extern int DAT_00638ba8;
 extern char DAT_0067db30;
 extern char DAT_006b1ca8;
 extern char DAT_006b1caa;
@@ -46,9 +46,9 @@ void FUN_004a9060(void)
     }
     for (_f.local_2c = 0; _f.local_2c < 0x1a; _f.local_2c = _f.local_2c + 1) {
         for (_f.local_8 = 0; _f.local_8 < 0x27; _f.local_8 = _f.local_8 + 1) {
-            if (((*(short *)(_f.local_8 * 0x606 + 0x502 + DAT_00638ba8) == _f.local_2c) &&
+            if (((cars[_f.local_8].grid_slot == _f.local_2c) &&
                 (*(int *)(&DAT_0067db30 + _f.local_8 * 4) == 0)) &&
-                (*(unsigned char *)(_f.local_8 * 0x606 + 0x514 + DAT_00638ba8) < 8)) {
+                (cars[_f.local_8].status < 8)) {
                 *(unsigned int *)(&DAT_0067db30 + _f.local_8 * 4) = 1;
                 break;
             }
@@ -57,14 +57,14 @@ void FUN_004a9060(void)
             for (_f.local_8 = 0; _f.local_8 < 0x27; _f.local_8 = _f.local_8 + 1) {
                 if (((*(int *)(&DAT_0067db30 + _f.local_8 * 4) == 0) &&
                     FUN_0051ef20(_f.local_8) != 0) &&
-                    (*(unsigned char *)(_f.local_8 * 0x606 + 0x514 + DAT_00638ba8) < 8)) {
+                    (cars[_f.local_8].status < 8)) {
                     *(unsigned int *)(&DAT_0067db30 + _f.local_8 * 4) = 1;
                     break;
                 }
             }
         }
         if (_f.local_8 < 0x27) {
-            if (*(short *)(_f.local_8 * 0x606 + 0x4fc + DAT_00638ba8) != 9999) {
+            if (cars[_f.local_8].qualifying_minutes != 9999) {
                 if (FUN_004c32f0(0, (int)*(short *)(&DAT_006b1ca8 + _f.local_2c * 0x1a),
                     (int)*(short *)(&DAT_006b1caa + _f.local_2c * 0x1a),
                     (int)(short)(&DAT_006b1cac)[_f.local_2c * 0xd], 0, (int)_f.local_20,

@@ -1,16 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004197a0.
 
+#include "driver.h"
+#include "team.h"
+
 extern char DAT_0069f339[];
 extern char DAT_006adb20[];
-extern char DAT_006adb21[];
-extern char DAT_006adb36[];
-extern char DAT_006adb57[];
-extern char DAT_006adb5a[];
-extern char DAT_006adb7e[];
-extern char DAT_006adb7f[];
-extern char DAT_006adb84[];
-extern char DAT_006adb85[];
 extern int DAT_006b7428;
 extern short DAT_006dc7e0;
 extern int memset();
@@ -30,16 +25,16 @@ void FUN_004197a0(void)
     _f.local_4 = 0x4e;
     do {
         DAT_006b7428 = rand() * 0x1e / 0x7fff + 0x1e;
-    } while (*(unsigned char *)(DAT_006adb21 + DAT_006b7428 * 0xae) <= 0xd);
+    } while (drivers[DAT_006b7428].team <= 0xd);
     *(struct block_174 *)(DAT_006adb20 + _f.local_4 * 0xae) = *(struct block_174 *)(DAT_006adb20 + DAT_006b7428 * 0xae);
-    *(char *)(DAT_006adb57 + _f.local_4 * 0xae) = 0;
-    *(char *)(DAT_006adb21 + _f.local_4 * 0xae) = 0xe;
-    *(short *)(DAT_006adb5a + _f.local_4 * 0xae) = 0;
-    memset((int)(DAT_006adb20 + _f.local_4 * 0xae + 0x3c), -1, 0x11);
-    *(char *)(DAT_006adb7e + _f.local_4 * 0xae) = 0;
-    *(char *)(DAT_006adb7f + _f.local_4 * 0xae) = 0xff;
-    *(char *)(DAT_006adb84 + _f.local_4 * 0xae) = 0;
-    *(char *)(DAT_006adb85 + _f.local_4 * 0xae) = 0;
-    *(char *)(DAT_006adb36 + _f.local_4 * 0xae) = 0;
+    drivers[_f.local_4].season_wins = 0;
+    drivers[_f.local_4].team = 0xe;
+    drivers[_f.local_4].season_points = 0;
+    memset((int)(drivers[_f.local_4].result), -1, 0x11);
+    drivers[_f.local_4].field_5e = 0;
+    drivers[_f.local_4].field_5f = 0xff;
+    drivers[_f.local_4].championships = 0;
+    drivers[_f.local_4].field_65 = 0;
+    drivers[_f.local_4].morale = 0;
     *(char *)(DAT_0069f339 + _f.local_4 + DAT_006dc7e0 * 0xe78) = 0;
 }

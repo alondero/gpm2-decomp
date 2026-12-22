@@ -5,14 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_00692f9c;
 extern unsigned char DAT_0069c874;
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb50;
-extern unsigned char DAT_0069eb52;
-extern unsigned char DAT_0069eb54;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern signed char DAT_006dd4f8;
@@ -77,7 +74,7 @@ void FUN_004f2290(void)
     f.row = f.row + 0x18;
     for (f.loop = 0; f.loop < 5; f.loop = f.loop + 1) {
         f.value = *(unsigned int *)(&DAT_00692f9c + (f.loop + 2) * 0x40);
-        if ((unsigned char)(&DAT_0069eb50)[DAT_0069c994 * 0xe78] == f.value) {
+        if (teams[DAT_0069c994].security_adviser == f.value) {
             DAT_006dd4f8 = 'd';
         }
         else {
@@ -85,8 +82,8 @@ void FUN_004f2290(void)
         }
         FUN_00406de0((&PTR_DAT_0071ce00)[*(short *)(&DAT_006dfa4e + f.value * 0x24)], 0xc6, f.row, 0,
             DAT_006dd4f8);
-        if ((unsigned char)(&DAT_0069eb50)[DAT_006dc7e0 * 0xe78] == f.value) {
-            sprintf(f.text, &DAT_0071b2d8, *(unsigned int *)(&DAT_0069eb54 + DAT_006dc7e0 * 0xe78));
+        if (teams[DAT_006dc7e0].security_adviser == f.value) {
+            sprintf(f.text, &DAT_0071b2d8, teams[DAT_006dc7e0].security_cost);
         }
         else {
             sprintf(f.text, &DAT_0071b2dc, *(unsigned int *)(&DAT_006dfa50 + f.value * 0x24));
@@ -94,8 +91,8 @@ void FUN_004f2290(void)
         FUN_00406de0(f.text, 0x11e, f.row, 0, (int)DAT_006dd4f8);
         f.count = 0;
         for (f.count_index = 0; f.count_index < 0xd; f.count_index = f.count_index + 1) {
-            if (((&DAT_0069eb3b)[f.count_index * 0xe78] != 2) &&
-                ((unsigned char)(&DAT_0069eb50)[f.count_index * 0xe78] == f.value)) {
+            if ((teams[f.count_index].control != 2) &&
+                (teams[f.count_index].security_adviser == f.value)) {
                 f.count = f.count + 1;
             }
         }
@@ -103,7 +100,7 @@ void FUN_004f2290(void)
         FUN_00406de0(f.text, 0x16a, f.row, 0, (int)DAT_006dd4f8);
         f.row = f.row + 0x26;
     }
-    if ((&DAT_0069eb50)[DAT_0069c994 * 0xe78] == 5) {
+    if (teams[DAT_0069c994].security_adviser == 5) {
         DAT_006dd4f8 = 'd';
     }
     else {
@@ -117,15 +114,15 @@ void FUN_004f2290(void)
     FUN_00406de0(f.slot7, 0x11e, f.row, 0, (int)DAT_006dd4f8);
     f.count = 0;
     for (f.count_index = 0; f.count_index < 0xd; f.count_index = f.count_index + 1) {
-        if ((&DAT_0069eb50)[f.count_index * 0xe78] == 5) {
+        if (teams[f.count_index].security_adviser == 5) {
             f.count = f.count + 1;
         }
     }
     FUN_004037b0(f.count, 0x16a, f.row, (int)DAT_006dd4f8);
-    if ((&DAT_0069eb50)[DAT_006dc7e0 * 0xe78] != '') {
-        FUN_004f05b0((&DAT_0069eb50)[DAT_006dc7e0 * 0xe78],
-            &DAT_006dfa30 + (unsigned int)(unsigned char)(&DAT_0069eb50)[DAT_006dc7e0 * 0xe78] * 0x24,
-            (&DAT_0069eb52)[DAT_006dc7e0 * 0xe78]);
+    if (teams[DAT_006dc7e0].security_adviser != 5) {
+        FUN_004f05b0(teams[DAT_006dc7e0].security_adviser,
+            &DAT_006dfa30 + (unsigned int)teams[DAT_006dc7e0].security_adviser * 0x24,
+            teams[DAT_006dc7e0].security_races_left);
     }
     else {
         FUN_004f05b0(0xffffffff, 0, 0);

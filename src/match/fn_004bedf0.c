@@ -1,6 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bedf0.
 
+#include "chassis.h"
+#include "driver.h"
+#include "team.h"
+
 extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_0069eb50;
 extern unsigned char DAT_0069f16c;
@@ -58,13 +62,13 @@ void FUN_004bedf0(void)
         f.car = *f.cursor;
         f.cursor = f.cursor + 1;
         FUN_004c9230(f.car, f.outer);
-        *(unsigned short *)(&DAT_006b47fa + (unsigned int)f.car * 0x1b0) = (unsigned short)DAT_006adb1e;
-        *(unsigned short *)(&DAT_006b488a + (unsigned int)f.car * 0x1b0) = (unsigned short)DAT_006adb1e;
-        *(unsigned short *)(&DAT_006b491a + (unsigned int)f.car * 0x1b0) = (unsigned short)DAT_006adb1e;
+        chassis[(unsigned int)f.car][0].season_built = (unsigned short)DAT_006adb1e;
+        chassis[(unsigned int)f.car][1].season_built = (unsigned short)DAT_006adb1e;
+        chassis[(unsigned int)f.car][2].season_built = (unsigned short)DAT_006adb1e;
         FUN_00430bb0(f.car, 0);
         FUN_00430bb0(f.car, 1);
         FUN_00430bb0(f.car, 2);
-        for (f.selector = 0; f.selector < (int)(9 - (unsigned int)(unsigned char)(&DAT_0069f2a3)[(unsigned int)f.car * 0xe78]);
+        for (f.selector = 0; f.selector < (int)(9 - (unsigned int)teams[(unsigned int)f.car].quality);
             f.selector = f.selector + 1) {
             f.random_row = rand() * 0x13 / 0x7fff;
             f.position = (int)FUN_004c9950(f.car, f.random_row);
@@ -74,20 +78,20 @@ void FUN_004bedf0(void)
             }
         }
         for (f.selector = 0; f.selector < 0x4e; f.selector = f.selector + 1) {
-            if ((((&DAT_006adb21)[f.selector * 0xae] == f.car) &&
-                ((unsigned char)(&DAT_006adb22)[f.selector * 0xae] < 2)) &&
-                (0x27 < (unsigned char)(&DAT_006adb2a)[f.selector * 0xae])) {
-                f.flags[f.car] = (((&DAT_006adb22)[f.selector * 0xae] + 1) + 0) | f.flags[f.car];
+            if (((drivers[f.selector].team == f.car) &&
+                (drivers[f.selector].seat < 2)) &&
+                (0x27 < drivers[f.selector].age)) {
+                f.flags[f.car] = ((drivers[f.selector].seat + 1) + 0) | f.flags[f.car];
             }
         }
     }
     FUN_004c95b0();
     FUN_004c99d0();
     f.selector = FUN_004c3bb0(0xc);
-    if ((&DAT_0069eb3b)[f.selector * 0xe78] == 0) {
+    if (teams[f.selector].control == 0) {
         f.random_front = rand() * 0xd / 0x7fff;
         f.random_rear = rand() * 0x1c / 0x7fff;
-        if (0 < ((int)(unsigned char)(&DAT_0069eb50)[f.random_front * 0xe78] + 1) * rand() / 0x7fff) {
+        if (0 < ((int)teams[f.random_front].security_adviser + 1) * rand() / 0x7fff) {
             FUN_00464a80(f.random_front, f.selector, f.random_rear);
         }
     }

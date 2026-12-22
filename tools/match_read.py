@@ -8,6 +8,9 @@ costs nothing.
 
     python tools/match_read.py tidy       # plain C types, no unused declarations, consistent layout
     python tools/match_read.py tidy 0x4c3bb0 --show   # print one result without writing it
+    python tools/match_read.py names      # names from src/match/names.tsv instead of addresses
+    python tools/match_read.py padding    # after editing a header: make including it leave operand order alone
+    python tools/match_read.py records    # members of the tables declared in src/match/*.h instead of byte offsets
 """
 import argparse
 import re
@@ -19,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import match  # noqa: E402
+from tools import match, match_records  # noqa: E402
 
 CACHE = "obj-read"
 NOT_CODE = re.compile(r'("(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|/\*.*?\*/|//[^\n]*)', re.S)
@@ -105,8 +108,10 @@ def plain_constants(text):
         if found[2]:
             value = int(found[2], 16)
             return str(value - 256 if value > 127 else value)
+        if found[4]:
+            return str(ord(found[4]))
         return str(ESCAPES[found[3]])
-    return re.sub(r"""("(?:\\.|[^"\\\n])*")|'\\(?:x([0-9a-fA-F]{1,2})|([0abtvf]))'""",
+    return re.sub(r"""("(?:\\.|[^"\\\n])*")|'\\(?:x([0-9a-fA-F]{1,2})|([0abtvf]))'|'([\x00-\x08\x0b\x0c\x0e-\x1f])'""",
                   lambda found: found[0] if found[1] else number(found), text)
 
 
@@ -246,10 +251,175 @@ def tidy_proposals(text):
 
 
 # --------------------------------------------------------------------------
+# Records: table members instead of byte offsets
+# --------------------------------------------------------------------------
+
+def applied(text, groups, chosen):
+    """The text with groups replaced. chosen: {group index: version index}."""
+    for index in sorted(chosen, reverse=True):
+        start, end, versions = groups[index]
+        text = text[:start] + versions[chosen[index]] + text[end:]
+    return text
+
+
+def exact_texts(session, work, texts, cache):
+    """[whether each (file name, text) is EXACT]."""
+    paths = []
+    for number, (name, text) in enumerate(texts):
+        path = work / ("%s__%d.c" % (name, number))
+        path.write_text(text, encoding="utf-8", newline="\n")
+        paths.append(path)
+    if not paths:
+        return []
+    _, _, report = session.evaluate_sources(paths, cache=cache)
+    for path in paths:
+        path.unlink()
+    return [not report[path]["error"] and bool(report[path]["functions"])
+            and all(item["exact"] for item in report[path]["functions"]) for path in paths]
+
+
+def neutral_padding(session, header, log=print, limit=20, counts=range(16)):
+    """Set the padding in src/match/HEADER to the size that disturbs the fewest files."""
+    path = match.SRC / header
+    name, content = path.stem, path.read_text(encoding="utf-8")
+    headers = match_records.Headers()
+    tables = [table for table, home in headers.home.items() if home == header]
+    line = '#include "%s"\n' % header
+    texts = []
+    # Long functions hold the most expressions whose operand order can move, so they are the best witnesses.
+    for source in sorted(match.source_files(), key=lambda item: -item.stat().st_size):
+        text = source.read_text(encoding="utf-8")
+        if line in text or match_records.groups(headers, text, tables):
+            texts.append((source.stem, match_records.with_header(text, [header])))
+        if len(texts) == limit:
+            break
+    if not texts:
+        return None
+    work = match.OUT / ("read-padding-" + name)
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    trials = [(stem, text.replace(line, match_records.with_padding(content, name, count) + "\n", 1))
+              for count in counts for stem, text in texts]
+    results = exact_texts(session, work, trials, "obj-read-padding-" + name)
+    shutil.rmtree(work, ignore_errors=True)
+    shutil.rmtree(match.OUT / ("obj-read-padding-" + name), ignore_errors=True)
+    scores = [sum(results[at * len(texts):(at + 1) * len(texts)]) for at in range(len(counts))]
+    best = scores.index(max(scores))
+    path.write_text(match_records.with_padding(content, name, counts[best]), encoding="utf-8", newline="\n")
+    log("%s: %d padding declarations, %d of %d files exact" % (header, counts[best], max(scores), len(texts)))
+    return counts[best]
+
+
+def settle_headers(session, work, files, cache):
+    """Give each file that its new headers disturb the number of unused declarations that settles it."""
+    plain = {path: match_records.with_header(entry["text"], entry["headers"]) for path, entry in files.items()}
+    results = exact_texts(session, work, [(path.stem, text) for path, text in plain.items()], cache)
+    disturbed = [path for path, good in zip(plain, results) if not good]
+    trials = [(path, count) for path in disturbed for count in SHIFTS]
+    results = exact_texts(session, work, [(path.stem, shifted(plain[path], count)) for path, count in trials], cache)
+    for (path, count), good in zip(trials, results):
+        if good and not files[path]["shift"]:
+            files[path]["shift"] = count
+
+
+def rewrite_records(paths, session, tables=None, log=print):
+    """Rewrite table uses in each file, leaving alone the ones that change the code. Returns {path: (done, uses)}."""
+    headers = match_records.Headers()
+    work = match.OUT / "read-records"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    cache = "obj-read-records"
+    files, trials = {}, []
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        groups = match_records.groups(headers, text, tables)
+        if not groups:
+            continue
+        changed = " ".join(versions[0] for _, _, versions in groups)
+        needed = sorted({headers.home[name] for name in headers.tables if re.search(r"\b%s\b" % name, changed)})
+        files[path] = {"text": text, "groups": groups, "headers": needed, "chosen": {}, "shift": 0}
+        trials.append((path, {index: 0 for index in range(len(groups))}))
+    settle_headers(session, work, files, cache)
+
+    def finished(path, chosen):
+        entry = files[path]
+        text = match_records.with_header(applied(entry["text"], entry["groups"], chosen), entry["headers"])
+        return shifted(text, entry["shift"]) if entry["shift"] else text
+    turn = 0
+    while trials:
+        turn += 1
+        results = exact_texts(session, work, [(path.stem, finished(path, chosen)) for path, chosen in trials], cache)
+        waiting = []
+        for (path, chosen), good in zip(trials, results):
+            entry = files[path]
+            if good:
+                entry["chosen"].update(chosen)
+            elif len(chosen) > 1:
+                items = sorted(chosen.items())
+                waiting += [(path, dict(items[:len(items) // 2])), (path, dict(items[len(items) // 2:]))]
+            else:
+                (index, version), = chosen.items()
+                if version + 1 < len(entry["groups"][index][2]):
+                    waiting.append((path, {index: version + 1}))
+        log("round %d: tried %d, %d to split or respell" % (turn, len(trials), len(waiting)))
+        trials = waiting
+    shutil.rmtree(work, ignore_errors=True)
+    shutil.rmtree(match.OUT / cache, ignore_errors=True)
+    proposals = {}
+    for path, entry in files.items():
+        if not entry["chosen"]:
+            continue
+        items, texts = sorted(entry["chosen"].items()), []
+        for part in (items, items[:len(items) // 2], items[len(items) // 2:]):
+            if part:
+                whole = finished(path, dict(part))
+                texts += [tidy(whole), whole] + [shifted(tidy(whole), count) for count in SHIFTS[:6]]
+        proposals[path] = texts
+    accepted = settle(session, proposals)
+    return {path: (len(entry["chosen"]) if accepted.get(path) is not None else 0, len(entry["groups"]))
+            for path, entry in files.items()}
+
+
+def records_pass(paths, session, log=print):
+    result = rewrite_records(paths, session, log=log)
+    done, uses = sum(item[0] for item in result.values()), sum(item[1] for item in result.values())
+    log("records: %d of %d uses rewritten in %d files" % (done, uses, sum(1 for item in result.values() if item[0])))
+    worst = sorted(((item[1] - item[0], path.name) for path, item in result.items() if item[0] < item[1]), reverse=True)
+    if worst:
+        log("left: " + " ".join("%s:%d" % (name, count) for count, name in worst[:15]))
+    return result
+
+
+# --------------------------------------------------------------------------
+# Names: the readable names in names.tsv instead of addresses
+# --------------------------------------------------------------------------
+
+ADDRESS_NAME = re.compile(r"\b(?:FUN|DAT|PTR|UNK|LAB)_\w*?([0-9a-f]{8})\b")
+
+
+def rename_proposals(text):
+    """The text with every address that names.tsv lists written as its name. Tables belong to the records pass."""
+    tables = set(match_records.Headers().tables)
+    names = {va: name for name, va in match.ledger_names().items() if name not in tables}
+    code = code_only(text)
+    used = set(IDENTIFIER.findall(code))
+    changes = {}
+    for found in ADDRESS_NAME.finditer(code):
+        name = names.get(int(found[1], 16))
+        if name and name not in used:
+            changes[found[0]] = name
+    if not changes:
+        return []
+    pattern = re.compile(r"\b(?:%s)\b" % "|".join(sorted(changes)))
+    full = in_code(text, lambda part: pattern.sub(lambda found: changes[found[0]], part))
+    return [full] + [shifted(full, count) for count in SHIFTS]
+
+
+# --------------------------------------------------------------------------
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = {"tidy": tidy_proposals}
+PASSES = {"names": rename_proposals, "tidy": tidy_proposals}
 
 
 def run_pass(name, paths, session, log=print):
@@ -268,7 +438,7 @@ def run_pass(name, paths, session, log=print):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=sorted(PASSES))
+    parser.add_argument("action", choices=sorted(PASSES) + ["padding", "records"])
     parser.add_argument("addresses", nargs="*", help="functions to rewrite (default: every exact file)")
     parser.add_argument("--show", action="store_true", help="print the boldest proposal instead of writing")
     parser.add_argument("--sample", type=int, default=1, help="only every N-th file")
@@ -277,12 +447,18 @@ def main(argv=None):
         paths = [match.find_source(int(address, 16)) for address in arguments.addresses]
     else:
         paths = [path for path in match.source_files() if match.read_stamp(path) == "exact"][::arguments.sample]
-    if arguments.show:
+    if arguments.show and arguments.action != "records":
         for path in paths:
             texts = PASSES[arguments.action](path.read_text(encoding="utf-8"))
             print(texts[0] if texts else "%s: nothing to change" % path.name)
         return 0
-    run_pass(arguments.action, paths, match.Session())
+    if arguments.action == "padding":
+        for header in sorted(match.SRC.glob("*.h")):
+            neutral_padding(match.Session(), header.name)
+    elif arguments.action == "records":
+        records_pass(paths, match.Session())
+    else:
+        run_pass(arguments.action, paths, match.Session())
     return 0
 
 

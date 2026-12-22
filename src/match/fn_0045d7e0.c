@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045d7e0.
 
+#include "chassis.h"
+#include "team.h"
+
 extern char DAT_0045e370[];
 extern int DAT_0057b2ee;
 extern char DAT_00680600[];
@@ -18,10 +21,7 @@ extern char DAT_00692f9c[];
 extern int DAT_006973c0;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069eb5d[];
 extern char DAT_006ac4d1;
-extern char DAT_006b4796[];
-extern char DAT_006b4798[];
 extern char DAT_006b47fc[];
 extern char DAT_006b4802[];
 extern int DAT_006be730;
@@ -97,7 +97,7 @@ void FUN_0045d7e0(void)
         FUN_00409dc0(0);
         break;
     case 1:
-        if (DAT_006909e6 != 0 && *(unsigned char *)(DAT_0069eb5d + DAT_006dc7e0 * 0xe78) != 2) {
+        if (DAT_006909e6 != 0 && teams[DAT_006dc7e0].facility_state[3] != 2) {
             FUN_00475390(DAT_006dc7e0, 0x15, 0xc350);
         }
         if (DAT_006909d8 == 0) {
@@ -114,13 +114,13 @@ void FUN_0045d7e0(void)
             DAT_006ac4d1 = 1;
             _f.local_4 = FUN_004e2bd0();
             _f.local_10 = FUN_004e2c10();
-            _f.local_8 = *(short *)(DAT_006b4796 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90);
-            _f.local_6 = *(short *)(DAT_006b4798 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90);
-            *(short *)(DAT_006b4796 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90) = 0;
-            *(short *)(DAT_006b4798 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90) = 0;
+            _f.local_8 = chassis[DAT_006dc7e0][DAT_0069c998].front_wing;
+            _f.local_6 = chassis[DAT_006dc7e0][DAT_0069c998].rear_wing;
+            chassis[DAT_006dc7e0][DAT_0069c998].front_wing = 0;
+            chassis[DAT_006dc7e0][DAT_0069c998].rear_wing = 0;
             FUN_0045c0a0(0);
-            *(short *)(DAT_006b4796 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90) = _f.local_8;
-            *(short *)(DAT_006b4798 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90) = _f.local_6;
+            chassis[DAT_006dc7e0][DAT_0069c998].front_wing = _f.local_8;
+            chassis[DAT_006dc7e0][DAT_0069c998].rear_wing = _f.local_6;
             DAT_006ac4d1 = _f.local_c;
             _f.local_14 = (*(short *)(DAT_006b4802 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90) / 0x64 + 0x32) * 0x64;
             if (_f.local_8 != _f.local_4) {
@@ -147,7 +147,7 @@ void FUN_0045d7e0(void)
                 _f.local_14 -= _f.local_8 * 0x3c;
             }
             *(short *)(DAT_006907e0 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) = _f.local_14 / 0x64;
-            *(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) = ((0xb4 - *(short *)(DAT_006b4796 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90)) + *(short *)(DAT_006b4798 + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90) >> 1) + *(short *)(DAT_006b47fc + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90) / 0x64 + 0x28;
+            *(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) = ((0xb4 - chassis[DAT_006dc7e0][DAT_0069c998].front_wing) + chassis[DAT_006dc7e0][DAT_0069c998].rear_wing >> 1) + *(short *)(DAT_006b47fc + DAT_006dc7e0 * 0x1b0 + DAT_0069c998 * 0x90) / 0x64 + 0x28;
             if (*(short *)(DAT_006907e0 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) - 0xa <= *(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc)) {
                 *(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) = *(short *)(DAT_006907e0 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) - 0xa;
             }
@@ -212,7 +212,7 @@ void FUN_0045d7e0(void)
                 *(int *)_f.local_24 = 0;
                 _f.local_20 = 0;
             }
-            *(short *)(DAT_006b4796 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = (int)*(double *)_f.local_24;
+            chassis[DAT_0069c994][DAT_0069c998].front_wing = (int)*(double *)_f.local_24;
             FUN_00457ed0(1, 1);
             break;
         case 5:
@@ -238,7 +238,7 @@ void FUN_0045d7e0(void)
                 *(int *)_f.local_3c = 0;
                 _f.local_38 = 0;
             }
-            *(short *)(DAT_006b4798 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = (int)*(double *)_f.local_3c;
+            chassis[DAT_0069c994][DAT_0069c998].rear_wing = (int)*(double *)_f.local_3c;
             FUN_00457ed0(1, 1);
             break;
         }

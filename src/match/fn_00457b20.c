@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00457b20.
 
+#include "chassis.h"
+
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_006b479a[];
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -55,7 +56,7 @@ void FUN_00457b20(int param_1, int param_2)
         _f.local_18 = 0x102;
         _f.local_24 = 0x48;
     }
-    _f.local_4 = *(short *)(DAT_006b479a + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90);
+    _f.local_4 = chassis[DAT_0069c994][DAT_0069c998].tyre_pressure;
     if (param_2 != 0) {
         FUN_0049d850(_f.local_18 - 0x2e, _f.local_24 - 0x2e, 0x5c, 0x5c);
     }

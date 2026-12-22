@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004259c0.
 
+#include "driver.h"
+#include "team.h"
+
 extern unsigned char DAT_005ca094;
 extern char DAT_005ca188[];
 extern char DAT_005ca18c[];
@@ -9,16 +12,11 @@ extern char DAT_0069d240[];
 extern char DAT_0069d252[];
 extern char DAT_0069dc50[];
 extern char DAT_0069e0f0[];
-extern char DAT_0069eb30[];
-extern char DAT_0069eb31[];
 extern char DAT_006ac4e0[];
 extern char DAT_006ac4f2[];
 extern char DAT_006aceb0[];
 extern char DAT_006ad150[];
 extern char DAT_006ad162[];
-extern char DAT_006adb21[];
-extern char DAT_006adb29[];
-extern char DAT_006adb36[];
 extern char DAT_006b10e0[];
 extern char DAT_006b30e0[];
 extern char DAT_006b3d30[];
@@ -97,7 +95,7 @@ void FUN_004259c0(void)
     DAT_006dd4f8 = 0xb;
     LoadStringA(DAT_006f7348, 0x1996, (int)DAT_006dace0, 0xff);
     _f.local_260 = (int)DAT_006dace0;
-    sprintf((int)_f.local_1bc, _f.local_260, *(int *)(DAT_0071d168 + *(unsigned char *)(DAT_0069eb31 + DAT_006dc7e0 * 0xe78) * 4));
+    sprintf((int)_f.local_1bc, _f.local_260, *(int *)(DAT_0071d168 + teams[DAT_006dc7e0].manager * 4));
     FUN_004039a0((int)_f.local_1bc, 0x91, 0x5e, 0);
     _f.local_1c8 += 0xf;
     switch (DAT_006b7584) {
@@ -166,22 +164,22 @@ void FUN_004259c0(void)
         _f.local_280 = (int)DAT_006dace0;
         strcpy((int)_f.local_1bc, _f.local_280);
         if (DAT_006e9328 == 8) {
-            _f.local_90 = *(int *)(DAT_0071d168 + *(unsigned char *)(DAT_0069eb31 + *(unsigned char *)(DAT_006adb21 + DAT_006b7578 * 0xae) * 0xe78) * 4);
+            _f.local_90 = *(int *)(DAT_0071d168 + teams[drivers[DAT_006b7578].team].manager * 4);
         }
         else {
-            _f.local_90 = *(int *)(DAT_0071d168 + *(unsigned char *)(DAT_0069eb31 + DAT_006b7578 * 0xe78) * 4);
+            _f.local_90 = *(int *)(DAT_0071d168 + teams[DAT_006b7578].manager * 4);
         }
         sprintf(strchr((int)_f.local_1bc, 0), " %s", _f.local_90);
         FUN_00477ad0((int)_f.local_1bc, (int)_f.local_1bc);
         if (DAT_006e9328 == 8) {
             LoadStringA(DAT_006f7348, 0x199f, (int)DAT_006dace0, 0xff);
             _f.local_284 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_1bc, 0), _f.local_284, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + *(unsigned char *)(DAT_006adb21 + DAT_006b7578 * 0xae) * 0xe78) * 0x14));
+            sprintf(strchr((int)_f.local_1bc, 0), _f.local_284, (int)(DAT_0069e0f0 + teams[drivers[DAT_006b7578].team].name * 0x14));
         }
         else {
             LoadStringA(DAT_006f7348, 0x199f, (int)DAT_006dace0, 0xff);
             _f.local_288 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_1bc, 0), _f.local_288, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + DAT_006b7578 * 0xe78) * 0x14));
+            sprintf(strchr((int)_f.local_1bc, 0), _f.local_288, (int)(DAT_0069e0f0 + teams[DAT_006b7578].name * 0x14));
         }
         FUN_00477ad0((int)_f.local_1bc, (int)_f.local_1bc);
         _f.local_1c8 += 0xf;
@@ -225,7 +223,7 @@ void FUN_004259c0(void)
     case 0x4a:
         LoadStringA(DAT_006f7348, 0x2437, (int)DAT_006dace0, 0xff);
         _f.local_298 = (int)DAT_006dace0;
-        sprintf((int)_f.local_1bc, _f.local_298, *(unsigned char *)(DAT_006adb29 + DAT_006b7424 * 0xae));
+        sprintf((int)_f.local_1bc, _f.local_298, drivers[DAT_006b7424].contract_races_left);
         _f.local_1c8 += 0x1e;
         FUN_004039a0((int)_f.local_1bc, 0x91, _f.local_1c8, 0);
         _f.local_1c8 += 0x37;
@@ -236,10 +234,10 @@ void FUN_004259c0(void)
     case 0x49:
         LoadStringA(DAT_006f7348, 0x2436, (int)DAT_006dace0, 0xff);
         _f.local_29c = (int)DAT_006dace0;
-        sprintf((int)_f.local_1bc, _f.local_29c, *(unsigned char *)(DAT_006adb29 + DAT_006b7424 * 0xae), FUN_004087b0(DAT_006b7424));
+        sprintf((int)_f.local_1bc, _f.local_29c, drivers[DAT_006b7424].contract_races_left, FUN_004087b0(DAT_006b7424));
         _f.local_1c8 += 0x1e;
         FUN_004039a0((int)_f.local_1bc, 0x91, _f.local_1c8, 0);
-        _f.local_90 = *(int *)(DAT_0071d168 + *(unsigned char *)(DAT_0069eb31 + *(unsigned char *)(DAT_006adb21 + DAT_006b7424 * 0xae) * 0xe78) * 4);
+        _f.local_90 = *(int *)(DAT_0071d168 + teams[drivers[DAT_006b7424].team].manager * 4);
         _f.local_1c8 += 0x2d;
         FUN_00427c40(_f.local_90, 0x91, _f.local_1c8, 0xb);
         _f.local_1c8 += 0xf;
@@ -273,7 +271,7 @@ void FUN_004259c0(void)
             break;
         case 8:
             _f.local_1cc = FUN_004087b0(DAT_0069c994);
-            _f.local_1c4 = *(char *)(DAT_006adb36 + DAT_0069c994 * 0xae);
+            _f.local_1c4 = (char)drivers[DAT_0069c994].morale;
             break;
         }
         _f.local_1c8 += 0xf;

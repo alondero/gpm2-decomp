@@ -3,10 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned int DAT_0069c994[];
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_0069eb5a;
 extern unsigned char DAT_006dace0;
 extern unsigned short DAT_006dc7e0;
 extern unsigned int DAT_006f7348;
@@ -33,7 +33,7 @@ void FUN_00461470(void)
     f.cache_outer = (int)&DAT_006dace0;
     FUN_00406de0(f.cache_outer, 0x14, 0x1e, 0, 0xdc);
     for (; f.index < 6; f.index = f.index + 1) {
-        if ((&DAT_0069eb5a)[(int)(short)DAT_006dc7e0 * 0xe78 + f.index] == 2) {
+        if (teams[(int)(short)DAT_006dc7e0].facility_state[f.index] == 2) {
             if (f.index == (int)(DAT_0069c994[0] + 0)) {
                 f.colour = 0xdc;
             }

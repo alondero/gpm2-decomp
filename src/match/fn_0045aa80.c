@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern int unused_0;
 extern int DAT_006909e0;
@@ -70,7 +71,7 @@ void FUN_0045aa80(unsigned int param_1)
     f.local_f8[0xf] = 6;
     f.cache_100 = DAT_006909e0;
     sprintf((char *)(f.local_dc + 0x10), s_part_part_d_edy_00717988, DAT_0069c99c);
-    f.local_e0 = (unsigned int)(unsigned char)(&DAT_0069f16c)[(((DAT_006dc7e0 * 0xe78 + param_1) | 0) + DAT_0069c99c * 0x10)];
+    f.local_e0 = (unsigned int)teams[0].part_owned[DAT_0069c99c][(DAT_006dc7e0 * 0xe78 + param_1) | 0];
     if ((int)param_1 >= 0x10) {
     }
     else {

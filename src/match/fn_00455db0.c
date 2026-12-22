@@ -3,11 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "chassis.h"
 
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006b479c;
-extern unsigned char DAT_006b47aa;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006f7348;
@@ -31,10 +30,9 @@ void FUN_00455db0(int param_1)
         FUN_0049d850(99, 0x66, 0x73, 0x41);
     }
     FUN_004091c0(0, 0x62, 0x6f, 5, 0x2c, DAT_006f7378 + 0x7c10);
-    for (; s.local_c < *(short *)(&DAT_006b47aa + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0) - 1;
+    for (; s.local_c < chassis[DAT_0069c994][DAT_0069c998].gears - 1;
         s.local_c = s.local_c + 1) {
-        s.yy = *(short *)(&DAT_006b479c +
-            DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0 + s.local_c * 2) + 100;
+        s.yy = chassis[DAT_0069c994][DAT_0069c998].gear_ratio[s.local_c] + 100;
         FUN_004091c0(0, s.yy, 0x6f, 5, 0x2c, DAT_006f7378 + 0x7c10);
     }
     DAT_006dd4f8 = 0xb;

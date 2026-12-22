@@ -1,13 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040b590.
 
+#include "team.h"
+
 extern char DAT_0069e0f0[];
-extern char DAT_0069eb30[];
-extern char DAT_0069eb37[];
-extern char DAT_0069eb3b[];
-extern char DAT_0069eb3c[];
-extern char DAT_0069eb44[];
-extern char DAT_0069eb48[];
 extern char DAT_006dace0[];
 extern char DAT_006e8a00[];
 extern int DAT_006e932c;
@@ -83,36 +79,36 @@ char FUN_0040b590(int param_1, int param_2)
     }
     _f.local_130 = 0;
     if (param_1 > -1) {
-        if (*(unsigned char *)(DAT_0069eb44 + param_1 * 0xe78) == 5) {
-            sprintf((int)&_f.local_130, (int)_f.local_26c, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_1 * 0xe78) * 0x14));
+        if (teams[param_1].parts_supplier == 5) {
+            sprintf((int)&_f.local_130, (int)_f.local_26c, (int)(DAT_0069e0f0 + teams[param_1].name * 0x14));
         }
-        if (*(unsigned char *)(DAT_0069eb3c + param_1 * 0xe78) == 5) {
-            sprintf((int)&_f.local_130, (int)_f.local_200, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_1 * 0xe78) * 0x14));
+        if (teams[param_1].tyre_supplier == 5) {
+            sprintf((int)&_f.local_130, (int)_f.local_200, (int)(DAT_0069e0f0 + teams[param_1].name * 0x14));
         }
-        if (*(unsigned char *)(DAT_0069eb48 + param_1 * 0xe78) == 5) {
-            sprintf((int)&_f.local_130, (int)_f.local_68, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_1 * 0xe78) * 0x14));
+        if (teams[param_1].fuel_supplier == 5) {
+            sprintf((int)&_f.local_130, (int)_f.local_68, (int)(DAT_0069e0f0 + teams[param_1].name * 0x14));
         }
-        if (*(unsigned char *)(DAT_0069eb37 + param_1 * 0xe78) == 4) {
-            sprintf((int)&_f.local_130, (int)_f.local_198, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_1 * 0xe78) * 0x14));
+        if (teams[param_1].field_007 == 4) {
+            sprintf((int)&_f.local_130, (int)_f.local_198, (int)(DAT_0069e0f0 + teams[param_1].name * 0x14));
         }
     }
     else {
         for (param_1 = 0; param_1 < 0xd; param_1++) {
-            if (*(unsigned char *)(DAT_0069eb3b + param_1 * 0xe78) == 1) {
-                if (*(unsigned char *)(DAT_0069eb44 + param_1 * 0xe78) == 5) {
-                    sprintf((int)&_f.local_130, (int)_f.local_26c, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_1 * 0xe78) * 0x14));
+            if (teams[param_1].control == 1) {
+                if (teams[param_1].parts_supplier == 5) {
+                    sprintf((int)&_f.local_130, (int)_f.local_26c, (int)(DAT_0069e0f0 + teams[param_1].name * 0x14));
                 }
                 else {
-                    if (*(unsigned char *)(DAT_0069eb3c + param_1 * 0xe78) == 5) {
-                        sprintf((int)&_f.local_130, (int)_f.local_200, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_1 * 0xe78) * 0x14));
+                    if (teams[param_1].tyre_supplier == 5) {
+                        sprintf((int)&_f.local_130, (int)_f.local_200, (int)(DAT_0069e0f0 + teams[param_1].name * 0x14));
                     }
                     else {
-                        if (*(unsigned char *)(DAT_0069eb48 + param_1 * 0xe78) == 5) {
-                            sprintf((int)&_f.local_130, (int)_f.local_68, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_1 * 0xe78) * 0x14));
+                        if (teams[param_1].fuel_supplier == 5) {
+                            sprintf((int)&_f.local_130, (int)_f.local_68, (int)(DAT_0069e0f0 + teams[param_1].name * 0x14));
                         }
                         else {
-                            if (*(unsigned char *)(DAT_0069eb37 + param_1 * 0xe78) == 4) {
-                                sprintf((int)&_f.local_130, (int)_f.local_198, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + param_1 * 0xe78) * 0x14));
+                            if (teams[param_1].field_007 == 4) {
+                                sprintf((int)&_f.local_130, (int)_f.local_198, (int)(DAT_0069e0f0 + teams[param_1].name * 0x14));
                             }
                         }
                     }

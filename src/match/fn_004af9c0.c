@@ -9,6 +9,8 @@
 #undef memcpy
 #undef memset
 #undef strcpy
+#include "chassis.h"
+#include "team.h"
 
 #pragma pack(push, 1)
 struct copy94 {
@@ -43,12 +45,10 @@ extern char DAT_0069ced0;
 extern short DAT_0069cf0e;
 extern char DAT_0069e0f0;
 extern short DAT_0069eb24;
-extern char DAT_0069eb30;
 extern char DAT_006ac440;
 extern char DAT_006adb1e;
 extern char DAT_006b2cd0;
 extern char DAT_006b2e30;
-extern char DAT_006b4780;
 extern char DAT_006b65f0;
 extern char DAT_006be750;
 extern char DAT_006bec10;
@@ -74,7 +74,7 @@ unsigned int FUN_004af9c0(HFILE param_1)
     _lread(param_1, &DAT_006dc7e0, 2);
     _lread(param_1, &DAT_005b0af0, 0x14);
     _lread(param_1, &DAT_006b2e30, 0x2a4);
-    _lread(param_1, &DAT_006b4780, 0x17a0);
+    _lread(param_1, chassis[0], 0x17a0);
     _lread(param_1, &DAT_006bec10, 0xb4);
     _lread(param_1, &DAT_006be750, 0xb4);
     _lread(param_1, &DAT_006dfa30, 0xd8);
@@ -113,7 +113,7 @@ unsigned int FUN_004af9c0(HFILE param_1)
     if (DAT_0057b2ee != 0) {
         for (local_c = 0; local_c < (&DAT_0057b2ea)[0]; local_c = 1 + local_c) {
             strcpy((&DAT_00589f00 + local_c * 0x22) + 4,
-                &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[local_c * 0xe78] * 0x14);
+                &DAT_0069e0f0 + (unsigned int)teams[local_c].name * 0x14);
         }
     }
     return 1;

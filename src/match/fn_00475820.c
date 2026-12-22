@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
-extern unsigned char DAT_0069ec10;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -32,7 +32,7 @@ void FUN_00475820(int param_1)
         FUN_00462980();
         break;
     case 2:
-        if ((unsigned char)(&DAT_0069ec10)[DAT_006dc7e0 * 0xe78] > 0) {
+        if (teams[DAT_006dc7e0].field_0e0 > 0) {
             LoadStringA(DAT_006f7348, 0x1ede, &DAT_006e8a00, 0xff);
             iVar1 = (int)&DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x1edd, &DAT_006dace0, 0xff);

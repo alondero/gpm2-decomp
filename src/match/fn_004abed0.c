@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
-extern unsigned int DAT_00638ba8;
 extern unsigned char DAT_00651480;
 extern unsigned char DAT_0066dc37;
 
@@ -21,8 +21,8 @@ void FUN_004abed0(void)
 
     for (f.outer = 0; f.outer < 0x27; f.outer = f.outer + 1) {
         f.order[f.outer] = f.outer;
-        if ((*(unsigned char *)(f.outer * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37) ||
-            ((unsigned int)*(unsigned char *)(f.outer * 0x606 + 0x514 + DAT_00638ba8) == DAT_0066dc37 + 0x14)) {
+        if ((cars[f.outer].status == DAT_0066dc37) ||
+            ((unsigned int)cars[f.outer].status == DAT_0066dc37 + 0x14)) {
             f.valid = 1;
         }
         else {
@@ -32,7 +32,7 @@ void FUN_004abed0(void)
             f.scores[f.outer] = -3;
         }
         else {
-            f.scores[f.outer] = (int)*(short *)(f.outer * 0x606 + 4 + DAT_00638ba8);
+            f.scores[f.outer] = (int)cars[f.outer].track_position;
         }
     }
     for (f.outer = 0; f.outer < 0x26; f.outer = f.outer + 1) {

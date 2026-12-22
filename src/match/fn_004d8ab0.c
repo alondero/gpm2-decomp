@@ -7,11 +7,11 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "driver.h"
 
 extern unsigned char DAT_005beb92;
 extern unsigned char DAT_005beb96;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006adb29;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned int DAT_006f7348;
@@ -95,7 +95,7 @@ void FUN_004d8ab0(int param_1)
         LoadStringA(DAT_006f7348, 0x134, &DAT_006dace0, 0xff);
         fr.slot_134 = &DAT_006dace0;
         FUN_004039a0(fr.slot_134, 0x96, fr.row, 0);
-        fr.local_c = (unsigned int)(unsigned char)(&DAT_006adb29)[(FUN_004417d0(param_1, 0) - 1) * 0xae];
+        fr.local_c = (unsigned int)drivers[FUN_004417d0(param_1, 0) - 1].contract_races_left;
         LoadStringA(DAT_006f7348, 0xa16, &DAT_006dace0, 0xff);
         fr.slot_a16_first = &DAT_006dace0;
         sprintf(fr.text, fr.slot_a16_first, fr.local_c);
@@ -111,7 +111,7 @@ void FUN_004d8ab0(int param_1)
         LoadStringA(DAT_006f7348, 0x135, &DAT_006dace0, 0xff);
         fr.slot_135 = &DAT_006dace0;
         FUN_004039a0(fr.slot_135, 0x96, fr.row, 0);
-        fr.local_c = (unsigned int)(unsigned char)(&DAT_006adb29)[(FUN_004417d0(param_1, 1) - 1) * 0xae];
+        fr.local_c = (unsigned int)drivers[FUN_004417d0(param_1, 1) - 1].contract_races_left;
         LoadStringA(DAT_006f7348, 0xa16, &DAT_006dace0, 0xff);
         fr.slot_a16_second = &DAT_006dace0;
         sprintf(fr.text, fr.slot_a16_second, fr.local_c);
@@ -129,7 +129,7 @@ void FUN_004d8ab0(int param_1)
         FUN_004039a0(fr.slot_136, 0x96, fr.row, 0);
         fr.index = FUN_004417d0(param_1, 2) - 1;
         if (fr.index >= 0) {
-            fr.local_c = (unsigned int)(unsigned char)(&DAT_006adb29)[fr.index * 0xae];
+            fr.local_c = (unsigned int)drivers[fr.index].contract_races_left;
             LoadStringA(DAT_006f7348, 0xa16, &DAT_006dace0, 0xff);
             fr.slot_a16_third = &DAT_006dace0;
             sprintf(fr.text, fr.slot_a16_third, fr.local_c);

@@ -1,15 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00416f20.
 
+#include "driver.h"
+
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern char DAT_006adb24;
-extern char DAT_006adb28;
-extern char DAT_006adb38;
-extern char DAT_006adb3c;
-extern unsigned char DAT_006adb50;
 extern char DAT_006b3d28;
 extern int DAT_006b742c;
 extern int DAT_006ba6e4;
@@ -62,16 +59,16 @@ void FUN_00416f20(void)
         FUN_0046f600(0x21b, 0x14c, 0x264, 0x15c, 0, 8, &DAT_00715d10, 0x100);
     }
     else {
-        sprintf(local_9c, &DAT_00715d18, *(unsigned int *)(&DAT_006adb24 + iVar1 * 0xae));
+        sprintf(local_9c, &DAT_00715d18, drivers[iVar1].salary);
         FUN_0046f600(0x226, 0x104, 0x264, 0x114, 0, 8, local_9c, 0x100);
-        sprintf(local_9c, &DAT_00715d1c, (unsigned int)(unsigned char)(&DAT_006adb28)[iVar1 * 0xae]);
+        sprintf(local_9c, &DAT_00715d1c, (unsigned int)drivers[iVar1].contract_races);
         FUN_0046f600(0x238, 0x11e, 0x264, 0x12e, 0, 2, local_9c, 0x100);
-        sprintf(local_9c, &DAT_00715d20, *(unsigned int *)(&DAT_006adb38 + iVar1 * 0xae));
+        sprintf(local_9c, &DAT_00715d20, drivers[iVar1].race_bonus);
         FUN_0046f600(0x21b, 0x138, 0x264, 0x148, 0, 8, local_9c, 0x100);
-        sprintf(local_9c, &DAT_00715d24, *(unsigned int *)(&DAT_006adb3c + iVar1 * 0xae));
+        sprintf(local_9c, &DAT_00715d24, drivers[iVar1].championship_bonus);
         FUN_0046f600(0x21b, 0x14c, 0x264, 0x15c, 0, 8, local_9c, 0x100);
     }
-    if ((&DAT_006adb50)[DAT_0069c994 * 0xae] != 0) {
+    if (drivers[DAT_0069c994].field_30 != 0) {
         FUN_00450010(DAT_0071760c - 1);
         FUN_00450010(DAT_0071760c - 2);
     }

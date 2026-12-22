@@ -1,12 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00477030.
 
+#include "team.h"
+
 extern unsigned int DAT_0069c994[];
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb31;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb50;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
 extern unsigned char DAT_00717e68;
@@ -24,7 +22,7 @@ void FUN_00477030(void)
     } s;
 
     for (s.local_c = 0, s.local_10 = 0; s.local_c < 0xd; s.local_c = s.local_c + 1) {
-        if ((s.local_c != (DAT_006dc7e0 + 0)) && ((&DAT_0069eb3b)[s.local_c * 0xe78] != 2)) {
+        if ((s.local_c != (DAT_006dc7e0 + 0)) && (teams[s.local_c].control != 2)) {
             if (FUN_00464e40(s.local_c) == 0) {
                 if (s.local_c == DAT_0069c994[0] + 0) {
                     DAT_006dd4f8 = 0xdc;
@@ -34,11 +32,11 @@ void FUN_00477030(void)
                 }
                 s.iVar1 = s.local_10 * 0x10 + 0x6e;
                 s.local_10 = s.local_10 + 1;
-                FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[s.local_c * 0xe78] * 0x14, 0x32, s.iVar1,
+                FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[s.local_c].name * 0x14, 0x32, s.iVar1,
                     0);
-                FUN_004039a0((&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[s.local_c * 0xe78]], 0xa0,
+                FUN_004039a0((&PTR_s_Flavio_Briatore_0071d168)[teams[s.local_c].manager], 0xa0,
                     s.iVar1, 0);
-                FUN_004a61e0(&DAT_00717e68, (6 - (unsigned int)(unsigned char)(&DAT_0069eb50)[s.local_c * 0xe78]) * 10000, 0x125,
+                FUN_004a61e0(&DAT_00717e68, (6 - (unsigned int)teams[s.local_c].security_adviser) * 10000, 0x125,
                     s.iVar1, 0);
             }
         }

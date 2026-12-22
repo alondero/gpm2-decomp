@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c3df0.
 
+#include "team.h"
+
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
 extern int DAT_005ca004;
@@ -15,10 +17,7 @@ extern char DAT_005ca184[];
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern char DAT_0069eb24[];
-extern char DAT_0069eb35[];
-extern char DAT_0069eb3b[];
 extern unsigned char DAT_0069f2a4;
-extern char DAT_0069f4ec[];
 extern unsigned char DAT_006adb1e;
 extern unsigned short DAT_006b4754;
 extern int DAT_006dc704;
@@ -111,8 +110,8 @@ void FUN_004c3df0(void)
             }
             else {
                 for (_f.local_14 = 0; _f.local_14 < 0xd; _f.local_14++) {
-                    if (*(unsigned char *)(DAT_0069eb3b + _f.local_14 * 0xe78) == 1 && ((unsigned int)*(int *)(DAT_0069f4ec + _f.local_14 * 0xe78) <= 0 || DAT_006adb1e == 0xa || (DAT_006adb1e == 3 && DAT_0069f2a4 != 0))) {
-                        *(char *)(DAT_0069eb3b + _f.local_14 * 0xe78) = 5;
+                    if (teams[_f.local_14].control == 1 && ((unsigned int)teams[_f.local_14].cash <= 0 || DAT_006adb1e == 0xa || (DAT_006adb1e == 3 && DAT_0069f2a4 != 0))) {
+                        teams[_f.local_14].control = 5;
                     }
                 }
             }
@@ -267,7 +266,7 @@ void FUN_004c3df0(void)
             FUN_004cf3d0();
             break;
         case 0x13:
-            DAT_006e8b04 = *(unsigned char *)(DAT_0069eb35 + DAT_006dc7e0 * 0xe78);
+            DAT_006e8b04 = teams[DAT_006dc7e0].engine;
             if (_f.local_10 != 0) {
                 _f.local_4 = 1;
             }

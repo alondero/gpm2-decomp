@@ -1,14 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d5190.
 
-extern signed char DAT_006adb20[];
-extern unsigned char DAT_006adb2a[];
-extern unsigned char DAT_006adb40[];
-extern unsigned char DAT_006adb46[];
-extern unsigned char DAT_006adb42[];
-extern unsigned char DAT_006adb4a[];
-extern unsigned char DAT_006adb48[];
-extern unsigned char DAT_006adb85[];
+#include "driver.h"
+
 extern unsigned char DAT_006b3940[];
 extern unsigned char DAT_006b1620[];
 int FUN_004087b0(int);
@@ -25,44 +19,44 @@ void FUN_004d5190(int dialog, int index)
     } f;
     f.control = GetDlgItem(dialog, 0x3e8);
     f.length = SendMessageA(f.control, 0xc4, 0, FUN_004087b0(index));
-    if (DAT_006adb20[index * 0xae] < 0) {
-        DAT_006b3940[f.length + (((int)(-(unsigned int)DAT_006adb20[index * 0xae]) - 1) * 20)] = 0;
+    if ((char)drivers[index].id < 0) {
+        DAT_006b3940[f.length + (((int)(-(unsigned int)(char)drivers[index].id) - 1) * 20)] = 0;
     } else {
-        DAT_006b1620[f.length + DAT_006adb20[index * 0xae] * 21] = 0;
+        DAT_006b1620[f.length + (char)drivers[index].id * 21] = 0;
     }
 
     f.control = GetDlgItem(dialog, 0x3e9);
     f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
     f.text[f.length] = 0;
-    DAT_006adb2a[index * 0xae] = atoi(f.text);
+    drivers[index].age = atoi(f.text);
 
     f.control = GetDlgItem(dialog, 0x3ef);
     f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
     f.text[f.length] = 0;
-    *(short *)(DAT_006adb40 + index * 0xae) = atoi(f.text);
+    drivers[index].races = atoi(f.text);
 
     f.control = GetDlgItem(dialog, 0x3f3);
     f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
     f.text[f.length] = 0;
-    *(short *)(DAT_006adb46 + index * 0xae) = atoi(f.text);
+    drivers[index].poles = atoi(f.text);
 
     f.control = GetDlgItem(dialog, 0x3f4);
     f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
     f.text[f.length] = 0;
-    *(short *)(DAT_006adb42 + index * 0xae) = atoi(f.text);
+    drivers[index].wins = atoi(f.text);
 
     f.control = GetDlgItem(dialog, 0x3f5);
     f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
     f.text[f.length] = 0;
-    *(short *)(DAT_006adb4a + index * 0xae) = atoi(f.text);
+    drivers[index].points_finishes = atoi(f.text);
 
     f.control = GetDlgItem(dialog, 0x3f6);
     f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
     f.text[f.length] = 0;
-    *(short *)(DAT_006adb48 + index * 0xae) = atoi(f.text);
+    drivers[index].fastest_laps = atoi(f.text);
 
     f.control = GetDlgItem(dialog, 0x3ea);
     f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
     f.text[f.length] = 0;
-    DAT_006adb85[index * 0xae] = atoi(f.text);
+    drivers[index].field_65 = atoi(f.text);
 }

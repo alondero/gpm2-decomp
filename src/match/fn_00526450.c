@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00526450.
 
-extern unsigned char *DAT_00638ba8;
+#include "car.h"
+
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
 extern int DAT_00693078;
@@ -22,7 +23,7 @@ void FUN_00526450(int draw)
     } else {
         DAT_006dd4f8 = 0x64;
     }
-    text = FUN_004087b0(*(short *)(DAT_00638ba8 + DAT_00645fe2 * 0x606 + 0x22));
+    text = FUN_004087b0(cars[DAT_00645fe2].driver);
     FUN_004039a0(text, DAT_006930b4 + 0x44, DAT_00693078 + 4, 0);
     if (draw != 0) {
         FUN_0044d6a0(DAT_006930b4 + 0x44, DAT_00693078 + 4, 0x76, 0x10);

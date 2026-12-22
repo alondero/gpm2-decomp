@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "car.h"
 
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
@@ -107,25 +108,25 @@ void FUN_0052f410(void)
                 FUN_0049d850((int)*(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8),
                     (int)*(short *)(DAT_00645d00 * 0x606 + 2 + DAT_00638ba8), 0xc, 0xc);
                 if ((*(unsigned char *)(DAT_00645d00 * 0x606 + 0x21 + DAT_00638ba8) == 0) &&
-                    (*(unsigned char *)(DAT_00645d00 * 0x606 + 0x514 + DAT_00638ba8) < 8)) {
-                    *(unsigned short *)(DAT_00645d00 * 0x606 + 4 + DAT_00638ba8) = (&DAT_00638bb0)[frame.sprite];
+                    (cars[DAT_00645d00].status < 8)) {
+                    cars[DAT_00645d00].track_position = (&DAT_00638bb0)[frame.sprite];
                     frame.sprite = frame.sprite + 1;
-                    *(unsigned short *)(DAT_00645d00 * 0x606 + DAT_00638ba8) = (&DAT_00638bb0)[frame.sprite];
+                    cars[DAT_00645d00].x = (&DAT_00638bb0)[frame.sprite];
                     frame.sprite = frame.sprite + 1;
-                    *(unsigned short *)(DAT_00645d00 * 0x606 + 2 + DAT_00638ba8) = (&DAT_00638bb0)[frame.sprite];
+                    cars[DAT_00645d00].y = (&DAT_00638bb0)[frame.sprite];
                     frame.sprite = frame.sprite + 1;
-                    *(short *)(DAT_00645d00 * 0x606 + 10 + DAT_00638ba8) = (&DAT_00638bb0)[frame.sprite] * 2;
+                    cars[DAT_00645d00].heading = (&DAT_00638bb0)[frame.sprite] * 2;
                     frame.sprite = frame.sprite + 1;
-                    *(unsigned short *)(DAT_00645d00 * 0x606 + 0x66 + DAT_00638ba8) = (&DAT_00638bb0)[frame.sprite];
+                    cars[DAT_00645d00].lane_target = (&DAT_00638bb0)[frame.sprite];
                     frame.sprite = frame.sprite + 1;
-                    *(unsigned short *)(DAT_00645d00 * 0x606 + 0x62 + DAT_00638ba8) =
-                        *(unsigned short *)(DAT_00645d00 * 0x606 + 0x66 + DAT_00638ba8);
-                    *(unsigned short *)(DAT_00645d00 * 0x606 + 100 + DAT_00638ba8) = 0;
-                    *(unsigned short *)(DAT_00645d00 * 0x606 + 0x512 + DAT_00638ba8) = 0;
-                    FUN_0044d6a0((int)*(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8),
-                        (int)*(short *)(DAT_00645d00 * 0x606 + 2 + DAT_00638ba8), 0xc, 0xc);
+                    cars[DAT_00645d00].lane_offset =
+                        cars[DAT_00645d00].lane_target;
+                    cars[DAT_00645d00].stop_counter = 0;
+                    cars[DAT_00645d00].field_512 = 0;
+                    FUN_0044d6a0((int)cars[DAT_00645d00].x,
+                        (int)cars[DAT_00645d00].y, 0xc, 0xc);
                 }
-                *(unsigned short *)(DAT_00645d00 * 0x606 + 0x1a + DAT_00638ba8) = 0;
+                cars[DAT_00645d00].laps_since_pit = 0;
                 DAT_0066e508 = DAT_0066e508 & 0xff7f;
                 FUN_004a1850();
                 FUN_00489aa0((int)DAT_0067db2c, (int)DAT_00638cf0);

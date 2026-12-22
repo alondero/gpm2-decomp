@@ -5,15 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
-extern char DAT_0069eb50;
-extern unsigned char DAT_0069ec10;
-extern char DAT_0069f4ec;
-extern char DAT_0069f626;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006e574c;
@@ -67,7 +63,7 @@ void FUN_004771b0(void)
             f.pcVar2 = &DAT_006dace0;
             FUN_0044d760(DAT_006e932c, f.pcVar2, f.pcVar1, 0);
         }
-        else if (0 < (int)(unsigned int)(unsigned char)(&DAT_0069ec10)[DAT_006dc7e0 * 0xe78]) {
+        else if (0 < (int)(unsigned int)teams[DAT_006dc7e0].field_0e0) {
             LoadStringA(DAT_006f7348, 0x1ede, &DAT_006e8a00, 0xff);
             f.pcVar3 = &DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x1edd, &DAT_006dace0, 0xff);
@@ -78,25 +74,25 @@ void FUN_004771b0(void)
             LoadStringA(DAT_006f7348, 0x1ee0, &DAT_006dace0, 0xff);
             f.pcVar5 = &DAT_006dace0;
             sprintf(f.text, f.pcVar5,
-                &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14,
-                FUN_004a6370((6 - (unsigned int)(unsigned char)(&DAT_0069eb50)[DAT_0069c994 * 0xe78]) * 10000));
+                &DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14,
+                FUN_004a6370((6 - (unsigned int)teams[DAT_0069c994].security_adviser) * 10000));
             LoadStringA(DAT_006f7348, 0x1ede, &DAT_006e8a00, 0xff);
             f.pcVar6 = &DAT_006e8a00;
             if (FUN_0044d760(DAT_006e932c, f.text, f.pcVar6, 4) == 6) {
                 FUN_004752c0((int)DAT_006dc7e0, 0x16,
-                    (6 - (unsigned int)(unsigned char)(&DAT_0069eb50)[DAT_0069c994 * 0xe78]) * 10000);
-                if ((6 - (unsigned int)(unsigned char)(&DAT_0069eb50)[DAT_0069c994 * 0xe78]) * 10000 <
-                    *(unsigned int *)(&DAT_0069f4ec + DAT_006dc7e0 * 0xe78)) {
+                    (6 - (unsigned int)teams[DAT_0069c994].security_adviser) * 10000);
+                if ((6 - (unsigned int)teams[DAT_0069c994].security_adviser) * 10000 <
+                    teams[DAT_006dc7e0].cash) {
                     FUN_00407a50((int)DAT_006dc7e0,
-                        (6 - (unsigned int)(unsigned char)(&DAT_0069eb50)[DAT_0069c994 * 0xe78]) * -10000);
+                        (6 - (unsigned int)teams[DAT_0069c994].security_adviser) * -10000);
                     if (FUN_004777f0((int)DAT_006dc7e0, DAT_0069c994) == 0) {
                         LoadStringA(DAT_006f7348, 0x1ede, &DAT_006e8a00, 0xff);
                         f.pcVar7 = &DAT_006e8a00;
                         LoadStringA(DAT_006f7348, 0x1ee1, &DAT_006dace0, 0xff);
                         f.pcVar8 = &DAT_006dace0;
                         FUN_0044d760(DAT_006e932c, f.pcVar8, f.pcVar7, 0);
-                        *(unsigned short *)(&DAT_0069f626 + DAT_006dc7e0 * 0xe78) =
-                            *(unsigned short *)(&DAT_0069f626 + DAT_006dc7e0 * 0xe78) |
+                        teams[DAT_006dc7e0].enquiries =
+                            teams[DAT_006dc7e0].enquiries |
                             1 << (unsigned char)DAT_0069c994;
                     }
                     else {

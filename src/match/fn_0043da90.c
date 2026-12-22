@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043da90.
 
+#include "team.h"
+
 extern int DAT_0069c994;
-extern char DAT_0069eb32[];
 extern int DAT_006be744;
 extern char DAT_006dace0[];
 extern int DAT_006e8eec;
@@ -45,7 +46,7 @@ void FUN_0043da90(void)
             FUN_004091c0(_f.local_18, _f.local_10 * 0x26 + _f.local_8, _f.local_14 * 0x26 + _f.local_4, 0x20, 0x20, DAT_006f7344);
         }
     }
-    _f.local_c = *(unsigned char *)(DAT_0069eb32 + DAT_0069c994 * 0xe78);
+    _f.local_c = teams[DAT_0069c994].logo;
     _f.local_10 = _f.local_c % 8 * 0x26 + _f.local_8;
     _f.local_14 = _f.local_c / 8 * 0x26 + _f.local_4;
     FUN_0043dc10(_f.local_10 - 2, _f.local_14 - 2, 0x24, 0x24, 0xb);

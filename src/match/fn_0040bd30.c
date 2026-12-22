@@ -1,14 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040bd30.
 
+#include "team.h"
+
 extern short DAT_00645d02;
 extern char DAT_0066d410[];
 extern int DAT_0069c994;
 extern char DAT_0069e0f0[];
-extern char DAT_0069eb30[];
-extern char DAT_0069eb32[];
-extern char DAT_0069eb35[];
-extern char DAT_0069eb6c[];
 extern char DAT_006b4700[];
 extern char DAT_006b60d0[];
 extern char DAT_006daf00[];
@@ -618,7 +616,7 @@ void FUN_0040bd30(char param_1)
             FUN_00450820();
             break;
         case 0x43:
-            *(short *)&_f.local_548 = *(unsigned char *)(DAT_0069eb6c + DAT_006dc7e0 * 0xe78);
+            *(short *)&_f.local_548 = teams[DAT_006dc7e0].chassis_percent;
             _f.local_544 = 0;
             _f.local_540 = 0;
             _f.local_53c = (_f.local_548 & 0xffff) * 0x1fc / 0x64 + 0x28;
@@ -657,21 +655,21 @@ void FUN_0040bd30(char param_1)
             _f.local_554 = DAT_006dd4f8;
             DAT_006dd4f8 = 0xa;
             if ((_f.local_550 & 2) != 0) {
-                FUN_004039a0((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_124 * 0xe78) * 0x14), _f.local_534 + 2 - FUN_00407d40((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_124 * 0xe78) * 0x14), 9), _f.local_4 + 2, 9);
+                FUN_004039a0((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), _f.local_534 + 2 - FUN_00407d40((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), 9), _f.local_4 + 2, 9);
             }
             else {
-                _f.local_18 = FUN_004039a0((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_124 * 0xe78) * 0x14), _f.local_534 + 2, _f.local_4 + 2, 9);
+                _f.local_18 = FUN_004039a0((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), _f.local_534 + 2, _f.local_4 + 2, 9);
             }
             DAT_006dd4f8 = (char)_f.local_128;
             if ((_f.local_550 & 2) != 0) {
-                FUN_004039a0((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_124 * 0xe78) * 0x14), _f.local_534 - FUN_00407d40((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_124 * 0xe78) * 0x14), 9), _f.local_4, 9);
+                FUN_004039a0((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), _f.local_534 - FUN_00407d40((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), 9), _f.local_4, 9);
             }
             else {
-                _f.local_18 = FUN_004039a0((int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_124 * 0xe78) * 0x14), _f.local_534, _f.local_4, 9);
+                _f.local_18 = FUN_004039a0((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), _f.local_534, _f.local_4, 9);
             }
             if (_f.local_530 != 0) {
                 if (_f.local_52c == -1) {
-                    _f.local_52c = *(unsigned char *)(DAT_0069eb35 + _f.local_124 * 0xe78);
+                    _f.local_52c = teams[_f.local_124].engine;
                 }
                 _f.local_18 += 0xe;
                 if (_f.local_52c < 0x10) {
@@ -685,7 +683,7 @@ void FUN_0040bd30(char param_1)
         }
         if (_f.local_8 > 0) {
             if ((DAT_006dc7e0 + 0) != _f.local_124) {
-                FUN_00403460("compicon.edy", (int)_f.local_528, 0x400, *(char *)(DAT_0069eb32 + _f.local_124 * 0xe78));
+                FUN_00403460("compicon.edy", (int)_f.local_528, 0x400, teams[_f.local_124].logo);
             }
             FUN_004091c0(0, _f.local_8, _f.local_14, 0x20, 0x20, (int)_f.local_528);
         }

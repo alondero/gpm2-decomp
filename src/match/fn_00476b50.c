@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00476b50.
 
+#include "team.h"
+
 extern unsigned char DAT_00692f88;
 extern unsigned int DAT_00692fdc;
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_0069eb3b;
 extern unsigned short DAT_006b4754;
 extern short DAT_006dc7e0;
 extern unsigned int DAT_0071760c;
@@ -58,7 +59,7 @@ void FUN_00476b50(void)
     FUN_0044e240(0, &DAT_00717e60, 500, 0x199, 2, 0x71, 0, 9, 0);
     FUN_0044e240(0, &DAT_00717e64, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     for (; s.values[0] < 0xd; s.values[0] = s.values[0] + 1) {
-        if ((((&DAT_006dc7e0)[0] + 0) != s.values[0]) && ((&DAT_0069eb3b)[s.values[0] * 0xe78] != '')) {
+        if ((((&DAT_006dc7e0)[0] + 0) != s.values[0]) && (teams[s.values[0]].control != 2)) {
             if (FUN_00464e40(s.values[0]) == 0) {
                 s.copy = s.count;
                 s.count = s.count + 1;

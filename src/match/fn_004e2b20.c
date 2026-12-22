@@ -3,11 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "chassis.h"
 
 extern int unused_0;
 extern unsigned char DAT_005c948a;
-extern unsigned char DAT_006b47f2;
-extern unsigned char DAT_006b47f6;
 int FUN_0046d020(int param_1, int param_2);
 
 unsigned int FUN_004e2b20(int param_1, int param_2)
@@ -15,8 +14,8 @@ unsigned int FUN_004e2b20(int param_1, int param_2)
     int sVar1;
     int iVar2;
 
-    if (0 < *(short *)(&DAT_006b47f6 + param_2 * 0x90 + param_1 * 0x1b0)) {
-        sVar1 = *(short *)(&DAT_006b47f2 + param_2 * 0x90 + param_1 * 0x1b0);
+    if (0 < chassis[param_1][param_2].ballast) {
+        sVar1 = chassis[param_1][param_2].centre_of_gravity;
         iVar2 = FUN_0046d020(param_1, param_2);
         if (sVar1 < iVar2) {
             DAT_005c948a = 1;

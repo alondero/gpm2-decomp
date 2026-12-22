@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00476d50.
 
-extern char DAT_0069f050[];
+#include "team.h"
+
 struct block_8 { char bytes[8]; };
 extern struct block_8 FUN_004c2d30();
 
@@ -55,8 +56,8 @@ int FUN_00476d50(int param_1, int param_2)
     local_3c_p = *(short *)local_10_f + 1;
     local_4_l = local_c_g + 1;
     local_14_b = *(short *)((local_10_f + 2)) + 1;
-    if (*(unsigned char *)(DAT_0069f050 + param_2 + param_1 * 0xe78) != 0) {
-        *(short *)&local_8 = *(unsigned char *)(DAT_0069f050 + param_2 + param_1 * 0xe78) / 0xa * *(int *)((char *)&local_64_a + param_2 * 4) + *(int *)((char *)&local_38_b + param_2 * 4);
+    if (teams[param_1].line_progress[param_2] != 0) {
+        *(short *)&local_8 = teams[param_1].line_progress[param_2] / 0xa * *(int *)((char *)&local_64_a + param_2 * 4) + *(int *)((char *)&local_38_b + param_2 * 4);
         local_40_b = (local_8 & 0xffff) * 0x64;
     }
     else {

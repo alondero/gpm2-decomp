@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00447400.
 
+#include "team.h"
+
 extern short DAT_00645d02;
 extern char DAT_00692f9c[];
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern char DAT_0069eb33[];
 extern char DAT_006e574c[];
 extern char DAT_006e8ef0;
 extern int DAT_00713cf0;
@@ -39,7 +40,7 @@ void FUN_00447400(void)
     switch (DAT_00715090) {
     case 1:
         for (; _f.local_c < 0xd; _f.local_c++) {
-            *(char *)(DAT_0069eb33 + _f.local_c * 0xe78) = *(char *)(_f.local_4);
+            teams[_f.local_c].livery = *(char *)(_f.local_4);
             _f.local_4 += 4;
         }
     case 0:
@@ -85,21 +86,21 @@ void FUN_00447400(void)
             FUN_00450270(2, 1);
         }
         else {
-            _f.local_8 = *(unsigned char *)(DAT_0069eb33 + DAT_0069c998 * 0xe78);
+            _f.local_8 = teams[DAT_0069c998].livery;
             if (DAT_006e8ef0 == 0xa) {
                 _f.local_14 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
             }
             else {
                 _f.local_14 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
             }
-            *(char *)(DAT_0069eb33 + DAT_0069c998 * 0xe78) = *(char *)(DAT_0069eb33 + _f.local_14 * 0xe78);
+            teams[DAT_0069c998].livery = teams[_f.local_14].livery;
             if (DAT_006e8ef0 == 0xa) {
                 _f.local_18 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
             }
             else {
                 _f.local_18 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
             }
-            *(char *)(DAT_0069eb33 + _f.local_18 * 0xe78) = (char)_f.local_8;
+            teams[_f.local_18].livery = (char)_f.local_8;
             _f.local_8 = DAT_0069c998;
             DAT_0069c998 = -1;
             if (DAT_006e8ef0 == 0xa) {

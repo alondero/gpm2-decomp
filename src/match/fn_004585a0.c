@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "chassis.h"
 
 extern short DAT_00645d02;
 extern char DAT_006909d8;
@@ -13,7 +14,6 @@ extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern char DAT_006b47f6;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006e574c;
@@ -125,7 +125,7 @@ void FUN_004585a0(void)
     case 4:
         _f.result = FUN_00459df0(DAT_0069c998);
         sprintf((char *)&DAT_00690a10 + 0x47e, &DAT_007178e8,
-            (int)*(short *)(&DAT_006b47f6 + (DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90)));
+            (int)chassis[DAT_0069c994][DAT_0069c998].ballast);
         break;
     default:
         _f.sel = (DAT_006e8ef0 == '\n') ? *(int *)(&DAT_006e574c + DAT_00715090 * 0x40)

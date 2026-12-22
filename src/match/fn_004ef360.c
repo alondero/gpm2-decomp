@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern int DAT_0069c994;
-extern char DAT_0069eb35;
 extern int DAT_006dc704;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -27,7 +27,7 @@ void FUN_004ef360(unsigned int param_1)
     DAT_0069c994 = (int)DAT_006dc7e0;
     switch(param_1) {
     case 0:
-        DAT_006e8b04 = (unsigned int)(unsigned char)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78];
+        DAT_006e8b04 = (unsigned int)teams[DAT_006dc7e0].engine;
         FUN_00451710();
         break;
     case 1:

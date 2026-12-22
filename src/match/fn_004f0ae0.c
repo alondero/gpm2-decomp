@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern short DAT_00645d02;
 extern char DAT_00692f9c;
 extern int DAT_0069c998;
-extern char DAT_0069eb3c;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006e574c;
@@ -42,7 +42,7 @@ void FUN_004f0ae0(void)
         }
         break;
     case 1:
-        if ((unsigned int)(unsigned char)(&DAT_0069eb3c)[DAT_006dc7e0 * 0xe78] == 5) {
+        if ((unsigned int)teams[DAT_006dc7e0].tyre_supplier == 5) {
             LoadStringA(DAT_006f7348, 0x2221, &DAT_006e8a00, 0xff);
             frame.titletext = &DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x22ea, &DAT_006dace0, 0xff);

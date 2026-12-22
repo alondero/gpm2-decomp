@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a8a10.
 
+#include "chassis.h"
+
 extern unsigned char DAT_006b4780;
 extern unsigned char DAT_006b4781;
 extern unsigned char DAT_006b4782;
@@ -18,7 +20,6 @@ extern unsigned char DAT_006b478e;
 extern unsigned char DAT_006b478f;
 extern unsigned char DAT_006b4790;
 extern unsigned char DAT_006b4791;
-extern unsigned char DAT_006b47ae;
 extern unsigned short _DAT_006b4794;
 
 void FUN_004a8a10(void)
@@ -26,7 +27,7 @@ void FUN_004a8a10(void)
     int local_8;
 
     for (local_8 = 0; local_8 < 0x14; local_8 = local_8 + 1) {
-        *(unsigned short *)(&DAT_006b47ae + local_8 * 2) = 100;
+        chassis[0][0].condition[local_8] = 100;
     }
     DAT_006b4780 = 0xf;
     DAT_006b4781 = 0xf;

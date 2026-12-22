@@ -3,9 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
-extern unsigned char DAT_0069f14e;
-extern unsigned char DAT_0069f158;
 extern unsigned char DAT_006ac4f2;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006e8a00;
@@ -19,8 +18,8 @@ unsigned int FUN_004c1cc0(int param_1, int param_2)
     char *pcVar3;
     char *pcVar4;
 
-    if (param_2 < *(int *)(&DAT_0069f14e + param_1 * 0xe78)) {
-        *(int *)(&DAT_0069f14e + param_1 * 0xe78) = *(int *)(&DAT_0069f14e + param_1 * 0xe78) - param_2;
+    if (param_2 < teams[param_1].engineering.available) {
+        teams[param_1].engineering.available = teams[param_1].engineering.available - param_2;
     }
     else {
         LoadStringA(DAT_006f7348, 0x1b03, &DAT_006e8a00, 0xff);
@@ -28,9 +27,9 @@ unsigned int FUN_004c1cc0(int param_1, int param_2)
         LoadStringA(DAT_006f7348, 0x1b02, &DAT_006dace0, 0xff);
         pcVar4 = &DAT_006dace0;
         FUN_0044d760(DAT_006e932c, pcVar4, pcVar3, 0);
-        (&DAT_0069f158)[param_1 * 0xe78]++;
+        teams[param_1].field_628++;
 
-        if ((&DAT_0069f158)[param_1 * 0xe78] == 25) {
+        if (teams[param_1].field_628 == 25) {
             if (0 < *(short *)(&DAT_006ac4f2 + FUN_004416b0(param_1) * 0x4c)) {
                 (*(short *)(&DAT_006ac4f2 + FUN_004416b0(param_1) * 0x4c))--;
             }

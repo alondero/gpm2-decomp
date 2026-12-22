@@ -5,13 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "car.h"
+#include "team.h"
 
 typedef int code();
 
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
 extern short DAT_0061b262;
-extern int DAT_00638ba8;
 extern short DAT_00638cf0;
 extern short DAT_0066d40a;
 extern char DAT_0067d9d0;
@@ -20,7 +21,6 @@ extern short DAT_0067d9d4;
 extern short DAT_0067d9d6;
 extern char DAT_00692f9c;
 extern char DAT_00692fa8;
-extern char DAT_0069f621;
 extern int DAT_006dc704;
 extern short DAT_006dc7e0;
 extern int DAT_006e8ed0;
@@ -92,7 +92,7 @@ void FUN_0052bd30(void)
     for (f.local_44 = 0; f.local_44 < 3; f.local_44 = f.local_44 + 1) {
         DAT_006dc7e0 = DAT_00638cf0;
         *(short *)(&DAT_0067d9d0 + f.local_44 * 2) =
-            (short)(char)(&DAT_0069f621)[DAT_006dc7e0 * 0xe78 + f.local_44];
+            (short)teams[DAT_006dc7e0].race_driver[f.local_44];
     }
     if (DAT_0067d9d2 == -1) {
         DAT_0067d9d2 = DAT_0067d9d4;
@@ -144,13 +144,11 @@ void FUN_0052bd30(void)
             }
             for (f.local_40 = 0; f.local_40 < 4; f.local_40 = f.local_40 + 1) {
                 sprintf(f.local_10, &DAT_0071c5e0,
-                    (unsigned int)*(unsigned char *)(*(short *)(&DAT_0067d9d0 + f.local_44 * 2) * 0x606 + f.local_40 + 0x5e +
-                    DAT_00638ba8));
+                    (unsigned int)cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40]);
                 FUN_0046f600(f.xpos, f.consty, f.xpos + 0x19, f.consty + 0x10, f.consty, 2, f.local_10, 0x580);
                 *(int *)(&DAT_00692f9c + (DAT_0071760c - 1) * 0x40) = f.local_44 * 5 + f.local_40 + 0x28;
                 if ((FUN_0051ef20((int)*(short *)(&DAT_0067d9d0 + f.local_44 * 2)) == 0) ||
-                    (*(unsigned char *)(*(short *)(&DAT_0067d9d0 + f.local_44 * 2) * 0x606 + f.local_40 + 0x5e +
-                    DAT_00638ba8) == 0xff)) {
+                    (cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40] == 0xff)) {
                     FUN_00450010(DAT_0071760c - 1);
                 }
                 f.xpos = f.xpos + 0x27;
@@ -165,8 +163,7 @@ void FUN_0052bd30(void)
                 FUN_0044e800(f.local_44 * 5 + f.local_40 + 0x32, f.xpos, f.consty, 0x14, 0x10);
                 *(int *)(&DAT_00692fa8 + (DAT_0071760c - 1) * 0x40) = f.xpos + 0x14;
                 if ((FUN_0051ef20((int)*(short *)(&DAT_0067d9d0 + f.local_44 * 2)) == 0) ||
-                    (*(unsigned char *)(*(short *)(&DAT_0067d9d0 + f.local_44 * 2) * 0x606 + f.local_40 + 0x5e +
-                    DAT_00638ba8) != 0xff)) {
+                    (cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40] != 0xff)) {
                     FUN_00450010(DAT_0071760c - 1);
                 }
                 f.xpos = f.xpos + 0x27;

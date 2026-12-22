@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 extern unsigned char DAT_0061b262;
 extern unsigned char DAT_0061b26c;
@@ -14,7 +15,6 @@ extern unsigned char DAT_00638a33;
 extern unsigned char DAT_00638a40;
 extern unsigned char DAT_00638b80;
 extern unsigned char DAT_00638ba7;
-extern unsigned int DAT_00638ba8;
 extern unsigned char DAT_00638bb0;
 extern unsigned char DAT_00638cf0;
 extern unsigned char DAT_00645d00;
@@ -122,7 +122,7 @@ void FUN_004b1810(HFILE param_1)
     _lread(param_1, local_8, 2);
     FUN_004a7780();
     _lread(param_1, &local_c, 2);
-    _lread(param_1, DAT_00638ba8, local_c & 0xffff);
+    _lread(param_1, (int)&cars[0], local_c & 0xffff);
     _lread(param_1, &local_c, 2);
     _lread(param_1, &DAT_006515b0, local_c & 0xffff);
     _lread(param_1, &DAT_006907e0, 0x1f8);

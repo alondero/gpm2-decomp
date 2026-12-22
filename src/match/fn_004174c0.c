@@ -5,19 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "driver.h"
 
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb28;
-extern unsigned char DAT_006adb29;
-extern unsigned char DAT_006adb2a;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
-extern unsigned char DAT_006adb50;
-extern unsigned char DAT_006adb89;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -73,7 +64,7 @@ void FUN_004174c0(int param_1)
 
     frame.driver = FUN_004417d0((int)(short)DAT_006dc7e0, DAT_0069c99c) - 1;
     frame.x = 0x24;
-    if ((unsigned char)(&DAT_006adb21)[DAT_0069c994 * 0xae] == DAT_006dc7e0) {
+    if (drivers[DAT_0069c994].team == DAT_006dc7e0) {
     }
     else {
         DAT_006dd4f8 = 0xb;
@@ -100,7 +91,7 @@ void FUN_004174c0(int param_1)
         LoadStringA(DAT_006f7348, 0x2679, &DAT_006dace0, 0xff);
         frame.c_d8 = &DAT_006dace0;
         frame.width_a8 = FUN_00406de0(frame.c_d8, frame.x, 0x91, 0, 0xc1);
-        if ((&DAT_006adb50)[DAT_0069c994 * 0xae] == 0) {
+        if (drivers[DAT_0069c994].field_30 == 0) {
             LoadStringA(DAT_006f7348, 0x2691, &DAT_006dace0, 0xff);
             frame.c_dc = &DAT_006dace0;
             frame.width_b4 = FUN_00406de0(frame.c_dc, frame.x, 0xb4, 0, 0xc1);
@@ -121,25 +112,25 @@ void FUN_004174c0(int param_1)
             FUN_004039a0(frame.c_ec, frame.width_b8 + 5, 100, 0);
         }
         else {
-            sprintf(frame.text, s__d__d_00715d38, (unsigned int)(unsigned char)(&DAT_006adb29)[frame.driver * 0xae],
-                (unsigned int)(unsigned char)(&DAT_006adb28)[frame.driver * 0xae]);
+            sprintf(frame.text, s__d__d_00715d38, (unsigned int)drivers[frame.driver].contract_races_left,
+                (unsigned int)drivers[frame.driver].contract_races);
             FUN_004039a0(frame.text, frame.width_ac + 5, 0xa1, 0);
-            if ((&DAT_006adb50)[DAT_0069c994 * 0xae] == 0) {
-                FUN_004a61e0(&DAT_00715d40, *(unsigned int *)(&DAT_006adb38 + frame.driver * 0xae), frame.width_b4 + 5, 0xb4, 0
+            if (drivers[DAT_0069c994].field_30 == 0) {
+                FUN_004a61e0(&DAT_00715d40, drivers[frame.driver].race_bonus, frame.width_b4 + 5, 0xb4, 0
                     );
-                FUN_004a61e0(&DAT_00715d44, *(unsigned int *)(&DAT_006adb3c + frame.driver * 0xae), frame.width_b4 + 5, 0xc4, 0
+                FUN_004a61e0(&DAT_00715d44, drivers[frame.driver].championship_bonus, frame.width_b4 + 5, 0xc4, 0
                     );
             }
-            FUN_004a61e0(&DAT_00715d48, *(unsigned int *)(&DAT_006adb24 + frame.driver * 0xae), frame.width_c + 5, 0xa1, 0);
-            FUN_004037b0((&DAT_006adb2a)[frame.driver * 0xae], frame.width_8 + 5, 0x83, 0);
+            FUN_004a61e0(&DAT_00715d48, drivers[frame.driver].salary, frame.width_c + 5, 0xa1, 0);
+            FUN_004037b0(drivers[frame.driver].age, frame.width_8 + 5, 0x83, 0);
             FUN_004039a0(FUN_004087b0(frame.driver), frame.width_4 + 5, 0x73, 0);
-            FUN_004039a0((&PTR_s_Brazil_0071e800)[(unsigned char)(&DAT_006adb89)[frame.driver * 0xae]], frame.width_a8 + 5, 0x91, 0);
-            if ((&DAT_006adb22)[frame.driver * 0xae] == 0) {
+            FUN_004039a0((&PTR_s_Brazil_0071e800)[drivers[frame.driver].country], frame.width_a8 + 5, 0x91, 0);
+            if (drivers[frame.driver].seat == 0) {
                 LoadStringA(DAT_006f7348, 0x13e, &DAT_006dace0, 0xff);
                 frame.c_f0 = &DAT_006dace0;
                 FUN_004039a0(frame.c_f0, frame.width_b8 + 5, 100, 0);
             }
-            else if ((&DAT_006adb22)[frame.driver * 0xae] == 1) {
+            else if (drivers[frame.driver].seat == 1) {
                 LoadStringA(DAT_006f7348, 0x13f, &DAT_006dace0, 0xff);
                 frame.c_f4 = &DAT_006dace0;
                 FUN_004039a0(frame.c_f4, frame.width_b8 + 5, 100, 0);

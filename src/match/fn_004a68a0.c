@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a68a0.
 
+#include "driver.h"
+#include "team.h"
+
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
 extern char DAT_006514e0[];
@@ -19,11 +22,7 @@ extern char DAT_006515d4[];
 extern char DAT_00651610[];
 extern char DAT_0066dc37;
 extern int DAT_0069c994;
-extern char DAT_0069eb3b[];
 extern char DAT_0069eccc[];
-extern char DAT_0069f4ec[];
-extern char DAT_0069f512[];
-extern char DAT_006adb34[];
 extern char DAT_006b2e34[];
 extern char DAT_006b2e40[];
 extern char DAT_006b3d28;
@@ -173,7 +172,7 @@ void FUN_004a68a0(void)
             }
         }
         DAT_006b3d28 = 1;
-        if ((unsigned int)*(int *)(DAT_0069f4ec + ((&DAT_0069c994)[0] + 0) * 0xe78) < FUN_004a7600(DAT_0069c994)) {
+        if ((unsigned int)teams[(&DAT_0069c994)[0]].cash < FUN_004a7600(DAT_0069c994)) {
             LoadStringA(DAT_006f7348, 0x1c5a, (int)DAT_006e8a00, 0xff);
             _f.local_3c = (int)DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x1c59, (int)DAT_006dace0, 0xff);
@@ -182,7 +181,7 @@ void FUN_004a68a0(void)
             *(short *)(DAT_006515d4 + DAT_0069c994 * 0x62) = *(short *)(DAT_006515d4 + DAT_0069c994 * 0x62) | 1;
         }
         FUN_004a7350();
-        *(int *)(DAT_0069f512 + DAT_0069c994 * 0xe78) = FUN_004a7600(DAT_0069c994);
+        teams[DAT_0069c994].transport_cost = FUN_004a7600(DAT_0069c994);
         for (_f.local_8 = 0; _f.local_8 < 0x1a; _f.local_8++) {
             if (*(short *)(DAT_006b2e34 + _f.local_8 * 0x1a) == DAT_0069c994) {
                 _f.local_c = ((unsigned short *)(DAT_0069eccc + DAT_0069c994 * 0xe78))[_f.local_8];
@@ -214,8 +213,8 @@ void FUN_004a68a0(void)
         if (*(short *)(DAT_006515b6 + DAT_0069c994 * 0x62) == 3 && rand() * 7 / 0x7fff == 0) {
             _f.local_8 = FUN_004417d0(DAT_0069c994, 2);
             if (_f.local_8 != 0) {
-                if (*(char *)(DAT_006adb34 + _f.local_8 * 0xae) < 1) {
-                    (*(char *)(DAT_006adb34 + _f.local_8 * 0xae))++;
+                if ((char)drivers[_f.local_8].experience < 1) {
+                    (drivers[_f.local_8].experience)++;
                 }
                 if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
                 }
@@ -237,7 +236,7 @@ void FUN_004a68a0(void)
                 FUN_00480000(4);
                 return;
             }
-        } while (*(unsigned char *)(DAT_0069eb3b + DAT_0069c994 * 0xe78) != 1);
+        } while (teams[DAT_0069c994].control != 1);
         _f.local_8 = DAT_006dc7e0;
         DAT_006dc7e0 = DAT_0069c994;
         FUN_0040d760();

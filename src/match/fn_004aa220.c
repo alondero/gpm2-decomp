@@ -7,14 +7,14 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "car.h"
+#include "driver.h"
+#include "team.h"
 
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
 extern int DAT_00638ba8;
 extern char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
-extern char DAT_006adb20;
 extern short DAT_006b1ca0;
 extern short DAT_006b1ca2;
 extern char DAT_006b1ca8;
@@ -163,22 +163,20 @@ void FUN_004aa220(void)
             f.y = f.y + 0x36;
         }
         if (f.displayed < 0x10) {
-            if ((&DAT_0069eb3b)[*(short *)(f.driver * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
+            if (teams[cars[f.driver].team].control == 1) {
                 DAT_006dd4f8 = 100;
                 if (f.row < 3) {
                     f.first_three = f.first_three + 1;
-                    f.last_driver = (int)(char)(&DAT_006adb20)
-                        [*(short *)(f.driver * 0x606 + 0x22 + DAT_00638ba8) * 0xae];
+                    f.last_driver = (int)(char)drivers[cars[f.driver].driver].id;
                 }
             }
             else {
                 DAT_006dd4f8 = 0xb;
             }
-            FUN_004039a0(FUN_004087b0((int)*(short *)(f.driver * 0x606 + 0x22 + DAT_00638ba8)),
+            FUN_004039a0(FUN_004087b0((int)cars[f.driver].driver),
                 f.x1, f.y, 0);
             FUN_004039a0(&DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)
-                [*(short *)(f.driver * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] * 0x14,
+                (unsigned int)teams[cars[f.driver].team].name * 0x14,
                 f.x2, f.y, 0);
             sprintf(f.text, s___2d___2d___3d_00718c7c,
                 (int)*(short *)(&DAT_006b1ca8 + f.index * 0x1a),
@@ -253,7 +251,7 @@ void FUN_004aa220(void)
             f.driver = (rand() * 3) / 0x7fff;
             switch (f.driver) {
             case 0:
-                FUN_004b4010(0x49, 1, 0xe, (int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae], 0, 0, 0);
+                FUN_004b4010(0x49, 1, 0xe, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
                 break;
             case 1:
                 if (f.finishers == 0) {
@@ -270,7 +268,7 @@ void FUN_004aa220(void)
                 }
                 break;
             case 2:
-                FUN_004b4010(0x49, 1, 0x16, (int)(char)(&DAT_006adb20)[DAT_006b1ca2 * 0xae], 0, 0, 0);
+                FUN_004b4010(0x49, 1, 0x16, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
                 break;
             }
         }

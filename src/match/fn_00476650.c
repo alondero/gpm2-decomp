@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00476650.
 
+#include "team.h"
+
 extern char DAT_00692f74[];
 extern int DAT_0069c994;
-extern char DAT_0069ee9c[];
 extern char DAT_0069eea0[];
 extern int DAT_006be730;
 extern short DAT_006dc7e0;
@@ -54,14 +55,14 @@ void FUN_00476650(void)
         FUN_004757b0();
         return;
     case 4:
-        if (*(short *)(DAT_0069ee9c + DAT_0069c994 * 0x18 + DAT_006dc7e0 * 0xe78) < 0x64) {
-            (*(short *)(DAT_0069ee9c + DAT_0069c994 * 0x18 + DAT_006dc7e0 * 0xe78))++;
+        if (teams[DAT_006dc7e0].line_share[DAT_0069c994].overall < 0x64) {
+            (teams[DAT_006dc7e0].line_share[DAT_0069c994].overall)++;
         }
         FUN_00476520(1);
         return;
     case 5:
-        if (*(short *)(DAT_0069ee9c + DAT_0069c994 * 0x18 + DAT_006dc7e0 * 0xe78) > 0) {
-            (*(short *)(DAT_0069ee9c + DAT_0069c994 * 0x18 + DAT_006dc7e0 * 0xe78))--;
+        if (teams[DAT_006dc7e0].line_share[DAT_0069c994].overall > 0) {
+            (teams[DAT_006dc7e0].line_share[DAT_0069c994].overall)--;
         }
         FUN_00476520(1);
         return;

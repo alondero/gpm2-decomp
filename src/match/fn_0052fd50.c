@@ -1,10 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052fd50.
 
-extern char DAT_0069eb3b[];
-extern char DAT_0069ec08[];
-extern char DAT_006adb21[];
-extern char DAT_006adb34[];
+#include "driver.h"
+#include "team.h"
+
 extern short DAT_006dc7e0;
 extern int rand();
 
@@ -33,10 +32,10 @@ int FUN_0052fd50(int param_1, int param_2, int param_3)
         _f.local_4 += param_3 * 0x190;
     }
     _f.local_14 = _f.local_4 > _f.local_10 ? _f.local_4 : _f.local_10;
-    if (*(unsigned char *)(DAT_0069eb3b + *(unsigned char *)(DAT_006adb21 + param_1 * 0xae) * 0xe78) == 1 && *(unsigned char *)(DAT_0069ec08 + DAT_006dc7e0 * 0xe78) != 0 && _f.local_14 > 0x258) {
+    if (teams[drivers[param_1].team].control == 1 && teams[DAT_006dc7e0].training_result[3] != 0 && _f.local_14 > 0x258) {
         _f.local_14 -= 0x1f4;
     }
-    _f.local_8 = *(char *)(DAT_006adb34 + param_1 * 0xae) + 0x3f;
+    _f.local_8 = (char)drivers[param_1].experience + 0x3f;
     if (rand() * _f.local_8 / 0x7fff == 0) {
         _f.local_c = rand() * 3 / 0x7fff + 1;
         switch (_f.local_c) {

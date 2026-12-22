@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00459650.
 
+#include "chassis.h"
+#include "team.h"
+
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern unsigned short DAT_0069cefc;
-extern unsigned char DAT_0069f050;
-extern unsigned char DAT_006b4794;
 extern unsigned char DAT_006b9560;
 extern int DAT_006f7344;
 int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
@@ -35,10 +36,10 @@ void FUN_00459650(unsigned int param_1, int param_2)
     local_4c[7] = 0x136;
     local_4c[8] = 0x136;
     FUN_0049d850(local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x28);
-    if ((&DAT_0069f050)[DAT_0069c994 * 0xe78 + param_1] != 0) {
-        if (((&DAT_0069f050)[DAT_0069c994 * 0xe78 + param_1] != 0) &&
+    if (teams[DAT_0069c994].line_progress[param_1] != 0) {
+        if ((teams[DAT_0069c994].line_progress[param_1] != 0) &&
             ((1 << param_1 &
-            (unsigned int)*(unsigned short *)(&DAT_006b4794 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0)) != 0)) {
+            (unsigned int)chassis[DAT_0069c994][DAT_0069c998].driver_aids) != 0)) {
             FUN_004091c0(1, local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x24, &DAT_006b9560);
         }
         else {

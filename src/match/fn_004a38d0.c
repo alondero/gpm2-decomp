@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a38d0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
 extern char DAT_00638d00[];
 extern short DAT_00645d00;
 extern int DAT_006be730;
@@ -26,14 +27,14 @@ void FUN_004a38d0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_c = DAT_00645d00 * 0x606 + DAT_00638ba8;
-    _f.local_10 = DAT_00645d00 * 0x606 + DAT_00638ba8 + 2;
+    _f.local_c = (int)&cars[DAT_00645d00];
+    _f.local_10 = (int)&cars[DAT_00645d00].y;
     _f.local_4 = DAT_006be730 - 4;
     _f.local_8 = DAT_006be734 - 4;
-    *(int *)_f.local_1c = FUN_004a1b80(DAT_00645d00, *(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x62));
+    *(int *)_f.local_1c = FUN_004a1b80(DAT_00645d00, cars[DAT_00645d00].lane_offset);
     _f.local_14 = *(short *)_f.local_1c;
     _f.local_18 = _f.local_1a;
     FUN_0049d850(_f.local_14, _f.local_18, 8, 8);
-    FUN_004091c0(*(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0xa), _f.local_14, _f.local_18, 8, 8, (int)DAT_00638d00);
+    FUN_004091c0(cars[DAT_00645d00].heading, _f.local_14, _f.local_18, 8, 8, (int)DAT_00638d00);
     FUN_0044d6a0(0, 0, 0x280, 0x1cc);
 }

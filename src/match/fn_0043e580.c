@@ -5,14 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "driver.h"
 
 extern unsigned int DAT_0069c998;
 extern unsigned char DAT_0069f61e;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb2a;
-extern unsigned char DAT_006adb50;
-extern unsigned char DAT_006adb89;
 extern unsigned int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern unsigned int DAT_006e8eec;
@@ -71,16 +67,16 @@ void FUN_0043e580(void)
         FUN_00405f00(2, &DAT_007170e4, f.x2 + 100, f.y, 2, 0, 0xe, 0, 8);
         f.y = f.y + 0x14;
     }
-    FUN_00405f00(0, (&PTR_s_Brazil_0071e800)[(unsigned char)(&DAT_006adb89)[DAT_0069c998 * 0xae]], 0x81, 0xd1, 4, 0,
+    FUN_00405f00(0, (&PTR_s_Brazil_0071e800)[drivers[DAT_0069c998].country], 0x81, 0xd1, 4, 0,
         0, 0, 0);
     FUN_0046f4f0(0x158, 0xb1, 0x1ec, 0xc2, 0, 0x13, FUN_004087b0(DAT_0069c998), 8);
     sprintf(f.text, &DAT_007170e8,
-        (unsigned int)(unsigned char)((unsigned char (*)[0xe78])&DAT_0069f61e)[(unsigned int)(unsigned char)(&DAT_006adb21)[DAT_0069c998 * 0xae]][((unsigned int)(unsigned char)(&DAT_006adb22)[DAT_0069c998 * 0xae] + 0)]);
+        (unsigned int)(unsigned char)((unsigned char (*)[0xe78])&DAT_0069f61e)[(unsigned int)drivers[DAT_0069c998].team][((unsigned int)drivers[DAT_0069c998].seat + 0)]);
     FUN_0046f4f0(0x83, 0xb3, 0xf9, 0xc3, 0, 2, f.text, 0);
-    sprintf(f.text, &DAT_007170ec, (unsigned int)(unsigned char)(&DAT_006adb2a)[DAT_0069c998 * 0xae]);
+    sprintf(f.text, &DAT_007170ec, (unsigned int)drivers[DAT_0069c998].age);
     FUN_0046f4f0(0x158, 0xd1, 0x1ec, 0xe2, 0, 2, f.text, 0);
     FUN_00405f00(0, &DAT_007170f0, 0x1d8, 0xeb, 1, 0, 0,
-        ((((&DAT_006adb50)[DAT_0069c998 * 0xae] == 0) ? -1 : 0) & 0xfffffffe) + 0x5b, 0x8000);
+        (((drivers[DAT_0069c998].field_30 == 0) ? -1 : 0) & 0xfffffffe) + 0x5b, 0x8000);
     LoadStringA(DAT_006f7348, 0x3ae5, &DAT_006dace0, 0xff);
     f.cache2 = (int)&DAT_006dace0;
     FUN_00405f00(0, f.cache2, 0, 0, 2, 0x6e, 1, 0, 0x4100);

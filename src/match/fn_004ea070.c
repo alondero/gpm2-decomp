@@ -7,6 +7,8 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "driver.h"
+#include "team.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c998[];
@@ -121,8 +123,8 @@ void FUN_004ea070(void)
             strcpy(fr.text, &DAT_0071b0d4);
         }
         fr.same = (unsigned int)(unsigned short)((&DAT_006b7434)[fr.row] >> 0x10) == fr.position;
-        if (((unsigned char)(&DAT_006adb21)[fr.local_c * 0xae] < 0xe) &&
-            ((&DAT_0069eb3b)[(unsigned int)(unsigned char)(&DAT_006adb21)[fr.local_c * 0xae] * 0xe78] == 1)) {
+        if ((drivers[fr.local_c].team < 0xe) &&
+            (teams[(unsigned int)drivers[fr.local_c].team].control == 1)) {
             DAT_006dd4f8 = 0xdc;
         }
         else {
@@ -131,7 +133,7 @@ void FUN_004ea070(void)
         FUN_004039a0(fr.text, fr.xconst, fr.y, 0);
         FUN_004039a0(FUN_004087b0(fr.local_c), fr.xconst + 0x16, fr.y, 0);
         FUN_004039a0(&DAT_0069e0f0 +
-            (unsigned int)(unsigned char)(&DAT_0069eb30)[(unsigned int)(unsigned char)(&DAT_006adb21)[fr.local_c * 0xae] * 0xe78] *
+            (unsigned int)teams[(unsigned int)drivers[fr.local_c].team].name *
             0x14, 0xc9, fr.y, 0);
         for (fr.dead = 0, fr.local_8 = 0; fr.local_8 < (int)(unsigned int)DAT_0069cf0c; fr.local_8 = fr.local_8 + 1) {
             if ((int)DAT_0069eb24 <= fr.local_8) {
@@ -139,13 +141,13 @@ void FUN_004ea070(void)
             }
             else {
                 if (DAT_0069c994 == 0) {
-                    fr.temp = (&DAT_006adb6d)[fr.local_8 + fr.local_c * 0xae];
+                    fr.temp = drivers[fr.local_c].field_4d[fr.local_8];
                 }
                 else {
-                    fr.temp = (&DAT_006adb5c)[fr.local_8 + fr.local_c * 0xae] + 1;
+                    fr.temp = drivers[fr.local_c].result[fr.local_8] + 1;
                 }
                 sprintf(fr.text, &DAT_0071b0dc, (unsigned int)fr.temp);
-                fr.temp = (&DAT_006adb5c)[fr.local_8 + fr.local_c * 0xae] + 1;
+                fr.temp = drivers[fr.local_c].result[fr.local_8] + 1;
                 if ((fr.temp == 0) || (fr.temp == 0x100)) {
                     strcpy(fr.text, &DAT_0071b0e0);
                 }

@@ -3,11 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern short DAT_00645d02;
 extern int DAT_0069c994;
-extern unsigned char DAT_0069f050;
-extern unsigned char DAT_0069f98a;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern int DAT_006f7348;
@@ -83,7 +82,7 @@ void FUN_00458d90(void)
     for (; local_50 < 9; local_50 = local_50 + 1) {
         FUN_0044e240(local_50, &DAT_00717954, local_4c[local_50 + 9], local_4c[local_50], 0, local_50 + 0x31,
             0, local_50 * 2 + 1, 0);
-        if (((&DAT_0069f050)[DAT_0069c994 * 0xe78 + local_50] != 0) && (DAT_006dc7e0 == DAT_0069c994)
+        if ((teams[DAT_0069c994].line_progress[local_50] != 0) && (DAT_006dc7e0 == DAT_0069c994)
             ) {
         }
         else {
@@ -93,7 +92,7 @@ void FUN_00458d90(void)
     if (DAT_00645d02 == 0) {
         FUN_004508b0();
     }
-    if ((&DAT_0069f98a)[DAT_006dc7e0 * 0xe78] != 0) {
+    if (teams[DAT_006dc7e0].difficulty != 0) {
         FUN_00450010(1);
     }
     FUN_0044ead0(0);

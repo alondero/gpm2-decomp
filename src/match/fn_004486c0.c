@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
 extern unsigned int DAT_006be744;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -20,7 +20,7 @@ void FUN_004486c0(void)
     int iVar1;
 
     FUN_00411340(0);
-    FUN_0040d810(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14, 0x140,
+    FUN_0040d810(&DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14, 0x140,
         DAT_006be744 + 0x23, 0xb, 0, 4);
     DAT_006dd4f8 = 0xb;
     LoadStringA(DAT_006f7348, 0x127e, &DAT_006dace0, 0xff);

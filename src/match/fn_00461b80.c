@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
@@ -56,7 +57,7 @@ void FUN_00461b80(void)
             FUN_00462050(fr.local_14, 0);
             DAT_006dd4f8 = 100;
             FUN_004039a0((&PTR_s_Electrical_System_0071d330)[fr.local_8], 0x32, fr.local_14 * 0x14 + 0x91, 0);
-            FUN_004091c0(min((&DAT_0069eb6d)[DAT_006dc7e0 * 0xe78 + fr.local_8], 9), 0x1e, fr.local_14 * 0x14 + 0x8f, 0x10, 0x10, DAT_006f7344);
+            FUN_004091c0(min(teams[DAT_006dc7e0].part_stage[fr.local_8], 9), 0x1e, fr.local_14 * 0x14 + 0x8f, 0x10, 0x10, DAT_006f7344);
             fr.local_14 = fr.local_14 + 1;
         }
     }

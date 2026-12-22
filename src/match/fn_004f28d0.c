@@ -9,14 +9,12 @@
 #undef sprintf
 #undef strcat
 #undef strchr
+#include "team.h"
 
 extern short DAT_00645d02;
 extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069eb50;
-extern char DAT_0069eb52;
-extern char DAT_0069eb54;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dfa30;
@@ -81,20 +79,20 @@ void FUN_004f28d0(void)
                 DAT_0069c998 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
             }
             if (DAT_0069c998 == 5) {
-                if ((unsigned char)(&DAT_0069eb50)[DAT_006dc7e0 * 0xe78] != 5) {
-                    frame.cost = (unsigned int)(unsigned char)(&DAT_0069eb52)[DAT_006dc7e0 * 0xe78] *
-                        *(int *)(&DAT_0069eb54 + DAT_006dc7e0 * 0xe78);
+                if (teams[DAT_006dc7e0].security_adviser != 5) {
+                    frame.cost = (unsigned int)teams[DAT_006dc7e0].security_races_left *
+                        teams[DAT_006dc7e0].security_cost;
                     if (frame.cost != 0) {
-                        if (0 < (unsigned char)(&DAT_0069eb52)[DAT_006dc7e0 * 0xe78]) {
+                        if (0 < teams[DAT_006dc7e0].security_races_left) {
                             LoadStringA(DAT_006f7348, 0x22f0, &DAT_006dace0, 0xff);
                             frame.cost_format = &DAT_006dace0;
                             sprintf(frame.text, frame.cost_format, FUN_004a6370(frame.cost),
-                                &DAT_006dfa30 + (unsigned int)(unsigned char)(&DAT_0069eb50)[DAT_0069c994 * 0xe78] * 0x24);
+                                &DAT_006dfa30 + (unsigned int)teams[DAT_0069c994].security_adviser * 0x24);
                             strcat(frame.text, &DAT_0071b2e4);
                             LoadStringA(DAT_006f7348, 0x22ef, &DAT_006dace0, 0xff);
                             frame.name_format = &DAT_006dace0;
                             sprintf(strchr(frame.text, 0), frame.name_format,
-                                &DAT_006dfa30 + (unsigned int)(unsigned char)(&DAT_0069eb50)[DAT_0069c994 * 0xe78] * 0x24);
+                                &DAT_006dfa30 + (unsigned int)teams[DAT_0069c994].security_adviser * 0x24);
                             LoadStringA(DAT_006f7348, 0x2221, &DAT_006dace0, 0xff);
                             frame.prompt_format = &DAT_006dace0;
                             if (FUN_0044d760(DAT_006e932c, frame.text, frame.prompt_format, 1) == 2) {
@@ -107,7 +105,7 @@ void FUN_004f28d0(void)
                         }
                     }
                 }
-                (&DAT_0069eb50)[DAT_006dc7e0 * 0xe78] = 5;
+                teams[DAT_006dc7e0].security_adviser = 5;
                 FUN_0044ead0(0);
             }
             else {

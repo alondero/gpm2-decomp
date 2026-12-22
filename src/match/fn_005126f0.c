@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005126f0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+#include "team.h"
+
 extern char DAT_00647460[];
 extern char DAT_00651b50[];
 extern short DAT_0066d40a;
 extern unsigned char DAT_0066dc37;
-extern char DAT_0069eb3b[];
 extern char DAT_006dace0[];
 extern int DAT_006e932c;
 extern int DAT_006f7348;
@@ -55,13 +56,13 @@ void FUN_005126f0(int param_1, int param_2, int param_3, int param_4)
 
     _f.local_a0 = param_3;
     _f.local_9c = FUN_00527180(param_1);
-    _f.local_a4 = FUN_00520450(FUN_004087b0(*(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x22)));
+    _f.local_a4 = FUN_00520450(FUN_004087b0(cars[param_1].driver));
     switch (param_3) {
     case 0x67:
     case 0x69:
     case 0x6a:
     case 0x71:
-        if (DAT_0066dc37 != 5 && *(unsigned char *)(DAT_0069eb3b + *(short *)(param_1 * 0x606 + DAT_00638ba8 + 0x24) * 0xe78) == 1 && *(unsigned char *)(DAT_00651b50 + param_1) == 0) {
+        if (DAT_0066dc37 != 5 && teams[cars[param_1].team].control == 1 && *(unsigned char *)(DAT_00651b50 + param_1) == 0) {
             LoadStringA(DAT_006f7348, 0x242d, (int)DAT_006dace0, 0xff);
             _f.local_a8 = (int)DAT_006dace0;
             sprintf((int)_f.local_98, _f.local_a8, _f.local_a4);

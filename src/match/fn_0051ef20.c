@@ -1,20 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051ef20.
 
-extern unsigned char *DAT_00638ba8;
+#include "car.h"
 
 int FUN_0051ef20(int car)
 {
-    if (*(short *)(DAT_00638ba8 + car * 0x606 + 6) == 0x87) {
+    if (cars[car].state == 0x87) {
         return 0;
     }
-    if (*(short *)(DAT_00638ba8 + car * 0x606 + 6) == 0x82) {
+    if (cars[car].state == 0x82) {
         return 0;
     }
-    if (*(short *)(DAT_00638ba8 + car * 0x606 + 6) == 0x8d) {
+    if (cars[car].state == 0x8d) {
         return 0;
     }
-    if (*(short *)(DAT_00638ba8 + car * 0x606 + 6) == 0x8e) {
+    if (cars[car].state == 0x8e) {
         return 0;
     }
     return 1;

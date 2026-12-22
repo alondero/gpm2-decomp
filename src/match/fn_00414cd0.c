@@ -1,17 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00414cd0.
 
+#include "driver.h"
+#include "team.h"
+
 extern int DAT_0057b2ee;
 extern char DAT_00692f9c[];
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069eb30[];
-extern char DAT_0069eee4[];
-extern char DAT_0069ef14[];
-extern char DAT_0069f2a2[];
-extern char DAT_006adb21[];
-extern char DAT_006adb8a[];
-extern char DAT_006adb8b[];
 extern char DAT_006b3d28;
 extern char DAT_006dace0[];
 extern char DAT_006dc7e0[];
@@ -105,7 +101,7 @@ void FUN_00414cd0(void)
         }
         else {
             if (_f.local_a0 >= 0 && FUN_0042b140(*(short *)DAT_006dc7e0, DAT_0069c998) == 0) {
-                if (*(unsigned char *)(DAT_0069eee4 + *(short *)DAT_006dc7e0 * 0xe78 + (DAT_0069c998 + 4) * 0x34) == _f.local_a0) {
+                if (teams[*(short *)DAT_006dc7e0].contracts[DAT_0069c998 + 4].person == _f.local_a0) {
                     LoadStringA(DAT_006f7348, 0x3b71, (int)DAT_006dace0, 0xff);
                     _f.local_ec = (int)DAT_006dace0;
                     sprintf((int)_f.local_98, _f.local_ec, FUN_004087b0(_f.local_a0));
@@ -151,7 +147,7 @@ void FUN_00414cd0(void)
     case 2:
         _f.local_a0 = FUN_004417d0(*(short *)DAT_006dc7e0, DAT_0069c998) - 1;
         if (_f.local_a0 >= 0 && FUN_0042b140(*(short *)DAT_006dc7e0, DAT_0069c998) == 0) {
-            if (*(unsigned char *)(DAT_0069eee4 + *(short *)DAT_006dc7e0 * 0xe78 + (DAT_0069c998 + 4) * 0x34) == _f.local_a0) {
+            if (teams[*(short *)DAT_006dc7e0].contracts[DAT_0069c998 + 4].person == _f.local_a0) {
                 LoadStringA(DAT_006f7348, 0x3b71, (int)DAT_006dace0, 0xff);
                 _f.local_108 = (int)DAT_006dace0;
                 sprintf((int)_f.local_98, _f.local_108, FUN_004087b0(_f.local_a0));
@@ -216,10 +212,10 @@ void FUN_00414cd0(void)
             if (FUN_0044d760(DAT_006e932c, (int)_f.local_98, _f.local_12c, 1) == 1) {
                 DAT_006b3d28 = 1;
                 FUN_00475390(*(short *)DAT_006dc7e0, 0xe, _f.local_a8);
-                (*(char *)(DAT_0069f2a2 + *(short *)DAT_006dc7e0 * 0xe78))++;
-                *(char *)(DAT_0069ef14 + *(short *)DAT_006dc7e0 * 0xe78 + (DAT_0069c998 + 4) * 0x34) = 0;
+                (teams[*(short *)DAT_006dc7e0].field_772)++;
+                teams[*(short *)DAT_006dc7e0].contracts[DAT_0069c998 + 4].is_signed = 0;
                 if (DAT_0057b2ee != 0) {
-                    memcpy((int)_f.local_de, (int)(DAT_0069eb30 + *(short *)DAT_006dc7e0 * 0xe78 + (DAT_0069c998 + 4) * 0x34 + 0x3b4), 0x34);
+                    memcpy((int)_f.local_de, (int)(&teams[*(short *)DAT_006dc7e0].contracts[DAT_0069c998 + 4]), 0x34);
                     _f.local_e0 = *(char *)DAT_006dc7e0;
                     _f.local_df = DAT_0069c998 + 4;
                     FUN_00506c40(0x4a, 0, 0xfe, 0, (int)&_f.local_e0, 0x36);
@@ -248,10 +244,10 @@ void FUN_00414cd0(void)
                 if (FUN_0044d760(DAT_006e932c, (int)_f.local_98, _f.local_138, 1) == 1) {
                     DAT_006b3d28 = 1;
                     FUN_00475390(*(short *)DAT_006dc7e0, 0xe, _f.local_a8);
-                    (*(char *)(DAT_0069f2a2 + *(short *)DAT_006dc7e0 * 0xe78))++;
-                    *(char *)(DAT_006adb21 + _f.local_a0 * 0xae) = 0xe;
-                    *(char *)(DAT_006adb8a + _f.local_a0 * 0xae) = 0;
-                    *(char *)(DAT_006adb8b + _f.local_a0 * 0xae) = 0;
+                    (teams[*(short *)DAT_006dc7e0].field_772)++;
+                    drivers[_f.local_a0].team = 0xe;
+                    drivers[_f.local_a0].field_6a = 0;
+                    drivers[_f.local_a0].field_6b = 0;
                     FUN_0042b430();
                     FUN_00406e20(4);
                     FUN_0044ead0(0);

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00522490.
 
-extern int DAT_00638ba8;
+#include "car.h"
 
 int FUN_00522490(int param_1)
 {
@@ -25,19 +25,19 @@ int FUN_00522490(int param_1)
     _f.local_14 = -1;
     _f.local_1c = -1;
     _f.local_4 = -1;
-    return *(unsigned char *)(param_1 * 0x606 + DAT_00638ba8 + 0x5a0);
+    return cars[param_1].field_5a0;
     for (_f.local_20 = 0; _f.local_20 < 3; _f.local_20++) {
         _f.local_18 = 1;
         _f.local_24 = _f.local_10;
         switch (_f.local_20) {
         case 0:
-            _f.local_c = param_1 * 0x606 + DAT_00638ba8 + 0x594;
+            _f.local_c = (int)cars[param_1].field_594;
             break;
         case 1:
-            _f.local_c = param_1 * 0x606 + DAT_00638ba8 + 0x57c;
+            _f.local_c = (int)cars[param_1].field_57c;
             break;
         case 2:
-            _f.local_c = param_1 * 0x606 + DAT_00638ba8 + 0x588;
+            _f.local_c = (int)cars[param_1].field_588;
             break;
         }
         if (*(short *)(_f.local_c) != -1) {

@@ -3,11 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern short DAT_00645d02;
 extern int DAT_0069c998;
-extern char DAT_0069eb35;
-extern unsigned char DAT_0069eb38;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006e8a00;
@@ -52,11 +51,11 @@ void FUN_00453760(void)
             FUN_00504890((int)DAT_006dc7e0, 5, DAT_006e8b04);
         }
         else {
-            (&DAT_0069eb38)[DAT_006dc7e0 * 0xe78] = (unsigned char)DAT_006e8b04;
+            teams[DAT_006dc7e0].engine_races_left = (unsigned char)DAT_006e8b04;
             DAT_0069c998 = (int)DAT_006dc7e0;
-            DAT_006e8b04 = (unsigned int)(unsigned char)(&DAT_0069eb35)[DAT_006dc7e0 * 0xe78];
+            DAT_006e8b04 = (unsigned int)teams[DAT_006dc7e0].engine;
             FUN_0044ead0(0);
-            FUN_00504890((int)DAT_006dc7e0, 9, (&DAT_0069eb38)[DAT_006dc7e0 * 0xe78]);
+            FUN_00504890((int)DAT_006dc7e0, 9, teams[DAT_006dc7e0].engine_races_left);
         }
         break;
     default:

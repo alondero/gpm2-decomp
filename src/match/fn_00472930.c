@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
-extern char DAT_0069ec2c;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -30,5 +30,5 @@ void FUN_00472930(void)
     iVar2 = (int)&DAT_006dace0;
     uVar1 = FUN_00406de0(iVar2, 0x22, 0x112, 0, 0xdc);
     DAT_006dd4f8 = 0xb;
-    FUN_004a61e0(&DAT_00717d88, *(unsigned int *)(&DAT_0069ec2c + (&DAT_006dc7e0)[0] * 0xe78), uVar1, 0x112, 0);
+    FUN_004a61e0(&DAT_00717d88, teams[(&DAT_006dc7e0)[0]].insurance_cost, uVar1, 0x112, 0);
 }

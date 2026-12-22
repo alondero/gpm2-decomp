@@ -7,15 +7,10 @@
 #include <windows.h>
 #undef atol
 #undef sprintf
+#include "team.h"
 
 extern int DAT_0069c994;
 extern char DAT_0069f4e0;
-extern char DAT_0069f4e4;
-extern char DAT_0069f4e8;
-extern char DAT_0069f4ec;
-extern char DAT_0069f4f8;
-extern char DAT_0069f4fc;
-extern char DAT_0069f500;
 extern char DAT_006b3d28;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -82,8 +77,8 @@ void FUN_00474390(void)
                     FUN_0044d760(DAT_006e932c, (char *)s.ce0, (char *)s.cdc, 0);
                     return;
                 }
-                if ((0 < (int)(*(unsigned int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78) - s.local_8)) &&
-                    ((int)(*(unsigned int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78) - s.local_8) < 1000)) {
+                if ((0 < (int)(teams[DAT_006dc7e0].loan_remaining - s.local_8)) &&
+                    ((int)(teams[DAT_006dc7e0].loan_remaining - s.local_8) < 1000)) {
                     LoadStringA(DAT_006f7348, 0x2264, &DAT_006e8a00, 0xff);
                     s.ce4 = (int)&DAT_006e8a00;
                     LoadStringA(DAT_006f7348, 0x2398, &DAT_006dace0, 0xff);
@@ -92,26 +87,26 @@ void FUN_00474390(void)
                     return;
                 }
                 DAT_006b3d28 = 1;
-                if (*(unsigned int *)(&DAT_0069f4ec + DAT_006dc7e0 * 0xe78) < s.local_8) {
-                    s.local_8 = *(unsigned int *)(&DAT_0069f4ec + DAT_006dc7e0 * 0xe78);
+                if (teams[DAT_006dc7e0].cash < s.local_8) {
+                    s.local_8 = teams[DAT_006dc7e0].cash;
                 }
-                if (*(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) < s.local_8) {
-                    s.local_8 = *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78);
+                if (teams[DAT_006dc7e0].loan < s.local_8) {
+                    s.local_8 = teams[DAT_006dc7e0].loan;
                 }
-                if (*(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78) < (int)s.local_8) {
-                    s.local_8 = *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78);
+                if (teams[DAT_006dc7e0].loan_remaining < (int)s.local_8) {
+                    s.local_8 = teams[DAT_006dc7e0].loan;
                 }
-                s.local_c = *(unsigned int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78);
-                *(unsigned int *)(&DAT_0069f4e8 + DAT_006dc7e0 * 0xe78) = s.local_8;
+                s.local_c = teams[DAT_006dc7e0].loan_remaining;
+                teams[DAT_006dc7e0].loan_repay = s.local_8;
                 *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) =
                     *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) - s.local_8;
                 FUN_00473900(1);
-                if (0 < *(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78)) {
+                if (0 < teams[DAT_006dc7e0].loan_remaining) {
                     LoadStringA(DAT_006f7348, 0x2266, &DAT_006dace0, 0xff);
                     s.cec = (int)&DAT_006dace0;
-                    sprintf(s.local_d4, (char *)s.cec, FUN_004a6370(*(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78)),
-                        *(int *)(&DAT_0069f4f8 + DAT_006dc7e0 * 0xe78),
-                        FUN_004a63b0(*(int *)(&DAT_0069f4fc + DAT_006dc7e0 * 0xe78)));
+                    sprintf(s.local_d4, (char *)s.cec, FUN_004a6370(teams[DAT_006dc7e0].loan_remaining),
+                        teams[DAT_006dc7e0].loan_races_left,
+                        FUN_004a63b0(teams[DAT_006dc7e0].loan_instalment));
                 }
                 else {
                     LoadStringA(DAT_006f7348, 0x2265, &DAT_006dace0, 0xff);
@@ -123,7 +118,7 @@ void FUN_00474390(void)
                 s.result = FUN_0044d760(DAT_006e932c, s.local_d4, (char *)s.cf4, 4);
                 if (s.result == 7) {
                     FUN_00406e20(0);
-                    *(unsigned int *)(&DAT_0069f4e4 + DAT_006dc7e0 * 0xe78) = s.local_8;
+                    teams[DAT_006dc7e0].loan_borrow = s.local_8;
                     *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) =
                         *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) + s.local_8;
                     FUN_00473900(0);
@@ -138,10 +133,10 @@ void FUN_00474390(void)
                 s.cfc = (int)&DAT_006dace0;
                 FUN_0044d760(DAT_006e932c, (char *)s.cfc, (char *)s.cf8, 0);
                 FUN_004de2e0((int)DAT_006dc7e0, 0, 5, 0x15,
-                    *(unsigned int *)(&DAT_0069f4e8 + DAT_006dc7e0 * 0xe78),
-                    *(unsigned int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78),
-                    *(unsigned int *)(&DAT_0069f4fc + DAT_006dc7e0 * 0xe78),
-                    *(unsigned int *)(&DAT_0069f4f8 + DAT_006dc7e0 * 0xe78), 0xffffffff);
+                    teams[DAT_006dc7e0].loan_repay,
+                    teams[DAT_006dc7e0].loan_remaining,
+                    teams[DAT_006dc7e0].loan_instalment,
+                    teams[DAT_006dc7e0].loan_races_left, 0xffffffff);
             }
             else {
                 s.avail = FUN_00475610();
@@ -172,20 +167,20 @@ void FUN_00474390(void)
                     return;
                 }
                 DAT_006b3d28 = 1;
-                *(unsigned int *)(&DAT_0069f4e4 + DAT_006dc7e0 * 0xe78) = s.local_8;
+                teams[DAT_006dc7e0].loan_borrow = s.local_8;
                 *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) =
                     *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) + s.local_8;
                 FUN_00473900(0);
                 LoadStringA(DAT_006f7348, 0x226b, &DAT_006dace0, 0xff);
                 s.c118 = (int)&DAT_006dace0;
-                sprintf(s.local_d4, (char *)s.c118, FUN_004a6370(*(int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78)),
-                    *(int *)(&DAT_0069f4f8 + DAT_006dc7e0 * 0xe78),
-                    FUN_004a63b0(*(int *)(&DAT_0069f4fc + DAT_006dc7e0 * 0xe78)));
+                sprintf(s.local_d4, (char *)s.c118, FUN_004a6370(teams[DAT_006dc7e0].loan_remaining),
+                    teams[DAT_006dc7e0].loan_races_left,
+                    FUN_004a63b0(teams[DAT_006dc7e0].loan_instalment));
                 LoadStringA(DAT_006f7348, 0x2264, &DAT_006e8a00, 0xff);
                 s.c11c = (int)&DAT_006e8a00;
                 s.result = FUN_0044d760(DAT_006e932c, s.local_d4, (char *)s.c11c, 4);
                 if (s.result == 7) {
-                    *(unsigned int *)(&DAT_0069f4e8 + DAT_006dc7e0 * 0xe78) = s.local_8;
+                    teams[DAT_006dc7e0].loan_repay = s.local_8;
                     *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) =
                         *(unsigned int *)(&DAT_0069f4e0 + DAT_006dc7e0 * 0xe78) - s.local_8;
                     FUN_00473900(1);
@@ -200,10 +195,10 @@ void FUN_00474390(void)
                 s.c124 = (int)&DAT_006dace0;
                 FUN_0044d760(DAT_006e932c, (char *)s.c124, (char *)s.c120, 0);
                 FUN_004de2e0((int)DAT_006dc7e0, 0, 5, 0x14,
-                    *(unsigned int *)(&DAT_0069f4e4 + DAT_006dc7e0 * 0xe78),
-                    *(unsigned int *)(&DAT_0069f500 + DAT_006dc7e0 * 0xe78),
-                    *(unsigned int *)(&DAT_0069f4f8 + DAT_006dc7e0 * 0xe78),
-                    *(unsigned int *)(&DAT_0069f4fc + DAT_006dc7e0 * 0xe78), 0xffffffff);
+                    teams[DAT_006dc7e0].loan_borrow,
+                    teams[DAT_006dc7e0].loan_remaining,
+                    teams[DAT_006dc7e0].loan_races_left,
+                    teams[DAT_006dc7e0].loan_instalment, 0xffffffff);
             }
             FUN_00473450();
             FUN_0044d6a0(0x14, 0x14, 0xf0, 0xf9);

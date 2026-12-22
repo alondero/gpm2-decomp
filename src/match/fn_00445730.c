@@ -3,12 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "driver.h"
 
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
 extern unsigned int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern unsigned int DAT_006dc704;
@@ -50,9 +49,9 @@ void FUN_00445730(void)
     DAT_0069c998 = 0xffffffff;
     DAT_0069c99c = 0xffffffff;
     for (; frame.loop < 0x4e; frame.loop = frame.loop + 1) {
-        *frame.out = (unsigned char)(&DAT_006adb21)[frame.loop * 0xae];
+        *frame.out = drivers[frame.loop].team;
         frame.out = frame.out + 1;
-        *frame.out = (unsigned char)(&DAT_006adb22)[frame.loop * 0xae];
+        *frame.out = drivers[frame.loop].seat;
         frame.out = frame.out + 1;
     }
     DAT_006dc704 = DAT_006e8ed0;

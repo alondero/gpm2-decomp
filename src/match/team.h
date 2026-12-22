@@ -1,0 +1,233 @@
+/* Team records: the table at virtual address 0x0069eb30, saved to disk as one block.
+ *
+ * Offsets, widths and strides come from the exact code: run
+ * `python tools/match_records.py teams`. Names come from on-screen labels, the
+ * developer page FUN_004d3a40 and the documents named beside them. A member
+ * called field_XXX or unknown_XXX is one whose meaning is not proven yet.
+ */
+#ifndef TEAM_H
+#define TEAM_H
+
+#pragma pack(push, 1)
+
+/* A signed deal for next season. FUN_00429910 fills it from the offer screen. */
+struct contract {
+    unsigned char person;               /* +0x00 index in the staff or driver table; 0x21 is nobody */
+    char unknown_01;                    /* +0x01 */
+    int salary;                         /* +0x02 */
+    unsigned char races;                /* +0x06 */
+    char unknown_07;                    /* +0x07 */
+    int race_bonus;                     /* +0x08 */
+    int championship_bonus;             /* +0x0c */
+    unsigned char field_10;             /* +0x10 */
+    unsigned char ability;              /* +0x11 copied from the person's record */
+    char name[30];                      /* +0x12 */
+    unsigned char is_signed;            /* +0x30 the deal counts only when this is not zero */
+    char unknown_31;                    /* +0x31 */
+    short field_32;                     /* +0x32 */
+};
+
+/* One role's share of the manufacturing lines, set by FUN_00476650 (docs/CAR-COMPONENTS.md). */
+struct line_share {
+    short overall;                      /* +0x00 percent */
+    short active_lines;                 /* +0x02 */
+    short line[10];                     /* +0x04 percent, nine lines used */
+};
+
+/* Work on one manufacturing line, by the role that does it (docs/CAR-COMPONENTS.md). */
+struct line_work {
+    int design;                         /* +0x00 */
+    int engineering;                    /* +0x04 */
+    int mechanics;                      /* +0x08 */
+};
+
+/* A department's output for the week (docs/FINANCE.md, FUN_004c1130). */
+struct department {
+    int output;                         /* +0x00 */
+    int available;                      /* +0x04 spent by development; reset each race */
+    int capacity;                       /* +0x08 */
+};
+
+/* One seat in a finished season, copied from the driver by FUN_004c2ff0. */
+struct season_seat {
+    short driver;                       /* +0x00 0xff is nobody */
+    unsigned short position;            /* +0x02 in the drivers' championship */
+    unsigned short points;              /* +0x04 */
+    unsigned short wins;                /* +0x06 */
+};
+
+struct season_result {
+    struct season_seat seats[3];        /* +0x00 */
+    short points;                       /* +0x18 */
+    unsigned short position;            /* +0x1a 0 is champion */
+};
+
+/* One entry of the testing programme (FUN_004fb680). */
+struct test_run {
+    short value[26];                    /* +0x00 */
+};
+
+struct team {
+    unsigned char name;                 /* +0x000 index in the team name table 0x0069e0f0 */
+    unsigned char manager;              /* +0x001 index in the manager name table 0x0071d168 */
+    unsigned char logo;                 /* +0x002 */
+    unsigned char livery;               /* +0x003 0 is A in picture names such as tvs\tyreA.pcx */
+    unsigned char field_004;            /* +0x004 */
+    unsigned char engine;               /* +0x005 index in the engine table 0x0069def0 */
+    unsigned char field_006;            /* +0x006 */
+    unsigned char field_007;            /* +0x007 */
+    unsigned char engine_races_left;    /* +0x008 */
+    unsigned char previous_engine;      /* +0x009 "Engine: -1" */
+    unsigned char older_engine;         /* +0x00a "Engine: -2" */
+    unsigned char control;              /* +0x00b 0 computer, 1 player, 2 not in the championship */
+    unsigned char tyre_supplier;        /* +0x00c 5 is none; docs/FINANCE.md for all four suppliers */
+    char unknown_00d;                   /* +0x00d */
+    unsigned char tyre_races;           /* +0x00e length of the contract */
+    unsigned char tyre_races_left;      /* +0x00f */
+    int tyre_cost;                      /* +0x010 per race */
+    unsigned char parts_supplier;       /* +0x014 */
+    unsigned char field_015;            /* +0x015 */
+    char unknown_016[2];                /* +0x016 */
+    unsigned char fuel_supplier;        /* +0x018 */
+    char unknown_019;                   /* +0x019 */
+    unsigned char fuel_races;           /* +0x01a */
+    unsigned char fuel_races_left;      /* +0x01b */
+    int fuel_cost;                      /* +0x01c per race */
+    unsigned char security_adviser;     /* +0x020 5 is none */
+    unsigned char security_races;       /* +0x021 */
+    unsigned char security_races_left;  /* +0x022 */
+    char unknown_023;                   /* +0x023 */
+    int security_cost;                  /* +0x024 per race */
+    unsigned char home_circuit;         /* +0x028 "Home Site"; drivers and engine makers have one too */
+    unsigned char home_country;         /* +0x029 */
+    unsigned char facility_state[6];    /* +0x02a 1 being built, 2 built */
+    unsigned char facility_races_left[6]; /* +0x030 until it is built */
+    unsigned short chassis_year;        /* +0x036 season the new chassis is for */
+    unsigned short chassis_work;        /* +0x038 */
+    unsigned short chassis_work_needed; /* +0x03a */
+    unsigned char chassis_percent;      /* +0x03c */
+    unsigned char part_stage[19];       /* +0x03d by component; docs/CAR-COMPONENTS.md */
+    unsigned short part_progress[19];   /* +0x050 */
+    unsigned short part_progress_needed[19]; /* +0x076 */
+    unsigned char part_allocation[19];  /* +0x09c percent of engineering work */
+    unsigned char part_stages_needed[19]; /* +0x0af */
+    unsigned char part_facility_hired[19]; /* +0x0c2 */
+    unsigned char training_result[7];   /* +0x0d5 by area: 1 car, 2 driver, 3 pit stops, 4 distance, 5 improvements */
+    unsigned char training_area;        /* +0x0dc */
+    unsigned char field_0dd;            /* +0x0dd */
+    unsigned char tests_today;          /* +0x0de two at most */
+    unsigned char field_0df;            /* +0x0df */
+    unsigned char field_0e0;            /* +0x0e0 */
+    unsigned char field_0e1;            /* +0x0e1 flags */
+    unsigned char field_0e2;            /* +0x0e2 */
+    char unknown_0e3;                   /* +0x0e3 */
+    int insurance_premium[3];           /* +0x0e4 by seat; docs/FINANCE.md */
+    int insurance_policy[3];            /* +0x0f0 by seat, bits */
+    int insurance_cost;                 /* +0x0fc */
+    unsigned char field_100[26][6];     /* +0x100 by sponsor */
+    unsigned short sponsor_interest[26]; /* +0x19c by sponsor */
+    int sponsor_income;                 /* +0x1d0 total signed (FUN_0047b0f0) */
+    unsigned char sponsor_offers[26];   /* +0x1d4 offers made to each sponsor */
+    unsigned char sponsor_count;        /* +0x1ee */
+    unsigned char field_1ef;            /* +0x1ef percent */
+    unsigned char sponsor[30];          /* +0x1f0 by place on the car; 0xff is empty */
+    int sponsor_value[30];              /* +0x20e */
+    unsigned char sponsor_races_left[30]; /* +0x286 */
+    unsigned char sponsor_races[30];    /* +0x2a4 */
+    unsigned char field_2c2[30];        /* +0x2c2 by place on the car */
+    unsigned char goods_state[20];      /* +0x2e0 merchandise: 0 sells, 0x1a costs, 0xff is empty */
+    int goods_value[20];                /* +0x2f4 */
+    unsigned char goods_races_left[20]; /* +0x344 */
+    unsigned char goods_races[20];      /* +0x358 */
+    struct line_share line_share[3];    /* +0x36c designer, engineer, mechanic */
+    struct contract contracts[7];       /* +0x3b4 four chiefs, then three drivers */
+    unsigned char line_progress[9];     /* +0x520 percent */
+    char unknown_529;                   /* +0x529 */
+    struct line_work line_done[9];      /* +0x52a */
+    struct line_work line_needed[9];    /* +0x596 */
+    struct department mechanics;        /* +0x602 */
+    struct department design;           /* +0x60e */
+    struct department engineering;      /* +0x61a */
+    unsigned char field_626;            /* +0x626 */
+    unsigned char field_627;            /* +0x627 */
+    unsigned char field_628;            /* +0x628 */
+    unsigned char best_part[19];        /* +0x629 highest part number reached, by component */
+    unsigned char part_owned[19][16];   /* +0x63c by component and part number; 0x10 is empty */
+    int field_76c;                      /* +0x76c */
+    unsigned char times_cheated;        /* +0x770 "Times Cheated" */
+    unsigned char absent;               /* +0x771 not at this race (docs/RACE-CAR-STATE.md) */
+    unsigned char field_772;            /* +0x772 */
+    unsigned char quality;              /* +0x773 0 is best */
+    unsigned char field_774;            /* +0x774 */
+    unsigned char morale;               /* +0x775 "Team morale" */
+    unsigned char position;             /* +0x776 in the championship, 0 leads */
+    unsigned char successive_wins;      /* +0x777 "Successive wins" */
+    unsigned char last_position;        /* +0x778 final position in the previous season */
+    unsigned char championships;        /* +0x779 "Championships Won" */
+    unsigned short races;               /* +0x77a "Races Participated" */
+    unsigned short wins;                /* +0x77c "Total Wins" */
+    unsigned short poles;               /* +0x77e "Pole Positions" */
+    unsigned short total_points;        /* +0x780 "Total Points" */
+    unsigned char season_wins;          /* +0x782 */
+    unsigned char season_seconds;       /* +0x783 */
+    unsigned char season_thirds;        /* +0x784 */
+    unsigned char staff_talks[4][33];   /* +0x785 state of talks, by role and person */
+    unsigned char driver_talks[109];    /* +0x809 */
+    char field_876[34];                 /* +0x876 */
+    struct season_result history[10];   /* +0x898 */
+    int loan;                           /* +0x9b0 "Loan amount" */
+    int loan_borrow;                    /* +0x9b4 "Borrow" */
+    int loan_repay;                     /* +0x9b8 "Repay" */
+    int cash;                           /* +0x9bc "Cash in bank" */
+    int loan_interest;                  /* +0x9c0 */
+    int field_9c4;                      /* +0x9c4 */
+    int loan_races_left;                /* +0x9c8 */
+    int loan_instalment;                /* +0x9cc next payment */
+    int loan_remaining;                 /* +0x9d0 */
+    int cash_last_race;                 /* +0x9d4 */
+    int cash_last_season;               /* +0x9d8 */
+    int field_9dc;                      /* +0x9dc a quarter of the opening balance */
+    unsigned char loan_rate;            /* +0x9e0 percent */
+    char unknown_9e1;                   /* +0x9e1 */
+    int transport_cost;                 /* +0x9e2 */
+    int field_9e6;                      /* +0x9e6 */
+    int race_ledger[32];                /* +0x9ea by category; docs/FINANCE.md */
+    int year_ledger[32];                /* +0xa6a */
+    unsigned char field_aea;            /* +0xaea */
+    unsigned char field_aeb;            /* +0xaeb */
+    unsigned short points;              /* +0xaec this season */
+    unsigned char car_number[3];        /* +0xaee by seat */
+    char race_driver[3];                /* +0xaf1 */
+    unsigned short offences;            /* +0xaf4 caught spying; docs/CAR-COMPONENTS.md */
+    unsigned short enquiries;           /* +0xaf6 teams already investigated, bits */
+    short field_af8;                    /* +0xaf8 */
+    unsigned short field_afa;           /* +0xafa */
+    unsigned short field_afc;           /* +0xafc */
+    char setup_name[3][66];             /* +0xafe */
+    char unknown_bc4[2];                /* +0xbc4 */
+    struct test_run tests[12];          /* +0xbc6 */
+    short test_count;                   /* +0xe36 */
+    short tyre_haggle;                  /* +0xe38 percent added in supplier talks */
+    short fuel_haggle;                  /* +0xe3a */
+    short parts_haggle;                 /* +0xe3c */
+    short security_haggle;              /* +0xe3e */
+    unsigned char parts_races;          /* +0xe40 length of the parts contract */
+    unsigned char parts_races_left;     /* +0xe41 */
+    int parts_cost;                     /* +0xe42 per race */
+    unsigned char field_e46;            /* +0xe46 */
+    unsigned char field_e47;            /* +0xe47 */
+    unsigned char field_e48[6][3];      /* +0xe48 */
+    unsigned char difficulty;           /* +0xe5a */
+    char unknown_e5b[29];               /* +0xe5b */
+};
+
+#pragma pack(pop)
+
+extern struct team teams[14];
+
+/* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
+ * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */
+extern int team_padding_0, team_padding_1, team_padding_2, team_padding_3, team_padding_4,
+    team_padding_5, team_padding_6, team_padding_7;
+
+#endif

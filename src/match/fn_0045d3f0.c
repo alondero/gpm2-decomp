@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern int unused_0;
 extern char DAT_00680410;
@@ -62,7 +63,7 @@ void FUN_0045d3f0(void)
         char local_cc[200];
     } frame;
 
-    if ((&DAT_0069eb5d)[DAT_006dc7e0 * 0xe78] != '') {
+    if (teams[DAT_006dc7e0].facility_state[3] != '') {
         LoadStringA(DAT_006f7348, 0x1d24, &DAT_006dace0, 0xff);
         frame.ff = (int)&DAT_006dace0;
         sprintf(frame.local_cc, frame.ff, FUN_004a6370(50000));

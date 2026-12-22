@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047da40.
 
+#include "team.h"
+
 extern char DAT_00680380[];
 extern char DAT_0069ee10[];
 extern char DAT_0069ee24[];
@@ -38,7 +40,7 @@ int FUN_0047da40(int param_1, int param_2, int param_3, char param_4)
 #pragma pack(pop)
 
     _f.local_d0 = 1;
-    _f.local_cc = *(unsigned char *)(DAT_0069f2a6 + param_1 * 0xe78);
+    _f.local_cc = teams[param_1].position;
     if (*(unsigned char *)(DAT_00680380 + param_2) == 0) {
         LoadStringA(DAT_006f7348, 0x1fa5, (int)DAT_006e8a00, 0xff);
         _f.local_d4 = (int)DAT_006e8a00;
@@ -54,10 +56,10 @@ int FUN_0047da40(int param_1, int param_2, int param_3, char param_4)
         LoadStringA(DAT_006f7348, 0x1fa5, (int)DAT_006e8a00, 0xff);
         _f.local_e0 = (int)DAT_006e8a00;
         if (FUN_0044d760(DAT_006e932c, (int)_f.local_c8, _f.local_e0, 4) == 6) {
-            *(char *)(DAT_0069ee10 + param_2 + param_1 * 0xe78) = 0x1a;
+            teams[param_1].goods_state[param_2] = 0x1a;
             *(int *)(DAT_0069ee24 + (param_2 << 2) + param_1 * 0xe78) = param_3;
-            *(char *)(DAT_0069ee74 + param_2 + param_1 * 0xe78) = param_4;
-            *(char *)(DAT_0069ee88 + param_2 + param_1 * 0xe78) = param_4;
+            teams[param_1].goods_races_left[param_2] = param_4;
+            teams[param_1].goods_races[param_2] = param_4;
             FUN_004de2e0(param_1, 0, 6, 0, param_2, param_3, (unsigned char)param_4);
             return 1;
         }
@@ -73,10 +75,10 @@ int FUN_0047da40(int param_1, int param_2, int param_3, char param_4)
         LoadStringA(DAT_006f7348, 0x1fa5, (int)DAT_006e8a00, 0xff);
         _f.local_e8 = (int)DAT_006e8a00;
         if (FUN_0044d760(DAT_006e932c, (int)_f.local_c8, _f.local_e8, 4) == 6) {
-            *(char *)(DAT_0069ee10 + param_2 + param_1 * 0xe78) = 0;
+            teams[param_1].goods_state[param_2] = 0;
             *(int *)(DAT_0069ee24 + (param_2 << 2) + param_1 * 0xe78) = param_3;
-            *(char *)(DAT_0069ee74 + param_2 + param_1 * 0xe78) = param_4;
-            *(char *)(DAT_0069ee88 + param_2 + param_1 * 0xe78) = param_4;
+            teams[param_1].goods_races_left[param_2] = param_4;
+            teams[param_1].goods_races[param_2] = param_4;
             FUN_004de2e0(param_1, 0, 6, 1, param_2, param_3, (unsigned char)param_4);
             _f.local_d0 = 1;
         }

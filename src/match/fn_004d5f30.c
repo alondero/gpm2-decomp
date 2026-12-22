@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
 extern unsigned short DAT_006dc7e0;
 extern unsigned int DAT_006e932c;
 extern unsigned char DAT_0071a7c8;
@@ -30,7 +30,7 @@ unsigned int __stdcall FUN_004d5f30(HWND param_1, unsigned int param_2, unsigned
         for (s.local_c = 0; (int)s.local_c < 0xe; s.local_c = s.local_c + 1) {
             if (SendMessageA(s.pHVar1, 0x143, s.local_c,
                 (LPARAM)(&DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[s.local_c * 0xe78] * 0x14)) != 0) {
+                (unsigned int)teams[s.local_c].name * 0x14)) != 0) {
                 MessageBoxA(DAT_006e932c, s_NO_SPACE_IN_COMBO_BOX_0071a7cc, &DAT_0071a7c8, 0);
             }
         }

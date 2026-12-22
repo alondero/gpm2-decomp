@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00443160.
 
-extern unsigned char DAT_0069eb58;
-extern unsigned char DAT_0069eb59;
+#include "team.h"
+
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b6604;
@@ -30,10 +30,10 @@ unsigned int FUN_00443160(int param_1, unsigned int param_2)
             (int)*(short *)(&DAT_006ac4fc + f.first * 0x4c + f.loop * 2));
     }
     f.result = f.result + f.sum * 500;
-    if ((unsigned int)(unsigned char)(&DAT_0069eb58)[param_1 * 0xe78] != param_2) {
+    if ((unsigned int)teams[param_1].home_circuit != param_2) {
         f.result = f.result +
             (unsigned int)(*(int *)(&DAT_007168d8 +
-            (unsigned int)(unsigned char)(&DAT_0069eb59)[param_1 * 0xe78] * 4 +
+            (unsigned int)teams[param_1].home_country * 4 +
             *(short *)(&DAT_006b6604 + param_2 * 0x94) * 0x54) * f.sum) / 100;
     }
     else {

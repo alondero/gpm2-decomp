@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ab510.
 
-extern unsigned char DAT_0069eb3b;
+#include "team.h"
 
 int FUN_004ab510(int param_1, unsigned int param_2)
 {
@@ -12,7 +12,7 @@ int FUN_004ab510(int param_1, unsigned int param_2)
         if (param_1 == 0xd) {
             param_1 = 0;
         }
-        if ((unsigned char)(&DAT_0069eb3b)[param_1 * 0xe78] == param_2) {
+        if (teams[param_1].control == param_2) {
             return param_1;
         }
     }

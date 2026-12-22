@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005226a0.
 
-extern unsigned char *DAT_00638ba8;
+#include "car.h"
 
 int FUN_005226a0(int record, int part)
 {
@@ -9,13 +9,13 @@ int FUN_005226a0(int record, int part)
 
     switch (part) {
     case 0:
-        result = (int)(DAT_00638ba8 + record * 0x606 + 0x594);
+        result = (int)((int)cars[record].field_594);
         break;
     case 1:
-        result = (int)(DAT_00638ba8 + record * 0x606 + 0x57c);
+        result = (int)((int)cars[record].field_57c);
         break;
     case 2:
-        result = (int)(DAT_00638ba8 + record * 0x606 + 0x588);
+        result = (int)((int)cars[record].field_588);
         break;
     }
     return result;

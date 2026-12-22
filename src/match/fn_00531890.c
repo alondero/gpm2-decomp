@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 extern unsigned int DAT_0057b2ee;
 extern unsigned int DAT_00638ba8;
@@ -30,16 +31,16 @@ void FUN_00531890(int param_1, unsigned int param_2)
     }
     for (frame.loop = 0; (int)frame.loop < 0x27; frame.loop = frame.loop + 1) {
         if ((((FUN_0051ef20(frame.loop) != 0) &&
-            (*(unsigned char *)(frame.loop * 0x606 + 0x18 + DAT_00638ba8) == 0)) ||
+            (cars[frame.loop].field_018 == 0)) ||
             (frame.loop == 0)) || (frame.loop == 0x10)) {
             *frame.out = *(unsigned char *)(frame.loop * 0x606 + 10 + DAT_00638ba8) | (unsigned char)((frame.loop & 0xf) << 4);
             frame.out = frame.out + 1;
-            *frame.out = (unsigned char)((int)*(short *)(frame.loop * 0x606 + DAT_00638ba8) / 3);
+            *frame.out = (unsigned char)((int)cars[frame.loop].x / 3);
             frame.out = frame.out + 1;
-            *frame.out = (unsigned char)((int)*(short *)(frame.loop * 0x606 + 2 + DAT_00638ba8) / 2);
+            *frame.out = (unsigned char)((int)cars[frame.loop].y / 2);
             frame.out = frame.out + 1;
             if ((FUN_0051ef20(frame.loop) != 0) &&
-                (*(unsigned char *)(frame.loop * 0x606 + 0x18 + DAT_00638ba8) == 0)) {
+                (cars[frame.loop].field_018 == 0)) {
                 *frame.out = *(unsigned char *)(frame.loop * 0x606 + 6 + DAT_00638ba8);
                 frame.out = frame.out + 1;
             }

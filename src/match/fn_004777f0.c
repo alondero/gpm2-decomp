@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004777f0.
 
+#include "team.h"
+
 extern char DAT_00511610[];
-extern char DAT_0069eb50[];
-extern char DAT_0069f626[];
 extern char DAT_006dfa4e[];
 extern int qsort();
 extern int rand();
@@ -97,11 +97,11 @@ int FUN_004777f0(int param_1, int param_2)
         *(int *)(_f.local_bc + _f.local_9c * 6) = 0xa - *(short *)(DAT_006dfa4e + _f.local_9c * 0x24);
     }
     qsort((int)_f.local_bc, 5, 6, (int)DAT_00511610);
-    for (_f.local_4 = 0; _f.local_4 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_4 * 6) != *(unsigned char *)(DAT_0069eb50 + param_1 * 0xe78); _f.local_4++) {
+    for (_f.local_4 = 0; _f.local_4 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_4 * 6) != teams[param_1].security_adviser; _f.local_4++) {
     }
-    for (_f.local_98 = 0; _f.local_98 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_98 * 6) != *(unsigned char *)(DAT_0069eb50 + param_2 * 0xe78); _f.local_98++) {
+    for (_f.local_98 = 0; _f.local_98 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_98 * 6) != teams[param_2].security_adviser; _f.local_98++) {
     }
-    if ((1 << (char)param_2 & *(unsigned short *)(DAT_0069f626 + param_1 * 0xe78)) != 0) {
+    if ((1 << (char)param_2 & teams[param_1].enquiries) != 0) {
         return 0;
     }
     if (*(int *)((char *)&_f.local_94 + (_f.local_98 << 2) + (_f.local_4 + 0) * 0x18) > rand() * 0x64 / 0x7fff) {

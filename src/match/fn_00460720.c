@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern char DAT_00692f9c;
 extern unsigned char DAT_0069eb5a;
@@ -83,9 +84,9 @@ void FUN_00460720(void)
             else {
                 f.local_d0 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
             }
-            if ((&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.local_d0] == 0) {
+            if (teams[DAT_006dc7e0].facility_state[f.local_d0] == 0) {
                 if (*(unsigned int *)(&DAT_00717680 + f.local_d0 * 4) >
-                    *(unsigned int *)(&DAT_0069f4ec + DAT_006dc7e0 * 0xe78)) {
+                    teams[DAT_006dc7e0].cash) {
                     LoadStringA(DAT_006f7348, 0x2264, &DAT_006e8a00, 0xff);
                     f.c_d4 = (int)&DAT_006e8a00;
                     LoadStringA(DAT_006f7348, 0x2419, &DAT_006dace0, 0xff);
@@ -102,16 +103,16 @@ void FUN_00460720(void)
                     f.c_e4 = (int)&DAT_006dace0;
                     if (FUN_0044d760(DAT_006e932c, f.local_cc, f.c_e4, 4) == 6) {
                         FUN_00475390((int)DAT_006dc7e0, 0x1b, *(unsigned int *)(&DAT_00717680 + f.local_d0 * 4));
-                        if (*(int *)(&DAT_0069f4ec + DAT_006dc7e0 * 0xe78) != 0) {
-                            (&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.local_d0] = 1;
-                            (&DAT_0069eb60)[DAT_006dc7e0 * 0xe78 + f.local_d0] = 0x10;
+                        if (teams[DAT_006dc7e0].cash != 0) {
+                            teams[DAT_006dc7e0].facility_state[f.local_d0] = 1;
+                            teams[DAT_006dc7e0].facility_races_left[f.local_d0] = 0x10;
                             FUN_00450010(DAT_00717610);
                         }
                         FUN_0044ead0(0);
                     }
                 }
             }
-            else if ((&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.local_d0] == 2) {
+            else if (teams[DAT_006dc7e0].facility_state[f.local_d0] == 2) {
                 LoadStringA(DAT_006f7348, f.local_d0 + 0x1cca, &DAT_006e8a00, 0xff);
                 f.c_e8 = (int)&DAT_006e8a00;
                 LoadStringA(DAT_006f7348, 0x1cdb, &DAT_006dace0, 0xff);
@@ -121,7 +122,7 @@ void FUN_00460720(void)
                 f.c_f0 = (int)&DAT_006dace0;
                 if (FUN_0044d760(DAT_006e932c, f.local_cc, f.c_f0, 4) == 6) {
                     FUN_00475390((int)DAT_006dc7e0, 0x1c, *(unsigned int *)(&DAT_00717698 + f.local_d0 * 4));
-                    (&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.local_d0] = 0;
+                    teams[DAT_006dc7e0].facility_state[f.local_d0] = 0;
                     FUN_00473090(DAT_00717610, DAT_00717610, 0, 0);
                     FUN_00450270(DAT_00717610, 0);
                     FUN_0044ead0(0);

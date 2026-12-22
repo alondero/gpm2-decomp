@@ -1,16 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00442a60.
 
+#include "team.h"
+
 extern unsigned char DAT_0069cf0c;
 extern short DAT_0069cf0e;
 extern short DAT_0069eb24;
-extern char DAT_0069eb58;
 
 unsigned int FUN_00442a60(int param_1, unsigned int param_2)
 {
     int local_8;
 
-    if ((unsigned char)(&DAT_0069eb58)[param_1 * 0xe78] == param_2) {
+    if (teams[param_1].home_circuit == param_2) {
         return 1;
     }
     if (DAT_0069eb24 == 0) {

@@ -1,19 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ce860.
 
+#include "team.h"
+
 extern int DAT_0057b2ea;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern char DAT_0069e0f0[];
 extern short DAT_0069eb24;
-extern char DAT_0069eb30[];
-extern char DAT_0069eb33[];
-extern char DAT_0069eb3b[];
-extern char DAT_0069f2a9[];
-extern char DAT_0069f2aa[];
-extern char DAT_0069f2ac[];
-extern char DAT_0069f2ae[];
-extern char DAT_0069f2b0[];
 extern unsigned char DAT_006adb1e;
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
@@ -78,44 +72,44 @@ void FUN_004ce860(void)
     DAT_006dd4f8 = 0xa;
     switch (DAT_0069c99c) {
     case 0x39:
-        _f.local_160 = *(unsigned char *)(DAT_0069eb33 + DAT_0069c998 * 0xe78) + 0x41;
+        _f.local_160 = teams[DAT_0069c998].livery + 0x41;
         sprintf((int)_f.local_150, "news\\13%c%c.pcx", _f.local_160, _f.local_160);
         _f.local_160 = 0;
         for (_f.local_164 = 0; ((&DAT_0057b2ea)[0] + 0) > _f.local_164; _f.local_164++) {
-            if (*(unsigned char *)(DAT_0069eb3b + _f.local_164 * 0xe78) == 5) {
+            if (teams[_f.local_164].control == 5) {
                 *(int *)((char *)&_f.local_178 + _f.local_160 * 4) = _f.local_164;
                 _f.local_160++;
             }
         }
         LoadStringA(DAT_006f7348, _f.local_160 + 0x3ba8, (int)DAT_006dace0, 0xff);
         _f.local_17c = (int)DAT_006dace0;
-        sprintf((int)_f.local_130, _f.local_17c, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + DAT_0069c998 * 0xe78) * 0x14), (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_178 * 0xe78) * 0x14), (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_174 * 0xe78) * 0x14), (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_170 * 0xe78) * 0x14), (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + _f.local_16c * 0xe78) * 0x14));
+        sprintf((int)_f.local_130, _f.local_17c, (int)(DAT_0069e0f0 + teams[DAT_0069c998].name * 0x14), (int)(DAT_0069e0f0 + teams[_f.local_178].name * 0x14), (int)(DAT_0069e0f0 + teams[_f.local_174].name * 0x14), (int)(DAT_0069e0f0 + teams[_f.local_170].name * 0x14), (int)(DAT_0069e0f0 + teams[_f.local_16c].name * 0x14));
         break;
     case 0x16:
-        _f.local_160 = *(unsigned char *)(DAT_0069eb33 + DAT_0069c998 * 0xe78) + 0x41;
+        _f.local_160 = teams[DAT_0069c998].livery + 0x41;
         sprintf((int)_f.local_150, (int)DAT_00719958, _f.local_160, _f.local_160);
         LoadStringA(DAT_006f7348, 0x22cb, (int)DAT_006dace0, 0xff);
         _f.local_180 = (int)DAT_006dace0;
-        sprintf((int)_f.local_130, (int)DAT_00719968, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + DAT_0069c998 * 0xe78) * 0x14), _f.local_180);
+        sprintf((int)_f.local_130, (int)DAT_00719968, (int)(DAT_0069e0f0 + teams[DAT_0069c998].name * 0x14), _f.local_180);
         break;
     case 0x18:
         LoadStringA(DAT_006f7348, 0x22cc, (int)DAT_006dace0, 0xff);
         _f.local_184 = (int)DAT_006dace0;
-        sprintf((int)_f.local_130, (int)DAT_00719970, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + DAT_0069c998 * 0xe78) * 0x14), _f.local_184);
-        _f.local_160 = *(unsigned char *)(DAT_0069eb33 + DAT_0069c998 * 0xe78) + 0x41;
+        sprintf((int)_f.local_130, (int)DAT_00719970, (int)(DAT_0069e0f0 + teams[DAT_0069c998].name * 0x14), _f.local_184);
+        _f.local_160 = teams[DAT_0069c998].livery + 0x41;
         sprintf((int)_f.local_150, (int)DAT_00719978, _f.local_160, _f.local_160);
         break;
     case 0x19:
-        sprintf((int)_f.local_150, "news\\leaves%c.pcx", *(unsigned char *)(DAT_0069eb33 + DAT_0069c998 * 0xe78) + 0x41);
+        sprintf((int)_f.local_150, "news\\leaves%c.pcx", teams[DAT_0069c998].livery + 0x41);
         LoadStringA(DAT_006f7348, 0x22cd, (int)DAT_006dace0, 0xff);
         _f.local_188 = (int)DAT_006dace0;
-        sprintf((int)_f.local_130, (int)DAT_0071999c, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + DAT_0069c998 * 0xe78) * 0x14), _f.local_188);
+        sprintf((int)_f.local_130, (int)DAT_0071999c, (int)(DAT_0069e0f0 + teams[DAT_0069c998].name * 0x14), _f.local_188);
         break;
     default:
         LoadStringA(DAT_006f7348, 0x22ce, (int)DAT_006dace0, 0xff);
         _f.local_18c = (int)DAT_006dace0;
-        sprintf((int)_f.local_130, (int)DAT_007199a4, (int)(DAT_0069e0f0 + *(unsigned char *)(DAT_0069eb30 + DAT_0069c998 * 0xe78) * 0x14), _f.local_18c);
-        sprintf((int)_f.local_150, (int)DAT_007199ac, *(unsigned char *)(DAT_0069eb33 + DAT_0069c998 * 0xe78) + 0x41);
+        sprintf((int)_f.local_130, (int)DAT_007199a4, (int)(DAT_0069e0f0 + teams[DAT_0069c998].name * 0x14), _f.local_18c);
+        sprintf((int)_f.local_150, (int)DAT_007199ac, teams[DAT_0069c998].livery + 0x41);
         break;
     }
     FUN_00411bf0((int)_f.local_130);
@@ -142,19 +136,19 @@ void FUN_004ce860(void)
             FUN_004037b0(DAT_006adb1e, _f.local_154, _f.local_15c, 0);
             break;
         case 1:
-            FUN_004037b0(*(unsigned char *)(DAT_0069f2a9 + DAT_0069c998 * 0xe78), _f.local_154, _f.local_15c, 0);
+            FUN_004037b0(teams[DAT_0069c998].championships, _f.local_154, _f.local_15c, 0);
             break;
         case 2:
-            FUN_004037b0(*(unsigned short *)(DAT_0069f2aa + DAT_0069c998 * 0xe78), _f.local_154, _f.local_15c, 0);
+            FUN_004037b0(teams[DAT_0069c998].races, _f.local_154, _f.local_15c, 0);
             break;
         case 3:
-            FUN_004037b0(*(unsigned short *)(DAT_0069f2ac + DAT_0069c998 * 0xe78), _f.local_154, _f.local_15c, 0);
+            FUN_004037b0(teams[DAT_0069c998].wins, _f.local_154, _f.local_15c, 0);
             break;
         case 4:
-            FUN_004037b0(*(unsigned short *)(DAT_0069f2ae + DAT_0069c998 * 0xe78), _f.local_154, _f.local_15c, 0);
+            FUN_004037b0(teams[DAT_0069c998].poles, _f.local_154, _f.local_15c, 0);
             break;
         case 5:
-            FUN_004037b0(*(unsigned short *)(DAT_0069f2b0 + DAT_0069c998 * 0xe78), _f.local_154, _f.local_15c, 0);
+            FUN_004037b0(teams[DAT_0069c998].total_points, _f.local_154, _f.local_15c, 0);
             break;
         }
     }

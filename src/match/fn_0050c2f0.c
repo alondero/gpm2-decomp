@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050c2f0.
 
+#include "car.h"
+
 extern short DAT_0066d26a;
 extern unsigned char *DAT_00638ba8;
 extern unsigned char DAT_00680f90[];
@@ -21,7 +23,7 @@ void FUN_0050c2f0(void)
     FUN_0045c0a0(1);
     for (; (DAT_0066d26a + 0) > f.ii; f.ii++) {
         FUN_004952d0(f.ii);
-        f.rr = *(short *)(DAT_00638ba8 + f.ii * 0x606 + 0x24);
+        f.rr = cars[f.ii].team;
         f.tt = DAT_00638ba8[f.ii * 0x606 + 0x26];
         for (f.jj = 0; f.jj < 6; f.jj++) {
             *(short *)(DAT_00638ba8 + f.ii * 0x606 + f.jj * 2 + 0x3a) =

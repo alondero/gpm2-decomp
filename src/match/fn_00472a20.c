@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "driver.h"
 
 extern int unused_0;
 extern char DAT_00680398;
@@ -72,7 +73,7 @@ void FUN_00472a20(void)
     case 6:
     case 9:
         frame.result = FUN_004417d0((int)DAT_006dc7e0, (DAT_00717610 + 1) / 5);
-        if ((frame.result != 0) && ((&DAT_006adb8b)[(frame.result - 1) * 0xae] != 0)) {
+        if ((frame.result != 0) && ((char)drivers[frame.result - 1].field_6b != 0)) {
             LoadStringA(DAT_006f7348, 0x223e, &DAT_006e8a00, 0xff);
             frame.title3 = (int)&DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x2413, &DAT_006dace0, 0xff);
@@ -95,7 +96,7 @@ void FUN_00472a20(void)
     case 7:
     case 10:
         frame.result = FUN_004417d0((int)DAT_006dc7e0, DAT_00717610 / 5);
-        if ((frame.result != 0) && ((&DAT_006adb8b)[(frame.result - 1) * 0xae] != 0)) {
+        if ((frame.result != 0) && ((char)drivers[frame.result - 1].field_6b != 0)) {
             LoadStringA(DAT_006f7348, 0x223e, &DAT_006e8a00, 0xff);
             frame.title4 = (int)&DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x2413, &DAT_006dace0, 0xff);

@@ -1,18 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00407a50.
 
+#include "team.h"
+
 extern unsigned char DAT_0069f4ec;
 
 unsigned int FUN_00407a50(int param_1, int param_2)
 {
     if ((0 < param_2) &&
-        ((unsigned int)(*(int *)(&DAT_0069f4ec + param_1 * 0xe78) + param_2) <
-        *(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78))) {
-        *(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78) = 0xffffffff;
+        ((unsigned int)(teams[param_1].cash + param_2) <
+        teams[param_1].cash)) {
+        teams[param_1].cash = 0xffffffff;
         return 2;
     }
-    if ((param_2 < 0) && (*(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78) < (unsigned int)-param_2)) {
-        *(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78) = 0;
+    if ((param_2 < 0) && (teams[param_1].cash < (unsigned int)-param_2)) {
+        teams[param_1].cash = 0;
         return 3;
     }
     if (param_2 != 0) {
@@ -22,8 +24,8 @@ unsigned int FUN_00407a50(int param_1, int param_2)
     else {
         return 3;
     }
-    if (*(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78) <= 0) {
-        *(unsigned int *)(&DAT_0069f4ec + param_1 * 0xe78) = 0;
+    if ((unsigned int)teams[param_1].cash <= 0) {
+        teams[param_1].cash = 0;
         return 3;
     }
     return 0;

@@ -11,11 +11,11 @@
 #undef strcat
 #undef strchr
 #undef strcpy
+#include "team.h"
 
 extern short DAT_00645d02;
 extern char DAT_0069e0f0;
 extern char DAT_0069eb30;
-extern char DAT_0069eb31;
 extern char DAT_0069eee4;
 extern char DAT_0069eef5;
 extern int DAT_006be744;
@@ -66,7 +66,7 @@ void FUN_004248d0(void)
     LoadStringA(DAT_006f7348, 0x1979, &DAT_006dace0, 0xff);
     f.slot0 = &DAT_006dace0;
     strcpy(f.local_cc, f.slot0);
-    FUN_00477ad0((&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[DAT_006dc7e0 * 0xe78]],
+    FUN_00477ad0((&PTR_s_Flavio_Briatore_0071d168)[teams[DAT_006dc7e0].manager],
         strchr(f.local_cc, 0));
     strcat(f.local_cc, &DAT_00715efc);
     DAT_006dd4f8 = 0xb;
@@ -111,7 +111,7 @@ void FUN_004248d0(void)
         LoadStringA(DAT_006f7348, f.oldid, &DAT_006dace0, 0xff);
         f.slot1 = &DAT_006dace0;
         sprintf(f.local_cc, f.slot1,
-            &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14);
+            &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14);
         f.y = f.y + 0x10;
         FUN_004039a0(f.local_cc, DAT_006e8eec + 0x1e, f.y, 0);
     }

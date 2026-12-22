@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00429910.
 
+#include "driver.h"
+
 extern int DAT_0057b2ee;
 extern char DAT_00690a10;
 extern int DAT_0069c994;
@@ -18,7 +20,6 @@ extern char DAT_0069eef5;
 extern char DAT_006ac4f0;
 extern char DAT_006aceb0;
 extern char DAT_006ad160;
-extern char DAT_006adb20;
 extern char DAT_006b10e0;
 extern char DAT_006b30e0;
 extern char DAT_006b3d40;
@@ -55,13 +56,13 @@ void FUN_00429910(void)
             atol(&DAT_00690a10 + 0x32), atoi(&DAT_00690a10 + 0x64),
             atol(&DAT_00690a10 + 0x96), atol(&DAT_00690a10 + 0xc8));
         if (DAT_0057b2ee != 0) {
-            memcpy(frame.local_b2, &DAT_006adb20 + DAT_0069c994 * 0xae, 0xae);
+            memcpy(frame.local_b2, &drivers[DAT_0069c994], 0xae);
             frame.local_b4 = (unsigned char)DAT_0069c994;
             frame.local_b3 = 0;
             FUN_00506c40(0x4b, 0, 0xfb, 0, &frame.local_b4, 0xb0);
             if (frame.local_8 != -1) {
                 frame.local_b4 = (unsigned char)frame.local_8;
-                memcpy(frame.local_b2, &DAT_006adb20 + frame.local_8 * 0xae, 0xae);
+                memcpy(frame.local_b2, &drivers[frame.local_8], 0xae);
                 FUN_00506c40(0x4b, 0, 0xfb, 0, &frame.local_b4, 0xb0);
             }
             FUN_0042b430();

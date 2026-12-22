@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned char DAT_0067dc20;
 extern unsigned char DAT_0067dc21;
@@ -10,7 +11,6 @@ extern unsigned char DAT_0067dc22;
 extern unsigned char DAT_0067dc23;
 extern unsigned char DAT_0067dc24;
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_0069ed20;
 extern unsigned char DAT_006b2e42;
 extern unsigned char DAT_006b2e46;
 extern unsigned char DAT_006dace0;
@@ -98,7 +98,7 @@ void FUN_00479430(int param_1)
         FUN_0044e240(99, &DAT_007184a8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         for (f.local_18 = 0; f.local_18 < 0x16; f.local_18 = f.local_18 + 1) {
             if (((&DAT_0067dc20)[*(int *)(&DAT_007180f0 + f.local_18 * 4)] == 1) &&
-                ((&DAT_0069ed20)[DAT_006dc7e0 * 0xe78 + f.local_18] == 0xff)) {
+                (teams[DAT_006dc7e0].sponsor[f.local_18] == 0xff)) {
                 f.local_x = (*(int *)(&DAT_00718040 + f.local_18 * 4) >> 1) +
                     *(int *)(&DAT_00717f90 + f.local_18 * 4) - 10;
                 f.local_y = (*(int *)(&DAT_00718098 + f.local_18 * 4) >> 1) +

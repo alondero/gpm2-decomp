@@ -5,12 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern char DAT_00692f9c;
 extern int DAT_0069c994;
-extern unsigned char DAT_0069eb5a;
-extern char DAT_0069eb60;
-extern char DAT_0069f4ec;
 extern char DAT_006b3d28;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -59,7 +57,7 @@ void FUN_00460f80(void)
         FUN_00406770(0);
         break;
     case 1:
-        if (*(unsigned int *)(&DAT_0069f4ec + DAT_006dc7e0 * 0xe78) <
+        if (teams[DAT_006dc7e0].cash <
             *(unsigned int *)(&DAT_00717680 + DAT_0069c994 * 4)) {
             LoadStringA(DAT_006f7348, 0x2264, &DAT_006e8a00, 0xff);
             f.low_entity = (int)&DAT_006e8a00;
@@ -78,13 +76,13 @@ void FUN_00460f80(void)
             f.caption = (int)&DAT_006dace0;
             if (FUN_0044d760(DAT_006e932c, f.text, f.caption, 4) == 6) {
                 FUN_00475390((int)DAT_006dc7e0, 0x1b, *(int *)(&DAT_00717680 + DAT_0069c994 * 4));
-                if (*(int *)(&DAT_0069f4ec + DAT_006dc7e0 * 0xe78) != 0) {
-                    (&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + DAT_0069c994] = 1;
-                    (&DAT_0069eb60)[DAT_006dc7e0 * 0xe78 + DAT_0069c994] = 0x10;
+                if (teams[DAT_006dc7e0].cash != 0) {
+                    teams[DAT_006dc7e0].facility_state[DAT_0069c994] = 1;
+                    teams[DAT_006dc7e0].facility_races_left[DAT_0069c994] = 0x10;
                     DAT_006b3d28 = 1;
                 }
                 FUN_00406e20(4);
-                if ((&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + DAT_0069c994] == 1) {
+                if (teams[DAT_006dc7e0].facility_state[DAT_0069c994] == 1) {
                     FUN_00450010(DAT_0069c994 + 4);
                 }
                 FUN_0044ead0(4);

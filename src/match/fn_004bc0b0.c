@@ -1,20 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bc0b0.
 
+#include "driver.h"
+#include "team.h"
+
 extern unsigned int DAT_0057b2e6;
 extern int DAT_0057b2ea;
 extern unsigned int DAT_0057b2ee;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb5f;
 extern unsigned char DAT_0069f2a4;
-extern unsigned char DAT_0069f4ec;
-extern unsigned char DAT_0069f62a;
-extern unsigned char DAT_0069f62c;
 extern unsigned char DAT_006adb1e;
 extern unsigned char DAT_006adb2b;
-extern unsigned char DAT_006adb33;
 extern unsigned char DAT_006adb4c;
-extern unsigned char DAT_006adb50;
 int FUN_0042be60(void);
 int FUN_00430cf0(void);
 int FUN_004417d0(unsigned int param_1, unsigned int param_2);
@@ -38,24 +34,24 @@ void FUN_004bc0b0(void)
     int pp;
 
     for (dd = 0; dd < 0xd; dd = dd + 1) {
-        if (((&DAT_0069eb3b)[dd * 0xe78] == 1) &&
-            (((*(unsigned int *)(&DAT_0069f4ec + dd * 0xe78) <= 0 || (DAT_006adb1e == '\n')) ||
+        if ((teams[dd].control == 1) &&
+            ((((unsigned int)teams[dd].cash <= 0 || (DAT_006adb1e == '\n')) ||
             ((DAT_006adb1e == 2 && (DAT_0069f2a4 != 0)))))) {
-            (&DAT_0069eb3b)[dd * 0xe78] = 5;
+            teams[dd].control = 5;
         }
     }
     for (dd = 0; dd < 0x4e; dd = dd + 1) {
-        if ((&DAT_006adb50)[dd * 0xae] == 1) {
+        if (drivers[dd].field_30 == 1) {
             jj = (rand() * 3) / 0x7fff;
             switch (jj) {
             case 1:
-                if (500000 < *(int *)(&DAT_006adb4c + dd * 0xae)) {
+                if (500000 < drivers[dd].field_2c) {
                     *(int *)(&DAT_006adb4c + dd * 0xae) =
                         *(int *)(&DAT_006adb4c + dd * 0xae) - 500000;
                 }
                 break;
             case 2:
-                if (*(int *)(&DAT_006adb4c + dd * 0xae) < 3500000) {
+                if (drivers[dd].field_2c < 3500000) {
                     *(int *)(&DAT_006adb4c + dd * 0xae) =
                         *(int *)(&DAT_006adb4c + dd * 0xae) + 500000;
                 }
@@ -64,17 +60,17 @@ void FUN_004bc0b0(void)
         }
     }
     for (dd = 0; dd < 0x4e; dd = dd + 1) {
-        if ((&DAT_006adb50)[dd * 0xae] == 1) {
+        if (drivers[dd].field_30 == 1) {
             jj = (rand() * 3) / 0x7fff;
             switch (jj) {
             case 1:
-                if (500000 < *(int *)(&DAT_006adb4c + dd * 0xae)) {
+                if (500000 < drivers[dd].field_2c) {
                     *(int *)(&DAT_006adb4c + dd * 0xae) =
                         *(int *)(&DAT_006adb4c + dd * 0xae) - 500000;
                 }
                 break;
             case 2:
-                if (*(int *)(&DAT_006adb4c + dd * 0xae) < 3500000) {
+                if (drivers[dd].field_2c < 3500000) {
                     *(int *)(&DAT_006adb4c + dd * 0xae) =
                         *(int *)(&DAT_006adb4c + dd * 0xae) + 5000000;
                 }
@@ -85,7 +81,7 @@ void FUN_004bc0b0(void)
     FUN_004c3c40(0x26, 0, 1, 1, 0xffffffff);
     if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
         for (dd = 1; dd < (DAT_0057b2ea + 0); dd = dd + 1) {
-            if ((&DAT_0069eb3b)[dd * 0xe78] == 1) {
+            if (teams[dd].control == 1) {
                 FUN_004cbb90(0x26, dd, 1, 1, 0xffffffff);
             }
         }
@@ -99,7 +95,7 @@ void FUN_004bc0b0(void)
     FUN_004bf170();
     for (dd = 0; dd < 0xd; dd = dd + 1) {
         mm = FUN_004417d0(dd, pp);
-        ww = (int)(char)(&DAT_006adb33)[mm * 0xae];
+        ww = (int)(char)drivers[mm].leadership;
         for (pp = 1; pp < 3; pp = pp + 1) {
             jj = FUN_004417d0(dd, pp);
             if (jj-- != 0) {
@@ -113,18 +109,18 @@ void FUN_004bc0b0(void)
         }
     }
     for (dd = 0; dd < 0xd; dd = dd + 1) {
-        if (((&DAT_0069eb3b)[dd * 0xe78] == 1) &&
-            ((&DAT_0069eb5f)[dd * 0xe78] == 2)) {
-            *(short *)(&DAT_0069f62a + dd * 0xe78) =
-                *(unsigned short *)(&DAT_0069f62a + dd * 0xe78) + 100;
-            *(short *)(&DAT_0069f62c + dd * 0xe78) =
-                *(unsigned short *)(&DAT_0069f62c + dd * 0xe78) + 0x3c;
+        if ((teams[dd].control == 1) &&
+            (teams[dd].facility_state[5] == 2)) {
+            teams[dd].field_afa =
+                teams[dd].field_afa + 100;
+            teams[dd].field_afc =
+                teams[dd].field_afc + 0x3c;
         }
     }
     FUN_004c3c40(9, 0, 1, 1, 0xffffffff);
     if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
         for (dd = 1; dd < (DAT_0057b2ea + 0); dd = dd + 1) {
-            if ((&DAT_0069eb3b)[dd * 0xe78] == 1) {
+            if (teams[dd].control == 1) {
                 FUN_004cbb90(9, dd, 1, 1, 0xffffffff);
             }
         }

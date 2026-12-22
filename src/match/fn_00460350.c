@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
-extern unsigned char DAT_0069eb5a;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -89,14 +89,14 @@ void FUN_00460350(void)
         FUN_004a61e0(&DAT_00717a40, *(unsigned int *)(&DAT_00717680 + f.row * 4), 0xf0, f.y, 0);
         FUN_004a61e0(&DAT_00717a44, *(unsigned int *)(&DAT_00717698 + f.row * 4), 0x136, f.y, 0);
         FUN_004a61e0(&DAT_00717a48, *(unsigned int *)(&DAT_007176b0 + f.row * 4), 0x17c, f.y, 0);
-        f.state = (unsigned int)(unsigned char)(&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.row];
+        f.state = (unsigned int)teams[DAT_006dc7e0].facility_state[f.row];
         if (f.state == 1) {
             FUN_004091c0(0, 0xd2, f.row * 0x14 + 0x5c, 0x14, 0x14, DAT_006f7344 + 0xc60c);
         }
-        if ((&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.row] == 2) {
+        if (teams[DAT_006dc7e0].facility_state[f.row] == 2) {
             f.state = f.row * 2 + 1;
         }
-        else if ((&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.row] == 1) {
+        else if (teams[DAT_006dc7e0].facility_state[f.row] == 1) {
             f.state = f.row * 2;
         }
         else {

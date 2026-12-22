@@ -3,11 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned char DAT_00697439;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb31;
 extern unsigned int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern unsigned int DAT_006e8ed0;
@@ -63,9 +62,9 @@ void FUN_00443f50(void)
     FUN_004066f0(9, 0x184, 0x5b, 0x1cc, local.base + 0x57);
     for (local.index = 0; local.index < 0xd; local.index = local.index + 1) {
         local.row = local.index * 0x12 + 0x37;
-        FUN_00477ad0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[local.index * 0xe78] * 0x14, local.text);
+        FUN_00477ad0(&DAT_0069e0f0 + (unsigned int)teams[local.index].name * 0x14, local.text);
         FUN_0046f4f0(0x14, local.row, 0xd2, local.row + 0x10, 0, 9, local.text, 8);
-        FUN_00477ad0((&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[local.index * 0xe78]], local.text
+        FUN_00477ad0((&PTR_s_Flavio_Briatore_0071d168)[teams[local.index].manager], local.text
             );
         FUN_0046f4f0(0xe0, local.row, 0x168, local.row + 0x10, 0, 0x11, local.text, 8);
     }

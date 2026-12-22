@@ -1,14 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00431000.
 
+#include "driver.h"
+#include "team.h"
+
 extern unsigned char DAT_0069d252;
-extern unsigned char DAT_0069f2a5;
-extern unsigned char DAT_0069f2a6;
-extern unsigned char DAT_0069f2a8;
 extern unsigned char DAT_006ac4f2;
 extern unsigned char DAT_006ad162;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb36;
 extern unsigned char DAT_006b3d42;
 
 void FUN_00431000(void)
@@ -19,15 +17,15 @@ void FUN_00431000(void)
     } f;
 
     for (f.row = 0; f.row < 0xe; f.row = f.row + 1) {
-        f.value = (unsigned int)(unsigned char)(&DAT_0069f2a6)[f.row * 0xe78];
+        f.value = (unsigned int)teams[f.row].position;
         if (f.value <= 2) {
-            (&DAT_0069f2a5)[f.row * 0xe78] = 4;
+            teams[f.row].morale = 4;
         }
         else if (f.value <= 9) {
-            (&DAT_0069f2a5)[f.row * 0xe78] = 3;
+            teams[f.row].morale = 3;
         }
         else {
-            (&DAT_0069f2a5)[f.row * 0xe78] = 2;
+            teams[f.row].morale = 2;
         }
     }
     for (f.row = 0; f.row < 0x20; f.row = f.row + 1) {
@@ -37,15 +35,15 @@ void FUN_00431000(void)
         *(unsigned short *)(&DAT_0069d252 + f.row * 0x4e) = 4;
     }
     for (f.row = 0; f.row < 0x4e; f.row = f.row + 1) {
-        f.value = (unsigned int)(unsigned char)(&DAT_0069f2a8)[(unsigned int)(unsigned char)(&DAT_006adb21)[f.row * 0xae] * 0xe78];
+        f.value = (unsigned int)teams[(unsigned int)drivers[f.row].team].last_position;
         if (f.value < 3) {
-            (&DAT_006adb36)[f.row * 0xae] = 4;
+            drivers[f.row].morale = 4;
         }
         else if (f.value < 7) {
-            (&DAT_006adb36)[f.row * 0xae] = 3;
+            drivers[f.row].morale = 3;
         }
         else {
-            (&DAT_006adb36)[f.row * 0xae] = 2;
+            drivers[f.row].morale = 2;
         }
     }
 }

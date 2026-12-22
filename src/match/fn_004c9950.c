@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c9950.
 
-extern unsigned char DAT_0069eb30;
+#include "team.h"
 
 int FUN_004c9950(int param_1, int param_2)
 {
@@ -11,7 +11,7 @@ int FUN_004c9950(int param_1, int param_2)
     } frame;
 
     frame.count = 0;
-    frame.ptr = &DAT_0069eb30 + param_2 * 0x10 + param_1 * 0xe78 + 0x63c;
+    frame.ptr = teams[param_1].part_owned[param_2];
     for (; frame.count < 0x10; frame.count++) {
         if (*frame.ptr++ == 0x10) {
             return frame.count - 1;

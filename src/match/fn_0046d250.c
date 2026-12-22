@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046d250.
 
-extern char DAT_006b4780[];
+#include "chassis.h"
 
 int FUN_0046d250(int param_1, int param_2, int param_3)
 {
@@ -12,7 +12,7 @@ int FUN_0046d250(int param_1, int param_2, int param_3)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = (int)(DAT_006b4780 + param_2 * 0x1b0 + param_3 * 0x90);
+    _f.local_8 = (int)(chassis[param_2][param_3].part);
     *(int *)(param_1) = param_2;
     param_1 += 4;
     *(int *)(param_1) = param_3;

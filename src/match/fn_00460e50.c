@@ -3,10 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_0069eb5a;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned int DAT_006f7348;
@@ -33,7 +33,7 @@ void FUN_00460e50(void)
     f.mm = (int)&DAT_006dace0;
     FUN_00406de0(f.mm, 0x14, 0x1e, 0, 0xdc);
     for (; f.local_10 < 6; f.local_10 = f.local_10 + 1) {
-        if ((&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.local_10] == 0) {
+        if (teams[DAT_006dc7e0].facility_state[f.local_10] == 0) {
             if (f.local_10 == DAT_0069c994) {
                 f.local_8 = 0xdc;
             }

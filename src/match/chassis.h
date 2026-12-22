@@ -1,0 +1,48 @@
+/* The three cars each team owns: the table at virtual address 0x006b4780, by team and seat.
+ *
+ * Offsets come from the exact code; names from the set-up screens (FUN_0046ac90,
+ * FUN_00455db0), the mechanic's advice (FUN_004e1190) and docs/CAR-COMPONENTS.md. A
+ * member called field_XX or unknown_XX is one whose meaning is not proven yet.
+ */
+#ifndef CHASSIS_H
+#define CHASSIS_H
+
+#pragma pack(push, 1)
+
+struct chassis {
+    unsigned char part[19];             /* +0x00 part number fitted, by component */
+    char unknown_13;                    /* +0x13 */
+    unsigned short driver_aids;         /* +0x14 bits */
+    short front_wing;                   /* +0x16 0 to 90 */
+    short rear_wing;                    /* +0x18 0 to 90 */
+    short tyre_pressure;                /* +0x1a compared in FUN_004e2aa0 */
+    short gear_ratio[7];                /* +0x1c */
+    short gears;                        /* +0x2a */
+    short brake_balance;                /* +0x2c compared in FUN_004e2630 */
+    short condition[19];                /* +0x2e percent, by component */
+    char unknown_54[2];                 /* +0x54 */
+    unsigned char field_56[20];         /* +0x56 by component */
+    char unknown_6a[8];                 /* +0x6a */
+    short centre_of_gravity;            /* +0x72 */
+    short weight;                       /* +0x74 FUN_00459eb0 */
+    short ballast;                      /* +0x76 */
+    char unknown_78[2];                 /* +0x78 */
+    short season_built;                 /* +0x7a -1 is no car */
+    char unknown_7c[12];                /* +0x7c */
+    unsigned char field_88;             /* +0x88 */
+    unsigned char suspension[4];        /* +0x89 */
+    unsigned char field_8d;             /* +0x8d */
+    char unknown_8e[2];                 /* +0x8e */
+};
+
+#pragma pack(pop)
+
+extern struct chassis chassis[14][3];
+
+/* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
+ * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */
+extern int chassis_padding_0, chassis_padding_1, chassis_padding_2, chassis_padding_3, chassis_padding_4,
+    chassis_padding_5, chassis_padding_6, chassis_padding_7, chassis_padding_8, chassis_padding_9,
+    chassis_padding_10, chassis_padding_11, chassis_padding_12, chassis_padding_13, chassis_padding_14;
+
+#endif

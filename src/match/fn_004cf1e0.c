@@ -3,12 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern unsigned int DAT_0057b2ee;
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f2a4;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006e8a00;
 extern unsigned int DAT_006e932c;
@@ -33,20 +32,20 @@ void FUN_004cf1e0(void)
 
     if (DAT_0057b2ee != 0) {
         for (local.index = 0; local.index < 4; local.index = local.index + 1) {
-            (&DAT_0069eb3b)[local.index * 0xe78] = 0;
+            teams[local.index].control = 0;
         }
         DAT_0069c99c = 0;
         FUN_00504cf0();
     }
-    (&DAT_0069eb3b)[DAT_0069c998 * 0xe78] = 0;
+    teams[DAT_0069c998].control = 0;
     if (DAT_0069c99c == 0x16) {
         LoadStringA(DAT_006f7348, 0x1b59, &DAT_006e8a00, 0xff);
         local.first_string = (char *)&DAT_006e8a00;
         LoadStringA(DAT_006f7348, 7000, &DAT_006dace0, 0xff);
         local.second_string = (char *)&DAT_006dace0;
         if (FUN_0044d760(DAT_006e932c, local.second_string, local.first_string, 4) == 6) {
-            (&DAT_0069f2a4)[DAT_0069c998 * 0xe78] = 0;
-            (&DAT_0069eb3b)[DAT_0069c998 * 0xe78] = 1;
+            teams[DAT_0069c998].field_774 = 0;
+            teams[DAT_0069c998].control = 1;
         }
     }
     if (FUN_004ab610() == 0) {

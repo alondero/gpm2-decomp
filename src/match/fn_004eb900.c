@@ -7,12 +7,12 @@
 #include <windows.h>
 #undef strchr
 #undef strcpy
+#include "driver.h"
+#include "team.h"
 
 extern short DAT_0066dc40;
 extern short DAT_0066dc4e;
 extern short DAT_0066dc5c;
-extern char DAT_0069eb3b;
-extern char DAT_006adb21;
 extern char DAT_006dace0;
 extern char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -48,7 +48,7 @@ void FUN_004eb900(void)
     LoadStringA(DAT_006f7348, 0x22fa, &DAT_006dace0, 0xff);
     f.cache22fa = (int)&DAT_006dace0;
     FUN_00403d00(f.cache22fa, f.xmiddle, 0x11e, 4);
-    if ((unsigned int)(unsigned char)(&DAT_0069eb3b)[(unsigned int)(unsigned char)(&DAT_006adb21)[DAT_0066dc40 * 0xae] * 0xe78] == 1) {
+    if ((unsigned int)teams[(unsigned int)drivers[DAT_0066dc40].team].control == 1) {
         DAT_006dd4f8 = 0xe0;
     }
     else {
@@ -69,7 +69,7 @@ void FUN_004eb900(void)
     LoadStringA(DAT_006f7348, 0x2392, &DAT_006dace0, 0xff);
     f.cache2392 = (int)&DAT_006dace0;
     FUN_00403d00(f.cache2392, f.xright, 0x155, 4);
-    if ((unsigned int)(unsigned char)(&DAT_0069eb3b)[(unsigned int)(unsigned char)(&DAT_006adb21)[DAT_0066dc4e * 0xae] * 0xe78] == 1) {
+    if ((unsigned int)teams[(unsigned int)drivers[DAT_0066dc4e].team].control == 1) {
         DAT_006dd4f8 = 0xe0;
     }
     else {
@@ -87,7 +87,7 @@ void FUN_004eb900(void)
     FUN_00403d00((int)FUN_00520450(f.text), f.xleft, f.y, 4);
     FUN_00414540((int)DAT_0066dc4e);
     FUN_004091c0(0, 0x71, 0x188, 0x40, 0x40, DAT_00713cf0);
-    if ((unsigned int)(unsigned char)(&DAT_0069eb3b)[(unsigned int)(unsigned char)(&DAT_006adb21)[DAT_0066dc5c * 0xae] * 0xe78] == 1) {
+    if ((unsigned int)teams[(unsigned int)drivers[DAT_0066dc5c].team].control == 1) {
         DAT_006dd4f8 = 0xe0;
     }
     else {

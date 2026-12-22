@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00531c30.
 
+#include "car.h"
+#include "chassis.h"
+
 extern int DAT_0057b2ea;
 extern int DAT_00638ba8;
 extern char DAT_00646057[];
@@ -14,7 +17,6 @@ extern char DAT_0066d252;
 extern char DAT_0066e4e0[];
 extern char DAT_0066e540[];
 extern char DAT_0069cf30[];
-extern char DAT_006b4780[];
 extern int FUN_00506c40();
 extern int FUN_00526e60();
 extern int memcpy();
@@ -53,7 +55,7 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             _f.local_321 = 0x27;
             _f.local_32c = (int)_f.local_320;
             for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x514);
+                *(char *)(_f.local_32c) = cars[_f.local_338].status;
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(DAT_00651254 + _f.local_338 * 0xe);
                 _f.local_32c++;
@@ -74,11 +76,11 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             _f.local_321 = 0x27;
             _f.local_32c = (int)_f.local_320;
             for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x514);
+                *(char *)(_f.local_32c) = cars[_f.local_338].status;
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 6);
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x21);
+                *(char *)(_f.local_32c) = cars[_f.local_338].lap;
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(DAT_00647460 + _f.local_338);
                 _f.local_32c++;
@@ -102,17 +104,17 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             _f.local_330 = (int)&_f.local_324;
             _f.local_32c = (int)&_f.local_322;
             for (_f.local_338 = 0; _f.local_338 < 0x27; _f.local_338++) {
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x514);
+                *(char *)(_f.local_32c) = cars[_f.local_338].status;
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x505);
+                *(char *)(_f.local_32c) = cars[_f.local_338].field_505;
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x21);
+                *(char *)(_f.local_32c) = cars[_f.local_338].lap;
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x4f4);
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x4f6);
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = *(short *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x4f8) >> 8;
+                *(char *)(_f.local_32c) = cars[_f.local_338].best_fraction >> 8;
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x4f8);
                 _f.local_32c++;
@@ -124,15 +126,15 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             if (((&param_1)[0] + 0) == _f.local_4) {
                 _f.local_33c = param_3;
             }
-            _f.local_340 = *(unsigned char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x21) * 0xc;
-            _f.local_322 = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x21);
+            _f.local_340 = cars[_f.local_33c].lap * 0xc;
+            _f.local_322 = cars[_f.local_33c].lap;
             memcpy((int)&_f.local_321, (int)(DAT_0066e540 + _f.local_33c * 0x438), _f.local_340);
             _f.local_330 = (int)&_f.local_324;
             _f.local_340 += 3;
             break;
         case 5:
-            _f.local_340 = *(unsigned char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x21);
-            _f.local_322 = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x21);
+            _f.local_340 = cars[_f.local_33c].lap;
+            _f.local_322 = cars[_f.local_33c].lap;
             memcpy((int)&_f.local_321, (int)(DAT_00646670 + _f.local_33c * 0x5a), _f.local_340);
             _f.local_330 = (int)&_f.local_324;
             _f.local_340 += 3;
@@ -142,13 +144,13 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             _f.local_32c = (int)&_f.local_322;
             *(char *)(_f.local_32c) = (char)_f.local_33c;
             _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x514);
+            *(char *)(_f.local_32c) = cars[_f.local_33c].status;
             _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x7e);
+            *(char *)(_f.local_32c) = cars[_f.local_33c].fuel_laps;
             _f.local_32c++;
             *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x1e);
             _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x21);
+            *(char *)(_f.local_32c) = cars[_f.local_33c].lap;
             _f.local_32c++;
             *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x4ea);
             _f.local_32c++;
@@ -158,17 +160,17 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             _f.local_32c++;
             *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x4f0);
             _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x5e);
+            *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[0];
             _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x5f);
+            *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[1];
             _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x60);
+            *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[2];
             _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x61);
+            *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[3];
             _f.local_32c++;
             *(char *)(_f.local_32c) = *(char *)(DAT_00647460 + _f.local_33c);
             _f.local_32c++;
-            memcpy(_f.local_32c, (int)(DAT_006b4780 + *(unsigned char *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x26) * 0x90 + *(short *)(_f.local_33c * 0x606 + DAT_00638ba8 + 0x24) * 0x1b0 + 0x2e), 0x28);
+            memcpy(_f.local_32c, (int)(chassis[cars[_f.local_33c].team][cars[_f.local_33c].seat].condition), 0x28);
             _f.local_32c += 0x28;
             _f.local_340 = _f.local_32c - (int)&_f.local_324;
             break;
@@ -192,7 +194,7 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0xc);
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(_f.local_338 * 0x606 + DAT_00638ba8 + 0x514);
+                *(char *)(_f.local_32c) = cars[_f.local_338].status;
                 _f.local_32c++;
             }
             break;

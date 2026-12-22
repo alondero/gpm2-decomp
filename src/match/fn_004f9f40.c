@@ -5,8 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
-extern char DAT_0069ec0d;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned int DAT_006f7348;
@@ -53,7 +53,7 @@ void FUN_004f9f40(void)
     LoadStringA(DAT_006f7348, 0x1c93, &DAT_006dace0, 0xff);
     iVar1 = (int)&DAT_006dace0;
     FUN_0044e240(0, iVar1, 0x113, 0x90, 2, 100, 1, 0, 0);
-    sprintf(local_18, &DAT_0071b5b8, (unsigned int)(unsigned char)(&DAT_0069ec0d)[DAT_006dc7e0 * 0xe78]);
+    sprintf(local_18, &DAT_0071b5b8, (unsigned int)teams[DAT_006dc7e0].field_0dd);
     FUN_0046f600(0x83, 100, 0xab, 0x78, 0, 3, local_18, 0);
     FUN_0044e240(0, &DAT_0071b5bc, 0xc0, 100, 2, 0, 0, 0, 8);
     FUN_0044e240(0, &DAT_0071b5c0, 0xac, 100, 2, 0, 0, 0, 0x10);

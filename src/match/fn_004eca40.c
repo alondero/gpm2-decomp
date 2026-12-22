@@ -5,6 +5,7 @@
 #define qsort qsort_hidden
 #include <windows.h>
 #undef qsort
+#include "team.h"
 
 extern unsigned char DAT_005b0ab0;
 extern unsigned char DAT_005b0bd0;
@@ -27,17 +28,17 @@ void FUN_004eca40(void)
     s.local_8 = 0;
     DAT_0069c994 = 0;
     for (s.local_c = 0; s.local_c < 0xd; s.local_c = s.local_c + 1) {
-        if ((&DAT_0069eb3b)[s.local_c * 0xe78] != 2) {
+        if (teams[s.local_c].control != 2) {
             s.table[DAT_0069c994 * 6 + 4] = (unsigned char)s.local_c;
             *(unsigned int *)(s.table + DAT_0069c994 * 6) =
-                0xffffff - (unsigned int)*(unsigned short *)(&DAT_0069f61c + s.local_c * 0xe78);
+                0xffffff - (unsigned int)teams[s.local_c].points;
             DAT_0069c994 = DAT_0069c994 + 1;
         }
     }
     qsort(s.table, DAT_0069c994, 6, FUN_00511610);
     for (s.local_c = 0; s.local_c < ((int)DAT_0069c994 + 0); s.local_c = s.local_c + 1) {
         *(unsigned char **)(&DAT_005b0bd0 + s.local_c * 4) =
-            &DAT_0069eb30 + (unsigned int)s.table[s.local_c * 6 + 4] * 0xe78;
+            &teams[(unsigned int)s.table[s.local_c * 6 + 4]];
         (&DAT_005b0ab0)[s.local_c] = s.table[s.local_c * 6 + 4];
     }
 }

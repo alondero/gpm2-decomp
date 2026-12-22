@@ -5,6 +5,7 @@
 #define rand rand_hidden
 #include <windows.h>
 #undef rand
+#include "car.h"
 
 extern int unused_0;
 extern int DAT_00638ba8;
@@ -37,7 +38,7 @@ void FUN_00521730(void)
     f.pass = 0;
     for (f.row = 0; f.row < 0x27; f.row = f.row + 1) {
         f.indices[f.row] = f.row;
-        if (8 <= *(unsigned char *)(f.row * 0x606 + 0x514 + DAT_00638ba8)) {
+        if (8 <= cars[f.row].status) {
             f.times[f.row] = -3;
             f.scores[f.row] = -3;
             goto row_valid_done;
@@ -46,11 +47,11 @@ void FUN_00521730(void)
         f.times[f.row] =
             (((*(short *)(&DAT_00651258 + f.row * 0xe) * 6000 + *(short *)(&DAT_0065125a + f.row * 0xe) * 100) * 1 + *(short *)(&DAT_00651256 + f.row * 0xe) * 360000) * 1 + (int)*(short *)(&DAT_0065125c + f.row * 0xe) / 100) * 1;
         f.scores[f.row] = (int)*(short *)(&DAT_00651254 + f.row * 0xe);
-        if ((*(short *)(f.row * 0x606 + 6 + DAT_00638ba8) == 0x82) &&
+        if ((cars[f.row].state == 0x82) &&
             (DAT_0066d252 <= *(short *)(&DAT_00651254 + f.row * 0xe))) {
             f.scores[f.row] = f.scores[f.row] - 1;
         }
-        if (*(short *)(f.row * 0x606 + 6 + DAT_00638ba8) == 0x87) {
+        if (cars[f.row].state == 0x87) {
             f.scores[f.row] = f.scores[f.row] + 10;
         }
     row_valid_done:
@@ -97,10 +98,10 @@ void FUN_00521730(void)
         }
     } while (0);
     for (f.inner = 0; f.inner < 0x27; f.inner = f.inner + 1) {
-        *(short *)(f.indices[f.inner] * 0x606 + 0xc + DAT_00638ba8) = (short)f.inner;
+        cars[f.indices[f.inner]].position = (short)f.inner;
     }
     for (f.final_loop = 0; f.final_loop < DAT_0066d26a; f.final_loop = f.final_loop + 1) {
-        if ((*(short *)(f.final_loop * 0x606 + 6 + DAT_00638ba8) == 0x96) &&
+        if ((cars[f.final_loop].state == 0x96) &&
             ((int)*(short *)(&DAT_00651254 + f.final_loop * 0xe) < DAT_0066d252 - 4)) {
             (&DAT_00647460)[f.final_loop] = (char)((rand() << 4) / 0x7fff);
             if (((&DAT_00647460)[f.final_loop] == 0) ||
@@ -108,7 +109,7 @@ void FUN_00521730(void)
                 ((&DAT_00647460)[f.final_loop] == 'G')))) {
                 (&DAT_00647460)[f.final_loop] = 10;
             }
-            *(unsigned short *)(f.final_loop * 0x606 + 6 + DAT_00638ba8) = 0x82;
+            cars[f.final_loop].state = 0x82;
         }
     }
 }

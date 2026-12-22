@@ -5,12 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "driver.h"
+#include "team.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
-extern unsigned char DAT_006adb50;
 extern int DAT_006b742c;
 extern int DAT_006ba6e4;
 extern unsigned char DAT_006dace0;
@@ -48,9 +48,9 @@ void FUN_00426fe0(int param_1, unsigned int param_2, unsigned int param_3)
     }
     else {
         DAT_006dd4f8 = 100;
-        f.iVar1 = FUN_004039a0(&DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14,
+        f.iVar1 = FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14,
             0x1e, DAT_006b742c + 0xf, 0);
-        if ((&DAT_006adb50)[DAT_0069c994 * 0xae] != 0) {
+        if (drivers[DAT_0069c994].field_30 != 0) {
             LoadStringA(DAT_006f7348, 0x2769, &DAT_006dace0, 0xff);
             f.slot1 = &DAT_006dace0;
             sprintf(f.local_cc, f.slot1, FUN_004a63f0(&DAT_00715f34, param_2), param_3);

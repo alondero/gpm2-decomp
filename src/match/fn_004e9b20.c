@@ -1,10 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e9b20.
 
-extern char DAT_0069f2a6;
-extern unsigned char DAT_0069f61c;
-extern unsigned char DAT_006adb58;
-extern unsigned char DAT_006adb5a;
+#include "driver.h"
+#include "team.h"
 
 void FUN_004e9b20(void)
 {
@@ -15,7 +13,7 @@ void FUN_004e9b20(void)
     int local_8;
 
     for (local_14c = 0; local_14c < 0xd; local_14c = local_14c + 1) {
-        auStack_144[local_14c] = (unsigned int)*(unsigned short *)(&DAT_0069f61c + local_14c * 0xe78);
+        auStack_144[local_14c] = (unsigned int)teams[local_14c].points;
     }
     local_148 = 0;
     while (local_148 < 0xd) {
@@ -28,7 +26,7 @@ void FUN_004e9b20(void)
         local_8 = local_148;
         for (local_14c = 0; local_14c < 0xd; local_14c = local_14c + 1) {
             if (auStack_144[local_14c] == local_c) {
-                (&DAT_0069f2a6)[local_14c * 0xe78] = (unsigned char)local_148;
+                teams[local_14c].position = (unsigned char)local_148;
                 auStack_144[local_14c] = 0xffffffff;
                 local_8 = local_8 + 1;
             }
@@ -36,7 +34,7 @@ void FUN_004e9b20(void)
         local_148 = local_8;
     }
     for (local_14c = 0; local_14c < 0x4e; local_14c = local_14c + 1) {
-        auStack_144[local_14c] = (unsigned int)*(unsigned short *)(&DAT_006adb5a + local_14c * 0xae);
+        auStack_144[local_14c] = (unsigned int)drivers[local_14c].season_points;
     }
     local_148 = 0;
     while (local_148 < 0x4e) {
@@ -49,7 +47,7 @@ void FUN_004e9b20(void)
         local_8 = local_148;
         for (local_14c = 0; local_14c < 0x4e; local_14c = local_14c + 1) {
             if (auStack_144[local_14c] == local_c) {
-                (&DAT_006adb58)[local_14c * 0xae] = (unsigned char)local_148;
+                drivers[local_14c].position = (unsigned char)local_148;
                 auStack_144[local_14c] = 0xffffffff;
                 local_8 = local_8 + 1;
             }

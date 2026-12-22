@@ -5,8 +5,8 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "car.h"
 
-extern int DAT_00638ba8;
 extern char DAT_00638d00;
 extern short DAT_00645d00;
 extern char DAT_006dace0;
@@ -43,11 +43,11 @@ void FUN_004a2ad0(void)
         FUN_00412760();
     }
     for (; local_44.counter < 0x1a; local_44.counter = local_44.counter + 1) {
-        FUN_004091c0((int)*(short *)(local_44.counter * 0x606 - -10 + DAT_00638ba8),
-            (int)*(short *)(local_44.counter * 0x606 + DAT_00638ba8),
-            (int)*(short *)(local_44.counter * 0x606 - -2 + DAT_00638ba8), 8, 8, &DAT_00638d00);
-        FUN_004037b0((int)*(short *)(local_44.counter * 0x606 + DAT_00638ba8), 0x14, local_44.counter * 0xf + 0x14, 0);
-        FUN_004037b0((int)*(short *)(local_44.counter * 0x606 - -2 + DAT_00638ba8), 0x46, local_44.counter * 0xf + 0x14, 0);
+        FUN_004091c0((int)cars[local_44.counter].heading,
+            (int)cars[local_44.counter].x,
+            (int)cars[local_44.counter].y, 8, 8, &DAT_00638d00);
+        FUN_004037b0((int)cars[local_44.counter].x, 0x14, local_44.counter * 0xf + 0x14, 0);
+        FUN_004037b0((int)cars[local_44.counter].y, 0x46, local_44.counter * 0xf + 0x14, 0);
     }
     LoadStringA(DAT_006f7348, 0x1c0c, &DAT_006dace0, 0xff);
     local_44.first = (int)&DAT_006dace0;

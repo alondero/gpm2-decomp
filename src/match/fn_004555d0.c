@@ -5,14 +5,9 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "team.h"
 
 extern int DAT_0069c994;
-extern char DAT_0069f136;
-extern char DAT_0069f13a;
-extern char DAT_0069f142;
-extern char DAT_0069f146;
-extern char DAT_0069f14e;
-extern char DAT_0069f152;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -45,18 +40,18 @@ void FUN_004555d0(int param_1, int param_2, int param_3, int param_4, int param_
         switch (param_1) {
         case 0:
             FUN_00476150(param_2 + 2, param_3 + 1, 0x50, 0x10,
-                *(unsigned int *)(&DAT_0069f142 + DAT_006dc7e0 * 0xe78),
-                *(unsigned int *)(&DAT_0069f146 + DAT_006dc7e0 * 0xe78), 4);
+                teams[DAT_006dc7e0].design.available,
+                teams[DAT_006dc7e0].design.capacity, 4);
             break;
         case 1:
             FUN_00476150(param_2 + 2, param_3 + 1, 0x50, 0x10,
-                *(unsigned int *)(&DAT_0069f14e + DAT_006dc7e0 * 0xe78),
-                *(unsigned int *)(&DAT_0069f152 + DAT_006dc7e0 * 0xe78), 4);
+                teams[DAT_006dc7e0].engineering.available,
+                teams[DAT_006dc7e0].engineering.capacity, 4);
             break;
         case 2:
             FUN_00476150(param_2 + 2, param_3 + 1, 0x50, 0x10,
-                *(unsigned int *)(&DAT_0069f136 + DAT_006dc7e0 * 0xe78),
-                *(unsigned int *)(&DAT_0069f13a + DAT_006dc7e0 * 0xe78), 4);
+                teams[DAT_006dc7e0].mechanics.available,
+                teams[DAT_006dc7e0].mechanics.capacity, 4);
             break;
         }
     }

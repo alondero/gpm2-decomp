@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ad4e0.
 
+#include "team.h"
+
 extern unsigned char DAT_0066dc37;
 extern int DAT_0069c998;
-extern char DAT_0069eb30[];
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
 extern char DAT_006e8a00[];
@@ -79,7 +80,7 @@ int FUN_004ad4e0(int param_1, int param_2, int param_3)
                 if (param_2 == 0x200) {
                     _f.local_68 = FUN_004b20e0(_f.local_ac);
                     if (_f.local_68 != 0) {
-                        strcpy((int)(DAT_0069eb30 + DAT_0069c998 * 0x42 + DAT_006dc7e0 * 0xe78 + 0xafe), param_1);
+                        strcpy((int)(teams[DAT_006dc7e0].setup_name[DAT_0069c998]), param_1);
                     }
                 }
             }

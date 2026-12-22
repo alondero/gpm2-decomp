@@ -2,8 +2,9 @@
 // STUCK: clamp sequence stays in eax across both ifs (documented asm-shape pattern)
 // Oracle function at virtual address 0x004653a0.
 
+#include "team.h"
+
 extern unsigned int DAT_00680408;
-extern char DAT_0069eb30;
 extern char DAT_006b3d28;
 extern int DAT_006be730;
 extern short DAT_006dc7e0;
@@ -17,7 +18,7 @@ void FUN_004653a0(void)
 {
     short *psVar2;
 
-    psVar2 = (short *)(&DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + DAT_00680408 * 0x18 + 0x36c);
+    psVar2 = (short *)(&teams[DAT_006dc7e0].line_share[DAT_00680408]);
     switch(DAT_00715090) {
     case 0:
         FUN_00406e20(0);

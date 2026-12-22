@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004799b0.
 
-extern char DAT_0069eb33[];
+#include "team.h"
+
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -45,9 +46,9 @@ void FUN_004799b0(void)
     _f.local_24 = 0xfa;
     FUN_00411d80((int)DAT_007184e8, 0x34);
     FUN_0040d500();
-    sprintf((int)_f.local_20, (int)DAT_007184f8, *(unsigned char *)(DAT_0069eb33 + DAT_006dc7e0 * 0xe78));
+    sprintf((int)_f.local_20, (int)DAT_007184f8, teams[DAT_006dc7e0].livery);
     FUN_00411d80((int)_f.local_20, 0x34);
-    sprintf((int)_f.local_20, (int)DAT_0071850c, *(unsigned char *)(DAT_0069eb33 + DAT_006dc7e0 * 0xe78));
+    sprintf((int)_f.local_20, (int)DAT_0071850c, teams[DAT_006dc7e0].livery);
     FUN_00411d80((int)_f.local_20, 0x74);
     FUN_00479d40(DAT_006dc7e0, 0, 1);
     FUN_004126e0();

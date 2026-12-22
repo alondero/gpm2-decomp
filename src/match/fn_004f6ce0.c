@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f6ce0.
 
-extern int DAT_00638ba8;
+#include "car.h"
+
 extern char DAT_006811a0[];
 extern char DAT_006811a2[];
 extern char DAT_006811a4[];
@@ -61,12 +62,12 @@ void FUN_004f6ce0(void)
             _f.local_8 = _f.local_20;
             break;
         }
-        _f.local_4 = *(short *)(DAT_00638ba8);
-        _f.local_2 = *(short *)(DAT_00638ba8 + 2);
-        _f.local_14 = *(short *)(DAT_00638ba8 + 0xa);
-        *(short *)(DAT_00638ba8) = *(short *)(DAT_006811a2 + _f.local_8 * 0xe);
-        *(short *)(DAT_00638ba8 + 2) = *(short *)(DAT_006811a4 + _f.local_8 * 0xe);
-        *(short *)(DAT_00638ba8 + 0xa) = *(short *)(DAT_006811a6 + _f.local_8 * 0xe);
+        _f.local_4 = cars[0].x;
+        _f.local_2 = cars[0].y;
+        _f.local_14 = cars[0].heading;
+        cars[0].x = *(short *)(DAT_006811a2 + _f.local_8 * 0xe);
+        cars[0].y = *(short *)(DAT_006811a4 + _f.local_8 * 0xe);
+        cars[0].heading = *(short *)(DAT_006811a6 + _f.local_8 * 0xe);
         *(int *)_f.local_2c = FUN_004a1b80(0, 0xa);
         _f.local_18 = *(short *)_f.local_2c * 0x10b / 0x280 + 0x18;
         _f.local_24 = _f.local_2a * 0x93 / 0x1cc + 0x23;
@@ -77,8 +78,8 @@ void FUN_004f6ce0(void)
         FUN_00405530(_f.local_1c + 1, _f.local_28, _f.local_18 + 1, _f.local_24, 0xdc);
         FUN_00405530(_f.local_1c + 1, _f.local_28, _f.local_18 + 1, _f.local_24, 0x40);
         FUN_00405530(_f.local_1c + 2, _f.local_28, _f.local_18 + 2, _f.local_24, 0x40);
-        *(short *)(DAT_00638ba8) = _f.local_4;
-        *(short *)(DAT_00638ba8 + 2) = _f.local_2;
-        *(short *)(DAT_00638ba8 + 0xa) = _f.local_14;
+        cars[0].x = _f.local_4;
+        cars[0].y = _f.local_2;
+        cars[0].heading = _f.local_14;
     }
 }

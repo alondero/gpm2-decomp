@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
+#include "driver.h"
 
-extern int DAT_00638ba8;
 extern short DAT_00645d00;
 extern short DAT_0066d26a;
-extern char DAT_006adb22;
 extern char DAT_006dace0;
 extern int DAT_006e932c;
 extern int DAT_006f7348;
@@ -23,8 +23,8 @@ unsigned int FUN_004b05b0(HFILE param_1)
 
     _lread(param_1, &local_8, 4);
     _lread(param_1, &local_c, 4);
-    if ((*(short *)(DAT_00645d00 * 0x606 + 0x24 + DAT_00638ba8) != local_8) ||
-        ((unsigned char)(&DAT_006adb22)[*(short *)(DAT_00645d00 * 0x606 + 0x22 + DAT_00638ba8) * 0xae] !=
+    if ((cars[DAT_00645d00].team != local_8) ||
+        (drivers[cars[DAT_00645d00].driver].seat !=
         local_c)) {
         LoadStringA(DAT_006f7348, 0x17b6, &DAT_006dace0, 0xff);
         vv = (int)&DAT_006dace0;
@@ -34,11 +34,11 @@ unsigned int FUN_004b05b0(HFILE param_1)
         return 1;
     }
     for (ii = 0; ii < DAT_0066d26a; ii = ii + 1) {
-        if ((*(short *)(ii * 0x606 + 0x24 + DAT_00638ba8) == local_8) &&
-            ((unsigned char)(&DAT_006adb22)[*(short *)(ii * 0x606 + 0x22 + DAT_00638ba8) * 0xae] ==
+        if ((cars[ii].team == local_8) &&
+            (drivers[cars[ii].driver].seat ==
             local_c)) {
-            _lread(param_1, (LPVOID)(ii * 0x606 + DAT_00638ba8 + 0x19a), 0x118);
-            _lread(param_1, (LPVOID)(ii * 0x606 + DAT_00638ba8 + 0x3ca), 0x118);
+            _lread(param_1, (LPVOID)((int)cars[ii].best_speed), 0x118);
+            _lread(param_1, (LPVOID)((int)cars[ii].best_zone), 0x118);
             return 1;
         }
     }

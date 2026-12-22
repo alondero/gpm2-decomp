@@ -3,8 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
-extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_0069f2a4;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006e8a00;
@@ -27,7 +27,7 @@ void FUN_0043cca0(int param_1, int param_2)
         int initial;
     } local;
 
-    local.initial = (&DAT_0069eb3b)[param_2 * 0xe78];
+    local.initial = teams[param_2].control;
     if (DAT_0069f2a4 != 0) {
         LoadStringA(DAT_006f7348, 0x1163, &DAT_006e8a00, 0xff);
         local.first_title = &DAT_006e8a00;
@@ -36,25 +36,25 @@ void FUN_0043cca0(int param_1, int param_2)
         FUN_0044d760(DAT_006e932c, local.first_message, local.first_title, 0);
     }
     else {
-        (&DAT_0069eb3b)[param_2 * 0xe78]++;
+        teams[param_2].control++;
 
-        if (2 < (unsigned char)(&DAT_0069eb3b)[param_2 * 0xe78]) {
-            (&DAT_0069eb3b)[param_2 * 0xe78] = 0;
+        if (2 < teams[param_2].control) {
+            teams[param_2].control = 0;
         }
         if (FUN_004ab610() == 0) {
-            (&DAT_0069eb3b)[param_2 * 0xe78] = 1;
+            teams[param_2].control = 1;
         }
-        if ((&DAT_0069eb3b)[param_2 * 0xe78] == 1) {
+        if (teams[param_2].control == 1) {
             if (4 < FUN_004ab610()) {
-                (&DAT_0069eb3b)[param_2 * 0xe78] = 2;
+                teams[param_2].control = 2;
             }
         }
-        if ((&DAT_0069eb3b)[param_2 * 0xe78] == 2) {
+        if (teams[param_2].control == 2) {
             if (FUN_004ab680() >= 4) {
-                (&DAT_0069eb3b)[param_2 * 0xe78] = 0;
+                teams[param_2].control = 0;
             }
         }
-        if ((&DAT_0069eb3b)[param_2 * 0xe78] == local.initial) {
+        if (teams[param_2].control == local.initial) {
             LoadStringA(DAT_006f7348, 0x1163, &DAT_006e8a00, 0xff);
             local.changed_title = &DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x1162, &DAT_006dace0, 0xff);
@@ -62,7 +62,7 @@ void FUN_0043cca0(int param_1, int param_2)
             FUN_0044d760(DAT_006e932c, local.changed_message, local.changed_title, 0);
         }
         else {
-            FUN_004091c0((unsigned char)(&DAT_0069eb3b)[param_2 * 0xe78] + 2, 0x23f, param_1, 0x10, 0x10, DAT_006e8ed0);
+            FUN_004091c0(teams[param_2].control + 2, 0x23f, param_1, 0x10, 0x10, DAT_006e8ed0);
             FUN_0044d670(0x23f, param_1, 0x25d, param_1 + 0x10);
         }
     }

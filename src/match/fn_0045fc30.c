@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "chassis.h"
 
 extern unsigned int DAT_0057b2ee;
 extern unsigned char DAT_0066dc37;
@@ -55,7 +56,7 @@ unsigned int FUN_0045fc30(int param_1, int param_2, int param_3, int param_4)
     } f;
 
     f.ret = 1;
-    f.base = (int)(&DAT_006b4780 + param_1 * 0x1b0 + param_2 * 0x90);
+    f.base = (int)(chassis[param_1][param_2].part);
     if ((DAT_0066dc37 != 0) && (FUN_0051ef20(param_3 * 3 + param_4) != 0)) {
         if (param_4 == 2) {
             LoadStringA(DAT_006f7348, 0x1af8, &DAT_006e8a00, 0xff);
@@ -74,7 +75,7 @@ unsigned int FUN_0045fc30(int param_1, int param_2, int param_3, int param_4)
         }
         return 0;
     }
-    f.result = FUN_004b24d0((int)(&DAT_006b4780 + param_3 * 0x1b0 + param_4 * 0x90), f.base);
+    f.result = FUN_004b24d0((int)(chassis[param_3][param_4].part), f.base);
     if (FUN_004c1760(DAT_0069c994, f.result) == 0) {
         LoadStringA(DAT_006f7348, 0x1af8, &DAT_006e8a00, 0xff);
         f.cache5 = (int)&DAT_006e8a00;
@@ -84,22 +85,22 @@ unsigned int FUN_0045fc30(int param_1, int param_2, int param_3, int param_4)
         return 0;
     }
     else {
-        *(unsigned short *)(&DAT_006b47aa + param_4 * 0x90 + param_3 * 0x1b0) = *(unsigned short *)(f.base + 0x2a);
-        *(unsigned short *)(&DAT_006b4796 + param_4 * 0x90 + param_3 * 0x1b0) = *(unsigned short *)(f.base + 0x16);
-        *(unsigned short *)(&DAT_006b4798 + param_4 * 0x90 + param_3 * 0x1b0) = *(unsigned short *)(f.base + 0x18);
-        *(unsigned short *)(&DAT_006b479a + param_4 * 0x90 + param_3 * 0x1b0) = *(unsigned short *)(f.base + 0x1a);
-        *(unsigned short *)(&DAT_006b47ac + param_4 * 0x90 + param_3 * 0x1b0) = *(unsigned short *)(f.base + 0x2c);
+        chassis[param_3][param_4].gears = *(unsigned short *)(f.base + 0x2a);
+        chassis[param_3][param_4].front_wing = *(unsigned short *)(f.base + 0x16);
+        chassis[param_3][param_4].rear_wing = *(unsigned short *)(f.base + 0x18);
+        chassis[param_3][param_4].tyre_pressure = *(unsigned short *)(f.base + 0x1a);
+        chassis[param_3][param_4].brake_balance = *(unsigned short *)(f.base + 0x2c);
         for (f.loop = 0; f.loop < 7; f.loop = f.loop + 1) {
-            *(unsigned short *)(&DAT_006b479c + param_4 * 0x90 + param_3 * 0x1b0 + f.loop * 2) =
+            chassis[param_3][param_4].gear_ratio[f.loop] =
                 *(unsigned short *)(f.base + f.loop * 2 + 0x1c);
         }
         for (f.loop = 0; f.loop < 4; f.loop = f.loop + 1) {
-            *((unsigned char *)((int)&DAT_006b4809 + param_4 * 0x90 + param_3 * 0x1b0) + f.loop) = *(unsigned char *)((f.loop | 0) + f.base + 0x89);
+            *((unsigned char *)((int)chassis[param_3][param_4].suspension) + f.loop) = *(unsigned char *)((f.loop | 0) + f.base + 0x89);
         }
-        (&DAT_006b480d)[param_4 * 0x90 + param_3 * 0x1b0] = *(unsigned char *)(f.base + 0x8d);
-        *(unsigned short *)(&DAT_006b47f2 + param_4 * 0x90 + param_3 * 0x1b0) = *(unsigned short *)(f.base + 0x72);
-        *(unsigned short *)(&DAT_006b47f6 + param_4 * 0x90 + param_3 * 0x1b0) = *(unsigned short *)(f.base + 0x76);
-        *(unsigned short *)(&DAT_006b47f4 + param_4 * 0x90 + param_3 * 0x1b0) = FUN_00459eb0(param_3, param_4);
+        chassis[param_3][param_4].field_8d = *(unsigned char *)(f.base + 0x8d);
+        chassis[param_3][param_4].centre_of_gravity = *(unsigned short *)(f.base + 0x72);
+        chassis[param_3][param_4].ballast = *(unsigned short *)(f.base + 0x76);
+        chassis[param_3][param_4].weight = FUN_00459eb0(param_3, param_4);
         if (param_3 == param_1) {
             strcpy((char *)((int)(&DAT_0069eb30 + param_4 * 0x42 + param_3 * 0xe78) + 0xafe),
                 (char *)((int)(&DAT_0069eb30 + param_2 * 0x42 + param_3 * 0xe78) + 0xafe));

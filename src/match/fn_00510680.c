@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00510680.
 
+#include "car.h"
+
+extern int unused_0;
 extern int DAT_00638ba8;
 extern unsigned char DAT_00645dda;
 extern char DAT_00651250[];
@@ -47,7 +50,7 @@ void FUN_00510680(void)
     local_158_k = 0;
     for (local_200_l = 0; local_200_l < 0x27; local_200_l++) {
         *(int *)(local_1f4_a + local_200_l * 4) = local_200_l;
-        if (!(*(unsigned char *)(local_200_l * 0x606 + DAT_00638ba8 + 0x514) == 5 || *(unsigned char *)(local_200_l * 0x606 + DAT_00638ba8 + 0x514) == 0x19 ? 1 : 0)) {
+        if (!(cars[local_200_l].status == 5 || cars[local_200_l].status == 0x19 ? 1 : 0)) {
             *(int *)(local_154 + local_200_l * 4) = -3;
             *(int *)(local_a0_h + local_200_l * 4) = -3;
         }
@@ -88,13 +91,13 @@ void FUN_00510680(void)
     local_a8_h = *(short *)(DAT_00651258 + ((&DAT_0064745c)[0] + 0) * 0xe) * 0x1770 + *(short *)(DAT_0065125a + DAT_0064745c * 0xe) * 0x64 + *(short *)(DAT_00651256 + DAT_0064745c * 0xe) * 0x57e40 + ((short (*)[7])DAT_0065125c)[DAT_0064745c][0] / 0x64;
     DAT_00645dda = (char)local_158_k;
     for (local_204_l = 0; local_204_l < 0x27; local_204_l++) {
-        *(short *)(local_204_l * 0x606 + DAT_00638ba8 + 0xc) = 0x1a;
+        cars[local_204_l].position = 0x1a;
     }
     for (local_204_l = 0; DAT_00645dda > local_204_l; local_204_l++) {
         local_b8_h = *(int *)(local_1f4_a + local_204_l * 4);
-        *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0xc) = local_204_l;
-        *(short *)(DAT_00651250 + local_b8_h * 0xe) = *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x22);
-        *(short *)(DAT_00651252 + local_b8_h * 0xe) = *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x24);
+        cars[local_b8_h].position = local_204_l;
+        *(short *)(DAT_00651250 + local_b8_h * 0xe) = cars[local_b8_h].driver;
+        *(short *)(DAT_00651252 + local_b8_h * 0xe) = cars[local_b8_h].team;
         if (*(short *)(DAT_00651254 + DAT_0064745c * 0xe) - 1 <= *(short *)(DAT_00651254 + local_b8_h * 0xe) && local_204_l != 0) {
             local_b4_h = FUN_004a0930(local_b8_h, DAT_0064745c) * DAT_0067dbd0;
             *(unsigned int *)&local_b4_h >>= 1;
@@ -122,15 +125,15 @@ void FUN_00510680(void)
                 *(short *)(DAT_00651258 + local_b8_h * 0xe) = *(short *)(DAT_00651258 + local_b8_h * 0xe) - 0x3c;
                 (*(short *)(DAT_00651256 + local_b8_h * 0xe))++;
             }
-            *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ea) = *(short *)(DAT_00651256 + local_b8_h * 0xe);
-            *(short *)(DAT_0066dc46 + local_204_l * 0xe) = *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ea);
-            *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ec) = *(short *)(DAT_00651258 + local_b8_h * 0xe);
-            *(short *)(DAT_0066dc48 + local_204_l * 0xe) = *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ec);
-            *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ee) = *(short *)(DAT_0065125a + local_b8_h * 0xe);
-            *(short *)(DAT_0066dc4a + local_204_l * 0xe) = *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ee);
-            *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4f0) = *(short *)(DAT_0065125c + local_b8_h * 0xe);
-            *(short *)(DAT_0066dc4c + local_204_l * 0xe) = *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4f0);
+            cars[local_b8_h].race_hours = *(short *)(DAT_00651256 + local_b8_h * 0xe);
+            *(short *)(DAT_0066dc46 + local_204_l * 0xe) = cars[local_b8_h].race_hours;
+            cars[local_b8_h].race_minutes = *(short *)(DAT_00651258 + local_b8_h * 0xe);
+            *(short *)(DAT_0066dc48 + local_204_l * 0xe) = cars[local_b8_h].race_minutes;
+            cars[local_b8_h].race_seconds = *(short *)(DAT_0065125a + local_b8_h * 0xe);
+            *(short *)(DAT_0066dc4a + local_204_l * 0xe) = cars[local_b8_h].race_seconds;
+            cars[local_b8_h].race_fraction = *(short *)(DAT_0065125c + local_b8_h * 0xe);
+            *(short *)(DAT_0066dc4c + local_204_l * 0xe) = cars[local_b8_h].race_fraction;
         }
-        FUN_00522da0((int)DAT_0069cbb0, local_b8_h, *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ea), *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ec), *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4ee), *(short *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x4f0), *(unsigned char *)(local_b8_h * 0x606 + DAT_00638ba8 + 0x21));
+        FUN_00522da0((int)DAT_0069cbb0, local_b8_h, cars[local_b8_h].race_hours, cars[local_b8_h].race_minutes, cars[local_b8_h].race_seconds, cars[local_b8_h].race_fraction, cars[local_b8_h].lap);
     }
 }

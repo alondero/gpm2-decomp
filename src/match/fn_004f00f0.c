@@ -5,13 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern char DAT_00692f9c;
 extern char DAT_0069c874;
-extern char DAT_0069eb3b;
-extern char DAT_0069eb3c;
-extern char DAT_0069eb3f;
-extern char DAT_0069eb40;
 extern char DAT_006bec10;
 extern char DAT_006bec2e;
 extern char DAT_006bec30;
@@ -80,7 +77,7 @@ void FUN_004f00f0(void)
     frame.y = frame.y + 0x18;
     for (frame.outer_loop = 0; frame.outer_loop < 5; frame.outer_loop = frame.outer_loop + 1) {
         frame.team = *(int *)(&DAT_00692f9c + (frame.outer_loop + 2) * 0x40);
-        if ((unsigned char)(&DAT_0069eb3c)[DAT_006dc7e0 * 0xe78] == frame.team) {
+        if (teams[DAT_006dc7e0].tyre_supplier == frame.team) {
             DAT_006dd4f8 = 100;
         }
         else {
@@ -88,8 +85,8 @@ void FUN_004f00f0(void)
         }
         FUN_00406de0((&PTR_DAT_0071ce00)[*(short *)(&DAT_006bec2e + frame.team * 0x24)], 0xe4, frame.y, 0,
             (int)DAT_006dd4f8);
-        if ((unsigned char)(&DAT_0069eb3c)[DAT_006dc7e0 * 0xe78] == frame.team) {
-            sprintf(frame.text, &DAT_0071b2a8, *(int *)(&DAT_0069eb40 + DAT_006dc7e0 * 0xe78));
+        if (teams[DAT_006dc7e0].tyre_supplier == frame.team) {
+            sprintf(frame.text, &DAT_0071b2a8, teams[DAT_006dc7e0].tyre_cost);
         }
         else {
             sprintf(frame.text, &DAT_0071b2ac, *(int *)(&DAT_006bec30 + frame.team * 0x24));
@@ -97,8 +94,8 @@ void FUN_004f00f0(void)
         FUN_00406de0(frame.text, 0x14f, frame.y, 0, (int)DAT_006dd4f8);
         frame.count = 0;
         for (frame.inner_loop = 0; frame.inner_loop < 0xd; frame.inner_loop = frame.inner_loop + 1) {
-            if (((unsigned char)(&DAT_0069eb3b)[frame.inner_loop * 0xe78] != 2) &&
-                ((unsigned char)(&DAT_0069eb3c)[frame.inner_loop * 0xe78] == frame.team)) {
+            if ((teams[frame.inner_loop].control != 2) &&
+                (teams[frame.inner_loop].tyre_supplier == frame.team)) {
                 frame.count = frame.count + 1;
             }
         }
@@ -108,10 +105,10 @@ void FUN_004f00f0(void)
     }
     frame.final_y = 0xcb;
     frame.final_x = 0x171;
-    if ((unsigned char)(&DAT_0069eb3c)[DAT_006dc7e0 * 0xe78] != 5) {
-        FUN_004f05b0((unsigned int)(unsigned char)(&DAT_0069eb3c)[DAT_006dc7e0 * 0xe78],
-            &DAT_006bec10 + (unsigned int)(unsigned char)(&DAT_0069eb3c)[DAT_006dc7e0 * 0xe78] * 0x24,
-            (unsigned int)(unsigned char)(&DAT_0069eb3f)[DAT_006dc7e0 * 0xe78]);
+    if (teams[DAT_006dc7e0].tyre_supplier != 5) {
+        FUN_004f05b0((unsigned int)teams[DAT_006dc7e0].tyre_supplier,
+            &DAT_006bec10 + (unsigned int)teams[DAT_006dc7e0].tyre_supplier * 0x24,
+            (unsigned int)teams[DAT_006dc7e0].tyre_races_left);
     }
     else {
         FUN_004f05b0(-1, 0, 0);

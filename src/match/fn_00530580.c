@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00530580.
 
+#include "car.h"
+
 extern char DAT_00407550[];
 extern char DAT_00481250[];
 extern int DAT_0058abe0;
@@ -73,8 +75,8 @@ void FUN_00530580(int param_1)
         else {
             if (_f.local_18 == 0) {
                 for (_f.local_24 = 0; _f.local_24 < 0x27; _f.local_24++) {
-                    if (*(short *)(_f.local_24 * 0x606 + DAT_00638ba8) >= 0 && *(short *)(_f.local_24 * 0x606 + DAT_00638ba8) <= 0x278 && *(short *)(_f.local_24 * 0x606 + DAT_00638ba8 + 2) >= 0 && *(short *)(_f.local_24 * 0x606 + DAT_00638ba8 + 2) <= 0x190) {
-                        FUN_0049d850(*(short *)(_f.local_24 * 0x606 + DAT_00638ba8), *(short *)(_f.local_24 * 0x606 + DAT_00638ba8 + 2), 8, 8);
+                    if (cars[_f.local_24].x >= 0 && cars[_f.local_24].x <= 0x278 && cars[_f.local_24].y >= 0 && cars[_f.local_24].y <= 0x190) {
+                        FUN_0049d850(cars[_f.local_24].x, cars[_f.local_24].y, 8, 8);
                     }
                 }
             }
@@ -95,12 +97,12 @@ void FUN_00530580(int param_1)
         if ((_f.local_1c += _f.local_14) < 0 || _f.local_1c >= 0x27) {
         }
         else {
-            *(short *)(_f.local_1c * 0x606 + DAT_00638ba8) = *(unsigned char *)(param_1) * 3;
+            cars[_f.local_1c].x = *(unsigned char *)(param_1) * 3;
             param_1++;
-            *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 2) = *(unsigned char *)(param_1) * 2;
+            cars[_f.local_1c].y = *(unsigned char *)(param_1) * 2;
             param_1++;
-            *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 0xa) = _f.local_c;
-            *(short *)(_f.local_1c * 0x606 + DAT_00638ba8 + 6) = *(unsigned char *)(param_1);
+            cars[_f.local_1c].heading = _f.local_c;
+            cars[_f.local_1c].state = *(unsigned char *)(param_1);
             param_1++;
             *(char *)(DAT_00645d13 + _f.local_1c * 4) = 1;
             *(char *)(DAT_00645d10 + _f.local_1c * 4) = *(char *)(_f.local_1c * 0x606 + DAT_00638ba8);

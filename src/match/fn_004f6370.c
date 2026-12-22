@@ -7,8 +7,8 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "car.h"
 
-extern int DAT_00638ba8;
 extern short DAT_00645d00;
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
@@ -40,6 +40,6 @@ void FUN_004f6370(char *param_1)
         }
         LoadStringA(DAT_006f7348, 0x2521, &DAT_006dace0, 0xff);
         jj = (int)&DAT_006dace0;
-        sprintf(param_1, s__s____s_0071b350, jj, FUN_004087b0((int)*(short *)(local_8 * 0x606 + 0x22 + DAT_00638ba8)));
+        sprintf(param_1, s__s____s_0071b350, jj, FUN_004087b0((int)cars[local_8].driver));
     }
 }

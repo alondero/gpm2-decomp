@@ -9,6 +9,8 @@
 #undef qsort
 #undef rand
 #undef strcpy
+#include "driver.h"
+#include "team.h"
 
 extern unsigned char DAT_0069d240;
 extern unsigned char DAT_0069d244;
@@ -18,10 +20,6 @@ extern unsigned char DAT_0069d256;
 extern unsigned char DAT_0069d25a;
 extern unsigned char DAT_0069dc50;
 extern short DAT_0069eb24;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f2a3;
-extern unsigned char DAT_0069f2a8;
 extern unsigned char DAT_006ac4e0;
 extern unsigned char DAT_006ac4e4;
 extern unsigned char DAT_006ac4ee;
@@ -35,13 +33,6 @@ extern unsigned char DAT_006ad15e;
 extern unsigned char DAT_006ad160;
 extern unsigned char DAT_006ad164;
 extern unsigned char DAT_006ad168;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb29;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
-extern unsigned char DAT_006adb5a;
 extern unsigned char DAT_006b10e0;
 extern unsigned char DAT_006b30e0;
 extern unsigned char DAT_006b3d30;
@@ -100,7 +91,7 @@ void FUN_004bfa50(void)
     f.local_3cc = 0;
     for (f.local_3c8 = 0; f.local_3c8 < 0xe; f.local_3c8 = f.local_3c8 + 1) {
         f.abStack_59c[f.local_3c8 * 6] = (unsigned char)f.local_3c8;
-        *(unsigned int *)((int)&f.local_5a0 + f.local_3c8 * 6) = (unsigned int)(unsigned char)(&DAT_0069f2a3)[f.local_3c8 * 0xe78];
+        *(unsigned int *)((int)&f.local_5a0 + f.local_3c8 * 6) = (unsigned int)teams[f.local_3c8].quality;
     }
     qsort(&f.local_5a0, 0xd, 6, (void *)FUN_00511610);
     for (f.local_3c8 = 0; f.local_3c8 < 0xe; f.local_3c8 = f.local_3c8 + 1) {
@@ -141,7 +132,7 @@ void FUN_004bfa50(void)
     for (f.local_3c8 = 0; f.local_3c8 < 0x4e; f.local_3c8 = f.local_3c8 + 1) {
         f.abStack_59c[f.local_3c8 * 6] = (unsigned char)f.local_3c8;
         *(unsigned int *)((int)&f.local_5a0 + f.local_3c8 * 6) =
-            0x7fff - (unsigned int)*(unsigned short *)(&DAT_006adb5a + f.local_3c8 * 0xae);
+            0x7fff - (unsigned int)drivers[f.local_3c8].season_points;
     }
     qsort(&f.local_5a0, 0x4e, 6, (void *)FUN_00511610);
     for (f.local_3c8 = 0; f.local_3c8 < 0x4e; f.local_3c8 = f.local_3c8 + 1) {
@@ -149,10 +140,10 @@ void FUN_004bfa50(void)
     }
     for (f.local_5a8 = 0; f.local_5a8 < 0xd; f.local_5a8 = f.local_5a8 + 1) {
         f.local_5ac = f.auStack_174[f.local_5a8];
-        if ((&DAT_0069eb3b)[f.local_5ac * 0xe78] != 0) continue;
+        if (teams[f.local_5ac].control != 0) continue;
         {
             for (f.local_3c4 = 0; f.local_3c4 < 4; f.local_3c4 = f.local_3c4 + 1) {
-                f.local_3c0 = &DAT_0069eb30 + f.local_5ac * 0xe78 + f.local_3c4 * 0x34 + 0x3b4;
+                f.local_3c0 = &teams[f.local_5ac].contracts[f.local_3c4];
                 f.local_5a4 = (unsigned int)(unsigned char)*f.local_3c0;
                 if ((f.local_5a4 == 0x21) &&
                     ((DAT_0069eb24 == 0xd || ((rand() * 2) / 0x7fff == 0)))) {
@@ -292,21 +283,20 @@ void FUN_004bfa50(void)
     for (f.local_5a8 = 0; f.local_5a8 < 0x4e; f.local_5a8 = f.local_5a8 + 1) {
         if ((int)f.auStack_13c[f.local_5a8] < 0) continue;
         {
-            f.local_5ac = (unsigned int)(unsigned char)(&DAT_006adb21)[f.auStack_13c[f.local_5a8] * 0xae];
-            if ((&DAT_0069eb3b)[f.local_5ac * 0xe78] == 0)
+            f.local_5ac = (unsigned int)drivers[f.auStack_13c[f.local_5a8]].team;
+            if (teams[f.local_5ac].control == 0)
             {
                 f.local_1f8 = f.auStack_13c[f.local_5a8];
                 if ((((int)f.local_1f8 >= 0) && (FUN_0042af30(f.local_1f8) == 0)) &&
                     (((DAT_0069eb24 == 0xd || ((rand() * 2) / 0x7fff == 0)) ||
-                    ((unsigned char)(&DAT_006adb29)[f.local_1f8 * 0xae] < 4)))) {
+                    (drivers[f.local_1f8].contract_races_left < 4)))) {
                     if ((rand() * 2) / 0x7fff == 0) {
                         f.local_3b4 = f.local_1f8;
                     }
                     else {
                         while ((FUN_0042af30(f.auStack_330[f.local_3cc]) == 1 ||
-                            ((unsigned char)(&DAT_0069f2a8)
-                            [(unsigned int)(unsigned char)(&DAT_006adb21)[f.auStack_330[f.local_3cc] * 0xae] * 0xe78] + 3 <=
-                            (int)(unsigned char)(&DAT_0069f2a8)[f.local_5ac * 0xe78]))) {
+                            (teams[(unsigned int)drivers[f.auStack_330[f.local_3cc]].team].last_position + 3 <=
+                            (int)teams[f.local_5ac].last_position))) {
                             f.local_3cc = f.local_3cc + 1;
                             if (f.local_3cc >= 0x4e) {
                                 f.local_3cc = 0;
@@ -321,17 +311,17 @@ void FUN_004bfa50(void)
                     else {
                         f.local_3c8 = 0x20;
                     }
-                    f.local_3c0 = (unsigned char *)FUN_0042aef0(f.local_5ac, (&DAT_006adb22)[f.local_1f8 * 0xae]);
+                    f.local_3c0 = (unsigned char *)FUN_0042aef0(f.local_5ac, drivers[f.local_1f8].seat);
                     *f.local_3c0 = (unsigned char)f.local_3b4;
-                    *(unsigned int *)(f.local_3c0 + 2) = (unsigned int)(*(int *)(&DAT_006adb24 + f.local_3b4 * 0xae) * 0x69) / 100;
+                    *(unsigned int *)(f.local_3c0 + 2) = (unsigned int)(drivers[f.local_3b4].salary * 0x69) / 100;
                     f.local_3c0[0x30] = 1;
                     f.local_3c0[6] = (unsigned char)f.local_3c8;
-                    *(unsigned int *)(f.local_3c0 + 8) = (unsigned int)(*(int *)(&DAT_006adb38 + f.local_3b4 * 0xae) * 0x69) / 100;
-                    *(unsigned int *)(f.local_3c0 + 0xc) = (unsigned int)(*(int *)(&DAT_006adb3c + f.local_3b4 * 0xae) * 0x69) / 100
+                    *(unsigned int *)(f.local_3c0 + 8) = (unsigned int)(drivers[f.local_3b4].race_bonus * 0x69) / 100;
+                    *(unsigned int *)(f.local_3c0 + 0xc) = (unsigned int)(drivers[f.local_3b4].championship_bonus * 0x69) / 100
                         ;
-                    *(unsigned short *)(f.local_3c0 + 0x32) = (unsigned short)(unsigned char)(&DAT_006adb29)[f.local_1f8 * 0xae];
-                    if ((&DAT_0069eb3b)[(unsigned int)(unsigned char)(&DAT_006adb21)[f.local_3b4 * 0xae] * 0xe78] == 1) {
-                        FUN_004e59b0(0x34, f.local_3b4, (&DAT_006adb21)[f.local_3b4 * 0xae]);
+                    *(unsigned short *)(f.local_3c0 + 0x32) = (unsigned short)drivers[f.local_1f8].contract_races_left;
+                    if (teams[(unsigned int)drivers[f.local_3b4].team].control == 1) {
+                        FUN_004e59b0(0x34, f.local_3b4, drivers[f.local_3b4].team);
                     }
                 }
             }

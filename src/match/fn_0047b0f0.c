@@ -5,14 +5,8 @@
 #define memcpy memcpy_hidden
 #include <windows.h>
 #undef memcpy
+#include "team.h"
 
-extern char DAT_0069ed00;
-extern char DAT_0069ed1e;
-extern char DAT_0069ed20;
-extern char DAT_0069ed3e;
-extern char DAT_0069edb6;
-extern char DAT_0069edd4;
-extern char DAT_0069edf2;
 extern char DAT_006b2e30;
 extern char DAT_006b2e34;
 extern char DAT_006b2e36;
@@ -25,14 +19,14 @@ void FUN_0047b0f0(int param_1, int param_2, int param_3, int param_4, unsigned i
 {
     unsigned char local_1c [28];
 
-    (&DAT_0069ed20)[param_2 * 0xe78 + param_3] = (unsigned char)param_1;
-    *(int *)(&DAT_0069ed3e + param_3 * 4 + param_2 * 0xe78) = param_4;
-    (&DAT_0069edb6)[param_2 * 0xe78 + param_3] = (unsigned char)param_5;
-    (&DAT_0069edd4)[param_2 * 0xe78 + param_3] = (unsigned char)param_5;
-    (&DAT_0069edf2)[param_2 * 0xe78 + param_3] = 0;
-    (&DAT_0069ed1e)[param_2 * 0xe78]++;
+    teams[param_2].sponsor[param_3] = (unsigned char)param_1;
+    teams[param_2].sponsor_value[param_3] = param_4;
+    teams[param_2].sponsor_races_left[param_3] = (unsigned char)param_5;
+    teams[param_2].sponsor_races[param_3] = (unsigned char)param_5;
+    teams[param_2].field_2c2[param_3] = 0;
+    teams[param_2].sponsor_count++;
 
-    *(int *)(&DAT_0069ed00 + param_2 * 0xe78) = *(int *)(&DAT_0069ed00 + param_2 * 0xe78) + param_4;
+    teams[param_2].sponsor_income = teams[param_2].sponsor_income + param_4;
     *(short *)(&DAT_006b2e34 + param_1 * 0x1a) = (short)param_2;
     *(int *)(&DAT_006b2e36 + param_1 * 0x1a) = *(int *)(&DAT_006b2e36 + param_1 * 0x1a) + param_4;
     *(int *)(&DAT_006b2e42 + param_1 * 0x1a) = *(int *)(&DAT_006b2e42 + param_1 * 0x1a) - param_4;

@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00443460.
 
+#include "team.h"
+
 extern int DAT_00589fdc;
 extern short DAT_00645d02;
 extern int DAT_0066d1a4;
@@ -8,9 +10,6 @@ extern unsigned char DAT_006973d8;
 extern char DAT_006973d9;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069eb58[];
-extern char DAT_0069eb59[];
-extern char DAT_0069f4ec[];
 extern char DAT_006b65f0[];
 extern char DAT_006b6604[];
 extern char DAT_006dace0[];
@@ -61,12 +60,12 @@ void FUN_00443460(void)
         return;
     case 1:
         if (DAT_00645d02 == 0) {
-            *(char *)(DAT_0069eb58 + DAT_0069c994 * 0xe78) = (char)DAT_006973d8;
-            *(char *)(DAT_0069eb59 + DAT_0069c994 * 0xe78) = DAT_006973d9;
+            teams[DAT_0069c994].home_circuit = (char)DAT_006973d8;
+            teams[DAT_0069c994].home_country = DAT_006973d9;
         }
         else {
             _f.local_d8 = FUN_00443160(DAT_006dc7e0, DAT_006973d8);
-            if ((unsigned int)*(int *)(DAT_0069f4ec + DAT_006dc7e0 * 0xe78) >= _f.local_d8) {
+            if ((unsigned int)teams[DAT_006dc7e0].cash >= _f.local_d8) {
                 LoadStringA(DAT_006f7348, 0x1da6, (int)DAT_006dace0, 0xff);
                 _f.local_dc = (int)DAT_006dace0;
                 sprintf((int)_f.local_c8, _f.local_dc, (int)(DAT_006b65f0 + DAT_006973d8 * 0x94), FUN_004a6370(_f.local_d8), FUN_004a63b0(0x7d0));

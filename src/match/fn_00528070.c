@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00528070.
 
-extern unsigned char *DAT_00638ba8;
+#include "car.h"
+
 extern int DAT_0066d270[];
 extern int DAT_0066d274[];
 extern int DAT_0066d278[];
@@ -20,7 +21,7 @@ void FUN_00528070(int record, int mode, int value)
         goto write;
     }
     if (*(unsigned char *)&DAT_0069eb3b[
-        *(short *)(DAT_00638ba8 + record * 0x606 + 0x24) * 926] != 1) {
+        cars[record].team * 926] != 1) {
         return;
     }
 write:

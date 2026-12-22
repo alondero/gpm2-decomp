@@ -7,11 +7,9 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "team.h"
 
 extern int DAT_0069c998;
-extern unsigned char DAT_0069f050;
-extern char DAT_0069f05a;
-extern char DAT_0069f0c6;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -60,7 +58,7 @@ void FUN_00478860(void)
     fr.local_d8 = FUN_004039a0(fr.slot0, 0x28, 0x32, 4) + 10;
     FUN_004039a0(fr.local_d0, fr.local_d8, 0x32, 6);
     DAT_006dd4f8 = 0xdc;
-    if ((&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + DAT_0069c998] == 'd') {
+    if (teams[DAT_006dc7e0].line_progress[DAT_0069c998] == 'd') {
         LoadStringA(DAT_006f7348, 0x26c5, &DAT_006dace0, 0xff);
         fr.slot1 = &DAT_006dace0;
         sprintf(fr.local_d0, fr.slot1);
@@ -69,7 +67,7 @@ void FUN_00478860(void)
         LoadStringA(DAT_006f7348, 0x26c2, &DAT_006dace0, 0xff);
         fr.slot2 = &DAT_006dace0;
         sprintf(fr.local_d0, fr.slot2,
-            (unsigned char)(&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + DAT_0069c998] / 10 + 1);
+            teams[DAT_006dc7e0].line_progress[DAT_0069c998] / 10 + 1);
     }
     FUN_004039a0(fr.local_d0, 0x28, 0x52, 0);
     LoadStringA(DAT_006f7348, 0x26c7, &DAT_006dace0, 0xff);
@@ -85,7 +83,7 @@ void FUN_00478860(void)
         LoadStringA(DAT_006f7348, fr.local_e8 + 0x26bf, &DAT_006dace0, 0xff);
         fr.slot5 = &DAT_006dace0;
         FUN_004039a0(fr.slot5, 0x28, fr.local_e8 * 0x14 + 0x82, 0);
-        if ((&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + DAT_0069c998] == 'd') {
+        if (teams[DAT_006dc7e0].line_progress[DAT_0069c998] == 'd') {
             LoadStringA(DAT_006f7348, 0x23a5, &DAT_006dace0, 0xff);
             fr.slot6 = &DAT_006dace0;
             FUN_00403d00(fr.slot6, 0xb4, fr.local_e8 * 0x14 + 0x83, 0);
@@ -99,9 +97,8 @@ void FUN_00478860(void)
         LoadStringA(DAT_006f7348, fr.local_e8 + 0x26bf, &DAT_006dace0, 0xff);
         fr.slot7 = &DAT_006dace0;
         FUN_004039a0(fr.slot7, 0x28, fr.local_dc + 2, 0);
-        fr.local_8 = ((unsigned int *)(&DAT_0069f0c6 + DAT_0069c998 * 0xc + DAT_006dc7e0 * 0xe78))[fr.local_e8];
-        fr.iVar1 = ((int *)(&DAT_0069f05a +
-            DAT_0069c998 * 0xc + DAT_006dc7e0 * 0xe78))[fr.local_e8];
+        fr.local_8 = ((unsigned int *)(&teams[DAT_006dc7e0].line_needed[DAT_0069c998]))[fr.local_e8];
+        fr.iVar1 = ((int *)(&teams[DAT_006dc7e0].line_done[DAT_0069c998]))[fr.local_e8];
         if (fr.local_8 == 0) {
             fr.local_e4 = 0;
         }

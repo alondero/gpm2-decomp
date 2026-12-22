@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005134f0.
 
+#include "car.h"
+
 extern unsigned char DAT_0054e124[];
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
-extern unsigned char *DAT_00638ba8;
 extern unsigned char DAT_0066dc37;
 extern char DAT_0067db2b;
 int FUN_0050bb50();
@@ -23,7 +24,7 @@ int FUN_005134f0(int player, int slot)
     if (DAT_0067db2b != 0 || DAT_0066dc37 != 5) {
         if (DAT_0066dc37 < 5) {
             if (pp + 0 != slot) {
-                if (*(short *)(DAT_00638ba8 + (player * 3 + pp) * 0x606 + 6) == 0x8d) {
+                if (cars[player * 3 + pp].state == 0x8d) {
                     goto ret1;
                 }
             }

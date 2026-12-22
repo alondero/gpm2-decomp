@@ -5,6 +5,7 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "team.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
@@ -13,8 +14,6 @@ extern char DAT_0069d241;
 extern char DAT_0069d250;
 extern char DAT_0069dc50;
 extern char DAT_0069e0f0;
-extern char DAT_0069eb30;
-extern char DAT_0069eb3b;
 extern char DAT_006ac4e0;
 extern char DAT_006ac4e1;
 extern char DAT_006ac4f0;
@@ -68,7 +67,7 @@ void FUN_0041ec30(int param_1, int param_2)
     if ((param_1 == -1) && (DAT_0069c994 == 0)) {
         LoadStringA(DAT_006f7348, 0x1942, &DAT_006dace0, 0xff);
         frame.rowtext = (int)&DAT_006dace0;
-        frame.name = &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14;
+        frame.name = &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14;
         frame.value = -1;
         if (DAT_0069c998 == -1) {
             frame.color = 0xdc;
@@ -101,9 +100,9 @@ void FUN_0041ec30(int param_1, int param_2)
         case 4:
             frame.rowtext = &DAT_006b10e0 + (char)(&DAT_006b3d30)[frame.row * 0x4c] * 0x14;
             frame.name = &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006b3d31)[frame.row * 0x4c] * 0xe78] * 0x14;
+                (unsigned int)teams[(char)(&DAT_006b3d31)[frame.row * 0x4c]].name * 0x14;
             frame.value = (int)(char)(&DAT_006b3d40)[frame.row * 0x4c];
-            if (((unsigned int)(unsigned char)(&DAT_0069eb3b)[(char)(&DAT_006b3d31)[frame.row * 0x4c] * 0xe78] == 2) ||
+            if (((unsigned int)teams[(char)(&DAT_006b3d31)[frame.row * 0x4c]].control == 2) ||
                 ((&DAT_006b3d31)[frame.row * 0x4c] == '\r')) {
                 frame.name = frame.text;
             }
@@ -111,9 +110,9 @@ void FUN_0041ec30(int param_1, int param_2)
         case 5:
             frame.rowtext = &DAT_006aceb0 + (char)(&DAT_006ac4e0)[frame.row * 0x4c] * 0x14;
             frame.name = &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006ac4e1)[frame.row * 0x4c] * 0xe78] * 0x14;
+                (unsigned int)teams[(char)(&DAT_006ac4e1)[frame.row * 0x4c]].name * 0x14;
             frame.value = (int)(char)(&DAT_006ac4f0)[frame.row * 0x4c];
-            if (((unsigned int)(unsigned char)(&DAT_0069eb3b)[(char)(&DAT_006ac4e1)[frame.row * 0x4c] * 0xe78] == 2) ||
+            if (((unsigned int)teams[(char)(&DAT_006ac4e1)[frame.row * 0x4c]].control == 2) ||
                 ((&DAT_006ac4e1)[frame.row * 0x4c] == '\r')) {
                 frame.name = frame.text;
             }
@@ -121,9 +120,9 @@ void FUN_0041ec30(int param_1, int param_2)
         case 6:
             frame.rowtext = &DAT_0069dc50 + (char)(&DAT_006ad150)[frame.row * 0x4c] * 0x14;
             frame.name = &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_006ad151)[frame.row * 0x4c] * 0xe78] * 0x14;
+                (unsigned int)teams[(char)(&DAT_006ad151)[frame.row * 0x4c]].name * 0x14;
             frame.value = (int)(char)(&DAT_006ad160)[frame.row * 0x4c];
-            if (((unsigned int)(unsigned char)(&DAT_0069eb3b)[(char)(&DAT_006ad151)[frame.row * 0x4c] * 0xe78] == 2) ||
+            if (((unsigned int)teams[(char)(&DAT_006ad151)[frame.row * 0x4c]].control == 2) ||
                 ((&DAT_006ad151)[frame.row * 0x4c] == '\r')) {
                 frame.name = frame.text;
             }
@@ -131,9 +130,9 @@ void FUN_0041ec30(int param_1, int param_2)
         case 7:
             frame.rowtext = &DAT_006b30e0 + (char)(&DAT_0069d240)[frame.row * 0x4e] * 0x14;
             frame.name = &DAT_0069e0f0 +
-                (unsigned int)(unsigned char)(&DAT_0069eb30)[(char)(&DAT_0069d241)[frame.row * 0x4e] * 0xe78] * 0x14;
+                (unsigned int)teams[(char)(&DAT_0069d241)[frame.row * 0x4e]].name * 0x14;
             frame.value = (int)(char)(&DAT_0069d250)[frame.row * 0x4e];
-            if (((unsigned int)(unsigned char)(&DAT_0069eb3b)[(char)(&DAT_0069d241)[frame.row * 0x4e] * 0xe78] == 2) ||
+            if (((unsigned int)teams[(char)(&DAT_0069d241)[frame.row * 0x4e]].control == 2) ||
                 ((&DAT_0069d241)[frame.row * 0x4e] == '\r')) {
                 frame.name = frame.text;
             }

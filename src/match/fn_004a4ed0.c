@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a4ed0.
 
+#include "team.h"
+
 extern unsigned int DAT_0057b2e6;
 extern unsigned int DAT_0057b2ee;
-extern unsigned char DAT_0069f2a1;
 extern unsigned char DAT_00718b24;
 int FUN_00407550(void);
 int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
@@ -22,7 +23,7 @@ void FUN_004a4ed0(void)
 
     local_8 = 0;
     for (local_c = 0; local_c < 0xd; local_c = local_c + 1) {
-        if ((&DAT_0069f2a1)[local_c * 0xe78] != 0) {
+        if (teams[local_c].absent != 0) {
             local_8 = local_8 + 1;
         }
     }

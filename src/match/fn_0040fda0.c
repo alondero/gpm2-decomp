@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -75,7 +76,7 @@ void FUN_0040fda0(void)
         break;
     case 3:
         for (; f.row < 6; f.row = f.row + 1) {
-            (&DAT_0069eb5a)[DAT_006dc7e0 * 0xe78 + f.row] = 2;
+            teams[DAT_006dc7e0].facility_state[f.row] = 2;
         }
         break;
     case 4:
@@ -100,7 +101,7 @@ void FUN_0040fda0(void)
         break;
     case 7:
         for (f.row = 0; f.row < 0x1a; f.row = f.row + 1) {
-            *(unsigned short *)(&DAT_0069eccc + DAT_006dc7e0 * 0xe78 + f.row * 2) = 0xffff;
+            teams[DAT_006dc7e0].sponsor_interest[f.row] = 0xffff;
         }
         break;
     case 8:
@@ -115,12 +116,12 @@ void FUN_0040fda0(void)
         break;
     case 9:
         for (f.row = 0; f.row < 9; f.row = f.row + 1) {
-            if ((int)(unsigned char)(&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + f.row] < 0x5a) {
-                (&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + f.row] =
-                    (unsigned char)(&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + f.row] + '\n';
+            if ((int)teams[DAT_006dc7e0].line_progress[f.row] < 0x5a) {
+                teams[DAT_006dc7e0].line_progress[f.row] =
+                    teams[DAT_006dc7e0].line_progress[f.row] + '\n';
             }
             else {
-                (&DAT_0069f050)[DAT_006dc7e0 * 0xe78 + f.row] = 100;
+                teams[DAT_006dc7e0].line_progress[f.row] = 100;
             }
         }
         break;

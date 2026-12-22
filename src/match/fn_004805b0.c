@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "car.h"
 
 extern int DAT_0057b2e6;
 extern int DAT_0057b2ee;
@@ -146,13 +147,13 @@ void FUN_004805b0(void)
         }
         else {
             sprintf(frame.text, &DAT_007187cc,
-                (unsigned int)*(unsigned char *)(DAT_00645d00 * 0x606 + frame.rowloop + 0x5e + DAT_00638ba8));
+                (unsigned int)cars[DAT_00645d00].pit_lap[frame.rowloop]);
         }
         FUN_0046f600(frame.rowloop * 0x28 + 0x1a4, frame.x + 5, frame.rowloop * 0x28 + 0x1c1, frame.x + 0x19, 0, 2,
             frame.text, 0x580);
         *(int *)(&DAT_00692f9c + (DAT_0071760c - 1) * 0x40) = frame.rowloop + 0x37;
         if (((DAT_00645d00 == -1) ||
-            (*(unsigned char *)(DAT_00645d00 * 0x606 + frame.rowloop + 0x5e + DAT_00638ba8) == 0xff)) ||
+            (cars[DAT_00645d00].pit_lap[frame.rowloop] == 0xff)) ||
             (FUN_0051ef20((int)DAT_00645d00) == 0)) {
             FUN_00450010(DAT_0071760c - 1);
         }
@@ -160,7 +161,7 @@ void FUN_004805b0(void)
     for (frame.rowloop = 0; frame.rowloop < 4; frame.rowloop = frame.rowloop + 1) {
         FUN_0044e800(frame.rowloop + 0x50, frame.rowloop * 0x28 + 0x1a4, frame.x + 5, 0x14, 0x14);
         if (!(((DAT_00645d00 != -1) &&
-            (*(unsigned char *)(DAT_00645d00 * 0x606 + frame.rowloop + 0x5e + DAT_00638ba8) != 0xff)) &&
+            (cars[DAT_00645d00].pit_lap[frame.rowloop] != 0xff)) &&
             (FUN_0051ef20((int)DAT_00645d00) != 0))) {
         }
         else {

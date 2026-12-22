@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051fa20.
 
+#include "team.h"
+
 extern short DAT_0069eb24;
-extern unsigned char DAT_0069ec11[];
-extern unsigned char DAT_0069ec12[];
 
 void FUN_0051fa20()
 {
@@ -17,7 +17,7 @@ void FUN_0051fa20()
         mask = 4;
     }
     for (; pp < 0xe; pp++) {
-        DAT_0069ec11[pp * 3704] &= mask;
-        DAT_0069ec12[pp * 3704] = 0;
+        teams[pp].field_0e1 &= mask;
+        teams[pp].field_0e2 = 0;
     }
 }

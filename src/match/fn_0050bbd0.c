@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050bbd0.
 
-extern unsigned char *DAT_00638ba8;
+#include "car.h"
+
 extern short DAT_00645d00;
 int FUN_004a1f20();
 
@@ -21,7 +22,7 @@ int FUN_0050bbd0(int mode, int start)
             pp -= 3;
         }
         mm = FUN_004a1f20(pp, mode);
-        if (DAT_00645d00 != mm && *(unsigned char *)(DAT_00638ba8 + mm * 0x606 + 0x514) < 8) {
+        if (DAT_00645d00 != mm && cars[mm].status < 8) {
             DAT_00645d00 = ww;
             return pp;
         }

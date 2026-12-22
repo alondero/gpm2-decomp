@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00532e50.
 
+#include "car.h"
+#include "chassis.h"
+
 extern char DAT_004544d0[];
 extern char DAT_00457870[];
 extern char DAT_00459110[];
@@ -11,7 +14,6 @@ extern int DAT_0057b2e6;
 extern char DAT_00638818[];
 extern char DAT_0063881a[];
 extern char DAT_0063881c[];
-extern int DAT_00638ba8;
 extern short DAT_00645d00;
 extern short DAT_00645fc6;
 extern char DAT_00645fca;
@@ -28,8 +30,6 @@ extern int DAT_00695f00;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_006b4756;
-extern char DAT_006b4780[];
-extern char DAT_006b4794[];
 extern char DAT_006e8ef0;
 extern int DAT_006e932c;
 extern int FUN_00407790();
@@ -87,30 +87,30 @@ void FUN_00532e50(int param_1)
     else {
         switch (_f.local_10) {
         case 2:
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x70) = *(int *)(param_1);
+            cars[_f.local_18].field_070 = *(int *)(param_1);
             param_1 += 4;
             return;
         case 3:
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x72) = *(int *)(param_1);
+            cars[_f.local_18].field_072 = *(int *)(param_1);
             param_1 += 4;
             return;
         case 1:
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x6e) = *(int *)(param_1);
+            cars[_f.local_18].field_06e = *(int *)(param_1);
             param_1 += 4;
             return;
         case 0x69:
-            *(char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x7e) = *(char *)(param_1);
+            cars[_f.local_18].fuel_laps = *(char *)(param_1);
             param_1 += 4;
-            *(char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x21) = *(char *)(param_1);
+            cars[_f.local_18].lap = *(char *)(param_1);
             param_1 += 4;
-            *(char *)(*(unsigned char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x511) * 3 + _f.local_18 * 0x606 + DAT_00638ba8 + 0x519) = *(char *)(param_1);
+            cars[_f.local_18].tyres[cars[_f.local_18].tyre_set].condition = *(char *)(param_1);
             param_1 += 4;
             FUN_00482840(0x1c, 1);
             return;
         case 0x70:
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 6) = *(int *)(param_1);
+            cars[_f.local_18].state = *(int *)(param_1);
             param_1 += 4;
-            *(char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x514) = *(char *)(param_1);
+            cars[_f.local_18].status = *(char *)(param_1);
             param_1 += 4;
             if ((DAT_00645d00 + 0) == _f.local_18) {
                 FUN_00482840(0xffff, 1);
@@ -118,7 +118,7 @@ void FUN_00532e50(int param_1)
             }
             return;
         case 0x74:
-            *(short *)(*(int *)(param_1) * 0x606 + DAT_00638ba8 + 0x78) = 0;
+            cars[*(int *)(param_1)].field_078 = 0;
             if (DAT_00645d00 == *(int *)(param_1)) {
                 FUN_00484bc0(DAT_00645d00);
                 FUN_00482840(0x80, 1);
@@ -126,13 +126,13 @@ void FUN_00532e50(int param_1)
             }
             return;
         case 4:
-            *(char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x16) = *(char *)(param_1);
+            cars[_f.local_18].field_016 = *(char *)(param_1);
             param_1 += 4;
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x6e) = *(int *)(param_1);
+            cars[_f.local_18].field_06e = *(int *)(param_1);
             param_1 += 4;
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x70) = *(int *)(param_1);
+            cars[_f.local_18].field_070 = *(int *)(param_1);
             param_1 += 4;
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x72) = *(int *)(param_1);
+            cars[_f.local_18].field_072 = *(int *)(param_1);
             param_1 += 4;
             return;
         case 0x68:
@@ -150,13 +150,13 @@ void FUN_00532e50(int param_1)
             FUN_00482840(1, 1);
             return;
         case 5:
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x78) = *(int *)(param_1);
+            cars[_f.local_18].field_078 = *(int *)(param_1);
             return;
         case 8:
             if (DAT_0067d9d6 != 0) {
             }
             else {
-                *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0xc) = *(int *)(param_1);
+                cars[_f.local_18].position = *(int *)(param_1);
                 FUN_00482840(0x40, 1);
             }
             return;
@@ -177,7 +177,7 @@ void FUN_00532e50(int param_1)
         case 0xca:
             _f.local_20 = _f.local_18 / 3;
             _f.local_1c = _f.local_18 % 3;
-            *(short *)(DAT_006b4794 + _f.local_20 * 0x1b0 + _f.local_1c * 0x90) = *(int *)(param_1);
+            chassis[_f.local_20][_f.local_1c].driver_aids = *(int *)(param_1);
             if (((&DAT_0069c994)[0] + 0) == _f.local_20 && ((&DAT_0069c998)[0] + 0) == _f.local_1c && DAT_00695f00 == (int)DAT_00459110) {
                 FUN_0044ead0(0);
             }
@@ -213,8 +213,8 @@ void FUN_00532e50(int param_1)
             param_1 += 4;
             _f.local_c = *(int *)(param_1);
             param_1 += 4;
-            FUN_0045b630(*(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x24), *(unsigned char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x26), _f.local_14, 0, (int)_f.local_8);
-            if (FUN_0045bae0(*(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x24), *(unsigned char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x26), _f.local_14, _f.local_c, 0) != 0) {
+            FUN_0045b630(cars[_f.local_18].team, cars[_f.local_18].seat, _f.local_14, 0, (int)_f.local_8);
+            if (FUN_0045bae0(cars[_f.local_18].team, cars[_f.local_18].seat, _f.local_14, _f.local_c, 0) != 0) {
                 goto LAB_0053349a;
             }
         LAB_0053349a:
@@ -237,7 +237,7 @@ void FUN_00532e50(int param_1)
             _f.local_30 += 4;
             _f.local_2c = *(int *)(_f.local_30);
             _f.local_30 += 4;
-            _f.local_34 = (int)(DAT_006b4780 + _f.local_c * 0x1b0 + _f.local_2c * 0x90);
+            _f.local_34 = (int)(chassis[_f.local_c][_f.local_2c].part);
             FUN_0046d0f0(_f.local_30);
             if (DAT_00695f00 == (int)DAT_0046ac90 && _f.local_c == DAT_0069c994 && _f.local_2c == DAT_0069c998) {
                 FUN_0046aad0();
@@ -246,32 +246,32 @@ void FUN_00532e50(int param_1)
             FUN_0045c0a0(1);
             return;
         case 9:
-            *(short *)(DAT_006b4794 + *(unsigned char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x26) * 0x90 + *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x24) * 0x1b0) = *(int *)(param_1);
+            chassis[cars[_f.local_18].team][cars[_f.local_18].seat].driver_aids = *(int *)(param_1);
             FUN_0045c0a0(1);
             return;
         case 0xa:
             FUN_00487760();
-            FUN_00533bf0(*(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x24));
-            FUN_00513300(*(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x24), *(unsigned char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x26), 1);
+            FUN_00533bf0(cars[_f.local_18].team);
+            FUN_00513300(cars[_f.local_18].team, cars[_f.local_18].seat, 1);
             return;
         case 0xb:
-            *(char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x5e) = *(char *)(param_1);
+            cars[_f.local_18].pit_lap[0] = *(char *)(param_1);
             param_1 += 4;
-            *(char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x5f) = *(char *)(param_1);
+            cars[_f.local_18].pit_lap[1] = *(char *)(param_1);
             param_1 += 4;
-            *(char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x60) = *(char *)(param_1);
+            cars[_f.local_18].pit_lap[2] = *(char *)(param_1);
             param_1 += 4;
-            *(char *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x61) = *(char *)(param_1);
+            cars[_f.local_18].pit_lap[3] = *(char *)(param_1);
             param_1 += 4;
             return;
         case 0x6a:
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x80) = *(int *)(param_1);
+            cars[_f.local_18].sample_count = *(int *)(param_1);
             param_1 += 4;
-            *(char *)(*(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x80) + _f.local_18 * 0x606 + DAT_00638ba8 + 0x19a) = *(char *)(param_1);
+            cars[_f.local_18].best_speed[cars[_f.local_18].sample_count] = *(char *)(param_1);
             param_1 += 4;
-            *(char *)(*(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x80) + _f.local_18 * 0x606 + DAT_00638ba8 + 0x82) = *(char *)(param_1);
+            cars[_f.local_18].lap_speed[cars[_f.local_18].sample_count] = *(char *)(param_1);
             param_1 += 4;
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 4) = *(unsigned char *)(param_1);
+            cars[_f.local_18].track_position = *(unsigned char *)(param_1);
             param_1 += 4;
             _f.local_c = FUN_004f58c0(3);
             if (_f.local_c != -1) {
@@ -283,7 +283,7 @@ void FUN_00532e50(int param_1)
             }
             return;
         case 0x6b:
-            *(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0xc) = *(int *)(param_1);
+            cars[_f.local_18].position = *(int *)(param_1);
             param_1 += 4;
             *(short *)(DAT_00638818 + _f.local_18 * 0xe) = *(int *)(param_1);
             param_1 += 4;
@@ -291,7 +291,7 @@ void FUN_00532e50(int param_1)
             param_1 += 4;
             *(short *)(DAT_0063881c + _f.local_18 * 0xe) = *(int *)(param_1);
             param_1 += 4;
-            if (*(short *)(_f.local_18 * 0x606 + DAT_00638ba8 + 0x24) == DAT_0057b2e6) {
+            if (cars[_f.local_18].team == DAT_0057b2e6) {
             }
             return;
         case 0x6f:

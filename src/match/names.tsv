@@ -1,0 +1,75 @@
+# Readable names for oracle addresses. tools/match.py treats a listed name exactly like NAME_<address>.
+name	address	evidence
+teams	0x0069eb30	FUN_004af1d0 loads 14 records of 0xe78 bytes here from a save (docs/FINANCE.md)
+cars	0x00638ba8	pointer to 39 records of 0x606 bytes (docs/RACE-CAR-STATE.md)
+drivers	0x006adb20	driver records, 78 of 0xae bytes; layout in driver.h, evidence in docs/DRIVER-SEASON-END.md
+chassis	0x006b4780	cars owned by each team, 14 x 3 of 0x90 bytes; layout in chassis.h, evidence in docs/CAR-COMPONENTS.md
+app_instance	0x006f7348	first argument of every LoadStringA call
+main_window	0x006e932c	window that PostMessageA and SetFocus calls name
+text_buffer	0x006dace0	where LoadStringA and sprintf put text that is about to be drawn
+title_buffer	0x006e8a00	where LoadStringA puts a message box title
+text_colour	0x006dd4f8	draw_text reads it; set just before each call
+framebuffer	0x006dd4f4	screen memory pointer, 640 bytes a row (FUN_0049d850)
+saved_screen	0x006b75f0	pointer to the copy save_screen makes and restore_area reads
+graphics_buffer	0x006f7344	GlobalLock result; .edy pictures are loaded here (FUN_004080c0)
+palette	0x00713cf4	logical palette handle (docs/BOOTABLE-SHELL.md)
+memory_dc	0x006f7380	WinG device context that WinGBitBlt copies from (docs/BOOTABLE-SHELL.md)
+player_team	0x006dc7e0	index in teams of the team the player runs
+focus_car	0x00645d00	index in cars of the car on show
+session_type	0x0066dc37	docs/RACE-CAR-STATE.md
+race_index	0x0069eb24	race of the season, from 0
+season_number	0x006adb1e	season of the career, from 0
+races_in_season	0x0069cf0c	last race is this minus one (FUN_004c5be0)
+current_year	0x00716120	year printed on the driver profile screen
+weather_now	0x00645fca	FUN_0048b350 moves it one step towards the target at 0x0066d3b6
+network_mode	0x0057b2ee	not zero in a network game (docs/BOOTABLE-SHELL.md)
+network_player	0x0057b2e6	this machine's player; 0 is the host (docs/BOOTABLE-SHELL.md)
+network_players	0x0057b2ea	number of players (docs/BOOTABLE-SHELL.md)
+ui_mode	0x006e8ef0	10 while a panel is open, 11 on a full screen (docs/CONTROL-SYSTEM.md)
+active_control	0x00717610	control being handled on a full screen (FUN_0044f520)
+control_count	0x0071760c	controls on a full screen (docs/CONTROL-SYSTEM.md)
+panel_control	0x00715090	control being handled in a panel (docs/CONTROL-SYSTEM.md)
+panel_control_count	0x00715088	controls in a panel (docs/CONTROL-SYSTEM.md)
+panel_flags	0x0071508c	FUN_00405b30 clears it for a new panel
+panel_x	0x006e8eec	draw_panel_text adds it to x
+panel_y	0x006be744	draw_panel_text adds it to y
+panel_width	0x006f734c	FUN_00405b30 rounds its argument down to 32
+panel_height	0x006e9330	FUN_00405b30 rounds its argument down to 32
+mouse_x	0x006be730	written on mouse move (docs/CONTROL-SYSTEM.md)
+mouse_y	0x006be734	written on mouse move (docs/CONTROL-SYSTEM.md)
+pressed_key	0x00715078	docs/CONTROL-SYSTEM.md
+team_names	0x0069e0f0	20 bytes each, indexed by team.name
+driver_names	0x006b1620	21 bytes each (FUN_004087b0)
+engine_names	0x0069e890	20 bytes each
+manager_names	0x0071d168	indexed by team.manager
+country_names	0x0071e800	indexed by driver.country
+draw_text	0x004039a0	(text, x, y, style); docs/BOOTABLE-SHELL.md
+draw_number	0x004037b0	_itoa then draw_text
+draw_centred_text	0x00403d00	moves x left by half of text_width
+draw_panel_text	0x00406de0	draw_text at a place inside the open panel, with a colour
+text_width	0x00407d40	adds up the width of each letter
+draw_line	0x00405530	(x1, y1, x2, y2, colour); docs/BOOTABLE-SHELL.md
+draw_picture	0x004091c0	(index, x, y, width, height, pictures); docs/BOOTABLE-SHELL.md
+show_area	0x0044d6a0	copies a rectangle to the window (docs/BOOTABLE-SHELL.md)
+save_screen	0x004126e0	copies the framebuffer to saved_screen
+restore_area	0x0049d850	copies a rectangle back from saved_screen
+load_file	0x00403340	(name, destination, size)
+load_file_block	0x00403460	(name, destination, size, block number)
+driver_name	0x004087b0	name of the driver in a slot of drivers
+find_driver	0x004417d0	(team, seat) gives the index in drivers plus one, or 0
+trim_name	0x00477ad0	copies text without its trailing spaces
+book_payment	0x00475390	(team, category, amount) adds to the ledger and changes the cash
+add_to_ledger	0x004752c0	(team, category, amount)
+change_cash	0x00407a50	(team, amount) stops at the limits of an int
+fitted_part	0x00456dc0	(team, seat, component, part, write) docs/CAR-COMPONENTS.md
+send_packet	0x00506c40	(kind, ?, player, flags, data, size) network message (docs/BOOTABLE-SHELL.md)
+designers	0x006b3d30	33 records of 0x4c bytes; layout in staff.h, labels in FUN_0041b680
+engineers	0x006ac4e0	33 records of 0x4c bytes; layout in staff.h
+mechanics	0x006ad150	33 records of 0x4c bytes; layout in staff.h
+commercial_managers	0x0069d240	33 records of 0x4e bytes; layout in staff.h
+designer_names	0x006b10e0	20 bytes each (FUN_0041b680)
+engineer_names	0x006aceb0	20 bytes each (FUN_0041b680)
+mechanic_names	0x0069dc50	20 bytes each (FUN_0041b680)
+commercial_manager_names	0x006b30e0	20 bytes each (FUN_0041b680)
+page_controls	0x00692f70	190 records of 0x40 bytes; layout in control.h
+panel_controls	0x006e5720	190 records of 0x40 bytes; layout in control.h

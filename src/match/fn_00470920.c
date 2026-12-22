@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00470920.
 
+#include "team.h"
+
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern char DAT_0069eb30[];
@@ -188,8 +190,8 @@ void FUN_00470920(void)
         LoadStringA(DAT_006f7348, 0x862, (int)DAT_006dace0, 0xff);
         _f.local_54 = (int)DAT_006dace0;
         FUN_004039a0(_f.local_54, _f.local_3c, 0x46, 6);
-        _f.local_28 = (int)(DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + 0xa76);
-        _f.local_24 = (int)(DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + 0xa6a);
+        _f.local_28 = (int)(&teams[DAT_006dc7e0].year_ledger[3]);
+        _f.local_24 = (int)(teams[DAT_006dc7e0].year_ledger);
     }
     else {
         LoadStringA(DAT_006f7348, 0x3afe, (int)DAT_006dace0, 0xff);
@@ -198,8 +200,8 @@ void FUN_00470920(void)
         LoadStringA(DAT_006f7348, 0x863, (int)DAT_006dace0, 0xff);
         _f.local_5c = (int)DAT_006dace0;
         FUN_004039a0(_f.local_5c, _f.local_3c, 0x46, 6);
-        _f.local_28 = (int)(DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + 0x9f6);
-        _f.local_24 = (int)(DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + 0x9ea);
+        _f.local_28 = (int)(&teams[DAT_006dc7e0].race_ledger[3]);
+        _f.local_24 = (int)(teams[DAT_006dc7e0].race_ledger);
     }
     _f.local_30 = 0x864;
     _f.local_40 = 0x5a;
@@ -550,12 +552,12 @@ void FUN_00470920(void)
     _f.local_1c += _f.local_38;
     if (DAT_0069c994 == 0) {
         _f.local_40 += 0xf;
-        _f.local_38 = *(int *)(DAT_0069f60a + DAT_006dc7e0 * 0xe78);
+        _f.local_38 = teams[DAT_006dc7e0].year_ledger[28];
         FUN_004a6230((int)DAT_00717d04, _f.local_38, 0xe1, _f.local_40, 0);
     }
     else {
         _f.local_40 += 0xf;
-        _f.local_38 = *(int *)(DAT_0069f58a + DAT_006dc7e0 * 0xe78);
+        _f.local_38 = teams[DAT_006dc7e0].race_ledger[28];
         FUN_004a6230((int)DAT_00717d08, _f.local_38, 0xe1, _f.local_40, 0);
     }
     _f.local_40 += 0xf;
@@ -642,5 +644,5 @@ void FUN_00470920(void)
     }
     DAT_006dd4f8 = 0xb;
     _f.local_40 += 0xf;
-    FUN_004a6230((int)DAT_00717d54, *(int *)(DAT_0069f4ec + DAT_006dc7e0 * 0xe78), 0x24e, _f.local_40, 0);
+    FUN_004a6230((int)DAT_00717d54, teams[DAT_006dc7e0].cash, 0x24e, _f.local_40, 0);
 }

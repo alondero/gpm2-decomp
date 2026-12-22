@@ -5,15 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "car.h"
+#include "team.h"
 
-extern unsigned int DAT_00638ba8;
 extern char DAT_00647460;
 extern short DAT_0066dc40;
 extern short DAT_0066dc42;
 extern short DAT_0066dc44;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -101,7 +100,7 @@ void FUN_005210b0(void)
             }
             f.local_dc = f.local_ec + 0x98;
             for (f.local_b0 = 0; f.local_b0 < 0x27; f.local_b0++) {
-                if ((*(short *)(f.local_b0 * 0x606 + 0x22 + DAT_00638ba8) + 0) == (&DAT_0066dc40)[f.local_ac * 7]) {
+                if ((cars[f.local_b0].driver + 0) == (&DAT_0066dc40)[f.local_ac * 7]) {
                     break;
                 }
             }
@@ -109,23 +108,23 @@ void FUN_005210b0(void)
                 continue;
             }
             {
-                if ((*(short *)(f.local_b0 * 0x606 + 6 + DAT_00638ba8) == 0x82) ||
+                if ((cars[f.local_b0].state == 0x82) ||
                     ((&DAT_00647460)[f.local_b0] != 0)) {
                     DAT_006dd4f8 = 100;
                 }
                 else {
                     DAT_006dd4f8 = 0xb;
                 }
-                if ((&DAT_0069eb3b)[*(short *)(f.local_b0 * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
+                if (teams[cars[f.local_b0].team].control == 1) {
                     DAT_006dd4f8 = 0xdc;
                 }
                 sprintf(f.local_a0, s___2d__0071c310, f.local_ac + 1);
                 FUN_004039a0(f.local_a0, f.local_a4, f.local_dc, 0);
                 FUN_004039a0(FUN_004087b0((int)(short)(&DAT_0066dc40)[f.local_ac * 7]), f.local_a4 + 0x16, f.local_dc, 0);
                 FUN_004039a0(&DAT_0069e0f0 +
-                    (unsigned int)(unsigned char)(&DAT_0069eb30)[(short)(&DAT_0066dc42)[f.local_ac * 7] * 0xe78] *
+                    (unsigned int)teams[(short)(&DAT_0066dc42)[f.local_ac * 7]].name *
                     0x14, f.local_a4 + 0x87, f.local_dc, 0);
-                if ((*(short *)(f.local_b0 * 0x606 + 6 + DAT_00638ba8) == 0x82) ||
+                if ((cars[f.local_b0].state == 0x82) ||
                     ((&DAT_00647460)[f.local_b0] != 0)) {
                     FUN_00521d40((int)(char)(&DAT_00647460)[f.local_b0], f.local_a0);
                 }

@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00461de0.
 
-extern char DAT_0069eeb4;
+#include "team.h"
+
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
 extern char s__d____00717a90[];
@@ -18,7 +19,7 @@ void FUN_00461de0(int param_1)
         char text[12];
     } f;
 
-    f.percent = 100 - (int)*(short *)(&DAT_0069eeb4 + DAT_006dc7e0 * 0xe78);
+    f.percent = 100 - (int)teams[DAT_006dc7e0].line_share[1].overall;
     FUN_0049d850(0xb4, 0x55, 0x28, 0x10);
     DAT_006dd4f8 = 0xb;
     sprintf(f.text, s__d____00717a90, f.percent);

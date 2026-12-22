@@ -5,9 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern unsigned char DAT_006dd4f8;
@@ -38,20 +38,20 @@ void FUN_00410640(void)
     LoadStringA(DAT_006f7348, 0x241b, &DAT_006dace0, 0xff);
     _f.ff = (int)&DAT_006dace0;
     sprintf(_f.local_11c, _f.ff,
-        &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14, (int)DAT_00716120
+        &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14, (int)DAT_00716120
         );
     FUN_00403d00(_f.local_11c, 0x140, 0x191, 8);
     if (FUN_004108b0((int)DAT_006dc7e0) >= 9) {
         LoadStringA(DAT_006f7348, 0x241d, &DAT_006dace0, 0xff);
         _f.vv = (int)&DAT_006dace0;
         sprintf(_f.local_11c, _f.vv,
-            &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14);
+            &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14);
     }
     else {
         LoadStringA(DAT_006f7348, 0x241c, &DAT_006dace0, 0xff);
         _f.ii = (int)&DAT_006dace0;
         sprintf(_f.local_11c, _f.ii,
-            &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_006dc7e0 * 0xe78] * 0x14,
+            &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14,
             FUN_0040f7c0(10 - FUN_004108b0((int)DAT_006dc7e0), _f.local_12c));
     }
     FUN_00403d00(_f.local_11c, 0x140, 0x1b2, 8);

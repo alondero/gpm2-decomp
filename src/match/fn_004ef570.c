@@ -5,13 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 
 extern unsigned char DAT_0069c874;
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb44;
-extern unsigned char DAT_0069f971;
-extern unsigned char DAT_0069f972;
 extern unsigned char DAT_006be750;
 extern unsigned char DAT_006be76e;
 extern unsigned char DAT_006be770;
@@ -72,7 +69,7 @@ void FUN_004ef570(void)
     FUN_00406de0(f.cache6, f.temp, f.y + 0xc, 0, 0xdc);
     f.y = f.y + 0x19;
     for (; f.outer < 5; f.outer = f.outer + 1) {
-        if ((unsigned char)(&DAT_0069eb44)[DAT_0069c994 * 0xe78] == f.outer) {
+        if (teams[DAT_0069c994].parts_supplier == f.outer) {
             DAT_006dd4f8 = 100;
         }
         else {
@@ -80,8 +77,8 @@ void FUN_004ef570(void)
         }
         FUN_00406de0((&PTR_DAT_0071ce00)[*(short *)(&DAT_006be76e + f.outer * 0x24)], 199,
             f.outer * 0x26 + f.y, 0, DAT_006dd4f8);
-        if ((unsigned char)(&DAT_0069eb44)[(int)(short)DAT_006dc7e0 * 0xe78] == f.outer) {
-            sprintf(f.text, &DAT_0071b29c, *(unsigned int *)(&DAT_0069f972 + (int)(short)DAT_006dc7e0 * 0xe78));
+        if (teams[(int)(short)DAT_006dc7e0].parts_supplier == f.outer) {
+            sprintf(f.text, &DAT_0071b29c, teams[(int)(short)DAT_006dc7e0].parts_cost);
         }
         else {
             sprintf(f.text, &DAT_0071b2a0, *(unsigned int *)(&DAT_006be770 + f.outer * 0x24));
@@ -89,17 +86,17 @@ void FUN_004ef570(void)
         FUN_00406de0(f.text, 0x130, f.outer * 0x26 + f.y, 0, (int)DAT_006dd4f8);
         f.count = 0;
         for (f.inner = 0; f.inner < 0xd; f.inner = f.inner + 1) {
-            if (((&DAT_0069eb3b)[f.inner * 0xe78] != 2) &&
-                ((unsigned char)(&DAT_0069eb44)[f.inner * 0xe78] == f.outer)) {
+            if ((teams[f.inner].control != 2) &&
+                (teams[f.inner].parts_supplier == f.outer)) {
                 f.count = f.count + 1;
             }
         }
         FUN_004037b0(f.count, 0x177, f.outer * 0x26 + f.y, 0);
     }
-    if ((&DAT_0069eb44)[(int)(short)DAT_006dc7e0 * 0xe78] != 5) {
-        FUN_004f05b0((&DAT_0069eb44)[(int)(short)DAT_006dc7e0 * 0xe78],
-            &DAT_006be750 + (unsigned int)(unsigned char)(&DAT_0069eb44)[(int)(short)DAT_006dc7e0 * 0xe78] * 0x24,
-            (&DAT_0069f971)[(int)(short)DAT_006dc7e0 * 0xe78]);
+    if (teams[(int)(short)DAT_006dc7e0].parts_supplier != 5) {
+        FUN_004f05b0(teams[(int)(short)DAT_006dc7e0].parts_supplier,
+            &DAT_006be750 + (unsigned int)teams[(int)(short)DAT_006dc7e0].parts_supplier * 0x24,
+            teams[(int)(short)DAT_006dc7e0].parts_races_left);
     }
     else {
         FUN_004f05b0(0xffffffff, 0, 0);

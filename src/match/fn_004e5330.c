@@ -1,14 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5330.
 
+#include "team.h"
+
 extern unsigned int DAT_0057b2ee;
 extern int DAT_005be7c0;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb31;
-extern unsigned char DAT_0069f2a6;
-extern unsigned char DAT_0069f2b2;
-extern unsigned char DAT_0069f61c;
 extern unsigned short DAT_00716120;
 extern unsigned char *PTR_s_Flavio_Briatore_0071d168;
 int FUN_004e5490(void);
@@ -33,11 +30,11 @@ void FUN_004e5330(int param_1)
     FUN_004e5490();
     record = (struct Record *)&DAT_005be7c0 + 15;
     record->id = DAT_00716120;
-    strcpy(record->name, &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[param_1 * 0xe78] * 0x14);
-    strcpy(record->team, (&PTR_s_Flavio_Briatore_0071d168)[(unsigned char)(&DAT_0069eb31)[param_1 * 0xe78]]);
-    record->value1 = (unsigned short)(unsigned char)(&DAT_0069f2a6)[param_1 * 0xe78];
-    record->value2 = *(unsigned short *)(&DAT_0069f61c + param_1 * 0xe78);
-    record->value3 = (unsigned short)(unsigned char)(&DAT_0069f2b2)[param_1 * 0xe78];
+    strcpy(record->name, &DAT_0069e0f0 + (unsigned int)teams[param_1].name * 0x14);
+    strcpy(record->team, (&PTR_s_Flavio_Briatore_0071d168)[teams[param_1].manager]);
+    record->value1 = (unsigned short)teams[param_1].position;
+    record->value2 = teams[param_1].points;
+    record->value3 = (unsigned short)teams[param_1].season_wins;
     record->valid = 1;
     _strdate(record->date);
     if (DAT_0057b2ee != 0) {

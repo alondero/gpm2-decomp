@@ -1,16 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047bbc0.
 
+#include "team.h"
+
 extern unsigned char DAT_0069cf0c;
 extern short DAT_0069eb24;
-extern char DAT_0069ed20[];
 extern char DAT_0069ed3e[];
-extern char DAT_0069edb6[];
-extern char DAT_0069edd4[];
-extern char DAT_0069ee10[];
 extern char DAT_0069ee24[];
-extern char DAT_0069ee74[];
-extern char DAT_0069ee88[];
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
 extern char DAT_006dd4f8;
@@ -57,13 +53,13 @@ void FUN_0047bbc0(void)
     for (local_50_c = 0; local_50_c < 0x10; local_50_c++) {
         local_3c_a = 0;
         for (local_4_l = 0; (unsigned int)local_4_l < 0x16; local_4_l++) {
-            if (*(unsigned char *)(DAT_0069ed20 + local_4_l + DAT_006dc7e0 * 0xe78) != 0xff && *(unsigned char *)(DAT_0069edb6 + local_4_l + DAT_006dc7e0 * 0xe78) - local_50_c > 0) {
-                local_3c_a += (unsigned int)*(int *)(DAT_0069ed3e + (local_4_l << 2) + DAT_006dc7e0 * 0xe78) / *(unsigned char *)(DAT_0069edd4 + local_4_l + DAT_006dc7e0 * 0xe78);
+            if (teams[DAT_006dc7e0].sponsor[local_4_l] != 0xff && teams[DAT_006dc7e0].sponsor_races_left[local_4_l] - local_50_c > 0) {
+                local_3c_a += (unsigned int)*(int *)(DAT_0069ed3e + (local_4_l << 2) + DAT_006dc7e0 * 0xe78) / teams[DAT_006dc7e0].sponsor_races[local_4_l];
             }
         }
         for (local_4_l = 0; local_4_l < 0x14; local_4_l++) {
-            if (*(unsigned char *)(DAT_0069ee10 + local_4_l + DAT_006dc7e0 * 0xe78) == 0 && *(unsigned char *)(DAT_0069ee74 + local_4_l + DAT_006dc7e0 * 0xe78) - local_50_c > 0) {
-                local_3c_a += (unsigned int)*(int *)(DAT_0069ee24 + (local_4_l << 2) + DAT_006dc7e0 * 0xe78) / *(unsigned char *)(DAT_0069ee88 + local_4_l + DAT_006dc7e0 * 0xe78);
+            if (teams[DAT_006dc7e0].goods_state[local_4_l] == 0 && teams[DAT_006dc7e0].goods_races_left[local_4_l] - local_50_c > 0) {
+                local_3c_a += (unsigned int)*(int *)(DAT_0069ee24 + (local_4_l << 2) + DAT_006dc7e0 * 0xe78) / teams[DAT_006dc7e0].goods_races[local_4_l];
             }
         }
         if ((unsigned int)local_30_b < local_3c_a) {
@@ -105,16 +101,16 @@ void FUN_0047bbc0(void)
     for (local_50_c = 0; local_50_c < 0x10; local_50_c++) {
         local_3c_a = 0;
         for (local_4_l = 0; (unsigned int)local_4_l < 0x16; local_4_l++) {
-            if (*(unsigned char *)(DAT_0069ed20 + local_4_l + DAT_006dc7e0 * 0xe78) != 0xff && *(unsigned char *)(DAT_0069edb6 + local_4_l + DAT_006dc7e0 * 0xe78) - local_50_c > 0) {
-                local_3c_a += (unsigned int)*(int *)(DAT_0069ed3e + (local_4_l << 2) + DAT_006dc7e0 * 0xe78) / *(unsigned char *)(DAT_0069edd4 + local_4_l + DAT_006dc7e0 * 0xe78);
+            if (teams[DAT_006dc7e0].sponsor[local_4_l] != 0xff && teams[DAT_006dc7e0].sponsor_races_left[local_4_l] - local_50_c > 0) {
+                local_3c_a += (unsigned int)*(int *)(DAT_0069ed3e + (local_4_l << 2) + DAT_006dc7e0 * 0xe78) / teams[DAT_006dc7e0].sponsor_races[local_4_l];
             }
         }
         local_24_b = (unsigned int)(local_3c_a * local_34_b) / local_30_b;
         FUN_0047c3e0(local_50_c * 0x17 + 0xa0, local_20_b, 0x12, -local_24_b, 8, 0xa, 0xdc, 0xca, 0xbc);
         local_1c_a = 0;
         for (local_4_l = 0; local_4_l < 0x14; local_4_l++) {
-            if (*(unsigned char *)(DAT_0069ee10 + local_4_l + DAT_006dc7e0 * 0xe78) == 0 && *(unsigned char *)(DAT_0069ee74 + local_4_l + DAT_006dc7e0 * 0xe78) - local_50_c > 0) {
-                local_1c_a += (unsigned int)*(int *)(DAT_0069ee24 + (local_4_l << 2) + DAT_006dc7e0 * 0xe78) / *(unsigned char *)(DAT_0069ee88 + local_4_l + DAT_006dc7e0 * 0xe78);
+            if (teams[DAT_006dc7e0].goods_state[local_4_l] == 0 && teams[DAT_006dc7e0].goods_races_left[local_4_l] - local_50_c > 0) {
+                local_1c_a += (unsigned int)*(int *)(DAT_0069ee24 + (local_4_l << 2) + DAT_006dc7e0 * 0xe78) / teams[DAT_006dc7e0].goods_races[local_4_l];
             }
         }
         FUN_0047c3e0(local_50_c * 0x17 + 0xa0, local_20_b - local_24_b, 0x12, -((unsigned int)(local_1c_a * local_34_b) / local_30_b), 8, 0xa, 0x64, 0xe0, 0x19);

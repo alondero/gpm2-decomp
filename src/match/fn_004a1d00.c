@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a1d00.
 
+#include "car.h"
+
 extern int DAT_00638ba8;
 extern short DAT_00638cf0;
 extern short DAT_00645d00;
@@ -34,9 +36,9 @@ void FUN_004a1d00(void)
         frame.third = FUN_004a1f20(1, (int)DAT_00638cf0);
         if ((int)(&DAT_00645d00)[0] != frame.second) {
             if (((int)DAT_00645d00 != frame.third) &&
-                (((*(unsigned char *)(frame.second * 0x606 + 0x514 + DAT_00638ba8) < 8) &&
-                (*(unsigned char *)(frame.third * 0x606 + 0x514 + DAT_00638ba8) < 8)) ||
-                (8 <= *(unsigned char *)(frame.first * 0x606 + 0x514 + DAT_00638ba8)))) {
+                (((cars[frame.second].status < 8) &&
+                (cars[frame.third].status < 8)) ||
+                (8 <= cars[frame.first].status))) {
                 frame.next = 0;
             }
         }

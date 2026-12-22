@@ -105,3 +105,33 @@ def test_tidy_has_nothing_to_propose_for_a_tidy_file():
     once = match_read.tidy_proposals(GHIDRA)
     assert any("unused_0" in text for text in once) and "unused_0" not in once[0]
     assert match_read.tidy_proposals(match_read.subtractions(match_read.tidy(GHIDRA))) == []
+
+
+def test_raw_control_bytes_become_numbers():
+    text = "x = '%s';\ny = \"a'%s'b\";\nz = '\\n';\n" % (chr(1), chr(2))
+    assert match_read.plain_constants(text) == "x = 1;\ny = \"a'%s'b\";\nz = '\\n';\n" % chr(2)
+
+
+@pytest.fixture
+def ledger(tmp_path, monkeypatch):
+    (tmp_path / "names.tsv").write_text(
+        "scores\t0x00600000\ta table\nplayer\t0x00700000\ta number\nadd_points\t0x00401000\ta function\n", encoding="utf-8")
+    (tmp_path / "score.h").write_text(
+        "struct score {\n    int total; /* +0x00 */\n};\nextern struct score scores[4];\n", encoding="utf-8")
+    monkeypatch.setattr(match, "SRC", tmp_path)
+
+
+def test_rename_uses_the_ledger_for_data_and_functions(ledger):
+    text = ("// Oracle function at virtual address 0x00401000.\nextern int DAT_00700000;\n\n"
+            "void FUN_00401000(void)\n{\n    DAT_00700000 = 1; // DAT_00700000\n    f(\"DAT_00700000\");\n}\n")
+    new = match_read.rename_proposals(text)[0]
+    assert "extern int player;" in new and "void add_points(void)" in new
+    assert "    player = 1;" in new and 'f("DAT_00700000")' in new
+
+
+def test_rename_leaves_tables_with_a_declared_layout_to_the_records_pass(ledger):
+    assert match_read.rename_proposals("extern char DAT_00600000[];\nint f(void)\n{\n    return DAT_00600000[0];\n}\n") == []
+
+
+def test_rename_avoids_a_name_the_function_already_uses(ledger):
+    assert match_read.rename_proposals("extern int DAT_00700000;\nint f(int player)\n{\n    return DAT_00700000 + player;\n}\n") == []

@@ -3,11 +3,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 
 #define ZEXT14(x) ((unsigned int)(unsigned char)(x))
 
-extern unsigned char DAT_0069f61a;
-extern char DAT_0069f61b;
 extern unsigned char DAT_006adb1e;
 int FUN_004111c0(int param_1, int param_2);
 
@@ -68,18 +67,18 @@ unsigned int FUN_004108b0(int param_1)
     for (local_c4 = 0; local_c8 <= (int)(unsigned int)DAT_006adb1e; local_c8 = 1 + local_c8) {
         local_c4 = local_c4 + FUN_004111c0(param_1, local_c8);
     }
-    local_c0 = (unsigned int)(unsigned char)(&DAT_0069f61a)[param_1 * 0xe78];
+    local_c0 = (unsigned int)teams[param_1].field_aea;
     while (local_bc[local_c0] < local_c4) {
         local_c0 = local_c0 + 1;
         if (local_c0 >= 0x2e) break;
     }
-    if ((int)(unsigned int)(unsigned char)(&DAT_0069f61a)[param_1 * 0xe78] < (int)local_c0) {
-        (&DAT_0069f61a)[param_1 * 0xe78] = (unsigned char)local_c0;
-        (&DAT_0069f61b)[param_1 * 0xe78]++;
+    if ((int)(unsigned int)teams[param_1].field_aea < (int)local_c0) {
+        teams[param_1].field_aea = (unsigned char)local_c0;
+        teams[param_1].field_aeb++;
 
-        if (9 <= (unsigned char)(&DAT_0069f61b)[param_1 * 0xe78]) {
-            (&DAT_0069f61b)[param_1 * 0xe78] = 9;
+        if (9 <= teams[param_1].field_aeb) {
+            teams[param_1].field_aeb = 9;
         }
     }
-    return ZEXT14((&DAT_0069f61b)[param_1 * 0xe78]);
+    return ZEXT14(teams[param_1].field_aeb);
 }

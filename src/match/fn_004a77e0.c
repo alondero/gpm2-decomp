@@ -3,6 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
+#include "team.h"
 
 typedef int code();
 
@@ -91,11 +93,11 @@ void FUN_004a77e0(void)
         f.packet[5] = 0;
         f.packet[6] = 0;
         for (f.loop = 0; f.loop < (DAT_0057b2ea + 0); f.loop = f.loop + 1) {
-            if (*(short *)(f.first * 0x606 + 0x24 + DAT_00638ba8) == f.loop) {
+            if (cars[f.first].team == f.loop) {
                 f.packet[2] = 2;
             }
-            else if ((*(short *)(f.second * 0x606 + 0x24 + DAT_00638ba8) == f.loop) ||
-                (*(short *)(f.third * 0x606 + 0x24 + DAT_00638ba8) == f.loop)) {
+            else if ((cars[f.second].team == f.loop) ||
+                (cars[f.third].team == f.loop)) {
                 f.packet[2] = 3;
             }
             else {
@@ -105,11 +107,11 @@ void FUN_004a77e0(void)
         FUN_00506c40(0x52, 0, f.loop, 0, f.packet, 0x1c);
     }
     else {
-        if ((&DAT_0069eb3b)[*(short *)(f.first * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1) {
+        if (teams[cars[f.first].team].control == 1) {
             FUN_004b4010(0x4e, 0, 2, 0, 0, 0, 0);
         }
-        else if (((&DAT_0069eb3b)[*(short *)(f.second * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] == 1)
-            || ((&DAT_0069eb3b)[*(short *)(f.third * 0x606 + 0x24 + DAT_00638ba8) * 0xe78] ==
+        else if ((teams[cars[f.second].team].control == 1)
+            || (teams[cars[f.third].team].control ==
             1)) {
             FUN_004b4010(0x4e, 0, 3, 0, 0, 0, 0);
         }

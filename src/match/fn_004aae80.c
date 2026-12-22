@@ -3,11 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "car.h"
 
 #pragma pack(push, 1)
 typedef struct { unsigned char b[26]; } _copy_26;
 #pragma pack(pop)
-extern int DAT_00638ba8;
 extern short DAT_006b1ca0;
 extern short DAT_006b1ca8;
 extern short DAT_006b1caa;
@@ -64,8 +64,8 @@ void FUN_004aae80(void)
         if (f.cc < 3) {
             (DAT_006b1fac)--;
             *(unsigned short *)(&DAT_006b1cb0 + f.d0 * 0x1a) = 0;
-            *(char *)(f.local_c * 0x606 + 0x514 + DAT_00638ba8) =
-                *(unsigned char *)(f.local_c * 0x606 + 0x514 + DAT_00638ba8) + 20;
+            cars[f.local_c].status =
+                cars[f.local_c].status + 20;
         }
     }
 }

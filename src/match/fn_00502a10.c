@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502a10.
 
+#include "team.h"
+
 extern char DAT_00417c60[];
 extern char DAT_004203c0[];
 extern char DAT_004799b0[];
@@ -18,7 +20,6 @@ extern int DAT_0058abe0;
 extern unsigned char DAT_0066dc37;
 extern int DAT_00695f00;
 extern int DAT_0069c994;
-extern char DAT_0069eb3b[];
 extern unsigned char DAT_006b4756;
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
@@ -73,13 +74,13 @@ void FUN_00502a10(int param_1, int param_2)
         FUN_00507f90(0x3e8);
         return;
     case 2:
-        if (*(unsigned char *)(DAT_0069eb3b + *(int *)(param_1) * 0xe78) == 1) {
+        if (teams[*(int *)(param_1)].control == 1) {
             *(int *)(param_2) = 1;
         }
         else {
             *(int *)(param_2) = 0;
         }
-        *(char *)(DAT_0069eb3b + *(int *)(param_1) * 0xe78) = 1;
+        teams[*(int *)(param_1)].control = 1;
         return;
     case 0x75:
         if (DAT_0066dc37 == 0) {
@@ -101,7 +102,7 @@ void FUN_00502a10(int param_1, int param_2)
         return;
     case 3:
         if (*(unsigned char *)(DAT_00589f00 + DAT_0057b2e6 * 0x22) == 1) {
-            *(char *)(DAT_0069eb3b + *(int *)(param_1) * 0xe78) = 1;
+            teams[*(int *)(param_1)].control = 1;
             *(int *)(DAT_00589fb0 + *(int *)(param_1 + 4) * 4) = *(int *)(param_1);
             _f.local_e8 = *(int *)(param_1);
             _f.local_ec = *(int *)(param_1 + 4);

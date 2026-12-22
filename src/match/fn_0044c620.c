@@ -5,12 +5,12 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "team.h"
 
 extern unsigned int DAT_0057b2e6;
 extern unsigned char DAT_00589f00;
 extern unsigned int DAT_0069c994;
 extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006e8a00;
 extern unsigned int DAT_006e932c;
@@ -75,7 +75,7 @@ outer_mode_body:
             f.packet[0] = DAT_0069c994;
             f.packet[1] = DAT_0057b2e6;
             strcpy(&DAT_00589f00 + DAT_0057b2e6 * 0x22 + 4,
-                &DAT_0069e0f0 + (unsigned int)(unsigned char)(&DAT_0069eb30)[DAT_0069c994 * 0xe78] * 0x14);
+                &DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14);
             FUN_00506b90(0xfc, 0, f.packet, 0);
         }
         goto function_done;

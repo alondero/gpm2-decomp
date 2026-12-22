@@ -146,16 +146,39 @@ The matcher finds addresses in names, so no shared table has to be edited.
 
 | Thing | Write it as | Example |
 |---|---|---|
-| Game function | any name ending `_` + 8 hex digits | `FUN_004ac150`, `message_box_00402cb0` |
-| Global variable | any name ending `_` + 8 hex digits | `DAT_006dc714`, `main_window_006e932c` |
+| Function or global with a known meaning | its name in `src/match/names.tsv` | `draw_text`, `player_team` |
+| Any other game function | any name ending `_` + 8 hex digits | `FUN_004ac150` |
+| Any other global variable | any name ending `_` + 8 hex digits | `DAT_006dc714` |
+| Member of a table | the structure in `src/match/*.h` | `teams[player_team].cash` |
 | Windows function | include `<windows.h>` and call it normally | `WinHelpA(...)` |
 | C runtime function | include the normal header and call it normally | `strcpy(...)` |
 | String literal | write the literal; the matcher checks its contents exist in the oracle | `"gpmhelp.hlp"` |
 | Anything else the tool reports as unresolved | add `name<TAB>0x00123456` to `src/match/symbols.tsv` | `__ftol	0x0053a0f0` |
 
-Declare what a file needs at the top of that file (`extern int DAT_006dc714;`, `int FUN_004ac150();`). Each file is self-contained on purpose: many agents can work at once without editing the same file. When a callee already has a file in `src/match/`, copy its declaration from there; the packet says so.
+Declare what a file needs at the top of that file (`extern int DAT_006dc714;`, `int FUN_004ac150();`). Tables that many functions share are declared once, in the headers beside the sources; include the header instead of declaring the table. Everything else stays in the file that uses it, so many agents can work at once without editing the same file. When a callee already has a file in `src/match/`, copy its declaration from there; the packet says so.
 
 Give a global the type its instructions imply: `mov eax, dword ptr [X]` is a 4-byte integer or pointer, `mov ax, word ptr [X]` is `short`, `mov al, byte ptr [X]` is `char`, `movsx` means the source type is signed, `xor eax, eax` followed by `mov al/ax` or `movzx` means unsigned.
+
+## Making exact code readable
+
+Every function is exact, so this work changes only how the C reads. The byte check decides: a rewrite that changes one byte is thrown away.
+
+1. **Find what a value means.** On-screen labels are the best evidence: the string number in a `LoadStringA` call beside the use names it. Next come `docs/` and the developer page `FUN_004d3a40`. Keep `field_XXX` for a member whose meaning is not proven.
+2. **Record it once.** A name goes in `src/match/names.tsv` (name, address, evidence). A table goes in a header: the structure, `extern struct x table[n];`, and a row in `names.tsv`. The `+0x` comments beside the members are tested against the layout.
+3. **Apply it everywhere:**
+
+```powershell
+python tools/match_records.py teams      # offsets, widths and strides the code uses on one table
+python tools/match_read.py padding       # after editing any header
+python tools/match_read.py records       # members instead of byte offsets
+python tools/match_read.py names         # names instead of addresses
+python tools/match_read.py tidy          # plain C types, indentation, unused declarations
+python tools/match.py check              # everything still exact
+```
+
+Each pass writes a file only when the result is EXACT. `records` tests all uses in a file together, then halves the set until it has found the ones that change the code; those stay as byte offsets and are listed.
+
+**Why headers carry padding.** The compiler orders the operands of some sums by where their symbols sit in its memory. It allocates symbols in blocks, so a header moves every later symbol unless it fills a whole number of blocks (about 14.5 declarations). The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own.
 
 ## Reading unoptimised code
 
