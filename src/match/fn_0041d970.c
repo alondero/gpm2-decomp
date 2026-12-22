@@ -11,7 +11,6 @@ extern char DAT_006b3d56;
 extern char text_colour;
 extern int page_subject;
 extern char staff_kind;
-extern char DAT_00715df8;
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_money_right(unsigned int prefix, unsigned int amount, int right, unsigned int y, unsigned int font);
 int atol();
@@ -42,7 +41,7 @@ void draw_assistant_salary(int control, int param_2)
         break;
     }
     text_colour = 0xb;
-    draw_money_right(&DAT_00715df8, value_2, page_controls[control].right,
+    draw_money_right("", value_2, page_controls[control].right,
         page_controls[control].top + 2, 0);
     if ((param_2 & 2) != 0) {
         refresh_area(page_controls[control].left,

@@ -6,7 +6,7 @@
 extern int network_player;
 extern int network_mode;
 extern char weather_now;
-extern char DAT_0064604c;
+extern char lap_record_broken;
 extern char DAT_006b1ca0[];
 extern char DAT_006b1ca2[];
 extern char DAT_006b1ca4[];
@@ -63,7 +63,7 @@ void send_qualifying_times(void)
         _f.local_15c = _f.local_4 % 0x3e8;
         _f.data = *(char *)qualifying_count;
         _f.local_14b = weather_now;
-        _f.local_149 = DAT_0064604c;
+        _f.local_149 = lap_record_broken;
         _f.local_14a = 1;
         _f.local_148 = (char)_f.local_160;
         _f.local_147 = (char)_f.local_15e;

@@ -10,17 +10,16 @@
 
 extern unsigned int current_music;
 extern unsigned char commentary_text;
-extern unsigned char DAT_005cb0e0;
-extern unsigned int DAT_0061b248;
+extern unsigned char speech_wave;
+extern unsigned int speech_time;
 extern unsigned int music_wait;
 extern unsigned int restart_sound;
 extern unsigned short game_options;
 extern unsigned int main_window;
 extern unsigned int wanted_music;
-extern unsigned char DAT_007191f8;
-extern unsigned char DAT_007192c0;
+extern unsigned char sound_after_speech;
+extern unsigned char sound_after_effect;
 extern unsigned int _DAT_005cb114;
-extern char s_end_of_play_speech_007193c0[];
 unsigned int load_speech(unsigned int tune, char *text, unsigned int number);
 int stop_wave(void);
 int pause_for_sound(void);
@@ -37,20 +36,20 @@ void play_speech(int tune, int number)
         }
         if ((char)load_speech(tune, &commentary_text, number) == 1) {
             strcpy(text, &commentary_text);
-            strcpy(&DAT_007192c0, text);
-            strcpy(&DAT_007191f8, text);
+            strcpy(&sound_after_effect, text);
+            strcpy(&sound_after_speech, text);
             music_wait = 0;
-            wanted_music = DAT_0061b248;
+            wanted_music = speech_time;
             SetTimer(main_window, 0x47, 100, (TIMERPROC)0x0);
             restart_sound = 0;
             stop_wave();
             _DAT_005cb114 = _DAT_005cb114 - 9;
-            sndPlaySoundA(&DAT_005cb0e0, 7);
+            sndPlaySoundA(&speech_wave, 7);
         }
         current_music = tune;
     }
     else {
         restart_sound = 0;
     }
-    pause_for_sound(s_end_of_play_speech_007193c0);
+    pause_for_sound("end of play_speech");
 }

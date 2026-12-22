@@ -11,7 +11,7 @@ extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_00718480[];
+extern char goods_flags[];
 extern int show_message();
 extern int FUN_0047de60();
 extern int money_text();
@@ -43,7 +43,7 @@ int agree_licence(int team, int goods, int amount, char races)
         show_message(main_window, this_text, title_a, 0);
         return 0;
     }
-    if ((*(unsigned char *)(DAT_00718480 + goods) & 8) != 0) {
+    if ((*(unsigned char *)(goods_flags + goods) & 8) != 0) {
         LoadStringA(app_instance, 0x1fa6, (int)text_buffer, 0xff);
         format = (int)text_buffer;
         sprintf((int)text_9, format, money_text(amount), (unsigned char)races);

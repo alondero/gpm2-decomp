@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00537620.
 
 extern int network_player;
-extern int DAT_0071c7f8;
+extern int poked_packet;
 extern int dde_conversation;
 extern int can_send_string;
 int __stdcall DdeGetData(int, int, int, int);
@@ -37,12 +37,12 @@ void receive_dde_packet(int data)
             release(&the_ptr);
             goto done;
         }
-        DAT_0071c7f8 = 0;
+        poked_packet = 0;
         this_type = 1;
         link_event((this_type * 1) + the_ptr, (this_type * 1) + the_ptr + 0x12);
         release(&the_ptr);
     }
-    if (network_player != 0 && DAT_0071c7f8 == 0) {
+    if (network_player != 0 && poked_packet == 0) {
         the_service = network_player;
         this_zero = 0;
         the_zero2 = 0;

@@ -12,7 +12,6 @@ extern char target_weather;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern char s_weat_d_pcx_0071c098[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int fill_rectangle(unsigned int left, int top, unsigned int right, int bottom, unsigned int colour);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, int flags);
@@ -56,7 +55,7 @@ void draw_tv_report_panel(void)
     switch ((int)(unsigned char)tv_report) {
     case 0x14:
         text_colour = 0xb;
-        sprintf(this_name, s_weat_d_pcx_0071c098, target_weather + 1);
+        sprintf(this_name, "weat%d.pcx", target_weather + 1);
         load_backdrop(this_name, 0x34);
         this_top = 0x102;
         fill_rectangle(0x9d, this_top, 0x13d, this_top + 0x10, 0x19);

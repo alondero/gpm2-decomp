@@ -1,16 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a83c0.
 
-extern short DAT_00647458;
-extern int DAT_00661138;
+extern int unused_0;
+extern int unused_1;
+extern short track_path_points;
+extern int track_write_start;
 extern int track_write_point;
 extern char track_path[];
 extern int saved_screen;
 extern char file_name_buffer[];
 extern int framebuffer;
 extern short track_number;
-extern char DAT_00718bf0[];
-extern char DAT_00718c04[];
 struct block_19 { char bytes[19]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -34,10 +34,10 @@ void FUN_004a83c0(void)
     int x;
     int local_4_l;
 
-    *(struct block_19 *)the_text = *(struct block_19 *)DAT_00718bf0;
+    *(struct block_19 *)the_text = *(struct block_19 *)"tracks\\track15.trk";
     memset(((the_text + 0x13)), 0, 0xb);
     track_write_point = (int)track_path;
-    DAT_00661138 = track_write_point;
+    track_write_start = track_write_point;
     track_write_point += 4;
     x = ask_amount(x, 0x27e, 1);
     x_2 = x;
@@ -45,7 +45,7 @@ void FUN_004a83c0(void)
     y_3 = y;
     x_3 = ask_amount(x, 0x27e, 1);
     y_4 = ask_amount(y, 0x1cc, 1);
-    DAT_00647458 = 0;
+    track_path_points = 0;
     *(short *)(track_write_point) = x;
     track_write_point += 2;
     *(short *)(track_write_point) = y;
@@ -66,7 +66,7 @@ void FUN_004a83c0(void)
                         track_write_point += 2;
                         *(short *)(track_write_point) = y;
                         track_write_point += 2;
-                        DAT_00647458++;
+                        track_path_points++;
                         local_c_g = y * 0x280 + x;
                         *(char *)(local_c_g + saved_screen) = 0x10;
                         *(char *)(local_c_g + framebuffer) = 0xb;
@@ -76,9 +76,9 @@ void FUN_004a83c0(void)
             }
         } while (x_2 != x);
     } while (y_3 != y);
-    *(short *)(DAT_00661138) = DAT_00647458 - 2;
-    sprintf((int)the_text, (int)DAT_00718c04, track_number);
+    *(short *)(track_write_start) = track_path_points - 2;
+    sprintf((int)the_text, "tracks\\track%d.trk", track_number);
     strcpy((int)file_name_buffer, (int)the_text);
     ask_file_name(0);
-    save_file((int)file_name_buffer, DAT_00661138, track_write_point - DAT_00661138 >> 1 << 1);
+    save_file((int)file_name_buffer, track_write_start, track_write_point - track_write_start >> 1 << 1);
 }

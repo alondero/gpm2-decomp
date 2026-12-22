@@ -11,7 +11,7 @@ extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
-extern unsigned int _DAT_00697430;
+extern unsigned int chosen_value;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
 int show_panel(unsigned char flags);
@@ -28,16 +28,16 @@ void show_swap_team_panel(void)
     value_2 = 0;
     switch(page_choice_2) {
     case 1:
-        _DAT_00697430 = (int)(char)designers[page_choice_3].team;
+        chosen_value = (int)(char)designers[page_choice_3].team;
         break;
     case 2:
-        _DAT_00697430 = (int)(char)engineers[page_choice_3].team;
+        chosen_value = (int)(char)engineers[page_choice_3].team;
         break;
     case 3:
-        _DAT_00697430 = (int)(char)mechanics[page_choice_3].team;
+        chosen_value = (int)(char)mechanics[page_choice_3].team;
         break;
     case 4:
-        _DAT_00697430 = (int)(char)commercial_managers[page_choice_3].team;
+        chosen_value = (int)(char)commercial_managers[page_choice_3].team;
         break;
     }
     LoadStringA(app_instance, 0x11f8, &text_buffer, 0xff);

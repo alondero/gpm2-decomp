@@ -6,8 +6,6 @@
 #include <windows.h>
 #undef sprintf
 
-extern char s_resulcar_edy_00715348[];
-extern char s_tc_rc_d_edy_00715358[];
 int sprintf();
 
 void split_car_pictures(void)
@@ -21,10 +19,10 @@ void split_car_pictures(void)
     } s;
 
     s.i = 0;
-    s.hFile = _lopen(s_resulcar_edy_00715348, 0);
+    s.hFile = _lopen("resulcar.edy", 0);
     for (; s.i < 0x10; s.i = s.i + 1) {
         _lread(s.hFile, s.buffer, 0xf00);
-        sprintf(s.name, s_tc_rc_d_edy_00715358, s.i);
+        sprintf(s.name, "tc\\rc%d.edy", s.i);
         s.hFile_00 = _lcreat(s.name, 0);
         _lwrite(s.hFile_00, s.buffer, 0xf00);
         _lclose(s.hFile_00);

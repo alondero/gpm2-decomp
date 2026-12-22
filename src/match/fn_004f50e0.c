@@ -5,19 +5,19 @@
 #include <windows.h>
 #include "window.h"
 
-extern unsigned int DAT_006973d4;
+extern unsigned int old_message_box_proc;
 extern unsigned int DAT_006e5710;
-extern unsigned int DAT_00715000;
+extern unsigned int open_message_box;
 int restore_window(int window);
 
 void activate_window(int window)
 {
     if ((windows[window].handle != 0) &&
         (windows[window].in_use != 0)) {
-        if ((DAT_00715000 != (HWND)0x0) && (DAT_006e5710 != 0)) {
-            SetWindowLongA(DAT_00715000, -4, DAT_006973d4);
-            SendMessageA(DAT_00715000, 0x112, 0xf060, 0);
-            DAT_00715000 = (HWND)0x0;
+        if ((open_message_box != (HWND)0x0) && (DAT_006e5710 != 0)) {
+            SetWindowLongA(open_message_box, -4, old_message_box_proc);
+            SendMessageA(open_message_box, 0x112, 0xf060, 0);
+            open_message_box = (HWND)0x0;
         }
         BringWindowToTop(*(HWND *)((int)&windows[window].handle));
         SetActiveWindow(*(HWND *)((int)&windows[window].handle));

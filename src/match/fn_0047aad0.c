@@ -9,19 +9,10 @@
 #include "track.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_0;
-extern int unused_1;
 extern int panel_y;
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
-extern char DAT_00718678;
 extern unsigned char *sponsor_names;
 extern unsigned char *country_names;
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
@@ -65,7 +56,7 @@ void draw_race_income_panel(void)
             draw_panel_text((&sponsor_names)[sponsors[the_scan].id], 0x14,
                 g, 0, 0xb);
             if (sponsors[the_scan].team == player_team) {
-                draw_panel_text(&DAT_00718678, 0xb9, g, 0, 0xb);
+                draw_panel_text("*", 0xb9, g, 0, 0xb);
             }
         }
     }

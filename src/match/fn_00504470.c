@@ -12,23 +12,21 @@
 #include "network.h"
 #include "team.h"
 
-extern unsigned char DAT_005498d8;
+extern unsigned char dde_queue_place;
 extern unsigned char dde_queue_length;
 extern unsigned char DAT_0054ccf2;
 extern unsigned int link_choice;
 extern unsigned int network_player;
 extern unsigned int network_players;
 extern unsigned int network_mode;
-extern unsigned int DAT_00589fa8;
+extern unsigned int loading_link_game;
 extern unsigned char players_ready;
 extern unsigned char difficulty_choice;
 extern unsigned char team_names;
 extern unsigned char game_folder;
-extern unsigned char DAT_0071b928;
-extern unsigned int DAT_0071c8c4;
-extern unsigned int DAT_0071c8cc;
-extern unsigned int _DAT_00589fd4;
-extern char s__s_SaveGame_Net_0071b92c[];
+extern unsigned int dde_game_started;
+extern unsigned int dde_connections;
+extern unsigned int waiting_for_link_players;
 int set_up_new_game(void);
 int move_players_first(void);
 int save_or_load(int mode, char *name);
@@ -62,10 +60,10 @@ void FUN_00504470(int param_1)
     f.j = 0;
     network_mode = 2;
     link_choice = 2;
-    if (DAT_0071c8c4 != 0) {
+    if (dde_game_started != 0) {
         dde_queue_length = 0;
-        DAT_005498d8 = dde_queue_length;
-        f.local_d4 = DAT_0071c8cc + 1;
+        dde_queue_place = dde_queue_length;
+        f.local_d4 = dde_connections + 1;
         network_players = f.local_d4;
         network_player = 0;
         for (f.team = 0; f.team < 0xe; f.team = f.team + 1) {
@@ -129,15 +127,15 @@ void FUN_00504470(int param_1)
         ;
         set_up_new_game();
         if (param_1 == 2) {
-            save_or_load(8, &DAT_0071b928);
+            save_or_load(8, "");
         }
-        DAT_00589fa8 = 1;
+        loading_link_game = 1;
         players_ready = 0;
-        _DAT_00589fd4 = 1;
-        sprintf(f.name, s__s_SaveGame_Net_0071b92c, &game_folder);
+        waiting_for_link_players = 1;
+        sprintf(f.name, "%s\\SaveGame.Net", &game_folder);
         save_or_load(1, f.name);
         send_file(0xfb, f.name, 0x62);
         show_waiting_notice();
-        DAT_00589fa8 = 0;
+        loading_link_game = 0;
     }
 }

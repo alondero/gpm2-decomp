@@ -3,8 +3,8 @@
 
 #include "team.h"
 
-extern char DAT_007181f0[];
-extern char DAT_00718240[];
+extern char goods_values[];
+extern char goods_licence_races[];
 extern int merchandise_income();
 
 int FUN_0047de60(int team, int goods)
@@ -16,7 +16,7 @@ int FUN_0047de60(int team, int goods)
     int local_1;
 
     the_position = teams[team].position;
-    local_12 = *(unsigned char *)(DAT_00718240 + goods) * *(int *)(DAT_007181f0 + goods * 4) * 0x3e8;
+    local_12 = *(unsigned char *)(goods_licence_races + goods) * *(int *)(goods_values + goods * 4) * 0x3e8;
     local_1 = local_12 + merchandise_income(team);
     if (the_position < 3) {
         local_8 = 5;

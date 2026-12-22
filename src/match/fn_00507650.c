@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507650.
 
-extern int DAT_00541ea0;
+extern int notice_dialog_parameter;
 extern char DAT_0055d5c0[];
 extern int notice_window;
-extern int DAT_0055d5c8;
+extern int notice_was_cancelled;
 extern int notice_kind;
-extern int DAT_0055dc00;
+extern int transfer_was_cancelled;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -43,7 +43,7 @@ int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
     switch ((unsigned int)param_2) {
     case 0x110:
         centre_window(handle, main_window);
-        DAT_00541ea0 = param_4;
+        notice_dialog_parameter = param_4;
         switch (param_4) {
         case 1:
             LoadStringA(app_instance, 0x3e86, (int)text_buffer, 0xff);
@@ -77,8 +77,8 @@ int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
     case 0x111:
         switch (param_3 & 0xffff) {
         case 2:
-            DAT_0055dc00 = 1;
-            DAT_0055d5c8 = 1;
+            transfer_was_cancelled = 1;
+            notice_was_cancelled = 1;
             close_notice();
             return 1;
         default:

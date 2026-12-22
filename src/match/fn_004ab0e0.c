@@ -16,7 +16,7 @@ extern char text_buffer;
 extern char title_buffer;
 extern int main_window;
 extern int app_instance;
-extern short _DAT_0064604c;
+extern short lap_record_broken;
 unsigned char * driver_name(int driver);
 int enable_control(int control, int redraw);
 int send_qualifying_times(void);
@@ -40,7 +40,7 @@ void finish_qualifying(void)
         add_system_menu();
     }
     send_qualifying_times();
-    if (_DAT_0064604c != 0) {
+    if (lap_record_broken != 0) {
         LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
         this_format = (char *)&text_buffer;
         sprintf(this_text, this_format, driver_name((int)qualifying_times[0].driver),

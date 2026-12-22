@@ -8,7 +8,7 @@
 extern int notice_window;
 extern int network_player;
 extern int page_choice_1;
-extern unsigned char DAT_0069cba4;
+extern unsigned char chosen_link_team;
 extern int panel_y;
 extern unsigned char text_buffer;
 extern int panel_x;
@@ -34,7 +34,7 @@ void show_link_team_selection_panel(void)
     int value_2;
 
     value_2 = 0;
-    DAT_0069cba4 = 0xff;
+    chosen_link_team = 0xff;
     page_choice_1 = network_player;
     teams[0].control = 0;
     LoadStringA(app_instance, 0x1ac3, &text_buffer, 0xff);

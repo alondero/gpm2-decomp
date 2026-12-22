@@ -4,7 +4,7 @@
 extern int network_player;
 extern int network_mode;
 extern int current_music;
-extern char DAT_0061b260;
+extern char commentary_has_number;
 extern short race_view_on;
 extern unsigned char session_type;
 extern short two_cars_view_on;
@@ -72,7 +72,7 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
     if ((flags & 1) == 0 && wanted_music != 0) {
     }
     else {
-        DAT_0061b260 = 0;
+        commentary_has_number = 0;
         switch (kind) {
         case 0x33:
             if (number_2 < 0) {
@@ -1079,7 +1079,7 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
         if ((game_options & 0x100) == 0) {
         }
         else {
-            if (DAT_0061b260 == 0) {
+            if (commentary_has_number == 0) {
                 current_music = 0;
                 play_speech(0x32, 0);
             }

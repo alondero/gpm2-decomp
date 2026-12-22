@@ -4,12 +4,12 @@
 extern char DAT_0055d43c[];
 extern char DAT_0055d444[];
 extern char DAT_0055d451[];
-extern char DAT_0055d530[];
+extern char transfer_header[];
 extern int DAT_0055d540;
-extern int DAT_0055d548;
-extern int DAT_0055d54c;
+extern int transfer_packets_sent;
+extern int transfer_packets_done;
 extern char DAT_0055d550[];
-extern int DAT_0055d5b0;
+extern int transfer_finished_call;
 extern char DAT_0055dbb0[];
 extern int chat_window;
 extern int log_list;
@@ -18,9 +18,9 @@ extern int link_event_handler;
 extern int link_packet_handler;
 extern int link_extra_handler;
 extern int main_window;
-extern int DAT_0071b958;
-extern int DAT_0071b95c;
-extern int DAT_0071b960;
+extern int chat_to_top_on_message;
+extern int chat_ping_on_message;
+extern int chat_centre_on_message;
 struct block_24 { char bytes[24]; };
 extern int centre_window();
 extern int FUN_00504bb0();
@@ -53,13 +53,13 @@ void link_event(int event, int lparam)
         wparam_l = SendMessageA(log_list, 0x180, 0, lparam);
         SendMessageA(log_list, 0x186, wparam_l, 0);
         if (((&network_player)[0] + 0) != *(int *)(event + 0xa)) {
-            if (DAT_0071b958 != 0) {
+            if (chat_to_top_on_message != 0) {
                 MessageBeep(0);
             }
-            if (DAT_0071b95c != 0) {
+            if (chat_ping_on_message != 0) {
                 BringWindowToTop(chat_window);
             }
-            if (DAT_0071b960 != 0) {
+            if (chat_centre_on_message != 0) {
                 centre_window(chat_window, main_window);
             }
         }
@@ -91,9 +91,9 @@ void link_event(int event, int lparam)
         *(int *)(this_lparam + 0x14) = 1;
         *(int *)(this_lparam + 0x10) = DAT_0055d540;
         *(struct block_24 *)(DAT_0055d550 + *(int *)(event + 0xa) * 0x18) = *(struct block_24 *)(this_lparam);
-        DAT_0055d54c++;
-        if ((DAT_0055d548 + 0) <= DAT_0055d54c && DAT_0055d5b0 != 0 && DAT_0055d548 != 0) {
-            (*(int (*)())DAT_0055d5b0)((int)DAT_0055d530);
+        transfer_packets_done++;
+        if ((transfer_packets_sent + 0) <= transfer_packets_done && transfer_finished_call != 0 && transfer_packets_sent != 0) {
+            (*(int (*)())transfer_finished_call)((int)transfer_header);
         }
         return;
     case 5:

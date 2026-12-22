@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern unsigned char DAT_0054e124[];
+extern unsigned char pit_choices_fixed[];
 extern int network_player;
 extern int network_mode;
 extern unsigned char session_type;
@@ -18,7 +18,7 @@ int pit_choice_is_fixed(int player, int slot)
     mm = player * 3 + slot;
     other_seat = next_running_seat_after(player, slot);
     if (network_mode != 0 && network_player != 0) {
-        return DAT_0054e124[slot];
+        return pit_choices_fixed[slot];
         goto ret1;
     }
     if (session_started != 0 || session_type != 5) {

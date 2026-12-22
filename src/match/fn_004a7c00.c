@@ -7,13 +7,11 @@
 #include "car.h"
 #include "team.h"
 
-extern unsigned char DAT_006610f8;
+extern unsigned char scrutineer_picture_shown;
 extern unsigned int page_choice_1;
 extern unsigned char text_colour;
 extern unsigned int graphics_buffer;
 extern unsigned int scratch_buffer;
-extern char s_helm1_edy_00718b9c[];
-extern char s_im0013_3_pcx_00718b8c[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
@@ -34,7 +32,7 @@ void draw_scrutineering_page(void)
     int the_temp;
 
     the_row = 0;
-    load_backdrop(s_im0013_3_pcx_00718b8c, 4);
+    load_backdrop("im0013_3.pcx", 4);
     for (this_loop = 0; this_loop < 3; this_loop = this_loop + 1) {
         the_row = (int)race_finishers[this_loop].car;
         draw_team_car((int)cars[the_row].team,
@@ -49,11 +47,11 @@ void draw_scrutineering_page(void)
         }
         text_colour = 0xb;
         draw_text(ordinal_text(this_loop + 1, this_text), this_loop * 0xd6 + 0x37, 0x19a, 9);
-        load_file_block(s_helm1_edy_00718b9c, graphics_buffer, 0x1000, helmet_number((int)cars[the_row].driver));
+        load_file_block("helm1.edy", graphics_buffer, 0x1000, helmet_number((int)cars[the_row].driver));
         draw_picture(0, this_loop * 0xd6 + 0x78, 0x108, 0x40, 0x40, graphics_buffer);
     }
     page_choice_1 = page_choice_1 * 0xd6;
     page_choice_1 = page_choice_1 + 0x8c;
     save_screen();
-    draw_picture(DAT_006610f8, page_choice_1, 100, 0x46, 0x3c, scratch_buffer);
+    draw_picture(scrutineer_picture_shown, page_choice_1, 100, 0x46, 0x3c, scratch_buffer);
 }

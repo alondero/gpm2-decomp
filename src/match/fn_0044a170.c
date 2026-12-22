@@ -6,10 +6,11 @@
 #include "control.h"
 
 extern int unused_0;
-extern unsigned int DAT_0069743c;
-extern int DAT_00697440;
-extern unsigned int DAT_00697444;
-extern unsigned int DAT_0069c8bc;
+extern int unused_1;
+extern unsigned int toolbar_menu_first_picture;
+extern int toolbar_menu_width;
+extern unsigned int toolbar_menu_control;
+extern unsigned int menu_chosen_call;
 extern unsigned char DAT_0069c8cd;
 extern unsigned int DAT_0069c8f8;
 extern unsigned char menu_row;
@@ -23,9 +24,8 @@ extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_flags;
 extern unsigned int panel_control;
-extern unsigned char DAT_00716fc0;
-extern unsigned char DAT_00716fd0;
-extern unsigned char DAT_00717440;
+extern unsigned char toolbar_menu_lines;
+extern unsigned char toolbar_menu_strings;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
 int show_panel(unsigned char flags);
@@ -51,29 +51,29 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int param
     left_2 = page_controls[control].left;
     tt = page_controls[control].top;
     right_9 = page_controls[control].right;
-    DAT_00697444 = control;
-    draw_toolbar_button(DAT_00697444, 0x42);
-    DAT_00697440 = 0x50;
-    for (; i < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[menu]; i = i + 1) {
-        LoadStringA(app_instance, *(int *)(&DAT_00716fd0 + (unsigned int)menu * 4) + i, &text_buffer,
+    toolbar_menu_control = control;
+    draw_toolbar_button(toolbar_menu_control, 0x42);
+    toolbar_menu_width = 0x50;
+    for (; i < (int)(unsigned int)(unsigned char)(&toolbar_menu_lines)[menu]; i = i + 1) {
+        LoadStringA(app_instance, *(int *)(&toolbar_menu_strings + (unsigned int)menu * 4) + i, &text_buffer,
             0xff);
         the_text = &text_buffer;
         jj = text_width(the_text, 0) + 0x20;
-        if ((DAT_00697440 + 0) < jj) {
-            DAT_00697440 = jj;
+        if ((toolbar_menu_width + 0) < jj) {
+            toolbar_menu_width = jj;
         }
     }
-    DAT_0069743c = 0;
+    toolbar_menu_first_picture = 0;
     for (i = 0; i < (int)(unsigned int)menu; i = i + 1) {
-        DAT_0069743c = DAT_0069743c + (unsigned int)(unsigned char)(&DAT_00716fc0)[i] * 2;
+        toolbar_menu_first_picture = toolbar_menu_first_picture + (unsigned int)(unsigned char)(&toolbar_menu_lines)[i] * 2;
     }
-    if (DAT_00697440 + left_2 > 0x27e) {
-        left_2 = right_9 - DAT_00697440;
+    if (toolbar_menu_width + left_2 > 0x27e) {
+        left_2 = right_9 - toolbar_menu_width;
     }
     if (left_2 < 0) {
         left_2 = 0;
     }
-    ww = (unsigned int)(unsigned char)(&DAT_00716fc0)[menu] * 0x10;
+    ww = (unsigned int)(unsigned char)(&toolbar_menu_lines)[menu] * 0x10;
     if (0x1cb < page_controls[control].bottom + ww) {
         tt = page_controls[control].top - ww;
     }
@@ -83,24 +83,24 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int param
     if (tt < 0x15) {
         tt = 0x15;
     }
-    mm = DAT_00697440;
+    mm = toolbar_menu_width;
     DAT_0069c8cd = 0;
     DAT_0069c8f8 = 0;
     drop_down_menu = menu;
     menu_row = 0xff;
-    dd = *(int *)(&DAT_00716fd0 + (unsigned int)menu * 4);
+    dd = *(int *)(&toolbar_menu_strings + (unsigned int)menu * 4);
     DAT_0069c948 = 0;
-    DAT_0069c8bc = param_3;
-    open_panel(&DAT_00717440, 0, 0, 1, (void *)draw_toolbar_menu_panel, (void *)toolbar_menu_panel_action);
+    menu_chosen_call = param_3;
+    open_panel("", 0, 0, 1, (void *)draw_toolbar_menu_panel, (void *)toolbar_menu_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 4;
     panel_x = 0;
     panel_y = 0;
     menu_left = (unsigned short)left_2;
     menu_top = (unsigned short)tt;
-    for (i = 0; i < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[menu]; i = i + 1)
+    for (i = 0; i < (int)(unsigned int)(unsigned char)(&toolbar_menu_lines)[menu]; i = i + 1)
     {
-        add_panel_drag_hotspot(i, menu_left, tt, DAT_00697440, 0x10);
+        add_panel_drag_hotspot(i, menu_left, tt, toolbar_menu_width, 0x10);
         tt = tt + 0x10;
     }
     add_panel_drag_hotspot(0xffffffff, 0, 0, 0x280, 0x1cc);
@@ -110,5 +110,5 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int param
     add_panel_hotspot_key(0x17, 0, 0, 1, 1, 0x4020);
     add_panel_hotspot_key(0x18, 0, 0, 1, 1, 0x401b);
     show_panel(0);
-    panel_control = (unsigned int)(unsigned char)(&DAT_00716fc0)[menu];
+    panel_control = (unsigned int)(unsigned char)(&toolbar_menu_lines)[menu];
 }

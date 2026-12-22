@@ -7,7 +7,6 @@
 extern unsigned int network_player;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
-extern char s_racepan_pcx_0071b378[];
 int no_key_action(void);
 unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
 int save_screen(void);
@@ -32,7 +31,7 @@ void open_positions_window(void)
     text_4 = (unsigned int)&text_buffer;
     if (open_window(5, &the_place, text_4, 0x24, draw_positions_window, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 3, network_player);
-        load_page_picture(s_racepan_pcx_0071b378, 0, 0, 0x280, 0x1cc, 0x14);
+        load_page_picture("racepan.pcx", 0, 0, 0x280, 0x1cc, 0x14);
         save_screen();
         show_page(0);
     }

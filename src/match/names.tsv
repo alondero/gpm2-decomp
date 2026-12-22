@@ -2530,3 +2530,562 @@ qualifying_is_over	0x00651b48	end_qualifying
 deal_amount	0x0067dc08	the amount sign_sponsor gets from the sponsor deal page
 deal_races	0x00680394	the races sign_sponsor gets from the sponsor deal page
 track_path_y	0x00678a02	track_path holds x and y in turn; this is y
+activate_flag	0x0053e000	main_window_message keeps wparam here; always_true reads it
+saved_area_old_bitmap	0x0053e004	save_or_restore_area, SelectObject
+saved_area_bitmap	0x0053e008	save_or_restore_area selects it into saved_area_dc
+saved_area_dc	0x0053e010	save_or_restore_area copies between it and memory_dc
+input_dialog_proc	0x0053e044	ask_amount and ask_file_name pass it to DialogBoxParamA
+waiting_player_name_box	0x0053e114	waiting_players_dialog, control 0x3f7
+kept_system_colours	0x0053e130	switch_system_colours keeps GetSysColor here
+dragged_gear	0x0053e17c	drag_gear_ratio keeps page_choice_3
+dragged_gear_ratio	0x0053e180	drag_gear_ratio keeps the ratio it starts from
+test_track_dialog_proc	0x0053e188	choose_track passes it to DialogBoxParamA
+file_dialog	0x0053e190	OPENFILENAME of 0x4c bytes; ask_open_name and ask_save_name pass its address
+file_dialog_owner	0x0053e194	OPENFILENAME.hwndOwner
+file_dialog_instance	0x0053e198	OPENFILENAME.hInstance
+file_dialog_filter	0x0053e19c	OPENFILENAME.lpstrFilter
+file_dialog_custom_filter	0x0053e1a0	OPENFILENAME.lpstrCustomFilter
+file_dialog_custom_filter_size	0x0053e1a4	OPENFILENAME.nMaxCustFilter
+file_dialog_filter_index	0x0053e1a8	OPENFILENAME.nFilterIndex
+file_dialog_name	0x0053e1ac	OPENFILENAME.lpstrFile
+file_dialog_name_size	0x0053e1b0	OPENFILENAME.nMaxFile
+file_dialog_short_name	0x0053e1b4	OPENFILENAME.lpstrFileTitle
+file_dialog_short_name_size	0x0053e1b8	OPENFILENAME.nMaxFileTitle
+file_dialog_folder	0x0053e1bc	OPENFILENAME.lpstrInitialDir
+file_dialog_title	0x0053e1c0	OPENFILENAME.lpstrTitle
+file_dialog_flags	0x0053e1c4	OPENFILENAME.Flags
+file_dialog_name_offset	0x0053e1c8	OPENFILENAME.nFileOffset
+file_dialog_extension_offset	0x0053e1ca	OPENFILENAME.nFileExtension
+file_dialog_extension	0x0053e1cc	OPENFILENAME.lpstrDefExt
+file_dialog_custom_data	0x0053e1d0	OPENFILENAME.lCustData
+file_dialog_hook	0x0053e1d4	OPENFILENAME.lpfnHook
+file_dialog_template	0x0053e1d8	OPENFILENAME.lpTemplateName
+file_filter_text	0x0053e1e0	set_file_filters points file_dialog_filter here
+chosen_short_name	0x0053e258	save_or_load passes it to ask_open_name for the name without the folder
+edit_dialog_proc	0x0053e458	edit_drivers, edit_tracks and show_cheating_dialog pass it to DialogBoxParamA
+new_debug_list	0x0053e868	debug_window_message, CreateWindowExA of a listbox
+serial_dialog_kind	0x0053e874	serial_settings_dialog keeps its lparam; 0x63 is the modem
+new_chat_edit_box	0x0053e888	chat_window_message, create_chat_edit
+incoming_packet	0x0053e890	read_serial_link builds a packet here, its size first
+incoming_packet_data	0x0053e895	read_serial_link copies packet_buffer here
+stored_packets	0x0053ecd0	store_packet and send_stored_packets, 0x7f bytes each
+notice_dialog_parameter	0x00541ea0	notice_dialog keeps its lparam
+outgoing_packet	0x00541ea8	write_link_packet builds it, send_serial_packet sends it; its size first
+outgoing_packet_kind	0x00541eac	send_serial_packet switches on it
+message_window_paint	0x005422b0	PAINTSTRUCT for BeginPaint and EndPaint
+message_window_metrics	0x005423b0	TEXTMETRIC for GetTextMetricsA
+message_window_font	0x005423a8	CreateFontA in the message window
+new_chat_log_list	0x005423ac	chat_window_message, CreateWindowExA of a listbox
+new_chat_send_button	0x00542390	chat_window_message, CreateWindowExA of a button
+message_window_button	0x00541e80	the message window centres it and destroys it
+message_window_dc	0x00541e9c	BeginPaint in the message window
+message_window_old_font	0x0053eccc	SelectObject of message_window_font
+message_window_old_mode	0x0053ecc8	SetBkMode in the message window
+dialog_units	0x0053ecc4	GetDialogBaseUnits
+join_dialog_master_name	0x00542410	text of control 0x3f7 in the Leave Game dialog 0x68
+join_dialog_name_box	0x00542478	control 0x3f7 of dialog 0x68
+host_dialog_name_box	0x0054247c	control 0x3f7 of dialog 0x67
+host_dialog_name	0x005424f0	text of control 0x3f7 in the Start Game dialog 0x67
+master_answered	0x00542554	result of wait_for_messages(20000) after naming the master computer
+dde_share_window	0x005425bc	start_dde passes it to share_dde_name
+master_name_length	0x005425c0	length of control 0x3f0, Enter the master computers name
+chosen_session_row	0x005425c4	sessions_dialog, the list's selected row
+session_list_box	0x005425c8	control 0x3ee of the sessions dialog
+direct_play_message	0x005425d0	poll_link_messages receives into it
+chosen_session	0x005487a0	sessions_dialog copies the session's identifier here; open_direct_play joins it
+direct_play_options	0x005487b0	open_direct_play keeps its second parameter
+chosen_game_identifier	0x005487c0	link_play_panel_action copies the service's identifier here
+direct_play_host_left	0x005487d0	direct_play_system_message sets it, start_direct_play clears it
+received_machines	0x005487e0	dde_callback copies the 0x118 bytes of the machine list here
+game_is_hosted	0x005498a0	set by the Start Game dialog, cleared by close_dde
+dde_teams_data	0x005498a4	DdeCreateDataHandle on the teams topic
+master_name_dialog	0x005498bc	the handle of dialog 0x6b
+join_dialog	0x005498c0	the handle of dialog 0x68; dde_callback lists the free teams in it
+dde_message_window	0x005498c8	show_message_window in dde_callback
+here_we_go_data	0x005498cc	the four bytes sent on here_we_go_topic
+difficulty_string	0x005498d0	DdeCreateStringHandleA of GPM_DIFFICULTY
+host_dialog_proc	0x005498d4	DialogBoxParamA of dialog 0x67
+dde_queue_place	0x005498d8	dde_callback reads dde_queue at this place
+master_name_dialog_proc	0x0054b840	DialogBoxParamA of dialog 0x6b
+chat_list_window	0x0054b844	MoveWindow of the upper or lower half when the chat window is resized
+master_name_title	0x0054b850	SetWindowTextA of dialog 0x6b
+master_computer_name	0x0054b960	typed in control 0x3f0, Enter the master computers name
+chat_type_window	0x0054b978	the other half MoveWindow places
+network_dde_library	0x0054b97c	LoadLibraryA of NDDEAPI.DLL
+join_dialog_proc	0x0054b980	DialogBoxParamA of dialog 0x68
+player_ready_data	0x0054b990	join dialog, sent with player_ready_string; the machine's name first
+player_ready_team	0x0054b9c2	the team in player_ready_data
+player_ready_difficulty	0x0054b9c6	difficulty_choice in player_ready_data
+typed_machine_name	0x0054b9d0	machine_name_dialog, control 0x3ed
+packet_topic_name	0x0054ba60	string 0x3b57, made into packet_topic
+freed_team	0x0054cb00	dde_callback, first_free_team
+network_dde_window	0x0054cb04	FindWindowA of NetDDEMainWdw
+dde_service_name	0x0054cb10	string 0x3b55, made into the DDE service
+own_machine	0x0054cb5c	find_machine(computer_name)
+chosen_team_row	0x0054cc1c	combo box 0x3f5, Your Team, in dialogs 0x67 and 0x68
+master_or_slave_dialog_proc	0x0054cc2c	DialogBoxParamA of dialog 0x66
+new_machine	0x0054ccac	dde_callback, find_free_machine
+host_dialog	0x0054ce74	the handle of dialog 0x67; dde_callback lists the machines in it
+send_list_row	0x0054ce78	selected row of list 0x3eb, Player Names, in the Data to send dialog
+dde_topic_name	0x0054ce80	string 0x3b56, made into dde_topic
+kept_cursor	0x0054cf80	the master name dialog restores it after waiting
+shown_tv_text	0x0054df40	choose_tv_event draws only a text that differs from it
+tyre_set_before_stop	0x0054dfa4	choose_pit_car keeps cars[].tyre_set
+race_list_timer_argument	0x0054dfa8	start_race_list_timer keeps its parameter
+car_is_stalled_on_grid	0x0054dfb0	stall_cars sets it, return_stalled_car clears it
+live_results_context	0x0054dfbc	show_live_results_page keeps its parameter
+pit_stops_context	0x0054dfc0	choose_pit_car keeps its context
+pit_stops_seat	0x0054dfc4	choose_pit_car keeps its seat
+pit_stops_team	0x0054dfcc	choose_pit_car keeps its team
+race_list_timer_proc	0x0054dfd0	SetTimer in start_race_list_timer
+pit_choices_fixed	0x0054e124	pit_choice_is_fixed reads it by slot
+race_list_timer_id	0x0054e128	SetTimer in start_race_list_timer
+pit_repair_time	0x0054e12c	pit_repair_panel_action sets it from repair_times; added to the stop time
+orders_before	0x0054e130	show_driver_orders_panel keeps cars[].orders
+stalled_grid_car	0x0054e134	stall_cars keeps the car it picks
+serial_port_choice	0x0054e6c4	radio buttons Com 1 to Com 4
+serial_speed	0x0054e6c8	9600, 14400 and so on from the Baud Rate buttons
+serial_speed_choice	0x0054e6cc	radio buttons of the Baud Rate box
+serial_parity	0x0054e6d0	start_link sets it to N
+serial_data_bits	0x0054e6d4	start_link sets it to 8
+serial_stop_bits	0x0054e6d8	start_link sets it to 1
+sent_file_name	0x0054e800	send_file keeps its name; send_file_over_serial sends that file
+outgoing_data	0x0054e8c8	send_packet keeps its data; write_link_packet copies it
+modal_text	0x0054e8d0	drawn in dialog 0x88
+connecting_timer_proc	0x0055d420	SetTimer in the timed notice
+connecting_timer_id	0x0055d424	close_timed_notice, KillTimer
+transfer_header	0x0055d530	start_network_transfer copies the packet header here
+transfer_packets_sent	0x0055d548	send_packet counts them
+transfer_packets_done	0x0055d54c	link_event counts them
+transfer_finished_call	0x0055d5b0	link_event calls it when as many packets are done as sent
+notice_was_cancelled	0x0055d5c8	notice_dialog sets it; close_notice answers with it
+notice_shown	0x0055d5d0	open_notice sets it; close_notice checks it
+packet_write_point	0x0055dba8	add_packet_byte writes there
+baton_wait_ticks	0x0055dbcc	set_baton_times, a tenth of its second parameter
+file_send_failures	0x0055dbd0	counted up to three while a file is sent
+sent_file_data	0x0055dbe0	send_file_over_serial
+shown_transfer_bytes	0x0055dbec	the progress bar is redrawn when it differs
+transfer_was_cancelled	0x0055dc00	notice_dialog sets it, send_packet clears it
+cursor_before_wait	0x0055dc10	show_awaiting_data_notice, set_cursor
+sent_file_kind	0x0055dc38	send_file keeps its third parameter
+sent_file_target	0x0055dc3c	send_file keeps its target; 0xfb is everybody
+closing_dialog	0x0056c6a0	the handle of the dialog that EndDialog closes later
+closing_dialog_timer	0x0056c6a4	SetTimer in that dialog
+arriving_header	0x0056c6b0	send_packet copies transfer_header here
+arriving_sent	0x0056c6c8	compared with arriving_done
+arriving_done	0x0056c6cc	compared with arriving_sent
+modal_dialog_proc	0x0056c740	DialogBoxParamA of dialog 0x88
+chat_send_button	0x0057b2de	chat_window_message copies new_chat_send_button here
+old_edit_proc	0x0057b2e2	register_chat_classes keeps it; CallWindowProcA
+modal_title	0x0057b300	SetWindowTextA of dialog 0x88
+baton_hold_ticks	0x0057b3c8	set_baton_times, a tenth of its first parameter
+message_window	0x0057b3d0	show_message_window; the text follows the handle
+link_packet	0x0057b4a0	write_link_packet joins the header and the data here
+players_at_announcement	0x00589fa2	receive_game_packet 0x7f enables the button when it equals network_players
+loading_link_game	0x00589fa8	load_saved_game sets it while read_link_game runs
+players_leaving	0x00589fac	receive_game_packet 0x85 leaves the network game when it equals network_players
+player_random_seeds	0x00589fb0	each player's first packet value, by player
+shared_save_kind	0x00589fc0	request_shared_save keeps the mode for save_or_load
+players_connected	0x00589fc4	compared with network_players before the lobby opens
+sent_save_kind	0x00589fc8	send_saved_game keeps its parameter
+shared_saves_received	0x00589fd0	receive_game_packet compares it with network_players
+waiting_for_link_players	0x00589fd4	wait_for_link_players sets it, a packet clears it
+tested_driver	0x00589fe4	testing_page_action, cars[testing_car].driver
+kept_test_car	0x00589ff0	next_test_car keeps the first car's record
+main_framebuffer	0x0058aa10	start_game keeps framebuffer
+debug_options_proc	0x0058aa14	DialogBoxParamA of the DebugWindow Setup dialog
+debug_filter	0x0058aa24	one bit for each kind of message in the DebugWindow Setup dialog
+debug_window_options	0x0058aa30	create_debug_window keeps its third parameter
+debug_list	0x0058aa34	write_debug_line adds lines to it
+debug_mouse_hook_handle	0x0058aa3c	SetWindowsHookA
+debug_mouse_hook_proc	0x0058aa40	hook_debug_mouse
+debug_mouse_x	0x0058aa44	debug_mouse_hook; drawn as X,Y
+debug_mouse_y	0x0058aa48	debug_mouse_hook; drawn as X,Y
+window_stack	0x0058aae0	push_window keeps current_window
+window_stack_dc	0x005b0140	push_window keeps memory_dc
+window_stack_framebuffer	0x005b0170	push_window keeps framebuffer
+window_stack_saved_screen	0x005b01a0	push_window keeps saved_screen
+window_stack_handle	0x005b01d0	push_window keeps window_handle
+window_draw_calls	0x0058ab10	create_window keeps the draw function by window
+window_places	0x0058ab30	find_window_place, 0x14 bytes for each kind of window
+window_place_count	0x005b0204	remember_window_place
+course_mark_y	0x005b0138	draw_car_on_course restores the area round it
+course_mark_x	0x005b0200	draw_car_on_course restores the area round it
+course_mark_drawn	0x005b01f8	draw_course_window clears it, draw_car_on_course sets it
+fuel_supplier_teams	0x005b0224	count_fuel_teams on the fuel contract page
+credits_page	0x005b022c	counts up to credits_pages
+credits_line	0x005b0230	counts to 106; string 5000 and up is one line of the credits
+credits_pages	0x005b0234	find_credits_pages counts them
+title_credits_wait	0x005b0238	next_title_picture shows the credits when it reaches three
+credits_page_lines	0x005b0240	find_credits_pages, the lines on each page
+credits_page_first	0x005b0310	find_credits_pages, the first line of each page
+movie_frame_time	0x005b03dc	1000 divided by the rate; start_movie_timer
+movie_header	0x005b03f0	open_movie fills it
+movie_header_width	0x005b03f8	play_movie copies it to movie_width
+movie_header_height	0x005b03fa	play_movie copies it to movie_height
+movie_finished_call	0x005b047c	stop_movie calls it
+movie_pixels	0x005b0480	WinGGetDIBPointer in create_movie_picture
+movie_palette_shift	0x005b04a8	draw_movie_frame sets it to 0 or 2; the palette bytes are shifted by it
+movie_screen_x	0x005b04b8	WinGBitBlt in next_movie_frame
+movie_flags	0x005b04bc	play_movie keeps its flags
+movie_bitmap	0x005b04c0	SelectObject in create_movie_picture
+movie_screen_y	0x005b04c4	WinGBitBlt in next_movie_frame
+movie_palette	0x005b04d0	WinGSetDIBColorTable in play_movie
+movie_palette_green	0x005b04d1	the second byte of each colour in movie_palette
+movie_palette_red	0x005b04d2	the third byte of each colour in movie_palette
+movie_palette_reserved	0x005b04d3	the fourth byte of each colour in movie_palette
+movie_last_frame	0x005b08dc	movie_step stops when movie_frame passes it
+rolled_teams	0x005b0ab0	sort_teams_by_points
+news_flash_finished_call	0x005b42f4	news_flash_page_action calls it
+news_page_stories	0x005b7980	news_page_action copies the race news here; three bytes for each story, the kind first
+news_page_teams	0x005b7981	the second byte of each story in news_page_stories
+news_page_values	0x005b7982	the third byte of each story in news_page_stories
+waiting_page_stories	0x005b7a30	news_page_action copies it to news_page_stories
+news_flash_story	0x005bb142	show_news_flash_page keeps its story
+news_flash_amount	0x005bb148	money_text and book_payment in news_flash_page_action
+text_file_buffer	0x005c8100	draw_text_file loads the file here
+viewed_mail_message	0x005c9488	draw_mail_from passes it to draw_mail_message
+viewed_mail_team	0x005c9489	draw_mail_from passes it to draw_mail_message
+tag_timer_proc	0x005c948c	SetTimer in show_tag_page
+tag_timer_id	0x005c94d0	KillTimer in close_tag_page
+edited_track	0x005c9494	edit_tracks_dialog, the list's selected row
+edited_driver	0x005c9495	edit_drivers_dialog, the list's selected row
+raced_track	0x005ca000	finish_race takes it from season_tracks; record_race_result stores that track
+players_after_race	0x005ca004	receive_game_packet 0x5a compares it with network_players
+players_before_race	0x005ca00c	receive_game_packet 0x57 compares it with network_players
+car_was_punished	0x005ca0a0	punish_illegal_cars fills it; record_race_result reads it by car
+speech_failed	0x005cafd4	load_speech sets it; append_speech adds nothing then
+speech_file_name	0x005cafe0	set_speech_path
+speech_header	0x005cb0dc	load_speech, the wave header
+speech_wave	0x005cb0e0	play_speech passes it to sndPlaySoundA
+appended_speech	0x005f3180	append_speech, the header of the added part
+mixer_wave	0x005f3190	load_mixer reads a wave file here
+sound_result	0x0061b230	play_effect keeps the result
+speech_length	0x0061b234	load_speech, from the wave header
+wave_device	0x0061b238	waveOutOpen and waveOutClose
+speech_time	0x0061b248	worked out from speech_length; play_speech passes it on as the wanted music
+speech_data_length	0x0061b24c	load_speech, from the wave header at 0x2c
+commentary_has_number	0x0061b260	add_th_sound and add_pos_sound set it
+drive_before_save	0x0061b264	save_or_load, _chdrive
+drive_before_load	0x0061b338	save_or_load, _chdrive
+loaded_file_header	0x0061b270	read_game; compared with GPM: v2.00-XX
+loaded_game_is_networked	0x0061b33c	save_or_load compares it with network_mode
+packed_block	0x0061b341	compress_block writes it, expand_block reads it
+cars_off_track	0x00638a32	race_step counts the cars whose lane_marker is 0x3e8
+follow_colour	0x00645ddc	follow_track_line reads the pixel under it
+teams_received	0x00645dd7	receive_game_packet starts the race when it equals network_players
+players_on_results	0x00645fd0	live_results_page_action clears it; packet 0x37 compares it with network_players
+coverage_follows_focus	0x00645fe4	show_tv_coverage_page draws its tick; reset_tv_coverage sets it
+focus_choices	0x00645fe6	show_pick_focus_car_panel lists the cars
+focus_choice_count	0x00646046	draw_pick_focus_car_panel
+focus_choice	0x00646048	draw_focus_car_row marks this row
+announced_fastest_car	0x0064604a	show_qualifying_news compares it with qualifying_times[0].car
+lap_record_broken	0x0064604c	finish_qualifying: The qualifying lap record was broken in this session
+race_button_set	0x0064604e	race_page_action steps through the three sets of buttons
+lap_time_watchers	0x0064604f	one bit for each player; send_lap_times sends to those
+car_was_stepped	0x00647430	race_step skips a car already marked
+track_path_points	0x00647458	follow_track_line counts the points it records
+shown_tv_event	0x00647488	choose_tv_event takes tv_events at this place
+track_map_pixels	0x00647490	draw_track_map
+car_speeds_shown	0x006514ce	check box Show car speeds in the RACE dialog
+grid_from_file	0x0066d262	check box Car positions from data file in the RACE dialog
+default_car_data	0x0066d3cc	check box Default Car Data in the RACE dialog
+next_commentary_place	0x0065123c	the place play_commentary reads out next
+cars_by_laps	0x00651480	sort_cars_by_laps
+scrutineer_picture_shown	0x006610f8	draw_scrutineering_page
+start_lights_lit	0x006610fc	light_next_start_light counts to five
+driver_incidents	0x00661110	record_race_result copies car_incident here by driver
+track_write_start	0x00661138	record_track_path stores the number of points there
+car_out_text	0x00661140	draw_car_out_panel
+track_step_length	0x00661208	race_step takes it from cars[].speed_step for each point
+first_running_team	0x0066120a	prepare_session copies running_team here
+car_crash_pictures	0x00661210	load_file of carcrash.edy
+start_line_width	0x00662c78	track_points / 220 / 2; draw_track_map
+circuit_choice_from_setup	0x0066d1a4	car_setup_page_action sets it; the circuit page goes back there
+race_buttons_need_draw	0x0066d1a8	release_race_buttons redraws them when set
+player_at_announcement	0x0066d1b4	receive_game_packet 0x7f marks the player
+said_past_half_distance	0x0066d1c0	race_step, once in a race
+said_near_half_distance	0x0066d1c1	race_step, once in a race
+said_last_lap	0x0066d1c2	race_step, once in a race
+said_quarter_distance	0x0066d1c4	race_step, once in a race
+said_early_laps	0x0066d1c5	race_step, once in a race
+places_commentary_step	0x0066d1cc	0 waits, 1 reads out the places, 2 is done
+race_opening_said	0x0066d1cd	show_race_page, once in a race
+baton_idle_steps	0x0066d254	race_timer counts it; more than seven passes the baton
+weather_steps	0x0066d260	race_step counts it up to weather_interval
+weather_interval	0x0066d3d0	race_step changes the weather after this many steps
+car_setup_kept	0x0066d268	prepare_session resets pace and fuel_mix only when it is 0
+race_clock_needs_start	0x0066d3b8	stop_race_clock and start_race_clock clear it, open_race_page sets it
+fastest_lap_hundredths	0x0066d40c	place_cars works it out from session_track
+allocated_track_picture	0x0066e538	allocate_race; free_track_pictures frees it
+allocated_cars	0x0066e53c	allocate_race; free_race_cars frees it
+pit_repair_changed	0x0067d828	pit_repair_panel_action sets it
+running_cars	0x0067d830	race_step counts the cars still running into cars_on_track
+grid_page_was_shown	0x0067d9c6	begin_session sets it when it shows the race list before the race
+two_cars_message_until	0x0067da28	show_two_cars_message, race_ticks + 200
+kept_ticks_between_cars	0x0067db28	clear_session keeps ticks_between_cars
+shown_grid_slots	0x0067db30	draw_session_times_page marks a car as listed
+offered_sponsor	0x0067dc07	show_sponsor_deal_page keeps its sponsor
+offered_zone	0x00680395	show_sponsor_deal_page keeps its position
+offer_races	0x0067dc10	draw_sponsor_offers_panel prints it with %d
+chosen_offer	0x0067dc25	draw_sponsor_offers_panel marks this row
+offer_sponsors	0x0067dc30	sponsor_offers_panel_action passes it to sign_sponsor
+sponsors_time_opened	0x0067dc3c	the sponsor pages go back to the sponsors time page when it is 1
+offer_amounts	0x0067dc40	draw_sponsor_offers_panel draws it as money
+sponsor_zone_picture	0x0067dc70	load_zone_picture in draw_car_sponsor
+insurance_before	0x00680398	show_insurance_page keeps the team's choice
+insurance_before_2	0x00680399	show_insurance_page keeps the team's choice
+insurance_before_3	0x0068039a	show_insurance_page keeps the team's choice
+reported_car	0x00680404	draw_car_name_button keeps page_choice_2
+staff_time_line	0x00680408	show_staff_time_panel keeps its line; line_share by it
+wind_tunnel_target_drop	0x00680410	wind_tunnel_step takes it from the speed to reach
+slider_pictures	0x00680420	load_file of slidebar.edy
+tunnel_points	0x00680600	tunnel1.wtd holds x and y in turn
+tunnel_points_y	0x00680602	tunnel_points holds x and y in turn; this is y
+ballast_marker_y	0x00680f60	fill_setup_fields, from the member drawn there
+brake_marker_x	0x0068118c	draw_brake_balance
+seat_page_drivers	0x00680f70	draw_seat_and_car_page looks for the driver in it
+first_listed_component	0x00681188	draw_acquire_part_panel lists the components from here
+listed_components	0x00681194	draw_acquire_part_panel, how many it lists
+report_from_design	0x00681190	return_to_car_report
+tunnel_last_point	0x00681192	wind_tunnel_step
+tunnel_point_count	0x006907de	the first two bytes of tunnel1.wtd
+tunnel_point	0x006909e4	wind_tunnel_step moves it on by eight
+wind_tunnel_ticks	0x006909d9	wind_tunnel_step
+acquire_kind	0x006909da	open_acquire_part_panel keeps its parameter
+marked_part	0x006909e0	draw_part_shelf_panel marks this part
+red_button_pictures	0x00695f20	load_file of red_over.edy
+message_box_window	0x006973cc	hook_message_box
+message_box_proc	0x006973d0	SetWindowLongA in hook_message_box
+old_message_box_proc	0x006973d4	show_message puts it back
+difficulty_panel_kind	0x006973e0	show_difficulty_panel keeps its parameter
+edited_calendar	0x006973f0	race_calendar_page_action copies it to season_tracks
+team_to_play_kind	0x00697434	show_team_to_play_panel keeps its parameter
+toolbar_menu_first_picture	0x0069743c	draw_toolbar_menu_row counts the pictures from here
+toolbar_menu_width	0x00697440	show_toolbar_menu_panel, the widest line and at least 0x50
+toolbar_menu_control	0x00697444	show_toolbar_menu_panel keeps its control
+toolbar_menu_pictures	0x00697450	load_file of hexhots.edy
+driver_name_before	0x0069c860	customise_drivers_panel_action keeps the name
+link_teams_dialog_handle	0x0069c8b4	link_teams_dialog keeps its handle
+team_to_select	0x0069c8b8	show_select_team_panel, next_human_team
+menu_chosen_call	0x0069c8bc	drop_down_panel_action calls it with the row
+test_movie_team	0x0069c8c4	the letter of the test movie's file name
+test_movie_palette	0x0069c8cc	the pal letter of the test movie's file name
+chosen_engine	0x0069c8c8	draw_choose_engine_row marks this row
+main_picture_file_before	0x0069c910	show_main_picture_page keeps main_picture_file
+contract_person_name	0x0069c920	draw_termination_panel prints it
+own_link_team	0x0069c940	team_of_machine(own_machine)
+chosen_nationality	0x0069c9a0	draw_nationality marks it
+nationality_before	0x0069cba8	show_driver_nationality_panel keeps drivers[].country
+chosen_link_team	0x0069cba4	draw_link_team_selection_panel marks this row
+pit_time_count	0x0069d23c	draw_fastest_pit_times_page lists this many rows
+original_driver_names	0x0069e210	keep_original_names
+original_team_names	0x0069e9d0	keep_original_names
+original_engineer_names	0x006b1380	keep_original_names
+original_mechanic_names	0x006b1fb0	keep_original_names
+original_manager_names	0x006b3690	keep_original_names
+original_manufacturer_names	0x006b3800	keep_original_names
+original_engine_names	0x006b6210	keep_original_names
+original_designer_names	0x006b6350	keep_original_names
+original_commercial_manager_names	0x006b7180	keep_original_names
+money_text_buffer	0x0069eaf0	money_text returns it
+money_text_buffer_2	0x0069eb10	money_text_2 returns it
+main_icon_bar_x	0x006b4724	show_main_page, the tenth main button
+main_icon_bar_y	0x006b4740	show_main_page, the tenth main button
+toolbar_is_old_style	0x006b4757	show_toolbar_options_page, draw_old_tick
+toolbar_old_style_choice	0x0071540c	draw_old_tick draws its tick
+driver_offer_was_made	0x006b7418	driver_offer_page_action
+marked_driver	0x006b7428	pick_spare_driver; formula_one_drivers_panel_action takes the marked row's driver
+page_subject_before	0x006b756c	show_pick_driver_to_view_panel keeps page_subject
+contract_role	0x006b7574	sign_contract stores it in the team's contract
+marked_hire_seat	0x006b7575	draw_pick_driver_to_hire_panel marks this seat
+main_saved_screen	0x006b75ec	lock_buffers copies it to saved_screen
+menu_strip_file	0x006b7610	load_file of mtcstrip.pcx
+menu_last_line	0x006b9554	draw_menu, the lines less one
+sound_options_return	0x006ba640	show_sound_options_panel keeps its parameter
+toolbar_first_control	0x006ba648	show_toolbar_options_page keeps control_count
+toolbar_choice_is_on	0x006ba681	toolbar_choices holds the icon and this mark in turn
+moved_icon	0x006ba6e0	move_toolbar_icon exchanges two rows
+moved_icon_is_on	0x006ba6e1	move_toolbar_icon exchanges two rows
+menu_area_left	0x006ba6e8	save_menu_area
+menu_area_top	0x006ba6ea	save_menu_area
+menu_area_right	0x006ba6ec	save_menu_area
+menu_area_bottom	0x006ba6ee	save_menu_area
+picture_target	0x006ba6f4	draw_picture, the first pixel it writes
+mixed_picture	0x006ba800	draw_shadowed_picture prepares the picture here
+main_button_pictures	0x006be73c	load_file of mainbutt.edy
+panel_buttons_20	0x006db300	load_file of panel20.edy
+panel_buttons_16	0x006dbc80	load_file of panel16.edy
+panel_buttons_8	0x006dc280	load_file of panel8.edy
+menu_box_tiles	0x006dc7f0	load_file of menubox.edy
+main_memory_dc	0x006dfa20	start_game keeps memory_dc
+buffer_handles	0x006e86a0	allocate_buffers, GlobalAlloc
+main_button_pictures_handle	0x006e86a4	lock_buffers
+large_buttons_handle	0x006e86a8	lock_buffers
+page_button_pictures_handle	0x006e86ac	lock_buffers
+scratch_buffer_handle	0x006e86b0	lock_buffers
+graphics_buffer_handle	0x006e86b4	lock_buffers
+thin_font_handle	0x006e86b8	lock_buffers
+icon_bar_pictures_handle	0x006e86bc	lock_buffers
+control_sheet_mono_2_handle	0x006e86c0	lock_buffers
+control_sheet_colour_2_handle	0x006e86c4	lock_buffers
+common_button_pictures_handle	0x006e86c8	lock_buffers
+control_sheet_mono_handle	0x006e86cc	lock_buffers
+control_sheet_colour_handle	0x006e86d0	lock_buffers
+control_sheet_mono	0x006f7360	load_file of mc_mono.edy
+control_sheet_colour	0x006f7364	load_file of mc_color.edy
+control_sheet_mono_2	0x006f7368	load_file of mc_mono2.edy
+control_sheet_colour_2	0x006f736c	load_file of mc_colo2.edy
+panel_large_pictures	0x006f7374	open_panel keeps control_pictures
+kept_team_bar_shown	0x006e8b00	open_panel keeps team_bar_shown; close_panel puts it back
+screen_bitmap	0x006e8f00	WinGGetDIBPointer in start_game
+page_timer_call	0x00713d38	run_page_timer calls it
+second_timer_call	0x00713d3c	run_page_timer calls it
+direct_play_interface_id	0x00714110	create_network_game asks for this interface
+open_message_box	0x00715000	activate_window; message_box_message clears it
+game_is_starting	0x00715004	start_game sets it to 1 and then 0
+shutting_down	0x00715054	shut_down
+developer_mode	0x0071505c	always 0; opens the customise panel, the RACE dialog and the rivals' research
+open_menu_number	0x00715074	draw_open_menu switches on it
+exit_was_asked	0x00715410	ask_to_exit
+test_letter	0x00715ca4	show_next_test_page counts it
+short_rating_bars	0x00715fc0	five bars; prepare_game_data shortens each
+long_rating_bars	0x007160f0	prepare_game_data copies rating_bars and shortens each
+ability_names	0x0071cd30	Fair to Great
+morale_names	0x0071cd88	Very Low to Very High
+past_winning_teams	0x00716132	draw_past_winners_page, by season
+past_team_points	0x0071615a	winning_team_points, by season
+past_winning_drivers	0x007161aa	draw_past_winners_page, by season
+past_winning_driver_teams	0x007161d2	start_season stores it by season; draw_past_winners_page
+past_driver_points	0x007161fa	winning_driver_points, by season
+career_length	0x00716254	career_options_page_action, 3 or 10 seasons
+time_control_minutes	0x00716258	show_time_control_panel prints it; 0 is no limit
+race_days	0x00716260	race_of_month_text, the day of the month by race
+race_months	0x00716278	race_of_month_text, string 0x840 and up by race
+season_day_shifts	0x00716290	start_season adds it to race_days
+drop_down_menu_lines	0x00716850	draw_drop_down_panel, lines by menu
+drop_down_menu_strings	0x00716880	draw_drop_down_panel, first string by menu
+toolbar_menu_lines	0x00716fc0	draw_toolbar_menu_panel, lines by menu
+toolbar_menu_strings	0x00716fd0	draw_toolbar_menu_row, first string by menu
+testing_costs	0x007168d8	cost_of_testing
+message_box_is_active	0x00717564	message_box_message
+system_colour_numbers	0x00717568	SetSysColors, 19 elements
+game_system_colours	0x007175b8	SetSysColors, 19 colours
+last_icon_button	0x0071761c	icon_bar_action
+icon_button	0x00717620	icon_bar_action
+facility_build_costs	0x00717680	build_facility_panel_action
+facility_sale_values	0x00717698	sell_facility_panel_action
+facility_running_costs	0x007176b0	finish_race adds them up
+part_shelf_y	0x007176c8	draw_part_shelf_panel, by row of four
+new_parts_shown	0x007176e0	the tick on the new parts panel
+insurance_page_seen	0x00717cd0	show_insurance_page
+sponsor_zone_blink	0x00718148	blink_sponsor_zone
+goods_x	0x00718150	show_merchandise_page, by goods
+goods_y	0x007181a0	show_merchandise_page, by goods
+goods_values	0x007181f0	licence_value, thousands for each race
+goods_licence_races	0x00718240	merchandise_page_action
+goods_flags	0x00718480	agree_licence
+walking_figure_x	0x00718494	the figure on the sponsors time page
+walking_figure_state	0x00718498	the figure on the sponsors time page
+walking_figure_picture	0x007184a0	the figure on the sponsors time page
+sending_all_pit_stops	0x00718758	send_all_pit_stops sets it and clears it
+session_was_resumed	0x0071875c	resume_saved_session
+race_timer_is_running	0x00718760	race_timer returns when it is set
+fuel_tank_percentages	0x00718770	fuel_tank_laps, by fuel tank
+race_tune	0x00718784	play_race_tune steps through four
+track_clicks	0x00718788	pick_car_with_mouse counts them
+scrutineer_picture	0x00718794	draw_next_scrutineer steps it
+last_announced_car	0x0071879c	car_in_place, so a car is not read out twice
+wanted_file_name	0x00718cc8	save_or_load; starts as *.gps
+last_file_name	0x00718dd0	choose_file; starts as none
+mixer_loaded	0x007191f0	load_mixer sets it; set_speech_path checks it
+sound_after_speech	0x007191f8	sound_finished plays it unless it is none
+sound_after_effect	0x007192c0	sound_finished plays it unless it is none
+test_picture_handle	0x00719a10	GlobalLock in developer_page_action
+test_picture	0x00719a14	show_next_test_picture draws it
+test_picture_number	0x00719a18	show_next_test_picture steps it
+tag_player_picture	0x00719a20	draw_tag_player
+tag_beat	0x00719f20	tag_timer switches it between 0 and 1
+shown_news_count	0x0071ac6c	saved with news_page_stories; news_page_action sets it from waiting_news_count
+waiting_news_count	0x0071ac74	news_page_action copies it with waiting_page_stories
+more_news_waiting	0x0071ac70	news_page_action shows waiting_page_stories when it is set
+title_picture_number	0x0071b208	sprintf of main%d.pcx
+window_before_hiding	0x0071b324	show_windows activates it
+window_stack_depth	0x0071b344	push_window and pop_window
+unanswered_packets	0x0071b940	reset_serial_link
+notice_timer_proc	0x0071b948	SetTimer in open_notice
+notice_timer_id	0x0071b94c	stop_notice_timer
+chat_key	0x0071b950	Function Key 5 to 12 in the chat settings; compared with wparam
+chat_key_is_on	0x0071b954	No Chat Hotkey in the chat settings clears it
+chat_to_top_on_message	0x0071b958	check box Bring Window To Top
+chat_ping_on_message	0x0071b95c	check box Ping under On New Messages
+chat_centre_on_message	0x0071b960	check box Centre Chat Window under On New Messages
+chat_to_back_after_sending	0x0071b964	check box Send Window To Back
+chat_ping_after_sending	0x0071b968	check box Ping under After Sending
+chat_targets	0x0071b970	check boxes Player #1 to Player #4, one bit each
+serial_transfer_wanted	0x0071b974	send_serial_packet sets it before send_file_over_serial
+file_transfer_is_open	0x0071b978	set while send_file_over_serial or receive_file_over_serial runs
+serial_link_is_busy	0x0071b98c	poll_serial_link returns when it is set
+transfer_dialog	0x0071b9a8	CreateDialogParamA of dialog 0x6d
+waiting_cursor_proc	0x0071b9f0	SetTimer in start_waiting_cursor
+pit_stops_expected	0x0071be78	receive_game_packet waits for the pit stops of the next session
+results_roll_step	0x0071be7c	counted while the results roll
+damaged_components	0x0071be80	draw_pit_repair_panel, two components
+repair_times	0x0071be88	draw_pit_repair_panel, by damaged component
+chosen_repair	0x0071be90	draw_pit_repair_panel; -1 is none
+poked_packet	0x0071c7f8	poke_packet sets it, receive_dde_packet clears it
+allocation_count	0x0071c7fc	allocate adds one, release takes one away
+dde_is_ready	0x0071c800	dde_callback sends the next packet when it is set
+dde_timer_proc	0x0071c804	SetTimer in post_dde_advise
+dde_timer_id	0x0071c808	SetTimer in post_dde_advise
+dde_game_started	0x0071c8c4	master_or_slave_dialog
+computer_name_size	0x0071c8c8	GetComputerNameA in start_dde
+dde_connections	0x0071c8cc	dde_callback counts the machines connected
+file_menu_lines	0x0071cc00	draw_open_menu, Open to Exit
+options_menu_lines	0x0071cc78	draw_open_menu, Sound to News After Race
+help_menu_lines	0x0071ccc0	draw_open_menu, Help to About
+brake_names	0x0071d440	part_name, component 4
+engine_management_names	0x0071d530	part_name, component 6 E.M.S.; its first name also stands for components 8 and 9
+cooling_system_names	0x0071d610	part_name, component 1
+gear_box_names	0x0071d6d0	part_name, component 2
+suspension_names	0x0071d7c0	part_name, component 3
+steering_names	0x0071d8a8	part_name, component 7
+side_pod_names	0x0071d940	part_name, component 11
+tyre_names	0x0071da18	draw_car_data_page
+transmission_names	0x0071dba0	part_name, component 5
+electrical_system_names	0x0071dc80	part_name, component 0
+air_box_names	0x0071dd50	part_name, component 12
+front_wing_names	0x0071ddf8	part_name, component 13
+rear_wing_names	0x0071dea0	part_name, component 14
+stepped_bottom_names	0x0071df40	part_name, component 15
+skirt_names	0x0071dfc0	part_name, component 16
+vane_names	0x0071e058	part_name, component 17
+fuel_tank_names	0x0071e110	part_name, component 10
+nose_cone_names	0x0071e1a0	part_name, component 18
+sponsor_contact_names	0x0071e588	draw_sponsor_mail
+security_adviser_names	0x0071e648	draw_security_mail
+link_poll_thread	0x0071eaa8	stop_link_poll_timer
+app_title	0x00715030	Grand Prix Manager 2, the title of every message box
+help_file_name	0x00715048	gpmhelp.hlp, WinHelpA
+window_title_prefix	0x00716848	GPM2 - before the computer name in the window title
+child_class_name	0x0071b330	ChildClass, create_window
+debug_class_name	0x0071b398	DebugWin, create_debug_window
+settings_file_name	0x0071b638	GPM2MICP.INI, read_link_settings and write_link_settings
+chat_class_name	0x0071b9b0	ChatClass, create_chat_window
+message_class_name	0x0071b9d0	CMBClass, show_message_window
+last_custom_file_name	0x00718ed8	save_or_load copies the .gcf name here; starts as *.gcf
+race_button_pictures	0x00651b80	load_file of race_30.edy
+pit_board_minutes	0x00651b78	draw_pit_board_panel, from last_lap_times
+pit_board_seconds	0x0066d26c	draw_pit_board_panel, from last_lap_times
+pit_board_fraction	0x0066d408	draw_pit_board_panel, from last_lap_times
+advice_seen_2	0x00716126	cleared and set together with advice_seen
+advice_seen_3	0x0071612a	cleared and set together with advice_seen
+advice_seen_4	0x0071612e	cleared and set together with advice_seen
+file_send_is_stored	0x0055d414	try_to_send stores a file packet once
+packet_is_being_sent	0x0071b988	try_to_send
+file_send_requested	0x0071b990	write_link_packet sets it; poll_serial_link sends the file
+dde_role	0x0071c8d8	0 none, 2 after Create, 3 after joining
+timer_is_running	0x00715060	restart_timer, SetTimer succeeded
+effect_repeats	0x0061b250	sound_finished plays sound_after_effect again when it is 1
+setup_error_found	0x005c948a	brake_balance_error and centre_of_gravity_error set it
+tunnel_opened_from_setup	0x006909d8	car_setup_page_action sets it, externals_page_action clears it

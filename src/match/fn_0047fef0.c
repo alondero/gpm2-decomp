@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047fef0.
 
-extern unsigned int DAT_0067dc3c;
+extern unsigned int sponsors_time_opened;
 extern unsigned int page_choice_2;
 extern unsigned int active_control;
 int advance_game(char key);
@@ -20,7 +20,7 @@ void sponsor_contracts_page_action(void)
         advance_game(0);
         break;
     case 1:
-        if (DAT_0067dc3c == 1) {
+        if (sponsors_time_opened == 1) {
             show_sponsors_time_page();
         }
         else {

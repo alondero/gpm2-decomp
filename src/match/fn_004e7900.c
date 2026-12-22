@@ -9,10 +9,6 @@ extern short page_context;
 extern int page_choice_1;
 extern int control_pictures;
 extern int page_button_pictures;
-extern char DAT_0071af8c;
-extern char DAT_0071af90;
-extern char DAT_0071af94;
-extern char s_general_edy_0071af80[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -34,12 +30,12 @@ void show_news_page(int story, struct news_list *list)
     }
     page_choice_1 = story;
     control_pictures = page_button_pictures;
-    load_file(s_general_edy_0071af80, control_pictures, 0x3de0);
+    load_file("general.edy", control_pictures, 0x3de0);
     open_page(draw_news_page, news_page_action, news_page_key);
-    add_control(1, &DAT_0071af8c, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(1, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     if (1 < shown_news->count) {
-        add_control(2, &DAT_0071af90, 500, 0x199, 0, 0x4027, 0, 5, 0);
-        add_control(3, &DAT_0071af94, 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);
+        add_control(2, "", 500, 0x199, 0, 0x4027, 0, 5, 0);
+        add_control(3, "", 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);
         add_hotspot(4, 0x82, 0x28, 10, 10);
         if (story == 0) {
             dim_control(3, 0);

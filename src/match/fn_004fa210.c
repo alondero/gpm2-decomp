@@ -20,9 +20,6 @@ extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
 extern char page_background;
-extern char s_pit_men_pcx_0071b5dc[];
-extern char s_racebutt_edy_0071b5e8[];
-extern char s_test_scr_pcx_0071b5cc[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_text();
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
@@ -54,11 +51,11 @@ void draw_testing_page(void)
     int the_local8;
 
     if (page_background != '_') {
-        sprintf(this_text, s_test_scr_pcx_0071b5cc);
+        sprintf(this_text, "test_scr.pcx");
         load_backdrop(this_text, 4);
         draw_page_title();
         draw_team_car(test_team, test_seat, 2, 0x7fff);
-        load_backdrop(s_pit_men_pcx_0071b5dc, 0x34);
+        load_backdrop("pit_men.pcx", 0x34);
         i = 0x2e;
         text_colour = 10;
         draw_text(&team_names + (unsigned int)teams[test_team].name * 0x14, i + 2, 0x1ab
@@ -91,7 +88,7 @@ void draw_testing_page(void)
     else {
         restore_screen();
     }
-    load_file_block(s_racebutt_edy_0071b5e8, scratch_buffer, 400, weather_now + 0x4e);
+    load_file_block("racebutt.edy", scratch_buffer, 400, weather_now + 0x4e);
     shade_area(0x262, 0x19, 0x18, 0x18, 0x600);
     draw_bevel(0x262, 0x19, 0x27a, 0x31, 10, 10, 0);
     draw_picture(0, 0x265, 0x1b, 0x14, 0x14, scratch_buffer);

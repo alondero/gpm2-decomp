@@ -3,6 +3,7 @@
 
 #include <windows.h>
 
+extern char settings_file_name[];
 int sprintf();
 
 typedef struct {
@@ -19,13 +20,13 @@ void write_link_settings(Record *record)
 {
     char buf[200];
 
-    WritePrivateProfileStringA("NETWORK", "PHONE", record->phone, "GPM2MICP.INI");
+    WritePrivateProfileStringA("NETWORK", "PHONE", record->phone, settings_file_name);
     sprintf(buf, "%ld", record->baud);
-    WritePrivateProfileStringA("NETWORK", "BAUD", buf, "GPM2MICP.INI");
+    WritePrivateProfileStringA("NETWORK", "BAUD", buf, settings_file_name);
     sprintf(buf, "%d", record->com);
-    WritePrivateProfileStringA("NETWORK", "COM", buf, "GPM2MICP.INI");
+    WritePrivateProfileStringA("NETWORK", "COM", buf, settings_file_name);
     sprintf(buf, "%d", record->type);
-    WritePrivateProfileStringA("NETWORK", "TYPE", buf, "GPM2MICP.INI");
-    WritePrivateProfileStringA("NETWORK", "PATH", record->path, "GPM2MICP.INI");
-    WritePrivateProfileStringA("NETWORK", "MASTER", record->master, "GPM2MICP.INI");
+    WritePrivateProfileStringA("NETWORK", "TYPE", buf, settings_file_name);
+    WritePrivateProfileStringA("NETWORK", "PATH", record->path, settings_file_name);
+    WritePrivateProfileStringA("NETWORK", "MASTER", record->master, settings_file_name);
 }

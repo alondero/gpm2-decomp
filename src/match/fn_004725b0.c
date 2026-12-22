@@ -15,7 +15,6 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_00717d80;
 int draw_panel_text();
 unsigned char * driver_name(int driver);
 int draw_page_background(char background);
@@ -84,7 +83,7 @@ void draw_insurance_page(void)
     text_colour = 0xb;
     for (the_loop = 0; the_loop < 3; the_loop = the_loop + 1) {
         the_position = the_position + 0x32;
-        draw_money(&DAT_00717d80, *(unsigned int *)(&DAT_0069ec14 + (player_team * 0xe78 + 0) + the_loop * 4),
+        draw_money("", *(unsigned int *)(&DAT_0069ec14 + (player_team * 0xe78 + 0) + the_loop * 4),
             0x16a, the_position, 0);
     }
     draw_insurance_costs();

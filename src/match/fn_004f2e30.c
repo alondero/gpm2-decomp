@@ -15,10 +15,6 @@ extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071b2e8;
-extern unsigned char DAT_0071b2ec;
-extern unsigned char DAT_0071b2f0;
-extern unsigned char DAT_0071b2f4;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int show_panel(unsigned char flags);
@@ -75,10 +71,10 @@ void show_supplier_offer_panel(unsigned int kind)
     LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
     cccc_2 = (int)&text_buffer;
     add_panel_control(0, cccc_2, 0, 0, 2, 99, 2, 0, 0x5000);
-    add_panel_control(0, &DAT_0071b2e8, 0x119, 0x78, 2, 99, 0, 0, 8);
-    add_panel_control(0, &DAT_0071b2ec, 0x105, 0x78, 2, 99, 0, 0, 0x10);
-    add_panel_text_field(0xd7, 0x78, 0x104, 0x8c, 0, 3, &DAT_0071b2f0, 0);
-    sprintf(title_a, &DAT_0071b2f4, this_price);
+    add_panel_control(0, "", 0x119, 0x78, 2, 99, 0, 0, 8);
+    add_panel_control(0, "", 0x105, 0x78, 2, 99, 0, 0, 0x10);
+    add_panel_text_field(0xd7, 0x78, 0x104, 0x8c, 0, 3, "16", 0);
+    sprintf(title_a, "%ld", this_price);
     add_panel_text_field(0xd7, 0xa0, 0x104, 0xb4, 0, 6, title_a, 0);
     show_panel(0);
 }

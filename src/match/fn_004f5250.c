@@ -6,7 +6,7 @@
 #include "window.h"
 
 extern unsigned int page_draw;
-extern unsigned int _DAT_0066d264;
+extern unsigned int helicopter_view_on;
 int free_memory_dc(HDC dc);
 int play_race_tune(void);
 int draw_race_page(void);
@@ -32,7 +32,7 @@ void destroy_window(int window)
             send_race_action(0, 0, 0xe, 1, 0);
             break;
         case 1:
-            _DAT_0066d264 = 0;
+            helicopter_view_on = 0;
             play_race_tune();
             send_race_action(0, 0, 0xe, 4, 0);
             break;

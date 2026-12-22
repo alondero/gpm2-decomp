@@ -15,7 +15,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *sponsor_names;
 extern unsigned char *manager_names;
-extern unsigned char *PTR_s_Roger_Entwhistle_0071e588;
+extern unsigned char *sponsor_contact_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
 char * trim_name(char *name, char *trimmed);
@@ -82,11 +82,11 @@ void FUN_004dbcf0(int team)
         draw_text(this_cachen5, 0xdc, row_4, 0);
         break;
     }
-    draw_coloured_panel_text((&PTR_s_Roger_Entwhistle_0071e588)
+    draw_coloured_panel_text((&sponsor_contact_names)
         [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)], 0x122,
         row_4 + 0x20, 0xb);
     text_colour = 0xb;
-    draw_text((&PTR_s_Roger_Entwhistle_0071e588)
+    draw_text((&sponsor_contact_names)
         [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)], 0x122,
         row_4 + 0x32, 0);
 }

@@ -2,9 +2,8 @@
 // Oracle function at virtual address 0x0047c680.
 
 extern unsigned int page_choice_3;
-extern unsigned int DAT_00718150;
-extern unsigned int DAT_007181a0;
-extern unsigned char DAT_00718690;
+extern unsigned int goods_x;
+extern unsigned int goods_y;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -23,9 +22,9 @@ void show_merchandise_page(void)
     i = 0;
     page_choice_3 = 0xffffffff;
     open_page(draw_merchandise_page, merchandise_page_action, ignore_key);
-    add_control(0, &DAT_00718690, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (; i < 0x14; i = i + 1) {
-        add_drag_hotspot(i, (&DAT_00718150)[i] - 8, (&DAT_007181a0)[i] - 8, 0x30, 0x30);
+        add_drag_hotspot(i, (&goods_x)[i] - 8, (&goods_y)[i] - 8, 0x30, 0x30);
     }
     find_wanted_goods();
     for (i = 0; i < 0x14; i = i + 1) {

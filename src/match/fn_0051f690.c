@@ -3,8 +3,8 @@
 
 #include "car.h"
 
-extern int DAT_0054dfb0;
-extern int DAT_0054e134;
+extern int car_is_stalled_on_grid;
+extern int stalled_grid_car;
 extern signed char car_has_stalled[];
 extern unsigned char *DAT_00638ba8;
 extern unsigned short grid_slots[];
@@ -15,11 +15,11 @@ void return_stalled_car(void)
     int car;
     int jj;
 
-    DAT_0054dfb0 = 0;
+    car_is_stalled_on_grid = 0;
     for (car = 0; car < 0x27; car++) {
         if (car_has_stalled[car] == 1) {
-            DAT_0054dfb0 = 1;
-            DAT_0054e134 = car;
+            car_is_stalled_on_grid = 1;
+            stalled_grid_car = car;
             cars[car].state = 0x85;
             cars[car].stop_counter = 0x10e;
             jj = 0x82;

@@ -3,7 +3,7 @@
 
 extern unsigned int timer_periods;
 extern unsigned int timer_is_held;
-extern unsigned int _DAT_00715060;
+extern unsigned int timer_is_running;
 int restart_timer(int slot);
 
 void restart_timers(void)
@@ -16,7 +16,7 @@ void restart_timers(void)
             restart_timer(0);
         }
         else {
-            _DAT_00715060 = 0;
+            timer_is_running = 0;
         }
     }
 }

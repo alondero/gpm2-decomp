@@ -25,11 +25,11 @@ extern int prefers_two_cars_page;
 extern int network_players;
 extern int network_mode;
 extern char last_grand_prix;
-extern char DAT_005b7980;
+extern char news_page_stories;
 extern char DAT_005bb150;
 extern char mail_count;
 extern char car_incident;
-extern char DAT_00661110;
+extern char driver_incidents;
 extern char DAT_0066d3c0;
 extern char session_type;
 extern char shown_cars;
@@ -42,7 +42,7 @@ extern char season_number;
 extern char DAT_006b2cd0;
 extern char player_team;
 extern char DAT_00716118;
-extern char DAT_0071ac6c;
+extern char shown_news_count;
 int set_engine_acceleration(void);
 int memset();
 int strcpy();
@@ -72,8 +72,8 @@ unsigned int FUN_004af9c0(HFILE file)
     _lread(file, &season_number, 1);
     _lread(file, &mail_count, 0x1a);
     _lread(file, mail[0], 0x954c);
-    _lread(file, &DAT_0071ac6c, 1);
-    _lread(file, &DAT_005b7980, 0x69);
+    _lread(file, &shown_news_count, 1);
+    _lread(file, &news_page_stories, 0x69);
     _lread(file, fuel_suppliers[0].name, 0xb4);
     _lread(file, &race_results[0], 0x222);
     _lread(file, &DAT_0066d3c0, 6);
@@ -87,10 +87,10 @@ unsigned int FUN_004af9c0(HFILE file)
     _lread(file, &car_incident, 0x27);
     _lread(file, &race_finishers[0], 0x30e);
     if (buffer[0] >= 3) {
-        _lread(file, &DAT_00661110, 0x27);
+        _lread(file, &driver_incidents, 0x27);
     }
     else {
-        memset(&DAT_00661110, 0, 0x27);
+        memset(&driver_incidents, 0, 0x27);
     }
     _lread(file, &session_type, 1);
     current_track = tracks[(short)(&season_tracks)[race_index]];

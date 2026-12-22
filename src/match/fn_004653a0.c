@@ -5,7 +5,7 @@
 #include "control.h"
 #include "team.h"
 
-extern unsigned int DAT_00680408;
+extern unsigned int staff_time_line;
 extern char unsaved_changes;
 extern int mouse_x;
 extern short player_team;
@@ -18,7 +18,7 @@ void staff_time_panel_action(void)
 {
     short *line_share;
 
-    line_share = (short *)(&teams[player_team].line_share[DAT_00680408]);
+    line_share = (short *)(&teams[player_team].line_share[staff_time_line]);
     switch(panel_control) {
     case 0:
         close_panel(0);

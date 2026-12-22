@@ -3,6 +3,7 @@
 
 #include <windows.h>
 
+extern char help_file_name[];
 extern int window_dc;
 extern int main_window;
 extern int palette;
@@ -19,7 +20,7 @@ void quit_game(void)
     play_silence();
     stop_page_timer();
     cancel_delayed_call();
-    WinHelpA((HWND)main_window, "gpmhelp.hlp", 2, 0);
+    WinHelpA((HWND)main_window, help_file_name, 2, 0);
     if (palette != 0) {
         DeleteObject(SelectPalette((HDC)window_dc, (HPALETTE)GetStockObject(0xf), 0));
     }

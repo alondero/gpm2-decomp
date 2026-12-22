@@ -1,18 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a6f0.
 
-extern int DAT_0071b948;
-extern int DAT_0071b94c;
+extern int notice_timer_proc;
+extern int notice_timer_id;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
 void stop_notice_timer()
 {
-    if (DAT_0071b948 != 0) {
+    if (notice_timer_proc != 0) {
     }
-    DAT_0071b948 = 0;
-    if (DAT_0071b94c != 0) {
-        if (KillTimer(0, DAT_0071b94c) != 0) {
-            DAT_0071b94c = 0;
+    notice_timer_proc = 0;
+    if (notice_timer_id != 0) {
+        if (KillTimer(0, notice_timer_id) != 0) {
+            notice_timer_id = 0;
         }
     }
 }

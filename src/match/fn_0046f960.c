@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046f960.
 
+extern int unused_0;
 extern int text_field_cursor;
 extern int text_field_left;
 extern int text_field_right;
@@ -14,7 +15,6 @@ extern char pressed_key[];
 extern int panel_control;
 extern int active_control;
 extern int last_text_field;
-extern char DAT_00717cbc[];
 extern int label_letter_width(char);
 extern int text_width();
 extern int finish_text_field();
@@ -234,7 +234,7 @@ void text_field_key(void)
                 }
             }
             else {
-                play_system_sound((int)DAT_00717cbc);
+                play_system_sound("SystemExclamation");
             }
         }
     }

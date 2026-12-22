@@ -5,8 +5,6 @@ extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int team_bar_shown;
 extern unsigned int active_control;
-extern unsigned char DAT_0071b0e4;
-extern unsigned char DAT_0071b0e8;
 int advance_game(char key);
 int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
@@ -29,10 +27,10 @@ void drivers_points_page_action(void)
     case 2:
         page_choice_1 = 1 - page_choice_1;
         if (page_choice_1 != 0) {
-            set_up_control(2, &DAT_0071b0e4, 0x70, 0, 0xf, 0, 0);
+            set_up_control(2, "", 0x70, 0, 0xf, 0, 0);
         }
         else {
-            set_up_control(2, &DAT_0071b0e8, 0x70, 0, 0xd, 0, 0);
+            set_up_control(2, "", 0x70, 0, 0xd, 0, 0);
         }
         show_page(0);
         break;

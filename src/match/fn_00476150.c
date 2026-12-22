@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00476150.
 
+extern int unused_0;
+extern int unused_1;
 extern char text_colour;
-extern char DAT_00717e3c;
-extern char s__d____00717e40[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
@@ -55,10 +55,10 @@ void draw_bar(int x, int y, int width, int height, int value, int maximum, int f
     text_colour = 0xb;
     if ((flags & 4) == 0) {
         if ((flags & 2) != 0) {
-            sprintf(text_9, &DAT_00717e3c, value);
+            sprintf(text_9, "%d", value);
         }
         else {
-            sprintf(text_9, s__d____00717e40, value);
+            sprintf(text_9, "%d %%", value);
         }
         if ((flags & 1) != 0) {
             draw_text(text_9, width + x + 6, y, 0);

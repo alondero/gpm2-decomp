@@ -6,15 +6,14 @@
 extern char draw_driver_nationality_panel[];
 extern char driver_nationality_panel_action[];
 extern int page_choice_2;
-extern int DAT_0069c9a0;
-extern int DAT_0069cba8;
+extern int chosen_nationality;
+extern int nationality_before;
 extern int panel_y;
 extern char text_buffer[];
 extern int panel_x;
 extern int graphics_buffer;
 extern int app_instance;
 extern int panel_flags;
-extern char DAT_00717130[];
 extern int load_file();
 extern int open_panel();
 extern int add_panel_hotspot();
@@ -33,12 +32,12 @@ void show_driver_nationality_panel(void)
     int format_2;
 
     i = 0;
-    load_file((int)DAT_00717130, graphics_buffer, 0xc000);
+    load_file("flagpics.edy", graphics_buffer, 0xc000);
     LoadStringA(app_instance, 0x11b2, (int)text_buffer, 0xff);
     format_2 = (int)text_buffer;
     sprintf((int)the_title, format_2, driver_name(page_choice_2));
-    DAT_0069cba8 = drivers[page_choice_2].country;
-    DAT_0069c9a0 = DAT_0069cba8;
+    nationality_before = drivers[page_choice_2].country;
+    chosen_nationality = nationality_before;
     open_panel((int)the_title, 0x1a8, 0x180, 8, (int)draw_driver_nationality_panel, (int)driver_nationality_panel_action);
     panel_flags |= 0x20;
     panel_x = 0xf;

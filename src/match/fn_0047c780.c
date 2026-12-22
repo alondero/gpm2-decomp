@@ -5,9 +5,9 @@
 
 extern char goods_wanted;
 extern short player_team;
-extern char DAT_007181f0;
+extern char goods_values;
 extern char DAT_00718258;
-extern unsigned char DAT_00718480;
+extern unsigned char goods_flags;
 int FUN_0047de60(int team, int goods);
 
 void find_wanted_goods(void)
@@ -16,10 +16,10 @@ void find_wanted_goods(void)
 
     for (i = 0; i < 0x14; i = i + 1) {
         (&goods_wanted)[i] = 1;
-        if ((((&DAT_00718480)[i] & 4) != 0) &&
+        if ((((&goods_flags)[i] & 4) != 0) &&
             (teams[player_team].goods_state[i] == 0xff)) {
             if ((0x10 - teams[player_team].last_position <=
-                *(unsigned int *)(&DAT_007181f0 + i * 4)) ||
+                *(unsigned int *)(&goods_values + i * 4)) ||
                 ((unsigned int)teams[player_team].last_position + (unsigned int)(unsigned char)(&DAT_00718258)[i] +
                 0xb > teams[player_team].last_merchandising_time) ||
                 (FUN_0047de60((int)player_team, i) == 1)) {

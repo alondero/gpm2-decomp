@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0040b450.
 
 extern short page_context;
-extern unsigned int DAT_0067dc3c;
+extern unsigned int sponsors_time_opened;
 extern unsigned char season_number;
 int open_personnel_page(unsigned int icon);
 int open_car_page(unsigned int icon);
@@ -35,7 +35,7 @@ void open_menu_page(char icon, unsigned char param_2)
             open_research_page((int)icon);
             break;
         case 4:
-            DAT_0067dc3c = 0;
+            sponsors_time_opened = 0;
             open_sponsor_page((int)icon);
             break;
         case 7:

@@ -7,6 +7,10 @@
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern int current_music;
 extern char commentary_text;
 extern char newest_legal_part;
@@ -15,16 +19,12 @@ extern short minimum_weight;
 extern short banned_driver_aids;
 extern short next_banned_driver_aids;
 extern int changed_rules;
-extern char DAT_0069eb5a;
-extern char DAT_0069eccc;
-extern char DAT_0069f050;
 extern char DAT_0069f16c;
 extern char cheats_on;
 extern short player_team;
 extern int panel_control;
 extern char part_count;
-extern char DAT_007191f0;
-extern char s_WAVTEST_TXT_00715b20[];
+extern char mixer_loaded;
 int draw_panel_control(int control, unsigned char flags);
 int close_panel(unsigned char flags);
 int refresh_panel(void);
@@ -103,14 +103,14 @@ void cheat_panel_action(void)
         }
         break;
     case 8:
-        the_hfile = _lopen(s_WAVTEST_TXT_00715b20, 0);
+        the_hfile = _lopen("WAVTEST.TXT", 0);
         if (the_hfile == -1) goto switch_done;
         _hread(the_hfile, &commentary_text, 100);
         _lclose(the_hfile);
-        DAT_007191f0 = 1;
+        mixer_loaded = 1;
         current_music = 0;
         play_speech(0x32, 0);
-        DAT_007191f0 = 0;
+        mixer_loaded = 0;
         break;
     case 9:
         for (the_row = 0; the_row < 9; the_row = the_row + 1) {

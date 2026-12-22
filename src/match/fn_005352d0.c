@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005352d0.
 
-extern int DAT_005498a0;
+extern char app_title[];
+extern int game_is_hosted;
 extern int packet_topic;
 extern int network_player;
 extern int dde_instance;
@@ -23,10 +24,10 @@ int close_dde()
     }
     DdeDisconnect(dde_conversation);
     free_dde_strings(dde_instance);
-    pp = DdeCreateStringHandleA(dde_instance, "Grand Prix Manager 2", 0);
+    pp = DdeCreateStringHandleA(dde_instance, app_title, 0);
     DdeNameService(dde_instance, pp, 0, 2);
     DdeFreeStringHandle(dde_instance, pp);
     clear_machines();
-    DAT_005498a0 = 0;
+    game_is_hosted = 0;
     return 0;
 }

@@ -16,10 +16,10 @@
 extern int network_player;
 extern int network_players;
 extern int network_mode;
-extern char DAT_00661140;
+extern char car_out_text;
 extern int car_out_shown;
 extern short race_view_on;
-extern int DAT_00695f00;
+extern int page_draw;
 int restore_window(int window);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int draw_pit_stops_page(void);
@@ -44,7 +44,7 @@ void share_waiting_cars(void)
 
     f.local_8 = cars_out_waiting();
     if (((f.local_8 == 0) || (race_view_on == 0))) goto function_end;
-    if ((((int)DAT_00695f00 == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page))) goto function_end;
+    if ((((int)page_draw == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page))) goto function_end;
     {
         if ((network_mode != 0) && (network_player == 0)) {
             for (f.team = 1; f.team < ((int)network_players + (int)sizeof(char) - 1); f.team = f.team + 1) {
@@ -61,8 +61,8 @@ void share_waiting_cars(void)
                         f.count = f.count + 1;
                     }
                 }
-                strcpy(f.local_10, &DAT_00661140);
-                f.local_10 = f.local_10 + strlen(&DAT_00661140) + 1;
+                strcpy(f.local_10, &car_out_text);
+                f.local_10 = f.local_10 + strlen(&car_out_text) + 1;
                 if (f.count != 0) {
                     send_packet(0x3c, 0, 0xfd, 0, &f.data, (int)f.local_10 - (int)&f.data);
                 }

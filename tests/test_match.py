@@ -6,6 +6,7 @@ would emit them. Linking it back must reproduce the oracle, so these tests
 exercise the matcher without needing any compiler.
 """
 import struct
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -587,6 +588,40 @@ def test_import_jumps_are_not_part_of_the_last_game_function(session):
 # --------------------------------------------------------------------------
 # Readable names and shared headers
 # --------------------------------------------------------------------------
+
+STOP_ALL_MUSIC = """
+extern int DAT_0061b250;
+extern int restart_sound;
+extern char sound_after_speech[];
+int stop_music_device();
+int pause_for_sound();
+int strcpy();
+
+void stop_all_music()
+{
+    restart_sound = 0;
+    DAT_0061b250 = 0;
+    strcpy(%s, "none");
+    stop_music_device();
+    pause_for_sound("terminate_music");
+}
+"""
+
+
+def test_a_literal_cannot_stand_for_a_variable_that_holds_the_same_text(session):
+    """sound_after_speech starts as "none", so the bytes agree, but other functions read what is copied there."""
+    if match.find_compiler(match.load_config())[0] != "original":
+        pytest.skip("needs the original compiler")
+    match.OUT.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=match.OUT) as folder:  # the compiler needs the project's own drive
+        right, wrong = Path(folder) / "literal_right.c", Path(folder) / "literal_wrong.c"
+        right.write_text(STOP_ALL_MUSIC % "sound_after_speech", encoding="utf-8")
+        wrong.write_text(STOP_ALL_MUSIC % '"none"', encoding="utf-8")
+        _, _, report = session.evaluate_sources([right, wrong], cache="obj-test")
+    assert report[right]["functions"][0]["exact"], report[right]
+    result, = report[wrong]["functions"]
+    assert not result["exact"] and "0x007191f8" in result["problems"][0]
+
 
 def use_ledger(tmp_path, monkeypatch, text):
     (tmp_path / "names.tsv").write_text(text, encoding="utf-8")

@@ -8,8 +8,6 @@ extern unsigned int page_choice_1;
 extern unsigned short game_options;
 extern short player_team;
 extern unsigned int control_count;
-extern unsigned char DAT_00717e60;
-extern unsigned char DAT_00717e64;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -53,8 +51,8 @@ void show_acquire_technology_page(void)
     }
     page_choice_1 = 0xffffffff;
     open_page(draw_acquire_technology_page, acquire_technology_page_action, ignore_key);
-    add_control(0, &DAT_00717e60, 500, 0x199, 2, 0x71, 0, 9, 0);
-    add_control(0, &DAT_00717e64, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
+    add_control(0, "", 500, 0x199, 2, 0x71, 0, 9, 0);
+    add_control(0, "", 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     for (; the_values[0] < 0xd; the_values[0] = the_values[0] + 1) {
         if (((player_team + 0) != the_values[0]) && (teams[the_values[0]].control != 2)) {
             if (team_has_no_parts(the_values[0]) == 0) {

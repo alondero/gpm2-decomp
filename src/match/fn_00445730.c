@@ -16,10 +16,6 @@ extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
 extern unsigned int panel_flags;
-extern unsigned char DAT_007172c4;
-extern unsigned char DAT_007172c8;
-extern unsigned char DAT_007172cc;
-extern char s_abort_edy_007172b8[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
@@ -53,7 +49,7 @@ void show_swap_drivers_panel(void)
         out_2 = out_2 + 1;
     }
     control_pictures = page_button_pictures;
-    load_file(s_abort_edy_007172b8, control_pictures, 0x3de0);
+    load_file("abort.edy", control_pictures, 0x3de0);
     LoadStringA(app_instance, 0x1249, &text_buffer, 0xff);
     the_title_format = &text_buffer;
     open_panel(the_title_format, 0x260, 0x168, 0, draw_swap_drivers_panel, swap_drivers_panel_action);
@@ -64,9 +60,9 @@ void show_swap_drivers_panel(void)
     the_saved_type = panel_y;
     panel_y = 0;
     panel_x = panel_y;
-    add_panel_control(0, &DAT_007172c4, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    add_panel_control(0, &DAT_007172c8, 500, 0x199, 2, 0x401b, 1, 3, 0);
-    add_panel_control(0, &DAT_007172cc, 0x1ae, 0x199, 2, 0x61, 1, 5, 0);
+    add_panel_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_panel_control(0, "", 500, 0x199, 2, 0x401b, 1, 3, 0);
+    add_panel_control(0, "", 0x1ae, 0x199, 2, 0x61, 1, 5, 0);
     panel_x = the_saved_control;
     panel_y = the_saved_type;
     page_choice_2 = 0;

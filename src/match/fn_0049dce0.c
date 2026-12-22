@@ -6,7 +6,6 @@
 
 extern char team_names;
 extern short qualifying_count;
-extern char s___2d___2d___3d_0071895c[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
 unsigned char * driver_name(int driver);
@@ -31,7 +30,7 @@ void draw_best_times(void)
         draw_text(&team_names +
             (unsigned int)teams[qualifying_times[this_loop].team].name *
             0x14, 0x9f, f, 0);
-        sprintf(this_text, s___2d___2d___3d_0071895c, (int)qualifying_times[this_loop].minutes,
+        sprintf(this_text, "%.2d:%.2d.%.3d", (int)qualifying_times[this_loop].minutes,
             (int)qualifying_times[this_loop].seconds,
             (int)qualifying_times[this_loop].fraction);
         draw_text(this_text, 0xd8, f, 0);

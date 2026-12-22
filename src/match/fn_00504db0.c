@@ -5,14 +5,12 @@
 #include <windows.h>
 
 extern unsigned int link_window;
-extern unsigned int DAT_0057b2e2;
-extern unsigned int DAT_0057b3d0;
+extern unsigned int old_edit_proc;
+extern unsigned int message_window;
 extern unsigned int class_instance;
 extern unsigned int main_window;
-extern unsigned char DAT_0071ba08;
-extern unsigned char DAT_0071ba0c;
-extern char s_CMBClass_0071b9d0[];
-extern char s_ChatClass_0071b9b0[];
+extern char message_class_name[];
+extern char chat_class_name[];
 extern char s_NullClass_0071b9c0[];
 extern char s_myedit_0071ba14[];
 int FUN_00505210();
@@ -32,10 +30,10 @@ unsigned int register_chat_classes(HINSTANCE instance)
     if (instance == (HINSTANCE)0x0) {
         instance = (HINSTANCE)GetWindowLongA(link_window, -6);
     }
-    s.hWnd = CreateWindowExA(0, &DAT_0071ba0c, &DAT_0071ba08, 0x40000000, 0, 0, 0, 0, main_window, (HMENU)0x0,
+    s.hWnd = CreateWindowExA(0, "EDIT", " ", 0x40000000, 0, 0, 0, 0, main_window, (HMENU)0x0,
         class_instance, (LPVOID)0x0);
     s.temp = GetWindowLongA(s.hWnd, -4);
-    DAT_0057b2e2 = s.temp;
+    old_edit_proc = s.temp;
     s.local_34.lpfnWndProc = (void *)FUN_00505210;
     s.local_34.hInstance = class_instance;
     s.local_34.lpszMenuName = (LPCSTR)0x0;
@@ -51,7 +49,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     s.local_34.hIcon = (HICON)GetClassLongA(link_window, -0xe);
     s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
     s.local_34.lpszMenuName = (LPCSTR)0x0;
-    s.local_34.lpszClassName = s_CMBClass_0071b9d0;
+    s.local_34.lpszClassName = message_class_name;
     s.local_34.hbrBackground = GetStockObject(1);
     s.local_34.hInstance = instance;
     s.local_34.style = 0x1003;
@@ -59,7 +57,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     s.local_34.cbWndExtra = 0;
     s.local_34.cbClsExtra = 0;
     RegisterClassA(&s.local_34);
-    DAT_0057b3d0 = 0;
+    message_window = 0;
     s.local_34.hIcon = (HICON)GetClassLongA(link_window, -0xe);
     s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_WAIT);
     s.local_34.lpszMenuName = (LPCSTR)0x0;
@@ -74,7 +72,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
     s.local_34.hIcon = (HICON)GetClassLongA(link_window, -0xe);
     s.local_34.lpszMenuName = (LPCSTR)0x0;
-    s.local_34.lpszClassName = s_ChatClass_0071b9b0;
+    s.local_34.lpszClassName = chat_class_name;
     s.local_34.hbrBackground = GetStockObject(1);
     s.local_34.hInstance = instance;
     s.local_34.style = 0x1003;

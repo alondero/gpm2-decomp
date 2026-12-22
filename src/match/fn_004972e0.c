@@ -104,7 +104,7 @@ extern short player_team;
 extern int main_window;
 extern int app_instance;
 extern short track_number;
-extern short _DAT_0064604c;
+extern short lap_record_broken;
 unsigned char * driver_name(int driver);
 int setup_becomes_known(int team, int seat);
 int update_race_panel(unsigned int mask, unsigned int now);
@@ -593,7 +593,7 @@ lap_valid_done:
                     (int)cars[car].best_seconds,
                     (int)cars[car].best_fraction);
             }
-            _DAT_0064604c = 1;
+            lap_record_broken = 1;
             if (network_mode != 0) {
                 LoadStringA(app_instance, 0x23ad, &text_buffer, 0xff);
                 slot10_2 = &text_buffer;

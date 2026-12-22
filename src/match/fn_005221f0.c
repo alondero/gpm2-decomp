@@ -3,21 +3,21 @@
 
 #include "car.h"
 
-extern short DAT_00645ddc;
+extern short follow_colour;
 extern unsigned char *track_picture;
 
 char car_is_on_track(int car)
 {
     char ok;
     ok = 1;
-    DAT_00645ddc = track_picture[((cars[car].y + 3) * 640) +
+    follow_colour = track_picture[((cars[car].y + 3) * 640) +
         (cars[car].x - -3)];
-    if (DAT_00645ddc < 0x60 || DAT_00645ddc > 0x75) {
+    if (follow_colour < 0x60 || follow_colour > 0x75) {
         ok = 0;
     }
-    DAT_00645ddc = track_picture[((cars[car].y - 3) * 640) +
+    follow_colour = track_picture[((cars[car].y - 3) * 640) +
         (cars[car].x - 3)];
-    if (DAT_00645ddc < 0x60 || DAT_00645ddc > 0x75) {
+    if (follow_colour < 0x60 || follow_colour > 0x75) {
         ok = 0;
     }
     return ok;

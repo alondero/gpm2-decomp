@@ -8,14 +8,12 @@
 #include "control.h"
 #include "team.h"
 
-extern int DAT_00680408;
+extern int staff_time_line;
 extern int panel_y;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char s__d____00717af0[];
-extern char s__d____00717af8[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int shade_area(int x, int y, int width, int height, int shade);
@@ -34,12 +32,12 @@ void draw_staff_time_panel(void)
     int text_7;
 
     shade_area(0xad, 0x52, 0x126, 0x23, 0x600);
-    if (DAT_00680408 == 0) {
+    if (staff_time_line == 0) {
         LoadStringA(app_instance, 0x26cb, &text_buffer, 0xff);
         the_text = (int)&text_buffer;
         i = draw_panel_text(the_text, 0x14, 0x1e, 0, 0xdc);
     }
-    else if (DAT_00680408 == 1) {
+    else if (staff_time_line == 1) {
         LoadStringA(app_instance, 0x2776, &text_buffer, 0xff);
         text_2 = (int)&text_buffer;
         i = draw_panel_text(text_2, 0x14, 0x1e, 0, 0xdc);
@@ -50,8 +48,8 @@ void draw_staff_time_panel(void)
         i = draw_panel_text(text_4, 0x14, 0x1e, 0, 0xdc);
     }
     text_colour = 0xb;
-    sprintf(this_text, s__d____00717af0,
-        100 - teams[player_team].line_share[DAT_00680408].overall);
+    sprintf(this_text, "%d %%",
+        100 - teams[player_team].line_share[staff_time_line].overall);
     i = draw_text(this_text, i, panel_y + 0x1e, 0);
     text_colour = -0x24;
     LoadStringA(app_instance, 0x2231, &text_buffer, 0xff);
@@ -61,13 +59,13 @@ void draw_staff_time_panel(void)
     text_6 = (int)&text_buffer;
     i = draw_panel_text(text_6, 0x14, 0x2e, 0, (int)text_colour);
     text_colour = 0xb;
-    sprintf(this_text, s__d____00717af8,
-        (int)teams[player_team].line_share[DAT_00680408].overall);
+    sprintf(this_text, "%d %%",
+        (int)teams[player_team].line_share[staff_time_line].overall);
     i = draw_text(this_text, i, panel_y + 0x2e, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x2233, &text_buffer, 0xff);
     text_7 = (int)&text_buffer;
     i = draw_text(text_7, i, panel_y + 0x2e, 0);
     draw_bar(panel_controls[1].left, panel_controls[1].top, 0x66, 0x14,
-        100 - teams[player_team].line_share[DAT_00680408].overall, 100, 4);
+        100 - teams[player_team].line_share[staff_time_line].overall, 100, 4);
 }

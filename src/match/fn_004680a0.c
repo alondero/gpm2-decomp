@@ -14,8 +14,6 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
-extern char DAT_00717b40[];
-extern char DAT_00717b44[];
 extern int draw_text();
 extern int draw_line();
 extern int text_width();
@@ -431,7 +429,7 @@ void draw_drivers_report_page(void)
                         LoadStringA(app_instance, _f.count + 0x3ba0, (int)text_buffer, 0xff);
                         _f.format_2 = (int)text_buffer;
                         sprintf((int)&_f.text_42, _f.format_2, (int)_f.local_26c, (int)_f.local_244, (int)_f.local_21c, (int)_f.local_1f4);
-                        strcat((int)&_f.text_42, (int)DAT_00717b40);
+                        strcat((int)&_f.text_42, "~");
                     }
                     else {
                         _f.text_42 = 0;
@@ -441,7 +439,7 @@ void draw_drivers_report_page(void)
                         _f.format = (int)text_buffer;
                         sprintf(strchr((int)&_f.text_42, 0), _f.format, (int)_f.local_1a4, (int)_f.local_17c, (int)_f.local_154, (int)_f.local_12c);
                         if (_f.count == 0) {
-                            strcat((int)&_f.text_42, (int)DAT_00717b44);
+                            strcat((int)&_f.text_42, "~");
                         }
                     }
                     if (weather_now >= 2) {

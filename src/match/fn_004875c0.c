@@ -10,12 +10,12 @@ extern int network_player;
 extern unsigned int network_mode;
 extern unsigned int race_clock_stopped;
 extern short first_finisher;
-extern unsigned int DAT_0065123c;
-extern char DAT_0066d254;
+extern unsigned int next_commentary_place;
+extern char baton_idle_steps;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char session_started;
-extern unsigned int _DAT_0066d3b8;
+extern unsigned int race_clock_needs_start;
 int start_page_timer(unsigned int callback, unsigned int rate);
 int draw_race_buttons(unsigned int param_1, int redraw);
 int race_timer(void);
@@ -26,7 +26,7 @@ int return_stalled_car(void);
 
 void start_race_clock(void)
 {
-    _DAT_0066d3b8 = 0;
+    race_clock_needs_start = 0;
     race_clock_stopped = 1;
     if (((&network_mode)[0] != 0) && (network_player != 0)) {
     }
@@ -37,17 +37,17 @@ void start_race_clock(void)
                 return_stalled_car();
                 stall_cars();
                 first_finisher = 0xffff;
-                DAT_0065123c = 0;
+                next_commentary_place = 0;
             }
         }
         if ((session_type == 4) && ((&session_started)[0] == 0)) {
-            DAT_0065123c = 0;
+            next_commentary_place = 0;
             stall_cars();
         }
         if ((session_type == 2) && (session_started == 0)) {
-            DAT_0065123c = 0;
+            next_commentary_place = 0;
         }
-        DAT_0066d254 = 0;
+        baton_idle_steps = 0;
     }
     set_session_started(1);
     race_flags = race_flags | 0x100;

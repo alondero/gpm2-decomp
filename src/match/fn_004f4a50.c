@@ -4,11 +4,10 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_005b0204;
+extern unsigned int window_place_count;
 extern unsigned int class_instance;
 extern unsigned int _DAT_005b01fc;
-extern char s_APPICON_0071b348[];
-extern char s_ChildClass_0071b330[];
+extern char child_class_name[];
 LRESULT child_window_message();
 
 void register_window_class(void)
@@ -16,9 +15,9 @@ void register_window_class(void)
     WNDCLASSA local_2c;
 
     local_2c.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
-    local_2c.hIcon = LoadIconA(class_instance, s_APPICON_0071b348);
+    local_2c.hIcon = LoadIconA(class_instance, "APPICON");
     local_2c.lpszMenuName = (LPCSTR)0x0;
-    local_2c.lpszClassName = s_ChildClass_0071b330;
+    local_2c.lpszClassName = child_class_name;
     local_2c.hbrBackground = (HBRUSH)0x6;
     local_2c.hInstance = class_instance;
     local_2c.style = 0x1003;
@@ -27,5 +26,5 @@ void register_window_class(void)
     local_2c.cbClsExtra = 0;
     RegisterClassA(&local_2c);
     _DAT_005b01fc = 0;
-    DAT_005b0204 = 0;
+    window_place_count = 0;
 }

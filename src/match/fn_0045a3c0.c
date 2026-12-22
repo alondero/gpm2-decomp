@@ -7,7 +7,7 @@
 #include "team.h"
 
 extern unsigned int kept_choice;
-extern unsigned int DAT_006909e0;
+extern unsigned int marked_part;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
@@ -17,7 +17,7 @@ extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
-extern int DAT_007176c8[];
+extern int part_shelf_y[];
 extern unsigned char *component_names;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
@@ -50,19 +50,19 @@ void show_part_shelf_panel(void)
     LoadStringA(app_instance, 0x1ef3, &text_buffer, 0xff);
     frame.label = (int)&text_buffer;
     add_panel_control(0, frame.label, 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
-    DAT_006909e0 = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
+    marked_part = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
     for (frame.scan = 0; frame.scan < 0x10; frame.scan++) {
-        if ((unsigned char)(&DAT_0069f16c)[page_choice_3 * 0x10 + page_choice_1 * 0xe78 + frame.scan] == DAT_006909e0) {
+        if ((unsigned char)(&DAT_0069f16c)[page_choice_3 * 0x10 + page_choice_1 * 0xe78 + frame.scan] == marked_part) {
             break;
         }
     }
-    DAT_006909e0 = frame.scan;
+    marked_part = frame.scan;
     for (; frame.second < 0x10; frame.second = frame.second + 1) {
         if ((parts[page_choice_3 * 0x10 + frame.second].cost >= 0) &&
             (teams[player_team].part_owned[page_choice_3][frame.second] != 16)) {
             add_panel_drag_hotspot(teams[player_team].part_owned[page_choice_3][frame.second],
                 ((frame.second & 3) * 0x45 + 0xb6) - panel_x,
-                DAT_007176c8[frame.second >> 2] - panel_y, 0x42, 0x44);
+                part_shelf_y[frame.second >> 2] - panel_y, 0x42, 0x44);
         }
         else {
         }

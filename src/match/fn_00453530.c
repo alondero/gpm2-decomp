@@ -14,8 +14,6 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int page_subject;
 extern int app_instance;
-extern unsigned char DAT_00717674;
-extern unsigned char DAT_00717678;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 char * trim_name(char *name, char *trimmed);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
@@ -52,9 +50,9 @@ void draw_engine_terms_panel(void)
         sprintf(text, format_2, (unsigned int)currency_glyph);
         x = draw_panel_text(text, 0x14, 0x4b, 0, 0xdc);
         text_colour = 0xb;
-        x = draw_money(&DAT_00717674, engines[page_subject].price, x,
+        x = draw_money("", engines[page_subject].price, x,
             panel_y + 0x4b, 0);
-        draw_panel_text(&DAT_00717678, x, 0x4b, 0, 0xdc);
+        draw_panel_text(".", x, 0x4b, 0, 0xdc);
         LoadStringA(app_instance, 0x2226, &text_buffer, 0xff);
         text_8 = (int)&text_buffer;
         draw_panel_text(text_8, 0x14, 0x6e, 0, 0xdc);

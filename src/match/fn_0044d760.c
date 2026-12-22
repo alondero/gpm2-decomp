@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x0044d760.
 
 extern int network_mode;
-extern int DAT_006973d4;
+extern int old_message_box_proc;
 extern int main_window;
-extern int DAT_00715000;
+extern int open_message_box;
 extern int show_message_box();
 extern int show_message_window();
 __declspec(dllimport) int __stdcall PostMessageA(int, int, int, int);
@@ -19,10 +19,10 @@ int show_message(int handle, int text, int title, int flags)
 {
     int lparam;
 
-    if (DAT_00715000 != 0) {
-        SetWindowLongA(DAT_00715000, -4, DAT_006973d4);
-        SendMessageA(DAT_00715000, 0x112, 0xf060, 0);
-        DAT_00715000 = 0;
+    if (open_message_box != 0) {
+        SetWindowLongA(open_message_box, -4, old_message_box_proc);
+        SendMessageA(open_message_box, 0x112, 0xf060, 0);
+        open_message_box = 0;
     }
     if (network_mode != 0 && ((unsigned short)flags & 0xf) == 0) {
         lparam = malloc(strlen(title) + strlen(text) + 2);

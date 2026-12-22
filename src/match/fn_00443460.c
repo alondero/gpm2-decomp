@@ -6,7 +6,7 @@
 
 extern int setup_is_for_testing;
 extern short page_context;
-extern int DAT_0066d1a4;
+extern int circuit_choice_from_setup;
 extern unsigned char chosen_circuit;
 extern char chosen_country;
 extern int page_choice_1;
@@ -93,7 +93,7 @@ void choose_circuit_page_action(void)
             }
         }
         else {
-            if (DAT_0066d1a4 == 1) {
+            if (circuit_choice_from_setup == 1) {
                 page_context = 0;
                 setup_is_for_testing = 0;
                 load_car_setup_page();

@@ -4,7 +4,7 @@
 extern unsigned char DAT_0069c880;
 extern unsigned char DAT_006b9558;
 extern unsigned char toolbar_choices;
-extern unsigned char DAT_006ba681;
+extern unsigned char toolbar_choice_is_on;
 extern unsigned char icons_on_toolbar;
 
 void list_toolbar_icons(void)
@@ -20,7 +20,7 @@ void list_toolbar_icons(void)
     for (j = 0; (int)j < 10; j = j + 1) {
         if (*(unsigned short *)(&DAT_0069c880 + j * 4) != 0xfa) {
             (&toolbar_choices)[this_count * 2] = (&DAT_0069c880)[j * 4];
-            (&DAT_006ba681)[this_count * 2] = 1;
+            (&toolbar_choice_is_on)[this_count * 2] = 1;
             this_count = this_count + 1;
             icons_on_toolbar++;
         }
@@ -39,7 +39,7 @@ void list_toolbar_icons(void)
     }
     for (j = 0; (int)j < (int)(unsigned int)DAT_006b9558; j = j + 1) {
         (&toolbar_choices)[this_count * 2] = the_auStack[j];
-        (&DAT_006ba681)[this_count * 2] = 0;
+        (&toolbar_choice_is_on)[this_count * 2] = 0;
         this_count = this_count + 1;
     }
 }

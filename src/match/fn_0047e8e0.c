@@ -1,20 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047e8e0.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern int page_choice_1;
 extern int sponsor_order;
 extern unsigned int control_count;
-extern char DAT_007186e0;
-extern char DAT_007186e4;
-extern char DAT_007186e8;
-extern char DAT_007186ec;
-extern char DAT_007186f0;
-extern char DAT_007186f4;
-extern char DAT_007186f8;
-extern char DAT_007186fc;
-extern char DAT_00718700;
-extern char DAT_00718704;
-extern char DAT_00718708;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -53,27 +52,27 @@ void show_sponsors_time_page(void)
     local_5c[0x13] = 0x70;
     the_count = 0;
     open_page(draw_sponsors_time_page, sponsors_time_page_action, ignore_key);
-    add_control(0, &DAT_007186e0, 0x23a, 0xd1, 2, 0, 1, 0xb, 0);
-    add_control(0, &DAT_007186e4, 0x23a, 0x103, 2, 0, 1, 7, 0);
-    add_control(0, &DAT_007186e8, 0x23a, 0x135, 2, 0, 1, 5, 0);
-    add_control(0, &DAT_007186ec, 0x23a, 0x167, 2, 0, 1, 9, 0);
-    add_control(0, &DAT_007186f0, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    add_control(0, &DAT_007186f4, 500, 0x199, 2, 0x4027, 1, 0xd, 0);
+    add_control(0, "", 0x23a, 0xd1, 2, 0, 1, 0xb, 0);
+    add_control(0, "", 0x23a, 0x103, 2, 0, 1, 7, 0);
+    add_control(0, "", 0x23a, 0x135, 2, 0, 1, 5, 0);
+    add_control(0, "", 0x23a, 0x167, 2, 0, 1, 9, 0);
+    add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(0, "", 500, 0x199, 2, 0x4027, 1, 0xd, 0);
     if (page_choice_1 + 10 >= 0x1a) {
         dim_control(control_count - 1, 0);
     }
-    add_control(0, &DAT_007186f8, 0x1ae, 0x199, 2, 0x4025, 1, 0xf, 0);
+    add_control(0, "", 0x1ae, 0x199, 2, 0x4025, 1, 0xf, 0);
     if (page_choice_1 - 10 < 0) {
         dim_control(control_count - 1, 0);
     }
-    add_control(0, &DAT_007186fc, 0x113, 0x48, 0, 0x3d, 0, 0, 8);
-    add_control(0, &DAT_00718700, 0xff, 0x48, 0, 0x2d, 0, 0, 0x10);
+    add_control(0, "", 0x113, 0x48, 0, 0x3d, 0, 0, 8);
+    add_control(0, "", 0xff, 0x48, 0, 0x2d, 0, 0, 0x10);
     for (i = 0; (i < 10 && (page_choice_1 + i < 0x1a)); i = i + 1) {
         local_5c[0x14] = 0xd2;
         local_5c[0x15] = the_count * 0x14 + 0x9b;
-        add_control((&sponsor_order)[i], &DAT_00718704, 0xdc + local_5c[0x14], local_5c[0x15] - 2, 0,
+        add_control((&sponsor_order)[i], "", 0xdc + local_5c[0x14], local_5c[0x15] - 2, 0,
             local_5c[the_count * 2], 0, 0, 8);
-        add_control((&sponsor_order)[i], &DAT_00718708, local_5c[0x14] + 200, local_5c[0x15] - 2, 0,
+        add_control((&sponsor_order)[i], "", local_5c[0x14] + 200, local_5c[0x15] - 2, 0,
             local_5c[the_count * 2 + 1], 0, 0, 0x10);
         add_press_hotspot((&sponsor_order)[i], local_5c[0x14] + 0x46, local_5c[0x15], 0x82, 0x10);
         the_count = the_count + 1;

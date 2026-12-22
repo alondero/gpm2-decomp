@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern char DAT_0069c8c8[];
+extern char chosen_engine[];
 extern int page_choice_1;
 extern char text_buffer[];
 extern char title_buffer[];
@@ -29,21 +29,21 @@ void choose_engine_panel_action(void)
     other_engine_2 = teams[page_choice_1].engine;
     switch (panel_control) {
     case 0:
-        if (count_engine_teams(*(int *)DAT_0069c8c8) >= 5 && other_engine_2 != *(int *)DAT_0069c8c8) {
+        if (count_engine_teams(*(int *)chosen_engine) >= 5 && other_engine_2 != *(int *)chosen_engine) {
             LoadStringA(app_instance, 0x1217, (int)title_buffer, 0xff);
             title_9 = (int)title_buffer;
             LoadStringA(app_instance, 0x1216, (int)text_buffer, 0xff);
             text_4 = (int)text_buffer;
             if (show_message(main_window, text_4, title_9, 0x34) == 6) {
-                *(int *)DAT_0069c8c8 = teams[page_choice_1].engine;
+                *(int *)chosen_engine = teams[page_choice_1].engine;
                 show_panel(0);
                 return;
             }
         }
         else {
             local_c = -1;
-            if (other_engine_2 != *(int *)DAT_0069c8c8) {
-                teams[page_choice_1].engine = *(char *)DAT_0069c8c8;
+            if (other_engine_2 != *(int *)chosen_engine) {
+                teams[page_choice_1].engine = *(char *)chosen_engine;
             }
         }
     case 1:
@@ -51,11 +51,11 @@ void choose_engine_panel_action(void)
         return_to_teams_panel();
         return;
     default:
-        engine_index = *(int *)DAT_0069c8c8;
-        *(int *)DAT_0069c8c8 = panel_control - 2;
-        if (engine_index != *(int *)DAT_0069c8c8) {
+        engine_index = *(int *)chosen_engine;
+        *(int *)chosen_engine = panel_control - 2;
+        if (engine_index != *(int *)chosen_engine) {
             draw_choose_engine_row(engine_index, 1);
-            draw_choose_engine_row(*(int *)DAT_0069c8c8, 1);
+            draw_choose_engine_row(*(int *)chosen_engine, 1);
         }
         return;
     }

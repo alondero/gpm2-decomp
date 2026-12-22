@@ -7,9 +7,6 @@ extern int editor_left_position;
 extern int editor_right_position;
 extern char car_pictures;
 extern char small_pictures;
-extern char s_L_pos____d_0071c470[];
-extern char s_R_pos____d_0071c47c[];
-extern char s_Total____d_0071c488[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -34,11 +31,11 @@ void draw_editor_positions(int redraw)
         ;
     draw_picture(course.points[editor_right_position].field_0a != 0, 100, 0x91, 0x14, 0x14, &small_pictures)
         ;
-    sprintf(text, s_L_pos____d_0071c470, editor_left_position);
+    sprintf(text, "L pos = %d", editor_left_position);
     draw_text(text, 0x14, 0xa7, 0);
-    sprintf(text, s_R_pos____d_0071c47c, editor_right_position);
+    sprintf(text, "R pos = %d", editor_right_position);
     draw_text(text, 0x78, 0xa7, 0);
-    sprintf(text, s_Total____d_0071c488, (int)course.point_count);
+    sprintf(text, "Total = %d", (int)course.point_count);
     draw_text(text, 0xdc, 0xa7, 0);
     if (redraw != 0) {
         show_area(0x14, 0x73, 200, 100);

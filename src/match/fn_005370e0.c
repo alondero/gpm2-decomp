@@ -1,31 +1,32 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005370e0.
 
+extern char app_title[];
 extern char DAT_00536360[];
 extern int connection_window;
-extern int DAT_00542554;
-extern char DAT_005425c0[];
+extern int master_answered;
+extern char master_name_length[];
 extern int dde_instance_handle;
 extern int dde_waiting;
-extern int DAT_005498bc;
+extern int master_name_dialog;
 extern int dde_request;
 extern int team_names_used_string;
-extern char DAT_0054b850[];
+extern char master_name_title[];
 extern char DAT_0054b95f[];
-extern char DAT_0054b960[];
-extern int DAT_0054b980;
+extern char master_computer_name[];
+extern int join_dialog_proc;
 extern int teams_topic;
 extern char computer_name[];
 extern int joiner_string;
 extern char dde_dialog_result;
 extern int packet_topic;
 extern int test_connection_string;
-extern char DAT_0054cf80[];
+extern char kept_cursor[];
 extern int here_we_go_topic;
 extern char link_choice[];
 extern char text_buffer[];
 extern int app_instance;
-extern int DAT_0071c8d8;
+extern int dde_role;
 extern int dde_conversation;
 extern int centre_window();
 extern int connect_dde();
@@ -61,53 +62,53 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
     switch (param_2) {
     case 0x110:
         centre_window(handle, connection_window);
-        DAT_005498bc = handle;
+        master_name_dialog = handle;
         dde_request = 7;
-        SetWindowTextA(handle, "Grand Prix Manager 2");
+        SetWindowTextA(handle, app_title);
         SetWindowTextA(GetDlgItem(handle, 0x3f0), (int)(link_choice + 0xfc));
         SetFocus(GetDlgItem(handle, 0x3f0));
         return 0;
     case 0x111:
         switch (param_3) {
         case 1:
-            *(int *)DAT_005425c0 = SendDlgItemMessageA(handle, 0x3f0, 0xe, 0, 0) + 1;
-            SendDlgItemMessageA(handle, 0x3f0, 0xd, *(unsigned short *)DAT_005425c0, (int)DAT_0054b960);
-            *(char *)(DAT_0054b95f + *(int *)DAT_005425c0) = 0;
-            if (*(char *)DAT_0054b960 == 0) {
+            *(int *)master_name_length = SendDlgItemMessageA(handle, 0x3f0, 0xe, 0, 0) + 1;
+            SendDlgItemMessageA(handle, 0x3f0, 0xd, *(unsigned short *)master_name_length, (int)master_computer_name);
+            *(char *)(DAT_0054b95f + *(int *)master_name_length) = 0;
+            if (*(char *)master_computer_name == 0) {
                 LoadStringA(app_instance, 0x3e96, (int)text_buffer, 0xff);
                 this_text = (int)text_buffer;
-                MessageBoxA(handle, this_text, "Grand Prix Manager 2", 0x2000);
+                MessageBoxA(handle, this_text, app_title, 0x2000);
                 break;
             }
-            dde_conversation = connect_dde((int)DAT_0054b960);
-            *(int *)DAT_0054cf80 = SetCursor(LoadCursorA(0, 0x7f02));
+            dde_conversation = connect_dde((int)master_computer_name);
+            *(int *)kept_cursor = SetCursor(LoadCursorA(0, 0x7f02));
             SetClassLongA(handle, -0xc, LoadCursorA(0, 0x7f02) & 0xffff);
             LoadStringA(app_instance, 0x3e97, (int)text_buffer, 0xff);
             format = (int)text_buffer;
-            sprintf((int)DAT_0054b850, format, (int)DAT_0054b960);
-            SetWindowTextA(handle, (int)DAT_0054b850);
+            sprintf((int)master_name_title, format, (int)master_computer_name);
+            SetWindowTextA(handle, (int)master_name_title);
             EnableWindow(GetDlgItem(handle, 1), 0);
             EnableWindow(GetDlgItem(handle, 2), 0);
             remove_window_menu(handle);
             dde_waiting = 1;
             DdeClientTransaction((int)computer_name, lstrlenA((int)computer_name) + 1, dde_conversation, test_connection_string, 1, 0x4090, -1, 0);
-            DAT_00542554 = wait_for_messages(0x4e20);
-            SetCursor(*(int *)DAT_0054cf80);
-            SetClassLongA(handle, -0xc, *(unsigned short *)DAT_0054cf80);
-            if (DAT_00542554 != 0) {
+            master_answered = wait_for_messages(0x4e20);
+            SetCursor(*(int *)kept_cursor);
+            SetClassLongA(handle, -0xc, *(unsigned short *)kept_cursor);
+            if (master_answered != 0) {
                 if (dde_conversation != 0) {
                     DdeDisconnect(dde_conversation);
                 }
                 LoadStringA(app_instance, 0x3e98, (int)text_buffer, 0xff);
                 this_format = (int)text_buffer;
-                sprintf((int)DAT_0054b850, this_format, (int)DAT_0054b960);
-                SetWindowTextA(handle, (int)DAT_0054b850);
+                sprintf((int)master_name_title, this_format, (int)master_computer_name);
+                SetWindowTextA(handle, (int)master_name_title);
                 add_window_menu(handle);
                 EnableWindow(GetDlgItem(handle, 1), 1);
                 EnableWindow(GetDlgItem(handle, 2), 1);
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
                 the_text = (int)text_buffer;
-                MessageBoxA(handle, the_text, "Grand Prix Manager 2", 0);
+                MessageBoxA(handle, the_text, app_title, 0);
                 break;
             }
             else {
@@ -116,10 +117,10 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
                 EnableWindow(GetDlgItem(handle, 2), 1);
                 LoadStringA(app_instance, 0x3e9a, (int)text_buffer, 0xff);
                 format_2 = (int)text_buffer;
-                sprintf((int)DAT_0054b850, format_2, (int)DAT_0054b960);
-                SetWindowTextA(handle, (int)DAT_0054b850);
-                strcpy((int)(link_choice + 0xfc), (int)DAT_0054b960);
-                DAT_0071c8d8 = 3;
+                sprintf((int)master_name_title, format_2, (int)master_computer_name);
+                SetWindowTextA(handle, (int)master_name_title);
+                strcpy((int)(link_choice + 0xfc), (int)master_computer_name);
+                dde_role = 3;
                 dde_dialog_result = 1;
                 DdeClientTransaction((int)computer_name, lstrlenA((int)computer_name) + 1, dde_conversation, joiner_string, 1, 0x4090, -1, 0);
                 DdeClientTransaction(0, 0, dde_conversation, packet_topic, 1, 0x1038, -1, 0);
@@ -127,8 +128,8 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
                 DdeClientTransaction(0, 0, dde_conversation, here_we_go_topic, 1, 0x1038, -1, 0);
                 DdeClientTransaction(0, 0, dde_conversation, team_names_used_string, 1, 0x20b0, -1, 0);
                 EndDialog(handle, 0);
-                DAT_0054b980 = (int)DAT_00536360;
-                DialogBoxParamA(dde_instance_handle, 0x68, connection_window, DAT_0054b980, 0);
+                join_dialog_proc = (int)DAT_00536360;
+                DialogBoxParamA(dde_instance_handle, 0x68, connection_window, join_dialog_proc, 0);
             }
             return 0;
         case 2:

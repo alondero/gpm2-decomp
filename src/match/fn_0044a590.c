@@ -5,8 +5,8 @@
 #include <windows.h>
 #include "control.h"
 
-extern unsigned int DAT_0069743c;
-extern int DAT_00697450;
+extern unsigned int toolbar_menu_first_picture;
+extern int toolbar_menu_pictures;
 extern char menu_row;
 extern unsigned short menu_left;
 extern unsigned short menu_top;
@@ -14,7 +14,7 @@ extern unsigned char drop_down_menu;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int app_instance;
-extern unsigned char DAT_00716fd0;
+extern unsigned char toolbar_menu_strings;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int shade_area(int x, int y, int width, int height, int shade);
@@ -31,20 +31,20 @@ void draw_toolbar_menu_row(int row, int redraw)
     int this_picture;
     int the_copy;
 
-    the_string_id = *(int *)(&DAT_00716fd0 + (unsigned int)drop_down_menu * 4) + row;
+    the_string_id = *(int *)(&toolbar_menu_strings + (unsigned int)drop_down_menu * 4) + row;
     i = (unsigned int)menu_left + 1;
     j = (row * 0x10 + 0) + (unsigned int)menu_top + 1;
     the_width = (panel_controls[0].right - i) - 2;
     the_copy = j;
-    this_picture = row * 2 + DAT_0069743c;
+    this_picture = row * 2 + toolbar_menu_first_picture;
     if (menu_row != row) {
         shade_area(i, j, the_width, 0x10, 0x600);
-        draw_shadowed_picture(this_picture + 1, i, j, 0x10, 0x10, &DAT_00697450);
+        draw_shadowed_picture(this_picture + 1, i, j, 0x10, 0x10, &toolbar_menu_pictures);
         text_colour = 0xb;
     }
     else {
         fill_area(i, j, the_width, 0x10, 0xb);
-        draw_shadowed_picture(this_picture, i, j, 0x10, 0x10, &DAT_00697450);
+        draw_shadowed_picture(this_picture, i, j, 0x10, 0x10, &toolbar_menu_pictures);
         text_colour = 10;
     }
     LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);

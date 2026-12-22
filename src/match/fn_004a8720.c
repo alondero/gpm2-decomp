@@ -7,9 +7,9 @@
 #undef sprintf
 #include "track.h"
 
-extern void *DAT_0053e188;
+extern void *test_track_dialog_proc;
 extern short test_track;
-extern short DAT_0066d262;
+extern short grid_from_file;
 extern unsigned short race_flags;
 extern short season_tracks;
 extern short race_index;
@@ -17,13 +17,10 @@ extern char file_name_buffer;
 extern int main_window;
 extern int app_instance;
 extern int scratch_buffer;
-extern unsigned char DAT_0071505c;
+extern unsigned char developer_mode;
 extern short track_number;
-extern char DAT_00718c2c;
-extern char DAT_00718c30;
-extern unsigned short _DAT_006514ce;
-extern unsigned short _DAT_0066d3cc;
-extern char s_tracks_track_d_ttd_00718c18[];
+extern unsigned short car_speeds_shown;
+extern unsigned short default_car_data;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int __stdcall test_track_dialog();
 int sprintf();
@@ -36,17 +33,17 @@ void choose_track(void)
     else {
         track_number = (&season_tracks)[race_index] + 1;
     }
-    sprintf(&file_name_buffer, s_tracks_track_d_ttd_00718c18, (int)track_number);
+    sprintf(&file_name_buffer, "tracks\\track%d.ttd", (int)track_number);
     if (load_file(&file_name_buffer, scratch_buffer, 0) == 0) {
         track_number = 0x11;
     }
-    sprintf(&file_name_buffer, &DAT_00718c2c, (int)track_number);
-    _DAT_0066d3cc = 0;
-    DAT_0066d262 = 0;
-    _DAT_006514ce = 0;
-    if (DAT_0071505c != 0) {
-        DAT_0053e188 = (void *)test_track_dialog;
-        DialogBoxParamA(app_instance, &DAT_00718c30, main_window, DAT_0053e188, 0);
+    sprintf(&file_name_buffer, "%d", (int)track_number);
+    default_car_data = 0;
+    grid_from_file = 0;
+    car_speeds_shown = 0;
+    if (developer_mode != 0) {
+        test_track_dialog_proc = (void *)test_track_dialog;
+        DialogBoxParamA(app_instance, "RACE", main_window, test_track_dialog_proc, 0);
     }
     session_track = tracks[track_number - 1];
 }

@@ -9,15 +9,15 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
 extern unsigned char DAT_005beb9e;
 extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071a88c;
 extern unsigned char *sponsor_names;
 extern unsigned char *manager_names;
-extern unsigned char *PTR_s_Roger_Entwhistle_0071e588;
+extern unsigned char *sponsor_contact_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
 char * trim_name(char *name, char *trimmed);
@@ -57,16 +57,16 @@ void draw_sponsor_mail(int team)
     LoadStringA(app_instance, 0xbed, &text_buffer, 0xff);
     format_2 = (int)&text_buffer;
     sprintf(text_9, format_2,
-        prefixed_money_text(&DAT_0071a88c,
+        prefixed_money_text("",
         mail[team][page_choice_3].values[2]),
         (unsigned int)*(unsigned short *)(&DAT_005beb9e + page_choice_3 * 0x2a + team * 0xb7c));
     row_2 = row_2 + 0x10;
     draw_text(text_9, 0x78, row_2, 0);
     row_2 = row_2 + 0x10;
-    draw_coloured_panel_text((&PTR_s_Roger_Entwhistle_0071e588)
+    draw_coloured_panel_text((&sponsor_contact_names)
         [mail[team][page_choice_3].values[0]], 0x122, row_2 + 0x20, 0xb);
     text_colour = 0xb;
-    draw_text((&PTR_s_Roger_Entwhistle_0071e588)
+    draw_text((&sponsor_contact_names)
         [mail[team][page_choice_3].values[0]], 0x122,
         row_2 + 0x32, 0);
 }

@@ -6,9 +6,9 @@
 #include <windows.h>
 #undef sprintf
 
-extern int (*DAT_005b42f4)();
-extern unsigned char DAT_005bb142;
-extern unsigned int DAT_005bb148;
+extern int (*news_flash_finished_call)();
+extern unsigned char news_flash_story;
+extern unsigned int news_flash_amount;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -27,15 +27,15 @@ void news_flash_page_action(void)
     char *this_title;
 
     if (active_control == 1) {
-        if (DAT_005bb142 == ' ') {
+        if (news_flash_story == ' ') {
             LoadStringA(app_instance, 7999, &text_buffer, 0xff);
             this_format = &text_buffer;
-            sprintf(this_text, this_format, money_text(DAT_005bb148));
+            sprintf(this_text, this_format, money_text(news_flash_amount));
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
             this_title = &title_buffer;
             show_message(main_window, this_text, this_title, 0);
-            book_payment((int)player_team, 0x1b, DAT_005bb148);
+            book_payment((int)player_team, 0x1b, news_flash_amount);
         }
-        (*DAT_005b42f4)();
+        (*news_flash_finished_call)();
     }
 }

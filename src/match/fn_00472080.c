@@ -4,8 +4,6 @@
 extern short page_context;
 extern int page_choice_1;
 extern int active_control;
-extern char DAT_00717d58;
-extern char DAT_00717d5c;
 int advance_game(char key);
 int show_page(unsigned int flags);
 int set_up_control(int control, char *label, unsigned int key, int key_position, int picture, unsigned int flags);
@@ -32,10 +30,10 @@ void finance_page_action(void)
     case 2:
         page_choice_1 = 1 - page_choice_1;
         if (page_choice_1 != 0) {
-            set_up_control(2, &DAT_00717d58, 0x6f, 0, 3, 0, 0);
+            set_up_control(2, "", 0x6f, 0, 3, 0, 0);
         }
         else {
-            set_up_control(2, &DAT_00717d5c, 0x6f, 0, 5, 0, 0);
+            set_up_control(2, "", 0x6f, 0, 5, 0, 0);
         }
         show_page(0);
         break;

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a530.
 
+extern char app_title[];
 extern int packet_count;
 extern unsigned char text_buffer[];
 extern int app_instance;
@@ -27,22 +28,22 @@ void link_failed(char reason)
     case 2:
         LoadStringA(app_instance, 0x3b64, (char *)text_buffer, 0xff);
         this_second = (int)text_buffer;
-        show_message(main_window, this_second, (int)"Grand Prix Manager 2", 0);
+        show_message(main_window, this_second, app_title, 0);
         break;
     case 1:
         LoadStringA(app_instance, 0x3b65, (char *)text_buffer, 0xff);
         the_first = (int)text_buffer;
-        show_message(main_window, the_first, (int)"Grand Prix Manager 2", 0);
+        show_message(main_window, the_first, app_title, 0);
         break;
     case 3:
         LoadStringA(app_instance, 0x3b66, (char *)text_buffer, 0xff);
         the_third = (int)text_buffer;
-        show_message(main_window, the_third, (int)"Grand Prix Manager 2", 0);
+        show_message(main_window, the_third, app_title, 0);
         break;
     default:
         LoadStringA(app_instance, 0x3b60, (char *)text_buffer, 0xff);
         this_fallback = (int)text_buffer;
-        show_message(main_window, this_fallback, (int)"Grand Prix Manager 2", 0);
+        show_message(main_window, this_fallback, app_title, 0);
         break;
     }
     show_career_options_page();

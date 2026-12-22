@@ -3,10 +3,11 @@
 
 #include "team.h"
 
+extern char last_custom_file_name[];
+extern char last_file_name[];
 extern unsigned char session_type;
 extern int page_choice_2;
 extern short player_team;
-extern char DAT_00719158[];
 extern int write_game();
 extern int write_link_game();
 extern int FUN_004b00d0();
@@ -26,7 +27,7 @@ int write_save_file(int name, int mode, int param_3)
     int local_6;
     int this_file;
 
-    *(struct block_63 *)local_40 = *(struct block_63 *)DAT_00719158;
+    *(struct block_63 *)local_40 = *(struct block_63 *)"GPM: Written by Steven Goodwin - (C) 1995 Edcom Ltd/Microprose";
     this_file = _lcreat(name, 0);
     if (this_file == -1) {
         return 1;
@@ -41,14 +42,14 @@ int write_save_file(int name, int mode, int param_3)
                 local_6 = FUN_004b00d0(this_file);
             }
             if (param_3 != 0) {
-                strcpy("none", name);
+                strcpy(last_file_name, name);
             }
         }
         else {
             if (mode == 2) {
                 local_6 = write_game(this_file);
                 if (param_3 != 0) {
-                    strcpy("*.gcf", name);
+                    strcpy(last_custom_file_name, name);
                 }
             }
             else {
@@ -60,7 +61,7 @@ int write_save_file(int name, int mode, int param_3)
                         local_6 = 0;
                         if (write_link_game(this_file) != 0 && FUN_004b00d0(this_file) != 0 && write_race_state(this_file) != 0) {
                             if (param_3 != 0) {
-                                strcpy("none", name);
+                                strcpy(last_file_name, name);
                             }
                             local_6 = 1;
                         }

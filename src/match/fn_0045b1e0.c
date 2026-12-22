@@ -19,8 +19,7 @@ extern short player_team;
 extern char text_colour;
 extern int panel_x;
 extern int app_instance;
-extern char DAT_00717998;
-extern unsigned char s_str_00718770[];
+extern unsigned char fuel_tank_percentages[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int fill_area(int x, int y, int width, int height, int colour);
@@ -74,13 +73,13 @@ void draw_part_shelf_message(unsigned int param_1)
                 draw_text(format1_2, panel_x + 0x82, the_width, 0);
             }
             else {
-                draw_money(&DAT_00717998, val_j, panel_x + 0x82, the_width, 0);
+                draw_money("", val_j, panel_x + 0x82, the_width, 0);
             }
             score_a = (int)parts[page_choice_3 * 0x10 + param_1].score;
             if (page_choice_3 == 10) {
                 LoadStringA(app_instance, 0x26cd, &text_buffer, 0xff);
                 format2_2 = &text_buffer;
-                sprintf(text_2, format2_2, percentage_of_race((unsigned char)s_str_00718770[param_1]), score_a);
+                sprintf(text_2, format2_2, percentage_of_race((unsigned char)fuel_tank_percentages[param_1]), score_a);
             }
             else {
                 LoadStringA(app_instance, 0x1ae1, &text_buffer, 0xff);

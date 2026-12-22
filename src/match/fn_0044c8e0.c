@@ -47,16 +47,11 @@ typedef int code();
 #define NAN(x) 0
 #define halt_baddata() 0
 
-extern unsigned char DAT_00000067;
 extern unsigned int link_window;
 extern unsigned int link_instance;
 extern unsigned char players_ready;
 extern unsigned char game_folder;
-extern unsigned char DAT_007174a8;
-extern unsigned int _DAT_00589fd4;
-extern char s__s_SaveGame_Net_007174ac[];
-extern char s_sending_FILE_007174e0[];
-extern char s_sending_SM_MSG_LOADED_GAME_START_007174bc[];
+extern unsigned int waiting_for_link_players;
 int FUN_00402aa0(void);
 int show_main_page(void);
 undefined4 waiting_players_dialog();
@@ -81,16 +76,16 @@ void wait_for_link_players(void)
   if (data == 1) {
   }
   else if (data == 2) {
-    save_or_load(8,&DAT_007174a8);
+    save_or_load(8,"");
   }
   if (data != 0) {
-    sprintf(name,s__s_SaveGame_Net_007174ac,&game_folder);
+    sprintf(name,"%s\\SaveGame.Net",&game_folder);
     save_or_load(1,name);
     players_ready = 0;
-    _DAT_00589fd4 = 1;
-    no_action(s_sending_SM_MSG_LOADED_GAME_START_007174bc);
+    waiting_for_link_players = 1;
+    no_action("sending SM_MSG_LOADED_GAME_START");
     send_packet(0x82,0,0xfc,0,&data,1);
-    no_action(s_sending_FILE_007174e0);
+    no_action("sending FILE");
     if (data == 1) {
       show_main_page();
     }

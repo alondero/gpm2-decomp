@@ -1,18 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00535420.
 
-extern int DAT_0071c804;
-extern int DAT_0071c808;
+extern int dde_timer_proc;
+extern int dde_timer_id;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
 void FUN_00535420()
 {
-    if (DAT_0071c804 != 0) {
+    if (dde_timer_proc != 0) {
     }
-    DAT_0071c804 = 0;
-    if (DAT_0071c808 != 0) {
-        if (KillTimer(0, DAT_0071c808) != 0) {
-            DAT_0071c808 = 0;
+    dde_timer_proc = 0;
+    if (dde_timer_id != 0) {
+        if (KillTimer(0, dde_timer_id) != 0) {
+            dde_timer_id = 0;
         }
     }
 }

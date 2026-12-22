@@ -4,7 +4,6 @@
 extern unsigned char text_buffer[];
 extern int main_window;
 extern int app_instance;
-extern int DAT_0071c338;
 __declspec(dllimport) int __stdcall GetSystemMenu(int handle, int revert);
 __declspec(dllimport) int __stdcall InsertMenuA(int menu, int position, int flags, int id, int value);
 __declspec(dllimport) int __stdcall LoadMenuA(int instance, int name);
@@ -20,7 +19,7 @@ void add_system_menu(void)
 
     menu_8 = GetSystemMenu(main_window, 1);
     menu_8 = GetSystemMenu(main_window, 0);
-    InsertMenuA(menu_8, 6, 0xc00, 0, (int)&DAT_0071c338);
+    InsertMenuA(menu_8, 6, 0xc00, 0, "");
     mm = LoadMenuA(app_instance, 0x84);
     LoadStringA(app_instance, 0x2524, (char *)text_buffer, 0xff);
     this_text = (int)text_buffer;

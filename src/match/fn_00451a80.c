@@ -18,8 +18,6 @@ extern char text_colour;
 extern int page_subject;
 extern int app_instance;
 extern unsigned char *rating_bars;
-extern char s________0071764c[];
-extern char s_compicon_edy_00717654[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -70,14 +68,14 @@ void draw_engine_details(int redraw)
         }
     }
     if (this_count == 0) {
-        redraw_text(s________0071764c, 0x11d, 0x69, 100, 0);
+        redraw_text(" ------", 0x11d, 0x69, 100, 0);
     }
     draw_text((&rating_bars)[(char)engines[page_subject].quality], 0xfa, 0xb9, 0)
         ;
     coord_9 = 0xaa;
     trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, filename_6);
     if (0 <= page_choice_2) {
-        load_file_block(s_compicon_edy_00717654, bitmap_3, 0x400,
+        load_file_block("compicon.edy", bitmap_3, 0x400,
             teams[page_choice_2].logo);
         if (teams[page_choice_2].control != 2) {
             text_colour = 10;

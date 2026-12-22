@@ -2,12 +2,6 @@
 // Oracle function at virtual address 0x004b79b0.
 
 extern unsigned char commentary_text;
-extern unsigned char DAT_00719760;
-extern unsigned char DAT_00719768;
-extern unsigned char DAT_0071976c;
-extern unsigned char DAT_00719770;
-extern unsigned char DAT_00719774;
-extern char s__wav__00719778[];
 int _itoa();
 int strcat();
 int strcpy();
@@ -17,28 +11,28 @@ void add_race_sound(int number_2, char append, char variant)
     char the_number[12];
     char the_text[20];
 
-    strcpy(the_text, &DAT_00719760);
+    strcpy(the_text, "race");
     if (0 < number_2) {
         _itoa(number_2, the_number, 10);
         strcat(the_text, the_number);
     }
     switch(variant) {
     case 1:
-        strcat(the_text, &DAT_00719768);
+        strcat(the_text, "a");
         break;
     case 2:
-        strcat(the_text, &DAT_0071976c);
+        strcat(the_text, "b");
         break;
     case 3:
-        strcat(the_text, &DAT_00719770);
+        strcat(the_text, "c");
         break;
     case 4:
-        strcat(the_text, &DAT_00719774);
+        strcat(the_text, "d");
         break;
     default:
         break;
     }
-    strcat(the_text, s__wav__00719778);
+    strcat(the_text, ".wav!");
     if (append == 0) {
         strcpy(&commentary_text, the_text);
     }

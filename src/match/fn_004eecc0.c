@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef strcpy
 
-extern unsigned char DAT_005b0230;
+extern unsigned char credits_line;
 extern unsigned short roll_y;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
@@ -24,7 +24,7 @@ void FUN_004eecc0(void)
     char text_9 [100];
 
     this_y = (unsigned int)roll_y;
-    jj = (unsigned int)DAT_005b0230;
+    jj = (unsigned int)credits_line;
     while ((this_y < 0x168) && (jj < 0x6a)) {
         LoadStringA(app_instance, jj + 5000, &text_buffer, 0xff);
         text = (int)&text_buffer;
@@ -37,10 +37,10 @@ void FUN_004eecc0(void)
     roll_y = roll_y - 4;
     if (roll_y < 0x28) {
         roll_y = roll_y + 0x23;
-        (DAT_005b0230)++;
-        if (DAT_005b0230 == 0x6a) {
+        (credits_line)++;
+        if (credits_line == 0x6a) {
             roll_y = 0x168;
-            DAT_005b0230 = 0;
+            credits_line = 0;
         }
     }
     show_area(0, 0, 0x280, 0x1cc);

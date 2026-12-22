@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_005c9495;
+extern unsigned char edited_driver;
 int read_driver_fields(HWND dialog, int index);
 int fill_driver_fields(HWND dialog, int index);
 
@@ -28,9 +28,9 @@ unsigned int __stdcall edit_drivers_dialog(HWND handle, unsigned short param_2, 
             return 1;
         case 0x3ee:
             pHVar1_2 = GetDlgItem(handle, 0x3ee);
-            read_driver_fields(handle, DAT_005c9495);
-            DAT_005c9495 = SendMessageA(pHVar1_2, 0x188, 0, 0);
-            fill_driver_fields(handle, DAT_005c9495);
+            read_driver_fields(handle, edited_driver);
+            edited_driver = SendMessageA(pHVar1_2, 0x188, 0, 0);
+            fill_driver_fields(handle, edited_driver);
             return 1;
         }
         break;

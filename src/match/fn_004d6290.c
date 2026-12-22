@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6290.
 
-extern int DAT_005c948c;
-extern int DAT_005c94d0;
+extern int tag_timer_proc;
+extern int tag_timer_id;
 int clear_screen();
 int save_screen();
 int open_page();
@@ -20,6 +20,6 @@ void show_tag_page(void)
     save_screen();
     open_page((int)draw_tag_page, (int)tag_page_action, (int)tag_page_key);
     show_page(0);
-    DAT_005c948c = (int)tag_timer;
-    DAT_005c94d0 = SetTimer(0, 1, 0x1f4, DAT_005c948c);
+    tag_timer_proc = (int)tag_timer;
+    tag_timer_id = SetTimer(0, 1, 0x1f4, tag_timer_proc);
 }

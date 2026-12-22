@@ -2,7 +2,6 @@
 // Oracle function at virtual address 0x004fb610.
 
 extern int main_window;
-extern int DAT_0071b614;
 int no_key_action();
 int open_page();
 int add_control();
@@ -14,7 +13,7 @@ int test_report_page_action();
 void show_test_report_page()
 {
     open_page(draw_test_report_page, test_report_page_action, no_key_action);
-    add_control(0, &DAT_0071b614, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     show_page(0);
     store_window(0, main_window);
 }

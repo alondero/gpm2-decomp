@@ -24,7 +24,6 @@ extern char panel_text;
 extern unsigned char title_buffer;
 extern int main_window;
 extern int app_instance;
-extern char DAT_0071b30c;
 int close_panel(int flags);
 unsigned int change_cash(int team, int amount);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -68,7 +67,7 @@ void agree_spares_contract(void)
         sprintf(this_text, format_9, the_entered, money_text(amount_a));
         if (((teams[player_team].parts_supplier != 5) && (this_amount != 0)) &&
             (0 < teams[player_team].parts_races_left)) {
-            strcat(this_text, &DAT_0071b30c);
+            strcat(this_text, "\n");
             LoadStringA(app_instance, 0x2711, &text_buffer, 0xff);
             this_format = (int)&text_buffer;
             sprintf((char *)strchr(this_text, 0), this_format, money_text(this_amount),

@@ -11,7 +11,6 @@ extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int control_pictures;
-extern char s_part_part_d_edy_007176e8[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 unsigned char * newest_part(int team, int component);
@@ -24,7 +23,7 @@ void load_external_part_pictures(void)
     unsigned int local_1;
 
     for (i = 0; i < 8; i = i + 1) {
-        sprintf(this_name, s_part_part_d_edy_007176e8, i + 0xb);
+        sprintf(this_name, "part\\part%d.edy", i + 0xb);
         if (page_context == 6) {
             local_1 = newest_part(page_choice_1, i + 0xb);
             local_1 = (unsigned int)teams[page_choice_1].part_owned[i + 11][local_1];

@@ -12,19 +12,7 @@ extern int letter_y;
 extern int offer_control_count;
 extern short player_team;
 extern int page_subject;
-extern char DAT_00715d08;
-extern char DAT_00715d0c;
-extern char DAT_00715d10;
-extern char DAT_00715d18;
-extern char DAT_00715d1c;
-extern char DAT_00715d20;
-extern char DAT_00715d24;
-extern char DAT_00715d28;
-extern char DAT_00715d2c;
-extern char DAT_00715d30;
-extern char DAT_00715d34;
 extern int control_count;
-extern char s_25000_00715d00[];
 int no_key_action(void);
 int ignore_key(void);
 int driver_will_not_talk(int team, int driver);
@@ -53,33 +41,33 @@ void show_driver_offer_page(void)
         open_page(draw_driver_offer_page, driver_offer_page_action, ignore_key);
     }
     if (driver < 0) {
-        add_text_field(0x226, 0x104, 0x264, 0x114, 0, 8, s_25000_00715d00, 0x100);
-        add_text_field(0x238, 0x11e, 0x264, 0x12e, 0, 2, &DAT_00715d08, 0x100);
-        add_text_field(0x21b, 0x138, 0x264, 0x148, 0, 8, &DAT_00715d0c, 0x100);
-        add_text_field(0x21b, 0x14c, 0x264, 0x15c, 0, 8, &DAT_00715d10, 0x100);
+        add_text_field(0x226, 0x104, 0x264, 0x114, 0, 8, "25000", 0x100);
+        add_text_field(0x238, 0x11e, 0x264, 0x12e, 0, 2, "16", 0x100);
+        add_text_field(0x21b, 0x138, 0x264, 0x148, 0, 8, "500", 0x100);
+        add_text_field(0x21b, 0x14c, 0x264, 0x15c, 0, 8, "5000", 0x100);
     }
     else {
-        sprintf(text, &DAT_00715d18, drivers[driver].salary);
+        sprintf(text, "%ld", drivers[driver].salary);
         add_text_field(0x226, 0x104, 0x264, 0x114, 0, 8, text, 0x100);
-        sprintf(text, &DAT_00715d1c, (unsigned int)drivers[driver].contract_races);
+        sprintf(text, "%d", (unsigned int)drivers[driver].contract_races);
         add_text_field(0x238, 0x11e, 0x264, 0x12e, 0, 2, text, 0x100);
-        sprintf(text, &DAT_00715d20, drivers[driver].race_bonus);
+        sprintf(text, "%ld", drivers[driver].race_bonus);
         add_text_field(0x21b, 0x138, 0x264, 0x148, 0, 8, text, 0x100);
-        sprintf(text, &DAT_00715d24, drivers[driver].championship_bonus);
+        sprintf(text, "%ld", drivers[driver].championship_bonus);
         add_text_field(0x21b, 0x14c, 0x264, 0x15c, 0, 8, text, 0x100);
     }
     if (drivers[page_choice_1].pays_to_drive != 0) {
         disable_control(control_count - 1);
         disable_control(control_count - 2);
     }
-    add_control(0, &DAT_00715d28, 0x4e, 0x61, 1, 0, 0, 0, 0x20);
+    add_control(0, "", 0x4e, 0x61, 1, 0, 0, 0, 0x20);
     disable_control(control_count - 1);
-    add_control(2, &DAT_00715d2c, 0x229, 0x195, 2, 0x401b, 0, 5, 0);
+    add_control(2, "", 0x229, 0x195, 2, 0x401b, 0, 5, 0);
     if ((player_team == page_subject) && (page_choice_2 == 2)) {
-        add_control(4, &DAT_00715d30, 0x1e3, 0x164, 2, 100, 0, 3, 0);
+        add_control(4, "", 0x1e3, 0x164, 2, 100, 0, 3, 0);
     }
     if (driver_will_not_talk((int)player_team, page_choice_1) != 0) {
-        add_control(1, &DAT_00715d34, 0x1e3, 0x195, 2, 0x6f, 0, 7, 0);
+        add_control(1, "", 0x1e3, 0x195, 2, 0x6f, 0, 7, 0);
     }
     page_choice_3 = page_choice_2;
     offer_control_count = control_count;

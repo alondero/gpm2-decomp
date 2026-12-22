@@ -3,7 +3,7 @@
 
 extern int network_mode;
 extern short page_context;
-extern int DAT_0066d1a4;
+extern int circuit_choice_from_setup;
 extern unsigned char season_number;
 extern short player_team;
 extern int ready_to_race();
@@ -65,7 +65,7 @@ void icon_bar_choice(int icon)
         show_all_news(0);
         return;
     case 0x1b:
-        DAT_0066d1a4 = 0;
+        circuit_choice_from_setup = 0;
         if (ready_to_race(player_team, 3) != 0) {
             open_choose_circuit_page();
         }

@@ -24,8 +24,6 @@ extern unsigned char driver_names;
 extern unsigned char commercial_manager_names;
 extern unsigned char invented_names;
 extern unsigned char manufacturer_names;
-extern unsigned char DAT_00716830;
-extern char s_persname_dat_00716834[];
 char * trim_name(char *name, char *trimmed);
 int fclose();
 int fgets();
@@ -41,7 +39,7 @@ void load_names_file(void)
     char *the_newline;
 
     the_counter = 0;
-    the_file = fopen(s_persname_dat_00716834, &DAT_00716830);
+    the_file = fopen("persname.dat", "r");
     while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0xe)) {
         if (this_text[0] != '/') {
             the_newline = strchr(this_text, 10);

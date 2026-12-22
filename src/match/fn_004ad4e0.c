@@ -3,6 +3,8 @@
 
 #include "team.h"
 
+extern char last_custom_file_name[];
+extern char last_file_name[];
 extern unsigned char session_type;
 extern int page_choice_2;
 extern char text_buffer[];
@@ -10,7 +12,6 @@ extern short player_team;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_00719118[];
 extern int show_message();
 extern int read_game();
 extern int read_link_game();
@@ -38,7 +39,7 @@ int read_save_file(int name, int mode, int param_3)
     int the_file;
     char text[64];
 
-    *(struct block_63 *)text = *(struct block_63 *)DAT_00719118;
+    *(struct block_63 *)text = *(struct block_63 *)"GPM: Written by Steven Goodwin - (C) 1995 Edcom Ltd/Microprose";
     local_9 = 0;
     the_file = _lopen(name, 0x10);
     if (the_file == -1) {
@@ -57,7 +58,7 @@ int read_save_file(int name, int mode, int param_3)
                 read_race_state(the_file);
             }
             if (param_3 != 0) {
-                strcpy("none", name);
+                strcpy(last_file_name, name);
             }
         }
     }
@@ -65,7 +66,7 @@ int read_save_file(int name, int mode, int param_3)
         if (mode == 0x10) {
             local_9 = read_game(the_file);
             if (local_9 != 0 && param_3 != 0) {
-                strcpy("*.gcf", name);
+                strcpy(last_custom_file_name, name);
             }
         }
         else {

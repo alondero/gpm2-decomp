@@ -13,7 +13,6 @@ extern unsigned int link_dialog;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
-extern char s__s__s__s_00717518[];
 int sprintf();
 
 void list_link_players(void)
@@ -29,7 +28,7 @@ void list_link_players(void)
     for (h = 1; (&network_players)[0] > h; h = h + 1) {
         LoadStringA(app_instance, 0x3e95, &text_buffer, 0xff);
         the_text = &text_buffer;
-        sprintf(lparam_2, s__s__s__s_00717518, link_players[h].name, the_text,
+        sprintf(lparam_2, "%s %s %s", link_players[h].name, the_text,
             &team_names +
             (unsigned int)teams[(unsigned int)link_players[h].team].name * 0x14
             );

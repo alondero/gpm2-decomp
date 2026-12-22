@@ -2037,6 +2037,8 @@ class Writer:
     def string(self, va):
         if self.oracle.section_name(va) not in (".data", ".rdata"):
             return None
+        if len(self.oracle.uses(va)) > 1:  # each literal has its own place, so this is a variable that holds text
+            return None
         data = self.oracle.read(va, 512)
         before = self.oracle.read(va - 1, 1)
         if not data or b"\0" not in data or (before and before != b"\0"):

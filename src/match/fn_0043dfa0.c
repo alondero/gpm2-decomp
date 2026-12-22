@@ -16,10 +16,6 @@ extern int panel_x;
 extern int app_instance;
 extern int scratch_buffer;
 extern int panel_flags;
-extern char DAT_007170b0;
-extern char DAT_007170b4;
-extern char DAT_007170b8;
-extern char DAT_007170bc;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int show_panel(unsigned char flags);
 int draw_winning_points_panel(void);
@@ -48,16 +44,16 @@ void show_winning_points_panel(void)
         local_1 = local_1 + 1;
     }
     for (i = 0; i < 10; i = i + 1) {
-        sprintf(the_text, &DAT_007170b0, (int)*(short *)(&points_for_place + i * 2));
+        sprintf(the_text, "%d", (int)*(short *)(&points_for_place + i * 2));
         add_panel_text_field(0x46, i * 0x12 + 0x36, 0x69, i * 0x12 + 0x46, 0, 2, the_text, 0);
     }
     for (i = 0; i < 10; i = i + 1) {
-        sprintf(the_text, &DAT_007170b4, (int)*(short *)(&DAT_006b37e4 + i * 2));
+        sprintf(the_text, "%d", (int)*(short *)(&DAT_006b37e4 + i * 2));
         add_panel_text_field(0xe6, i * 0x12 + 0x36, 0x109, i * 0x12 + 0x46, 0, 2, the_text, 0);
     }
-    sprintf(the_text, &DAT_007170b8, (int)DAT_006b37f8);
+    sprintf(the_text, "%d", (int)DAT_006b37f8);
     add_panel_text_field(0x46, 0x129, 0x6e, 0x139, 0, 2, the_text, 0);
-    sprintf(the_text, &DAT_007170bc, (int)points_for_pole);
+    sprintf(the_text, "%d", (int)points_for_pole);
     add_panel_text_field(0x46, 0x14c, 0x6e, 0x15c, 0, 2, the_text, 0);
     show_panel(0);
 }

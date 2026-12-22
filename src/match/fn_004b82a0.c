@@ -10,8 +10,8 @@
 
 extern int network_mode;
 extern char mail_count[];
-extern char DAT_005ca000;
-extern char DAT_005ca0a0[];
+extern char raced_track;
+extern char car_was_punished[];
 extern char finished_track[];
 extern char finished_race;
 extern unsigned char pole_driver;
@@ -128,7 +128,7 @@ extern char DAT_006b65f0[];
 extern short player_team;
 extern char part_count[];
 extern short current_year;
-extern char DAT_007176b0[];
+extern char facility_running_costs[];
 extern char DAT_00718278[];
 extern int DAT_0071a7ec;
 struct block_148 { char bytes[148]; };
@@ -231,7 +231,7 @@ void finish_race(void)
     set_cursor(0x7f02);
     finished_race = *(char *)race_index;
     *(struct track *)finished_track = current_track;
-    DAT_005ca000 = *(char *)(season_tracks + *(short *)race_index * 2);
+    raced_track = *(char *)(season_tracks + *(short *)race_index * 2);
     for (local_38_e = 0; local_38_e < 0xd; local_38_e++) {
         add_to_ledger(local_38_e, 2, 0);
         *(short *)(mail_count + player_team * 2) = 0;
@@ -242,7 +242,7 @@ void finish_race(void)
     if (weather_now >= 2 && rand() * 2 / 0x7fff == 0) {
         add_news(0x37, 0, 0);
     }
-    punish_illegal_cars((int)DAT_005ca0a0);
+    punish_illegal_cars((int)car_was_punished);
     if (season_number != 9 || races_in_season > *(short *)race_index + 1 || network_mode != 0) {
         add_event(1, 0, 1, 0x64, -1);
     }
@@ -456,7 +456,7 @@ void finish_race(void)
         for (local_38_e = 0; local_38_e < 6; local_38_e++) {
             team_2 = teams[player_team].facility_state[local_38_e];
             if (team_2 != 0) {
-                local_8_m += *(int *)(DAT_007176b0 + team_2 * 4);
+                local_8_m += *(int *)(facility_running_costs + team_2 * 4);
             }
         }
         amount += local_8_m;

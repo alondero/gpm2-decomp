@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045f690.
 
+extern int unused_0;
+extern int unused_1;
 extern char draw_internals_page[];
 extern char draw_externals_page[];
 extern int network_mode;
@@ -15,8 +17,6 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern char DAT_007179f8[];
-extern char DAT_007179fc[];
 extern int close_panel();
 extern int draw_team_bar();
 extern int show_message();
@@ -161,12 +161,12 @@ void copy_plans_panel_action(void)
             }
         }
         else {
-            save_or_load(0x100, (int)DAT_007179f8);
+            save_or_load(0x100, "");
         }
         draw_mechanics_bar(0x56, 0x3a, 1);
         break;
     case 5:
-        if (save_or_load(0x200, (int)DAT_007179fc) != 0) {
+        if (save_or_load(0x200, "") != 0) {
             return;
         }
         else {

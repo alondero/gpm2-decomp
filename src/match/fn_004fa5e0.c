@@ -33,9 +33,7 @@ extern int main_window;
 extern int app_instance;
 extern int scratch_buffer;
 extern int active_control;
-extern char DAT_0071b5f8;
-extern char DAT_0071b5fc;
-extern int _DAT_00589fe4;
+extern int tested_driver;
 int start_page_timer(int callback, int rate);
 int load_helmet(int driver);
 int show_drop_down_panel(int control, unsigned char menu, unsigned int param_3);
@@ -103,7 +101,7 @@ void testing_page_action(void)
     case 8:
         seat_7 = next_seat_with_car(test_seat);
         if ((seat_7 + 0) != test_seat) {
-            _DAT_00589fe4 = (int)cars[testing_car].driver;
+            tested_driver = (int)cars[testing_car].driver;
             test_seat = seat_7;
             testing_car = player_team * 3 + seat_7;
             if (cheats_on != 0) {
@@ -134,13 +132,13 @@ void testing_page_action(void)
         break;
     case 10:
         the_entered = atoi(&page_text + 0x1c2);
-        sprintf(&page_text + 0x1c2, &DAT_0071b5f8, the_entered + 1);
+        sprintf(&page_text + 0x1c2, "%d", the_entered + 1);
         draw_control(9, 0);
         break;
     case 0xb:
         the_entered = atoi(&page_text + 0x1c2);
         if (1 < (int)the_entered) {
-            sprintf(&page_text + 0x1c2, &DAT_0071b5fc, the_entered - 1);
+            sprintf(&page_text + 0x1c2, "%d", the_entered - 1);
             draw_control(9, 0);
         }
         break;

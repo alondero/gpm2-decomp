@@ -6,7 +6,6 @@
 
 extern short car_count;
 extern char team_names;
-extern char DAT_0071bf00;
 int draw_panel_text();
 unsigned char * driver_name(int driver);
 unsigned int compare_unsigned();
@@ -38,7 +37,7 @@ void draw_car_numbers_panel(void)
     qsort(the_records, the_count, 6, (void *)compare_unsigned);
     for (the_row = 0; the_row < the_count; the_row = the_row + 1) {
         index_8 = (unsigned int)the_records[the_row * 6 + 4];
-        sprintf(the_text, &DAT_0071bf00, car_number(index_8));
+        sprintf(the_text, "%d", car_number(index_8));
         draw_panel_text(the_text, i, n, 0, 0xb);
         draw_panel_text(driver_name((int)cars[index_8].driver), i + 0x19,
             n, 0, 0xdc);

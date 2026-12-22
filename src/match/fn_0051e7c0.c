@@ -4,7 +4,7 @@
 #include "car.h"
 #include "driver.h"
 
-extern int DAT_0054e130;
+extern int orders_before;
 extern int network_player;
 extern int network_mode;
 extern int DAT_00638ba8;
@@ -53,7 +53,7 @@ void driver_orders_panel_action(void)
         close_panel(0);
         show_race_windows();
         enable_race_menus();
-        if (cars[focus_car].orders != DAT_0054e130) {
+        if (cars[focus_car].orders != orders_before) {
             switch (cars[focus_car].orders) {
             case 5:
                 set_race_slider(0, 2);

@@ -11,11 +11,11 @@ extern int icon_label_y;
 extern int icon_at_mouse;
 extern int icon_label;
 extern unsigned char icon_bar_icons;
-extern unsigned char DAT_006b4757;
+extern unsigned char toolbar_is_old_style;
 extern int main_window;
 extern int control_count;
 extern int icon_label_is_shown;
-extern int _DAT_006909f8;
+extern int last_icon;
 int add_drag_hotspot(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int control_under_mouse(void);
 int clear_icon_bar(void);
@@ -27,7 +27,7 @@ void make_icon_bar(int y, int dimmed)
     control = 0;
     page_has_icon_bar = 1;
     clear_icon_bar();
-    if (DAT_006b4757 == 1) {
+    if (toolbar_is_old_style == 1) {
         while ((control < 10 && ((unsigned int)(unsigned char)(&icon_bar_icons)[control] != 0xfa))) {
             add_drag_hotspot((unsigned char)(&icon_bar_icons)[control] + 0xc9, control * 0x14, y, 0x14, 0x14);
             page_controls[control_count - 1].pressed_picture =
@@ -44,7 +44,7 @@ void make_icon_bar(int y, int dimmed)
         if ((control != 9999) && (200 < page_controls[control].value)) {
             icon_at_mouse = page_controls[control].value - 0xc9;
             icon_label = icon_at_mouse;
-            _DAT_006909f8 = control;
+            last_icon = control;
             SetTimer(main_window, 0xc, 500, (TIMERPROC)0x0);
             icon_label_x = page_controls[control].left;
             icon_label_y = page_controls[control].top;

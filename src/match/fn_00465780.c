@@ -12,15 +12,6 @@ extern char text_buffer;
 extern int control_pictures;
 extern int page_button_pictures;
 extern int app_instance;
-extern char DAT_00717b10;
-extern char DAT_00717b14;
-extern char DAT_00717b18;
-extern char DAT_00717b1c;
-extern char DAT_00717b20;
-extern char DAT_00717b24;
-extern char DAT_00717b28;
-extern char DAT_00717b2c;
-extern char s_testbutt_edy_00717b00[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -58,14 +49,14 @@ void show_car_report_page(int value)
     }
     if (page_context == 7) {
         control_pictures = page_button_pictures;
-        load_file(s_testbutt_edy_00717b00, control_pictures, 0xce40);
-        add_control(value, &DAT_00717b10, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
-        add_control(value, &DAT_00717b14, 500, 0x199, 2, 0x73, 0, 0x13, 0);
-        add_control(value, &DAT_00717b18, 0x1ae, 0x199, 2, (value == 4 ? 2 : 0) + 0x4025, 0, 3, 0);
-        add_control(value, &DAT_00717b1c, 0x168, 0x199, 2, 0x75, 0, 0x11, 0);
-        add_control(value, &DAT_00717b20, 0x122, 0x199, 2, 0x61, 0, 0xb, 0);
-        add_control(value, &DAT_00717b24, 0xdc, 0x199, 2, 0x65, 0, 9, 0);
-        add_control(value, &DAT_00717b28, 0x96, 0x199, 2, 0x69, 0, 7, 0);
+        load_file("testbutt.edy", control_pictures, 0xce40);
+        add_control(value, "", 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
+        add_control(value, "", 500, 0x199, 2, 0x73, 0, 0x13, 0);
+        add_control(value, "", 0x1ae, 0x199, 2, (value == 4 ? 2 : 0) + 0x4025, 0, 3, 0);
+        add_control(value, "", 0x168, 0x199, 2, 0x75, 0, 0x11, 0);
+        add_control(value, "", 0x122, 0x199, 2, 0x61, 0, 0xb, 0);
+        add_control(value, "", 0xdc, 0x199, 2, 0x65, 0, 9, 0);
+        add_control(value, "", 0x96, 0x199, 2, 0x69, 0, 7, 0);
         if (value == 4) {
             memcpy((void *)(control_pictures + 0x14a0), (void *)(common_button_pictures + 0x9060), 0x14a0);
         }
@@ -77,7 +68,7 @@ void show_car_report_page(int value)
         add_control(0, label, 0x1d2, 0x43, 2, 100, 1, 0, 0);
     }
     else {
-        add_control(value, &DAT_00717b2c, 0x23a, 0x199, 2, 0x400d, 0, 0xb, 0);
+        add_control(value, "", 0x23a, 0x199, 2, 0x400d, 0, 0xb, 0);
     }
     show_page(0);
 }

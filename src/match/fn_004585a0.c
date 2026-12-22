@@ -9,7 +9,7 @@
 #include "chassis.h"
 
 extern short page_context;
-extern char DAT_006909d8;
+extern char tunnel_opened_from_setup;
 extern char page_text;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -22,7 +22,6 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-extern char DAT_007178e8;
 int advance_game(char key);
 int load_large_buttons();
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -119,7 +118,7 @@ void externals_page_action(void)
         return;
     case 4:
         the_result = choose_next_seat(page_choice_2);
-        sprintf((char *)&page_text + 0x47e, &DAT_007178e8,
+        sprintf((char *)&page_text + 0x47e, "%d",
             (int)chassis[page_choice_1][page_choice_2].ballast);
         break;
     default:
@@ -167,7 +166,7 @@ void externals_page_action(void)
             }
             else {
                 if (mechanics_have_work((int)player_team, 0x32) == 1) {
-                    DAT_006909d8 = 0;
+                    tunnel_opened_from_setup = 0;
                     show_wind_tunnel_page();
                 }
             }

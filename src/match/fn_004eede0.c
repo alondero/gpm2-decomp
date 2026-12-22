@@ -6,10 +6,10 @@
 #include <windows.h>
 #undef strncpy
 
-extern unsigned int DAT_005b022c;
-extern unsigned int DAT_005b0234;
-extern unsigned char DAT_005b0240;
-extern unsigned char DAT_005b0310;
+extern unsigned int credits_page;
+extern unsigned int credits_pages;
+extern unsigned char credits_page_lines;
+extern unsigned char credits_page_first;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern unsigned int _DAT_005b0228;
@@ -34,8 +34,8 @@ void find_credits_pages(void)
         text = (int)&text_buffer;
         strncpy(this_text, text, 3);
         if (this_text[0] == '-') {
-            *(int *)(&DAT_005b0310 + count_k * 4) = local_15;
-            *(int *)(&DAT_005b0240 + count_k * 4) = count_j - local_15;
+            *(int *)(&credits_page_first + count_k * 4) = local_15;
+            *(int *)(&credits_page_lines + count_k * 4) = count_j - local_15;
             count_k = count_k + 1;
             local_15 = count_j + 1;
         }
@@ -44,7 +44,7 @@ void find_credits_pages(void)
         }
         count_j = count_j + 1;
     } while (bVar1 == 0);
-    DAT_005b0234 = count_k;
-    DAT_005b022c = 0;
+    credits_pages = count_k;
+    credits_page = 0;
     _DAT_005b0228 = 0;
 }

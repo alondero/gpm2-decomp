@@ -11,8 +11,6 @@ extern unsigned int network_mode;
 extern unsigned int page_choice_1;
 extern unsigned char game_folder;
 extern unsigned int panel_control;
-extern unsigned char DAT_00717490;
-extern char s__s_SaveGame_GPS_00717494[];
 int show_panel(unsigned char flags);
 int close_panel(unsigned char flags);
 int show_career_options_page(void);
@@ -44,8 +42,8 @@ void link_team_selection_panel_action(void)
         show_career_options_page();
         break;
     case 2:
-        if (((save_or_load(8, &DAT_00717490) == 0) && (network_mode != 0)) && (network_player == 0)) {
-            sprintf(this_text, s__s_SaveGame_GPS_00717494, &game_folder);
+        if (((save_or_load(8, "") == 0) && (network_mode != 0)) && (network_player == 0)) {
+            sprintf(this_text, "%s\\SaveGame.GPS", &game_folder);
             save_or_load(1, this_text);
             send_file(0xfe, this_text, 0x20);
         }

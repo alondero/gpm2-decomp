@@ -9,13 +9,12 @@ typedef DWORD MCIERROR;
 
 extern int current_music;
 extern int sound_is_playing;
-extern int DAT_0061b250;
+extern int effect_repeats;
 extern int restart_sound;
 extern int DAT_0061b25c;
 extern int main_window;
-extern unsigned char DAT_007191f8;
-extern unsigned char DAT_007192c0;
-extern unsigned char DAT_007194a0;
+extern unsigned char sound_after_speech;
+extern unsigned char sound_after_effect;
 int play_race_tune(void);
 int play_music(int tune);
 int play_wave_file(unsigned int param_1, LPCSTR name);
@@ -30,12 +29,12 @@ void sound_finished(void)
     if (sound_is_playing != 0) {
     }
     else {
-        if (DAT_0061b250 == 1) {
-            name = (char *)&DAT_007192c0 + 0xb;
+        if (effect_repeats == 1) {
+            name = (char *)&sound_after_effect + 0xb;
             play_wave_file(1, name);
         }
         else if (restart_sound == 1) {
-            if (strcmp(&DAT_007191f8, &DAT_007194a0) != 0) {
+            if (strcmp(&sound_after_speech, "none") != 0) {
                 if ((current_music == 0x24) || (current_music == 0x25)) {
                     play_music(0x23, 0);
                 }
@@ -49,7 +48,7 @@ void sound_finished(void)
                     stop_wave();
                 }
                 else {
-                    name = (char *)&DAT_007191f8 + 0xb;
+                    name = (char *)&sound_after_speech + 0xb;
                     play_music(current_music + 1, 9);
                 }
             }
@@ -58,7 +57,7 @@ void sound_finished(void)
             stop_wave();
         }
         if (DAT_0061b25c == current_music) {
-            play_with_mci(0, main_window, &DAT_007191f8);
+            play_with_mci(0, main_window, &sound_after_speech);
         }
     }
 }

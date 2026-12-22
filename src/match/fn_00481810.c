@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern unsigned int network_mode;
-extern unsigned char DAT_0064604e;
+extern unsigned char race_button_set;
 extern unsigned char session_type;
 extern unsigned int main_window;
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -208,36 +208,36 @@ void FUN_00481810(int redraw)
     if (network_mode != 0) {
         if (session_type == 5) {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
-                if (((int (*)[5])&local_2dc[0x3d])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
+                if (((int (*)[5])&local_2dc[0x3d])[(unsigned int)race_button_set][local_2dc[0xf]] != 0) {
                     page_controls[local_2dc[0x97]].type = 4;
                 }
                 else {
                     page_controls[local_2dc[0x97]].type = 0x11;
                     page_controls[local_2dc[0x97]].picture =
-                        ((int (*)[5])&local_2dc[0x79])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
+                        ((int (*)[5])&local_2dc[0x79])[(unsigned int)race_button_set][local_2dc[0xf]];
                     page_controls[local_2dc[0x97]].pressed_picture =
                         page_controls[local_2dc[0x97]].picture - 1;
                 }
                 page_controls[local_2dc[0x97]].value =
-                    ((int (*)[5])&local_2dc[0x6a])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
+                    ((int (*)[5])&local_2dc[0x6a])[(unsigned int)race_button_set][local_2dc[0xf]];
                 enable_control(local_2dc[0x97], redraw);
             }
         }
         else {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
                 page_controls[local_2dc[0x97]].value =
-                    ((int (*)[5])&local_7c[0xf])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                if (((int (*)[5])&local_2dc[0x88])[(unsigned int)DAT_0064604e][local_2dc[0xf]] == 2) {
+                    ((int (*)[5])&local_7c[0xf])[(unsigned int)race_button_set][local_2dc[0xf]];
+                if (((int (*)[5])&local_2dc[0x88])[(unsigned int)race_button_set][local_2dc[0xf]] == 2) {
                     disable_control(local_2dc[0x97]);
                 }
                 else {
-                    if (((int (*)[5])&local_2dc[0x88])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
+                    if (((int (*)[5])&local_2dc[0x88])[(unsigned int)race_button_set][local_2dc[0xf]] != 0) {
                         page_controls[local_2dc[0x97]].type = 4;
                     }
                     else {
                         page_controls[local_2dc[0x97]].type = 0x11;
                         page_controls[local_2dc[0x97]].picture =
-                            ((int (*)[5])&local_2dc[0x4c])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
+                            ((int (*)[5])&local_2dc[0x4c])[(unsigned int)race_button_set][local_2dc[0xf]];
                         page_controls[local_2dc[0x97]].pressed_picture =
                             page_controls[local_2dc[0x97]].picture - 1;
                     }
@@ -253,36 +253,36 @@ void FUN_00481810(int redraw)
     else {
         if (session_type == 5) {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
-                if (((int (*)[5])&local_2dc[0x1f])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
+                if (((int (*)[5])&local_2dc[0x1f])[(unsigned int)race_button_set][local_2dc[0xf]] != 0) {
                     page_controls[local_2dc[0x97]].type = 4;
                 }
                 else {
                     page_controls[local_2dc[0x97]].type = 0x11;
                     page_controls[local_2dc[0x97]].picture =
-                        ((int (*)[5])&local_2dc[0x10])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
+                        ((int (*)[5])&local_2dc[0x10])[(unsigned int)race_button_set][local_2dc[0xf]];
                     page_controls[local_2dc[0x97]].pressed_picture =
                         page_controls[local_2dc[0x97]].picture - 1;
                 }
                 page_controls[local_2dc[0x97]].value =
-                    ((int (*)[5])&local_2dc[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
+                    ((int (*)[5])&local_2dc[0])[(unsigned int)race_button_set][local_2dc[0xf]];
                 enable_control(local_2dc[0x97], redraw);
             }
         }
         else {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
                 page_controls[local_2dc[0x97]].value =
-                    ((int (*)[5])&local_2dc[0x5b])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                if (((int (*)[5])&local_7c[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]] == 2) {
+                    ((int (*)[5])&local_2dc[0x5b])[(unsigned int)race_button_set][local_2dc[0xf]];
+                if (((int (*)[5])&local_7c[0])[(unsigned int)race_button_set][local_2dc[0xf]] == 2) {
                     disable_control(local_2dc[0x97]);
                 }
                 else {
-                    if (((int (*)[5])&local_7c[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
+                    if (((int (*)[5])&local_7c[0])[(unsigned int)race_button_set][local_2dc[0xf]] != 0) {
                         page_controls[local_2dc[0x97]].type = 4;
                     }
                     else {
                         page_controls[local_2dc[0x97]].type = 0x11;
                         page_controls[local_2dc[0x97]].picture =
-                            ((int (*)[5])&local_2dc[0x2e])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
+                            ((int (*)[5])&local_2dc[0x2e])[(unsigned int)race_button_set][local_2dc[0xf]];
                         page_controls[local_2dc[0x97]].pressed_picture =
                             page_controls[local_2dc[0x97]].picture - 1;
                     }

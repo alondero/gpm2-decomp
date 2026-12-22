@@ -3,7 +3,7 @@
 
 extern int page_choice_1;
 extern int scratch_buffer;
-extern unsigned char DAT_00718794;
+extern unsigned char scrutineer_picture;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
@@ -11,11 +11,11 @@ int restore_area(int x, int y, int width, int height);
 void draw_next_scrutineer(void)
 {
     restore_area(page_choice_1, 100, 0x46, 0x3c);
-    draw_picture(DAT_00718794, page_choice_1, 100, 0x46, 0x3c, scratch_buffer);
-    DAT_00718794++;
+    draw_picture(scrutineer_picture, page_choice_1, 100, 0x46, 0x3c, scratch_buffer);
+    scrutineer_picture++;
 
-    if (DAT_00718794 == 6) {
-        DAT_00718794 = 0;
+    if (scrutineer_picture == 6) {
+        scrutineer_picture = 0;
     }
     show_area(page_choice_1, 100, 0x46, 0x3c);
 }

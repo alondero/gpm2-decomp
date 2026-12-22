@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f9150.
 
-extern int DAT_0053e868;
+extern int new_debug_list;
 extern int debug_kinds;
-extern int DAT_0058aa34;
+extern int debug_list;
 extern int debug_window;
 extern int unhook_debug_mouse();
 extern int draw_debug_mouse_position();
@@ -54,14 +54,14 @@ int __stdcall debug_window_message(int handle, int param_2, int wparam, int lpar
         }
         local_2 = local_2 / 2;
         local_2 = 5;
-        DAT_0053e868 = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, local_3 - rect_4, local_2, handle, 0, GetWindowLongA(handle, -6), 0);
-        DAT_0058aa34 = DAT_0053e868;
+        new_debug_list = CreateWindowExA(0, "listbox", 0, 0x50a00003, 0, 0, local_3 - rect_4, local_2, handle, 0, GetWindowLongA(handle, -6), 0);
+        debug_list = new_debug_list;
         return 0;
     case 5:
         if (wparam == 0 || wparam == 2) {
             local_5 = lparam & 0xffff;
             local_6 = (unsigned int)lparam >> 0x10 & 0xffff;
-            MoveWindow(DAT_0053e868, 0, 0, local_5, local_6, 1);
+            MoveWindow(new_debug_list, 0, 0, local_5, local_6, 1);
         }
         break;
     case 2:

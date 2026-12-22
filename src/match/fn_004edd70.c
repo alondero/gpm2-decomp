@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004edd70.
 
-extern short DAT_005b04a8;
+extern short movie_palette_shift;
 extern int FUN_004ed5e0();
 extern int draw_movie_runs();
 extern int draw_movie_line_changes();
@@ -25,14 +25,14 @@ int draw_movie_frame(int buffer, int chunk)
             draw_movie_runs(the_chunk + 6);
             break;
         case 4:
-            DAT_005b04a8 = 0;
+            movie_palette_shift = 0;
             FUN_004ed5e0(the_chunk + 6);
             break;
         case 7:
             draw_movie_word_changes(the_chunk + 6);
             break;
         case 0xb:
-            DAT_005b04a8 = 2;
+            movie_palette_shift = 2;
             FUN_004ed5e0(the_chunk + 6);
             break;
         case 0xd:

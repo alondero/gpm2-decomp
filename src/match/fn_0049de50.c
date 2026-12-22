@@ -10,14 +10,16 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_0;
-extern int unused_1;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
 extern int network_player;
 extern int network_mode;
-extern char DAT_00638a32;
+extern char cars_off_track;
 extern int DAT_00638ba8;
 extern short race_team;
 extern short focus_car;
@@ -34,12 +36,6 @@ extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071896c[];
-extern char DAT_00718984[];
-extern char DAT_00718994[];
-extern char DAT_00718998[];
-extern char DAT_0071899c[];
-extern char DAT_007189c0[];
 struct block_12 { char bytes[12]; };
 extern int draw_number();
 extern int draw_text();
@@ -224,7 +220,7 @@ void FUN_0049de50(void)
     if (session_type == 5) {
         for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
             if (cars[_f.other_car].status < 8) {
-                if (cars[_f.other_car].previous_position > cars[_f.other_car].position && DAT_00638a32 > 0 && first_finisher == -1) {
+                if (cars[_f.other_car].previous_position > cars[_f.other_car].position && cars_off_track > 0 && first_finisher == -1) {
                     if (cars[_f.other_car].state != 0x82 && (cars[_f.other_car].lane_marker == 0x71 || cars[_f.other_car].lane_marker == 0x72 || cars[_f.other_car].lane_marker == 0x3e8)) {
                         _f.car_3 = car_in_place(cars[_f.other_car].position + 1);
                         if (*(unsigned char *)(_f.local_258 + _f.other_car) != _f.car_3) {
@@ -234,7 +230,7 @@ void FUN_0049de50(void)
                     break;
                 }
                 else {
-                    if (cars[_f.other_car].previous_position < cars[_f.other_car].position && DAT_00638a32 > 0 && first_finisher == -1) {
+                    if (cars[_f.other_car].previous_position < cars[_f.other_car].position && cars_off_track > 0 && first_finisher == -1) {
                         if (cars[_f.other_car].state != 0x82 && cars[_f.other_car].state != 0x84 && cars[_f.other_car].state != 0x85 && cars[_f.other_car].state != 0x86) {
                             _f.car_3 = car_in_place(cars[_f.other_car].position - 1);
                             if ((cars[_f.car_3].lane_marker == 0x71 || cars[_f.car_3].lane_marker == 0x72 || cars[_f.car_3].lane_marker == 0x3e8) && *(unsigned char *)(_f.local_460 + _f.other_car) != _f.car_3) {
@@ -345,7 +341,7 @@ void FUN_0049de50(void)
             cars[_f.car_5].field_010 = cars[_f.car_5].position;
             _f.driver = cars[_f.car_5].driver;
             draw_text(driver_name(_f.driver), 0x2e, _f.y, 0);
-            sprintf((int)&_f.text_8, (int)DAT_0071896c, cars[_f.car_5].lap);
+            sprintf((int)&_f.text_8, "%d", cars[_f.car_5].lap);
             draw_text((int)&_f.text_8, 0x120 - text_width((int)&_f.text_8, 0), _f.y, 0);
             draw_text((int)(team_names + teams[cars[_f.car_5].team].name * 0x14), 0x9f, _f.y, 0);
             if (cars[_f.car_5].state == 0x82) {
@@ -375,7 +371,7 @@ void FUN_0049de50(void)
                                 sprintf((int)&_f.text_8, "%.1d.%.2d:%.2d.%.3d", cars[_f.car_5].race_hours, cars[_f.car_5].race_minutes, cars[_f.car_5].race_seconds, cars[*(int *)((char *)&_f.car_9 + _f.count_2 * 4)].race_fraction);
                             }
                             else {
-                                sprintf((int)&_f.text_8, (int)DAT_00718984, cars[_f.car_5].lap_minutes, cars[_f.car_5].lap_seconds, cars[_f.car_5].lap_fraction);
+                                sprintf((int)&_f.text_8, "%.2d:%.2d.%.3d", cars[_f.car_5].lap_minutes, cars[_f.car_5].lap_seconds, cars[_f.car_5].lap_fraction);
                             }
                         }
                         else {
@@ -386,14 +382,14 @@ void FUN_0049de50(void)
                                 }
                                 else {
                                     if (_f.local_205 != 0 && _f.car_4 != _f.car_5) {
-                                        draw_text((int)DAT_00718994, 0xd2, _f.y, 0);
+                                        draw_text("+", 0xd2, _f.y, 0);
                                     }
                                     else {
                                         if (_f.local_205 == 0) {
-                                            draw_text((int)DAT_00718998, 0xd2, _f.y, 0);
+                                            draw_text("-", 0xd2, _f.y, 0);
                                         }
                                     }
-                                    sprintf((int)&_f.text_8, (int)DAT_0071899c, abs(_f.local_20c), abs(_f.local_20a), abs(_f.local_208));
+                                    sprintf((int)&_f.text_8, "%.2d:%.2d.%.3d", abs(_f.local_20c), abs(_f.local_20a), abs(_f.local_208));
                                 }
                             }
                             else {
@@ -429,7 +425,7 @@ void FUN_0049de50(void)
                     }
                     else {
                         _f.local_224 = split_time(_f.car_4, _f.j);
-                        sprintf((int)&_f.text_8, (int)DAT_007189c0, *(short *)(_f.local_224 + 2), *(short *)(_f.local_224 + 4), *(short *)(_f.local_224 + 6), *(short *)(_f.local_224 + 8));
+                        sprintf((int)&_f.text_8, "%d:%.2d:%.2d.%.3d", *(short *)(_f.local_224 + 2), *(short *)(_f.local_224 + 4), *(short *)(_f.local_224 + 6), *(short *)(_f.local_224 + 8));
                     }
                 }
             }

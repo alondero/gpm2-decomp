@@ -8,9 +8,9 @@
 #include "car.h"
 
 extern short view_car;
-extern char DAT_00645fe6;
-extern short DAT_00646046;
-extern short DAT_00646048;
+extern char focus_choices;
+extern short focus_choice_count;
+extern short focus_choice;
 extern short car_count;
 extern char text_buffer;
 extern int main_window;
@@ -49,12 +49,12 @@ void show_pick_focus_car_panel(void)
     }
     qsort(&f.local_f4, f.count, 6, (void *)compare_unsigned);
     for (f.car = 0; f.car < (int)(f.count + 0); f.car = f.car + 1) {
-        *(unsigned short *)(&DAT_00645fe6 + f.car * 2) = (unsigned short)f.abStack_f0[f.car * 6];
+        *(unsigned short *)(&focus_choices + f.car * 2) = (unsigned short)f.abStack_f0[f.car * 6];
         if (f.abStack_f0[f.car * 6] == view_car) {
-            DAT_00646048 = (unsigned short)f.car;
+            focus_choice = (unsigned short)f.car;
         }
     }
-    DAT_00646046 = (unsigned short)f.count;
+    focus_choice_count = (unsigned short)f.count;
     disable_race_menus();
     LoadStringA(app_instance, 0x2687, &text_buffer, 0xff);
     f.string_ptr = (int)&text_buffer;

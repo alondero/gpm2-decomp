@@ -3,7 +3,8 @@
 
 #include "network.h"
 
-extern int DAT_0053e114;
+extern char app_title[];
+extern int waiting_player_name_box;
 extern char enough_players;
 extern int link_window;
 extern int network_player;
@@ -42,8 +43,8 @@ int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int p
         memset((int)link_team_player, 0x64, 0xe);
         *(char *)link_team_player = 0;
         link_dialog = handle;
-        DAT_0053e114 = GetDlgItem(handle, 0x3f7);
-        SetWindowTextA(DAT_0053e114, (int)(link_players[0].name));
+        waiting_player_name_box = GetDlgItem(handle, 0x3f7);
+        SetWindowTextA(waiting_player_name_box, (int)(link_players[0].name));
         LoadStringA(app_instance, 0x3e92, (int)text_buffer, 0xff);
         text_2 = (int)text_buffer;
         SetWindowTextA(handle, text_2);
@@ -71,7 +72,7 @@ int __stdcall waiting_players_dialog(int handle, int param_2, int param_3, int p
             if (network_players == 1) {
                 LoadStringA(app_instance, 0x3e94, (int)text_buffer, 0xff);
                 the_text = (int)text_buffer;
-                if (MessageBoxA(handle, the_text, "Grand Prix Manager 2", 0x24) == 6) {
+                if (MessageBoxA(handle, the_text, app_title, 0x24) == 6) {
                     EndDialog(handle, 0);
                     stop_link_play();
                     show_career_options_page();

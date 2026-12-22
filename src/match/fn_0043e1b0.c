@@ -11,9 +11,6 @@
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_007170c0;
-extern unsigned char DAT_007170c4;
-extern unsigned char DAT_007170cc;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_page_background(char background);
@@ -55,13 +52,13 @@ void draw_winning_points_panel(void)
     draw_panel_text(text_4, 0xea, 0x23, 0, 0xdc);
     for (; loop_2 < 10; loop_2 = loop_2 + 1) {
         if (loop_2 == 9) {
-            strcpy(text_9, &DAT_007170c0);
+            strcpy(text_9, "10.");
         }
         else {
-            sprintf(text_9, &DAT_007170c4, loop_2 + 1);
+            sprintf(text_9, " %d.", loop_2 + 1);
         }
         draw_panel_text(text_9, 0x1e, loop_2 * 0x12 + 0x38, 0, 0xdc);
-        sprintf(text_9, &DAT_007170cc, loop_2 + 0xb);
+        sprintf(text_9, "%d.", loop_2 + 0xb);
         draw_panel_text(text_9, 0xc1, loop_2 * 0x12 + 0x38, 0, 0xdc);
     }
     text_colour = 0xdc;

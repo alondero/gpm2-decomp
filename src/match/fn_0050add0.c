@@ -12,11 +12,11 @@ extern unsigned char DAT_00651240;
 extern short qualifying_is_over;
 extern unsigned char grid_is_set;
 extern unsigned short laps_to_run;
-extern unsigned char DAT_0066d268;
+extern unsigned char car_setup_kept;
 extern short car_count;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern unsigned char DAT_0067d9c6;
+extern unsigned char grid_page_was_shown;
 extern int page_choice_1;
 extern unsigned char stages_to_play;
 int prepare_session();
@@ -64,8 +64,8 @@ void begin_session(int restored)
         car_count = 0;
     }
     if (session_type == 1) {
-        DAT_0067d9c6 = 0;
-        DAT_0066d268 = 0;
+        grid_page_was_shown = 0;
+        car_setup_kept = 0;
         first_finisher = 0xffff;
     }
     if (session_type < 4) {
@@ -75,14 +75,14 @@ void begin_session(int restored)
     }
     if (((stages_to_play >> 2) & 1) != 0 &&
         session_type == 4 &&
-        DAT_0067d9c6 == 0 &&
+        grid_page_was_shown == 0 &&
         (((stages_to_play >> 4) & 1) != 0 ||
         ((stages_to_play >> 3) & 1) != 0)) {
-        DAT_0066d268 = 1;
+        car_setup_kept = 1;
         session_type--;
         prepare_session();
         session_type++;
-        DAT_0067d9c6 = 1;
+        grid_page_was_shown = 1;
         page_context = 0;
         page_choice_1 = 0xc;
         DAT_00651240 = 1;

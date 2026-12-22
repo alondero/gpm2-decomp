@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005351e0.
 
-extern int DAT_0054cb04;
+extern int network_dde_window;
 __declspec(dllimport) int __stdcall FindWindowA(char *, int);
 __declspec(dllimport) unsigned int __stdcall WinExec(char *, unsigned int);
 
@@ -9,13 +9,13 @@ int start_net_dde()
 {
     unsigned int pp;
 
-    DAT_0054cb04 = FindWindowA("NetDDEMainWdw", 0);
-    if (DAT_0054cb04 == 0) {
+    network_dde_window = FindWindowA("NetDDEMainWdw", 0);
+    if (network_dde_window == 0) {
         pp = WinExec("NETDDE.EXE", 8);
         if (pp <= 0x1f) {
             return 0;
         }
-        DAT_0054cb04 = FindWindowA("NetDDEMainWdw", 0);
+        network_dde_window = FindWindowA("NetDDEMainWdw", 0);
     }
     return 1;
 }

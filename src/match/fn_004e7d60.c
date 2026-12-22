@@ -8,18 +8,17 @@
 #include "news.h"
 #include "control.h"
 
-extern char DAT_005b7980;
-extern char DAT_005b7a30;
+extern char news_page_stories;
+extern char waiting_page_stories;
 extern short page_context;
 extern int page_choice_1;
 extern char ui_mode;
 extern int main_window;
 extern int panel_control;
 extern int active_control;
-extern char DAT_0071ac6c;
-extern unsigned char DAT_0071ac70;
-extern char DAT_0071ac74;
-extern char s_Click_Me_For_A_Cheat__0071afc0[];
+extern char shown_news_count;
+extern unsigned char more_news_waiting;
+extern char waiting_news_count;
 int show_main_page(void);
 int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
@@ -44,10 +43,10 @@ void news_page_action(void)
     }
     switch(the_control_value) {
     case 1:
-        if (DAT_0071ac70 != 0) {
-            DAT_0071ac70 = 0;
-            DAT_0071ac6c = DAT_0071ac74;
-            memcpy(&DAT_005b7980, &DAT_005b7a30, 0xae);
+        if (more_news_waiting != 0) {
+            more_news_waiting = 0;
+            shown_news_count = waiting_news_count;
+            memcpy(&news_page_stories, &waiting_page_stories, 0xae);
         }
         enable_control(0, 0);
         if (page_context == 0) {
@@ -79,7 +78,7 @@ void news_page_action(void)
     case 4:
         the_menu = GetSystemMenu(main_window, 0);
         AppendMenuA(the_menu, 0x800, 100, (LPCSTR)0x0);
-        AppendMenuA(the_menu, 0, 100, s_Click_Me_For_A_Cheat__0071afc0);
+        AppendMenuA(the_menu, 0, 100, "Click Me For A Cheat!");
         break;
     case 5:
         open_developer_page();

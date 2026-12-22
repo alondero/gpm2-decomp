@@ -4,14 +4,14 @@
 #include "car.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern short race_team;
 extern short focus_car;
 extern short car_count;
 extern unsigned char session_type;
 extern char text_colour;
-extern char DAT_00718788;
-extern char DAT_00718884[];
-extern char DAT_00718888[];
+extern char track_clicks;
 extern int draw_number();
 extern int draw_text();
 extern int draw_line();
@@ -37,8 +37,8 @@ void draw_pick_car_on_track_page(void)
     car = team_car(0, race_team);
     this_other_car = team_car(1, race_team);
     this_car = team_car(2, race_team);
-    if (DAT_00718788 > 0 && session_type != 5) {
-        DAT_00718788 = 0;
+    if (track_clicks > 0 && session_type != 5) {
+        track_clicks = 0;
     }
     restore_area(0, 0, 0x13a, 0xe6);
     for (; car_count > the_car; the_car++) {
@@ -86,7 +86,7 @@ void draw_pick_car_on_track_page(void)
             draw_number(the_number, local_14 + 3, cars[the_car].y, 0);
             goto LAB_0048531f;
             if (cars[the_car].state == 0x84 || cars[the_car].state == 0x85 || cars[the_car].state == 0x86) {
-                draw_text((int)DAT_00718884, local_14 + 7, cars[the_car].y, 0);
+                draw_text("P", local_14 + 7, cars[the_car].y, 0);
             }
             else {
                 if (session_type == 5) {
@@ -96,7 +96,7 @@ void draw_pick_car_on_track_page(void)
                     draw_number(cars[the_car].position + 1, local_14 + 3, cars[the_car].y, 0);
                 }
                 else {
-                    draw_text((int)DAT_00718888, local_14 + 3, cars[the_car].y, 0);
+                    draw_text("--", local_14 + 3, cars[the_car].y, 0);
                 }
             }
         }

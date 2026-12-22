@@ -3,10 +3,11 @@
 
 #include "window.h"
 
+extern char app_title[];
 extern char no_key_action[];
 extern char draw_car_setup_page[];
 extern char draw_tag_page[];
-extern int DAT_0053e000;
+extern int activate_flag;
 extern int chat_window;
 extern int network_mode;
 extern int movie_loops;
@@ -30,15 +31,15 @@ extern int app_instance;
 extern int memory_dc;
 extern int palette;
 extern int window_handle;
-extern unsigned char DAT_00715004;
-extern int DAT_00715054;
+extern unsigned char game_is_starting;
+extern int shutting_down;
 extern int pressed_key;
 extern int message_box_state;
 extern int page_is_opening;
 extern int movie;
 extern int current_window;
-extern int DAT_0071b950;
-extern int DAT_0071b954;
+extern int chat_key;
+extern int chat_key_is_on;
 extern int DAT_0071b96c;
 extern int menu_key_pressed();
 extern int __stdcall movie_window_message(int, int, int, int);
@@ -188,7 +189,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             else {
                 LoadStringA(app_instance, 0x3b02, (int)text_buffer, 0xff);
                 _f.text = (int)text_buffer;
-                show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
+                show_message(main_window, _f.text, app_title, 0);
             }
         }
         else {
@@ -323,7 +324,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             panel_key_down();
             break;
         }
-        if (network_mode != 0 && DAT_0071b954 != 0 && (DAT_0071b950 + 0) == wparam) {
+        if (network_mode != 0 && chat_key_is_on != 0 && (chat_key + 0) == wparam) {
             if (chat_window_is_open() == 0) {
                 create_chat_window();
             }
@@ -361,7 +362,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
     case 0x14:
         return 0;
     case 6:
-        if (DAT_00715004 == 1 || page_is_opening != 0) {
+        if (game_is_starting == 1 || page_is_opening != 0) {
             return 0;
         }
         switch (message_box_state) {
@@ -389,8 +390,8 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         }
         break;
     case 0x1c:
-        DAT_0053e000 = wparam;
-        if (DAT_0053e000 == 0) {
+        activate_flag = wparam;
+        if (activate_flag == 0) {
             DAT_006e5710 = 0;
             hide_windows();
             if (ui_mode == 2) {
@@ -403,13 +404,13 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             unlock_buffers();
         }
         else {
-            if (DAT_00715004 == 0) {
+            if (game_is_starting == 0) {
                 show_windows();
             }
             lock_buffers();
             SetFocus(main_window);
-            if (DAT_00715054 == 0) {
-                switch_system_colours(DAT_0053e000);
+            if (shutting_down == 0) {
+                switch_system_colours(activate_flag);
                 if (palette != 0) {
                     _f.dc = GetDC(handle);
                     use_palette(_f.dc, palette, 0);

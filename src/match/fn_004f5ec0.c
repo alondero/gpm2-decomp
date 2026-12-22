@@ -6,7 +6,7 @@
 
 typedef int code();
 
-extern char DAT_0058ab10;
+extern char window_draw_calls;
 extern char DAT_0058abd4;
 extern int window_handle;
 extern int current_window;
@@ -23,8 +23,8 @@ void redraw_current_window(void)
     }
     else {
         if (((&DAT_0058abd4)[current_window * 0x555a] & 1) == 1) {
-            if (*(int *)(&DAT_0058ab10 + current_window * 4) != 0) {
-                (**(code **)(&DAT_0058ab10 + current_window * 4))();
+            if (*(int *)(&window_draw_calls + current_window * 4) != 0) {
+                (**(code **)(&window_draw_calls + current_window * 4))();
             }
             if (((&DAT_0058abd4)[current_window * 0x555a] & 8) == 8) {
                 paint_window(current_window, 0, 0, rect.right - rect.left, rect.bottom - rect.top,

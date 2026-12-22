@@ -4,7 +4,7 @@
 #include "window.h"
 
 extern unsigned char session_type;
-extern int DAT_00695f00;
+extern int page_draw;
 extern char ui_mode;
 int draw_race_page();
 int draw_two_cars_page();
@@ -18,8 +18,8 @@ int show_notice(int text, int param_2, int param_3)
         return 0;
     }
     if (session_type != 0) {
-        if (DAT_00695f00 == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page ||
-            DAT_00695f00 == (int)draw_race_page || windows[0].page_draw == (int)draw_race_page) {
+        if (page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page ||
+            page_draw == (int)draw_race_page || windows[0].page_draw == (int)draw_race_page) {
         } else {
             return 0;
         }

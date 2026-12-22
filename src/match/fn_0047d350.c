@@ -4,8 +4,8 @@
 #include "team.h"
 
 extern short race_index;
-extern unsigned char DAT_007181f0;
-extern unsigned char DAT_00718480;
+extern unsigned char goods_values;
+extern unsigned char goods_flags;
 
 unsigned int licence_value(int team, int goods, int races)
 {
@@ -29,9 +29,9 @@ unsigned int licence_value(int team, int goods, int races)
     local_48[0xe] = 0x5a;
     local_48[0xf] = 0x5a;
     local_48[0x10] = 0x5a;
-    result = *(int *)(&DAT_007181f0 + goods * 4) * races * 1000;
+    result = *(int *)(&goods_values + goods * 4) * races * 1000;
     if (5 < race_index) {
-        if (((&DAT_00718480)[goods] & 8) != 0) {
+        if (((&goods_flags)[goods] & 8) != 0) {
             result = local_48[0x10 - (unsigned int)teams[team].position] * result;
         }
         else {

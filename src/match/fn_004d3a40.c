@@ -16,48 +16,6 @@ extern unsigned char designer_names;
 extern unsigned char driver_names;
 extern unsigned char commercial_manager_names;
 extern unsigned char text_colour;
-extern char s_Bonus__race___ld__Bonus_champ____0071a394[];
-extern char s_Bonus__race___ld__Bonus_champ____0071a450[];
-extern char s_Bonus__race___ld__Bonus_champ____0071a50c[];
-extern char s_Bonus__race___ld__Bonus_champ____0071a5c8[];
-extern char s_Bonus__race___ld__Bonus_champ____0071a684[];
-extern char s_Bonus__race___ld__Bonus_champ____0071a6d4[];
-extern char s_Bonus__race___ld__Bonus_champ____0071a724[];
-extern char s_Borrow__ld_0071a31c[];
-extern char s_Car_speeds__0071a348[];
-extern char s_Cash_in_bank__ld_0071a2f8[];
-extern char s_Dept__morale____d__0071a3b8[];
-extern char s_Dept__morale____d__0071a474[];
-extern char s_Dept__morale____d__0071a530[];
-extern char s_Dept__morale____d__0071a5ec[];
-extern char s_Engine__0071a2bc[];
-extern char s_Loan_amount__ld_0071a30c[];
-extern char s_MU_points__Race____ld_R_D____ld_0071a354[];
-extern char s_Morale____d__0071a6a8[];
-extern char s_Morale____d__0071a6f8[];
-extern char s_Morale____d__0071a748[];
-extern char s_Repay__ld_0071a328[];
-extern char s_Salary__ld_for__d_races__0071a668[];
-extern char s_Salary__ld_for__d_races__0071a6b8[];
-extern char s_Salary__ld_for__d_races__0071a708[];
-extern char s_Salary__ld_for__ld_races__0071a378[];
-extern char s_Salary__ld_for__ld_races__0071a434[];
-extern char s_Salary__ld_for__ld_races__0071a4f0[];
-extern char s_Salary__ld_for__ld_races__0071a5ac[];
-extern char s_Successive_wins__d_0071a334[];
-extern char s_Team_morale__d_0071a2e8[];
-extern char s_Times_Cheated__d_0071a2a8[];
-extern char s___1___d__s__0071a2d0[];
-extern char s___2___d__s__0071a2dc[];
-extern char s_curr__d__s__0071a2c4[];
-extern char s_str_0071a3cc[];
-extern char s_str_0071a3fc[];
-extern char s_str_0071a488[];
-extern char s_str_0071a4b8[];
-extern char s_str_0071a544[];
-extern char s_str_0071a574[];
-extern char s_str_0071a600[];
-extern char s_str_0071a630[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 int fill_area(int x, int y, int width, int height, int colour);
@@ -81,7 +39,7 @@ void draw_developer_values(void)
         y = y + 0xf;
         draw_text(&team_names + (unsigned int)teams[page_choice_3].name * 0x14, 0x145,
             y, 0);
-        sprintf(text, s_Times_Cheated__d_0071a2a8, (unsigned int)teams[page_choice_3].times_cheated);
+        sprintf(text, "Times Cheated=%d", (unsigned int)teams[page_choice_3].times_cheated);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
         trim_name(&engine_names + (unsigned int)teams[page_choice_3].engine * 0x14, trimmed);
@@ -90,42 +48,42 @@ void draw_developer_values(void)
         trim_name(&engine_names + (unsigned int)teams[page_choice_3].older_engine * 0x14, this_trimmed)
             ;
         y = y + 0xf;
-        draw_text(s_Engine__0071a2bc, 0x145, y, 0);
-        sprintf(text, s_curr__d__s__0071a2c4, (unsigned int)teams[page_choice_3].engine,
+        draw_text("Engine:", 0x145, y, 0);
+        sprintf(text, "curr=%d(%s)", (unsigned int)teams[page_choice_3].engine,
             trimmed);
         y = y + 0xf;
         draw_text(text, 0x163, y, 0);
-        sprintf(text, s___1___d__s__0071a2d0, (unsigned int)teams[page_choice_3].previous_engine,
+        sprintf(text, "#-1 =%d(%s)", (unsigned int)teams[page_choice_3].previous_engine,
             the_trimmed);
         y = y + 0xf;
         draw_text(text, 0x163, y, 0);
-        sprintf(text, s___2___d__s__0071a2dc, (unsigned int)teams[page_choice_3].older_engine,
+        sprintf(text, "#-2 =%d(%s)", (unsigned int)teams[page_choice_3].older_engine,
             this_trimmed);
         y = y + 0xf;
         draw_text(text, 0x163, y, 0);
-        sprintf(text, s_Team_morale__d_0071a2e8, (unsigned int)teams[page_choice_3].morale);
+        sprintf(text, "Team morale=%d", (unsigned int)teams[page_choice_3].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Cash_in_bank__ld_0071a2f8,
+        sprintf(text, "Cash in bank=%ld",
             teams[page_choice_3].cash);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Loan_amount__ld_0071a30c,
+        sprintf(text, "Loan amount=%ld",
             teams[page_choice_3].loan);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Borrow__ld_0071a31c, teams[page_choice_3].loan_borrow);
+        sprintf(text, "Borrow=%ld", teams[page_choice_3].loan_borrow);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Repay__ld_0071a328, teams[page_choice_3].loan_repay);
+        sprintf(text, "Repay=%ld", teams[page_choice_3].loan_repay);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Successive_wins__d_0071a334, (unsigned int)teams[page_choice_3].successive_wins
+        sprintf(text, "Successive wins=%d", (unsigned int)teams[page_choice_3].successive_wins
             );
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
         y = y + 0xf;
-        draw_text(s_Car_speeds__0071a348, 0x145, y, 0);
+        draw_text("Car speeds:", 0x145, y, 0);
         draw_number((int)straight_speeds[page_choice_3][0].speed[0], 400, y, 0);
         draw_number((int)corner_speeds[page_choice_3][0].speed[0], 0x1ae, y, 0);
         y = y + 0xf;
@@ -134,7 +92,7 @@ void draw_developer_values(void)
         y = y + 0xf;
         draw_number((int)straight_speeds[page_choice_3][2].speed[0], 400, y, 0);
         draw_number((int)corner_speeds[page_choice_3][2].speed[0], 0x1ae, y, 0);
-        sprintf(text, s_MU_points__Race____ld_R_D____ld_0071a354,
+        sprintf(text, "MU points: Race = %ld   R&D = %ld",
             teams[page_choice_3].mechanics.available,
             teams[page_choice_3].mechanics.output);
         y = y + 0xf;
@@ -144,21 +102,21 @@ void draw_developer_values(void)
         y = y + 0xf;
         draw_text(&designer_names + page_choice_3 * 0x14, 0x145, y, 0);
         draw_text(&team_names + (char)designers[page_choice_3].team * 0x14, 500, y, 0);
-        sprintf(text, s_Salary__ld_for__ld_races__0071a378,
+        sprintf(text, "Salary %ld for %ld races.",
             designers[page_choice_3].salary,
             designers[page_choice_3].contract_length);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Bonus__race___ld__Bonus_champ____0071a394,
+        sprintf(text, "Bonus (race) %ld, Bonus(champ) %ld.",
             designers[page_choice_3].race_bonus,
             designers[page_choice_3].championship_bonus);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Dept__morale____d__0071a3b8,
+        sprintf(text, "Dept. morale = %d.",
             (int)designers[page_choice_3].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_str_0071a3cc,
+        sprintf(text, "Assistant numbers = %d -> %d -> %d -> %d -> %d",
             (int)designers[page_choice_3].assistants[4],
             (int)designers[page_choice_3].assistants[3],
             (int)designers[page_choice_3].assistants[2],
@@ -166,7 +124,7 @@ void draw_developer_values(void)
             (int)designers[page_choice_3].assistants[0]);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_str_0071a3fc,
+        sprintf(text, "Assistant salarys = %ld -> %ld ->~    %ld -> %ld -> %ld",
             designers[page_choice_3].assistant_salary[4],
             designers[page_choice_3].assistant_salary[3],
             designers[page_choice_3].assistant_salary[2],
@@ -179,21 +137,21 @@ void draw_developer_values(void)
         y = y + 0xf;
         draw_text(&engineer_names + page_choice_3 * 0x14, 0x145, y, 0);
         draw_text(&team_names + (char)engineers[page_choice_3].team * 0x14, 500, y, 0);
-        sprintf(text, s_Salary__ld_for__ld_races__0071a434,
+        sprintf(text, "Salary %ld for %ld races.",
             engineers[page_choice_3].salary,
             engineers[page_choice_3].contract_length);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Bonus__race___ld__Bonus_champ____0071a450,
+        sprintf(text, "Bonus (race) %ld, Bonus(champ) %ld.",
             engineers[page_choice_3].race_bonus,
             engineers[page_choice_3].championship_bonus);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Dept__morale____d__0071a474,
+        sprintf(text, "Dept. morale = %d.",
             (int)engineers[page_choice_3].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_str_0071a488,
+        sprintf(text, "Assistant numbers = %d -> %d -> %d -> %d -> %d",
             (int)engineers[page_choice_3].assistants[4],
             (int)engineers[page_choice_3].assistants[3],
             (int)engineers[page_choice_3].assistants[2],
@@ -201,7 +159,7 @@ void draw_developer_values(void)
             (int)engineers[page_choice_3].assistants[0]);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_str_0071a4b8,
+        sprintf(text, "Assistant salarys = %ld -> %ld -> %ld~   -> %ld -> %ld",
             engineers[page_choice_3].assistant_salary[4],
             engineers[page_choice_3].assistant_salary[3],
             engineers[page_choice_3].assistant_salary[2],
@@ -214,21 +172,21 @@ void draw_developer_values(void)
         y = y + 0xf;
         draw_text(&commercial_manager_names + page_choice_3 * 0x14, 0x145, y, 0);
         draw_text(&team_names + (char)commercial_managers[page_choice_3].team * 0x14, 500, y, 0);
-        sprintf(text, s_Salary__ld_for__ld_races__0071a4f0,
+        sprintf(text, "Salary %ld for %ld races.",
             commercial_managers[page_choice_3].salary,
             commercial_managers[page_choice_3].contract_length);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Bonus__race___ld__Bonus_champ____0071a50c,
+        sprintf(text, "Bonus (race) %ld, Bonus(champ) %ld.",
             commercial_managers[page_choice_3].race_bonus,
             commercial_managers[page_choice_3].championship_bonus);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Dept__morale____d__0071a530,
+        sprintf(text, "Dept. morale = %d.",
             (int)commercial_managers[page_choice_3].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_str_0071a544,
+        sprintf(text, "Assistant numbers = %d -> %d -> %d -> %d -> %d",
             (int)commercial_managers[page_choice_3].assistants[4],
             (int)commercial_managers[page_choice_3].assistants[3],
             (int)commercial_managers[page_choice_3].assistants[2],
@@ -236,7 +194,7 @@ void draw_developer_values(void)
             (int)commercial_managers[page_choice_3].assistants[0]);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_str_0071a574,
+        sprintf(text, "Assistant salarys = %ld -> %ld -> %ld~    -> %ld -> %ld",
             commercial_managers[page_choice_3].assistant_salary[4],
             commercial_managers[page_choice_3].assistant_salary[3],
             commercial_managers[page_choice_3].assistant_salary[2],
@@ -249,21 +207,21 @@ void draw_developer_values(void)
         y = y + 0xf;
         draw_text(&mechanic_names + page_choice_3 * 0x14, 0x145, y, 0);
         draw_text(&team_names + (char)mechanics[page_choice_3].team * 0x14, 500, y, 0);
-        sprintf(text, s_Salary__ld_for__ld_races__0071a5ac,
+        sprintf(text, "Salary %ld for %ld races.",
             mechanics[page_choice_3].salary,
             mechanics[page_choice_3].contract_length);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Bonus__race___ld__Bonus_champ____0071a5c8,
+        sprintf(text, "Bonus (race) %ld, Bonus(champ) %ld.",
             mechanics[page_choice_3].race_bonus,
             mechanics[page_choice_3].championship_bonus);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Dept__morale____d__0071a5ec,
+        sprintf(text, "Dept. morale = %d.",
             (int)mechanics[page_choice_3].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_str_0071a600,
+        sprintf(text, "Assistant numbers = %d -> %d -> %d -> %d -> %d",
             (int)mechanics[page_choice_3].assistants[4],
             (int)mechanics[page_choice_3].assistants[3],
             (int)mechanics[page_choice_3].assistants[2],
@@ -271,7 +229,7 @@ void draw_developer_values(void)
             (int)mechanics[page_choice_3].assistants[0]);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_str_0071a630,
+        sprintf(text, "Assistant salarys = %ld -> %ld -> %ld~    -> %ld -> %ld",
             mechanics[page_choice_3].assistant_salary[4],
             mechanics[page_choice_3].assistant_salary[3],
             mechanics[page_choice_3].assistant_salary[2],
@@ -285,17 +243,17 @@ void draw_developer_values(void)
         draw_text(&driver_names + page_choice_3 * 0x15, 0x145, y, 0);
         draw_text(&team_names + (unsigned int)drivers[page_choice_3].team * 0x14, 500,
             y, 0);
-        sprintf(text, s_Salary__ld_for__d_races__0071a668,
+        sprintf(text, "Salary %ld for %d races.",
             drivers[page_choice_3].salary,
             (unsigned int)drivers[page_choice_3].contract_races);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Bonus__race___ld__Bonus_champ____0071a684,
+        sprintf(text, "Bonus (race) %ld, Bonus(champ) %ld.",
             drivers[page_choice_3].race_bonus,
             drivers[page_choice_3].championship_bonus);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Morale____d__0071a6a8, (int)(char)drivers[page_choice_3].morale);
+        sprintf(text, "Morale = %d.", (int)(char)drivers[page_choice_3].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
         break;
@@ -304,17 +262,17 @@ void draw_developer_values(void)
         draw_text(&driver_names + (page_choice_3 + 0x10) * 0x15, 0x145, y, 0);
         draw_text(&team_names + (unsigned int)drivers[page_choice_3 + 16].team * 0x14,
             500, y, 0);
-        sprintf(text, s_Salary__ld_for__d_races__0071a6b8,
+        sprintf(text, "Salary %ld for %d races.",
             drivers[page_choice_3 + 16].salary,
             (unsigned int)drivers[page_choice_3 + 16].contract_races);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Bonus__race___ld__Bonus_champ____0071a6d4,
+        sprintf(text, "Bonus (race) %ld, Bonus(champ) %ld.",
             drivers[page_choice_3 + 16].race_bonus,
             drivers[page_choice_3 + 16].championship_bonus);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Morale____d__0071a6f8,
+        sprintf(text, "Morale = %d.",
             (int)(char)drivers[page_choice_3 + 16].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
@@ -324,17 +282,17 @@ void draw_developer_values(void)
         draw_text(&driver_names + (page_choice_3 + 0x20) * 0x15, 0x145, y, 0);
         draw_text(&team_names + (unsigned int)drivers[page_choice_3 + 32].team * 0x14,
             500, y, 0);
-        sprintf(text, s_Salary__ld_for__d_races__0071a708,
+        sprintf(text, "Salary %ld for %d races.",
             drivers[page_choice_3 + 32].salary,
             (unsigned int)drivers[page_choice_3 + 32].contract_races);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Bonus__race___ld__Bonus_champ____0071a724,
+        sprintf(text, "Bonus (race) %ld, Bonus(champ) %ld.",
             drivers[page_choice_3 + 32].race_bonus,
             drivers[page_choice_3 + 32].championship_bonus);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);
-        sprintf(text, s_Morale____d__0071a748,
+        sprintf(text, "Morale = %d.",
             (int)(char)drivers[page_choice_3 + 32].morale);
         y = y + 0xf;
         draw_text(text, 0x145, y, 0);

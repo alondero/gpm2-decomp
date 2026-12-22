@@ -8,8 +8,6 @@ extern unsigned short game_options;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int app_instance;
-extern char s_per_grp_pcx_0071597c[];
-extern char s_td_pman_pcx_00715988[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int palette_is_black(void);
 int load_backdrop(char *name, int flags);
@@ -22,8 +20,8 @@ void draw_advice_options_panel(void)
     char *the_slot4;
     char *this_slot3;
 
-    load_backdrop(s_per_grp_pcx_0071597c, 0x34);
-    load_backdrop(s_td_pman_pcx_00715988, 0x34);
+    load_backdrop("per_grp.pcx", 0x34);
+    load_backdrop("td_pman.pcx", 0x34);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x12c3, &text_buffer, 0xff);
     the_slot0 = &text_buffer;

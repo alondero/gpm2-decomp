@@ -17,8 +17,8 @@ extern int panel_flags;
 extern int panel_event;
 extern char active_control[];
 extern int icon_label_is_shown;
-extern unsigned char DAT_0071761c;
-extern char DAT_00717620;
+extern unsigned char last_icon_button;
+extern char icon_button;
 extern int draw_picture();
 extern int show_area();
 extern int icon_bar_choice();
@@ -47,13 +47,13 @@ void icon_bar_action(void)
                 *(int *)last_icon = icon_at_mouse + 1;
                 if (*(int *)last_icon >= 0 && *(int *)last_icon <= 0x30) {
                     if (*(int *)last_icon == 0x2a) {
-                        *(int *)last_icon = DAT_0071761c;
-                        DAT_0071761c = DAT_00717620;
-                        DAT_00717620 = *(char *)last_icon;
+                        *(int *)last_icon = last_icon_button;
+                        last_icon_button = icon_button;
+                        icon_button = *(char *)last_icon;
                     }
                     else {
-                        DAT_0071761c = DAT_00717620;
-                        DAT_00717620 = *(char *)last_icon;
+                        last_icon_button = icon_button;
+                        icon_button = *(char *)last_icon;
                     }
                     icon_bar_choice(*(int *)last_icon);
                 }
@@ -99,13 +99,13 @@ void icon_bar_action(void)
             *(int *)active_control = page_controls[*(int *)active_control].value - 0x64;
             if (*(int *)active_control >= 0 && *(int *)active_control <= 0x30) {
                 if (*(int *)active_control == 0x2a) {
-                    *(int *)active_control = DAT_0071761c;
-                    DAT_0071761c = DAT_00717620;
-                    DAT_00717620 = *(char *)active_control;
+                    *(int *)active_control = last_icon_button;
+                    last_icon_button = icon_button;
+                    icon_button = *(char *)active_control;
                 }
                 else {
-                    DAT_0071761c = DAT_00717620;
-                    DAT_00717620 = *(char *)active_control;
+                    last_icon_button = icon_button;
+                    icon_button = *(char *)active_control;
                 }
                 icon_bar_choice(*(int *)active_control);
             }

@@ -13,8 +13,6 @@ extern short two_cars_view_on;
 extern unsigned char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern char s_weat_d_pcx_0071bef0[];
-extern char s_weatpic_d_pcx_0071bee0[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int load_backdrop(char *name, unsigned int flags);
@@ -58,13 +56,13 @@ void draw_weather_report_panel(void)
     the_table[0x18] = 2;
     text_colour = 0xb;
     if (two_cars_view_on != 0) {
-        sprintf(this_name, s_weatpic_d_pcx_0071bee0, target_weather + 1);
+        sprintf(this_name, "weatpic%d.pcx", target_weather + 1);
         i = 0x11a;
         j = 0xd4;
         load_page_picture(this_name, 0x115, 0x24, 0x140, 200, 0x14);
     }
     else {
-        sprintf(this_name, s_weat_d_pcx_0071bef0, target_weather + 1);
+        sprintf(this_name, "weat%d.pcx", target_weather + 1);
         load_backdrop(this_name, 0x34);
         i = 0xa1;
         j = 0x102;

@@ -7,7 +7,7 @@ extern int network_player;
 extern int network_players;
 extern int network_mode;
 extern int DAT_00638ba8;
-extern unsigned char DAT_0064604f;
+extern unsigned char lap_time_watchers;
 extern char DAT_00662c80;
 extern unsigned char session_type;
 int car_in_place(int place);
@@ -67,7 +67,7 @@ void send_lap_times(void)
         }
     first_scan_done:
         for (f.local_174 = 1; (network_players + 0) > f.local_174; f.local_174 = f.local_174 + 1) {
-            if ((((unsigned int)DAT_0064604f + 0) & (1 << *(&f.local_174))) != 0) {
+            if ((((unsigned int)lap_time_watchers + 0) & (1 << *(&f.local_174))) != 0) {
                 send_packet(0x43, 0, f.local_174, 0, &f.count, (int)f.local_10 - (int)&f.count);
             }
         }

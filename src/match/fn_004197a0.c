@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern int DAT_006b7428;
+extern int marked_driver;
 extern short player_team;
 extern int memset();
 extern int rand();
@@ -17,9 +17,9 @@ void pick_spare_driver(void)
     local_1 = 0;
     the_driver = 0x4e;
     do {
-        DAT_006b7428 = rand() * 0x1e / 0x7fff + 0x1e;
-    } while (drivers[DAT_006b7428].team <= 0xd);
-    drivers[the_driver] = drivers[DAT_006b7428];
+        marked_driver = rand() * 0x1e / 0x7fff + 0x1e;
+    } while (drivers[marked_driver].team <= 0xd);
+    drivers[the_driver] = drivers[marked_driver];
     drivers[the_driver].season_wins = 0;
     drivers[the_driver].team = 0xe;
     drivers[the_driver].season_points = 0;

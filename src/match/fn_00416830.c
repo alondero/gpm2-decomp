@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned char DAT_006b756c;
+extern unsigned char page_subject_before;
 extern unsigned char text_buffer;
 extern unsigned char page_subject;
 extern unsigned int panel_x;
@@ -29,7 +29,7 @@ void show_pick_driver_to_view_panel(void)
     this_team = 0;
     this_count = 0;
     dead_a = scratch_buffer;
-    DAT_006b756c = (unsigned char)page_subject;
+    page_subject_before = (unsigned char)page_subject;
     LoadStringA(app_instance, 0x1914, &text_buffer, 0xff);
     the_title = (int)&text_buffer;
     open_panel(the_title, 0, 0, 1, draw_pick_driver_to_view_panel, pick_driver_to_view_panel_action);

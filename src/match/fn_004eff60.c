@@ -6,7 +6,6 @@
 extern short page_context;
 extern int page_choice_1;
 extern short player_team;
-extern char DAT_0071b2a4;
 int no_key_action(void);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -38,7 +37,7 @@ void show_tyre_contract_page(void)
     else {
         open_page(draw_tyre_contract_page, tyre_contract_page_action, ignore_key);
     }
-    add_control(0, &DAT_0071b2a4, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     this_y = 0x56;
     for (i = 0; i < 5; i = i + 1) {
         add_control(abStack_24[i * 6 + 4], tyre_suppliers[(unsigned int)abStack_24[i * 6 + 4]].name, 0x1b

@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef sprintf
 
-extern unsigned int DAT_0068118c;
+extern unsigned int brake_marker_x;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned char DAT_006b47ac;
@@ -35,7 +35,7 @@ void draw_brake_balance(int redraw)
     }
     local_1 = local_2 * 100 / 128;
     the_percent = 100 - local_1;
-    draw_picture(0, DAT_0068118c, 0x168, 0x10, 0xc, page_button_pictures + 0x9060);
+    draw_picture(0, brake_marker_x, 0x168, 0x10, 0xc, page_button_pictures + 0x9060);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x26b3, &text_buffer, 0xff);
     format_2 = (int)&text_buffer;

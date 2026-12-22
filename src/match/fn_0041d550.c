@@ -8,10 +8,6 @@ extern char DAT_006ad176;
 extern char DAT_006b3d56;
 extern int page_subject;
 extern char staff_kind;
-extern char DAT_00715de8;
-extern char DAT_00715dec;
-extern char DAT_00715df0;
-extern char DAT_00715df4;
 int order_assistant_salaries(void);
 int draw_term_values(void);
 int draw_department_wages(unsigned char redraw);
@@ -34,7 +30,7 @@ void set_salary_fields(int param_1)
             order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
-            sprintf(&page_text + i * 0x32, &DAT_00715de8,
+            sprintf(&page_text + i * 0x32, "%ld",
                 *(unsigned int *)(&DAT_006b3d56 + (5 - i) * 4 + page_subject * 0x4c));
         }
         find_salary_ranges();
@@ -50,7 +46,7 @@ void set_salary_fields(int param_1)
             order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
-            sprintf(&page_text + i * 0x32, &DAT_00715dec,
+            sprintf(&page_text + i * 0x32, "%ld",
                 *(unsigned int *)(&DAT_006ac506 + (5 - i) * 4 + page_subject * 0x4c));
         }
         find_salary_ranges();
@@ -66,7 +62,7 @@ void set_salary_fields(int param_1)
             order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
-            sprintf(&page_text + i * 0x32, &DAT_00715df0,
+            sprintf(&page_text + i * 0x32, "%ld",
                 *(unsigned int *)(&DAT_006ad176 + (5 - i) * 4 + page_subject * 0x4c));
         }
         find_salary_ranges();
@@ -82,7 +78,7 @@ void set_salary_fields(int param_1)
             order_assistant_salaries();
         }
         for (i = 1; i < 6; i = i + 1) {
-            sprintf(&page_text + i * 0x32, &DAT_00715df4,
+            sprintf(&page_text + i * 0x32, "%ld",
                 *(unsigned int *)(&DAT_0069d268 + (5 - i) * 4 + page_subject * 0x4e));
         }
         find_salary_ranges();

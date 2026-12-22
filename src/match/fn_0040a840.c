@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040a840.
 
-extern short DAT_006ba6e8;
-extern short DAT_006ba6ea;
-extern short DAT_006ba6ec;
-extern short DAT_006ba6ee;
+extern short menu_area_left;
+extern short menu_area_top;
+extern short menu_area_right;
+extern short menu_area_bottom;
 extern char menus_are_on;
 extern char menu_mode;
 extern char ui_mode;
@@ -17,12 +17,12 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 void close_menu(void)
 {
     restore_menu_area();
-    refresh_area((int)DAT_006ba6e8, (int)DAT_006ba6ea, (int)DAT_006ba6ec - (int)DAT_006ba6e8,
-        (int)DAT_006ba6ee - (int)DAT_006ba6ea);
-    DAT_006ba6e8 = 0xffff;
-    DAT_006ba6ec = 0xffff;
-    DAT_006ba6ea = 0xffff;
-    DAT_006ba6ee = 0xffff;
+    refresh_area((int)menu_area_left, (int)menu_area_top, (int)menu_area_right - (int)menu_area_left,
+        (int)menu_area_bottom - (int)menu_area_top);
+    menu_area_left = 0xffff;
+    menu_area_right = 0xffff;
+    menu_area_top = 0xffff;
+    menu_area_bottom = 0xffff;
     ui_mode = menu_mode;
     menus_are_on = 1;
     _DAT_00715400 = 1;

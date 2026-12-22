@@ -13,8 +13,7 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern int large_buttons;
-extern unsigned char DAT_0071505c;
-extern char DAT_00717958[];
+extern unsigned char developer_mode;
 extern char research_line_names[];
 extern int draw_text();
 extern int text_width();
@@ -107,14 +106,14 @@ void draw_driver_aids_page(void)
         text_colour = 0xb;
         _f.local_8 = *(int *)((char *)&_f.local_34 + _f.i * 4) + 0x1e;
         draw_text(*(int *)(research_line_names + _f.i * 4), _f.local_8 - (text_width(*(int *)(research_line_names + _f.i * 4), 0) >> 1), *(int *)((char *)&_f.local_74 + _f.i * 4) - 0x12, 0);
-        if (player_team == page_choice_1 || DAT_0071505c != 0 || page_context == 6) {
+        if (player_team == page_choice_1 || developer_mode != 0 || page_context == 6) {
             _f.value = *(unsigned char *)(DAT_0069f050 + _f.i + page_choice_1 * 0xe78);
             LoadStringA(app_instance, 0x23a4, (int)text_buffer, 0xff);
             _f.format = (int)text_buffer;
             sprintf((int)_f.text_2, _f.format, _f.value / 0xa);
         }
         else {
-            strcpy((int)_f.text_2, (int)DAT_00717958);
+            strcpy((int)_f.text_2, "???");
             _f.value = 0x64;
             _f.y = *(int *)((char *)&_f.local_74 + _f.i * 4) + 0x2f;
             _f.local_4c = *(unsigned char *)(DAT_0069f050 + _f.i + page_choice_1 * 0xe78);

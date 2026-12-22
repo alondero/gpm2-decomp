@@ -13,15 +13,8 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern short current_year;
-extern char DAT_00716260[];
-extern char DAT_00716278[];
-extern char DAT_00719958[];
-extern char DAT_00719968[];
-extern char DAT_00719970[];
-extern char DAT_00719978[];
-extern char DAT_0071999c[];
-extern char DAT_007199a4[];
-extern char DAT_007199ac[];
+extern char race_days[];
+extern char race_months[];
 extern int draw_number();
 extern int draw_text();
 extern int draw_page_background();
@@ -83,29 +76,29 @@ void draw_career_end_page(void)
         break;
     case 0x16:
         c = teams[page_choice_2].livery + 0x41;
-        sprintf((int)other_name, (int)DAT_00719958, c, c);
+        sprintf((int)other_name, "news\\13%c%c.pcx", c, c);
         LoadStringA(app_instance, 0x22cb, (int)text_buffer, 0xff);
         text = (int)text_buffer;
-        sprintf((int)text_9, (int)DAT_00719968, (int)(team_names + teams[page_choice_2].name * 0x14), text);
+        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), text);
         break;
     case 0x18:
         LoadStringA(app_instance, 0x22cc, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;
-        sprintf((int)text_9, (int)DAT_00719970, (int)(team_names + teams[page_choice_2].name * 0x14), the_text);
+        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), the_text);
         c = teams[page_choice_2].livery + 0x41;
-        sprintf((int)other_name, (int)DAT_00719978, c, c);
+        sprintf((int)other_name, "news\\13%c%c.pcx", c, c);
         break;
     case 0x19:
         sprintf((int)other_name, "news\\leaves%c.pcx", teams[page_choice_2].livery + 0x41);
         LoadStringA(app_instance, 0x22cd, (int)text_buffer, 0xff);
         text_2 = (int)text_buffer;
-        sprintf((int)text_9, (int)DAT_0071999c, (int)(team_names + teams[page_choice_2].name * 0x14), text_2);
+        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), text_2);
         break;
     default:
         LoadStringA(app_instance, 0x22ce, (int)text_buffer, 0xff);
         text_3 = (int)text_buffer;
-        sprintf((int)text_9, (int)DAT_007199a4, (int)(team_names + teams[page_choice_2].name * 0x14), text_3);
-        sprintf((int)other_name, (int)DAT_007199ac, teams[page_choice_2].livery + 0x41);
+        sprintf((int)text_9, "%s %s", (int)(team_names + teams[page_choice_2].name * 0x14), text_3);
+        sprintf((int)other_name, "news\\leaves%c.pcx", teams[page_choice_2].livery + 0x41);
         break;
     }
     upper_case((int)text_9);
@@ -148,8 +141,8 @@ void draw_career_end_page(void)
             break;
         }
     }
-    the_day = *(unsigned char *)(DAT_00716260 + race_index) - 3;
-    this_month = *(unsigned char *)(DAT_00716278 + race_index);
+    the_day = *(unsigned char *)(race_days + race_index) - 3;
+    this_month = *(unsigned char *)(race_months + race_index);
     if (the_day < 0) {
         the_day += 0x1f;
         this_month--;

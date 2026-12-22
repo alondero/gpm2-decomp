@@ -8,15 +8,15 @@ extern char DAT_005370e0[];
 extern int connection_window;
 extern int dde_instance_handle;
 extern int dde_request;
-extern int DAT_005498d4;
-extern int DAT_0054b840;
+extern int host_dialog_proc;
+extern int master_name_dialog_proc;
 extern char computer_name[];
 extern char dde_dialog_result;
 extern char DAT_0054ccb0[];
 extern int network_player;
 extern char short_team_names[];
-extern int DAT_0071c8c4;
-extern int DAT_0071c8d8;
+extern int dde_game_started;
+extern int dde_role;
 extern int centre_window();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
@@ -33,20 +33,20 @@ int __stdcall master_or_slave_dialog(int handle, int param_2, int param_3, int p
         switch ((unsigned int)param_3) {
         case 0x3ee:
             EndDialog(handle, 0);
-            DAT_0071c8c4 = 0;
+            dde_game_started = 0;
             network_player = 1;
-            DAT_0054b840 = (int)DAT_005370e0;
-            DialogBoxParamA(dde_instance_handle, 0x6b, connection_window, DAT_0054b840, 0);
+            master_name_dialog_proc = (int)DAT_005370e0;
+            DialogBoxParamA(dde_instance_handle, 0x6b, connection_window, master_name_dialog_proc, 0);
             return 1;
         case 0x3ef:
-            DAT_0071c8d8 = 2;
+            dde_role = 2;
             strcpy((int)DAT_0054ccb0, (int)computer_name);
             link_machines[0].conversation = 0;
             strcpy((int)(link_machines[0].team_name), (int)short_team_names);
-            DAT_0071c8c4 = 1;
+            dde_game_started = 1;
             EndDialog(handle, 0);
-            DAT_005498d4 = (int)DAT_00536840;
-            DialogBoxParamA(dde_instance_handle, 0x67, connection_window, DAT_005498d4, 0);
+            host_dialog_proc = (int)DAT_00536840;
+            DialogBoxParamA(dde_instance_handle, 0x67, connection_window, host_dialog_proc, 0);
             return 1;
         case 2:
         case 0x3eb:

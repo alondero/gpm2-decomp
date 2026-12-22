@@ -20,7 +20,7 @@ extern char car_incident[];
 extern short track_points;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern short DAT_0067d830;
+extern short running_cars;
 extern char DAT_006b4780[];
 extern int fitted_part();
 extern int update_race_panel();
@@ -263,7 +263,7 @@ void wear_car(int car)
                 }
             }
         }
-        if (DAT_0067d830 > 0xb && cars[car].lap > 0x2f) {
+        if (running_cars > 0xb && cars[car].lap > 0x2f) {
             if (gearbox_is_strong_enough(the_team, other_seat, engines[teams[the_team].engine].horsepower) == 0 && ((teams[the_team].control == 0 && rand() * 0x78 / 0x7fff == 1) || (teams[the_team].control == 1 && rand() * 0xb / 0x7fff == 1))) {
                 plan_incident(car, 9);
                 *(int *)(other_part_l + 0x84) |= 0x20;
@@ -275,7 +275,7 @@ void wear_car(int car)
                 play_commentary(0x45, 0, 0xc, (char)drivers[cars[car].driver].id, 0, 0, 0);
             }
         }
-        if (cars[car].lap == session_track.laps - 0x15 && DAT_0067d830 > 0xe) {
+        if (cars[car].lap == session_track.laps - 0x15 && running_cars > 0xe) {
             local_15 = *(unsigned char *)(other_part_l + 2) * 2 + 0x1a;
             if (rand() * local_15 / 0x7fff == 1 && cars[car].top_gear == *(short *)(other_part_l + 0x2a)) {
                 (cars[car].top_gear)--;

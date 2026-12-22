@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051deb0.
 
-extern short DAT_00645fe4;
+extern short coverage_follows_focus;
 extern short DAT_0066d3c0[];
 extern unsigned char coverage_flags[];
 extern int DAT_0069eb3b[];
@@ -29,5 +29,5 @@ void reset_tv_coverage(void)
     for (; i < 0x27; i++) {
         coverage_flags[i] = 7;
     }
-    DAT_00645fe4 = 1;
+    coverage_follows_focus = 1;
 }

@@ -4,7 +4,7 @@
 #include "control.h"
 #include "team.h"
 
-extern int DAT_006973e0;
+extern int difficulty_panel_kind;
 extern char new_game_is_open;
 extern int difficulty_choice;
 extern char page_choice_1[];
@@ -26,7 +26,7 @@ void difficulty_panel_action(void)
     case 0:
         game_difficulty = *(int *)page_choice_1;
         teams[0].difficulty = *(char *)page_choice_1;
-        switch (DAT_006973e0) {
+        switch (difficulty_panel_kind) {
         case 0:
             new_game_is_open = 0;
             show_quick_start_page();

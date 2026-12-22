@@ -22,8 +22,6 @@ extern short qualifying_count;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern char s___2d___2d___3d_00718c7c[];
-extern char s___2d___2d___3d_00718c8c[];
 int draw_text();
 unsigned char * driver_name(int driver);
 int draw_page_background(char background);
@@ -174,7 +172,7 @@ void draw_failed_to_qualify_page(void)
             draw_text(&team_names +
                 (unsigned int)teams[cars[f.driver].team].name * 0x14,
                 f.x2, f.y, 0);
-            sprintf(f.text, s___2d___2d___3d_00718c7c,
+            sprintf(f.text, "%.2d:%.2d.%.3d",
                 (int)qualifying_times[f.index].minutes,
                 (int)qualifying_times[f.index].seconds,
                 (int)qualifying_times[f.index].fraction);
@@ -196,7 +194,7 @@ void draw_failed_to_qualify_page(void)
                 draw_text(f.cache26d4, f.right, f.y, 0);
             }
             else {
-                sprintf(f.text, s___2d___2d___3d_00718c8c, (int)f.delta_hour, (int)f.delta_minute,
+                sprintf(f.text, "%.2d:%.2d.%.3d", (int)f.delta_hour, (int)f.delta_minute,
                     (int)f.delta_millis);
                 draw_text(f.text, f.right, f.y, 0);
             }

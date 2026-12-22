@@ -7,7 +7,7 @@ extern int network_mode;
 extern short car_count;
 extern char picking_car_on_track;
 extern int active_control;
-extern char DAT_00718788;
+extern char track_clicks;
 char mouse_is_inside(int left, int top, int right, int bottom);
 int show_race_page(void);
 void show_page(int flags);
@@ -38,9 +38,9 @@ void pick_car_with_mouse(void)
             }
         }
         break;
-        DAT_00718788++;
-        if ((int)(char)DAT_00718788 >= 2) {
-            DAT_00718788 = 0;
+        track_clicks++;
+        if ((int)(char)track_clicks >= 2) {
+            track_clicks = 0;
         }
         draw_pick_car_on_track_page();
         show_page(0);

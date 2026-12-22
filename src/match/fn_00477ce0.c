@@ -14,7 +14,6 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char page_background;
 extern unsigned char team_bar_shown;
-extern char s_td_rad_pcx_00717e70[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
@@ -27,7 +26,7 @@ void draw_research_menu_page(void)
 
     char text [100];
 
-    load_backdrop(s_td_rad_pcx_00717e70, 0x14);
+    load_backdrop("td_rad.pcx", 0x14);
     save_screen();
     page_background = 0xff;
     text_colour = 0xb;

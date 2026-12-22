@@ -6,7 +6,7 @@
 extern short car_count;
 extern int panel_control;
 extern int active_control;
-extern int _DAT_00645fcc;
+extern int shown_car;
 int close_panel(unsigned char flags);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int pick_car_with_mouse(void);
@@ -25,25 +25,25 @@ void car_details_panel_action(void)
     int the_threshold;
     int the_selection;
 
-    this_original = _DAT_00645fcc > 0 ? _DAT_00645fcc : 0;
+    this_original = shown_car > 0 ? shown_car : 0;
     the_selection = 0;
     the_threshold = 0;
     push_window(0);
     close_panel(4);
     if (panel_control == 0) {
-        _DAT_00645fcc = -1;
+        shown_car = -1;
         active_control = 1;
         pick_car_with_mouse();
     }
     else if (panel_control == 0x3df) {
         the_baseline = car_number(this_original);
         the_threshold = -1;
-        for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
-            if (car_is_drawn(_DAT_00645fcc) != 0) {
-                if (car_number(_DAT_00645fcc) < the_baseline) {
-                    if (the_threshold < car_number(_DAT_00645fcc)) {
-                        the_selection = _DAT_00645fcc;
-                        the_threshold = (int)cars[_DAT_00645fcc].position;
+        for (shown_car = 0; shown_car < car_count; shown_car = shown_car + 1) {
+            if (car_is_drawn(shown_car) != 0) {
+                if (car_number(shown_car) < the_baseline) {
+                    if (the_threshold < car_number(shown_car)) {
+                        the_selection = shown_car;
+                        the_threshold = (int)cars[shown_car].position;
                     }
                 }
             }
@@ -56,12 +56,12 @@ void car_details_panel_action(void)
     else if (panel_control == 0x3e0) {
         the_threshold = 9999;
         the_baseline = car_number(this_original);
-        for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
-            if (car_is_drawn(_DAT_00645fcc) != 0) {
-                if (the_baseline < car_number(_DAT_00645fcc)) {
-                    if (car_number(_DAT_00645fcc) < the_threshold) {
-                        the_selection = _DAT_00645fcc;
-                        the_threshold = (int)cars[_DAT_00645fcc].position;
+        for (shown_car = 0; shown_car < car_count; shown_car = shown_car + 1) {
+            if (car_is_drawn(shown_car) != 0) {
+                if (the_baseline < car_number(shown_car)) {
+                    if (car_number(shown_car) < the_threshold) {
+                        the_selection = shown_car;
+                        the_threshold = (int)cars[shown_car].position;
                     }
                 }
             }
@@ -73,13 +73,13 @@ void car_details_panel_action(void)
     }
     else if (panel_control == 3) {
         the_threshold = -1;
-        for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
-            if (((car_is_drawn(_DAT_00645fcc) != 0) &&
-                (((cars[_DAT_00645fcc].position) | 0) <
+        for (shown_car = 0; shown_car < car_count; shown_car = shown_car + 1) {
+            if (((car_is_drawn(shown_car) != 0) &&
+                (((cars[shown_car].position) | 0) <
                 cars[this_original].position)) &&
-                (the_threshold < cars[_DAT_00645fcc].position)) {
-                the_selection = _DAT_00645fcc;
-                the_threshold = cars[_DAT_00645fcc].position;
+                (the_threshold < cars[shown_car].position)) {
+                the_selection = shown_car;
+                the_threshold = cars[shown_car].position;
             }
         }
         if (the_threshold == -1) {
@@ -89,13 +89,13 @@ void car_details_panel_action(void)
     }
     else if (panel_control == 4) {
         the_threshold = 9999;
-        for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
-            if (((car_is_drawn(_DAT_00645fcc) != 0) &&
+        for (shown_car = 0; shown_car < car_count; shown_car = shown_car + 1) {
+            if (((car_is_drawn(shown_car) != 0) &&
                 (cars[this_original].position <
-                ((cars[_DAT_00645fcc].position) | 0))) &&
-                (cars[_DAT_00645fcc].position < the_threshold)) {
-                the_selection = _DAT_00645fcc;
-                the_threshold = cars[_DAT_00645fcc].position;
+                ((cars[shown_car].position) | 0))) &&
+                (cars[shown_car].position < the_threshold)) {
+                the_selection = shown_car;
+                the_threshold = cars[shown_car].position;
             }
         }
         if (the_threshold == 9999) {
@@ -103,7 +103,7 @@ void car_details_panel_action(void)
         }
         show_car_details_panel(the_selection);
     }
-    if (_DAT_00645fcc == -1) {
+    if (shown_car == -1) {
         show_area(0, 0, 0x280, 0x1cc);
         redraw_window(find_window(1));
     }

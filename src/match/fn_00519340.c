@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_0054dfbc;
+extern int live_results_context;
 extern int network_player;
 extern int network_mode;
 extern int race_list_owner;
@@ -14,11 +14,7 @@ extern char session_started;
 extern int graphics_buffer;
 extern int scratch_buffer;
 extern int control_count;
-extern char DAT_0071be7c;
-extern char DAT_0071c1a4;
-extern char s_dumgame_pcx_0071c198[];
-extern char s_redbloks_edy_0071c188[];
-extern char s_resulcar_edy_0071c178[];
+extern char results_roll_step;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int start_page_timer(unsigned int callback, unsigned int rate);
@@ -51,14 +47,14 @@ void show_live_results_page(int param_1)
         data = 1;
         send_packet(0x1d, 0, 0xfe, 0, &data, 4);
     }
-    DAT_0054dfbc = param_1;
+    live_results_context = param_1;
     roll_row = 0;
     roll_y = 0x15e;
-    load_file(s_resulcar_edy_0071c178, graphics_buffer, 62000);
-    load_file(s_redbloks_edy_0071c188, scratch_buffer, 0x6e9a);
-    load_backdrop(s_dumgame_pcx_0071c198, 0x104);
+    load_file("resulcar.edy", graphics_buffer, 62000);
+    load_file("redbloks.edy", scratch_buffer, 0x6e9a);
+    load_backdrop("dumgame.pcx", 0x104);
     open_page((void *)draw_live_results_page, (void *)live_results_page_action, (void *)no_key_action);
-    add_control(2, &DAT_0071c1a4, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     if (((network_mode != 0) && (network_player != 0)) && ((session_started == 0 && (param_1 == 0xc))))
     {
         disable_control(control_count - 1);
@@ -69,7 +65,7 @@ void show_live_results_page(int param_1)
     }
     show_page(0);
     if (network_mode != 0) {
-        (*(unsigned char *)((char *)&DAT_0071be7c + 0)) = 2;
+        (*(unsigned char *)((char *)&results_roll_step + 0)) = 2;
         start_page_timer((void *)scroll_race_results, 1);
         scroll_race_results();
     }

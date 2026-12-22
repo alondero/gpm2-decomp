@@ -14,7 +14,6 @@ extern short track_path;
 extern char track_path_y;
 extern char file_name_buffer;
 extern short track_number;
-extern char s_tracks_track_d_ttd_00718a88[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
 int ask_file_name(void);
@@ -38,7 +37,7 @@ void save_or_load_grid(int param_1)
     the_packed_index = 0x82;
     this_dead_constant = 0x12;
     this_dead_constant = 0x104;
-    sprintf(text_5, s_tracks_track_d_ttd_00718a88, (int)track_number);
+    sprintf(text_5, "tracks\\track%d.ttd", (int)track_number);
     if ((param_1 == 1) || (param_1 == 2)) {
         the_count = 0x1a;
         the_packed_index = 0;

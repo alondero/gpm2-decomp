@@ -9,7 +9,6 @@ extern int common_button_pictures;
 extern unsigned char text_buffer;
 extern int control_pictures;
 extern int app_instance;
-extern unsigned char DAT_0071596c;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_buttons(unsigned char buttons);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
@@ -34,7 +33,7 @@ void show_race_news_options_panel(void)
     open_panel(title, 0x180, 0x100, 0, draw_race_news_options_panel, race_news_options_panel_action);
     add_panel_buttons(1);
     for (; h < 4; h = h + 1) {
-        add_panel_control(0, &DAT_0071596c, 0xb4, h * 0x30 + 0x1e, 0x3c, 0x6d, 0,
+        add_panel_control(0, "", 0xb4, h * 0x30 + 0x1e, 0x3c, 0x6d, 0,
             (((int)(unsigned int)game_options >> (h + 4)) & 1) == 0 ? 1 : 3, 0);
     }
     show_panel(0);

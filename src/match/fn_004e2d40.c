@@ -8,6 +8,7 @@
 #undef sprintf
 #undef strcpy
 
+extern int unused_0;
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;
@@ -63,7 +64,6 @@ extern unsigned char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071aa94;
 int draw_number(int number, int x, int y, int font);
 int draw_vertical_text(char *text, int x, int y, int font);
 int draw_text(byte *text, int x, int y, int font);
@@ -186,7 +186,7 @@ void draw_achievement_graph_page(void)
       f.barheight = ((f.widtharea + 0) * f.helper) / f.scaledmax;
     }
     draw_3d_bar(f.loop * 0x23 + 0x3c,f.ybase,0x1e,-f.barheight,8,0xc,0xdc,0xca,0xbc);
-    sprintf(f.text,&DAT_0071aa94,f.loop + 0x7cc);
+    sprintf(f.text,"%d",f.loop + 0x7cc);
     draw_vertical_text(f.text,f.loop * 0x23 + 0x43,0x168,0);
   }
   text_colour = 0xdc;

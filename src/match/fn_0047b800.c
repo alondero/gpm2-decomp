@@ -9,11 +9,11 @@
 #undef sprintf
 #include "staff.h"
 
-extern unsigned char DAT_0067dc10;
-extern unsigned char DAT_0067dc25;
-extern unsigned char DAT_0067dc30;
+extern unsigned char offer_races;
+extern unsigned char chosen_offer;
+extern unsigned char offer_sponsors;
 extern unsigned char DAT_0067dc2e;
-extern char DAT_0067dc40;
+extern char offer_amounts;
 extern int page_choice_3;
 extern char unsaved_changes;
 extern unsigned char text_buffer;
@@ -54,16 +54,16 @@ void sponsor_offers_panel_action(void)
         LoadStringA(app_instance, 0x1f73, &text_buffer, 0xff);
         the_fmt0 = &text_buffer;
         sprintf(buf_2, the_fmt0,
-            money_text(*(unsigned int *)(&DAT_0067dc40 + (unsigned int)DAT_0067dc25 * 4)),
-            (&DAT_0067dc10)[DAT_0067dc25]);
+            money_text(*(unsigned int *)(&offer_amounts + (unsigned int)chosen_offer * 4)),
+            (&offer_races)[chosen_offer]);
         LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
         this_arg0 = &text_buffer;
         if (show_message(main_window, buf_2, this_arg0, 4) == 6) {
             close_panel(0);
             disable_control(find_control(page_choice_3 + 0x14));
-            sign_sponsor((&DAT_0067dc30)[DAT_0067dc25], (int)player_team, page_choice_3,
-                *(unsigned int *)(&DAT_0067dc40 + (unsigned int)DAT_0067dc25 * 4),
-                (&DAT_0067dc10)[DAT_0067dc25]);
+            sign_sponsor((&offer_sponsors)[chosen_offer], (int)player_team, page_choice_3,
+                *(unsigned int *)(&offer_amounts + (unsigned int)chosen_offer * 4),
+                (&offer_races)[chosen_offer]);
             unsaved_changes = 1;
             restore_area(*(unsigned int *)(&sponsor_zone_x + page_choice_3 * 4),
                 *(unsigned int *)(&sponsor_zone_y + page_choice_3 * 4),
@@ -89,7 +89,7 @@ void sponsor_offers_panel_action(void)
         break;
     default:
         if ((&DAT_0067dc2e)[panel_control] != 0xff) {
-            DAT_0067dc25 = panel_control - 2;
+            chosen_offer = panel_control - 2;
             draw_sponsor_offers_panel();
             refresh_panel();
         }

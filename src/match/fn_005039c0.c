@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005039c0.
 
-extern int DAT_0053e874;
+extern int serial_dialog_kind;
 extern char link_choice[];
-extern int DAT_0054e6c4;
-extern int DAT_0054e6c8;
-extern int DAT_0054e6cc;
+extern int serial_port_choice;
+extern int serial_speed;
+extern int serial_speed_choice;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -30,7 +30,7 @@ int __stdcall serial_settings_dialog(int handle, int param_2, int param_3, int p
     switch (param_2) {
     case 0x110:
         centre_window(handle, main_window);
-        DAT_0053e874 = param_4;
+        serial_dialog_kind = param_4;
         switch (param_4) {
         case 0x63:
             SetWindowTextA(GetDlgItem(handle, 0x3e8), (int)(link_choice + 0x20));
@@ -43,8 +43,8 @@ int __stdcall serial_settings_dialog(int handle, int param_2, int param_3, int p
             ShowWindow(GetDlgItem(handle, 0x3e8), 0);
             break;
         }
-        CheckRadioButton(handle, 0x3eb, 0x3ee, DAT_0054e6c4 + 0x3eb);
-        CheckRadioButton(handle, 0x3ef, 0x3f3, DAT_0054e6cc + 0x3ef);
+        CheckRadioButton(handle, 0x3eb, 0x3ee, serial_port_choice + 0x3eb);
+        CheckRadioButton(handle, 0x3ef, 0x3f3, serial_speed_choice + 0x3ef);
         return 1;
     case 0xf:
         dc_2 = GetDC(handle);
@@ -65,29 +65,29 @@ int __stdcall serial_settings_dialog(int handle, int param_2, int param_3, int p
             CheckRadioButton(handle, 0x3ef, 0x3f3, param_3);
             break;
         case 5:
-            if (DAT_0053e874 == 0x63) {
+            if (serial_dialog_kind == 0x63) {
                 GetWindowTextA(GetDlgItem(handle, 0x3e8), (int)(link_choice + 0x20), 0x14);
             }
             for (j = 0; j < 4; j++) {
                 if (IsDlgButtonChecked(handle, j + 0x3eb) != 0) {
-                    DAT_0054e6c4 = j;
+                    serial_port_choice = j;
                 }
             }
             for (j = 0; j < 4; j++) {
                 if (IsDlgButtonChecked(handle, j + 0x3ef) != 0) {
-                    DAT_0054e6cc = j;
+                    serial_speed_choice = j;
                     switch (j) {
                     case 0:
-                        DAT_0054e6c8 = 0x2580;
+                        serial_speed = 0x2580;
                         break;
                     case 1:
-                        DAT_0054e6c8 = 0x3840;
+                        serial_speed = 0x3840;
                         break;
                     case 2:
-                        DAT_0054e6c8 = 0x4b00;
+                        serial_speed = 0x4b00;
                         break;
                     case 3:
-                        DAT_0054e6c8 = 0x7080;
+                        serial_speed = 0x7080;
                         break;
                     }
                 }

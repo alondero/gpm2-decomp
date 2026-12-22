@@ -7,9 +7,6 @@
 extern char mail_count;
 extern short player_team;
 extern char letter_font;
-extern char DAT_0071a840;
-extern char DAT_0071a844;
-extern char s_handfont_edy_0071a830[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -27,11 +24,11 @@ void show_mail_list_page(void)
     int i;
 
     i = 1;
-    load_file(s_handfont_edy_0071a830, &letter_font, 0xe000);
+    load_file("handfont.edy", &letter_font, 0xe000);
     move_or_drop_sponsor_offers();
     open_page(draw_mail_list_page, mail_list_page_action, ignore_key);
-    add_control(0, &DAT_0071a840, 0x23a, 0x167, 0, 0x402e, 0, 7, 0);
-    add_control(0, &DAT_0071a844, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x23a, 0x167, 0, 0x402e, 0, 7, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (; i < 0xf; i = i + 1) {
         add_hotspot(0, 0x48, i * 0x10 + 0x50, 0x181, 0x10);
     }

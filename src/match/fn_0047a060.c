@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern unsigned char DAT_0067dc70;
+extern unsigned char sponsor_zone_picture;
 extern unsigned char sponsor_zone_x;
 extern unsigned char sponsor_zone_y;
 extern unsigned char sponsor_zone_width;
@@ -37,10 +37,10 @@ void draw_car_sponsor(unsigned int team, int seat, int position, unsigned int sp
             x = x + 0x1ae;
             break;
         }
-        load_zone_picture(position, the_sponsor, &DAT_0067dc70);
+        load_zone_picture(position, the_sponsor, &sponsor_zone_picture);
         draw_picture(0, x, *(unsigned int *)(&sponsor_zone_y + position * 4),
             *(unsigned int *)(&sponsor_zone_width + position * 4),
-            *(unsigned int *)(&sponsor_zone_height + position * 4), &DAT_0067dc70);
+            *(unsigned int *)(&sponsor_zone_height + position * 4), &sponsor_zone_picture);
         if (redraw != 0) {
             show_area(x, *(unsigned int *)(&sponsor_zone_y + position * 4),
                 *(unsigned int *)(&sponsor_zone_width + position * 4),

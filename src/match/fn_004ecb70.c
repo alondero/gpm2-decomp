@@ -6,8 +6,7 @@
 #include <windows.h>
 #undef sprintf
 
-extern int unused_0;
-extern unsigned char DAT_005b0ab0;
+extern unsigned char rolled_teams;
 extern unsigned char roll_row;
 extern int roll_y;
 extern int teams_by_points[];
@@ -19,9 +18,6 @@ extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern short current_year;
 extern unsigned int active_control;
-extern unsigned char DAT_0071b1a0;
-extern unsigned char DAT_0071b1a4;
-extern unsigned char DAT_0071b1a8;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
 int points_in_season(int team, int season);
@@ -51,7 +47,7 @@ void scroll_teams_roll(void)
             this_text[0] = 0;
         }
         else {
-            sprintf(this_text, &DAT_0071b1a0,
+            sprintf(this_text, "%d",
                 *(short *)(teams_by_points[this_index] + 0x8b2 + (unsigned int)season_number * 0x1c) + 1);
         }
         draw_aligned_text(this_text, 0x34, the_ypos + 5, 10, 0, 0);
@@ -73,8 +69,8 @@ void scroll_teams_roll(void)
             this_text[0] = 0;
         }
         else {
-            sprintf(this_text, &DAT_0071b1a4,
-                points_in_season((unsigned int)(&DAT_005b0ab0)[this_index], (unsigned int)season_number));
+            sprintf(this_text, "%d",
+                points_in_season((unsigned int)(&rolled_teams)[this_index], (unsigned int)season_number));
         }
         draw_aligned_text(this_text, 0x21e, the_ypos + 2, 10, 0, 0);
         draw_aligned_text(this_text, 0x21c, the_ypos, 0xdc, 0, 0);
@@ -106,7 +102,7 @@ LAB_004ecdd8:
     LoadStringA(app_instance, 0x22fd, &text_buffer, 0xff);
     the_textptr2 = (int)&text_buffer;
     this_xwidth = draw_aligned_text(the_textptr2, this_xwidth - 3, 0x18, 0xdc, 0, 0);
-    sprintf(this_text, &DAT_0071b1a8, (int)current_year);
+    sprintf(this_text, "%d", (int)current_year);
     draw_aligned_text(this_text, this_xwidth + 9, 0x1b, 10, 0, 0);
     draw_aligned_text(this_text, this_xwidth + 6, 0x18, 0xe0, 0, 0);
     show_area(0x13, 0x14, 0x24e, 0x1e);

@@ -7,7 +7,6 @@ extern short page_context;
 extern int page_choice_1;
 extern unsigned short game_options;
 extern short player_team;
-extern char DAT_0071b298;
 int no_key_action(void);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -30,7 +29,7 @@ void show_spares_contract_page(void)
     else {
         open_page(draw_spares_contract_page, spares_contract_page_action, ignore_key);
     }
-    add_control(0, &DAT_0071b298, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (value = 0; value < 5; value = value + 1) {
         add_control(value, parts_suppliers[value].name, 0x1c, value * 0x26 + 0x58, 5, 0, 0, 0, 0);
     }

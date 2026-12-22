@@ -6,7 +6,7 @@
 
 extern unsigned char chosen_circuit;
 extern char chosen_country;
-extern char DAT_006973f0[];
+extern char edited_calendar[];
 extern int calendar_race;
 extern char season_tracks[];
 extern char DAT_006b6604[];
@@ -35,7 +35,7 @@ void race_calendar_page_action(void)
         return;
     case 2:
         for (i = 0; i < 0x10; i++) {
-            *(short *)(season_tracks + i * 2) = *(int *)(DAT_006973f0 + i * 4);
+            *(short *)(season_tracks + i * 2) = *(int *)(edited_calendar + i * 4);
         }
     case 1:
         current_track = tracks[*(short *)season_tracks];

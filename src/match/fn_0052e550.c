@@ -10,7 +10,7 @@ extern int network_mode;
 extern short race_ticks;
 extern short two_cars_view_on;
 extern short two_cars_message_count;
-extern int DAT_00695f00;
+extern int page_draw;
 int draw_two_cars_page();
 void draw_two_cars_panel();
 void show_two_cars_message();
@@ -24,7 +24,7 @@ void add_two_cars_message(int message, int car, int other_car)
     if (two_cars_view_on == 0) {
         return;
     }
-    if (DAT_00695f00 != (int)draw_two_cars_page && windows[0].page_draw != (int)draw_two_cars_page) {
+    if (page_draw != (int)draw_two_cars_page && windows[0].page_draw != (int)draw_two_cars_page) {
         return;
     }
     two_cars_messages[two_cars_message_count].kind = message;

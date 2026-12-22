@@ -14,9 +14,6 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern short current_year;
-extern unsigned char DAT_0071b090;
-extern unsigned char DAT_0071b09c;
-extern char s___2d__0071b094[];
 int draw_text();
 int text_width(int text, unsigned int font);
 int draw_page_background(char background);
@@ -67,11 +64,11 @@ void draw_constructors_championship_page(void)
                 c = 0xac;
                 d = the_rows * 0x10 + 0x88;
                 if (seen_5 == 1) {
-                    strcpy(this_text, &DAT_0071b090);
+                    strcpy(this_text, "==.");
                 }
                 else {
                     seen_5 = 1;
-                    sprintf(this_text, s___2d__0071b094, outer_3 + 1);
+                    sprintf(this_text, "%.2d.", outer_3 + 1);
                 }
                 if (teams[this_inner].control == 1) {
                     text_colour = 0xdc;
@@ -82,7 +79,7 @@ void draw_constructors_championship_page(void)
                 draw_text(this_text, c, d, 0);
                 draw_text(&team_names + (unsigned int)teams[this_inner].name * 0x14, 0xcf, d,
                     0);
-                sprintf(this_text, &DAT_0071b09c, (unsigned int)teams[this_inner].points);
+                sprintf(this_text, "%d", (unsigned int)teams[this_inner].points);
                 draw_text(this_text, 0x1d1 - text_width(this_text, 0), d, 0);
                 the_rows = the_rows + 1;
             }

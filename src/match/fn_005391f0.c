@@ -3,6 +3,7 @@
 
 #include "network.h"
 
+extern char app_title[];
 extern char enough_players;
 extern int session_details;
 extern int own_direct_play_player;
@@ -10,15 +11,13 @@ extern char network_player[];
 extern int network_players;
 extern char DAT_00589f00[];
 extern char DAT_00589f1c[];
-extern int DAT_0069c8b4;
+extern int link_teams_dialog_handle;
 extern int link_dialog;
 extern char link_team_player[];
 extern char difficulty_choice;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_0071eb24[];
-extern char DAT_0071eb58[];
 extern int list_link_players();
 extern int send_link_teams();
 extern int list_link_teams();
@@ -70,7 +69,7 @@ void receive_link_packet(int packet)
             LoadStringA(app_instance, 0x3e98, (int)text_buffer, 0xff);
             _f.format = (int)text_buffer;
             sprintf((int)_f.text, _f.format, *(int *)(session_details + 0x30));
-            show_message(main_window, (int)_f.text, "Grand Prix Manager 2", 0);
+            show_message(main_window, (int)_f.text, app_title, 0);
         }
         stop_link_play();
         return;
@@ -97,7 +96,7 @@ void receive_link_packet(int packet)
         network_players = *(unsigned char *)(_f.buffer);
         _f.buffer++;
         memcpy((int)link_team_player, _f.buffer, 0xe);
-        list_link_teams(GetDlgItem(DAT_0069c8b4, 0x3f5));
+        list_link_teams(GetDlgItem(link_teams_dialog_handle, 0x3f5));
         sprintf((int)_f.text, "dplay data: num=%d", network_players);
         no_action((int)_f.text);
         return;
@@ -110,7 +109,7 @@ void receive_link_packet(int packet)
             link_players[*(int *)network_player] = link_players[*(int *)network_player + 1];
         }
         memcpy((int)link_team_player, _f.buffer, 0xe);
-        list_link_teams(GetDlgItem(DAT_0069c8b4, 0x3f5));
+        list_link_teams(GetDlgItem(link_teams_dialog_handle, 0x3f5));
         return;
     case 3:
         _f.buffer++;
@@ -118,7 +117,7 @@ void receive_link_packet(int packet)
         _f.buffer++;
         *(int *)network_player = *(unsigned char *)(_f.buffer);
         _f.buffer++;
-        sprintf((int)_f.text, (int)DAT_0071eb24, network_players);
+        sprintf((int)_f.text, "num=%d", network_players);
         no_action((int)_f.text);
         link_players[*(int *)network_player].team = (char)_f.team;
         link_players[*(int *)network_player].difficulty = difficulty_choice;
@@ -142,12 +141,12 @@ void receive_link_packet(int packet)
         _f.buffer++;
         network_players = *(unsigned char *)(_f.buffer);
         _f.buffer++;
-        sprintf((int)_f.text, (int)DAT_0071eb58, network_players);
+        sprintf((int)_f.text, "num=%d", network_players);
         no_action((int)_f.text);
         _f.team = *(unsigned char *)(_f.buffer);
         _f.buffer++;
         memcpy((int)DAT_00589f00, _f.buffer, 0x88);
-        PostMessageA(DAT_0069c8b4, 0x10, 0, 0);
+        PostMessageA(link_teams_dialog_handle, 0x10, 0, 0);
         create_chat_window();
         enough_players = 1;
         if (_f.team == 2) {

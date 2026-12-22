@@ -21,7 +21,7 @@ extern char engineer_names;
 extern char designer_names;
 extern char commercial_manager_names;
 extern int letter_staff_kind;
-extern char DAT_006b7574;
+extern char contract_role;
 extern short player_team;
 extern int page_subject;
 extern char staff_kind;
@@ -78,7 +78,7 @@ void sign_contract(void)
         *(long *)(&DAT_0069eef0 + (staff_kind - 4) * 0x34 + player_team * 0xe78) =
             atol(&page_text + 0xfa);
         (&DAT_0069eee4)[(staff_kind - 4) * 0x34 + player_team * 0xe78] = (unsigned char)page_choice_1;
-        (&DAT_0069eef4)[(staff_kind - 4) * 0x34 + player_team * 0xe78] = DAT_006b7574;
+        (&DAT_0069eef4)[(staff_kind - 4) * 0x34 + player_team * 0xe78] = contract_role;
         switch(staff_kind) {
         case 4:
             (&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78] =

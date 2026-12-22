@@ -6,9 +6,9 @@
 extern unsigned short menu_left;
 extern unsigned short menu_top;
 extern unsigned char drop_down_menu;
-extern int DAT_0069743c;
-extern int DAT_00716fd0;
-extern unsigned char DAT_00716fc0;
+extern int toolbar_menu_first_picture;
+extern int toolbar_menu_strings;
+extern unsigned char toolbar_menu_lines;
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int draw_toolbar_menu_row(int row, int redraw);
 
@@ -23,16 +23,16 @@ void draw_toolbar_menu_panel(void)
     int unused_table;
 
     this_row = 0;
-    unused_table = (&DAT_00716fd0)[drop_down_menu];
+    unused_table = (&toolbar_menu_strings)[drop_down_menu];
     x = (unsigned int)menu_left;
     h = (unsigned int)menu_top;
     width_a = panel_controls[0].right - x;
     the_ycopy = h;
-    unused_global = DAT_0069743c;
-    for (; this_row < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[drop_down_menu]; this_row = this_row + 1) {
+    unused_global = toolbar_menu_first_picture;
+    for (; this_row < (int)(unsigned int)(unsigned char)(&toolbar_menu_lines)[drop_down_menu]; this_row = this_row + 1) {
         draw_toolbar_menu_row(this_row, 0);
     }
     draw_bevel(x, the_ycopy, (width_a + x) - 2,
-        (unsigned int)(unsigned char)(&DAT_00716fc0)[drop_down_menu] * 0x10 + the_ycopy + 1,
+        (unsigned int)(unsigned char)(&toolbar_menu_lines)[drop_down_menu] * 0x10 + the_ycopy + 1,
         10, 10, 0);
 }

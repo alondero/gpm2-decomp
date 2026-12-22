@@ -21,7 +21,7 @@ extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
 extern unsigned int active_control;
-extern unsigned char DAT_0071be7c;
+extern unsigned char results_roll_step;
 unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
@@ -48,13 +48,13 @@ void scroll_race_results(void)
 
     i = roll_y;
     index_6 = (int)(unsigned char)roll_row;
-    DAT_0071be7c++;
-    if ((int)(unsigned int)DAT_0071be7c < 3) {
+    results_roll_step++;
+    if ((int)(unsigned int)results_roll_step < 3) {
         goto function_done;
     counter_dead_jump:
         goto counter_reset_done;
     }
-    DAT_0071be7c = 0;
+    results_roll_step = 0;
 counter_reset_done:
     restore_screen();
     if (0x1a < roll_length) {

@@ -4,8 +4,8 @@
 #include "chassis.h"
 
 extern int unused_0;
-extern int DAT_0053e17c;
-extern int DAT_0053e180;
+extern int dragged_gear;
+extern int dragged_gear_ratio;
 extern int network_mode;
 extern int page_flags;
 extern int page_event;
@@ -45,14 +45,14 @@ void drag_gear_ratio(void)
                 page_choice_3 = p;
             }
         }
-        DAT_0053e17c = page_choice_3;
-        DAT_0053e180 = chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3];
+        dragged_gear = page_choice_3;
+        dragged_gear_ratio = chassis[page_choice_1][page_choice_2].gear_ratio[page_choice_3];
         goto LAB_00456044;
         active_control = 0x270f;
     }
 LAB_00456044:
     ;
-    if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && chassis[page_choice_1][page_choice_2].gear_ratio[DAT_0053e17c] != DAT_0053e180) {
+    if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && chassis[page_choice_1][page_choice_2].gear_ratio[dragged_gear] != dragged_gear_ratio) {
         take_mechanics_work(player_team, 1);
         draw_mechanics_bar(0x56, 0x3a, 1);
         setup_item_changed(page_choice_1, page_choice_2, 1);

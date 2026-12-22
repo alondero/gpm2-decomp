@@ -8,12 +8,12 @@ extern char draw_termination_panel[];
 extern char termination_panel_action[];
 extern short page_context;
 extern char page_text[];
-extern int DAT_0069c920;
+extern int contract_person_name;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern int asking_price;
-extern char DAT_006b7418;
+extern char driver_offer_was_made;
 extern int letter_staff_kind;
 extern int letter_subject;
 extern char text_buffer[];
@@ -21,7 +21,6 @@ extern short player_team;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_00715d60[];
 extern int active_control;
 extern int open_panel();
 extern int add_panel_control();
@@ -75,7 +74,7 @@ void driver_offer_page_action(void)
             LoadStringA(app_instance, 0x1ff3, (int)text_buffer, 0xff);
             the_text = (int)text_buffer;
             show_message(main_window, the_text, title_2, 0);
-            sprintf((int)(page_text + 0x64), (int)DAT_00715d60, drivers[page_choice_1].contract_races);
+            sprintf((int)(page_text + 0x64), "%d", drivers[page_choice_1].contract_races);
             draw_control(2, 0);
         }
         break;
@@ -104,12 +103,12 @@ void driver_offer_page_action(void)
                 }
             }
             else {
-                DAT_006b7418 = 0;
+                driver_offer_was_made = 0;
                 agree_contract();
             }
             return;
         case 3:
-            DAT_006b7418 = 1;
+            driver_offer_was_made = 1;
             agree_contract();
             return;
         case 2:
@@ -122,7 +121,7 @@ void driver_offer_page_action(void)
             return;
         case 4:
             asking_price = contract_value(page_choice_1);
-            DAT_0069c920 = driver_name(page_choice_1);
+            contract_person_name = driver_name(page_choice_1);
             LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
             title_7 = (int)text_buffer;
             open_panel(title_7, 0x140, 0x100, 0, (int)draw_termination_panel, (int)termination_panel_action);

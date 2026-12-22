@@ -12,8 +12,6 @@ extern int page_subject;
 extern int page_button_pictures;
 extern int graphics_buffer;
 extern int _DAT_006b7570;
-extern char s_flagpics_edy_00715ce0[];
-extern char s_persbutt_edy_00715cd0[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_team_drivers_page(void);
 
@@ -27,7 +25,7 @@ void load_team_drivers_page(void)
     }
     _DAT_006b7570 = 0;
     control_pictures = page_button_pictures;
-    load_file(s_persbutt_edy_00715cd0, control_pictures, 0x5280);
-    load_file(s_flagpics_edy_00715ce0, graphics_buffer, 0xc004);
+    load_file("persbutt.edy", control_pictures, 0x5280);
+    load_file("flagpics.edy", graphics_buffer, 0xc004);
     show_team_drivers_page();
 }

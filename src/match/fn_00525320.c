@@ -13,7 +13,7 @@ extern char ui_mode;
 extern int panel_control;
 extern int active_control;
 extern short track_number;
-extern char DAT_0071c498[];
+extern int unused_0;
 extern int save_file();
 extern int next_page_text_field();
 extern int open_race_page();
@@ -88,7 +88,7 @@ void track_edit_page_key(void)
             refresh_editor_positions(1);
             return;
         case 4:
-            sprintf((int)name_9, (int)DAT_0071c498, track_number);
+            sprintf((int)name_9, "tracks\\file%d.trd", track_number);
             save_file((int)name_9, (int)DAT_006811a0, 0xf63e);
             return;
         case 5:

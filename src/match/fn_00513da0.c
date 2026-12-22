@@ -20,9 +20,6 @@ extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
 extern char page_background;
-extern char DAT_0071bf88;
-extern char s_pit_men_pcx_0071bf7c[];
-extern char s_pit_scr_pcx_0071bf70[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
@@ -66,7 +63,7 @@ void draw_pit_stops_page(void)
     dead78_8 = 0;
     p = 0x28;
     if (page_background != '_') {
-        sprintf(text_9, s_pit_scr_pcx_0071bf70);
+        sprintf(text_9, "pit_scr.pcx");
         load_backdrop(text_9, 4);
         save_screen();
         page_background = '_';
@@ -75,7 +72,7 @@ void draw_pit_stops_page(void)
         restore_screen();
     }
     draw_team_car(page_choice_1, page_choice_2, 2, 0x7fff);
-    load_backdrop(s_pit_men_pcx_0071bf7c, 0x34);
+    load_backdrop("pit_men.pcx", 0x34);
     text_colour = 10;
     draw_text(&team_names + (unsigned int)teams[page_choice_1].name * 0x14,
         0x250 - text_width(&team_names + (unsigned int)teams[page_choice_1].name * 0x14, 9),
@@ -90,7 +87,7 @@ void draw_pit_stops_page(void)
     text_colour = 0xdc;
     p = 0x3d;
     driver_a = (int)cars[page_choice_3].driver;
-    sprintf(text_9, &DAT_0071bf88, car_number(page_choice_3));
+    sprintf(text_9, "%d: ", car_number(page_choice_3));
     width_9 = draw_text(text_9, 0x33, p, 0);
     if (0x5f < driver_a) {
         driver_a = 0;

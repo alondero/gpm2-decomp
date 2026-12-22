@@ -3,7 +3,7 @@
 
 #include "chassis.h"
 
-extern unsigned char DAT_005c948a;
+extern unsigned char setup_error_found;
 int ideal_brake_balance(int team, int seat);
 
 unsigned int brake_balance_error(int team, int second)
@@ -14,12 +14,12 @@ unsigned int brake_balance_error(int team, int second)
     mm = ideal_brake_balance(team, second);
     pp = (int)*(short *)&((unsigned char (*)[0x90])((int)&chassis[team][0].brake_balance))[second][0];
     if (mm - 2 > pp) {
-        DAT_005c948a = 1;
+        setup_error_found = 1;
         return 1;
     }
     else {
         if (mm + 2 < pp) {
-            DAT_005c948a = 1;
+            setup_error_found = 1;
             return 2;
         }
     }

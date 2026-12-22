@@ -7,7 +7,7 @@
 
 extern int setup_is_for_testing;
 extern short page_context;
-extern unsigned char DAT_00681190;
+extern unsigned char report_from_design;
 extern int page_choice_1;
 extern int page_choice_2;
 extern unsigned char text_buffer;
@@ -51,7 +51,7 @@ void car_report_page_action(void)
         else {
             control_value = page_controls[active_control].value;
         }
-        DAT_00681190 = control_value == 4;
+        report_from_design = control_value == 4;
         switch(active_control) {
         case 1:
             LoadStringA(app_instance, 0x2733, &title_buffer, 0xff);

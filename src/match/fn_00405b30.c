@@ -9,7 +9,7 @@ extern unsigned int panel_x;
 extern unsigned char ui_mode;
 extern unsigned int panel_height;
 extern unsigned int panel_width;
-extern unsigned int DAT_006f7374;
+extern unsigned int panel_large_pictures;
 extern unsigned char panel_title;
 extern unsigned int panel_control_count;
 extern unsigned int panel_flags;
@@ -17,7 +17,7 @@ extern unsigned int panel_control;
 extern unsigned int panel_event;
 extern unsigned char team_bar_shown;
 extern unsigned int current_window;
-extern unsigned int _DAT_006e8b00;
+extern unsigned int kept_team_bar_shown;
 int resume_page_timer(void);
 int save_or_restore_screen(unsigned int flags);
 int upper_case(unsigned char *text);
@@ -31,7 +31,7 @@ void open_panel(char *title, unsigned int width, unsigned int height, int place,
         activate_window(0);
     }
     hide_control_label();
-    _DAT_006e8b00 = (unsigned int)(unsigned char)team_bar_shown;
+    kept_team_bar_shown = (unsigned int)(unsigned char)team_bar_shown;
     panel_control_count = 0;
     panel_flags = 0;
     panel_event = 0;
@@ -60,7 +60,7 @@ void open_panel(char *title, unsigned int width, unsigned int height, int place,
         panel_width = 0x260;
         panel_height = 0x1a0;
     }
-    DAT_006f7374 = control_pictures;
+    panel_large_pictures = control_pictures;
     resume_page_timer();
     ui_mode = 10;
     if ((place & 8) != 0) {

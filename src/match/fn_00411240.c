@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00411240.
 
-extern short DAT_0071615a[];
+extern short past_team_points[];
 
 int winning_team_points(int place)
 {
-    return DAT_0071615a[place];
+    return past_team_points[place];
 }

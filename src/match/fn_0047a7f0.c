@@ -6,10 +6,10 @@
 
 extern char mail_count;
 extern short page_context;
-extern unsigned char DAT_0067dc07;
+extern unsigned char offered_sponsor;
 extern unsigned int deal_amount;
 extern unsigned char deal_races;
-extern unsigned char DAT_00680395;
+extern unsigned char offered_zone;
 extern int page_choice_3;
 extern char DAT_0069edf2;
 extern unsigned char text_buffer;
@@ -43,9 +43,9 @@ void sponsor_deal_page_action(void)
         if (show_message(main_window, text_4, title_8, 4) == 6) {
             uVar1 = *(short *)(&mail_count + player_team * 2);
             *(short *)(&mail_count + player_team * 2) = (short)page_choice_3;
-            sign_sponsor(DAT_0067dc07, (int)player_team, DAT_00680395, deal_amount, deal_races);
+            sign_sponsor(offered_sponsor, (int)player_team, offered_zone, deal_amount, deal_races);
             *(unsigned short *)(&mail_count + player_team * 2) = uVar1;
-            ((char (*)[0xe78])&DAT_0069edf2)[player_team][DAT_00680395] = 1;
+            ((char (*)[0xe78])&DAT_0069edf2)[player_team][offered_zone] = 1;
             if (page_context == 10) {
                 show_new_mail_page();
             }

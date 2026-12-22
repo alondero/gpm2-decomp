@@ -10,9 +10,6 @@ extern unsigned char chosen_country;
 extern unsigned int page_choice_1;
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
-extern unsigned char DAT_00717180;
-extern unsigned char DAT_00717184;
-extern char s_contcanc_edy_00717170[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int draw_choose_circuit_page(void);
@@ -28,12 +25,12 @@ void show_choose_circuit_page(void)
 
     i = 0;
     control_pictures = page_button_pictures + 0x400;
-    load_file(s_contcanc_edy_00717170, control_pictures, 0x2940);
+    load_file("contcanc.edy", control_pictures, 0x2940);
     chosen_circuit = teams[page_choice_1].home_circuit;
     chosen_country = teams[page_choice_1].home_country;
     open_page(draw_choose_circuit_page, choose_circuit_page_action, no_key_action);
-    add_control(0, &DAT_00717180, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-    add_control(0, &DAT_00717184, 500, 0x199, 0, 0x401b, 0, 3, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 500, 0x199, 0, 0x401b, 0, 3, 0);
     for (; i < 0x14; i = i + 1) {
         add_hotspot(0, (i % 5) * 0x51 + 0x19, (i / 5 & 3U) * 100 + 0x2a, 0x4e, 0x69);
     }

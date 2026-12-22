@@ -8,7 +8,7 @@ extern char draw_join_now_panel[];
 extern char join_now_panel_action[];
 extern char draw_signing_panel[];
 extern char signing_panel_action[];
-extern int DAT_0069c920;
+extern int contract_person_name;
 extern int page_choice_1;
 extern int page_choice_3;
 extern char DAT_0069d24e[];
@@ -22,7 +22,7 @@ extern char DAT_006b3d3e[];
 extern int asking_price;
 extern int offered_driver;
 extern int replaced_driver;
-extern char DAT_006b7574;
+extern char contract_role;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -63,35 +63,35 @@ void agree_contract(void)
 
     switch (staff_kind) {
     case 4:
-        DAT_0069c920 = (int)(designer_names + (char)designers[page_choice_1].id * 0x14);
+        contract_person_name = (int)(designer_names + (char)designers[page_choice_1].id * 0x14);
         asking_price = designers[page_choice_1].salary;
         contract_left_m = designers[page_choice_1].contract_left;
-        DAT_006b7574 = *(char *)(DAT_006b3d3e + page_choice_1 * 0x4c);
+        contract_role = *(char *)(DAT_006b3d3e + page_choice_1 * 0x4c);
         break;
     case 5:
-        DAT_0069c920 = (int)(engineer_names + (char)engineers[page_choice_1].id * 0x14);
+        contract_person_name = (int)(engineer_names + (char)engineers[page_choice_1].id * 0x14);
         asking_price = engineers[page_choice_1].salary;
         contract_left_m = engineers[page_choice_1].contract_left;
-        DAT_006b7574 = *(char *)(DAT_006ac4ee + page_choice_1 * 0x4c);
+        contract_role = *(char *)(DAT_006ac4ee + page_choice_1 * 0x4c);
         break;
     case 6:
-        DAT_0069c920 = (int)(mechanic_names + (char)mechanics[page_choice_1].id * 0x14);
+        contract_person_name = (int)(mechanic_names + (char)mechanics[page_choice_1].id * 0x14);
         asking_price = mechanics[page_choice_1].salary;
         contract_left_m = mechanics[page_choice_1].contract_left;
-        DAT_006b7574 = *(char *)(DAT_006ad15e + page_choice_1 * 0x4c);
+        contract_role = *(char *)(DAT_006ad15e + page_choice_1 * 0x4c);
         break;
     case 7:
-        DAT_0069c920 = (int)(commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14);
+        contract_person_name = (int)(commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14);
         asking_price = commercial_managers[page_choice_1].salary;
         contract_left_m = commercial_managers[page_choice_1].contract_left;
-        DAT_006b7574 = *(char *)(DAT_0069d24e + page_choice_1 * 0x4e);
+        contract_role = *(char *)(DAT_0069d24e + page_choice_1 * 0x4e);
         break;
     }
     if (staff_kind == 8) {
         offered_driver = page_choice_1;
         replaced_driver = find_driver(player_team, page_choice_3) - 1;
         if (replaced_driver >= 0) {
-            DAT_0069c920 = driver_name(replaced_driver);
+            contract_person_name = driver_name(replaced_driver);
         }
         if (replaced_driver >= 0 && drivers[offered_driver].contract_races_left <= 0 && drivers[replaced_driver].contract_races_left <= 0) {
             sign_contract();
@@ -115,7 +115,7 @@ void agree_contract(void)
             }
             else {
                 asking_price = 0;
-                DAT_0069c920 = 0;
+                contract_person_name = 0;
             }
             if (replaced_driver == -1 && driver_can_be_approached(offered_driver) == 1) {
                 LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);

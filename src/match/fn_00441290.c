@@ -10,7 +10,7 @@ extern unsigned char text_colour;
 extern unsigned int DAT_006e57a4;
 extern unsigned int DAT_006e57ac;
 extern unsigned int panel_x;
-extern unsigned int _DAT_00697430;
+extern unsigned int chosen_value;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int shade_area(int x, int y, int width, int height, int shade);
@@ -26,7 +26,7 @@ void draw_swap_team_row(int team, int redraw)
     if (redraw != 0) {
         shade_area(x, y, 100, 0x10, 0x700);
     }
-    if (_DAT_00697430 == team) {
+    if (chosen_value == team) {
         text_colour = 0xdc;
     }
     else {

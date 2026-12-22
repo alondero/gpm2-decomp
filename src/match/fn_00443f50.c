@@ -14,10 +14,6 @@ extern unsigned int panel_x;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned char *manager_names;
-extern char s_compicon_edy_00717218[];
-extern char s_custom_pcx_00717238[];
-extern char s_logo_eng_edy_00717228[];
-extern char s_minibutt_edy_00717208[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
@@ -44,10 +40,10 @@ void show_customise_teams_panel(void)
     int the_base;
 
     the_base = 0xea;
-    load_file(s_minibutt_edy_00717208, page_button_pictures, 0x18a0);
-    load_file(s_compicon_edy_00717218, graphics_buffer, 0xa000);
-    load_file(s_logo_eng_edy_00717228, graphics_buffer + 0xa000, 0x1000);
-    load_backdrop(s_custom_pcx_00717238, 0x14);
+    load_file("minibutt.edy", page_button_pictures, 0x18a0);
+    load_file("compicon.edy", graphics_buffer, 0xa000);
+    load_file("logo_eng.edy", graphics_buffer + 0xa000, 0x1000);
+    load_backdrop("custom.pcx", 0x14);
     LoadStringA(app_instance, 0x1234, &text_buffer, 0xff);
     the_menu_text = &text_buffer;
     open_panel(the_menu_text, 0x260, 0x165, 0, draw_customise_teams_panel, customise_teams_panel_action);

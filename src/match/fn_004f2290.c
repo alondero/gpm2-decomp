@@ -15,9 +15,6 @@ extern unsigned char text_buffer;
 extern short player_team;
 extern signed char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071b2d8;
-extern unsigned char DAT_0071b2dc;
-extern unsigned char DAT_0071b2e0;
 extern unsigned char *supplier_bars;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
@@ -79,10 +76,10 @@ void draw_security_contract_page(void)
         draw_panel_text((&supplier_bars)[security_firms[value_2].quality], 0xc6, row_2, 0,
             text_colour);
         if (teams[player_team].security_adviser == value_2) {
-            sprintf(text_9, &DAT_0071b2d8, teams[player_team].security_cost);
+            sprintf(text_9, "%ld", teams[player_team].security_cost);
         }
         else {
-            sprintf(text_9, &DAT_0071b2dc, security_firms[value_2].price);
+            sprintf(text_9, "%d", security_firms[value_2].price);
         }
         draw_panel_text(text_9, 0x11e, row_2, 0, (int)text_colour);
         this_count = 0;
@@ -92,7 +89,7 @@ void draw_security_contract_page(void)
                 this_count = this_count + 1;
             }
         }
-        sprintf(text_9, &DAT_0071b2e0, this_count);
+        sprintf(text_9, "%d", this_count);
         draw_panel_text(text_9, 0x16a, row_2, 0, (int)text_colour);
         row_2 = row_2 + 0x26;
     }

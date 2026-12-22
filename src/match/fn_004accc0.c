@@ -13,16 +13,8 @@ extern short race_seat;
 extern int control_pictures;
 extern int page_button_pictures;
 extern char team_bar_shown;
-extern unsigned int DAT_00718758;
-extern int DAT_0071875c;
-extern char s_dumgame_pcx_00719040[];
-extern char s_dumgame_pcx_0071904c[];
-extern char s_dumgame_pcx_00719058[];
-extern char s_dumgame_pcx_00719064[];
-extern char s_dumgame_pcx_00719088[];
-extern char s_dumgame_pcx_00719094[];
-extern char s_dumrace_pcx_00719070[];
-extern char s_dumrace_pcx_0071907c[];
+extern unsigned int sending_all_pit_stops;
+extern int session_was_resumed;
 int no_key_action();
 int show_main_page(void);
 int palette_is_black(void);
@@ -64,37 +56,37 @@ void resume_saved_session(void)
             break;
         case 3:
             race_view_on = 1;
-            DAT_00718758 = 1;
-            DAT_0071875c = 1;
+            sending_all_pit_stops = 1;
+            session_was_resumed = 1;
             show_pit_stops((int)race_team, (int)race_seat, 1);
-            load_backdrop(s_dumgame_pcx_00719040, 0x104);
+            load_backdrop("dumgame.pcx", 0x104);
             break;
         case 5:
             show_qualifying_times_page(0);
             finish_qualifying();
-            load_backdrop(s_dumgame_pcx_0071904c, 0x104);
+            load_backdrop("dumgame.pcx", 0x104);
             break;
         case 6:
             show_failed_to_qualify_page();
-            load_backdrop(s_dumgame_pcx_00719058, 0x104);
+            load_backdrop("dumgame.pcx", 0x104);
             break;
         case 4:
             show_race_order_page();
-            load_backdrop(s_dumgame_pcx_00719064, 0x104);
+            load_backdrop("dumgame.pcx", 0x104);
             break;
         case 2:
             if (two_cars_view_on != 0) {
                 open_two_cars_page();
-                load_backdrop(s_dumrace_pcx_00719070, 0x104);
+                load_backdrop("dumrace.pcx", 0x104);
             }
             else {
                 open_race_page();
-                load_backdrop(s_dumrace_pcx_0071907c, 0x104);
+                load_backdrop("dumrace.pcx", 0x104);
             }
             break;
         case 7:
             open_two_cars_page();
-            load_backdrop(s_dumgame_pcx_00719088, 0x104);
+            load_backdrop("dumgame.pcx", 0x104);
             break;
         }
         (*(unsigned char *)((char *)&team_bar_shown + 0)) = 0;
@@ -111,6 +103,6 @@ void resume_saved_session(void)
         load_large_buttons();
         load_icon_bar();
         show_main_page();
-        load_backdrop(s_dumgame_pcx_00719094, 0x104);
+        load_backdrop("dumgame.pcx", 0x104);
     }
 }

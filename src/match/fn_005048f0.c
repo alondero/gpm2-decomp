@@ -9,7 +9,7 @@
 #undef strcpy
 
 extern unsigned char link_choice;
-extern int DAT_0054e6c4;
+extern int serial_port_choice;
 extern unsigned char DAT_0055d430;
 extern int link_window;
 extern int link_instance;
@@ -21,11 +21,10 @@ extern int link_event_handler;
 extern int link_packet_handler;
 extern int link_extra_handler;
 extern int main_window;
-extern unsigned char DAT_0071ba00;
-extern int _DAT_0054e6c8;
-extern int _DAT_0054e6d0;
-extern int _DAT_0054e6d4;
-extern int _DAT_0054e6d8;
+extern int serial_speed;
+extern int serial_parity;
+extern int serial_data_bits;
+extern int serial_stop_bits;
 int read_link_settings(int *settings);
 int register_chat_classes(HINSTANCE instance);
 int calloc();
@@ -84,12 +83,12 @@ int start_link(unsigned int instance, unsigned int handle, unsigned int param_3)
         CloseHandle(*(HANDLE *)((int)puVar1 + 0x88e));
         return 0;
     }
-    DAT_0054e6c4 = 1;
-    _DAT_0054e6c8 = 0x4b00;
-    _DAT_0054e6d0 = 0x4e;
-    _DAT_0054e6d4 = 8;
-    _DAT_0054e6d8 = 1;
-    strcpy(&(&link_choice)[0x20], &DAT_0071ba00);
+    serial_port_choice = 1;
+    serial_speed = 0x4b00;
+    serial_parity = 0x4e;
+    serial_data_bits = 8;
+    serial_stop_bits = 1;
+    strcpy(&(&link_choice)[0x20], "");
     read_link_settings(&link_choice);
     for (n = 0; n < 5; n = n + 1) {
         *(unsigned int *)(&DAT_0055d430 + n * 0x32) = 0;

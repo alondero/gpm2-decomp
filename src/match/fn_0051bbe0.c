@@ -3,7 +3,7 @@
 
 extern int active_control;
 extern int network_mode;
-extern int DAT_0054dfbc;
+extern int live_results_context;
 extern int race_list_owner;
 extern int network_player;
 extern char player_team[];
@@ -11,7 +11,7 @@ extern int scratch_buffer;
 extern short page_context;
 extern short two_cars_view_on;
 extern signed char session_started;
-extern unsigned char DAT_00645fd0;
+extern unsigned char players_on_results;
 void send_packet();
 void stop_page_timer();
 void load_file();
@@ -29,7 +29,7 @@ void show_pit_stops();
 void live_results_page_action(void)
 {
     if (active_control != 0) {
-        if (network_mode != 0 && DAT_0054dfbc != 0xc && network_player == race_list_owner) {
+        if (network_mode != 0 && live_results_context != 0xc && network_player == race_list_owner) {
             send_packet(0x64, 0, 0xfe, 0, player_team, 1);
         }
         stop_page_timer();
@@ -50,7 +50,7 @@ void live_results_page_action(void)
             line_up_grid();
             if (network_mode != 0) {
                 if (network_player == 0) {
-                    DAT_00645fd0 = 0;
+                    players_on_results = 0;
                     send_all_pit_stops();
                     goto end;
                 }

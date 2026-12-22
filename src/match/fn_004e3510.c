@@ -26,16 +26,8 @@ extern unsigned char text_colour;
 extern unsigned char title_buffer;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071aab4;
-extern unsigned char DAT_0071aab8;
-extern unsigned char DAT_0071aabc;
-extern unsigned char DAT_0071aac0;
-extern unsigned char DAT_0071aac4;
-extern unsigned char DAT_0071aac8;
-extern unsigned char DAT_0071aacc;
 extern unsigned char *country_names;
 extern unsigned char *manager_names;
-extern char s__s___s_0071aaac[];
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -152,7 +144,7 @@ void draw_personnel_summary_page(void)
             draw_text(trimmed_3, 0x9e, 0x5a, 0);
             break;
         case 1:
-            sprintf(trimmed_3, s__s___s_0071aaac,
+            sprintf(trimmed_3, "%s, %s",
                 tracks[(unsigned int)teams[page_choice_1].home_circuit].name,
                 (&country_names)
                 [tracks[(unsigned int)teams[page_choice_1].home_circuit].country]
@@ -255,14 +247,14 @@ void draw_personnel_summary_page(void)
             trim_name(&manufacturer_names +
                 engines[(unsigned int)teams[page_choice_1].engine].manufacturer *
                 0x14, trimmed_3);
-            strcat(trimmed_3, &DAT_0071aab4);
+            strcat(trimmed_3, ", ");
             strcat(trimmed_3, (&country_names)
                 [engines[(unsigned int)teams[page_choice_1].engine].country]);
             engine_seasons_8 = teams[page_choice_1].engine_seasons;
             if (teams[page_choice_1].engine_races_left != 16) {
                 trim_name(&manufacturer_names + (unsigned int)teams[page_choice_1].engine_races_left * 0x14,
                     trimmed_2);
-                strcat(trimmed_2, &DAT_0071aab8);
+                strcat(trimmed_2, ", ");
                 strcat(trimmed_2, (&country_names)
                     [engines[(unsigned int)teams[page_choice_1].engine_races_left].country]);
             }
@@ -301,23 +293,23 @@ void draw_personnel_summary_page(void)
             }
             break;
         case 10:
-            sprintf(trimmed_3, &DAT_0071aabc, (unsigned int)teams[page_choice_1].season_wins);
+            sprintf(trimmed_3, "%d", (unsigned int)teams[page_choice_1].season_wins);
             draw_text(trimmed_3, 0xd4, 0x158, 0);
             break;
         case 0xb:
-            sprintf(trimmed_3, &DAT_0071aac0, (unsigned int)teams[page_choice_1].season_seconds);
+            sprintf(trimmed_3, "%d", (unsigned int)teams[page_choice_1].season_seconds);
             draw_text(trimmed_3, 0xd4, 0x16c, 0);
             break;
         case 0xc:
-            sprintf(trimmed_3, &DAT_0071aac4, (unsigned int)teams[page_choice_1].season_thirds);
+            sprintf(trimmed_3, "%d", (unsigned int)teams[page_choice_1].season_thirds);
             draw_text(trimmed_3, 0xd4, 0x180, 0);
             break;
         case 0xd:
-            sprintf(trimmed_3, &DAT_0071aac8, (unsigned int)teams[page_choice_1].points);
+            sprintf(trimmed_3, "%d", (unsigned int)teams[page_choice_1].points);
             draw_text(trimmed_3, 0x1cc, 0x158, 0);
             break;
         case 0xe:
-            sprintf(trimmed_3, &DAT_0071aacc, teams[page_choice_1].position + 1);
+            sprintf(trimmed_3, "%d", teams[page_choice_1].position + 1);
             draw_text(trimmed_3, 0x1cc, 0x178, 0);
             break;
         default:

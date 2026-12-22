@@ -13,22 +13,20 @@
 #undef strcpy
 #undef time
 
-extern unsigned int DAT_0058aa10;
+extern unsigned int main_framebuffer;
 extern unsigned char race_page_open;
 extern unsigned int class_instance;
 extern unsigned int window_dc;
 extern unsigned int save_to_load;
 extern unsigned int framebuffer;
-extern unsigned int DAT_006dfa20;
-extern unsigned char DAT_006e8f00;
+extern unsigned int main_memory_dc;
+extern unsigned char screen_bitmap;
 extern unsigned int main_window;
 extern unsigned int memory_dc;
-extern unsigned char DAT_00715004;
+extern unsigned char game_is_starting;
 extern unsigned int old_bitmap;
 extern unsigned int _DAT_006dc710;
-extern char s_APPICON_007150f8[];
-extern char s_Grand_Prix_Manager_2_00715030[];
-extern char s_This_program_will_not_run_at_the_007150a0[];
+extern char app_title[];
 int set_dib_colours(void);
 LRESULT main_window_message();
 int use_game_palette(void);
@@ -70,7 +68,7 @@ unsigned int start_game(HINSTANCE instance, int previous_instance, int show_comm
         int border_height;
     } f;
 
-    DAT_00715004 = 1;
+    game_is_starting = 1;
     _DAT_006dc710 = 0;
     if (*text != 0) {
         save_to_load = 1;
@@ -85,16 +83,16 @@ unsigned int start_game(HINSTANCE instance, int previous_instance, int show_comm
         f.caps = GetDeviceCaps(f.dc, 0x26) & 0x100;
         ReleaseDC((HWND)0x0, f.dc);
         if (f.caps == 0) {
-            MessageBoxA((HWND)0x0, s_This_program_will_not_run_at_the_007150a0,
-                s_Grand_Prix_Manager_2_00715030, 0);
+            MessageBoxA((HWND)0x0, "This program will not run at the moment. It requires Windows to be in 256 colour mode.",
+                app_title, 0);
             return 0;
         }
     }
     if (previous_instance == 0) {
         f.window_class.hCursor = LoadCursorA((HINSTANCE)0x0, (LPCSTR)0x7f00);
-        f.window_class.hIcon = LoadIconA(instance, s_APPICON_007150f8);
+        f.window_class.hIcon = LoadIconA(instance, "APPICON");
         f.window_class.lpszMenuName = (LPCSTR)0x0;
-        f.window_class.lpszClassName = s_Grand_Prix_Manager_2_00715030;
+        f.window_class.lpszClassName = app_title;
         f.window_class.hbrBackground = (HBRUSH)0x6;
         f.window_class.hInstance = instance;
         f.window_class.style = 0x1003;
@@ -113,20 +111,20 @@ unsigned int start_game(HINSTANCE instance, int previous_instance, int show_comm
     f.border_height = GetSystemMetrics(6);
     f.caption_height = GetSystemMetrics(4);
     f.window_height = f.border_height * 2 + f.caption_height + 0x1ca;
-    main_window = CreateWindowExA(0, s_Grand_Prix_Manager_2_00715030, s_Grand_Prix_Manager_2_00715030
+    main_window = CreateWindowExA(0, app_title, app_title
         , 0xa0000, -0x80000000, -0x80000000, 0x280,
         f.window_height, (HWND)0x0, (HMENU)0x0, instance,
         (LPVOID)0x0);
     window_dc = GetDC(main_window);
     ShowWindow(main_window, show_command);
     memory_dc = create_memory_dc();
-    DAT_006dfa20 = memory_dc;
+    main_memory_dc = memory_dc;
     f.object = SelectObject(memory_dc, old_bitmap);
     SelectObject(memory_dc, f.object);
-    framebuffer = WinGGetDIBPointer(f.object, &DAT_006e8f00);
-    DAT_0058aa10 = framebuffer;
-    f.dib_copy = DAT_0058aa10;
-    f.dib_address = (int)&DAT_0058aa10;
+    framebuffer = WinGGetDIBPointer(f.object, &screen_bitmap);
+    main_framebuffer = framebuffer;
+    f.dib_copy = main_framebuffer;
+    f.dib_address = (int)&main_framebuffer;
     clear_screen(10);
     clear_system_palette();
     use_game_palette();
@@ -149,8 +147,8 @@ unsigned int start_game(HINSTANCE instance, int previous_instance, int show_comm
     show_area(0, 0, 0x280, 0x1cc);
     prepare_game_data();
     load_shading_maps();
-    DAT_00715004 = 0;
-    start_link(instance, main_window, s_Grand_Prix_Manager_2_00715030);
+    game_is_starting = 0;
+    start_link(instance, main_window, app_title);
     SetFocus(main_window);
     return 1;
 }

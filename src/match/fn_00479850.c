@@ -6,9 +6,6 @@
 extern unsigned char cheats_on;
 extern short player_team;
 extern unsigned int pressed_key;
-extern char s_cars_carovr_d_pcx_007184c0[];
-extern char s_cars_suitcl_d_pcx_007184d4[];
-extern char s_spondeal_pcx_007184b0[];
 int FUN_00409c40(void);
 int load_backdrop(char *name, unsigned int flags);
 int draw_car_sponsor(int team, int place, int position, unsigned int sponsor, int redraw);
@@ -22,11 +19,11 @@ void sponsor_zones_page_key(void)
 
     if ((cheats_on != 0) && (0x61 <= pressed_key) && (pressed_key <= 0x7a)) {
         j = 0;
-        load_backdrop(s_spondeal_pcx_007184b0, 0x34);
-        sprintf(name, s_cars_carovr_d_pcx_007184c0, (unsigned int)teams[player_team].livery)
+        load_backdrop("spondeal.pcx", 0x34);
+        sprintf(name, "cars\\carovr%d.pcx", (unsigned int)teams[player_team].livery)
             ;
         load_backdrop(name, 0x34);
-        sprintf(name, s_cars_suitcl_d_pcx_007184d4, (unsigned int)teams[player_team].livery)
+        sprintf(name, "cars\\suitcl%d.pcx", (unsigned int)teams[player_team].livery)
             ;
         load_backdrop(name, 0x74);
         for (; j < 0x16; j = j + 1) {

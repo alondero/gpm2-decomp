@@ -3,14 +3,14 @@
 
 #include "track.h"
 
-extern int _DAT_00645fca;
+extern int weather_now;
 
 unsigned int wing_reference_angle(void)
 {
     int result;
 
     result = current_track.wing_angle + 7;
-    if (_DAT_00645fca >= 2) {
+    if (weather_now >= 2) {
         result = result + 5;
     }
     if (0x57 < result) {

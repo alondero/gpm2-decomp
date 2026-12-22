@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004092f0.
 
-extern int DAT_006ba6f4;
+extern int picture_target;
 extern int DAT_006be6e0;
 extern int framebuffer;
 
@@ -22,8 +22,8 @@ void FUN_004092f0(int param_1, int param_2, int param_3, int param_4, int param_
     if (param_1 < 0) {
     }
     else {
-        DAT_006ba6f4 = framebuffer;
-        _f.local_4 = *(char *)(DAT_006ba6f4);
+        picture_target = framebuffer;
+        _f.local_4 = *(char *)(picture_target);
         DAT_006be6e0 = framebuffer;
         if (param_2 < 0) {
         }
@@ -38,18 +38,18 @@ void FUN_004092f0(int param_1, int param_2, int param_3, int param_4, int param_
                     }
                     else {
                         param_6 += (int)((unsigned int)param_4 * param_1) * param_5;
-                        DAT_006ba6f4 += param_3 * 0x280 + param_2;
-                        _f.local_8 = DAT_006ba6f4;
+                        picture_target += param_3 * 0x280 + param_2;
+                        _f.local_8 = picture_target;
                         for (_f.i = 0; _f.i < param_5; _f.i++) {
                             for (_f.j = 0; ((&param_4)[0] + 0) > _f.j; _f.j++) {
                                 if (*(unsigned char *)(param_6) != 0) {
-                                    *(char *)(DAT_006ba6f4) = *(char *)(param_6);
+                                    *(char *)(picture_target) = *(char *)(param_6);
                                 }
                                 param_6++;
-                                DAT_006ba6f4++;
+                                picture_target++;
                             }
-                            DAT_006ba6f4 -= param_4;
-                            DAT_006ba6f4 += 0x280;
+                            picture_target -= param_4;
+                            picture_target += 0x280;
                         }
                     }
                 }

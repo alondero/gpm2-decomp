@@ -6,12 +6,9 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern char DAT_005181a0[];
-extern char DAT_0054df40[];
-extern int DAT_00647488;
+extern char shown_tv_text[];
+extern int shown_tv_event;
 extern unsigned char tv_report;
 extern char DAT_0066dea0[];
 extern int window_dc;
@@ -19,8 +16,6 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern int memory_dc;
-extern char DAT_0071bfec[];
-extern char DAT_0071c08c[];
 extern int draw_centred_text();
 extern int driver_name();
 extern int fill_area();
@@ -56,17 +51,17 @@ int choose_tv_event(void)
     local_8 = 0;
     do {
         local_8 = 0;
-        tv_report = *(char *)(DAT_0066dea0 + (DAT_00647488 << 4));
-        car_4 = tv_events[DAT_00647488].car;
-        other_car_8 = tv_events[DAT_00647488].other_car;
-        for (b = 0; (DAT_00647488 + 0) > b; b++) {
+        tv_report = *(char *)(DAT_0066dea0 + (shown_tv_event << 4));
+        car_4 = tv_events[shown_tv_event].car;
+        other_car_8 = tv_events[shown_tv_event].other_car;
+        for (b = 0; (shown_tv_event + 0) > b; b++) {
             if (tv_events[b].kind == tv_report && tv_events[b].car == car_4 && tv_events[b].other_car == other_car_8) {
                 local_8 = 1;
             }
         }
         if (local_8 != 0) {
-            DAT_00647488++;
-            if (tv_events_waiting() <= DAT_00647488) {
+            shown_tv_event++;
+            if (tv_events_waiting() <= shown_tv_event) {
                 return 0;
             }
         }
@@ -77,7 +72,7 @@ int choose_tv_event(void)
     if (car_4 != -1) {
         team_2 = cars[car_4].team;
     }
-    if (tv_events_waiting() <= DAT_00647488) {
+    if (tv_events_waiting() <= shown_tv_event) {
         return 0;
     }
     if (tv_report == 3) {
@@ -89,7 +84,7 @@ int choose_tv_event(void)
         sprintf((int)text_9, "flis\\%c%cpal.fli", teams[team_2].livery + 0x41, teams[this_other_team].livery + 0x41);
         break;
     case 0xa:
-        sprintf((int)text_9, (int)DAT_0071bfec, teams[team_2].livery + 0x41, teams[this_other_team].livery + 0x41);
+        sprintf((int)text_9, "flis\\%c%cpal.fli", teams[team_2].livery + 0x41, teams[this_other_team].livery + 0x41);
         break;
     case 7:
         sprintf((int)text_9, "flis\\pits%cpal.fli", teams[team_2].livery + 0x41);
@@ -113,14 +108,14 @@ int choose_tv_event(void)
         sprintf((int)text_9, "flis\\tyre%cpal.fli", teams[team_2].livery + 0x41);
         break;
     }
-    if (strcmp((int)text_9, (int)DAT_0054df40) == 0) {
+    if (strcmp((int)text_9, (int)shown_tv_text) == 0) {
         return 0;
     }
-    if (play_movie((int)text_9, (int)DAT_0071c08c, 0xa, 0x9b, 0x53, 0, (int)DAT_005181a0) == 0) {
+    if (play_movie((int)text_9, "NULL", 0xa, 0x9b, 0x53, 0, (int)DAT_005181a0) == 0) {
         return 0;
     }
     else {
-        strcpy((int)DAT_0054df40, (int)text_9);
+        strcpy((int)shown_tv_text, (int)text_9);
         switch (tv_report) {
         case 6:
             LoadStringA(app_instance, 0x2420, (int)text_buffer, 0xff);
@@ -192,6 +187,6 @@ int choose_tv_event(void)
             break;
         }
     }
-    DAT_00647488++;
+    shown_tv_event++;
     return 1;
 }

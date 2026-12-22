@@ -8,11 +8,11 @@ extern short cars_finished;
 extern char DAT_00651b50;
 extern short track_points;
 extern short ticks_between_cars;
-extern short DAT_0067db28;
+extern short kept_ticks_between_cars;
 extern unsigned char session_type;
 extern short ticks_to_next_car;
 extern short running_team;
-extern short DAT_0066120a;
+extern short first_running_team;
 extern short running_seat;
 
 void copy_performance_to_cars(void);
@@ -28,12 +28,12 @@ void clear_session(void)
     cars_finished = 0;
     memset(&DAT_00651b50, 0, 0x27);
     ticks_between_cars = track_points / count_computer_teams();
-    DAT_0067db28 = ticks_between_cars;
+    kept_ticks_between_cars = ticks_between_cars;
     if (session_type == 1) {
         ticks_between_cars = ticks_between_cars * 4;
     }
     ticks_to_next_car = 0x10;
     running_team = best_computer_team(0, 0xd);
-    DAT_0066120a = running_team;
+    first_running_team = running_team;
     running_seat = 0;
 }

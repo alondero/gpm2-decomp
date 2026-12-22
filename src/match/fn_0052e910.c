@@ -7,23 +7,18 @@
 #include "team.h"
 
 extern char draw_two_cars_page[];
-extern char DAT_0054df40[];
+extern char shown_tv_text[];
 extern unsigned short race_ticks;
 extern short two_cars_view_on;
-extern int DAT_0067da28;
+extern int two_cars_message_until;
 extern short two_cars_message_count;
-extern int DAT_00695f00;
+extern int page_draw;
 extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern char ui_mode;
 extern int app_instance;
 extern int scratch_buffer;
-extern char DAT_0071c670[];
-extern char DAT_0071c6d8[];
-extern char DAT_0071c6fc[];
-extern char DAT_0071c730[];
-extern char DAT_0071c740[];
 extern int load_file_block(int, int, int, char);
 extern int draw_text();
 extern int driver_name();
@@ -70,7 +65,7 @@ void show_two_cars_message(void)
             if (ui_mode != 0xb) {
                 return;
             }
-            if (DAT_00695f00 != (int)draw_two_cars_page && windows[0].page_draw != (int)draw_two_cars_page) {
+            if (page_draw != (int)draw_two_cars_page && windows[0].page_draw != (int)draw_two_cars_page) {
                 return;
             }
             kind_4 = two_cars_messages[two_cars_message_count].kind;
@@ -84,14 +79,14 @@ void show_two_cars_message(void)
                 stop_race_clock();
                 grey_out_screen(1);
                 sprintf((int)&this_other_name, "flis\\%d%c.fli", the_car, (char)(other_car_o + 0x61));
-                if (strcmp((int)&this_other_name, (int)DAT_0054df40) == 0) {
+                if (strcmp((int)&this_other_name, (int)shown_tv_text) == 0) {
                     return;
                 }
-                if (play_movie((int)&this_other_name, (int)DAT_0071c670, 0xa, 0x114, 0x24, 0, (int)end_two_cars_film) == 0) {
+                if (play_movie((int)&this_other_name, "NULL", 0xa, 0x114, 0x24, 0, (int)end_two_cars_film) == 0) {
                     end_two_cars_film();
                 }
                 else {
-                    strcpy((int)DAT_0054df40, (int)&this_other_name);
+                    strcpy((int)shown_tv_text, (int)&this_other_name);
                     return;
                 }
                 break;
@@ -135,7 +130,7 @@ void show_two_cars_message(void)
                     LoadStringA(app_instance, 0x3ad7, (int)text_buffer, 0xff);
                     text_c = (int)text_buffer;
                     strcpy((int)&this_other_name, text_c);
-                    sprintf((int)name_2, (int)DAT_0071c6d8, teams[cars[the_car].team].livery + 0x41);
+                    sprintf((int)name_2, "tvs\\end%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 8:
                     LoadStringA(app_instance, 0x3ad8, (int)text_buffer, 0xff);
@@ -147,7 +142,7 @@ void show_two_cars_message(void)
                     LoadStringA(app_instance, 0x3b04, (int)text_buffer, 0xff);
                     text_5 = (int)text_buffer;
                     strcpy((int)&this_other_name, text_5);
-                    sprintf((int)name_2, (int)DAT_0071c6fc, teams[cars[the_car].team].livery + 0x41);
+                    sprintf((int)name_2, "tvs\\record_%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0x10:
                     sprintf((int)name_2, "tvs\\tens%c.pcx", teams[cars[the_car].team].livery + 0x41);
@@ -175,7 +170,7 @@ void show_two_cars_message(void)
                         text_8 = (int)text_buffer;
                         strcpy((int)&this_other_name, text_8);
                     }
-                    sprintf((int)name_2, (int)DAT_0071c730, teams[cars[the_car].team].livery + 0x41);
+                    sprintf((int)name_2, "tvs\\over%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 }
                 load_page_picture((int)name_2, 0x115, 0x25, 0x140, 0xc8, 0x14);
@@ -185,11 +180,11 @@ void show_two_cars_message(void)
                 draw_text(driver_name(cars[the_car].driver), 0x19b, 0xa9, 0);
                 load_helmet(cars[the_car].driver);
                 draw_picture(0, 0x213, 0xa6, 0x40, 0x40, scratch_buffer);
-                load_file_block((int)DAT_0071c740, scratch_buffer, 0xf00, teams[cars[the_car].team].livery);
+                load_file_block("resulcar.edy", scratch_buffer, 0xf00, teams[cars[the_car].team].livery);
                 draw_picture(0, 0x119, 0xab, 0x80, 0x1e, scratch_buffer);
                 break;
             }
-            DAT_0067da28 = race_ticks + 0xc8;
+            two_cars_message_until = race_ticks + 0xc8;
             if (two_cars_message_count == 0) {
                 two_cars_message_count = 1;
             }

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00534dd0.
 
-extern int DAT_0071c7fc;
+extern int allocation_count;
 int realloc();
 
 int resize(int *param_1, int param_2)
@@ -13,10 +13,10 @@ int resize(int *param_1, int param_2)
         return 8;
     }
     if (param_2 == 0) {
-        DAT_0071c7fc--;
+        allocation_count--;
     } else {
         if (*param_1 == 0) {
-            DAT_0071c7fc++;
+            allocation_count++;
         }
     }
     *param_1 = pp;

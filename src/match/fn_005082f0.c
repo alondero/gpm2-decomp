@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005082f0.
 
-extern int DAT_0056c6a0;
-extern int DAT_0056c6a4;
+extern int closing_dialog;
+extern int closing_dialog_timer;
 extern int DAT_0056c6a8;
 extern int link_title;
 extern int main_window;
@@ -25,11 +25,11 @@ int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lpa
 
     switch (message) {
     case 0x110:
-        DAT_0056c6a0 = dialog;
+        closing_dialog = dialog;
         centre_window(dialog, main_window);
         SetWindowTextA(dialog, link_title);
         ShowWindow(dialog, 5);
-        DAT_0056c6a4 = SetTimer(dialog, 1, 0x7d0, 0);
+        closing_dialog_timer = SetTimer(dialog, 1, 0x7d0, 0);
         return 1;
     case 0x113:
         send_packet(9, 0, 0, 0, DAT_0056c6a8);
@@ -44,8 +44,8 @@ int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lpa
         EndDialog(dialog, 0);
         return 1;
     case 0x10:
-        DAT_0056c6a0 = 0;
-        KillTimer(dialog, DAT_0056c6a4);
+        closing_dialog = 0;
+        KillTimer(dialog, closing_dialog_timer);
         return 1;
     default:
         return 0;

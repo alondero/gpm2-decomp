@@ -9,32 +9,20 @@
 
 typedef int code();
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-
-extern int unused_0;
-extern int unused_1;
-
-extern unsigned int DAT_005498d8;
+extern unsigned int dde_queue_place;
 extern int packet_count;
 extern unsigned int network_player;
 extern int network_players;
 extern int network_mode;
-extern unsigned char DAT_006610f8;
+extern unsigned char scrutineer_picture_shown;
 extern int page_choice_1;
 extern int control_pictures;
 extern int page_button_pictures;
 extern unsigned int main_window;
 extern unsigned int scratch_buffer;
 extern int active_control;
-extern unsigned char DAT_00718b88;
-extern unsigned char DAT_0071c800;
-extern unsigned int _DAT_0054cb58;
-extern char s_general_edy_00718b7c[];
-extern char s_scruit_edy_00718b70[];
+extern unsigned char dde_is_ready;
+extern unsigned int dde_queue_length;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action();
 int call_after(int callback, int milliseconds);
@@ -66,20 +54,20 @@ void show_scrutineering_page(void)
     close_windows();
     set_window_title(0);
     page_choice_1 = 0;
-    DAT_006610f8 = 0;
-    load_file(s_scruit_edy_00718b70, scratch_buffer, 0x6270);
+    scrutineer_picture_shown = 0;
+    load_file("scruit.edy", scratch_buffer, 0x6270);
     GetSystemMenu(main_window, 1);
     control_pictures = page_button_pictures;
-    load_file(s_general_edy_00718b7c, control_pictures, 0x14a0);
+    load_file("general.edy", control_pictures, 0x14a0);
     fade_to_black((void *)no_key_action);
     open_page((void *)draw_scrutineering_page, (void *)scrutineering_page_action, (void *)no_key_action);
-    add_control(2, &DAT_00718b88, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
+    add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
     if (network_mode != 0) {
         disable_control(1);
         packet_count = 0;
-        DAT_005498d8 = 0;
-        _DAT_0054cb58 = DAT_005498d8;
-        DAT_0071c800 = 1;
+        dde_queue_place = 0;
+        dde_queue_length = dde_queue_place;
+        dde_is_ready = 1;
     }
     show_page_busy(0);
     the_first = (int)race_finishers[0].car;

@@ -4,19 +4,12 @@
 #include "car.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071c240[];
-extern char DAT_0071c248[];
-extern char DAT_0071c260[];
-extern char DAT_0071c264[];
 extern int draw_text();
 extern int draw_centred_text();
 extern int text_width();
@@ -155,22 +148,22 @@ void draw_qualifying_list(void)
         if (teams[cars[this_car].team].control == 1) {
             text_colour = 0xdc;
         }
-        sprintf((int)text_11, (int)DAT_0071c240, this_other_car + 1);
+        sprintf((int)text_11, "%.2d.", this_other_car + 1);
         draw_text((int)text_11, a, h, 0);
         draw_text(driver_name(cars[this_car].driver), a + 0x16, h, 0);
         draw_text((int)(team_names + teams[cars[this_car].team].name * 0x14), a + 0x87, h, 0);
         if (cars[this_car].best_minutes > 5 || (cars[this_car].best_minutes > 5 && cars[this_car].lap < 2)) {
-            sprintf((int)text_11, (int)DAT_0071c248);
+            sprintf((int)text_11, "-------");
         }
         else {
             sprintf((int)text_11, "%d:%.2d.%.3d", cars[this_car].best_minutes, cars[this_car].best_seconds, cars[this_car].best_fraction);
         }
         draw_text((int)text_11, a + 0xdf, h, 0);
         if (cars[this_car].best_minutes > 5 || (cars[this_car].best_minutes > 5 && cars[this_car].lap < 2)) {
-            strcpy((int)text_11, (int)DAT_0071c260);
+            strcpy((int)text_11, "--");
         }
         else {
-            sprintf((int)text_11, (int)DAT_0071c264, cars[this_car].best_lap_number);
+            sprintf((int)text_11, "%d", cars[this_car].best_lap_number);
         }
         if (session_type == 5) {
             draw_text((int)text_11, a + 0x12e - text_width((int)text_11, 0), h, 0);

@@ -8,7 +8,7 @@
 extern unsigned int network_player;
 extern int network_players;
 extern int network_mode;
-extern unsigned char DAT_0066d1b4;
+extern unsigned char player_at_announcement;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern int page_choice_1;
@@ -78,7 +78,7 @@ void race_announcement_page_action(void)
             the_data[2] = (unsigned int)stages_to_play;
             the_data[3] = (unsigned int)session_type;
             for (target = 1; target < (network_players + 0); target = target + 1) {
-                if ((&DAT_0066d1b4)[target] != 0) {
+                if ((&player_at_announcement)[target] != 0) {
                     send_packet(0x33, 0, target, 0, the_data, 0x20);
                 }
             }

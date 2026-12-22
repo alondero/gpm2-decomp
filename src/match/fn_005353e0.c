@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x005353e0.
 
 extern int dde_queue_length;
-extern char DAT_0071c800;
+extern char dde_is_ready;
 int sprintf();
 void log_network_text();
 
@@ -12,5 +12,5 @@ void __stdcall FUN_005353e0(int param_1, int param_2, int param_3, int param_4)
 
     sprintf(text, "q_dde_ptr = %d", dde_queue_length);
     log_network_text(text);
-    DAT_0071c800 = 1;
+    dde_is_ready = 1;
 }

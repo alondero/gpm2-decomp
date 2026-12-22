@@ -12,7 +12,6 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071a8f8;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_plain_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(int text, unsigned int x, unsigned int y, unsigned int font);
@@ -42,7 +41,7 @@ void draw_achievement_page(void)
     a = 0x8d;
     this_present = 1;
     draw_page_background(0x29);
-    sprintf(text_9, &DAT_0071a8f8, page_choice_1 + 0x7cc);
+    sprintf(text_9, "%d", page_choice_1 + 0x7cc);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b08, &text_buffer, 0xff);
     text_11 = (int)&text_buffer;

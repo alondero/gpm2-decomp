@@ -8,8 +8,6 @@
 extern unsigned char team_names;
 extern unsigned short player_team;
 extern unsigned int main_window;
-extern unsigned char DAT_0071a7c8;
-extern char s_NO_SPACE_IN_COMBO_BOX_0071a7cc[];
 int run_cheat(int cheat);
 
 unsigned int __stdcall cheating_dialog(HWND handle, unsigned int param_2, unsigned int param_3, int param_4)
@@ -29,7 +27,7 @@ unsigned int __stdcall cheating_dialog(HWND handle, unsigned int param_2, unsign
             if (SendMessageA(the_pHVar1, 0x143, local_c,
                 (LPARAM)(&team_names +
                 (unsigned int)teams[local_c].name * 0x14)) != 0) {
-                MessageBoxA(main_window, s_NO_SPACE_IN_COMBO_BOX_0071a7cc, &DAT_0071a7c8, 0);
+                MessageBoxA(main_window, "NO SPACE IN COMBO BOX", "", 0);
             }
         }
         SendMessageA(the_pHVar1, 0x14e, 0, 0);

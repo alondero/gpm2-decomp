@@ -3,16 +3,16 @@
 
 extern int DAT_0055d5c0;
 extern int notice_window;
-extern int DAT_0055d5c8;
+extern int notice_was_cancelled;
 extern int notice_kind;
-extern int DAT_0055d5d0;
+extern int notice_shown;
 extern int notice_answer;
 extern int link_window;
 extern int network_player;
 extern unsigned char session_type;
-extern int DAT_0071b948;
-extern int DAT_0071b94c;
-extern int DAT_0071b974;
+extern int notice_timer_proc;
+extern int notice_timer_id;
+extern int serial_transfer_wanted;
 int notice_dialog();
 int close_notice();
 int FUN_0050a690();
@@ -29,7 +29,7 @@ int open_notice(int text, int param_2, int param_3)
     int owner;
 
     owner = link_window;
-    if (DAT_0071b974 != 0) {
+    if (serial_transfer_wanted != 0) {
         return 0;
     }
     close_notice();
@@ -38,18 +38,18 @@ int open_notice(int text, int param_2, int param_3)
     notice_window = CreateDialogParamA(GetWindowLongA(owner, -6), 0x6d, owner, DAT_0055d5c0, 2);
     notice_kind = param_2;
     notice_answer = param_3;
-    DAT_0055d5c8 = 0;
-    DAT_0055d5d0 = 0;
+    notice_was_cancelled = 0;
+    notice_shown = 0;
     if (get_input_is_held() == 0) {
         hold_input();
-        DAT_0055d5d0 = 1;
+        notice_shown = 1;
     }
     set_cursor(0x7f02);
-    DAT_0071b948 = (int)FUN_0050a690;
+    notice_timer_proc = (int)FUN_0050a690;
     if (network_player == 0 || session_type != 0) {
-        DAT_0071b94c = SetTimer(0, 1, 0x61a8, DAT_0071b948);
+        notice_timer_id = SetTimer(0, 1, 0x61a8, notice_timer_proc);
     } else {
-        DAT_0071b94c = SetTimer(0, 1, 0x3a98, DAT_0071b948);
+        notice_timer_id = SetTimer(0, 1, 0x3a98, notice_timer_proc);
     }
     return notice_window;
 }

@@ -13,7 +13,7 @@ extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int app_instance;
-extern unsigned int _DAT_00645fcc;
+extern unsigned int shown_car;
 int draw_text();
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 unsigned char * driver_name(int driver);
@@ -36,8 +36,8 @@ void draw_car_details_panel(void)
 
     f.width = 0x6e;
     f.height = 0x44;
-    f.x = (int)cars[_DAT_00645fcc].x + 0x14;
-    f.y = (int)cars[_DAT_00645fcc].y + 0x14;
+    f.x = (int)cars[shown_car].x + 0x14;
+    f.y = (int)cars[shown_car].y + 0x14;
     if (f.x + f.width >= 0x27f) {
         f.x = 0x27f - f.width;
     }
@@ -50,33 +50,33 @@ void draw_car_details_panel(void)
     shade_area(f.x, f.y, f.width, f.height, 0x700);
     draw_bevel(f.x, f.y, f.x + f.width, f.y + f.height, 10, 10, 0);
     f.x = f.x + 3;
-    if (teams[cars[_DAT_00645fcc].team].control == 1) {
+    if (teams[cars[shown_car].team].control == 1) {
         text_colour = 0x19;
     }
     else {
         text_colour = 0xa;
     }
-    if (teams[cars[_DAT_00645fcc].team].control == 1) {
+    if (teams[cars[shown_car].team].control == 1) {
         text_colour = 0xdc;
     }
     else {
         text_colour = 0xb;
     }
     f.y = f.y + 3;
-    draw_text(driver_name((int)cars[_DAT_00645fcc].driver), f.x, f.y, 0);
+    draw_text(driver_name((int)cars[shown_car].driver), f.x, f.y, 0);
     f.y = f.y + 0x10;
     draw_text(&team_names +
-        (unsigned int)teams[cars[_DAT_00645fcc].team].name * 0x14,
+        (unsigned int)teams[cars[shown_car].team].name * 0x14,
         f.x, f.y, 0);
     LoadStringA(app_instance, 0x25e6, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
-    sprintf(f.text, f.slot0, car_number(_DAT_00645fcc));
+    sprintf(f.text, f.slot0, car_number(shown_car));
     f.y = f.y + 0x10;
     draw_text(f.text, f.x, f.y, 0);
     if (session_type == 5) {
-        if (((cars[_DAT_00645fcc].state == 0x84) ||
-            (cars[_DAT_00645fcc].state == 0x85)) ||
-            (cars[_DAT_00645fcc].state == 0x86)) {
+        if (((cars[shown_car].state == 0x84) ||
+            (cars[shown_car].state == 0x85)) ||
+            (cars[shown_car].state == 0x86)) {
             LoadStringA(app_instance, 0x3b99, &text_buffer, 0xff);
             f.slot1 = &text_buffer;
             sprintf(f.text, f.slot1);
@@ -84,7 +84,7 @@ void draw_car_details_panel(void)
         else {
             LoadStringA(app_instance, 0x25e7, &text_buffer, 0xff);
             f.slot2 = &text_buffer;
-            sprintf(f.text, f.slot2, cars[_DAT_00645fcc].position + 1);
+            sprintf(f.text, f.slot2, cars[shown_car].position + 1);
         }
         f.y = f.y + 0x10;
         draw_text(f.text, f.x, f.y, 0);

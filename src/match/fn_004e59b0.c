@@ -3,9 +3,9 @@
 
 #include "news.h"
 
-extern unsigned char DAT_0071ac6c;
-extern unsigned char DAT_0071ac70;
-extern unsigned char DAT_0071ac74;
+extern unsigned char shown_news_count;
+extern unsigned char more_news_waiting;
+extern unsigned char waiting_news_count;
 extern unsigned short _DAT_005be7b0;
 int write_news_story(unsigned int list, unsigned int kind, int subject, unsigned int other_subject);
 unsigned int news_is_new(int list, unsigned char kind);
@@ -18,9 +18,9 @@ void add_news(unsigned int story, unsigned int driver, unsigned int team)
         race_news.count = 0;
         _DAT_005be7b0 = 0;
         news_flash.count = 0;
-        DAT_0071ac6c = 0;
-        DAT_0071ac74 = 0;
-        DAT_0071ac70 = 0;
+        shown_news_count = 0;
+        waiting_news_count = 0;
+        more_news_waiting = 0;
         break;
     case 0x22:
         write_news_story(race_news.stories, story, driver, team);

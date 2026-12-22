@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00536030.
 
+extern char app_title[];
 extern int connection_window;
 extern int dde_instance_handle;
-extern unsigned char DAT_0054b9d0[];
-extern int DAT_0054cc2c;
+extern unsigned char typed_machine_name[];
+extern int master_or_slave_dialog_proc;
 extern unsigned char text_buffer[];
 extern int app_instance;
 void centre_window(int handle, int other_handle);
@@ -27,18 +28,18 @@ int __stdcall machine_name_dialog(int dialog, int message, int wparam, int lpara
     case 0x111:
         switch (wparam) {
         case 1:
-            *(short *)DAT_0054b9d0 = 0x7f;
-            len = SendDlgItemMessageA(dialog, 0x3ed, 0xc4, 0, (int)DAT_0054b9d0);
-            DAT_0054b9d0[len] = 0;
-            if (DAT_0054b9d0[0] == 0) {
+            *(short *)typed_machine_name = 0x7f;
+            len = SendDlgItemMessageA(dialog, 0x3ed, 0xc4, 0, (int)typed_machine_name);
+            typed_machine_name[len] = 0;
+            if (typed_machine_name[0] == 0) {
                 LoadStringA(app_instance, 0x3e93, (char *)text_buffer, 0xff);
                 error = (char *)text_buffer;
-                MessageBoxA(dialog, error, "Grand Prix Manager 2", 0x2000);
+                MessageBoxA(dialog, error, app_title, 0x2000);
                 break;
             }
             EndDialog(dialog, 0);
-            DAT_0054cc2c = (int)master_or_slave_dialog;
-            DialogBoxParamA(dde_instance_handle, 0x66, connection_window, DAT_0054cc2c, 0);
+            master_or_slave_dialog_proc = (int)master_or_slave_dialog;
+            DialogBoxParamA(dde_instance_handle, 0x66, connection_window, master_or_slave_dialog_proc, 0);
             return 1;
         case 2:
             EndDialog(dialog, 0);

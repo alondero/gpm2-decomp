@@ -17,8 +17,6 @@ extern unsigned char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_00715f34;
-extern char DAT_00715f38;
 int draw_text();
 unsigned char * driver_name(int driver);
 int driver_will_not_talk(int team, int driver);
@@ -51,12 +49,12 @@ void draw_driver_letter(int letter_number, unsigned int amount, unsigned int rac
         if (drivers[page_choice_1].pays_to_drive != 0) {
             LoadStringA(app_instance, 0x2769, &text_buffer, 0xff);
             slot1_2 = &text_buffer;
-            sprintf(this_text, slot1_2, prefixed_money_text(&DAT_00715f34, amount), races);
+            sprintf(this_text, slot1_2, prefixed_money_text("", amount), races);
         }
         else {
             LoadStringA(app_instance, 0x19aa, &text_buffer, 0xff);
             slot0_2 = &text_buffer;
-            sprintf(this_text, slot0_2, prefixed_money_text(&DAT_00715f38, amount), races);
+            sprintf(this_text, slot0_2, prefixed_money_text("", amount), races);
         }
         letter_y = letter_y + 0xf;
         draw_text(this_text, i + 10, letter_y, 0);

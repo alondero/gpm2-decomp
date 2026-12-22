@@ -5,8 +5,6 @@
 
 extern short player_team;
 extern char text_colour;
-extern char s__d____00718710[];
-extern char s__d____00718718[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
@@ -24,10 +22,10 @@ void draw_merchandising_time(int redraw)
     i = 0xeb;
     restore_area(x_2, 0x50, 0x28, 0x10);
     text_colour = 0xb;
-    sprintf(the_text, s__d____00718710, (unsigned int)merchandising_time);
+    sprintf(the_text, "%d %%", (unsigned int)merchandising_time);
     draw_text(the_text, x_2, 0x50, 6);
     restore_area(i, 0x60, 0x28, 0x14);
-    sprintf(the_text, s__d____00718718, 100 - (unsigned int)merchandising_time);
+    sprintf(the_text, "%d %%", 100 - (unsigned int)merchandising_time);
     draw_text(the_text, i, 0x60, 0);
     if (redraw != 0) {
         show_area(x_2, 0x49, 0x28, 0x23);

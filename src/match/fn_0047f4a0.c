@@ -6,7 +6,7 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int DAT_0067dc3c;
+extern int sponsors_time_opened;
 extern int page_choice_1;
 extern char unsaved_changes;
 extern char sponsor_order[];
@@ -39,7 +39,7 @@ void sponsors_time_page_action(void)
     int local_8;
     int local_4_l;
 
-    DAT_0067dc3c = 1;
+    sponsors_time_opened = 1;
     switch (active_control) {
     case 0:
         advance_game(0);

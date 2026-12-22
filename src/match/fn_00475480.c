@@ -13,8 +13,8 @@
 extern short race_index;
 extern char text_buffer;
 extern int app_instance;
-extern char DAT_00716260;
-extern char DAT_00716278;
+extern char race_days;
+extern char race_months;
 int sprintf();
 int strcat();
 int strcpy();
@@ -27,7 +27,7 @@ char * race_of_month_text(char *text)
     char *this_tailtext;
     char *the_case1text;
 
-    switch ((unsigned char)(&DAT_00716260)[race_index]) {
+    switch ((unsigned char)(&race_days)[race_index]) {
     case 1:
         LoadStringA(app_instance, 0x17df, &text_buffer, 0xff);
         the_case1text = &text_buffer;
@@ -46,10 +46,10 @@ char * race_of_month_text(char *text)
     default:
         LoadStringA(app_instance, 0x17e2, &text_buffer, 0xff);
         defaulttext_3 = &text_buffer;
-        sprintf(text, defaulttext_3, (unsigned int)(unsigned char)(&DAT_00716260)[race_index]);
+        sprintf(text, defaulttext_3, (unsigned int)(unsigned char)(&race_days)[race_index]);
         break;
     }
-    LoadStringA(app_instance, (unsigned char)(&DAT_00716278)[race_index] + 0x840, &text_buffer, 0xff);
+    LoadStringA(app_instance, (unsigned char)(&race_months)[race_index] + 0x840, &text_buffer, 0xff);
     this_tailtext = &text_buffer;
     strcat(text, this_tailtext);
     return text;

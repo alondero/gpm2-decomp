@@ -11,7 +11,6 @@ extern short player_team;
 extern char text_colour;
 extern int page_subject;
 extern int page_button_pictures;
-extern char s_okadvice_edy_0071b288[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_engine_contract_page(void);
 int show_spares_contract_page(void);
@@ -23,7 +22,7 @@ void open_contract_page(unsigned int icon)
 {
     control_pictures = page_button_pictures;
     text_colour = 0xb;
-    load_file(s_okadvice_edy_0071b288, control_pictures, 0x2940);
+    load_file("okadvice.edy", control_pictures, 0x2940);
     page_choice_1 = (int)player_team;
     switch(icon) {
     case 0:

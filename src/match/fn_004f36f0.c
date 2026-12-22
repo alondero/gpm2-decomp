@@ -4,9 +4,6 @@
 extern unsigned int supplier_kind;
 extern unsigned char panel_text;
 extern int panel_control;
-extern unsigned char DAT_0071b2f8;
-extern unsigned char DAT_0071b2fc;
-extern unsigned char DAT_0071b300;
 int draw_panel_control(int control, int flags);
 int close_panel(int flags);
 int draw_approximate_price(unsigned int redraw);
@@ -44,7 +41,7 @@ void supplier_offer_panel_action(void)
     case 2:
         entered = atoi(&panel_text + 0xc8);
         if (entered < 100) {
-            sprintf(&panel_text + 0xc8, &DAT_0071b2f8, entered + 1);
+            sprintf(&panel_text + 0xc8, "%d", entered + 1);
             draw_panel_control(4, 0);
             draw_approximate_price(1);
         }
@@ -52,7 +49,7 @@ void supplier_offer_panel_action(void)
     case 3:
         entered = atoi(&panel_text + 0xc8);
         if (1 < entered) {
-            sprintf(&panel_text + 0xc8, &DAT_0071b2fc, entered - 1);
+            sprintf(&panel_text + 0xc8, "%d", entered - 1);
             draw_panel_control(4, 0);
             draw_approximate_price(1);
         }
@@ -60,7 +57,7 @@ void supplier_offer_panel_action(void)
     case 4:
         entered = atoi(&panel_text + 0xc8);
         entered = (entered < 100 ? entered : 100) > 1 ? (entered < 100 ? entered : 100) : 1;
-        sprintf(&panel_text + 0xc8, &DAT_0071b300, entered);
+        sprintf(&panel_text + 0xc8, "%d", entered);
         draw_panel_control(4, 0);
         draw_approximate_price(1);
         break;

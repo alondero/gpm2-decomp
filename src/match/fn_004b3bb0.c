@@ -4,7 +4,6 @@
 extern unsigned int current_music;
 extern unsigned int restart_sound;
 extern short race_index;
-extern char s_play_main_tune_music_007194a8[];
 int play_music(int tune);
 int pause_for_sound(void);
 int rand();
@@ -54,5 +53,5 @@ void random_music(void)
         }
         break;
     }
-    pause_for_sound(s_play_main_tune_music_007194a8);
+    pause_for_sound("play_main_tune_music");
 }

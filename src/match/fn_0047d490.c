@@ -10,10 +10,6 @@ extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_007186a0[];
-extern char DAT_007186a4[];
-extern char DAT_007186a8[];
-extern char DAT_007186ac[];
 extern int draw_text();
 extern int show_area();
 extern int draw_money();
@@ -46,7 +42,7 @@ void draw_goods_details(int redraw)
     if (teams[player_team].goods_state[page_choice_3] == 0x1a) {
         LoadStringA(app_instance, 0x1fa8, (int)text_buffer, 0xff);
         format = (int)text_buffer;
-        sprintf((int)this_text, format, prefixed_money_text((int)DAT_007186a0, teams[player_team].goods_value[page_choice_3]));
+        sprintf((int)this_text, format, prefixed_money_text("", teams[player_team].goods_value[page_choice_3]));
         y_3 += 0x10;
         draw_text((int)this_text, 0x137, y_3, 0);
         LoadStringA(app_instance, 0x1faf, (int)text_buffer, 0xff);
@@ -63,7 +59,7 @@ void draw_goods_details(int redraw)
         draw_text(text, 0x137, y_3, 0);
         text_colour = 0xb;
         y_3 += 0x10;
-        x_3 = draw_money((int)DAT_007186a4, teams[player_team].goods_value[page_choice_3], 0x137, y_3, 0);
+        x_3 = draw_money("", teams[player_team].goods_value[page_choice_3], 0x137, y_3, 0);
         text_colour = 0xdc;
         if (teams[player_team].goods_races[page_choice_3] == 1) {
             LoadStringA(app_instance, 0x18cc, (int)text_buffer, 0xff);
@@ -75,7 +71,7 @@ void draw_goods_details(int redraw)
             the_text = (int)text_buffer;
             draw_text(the_text, x_3, y_3, 0);
             text_colour = 0xb;
-            sprintf((int)this_text, (int)DAT_007186a8, teams[player_team].goods_races[page_choice_3]);
+            sprintf((int)this_text, "%d", teams[player_team].goods_races[page_choice_3]);
             y_3 += 0x10;
             x_3 = draw_text((int)this_text, 0x137, y_3, 0);
             text_colour = 0xdc;
@@ -97,7 +93,7 @@ void draw_goods_details(int redraw)
     draw_text(text_4, 0x137, y_3, 0);
     text_colour = 0xb;
     y_3 += 0x10;
-    x_3 = draw_money((int)DAT_007186ac, amount, 0x137, y_3, 0);
+    x_3 = draw_money("", amount, 0x137, y_3, 0);
     text_colour = 0x64;
     LoadStringA(app_instance, 0x18d0, (int)text_buffer, 0xff);
     text_5 = (int)text_buffer;

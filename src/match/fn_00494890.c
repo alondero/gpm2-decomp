@@ -7,8 +7,8 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned int DAT_0054dfb0;
-extern unsigned int DAT_0054e134;
+extern unsigned int car_is_stalled_on_grid;
+extern unsigned int stalled_grid_car;
 extern char car_has_stalled;
 extern unsigned char session_type;
 int rand();
@@ -51,9 +51,9 @@ int FUN_00494890(int car)
             ((cars[car].laps_since_pit == 0 ||
             (cars[car].track_position < 1000)))) {
             pp = 1;
-            if ((DAT_0054dfb0 != 0) &&
+            if ((car_is_stalled_on_grid != 0) &&
                 (cars[car].grid_slot - 1 ==
-                (int)cars[DAT_0054e134].grid_slot)) {
+                (int)cars[stalled_grid_car].grid_slot)) {
                 pp = 2;
             }
             if (!(0 < (int)cars[car].grid_slot - pp)) {

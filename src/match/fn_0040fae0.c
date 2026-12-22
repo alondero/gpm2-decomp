@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned short DAT_00645ddc;
+extern unsigned short follow_colour;
 extern unsigned int framebuffer;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -20,9 +20,9 @@ void recolour_screen(unsigned int name, int redraw)
     this_font = (unsigned char *)framebuffer;
     load_file(name, this_table, 0x100);
     for (this_counter = 0; this_counter < 0x47b80; this_counter = this_counter + 1) {
-        DAT_00645ddc = (unsigned short)*this_font;
-        DAT_00645ddc = (unsigned short)this_table[(short)DAT_00645ddc];
-        *this_font = (unsigned char)DAT_00645ddc;
+        follow_colour = (unsigned short)*this_font;
+        follow_colour = (unsigned short)this_table[(short)follow_colour];
+        *this_font = (unsigned char)follow_colour;
         this_font = this_font + 1;
     }
     if (redraw != 0) {

@@ -22,8 +22,6 @@ extern char text_colour;
 extern unsigned int page_subject;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
-extern char s________0071766c[];
-extern char s_________00717664[];
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -64,14 +62,14 @@ void draw_engine_row(unsigned int engine, int redraw)
         }
     }
     if (selected_8 == -1) {
-        draw_panel_text(s_________00717664, 0x87, engine * 0x12 + 0x32, 0, text_colour);
+        draw_panel_text("-------", 0x87, engine * 0x12 + 0x32, 0, text_colour);
     }
     else {
         draw_panel_text(&team_names + (unsigned int)teams[selected_8].name * 0x14, 0x87,
             engine * 0x12 + 0x32, 0, text_colour);
     }
     if (selected_8 == -1) {
-        strcpy(this_text, s________0071766c);
+        strcpy(this_text, "------");
     }
     else {
         if (teams[selected_8].control != 2) {

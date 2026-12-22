@@ -11,12 +11,6 @@ extern char text_buffer;
 extern short player_team;
 extern int app_instance;
 extern int control_count;
-extern char DAT_00717940;
-extern char DAT_00717944;
-extern char DAT_00717948;
-extern char DAT_0071794c;
-extern char DAT_00717950;
-extern char DAT_00717954;
 int no_key_action(void);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -60,11 +54,11 @@ void show_driver_aids_page(void)
         open_page(draw_driver_aids_page, driver_aids_page_action, ignore_key);
     }
     if (page_context == 6) {
-        add_control(0, &DAT_00717940, 0x23a, 0x167, 4, 0x71, 0, 0xfffffff7, 0);
-        add_control(0, &DAT_00717944, 0x23a, 0x135, 4, 0x66, 0, 0xfffffff5, 0);
+        add_control(0, "", 0x23a, 0x167, 4, 0x71, 0, 0xfffffff7, 0);
+        add_control(0, "", 0x23a, 0x135, 4, 0x66, 0, 0xfffffff5, 0);
     }
     else {
-        add_control(0, &DAT_00717948, 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
+        add_control(0, "", 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
         LoadStringA(app_instance, 0x19e7, &text_buffer, 0xff);
         label_n = &text_buffer;
         add_control(0, label_n, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
@@ -74,13 +68,13 @@ void show_driver_aids_page(void)
         disable_control(control_count - 1);
         disable_control(control_count - 2);
     }
-    add_control(0, &DAT_0071794c, 0x23a, 0x199, 4, 0x400d, 0, 0xfffffff9, 0);
-    add_control(0, &DAT_00717950, 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
+    add_control(0, "", 0x23a, 0x199, 4, 0x400d, 0, 0xfffffff9, 0);
+    add_control(0, "", 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
     if ((page_context == 5) || (page_context == 6)) {
         disable_control(control_count - 1);
     }
     for (; value_n < 9; value_n = value_n + 1) {
-        add_control(value_n, &DAT_00717954, local_4c[value_n + 9], local_4c[value_n], 0, value_n + 0x31,
+        add_control(value_n, "", local_4c[value_n + 9], local_4c[value_n], 0, value_n + 0x31,
             0, value_n * 2 + 1, 0);
         if ((teams[page_choice_1].line_progress[value_n] != 0) && (player_team == page_choice_1)
             ) {

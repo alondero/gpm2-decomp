@@ -23,7 +23,6 @@ extern char text_colour;
 extern char panel_text;
 extern int app_instance;
 extern char part_count;
-extern char DAT_00717ae0;
 extern unsigned char *component_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int label_letter_width(unsigned char letter);
@@ -68,7 +67,7 @@ void ask_for_technology(void)
         format_2 = (int)&text_buffer;
         sprintf(text_2, format_2,
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
-            prefixed_money_text(&DAT_00717ae0, local_1));
+            prefixed_money_text("", local_1));
         text_colour = 0xb;
         draw_text(text_2, 0xaf, 0x140, 0);
         panel_handler = buy_designs_panel_action;

@@ -4,14 +4,14 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_006973e0;
+extern int difficulty_panel_kind;
 extern int page_choice_1;
 extern int panel_y;
 extern char text_buffer;
 extern int panel_x;
 extern int app_instance;
 extern int panel_flags;
-extern short _DAT_00716256;
+extern short game_difficulty;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
 int show_panel(unsigned char flags);
@@ -25,8 +25,8 @@ void show_difficulty_panel(unsigned int param_1)
 
     int value_2;
 
-    DAT_006973e0 = param_1;
-    page_choice_1 = (int)_DAT_00716256;
+    difficulty_panel_kind = param_1;
+    page_choice_1 = (int)game_difficulty;
     LoadStringA(app_instance, 0x3b0f, &text_buffer, 0xff);
     title = (int)&text_buffer;
     open_panel(title, 0x118, 0x140, 0, draw_difficulty_panel, difficulty_panel_action);

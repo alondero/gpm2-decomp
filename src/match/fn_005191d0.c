@@ -10,7 +10,6 @@ extern int race_list_owner;
 extern int network_player;
 extern int control_count;
 extern int main_window;
-extern unsigned char DAT_0071c170[];
 int palette_is_black();
 void hide_and_fade();
 int no_key_action();
@@ -51,7 +50,7 @@ void show_race_list_page(void)
         break;
     default:
         open_page((int)draw_race_list_page, (int)race_list_page_action, (int)no_key_action);
-        add_control(2, (int)DAT_0071c170, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+        add_control(2, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         if (network_mode != 0 && race_list_owner != 0xc8 && network_player != race_list_owner) {
             disable_control(control_count - 1);
         }

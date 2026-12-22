@@ -3,7 +3,7 @@
 
 #include "window.h"
 
-extern int DAT_005b01f8;
+extern int course_mark_drawn;
 extern short focus_car;
 extern int current_window;
 int fill_area(int x, int y, int width, int height, int colour);
@@ -29,7 +29,7 @@ void draw_course_window(void)
             (windows[current_window].handle != 0)) {
             draw_race_name_bar();
             fill_area(0x1a, 0x22, 0x108, 0x8a, 10);
-            DAT_005b01f8 = 0;
+            course_mark_drawn = 0;
             draw_course();
             draw_car_on_course((int)focus_car, 0xe0, 0);
         }

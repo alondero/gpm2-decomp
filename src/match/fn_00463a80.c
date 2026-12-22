@@ -8,7 +8,7 @@
 extern char draw_driver_aids_page[];
 extern char buy_technology_panel_action[];
 extern char DAT_00475710[];
-extern unsigned char DAT_006909da;
+extern unsigned char acquire_kind;
 extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_3;
@@ -26,7 +26,6 @@ extern int app_instance;
 extern int panel_control;
 extern char part_count[];
 extern int active_control;
-extern char DAT_00717ad8[];
 extern int draw_text();
 extern int show_panel();
 extern int close_panel();
@@ -67,7 +66,7 @@ void acquire_part_panel_action(void)
         else {
             page_choice_3 = page_controls[active_control].value;
         }
-        if (DAT_006909da == 1) {
+        if (acquire_kind == 1) {
             show_panel(0);
             ask_for_technology();
             return;
@@ -86,7 +85,7 @@ void acquire_part_panel_action(void)
             asking_price = local_9;
             LoadStringA(app_instance, 0x1f38, (int)text_buffer, 0xff);
             format = (int)text_buffer;
-            sprintf((int)text_9, format, prefixed_money_text((int)DAT_00717ad8, asking_price));
+            sprintf((int)text_9, format, prefixed_money_text("", asking_price));
             text_colour = 0xb;
             draw_text((int)text_9, 0xaf, 0x140, 0);
             LoadStringA(app_instance, 0x12f5, (int)text_buffer, 0xff);

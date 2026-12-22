@@ -7,11 +7,11 @@
 #undef WinGSetDIBColorTable
 
 extern unsigned int movie_dc;
-extern unsigned char DAT_005b04a8;
-extern unsigned char DAT_005b04d0;
-extern unsigned char DAT_005b04d1;
-extern char DAT_005b04d2;
-extern unsigned char DAT_005b04d3;
+extern unsigned char movie_palette_shift;
+extern unsigned char movie_palette;
+extern unsigned char movie_palette_green;
+extern char movie_palette_red;
+extern unsigned char movie_palette_reserved;
 extern unsigned int window_dc;
 extern unsigned int memory_dc;
 extern unsigned int palette;
@@ -49,22 +49,22 @@ void FUN_004ed5e0(short *param_1)
             _f.run = 0x100;
         }
         for (_f.i = 0; 0 + _f.i < _f.run; _f.i = _f.i + 1) {
-            (&DAT_005b04d2)[_f.acc * 4] = *_f.p << DAT_005b04a8;
+            (&movie_palette_red)[_f.acc * 4] = *_f.p << movie_palette_shift;
             _f.p = _f.p + 1;
-            (&DAT_005b04d1)[_f.acc * 4] = *_f.p << DAT_005b04a8;
+            (&movie_palette_green)[_f.acc * 4] = *_f.p << movie_palette_shift;
             _f.p = _f.p + 1;
-            (&DAT_005b04d0)[_f.acc * 4] = *_f.p << DAT_005b04a8;
+            (&movie_palette)[_f.acc * 4] = *_f.p << movie_palette_shift;
             _f.p = _f.p + 1;
-            (&DAT_005b04d3)[_f.acc * 4] = 0;
+            (&movie_palette_reserved)[_f.acc * 4] = 0;
             _f.acc = _f.acc + 1;
         }
     }
     if (palette != (HGDIOBJ)0x0) {
         DeleteObject(palette);
     }
-    palette = (HGDIOBJ)set_system_colours((int)&DAT_005b04d0, 0x100);
+    palette = (HGDIOBJ)set_system_colours((int)&movie_palette, 0x100);
     use_palette((HDC)movie_dc, (HPALETTE)palette, 0);
     use_palette((HDC)window_dc, (HPALETTE)palette, 0);
-    WinGSetDIBColorTable(movie_dc, 0, 0x100, (int)&DAT_005b04d0);
-    WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)&DAT_005b04d0);
+    WinGSetDIBColorTable(movie_dc, 0, 0x100, (int)&movie_palette);
+    WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)&movie_palette);
 }

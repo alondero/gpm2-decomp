@@ -7,7 +7,7 @@
 
 extern int network_player;
 extern int network_mode;
-extern unsigned char DAT_0064604f;
+extern unsigned char lap_time_watchers;
 extern short race_ticks;
 extern unsigned char session_type;
 extern char shown_cars[];
@@ -25,7 +25,7 @@ void report_incident(int incident, int car, int other_car)
     if (session_type != 5) {
     }
     else {
-        if (network_mode != 0 && network_player == 0 && DAT_0064604f != 0) {
+        if (network_mode != 0 && network_player == 0 && lap_time_watchers != 0) {
             send_race_action(0, incident, 0x6f, car, other_car);
             if (car < 0) {
             }

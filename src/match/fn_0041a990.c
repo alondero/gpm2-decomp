@@ -12,11 +12,7 @@ extern char title_buffer;
 extern int page_button_pictures;
 extern int main_window;
 extern int app_instance;
-extern char DAT_00715d78;
-extern char DAT_00715d7c;
-extern char DAT_00715d80;
 extern int control_count;
-extern char s_general_edy_00715d6c[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
 int list_injured_drivers(void);
@@ -35,7 +31,7 @@ void show_injured_drivers_page(void)
     int text;
 
     control_pictures = page_button_pictures;
-    load_file(s_general_edy_00715d6c, control_pictures, 0x7bc0);
+    load_file("general.edy", control_pictures, 0x7bc0);
     page_choice_1 = 0;
     page_choice_2 = list_injured_drivers();
     if (page_choice_2 == 0) {
@@ -47,10 +43,10 @@ void show_injured_drivers_page(void)
     }
     else {
         open_page(draw_injured_drivers_page, injured_drivers_page_action, ignore_key);
-        add_control(0, &DAT_00715d78, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+        add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         if (10 < page_choice_2) {
-            add_control(1, &DAT_00715d7c, 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);
-            add_control(2, &DAT_00715d80, 500, 0x199, 0, 0x4027, 0, 5, 0);
+            add_control(1, "", 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);
+            add_control(2, "", 500, 0x199, 0, 0x4027, 0, 5, 0);
             dim_control(control_count - 2, 0);
         }
         add_icon_bar();

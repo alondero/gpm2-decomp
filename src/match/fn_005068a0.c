@@ -6,14 +6,13 @@ extern char DAT_00542311;
 extern char link_choice[];
 extern int DAT_0054e7f2;
 extern int DAT_0054e7f6;
-extern char DAT_0054e800[];
-extern char DAT_0055d414;
+extern char sent_file_name[];
+extern char file_send_is_stored;
 extern char file_being_sent[];
-extern int DAT_0055dc38;
-extern int DAT_0055dc3c;
+extern int sent_file_kind;
+extern int sent_file_target;
 extern int network_player;
-extern int DAT_0071b974;
-extern char DAT_0071ba80[];
+extern int serial_transfer_wanted;
 extern int send_packet();
 extern int wait_for_network();
 extern int write_link_packet();
@@ -41,7 +40,7 @@ void send_file(int target, int name, int param_3)
     char this_text[200];
 
     goto LAB_00506937;
-    strcpy((int)DAT_0054e800, name);
+    strcpy((int)sent_file_name, name);
     name_9 = strrchr(name, 0x5c);
     if (name_9 != 0) {
         strcpy((int)file_being_sent, name_9 + 1);
@@ -49,10 +48,10 @@ void send_file(int target, int name, int param_3)
     else {
         strcpy((int)file_being_sent, name);
     }
-    DAT_0055dc38 = param_3;
-    DAT_0055dc3c = target;
-    DAT_0071b974 = 0;
-    DAT_0055d414 = 0;
+    sent_file_kind = param_3;
+    sent_file_target = target;
+    serial_transfer_wanted = 0;
+    file_send_is_stored = 0;
     write_link_packet(4, 0);
     return;
 LAB_00506937:
@@ -69,7 +68,7 @@ LAB_00506937:
     copy_file(name, (int)this_text);
     *(char *)packet_buffer = 2;
     DAT_00542311 = (char)param_3;
-    sprintf((int)(packet_buffer + 2), (int)DAT_0071ba80, network_player);
+    sprintf((int)(packet_buffer + 2), "TempFile.Pl%d", network_player);
     send_packet(0x17, 0, target, 0, (int)packet_buffer, 0x80);
     return;
 LAB_005069e7:

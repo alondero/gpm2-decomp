@@ -2,29 +2,28 @@
 // Oracle function at virtual address 0x004ed300.
 
 extern unsigned int movie_picture;
-extern short DAT_005b03dc;
+extern short movie_frame_time;
 extern unsigned int movie_loops;
-extern unsigned char DAT_005b03f0;
-extern unsigned short DAT_005b03f8;
-extern unsigned short DAT_005b03fa;
-extern unsigned int DAT_005b047c;
-extern unsigned int DAT_005b0480;
+extern unsigned char movie_header;
+extern unsigned short movie_header_width;
+extern unsigned short movie_header_height;
+extern unsigned int movie_finished_call;
+extern unsigned int movie_pixels;
 extern unsigned int movie_frame;
 extern unsigned int movie_x;
-extern unsigned int DAT_005b04b8;
-extern int DAT_005b04c4;
-extern unsigned char DAT_005b04d0;
+extern unsigned int movie_screen_x;
+extern int movie_screen_y;
+extern unsigned char movie_palette;
 extern unsigned int movie_width;
 extern unsigned int movie_y;
-extern unsigned int DAT_005b08dc;
+extern unsigned int movie_last_frame;
 extern unsigned int movie_height;
 extern unsigned int window_dc;
 extern unsigned int movie;
 extern unsigned short _DAT_005b0478;
 extern unsigned short _DAT_005b047a;
 extern unsigned int _DAT_005b04b4;
-extern unsigned int _DAT_005b04bc;
-extern char s_flis_6b_fli_0071b1d0[];
+extern unsigned int movie_flags;
 int start_movie_timer(void);
 int open_movie(int buffer, char *text);
 int stop_movie(int run_callback);
@@ -41,42 +40,42 @@ play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned i
     int iVar1;
 
     stop_movie(0);
-    DAT_005b047c = callback;
+    movie_finished_call = callback;
     _DAT_005b04b4 = 0;
     movie_loops = 0;
-    _DAT_005b04bc = flags;
-    iVar1 = open_movie(&DAT_005b03f0, name);
+    movie_flags = flags;
+    iVar1 = open_movie(&movie_header, name);
     if ((iVar1 >= 0) && (0 < open_movie_script(script))) {
-        if (create_movie_picture(&DAT_005b04d0) == 0) {
+        if (create_movie_picture(&movie_palette) == 0) {
             stop_movie(1);
             return 0;
         }
-        WinGSetDIBColorTable(window_dc, 0, 0x100, &DAT_005b04d0);
+        WinGSetDIBColorTable(window_dc, 0, 0x100, &movie_palette);
         if ((flags & 0x200) != 0) {
             _DAT_005b0478 = 0;
             _DAT_005b047a = 0;
-            DAT_005b04b8 = 0xa0;
-            DAT_005b04c4 = 0x82;
+            movie_screen_x = 0xa0;
+            movie_screen_y = 0x82;
         }
         else {
-            DAT_005b04b8 = x;
-            DAT_005b04c4 = y;
+            movie_screen_x = x;
+            movie_screen_y = y;
             _DAT_005b0478 = 0;
             _DAT_005b047a = 0;
         }
         movie_x = 0;
         movie_y = 0;
-        movie_picture = DAT_005b0480;
-        movie_width = (unsigned int)DAT_005b03f8;
-        movie_height = (unsigned int)DAT_005b03fa;
-        movie = &DAT_005b03f0;
-        DAT_005b08dc = (unsigned int)*(unsigned short *)((char *)movie + 6);
-        if (_stricmp(name, s_flis_6b_fli_0071b1d0) == 0) {
-            DAT_005b08dc = 0x27;
+        movie_picture = movie_pixels;
+        movie_width = (unsigned int)movie_header_width;
+        movie_height = (unsigned int)movie_header_height;
+        movie = &movie_header;
+        movie_last_frame = (unsigned int)*(unsigned short *)((char *)movie + 6);
+        if (_stricmp(name, "flis\\6b.fli") == 0) {
+            movie_last_frame = 0x27;
         }
         movie_frame = 1;
         next_movie_frame();
-        DAT_005b03dc = (unsigned short)(1000 / (int)rate);
+        movie_frame_time = (unsigned short)(1000 / (int)rate);
         if (start_movie_timer() == 1) {
             return 1;
         }

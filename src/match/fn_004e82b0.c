@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e82b0.
 
-extern unsigned char DAT_005b7980;
+extern unsigned char news_page_stories;
 int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
 
 void add_every_story(void)
@@ -15,5 +15,5 @@ void add_every_story(void)
         }
     }
     add_news(10, 0x2b, 1);
-    DAT_005b7980 = 10;
+    news_page_stories = 10;
 }

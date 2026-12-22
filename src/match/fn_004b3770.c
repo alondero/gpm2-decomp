@@ -10,7 +10,7 @@ typedef unsigned long DWORD_PTR;
 #undef mciGetErrorStringA
 #undef mciSendCommandA
 
-extern unsigned int DAT_0061b230;
+extern unsigned int sound_result;
 extern unsigned int sound_is_playing;
 extern unsigned short music_device;
 extern char s_waveaudio_00719478[];
@@ -50,7 +50,7 @@ MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int param_3)
     }
     f.handle = handle;
     if ((flags & 1) != 0) {
-        f.local_d8 = DAT_0061b230;
+        f.local_d8 = sound_result;
     }
     else {
         f.local_d8 = 0;

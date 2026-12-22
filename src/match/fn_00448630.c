@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_00697434;
+extern int team_to_play_kind;
 extern char text_buffer;
 extern char ui_mode;
 extern int app_instance;
@@ -28,5 +28,5 @@ void show_team_to_play_panel(unsigned int param_1)
     add_customise_buttons(1);
     show_panel(0);
     MessageBeep(0x10);
-    DAT_00697434 = param_1;
+    team_to_play_kind = param_1;
 }

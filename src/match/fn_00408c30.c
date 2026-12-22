@@ -9,10 +9,10 @@ extern int glyph_index;
 extern int glyph_x;
 extern int glyph_y;
 extern char regular_font[];
-extern int DAT_006f7360;
-extern int DAT_006f7364;
-extern int DAT_006f7368;
-extern int DAT_006f736c;
+extern int control_sheet_mono;
+extern int control_sheet_colour;
+extern int control_sheet_mono_2;
+extern int control_sheet_colour_2;
 extern char letter_font_2[];
 extern char letter_font[];
 extern int scratch_buffer;
@@ -50,10 +50,10 @@ void draw_font_letter(char colour, char font, int width, int height)
     case 9:
         if (glyph_index >= 0x9f) {
             glyph_index -= 0x9f;
-            the_picture = DAT_006f7368;
+            the_picture = control_sheet_mono_2;
         }
         else {
-            the_picture = DAT_006f7360;
+            the_picture = control_sheet_mono;
         }
         if (glyph_index > 0x5a) {
             return;
@@ -62,10 +62,10 @@ void draw_font_letter(char colour, char font, int width, int height)
     case 0xa:
         if (glyph_index >= 0x9f) {
             glyph_index -= 0x9f;
-            the_picture = DAT_006f736c;
+            the_picture = control_sheet_colour_2;
         }
         else {
-            the_picture = DAT_006f7364;
+            the_picture = control_sheet_colour;
         }
         if (glyph_index > 0x5a) {
             return;

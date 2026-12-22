@@ -7,7 +7,7 @@ extern char no_key_action[];
 extern char draw_tv_coverage_page[];
 extern char tv_coverage_page_action[];
 extern unsigned short view_follows_focus;
-extern unsigned short DAT_00645fe4;
+extern unsigned short coverage_follows_focus;
 extern short helicopter_view_on;
 extern char coverage_flags[];
 extern char text_buffer[];
@@ -16,14 +16,6 @@ extern int page_button_pictures;
 extern int graphics_buffer;
 extern int app_instance;
 extern int control_count;
-extern char DAT_0071c4b0[];
-extern char DAT_0071c4cc[];
-extern char DAT_0071c4d8[];
-extern char DAT_0071c4dc[];
-extern char DAT_0071c4e0[];
-extern char DAT_0071c4e4[];
-extern char DAT_0071c4e8[];
-extern char DAT_0071c4ec[];
 extern int load_file();
 extern int palette_is_black();
 extern int load_backdrop();
@@ -54,23 +46,23 @@ void show_tv_coverage_page(void)
     stop_waiting_cursor();
     choose_race_drivers();
     control_pictures = page_button_pictures;
-    load_file((int)DAT_0071c4b0, graphics_buffer, 0xa000);
+    load_file("compicon.edy", graphics_buffer, 0xa000);
     load_file("tv_key.edy", graphics_buffer + 0xa000, 0x4b0);
     if (palette_is_black() != 0) {
         hide_and_fade((int)no_key_action, 0);
-        load_backdrop((int)DAT_0071c4cc, 0x104);
+        load_backdrop("dumgame.pcx", 0x104);
     }
     lower_windows_count();
     open_page((int)draw_tv_coverage_page, (int)tv_coverage_page_action, (int)no_key_action);
-    add_control(2, (int)DAT_0071c4d8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-    add_control(-1, (int)DAT_0071c4dc, 0xaa, 0x188, 1, 0, 0, (helicopter_view_on == 0 ? 0 : 2) + 0xb, 0x8000);
+    add_control(2, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(-1, "", 0xaa, 0x188, 1, 0, 0, (helicopter_view_on == 0 ? 0 : 2) + 0xb, 0x8000);
     disable_control(control_count - 1);
-    add_control(-2, (int)DAT_0071c4e0, 0xaa, 0x1a6, 1, 0, 0, (view_follows_focus == 0 ? 0 : 2) + 0xb, 0x8000);
-    add_control(-3, (int)DAT_0071c4e4, 0x10e, 0x1a6, 1, 0, 0, view_follows_focus == 0 ? 0xd : 0xb, 0x8000);
+    add_control(-2, "", 0xaa, 0x1a6, 1, 0, 0, (view_follows_focus == 0 ? 0 : 2) + 0xb, 0x8000);
+    add_control(-3, "", 0x10e, 0x1a6, 1, 0, 0, view_follows_focus == 0 ? 0xd : 0xb, 0x8000);
     LoadStringA(app_instance, 0x2684, (int)text_buffer, 0xff);
     label_n = (int)text_buffer;
     add_control(-4, label_n, 0x168, 0x1a4, 2, 1, 1, 0, 0);
-    add_control(-5, (int)DAT_0071c4e8, 0xaa, 0x16a, 1, 0, 0, (DAT_00645fe4 == 0 ? 0 : 2) + 0xb, 0x8000);
+    add_control(-5, "", 0xaa, 0x16a, 1, 0, 0, (coverage_follows_focus == 0 ? 0 : 2) + 0xb, 0x8000);
     disable_control(control_count - 1);
     local_5 = 0xd;
     count_3 = 0;
@@ -110,7 +102,7 @@ void show_tv_coverage_page(void)
                     else {
                         local_6 = count_3 * 0x14;
                     }
-                    add_control((race_driver_9 << 8) + h, (int)DAT_0071c4ec, i, local_6 + 0x57, 1, 0, 0, the_picture, 0x8000);
+                    add_control((race_driver_9 << 8) + h, "", i, local_6 + 0x57, 1, 0, 0, the_picture, 0x8000);
                 }
                 count_3++;
             }

@@ -14,9 +14,6 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071b2a8;
-extern char DAT_0071b2ac;
-extern char DAT_0071b2b0;
 extern unsigned char *supplier_bars;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
@@ -82,10 +79,10 @@ void draw_tyre_contract_page(void)
         draw_panel_text((&supplier_bars)[tyre_suppliers[other_team].quality], 0xe4, i, 0,
             (int)text_colour);
         if (teams[player_team].tyre_supplier == other_team) {
-            sprintf(this_text, &DAT_0071b2a8, teams[player_team].tyre_cost);
+            sprintf(this_text, "%ld", teams[player_team].tyre_cost);
         }
         else {
-            sprintf(this_text, &DAT_0071b2ac, tyre_suppliers[other_team].price);
+            sprintf(this_text, "%ld", tyre_suppliers[other_team].price);
         }
         draw_panel_text(this_text, 0x14f, i, 0, (int)text_colour);
         this_count = 0;
@@ -95,7 +92,7 @@ void draw_tyre_contract_page(void)
                 this_count = this_count + 1;
             }
         }
-        sprintf(this_text, &DAT_0071b2b0, this_count);
+        sprintf(this_text, "%d", this_count);
         draw_panel_text(this_text, 0x195, i, 0, (int)text_colour);
         i = i + 0x26;
     }

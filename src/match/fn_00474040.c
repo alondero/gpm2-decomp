@@ -13,8 +13,6 @@ extern unsigned char text_buffer;
 extern short player_team;
 extern int panel_x;
 extern int app_instance;
-extern char DAT_00717dc0;
-extern char DAT_00717dc4;
 int open_panel(char *title, unsigned int width, unsigned int height, int place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int show_panel(int flags);
@@ -64,11 +62,11 @@ void show_loan_amount_panel(int choice)
         add_panel_control(0, this_slot5, 0, 0, 3, 0x6d, 1, 0, 0x5000);
     }
     if (choice == 1) {
-        sprintf(this_text, &DAT_00717dc0, largest_loan());
+        sprintf(this_text, "%ld", largest_loan());
         add_panel_text_field(0x55, 0x46, 0xaa, 0x58, 0, 8, this_text, 0);
     }
     else {
-        sprintf(this_text, &DAT_00717dc4, teams[player_team].loan_remaining);
+        sprintf(this_text, "%ld", teams[player_team].loan_remaining);
         add_panel_text_field(0x55, 0x46, 0xaa, 0x58, 0, 8, this_text, 0);
     }
     show_panel(0);

@@ -12,7 +12,7 @@ extern int test_connection_string;
 extern int here_we_go_topic;
 extern int can_send_string;
 extern int slave_leaving_string;
-extern int DAT_005498d0;
+extern int difficulty_string;
 int __stdcall DdeFreeStringHandle(int, int);
 
 void free_dde_strings(int instance)
@@ -28,5 +28,5 @@ void free_dde_strings(int instance)
     DdeFreeStringHandle(instance, here_we_go_topic);
     DdeFreeStringHandle(instance, can_send_string);
     DdeFreeStringHandle(instance, slave_leaving_string);
-    DdeFreeStringHandle(instance, DAT_005498d0);
+    DdeFreeStringHandle(instance, difficulty_string);
 }

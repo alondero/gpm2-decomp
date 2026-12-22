@@ -5,7 +5,6 @@
 #include <windows.h>
 #include "car.h"
 
-extern int unused_0;
 extern char grid_slots;
 extern short car_count;
 extern short track_points;
@@ -17,16 +16,6 @@ extern int page_button_pictures;
 extern int main_window;
 extern int app_instance;
 extern char page_background;
-extern char DAT_00718a4c;
-extern char DAT_00718a50;
-extern char DAT_00718a54;
-extern char DAT_00718a58;
-extern char DAT_00718a5c;
-extern char DAT_00718a60;
-extern char DAT_00718a64;
-extern char DAT_00718a68;
-extern char DAT_00718a6c;
-extern char DAT_00718a70;
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -57,7 +46,7 @@ void show_grid_editor_page(void)
     track_points = track_path * 2;
     LoadStringA(app_instance, 0x1c09, &text_buffer, 0xff);
     the_text1 = (int)&text_buffer;
-    if (MessageBoxA(main_window, the_text1, &DAT_00718a4c, 4) == 6) {
+    if (MessageBoxA(main_window, the_text1, "", 4) == 6) {
         for (; (int)car_3 < 0x1a; car_3 = car_3 + 1) {
             cars[car_3].track_position = track_points - ((int)car_3 * 0xc + 2);
             cars[car_3].x =
@@ -122,11 +111,11 @@ void show_grid_editor_page(void)
     }
     car_count = 0x27;
     open_page(draw_grid_editor_page, grid_editor_page_action, no_key_action);
-    add_control(3, &DAT_00718a50, 0x1ce, 0x18e, 0, 0x70, 0, 5, 0);
-    add_control(4, &DAT_00718a54, 400, 0x5a, 2, 0x4025, 3, 0, 0x10);
-    add_control(5, &DAT_00718a58, 0x1ae, 0x5a, 2, 0x4027, 3, 0, 8);
-    add_control(6, &DAT_00718a5c, 500, 0x5a, 2, 0x4026, 3, 0, 0x10);
-    add_control(7, &DAT_00718a60, 0x212, 0x5a, 2, 0x4028, 3, 0, 8);
+    add_control(3, "", 0x1ce, 0x18e, 0, 0x70, 0, 5, 0);
+    add_control(4, "", 400, 0x5a, 2, 0x4025, 3, 0, 0x10);
+    add_control(5, "", 0x1ae, 0x5a, 2, 0x4027, 3, 0, 8);
+    add_control(6, "", 500, 0x5a, 2, 0x4026, 3, 0, 0x10);
+    add_control(7, "", 0x212, 0x5a, 2, 0x4028, 3, 0, 8);
     LoadStringA(app_instance, 0x1174, &text_buffer, 0xff);
     the_text2 = (int)&text_buffer;
     add_control(8, the_text2, 0xdc, 0x36, 2, 0x6c, 1, 0, 0);
@@ -146,10 +135,10 @@ void show_grid_editor_page(void)
     the_text7 = (int)&text_buffer;
     add_control(0xb, the_text7, 0x168, 0xf, 2, 0x70, 3, 0, 0);
     add_press_hotspot(999, 0, 0, 6, 4);
-    add_control(0xf, &DAT_00718a64, 500, 0x3c, 2, 0x2d, 3, 0, 0x10);
-    add_control(0x10, &DAT_00718a68, 0x212, 0x3c, 2, 0x3d, 3, 0, 8);
-    add_control(0x19, &DAT_00718a6c, 400, 0x3c, 2, 0x71, 3, 0, 0x10);
-    add_control(0x1a, &DAT_00718a70, 0x1ae, 0x3c, 2, 0x77, 3, 0, 8);
+    add_control(0xf, "", 500, 0x3c, 2, 0x2d, 3, 0, 0x10);
+    add_control(0x10, "", 0x212, 0x3c, 2, 0x3d, 3, 0, 8);
+    add_control(0x19, "", 400, 0x3c, 2, 0x71, 3, 0, 0x10);
+    add_control(0x1a, "", 0x1ae, 0x3c, 2, 0x77, 3, 0, 8);
     add_press_hotspot(0xc, 0, 0, 0x280, 0x1e0);
     show_page(0);
 }

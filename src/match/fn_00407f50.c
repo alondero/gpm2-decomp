@@ -6,7 +6,7 @@
 typedef unsigned long SIZE_T;
 
 extern unsigned char text_buffer;
-extern unsigned int DAT_006e86a0;
+extern unsigned int buffer_handles;
 extern unsigned char title_buffer;
 extern unsigned int app_instance;
 int lock_buffers(void);
@@ -36,11 +36,11 @@ unsigned int allocate_buffers(void)
     sizes_8[0xd] = 0;
     for (; counter_9 < 0xe; counter_9 = counter_9 + 1) {
         if (sizes_8[counter_9] != 0) {
-            (&DAT_006e86a0)[counter_9] = GlobalAlloc(0, sizes_8[counter_9]);
-            if ((&DAT_006e86a0)[counter_9] == 0) {
+            (&buffer_handles)[counter_9] = GlobalAlloc(0, sizes_8[counter_9]);
+            if ((&buffer_handles)[counter_9] == 0) {
                 while (0 < counter_9) {
                     counter_9 = counter_9 - 1;
-                    GlobalFree((HGLOBAL)(&DAT_006e86a0)[counter_9]);
+                    GlobalFree((HGLOBAL)(&buffer_handles)[counter_9]);
                 }
                 LoadStringA(app_instance, 0x12f8, &title_buffer, 0xff);
                 the_title = (int)&title_buffer;
@@ -51,7 +51,7 @@ unsigned int allocate_buffers(void)
             }
         }
         else {
-            (&DAT_006e86a0)[counter_9] = 0;
+            (&buffer_handles)[counter_9] = 0;
         }
     }
     lock_buffers();

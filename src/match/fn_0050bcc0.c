@@ -4,7 +4,7 @@
 extern int network_mode;
 extern short race_ticks;
 extern short DAT_0066de62;
-extern unsigned char DAT_0066d260;
+extern unsigned char weather_steps;
 extern short race_step_count;
 extern short two_cars_view_on;
 extern char session_started;
@@ -31,7 +31,7 @@ void show_race_session(void)
     focus_on_team(0);
     race_ticks = 0;
     DAT_0066de62 = 0;
-    DAT_0066d260 = 0;
+    weather_steps = 0;
     race_step_count = 0;
     control_pictures = page_button_pictures;
     load_car_speeds();

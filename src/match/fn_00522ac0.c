@@ -5,9 +5,6 @@
 
 extern char text_buffer[];
 extern int app_instance;
-extern char DAT_0071c320[];
-extern char DAT_0071c324[];
-extern char DAT_0071c328[];
 extern int gap_between_cars();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int abs();
@@ -53,18 +50,18 @@ int gap_text(int car, int other_car, int text, int flags)
     else {
         if ((flags & 1) != 0) {
             if (_f.local_1 != 0 && other_car != car) {
-                strcpy(text, (int)DAT_0071c320);
+                strcpy(text, "+");
             }
             else {
                 if (_f.local_1 == 0) {
-                    strcpy(text, (int)DAT_0071c324);
+                    strcpy(text, "-");
                 }
             }
         }
         else {
             *(char *)(text) = 0;
         }
-        sprintf(strchr(text, 0), (int)DAT_0071c328, _f.local_8, _f.local_6, _f.local_4);
+        sprintf(strchr(text, 0), "%.2d:%.2d.%.3d", _f.local_8, _f.local_6, _f.local_4);
         _f.result = 1;
     }
     return _f.result;

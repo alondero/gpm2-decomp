@@ -8,10 +8,6 @@ extern unsigned int illegal_letter_number;
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned char letter_font;
-extern unsigned char DAT_00715f24;
-extern unsigned char DAT_00715f28;
-extern char s_handfont_edy_00715f04[];
-extern char s_lettbutt_edy_00715f14[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int draw_illegal_car_letter_page(void);
@@ -23,13 +19,13 @@ int show_page(unsigned int flags);
 void show_illegal_car_letter_page(int letter_number)
 {
     control_pictures = page_button_pictures;
-    load_file(s_handfont_edy_00715f04, &letter_font, 0xe000);
-    load_file(s_lettbutt_edy_00715f14, control_pictures, 0x6000);
+    load_file("handfont.edy", &letter_font, 0xe000);
+    load_file("lettbutt.edy", control_pictures, 0x6000);
     illegal_letter_number = letter_number;
     open_page(draw_illegal_car_letter_page, illegal_car_letter_page_action, no_key_action);
-    add_control(0, &DAT_00715f24, 0x23a, 0x199, 2, 0x400d, 1, 3, 0);
+    add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 3, 0);
     if (letter_number == 10) {
-        add_control(0, &DAT_00715f28, 500, 0x199, 2, 0x72, 1, 1, 0);
+        add_control(0, "", 500, 0x199, 2, 0x72, 1, 1, 0);
     }
     show_page(0);
 }

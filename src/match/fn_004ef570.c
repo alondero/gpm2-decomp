@@ -14,8 +14,6 @@ extern unsigned char text_buffer;
 extern unsigned short player_team;
 extern char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071b29c;
-extern unsigned char DAT_0071b2a0;
 extern unsigned char *supplier_bars;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
@@ -74,10 +72,10 @@ void draw_spares_contract_page(void)
         draw_panel_text((&supplier_bars)[parts_suppliers[the_outer].quality], 199,
             the_outer * 0x26 + e, 0, text_colour);
         if (teams[(int)(short)player_team].parts_supplier == the_outer) {
-            sprintf(this_text, &DAT_0071b29c, teams[(int)(short)player_team].parts_cost);
+            sprintf(this_text, "%ld", teams[(int)(short)player_team].parts_cost);
         }
         else {
-            sprintf(this_text, &DAT_0071b2a0, parts_suppliers[the_outer].price);
+            sprintf(this_text, "%ld", parts_suppliers[the_outer].price);
         }
         draw_panel_text(this_text, 0x130, the_outer * 0x26 + e, 0, (int)text_colour);
         this_count = 0;

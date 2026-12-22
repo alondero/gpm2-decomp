@@ -14,7 +14,6 @@ extern unsigned short view_follows_focus;
 extern short view_car;
 extern char text_buffer;
 extern int app_instance;
-extern char s__s____s_0071b350[];
 unsigned char * driver_name(int driver);
 unsigned int car_is_running(int car);
 int sprintf();
@@ -40,6 +39,6 @@ void helicopter_view_title(char *text)
         }
         LoadStringA(app_instance, 0x2521, &text_buffer, 0xff);
         the_text = (int)&text_buffer;
-        sprintf(text, s__s____s_0071b350, the_text, driver_name((int)cars[car_2].driver));
+        sprintf(text, "%s - %s", the_text, driver_name((int)cars[car_2].driver));
     }
 }

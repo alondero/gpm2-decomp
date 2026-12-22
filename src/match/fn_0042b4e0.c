@@ -11,13 +11,11 @@ extern unsigned short main_picture_number;
 extern unsigned char icon_bar_icons;
 extern unsigned short game_options;
 extern unsigned char stages_to_play;
-extern unsigned char DAT_006b4757;
-extern unsigned int _DAT_00716122;
-extern unsigned int _DAT_00716126;
-extern unsigned int _DAT_0071612a;
-extern unsigned int _DAT_0071612e;
-extern char s_main3_pcx_007162d0[];
-extern char s_scr_cfg_scg_007162dc[];
+extern unsigned char toolbar_is_old_style;
+extern unsigned int advice_seen;
+extern unsigned int advice_seen_2;
+extern unsigned int advice_seen_3;
+extern unsigned int advice_seen_4;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int load_menu_strip(void);
 int load_icon_bar(void);
@@ -45,7 +43,7 @@ void set_default_options(void)
     load_menu_strip();
     load_car_pictures();
     load_mixer();
-    strcpy(&main_picture_file, s_main3_pcx_007162d0);
+    strcpy(&main_picture_file, "main3.pcx");
     main_picture_number = 0;
     game_options = 0;
     stages_to_play = 0x3f;
@@ -53,10 +51,10 @@ void set_default_options(void)
     game_options = game_options | 1;
     game_options = game_options & 0xfffd;
     game_options = game_options | 0x100;
-    _DAT_00716122 = 0xffffffff;
-    _DAT_00716126 = 0xffffffff;
-    _DAT_0071612a = 0xffffffff;
-    _DAT_0071612e = 0xffffffff;
+    advice_seen = 0xffffffff;
+    advice_seen_2 = 0xffffffff;
+    advice_seen_3 = 0xffffffff;
+    advice_seen_4 = 0xffffffff;
     place_main_buttons(0);
     load_icon_bar();
     for (i = 0; i < 0xc; i = i + 1) {
@@ -65,6 +63,6 @@ void set_default_options(void)
     for (i = 0; i < 10; i = i + 1) {
         (&icon_bar_icons)[i] = *(unsigned char *)(local_2c + i);
     }
-    DAT_006b4757 = 1;
-    load_file(s_scr_cfg_scg_007162dc, &main_picture_file, 0x76);
+    toolbar_is_old_style = 1;
+    load_file("scr_cfg.scg", &main_picture_file, 0x76);
 }

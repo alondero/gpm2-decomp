@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern unsigned int page_choice_1;
-extern unsigned int DAT_006b7428;
+extern unsigned int marked_driver;
 extern unsigned int marked_driver_row;
 extern unsigned int page_subject;
 extern unsigned int panel_control;
@@ -27,8 +27,8 @@ void formula_one_drivers_panel_action(void)
         close_panel(4);
         page_choice_1 = 0x4e;
         page_subject = 0xe;
-        DAT_006b7428 = panel_controls[marked_driver_row].value;
-        page_choice_1 = DAT_006b7428;
+        marked_driver = panel_controls[marked_driver_row].value;
+        page_choice_1 = marked_driver;
         open_driver_offer();
         break;
     default:

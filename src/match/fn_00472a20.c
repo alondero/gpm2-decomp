@@ -6,9 +6,9 @@
 #include "driver.h"
 
 extern int unused_0;
-extern char DAT_00680398;
-extern char DAT_00680399;
-extern char DAT_0068039a;
+extern char insurance_before;
+extern char insurance_before_2;
+extern char insurance_before_3;
 extern char DAT_0069ec20;
 extern char DAT_0069ec24;
 extern char DAT_0069ec28;
@@ -20,7 +20,7 @@ extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int active_control;
-extern char DAT_00717cd0;
+extern char insurance_page_seen;
 int advance_game(char key);
 int show_main_page(void);
 int find_driver(unsigned int team, unsigned int seat);
@@ -47,10 +47,10 @@ void insurance_page_action(void)
         advance_game(0);
         break;
     case 1:
-        DAT_00717cd0 = 0;
-        if ((((&DAT_0069ec20)[player_team * 0xe78] != DAT_00680398) ||
-            ((&DAT_0069ec24)[player_team * 0xe78] != DAT_00680399)) ||
-            ((&DAT_0069ec28)[player_team * 0xe78] != DAT_0068039a)) {
+        insurance_page_seen = 0;
+        if ((((&DAT_0069ec20)[player_team * 0xe78] != insurance_before) ||
+            ((&DAT_0069ec24)[player_team * 0xe78] != insurance_before_2)) ||
+            ((&DAT_0069ec28)[player_team * 0xe78] != insurance_before_3)) {
             delete_mail_of_kind((int)player_team, 10);
             send_mail((int)player_team, 0, 10, 0x14, 0xffffffff);
         }
@@ -114,10 +114,10 @@ void insurance_page_action(void)
         }
         break;
     default:
-        DAT_00717cd0 = 0;
-        if ((((&DAT_0069ec20)[player_team * 0xe78] != DAT_00680398) ||
-            ((&DAT_0069ec24)[player_team * 0xe78] != DAT_00680399)) ||
-            ((&DAT_0069ec28)[player_team * 0xe78] != DAT_0068039a)) {
+        insurance_page_seen = 0;
+        if ((((&DAT_0069ec20)[player_team * 0xe78] != insurance_before) ||
+            ((&DAT_0069ec24)[player_team * 0xe78] != insurance_before_2)) ||
+            ((&DAT_0069ec28)[player_team * 0xe78] != insurance_before_3)) {
             delete_mail_of_kind((int)player_team, 10);
             send_mail((int)player_team, 0, 10, 0x14, 0xffffffff);
             unsaved_changes = 1;

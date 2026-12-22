@@ -17,7 +17,7 @@ extern int unused_0;
 extern int network_player;
 extern int network_mode;
 extern short page_context;
-extern int DAT_006909e0;
+extern int marked_part;
 extern int page_flags;
 extern char DAT_00692f9c[];
 extern int page_event;
@@ -69,7 +69,7 @@ void part_shelf_panel_action(void)
     }
     switch (panel_control) {
     case 0:
-        _f.local_c = DAT_006909e0;
+        _f.local_c = marked_part;
         close_panel(0);
         _f.local_c = ((unsigned char (*)[16])(DAT_0069f16c + page_choice_1 * 0xe78 + _f.local_c))[page_choice_3][0];
         if (_f.local_c != 0x10 && parts[(page_choice_3 << 4) + _f.local_c].cost >= 0) {
@@ -166,11 +166,11 @@ void part_shelf_panel_action(void)
                             break;
                         }
                     }
-                    if (((&DAT_006909e0)[0] + 0) != _f.i) {
-                        _f.local_4 = DAT_006909e0;
-                        DAT_006909e0 = -1;
+                    if (((&marked_part)[0] + 0) != _f.i) {
+                        _f.local_4 = marked_part;
+                        marked_part = -1;
                         FUN_0045aa80(_f.local_4);
-                        DAT_006909e0 = _f.i;
+                        marked_part = _f.i;
                         FUN_0045aa80(_f.i);
                     }
                 }

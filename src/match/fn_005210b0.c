@@ -14,8 +14,6 @@ extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern int app_instance;
-extern unsigned char DAT_0071c318;
-extern char s___2d__0071c310[];
 int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int text_width(int text, unsigned int font);
@@ -114,7 +112,7 @@ void draw_retirements_page(void)
                 if (teams[cars[this_car].team].control == 1) {
                     text_colour = 0xdc;
                 }
-                sprintf(this_text, s___2d__0071c310, j + 1);
+                sprintf(this_text, "%.2d.", j + 1);
                 draw_text(this_text, g, i, 0);
                 draw_text(driver_name((int)race_results[j].driver), g + 0x16, i, 0);
                 draw_text(&team_names +
@@ -130,7 +128,7 @@ void draw_retirements_page(void)
                     sprintf(this_text, the_slot10);
                 }
                 draw_text(this_text, g + 0xdf, i, 0);
-                sprintf(this_text, &DAT_0071c318, (int)race_results[j].laps);
+                sprintf(this_text, "%d", (int)race_results[j].laps);
                 draw_text(this_text, (g + 0x12e) - text_width(this_text, 0), i, 0);
             }
         }

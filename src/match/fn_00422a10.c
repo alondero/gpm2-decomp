@@ -15,14 +15,6 @@ extern char title_buffer[];
 extern char staff_kind;
 extern int main_window;
 extern int app_instance;
-extern char DAT_00715ebc[];
-extern char DAT_00715ec0[];
-extern char DAT_00715ec4[];
-extern char DAT_00715ec8[];
-extern char DAT_00715ecc[];
-extern char DAT_00715ed0[];
-extern char DAT_00715ed4[];
-extern char DAT_00715ed8[];
 extern int active_control;
 extern int advance_game();
 extern int show_staff_page();
@@ -100,16 +92,16 @@ void staff_offer_page_action(void)
         if (the_letter_number != 0) {
             switch (staff_kind) {
             case 4:
-                sprintf((int)(page_text + 0x64), (int)DAT_00715ebc, designers[page_choice_1].assistant_salary[4]);
+                sprintf((int)(page_text + 0x64), "%ld", designers[page_choice_1].assistant_salary[4]);
                 break;
             case 5:
-                sprintf((int)(page_text + 0x64), (int)DAT_00715ec0, engineers[page_choice_1].assistant_salary[4]);
+                sprintf((int)(page_text + 0x64), "%ld", engineers[page_choice_1].assistant_salary[4]);
                 break;
             case 6:
-                sprintf((int)(page_text + 0x64), (int)DAT_00715ec4, mechanics[page_choice_1].assistant_salary[4]);
+                sprintf((int)(page_text + 0x64), "%ld", mechanics[page_choice_1].assistant_salary[4]);
                 break;
             case 7:
-                sprintf((int)(page_text + 0x64), (int)DAT_00715ec8, commercial_managers[page_choice_1].assistant_salary[4]);
+                sprintf((int)(page_text + 0x64), "%ld", commercial_managers[page_choice_1].assistant_salary[4]);
                 break;
             }
             strcpy((int)(windows[0].text[2]), (int)(page_text + 0x64));
@@ -134,16 +126,16 @@ void staff_offer_page_action(void)
         if (atol((int)(page_text + 0x96)) <= 0) {
             switch (staff_kind) {
             case 4:
-                sprintf((int)(page_text + 0x96), (int)DAT_00715ecc, designers[page_choice_1].contract_length);
+                sprintf((int)(page_text + 0x96), "%ld", designers[page_choice_1].contract_length);
                 break;
             case 5:
-                sprintf((int)(page_text + 0x96), (int)DAT_00715ed0, engineers[page_choice_1].contract_length);
+                sprintf((int)(page_text + 0x96), "%ld", engineers[page_choice_1].contract_length);
                 break;
             case 6:
-                sprintf((int)(page_text + 0x96), (int)DAT_00715ed4, mechanics[page_choice_1].contract_length);
+                sprintf((int)(page_text + 0x96), "%ld", mechanics[page_choice_1].contract_length);
                 break;
             case 7:
-                sprintf((int)(page_text + 0x96), (int)DAT_00715ed8, commercial_managers[page_choice_1].contract_length);
+                sprintf((int)(page_text + 0x96), "%ld", commercial_managers[page_choice_1].contract_length);
                 break;
             }
             draw_control(3, 0);

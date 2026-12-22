@@ -6,19 +6,18 @@
 #include <windows.h>
 #undef sprintf
 
-extern int DAT_005b022c;
-extern char DAT_005b0230;
-extern int DAT_005b0234;
-extern int DAT_005b0238;
-extern char DAT_005b0240;
-extern char DAT_005b0310;
+extern int credits_page;
+extern char credits_line;
+extern int credits_pages;
+extern int title_credits_wait;
+extern char credits_page_lines;
+extern char credits_page_first;
 extern short roll_y;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern int DAT_0071b208;
+extern int title_picture_number;
 extern int _DAT_005b0228;
-extern char s_main_d_pcx_0071b25c[];
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int load_backdrop(char *name, unsigned int flags);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -37,26 +36,26 @@ void next_title_picture(void)
     int this_deadcopy;
 
     f = (int)(unsigned int)(unsigned short)roll_y;
-    this_deadcopy = (int)(unsigned int)(unsigned char)DAT_005b0230;
+    this_deadcopy = (int)(unsigned int)(unsigned char)credits_line;
     i = 5000;
-    DAT_005b0238 = DAT_005b0238 + 1;
-    if (DAT_005b0238 >= 3) {
-        DAT_005b0238 = 0;
-        sprintf(the_filename, s_main_d_pcx_0071b25c, DAT_0071b208);
-        if (DAT_0071b208 == 1) {
+    title_credits_wait = title_credits_wait + 1;
+    if (title_credits_wait >= 3) {
+        title_credits_wait = 0;
+        sprintf(the_filename, "main%d.pcx", title_picture_number);
+        if (title_picture_number == 1) {
             load_backdrop(the_filename, 4);
         }
         else {
             load_backdrop(the_filename, 0x14);
         }
-        DAT_0071b208 = DAT_0071b208 + 1;
-        if (0x14 < DAT_0071b208) {
-            DAT_0071b208 = 1;
+        title_picture_number = title_picture_number + 1;
+        if (0x14 < title_picture_number) {
+            title_picture_number = 1;
         }
-        i = i + *(int *)(&DAT_005b0310 + DAT_005b022c * 4);
+        i = i + *(int *)(&credits_page_first + credits_page * 4);
         f = 0x14;
-        f = f + ((0xe - *(int *)(&DAT_005b0240 + DAT_005b022c * 4)) / 2) * 0x17;
-        for (j = 0; j < *(int *)(&DAT_005b0240 + DAT_005b022c * 4); j = j + 1, i = i + 1) {
+        f = f + ((0xe - *(int *)(&credits_page_lines + credits_page * 4)) / 2) * 0x17;
+        for (j = 0; j < *(int *)(&credits_page_lines + credits_page * 4); j = j + 1, i = i + 1) {
             LoadStringA(app_instance, i, &text_buffer, 0xff);
             the_cursor = &text_buffer;
             if (*the_cursor == '*') {
@@ -72,10 +71,10 @@ void next_title_picture(void)
             draw_centred_text(the_cursor, 0x140, f, 9);
             f = f + 0x20;
         }
-        saved_9 = DAT_005b022c;
-        DAT_005b022c = DAT_005b022c + 1;
-        if ((&DAT_005b0234)[0] <= saved_9) {
-            DAT_005b022c = 0;
+        saved_9 = credits_page;
+        credits_page = credits_page + 1;
+        if ((&credits_pages)[0] <= saved_9) {
+            credits_page = 0;
             show_title_page();
         }
         else {

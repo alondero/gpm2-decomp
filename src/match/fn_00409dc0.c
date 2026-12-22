@@ -6,14 +6,14 @@
 extern int network_mode;
 extern char new_game_is_open;
 extern short race_index;
-extern int DAT_006b9554;
+extern int menu_last_line;
 extern char text_buffer[];
 extern char menus_are_on;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern unsigned char DAT_0071505c;
-extern char DAT_00715074;
+extern unsigned char developer_mode;
+extern char open_menu_number;
 extern unsigned char team_bar_shown;
 extern int DAT_00715400;
 extern int highlighted_line;
@@ -65,12 +65,12 @@ void advance_game(char key)
         }
         switch (key) {
         case 0x25:
-            if (DAT_00715074 == 2) {
+            if (open_menu_number == 2) {
                 the_menu = 1;
                 local_8 = 1;
             }
             else {
-                if (DAT_00715074 == 3) {
+                if (open_menu_number == 3) {
                     the_menu = 2;
                     local_8 = 1;
                 }
@@ -80,12 +80,12 @@ void advance_game(char key)
             }
             break;
         case 0x27:
-            if (DAT_00715074 == 1) {
+            if (open_menu_number == 1) {
                 the_menu = 2;
                 local_8 = 1;
             }
             else {
-                if (DAT_00715074 == 2) {
+                if (open_menu_number == 2) {
                     the_menu = 3;
                     local_8 = 1;
                 }
@@ -106,7 +106,7 @@ void advance_game(char key)
                 highlight_menu_line(highlighted_line);
             }
             else {
-                if ((highlighted_line + 0) < DAT_006b9554) {
+                if ((highlighted_line + 0) < menu_last_line) {
                     highlighted_line++;
                     highlight_menu_line(highlighted_line);
                 }
@@ -129,7 +129,7 @@ void advance_game(char key)
             if (key == 0x20) {
                 close_menu();
             }
-            switch (DAT_00715074) {
+            switch (open_menu_number) {
             case 1:
                 if (key == 0) {
                     highlighted_line = menu_line_at_mouse();
@@ -252,7 +252,7 @@ void advance_game(char key)
                             show_message(main_window, text_2, title, 0);
                         }
                         else {
-                            if (DAT_0071505c != 0 || (race_index == 0 && current_year == 0x7cc)) {
+                            if (developer_mode != 0 || (race_index == 0 && current_year == 0x7cc)) {
                                 save_screen();
                                 new_game_is_open = 0;
                                 show_customise_game_panel();

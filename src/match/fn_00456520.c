@@ -8,6 +8,7 @@
 #undef sprintf
 #undef strcpy
 
+extern int unused_0;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
@@ -20,9 +21,7 @@ extern char text_buffer;
 extern short player_team;
 extern int panel_x;
 extern int app_instance;
-extern char DAT_00717818;
-extern char s__d____0071781c[];
-extern char s_str_00718770[];
+extern char fuel_tank_percentages[];
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -62,7 +61,7 @@ void draw_internal_part_row(int part, int redraw)
                 strcpy(this_text, (char *)cached);
             }
             else {
-                strcpy(this_text, (char *)prefixed_money_text(&DAT_00717818, table_value_2));
+                strcpy(this_text, (char *)prefixed_money_text("", table_value_2));
             }
             if (*(char *)((int)&newest_legal_part + page_choice_3) < part) {
                 the_colour = 100;
@@ -83,7 +82,7 @@ void draw_internal_part_row(int part, int redraw)
                 draw_panel_text(this_text, 0x6e, part * 0x12 + 0x32, 0, the_colour);
                 LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
                 the_cached_12e0 = (int)&text_buffer;
-                sprintf(text_9, (char *)the_cached_12e0, percentage_of_race((unsigned int)(unsigned char)s_str_00718770[part]));
+                sprintf(text_9, (char *)the_cached_12e0, percentage_of_race((unsigned int)(unsigned char)fuel_tank_percentages[part]));
                 draw_panel_text(text_9, 0xaa, part * 0x12 + 0x32, 0, the_colour);
             }
             else {
@@ -94,7 +93,7 @@ void draw_internal_part_row(int part, int redraw)
                 draw_panel_text(text_9, 0x104, part * 0x12 + 0x32, 0, the_colour);
                 draw_panel_text(this_text, 0x82, part * 0x12 + 0x32, 0, the_colour);
                 merged_temp_3 = part_rating(page_choice_1, page_choice_3, part);
-                sprintf(text_9, s__d____0071781c, merged_temp_3);
+                sprintf(text_9, "%d %%", merged_temp_3);
                 draw_panel_text(text_9, 200, part * 0x12 + 0x32, 0, the_colour);
             }
         }

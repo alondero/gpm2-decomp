@@ -23,7 +23,6 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-extern char DAT_0071b2e4;
 unsigned int change_cash(int team, int amount);
 int advance_game(char key);
 int show_main_page(void);
@@ -85,7 +84,7 @@ void security_contract_page_action(void)
                             the_cost_format = &text_buffer;
                             sprintf(this_text, the_cost_format, money_text(the_cost),
                                 security_firms[(unsigned int)teams[page_choice_1].security_adviser].name);
-                            strcat(this_text, &DAT_0071b2e4);
+                            strcat(this_text, " ");
                             LoadStringA(app_instance, 0x22ef, &text_buffer, 0xff);
                             this_name_format = &text_buffer;
                             sprintf(strchr(this_text, 0), this_name_format,

@@ -6,8 +6,8 @@
 extern int network_player;
 extern int network_players;
 extern unsigned char DAT_00589f00[];
-extern int DAT_005487a0;
-extern int DAT_005487b0;
+extern int chosen_session;
+extern int direct_play_options;
 extern int own_direct_play_player;
 int create_direct_play_session(int);
 int create_direct_play_player(int, int, int, int, int);
@@ -27,7 +27,7 @@ int open_direct_play(int param_1, int param_2)
 
     the_length = 0x14;
     GetComputerNameA((char *)DAT_00589f00 + 4, &the_length);
-    DAT_005487b0 = param_2;
+    direct_play_options = param_2;
     if (param_2 != 0) {
         the_result = create_direct_play_session(param_1);
         if (the_result < 0) {
@@ -42,7 +42,7 @@ int open_direct_play(int param_1, int param_2)
         if (show_sessions_dialog() == 0) {
             return 0;
         }
-        the_result = join_direct_play_session((int)&DAT_005487a0);
+        the_result = join_direct_play_session((int)&chosen_session);
         if (the_result < 0) {
             return 0;
         }

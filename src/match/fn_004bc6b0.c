@@ -46,19 +46,19 @@ extern unsigned char races_in_season;
 extern short race_index;
 extern unsigned char season_number;
 extern unsigned char DAT_006adb2b;
-extern unsigned int DAT_006b7428;
+extern unsigned int marked_driver;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned char part_count;
 extern short current_year;
-extern unsigned char DAT_00716132;
-extern unsigned char DAT_007161aa;
-extern unsigned char DAT_007161d2;
-extern unsigned char DAT_00716260;
-extern char DAT_00716290;
-extern short _DAT_00716256;
+extern unsigned char past_winning_teams;
+extern unsigned char past_winning_drivers;
+extern unsigned char past_winning_driver_teams;
+extern unsigned char race_days;
+extern char season_day_shifts;
+extern short game_difficulty;
 unsigned int set_points_in_season(int team, int season, unsigned int points);
 unsigned int set_winning_team_points(int season, unsigned int points);
 unsigned int set_winning_driver_points(int season, unsigned int season_points);
@@ -142,14 +142,14 @@ void start_season(void)
     local_9[0xf] = 9;
     for (local_54 = 0; local_54 < 0x4e; local_54 = local_54 + 1) {
         if (drivers[local_54].position == 0) {
-            (&DAT_007161aa)[season_number] = drivers[local_54].id;
-            (&DAT_007161d2)[season_number] =
+            (&past_winning_drivers)[season_number] = drivers[local_54].id;
+            (&past_winning_driver_teams)[season_number] =
                 teams[(unsigned int)drivers[local_54].team].name;
             set_winning_driver_points(season_number, drivers[local_54].season_points);
         }
         if (((local_54 < 0xd) && (teams[local_54].position == 0)) &&
             (teams[local_54].control != 2)) {
-            (&DAT_00716132)[season_number] = teams[local_54].name;
+            (&past_winning_teams)[season_number] = teams[local_54].name;
             set_winning_team_points(season_number, teams[local_54].points);
         }
     }
@@ -268,7 +268,7 @@ void start_season(void)
             }
         }
     }
-    for (other_team_2 = 0; other_team_2 < _DAT_00716256 * 2 + 2; other_team_2 = other_team_2 + 1) {
+    for (other_team_2 = 0; other_team_2 < game_difficulty * 2 + 2; other_team_2 = other_team_2 + 1) {
         driver_2 = (rand() * 0x1a) / 0x7fff;
         team_7 = (rand() * 0x1a) / 0x7fff;
         local_58 = sponsors[driver_2].wealth;
@@ -512,7 +512,7 @@ void start_season(void)
                     }
                     if (teams[local_9[0x10]].control == 0) {
                         pick_spare_driver();
-                        DAT_006b7428 = DAT_006b7428 + 0x4e;
+                        marked_driver = marked_driver + 0x4e;
                         put_driver_in_seat(0x4e, local_9[0x10], 2,
                             55000 - (unsigned int)teams[local_9[0x10]].quality * 2000,
                             (unsigned int)races_in_season, 500, 5000);
@@ -553,7 +553,7 @@ void start_season(void)
     }
     other_team_2 = ((int)current_year & 3U) * 0xc;
     for (team_7 = 0; team_7 < (int)(unsigned int)races_in_season; team_7 = team_7 + 1) {
-        (&DAT_00716260)[team_7] = (&DAT_00716260)[team_7] + *(char *)(other_team_2 + (int)&DAT_00716290);
+        (&race_days)[team_7] = (&race_days)[team_7] + *(char *)(other_team_2 + (int)&season_day_shifts);
         other_team_2 = other_team_2 + 1;
     }
     if ((rand() * 10) / 0x7fff < 8) {

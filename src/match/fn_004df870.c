@@ -25,11 +25,8 @@ extern int app_instance;
 extern char small_pictures;
 extern char part_count;
 extern short current_year;
-extern char DAT_0071a910;
-extern char DAT_0071a914;
 extern unsigned char *research_line_names;
 extern unsigned char *component_names;
-extern char s__s__s_0071a908[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
@@ -97,7 +94,7 @@ void draw_rules_page(void)
         upper_case(text);
         LoadStringA(app_instance, 0x3b82, &text_buffer, 0xff);
         ggg = &text_buffer;
-        sprintf(ccc, s__s__s_0071a908, ggg, text);
+        sprintf(ccc, "%s %s", ggg, text);
     }
     else {
         LoadStringA(app_instance, 0x104a, &text_buffer, 0xff);
@@ -136,7 +133,7 @@ void draw_rules_page(void)
                     draw_text(text_b, iii, y_4, 0);
                 }
                 else {
-                    sprintf(ccc, &DAT_0071a910,
+                    sprintf(ccc, "%s",
                         part_name(0, 0, jjj, (int)*(char *)((int)&newest_legal_part + jjj), &this_string_id));
                     draw_text(ccc, iii, y_4, 0);
                 }
@@ -249,7 +246,7 @@ void draw_rules_page(void)
                     draw_text(text_7, iii, y_4, 0);
                 }
                 else {
-                    sprintf(ccc, &DAT_0071a914,
+                    sprintf(ccc, "%s",
                         part_name(0, 0, jjj, (int)*(char *)((int)&newest_legal_part + jjj), &this_string_id));
                     upper_case(ccc);
                     draw_text(ccc, iii, y_4, 0);

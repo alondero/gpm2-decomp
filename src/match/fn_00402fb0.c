@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00402fb0.
 
 extern int framebuffer;
-extern char DAT_006e8f00[];
+extern char screen_bitmap[];
 void fill_bitmap_row();
 
 void draw_test_pattern(void)
@@ -26,9 +26,9 @@ void draw_test_pattern(void)
         }
         screen += 2;
     }
-    fill_bitmap_row(DAT_006e8f00, framebuffer, 0, 0xff);
-    fill_bitmap_row(DAT_006e8f00, framebuffer, 2, 0xff);
-    fill_bitmap_row(DAT_006e8f00, framebuffer, 6, 0xff);
-    fill_bitmap_row(DAT_006e8f00, framebuffer, 0x47, 0xff);
-    fill_bitmap_row(DAT_006e8f00, framebuffer, 0x1ca, 0xff);
+    fill_bitmap_row(screen_bitmap, framebuffer, 0, 0xff);
+    fill_bitmap_row(screen_bitmap, framebuffer, 2, 0xff);
+    fill_bitmap_row(screen_bitmap, framebuffer, 6, 0xff);
+    fill_bitmap_row(screen_bitmap, framebuffer, 0x47, 0xff);
+    fill_bitmap_row(screen_bitmap, framebuffer, 0x1ca, 0xff);
 }

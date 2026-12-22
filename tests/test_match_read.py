@@ -137,6 +137,26 @@ def test_rename_avoids_a_name_the_function_already_uses(ledger):
     assert match_read.rename_proposals("extern int DAT_00700000;\nint f(int player)\n{\n    return DAT_00700000 + player;\n}\n") == []
 
 
+def test_rename_is_not_stopped_by_a_member_of_the_same_name(ledger):
+    text = "extern int DAT_00700000;\nvoid f(struct window *w)\n{\n    w->player = DAT_00700000;\n    windows[1].player = 2;\n}\n"
+    assert match_read.rename_proposals(text)[0] == text.replace("DAT_00700000", "player")
+
+
+def test_rename_covers_the_names_ghidra_gives_strings(ledger):
+    text = "extern char s___gps_00700000[];\nvoid f(void)\n{\n    g(s___gps_00700000);\n}\n"
+    assert match_read.rename_proposals(text)[0] == text.replace("s___gps_00700000", "player")
+
+
+def test_rename_covers_the_underscore_spelling_and_leaves_a_clash_of_widths_for_last(ledger):
+    text = "extern short _DAT_00700000;\nvoid f(void)\n{\n    _DAT_00700000 = 1;\n}\n"
+    assert match_read.rename_proposals(text)[0] == text.replace("_DAT_00700000", "player")
+    both = ("extern int DAT_00700000;\nextern short _DAT_00700000;\nvoid f(void)\n{\n    _DAT_00700000 = 1;\n"
+            "    DAT_00700000 = 2;\n    add_points_1(DAT_00401000);\n}\n")
+    texts = match_read.rename_proposals(both)
+    assert texts[0].count("extern") == 1 and "DAT_" not in texts[0]
+    assert any("add_points_1(add_points)" in item and "    _DAT_00700000 = 1;" in item for item in texts)
+
+
 def test_rename_declares_a_function_once_when_the_file_also_uses_its_address_as_data(ledger):
     text = ("extern char DAT_00401000[];\nextern int FUN_00401000();\n\n"
             "int f(void)\n{\n    FUN_00401000();\n    return (int)DAT_00401000;\n}\n")

@@ -1,8 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a6450.
 
-extern unsigned char DAT_00718b64;
-extern char s__s_c_s_00718b68[];
 int memchr();
 int sprintf();
 int strcpy();
@@ -29,7 +27,7 @@ void format_money(char currency, char *text, char *prefix, unsigned int amount)
 
     s.scan = memchr(s.buf, 0, 100);
     s.zero = 0;
-    sprintf(s.buf, &DAT_00718b64, amount);
+    sprintf(s.buf, "%ld", amount);
     s.len = (unsigned char)strlen(s.buf);
     s.count = (unsigned char)((s.len - 1) / 3);
     if (0 < s.count) {
@@ -49,6 +47,6 @@ void format_money(char currency, char *text, char *prefix, unsigned int amount)
         strcpy(text, s.buf);
     }
     else {
-        sprintf(text, s__s_c_s_00718b68, prefix, (int)currency, s.buf);
+        sprintf(text, "%s%c%s", prefix, (int)currency, s.buf);
     }
 }

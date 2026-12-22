@@ -8,8 +8,8 @@ extern unsigned char engine_names;
 extern unsigned char text_colour;
 extern unsigned int graphics_buffer;
 extern unsigned char *rating_bars;
-extern unsigned char *PTR_s_xxxxxxxxxx_007160f0;
-extern unsigned int _DAT_0069c8c8;
+extern unsigned char *long_rating_bars;
+extern unsigned int chosen_engine;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -26,15 +26,15 @@ void draw_choose_engine_row(int engine, int redraw)
     if (redraw != 0) {
         shade_area(i, j, 0xd7, 0x10, 0x700);
     }
-    if (_DAT_0069c8c8 == (engine + 0)) {
+    if (chosen_engine == (engine + 0)) {
         text_colour = 0xdc;
     }
     else {
         text_colour = 0xb;
     }
     draw_text(&engine_names + engine * 0x14, i + 0x1e, j, 0);
-    if (_DAT_0069c8c8 == (engine + 0)) {
-        draw_text((&PTR_s_xxxxxxxxxx_007160f0)[(char)engines[engine].quality], i + 0x8c,
+    if (chosen_engine == (engine + 0)) {
+        draw_text((&long_rating_bars)[(char)engines[engine].quality], i + 0x8c,
             j, 0);
     }
     else {

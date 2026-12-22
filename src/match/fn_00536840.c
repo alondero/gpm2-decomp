@@ -3,26 +3,26 @@
 
 #include "network.h"
 
-extern int DAT_0054247c;
+extern char app_title[];
+extern int host_dialog_name_box;
 extern int connection_window;
-extern char DAT_005424f0[];
-extern int DAT_005498a0;
+extern char host_dialog_name[];
+extern int game_is_hosted;
 extern int dde_waiting;
 extern int dde_request;
 extern int dde_topic;
 extern int teams_topic;
 extern char computer_name[];
-extern int DAT_0054cc1c;
+extern int chosen_team_row;
 extern char dde_dialog_result;
 extern char DAT_0054ccb0[];
-extern int DAT_0054ce74;
+extern int host_dialog;
 extern int here_we_go_topic;
 extern char text_buffer[];
 extern int app_instance;
 extern char short_team_names[];
-extern int DAT_0071c8cc;
+extern int dde_connections;
 extern int dde_instance;
-extern char DAT_0071cb98[];
 extern int centre_window();
 extern int close_dde();
 extern int list_free_teams();
@@ -49,13 +49,13 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
     case 0x110:
         centre_window(handle, connection_window);
         dde_request = 3;
-        DAT_005498a0 = 1;
-        DAT_0054ce74 = handle;
+        game_is_hosted = 1;
+        host_dialog = handle;
         list_machines(handle);
         list_free_teams(handle);
-        sprintf((int)DAT_005424f0, (int)DAT_0071cb98, (int)computer_name);
-        DAT_0054247c = GetDlgItem(handle, 0x3f7);
-        SetWindowTextA(DAT_0054247c, (int)DAT_005424f0);
+        sprintf((int)host_dialog_name, "%s", (int)computer_name);
+        host_dialog_name_box = GetDlgItem(handle, 0x3f7);
+        SetWindowTextA(host_dialog_name_box, (int)host_dialog_name);
         LoadStringA(app_instance, 0x3e92, (int)text_buffer, 0xff);
         text_2 = (int)text_buffer;
         SetWindowTextA(handle, text_2);
@@ -65,20 +65,20 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
         case 0x3f5:
             switch ((unsigned int)param_4 >> 0x10 & 0xffff) {
             case 1:
-                DAT_0054cc1c = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
-                DAT_0054cc1c = SendDlgItemMessageA(handle, 0x3f5, 0x150, DAT_0054cc1c, 0);
+                chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
+                chosen_team_row = SendDlgItemMessageA(handle, 0x3f5, 0x150, chosen_team_row, 0);
                 FUN_00536cd0(local_1);
-                strcpy((int)(link_machines[0].team_name), (int)(short_team_names + DAT_0054cc1c * 0xa));
+                strcpy((int)(link_machines[0].team_name), (int)(short_team_names + chosen_team_row * 0xa));
                 DdePostAdvise(dde_instance, dde_topic, teams_topic);
                 break;
             }
             return 1;
         case 3:
         case 0x3e9:
-            if (DAT_0071c8cc == 0) {
+            if (dde_connections == 0) {
                 LoadStringA(app_instance, 0x3e94, (int)text_buffer, 0xff);
                 the_text = (int)text_buffer;
-                if (MessageBoxA(handle, the_text, "Grand Prix Manager 2", 0x24) == 6) {
+                if (MessageBoxA(handle, the_text, app_title, 0x24) == 6) {
                     EndDialog(handle, 0);
                     dde_dialog_result = 3;
                 }
@@ -88,7 +88,7 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
             }
             else {
                 dde_waiting = 1;
-                DAT_005498a0 = 0;
+                game_is_hosted = 0;
                 DdePostAdvise(dde_instance, dde_topic, here_we_go_topic);
                 wait_for_messages(0x7d0);
                 EndDialog(handle, 0);

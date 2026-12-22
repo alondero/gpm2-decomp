@@ -14,7 +14,6 @@ extern int mouse_y;
 extern char panel_text[];
 extern char ui_mode;
 extern int panel_control;
-extern char DAT_00717248[];
 extern int active_control;
 extern char manager_names[];
 extern int close_panel();
@@ -102,7 +101,7 @@ void customise_teams_panel_action(void)
         }
         return;
     case 0x20:
-        save_or_load(0x10, (int)DAT_00717248);
+        save_or_load(0x10, "");
         return;
     case 0x21:
         close_panel(4);

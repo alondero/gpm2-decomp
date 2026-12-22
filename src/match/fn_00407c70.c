@@ -3,7 +3,6 @@
 
 #include "team.h"
 
-extern char DAT_007152d8[];
 void draw_money();
 
 void draw_cash(int team)
@@ -11,5 +10,5 @@ void draw_cash(int team)
     int x;
 
     x = 0x1f4;
-    draw_money(DAT_007152d8, teams[team].cash, x, 4, 7);
+    draw_money("", teams[team].cash, x, 4, 7);
 }

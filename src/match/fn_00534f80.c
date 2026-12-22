@@ -6,26 +6,7 @@
 #include <windows.h>
 #undef strcpy
 
-extern unsigned char DAT_0071ca98;
-extern char s_DMLERR_ADVACKTIMEOUT_0071c908[];
-extern char s_DMLERR_BUSY_0071c920[];
-extern char s_DMLERR_DATAACKTIMEOUT_0071c92c[];
-extern char s_DMLERR_DLL_NOT_INITIALIZED_0071c944[];
-extern char s_DMLERR_DLL_USAGE_0071c960[];
-extern char s_DMLERR_EXECACKTIMEOUT_0071c974[];
-extern char s_DMLERR_INVALIDPARAMETER_0071c98c[];
-extern char s_DMLERR_LOW_MEMORY_0071c9a4[];
-extern char s_DMLERR_MEMORY_ERROR_0071c9b8[];
-extern char s_DMLERR_NOTPROCESSED_0071c9cc[];
-extern char s_DMLERR_NO_CONV_ESTABLISHED_0071c9e0[];
-extern char s_DMLERR_POKEACKTIMEOUT_0071c9fc[];
-extern char s_DMLERR_POSTMSG_FAILED_0071ca14[];
-extern char s_DMLERR_REENTRANCY_0071ca2c[];
-extern char s_DMLERR_SERVER_DIED_0071ca40[];
-extern char s_DMLERR_SYS_ERROR_0071ca54[];
-extern char s_DMLERR_UNADVACKTIMEOUT_0071ca68[];
-extern char s_DMLERR_UNFOUND_QUEUE_ID_0071ca80[];
-extern char s_Grand_Prix_Manager_2_00715030[];
+extern char app_title[];
 int strcpy();
 
 void show_dde_error(HWND handle, unsigned int text, int error)
@@ -37,64 +18,64 @@ void show_dde_error(HWND handle, unsigned int text, int error)
     else {
         switch(error) {
         case 0x4000:
-            strcpy(the_text, s_DMLERR_ADVACKTIMEOUT_0071c908);
+            strcpy(the_text, "DMLERR_ADVACKTIMEOUT");
             break;
         case 0x4001:
-            strcpy(the_text, s_DMLERR_BUSY_0071c920);
+            strcpy(the_text, "DMLERR_BUSY");
             break;
         case 0x4002:
-            strcpy(the_text, s_DMLERR_DATAACKTIMEOUT_0071c92c);
+            strcpy(the_text, "DMLERR_DATAACKTIMEOUT");
             break;
         case 0x4003:
-            strcpy(the_text, s_DMLERR_DLL_NOT_INITIALIZED_0071c944);
+            strcpy(the_text, "DMLERR_DLL_NOT_INITIALIZED");
             break;
         case 0x4004:
-            strcpy(the_text, s_DMLERR_DLL_USAGE_0071c960);
+            strcpy(the_text, "DMLERR_DLL_USAGE");
             break;
         case 0x4005:
-            strcpy(the_text, s_DMLERR_EXECACKTIMEOUT_0071c974);
+            strcpy(the_text, "DMLERR_EXECACKTIMEOUT");
             break;
         case 0x4006:
-            strcpy(the_text, s_DMLERR_INVALIDPARAMETER_0071c98c);
+            strcpy(the_text, "DMLERR_INVALIDPARAMETER");
             break;
         case 0x4007:
-            strcpy(the_text, s_DMLERR_LOW_MEMORY_0071c9a4);
+            strcpy(the_text, "DMLERR_LOW_MEMORY");
             break;
         case 0x4008:
-            strcpy(the_text, s_DMLERR_MEMORY_ERROR_0071c9b8);
+            strcpy(the_text, "DMLERR_MEMORY_ERROR");
             break;
         case 0x4009:
-            strcpy(the_text, s_DMLERR_NOTPROCESSED_0071c9cc);
+            strcpy(the_text, "DMLERR_NOTPROCESSED");
             break;
         case 0x400a:
-            strcpy(the_text, s_DMLERR_NO_CONV_ESTABLISHED_0071c9e0);
+            strcpy(the_text, "DMLERR_NO_CONV_ESTABLISHED");
             break;
         case 0x400b:
-            strcpy(the_text, s_DMLERR_POKEACKTIMEOUT_0071c9fc);
+            strcpy(the_text, "DMLERR_POKEACKTIMEOUT");
             break;
         case 0x400c:
-            strcpy(the_text, s_DMLERR_POSTMSG_FAILED_0071ca14);
+            strcpy(the_text, "DMLERR_POSTMSG_FAILED");
             break;
         case 0x400d:
-            strcpy(the_text, s_DMLERR_REENTRANCY_0071ca2c);
+            strcpy(the_text, "DMLERR_REENTRANCY");
             break;
         case 0x400e:
-            strcpy(the_text, s_DMLERR_SERVER_DIED_0071ca40);
+            strcpy(the_text, "DMLERR_SERVER_DIED");
             break;
         case 0x400f:
-            strcpy(the_text, s_DMLERR_SYS_ERROR_0071ca54);
+            strcpy(the_text, "DMLERR_SYS_ERROR");
             break;
         case 0x4010:
-            strcpy(the_text, s_DMLERR_UNADVACKTIMEOUT_0071ca68);
+            strcpy(the_text, "DMLERR_UNADVACKTIMEOUT");
             break;
         case 0x4011:
-            strcpy(the_text, s_DMLERR_UNFOUND_QUEUE_ID_0071ca80);
+            strcpy(the_text, "DMLERR_UNFOUND_QUEUE_ID");
             break;
         default:
-            strcpy(the_text, &DAT_0071ca98);
+            strcpy(the_text, "None");
             break;
         }
-        MessageBoxA(handle, the_text, s_Grand_Prix_Manager_2_00715030, 0);
+        MessageBoxA(handle, the_text, app_title, 0);
     }
 LAB_005351d1:
     ;

@@ -24,7 +24,6 @@ extern short player_team;
 extern char text_colour;
 extern char staff_kind;
 extern int app_instance;
-extern char DAT_00715f00;
 extern int control_count;
 int draw_text(unsigned char *text, int x, int y, int font);
 int refresh_area(int x, int y, int width, int height);
@@ -64,7 +63,7 @@ void draw_staff_letter(int letter_number, unsigned int amount, unsigned int race
         , letter_y + 0xf, 0);
     LoadStringA(app_instance, 0x197b, &text_buffer, 0xff);
     slot0_2 = &text_buffer;
-    sprintf(the_text, slot0_2, prefixed_money_text(&DAT_00715f00, amount), races);
+    sprintf(the_text, slot0_2, prefixed_money_text("", amount), races);
     letter_y = letter_y + 0xf;
     draw_text(the_text, i + 10, letter_y, 0);
     text_colour = 0xb;

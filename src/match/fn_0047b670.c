@@ -6,17 +6,16 @@
 #include <windows.h>
 #undef sprintf
 
-extern unsigned char DAT_0067dc10;
-extern unsigned char DAT_0067dc25;
-extern unsigned char DAT_0067dc30;
-extern unsigned char DAT_0067dc40;
+extern unsigned char offer_races;
+extern unsigned char chosen_offer;
+extern unsigned char offer_sponsors;
+extern unsigned char offer_amounts;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
-extern unsigned char DAT_00718680;
 extern unsigned char *sponsor_names;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int frame_controls(int first, int last, unsigned int flags);
@@ -37,21 +36,21 @@ void draw_sponsor_offers_panel(void)
     text_3 = (int)&text_buffer;
     draw_panel_text(text_3, 0x14, 0x1e, 0, 0xdc);
     for (; (int)i < 10; i = i + 1) {
-        if ((&DAT_0067dc30)[i] != 0xff) {
-            if (DAT_0067dc25 == i) {
+        if ((&offer_sponsors)[i] != 0xff) {
+            if (chosen_offer == i) {
                 colour_2 = 100;
             }
             else {
                 colour_2 = 0xb;
             }
-            draw_panel_text((&sponsor_names)[(unsigned char)(&DAT_0067dc30)[i]], 0x14,
+            draw_panel_text((&sponsor_names)[(unsigned char)(&offer_sponsors)[i]], 0x14,
                 i * 0x12 + 0x32, 0, colour_2);
             text_colour = colour_2;
-            draw_money(&DAT_00718680, *(unsigned int *)(&DAT_0067dc40 + i * 4), panel_x + 0x82,
+            draw_money("", *(unsigned int *)(&offer_amounts + i * 4), panel_x + 0x82,
                 i * 0x12 + 0x33 - 1 + panel_y, 0);
             LoadStringA(app_instance, 0x18a8, &text_buffer, 0xff);
             format_2 = (int)&text_buffer;
-            sprintf(text, format_2, (unsigned int)(unsigned char)(&DAT_0067dc10)[i]);
+            sprintf(text, format_2, (unsigned int)(unsigned char)(&offer_races)[i]);
             draw_panel_text(text, 0xdc, i * 0x12 + 0x32, 0, colour_2);
         }
     }

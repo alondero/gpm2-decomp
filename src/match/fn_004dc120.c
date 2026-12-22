@@ -13,8 +13,6 @@ extern unsigned char commercial_manager_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071a898;
-extern unsigned char DAT_0071a89c;
 extern unsigned char *manager_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
@@ -76,14 +74,14 @@ void draw_merchandise_mail(int team)
             LoadStringA(app_instance, 0x1011, &text_buffer, 0xff);
             format_6 = (int)&text_buffer;
             sprintf(text_9, format_6,
-                prefixed_money_text(&DAT_0071a898,
+                prefixed_money_text("",
                 mail[team][page_choice_3].values[2]));
         }
         else {
             LoadStringA(app_instance, 0x1015, &text_buffer, 0xff);
             this_format = (int)&text_buffer;
             sprintf(text_9, this_format,
-                prefixed_money_text(&DAT_0071a89c,
+                prefixed_money_text("",
                 mail[team][page_choice_3].values[2]));
         }
         row_2 = row_2 + 0x10;

@@ -7,7 +7,6 @@ extern short page_context;
 extern int page_choice_1;
 extern int page_choice_3;
 extern short player_team;
-extern char DAT_0071b2b4;
 int no_key_action(void);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -29,7 +28,7 @@ void show_fuel_contract_page(void)
     else {
         open_page(draw_fuel_contract_page, fuel_contract_page_action, ignore_key);
     }
-    add_control(0, &DAT_0071b2b4, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     add_control(0, fuel_suppliers[0].name, 0x1c, 0x57, 5, 0, 0, 0, 0);
     add_control(1, fuel_suppliers[1].name, 0x1c, 0x7f, 5, 0, 0, 0, 0);
     add_control(2, fuel_suppliers[2].name, 0x1c, 0xa7, 5, 0, 0, 0, 0);

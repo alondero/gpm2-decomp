@@ -8,9 +8,6 @@ extern short page_context;
 extern int page_choice_1;
 extern int control_pictures;
 extern int page_button_pictures;
-extern char DAT_00717ce0;
-extern char DAT_00717ce4;
-extern char s_profit_edy_00717cd4[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -24,10 +21,10 @@ void show_finance_page(void)
 {
     page_choice_1 = 1;
     control_pictures = page_button_pictures;
-    load_file(s_profit_edy_00717cd4, page_button_pictures, 0x3de0);
+    load_file("profit.edy", page_button_pictures, 0x3de0);
     open_page(draw_finance_page, finance_page_action, ignore_key);
-    add_control(0, &DAT_00717ce0, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
-    add_control(0, &DAT_00717ce4, 500, 0x199, 2, 0x401b, 0, 3, 0);
+    add_control(0, "", 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
+    add_control(0, "", 500, 0x199, 2, 0x401b, 0, 3, 0);
     if (page_context != 10) {
         add_icon_bar();
     }

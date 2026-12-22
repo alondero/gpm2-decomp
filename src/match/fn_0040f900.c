@@ -10,9 +10,6 @@
 
 extern unsigned int saved_screen;
 extern unsigned int framebuffer;
-extern char s_c__gpm2_work_map_d_dat_00715a00[];
-extern char s_c__gpm2_work_new3_allcols_pcx_007159c0[];
-extern char s_c__gpm2_work_new3_mapcols_pcx_007159e0[];
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
 int load_backdrop(char *name, unsigned int flags);
 int save_screen(void);
@@ -32,9 +29,9 @@ void make_colour_maps(void)
 
     the_screen = framebuffer;
     saved_o = saved_screen;
-    load_backdrop(s_c__gpm2_work_new3_allcols_pcx_007159c0, 0);
+    load_backdrop("c:\\gpm2\\work\\new3\\allcols.pcx", 0);
     save_screen();
-    load_backdrop(s_c__gpm2_work_new3_mapcols_pcx_007159e0, 0);
+    load_backdrop("c:\\gpm2\\work\\new3\\mapcols.pcx", 0);
     for (i = 0; i < 0xc; i = i + 1) {
         memset(buffer, 0xe, 0x100);
         memset(the_buffer, 0, 0x100);
@@ -47,7 +44,7 @@ void make_colour_maps(void)
             saved_o = saved_o + 1;
             the_screen = the_screen + 1;
         }
-        sprintf(other_name, s_c__gpm2_work_map_d_dat_00715a00, i);
+        sprintf(other_name, "c:\\gpm2\\work\\map%d.dat", i);
         save_file(other_name, buffer, 0x100);
     }
 }

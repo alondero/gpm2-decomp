@@ -3,13 +3,14 @@
 
 #include "network.h"
 
+extern int unused_0;
 extern char DAT_0054ccb0[];
 extern int network_player;
 extern int network_players;
 extern int network_mode;
-extern int DAT_00589fa8;
-extern char DAT_0061b270[];
-extern short DAT_0061b33c;
+extern int loading_link_game;
+extern char loaded_file_header[];
+extern short loaded_game_is_networked;
 extern char DAT_0069d240[];
 extern char mechanic_names[];
 extern char DAT_0069def0[];
@@ -31,8 +32,6 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern char currency_choice[];
-extern char DAT_007191b8[];
-extern char DAT_007191c8[];
 extern char manager_names[];
 extern int set_engine_acceleration();
 extern int log_players();
@@ -73,7 +72,7 @@ int read_link_game(int file)
 
     size_9 = 0xe;
     _lread(file, (int)text_9, size_9);
-    if (strncmp((int)text_9, (int)DAT_007191b8, 5) != 0) {
+    if (strncmp((int)text_9, "GPM: v2.00-XX", 5) != 0) {
         LoadStringA(app_instance, 0x17b4, (int)title_buffer, 0xff);
         title_a = (int)title_buffer;
         LoadStringA(app_instance, 0x17b3, (int)text_buffer, 0xff);
@@ -82,14 +81,14 @@ int read_link_game(int file)
         return 0;
     }
     else {
-        strcpy((int)DAT_0061b270, (int)text_9);
+        strcpy((int)loaded_file_header, (int)text_9);
         _lread(file, (int)&c, 2);
         _lread(file, (int)&local_150_l, 2);
         _lread(file, (int)&c, 2);
         data_p = c;
         _lread(file, (int)&size_9, 2);
         if (c != 0) {
-            DAT_0061b33c = 1;
+            loaded_game_is_networked = 1;
             LoadStringA(app_instance, 0x3b1b, (int)title_buffer, 0xff);
             the_title = (int)title_buffer;
             LoadStringA(app_instance, 0x3b16, (int)text_buffer, 0xff);
@@ -143,7 +142,7 @@ int read_link_game(int file)
                 }
             }
         }
-        DAT_0061b33c = 0;
+        loaded_game_is_networked = 0;
         if (network_mode != 0 && data_p == 0) {
             LoadStringA(app_instance, 0x3b17, (int)title_buffer, 0xff);
             title = (int)title_buffer;
@@ -173,7 +172,7 @@ int read_link_game(int file)
         _lread(file, (int)DAT_0069d240, 0x9c0);
         _lread(file, (int)DAT_006adb20, 0x3504);
         _lread(file, (int)DAT_0069def0, 0x200);
-        if (strcmp((int)DAT_0061b270, (int)DAT_007191c8) != 0) {
+        if (strcmp((int)loaded_file_header, "GPM: v2.00-XX") != 0) {
             set_engine_acceleration();
         }
         if (network_mode == 2 && network_player == 0) {
@@ -190,7 +189,7 @@ int read_link_game(int file)
                     }
                 }
             }
-            if (DAT_00589fa8 != 0) {
+            if (loading_link_game != 0) {
                 log_players();
             }
         }

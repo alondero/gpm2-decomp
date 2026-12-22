@@ -13,15 +13,7 @@ extern unsigned int main_window;
 extern int app_instance;
 extern unsigned char page_background;
 extern int panel_control;
-extern unsigned char DAT_00717054;
-extern unsigned char DAT_00717058;
-extern unsigned char DAT_00717078;
-extern char s_GPM2MICP_INI_0071705c[];
-extern char s_GPM_PATHS_00717080[];
-extern char s_Grand_Prix_Manager_2_00715030[];
-extern char s__defaults_gcf_0071708c[];
-extern char s_c__mps_gpm2_0071706c[];
-extern char s_gptmp__tm_00717048[];
+extern char app_title[];
 int close_panel(int flags);
 int show_main_page(void);
 int load_team_logo();
@@ -85,7 +77,7 @@ void customise_game_panel_action(void)
     case 6:
     case 7:
         close_panel(4);
-        save_or_load(1, s_gptmp__tm_00717048);
+        save_or_load(1, "gptmp.~tm");
         show_customise_engine_panel(panel_control - 2);
         break;
     case 8:
@@ -93,28 +85,28 @@ void customise_game_panel_action(void)
         show_winning_points_panel();
         break;
     case 9:
-        if (save_or_load(0x10, &DAT_00717054) == 0) {
+        if (save_or_load(0x10, "") == 0) {
             LoadStringA(app_instance, 0x3b86, &text_buffer, 0xff);
             _f.text1 = &text_buffer;
-            show_message(main_window, _f.text1, s_Grand_Prix_Manager_2_00715030, 0);
+            show_message(main_window, _f.text1, app_title, 0);
         }
         break;
     case 10:
-        if (save_or_load(2, &DAT_00717058) == 0) {
+        if (save_or_load(2, "") == 0) {
             LoadStringA(app_instance, 0x2409, &text_buffer, 0xff);
             _f.text2 = &text_buffer;
-            show_message(main_window, _f.text2, s_Grand_Prix_Manager_2_00715030, 0);
+            show_message(main_window, _f.text2, app_title, 0);
         }
         break;
     case 0xb:
         GetPrivateProfileStringA
-            (s_GPM_PATHS_00717080, &DAT_00717078, s_c__mps_gpm2_0071706c, _f.name, 200,
-            s_GPM2MICP_INI_0071705c);
-        strcat(_f.name, s__defaults_gcf_0071708c);
+            ("GPM_PATHS", "GAME", "c:\\mps\\gpm2", _f.name, 200,
+            "GPM2MICP.INI");
+        strcat(_f.name, "\\defaults.gcf");
         if (save_or_load(0x10, _f.name) == 0) {
             LoadStringA(app_instance, 0x3bad, &text_buffer, 0xff);
             _f.text3 = &text_buffer;
-            show_message(main_window, _f.text3, s_Grand_Prix_Manager_2_00715030, 0);
+            show_message(main_window, _f.text3, app_title, 0);
         }
         break;
     case 0xc:

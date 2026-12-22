@@ -4,7 +4,7 @@
 #include "chassis.h"
 
 extern int unused_0;
-extern unsigned char DAT_005c948a;
+extern unsigned char setup_error_found;
 int ideal_centre_of_gravity(int team, int seat);
 
 unsigned int centre_of_gravity_error(int team, int seat)
@@ -16,12 +16,12 @@ unsigned int centre_of_gravity_error(int team, int seat)
         centre_of_gravity = chassis[team][seat].centre_of_gravity;
         iVar2 = ideal_centre_of_gravity(team, seat);
         if (centre_of_gravity < iVar2) {
-            DAT_005c948a = 1;
+            setup_error_found = 1;
             return 1;
         }
         else {
             if (iVar2 < centre_of_gravity) {
-                DAT_005c948a = 1;
+                setup_error_found = 1;
                 return 2;
             }
         }

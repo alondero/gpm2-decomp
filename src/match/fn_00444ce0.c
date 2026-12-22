@@ -7,7 +7,6 @@
 extern unsigned char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern char s_mtcstrip_pcx_00717288[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
 int load_backdrop(char *name, unsigned int flags);
@@ -23,7 +22,7 @@ void draw_main_picture_page(void)
     i = 0;
     draw_page_background(0x2d);
     save_screen();
-    load_backdrop(s_mtcstrip_pcx_00717288, 0x24);
+    load_backdrop("mtcstrip.pcx", 0x24);
     for (; i < 0xb; i = i + 1) {
         draw_main_button(i);
     }

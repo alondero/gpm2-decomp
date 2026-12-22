@@ -18,7 +18,7 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-extern char DAT_00717698;
+extern char facility_sale_values;
 int show_panel(int flags);
 int close_panel(int flags);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -57,12 +57,12 @@ void sell_facility_panel_action(void)
         title_2 = (int)&title_buffer;
         LoadStringA(app_instance, 0x1cdb, &text_buffer, 0xff);
         this_format = (int)&text_buffer;
-        sprintf(this_text, this_format, title_2, money_text(*(unsigned int *)(&DAT_00717698 + page_choice_1 * 4)));
+        sprintf(this_text, this_format, title_2, money_text(*(unsigned int *)(&facility_sale_values + page_choice_1 * 4)));
         LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
         this_title = (int)&text_buffer;
         if (show_message(main_window, this_text, this_title, 4) == 6) {
             unsaved_changes = 1;
-            book_payment((int)player_team, 0x1c, *(unsigned int *)(&DAT_00717698 + page_choice_1 * 4));
+            book_payment((int)player_team, 0x1c, *(unsigned int *)(&facility_sale_values + page_choice_1 * 4));
             teams[player_team].facility_state[page_choice_1] = 0;
             close_panel(4);
             set_controls_on(page_choice_1 + 4, page_choice_1 + 4, 0, 0);

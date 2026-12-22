@@ -9,8 +9,6 @@ extern unsigned char text_buffer;
 extern unsigned int control_pictures;
 extern int page_button_pictures;
 extern int app_instance;
-extern unsigned char DAT_00717d9c;
-extern char s_okadvice_edy_00717d8c[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -27,9 +25,9 @@ void show_bank_loans_page(void)
     char *label;
 
     control_pictures = page_button_pictures;
-    load_file(s_okadvice_edy_00717d8c, control_pictures, 0x2940);
+    load_file("okadvice.edy", control_pictures, 0x2940);
     open_page(draw_bank_loans_page, bank_loans_page_action, ignore_key);
-    add_control(0, &DAT_00717d9c, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     LoadStringA(app_instance, 0x17c1, &text_buffer, 0xff);
     the_label = &text_buffer;
     add_control(0x14, the_label, 0x9c, 0xf1, 3, 0x72, 1, 0, 0);

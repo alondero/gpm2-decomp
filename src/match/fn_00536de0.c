@@ -4,8 +4,8 @@
 #include "network.h"
 
 extern int connection_window;
-extern int DAT_0054ce78;
-extern int DAT_0071c8cc;
+extern int send_list_row;
+extern int dde_connections;
 extern int centre_window();
 extern int allocate();
 extern int release();
@@ -23,19 +23,19 @@ int __stdcall FUN_00536de0(int handle, int param_2, int param_3, int param_4)
     switch (param_2) {
     case 0x110:
         centre_window(handle, connection_window);
-        for (k = 1; DAT_0071c8cc >= k; k++) {
+        for (k = 1; dde_connections >= k; k++) {
             local_8 = SendDlgItemMessageA(handle, 0x3eb, 0x180, 0, (int)(link_machines[k].name));
         }
         return 1;
     case 0x111:
         switch (param_3) {
         case 0x3ec:
-            DAT_0054ce78 = SendDlgItemMessageA(handle, 0x3eb, 0x188, 0, 0);
-            DAT_0054ce78++;
+            send_list_row = SendDlgItemMessageA(handle, 0x3eb, 0x188, 0, 0);
+            send_list_row++;
             the_wparam = SendDlgItemMessageA(handle, 0x3ee, 0xe, 0, 0) + 1;
             if (allocate((int)&this_lparam, the_wparam) == 0) {
                 SendDlgItemMessageA(handle, 0x3ee, 0xd, the_wparam, this_lparam);
-                send_dde_packet(DAT_0054ce78, this_lparam, the_wparam);
+                send_dde_packet(send_list_row, this_lparam, the_wparam);
                 release((int)&this_lparam);
             }
             return 1;

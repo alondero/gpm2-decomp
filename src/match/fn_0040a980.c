@@ -3,7 +3,7 @@
 
 #include "popup.h"
 
-extern unsigned int DAT_006b9554;
+extern unsigned int menu_last_line;
 extern unsigned char text_colour;
 extern unsigned int highlighted_line;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -32,7 +32,7 @@ void draw_menu(int x, int y, int tiles, unsigned int param_4, char *param_5)
     length_7 = 0;
     save_menu_area(x, y, tiles * 0x10 + x + 0x14, y + 200);
     text_colour = 10;
-    DAT_006b9554 = 0;
+    menu_last_line = 0;
     for (the_box = 0; the_box < 0xf; the_box = the_box + 1) {
         menu_lines[the_box].left = 0;
         menu_lines[the_box].top = 0;
@@ -84,6 +84,6 @@ void draw_menu(int x, int y, int tiles, unsigned int param_4, char *param_5)
         }
     }
 outer_done:
-    DAT_006b9554 = the_box - 1;
+    menu_last_line = the_box - 1;
     highlight_menu_line(highlighted_line);
 }

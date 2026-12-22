@@ -6,11 +6,6 @@
 
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
-extern unsigned char DAT_00717ac0;
-extern unsigned char DAT_00717ac4;
-extern unsigned char DAT_00717ac8;
-extern char s_des_ad_edy_00717ab4[];
-extern char s_general_edy_00717aa8[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -25,12 +20,12 @@ int show_advice_panel(int advice);
 void show_car_design_page(void)
 {
     control_pictures = page_button_pictures;
-    load_file(s_general_edy_00717aa8, control_pictures, 0x14a0);
-    load_file(s_des_ad_edy_00717ab4, control_pictures + 0x14a0, 0x14a0);
+    load_file("general.edy", control_pictures, 0x14a0);
+    load_file("des_ad.edy", control_pictures + 0x14a0, 0x14a0);
     open_page(draw_car_design_page, car_design_page_action, ignore_key);
-    add_control(0, &DAT_00717ac0, 0x23a, 0x199, 5, 0x400d, 0, 1, 0);
-    add_control(0, &DAT_00717ac4, 0x9b, 0x7a, 0, 0x3d, 0, 0, 8);
-    add_control(0, &DAT_00717ac8, 0x87, 0x7a, 0, 0x2d, 0, 0, 0x10);
+    add_control(0, "", 0x23a, 0x199, 5, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x9b, 0x7a, 0, 0x3d, 0, 0, 8);
+    add_control(0, "", 0x87, 0x7a, 0, 0x2d, 0, 0, 0x10);
     add_press_hotspot(0, 0xf, 0x7c, 0x6e, 0x10);
     add_icon_bar();
     show_page(0);

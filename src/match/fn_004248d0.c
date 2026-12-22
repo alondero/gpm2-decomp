@@ -25,9 +25,7 @@ extern char text_colour;
 extern int panel_x;
 extern char staff_kind;
 extern int app_instance;
-extern char DAT_00715efc;
 extern unsigned char *manager_names;
-extern char s_peracc_pcx_00715ef0[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int load_backdrop(char *name, unsigned int flags);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
@@ -60,13 +58,13 @@ void draw_letter_page(void)
     panel_x = 0x6e;
     panel_y = 0x19;
     text_colour = 0xb;
-    load_backdrop(s_peracc_pcx_00715ef0, 0x34);
+    load_backdrop("peracc.pcx", 0x34);
     LoadStringA(app_instance, 0x1979, &text_buffer, 0xff);
     slot0_3 = &text_buffer;
     strcpy(this_text, slot0_3);
     trim_name((&manager_names)[teams[player_team].manager],
         strchr(this_text, 0));
-    strcat(this_text, &DAT_00715efc);
+    strcat(this_text, ",");
     text_colour = 0xb;
     draw_text(this_text, panel_x + 0x1e, 0x32, 0);
     the_skill = (unsigned char)(&DAT_0069eee4)[(staff_kind - 4) * 0x34 + player_team * 0xe78];

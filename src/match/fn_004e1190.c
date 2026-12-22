@@ -6,16 +6,11 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_0;
 extern unsigned char advice_number;
-extern char DAT_005c8100[];
-extern char DAT_005c948a;
+extern char text_file_buffer[];
+extern char setup_error_found;
 extern char DAT_005c948b;
-extern int DAT_00680404;
+extern int reported_car;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char newest_legal_part[];
@@ -25,10 +20,6 @@ extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
 extern int DAT_0071a7ec;
-extern char DAT_0071aa7c[];
-extern char DAT_0071aa80[];
-extern char DAT_0071aa84[];
-extern char DAT_0071aa88[];
 extern char component_names[];
 extern char sponsor_names[];
 extern char research_line_names[];
@@ -155,32 +146,32 @@ void FUN_004e1190(int format)
     case 0x26:
     case 0x27:
         DAT_005c948b = 0;
-        DAT_005c948a = 0;
+        setup_error_found = 0;
         if (DAT_0071a7ec == 0 && (game_options & 8) == 0) {
             LoadStringA(app_instance, 0x22ba, (int)text_buffer, 0xff);
             _f.text_21 = (int)text_buffer;
-            strcpy((int)DAT_005c8100, _f.text_21);
+            strcpy((int)text_file_buffer, _f.text_21);
             return;
         }
         if (advice_number == 0x26) {
-            switch (brake_balance_error(player_team, DAT_00680404)) {
+            switch (brake_balance_error(player_team, reported_car)) {
             case 1:
                 LoadStringA(app_instance, 0x23b6, (int)text_buffer, 0xff);
                 _f.text_20 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_20);
-                strcat((int)DAT_005c8100, (int)&_f.text_25);
+                strcat((int)text_file_buffer, (int)&_f.text_25);
                 DAT_005c948b = 1;
                 break;
             case 2:
                 LoadStringA(app_instance, 0x23b7, (int)text_buffer, 0xff);
                 _f.text_19 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_19);
-                strcat((int)DAT_005c8100, (int)&_f.text_25);
+                strcat((int)text_file_buffer, (int)&_f.text_25);
                 DAT_005c948b = 1;
                 break;
             }
-            if (top_gear_is_wrong(player_team, DAT_00680404) > 0) {
-                switch (gear_ratio_error(player_team, DAT_00680404)) {
+            if (top_gear_is_wrong(player_team, reported_car) > 0) {
+                switch (gear_ratio_error(player_team, reported_car)) {
                 case 1:
                     LoadStringA(app_instance, 0x3b5a, (int)text_buffer, 0xff);
                     _f.text_18 = (int)text_buffer;
@@ -202,81 +193,81 @@ void FUN_004e1190(int format)
                     strcpy((int)&_f.text_25, _f.text_15);
                     break;
                 }
-                strcat((int)DAT_005c8100, (int)&_f.text_25);
+                strcat((int)text_file_buffer, (int)&_f.text_25);
                 DAT_005c948b = 1;
             }
         }
         else {
-            switch (tyre_pressure_error(player_team, DAT_00680404)) {
+            switch (tyre_pressure_error(player_team, reported_car)) {
             case 1:
                 LoadStringA(app_instance, 0x2435, (int)text_buffer, 0xff);
                 _f.text_14 = (int)text_buffer;
-                strcat((int)DAT_005c8100, _f.text_14);
+                strcat((int)text_file_buffer, _f.text_14);
                 DAT_005c948b = 1;
                 break;
             case 2:
                 LoadStringA(app_instance, 0x2434, (int)text_buffer, 0xff);
                 _f.text_13 = (int)text_buffer;
-                strcat((int)DAT_005c8100, _f.text_13);
+                strcat((int)text_file_buffer, _f.text_13);
                 DAT_005c948b = 1;
                 break;
             }
-            if (chassis_is_too_heavy(player_team, DAT_00680404) == 1) {
+            if (chassis_is_too_heavy(player_team, reported_car) == 1) {
                 LoadStringA(app_instance, 0x23b5, (int)text_buffer, 0xff);
                 _f.text_12 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_12);
-                strcat((int)DAT_005c8100, (int)&_f.text_25);
+                strcat((int)text_file_buffer, (int)&_f.text_25);
                 DAT_005c948b = 1;
             }
             else {
-                switch (centre_of_gravity_error(player_team, DAT_00680404)) {
+                switch (centre_of_gravity_error(player_team, reported_car)) {
                 case 1:
                     LoadStringA(app_instance, 0x23b8, (int)text_buffer, 0xff);
                     _f.text_11 = (int)text_buffer;
                     strcpy((int)&_f.text_25, _f.text_11);
-                    strcat((int)DAT_005c8100, (int)&_f.text_25);
+                    strcat((int)text_file_buffer, (int)&_f.text_25);
                     DAT_005c948b = 1;
                     break;
                 case 2:
                     LoadStringA(app_instance, 0x23b9, (int)text_buffer, 0xff);
                     _f.text_10 = (int)text_buffer;
                     strcpy((int)&_f.text_25, _f.text_10);
-                    strcat((int)DAT_005c8100, (int)&_f.text_25);
+                    strcat((int)text_file_buffer, (int)&_f.text_25);
                     DAT_005c948b = 1;
                     break;
                 }
             }
             _f.roll = wing_reference_angle();
-            if (chassis[player_team][DAT_00680404].rear_wing < _f.roll) {
+            if (chassis[player_team][reported_car].rear_wing < _f.roll) {
                 LoadStringA(app_instance, 0x2426, (int)text_buffer, 0xff);
                 _f.text_9 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_9);
-                strcat((int)DAT_005c8100, (int)&_f.text_25);
+                strcat((int)text_file_buffer, (int)&_f.text_25);
                 DAT_005c948b = 1;
                 _f.local_173c = 1;
             }
-            if (chassis[player_team][DAT_00680404].rear_wing > _f.roll) {
+            if (chassis[player_team][reported_car].rear_wing > _f.roll) {
                 LoadStringA(app_instance, 0x23bb, (int)text_buffer, 0xff);
                 _f.text_8 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_8);
-                strcat((int)DAT_005c8100, (int)&_f.text_25);
+                strcat((int)text_file_buffer, (int)&_f.text_25);
                 _f.local_173c = 1;
                 DAT_005c948b = 1;
             }
             _f.roll = wing_angle_for_weather();
-            if (chassis[player_team][DAT_00680404].front_wing < _f.roll) {
+            if (chassis[player_team][reported_car].front_wing < _f.roll) {
                 LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
                 _f.text_7 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_7);
                 DAT_005c948b = 1;
-                strcat((int)DAT_005c8100, (int)&_f.text_25);
+                strcat((int)text_file_buffer, (int)&_f.text_25);
                 _f.local_173c = 1;
             }
-            if (chassis[player_team][DAT_00680404].front_wing > _f.roll) {
+            if (chassis[player_team][reported_car].front_wing > _f.roll) {
                 LoadStringA(app_instance, 0x23ba, (int)text_buffer, 0xff);
                 _f.text_6 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_6);
-                strcat((int)DAT_005c8100, (int)&_f.text_25);
+                strcat((int)text_file_buffer, (int)&_f.text_25);
                 DAT_005c948b = 1;
                 _f.local_173c = 1;
             }
@@ -303,17 +294,17 @@ void FUN_004e1190(int format)
             LoadStringA(app_instance, 0x23bc, (int)text_buffer, 0xff);
             _f.format_7 = (int)text_buffer;
             sprintf((int)&_f.text_25, _f.format_7, *(int *)(component_names + _f.other_component * 4));
-            strcat((int)DAT_005c8100, (int)&_f.text_25);
+            strcat((int)text_file_buffer, (int)&_f.text_25);
             DAT_005c948b = 1;
         }
         else {
             if (_f.roll > 5 && _f.roll < 0xc) {
                 for (_f.component = _f.local_1398; _f.component < _f.local_4; _f.component++) {
-                    part_name(player_team, DAT_00680404, _f.component, 0, (int)&_f.other_part);
+                    part_name(player_team, reported_car, _f.component, 0, (int)&_f.other_part);
                     for (_f.part = *(char *)(newest_legal_part + _f.component) - 1; _f.part >= 0; _f.part--) {
                         _f.local_1740 = ((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.part]))[_f.component][0];
                         if (_f.local_1740 != 0x10 && (_f.local_1740 + 0) > _f.other_part && *(char *)(newest_legal_part + _f.component) >= _f.local_1740) {
-                            _f.name = part_name(player_team, DAT_00680404, _f.component, _f.local_1740, (int)&_f.other_part);
+                            _f.name = part_name(player_team, reported_car, _f.component, _f.local_1740, (int)&_f.other_part);
                             _f.local_8 = *(int *)(component_names + _f.component * 4);
                             _f.part = 0;
                         }
@@ -323,15 +314,15 @@ void FUN_004e1190(int format)
                     LoadStringA(app_instance, 0x22bc, (int)text_buffer, 0xff);
                     _f.format_6 = (int)text_buffer;
                     sprintf((int)&_f.text_25, _f.format_6, _f.local_8, _f.name);
-                    strcat((int)DAT_005c8100, (int)&_f.text_25);
+                    strcat((int)text_file_buffer, (int)&_f.text_25);
                     DAT_005c948b = 1;
                 }
             }
         }
-        if (DAT_005c948a == 0 && DAT_005c948b == 0) {
+        if (setup_error_found == 0 && DAT_005c948b == 0) {
             LoadStringA(app_instance, 0x22bb, (int)text_buffer, 0xff);
             _f.text_5 = (int)text_buffer;
-            strcat((int)DAT_005c8100, _f.text_5);
+            strcat((int)text_file_buffer, _f.text_5);
         }
         if (rand() * 0x19 / 0x7fff < 1) {
             DAT_0071a7ec = 0;
@@ -348,7 +339,7 @@ void FUN_004e1190(int format)
                     LoadStringA(app_instance, 0x22bd, (int)text_buffer, 0xff);
                     _f.format_5 = (int)text_buffer;
                     sprintf((int)&_f.text_25, _f.format_5, *(int *)(sponsor_names + _f.component * 4));
-                    strcpy((int)DAT_005c8100, (int)&_f.text_25);
+                    strcpy((int)text_file_buffer, (int)&_f.text_25);
                     break;
                 }
             }
@@ -357,7 +348,7 @@ void FUN_004e1190(int format)
                     LoadStringA(app_instance, 0x22be, (int)text_buffer, 0xff);
                     _f.format_4 = (int)text_buffer;
                     sprintf((int)&_f.text_25, _f.format_4, *(int *)(sponsor_names + _f.component * 4));
-                    strcpy((int)DAT_005c8100, (int)&_f.text_25);
+                    strcpy((int)text_file_buffer, (int)&_f.text_25);
                     break;
                 }
             }
@@ -366,7 +357,7 @@ void FUN_004e1190(int format)
             if ((unsigned int)teams[player_team].cash < 0xf4240) {
                 LoadStringA(app_instance, 0x22bf, (int)text_buffer, 0xff);
                 _f.text_4 = (int)text_buffer;
-                strcpy((int)DAT_005c8100, _f.text_4);
+                strcpy((int)text_file_buffer, _f.text_4);
             }
             else {
                 for (_f.i = 0; _f.i < 0x1a; _f.i++) {
@@ -378,13 +369,13 @@ void FUN_004e1190(int format)
                     LoadStringA(app_instance, 0x22c0, (int)text_buffer, 0xff);
                     _f.format_3 = (int)text_buffer;
                     sprintf((int)&_f.text_25, _f.format_3, trim_name(*(int *)(sponsor_names + _f.local_18c4 * 4), (int)&_f.trimmed));
-                    strcpy((int)DAT_005c8100, (int)&_f.text_25);
+                    strcpy((int)text_file_buffer, (int)&_f.text_25);
                     return;
                 }
                 else {
                     LoadStringA(app_instance, 0x22c1, (int)text_buffer, 0xff);
                     _f.text_3 = (int)text_buffer;
-                    strcpy((int)DAT_005c8100, _f.text_3);
+                    strcpy((int)text_file_buffer, _f.text_3);
                     return;
                 }
             }
@@ -399,9 +390,9 @@ void FUN_004e1190(int format)
             if ((1 << _f.component & ((&banned_driver_aids)[0] + 0)) != 0) {
                 _f.roll++;
                 strcat((int)&_f.text_25, *(int *)(research_line_names + _f.component * 4));
-                strcat((int)&_f.text_25, (int)DAT_0071aa7c);
+                strcat((int)&_f.text_25, ", ");
                 if (_f.roll % 3 == 0) {
-                    strcat((int)&_f.text_25, (int)DAT_0071aa80);
+                    strcat((int)&_f.text_25, "~");
                 }
             }
         }
@@ -414,10 +405,10 @@ void FUN_004e1190(int format)
             _f.local_c = teams[player_team].line_progress[_f.j] / 0xa * *(int *)((char *)&_f.local_18b4 + _f.j * 4) + *(int *)((char *)&_f.local_1890 + _f.j * 4);
             if ((unsigned int)teams[player_team].line_done[_f.j].design >= _f.local_c >> 1) {
                 strcat((int)&_f.text_23, *(int *)(research_line_names + _f.j * 4));
-                strcat((int)&_f.text_23, (int)DAT_0071aa84);
+                strcat((int)&_f.text_23, ",");
                 if ((unsigned int)teams[player_team].line_done[_f.j].engineering >= _f.local_c >> 1) {
                     strcat((int)&_f.text_24, *(int *)(research_line_names + _f.j * 4));
-                    strcat((int)&_f.text_24, (int)DAT_0071aa88);
+                    strcat((int)&_f.text_24, ",");
                 }
             }
             if (teams[player_team].line_progress[_f.j] != 0) {

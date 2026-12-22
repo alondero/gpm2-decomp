@@ -11,13 +11,13 @@ extern unsigned int DAT_00638ba8;
 extern short race_team;
 extern unsigned short focus_car;
 extern unsigned int race_buttons_held;
-extern unsigned int DAT_0066d1a8;
+extern unsigned int race_buttons_need_draw;
 extern unsigned short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern short race_seat;
 extern unsigned int DAT_0071b634;
-extern unsigned int _DAT_0066d3b8;
+extern unsigned int race_clock_needs_start;
 int show_race_page(void);
 int change_screen(code *draw, int param_2);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
@@ -55,8 +55,8 @@ void open_race_page(void)
         focus_car = race_team * 3 + race_seat;
         race_view_on = 1;
         change_screen(show_race_page, 1);
-        DAT_0066d1a8 = 0;
+        race_buttons_need_draw = 0;
         race_buttons_held = 0;
-        _DAT_0066d3b8 = 1;
+        race_clock_needs_start = 1;
     }
 }

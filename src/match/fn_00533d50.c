@@ -15,25 +15,24 @@ typedef void *HSZ;
 #undef DdeNameService
 
 extern int connection_window;
-extern unsigned int DAT_005425bc;
+extern unsigned int dde_share_window;
 extern int dde_instance_handle;
-extern unsigned int DAT_005498d8;
-extern int DAT_0054b97c;
-extern int DAT_0054ba60;
-extern unsigned char DAT_0054cb10;
+extern unsigned int dde_queue_place;
+extern int network_dde_library;
+extern int packet_topic_name;
+extern unsigned char dde_service_name;
 extern unsigned char computer_name;
-extern int DAT_0054ce80;
+extern int dde_topic_name;
 extern int link_window;
 extern int link_instance;
 extern unsigned char text_buffer;
 extern int app_instance;
-extern unsigned char DAT_0071c800;
-extern unsigned char DAT_0071c8c8;
-extern unsigned int DAT_0071c8cc;
+extern unsigned char dde_is_ready;
+extern unsigned char computer_name_size;
+extern unsigned int dde_connections;
 extern int dde_instance;
-extern unsigned int _DAT_0054cb58;
-extern char s_Grand_Prix_Manager_2_00715030[];
-extern char s_NDDEAPI_DLL_0071c8e8[];
+extern unsigned int dde_queue_length;
+extern char app_title[];
 int __stdcall DdeCreateStringHandleA(int, int, int);
 int __stdcall DdeFreeStringHandle(int, int);
 int __stdcall DdeInitializeA(int, int, int, int);
@@ -54,44 +53,44 @@ unsigned int start_dde(void)
     } s;
 
     set_cursor(0x7f02);
-    DAT_0054b97c = LoadLibraryA(s_NDDEAPI_DLL_0071c8e8);
-    if (DAT_0054b97c == (HMODULE)0x0) {
+    network_dde_library = LoadLibraryA("NDDEAPI.DLL");
+    if (network_dde_library == (HMODULE)0x0) {
         set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e88, &text_buffer, 0xff);
         s.slot0 = &text_buffer;
-        MessageBoxA((HWND)0x0, s.slot0, s_Grand_Prix_Manager_2_00715030, 0);
+        MessageBoxA((HWND)0x0, s.slot0, app_title, 0);
         return 0;
     }
     connection_window = link_window;
-    DAT_005425bc = connection_window;
+    dde_share_window = connection_window;
     dde_instance_handle = link_instance;
-    DAT_0071c8cc = 0;
-    _DAT_0054cb58 = 0;
-    DAT_005498d8 = _DAT_0054cb58;
-    DAT_0071c800 = 1;
+    dde_connections = 0;
+    dde_queue_length = 0;
+    dde_queue_place = dde_queue_length;
+    dde_is_ready = 1;
     clear_machine_names();
-    LoadStringA(dde_instance_handle, 0x3b55, &DAT_0054cb10, 0x40);
-    LoadStringA(dde_instance_handle, 0x3b56, &DAT_0054ce80, 0xff);
-    LoadStringA(dde_instance_handle, 0x3b57, &DAT_0054ba60, 0xff);
-    if (share_dde_name(DAT_005425bc, &DAT_0054cb10, s_Grand_Prix_Manager_2_00715030, &DAT_0054ce80) == 0) {
+    LoadStringA(dde_instance_handle, 0x3b55, &dde_service_name, 0x40);
+    LoadStringA(dde_instance_handle, 0x3b56, &dde_topic_name, 0xff);
+    LoadStringA(dde_instance_handle, 0x3b57, &packet_topic_name, 0xff);
+    if (share_dde_name(dde_share_window, &dde_service_name, app_title, &dde_topic_name) == 0) {
         set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e89, &text_buffer, 0xff);
         s.slot1 = &text_buffer;
-        MessageBoxA(DAT_005425bc, s.slot1, s_Grand_Prix_Manager_2_00715030, 0x10);
+        MessageBoxA(dde_share_window, s.slot1, app_title, 0x10);
         return 0;
     }
     if (DdeInitializeA(&dde_instance, (void *)dde_callback, 0x9000, 0) != 0) {
         set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e8a, &text_buffer, 0xff);
         s.slot2 = &text_buffer;
-        MessageBoxA(DAT_005425bc, s.slot2, s_Grand_Prix_Manager_2_00715030, 0x10);
+        MessageBoxA(dde_share_window, s.slot2, app_title, 0x10);
         return 0;
     }
     create_dde_strings(dde_instance);
-    s.hsz1 = DdeCreateStringHandleA(dde_instance, s_Grand_Prix_Manager_2_00715030, 0);
+    s.hsz1 = DdeCreateStringHandleA(dde_instance, app_title, 0);
     DdeNameService(dde_instance, s.hsz1, (HSZ)0x0, 1);
     DdeFreeStringHandle(dde_instance, s.hsz1);
-    GetComputerNameA(&computer_name, (LPDWORD)&DAT_0071c8c8);
+    GetComputerNameA(&computer_name, (LPDWORD)&computer_name_size);
     set_cursor(0x7f00);
     return 1;
 }

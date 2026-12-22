@@ -12,7 +12,6 @@ extern short minimum_weight;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern char s________00717960[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int chassis_parts_score(int team, int seat);
@@ -38,7 +37,7 @@ void draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw)
     draw_text(the_text, x + 5, y + 0x19, 0);
     text_colour = 0xb;
     if (page_context == 6) {
-        sprintf(this_text, s________00717960);
+        sprintf(this_text, "------");
     }
     else {
         LoadStringA(app_instance, 0x385, &text_buffer, 0xff);

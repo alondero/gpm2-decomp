@@ -1,13 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f9850.
 
+extern int unused_0;
 extern int debug_kinds;
-extern int DAT_0058aa24;
-extern int DAT_0058aa34;
+extern int debug_filter;
+extern int debug_list;
 extern int debug_window;
-extern char DAT_0071b580[];
-extern char DAT_0071b584[];
-extern char DAT_0071b588[];
 extern int debug_kind_name();
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 extern int sprintf();
@@ -33,20 +31,20 @@ void write_debug_line(int kind, int param_2, int text, int param_4, int text_2, 
     text_8 = (int)the_lparam;
     if ((kind & debug_kinds) != 0 && debug_window != 0) {
         *(char *)(text_8) = 0;
-        if ((DAT_0058aa24 & 1) != 0) {
+        if ((debug_filter & 1) != 0) {
             strcat(text_8, debug_kind_name(kind));
         }
-        if ((DAT_0058aa24 & 4) != 0) {
+        if ((debug_filter & 4) != 0) {
             strcat(text_8, text);
         }
-        if ((DAT_0058aa24 & 8) != 0) {
+        if ((debug_filter & 8) != 0) {
             sprintf(strchr(text_8, 0), "(%d)", param_4);
         }
         strcat(text_8, " : ");
-        if ((DAT_0058aa24 & 2) != 0) {
+        if ((debug_filter & 2) != 0) {
             sprintf(strchr(text_8, 0), "(%s)     ", param_2);
         }
-        if ((DAT_0058aa24 & 0x10) != 0) {
+        if ((debug_filter & 0x10) != 0) {
             strncpy(text_4, (int)the_lparam, 0xc7);
             strncpy(text_4, text_2, 0xc7);
             local_dc = (int)&param_6;
@@ -59,17 +57,17 @@ void write_debug_line(int kind, int param_2, int text, int param_4, int text_2, 
                 text_4++;
                 if (the_letter == 0x63) {
                     local_dc += 4;
-                    sprintf(strchr(text_8, 0), (int)DAT_0071b580, *(char *)(local_dc - 4));
+                    sprintf(strchr(text_8, 0), "%c", *(char *)(local_dc - 4));
                 }
                 else {
                     if (the_letter == 0x64) {
                         local_dc += 4;
-                        sprintf(strchr(text_8, 0), (int)DAT_0071b584, *(int *)(local_dc - 4));
+                        sprintf(strchr(text_8, 0), "%d", *(int *)(local_dc - 4));
                     }
                     else {
                         if (the_letter == 0x6c && *(char *)(text_4) == 0x64) {
                             local_dc += 4;
-                            sprintf(strchr(text_8, 0), (int)DAT_0071b588, *(int *)(local_dc - 4));
+                            sprintf(strchr(text_8, 0), "%ld", *(int *)(local_dc - 4));
                             text_4++;
                         }
                         else {
@@ -90,12 +88,12 @@ void write_debug_line(int kind, int param_2, int text, int param_4, int text_2, 
             }
             strcat(text_8, text_4);
         }
-        SendMessageA(DAT_0058aa34, 0x181, -1, (int)the_lparam);
-        the_wparam = SendMessageA(DAT_0058aa34, 0x18b, 0, 0);
+        SendMessageA(debug_list, 0x181, -1, (int)the_lparam);
+        the_wparam = SendMessageA(debug_list, 0x18b, 0, 0);
         the_wparam--;
-        SendMessageA(DAT_0058aa34, 0x186, the_wparam, 0);
+        SendMessageA(debug_list, 0x186, the_wparam, 0);
         if (the_wparam > 0xc8) {
-            SendMessageA(DAT_0058aa34, 0x182, 0, 0);
+            SendMessageA(debug_list, 0x182, 0, 0);
         }
     }
 }

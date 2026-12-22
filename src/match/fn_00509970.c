@@ -5,10 +5,10 @@ extern unsigned char packet_buffer[];
 extern int packet_count;
 extern int link_app;
 extern int network_mode;
-extern int DAT_0071b974;
-extern char DAT_0071b988;
-extern char DAT_0071b98c;
-extern char DAT_0071b990;
+extern int serial_transfer_wanted;
+extern char packet_is_being_sent;
+extern char serial_link_is_busy;
+extern char file_send_requested;
 extern unsigned char DAT_0071b9e8;
 void read_serial_link();
 void watch_serial_link();
@@ -20,13 +20,13 @@ void poll_serial_link(void)
     int rr;
 
     oo = *(int *)(link_app + 0x866);
-    if (DAT_0071b988 != 0 || oo == 0) {
+    if (packet_is_being_sent != 0 || oo == 0) {
         return;
     }
     if (DAT_0071b9e8 != 0) {
         return;
     }
-    if (DAT_0071b990 > 0 && (packet_count == 0 || DAT_0071b974 != 0)) {
+    if (file_send_requested > 0 && (packet_count == 0 || serial_transfer_wanted != 0)) {
     } else {
     }
     if (network_mode == 0x63 || network_mode == 1) {
@@ -34,7 +34,7 @@ void poll_serial_link(void)
     } else {
         ff = 0;
     }
-    if (ff == 0 || DAT_0071b98c == 1) {
+    if (ff == 0 || serial_link_is_busy == 1) {
         return;
     }
     DAT_0071b9e8 = 1;

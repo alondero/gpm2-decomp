@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044ac00.
 
-extern int DAT_00697444;
+extern int toolbar_menu_control;
 extern int panel_draw;
 extern char ui_mode;
 int close_panel(unsigned char flags);
@@ -12,6 +12,6 @@ void close_toolbar_menu(void)
 {
     if ((ui_mode == '\n') && (panel_draw == draw_toolbar_menu_panel)) {
         close_panel(0);
-        draw_toolbar_button(DAT_00697444, 2);
+        draw_toolbar_button(toolbar_menu_control, 2);
     }
 }

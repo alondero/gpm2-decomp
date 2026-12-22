@@ -13,8 +13,6 @@ extern short player_team;
 extern int graphics_buffer;
 extern int app_instance;
 extern int control_count;
-extern char DAT_00719a00;
-extern char s_resulcar_edy_007199f0[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -39,11 +37,11 @@ void show_buy_parts_page(void)
     the_dead14 = 0;
     g = 0x8f;
     this_flag = 0;
-    load_file_block(s_resulcar_edy_007199f0, graphics_buffer, 0xf00,
+    load_file_block("resulcar.edy", graphics_buffer, 0xf00,
         teams[player_team].livery);
     page_choice_1 = 0;
     open_page(draw_buy_parts_page, buy_parts_page_action, no_key_action);
-    add_control(1, &DAT_00719a00, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(1, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     if (engines[(unsigned int)teams[player_team].engine].price == 0) {
         this_flag = 1;
     }

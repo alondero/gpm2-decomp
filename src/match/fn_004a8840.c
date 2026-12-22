@@ -6,11 +6,11 @@
 #include <windows.h>
 #undef atoi
 
-extern unsigned short DAT_0066d262;
+extern unsigned short grid_from_file;
 extern unsigned char file_name_buffer;
 extern unsigned short track_number;
-extern unsigned short _DAT_006514ce;
-extern unsigned short _DAT_0066d3cc;
+extern unsigned short car_speeds_shown;
+extern unsigned short default_car_data;
 int fit_test_best_car(void);
 int fit_test_worst_car(void);
 int atoi();
@@ -35,9 +35,9 @@ unsigned int __stdcall test_track_dialog(HWND handle, short param_2, short param
             control = GetDlgItem(handle, 1000);
             SendMessageA(control, 0xd, 0x28, (int)&file_name_buffer);
             track_number = (unsigned short)atoi(&file_name_buffer);
-            _DAT_0066d3cc = (short)IsDlgButtonChecked(handle, 0x3f0);
-            DAT_0066d262 = (short)IsDlgButtonChecked(handle, 0x3f1);
-            _DAT_006514ce = (short)IsDlgButtonChecked(handle, 0x3f2);
+            default_car_data = (short)IsDlgButtonChecked(handle, 0x3f0);
+            grid_from_file = (short)IsDlgButtonChecked(handle, 0x3f1);
+            car_speeds_shown = (short)IsDlgButtonChecked(handle, 0x3f2);
             if (IsDlgButtonChecked(handle, 0x3eb) != 0) {
                 fit_test_best_car();
             }

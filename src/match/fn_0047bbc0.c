@@ -4,6 +4,7 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
 extern unsigned char races_in_season;
 extern short race_index;
 extern char text_buffer[];
@@ -11,7 +12,6 @@ extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern short currency_choice;
-extern char DAT_00718688[];
 extern int draw_number();
 extern int draw_grouped_number();
 extern int draw_text();
@@ -136,7 +136,7 @@ void draw_sponsorship_revenue_panel(void)
     text_colour = 0xdc;
     currency_name(currency_choice, (int)text_j);
     if (local_4c_a == 1) {
-        sprintf((int)text_9, (int)DAT_00718688, (int)text_j);
+        sprintf((int)text_9, "%s", (int)text_j);
     }
     else {
         LoadStringA(app_instance, 0x18bd, (int)text_buffer, 0xff);

@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508950.
 
-extern char DAT_0053e890[];
+extern char app_title[];
+extern char incoming_packet[];
 extern char DAT_0053e891;
 extern char DAT_0053e892;
 extern char DAT_0053e893;
 extern char DAT_0053e894;
-extern char DAT_0053e895[];
+extern char incoming_packet_data[];
 extern char packet_buffer[];
 extern unsigned char DAT_00542311;
 extern unsigned char DAT_00542312;
@@ -145,7 +146,7 @@ LAB_005089ce:
             _f.local_c <<= 8;
             _f.local_4 &= 0xff;
             _f.local_c += _f.local_4;
-            *(char *)DAT_0053e890 = _f.size + 5;
+            *(char *)incoming_packet = _f.size + 5;
             DAT_0053e891 = 0;
             DAT_0053e892 = 0;
             DAT_0053e893 = (char)_f.local_8;
@@ -157,9 +158,9 @@ LAB_005089ce:
             }
             else {
                 for (_f.i = 0; _f.i < _f.size; _f.i++) {
-                    *(char *)(DAT_0053e895 + _f.i) = *(char *)(packet_buffer + _f.i);
+                    *(char *)(incoming_packet_data + _f.i) = *(char *)(packet_buffer + _f.i);
                 }
-                _f.local_38 = FUN_0053a1d0(_f.size + 5, 0, (int)DAT_0053e890) & 0xffff;
+                _f.local_38 = FUN_0053a1d0(_f.size + 5, 0, (int)incoming_packet) & 0xffff;
                 if (_f.local_c != _f.local_38) {
                     *(char *)DAT_0056c820 = 0xa1;
                     FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
@@ -190,7 +191,7 @@ LAB_005089ce:
                                 close_notice();
                                 LoadStringA(app_instance, 0x3b63, (int)text_buffer, 0xff);
                                 _f.text = (int)text_buffer;
-                                show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
+                                show_message(main_window, _f.text, app_title, 0);
                                 link_is_blocked = 1;
                                 set_baton_times(0x64, 0x64);
                                 if (*(int *)network_player != 0) {
@@ -219,7 +220,7 @@ LAB_005089ce:
                         receive_file_over_serial();
                         return;
                     case 2:
-                        link_event((int)(DAT_0053e890 + 5), (int)(DAT_0053e890 + 0x17));
+                        link_event((int)(incoming_packet + 5), (int)(incoming_packet + 0x17));
                         return;
                     case 3:
                         if (_f.local_8 == 0x63) {
@@ -228,7 +229,7 @@ LAB_005089ce:
                         }
                         else {
                             log_network_text("In M_SPLIT_MESSAGE");
-                            memcpy((int)(DAT_0055dc40 + _f.local_8 * 0x78), (int)(DAT_0053e890 + 5), 0x78);
+                            memcpy((int)(DAT_0055dc40 + _f.local_8 * 0x78), (int)(incoming_packet + 5), 0x78);
                         }
                         return;
                     case 5:
@@ -236,9 +237,9 @@ LAB_005089ce:
                         if (_f.size > 0x78) {
                             _f.size = 0x78;
                         }
-                        _f.local_26 = *(unsigned char *)DAT_0053e895;
+                        _f.local_26 = *(unsigned char *)incoming_packet_data;
                         _f.local_22 = _f.size - 1;
-                        (*(int (*)())link_packet_handler)((int)_f.local_28, (int)(DAT_0053e890 + 6));
+                        (*(int (*)())link_packet_handler)((int)_f.local_28, (int)(incoming_packet + 6));
                         return;
                     }
                 }

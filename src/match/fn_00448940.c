@@ -10,9 +10,9 @@ extern char text_colour;
 extern char panel_pictures;
 extern char ui_mode;
 extern int app_instance;
-extern char DAT_00716880;
+extern char drop_down_menu_strings;
 extern unsigned char *country_names;
-extern unsigned char *PTR_s_xxxxx_00715fc0;
+extern unsigned char *short_rating_bars;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 
@@ -48,12 +48,12 @@ void draw_drop_down_button(int control, int param_2)
     i += 0x20;
     draw_shadowed_picture(0xe, i, j, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
-    the_string_id = *(int *)(&DAT_00716880 + the_control_value * 4) + param_2;
+    the_string_id = *(int *)(&drop_down_menu_strings + the_control_value * 4) + param_2;
     if (the_control_value == 0xf) {
         draw_text((&country_names)[param_2], x_9 + 0x2a, j + 6, 0);
     }
-    else if (*(int *)(&DAT_00716880 + the_control_value * 4) == 0) {
-        draw_text((&PTR_s_xxxxx_00715fc0)[param_2], x_9 + 0x2a, j + 6, 0);
+    else if (*(int *)(&drop_down_menu_strings + the_control_value * 4) == 0) {
+        draw_text((&short_rating_bars)[param_2], x_9 + 0x2a, j + 6, 0);
     }
     else {
         LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);

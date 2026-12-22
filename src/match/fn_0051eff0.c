@@ -11,8 +11,8 @@
 #include "car.h"
 #include "driver.h"
 
-extern unsigned int DAT_0054dfb0;
-extern unsigned int DAT_0054e134;
+extern unsigned int car_is_stalled_on_grid;
+extern unsigned int stalled_grid_car;
 extern unsigned int network_mode;
 extern short grid_slots;
 extern unsigned char car_has_stalled;
@@ -69,8 +69,8 @@ void stall_cars(void)
                     , 0, 0, 0);
             }
             else if (session_type == 4) {
-                DAT_0054dfb0 = 1;
-                DAT_0054e134 = loop_4;
+                car_is_stalled_on_grid = 1;
+                stalled_grid_car = loop_4;
                 (&car_has_stalled)[loop_4] = 1;
                 cars[loop_4].state = 0x13;
                 counter_9 = 0x82;

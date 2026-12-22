@@ -6,7 +6,6 @@
 extern int page_choice_1;
 extern short player_team;
 extern int active_control;
-extern char s_dumgame_pcx_00718890[];
 int load_backdrop(char *name, unsigned int flags);
 int load_internals_page(void);
 int load_externals_page(void);
@@ -14,7 +13,7 @@ int load_driver_aids_page(void);
 
 void FUN_004860d0(void)
 {
-    load_backdrop(s_dumgame_pcx_00718890, 0x104);
+    load_backdrop("dumgame.pcx", 0x104);
     page_choice_1 = (int)(short)player_team;
     switch(page_controls[active_control].value) {
     case 0x20:

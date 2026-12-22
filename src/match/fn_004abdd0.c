@@ -4,9 +4,9 @@
 #include "car.h"
 #include "driver.h"
 
-extern int DAT_0065123c;
-extern char DAT_0066d1cc;
-extern int DAT_0071879c;
+extern int next_commentary_place;
+extern char places_commentary_step;
+extern int last_announced_car;
 extern int wanted_music;
 int car_in_place(int place);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
@@ -17,23 +17,23 @@ void FUN_004abdd0(int car)
     int the_car;
 
     if ((wanted_music == 0) && ((rand() * 7) / 0x7fff == 0)) {
-        if (DAT_0065123c < car) {
-            the_car = car_in_place(DAT_0065123c);
-            if (DAT_0071879c == the_car) {
-                DAT_0071879c = -1;
-                DAT_0065123c = car;
-                DAT_0066d1cc = 2;
+        if (next_commentary_place < car) {
+            the_car = car_in_place(next_commentary_place);
+            if (last_announced_car == the_car) {
+                last_announced_car = -1;
+                next_commentary_place = car;
+                places_commentary_step = 2;
             }
             else {
-                DAT_0071879c = the_car;
-                play_commentary(0x48, 0, 4, DAT_0065123c,
+                last_announced_car = the_car;
+                play_commentary(0x48, 0, 4, next_commentary_place,
                     (int)(char)drivers[cars[the_car].driver].id, 0, 0);
-                DAT_0065123c = DAT_0065123c + 1;
+                next_commentary_place = next_commentary_place + 1;
             }
         }
         else {
-            DAT_0065123c = car;
-            DAT_0066d1cc = 2;
+            next_commentary_place = car;
+            places_commentary_step = 2;
         }
     }
 }

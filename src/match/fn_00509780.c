@@ -9,15 +9,16 @@
 #undef sprintf
 
 extern int unused_0;
-extern unsigned char DAT_0053ecd0;
-extern unsigned char DAT_00541ea8;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern unsigned char stored_packets;
+extern unsigned char outgoing_packet;
 extern char has_baton;
 extern int packet_count;
 extern unsigned char packet_length;
-extern char s_BATON_BACK___message_sent_for_im_0071bdc4[];
-extern char s_Stored_Packets_Sent_0071bdb0[];
-extern char s_packet_bin____d_0071be18[];
-extern char s_packet_bin____d__done__d_0071bdfc[];
 char send_serial_packet(char kind);
 int write_link_packet(unsigned char kind, int size);
 int log_network_text(LPARAM lparam);
@@ -38,11 +39,11 @@ void send_stored_packets(void)
         goto queue_done;
     }
     {
-        log_network_text(s_Stored_Packets_Sent_0071bdb0);
+        log_network_text("Stored Packets Sent");
         packet_index_9 = 0;
         do {
-            out_4 = &DAT_00541ea8;
-            packet_2 = &DAT_0053ecd0 + packet_index_9 * 0x7f;
+            out_4 = &outgoing_packet;
+            packet_2 = &stored_packets + packet_index_9 * 0x7f;
             packet_length = *packet_2;
             tag_4 = packet_2[4];
             for (the_copy_index = 0; the_copy_index < (int)(unsigned int)packet_length; the_copy_index = the_copy_index + 1) {
@@ -53,23 +54,23 @@ void send_stored_packets(void)
             *out_4 = 0;
             if (send_serial_packet(tag_4) == 0) {
                 for (the_copy_index = 0; the_copy_index < packet_count - packet_index_9; the_copy_index = the_copy_index + 1) {
-                    memmove(&DAT_0053ecd0 + the_copy_index * 0x7f, &DAT_0053ecd0 + (packet_index_9 + the_copy_index) * 0x7f, 0x7f);
+                    memmove(&stored_packets + the_copy_index * 0x7f, &stored_packets + (packet_index_9 + the_copy_index) * 0x7f, 0x7f);
                 }
                 if ((packet_count -= packet_index_9) < 0) {
                     packet_count = 0;
                 }
                 if (has_baton == 1) {
                     write_link_packet(1, 0);
-                    log_network_text(s_BATON_BACK___message_sent_for_im_0071bdc4);
+                    log_network_text("BATON BACK - message sent for immediate return of baton");
                 }
-                sprintf(done_text_3, s_packet_bin____d__done__d_0071bdfc, packet_count, packet_index_9);
+                sprintf(done_text_3, "packet bin = %d, done=%d", packet_count, packet_index_9);
                 log_network_text(done_text_3);
                 return;
             }
             packet_index_9 = packet_index_9 + 1;
         } while (packet_index_9 < packet_count);
         packet_count = 0;
-        sprintf(the_final_text, s_packet_bin____d_0071be18, packet_count);
+        sprintf(the_final_text, "packet bin = %d", packet_count);
         log_network_text(the_final_text);
     }
 queue_done:

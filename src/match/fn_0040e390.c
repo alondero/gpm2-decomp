@@ -3,10 +3,10 @@
 
 extern unsigned int current_music;
 extern unsigned char sound_is_playing;
-extern unsigned char DAT_0061b250;
+extern unsigned char effect_repeats;
 extern unsigned char restart_sound;
 extern unsigned short game_options;
-extern int DAT_006ba640;
+extern int sound_options_return;
 extern unsigned int panel_control;
 int draw_panel_control(int control, unsigned char flags);
 int close_panel(unsigned char flags);
@@ -24,7 +24,7 @@ void sound_options_panel_action(void)
     case 0:
         current_music = 0;
         if ((game_options & 1) != 0) {
-            if (DAT_006ba640 != 0) {
+            if (sound_options_return != 0) {
                 follow_music_options();
             }
             else {
@@ -34,7 +34,7 @@ void sound_options_panel_action(void)
         else {
             current_music = 0xffffffff;
             (*(unsigned char *)((char *)&sound_is_playing + 0)) = 1;
-            (*(unsigned char *)((char *)&DAT_0061b250 + 0)) = 0;
+            (*(unsigned char *)((char *)&effect_repeats + 0)) = 0;
             (*(unsigned char *)((char *)&restart_sound + 0)) = 0;
             stop_wave();
         }

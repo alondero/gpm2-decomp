@@ -7,20 +7,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_0;
 extern char next_session[];
 extern int prefers_two_cars_page;
 extern int network_player;
@@ -36,11 +22,11 @@ extern int race_clock_stopped;
 extern short focus_car;
 extern short page_context;
 extern short leader_lap;
-extern unsigned char DAT_0064604e;
+extern unsigned char race_button_set;
 extern unsigned char race_speed;
 extern short helicopter_view_on;
 extern short car_count;
-extern int DAT_0066d3b8;
+extern int race_clock_needs_start;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char session_started;
@@ -60,7 +46,6 @@ extern int panel_flags;
 extern int panel_control;
 extern int active_control;
 extern short track_number;
-extern char DAT_00718868[];
 extern int save_file();
 extern int show_message();
 extern int follow_music_options();
@@ -155,9 +140,9 @@ void race_page_action(void)
     }
     switch (_f.control_value_3) {
     case 0x46:
-        DAT_0064604e++;
-        if (DAT_0064604e == 3) {
-            DAT_0064604e = 0;
+        race_button_set++;
+        if (race_button_set == 3) {
+            race_button_set = 0;
         }
         FUN_00481810(1);
         break;
@@ -214,7 +199,7 @@ void race_page_action(void)
         store_window(0, main_window);
         update_race_panel(0xffff, 1);
         refresh_windows();
-        draw_race_message((int)DAT_00718868);
+        draw_race_message("");
         if ((race_flags & 0x100) == 0 && session_type == 5) {
             draw_cars_on_track(0, 1);
         }
@@ -281,7 +266,7 @@ void race_page_action(void)
     case 0x1d:
         if ((race_flags & 0x100) != 0) {
             stop_race_clock();
-            DAT_0066d3b8 = 1;
+            race_clock_needs_start = 1;
             race_clock_stopped = 0;
             pause_music();
             sound_is_playing = 1;

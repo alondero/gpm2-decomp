@@ -7,9 +7,9 @@ extern unsigned short game_options;
 extern char text_buffer[];
 extern int app_instance;
 extern int advice_seen;
-extern int DAT_00716126;
-extern int DAT_0071612a;
-extern int DAT_0071612e;
+extern int advice_seen_2;
+extern int advice_seen_3;
+extern int advice_seen_4;
 extern int open_panel();
 extern int add_panel_control();
 extern int show_panel();
@@ -29,9 +29,9 @@ void show_advice_options_panel(void)
     else {
         game_options = game_options | 8;
         advice_seen = 0;
-        DAT_00716126 = 0;
-        DAT_0071612a = 0;
-        DAT_0071612e = 0;
+        advice_seen_2 = 0;
+        advice_seen_3 = 0;
+        advice_seen_4 = 0;
     }
     return;
     disable_race_menus();

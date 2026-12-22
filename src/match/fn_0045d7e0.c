@@ -9,14 +9,14 @@
 
 extern char wind_tunnel_step[];
 extern int network_mode;
-extern char DAT_00680600[];
-extern char DAT_00680602[];
-extern short DAT_00681192;
-extern char DAT_006907de[];
-extern unsigned char DAT_006909d8;
-extern char DAT_006909d9;
+extern char tunnel_points[];
+extern char tunnel_points_y[];
+extern short tunnel_last_point;
+extern char tunnel_point_count[];
+extern unsigned char tunnel_opened_from_setup;
+extern char wind_tunnel_ticks;
 extern int wind_tunnel_state;
-extern unsigned short DAT_006909e4;
+extern unsigned short tunnel_point;
 extern unsigned char DAT_006909e6;
 extern int page_event;
 extern int page_choice_1;
@@ -37,7 +37,6 @@ extern double DAT_007140a8;
 extern int panel_control;
 extern int panel_event;
 extern int active_control;
-extern char DAT_007179e8[];
 extern int start_page_timer();
 extern int restart_timers();
 extern int stop_page_timer();
@@ -98,7 +97,7 @@ void wind_tunnel_page_action(void)
         if (DAT_006909e6 != 0 && teams[player_team].facility_state[3] != 2) {
             book_payment(player_team, 0x15, 0xc350);
         }
-        if (DAT_006909d8 == 0) {
+        if (tunnel_opened_from_setup == 0) {
             show_externals_page();
         }
         else {
@@ -150,9 +149,9 @@ void wind_tunnel_page_action(void)
                 corner_speeds[player_team][page_choice_2].speed[0] = straight_speeds[player_team][page_choice_2].speed[0] - 0xa;
             }
             wind_tunnel_state = 1;
-            DAT_006909e4 = 0;
-            DAT_00681192 = 0x18;
-            DAT_006909d9 = 0;
+            tunnel_point = 0;
+            tunnel_last_point = 0x18;
+            wind_tunnel_ticks = 0;
             start_page_timer((int)wind_tunnel_step, 0xa);
         }
         break;
@@ -162,15 +161,15 @@ void wind_tunnel_page_action(void)
         show_page(0);
         break;
     case 6:
-        *(short *)(DAT_00680600 + DAT_006909e4 * 4) = mouse_x;
-        *(short *)(DAT_00680602 + DAT_006909e4 * 4) = mouse_y;
-        DAT_006909e4++;
-        *(short *)DAT_006907de = (short)DAT_006909e4;
+        *(short *)(tunnel_points + tunnel_point * 4) = mouse_x;
+        *(short *)(tunnel_points_y + tunnel_point * 4) = mouse_y;
+        tunnel_point++;
+        *(short *)tunnel_point_count = (short)tunnel_point;
         break;
     case 7:
-        _f.file = _lcreat((int)DAT_007179e8, 0);
-        _lwrite(_f.file, (int)DAT_006907de, 2);
-        _lwrite(_f.file, (int)DAT_00680600, 0x960);
+        _f.file = _lcreat("tunnel1.wtd", 0);
+        _lwrite(_f.file, (int)tunnel_point_count, 2);
+        _lwrite(_f.file, (int)tunnel_points, 0x960);
         _lclose(_f.file);
         break;
     default:

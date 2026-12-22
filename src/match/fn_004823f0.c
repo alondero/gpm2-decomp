@@ -8,8 +8,8 @@
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned int race_buttons_held;
-extern unsigned char DAT_00651b80;
-extern unsigned int DAT_0066d1a8;
+extern unsigned char race_button_pictures;
+extern unsigned int race_buttons_need_draw;
 extern short race_view_on;
 extern unsigned short race_flags;
 extern unsigned char DAT_00692fac[];
@@ -28,7 +28,7 @@ void draw_race_buttons(unsigned int param_1, int redraw)
         goto LAB_0048242e;
     }
     if (race_buttons_held != 0) {
-        DAT_0066d1a8 = 1;
+        race_buttons_need_draw = 1;
         return;
     }
 LAB_0048242e:
@@ -39,7 +39,7 @@ LAB_0048242e:
             this_sprite = this_sprite - 1;
         }
         draw_shadowed_picture(this_sprite, page_controls[the_index].left,
-            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
+            page_controls[the_index].top, 0x1e, 0x1c, &race_button_pictures);
         if (redraw != 0) {
             show_area(page_controls[the_index].left,
                 page_controls[the_index].top, 0x1e, 0x1c);
@@ -53,7 +53,7 @@ NEXT0:
             this_sprite = this_sprite - 1;
         }
         draw_shadowed_picture(this_sprite, page_controls[the_index].left,
-            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
+            page_controls[the_index].top, 0x1e, 0x1c, &race_button_pictures);
         if (redraw != 0) {
             show_area(page_controls[the_index].left,
                 page_controls[the_index].top, 0x1e, 0x1c);
@@ -67,7 +67,7 @@ NEXT1:
             this_sprite = this_sprite - 1;
         }
         draw_shadowed_picture(this_sprite, page_controls[the_index].left,
-            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
+            page_controls[the_index].top, 0x1e, 0x1c, &race_button_pictures);
         if (redraw != 0) {
             show_area(page_controls[the_index].left,
                 page_controls[the_index].top, 0x1e, 0x1c);
@@ -81,7 +81,7 @@ NEXT2:
             this_sprite = this_sprite - 1;
         }
         draw_shadowed_picture(this_sprite, page_controls[the_index].left,
-            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
+            page_controls[the_index].top, 0x1e, 0x1c, &race_button_pictures);
         if (redraw != 0) {
             show_area(page_controls[the_index].left,
                 page_controls[the_index].top, 0x1e, 0x1c);
@@ -95,7 +95,7 @@ NEXT3:
             this_sprite = this_sprite - 1;
         }
         draw_shadowed_picture(this_sprite, page_controls[the_index].left,
-            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
+            page_controls[the_index].top, 0x1e, 0x1c, &race_button_pictures);
         if (redraw != 0) {
             show_area(page_controls[the_index].left,
                 page_controls[the_index].top, 0x1e, 0x1c);
@@ -109,11 +109,11 @@ NEXT4:
         if (the_index != -1) {
             if ((race_flags & 0x100) != 0) {
                 draw_shadowed_picture(0x25, page_controls[the_index].left,
-                    page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
+                    page_controls[the_index].top, 0x1e, 0x1c, &race_button_pictures);
             }
             else {
                 draw_shadowed_picture(0x24, page_controls[the_index].left,
-                    page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
+                    page_controls[the_index].top, 0x1e, 0x1c, &race_button_pictures);
             }
             if (redraw != 0) {
                 show_area(page_controls[the_index].left,

@@ -3,7 +3,7 @@
 
 #include "chassis.h"
 
-extern unsigned char DAT_00680420;
+extern unsigned char slider_pictures;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -14,7 +14,7 @@ void draw_centre_of_gravity(int redraw)
 {
     restore_area(0xf, 0x65, 200, 0xc);
     draw_picture(0, (int)chassis[page_choice_1][page_choice_2].centre_of_gravity, 0x65,
-        0x14, 0xc, &DAT_00680420);
+        0x14, 0xc, &slider_pictures);
     if (redraw != 0) {
         show_area(0xf, 0x65, 200, 0xd);
     }

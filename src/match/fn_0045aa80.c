@@ -8,15 +8,15 @@
 #include "team.h"
 
 extern int unused_0;
-extern int DAT_006909e0;
+extern int unused_1;
+extern int unused_2;
+extern int marked_part;
 extern int page_choice_3;
 extern char newest_legal_part;
-extern char DAT_0069f16c;
 extern char tick_cross_pictures;
 extern short player_team;
 extern int graphics_buffer;
-extern int DAT_007176c8[];
-extern char s_part_part_d_edy_00717988[];
+extern int part_shelf_y[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -67,14 +67,14 @@ void FUN_0045aa80(unsigned int param_1)
     local_f8[0xd] = 6;
     local_f8[0xe] = 6;
     local_f8[0xf] = 6;
-    the_cache = DAT_006909e0;
-    sprintf((char *)(local_1 + 0x10), s_part_part_d_edy_00717988, page_choice_3);
+    the_cache = marked_part;
+    sprintf((char *)(local_1 + 0x10), "part\\part%d.edy", page_choice_3);
     local_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + param_1) | 0];
     if ((int)param_1 >= 0x10) {
     }
     else {
         load_file_block(local_1 + 0x10, graphics_buffer, 0x14a0, local_2);
-        if (DAT_006909e0 == param_1) {
+        if (marked_part == param_1) {
             local_4 = 0xb;
             shade_2 = 0;
         }
@@ -82,7 +82,7 @@ void FUN_0045aa80(unsigned int param_1)
             local_4 = 10;
             shade_2 = 0x700;
         }
-        k = (*(&DAT_007176c8[0] + ((int)param_1 >> 2)) | 0) + (unsigned int)local_f8[param_1];
+        k = (*(&part_shelf_y[0] + ((int)param_1 >> 2)) | 0) + (unsigned int)local_f8[param_1];
         j = (unsigned int)local_1[param_1] + (param_1 & 3) * 0x45 + 0xb6;
         draw_see_through_picture(0, j, k, 0x3c, 0x2c, graphics_buffer, shade_2);
         draw_bevel(j, k, j + 0x3c, k + 0x2c, local_4, local_4, 0);

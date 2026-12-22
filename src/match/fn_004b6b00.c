@@ -2,8 +2,6 @@
 // Oracle function at virtual address 0x004b6b00.
 
 extern unsigned char commentary_text;
-extern char s__wav__007195c8[];
-extern char s_fspin_007195c0[];
 int _itoa();
 int strcat();
 int strcpy();
@@ -13,10 +11,10 @@ void add_fspin_sound(int number_2, char append)
     char the_number[12];
     char the_text[20];
 
-    strcpy(the_text, s_fspin_007195c0);
+    strcpy(the_text, "fspin");
     _itoa(number_2, the_number, 10);
     strcat(the_text, the_number);
-    strcat(the_text, s__wav__007195c8);
+    strcat(the_text, ".wav!");
     if (append == 0) {
         strcpy(&commentary_text, the_text);
     }

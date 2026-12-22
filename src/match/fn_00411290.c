@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00411290.
 
-extern short DAT_007161fa[];
+extern short past_driver_points[];
 
 int winning_driver_points(int place)
 {
-    return DAT_007161fa[place];
+    return past_driver_points[place];
 }

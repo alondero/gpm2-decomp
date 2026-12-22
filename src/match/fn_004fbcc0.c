@@ -15,11 +15,6 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern int testing_car;
 extern int test_seat;
 extern short ticks_between_cars;
@@ -34,7 +29,6 @@ extern int app_instance;
 extern int window_handle;
 extern int control_count;
 extern int current_window;
-extern char DAT_0071b628;
 extern unsigned char *component_names;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int draw_control(int control, unsigned int flags);
@@ -120,7 +114,7 @@ void start_test_run(void)
             }
         }
     }
-    sprintf(&page_text + 0x1c2, &DAT_0071b628, this_durability);
+    sprintf(&page_text + 0x1c2, "%d", this_durability);
     draw_control(9, 0);
     set_cursor(0x7f02);
     for (e = 0; control_count > e; e = e + 1) {

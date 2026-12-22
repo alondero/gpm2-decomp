@@ -14,8 +14,6 @@ extern unsigned short banned_driver_aids;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_00719900[];
-extern char DAT_00719904[];
 extern char DAT_0071d30c[];
 extern char research_line_names[];
 extern int draw_text();
@@ -150,13 +148,13 @@ void draw_fia_notice_page(void)
         if (_f.local_cc != 0 && _f.local_ec != 0 && _f.amount != 0) {
             LoadStringA(app_instance, 0x1b2e, (int)text_buffer, 0xff);
             _f.format_8 = (int)text_buffer;
-            sprintf((int)_f.trimmed, _f.format_8, prefixed_money_text((int)DAT_00719900, _f.amount));
+            sprintf((int)_f.trimmed, _f.format_8, prefixed_money_text("", _f.amount));
         }
         else {
             if (_f.local_ec != 0 && _f.amount != 0) {
                 LoadStringA(app_instance, 0x1b2d, (int)text_buffer, 0xff);
                 _f.format_7 = (int)text_buffer;
-                sprintf((int)_f.trimmed, _f.format_7, prefixed_money_text((int)DAT_00719904, _f.amount));
+                sprintf((int)_f.trimmed, _f.format_7, prefixed_money_text("", _f.amount));
             }
             else {
                 if (_f.local_cc != 0) {

@@ -9,9 +9,9 @@
 #undef WinGStretchBlt
 
 extern int movie_dc;
-extern int DAT_005b04b8;
-extern char DAT_005b04bc;
-extern int DAT_005b04c4;
+extern int movie_screen_x;
+extern char movie_flags;
+extern int movie_screen_y;
 extern int movie_width;
 extern int movie_height;
 extern int window_dc;
@@ -25,16 +25,16 @@ void paint_movie(void)
     if (palette != 0) {
         use_palette(movie_dc, palette, 0);
     }
-    if ((DAT_005b04bc & 1) == 1) {
-        WinGStretchBlt(window_dc, DAT_005b04b8, DAT_005b04c4, movie_width * 2, movie_height * 2,
+    if ((movie_flags & 1) == 1) {
+        WinGStretchBlt(window_dc, movie_screen_x, movie_screen_y, movie_width * 2, movie_height * 2,
             movie_dc, 0, 0, movie_width, movie_height);
     }
     else {
-        if ((DAT_005b04bc & 2) == 2) {
+        if ((movie_flags & 2) == 2) {
             WinGStretchBlt(window_dc, 0, 0, 0x280, 0x1cc, movie_dc, 0, 0, movie_width, movie_height);
         }
         else {
-            WinGBitBlt(window_dc, DAT_005b04b8, DAT_005b04c4, movie_width, movie_height, movie_dc, 0, 0);
+            WinGBitBlt(window_dc, movie_screen_x, movie_screen_y, movie_width, movie_height, movie_dc, 0, 0);
         }
     }
 }

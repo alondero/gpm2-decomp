@@ -12,17 +12,6 @@ extern unsigned int mouse_x;
 extern unsigned int mouse_y;
 extern unsigned char ui_mode;
 extern unsigned int control_count;
-extern unsigned char DAT_00719f48;
-extern unsigned char DAT_00719f4c;
-extern unsigned char DAT_00719f50;
-extern unsigned char DAT_00719f54;
-extern unsigned char DAT_00719f60;
-extern unsigned char DAT_00719f64;
-extern unsigned char DAT_00719f68;
-extern unsigned char DAT_00719f6c;
-extern unsigned char DAT_00719f70;
-extern unsigned char DAT_00719f74;
-extern char s_welcome_00719f58[];
 int no_key_action(void);
 int start_page_timer(unsigned int callback, unsigned int rate);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -72,18 +61,18 @@ void show_developer_page(void)
         }
     }
     else if (page_choice_1 == 0xb) {
-        add_text_field(100, 0x8c, 200, 0x9e, 0, 0x14, &DAT_00719f48, 8);
-        add_text_field(100, 0xaa, 200, 0xbc, 0, 0x14, &DAT_00719f4c, 0);
-        add_text_field(100, 200, 200, 0xda, 0, 0x14, &DAT_00719f50, 0);
-        add_text_field(100, 0xe6, 200, 0xf8, 0, 0x14, &DAT_00719f54, 0);
-        strcpy(&page_text + 0x32, s_welcome_00719f58);
-        strcpy(&page_text + 100, &DAT_00719f60);
-        strcpy(&page_text + 150, &DAT_00719f64);
-        strcpy(&page_text + 200, &DAT_00719f68);
+        add_text_field(100, 0x8c, 200, 0x9e, 0, 0x14, "", 8);
+        add_text_field(100, 0xaa, 200, 0xbc, 0, 0x14, "", 0);
+        add_text_field(100, 200, 200, 0xda, 0, 0x14, "", 0);
+        add_text_field(100, 0xe6, 200, 0xf8, 0, 0x14, "", 0);
+        strcpy(&page_text + 0x32, "welcome");
+        strcpy(&page_text + 100, "240");
+        strcpy(&page_text + 150, "120");
+        strcpy(&page_text + 200, "1");
         add_hotspot_key(0, 0x32, 0x104, 100, 0x14, 0x400d);
         add_hotspot_key(0, 0x32, 0x122, 100, 0x14, 0x61);
-        add_text_field(0xa0, 0x122, 200, 0x134, 0, 0x14, &DAT_00719f6c, 0);
-        strcpy(&page_text + (control_count - 1) * 5 * 10, &DAT_00719f70);
+        add_text_field(0xa0, 0x122, 200, 0x134, 0, 0x14, "", 0);
+        strcpy(&page_text + (control_count - 1) * 5 * 10, "10");
     }
     else {
         switch (page_choice_1) {
@@ -106,7 +95,7 @@ void show_developer_page(void)
         page_controls[the_index + 1].key = 0x400d;
         start_page_timer((void *)blink_password_cursor, 3);
     }
-    add_control(0x66, &DAT_00719f74, 0x235, 0x19d, 0, 0x401b, 0, 1, 0);
+    add_control(0x66, "", 0x235, 0x19d, 0, 0x401b, 0, 1, 0);
     add_drag_hotspot(100, 0x20a, 0x182, 0x2c, 0x23);
     add_drag_hotspot(0x65, 0, 0, 0x280, 0x1e0);
     show_page(0);

@@ -7,7 +7,6 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
 extern char draw_two_cars_page[];
 extern short focus_car;
 extern char DAT_00662c80[];
@@ -18,26 +17,13 @@ extern char shown_cars[];
 extern short two_cars_view_on;
 extern short DAT_0067d9d8;
 extern char DAT_0067d9da[];
-extern char DAT_00680420[];
+extern char slider_pictures[];
 extern int page_draw;
 extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern char ui_mode;
 extern int app_instance;
-extern char DAT_0071c5e8[];
-extern char DAT_0071c5f0[];
-extern char DAT_0071c5f4[];
-extern char DAT_0071c5fc[];
-extern char DAT_0071c600[];
-extern char DAT_0071c604[];
-extern char DAT_0071c608[];
-extern char DAT_0071c60c[];
-extern char DAT_0071c610[];
-extern char DAT_0071c614[];
-extern char DAT_0071c63c[];
-extern char DAT_0071c640[];
-extern char DAT_0071c644[];
 struct block_12 { char bytes[12]; };
 extern int draw_number();
 extern int draw_text();
@@ -132,9 +118,9 @@ void draw_two_cars_panel(int mask, int now)
                         restore_area(_f.x - 2, _f.y, 0xb4, 0x19);
                         _f.top = page_controls[_f.local_78].bottom - page_controls[_f.local_78].top;
                         if (_f.local_a4 != 0) {
-                            draw_picture(0, cars[_f.car].pace + _f.x, _f.y, 5, 0x15, (int)DAT_00680420);
-                            draw_picture(0, cars[_f.car].fuel_mix + _f.x + 0x3c, _f.y, 5, 0x15, (int)DAT_00680420);
-                            draw_picture(0, cars[_f.car].tyre_use + _f.x + 0x78, _f.y, 5, 0x15, (int)DAT_00680420);
+                            draw_picture(0, cars[_f.car].pace + _f.x, _f.y, 5, 0x15, (int)slider_pictures);
+                            draw_picture(0, cars[_f.car].fuel_mix + _f.x + 0x3c, _f.y, 5, 0x15, (int)slider_pictures);
+                            draw_picture(0, cars[_f.car].tyre_use + _f.x + 0x78, _f.y, 5, 0x15, (int)slider_pictures);
                         }
                         if (now != 0) {
                             show_area(_f.x - 2, _f.y, 0xb4, 0x19);
@@ -151,7 +137,7 @@ void draw_two_cars_panel(int mask, int now)
                     if ((mask & 4) != 0) {
                         _f.driver = cars[focus_car].lap_target > 1 ? cars[focus_car].lap_target : 1;
                         _f.local_78 = cars[focus_car].lap < _f.driver ? cars[focus_car].lap : _f.driver;
-                        sprintf((int)_f.text_7, (int)DAT_0071c5e8, _f.local_78, cars[focus_car].lap_target);
+                        sprintf((int)_f.text_7, "%d/%d", _f.local_78, cars[focus_car].lap_target);
                         restore_area(_f.x, _f.y, 0x35, 0x11);
                         if (_f.local_a4 != 0) {
                             draw_bar(_f.x + 0x15, _f.y, 0x20, 0x11, _f.local_78, cars[focus_car].lap_target, 0x1c);
@@ -167,7 +153,7 @@ void draw_two_cars_panel(int mask, int now)
                             cars[focus_car].fuel_laps = cars[focus_car].fuel_capacity;
                         }
                         _f.local_78 = (cars[focus_car].fuel_laps < 0x64 ? cars[focus_car].fuel_laps : 0x64) > 0 ? (cars[focus_car].fuel_laps < 0x64 ? cars[focus_car].fuel_laps : 0x64) : 0;
-                        sprintf((int)_f.text_7, (int)DAT_0071c5f0, _f.local_78);
+                        sprintf((int)_f.text_7, "%d", _f.local_78);
                         restore_area(_f.x, _f.y, 0x35, 0x11);
                         if (_f.local_a4 != 0) {
                             draw_bar(_f.x + 0x16, _f.y, 0x1d, 0x11, _f.local_78, cars[focus_car].fuel_capacity, 0x1c);
@@ -181,7 +167,7 @@ void draw_two_cars_panel(int mask, int now)
                     if ((mask & 8) != 0) {
                         _f.local_78 = (char)cars[focus_car].tyres[cars[focus_car].tyre_set].condition;
                         _f.local_78 = _f.local_78 < 0x64 ? _f.local_78 : 0x64;
-                        sprintf((int)_f.text_7, (int)DAT_0071c5f4, _f.local_78);
+                        sprintf((int)_f.text_7, "%d%%", _f.local_78);
                         restore_area(_f.x, _f.y, 0x35, 0x11);
                         if (_f.local_a4 != 0) {
                             draw_bar(_f.x + 0x13, _f.y, 0x21, 0x11, _f.local_78, 0x64, 0x1c);
@@ -202,19 +188,19 @@ void draw_two_cars_panel(int mask, int now)
                         text_colour = 0xb;
                         restore_area(_f.x - 2, _f.y, 0x14, 0x10);
                         if (cars[focus_car].state == 0x8e || cars[focus_car].state == 0x82) {
-                            draw_text((int)DAT_0071c5fc, _f.x, _f.y, 0);
+                            draw_text("R", _f.x, _f.y, 0);
                         }
                         else {
                             if (session_type < 4 || (race_flags & 8) != 0) {
-                                draw_text((int)DAT_0071c600, _f.x, _f.y, 0);
+                                draw_text("--", _f.x, _f.y, 0);
                             }
                             else {
                                 if (cars[focus_car].state == 0x87) {
-                                    draw_text((int)DAT_0071c604, _f.x, _f.y, 0);
+                                    draw_text("F", _f.x, _f.y, 0);
                                 }
                                 else {
                                     if (cars[focus_car].state == 0x84 || cars[focus_car].state == 0x85 || cars[focus_car].state == 0x86) {
-                                        draw_text((int)DAT_0071c608, _f.x, _f.y, 0);
+                                        draw_text("P", _f.x, _f.y, 0);
                                     }
                                     else {
                                         _f.local_78 = cars[focus_car].position + cars_finished;
@@ -281,7 +267,7 @@ void draw_two_cars_panel(int mask, int now)
                     }
                     draw_text(last_name(driver_name(_f.driver)), _f.x_3, _f.y, 0);
                     draw_text((int)(team_names + teams[cars[_f.car_3].team].name * 0x14), _f.x_4, _f.y, 0);
-                    sprintf((int)_f.text_6, (int)DAT_0071c60c, cars[_f.car_3].lap);
+                    sprintf((int)_f.text_6, "%d", cars[_f.car_3].lap);
                     if (cars[_f.car_3].state == 0x82) {
                         LoadStringA(app_instance, 0x1c00, (int)text_buffer, 0xff);
                         _f.text_4 = (int)text_buffer;
@@ -305,11 +291,11 @@ void draw_two_cars_panel(int mask, int now)
                             LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
                             _f.text_2 = (int)text_buffer;
                             strcpy((int)_f.text_7, _f.text_2);
-                            strcpy((int)_f.text_6, (int)DAT_0071c610);
+                            strcpy((int)_f.text_6, "P");
                         }
                         else {
                             if (cars[_f.car_3].state == 0x87) {
-                                sprintf((int)_f.text_7, (int)DAT_0071c614, cars[_f.car_3].race_hours, cars[_f.car_3].race_minutes, cars[_f.car_3].race_seconds, cars[_f.car_3].race_fraction);
+                                sprintf((int)_f.text_7, "%.1d.%.2d:%.2d.%.3d", cars[_f.car_3].race_hours, cars[_f.car_3].race_minutes, cars[_f.car_3].race_seconds, cars[_f.car_3].race_fraction);
                             }
                             else {
                                 if (_f.local_78 == 0) {
@@ -340,11 +326,11 @@ void draw_two_cars_panel(int mask, int now)
                                             LoadStringA(app_instance, 0x1c01, (int)text_buffer, 0xff);
                                             _f.text = (int)text_buffer;
                                             strcpy((int)_f.text_7, _f.text);
-                                            strcpy((int)_f.text_6, (int)DAT_0071c63c);
+                                            strcpy((int)_f.text_6, "--");
                                         }
                                         else {
-                                            draw_text((int)DAT_0071c640, _f.x_5 - 5, _f.y, 0);
-                                            sprintf((int)_f.text_7, (int)DAT_0071c644, _f.local_94, _f.local_4, _f.local_60);
+                                            draw_text("+", _f.x_5 - 5, _f.y, 0);
+                                            sprintf((int)_f.text_7, "%.2d:%.2d.%.3d", _f.local_94, _f.local_4, _f.local_60);
                                         }
                                     }
                                     else {

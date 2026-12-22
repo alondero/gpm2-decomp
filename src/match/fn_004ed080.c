@@ -17,9 +17,6 @@ extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern short current_year;
 extern unsigned int active_control;
-extern unsigned char DAT_0071b1c0;
-extern unsigned char DAT_0071b1c4;
-extern unsigned char DAT_0071b1c8;
 extern unsigned char *country_names;
 int text_width(int text, unsigned int font);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
@@ -68,12 +65,12 @@ void scroll_calendar_roll(void)
     else {
         draw_control(1, 0);
     }
-    sprintf(this_text, &DAT_0071b1c0, current_year + 1);
+    sprintf(this_text, "%d ", current_year + 1);
     LoadStringA(app_instance, 0x22fe, &text_buffer, 0xff);
     format1_2 = (int)&text_buffer;
-    sprintf(strchr(this_text, 0), &DAT_0071b1c4, format1_2);
+    sprintf(strchr(this_text, 0), "%s", format1_2);
     g = 0x140 - (text_width((int)this_text, 9) >> 1);
-    sprintf(this_text, &DAT_0071b1c8, current_year + 1);
+    sprintf(this_text, "%d ", current_year + 1);
     g = draw_aligned_text(this_text, g, 0x24, 0xe0, 0, 0);
     LoadStringA(app_instance, 0x22fe, &text_buffer, 0xff);
     format2_2 = (int)&text_buffer;

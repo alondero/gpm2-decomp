@@ -4,7 +4,7 @@
 #include "control.h"
 #include "team.h"
 
-extern unsigned char DAT_0069c8b8;
+extern unsigned char team_to_select;
 extern unsigned char team_names;
 extern unsigned int panel_y;
 extern unsigned int panel_x;
@@ -23,7 +23,7 @@ void draw_select_team_row(unsigned int team, int redraw)
         shade_area(panel_x + 0x14, team * 0x10 - -0x20 + panel_y, panel_width - 0x28, 0x10,
             0x700);
     }
-    if (DAT_0069c8b8 == team) {
+    if (team_to_select == team) {
         colour = 0xdc;
     }
     else {

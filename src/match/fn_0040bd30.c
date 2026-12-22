@@ -3,6 +3,7 @@
 
 #include "team.h"
 
+extern int unused_0;
 extern short page_context;
 extern char flag_picture[];
 extern int page_choice_1;
@@ -15,14 +16,6 @@ extern char text_colour;
 extern int page_subject;
 extern char page_background;
 extern char team_bar_shown;
-extern char DAT_007156f4[];
-extern char DAT_00715700[];
-extern char DAT_007157ec[];
-extern char DAT_00715820[];
-extern char DAT_00715830[];
-extern char DAT_00715840[];
-extern char DAT_00715860[];
-extern char DAT_00715870[];
 extern int load_file_block(int, int, int, char);
 extern int draw_text();
 extern int draw_next_race_bar();
@@ -397,14 +390,14 @@ void draw_page_background(char background)
         strcat((int)&this_name, "scrut.pcx");
         break;
     case 0x6a:
-        strcat((int)&this_name, (int)DAT_007156f4);
+        strcat((int)&this_name, "scrut.pcx");
         x_a = 0x32;
         local_530 = 1;
         break;
     case 0x2f:
         x_a = 0;
         local_14 = 0;
-        strcat((int)&this_name, (int)DAT_00715700);
+        strcat((int)&this_name, "scrut.pcx");
         break;
     case 0x60:
         local_14 = 0;
@@ -490,7 +483,7 @@ void draw_page_background(char background)
         local_14 = 0;
         break;
     case 0x4a:
-        strcat((int)&this_name, (int)DAT_007157ec);
+        strcat((int)&this_name, "fialogo.pcx");
         x_a = -1;
         local_14 = 0;
         break;
@@ -510,17 +503,17 @@ void draw_page_background(char background)
         local_14 = 0;
         break;
     case 0x56:
-        strcat((int)&this_name, (int)DAT_00715820);
+        strcat((int)&this_name, "im0013_3.pcx");
         x_a = 0;
         local_14 = 0;
         break;
     case 0x57:
-        strcat((int)&this_name, (int)DAT_00715830);
+        strcat((int)&this_name, "im0012_2.pcx");
         x_a = 0;
         local_14 = 0;
         break;
     case 0x58:
-        strcat((int)&this_name, (int)DAT_00715840);
+        strcat((int)&this_name, "im0012_2.pcx");
         x_a = 0;
         local_14 = 0;
         break;
@@ -530,7 +523,7 @@ void draw_page_background(char background)
         local_14 = 0;
         break;
     case 0x59:
-        strcat((int)&this_name, (int)DAT_00715860);
+        strcat((int)&this_name, "im0019_2.pcx");
         x_a = 0;
         local_14 = 0;
         break;
@@ -540,7 +533,7 @@ void draw_page_background(char background)
         local_14 = 0;
         break;
     case 0x50:
-        strcat((int)&this_name, (int)DAT_00715870);
+        strcat((int)&this_name, "im0012_2.pcx");
         x_a = 0;
         local_14 = 0;
         break;

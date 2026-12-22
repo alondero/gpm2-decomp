@@ -8,7 +8,7 @@
 
 extern char weather_now;
 extern unsigned char session_type;
-extern char DAT_0067db30[];
+extern char shown_grid_slots[];
 extern char team_names[];
 extern char DAT_006b1cb2[];
 extern short qualifying_count;
@@ -16,10 +16,6 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern int icon_bar_pictures;
-extern char DAT_00718c50[];
-extern char DAT_00718c60[];
-extern char DAT_00718c70[];
-extern char DAT_00718c74[];
 extern int draw_text();
 extern int text_width();
 extern int driver_name();
@@ -74,7 +70,7 @@ void draw_session_times_page(void)
     draw_qualifying_times_page();
     for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot++) {
         for (_f.car = 0; _f.car < 0x27; _f.car++) {
-            *(int *)(DAT_0067db30 + _f.car * 4) = 0;
+            *(int *)(shown_grid_slots + _f.car * 4) = 0;
         }
     }
     _f.count = 0;
@@ -93,7 +89,7 @@ void draw_session_times_page(void)
         }
         _f.y = _f.local_22c + 0x98;
         for (_f.car = 0; _f.car < 0x27; _f.car++) {
-            if (cars[_f.car].grid_slot == _f.grid_slot && *(int *)(DAT_0067db30 + _f.car * 4) == 0) {
+            if (cars[_f.car].grid_slot == _f.grid_slot && *(int *)(shown_grid_slots + _f.car * 4) == 0) {
                 if (cars[_f.car].status == 2 || cars[_f.car].status == 0x16) {
                     _f.local_230 = 1;
                 }
@@ -101,15 +97,15 @@ void draw_session_times_page(void)
                     _f.local_230 = 0;
                 }
                 if (_f.local_230 != 0) {
-                    *(int *)(DAT_0067db30 + _f.car * 4) = 1;
+                    *(int *)(shown_grid_slots + _f.car * 4) = 1;
                     break;
                 }
             }
         }
         if (_f.car >= 0x27) {
             for (_f.car = 0; _f.car < 0x27; _f.car++) {
-                if (*(int *)(DAT_0067db30 + _f.car * 4) == 0 && car_is_running(_f.car) != 0 && cars[_f.car].status < 8) {
-                    *(int *)(DAT_0067db30 + _f.car * 4) = 1;
+                if (*(int *)(shown_grid_slots + _f.car * 4) == 0 && car_is_running(_f.car) != 0 && cars[_f.car].status < 8) {
+                    *(int *)(shown_grid_slots + _f.car * 4) = 1;
                     break;
                 }
             }
@@ -150,7 +146,7 @@ void draw_session_times_page(void)
                 sprintf((int)_f.text_2, "%.2d.", _f.grid_slot + 1);
             }
             else {
-                strcpy((int)_f.text_2, (int)DAT_00718c50);
+                strcpy((int)_f.text_2, "--");
             }
             draw_text((int)_f.text_2, _f.x, _f.y, 0);
             draw_text(driver_name(cars[_f.car].driver), _f.x + 0x16, _f.y, 0);
@@ -166,7 +162,7 @@ void draw_session_times_page(void)
                 }
             }
             else {
-                sprintf((int)_f.text_2, (int)DAT_00718c60, qualifying_times[_f.grid_slot].minutes, qualifying_times[_f.grid_slot].seconds, qualifying_times[_f.grid_slot].fraction);
+                sprintf((int)_f.text_2, "%.2d:%.2d.%.3d", qualifying_times[_f.grid_slot].minutes, qualifying_times[_f.grid_slot].seconds, qualifying_times[_f.grid_slot].fraction);
                 if (text_colour == 0x64) {
                     page_controls[1].value = 1;
                 }
@@ -177,11 +173,11 @@ void draw_session_times_page(void)
                     if (cars[_f.car].best_lap_number < 1 || cars[_f.car].best_lap_number > 0xb) {
                         cars[_f.car].best_lap_number = rand() * 2 / 0x7fff + 3;
                     }
-                    sprintf((int)_f.text_2, (int)DAT_00718c70, cars[_f.car].best_lap_number);
+                    sprintf((int)_f.text_2, "%d", cars[_f.car].best_lap_number);
                     *(char *)(_f.local_10c + 2) = cars[_f.car].best_lap_number;
                 }
                 else {
-                    sprintf((int)_f.text_2, (int)DAT_00718c74);
+                    sprintf((int)_f.text_2, "--");
                 }
                 draw_text((int)_f.text_2, _f.x + 0x128 - text_width((int)_f.text_2, 0), _f.y, 0);
             }

@@ -8,6 +8,7 @@
 #include "staff.h"
 #include "team.h"
 
+extern int unused_0;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char mechanic_names;
@@ -22,9 +23,8 @@ extern int panel_x;
 extern char staff_kind;
 extern int app_instance;
 extern int panel_width;
-extern char DAT_00715dfc;
-extern unsigned char *PTR_s_Fair_0071cd30;
-extern unsigned char *PTR_s_xxxxxxxxxx_007160f0;
+extern unsigned char *ability_names;
+extern unsigned char *long_rating_bars;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int team_with_next_staff(int kind, unsigned int person);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -129,13 +129,13 @@ void draw_recruitment_row(int row, int redraw)
     draw_panel_text(the_rowtext, 0x14, c, 0, this_color);
     draw_panel_text(this_name, the_y2, c, 0, this_color);
     if (value_4 < 0) {
-        draw_panel_text(&DAT_00715dfc, a, c, 0, this_color);
+        draw_panel_text("???", a, c, 0, this_color);
     }
     else if (this_color == 0xdc) {
-        draw_panel_text((&PTR_s_xxxxxxxxxx_007160f0)[value_4], a, c, 0, this_color);
+        draw_panel_text((&long_rating_bars)[value_4], a, c, 0, this_color);
     }
     else {
-        draw_panel_text((&PTR_s_Fair_0071cd30)[value_4], a, c, 0, this_color);
+        draw_panel_text((&ability_names)[value_4], a, c, 0, this_color);
     }
     if (redraw != 0) {
         show_area(panel_x, c + panel_y, panel_width, 0x10);

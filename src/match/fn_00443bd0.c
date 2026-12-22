@@ -6,7 +6,6 @@
 extern unsigned int calendar_race;
 extern unsigned short season_tracks;
 extern unsigned char text_colour;
-extern char s__d___s_00717200[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -29,7 +28,7 @@ void draw_calendar_row(int row, int redraw)
     else {
         text_colour = 0xb;
     }
-    sprintf(the_text, s__d___s_00717200, row + 1,
+    sprintf(the_text, "%d. %s", row + 1,
         tracks[(short)(&season_tracks)[row]].name);
     draw_text(the_text, the_width + 2, i, 0);
     if (redraw != 0) {

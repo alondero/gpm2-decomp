@@ -4,6 +4,7 @@
 #include "window.h"
 #include "car.h"
 
+extern int unused_0;
 extern char no_key_action[];
 extern char draw_race_page[];
 extern int DAT_00638ba8;
@@ -13,7 +14,6 @@ extern char DAT_00645d11[];
 extern char DAT_00645d12[];
 extern char DAT_00645d13[];
 extern char ui_mode;
-extern char DAT_0071c798[];
 extern int palette_is_black();
 extern int load_backdrop();
 extern int restore_screen();
@@ -51,7 +51,7 @@ void FUN_00530580(int data)
         }
         else {
             fade_to_black((int)no_key_action);
-            load_backdrop((int)DAT_0071c798, 0x104);
+            load_backdrop("dumrace.pcx", 0x104);
             restore_screen();
         }
         push_window(0);

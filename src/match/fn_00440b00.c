@@ -17,7 +17,6 @@ extern int mouse_y;
 extern char panel_text[];
 extern char ui_mode;
 extern int panel_control;
-extern char DAT_00717160[];
 extern int active_control;
 extern int close_panel();
 extern int shade_area();
@@ -53,7 +52,7 @@ void customise_engine_panel_action(void)
         }
         return;
     case 1:
-        save_or_load(9, (int)DAT_00717160);
+        save_or_load(9, "gptmp.~tm");
     case 0:
         close_panel(4);
         show_customise_game_panel();

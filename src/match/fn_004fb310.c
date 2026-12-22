@@ -14,7 +14,6 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char s__d___2d___3d_0071b604[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
 unsigned char * driver_name(int driver);
@@ -70,7 +69,7 @@ void draw_test_results_summary(int redraw)
             strcpy(this_text, the_empty_format);
         }
         else {
-            sprintf(this_text, s__d___2d___3d_0071b604, (int)*(short *)(the_record + 0x12),
+            sprintf(this_text, "%d:%.2d:%.3d", (int)*(short *)(the_record + 0x12),
                 (int)*(short *)(the_record + 0x14), (int)*(short *)(the_record + 0x16));
         }
         draw_text(this_text, time_x_2, c, 0);

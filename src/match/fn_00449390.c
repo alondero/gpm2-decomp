@@ -11,7 +11,6 @@ extern unsigned char text_buffer;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_flags;
-extern char s_custom_pcx_00717380[];
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
 int show_panel(unsigned char flags);
@@ -36,7 +35,7 @@ void show_customise_drivers_panel(void)
     y3_3 = 0x1cc;
     page_choice_2 = 0;
     page_choice_3 = 0;
-    load_backdrop(s_custom_pcx_00717380, 0x14);
+    load_backdrop("custom.pcx", 0x14);
     LoadStringA(app_instance, 0x242f, &text_buffer, 0xff);
     this_title = (int)&text_buffer;
     open_panel(this_title, 0x260, 0x168, 0, draw_customise_drivers_panel, customise_drivers_panel_action);

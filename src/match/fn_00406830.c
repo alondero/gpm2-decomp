@@ -3,13 +3,13 @@
 
 #include "control.h"
 
-extern char DAT_006db300;
+extern char panel_buttons_20;
 extern char text_colour;
 extern char panel_text;
 extern char panel_pictures;
 extern char DAT_006e575c[];
 extern int icon_bar_pictures;
-extern int DAT_006f7374;
+extern int panel_large_pictures;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
@@ -48,7 +48,7 @@ void draw_panel_control(int control, int flags)
         if (((panel_controls[control].type == 8) ||
             (panel_controls[control].type == 0x10)) ||
             (panel_controls[control].type == 0x20)) {
-            draw_shadowed_picture(the_picture, i, j, 0x14, 0x14, &DAT_006db300);
+            draw_shadowed_picture(the_picture, i, j, 0x14, 0x14, &panel_buttons_20);
             if ((flags & 4) != 0) goto function_end;
             refresh_area(panel_controls[control].left, panel_controls[control].top,
                 panel_controls[control].refresh_right,
@@ -93,7 +93,7 @@ void draw_panel_control(int control, int flags)
             draw_shadowed_picture(the_picture, i, j, 0x14, 0x14, icon_bar_pictures);
         }
         else {
-            draw_shadowed_picture(the_picture, i, j, 0x3c, 0x2c, DAT_006f7374);
+            draw_shadowed_picture(the_picture, i, j, 0x3c, 0x2c, panel_large_pictures);
         }
         text_colour = 0xb;
         if (panel_controls[control].type == 2) {

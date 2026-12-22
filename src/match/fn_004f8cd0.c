@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f8cd0.
 
+extern char app_title[];
+extern char debug_class_name[];
 extern int debug_kinds;
-extern int DAT_0058aa24;
-extern int DAT_0058aa30;
+extern int debug_filter;
+extern int debug_window_options;
 extern int debug_window;
 extern int main_window;
-extern char DAT_0071b488[];
 extern int FUN_004f8f10();
 extern int register_debug_window_class();
 extern int hook_debug_mouse();
@@ -42,9 +43,9 @@ int create_debug_window(int param_1, int param_2, int param_3)
         this_result = 0;
     }
     else {
-        DAT_0058aa30 = param_3;
+        debug_window_options = param_3;
         local_1 = GetWindowLongA(main_window, -6);
-        if (GetClassInfoA(local_1, "DebugWin", (int)local_2) == 0) {
+        if (GetClassInfoA(local_1, debug_class_name, (int)local_2) == 0) {
             this_result = register_debug_window_class(0);
         }
         this_result = 1;
@@ -64,7 +65,7 @@ int create_debug_window(int param_1, int param_2, int param_3)
             else {
                 local_4 = 0;
             }
-            debug_window = CreateWindowExA(0, "DebugWin", "Grand Prix Manager 2", 0xf0000, local_5, local_4, local_3, local_34, 0, 0, local_1, 0);
+            debug_window = CreateWindowExA(0, debug_class_name, app_title, 0xf0000, local_5, local_4, local_3, local_34, 0, 0, local_1, 0);
             if (debug_window != 0) {
                 this_result = 1;
                 if ((param_3 & 0x10) != 0) {
@@ -74,13 +75,13 @@ int create_debug_window(int param_1, int param_2, int param_3)
                     ShowWindow(debug_window, 5);
                 }
                 debug_kinds = param_2;
-                DAT_0058aa24 = -1;
+                debug_filter = -1;
                 if (param_1 > 1) {
                     param_1 = 1;
                 }
                 FUN_004f8f10();
                 if (hook_debug_mouse() == 0) {
-                    MessageBoxA(main_window, "Message Hook failed to open", (int)DAT_0071b488, 0);
+                    MessageBoxA(main_window, "Message Hook failed to open", "DebugWin", 0);
                 }
             }
         }

@@ -5,7 +5,7 @@ extern unsigned char DAT_00692fac;
 extern unsigned char menus_are_on;
 extern unsigned char menu_mode;
 extern char ui_mode;
-extern char DAT_00715074;
+extern char open_menu_number;
 extern int menu_line_shown;
 extern int highlighted_line;
 unsigned int menu_title_at_mouse(void);
@@ -21,12 +21,12 @@ void open_menu(char menu)
         menus_are_on = 0;
         hide_control_label();
         if (menu == 0) {
-            DAT_00715074 = menu_title_at_mouse();
+            open_menu_number = menu_title_at_mouse();
         }
         else {
-            DAT_00715074 = menu;
+            open_menu_number = menu;
         }
-        if (DAT_00715074 == 0) {
+        if (open_menu_number == 0) {
         }
         else {
             menu_line_shown = 9999;

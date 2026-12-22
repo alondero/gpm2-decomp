@@ -14,14 +14,12 @@
 
 extern char DAT_0069c880;
 extern char DAT_0069c882;
-extern char DAT_0069c910;
+extern char main_picture_file_before;
 extern char main_picture_file;
 extern short main_picture_number;
 extern char main_button_x;
 extern char main_button_y;
 extern char page_background;
-extern char DAT_007172a8;
-extern char DAT_007172b0;
 extern int active_control;
 extern int window_handle;
 int show_main_page(void);
@@ -55,10 +53,10 @@ void main_picture_page_choice(void)
         if ((main_picture_number < 0) || (0x13 < main_picture_number)) {
             main_picture_number = 0;
         }
-        strcpy(this_text, &DAT_007172a8);
+        strcpy(this_text, "main");
         _itoa(main_picture_number + 1, text_9, 10);
         strcat(this_text, text_9);
-        strcat(this_text, &DAT_007172b0);
+        strcat(this_text, ".pcx");
         strcpy(&main_picture_file, this_text);
         the_coord = window_handle;
         activate_window(0);
@@ -69,7 +67,7 @@ void main_picture_page_choice(void)
             *(unsigned short *)(&main_button_x + this_loop * 2) = *(unsigned short *)(&DAT_0069c880 + this_loop * 4);
             *(unsigned short *)(&main_button_y + this_loop * 2) = *(unsigned short *)(&DAT_0069c882 + this_loop * 4);
         }
-        strcpy(&main_picture_file, &DAT_0069c910);
+        strcpy(&main_picture_file, &main_picture_file_before);
     case 7:
         close_window(1);
         show_main_page();

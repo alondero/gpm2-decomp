@@ -4,29 +4,29 @@
 #include "window.h"
 #include "control.h"
 
-extern int DAT_0058aa10;
-extern int DAT_006909fc;
-extern int DAT_00690a00;
-extern int DAT_00690a08;
+extern int main_framebuffer;
+extern int page_right_click;
+extern int page_flags;
+extern int page_width;
 extern char page_text;
 extern char DAT_00692f30;
 extern int toolbar_pictures;
-extern int DAT_00695ef0;
-extern int DAT_00695f00;
-extern int DAT_00695f04;
-extern int DAT_00695f08;
-extern int DAT_00695f10;
-extern int DAT_00695f14;
-extern int DAT_00695f18;
-extern int DAT_006973c0;
-extern int DAT_006b741c;
-extern int DAT_006b75ec;
+extern int page_height;
+extern int page_draw;
+extern int page_handler;
+extern int page_key_handler;
+extern int page_x;
+extern int focused_control;
+extern int page_y;
+extern int page_event;
+extern int page_after_draw;
+extern int main_saved_screen;
 extern int saved_screen;
-extern int DAT_006be6f0;
-extern int DAT_006be6f4;
+extern int panel_draw;
+extern int panel_handler;
 extern int DAT_006be6f8;
 extern int framebuffer;
-extern int DAT_006dfa20;
+extern int main_memory_dc;
 extern char ui_mode;
 extern int main_window;
 extern int memory_dc;
@@ -38,9 +38,9 @@ void store_window(int window, unsigned int handle)
 {
     if (window == 0) {
         windows[window].handle = main_window;
-        windows[window].framebuffer = DAT_0058aa10;
-        windows[window].saved_screen = DAT_006b75ec;
-        windows[window].memory_dc = DAT_006dfa20;
+        windows[window].framebuffer = main_framebuffer;
+        windows[window].saved_screen = main_saved_screen;
+        windows[window].memory_dc = main_memory_dc;
     }
     else {
         windows[window].handle = handle;
@@ -49,23 +49,23 @@ void store_window(int window, unsigned int handle)
         windows[window].saved_screen = saved_screen;
     }
     windows[window].in_use = 1;
-    windows[window].page_right_click = DAT_006909fc;
-    windows[window].page_after_draw = DAT_006b741c;
-    windows[window].page_draw = DAT_00695f00;
-    windows[window].page_handler = DAT_00695f04;
-    windows[window].page_key_handler = DAT_00695f08;
-    windows[window].panel_draw = DAT_006be6f0;
-    windows[window].panel_handler = DAT_006be6f4;
+    windows[window].page_right_click = page_right_click;
+    windows[window].page_after_draw = page_after_draw;
+    windows[window].page_draw = page_draw;
+    windows[window].page_handler = page_handler;
+    windows[window].page_key_handler = page_key_handler;
+    windows[window].panel_draw = panel_draw;
+    windows[window].panel_handler = panel_handler;
     windows[window].field_34 = DAT_006be6f8;
     windows[window].control_count = control_count;
-    windows[window].focused_control = DAT_00695f14;
+    windows[window].focused_control = focused_control;
     windows[window].active_control = active_control;
-    windows[window].page_flags = DAT_00690a00;
-    windows[window].page_event = DAT_006973c0;
-    windows[window].page_x = DAT_00695f10;
-    windows[window].page_y = DAT_00695f18;
-    windows[window].page_width = DAT_00690a08;
-    windows[window].page_height = DAT_00695ef0;
+    windows[window].page_flags = page_flags;
+    windows[window].page_event = page_event;
+    windows[window].page_x = page_x;
+    windows[window].page_y = page_y;
+    windows[window].page_width = page_width;
+    windows[window].page_height = page_height;
     windows[window].ui_mode = (int)ui_mode;
     memcpy((int)(windows[window].controls), (int)&page_controls[0], 0x2f80);
     memcpy((int)(windows[window].field_2fdc), (int)&DAT_00692f30, 0x32);

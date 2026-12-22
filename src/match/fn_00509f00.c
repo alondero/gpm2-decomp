@@ -5,7 +5,7 @@ struct promptlocal { int mm; int rect[4]; };
 extern char text_buffer[];
 extern int app_instance;
 extern int waiting_notice;
-extern int DAT_0055dc10;
+extern int cursor_before_wait;
 int show_notice();
 int set_cursor();
 __declspec(dllimport) int __stdcall GetDesktopWindow();
@@ -20,5 +20,5 @@ void show_awaiting_data_notice()
     LoadStringA(app_instance, 0x3b58, text_buffer, 0xff);
     aa.mm = (int)text_buffer;
     waiting_notice = show_notice(aa.mm, 1, 0);
-    DAT_0055dc10 = set_cursor(0x7f02);
+    cursor_before_wait = set_cursor(0x7f02);
 }

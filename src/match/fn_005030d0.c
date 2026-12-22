@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x005030d0.
 
 extern char link_choice[];
-extern int DAT_0054e6c4;
+extern int serial_port_choice;
 extern int link_window;
 extern int link_title;
 extern int page_choice_1;
@@ -52,7 +52,7 @@ int FUN_005030d0(int param_1)
     _f.local_c = 0x4b00;
     _f.local_a = 2;
     memset(_f.buffer_2, 0, 6);
-    _f.local_160 = DAT_0054e6c4;
+    _f.local_160 = serial_port_choice;
     _f.local_148 = 5;
     _f.local_148 = 0;
     _f.local_164 = page_choice_1;

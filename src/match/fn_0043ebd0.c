@@ -5,7 +5,7 @@ extern unsigned int page_choice_2;
 extern unsigned char DAT_006adb2b;
 extern unsigned int panel_y;
 extern unsigned int panel_x;
-extern unsigned char *PTR_s_xxxxx_00715fc0;
+extern unsigned char *short_rating_bars;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -30,7 +30,7 @@ void draw_driver_rating(int row, int redraw)
     if (redraw != 0) {
         shade_area(the_xpos + panel_x, the_ypos + panel_y, 0x4b, 0x10, 0x400);
     }
-    draw_panel_text((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[row + page_choice_2 * 0xae]],
+    draw_panel_text((&short_rating_bars)[(char)(&DAT_006adb2b)[row + page_choice_2 * 0xae]],
         the_xpos, the_ypos, 0, 0xdc);
     if (redraw != 0) {
         show_area(the_xpos + panel_x, the_ypos + panel_y, 0x50, 0x10);

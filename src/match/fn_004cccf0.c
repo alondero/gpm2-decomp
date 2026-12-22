@@ -7,9 +7,9 @@
 #undef sprintf
 #include "driver.h"
 
+extern int unused_0;
+extern int unused_1;
 extern int main_window;
-extern char s_ERROR_0071993c[];
-extern char s_drivers__d_and__d_point_to_the_s_0071990c[];
 int sprintf();
 
 void check_driver_seats(void)
@@ -23,8 +23,8 @@ void check_driver_seats(void)
             if (((drivers[the_driver].team == drivers[driver_index].team) &&
                 (drivers[the_driver].seat == drivers[driver_index].seat)) &&
                 ((the_driver + 0) != driver_index)) {
-                sprintf(the_text, s_drivers__d_and__d_point_to_the_s_0071990c, the_driver, driver_index);
-                MessageBoxA(main_window, the_text, s_ERROR_0071993c, 0);
+                sprintf(the_text, "drivers %d and %d point to the same team/drno", the_driver, driver_index);
+                MessageBoxA(main_window, the_text, "ERROR", 0);
             }
         }
     }

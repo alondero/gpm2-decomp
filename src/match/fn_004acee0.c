@@ -12,17 +12,13 @@
 #undef strcmp
 #undef strcpy
 
-extern unsigned char DAT_0053e258;
+extern unsigned char chosen_short_name;
 extern unsigned char game_folder;
 extern unsigned int game_drive;
 extern unsigned int main_window;
-extern unsigned char DAT_00718dd0;
-extern unsigned char DAT_007190a0;
-extern char s___gcf_00718ed8[];
-extern char s___gps_00718cc8[];
-extern char s___gps_007190a8[];
-extern char s_tmp_back_zzz_007190b0[];
-extern char s_tmp_back_zzz_007190c0[];
+extern unsigned char last_file_name;
+extern char last_custom_file_name[];
+extern char wanted_file_name[];
 int set_file_filters(unsigned int handle, int mode);
 int ask_open_name(unsigned int handle, unsigned int param_2, unsigned int param_3);
 unsigned int read_save_file(LPCSTR name, int mode, int param_3);
@@ -38,32 +34,32 @@ int choose_file(int mode)
 
     result = 4;
     if (mode == 8) {
-        if (strcmp(&DAT_00718dd0, &DAT_007190a0) != 0) {
-            strcpy(s___gps_00718cc8, &DAT_00718dd0);
+        if (strcmp(&last_file_name, "none") != 0) {
+            strcpy(wanted_file_name, &last_file_name);
         }
         else {
-            strcpy(s___gps_00718cc8, s___gps_007190a8);
+            strcpy(wanted_file_name, "*.gps");
         }
     }
     else {
-        strcpy(s___gps_00718cc8, s___gcf_00718ed8);
+        strcpy(wanted_file_name, last_custom_file_name);
     }
     if (mode != 2) {
         _chdrive(game_drive);
-        _chdir(&DAT_00718dd0);
+        _chdir(&last_file_name);
     }
     else {
         _chdrive(game_drive);
-        _chdir(s___gcf_00718ed8);
+        _chdir(last_custom_file_name);
     }
     set_file_filters(main_window, mode);
-    if (ask_open_name(main_window, s___gps_00718cc8, &DAT_0053e258) != 0) {
-        write_save_file(s_tmp_back_zzz_007190b0, 1, 0);
-        result = read_save_file(s___gps_00718cc8, mode, 0);
+    if (ask_open_name(main_window, wanted_file_name, &chosen_short_name) != 0) {
+        write_save_file("tmp_back.zzz", 1, 0);
+        result = read_save_file(wanted_file_name, mode, 0);
         if (result != 0) {
             _chdrive(game_drive);
             _chdir(&game_folder);
-            result = read_save_file(s_tmp_back_zzz_007190c0, 8, 0);
+            result = read_save_file("tmp_back.zzz", 8, 0);
             if (result != 0) {
                 MessageBeep(0);
             }

@@ -12,10 +12,8 @@ typedef DWORD MCIERROR;
 extern unsigned short game_options;
 extern unsigned int main_window;
 extern unsigned char media_folder;
-extern unsigned char DAT_007191f8;
-extern unsigned char DAT_007192c0;
-extern char s_gpm2_wal__0071946c[];
-extern char s_gpm2_wav__00719460[];
+extern unsigned char sound_after_speech;
+extern unsigned char sound_after_effect;
 MCIERROR play_with_mci(unsigned char flags, unsigned int handle, unsigned int param_3);
 int strcat();
 int strcpy();
@@ -30,10 +28,10 @@ void play_wave_file(unsigned int param_1, LPCSTR name)
         strcpy(text, &media_folder);
         text[3] = 0;
         if ((game_options & 2) != 0) {
-            strcat(text, s_gpm2_wav__00719460);
+            strcat(text, "gpm2\\wav\\");
         }
         else {
-            strcat(text, s_gpm2_wal__0071946c);
+            strcat(text, "gpm2\\wal\\");
         }
     }
     else {
@@ -41,8 +39,8 @@ void play_wave_file(unsigned int param_1, LPCSTR name)
     }
     _lclose(file);
     strcat(text, name);
-    strcpy(&DAT_007192c0, text);
-    strcpy(&DAT_007191f8, text);
+    strcpy(&sound_after_effect, text);
+    strcpy(&sound_after_speech, text);
     play_with_mci(0, main_window, text);
     return;
 }

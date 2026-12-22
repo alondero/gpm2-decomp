@@ -7,9 +7,7 @@
 extern short page_context;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
-extern unsigned char DAT_007176e0;
-extern unsigned char DAT_00717c98;
-extern unsigned char DAT_00717c9c;
+extern unsigned char new_parts_shown;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int show_panel(unsigned char flags);
@@ -46,10 +44,10 @@ void show_new_parts_panel(void)
     this_label = (int)&text_buffer;
     add_panel_control(0, this_label, 0, 0xa0, mode_2 + 5, 0x33, 0, 0, 0x200);
     if (page_context == 5) {
-        add_panel_control(0, &DAT_00717c98, 0x14, 200, 1, 0, 0, ((DAT_007176e0 != 0 ? -1 : 0) & 2) + 0xb, 0x8000);
+        add_panel_control(0, "", 0x14, 200, 1, 0, 0, ((new_parts_shown != 0 ? -1 : 0) & 2) + 0xb, 0x8000);
     }
     else {
-        add_panel_control(0, &DAT_00717c9c, 0x14, 200, 1, 0, 0, ((DAT_007176e0 != 0 ? -1 : 0) & 2) + 0x59, 0x8000);
+        add_panel_control(0, "", 0x14, 200, 1, 0, 0, ((new_parts_shown != 0 ? -1 : 0) & 2) + 0x59, 0x8000);
     }
     show_panel(0);
 }

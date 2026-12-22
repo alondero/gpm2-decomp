@@ -7,7 +7,7 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_0;
+extern int unused_2;
 extern char newest_legal_part[];
 extern char text_buffer[];
 extern int control_pictures;
@@ -15,7 +15,6 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern char part_count[];
-extern char DAT_007179a0[];
 extern char component_names[];
 extern int load_file_block();
 extern int show_message();
@@ -94,7 +93,7 @@ int fit_part(int team, int seat, int component, int other_part, int show_picture
             else {
                 the_component = component;
             }
-            sprintf((int)other_name, (int)DAT_007179a0, component);
+            sprintf((int)other_name, "part\\part%d.edy", component);
             load_file_block((int)other_name, the_component * 0x14a0 + control_pictures, 0x14a0, other_part);
         }
     }

@@ -9,7 +9,7 @@
 #include "control.h"
 #include "team.h"
 
-extern char DAT_005b0224;
+extern char fuel_supplier_teams;
 extern short page_context;
 extern int page_choice_2;
 extern unsigned char text_buffer;
@@ -79,8 +79,8 @@ void fuel_contract_page_action(void)
         }
         if (_f.control_value < 100) {
             page_choice_2 = active_control - 2;
-            DAT_005b0224 = count_fuel_teams(page_choice_2);
-            if (DAT_005b0224 > 4) {
+            fuel_supplier_teams = count_fuel_teams(page_choice_2);
+            if (fuel_supplier_teams > 4) {
                 LoadStringA(app_instance, 0x22f6, &text_buffer, 0xff);
                 _f.format = (int)&text_buffer;
                 sprintf(_f.text_2, _f.format, fuel_suppliers[page_choice_2].name);

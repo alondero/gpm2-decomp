@@ -6,9 +6,6 @@
 
 typedef int code();
 
-extern unsigned char DAT_0071b244;
-extern char s_flis_intro_fli_0071b24c[];
-extern char s_rintrolo_wav_0071b234[];
 int no_key_action(void);
 int fade_to_black(code *callback);
 unsigned int play_sound_file(LPCSTR name, unsigned int flags);
@@ -18,8 +15,8 @@ int start_title_show(void);
 void play_intro_movie(void)
 {
     fade_to_black(no_key_action);
-    play_sound_file(s_rintrolo_wav_0071b234, 1);
-    if (play_movie(s_flis_intro_fli_0071b24c, &DAT_0071b244, 10, 0x136, 0x82, 2, start_title_show) == 0) {
+    play_sound_file("rintrolo.wav", 1);
+    if (play_movie("flis\\intro.fli", "NULL", 10, 0x136, 0x82, 2, start_title_show) == 0) {
         start_title_show();
     }
 }

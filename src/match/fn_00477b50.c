@@ -12,7 +12,6 @@ extern char text_buffer;
 extern int control_pictures;
 extern short player_team;
 extern int app_instance;
-extern char DAT_00717e6c;
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -44,6 +43,6 @@ void show_research_menu_page(void)
     LoadStringA(app_instance, 0x26bc, &text_buffer, 0xff);
     label = (int)&text_buffer;
     add_control(2, label, 0x1e, 200, 5, 0x61, 1, 0, 0);
-    add_control(0, &DAT_00717e6c, 0x23a, 0x199, 5, 0x400d, 1, 5, 0);
+    add_control(0, "", 0x23a, 0x199, 5, 0x400d, 1, 5, 0);
     show_page(0);
 }

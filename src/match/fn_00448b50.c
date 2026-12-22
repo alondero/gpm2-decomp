@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern char DAT_0069c8b0;
-extern int DAT_0069c8bc;
+extern int menu_chosen_call;
 extern unsigned char DAT_0069c8cd;
 extern char menu_row;
 extern unsigned short menu_left;
@@ -15,8 +15,7 @@ extern char panel_pictures;
 extern char ui_mode;
 extern int panel_flags;
 extern int panel_control;
-extern char DAT_00716850;
-extern char DAT_00717378;
+extern char drop_down_menu_lines;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int show_panel(unsigned char flags);
 int close_panel(unsigned char flags);
@@ -57,12 +56,12 @@ void show_drop_down_panel(int control, unsigned char menu, unsigned int param_3)
     the_dead = 0x12f0;
     DAT_0069c948 = 1;
     DAT_0069c8b0 = 0;
-    DAT_0069c8bc = param_3;
+    menu_chosen_call = param_3;
     if (DAT_0069c8cd == 1) {
         draw_shadowed_picture(0x15, i, j, 0x20, 0x20, &panel_pictures);
         show_area(i, j, 0x20, 0x20);
     }
-    open_panel(&DAT_00717378, 0, 0, 1, draw_drop_down_panel, drop_down_panel_action);
+    open_panel("", 0, 0, 1, draw_drop_down_panel, drop_down_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 4;
@@ -75,12 +74,12 @@ void show_drop_down_panel(int control, unsigned char menu, unsigned int param_3)
         menu_top = (short)(j + 0x14);
         j = j - 0xc;
     }
-    for (; loop_l < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)menu * 2);
+    for (; loop_l < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)menu * 2);
         loop_l = loop_l + 1) {
         add_panel_drag_hotspot(loop_l, menu_left - 0x10, j, the_width, 0x10);
         j = j + 0x10;
     }
     add_panel_drag_hotspot(0xffffffff, 0, 0, 0x280, 0x1cc);
     show_panel(0);
-    panel_control = (unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)menu * 2);
+    panel_control = (unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)menu * 2);
 }

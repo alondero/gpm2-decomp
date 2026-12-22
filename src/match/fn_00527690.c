@@ -7,7 +7,7 @@
 #include "chassis.h"
 #include "team.h"
 
-extern char DAT_00661140[];
+extern char car_out_text[];
 extern int car_out_shown;
 extern char engine_names[];
 extern char DAT_006b47ae[];
@@ -15,7 +15,6 @@ extern char DAT_006b4808[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071c504[];
 extern char component_names[];
 extern int draw_text();
 extern int driver_name();
@@ -67,7 +66,7 @@ void draw_car_out_panel(void)
     strcpy((int)other_name, "outrace.pcx");
     switch (the_kind) {
     case 0x1c:
-        strcpy((int)other_name, (int)DAT_0071c504);
+        strcpy((int)other_name, "pit_boy.pcx");
         break;
     case 0x19:
         LoadStringA(app_instance, 0x26d8, (int)text_buffer, 0xff);
@@ -104,7 +103,7 @@ void draw_car_out_panel(void)
         }
         break;
     case 0x1b:
-        strcpy((int)text_j, (int)DAT_00661140);
+        strcpy((int)text_j, (int)car_out_text);
         break;
     default:
         LoadStringA(app_instance, 0x26de, (int)text_buffer, 0xff);

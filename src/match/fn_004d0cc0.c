@@ -20,8 +20,6 @@ extern char page_background;
 extern int panel_control;
 extern short current_year;
 extern int active_control;
-extern char DAT_00719a08[];
-extern char DAT_00719a0c[];
 extern int advance_game();
 extern int show_message();
 extern int show_page();
@@ -127,7 +125,7 @@ void buy_parts_page_action(void)
                 if ((unsigned int)teams[player_team].cash > this_amount) {
                     LoadStringA(app_instance, 0x26f3, (int)text_buffer, 0xff);
                     this_format = (int)text_buffer;
-                    sprintf((int)text_9, this_format, prefixed_money_text((int)DAT_00719a08, this_amount));
+                    sprintf((int)text_9, this_format, prefixed_money_text("", this_amount));
                     LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
                     title_5 = (int)title_buffer;
                     if (show_message(main_window, (int)text_9, title_5, 1) == 1) {
@@ -164,7 +162,7 @@ void buy_parts_page_action(void)
                 if ((unsigned int)teams[player_team].cash > this_amount) {
                     LoadStringA(app_instance, 0x26f2, (int)text_buffer, 0xff);
                     format_l = (int)text_buffer;
-                    sprintf((int)text_9, format_l, season_m + 0x7cc, prefixed_money_text((int)DAT_00719a0c, this_amount));
+                    sprintf((int)text_9, format_l, season_m + 0x7cc, prefixed_money_text("", this_amount));
                     LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
                     title_8 = (int)title_buffer;
                     if (show_message(main_window, (int)text_9, title_8, 1) == 1) {

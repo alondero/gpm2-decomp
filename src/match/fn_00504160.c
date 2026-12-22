@@ -14,7 +14,6 @@ extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
 extern unsigned char game_folder;
-extern char s__s_DataFile_tmp_0071b918[];
 int find_department_head(unsigned int kind, unsigned int team);
 int send_file(unsigned int target, LPCSTR name, unsigned char param_3);
 int sprintf();
@@ -31,7 +30,7 @@ void send_team_file(unsigned int target, int team, unsigned int param_3)
         int inner;
     } f;
 
-    sprintf(f.path, s__s_DataFile_tmp_0071b918, &game_folder);
+    sprintf(f.path, "%s\\DataFile.tmp", &game_folder);
     f.file = _lcreat(f.path, 0);
     _lwrite(f.file, (LPCCH)&team, 4);
     _lwrite(f.file, &teams[team], 0xe78);

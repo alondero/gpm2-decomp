@@ -10,13 +10,6 @@ extern short player_team;
 extern int page_button_pictures;
 extern int graphics_buffer;
 extern int control_count;
-extern char DAT_00717a30;
-extern char DAT_00717a34;
-extern char DAT_00717a38;
-extern char DAT_00717a3c;
-extern char s_beingblt_edy_00717a20[];
-extern char s_facility_edy_00717a00[];
-extern char s_siteover_edy_00717a10[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -35,16 +28,16 @@ void show_facilities_page(void)
 
     the_facility = 0;
     control_pictures = page_button_pictures;
-    load_file(s_facility_edy_00717a00, control_pictures, 0x5280);
-    load_file(s_siteover_edy_00717a10, graphics_buffer, 0xc60c);
-    load_file(s_beingblt_edy_00717a20, graphics_buffer + 0xc60c, 400);
+    load_file("facility.edy", control_pictures, 0x5280);
+    load_file("siteover.edy", graphics_buffer, 0xc60c);
+    load_file("beingblt.edy", graphics_buffer + 0xc60c, 400);
     open_page(draw_facilities_page, facilities_page_action, ignore_key);
-    add_control(0, &DAT_00717a30, 0x23a, 0x199, 5, 0x400d, 0, 1, 0);
-    add_control(0, &DAT_00717a34, 0x168, 0x199, 5, 99, 0, 5, 0);
-    add_control(0, &DAT_00717a38, 0x122, 0x199, 5, 0x73, 0, 7, 0);
+    add_control(0, "", 0x23a, 0x199, 5, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x168, 0x199, 5, 99, 0, 5, 0);
+    add_control(0, "", 0x122, 0x199, 5, 0x73, 0, 7, 0);
     for (the_facility = 0; the_facility < 6; the_facility = the_facility + 1) {
         facility_state = teams[player_team].facility_state[the_facility];
-        add_control(the_facility, &DAT_00717a3c, 0xd2, the_facility * 0x14 + 0x5c, 1, 0, 0,
+        add_control(the_facility, "", 0xd2, the_facility * 0x14 + 0x5c, 1, 0, 0,
             (facility_state == 2 ? 2 : 0) + 0x59, 0x8000);
         if (facility_state == 1) {
             disable_control(control_count - 1);

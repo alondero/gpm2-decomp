@@ -8,11 +8,11 @@
 #undef _ltoa
 #undef atol
 
-extern int DAT_0053e044;
+extern int unused_0;
+extern int input_dialog_proc;
 extern unsigned char grouped_text;
 extern unsigned int main_window;
 extern int app_instance;
-extern char s_EditAmount_00715cb8[];
 unsigned int ask_amount_dialog();
 int _ltoa();
 int atol();
@@ -22,8 +22,8 @@ int ask_amount(long amount, int lowest, int highest)
     long result;
 
     _ltoa(amount, &grouped_text, 10);
-    DAT_0053e044 = (void *)ask_amount_dialog;
-    DialogBoxParamA(app_instance, s_EditAmount_00715cb8, main_window, DAT_0053e044, 0);
+    input_dialog_proc = (void *)ask_amount_dialog;
+    DialogBoxParamA(app_instance, "EditAmount", main_window, input_dialog_proc, 0);
     result = atol(&grouped_text);
     if (lowest < result) {
         return lowest;

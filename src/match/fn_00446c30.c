@@ -6,7 +6,7 @@ extern unsigned char text_colour;
 extern unsigned char panel_pictures;
 extern unsigned int glyph_x;
 extern unsigned int glyph_y;
-extern unsigned int _DAT_006dfb08;
+extern unsigned int glyph_index;
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -19,20 +19,20 @@ void draw_link_service_button(int x, int y, int param_3, int param_4, unsigned i
     glyph_x = x;
     glyph_y = y;
     if (param_4 != 0) {
-        _DAT_006dfb08 = 0xc;
+        glyph_index = 0xc;
     }
     else {
-        _DAT_006dfb08 = 9;
+        glyph_index = 9;
     }
-    draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
-    _DAT_006dfb08 = _DAT_006dfb08 + 1;
+    draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
+    glyph_index = glyph_index + 1;
     for (i = 0; i + 0 < param_3; i = i + 1) {
         glyph_x = glyph_x + 0x20;
-        draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
+        draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     }
-    _DAT_006dfb08 = _DAT_006dfb08 + 1;
+    glyph_index = glyph_index + 1;
     glyph_x = glyph_x + 0x20;
-    draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
+    draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
     draw_centred_text(&link_service_names + param_6 * 0x32, (unsigned int)(param_4 != 0) - param_3 * 0x10 + glyph_x,
         (unsigned int)(param_4 != 0) + glyph_y + 6, 0);

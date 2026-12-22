@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a3cf0.
 
-extern unsigned int DAT_0066e538;
+extern unsigned int allocated_track_picture;
 int free();
 
 void free_track_pictures(void)
 {
-    if (DAT_0066e538 != (void *)0x0) {
-        free(DAT_0066e538);
-        DAT_0066e538 = (void *)0x0;
+    if (allocated_track_picture != (void *)0x0) {
+        free(allocated_track_picture);
+        allocated_track_picture = (void *)0x0;
     }
 }

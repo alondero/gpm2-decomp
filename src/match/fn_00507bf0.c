@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507bf0.
 
-extern int DAT_0055dc00;
+extern int transfer_was_cancelled;
 
 int __fastcall FUN_00507bf0(int param_1)
 {
-    if (DAT_0055dc00 != 0) {
+    if (transfer_was_cancelled != 0) {
         return -605;
     } else {
         return 0;

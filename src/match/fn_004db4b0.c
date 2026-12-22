@@ -9,7 +9,6 @@ extern char designer_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071a890[];
 extern char component_names[];
 extern int draw_text();
 extern int driver_name();
@@ -68,7 +67,7 @@ void draw_worn_parts_mail(int team)
         y_2 = this_y;
         count_8 = 0;
         if (seat_4 != 2 || find_driver(team, seat_4) != 0) {
-            sprintf((int)text_9, (int)DAT_0071a890, driver_name(find_driver(team, seat_4) - 1));
+            sprintf((int)text_9, "%s", driver_name(find_driver(team, seat_4) - 1));
             y_2 += 0x10;
             draw_text((int)text_9, a, y_2, 0);
             y_2 += 3;

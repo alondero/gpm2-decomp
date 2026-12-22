@@ -6,7 +6,7 @@
 #include "control.h"
 #include "team.h"
 
-extern int DAT_0067dc3c;
+extern int sponsors_time_opened;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char text_buffer;
@@ -40,7 +40,7 @@ void sponsor_zones_page_action(void)
             break;
         case 1:
             move_or_drop_sponsor_offers();
-            if (DAT_0067dc3c == 1) {
+            if (sponsors_time_opened == 1) {
                 show_sponsors_time_page();
             }
             else {

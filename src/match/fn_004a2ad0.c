@@ -13,7 +13,6 @@ extern char text_buffer;
 extern int app_instance;
 extern char page_background;
 extern short track_number;
-extern char s_tracks_track_d_pcx_00718a74[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -31,7 +30,7 @@ void draw_grid_editor_page(void)
     int this_third;
 
     the_counter = 0;
-    sprintf(the_buffer, s_tracks_track_d_pcx_00718a74, (int)track_number);
+    sprintf(the_buffer, "tracks\\track%d.pcx", (int)track_number);
     if (page_background != 18) {
         load_backdrop(the_buffer, 4);
         save_screen();

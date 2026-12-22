@@ -1,26 +1,26 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00509b20.
 
-extern char DAT_0055d414;
+extern char file_send_is_stored;
 extern int notice_kind;
 extern int notice_answer;
-extern char DAT_0055dbd0;
+extern char file_send_failures;
 extern int file_being_sent;
-extern int DAT_0055dc38;
-extern int DAT_0055dc3c;
-extern int DAT_0055dbe0;
-extern int DAT_0054e800;
+extern int sent_file_kind;
+extern int sent_file_target;
+extern int sent_file_data;
+extern int sent_file_name;
 extern int link_window;
 extern int link_app;
 extern int (*link_packet_handler)();
 extern int page_flags;
 extern int page_event;
-extern int DAT_0071b974;
-extern int DAT_0071b978;
-extern char DAT_0071b98c;
-extern char DAT_0071b990;
+extern int serial_transfer_wanted;
+extern int file_transfer_is_open;
+extern char serial_link_is_busy;
+extern char file_send_requested;
 extern int DAT_0071b9a4;
-extern int DAT_0071b9a8;
+extern int transfer_dialog;
 int clear_icon_bar();
 int notice_dialog();
 int FUN_00507950();
@@ -42,27 +42,27 @@ void send_file_over_serial(void)
     int the_ptr;
 
     the_owner = link_window;
-    DAT_0071b990 = 0;
-    DAT_0071b98c = 1;
-    DAT_0071b978 = 1;
-    DAT_0055dbd0 = 0;
+    file_send_requested = 0;
+    serial_link_is_busy = 1;
+    file_transfer_is_open = 1;
+    file_send_failures = 0;
     the_state = link_app;
     the_ptr = (int)&file_being_sent;
-    DAT_0055dbe0 = the_ptr;
+    sent_file_data = the_ptr;
     notice_kind = 1;
     notice_answer = 0;
     FUN_0053a4e0(DAT_0071b9a4);
     cb_7 = (int)notice_dialog;
-    DAT_0071b9a8 = CreateDialogParamA(0, 0x6d, the_owner, cb_7, 1);
-    this_rr = FUN_0053a290(*(int *)(the_state + 0x866), (int)&DAT_0054e800, (int)FUN_00507950, (int)FUN_005079b0, 0);
-    DestroyWindow(DAT_0071b9a8);
-    DAT_0071b98c = 0;
-    DAT_0071b978 = 0;
+    transfer_dialog = CreateDialogParamA(0, 0x6d, the_owner, cb_7, 1);
+    this_rr = FUN_0053a290(*(int *)(the_state + 0x866), (int)&sent_file_name, (int)FUN_00507950, (int)FUN_005079b0, 0);
+    DestroyWindow(transfer_dialog);
+    serial_link_is_busy = 0;
+    file_transfer_is_open = 0;
     close_waiting_notice();
-    DAT_0055d414 = 0;
-    DAT_0071b974 = 0;
-    if (DAT_0055dc3c == 0xfb) {
-        *(int *)(the_qq + 2) = DAT_0055dc38;
+    file_send_is_stored = 0;
+    serial_transfer_wanted = 0;
+    if (sent_file_target == 0xfb) {
+        *(int *)(the_qq + 2) = sent_file_kind;
         link_packet_handler(the_qq, 0);
         clear_icon_bar();
         page_flags = 0x10;

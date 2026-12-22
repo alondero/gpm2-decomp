@@ -12,9 +12,9 @@ extern unsigned char drop_down_menu;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_00716850;
-extern unsigned char DAT_00716880;
-extern unsigned char *PTR_s_xxxxx_00715fc0;
+extern unsigned char drop_down_menu_lines;
+extern unsigned char drop_down_menu_strings;
+extern unsigned char *short_rating_bars;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
 int shade_area(int x, int y, int width, int height, int shade);
@@ -34,12 +34,12 @@ void draw_drop_down_panel(void)
     UINT the_string_id;
 
     row_k = 0;
-    the_string_id = *(UINT *)(&DAT_00716880 + (unsigned int)drop_down_menu * 4);
+    the_string_id = *(UINT *)(&drop_down_menu_strings + (unsigned int)drop_down_menu * 4);
     i = (unsigned int)menu_left;
     j = (unsigned int)menu_top;
     the_width = panel_controls[0].right - i;
     this_height = j;
-    for (; row_k < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)drop_down_menu * 2);
+    for (; row_k < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2);
         row_k = row_k + 1) {
         if (menu_row == row_k) {
             fill_area(i, j, the_width, 0x10, 0xb);
@@ -49,8 +49,8 @@ void draw_drop_down_panel(void)
             shade_area(i, j, the_width, 0x10, 0x600);
             text_colour = 0xb;
         }
-        if (*(int *)(&DAT_00716880 + (unsigned int)drop_down_menu * 4) == 0) {
-            draw_text((&PTR_s_xxxxx_00715fc0)[row_k], i + 0x2a, j, 0);
+        if (*(int *)(&drop_down_menu_strings + (unsigned int)drop_down_menu * 4) == 0) {
+            draw_text((&short_rating_bars)[row_k], i + 0x2a, j, 0);
         }
         else if (drop_down_menu == 0xe) {
             LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);

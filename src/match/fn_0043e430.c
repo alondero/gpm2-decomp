@@ -5,7 +5,6 @@ extern char points_for_place[];
 extern char panel_text[];
 extern int scratch_buffer;
 extern int panel_control;
-extern char DAT_007170d0[];
 extern int draw_panel_control();
 extern int close_panel();
 extern int refresh_panel();
@@ -44,7 +43,7 @@ void winning_points_panel_action(void)
         entered_2 = atoi((int)(panel_text + panel_control * 0x32));
         entered_2 = entered_2 < 0x55 ? entered_2 : 0x55;
         *(short *)(points_for_place + local_c * 2) = entered_2;
-        sprintf((int)(panel_text + panel_control * 0x32), (int)DAT_007170d0, *(short *)(points_for_place + local_c * 2));
+        sprintf((int)(panel_text + panel_control * 0x32), "%d", *(short *)(points_for_place + local_c * 2));
         draw_panel_control(panel_control, 0);
         refresh_panel();
         return;

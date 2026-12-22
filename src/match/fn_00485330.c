@@ -14,7 +14,7 @@ extern unsigned char page_background;
 extern int panel_control;
 extern unsigned int panel_event;
 extern int active_control;
-extern unsigned int _DAT_00645fcc;
+extern unsigned int shown_car;
 int restore_screen();
 int show_area(int x, int y, int width, int height);
 int show_race_page(void);
@@ -58,7 +58,7 @@ void pick_car_on_track_page_action(void)
             local_1 = page_event == 1;
         }
         if (local_1) {
-            _DAT_00645fcc = the_control_value;
+            shown_car = the_control_value;
             draw_car_details_panel();
         }
         else {

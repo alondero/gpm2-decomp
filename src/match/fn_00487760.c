@@ -4,14 +4,14 @@
 extern unsigned int race_clock_stopped;
 extern unsigned short race_flags;
 extern unsigned int page_draw;
-extern unsigned int _DAT_0066d3b8;
+extern unsigned int race_clock_needs_start;
 int stop_page_timer(void);
 int draw_race_page(void);
 int draw_race_buttons(unsigned int param_1, int redraw);
 
 void stop_race_clock(void)
 {
-    _DAT_0066d3b8 = 0;
+    race_clock_needs_start = 0;
     if (race_clock_stopped == 0) {
         if ((race_flags & 0x100) != 0) {
             race_clock_stopped = 1;

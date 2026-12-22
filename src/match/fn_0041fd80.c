@@ -14,25 +14,7 @@ extern int control_pictures;
 extern int page_subject;
 extern int page_button_pictures;
 extern char staff_kind;
-extern char DAT_00715e10;
-extern char DAT_00715e14;
-extern char DAT_00715e18;
-extern char DAT_00715e1c;
-extern char DAT_00715e20;
-extern char DAT_00715e24;
-extern char DAT_00715e28;
-extern char DAT_00715e2c;
-extern char DAT_00715e30;
-extern char DAT_00715e34;
-extern char DAT_00715e38;
-extern char DAT_00715e3c;
-extern char DAT_00715e40;
-extern char DAT_00715e44;
-extern char DAT_00715e48;
-extern char DAT_00715e4c;
-extern char DAT_00715e50;
 extern int control_count;
-extern char s_persbutt_edy_00715e00[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int ignore_key(void);
 int draw_staff_offer_page(void);
@@ -49,53 +31,53 @@ void show_staff_offer_page(void)
     char text [132];
 
     control_pictures = page_button_pictures;
-    load_file(s_persbutt_edy_00715e00, control_pictures, 0x5280);
+    load_file("persbutt.edy", control_pictures, 0x5280);
     unsaved_changes = 1;
     letter_y = 0xf4;
     open_page(draw_staff_offer_page, staff_offer_page_action, ignore_key);
-    add_control(0, &DAT_00715e10, 0x21f, 0x195, 2, 0x400d, 1, 5, 0);
+    add_control(0, "", 0x21f, 0x195, 2, 0x400d, 1, 5, 0);
     switch(staff_kind) {
     case 4:
-        sprintf(text, &DAT_00715e14, designers[page_subject].salary);
+        sprintf(text, "%ld", designers[page_subject].salary);
         add_text_field(0x225, 0x104, 0x264, 0x114, 0, 9, text, 0x100);
-        sprintf(text, &DAT_00715e18, designers[page_subject].contract_length);
+        sprintf(text, "%d", designers[page_subject].contract_length);
         add_text_field(0x247, 0x11c, 0x264, 300, 0, 2, text, 0x100);
-        sprintf(text, &DAT_00715e1c, designers[page_subject].race_bonus);
+        sprintf(text, "%ld", designers[page_subject].race_bonus);
         add_text_field(0x21a, 0x138, 0x264, 0x148, 0, 8, text, 0x100);
-        sprintf(text, &DAT_00715e20, designers[page_subject].championship_bonus);
+        sprintf(text, "%ld", designers[page_subject].championship_bonus);
         add_text_field(0x21a, 0x14c, 0x264, 0x15c, 0, 8, text, 0x100);
         break;
     case 5:
-        sprintf(text, &DAT_00715e24, engineers[page_subject].salary);
+        sprintf(text, "%ld", engineers[page_subject].salary);
         add_text_field(0x225, 0x104, 0x264, 0x114, 0, 9, text, 0x100);
-        sprintf(text, &DAT_00715e28, engineers[page_subject].contract_length);
+        sprintf(text, "%d", engineers[page_subject].contract_length);
         add_text_field(0x247, 0x11c, 0x264, 300, 0, 2, text, 0x100);
-        sprintf(text, &DAT_00715e2c, engineers[page_subject].race_bonus);
+        sprintf(text, "%ld", engineers[page_subject].race_bonus);
         add_text_field(0x21a, 0x138, 0x264, 0x148, 0, 8, text, 0x100);
-        sprintf(text, &DAT_00715e30, engineers[page_subject].championship_bonus);
+        sprintf(text, "%ld", engineers[page_subject].championship_bonus);
         add_text_field(0x21a, 0x14c, 0x264, 0x15c, 0, 8, text, 0x100);
         break;
     case 6:
-        sprintf(text, &DAT_00715e34, mechanics[page_subject].salary);
+        sprintf(text, "%ld", mechanics[page_subject].salary);
         add_text_field(0x225, 0x104, 0x264, 0x114, 0, 9, text, 0x100);
-        sprintf(text, &DAT_00715e38, mechanics[page_subject].contract_length);
+        sprintf(text, "%d", mechanics[page_subject].contract_length);
         add_text_field(0x247, 0x11c, 0x264, 300, 0, 2, text, 0x100);
-        sprintf(text, &DAT_00715e3c, mechanics[page_subject].race_bonus);
+        sprintf(text, "%ld", mechanics[page_subject].race_bonus);
         add_text_field(0x21a, 0x138, 0x264, 0x148, 0, 8, text, 0x100);
-        sprintf(text, &DAT_00715e40, mechanics[page_subject].championship_bonus);
+        sprintf(text, "%ld", mechanics[page_subject].championship_bonus);
         add_text_field(0x21a, 0x14c, 0x264, 0x15c, 0, 8, text, 0x100);
         break;
     case 7:
-        sprintf(text, &DAT_00715e44, commercial_managers[page_subject].salary);
+        sprintf(text, "%ld", commercial_managers[page_subject].salary);
         add_text_field(0x225, 0x104, 0x264, 0x114, 0, 9, text, 0x100);
-        sprintf(text, &DAT_00715e48, commercial_managers[page_subject].contract_length);
+        sprintf(text, "%d", commercial_managers[page_subject].contract_length);
         add_text_field(0x247, 0x11c, 0x264, 300, 0, 2, text, 0x100);
-        sprintf(text, &DAT_00715e4c, (unsigned int)commercial_managers[page_subject].commission);
+        sprintf(text, "%ld", (unsigned int)commercial_managers[page_subject].commission);
         add_text_field(0x21a, 0x138, 0x264, 0x148, 0, 2, text, 0x100);
         add_hotspot(0, 0xd7, 0xb2, 1, 1);
         break;
     }
-    add_control(0, &DAT_00715e50, 0x1d9, 0x195, 2, 0, 1, 7, 0);
+    add_control(0, "", 0x1d9, 0x195, 2, 0, 1, 7, 0);
     offer_control_count = control_count;
     show_page(0);
 }

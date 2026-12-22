@@ -14,7 +14,6 @@ extern int page_button_pictures;
 extern int main_window;
 extern int app_instance;
 extern short current_year;
-extern char s_general_edy_0071aff8[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_achievement_page(void);
@@ -30,7 +29,7 @@ void open_results_page(unsigned int icon)
     int the_message;
 
     control_pictures = page_button_pictures;
-    load_file(s_general_edy_0071aff8, control_pictures, 0x7bc0);
+    load_file("general.edy", control_pictures, 0x7bc0);
     page_choice_1 = (int)(short)player_team;
     switch(icon) {
     case 0:

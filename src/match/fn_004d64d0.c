@@ -5,7 +5,7 @@
 
 extern unsigned int network_player;
 extern unsigned int tag_player_it;
-extern unsigned char DAT_00719a20;
+extern unsigned char tag_player_picture;
 extern char *saved_screen;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -25,7 +25,7 @@ void draw_tag_player(int player, int flags)
     }
     else {
         draw_picture(the_picture, tag_players[player].x,
-            tag_players[player].y, 0x10, 0x10, &DAT_00719a20);
+            tag_players[player].y, 0x10, 0x10, &tag_player_picture);
     }
     if ((flags & 1) != 0) {
         show_area(tag_players[player].x,

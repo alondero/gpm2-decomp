@@ -18,11 +18,7 @@ extern short player_team;
 extern unsigned char text_colour;
 extern int app_instance;
 extern unsigned int scratch_buffer;
-extern unsigned char DAT_00715d54;
-extern unsigned char DAT_00715d58;
-extern unsigned char DAT_00715d5c;
 extern unsigned char *country_names;
-extern char s__d__d_00715d4c[];
 int draw_number(int number, int x, int y, int font);
 int draw_text();
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -191,13 +187,13 @@ void draw_driver_offer_page(void)
     load_helmet(page_choice_1);
     draw_picture(0, the_x + 0xc9, 0x38, 0x40, 0x40, scratch_buffer);
     draw_driver_salary(page_choice_1, local_18 + 5, 0xa1, 1);
-    sprintf(text_o, s__d__d_00715d4c, (unsigned int)drivers[page_choice_1].contract_races_left,
+    sprintf(text_o, "%d/%d", (unsigned int)drivers[page_choice_1].contract_races_left,
         (unsigned int)drivers[page_choice_1].contract_races);
     draw_text(text_o, local_25 + 5, 0xa1, 0);
     if (drivers[page_choice_1].pays_to_drive == 0) {
-        draw_money(&DAT_00715d54, drivers[page_choice_1].race_bonus, local_1 + 5,
+        draw_money("", drivers[page_choice_1].race_bonus, local_1 + 5,
             0xb4, 0);
-        draw_money(&DAT_00715d58, drivers[page_choice_1].championship_bonus, local_1 + 5,
+        draw_money("", drivers[page_choice_1].championship_bonus, local_1 + 5,
             0xc4, 0);
     }
     if (driver_has_no_team(page_choice_1) != 0) {
@@ -236,7 +232,7 @@ void draw_driver_offer_page(void)
         k = draw_text(this_text, k + 4, 100, 0) + 4;
     }
     if ((char)drivers[page_choice_1].absence_races != 0) {
-        k = draw_text(&DAT_00715d5c, k, 100, 0) + 4;
+        k = draw_text(", ", k, 100, 0) + 4;
         if (drivers[page_choice_1].absence_cause == 0) {
             LoadStringA(app_instance, 0x23b3, &text_buffer, 0xff);
             this_slot25 = &text_buffer;

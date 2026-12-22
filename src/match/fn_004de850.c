@@ -3,8 +3,8 @@
 
 #include "mail.h"
 
-extern unsigned char DAT_005c9488;
-extern unsigned char DAT_005c9489;
+extern unsigned char viewed_mail_message;
+extern unsigned char viewed_mail_team;
 extern short page_context;
 extern unsigned int active_control;
 int advance_game(char key);
@@ -20,9 +20,9 @@ void mail_from_action(void)
         advance_game(0);
         break;
     case 1:
-        mail[(unsigned int)DAT_005c9489][(unsigned int)DAT_005c9488].kind =
-            -abs((int)mail[(unsigned int)DAT_005c9489][(unsigned int)DAT_005c9488].kind);
-        remove_deleted_mail(DAT_005c9489);
+        mail[(unsigned int)viewed_mail_team][(unsigned int)viewed_mail_message].kind =
+            -abs((int)mail[(unsigned int)viewed_mail_team][(unsigned int)viewed_mail_message].kind);
+        remove_deleted_mail(viewed_mail_team);
     case 2:
         if (page_context == 10) {
             show_new_mail_page();

@@ -3,16 +3,14 @@
 
 extern unsigned char cheats_on;
 extern char panel_text;
-extern char s_Cheat_Mode__Off_00715a54[];
-extern char s_Cheat_Mode__On_00715a44[];
 int strcpy();
 
 void set_cheat_mode_label(void)
 {
     if (cheats_on != 0) {
-        strcpy(&panel_text + 0x1f4, s_Cheat_Mode__On_00715a44);
+        strcpy(&panel_text + 0x1f4, "Cheat Mode: On");
     }
     else {
-        strcpy(&panel_text + 0x1f4, s_Cheat_Mode__Off_00715a54);
+        strcpy(&panel_text + 0x1f4, "Cheat Mode: Off");
     }
 }

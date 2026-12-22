@@ -7,11 +7,8 @@ extern unsigned char page_text;
 extern int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned char team_names;
-extern unsigned char DAT_007172f8;
 extern int active_control;
 extern unsigned char *manager_names;
-extern char s_flitest_007172e8[];
-extern char s_flitest_007172f0[];
 int close_panel(int flags);
 int show_main_page(void);
 int name_every_chassis(void);
@@ -47,7 +44,7 @@ void quick_start_page_action(void)
         show_career_options_page();
         break;
     case 5:
-        if (_stricmp(&team_names, s_flitest_007172e8) == 0) {
+        if (_stricmp(&team_names, "flitest") == 0) {
             FUN_00449e00();
         }
         else {
@@ -58,8 +55,8 @@ void quick_start_page_action(void)
         }
         break;
     case 6:
-        if (_stricmp(&team_names, s_flitest_007172f0) == 0) {
-            play_movie(manager_names, &DAT_007172f8, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50);
+        if (_stricmp(&team_names, "flitest") == 0) {
+            play_movie(manager_names, "NULL", 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50);
         }
         else {
             close_panel(4);

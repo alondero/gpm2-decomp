@@ -15,14 +15,7 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_0;
-extern int unused_1;
-extern int unused_0;
+extern char app_title[];
 extern char no_key_action[];
 extern char draw_team_drivers_page[];
 extern char draw_pick_driver_to_hire_panel[];
@@ -52,7 +45,7 @@ extern char draw_supplier_offer_panel[];
 extern char draw_start_lights_page[];
 extern char draw_live_results_page[];
 extern char draw_two_cars_page[];
-extern char DAT_0054e124;
+extern char pit_choices_fixed;
 extern char DAT_0054e125;
 extern char DAT_0054e126;
 extern char link_choice[];
@@ -64,47 +57,43 @@ extern int link_window;
 extern int network_player;
 extern int network_players;
 extern int network_mode;
-extern unsigned char DAT_00589fa2;
+extern unsigned char players_at_announcement;
 extern int race_list_owner;
-extern unsigned char DAT_00589fac;
-extern int DAT_00589fc0;
-extern int DAT_00589fd0;
-extern int DAT_00589fd4;
+extern unsigned char players_leaving;
+extern int shared_save_kind;
+extern int shared_saves_received;
+extern int waiting_for_link_players;
 extern unsigned char players_ready;
-extern int DAT_005ca004;
-extern int DAT_005ca00c;
+extern int players_after_race;
+extern int players_before_race;
 extern int events_to_run;
 extern char DAT_005ca180[];
 extern int DAT_00638ba8;
 extern short race_team;
 extern char focus_car[];
 extern short page_context;
-extern unsigned char DAT_00645dd7;
-extern unsigned char DAT_00645fd0;
+extern unsigned char teams_received;
+extern unsigned char players_on_results;
 extern char player_focus_cars[];
 extern char lap_positions[];
 extern char car_incident[];
 extern char DAT_00662c80[];
-extern char DAT_0066d1b4[];
+extern char player_at_announcement[];
 extern short laps_to_run;
 extern int car_out_count;
 extern short race_view_on;
 extern unsigned char session_type;
-extern char DAT_0066dea0[];
-extern char DAT_0066dea4[];
-extern char DAT_0066dea8[];
 extern char coverage_flags[];
 extern unsigned short race_flags;
 extern int coverage_queue_length;
-extern char DAT_0066e540[];
 extern short two_cars_view_on;
 extern char session_started;
 extern short race_seat;
-extern int DAT_00695f00;
+extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_0069cba4;
+extern char chosen_link_team;
 extern char fastest_pit_times[];
 extern char team_names[];
 extern char DAT_0069f978[];
@@ -121,17 +110,11 @@ extern int app_instance;
 extern short current_year;
 extern int control_count;
 extern int active_control;
-extern int DAT_0071875c;
+extern int session_was_resumed;
 extern int DAT_0071b630;
 extern int DAT_0071b634;
-extern char DAT_0071b750[];
-extern char DAT_0071b7bc[];
-extern char DAT_0071b7c0[];
-extern char DAT_0071b7cc[];
-extern char DAT_0071b7dc[];
-extern char DAT_0071b7ec[];
 extern int link_is_blocked;
-extern int DAT_0071be78;
+extern int pit_stops_expected;
 struct block_18 { char bytes[18]; };
 extern int show_panel();
 extern int close_panel();
@@ -259,17 +242,6 @@ extern int strchr();
 extern int strcpy();
 
 // Below the declarations, because above them it would change the operand order.
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
 #include "coverage.h"
 #include "lap.h"
 
@@ -359,9 +331,9 @@ void receive_game_packet(int param_1, int name)
         sprintf((int)_f.name, "%s\\%s", (int)game_folder, (int)file_being_sent);
     }
     refresh_race_pages();
-    if (ui_mode == 0xb && (DAT_00695f00 == (int)draw_race_page || windows[0].page_draw == (int)draw_race_page)) {
+    if (ui_mode == 0xb && (page_draw == (int)draw_race_page || windows[0].page_draw == (int)draw_race_page)) {
         _f.local_e8 = 1;
-        if (DAT_00695f00 == (int)draw_race_page) {
+        if (page_draw == (int)draw_race_page) {
             _f.local_4 = 1;
         }
     }
@@ -389,7 +361,7 @@ void receive_game_packet(int param_1, int name)
                 sprintf((int)_f.other_name, "%s%s", (int)(link_choice + 0x34), _f.data_2 + 2);
                 _f.local_1dc = 0x80;
                 receive_game_packet((int)_f.local_1f0, (int)_f.other_name);
-                if (DAT_00695f00 != (int)draw_transport_page) {
+                if (page_draw != (int)draw_transport_page) {
                     close_notice();
                 }
                 return;
@@ -430,7 +402,7 @@ void receive_game_packet(int param_1, int name)
                 default:
                     _f.local_1d6 = *(unsigned char *)(_f.data_2 + 1);
                     receive_game_packet((int)_f.local_1d8, (int)_f.other_name);
-                    if ((network_mode == 0x63 || network_mode == 1) && DAT_00695f00 != (int)draw_transport_page) {
+                    if ((network_mode == 0x63 || network_mode == 1) && page_draw != (int)draw_transport_page) {
                         close_notice();
                     }
                 }
@@ -443,7 +415,7 @@ void receive_game_packet(int param_1, int name)
         save_or_load(0x400, _f.data_2);
         *(short *)player_team = network_player;
         strcpy((int)(link_players[*(short *)player_team].name), (int)(team_names + teams[*(short *)player_team].name * 0x14));
-        DAT_00589fd4 = 0;
+        waiting_for_link_players = 0;
         load_team_logo();
         resume_saved_session();
         clear_icon_bar();
@@ -460,7 +432,7 @@ void receive_game_packet(int param_1, int name)
             no_action("SM_MSG_LOADED_GAME");
             break;
         case 0x82:
-            no_action((int)DAT_0071b750);
+            no_action("SM_MSG_LOADED_GAME_START");
             break;
         case 0x7a:
             no_action("SM_MSG_LOADED_GAME_MODAL");
@@ -502,7 +474,7 @@ void receive_game_packet(int param_1, int name)
         }
         return;
     case 0x83:
-        DAT_00589fac = 1;
+        players_leaving = 1;
         send_packet(0x84, 0, 0xfd, 0, _f.data_2, 2);
         return;
     case 0x84:
@@ -517,31 +489,31 @@ void receive_game_packet(int param_1, int name)
                 if (*(unsigned char *)(_f.data_2) != 0) {
                     LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
                     _f.text_17 = (int)text_buffer;
-                    show_message(main_window, _f.text_17, "Grand Prix Manager 2", 0);
+                    show_message(main_window, _f.text_17, app_title, 0);
                 }
                 else {
                     LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
                     _f.text_16 = (int)text_buffer;
-                    show_message(main_window, _f.text_16, "Grand Prix Manager 2", 0);
+                    show_message(main_window, _f.text_16, app_title, 0);
                 }
             }
         }
         return;
     case 0x85:
     case 0x86:
-        DAT_00589fac++;
-        if (DAT_00589fac == network_players) {
+        players_leaving++;
+        if (players_leaving == network_players) {
             leave_network_game();
             if (*(unsigned char *)(_f.data_2) != network_player) {
                 if (*(unsigned char *)(_f.data_2) != 0) {
                     LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
                     _f.text_15 = (int)text_buffer;
-                    show_message(main_window, _f.text_15, "Grand Prix Manager 2", 0);
+                    show_message(main_window, _f.text_15, app_title, 0);
                 }
                 else {
                     LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
                     _f.text_14 = (int)text_buffer;
-                    show_message(main_window, _f.text_14, "Grand Prix Manager 2", 0);
+                    show_message(main_window, _f.text_14, app_title, 0);
                 }
             }
             if (*(unsigned char *)(_f.data_2) == network_player && *(unsigned char *)(_f.data_2 + 1) != 0) {
@@ -563,7 +535,7 @@ void receive_game_packet(int param_1, int name)
             _f.local_1f4 = *(int *)(_f.buffer_4);
             _f.buffer_4 += 4;
             if (((&network_player)[0] + 0) != _f.local_1f4) {
-                DAT_0069cba4 = *(char *)(_f.buffer_4);
+                chosen_link_team = *(char *)(_f.buffer_4);
                 show_panel(0);
             }
         }
@@ -603,7 +575,7 @@ void receive_game_packet(int param_1, int name)
             cars[_f.local_d8].grid_slot = _f.car;
             cars[_f.local_d8].status = 2;
         }
-        if (DAT_00695f00 == (int)draw_qualifying_times_page) {
+        if (page_draw == (int)draw_qualifying_times_page) {
             draw_session_times_page();
             show_area(0, 0, 0x280, 0x1cc);
         }
@@ -636,7 +608,7 @@ void receive_game_packet(int param_1, int name)
         case 0xd:
             break;
         }
-        show_message(main_window, (int)_f.text_19, "Grand Prix Manager 2", 0);
+        show_message(main_window, (int)_f.text_19, app_title, 0);
         return;
     case 0x7e:
         set_cursor(0x7f00);
@@ -743,7 +715,7 @@ void receive_game_packet(int param_1, int name)
     case 0x48:
         memcpy((int)(&teams[*(unsigned char *)(_f.data_2)].contracts[*(unsigned char *)(_f.data_2 + 1)]), _f.data_2 + 2, 4);
         if (ui_mode == 0xb) {
-            if (DAT_00695f00 == (int)draw_personnel_summary_page) {
+            if (page_draw == (int)draw_personnel_summary_page) {
                 show_page(0);
             }
         }
@@ -760,7 +732,7 @@ void receive_game_packet(int param_1, int name)
             memcpy((int)(&drivers[*(unsigned char *)(_f.data_2)]), _f.data_2 + 2, 0x34);
         }
         if (ui_mode == 0xb) {
-            if (DAT_00695f00 == (int)draw_personnel_summary_page || DAT_00695f00 == (int)draw_team_drivers_page) {
+            if (page_draw == (int)draw_personnel_summary_page || page_draw == (int)draw_team_drivers_page) {
                 show_page(0);
             }
         }
@@ -790,7 +762,7 @@ void receive_game_packet(int param_1, int name)
     case 0x73:
         LoadStringA(app_instance, 0x3b1d, (int)text_buffer, 0xff);
         _f.text_10 = (int)text_buffer;
-        show_message(main_window, _f.text_10, "Grand Prix Manager 2", 0);
+        show_message(main_window, _f.text_10, app_title, 0);
         tell_players_leaving();
         if (palette_is_black() != 0) {
             fade_to_black((int)no_key_action);
@@ -801,7 +773,7 @@ void receive_game_packet(int param_1, int name)
     case 0x15:
         LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
         _f.text_9 = (int)text_buffer;
-        show_message(main_window, _f.text_9, "Grand Prix Manager 2", 0);
+        show_message(main_window, _f.text_9, app_title, 0);
         leave_network_game();
         if (palette_is_black() != 0) {
             fade_to_black((int)no_key_action);
@@ -818,12 +790,12 @@ void receive_game_packet(int param_1, int name)
         if (network_player == 0) {
             LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
             _f.text_8 = (int)text_buffer;
-            show_message(main_window, _f.text_8, "Grand Prix Manager 2", 0);
+            show_message(main_window, _f.text_8, app_title, 0);
         }
         else {
             LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
             _f.text_7 = (int)text_buffer;
-            show_message(main_window, _f.text_7, "Grand Prix Manager 2", 0);
+            show_message(main_window, _f.text_7, app_title, 0);
         }
         leave_network_game();
         if (palette_is_black() != 0) {
@@ -838,12 +810,12 @@ void receive_game_packet(int param_1, int name)
         else {
             load_team_file(_f.data_2);
         }
-        DAT_00589fd0++;
-        if (network_players <= DAT_00589fd0) {
+        shared_saves_received++;
+        if (network_players <= shared_saves_received) {
             wait_for_network(0x5dc);
             send_link_lobby_packet();
             close_notice();
-            if (save_or_load(DAT_00589fc0, (int)DAT_0071b7bc) == 0) {
+            if (save_or_load(shared_save_kind, "") == 0) {
                 send_save_choice(0xfd, 1, 0, 0);
             }
             wait_for_network(0x1f4);
@@ -939,7 +911,7 @@ void receive_game_packet(int param_1, int name)
         if (_f.local_ec == 0 && *(short *)player_team == _f.team) {
             LoadStringA(app_instance, 0x3b85, (int)text_buffer, 0xff);
             _f.text_6 = (int)text_buffer;
-            show_message(main_window, _f.text_6, "Grand Prix Manager 2", 0);
+            show_message(main_window, _f.text_6, app_title, 0);
         }
         return;
     case 0x11:
@@ -983,8 +955,8 @@ void receive_game_packet(int param_1, int name)
                 load_team_file(_f.data_2);
             }
         }
-        DAT_00645dd7++;
-        if (DAT_00645dd7 >= network_players) {
+        teams_received++;
+        if (teams_received >= network_players) {
             for (_f.car = 0; ((&network_players)[0] + 0) > _f.car; _f.car++) {
                 focus_on_team(_f.car);
                 *(char *)(player_focus_cars + _f.car) = *(char *)focus_car;
@@ -1007,10 +979,10 @@ void receive_game_packet(int param_1, int name)
         if (*(int *)(_f.buffer_4) != 7) {
             close_notice();
         }
-        if (DAT_0071be78 != 0 && *(int *)(_f.buffer_4) != 6) {
+        if (pit_stops_expected != 0 && *(int *)(_f.buffer_4) != 6) {
             return;
         }
-        DAT_0071be78 = 0;
+        pit_stops_expected = 0;
         if (network_player == 0) {
             stop_race_clock();
         }
@@ -1056,10 +1028,10 @@ void receive_game_packet(int param_1, int name)
             _f.buffer_4 += 4;
             _f.team = *(int *)(_f.buffer_4);
             if (session_type <= _f.team) {
-                DAT_0071be78 = 1;
+                pit_stops_expected = 1;
                 session_type = (char)_f.team;
                 _f.buffer_4 += 4;
-                DAT_0054e124 = *(char *)(_f.buffer_4);
+                pit_choices_fixed = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
                 DAT_0054e125 = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
@@ -1078,7 +1050,7 @@ void receive_game_packet(int param_1, int name)
                     race_flags = race_flags & 0xffef;
                 }
                 _f.buffer_4 += 4;
-                DAT_0071875c = *(int *)(_f.buffer_4);
+                session_was_resumed = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
                 *(short *)(network_player * 0x1212 + DAT_00638ba8 + 6) = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
@@ -1099,7 +1071,7 @@ void receive_game_packet(int param_1, int name)
             }
             break;
         case 3:
-            if (DAT_00695f00 == (int)draw_scrutineering_page) {
+            if (page_draw == (int)draw_scrutineering_page) {
                 break;
             }
             close_windows();
@@ -1143,7 +1115,7 @@ void receive_game_packet(int param_1, int name)
             }
             break;
         case 6:
-            if (network_player == 0 && (_f.local_e8 != 0 || DAT_00695f00 == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
+            if (network_player == 0 && (_f.local_e8 != 0 || page_draw == (int)draw_two_cars_page || windows[0].page_draw == (int)draw_two_cars_page)) {
                 resume_race_clock();
             }
             break;
@@ -1170,7 +1142,7 @@ void receive_game_packet(int param_1, int name)
             show_transport_page();
             break;
         }
-        if (DAT_00695f00 == (int)draw_session_times_page && race_view_on == 0) {
+        if (page_draw == (int)draw_session_times_page && race_view_on == 0) {
             start_race_clock();
         }
         return;
@@ -1191,7 +1163,7 @@ void receive_game_packet(int param_1, int name)
             teams[_f.team].tyre_supplier = (char)_f.car;
             teams[_f.team].tyre_races_left = *(char *)(_f.data_2);
             teams[_f.team].tyre_races = teams[_f.team].tyre_races_left;
-            if (ui_mode == 0xb && DAT_00695f00 == (int)draw_tyre_contract_page) {
+            if (ui_mode == 0xb && page_draw == (int)draw_tyre_contract_page) {
                 show_page(0);
             }
             break;
@@ -1199,7 +1171,7 @@ void receive_game_packet(int param_1, int name)
             teams[_f.team].fuel_supplier = (char)_f.car;
             teams[_f.team].fuel_races_left = *(char *)(_f.data_2);
             teams[_f.team].fuel_races = teams[_f.team].fuel_races_left;
-            if (ui_mode == 0xb && DAT_00695f00 == (int)draw_fuel_contract_page) {
+            if (ui_mode == 0xb && page_draw == (int)draw_fuel_contract_page) {
                 show_page(0);
             }
             break;
@@ -1207,7 +1179,7 @@ void receive_game_packet(int param_1, int name)
             teams[_f.team].parts_supplier = (char)_f.car;
             teams[_f.team].parts_races_left = *(char *)(_f.data_2);
             teams[_f.team].parts_races = teams[_f.team].parts_races_left;
-            if (ui_mode == 0xb && DAT_00695f00 == (int)draw_spares_contract_page) {
+            if (ui_mode == 0xb && page_draw == (int)draw_spares_contract_page) {
                 show_page(0);
             }
             break;
@@ -1217,7 +1189,7 @@ void receive_game_packet(int param_1, int name)
                 teams[_f.team].security_races_left = *(char *)(_f.data_2);
                 teams[_f.team].security_races = teams[_f.team].security_races_left;
             }
-            if (ui_mode == 0xb && DAT_00695f00 == (int)draw_security_contract_page) {
+            if (ui_mode == 0xb && page_draw == (int)draw_security_contract_page) {
                 show_page(0);
             }
             break;
@@ -1226,14 +1198,14 @@ void receive_game_packet(int param_1, int name)
             break;
         case 9:
             teams[_f.team].engine_races_left = (char)_f.car;
-            if (ui_mode == 0xb && (DAT_00695f00 == (int)draw_personnel_summary_page || DAT_00695f00 == (int)draw_engine_contract_page)) {
+            if (ui_mode == 0xb && (page_draw == (int)draw_personnel_summary_page || page_draw == (int)draw_engine_contract_page)) {
                 show_page(0);
             }
             break;
         case 8:
             teams[_f.team].engine_seasons = 1;
             teams[_f.team].engine = (char)_f.car;
-            if (ui_mode == 0xb && (DAT_00695f00 == (int)draw_personnel_summary_page || DAT_00695f00 == (int)draw_engine_contract_page)) {
+            if (ui_mode == 0xb && (page_draw == (int)draw_personnel_summary_page || page_draw == (int)draw_engine_contract_page)) {
                 show_page(0);
             }
             break;
@@ -1244,7 +1216,7 @@ void receive_game_packet(int param_1, int name)
                 drivers[_f.car].seat = _f.team & 3;
                 drivers[_f.car].team = _f.team >> 2;
             }
-            if (ui_mode == 0xb && (DAT_00695f00 == (int)draw_team_drivers_page || DAT_00695f00 == (int)draw_personnel_summary_page)) {
+            if (ui_mode == 0xb && (page_draw == (int)draw_team_drivers_page || page_draw == (int)draw_personnel_summary_page)) {
                 show_page(0);
             }
             else {
@@ -1285,14 +1257,14 @@ void receive_game_packet(int param_1, int name)
         else {
             _f.team = 0;
         }
-        if (DAT_00695f00 != (int)draw_qualifying_times_page) {
-            DAT_00695f00 = (int)draw_qualifying_times_page;
+        if (page_draw != (int)draw_qualifying_times_page) {
+            page_draw = (int)draw_qualifying_times_page;
             control_count = 0;
         }
         show_received_qualifying_times(name);
         add_system_menu();
         if (_f.team != 0) {
-            load_backdrop((int)DAT_0071b7c0, 0x104);
+            load_backdrop("dumgame.pcx", 0x104);
         }
         return;
     case 0x1c:
@@ -1577,8 +1549,8 @@ void receive_game_packet(int param_1, int name)
         }
         return;
     case 0x37:
-        DAT_00645fd0++;
-        if (DAT_00645fd0 >= network_players) {
+        players_on_results++;
+        if (players_on_results >= network_players) {
             send_packet(0x38, 0, 0xfb, 0, (int)player_team, 2);
         }
         return;
@@ -1681,7 +1653,7 @@ void receive_game_packet(int param_1, int name)
         _f.car = *(int *)(_f.buffer_4);
         _f.buffer_4 += 4;
         add_news(_f.team, _f.local_d8, _f.car);
-        if (ui_mode == 0xb && DAT_00695f00 == (int)draw_news_page) {
+        if (ui_mode == 0xb && page_draw == (int)draw_news_page) {
             page_context = 0;
             show_all_news(page_choice_1);
         }
@@ -1730,28 +1702,28 @@ void receive_game_packet(int param_1, int name)
         }
         return;
     case 0x57:
-        DAT_005ca00c++;
-        if (network_players == DAT_005ca00c) {
+        players_before_race++;
+        if (network_players == players_before_race) {
             close_notice();
-            sprintf((int)_f.other_name, (int)DAT_0071b7cc, (int)game_folder);
+            sprintf((int)_f.other_name, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)_f.other_name);
             send_file(0xfb, (int)_f.other_name, 0x58);
         }
         return;
     case 0x5a:
-        DAT_005ca004++;
-        if (network_players == DAT_005ca004) {
+        players_after_race++;
+        if (network_players == players_after_race) {
             close_notice();
-            sprintf((int)_f.other_name, (int)DAT_0071b7dc, (int)game_folder);
+            sprintf((int)_f.other_name, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)_f.other_name);
             send_file(0xfb, (int)_f.other_name, 0x59);
         }
         return;
     case 0x71:
-        DAT_005ca004++;
-        if (network_players == DAT_005ca004) {
+        players_after_race++;
+        if (network_players == players_after_race) {
             close_notice();
-            sprintf((int)_f.other_name, (int)DAT_0071b7ec, (int)game_folder);
+            sprintf((int)_f.other_name, "%s\\SaveGame.GPS", (int)game_folder);
             save_or_load(1, (int)_f.other_name);
             send_file(0xfb, (int)_f.other_name, 0x70);
         }
@@ -1770,11 +1742,11 @@ void receive_game_packet(int param_1, int name)
         }
         teams[_f.team].cash = *(int *)(_f.data_2);
         if (((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
-            if (DAT_00695f00 == (int)draw_internals_page) {
+            if (page_draw == (int)draw_internals_page) {
                 load_internal_part_pictures();
             }
             else {
-                if (DAT_00695f00 == (int)draw_externals_page) {
+                if (page_draw == (int)draw_externals_page) {
                     load_external_part_pictures();
                 }
             }
@@ -1784,13 +1756,13 @@ void receive_game_packet(int param_1, int name)
     case 0x64:
         set_window_title(0);
         DAT_0071b634 = 1;
-        if (DAT_00695f00 == (int)draw_live_results_page) {
+        if (page_draw == (int)draw_live_results_page) {
             page_context = 1;
             active_control = 1;
             live_results_page_action();
         }
         else {
-            if (DAT_00695f00 == (int)draw_pick_car_on_track_page) {
+            if (page_draw == (int)draw_pick_car_on_track_page) {
                 active_control = 1;
                 pick_car_on_track_page_action();
             }
@@ -1804,7 +1776,7 @@ void receive_game_packet(int param_1, int name)
     case 0x69:
         load_high_scores();
         insert_high_score(_f.data_2);
-        if (DAT_00695f00 == (int)draw_high_scores_page) {
+        if (page_draw == (int)draw_high_scores_page) {
             show_page(0);
         }
         return;
@@ -1817,7 +1789,7 @@ void receive_game_packet(int param_1, int name)
         _f.data_2++;
         chassis[_f.team][_f.local_d8].rear_wing = *(unsigned char *)(_f.data_2);
         _f.data_2++;
-        if (ui_mode == 0xb && DAT_00695f00 == (int)draw_car_setup_page && ((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
+        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && ((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             fill_setup_fields();
             show_page(0);
         }
@@ -1836,7 +1808,7 @@ void receive_game_packet(int param_1, int name)
         _f.buffer_4 += 4;
         chassis[_f.team][_f.local_d8].tyre_pressure = *(int *)(_f.buffer_4);
         _f.buffer_4 += 4;
-        if (ui_mode == 0xb && DAT_00695f00 == (int)draw_car_setup_page && ((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
+        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && ((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             fill_setup_fields();
             show_page(0);
         }
@@ -1852,7 +1824,7 @@ void receive_game_packet(int param_1, int name)
             chassis[_f.team][_f.local_d8].gear_ratio[_f.car] = *(unsigned char *)(_f.data_2);
             _f.data_2++;
         }
-        if (ui_mode == 0xb && DAT_00695f00 == (int)draw_car_setup_page && ((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
+        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && ((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             fill_setup_fields();
             show_page(0);
         }
@@ -1892,9 +1864,9 @@ void receive_game_packet(int param_1, int name)
         KillTimer(main_window, 0x1e);
         return;
     case 0x7f:
-        *(char *)(DAT_0066d1b4 + *(int *)(param_1 + 0xa)) = 1;
-        DAT_00589fa2++;
-        if (DAT_00589fa2 == network_players) {
+        *(char *)(player_at_announcement + *(int *)(param_1 + 0xa)) = 1;
+        players_at_announcement++;
+        if (players_at_announcement == network_players) {
             enable_control(1, 1);
             store_window(0, main_window);
         }
@@ -1905,7 +1877,7 @@ void receive_game_packet(int param_1, int name)
         return;
     case 0x88:
         session_started = *(char *)(_f.buffer_4);
-        if (session_started != 0 && DAT_00695f00 == (int)draw_start_lights_page) {
+        if (session_started != 0 && page_draw == (int)draw_start_lights_page) {
             open_race_page();
         }
         return;

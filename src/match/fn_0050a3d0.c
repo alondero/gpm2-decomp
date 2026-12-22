@@ -3,7 +3,7 @@
 
 extern int network_mode;
 extern int packet_count;
-extern unsigned char DAT_0053ecd0[];
+extern unsigned char stored_packets[];
 int sprintf();
 int memmove();
 void cull_dde_packets();
@@ -32,7 +32,7 @@ continuation:
     sprintf(before_2, "$s B4 cull=%d", packet_count);
     log_network_text(before_2);
     the_remaining = packet_count * 0x7f;
-    record_8 = (int)DAT_0053ecd0;
+    record_8 = (int)stored_packets;
     for (i = 0; i < packet_count; i++) {
         type_8 = *(unsigned char *)(record_8 + 4);
         the_ptr5 = record_8 + 5;

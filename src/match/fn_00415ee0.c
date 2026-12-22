@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern char page_choice_2;
-extern unsigned char DAT_006b7575;
+extern unsigned char marked_hire_seat;
 extern unsigned char chosen_seat;
 extern int panel_y;
 extern unsigned char text_buffer;
@@ -36,16 +36,16 @@ void show_pick_driver_to_hire_panel(void)
     other_team = 0;
     local_1 = 0;
     chosen_seat = player_team == 0;
-    DAT_006b7575 = (char)page_choice_2;
+    marked_hire_seat = (char)page_choice_2;
     do {
-        local_8 = find_driver(chosen_seat, DAT_006b7575);
+        local_8 = find_driver(chosen_seat, marked_hire_seat);
         if ((local_8 != 0) && (driver_has_next_contract(local_8) == 0)) {
             local_1 = 1;
         }
         if (!local_1) {
-            DAT_006b7575++;
-            if (DAT_006b7575 == 3) {
-                DAT_006b7575 = 0;
+            marked_hire_seat++;
+            if (marked_hire_seat == 3) {
+                marked_hire_seat = 0;
                 chosen_seat++;
                 if (chosen_seat >= 13) {
                     chosen_seat = 0;

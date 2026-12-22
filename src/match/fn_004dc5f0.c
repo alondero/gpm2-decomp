@@ -13,14 +13,6 @@ extern char text_buffer[];
 extern char text_colour;
 extern char title_buffer[];
 extern int app_instance;
-extern char DAT_0071a8a0[];
-extern char DAT_0071a8a4[];
-extern char DAT_0071a8a8[];
-extern char DAT_0071a8ac[];
-extern char DAT_0071a8b0[];
-extern char DAT_0071a8b4[];
-extern char DAT_0071a8b8[];
-extern char DAT_0071a8bc[];
 extern char manager_names[];
 extern int draw_text();
 extern int draw_coloured_panel_text();
@@ -63,20 +55,20 @@ void draw_bank_mail(int team)
         if ((unsigned int)teams[team].loan_races_left < 0x20) {
             LoadStringA(app_instance, 0x229f, (int)text_buffer, 0xff);
             format_6 = (int)text_buffer;
-            sprintf((int)text_9, format_6, prefixed_money_text((int)DAT_0071a8a0, ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format_6, prefixed_money_text("", ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
         else {
             LoadStringA(app_instance, 0x22a0, (int)text_buffer, 0xff);
             format = (int)text_buffer;
-            sprintf((int)text_9, format, prefixed_money_text((int)DAT_0071a8a4, ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format, prefixed_money_text("", ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
         LoadStringA(app_instance, 0x22a1, (int)text_buffer, 0xff);
         this_format = (int)text_buffer;
-        sprintf((int)text_9, this_format, prefixed_money_text((int)DAT_0071a8ac, ((int (*)[735])(DAT_005beb9a + page_choice_3 * 0x2a))[team][0]), ((int (*)[735])(DAT_005beb9e + page_choice_3 * 0x2a))[team][0], prefixed_money_text_2((int)DAT_0071a8a8, ((int (*)[735])(DAT_005beba2 + page_choice_3 * 0x2a))[team][0]));
+        sprintf((int)text_9, this_format, prefixed_money_text("", ((int (*)[735])(DAT_005beb9a + page_choice_3 * 0x2a))[team][0]), ((int (*)[735])(DAT_005beb9e + page_choice_3 * 0x2a))[team][0], prefixed_money_text_2("", ((int (*)[735])(DAT_005beba2 + page_choice_3 * 0x2a))[team][0]));
         p += 0x10;
         draw_text((int)text_9, 0x78, p, 0);
         LoadStringA(app_instance, 0xa18, (int)text_buffer, 0xff);
@@ -93,19 +85,19 @@ void draw_bank_mail(int team)
         if ((unsigned int)teams[team].loan_races_left > 0) {
             LoadStringA(app_instance, 0x22a4, (int)text_buffer, 0xff);
             format_a = (int)text_buffer;
-            sprintf((int)text_9, format_a, prefixed_money_text((int)DAT_0071a8b0, ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format_a, prefixed_money_text("", ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
             LoadStringA(app_instance, 0x22a5, (int)text_buffer, 0xff);
             format_2 = (int)text_buffer;
-            sprintf((int)text_9, format_2, prefixed_money_text((int)DAT_0071a8b8, ((int (*)[735])(DAT_005beb9a + page_choice_3 * 0x2a))[team][0]), ((int (*)[735])(DAT_005beba2 + page_choice_3 * 0x2a))[team][0], prefixed_money_text_2((int)DAT_0071a8b4, ((int (*)[735])(DAT_005beb9e + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format_2, prefixed_money_text("", ((int (*)[735])(DAT_005beb9a + page_choice_3 * 0x2a))[team][0]), ((int (*)[735])(DAT_005beba2 + page_choice_3 * 0x2a))[team][0], prefixed_money_text_2("", ((int (*)[735])(DAT_005beb9e + page_choice_3 * 0x2a))[team][0]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
         else {
             LoadStringA(app_instance, 0x22a6, (int)text_buffer, 0xff);
             format_b = (int)text_buffer;
-            sprintf((int)text_9, format_b, prefixed_money_text((int)DAT_0071a8bc, ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format_b, prefixed_money_text("", ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
             p += 0x10;

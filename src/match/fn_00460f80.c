@@ -18,7 +18,7 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-extern char DAT_00717680;
+extern char facility_build_costs;
 void show_panel(int flags);
 void close_panel(int flags);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
@@ -55,7 +55,7 @@ void build_facility_panel_action(void)
         break;
     case 1:
         if (teams[player_team].cash <
-            *(unsigned int *)(&DAT_00717680 + page_choice_1 * 4)) {
+            *(unsigned int *)(&facility_build_costs + page_choice_1 * 4)) {
             LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
             this_low_entity = (int)&title_buffer;
             LoadStringA(app_instance, 0x2419, &text_buffer, 0xff);
@@ -68,11 +68,11 @@ void build_facility_panel_action(void)
             LoadStringA(app_instance, 0x1cd5, &text_buffer, 0xff);
             this_format = (int)&text_buffer;
             sprintf(this_text, this_format, entity_a,
-                money_text(*(int *)(&DAT_00717680 + page_choice_1 * 4)), &title_buffer);
+                money_text(*(int *)(&facility_build_costs + page_choice_1 * 4)), &title_buffer);
             LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
             this_caption = (int)&text_buffer;
             if (show_message(main_window, this_text, this_caption, 4) == 6) {
-                book_payment((int)player_team, 0x1b, *(int *)(&DAT_00717680 + page_choice_1 * 4));
+                book_payment((int)player_team, 0x1b, *(int *)(&facility_build_costs + page_choice_1 * 4));
                 if (teams[player_team].cash != 0) {
                     teams[player_team].facility_state[page_choice_1] = 1;
                     teams[player_team].facility_races_left[page_choice_1] = 0x10;

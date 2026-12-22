@@ -8,7 +8,7 @@
 extern int unused_0;
 extern int unused_1;
 extern unsigned char DAT_006b6604;
-extern unsigned char DAT_007168d8;
+extern unsigned char testing_costs;
 int find_engineer(int team);
 int find_mechanic(int team);
 
@@ -32,7 +32,7 @@ unsigned int cost_of_testing(int team, unsigned int track)
     the_result = the_result + the_sum * 500;
     if ((unsigned int)teams[team].home_circuit != track) {
         the_result = the_result +
-            (unsigned int)(*(int *)(&DAT_007168d8 +
+            (unsigned int)(*(int *)(&testing_costs +
             (unsigned int)teams[team].home_country * 4 +
             tracks[track].country * 0x54) * the_sum) / 100;
     }

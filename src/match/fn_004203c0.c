@@ -9,54 +9,26 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
+extern int unused_14;
 extern int page_choice_1;
-extern char DAT_0069d240;
-extern char DAT_0069d241;
-extern char DAT_0069d244;
-extern char DAT_0069d248;
-extern char DAT_0069d24e;
-extern char DAT_0069d250;
-extern char DAT_0069d252;
-extern unsigned char DAT_0069d254;
 extern char mechanic_names;
 extern char team_names;
-extern char DAT_0069eb30;
-extern char DAT_0069eb32;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f2b5;
-extern unsigned char DAT_0069f2d6;
-extern unsigned char DAT_0069f2f7;
-extern unsigned char DAT_0069f318;
-extern char DAT_006ac4e0;
-extern char DAT_006ac4e1;
-extern char DAT_006ac4e4;
-extern char DAT_006ac4e8;
-extern char DAT_006ac4ee;
-extern char DAT_006ac4f0;
-extern char DAT_006ac4f2;
-extern char DAT_006ac4f4;
-extern char DAT_006ac4f8;
 extern char engineer_names;
-extern char DAT_006ad150;
-extern char DAT_006ad151;
-extern char DAT_006ad154;
-extern char DAT_006ad158;
-extern char DAT_006ad15e;
-extern char DAT_006ad160;
-extern char DAT_006ad162;
-extern char DAT_006ad164;
-extern char DAT_006ad168;
 extern char designer_names;
 extern char commercial_manager_names;
-extern char DAT_006b3d30;
-extern char DAT_006b3d31;
-extern char DAT_006b3d34;
-extern char DAT_006b3d38;
-extern char DAT_006b3d3e;
-extern char DAT_006b3d40;
-extern char DAT_006b3d42;
-extern char DAT_006b3d44;
-extern char DAT_006b3d48;
 extern int offer_control_count;
 extern char text_buffer;
 extern char team_logo;
@@ -65,33 +37,10 @@ extern char text_colour;
 extern int page_subject;
 extern char staff_kind;
 extern int app_instance;
-extern char DAT_00715e64;
-extern char DAT_00715e68;
-extern char DAT_00715e6c;
-extern char DAT_00715e70;
-extern char DAT_00715e74;
-extern char DAT_00715e78;
-extern char DAT_00715e7c;
-extern char DAT_00715e80;
-extern char DAT_00715e84;
-extern char DAT_00715e88;
-extern char DAT_00715e8c;
-extern char DAT_00715e90;
-extern char DAT_00715e94;
-extern char DAT_00715e98;
-extern char DAT_00715e9c;
-extern char DAT_00715ea0;
-extern char DAT_00715ea4;
-extern char DAT_00715ea8;
-extern char DAT_00715eac;
-extern char DAT_00715eb0;
-extern char DAT_00715eb4;
-extern char DAT_00715eb8;
 extern short current_year;
 extern int control_count;
-extern unsigned char *PTR_s_Fair_0071cd30;
-extern unsigned char *PTR_s_Very_Low_0071cd88;
-extern char s_compicon_edy_00715e54[];
+extern unsigned char *ability_names;
+extern unsigned char *morale_names;
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
@@ -212,7 +161,7 @@ void draw_staff_offer_page(void)
         break;
     }
     if ((team_k < 0xd) && (teams[team_k].control != 2)) {
-        load_file_block(s_compicon_edy_00715e54, pictures, 0x400,
+        load_file_block("compicon.edy", pictures, 0x400,
             teams[team_k].logo
             );
         bb = 1;
@@ -319,25 +268,25 @@ void draw_staff_offer_page(void)
     switch(staff_kind) {
     case 4:
         draw_number(designers[page_subject].contract_length, aa + 5, 0x9c, 0);
-        draw_money(&DAT_00715e64, designers[page_subject].race_bonus, kk + 5,
+        draw_money("", designers[page_subject].race_bonus, kk + 5,
             0xb5, 0);
-        draw_money(&DAT_00715e68, designers[page_subject].championship_bonus, kk + 5,
+        draw_money("", designers[page_subject].championship_bonus, kk + 5,
             0xc9, 0);
-        draw_money(&DAT_00715e6c, designers[page_subject].salary, dd + 5,
+        draw_money("", designers[page_subject].salary, dd + 5,
             0x9c, 0);
         draw_number((int)designers[page_subject].age, tt + 5, 0x83, 0);
-        draw_text((&PTR_s_Fair_0071cd30)[(char)designers[page_subject].ability], rr + 5, 0x83, 0
+        draw_text((&ability_names)[(char)designers[page_subject].ability], rr + 5, 0x83, 0
             );
         draw_text(&designer_names + (char)designers[page_subject].id * 0x14, jj + 5, 0x75
             , 0);
-        draw_text((&PTR_s_Very_Low_0071cd88)[designers[page_subject].morale],
+        draw_text((&morale_names)[designers[page_subject].morale],
             hh + 5, 0x83, 0);
         LoadStringA(app_instance, 0x1951, &text_buffer, 0xff);
         ii.slot28 = &text_buffer;
         draw_text(ii.slot28, uu + 5, 0x69, 0);
         draw_number((int)designers[page_choice_1].age, tt * 1 + gg + 5, 0x83, 0
             );
-        draw_text((&PTR_s_Fair_0071cd30)[(char)designers[page_choice_1].ability],
+        draw_text((&ability_names)[(char)designers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
         text_4 = &designer_names + (char)designers[page_choice_1].id * 0x14;
         draw_text(text_4, jj + gg + 5, 0x75, 0);
@@ -371,15 +320,15 @@ void draw_staff_offer_page(void)
         ii.slot33 = &text_buffer;
         sprintf(text_m, ii.slot33, current_year + 1);
         draw_text(text_m, x, 0x51, 6);
-        draw_money(&DAT_00715e70, designers[page_choice_1].salary,
+        draw_money("", designers[page_choice_1].salary,
             dd + gg + 5, 0x9c, 0);
         draw_number(designers[page_choice_1].contract_length, aa + gg + 5, 0x9c, 0
             );
-        draw_money(&DAT_00715e74, designers[page_choice_1].race_bonus,
+        draw_money("", designers[page_choice_1].race_bonus,
             kk + gg + 6, 0xb5, 0);
-        draw_money(&DAT_00715e78, designers[page_choice_1].championship_bonus,
+        draw_money("", designers[page_choice_1].championship_bonus,
             kk + gg + 6, 0xc9, 0);
-        draw_text((&PTR_s_Very_Low_0071cd88)[designers[page_choice_1].morale],
+        draw_text((&morale_names)[designers[page_choice_1].morale],
             hh + gg + 5, 0x83, 0);
         if (teams[player_team].staff_talks[0][page_choice_1] == 3) {
             pp = 1;
@@ -387,25 +336,25 @@ void draw_staff_offer_page(void)
         break;
     case 5:
         draw_number(engineers[page_subject].contract_length, aa + 5, 0x9c, 0);
-        draw_money(&DAT_00715e7c, engineers[page_subject].race_bonus, kk + 5,
+        draw_money("", engineers[page_subject].race_bonus, kk + 5,
             0xb5, 0);
-        draw_money(&DAT_00715e80, engineers[page_subject].championship_bonus, kk + 5,
+        draw_money("", engineers[page_subject].championship_bonus, kk + 5,
             0xc9, 0);
-        draw_money(&DAT_00715e84, engineers[page_subject].salary, dd + 5,
+        draw_money("", engineers[page_subject].salary, dd + 5,
             0x9c, 0);
         draw_number((int)engineers[page_subject].age, tt + 5, 0x83, 0);
-        draw_text((&PTR_s_Fair_0071cd30)[(char)engineers[page_subject].ability], rr + 5, 0x83, 0
+        draw_text((&ability_names)[(char)engineers[page_subject].ability], rr + 5, 0x83, 0
             );
         draw_text(&engineer_names + (char)engineers[page_subject].id * 0x14, jj + 5, 0x75
             , 0);
-        draw_text((&PTR_s_Very_Low_0071cd88)[engineers[page_subject].morale],
+        draw_text((&morale_names)[engineers[page_subject].morale],
             hh + 5, 0x83, 0);
         LoadStringA(app_instance, 0x1956, &text_buffer, 0xff);
         ii.slot34 = &text_buffer;
         draw_text(ii.slot34, uu + 5, 0x68, 0);
         draw_number((int)engineers[page_choice_1].age, tt * 1 + gg + 5, 0x83, 0
             );
-        draw_text((&PTR_s_Fair_0071cd30)[(char)engineers[page_choice_1].ability],
+        draw_text((&ability_names)[(char)engineers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
         text_4 = &engineer_names + (char)engineers[page_choice_1].id * 0x14;
         draw_text(text_4, jj + gg + 5, 0x75, 0);
@@ -439,15 +388,15 @@ void draw_staff_offer_page(void)
         ii.slot39 = &text_buffer;
         sprintf(text_m, ii.slot39, current_year + 1);
         draw_text(text_m, x, 0x51, 6);
-        draw_money(&DAT_00715e88, engineers[page_choice_1].salary,
+        draw_money("", engineers[page_choice_1].salary,
             dd + gg + 5, 0x9c, 0);
         draw_number(engineers[page_choice_1].contract_length, aa + gg + 5, 0x9c, 0
             );
-        draw_money(&DAT_00715e8c, engineers[page_choice_1].race_bonus,
+        draw_money("", engineers[page_choice_1].race_bonus,
             kk + gg + 5, 0xb5, 0);
-        draw_money(&DAT_00715e90, engineers[page_choice_1].championship_bonus,
+        draw_money("", engineers[page_choice_1].championship_bonus,
             kk + gg + 5, 0xc9, 0);
-        draw_text((&PTR_s_Very_Low_0071cd88)[engineers[page_choice_1].morale],
+        draw_text((&morale_names)[engineers[page_choice_1].morale],
             hh + gg + 5, 0x83, 0);
         if (teams[player_team].staff_talks[2][page_choice_1] == 3) {
             pp = 1;
@@ -455,16 +404,16 @@ void draw_staff_offer_page(void)
         break;
     case 6:
         draw_number(mechanics[page_subject].contract_length, aa + 5, 0x9c, 0);
-        draw_money(&DAT_00715e94, mechanics[page_subject].race_bonus, kk + 5,
+        draw_money("", mechanics[page_subject].race_bonus, kk + 5,
             0xb5, 0);
-        draw_money(&DAT_00715e98, mechanics[page_subject].championship_bonus, kk + 5,
+        draw_money("", mechanics[page_subject].championship_bonus, kk + 5,
             0xc9, 0);
-        draw_money(&DAT_00715e9c, mechanics[page_subject].salary, dd + 5,
+        draw_money("", mechanics[page_subject].salary, dd + 5,
             0x9c, 0);
-        draw_text((&PTR_s_Very_Low_0071cd88)[mechanics[page_subject].morale],
+        draw_text((&morale_names)[mechanics[page_subject].morale],
             hh + 5, 0x83, 0);
         draw_number((int)mechanics[page_subject].age, tt + 5, 0x83, 0);
-        draw_text((&PTR_s_Fair_0071cd30)[(char)mechanics[page_subject].ability], rr + 5, 0x83, 0
+        draw_text((&ability_names)[(char)mechanics[page_subject].ability], rr + 5, 0x83, 0
             );
         draw_text(&mechanic_names + (char)mechanics[page_subject].id * 0x14, jj + 5, 0x75
             , 0);
@@ -473,7 +422,7 @@ void draw_staff_offer_page(void)
         draw_text(ii.slot40, uu + 5, 0x68, 0);
         draw_number((int)mechanics[page_choice_1].age, tt * 1 + gg + 5, 0x83, 0
             );
-        draw_text((&PTR_s_Fair_0071cd30)[(char)mechanics[page_choice_1].ability],
+        draw_text((&ability_names)[(char)mechanics[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
         text_4 = &mechanic_names + (char)mechanics[page_choice_1].id * 0x14;
         draw_text(text_4, jj + gg + 5, 0x75, 0);
@@ -507,15 +456,15 @@ void draw_staff_offer_page(void)
         ii.slot45 = &text_buffer;
         sprintf(text_m, ii.slot45, current_year + 1);
         draw_text(text_m, x, 0x51, 6);
-        draw_money(&DAT_00715ea0, mechanics[page_choice_1].salary,
+        draw_money("", mechanics[page_choice_1].salary,
             dd + gg + 5, 0x9c, 0);
         draw_number(mechanics[page_choice_1].contract_length, aa + gg + 5, 0x9c, 0
             );
-        draw_money(&DAT_00715ea4, mechanics[page_choice_1].race_bonus,
+        draw_money("", mechanics[page_choice_1].race_bonus,
             kk + gg + 5, 0xb5, 0);
-        draw_money(&DAT_00715ea8, mechanics[page_choice_1].championship_bonus,
+        draw_money("", mechanics[page_choice_1].championship_bonus,
             kk + gg + 5, 0xc9, 0);
-        draw_text((&PTR_s_Very_Low_0071cd88)[mechanics[page_choice_1].morale],
+        draw_text((&morale_names)[mechanics[page_choice_1].morale],
             hh + gg + 6, 0x83, 0);
         if (teams[player_team].staff_talks[1][page_choice_1] == 3) {
             pp = 1;
@@ -525,22 +474,22 @@ void draw_staff_offer_page(void)
         draw_sponsorship_share_label();
         draw_sponsorship_share_label_2();
         draw_number(commercial_managers[page_subject].contract_length, aa + 5, 0x9c, 0);
-        draw_text(&DAT_00715eac, draw_number(commercial_managers[page_subject].commission, kk + 5, 0xb5, 0) + 2, 0xb5, 0);
-        draw_money(&DAT_00715eb0, commercial_managers[page_subject].salary, dd + 5,
+        draw_text("%", draw_number(commercial_managers[page_subject].commission, kk + 5, 0xb5, 0) + 2, 0xb5, 0);
+        draw_money("", commercial_managers[page_subject].salary, dd + 5,
             0x9c, 0);
         draw_number((int)commercial_managers[page_subject].age, tt + 5, 0x83, 0);
-        draw_text((&PTR_s_Fair_0071cd30)[(char)commercial_managers[page_subject].ability], rr + 5, 0x83, 0
+        draw_text((&ability_names)[(char)commercial_managers[page_subject].ability], rr + 5, 0x83, 0
             );
         draw_text(&commercial_manager_names + (char)commercial_managers[page_subject].id * 0x14, jj + 5, 0x75
             , 0);
-        draw_text((&PTR_s_Very_Low_0071cd88)[commercial_managers[page_subject].morale],
+        draw_text((&morale_names)[commercial_managers[page_subject].morale],
             hh + 5, 0x83, 0);
         LoadStringA(app_instance, 0x1960, &text_buffer, 0xff);
         ii.slot46 = &text_buffer;
         draw_text(ii.slot46, uu + 5, 0x68, 0);
         draw_number((int)commercial_managers[page_choice_1].age, tt * 1 + gg + 5, 0x83, 0
             );
-        draw_text((&PTR_s_Fair_0071cd30)[(char)commercial_managers[page_choice_1].ability],
+        draw_text((&ability_names)[(char)commercial_managers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
         text_4 = &commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14;
         draw_text(text_4, jj + gg + 5, 0x75, 0);
@@ -574,12 +523,12 @@ void draw_staff_offer_page(void)
         ii.slot51 = &text_buffer;
         sprintf(text_m, ii.slot51, current_year + 1);
         draw_text(text_m, x, 0x51, 6);
-        draw_money(&DAT_00715eb4, commercial_managers[page_choice_1].salary,
+        draw_money("", commercial_managers[page_choice_1].salary,
             dd + gg + 5, 0x9c, 0);
         draw_number(commercial_managers[page_choice_1].contract_length, aa + gg + 5, 0x9c, 0
             );
-        draw_text(&DAT_00715eb8, draw_number(commercial_managers[page_choice_1].commission, kk + gg + 5, 0xb5, 0) + 2, 0xb5, 0);
-        draw_text((&PTR_s_Very_Low_0071cd88)[commercial_managers[page_choice_1].morale],
+        draw_text("%", draw_number(commercial_managers[page_choice_1].commission, kk + gg + 5, 0xb5, 0) + 2, 0xb5, 0);
+        draw_text((&morale_names)[commercial_managers[page_choice_1].morale],
             hh + gg + 5, 0x83, 0);
         restore_area(0x1cc, 0x14a, 0x96, 0x16);
         restore_area(0x1f0, 0x137, 0x24, 0x16);

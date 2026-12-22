@@ -19,11 +19,6 @@ extern int panel_x;
 extern int app_instance;
 extern int panel_width;
 extern unsigned int panel_flags;
-extern unsigned char DAT_0071714c;
-extern unsigned char DAT_00717150;
-extern unsigned char DAT_00717154;
-extern unsigned char DAT_00717158;
-extern char s_custom_pcx_00717140[];
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
@@ -50,7 +45,7 @@ void show_customise_engine_panel(int choice)
 
     this_step = 0x14;
     page_choice_2 = choice;
-    load_backdrop(s_custom_pcx_00717140, 0x14);
+    load_backdrop("custom.pcx", 0x14);
     if (page_choice_2 != 5) {
         c = 0x19e;
         this_selected = 0;
@@ -109,16 +104,16 @@ void show_customise_engine_panel(int choice)
 LOOP0_DONE:
     if (page_choice_2 == 5) {
         for (the_row = 0; the_row < count_8; the_row = the_row + 1) {
-            add_panel_control(1, &DAT_0071714c, 0x19a, (this_step | 0) * the_row + 0x2b, 2, 0x2d, 0xe, 0, 0x10);
-            add_panel_control(2, &DAT_00717150, 0x1fe, (this_step | 0) * the_row + 0x2b, 2, 0x3d, 0xe, 0, 8);
+            add_panel_control(1, "", 0x19a, (this_step | 0) * the_row + 0x2b, 2, 0x2d, 0xe, 0, 0x10);
+            add_panel_control(2, "", 0x1fe, (this_step | 0) * the_row + 0x2b, 2, 0x3d, 0xe, 0, 8);
         }
     LOOP1_DONE:
         ;
     }
     else {
         for (the_row = 0; the_row < count_8; the_row = the_row + 1) {
-            add_panel_control(1, &DAT_00717154, 0x136, (this_step | 0) * the_row + 0x2b, 2, 0x2d, 0xe, 0, 0x10);
-            add_panel_control(2, &DAT_00717158, 0x19a, (this_step | 0) * the_row + 0x2b, 2, 0x3d, 0xe, 0, 8);
+            add_panel_control(1, "", 0x136, (this_step | 0) * the_row + 0x2b, 2, 0x2d, 0xe, 0, 0x10);
+            add_panel_control(2, "", 0x19a, (this_step | 0) * the_row + 0x2b, 2, 0x3d, 0xe, 0, 8);
         }
     }
 LOOP2_DONE:

@@ -7,10 +7,10 @@
 #include "control.h"
 #include "team.h"
 
-extern char DAT_0067dc10;
-extern char DAT_0067dc25;
-extern unsigned char DAT_0067dc30;
-extern char DAT_0067dc40;
+extern char offer_races;
+extern char chosen_offer;
+extern unsigned char offer_sponsors;
+extern char offer_amounts;
 extern int page_choice_3;
 extern char text_buffer;
 extern short player_team;
@@ -67,11 +67,11 @@ void show_sponsor_offers_panel(void)
     local_2[0xe] = 0x75;
     local_2[0xf] = 0x69;
     for (j = 0; j < 10; j = j + 1) {
-        (&DAT_0067dc30)[j] = 0xff;
+        (&offer_sponsors)[j] = 0xff;
     }
     for (j = 0; j < 0x1a; j = j + 1) {
         if (sponsor_is_available((int)player_team, j, 1) == 1) {
-            *(unsigned int *)(&DAT_0067dc40 + this_count * 4) =
+            *(unsigned int *)(&offer_amounts + this_count * 4) =
                 sponsor_offer((int)player_team, j, page_choice_3);
             if (*(int *)(&interest_wanted + sponsors[j].wealth * 4) == 0) {
                 local_1 = 4;
@@ -89,11 +89,11 @@ void show_sponsor_offers_panel(void)
             local_1 >>= 1;
             local_1 <<= 1;
             local_1 = 0x14 - local_1;
-            (&DAT_0067dc10)[this_count] = (unsigned char)local_1;
-            *(int *)(&DAT_0067dc40 + this_count * 4) = *(int *)(&DAT_0067dc40 + this_count * 4) * local_1;
-            *(unsigned int *)(&DAT_0067dc40 + this_count * 4) = *(unsigned int *)(&DAT_0067dc40 + this_count * 4) >> 4;
-            if (1000 < *(unsigned int *)(&DAT_0067dc40 + this_count * 4)) {
-                (&DAT_0067dc30)[this_count] = (unsigned char)j;
+            (&offer_races)[this_count] = (unsigned char)local_1;
+            *(int *)(&offer_amounts + this_count * 4) = *(int *)(&offer_amounts + this_count * 4) * local_1;
+            *(unsigned int *)(&offer_amounts + this_count * 4) = *(unsigned int *)(&offer_amounts + this_count * 4) >> 4;
+            if (1000 < *(unsigned int *)(&offer_amounts + this_count * 4)) {
+                (&offer_sponsors)[this_count] = (unsigned char)j;
                 this_count = this_count + 1;
                 if (this_count == 10) break;
             }
@@ -116,13 +116,13 @@ void show_sponsor_offers_panel(void)
             *(unsigned int *)(&sponsor_zone_height + page_choice_3 * 4));
     }
     else {
-        DAT_0067dc25 = 0;
+        chosen_offer = 0;
         LoadStringA(app_instance, 0x18a6, &text_buffer, 0xff);
         title_9 = (int)&text_buffer;
         open_panel(title_9, 0x140, 0x180, 4, draw_sponsor_offers_panel, sponsor_offers_panel_action);
         add_panel_buttons(2);
         for (j = 0; j < 10; j = j + 1) {
-            add_panel_hotspot((&DAT_0067dc30)[j], 0x12, j * 0x12 + 0x32, panel_width - 0x24, 0x12);
+            add_panel_hotspot((&offer_sponsors)[j], 0x12, j * 0x12 + 0x32, panel_width - 0x24, 0x12);
             panel_controls[panel_control_count - 1].key = local_2[j];
         }
         show_panel(0);

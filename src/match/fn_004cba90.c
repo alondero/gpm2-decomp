@@ -4,10 +4,10 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned char team_names;
-extern unsigned char DAT_00719908;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int strcat();
 int strcpy();
@@ -21,7 +21,7 @@ void show_message_to_team(int team, unsigned int handle, unsigned int text, char
     local_8 = 0;
     if (teams[team].control == 1) {
         strcpy(title, text_2);
-        strcat(title, &DAT_00719908);
+        strcat(title, " - ");
         strcat(title, &team_names + (unsigned int)teams[team].name * 0x14);
         if (network_mode != 0) {
             if (network_player == team) {

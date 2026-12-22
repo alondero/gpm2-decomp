@@ -3,7 +3,7 @@
 
 extern int DAT_0061b268;
 extern char file_input_buffer[];
-extern char DAT_0061b341[];
+extern char packed_block[];
 extern char DAT_00629d9f[];
 extern char file_output_buffer[];
 extern char DAT_00629da1[];
@@ -28,7 +28,7 @@ int compress_block(void)
     while ((unsigned int)count < 0xc350) {
         switch (local_3) {
         case 0:
-            if (*(unsigned char *)(DAT_0061b341 + count) == *(unsigned char *)(file_input_buffer + count)) {
+            if (*(unsigned char *)(packed_block + count) == *(unsigned char *)(file_input_buffer + count)) {
                 local_3 = 1;
                 DAT_0061b268 = 2;
                 local_1 = this_count;
@@ -46,7 +46,7 @@ int compress_block(void)
                 local_1 = this_count;
                 *(char *)(file_output_buffer + local_1) = 2;
                 *(char *)(DAT_00629da1 + this_count) = *(char *)(file_input_buffer + count);
-                *(char *)(DAT_00629da2 + this_count) = *(char *)(DAT_0061b341 + count);
+                *(char *)(DAT_00629da2 + this_count) = *(char *)(packed_block + count);
                 this_count += 3;
                 count++;
                 count++;

@@ -1,19 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00535c10.
 
-extern int DAT_005498d0;
+extern int difficulty_string;
 extern int slave_leaving_string;
 extern int dde_topic;
 extern int team_names_used_string;
 extern int team_name_string;
 extern int teams_topic;
-extern int DAT_0054ba60;
+extern int packet_topic_name;
 extern int player_ready_string;
 extern int joiner_string;
 extern int packet_topic;
 extern int can_send_string;
 extern int test_connection_string;
-extern int DAT_0054ce80;
+extern int dde_topic_name;
 extern int here_we_go_topic;
 int __stdcall DdeCreateStringHandleA(int, int, int);
 
@@ -35,11 +35,11 @@ int create_dde_strings(int instance)
     if (teams_topic == 0) {
         return 0;
     }
-    packet_topic = DdeCreateStringHandleA(instance, (int)&DAT_0054ba60, 0);
+    packet_topic = DdeCreateStringHandleA(instance, (int)&packet_topic_name, 0);
     if (packet_topic == 0) {
         return 0;
     }
-    dde_topic = DdeCreateStringHandleA(instance, (int)&DAT_0054ce80, 0);
+    dde_topic = DdeCreateStringHandleA(instance, (int)&dde_topic_name, 0);
     if (dde_topic == 0) {
         return 0;
     }
@@ -63,8 +63,8 @@ int create_dde_strings(int instance)
     if (slave_leaving_string == 0) {
         return 0;
     }
-    DAT_005498d0 = DdeCreateStringHandleA(instance, "GPM_DIFFICULTY", 0);
-    if (DAT_005498d0 == 0) {
+    difficulty_string = DdeCreateStringHandleA(instance, "GPM_DIFFICULTY", 0);
+    if (difficulty_string == 0) {
         return 0;
     }
     return 1;

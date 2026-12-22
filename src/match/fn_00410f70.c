@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00410f70.
 
-extern int DAT_005b022c;
-extern int DAT_005b0234;
-extern char DAT_005b0240[];
-extern char DAT_005b0310[];
+extern int credits_page;
+extern int credits_pages;
+extern char credits_page_lines[];
+extern char credits_page_first[];
 extern int panel_y;
 extern char text_buffer[];
 extern char text_colour;
@@ -30,11 +30,11 @@ void draw_credits_text(int flags)
     else {
         show_panel(4);
     }
-    string_id_5 += *(int *)(DAT_005b0310 + DAT_005b022c * 4);
+    string_id_5 += *(int *)(credits_page_first + credits_page * 4);
     y = panel_y + 0x28;
-    y += (0xc - *(int *)(DAT_005b0240 + DAT_005b022c * 4)) / 2 << 4;
+    y += (0xc - *(int *)(credits_page_lines + credits_page * 4)) / 2 << 4;
     local_1 = 0;
-    for (; *(int *)(DAT_005b0240 + DAT_005b022c * 4) > local_1; local_1++, string_id_5++) {
+    for (; *(int *)(credits_page_lines + credits_page * 4) > local_1; local_1++, string_id_5++) {
         LoadStringA(app_instance, string_id_5, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;
         if (*(char *)(the_text) == 0x2a) {
@@ -53,10 +53,10 @@ void draw_credits_text(int flags)
         draw_centred_text(the_text, 0x140, y, 0);
         y += 0x10;
     }
-    local_2 = DAT_005b022c;
-    DAT_005b022c++;
-    if ((DAT_005b0234 + 0) < local_2) {
-        DAT_005b022c = 0;
+    local_2 = credits_page;
+    credits_page++;
+    if ((credits_pages + 0) < local_2) {
+        credits_page = 0;
     }
     if ((flags & 4) != 0) {
     }

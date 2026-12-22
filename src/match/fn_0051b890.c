@@ -8,8 +8,6 @@ extern char lap_positions[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071c268[];
-extern char DAT_0071c26c[];
 extern int draw_vertical_text();
 extern int draw_text();
 extern int draw_line();
@@ -63,10 +61,10 @@ void draw_lap_chart(void)
         draw_3d_bar(h * 7 + 0x18, local_9, 4, -local_14, 4, 6, 0xdc, 0xca, 0xbc);
         if ((h - 1) / 5 * 5 == h - 1) {
             text_colour = 0xdc;
-            sprintf((int)text_9, (int)DAT_0071c268, *(char *)(lap_positions + h + focus_car * 0x5a) + 1);
+            sprintf((int)text_9, "%d", *(char *)(lap_positions + h + focus_car * 0x5a) + 1);
             draw_text((int)text_9, h * 7 + 0x1b, 0x6e, 0);
             text_colour = 0xb;
-            sprintf((int)text_9, (int)DAT_0071c26c, h);
+            sprintf((int)text_9, "%d", h);
             draw_text((int)text_9, h * 7 + 0x1b, 0x168, 0);
         }
     }

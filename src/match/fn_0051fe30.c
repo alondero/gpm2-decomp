@@ -18,10 +18,6 @@ extern short player_team;
 extern unsigned char text_colour;
 extern unsigned char title_buffer;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071c2e8;
-extern unsigned char DAT_0071c2ec;
-extern char s___2d___2d___3d_0071c2f8[];
-extern char s_______0071c2f0[];
 int draw_text();
 unsigned char * driver_name(int driver);
 int draw_page_background(char background);
@@ -87,7 +83,7 @@ void draw_post_test_report_page(void)
         text_3 = (int)&text_buffer;
         x = draw_text(text_3, x, g, 0);
     }
-    x = draw_text(&DAT_0071c2e8, x, g, 0);
+    x = draw_text(".", x, g, 0);
     g = g + 0x20;
     for (this_row = 0; this_row < 4; this_row = this_row + 1) {
         text_colour = 0xdc;
@@ -96,7 +92,7 @@ void draw_post_test_report_page(void)
         x = draw_text(text_4, 0x20, g, 0);
         text_colour = 0xb;
         x = draw_text(driver_name(test_results[this_row].driver), x, g, 0);
-        x = draw_text(&DAT_0071c2ec, x, g, 0);
+        x = draw_text(", ", x, g, 0);
         text_colour = 0xdc;
         x = draw_text(&team_names +
             (unsigned int)teams[(unsigned int)test_results[this_row].team].name * 0x14,
@@ -107,10 +103,10 @@ void draw_post_test_report_page(void)
         x = draw_text(text_5, 0x20, g, 0);
         text_colour = 0xb;
         if (test_results[this_row].minutes == 9999) {
-            sprintf(text_9, s_______0071c2f0);
+            sprintf(text_9, "-----");
         }
         else {
-            sprintf(text_9, s___2d___2d___3d_0071c2f8, (unsigned int)test_results[this_row].minutes,
+            sprintf(text_9, "%.2d:%.2d:%.3d", (unsigned int)test_results[this_row].minutes,
                 (unsigned int)test_results[this_row].seconds,
                 (unsigned int)test_results[this_row].fraction);
         }

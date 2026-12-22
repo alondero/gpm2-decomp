@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004b2a00.
 
 extern char file_input_buffer[];
-extern char DAT_0061b341[];
+extern char packed_block[];
 extern char file_output_buffer[];
 
 int expand_block(void)
@@ -19,7 +19,7 @@ int expand_block(void)
     while ((unsigned int)count < 0xc350) {
         if (*(unsigned char *)(file_input_buffer + this_count) > 0x7e) {
             for (i = 0; (unsigned int)(*(unsigned char *)(file_input_buffer + this_count) - 0x7f & 0xffff) > i; i++) {
-                *(char *)(file_output_buffer + count) = *(char *)(DAT_0061b341 + this_count);
+                *(char *)(file_output_buffer + count) = *(char *)(packed_block + this_count);
                 count++;
             }
             this_count++;

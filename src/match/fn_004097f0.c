@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern unsigned int saved_screen;
-extern unsigned char DAT_006ba800;
+extern unsigned char mixed_picture;
 extern unsigned char shading;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int palette_is_black(void);
@@ -34,7 +34,7 @@ void draw_shadowed_picture(int picture, int x, int y, int width, int height, int
 
     saved_n = (unsigned char *)saved_screen;
     this_pictures = (unsigned char *)pictures;
-    local_8 = &DAT_006ba800;
+    local_8 = &mixed_picture;
     local_4c = 0;
     local_3 = 0;
     local_2 = 0x100;
@@ -69,5 +69,5 @@ void draw_shadowed_picture(int picture, int x, int y, int width, int height, int
         saved_n = saved_n + 0x280;
         saved_n = saved_n - width;
     }
-    draw_picture(0, x, y, width, height, &DAT_006ba800);
+    draw_picture(0, x, y, width, height, &mixed_picture);
 }

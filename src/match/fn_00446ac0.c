@@ -11,7 +11,7 @@ extern unsigned char panel_pictures;
 extern int glyph_x;
 extern int glyph_y;
 extern int app_instance;
-extern int _DAT_006dfb08;
+extern int glyph_index;
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -25,20 +25,20 @@ void draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int par
     glyph_x = x;
     glyph_y = y;
     if (pressed != 0) {
-        _DAT_006dfb08 = 0xc;
+        glyph_index = 0xc;
     }
     else {
-        _DAT_006dfb08 = 9;
+        glyph_index = 9;
     }
-    draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
-    (&_DAT_006dfb08)[0] = _DAT_006dfb08 + 1;
+    draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
+    (&glyph_index)[0] = glyph_index + 1;
     for (i = 0; i < tiles; i = i + 1) {
         glyph_x = glyph_x + 0x20;
-        draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
+        draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     }
-    _DAT_006dfb08 = _DAT_006dfb08 + 1;
+    glyph_index = glyph_index + 1;
     glyph_x = glyph_x + 0x20;
-    draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
+    draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
     LoadStringA(app_instance, param_6 + param_5, &text_buffer, 0xff);
     the_text = (int)&text_buffer;

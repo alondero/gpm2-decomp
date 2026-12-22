@@ -5,7 +5,6 @@ extern unsigned char minutes_used;
 extern char text_colour;
 extern char team_bar_shown;
 extern char time_limit_minutes;
-extern char s__d____d_00717360[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_time_limit_background(void);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -29,7 +28,7 @@ void draw_time_limit(int param_1, int redraw)
         else {
             draw_time_limit_background();
         }
-        sprintf(this_text, s__d____d_00717360, (unsigned int)minutes_used, the_value);
+        sprintf(this_text, "%d / %d", (unsigned int)minutes_used, the_value);
         text_colour = 10;
         draw_text(this_text, the_xpos, 4, 7);
         if (redraw != 0) {

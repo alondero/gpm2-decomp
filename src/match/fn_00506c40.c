@@ -3,16 +3,16 @@
 
 #include "network.h"
 
-extern int DAT_0054e8c8;
+extern int outgoing_data;
 extern char DAT_0054e9a0[];
 extern char DAT_0054e9b0[];
 extern char DAT_0055d44c[];
-extern char DAT_0055d530[];
-extern int DAT_0055d548;
-extern int DAT_0055dc00;
-extern char DAT_0056c6b0[];
-extern int DAT_0056c6c8;
-extern int DAT_0056c6cc;
+extern char transfer_header[];
+extern int transfer_packets_sent;
+extern int transfer_was_cancelled;
+extern char arriving_header[];
+extern int arriving_sent;
+extern int arriving_done;
 extern int packet_count;
 extern char DAT_0057b2a0[];
 extern int link_window;
@@ -105,7 +105,7 @@ LAB_00506c8e:
     if (network_mode == 0x63 || network_mode == 1) {
         (*(int (__fastcall *)(int))*(int *)(*(int *)(_f.local_28 + 0x866) + 0x54))(*(int *)(_f.local_28 + 0x866));
     }
-    DAT_0055dc00 = 0;
+    transfer_was_cancelled = 0;
     switch (target) {
     case 0xfb:
     case 0xfe:
@@ -194,21 +194,21 @@ LAB_00506c8e:
         break;
     }
     *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.buffer;
-    DAT_0054e8c8 = _f.lparam;
+    outgoing_data = _f.lparam;
     if (type == 3) {
         for (_f.i = _f.other_player; _f.player_3 >= _f.i; _f.i++) {
             if ((((&network_player)[0] + 0) == _f.i && target != 0xfe) || ((&network_player)[0] + 0) != _f.i) {
                 (*(int *)(_f.local_2c + 0x18))++;
-                if (_f.local_2c != (int)DAT_0055d530) {
-                    DAT_0055d548++;
+                if (_f.local_2c != (int)transfer_header) {
+                    transfer_packets_sent++;
                 }
             }
         }
-        *(struct block_132 *)DAT_0056c6b0 = *(struct block_132 *)DAT_0055d530;
+        *(struct block_132 *)arriving_header = *(struct block_132 *)transfer_header;
     }
     else {
-        DAT_0056c6c8 = 0;
-        DAT_0056c6cc = 0;
+        arriving_sent = 0;
+        arriving_done = 0;
     }
     memset((int)DAT_0054e9a0, 0, 0x10);
     for (_f.i = _f.other_player; _f.player_3 >= _f.i; _f.i++) {
@@ -220,12 +220,12 @@ LAB_00506c8e:
         }
         else {
             *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.buffer;
-            DAT_0054e8c8 = _f.lparam;
+            outgoing_data = _f.lparam;
             sprintf((int)DAT_0054e9b0, "chunk size=%d  type=%d", _f.size, _f.type);
             no_action((int)DAT_0054e9b0);
             *(char *)DAT_0054e9b0 = 0;
             memcpy((int)(DAT_0054e9b0 + 1), (int)&_f.buffer, 0x12);
-            memcpy((int)(DAT_0054e9b0 + 0x13), DAT_0054e8c8, _f.size);
+            memcpy((int)(DAT_0054e9b0 + 0x13), outgoing_data, _f.size);
             if (_f.type == 0x17) {
                 no_action("Send SM_MSG_LOAD_NET_FILE");
             }

@@ -2,8 +2,6 @@
 // Oracle function at virtual address 0x004b6ef0.
 
 extern unsigned char commentary_text;
-extern char s__wav__00719638[];
-extern char s_false_00719630[];
 int _itoa();
 int strcat();
 int strcpy();
@@ -13,10 +11,10 @@ void add_false_sound(int number_2, char append)
     char the_number[12];
     char the_text[20];
 
-    strcpy(the_text, s_false_00719630);
+    strcpy(the_text, "false");
     _itoa(number_2, the_number, 10);
     strcat(the_text, the_number);
-    strcat(the_text, s__wav__00719638);
+    strcat(the_text, ".wav!");
     if (append == 0) {
         strcpy(&commentary_text, the_text);
     }

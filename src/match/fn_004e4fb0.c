@@ -10,8 +10,7 @@ extern short page_context;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern char s_Grand_Prix_Manager_2_00715030[];
-extern char s_records_dat_0071abb0[];
+extern char app_title[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -38,7 +37,7 @@ void draw_high_scores_page(void)
     local_24[6] = 0x208;
     draw_page_background(0x69);
     if (page_context != 0) {
-        draw_title_text(s_Grand_Prix_Manager_2_00715030);
+        draw_title_text(app_title);
     }
     local_24[7] = 0x50;
     text_colour = 0xb;
@@ -57,7 +56,7 @@ void draw_high_scores_page(void)
     }
     local_1 = &high_scores;
     text_colour = 0xb;
-    load_file(s_records_dat_0071abb0, &high_scores, 0x3c2);
+    load_file("records.dat", &high_scores, 0x3c2);
     local_34 = (int)high_score_count;
     if (0xf < local_34) {
         local_34 = 0xf;

@@ -4,12 +4,11 @@
 #include "control.h"
 
 extern unsigned int panel_control_count;
-extern unsigned char DAT_007152c8;
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 
 void add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height)
 {
-    add_panel_control(value, &DAT_007152c8, x, y, 0, 0, 0, 0, 4);
+    add_panel_control(value, "", x, y, 0, 0, 0, 0, 4);
     panel_controls[panel_control_count - 1].right =
         panel_controls[panel_control_count - 1].left + width;
     panel_controls[panel_control_count - 1].bottom =

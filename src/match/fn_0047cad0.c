@@ -14,7 +14,6 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_00718698;
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
@@ -50,7 +49,7 @@ void draw_merchandise_income(int redraw)
     text_2 = (int)&text_buffer;
     g = draw_text(text_2, 0x14, 0x19a, 0);
     text_colour = 0xb;
-    g = draw_money(&DAT_00718698, this_amount, g + 4, 0x19a, 0);
+    g = draw_money("", this_amount, g + 4, 0x19a, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x18d0, &text_buffer, 0xff);
     the_text = (int)&text_buffer;

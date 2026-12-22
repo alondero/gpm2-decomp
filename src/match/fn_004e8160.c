@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e8160.
 
-extern unsigned char DAT_005b7980;
-extern unsigned char DAT_005b7981;
-extern unsigned char DAT_005b7982;
-extern unsigned char DAT_005bb142;
+extern unsigned char news_page_stories;
+extern unsigned char news_page_teams;
+extern unsigned char news_page_values;
+extern unsigned char news_flash_story;
 extern unsigned int page_choice_1;
 int draw_news_page(void);
 
@@ -15,15 +15,15 @@ void draw_news_flash_page(void)
     int uVar1;
     int uVar2;
 
-    uVar1 = DAT_005b7980;
-    uVar2 = DAT_005b7981;
-    local_1 = DAT_005b7982;
+    uVar1 = news_page_stories;
+    uVar2 = news_page_teams;
+    local_1 = news_page_values;
     local_2 = page_choice_1;
     page_choice_1 = 0;
-    DAT_005b7980 = DAT_005bb142;
+    news_page_stories = news_flash_story;
     draw_news_page();
     page_choice_1 = local_2;
-    DAT_005b7980 = uVar1;
-    DAT_005b7981 = uVar2;
-    DAT_005b7982 = local_1;
+    news_page_stories = uVar1;
+    news_page_teams = uVar2;
+    news_page_values = local_1;
 }

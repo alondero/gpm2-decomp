@@ -23,8 +23,6 @@ extern unsigned char sponsor_zone_y;
 extern unsigned char sponsor_zone_width;
 extern unsigned char sponsor_zone_height;
 extern unsigned char zone_class;
-extern unsigned char DAT_007184a8;
-extern unsigned char DAT_007184ac;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -92,7 +90,7 @@ void show_sponsor_zones_page(int param_1)
         }
         page_choice_2 = 0;
         open_page((void *)draw_sponsor_zones_page, (void *)sponsor_zones_page_action, (void *)sponsor_zones_page_key);
-        add_control(99, &DAT_007184a8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+        add_control(99, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         for (a = 0; a < 0x16; a = a + 1) {
             if (((&DAT_0067dc20)[*(int *)(&zone_class + a * 4)] == 1) &&
                 (teams[player_team].sponsor[a] == 0xff)) {
@@ -100,7 +98,7 @@ void show_sponsor_zones_page(int param_1)
                     *(int *)(&sponsor_zone_x + a * 4) - 10;
                 local_y = (*(int *)(&sponsor_zone_height + a * 4) >> 1) +
                     *(int *)(&sponsor_zone_y + a * 4) - 10;
-                add_control(a + 0x14, &DAT_007184ac, local_x, local_y, 1, 0, 0, a * 2 + 0x5d, 0x8000);
+                add_control(a + 0x14, "", local_x, local_y, 1, 0, 0, a * 2 + 0x5d, 0x8000);
                 this_count = this_count + 1;
             }
         }

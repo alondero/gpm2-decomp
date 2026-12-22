@@ -122,10 +122,10 @@ extern unsigned char DAT_00715f82;
 extern unsigned char DAT_00715f86;
 extern short current_year;
 extern int advice_seen;
-extern int DAT_00716126;
-extern int DAT_0071612a;
-extern int DAT_0071612e;
-extern char DAT_00716258;
+extern int advice_seen_2;
+extern int advice_seen_3;
+extern int advice_seen_4;
+extern char time_control_minutes;
 extern char DAT_00716259;
 extern char time_limit_minutes;
 struct block_96 { char bytes[96]; };
@@ -831,7 +831,7 @@ void reset_game_data(void)
     _f.local_220 = 0;
     load_large_buttons();
     *(struct block_96 *)engine_capacity = *(struct block_96 *)&_f.local_2dc;
-    DAT_00716258 = 0;
+    time_control_minutes = 0;
     DAT_00716259 = 0;
     time_limit_minutes = 0;
     tyre_suppliers[0].quality = 9;
@@ -902,9 +902,9 @@ void reset_game_data(void)
     season_number = 0;
     current_year = 0x7cc;
     advice_seen = 0;
-    DAT_00716126 = 0;
-    DAT_0071612a = 0;
-    DAT_0071612e = 0;
+    advice_seen_2 = 0;
+    advice_seen_3 = 0;
+    advice_seen_4 = 0;
     race_index = 0;
     reset_morale();
     for (_f.local_278 = 0; _f.local_278 < 0x1a; _f.local_278++) {

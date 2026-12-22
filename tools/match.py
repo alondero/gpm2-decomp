@@ -87,6 +87,7 @@ class Oracle:
             position = self.text.find(b"\xff\x25", position + 1)
         self.thunk_names = {va: name for name, va in self.thunks.items()}
         self._relocations = None
+        self._uses = None
 
     def read(self, va, size):
         """Bytes stored in the file at a virtual address, or None outside file-backed data."""
@@ -94,6 +95,16 @@ class Oracle:
         if offset is None:
             return None
         return self.image.data[offset:offset + size]
+
+    def uses(self, va):
+        """Places in the program that hold this address."""
+        if self._uses is None:
+            self._uses = {}
+            for site in self.relocation_sites():
+                word = self.read(site, 4)
+                if word and len(word) == 4:
+                    self._uses.setdefault(struct.unpack("<I", word)[0], []).append(site)
+        return self._uses.get(va, [])
 
     def relocation_sites(self):
         if self._relocations is None:
@@ -295,6 +306,10 @@ def link_function(obj, symbol, section, start, end, oracle, table):
                 ours = holder["data"][offset:stop]
                 if implied is not None and oracle.read(implied, len(ours)) == ours:
                     address = implied
+                    # The compiler gives every literal its own place, so text that several places use is a variable.
+                    if target["name"].startswith("$SG") and len(oracle.uses(implied)) > 1:
+                        problems.append("the literal %r at +0x%x is the variable at 0x%08x, which %d places use; write its name"
+                                        % (ours.rstrip(b"\0")[:40].decode("latin-1"), local, implied, len(oracle.uses(implied))))
                 else:
                     address = oracle.find_data(ours)
                     if address is None:

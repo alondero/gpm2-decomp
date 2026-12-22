@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b2f80.
 
-extern char DAT_005cafd4;
-extern char DAT_005cafe0[];
-extern int DAT_005cb0dc;
-extern char DAT_005cb0e0[];
-extern char DAT_005f3190[];
-extern int DAT_0061b234;
-extern int DAT_0061b248;
-extern int DAT_0061b24c;
+extern char speech_failed;
+extern char speech_file_name[];
+extern int speech_header;
+extern char speech_wave[];
+extern char mixer_wave[];
+extern int speech_length;
+extern int speech_time;
+extern int speech_data_length;
 extern char append_speech();
 extern int set_speech_path();
 __declspec(dllimport) int __stdcall _hread(int, int, int);
@@ -38,24 +38,24 @@ char load_speech(int tune, int text, int number)
         text_3 = local_3 + 1;
     }
     set_speech_path((int)text_6);
-    this_file = _lopen((int)DAT_005cafe0, 0);
+    this_file = _lopen((int)speech_file_name, 0);
     if (this_file == -1) {
         return 0;
     }
-    _hread(this_file, (int)DAT_005cb0e0, 0x38);
-    DAT_005cb0dc = (int)DAT_005cb0e0;
-    DAT_0061b24c = *(int *)(DAT_005cb0dc + 0x2c);
-    DAT_005cafd4 = 0;
-    if (DAT_0061b24c > 0x27100 || DAT_0061b24c < 1) {
-        DAT_005cafd4 = 1;
-        DAT_0061b24c = *(int *)(DAT_005cb0dc + 0x28);
+    _hread(this_file, (int)speech_wave, 0x38);
+    speech_header = (int)speech_wave;
+    speech_data_length = *(int *)(speech_header + 0x2c);
+    speech_failed = 0;
+    if (speech_data_length > 0x27100 || speech_data_length < 1) {
+        speech_failed = 1;
+        speech_data_length = *(int *)(speech_header + 0x28);
     }
-    DAT_0061b234 = *(int *)(DAT_005cb0dc + 4);
-    if (DAT_0061b24c > 0x27100 || DAT_0061b24c < 1) {
+    speech_length = *(int *)(speech_header + 4);
+    if (speech_data_length > 0x27100 || speech_data_length < 1) {
         _lclose(this_file);
         return 0;
     }
-    _hread(this_file, (int)(DAT_005cb0e0 + 0x38), DAT_0061b24c);
+    _hread(this_file, (int)(speech_wave + 0x38), speech_data_length);
     _lclose(this_file);
     if (text_3 != 0) {
         local_5 = 0;
@@ -69,7 +69,7 @@ char load_speech(int tune, int text, int number)
                 }
                 text_3 = local_3 + 1;
                 set_speech_path((int)text_6);
-                if ((char)append_speech(tune, (int)DAT_005cafe0, number) == 0) {
+                if ((char)append_speech(tune, (int)speech_file_name, number) == 0) {
                     return 0;
                 }
             }
@@ -78,13 +78,13 @@ char load_speech(int tune, int text, int number)
             }
         }
     }
-    if (DAT_0061b234 > 0x27100 || DAT_0061b234 < 1) {
+    if (speech_length > 0x27100 || speech_length < 1) {
         return 0;
     }
-    local_2 = (int)DAT_005cb0e0;
+    local_2 = (int)speech_wave;
     local_2 += 0x38;
-    local_1 = (int)DAT_005f3190;
-    for (n = 0; n < DAT_0061b234; n++) {
+    local_1 = (int)mixer_wave;
+    for (n = 0; n < speech_length; n++) {
         local_4 = ((&*(unsigned char *)(local_1))[0] + 0) + *(unsigned char *)(local_2);
         *(unsigned int *)&local_4 >>= 1;
         *(char *)(local_2) = (char)local_4;
@@ -92,6 +92,6 @@ char load_speech(int tune, int text, int number)
         local_1++;
     }
     append_speech(tune, "fade.wav", number);
-    DAT_0061b248 = (unsigned int)((DAT_0061b234 - 0x38) * 0xa) / 0x2b11;
+    speech_time = (unsigned int)((speech_length - 0x38) * 0xa) / 0x2b11;
     return 1;
 }

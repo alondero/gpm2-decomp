@@ -3,11 +3,11 @@
 
 #include "team.h"
 
+extern int unused_0;
 extern int page_choice_1;
 extern int sponsor_order;
 extern short player_team;
 extern char text_colour;
-extern char s__d____00718720[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
@@ -28,7 +28,7 @@ void draw_sponsor_time(int row, int redraw)
     restore_area(this_left + 0x96, the_row, 0x22, 0x10);
     draw_bar(this_left, the_row, 100, 0x10, value_4, 100, 4);
     text_colour = 0xb;
-    sprintf(this_text, s__d____00718720, value_4);
+    sprintf(this_text, "%d %%", value_4);
     draw_text(this_text, this_left + 0x96, the_row, 0);
     if (redraw != 0) {
         show_area(this_left, the_row, 200, 0x11);

@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00538a90.
 
+extern char window_title_prefix[];
 extern char add_session_to_list[];
-extern int DAT_005425c4;
-extern int DAT_005425c8;
-extern char DAT_005487a0[];
+extern int chosen_session_row;
+extern int session_list_box;
+extern char chosen_session[];
 extern char link_choice[];
 extern int link_window;
 extern char text_buffer[];
 extern int app_instance;
-extern char DAT_0071eb08[];
 extern int centre_window();
 extern int list_direct_play_sessions();
 extern int free_session_list();
@@ -35,20 +35,20 @@ int __stdcall sessions_dialog(int handle, int param_2, int param_3, int param_4)
     switch (param_2) {
     case 0x110:
         centre_window(handle, link_window);
-        DAT_005425c8 = GetDlgItem(handle, 0x3ee);
-        local_2 = list_direct_play_sessions(0, (int)add_session_to_list, DAT_005425c8, 0);
+        session_list_box = GetDlgItem(handle, 0x3ee);
+        local_2 = list_direct_play_sessions(0, (int)add_session_to_list, session_list_box, 0);
         if (local_2 < 0) {
             EndDialog(handle, 0);
             return 0;
         }
-        local_d4 = SendMessageA(DAT_005425c8, 0x18b, 0, 0);
-        DAT_005425c4 = 0;
+        local_d4 = SendMessageA(session_list_box, 0x18b, 0, 0);
+        chosen_session_row = 0;
         if (local_d4 != 0) {
-            sprintf((int)the_lparam, (int)DAT_0071eb08, "GPM2 - ", (int)(link_choice + 0xfc));
-            DAT_005425c4 = SendMessageA(DAT_005425c8, 0x18c, -1, (int)the_lparam);
-            if (DAT_005425c4 == -1) {
-                DAT_005425c4 = 0;
-                SendMessageA(DAT_005425c8, 0x186, 0, 0);
+            sprintf((int)the_lparam, "%s%s", window_title_prefix, (int)(link_choice + 0xfc));
+            chosen_session_row = SendMessageA(session_list_box, 0x18c, -1, (int)the_lparam);
+            if (chosen_session_row == -1) {
+                chosen_session_row = 0;
+                SendMessageA(session_list_box, 0x186, 0, 0);
             }
             SetFocus(GetDlgItem(handle, 1));
         }
@@ -62,7 +62,7 @@ int __stdcall sessions_dialog(int handle, int param_2, int param_3, int param_4)
         break;
     case 0x111:
         if (((unsigned int)param_3 >> 0x10 & 0xffff) == 1) {
-            DAT_005425c4 = SendMessageA(DAT_005425c8, 0x188, 0, 0);
+            chosen_session_row = SendMessageA(session_list_box, 0x188, 0, 0);
             EnableWindow(GetDlgItem(handle, 1), 1);
             return 1;
         }
@@ -76,12 +76,12 @@ int __stdcall sessions_dialog(int handle, int param_2, int param_3, int param_4)
             if (IsWindowEnabled(GetDlgItem(handle, 1)) == 0) {
                 return 0;
             }
-            local_1 = SendMessageA(DAT_005425c8, 0x199, DAT_005425c4, 0);
+            local_1 = SendMessageA(session_list_box, 0x199, chosen_session_row, 0);
             if (local_1 != 0) {
-                *(struct block_16 *)DAT_005487a0 = *(struct block_16 *)(local_1);
+                *(struct block_16 *)chosen_session = *(struct block_16 *)(local_1);
             }
         case 2:
-            free_session_list(DAT_005425c8);
+            free_session_list(session_list_box);
             EndDialog(handle, param_3 == 1 ? 1 : 0);
             break;
         }

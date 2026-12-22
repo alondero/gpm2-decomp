@@ -18,8 +18,8 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern short DAT_0064604a;
-extern char DAT_00661140;
+extern short announced_fastest_car;
+extern char car_out_text;
 extern short DAT_006b1cb2;
 extern short qualifying_count;
 extern char text_buffer;
@@ -111,11 +111,11 @@ void show_qualifying_news(void)
             }
         }
     }
-    if ((3 < qualifying_count) && (qualifying_times[0].car != DAT_0064604a)) {
+    if ((3 < qualifying_count) && (qualifying_times[0].car != announced_fastest_car)) {
         LoadStringA(app_instance, 0x2707, &text_buffer, 0xff);
         this_format = (int)&text_buffer;
         sprintf(text_9, this_format, driver_name((int)qualifying_times[0].driver));
-        DAT_0064604a = qualifying_times[0].car;
+        announced_fastest_car = qualifying_times[0].car;
         local_8 = 1;
         play_commentary(0x49, 0, 9, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);
     }
@@ -147,7 +147,7 @@ void show_qualifying_news(void)
         }
     }
     if ((local_8) && (text_9[0] != 0)) {
-        strcpy(&DAT_00661140, text_9);
+        strcpy(&car_out_text, text_9);
         add_car_out(car_2, 0x1b, 0);
     }
 }

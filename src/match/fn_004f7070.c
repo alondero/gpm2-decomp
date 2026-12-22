@@ -4,10 +4,10 @@
 #include "course.h"
 #include "car.h"
 
-extern int DAT_005b0138;
-extern int DAT_005b01f8;
-extern int DAT_005b0200;
-extern short DAT_00645ddc;
+extern int course_mark_y;
+extern int course_mark_drawn;
+extern int course_mark_x;
+extern short follow_colour;
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int restore_area(int x, int y, int width, int height);
 
@@ -41,19 +41,19 @@ void draw_car_on_course(unsigned int car, int show)
                     * 0x93) / 0x1cc + 0x23;
             }
         }
-        if (DAT_005b01f8 != 0) {
-            restore_area(DAT_005b0200 - 0xe, DAT_005b0138 - 0xe, 0x1c, 0x1c);
+        if (course_mark_drawn != 0) {
+            restore_area(course_mark_x - 0xe, course_mark_y - 0xe, 0x1c, 0x1c);
         }
         if (show == 0) {
-            DAT_00645ddc = 0xdc;
-            draw_line(local_8 - 4, local_c - 4, local_8 + 4, local_c + 4, DAT_00645ddc);
-            draw_line(local_8 + 4, local_c - 4, local_8 - 4, local_c + 4, (int)DAT_00645ddc);
+            follow_colour = 0xdc;
+            draw_line(local_8 - 4, local_c - 4, local_8 + 4, local_c + 4, follow_colour);
+            draw_line(local_8 + 4, local_c - 4, local_8 - 4, local_c + 4, (int)follow_colour);
             local_8 = local_8 - 1;
-            draw_line(local_8 - 4, local_c - 4, local_8 + 4, local_c + 4, (int)DAT_00645ddc);
-            draw_line(local_8 + 4, local_c - 4, local_8 - 4, local_c + 4, (int)DAT_00645ddc);
-            DAT_005b0200 = local_8;
-            DAT_005b0138 = local_c;
-            DAT_005b01f8 = 1;
+            draw_line(local_8 - 4, local_c - 4, local_8 + 4, local_c + 4, (int)follow_colour);
+            draw_line(local_8 + 4, local_c - 4, local_8 - 4, local_c + 4, (int)follow_colour);
+            course_mark_x = local_8;
+            course_mark_y = local_c;
+            course_mark_drawn = 1;
         }
     }
 }

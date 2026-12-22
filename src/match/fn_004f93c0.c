@@ -10,9 +10,8 @@
 
 extern unsigned char debug_kinds;
 extern unsigned int debug_window;
-extern unsigned int DAT_0058aa44;
-extern unsigned int DAT_0058aa48;
-extern char s_X_Y____d__d_0071b558[];
+extern unsigned int debug_mouse_x;
+extern unsigned int debug_mouse_y;
 int sprintf();
 int strlen();
 
@@ -29,7 +28,7 @@ void draw_debug_mouse_position(HDC dc)
         GetClientRect(debug_window, &frame.client);
         GetWindowRect(debug_window, &frame.window);
         GetTextMetricsA(dc, &frame.metrics);
-        sprintf(frame.text, s_X_Y____d__d_0071b558, DAT_0058aa44 - frame.window.left, DAT_0058aa48 - frame.window.top);
+        sprintf(frame.text, "X,Y = %d,%d", debug_mouse_x - frame.window.left, debug_mouse_y - frame.window.top);
         SetBkColor(dc, 0xaaaaaa);
         frame.client.top = frame.client.bottom - (frame.metrics.tmHeight + 1);
         ExtTextOutA(dc, 2, frame.client.top, 2, &frame.client, frame.text, strlen(frame.text), 0);

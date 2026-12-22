@@ -9,7 +9,7 @@ extern char ui_mode;
 extern int panel_control;
 extern char game_difficulty;
 extern int active_control;
-extern short _DAT_00716254;
+extern short career_length;
 int close_panel(unsigned char flags);
 int show_career_options_page(void);
 int draw_team_selection_row(int row, int redraw);
@@ -26,7 +26,7 @@ void team_selection_panel_action(void)
         close_panel(4);
         teams[0].control = 0;
         teams[page_choice_1].control = 1;
-        _DAT_00716254 = 10;
+        career_length = 10;
         teams[page_choice_1].difficulty = game_difficulty;
         set_up_new_game();
         restart_teams_panel();

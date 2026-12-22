@@ -3,12 +3,12 @@
 
 #include "network.h"
 
-extern int DAT_005487d0;
+extern int direct_play_host_left;
 extern unsigned char enough_players;
 extern int own_direct_play_player;
 extern int network_player;
 extern int network_players;
-extern int DAT_0069c8b4;
+extern int link_teams_dialog_handle;
 extern int link_dialog;
 extern char link_team_player[];
 extern int show_career_options_page();
@@ -45,12 +45,12 @@ void direct_play_system_message(int other_message)
         _f.message = other_message;
         if (network_player == 0) {
             if (network_players < 4 && enough_players == 0) {
-                DAT_005487d0 = 0;
+                direct_play_host_left = 0;
                 add_link_player(_f.message);
             }
             else {
                 _f.data_2 = 9;
-                DAT_005487d0 = 1;
+                direct_play_host_left = 1;
                 send_direct_play(own_direct_play_player, *(int *)(_f.message + 8), 1, (int)&_f.data_2, 3);
             }
         }
@@ -58,8 +58,8 @@ void direct_play_system_message(int other_message)
     case 5:
     case 0x31:
     case 0x101:
-        if (DAT_005487d0 != 0) {
-            DAT_005487d0 = 0;
+        if (direct_play_host_left != 0) {
+            direct_play_host_left = 0;
         }
         else {
             if (enough_players != 0 || *(int *)(other_message) != 5) {
@@ -91,7 +91,7 @@ void direct_play_system_message(int other_message)
                     }
                 }
                 else {
-                    PostMessageA(DAT_0069c8b4, 0x10, 0, 0);
+                    PostMessageA(link_teams_dialog_handle, 0x10, 0, 0);
                 }
             }
         }

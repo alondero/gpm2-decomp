@@ -3,42 +3,12 @@
 
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
 extern short page_context;
 extern int page_choice_1;
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_00717ce8[];
-extern char DAT_00717cec[];
-extern char DAT_00717cf0[];
-extern char DAT_00717cf4[];
-extern char DAT_00717cf8[];
-extern char DAT_00717cfc[];
-extern char DAT_00717d00[];
-extern char DAT_00717d04[];
-extern char DAT_00717d08[];
-extern char DAT_00717d0c[];
-extern char DAT_00717d10[];
-extern char DAT_00717d14[];
-extern char DAT_00717d18[];
-extern char DAT_00717d1c[];
-extern char DAT_00717d20[];
-extern char DAT_00717d24[];
-extern char DAT_00717d28[];
-extern char DAT_00717d2c[];
-extern char DAT_00717d30[];
-extern char DAT_00717d34[];
-extern char DAT_00717d38[];
-extern char DAT_00717d3c[];
-extern char DAT_00717d40[];
-extern char DAT_00717d44[];
-extern char DAT_00717d48[];
-extern char DAT_00717d4c[];
-extern char DAT_00717d50[];
-extern char DAT_00717d54[];
 extern int draw_text();
 extern int draw_page_background();
 extern int draw_title_text();
@@ -519,128 +489,128 @@ void draw_finance_page(void)
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717ce8, _f.amount_2, 0xe1, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     _f.amount_4 += _f.amount_2;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717cec, _f.amount_2, 0xe1, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     _f.amount_4 += _f.amount_2;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_24 + 0x78);
-    draw_money_right((int)DAT_00717cf0, _f.amount_2, 0xe1, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     _f.amount_4 += _f.amount_2;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717cf4, _f.amount_2, 0xe1, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     _f.amount_4 += _f.amount_2;
     _f.y += 0xf;
-    draw_money_right((int)DAT_00717cf8, _f.amount_4, 0xe1, _f.y, 0);
+    draw_money_right("", _f.amount_4, 0xe1, _f.y, 0);
     _f.y = 0xdc;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717cfc, _f.amount_2, 0xe1, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     _f.amount_5 += _f.amount_2;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717d00, _f.amount_2, 0xe1, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     _f.amount_5 += _f.amount_2;
     if (page_choice_1 == 0) {
         _f.y += 0xf;
         _f.amount_2 = teams[player_team].year_ledger[28];
-        draw_money_right((int)DAT_00717d04, _f.amount_2, 0xe1, _f.y, 0);
+        draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     }
     else {
         _f.y += 0xf;
         _f.amount_2 = teams[player_team].race_ledger[28];
-        draw_money_right((int)DAT_00717d08, _f.amount_2, 0xe1, _f.y, 0);
+        draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     }
     _f.y += 0xf;
     _f.amount_5 += _f.amount_2;
-    draw_money_right((int)DAT_00717d0c, _f.amount_5, 0xe1, _f.y, 0);
+    draw_money_right("", _f.amount_5, 0xe1, _f.y, 0);
     _f.y = 0x13b;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717d10, _f.amount_2, 0xe1, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     _f.amount_6 += _f.amount_2;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717d14, _f.amount_2, 0xe1, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0xe1, _f.y, 0);
     _f.y += 0xf;
     _f.amount_6 += _f.amount_2;
-    draw_money_right((int)DAT_00717d18, _f.amount_6, 0xe1, _f.y, 0);
+    draw_money_right("", _f.amount_6, 0xe1, _f.y, 0);
     _f.y = 0x78;
     for (_f.i = 0; _f.i < 5; _f.i++) {
         _f.y += 0xf;
         _f.amount_2 = *(int *)(_f.local_28);
         _f.local_28 += 4;
-        draw_money_right((int)DAT_00717d1c, _f.amount_2, 0x190, _f.y, 0);
+        draw_money_right("~", _f.amount_2, 0x190, _f.y, 0);
         _f.amount_7 += _f.amount_2;
     }
     _f.y += 0xf;
-    draw_money_right((int)DAT_00717d20, _f.amount_7, 0x190, _f.y, 0);
+    draw_money_right("", _f.amount_7, 0x190, _f.y, 0);
     _f.y = 0x78;
     for (_f.i = 0; _f.i < 0xa; _f.i++) {
         _f.y += 0xf;
         _f.amount_2 = *(int *)(_f.local_28);
         _f.local_28 += 4;
-        draw_money_right((int)DAT_00717d24, _f.amount_2, 0x24e, _f.y, 0);
+        draw_money_right("~", _f.amount_2, 0x24e, _f.y, 0);
         _f.amount_8 += _f.amount_2;
     }
     _f.y += 0xf;
-    draw_money_right((int)DAT_00717d28, _f.amount_8, 0x24e, _f.y, 0);
+    draw_money_right("", _f.amount_8, 0x24e, _f.y, 0);
     _f.y = 0xeb;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717d2c, _f.amount_2, 0x190, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0x190, _f.y, 0);
     _f.amount_9 = _f.amount_2;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717d30, _f.amount_2, 0x190, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0x190, _f.y, 0);
     _f.y += 0xf;
     _f.amount_9 += _f.amount_2;
-    draw_money_right((int)DAT_00717d34, _f.amount_9, 0x190, _f.y, 0);
+    draw_money_right("", _f.amount_9, 0x190, _f.y, 0);
     _f.local_30 = 0x942;
     _f.y = 0x13b;
     _f.y += 0xf;
     _f.amount_2 = *(int *)(_f.local_28);
     _f.local_28 += 4;
-    draw_money_right((int)DAT_00717d38, _f.amount_2, 0x190, _f.y, 0);
+    draw_money_right("~", _f.amount_2, 0x190, _f.y, 0);
     _f.local_28 += 4;
     _f.y += 0xf;
-    draw_money_right((int)DAT_00717d3c, *(int *)(_f.local_28), 0x190, _f.y, 0);
+    draw_money_right("~", *(int *)(_f.local_28), 0x190, _f.y, 0);
     _f.amount_2 += *(int *)(_f.local_28);
     _f.local_28 += 4;
     _f.amount_10 += _f.amount_2;
     _f.y += 0xf;
-    draw_money_right((int)DAT_00717d40, _f.amount_10, 0x190, _f.y, 0);
+    draw_money_right("", _f.amount_10, 0x190, _f.y, 0);
     _f.y = 0x12c;
     _f.y += 0xf;
     _f.amount = (int)((unsigned int)_f.amount_5 + _f.amount_6) + _f.amount_4;
-    draw_money_right((int)DAT_00717d44, _f.amount, 0x24e, _f.y, 0);
+    draw_money_right("", _f.amount, 0x24e, _f.y, 0);
     _f.y += 0xf;
     _f.amount_3 = (int)((unsigned int)_f.amount_8 + _f.amount_9) + _f.amount_10 + _f.amount_7;
-    draw_money_right((int)DAT_00717d48, _f.amount_3, 0x24e, _f.y, 0);
+    draw_money_right("", _f.amount_3, 0x24e, _f.y, 0);
     if (page_choice_1 != 0) {
         if (((unsigned int)_f.amount + 0) < _f.amount_3) {
             text_colour = 0xe0;
             _f.y += 0xf;
-            draw_money_right((int)DAT_00717d4c, _f.amount_3 - _f.amount, 0x24e, _f.y, 0);
+            draw_money_right("- ", _f.amount_3 - _f.amount, 0x24e, _f.y, 0);
         }
         else {
             text_colour = 0xb;
             _f.y += 0xf;
-            draw_money_right((int)DAT_00717d50, _f.amount - _f.amount_3, 0x24e, _f.y, 0);
+            draw_money_right("", _f.amount - _f.amount_3, 0x24e, _f.y, 0);
         }
     }
     text_colour = 0xb;
     _f.y += 0xf;
-    draw_money_right((int)DAT_00717d54, teams[player_team].cash, 0x24e, _f.y, 0);
+    draw_money_right("", teams[player_team].cash, 0x24e, _f.y, 0);
 }

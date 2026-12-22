@@ -11,8 +11,6 @@ extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071bf98;
-extern char s__d____0071bf9c[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
@@ -79,12 +77,12 @@ void draw_tyre_sets(int redraw)
                 text_8 = (int)&text_buffer;
                 this_temp = draw_text(text_8, 0x9c, f, 0);
             }
-            sprintf(this_text, &DAT_0071bf98,
+            sprintf(this_text, "%d",
                 (unsigned int)cars[page_choice_3].tyres[this_loop].laps);
             this_temp = draw_centred_text(this_text, 0xfa, f, 0);
             draw_bar(0x11b, f, 0x32, 0x10,
                 (int)(char)cars[page_choice_3].tyres[this_loop].condition, 100, 0x1c);
-            sprintf(this_text, s__d____0071bf9c,
+            sprintf(this_text, "%d %%",
                 (int)(char)cars[page_choice_3].tyres[this_loop].condition);
             text_colour = (unsigned char)this_color;
             this_temp = draw_centred_text(this_text, 0x139, f, 0);

@@ -9,9 +9,6 @@
 extern char text_buffer;
 extern char text_colour;
 extern unsigned int app_instance;
-extern char DAT_00715920;
-extern char DAT_00715928;
-extern char DAT_00715930;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_menu_strip(void);
 int sprintf();
@@ -30,15 +27,15 @@ void draw_menu_titles(void)
     text_colour = 10;
     LoadStringA(app_instance, 0x2522, &text_buffer, 0xff);
     the_text = (int)&text_buffer;
-    sprintf(text, &DAT_00715920, the_text);
+    sprintf(text, "\\&%s", the_text);
     draw_text(text, 10, 4, 7);
     LoadStringA(app_instance, 0x2523, &text_buffer, 0xff);
     text_3 = (int)&text_buffer;
-    sprintf(text, &DAT_00715928, text_3);
+    sprintf(text, "\\&%s", text_3);
     draw_text(text, 0x32, 4, 7);
     LoadStringA(app_instance, 0x2524, &text_buffer, 0xff);
     text_4 = (int)&text_buffer;
-    sprintf(text, &DAT_00715930, text_4);
+    sprintf(text, "\\&%s", text_4);
     draw_text(text, 0x73, 4, 7);
     text_colour = (unsigned char)the_old_colour;
 }

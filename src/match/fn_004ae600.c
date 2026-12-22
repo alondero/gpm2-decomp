@@ -17,7 +17,6 @@ extern char commercial_manager_names[];
 extern char points_for_place[];
 extern char manufacturer_names[];
 extern char currency_choice[];
-extern char DAT_007191a8[];
 extern char manager_names[];
 extern int write_names();
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
@@ -29,7 +28,7 @@ int write_game(int file)
     int the_count;
 
     the_count = 0;
-    if (_lwrite(file, (int)DAT_007191a8, 0xe) == -1) {
+    if (_lwrite(file, "GPM: v2.00-XX", 0xe) == -1) {
         return 0;
     }
     local_4 = 1;

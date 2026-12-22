@@ -5,7 +5,7 @@
 
 extern int link_choice;
 extern int network_players;
-extern int DAT_00589fc4;
+extern int players_connected;
 extern int page_choice_1;
 extern int panel_y;
 extern char ui_mode;
@@ -41,7 +41,7 @@ void FUN_0044b680(void)
                 return;
             case 1:
             case 2:
-                DAT_00589fc4 = 0;
+                players_connected = 0;
                 link_choice = 1;
                 if (FUN_005030d0(panel_control == 2 ? 1 : 0) != 0) {
                     close_panel(4);
@@ -93,7 +93,7 @@ void FUN_0044b680(void)
     }
     switch (panel_control) {
     case 0:
-        DAT_00589fc4 = 0;
+        players_connected = 0;
         switch (page_choice_1) {
         case 1:
             link_choice = 1;

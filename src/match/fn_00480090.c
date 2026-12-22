@@ -11,15 +11,15 @@ extern short race_team;
 extern short focus_car;
 extern char weather_now;
 extern char race_speed;
-extern char DAT_0066d260;
+extern char weather_steps;
 extern short car_count;
 extern char target_weather;
 extern short race_ticks;
-extern char DAT_0066d3d0;
+extern char weather_interval;
 extern char session_type;
 extern unsigned short race_flags;
 extern short race_step_count;
-extern short DAT_0067d830;
+extern short running_cars;
 extern short race_seat;
 extern int page_choice_1;
 extern short race_index;
@@ -58,8 +58,8 @@ void set_up_session(void)
         keep_race_event(0, 0, 0, 0);
         race_ticks = 0;
         _DAT_0066de62 = 0;
-        DAT_0066d3d0 = 0x14;
-        DAT_0066d260 = 0;
+        weather_interval = 0x14;
+        weather_steps = 0;
         race_step_count = 0;
         if (((network_mode != 0) && (network_player != 0)) && ((race_flags & 8) == 0)) {
         }
@@ -108,7 +108,7 @@ void set_up_session(void)
         load_race_track();
     }
     car_count = 0;
-    DAT_0067d830 = car_count;
+    running_cars = car_count;
     prepare_session();
     if ((race_flags & 8) != 0) {
         set_up_session_cars();

@@ -2,8 +2,6 @@
 // Oracle function at virtual address 0x00410200.
 
 extern char DAT_006ba6f0;
-extern int DAT_00715bac;
-extern int DAT_00715bb0;
 int open_panel();
 int add_panel_buttons();
 int add_panel_control();
@@ -20,8 +18,8 @@ void show_testers_cheat_panel()
     add_panel_control(0, "Build All Facilities", 0, 0x1e, 6, 0x66, 0, 0, 0x800);
     add_panel_control(0, "Inc All Driver Aids (you)", 0, 0x3c, 6, 0x61, 0, 0, 0x400);
     add_panel_control(0, "Inc All Driver Aids (all)", 0, 0x3c, 6, 0x69, 0, 0, 0x800);
-    add_panel_control(0, &DAT_00715bac, 0x14, 0x5a, 2, 0x2b, 0xe, 0, 0x10);
-    add_panel_control(0, &DAT_00715bb0, 0x28, 0x5a, 2, 0x2d, 0xe, 0, 8);
+    add_panel_control(0, "", 0x14, 0x5a, 2, 0x2b, 0xe, 0, 0x10);
+    add_panel_control(0, "", 0x28, 0x5a, 2, 0x2d, 0xe, 0, 8);
     add_panel_control(0, "Bespoke Internals", 0, 0x78, 6, 0x62, 0, 0, 0x400);
     add_panel_control(0, "Bespoke Externals", 0, 0x78, 6, 0x65, 0, 0, 0x800);
     show_panel(0);

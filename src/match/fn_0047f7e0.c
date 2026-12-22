@@ -4,10 +4,6 @@
 extern int page_choice_2;
 extern short player_team;
 extern int control_count;
-extern char DAT_00718728;
-extern char DAT_0071872c;
-extern char DAT_00718730;
-extern char DAT_00718734;
 int ignore_key(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -45,17 +41,17 @@ void show_sponsor_contracts_page(void)
     the_row = 0;
     page_choice_2 = 0;
     open_page(draw_sponsor_contracts_page, sponsor_contracts_page_action, ignore_key);
-    add_control(0, &DAT_00718728, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    add_control(0, &DAT_0071872c, 500, 0x199, 2, 0x4027, 1, 0xd, 0);
+    add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(0, "", 500, 0x199, 2, 0x4027, 1, 0xd, 0);
     if (page_choice_2 + 10 >= 0x16U) {
         dim_control(control_count - 1, 0);
     }
-    add_control(0, &DAT_00718730, 0x1ae, 0x199, 2, 0x4025, 1, 0xf, 0);
+    add_control(0, "", 0x1ae, 0x199, 2, 0x4025, 1, 0xf, 0);
     if (page_choice_2 - 10 < 0) {
         dim_control(control_count - 1, 0);
     }
     if ((merchandise_income((int)player_team) != 0) || (sponsorship_income((int)player_team) != 0)) {
-        add_control(0, &DAT_00718734, 0x23a, 0x167, 2, 0x67, 1, 3, 0);
+        add_control(0, "", 0x23a, 0x167, 2, 0x67, 1, 3, 0);
     }
     add_icon_bar();
     show_page(0);

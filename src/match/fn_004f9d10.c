@@ -7,7 +7,7 @@
 #pragma pack(push, 1)
 struct car_state_004f9d10 { char data[0x606]; };
 #pragma pack(pop)
-extern struct car_state_004f9d10 DAT_00589ff0;
+extern struct car_state_004f9d10 kept_test_car;
 extern int testing_car;
 extern int test_seat;
 extern int test_team;
@@ -37,7 +37,7 @@ void next_test_car(void)
     else {
         test_team = (int)(short)player_team;
         testing_car = team_car(test_seat, test_team);
-        DAT_00589ff0 = *(struct car_state_004f9d10 *)DAT_00638ba8;
+        kept_test_car = *(struct car_state_004f9d10 *)DAT_00638ba8;
         open_testing_page();
     }
 }

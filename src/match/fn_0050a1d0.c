@@ -5,8 +5,8 @@ extern int DAT_00541e70;
 extern int DAT_00541e74;
 extern int DAT_00541e78;
 extern int DAT_00541e7c;
-extern unsigned char DAT_0054e8d0[];
-extern int DAT_0057b300;
+extern unsigned char modal_text[];
+extern int modal_title;
 extern int main_window;
 void centre_window(int handle, int other_handle);
 void poll_serial_link();
@@ -28,7 +28,7 @@ int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lpa
     switch (message) {
     case 0x110:
         centre_window(dialog, main_window);
-        SetWindowTextA(dialog, (int)&DAT_0057b300);
+        SetWindowTextA(dialog, (int)&modal_title);
         ShowWindow(dialog, 5);
         return 1;
     case 0x111:
@@ -49,7 +49,7 @@ int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lpa
         DAT_00541e74 += 0x14;
         DAT_00541e7c -= 0x28;
         SetTextColor(the_hdc, 0);
-        DrawTextA(the_hdc, (char *)DAT_0054e8d0, strlen((char *)DAT_0054e8d0), (int)&DAT_00541e70, 0x110);
+        DrawTextA(the_hdc, (char *)modal_text, strlen((char *)modal_text), (int)&DAT_00541e70, 0x110);
         EndPaint(dialog, the_paint);
         break;
     }

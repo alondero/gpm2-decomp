@@ -13,7 +13,8 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_0;
+extern int unused_2;
+extern int unused_3;
 extern short page_context;
 extern char car_incident;
 extern char session_started;
@@ -22,8 +23,6 @@ extern short qualifying_count;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071c238;
-extern char s___2d__0071c230[];
 int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int text_width(int text, unsigned int font);
@@ -189,7 +188,7 @@ void draw_retirements_list(void)
         if (teams[cars[driver_5].team].control == 1) {
             text_colour = 0xdc;
         }
-        sprintf(text_j, s___2d__0071c230, row_5 + 1);
+        sprintf(text_j, "%.2d.", row_5 + 1);
         draw_text(text_j, b, r, 0);
         draw_text(driver_name((int)race_times[driver_5].driver), b + 0x16, r, 0);
         draw_text(&team_names +
@@ -204,7 +203,7 @@ void draw_retirements_list(void)
             sprintf(text_j, the_final_string);
         }
         draw_text(text_j, b + 0xdf, r, 0);
-        sprintf(text_j, &DAT_0071c238, (unsigned int)cars[driver_5].lap);
+        sprintf(text_j, "%d", (unsigned int)cars[driver_5].lap);
         draw_text(text_j, b + 0x12e - text_width(text_j, 0), r, 0);
     }
 }

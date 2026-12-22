@@ -9,10 +9,8 @@ extern unsigned char text_buffer;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned char small_pictures;
-extern char DAT_00716258;
+extern char time_control_minutes;
 extern char time_limit_minutes;
-extern unsigned char DAT_00717340;
-extern unsigned char DAT_00717348;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 
@@ -32,7 +30,7 @@ void draw_time_control_panel(void)
     the_values[4] = 0;
     the_values[5] = 0;
     counter_2 = 0;
-    if (DAT_00716258 == 0) {
+    if (time_control_minutes == 0) {
         the_values[1] = 1;
     }
     else {
@@ -47,7 +45,7 @@ void draw_time_control_panel(void)
             draw_picture(0, panel_x + 0x11, counter_2 * 0x19 + 0x46 + panel_y, 0x14, 0x14,
                 &small_pictures);
             if (counter_2 < 1) {
-                draw_panel_text(&DAT_00717340, 0x8c, counter_2 * 0x19 + 0x46, 0, 0xb);
+                draw_panel_text("----", 0x8c, counter_2 * 0x19 + 0x46, 0, 0xb);
             }
         }
         LoadStringA(app_instance, counter_2 + 0x853, &text_buffer, 0xff);
@@ -69,7 +67,7 @@ void draw_time_control_panel(void)
             draw_picture(0, panel_x + 0xe6, counter_2 * 0x19 + 0x46 + panel_y, 0x14, 0x14,
                 &small_pictures);
             if (counter_2 < 1) {
-                draw_panel_text(&DAT_00717348, 0x163, counter_2 * 0x19 + 0x46, 0, 0xb);
+                draw_panel_text("----", 0x163, counter_2 * 0x19 + 0x46, 0, 0xb);
             }
         }
         LoadStringA(app_instance, counter_2 + 0x856, &text_buffer, 0xff);

@@ -5,7 +5,7 @@
 #include "car.h"
 
 extern unsigned int network_mode;
-extern unsigned short DAT_00645fe4;
+extern unsigned short coverage_follows_focus;
 extern unsigned char coverage_flags;
 int count_assistants(unsigned int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
@@ -30,14 +30,14 @@ void plan_transport(void)
         transport_plans[the_row].hospitality = 4;
     }
     if (network_mode != 0) {
-        DAT_00645fe4 = 0;
+        coverage_follows_focus = 0;
         for (other_car = 0; other_car < 0x27; other_car = other_car + 1) {
             cars[other_car].flags =
                 cars[other_car].flags | 0x200;
         }
     }
     else {
-        DAT_00645fe4 = 1;
+        coverage_follows_focus = 1;
     }
     for (the_row = 0; the_row < 0x27; the_row = the_row + 1) {
         (&coverage_flags)[the_row] = 0xff;

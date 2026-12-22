@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0050ac70.
 
 extern int network_mode;
-extern int DAT_0071b9f0;
+extern int waiting_cursor_proc;
 extern int waiting_cursor_timer;
 extern int waiting_cursor_shown;
 void set_window_title();
@@ -13,9 +13,9 @@ __declspec(dllimport) int __stdcall KillTimer(int, int);
 
 void stop_waiting_cursor()
 {
-    if (DAT_0071b9f0 != 0) {
+    if (waiting_cursor_proc != 0) {
     }
-    DAT_0071b9f0 = 0;
+    waiting_cursor_proc = 0;
     if (waiting_cursor_timer != 0) {
         if (KillTimer(0, waiting_cursor_timer) != 0) {
             waiting_cursor_timer = 0;

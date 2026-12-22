@@ -2,17 +2,15 @@
 // Oracle function at virtual address 0x00505ac0.
 
 extern char chat_options_dialog[];
-extern int DAT_0053e888;
-extern int DAT_00542390;
-extern int DAT_005423ac;
+extern int new_chat_edit_box;
+extern int new_chat_send_button;
+extern int new_chat_log_list;
 extern int chat_window;
 extern int log_list;
 extern int chat_edit_box;
-extern int DAT_0057b2de;
+extern int chat_send_button;
 extern char text_buffer[];
 extern int app_instance;
-extern char DAT_0071ba58[];
-extern char DAT_0071ba60[];
 extern int send_chat_line();
 extern int create_chat_edit();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
@@ -72,19 +70,19 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
         dc_2 = GetDC(handle);
         GetTextMetricsA(dc_2, (int)&the_metrics);
         GetClientRect(handle, (int)rect_2);
-        DAT_005423ac = CreateWindowExA(0, (int)DAT_0071ba58, 0, 0x50600000, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
-        log_list = DAT_005423ac;
-        DAT_0053e888 = create_chat_edit(handle);
-        chat_edit_box = DAT_0053e888;
+        new_chat_log_list = CreateWindowExA(0, "listbox", 0, 0x50600000, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
+        log_list = new_chat_log_list;
+        new_chat_edit_box = create_chat_edit(handle);
+        chat_edit_box = new_chat_edit_box;
         LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
         format_2 = (int)text_buffer;
         sprintf((int)this_text, format_2);
         GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&local_1a0);
         local_3 = local_1a0;
-        DAT_00542390 = CreateWindowExA(0, (int)DAT_0071ba60, (int)this_text, 0x50000001, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
-        DAT_0057b2de = DAT_00542390;
+        new_chat_send_button = CreateWindowExA(0, "button", (int)this_text, 0x50000001, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
+        chat_send_button = new_chat_send_button;
         ReleaseDC(handle, dc_2);
-        SetFocus(DAT_0053e888);
+        SetFocus(new_chat_edit_box);
         return 0;
     case 5:
         if (wparam == 0 || wparam == 2) {
@@ -92,14 +90,14 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
             GetTextMetricsA(dc_2, (int)&the_metrics);
             local_4 = lparam & 0xffff;
             local_5 = (unsigned int)lparam >> 0x10 & 0xffff;
-            SetWindowPos(DAT_005423ac, 0, 5, 5, local_4 - 0xa, local_5 - (the_metrics * 2 + 0x18) - the_metrics, 4);
-            SetWindowPos(DAT_0053e888, 0, 5, local_5 - (the_metrics * 2 + 0x18), local_4 - 0xa, the_metrics + 0xa, 4);
+            SetWindowPos(new_chat_log_list, 0, 5, 5, local_4 - 0xa, local_5 - (the_metrics * 2 + 0x18) - the_metrics, 4);
+            SetWindowPos(new_chat_edit_box, 0, 5, local_5 - (the_metrics * 2 + 0x18), local_4 - 0xa, the_metrics + 0xa, 4);
             LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
             format_b = (int)text_buffer;
             sprintf((int)this_text, format_b);
             GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&local_6);
             local_3 = local_6 + 0x14;
-            SetWindowPos(DAT_00542390, 0, local_4 - (local_3 + 0xf), local_5 - (the_metrics + 0xa), local_3 + 0xa, the_metrics + 5, 4);
+            SetWindowPos(new_chat_send_button, 0, local_4 - (local_3 + 0xf), local_5 - (the_metrics + 0xa), local_3 + 0xa, the_metrics + 5, 4);
             ReleaseDC(handle, dc_2);
             return 0;
         }
@@ -107,7 +105,7 @@ int __stdcall chat_window_message(int handle, int message, int wparam, int lpara
     case 0x44:
         break;
     case 0x111:
-        if ((lparam & 0xffff) == DAT_00542390) {
+        if ((lparam & 0xffff) == new_chat_send_button) {
             send_chat_line();
         }
         break;

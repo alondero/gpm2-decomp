@@ -2,9 +2,10 @@
 // Oracle function at virtual address 0x0040a750.
 #include <windows.h>
 
+extern char help_file_name[];
 extern HWND main_window;
 
 void show_help()
 {
-    WinHelpA(main_window, "gpmhelp.hlp", 3, 0);
+    WinHelpA(main_window, help_file_name, 3, 0);
 }

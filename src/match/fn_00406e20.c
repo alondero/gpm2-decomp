@@ -3,7 +3,7 @@
 
 extern int panel_y;
 extern char text_colour;
-extern char DAT_006e8b00;
+extern char kept_team_bar_shown;
 extern int panel_x;
 extern char ui_mode;
 extern char panel_flags;
@@ -27,7 +27,7 @@ void close_panel(int flags)
         resume_page_timer();
         panel_x = 0;
         panel_y = 0;
-        (*(unsigned char *)((char *)&team_bar_shown + 0)) = DAT_006e8b00;
+        (*(unsigned char *)((char *)&team_bar_shown + 0)) = kept_team_bar_shown;
         if ((flags & 4) == 0) {
             refresh_area(0, 0, 0x280, 0x1cb);
         }

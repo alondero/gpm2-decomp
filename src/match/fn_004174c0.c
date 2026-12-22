@@ -14,11 +14,7 @@ extern short player_team;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
-extern unsigned char DAT_00715d40;
-extern unsigned char DAT_00715d44;
-extern unsigned char DAT_00715d48;
 extern unsigned char *country_names;
-extern char s__d__d_00715d38[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -110,16 +106,16 @@ void draw_replaced_driver(int flags)
             draw_text(c_ec_3, width_b8_7 + 5, 100, 0);
         }
         else {
-            sprintf(the_text, s__d__d_00715d38, (unsigned int)drivers[driver_j].contract_races_left,
+            sprintf(the_text, "%d/%d", (unsigned int)drivers[driver_j].contract_races_left,
                 (unsigned int)drivers[driver_j].contract_races);
             draw_text(the_text, width_ac_6 + 5, 0xa1, 0);
             if (drivers[page_choice_1].pays_to_drive == 0) {
-                draw_money(&DAT_00715d40, drivers[driver_j].race_bonus, width_b4_7 + 5, 0xb4, 0
+                draw_money("", drivers[driver_j].race_bonus, width_b4_7 + 5, 0xb4, 0
                     );
-                draw_money(&DAT_00715d44, drivers[driver_j].championship_bonus, width_b4_7 + 5, 0xc4, 0
+                draw_money("", drivers[driver_j].championship_bonus, width_b4_7 + 5, 0xc4, 0
                     );
             }
-            draw_money(&DAT_00715d48, drivers[driver_j].salary, width_c_4 + 5, 0xa1, 0);
+            draw_money("", drivers[driver_j].salary, width_c_4 + 5, 0xa1, 0);
             draw_number(drivers[driver_j].age, width_2 + 5, 0x83, 0);
             draw_text(driver_name(driver_j), the_width + 5, 0x73, 0);
             draw_text((&country_names)[drivers[driver_j].country], width_a8_7 + 5, 0x91, 0);

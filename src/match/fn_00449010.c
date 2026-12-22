@@ -7,7 +7,7 @@ extern unsigned int page_flags;
 extern unsigned char DAT_00692f9c;
 extern int page_event;
 extern unsigned char DAT_0069c8b0;
-extern int (*DAT_0069c8bc)(char, char);
+extern int (*menu_chosen_call)(char, char);
 extern unsigned char DAT_0069c8cd;
 extern unsigned char menu_row;
 extern unsigned short menu_left;
@@ -19,7 +19,7 @@ extern char ui_mode;
 extern unsigned int panel_flags;
 extern int panel_control;
 extern unsigned int panel_event;
-extern unsigned char DAT_00716850;
+extern unsigned char drop_down_menu_lines;
 extern int active_control;
 int close_panel(int flags);
 int panel_control_under_mouse(void);
@@ -48,7 +48,7 @@ void drop_down_panel_action(void)
     }
     if (bVar1) {
         panel_control = panel_control_under_mouse();
-        if (panel_control < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)drop_down_menu * 2)) {
+        if (panel_control < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2)) {
             if (ui_mode == '\n') {
                 menu_row = (&DAT_006e574c)[panel_control * 0x40];
             }
@@ -112,7 +112,7 @@ void drop_down_panel_action(void)
     }
     draw_drop_down_panel();
     show_area(menu_left, menu_top, panel_controls[0].right - (unsigned int)menu_left,
-        (unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)drop_down_menu * 2) << 4);
+        (unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2) << 4);
     if (ui_mode == '\n') {
         local_1 = panel_flags & 4;
     }
@@ -125,6 +125,6 @@ void drop_down_panel_action(void)
             draw_shadowed_picture(0x16, menu_left, menu_top - 0x1c, 0x20, 0x20, &panel_pictures);
             show_area(menu_left, menu_top - 0x1c, 0x20, 0x20);
         }
-        (*DAT_0069c8bc)(menu_row, drop_down_menu);
+        (*menu_chosen_call)(menu_row, drop_down_menu);
     }
 }

@@ -8,15 +8,11 @@
 #include "team.h"
 
 extern char fastest_pit_times;
-extern short DAT_0069d23c;
+extern short pit_time_count;
 extern char team_names;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071c784;
-extern char DAT_0071c790;
-extern char s__d__d_0071c788[];
-extern char s_lastpit_pcx_0071c778[];
 int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 unsigned char * driver_name(int driver);
@@ -43,7 +39,7 @@ void draw_fastest_pit_times_page(void)
     int text_3;
     int the_text;
 
-    load_backdrop(s_lastpit_pcx_0071c778, 4);
+    load_backdrop("lastpit.pcx", 4);
     draw_race_flag();
     text_colour = 10;
     LoadStringA(app_instance, 0x3b14, &text_buffer, 0xff);
@@ -81,19 +77,19 @@ void draw_fastest_pit_times_page(void)
     text_colour = 0xb;
     the_record = &fastest_pit_times;
     text_colour = 0xb;
-    for (the_row = 0; the_row < ((int)DAT_0069d23c + 0); the_row = the_row + 1) {
+    for (the_row = 0; the_row < ((int)pit_time_count + 0); the_row = the_row + 1) {
         e = the_row < 0xd ? 7 : 0x145;
         ycalc_6 = the_row < 0xd ? the_row << 4 : (the_row - 0xd) << 4;
         f = ycalc_6 + 0x98;
-        sprintf(this_text, &DAT_0071c784, the_row + 1);
+        sprintf(this_text, "%d.", the_row + 1);
         draw_text(this_text, e, f, 0);
         draw_text(driver_name((int)*(short *)(the_record + 2)), e + 0x16, f, 0);
         draw_text(&team_names +
             (unsigned int)teams[*(short *)(the_record + 4)].name * 0x14,
             e + 0x87, f, 0);
-        sprintf(this_text, s__d__d_0071c788, (int)*(short *)(the_record + 10), (int)*(short *)(the_record + 0xc));
+        sprintf(this_text, "%d.%d", (int)*(short *)(the_record + 10), (int)*(short *)(the_record + 0xc));
         draw_text(this_text, e + 0xdf, f, 0);
-        sprintf(this_text, &DAT_0071c790, (int)*(short *)(the_record + 0xe));
+        sprintf(this_text, "%d", (int)*(short *)(the_record + 0xe));
         draw_text(this_text, e + 0x11f, f, 0);
         the_record = the_record + 0x1a;
     }

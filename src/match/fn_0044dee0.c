@@ -4,9 +4,9 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_0053e130;
-extern unsigned char DAT_00717568;
-extern unsigned char DAT_007175b8;
+extern unsigned char kept_system_colours;
+extern unsigned char system_colour_numbers;
+extern unsigned char game_system_colours;
 
 void switch_system_colours(int on)
 {
@@ -16,15 +16,15 @@ void switch_system_colours(int on)
     dc = GetDC(0);
     if ((on != 0) && (GetSystemPaletteUse(dc) == 1)) {
         for (index = 0; index < 0x13; index = index + 1) {
-            *(int *)(&DAT_0053e130 + index * 4) = GetSysColor(*(int *)(&DAT_00717568 + index * 4));
+            *(int *)(&kept_system_colours + index * 4) = GetSysColor(*(int *)(&system_colour_numbers + index * 4));
         }
         SetSystemPaletteUse(dc, 2);
-        SetSysColors(0x13, &DAT_00717568, &DAT_007175b8);
+        SetSysColors(0x13, &system_colour_numbers, &game_system_colours);
         goto end;
     }
     if ((on == 0) && (GetSystemPaletteUse(dc) == 2)) {
         SetSystemPaletteUse(dc, 1);
-        SetSysColors(0x13, &DAT_00717568, &DAT_0053e130);
+        SetSysColors(0x13, &system_colour_numbers, &kept_system_colours);
     }
 end:
     ReleaseDC(0, dc);

@@ -6,9 +6,9 @@
 extern int unused_0;
 extern int network_player;
 extern int network_mode;
-extern char DAT_00647490[];
+extern char track_map_pixels[];
 extern char zone_colours[];
-extern short DAT_00662c78;
+extern short start_line_width;
 extern short track_points;
 extern short race_view_on;
 extern unsigned char session_type;
@@ -65,7 +65,7 @@ void draw_track_map(int show)
         _f.local_10 = _f.count_2;
         _f.local_1c = _f.local_c;
         memset((int)zone_colours, _f.local_1c, 0x12c);
-        memset((int)DAT_00647490, 0, 0x9c40);
+        memset((int)track_map_pixels, 0, 0x9c40);
         for (_f.local_28 = 2; track_points > _f.local_28; _f.local_28 += 2) {
             _f.local_20 = *(unsigned char *)(*(short *)(track_path_y + _f.local_28 * 2) * 0x280 + *(short *)(track_path + _f.local_28 * 2) + track_picture);
             if (_f.local_20 >= 0x69 && _f.local_20 <= 0x6d) {
@@ -74,14 +74,14 @@ void draw_track_map(int show)
             }
             else {
                 if (_f.local_20 == 0x70) {
-                    *(int *)(DAT_00647490 + _f.local_10 * 4) = 0x70;
+                    *(int *)(track_map_pixels + _f.local_10 * 4) = 0x70;
                 }
                 else {
-                    *(int *)(DAT_00647490 + _f.local_10 * 4) = 0;
+                    *(int *)(track_map_pixels + _f.local_10 * 4) = 0;
                 }
             }
             _f.count_2++;
-            if ((DAT_00662c78 + 0) <= _f.count_2) {
+            if ((start_line_width + 0) <= _f.count_2) {
                 _f.count_2 = 0;
                 _f.local_24 = (course.points[_f.local_28 >> 1].speed - 0x7d0) / 0x1388;
                 _f.local_24 = (_f.local_24 < 4 ? _f.local_24 : 4) > 0 ? (_f.local_24 < 4 ? _f.local_24 : 4) : 0;
@@ -91,7 +91,7 @@ void draw_track_map(int show)
             _f.local_24 = (course.points[_f.local_28 >> 1].speed - 0x7d0) / 0x1388;
             _f.local_24 = (_f.local_24 < 4 ? _f.local_24 : 4) > 0 ? (_f.local_24 < 4 ? _f.local_24 : 4) : 0;
             if (_f.local_4 != _f.local_24) {
-                *(int *)(DAT_00647490 + _f.local_10 * 4) = _f.local_24;
+                *(int *)(track_map_pixels + _f.local_10 * 4) = _f.local_24;
                 _f.local_4 = _f.local_24;
             }
             _f.local_10 += 2;

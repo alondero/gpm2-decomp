@@ -13,12 +13,6 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_0;
-extern int unused_1;
-extern int unused_0;
 extern short focus_car;
 extern char car_incident;
 extern short cars_finished;
@@ -28,10 +22,6 @@ extern char text_colour;
 extern int graphics_buffer;
 extern int app_instance;
 extern int scratch_buffer;
-extern char s___2d___2d___3d_0071c280[];
-extern char s__d___2d___2d_0071c2a4[];
-extern char s__d___2d___2d_0071c2b4[];
-extern char s__d___2d___2d___3d_0071c290[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
@@ -179,7 +169,7 @@ void FUN_0051c460(void)
         0x43, f.y + 0x20, 0);
     text_colour = 0xdc;
     f.local_150 = *(struct time_value *)gap_between_cars((int *)f.local_2ec, (int)focus_car, (int)focus_car);
-    sprintf(f.text_7, s___2d___2d___3d_0071c280, (int)f.local_150.minutes, (int)f.local_150.seconds,
+    sprintf(f.text_7, "%.2d:%.2d.%.3d", (int)f.local_150.minutes, (int)f.local_150.seconds,
         (int)f.local_150.milliseconds);
     f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
     text_colour = 0xb;
@@ -197,7 +187,7 @@ void FUN_0051c460(void)
     f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
         0x165, f.y + 0x20, 0);
     text_colour = 0xdc;
-    sprintf(f.text_7, s__d___2d___2d___3d_0071c290, (int)race_times[focus_car].hours
+    sprintf(f.text_7, "%d:%.2d:%.2d.%.3d", (int)race_times[focus_car].hours
         , (int)race_times[focus_car].minutes,
         (int)race_times[focus_car].seconds,
         (int)race_times[focus_car].fraction);
@@ -283,7 +273,7 @@ void FUN_0051c460(void)
             f.local_160 = f.local_2ac[0];
             f.local_8 = f.local_8 - f.local_2ac[0] * 100;
             f.local_168 = f.local_8;
-            sprintf(f.text_7, s__d___2d___2d_0071c2a4, f.local_15c, f.local_160, f.local_168);
+            sprintf(f.text_7, "%d:%.2d:%.2d", f.local_15c, f.local_160, f.local_168);
         }
         f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
         text_colour = 0xb;
@@ -372,7 +362,7 @@ void FUN_0051c460(void)
                 f.local_160 = f.local_2ac[0];
                 f.local_8 = f.local_8 - f.local_2ac[0] * 100;
                 f.local_168 = f.local_8;
-                sprintf(f.text_7, s__d___2d___2d_0071c2b4, f.local_15c, f.local_160, f.local_168);
+                sprintf(f.text_7, "%d:%.2d:%.2d", f.local_15c, f.local_160, f.local_168);
             }
             f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
             text_colour = 0xb;

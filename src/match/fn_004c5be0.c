@@ -8,14 +8,14 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern char compare_unsigned[];
-extern unsigned char DAT_005ca000;
-extern char DAT_005ca0a0[];
+extern unsigned char raced_track;
+extern char car_was_punished[];
 extern char finished_track[];
 extern unsigned char finished_race;
 extern unsigned char pole_driver;
 extern int DAT_00638ba8;
 extern char car_incident[];
-extern char DAT_00661110[];
+extern char driver_incidents[];
 extern char DAT_0066dc40[];
 extern char DAT_0066dc42[];
 extern char DAT_0066dc44[];
@@ -109,7 +109,7 @@ void record_race_result(void)
     race_j = race_index;
     count_7 = 0;
     race_index = finished_race;
-    local_18_c = (char)DAT_005ca000;
+    local_18_c = (char)raced_track;
     current_track = *(struct track *)finished_track;
     memset((int)the_buffer, 0, 0xe);
     for (driver_a = 0; driver_a < 0x4e; driver_a++) {
@@ -132,7 +132,7 @@ void record_race_result(void)
         race_results[driver_2].minutes = race_finishers[driver_2].minutes;
         race_results[driver_2].seconds = race_finishers[driver_2].seconds;
         race_results[driver_2].fraction = race_finishers[driver_2].fraction;
-        *(char *)(DAT_00661110 + driver_2) = *(char *)(car_incident + local_50_e);
+        *(char *)(driver_incidents + driver_2) = *(char *)(car_incident + local_50_e);
         drivers[driver_a].latest_position = *(char *)(local_50_e * 0x606 + DAT_00638ba8 + 0xc);
         drivers[driver_a].latest_points = 0;
         (drivers[driver_a].races)++;
@@ -157,7 +157,7 @@ void record_race_result(void)
     strcpy((int)(current_track.last_winner), driver_name(*(short *)DAT_0066dc40));
     strcpy((int)(current_track.last_winning_team), (int)(team_names + teams[*(short *)DAT_0066dc42].name * 0x14));
     (drivers[*(short *)DAT_0066dc40].season_wins)++;
-    tracks[DAT_005ca000] = current_track;
+    tracks[raced_track] = current_track;
     for (driver_2 = 0; (unsigned int)driver_2 < 0x14; driver_2++) {
         if (race_results[driver_2].team != -1) {
             driver_a = race_results[driver_2].driver;
@@ -296,7 +296,7 @@ void record_race_result(void)
     }
     for (player_team = 0; player_team < 0xd; player_team++) {
         if (teams[player_team].race_ledger[8] != 0) {
-            send_mail(player_team, 0, 0xb, teams[player_team].race_ledger[8], DAT_005ca000, -1);
+            send_mail(player_team, 0, 0xb, teams[player_team].race_ledger[8], raced_track, -1);
         }
     }
     for (player_team = 0; player_team < 0xd; player_team++) {
@@ -378,7 +378,7 @@ void record_race_result(void)
         }
         if ((char)drivers[driver_2].absence_races != 0) {
             local_2c_a = drivers[driver_2].team;
-            if (*(unsigned char *)(DAT_005ca0a0 + local_2c_a) != 0) {
+            if (*(unsigned char *)(car_was_punished + local_2c_a) != 0) {
                 send_mail(local_2c_a, 0, 0xa, driver_2, 0, -1);
             }
             else {

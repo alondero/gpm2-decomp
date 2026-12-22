@@ -16,9 +16,8 @@ extern unsigned int page_subject;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned int scratch_buffer;
-extern unsigned char DAT_00715cf0;
 extern unsigned short current_year;
-extern unsigned char *PTR_s_xxxxx_00715fc0;
+extern unsigned char *short_rating_bars;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_grouped_number(long number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
@@ -221,9 +220,9 @@ void draw_team_drivers_page(void)
                 if (4 < (char)(&DAT_006adb2b)[(inner_3 + 6 + 0x40000000 - 0x40000000) + rank_4 * 0xae]) {
                     (&DAT_006adb2b)[(inner_3 + 6 + 0x40000000 - 0x40000000) + rank_4 * 0xae] = 4;
                 }
-                draw_text((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[inner_3 + rank_4 * 0xae]],
+                draw_text((&short_rating_bars)[(char)(&DAT_006adb2b)[inner_3 + rank_4 * 0xae]],
                     k + 0x12, inner_3 * 0xf + 0xcd, 0);
-                draw_text((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[(inner_3 + 6 + 0x40000000 - 0x40000000) + rank_4 * 0xae]],
+                draw_text((&short_rating_bars)[(char)(&DAT_006adb2b)[(inner_3 + 6 + 0x40000000 - 0x40000000) + rank_4 * 0xae]],
                     k + 0x76, inner_3 * 0xf + 0xcd, 0);
             }
             text_colour = 0xb;
@@ -252,7 +251,7 @@ void draw_team_drivers_page(void)
             draw_driver_salary(rank_4, k + 0x78, 0x140, 0);
             the_accumulator = the_accumulator + (unsigned int)drivers[rank_4].salary;
             chain_2 = draw_number(drivers[rank_4].contract_races_left, k + 0x78, 0x14f, 0);
-            chain_2 = draw_text(&DAT_00715cf0, chain_2, 0x14f, 0);
+            chain_2 = draw_text("/", chain_2, 0x14f, 0);
             draw_number(drivers[rank_4].contract_races, chain_2, 0x14f, 0);
             if (drivers[rank_4].race_bonus != 0) {
                 draw_grouped_number(drivers[rank_4].race_bonus, k + 0x78, 0x15e, 0);

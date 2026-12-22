@@ -3,8 +3,9 @@
 
 #include "window.h"
 
-extern char DAT_0058ab10[];
-extern char DAT_0058ab30[];
+extern char child_class_name[];
+extern char window_draw_calls[];
+extern char window_places[];
 extern int DAT_005b0210;
 extern int DAT_005b0214;
 extern int DAT_005b0218;
@@ -45,7 +46,7 @@ int create_window(int window, int kind, int place, int flags, int title, int dra
     if (windows[window].handle == 0) {
         local_12 = find_window_place(kind);
         if (local_12 != -1) {
-            local_18 = (int)(DAT_0058ab30 + local_12 * 0x14 + 4);
+            local_18 = (int)(window_places + local_12 * 0x14 + 4);
             local_5 = GetVersion();
             if ((unsigned char)local_5 >= 4 || (unsigned char)(((unsigned short)local_5 >> 8) & 0xff) == 0x5f) {
                 *(int *)(local_18 + 8) += GetSystemMetrics(7) * 2;
@@ -116,9 +117,9 @@ int create_window(int window, int kind, int place, int flags, int title, int dra
         if ((flags & 0x80) != 0) {
             local_14 &= -0x20001;
         }
-        windows[window].handle = CreateWindowExA(0, "ChildClass", title, local_14, local_8, local_9, local_12, local_13, main_window, 0, class_instance, 0);
+        windows[window].handle = CreateWindowExA(0, child_class_name, title, local_14, local_8, local_9, local_12, local_13, main_window, 0, class_instance, 0);
         windows[window].previous = current_window;
-        *(int *)(DAT_0058ab10 + window * 4) = draw;
+        *(int *)(window_draw_calls + window * 4) = draw;
     }
     if (windows[window].handle != 0) {
         windows[window].kind = kind;

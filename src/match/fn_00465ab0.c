@@ -12,13 +12,13 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_5;
+extern int unused_6;
 extern char compare_unsigned[];
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
-extern char DAT_0069def2[];
 extern char DAT_0069f16c[];
 extern unsigned char season_number;
 extern char DAT_006b2254[];
@@ -28,9 +28,6 @@ extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
 extern char part_count[];
-extern char DAT_00717b30[];
-extern char DAT_00717b34[];
-extern char DAT_00717b38[];
 extern char component_names[];
 extern int DAT_0071d33c;
 extern int DAT_0071d340;
@@ -376,13 +373,13 @@ void draw_mechanics_report_page(void)
                 sprintf((int)&_f.text_18, _f.format_15, (int)_f.local_548, (int)_f.local_4e4, (int)_f.local_480, (int)_f.local_41c);
             }
             if (gearbox_is_strong_enough(page_choice_1, page_choice_2, engines[teams[page_choice_1].engine].horsepower) == 0) {
-                strcat((int)&_f.text_18, (int)DAT_00717b30);
+                strcat((int)&_f.text_18, "~");
                 LoadStringA(app_instance, 0x2657, (int)text_buffer, 0xff);
                 _f.text_11 = (int)text_buffer;
                 strcat(strchr((int)&_f.text_18, 0), _f.text_11);
             }
             if (cooling_is_good_enough(page_choice_1, page_choice_2) == 0) {
-                strcat((int)&_f.text_18, (int)DAT_00717b34);
+                strcat((int)&_f.text_18, "~");
                 LoadStringA(app_instance, 0x265b, (int)text_buffer, 0xff);
                 _f.text_10 = (int)text_buffer;
                 strcat(strchr((int)&_f.text_18, 0), _f.text_10);
@@ -618,7 +615,7 @@ void draw_mechanics_report_page(void)
                     LoadStringA(app_instance, 0x264a, (int)text_buffer, 0xff);
                     _f.format_6 = (int)text_buffer;
                     sprintf((int)&_f.text_18, _f.format_6, _f.value - _f.last);
-                    strcat((int)&_f.text_18, (int)DAT_00717b38);
+                    strcat((int)&_f.text_18, "~");
                     for (_f.component = 0; _f.component < 0x13 && _f.count < 3; _f.component++) {
                         if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
                             part_name(page_choice_1, page_choice_2, _f.component, 0, (int)&_f.part_3);

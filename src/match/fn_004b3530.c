@@ -11,8 +11,6 @@ extern unsigned int restart_sound;
 extern unsigned short game_options;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
-extern char s_end_play_music_sample_00719448[];
-extern char s_play_music_sample__early_exit_00719428[];
 int play_wave_file(unsigned int param_1, LPCSTR name);
 int pause_for_sound(void);
 int strcpy();
@@ -25,7 +23,7 @@ void play_music(int tune)
     tune = tune > 0 ? tune : 0;
     if ((game_options & 1) != 0) {
         if ((tune + 0 == current_music) && (restart_sound == 0)) {
-            pause_for_sound(s_play_music_sample__early_exit_00719428);
+            pause_for_sound("play_music_sample: early exit");
             return;
         }
         restart_sound = 1;
@@ -38,5 +36,5 @@ void play_music(int tune)
     else {
         restart_sound = 0;
     }
-    pause_for_sound(s_end_play_music_sample_00719448);
+    pause_for_sound("end play_music_sample");
 }

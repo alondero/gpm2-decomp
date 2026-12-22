@@ -6,7 +6,7 @@
 extern int network_mode;
 extern int page_choice_1;
 extern int page_choice_2;
-extern unsigned char DAT_006b7575;
+extern unsigned char marked_hire_seat;
 extern unsigned char chosen_seat;
 extern int mouse_x;
 extern char text_buffer[];
@@ -55,12 +55,12 @@ void pick_driver_to_hire_panel_action(void)
         }
         return;
     case 1:
-        driver_2 = find_driver(page_subject, DAT_006b7575) - 1;
+        driver_2 = find_driver(page_subject, marked_hire_seat) - 1;
         if (chosen_seat == 0xd) {
         }
         else {
             page_subject = chosen_seat;
-            driver_2 = find_driver(page_subject, DAT_006b7575) - 1;
+            driver_2 = find_driver(page_subject, marked_hire_seat) - 1;
             local_9 = find_driver(player_team, page_choice_2) - 1;
             if (local_9 == -1 && driver_2 >= 0 && driver_can_be_approached(driver_2) == 0) {
                 LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
@@ -125,7 +125,7 @@ void pick_driver_to_hire_panel_action(void)
             }
             else {
                 chosen_seat = (char)local_14;
-                DAT_006b7575 = (char)other_seat;
+                marked_hire_seat = (char)other_seat;
                 draw_pick_driver_to_hire_panel();
                 refresh_panel();
             }

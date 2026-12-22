@@ -16,14 +16,6 @@ extern char DAT_006ac440[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_00718ab4[];
-extern char DAT_00718ad4[];
-extern char DAT_00718ae4[];
-extern char DAT_00718af4[];
-extern char DAT_00718afc[];
-extern char DAT_00718b04[];
-extern char DAT_00718b14[];
-extern char DAT_00718b1c[];
 extern char country_names[];
 extern int load_file_block(int, int, int, short);
 extern int draw_text();
@@ -67,7 +59,7 @@ void draw_race_announcement_page(void)
     char text_9[100];
 
     c = 0;
-    load_file_block((int)DAT_00718ab4, (int)flag_picture, 0x800, current_track.country);
+    load_file_block("flagpics.edy", (int)flag_picture, 0x800, current_track.country);
     draw_page_background(0x31);
     draw_picture(0, 0x140, 0x41, 0x40, 0x20, (int)flag_picture);
     text_colour = 0xb;
@@ -98,7 +90,7 @@ void draw_race_announcement_page(void)
                 LoadStringA(app_instance, 0x1c11, (int)text_buffer, 0xff);
                 text_2 = (int)text_buffer;
                 draw_text(text_2, 0x24, 0xcb, 6);
-                sprintf((int)text_9, (int)DAT_00718ad4, page_choice_2);
+                sprintf((int)text_9, "cirkit%d.txt", page_choice_2);
                 advice_number = 0;
                 draw_text_file((int)text_9, 0x24, 0xe3, 0, 0xdc);
             }
@@ -118,10 +110,10 @@ void draw_race_announcement_page(void)
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     text_3 = (int)text_buffer;
     if (strncmp((int)(current_track.qualifying_record_driver), text_3, 0xa) != 0 && current_track.qualifying_record_minutes != 0x270f) {
-        sprintf((int)text_9, (int)DAT_00718ae4, current_track.qualifying_record_minutes, current_track.qualifying_record_seconds, current_track.qualifying_record_fraction);
+        sprintf((int)text_9, "%.2d:%.2d:%.3d", current_track.qualifying_record_minutes, current_track.qualifying_record_seconds, current_track.qualifying_record_fraction);
     }
     else {
-        sprintf((int)text_9, (int)DAT_00718af4);
+        sprintf((int)text_9, "----");
     }
     LoadStringA(app_instance, 0x3b00, (int)text_buffer, 0xff);
     text_c = (int)text_buffer;
@@ -137,16 +129,16 @@ void draw_race_announcement_page(void)
         draw_text((int)(current_track.qualifying_record_driver), x_2, r, 0);
     }
     else {
-        draw_text((int)DAT_00718afc, x_2, r, 0);
+        draw_text("----", x_2, r, 0);
     }
     r += 0x12;
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     text_5 = (int)text_buffer;
     if (strncmp((int)(current_track.lap_record_driver), text_5, 0xa) != 0 && current_track.qualifying_record_minutes != 0x270f) {
-        sprintf((int)text_9, (int)DAT_00718b04, current_track.lap_record_minutes, current_track.lap_record_seconds, current_track.lap_record_fraction);
+        sprintf((int)text_9, "%.2d:%.2d:%.3d", current_track.lap_record_minutes, current_track.lap_record_seconds, current_track.lap_record_fraction);
     }
     else {
-        sprintf((int)text_9, (int)DAT_00718b14);
+        sprintf((int)text_9, "----");
     }
     LoadStringA(app_instance, 0x1c15, (int)text_buffer, 0xff);
     text_e = (int)text_buffer;
@@ -162,7 +154,7 @@ void draw_race_announcement_page(void)
         draw_text((int)(current_track.lap_record_driver), x_2, r, 0);
     }
     else {
-        draw_text((int)DAT_00718b1c, x_2, r, 0);
+        draw_text("----", x_2, r, 0);
     }
     r += 0x12;
     LoadStringA(app_instance, 0x1c17, (int)text_buffer, 0xff);

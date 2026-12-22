@@ -6,15 +6,10 @@
 #include <windows.h>
 #undef strcmp
 
-extern int DAT_005cb0dc;
-extern char DAT_005f3190;
-extern int DAT_0061b24c;
-extern char DAT_007191f0;
-extern char s_GPM2MICP_INI_007193f0[];
-extern char s_GPM_INSTALL_00719410[];
-extern char s_LEVEL_00719408[];
-extern char s_MINIMAL_00719400[];
-extern char s_MINIMAL_0071941c[];
+extern int speech_header;
+extern char mixer_wave;
+extern int speech_data_length;
+extern char mixer_loaded;
 extern char s_mix_wav_007193e8[];
 int strcmp();
 
@@ -29,17 +24,17 @@ char load_mixer(void)
     if (the_handle == -1) {
         return 0;
     }
-    _hread(the_handle, &DAT_005f3190, 0x38);
-    DAT_005cb0dc = (int)&DAT_005f3190;
-    DAT_0061b24c = *(int *)(DAT_005cb0dc + 0x2c);
-    _hread(the_handle, &DAT_005f3190, DAT_0061b24c);
+    _hread(the_handle, &mixer_wave, 0x38);
+    speech_header = (int)&mixer_wave;
+    speech_data_length = *(int *)(speech_header + 0x2c);
+    _hread(the_handle, &mixer_wave, speech_data_length);
     _lclose(the_handle);
     GetPrivateProfileStringA
-        (s_GPM_INSTALL_00719410, s_LEVEL_00719408, s_MINIMAL_00719400, this_profile, 0x32,
-        s_GPM2MICP_INI_007193f0);
-    DAT_007191f0 = 1;
-    if (strcmp(this_profile, s_MINIMAL_0071941c) == 0) {
-        DAT_007191f0 = 0;
+        ("GPM_INSTALL", "LEVEL", "MINIMAL", this_profile, 0x32,
+        "GPM2MICP.INI");
+    mixer_loaded = 1;
+    if (strcmp(this_profile, "MINIMAL") == 0) {
+        mixer_loaded = 0;
     }
     return 1;
 }

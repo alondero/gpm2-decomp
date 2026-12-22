@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004eebf0.
 
-extern int DAT_005b0238;
-extern int DAT_0071b208;
+extern int title_credits_wait;
+extern int title_picture_number;
 int no_key_action();
 int start_page_timer();
 int open_page();
@@ -15,8 +15,8 @@ int next_title_picture();
 
 void start_title_show()
 {
-    DAT_0071b208 = 1;
-    DAT_005b0238 = 3;
+    title_picture_number = 1;
+    title_credits_wait = 3;
     find_credits_pages();
     fade_to_black(no_key_action);
     open_page(next_title_picture, show_title_page, show_title_page);

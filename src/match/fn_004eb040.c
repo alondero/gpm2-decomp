@@ -29,7 +29,7 @@ extern int graphics_buffer;
 extern int app_instance;
 extern int scratch_buffer;
 extern int active_control;
-extern unsigned int DAT_0071be7c;
+extern unsigned int results_roll_step;
 unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
@@ -56,13 +56,13 @@ void FUN_004eb040(void)
 
     i = roll_y;
     index_6 = (int)(unsigned char)roll_row;
-    DAT_0071be7c++;
-    if ((int)DAT_0071be7c < 3) {
+    results_roll_step++;
+    if ((int)results_roll_step < 3) {
         goto function_done;
     counter_dead_jump:
         goto counter_reset_done;
     }
-    DAT_0071be7c = 0;
+    results_roll_step = 0;
 counter_reset_done:
     restore_screen();
     if (0x1a < roll_length) {

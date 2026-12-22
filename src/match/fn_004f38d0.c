@@ -12,7 +12,6 @@ extern char panel_text[];
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_0071b304[];
 extern int close_panel();
 extern int change_cash();
 extern int show_message();
@@ -57,7 +56,7 @@ void agree_tyre_contract(void)
         format_7 = (int)text_buffer;
         sprintf((int)this_text, format_7, entered_l, money_text(this_amount));
         if (teams[player_team].tyre_supplier != 5 && local_8 != 0 && teams[player_team].tyre_races_left > 0) {
-            strcat((int)this_text, (int)DAT_0071b304);
+            strcat((int)this_text, "\n");
             LoadStringA(app_instance, 0x2711, (int)text_buffer, 0xff);
             this_format = (int)text_buffer;
             sprintf(strchr((int)this_text, 0), this_format, money_text(local_8), (int)(tyre_suppliers[teams[page_choice_1].tyre_supplier].name));

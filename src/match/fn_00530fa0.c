@@ -8,8 +8,6 @@ extern short qualifying_count;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071c7d0[];
-extern char DAT_0071c7e0[];
 extern int draw_text();
 extern int driver_name();
 extern int draw_page_background();
@@ -93,11 +91,11 @@ void show_received_failures(int name)
                 draw_text(text_7, f, y, 0);
             }
             else {
-                sprintf((int)text, (int)DAT_0071c7d0, *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
+                sprintf((int)text, "%.2d:%.2d.%.3d", *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
                 draw_text((int)text, f, y, 0);
             }
             name_2 += 8;
-            sprintf((int)text, (int)DAT_0071c7e0, *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
+            sprintf((int)text, "%.2d:%.2d.%.3d", *(unsigned char *)(name_2 + 4), *(unsigned char *)(name_2 + 5), *(short *)(name_2 + 6));
             draw_text((int)text, x_4, y, 0);
             name_2 += 8;
         }

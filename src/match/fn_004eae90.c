@@ -12,11 +12,7 @@ extern int roll_y;
 extern short page_context;
 extern int graphics_buffer;
 extern int scratch_buffer;
-extern char DAT_0071b140;
-extern int DAT_0071be7c;
-extern char s_dumgame_pcx_0071b144[];
-extern char s_redbloks_edy_0071b130[];
-extern char s_resulcar_edy_0071b120[];
+extern int results_roll_step;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int start_page_timer(unsigned int callback, unsigned int rate);
@@ -34,15 +30,15 @@ int FUN_004eb3f0(void);
 void show_results_roll_page(void)
 {
     roll_row = 0;
-    DAT_0071be7c = 2;
+    results_roll_step = 2;
     roll_y = 0x15e;
     if (network_mode != 0) {
         fade_to_black(no_key_action);
     }
-    load_file(s_resulcar_edy_0071b120, graphics_buffer, 62000);
-    load_file(s_redbloks_edy_0071b130, scratch_buffer, 0x6e9a);
+    load_file("resulcar.edy", graphics_buffer, 62000);
+    load_file("redbloks.edy", scratch_buffer, 0x6e9a);
     open_page(draw_results_roll_page, results_roll_page_action, no_key_action);
-    add_control(2, &DAT_0071b140, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     if (page_context != 10) {
         add_icon_bar();
     }
@@ -55,6 +51,6 @@ void show_results_roll_page(void)
         start_page_timer(FUN_004eb3f0, 0xf);
     }
     if (network_mode != 0) {
-        load_backdrop(s_dumgame_pcx_0071b144, 0x104);
+        load_backdrop("dumgame.pcx", 0x104);
     }
 }

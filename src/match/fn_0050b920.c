@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050b920.
 
-extern int DAT_006610fc;
+extern int start_lights_lit;
 extern int graphics_buffer;
 extern int network_mode;
 extern int network_player;
@@ -23,14 +23,14 @@ void light_next_start_light()
     positions[3] = 0x130;
     positions[4] = 0xf0;
     positions[5] = 0xb0;
-    DAT_006610fc++;
-    if (DAT_006610fc <= 5) {
-        draw_picture(5 - DAT_006610fc, positions[DAT_006610fc], 0x7c, 0x18, 0x1c,
+    start_lights_lit++;
+    if (start_lights_lit <= 5) {
+        draw_picture(5 - start_lights_lit, positions[start_lights_lit], 0x7c, 0x18, 0x1c,
             graphics_buffer + 0x4e20);
-        show_area(positions[DAT_006610fc], 0x7c, 0x18, 0x1c);
-    } else if (DAT_006610fc > 5) {
+        show_area(positions[start_lights_lit], 0x7c, 0x18, 0x1c);
+    } else if (start_lights_lit > 5) {
         if (control_is_disabled(1) != 0) {
-            if (DAT_006610fc > 5) {
+            if (start_lights_lit > 5) {
                 if (network_mode != 0 && network_player != 0) {
                 } else {
                     stop_page_timer();

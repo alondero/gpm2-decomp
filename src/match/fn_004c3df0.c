@@ -6,9 +6,9 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_005ca004;
+extern int players_after_race;
 extern unsigned char event_count;
-extern int DAT_005ca00c;
+extern int players_before_race;
 extern unsigned char event_index;
 extern int events_to_run;
 extern short page_context;
@@ -22,8 +22,6 @@ extern char game_folder[];
 extern int page_subject;
 extern int page_button_pictures;
 extern int main_window;
-extern char DAT_007198cc[];
-extern char DAT_007198dc[];
 extern int load_file();
 extern int show_main_page();
 extern int load_team_logo();
@@ -147,7 +145,7 @@ void next_event(void)
         load_team_logo();
         page_context = 0xa;
         control_pictures = page_button_pictures;
-        load_file((int)DAT_007198cc, control_pictures, 0x14a0);
+        load_file("continue.edy", control_pictures, 0x14a0);
         local_1 = 0;
         if (network_mode != 0 && (network_player + 0) != player_team) {
             local_1 = 1;
@@ -166,12 +164,12 @@ void next_event(void)
                 }
                 local_8 = 1;
                 if (network_mode != 0 && network_player == 0) {
-                    sprintf((int)the_name, (int)DAT_007198dc, (int)game_folder);
+                    sprintf((int)the_name, "%s\\SaveGame.GPS", (int)game_folder);
                     save_or_load(1, (int)the_name);
                     send_file(0xfb, (int)the_name, 0x41);
                     local_8 = 0;
-                    DAT_005ca00c = 0;
-                    DAT_005ca004 = 0;
+                    players_before_race = 0;
+                    players_after_race = 0;
                 }
             }
             else {

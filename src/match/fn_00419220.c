@@ -9,7 +9,6 @@ extern unsigned char text_buffer;
 extern int panel_x;
 extern int app_instance;
 extern int panel_flags;
-extern unsigned char DAT_00715d68;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
@@ -24,7 +23,7 @@ void show_choose_seat_panel(void)
     int the_value;
 
     the_value = 0;
-    open_panel(&DAT_00715d68, 0xb1, 100, 0, draw_choose_seat_panel, choose_seat_panel_action);
+    open_panel("", 0xb1, 100, 0, draw_choose_seat_panel, choose_seat_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_y = 0x61;
     panel_x = panel_y;

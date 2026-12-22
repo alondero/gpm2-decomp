@@ -9,7 +9,7 @@
 #undef strcpy
 
 extern unsigned char advice_number;
-extern unsigned char DAT_005c8100;
+extern unsigned char text_file_buffer;
 extern short player_team;
 extern unsigned char media_folder;
 extern unsigned char advice_seen;
@@ -33,10 +33,10 @@ draw_text_file(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
     case 0x25:
     case 0x26:
     case 0x27:
-        DAT_005c8100 = 0;
+        text_file_buffer = 0;
         break;
     default:
-        load_file(name, &DAT_005c8100, 5000);
+        load_file(name, &text_file_buffer, 5000);
         file_2 = _lopen(name, 0);
         if (file_2 == -1) {
             strcpy(the_name, &media_folder);
@@ -46,9 +46,9 @@ draw_text_file(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
                 return 0;
             }
         }
-        bytes_read_6 = _lread(file_2, &DAT_005c8100, 5000);
+        bytes_read_6 = _lread(file_2, &text_file_buffer, 5000);
         _lclose(file_2);
-        ww = &DAT_005c8100;
+        ww = &text_file_buffer;
         for (a = 0; a < ((int)bytes_read_6 + 0); a = a + 1) {
             if (*ww == '\r') {
                 *ww++ = ' ';
@@ -71,6 +71,6 @@ draw_text_file(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
     default:
         *(unsigned int *)(&advice_seen + player_team * 4) |= 1 << (advice_number - 0x14);
     }
-    FUN_004e1190(&DAT_005c8100);
-    return draw_panel_text(&DAT_005c8100, x, y, font, colour);
+    FUN_004e1190(&text_file_buffer);
+    return draw_panel_text(&text_file_buffer, x, y, font, colour);
 }

@@ -19,7 +19,6 @@ extern unsigned char season_number;
 extern char manufacturer_names;
 extern char text_buffer;
 extern int app_instance;
-extern char s_img63_pcx_007198c0[];
 char * trim_name(char *name, char *trimmed);
 char add_story(int list, void *story);
 int memset();
@@ -45,7 +44,7 @@ void FUN_004bf630(void)
     } f;
 
     memset(f.buffer, 0, 0x10);
-    strcpy(f.text_2, s_img63_pcx_007198c0);
+    strcpy(f.text_2, "img63.pcx");
     f.local_64 = 0x139;
     f.local_62 = 0x96;
     f.local_5a = 0x29;

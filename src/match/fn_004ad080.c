@@ -8,36 +8,30 @@
 #undef memset
 #undef strcpy
 
-extern int DAT_0053e1cc;
-extern char DAT_0053e1e0;
+extern int file_dialog_extension;
+extern char file_filter_text;
 extern char DAT_0053e23c;
 extern char DAT_0053e23d;
 extern char text_buffer;
 extern int app_instance;
-extern char DAT_007190d0;
-extern char DAT_007190d4;
-extern int _DAT_0053e190;
-extern int _DAT_0053e194;
-extern int _DAT_0053e198;
-extern int _DAT_0053e19c;
-extern int _DAT_0053e1a0;
-extern int _DAT_0053e1a4;
-extern int _DAT_0053e1a8;
-extern int _DAT_0053e1b0;
-extern int _DAT_0053e1b4;
-extern int _DAT_0053e1b8;
-extern int _DAT_0053e1bc;
-extern int _DAT_0053e1c0;
-extern int _DAT_0053e1c4;
-extern short _DAT_0053e1c8;
-extern short _DAT_0053e1ca;
-extern int _DAT_0053e1d0;
-extern int _DAT_0053e1d4;
-extern int _DAT_0053e1d8;
-extern char s___csu_00719100[];
-extern char s___gcf_0071910c[];
-extern char s___gps_007190d8[];
-extern char s___tel_007190e4[];
+extern int file_dialog;
+extern int file_dialog_owner;
+extern int file_dialog_instance;
+extern int file_dialog_filter;
+extern int file_dialog_custom_filter;
+extern int file_dialog_custom_filter_size;
+extern int file_dialog_filter_index;
+extern int file_dialog_name_size;
+extern int file_dialog_short_name;
+extern int file_dialog_short_name_size;
+extern int file_dialog_folder;
+extern int file_dialog_title;
+extern int file_dialog_flags;
+extern short file_dialog_name_offset;
+extern short file_dialog_extension_offset;
+extern int file_dialog_custom_data;
+extern int file_dialog_hook;
+extern int file_dialog_template;
 extern unsigned char DAT_007190e0;
 extern unsigned char DAT_007190fc;
 extern unsigned char DAT_00719108;
@@ -56,67 +50,67 @@ void set_file_filters(unsigned int handle, int mode)
     int text_3;
 
     outer_2 = 0;
-    memset(&DAT_0053e1e0, 0x20, 0x73);
+    memset(&file_filter_text, 0x20, 0x73);
     LoadStringA(app_instance, 0x17ac, &text_buffer, 0xff);
     this_text = (int)&text_buffer;
-    strcpy(&(&DAT_0053e1e0)[0x2e], this_text);
-    strcpy(&(&DAT_0053e1e0)[0x45], &DAT_007190d0);
-    strcpy(&(&DAT_0053e1e0)[0x5c], &DAT_007190d4);
+    strcpy(&(&file_filter_text)[0x2e], this_text);
+    strcpy(&(&file_filter_text)[0x45], "*.*");
+    strcpy(&(&file_filter_text)[0x5c], "");
     if ((((mode == 1) || (mode == 0x80)) || (mode == 8)) || (mode == 4)) {
         LoadStringA(app_instance, 0x17ad, &text_buffer, 0xff);
         text = (int)&text_buffer;
-        strcpy(&DAT_0053e1e0, text);
-        strcpy(&(&DAT_0053e1e0)[0x17], s___gps_007190d8);
-        DAT_0053e1cc = (int)&DAT_007190e0;
+        strcpy(&file_filter_text, text);
+        strcpy(&(&file_filter_text)[0x17], "*.gps");
+        file_dialog_extension = (int)&DAT_007190e0;
     }
     else if ((mode == 0x20) || (mode == 0x40)) {
         LoadStringA(app_instance, 0x17ae, &text_buffer, 0xff);
         the_text = (int)&text_buffer;
-        strcpy(&DAT_0053e1e0, the_text);
-        strcpy(&(&DAT_0053e1e0)[0x17], s___tel_007190e4);
-        DAT_0053e1cc = (int)&DAT_007190fc;
+        strcpy(&file_filter_text, the_text);
+        strcpy(&(&file_filter_text)[0x17], "*.tel                 ");
+        file_dialog_extension = (int)&DAT_007190fc;
     }
     else if ((mode == 0x200) || (mode == 0x100)) {
         LoadStringA(app_instance, 0x17af, &text_buffer, 0xff);
         text_2 = (int)&text_buffer;
-        strcpy(&DAT_0053e1e0, text_2);
-        strcpy(&(&DAT_0053e1e0)[0x17], s___csu_00719100);
-        DAT_0053e1cc = (int)&DAT_00719108;
+        strcpy(&file_filter_text, text_2);
+        strcpy(&(&file_filter_text)[0x17], "*.csu");
+        file_dialog_extension = (int)&DAT_00719108;
     }
     else {
         LoadStringA(app_instance, 0x17b0, &text_buffer, 0xff);
         text_3 = (int)&text_buffer;
-        strcpy(&DAT_0053e1e0, text_3);
-        strcpy(&(&DAT_0053e1e0)[0x17], s___gcf_0071910c);
-        DAT_0053e1cc = (int)&DAT_00719114;
+        strcpy(&file_filter_text, text_3);
+        strcpy(&(&file_filter_text)[0x17], "*.gcf");
+        file_dialog_extension = (int)&DAT_00719114;
     }
-    DAT_0053e1cc = &(&DAT_0053e1e0)[0x17];
+    file_dialog_extension = &(&file_filter_text)[0x17];
     for (outer_2 = 0; outer_2 < 5; outer_2 = outer_2 + 1) {
         for (this_inner = 0; this_inner < 0x16; this_inner = this_inner + 1) {
-            if ((&DAT_0053e1e0)[this_inner + outer_2 * 0x17] == 0) {
-                (&DAT_0053e1e0)[this_inner + outer_2 * 0x17] = 0x20;
+            if ((&file_filter_text)[this_inner + outer_2 * 0x17] == 0) {
+                (&file_filter_text)[this_inner + outer_2 * 0x17] = 0x20;
             }
         }
-        (&DAT_0053e1e0)[this_inner + outer_2 * 0x17] = 0;
+        (&file_filter_text)[this_inner + outer_2 * 0x17] = 0;
     }
     DAT_0053e23c = 0;
     DAT_0053e23d = 0;
-    _DAT_0053e190 = 0x4c;
-    _DAT_0053e194 = handle;
-    _DAT_0053e198 = 0;
-    _DAT_0053e19c = &DAT_0053e1e0;
-    _DAT_0053e1a0 = 0;
-    _DAT_0053e1a4 = 0;
-    _DAT_0053e1a8 = 1;
-    _DAT_0053e1b0 = 0x104;
-    _DAT_0053e1b4 = 0;
-    _DAT_0053e1b8 = 0x200;
-    _DAT_0053e1bc = 0;
-    _DAT_0053e1c0 = 0;
-    _DAT_0053e1c4 = 0;
-    _DAT_0053e1c8 = 0;
-    _DAT_0053e1ca = 0;
-    _DAT_0053e1d0 = 0;
-    _DAT_0053e1d4 = 0;
-    _DAT_0053e1d8 = 0;
+    file_dialog = 0x4c;
+    file_dialog_owner = handle;
+    file_dialog_instance = 0;
+    file_dialog_filter = &file_filter_text;
+    file_dialog_custom_filter = 0;
+    file_dialog_custom_filter_size = 0;
+    file_dialog_filter_index = 1;
+    file_dialog_name_size = 0x104;
+    file_dialog_short_name = 0;
+    file_dialog_short_name_size = 0x200;
+    file_dialog_folder = 0;
+    file_dialog_title = 0;
+    file_dialog_flags = 0;
+    file_dialog_name_offset = 0;
+    file_dialog_extension_offset = 0;
+    file_dialog_custom_data = 0;
+    file_dialog_hook = 0;
+    file_dialog_template = 0;
 }

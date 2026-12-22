@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00409670.
 
 extern int saved_screen;
-extern char DAT_006ba800[];
+extern char mixed_picture[];
 extern char shading[];
 extern int draw_picture();
 extern int palette_is_black();
@@ -35,7 +35,7 @@ void draw_see_through_picture(int picture, int x, int y, int width, int height, 
 
     _f.saved = saved_screen;
     _f.pictures = pictures;
-    _f.local_c = (int)DAT_006ba800;
+    _f.local_c = (int)mixed_picture;
     _f.local_48 = 0;
     _f.local_44 = 0;
     _f.local_40 = 0x100;
@@ -70,5 +70,5 @@ void draw_see_through_picture(int picture, int x, int y, int width, int height, 
         _f.saved += 0x280;
         _f.saved -= width;
     }
-    draw_picture(0, x, y, width, height, (int)DAT_006ba800);
+    draw_picture(0, x, y, width, height, (int)mixed_picture);
 }

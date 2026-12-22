@@ -25,7 +25,6 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-extern char DAT_0071c658[];
 extern int show_area();
 extern int show_message();
 extern int find_control();
@@ -188,7 +187,7 @@ void two_cars_page_action(void)
             _f.i = 0;
             _f.other_control = _f.control;
             for (; _f.i < 4; _f.other_control++, _f.i++, _f.control_3++) {
-                sprintf((int)(page_text + _f.other_control * 0x32), (int)DAT_0071c658, *(unsigned char *)(focus_car * 0x606 + _f.i + DAT_00638ba8 + 0x5e));
+                sprintf((int)(page_text + _f.other_control * 0x32), "%d", *(unsigned char *)(focus_car * 0x606 + _f.i + DAT_00638ba8 + 0x5e));
                 if (*(unsigned char *)(focus_car * 0x606 + _f.i + DAT_00638ba8 + 0x5e) == 0xff) {
                     disable_control(_f.other_control);
                     enable_control(_f.control_3, 0);

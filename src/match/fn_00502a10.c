@@ -5,6 +5,7 @@
 #include "window.h"
 #include "team.h"
 
+extern char app_title[];
 extern char draw_driver_offer_page[];
 extern char draw_staff_offer_page[];
 extern char draw_sponsor_zones_page[];
@@ -13,12 +14,12 @@ extern char draw_race_announcement_page[];
 extern char draw_transport_page[];
 extern int network_player;
 extern int network_players;
-extern char DAT_00589fb0[];
+extern char player_random_seeds[];
 extern int DAT_00589fb4;
-extern int DAT_00589fc4;
+extern int players_connected;
 extern char DAT_00589fcc[];
 extern unsigned char session_type;
-extern int DAT_00695f00;
+extern int page_draw;
 extern int page_choice_1;
 extern unsigned char stages_to_play;
 extern char text_buffer[];
@@ -26,8 +27,6 @@ extern short player_team;
 extern char game_folder[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_0071b80c[];
-extern char DAT_0071b814[];
 extern int set_up_new_game();
 extern int show_message();
 extern int control_is_disabled();
@@ -99,25 +98,25 @@ void FUN_00502a10(int param_1, int param_2)
     case 3:
         if (link_players[network_player].is_host == 1) {
             teams[*(int *)(param_1)].control = 1;
-            *(int *)(DAT_00589fb0 + *(int *)(param_1 + 4) * 4) = *(int *)(param_1);
+            *(int *)(player_random_seeds + *(int *)(param_1 + 4) * 4) = *(int *)(param_1);
             local_1 = *(int *)(param_1);
             this_data = *(int *)(param_1 + 4);
             send_packet(0x5e, 0, 0xfb, 0, (int)&this_data, 8);
-            DAT_00589fc4++;
-            if ((network_players + 0) == DAT_00589fc4) {
+            players_connected++;
+            if ((network_players + 0) == players_connected) {
                 close_notice();
                 for (i = 0; ((&network_players)[0] + 0) > i; i++) {
-                    FUN_005032c0(*(int *)(DAT_00589fb0 + i * 4), i);
+                    FUN_005032c0(*(int *)(player_random_seeds + i * 4), i);
                     if (DAT_00589fb4 == 0) {
-                        DAT_00589fb4 = *(int *)DAT_00589fb0;
+                        DAT_00589fb4 = *(int *)player_random_seeds;
                     }
                 }
                 set_up_new_game();
                 local_19 = 4;
                 start_network_transfer(0xfe, 0, (int)the_header, 0);
-                sprintf((int)this_name, (int)DAT_0071b80c, (int)game_folder, "GpGame.mod");
+                sprintf((int)this_name, "%s\\%s", (int)game_folder, "GpGame.mod");
                 save_or_load(1, (int)this_name);
-                send_file(0xfb, (int)DAT_0071b814, 0x46);
+                send_file(0xfb, "GpGame.mod", 0x46);
             }
         }
         return;
@@ -133,18 +132,18 @@ void FUN_00502a10(int param_1, int param_2)
         *(int *)(param_2) = 0;
         *(int *)(param_2 + 8) = player_team;
         if (*(int *)(param_1) == 8) {
-            if (DAT_00695f00 == (int)draw_driver_offer_page && *(int *)(param_1 + 8) == page_choice_1) {
+            if (page_draw == (int)draw_driver_offer_page && *(int *)(param_1 + 8) == page_choice_1) {
                 *(int *)(param_2) = 1;
             }
         }
         else {
-            if (DAT_00695f00 == (int)draw_staff_offer_page && *(int *)(param_1 + 8) == page_choice_1) {
+            if (page_draw == (int)draw_staff_offer_page && *(int *)(param_1 + 8) == page_choice_1) {
                 *(int *)(param_2) = 1;
             }
         }
         return;
     case 0x4d:
-        if (DAT_00695f00 == (int)draw_sponsor_zones_page) {
+        if (page_draw == (int)draw_sponsor_zones_page) {
             *(int *)(param_2) = 1;
         }
         else {
@@ -152,7 +151,7 @@ void FUN_00502a10(int param_1, int param_2)
         }
         return;
     case 0x32:
-        if ((DAT_00695f00 == (int)draw_race_announcement_page && page_choice_1 == 0) || DAT_00695f00 == (int)draw_transport_page) {
+        if ((page_draw == (int)draw_race_announcement_page && page_choice_1 == 0) || page_draw == (int)draw_transport_page) {
             *(int *)(param_2) = 1;
             *(int *)(param_2 + 8) = stages_to_play;
         }
@@ -160,7 +159,7 @@ void FUN_00502a10(int param_1, int param_2)
             *(int *)(param_2) = 0;
             LoadStringA(app_instance, 0x3b27, (int)text_buffer, 0xff);
             text_3 = (int)text_buffer;
-            show_message(main_window, text_3, "Grand Prix Manager 2", 0);
+            show_message(main_window, text_3, app_title, 0);
         }
         return;
     }

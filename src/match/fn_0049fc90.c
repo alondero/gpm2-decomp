@@ -5,20 +5,12 @@
 #include "car.h"
 #include "team.h"
 
-extern int unused_0;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_007189d4[];
-extern char DAT_007189d8[];
-extern char DAT_007189ec[];
-extern char DAT_007189fc[];
-extern char DAT_00718a00[];
-extern char DAT_00718a10[];
-extern char DAT_00718a38[];
 struct block_12 { char bytes[12]; };
 extern int draw_number();
 extern int draw_text();
@@ -149,7 +141,7 @@ void draw_race_order(void)
             local_3 = split_time(other_car_m, split_j);
         }
         draw_text(driver_name(driver_2), 0x2e, d, 0);
-        sprintf((int)&text_j, (int)DAT_007189d4, cars[car_4].lap);
+        sprintf((int)&text_j, "%d", cars[car_4].lap);
         draw_text((int)&text_j, 0x120 - text_width((int)&text_j, 0), d, 0);
         draw_text((int)(team_names + teams[cars[car_4].team].name * 0x14), 0x9f, d, 0);
         if (cars[car_4].state == 0x82) {
@@ -170,10 +162,10 @@ void draw_race_order(void)
             else {
                 if (session_type != 5 || cars[car_4].state == 0x87) {
                     if (session_type == 5) {
-                        sprintf((int)&text_j, (int)DAT_007189d8, cars[car_4].race_hours, cars[car_4].race_minutes, cars[car_4].race_seconds, cars[car_4].race_fraction);
+                        sprintf((int)&text_j, "%.1d.%.2d:%.2d.%.3d", cars[car_4].race_hours, cars[car_4].race_minutes, cars[car_4].race_seconds, cars[car_4].race_fraction);
                     }
                     else {
-                        sprintf((int)&text_j, (int)DAT_007189ec, cars[car_4].lap_minutes, cars[car_4].lap_seconds, cars[car_4].lap_fraction);
+                        sprintf((int)&text_j, "%.2d:%.2d.%.3d", cars[car_4].lap_minutes, cars[car_4].lap_seconds, cars[car_4].lap_fraction);
                     }
                 }
                 else {
@@ -191,8 +183,8 @@ void draw_race_order(void)
                             local_2 = *(short *)(local_14 + 4);
                             local_12 = *(short *)(local_14 + 6);
                             local_20 = *(short *)(local_14 + 8);
-                            draw_text((int)DAT_007189fc, 0xd2, d, 0);
-                            sprintf((int)&text_j, (int)DAT_00718a00, local_2, local_12, local_20);
+                            draw_text("+", 0xd2, d, 0);
+                            sprintf((int)&text_j, "%.2d:%.2d.%.3d", local_2, local_12, local_20);
                         }
                     }
                 }
@@ -207,14 +199,14 @@ void draw_race_order(void)
     }
     else {
         if ((race_flags & 8) != 0) {
-            sprintf((int)&text_j, (int)DAT_00718a10, cars[other_car_m].lap_hours, cars[other_car_m].lap_minutes, cars[other_car_m].lap_seconds, cars[other_car_m].lap_fraction);
+            sprintf((int)&text_j, "%d:%.2d:%.2d.%.3d", cars[other_car_m].lap_hours, cars[other_car_m].lap_minutes, cars[other_car_m].lap_seconds, cars[other_car_m].lap_fraction);
         }
         else {
             if (session_type == 5) {
                 sprintf((int)&text_j, "%d.%.2d:%.2d.%.3d", *(short *)(local_3 + 2), *(short *)(local_3 + 4), *(short *)(local_3 + 6), *(short *)(local_3 + 8));
             }
             else {
-                sprintf((int)&text_j, (int)DAT_00718a38, *(short *)(local_3 + 4), *(short *)(local_3 + 6), *(short *)(local_3 + 8));
+                sprintf((int)&text_j, "%.2d:%.2d.%.3d", *(short *)(local_3 + 4), *(short *)(local_3 + 6), *(short *)(local_3 + 8));
             }
         }
     }

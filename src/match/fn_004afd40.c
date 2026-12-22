@@ -22,7 +22,6 @@ extern char points_for_place[];
 extern char DAT_006b3d30[];
 extern char manufacturer_names[];
 extern char currency_choice[];
-extern char DAT_007191d8[];
 extern char manager_names[];
 extern int write_names();
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
@@ -31,7 +30,7 @@ int write_link_game(int file)
 {
     short i;
 
-    if (_lwrite(file, (int)DAT_007191d8, 0xe) == -1) {
+    if (_lwrite(file, "GPM: v2.00-XX", 0xe) == -1) {
         return 0;
     }
     i = 1;

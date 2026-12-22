@@ -8,10 +8,6 @@ extern int page_choice_1;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071c568[];
-extern char DAT_0071c574[];
-extern char DAT_0071c578[];
-extern char DAT_0071c588[];
 extern int draw_text();
 extern int text_width();
 extern int driver_name();
@@ -97,7 +93,7 @@ void draw_lap_times_page(void)
     _f.other_fraction = 0x270f;
     _f.local_56 = 0;
     _f.local_55 = 0;
-    load_backdrop((int)DAT_0071c568, 0x104);
+    load_backdrop("dumgame.pcx", 0x104);
     draw_page_background(0x60);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x2766, (int)text_buffer, 0xff);
@@ -139,7 +135,7 @@ void draw_lap_times_page(void)
             else {
                 text_colour = 0xb;
             }
-            sprintf((int)_f.text_7, (int)DAT_0071c574, _f.i);
+            sprintf((int)_f.text_7, "%d.", _f.i);
             draw_text((int)_f.text_7, _f.local_84 - text_width((int)_f.text_7, 0), _f.y, 0);
             goto LAB_0052b0da;
             _f.local_a4 = lap_times[_f.car][0].fraction + *(short *)(_f.local_80 + 8);
@@ -156,11 +152,11 @@ void draw_lap_times_page(void)
             if (_f.local_a8 >= 0x3c) {
                 _f.local_a8 -= 0x3c;
             }
-            sprintf((int)_f.text_7, (int)DAT_0071c578, _f.local_a8, _f.local_a0, _f.local_a4);
+            sprintf((int)_f.text_7, "%d:%.2d:%.3d", _f.local_a8, _f.local_a0, _f.local_a4);
             goto LAB_0052b103;
         LAB_0052b0da:
             ;
-            sprintf((int)_f.text_7, (int)DAT_0071c588, *(short *)(_f.local_80 + 4), *(short *)(_f.local_80 + 6), *(short *)(_f.local_80 + 8));
+            sprintf((int)_f.text_7, "%d:%.2d:%.3d", *(short *)(_f.local_80 + 4), *(short *)(_f.local_80 + 6), *(short *)(_f.local_80 + 8));
         LAB_0052b103:
             ;
             draw_text((int)_f.text_7, _f.local_84 + 0x19, _f.y, 0);

@@ -13,7 +13,7 @@ extern unsigned char text_buffer;
 extern int panel_x;
 extern int app_instance;
 extern int panel_width;
-extern int _DAT_00697430;
+extern int chosen_value;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
 int show_panel(unsigned char flags);
@@ -30,19 +30,19 @@ void show_quality_ratings_panel(void)
     value_2 = 0;
     switch(page_choice_2) {
     case 1:
-        _DAT_00697430 = (int)(char)designers[page_choice_3].ability;
+        chosen_value = (int)(char)designers[page_choice_3].ability;
         break;
     case 2:
-        _DAT_00697430 = (int)(char)engineers[page_choice_3].ability;
+        chosen_value = (int)(char)engineers[page_choice_3].ability;
         break;
     case 3:
-        _DAT_00697430 = (int)(char)mechanics[page_choice_3].ability;
+        chosen_value = (int)(char)mechanics[page_choice_3].ability;
         break;
     case 4:
-        _DAT_00697430 = (int)(char)commercial_managers[page_choice_3].ability;
+        chosen_value = (int)(char)commercial_managers[page_choice_3].ability;
         break;
     case 5:
-        _DAT_00697430 = (int)(char)engines[page_choice_3].quality;
+        chosen_value = (int)(char)engines[page_choice_3].quality;
         break;
     }
     LoadStringA(app_instance, 0x1202, &text_buffer, 0xff);

@@ -4,7 +4,6 @@
 extern unsigned int network_mode;
 extern unsigned char session_type;
 extern unsigned int active_control;
-extern char s_dumgame_pcx_00718bd0[];
 int cancel_delayed_call(void);
 int stop_page_timer(void);
 int load_backdrop(char *name, unsigned int flags);
@@ -20,7 +19,7 @@ void scrutineering_page_action(void)
         stop_waiting_for_music();
         cancel_delayed_call();
         stop_page_timer();
-        load_backdrop(s_dumgame_pcx_00718bd0, 0x104);
+        load_backdrop("dumgame.pcx", 0x104);
         session_type = 0;
         apply_car_incidents();
         finish_race();

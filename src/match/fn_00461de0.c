@@ -5,8 +5,6 @@
 
 extern short player_team;
 extern char text_colour;
-extern char s__d____00717a90[];
-extern char s__d____00717a98[];
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
@@ -20,10 +18,10 @@ void draw_engineers_split(int redraw)
     this_percent = 100 - (int)teams[player_team].line_share[1].overall;
     restore_area(0xb4, 0x55, 0x28, 0x10);
     text_colour = 0xb;
-    sprintf(this_text, s__d____00717a90, this_percent);
+    sprintf(this_text, "%d %%", this_percent);
     draw_text(this_text, 0xb4, 0x55, 6);
     restore_area(0x119, 0x65, 0x28, 0x14);
-    sprintf(this_text, s__d____00717a98, 100 - this_percent);
+    sprintf(this_text, "%d %%", 100 - this_percent);
     draw_text(this_text, 0x119, 0x65, 0);
     if (redraw != 0) {
         show_area(0xb4, 0x50, 0x28, 0x10);

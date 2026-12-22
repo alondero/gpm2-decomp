@@ -7,7 +7,6 @@
 extern unsigned char text_buffer;
 extern char text_colour;
 extern unsigned int app_instance;
-extern char s_td_winp2_pcx_0071595c[];
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int palette_is_black(void);
 int load_backdrop(char *name, unsigned int flags);
@@ -20,7 +19,7 @@ void draw_race_stages_panel(void)
     int text_3;
 
     e = 0;
-    load_backdrop(s_td_winp2_pcx_0071595c, 0x34);
+    load_backdrop("td_winp2.pcx", 0x34);
     for (; e < 5; e = e + 1) {
         LoadStringA(app_instance, e + 0x262, &text_buffer, 0xff);
         text = (int)&text_buffer;

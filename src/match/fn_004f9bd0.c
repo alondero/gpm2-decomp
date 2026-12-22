@@ -16,7 +16,7 @@ int debug_kind_name(int kind)
 {
     switch (kind) {
     case 1:
-        return (int)"String ";
+        return "String ";
     case 2:
         return (int)(DAT_0071b3b8 + 4);
     case 4:

@@ -8,7 +8,6 @@ extern short page_context;
 extern short two_cars_view_on;
 extern short player_team;
 extern int scratch_buffer;
-extern char DAT_0071c1f0[];
 extern int active_control;
 void load_file();
 void dim_control();
@@ -35,7 +34,7 @@ void race_list_page_action(void)
         } else if (two_cars_view_on != 0) {
             open_two_cars_page();
         } else {
-            load_file((int)DAT_0071c1f0, scratch_buffer, 0x5a68);
+            load_file("tinycars.edy", scratch_buffer, 0x5a68);
             send_link_lobby_packet();
             return_to_race_page();
         }

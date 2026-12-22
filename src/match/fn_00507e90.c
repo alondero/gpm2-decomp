@@ -2,8 +2,8 @@
 // Oracle function at virtual address 0x00507e90.
 
 extern int notice_window;
-extern int DAT_0055d5c8;
-extern int DAT_0055d5d0;
+extern int notice_was_cancelled;
+extern int notice_shown;
 extern int (*notice_answer)(int);
 void set_cursor();
 void stop_notice_timer();
@@ -18,9 +18,9 @@ void close_notice()
         stop_notice_timer();
         set_cursor(0x7f00);
         if (notice_answer != 0) {
-            notice_answer(DAT_0055d5c8 == 0);
+            notice_answer(notice_was_cancelled == 0);
         }
-        if (DAT_0055d5d0 != 0) {
+        if (notice_shown != 0) {
             release_input();
         }
     }

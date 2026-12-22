@@ -5,7 +5,6 @@ extern int page_choice_1;
 extern int main_window;
 extern int graphics_buffer;
 extern int panel_flags;
-extern int DAT_0071c0c4;
 void load_file();
 void open_panel();
 void add_panel_hotspot_key(int, int, int, int, int, int);
@@ -34,7 +33,7 @@ int show_pit_board_panel(int mode)
     push_window(0);
     disable_race_menus();
     hide_race_windows();
-    open_panel((int)&DAT_0071c0c4, 0, 0, 1, draw_pit_board_panel, pit_board_panel_action);
+    open_panel("", 0, 0, 1, draw_pit_board_panel, pit_board_panel_action);
     panel_flags |= 0x20;
     add_panel_hotspot_key(0, 0, 0, 0x280, 0x1cc, 0x400d);
     store_window(0, main_window);

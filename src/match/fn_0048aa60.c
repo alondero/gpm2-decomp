@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern short DAT_00645ddc;
-extern short DAT_00647458;
+extern short follow_colour;
+extern short track_path_points;
 extern short *track_write_point;
 extern unsigned int saved_screen;
 extern unsigned int framebuffer;
@@ -30,8 +30,8 @@ void follow_track_line(unsigned int x, unsigned int y)
     }
     else {
         local_8 = y * 0x280 + x;
-        DAT_00645ddc = (unsigned short)*(unsigned char *)(local_8 + saved_screen);
-        if (CELL_OK(DAT_00645ddc)) {
+        follow_colour = (unsigned short)*(unsigned char *)(local_8 + saved_screen);
+        if (CELL_OK(follow_colour)) {
             this_flag1 = 1;
         }
         else {
@@ -45,7 +45,7 @@ void follow_track_line(unsigned int x, unsigned int y)
             track_write_point = track_write_point + 1;
             *track_write_point = (unsigned short)y;
             track_write_point = track_write_point + 1;
-            DAT_00647458++;
+            track_path_points++;
         }
         if (CELL_OK(*(unsigned char *)(local_8 - 1 + saved_screen))) {
             this_flag2 = 1;

@@ -15,7 +15,6 @@ extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern int app_instance;
 extern int network_game;
-extern char s__s____s_00717488[];
 int log_link_text(LPARAM text);
 int memset();
 int sprintf();
@@ -37,7 +36,7 @@ void log_players(void)
         (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)network_game + 0x54))
             (network_game, link_players[team].connection, ww,
             &mm);
-        sprintf(lparam_2, s__s____s_00717488, ww[2],
+        sprintf(lparam_2, "%s - %s", ww[2],
             &team_names + (unsigned int)teams[team].name * 0x14);
         log_link_text(lparam_2);
     }

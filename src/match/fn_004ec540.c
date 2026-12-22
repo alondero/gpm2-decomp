@@ -17,9 +17,6 @@ extern int graphics_buffer;
 extern int app_instance;
 extern short current_year;
 extern int active_control;
-extern unsigned char DAT_0071b180;
-extern unsigned char DAT_0071b184;
-extern unsigned char DAT_0071b188;
 unsigned char * driver_name_from_byte(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_aligned_text();
@@ -45,7 +42,7 @@ void scroll_drivers_roll(void)
     pp = 0;
     restore_screen();
     while (y_3 < 0x168 && (page_choice_1 + 0) > gg) {
-        sprintf(this_text, &DAT_0071b180, *(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 0x38) + 1);
+        sprintf(this_text, "%d", *(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 0x38) + 1);
         draw_aligned_text(this_text, 0x34, y_3 + 5, 10, 0, 0);
         draw_aligned_text(this_text, 0x32, y_3 + 3, 0xdc, 0, 0);
         if ((*(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 1) < 0xd) &&
@@ -64,7 +61,7 @@ void scroll_drivers_roll(void)
         else {
             draw_aligned_text(driver_name_from_byte((int)**(signed char **)(&drivers_by_points + gg * 4)), 0xf0, y_3, 0xdc, 0, 0);
         }
-        sprintf(this_text, &DAT_0071b184, (unsigned int)*(unsigned short *)(*(int *)(&drivers_by_points + gg * 4) + 0x3a));
+        sprintf(this_text, "%d", (unsigned int)*(unsigned short *)(*(int *)(&drivers_by_points + gg * 4) + 0x3a));
         draw_aligned_text(this_text, 0x21e, y_3 + 2, 10, 0, 0);
         draw_aligned_text(this_text, 0x21c, y_3, 0xdc, 0, 0);
         y_3 = y_3 + 0x20;
@@ -94,7 +91,7 @@ LAB_004ec7bd:
     LoadStringA(app_instance, 0x22fc, &text_buffer, 0xff);
     the_text = (int)&text_buffer;
     ww = draw_aligned_text(the_text, 0x13, 0x18, 0xdc, 0, 0);
-    sprintf(this_text, &DAT_0071b188, (int)current_year);
+    sprintf(this_text, "%d", (int)current_year);
     draw_aligned_text(this_text, ww + 9, 0x1b, 10, 0, 0);
     draw_aligned_text(this_text, ww + 6, 0x18, 0xe0, 0, 0);
     show_area(0x13, 0x14, 0x24e, 0x1e);

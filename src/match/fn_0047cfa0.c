@@ -5,9 +5,9 @@
 #include "window.h"
 #include "team.h"
 
-extern int DAT_0067dc3c;
-extern int DAT_00690a00;
-extern int DAT_006973c0;
+extern int sponsors_time_opened;
+extern int page_flags;
+extern int page_event;
 extern int page_choice_3;
 extern char unsaved_changes;
 extern char text_buffer[];
@@ -21,7 +21,7 @@ extern int panel_flags;
 extern int panel_control;
 extern int panel_event;
 extern int active_control;
-extern char DAT_00718240[];
+extern char goods_licence_races[];
 extern int stop_page_timer();
 extern int advance_game();
 extern int show_main_page();
@@ -57,7 +57,7 @@ void merchandise_page_action(void)
         return;
     case 1:
         stop_page_timer();
-        if (DAT_0067dc3c == 1) {
+        if (sponsors_time_opened == 1) {
             open_sponsors_time_page();
         }
         else {
@@ -85,7 +85,7 @@ void merchandise_page_action(void)
             }
         }
         else {
-            if (DAT_006973c0 == 3) {
+            if (page_event == 3) {
                 local_1 = 1;
             }
             else {
@@ -104,7 +104,7 @@ void merchandise_page_action(void)
                 }
             }
             else {
-                if (DAT_006973c0 == 1) {
+                if (page_event == 1) {
                     local_2 = 1;
                 }
                 else {
@@ -127,13 +127,13 @@ void merchandise_page_action(void)
                     local_3 = panel_flags & 1;
                 }
                 else {
-                    local_3 = DAT_00690a00 & 1;
+                    local_3 = page_flags & 1;
                 }
                 if (local_3 != 0) {
-                    DAT_00690a00 &= -2;
-                    windows[0].page_flags = DAT_00690a00;
-                    DAT_00690a00 &= -5;
-                    windows[0].page_flags = DAT_00690a00;
+                    page_flags &= -2;
+                    windows[0].page_flags = page_flags;
+                    page_flags &= -5;
+                    windows[0].page_flags = page_flags;
                     ReleaseCapture();
                     if (teams[player_team].goods_state[page_choice_3] != 0xff) {
                         draw_goods_details(1);
@@ -144,7 +144,7 @@ void merchandise_page_action(void)
                         show_message(main_window, text_4, title_9, 0);
                     }
                     else {
-                        races_2 = *(char *)(DAT_00718240 + page_choice_3);
+                        races_2 = *(char *)(goods_licence_races + page_choice_3);
                         this_amount = licence_value(player_team, page_choice_3, (unsigned char)races_2);
                         if (agree_licence(player_team, page_choice_3, this_amount, races_2) != 0) {
                             unsaved_changes = 1;
@@ -157,8 +157,8 @@ void merchandise_page_action(void)
                     active_control = control_under_mouse();
                     windows[0].active_control = active_control;
                     if (active_control != 0x270f) {
-                        DAT_006973c0 = 1;
-                        windows[0].page_event = DAT_006973c0;
+                        page_event = 1;
+                        windows[0].page_event = page_event;
                         merchandise_page_action();
                     }
                 }

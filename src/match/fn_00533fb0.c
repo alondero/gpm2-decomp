@@ -2,14 +2,14 @@
 // Oracle function at virtual address 0x00533fb0.
 
 extern int connection_window;
-extern int DAT_0054b97c;
+extern int network_dde_library;
 void close_dde();
 __declspec(dllimport) int __stdcall FreeLibrary(int);
 
 void stop_dde()
 {
     close_dde(connection_window, 0x465, 0, 0);
-    if (DAT_0054b97c != 0) {
-        FreeLibrary(DAT_0054b97c);
+    if (network_dde_library != 0) {
+        FreeLibrary(network_dde_library);
     }
 }

@@ -8,7 +8,6 @@ extern int panel_x;
 extern int main_window;
 extern int app_instance;
 extern int panel_flags;
-extern int DAT_0071bfc0;
 void open_panel();
 void add_panel_control();
 void add_panel_hotspot();
@@ -25,7 +24,7 @@ void show_pit_job_menu_panel(int mode)
 
     the_value = 0;
     pit_stop_choice = mode;
-    open_panel((int)&DAT_0071bfc0, 0xa0, 0x70, 0, (int)draw_pit_job_menu_panel, (int)pit_job_menu_panel_action);
+    open_panel("", 0xa0, 0x70, 0, (int)draw_pit_job_menu_panel, (int)pit_job_menu_panel_action);
     panel_flags |= 0x20;
     panel_y = mode * 0x16 + 0xca;
     panel_x = 0x9c;

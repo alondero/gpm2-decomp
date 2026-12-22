@@ -14,8 +14,6 @@ extern short race_team;
 extern char team_names;
 extern char text_buffer;
 extern int app_instance;
-extern char DAT_00718948;
-extern char s___2d___2d___3d_0071894c[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
 unsigned char * driver_name(int driver);
@@ -48,11 +46,11 @@ void draw_team_times(void)
                 LoadStringA(app_instance, 0x2672, &text_buffer, 0xff);
                 the_cache = (int)&text_buffer;
                 strcpy(the_text, the_cache);
-                draw_text(&DAT_00718948, 0x21, i, 0);
+                draw_text("--", 0x21, i, 0);
             }
             else {
                 draw_number(cars[this_driver].grid_slot + 1, 0x21, i, 0);
-                sprintf(the_text, s___2d___2d___3d_0071894c,
+                sprintf(the_text, "%.2d:%.2d.%.3d",
                     (int)cars[this_driver].qualifying_minutes,
                     (int)cars[this_driver].qualifying_seconds,
                     (int)cars[this_driver].qualifying_fraction);

@@ -13,11 +13,9 @@ extern int main_window;
 extern int timer_periods;
 extern int panel_control;
 extern int active_control;
-extern int DAT_00719a10;
-extern int DAT_00719a14;
-extern char DAT_00719a18;
-extern char DAT_00719f9c[];
-extern char DAT_00719fac[];
+extern int test_picture_handle;
+extern int test_picture;
+extern char test_picture_number;
 extern int load_file();
 extern int start_page_timer();
 extern int stop_page_timer();
@@ -68,10 +66,10 @@ void developer_page_action(void)
     case 0:
         return;
     }
-    if (timer_periods != 0 && DAT_00719a10 != 0) {
+    if (timer_periods != 0 && test_picture_handle != 0) {
         stop_page_timer();
-        GlobalUnlock(DAT_00719a10);
-        DAT_00719a10 = GlobalFree(DAT_00719a10);
+        GlobalUnlock(test_picture_handle);
+        test_picture_handle = GlobalFree(test_picture_handle);
     }
     if (active_control >= 0) {
         if (ui_mode == 0xa) {
@@ -121,7 +119,7 @@ void developer_page_action(void)
                                 edit_tracks();
                             }
                             else {
-                                if (_stricmp((int)DAT_00719f9c, (int)(page_text + 0x32)) == 0) {
+                                if (_stricmp("spin", (int)(page_text + 0x32)) == 0) {
                                     FUN_004d6ed0();
                                 }
                                 else {
@@ -129,7 +127,7 @@ void developer_page_action(void)
                                         make_colour_maps();
                                     }
                                     else {
-                                        if (_stricmp((int)DAT_00719fac, (int)(page_text + 0x32)) == 0) {
+                                        if (_stricmp("it", (int)(page_text + 0x32)) == 0) {
                                             stop_page_timer();
                                             start_tag_game();
                                             return;
@@ -218,33 +216,33 @@ void developer_page_action(void)
             local_1 = atoi((int)(page_text + 0x64));
             local_2 = atoi((int)(page_text + 0x96));
             entered_3 = atoi((int)(page_text + 0xc8));
-            DAT_00719a10 = GlobalAlloc(0, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
-            DAT_00719a14 = GlobalLock(DAT_00719a10);
+            test_picture_handle = GlobalAlloc(0, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
+            test_picture = GlobalLock(test_picture_handle);
             if (local_1 == 0 || local_2 == 0 || entered_3 == 0) {
                 MessageBeep(0);
             }
             else {
-                if (DAT_00719a10 == 0) {
+                if (test_picture_handle == 0) {
                     show_message(main_window, "Out of memory, can't load gfx!", "Alloc fail", 0);
                 }
                 else {
                     fill_area(0xe6, 0x3c, 0x168, 0xfa, 0xb);
                     sprintf((int)this_name, "%s.edy", (int)(page_text + 0x32));
-                    load_file((int)this_name, DAT_00719a14, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
+                    load_file((int)this_name, test_picture, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
                     for (i = 0; (int)((unsigned int)0xfa / local_2) > i && (unsigned int)(the_count & 0xffff) < entered_3; i++) {
                         for (k = 0; (int)((unsigned int)0x140 / local_1) > k && (unsigned int)(the_count & 0xffff) < entered_3; k++) {
                             picture_2 = the_count;
                             the_count++;
-                            draw_picture(picture_2, local_1 * k + 0xe6, local_2 * i + 0x3c, local_1, local_2, DAT_00719a14);
+                            draw_picture(picture_2, local_1 * k + 0xe6, local_2 * i + 0x3c, local_1, local_2, test_picture);
                         }
                     }
                     show_area(0xe6, 0x3c, 0x168, 0xfa);
                     if (active_control == 5) {
-                        GlobalUnlock(DAT_00719a10);
-                        DAT_00719a10 = GlobalFree(DAT_00719a10);
+                        GlobalUnlock(test_picture_handle);
+                        test_picture_handle = GlobalFree(test_picture_handle);
                     }
                     else {
-                        DAT_00719a18 = 0;
+                        test_picture_number = 0;
                         start_page_timer((int)show_next_test_picture, atoi((int)(page_text + 0x15e)));
                     }
                 }

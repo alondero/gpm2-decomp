@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern char DAT_0069c860[];
+extern char driver_name_before[];
 extern int page_choice_2;
 extern char DAT_0069f61e[];
 extern char DAT_006adb20[];
@@ -17,8 +17,6 @@ extern int main_window;
 extern int app_instance;
 extern int scratch_buffer;
 extern int panel_control;
-extern char DAT_007170f8[];
-extern char DAT_007170fc[];
 extern int draw_panel_control();
 extern int close_panel();
 extern int driver_name();
@@ -75,7 +73,7 @@ void customise_driver_panel_action(void)
         return;
     case 1:
         memcpy((int)(&drivers[page_choice_2]), scratch_buffer, 0xae);
-        strcpy(driver_name(page_choice_2), (int)DAT_0069c860);
+        strcpy(driver_name(page_choice_2), (int)driver_name_before);
         close_panel(4);
         show_customise_drivers_panel();
         return;
@@ -93,7 +91,7 @@ void customise_driver_panel_action(void)
             LoadStringA(app_instance, 0x116d, (int)text_buffer, 0xff);
             title_m = (int)text_buffer;
             show_message(main_window, (int)the_text, title_m, 0);
-            sprintf((int)(panel_text + 0x578), (int)DAT_007170f8, *(unsigned char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78));
+            sprintf((int)(panel_text + 0x578), "%d", *(unsigned char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78));
             draw_panel_control(0x1c, 0);
         }
         return;
@@ -103,7 +101,7 @@ void customise_driver_panel_action(void)
     case 0x1d:
         drivers[page_choice_2].age = atoi((int)(panel_text + 0x5aa));
         drivers[page_choice_2].age = (drivers[page_choice_2].age < 0x2d ? drivers[page_choice_2].age : 0x2d) > 0x12 ? (drivers[page_choice_2].age < 0x2d ? drivers[page_choice_2].age : 0x2d) : 0x12;
-        sprintf((int)(panel_text + 0x5aa), (int)DAT_007170fc, drivers[page_choice_2].age);
+        sprintf((int)(panel_text + 0x5aa), "%d", drivers[page_choice_2].age);
         draw_panel_control(0x1d, 0);
         return;
     case 0x1f:

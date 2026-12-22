@@ -18,10 +18,6 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned int icon_bar_pictures;
-extern unsigned char DAT_0071c7a8;
-extern char s___2d__0071c7ac[];
-extern char s___2d___2d___3d_0071c7c0[];
-extern char s__________0071c7b4[];
 int draw_text();
 unsigned char * driver_name(int driver);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
@@ -80,10 +76,10 @@ void show_received_qualifying_times(unsigned char *name)
         }
         g = the_y0 + 0x98;
         if (*(short *)(this_cursor + 6) == 9999) {
-            strcpy(text_9, &DAT_0071c7a8);
+            strcpy(text_9, "--");
         }
         else {
-            sprintf(text_9, s___2d__0071c7ac, this_row + 1);
+            sprintf(text_9, "%.2d.", this_row + 1);
         }
         (&DAT_006b1cb2)[this_row * 0xd] = (unsigned short)this_cursor[3];
         if (this_cursor[3] == 1) {
@@ -102,10 +98,10 @@ void show_received_qualifying_times(unsigned char *name)
         draw_text(&team_names + (unsigned int)teams[(unsigned int)this_cursor[1]].name * 0x14,
             f + 0x8a, g, 0);
         if (*(short *)(this_cursor + 6) == 9999) {
-            strcpy(text_9, s__________0071c7b4);
+            strcpy(text_9, "--------");
         }
         else {
-            sprintf(text_9, s___2d___2d___3d_0071c7c0, (unsigned int)this_cursor[4], (unsigned int)this_cursor[5],
+            sprintf(text_9, "%.2d:%.2d.%.3d", (unsigned int)this_cursor[4], (unsigned int)this_cursor[5],
                 (int)*(short *)(this_cursor + 6));
         }
         qualifying_times[this_row].driver = (unsigned short)this_cursor[0];

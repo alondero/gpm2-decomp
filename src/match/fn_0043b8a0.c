@@ -16,13 +16,8 @@ extern unsigned char main_picture_file;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-extern unsigned int DAT_00715000;
-extern unsigned short _DAT_00716256;
-extern char s__talk_2_wav_00717018[];
-extern char s__talk_3_wav_00717024[];
-extern char s__talk_4_wav__00717030[];
-extern char s_dumgame_pcx_00717000[];
-extern char s_talk_1_wav_0071700c[];
+extern unsigned int open_message_box;
+extern unsigned short game_difficulty;
 int __stdcall DragAcceptFiles(int, int);
 int load_command_line_save(void);
 int FUN_0040d7b0(void);
@@ -65,15 +60,15 @@ void show_career_options_page(void)
     tell_players_leaving();
     close_notice();
     set_window_title(0);
-    if (DAT_00715000 != (HWND)0x0) {
-        DestroyWindow(DAT_00715000);
+    if (open_message_box != (HWND)0x0) {
+        DestroyWindow(open_message_box);
     }
     new_game_is_open = 1;
     stop_time_limit();
     close_windows();
     clear_waiting_cursor();
     release_input();
-    _DAT_00716256 = 0;
+    game_difficulty = 0;
     unsaved_changes = 0;
     FUN_0040d7b0();
     reset_game_data();
@@ -83,7 +78,7 @@ void show_career_options_page(void)
     free_track_pictures();
     set_cursor(0x7f00);
     DragAcceptFiles(main_window, 1);
-    load_backdrop(s_dumgame_pcx_00717000, 0x104);
+    load_backdrop("dumgame.pcx", 0x104);
     if (load_command_line_save() != 0) {
     }
     else {
@@ -117,9 +112,9 @@ void show_career_options_page(void)
         store_window(0, main_window);
         show_page(0);
         random_music();
-        strcpy(this_text, s_talk_1_wav_0071700c);
-        strcat(this_text, s__talk_2_wav_00717018);
-        strcat(this_text, s__talk_3_wav_00717024);
-        strcat(this_text, s__talk_4_wav__00717030);
+        strcpy(this_text, "talk\\1.wav");
+        strcat(this_text, "!talk\\2.wav");
+        strcat(this_text, "!talk\\3.wav");
+        strcat(this_text, "!talk\\4.wav!");
     }
 }

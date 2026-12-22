@@ -8,23 +8,17 @@
 #undef memcmp
 #undef memmove
 
-extern unsigned char DAT_0053ecd0;
+extern unsigned char stored_packets;
 extern unsigned char DAT_0053ecd4;
 extern unsigned char DAT_0053ecd5;
 extern unsigned char DAT_0053ecd7;
-extern unsigned char DAT_00541ea8;
-extern unsigned char DAT_00541eac;
+extern unsigned char outgoing_packet;
+extern unsigned char outgoing_packet_kind;
 extern unsigned char DAT_00541ead;
 extern int packet_count;
 extern unsigned char packet_length;
 extern unsigned char race_speed;
 extern unsigned char session_type;
-extern char s_Duplicate_FAST_packet__replaced_0071bd18[];
-extern char s_Duplicate_SPEECH_packet__replace_0071bd38[];
-extern char s_Duplicate_Stored_Packet_Prevente_0071bd5c[];
-extern char s_Store_Packet_0071bd80[];
-extern char s_str_0071bd90[];
-extern char s_str_0071bda0[];
 int update_race_panel(unsigned int mask, unsigned int now);
 int log_network_text(LPARAM lparam);
 int cull_packets(void);
@@ -39,39 +33,39 @@ void store_packet(void)
         unsigned char *packet;
     } f;
 
-    if ((DAT_00541eac == 1) || (DAT_00541eac == 7)) {
+    if ((outgoing_packet_kind == 1) || (outgoing_packet_kind == 7)) {
     }
     else {
         if (0 < packet_count) {
-            f.source = &DAT_00541ea8;
+            f.source = &outgoing_packet;
             for (f.counter = 0; f.counter < packet_count; f.counter = f.counter + 1) {
-                f.packet = &DAT_0053ecd0 + f.counter * 0x7f;
-                if (DAT_00541eac == 3) {
+                f.packet = &stored_packets + f.counter * 0x7f;
+                if (outgoing_packet_kind == 3) {
                 }
                 else {
-                    if (DAT_00541eac == 6) {
+                    if (outgoing_packet_kind == 6) {
                         if (((char)(&DAT_0053ecd4)[f.counter * 0x7f] == 6) &&
                             ((int)(char)(&DAT_0053ecd5)[f.counter * 0x7f] == (unsigned int)(unsigned char)DAT_00541ead)) {
-                            memmove(&DAT_0053ecd0 + f.counter * 0x7f, &DAT_00541ea8, 0x7f);
-                            log_network_text(s_Duplicate_FAST_packet__replaced_0071bd18);
+                            memmove(&stored_packets + f.counter * 0x7f, &outgoing_packet, 0x7f);
+                            log_network_text("Duplicate FAST packet, replaced");
                             return;
                         }
                     }
-                    else if ((DAT_00541eac == 2) &&
+                    else if ((outgoing_packet_kind == 2) &&
                         (*(char *)((int)&DAT_0053ecd7 + f.counter * 0x7f) == 'R')) {
-                        memmove(&DAT_0053ecd0 + f.counter * 0x7f, &DAT_00541ea8, 0x7f);
-                        log_network_text(s_Duplicate_SPEECH_packet__replace_0071bd38);
+                        memmove(&stored_packets + f.counter * 0x7f, &outgoing_packet, 0x7f);
+                        log_network_text("Duplicate SPEECH packet, replaced");
                     }
                 }
                 if (memcmp(f.packet, f.source, (unsigned int)packet_length) == 0) {
-                    log_network_text(s_Duplicate_Stored_Packet_Prevente_0071bd5c);
+                    log_network_text("Duplicate Stored Packet Prevented");
                     return;
                 }
             }
         }
-        log_network_text(s_Store_Packet_0071bd80);
-        f.source = &DAT_00541ea8;
-        f.packet = &DAT_0053ecd0 + packet_count * 0x7f;
+        log_network_text("Store Packet");
+        f.source = &outgoing_packet;
+        f.packet = &stored_packets + packet_count * 0x7f;
         for (f.counter = 0; f.counter < (int)(unsigned int)packet_length; f.counter = f.counter + 1) {
             *f.packet = *f.source;
             f.source = f.source + 1;
@@ -80,7 +74,7 @@ void store_packet(void)
         *f.source = 0;
         packet_count = packet_count + 1;
         if (0x14 < packet_count) {
-            log_network_text(s_str_0071bd90);
+            log_network_text("Packet Bin > 20");
             if (0x14 < packet_count) {
                 cull_packets();
             }
@@ -93,7 +87,7 @@ void store_packet(void)
             }
         }
         if (0x1e < packet_count) {
-            log_network_text(s_str_0071bda0);
+            log_network_text("Packet Bin > 30");
             packet_count = 0;
         }
     packet_function_end:

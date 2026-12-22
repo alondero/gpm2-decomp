@@ -3,9 +3,9 @@
 
 #include "transport.h"
 
-extern int DAT_0054e12c;
+extern int pit_repair_time;
 extern short race_view_on;
-extern int DAT_0067d828;
+extern int pit_repair_changed;
 extern short two_cars_view_on;
 extern unsigned char race_page_open;
 int palette_is_black();
@@ -19,8 +19,8 @@ void show_pit_stops(int player, int a, int b)
     if (race_view_on == 0 && two_cars_view_on == 0) {
         return;
     }
-    DAT_0067d828 = 0;
-    DAT_0054e12c = 0;
+    pit_repair_changed = 0;
+    pit_repair_time = 0;
     race_page_open = 0;
     if (team_transport[player].flags & 1) {
         leave_pit_stops_page();

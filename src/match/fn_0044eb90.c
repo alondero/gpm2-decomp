@@ -3,12 +3,12 @@
 
 #include "control.h"
 
-extern char DAT_00651b80[];
+extern char race_button_pictures[];
 extern char page_text[];
 extern int toolbar_pictures;
 extern int focused_control;
 extern char tick_cross_pictures[];
-extern char DAT_006db300[];
+extern char panel_buttons_20[];
 extern char text_colour;
 extern char panel_pictures[];
 extern int icon_bar_pictures;
@@ -62,7 +62,7 @@ void draw_control(int control, int flags)
                 picture_6 = page_controls[control].picture;
             }
             if (page_controls[control].type == 8 || page_controls[control].type == 0x10 || page_controls[control].type == 0x20) {
-                draw_shadowed_picture(picture_6, f, h, 0x14, 0x14, (int)DAT_006db300);
+                draw_shadowed_picture(picture_6, f, h, 0x14, 0x14, (int)panel_buttons_20);
                 if ((flags & 4) != 0) {
                     return;
                 }
@@ -71,7 +71,7 @@ void draw_control(int control, int flags)
             }
             else {
                 if (page_controls[control].type == 0x11) {
-                    draw_shadowed_picture(picture_6, f, h, 0x1e, 0x1c, (int)DAT_00651b80);
+                    draw_shadowed_picture(picture_6, f, h, 0x1e, 0x1c, (int)race_button_pictures);
                     if ((flags & 4) != 0) {
                         return;
                     }

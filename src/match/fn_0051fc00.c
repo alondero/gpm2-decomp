@@ -6,7 +6,6 @@
 #include "driver.h"
 
 extern unsigned char DAT_006ba645;
-extern unsigned char DAT_0071c2e0;
 int no_key_action(void);
 int find_driver(unsigned int team, unsigned int seat);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -64,6 +63,6 @@ void show_post_test_report_page(void)
     }
     play_music(0x22, 0);
     open_page((void *)draw_post_test_report_page, (void *)post_test_report_page_action, (void *)no_key_action);
-    add_control(0, &DAT_0071c2e0, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     show_page(0);
 }

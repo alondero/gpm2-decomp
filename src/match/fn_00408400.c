@@ -1,14 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00408400.
 
+extern int unused_0;
 extern char text_buffer[];
 extern char game_folder;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern char media_folder[];
-extern char DAT_007152e0[];
-extern char DAT_007152f8[];
 extern int load_file();
 extern int show_message();
 __declspec(dllimport) int __stdcall GetPrivateProfileStringA(int, int, int, int, int, int);
@@ -36,7 +35,7 @@ int find_media_folder(void)
     int local_4_l;
 
     local_4_l = 0;
-    GetPrivateProfileStringA((int)DAT_007152f8, "CD", "d:\\", (int)&local_90_a, 0x14, (int)DAT_007152e0);
+    GetPrivateProfileStringA("GPM_PATHS", "CD", "d:\\", (int)&local_90_a, 0x14, "GPM2MICP.INI");
     letter = game_folder;
     *(char *)media_folder = local_90_a;
     sprintf((int)(media_folder + 1), ":\\gpm2\\tunnel1.wtd");

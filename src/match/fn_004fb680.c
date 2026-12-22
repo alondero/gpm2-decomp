@@ -15,7 +15,6 @@ extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
 extern unsigned char *component_names;
-extern char s__d___2d___3d_0071b618[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text();
 int text_width();
@@ -100,7 +99,7 @@ void draw_test_report_page(void)
             i = i + 0x10;
         }
         else {
-            sprintf(the_text, s__d___2d___3d_0071b618, (int)*(short *)((char *)psVar2 + 0x12),
+            sprintf(the_text, "%d:%.2d:%.3d", (int)*(short *)((char *)psVar2 + 0x12),
                 (int)*(short *)((char *)psVar2 + 0x14), (int)*(short *)((char *)psVar2 + 0x16));
             draw_text(the_text, col2_3, i, 0);
             local_2 = (unsigned short *)((char *)psVar2 + 0x1a);

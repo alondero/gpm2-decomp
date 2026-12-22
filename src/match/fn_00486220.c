@@ -18,11 +18,11 @@ extern char car_incident[];
 extern short running_team;
 extern char pit_is_busy[];
 extern char teams_to_run[];
-extern short DAT_0066120a;
+extern short first_running_team;
 extern short teams_to_run_count;
 extern char laps_to_run[];
 extern short teams_run;
-extern unsigned char DAT_0066d268;
+extern unsigned char car_setup_kept;
 extern short car_count;
 extern unsigned char session_type;
 extern unsigned short race_flags;
@@ -61,7 +61,7 @@ void prepare_session(void)
             *(char *)(teams_to_run + this_car) = test_results[this_car + 1].team;
         }
         running_team = *(unsigned char *)teams_to_run;
-        DAT_0066120a = running_team;
+        first_running_team = running_team;
     }
     else {
         count = 0;
@@ -73,7 +73,7 @@ void prepare_session(void)
         }
     }
     running_team = *(unsigned char *)teams_to_run;
-    DAT_0066120a = running_team;
+    first_running_team = running_team;
     running_seat = 0;
     teams_run = 0;
     if ((race_flags & 8) != 0) {
@@ -165,7 +165,7 @@ void prepare_session(void)
             }
         }
     }
-    if (DAT_0066d268 == 0) {
+    if (car_setup_kept == 0) {
         for (this_car = 0; this_car < 0x27; this_car++) {
             cars[this_car].pace = 0x17;
             cars[this_car].fuel_mix = 0x17;

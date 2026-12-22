@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern int network_mode;
-extern unsigned char DAT_006b756c;
+extern unsigned char page_subject_before;
 extern int page_subject;
 extern char ui_mode;
 extern int panel_control;
@@ -28,7 +28,7 @@ void pick_driver_to_view_panel_action(void)
         break;
     case 1:
         close_panel(0);
-        page_subject = (unsigned int)DAT_006b756c;
+        page_subject = (unsigned int)page_subject_before;
         if (network_mode != 0) {
             show_page(0);
         }

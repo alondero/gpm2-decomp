@@ -4,10 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern char DAT_0058aa30;
+extern char debug_window_options;
 extern int debug_window;
-extern char s_Debug_Window_0071b4b0[];
-extern char s_The_CloseDebugWindow_function_ha_0071b4c0[];
 
 unsigned int close_debug_window(void)
 {
@@ -15,8 +13,8 @@ unsigned int close_debug_window(void)
 
     result = 0;
     if (debug_window != (HWND)0x0) {
-        if ((DAT_0058aa30 & 0x20) == 0x20) {
-            MessageBoxA(debug_window, s_The_CloseDebugWindow_function_ha_0071b4c0, s_Debug_Window_0071b4b0, 0
+        if ((debug_window_options & 0x20) == 0x20) {
+            MessageBoxA(debug_window, "The CloseDebugWindow function has been called. Please close the window manually.", "Debug Window", 0
                 );
         }
         else {

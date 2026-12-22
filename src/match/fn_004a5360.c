@@ -9,10 +9,9 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
 extern int network_player;
 extern int network_mode;
-extern unsigned char DAT_0064604e;
+extern unsigned char race_button_set;
 extern unsigned char DAT_006514ec;
 extern unsigned short helicopter_view_on;
 extern unsigned short race_flags;
@@ -23,12 +22,8 @@ extern int control_pictures;
 extern short player_team;
 extern int main_window;
 extern short current_year;
-extern char DAT_007168d8;
+extern char testing_costs;
 extern int control_count;
-extern char DAT_00718b28;
-extern char DAT_00718b2c;
-extern char DAT_00718b30;
-extern char DAT_00718b34;
 int no_key_action();
 int count_assistants(unsigned int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
@@ -150,7 +145,7 @@ void show_transport_page(void)
         }
         team_transport[team_4].hospitality = (&DAT_006514ec)[team_4 * 0xe];
         team_transport[team_4].flags = 0;
-        gg = *(int *)(&DAT_007168d8 +
+        gg = *(int *)(&testing_costs +
             (unsigned int)teams[team_4].home_country * 0x54 + current_track.country * 4);
         team_transport[team_4].person_cost = (unsigned int)(gg * 0x12) / 100 / 20;
         team_transport[team_4].car_cost = (unsigned int)(gg * 0x36) / 100 / 3;
@@ -190,7 +185,7 @@ void show_transport_page(void)
     else {
         helicopter_view_on = 0;
         race_flags = race_flags & 0xffef;
-        DAT_0064604e = 0;
+        race_button_set = 0;
         open_page((void *)draw_transport_page, (void *)transport_page_action, (void *)no_key_action);
         for (the_team = 0; the_team < 7; the_team = the_team + 1) {
             jj = 0x78;
@@ -205,12 +200,12 @@ void show_transport_page(void)
             else {
                 y_2 = the_team * 0x14 + 100;
             }
-            add_control(0, &DAT_00718b28, jj + 0x82, y_2 - 2, 0, pp[the_team * 2], 0, 0, 8);
-            add_control(0, &DAT_00718b2c, jj + 0x6e, y_2 - 2, 0, pp[the_team * 2 + 1], 0, 0, 0x10);
+            add_control(0, "", jj + 0x82, y_2 - 2, 0, pp[the_team * 2], 0, 0, 8);
+            add_control(0, "", jj + 0x6e, y_2 - 2, 0, pp[the_team * 2 + 1], 0, 0, 0x10);
             add_press_hotspot(0, jj - 10, y_2, 0x78, 0x10);
         }
-        add_control(0, &DAT_00718b30, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
-        add_control(0, &DAT_00718b34, 500, 0x199, 2, 0x401b, 1, 9, 0);
+        add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
+        add_control(0, "", 500, 0x199, 2, 0x401b, 1, 9, 0);
         if (network_mode != 0) {
             disable_control(control_count - 1);
         }

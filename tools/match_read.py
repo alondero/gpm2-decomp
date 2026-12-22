@@ -8,6 +8,7 @@ costs nothing.
 
     python tools/match_read.py tidy       # plain C types, no unused declarations, consistent layout
     python tools/match_read.py tidy 0x4c3bb0 --show   # print one result without writing it
+    python tools/match_read.py literals   # string literals instead of the variables Ghidra made of them
     python tools/match_read.py names      # names from src/match/names.tsv instead of addresses
     python tools/match_read.py padding    # after editing a header: make including it leave operand order alone
     python tools/match_read.py records    # members of the tables declared in src/match/*.h instead of byte offsets
@@ -23,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import match, match_records, match_variables  # noqa: E402
+from tools import match, match_literals, match_records, match_variables  # noqa: E402
 
 CACHE = "obj-read"
 NOT_CODE = re.compile(r'("(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|/\*.*?\*/|//[^\n]*)', re.S)
@@ -462,7 +463,7 @@ def records_pass(paths, session, log=print):
 # Names: the readable names in names.tsv instead of addresses
 # --------------------------------------------------------------------------
 
-ADDRESS_NAME = re.compile(r"\b(?:FUN|DAT|PTR|UNK|LAB)_\w*?([0-9a-f]{8})\b")
+ADDRESS_NAME = re.compile(r"\b_?(?:FUN|DAT|PTR|UNK|LAB|s)_\w*?([0-9a-f]{8})\b")
 
 
 def declaration(name):
@@ -486,7 +487,7 @@ def rename_proposals(text, names=None):
     """The text with every address that names.tsv lists written as its name."""
     names = plain_names() if names is None else names
     code = code_only(text)
-    used = set(IDENTIFIER.findall(code))
+    used = set(IDENTIFIER.findall(re.sub(r"(?:\.|->)\s*[A-Za-z_]\w*", "", code)))  # members have names of their own
     fresh, joined = {}, {}
     for found in ADDRESS_NAME.finditer(code):
         name = names.get(int(found[1], 16))
@@ -495,19 +496,26 @@ def rename_proposals(text, names=None):
         elif name and declaration(name).search(code):
             joined[found[0]] = name
 
-    def renamed(changes):
-        # One address can have two old names, as data and as a function. The name keeps one declaration: the function's.
+    def renamed(changes, kept=min):
+        # One address can have several old names: a function's, a variable's, and _DAT_ for another width. The name
+        # keeps one declaration, the function's if there is one.
         base = text
         for old, name in changes.items():
-            others = [other for other in changes if changes[other] == name and other != old]
-            if old in joined or (old.startswith("DAT_") and any(other.startswith("FUN_") for other in others)):
+            others = [other for other in changes if changes[other] == name]
+            functions = [other for other in others if other.startswith("FUN_")]
+            if old in joined or old != (functions[0] if functions else kept(others)):
                 base = declaration(old).sub("", base)
         pattern = re.compile(r"\b(?:%s)\b" % "|".join(sorted(changes)))
         return in_code(base, lambda part: pattern.sub(lambda found: changes[found[0]], part))
+    names_used = list(fresh.values())
+    twice = {old for old, name in fresh.items() if names_used.count(name) > 1}
+    versions = [({**fresh, **joined}, min)] if joined else []
+    versions += [(fresh, min)] + ([(fresh, max), ({old: fresh[old] for old in fresh if old not in twice}, min)] if twice else [])
     proposals = []
-    for changes in ([{**fresh, **joined}] if joined else []) + ([fresh] if fresh else []):
-        full = renamed(changes)
-        proposals += [full] + [shifted(full, count) for count in SHIFTS]
+    for changes, kept in versions:
+        if changes:
+            full = renamed(changes, kept)
+            proposals += [full] + [shifted(full, count) for count in SHIFTS]
     return proposals
 
 
@@ -525,11 +533,17 @@ def variable_pass():
     return proposals
 
 
+def literal_pass():
+    """The proposals function of the literals pass. It reads the oracle's relocations once for all files."""
+    literals = match_literals.Literals(match.Oracle())
+    return lambda text: match_literals.proposals(text, literals)
+
+
 # --------------------------------------------------------------------------
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = {"names": name_pass, "tidy": lambda: tidy_proposals, "variables": variable_pass}
+PASSES = {"literals": literal_pass, "names": name_pass, "tidy": lambda: tidy_proposals, "variables": variable_pass}
 
 
 def run_pass(name, paths, session, log=print):

@@ -7,8 +7,6 @@
 extern int control_pictures;
 extern short player_team;
 extern int page_button_pictures;
-extern char DAT_00715c04;
-extern char s_contcanc_edy_00715bf4[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int draw_best_team_vote_page(void);
@@ -22,8 +20,8 @@ void show_best_team_vote_page(void)
 {
     control_pictures = page_button_pictures;
     play_position_tune((int)player_team);
-    load_file(s_contcanc_edy_00715bf4, control_pictures, 0x14a0);
+    load_file("contcanc.edy", control_pictures, 0x14a0);
     open_page(draw_best_team_vote_page, best_team_vote_page_action, no_key_action);
-    add_control(2, &DAT_00715c04, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     show_page(0);
 }

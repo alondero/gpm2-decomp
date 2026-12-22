@@ -5,28 +5,15 @@
 #include "car.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern char DAT_00651250[];
-extern char DAT_00651252[];
-extern char DAT_00651254[];
-extern char DAT_00651258[];
 extern char DAT_0065125a[];
-extern char DAT_00651256[];
-extern char DAT_0065125c[];
 extern short laps_to_run;
 extern unsigned char session_type;
 extern char session_started;
 extern char team_names[];
-extern char DAT_006b1ca0[];
 extern short qualifying_count;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071c200[];
-extern char DAT_0071c208[];
-extern char DAT_0071c22c[];
 extern int draw_text();
 extern int draw_centred_text();
 extern int text_width();
@@ -170,12 +157,12 @@ void draw_race_order_list(void)
         if (teams[race_times[local_238_m].team].control == 1) {
             text_colour = 0xdc;
         }
-        sprintf((int)text_j, (int)DAT_0071c200, car_4 + 1);
+        sprintf((int)text_j, "%.2d.", car_4 + 1);
         draw_text((int)text_j, x_a, y_a, 0);
         draw_text(driver_name(race_times[local_238_m].driver), x_a + 0x16, y_a, 0);
         draw_text((int)(team_names + teams[race_times[local_238_m].team].name * 0x14), x_a + 0x87, y_a, 0);
         if (car_4 == 0) {
-            sprintf((int)text_j, (int)DAT_0071c208, race_times[local_238_m].hours, race_times[local_238_m].minutes, race_times[local_238_m].seconds, race_times[local_238_m].fraction);
+            sprintf((int)text_j, "%d:%.2d:%.2d.%.3d", race_times[local_238_m].hours, race_times[local_238_m].minutes, race_times[local_238_m].seconds, race_times[local_238_m].fraction);
             local_d8_i = *(short *)(DAT_0065125a + ((&local_238_m)[0] + 0) * 0xe) * 0x64 + race_times[(&local_238_m)[0]].minutes * 0x1770 + race_times[local_238_m].hours * 0x57e40 + race_times[local_238_m].fraction / 0x64;
         }
         else {
@@ -209,7 +196,7 @@ void draw_race_order_list(void)
         if (session_type == 5 && laps_a != 0) {
             laps_a--;
         }
-        sprintf((int)text_j, (int)DAT_0071c22c, laps_a);
+        sprintf((int)text_j, "%d", laps_a);
         draw_text((int)text_j, x_a + 0x12e - text_width((int)text_j, 0), y_a, 0);
     }
 }

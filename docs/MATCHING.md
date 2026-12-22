@@ -152,7 +152,7 @@ The matcher finds addresses in names, so no shared table has to be edited.
 | Member of a table | the structure in `src/match/*.h` | `teams[player_team].cash` |
 | Windows function | include `<windows.h>` and call it normally | `WinHelpA(...)` |
 | C runtime function | include the normal header and call it normally | `strcpy(...)` |
-| String literal | write the literal; the matcher checks its contents exist in the oracle | `"gpmhelp.hlp"` |
+| String literal | write the literal; the matcher checks its contents, and that no other place in the program uses its address | `"gpmhelp.hlp"` |
 | Anything else the tool reports as unresolved | add `name<TAB>0x00123456` to `src/match/symbols.tsv` | `__ftol	0x0053a0f0` |
 
 Declare what a file needs at the top of that file (`extern int DAT_006dc714;`, `int FUN_004ac150();`). Tables that many functions share are declared once, in the headers beside the sources; include the header instead of declaring the table. Everything else stays in the file that uses it, so many agents can work at once without editing the same file. When a callee already has a file in `src/match/`, copy its declaration from there; the packet says so.
@@ -174,6 +174,7 @@ python tools/match_records.py teams      # offsets, widths and strides the code 
 python tools/match_records.py 0x0069def0 0x20 16 --files   # the same for a table with no header yet, with the files behind each line
 python tools/match_read.py padding car.h # the headers you edited; all of them take seven minutes
 python tools/match_read.py records       # members instead of byte offsets
+python tools/match_read.py literals      # strings instead of the variables Ghidra made of them
 python tools/match_read.py names         # names instead of addresses
 python tools/match_read.py tidy          # plain C types, indentation, unused declarations
 python tools/match_read.py variables     # parameters and locals named after what they hold
@@ -185,9 +186,11 @@ Each pass writes a file only when the result is EXACT. `records` tests all uses 
 
 `records` handles three kinds of use: an address sum (`*(short *)(DAT_0069def2 + i * 0x20)`), a fixed address inside a table (`DAT_006ac4b8` is `current_track.laps`), and a copy of a whole record through an invented type (`*(struct block_148 *)a = *(struct block_148 *)b`).
 
-`records` and `names` also take function addresses, which is much quicker after adding one table or a few names. Run one pass at a time: `records`, `names`, `tidy`, `variables` and `match_split.py` all rewrite `src/match/`, and each already compiles in parallel.
+`records` and `names` also take function addresses, which is much quicker after adding one table or a few names. Run one pass at a time: `literals`, `records`, `names`, `tidy`, `variables` and `match_split.py` all rewrite `src/match/`, and each already compiles in parallel.
 
 The byte check proves offsets inside a record, never the number of records. `tests/test_match_records.py` therefore checks that no table reaches over the next named global. When a header turns a plain name into a table, a file that still uses the plain form gets `DAT_<address>` back (`match_records.release_tables`), so that it can include the header.
+
+**Literal or variable?** Equal bytes cannot tell a string from a buffer that starts with the same text, and `""` agrees with any zero. The oracle's relocations can: the compiler gives every literal its own place, so one instruction in the whole program uses it, and that instruction takes its address. `tools/match_literals.py` writes a symbol as a string only on that evidence. The matcher refuses the reverse mistake (`the literal 'none' ... is the variable at 0x007191f8, which 7 places use; write its name`).
 
 **Splitting frame structures.** Tools kept the locals of many functions in one structure (`_f`, `f`, `s`, `frame`) because that fixes the stack layout. `tools/match_split.py` turns the members into locals. It tries several declaration orders, because the order of the declarations decides the order of some operands, and it computes names that keep every slot for each order. A member that shares a word with another member, or a structure used as a whole, stays a structure. `--orders 48 --seed 1` tries more orders on the files that are left.
 

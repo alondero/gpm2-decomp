@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-extern char DAT_0069c860;
+extern char driver_name_before;
 extern int page_choice_2;
 extern int mouse_y;
 extern int scratch_buffer;
@@ -32,7 +32,7 @@ void customise_drivers_panel_action(void)
             if (page_choice_2 != 0) {
                 page_choice_2--;
                 memcpy(scratch_buffer, &drivers[page_choice_2], 0xae);
-                strcpy(&DAT_0069c860, (char *)driver_name(page_choice_2));
+                strcpy(&driver_name_before, (char *)driver_name(page_choice_2));
                 close_panel(4);
                 show_customise_driver_panel();
             }

@@ -17,12 +17,6 @@ extern short player_team;
 extern char text_colour;
 extern char title_buffer;
 extern int app_instance;
-extern char DAT_00718738;
-extern char DAT_00718740;
-extern char DAT_00718748;
-extern char DAT_0071874c;
-extern char DAT_00718750;
-extern char DAT_00718754;
 extern unsigned char *sponsor_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
@@ -77,20 +71,20 @@ void draw_sponsor_contracts_page(void)
             LoadStringA(app_instance, 8000, &text_buffer, 0xff);
             the_rowtext = (int)&text_buffer;
             draw_text(the_rowtext, 100, i, 0);
-            draw_text(&DAT_00718738, 0x129, i, 0);
-            draw_text(&DAT_00718740, 0x18d, i, 0);
+            draw_text("----", 0x129, i, 0);
+            draw_text("----", 0x18d, i, 0);
         }
         else {
             text_colour = 0xdc;
             draw_text((&sponsor_names)
                 [(unsigned char)(&DAT_0069ed20)[player_team * 0xe78 + j]], 100, i, 0);
-            draw_money(&DAT_00718748,
+            draw_money("",
                 ((unsigned int *)(&DAT_0069ed3e + player_team * 0xe78))[j] /
                 (unsigned int)(unsigned char)(&DAT_0069edd4)[player_team * 0xe78 + j], 0x129, i, 0);
-            sprintf(the_text, &DAT_0071874c, (unsigned int)(unsigned char)(&DAT_0069edb6)[player_team * 0xe78 + j]);
+            sprintf(the_text, "%d", (unsigned int)(unsigned char)(&DAT_0069edb6)[player_team * 0xe78 + j]);
             draw_text(the_text, 0x18d, i, 0);
         }
-        sprintf(the_text, &DAT_00718750, (char)j + 0x41);
+        sprintf(the_text, "%c", (char)j + 0x41);
         draw_text(the_text, 200, i, 0);
     }
     text_colour = 0xb;
@@ -103,6 +97,6 @@ void draw_sponsor_contracts_page(void)
     }
     LoadStringA(app_instance, 0x1f4a, &text_buffer, 0xff);
     this_tail = (int)&text_buffer;
-    sprintf(the_text, this_tail, prefixed_money_text(&DAT_00718754, this_amount));
+    sprintf(the_text, this_tail, prefixed_money_text("", this_amount));
     draw_text(the_text, 100, 0x176, 0);
 }

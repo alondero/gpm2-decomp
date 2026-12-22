@@ -3,6 +3,8 @@
 
 #include <windows.h>
 
+extern char media_folder[];
+
 int load_file_or_default(char *name, void *param_2, int param_3)
 {
     char buf[100];
@@ -10,7 +12,7 @@ int load_file_or_default(char *name, void *param_2, int param_3)
 
     fd = _lopen(name, 0);
     if (fd == -1) {
-        strcpy(buf, "c:\\gpm\\");
+        strcpy(buf, media_folder);
         strcat(buf, name);
         fd = _lopen(buf, 0);
         if (fd == -1) {

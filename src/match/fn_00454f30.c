@@ -15,10 +15,8 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
 extern short page_context;
-extern char DAT_00692f74;
-extern char DAT_00692f78;
-extern char DAT_00692f80;
 extern int page_choice_1;
 extern int page_choice_2;
 extern unsigned char DAT_0069f16c;
@@ -27,8 +25,6 @@ extern short player_team;
 extern char text_colour;
 extern int page_button_pictures;
 extern unsigned char part_count;
-extern char DAT_00717808;
-extern char DAT_0071780c;
 extern unsigned char *component_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int text_width(int text, unsigned int font);
@@ -91,11 +87,11 @@ void draw_component(int component)
             page_controls[f.row].top - 0xe, 0);
         if (page_context != 6) {
             f.otherrank = fitted_part(page_choice_1, page_choice_2, component, 0, 2);
-            sprintf(f.text, &DAT_00717808, part_name(page_choice_1, page_choice_2, component, f.otherrank, (unsigned int *)&f.rank));
+            sprintf(f.text, "%s", part_name(page_choice_1, page_choice_2, component, f.otherrank, (unsigned int *)&f.rank));
         }
         else {
             f.offer = newest_part(page_choice_1, component);
-            sprintf(f.text, &DAT_0071780c, part_name(0, 0, component, f.offer, (unsigned int *)&f.rank));
+            sprintf(f.text, "%s", part_name(0, 0, component, f.offer, (unsigned int *)&f.rank));
         }
         if ((0xc < strlen(f.text)) && (strrchr(f.text, 0x20) != (char *)0x0)) {
             f.pc = strrchr(f.text, 0x20);

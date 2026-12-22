@@ -9,10 +9,6 @@ extern int page_choice_2;
 extern int control_pictures;
 extern short player_team;
 extern int page_button_pictures;
-extern char DAT_00717640;
-extern char DAT_00717644;
-extern char DAT_00717648;
-extern char s_engine_edy_00717634[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int ignore_key(void);
@@ -27,7 +23,7 @@ int show_advice_panel(int advice);
 void show_engine_contract_page(void)
 {
     control_pictures = page_button_pictures;
-    load_file(s_engine_edy_00717634, page_button_pictures + 0x14a0, 0x2940);
+    load_file("engine.edy", page_button_pictures + 0x14a0, 0x2940);
     page_choice_2 = (int)player_team;
     if (page_context == 10) {
         open_page(draw_engine_contract_page, engine_contract_page_action, no_key_action);
@@ -35,9 +31,9 @@ void show_engine_contract_page(void)
     else {
         open_page(draw_engine_contract_page, engine_contract_page_action, ignore_key);
     }
-    add_control(0, &DAT_00717640, 500, 0x199, 0, 0x6c, 0, 3, 0);
-    add_control(0, &DAT_00717644, 0x23a, 0x167, 0, 0x6f, 0, 5, 0);
-    add_control(0, &DAT_00717648, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 500, 0x199, 0, 0x6c, 0, 3, 0);
+    add_control(0, "", 0x23a, 0x167, 0, 0x6f, 0, 5, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     if (page_context != 10) {
         add_icon_bar();
     }

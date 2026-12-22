@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_0069c8b8;
+extern unsigned char team_to_select;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned int panel_x;
@@ -25,7 +25,7 @@ void show_select_team_panel(void)
     int h;
 
     h = 0;
-    DAT_0069c8b8 = next_human_team(0);
+    team_to_select = next_human_team(0);
     LoadStringA(app_instance, 0x1260, &text_buffer, 0xff);
     title = (int)&text_buffer;
     open_panel(title, 0x120, 0x140, 0, draw_select_team_panel, select_team_panel_action);

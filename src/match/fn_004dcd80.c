@@ -11,7 +11,7 @@ extern char text_colour;
 extern char DAT_006dfa30[];
 extern char title_buffer[];
 extern int app_instance;
-extern char DAT_0071e648[];
+extern char security_adviser_names[];
 extern int draw_text();
 extern int draw_coloured_panel_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -96,7 +96,7 @@ void draw_security_mail(int team)
         LoadStringA(app_instance, 0x101b, (int)text_buffer, 0xff);
         text_7 = (int)text_buffer;
         draw_text(text_7, 0x78, c, 0);
-        title_a = *(int *)(DAT_0071e648 + teams[team].security_adviser * 4);
+        title_a = *(int *)(security_adviser_names + teams[team].security_adviser * 4);
         LoadStringA(app_instance, 0x101c, (int)text_buffer, 0xff);
         format_2 = (int)text_buffer;
         sprintf((int)text_10, format_2, title_a);

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502130.
 
+extern char app_title[];
 extern int network_player;
 extern short player_team;
 extern unsigned char text_buffer[];
@@ -38,7 +39,7 @@ void finish_link_wait(int command)
         if (network_player != 0) {
             LoadStringA(app_instance, 0x3b5e, (char *)text_buffer, 0xff);
             text = (char *)text_buffer;
-            show_message(main_window, text, "Grand Prix Manager 2", 0);
+            show_message(main_window, text, app_title, 0);
         }
         page_background = 0xff;
         resume_saved_session();

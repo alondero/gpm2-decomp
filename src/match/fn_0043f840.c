@@ -13,9 +13,6 @@ extern unsigned char text_buffer;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_flags;
-extern unsigned char DAT_00717120;
-extern unsigned char DAT_00717124;
-extern unsigned char DAT_00717128;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int show_panel(unsigned char flags);
 unsigned char * driver_name(int driver);
@@ -45,13 +42,13 @@ void show_driver_salary_panel(void)
     for (; i < 3; i = i + 1) {
         switch (i) {
         case 0:
-            sprintf(the_title, &DAT_00717120, drivers[page_choice_2].salary);
+            sprintf(the_title, "%ld", drivers[page_choice_2].salary);
             break;
         case 1:
-            sprintf(the_title, &DAT_00717124, drivers[page_choice_2].race_bonus);
+            sprintf(the_title, "%ld", drivers[page_choice_2].race_bonus);
             break;
         case 2:
-            sprintf(the_title, &DAT_00717128, drivers[page_choice_2].championship_bonus);
+            sprintf(the_title, "%ld", drivers[page_choice_2].championship_bonus);
             break;
         }
         add_panel_text_field(0xa5, i * 0x19 + 0x3c, 0xf0, i * 0x19 + 0x50, 0, 9, the_title, 0);

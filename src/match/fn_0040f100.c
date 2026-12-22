@@ -5,10 +5,10 @@
 
 extern int page_choice_1;
 extern char icon_bar_icons[];
-extern char DAT_006b4757;
-extern int DAT_006ba648;
+extern char toolbar_is_old_style;
+extern int toolbar_first_control;
 extern char toolbar_choices[];
-extern char DAT_006ba681[];
+extern char toolbar_choice_is_on[];
 extern unsigned char icons_on_toolbar;
 extern int mouse_y;
 extern char text_buffer[];
@@ -17,8 +17,7 @@ extern char ui_mode;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern char DAT_0071540c;
-extern char DAT_007159b4[];
+extern char toolbar_old_style_choice;
 extern int active_control;
 extern int load_file();
 extern int show_main_page();
@@ -62,22 +61,22 @@ void toolbar_options_page_action(void)
         show_main_page();
         return;
     case 0xb:
-        load_file((int)DAT_007159b4, (int)_f.buffer, 0x76);
+        load_file("scr_cfg.scg", (int)_f.buffer, 0x76);
         icons_on_toolbar = 0;
         for (_f.i = 0; _f.i < 0x30; _f.i++) {
-            *(char *)(DAT_006ba681 + _f.i * 2) = 0;
+            *(char *)(toolbar_choice_is_on + _f.i * 2) = 0;
         }
         memset((int)_f.buffer_2, 0, 0x30);
         icons_on_toolbar = 0;
         _f.count_2 = 0;
         for (_f.i = 0; _f.i < 0x30; _f.i++) {
             if (*(unsigned char *)(_f.buffer_2 + _f.i) == 0) {
-                set_controls_on(_f.count_2 + DAT_006ba648, _f.count_2 + DAT_006ba648, 0, 0);
-                *(char *)(DAT_006ba681 + _f.count_2 * 2) = 0;
+                set_controls_on(_f.count_2 + toolbar_first_control, _f.count_2 + toolbar_first_control, 0, 0);
+                *(char *)(toolbar_choice_is_on + _f.count_2 * 2) = 0;
                 _f.count_2++;
             }
         }
-        DAT_0071540c = _f.local_5d;
+        toolbar_old_style_choice = _f.local_5d;
         show_page_busy(0);
         return;
     case 2:
@@ -119,7 +118,7 @@ void toolbar_options_page_action(void)
     case 1:
         _f.count = 0;
         for (_f.i = 0; _f.i < 0x30; _f.i++) {
-            if (*(unsigned char *)(DAT_006ba681 + _f.i * 2) != 0) {
+            if (*(unsigned char *)(toolbar_choice_is_on + _f.i * 2) != 0) {
                 *(char *)(icon_bar_icons + _f.count) = *(char *)(toolbar_choices + _f.i * 2);
                 _f.count++;
             }
@@ -127,7 +126,7 @@ void toolbar_options_page_action(void)
         for (_f.i = _f.count; _f.i < 0xc; _f.i++) {
             *(char *)(icon_bar_icons + _f.i) = 0xfa;
         }
-        DAT_006b4757 = DAT_0071540c;
+        toolbar_is_old_style = toolbar_old_style_choice;
         show_main_page();
         return;
     case 4:
@@ -144,15 +143,15 @@ void toolbar_options_page_action(void)
     case 5:
         _f.count = active_control - 0xa;
         if (_f.count < 0x2a) {
-            if (*(unsigned char *)(DAT_006ba681 + _f.count * 2) != 0) {
-                *(char *)(DAT_006ba681 + _f.count * 2) = *(unsigned char *)(DAT_006ba681 + _f.count * 2) ^ 1;
+            if (*(unsigned char *)(toolbar_choice_is_on + _f.count * 2) != 0) {
+                *(char *)(toolbar_choice_is_on + _f.count * 2) = *(unsigned char *)(toolbar_choice_is_on + _f.count * 2) ^ 1;
                 icons_on_toolbar--;
                 toggle_control(active_control, 0);
                 draw_control(active_control, 0);
             }
             else {
                 if (icons_on_toolbar < 0xa) {
-                    *(char *)(DAT_006ba681 + _f.count * 2) = *(unsigned char *)(DAT_006ba681 + _f.count * 2) ^ 1;
+                    *(char *)(toolbar_choice_is_on + _f.count * 2) = *(unsigned char *)(toolbar_choice_is_on + _f.count * 2) ^ 1;
                     icons_on_toolbar++;
                     toggle_control(active_control, 0);
                     draw_control(active_control, 0);
@@ -169,7 +168,7 @@ void toolbar_options_page_action(void)
         }
         return;
     case 6:
-        DAT_0071540c = (unsigned char)DAT_0071540c ^ 1;
+        toolbar_old_style_choice = (unsigned char)toolbar_old_style_choice ^ 1;
         toggle_control(active_control, 0);
         draw_control(active_control, 0);
         return;

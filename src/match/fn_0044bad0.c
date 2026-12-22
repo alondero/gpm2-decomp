@@ -3,9 +3,12 @@
 
 #include "control.h"
 
+extern char window_title_prefix[];
+extern char app_title[];
 extern int unused_0;
+extern int unused_1;
 extern int game_identifier;
-extern char DAT_005487c0[];
+extern char chosen_game_identifier[];
 extern int link_choice;
 extern int DAT_0054e7f2;
 extern int DAT_0054e7f6;
@@ -19,7 +22,6 @@ extern char ui_mode;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern char DAT_00717480[];
 extern int active_control;
 struct block_16 { char bytes[16]; };
 extern int close_panel();
@@ -74,8 +76,8 @@ void link_play_panel_action(void)
     else {
         if (panel_control >= 0 && panel_control <= 2) {
             if (panel_control != 0 && *(int *)(link_service_ids + page_choice_1 * 4) != 0) {
-                *(struct block_16 *)DAT_005487c0 = *(struct block_16 *)(*(int *)(link_service_ids + page_choice_1 * 4));
-                game_identifier = (int)DAT_005487c0;
+                *(struct block_16 *)chosen_game_identifier = *(struct block_16 *)(*(int *)(link_service_ids + page_choice_1 * 4));
+                game_identifier = (int)chosen_game_identifier;
                 link_choice = page_choice_1;
                 if (_strnicmp((int)(link_service_names + page_choice_1 * 0x32), "Modem", 3) == 0) {
                     DAT_0054e7f2 = 0;
@@ -118,7 +120,7 @@ void link_play_panel_action(void)
                     DAT_0054e7f6 = local_d8_h;
                 }
                 set_cursor(0x7f02);
-                if (open_direct_play((int)DAT_00717480, 0) != 0) {
+                if (open_direct_play("", 0) != 0) {
                     use_game_link_handlers();
                     p = 1;
                 }
@@ -137,12 +139,12 @@ void link_play_panel_action(void)
             if (p == 0) {
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
                 text = (int)text_buffer;
-                show_message(main_window, text, "Grand Prix Manager 2", 0);
+                show_message(main_window, text, app_title, 0);
             }
             return;
         case 2:
             p = 0;
-            strcpy((int)text_9, "GPM2 - ");
+            strcpy((int)text_9, window_title_prefix);
             local_4_l = 0xc8 - strlen((int)text_9);
             GetComputerNameA(strchr((int)text_9, 0), (int)&local_4_l);
             if (start_direct_play() != 0) {
@@ -165,7 +167,7 @@ void link_play_panel_action(void)
             if (p == 0) {
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
                 the_text = (int)text_buffer;
-                show_message(main_window, the_text, "Grand Prix Manager 2", 0);
+                show_message(main_window, the_text, app_title, 0);
                 stop_link_play();
             }
             return;

@@ -6,8 +6,8 @@ extern unsigned int DAT_00638ba8;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char session_started;
-extern unsigned int DAT_00718758;
-extern unsigned int DAT_0071be78;
+extern unsigned int sending_all_pit_stops;
+extern unsigned int pit_stops_expected;
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int pit_choice_is_fixed(int player, int slot);
 int show_pit_stops(int team, unsigned int seat, int param_3);
@@ -41,7 +41,7 @@ void send_pit_stops(int target, unsigned int seat, unsigned int param_3)
     the_seat = seat;
     local_4 = param_3;
     local_3 = (unsigned int)race_flags;
-    local_2 = DAT_00718758;
+    local_2 = sending_all_pit_stops;
     local_1 = 0;
     local_18 = 0;
     local_14 = 0;
@@ -59,7 +59,7 @@ void send_pit_stops(int target, unsigned int seat, unsigned int param_3)
         local_9 = (unsigned int)*(unsigned char *)(target * 0x1212 + 0x21 + DAT_00638ba8);
         local_12 = (unsigned int)*(unsigned char *)((target * 3 + 1) * 0x606 + 0x21 + DAT_00638ba8);
         local_8 = (unsigned int)*(unsigned char *)((target * 3 + 2) * 0x606 + 0x21 + DAT_00638ba8);
-        if ((DAT_00718758 == 0) && (DAT_0071be78 != 0)) {
+        if ((sending_all_pit_stops == 0) && (pit_stops_expected != 0)) {
         }
         else {
             send_packet(0x1d, 0, target, 0, &data_o, 0x40);

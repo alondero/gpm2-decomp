@@ -12,7 +12,6 @@
 
 extern unsigned short game_options;
 extern unsigned char media_folder;
-extern unsigned char DAT_007194c0;
 int __stdcall sndPlaySoundA(int, int);
 int strcat();
 int strcpy();
@@ -26,7 +25,7 @@ unsigned int play_sound_file(LPCSTR name, unsigned int flags)
         file = _lopen(name, 0);
         if (file == -1) {
             strcpy(the_name, &media_folder);
-            strcat(the_name, &DAT_007194c0);
+            strcat(the_name, "wal\\");
             strcat(the_name, name);
             file = _lopen(the_name, 0);
             if (file == -1) {

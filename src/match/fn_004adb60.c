@@ -12,7 +12,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_0061b270;
+extern unsigned char loaded_file_header;
 extern unsigned char engine_capacity;
 extern unsigned char mechanic_names;
 extern unsigned char team_names;
@@ -29,7 +29,6 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned char currency_choice;
 extern unsigned char *manager_names;
-extern char s_GPM__v2_00_XX_00719198[];
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int read_names(HFILE file, int names, int count);
 int strcpy();
@@ -47,7 +46,7 @@ unsigned int read_game(HFILE file)
 
     _lread(file, header_3, 0xe);
     the_total = 0xe;
-    if (strncmp(header_3, s_GPM__v2_00_XX_00719198, 5) != 0) {
+    if (strncmp(header_3, "GPM: v2.00-XX", 5) != 0) {
         LoadStringA(app_instance, 0x17b4, &title_buffer, 0xff);
         the_message1 = &title_buffer;
         LoadStringA(app_instance, 0x17b3, &text_buffer, 0xff);
@@ -56,7 +55,7 @@ unsigned int read_game(HFILE file)
         return 0;
     }
     else {
-        strcpy(&DAT_0061b270, header_3);
+        strcpy(&loaded_file_header, header_3);
         _lread(file, this_loop, 2);
         _lread(file, tail_2, 2);
         the_total = the_total + 4;

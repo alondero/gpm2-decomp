@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern unsigned int page_choice_1;
-extern unsigned char DAT_0069cba4;
+extern unsigned char chosen_link_team;
 extern unsigned char team_names;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int param_1);
@@ -23,7 +23,7 @@ void draw_link_team_selection_panel(void)
         if ((&page_choice_1)[0] == team) {
             colour = 0xdc;
         }
-        if (DAT_0069cba4 == team) {
+        if (chosen_link_team == team) {
             colour = 0xe0;
         }
         draw_panel_text(&team_names + (unsigned int)teams[team].name * 0x14, 0x16,

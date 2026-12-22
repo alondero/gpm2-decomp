@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004f55b0.
 
 extern unsigned char windows_are_shown;
-extern unsigned int DAT_0071b324;
+extern unsigned int window_before_hiding;
 int activate_window(int window);
 int show_window(int window);
 
@@ -16,5 +16,5 @@ void show_windows(void)
             show_window(i);
         }
     }
-    activate_window(DAT_0071b324);
+    activate_window(window_before_hiding);
 }

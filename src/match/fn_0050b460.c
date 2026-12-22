@@ -17,8 +17,6 @@ extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned int icon_bar_pictures;
 extern unsigned char page_background;
-extern unsigned char DAT_0071becc;
-extern char s_pit_boy_pcx_0071bec0[];
 int no_key_action(void);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int palette_is_black(void);
@@ -53,7 +51,7 @@ void draw_start_lights_page(void)
     if (palette_is_black() != 0) {
         fade_to_black((void *)no_key_action);
     }
-    load_backdrop(s_pit_boy_pcx_0071bec0, 4);
+    load_backdrop("pit_boy.pcx", 4);
     if (session_type == 5) {
         for (step_a = 0; step_a < 5; step_a = step_a + 1) {
             draw_picture(step_a + 5, this_coords[5 - step_a], 0x7c, 0x18, 0x1c, graphics_buffer + 20000);
@@ -63,7 +61,7 @@ void draw_start_lights_page(void)
     page_background = 0xff;
     text_colour = 0xb;
     draw_big_letters(current_track.name, j, first_y_2);
-    strcpy(this_text, &DAT_0071becc);
+    strcpy(this_text, "");
     the_string_id = (unsigned int)session_type * 3 + 0x912;
     for (step_a = 0; step_a < 2; step_a = step_a + 1) {
         i = i + 0x1a;

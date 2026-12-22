@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00407920.
 
 extern int main_window;
-extern int DAT_00715060;
+extern int timer_is_running;
 extern int timer_periods;
 extern int timer_is_held;
 extern int movie;
@@ -20,6 +20,6 @@ void stop_page_timer()
     if (timer_is_held != 0) {
         restart_timer(1);
     } else {
-        DAT_00715060 = 0;
+        timer_is_running = 0;
     }
 }

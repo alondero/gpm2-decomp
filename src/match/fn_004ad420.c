@@ -1,21 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ad420.
 
-extern int DAT_0053e190;
-extern int DAT_0053e194;
-extern int DAT_0053e1ac;
-extern int DAT_0053e1b4;
-extern int DAT_0053e1c4;
-extern int DAT_0053e1cc;
+extern int file_dialog;
+extern int file_dialog_owner;
+extern int file_dialog_name;
+extern int file_dialog_short_name;
+extern int file_dialog_flags;
+extern int file_dialog_extension;
 int __stdcall FUN_00539b3a();
 
 int ask_open_name(int handle, int param_2, int param_3)
 {
-    DAT_0053e194 = handle;
-    if ((DAT_0053e1ac == 0) || (*(char *)DAT_0053e1ac == 0)) {
-        DAT_0053e1ac = DAT_0053e1cc;
+    file_dialog_owner = handle;
+    if ((file_dialog_name == 0) || (*(char *)file_dialog_name == 0)) {
+        file_dialog_name = file_dialog_extension;
     }
-    DAT_0053e1b4 = param_3;
-    DAT_0053e1c4 = 0x1004;
-    return FUN_00539b3a(&DAT_0053e190);
+    file_dialog_short_name = param_3;
+    file_dialog_flags = 0x1004;
+    return FUN_00539b3a(&file_dialog);
 }

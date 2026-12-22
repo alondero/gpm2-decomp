@@ -7,9 +7,9 @@ extern int page_choice_1;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071be80[];
-extern char DAT_0071be88[];
-extern int DAT_0071be90;
+extern char damaged_components[];
+extern char repair_times[];
+extern int chosen_repair;
 extern char component_names[];
 extern int draw_panel_text();
 extern int find_mechanic();
@@ -32,7 +32,7 @@ void draw_pit_repair_panel(void)
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1cb9, (int)text_buffer, 0xff);
     format_8 = (int)text_buffer;
-    sprintf((int)this_text, format_8, *(int *)(component_names + *(unsigned char *)(DAT_0071be80 + DAT_0071be90) * 4));
+    sprintf((int)this_text, format_8, *(int *)(component_names + *(unsigned char *)(damaged_components + chosen_repair) * 4));
     draw_panel_text((int)this_text, 0x23, 0x1e, 0, 0xb);
     switch (local_8) {
     case 0:
@@ -41,16 +41,16 @@ void draw_pit_repair_panel(void)
         strcpy((int)this_text, text);
         break;
     case 1:
-        local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) * rand() / 0x7fff;
+        local_6c = *(unsigned short *)(repair_times + chosen_repair * 2) * rand() / 0x7fff;
         break;
     case 2:
-        local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) - 0x64 + rand() * 0xc8 / 0x7fff;
+        local_6c = *(unsigned short *)(repair_times + chosen_repair * 2) - 0x64 + rand() * 0xc8 / 0x7fff;
         break;
     case 3:
-        local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) - 0x32 + rand() * 0x64 / 0x7fff;
+        local_6c = *(unsigned short *)(repair_times + chosen_repair * 2) - 0x32 + rand() * 0x64 / 0x7fff;
         break;
     default:
-        local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2);
+        local_6c = *(unsigned short *)(repair_times + chosen_repair * 2);
         break;
     }
     if (local_6c <= 0) {

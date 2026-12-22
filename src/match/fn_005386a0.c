@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005386a0.
 
-extern char DAT_005487c0[];
+extern char chosen_game_identifier[];
 extern int game_identifier;
-extern int DAT_005487d0;
+extern int direct_play_host_left;
 extern char enough_players;
 extern int network_players;
 extern int network_mode;
@@ -19,9 +19,9 @@ int start_direct_play()
     network_players = 0;
     network_game = 0;
     network_players = 0;
-    DAT_005487d0 = 0;
-    game_identifier = (int)DAT_005487c0;
-    pp = create_network_game(DAT_005487c0);
+    direct_play_host_left = 0;
+    game_identifier = (int)chosen_game_identifier;
+    pp = create_network_game(chosen_game_identifier);
     if (pp < 0) {
         return 0;
     }

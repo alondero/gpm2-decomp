@@ -6,9 +6,9 @@
 #include "control.h"
 #include "team.h"
 
-extern unsigned char DAT_00681188;
-extern unsigned char DAT_00681194;
-extern unsigned char DAT_006909da;
+extern unsigned char first_listed_component;
+extern unsigned char listed_components;
+extern unsigned char acquire_kind;
 extern unsigned int page_draw;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_3;
@@ -57,18 +57,18 @@ void show_acquire_part_panel(void)
     local_8[0xf] = 0x69;
     page_choice_3 = 0xffffffff;
     if (page_draw == draw_internals_page) {
-        DAT_00681188 = 0;
-        DAT_00681194 = 8;
+        first_listed_component = 0;
+        listed_components = 8;
     }
     else if (page_draw == draw_externals_page) {
-        DAT_00681188 = 0xb;
-        DAT_00681194 = 8;
+        first_listed_component = 0xb;
+        listed_components = 8;
     }
     else {
-        DAT_00681188 = 0x13;
-        DAT_00681194 = 9;
+        first_listed_component = 0x13;
+        listed_components = 9;
     }
-    if (DAT_006909da == 2) {
+    if (acquire_kind == 2) {
         LoadStringA(app_instance, 0x2431, &text_buffer, 0xff);
         title_2 = (int)&text_buffer;
         open_panel(title_2, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
@@ -85,10 +85,10 @@ void show_acquire_part_panel(void)
     add_panel_control(0, the_label, 0, 0, 2, 0x79, 1, 0, 0x5000);
     disable_control(panel_control_count - 1);
     this_count = 0;
-    for (; p < (int)(unsigned int)DAT_00681194; p = p + 1) {
-        if ((((DAT_00681188 != 0x13) || ((&DAT_0069f050)[page_choice_1 * 0xe78 + p] != 0)) &&
-            ((unsigned int)DAT_00681188 + p != 0x12)) && ((unsigned int)DAT_00681188 + p != 0x10)) {
-            add_panel_hotspot((unsigned int)DAT_00681188 + p, 0x10, this_count * 0x12 + 0x32, panel_width - 0x20,
+    for (; p < (int)(unsigned int)listed_components; p = p + 1) {
+        if ((((first_listed_component != 0x13) || ((&DAT_0069f050)[page_choice_1 * 0xe78 + p] != 0)) &&
+            ((unsigned int)first_listed_component + p != 0x12)) && ((unsigned int)first_listed_component + p != 0x10)) {
+            add_panel_hotspot((unsigned int)first_listed_component + p, 0x10, this_count * 0x12 + 0x32, panel_width - 0x20,
                 0x12);
             panel_controls[panel_control_count - 1].key = local_8[this_count];
             this_count = this_count + 1;

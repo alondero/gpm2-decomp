@@ -9,7 +9,7 @@
 extern char text_buffer;
 extern char title_buffer;
 extern int app_instance;
-extern short _DAT_00716256;
+extern short game_difficulty;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int draw_panel_title(int param_1);
 int draw_team_selection_row(int row, int redraw);
@@ -26,7 +26,7 @@ void draw_team_selection_panel(void)
     h = 0;
     draw_panel_title(0);
     frame_controls(2, 0xe, 1);
-    LoadStringA((&app_instance)[0], (int)_DAT_00716256 + 0x1cbb, &title_buffer, 0xff);
+    LoadStringA((&app_instance)[0], (int)game_difficulty + 0x1cbb, &title_buffer, 0xff);
     title = (int)&title_buffer;
     LoadStringA(app_instance, 0x1ac6, &text_buffer, 0xff);
     format_2 = (int)&text_buffer;

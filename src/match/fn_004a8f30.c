@@ -7,13 +7,11 @@
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned short qualifying_is_over;
-extern unsigned char DAT_0067db30;
+extern unsigned char shown_grid_slots;
 extern unsigned int common_button_pictures;
 extern unsigned int control_pictures;
 extern unsigned int main_window;
 extern unsigned int control_count;
-extern unsigned char DAT_00718c44;
-extern char s_dumgame_pcx_00718c38[];
 int no_key_action(void);
 int load_backdrop(char *name, unsigned int flags);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -36,9 +34,9 @@ void show_qualifying_times_page(int busy)
     if (network_mode != 0) {
         remove_system_menu();
     }
-    load_backdrop(s_dumgame_pcx_00718c38, 0x104);
+    load_backdrop("dumgame.pcx", 0x104);
     for (i = 0; i < 0x27; i = i + 1) {
-        *(unsigned int *)(&DAT_0067db30 + i * 4) = 0;
+        *(unsigned int *)(&shown_grid_slots + i * 4) = 0;
     }
     control_pictures = common_button_pictures;
     if ((network_mode != 0) && (network_player != 0)) {
@@ -47,7 +45,7 @@ void show_qualifying_times_page(int busy)
     else {
         open_page(draw_session_times_page, qualifying_times_page_action, no_key_action);
     }
-    add_control(2, &DAT_00718c44, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
+    add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
     if (busy != 0) {
         disable_control(control_count - 1);
         set_cursor((LPCSTR)0x7f02);

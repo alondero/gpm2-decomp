@@ -3,7 +3,7 @@
 
 extern int setup_is_for_testing;
 extern short page_context;
-extern int DAT_0066d1a4;
+extern int circuit_choice_from_setup;
 extern short season_tracks[];
 extern short race_index;
 void show_main_page();
@@ -28,7 +28,7 @@ void return_from_testing()
     pp = 1;
     goto dispatch;
 body:
-    if (DAT_0066d1a4 == 0) {
+    if (circuit_choice_from_setup == 0) {
         show_main_page();
     } else {
         page_context = 0;

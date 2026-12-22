@@ -15,7 +15,7 @@ extern int network_player;
 extern short focus_car;
 extern short leader_lap;
 extern char weather_now;
-extern char DAT_0064604f[];
+extern char lap_time_watchers[];
 extern char player_focus_cars[];
 extern char race_speed;
 extern short teams_to_run_count;
@@ -307,7 +307,7 @@ void run_race_action(int buffer)
             buffer += 4;
             other_car_6 = *(int *)(buffer);
             buffer += 4;
-            *(char *)(DAT_0064604f + local_9) = *(unsigned char *)(DAT_0064604f + local_9) | 1 << (char)other_car_6;
+            *(char *)(lap_time_watchers + local_9) = *(unsigned char *)(lap_time_watchers + local_9) | 1 << (char)other_car_6;
             if (local_9 == 0 && network_player == 0) {
                 send_lap_times();
             }
@@ -317,7 +317,7 @@ void run_race_action(int buffer)
             buffer += 4;
             other_car_6 = *(int *)(buffer);
             buffer += 4;
-            *(char *)(DAT_0064604f + local_9) = *(unsigned char *)(DAT_0064604f + local_9) & ~(1 << (char)other_car_6);
+            *(char *)(lap_time_watchers + local_9) = *(unsigned char *)(lap_time_watchers + local_9) & ~(1 << (char)other_car_6);
             if (local_9 == 0) {
                 cull_waiting_packets();
             }

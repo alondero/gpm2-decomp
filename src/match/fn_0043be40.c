@@ -8,7 +8,7 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern int DAT_006b7428;
+extern int marked_driver;
 extern int sponsor_order;
 extern int panel_y;
 extern char text_buffer;
@@ -16,7 +16,7 @@ extern int panel_x;
 extern int app_instance;
 extern int panel_width;
 extern int panel_flags;
-extern short _DAT_00716256;
+extern short game_difficulty;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
 int show_panel(unsigned char flags);
@@ -59,7 +59,7 @@ void show_team_selection_panel(void)
     for (s.local_10 = 0; s.local_10 < 0xd; s.local_10 = s.local_10 + 1) {
         (&sponsor_order)[s.local_10] = (unsigned int)s.entries[s.local_10].value;
     }
-    page_choice_1 = (&DAT_006b7428)[s.local_c[_DAT_00716256]];
+    page_choice_1 = (&marked_driver)[s.local_c[game_difficulty]];
     LoadStringA(app_instance, 0x1ac3, &text_buffer, 0xff);
     s.ff = (int)&text_buffer;
     open_panel(s.ff, 0x158, 0x186, 0, draw_team_selection_panel, team_selection_panel_action);

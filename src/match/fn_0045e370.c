@@ -6,18 +6,18 @@
 
 extern int unused_0;
 extern int unused_1;
-extern unsigned char DAT_00680410;
-extern char DAT_00680600[];
-extern char DAT_00680602[];
+extern unsigned char wind_tunnel_target_drop;
+extern char tunnel_points[];
+extern char tunnel_points_y[];
 extern char DAT_00680620[];
 extern char DAT_00680622[];
 extern int wind_tunnel_corner_speed;
 extern int wind_tunnel_straight_speed;
-extern unsigned short DAT_00681192;
-extern unsigned short DAT_006907de;
-extern char DAT_006909d9;
+extern unsigned short tunnel_last_point;
+extern unsigned short tunnel_point_count;
+extern char wind_tunnel_ticks;
 extern int wind_tunnel_state;
-extern unsigned short DAT_006909e4;
+extern unsigned short tunnel_point;
 extern int page_choice_2;
 extern short player_team;
 extern int glyph_index;
@@ -63,13 +63,13 @@ void wind_tunnel_step(void)
     }
     else {
         if (wind_tunnel_state == 1) {
-            if (straight_speeds[player_team][page_choice_2].speed[0] - DAT_00680410 > wind_tunnel_straight_speed) {
+            if (straight_speeds[player_team][page_choice_2].speed[0] - wind_tunnel_target_drop > wind_tunnel_straight_speed) {
                 wind_tunnel_straight_speed += 8;
             }
             else {
                 local_8 = 1;
             }
-            if (corner_speeds[player_team][page_choice_2].speed[0] - DAT_00680410 > wind_tunnel_corner_speed) {
+            if (corner_speeds[player_team][page_choice_2].speed[0] - wind_tunnel_target_drop > wind_tunnel_corner_speed) {
                 wind_tunnel_corner_speed += 7;
             }
             else {
@@ -83,7 +83,7 @@ void wind_tunnel_step(void)
         else {
             if (wind_tunnel_state == 2) {
                 if (rand() * 2 / 0x7fff == 1) {
-                    if (corner_speeds[player_team][page_choice_2].speed[0] - DAT_00680410 > wind_tunnel_corner_speed) {
+                    if (corner_speeds[player_team][page_choice_2].speed[0] - wind_tunnel_target_drop > wind_tunnel_corner_speed) {
                         wind_tunnel_corner_speed += rand() * 6 / 0x7fff;
                     }
                     else {
@@ -91,7 +91,7 @@ void wind_tunnel_step(void)
                     }
                 }
                 if (rand() * 2 / 0x7fff == 1) {
-                    if (straight_speeds[player_team][page_choice_2].speed[0] - DAT_00680410 > wind_tunnel_straight_speed) {
+                    if (straight_speeds[player_team][page_choice_2].speed[0] - wind_tunnel_target_drop > wind_tunnel_straight_speed) {
                         wind_tunnel_straight_speed += rand() * 6 / 0x7fff;
                     }
                     else {
@@ -110,9 +110,9 @@ void wind_tunnel_step(void)
     local_1 = 0;
     local_3 = 0;
     glyph_index = 0xb;
-    for (local_2 = DAT_006909e4; DAT_00681192 - 0x18 > local_2; local_2 += 0x18) {
-        left_2 = *(unsigned short *)(DAT_00680600 + local_2 * 4);
-        top_6 = *(unsigned short *)(DAT_00680602 + local_2 * 4);
+    for (local_2 = tunnel_point; tunnel_last_point - 0x18 > local_2; local_2 += 0x18) {
+        left_2 = *(unsigned short *)(tunnel_points + local_2 * 4);
+        top_6 = *(unsigned short *)(tunnel_points_y + local_2 * 4);
         this_right = *(unsigned short *)(DAT_00680620 + local_2 * 4);
         this_bottom = *(unsigned short *)(DAT_00680622 + local_2 * 4);
         i = (left_2 < this_right ? left_2 : this_right) < i ? (left_2 < this_right ? left_2 : this_right) : i;
@@ -124,9 +124,9 @@ void wind_tunnel_step(void)
         draw_line(left_2 + 3, top_6 - 5, this_right + 3, this_bottom - 5, 0xa);
     }
     show_area(0x1e, 0x8c, 0x258, 0xc8);
-    for (local_2 = DAT_006909e4; DAT_00681192 - 0x18 > local_2; local_2 += 0x18) {
-        left_2 = *(unsigned short *)(DAT_00680600 + local_2 * 4);
-        top_6 = *(unsigned short *)(DAT_00680602 + local_2 * 4);
+    for (local_2 = tunnel_point; tunnel_last_point - 0x18 > local_2; local_2 += 0x18) {
+        left_2 = *(unsigned short *)(tunnel_points + local_2 * 4);
+        top_6 = *(unsigned short *)(tunnel_points_y + local_2 * 4);
         this_right = *(unsigned short *)(DAT_00680620 + local_2 * 4);
         this_bottom = *(unsigned short *)(DAT_00680622 + local_2 * 4);
         i = left_2 < this_right ? left_2 : this_right;
@@ -135,9 +135,9 @@ void wind_tunnel_step(void)
         local_3 = ((&top_6)[0] > this_bottom ? (&top_6)[0] : this_bottom) + 5;
         restore_area(i, j, local_1 - i, local_3 - j);
     }
-    DAT_006909e4 = DAT_006909e4 + 8;
+    tunnel_point = tunnel_point + 8;
     if (wind_tunnel_state == 3) {
-        if (DAT_00681192 < DAT_006909e4) {
+        if (tunnel_last_point < tunnel_point) {
             stop_page_timer();
             wind_tunnel_state = 0;
             goto LAB_0045e8f1;
@@ -146,17 +146,17 @@ void wind_tunnel_step(void)
         ;
     }
     else {
-        if (DAT_006907de > DAT_00681192) {
-            DAT_00681192 = DAT_00681192 + 8;
+        if (tunnel_point_count > tunnel_last_point) {
+            tunnel_last_point = tunnel_last_point + 8;
         }
-        if (DAT_006909e4 >= 0x18) {
-            DAT_006909e4 = 0;
+        if (tunnel_point >= 0x18) {
+            tunnel_point = 0;
         }
     }
-    if ((unsigned char)DAT_006909d9 < 0x32 || wind_tunnel_state == 3) {
+    if ((unsigned char)wind_tunnel_ticks < 0x32 || wind_tunnel_state == 3) {
         draw_wind_tunnel_speeds(1);
-        local_4 = DAT_006909d9;
-        DAT_006909d9++;
+        local_4 = wind_tunnel_ticks;
+        wind_tunnel_ticks++;
         if (local_4 >= 0x31) {
             wind_tunnel_state = 4;
         }

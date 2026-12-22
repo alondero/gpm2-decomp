@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d1e0.
 
+extern char window_title_prefix[];
 extern int session_details;
 extern char link_choice[];
 extern char network_player;
-extern int DAT_0069c8b4;
+extern int link_teams_dialog_handle;
 extern int main_window;
 extern int run_timer();
 extern int show_career_options_page();
@@ -39,7 +40,7 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
     switch ((unsigned int)param_2) {
     case 0x110:
         centre_window(handle, main_window);
-        DAT_0069c8b4 = handle;
+        link_teams_dialog_handle = handle;
         _f.local_14 = GetDlgItem(handle, 0x3f5);
         list_link_teams(_f.local_14);
         _f.local_14 = GetDlgItem(handle, 0x3f7);
@@ -47,7 +48,7 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
         if (_f.local_8 >= 0) {
             SetWindowTextA(_f.local_14, *(int *)(session_details + 0x30));
         }
-        _f.length = strlen("GPM2 - ");
+        _f.length = strlen(window_title_prefix);
         strcpy((int)(link_choice + 0xfc), *(int *)(session_details + 0x30) + _f.length);
         return 1;
     case 0x113:
@@ -67,7 +68,7 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
             }
             return 1;
         case 0x3f2:
-            DAT_0069c8b4 = 0;
+            link_teams_dialog_handle = 0;
             EndDialog(handle, 0);
             close_direct_play_session();
             stop_link_play();
@@ -75,7 +76,7 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
             break;
         }
     case 0x10:
-        DAT_0069c8b4 = 0;
+        link_teams_dialog_handle = 0;
         EndDialog(handle, 1);
         break;
     }

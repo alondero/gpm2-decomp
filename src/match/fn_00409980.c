@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00409980.
 
-extern char DAT_006ba800[];
+extern char mixed_picture[];
 extern char shading[];
 extern int draw_picture();
 // Unused: the compiler orders the factors of a long product by where it has stored them, which these shift.
@@ -34,7 +34,7 @@ void FUN_00409980(int picture, int x, int y, int width, int height, int param_6,
     int local_12;
 
     local_12 = param_6;
-    local_8 = (int)DAT_006ba800;
+    local_8 = (int)mixed_picture;
     local_44 = 0;
     local_10 = 0;
     local_6 = 0x100;
@@ -62,5 +62,5 @@ void FUN_00409980(int picture, int x, int y, int width, int height, int param_6,
             local_8++;
         }
     }
-    draw_picture(0, x, y, width, height, (int)DAT_006ba800);
+    draw_picture(0, x, y, width, height, (int)mixed_picture);
 }

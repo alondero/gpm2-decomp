@@ -8,9 +8,6 @@ extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
 extern unsigned int graphics_buffer;
 extern unsigned char letter_font;
-extern char s_general_edy_0071a814[];
-extern char s_handfont_edy_0071a804[];
-extern char s_resulcar_edy_0071a820[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_mail_list_page(void);
 int show_diary_page(void);
@@ -20,9 +17,9 @@ int show_personnel_summary_page(void);
 void open_office_page(unsigned int icon)
 {
     control_pictures = page_button_pictures;
-    load_file(s_handfont_edy_0071a804, &letter_font, 0xe000);
-    load_file(s_general_edy_0071a814, control_pictures, 0xb9a0);
-    load_file(s_resulcar_edy_0071a820, graphics_buffer, 0xd4f8);
+    load_file("handfont.edy", &letter_font, 0xe000);
+    load_file("general.edy", control_pictures, 0xb9a0);
+    load_file("resulcar.edy", graphics_buffer, 0xd4f8);
     switch(icon) {
     case 0:
         show_personnel_summary_page();

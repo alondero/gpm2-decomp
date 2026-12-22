@@ -13,8 +13,6 @@ extern int page_choice_1;
 extern int control_pictures;
 extern short player_team;
 extern int page_button_pictures;
-extern char DAT_0071b2d4;
-extern char s_okadvice_edy_0071b2c4[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int ignore_key(void);
@@ -48,14 +46,14 @@ void show_security_contract_page(void)
         teams[page_choice_1].security_adviser = 5;
     }
     control_pictures = page_button_pictures;
-    load_file(s_okadvice_edy_0071b2c4, control_pictures, 0x2940);
+    load_file("okadvice.edy", control_pictures, 0x2940);
     if (page_context == 10) {
         open_page(draw_security_contract_page, security_contract_page_action, no_key_action);
     }
     else {
         open_page(draw_security_contract_page, security_contract_page_action, ignore_key);
     }
-    add_control(0, &DAT_0071b2d4, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (i = 0; i < 5; i = i + 1) {
         this_y = this_y + 0x26;
         add_control(abStack_24[i * 6], security_firms[(unsigned int)abStack_24[i * 6]].name, 0x1b

@@ -3,11 +3,11 @@
 
 extern int main_window;
 extern int DAT_005caf50;
-extern int DAT_0061b238;
+extern int wave_device;
 int __stdcall waveOutOpen(int, int, int, int, int, int);
 
 void FUN_004b2d90()
 {
-    waveOutOpen(&DAT_0061b238, 0, &DAT_005caf50, main_window, 0, 0x10000);
+    waveOutOpen(&wave_device, 0, &DAT_005caf50, main_window, 0, 0x10000);
     return;
 }

@@ -3,14 +3,14 @@
 
 extern char last_grand_prix[];
 extern char latest_news[];
-extern char DAT_005b7980[];
+extern char news_page_stories[];
 extern char race_news[];
 extern char DAT_005bb150[];
 extern char DAT_005beb90[];
 extern char mail_count[];
 extern char car_incident[];
 extern char DAT_006514e0[];
-extern char DAT_00661110[];
+extern char driver_incidents[];
 extern char DAT_00662c80[];
 extern char DAT_0066d110[];
 extern char DAT_0066d3c0[];
@@ -33,7 +33,7 @@ extern char player_team[];
 extern char DAT_006dfa30[];
 extern char DAT_006e8b10[];
 extern char DAT_00716118[];
-extern char DAT_0071ac6c[];
+extern char shown_news_count[];
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 
 int FUN_004b00d0(int file)
@@ -99,10 +99,10 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)DAT_005beb90, 0x954c) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0071ac6c, 1) == -1) {
+    if (_lwrite(file, (int)shown_news_count, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_005b7980, 0x69) == -1) {
+    if (_lwrite(file, (int)news_page_stories, 0x69) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_006e8b10, 0xb4) == -1) {
@@ -141,7 +141,7 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)DAT_0069cbb0, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00661110, 0x27) == -1) {
+    if (_lwrite(file, (int)driver_incidents, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)session_type, 1) == -1) {

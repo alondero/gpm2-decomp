@@ -7,15 +7,15 @@ extern int network_player;
 extern int network_players;
 extern char team_names[];
 extern int main_window;
-extern int DAT_0071b950;
-extern int DAT_0071b954;
-extern int DAT_0071b958;
-extern int DAT_0071b95c;
-extern int DAT_0071b960;
-extern int DAT_0071b964;
-extern int DAT_0071b968;
+extern int chat_key;
+extern int chat_key_is_on;
+extern int chat_to_top_on_message;
+extern int chat_ping_on_message;
+extern int chat_centre_on_message;
+extern int chat_to_back_after_sending;
+extern int chat_ping_after_sending;
 extern int DAT_0071b96c;
-extern unsigned char DAT_0071b970;
+extern unsigned char chat_targets;
 extern int centre_window();
 __declspec(dllimport) int __stdcall CheckDlgButton(int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
@@ -62,7 +62,7 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
                 CheckDlgButton(handle, _f.team + 0x405, 2);
             }
             else {
-                if ((1 << _f.team & DAT_0071b970) != 0) {
+                if ((1 << _f.team & chat_targets) != 0) {
                     CheckDlgButton(handle, _f.team + 0x405, 1);
                 }
                 else {
@@ -73,19 +73,19 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
                 SetWindowTextA(GetDlgItem(handle, _f.team + 0x405), (int)(team_names + teams[_f.team].name * 0x14));
             }
         }
-        if (DAT_0071b958 != 0) {
+        if (chat_to_top_on_message != 0) {
             CheckDlgButton(handle, 0x3f3, 1);
         }
-        if (DAT_0071b95c != 0) {
+        if (chat_ping_on_message != 0) {
             CheckDlgButton(handle, 0x409, 1);
         }
-        if (DAT_0071b960 != 0) {
+        if (chat_centre_on_message != 0) {
             CheckDlgButton(handle, 0x3f4, 1);
         }
-        if (DAT_0071b968 != 0) {
+        if (chat_ping_after_sending != 0) {
             CheckDlgButton(handle, 0x3f5, 1);
         }
-        if (DAT_0071b964 != 0) {
+        if (chat_to_back_after_sending != 0) {
             CheckDlgButton(handle, 0x40a, 1);
         }
         if (DAT_0071b96c != 0) {
@@ -94,8 +94,8 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
         for (_f.team = 0; _f.team < 9; _f.team++) {
             CheckDlgButton(handle, *(int *)((char *)&_f.local_2c + _f.team * 4), 0);
         }
-        if (DAT_0071b954 != 0) {
-            CheckDlgButton(handle, *(int *)((char *)(((char *)&_f - 0x1cc)) + DAT_0071b950 * 4), 1);
+        if (chat_key_is_on != 0) {
+            CheckDlgButton(handle, *(int *)((char *)(((char *)&_f - 0x1cc)) + chat_key * 4), 1);
         }
         else {
             CheckDlgButton(handle, 0x3f6, 1);
@@ -126,36 +126,36 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
                     _f.local_8 = (unsigned char)_f.local_8 | 1 << _f.team;
                 }
             }
-            DAT_0071b970 = _f.local_8;
+            chat_targets = _f.local_8;
             if (IsDlgButtonChecked(handle, 0x3f3) != 0) {
-                DAT_0071b958 = 1;
+                chat_to_top_on_message = 1;
             }
             else {
-                DAT_0071b958 = 0;
+                chat_to_top_on_message = 0;
             }
             if (IsDlgButtonChecked(handle, 0x409) != 0) {
-                DAT_0071b95c = 1;
+                chat_ping_on_message = 1;
             }
             else {
-                DAT_0071b95c = 0;
+                chat_ping_on_message = 0;
             }
             if (IsDlgButtonChecked(handle, 0x3f4) != 0) {
-                DAT_0071b960 = 1;
+                chat_centre_on_message = 1;
             }
             else {
-                DAT_0071b960 = 0;
+                chat_centre_on_message = 0;
             }
             if (IsDlgButtonChecked(handle, 0x3f5) != 0) {
-                DAT_0071b968 = 1;
+                chat_ping_after_sending = 1;
             }
             else {
-                DAT_0071b968 = 0;
+                chat_ping_after_sending = 0;
             }
             if (IsDlgButtonChecked(handle, 0x40a) != 0) {
-                DAT_0071b964 = 1;
+                chat_to_back_after_sending = 1;
             }
             else {
-                DAT_0071b964 = 0;
+                chat_to_back_after_sending = 0;
             }
             if (IsDlgButtonChecked(handle, 0x3f8) != 0) {
                 DAT_0071b96c = 1;
@@ -163,14 +163,14 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
             else {
                 DAT_0071b96c = 0;
             }
-            DAT_0071b954 = 1;
+            chat_key_is_on = 1;
             for (_f.team = 0; _f.team < 9; _f.team++) {
                 if (IsDlgButtonChecked(handle, *(int *)((char *)&_f.local_2c + _f.team * 4)) != 0) {
                     if (_f.team == 8) {
-                        DAT_0071b954 = 0;
+                        chat_key_is_on = 0;
                     }
                     else {
-                        DAT_0071b950 = _f.team + 0x74;
+                        chat_key = _f.team + 0x74;
                     }
                     break;
                 }

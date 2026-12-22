@@ -6,8 +6,6 @@
 
 extern short page_context;
 extern int graphics_buffer;
-extern char DAT_0071b08c;
-extern char s_resulcar_edy_0071b07c[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -19,9 +17,9 @@ int draw_constructors_championship_page(void);
 
 void show_constructors_championship_page(void)
 {
-    load_file(s_resulcar_edy_0071b07c, graphics_buffer, 0xd4f8);
+    load_file("resulcar.edy", graphics_buffer, 0xd4f8);
     open_page(draw_constructors_championship_page, championship_page_action, no_key_action);
-    add_control(2, &DAT_0071b08c, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     if (page_context != 10) {
         add_icon_bar();
     }

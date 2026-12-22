@@ -10,7 +10,6 @@ extern char text_colour;
 extern int page_subject;
 extern int page_button_pictures;
 extern char staff_kind;
-extern char s_persbutt_edy_00715ca8[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int load_team_drivers_page(void);
 int show_injured_drivers_page(void);
@@ -20,7 +19,7 @@ void open_personnel_page(unsigned int icon)
 {
     text_colour = 0xb;
     control_pictures = page_button_pictures;
-    load_file(s_persbutt_edy_00715ca8, control_pictures, 0x6720);
+    load_file("persbutt.edy", control_pictures, 0x6720);
     switch(icon) {
     case 0:
         staff_kind = 4;

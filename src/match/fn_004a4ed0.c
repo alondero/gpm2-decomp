@@ -5,7 +5,6 @@
 
 extern unsigned int network_player;
 extern unsigned int network_mode;
-extern unsigned char DAT_00718b24;
 int no_key_action(void);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -42,7 +41,7 @@ void show_banned_teams_page(void)
         if ((network_mode != 0) && (network_player != 0)) {
         }
         else {
-            add_control(0, &DAT_00718b24, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
+            add_control(0, "", 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
         }
         show_page(0);
     }

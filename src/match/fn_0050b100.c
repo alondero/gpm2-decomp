@@ -15,20 +15,18 @@ extern int session_over_ticks;
 extern short ticks_between_cars;
 extern short ticks_to_next_car;
 extern short qualifying_is_over;
-extern int DAT_006610fc;
-extern char DAT_0066d268;
+extern int start_lights_lit;
+extern char car_setup_kept;
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern short DAT_0067db28;
+extern short kept_ticks_between_cars;
 extern unsigned char stages_to_play;
 extern int control_pictures;
 extern int page_button_pictures;
 extern int main_window;
 extern int graphics_buffer;
 extern int control_count;
-extern char DAT_0071bea4[];
-extern char DAT_0071bebc[];
 struct block_12 { char bytes[12]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -61,7 +59,7 @@ void show_start_lights_page(void)
 
     race_view_on = 1;
     session_over_ticks = 0;
-    ticks_between_cars = DAT_0067db28;
+    ticks_between_cars = kept_ticks_between_cars;
     ticks_to_next_car = ticks_between_cars;
     prepare_session();
     for (car_2 = 0; car_2 < 0x27; car_2++) {
@@ -70,7 +68,7 @@ void show_start_lights_page(void)
         }
     }
     if ((stages_to_play >> session_type - 1 & 1) != 0) {
-        *(struct block_12 *)other_name = *(struct block_12 *)DAT_0071bea4;
+        *(struct block_12 *)other_name = *(struct block_12 *)"pgmfont.edy";
         memset(the_buffer, 0, 8);
         load_file((int)other_name, graphics_buffer, 0x2e40);
         load_file("stlites.edy", graphics_buffer + 0x4e20, 0x1a40);
@@ -89,14 +87,14 @@ void show_start_lights_page(void)
             remove_system_menu();
         }
         open_page((int)draw_start_lights_page, (int)start_lights_page_action, (int)no_key_action);
-        add_control(0, (int)DAT_0071bebc, 0x23a, 0x199, 0, 0x400d, 0, 7, 0);
+        add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 7, 0);
         if (network_mode != 0 && network_player != 0) {
             disable_control(control_count - 1);
         }
         show_page(0);
         store_window(0, main_window);
         if (session_type == 5) {
-            DAT_006610fc = 0;
+            start_lights_lit = 0;
             start_page_timer((int)light_next_start_light, 2);
         }
     }
@@ -120,7 +118,7 @@ void show_start_lights_page(void)
                     take_grid_positions();
                     if (((unsigned int)stages_to_play >> 4 & 1) != 0 || ((unsigned int)stages_to_play >> 3 & 1) != 0) {
                         show_race_order_page();
-                        DAT_0066d268 = 1;
+                        car_setup_kept = 1;
                     }
                     else {
                         begin_session(0);

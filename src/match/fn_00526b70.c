@@ -4,13 +4,12 @@
 #include "car.h"
 #include "team.h"
 
-extern char DAT_00645fe6;
-extern short DAT_00646048;
+extern char focus_choices;
+extern short focus_choice;
 extern char team_names;
 extern int panel_y;
 extern char text_colour;
 extern int panel_x;
-extern char DAT_0071c4f0;
 int draw_panel_text();
 unsigned char * driver_name(int driver);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -26,7 +25,7 @@ void draw_focus_car_row(int row, int redraw)
     char the_text[8];
     int i;
 
-    this_carid = (int)*(short *)(&DAT_00645fe6 + row * 2);
+    this_carid = (int)*(short *)(&focus_choices + row * 2);
     if (row >= 0xd) {
         i = 0xf0;
     }
@@ -40,8 +39,8 @@ void draw_focus_car_row(int row, int redraw)
         columnbase_7 = row << 4;
     }
     j = columnbase_7 + 0x24;
-    sprintf(the_text, &DAT_0071c4f0, car_number(this_carid));
-    if (DAT_00646048 == row) {
+    sprintf(the_text, "%d", car_number(this_carid));
+    if (focus_choice == row) {
         text_colour = 'd';
         shade_a = (int)(char)text_colour;
     }

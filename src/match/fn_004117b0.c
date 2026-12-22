@@ -13,7 +13,6 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-extern char s_dumgame_pcx_00715c18[];
 int no_key_action(void);
 int palette_is_black(void);
 int leave_link_game(int param_1);
@@ -49,7 +48,7 @@ void confirm_restart(void)
             reset_game_data();
             show_career_options_page();
             if (iVar1 != 0) {
-                load_backdrop(s_dumgame_pcx_00715c18, 0x104);
+                load_backdrop("dumgame.pcx", 0x104);
             }
         }
     }

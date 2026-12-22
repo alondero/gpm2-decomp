@@ -14,12 +14,8 @@ extern int page_choice_1;
 extern short race_index;
 extern char text_colour;
 extern short current_year;
-extern char DAT_00716260;
-extern char DAT_00716278;
-extern char s_news__s_0071afa8[];
-extern char s_news__s_0071afb0[];
-extern char s_news__s_0071afb8[];
-extern char s_news_df_d_pcx_0071af98[];
+extern char race_days;
+extern char race_months;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int draw_number(int number, int x, int y, int font);
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -47,24 +43,24 @@ void draw_news_page(void)
             if (0x4e < this_text->subject) {
                 this_text->subject = 0;
             }
-            sprintf(this_name, s_news_df_d_pcx_0071af98, helmet_number((int)this_text->subject));
+            sprintf(this_name, "news\\df%d.pcx", helmet_number((int)this_text->subject));
             if (load_file(this_name, buffer_4, 1) == 0) {
-                sprintf(this_name, s_news__s_0071afa8, this_text->picture);
+                sprintf(this_name, "news\\%s", this_text->picture);
             }
         }
         else {
-            sprintf(this_name, s_news__s_0071afb0, this_text->picture);
+            sprintf(this_name, "news\\%s", this_text->picture);
         }
         load_page_picture(this_name, 0x168, 0x41, 0x100, 0x15e, 0x37);
     }
     else {
         draw_page_background(0x36);
         draw_wrapped_text(this_text, 0x141, 0x10e, 10, 10, 0x24e);
-        sprintf(this_name, s_news__s_0071afb8, this_text->picture);
+        sprintf(this_name, "news\\%s", this_text->picture);
         load_page_picture(this_name, 0x1a, 0x40, 0x24e, 200, 0x27);
     }
-    day = (unsigned char)(&DAT_00716260)[race_index] - 3;
-    month = (unsigned int)(unsigned char)(&DAT_00716278)[race_index];
+    day = (unsigned char)(&race_days)[race_index] - 3;
+    month = (unsigned int)(unsigned char)(&race_months)[race_index];
     if (day < 0) {
         day = day + 0x1f;
         month = month - 1;

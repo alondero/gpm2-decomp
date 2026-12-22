@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "car.h"
 
-extern int DAT_0054e130;
+extern int orders_before;
 extern short focus_car;
 extern short page_context;
 extern unsigned char session_type;
@@ -14,7 +14,6 @@ extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int panel_control_count;
-extern char DAT_0071c2d8;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_buttons(unsigned char buttons);
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
@@ -64,7 +63,7 @@ void show_driver_orders_panel(void)
         show_message(main_window, the_error_text, error_title_n, 0);
     }
     else {
-        DAT_0054e130 = (unsigned int)cars[focus_car].orders;
+        orders_before = (unsigned int)cars[focus_car].orders;
         stop_race_clock();
         disable_race_menus();
         hide_race_windows();
@@ -72,7 +71,7 @@ void show_driver_orders_panel(void)
         the_fmt0 = &text_buffer;
         open_panel(the_fmt0, 0x1e0, 0x140, 0, draw_driver_orders_panel, driver_orders_panel_action);
         add_panel_buttons(1);
-        add_panel_control(0, &DAT_0071c2d8, 0x1a8, 0xf6, 1, 0x70, 0,
+        add_panel_control(0, "", 0x1a8, 0xf6, 1, 0x70, 0,
             ((((unsigned int)cars[focus_car].flags) & 0x200) < 1 ? 2 : 0) + 0xb,
             0x8000);
         LoadStringA(app_instance, 0x2342, &text_buffer, 0xff);

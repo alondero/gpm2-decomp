@@ -5,18 +5,15 @@ extern int network_mode;
 extern short page_context;
 extern short race_index;
 extern char main_button_x;
-extern short DAT_006b4724;
+extern short main_icon_bar_x;
 extern char main_button_y;
-extern short DAT_006b4740;
+extern short main_icon_bar_y;
 extern char DAT_006b9550;
 extern unsigned char DAT_006ba645;
 extern char secret_letters_typed;
-extern int DAT_006be73c;
+extern int main_button_pictures;
 extern int control_pictures;
-extern char DAT_00715428;
-extern char DAT_0071542c;
-extern char DAT_00715430;
-extern unsigned char DAT_00716fc0;
+extern unsigned char toolbar_menu_lines;
 extern int control_count;
 int save_or_restore_area(int x, int y, int width, int height, unsigned char flags);
 int draw_main_page();
@@ -37,7 +34,7 @@ void show_main_page(void)
     int i;
 
     i = 0;
-    control_pictures = DAT_006be73c;
+    control_pictures = main_button_pictures;
     save_or_restore_area(0, 0, 0, 0, 4);
     if (network_mode != 0) {
         load_icon_bar();
@@ -49,30 +46,30 @@ void show_main_page(void)
     page_context = 0;
     open_page((void *)draw_main_page, (void *)main_page_action, (void *)main_page_key);
     for (; i < 9; i = i + 1) {
-        if ((unsigned char)(&DAT_00716fc0)[i] > 1) {
+        if ((unsigned char)(&toolbar_menu_lines)[i] > 1) {
             FUN_0044e780(i, (int)*(short *)(&main_button_x + i * 2),
                 (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, i + 0x31);
         }
         else {
-            add_control(0, &DAT_00715428, (int)*(short *)(&main_button_x + i * 2),
+            add_control(0, "", (int)*(short *)(&main_button_x + i * 2),
                 (int)*(short *)(&main_button_y + i * 2), 0, i + 0x31, 0, i * 2 + 1, 0
                 );
         }
     }
     i = 9;
-    if (1 < (unsigned char)(&DAT_00716fc0)[i]) {
+    if (1 < (unsigned char)(&toolbar_menu_lines)[i]) {
         FUN_0044e780(0xfffffffe, (int)*(short *)(&main_button_x + i * 2),
             (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, 0x3d);
     }
     i = 10;
-    if (1 < (unsigned char)(&DAT_00716fc0)[i]) {
+    if (1 < (unsigned char)(&toolbar_menu_lines)[i]) {
         FUN_0044e780(0xfffffffd, (int)*(short *)(&main_button_x + i * 2),
             (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, 0x2d);
     }
     else {
-        add_control(0, &DAT_0071542c, (int)DAT_006b4724, (int)DAT_006b4740, 0, 0x2d, 0, 0xfffffffb, 0);
+        add_control(0, "", (int)main_icon_bar_x, (int)main_icon_bar_y, 0, 0x2d, 0, 0xfffffffb, 0);
     }
-    add_control(0, &DAT_00715430, 10, 0x154, 0, 0x20, 0, 0xffffffff, 0);
+    add_control(0, "", 10, 0x154, 0, 0x20, 0, 0xffffffff, 0);
     if (network_mode != 0) {
         disable_control(control_count - 1);
     }

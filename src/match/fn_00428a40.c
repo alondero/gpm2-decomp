@@ -8,7 +8,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned int DAT_0069c920;
+extern unsigned int contract_person_name;
 extern int page_choice_1;
 extern int page_choice_3;
 extern char team_names;
@@ -23,8 +23,6 @@ extern int page_subject;
 extern int panel_x;
 extern char staff_kind;
 extern int app_instance;
-extern char DAT_00715f3c;
-extern char DAT_00715f40;
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
 int contract_length_is_allowed(int driver);
@@ -79,10 +77,10 @@ void draw_signing_panel(void)
                 draw_text(slot1_3, g, i, 0);
             }
             if (asking_price != 0) {
-                trim_name(DAT_0069c920, the_trimmed);
+                trim_name(contract_person_name, the_trimmed);
                 LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
                 slot2_3 = &text_buffer;
-                sprintf(this_text, slot2_3, prefixed_money_text(&DAT_00715f3c, asking_price), the_trimmed);
+                sprintf(this_text, slot2_3, prefixed_money_text("", asking_price), the_trimmed);
                 i = i + 0x10;
                 draw_text(this_text, g, i, 0);
                 i = i + 0x10;
@@ -136,7 +134,7 @@ void draw_signing_panel(void)
             if (asking_price != 0) {
                 LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
                 slot8_3 = &text_buffer;
-                sprintf(this_text, slot8_3, prefixed_money_text(&DAT_00715f40, asking_price), DAT_0069c920);
+                sprintf(this_text, slot8_3, prefixed_money_text("", asking_price), contract_person_name);
                 draw_text(this_text, g, i, 0);
                 i = i + 0x20;
             }

@@ -12,9 +12,9 @@ extern unsigned int movie_dc;
 extern int movie_script;
 extern int DAT_005b04a4[];
 extern int movie_frame;
-extern int DAT_005b04b8;
-extern char DAT_005b04bc;
-extern int DAT_005b04c4;
+extern int movie_screen_x;
+extern char movie_flags;
+extern int movie_screen_y;
 extern int movie_width;
 extern int movie_script_frame;
 extern int movie_height;
@@ -51,18 +51,18 @@ int next_movie_frame(void)
                 }
                 free_movie_frame(frame_2);
             }
-            if (((DAT_005b04bc & 0x10) == 0x10) == 0) {
+            if (((movie_flags & 0x10) == 0x10) == 0) {
             }
-            if ((DAT_005b04bc & 1) == 1) {
-                WinGStretchBlt(window_dc, DAT_005b04b8, DAT_005b04c4, movie_width * 2, movie_height * 2,
+            if ((movie_flags & 1) == 1) {
+                WinGStretchBlt(window_dc, movie_screen_x, movie_screen_y, movie_width * 2, movie_height * 2,
                     movie_dc, 0, 0, movie_width, movie_height);
             }
             else {
-                if ((DAT_005b04bc & 2) == 2) {
+                if ((movie_flags & 2) == 2) {
                     WinGStretchBlt(window_dc, 0, 0, 0x280, 0x1cc, movie_dc, 0, 0, movie_width, movie_height);
                 }
                 else {
-                    WinGBitBlt(window_dc, DAT_005b04b8, DAT_005b04c4, movie_width, movie_height, movie_dc, 0, 0);
+                    WinGBitBlt(window_dc, movie_screen_x, movie_screen_y, movie_width, movie_height, movie_dc, 0, 0);
                 }
             }
             local_4 = movie_frame;

@@ -3,7 +3,7 @@
 
 extern int main_picture_file;
 extern int memory_dc;
-extern int DAT_00715054;
+extern int shutting_down;
 int save_file();
 int stop_page_timer();
 int resume_page_timer();
@@ -31,7 +31,7 @@ void shut_down(void)
     if (memory_dc != 0) {
         free_memory_dc(memory_dc);
     }
-    if (DAT_00715054 != 0) {
+    if (shutting_down != 0) {
         switch_system_colours(0);
     }
     free_buffers();

@@ -12,7 +12,6 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_00717810;
 int draw_text();
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int text_width(int text, unsigned int font);
@@ -55,7 +54,7 @@ void draw_department_bar(int department, int x, int y, int redraw, int label)
     }
     else {
         draw_bar(x + 2, y + 1, 0x50, 0x10, 100, 100, 4);
-        draw_centred_text(&DAT_00717810, x + 0x2d, y + 3, 0);
+        draw_centred_text("???", x + 0x2d, y + 3, 0);
     }
     if (redraw != 0) {
         show_area(x, y, 0x55, 0x21);

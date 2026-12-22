@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x0047e0e0.
 
 extern int page_button_pictures;
-extern unsigned short DAT_00718494;
-extern char DAT_00718498;
-extern char DAT_007184a0;
+extern unsigned short walking_figure_x;
+extern char walking_figure_state;
+extern char walking_figure_picture;
 extern int draw_picture();
 extern int show_area();
 extern int restore_area();
@@ -72,45 +72,45 @@ void FUN_0047e0e0(void)
     _f.local_3 = 1;
     _f.local_2 = 0;
     _f.local_1 = 0xff;
-    restore_area(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
-    draw_picture((unsigned char)DAT_007184a0, DAT_00718494, 0x1a0, 0x18, 0x18, page_button_pictures + 0x6720);
-    show_area(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
-    switch (DAT_00718498) {
+    restore_area(walking_figure_x - 4, 0x1a0, 0x20, 0x18);
+    draw_picture((unsigned char)walking_figure_picture, walking_figure_x, 0x1a0, 0x18, 0x18, page_button_pictures + 0x6720);
+    show_area(walking_figure_x - 4, 0x1a0, 0x20, 0x18);
+    switch (walking_figure_state) {
     case 0:
-        DAT_00718494 = DAT_00718494 + 3;
-        if (DAT_00718494 >= 0x1da) {
-            DAT_00718498 = 1;
+        walking_figure_x = walking_figure_x + 3;
+        if (walking_figure_x >= 0x1da) {
+            walking_figure_state = 1;
         }
-        _f.local_1c = DAT_007184a0;
-        DAT_007184a0++;
+        _f.local_1c = walking_figure_picture;
+        walking_figure_picture++;
         if (_f.local_1c == 5) {
-            DAT_007184a0 = 0;
+            walking_figure_picture = 0;
         }
         return;
     case 1:
-        _f.local_20 = DAT_007184a0;
-        DAT_007184a0++;
+        _f.local_20 = walking_figure_picture;
+        walking_figure_picture++;
         if (_f.local_20 == 0xc) {
-            DAT_00718498 = 2;
+            walking_figure_state = 2;
         }
         return;
     case 2:
-        DAT_00718494 = DAT_00718494 - 3;
-        if (DAT_00718494 <= 0x127) {
-            DAT_00718498 = 3;
+        walking_figure_x = walking_figure_x - 3;
+        if (walking_figure_x <= 0x127) {
+            walking_figure_state = 3;
         }
-        _f.local_24 = DAT_007184a0;
-        DAT_007184a0++;
+        _f.local_24 = walking_figure_picture;
+        walking_figure_picture++;
         if (_f.local_24 == 0x11) {
-            DAT_007184a0 = 0xd;
+            walking_figure_picture = 0xd;
         }
         return;
     case 3:
-        _f.local_28 = DAT_007184a0;
-        DAT_007184a0++;
+        _f.local_28 = walking_figure_picture;
+        walking_figure_picture++;
         if (_f.local_28 == 0x18) {
-            DAT_00718498 = 0;
-            DAT_007184a0 = 0;
+            walking_figure_state = 0;
+            walking_figure_picture = 0;
         }
         return;
     }

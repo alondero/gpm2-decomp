@@ -2,7 +2,6 @@
 // Oracle function at virtual address 0x004e0b10.
 
 extern unsigned char advice_number;
-extern char DAT_0071a97c[];
 extern int draw_text_file();
 extern int strcpy();
 
@@ -50,7 +49,7 @@ void draw_advice_panel(void)
         return;
     case 0x26:
     case 0x27:
-        draw_text_file((int)DAT_0071a97c, x, y, 0, 0xdc);
+        draw_text_file("", x, y, 0, 0xdc);
         return;
     case 0x15:
         draw_text_file("BANK.TXT", x, y, 0, 0xdc);

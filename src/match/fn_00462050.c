@@ -8,7 +8,6 @@ extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern char DAT_00717aa0[];
 extern int draw_text();
 extern int draw_centred_text();
 extern int show_area();
@@ -40,7 +39,7 @@ void draw_manufacturing_row(int row, int redraw)
     restore_area(i + 0x96, y, 0x28, 0x10);
     draw_bar(i, y, 0x64, 0xf, the_value, 0x64, 4);
     text_colour = 0xb;
-    sprintf((int)text_2, (int)DAT_00717aa0, the_value);
+    sprintf((int)text_2, "%d %%", the_value);
     draw_text((int)text_2, i + 0x96, y, 0);
     if (((unsigned char (*)[3704])(DAT_0069eb6d + row + page_choice_1))[player_team][0] >= 0xa) {
         text_colour = 0xb;

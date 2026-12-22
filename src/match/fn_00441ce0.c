@@ -12,7 +12,7 @@ extern int panel_x;
 extern int app_instance;
 extern int panel_width;
 extern int panel_flags;
-extern int _DAT_0069c8c8;
+extern int chosen_engine;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_area(unsigned int value, unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
 int show_panel(unsigned char flags);
@@ -38,6 +38,6 @@ void show_choose_engine_panel(void)
         add_panel_area(value_2, panel_x + 0x12, value_2 * 0x12 + 0x4e,
             (&panel_x)[0] + panel_width - 0x12, value_2 * 0x12 + 0x5f);
     }
-    _DAT_0069c8c8 = (unsigned int)teams[page_choice_1].engine;
+    chosen_engine = (unsigned int)teams[page_choice_1].engine;
     show_panel(0);
 }

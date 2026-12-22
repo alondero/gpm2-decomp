@@ -4,11 +4,11 @@
 #include "result.h"
 #include "car.h"
 
-extern short DAT_00651b78;
+extern short pit_board_minutes;
 extern char DAT_0066d110[];
 extern short car_count;
-extern short DAT_0066d26c;
-extern short DAT_0066d408;
+extern short pit_board_seconds;
+extern short pit_board_fraction;
 extern unsigned char session_type;
 extern int page_choice_1;
 extern char text_buffer[];
@@ -47,9 +47,9 @@ void draw_pit_board_panel(void)
     other_car_7 = 0;
     car_4 = -1;
     car_3 = -1;
-    DAT_00651b78 = last_lap_times[page_choice_1].minutes;
-    DAT_0066d26c = last_lap_times[page_choice_1].seconds;
-    DAT_0066d408 = last_lap_times[page_choice_1].fraction;
+    pit_board_minutes = last_lap_times[page_choice_1].minutes;
+    pit_board_seconds = last_lap_times[page_choice_1].seconds;
+    pit_board_fraction = last_lap_times[page_choice_1].fraction;
     load_backdrop("pitboard.pcx", 0x34);
     text_colour = 0xb;
     draw_big_letters((int)DAT_0066d110, a, q);

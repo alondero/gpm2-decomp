@@ -1,10 +1,10 @@
 // MATCH: exact
 #include <windows.h>
 
-extern HWAVEOUT DAT_0061b238;
+extern HWAVEOUT wave_device;
 
 void FUN_004b3670()
 {
-    waveOutClose(DAT_0061b238);
+    waveOutClose(wave_device);
     return;
 }

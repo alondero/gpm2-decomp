@@ -10,7 +10,6 @@
 
 extern char high_scores;
 extern short high_score_count;
-extern char s_records_dat_0071abd4[];
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
 unsigned int compare_high_scores();
 int memmove();
@@ -36,5 +35,5 @@ void insert_high_score(int data)
             data = data + 0x3c;
         }
     }
-    save_file(s_records_dat_0071abd4, &high_scores, 0x3c2);
+    save_file("records.dat", &high_scores, 0x3c2);
 }

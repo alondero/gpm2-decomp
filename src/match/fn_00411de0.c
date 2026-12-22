@@ -20,8 +20,6 @@ extern unsigned int main_window;
 extern unsigned int memory_dc;
 extern unsigned int palette;
 extern unsigned char media_folder;
-extern char s_I_don_t_think_this_is_a_real_PCX_00715c54[];
-extern char s_PCX_loader_00715c48[];
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 unsigned int unpack_pcx(unsigned char *screen, unsigned char *data, int screen_width, int width, int height, unsigned int flags);
 int FUN_004127b0(int colours);
@@ -74,8 +72,8 @@ unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height_
     if (((char)f.header[0] != 0xa0) && ((char)f.header[1] != 5)) {
         _lclose(f.file);
         if ((flags & 8) != 0) {
-            if (show_message(main_window, s_I_don_t_think_this_is_a_real_PCX_00715c54,
-                s_PCX_loader_00715c48, 0x31) == 2) {
+            if (show_message(main_window, "I don`t think this is a real PCX file. Do you still wish to try and load it?",
+                "PCX loader", 0x31) == 2) {
                 return 0;
             }
             goto valid_header;

@@ -9,7 +9,7 @@
 #pragma pack(push, 1)
 typedef struct { unsigned char b[26]; } _copy_26;
 #pragma pack(pop)
-extern char DAT_0067db30;
+extern char shown_grid_slots;
 extern short DAT_006b1cb2;
 extern short qualifying_count;
 unsigned int * slowest_allowed_time(unsigned int *result);
@@ -39,24 +39,24 @@ void FUN_004a9060(void)
     }
     for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot = _f.grid_slot + 1) {
         for (_f.car = 0; _f.car < 0x27; _f.car = _f.car + 1) {
-            *(unsigned int *)(&DAT_0067db30 + _f.car * 4) = 0;
+            *(unsigned int *)(&shown_grid_slots + _f.car * 4) = 0;
         }
     }
     for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot = _f.grid_slot + 1) {
         for (_f.car = 0; _f.car < 0x27; _f.car = _f.car + 1) {
             if (((cars[_f.car].grid_slot == _f.grid_slot) &&
-                (*(int *)(&DAT_0067db30 + _f.car * 4) == 0)) &&
+                (*(int *)(&shown_grid_slots + _f.car * 4) == 0)) &&
                 (cars[_f.car].status < 8)) {
-                *(unsigned int *)(&DAT_0067db30 + _f.car * 4) = 1;
+                *(unsigned int *)(&shown_grid_slots + _f.car * 4) = 1;
                 break;
             }
         }
         if (_f.car >= 39) {
             for (_f.car = 0; _f.car < 0x27; _f.car = _f.car + 1) {
-                if (((*(int *)(&DAT_0067db30 + _f.car * 4) == 0) &&
+                if (((*(int *)(&shown_grid_slots + _f.car * 4) == 0) &&
                     car_is_running(_f.car) != 0) &&
                     (cars[_f.car].status < 8)) {
-                    *(unsigned int *)(&DAT_0067db30 + _f.car * 4) = 1;
+                    *(unsigned int *)(&shown_grid_slots + _f.car * 4) = 1;
                     break;
                 }
             }

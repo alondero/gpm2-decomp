@@ -9,7 +9,7 @@
 #include <stdarg.h>
 
 extern unsigned char event_count;
-extern unsigned int _DAT_005ca098;
+extern unsigned int events_to_run;
 
 void add_event(unsigned char kind, unsigned char team, unsigned char next, ...)
 {
@@ -35,7 +35,7 @@ void add_event(unsigned char kind, unsigned char team, unsigned char next, ...)
             s.count++;
         } while ((s.iVar1 != -1) && ((unsigned int)s.count < 10));
         va_end(s.local_10);
-        _DAT_005ca098 = _DAT_005ca098 + 1;
+        events_to_run = events_to_run + 1;
         event_count++;
     }
 }

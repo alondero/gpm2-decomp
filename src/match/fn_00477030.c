@@ -7,7 +7,6 @@ extern unsigned int page_choice_1[];
 extern unsigned char team_names;
 extern short player_team;
 extern unsigned char text_colour;
-extern unsigned char DAT_00717e68;
 extern unsigned char *manager_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned int team_has_no_parts(unsigned int team);
@@ -34,7 +33,7 @@ void draw_technology_teams(void)
                     0);
                 draw_text((&manager_names)[teams[other_team].manager], 0xa0,
                     i, 0);
-                draw_money(&DAT_00717e68, (6 - (unsigned int)teams[other_team].security_adviser) * 10000, 0x125,
+                draw_money("", (6 - (unsigned int)teams[other_team].security_adviser) * 10000, 0x125,
                     i, 0);
             }
         }

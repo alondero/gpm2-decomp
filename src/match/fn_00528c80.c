@@ -8,7 +8,6 @@ extern unsigned char race_page_open;
 extern int control_pictures;
 extern int page_button_pictures;
 extern int control_count;
-extern unsigned char DAT_0071c51c;
 void lower_windows_count();
 void load_backdrop();
 void no_key_action();
@@ -26,7 +25,7 @@ void show_car_data_page()
     control_pictures = page_button_pictures;
     load_backdrop("dumgame.pcx", 4);
     open_page((int)draw_car_data_page, (int)car_data_page_action, (int)no_key_action);
-    add_control(2, (int)&DAT_0071c51c, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(2, "", 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     if (network_mode != 0 && race_list_owner != 0xc8 && network_player[0] != race_list_owner) {
         disable_control(control_count - 1);
     }

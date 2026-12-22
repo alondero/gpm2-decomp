@@ -7,7 +7,7 @@
 #include "team.h"
 
 extern unsigned char team_names;
-extern unsigned char DAT_006b7575;
+extern unsigned char marked_hire_seat;
 extern unsigned char chosen_seat;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
@@ -66,7 +66,7 @@ outer_test:
         draw_panel_text(&team_names + (unsigned int)teams[team_3].name * 0x14, 0x14,
             panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
         for (inner_3 = 0; inner_3 < 3; inner_3++) {
-            if ((DAT_006b7575 == inner_3) && (chosen_seat == team_3)) {
+            if ((marked_hire_seat == inner_3) && (chosen_seat == team_3)) {
                 text_colour = -0x24;
             }
             else {

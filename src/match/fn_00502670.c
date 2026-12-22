@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502670.
 
+extern char app_title[];
 extern char draw_illegal_car_letter_page[];
-extern int DAT_0056c6c8;
-extern int DAT_0056c6cc;
+extern int arriving_sent;
+extern int arriving_done;
 extern int packet_count;
 extern int network_player;
 extern int page_draw;
@@ -70,8 +71,8 @@ void finish_network_transfer(int transfer)
         packet_count = 0;
     }
     if (*(int *)(transfer + 0x18) == *(int *)(transfer + 0x1c)) {
-        DAT_0056c6c8 = 0;
-        DAT_0056c6cc = 0;
+        arriving_sent = 0;
+        arriving_done = 0;
         switch (local_1) {
         case 0:
             switch (local_2) {
@@ -92,7 +93,7 @@ void finish_network_transfer(int transfer)
             if (local_2 != 0) {
                 LoadStringA(app_instance, 0x3b26, (int)text_buffer, 0xff);
                 text_4 = (int)text_buffer;
-                show_message(main_window, text_4, "Grand Prix Manager 2", 0);
+                show_message(main_window, text_4, app_title, 0);
                 if (ui_mode == 0xb && page_draw == (int)draw_illegal_car_letter_page && illegal_letter_number == 0xa) {
                     player_team = network_player;
                     show_main_page();

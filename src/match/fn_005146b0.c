@@ -19,8 +19,8 @@ extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_0071be80;
-extern unsigned int DAT_0071be90;
+extern unsigned char damaged_components;
+extern unsigned int chosen_repair;
 extern unsigned char *component_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -56,11 +56,11 @@ void draw_driver_comments(int redraw)
         draw_text(slot1_2, 0x6e, 0x1a5, 0);
     }
     else {
-        if (DAT_0071be90 != -1) {
+        if (chosen_repair != -1) {
             LoadStringA(app_instance, 0x1c9e, &text_buffer, 0xff);
             slot2_2 = &text_buffer;
             sprintf(the_text, slot2_2,
-                (&component_names)[(unsigned char)(&DAT_0071be80)[DAT_0071be90]]);
+                (&component_names)[(unsigned char)(&damaged_components)[chosen_repair]]);
             draw_text(the_text, 0x6e, 0x1a5, 0);
             LoadStringA(app_instance, (rand() * 3) / 0x7fff + 0x896, &text_buffer, 0xff);
             slot7_2 = &text_buffer;

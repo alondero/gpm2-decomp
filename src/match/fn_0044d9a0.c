@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x0044d9a0.
 
 extern int main_window;
-extern int DAT_00715000;
+extern int open_message_box;
 extern int message_box_state;
-extern int DAT_00717564;
+extern int message_box_is_active;
 __declspec(dllimport) int __stdcall DefDlgProcA(int, int, int, int);
 __declspec(dllimport) int __stdcall GetWindowRect(int, int);
 __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, int);
@@ -22,7 +22,7 @@ int __stdcall message_box_message(int handle, int param_2, int param_3, int para
     int rect_2;
     int local_2;
 
-    DAT_00717564 = 1;
+    message_box_is_active = 1;
     switch (param_2 & 0xffff) {
     case 0x84:
         local_12 = DefDlgProcA(handle, param_2 & 0xffff, param_3, param_4);
@@ -39,7 +39,7 @@ int __stdcall message_box_message(int handle, int param_2, int param_3, int para
         return 0;
     case 2:
         message_box_state = 2;
-        DAT_00715000 = 0;
+        open_message_box = 0;
         return 1;
     default:
         return DefDlgProcA(handle, param_2 & 0xffff, param_3, param_4);
