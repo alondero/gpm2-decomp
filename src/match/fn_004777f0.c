@@ -1,131 +1,113 @@
-// MATCH: partial (masked 89.0%, 22 differ)
-// Oracle function at virtual address 0x004777f0. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
+// MATCH: exact
+// Oracle function at virtual address 0x004777f0. Written by tools/match_decomp.py from the oracle's instructions.
 
-#define WIN32_LEAN_AND_MEAN
-#define qsort qsort_hidden
-#define rand rand_hidden
-#include <windows.h>
-#undef qsort
-#undef rand
+extern char DAT_00511610[];
+extern char DAT_0069eb50[];
+extern char DAT_0069f626[];
+extern char DAT_006dfa4e[];
+extern int qsort();
+extern int rand();
 
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
-typedef unsigned int undefined3;
-typedef unsigned int undefined4;
-typedef unsigned char byte;
-typedef unsigned int uint3;
-typedef int int3;
-typedef double undefined8;
-typedef double longlong;
-typedef double ulonglong;
-typedef unsigned char uchar;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long ulong;
-typedef double float10;
-typedef char bool;
-typedef int code();
-#define true 1
-#define false 0
-#define CONCAT11(a, b) ((unsigned short)(((unsigned int)(unsigned char)(a) << 8) | (unsigned char)(b)))
-#define CONCAT12(a, b) (((unsigned int)(unsigned char)(a) << 16) | (unsigned short)(b))
-#define CONCAT13(a, b) (((unsigned int)(unsigned char)(a) << 24) | ((unsigned int)(b) & 0xffffff))
-#define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
-#define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
-#define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB21(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT14(x) ((unsigned int)(unsigned char)(x))
-#define ZEXT24(x) ((unsigned int)(unsigned short)(x))
-#define ZEXT12(x) ((unsigned short)(unsigned char)(x))
-#define SEXT14(x) ((int)(char)(x))
-#define SEXT24(x) ((int)(short)(x))
-#define SEXT12(x) ((short)(char)(x))
-#define ROUND(x) ((int)(x))
-#define TRUNC(x) ((int)(x))
-#define NAN(x) 0
-#define halt_baddata() 0
-
-extern unsigned char DAT_0069eb50;
-extern unsigned char DAT_0069f626;
-extern unsigned char DAT_006dfa4e;
-undefined4 FUN_00511610();
-int qsort();
-int rand();
-
-undefined4 FUN_004777f0(int param_1,int param_2)
-
+int FUN_004777f0(int param_1, int param_2)
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int local_c0;
-  unsigned char acStack_bc [28];
-  int local_a0;
-  int local_9c;
-  int local_98 [37];
-  
-  local_98[0] = 10;
-  local_98[1] = 0x23;
-  local_98[2] = 0x3c;
-  local_98[3] = 0x50;
-  local_98[4] = 0x5f;
-  local_98[5] = 100;
-  local_98[6] = 7;
-  local_98[7] = 0x1e;
-  local_98[8] = 0x2d;
-  local_98[9] = 0x41;
-  local_98[10] = 0x50;
-  local_98[0xb] = 0x5a;
-  local_98[0xc] = 6;
-  local_98[0xd] = 0x19;
-  local_98[0xe] = 0x23;
-  local_98[0xf] = 0x32;
-  local_98[0x10] = 0x41;
-  local_98[0x11] = 0x50;
-  local_98[0x12] = 4;
-  local_98[0x13] = 0xf;
-  local_98[0x14] = 0x19;
-  local_98[0x15] = 0x23;
-  local_98[0x16] = 0x32;
-  local_98[0x17] = 0x46;
-  local_98[0x18] = 2;
-  local_98[0x19] = 10;
-  local_98[0x1a] = 0xf;
-  local_98[0x1b] = 0x19;
-  local_98[0x1c] = 0x28;
-  local_98[0x1d] = 0x3c;
-  local_98[0x1e] = 1;
-  local_98[0x1f] = 2;
-  local_98[0x20] = 5;
-  local_98[0x21] = 0xf;
-  local_98[0x22] = 0x1e;
-  local_98[0x23] = 0x32;
-  for (local_a0 = 0; local_a0 < 5; local_a0 = local_a0 + 1) {
-    acStack_bc[local_a0 * 6] = (char)local_a0;
-    *(int *)((int)&local_c0 + local_a0 * 6) = 10 - *(short *)(&DAT_006dfa4e + local_a0 * 0x24);
+#pragma pack(push, 1)
+  struct {
+    char local_bc[4];
+    char local_b8[28];
+    int local_9c;
+    int local_98;
+    int local_94;
+    int local_90;
+    int local_8c;
+    int local_88;
+    int local_84;
+    int local_80;
+    int local_7c;
+    int local_78;
+    int local_74;
+    int local_70;
+    int local_6c;
+    int local_68;
+    int local_64;
+    int local_60;
+    int local_5c;
+    int local_58;
+    int local_54;
+    int local_50;
+    int local_4c;
+    int local_48;
+    int local_44;
+    int local_40;
+    int local_3c;
+    int local_38;
+    int local_34;
+    int local_30;
+    int local_2c;
+    int local_28;
+    int local_24;
+    int local_20;
+    int local_1c;
+    int local_18;
+    int local_14;
+    int local_10;
+    int local_c;
+    int local_8;
+    int local_4;
+  } _f;
+#pragma pack(pop)
+
+  _f.local_94 = 0xa;
+  _f.local_90 = 0x23;
+  _f.local_8c = 0x3c;
+  _f.local_88 = 0x50;
+  _f.local_84 = 0x5f;
+  _f.local_80 = 0x64;
+  _f.local_7c = 7;
+  _f.local_78 = 0x1e;
+  _f.local_74 = 0x2d;
+  _f.local_70 = 0x41;
+  _f.local_6c = 0x50;
+  _f.local_68 = 0x5a;
+  _f.local_64 = 6;
+  _f.local_60 = 0x19;
+  _f.local_5c = 0x23;
+  _f.local_58 = 0x32;
+  _f.local_54 = 0x41;
+  _f.local_50 = 0x50;
+  _f.local_4c = 4;
+  _f.local_48 = 0xf;
+  _f.local_44 = 0x19;
+  _f.local_40 = 0x23;
+  _f.local_3c = 0x32;
+  _f.local_38 = 0x46;
+  _f.local_34 = 2;
+  _f.local_30 = 0xa;
+  _f.local_2c = 0xf;
+  _f.local_28 = 0x19;
+  _f.local_24 = 0x28;
+  _f.local_20 = 0x3c;
+  _f.local_1c = 1;
+  _f.local_18 = 2;
+  _f.local_14 = 5;
+  _f.local_10 = 0xf;
+  _f.local_c = 0x1e;
+  _f.local_8 = 0x32;
+  for (_f.local_9c = 0; _f.local_9c < 5; _f.local_9c++) {
+    *(char *)(_f.local_b8 + _f.local_9c * 6) = (char)_f.local_9c;
+    *(int *)(_f.local_bc + _f.local_9c * 6) = 0xa - *(short *)(DAT_006dfa4e + _f.local_9c * 0x24);
   }
-  qsort(&local_c0,5,6,(void *)FUN_00511610);
-  for (local_98[0x24] = 0;
-      (iVar2 = local_98[0x24], local_98[0x24] < 5 &&
-      (acStack_bc[local_98[0x24] * 6] != (&DAT_0069eb50)[param_1 * 0xe78]));
-      local_98[0x24] = local_98[0x24] + 1) {
+  qsort((int)_f.local_bc, 5, 6, (int)DAT_00511610);
+  for (_f.local_4 = 0; _f.local_4 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_4 * 6) != *(unsigned char *)(DAT_0069eb50 + param_1 * 0xe78); _f.local_4++) {
   }
-  for (local_9c = 0;
-      (iVar1 = local_9c, local_9c < 5 &&
-      (acStack_bc[local_9c * 6] != (&DAT_0069eb50)[param_2 * 0xe78])); local_9c = local_9c + 1) {
+  for (_f.local_98 = 0; _f.local_98 < 5 && *(unsigned char *)(_f.local_b8 + _f.local_98 * 6) != *(unsigned char *)(DAT_0069eb50 + param_2 * 0xe78); _f.local_98++) {
   }
-  if ((1 << ((byte)param_2 & 0x1f) & (uint)*(ushort *)(&DAT_0069f626 + param_1 * 0xe78)) == 0) {
-    if ((rand() * 100) / 0x7fff < local_98[iVar2 * iVar1 + 6]) {
-      uVar3 = 1;
-    }
-    else {
-      uVar3 = 0;
-    }
+  if ((1 << (char)param_2 & *(unsigned short *)(DAT_0069f626 + param_1 * 0xe78)) != 0) {
+    return 0;
+  }
+  if (*(int *)((char *)&_f.local_94 + (_f.local_98 << 2) + (_f.local_4 + 0) * 0x18) > rand() * 0x64 / 0x7fff) {
+    return 1;
   }
   else {
-    uVar3 = 0;
+    return 0;
   }
 }

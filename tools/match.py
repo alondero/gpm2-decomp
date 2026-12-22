@@ -601,6 +601,7 @@ def find_compiler(config):
                     config["original"]["flags"]
                     + include_flags
                     + ['/Fo%s\\' % compiler_path(output, SRC)]
+                    + (['/Fd%s\\debug.pdb' % compiler_path(output, SRC)] if "/Zi" in config["original"]["flags"] else [])
                     + ['"%s"' % compiler_path(source, SRC) for source in sources]
                 ), encoding="ascii")
                 return subprocess.run([str(binary), "@%s" % compiler_path(response, SRC)], cwd=SRC, env=env, capture_output=True, text=True, errors="replace")

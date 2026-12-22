@@ -13,6 +13,7 @@ produced each instruction. These builds use their own object caches.
 
 All addresses are virtual addresses.
 """
+import bisect
 import collections
 import difflib
 import itertools
@@ -481,25 +482,30 @@ def solve_frame(session, source, va, rounds=12, log=print, prefer_struct=False):
 # Line-attributed diff
 # --------------------------------------------------------------------------
 
-def attribute_lines(linked, target, va, rows):
+def attribute_lines(linked, target, va, rows, text=None):
     """Group masked differences by the source line that produced each instruction.
+
+    text maps an instruction to the text that is compared; the default masks
+    local stack slots and jump targets.
 
     Returns (per-line {line: {"ok": n, "bad": n, "diff": [...]}}, masked differences).
     """
+    text = text or match.masked_instruction_text
     ours = match.disassemble(linked, va)
     theirs = match.disassemble(target, va)
+    rows = sorted(rows, key=lambda row: row[0])
     starts = [offset for offset, _ in rows]
 
     def line_of(index):
         if not ours:
             return 0
         index = min(max(index, 0), len(ours) - 1)
-        position = max((i for i, start in enumerate(starts) if start <= ours[index][0] - va), default=None)
-        return rows[position][1] if position is not None else 0
+        position = bisect.bisect_right(starts, ours[index][0] - va) - 1
+        return rows[position][1] if position >= 0 else 0
 
     opcodes = match.fast_opcodes(
-        [match.masked_instruction_text(line) for line in theirs],
-        [match.masked_instruction_text(line) for line in ours],
+        [text(line) for line in theirs],
+        [text(line) for line in ours],
     )
     lines = collections.defaultdict(lambda: {"ok": 0, "bad": 0, "diff": []})
     differing = 0
