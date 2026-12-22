@@ -6,9 +6,11 @@ to byte-matching sources and documentation, in which case it runs only the
 checks those files can affect.
 """
 import argparse
+import os
 import py_compile
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +26,40 @@ def run(command, cwd=ROOT):
         print(result.stderr, end="", file=sys.stderr)
         raise SystemExit(result.returncode)
     return result
+
+
+def test_parts():
+    """[(pytest arguments, shard or None)]: parts of the suite that share no files, so they can run at once.
+
+    The boot tests mostly wait on the timers of a real program, so they are
+    split further; each shard keeps its traces in a folder of its own.
+    """
+    shards = min(6, max(1, (os.cpu_count() or 2) // 3))
+    boot = "tests/test_boot_input_timer.py"
+    parts = [([boot], "%d/%d" % (index, shards) if shards > 1 else None) for index in range(shards)]
+    return parts + [(["tests", "--ignore=" + boot], None)]
+
+
+def run_parts(parts):
+    """Run pytest on every part at the same time; every part has to pass."""
+    running = []
+    for index, (arguments, shard) in enumerate(parts):
+        env = {key: value for key, value in os.environ.items() if key != "GPM2_TEST_SHARD"}
+        if shard:
+            env["GPM2_TEST_SHARD"] = shard
+        log = tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace")
+        command = [sys.executable, "-m", "pytest", *arguments, "-q", "-p", "no:cacheprovider"]
+        running.append((subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env), log))
+    failed = 0
+    for process, log in running:
+        code = process.wait()
+        if code:
+            failed = failed or code
+            log.seek(0)
+            print(log.read(), end="")
+        log.close()
+    if failed:
+        raise SystemExit(failed)
 
 
 def changed_files():
@@ -69,7 +105,7 @@ def main(argv=None):
     test = run([str(ROOT / "build" / "wing32-shim-test.exe")], cwd=ROOT / "runtime" / "shim")
     if test.stdout.strip() != "ok":
         raise SystemExit(f"unexpected native test output: {test.stdout!r}")
-    run([sys.executable, "-m", "pytest", "tests", "-q"])
+    run_parts(test_parts())
     print(FULL_GREEN)
 
 

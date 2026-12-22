@@ -102,9 +102,11 @@ def test_control_flow_is_recovered_in_source_form(session, stdcall):
     (0x0046D0F0, "array subscripts loaded last index first"),
     (0x00505AC0, "case that only breaks, after another break"),
     (0x004DE6B0, "operand order that only the declaration order can give"),
+    (0x00478E80, "return and then break, in a switch that ends the function"),
+    (0x004092F0, "product of three parameters, two of them multiplied apart"),
 ])
 def test_known_functions_decompile_exactly(session, stdcall, va, why):
-    _, results, failures = match_decomp.attempt([va], "test", 60)
+    _, results, failures = match_decomp.attempt([va], "test", 100)
     assert failures == {} and results[va][0], (why, results)
 
 

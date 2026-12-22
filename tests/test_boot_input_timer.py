@@ -16,8 +16,12 @@ if os.name != "nt":
 ROOT = Path(__file__).resolve().parents[1]
 BOOT_EXE = ROOT / "build" / "gpm2-boot.exe"
 ASSET_ROOT = ROOT / "GPM2"
-TRACE = ROOT / "build" / "boot-input-trace.txt"
-CONTROL_TRACE = ROOT / "build" / "boot-control-trace.txt"
+SCRATCH = ROOT / "build"
+if os.environ.get("GPM2_TEST_SHARD"):
+    SCRATCH = SCRATCH / ("boot-shard-" + os.environ["GPM2_TEST_SHARD"].replace("/", "-of-"))
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+TRACE = SCRATCH / "boot-input-trace.txt"
+CONTROL_TRACE = SCRATCH / "boot-control-trace.txt"
 
 user32 = ctypes.windll.user32
 user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
@@ -3288,7 +3292,7 @@ def test_rules_infringement_writer_enables_conditional_transport_screen(boot_exe
     no seven-row live-capture model."""
     if not ASSET_ROOT.is_dir():
         pytest.skip("supplied GPM2 asset directory not present")
-    trace = ROOT / "build" / "transporttest-trace.txt"
+    trace = SCRATCH / "transporttest-trace.txt"
     trace.unlink(missing_ok=True)
     result = subprocess.run(
         [str(boot_exe), "--transporttest", str(trace)],
@@ -6604,7 +6608,7 @@ def test_generator_segment_spine_appends_fixture_events(boot_exe):
     (type 0xc routes to case six)."""
     if not ASSET_ROOT.is_dir():
         pytest.skip("supplied GPM2 asset directory not present")
-    trace = ROOT / "build" / "gentest-trace.txt"
+    trace = SCRATCH / "gentest-trace.txt"
     trace.unlink(missing_ok=True)
     result = subprocess.run(
         [str(boot_exe), "--gentest", str(trace), "1"],
@@ -6643,7 +6647,7 @@ def test_generator_season_transition_mutates_fixtures(boot_exe):
     venue indices."""
     if not ASSET_ROOT.is_dir():
         pytest.skip("supplied GPM2 asset directory not present")
-    trace = ROOT / "build" / "gentest-trace.txt"
+    trace = SCRATCH / "gentest-trace.txt"
     trace.unlink(missing_ok=True)
     result = subprocess.run(
         [str(boot_exe), "--gentest", str(trace), "32"],
@@ -8802,7 +8806,7 @@ def test_intro_fli_ss2_type7_decoder():
     # stage plus the synthetic animation. The root must be short because the
     # oracle-faithful fixed 100-byte fallback path buffer would overflow with
     # pytest's long temporary paths, so the root lives under build/.
-    tmp_path = ROOT / "build" / "ss2assets"
+    tmp_path = SCRATCH / "ss2assets"
     if tmp_path.exists():
         for stale in sorted(tmp_path.rglob("*"), reverse=True):
             if stale.is_file():

@@ -1,3 +1,35 @@
+# Why progress was slow, and the decompiler that replaced hand matching (2026-12-22)
+
+## The bottleneck
+
+The last five Devin sessions were profiled from Devin's own database. Working time was dominated by the language model reading and writing, not by tools. Three of them:
+
+| Session | Model time | Tool time |
+|---|---|---|
+| A | 7.33 h | 2.23 h |
+| B | 6.06 h | 1.53 h |
+| C | 4.35 h | 1.86 h |
+
+Compiling was never the limit. The time went on three things:
+
+1. **Starting from Ghidra's output.** Ghidra merges variables, inverts branches and turns `for` into `while`. The oracle is unoptimised, so all of that was in the instructions already; each session paid to put it back by hand.
+2. **One function at a time.** `FUN_0046e920` alone took about 360 turns over three sessions and was still not exact. What was learned was written down as prose, and `docs/MATCHING.md` (138 KB) was then read whole at the start of each session.
+3. **One agent working serially**, with 110,000 to 120,000 tokens of context on an average turn, and long idle gaps.
+
+## The fix
+
+`tools/match_decomp.py` goes from oracle instructions to C without Ghidra. It runs the instructions symbolically, rebuilds the control flow in source order, and pins every local to its oracle slot. For lines that still differ it searches equivalent spellings, testing one alternative on every wrong line per build.
+
+A new compiler fact now costs one change to the tool and is applied to every function, where before it cost turns on each function it affected. Three facts did most of the work: the operand order rules, the name hash that decides stack slots, and the way the compiler lowers range switches. They are listed in `docs/MATCHING.md` under "What the decompiler knows".
+
+The verification gate was slow too. `tools/verify.py` ran 212 tests that launch the boot program one after another, which is over four minutes of test time. It now runs the suite in seven parts at once, with a separate trace folder for each boot part: those 212 tests take about a minute, and the whole suite about a minute and a half. `tests/test_verify.py` checks that the parts together run every test exactly once.
+
+## How to keep the speed
+
+- Teach the tool the next pattern; do not hand-fix a function that shares its problem with others.
+- Measure with `--measure --sample 8 --quick` before and after each change. It takes under a minute and catches regressions.
+- The generated C is exact but plain: addresses are integers, structures are byte offsets, and names are addresses. Turning that into readable code for the port is separate work, and the byte check makes it safe to do.
+
 # 100x acceleration review and buildout (2026-12-18)
 
 A quantitative audit of the 489 remaining unmatched functions (671,216 bytes, 53.15% of game code) and the tooling built to remove the bottlenecks holding back large-function and multi-agent throughput. All addresses are virtual addresses.

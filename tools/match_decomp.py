@@ -1302,6 +1302,10 @@ class Decompiler:
             body.append(Node("break"))
         if default == after and len(body) > 1 and body[-1].op == "break" and body[-2].op in ("break", "return", "goto", "continue"):
             body[-1:] = [Node("case", v="default:"), Node("break")]
+        for k in range(1, len(body)):
+            # Of two returns in a row the compiler drops the second; its jump is there because it was a break.
+            if after == self.epilogue_address and all(node.op == "return" and not node.a for node in body[k - 1:k + 1]):
+                body[k] = Node("break")
         self.forget()
         out.append(Node("switch", expression, v=body))
         return finish
@@ -1788,7 +1792,12 @@ class Writer:
             factors = self.product(node) if node.v == "*" else []
             if len(factors) == 3:
                 orders = list(itertools.permutations(factors))
-                k = self.choose(node, 2 * len(orders))
+                k = self.choose(node, 2 * len(orders) + 3)
+                if k >= 2 * len(orders):
+                    # The casts keep the compiler from sorting all three factors together.
+                    last = factors[k - 2 * len(orders)]
+                    pair = [factor for factor in factors if factor is not last]
+                    return "(int)((unsigned int)%s * %s) * %s" % tuple(self.expr(factor, 13) for factor in pair + [last]), level
                 order = orders[k % len(orders)]
                 if k >= len(orders):
                     return "%s * (%s * %s)" % tuple(self.expr(factor, 12) for factor in order), level
@@ -2302,7 +2311,8 @@ def attempt_all(targets, tag, workers=None, refining=0, finished=None):
     keeps what it has already found.
     """
     workers = workers or min(10, max(1, (os.cpu_count() or 2) // 2))
-    size = 10 if len(targets) > 40 else 1
+    # The search takes minutes on a large function, so those must not queue behind each other in one batch.
+    size = 10 if len(targets) > 40 and not refining else 1
     batches = [targets[start:start + size] for start in range(0, len(targets), size)]
     sources, results, failures = {}, {}, {}
 
@@ -2331,7 +2341,7 @@ def main(argv=None):
     parser.add_argument("--sample", type=int, default=1, help="with --measure, use one function in N")
     parser.add_argument("--workers", type=int, help="processes to use (default: up to 10, at most half the processors)")
     parser.add_argument("--quick", action="store_true", help="skip the search over alternative spellings")
-    parser.add_argument("--refine", type=int, default=60, help="search spellings only below this many masked differences (default 60)")
+    parser.add_argument("--refine", type=int, default=100, help="search spellings only below this many masked differences (default 100)")
     parser.add_argument("--partials", action="store_true", help="save results with fewer masked differences than the existing partial")
     parser.add_argument("--list", action="store_true", help="print one line per function")
     arguments = parser.parse_args(argv)
