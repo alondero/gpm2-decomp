@@ -796,7 +796,11 @@ class Decompiler:
         finally:
             self.restore(state)
         pair = [value.v if value.op == "const" else None for value in (left[0], right[0])]
-        node = condition if pair == [1, 0] else negate(condition) if pair == [0, 1] else Node("ternary", condition, left[0], right[0])
+        # The compiler stores a compound condition and folds a single comparison.
+        if condition.op == "cmp" and pair in ([1, 0], [0, 1]):
+            node = condition if pair == [1, 0] else negate(condition)
+        else:
+            node = Node("ternary", condition, left[0], right[0])
         return node, left[1], join
 
     def tested(self, i, limit):
@@ -807,6 +811,8 @@ class Decompiler:
         if found is None:
             return None
         node, slot, join = found
+        if node.op == "cmp":
+            return None
         spot = ("mem", "ebp", None, 1, slot & 0xFFFFFFFF, False, 4)
         if join + 1 >= limit or self.ins[join].m != "cmp" or self.ins[join].ops[0] != spot \
                 or self.ins[join].ops[1][:2] != ("imm", 0) or self.ins[join + 1].m not in ("je", "jne"):
@@ -1281,6 +1287,14 @@ class Decompiler:
         body = self.block(i + 1, body_end)
         self.breaks.pop()
         self.continues.pop()
+        # `case 5: break;` after another break: the case goes straight to the end, but its own jump is still there.
+        ends = ("break", "return", "goto", "continue")
+        idle = [k for k in range(1, len(body)) if body[k].op in ("break", "return") and body[k - 1].op in ends]
+        for position, k in reversed(list(enumerate(idle))):
+            if position < len(trailing):
+                values = trailing[position:] if position == len(idle) - 1 else [trailing[position]]
+                body[k:k] = [Node("case", v="case %s:" % number(value)) for value in values]
+                trailing = trailing[:position]
         if trailing:
             body += [Node("case", v="case %s:" % number(value)) for value in trailing]
         for label in self.case_at.pop(self.at(body_end), []) if body_end != dispatch else []:
@@ -1370,6 +1384,14 @@ class Line(str):
     nodes = ()
 
 
+def bucket(name):
+    """Bucket of a symbol in the compiler's 16-entry table; locals get their stack slots in bucket order."""
+    value = 0
+    for character in name:
+        value = value * 4 + (value >> 7) + ord(character)
+    return value & 15
+
+
 class Writer:
     INTEGER = {1: "char", 2: "short", 4: "int"}
 
@@ -1377,6 +1399,7 @@ class Writer:
         self.f = function
         self.choices, self.touched, self.keys = {}, [], {}
         self.oracle = function.session.oracle
+        self.items, self.order, self.names, self.externs = None, [], {}, []
         self.scan()
 
     # -- variables --
@@ -1448,12 +1471,56 @@ class Writer:
         live = [kind for offset, kind in self.locals.items() if offset not in self.f.temps]
         return len(live) == 1 and live[0][0] == 4 and self.f.frame - sum(self.temps_size()) == 4
 
+    def split(self):
+        """Give every local a variable of its own instead of a field of _f. The order of the variables is then free."""
+        size = self.f.frame - sum(self.temps_size())
+        live = {offset: kind for offset, kind in self.locals.items() if offset not in self.f.temps and offset >= -size}
+        starts = [offset for offset in live if offset % 4 == 0]
+        if size <= 0 or size % 4 or not starts:
+            return False
+        self.items = {}
+        if starts[0] > -size:
+            self.items[-size] = ("array", starts[0] + size)
+        for offset, following in zip(starts, starts[1:] + [0]):
+            kind, extent = live[offset], following - offset
+            taken = kind[1] if kind[0] == "array" else kind[0]
+            if any(offset < other < following for other in live) or kind[0] == "array":
+                kind = ("array", extent)
+            elif extent > (taken + 3) // 4 * 4:
+                self.items[offset + (taken + 3) // 4 * 4] = ("array", extent - (taken + 3) // 4 * 4)
+            self.items[offset] = kind
+        return self.arrange(sorted(self.items))
+
+    def arrange(self, order):
+        """Take a declaration order; names are chosen so that every variable keeps its oracle slot. False if impossible."""
+        place = {offset: position for position, offset in enumerate(order)}
+        wanted, current, previous = {}, 0, None
+        for offset in sorted(order, reverse=True):
+            # Within one bucket the variable declared last gets the slot nearest ebp.
+            if previous is not None and place[offset] > place[previous]:
+                current += 1
+            wanted[offset], previous = current, offset
+        if current > 15:
+            return False
+        self.names = {}
+        for offset, place_wanted in wanted.items():
+            base = "local_%x" % -offset
+            self.names[offset] = next(name for name in [base] + [base + "_" + chr(97 + k) for k in range(16)] if bucket(name) == place_wanted)
+        self.order = list(order)
+        return True
+
     def variable(self, spot):
         """(name, kind) of the variable at an address node, or None. kind is a pick() tuple or ("array", size)."""
         if spot.op == "laddr":
             if spot.v > 0:
                 base = 8 + (spot.v - 8) // 4 * 4
                 return ("param_%d" % ((spot.v - 4) // 4), self.params[base]) if spot.v == base else None
+            if self.items is not None:
+                if spot.v in self.items and spot.v in self.locals:
+                    return self.names[spot.v], self.items[spot.v]
+                holder = max((offset for offset in self.items if offset <= spot.v), default=min(self.items))
+                name = self.names[holder] if self.items[holder][0] == "array" else "(char *)&" + self.names[holder]
+                return "(%s %s %s)" % (name, "+" if spot.v >= holder else "-", number(abs(spot.v - holder))), ("array", 0)
             if spot.v not in self.locals:
                 return "((char *)&_f - %s)" % number(-spot.v - self.f.frame + sum(self.temps_size())), ("array", 0)
             return "%slocal_%x" % ("" if self.single() else "_f.", -spot.v), self.locals[spot.v]
@@ -1503,6 +1570,8 @@ class Writer:
         inner = rest[0]
         for part in rest[1:]:
             inner = Node("bin", inner, part, v="+")
+        # Choices are kept per node, so the address must be the same node every time it is written.
+        inner = self.keys.setdefault((id(spot), *map(id, chain)), inner)
         pointer = self.pointer(inner)
         dimensions = [a // b for a, b in zip(factors, factors[1:])]
         if factors[-1] != size:
@@ -1544,7 +1613,7 @@ class Writer:
         plain = not text.startswith("&") and " " not in text
         text = text if plain else "(char *)%s" % (text if " " not in text else "(%s)" % text)
         offset = None
-        if first.op == "laddr" and first.v < 0 and not self.single() and self.locals.get(first.v, ("",))[0] == "array":
+        if first.op == "laddr" and first.v < 0 and self.items is None and not self.single() and self.locals.get(first.v, ("",))[0] == "array":
             offset = first.v + self.f.frame - sum(self.temps_size())
         return "(%s)" % self.sum(node, rest, text, offset)
 
@@ -1552,7 +1621,8 @@ class Writer:
         """Which spelling of a node to print; remembers that the current line has alternatives."""
         if count > 1:
             self.touched.append((node, count))
-        return self.choices.get(id(node), 0)
+        choice = self.choices.get(id(node), 0)
+        return choice if choice < count else 0
 
     def wrapped(self, node, level, style="+ 0"):
         """The same value in a folded no-op that moves the operand in the compiler's evaluation order."""
@@ -1880,6 +1950,9 @@ class Writer:
 
     def frame(self):
         """Packed struct that puts every local at its oracle offset."""
+        if self.items is not None:
+            return ["  char %s[%d];" % (self.names[offset], self.items[offset][1]) if self.items[offset][0] == "array"
+                    else "  %s %s;" % (self.type_name(*self.items[offset]), self.names[offset]) for offset in self.order]
         size = self.f.frame - sum(self.temps_size())
         live = {offset: kind for offset, kind in self.locals.items() if offset not in self.f.temps}
         if size <= 0:
@@ -1933,7 +2006,9 @@ class Writer:
         used = set(re.findall(r"DAT_([0-9a-f]{8})", text))
         lines = ["// MATCH: todo",
                  "// Oracle function at virtual address 0x%08x. Written by tools/match_decomp.py from the oracle's instructions." % self.f.va, ""]
-        for name in sorted(used):
+        rank = {name: position for position, name in enumerate(self.externs)}
+        self.externs = sorted(used, key=lambda name: (rank.get(name, -1), name))
+        for name in self.externs:
             va = int(name, 16)
             kind = self.scalar_globals.get(va)
             lines.append("extern %s DAT_%s;" % (self.type_name(*kind), name) if kind else "extern char DAT_%s[];" % name)
@@ -2009,6 +2084,98 @@ def line_differences(session, paths, va):
     return results
 
 
+def trial_builds(session, va, writer, settings):
+    """Line differences for several settings of a writer: [(total, {line: differences}) or None]."""
+    folder = WORK / "refine"
+    folder.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for index, apply in enumerate(settings):
+        apply()
+        path = folder / ("rf_%08x_%02d.c" % (va, index))
+        path.write_text(writer.source(), encoding="ascii")
+        paths.append(path)
+    results = line_differences(session, paths, va)
+    for path in paths:
+        path.unlink()
+    return [results[path] for path in paths]
+
+
+SYMBOL = re.compile(r"\b(?:local_[0-9a-f]+(?:_[a-p])?|DAT_[0-9a-f]{8})\b")
+
+
+def reorder(session, va, writer, rounds=10, width=48):
+    """Find the declaration order of locals and globals from the lines whose operands load in the wrong order.
+
+    Of two operands of one kind the compiler loads the symbol declared last,
+    whatever order the expression is written in.
+    """
+    def setting(order, externs):
+        def apply():
+            writer.arrange(order)
+            writer.externs = list(externs)
+        return apply
+
+    def moved(sequence, x, y):
+        """Both ways to put x behind y, or y behind x, whichever it is not now."""
+        first, last = sorted((sequence.index(x), sequence.index(y)))
+        early = sequence[:first] + sequence[first + 1:last + 1] + [sequence[first]] + sequence[last + 1:]
+        late = sequence[:first] + [sequence[last]] + sequence[first:last] + sequence[last + 1:]
+        return [early, late] if early != late else [early]
+
+    writer.source()
+    best = (list(writer.order), list(writer.externs))
+    state = trial_builds(session, va, writer, [setting(*best)])[0]
+    for _ in range(rounds):
+        if state is None or not state[0]:
+            break
+        setting(*best)()
+        text = writer.source().split("\n")
+        offsets = {name: offset for offset, name in writer.names.items()}
+        pairs = collections.OrderedDict()
+        for line in sorted(state[1], key=lambda line: -state[1][line]):
+            symbols = list(dict.fromkeys(SYMBOL.findall(text[line - 1])))
+            for x, y in itertools.combinations(symbols, 2):
+                if x in offsets and y in offsets:
+                    pairs[("local", offsets[x], offsets[y])] = line
+                elif x.startswith("DAT_") and y.startswith("DAT_"):
+                    pairs[("global", x[4:], y[4:])] = line
+        options, moves = [], []
+        for (kind, x, y), line in pairs.items():
+            if kind == "local":
+                found = [(order, best[1]) for order in moved(best[0], x, y)]
+            else:
+                found = [(best[0], externs) for externs in moved(best[1], x, y)[:1]] if x in best[1] and y in best[1] else []
+            for which, option in enumerate(found):
+                if writer.arrange(option[0]):
+                    options.append(option)
+                    moves.append((kind == "global", x, y, which))
+        options, moves = options[:width], moves[:width]
+        if not options:
+            break
+        outcomes = trial_builds(session, va, writer, [setting(*option) for option in options])
+        ranked = sorted((outcome[0], index) for index, outcome in enumerate(outcomes) if outcome is not None and outcome[0] < state[0])
+        if not ranked:
+            break
+        # Moves that help on their own usually help together: try the best one, the best two, and so on.
+        start, combined, current = best, [options[ranked[0][1]]], options[ranked[0][1]]
+        for _, index in ranked[1:]:
+            side, x, y, which = moves[index]
+            if (current[side].index(x) < current[side].index(y)) != (start[side].index(x) < start[side].index(y)):
+                continue
+            changed = list(current)
+            changed[side] = moved(current[side], x, y)[which if len(moved(current[side], x, y)) > which else 0]
+            if writer.arrange(changed[0]):
+                current = tuple(changed)
+                combined.append(current)
+        best, state = combined[0], outcomes[ranked[0][1]]
+        if len(combined) > 1:
+            for option, outcome in zip(combined[1:], trial_builds(session, va, writer, [setting(*option) for option in combined[1:]])):
+                if outcome is not None and outcome[0] < state[0]:
+                    best, state = option, outcome
+    setting(*best)()
+    return state
+
+
 def refine(session, va, writer, rounds=4, width=40):
     """Choose the best spelling of each wrong source line.
 
@@ -2016,18 +2183,8 @@ def refine(session, va, writer, rounds=4, width=40):
     on every wrong line at once: the number of builds depends on the spellings
     per line, not on the size of the function.
     """
-    folder = WORK / "refine"
-    folder.mkdir(parents=True, exist_ok=True)
-
     def build(choice_sets):
-        paths = []
-        for index, choices in enumerate(choice_sets):
-            writer.choices = choices
-            path = folder / ("rf_%08x_%02d.c" % (va, index))
-            path.write_text(writer.source(), encoding="ascii")
-            paths.append(path)
-        results = line_differences(session, paths, va)
-        return [results[path] for path in paths]
+        return trial_builds(session, va, writer, [lambda choices=choices: setattr(writer, "choices", choices) for choices in choice_sets])
 
     best = dict(writer.choices)
     state = build([best])[0]
@@ -2071,8 +2228,6 @@ def refine(session, va, writer, rounds=4, width=40):
             after = outcomes[min(whole)[1]]
         best, state = merged, after
     writer.choices = best
-    for path in folder.glob("rf_%08x_*.c" % va):
-        path.unlink()
     return writer.source()
 
 
@@ -2117,15 +2272,23 @@ def attempt(targets, tag, refining=0):
         except (KeyError, IndexError, AttributeError, TypeError, struct.error, RecursionError, ValueError) as problem:
             failures[va] = "internal: %s %s" % (type(problem).__name__, problem)
     results = evaluate(session, sources, tag) if sources else {}
-    again = {}
+    again, separate = {}, {}
     for va, state in results.items():
         if not state[0] and state[1] is not None and state[1] <= refining:
-            source = refine(session, va, writers[va])
-            if source != sources[va]:
-                again[va] = source
-    for va, state in (evaluate(session, again, tag) if again else {}).items():
-        if state[0] or (state[1] is not None and state[1] < results[va][1]):
-            sources[va], results[va] = again[va], state
+            try:
+                source = refine(session, va, writers[va])
+                if source != sources[va]:
+                    again[va] = source
+                plain = decompile(session, va, stdcall)
+                if plain.split():
+                    reorder(session, va, plain)
+                    separate[va] = refine(session, va, plain)
+            except (Unsupported, KeyError, IndexError, AttributeError, TypeError, ValueError) as problem:
+                results[va] = (state[0], state[1], "search stopped: %s %s" % (type(problem).__name__, problem))
+    for improved in (again, separate):
+        for va, state in (evaluate(session, improved, tag) if improved else {}).items():
+            if not results[va][0] and (state[0] or (state[1] is not None and state[1] < results[va][1])):
+                sources[va], results[va] = improved[va], state
     return sources, results, failures
 
 

@@ -95,9 +95,16 @@ def test_control_flow_is_recovered_in_source_form(session, stdcall):
     (0x004F4BD0, "test of the high byte of a word"),
     (0x00454A30, "smaller of two values, first one loaded first"),
     (0x005242B0, "array indexed from below its start"),
+    (0x004D3660, "ternary inside a condition"),
+    (0x0050B100, "short fill"),
+    (0x0040BC70, "copy whose tail is a word"),
+    (0x004F9BD0, "address inside an object"),
+    (0x0046D0F0, "array subscripts loaded last index first"),
+    (0x00505AC0, "case that only breaks, after another break"),
+    (0x004DE6B0, "operand order that only the declaration order can give"),
 ])
 def test_known_functions_decompile_exactly(session, stdcall, va, why):
-    _, results, failures = match_decomp.attempt([va], "test", 12)
+    _, results, failures = match_decomp.attempt([va], "test", 60)
     assert failures == {} and results[va][0], (why, results)
 
 
@@ -111,3 +118,61 @@ def test_spelling_alternatives_leave_the_default_text_alone(session, stdcall):
     changed = [k for k, (a, b) in enumerate(zip(first.split("\n"), writer.source().split("\n")), 1) if a != b]
     assert changed == [line]
     assert len(re.findall("\n", first)) == len(re.findall("\n", writer.source()))
+
+
+@needs_compiler
+def test_bucket_predicts_stack_slots():
+    """Names in rising bucket order get slots going away from ebp, whatever order they are declared in."""
+    names = sorted(["local_4", "local_8_c", "local_40_p", "i", "count", "x1", "Total", "local_4b0_d"], key=match_decomp.bucket)
+    assert len({match_decomp.bucket(name) for name in names}) == len(names)
+    folder = match.OUT / "test-bucket"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "bk.c"
+    path.write_text("void F_00401000(void) { int %s; %s }\n" % (
+        ", ".join(reversed(names)), " ".join("%s = %d;" % (name, 100 + k) for k, name in enumerate(names))))
+    built = match.compile_sources([path], cache="obj-test-bk")[2][path]
+    assert not isinstance(built, str), built
+    symbol, section, start, end = next(iter(match.CoffObject(built.read_bytes()).functions()))
+    text = [item[2] for item in match.disassemble(section["data"][start:end], 0)]
+    slots = {int(line.split(", ")[1], 0) - 100: int(line.split("ebp - ")[1].split("]")[0], 0) for line in text if line.startswith("mov dword ptr [ebp - ")}
+    assert [slots[k] for k in range(len(names))] == [4 * (k + 1) for k in range(len(names))]
+
+
+@needs_oracle
+def test_separate_locals_keep_their_slots_in_any_declaration_order(session, stdcall):
+    writer = match_decomp.decompile(session, 0x004DE6B0, stdcall)
+    assert writer.split()
+    for order in (sorted(writer.items), sorted(writer.items, reverse=True)):
+        assert writer.arrange(order)
+        shallow_first = sorted(order, reverse=True)
+        keys = [(match_decomp.bucket(writer.names[offset]), -order.index(offset)) for offset in shallow_first]
+        assert keys == sorted(keys)
+
+
+@needs_oracle
+def test_spelling_choices_stay_attached_to_the_same_expression(session, stdcall):
+    """Choices are kept per expression, so drawing the text twice must offer the very same expressions."""
+    writer = match_decomp.decompile(session, 0x0047BBC0, stdcall)
+    writer.source()
+    subscripts = [(node, count) for nodes in writer.alternatives.values() for node, count in nodes if node.op == "key"]
+    assert subscripts
+    for node, count in subscripts:
+        for choice in range(1, count):
+            writer.choices = {id(node): choice}
+            writer.source()
+            first = [item[0] for nodes in writer.alternatives.values() for item in nodes]
+            writer.source()
+            second = [item[0] for nodes in writer.alternatives.values() for item in nodes]
+            assert len(first) == len(second) and all(a is b for a, b in zip(first, second))
+
+
+@needs_oracle
+@needs_compiler
+def test_a_failing_search_keeps_the_plain_result(monkeypatch):
+    def broken(*_):
+        raise IndexError("search went wrong")
+
+    monkeypatch.setattr(match_decomp, "refine", broken)
+    sources, results, failures = match_decomp.attempt([0x004A7600], "test", 60)
+    assert failures == {} and 0x004A7600 in sources
+    assert "search went wrong" in results[0x004A7600][2]

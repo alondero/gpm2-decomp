@@ -31,6 +31,18 @@ On Linux the original compiler runs through 32-bit Wine. `tools/match.py` conver
 
 ## The loop
 
+**Start with the decompiler.** `tools/match_decomp.py` reads the oracle's instructions directly and writes C, without Ghidra. Because the build is unoptimised, statements, stack slots and control flow can be read back exactly, so it finishes most functions with no hand work. The Ghidra-based tools below it are the older route; use them only for a function the decompiler cannot handle.
+
+```
+python tools/match_decomp.py --quick       # every unmatched function, about 15 s; saves each EXACT result as it is found
+python tools/match_decomp.py --refine 60   # also searches spellings for near misses (minutes; safe to stop, results are kept)
+python tools/match_decomp.py --partials    # also saves better partial files, the best starting point for hand work
+python tools/match_decomp.py 0x401350 --show          # print the C for one function
+python tools/match_decomp.py --measure --sample 8 --quick  # accuracy on functions already matched; run before and after changing the tool
+```
+
+When a function is not EXACT, look for the pattern the decompiler is missing rather than fixing that one file: a new pattern usually finishes several functions. Then use the older loop for what is left:
+
 ```
 python tools/match_ghidra.py               # once per checkout (~1.5 min parallel): converts Ghidra pseudocode using types.tsv + exact callees, collapses rep movs & while->for
 python tools/match.py rescore              # once per checkout (~1 min parallel): records masked scores for the starters
@@ -64,6 +76,22 @@ The tools read the original compiler's own debug records: `/Zi` gives every loca
 4. Stop when it prints `EXACT`. The tool stamps the first line of the file `// MATCH: exact`. Move to the next function.
 5. If a function is not EXACT after about ten attempts, commit it as a partial file, add a one-line `// STUCK:` comment naming the instruction that differs, and move on.
 6. When a fix is a reusable compiler shape, add it to `tools/match_tune.py` as a rule (with a test) rather than only to this document: the permuter then applies it to every function.
+
+## What the decompiler knows
+
+These facts were proven with small probe files and are built into `tools/match_decomp.py`.
+
+- **Operand order** of `+`, `*`, `==`, `<` between two memory operands follows the compiler's symbol order, not the written order. `(&x)[0]`, `((&x)[0] + 0)` and `(x + 0)` each move one operand without adding code. The tool tries these per source line; one build tests one spelling on every wrong line at once, because statements compile independently.
+- **`min` and `max`** need the same pin in the condition and in the arm: `(&a)[0] < b ? (&a)[0] : b`.
+- **Array indexing** such as `((short (*)[3][72])T)[a][b][c]` loads the last index first. The same address written as a sum does not.
+- **`(a || b) ? 1 : 0` in a condition** is stored in a compiler temporary and tested; a single comparison is folded. `(c ? x == 1 : y == 1)` stores 1 or 0 in each arm.
+- **A switch over a range** (`case 7: case 8:`) compiles to `jl default; cmp 8; jle body`. The value the compiler tests is its own copy of the switch expression and belongs to no C variable.
+- **`rep stosd`, or `lea eax, x; mov [eax], 0; mov [eax+4], 0`** is `memset` with `#pragma intrinsic(memset)`.
+- **`cmp ah, 5`** is the `HIBYTE` macro: `(unsigned char)(((unsigned short)(x) >> 8) & 0xff)`.
+- **`lea eax, [global]`** is an address with a non-zero offset (`table + 4`); a plain global gives `mov eax, offset`.
+- **Stack slots come from the variable's name.** The compiler's symbol table has 16 buckets: `h = 4*h + (h >> 7) + character` over the name, bucket `h & 15` (checked on 440 names). Locals get slots in bucket order, starting next to `ebp`; within a bucket the one declared last comes first. `match_decomp.bucket(name)` computes it, so a frame never needs a search.
+- **Operand order comes from the declaration order.** Of two locals (or two globals) the compiler loads the one declared last, however the expression is written. Between a local, a parameter and a global the written order decides. Name and declaration order are independent, so any layout can be combined with any operand order.
+- **Two frame styles follow from this.** The tool first puts all locals in one packed struct `_f`, with fields named by oracle offset. That fixes the layout but forces one operand order. If lines are still wrong it gives each local its own variable, picks names by bucket, and searches the declaration order. Compiler temporaries sit below the locals and must be left out of both.
 
 ## More automatic tools
 
