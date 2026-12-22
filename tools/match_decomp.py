@@ -151,6 +151,30 @@ def shift_right(node, count, signed):
     return Node("bin", node if signed else Node("unsigned", node), count, v=">>")
 
 
+def postponed(statements, cond, temps):
+    """`while (n--)`: the compiler tests a copy taken before the step. Returns the remaining statements."""
+    if len(statements) < 2:
+        return statements
+    copy, step = statements[-2:]
+    first = cond
+    while first.op == "logic":
+        first = first.a[0]
+    if first.op != "cmp" or step.op != "step" or copy.op != "assign" or copy.v != "=" or copy.a[0].op != "laddr":
+        return statements
+    value, tested = copy.a[1], first.a[0]
+    if value.op in ("raw", "trunc"):
+        value = value.a[0]
+    if value.op != "load" or not alike(value.a[0], step.a[0]):
+        return statements
+    while tested.op in ("zext", "sext", "and", "raw", "trunc"):
+        tested = tested.a[0]
+    if tested.op != "load" or not alike(tested.a[0], copy.a[0]):
+        return statements
+    first.a[0] = step
+    temps[copy.a[0].v] = 4
+    return statements[:-2]
+
+
 def comma(statements, cond):
     """A condition that runs statements first: `--n > 0` or `(x = f()) != 0` when it tests what was just stored."""
     first = cond
@@ -726,7 +750,10 @@ class Decompiler:
                 if out:
                     if not self.commas or any(node.op not in ("assign", "step", "call") for node in out):
                         break
-                    taken = comma(out, taken)
+                    if len(out) > 2:
+                        break
+                    out = postponed(out, taken, self.temps)
+                    taken = comma(out, taken) if out else taken
                 items.append((taken, self.ins[position].target, position + 1))
             except Unsupported:
                 break
@@ -757,6 +784,7 @@ class Decompiler:
                     condition, target, after = self.condition_chain(position, stop)
                 finally:
                     self.commas = before
+                trial = postponed(trial, condition, self.temps) if trial else trial
                 return (comma(trial, condition) if trial else condition), target, after
         except Unsupported:
             pass
@@ -1247,7 +1275,7 @@ class Writer:
 
     def __init__(self, function):
         self.f = function
-        self.choices, self.touched = {}, []
+        self.choices, self.touched, self.keys = {}, [], {}
         self.oracle = function.session.oracle
         self.scan()
 
@@ -1344,7 +1372,47 @@ class Writer:
                     return name
                 if not store and not floating and declared[0] >= node.size:
                     return "(%s)%s" % (self.type_name(*kind), name)
+        forms = self.subscripts(node.a[0], node.size)
+        if forms:
+            # The address node already keys the order of its sum, so the access has a key of its own.
+            key = self.keys.setdefault(id(node.a[0]), Node("key", node.a[0]))
+            k = self.choose(key, 1 + len(forms))
+            if k:
+                return self.subscripted(node.a[0], self.type_name(*kind), node.size, *forms[k - 1])
         return "*(%s *)%s" % (self.type_name(*kind), self.pointer(node.a[0]))
+
+    def subscripts(self, spot, size):
+        """Ways to write an access as an array element: (terms that become subscripts, position of the pinned one)."""
+        parts = self.terms(spot)
+        if len(parts) < 2:
+            return []
+        indexes = [part for part in parts if part.op not in ("laddr", "addr", "const") and scaled(part)[1] % size == 0
+                   and (scaled(part)[1] > 1 or size == 1)]
+        indexes.sort(key=lambda part: -scaled(part)[1])
+        chains = []
+        for count in range(min(3, len(indexes)), 0, -1):
+            for chain in itertools.combinations(indexes, count):
+                factors = [scaled(part)[1] for part in chain]
+                if all(a > b and a % b == 0 for a, b in zip(factors, factors[1:])) and (count == 1 or factors[-1] == size):
+                    chains.append(chain)
+        return [(chain, pin) for pin in (None, 0, 1, 2) for chain in chains if pin is None or pin < len(chain)]
+
+    def subscripted(self, spot, type_name, size, chain, pin):
+        factors = [scaled(part)[1] for part in chain]
+        rest = [part for part in self.terms(spot) if not any(part is index for index in chain)]
+        inner = rest[0]
+        for part in rest[1:]:
+            inner = Node("bin", inner, part, v="+")
+        pointer = self.pointer(inner)
+        dimensions = [a // b for a, b in zip(factors, factors[1:])]
+        if factors[-1] != size:
+            dimensions.append(factors[-1] // size)
+        cast = "%s (*)%s" % (type_name, "".join("[%d]" % count for count in dimensions)) if dimensions else type_name + " *"
+        texts = []
+        for position, part in enumerate(chain):
+            index = scaled(part)[0]
+            texts.append("[%s]" % (self.wrapped(index, 0, "[0]") if position == pin else self.expr(index)))
+        return "((%s)%s)%s%s" % (cast, pointer, "".join(texts), "[0]" if factors[-1] != size else "")
 
     def base(self, spot):
         if spot.op == "laddr":
@@ -1387,7 +1455,7 @@ class Writer:
     def wrapped(self, node, level, style="+ 0"):
         """The same value in a folded no-op that moves the operand in the compiler's evaluation order."""
         if node.op == "mul":
-            return "(%s + 0) * %s" % (self.expr(node.a[0], 10), number(node.v))
+            return "%s * %s" % (self.wrapped(node.a[0], 11, style if style == "[0]" else "+ 0"), number(node.v))
         if node.op == "shl":
             text = "(%s + 0) << %s" % (self.expr(node.a[0], 10), self.expr(node.a[1], 10))
             return "(%s)" % text if level > 9 else text
@@ -1418,10 +1486,13 @@ class Writer:
             spellings += [(order, k, "shift") for order in orders for k in range(count)
                           if scaled(real[k])[1] != 1 and amount % scaled(real[k])[1] == 0]
         if count + (head is not None) > 1:
+            spellings += [(order, k, "[0]") for order in orders for k in range(count)]
             spellings += [(order, k, "+ 0") for order in orders for k in range(count)]
             spellings += [(order, k, "* 1") for order in orders for k in range(count) if real[k].op not in ("mul", "shl")]
         if frame_offset is not None and count:
             spellings += [(order, None, "frame") for order in orders]
+        if head is None and amount and count > 1:
+            spellings += [(order, None, "middle") for order in orders]
         if head is None and amount and parts[-1].op != "const":
             spellings.append((orders[0], None, "early"))
         order, chosen, style = spellings[self.choose(node, len(spellings))]
@@ -1436,6 +1507,9 @@ class Writer:
                 texts.append(self.scaled_shift(real[position], amount))
             else:
                 texts.append(self.wrapped(real[position], 11, style))
+        if style == "middle":
+            texts[0] = "%s %s %s" % (texts[0], "-" if amount < 0 else "+", number(abs(amount)))
+            return " + ".join(texts)
         inner = " + ".join(texts)
         rest = 0 if style == "shift" else amount
         if style == "frame":
@@ -1941,7 +2015,7 @@ def attempt(targets, tag, refining=0):
             if source != sources[va]:
                 again[va] = source
     for va, state in (evaluate(session, again, tag) if again else {}).items():
-        if state[1] is not None and state[1] < results[va][1]:
+        if state[0] or (state[1] is not None and state[1] < results[va][1]):
             sources[va], results[va] = again[va], state
     return sources, results, failures
 

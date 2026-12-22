@@ -1,0 +1,170 @@
+// MATCH: exact
+// Oracle function at virtual address 0x00502a10. Written by tools/match_decomp.py from the oracle's instructions.
+
+extern char DAT_00417c60[];
+extern char DAT_004203c0[];
+extern char DAT_004799b0[];
+extern char DAT_00481250[];
+extern char DAT_004a42c0[];
+extern char DAT_004a6590[];
+extern int DAT_0057b2e6;
+extern int DAT_0057b2ea;
+extern char DAT_00589f00[];
+extern char DAT_00589fb0[];
+extern int DAT_00589fb4;
+extern int DAT_00589fc4;
+extern char DAT_00589fcc[];
+extern int DAT_0058abe0;
+extern unsigned char DAT_0066dc37;
+extern int DAT_00695f00;
+extern int DAT_0069c994;
+extern char DAT_0069eb3b[];
+extern unsigned char DAT_006b4756;
+extern char DAT_006dace0[];
+extern short DAT_006dc7e0;
+extern char DAT_006dd3f0[];
+extern int DAT_006e932c;
+extern int DAT_006f7348;
+extern char DAT_0071b80c[];
+extern char DAT_0071b814[];
+extern int FUN_0043c3a0();
+extern int FUN_0044d760();
+extern int FUN_00450060();
+extern int FUN_004500e0();
+extern int FUN_004ac150();
+extern int FUN_005032c0();
+extern int FUN_00504160();
+extern int FUN_005068a0();
+extern int FUN_00506b90();
+extern int FUN_00506c40();
+extern int FUN_00507c30();
+extern int FUN_00507e90();
+extern int FUN_00507f90();
+extern int FUN_00508290();
+__declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
+extern int sprintf();
+
+void FUN_00502a10(int param_1, int param_2)
+{
+#pragma pack(push, 1)
+  struct {
+    int local_f0;
+    int local_ec;
+    int local_e8;
+    int local_e4;
+    char local_e0[16];
+    int local_d0;
+    char pad_1[4];
+    char local_c8[200];
+  } _f;
+#pragma pack(pop)
+
+  switch (*(int *)(param_1 + 0x10)) {
+  case 0:
+    *(int *)(param_2) = 1;
+    return;
+  case 0x1f:
+    FUN_00507f90(0x3e8);
+    FUN_00504160(0xfc, DAT_006dc7e0, 0x21);
+    FUN_00507f90(0x3e8);
+    return;
+  case 0x19:
+    FUN_00504160(0xfc, DAT_006dc7e0, 0x10);
+    FUN_00507f90(0x3e8);
+    return;
+  case 2:
+    if (*(unsigned char *)(DAT_0069eb3b + *(int *)(param_1) * 0xe78) == 1) {
+      *(int *)(param_2) = 1;
+    }
+    else {
+      *(int *)(param_2) = 0;
+    }
+    *(char *)(DAT_0069eb3b + *(int *)(param_1) * 0xe78) = 1;
+    return;
+  case 0x75:
+    if (DAT_0066dc37 == 0) {
+      *(int *)(param_2) = 0;
+    }
+    else {
+      if (FUN_00507c30() != 0 || FUN_00450060(1) != 0 || FUN_004500e0(1) != 0) {
+        if (DAT_0058abe0 == (int)DAT_00481250 && FUN_00450060(1) != 0) {
+          *(int *)(param_2) = 0;
+        }
+        else {
+          *(int *)(param_2) = 1;
+        }
+      }
+      else {
+        *(int *)(param_2) = 0;
+      }
+    }
+    return;
+  case 3:
+    if (*(unsigned char *)(DAT_00589f00 + DAT_0057b2e6 * 0x22) == 1) {
+      *(char *)(DAT_0069eb3b + *(int *)(param_1) * 0xe78) = 1;
+      *(int *)(DAT_00589fb0 + *(int *)(param_1 + 4) * 4) = *(int *)(param_1);
+      _f.local_e8 = *(int *)(param_1);
+      _f.local_ec = *(int *)(param_1 + 4);
+      FUN_00506c40(0x5e, 0, 0xfb, 0, (int)&_f.local_ec, 8);
+      DAT_00589fc4++;
+      if ((DAT_0057b2ea + 0) == DAT_00589fc4) {
+        FUN_00507e90();
+        for (_f.local_e4 = 0; ((&DAT_0057b2ea)[0] + 0) > _f.local_e4; _f.local_e4++) {
+          FUN_005032c0(*(int *)(DAT_00589fb0 + _f.local_e4 * 4), _f.local_e4);
+          if (DAT_00589fb4 == 0) {
+            DAT_00589fb4 = *(int *)DAT_00589fb0;
+          }
+        }
+        FUN_0043c3a0();
+        _f.local_d0 = 4;
+        FUN_00506b90(0xfe, 0, (int)_f.local_e0, 0);
+        sprintf((int)_f.local_c8, (int)DAT_0071b80c, (int)DAT_006dd3f0, "GpGame.mod");
+        FUN_004ac150(1, (int)_f.local_c8);
+        FUN_005068a0(0xfb, (int)DAT_0071b814, 0x46);
+      }
+    }
+    return;
+  case 4:
+    FUN_00507e90();
+    return;
+  case 1:
+    *(int *)(param_2) = 1;
+    *(int *)(param_2 + 0xc) = (int)DAT_00589fcc;
+    FUN_00508290();
+    return;
+  case 0x47:
+    *(int *)(param_2) = 0;
+    *(int *)(param_2 + 8) = DAT_006dc7e0;
+    if (*(int *)(param_1) == 8) {
+      if (DAT_00695f00 == (int)DAT_00417c60 && *(int *)(param_1 + 8) == DAT_0069c994) {
+        *(int *)(param_2) = 1;
+      }
+    }
+    else {
+      if (DAT_00695f00 == (int)DAT_004203c0 && *(int *)(param_1 + 8) == DAT_0069c994) {
+        *(int *)(param_2) = 1;
+      }
+    }
+    return;
+  case 0x4d:
+    if (DAT_00695f00 == (int)DAT_004799b0) {
+      *(int *)(param_2) = 1;
+    }
+    else {
+      *(int *)(param_2) = 0;
+    }
+    return;
+  case 0x32:
+    if ((DAT_00695f00 == (int)DAT_004a42c0 && DAT_0069c994 == 0) || DAT_00695f00 == (int)DAT_004a6590) {
+      *(int *)(param_2) = 1;
+      *(int *)(param_2 + 8) = DAT_006b4756;
+    }
+    else {
+      *(int *)(param_2) = 0;
+      LoadStringA(DAT_006f7348, 0x3b27, (int)DAT_006dace0, 0xff);
+      _f.local_f0 = (int)DAT_006dace0;
+      FUN_0044d760(DAT_006e932c, _f.local_f0, "Grand Prix Manager 2", 0);
+    }
+    return;
+  }
+}

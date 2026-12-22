@@ -88,6 +88,13 @@ def test_control_flow_is_recovered_in_source_form(session, stdcall):
     (0x00458B00, "loop condition with a side effect"),
     (0x004B3280, "function returning char"),
     (0x00526B00, "short against int comparison order"),
+    (0x004428F0, "operands swapped, which the masked score cannot see"),
+    (0x00502670, "switch with nothing but a default"),
+    (0x0051E7C0, "switch with a range of cases"),
+    (0x0044DDC0, "array filled with zeros"),
+    (0x004F4BD0, "test of the high byte of a word"),
+    (0x00454A30, "smaller of two values, first one loaded first"),
+    (0x005242B0, "array indexed from below its start"),
 ])
 def test_known_functions_decompile_exactly(session, stdcall, va, why):
     _, results, failures = match_decomp.attempt([va], "test", 12)
