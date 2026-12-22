@@ -3,16 +3,14 @@
 
 #include "result.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern int network_player;
 extern int network_mode;
 extern char weather_now;
 extern char lap_record_broken;
-extern char DAT_006b1ca0[];
-extern char DAT_006b1ca2[];
-extern char DAT_006b1ca4[];
-extern char DAT_006b1ca8[];
-extern char DAT_006b1caa[];
-extern char DAT_006b1cac[];
 extern char qualifying_count[];
 extern int send_packet();
 
@@ -47,15 +45,15 @@ void send_qualifying_times(void)
     _f.local_4 = 0;
     if (network_mode != 0 && network_player == 0) {
         for (_f.i = 0; *(short *)qualifying_count > _f.i; _f.i++) {
-            *(char *)(_f.local_144 + _f.i * 8) = *(char *)(DAT_006b1ca2 + _f.i * 0x1a);
-            *(char *)(_f.local_143 + _f.i * 8) = *(char *)(DAT_006b1ca4 + _f.i * 0x1a);
-            *(char *)(_f.local_140 + _f.i * 8) = *(char *)(DAT_006b1ca8 + _f.i * 0x1a);
-            *(char *)(_f.local_13f + _f.i * 8) = *(char *)(DAT_006b1caa + _f.i * 0x1a);
+            *(char *)(_f.local_144 + _f.i * 8) = qualifying_times[_f.i].driver;
+            *(char *)(_f.local_143 + _f.i * 8) = qualifying_times[_f.i].team;
+            *(char *)(_f.local_140 + _f.i * 8) = qualifying_times[_f.i].minutes;
+            *(char *)(_f.local_13f + _f.i * 8) = qualifying_times[_f.i].seconds;
             *(short *)(_f.local_13e + _f.i * 8) = qualifying_times[_f.i].fraction;
-            *(char *)(_f.local_142 + _f.i * 8) = *(char *)(DAT_006b1ca0 + _f.i * 0x1a);
-            *(char *)(_f.local_141 + _f.i * 8) = qualifying_times[_f.i].unknown_10[2];
+            *(char *)(_f.local_142 + _f.i * 8) = qualifying_times[_f.i].car;
+            *(char *)(_f.local_141 + _f.i * 8) = qualifying_times[_f.i].qualified;
         }
-        _f.local_4 = *(short *)DAT_006b1cac + (*(short *)DAT_006b1ca8 * 0x3c + *(short *)DAT_006b1caa) * 0x3e8;
+        _f.local_4 = qualifying_times[0].fraction + (qualifying_times[0].minutes * 0x3c + qualifying_times[0].seconds) * 0x3e8;
         _f.local_4 = _f.local_4 * 0x6b;
         _f.local_4 = _f.local_4 / 0x64;
         _f.local_160 = _f.local_4 / 0xea60;

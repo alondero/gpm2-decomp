@@ -3454,3 +3454,6 @@ unread_panel_number	0x006be6f8	store_window and restore_window keep it with each
 unread_movie_number_1	0x005b0478	play_movie clears it; never read
 unread_movie_number_2	0x005b047a	play_movie clears it; never read
 unread_race_flag_5	0x0061b26c	one byte; saved, never read
+unread_race_flag_6	0x0066e507	one byte; saved, never read
+tv_queue_block	0x006510d1	queue_tv_event queues only while it is 0, 1 or 10; race_step clears it, nothing sets it
+unread_time_control_byte	0x00716259	reset_game_data and time_control_panel_action clear it; never read

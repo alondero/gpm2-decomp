@@ -43,7 +43,7 @@ void draw_pick_driver_to_view_panel(void)
     draw_panel_text(text_4, 0x1cc, 0x24, 0, 0xdc);
     for (; team_2 < 0xd; team_2 = team_2 + 1) {
         if (teams[team_2].control != 2) {
-            if (team_2 == page_subject + 0 + 0) {
+            if (team_2 == page_subject) {
                 the_colour = 0xdc;
                 colour_2 = 0xdc;
             }

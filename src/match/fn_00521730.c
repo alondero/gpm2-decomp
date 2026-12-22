@@ -4,7 +4,6 @@
 #include "result.h"
 #include "car.h"
 
-extern int unused_0;
 extern char car_incident;
 extern short laps_to_run;
 extern short car_count;

@@ -1,7 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00408400.
 
-extern int unused_0;
 extern char text_buffer[];
 extern char game_folder;
 extern char title_buffer[];
@@ -21,18 +20,18 @@ extern int toupper();
 
 int find_media_folder(void)
 {
-    int title;
-    int this_format;
-    int f;
-    int file;
-    char this_name[200];
-    char buffer[4];
     unsigned char letter;
     char local_90_a;
+    int title;
+    char this_name[200];
     char local_8c_p[16];
+    int file;
+    int this_format;
     char buffer_a[20];
+    char buffer[4];
     char text_9[100];
     int local_4_l;
+    int f;
 
     local_4_l = 0;
     GetPrivateProfileStringA("GPM_PATHS", "CD", "d:\\", (int)&local_90_a, 0x14, "GPM2MICP.INI");

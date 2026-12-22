@@ -5,9 +5,6 @@
 #include "staff.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern unsigned char DAT_006b6604;
 extern unsigned char testing_costs;
 int find_engineer(int team);
 int find_mechanic(int team);
@@ -15,9 +12,9 @@ int find_mechanic(int team);
 unsigned int cost_of_testing(int team, unsigned int track)
 {
     int loop_2;
-    int the_sum;
-    unsigned int the_result;
     int this_second;
+    unsigned int the_result;
+    int the_sum;
     int the_first;
 
     the_result = 50000;

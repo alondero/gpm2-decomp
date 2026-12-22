@@ -409,11 +409,11 @@ void finish_race(void)
             else {
                 book_payment(player_team, 0x19, teams[player_team].loan_instalment);
             }
-            if ((unsigned int)teams[player_team].loan < 0x20) {
+            if (teams[player_team].loan < 0x20) {
                 teams[player_team].loan_remaining = 0;
             }
             else {
-                teams[player_team].loan_remaining = teams[player_team].loan_remaining - ((unsigned int)teams[player_team].loan >> 5);
+                teams[player_team].loan_remaining = teams[player_team].loan_remaining - (teams[player_team].loan >> 5);
             }
             teams[player_team].loan_remaining = teams[player_team].loan_remaining > 0 ? teams[player_team].loan_remaining : 0;
             if (teams[player_team].loan_races_left == 1) {
@@ -427,7 +427,7 @@ void finish_race(void)
                 teams[player_team].loan_instalment = loan_6;
             }
             else {
-                teams[player_team].loan_instalment = teams[player_team].loan_rate * teams[player_team].loan_remaining / 0x640 + ((unsigned int)teams[player_team].loan >> 5);
+                teams[player_team].loan_instalment = teams[player_team].loan_rate * teams[player_team].loan_remaining / 0x640 + (teams[player_team].loan >> 5);
             }
             if (teams[player_team].loan_races_left == 0) {
                 teams[player_team].loan_remaining = 0;
@@ -798,7 +798,7 @@ void finish_race(void)
                 drivers[local_38_e].absence_races = local_78_d + 1;
                 drivers[local_38_e].absence_cause = 0;
                 add_news(0x15, local_38_e, drivers[local_38_e].absence_cause);
-                send_mail(drivers[local_38_e].team, 0, 9, local_38_e, drivers[local_38_e].absence_cause, (char)drivers[local_38_e].absence_races);
+                send_mail(drivers[local_38_e].team, 0, 9, local_38_e, drivers[local_38_e].absence_cause, drivers[local_38_e].absence_races);
             }
         }
         if (local_38_e < 0xd && teams[local_38_e].control != 2) {

@@ -11,7 +11,6 @@ extern unsigned char chosen_circuit;
 extern char chosen_country;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_006b6604[];
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -114,7 +113,7 @@ void choose_circuit_page_action(void)
         }
         restore_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
         chosen_circuit = active_control - 3;
-        chosen_country = *(char *)(DAT_006b6604 + chosen_circuit * 0x94);
+        chosen_country = tracks[chosen_circuit].country;
         redraw_circuit(1);
         show_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
         return;

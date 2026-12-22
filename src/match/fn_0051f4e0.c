@@ -4,8 +4,6 @@
 #include "course.h"
 #include "car.h"
 
-extern int DAT_0068ec62;
-
 void put_car_in_pit(int car, int team)
 {
     cars[car].x =
@@ -21,5 +19,5 @@ void put_car_in_pit(int car, int team)
     cars[car].field_02c = 0;
     cars[car].pit_position = course.pit_places[team] + 1;
     cars[car].pit_progress =
-        (short)((cars[car].pit_position * 0xbe) / DAT_0068ec62);
+        (short)((cars[car].pit_position * 0xbe) / course.pit_point_count);
 }

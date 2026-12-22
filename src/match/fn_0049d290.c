@@ -5,14 +5,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-
 int cooling_is_good_enough(int team, int seat)
 {
     int the_part;

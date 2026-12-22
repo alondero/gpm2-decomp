@@ -6,7 +6,6 @@
 #include <windows.h>
 #undef sprintf
 
-extern int unused_0;
 extern int stand_in_drivers;
 extern int ended_contracts;
 extern unsigned char mechanic_names;
@@ -24,6 +23,12 @@ int sprintf();
 
 void show_contract_changes(void)
 {
+    struct mid_frame {
+        unsigned char trimmed [132];
+        int local_19c;
+        UINT string_id;
+        int *local_194;
+    } mm;
     struct head_frame {
         char *title;
         char *format;
@@ -33,12 +38,6 @@ void show_contract_changes(void)
         int driver;
     } ww;
     int c;
-    struct mid_frame {
-        unsigned char trimmed [132];
-        int local_19c;
-        UINT string_id;
-        int *local_194;
-    } mm;
     char text_9 [400];
     mm.local_194 = &ended_contracts + 1;
     for (c = 0; c < ended_contracts; c = c + 1) {

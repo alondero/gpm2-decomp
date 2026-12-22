@@ -19,16 +19,16 @@ int car_in_place(int place);
 
 void clear_team_times(void)
 {
-    int this_row_count;
-    int final_measure_3;
-    int the_row;
-    int this_second_output;
-    int b;
-    int second_measure_2;
-    int the_final_output;
+    int other_car;
     int first_output_5;
     int this_first_measure;
-    int other_car;
+    int the_final_output;
+    int final_measure_3;
+    int this_row_count;
+    int this_second_output;
+    int the_row;
+    int second_measure_2;
+    int b;
 
     the_row = 0;
     b = 0x20;
@@ -43,7 +43,7 @@ void clear_team_times(void)
 row_loop_increment:
     the_row = the_row + 1;
 row_loop_test:
-    if (the_row < (this_row_count + 0)) {
+    if (the_row < this_row_count) {
         {
             b = b + 0xf;
             other_car = car_in_place(the_row);

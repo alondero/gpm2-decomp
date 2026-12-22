@@ -4,14 +4,12 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int unused_0;
-extern int unused_1;
 extern unsigned int movie_file;
 
 unsigned int read_movie(LPVOID buffer, int size)
 {
-    long the_result;
     int the_length;
+    long the_result;
 
     the_length = size;
     the_result = _hread(movie_file, buffer, the_length);

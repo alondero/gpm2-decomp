@@ -10,8 +10,6 @@
 extern char car_out_text[];
 extern int car_out_shown;
 extern char engine_names[];
-extern char DAT_006b47ae[];
-extern char DAT_006b4808[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -28,32 +26,32 @@ extern int strcpy();
 
 void draw_car_out_panel(void)
 {
-    int format_a;
-    char other_name[200];
-    int format_2;
+    int format_m;
     int the_format;
-    int format_6;
+    int format_j;
     int format_5;
-    int format_k;
+    int format_7;
     int format_i;
+    char trimmed_4[52];
+    char other_name[200];
+    int format_a;
+    int format_l;
+    int format_6;
     int car_2;
+    int format_k;
     int format_9;
     int local_9;
-    int driver_a;
-    int format_l;
-    int format_j;
-    int seat_3;
-    char trimmed_4[52];
-    char text_j[200];
     int team_2;
+    int format;
+    int seat_3;
+    int driver_a;
+    int format_n;
+    char text_j[200];
     int this_format;
     int the_kind;
-    int format;
-    int format_8;
+    int format_2;
     int the_component;
-    int format_n;
-    int format_7;
-    int format_m;
+    int format_8;
 
     car_2 = cars_out[car_out_shown].car;
     the_kind = cars_out[car_out_shown].kind;
@@ -99,7 +97,7 @@ void draw_car_out_panel(void)
             LoadStringA(app_instance, 0x26d7, (int)text_buffer, 0xff);
             format_8 = (int)text_buffer;
             sprintf((int)text_j, format_8, driver_name(driver_a), (int)trimmed_4);
-            *(char *)(DAT_006b4808 + team_2 * 0x1b0 + seat_3 * 0x90) = 0;
+            chassis[team_2][seat_3].engine_fitted = 0;
         }
         break;
     case 0x1b:
@@ -171,7 +169,7 @@ void draw_car_out_panel(void)
                 break;
             case 4:
                 for (the_component = 0; the_component < 0x13; the_component++) {
-                    if (part_can_be_changed(team_2, seat_3, the_component) != 0 && *(short *)(DAT_006b47ae + team_2 * 0x1b0 + seat_3 * 0x90 + the_component * 2) == 0) {
+                    if (part_can_be_changed(team_2, seat_3, the_component) != 0 && chassis[team_2][seat_3].condition[the_component] == 0) {
                         break;
                     }
                 }

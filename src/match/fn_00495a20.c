@@ -22,7 +22,6 @@ extern char pit_is_busy;
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern int DAT_0068ec62;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
@@ -75,7 +74,7 @@ void pit_stop_step(int car)
         f.local_a8 = (int)cars[car].pit_position;
         cars[car].pit_position =
             (short)(((int)(int)cars[car].pit_progress *
-            (int)DAT_0068ec62 & 0xffffffffU) / 0xbe);
+            course.pit_point_count & 0xffffffffU) / 0xbe);
         if ((race_view_on != 0) &&
             (find_car_in_front(car, course.pit_points[cars[car].pit_position].x
             - 4,
@@ -94,7 +93,7 @@ void pit_stop_step(int car)
                 goto LAB_00495e91;
             }
         }
-        if (cars[car].pit_position < DAT_0068ec62) {
+        if (cars[car].pit_position < course.pit_point_count) {
             cars[car].x =
                 course.pit_points[cars[car].pit_position].x - 4;
             cars[car].y =
@@ -106,7 +105,7 @@ void pit_stop_step(int car)
             ((rand() * 300) / 0x7fff == 0) &&
             (cars[car].position < 6)) {
             play_commentary(0x3e, 0, 0x13,
-                (int)(char)drivers[cars[car].driver].id,
+                (int)drivers[cars[car].driver].id,
                 teams[cars[car].team].name, 0, 0);
         }
     }
@@ -172,7 +171,7 @@ LAB_00495e91:
             cars[car].laps_since_pit = 0xffff;
             if (session_type == 5) {
                 play_commentary(0x3e, 0, 0x18,
-                    (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
+                    (int)drivers[cars[car].driver].id, 0, 0, 0);
             }
             return;
         }
@@ -183,7 +182,7 @@ LAB_00495e91:
                     (&car_incident)[car] = 0xd;
                     report_car_incident(car, car, 0x69, 0);
                     play_commentary(0x3d, 0, 0xb,
-                        (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
+                        (int)drivers[cars[car].driver].id, 0, 0, 0);
                     return;
                 }
                 report_car_incident(car, car, 0x6c, 0);
@@ -198,11 +197,11 @@ LAB_00495e91:
                 }
                 if ((session_type == 5) && ((rand() * 3) / 0x7fff == 0)) {
                     play_commentary(0x3e, 0, 0xe,
-                        (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
+                        (int)drivers[cars[car].driver].id, 0, 0, 0);
                 }
                 else if (session_type == 2) {
                     play_commentary(0x3e, 0, 0xe,
-                        (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
+                        (int)drivers[cars[car].driver].id, 0, 0, 0);
                 }
             }
             else {
@@ -227,7 +226,7 @@ LAB_00495e91:
                         --cars[car].pit_progress;
                         cars[car].pit_position =
                             (short)(((int)(int)cars[car].pit_progress *
-                            (int)DAT_0068ec62 & 0xffffffffU) / 0xbe);
+                            course.pit_point_count & 0xffffffffU) / 0xbe);
                         cars[car].pit_x =
                             course.pit_points[cars[car].pit_position].x - 4;
                         cars[car].x =
@@ -272,11 +271,11 @@ LAB_00495e91:
         }
         return;
     }
-    if (cars[car].pit_position >= DAT_0068ec62) {
+    if (cars[car].pit_position >= course.pit_point_count) {
         cars[car].x = (short)f.local_a0;
         cars[car].y = (short)f.local_a4;
-        f.local_a0 = (int)course.pit_points[DAT_0068ec62 - 1].x - 4;
-        f.local_a4 = (int)course.pit_points[DAT_0068ec62 - 1].y - 4;
+        f.local_a0 = (int)course.pit_points[course.pit_point_count - 1].x - 4;
+        f.local_a4 = (int)course.pit_points[course.pit_point_count - 1].y - 4;
         cars[car].state = 8;
         cars[car].speed_step = 0;
         cars[car].track_position =
@@ -314,7 +313,7 @@ LAB_00495e91:
                 0x14 + 0xb;
             if (((rand() * f.local_b8) / 0x7fff == 0) && (session_type == 5)) {
                 cars[car].pit_request = 3;
-                play_commentary(0x3e, 0, 1, (int)(char)drivers[cars[car].driver].id,
+                play_commentary(0x3e, 0, 1, (int)drivers[cars[car].driver].id,
                     0, 0, 0);
                 report_incident(7, car, 0xffffffff);
                 LoadStringA(app_instance, 0x238f, &text_buffer, 0xff);
@@ -334,7 +333,7 @@ LAB_00495e91:
         }
         if ((session_type == 5) && ((rand() * 3) / 0x7fff == 0)) {
             play_commentary(0x3e, 0, 0x11,
-                (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
+                (int)drivers[cars[car].driver].id, 0, 0, 0);
         }
         update_positions();
         if ((network_mode != 0) &&

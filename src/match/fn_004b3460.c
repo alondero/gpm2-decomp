@@ -10,7 +10,6 @@ extern int speech_header;
 extern char mixer_wave;
 extern int speech_data_length;
 extern char mixer_loaded;
-extern char s_mix_wav_007193e8[];
 int strcmp();
 
 char load_mixer(void)
@@ -19,7 +18,7 @@ char load_mixer(void)
     int the_filename;
     int the_handle;
 
-    the_filename = (int)s_mix_wav_007193e8;
+    the_filename = "mix.wav";
     the_handle = _lopen(the_filename, 0);
     if (the_handle == -1) {
         return 0;

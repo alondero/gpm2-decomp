@@ -9,7 +9,6 @@
 #include "team.h"
 
 extern int page_choice_3;
-extern unsigned char DAT_0069ec14;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -122,12 +121,12 @@ void draw_mannings_mail(int team)
             LoadStringA(app_instance, 0x2237, &text_buffer, 0xff);
             slot14_2 = &text_buffer;
             draw_text(slot14_2, 0xdc, (row_l - 3) * 15 + the_base, 0);
-            if (((&DAT_0069ec14)[player_team * 0xe78 + row_l * 4] & 2) == 2) {
+            if ((teams[player_team].insurance_premium[row_l] & 2) == 2) {
                 LoadStringA(app_instance, 0x2238, &text_buffer, 0xff);
                 slot15_2 = &text_buffer;
                 draw_text(slot15_2, 300, (row_l - 3) * 15 + the_base, 0);
             }
-            if (((&DAT_0069ec14)[player_team * 0xe78 + row_l * 4] & 4) == 4) {
+            if ((teams[player_team].insurance_premium[row_l] & 4) == 4) {
                 LoadStringA(app_instance, 0x2239, &text_buffer, 0xff);
                 slot16_2 = &text_buffer;
                 draw_text(slot16_2, 0x15e, (row_l - 3) * 15 + the_base, 0);

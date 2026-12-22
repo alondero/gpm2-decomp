@@ -3,9 +3,6 @@
 
 #include "team.h"
 
-extern char DAT_0069eea0[];
-extern char DAT_0069eeb8[];
-extern char DAT_0069eed0[];
 extern char DAT_0069f05a[];
 extern char DAT_0069f0c6[];
 extern char text_buffer[];
@@ -13,8 +10,6 @@ extern short player_team;
 extern char text_colour;
 extern int page_button_pictures;
 extern int app_instance;
-extern char DAT_00715fa8[];
-extern char DAT_00715fbc[];
 extern int short_rating_bars;
 extern int draw_text();
 extern int draw_picture();
@@ -24,27 +19,27 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_research_projects_page(void)
 {
-    int text_7;
-    int local_9;
-    int d;
-    int text;
-    int f;
     int local_8;
-    int text_8;
-    int text_b;
-    int text_2;
-    int local_13;
-    int c;
-    int text_c;
-    int p;
     int text_e;
-    int local_17;
-    int the_text;
+    int local_9;
+    int text_b;
     int text_5;
-    int text_6;
-    int text_4;
-    int e;
+    int text_2;
+    int text_8;
+    int text_c;
+    int text;
+    int the_text;
+    int p;
+    int local_13;
+    int f;
+    int d;
     int text_3;
+    int text_4;
+    int text_7;
+    int local_17;
+    int text_6;
+    int e;
+    int c;
 
     d = 0x6b;
     draw_page_background(0x62);
@@ -71,15 +66,15 @@ void draw_research_projects_page(void)
         if (local_13 != 0) {
             if (local_13 > 5) {
                 draw_text((&short_rating_bars)[4], 0xae, d, 0);
-                draw_text(*(int *)(DAT_00715fa8 + local_13 * 4), 0xae, d + 0xe, 0);
+                draw_text((&short_rating_bars)[local_13 - 6], 0xae, d + 0xe, 0);
             }
             else {
-                draw_text(*(int *)(DAT_00715fbc + local_13 * 4), 0xae, d, 0);
+                draw_text((&short_rating_bars)[local_13 - 1], 0xae, d, 0);
             }
         }
         else {
             text_colour = 0xb;
-            if (((short *)(DAT_0069eea0 + player_team * 0xe78))[f] != 0 || ((short *)(DAT_0069eeb8 + player_team * 0xe78))[f] != 0 || ((short *)(DAT_0069eed0 + player_team * 0xe78))[f] != 0) {
+            if (((short *)(&teams[player_team].line_share[0].line[0]))[f] != 0 || ((short *)(&teams[player_team].line_share[1].line[0]))[f] != 0 || ((short *)(&teams[player_team].line_share[2].line[0]))[f] != 0) {
                 LoadStringA(app_instance, 0x3b67, (int)text_buffer, 0xff);
                 text_c = (int)text_buffer;
                 draw_text(text_c, 0xae, d - 3, 0);

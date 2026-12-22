@@ -19,8 +19,8 @@ void insert_high_score(int data)
 {
     int index;
 
-    if ((int)(&high_scores + 0) + 0x384 != data) {
-        memmove((int)(&high_scores + 0) + 0x384, data, 0x3c);
+    if ((int)(&high_scores) + 0x384 != data) {
+        memmove((int)(&high_scores) + 0x384, data, 0x3c);
     }
     qsort(&high_scores, 0x10, 0x3c, compare_high_scores);
     data = (int)&high_scores;

@@ -12,21 +12,16 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
-extern int unused_7;
-extern int unused_0;
 extern int network_player;
 extern int network_mode;
 extern short page_context;
 extern int marked_part;
 extern int page_flags;
-extern char DAT_00692f9c[];
 extern int page_event;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_0069f16c[];
 extern char unsaved_changes;
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_flags;
 extern int panel_control;
@@ -49,43 +44,39 @@ extern int send_car_action();
 
 void part_shelf_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_1c;
-        int local_18;
-        int local_14;
-        int car;
-        int local_c;
-        int i;
-        int place;
-    } _f;
-#pragma pack(pop)
+    int local_4;
+    int the_car;
+    int this_place;
+    int local_3;
+    int local_1;
+    int i;
+    int local_2;
 
     if (ui_mode == 0xa) {
-        _f.local_c = panel_controls[panel_control].value;
+        local_1 = panel_controls[panel_control].value;
     }
     else {
-        _f.local_c = page_controls[active_control].value;
+        local_1 = page_controls[active_control].value;
     }
     switch (panel_control) {
     case 0:
-        _f.local_c = marked_part;
+        local_1 = marked_part;
         close_panel(0);
-        _f.local_c = ((unsigned char (*)[16])(DAT_0069f16c + page_choice_1 * 0xe78 + _f.local_c))[page_choice_3][0];
-        if (_f.local_c != 0x10 && parts[(page_choice_3 << 4) + _f.local_c].cost >= 0) {
-            if (fit_part(page_choice_1, page_choice_2, page_choice_3, _f.local_c, 1) == 0) {
+        local_1 = teams[page_choice_1].part_owned[page_choice_3][local_1];
+        if (local_1 != 0x10 && parts[(page_choice_3 << 4) + local_1].cost >= 0) {
+            if (fit_part(page_choice_1, page_choice_2, page_choice_3, local_1, 1) == 0) {
             }
             else {
                 unsaved_changes = 1;
-                fitted_part(page_choice_1, page_choice_2, page_choice_3, _f.local_c, 1);
+                fitted_part(page_choice_1, page_choice_2, page_choice_3, local_1, 1);
                 if (network_mode != 0 && network_player != 0 && page_context == 5) {
-                    _f.car = page_choice_1 * 3 + page_choice_2;
-                    send_race_action(0, _f.car, 6, page_choice_3, _f.local_c);
+                    the_car = page_choice_1 * 3 + page_choice_2;
+                    send_race_action(0, the_car, 6, page_choice_3, local_1);
                 }
                 else {
                     if (network_mode != 0 && page_context == 0) {
-                        _f.car = page_choice_1 * 3 + page_choice_2;
-                        send_car_action(0, _f.car, 0xc9, page_choice_3, _f.local_c);
+                        the_car = page_choice_1 * 3 + page_choice_2;
+                        send_car_action(0, the_car, 0xc9, page_choice_3, local_1);
                     }
                 }
             }
@@ -110,68 +101,68 @@ void part_shelf_panel_action(void)
         show_pick_internal_part_panel(page_choice_3);
         return;
     default:
-        if (parts[(page_choice_3 << 4) + _f.local_c].cost < 0) {
+        if (parts[(page_choice_3 << 4) + local_1].cost < 0) {
             return;
         }
         if (ui_mode == 0xa) {
             if (panel_event == 3) {
-                _f.local_14 = 1;
+                local_2 = 1;
             }
             else {
-                _f.local_14 = 0;
+                local_2 = 0;
             }
         }
         else {
             if (page_event == 3) {
-                _f.local_14 = 1;
+                local_2 = 1;
             }
             else {
-                _f.local_14 = 0;
+                local_2 = 0;
             }
         }
-        if (_f.local_14 != 0) {
+        if (local_2 != 0) {
             draw_part_shelf_message(0, 1);
         }
         else {
             if (ui_mode == 0xa) {
                 if (panel_event == 1) {
-                    _f.local_18 = 1;
+                    local_3 = 1;
                 }
                 else {
-                    _f.local_18 = 0;
+                    local_3 = 0;
                 }
             }
             else {
                 if (page_event == 1) {
-                    _f.local_18 = 1;
+                    local_3 = 1;
                 }
                 else {
-                    _f.local_18 = 0;
+                    local_3 = 0;
                 }
             }
-            if (_f.local_18 != 0) {
+            if (local_3 != 0) {
                 draw_part_shelf_message(panel_control - 1, 1);
             }
             else {
                 if (ui_mode == 0xa) {
-                    _f.local_1c = panel_flags & 1;
+                    local_4 = panel_flags & 1;
                 }
                 else {
-                    _f.local_1c = page_flags & 1;
+                    local_4 = page_flags & 1;
                 }
-                if (_f.local_1c != 0) {
+                if (local_4 != 0) {
                     draw_part_shelf_message(panel_control - 1, 1);
-                    for (_f.i = 0; _f.i < 0x10; _f.i++) {
-                        if (*(unsigned char *)(DAT_0069f16c + page_choice_1 * 0xe78 + _f.i + page_choice_3 * 0x10) == _f.local_c) {
+                    for (i = 0; i < 0x10; i++) {
+                        if (teams[page_choice_1].part_owned[page_choice_3][i] == local_1) {
                             break;
                         }
                     }
-                    if (((&marked_part)[0] + 0) != _f.i) {
-                        _f.place = marked_part;
+                    if (marked_part != i) {
+                        this_place = marked_part;
                         marked_part = -1;
-                        draw_shelf_part(_f.place);
-                        marked_part = _f.i;
-                        draw_shelf_part(_f.i);
+                        draw_shelf_part(this_place);
+                        marked_part = i;
+                        draw_shelf_part(i);
                     }
                 }
             }

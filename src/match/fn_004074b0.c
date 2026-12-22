@@ -3,7 +3,6 @@
 
 #include "control.h"
 
-extern char DAT_006e575c;
 extern int panel_control_count;
 char mouse_is_inside(unsigned int left, int top, unsigned int right, int bottom);
 
@@ -15,7 +14,7 @@ int panel_control_under_mouse(void)
         if (mouse_is_inside(panel_controls[index].left, panel_controls[index].top,
             panel_controls[index].right,
             panel_controls[index].bottom) == 1) {
-            if (((((&DAT_006e575c)[index * 0x40] & 1) == 1) == 0)) {
+            if ((((panel_controls[index].flags & 1) == 1) == 0)) {
                 return index;
             }
         }

@@ -10,7 +10,6 @@ extern char weather_now;
 extern unsigned char session_type;
 extern char shown_grid_slots[];
 extern char team_names[];
-extern char DAT_006b1cb2[];
 extern short qualifying_count;
 extern char text_buffer[];
 extern char text_colour;
@@ -33,169 +32,167 @@ struct block_26 { char bytes[26]; };
 
 void draw_session_times_page(void)
 {
-#pragma pack(push, 1)
+    int text_8;
+    int format_b;
+    int format_2;
+    int local_3;
+    int local_2;
+    int local_1;
+    char this_result[28];
+    int grid_slot_4;
+    int y;
+    int x;
+    char local_200[8];
     struct {
-        int text;
-        int format;
-        int format_2;
-        int local_234;
-        int local_230;
-        int local_22c;
-        char result[28];
-        int grid_slot;
-        int y;
-        int x;
-        char local_200[8];
         short other_minutes;
         short other_seconds;
-        short other_fraction;
-        char pad_1[22];
-        char local_1dc[208];
-        int local_10c;
-        char text_2[252];
-        int car;
-        int count;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    } the_record;
+    short this_other_fraction;
+    char unused_14[20];
+    char local_9[208];
+    int local_8;
+    char text_9[252];
+    int car_2;
+    int this_count;
+    int local_12;
 
-    _f.grid_slot = 0;
-    _f.local_10c = (int)_f.local_1dc;
-    _f.local_4 = 1;
+    grid_slot_4 = 0;
+    local_8 = (int)local_9;
+    local_12 = 1;
     mark_qualifiers();
     if (qualifying_count != 0) {
-        *(struct block_26 *)_f.local_200 = *(struct block_26 *)(slowest_allowed_time((int)_f.result));
+        *(struct block_26 *)local_200 = *(struct block_26 *)(slowest_allowed_time((int)this_result));
     }
     page_controls[1].value = 0;
     draw_qualifying_times_page();
-    for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot++) {
-        for (_f.car = 0; _f.car < 0x27; _f.car++) {
-            *(int *)(shown_grid_slots + _f.car * 4) = 0;
+    for (grid_slot_4 = 0; grid_slot_4 < 0x1a; grid_slot_4++) {
+        for (car_2 = 0; car_2 < 0x27; car_2++) {
+            *(int *)(shown_grid_slots + car_2 * 4) = 0;
         }
     }
-    _f.count = 0;
-    for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot++) {
-        if (_f.count >= 0xd) {
-            _f.x = 0x144;
+    this_count = 0;
+    for (grid_slot_4 = 0; grid_slot_4 < 0x1a; grid_slot_4++) {
+        if (this_count >= 0xd) {
+            x = 0x144;
         }
         else {
-            _f.x = 7;
+            x = 7;
         }
-        if (_f.count >= 0xd) {
-            _f.local_22c = _f.count - 0xd << 4;
+        if (this_count >= 0xd) {
+            local_1 = this_count - 0xd << 4;
         }
         else {
-            _f.local_22c = _f.count << 4;
+            local_1 = this_count << 4;
         }
-        _f.y = _f.local_22c + 0x98;
-        for (_f.car = 0; _f.car < 0x27; _f.car++) {
-            if (cars[_f.car].grid_slot == _f.grid_slot && *(int *)(shown_grid_slots + _f.car * 4) == 0) {
-                if (cars[_f.car].status == 2 || cars[_f.car].status == 0x16) {
-                    _f.local_230 = 1;
+        y = local_1 + 0x98;
+        for (car_2 = 0; car_2 < 0x27; car_2++) {
+            if (cars[car_2].grid_slot == grid_slot_4 && *(int *)(shown_grid_slots + car_2 * 4) == 0) {
+                if (cars[car_2].status == 2 || cars[car_2].status == 0x16) {
+                    local_2 = 1;
                 }
                 else {
-                    _f.local_230 = 0;
+                    local_2 = 0;
                 }
-                if (_f.local_230 != 0) {
-                    *(int *)(shown_grid_slots + _f.car * 4) = 1;
+                if (local_2 != 0) {
+                    *(int *)(shown_grid_slots + car_2 * 4) = 1;
                     break;
                 }
             }
         }
-        if (_f.car >= 0x27) {
-            for (_f.car = 0; _f.car < 0x27; _f.car++) {
-                if (*(int *)(shown_grid_slots + _f.car * 4) == 0 && car_is_running(_f.car) != 0 && cars[_f.car].status < 8) {
-                    *(int *)(shown_grid_slots + _f.car * 4) = 1;
+        if (car_2 >= 0x27) {
+            for (car_2 = 0; car_2 < 0x27; car_2++) {
+                if (*(int *)(shown_grid_slots + car_2 * 4) == 0 && car_is_running(car_2) != 0 && cars[car_2].status < 8) {
+                    *(int *)(shown_grid_slots + car_2 * 4) = 1;
                     break;
                 }
             }
         }
-        if (_f.car < 0x27) {
-            if (_f.count >= 0xd) {
-                _f.x = 0x144;
+        if (car_2 < 0x27) {
+            if (this_count >= 0xd) {
+                x = 0x144;
             }
             else {
-                _f.x = 7;
+                x = 7;
             }
-            if (_f.count >= 0xd) {
-                _f.local_234 = _f.count - 0xd << 4;
+            if (this_count >= 0xd) {
+                local_3 = this_count - 0xd << 4;
             }
             else {
-                _f.local_234 = _f.count << 4;
+                local_3 = this_count << 4;
             }
-            _f.y = _f.local_234 + 0x98;
+            y = local_3 + 0x98;
             text_colour = 0xb;
-            if (cars[_f.car].qualifying_minutes != 0x270f) {
-                if (time_is_longer(0, qualifying_times[_f.grid_slot].minutes, qualifying_times[_f.grid_slot].seconds, qualifying_times[_f.grid_slot].fraction, 0, _f.other_minutes, _f.other_seconds, _f.other_fraction) != 0) {
-                    *(short *)(DAT_006b1cb2 + _f.grid_slot * 0x1a) = 2;
+            if (cars[car_2].qualifying_minutes != 0x270f) {
+                if (time_is_longer(0, qualifying_times[grid_slot_4].minutes, qualifying_times[grid_slot_4].seconds, qualifying_times[grid_slot_4].fraction, 0, the_record.other_minutes, the_record.other_seconds, this_other_fraction) != 0) {
+                    qualifying_times[grid_slot_4].qualified = 2;
                     text_colour = 0x64;
                 }
                 else {
-                    *(short *)(DAT_006b1cb2 + _f.grid_slot * 0x1a) = 1;
+                    qualifying_times[grid_slot_4].qualified = 1;
                 }
             }
             if (text_colour == 0xb) {
-                if (teams[cars[_f.car].team].control == 1) {
+                if (teams[cars[car_2].team].control == 1) {
                     text_colour = 0xdc;
                 }
                 else {
                     text_colour = 0xb;
                 }
             }
-            if (cars[_f.car].qualifying_minutes != 0x270f) {
-                sprintf((int)_f.text_2, "%.2d.", _f.grid_slot + 1);
+            if (cars[car_2].qualifying_minutes != 0x270f) {
+                sprintf((int)text_9, "%.2d.", grid_slot_4 + 1);
             }
             else {
-                strcpy((int)_f.text_2, "--");
+                strcpy((int)text_9, "--");
             }
-            draw_text((int)_f.text_2, _f.x, _f.y, 0);
-            draw_text(driver_name(cars[_f.car].driver), _f.x + 0x16, _f.y, 0);
-            draw_text((int)(team_names + teams[cars[_f.car].team].name * 0x14), _f.x + 0x8a, _f.y, 0);
-            if (cars[_f.car].qualifying_minutes == 0x270f) {
-                if (cars[_f.car].best_lap_is_new == 1) {
+            draw_text((int)text_9, x, y, 0);
+            draw_text(driver_name(cars[car_2].driver), x + 0x16, y, 0);
+            draw_text((int)(team_names + teams[cars[car_2].team].name * 0x14), x + 0x8a, y, 0);
+            if (cars[car_2].qualifying_minutes == 0x270f) {
+                if (cars[car_2].best_lap_is_new == 1) {
                     LoadStringA(app_instance, 0x1c87, (int)text_buffer, 0xff);
-                    _f.format_2 = (int)text_buffer;
-                    sprintf((int)_f.text_2, _f.format_2);
+                    format_2 = (int)text_buffer;
+                    sprintf((int)text_9, format_2);
                 }
                 else {
-                    strcpy((int)_f.text_2, "--------");
+                    strcpy((int)text_9, "--------");
                 }
             }
             else {
-                sprintf((int)_f.text_2, "%.2d:%.2d.%.3d", qualifying_times[_f.grid_slot].minutes, qualifying_times[_f.grid_slot].seconds, qualifying_times[_f.grid_slot].fraction);
+                sprintf((int)text_9, "%.2d:%.2d.%.3d", qualifying_times[grid_slot_4].minutes, qualifying_times[grid_slot_4].seconds, qualifying_times[grid_slot_4].fraction);
                 if (text_colour == 0x64) {
                     page_controls[1].value = 1;
                 }
             }
-            draw_text((int)_f.text_2, _f.x + 0xe0, _f.y, 0);
+            draw_text((int)text_9, x + 0xe0, y, 0);
             if (session_type == 5) {
-                if (cars[_f.car].qualifying_minutes != 0x270f) {
-                    if (cars[_f.car].best_lap_number < 1 || cars[_f.car].best_lap_number > 0xb) {
-                        cars[_f.car].best_lap_number = rand() * 2 / 0x7fff + 3;
+                if (cars[car_2].qualifying_minutes != 0x270f) {
+                    if (cars[car_2].best_lap_number < 1 || cars[car_2].best_lap_number > 0xb) {
+                        cars[car_2].best_lap_number = rand() * 2 / 0x7fff + 3;
                     }
-                    sprintf((int)_f.text_2, "%d", cars[_f.car].best_lap_number);
-                    *(char *)(_f.local_10c + 2) = cars[_f.car].best_lap_number;
+                    sprintf((int)text_9, "%d", cars[car_2].best_lap_number);
+                    *(char *)(local_8 + 2) = cars[car_2].best_lap_number;
                 }
                 else {
-                    sprintf((int)_f.text_2, "--");
+                    sprintf((int)text_9, "--");
                 }
-                draw_text((int)_f.text_2, _f.x + 0x128 - text_width((int)_f.text_2, 0), _f.y, 0);
+                draw_text((int)text_9, x + 0x128 - text_width((int)text_9, 0), y, 0);
             }
-            _f.count++;
-            _f.local_10c += 8;
-            _f.local_4++;
+            this_count++;
+            local_8 += 8;
+            local_12++;
         }
     }
     if (qualifying_count != 0) {
         LoadStringA(app_instance, 0x2670, (int)text_buffer, 0xff);
-        _f.format = (int)text_buffer;
-        sprintf((int)_f.text_2, _f.format, _f.other_minutes, _f.other_seconds, _f.other_fraction);
+        format_b = (int)text_buffer;
+        sprintf((int)text_9, format_b, the_record.other_minutes, the_record.other_seconds, this_other_fraction);
         text_colour = 0xdc;
-        draw_text((int)_f.text_2, 8, 0x178, 0);
+        draw_text((int)text_9, 8, 0x178, 0);
     }
     text_colour = 0xdc;
     draw_picture(weather_now + 0x4e, 0x140, 0x176, 0x14, 0x14, icon_bar_pictures);
     LoadStringA(app_instance, weather_now + 0x267b, (int)text_buffer, 0xff);
-    _f.text = (int)text_buffer;
-    draw_text(_f.text, 0x159, 0x178, 0);
+    text_8 = (int)text_buffer;
+    draw_text(text_8, 0x159, 0x178, 0);
 }

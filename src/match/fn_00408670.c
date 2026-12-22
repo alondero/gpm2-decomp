@@ -10,22 +10,20 @@ int sprintf();
 
 void split_car_pictures(void)
 {
-    struct {
-        HFILE hFile;
-        int i;
-        HFILE hFile_00;
-        char name[32];
-        CHAR buffer[3840];
-    } s;
+    CHAR the_buffer[3840];
+    char this_name[32];
+    HFILE hFile;
+    int i;
+    HFILE the_hFile;
 
-    s.i = 0;
-    s.hFile = _lopen("resulcar.edy", 0);
-    for (; s.i < 0x10; s.i = s.i + 1) {
-        _lread(s.hFile, s.buffer, 0xf00);
-        sprintf(s.name, "tc\\rc%d.edy", s.i);
-        s.hFile_00 = _lcreat(s.name, 0);
-        _lwrite(s.hFile_00, s.buffer, 0xf00);
-        _lclose(s.hFile_00);
+    i = 0;
+    the_hFile = _lopen("resulcar.edy", 0);
+    for (; i < 0x10; i = i + 1) {
+        _lread(the_hFile, the_buffer, 0xf00);
+        sprintf(this_name, "tc\\rc%d.edy", i);
+        hFile = _lcreat(this_name, 0);
+        _lwrite(hFile, the_buffer, 0xf00);
+        _lclose(hFile);
     }
-    _lclose(s.hFile);
+    _lclose(the_hFile);
 }

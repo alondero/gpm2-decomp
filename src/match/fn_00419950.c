@@ -7,27 +7,8 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
-extern int unused_13;
-extern int unused_14;
-extern int unused_15;
-extern int unused_16;
-extern int unused_0;
-extern int unused_1;
-extern char DAT_0069defe[];
 extern char DAT_0069f2a6[];
-extern int sponsor_order;
-extern int DAT_006b7434;
+extern int sponsor_order[];
 extern short player_team;
 extern int find_largest_bonuses();
 extern int contract_is_signed();
@@ -194,7 +175,7 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
     }
     if (teams[the_team].position < 3 && the_race_bonus > race_bonus && championship_bonus > championship_bonus_2) {
         find_largest_bonuses();
-        if (sponsor_order * 0x4b / 0x64 > race_bonus || DAT_006b7434 * 0x4b / 0x64 > championship_bonus_2) {
+        if (sponsor_order[0] * 0x4b / 0x64 > race_bonus || sponsor_order[1] * 0x4b / 0x64 > championship_bonus_2) {
             return 6;
         }
     }

@@ -6,7 +6,11 @@
 
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+
 void setup_item_changed(int team, int seat, int item)
 {
-    teams[team].setup_is_known[(&item)[0]][seat] = 0;
+    teams[team].setup_is_known[item][seat] = 0;
 }

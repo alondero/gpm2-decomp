@@ -61,7 +61,7 @@ void draw_injured_driver_rows(int clear_first, int redraw)
             draw_text(text_3, f, g, 0);
         }
         else {
-            draw_number((int)(char)drivers[(&sponsor_order)[this_row]].absence_races, f, g, 0);
+            draw_number((int)drivers[(&sponsor_order)[this_row]].absence_races, f, g, 0);
         }
     }
     if (redraw != 0) {

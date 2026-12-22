@@ -15,19 +15,19 @@ void link_event();
 
 void receive_dde_packet(int data)
 {
-    int the_service;
-    int the_scan;
-    int this_zero;
     int the_ptr;
     int data_5;
     int this_type;
     int the_zero2;
+    int the_scan;
+    int this_zero;
+    int the_service;
 
     data_5 = DdeGetData(data, 0, 0, 0);
     if (allocate(&the_ptr, data_5) == 0) {
         DdeGetData(data, the_ptr, data_5, 0);
         this_type = *(signed char *)the_ptr;
-        if ((network_player + 0) != this_type) {
+        if (network_player != this_type) {
             the_scan = the_ptr + 1;
             if (*(int *)(the_scan + 2) != 0x4b && *(int *)(the_scan + 2) != 0x50) {
             } else {
@@ -39,7 +39,7 @@ void receive_dde_packet(int data)
         }
         poked_packet = 0;
         this_type = 1;
-        link_event((this_type * 1) + the_ptr, (this_type * 1) + the_ptr + 0x12);
+        link_event(this_type + the_ptr, this_type + the_ptr + 0x12);
         release(&the_ptr);
     }
     if (network_player != 0 && poked_packet == 0) {

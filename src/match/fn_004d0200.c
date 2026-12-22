@@ -23,6 +23,6 @@ void build_chassis(int team, int seat, int season)
             part = (unsigned int)*(char *)((int)&newest_legal_part + component);
         }
         fitted_part(team, seat, component, part, 1);
-        chassis[team][seat].condition[(&component)[0]] = 100;
+        chassis[team][seat].condition[component] = 100;
     }
 }

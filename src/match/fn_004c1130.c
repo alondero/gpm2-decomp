@@ -7,8 +7,8 @@
 #include "team.h"
 
 extern int unused_0;
-extern unsigned char DAT_006ac4fc;
-extern unsigned char DAT_006b3d4c;
+extern int unused_1;
+extern int unused_2;
 int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);

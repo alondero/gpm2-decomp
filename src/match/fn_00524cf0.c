@@ -13,8 +13,8 @@ int pop_window(void);
 
 void draw_editor_course(int redraw)
 {
-    short *local_c;
     int local_8;
+    short *local_c;
 
     local_c = (short *)((int)course.points);
     if (redraw != 0) {
@@ -28,17 +28,17 @@ void draw_editor_course(int redraw)
     local_c = (short *)((int)&course.points[editor_left_position]);
     glyph_index = 10;
     if (editor_left_position <= editor_right_position) {
-        for (local_8 = editor_left_position; (editor_right_position | 0) >= local_8;
+        for (local_8 = editor_left_position; editor_right_position >= local_8;
             local_8 = local_8 + 1, local_c = local_c + 7) {
             draw_pixel((int)*local_c, (int)local_c[1]);
         }
     }
     else {
-        for (local_8 = editor_left_position; (editor_right_position | 0) >= local_8;
+        for (local_8 = editor_left_position; editor_right_position >= local_8;
             local_8 = local_8 + 1, local_c = local_c + 7) {
             draw_pixel((int)*local_c, (int)local_c[1]);
         }
-        for (local_8 = editor_left_position; (editor_right_position | 0) >= local_8;
+        for (local_8 = editor_left_position; editor_right_position >= local_8;
             local_8 = local_8 + 1, local_c = local_c + 7) {
             draw_pixel((int)*local_c, (int)local_c[1]);
         }

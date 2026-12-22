@@ -56,25 +56,22 @@ extern int rand();
 
 void transport_page_action(void)
 {
-#pragma pack(push, 1)
+    int text_3;
+    int title_8;
+    int text_2;
+    int title_7;
+    int the_text;
+    int title;
+    int text;
+    int title_4;
+    unsigned char hospitality_2;
     struct {
-        int text;
-        int title;
-        int text_2;
-        int title_2;
-        int text_3;
-        int title_3;
-        int text_4;
-        int title_4;
-        unsigned char hospitality;
-        char pad_1[3];
         short data;
         char buffer[14];
-        int local_c;
-        int driver;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    } packet_2;
+    int local_9;
+    int driver_2;
+    int local_8;
 
     switch (active_control) {
     case 1:
@@ -83,10 +80,10 @@ void transport_page_action(void)
     case 0xa:
     case 0xd:
     case 0x10:
-        _f.driver = (active_control - 1) / 3;
-        if (team_transport[page_choice_1].available[_f.driver] > team_transport[page_choice_1].taken[_f.driver]) {
-            (team_transport[page_choice_1].taken[_f.driver])++;
-            draw_transport_row(_f.driver, 1);
+        driver_2 = (active_control - 1) / 3;
+        if (team_transport[page_choice_1].available[driver_2] > team_transport[page_choice_1].taken[driver_2]) {
+            (team_transport[page_choice_1].taken[driver_2])++;
+            draw_transport_row(driver_2, 1);
         }
         return;
     case 2:
@@ -95,10 +92,10 @@ void transport_page_action(void)
     case 0xb:
     case 0xe:
     case 0x11:
-        _f.driver = (active_control - 2) / 3;
-        if (team_transport[page_choice_1].taken[_f.driver] > 0) {
-            (team_transport[page_choice_1].taken[_f.driver])--;
-            draw_transport_row(_f.driver, 1);
+        driver_2 = (active_control - 2) / 3;
+        if (team_transport[page_choice_1].taken[driver_2] > 0) {
+            (team_transport[page_choice_1].taken[driver_2])--;
+            draw_transport_row(driver_2, 1);
         }
         return;
     case 3:
@@ -107,11 +104,11 @@ void transport_page_action(void)
     case 0xc:
     case 0xf:
     case 0x12:
-        _f.driver = (active_control - 3) / 3;
-        _f.local_4 = team_transport[page_choice_1].available[_f.driver] * (mouse_x - 0x78) / 0x64;
-        _f.local_4 = (team_transport[page_choice_1].available[_f.driver] < _f.local_4 + 1 ? team_transport[page_choice_1].available[_f.driver] : _f.local_4 + 1) > 0 ? (team_transport[page_choice_1].available[_f.driver] < _f.local_4 + 1 ? team_transport[page_choice_1].available[_f.driver] : _f.local_4 + 1) : 0;
-        team_transport[page_choice_1].taken[_f.driver] = _f.local_4;
-        draw_transport_row(_f.driver, 1);
+        driver_2 = (active_control - 3) / 3;
+        local_8 = team_transport[page_choice_1].available[driver_2] * (mouse_x - 0x78) / 0x64;
+        local_8 = (team_transport[page_choice_1].available[driver_2] < local_8 + 1 ? team_transport[page_choice_1].available[driver_2] : local_8 + 1) > 0 ? (team_transport[page_choice_1].available[driver_2] < local_8 + 1 ? team_transport[page_choice_1].available[driver_2] : local_8 + 1) : 0;
+        team_transport[page_choice_1].taken[driver_2] = local_8;
+        draw_transport_row(driver_2, 1);
         return;
     case 0x13:
         (team_transport[page_choice_1].hospitality)++;
@@ -121,16 +118,16 @@ void transport_page_action(void)
         draw_transport_row(6, 1);
         return;
     case 0x14:
-        _f.hospitality = team_transport[page_choice_1].hospitality;
+        hospitality_2 = team_transport[page_choice_1].hospitality;
         (team_transport[page_choice_1].hospitality)--;
-        if (_f.hospitality == 0) {
+        if (hospitality_2 == 0) {
             team_transport[page_choice_1].hospitality = 0;
         }
         draw_transport_row(6, 1);
         return;
     case 0x15:
-        _f.local_4 = ((mouse_x - 0x78) * 5) / 0x64;
-        team_transport[page_choice_1].hospitality = (_f.local_4 < 4 ? _f.local_4 : 4) > 0 ? (_f.local_4 < 4 ? _f.local_4 : 4) : 0;
+        local_8 = ((mouse_x - 0x78) * 5) / 0x64;
+        team_transport[page_choice_1].hospitality = (local_8 < 4 ? local_8 : 4) > 0 ? (local_8 < 4 ? local_8 : 4) : 0;
         draw_transport_row(6, 1);
         return;
     case 0x17:
@@ -143,18 +140,18 @@ void transport_page_action(void)
     case 0x16:
         if (team_transport[page_choice_1].taken[4] < 2 && team_transport[page_choice_1].available[4] >= 2) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            _f.title_4 = (int)title_buffer;
+            title_4 = (int)title_buffer;
             LoadStringA(app_instance, 0x2401, (int)text_buffer, 0xff);
-            _f.text_4 = (int)text_buffer;
-            show_message(main_window, _f.text_4, _f.title_4, 0);
+            text = (int)text_buffer;
+            show_message(main_window, text, title_4, 0);
             return;
         }
         if (team_transport[page_choice_1].taken[3] < 2 && team_transport[page_choice_1].available[3] >= 2) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            _f.title_3 = (int)title_buffer;
+            title = (int)title_buffer;
             LoadStringA(app_instance, 0x2402, (int)text_buffer, 0xff);
-            _f.text_3 = (int)text_buffer;
-            show_message(main_window, _f.text_3, _f.title_3, 0);
+            the_text = (int)text_buffer;
+            show_message(main_window, the_text, title, 0);
             return;
         }
         if (((short (*)[49])DAT_006515be)[page_choice_1][0] + *(short *)(DAT_006515c0 + page_choice_1 * 0x62) + *(short *)(DAT_006515bc + page_choice_1 * 0x62) <= 0xb) {
@@ -162,61 +159,61 @@ void transport_page_action(void)
         else {
             if (((short (*)[49])DAT_006515b2)[page_choice_1][0] + *(short *)(DAT_006515b4 + page_choice_1 * 0x62) + *(short *)(DAT_006515b0 + page_choice_1 * 0x62) < 0xb) {
                 LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                _f.title_2 = (int)title_buffer;
+                title_7 = (int)title_buffer;
                 LoadStringA(app_instance, 0x2403, (int)text_buffer, 0xff);
-                _f.text_2 = (int)text_buffer;
-                show_message(main_window, _f.text_2, _f.title_2, 0);
+                text_2 = (int)text_buffer;
+                show_message(main_window, text_2, title_7, 0);
                 return;
             }
         }
         unsaved_changes = 1;
-        if ((unsigned int)teams[(&page_choice_1)[0]].cash < cost_of_transport(page_choice_1)) {
+        if ((unsigned int)teams[page_choice_1].cash < cost_of_transport(page_choice_1)) {
             LoadStringA(app_instance, 0x1c5a, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
+            title_8 = (int)title_buffer;
             LoadStringA(app_instance, 0x1c59, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_message_box(main_window, _f.text, _f.title, 0x30);
+            text_3 = (int)text_buffer;
+            show_message_box(main_window, text_3, title_8, 0x30);
             team_transport[page_choice_1].flags = team_transport[page_choice_1].flags | 1;
         }
         share_out_staff();
         teams[page_choice_1].transport_cost = cost_of_transport(page_choice_1);
-        for (_f.driver = 0; _f.driver < 0x1a; _f.driver++) {
-            if (sponsors[_f.driver].team == page_choice_1) {
-                _f.local_c = ((unsigned short *)(DAT_0069eccc + page_choice_1 * 0xe78))[_f.driver];
-                if (team_transport[(&page_choice_1)[0]].hospitality >= sponsors[_f.driver].wealth) {
-                    _f.local_c = _f.local_c * 0x69;
+        for (driver_2 = 0; driver_2 < 0x1a; driver_2++) {
+            if (sponsors[driver_2].team == page_choice_1) {
+                local_9 = ((unsigned short *)(DAT_0069eccc + page_choice_1 * 0xe78))[driver_2];
+                if (team_transport[page_choice_1].hospitality >= sponsors[driver_2].wealth) {
+                    local_9 = local_9 * 0x69;
                 }
                 else {
-                    if (team_transport[(&page_choice_1)[0]].hospitality < sponsors[_f.driver].wealth) {
-                        _f.local_c = _f.local_c * 0x5a;
+                    if (team_transport[page_choice_1].hospitality < sponsors[driver_2].wealth) {
+                        local_9 = local_9 * 0x5a;
                     }
                     else {
-                        _f.local_c = _f.local_c * 0x64;
+                        local_9 = local_9 * 0x64;
                     }
                 }
-                _f.local_c = (unsigned int)_f.local_c / 0x64;
-                ((short *)(DAT_0069eccc + page_choice_1 * 0xe78))[_f.driver] = _f.local_c;
+                local_9 = (unsigned int)local_9 / 0x64;
+                ((short *)(DAT_0069eccc + page_choice_1 * 0xe78))[driver_2] = local_9;
             }
         }
-        for (_f.driver = 0; _f.driver < 6; _f.driver++) {
-            transport_plans[page_choice_1].wanted[_f.driver] = team_transport[page_choice_1].taken[_f.driver];
+        for (driver_2 = 0; driver_2 < 6; driver_2++) {
+            transport_plans[page_choice_1].wanted[driver_2] = team_transport[page_choice_1].taken[driver_2];
         }
         transport_plans[page_choice_1].hospitality = team_transport[page_choice_1].hospitality;
         if (network_mode != 0 && network_player != 0) {
-            _f.data = page_choice_1;
-            memcpy((int)_f.buffer, (int)(transport_plans[page_choice_1].wanted), 0xe);
-            send_packet(0x8b, 0, 0xfc, 0, (int)&_f.data, 0x10);
+            packet_2.data = page_choice_1;
+            memcpy((int)packet_2.buffer, (int)(transport_plans[page_choice_1].wanted), 0xe);
+            send_packet(0x8b, 0, 0xfc, 0, (int)&packet_2.data, 0x10);
             wait_for_network(0x5dc);
         }
         if (team_transport[page_choice_1].taken[3] == 3 && rand() * 7 / 0x7fff == 0) {
-            _f.driver = find_driver(page_choice_1, 2);
-            if (_f.driver != 0) {
-                if ((char)drivers[_f.driver].experience < 1) {
-                    (drivers[_f.driver].experience)++;
+            driver_2 = find_driver(page_choice_1, 2);
+            if (driver_2 != 0) {
+                if ((char)drivers[driver_2].experience < 1) {
+                    (drivers[driver_2].experience)++;
                 }
                 if (network_mode != 0 && network_player != 0) {
                 }
-                send_three_numbers(_f.driver, 9, 1);
+                send_three_numbers(driver_2, 9, 1);
                 wait_for_network(0x5dc);
             }
         }
@@ -235,11 +232,11 @@ void transport_page_action(void)
                 return;
             }
         } while (teams[page_choice_1].control != 1);
-        _f.driver = player_team;
+        driver_2 = player_team;
         player_team = page_choice_1;
         load_team_logo();
         show_page(0);
-        player_team = _f.driver;
+        player_team = driver_2;
         return;
     }
 }

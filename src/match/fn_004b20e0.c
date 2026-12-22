@@ -4,7 +4,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char DAT_006b4780[];
@@ -24,16 +23,16 @@ __declspec(dllimport) int __stdcall _lread(int, int, int);
 
 int read_car_setup(int file)
 {
-    int the_part;
-    int d;
-    int local_8;
-    int the_text;
-    int the_title;
-    int local_9;
-    int work_3;
-    int this_title;
-    int this_buffer;
     int text;
+    int the_title;
+    int this_title;
+    int the_part;
+    int local_9;
+    int this_buffer;
+    int the_text;
+    int local_8;
+    int d;
+    int work_3;
 
     local_9 = 0;
     local_8 = 0;

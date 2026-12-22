@@ -5,7 +5,6 @@
 
 extern int mouse_x;
 extern int mouse_y;
-extern char DAT_006e575c;
 extern int panel_control;
 extern int last_text_field;
 int edit_panel_text_field(int control);
@@ -20,7 +19,7 @@ void next_panel_text_field(int first, int last)
     if (last + 1 == last_text_field) {
         last_text_field = first;
     }
-    while (((&DAT_006e575c)[last_text_field * 0x40] & 1) == 1) {
+    while ((panel_controls[last_text_field].flags & 1) == 1) {
         last_text_field = last_text_field + 1;
         if (last + 1 == last_text_field) {
             last_text_field = first;

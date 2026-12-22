@@ -31,7 +31,7 @@ void log_players(void)
     LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
     text = (int)&text_buffer;
     log_link_text(text);
-    for (team = 0; team < (&network_players)[0]; team = team + 1) {
+    for (team = 0; team < network_players; team = team + 1) {
         mm = 200;
         (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)network_game + 0x54))
             (network_game, link_players[team].connection, ww,

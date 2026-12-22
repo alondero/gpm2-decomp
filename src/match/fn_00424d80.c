@@ -69,16 +69,16 @@ void draw_staff_letter(int letter_number, unsigned int amount, unsigned int race
     text_colour = 0xb;
     switch(staff_kind) {
     case 4:
-        name_2 = &designer_names + (char)designers[page_choice_1].id * 0x14;
+        name_2 = &designer_names + designers[page_choice_1].id * 0x14;
         break;
     case 5:
-        name_2 = &engineer_names + (char)engineers[page_choice_1].id * 0x14;
+        name_2 = &engineer_names + engineers[page_choice_1].id * 0x14;
         break;
     case 6:
-        name_2 = &mechanic_names + (char)mechanics[page_choice_1].id * 0x14;
+        name_2 = &mechanic_names + mechanics[page_choice_1].id * 0x14;
         break;
     case 7:
-        name_2 = &commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14;
+        name_2 = &commercial_manager_names + commercial_managers[page_choice_1].id * 0x14;
         break;
     }
     name_2 = (unsigned char *)last_name((int)name_2);

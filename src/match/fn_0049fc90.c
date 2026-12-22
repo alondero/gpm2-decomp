@@ -105,7 +105,7 @@ void draw_race_order(void)
     }
     for (this_position = 0; this_position < 0x26; this_position++) {
         for (k = 0; k < 0x26; k++) {
-            if ((*(int *)(local_8 + k * 4) + 0) > *(int *)(local_9 + k * 4)) {
+            if ((*(int *)(local_8 + k * 4)) > *(int *)(local_9 + k * 4)) {
                 local_28 = *(int *)(local_16 + k * 4);
                 *(int *)(local_16 + k * 4) = *(int *)(local_1cc + k * 4);
                 *(int *)(local_1cc + k * 4) = local_28;
@@ -117,7 +117,7 @@ void draw_race_order(void)
                 *(int *)(local_1 + k * 4) = local_12c;
                 continue;
             }
-            if (*(int *)(local_8 + (k + 0) * 4) == *(int *)(local_9 + k * 4) && *(int *)(local_16 + (k + 0) * 4) < *(int *)(local_1cc + k * 4)) {
+            if (*(int *)(local_8 + k * 4) == *(int *)(local_9 + k * 4) && *(int *)(local_16 + k * 4) < *(int *)(local_1cc + k * 4)) {
                 local_28 = *(int *)(local_16 + k * 4);
                 *(int *)(local_16 + k * 4) = *(int *)(local_1cc + k * 4);
                 *(int *)(local_1cc + k * 4) = local_28;

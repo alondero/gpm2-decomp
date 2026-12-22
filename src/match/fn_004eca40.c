@@ -3,7 +3,6 @@
 
 #include "team.h"
 
-extern int unused_0;
 extern unsigned char rolled_teams;
 extern unsigned char teams_by_points;
 extern unsigned int page_choice_1;
@@ -12,10 +11,10 @@ int qsort();
 
 void sort_teams_by_points(void)
 {
-    int local_8;
-    int the_team;
     unsigned char table_7[80];
     int unused_2;
+    int the_team;
+    int local_8;
 
     local_8 = 0;
     page_choice_1 = 0;

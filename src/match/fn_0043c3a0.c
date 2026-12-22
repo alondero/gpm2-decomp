@@ -4,7 +4,6 @@
 #include "sponsor.h"
 #include "team.h"
 
-extern int unused_0;
 extern unsigned char mail_count;
 extern unsigned char DAT_006adb2b;
 extern unsigned char game_difficulty;
@@ -24,10 +23,10 @@ int rand();
 
 void set_up_new_game(void)
 {
-    int the_values[11];
-    int the_result;
     int the_row;
     int the_countdown;
+    int the_values[11];
+    int the_result;
 
     the_row = 0;
     the_values[0] = 10;

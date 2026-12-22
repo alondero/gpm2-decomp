@@ -229,7 +229,7 @@ void draw_team_drivers_page(void)
             k = k - 8;
             draw_text(driver_name(rank_4), k, 0x2d, 5);
             draw_number(drivers[rank_4].age, k + 0x1e, 0x3a, 3);
-            if ((char)drivers[rank_4].absence_races != 0) {
+            if (drivers[rank_4].absence_races != 0) {
                 if (drivers[rank_4].absence_cause != 0) {
                     LoadStringA(app_instance, 0x235e, &text_buffer, 0xff);
                     slot31_3 = &text_buffer;

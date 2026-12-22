@@ -4,7 +4,6 @@
 #include "car.h"
 #include "team.h"
 
-extern unsigned char *DAT_00638ba8;
 extern unsigned char session_type;
 int fuel_tank_laps();
 int laps_to_next_stop();
@@ -42,7 +41,7 @@ void set_start_fuel(int restored)
                 break;
             }
             if (aa != 0) {
-                DAT_00638ba8[car * 0x606 + 0x7e] = (unsigned char)aa;
+                cars[car].fuel_laps = (unsigned char)aa;
             }
         }
     }

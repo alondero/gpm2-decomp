@@ -3,7 +3,6 @@
 
 #include "chassis.h"
 
-extern int unused_0;
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;

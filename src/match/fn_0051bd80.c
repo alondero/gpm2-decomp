@@ -8,13 +8,20 @@
 #include "result.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern unsigned char roll_row;
 extern unsigned char last_grand_prix;
 extern int roll_y;
 extern unsigned char roll_length;
 extern unsigned char team_names;
-extern short DAT_006b1ca2;
-extern unsigned char DAT_006b1ca4;
 extern short qualifying_count;
 extern unsigned char text_buffer;
 extern unsigned int graphics_buffer;

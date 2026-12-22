@@ -17,7 +17,7 @@ extern int unused_8;
 extern int unused_9;
 extern int unused_10;
 extern int unused_11;
-extern unsigned char DAT_006b4809;
+extern int unused_12;
 int find_driver(unsigned int team, unsigned int seat);
 unsigned int ideal_suspension(unsigned int suspension, int quickness, int corner);
 
@@ -31,7 +31,7 @@ void set_ideal_suspension(int team, int seat)
     if (the_index-- != 0) {
         value_4 = (char)drivers[the_index].quickness;
         for (this_loop = 0; this_loop < 4; this_loop = this_loop + 1) {
-            (&DAT_006b4809)[seat * 0x90 + team * 0x1b0 + this_loop] =
+            chassis[team][seat].suspension[this_loop] =
                 ideal_suspension(current_track.suspension, value_4, this_loop);
         }
     }

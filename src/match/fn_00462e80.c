@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "window.h"
 #include "control.h"
 #include "team.h"
 
@@ -12,7 +13,6 @@ extern unsigned char acquire_kind;
 extern unsigned int page_draw;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_3;
-extern unsigned char DAT_0069f050;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
@@ -86,7 +86,7 @@ void show_acquire_part_panel(void)
     disable_control(panel_control_count - 1);
     this_count = 0;
     for (; p < (int)(unsigned int)listed_components; p = p + 1) {
-        if ((((first_listed_component != 0x13) || ((&DAT_0069f050)[page_choice_1 * 0xe78 + p] != 0)) &&
+        if ((((first_listed_component != 0x13) || (teams[page_choice_1].line_progress[p] != 0)) &&
             ((unsigned int)first_listed_component + p != 0x12)) && ((unsigned int)first_listed_component + p != 0x10)) {
             add_panel_hotspot((unsigned int)first_listed_component + p, 0x10, this_count * 0x12 + 0x32, panel_width - 0x20,
                 0x12);

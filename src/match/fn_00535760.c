@@ -12,7 +12,6 @@ extern int unused_7;
 extern int unused_8;
 extern int unused_9;
 extern int unused_10;
-extern int unused_11;
 extern int network_player;
 extern int dde_queue_length;
 extern int dde_queue[];

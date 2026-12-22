@@ -4,11 +4,6 @@
 #include "control.h"
 #include "mail.h"
 
-extern int unused_0;
-extern char DAT_005beb96[];
-extern char DAT_005beb9a[];
-extern char DAT_005beb9e[];
-extern char DAT_005beba2[];
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -33,9 +28,9 @@ extern int abs();
 
 void mail_message_page_action(void)
 {
+    int the_control_value;
     int local_8;
     int this_team;
-    int the_control_value;
 
     this_team = player_team;
     if (active_control == 0 && page_context != 0xa) {
@@ -96,7 +91,7 @@ void mail_message_page_action(void)
             }
             return;
         case 5:
-            show_sponsor_deal_page(*(int *)(DAT_005beb96 + this_team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9a + this_team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9e + this_team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beba2 + this_team * 0xb7c + page_choice_3 * 0x2a));
+            show_sponsor_deal_page(mail[this_team][page_choice_3].values[1], mail[this_team][page_choice_3].values[2], mail[this_team][page_choice_3].values[3], mail[this_team][page_choice_3].values[4]);
             return;
         default:
             icon_bar_action();

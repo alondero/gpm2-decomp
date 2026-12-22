@@ -15,7 +15,7 @@ int largest_loan(void)
     }
     else {
         the_result = the_result / 0x3e8 * 0x3e8;
-        the_result -= teams[player_team].loan;
+        the_result -= (int)teams[player_team].loan;
         if (the_result < 1) {
             the_result = 0;
         }

@@ -12,7 +12,6 @@
 extern int network_player;
 extern int network_mode;
 extern unsigned char race_button_set;
-extern unsigned char DAT_006514ec;
 extern unsigned short helicopter_view_on;
 extern unsigned short race_flags;
 extern int page_choice_1;
@@ -143,7 +142,7 @@ void show_transport_page(void)
                 }
             }
         }
-        team_transport[team_4].hospitality = (&DAT_006514ec)[team_4 * 0xe];
+        team_transport[team_4].hospitality = transport_plans[team_4].hospitality;
         team_transport[team_4].flags = 0;
         gg = *(int *)(&testing_costs +
             (unsigned int)teams[team_4].home_country * 0x54 + current_track.country * 4);

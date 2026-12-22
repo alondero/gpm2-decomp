@@ -22,6 +22,11 @@ def test_the_last_literal_before_an_aligned_boundary_counts(literals):
     assert literals.text(0x716308) == b"dumgame.pcx"
 
 
+def test_a_literal_stored_straight_into_a_local_counts(literals):
+    assert literals.text(0x7193E8) == b"mix.wav"
+    assert literals.text(0x719478) == b"waveaudio"
+
+
 @pytest.mark.parametrize("address, why", [
     (0x715070, "its value is read, not its address"),
     (0x715060, "several functions use it"),

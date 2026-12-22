@@ -3,7 +3,6 @@
 
 #include "car.h"
 
-extern int unused_0;
 extern short race_team;
 extern short focus_car;
 extern unsigned short race_flags;

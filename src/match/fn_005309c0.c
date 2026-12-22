@@ -12,7 +12,6 @@
 
 extern unsigned char roll_length;
 extern unsigned char team_names;
-extern unsigned short DAT_006b1cb2;
 extern unsigned short qualifying_count;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -30,17 +29,17 @@ int strcpy();
 
 void show_received_qualifying_times(unsigned char *name)
 {
-    int this_count;
     unsigned char *the_base;
+    unsigned char *this_cursor;
     char *slot1_2;
     int this_row;
-    int f;
-    char *slot0_2;
     char *slot2_5;
-    int the_y0;
-    unsigned char *this_cursor;
-    char text_9[200];
+    int f;
+    int this_count;
+    char *slot0_2;
     int g;
+    char text_9[200];
+    int the_y0;
 
     this_cursor = name;
     the_base = this_cursor;
@@ -60,7 +59,7 @@ void show_received_qualifying_times(unsigned char *name)
     draw_text(slot1_2, 0x159, 0x178, 0);
     this_count = (unsigned int)*this_cursor;
     qualifying_count = (unsigned short)this_count;
-    for (this_row = 0; this_row < ((int)(unsigned int)this_count + 0); this_row = this_row + 1) {
+    for (this_row = 0; this_row < ((int)(unsigned int)this_count); this_row = this_row + 1) {
         this_cursor = this_cursor + 8;
         if (this_row >= 0xd) {
             f = 0x144;
@@ -81,7 +80,7 @@ void show_received_qualifying_times(unsigned char *name)
         else {
             sprintf(text_9, "%.2d.", this_row + 1);
         }
-        (&DAT_006b1cb2)[this_row * 0xd] = (unsigned short)this_cursor[3];
+        qualifying_times[this_row].qualified = (unsigned short)this_cursor[3];
         if (this_cursor[3] == 1) {
             if (teams[(unsigned int)this_cursor[1]].control == 1) {
                 text_colour = 0xdc;

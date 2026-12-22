@@ -196,7 +196,7 @@ void prepare_session(void)
             if (the_mechanic < 0 || the_mechanic >= 0x20) {
                 the_mechanic = 0;
             }
-            local_1 = (char)mechanics[the_mechanic].ability * 0x32;
+            local_1 = mechanics[the_mechanic].ability * 0x32;
             for (k = 1; k < 6; k++) {
                 local_1 += team_transport[this_car].staff[2][k] * (k + 1) * 0x14;
             }

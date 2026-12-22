@@ -226,7 +226,7 @@ void advance_lines(int team)
                 }
                 if (local_c_g == local_e4_i) {
                     local_1c = (local_e8_i >> 1 > local_e0_i >> 1 ? local_e8_i >> 1 : local_e0_i >> 1) + (local_e8_i >> 1 > local_ec ? local_e8_i >> 1 : local_ec) + (local_e0_i >> 1);
-                    switch ((char)designers[find_designer(team)].ability) {
+                    switch (designers[find_designer(team)].ability) {
                     case 0:
                     case 1:
                         local_1c = -3;

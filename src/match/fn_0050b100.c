@@ -51,11 +51,13 @@ extern int remove_system_menu();
 void show_start_lights_page(void)
 {
     int car_2;
-    int local_1c;
     char other_name[12];
     char the_buffer[8];
     unsigned char local_24;
-    int the_data;
+    struct {
+        int the_data;
+        int local_1c;
+    } packet_4;
 
     race_view_on = 1;
     session_over_ticks = 0;
@@ -76,9 +78,9 @@ void show_start_lights_page(void)
             play_music(0x2f, 0);
         }
         if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
-            the_data = 4;
-            local_1c = session_type;
-            send_packet(0x1d, 0, 0xfe, 0, (int)&the_data, 8);
+            packet_4.the_data = 4;
+            packet_4.local_1c = session_type;
+            send_packet(0x1d, 0, 0xfe, 0, (int)&packet_4.the_data, 8);
         }
         control_pictures = page_button_pictures;
         race_page_was_shown = 0;

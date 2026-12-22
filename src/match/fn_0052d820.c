@@ -170,7 +170,7 @@ void two_cars_page_action(void)
                 for (_f.i = 0; _f.i < 4; _f.i++) {
                     if (*(unsigned char *)(focus_car * 0x606 + _f.i + DAT_00638ba8 + 0x5e) == 0xff) {
                         if (cars[focus_car].lap_target < _f.control_3 + 0xa) {
-                            *(char *)(focus_car * 0x606 + _f.i + DAT_00638ba8 + 0x5e) = *(char *)(focus_car * 0x606 + DAT_00638ba8 + 0x1e);
+                            *(char *)(focus_car * 0x606 + _f.i + DAT_00638ba8 + 0x5e) = cars[focus_car].lap_target;
                         }
                         else {
                             *(char *)(focus_car * 0x606 + _f.i + DAT_00638ba8 + 0x5e) = _f.control_3 + 0xa;
@@ -216,7 +216,7 @@ void two_cars_page_action(void)
         case 0x50:
             _f.local_20 = 0;
             _f.other_control = (_f.control_value - 0x3c) / 2;
-            _f.local_28 = ((short (*)[771])((int)&cars[0].pace))[((&focus_car)[0] + 0)][_f.other_control];
+            _f.local_28 = ((short (*)[771])((int)&cars[0].pace))[(focus_car + 0)][_f.other_control];
             _f.value = (mouse_x - page_controls[active_control].left) - 2;
             if (network_mode != 0 && network_player != 0) {
                 send_race_action(0, focus_car, _f.other_control + 1, _f.value, 0);

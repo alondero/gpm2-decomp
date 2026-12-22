@@ -4,7 +4,6 @@
 #include "car.h"
 #include "driver.h"
 
-extern int unused_0;
 extern int DAT_00638ba8;
 extern short focus_car;
 int FUN_0049d630(void);

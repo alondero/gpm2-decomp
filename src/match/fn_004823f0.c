@@ -12,7 +12,6 @@ extern unsigned char race_button_pictures;
 extern unsigned int race_buttons_need_draw;
 extern short race_view_on;
 extern unsigned short race_flags;
-extern unsigned char DAT_00692fac[];
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int find_control(int value);
@@ -33,7 +32,7 @@ void draw_race_buttons(unsigned int unused_button, int redraw)
     }
 LAB_0048242e:
     the_index = find_control(0xb);
-    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+    if ((the_index != -1) && (((page_controls[the_index].flags & 1) == 1) == 0)) {
         this_sprite = 0xd;
         if (window_is_open(3) != 0) {
             this_sprite = this_sprite - 1;
@@ -47,7 +46,7 @@ LAB_0048242e:
     }
 NEXT0:
     the_index = find_control(10);
-    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+    if ((the_index != -1) && (((page_controls[the_index].flags & 1) == 1) == 0)) {
         this_sprite = 0xb;
         if (window_is_open(5) != 0) {
             this_sprite = this_sprite - 1;
@@ -61,7 +60,7 @@ NEXT0:
     }
 NEXT1:
     the_index = find_control(0xc);
-    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+    if ((the_index != -1) && (((page_controls[the_index].flags & 1) == 1) == 0)) {
         this_sprite = 0xf;
         if (window_is_open(6) != 0) {
             this_sprite = this_sprite - 1;
@@ -75,7 +74,7 @@ NEXT1:
     }
 NEXT2:
     the_index = find_control(0x1b);
-    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+    if ((the_index != -1) && (((page_controls[the_index].flags & 1) == 1) == 0)) {
         this_sprite = 0x2f;
         if (window_is_open(1) != 0) {
             this_sprite = this_sprite - 1;
@@ -89,7 +88,7 @@ NEXT2:
     }
 NEXT3:
     the_index = find_control(0x10);
-    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+    if ((the_index != -1) && (((page_controls[the_index].flags & 1) == 1) == 0)) {
         this_sprite = 0x11;
         if ((race_flags & 0x10) != 0) {
             this_sprite = this_sprite - 1;

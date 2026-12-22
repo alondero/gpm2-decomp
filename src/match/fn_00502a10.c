@@ -5,6 +5,7 @@
 #include "window.h"
 #include "team.h"
 
+extern int unused_0;
 extern char app_title[];
 extern char draw_driver_offer_page[];
 extern char draw_staff_offer_page[];
@@ -48,10 +49,12 @@ void answer_player_question(int param_1, int param_2)
 {
     int local_19;
     int text_3;
-    int this_data;
+    struct {
+        int this_data;
+        int local_1;
+    } the_packet;
     char unused_1[4];
     char this_name[200];
-    int local_1;
     int i;
     char the_header[16];
 
@@ -99,13 +102,13 @@ void answer_player_question(int param_1, int param_2)
         if (link_players[network_player].is_host == 1) {
             teams[*(int *)(param_1)].control = 1;
             *(int *)(player_random_seeds + *(int *)(param_1 + 4) * 4) = *(int *)(param_1);
-            local_1 = *(int *)(param_1);
-            this_data = *(int *)(param_1 + 4);
-            send_packet(0x5e, 0, 0xfb, 0, (int)&this_data, 8);
+            the_packet.local_1 = *(int *)(param_1);
+            the_packet.this_data = *(int *)(param_1 + 4);
+            send_packet(0x5e, 0, 0xfb, 0, (int)&the_packet.this_data, 8);
             players_connected++;
-            if ((network_players + 0) == players_connected) {
+            if (network_players == players_connected) {
                 close_notice();
-                for (i = 0; ((&network_players)[0] + 0) > i; i++) {
+                for (i = 0; network_players > i; i++) {
                     swap_player_teams(*(int *)(player_random_seeds + i * 4), i);
                     if (shared_random_seed == 0) {
                         shared_random_seed = *(int *)player_random_seeds;

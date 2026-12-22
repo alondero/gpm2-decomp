@@ -3,16 +3,6 @@
 
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
 extern int network_players;
 extern int page_choice_2;
 extern int page_choice_3;
@@ -38,26 +28,26 @@ extern int sprintf();
 
 void draw_career_end_page(void)
 {
-    int text_5;
-    int text_4;
-    int text_3;
-    int text_2;
-    int the_text;
+    char text_9[300];
+    int the_day;
+    char other_name[32];
+    int r;
+    int b;
+    int x_2;
+    int team;
+    int c;
+    int team_4;
+    int this_month;
     int text;
     int this_format;
     int the_team;
     int other_team_2;
     int team_index;
-    int team_4;
-    int this_month;
-    int team;
-    int c;
-    int r;
-    int b;
-    int x_2;
-    char other_name[32];
-    char text_9[300];
-    int the_day;
+    int text_2;
+    int the_text;
+    int text_3;
+    int text_4;
+    int text_5;
 
     b = 0x189;
     r = 0x101;

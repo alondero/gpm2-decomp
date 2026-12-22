@@ -14,7 +14,6 @@ extern unsigned int window_handle;
 extern unsigned int old_bitmap;
 extern unsigned char windows_are_shown;
 extern unsigned int current_window;
-extern char s_GPM_2_0071b318[];
 int set_dib_colours(void);
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 HDC create_memory_dc(void);
@@ -78,7 +77,7 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
     }
     store_window(current_window, 0);
     if (title == (char *)0x0) {
-        title = s_GPM_2_0071b318;
+        title = "GPM 2";
     }
     if ((flags & 4) != 0) {
         local_4 = create_window(current_window, kind, place, flags, title, (void *)show_whole_window,

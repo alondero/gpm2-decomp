@@ -27,22 +27,22 @@ void draw_customise_engine_row(int row, int redraw)
     case 1:
         text_2 = &team_names +
             (unsigned int)teams[(char)designers[row].team].name * 0x14;
-        the_text = (&ability_names)[(char)designers[row].ability];
+        the_text = (&ability_names)[designers[row].ability];
         break;
     case 2:
         text_2 = &team_names +
             (unsigned int)teams[(char)engineers[row].team].name * 0x14;
-        the_text = (&ability_names)[(char)engineers[row].ability];
+        the_text = (&ability_names)[engineers[row].ability];
         break;
     case 3:
         text_2 = &team_names +
             (unsigned int)teams[(char)mechanics[row].team].name * 0x14;
-        the_text = (&ability_names)[(char)mechanics[row].ability];
+        the_text = (&ability_names)[mechanics[row].ability];
         break;
     case 4:
         text_2 = &team_names +
             (unsigned int)teams[(char)commercial_managers[row].team].name * 0x14;
-        the_text = (&ability_names)[(char)commercial_managers[row].ability];
+        the_text = (&ability_names)[commercial_managers[row].ability];
         break;
     case 5:
         the_text = (&ability_names)[(char)engines[row].quality];

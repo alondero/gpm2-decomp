@@ -4,10 +4,8 @@
 #include "window.h"
 #include "car.h"
 
-extern int unused_0;
 extern char no_key_action[];
 extern char draw_race_page[];
-extern int DAT_00638ba8;
 extern short focus_car;
 extern char kept_car_x[];
 extern char kept_car_y[];
@@ -31,15 +29,15 @@ extern int pop_window();
 
 void receive_car_places(int data)
 {
-    int car_3;
-    int car_a;
-    int redraw_a;
-    int local_3;
-    int local_2;
-    int the_other_car;
-    int the_data;
-    int local_1;
     int local_4;
+    int local_1;
+    int the_data;
+    int car_a;
+    int local_2;
+    int local_3;
+    int redraw_a;
+    int the_other_car;
+    int car_3;
 
     the_data = data;
     redraw_a = 0;
@@ -101,9 +99,9 @@ void receive_car_places(int data)
             cars[the_other_car].state = *(unsigned char *)(data);
             data++;
             *(char *)(car_was_in_packet + the_other_car * 4) = 1;
-            *(char *)(kept_car_x + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8);
-            *(char *)(kept_car_y + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8 + 2);
-            *(char *)(kept_car_heading + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8 + 0xa);
+            *(char *)(kept_car_x + the_other_car * 4) = cars[the_other_car].x;
+            *(char *)(kept_car_y + the_other_car * 4) = cars[the_other_car].y;
+            *(char *)(kept_car_heading + the_other_car * 4) = cars[the_other_car].heading;
             if (redraw_a != 0 && ui_mode == 0xb) {
                 draw_car_on_track(the_other_car);
             }

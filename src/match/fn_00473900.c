@@ -30,7 +30,7 @@ void change_loan(char pay_back)
         teams[player_team].loan_instalment =
             (int)((unsigned int)teams[player_team].loan_rate *
             teams[player_team].loan_remaining) / 0x640 +
-            ((unsigned int)teams[player_team].loan >> 5);
+            (teams[player_team].loan >> 5);
         if ((unsigned int)teams[player_team].loan_races_left > 0) {
             teams[player_team].loan_rate = teams[player_team].loan_rate + 5;
         }
@@ -59,6 +59,6 @@ void change_loan(char pay_back)
         teams[player_team].loan_instalment =
             (int)((unsigned int)teams[player_team].loan_rate *
             teams[player_team].loan_remaining) / 0x640 +
-            ((unsigned int)teams[player_team].loan >> 5);
+            (teams[player_team].loan >> 5);
     }
 }

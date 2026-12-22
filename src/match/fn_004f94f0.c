@@ -13,65 +13,63 @@ extern int memset();
 
 int __stdcall debug_options_dialog(int handle, int param_2, int param_3, int param_4)
 {
-#pragma pack(push, 1)
     struct {
-        int i;
-        int dc;
-        int local_cc;
         char lparam[199];
         char local_1;
-    } _f;
-#pragma pack(pop)
+    } the_packet;
+    int local_cc;
+    int the_dc;
+    int n;
 
     switch (param_2 & 0xffff) {
     case 0xf:
-        _f.dc = GetDC(handle);
-        ReleaseDC(handle, _f.dc);
+        the_dc = GetDC(handle);
+        ReleaseDC(handle, the_dc);
         return 0;
     case 0x110:
-        for (_f.i = 0; _f.i < 5; _f.i++) {
-            _f.local_cc = GetDlgItem(handle, _f.i + 0x3f1);
-            if ((debug_filter & 1 << (char)_f.i) != 0) {
-                SendMessageA(_f.local_cc, 0xf1, 1, 0);
+        for (n = 0; n < 5; n++) {
+            local_cc = GetDlgItem(handle, n + 0x3f1);
+            if ((debug_filter & 1 << (char)n) != 0) {
+                SendMessageA(local_cc, 0xf1, 1, 0);
             }
             else {
-                SendMessageA(_f.local_cc, 0xf1, 0, 0);
+                SendMessageA(local_cc, 0xf1, 0, 0);
             }
         }
-        for (_f.i = 0; _f.i < 0xa; _f.i++) {
-            _f.local_cc = GetDlgItem(handle, _f.i + 0x3f6);
-            if ((debug_kinds & 1 << (char)_f.i) != 0) {
-                SendMessageA(_f.local_cc, 0xf1, 1, 0);
+        for (n = 0; n < 0xa; n++) {
+            local_cc = GetDlgItem(handle, n + 0x3f6);
+            if ((debug_kinds & 1 << (char)n) != 0) {
+                SendMessageA(local_cc, 0xf1, 1, 0);
             }
             else {
-                SendMessageA(_f.local_cc, 0xf1, 0, 0);
+                SendMessageA(local_cc, 0xf1, 0, 0);
             }
         }
         return 1;
     case 0x111:
         switch (param_3 & 0xffff) {
         case 0x400:
-            for (_f.i = 0; _f.i < 5; _f.i++) {
-                _f.local_cc = GetDlgItem(handle, _f.i + 0x3f1);
-                if (SendMessageA(_f.local_cc, 0xf0, 0, 0) != 0) {
-                    debug_filter |= 1 << (char)_f.i;
+            for (n = 0; n < 5; n++) {
+                local_cc = GetDlgItem(handle, n + 0x3f1);
+                if (SendMessageA(local_cc, 0xf0, 0, 0) != 0) {
+                    debug_filter |= 1 << (char)n;
                 }
                 else {
-                    debug_filter &= ~(1 << (char)_f.i);
+                    debug_filter &= ~(1 << (char)n);
                 }
             }
-            for (_f.i = 0; _f.i < 0xa; _f.i++) {
-                _f.local_cc = GetDlgItem(handle, _f.i + 0x3f6);
-                if (SendMessageA(_f.local_cc, 0xf0, 0, 0) != 0) {
-                    debug_kinds |= 1 << (char)_f.i;
+            for (n = 0; n < 0xa; n++) {
+                local_cc = GetDlgItem(handle, n + 0x3f6);
+                if (SendMessageA(local_cc, 0xf0, 0, 0) != 0) {
+                    debug_kinds |= 1 << (char)n;
                 }
                 else {
-                    debug_kinds &= ~(1 << (char)_f.i);
+                    debug_kinds &= ~(1 << (char)n);
                 }
             }
-            memset((int)_f.lparam, 0x2d, 0xc8);
-            _f.local_1 = 0;
-            SendMessageA(debug_list, 0x181, -1, (int)_f.lparam);
+            memset((int)the_packet.lparam, 0x2d, 0xc8);
+            the_packet.local_1 = 0;
+            SendMessageA(debug_list, 0x181, -1, (int)the_packet.lparam);
         case 0x401:
             EndDialog(handle, 0);
             return 1;

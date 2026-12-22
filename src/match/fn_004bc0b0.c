@@ -4,12 +4,10 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
 extern unsigned int network_player;
 extern int network_players;
 extern unsigned int network_mode;
 extern unsigned char season_number;
-extern unsigned char DAT_006adb2b;
 int roll_new_driver_ratings(void);
 int clear_team_season(void);
 int find_driver(unsigned int team, unsigned int seat);
@@ -25,9 +23,9 @@ int rand();
 void start_new_season(void)
 {
     int roll;
-    int dd;
     int leadership_9;
     int a;
+    int dd;
     int driver_2;
     int driver_a;
     int other_seat;
@@ -100,8 +98,8 @@ void start_new_season(void)
             if (driver_2-- != 0) {
                 for (a = 0; a < leadership_9; a = a + 1) {
                     roll = (rand() * 0xc) / 0x7fff;
-                    if ((char)(&DAT_006adb2b)[roll + driver_2 * 0xae] < 4) {
-                        ++(&DAT_006adb2b)[roll + driver_2 * 0xae];
+                    if ((char)(&drivers[driver_2].character)[roll] < 4) {
+                        ++(&drivers[driver_2].character)[roll];
                     }
                 }
             }

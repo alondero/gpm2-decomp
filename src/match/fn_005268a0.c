@@ -29,45 +29,43 @@ int qsort();
 
 void show_pick_focus_car_panel(void)
 {
-    struct frame {
-        int local_100;
-        int string_ptr;
-        int car;
-        unsigned int local_f4;
-        unsigned char abStack_f0 [232];
-        size_t count;
-    } f;
+    int local_1;
+    int string_ptr_2;
+    int the_car;
+    unsigned int local_f4;
+    unsigned char the_abStack_f0[232];
+    size_t this_count;
 
-    f.car = 0;
-    f.count = 0;
-    for (; f.car < (car_count + 0); f.car = f.car + 1) {
-        if ((cars[f.car].status < 8) && (f.car >= 0)) {
-            *(unsigned int *)((int)&f.local_f4 + f.count * 6) = car_number(f.car);
-            f.abStack_f0[f.count * 6] = (unsigned char)f.car;
-            f.count = f.count + 1;
+    the_car = 0;
+    this_count = 0;
+    for (; the_car < car_count; the_car = the_car + 1) {
+        if ((cars[the_car].status < 8) && (the_car >= 0)) {
+            *(unsigned int *)((int)&local_f4 + this_count * 6) = car_number(the_car);
+            the_abStack_f0[this_count * 6] = (unsigned char)the_car;
+            this_count = this_count + 1;
         }
     }
-    qsort(&f.local_f4, f.count, 6, (void *)compare_unsigned);
-    for (f.car = 0; f.car < (int)(f.count + 0); f.car = f.car + 1) {
-        *(unsigned short *)(&focus_choices + f.car * 2) = (unsigned short)f.abStack_f0[f.car * 6];
-        if (f.abStack_f0[f.car * 6] == view_car) {
-            focus_choice = (unsigned short)f.car;
+    qsort(&local_f4, this_count, 6, (void *)compare_unsigned);
+    for (the_car = 0; the_car < (int)this_count; the_car = the_car + 1) {
+        *(unsigned short *)(&focus_choices + the_car * 2) = (unsigned short)the_abStack_f0[the_car * 6];
+        if (the_abStack_f0[the_car * 6] == view_car) {
+            focus_choice = (unsigned short)the_car;
         }
     }
-    focus_choice_count = (unsigned short)f.count;
+    focus_choice_count = (unsigned short)this_count;
     disable_race_menus();
     LoadStringA(app_instance, 0x2687, &text_buffer, 0xff);
-    f.string_ptr = (int)&text_buffer;
-    open_panel(f.string_ptr, 0x1e2, 0x170, 0, (void *)draw_pick_focus_car_panel, (void *)pick_focus_car_panel_action);
+    string_ptr_2 = (int)&text_buffer;
+    open_panel(string_ptr_2, 0x1e2, 0x170, 0, (void *)draw_pick_focus_car_panel, (void *)pick_focus_car_panel_action);
     add_panel_buttons(2);
-    for (f.car = 0; f.car < (int)(f.count + 0); f.car = f.car + 1) {
-        if (f.car >= 0xd) {
-            f.local_100 = (f.car - 0xd) * 0x10;
+    for (the_car = 0; the_car < (int)this_count; the_car = the_car + 1) {
+        if (the_car >= 0xd) {
+            local_1 = (the_car - 0xd) * 0x10;
         }
         else {
-            f.local_100 = f.car << 4;
+            local_1 = the_car << 4;
         }
-        add_panel_hotspot(f.car, (((f.car < 0xd) - 1 & 0xcd) + 0x23) - (0xa + sizeof(char) - 1), f.local_100 + 0x24, 200, 0x10);
+        add_panel_hotspot(the_car, (((the_car < 0xd) - 1 & 0xcd) + 0x23) - (0xa + sizeof(char) - 1), local_1 + 0x24, 200, 0x10);
     }
     show_panel(0);
     store_window(0, main_window);

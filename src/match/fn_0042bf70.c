@@ -3,7 +3,6 @@
 
 #include "part.h"
 
-extern char DAT_006b2250[];
 extern char original_manager_names[];
 extern char invented_names[];
 extern char tick_cross_pictures[];
@@ -327,14 +326,14 @@ void prepare_game_data(void)
             local_a4_h = 1;
             break;
         }
-        *(int *)(DAT_006b2250 + j * 0x60) = local_a0_h;
+        parts[j * 16].cost = local_a0_h;
         for (i = 1; i < 0xf; i++) {
             parts[(j << 4) + i].cost = parts[((j << 4) + i) - 1].cost + local_9c_p;
             if (i % local_40_b == 0) {
                 parts[(j << 4) + i].cost += local_120;
             }
         }
-        *(int *)(DAT_006b2250 + ((j * 0x10 + 0xf) * 3) * 2) = *(int *)(DAT_006b2250 + ((j * 0x10 + 0xe) * 3) * 2) * local_a4_h;
+        parts[j * 16 + 15].cost = parts[j * 16 + 14].cost * local_a4_h;
     }
     parts[(&part_count)[15] + 239].cost = 0;
     set_part_scores();

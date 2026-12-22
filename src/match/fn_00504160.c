@@ -5,11 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "staff.h"
 #include "transport.h"
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char DAT_0069d25e;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
@@ -21,57 +21,57 @@ int sprintf();
 void send_team_file(unsigned int target, int team, unsigned int kind)
 {
     struct {
-        CHAR output[24];
-        int outer;
-        int result;
         HFILE file;
         CHAR *cursor;
         char path[100];
         int inner;
-    } f;
+    } packet_2;
+    int the_outer;
+    int the_result;
+    CHAR the_output[24];
 
-    sprintf(f.path, "%s\\DataFile.tmp", &game_folder);
-    f.file = _lcreat(f.path, 0);
-    _lwrite(f.file, (LPCCH)&team, 4);
-    _lwrite(f.file, &teams[team], 0xe78);
-    _lwrite(f.file, team_transport[team].taken, 0x62);
-    _lwrite(f.file, chassis[team], 0x90);
-    _lwrite(f.file, chassis[team][1].part, 0x90);
-    _lwrite(f.file, chassis[team][2].part, 0x90);
-    f.cursor = f.output;
-    for (f.outer = 0; f.outer < 4; f.outer = f.outer + 1) {
-        f.result = find_department_head(f.outer + 4, team);
-        *f.cursor = (CHAR)f.result;
-        f.cursor = f.cursor + 1;
-        switch(f.outer) {
+    sprintf(packet_2.path, "%s\\DataFile.tmp", &game_folder);
+    packet_2.file = _lcreat(packet_2.path, 0);
+    _lwrite(packet_2.file, (LPCCH)&team, 4);
+    _lwrite(packet_2.file, &teams[team], 0xe78);
+    _lwrite(packet_2.file, team_transport[team].taken, 0x62);
+    _lwrite(packet_2.file, chassis[team], 0x90);
+    _lwrite(packet_2.file, chassis[team][1].part, 0x90);
+    _lwrite(packet_2.file, chassis[team][2].part, 0x90);
+    packet_2.cursor = the_output;
+    for (the_outer = 0; the_outer < 4; the_outer = the_outer + 1) {
+        the_result = find_department_head(the_outer + 4, team);
+        *packet_2.cursor = (CHAR)the_result;
+        packet_2.cursor = packet_2.cursor + 1;
+        switch(the_outer) {
         case 0:
-            for (f.inner = 0; f.inner < 5; f.inner = f.inner + 1) {
-                *f.cursor = (&DAT_006b3d4c)[f.result * 0x13 * 4 + f.inner * 2];
-                f.cursor = f.cursor + 1;
+            for (packet_2.inner = 0; packet_2.inner < 5; packet_2.inner = packet_2.inner + 1) {
+                *packet_2.cursor = (&DAT_006b3d4c)[the_result * 0x13 * 4 + packet_2.inner * 2];
+                packet_2.cursor = packet_2.cursor + 1;
             }
             break;
         case 1:
-            for (f.inner = 0; f.inner < 5; f.inner = f.inner + 1) {
-                *f.cursor = (&DAT_006ac4fc)[f.result * 0x13 * 4 + f.inner * 2];
-                f.cursor = f.cursor + 1;
+            for (packet_2.inner = 0; packet_2.inner < 5; packet_2.inner = packet_2.inner + 1) {
+                *packet_2.cursor = (&DAT_006ac4fc)[the_result * 0x13 * 4 + packet_2.inner * 2];
+                packet_2.cursor = packet_2.cursor + 1;
             }
             break;
         case 2:
-            for (f.inner = 0; f.inner < 5; f.inner = f.inner + 1) {
-                *f.cursor = (&DAT_006ad16c)[f.result * 0x13 * 4 + f.inner * 2];
-                f.cursor = f.cursor + 1;
+            for (packet_2.inner = 0; packet_2.inner < 5; packet_2.inner = packet_2.inner + 1) {
+                *packet_2.cursor = (&DAT_006ad16c)[the_result * 0x13 * 4 + packet_2.inner * 2];
+                packet_2.cursor = packet_2.cursor + 1;
             }
             break;
         case 3:
-            for (f.inner = 0; f.inner < 5; f.inner = f.inner + 1) {
-                *f.cursor = (&DAT_0069d25e)[f.inner * 2 + f.result * 0x4e];
-                f.cursor = f.cursor + 1;
+            for (packet_2.inner = 0; packet_2.inner < 5; packet_2.inner = packet_2.inner + 1) {
+                *packet_2.cursor = commercial_managers[the_result].assistants[packet_2.inner];
+                packet_2.cursor = packet_2.cursor + 1;
             }
         default:
             break;
         }
     }
-    _lwrite(f.file, f.output, 0x18);
-    _lclose(f.file);
-    send_file(target, f.path, kind);
+    _lwrite(packet_2.file, the_output, 0x18);
+    _lclose(packet_2.file);
+    send_file(target, packet_2.path, kind);
 }

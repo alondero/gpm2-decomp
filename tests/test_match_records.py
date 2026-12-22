@@ -73,6 +73,23 @@ def test_layout_is_read_from_the_header(headers):
     ("x = reserve_of(&DAT_00800002)", "x = reserve_of(&reserve.cash)", "extern int DAT_00800002;\n"),
     ("strcpy(x, DAT_00800000 + 0x17)", "strcpy(x, reserve.deals[1].text)", "extern char DAT_00800000[];\n"),
     ("x = a * *(int *)(DAT_00600002 + (i + 1) * 0x24)", "x = a * squads[i + 1].cash", "extern char DAT_00600002[];\n"),
+    ("x = DAT_00700000[i * 0x24 + 1]", "x = line_up[i].mood", "extern char *DAT_00700000;\n"),
+    ("*(int *)&DAT_00600002[(i - 1) * 36] = 5", "squads[i - 1].cash = 5", "extern char DAT_00600002[];\n"),
+    ("*(unsigned char *)&DAT_00600000[i * 9] = 5", "squads[i].control = 5", "extern int DAT_00600000[];\n"),
+    ("x = ((unsigned short (*)[18])(DAT_00600006 + j * 2))[i][0]", "x = squads[i].work[j]", "extern char DAT_00600006[];\n"),
+    ("x = ((char *)&DAT_0060001c[i * 9])[j * 2]", "x = squads[i].grid[j][0]", "extern int DAT_0060001c[];\n"),
+    ("x = *(int *)((char *)DAT_00600002 + i * 36)", "x = squads[i].cash", "extern short DAT_00600002[];\n"),
+    ("x = *(unsigned short *)((int)((unsigned int)(int)DAT_00600006 + (i * 0x24)) + j * 2)", "x = squads[i].work[j]",
+     "extern char DAT_00600006[];\n"),
+    ("x = *(char *)((char *)((int)(&DAT_00600000 + i * 0x24) + 0x1c) + j * 2)", "x = squads[i].grid[j][0]", "extern char DAT_00600000;\n"),
+    ("x = *(unsigned short *)(DAT_00600006 + (2 - j) * 2 + i * 0x24)", "x = squads[i].work[2 - j]", "extern char DAT_00600006[];\n"),
+    ("x = *(short *)(DAT_0060000d + (j - 4) * 8 + i * 0x24)", "x = squads[i].deals[j - 4].pay", "extern char DAT_0060000d[];\n"),
+    ("x = *(int *)(DAT_00600002 + i * 0x48)", "x = squads[i * 2].cash", "extern char DAT_00600002[];\n"),
+    ("x = *(char *)DAT_00600000 + 1", "x = squads[0].control + 1", "extern char DAT_00600000[];\n"),
+    ("*(char *)DAT_00600000 = 1", "squads[0].control = 1", "extern char DAT_00600000[];\n"),
+    ("x = i * *(int *)DAT_00600002", "x = i * squads[0].cash", "extern char DAT_00600002[];\n"),
+    ("save(file, (int)DAT_00600000, 0x168)", "save(file, (int)squads, 0x168)", "extern char DAT_00600000[];\n"),
+    ("x = (unsigned char)DAT_00600026", "x = (unsigned char)squads[1].cash", "extern unsigned char DAT_00600026;\n"),
 ])
 def test_uses_become_members(headers, before, after, declaration):
     assert first(headers, before, declaration) == after
@@ -87,6 +104,56 @@ def test_width_that_no_member_has_is_left_alone(headers):
 def test_fixed_address_of_another_width_is_left_alone(headers):
     text = "extern int DAT_00600000;\nvoid f(void)\n{\n    x = DAT_00600000;\n}\n"
     assert match_records.groups(headers, text) == []
+
+
+def spellings(headers, expression, declarations):
+    text = declarations + "void f(int i, int j)\n{\n    %s;\n}\n" % expression
+    use, = match_records.Finder(headers, text).uses()
+    return [(text[:start] + new + text[end:]).split("{\n    ")[1].split(";\n}")[0]
+            for start, end, new in match_records.Rewriter(headers).replacement(text, use)]
+
+
+def test_a_narrow_read_is_the_low_part_of_a_wider_member(headers):
+    """(char)cash and cash & 1 load one byte, so a byte read at the start of an int is that int."""
+    declared = "extern unsigned char DAT_00600002[];\n"
+    assert spellings(headers, "x = DAT_00600002[i * 0x24]", declared) == [
+        "x = squads[i].cash", "x = (unsigned char)squads[i].cash", "x = *(unsigned char *)&squads[i].cash"]
+    assert spellings(headers, "DAT_00600002[i * 0x24] = 1", declared) == ["*(unsigned char *)&squads[i].cash = 1"]
+    assert spellings(headers, "x = DAT_00600002[i * 0x24 + 1]", declared) == []
+
+
+def test_a_record_step_is_not_an_index_into_an_array_of_bytes(headers):
+    """deals[i - 1].person, not text[i * 8 + 1]: the bytes agree, so only this rule keeps the wrong name out."""
+    declared = "extern char DAT_00600004[];\n"
+    for text in spellings(headers, "x = *(char *)(DAT_00600004 + i * 0x24 + j * 8)", declared):
+        assert "deals[j - 1].person" in text
+    assert spellings(headers, "x = *(char *)(DAT_00600010 + i * 0x24 + j * 16)", "extern char DAT_00600010[];\n") == []
+
+
+def test_an_index_far_into_an_array_of_scalars_is_not_a_guess(headers):
+    """text[j + 9] is really a later member, reached with an index that starts high."""
+    assert spellings(headers, "x = *(char *)(DAT_00600018 + i * 0x24 + j)", "extern char DAT_00600018[];\n") != []
+    assert not any("+ 5]" in text or "+ 6]" in text for text in
+                   spellings(headers, "x = *(char *)(DAT_00600022 + i * 0x24 + j)", "extern char DAT_00600022[];\n"))
+
+
+@pytest.mark.parametrize("use", ["DAT_00700000[i].x", "*(int *)(DAT_00700000 + i)"])
+def test_a_pointer_to_an_invented_type_is_not_read(headers, use):
+    text = "extern Entry *DAT_00700000;\nvoid f(int i)\n{\n    x = %s;\n}\n" % use
+    assert match_records.groups(headers, text) == []
+
+
+def test_the_last_index_can_be_added_to_the_row(headers):
+    """grid[j] + i takes the operands in the other order, which some functions need."""
+    texts = spellings(headers, "x = *(char *)(DAT_0060001c + i * 0x24 + j * 2 + k)", "extern char DAT_0060001c[];\n")
+    assert texts[0] == "x = squads[i].grid[j][k]" and texts[-1] == "x = *(squads[i].grid[j] + k)"
+    assert not any("+ 0)" in text for text in spellings(headers, "x = *(char *)(DAT_0060001c + i * 0x24)", "extern char DAT_0060001c[];\n"))
+
+
+def test_a_distant_member_is_not_a_guess_when_a_near_one_fits(headers):
+    """grid[j][0] is at the address, so deals[j + 2] is not worth proposing."""
+    for text in spellings(headers, "x = *(char *)(DAT_0060001c + i * 0x24 + j * 2)", "extern char DAT_0060001c[];\n"):
+        assert "grid[j][0]" in text
 
 
 BLOCK = "struct block_36 { char bytes[36]; };\nextern char DAT_00600000[];\nextern char DAT_00800000[];\n"

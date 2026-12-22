@@ -38,5 +38,5 @@ void draw_research_menu_page(void)
     sprintf(text, format_2,
         &team_names + (unsigned int)teams[page_choice_1].name * 0x14);
     draw_text(text, 0x1e, 0x118, 0);
-    (*(unsigned char *)((char *)&team_bar_shown + 0)) = 0;
+    (*(unsigned char *)((char *)&team_bar_shown)) = 0;
 }

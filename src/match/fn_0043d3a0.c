@@ -33,14 +33,10 @@ int strcat();
 
 void customise_game_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        char * text3;
-        char * text2;
-        char * text1;
-        CHAR name [200];
-    } _f;
-#pragma pack(pop)
+    char *the_text1;
+    CHAR other_name[200];
+    char *the_text2;
+    char *the_text3;
 
     switch(panel_control) {
     case 0:
@@ -87,26 +83,26 @@ void customise_game_panel_action(void)
     case 9:
         if (save_or_load(0x10, "") == 0) {
             LoadStringA(app_instance, 0x3b86, &text_buffer, 0xff);
-            _f.text1 = &text_buffer;
-            show_message(main_window, _f.text1, app_title, 0);
+            the_text1 = &text_buffer;
+            show_message(main_window, the_text1, app_title, 0);
         }
         break;
     case 10:
         if (save_or_load(2, "") == 0) {
             LoadStringA(app_instance, 0x2409, &text_buffer, 0xff);
-            _f.text2 = &text_buffer;
-            show_message(main_window, _f.text2, app_title, 0);
+            the_text2 = &text_buffer;
+            show_message(main_window, the_text2, app_title, 0);
         }
         break;
     case 0xb:
         GetPrivateProfileStringA
-            ("GPM_PATHS", "GAME", "c:\\mps\\gpm2", _f.name, 200,
+            ("GPM_PATHS", "GAME", "c:\\mps\\gpm2", other_name, 200,
             "GPM2MICP.INI");
-        strcat(_f.name, "\\defaults.gcf");
-        if (save_or_load(0x10, _f.name) == 0) {
+        strcat(other_name, "\\defaults.gcf");
+        if (save_or_load(0x10, other_name) == 0) {
             LoadStringA(app_instance, 0x3bad, &text_buffer, 0xff);
-            _f.text3 = &text_buffer;
-            show_message(main_window, _f.text3, app_title, 0);
+            the_text3 = &text_buffer;
+            show_message(main_window, the_text3, app_title, 0);
         }
         break;
     case 0xc:

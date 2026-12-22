@@ -6,20 +6,6 @@
 #include <windows.h>
 #undef sprintf
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_12;
-extern int unused_13;
 extern int page_choice_1;
 extern unsigned char text_buffer;
 extern char staff_kind;
@@ -32,18 +18,18 @@ int sprintf();
 
 void draw_recruitment_panel(void)
 {
-    char *this_slot4;
-    char *this_slot3;
-    char *this_slot2;
-    char *this_slot1;
     char *this_slot0;
+    int this_dead_e6;
+    char *this_slot4;
     int loop_index_4;
     int the_base_index;
-    int dead_39;
-    int this_dead_e6;
+    char *this_slot1;
+    char *this_slot2;
     int bound_7;
+    int dead_39;
     char text_9[200];
     unsigned int local_8;
+    char *this_slot3;
 
     the_base_index = 0;
     dead_39 = 0x39;

@@ -11,7 +11,7 @@ int list_injured_drivers(void)
     int result;
 
     for (driver = 0, result = 0; driver < 0x4e; driver = driver + 1) {
-        if (((char)drivers[driver].absence_races != 0) && (drivers[driver].team < 0xd))
+        if ((drivers[driver].absence_races != 0) && (drivers[driver].team < 0xd))
         {
             (&sponsor_order)[result] = driver;
             result = result + 1;

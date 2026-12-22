@@ -56,7 +56,6 @@ def test_spellings_that_only_served_the_structure_can_go():
 
 
 @pytest.mark.parametrize("change", [
-    ("char pad_1[3];", "char other;\n        short pair;"),   # two members in one word: a real structure or array
     ("_f.kind = 1;", "h(&_f);"),                               # the structure is used as a whole
     ("int text;", "struct { int a; } text;"),
 ])
@@ -76,3 +75,109 @@ def test_counters_stay_single_letters_and_simple_names_are_tried_first():
     frame = match_split.read_frame(FRAME)
     costs = [match_split.cost(frame, order) for order in match_split.orders(frame, 6)]
     assert costs == sorted(costs)
+
+
+PACKET = """void f(int team)
+{
+#pragma pack(push, 1)
+    struct {
+        int i;
+        char kind;
+        char team;
+        short place;
+        int value;
+        char last;
+        char pad_1[3];
+        int count;
+    } _f;
+#pragma pack(pop)
+
+    _f.count = team;
+    _f.kind = 1;
+    _f.value = _f.i;
+    send_packet(0x65, 0, 0xfe, 0, (int)&_f.kind, %s);
+}
+"""
+
+
+def test_members_that_share_a_word_stay_together_and_the_rest_go_free():
+    frame = match_split.read_frame(PACKET % "4")
+    assert [part.name for part in frame.slots] == ["count", "last", "value", "packet", "i"]
+    text = match_split.rewrite(frame, (0, 1, 2, 3, 4))
+    names = match_split.choose_names(frame, (0, 1, 2, 3, 4))
+    assert "    struct {\n        char kind;\n        char team;\n        short place;\n    } %s;\n" % names[3] in text
+    assert "&%s.kind, 4)" % names[3] in text and "%s = %s;" % (names[2], names[4]) in text and "_f" not in text
+
+
+@pytest.mark.parametrize("size, inside", [("8", "int value;"), ("0xc", "char last;"), ("9", "char last;")])
+def test_a_packet_keeps_every_byte_that_is_sent(size, inside):
+    """send_packet(..., &kind, 8) sends value too, so value must stay behind kind in one structure."""
+    frame = match_split.read_frame(PACKET % size)
+    packet = next(part for part in frame.slots if part.name == "packet")
+    assert inside in packet.declaration
+
+
+def test_a_length_that_is_not_a_constant_leaves_the_structure_alone():
+    assert match_split.read_frame(PACKET % "team") is None
+
+
+def test_an_address_alone_is_no_reason_to_keep_a_structure():
+    assert match_split.read_frame(FRAME.replace('g(_f.name, "_f.text");', "g(&_f.kind);")) is not None
+
+
+def test_a_value_passed_to_a_counted_call_is_no_address():
+    """_lread(_f.kind, &buffer, 50000) reads into buffer; the member is only the file handle."""
+    assert match_split.counted("_lread(_f.kind, &buffer, 50000);", "_f", set()) == {}
+    assert match_split.counted("_lread(file, _f.text, 16); g(&_f.kind);", "_f", {"text"}) == {"text": 16}
+    assert match_split.counted("send_packet(1, (int)&_f.kind, 8);", "_f", set()) == {"kind": 8}
+
+
+# Slots go by bucket(name), last declared first in one bucket; these three share a bucket only if their names say so.
+LOOSE = """void f(int speed)
+{
+    int %s;
+    int %s;
+    int %s;
+
+    %s = 0;
+    %s = 0x6d;
+    %s = speed;
+    send_packet(0x33, 0, 0xfe, 0, (int)&%s, 0xc);
+}
+"""
+
+
+def loose():
+    """LOOSE with names whose slots are neighbours, the first one lowest."""
+    names = sorted(("data", "local_9", "local_13"), key=lambda name: -match_split.bucket(name))
+    return names, LOOSE % (names[0], names[1], names[2], names[0], names[1], names[2], names[0])
+
+
+def test_locals_that_one_call_sends_together_are_found():
+    names, text = loose()
+    assert match_split.overruns(text) == {names[0]: 12}
+    assert match_split.overruns(text.replace("0xc", "4")) == {}
+    assert match_split.overruns(text.replace("(int)&", "(int)")) == {}
+
+
+def test_a_length_in_a_variable_is_the_largest_it_is_given():
+    names, text = loose()
+    text = text.replace("0xc)", "speed)").replace("    send", "    speed = 8;\n    if (i) {\n        speed = 0xc;\n    }\n    send")
+    assert match_split.overruns(text) == {names[0]: 12}
+
+
+def test_locals_that_one_call_sends_together_become_one_structure():
+    names, text = loose()
+    joined = match_split.joined(text)
+    assert joined
+    for new in joined:
+        packet = match_split.re.search(r"\} (\w+);", new)[1]
+        assert "    struct {\n        int %s;\n        int %s;\n        int %s;\n    } %s;\n" % (*names, packet) in new
+        assert "%s.%s = 0x6d;" % (packet, names[1]) in new and "&%s.%s, 0xc)" % (packet, names[0]) in new
+        assert match_split.overruns(new) == {}
+
+
+def test_no_function_sends_more_than_the_local_it_names():
+    """The bytes agree either way, but the values behind the first local would look like dead code."""
+    found = {path.name: match_split.overruns(path.read_text(encoding="utf-8")) for path in match.source_files()}
+    assert {name: lengths for name, lengths in found.items() if lengths} == {}

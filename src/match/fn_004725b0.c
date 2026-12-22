@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
+#include "window.h"
 
 extern char currency_glyph;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_0069ec14;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -83,7 +84,7 @@ void draw_insurance_page(void)
     text_colour = 0xb;
     for (the_loop = 0; the_loop < 3; the_loop = the_loop + 1) {
         the_position = the_position + 0x32;
-        draw_money("", *(unsigned int *)(&DAT_0069ec14 + (player_team * 0xe78) + the_loop * 4),
+        draw_money("", teams[player_team].insurance_premium[the_loop],
             0x16a, the_position, 0);
     }
     draw_insurance_costs();

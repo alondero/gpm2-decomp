@@ -6,7 +6,6 @@
 extern int car_is_stalled_on_grid;
 extern int stalled_grid_car;
 extern signed char car_has_stalled[];
-extern unsigned char *DAT_00638ba8;
 extern unsigned short grid_slots[];
 void put_car_in_pit();
 
@@ -27,7 +26,7 @@ void return_stalled_car(void)
             jj++;
             put_car_in_pit(car, 0xa);
             cars[car].laps_since_pit = 1;
-            DAT_00638ba8[car * 0x606 + 0x21] = 1;
+            cars[car].lap = 1;
         }
     }
 }

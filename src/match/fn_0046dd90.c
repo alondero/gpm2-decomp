@@ -9,6 +9,7 @@
 #include "chassis.h"
 #include "team.h"
 
+extern int unused_0;
 extern unsigned char newest_legal_part;
 extern unsigned char DAT_0069f16c;
 extern unsigned char text_buffer;
@@ -29,40 +30,38 @@ int sprintf();
 
 void replace_worn_parts(int team, int seat, int first_component, int end_component)
 {
-    struct frame {
-        int cached_title;
-        int cached_format;
-        int component;
-        int amount;
-        int work;
-        int part;
-        char text [200];
-    } f;
+    int this_part;
+    int this_cached_title;
+    int cached_format_9;
+    char this_text[200];
+    int the_work;
+    int component_index;
+    int the_amount;
 
-    f.amount = 0;
-    f.work = 0;
-    for (f.component = first_component; f.component < end_component; f.component = f.component + 1) {
-        if ((part_can_be_changed(team, seat, f.component) != 0) &&
-            (chassis[team][seat].condition[f.component] != 100)) {
-            f.part = fitted_part(team, seat, f.component, 0, 2);
-            f.amount = f.amount + parts[f.component * 0x10 + f.part].cost;
-            f.work = f.work + 10;
+    the_amount = 0;
+    the_work = 0;
+    for (component_index = first_component; component_index < end_component; component_index = component_index + 1) {
+        if ((part_can_be_changed(team, seat, component_index) != 0) &&
+            (chassis[team][seat].condition[component_index] != 100)) {
+            this_part = fitted_part(team, seat, component_index, 0, 2);
+            the_amount = the_amount + parts[component_index * 0x10 + this_part].cost;
+            the_work = the_work + 10;
         }
     }
-    if (can_refit_car(team, f.work, f.amount) != 0) {
+    if (can_refit_car(team, the_work, the_amount) != 0) {
         LoadStringA(app_instance, 0x26fc, &text_buffer, 0xff);
-        f.cached_format = (int)&text_buffer;
-        sprintf(f.text, (char *)f.cached_format, money_text(f.amount));
+        cached_format_9 = (int)&text_buffer;
+        sprintf(this_text, (char *)cached_format_9, money_text(the_amount));
         LoadStringA(app_instance, 0x26fa, &title_buffer, 0xff);
-        f.cached_title = (int)&title_buffer;
-        if (show_message(main_window, f.text, (char *)f.cached_title, 1) == 1) {
-            for (f.component = first_component; f.component < end_component; f.component = f.component + 1) {
-                if ((part_can_be_changed(team, seat, f.component) != 0) &&
-                    (chassis[team][seat].condition[f.component] != 100)) {
-                    f.part = fitted_part(team, seat, f.component, 0, 2);
-                    if (fit_part(team, seat, f.component, f.part, 0) == 0) {
-                        if (take_spare_parts(team, (int)(unsigned char)(&DAT_0069f16c + (team * 0x39e * 4 + (&f.part)[0]))[f.component * 0x10]) != 0) {
-                            fit_part(team, seat, f.component, (int)(unsigned char)((char *)&teams[team].part_owned[0][(int)(char)(&newest_legal_part)[f.component]])[f.component * 0x10], 0);
+        this_cached_title = (int)&title_buffer;
+        if (show_message(main_window, this_text, (char *)this_cached_title, 1) == 1) {
+            for (component_index = first_component; component_index < end_component; component_index = component_index + 1) {
+                if ((part_can_be_changed(team, seat, component_index) != 0) &&
+                    (chassis[team][seat].condition[component_index] != 100)) {
+                    this_part = fitted_part(team, seat, component_index, 0, 2);
+                    if (fit_part(team, seat, component_index, this_part, 0) == 0) {
+                        if (take_spare_parts(team, (int)(unsigned char)(&DAT_0069f16c + (team * 0x39e * 4 + this_part))[component_index * 0x10]) != 0) {
+                            fit_part(team, seat, component_index, (int)(unsigned char)((char *)&teams[team].part_owned[0][(int)(char)(&newest_legal_part)[component_index]])[component_index * 0x10], 0);
                         }
                     }
                 }

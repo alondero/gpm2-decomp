@@ -6,9 +6,6 @@
 #include "control.h"
 #include "chassis.h"
 
-extern int unused_0;
-extern unsigned char DAT_00692f74;
-extern unsigned char DAT_00692f78;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned char text_buffer;

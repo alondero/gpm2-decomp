@@ -4,7 +4,7 @@
 #include "coverage.h"
 #include "car.h"
 
-extern unsigned char tv_report;
+extern unsigned char tv_queue_block;
 extern unsigned char session_type;
 extern char coverage_flags[];
 extern int coverage_queue_length;
@@ -78,7 +78,7 @@ void queue_tv_event(int car, int other_car, int event)
             return;
         }
     }
-    if (((other_car == -1 && (car == -1 || (1 << (char)local_8 & *(unsigned char *)(coverage_flags + car)) != 0)) || (other_car != -1 && (1 << (char)local_8 & *(unsigned char *)(coverage_flags + other_car)) != 0) || event == 0x14) && (&tv_report)[1] != 9 && ((&tv_report)[1] == 0 || (&tv_report)[1] == 1 || (&tv_report)[1] == 0xa || event == 0x14)) {
+    if (((other_car == -1 && (car == -1 || (1 << (char)local_8 & *(unsigned char *)(coverage_flags + car)) != 0)) || (other_car != -1 && (1 << (char)local_8 & *(unsigned char *)(coverage_flags + other_car)) != 0) || event == 0x14) && tv_queue_block != 9 && (tv_queue_block == 0 || tv_queue_block == 1 || tv_queue_block == 0xa || event == 0x14)) {
         if (event_n == 1 || event_n == 0xa) {
             if (cars[car].state == 0x86 || cars[car].state == 0x84 || cars[car].state == 0x85 || cars[car].state == 0x82) {
                 return;

@@ -8,9 +8,6 @@
 #include "mail.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern unsigned char DAT_005beb9e;
 extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -59,7 +56,7 @@ void draw_sponsor_mail(int team)
     sprintf(text_9, format_2,
         prefixed_money_text("",
         mail[team][page_choice_3].values[2]),
-        (unsigned int)*(unsigned short *)(&DAT_005beb9e + page_choice_3 * 0x2a + team * 0xb7c));
+        (unsigned int)(unsigned short)mail[team][page_choice_3].values[3]);
     row_2 = row_2 + 0x10;
     draw_text(text_9, 0x78, row_2, 0);
     row_2 = row_2 + 0x10;

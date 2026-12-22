@@ -5,10 +5,10 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern unsigned char team_names;
 extern unsigned char text_colour;
-extern unsigned int DAT_006e57a4;
-extern unsigned int DAT_006e57ac;
 extern unsigned int panel_x;
 extern unsigned int chosen_value;
 int draw_text(unsigned char *text, int x, int y, int font);

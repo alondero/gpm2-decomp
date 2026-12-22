@@ -6,12 +6,14 @@ int send_packet();
 
 void send_link_lobby_packet()
 {
-    int pp;
-    int data;
+    struct {
+        int data;
+        int pp;
+    } this_packet;
 
     if (network_mode != 0) {
-        data = 6;
-        pp = 0;
-        send_packet(0x1d, 0, 0xfe, 0, &data, 8);
+        this_packet.data = 6;
+        this_packet.pp = 0;
+        send_packet(0x1d, 0, 0xfe, 0, &this_packet.data, 8);
     }
 }

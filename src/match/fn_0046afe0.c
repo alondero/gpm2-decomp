@@ -5,11 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "chassis.h"
+#include "window.h"
 
+extern int unused_0;
+extern int unused_1;
 extern unsigned int brake_marker_x;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
-extern unsigned char DAT_006b47ac;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int page_button_pictures;
@@ -25,15 +28,15 @@ void draw_brake_balance(int redraw)
     int the_percent;
     int local_1;
     char the_text[200];
-    int local_2;
+    int brake_balance_2;
     int format_2;
 
-    local_2 = *(short *)(&DAT_006b47ac + page_choice_2 * 0x90 + page_choice_1 * 0x1b0);
+    brake_balance_2 = chassis[page_choice_1][page_choice_2].brake_balance;
     if (redraw != 0) {
         restore_area(0xf, 0x165, 0x226, 0xe);
         restore_area(0xd1, 0x17e, 0xb3, 0x10);
     }
-    local_1 = local_2 * 100 / 128;
+    local_1 = brake_balance_2 * 100 / 128;
     the_percent = 100 - local_1;
     draw_picture(0, brake_marker_x, 0x168, 0x10, 0xc, page_button_pictures + 0x9060);
     text_colour = 0xb;

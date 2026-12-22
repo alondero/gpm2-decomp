@@ -6,7 +6,8 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern char DAT_0069eb80[];
+extern int unused_3;
+extern int unused_4;
 extern char DAT_0069ee7a[];
 extern char DAT_0069ee92[];
 extern char DAT_0069f05a[];
@@ -44,7 +45,7 @@ void stop_making_part(int team, int component)
     else {
         if (teams[team].part_allocation[component] != 0) {
             teams[team].part_stage[component] = 0;
-            *(short *)(DAT_0069eb80 + component * 2 + (team + 0) * 0xe78) = 0;
+            teams[team].part_progress[component] = 0;
             teams[team].part_allocation[component] = 0;
             LoadStringA(app_instance, 0x12d, (int)title_buffer, 0xff);
             this_title = (int)title_buffer;

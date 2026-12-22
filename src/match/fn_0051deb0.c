@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051deb0.
 
+#include "team.h"
+
 extern short coverage_follows_focus;
 extern short tv_coverage_teams[];
 extern unsigned char coverage_flags[];
-extern int DAT_0069eb3b[];
 void add_hotspot();
 
 void reset_tv_coverage(void)
@@ -19,7 +20,7 @@ void reset_tv_coverage(void)
         add_hotspot(0, 0x52, i * 21 + 0x78, 0x258, 0x14);
         p = 0;
         for (; p < 0xd; p++) {
-            if (*(unsigned char *)&DAT_0069eb3b[p * 926] == 1) {
+            if (teams[p].control == 1) {
                 mm |= 1 << p;
             }
         }

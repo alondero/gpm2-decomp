@@ -9,7 +9,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_0;
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern short focus_car;

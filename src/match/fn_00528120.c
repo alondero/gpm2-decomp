@@ -13,14 +13,8 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern short announced_fastest_car;
 extern char car_out_text;
-extern short DAT_006b1cb2;
 extern short qualifying_count;
 extern char text_buffer;
 extern int app_instance;
@@ -33,18 +27,18 @@ int strcpy();
 
 void show_qualifying_news(void)
 {
-    int format_2;
-    int this_format;
-    int format_6;
-    int format;
-    int format_5;
-    int the_format;
-    int b;
     int this_team;
     int p;
     int local_8;
     int car_2;
     char text_9[200];
+    int format_5;
+    int the_format;
+    int b;
+    int format_6;
+    int format;
+    int this_format;
+    int format_2;
 
     local_8 = 0;
     text_9[0] = 0;
@@ -57,7 +51,7 @@ void show_qualifying_news(void)
                 if (0 <= car_2) {
                     if (((cars[car_2].told_not_qualifying == 0) &&
                         (cars[car_2].grid_slot < 0x1e)) &&
-                        ((&DAT_006b1cb2)[cars[car_2].grid_slot * 0xd] == 2)) {
+                        (qualifying_times[cars[car_2].grid_slot].qualified == 2)) {
                         LoadStringA(app_instance, 0x2702, &text_buffer, 0xff);
                         the_format = (int)&text_buffer;
                         sprintf(text_9, the_format, driver_name((int)cars[car_2].driver));
@@ -97,7 +91,7 @@ void show_qualifying_news(void)
                         }
                     }
                     if ((cars[car_2].grid_slot < 0x1e) &&
-                        ((&DAT_006b1cb2)[cars[car_2].grid_slot * 0xd] != 0)) {
+                        (qualifying_times[cars[car_2].grid_slot].qualified != 0)) {
                         cars[car_2].provisional_grid_slot =
                             cars[car_2].grid_slot;
                         cars[car_2].reported_minutes =
@@ -117,7 +111,7 @@ void show_qualifying_news(void)
         sprintf(text_9, this_format, driver_name((int)qualifying_times[0].driver));
         announced_fastest_car = qualifying_times[0].car;
         local_8 = 1;
-        play_commentary(0x49, 0, 9, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);
+        play_commentary(0x49, 0, 9, (int)drivers[qualifying_times[0].driver].id, 0, 0, 0);
     }
     for (this_team = 0; (this_team < 0xe && (!local_8)); this_team = this_team + 1) {
         if (teams[this_team].control == 1) {
@@ -126,7 +120,7 @@ void show_qualifying_news(void)
                 car_2 = (int)teams[this_team].race_driver[b];
                 if ((0 <= car_2) &&
                     ((cars[car_2].grid_slot < 0x1e &&
-                    ((&DAT_006b1cb2)[cars[car_2].grid_slot * 0xd] != 0)))) {
+                    (qualifying_times[cars[car_2].grid_slot].qualified != 0)))) {
                     for (p = 0; p < cars[car_2].grid_slot;
                         p = p + 1) {
                         if ((teams[qualifying_times[p].team].control == 0) &&

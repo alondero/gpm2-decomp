@@ -15,7 +15,6 @@ extern char text_colour;
 extern unsigned char *research_line_names;
 extern unsigned char *component_names;
 extern unsigned char *manager_names;
-extern unsigned char *PTR_s_Side_Pods_0071d35c;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 int fill_area(int x, int y, int width, int height, int colour);
@@ -77,7 +76,7 @@ void draw_developer_screen(unsigned int screen)
         draw_text("OPTION 13 - CAR EXTERNALS", 0xfa, 0x23, 0);
         for (; team < 6; team = team + 1) {
             draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
-            draw_text((&PTR_s_Side_Pods_0071d35c)[team], 0xdc, team * 0x14 + 0x50, 0);
+            draw_text((&component_names)[team + 11], 0xdc, team * 0x14 + 0x50, 0);
             show_developer_row(team, 0);
         }
         draw_text("Return to main menu", 0x1b8, 300, 0);

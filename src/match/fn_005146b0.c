@@ -50,7 +50,7 @@ void draw_driver_comments(int redraw)
     slot0_2 = &text_buffer;
     draw_text(slot0_2, 0x33, 0x195, 0);
     text_colour = 0xb;
-    if ((chassis[page_choice_1][page_choice_2].unknown_7c[9] & 8) == 8) {
+    if ((chassis[page_choice_1][page_choice_2].set_up_faults & 0x800) == 0x800) {
         LoadStringA(app_instance, 0x3acb, &text_buffer, 0xff);
         slot1_2 = &text_buffer;
         draw_text(slot1_2, 0x6e, 0x1a5, 0);

@@ -4,7 +4,6 @@
 #include "control.h"
 
 extern unsigned int page_flags;
-extern unsigned char DAT_00692f9c;
 extern int page_event;
 extern unsigned char drop_down_was_pressed;
 extern int (*menu_chosen_call)(char, char);
@@ -14,7 +13,6 @@ extern unsigned short menu_left;
 extern unsigned short menu_top;
 extern unsigned char drop_down_menu;
 extern unsigned char panel_pictures;
-extern unsigned char DAT_006e574c;
 extern char ui_mode;
 extern unsigned int panel_flags;
 extern int panel_control;
@@ -50,10 +48,10 @@ void drop_down_panel_action(void)
         panel_control = panel_control_under_mouse();
         if (panel_control < (int)(unsigned int)*(unsigned short *)(&drop_down_menu_lines + (unsigned int)drop_down_menu * 2)) {
             if (ui_mode == '\n') {
-                menu_row = (&DAT_006e574c)[panel_control * 0x40];
+                menu_row = panel_controls[panel_control].value;
             }
             else {
-                menu_row = (&DAT_00692f9c)[active_control * 0x40];
+                menu_row = page_controls[active_control].value;
             }
             if (ui_mode == '\n') {
                 bVar2 = panel_event == 5;

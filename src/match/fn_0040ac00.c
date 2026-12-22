@@ -3,8 +3,6 @@
 
 #include "popup.h"
 
-extern int unused_0;
-extern int unused_1;
 extern int mouse_x;
 extern int mouse_y;
 extern char submenu_is_open;

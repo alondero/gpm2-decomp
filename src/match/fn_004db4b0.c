@@ -1,9 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004db4b0.
 
+#include "mail.h"
 #include "staff.h"
 
-extern char DAT_005beb92[];
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern int page_choice_3;
 extern char designer_names[];
 extern char text_buffer[];
@@ -20,23 +28,23 @@ extern int sprintf();
 
 void draw_worn_parts_mail(int team)
 {
-    int text_3;
-    int text_2;
-    int the_text;
-    int format_9;
-    int this_format;
-    int text;
+    int this_y;
     int text_l;
+    int text_3;
+    int count_8;
+    char text_9[200];
+    int a;
+    int text_2;
     int this_text;
+    int y_2;
     int c;
     int local_e4;
-    int count_8;
-    int y_2;
+    int the_text;
     int seat_4;
+    int format_9;
+    int this_format;
     int b;
-    int a;
-    int this_y;
-    char text_9[200];
+    int text;
 
     y_2 = 0x69;
     c = 0;
@@ -72,7 +80,7 @@ void draw_worn_parts_mail(int team)
             draw_text((int)text_9, a, y_2, 0);
             y_2 += 3;
             for (b = 0; b < 0x11 && count_8 < 3; b++) {
-                if ((*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((team + 0) * 0xb7c) + page_choice_3 * 0x2a) + seat_4 * 4) & 1 << b) != 0) {
+                if ((mail[team][page_choice_3].values[seat_4] & 1 << b) != 0) {
                     y_2 += 0x10;
                     draw_text(*(int *)(component_names + b * 4), a, y_2, 0);
                     count_8++;
@@ -81,7 +89,7 @@ void draw_worn_parts_mail(int team)
             if (count_8 >= 3) {
                 local_e4 = 1;
             }
-            if (*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((team + 0) * 0xb7c) + page_choice_3 * 0x2a) + seat_4 * 4) == 0) {
+            if (mail[team][page_choice_3].values[seat_4] == 0) {
                 y_2 += 0x10;
                 LoadStringA(app_instance, 0xfd8, (int)text_buffer, 0xff);
                 the_text = (int)text_buffer;
@@ -103,7 +111,7 @@ void draw_worn_parts_mail(int team)
     LoadStringA(app_instance, 0xfd9, (int)text_buffer, 0xff);
     text_3 = (int)text_buffer;
     draw_text(text_3, 0x78, y_2, 0);
-    draw_coloured_panel_text((int)(designer_names + (char)designers[find_designer(team)].id * 0x14), 0x122, y_2 + 0x20, 0xb);
+    draw_coloured_panel_text((int)(designer_names + designers[find_designer(team)].id * 0x14), 0x122, y_2 + 0x20, 0xb);
     text_colour = 0xb;
-    draw_text((int)(designer_names + (char)designers[find_designer(team)].id * 0x14), 0x122, y_2 + 0x32, 0);
+    draw_text((int)(designer_names + designers[find_designer(team)].id * 0x14), 0x122, y_2 + 0x32, 0);
 }

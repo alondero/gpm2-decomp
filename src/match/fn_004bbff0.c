@@ -4,8 +4,6 @@
 #include "sponsor.h"
 #include "team.h"
 
-extern unsigned char DAT_005ca150;
-
 void sponsor_group_for_team(int team, int *first, int *count)
 {
     int local_8;
@@ -31,5 +29,5 @@ void sponsor_group_for_team(int team, int *first, int *count)
         break;
     }
     *first = local_8;
-    *count = wealth_groups[4].last - *(int *)(&DAT_005ca150 + *first * 8);
+    *count = wealth_groups[4].last - wealth_groups[*first].first;
 }

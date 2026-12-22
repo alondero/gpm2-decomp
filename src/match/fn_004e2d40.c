@@ -1,5 +1,5 @@
 // MATCH: exact
-// Oracle function at virtual address 0x004e2d40. Starter written by tools/match_ghidra.py from Ghidra pseudocode; edit freely.
+// Oracle function at virtual address 0x004e2d40.
 
 #define WIN32_LEAN_AND_MEAN
 #define sprintf sprintf_hidden
@@ -7,53 +7,6 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
-
-extern int unused_0;
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
-typedef unsigned int undefined3;
-typedef unsigned int undefined4;
-typedef unsigned char byte;
-typedef unsigned int uint3;
-typedef int int3;
-typedef double undefined8;
-typedef double longlong;
-typedef double ulonglong;
-typedef unsigned char uchar;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long ulong;
-typedef double float10;
-typedef char bool;
-typedef int code();
-#define true 1
-#define false 0
-#define CONCAT11(a, b) ((unsigned short)(((unsigned int)(unsigned char)(a) << 8) | (unsigned char)(b)))
-#define CONCAT12(a, b) (((unsigned int)(unsigned char)(a) << 16) | (unsigned short)(b))
-#define CONCAT13(a, b) (((unsigned int)(unsigned char)(a) << 24) | ((unsigned int)(b) & 0xffffff))
-#define CONCAT21(a, b) (((unsigned int)(unsigned short)(a) << 8) | (unsigned char)(b))
-#define CONCAT22(a, b) (((unsigned int)(unsigned short)(a) << 16) | (unsigned short)(b))
-#define CONCAT24(a, b) ((unsigned int)(b))
-#define CONCAT26(a, b) ((unsigned int)(b))
-#define CONCAT31(a, b) (((unsigned int)(a) << 8) | (unsigned char)(b))
-#define CONCAT44(a, b) ((double)(unsigned int)(b))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB21(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define SUB84(x, n) ((unsigned int)(x))
-#define SUB82(x, n) ((unsigned short)(x))
-#define SUB81(x, n) ((unsigned char)(x))
-#define ZEXT14(x) ((unsigned int)(unsigned char)(x))
-#define ZEXT24(x) ((unsigned int)(unsigned short)(x))
-#define ZEXT12(x) ((unsigned short)(unsigned char)(x))
-#define SEXT14(x) ((int)(char)(x))
-#define SEXT24(x) ((int)(short)(x))
-#define SEXT12(x) ((short)(char)(x))
-#define ROUND(x) ((int)(x))
-#define TRUNC(x) ((int)(x))
-#define NAN(x) 0
-#define halt_baddata() 0
 
 extern short page_context;
 extern int page_choice_2;
@@ -66,7 +19,7 @@ extern char text_colour;
 extern int app_instance;
 int draw_number(int number, int x, int y, int font);
 int draw_vertical_text(char *text, int x, int y, int font);
-int draw_text(byte *text, int x, int y, int font);
+int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line();
 int draw_page_background(char background);
 int points_in_season(int team, int season);
@@ -75,133 +28,130 @@ int sprintf();
 int strcpy();
 
 void draw_achievement_graph_page(void)
-
 {
-  struct frame {
-    char *slot7;
-    char *slot6;
-    char *slot5;
-    char *slot4;
-    char *slot3;
-    char *slot2;
-    char *slot1;
-    char *slot0;
+    char *slot6_4;
     int unused_41;
-    int loop;
-    uint scaledmax;
-    int rowy;
-    uint helper;
-    uint widtharea;
-    uint maxval;
-    uint step;
-    uint barheight;
-    int drivers;
-    int xbase;
-    int ybase;
-    char text [92];
-    undefined4 local_c;
-    uint local_8;
-  } f;
-  
-  f.xbase = 0x1e;
-  f.loop = 0;
-  f.local_c = 0;
-  f.widtharea = 0x10e;
-  f.ybase = 0x163;
-  f.unused_41 = 0x41;
-  f.helper = 0;
-  f.maxval = 0;
-  draw_page_background(0x3e);
-  text_colour = 0xb;
-  LoadStringA(app_instance,0x3b08,&text_buffer,0xff);
-  f.slot0 = &text_buffer;
-  draw_text(f.slot0,0x3c,0x2b,4);
-  f.drivers = (uint)season_number;
-  if ((race_index == 0) && (page_context == 10)) {
-    f.drivers = f.drivers + 1;
-  }
-  if (page_choice_2 == 0) {
-    f.local_8 = 0x10;
-    f.rowy = f.ybase;
+    char *slot3_3;
+    unsigned int local_12;
+    unsigned int the_barheight;
+    unsigned int scaledmax_4;
+    int loop_k;
+    int this_drivers;
+    char *slot2_3;
+    char *slot7_5;
+    int rowy_a;
+    char *slot5_4;
+    char *slot4_4;
+    char text_j[92];
+    unsigned int helper_2;
+    unsigned int the_widtharea;
+    int the_xbase;
+    unsigned int maxval_6;
+    unsigned int local_8;
+    unsigned int this_step;
+    char *slot1_3;
+    int the_ybase;
+    char *slot0_2;
+
+    the_xbase = 0x1e;
+    loop_k = 0;
+    local_12 = 0;
+    the_widtharea = 0x10e;
+    the_ybase = 0x163;
+    unused_41 = 0x41;
+    helper_2 = 0;
+    maxval_6 = 0;
+    draw_page_background(0x3e);
     text_colour = 0xb;
-    for (f.loop = 0x10; 0 < f.loop; f.loop = f.loop - 1) {
-      switch (f.loop) {
-      case 1:
-        LoadStringA(app_instance,0x105e,&text_buffer,0xff);
-        f.slot1 = &text_buffer;
-        strcpy(f.text,f.slot1);
-        break;
-      case 2:
-        LoadStringA(app_instance,0x105f,&text_buffer,0xff);
-        f.slot2 = &text_buffer;
-        strcpy(f.text,f.slot2);
-        break;
-      case 3:
-        LoadStringA(app_instance,0x1060,&text_buffer,0xff);
-        f.slot3 = &text_buffer;
-        strcpy(f.text,f.slot3);
-        break;
-      default:
-        LoadStringA(app_instance,0x1061,&text_buffer,0xff);
-        f.slot4 = &text_buffer;
-        sprintf(f.text,f.slot4,f.loop);
-        break;
-      }
-      draw_line(draw_text(f.text,f.xbase,f.rowy - 8,0) + 2,f.rowy + 1,0x3c,f.rowy + 1,10);
-      f.rowy = f.rowy - 0x10;
+    LoadStringA(app_instance, 0x3b08, &text_buffer, 0xff);
+    slot0_2 = &text_buffer;
+    draw_text(slot0_2, 0x3c, 0x2b, 4);
+    this_drivers = (unsigned int)season_number;
+    if ((race_index == 0) && (page_context == 10)) {
+        this_drivers = this_drivers + 1;
     }
-  }
-  else {
-    for (f.loop = 0; f.loop < (f.drivers + 0); f.loop = f.loop + 1) {
-      if ((int)f.maxval < points_in_season((int)player_team,f.loop)) {
-        f.maxval = points_in_season((int)player_team,f.loop);
-      }
-    }
-    f.local_8 = f.maxval;
-    if ((f.maxval / 10) * 10 != f.maxval) {
-      f.maxval = ((f.maxval / 10) + 1) * 10;
-    }
-    f.maxval = f.maxval / 10;
-    if ((f.maxval / 10) * 10 != f.maxval) {
-      f.maxval = ((f.maxval / 10) + 1) * 10;
-    }
-    f.step = f.maxval <= 1 ? 1 : f.maxval;
-    f.scaledmax = f.step * 10;
-    f.rowy = f.ybase;
-    f.widtharea = 0xfd;
-    text_colour = 0xb;
-    for (f.loop = 0; f.loop < 0xb; f.loop = f.loop + 1) {
-      draw_line(draw_number(f.loop * f.step,f.xbase,f.rowy - 8,0) + 2,f.rowy + 1,f.xbase + 0x1e,f.rowy + 1,10);
-      f.rowy = f.rowy - 0x19;
-    }
-  }
-  draw_line(f.xbase + 0x1e,f.ybase + 1,0x23f,f.ybase + 1,10);
-  draw_line(f.xbase + 0x1e,f.ybase - f.widtharea,f.xbase + 0x1e,f.ybase + 1,10);
-  for (f.loop = 0; f.loop < (f.drivers + 0); f.loop = f.loop + 1) {
     if (page_choice_2 == 0) {
-      f.barheight = (0xf - *(short *)((unsigned char (*)[0x1c])(&DAT_0069f3e2 + player_team * 0xe78))[f.loop]) * 0x10;
+        local_8 = 0x10;
+        rowy_a = the_ybase;
+        text_colour = 0xb;
+        for (loop_k = 0x10; 0 < loop_k; loop_k = loop_k - 1) {
+            switch (loop_k) {
+            case 1:
+                LoadStringA(app_instance, 0x105e, &text_buffer, 0xff);
+                slot1_3 = &text_buffer;
+                strcpy(text_j, slot1_3);
+                break;
+            case 2:
+                LoadStringA(app_instance, 0x105f, &text_buffer, 0xff);
+                slot2_3 = &text_buffer;
+                strcpy(text_j, slot2_3);
+                break;
+            case 3:
+                LoadStringA(app_instance, 0x1060, &text_buffer, 0xff);
+                slot3_3 = &text_buffer;
+                strcpy(text_j, slot3_3);
+                break;
+            default:
+                LoadStringA(app_instance, 0x1061, &text_buffer, 0xff);
+                slot4_4 = &text_buffer;
+                sprintf(text_j, slot4_4, loop_k);
+                break;
+            }
+            draw_line(draw_text(text_j, the_xbase, rowy_a - 8, 0) + 2, rowy_a + 1, 0x3c, rowy_a + 1, 10);
+            rowy_a = rowy_a - 0x10;
+        }
     }
     else {
-      f.helper = points_in_season((int)player_team,f.loop);
-      f.barheight = ((f.widtharea + 0) * f.helper) / f.scaledmax;
+        for (loop_k = 0; loop_k < this_drivers; loop_k = loop_k + 1) {
+            if ((int)maxval_6 < points_in_season((int)player_team, loop_k)) {
+                maxval_6 = points_in_season((int)player_team, loop_k);
+            }
+        }
+        local_8 = maxval_6;
+        if ((maxval_6 / 10) * 10 != maxval_6) {
+            maxval_6 = ((maxval_6 / 10) + 1) * 10;
+        }
+        maxval_6 = maxval_6 / 10;
+        if ((maxval_6 / 10) * 10 != maxval_6) {
+            maxval_6 = ((maxval_6 / 10) + 1) * 10;
+        }
+        this_step = maxval_6 <= 1 ? 1 : maxval_6;
+        scaledmax_4 = this_step * 10;
+        rowy_a = the_ybase;
+        the_widtharea = 0xfd;
+        text_colour = 0xb;
+        for (loop_k = 0; loop_k < 0xb; loop_k = loop_k + 1) {
+            draw_line(draw_number(loop_k * this_step, the_xbase, rowy_a - 8, 0) + 2, rowy_a + 1, the_xbase + 0x1e, rowy_a + 1, 10);
+            rowy_a = rowy_a - 0x19;
+        }
     }
-    draw_3d_bar(f.loop * 0x23 + 0x3c,f.ybase,0x1e,-f.barheight,8,0xc,0xdc,0xca,0xbc);
-    sprintf(f.text,"%d",f.loop + 0x7cc);
-    draw_vertical_text(f.text,f.loop * 0x23 + 0x43,0x168,0);
-  }
-  text_colour = 0xdc;
-  LoadStringA(app_instance,0x1062,&text_buffer,0xff);
-  f.slot5 = &text_buffer;
-  draw_text(f.slot5,300,400,0);
-  text_colour = 0xdc;
-  if (page_choice_2 == 0) {
-    LoadStringA(app_instance,0x1063,&text_buffer,0xff);
-    f.slot6 = &text_buffer;
-    draw_text(f.slot6,0x3c,0x46,0);
-  }
-  else {
-    LoadStringA(app_instance,0x1064,&text_buffer,0xff);
-    f.slot7 = &text_buffer;
-    draw_text(f.slot7,0x3c,0x46,0);
-  }
+    draw_line(the_xbase + 0x1e, the_ybase + 1, 0x23f, the_ybase + 1, 10);
+    draw_line(the_xbase + 0x1e, the_ybase - the_widtharea, the_xbase + 0x1e, the_ybase + 1, 10);
+    for (loop_k = 0; loop_k < this_drivers; loop_k = loop_k + 1) {
+        if (page_choice_2 == 0) {
+            the_barheight = (0xf - *(short *)((unsigned char (*)[0x1c])(&DAT_0069f3e2 + player_team * 0xe78))[loop_k]) * 0x10;
+        }
+        else {
+            helper_2 = points_in_season((int)player_team, loop_k);
+            the_barheight = (the_widtharea * helper_2) / scaledmax_4;
+        }
+        draw_3d_bar(loop_k * 0x23 + 0x3c, the_ybase, 0x1e, -the_barheight, 8, 0xc, 0xdc, 0xca, 0xbc);
+        sprintf(text_j, "%d", loop_k + 0x7cc);
+        draw_vertical_text(text_j, loop_k * 0x23 + 0x43, 0x168, 0);
+    }
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1062, &text_buffer, 0xff);
+    slot5_4 = &text_buffer;
+    draw_text(slot5_4, 300, 400, 0);
+    text_colour = 0xdc;
+    if (page_choice_2 == 0) {
+        LoadStringA(app_instance, 0x1063, &text_buffer, 0xff);
+        slot6_4 = &text_buffer;
+        draw_text(slot6_4, 0x3c, 0x46, 0);
+    }
+    else {
+        LoadStringA(app_instance, 0x1064, &text_buffer, 0xff);
+        slot7_5 = &text_buffer;
+        draw_text(slot7_5, 0x3c, 0x46, 0);
+    }
 }

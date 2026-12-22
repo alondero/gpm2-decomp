@@ -3,7 +3,17 @@
 
 #include "transport.h"
 
-extern char DAT_006515b0[];
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
 extern int hospitality_cost();
 
 int cost_of_transport(int team)
@@ -14,7 +24,7 @@ int cost_of_transport(int team)
     i = 0;
     the_result = 0;
     for (; i < 4; i++) {
-        the_result += *(short *)((int)((unsigned int)(int)DAT_006515b0 + (i * 2)) + team * 0x62) * team_transport[team].person_cost;
+        the_result += team_transport[team].taken[i] * team_transport[team].person_cost;
     }
     the_result += team_transport[team].taken[4] * team_transport[team].car_cost;
     the_result += team_transport[team].taken[5] * team_transport[team].parts_cost;

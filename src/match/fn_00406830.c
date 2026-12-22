@@ -7,7 +7,6 @@ extern char panel_buttons_20;
 extern char text_colour;
 extern char panel_text;
 extern char panel_pictures;
-extern char DAT_006e575c[];
 extern int icon_bar_pictures;
 extern int panel_large_pictures;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -33,7 +32,7 @@ void draw_panel_control(int control, int flags)
     x_2 = i;
     local_8 = 0;
     local_9 = 0;
-    if ((control == -1) || ((DAT_006e575c[control * 0x40] & 1) == 1)) return;
+    if ((control == -1) || ((panel_controls[control].flags & 1) == 1)) return;
     if (((panel_controls[control].type != 4) &&
         (panel_controls[control].type != 9)) &&
         (panel_controls[control].type != 10)) {

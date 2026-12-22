@@ -45,20 +45,18 @@ int clear_machine_names();
 
 unsigned int start_dde(void)
 {
-    struct {
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        HSZ hsz1;
-    } s;
+    char *this_slot0;
+    HSZ this_hsz1;
+    char *this_slot1;
+    char *this_slot2;
 
     set_cursor(0x7f02);
     network_dde_library = LoadLibraryA("NDDEAPI.DLL");
     if (network_dde_library == (HMODULE)0x0) {
         set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e88, &text_buffer, 0xff);
-        s.slot0 = &text_buffer;
-        MessageBoxA((HWND)0x0, s.slot0, app_title, 0);
+        this_slot0 = &text_buffer;
+        MessageBoxA((HWND)0x0, this_slot0, app_title, 0);
         return 0;
     }
     connection_window = link_window;
@@ -75,21 +73,21 @@ unsigned int start_dde(void)
     if (share_dde_name(dde_share_window, &dde_service_name, app_title, &dde_topic_name) == 0) {
         set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e89, &text_buffer, 0xff);
-        s.slot1 = &text_buffer;
-        MessageBoxA(dde_share_window, s.slot1, app_title, 0x10);
+        this_slot1 = &text_buffer;
+        MessageBoxA(dde_share_window, this_slot1, app_title, 0x10);
         return 0;
     }
     if (DdeInitializeA(&dde_instance, (void *)dde_callback, 0x9000, 0) != 0) {
         set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e8a, &text_buffer, 0xff);
-        s.slot2 = &text_buffer;
-        MessageBoxA(dde_share_window, s.slot2, app_title, 0x10);
+        this_slot2 = &text_buffer;
+        MessageBoxA(dde_share_window, this_slot2, app_title, 0x10);
         return 0;
     }
     create_dde_strings(dde_instance);
-    s.hsz1 = DdeCreateStringHandleA(dde_instance, app_title, 0);
-    DdeNameService(dde_instance, s.hsz1, (HSZ)0x0, 1);
-    DdeFreeStringHandle(dde_instance, s.hsz1);
+    this_hsz1 = DdeCreateStringHandleA(dde_instance, app_title, 0);
+    DdeNameService(dde_instance, this_hsz1, (HSZ)0x0, 1);
+    DdeFreeStringHandle(dde_instance, this_hsz1);
     GetComputerNameA(&computer_name, (LPDWORD)&computer_name_size);
     set_cursor(0x7f00);
     return 1;

@@ -173,8 +173,8 @@ void draw_staff_page(void)
         draw_grouped_number(designers[page_subject].championship_bonus, 0xdc, 0xc9, 0);
         draw_grouped_number(designers[page_subject].salary, 0x54, 0x9b, 0);
         draw_number(designers[page_subject].age, _f.local_c + 5, 0x83, 0);
-        draw_text(*(int *)(rating_bars + (char)designers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
-        draw_text((int)(designer_names + (char)designers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
+        draw_text(*(int *)(rating_bars + designers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
+        draw_text((int)(designer_names + designers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
         LoadStringA(app_instance, 0x1928, (int)text_buffer, 0xff);
         _f.text_12 = (int)text_buffer;
         draw_text(_f.text_12, _f.local_4 + 5, 0x76, 0);
@@ -198,8 +198,8 @@ void draw_staff_page(void)
         draw_grouped_number(engineers[page_subject].championship_bonus, 0xdc, 0xc9, 0);
         draw_grouped_number(engineers[page_subject].salary, 0x54, 0x9b, 0);
         draw_number(engineers[page_subject].age, _f.local_c + 5, 0x83, 0);
-        draw_text(*(int *)(rating_bars + (char)engineers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
-        draw_text((int)(engineer_names + (char)engineers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
+        draw_text(*(int *)(rating_bars + engineers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
+        draw_text((int)(engineer_names + engineers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
         LoadStringA(app_instance, 0x192b, (int)text_buffer, 0xff);
         _f.text_9 = (int)text_buffer;
         draw_text(_f.text_9, _f.local_4 + 5, 0x76, 0);
@@ -221,8 +221,8 @@ void draw_staff_page(void)
         draw_grouped_number(commercial_managers[page_subject].commission, 0xdc, 0xb5, 0);
         draw_grouped_number(commercial_managers[page_subject].salary, 0x54, 0x9b, 0);
         draw_number(commercial_managers[page_subject].age, _f.local_c + 5, 0x83, 0);
-        draw_text(*(int *)(rating_bars + (char)commercial_managers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
-        draw_text((int)(commercial_manager_names + (char)commercial_managers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
+        draw_text(*(int *)(rating_bars + commercial_managers[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
+        draw_text((int)(commercial_manager_names + commercial_managers[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
         LoadStringA(app_instance, 0x192e, (int)text_buffer, 0xff);
         _f.text_6 = (int)text_buffer;
         draw_text(_f.text_6, _f.local_4 + 5, 0x76, 0);
@@ -246,8 +246,8 @@ void draw_staff_page(void)
         draw_grouped_number(mechanics[page_subject].championship_bonus, 0xdc, 0xc9, 0);
         draw_grouped_number(mechanics[page_subject].salary, 0x54, 0x9b, 0);
         draw_number(mechanics[page_subject].age, _f.local_c + 5, 0x83, 0);
-        draw_text(*(int *)(rating_bars + (char)mechanics[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
-        draw_text((int)(mechanic_names + (char)mechanics[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
+        draw_text(*(int *)(rating_bars + mechanics[page_subject].ability * 4), _f.local_10 + 5, 0x83, 0);
+        draw_text((int)(mechanic_names + mechanics[page_subject].id * 0x14), _f.local_8 + 5, 0x69, 0);
         LoadStringA(app_instance, 0x1931, (int)text_buffer, 0xff);
         _f.text_3 = (int)text_buffer;
         draw_text(_f.text_3, _f.local_4 + 5, 0x76, 0);

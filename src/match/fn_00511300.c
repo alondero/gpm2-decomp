@@ -8,15 +8,14 @@
 
 extern char target_weather;
 extern unsigned char season_number;
-extern char DAT_006b47ae[];
 extern int part_can_fail();
 extern double sqrt();
 
 int race_strength(int car)
 {
     int other_team;
-    int local_8;
-    int local_14;
+    int condition_m;
+    int condition;
     char local_9[4];
     int the_result;
     int local_13;
@@ -47,17 +46,17 @@ int race_strength(int car)
     if (teams[other_team].control == 1) {
         for (i = 0; i < 0x13; i++) {
             if (part_can_fail(other_team, car, i) != 0) {
-                local_14 = ((short (*)[216])(DAT_006b47ae + car * 0x90 + i * 2))[other_team][0];
-                if (local_14 < local_8) {
-                    local_8 = local_14;
+                condition = chassis[other_team][car].condition[i];
+                if (condition < condition_m) {
+                    condition_m = condition;
                 }
             }
         }
-        if (local_8 < 5) {
+        if (condition_m < 5) {
             the_result = 0;
         }
         else {
-            if (local_8 < 0x28) {
+            if (condition_m < 0x28) {
                 the_result -= 0x14;
             }
         }

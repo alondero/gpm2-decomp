@@ -23,63 +23,65 @@ extern int strcpy();
 
 int connect_to_player(int as_guest)
 {
-#pragma pack(push, 1)
+    int text_5;
+    int local_4;
+    int local_3;
+    char unused_5[20];
+    int local_2;
+    char unused_4[284];
+    int local_28;
     struct {
-        int text;
-        int local_164;
-        int local_160;
-        char pad_1[20];
-        int local_148;
-        char pad_2[284];
-        int local_28;
         char player;
         char pad_3[1];
         short local_22;
+    } record_2;
+    struct {
         char text_2;
         char buffer[19];
+    } the_packet;
+    struct {
         short local_c;
         short local_a;
-        char buffer_2[8];
-    } _f;
-#pragma pack(pop)
+    } the_record;
+    char buffer_2[8];
 
-    *(struct block_314 *)&_f.local_164 = *(struct block_314 *)link_choice;
-    _f.player = 1;
-    _f.local_22 = 0;
-    _f.text_2 = *"";
-    memset(_f.buffer, 0, 0x13);
-    _f.local_c = 0x4b00;
-    _f.local_a = 2;
-    memset(_f.buffer_2, 0, 6);
-    _f.local_160 = serial_port_choice;
-    _f.local_148 = 5;
-    _f.local_148 = 0;
-    _f.local_164 = page_choice_1;
-    strcpy((int)&_f.text_2, (int)team_names);
+    *(struct block_314 *)&local_4 = *(struct block_314 *)link_choice;
+    record_2.player = 1;
+    record_2.local_22 = 0;
+    the_packet.text_2 = *"";
+    memset(the_packet.buffer, 0, 0x13);
+    the_record.local_c = 0x4b00;
+    the_record.local_a = 2;
+    memset(buffer_2, 0, 6);
+    local_3 = serial_port_choice;
+    local_2 = 5;
+    local_2 = 0;
+    local_4 = page_choice_1;
+    strcpy((int)&the_packet.text_2, (int)team_names);
     if (as_guest == 0) {
-        _f.player = 0;
-        _f.local_22 = 1;
-        strcpy((int)&_f.text_2, (int)(team_names + 0x14));
+        record_2.player = 0;
+        record_2.local_22 = 1;
+        strcpy((int)&the_packet.text_2, (int)(team_names + 0x14));
     }
     else {
-        if (_f.local_28 == 2) {
+        if (local_28 == 2) {
             return 0;
         }
     }
-    if (join_link_players((int)&_f.player) == -1) {
+    if (join_link_players((int)&record_2.player) == -1) {
         return 0;
     }
-    if (connection_is_made((int)&_f.local_164) == 0) {
+    if (connection_is_made((int)&local_4) == 0) {
         LoadStringA(app_instance, 0x3b5c, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        MessageBoxA(link_window, _f.text, link_title, 0x30);
+        text_5 = (int)text_buffer;
+        MessageBoxA(link_window, text_5, link_title, 0x30);
         return 0;
     }
     else {
-        if (page_choice_1 != 0x63 && join_link_players((int)&_f.player) == -1) {
+        if (page_choice_1 != 0x63 && join_link_players((int)&record_2.player) == -1) {
             return 0;
         }
-        *(int *)link_choice = _f.local_164;
+        *(int *)link_choice = local_4;
         FUN_005072c0();
         use_game_link_handlers();
         create_chat_window();

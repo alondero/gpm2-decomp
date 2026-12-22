@@ -3,15 +3,24 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "window.h"
 #include "part.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern unsigned int kept_choice;
 extern unsigned int marked_part;
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned int page_choice_3;
-extern unsigned char DAT_0069f16c;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern short player_team;
@@ -29,40 +38,38 @@ int part_shelf_panel_action(void);
 
 void show_part_shelf_panel(void)
 {
-    struct {
-        int label;
-        int label_2;
-        int label_3;
-        int scan;
-        int second;
-    } frame;
+    int this_scan;
+    int this_second;
+    int this_label;
+    int label_3;
+    int the_label;
 
-    frame.second = 0;
+    this_second = 0;
     open_panel((&component_names)[page_choice_3], 0x140, 0x180, 0, draw_part_shelf_panel,
         part_shelf_panel_action);
     panel_y = panel_y - 8;
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    frame.label_3 = (int)&text_buffer;
-    add_panel_control(0, frame.label_3, 0, 0x156, 2, 0x6f, 1, 0, 0x100);
+    label_3 = (int)&text_buffer;
+    add_panel_control(0, label_3, 0, 0x156, 2, 0x6f, 1, 0, 0x100);
     LoadStringA(app_instance, 0x12f1, &text_buffer, 0xff);
-    frame.label_2 = (int)&text_buffer;
-    add_panel_control(0, frame.label_2, 0, 0x156, 2, 99, 1, 0, 0x1000);
+    the_label = (int)&text_buffer;
+    add_panel_control(0, the_label, 0, 0x156, 2, 99, 1, 0, 0x1000);
     LoadStringA(app_instance, 0x1ef3, &text_buffer, 0xff);
-    frame.label = (int)&text_buffer;
-    add_panel_control(0, frame.label, 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
+    this_label = (int)&text_buffer;
+    add_panel_control(0, this_label, 0, 0x156, 2, 0x6c, 1, 0, 0x2000);
     marked_part = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);
-    for (frame.scan = 0; frame.scan < 0x10; frame.scan++) {
-        if ((unsigned char)(&DAT_0069f16c)[page_choice_3 * 0x10 + page_choice_1 * 0xe78 + frame.scan] == marked_part) {
+    for (this_scan = 0; this_scan < 0x10; this_scan++) {
+        if (teams[page_choice_1].part_owned[page_choice_3][this_scan] == marked_part) {
             break;
         }
     }
-    marked_part = frame.scan;
-    for (; frame.second < 0x10; frame.second = frame.second + 1) {
-        if ((parts[page_choice_3 * 0x10 + frame.second].cost >= 0) &&
-            (teams[player_team].part_owned[page_choice_3][frame.second] != 16)) {
-            add_panel_drag_hotspot(teams[player_team].part_owned[page_choice_3][frame.second],
-                ((frame.second & 3) * 0x45 + 0xb6) - panel_x,
-                part_shelf_y[frame.second >> 2] - panel_y, 0x42, 0x44);
+    marked_part = this_scan;
+    for (; this_second < 0x10; this_second = this_second + 1) {
+        if ((parts[page_choice_3 * 0x10 + this_second].cost >= 0) &&
+            (teams[player_team].part_owned[page_choice_3][this_second] != 16)) {
+            add_panel_drag_hotspot(teams[player_team].part_owned[page_choice_3][this_second],
+                ((this_second & 3) * 0x45 + 0xb6) - panel_x,
+                part_shelf_y[this_second >> 2] - panel_y, 0x42, 0x44);
         }
         else {
         }

@@ -4,12 +4,14 @@ int send_packet();
 
 void send_view_10(int value)
 {
-    int the_player;
-    int data;
+    struct {
+        int data;
+        int the_player;
+    } this_packet;
 
     if (network_mode != 0) {
-        data = 10;
-        the_player = value;
-        send_packet(0x1d, 0, 0xfb, 0, &data, 8);
+        this_packet.data = 10;
+        this_packet.the_player = value;
+        send_packet(0x1d, 0, 0xfb, 0, &this_packet.data, 8);
     }
 }

@@ -33,7 +33,7 @@ void announce_retirements(void)
         this_active_count++;
         if (cars[this_index].state == 0x82) {
             the_table[this_table_count] =
-                (int)(char)drivers[cars[this_index].driver].id;
+                (int)drivers[cars[this_index].driver].id;
             this_table_count++;
         }
         else {

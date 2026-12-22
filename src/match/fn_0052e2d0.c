@@ -6,7 +6,6 @@
 extern int network_player;
 extern int network_players;
 extern int network_mode;
-extern int DAT_00638ba8;
 extern unsigned char lap_time_watchers;
 extern char DAT_00662c80;
 extern unsigned char session_type;
@@ -35,7 +34,7 @@ void send_lap_times(void)
                     ((unsigned int)cars[f.car].lap - 1) * 3 * 4;
                 *f.local_10 = (unsigned char)f.car;
                 f.local_10 = f.local_10 + 1;
-                *f.local_10 = *(unsigned char *)(f.car * 0x606 + 0x1a + DAT_00638ba8);
+                *f.local_10 = cars[f.car].laps_since_pit;
                 f.local_10 = f.local_10 + 1;
                 *f.local_10 = cars[f.car].lap;
                 f.local_10 = f.local_10 + 1;
@@ -46,7 +45,7 @@ void send_lap_times(void)
                     f.local_10 = f.local_10 + 1;
                 }
                 else {
-                    *f.local_10 = *(unsigned char *)(f.car * 0x606 + 6 + DAT_00638ba8);
+                    *f.local_10 = cars[f.car].state;
                     f.local_10 = f.local_10 + 1;
                 }
                 *f.local_10 = f.local_8[2];

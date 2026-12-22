@@ -35,7 +35,7 @@ void draw_positions_window(void)
     }
     else {
         draw_times_heading();
-        if ((&session_type)[0] == 2) {
+        if (session_type == 2) {
             draw_team_times();
         }
         else {

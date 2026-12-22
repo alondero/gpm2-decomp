@@ -4,11 +4,6 @@
 #include "staff.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern int network_mode;
 extern char mechanic_names[];
 extern short race_index;
@@ -42,340 +37,338 @@ extern int sprintf();
 
 void reassign_staff(void)
 {
-#pragma pack(push, 1)
+    int manager_index;
+    int mechanic_7;
+    int other_engineer;
+    int designer_6;
+    int the_other_manager;
+    int this_other_mechanic;
+    int the_other_engineer;
+    int other_designer_4;
+    int this_title;
+    int format_9;
+    int title_4;
+    int this_format;
+    int title_3;
+    int format_h;
+    int the_title;
+    int format_8;
+    char local_17[56];
+    int local_22;
     struct {
-        int manager;
-        int mechanic;
-        int engineer;
-        int designer;
-        int other_manager;
-        int other_mechanic;
-        int other_engineer;
-        int other_designer;
-        int title;
-        int format;
-        int title_2;
-        int format_2;
-        int title_3;
-        int format_3;
-        int title_4;
-        int format_4;
-        char local_800[56];
-        int local_7c8;
         int team;
         int assistant;
         char local_7bc[56];
         int count;
         char local_780[128];
-        char local_700[56];
-        char trimmed[32];
-        char local_6a8[56];
-        char local_670[56];
-        int local_638;
-        char local_634[56];
-        char local_5fc[56];
-        char text[300];
-        char local_498[56];
-        char local_460[20];
-        char local_44c[20];
-        char local_438[20];
-        char local_424[1060];
-    } _f;
-#pragma pack(pop)
+    } packet_4;
+    char local_16[56];
+    char trimmed_6[32];
+    char local_6a8[56];
+    char local_670[56];
+    int local_21;
+    char local_15[56];
+    char local_5fc[56];
+    char this_text[300];
+    char local_14[56];
+    char local_13[20];
+    char local_9[20];
+    char local_8[20];
+    char local_12[1060];
 
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        for (_f.assistant = 0; _f.assistant < 5; _f.assistant++) {
-            *(int *)(_f.local_460 + _f.team * 0x50 + _f.assistant * 4) = designers[find_designer(_f.team)].assistants[_f.assistant];
-            *(int *)(_f.local_44c + _f.team * 0x50 + _f.assistant * 4) = engineers[find_engineer(_f.team)].assistants[_f.assistant];
-            *(int *)(_f.local_438 + _f.team * 0x50 + _f.assistant * 4) = mechanics[find_mechanic(_f.team)].assistants[_f.assistant];
-            *(int *)(_f.local_424 + _f.team * 0x50 + _f.assistant * 4) = commercial_managers[find_commercial_manager(_f.team)].assistants[_f.assistant];
+    for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
+        for (packet_4.assistant = 0; packet_4.assistant < 5; packet_4.assistant++) {
+            *(int *)(local_13 + packet_4.team * 0x50 + packet_4.assistant * 4) = designers[find_designer(packet_4.team)].assistants[packet_4.assistant];
+            *(int *)(local_9 + packet_4.team * 0x50 + packet_4.assistant * 4) = engineers[find_engineer(packet_4.team)].assistants[packet_4.assistant];
+            *(int *)(local_8 + packet_4.team * 0x50 + packet_4.assistant * 4) = mechanics[find_mechanic(packet_4.team)].assistants[packet_4.assistant];
+            *(int *)(local_12 + packet_4.team * 0x50 + packet_4.assistant * 4) = commercial_managers[find_commercial_manager(packet_4.team)].assistants[packet_4.assistant];
         }
     }
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        *(int *)(_f.local_670 + _f.team * 4) = -1;
-        *(int *)(_f.local_498 + _f.team * 4) = -1;
-        *(int *)(_f.local_634 + _f.team * 4) = -1;
-        *(int *)(_f.local_7bc + _f.team * 4) = -1;
-        *(int *)(_f.local_800 + _f.team * 4) = -1;
-        *(int *)(_f.local_6a8 + _f.team * 4) = -1;
-        *(int *)(_f.local_700 + _f.team * 4) = -1;
-        *(int *)(_f.local_5fc + _f.team * 4) = -1;
-        if (teams[_f.team].control != 2) {
-            _f.local_7c8 = find_designer(_f.team);
-            (designers[_f.local_7c8].contract_left)--;
-            if (designers[_f.local_7c8].contract_left == 0) {
-                *(int *)(_f.local_670 + _f.team * 4) = _f.local_7c8;
-                if (teams[_f.team].contracts[0].person <= 0x20) {
-                    *(int *)(_f.local_800 + _f.team * 4) = teams[_f.team].contracts[0].person;
+    for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
+        *(int *)(local_670 + packet_4.team * 4) = -1;
+        *(int *)(local_14 + packet_4.team * 4) = -1;
+        *(int *)(local_15 + packet_4.team * 4) = -1;
+        *(int *)(packet_4.local_7bc + packet_4.team * 4) = -1;
+        *(int *)(local_17 + packet_4.team * 4) = -1;
+        *(int *)(local_6a8 + packet_4.team * 4) = -1;
+        *(int *)(local_16 + packet_4.team * 4) = -1;
+        *(int *)(local_5fc + packet_4.team * 4) = -1;
+        if (teams[packet_4.team].control != 2) {
+            local_22 = find_designer(packet_4.team);
+            designers[local_22].contract_left--;
+            if (designers[local_22].contract_left == 0) {
+                *(int *)(local_670 + packet_4.team * 4) = local_22;
+                if (teams[packet_4.team].contracts[0].person <= 0x20) {
+                    *(int *)(local_17 + packet_4.team * 4) = teams[packet_4.team].contracts[0].person;
                 }
-                designers[_f.local_7c8].team = 0xd;
+                designers[local_22].team = 0xd;
             }
             else {
-                *(int *)(_f.local_800 + _f.team * 4) = _f.local_7c8;
+                *(int *)(local_17 + packet_4.team * 4) = local_22;
             }
-            _f.local_7c8 = find_engineer(_f.team);
-            (engineers[_f.local_7c8].contract_left)--;
-            if (engineers[_f.local_7c8].contract_left == 0) {
-                *(int *)(_f.local_498 + _f.team * 4) = _f.local_7c8;
-                if (teams[_f.team].contracts[1].person <= 0x20) {
-                    *(int *)(_f.local_6a8 + _f.team * 4) = teams[_f.team].contracts[1].person;
+            local_22 = find_engineer(packet_4.team);
+            engineers[local_22].contract_left--;
+            if (engineers[local_22].contract_left == 0) {
+                *(int *)(local_14 + packet_4.team * 4) = local_22;
+                if (teams[packet_4.team].contracts[1].person <= 0x20) {
+                    *(int *)(local_6a8 + packet_4.team * 4) = teams[packet_4.team].contracts[1].person;
                 }
-                engineers[_f.local_7c8].team = 0xd;
+                engineers[local_22].team = 0xd;
             }
             else {
-                *(int *)(_f.local_6a8 + _f.team * 4) = _f.local_7c8;
+                *(int *)(local_6a8 + packet_4.team * 4) = local_22;
             }
-            _f.local_7c8 = find_mechanic(_f.team);
-            (mechanics[_f.local_7c8].contract_left)--;
-            if (mechanics[_f.local_7c8].contract_left == 0) {
-                *(int *)(_f.local_634 + _f.team * 4) = _f.local_7c8;
-                if (teams[_f.team].contracts[2].person <= 0x20) {
-                    *(int *)(_f.local_700 + _f.team * 4) = teams[_f.team].contracts[2].person;
+            local_22 = find_mechanic(packet_4.team);
+            mechanics[local_22].contract_left--;
+            if (mechanics[local_22].contract_left == 0) {
+                *(int *)(local_15 + packet_4.team * 4) = local_22;
+                if (teams[packet_4.team].contracts[2].person <= 0x20) {
+                    *(int *)(local_16 + packet_4.team * 4) = teams[packet_4.team].contracts[2].person;
                 }
-                mechanics[_f.local_7c8].team = 0xd;
+                mechanics[local_22].team = 0xd;
             }
             else {
-                *(int *)(_f.local_700 + _f.team * 4) = _f.local_7c8;
+                *(int *)(local_16 + packet_4.team * 4) = local_22;
             }
-            _f.local_7c8 = find_commercial_manager(_f.team);
-            (commercial_managers[_f.local_7c8].contract_left)--;
-            if (commercial_managers[_f.local_7c8].contract_left == 0) {
-                *(int *)(_f.local_7bc + _f.team * 4) = _f.local_7c8;
-                if (teams[_f.team].contracts[3].person <= 0x20) {
-                    *(int *)(_f.local_5fc + _f.team * 4) = teams[_f.team].contracts[3].person;
+            local_22 = find_commercial_manager(packet_4.team);
+            commercial_managers[local_22].contract_left--;
+            if (commercial_managers[local_22].contract_left == 0) {
+                *(int *)(packet_4.local_7bc + packet_4.team * 4) = local_22;
+                if (teams[packet_4.team].contracts[3].person <= 0x20) {
+                    *(int *)(local_5fc + packet_4.team * 4) = teams[packet_4.team].contracts[3].person;
                 }
-                commercial_managers[_f.local_7c8].team = 0xd;
+                commercial_managers[local_22].team = 0xd;
             }
             else {
-                *(int *)(_f.local_5fc + _f.team * 4) = _f.local_7c8;
+                *(int *)(local_5fc + packet_4.team * 4) = local_22;
             }
-            (teams[_f.team].engine_seasons)--;
-            if (teams[_f.team].engine_seasons == 0 && teams[_f.team].engine_races_left == 0x10) {
-                send_mail(_f.team, 0, 0xe, 7, teams[_f.team].engine_seasons, -1);
+            (teams[packet_4.team].engine_seasons)--;
+            if (teams[packet_4.team].engine_seasons == 0 && teams[packet_4.team].engine_races_left == 0x10) {
+                send_mail(packet_4.team, 0, 0xe, 7, teams[packet_4.team].engine_seasons, -1);
                 if (season_number != 9 || race_index != 0) {
-                    add_event(0x13, _f.team, 1, -1);
-                    send_event(0x13, _f.team, 1, -1);
+                    add_event(0x13, packet_4.team, 1, -1);
+                    send_event(0x13, packet_4.team, 1, -1);
                 }
             }
         }
     }
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        _f.local_638 = (int)_f.local_780;
-        _f.count = 0;
-        if (teams[_f.team].control != 1) {
+    for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
+        local_21 = (int)packet_4.local_780;
+        packet_4.count = 0;
+        if (teams[packet_4.team].control != 1) {
             continue;
         }
         if (season_number != 9 || race_index != 0) {
-            if (*(int *)(_f.local_670 + _f.team * 4) != -1 && *(int *)(_f.local_800 + _f.team * 4) == -1) {
-                trim_name((int)(designer_names + (char)designers[*(int *)(_f.local_670 + _f.team * 4)].id * 0x14), (int)_f.trimmed);
+            if (*(int *)(local_670 + packet_4.team * 4) != -1 && *(int *)(local_17 + packet_4.team * 4) == -1) {
+                trim_name((int)(designer_names + designers[*(int *)(local_670 + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
                 LoadStringA(app_instance, 0x23fd, (int)text_buffer, 0xff);
-                _f.format_4 = (int)text_buffer;
-                sprintf((int)_f.text, _f.format_4, (int)_f.trimmed);
-                if (network_mode == 0 && teams[_f.team].control == 1) {
+                format_8 = (int)text_buffer;
+                sprintf((int)this_text, format_8, (int)trimmed_6);
+                if (network_mode == 0 && teams[packet_4.team].control == 1) {
                     LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    _f.title_4 = (int)text_buffer;
-                    show_message_box(main_window, (int)_f.text, _f.title_4, 0);
+                    the_title = (int)text_buffer;
+                    show_message_box(main_window, (int)this_text, the_title, 0);
                 }
-                *(int *)(_f.local_638) = 0;
-                _f.local_638 += 4;
-                *(int *)(_f.local_638) = (char)designers[*(int *)(_f.local_670 + _f.team * 4)].id;
-                _f.local_638 += 4;
-                _f.count++;
+                *(int *)(local_21) = 0;
+                local_21 += 4;
+                *(int *)(local_21) = designers[*(int *)(local_670 + packet_4.team * 4)].id;
+                local_21 += 4;
+                packet_4.count++;
             }
-            if (*(int *)(_f.local_498 + _f.team * 4) != -1 && *(int *)(_f.local_6a8 + _f.team * 4) == -1) {
-                trim_name((int)(engineer_names + (char)engineers[*(int *)(_f.local_498 + _f.team * 4)].id * 0x14), (int)_f.trimmed);
+            if (*(int *)(local_14 + packet_4.team * 4) != -1 && *(int *)(local_6a8 + packet_4.team * 4) == -1) {
+                trim_name((int)(engineer_names + engineers[*(int *)(local_14 + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
                 LoadStringA(app_instance, 0x23fe, (int)text_buffer, 0xff);
-                _f.format_3 = (int)text_buffer;
-                sprintf((int)_f.text, _f.format_3, (int)_f.trimmed);
-                if (network_mode == 0 && teams[_f.team].control == 1) {
+                format_h = (int)text_buffer;
+                sprintf((int)this_text, format_h, (int)trimmed_6);
+                if (network_mode == 0 && teams[packet_4.team].control == 1) {
                     LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    _f.title_3 = (int)text_buffer;
-                    show_message_box(main_window, (int)_f.text, _f.title_3, 0);
+                    title_3 = (int)text_buffer;
+                    show_message_box(main_window, (int)this_text, title_3, 0);
                 }
-                *(int *)(_f.local_638) = 1;
-                _f.local_638 += 4;
-                *(int *)(_f.local_638) = (char)engineers[*(int *)(_f.local_498 + _f.team * 4)].id;
-                _f.local_638 += 4;
-                _f.count++;
+                *(int *)(local_21) = 1;
+                local_21 += 4;
+                *(int *)(local_21) = engineers[*(int *)(local_14 + packet_4.team * 4)].id;
+                local_21 += 4;
+                packet_4.count++;
             }
-            if (*(int *)(_f.local_634 + _f.team * 4) != -1 && *(int *)(_f.local_700 + _f.team * 4) == -1) {
-                trim_name((int)(mechanic_names + (char)mechanics[*(int *)(_f.local_634 + _f.team * 4)].id * 0x14), (int)_f.trimmed);
+            if (*(int *)(local_15 + packet_4.team * 4) != -1 && *(int *)(local_16 + packet_4.team * 4) == -1) {
+                trim_name((int)(mechanic_names + mechanics[*(int *)(local_15 + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
                 LoadStringA(app_instance, 0x23ff, (int)text_buffer, 0xff);
-                _f.format_2 = (int)text_buffer;
-                sprintf((int)_f.text, _f.format_2, (int)_f.trimmed);
-                if (network_mode == 0 && teams[_f.team].control == 1) {
+                this_format = (int)text_buffer;
+                sprintf((int)this_text, this_format, (int)trimmed_6);
+                if (network_mode == 0 && teams[packet_4.team].control == 1) {
                     LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    _f.title_2 = (int)text_buffer;
-                    show_message_box(main_window, (int)_f.text, _f.title_2, 0);
+                    title_4 = (int)text_buffer;
+                    show_message_box(main_window, (int)this_text, title_4, 0);
                 }
-                *(int *)(_f.local_638) = 2;
-                _f.local_638 += 4;
-                *(int *)(_f.local_638) = (char)mechanics[*(int *)(_f.local_634 + _f.team * 4)].id;
-                _f.local_638 += 4;
-                _f.count++;
+                *(int *)(local_21) = 2;
+                local_21 += 4;
+                *(int *)(local_21) = mechanics[*(int *)(local_15 + packet_4.team * 4)].id;
+                local_21 += 4;
+                packet_4.count++;
             }
-            if (*(int *)(_f.local_7bc + _f.team * 4) != -1 && *(int *)(_f.local_5fc + _f.team * 4) == -1) {
-                trim_name((int)(commercial_manager_names + (char)commercial_managers[*(int *)(_f.local_7bc + _f.team * 4)].id * 0x14), (int)_f.trimmed);
+            if (*(int *)(packet_4.local_7bc + packet_4.team * 4) != -1 && *(int *)(local_5fc + packet_4.team * 4) == -1) {
+                trim_name((int)(commercial_manager_names + commercial_managers[*(int *)(packet_4.local_7bc + packet_4.team * 4)].id * 0x14), (int)trimmed_6);
                 LoadStringA(app_instance, 0x2400, (int)text_buffer, 0xff);
-                _f.format = (int)text_buffer;
-                sprintf((int)_f.text, _f.format, (int)_f.trimmed);
-                if (network_mode == 0 && teams[_f.team].control == 1) {
+                format_9 = (int)text_buffer;
+                sprintf((int)this_text, format_9, (int)trimmed_6);
+                if (network_mode == 0 && teams[packet_4.team].control == 1) {
                     LoadStringA(app_instance, 0x2201, (int)text_buffer, 0xff);
-                    _f.title = (int)text_buffer;
-                    show_message_box(main_window, (int)_f.text, _f.title, 0);
+                    this_title = (int)text_buffer;
+                    show_message_box(main_window, (int)this_text, this_title, 0);
                 }
-                *(int *)(_f.local_638) = 3;
-                _f.local_638 += 4;
-                *(int *)(_f.local_638) = (char)commercial_managers[*(int *)(_f.local_7bc + _f.team * 4)].id;
-                _f.local_638 += 4;
-                _f.count++;
+                *(int *)(local_21) = 3;
+                local_21 += 4;
+                *(int *)(local_21) = commercial_managers[*(int *)(packet_4.local_7bc + packet_4.team * 4)].id;
+                local_21 += 4;
+                packet_4.count++;
             }
-            if (network_mode != 0 && _f.team >= 0) {
-                send_packet(0x54, 0, _f.team, 0, (int)&_f.count, 0x84);
+            if (network_mode != 0 && packet_4.team >= 0) {
+                send_packet(0x54, 0, packet_4.team, 0, (int)&packet_4.count, 0x84);
             }
         }
     }
-    for (_f.assistant = 0; _f.assistant < 0xd; _f.assistant++) {
-        if (*(int *)(_f.local_670 + _f.assistant * 4) != -1 && *(int *)(_f.local_800 + _f.assistant * 4) >= 0 && *(int *)(_f.local_800 + _f.assistant * 4) < 0x20) {
-            start_staff_contract(_f.assistant, 4, *(int *)(_f.local_800 + _f.assistant * 4));
+    for (packet_4.assistant = 0; packet_4.assistant < 0xd; packet_4.assistant++) {
+        if (*(int *)(local_670 + packet_4.assistant * 4) != -1 && *(int *)(local_17 + packet_4.assistant * 4) >= 0 && *(int *)(local_17 + packet_4.assistant * 4) < 0x20) {
+            start_staff_contract(packet_4.assistant, 4, *(int *)(local_17 + packet_4.assistant * 4));
         }
-        if (*(int *)(_f.local_498 + _f.assistant * 4) != -1 && *(int *)(_f.local_6a8 + _f.assistant * 4) >= 0 && *(int *)(_f.local_6a8 + _f.assistant * 4) < 0x20) {
-            start_staff_contract(_f.assistant, 5, *(int *)(_f.local_6a8 + _f.assistant * 4));
+        if (*(int *)(local_14 + packet_4.assistant * 4) != -1 && *(int *)(local_6a8 + packet_4.assistant * 4) >= 0 && *(int *)(local_6a8 + packet_4.assistant * 4) < 0x20) {
+            start_staff_contract(packet_4.assistant, 5, *(int *)(local_6a8 + packet_4.assistant * 4));
         }
-        if (*(int *)(_f.local_634 + _f.assistant * 4) != -1 && *(int *)(_f.local_700 + _f.assistant * 4) >= 0 && *(int *)(_f.local_700 + _f.assistant * 4) < 0x20) {
-            start_staff_contract(_f.assistant, 6, *(int *)(_f.local_700 + _f.assistant * 4));
+        if (*(int *)(local_15 + packet_4.assistant * 4) != -1 && *(int *)(local_16 + packet_4.assistant * 4) >= 0 && *(int *)(local_16 + packet_4.assistant * 4) < 0x20) {
+            start_staff_contract(packet_4.assistant, 6, *(int *)(local_16 + packet_4.assistant * 4));
         }
-        if (*(int *)(_f.local_7bc + _f.assistant * 4) != -1 && *(int *)(_f.local_5fc + _f.assistant * 4) >= 0 && *(int *)(_f.local_5fc + _f.assistant * 4) < 0x20) {
-            start_staff_contract(_f.assistant, 7, *(int *)(_f.local_5fc + _f.assistant * 4));
+        if (*(int *)(packet_4.local_7bc + packet_4.assistant * 4) != -1 && *(int *)(local_5fc + packet_4.assistant * 4) >= 0 && *(int *)(local_5fc + packet_4.assistant * 4) < 0x20) {
+            start_staff_contract(packet_4.assistant, 7, *(int *)(local_5fc + packet_4.assistant * 4));
         }
     }
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        if (teams[_f.team].control != 2) {
-            if (*(int *)(_f.local_670 + _f.team * 4) != -1) {
-                if (*(int *)(_f.local_800 + _f.team * 4) == -1) {
+    for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
+        if (teams[packet_4.team].control != 2) {
+            if (*(int *)(local_670 + packet_4.team * 4) != -1) {
+                if (*(int *)(local_17 + packet_4.team * 4) == -1) {
                     staff_kind = 4;
                     invent_replacement();
-                    _f.local_7c8 = hire_assistant(4, 0);
-                    appoint_assistant(_f.team, 4, _f.local_7c8);
+                    local_22 = hire_assistant(4, 0);
+                    appoint_assistant(packet_4.team, 4, local_22);
                 }
-                if (*(int *)(_f.local_800 + _f.team * 4) == 0x20) {
-                    _f.local_7c8 = hire_assistant(4, 0);
-                    start_staff_contract(_f.team, 4, _f.local_7c8);
+                if (*(int *)(local_17 + packet_4.team * 4) == 0x20) {
+                    local_22 = hire_assistant(4, 0);
+                    start_staff_contract(packet_4.team, 4, local_22);
                 }
             }
-            if (*(int *)(_f.local_498 + _f.team * 4) != -1) {
-                if (*(int *)(_f.local_6a8 + _f.team * 4) == -1) {
+            if (*(int *)(local_14 + packet_4.team * 4) != -1) {
+                if (*(int *)(local_6a8 + packet_4.team * 4) == -1) {
                     staff_kind = 5;
                     invent_replacement();
-                    _f.local_7c8 = hire_assistant(staff_kind, 0);
-                    appoint_assistant(_f.team, 5, _f.local_7c8);
+                    local_22 = hire_assistant(staff_kind, 0);
+                    appoint_assistant(packet_4.team, 5, local_22);
                 }
-                if (*(int *)(_f.local_6a8 + _f.team * 4) == 0x20) {
-                    _f.local_7c8 = hire_assistant(5, 0);
-                    start_staff_contract(_f.team, 5, _f.local_7c8);
+                if (*(int *)(local_6a8 + packet_4.team * 4) == 0x20) {
+                    local_22 = hire_assistant(5, 0);
+                    start_staff_contract(packet_4.team, 5, local_22);
                 }
             }
-            if (*(int *)(_f.local_634 + _f.team * 4) != -1) {
-                if (*(int *)(_f.local_700 + _f.team * 4) == -1) {
+            if (*(int *)(local_15 + packet_4.team * 4) != -1) {
+                if (*(int *)(local_16 + packet_4.team * 4) == -1) {
                     staff_kind = 6;
                     invent_replacement();
-                    _f.local_7c8 = hire_assistant(6, 0);
-                    appoint_assistant(_f.team, 6, _f.local_7c8);
+                    local_22 = hire_assistant(6, 0);
+                    appoint_assistant(packet_4.team, 6, local_22);
                 }
-                if (*(int *)(_f.local_700 + _f.team * 4) == 0x20) {
-                    _f.local_7c8 = hire_assistant(6, 0);
-                    start_staff_contract(_f.team, 6, _f.local_7c8);
+                if (*(int *)(local_16 + packet_4.team * 4) == 0x20) {
+                    local_22 = hire_assistant(6, 0);
+                    start_staff_contract(packet_4.team, 6, local_22);
                 }
             }
-            if (*(int *)(_f.local_7bc + _f.team * 4) != -1) {
-                if (*(int *)(_f.local_5fc + _f.team * 4) == -1) {
+            if (*(int *)(packet_4.local_7bc + packet_4.team * 4) != -1) {
+                if (*(int *)(local_5fc + packet_4.team * 4) == -1) {
                     staff_kind = 7;
                     invent_replacement();
-                    _f.local_7c8 = hire_assistant(7, 0);
-                    appoint_assistant(_f.team, 7, _f.local_7c8);
+                    local_22 = hire_assistant(7, 0);
+                    appoint_assistant(packet_4.team, 7, local_22);
                 }
-                if (*(int *)(_f.local_5fc + _f.team * 4) == 0x20) {
-                    _f.local_7c8 = hire_assistant(7, 0);
-                    start_staff_contract(_f.team, 7, _f.local_7c8);
+                if (*(int *)(local_5fc + packet_4.team * 4) == 0x20) {
+                    local_22 = hire_assistant(7, 0);
+                    start_staff_contract(packet_4.team, 7, local_22);
                 }
             }
         }
     }
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        for (_f.assistant = 0; _f.assistant < 5; _f.assistant++) {
-            _f.other_designer = find_designer(_f.team);
-            ((short (*)[38])(DAT_006b3d4c + _f.assistant * 2))[_f.other_designer][0] = ((int (*)[20])_f.local_460)[_f.team][((&_f.assistant)[0] + 0)];
-            _f.other_engineer = find_engineer(_f.team);
-            engineers[_f.other_engineer].assistants[_f.assistant] = *(int *)(_f.local_44c + _f.team * 0x50 + _f.assistant * 4);
-            _f.other_mechanic = find_mechanic(_f.team);
-            ((short (*)[38])(DAT_006ad16c + _f.assistant * 2))[_f.other_mechanic][0] = ((int (*)[20])_f.local_438)[_f.team][((&_f.assistant)[0] + 0)];
-            _f.other_manager = find_commercial_manager(_f.team);
-            commercial_managers[_f.other_manager].assistants[_f.assistant] = *(int *)(_f.local_424 + _f.team * 0x50 + _f.assistant * 4);
+    for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
+        for (packet_4.assistant = 0; packet_4.assistant < 5; packet_4.assistant++) {
+            other_designer_4 = find_designer(packet_4.team);
+            designers[other_designer_4].assistants[packet_4.assistant] = ((int (*)[20])local_13)[packet_4.team][packet_4.assistant];
+            the_other_engineer = find_engineer(packet_4.team);
+            engineers[the_other_engineer].assistants[packet_4.assistant] = *(int *)(local_9 + packet_4.team * 0x50 + packet_4.assistant * 4);
+            this_other_mechanic = find_mechanic(packet_4.team);
+            ((short (*)[38])(DAT_006ad16c + packet_4.assistant * 2))[this_other_mechanic][0] = ((int (*)[20])local_8)[packet_4.team][packet_4.assistant];
+            the_other_manager = find_commercial_manager(packet_4.team);
+            commercial_managers[the_other_manager].assistants[packet_4.assistant] = *(int *)(local_12 + packet_4.team * 0x50 + packet_4.assistant * 4);
         }
     }
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        if (teams[_f.team].control != 2) {
-            _f.local_7c8 = find_designer(_f.team);
-            if (designers[_f.local_7c8].contract_left == 1) {
-                teams[_f.team].contracts[0].person = 0x21;
+    for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
+        if (teams[packet_4.team].control != 2) {
+            local_22 = find_designer(packet_4.team);
+            if (designers[local_22].contract_left == 1) {
+                teams[packet_4.team].contracts[0].person = 0x21;
             }
-            _f.local_7c8 = find_engineer(_f.team);
-            if (engineers[_f.local_7c8].contract_left == 1) {
-                teams[_f.team].contracts[1].person = 0x21;
+            local_22 = find_engineer(packet_4.team);
+            if (engineers[local_22].contract_left == 1) {
+                teams[packet_4.team].contracts[1].person = 0x21;
             }
-            _f.local_7c8 = find_mechanic(_f.team);
-            if (mechanics[_f.local_7c8].contract_left == 1) {
-                teams[_f.team].contracts[2].person = 0x21;
+            local_22 = find_mechanic(packet_4.team);
+            if (mechanics[local_22].contract_left == 1) {
+                teams[packet_4.team].contracts[2].person = 0x21;
             }
-            _f.local_7c8 = find_commercial_manager(_f.team);
-            if (commercial_managers[_f.local_7c8].contract_left == 1) {
-                teams[_f.team].contracts[3].person = 0x21;
+            local_22 = find_commercial_manager(packet_4.team);
+            if (commercial_managers[local_22].contract_left == 1) {
+                teams[packet_4.team].contracts[3].person = 0x21;
             }
         }
     }
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        if (teams[_f.team].control != 2) {
-            if ((*(int *)(_f.local_800 + _f.team * 4) == -1 || *(int *)(_f.local_800 + _f.team * 4) == 0x20) && count_assistants(_f.team, 4) > 1) {
-                for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
-                    if (designers[find_designer(_f.team)].assistants[_f.assistant] != 0) {
-                        _f.designer = find_designer(_f.team);
-                        (*(short *)((int)((unsigned int)(int)DAT_006b3d4c + ((_f.assistant + 0) * 2)) + _f.designer * 0x4c))--;
+    for (packet_4.team = 0; packet_4.team < 0xd; packet_4.team++) {
+        if (teams[packet_4.team].control != 2) {
+            if ((*(int *)(local_17 + packet_4.team * 4) == -1 || *(int *)(local_17 + packet_4.team * 4) == 0x20) && count_assistants(packet_4.team, 4) > 1) {
+                for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
+                    if (designers[find_designer(packet_4.team)].assistants[packet_4.assistant] != 0) {
+                        designer_6 = find_designer(packet_4.team);
+                        (*(short *)((int)((unsigned int)(int)DAT_006b3d4c + (packet_4.assistant * 2)) + designer_6 * 0x4c))--;
                         break;
                     }
                 }
             }
-            if ((*(int *)(_f.local_6a8 + _f.team * 4) == -1 || *(int *)(_f.local_6a8 + _f.team * 4) == 0x20) && count_assistants(_f.team, 5) > 2) {
-                for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
-                    if (engineers[find_engineer(_f.team)].assistants[_f.assistant] != 0) {
-                        _f.engineer = find_engineer(_f.team);
-                        (engineers[_f.engineer].assistants[_f.assistant])--;
+            if ((*(int *)(local_6a8 + packet_4.team * 4) == -1 || *(int *)(local_6a8 + packet_4.team * 4) == 0x20) && count_assistants(packet_4.team, 5) > 2) {
+                for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
+                    if (engineers[find_engineer(packet_4.team)].assistants[packet_4.assistant] != 0) {
+                        other_engineer = find_engineer(packet_4.team);
+                        (engineers[other_engineer].assistants[packet_4.assistant])--;
                         break;
                     }
                 }
             }
-            if ((*(int *)(_f.local_700 + _f.team * 4) == -1 || *(int *)(_f.local_700 + _f.team * 4) == 0x20) && count_assistants(_f.team, 6) > 3) {
-                for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
-                    if (mechanics[find_mechanic(_f.team)].assistants[_f.assistant] != 0) {
-                        _f.mechanic = find_mechanic(_f.team);
-                        (*(short *)((int)((unsigned int)(int)DAT_006ad16c + ((_f.assistant + 0) * 2)) + _f.mechanic * 0x4c))--;
+            if ((*(int *)(local_16 + packet_4.team * 4) == -1 || *(int *)(local_16 + packet_4.team * 4) == 0x20) && count_assistants(packet_4.team, 6) > 3) {
+                for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
+                    if (mechanics[find_mechanic(packet_4.team)].assistants[packet_4.assistant] != 0) {
+                        mechanic_7 = find_mechanic(packet_4.team);
+                        (*(short *)((int)((unsigned int)(int)DAT_006ad16c + (packet_4.assistant * 2)) + mechanic_7 * 0x4c))--;
                     }
                 }
             }
-            if ((*(int *)(_f.local_5fc + _f.team * 4) == -1 || *(int *)(_f.local_5fc + _f.team * 4) == 0x20) && count_assistants(_f.team, 7) > 1) {
-                for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
-                    if (commercial_managers[find_commercial_manager(_f.team)].assistants[_f.assistant] != 0) {
-                        _f.manager = find_commercial_manager(_f.team);
-                        (commercial_managers[_f.manager].assistants[_f.assistant])--;
+            if ((*(int *)(local_5fc + packet_4.team * 4) == -1 || *(int *)(local_5fc + packet_4.team * 4) == 0x20) && count_assistants(packet_4.team, 7) > 1) {
+                for (packet_4.assistant = 4; packet_4.assistant >= 0; packet_4.assistant--) {
+                    if (commercial_managers[find_commercial_manager(packet_4.team)].assistants[packet_4.assistant] != 0) {
+                        manager_index = find_commercial_manager(packet_4.team);
+                        (commercial_managers[manager_index].assistants[packet_4.assistant])--;
                         break;
                     }
                 }
             }
         }
     }
-    for (_f.assistant = 0; _f.assistant < 0x20; _f.assistant++) {
-        _f.team = (char)commercial_managers[_f.assistant].team;
-        if (_f.team < 0xe && teams[_f.team].control != 1 && commercial_managers[_f.assistant].commission > 5) {
-            commercial_managers[_f.assistant].commission = 1;
+    for (packet_4.assistant = 0; packet_4.assistant < 0x20; packet_4.assistant++) {
+        packet_4.team = (char)commercial_managers[packet_4.assistant].team;
+        if (packet_4.team < 0xe && teams[packet_4.team].control != 1 && commercial_managers[packet_4.assistant].commission > 5) {
+            commercial_managers[packet_4.assistant].commission = 1;
         }
     }
 }

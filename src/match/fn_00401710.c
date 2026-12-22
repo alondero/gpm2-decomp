@@ -3,6 +3,11 @@
 
 #include "window.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_car_setup_page[];
@@ -145,7 +150,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
     }
     switch (message & 0xffff) {
     case 0x200:
-        if ((handle + 0) == window_handle) {
+        if (handle == window_handle) {
             mouse_x = lparam & 0xffff;
             mouse_y = (unsigned int)lparam >> 0x10 & 0xffff;
             if (ui_mode == 0xa) {
@@ -323,7 +328,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             panel_key_down();
             break;
         }
-        if (network_mode != 0 && chat_key_is_on != 0 && (chat_key + 0) == wparam) {
+        if (network_mode != 0 && chat_key_is_on != 0 && chat_key == wparam) {
             if (chat_window_is_open() == 0) {
                 create_chat_window();
             }
@@ -371,7 +376,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                 SetFocus(handle);
             }
             else {
-                if ((handle + 0) == window_handle) {
+                if (handle == window_handle) {
                     store_window(0, main_window);
                     window_handle = 0;
                     current_window = 0;
@@ -442,7 +447,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
         ask_to_leave_race();
         return 0;
     case 0x311:
-        if ((handle + 0) == wparam) {
+        if (handle == wparam) {
             break;
         }
     case 0x46:

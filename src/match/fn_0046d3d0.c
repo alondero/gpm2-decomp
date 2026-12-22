@@ -16,7 +16,7 @@ void suspension_chosen(char param_1, unsigned char param_2)
 {
     if (param_1 != -1) {
         if (take_mechanics_work((int)player_team, 10) != 0) {
-            *(char *)((unsigned int)(param_2 - 0x10) + (page_choice_1 * 0x1b0 + 0) + page_choice_2 * 0x90 + (int)&DAT_006b4809) = param_1;
+            *(char *)((unsigned int)(param_2 - 0x10) + (page_choice_1 * 0x1b0) + page_choice_2 * 0x90 + (int)&DAT_006b4809) = param_1;
             draw_suspension_choices(param_2 - 0x10, 1);
             draw_mechanics_bar(0x56, 0x3a, 1);
             setup_item_changed(page_choice_1, page_choice_2, 5);

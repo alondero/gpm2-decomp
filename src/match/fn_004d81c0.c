@@ -3,11 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "mail.h"
+#include "window.h"
 
-extern char DAT_005beb96;
-extern char DAT_005beb9a;
-extern char DAT_005beb9e;
-extern char DAT_005beba2;
 extern char mail_count;
 extern int page_choice_2;
 extern int page_choice_3;
@@ -28,9 +26,9 @@ int enable_sponsor_reply(int team, int message, unsigned int control);
 
 void new_mail_page_action(void)
 {
-    int team;
-    char *text;
     char *the_title;
+    char *text;
+    int team;
 
     team = (int)player_team;
     switch(active_control) {
@@ -57,10 +55,10 @@ void new_mail_page_action(void)
         show_page(0);
         break;
     case 3:
-        show_sponsor_deal_page(*(unsigned int *)(&DAT_005beb96 + (team * 1) * 0xb7c + page_choice_3 * 0x2a),
-            *(unsigned int *)(&DAT_005beb9a + (team * 1) * 0xb7c + page_choice_3 * 0x2a),
-            *(unsigned int *)(&DAT_005beb9e + (team * 1) * 0xb7c + page_choice_3 * 0x2a),
-            *(unsigned int *)(&DAT_005beba2 + (team * 1) * 0xb7c + page_choice_3 * 0x2a));
+        show_sponsor_deal_page(mail[team][page_choice_3].values[1],
+            mail[team][page_choice_3].values[2],
+            mail[team][page_choice_3].values[3],
+            mail[team][page_choice_3].values[4]);
         break;
     case 4:
         LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);

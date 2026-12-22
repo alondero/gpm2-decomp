@@ -41,23 +41,21 @@ int open_pit_stops_page(int team, int seat, int context);
 
 void internals_page_action(void)
 {
-#pragma pack(push, 1)
+    char *s4_3;
+    char *s3_7;
+    int sel_a;
+    char *s2_2;
+    char *s1_2;
     struct {
-        char * s4;
-        char * s3;
-        int sel;
-        char * s2;
-        char * s1;
         unsigned char bvar;
         unsigned char _pad1[3];
-        int valid;
-        int result;
-    } _f;
-#pragma pack(pop)
+    } record_2;
+    int the_valid;
+    int the_result;
 
-    _f.bvar = 0;
-    _f.result = 0;
-    _f.valid = 1;
+    record_2.bvar = 0;
+    the_result = 0;
+    the_valid = 1;
     switch(active_control) {
     case 0:
         if ((page_context != 5) && (page_context != 7)) {
@@ -86,10 +84,10 @@ void internals_page_action(void)
             }
             else {
                 LoadStringA(app_instance, 0x1a05, &title_buffer, 0xff);
-                _f.s1 = &title_buffer;
+                s1_2 = &title_buffer;
                 LoadStringA(app_instance, 0x1a04, &text_buffer, 0xff);
-                _f.s2 = &text_buffer;
-                show_message(main_window, _f.s2, _f.s1, 0);
+                s2_2 = &text_buffer;
+                show_message(main_window, s2_2, s1_2, 0);
             }
         }
         return;
@@ -111,21 +109,21 @@ void internals_page_action(void)
         }
         return;
     case 4:
-        _f.result = choose_next_seat(page_choice_2);
+        the_result = choose_next_seat(page_choice_2);
         break;
     default:
-        _f.sel = ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value;
-        if (_f.sel >= 100) {
+        sel_a = ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value;
+        if (sel_a >= 100) {
             load_large_buttons();
             icon_bar_action();
             return;
         }
     }
-    if ((_f.result == 0) && (player_team == page_choice_1)) {
-        _f.valid = offer_new_chassis(page_choice_1, page_choice_2);
+    if ((the_result == 0) && (player_team == page_choice_1)) {
+        the_valid = offer_new_chassis(page_choice_1, page_choice_2);
     }
     if (((((player_team == page_choice_1) || (active_control < 5)) || (active_control == 0x14)) ||
-        (active_control == 0x15)) && (_f.valid != 0)) {
+        (active_control == 0x15)) && (the_valid != 0)) {
         switch(active_control) {
         case 0xe:
             show_car_report_page(3);
@@ -157,16 +155,16 @@ void internals_page_action(void)
     }
     else if (player_team != page_choice_1) {
         LoadStringA(app_instance, 0x1a07, &title_buffer, 0xff);
-        _f.s3 = &title_buffer;
+        s3_7 = &title_buffer;
         LoadStringA(app_instance, 0x1a06, &text_buffer, 0xff);
-        _f.s4 = &text_buffer;
-        show_message(main_window, _f.s4, _f.s3, 0);
+        s4_3 = &text_buffer;
+        show_message(main_window, s4_3, s3_7, 0);
         active_control = 9999;
     }
-    if (_f.valid == 0) {
+    if (the_valid == 0) {
         release_control();
     }
-    if (_f.result == 1) {
+    if (the_result == 1) {
         load_internal_part_pictures();
         show_page_busy(0);
     }

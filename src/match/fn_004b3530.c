@@ -15,7 +15,6 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
-extern int unused_9;
 extern unsigned int current_music;
 extern unsigned int restart_sound;
 extern unsigned short game_options;

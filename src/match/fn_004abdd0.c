@@ -27,7 +27,7 @@ void announce_race_places(int car)
             else {
                 last_announced_car = the_car;
                 play_commentary(0x48, 0, 4, next_commentary_place,
-                    (int)(char)drivers[cars[the_car].driver].id, 0, 0);
+                    (int)drivers[cars[the_car].driver].id, 0, 0);
                 next_commentary_place = next_commentary_place + 1;
             }
         }

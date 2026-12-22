@@ -69,7 +69,7 @@ void draw_shelf_part(unsigned int place)
     local_f8[0xf] = 6;
     the_cache = marked_part;
     sprintf((char *)(local_1 + 0x10), "part\\part%d.edy", page_choice_3);
-    local_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + place) | 0];
+    local_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + place)];
     if ((int)place >= 0x10) {
     }
     else {
@@ -82,7 +82,7 @@ void draw_shelf_part(unsigned int place)
             local_4 = 10;
             shade_2 = 0x700;
         }
-        k = (*(&part_shelf_y[0] + ((int)place >> 2)) | 0) + (unsigned int)local_f8[place];
+        k = (*(&part_shelf_y[0] + ((int)place >> 2))) + (unsigned int)local_f8[place];
         j = (unsigned int)local_1[place] + (place & 3) * 0x45 + 0xb6;
         draw_see_through_picture(0, j, k, 0x3c, 0x2c, graphics_buffer, shade_2);
         draw_bevel(j, k, j + 0x3c, k + 0x2c, local_4, local_4, 0);

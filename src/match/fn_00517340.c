@@ -10,7 +10,6 @@ extern char show_next_tv_report[];
 extern char shown_tv_text[];
 extern int shown_tv_event;
 extern unsigned char tv_report;
-extern char DAT_0066dea0[];
 extern int window_dc;
 extern char text_buffer[];
 extern char text_colour;
@@ -51,7 +50,7 @@ int choose_tv_event(void)
     local_8 = 0;
     do {
         local_8 = 0;
-        tv_report = *(char *)(DAT_0066dea0 + (shown_tv_event << 4));
+        tv_report = tv_events[shown_tv_event].kind;
         car_4 = tv_events[shown_tv_event].car;
         other_car_8 = tv_events[shown_tv_event].other_car;
         for (b = 0; shown_tv_event > b; b++) {
@@ -159,31 +158,31 @@ int choose_tv_event(void)
         WinGBitBlt(window_dc, 0x7d, 0x15e, 0x17f, 0x14, memory_dc, 0x7d, 0x15e);
         switch (tv_report) {
         case 6:
-            play_commentary(0x3c, 1, 1, (char)drivers[cars[car_4].driver].id, (char)drivers[cars[other_car_8].driver].id, 0, 0);
+            play_commentary(0x3c, 1, 1, drivers[cars[car_4].driver].id, drivers[cars[other_car_8].driver].id, 0, 0);
             break;
         case 1:
-            play_commentary(0x37, 1, 1, (char)drivers[cars[other_car_8].driver].id, 0, 0, 0);
+            play_commentary(0x37, 1, 1, drivers[cars[other_car_8].driver].id, 0, 0, 0);
             break;
         case 0xa:
-            play_commentary(0x38, 1, 1, (char)drivers[cars[car_4].driver].id, 0, 0, 0);
+            play_commentary(0x38, 1, 1, drivers[cars[car_4].driver].id, 0, 0, 0);
             break;
         case 7:
-            play_commentary(0x34, 1, 1, (char)drivers[cars[car_4].driver].id, teams[cars[car_4].team].name, 0, 0);
+            play_commentary(0x34, 1, 1, drivers[cars[car_4].driver].id, teams[cars[car_4].team].name, 0, 0);
             break;
         case 8:
-            play_commentary(0x35, 1, 1, (char)drivers[cars[car_4].driver].id, teams[cars[car_4].team].name, 0, 0);
+            play_commentary(0x35, 1, 1, drivers[cars[car_4].driver].id, teams[cars[car_4].team].name, 0, 0);
             break;
         case 9:
-            play_commentary(0x36, 1, 1, (char)drivers[cars[car_4].driver].id, 0, 0, 0);
+            play_commentary(0x36, 1, 1, drivers[cars[car_4].driver].id, 0, 0, 0);
             break;
         case 4:
-            play_commentary(0x3a, 1, 1, (char)drivers[cars[car_4].driver].id, 0, 0, 0);
+            play_commentary(0x3a, 1, 1, drivers[cars[car_4].driver].id, 0, 0, 0);
             break;
         case 5:
-            play_commentary(0x3b, 1, 1, (char)drivers[cars[car_4].driver].id, 0, 0, 0);
+            play_commentary(0x3b, 1, 1, drivers[cars[car_4].driver].id, 0, 0, 0);
             break;
         default:
-            play_commentary(0x39, 1, 1, (char)drivers[cars[car_4].driver].id, 0, 0, 0);
+            play_commentary(0x39, 1, 1, drivers[cars[car_4].driver].id, 0, 0, 0);
             break;
         }
     }

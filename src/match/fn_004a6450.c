@@ -1,9 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a6450.
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 int memchr();
 int sprintf();
 int strcpy();
@@ -11,45 +8,34 @@ int strlen();
 
 void format_money(char currency, char *text, char *prefix, unsigned int amount)
 {
-    struct {
-        unsigned char len;
-        unsigned char padL1;
-        unsigned char padL2;
-        unsigned char padL3;
-        char buf[20];
-        void *scan;
-        unsigned char zero;
-        unsigned char padZ1;
-        unsigned char padZ2;
-        unsigned char padZ3;
-        unsigned char count;
-        unsigned char padC1;
-        unsigned char padC2;
-        unsigned char padC3;
-    } s;
+    unsigned char zero_2;
+    unsigned char this_count;
+    unsigned char the_len;
+    char buf_2[20];
+    void *this_scan;
 
-    s.scan = memchr(s.buf, 0, 100);
-    s.zero = 0;
-    sprintf(s.buf, "%ld", amount);
-    s.len = (unsigned char)strlen(s.buf);
-    s.count = (unsigned char)((s.len - 1) / 3);
-    if (0 < s.count) {
-        s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = 0;
-        while (0 < s.count) {
-            s.len--;
-            s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = s.buf[s.len];
-            s.len--;
-            s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = s.buf[s.len];
-            s.len--;
-            s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = s.buf[s.len];
-            s.count--;
-            s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = ',';
+    this_scan = memchr(buf_2, 0, 100);
+    zero_2 = 0;
+    sprintf(buf_2, "%ld", amount);
+    the_len = (unsigned char)strlen(buf_2);
+    this_count = (unsigned char)((the_len - 1) / 3);
+    if (0 < this_count) {
+        buf_2[(unsigned int)(the_len) + (unsigned int)this_count] = 0;
+        while (0 < this_count) {
+            the_len--;
+            buf_2[(unsigned int)(the_len) + (unsigned int)this_count] = buf_2[the_len];
+            the_len--;
+            buf_2[(unsigned int)(the_len) + (unsigned int)this_count] = buf_2[the_len];
+            the_len--;
+            buf_2[(unsigned int)(the_len) + (unsigned int)this_count] = buf_2[the_len];
+            this_count--;
+            buf_2[(unsigned int)(the_len) + (unsigned int)this_count] = ',';
         }
     }
     if (*prefix == '~') {
-        strcpy(text, s.buf);
+        strcpy(text, buf_2);
     }
     else {
-        sprintf(text, "%s%c%s", prefix, (int)currency, s.buf);
+        sprintf(text, "%s%c%s", prefix, (int)currency, buf_2);
     }
 }

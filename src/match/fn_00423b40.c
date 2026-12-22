@@ -4,11 +4,21 @@
 #include "staff.h"
 #include "team.h"
 
-extern unsigned char DAT_0069eee4;
-extern unsigned char DAT_0069f2b5;
-extern unsigned char DAT_0069f2d6;
-extern unsigned char DAT_0069f2f7;
-extern unsigned char DAT_0069f318;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
+extern int unused_14;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
@@ -53,7 +63,7 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
             designers[person].assistants[frame.assistant] = frame.assistants;
             designers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
-        (&DAT_0069f2b5)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
+        teams[team].staff_talks[0][person] = 0;
         limit_unemployed_staff(role, frame.iVar3);
         break;
     case 5:
@@ -78,7 +88,7 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
             engineers[person].assistants[frame.assistant] = frame.assistants;
             engineers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
-        (&DAT_0069f2f7)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
+        teams[team].staff_talks[2][person] = 0;
         limit_unemployed_staff(role, frame.iVar3);
         break;
     case 6:
@@ -103,7 +113,7 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
             mechanics[person].assistants[frame.assistant] = frame.assistants;
             mechanics[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
-        (&DAT_0069f2d6)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
+        teams[team].staff_talks[1][person] = 0;
         limit_unemployed_staff(role, frame.iVar3);
         break;
     case 7:
@@ -127,9 +137,9 @@ void hire_department_head(int role, int person, int team, unsigned int param_4, 
             commercial_managers[person].assistants[frame.assistant] = frame.assistants;
             commercial_managers[person].assistant_salary[frame.assistant] = frame.assistant_salary;
         }
-        (&DAT_0069f318)[(person + 0x40000000 - 0x40000000) + team * 0xe78] = 0;
+        teams[team].staff_talks[3][person] = 0;
         limit_unemployed_staff(role, frame.iVar3);
         break;
     }
-    (&DAT_0069eee4)[(role - 4) * 0x34 + team * 0xe78] = 0x21;
+    teams[team].contracts[role - 4].person = 0x21;
 }

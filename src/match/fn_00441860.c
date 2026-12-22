@@ -6,6 +6,8 @@
 #include "engine.h"
 #include "staff.h"
 
+extern int unused_0;
+extern int unused_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern int panel_y;
@@ -30,16 +32,16 @@ void show_quality_ratings_panel(void)
     value_2 = 0;
     switch(page_choice_2) {
     case 1:
-        chosen_value = (int)(char)designers[page_choice_3].ability;
+        chosen_value = (int)designers[page_choice_3].ability;
         break;
     case 2:
-        chosen_value = (int)(char)engineers[page_choice_3].ability;
+        chosen_value = (int)engineers[page_choice_3].ability;
         break;
     case 3:
-        chosen_value = (int)(char)mechanics[page_choice_3].ability;
+        chosen_value = (int)mechanics[page_choice_3].ability;
         break;
     case 4:
-        chosen_value = (int)(char)commercial_managers[page_choice_3].ability;
+        chosen_value = (int)commercial_managers[page_choice_3].ability;
         break;
     case 5:
         chosen_value = (int)(char)engines[page_choice_3].quality;
@@ -53,7 +55,7 @@ void show_quality_ratings_panel(void)
     add_customise_buttons(2);
     for (; value_2 < 10; value_2 = value_2 + 1) {
         add_panel_area(value_2, panel_x + 0x12, value_2 * 0x12 + 100,
-            (&panel_x)[0] + panel_width - 0x12, value_2 * 0x12 + 0x76);
+            panel_x + panel_width - 0x12, value_2 * 0x12 + 0x76);
     }
     show_panel(0);
 }

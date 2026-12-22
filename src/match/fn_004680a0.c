@@ -5,6 +5,19 @@
 #include "chassis.h"
 #include "driver.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
 extern short page_context;
 extern char weather_now;
 extern int page_choice_1;
@@ -388,7 +401,7 @@ void draw_drivers_report_page(void)
             if (_f.other_driver != -1) {
                 _f.quickness = (char)drivers[_f.other_driver].quickness;
                 for (_f.driver = 0; _f.driver < 4; _f.driver++) {
-                    if (*(unsigned char *)(_f.driver * 1 + _f.part + 0x89) != ideal_suspension(current_track.suspension, _f.quickness, _f.driver)) {
+                    if (*(unsigned char *)(_f.driver + _f.part + 0x89) != ideal_suspension(current_track.suspension, _f.quickness, _f.driver)) {
                         _f.count_3++;
                     }
                 }
@@ -408,7 +421,7 @@ void draw_drivers_report_page(void)
                     _f.local_e8 = 0;
                     for (_f.driver = 0; _f.driver < 4; _f.driver++) {
                         _f.local_d4 = ideal_suspension(current_track.suspension, _f.quickness, _f.driver);
-                        if (*(unsigned char *)(_f.driver * 1 + _f.part + 0x89) > _f.local_d4) {
+                        if (*(unsigned char *)(_f.driver + _f.part + 0x89) > _f.local_d4) {
                             LoadStringA(app_instance, _f.driver + 0x3ac4, (int)text_buffer, 0xff);
                             _f.text_5 = (int)text_buffer;
                             strcpy((int)(&((char *)&_f)[_f.count * 0x28 + 0xac]), _f.text_5);
@@ -416,7 +429,7 @@ void draw_drivers_report_page(void)
                             _f.count++;
                         }
                         else {
-                            if (*(unsigned char *)(_f.driver * 1 + _f.part + 0x89) < _f.local_d4) {
+                            if (*(unsigned char *)(_f.driver + _f.part + 0x89) < _f.local_d4) {
                                 LoadStringA(app_instance, _f.driver + 0x3ac4, (int)text_buffer, 0xff);
                                 _f.text_4 = (int)text_buffer;
                                 strcpy((int)(&((char *)&_f)[_f.count_2 * 0x28 + 0x174]), _f.text_4);

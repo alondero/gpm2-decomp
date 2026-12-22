@@ -8,10 +8,6 @@
 #include "control.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;

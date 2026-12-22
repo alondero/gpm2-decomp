@@ -11,10 +11,6 @@
 #include "car.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
 extern short page_context;
 extern char car_incident;
 extern char session_started;
@@ -33,32 +29,32 @@ int strcpy();
 
 void draw_retirements_list(void)
 {
-    int zero_2;
-    int order_k[39];
     int the_row_offset;
-    int heading2_4;
-    int alt_title_l;
-    int inner_4;
-    int count_8;
-    int r;
-    int time_swap_9;
-    char text_j[152];
-    int this_heading6;
-    int driver_5;
-    int times_8[39];
-    int b;
-    int positions_l[39];
-    int the_title;
-    int this_heading4;
-    int this_heading5;
-    int this_heading8;
-    int the_final_string;
-    int this_heading7;
-    int row_5;
     int valid_3;
-    int heading1_4;
+    int order_k[39];
+    int this_heading8;
+    int count_8;
+    int inner_4;
+    int alt_title_l;
+    int this_heading5;
+    int zero_2;
+    int this_heading4;
     int heading3_5;
+    int driver_5;
+    int time_swap_9;
+    int this_heading7;
+    int r;
+    int the_final_string;
+    int times_8[39];
+    int this_heading6;
+    int row_5;
+    char text_j[152];
+    int the_title;
+    int heading2_4;
+    int b;
     int swap_3;
+    int heading1_4;
+    int positions_l[39];
 
     row_5 = 0;
     zero_2 = 0;
@@ -162,7 +158,7 @@ void draw_retirements_list(void)
         }
     }
     if (session_started == 0) {
-        for (row_5 = 0; (qualifying_count | 0) > row_5; row_5 = row_5 + 1) {
+        for (row_5 = 0; qualifying_count > row_5; row_5 = row_5 + 1) {
             order_k[row_5] = (int)qualifying_times[row_5].car;
         }
     }

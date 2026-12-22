@@ -18,37 +18,35 @@ int strlen();
 
 void __fastcall show_transfer_progress(int param_1)
 {
-    struct frame {
-        int string_ptr;
-        RECT rect;
-        TEXTMETRICA metrics;
-        HDC dc;
-        char text [200];
-        RECT rect_2;
-    } f;
+    char the_text[200];
+    RECT rect;
+    RECT rect_3;
+    int string_ptr_5;
+    TEXTMETRICA the_metrics;
+    HDC dc_2;
 
-    f.dc = GetDC(transfer_dialog);
-    GetClientRect(transfer_dialog, &f.rect);
-    GetTextMetricsA(f.dc, &f.metrics);
-    f.rect_2.left = f.rect.left + 0xf;
-    f.rect_2.right = (f.rect.right - f.rect.left) - f.rect_2.left * 2;
-    f.rect_2.top = f.metrics.tmHeight * 3 + 5;
-    f.rect_2.bottom = (f.rect_2.top * 1) + f.metrics.tmHeight / 2 + f.metrics.tmHeight;
+    dc_2 = GetDC(transfer_dialog);
+    GetClientRect(transfer_dialog, &rect_3);
+    GetTextMetricsA(dc_2, &the_metrics);
+    rect.left = rect_3.left + 0xf;
+    rect.right = (rect_3.right - rect_3.left) - rect.left * 2;
+    rect.top = the_metrics.tmHeight * 3 + 5;
+    rect.bottom = rect.top + the_metrics.tmHeight / 2 + the_metrics.tmHeight;
     if (*(int *)(param_1 + 0xc) != shown_transfer_bytes) {
-        FillRect(f.dc, &f.rect_2, GetStockObject(4));
+        FillRect(dc_2, &rect, GetStockObject(4));
         if ((*(int *)(param_1 + 0xc) <= *(int *)(param_1 + 0x10)) && (0 < *(int *)(param_1 + 0x10)) &&
             (0 < *(int *)(param_1 + 0xc))) {
-            f.rect_2.right = (*(int *)(param_1 + 0xc) * f.rect_2.right) / *(int *)(param_1 + 0x10);
-            if (f.rect_2.left <= (f.rect_2.right + 0)) {
-                FillRect(f.dc, &f.rect_2, GetStockObject(2));
+            rect.right = (*(int *)(param_1 + 0xc) * rect.right) / *(int *)(param_1 + 0x10);
+            if (rect.left <= rect.right) {
+                FillRect(dc_2, &rect, GetStockObject(2));
             }
         }
         LoadStringA(app_instance, 0x3e83, &text_buffer, 0xff);
-        f.string_ptr = (int)&text_buffer;
-        sprintf(f.text, f.string_ptr, *(unsigned int *)(param_1 + 0xc), *(unsigned int *)(param_1 + 0x10));
-        TextOutA(f.dc, f.rect_2.left, (f.rect_2.top - f.metrics.tmHeight) - 0x14, f.text, strlen(f.text));
+        string_ptr_5 = (int)&text_buffer;
+        sprintf(the_text, string_ptr_5, *(unsigned int *)(param_1 + 0xc), *(unsigned int *)(param_1 + 0x10));
+        TextOutA(dc_2, rect.left, (rect.top - the_metrics.tmHeight) - 0x14, the_text, strlen(the_text));
     }
-    ReleaseDC(transfer_dialog, f.dc);
+    ReleaseDC(transfer_dialog, dc_2);
     (&sent_file_data)[1] = *(unsigned int *)(param_1 + 0x30);
     (&sent_file_data)[2] = *(unsigned int *)(param_1 + 0x40);
     shown_transfer_bytes = *(unsigned int *)(param_1 + 0xc);

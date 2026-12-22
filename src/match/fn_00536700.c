@@ -11,10 +11,10 @@ __declspec(dllimport) int __stdcall SendDlgItemMessageA(int handle, int item, in
 
 void list_free_teams(int handle)
 {
-    int this_wparam;
-    int machine;
-    int i;
     int the_lparam;
+    int i;
+    int machine;
+    int this_wparam;
 
     this_wparam = 0;
     SendDlgItemMessageA(handle, 0x3f5, 0x14b, 0, 0);
@@ -25,7 +25,7 @@ void list_free_teams(int handle)
                 break;
             }
         }
-        if (i < 4 && i != (machine + 0)) {
+        if (i < 4 && i != machine) {
             continue;
         }
         {

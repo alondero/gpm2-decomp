@@ -11,14 +11,10 @@ extern char signing_panel_action[];
 extern int contract_person_name;
 extern int page_choice_1;
 extern int page_choice_3;
-extern char DAT_0069d24e[];
 extern char mechanic_names[];
-extern char DAT_006ac4ee[];
 extern char engineer_names[];
-extern char DAT_006ad15e[];
 extern char designer_names[];
 extern char commercial_manager_names[];
-extern char DAT_006b3d3e[];
 extern int asking_price;
 extern int offered_driver;
 extern int replaced_driver;
@@ -63,28 +59,28 @@ void agree_contract(void)
 
     switch (staff_kind) {
     case 4:
-        contract_person_name = (int)(designer_names + (char)designers[page_choice_1].id * 0x14);
+        contract_person_name = (int)(designer_names + designers[page_choice_1].id * 0x14);
         asking_price = designers[page_choice_1].salary;
         contract_left_m = designers[page_choice_1].contract_left;
-        contract_role = *(char *)(DAT_006b3d3e + page_choice_1 * 0x4c);
+        contract_role = designers[page_choice_1].age;
         break;
     case 5:
-        contract_person_name = (int)(engineer_names + (char)engineers[page_choice_1].id * 0x14);
+        contract_person_name = (int)(engineer_names + engineers[page_choice_1].id * 0x14);
         asking_price = engineers[page_choice_1].salary;
         contract_left_m = engineers[page_choice_1].contract_left;
-        contract_role = *(char *)(DAT_006ac4ee + page_choice_1 * 0x4c);
+        contract_role = engineers[page_choice_1].age;
         break;
     case 6:
-        contract_person_name = (int)(mechanic_names + (char)mechanics[page_choice_1].id * 0x14);
+        contract_person_name = (int)(mechanic_names + mechanics[page_choice_1].id * 0x14);
         asking_price = mechanics[page_choice_1].salary;
         contract_left_m = mechanics[page_choice_1].contract_left;
-        contract_role = *(char *)(DAT_006ad15e + page_choice_1 * 0x4c);
+        contract_role = mechanics[page_choice_1].age;
         break;
     case 7:
-        contract_person_name = (int)(commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14);
+        contract_person_name = (int)(commercial_manager_names + commercial_managers[page_choice_1].id * 0x14);
         asking_price = commercial_managers[page_choice_1].salary;
         contract_left_m = commercial_managers[page_choice_1].contract_left;
-        contract_role = *(char *)(DAT_0069d24e + page_choice_1 * 0x4e);
+        contract_role = commercial_managers[page_choice_1].age;
         break;
     }
     if (staff_kind == 8) {

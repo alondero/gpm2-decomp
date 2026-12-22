@@ -11,6 +11,7 @@
 #undef rand
 #undef strcpy
 #undef strrchr
+#include "window.h"
 #include "control.h"
 #include "result.h"
 #include "car.h"
@@ -18,14 +19,11 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
 extern int testing_car;
 extern int test_seat;
 extern unsigned short race_flags;
 extern unsigned char page_text;
-extern char DAT_00692fac;
 extern unsigned char DAT_0069eb30;
-extern char DAT_006b4804;
 extern short player_team;
 extern int window_handle;
 extern int control_count;
@@ -44,21 +42,21 @@ int strrchr();
 
 void finish_test_run(int was_completed)
 {
+    int this_flag;
+    int the_counter;
+    char this_text[200];
     unsigned int training_area_3;
     short *rec_4;
     unsigned short *out_3;
     char *the_cache;
-    char this_text[200];
-    short *this_rowptr;
-    int the_counter;
     int car_2;
-    int this_flag;
+    short *this_rowptr;
 
     stop_race_clock();
     race_flags = race_flags | 0x20;
     for (the_counter = 0; the_counter < control_count; the_counter = the_counter + 1) {
-        *(unsigned int *)(&DAT_00692fac + the_counter * 0x40) =
-            *(unsigned int *)(&DAT_00692fac + the_counter * 0x40) & 0xfffffffc;
+        page_controls[the_counter].flags =
+            page_controls[the_counter].flags & 0xfffffffc;
     }
     store_window(current_window, window_handle);
     stop_race_clock();
@@ -86,7 +84,7 @@ void finish_test_run(int was_completed)
     rec_4[10] = last_lap_times[testing_car].seconds;
     rec_4[0xb] = last_lap_times[testing_car].fraction;
     rec_4[0x15] = (short)was_completed;
-    if (*(int *)(&DAT_006b4804 + test_seat * 0x90 + (int)player_team * 0x1b0) != 0) {
+    if (chassis[(int)player_team][test_seat].set_up_faults != 0) {
         *out_3 = 0x2723;
         out_3 = out_3 + 2;
     }

@@ -1,18 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00522e30.
 
+#include "result.h"
+
 extern char fastest_pit_times[];
-extern char DAT_006b1ca0[];
 extern int finisher_is_ahead();
 extern int append_result();
 extern int memcpy();
 
 int insert_result(int times, int buffer)
 {
-    int local_1;
-    int j;
     int k;
     int local_c;
+    int j;
+    int local_1;
 
     k = 0;
     local_1 = 0;
@@ -37,7 +38,7 @@ int insert_result(int times, int buffer)
                     memcpy((j + 1) * 0x1a + times, j * 0x1a + times, 0x1a);
                 }
                 memcpy(k * 0x1a + times, buffer, 0x1a);
-                if (times == (int)DAT_006b1ca0) {
+                if (times == (int)qualifying_times) {
                     *(short *)(k * 0x1a + times + 0x10) = 1;
                 }
                 (*(short *)(times + 0x30c))++;

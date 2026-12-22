@@ -99,7 +99,7 @@ valid_header:
     f.row_width = (int)*(short *)(f.header + 0x42);
     if ((flags & 1) != 0) {
         f.x_start = (width - f.row_width) / 2;
-        f.x_end = (f.x_start | 0) + f.row_width;
+        f.x_end = f.x_start + f.row_width;
     }
     else {
         if ((flags & 0x40) != 0) {

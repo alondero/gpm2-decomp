@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00516750.
 
-extern unsigned char *DAT_00638ba8;
+#include "car.h"
+
 int team_car(int, int);
 int compare_unsigned(unsigned int *, unsigned int *);
 void qsort(void *base, int count, int size, int (*compare)());
@@ -27,7 +28,7 @@ void sort_pit_laps(int team)
         f.result = team_car(outer, team);
         for (f.inner = 0; f.inner < 4; f.inner++) {
             f.entries[f.inner].value = f.inner;
-            f.entries[f.inner].score = DAT_00638ba8[f.result * 0x606 + f.inner + 0x5e];
+            f.entries[f.inner].score = cars[f.result].pit_lap[f.inner];
         }
         qsort(f.entries, 4, 6, compare_unsigned);
         for (f.inner = 0; f.inner < 4; f.inner++) {
@@ -40,7 +41,7 @@ void sort_pit_laps(int team)
         }
         qsort(f.entries, 4, 6, compare_unsigned);
         for (f.inner = 0; f.inner < 4; f.inner++) {
-            DAT_00638ba8[f.result * 0x606 + f.inner + 0x5e] = f.entries[f.inner].score;
+            cars[f.result].pit_lap[f.inner] = f.entries[f.inner].score;
         }
     }
 }

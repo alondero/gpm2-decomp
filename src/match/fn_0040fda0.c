@@ -3,14 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "window.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern int current_music;
 extern char commentary_text;
 extern char newest_legal_part;
@@ -60,7 +55,7 @@ void cheat_panel_action(void)
             if (replace_removed_part((int)player_team, the_row) == 0) {
                 this_inner = newest_part((int)player_team, the_row);
                 if (this_inner < (int)((unsigned char)(&part_count)[the_row] - 1)) {
-                    *(&DAT_0069f16c + (((player_team * 0xe78 * 1) + (this_inner + 1 | 0)) + the_row * 0x10)) = (unsigned char)(this_inner + 1);
+                    *(&DAT_0069f16c + (((player_team * 0xe78) + (this_inner + 1 | 0)) + the_row * 0x10)) = (unsigned char)(this_inner + 1);
                 }
             }
         }
@@ -68,7 +63,7 @@ void cheat_panel_action(void)
     case 2:
         for (; the_row < 0x13; the_row = the_row + 1) {
             for (this_inner = 0; this_inner < (int)(unsigned int)(unsigned char)(&part_count)[the_row]; this_inner = this_inner + 1) {
-                *(&DAT_0069f16c + ((player_team * 0xe78 + (this_inner | 0)) + the_row * 0x10)) = (unsigned char)this_inner;
+                *(&teams[player_team].part_owned[the_row][this_inner | 0]) = (unsigned char)this_inner;
             }
         }
         break;

@@ -28,24 +28,24 @@ int strcpy();
 
 void draw_research_project_page(void)
 {
-    char *this_slot9;
+    unsigned int local_2;
+    int i;
     char *this_slot8;
     char *slot7_2;
     char *slot6_2;
     char *slot5_2;
     char *slot4_2;
+    int g;
+    unsigned int local_8;
     char *slot3_2;
     char *slot2_2;
     char *slot1_2;
-    char *slot0_2;
-    int k;
-    unsigned int local_2;
-    unsigned int j;
-    int i;
-    int g;
     int local_15;
+    char *slot0_2;
     char this_text[200];
-    unsigned int local_8;
+    char *this_slot9;
+    int k;
+    unsigned int j;
 
     draw_page_background(0x14);
     strcpy(this_text, (&research_line_names)[page_choice_2]);
@@ -117,7 +117,7 @@ void draw_research_project_page(void)
         else {
             local_2 = local_2 / 10;
         }
-        for (j = 0; (int)j < ((int)local_2 + 0); j = j + 1) {
+        for (j = 0; (int)j < ((int)local_2); j = j + 1) {
             if ((j & 1) != 0) {
                 draw_picture(k + 1, g, i, 0x14, 0x14, page_button_pictures);
                 g = g + 0x14;

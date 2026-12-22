@@ -142,9 +142,9 @@ void draw_illegal_car_letter_page(void)
         text = (int)text_buffer;
         draw_text(text, 0x91, a, 0);
         a += 0xf;
-        draw_coloured_panel_text((int)(mechanic_names + (char)mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, a, 0xb);
+        draw_coloured_panel_text((int)(mechanic_names + mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, a, 0xb);
         a += 0xf;
-        draw_text((int)(mechanic_names + (char)mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, a, 0);
+        draw_text((int)(mechanic_names + mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, a, 0);
         return;
     case 0x48:
     case 0x4c:
@@ -174,16 +174,16 @@ void draw_illegal_car_letter_page(void)
         draw_text((int)local_8, 0x91, a, 0);
         switch (staff_kind) {
         case 4:
-            other_name = (int)(designer_names + (char)designers[letter_subject].id * 0x14);
+            other_name = (int)(designer_names + designers[letter_subject].id * 0x14);
             break;
         case 5:
-            other_name = (int)(engineer_names + (char)engineers[letter_subject].id * 0x14);
+            other_name = (int)(engineer_names + engineers[letter_subject].id * 0x14);
             break;
         case 6:
-            other_name = (int)(mechanic_names + (char)mechanics[letter_subject].id * 0x14);
+            other_name = (int)(mechanic_names + mechanics[letter_subject].id * 0x14);
             break;
         case 7:
-            other_name = (int)(commercial_manager_names + (char)commercial_managers[letter_subject].id * 0x14);
+            other_name = (int)(commercial_manager_names + commercial_managers[letter_subject].id * 0x14);
             break;
         case 8:
             other_name = driver_name(letter_subject);
@@ -239,22 +239,22 @@ void draw_illegal_car_letter_page(void)
         switch (staff_kind) {
         case 4:
             the_person = find_designer(player_team);
-            other_name = (int)(designer_names + (char)designers[the_person].id * 0x14);
+            other_name = (int)(designer_names + designers[the_person].id * 0x14);
             morale_j = designers[the_person].morale;
             break;
         case 5:
             the_person = find_engineer(player_team);
-            other_name = (int)(engineer_names + (char)engineers[the_person].id * 0x14);
+            other_name = (int)(engineer_names + engineers[the_person].id * 0x14);
             morale_j = engineers[the_person].morale;
             break;
         case 6:
             the_person = find_mechanic(player_team);
-            other_name = (int)(mechanic_names + (char)mechanics[the_person].id * 0x14);
+            other_name = (int)(mechanic_names + mechanics[the_person].id * 0x14);
             morale_j = mechanics[the_person].morale;
             break;
         case 7:
             the_person = find_commercial_manager(player_team);
-            other_name = (int)(commercial_manager_names + (char)commercial_managers[the_person].id * 0x14);
+            other_name = (int)(commercial_manager_names + commercial_managers[the_person].id * 0x14);
             morale_j = commercial_managers[the_person].morale;
             break;
         case 8:

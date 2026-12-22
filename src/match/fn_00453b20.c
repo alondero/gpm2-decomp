@@ -5,11 +5,12 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
+#include "window.h"
 
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_0069f16c;
 extern int control_pictures;
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
@@ -25,7 +26,7 @@ void load_internal_part_pictures(void)
         sprintf(this_text, "part\\part%d.edy", this_loop);
         if (page_context == 6) {
             value_4 = (int)newest_part(page_choice_1, this_loop);
-            value_4 = (unsigned int)(unsigned char)*(&DAT_0069f16c + (page_choice_1 * 0xe78) + this_loop * 0x10 + value_4);
+            value_4 = (unsigned int)(unsigned char)*(&teams[page_choice_1].part_owned[this_loop][value_4]);
         }
         else {
             value_4 = fitted_part(page_choice_1, page_choice_2, this_loop, 0, 2);

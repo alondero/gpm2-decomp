@@ -4,7 +4,6 @@
 #include "control.h"
 
 extern int page_flags;
-extern char DAT_00692f9c[];
 extern int page_event;
 extern int toolbar_menu_control;
 extern int menu_chosen_call;
@@ -12,7 +11,6 @@ extern int toolbar_menu_was_pressed;
 extern char menu_row;
 extern unsigned char toolbar_menu_was_entered;
 extern unsigned char drop_down_menu;
-extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_flags;
 extern int panel_control;
@@ -90,10 +88,10 @@ void toolbar_menu_panel_action(void)
             panel_control = panel_control_under_mouse();
             if (*(unsigned char *)(toolbar_menu_lines + drop_down_menu) > panel_control) {
                 if (ui_mode == 0xa) {
-                    menu_row = *(char *)(DAT_006e574c + (panel_control << 6));
+                    menu_row = panel_controls[panel_control].value;
                 }
                 else {
-                    menu_row = *(char *)(DAT_00692f9c + (active_control << 6));
+                    menu_row = page_controls[active_control].value;
                 }
                 toolbar_menu_was_entered = 1;
             }

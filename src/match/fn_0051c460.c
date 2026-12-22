@@ -257,7 +257,7 @@ void draw_cars_near_page(void)
                 (unsigned int)cars[focus_car].lap);
         }
         else {
-            if ((&f.local_158)[0] > f.local_8) {
+            if (f.local_158 > f.local_8) {
                 f.local_8 = f.local_158 - f.local_8;
             }
             else {
@@ -293,7 +293,7 @@ void draw_cars_near_page(void)
             f.team = (int)cars[f.car].team;
             f.local_148 = (int)cars[f.car].position;
             f.y = 300;
-            draw_picture((int)(&cars_finished)[0] + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
+            draw_picture((int)cars_finished + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
             f.x = draw_aligned_text(f.name, 0x43, f.y, 0xdc, 0, 0);
             text_colour = 0xb;
             f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,

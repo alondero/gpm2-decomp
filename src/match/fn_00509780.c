@@ -8,12 +8,6 @@
 #undef memmove
 #undef sprintf
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern unsigned char stored_packets;
 extern unsigned char outgoing_packet;
 extern char has_baton;
@@ -28,12 +22,12 @@ int sprintf();
 void send_stored_packets(void)
 {
     char the_final_text[100];
-    char tag_4;
-    int packet_index_9;
     char done_text_3[100];
-    unsigned char *out_4;
-    unsigned char *packet_2;
+    char tag_4;
     int the_copy_index;
+    unsigned char *out_4;
+    int packet_index_9;
+    unsigned char *packet_2;
 
     if (packet_count < 1) {
         goto queue_done;

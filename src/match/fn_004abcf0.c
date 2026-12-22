@@ -15,11 +15,11 @@ void announce_qualifying_places(int last_place)
     if ((next_commentary_place < last_place) && (wanted_music == 0)) {
         if ((rand() * 7) / 0x7fff == 0) {
             if (next_commentary_place == 0) {
-                play_commentary(0x48, 0, 2, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);
+                play_commentary(0x48, 0, 2, (int)drivers[qualifying_times[0].driver].id, 0, 0, 0);
             }
             else {
                 play_commentary(0x48, 0, 4, next_commentary_place,
-                    (int)(char)drivers[qualifying_times[next_commentary_place].driver].id, 0, 0);
+                    (int)drivers[qualifying_times[next_commentary_place].driver].id, 0, 0);
             }
             next_commentary_place = next_commentary_place + 1;
         }

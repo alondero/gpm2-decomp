@@ -7,10 +7,17 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "mail.h"
+#include "window.h"
 #include "driver.h"
 
-extern unsigned char DAT_005beb92;
-extern unsigned char DAT_005beb96;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -57,13 +64,13 @@ void draw_personnel_mail(int team)
     slot_a15_5 = &text_buffer;
     sprintf(this_text, slot_a15_5,
         (&sponsor_names)
-        [*(int *)&((unsigned char (*)[0xb7c])(&DAT_005beb92 + page_choice_3 * 0x2a))[team][0]]);
+        [*(int *)mail[team][page_choice_3].values]);
     draw_text(this_text, 0x78, 0x57, 0);
     row_4 = row_4 + 0x14;
     LoadStringA(app_instance, 0x8fd, &text_buffer, 0xff);
     the_slot_8fd = &text_buffer;
     draw_text(the_slot_8fd, 0x78, row_4, 0);
-    this_flags = *(unsigned int *)&((unsigned char (*)[0xb7c])(&DAT_005beb96 + page_choice_3 * 0x2a))[team][0];
+    this_flags = *(unsigned int *)&mail[team][page_choice_3].values[1];
     if ((this_flags & 1) != 0) {
         row_4 = row_4 + 0x10;
         LoadStringA(app_instance, 0x66, &text_buffer, 0xff);

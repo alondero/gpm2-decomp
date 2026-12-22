@@ -3,7 +3,6 @@
 
 #include "driver.h"
 
-extern unsigned char DAT_006adb2b;
 int memset();
 int rand();
 
@@ -119,7 +118,7 @@ void set_up_unknown_drivers(void)
         drivers[the_table[this_loop + 0xc]].helmet = 99;
         drivers[the_table[this_loop + 0xc]].age = (rand() * 5) / 0x7fff + 0x12;
         for (this_index = 0; this_index < 0xc; this_index = this_index + 1) {
-            (&DAT_006adb2b)[this_index + the_table[this_loop + 0xc] * 0xae] = (unsigned char)((rand() * 2) / 0x7fff);
+            (&drivers[the_table[this_loop + 0xc]].character)[this_index] = (unsigned char)((rand() * 2) / 0x7fff);
         }
         drivers[the_table[this_loop + 0xc]].experience = 0;
         drivers[the_table[this_loop + 0xc]].races = 0;

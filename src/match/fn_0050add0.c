@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050add0.
 
+#include "car.h"
 #include "track.h"
 
 extern int network_mode;
 extern unsigned short race_screen;
-extern char *DAT_00638ba8;
 extern unsigned short page_context;
 extern unsigned short first_finisher;
 extern unsigned char session_was_begun_early;
@@ -70,7 +70,7 @@ void begin_session(int restored)
     }
     if (session_type < 4) {
         for (car = 0; car < car_count; car++) {
-            DAT_00638ba8[car * 0x606 + 0x16] = 0;
+            cars[car].orders = 0;
         }
     }
     if (((stages_to_play >> 2) & 1) != 0 &&

@@ -24,32 +24,30 @@ extern int strlen();
 
 int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
 {
-#pragma pack(push, 1)
+    int local_1;
+    char unused_1[4];
+    int local_5;
+    int the_length;
     struct {
-        int local_14;
         char data;
         char player;
         unsigned char wparam;
         char pad_1[1];
-        int length;
-        int local_8;
-        char pad_2[4];
-    } _f;
-#pragma pack(pop)
+    } this_packet;
 
     switch ((unsigned int)param_2) {
     case 0x110:
         centre_window(handle, main_window);
         link_teams_dialog_handle = handle;
-        _f.local_14 = GetDlgItem(handle, 0x3f5);
-        list_link_teams(_f.local_14);
-        _f.local_14 = GetDlgItem(handle, 0x3f7);
-        _f.local_8 = read_session_details();
-        if (_f.local_8 >= 0) {
-            SetWindowTextA(_f.local_14, *(int *)(session_details + 0x30));
+        local_5 = GetDlgItem(handle, 0x3f5);
+        list_link_teams(local_5);
+        local_5 = GetDlgItem(handle, 0x3f7);
+        local_1 = read_session_details();
+        if (local_1 >= 0) {
+            SetWindowTextA(local_5, *(int *)(session_details + 0x30));
         }
-        _f.length = strlen(window_title_prefix);
-        strcpy((int)(link_choice + 0xfc), *(int *)(session_details + 0x30) + _f.length);
+        the_length = strlen(window_title_prefix);
+        strcpy((int)(link_choice + 0xfc), *(int *)(session_details + 0x30) + the_length);
         return 1;
     case 0x113:
         run_timer(timer);
@@ -59,11 +57,11 @@ int __stdcall link_teams_dialog(int handle, int param_2, int timer, int param_4)
         case 0x3f5:
             switch ((unsigned int)timer >> 0x10 & 0xffff) {
             case 1:
-                _f.data = 4;
-                _f.player = network_player;
-                _f.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
-                _f.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x150, _f.wparam, 0);
-                send_link_packet(0xfc, (int)&_f.data, 3);
+                this_packet.data = 4;
+                this_packet.player = network_player;
+                this_packet.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
+                this_packet.wparam = SendDlgItemMessageA(handle, 0x3f5, 0x150, this_packet.wparam, 0);
+                send_link_packet(0xfc, (int)&this_packet.data, 3);
                 break;
             }
             return 1;

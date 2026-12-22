@@ -12,7 +12,6 @@ extern int host_dialog_proc;
 extern int master_name_dialog_proc;
 extern char computer_name[];
 extern char dde_dialog_result;
-extern char DAT_0054ccb0[];
 extern int network_player;
 extern char short_team_names[];
 extern int dde_game_started;
@@ -40,7 +39,7 @@ int __stdcall master_or_slave_dialog(int handle, int param_2, int param_3, int p
             return 1;
         case 0x3ef:
             dde_role = 2;
-            strcpy((int)DAT_0054ccb0, (int)computer_name);
+            strcpy((int)link_machines, (int)computer_name);
             link_machines[0].conversation = 0;
             strcpy((int)(link_machines[0].team_name), (int)short_team_names);
             dde_game_started = 1;

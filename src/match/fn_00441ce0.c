@@ -5,6 +5,11 @@
 #include <windows.h>
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern unsigned int page_choice_1;
 extern int panel_y;
 extern unsigned char text_buffer;
@@ -36,7 +41,7 @@ void show_choose_engine_panel(void)
     add_customise_buttons(2);
     for (; value_2 < 0x10; value_2 = value_2 + 1) {
         add_panel_area(value_2, panel_x + 0x12, value_2 * 0x12 + 0x4e,
-            (&panel_x)[0] + panel_width - 0x12, value_2 * 0x12 + 0x5f);
+            panel_x + panel_width - 0x12, value_2 * 0x12 + 0x5f);
     }
     chosen_engine = (unsigned int)teams[page_choice_1].engine;
     show_panel(0);

@@ -1,7 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00511c50.
 
-extern int unused_0;
 extern unsigned char driver_message_first[];
 extern short focus_car;
 extern char driver_message_shown[];
@@ -12,9 +11,9 @@ void show_race_message();
 
 void show_newer_message(void)
 {
+    int *jj;
     int pp;
     int mm;
-    int *jj;
 
     mm = driver_message_first[focus_car];
     pp = driver_message_next[focus_car];

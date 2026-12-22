@@ -5,10 +5,10 @@
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
 extern short engine_capacity;
 extern char newest_legal_part[];
 extern char next_legal_part[];
-extern char DAT_0069cef7;
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
 extern unsigned short next_banned_driver_aids;
@@ -121,6 +121,6 @@ void plan_rule_changes(void)
         }
     }
     if (rand() * 6 / 0x7fff == 1) {
-        DAT_0069cef7 = DAT_0069cef7 ^ 1;
+        next_legal_part[0x10] = next_legal_part[0x10] ^ 1;
     }
 }

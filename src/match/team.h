@@ -175,7 +175,7 @@ struct team {
     unsigned char driver_talks[109];    /* +0x809 */
     char field_876[34];                 /* +0x876 */
     struct season_result history[10];   /* +0x898 */
-    int loan;                           /* +0x9b0 "Loan amount" */
+    unsigned int loan;                  /* +0x9b0 "Loan amount" */
     int loan_borrow;                    /* +0x9b4 "Borrow" */
     int loan_repay;                     /* +0x9b8 "Repay" */
     int cash;                           /* +0x9bc "Cash in bank" */

@@ -6,7 +6,6 @@
 
 extern unsigned char races_in_season;
 extern short race_index;
-extern char DAT_0069ed3e;
 extern short player_team;
 extern short current_year;
 int find_wealth_groups(void);
@@ -37,7 +36,7 @@ void renew_computer_sponsors(void)
                     teams[player_team].sponsor[the_choice] =
                         (char)(wealth_groups[this_vals[5]].first +
                         ((rand() * this_vals[6]) / 0x7fff));
-                    ((unsigned int *)(&DAT_0069ed3e + player_team * 0xe78))[the_choice] = 0;
+                    teams[player_team].sponsor_value[the_choice] = 0;
                     teams[player_team].sponsor_races_left[the_choice] =
                         (unsigned char)(races_in_season - race_index) + 1;
                     teams[player_team].sponsor_races[the_choice] =

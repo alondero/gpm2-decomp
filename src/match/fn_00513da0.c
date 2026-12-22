@@ -8,7 +8,6 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_00638ba8;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
@@ -114,7 +113,7 @@ void draw_pit_stops_page(void)
         if (cars[page_choice_3].lap_target <
             (short)(unsigned short)cars[page_choice_3].lap) {
             cars[page_choice_3].lap =
-                *(unsigned char *)(page_choice_3 * 0x606 + 0x1e + DAT_00638ba8);
+                cars[page_choice_3].lap_target;
         }
         text_colour = 0xb;
         draw_number(cars[page_choice_3].lap, 0xfb, p, 0);

@@ -11,20 +11,6 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
 extern char compare_unsigned[];
 extern short page_context;
 extern int page_choice_1;
@@ -245,7 +231,7 @@ void draw_mechanics_report_page(void)
     for (_f.team = 0; _f.team < 0xd; _f.team++) {
         if (teams[_f.team].control != 2) {
             for (_f.seat = 0; _f.seat < 3; _f.seat++) {
-                _f.part = (int)(chassis[(&_f.team)[0]][_f.seat].part);
+                _f.part = (int)(chassis[_f.team][_f.seat].part);
                 for (_f.component = 0; _f.component < 0x13; _f.component++) {
                     part_name(_f.team, _f.seat, _f.component, 0, (int)&_f.line_progress_10);
                     if (*(int *)(_f.buffer + _f.component * 0xc) < _f.line_progress_10) {

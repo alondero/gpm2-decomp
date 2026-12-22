@@ -20,12 +20,8 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
-extern int unused_9;
-extern int unused_10;
-extern int unused_11;
 extern char mail_count[];
 extern char session_type;
-extern short DAT_0066dc40;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char engine_capacity[];
@@ -36,28 +32,9 @@ extern short banned_driver_aids;
 extern short next_banned_driver_aids;
 extern short season_tracks;
 extern char DAT_0069d25e[];
-extern char DAT_0069def0[];
-extern char DAT_0069def2[];
-extern char DAT_0069def4[];
-extern char DAT_0069def6[];
-extern char DAT_0069defa[];
-extern char DAT_0069defe[];
-extern char DAT_0069df00[];
-extern char DAT_0069df01[];
-extern char DAT_0069df04[];
 extern char team_names[];
 extern short race_index;
-extern char DAT_0069eb3b[];
-extern char DAT_0069ed3e[];
-extern char DAT_0069eea0[];
 extern char DAT_0069f16c[];
-extern char DAT_006a8a63;
-extern char DAT_006a98db;
-extern char DAT_006aa748;
-extern char DAT_006aa753;
-extern char DAT_006aaebe;
-extern char DAT_006aaec0;
-extern char DAT_006ac440[];
 extern char DAT_006ac4fc[];
 extern char DAT_006ac506[];
 extern char DAT_006ad16c[];
@@ -66,69 +43,19 @@ extern char season_number;
 extern char driver_names[];
 extern char numbered_part_names[];
 extern char numbered_part_values[];
-extern char DAT_006b2e30[];
-extern char DAT_006b2e32[];
-extern char DAT_006b2e34[];
-extern char DAT_006b2e36[];
 extern char points_for_place[];
 extern char DAT_006b3d4c[];
 extern char DAT_006b3d56[];
-extern char DAT_006b65f0[];
-extern short DAT_006be76e;
-extern int DAT_006be770;
-extern short DAT_006be792;
-extern int DAT_006be794;
-extern short DAT_006be7b6;
-extern int DAT_006be7b8;
-extern short DAT_006be7da;
-extern int DAT_006be7dc;
-extern short DAT_006be7fe;
-extern int DAT_006be800;
-extern short DAT_006bec2e;
-extern int DAT_006bec30;
-extern short DAT_006bec52;
-extern int DAT_006bec54;
-extern short DAT_006bec76;
-extern int DAT_006bec78;
-extern short DAT_006bec9a;
-extern int DAT_006bec9c;
-extern short DAT_006becbe;
-extern int DAT_006becc0;
-extern short DAT_006dfa4e;
-extern int DAT_006dfa50;
-extern short DAT_006dfa72;
-extern int DAT_006dfa74;
-extern short DAT_006dfa96;
-extern int DAT_006dfa98;
-extern short DAT_006dfaba;
-extern int DAT_006dfabc;
-extern short DAT_006dfade;
-extern int DAT_006dfae0;
-extern short DAT_006dfb02;
-extern int DAT_006dfb04;
-extern short DAT_006e8b2e;
-extern int DAT_006e8b30;
-extern short DAT_006e8b52;
-extern int DAT_006e8b54;
-extern short DAT_006e8b76;
-extern int DAT_006e8b78;
-extern short DAT_006e8b9a;
-extern int DAT_006e8b9c;
-extern short DAT_006e8bbe;
-extern int DAT_006e8bc0;
 extern char part_count[];
-extern unsigned char DAT_00715f82;
-extern unsigned char DAT_00715f86;
 extern short current_year;
 extern int advice_seen;
 extern int advice_seen_2;
 extern int advice_seen_3;
 extern int advice_seen_4;
 extern char time_control_minutes;
-extern char DAT_00716259;
+extern char unread_time_control_byte;
 extern char time_limit_minutes;
 struct block_96 { char bytes[96]; };
-struct block_148 { char bytes[148]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int set_up_unknown_drivers();
@@ -831,7 +758,7 @@ void reset_game_data(void)
     load_large_buttons();
     *(struct block_96 *)engine_capacity = *(struct block_96 *)&_f.local_2dc;
     time_control_minutes = 0;
-    DAT_00716259 = 0;
+    unread_time_control_byte = 0;
     time_limit_minutes = 0;
     tyre_suppliers[0].quality = 9;
     tyre_suppliers[0].price = 0x2710;
@@ -1194,7 +1121,7 @@ void reset_game_data(void)
         for (_f.seat = 0; _f.seat < 3; _f.seat++) {
             teams[_f.local_278].line_share[_f.seat].active_lines = 9;
             for (_f.component = 0; _f.component < 0xa; _f.component++) {
-                *(short *)(DAT_0069eea0 + _f.seat * 0x18 + _f.local_278 * 0xe78 + _f.component * 2) = 0;
+                teams[_f.local_278].line_share[_f.seat].line[_f.component] = 0;
             }
             teams[_f.local_278].line_share[_f.seat].overall = 0x14;
             fill_memory((int)(chassis[_f.local_278][_f.seat].laps_used), 0, 0x14);
@@ -1228,9 +1155,9 @@ void reset_game_data(void)
         work_out_departments(_f.local_278);
     }
     for (_f.local_278 = 0; _f.local_278 < 0x10; _f.local_278++) {
-        commercial_managers[_f.local_278].commission = ((char)commercial_managers[_f.local_278].ability >> 1) + 1;
+        commercial_managers[_f.local_278].commission = (commercial_managers[_f.local_278].ability >> 1) + 1;
     }
-    *(char *)DAT_0069eb3b = 1;
+    teams[0].control = 1;
     teams[11].control = 2;
     teams[12].control = 2;
     teams[13].last_position = 0xd;
@@ -1298,13 +1225,13 @@ void reset_game_data(void)
             for (_f.seat = 0; _f.seat < 3; _f.seat++) {
                 while (gearbox_is_strong_enough(_f.local_278, _f.seat, engines[teams[_f.local_278].engine].horsepower) == 0) {
                     _f.part = newest_part(_f.local_278, 2);
-                    if (DAT_00715f82 - 1 > _f.part) {
+                    if ((unsigned char)part_count[2] - 1 > _f.part) {
                         _f.part++;
                         teams[_f.local_278].part_owned[2][_f.part] = (char)_f.part;
                         (chassis[_f.local_278][_f.seat].part[2])++;
                     }
                     _f.part = newest_part(_f.local_278, 6);
-                    if (DAT_00715f86 - 1 > _f.part) {
+                    if ((unsigned char)part_count[6] - 1 > _f.part) {
                         _f.part++;
                         teams[_f.local_278].part_owned[6][_f.part] = (char)_f.part;
                         (chassis[_f.local_278][_f.seat].part[6])++;

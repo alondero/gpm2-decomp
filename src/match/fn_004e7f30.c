@@ -3,14 +3,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
 extern char text_colour;
 extern int draw_centred_text();
 extern int text_width();
@@ -19,53 +11,48 @@ extern int strlen();
 
 void draw_wrapped_text(int text, int x, int y, char colour, int font, int right)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        char local_d8[200];
-        int local_10;
-        int width;
-        char local_8;
-        char pad_1[3];
-        int text;
-    } _f;
-#pragma pack(pop)
+    int this_text;
+    int local_2;
+    int the_width;
+    int k;
+    char local_1;
+    char local_3[200];
 
-    _f.local_10 = 0;
-    _f.text = (int)_f.local_d8;
-    strcpy(_f.text, text);
+    local_2 = 0;
+    this_text = (int)local_3;
+    strcpy(this_text, text);
     do {
-        _f.width = text_width(_f.text, font);
-        if (_f.width <= right) {
+        the_width = text_width(this_text, font);
+        if (the_width <= right) {
             text_colour = colour;
-            draw_centred_text(_f.text, x, y, font);
-            _f.local_10 = 1;
+            draw_centred_text(this_text, x, y, font);
+            local_2 = 1;
         }
         else {
-            for (_f.i = strlen(_f.text) - 1; _f.i >= 0; _f.i--) {
-                _f.local_8 = *(char *)(_f.i + _f.text);
-                if (_f.local_8 == 0x20 || _f.local_8 == 0x2d) {
-                    *(char *)(_f.i + _f.text) = 0;
-                    _f.width = text_width(_f.text, font);
-                    if (_f.width <= right) {
-                        draw_centred_text(_f.text, x, y, font);
+            for (k = strlen(this_text) - 1; k >= 0; k--) {
+                local_1 = *(char *)(k + this_text);
+                if (local_1 == 0x20 || local_1 == 0x2d) {
+                    *(char *)(k + this_text) = 0;
+                    the_width = text_width(this_text, font);
+                    if (the_width <= right) {
+                        draw_centred_text(this_text, x, y, font);
                         if (font == 9 || font == 0xa) {
                             y += 0x1b;
                         }
                         else {
                             y += 0xf;
                         }
-                        _f.text += _f.i + 1;
-                        if (*(char *)(_f.text) == 0) {
-                            _f.local_10 = 1;
+                        this_text += k + 1;
+                        if (*(char *)(this_text) == 0) {
+                            local_2 = 1;
                         }
                         break;
                     }
                     else {
-                        *(char *)(_f.i + _f.text) = _f.local_8;
+                        *(char *)(k + this_text) = local_1;
                     }
                 }
             }
         }
-    } while (_f.local_10 == 0);
+    } while (local_2 == 0);
 }

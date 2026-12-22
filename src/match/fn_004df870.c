@@ -138,7 +138,7 @@ void draw_rules_page(void)
                     draw_text(ccc, iii, y_4, 0);
                 }
                 text_colour = 0xdc;
-                if (((changed_rules | 0) & dd) != 0) {
+                if ((changed_rules & dd) != 0) {
                     LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
                     text_3 = &text_buffer;
                     draw_text(text_3, fff, y_4, 0);
@@ -252,7 +252,7 @@ void draw_rules_page(void)
                     draw_text(ccc, iii, y_4, 0);
                 }
                 text_colour = 0xdc;
-                if (((changed_rules | 0) & dd) != 0) {
+                if ((changed_rules & dd) != 0) {
                     LoadStringA(app_instance, 0x104f, &text_buffer, 0xff);
                     text_g = &text_buffer;
                     draw_text(text_g, fff, y_4, 0);

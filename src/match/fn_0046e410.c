@@ -4,10 +4,18 @@
 #include "part.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern unsigned char newest_legal_part;
-extern unsigned char DAT_0069f16c;
 
-int cheapest_part(int team, int param_2)
+int cheapest_part(int team, int component)
 {
     int this_part;
     int this_best;
@@ -17,9 +25,9 @@ int cheapest_part(int team, int param_2)
 
     this_result = 0;
     this_best = 0x7fff;
-    for (f = 0; f < *(char *)((int)&newest_legal_part + param_2); f = f + 1) {
-        this_part = (unsigned int)(unsigned char)(&DAT_0069f16c)[(param_2 * 0x10 + 0x40000000 - 0x40000000) + team * 0xe78 + f];
-        the_cost = parts[(param_2 * 0x10 + 0x40000000 - 0x40000000) + this_part].cost;
+    for (f = 0; f < *(char *)((int)&newest_legal_part + component); f = f + 1) {
+        this_part = (unsigned int)teams[team].part_owned[component][f];
+        the_cost = parts[(component * 0x10) + this_part].cost;
         if (the_cost < this_best) {
             this_best = the_cost;
             this_result = f;

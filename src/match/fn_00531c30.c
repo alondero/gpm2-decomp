@@ -7,14 +7,9 @@
 #include "chassis.h"
 
 extern int network_players;
-extern int DAT_00638ba8;
 extern char player_focus_cars[];
 extern char lap_positions[];
 extern char car_incident[];
-extern char DAT_00651254[];
-extern char DAT_00651258[];
-extern char DAT_0065125a[];
-extern char DAT_0065125c[];
 extern char laps_to_run;
 extern char coverage_flags[];
 extern char fastest_pit_times[];
@@ -58,15 +53,15 @@ void send_race_panel(int target, int team, int car_4)
             for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
                 *(char *)(_f.buffer) = cars[_f.other_car].status;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(DAT_00651254 + _f.other_car * 0xe);
+                *(char *)(_f.buffer) = race_times[_f.other_car].laps;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(DAT_00651258 + _f.other_car * 0xe);
+                *(char *)(_f.buffer) = race_times[_f.other_car].minutes;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(DAT_0065125a + _f.other_car * 0xe);
+                *(char *)(_f.buffer) = race_times[_f.other_car].seconds;
                 _f.buffer++;
                 *(char *)(_f.buffer) = race_times[_f.other_car].fraction >> 8;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(DAT_0065125c + _f.other_car * 0xe);
+                *(char *)(_f.buffer) = race_times[_f.other_car].fraction;
                 _f.buffer++;
             }
             _f.data = (int)&_f.target;
@@ -79,19 +74,19 @@ void send_race_panel(int target, int team, int car_4)
             for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
                 *(char *)(_f.buffer) = cars[_f.other_car].status;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 6);
+                *(char *)(_f.buffer) = cars[_f.other_car].state;
                 _f.buffer++;
                 *(char *)(_f.buffer) = cars[_f.other_car].lap;
                 _f.buffer++;
                 *(char *)(_f.buffer) = *(char *)(car_incident + _f.other_car);
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(DAT_00651258 + _f.other_car * 0xe);
+                *(char *)(_f.buffer) = race_times[_f.other_car].minutes;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(DAT_0065125a + _f.other_car * 0xe);
+                *(char *)(_f.buffer) = race_times[_f.other_car].seconds;
                 _f.buffer++;
                 *(char *)(_f.buffer) = race_times[_f.other_car].fraction >> 8;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(DAT_0065125c + _f.other_car * 0xe);
+                *(char *)(_f.buffer) = race_times[_f.other_car].fraction;
                 _f.buffer++;
             }
             _f.data = (int)&_f.target;
@@ -111,13 +106,13 @@ void send_race_panel(int target, int team, int car_4)
                 _f.buffer++;
                 *(char *)(_f.buffer) = cars[_f.other_car].lap;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0x4f4);
+                *(char *)(_f.buffer) = cars[_f.other_car].best_minutes;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0x4f6);
+                *(char *)(_f.buffer) = cars[_f.other_car].best_seconds;
                 _f.buffer++;
                 *(char *)(_f.buffer) = cars[_f.other_car].best_fraction >> 8;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0x4f8);
+                *(char *)(_f.buffer) = cars[_f.other_car].best_fraction;
                 _f.buffer++;
             }
             _f.lap = _f.buffer - (int)&_f.target;
@@ -149,17 +144,17 @@ void send_race_panel(int target, int team, int car_4)
             _f.buffer++;
             *(char *)(_f.buffer) = cars[_f.car].fuel_laps;
             _f.buffer++;
-            *(char *)(_f.buffer) = *(char *)(_f.car * 0x606 + DAT_00638ba8 + 0x1e);
+            *(char *)(_f.buffer) = cars[_f.car].lap_target;
             _f.buffer++;
             *(char *)(_f.buffer) = cars[_f.car].lap;
             _f.buffer++;
-            *(char *)(_f.buffer) = *(char *)(_f.car * 0x606 + DAT_00638ba8 + 0x4ea);
+            *(char *)(_f.buffer) = cars[_f.car].race_hours;
             _f.buffer++;
-            *(char *)(_f.buffer) = *(char *)(_f.car * 0x606 + DAT_00638ba8 + 0x4ec);
+            *(char *)(_f.buffer) = cars[_f.car].race_minutes;
             _f.buffer++;
-            *(char *)(_f.buffer) = *(unsigned char *)(_f.car * 0x606 + DAT_00638ba8 + 0x4f0) >> 8;
+            *(char *)(_f.buffer) = (unsigned char)cars[_f.car].race_fraction >> 8;
             _f.buffer++;
-            *(char *)(_f.buffer) = *(char *)(_f.car * 0x606 + DAT_00638ba8 + 0x4f0);
+            *(char *)(_f.buffer) = cars[_f.car].race_fraction;
             _f.buffer++;
             *(char *)(_f.buffer) = cars[_f.car].pit_lap[0];
             _f.buffer++;
@@ -180,9 +175,9 @@ void send_race_panel(int target, int team, int car_4)
             _f.buffer = (int)&_f.lap_2;
             _f.lap = 0x4e;
             for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
-                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 6);
+                *(char *)(_f.buffer) = cars[_f.other_car].state;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0xc);
+                *(char *)(_f.buffer) = cars[_f.other_car].position;
                 _f.buffer++;
             }
             break;
@@ -191,9 +186,9 @@ void send_race_panel(int target, int team, int car_4)
             _f.buffer = (int)&_f.lap_2;
             _f.lap = 0x75;
             for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
-                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 6);
+                *(char *)(_f.buffer) = cars[_f.other_car].state;
                 _f.buffer++;
-                *(char *)(_f.buffer) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0xc);
+                *(char *)(_f.buffer) = cars[_f.other_car].position;
                 _f.buffer++;
                 *(char *)(_f.buffer) = cars[_f.other_car].status;
                 _f.buffer++;

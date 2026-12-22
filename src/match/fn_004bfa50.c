@@ -5,15 +5,11 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_0069d24e;
 extern unsigned char mechanic_names;
 extern short race_index;
-extern unsigned char DAT_006ac4ee;
 extern unsigned char engineer_names;
-extern unsigned char DAT_006ad15e;
 extern unsigned char designer_names;
 extern unsigned char commercial_manager_names;
-extern unsigned char DAT_006b3d3e;
 int team_with_next_staff(int kind, unsigned int person);
 unsigned char * next_contract(int team, int role);
 unsigned int driver_has_next_contract(unsigned int driver);
@@ -70,7 +66,7 @@ void plan_computer_contracts(void)
     }
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - (char)designers[local_3c8].ability;
+        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - designers[local_3c8].ability;
     }
     qsort(&local_6, 0xd, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
@@ -78,7 +74,7 @@ void plan_computer_contracts(void)
     }
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - (char)engineers[local_3c8].ability;
+        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - engineers[local_3c8].ability;
     }
     qsort(&local_6, 0x20, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
@@ -86,7 +82,7 @@ void plan_computer_contracts(void)
     }
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - (char)mechanics[local_3c8].ability;
+        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - mechanics[local_3c8].ability;
     }
     qsort(&local_6, 0x20, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
@@ -94,7 +90,7 @@ void plan_computer_contracts(void)
     }
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
         abStack_59c_2[local_3c8 * 6] = (unsigned char)local_3c8;
-        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - (char)commercial_managers[local_3c8].ability;
+        *(int *)((int)&local_6 + local_3c8 * 6) = 9 - commercial_managers[local_3c8].ability;
     }
     qsort(&local_6, 0x20, 6, (void *)compare_unsigned);
     for (local_3c8 = 0; local_3c8 < 0x20; local_3c8 = local_3c8 + 1) {
@@ -197,37 +193,37 @@ void plan_computer_contracts(void)
                         *(int *)(other_contract_9 + 2) = (designers[person_6].salary * 0x69) / 100;
                         *(unsigned int *)(other_contract_9 + 8) = designers[person_6].race_bonus;
                         *(unsigned int *)(other_contract_9 + 0xc) = designers[person_6].championship_bonus;
-                        other_contract_9[0x10] = (&DAT_006b3d3e)[person_6 * 0x4c];
+                        other_contract_9[0x10] = designers[person_6].age;
                         other_contract_9[0x11] = designers[person_6].ability;
                         strcpy((char *)(other_contract_9 + 0x12),
-                            &designer_names + (char)designers[person_6].id * 0x14);
+                            &designer_names + designers[person_6].id * 0x14);
                         break;
                     case 1:
                         *(int *)(other_contract_9 + 2) = (engineers[person_6].salary * 0x69) / 100;
                         *(unsigned int *)(other_contract_9 + 8) = engineers[person_6].race_bonus;
                         *(unsigned int *)(other_contract_9 + 0xc) = engineers[person_6].championship_bonus;
-                        other_contract_9[0x10] = (&DAT_006ac4ee)[person_6 * 0x4c];
+                        other_contract_9[0x10] = engineers[person_6].age;
                         other_contract_9[0x11] = engineers[person_6].ability;
                         strcpy((char *)(other_contract_9 + 0x12),
-                            &engineer_names + (char)engineers[person_6].id * 0x14);
+                            &engineer_names + engineers[person_6].id * 0x14);
                         break;
                     case 2:
                         *(int *)(other_contract_9 + 2) = (mechanics[person_6].salary * 0x69) / 100;
                         *(unsigned int *)(other_contract_9 + 8) = mechanics[person_6].race_bonus;
                         *(unsigned int *)(other_contract_9 + 0xc) = mechanics[person_6].championship_bonus;
-                        other_contract_9[0x10] = (&DAT_006ad15e)[person_6 * 0x4c];
+                        other_contract_9[0x10] = mechanics[person_6].age;
                         other_contract_9[0x11] = mechanics[person_6].ability;
                         strcpy((char *)(other_contract_9 + 0x12),
-                            &mechanic_names + (char)mechanics[person_6].id * 0x14);
+                            &mechanic_names + mechanics[person_6].id * 0x14);
                         break;
                     case 3:
                         *(int *)(other_contract_9 + 2) = (commercial_managers[person_6].salary * 0x69) / 100;
                         *(unsigned int *)(other_contract_9 + 8) = commercial_managers[person_6].race_bonus;
                         *(unsigned int *)(other_contract_9 + 0xc) = commercial_managers[person_6].championship_bonus;
-                        other_contract_9[0x10] = (&DAT_0069d24e)[person_6 * 0x4e];
+                        other_contract_9[0x10] = commercial_managers[person_6].age;
                         other_contract_9[0x11] = commercial_managers[person_6].ability;
                         strcpy((char *)(other_contract_9 + 0x12),
-                            &commercial_manager_names + (char)commercial_managers[person_6].id * 0x14);
+                            &commercial_manager_names + commercial_managers[person_6].id * 0x14);
                     default:
                         break;
                     }

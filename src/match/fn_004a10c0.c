@@ -3,7 +3,6 @@
 
 #include "car.h"
 
-extern int DAT_00638ba8;
 extern short focus_car;
 extern short race_view_on;
 extern unsigned char session_type;
@@ -46,7 +45,7 @@ void record_lap_speed(int car, int speed)
             speed = 0;
         }
         cars[car].lap_speed[*(short *)(the_sample_count)] = (char)speed;
-        cars[car].lap_zone[*(short *)(the_sample_count)] = *(char *)(car * 0x606 + DAT_00638ba8 + 0x28);
+        cars[car].lap_zone[*(short *)(the_sample_count)] = cars[car].speed_class;
         if (race_view_on == 0) {
             return;
         }

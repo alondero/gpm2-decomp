@@ -231,7 +231,7 @@ void draw_driver_offer_page(void)
     if (drivers[page_choice_1].team != player_team) {
         k = draw_text(this_text, k + 4, 100, 0) + 4;
     }
-    if ((char)drivers[page_choice_1].absence_races != 0) {
+    if (drivers[page_choice_1].absence_races != 0) {
         k = draw_text(", ", k, 100, 0) + 4;
         if (drivers[page_choice_1].absence_cause == 0) {
             LoadStringA(app_instance, 0x23b3, &text_buffer, 0xff);

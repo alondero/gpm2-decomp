@@ -9,16 +9,16 @@ extern char staff_kind;
 
 void find_salary_ranges(void)
 {
-    int this_min1;
-    int out_2;
-    int max2_8;
     int this_value2;
+    int max2_8;
     int outer_3;
     int this_min2;
-    int max1_k;
+    int the_inner;
+    int out_2;
+    int this_min1;
     int tyre_2;
     int the_value;
-    int the_inner;
+    int max1_k;
 
     out_2 = 0;
     for (outer_3 = 0; outer_3 < 7; outer_3 = outer_3 + 1) {
@@ -102,7 +102,7 @@ void find_salary_ranges(void)
             if (this_value2 < this_min2) {
                 this_min2 = this_value2;
             }
-            if ((max2_8 + 0) < this_value2) {
+            if (max2_8 < this_value2) {
                 max2_8 = this_value2;
             }
         }

@@ -54,19 +54,17 @@ int time();
 
 unsigned int start_game(HINSTANCE instance, int previous_instance, int show_command, char *text)
 {
-    struct {
-        int caps;
-        int dib_copy;
-        int caption_height;
-        int window_height;
-        int half_height;
-        int dib_address;
-        int half_width;
-        WNDCLASSA window_class;
-        HGDIOBJ object;
-        HDC dc;
-        int border_height;
-    } f;
+    int this_caps;
+    int dib_copy_5;
+    int this_caption_height;
+    int this_window_height;
+    int the_half_height;
+    int this_dib_address;
+    int this_half_width;
+    WNDCLASSA window_class_8;
+    HGDIOBJ this_object;
+    HDC dc_8;
+    int the_border_height;
 
     game_is_starting = 1;
     command_line_save = 0;
@@ -78,53 +76,53 @@ unsigned int start_game(HINSTANCE instance, int previous_instance, int show_comm
         save_to_load = 0;
     }
     class_instance = instance;
-    f.dc = GetDC((HWND)0x0);
-    if (f.dc != (HDC)0x0) {
-        f.caps = GetDeviceCaps(f.dc, 0x26) & 0x100;
-        ReleaseDC((HWND)0x0, f.dc);
-        if (f.caps == 0) {
+    dc_8 = GetDC((HWND)0x0);
+    if (dc_8 != (HDC)0x0) {
+        this_caps = GetDeviceCaps(dc_8, 0x26) & 0x100;
+        ReleaseDC((HWND)0x0, dc_8);
+        if (this_caps == 0) {
             MessageBoxA((HWND)0x0, "This program will not run at the moment. It requires Windows to be in 256 colour mode.",
                 app_title, 0);
             return 0;
         }
     }
     if (previous_instance == 0) {
-        f.window_class.hCursor = LoadCursorA((HINSTANCE)0x0, (LPCSTR)0x7f00);
-        f.window_class.hIcon = LoadIconA(instance, "APPICON");
-        f.window_class.lpszMenuName = (LPCSTR)0x0;
-        f.window_class.lpszClassName = app_title;
-        f.window_class.hbrBackground = (HBRUSH)0x6;
-        f.window_class.hInstance = instance;
-        f.window_class.style = 0x1003;
-        f.window_class.lpfnWndProc = (void *)main_window_message;
-        f.window_class.cbWndExtra = 0;
-        f.window_class.cbClsExtra = 0;
-        if ((unsigned int)RegisterClassA(&f.window_class) == 0) {
+        window_class_8.hCursor = LoadCursorA((HINSTANCE)0x0, (LPCSTR)0x7f00);
+        window_class_8.hIcon = LoadIconA(instance, "APPICON");
+        window_class_8.lpszMenuName = (LPCSTR)0x0;
+        window_class_8.lpszClassName = app_title;
+        window_class_8.hbrBackground = (HBRUSH)0x6;
+        window_class_8.hInstance = instance;
+        window_class_8.style = 0x1003;
+        window_class_8.lpfnWndProc = (void *)main_window_message;
+        window_class_8.cbWndExtra = 0;
+        window_class_8.cbClsExtra = 0;
+        if ((unsigned int)RegisterClassA(&window_class_8) == 0) {
             return 0;
         }
     }
-    f.half_width = GetSystemMetrics(0) / 2;
-    f.half_height = GetSystemMetrics(1) / 2;
+    this_half_width = GetSystemMetrics(0) / 2;
+    the_half_height = GetSystemMetrics(1) / 2;
     if (allocate_buffers() == 0) {
         return 0;
     }
-    f.border_height = GetSystemMetrics(6);
-    f.caption_height = GetSystemMetrics(4);
-    f.window_height = f.border_height * 2 + f.caption_height + 0x1ca;
+    the_border_height = GetSystemMetrics(6);
+    this_caption_height = GetSystemMetrics(4);
+    this_window_height = the_border_height * 2 + this_caption_height + 0x1ca;
     main_window = CreateWindowExA(0, app_title, app_title
         , 0xa0000, -0x80000000, -0x80000000, 0x280,
-        f.window_height, (HWND)0x0, (HMENU)0x0, instance,
+        this_window_height, (HWND)0x0, (HMENU)0x0, instance,
         (LPVOID)0x0);
     window_dc = GetDC(main_window);
     ShowWindow(main_window, show_command);
     memory_dc = create_memory_dc();
     main_memory_dc = memory_dc;
-    f.object = SelectObject(memory_dc, old_bitmap);
-    SelectObject(memory_dc, f.object);
-    framebuffer = WinGGetDIBPointer(f.object, &screen_bitmap);
+    this_object = SelectObject(memory_dc, old_bitmap);
+    SelectObject(memory_dc, this_object);
+    framebuffer = WinGGetDIBPointer(this_object, &screen_bitmap);
     main_framebuffer = framebuffer;
-    f.dib_copy = main_framebuffer;
-    f.dib_address = (int)&main_framebuffer;
+    dib_copy_5 = main_framebuffer;
+    this_dib_address = (int)&main_framebuffer;
     clear_screen(10);
     clear_system_palette();
     use_game_palette();

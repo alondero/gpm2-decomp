@@ -28,7 +28,11 @@ struct chassis {
     short ballast;                      /* +0x76 */
     char unknown_78[2];                 /* +0x78 */
     short season_built;                 /* +0x7a -1 is no car */
-    char unknown_7c[12];                /* +0x7c */
+    short corner_penalty;               /* +0x7c grows with faults in brakes, tyres, wings and balance (work_out_performance) */
+    short field_7e;                     /* +0x7e work_out_performance writes it; grows with worn or old parts */
+    short acceleration;                 /* +0x80 */
+    short top_speed;                    /* +0x82 a hundred to a unit of straight_speeds */
+    int set_up_faults;                  /* +0x84 bits: 1 old car, 4 and 8 tyre pressure too low or high, 0x800 suspension */
     unsigned char engine_fitted;        /* +0x88 */
     unsigned char suspension[4];        /* +0x89 */
     unsigned char suspension_error;     /* +0x8d steps away from the ideal setting, all four added up (work_out_performance) */

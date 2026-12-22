@@ -5,16 +5,6 @@
 #include "control.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
 extern unsigned int network_player;
 extern int network_mode;
 extern short page_context;
@@ -22,7 +12,6 @@ extern unsigned int kept_choice;
 extern int page_choice_1;
 extern unsigned int page_choice_2;
 extern int page_choice_3;
-extern unsigned char DAT_0069f16c;
 extern unsigned char unsaved_changes;
 extern char ui_mode;
 extern int panel_control;
@@ -45,10 +34,10 @@ int send_car_action(int must_be_kept, int car, int action, unsigned int param_4,
 void pick_internal_part_panel_action(void)
 {
     int car_2;
-    unsigned int the_part;
-    unsigned int local_18;
-    int control_value_2;
     unsigned int the_control_value;
+    unsigned int local_18;
+    unsigned int the_part;
+    int control_value_2;
 
     switch (panel_control) {
     case 0:
@@ -109,7 +98,7 @@ void pick_internal_part_panel_action(void)
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, 0xffffffff, 1);
                 car_2 = 0;
                 while ((car_2 < 0x10 &&
-                    ((unsigned char)(&DAT_0069f16c)[(page_choice_1 * 0xe78 + car_2 + 0x40000000 - 0x40000000) + page_choice_3 * 0x10] !=
+                    (teams[page_choice_1].part_owned[page_choice_3][car_2] !=
                     the_part))) {
                     car_2 = car_2 + 1;
                 }

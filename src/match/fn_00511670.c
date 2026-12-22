@@ -13,7 +13,7 @@ extern int unused_6;
 extern int unused_7;
 extern int unused_8;
 extern int unused_9;
-extern signed char DAT_006ad151[];
+extern int unused_10;
 int find_mechanic();
 int compare_unsigned();
 void qsort(void *base, int count, int size, int (*compare)());
@@ -37,8 +37,8 @@ void rank_mechanics(int unused, char *out)
         entries[other_team].value = mechanics[index].team;
         entries[other_team].score = (mechanics[index].assistants[3]) * 5 +
             mechanics[index].assistants[2] * 2 +
-            (char)mechanics[index].ability * 5 +
-            *(short *)(DAT_006ad151 + index * 76 + 0x23) * 10 +
+            mechanics[index].ability * 5 +
+            mechanics[index].assistants[4] * 10 +
             mechanics[index].assistants[1];
     }
     qsort(entries, 0xd, 6, compare_unsigned);

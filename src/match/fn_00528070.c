@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00528070.
 
+#include "team.h"
 #include "popup.h"
 #include "car.h"
 
 extern int car_out_count;
-extern int DAT_0069eb3b[];
 
 void add_car_out(int record, int mode, int value)
 {
@@ -18,8 +18,7 @@ void add_car_out(int record, int mode, int value)
     if (mode == 0x1b) {
         goto write;
     }
-    if (*(unsigned char *)&DAT_0069eb3b[
-        cars[record].team * 926] != 1) {
+    if (teams[cars[record].team].control != 1) {
         return;
     }
 write:

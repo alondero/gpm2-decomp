@@ -85,6 +85,6 @@ void draw_engine_row(unsigned int engine, int redraw)
     }
     draw_panel_text(this_text, 0xf5, engine * 0x12 + 0x32, 0, text_colour);
     if (redraw != 0) {
-        show_area(panel_x + 0x14, the_row_y * 1 + panel_y, 0x11d, 0x10);
+        show_area(panel_x + 0x14, the_row_y + panel_y, 0x11d, 0x10);
     }
 }

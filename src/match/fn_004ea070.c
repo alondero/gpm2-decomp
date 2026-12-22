@@ -10,7 +10,6 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
 extern int page_choice_1;
 extern int page_choice_2[];
 extern int page_choice_3[];
@@ -34,23 +33,23 @@ int strcpy();
 
 void draw_drivers_points_page(void)
 {
-    int rowcount_2;
-    int the_row;
-    int this_dead;
     char *slot3_2;
     int same_6;
-    char *slot2_2;
-    int f;
     char *slot5_3;
-    char *slot1_2;
+    int the_xconst;
     int the_position;
     char text_9[100];
     unsigned int driver_a;
     int local_8;
-    int the_xconst;
+    char *slot2_2;
     char *slot4_3;
+    int the_row;
+    char *slot1_2;
     unsigned char this_temp;
     char *slot0_2;
+    int this_dead;
+    int f;
+    int rowcount_2;
 
     rowcount_2 = 0;
     same_6 = 0;

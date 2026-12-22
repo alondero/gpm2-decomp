@@ -121,6 +121,7 @@ def pairs(items):
     return match_of
 
 
+SCALAR_WORDS = {"unsigned", "signed", "char", "short", "int", "long"}
 BREAKS = {",", ";", "{", "}", "?", ":", "=", "<", ">", "<=", ">=", "==", "!=", "&&", "||", "&", "|", "^", "<<", ">>",
           "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>=", "return", "else", "case", "do"}
 
@@ -164,12 +165,16 @@ class Finder:
         self.items = tokens(re.sub(r"//[^\n]*|/\*.*?\*/", lambda found: " " * len(found[0]), text, flags=re.S))
         self.partner = pairs(self.items)
         self.tables = {name: headers.tables[name] for name in (tables or headers.tables)}
-        self.elements, self.plain = {}, {}
+        self.elements, self.plain, self.pointed = {}, {}, {}
         for found in re.finditer(r"(?m)^extern\s+([\w ]+?)\s*(\**)\s*(\w+)\s*((?:\[[^\]]*\])*);", text):
             try:
+                if found[2] == "*" and not found[4]:
+                    self.pointed[found[3]] = None       # until the type proves to be a scalar
                 self.elements[found[3]] = (4 if found[2] else scalar(found[1]).size, bool(found[4]))
                 if not found[2] and not found[4]:
                     self.plain[found[3]] = found[1]
+                elif found[2] == "*" and not found[4]:
+                    self.pointed[found[3]] = scalar(found[1]) and found[1]
             except KeyError:
                 continue
 
@@ -210,7 +215,9 @@ class Finder:
                 if words[:1] == ["("] and words[-1:] == [")"]:
                     words = words[1:-1]
                 rest = [word for word in words if word not in ("&", "(", ")")]
-                return (rest[0], scale, integer, "&" in words) if len(rest) == 1 and rest[0] in self.elements else None
+                if len(rest) != 1 or rest[0] not in self.elements:
+                    return None
+                return rest[0], scale, integer, "&" in words or self.elements[rest[0]][1]
             if stop == len(words) - 1:
                 words = inside
             else:
@@ -219,6 +226,8 @@ class Finder:
             return words[1], self.elements[words[1]][0], False, True
         if len(words) == 1 and words[0] in self.elements:
             size, array = self.elements[words[0]]
+            if words[0] in self.pointed:
+                return self.pointed[words[0]] and (words[0], scalar(self.pointed[words[0]]).size, False, False)
             return words[0], size if array else 1, not array, array
         return None
 
@@ -266,9 +275,9 @@ class Finder:
             if scale == 1 or len(rest) == 1:
                 return all(self.add(total, a, b, sign * part_sign, scale) for part_sign, a, b in rest)
             text = "".join((" + " if part_sign > 0 else " - ") + self.source(a, b) for part_sign, a, b in rest)
-            if sign < 0 or text.startswith(" - "):
+            if sign < 0:
                 return False
-            total.parts.append((text[3:], scale))
+            total.parts.append(("-" + text[3:] if text.startswith(" - ") else text[3:], scale))
             return True
         sign, first, last = sign * terms[0][0], terms[0][1], terms[0][2]
         first, last = self.unwrap(first, last)
@@ -308,9 +317,10 @@ class Finder:
                 if value is not None and len(factors) == 2:
                     other = factors[1 - place]
                     return self.add(total, other[0], other[1], sign, scale * value)
+        text = self.source(first, last)
         if sign < 0:
-            return False
-        total.parts.append((self.source(first, last), scale))
+            text = "-" + (text if factors or re.fullmatch(r"[\w.]+(?:\[[^\]]*\])*", text) else "(" + text + ")")
+        total.parts.append((text, scale))
         return True
 
     def uses(self):
@@ -321,97 +331,197 @@ class Finder:
             place = self.table_at(name)
             if place is None or re.match(r"extern\b", self.text[self.text.rfind("\n", 0, start) + 1:]):
                 continue
-            use = self.indexed(index, name, place) or self.summed(index, name, place) or self.fixed(index, name, place)
+            use = self.indexed(index, name, place) or self.summed(index, place) or self.fixed(index, name, place)
             if use:
-                yield use
+                first, last, total, width, integer = use
+                yield self.items[first][2], self.items[last - 1][3], place[0], place[1], total, width, integer
 
-    def indexed(self, index, name, place):
-        """(&NAME)[i] and NAME[i], and a plain NAME that is a scalar."""
-        table, kind, offset, pointer = place
-        size, array = self.elements[name]
-        first, after = index, index + 1
-        if self.items[index - 1][1] == "&" and self.items[index - 2][1] == "(" and self.partner.get(index - 2) == index + 1:
-            first, after = index - 2, index + 2
-        elif not array:
-            return None
-        if pointer or after >= len(self.items) or self.items[after][1] != "[":
-            return None
-        total = Sum()
-        if not self.add(total, after + 1, self.partner[after], 1, size):
-            return None
-        total.constant += offset
-        width = re.search(r"(?m)^extern\s+([\w ]+?)\s*\b%s\b" % name, self.text)[1]
-        address = first > 0 and self.items[first - 1][1] == "&" and self.items[first - 2][1] not in (")", "]") and \
-            self.items[first - 2][0] not in ("name", "number")
-        start, end = self.items[first][2], self.items[self.partner[after]][3]
-        if address:
-            return self.items[first - 1][2], end, table, kind, total, None, False
-        return start, end, table, kind, total, width, False
+    def unary(self, index):
+        """Whether the * or & at this place takes one operand."""
+        kind, word = self.items[index - 1][:2]
+        if word == ")":
+            return self.cast_at(self.partner.get(index - 1, index)) is not None
+        return word == "return" or word == "case" or word != "]" and kind not in ("name", "number")
 
-    def fixed(self, index, name, place):
-        """A plain global that is one member of a record at a known place: DAT_0069def4 is engines[0].weight."""
-        table, kind, offset, pointer = place
-        after = self.items[index + 1][1] if index + 1 < len(self.items) else ""
-        unary = self.items[index - 1][1] == "&" and self.items[index - 2][1] not in (")", "]") and \
-            self.items[index - 2][0] not in ("name", "number")
-        if pointer or name not in self.plain or after in ("[", "(") or unary:
+    def cast_at(self, index):
+        """(type words, number of stars, place after it) when a cast to a scalar or a pointer to one starts here."""
+        if self.items[index][1] != "(" or index not in self.partner:
             return None
-        total = Sum()
-        total.constant = offset
-        return self.items[index][2], self.items[index][3], table, kind, total, self.plain[name], False
+        words = [item[1] for item in self.items[index + 1:self.partner[index]]]
+        names = [word for word in words if word != "*"]
+        if not names or any(word not in SCALAR_WORDS for word in names) or words[:len(names)] != names:
+            return None
+        return " ".join(names), len(words) - len(names), self.partner[index] + 1
 
-    def summed(self, index, name, place):
-        """A sum of terms holding the table address, dereferenced through a cast or used as an address."""
-        table, kind, offset, pointer = place
-        first = last = index
+    def element(self, first, last):
+        """(name, place of the bracket) when items[first:last] is NAME[...] or (&NAME)[...]."""
+        words = [item[1] for item in self.items[first:first + 5]]
+        if words[:2] == ["(", "&"] and words[3:5] == [")", "["]:
+            name, bracket = words[2], first + 4
+        elif words[1:2] == ["["] and self.elements.get(words[0], (0, False))[1]:
+            name, bracket = words[0], first + 1
+        else:
+            return None
+        return (name, bracket) if name in self.elements and self.partner.get(bracket) == last - 1 else None
+
+    def locate(self, first, last, index):
+        """(Sum, bytes a step, is integer, is address) of the sum items[first:last] around the global at index, or None."""
+        first, last = self.unwrap(first, last)
+        base = self.base_term(first, last)
+        if base:
+            return Sum(), base[1], base[2], base[3]
+        terms = split_terms(self.items, self.partner, first, last)
+        if terms is None:
+            return None
+        if len(terms) == 1:
+            if self.items[first][1] == "&":
+                element = self.element(first + 1, last)
+                if element and element[1] > index:
+                    total, size = Sum(), self.elements[element[0]][0]
+                    return (total, size, False, True) if self.add(total, element[1] + 1, last - 1, 1, size) else None
+                return None
+            cast = self.cast_at(first)
+            if not cast or cast[1] > 1 or not cast[2] <= index < last:
+                return None
+            inner = self.locate(cast[2], last, index)
+            return inner and (inner[0], scalar(cast[0]).size if cast[1] else 1, not cast[1], inner[3])
+        inside = next((term for term in terms if term[1] <= index < term[2]), None)
+        inner = self.locate(inside[1], inside[2], index) if inside and inside[0] > 0 else None
+        if inner is None:
+            return None
+        for sign, a, b in terms:
+            if (a, b) != inside[1:] and not self.add(inner[0], a, b, sign, inner[1]):
+                return None
+        return inner
+
+    def reach(self, first, last):
+        """The whole sum around items[first:last], as far as the nearest bracket or operator that is not + - * / %."""
         while first > 0:
             word = self.items[first - 1][1]
             if word in CLOSE:
-                before = self.partner[first - 1]
-                first = before
+                first = self.partner[first - 1]
                 continue
-            if word == "&" and first == index:
+            if word == "&" and self.unary(first - 1):
                 first -= 1
                 continue
+            if word == "*" and self.unary(first - 1):
+                return first, last      # it reads this operand before anything is added
             if word in BREAKS or word in OPEN:
                 break
             first -= 1
-        while last + 1 < len(self.items):
-            word = self.items[last + 1][1]
+        while last < len(self.items):
+            word = self.items[last][1]
             if word in OPEN:
-                last = self.partner[last + 1]
+                last = self.partner[last] + 1
                 continue
             if word in BREAKS or word in CLOSE:
                 break
             last += 1
-        # Widen through brackets while they only group this sum: ((int)&NAME + x) + y
-        begin, stop = first, last + 1
-        terms = split_terms(self.items, self.partner, begin, stop)
-        if terms is None:
+        return first, last
+
+    def widest(self, first, last, index):
+        """(first, last, located) for the largest sum around items[first:last], through brackets and casts."""
+        best = None
+        while True:
+            located = self.locate(first, last, index)
+            if located is None:
+                return best
+            if best is None or len(split_terms(self.items, self.partner, *self.unwrap(first, last))) > 1:
+                best = first, last, located
+            if first == 0 or self.items[first - 1][1] != "(" or self.partner.get(first - 1) != last:
+                return best
+            first, last = self.reach(first - 1, last + 1)
+
+    def read_through(self, first, last, total):
+        """(first, last, Sum, width) when a cast reads the address items[first:last]: *(short *)A, ((short *)A)[i]
+        or ((short (*)[38])A)[i][0]; width is None when & takes the address again."""
+        while self.items[first - 1][1] == "(" and self.partner.get(first - 1) == last:
+            first, last = first - 1, last + 1
+        if self.items[first - 1][1] != ")":
             return None
-        base, total = None, Sum()
-        for sign, a, b in terms:
-            if a <= index < b:
-                base = self.base_term(a, b)
-                if base is None or sign < 0:
-                    return None
-        for sign, a, b in terms:
-            if not a <= index < b and not self.add(total, a, b, sign, base[1]):
+        start = self.partner[first - 1]
+        words = [item[1] for item in self.items[start + 1:first - 1]]
+        row = None
+        if len(words) > 6 and words[-6:-3] == ["(", "*", ")"] and words[-3] == "[":
+            row, words = number(words[-2]), words[:-6] + ["*"]
+        if words[-1:] != ["*"] or "*" in words[:-1]:
+            return None
+        width = " ".join(words[:-1])
+        structure = re.fullmatch(r"struct \w+", width)
+        if not structure and any(word not in SCALAR_WORDS for word in words[:-1]):
+            return None
+        if self.items[start - 1][1] == "*" and row is None:
+            return (start - 1, last, total, width) if self.unary(start - 1) else None
+        if structure or self.items[start - 1][1] != "(" or self.partner.get(start - 1) != last:
+            return None
+        whole, place = Sum(), last + 1
+        whole.constant, whole.parts, size = total.constant, list(total.parts), scalar(width).size
+        for step in ([row * size, size] if row else [size]):
+            if place >= len(self.items) or self.items[place][1] != "[" or \
+                    not self.add(whole, place + 1, self.partner[place], 1, step):
                 return None
-        name_, _, integer, address = base
-        if pointer == address:
-            return None
+            place = self.partner[place] + 1
+        if self.items[start - 2][1] == "&" and self.unary(start - 2):
+            return start - 2, place, whole, None
+        return start - 1, place, whole, width
+
+    def finished(self, first, last, located, offset):
+        """The use for a located address, read through a cast when there is one."""
+        total, _, integer, _ = located
         total.constant += offset
-        width, start, end = None, self.items[begin][2], self.items[stop - 1][3]
-        if begin > 0 and self.items[begin - 1][1] == "(" and self.partner.get(begin - 1) == stop:
-            head = self.text[:self.items[begin - 1][2]]
-            cast = re.search(r"\*\s*" + CAST + r"$", head)
-            if cast:
-                before = head[:cast.start()].rstrip()
-                if not re.search(r"[\w)\]]$", before) or re.search(r"\b(?:return|case)$", before) or \
-                        re.search(r"\(\s*(?:unsigned |signed )?(?:char|short|int|long)\s*\)$", before):
-                    return cast.start(), self.items[stop][3], table, kind, total, cast["type"], False
-        return start, end, table, kind, total, width, integer
+        cast = self.cast_at(first)
+        if cast and cast[1] and len(split_terms(self.items, self.partner, first, last)) == 1:
+            first = cast[2]     # the sum itself; the cast belongs to whatever reads it
+        read = self.read_through(first, last, total)
+        if read:
+            return read + (False,)
+        return first, last, total, None, integer
+
+    def indexed(self, index, name, place):
+        """(&NAME)[i] and NAME[i], and a NAME[i] through a pointer."""
+        _, _, offset, pointer = place
+        size, array = self.elements[name]
+        first, after = index, index + 1
+        if self.items[index - 1][1] == "&" and self.items[index - 2][1] == "(" and self.partner.get(index - 2) == index + 1:
+            first, after = index - 2, index + 2
+        elif self.pointed.get(name):
+            size = scalar(self.pointed[name]).size
+        elif not array:
+            return None
+        if pointer != (name in self.pointed and first == index) or after >= len(self.items) or self.items[after][1] != "[":
+            return None
+        total, last = Sum(), self.partner[after] + 1
+        if not self.add(total, after + 1, last - 1, 1, size):
+            return None
+        width = re.search(r"(?m)^extern\s+([\w ]+?)\s*\**\s*\b%s\b" % name, self.text)[1]
+        if self.items[first - 1][1] == "&" and self.unary(first - 1):
+            if pointer:
+                total.constant += offset
+                return first - 1, last, total, None, False
+            begin, stop = self.reach(first - 1, last)
+            wide = self.widest(begin, stop, index) or (first - 1, last, (total, size, False, True))
+            return self.finished(*wide, offset)
+        total.constant += offset
+        return first, last, total, width, False
+
+    def fixed(self, index, name, place):
+        """A plain global that is one member of a record at a known place: DAT_0069def4 is engines[0].weight."""
+        _, _, offset, pointer = place
+        after = self.items[index + 1][1] if index + 1 < len(self.items) else ""
+        address = self.items[index - 1][1] == "&" and self.unary(index - 1)
+        if pointer or name not in self.plain or after in ("[", "(") or address:
+            return None
+        total = Sum()
+        total.constant = offset
+        return index, index + 1, total, self.plain[name], False
+
+    def summed(self, index, place):
+        """A sum of terms holding the table address, dereferenced through a cast or used as an address."""
+        _, _, offset, pointer = place
+        found = self.widest(*self.reach(index, index + 1), index)
+        if found is None or pointer == found[2][3]:
+            return None
+        return self.finished(*found, offset)
 
 
 # --------------------------------------------------------------------------
@@ -419,6 +529,8 @@ class Finder:
 # --------------------------------------------------------------------------
 
 def index_text(text, shift):
+    if text.startswith("-") and shift > 0:
+        return "%d - %s" % (shift, text[1:])
     if not shift:
         return text
     if re.search(r"[-+*/%<>?]", text) and not re.fullmatch(r"[\w.]+(?:\[[^\]]*\])*", text):
@@ -426,12 +538,32 @@ def index_text(text, shift):
     return "%s %s %d" % (text, "+" if shift > 0 else "-", abs(shift))
 
 
-def walk(kind, constant, parts, width):
-    """[(path, type)] that a byte offset means inside a type. parts: [(index text, multiplier)]."""
+def multiples(parts, step, count):
+    """Parts that all step over whole records, joined into one index: j * 96 + i * 6 is [j * 16 + i] for records of 6.
+
+    A factor that does not fit in the array is the size of some other record, so it is refused.
+    """
+    whole = [part for part in parts if part[1] % step == 0]
+    if not any(part[1] > step for part in whole) or max(part[1] for part in whole) // step >= max(count, 1) or any(text.startswith("-") for text, _ in whole):
+        return None
+    texts = []
+    for text, factor in whole:
+        simple = re.fullmatch(r"[\w.]+(?:\[[^\]]*\])*(?:\([^()]*\))?", text)
+        texts.append(text if factor == step else "%s * %d" % (text if simple else "(" + text + ")", factor // step))
+    return " + ".join(texts), step
+
+
+def walk(kind, constant, parts, near=2, joins=False):
+    """[(path, type)] that a byte offset means inside a type. parts: [(index text, multiplier)].
+
+    near: how many steps of an index the constant may lie below a member, as it does in work[j - 1].
+    joins: whether two parts may make up one index, as in work[i * 3 + j].
+    """
     if kind.kind == "array":
         step = kind.of.size
-        mine = [part for part in parts if part[1] == step]
-        rest = [part for part in parts if part[1] != step]
+        joined = multiples(parts, step, kind.count) if joins else None
+        mine = [joined] if joined else [part for part in parts if part[1] == step]
+        rest = [part for part in parts if part[1] % step] if joined else [part for part in parts if part[1] != step]
         if not mine and not parts and constant < 0:
             return []
         found = []
@@ -444,7 +576,9 @@ def walk(kind, constant, parts, width):
                 left = constant - shift * step
                 if chosen is None and not 0 <= shift < max(kind.count, 1):
                     continue
-                for path, last in walk(kind.of, left, others, width):
+                if chosen and not joined and shift > 4 and kind.of.kind == "scalar":
+                    continue    # more likely a later member with an index that starts high
+                for path, last in walk(kind.of, left, others, near, joins):
                     text = index_text(chosen[0], shift) if chosen else str(shift)
                     found.append(("[%s]%s" % (text, path), last))
             if found:
@@ -454,8 +588,8 @@ def walk(kind, constant, parts, width):
         found = []
         for offset, name, member in kind.members:
             reach = max((part[1] for part in parts), default=0)
-            if offset - 2 * reach <= constant < offset + member.size:
-                for path, last in walk(member, constant - offset, parts, width):
+            if offset - near * reach <= constant < offset + member.size:
+                for path, last in walk(member, constant - offset, parts, near, joins):
                     found.append(("." + name + path, last))
         return found
     if parts or constant:
@@ -477,16 +611,23 @@ class Rewriter:
         root = Type("array", "", 0, of=kind.of, count=1 << 20) if kind.kind == "pointer" else kind
         if width is None:
             return self.address(table, root, total)
-        size = SIZES[plain(width).split()[-1]] if not width.startswith("struct") else None
-        return [(table + path, last) for path, last in walk(root, total.constant, total.parts, size)
-                if last.size == size and last.kind == "scalar"]
+        if width.startswith("struct"):
+            return []
+        size = SIZES[plain(width).split()[-1]]
+        for near, joins in ((2, False), (8, False), (2, True)):
+            found = [(table + path, last) for path, last in walk(root, total.constant, total.parts, near, joins)
+                     if last.kind == "scalar"]
+            for fits in (lambda last: last.size == size, lambda last: last.size > size and last.name not in ("float", "double")):
+                if any(fits(last) for _, last in found):
+                    return [item for item in found if fits(item[1])]
+        return []
 
     def address(self, table, root, total):
         """Members, or whole arrays and structures, that start at an address."""
         found = []
 
         def visit(kind, constant, parts, path):
-            if not parts and constant == 0 and (path or kind.kind == "struct"):
+            if not parts and constant == 0:
                 found.append((path, kind))
             if kind.kind == "array":
                 step = kind.of.size
@@ -518,6 +659,11 @@ class Rewriter:
                 continue
             before, after = text[:start].rstrip(), text[end:].lstrip()
             stored = bool(re.match(r"(?:=(?!=)|\+\+|--|[-+*/&|^]=)", after)) or bool(re.search(r"(?:\+\+|--)$", before))
+            if SIZES[plain(width).split()[-1]] < kind.size:
+                # Reading the low part of a member gives the same code as a cast of the whole member.
+                part = "*(%s *)&%s" % (plain(width), expression)
+                options += [(start, end, new) for new in ([part] if stored else [expression, "(%s)%s" % (plain(width), expression), part])]
+                continue
             cast = re.search(r"\(\s*((?:unsigned |signed )?(?:char|short|int))\s*\)$", before)
             if plain(kind.name) == plain(width) or stored:
                 if cast and plain(cast[1]) == plain(kind.name) and not stored:
@@ -527,6 +673,11 @@ class Rewriter:
                 if cast and plain(cast[1]) == plain(kind.name):
                     options.append((cast.start(), end, expression))
                 options += [(start, end, expression), (start, end, "(%s)%s" % (plain(width), expression))]
+        # The row plus the last index: the same place, with the operands taken in the other order.
+        for first, last, new in options[:1]:
+            row = re.fullmatch(r"(.*\.\w+(?:\[.*\])?)\[((?:[^][]|\[[^][]*\])*[A-Za-z_](?:[^][]|\[[^][]*\])*)\]", new)
+            if row and new[0] not in "(*&":
+                options = options + [(first, last, "*(%s + %s)" % row.groups())]
         return options
 
 
@@ -627,7 +778,7 @@ def statement_groups(headers, text, first_start, first_end, tables):
     found = []
     for start, end in spans:
         versions = []
-        for choice in range(3):
+        for choice in (0, 1, 2, -1):
             current, stop, skipped = text, end, set()
             for _ in range(40):
                 inside = [use for use in Finder(headers, current, tables).uses()
@@ -640,7 +791,7 @@ def statement_groups(headers, text, first_start, first_end, tables):
                 if not options:
                     skipped.add((inner[0], inner[1]))
                     continue
-                first, last, new = options[min(choice, len(options) - 1)]
+                first, last, new = options[max(min(choice, len(options) - 1), -1)]
                 current = current[:first] + new + current[last:]
                 stop += len(new) - (last - first)
             change = (current, stop)

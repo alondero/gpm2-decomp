@@ -12,7 +12,6 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern char season_tracks[];
 extern short race_index;
-extern char DAT_006ac440[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -100,8 +99,8 @@ void draw_race_announcement_page(void)
     r = 0x56;
     LoadStringA(app_instance, 0x1c12, (int)text_buffer, 0xff);
     the_text = (int)text_buffer;
-    draw_two_colour_text(the_text, (int)DAT_006ac440, 0xdc, 0xb, 0x24, r, 0);
-    strcpy((int)last_grand_prix, (int)DAT_006ac440);
+    draw_two_colour_text(the_text, (int)current_track.name, 0xdc, 0xb, 0x24, r, 0);
+    strcpy((int)last_grand_prix, (int)current_track.name);
     r += 0x12;
     LoadStringA(app_instance, 0x1c13, (int)text_buffer, 0xff);
     text_b = (int)text_buffer;

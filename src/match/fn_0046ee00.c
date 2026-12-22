@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern int unused_0;
-extern unsigned char DAT_0069f978;
+extern int unused_1;
 int send_setup_known(int team, int seat);
 
 void clear_car_report(int team, int seat)

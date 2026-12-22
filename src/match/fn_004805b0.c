@@ -15,7 +15,6 @@ extern int network_mode;
 extern int current_music;
 extern int restart_sound;
 extern short race_screen;
-extern unsigned int DAT_00638ba8;
 extern short focus_car;
 extern char kept_car_x;
 extern char kept_car_y;
@@ -84,9 +83,9 @@ void show_race_page(void)
         current_music = 0;
     }
     for (this_loop = 0; this_loop < 0x27; this_loop = this_loop + 1) {
-        (&kept_car_x)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + DAT_00638ba8);
-        (&kept_car_y)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 2 + DAT_00638ba8);
-        (&kept_car_heading)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 10 + DAT_00638ba8);
+        (&kept_car_x)[this_loop * 4] = cars[this_loop].x;
+        (&kept_car_y)[this_loop * 4] = cars[this_loop].y;
+        (&kept_car_heading)[this_loop * 4] = cars[this_loop].heading;
     }
     follow_music_options();
     open_page(draw_race_page, race_page_action, race_page_key);

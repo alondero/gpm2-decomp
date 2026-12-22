@@ -8,6 +8,15 @@
 #include "car.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern unsigned char session_type;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
@@ -23,33 +32,31 @@ int sprintf();
 
 void draw_car_details_panel(void)
 {
-    struct frame {
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int y;
-        int height;
-        int x;
-        int width;
-        char text [100];
-    } f;
+    char *slot1_2;
+    char *slot0_2;
+    int i;
+    int k;
+    char this_text[100];
+    char *slot2_3;
+    int this_height;
+    int the_width;
 
-    f.width = 0x6e;
-    f.height = 0x44;
-    f.x = (int)cars[shown_car].x + 0x14;
-    f.y = (int)cars[shown_car].y + 0x14;
-    if (f.x + f.width >= 0x27f) {
-        f.x = 0x27f - f.width;
+    the_width = 0x6e;
+    this_height = 0x44;
+    i = (int)cars[shown_car].x + 0x14;
+    k = (int)cars[shown_car].y + 0x14;
+    if (i + the_width >= 0x27f) {
+        i = 0x27f - the_width;
     }
-    if (f.y + f.height >= 0x19a) {
-        f.y = 0x19a - f.height;
+    if (k + this_height >= 0x19a) {
+        k = 0x19a - this_height;
     }
     if (session_type != 5) {
-        f.height = f.height - 0x10;
+        this_height = this_height - 0x10;
     }
-    shade_area(f.x, f.y, f.width, f.height, 0x700);
-    draw_bevel(f.x, f.y, f.x + f.width, f.y + f.height, 10, 10, 0);
-    f.x = f.x + 3;
+    shade_area(i, k, the_width, this_height, 0x700);
+    draw_bevel(i, k, i + the_width, k + this_height, 10, 10, 0);
+    i = i + 3;
     if (teams[cars[shown_car].team].control == 1) {
         text_colour = 0x19;
     }
@@ -62,31 +69,31 @@ void draw_car_details_panel(void)
     else {
         text_colour = 0xb;
     }
-    f.y = f.y + 3;
-    draw_text(driver_name((int)cars[shown_car].driver), f.x, f.y, 0);
-    f.y = f.y + 0x10;
+    k = k + 3;
+    draw_text(driver_name((int)cars[shown_car].driver), i, k, 0);
+    k = k + 0x10;
     draw_text(&team_names +
         (unsigned int)teams[cars[shown_car].team].name * 0x14,
-        f.x, f.y, 0);
+        i, k, 0);
     LoadStringA(app_instance, 0x25e6, &text_buffer, 0xff);
-    f.slot0 = &text_buffer;
-    sprintf(f.text, f.slot0, car_number(shown_car));
-    f.y = f.y + 0x10;
-    draw_text(f.text, f.x, f.y, 0);
+    slot0_2 = &text_buffer;
+    sprintf(this_text, slot0_2, car_number(shown_car));
+    k = k + 0x10;
+    draw_text(this_text, i, k, 0);
     if (session_type == 5) {
         if (((cars[shown_car].state == 0x84) ||
             (cars[shown_car].state == 0x85)) ||
             (cars[shown_car].state == 0x86)) {
             LoadStringA(app_instance, 0x3b99, &text_buffer, 0xff);
-            f.slot1 = &text_buffer;
-            sprintf(f.text, f.slot1);
+            slot1_2 = &text_buffer;
+            sprintf(this_text, slot1_2);
         }
         else {
             LoadStringA(app_instance, 0x25e7, &text_buffer, 0xff);
-            f.slot2 = &text_buffer;
-            sprintf(f.text, f.slot2, cars[shown_car].position + 1);
+            slot2_3 = &text_buffer;
+            sprintf(this_text, slot2_3, cars[shown_car].position + 1);
         }
-        f.y = f.y + 0x10;
-        draw_text(f.text, f.x, f.y, 0);
+        k = k + 0x10;
+        draw_text(this_text, i, k, 0);
     }
 }

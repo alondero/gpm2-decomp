@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00429910.
 
+#include "team.h"
 #include "staff.h"
 #include "driver.h"
 
@@ -10,13 +11,6 @@ extern int page_choice_1;
 extern int page_choice_3;
 extern char mechanic_names;
 extern char DAT_0069eb30;
-extern char DAT_0069eee4;
-extern char DAT_0069eee6;
-extern char DAT_0069eeea;
-extern char DAT_0069eeec;
-extern char DAT_0069eef0;
-extern char DAT_0069eef4;
-extern char DAT_0069eef5;
 extern char engineer_names;
 extern char designer_names;
 extern char commercial_manager_names;
@@ -37,30 +31,32 @@ int strcpy();
 
 void sign_contract(void)
 {
+    int the_other_driver;
+    struct {
+        unsigned char driver;
+        unsigned char local_b3;
+        unsigned char buffer_2[174];
+    } the_packet;
     struct {
         unsigned char team;
         unsigned char local_eb;
-        unsigned char buffer [52];
-        unsigned char local_b6 [2];
-        unsigned char driver;
-        unsigned char local_b3;
-        unsigned char buffer_2 [174];
-        int other_driver;
-    } frame;
+        unsigned char buffer[52];
+        unsigned char local_b6[2];
+    } this_packet;
 
     if (staff_kind == 8) {
-        frame.other_driver = put_driver_in_seat(page_choice_1, (int)player_team, page_choice_3,
+        the_other_driver = put_driver_in_seat(page_choice_1, (int)player_team, page_choice_3,
             atol(&page_text + 0x32), atoi(&page_text + 0x64),
             atol(&page_text + 0x96), atol(&page_text + 0xc8));
         if (network_mode != 0) {
-            memcpy(frame.buffer_2, &drivers[page_choice_1], 0xae);
-            frame.driver = (unsigned char)page_choice_1;
-            frame.local_b3 = 0;
-            send_packet(0x4b, 0, 0xfb, 0, &frame.driver, 0xb0);
-            if (frame.other_driver != -1) {
-                frame.driver = (unsigned char)frame.other_driver;
-                memcpy(frame.buffer_2, &drivers[frame.other_driver], 0xae);
-                send_packet(0x4b, 0, 0xfb, 0, &frame.driver, 0xb0);
+            memcpy(the_packet.buffer_2, &drivers[page_choice_1], 0xae);
+            the_packet.driver = (unsigned char)page_choice_1;
+            the_packet.local_b3 = 0;
+            send_packet(0x4b, 0, 0xfb, 0, &the_packet.driver, 0xb0);
+            if (the_other_driver != -1) {
+                the_packet.driver = (unsigned char)the_other_driver;
+                memcpy(the_packet.buffer_2, &drivers[the_other_driver], 0xae);
+                send_packet(0x4b, 0, 0xfb, 0, &the_packet.driver, 0xb0);
             }
             send_driver_teams();
         }
@@ -69,47 +65,47 @@ void sign_contract(void)
         load_team_drivers_page();
     }
     else {
-        *(long *)(&DAT_0069eee6 + (staff_kind - 4) * 0x34 + player_team * 0xe78) =
+        teams[player_team].contracts[staff_kind - 4].salary =
             atol(&page_text + 0x64);
-        (&DAT_0069eeea)[(staff_kind - 4) * 0x34 + player_team * 0xe78] =
+        teams[player_team].contracts[staff_kind - 4].races =
             (unsigned char)atoi(&page_text + 0x96);
-        *(long *)(&DAT_0069eeec + (staff_kind - 4) * 0x34 + player_team * 0xe78) =
+        teams[player_team].contracts[staff_kind - 4].race_bonus =
             atol(&page_text + 0xc8);
-        *(long *)(&DAT_0069eef0 + (staff_kind - 4) * 0x34 + player_team * 0xe78) =
+        teams[player_team].contracts[staff_kind - 4].championship_bonus =
             atol(&page_text + 0xfa);
-        (&DAT_0069eee4)[(staff_kind - 4) * 0x34 + player_team * 0xe78] = (unsigned char)page_choice_1;
-        (&DAT_0069eef4)[(staff_kind - 4) * 0x34 + player_team * 0xe78] = contract_role;
+        teams[player_team].contracts[staff_kind - 4].person = (unsigned char)page_choice_1;
+        teams[player_team].contracts[staff_kind - 4].field_10 = contract_role;
         switch(staff_kind) {
         case 4:
-            (&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78] =
+            teams[player_team].contracts[staff_kind - 4].ability =
                 designers[page_choice_1].ability;
             strcpy((char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
                 &designer_names + page_choice_1 * 0x14);
             break;
         case 5:
-            (&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78] =
+            teams[player_team].contracts[staff_kind - 4].ability =
                 engineers[page_choice_1].ability;
             strcpy((char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
                 &engineer_names + page_choice_1 * 0x14);
             break;
         case 6:
-            (&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78] =
+            teams[player_team].contracts[staff_kind - 4].ability =
                 mechanics[page_choice_1].ability;
             strcpy((char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
                 &mechanic_names + page_choice_1 * 0x14);
             break;
         case 7:
-            (&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78] =
+            teams[player_team].contracts[staff_kind - 4].ability =
                 commercial_managers[page_choice_1].ability;
             strcpy((char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
                 &commercial_manager_names + page_choice_1 * 0x14);
             break;
         }
         if (network_mode != 0) {
-            memcpy(frame.buffer, (char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3b4), 0x34);
-            frame.team = (unsigned char)player_team;
-            frame.local_eb = staff_kind - 4;
-            send_packet(0x48, 0, 0xfb, 0, &frame.team, 0x36);
+            memcpy(this_packet.buffer, (char *)(player_team * 0xe78 + (staff_kind - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3b4), 0x34);
+            this_packet.team = (unsigned char)player_team;
+            this_packet.local_eb = staff_kind - 4;
+            send_packet(0x48, 0, 0xfb, 0, &this_packet.team, 0x36);
         }
         letter_staff_kind = (int)staff_kind;
         page_choice_1 = (int)player_team;

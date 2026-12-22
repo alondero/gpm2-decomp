@@ -60,7 +60,7 @@ void draw_test_results_summary(int redraw)
     c = c + 0x12;
     text_colour = 0xb;
     for (row_8 = 0; row_8 < teams[player_team].test_count; row_8 = row_8 + 1) {
-        the_record = (int)(&DAT_0069eb30 + (player_team * 0xe78 | 0) + row_8 * 0x34 + 0xbc6);
+        the_record = (int)(&DAT_0069eb30 + (player_team * 0xe78) + row_8 * 0x34 + 0xbc6);
         draw_number(row_8 + 1, left_x_2, c, 0);
         draw_text(driver_name((int)*(short *)the_record), right_x_8, c, 0);
         if ((*(unsigned short *)(the_record + 0x2a) == 0) || (*(short *)(the_record + 0x12) == 9999)) {

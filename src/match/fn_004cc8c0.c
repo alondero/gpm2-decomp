@@ -35,8 +35,10 @@ void fill_empty_seats(int team, int other_team)
     int the_format_string;
     int this_name_string;
     int row_2;
-    int count_7;
-    int the_values[6];
+    struct {
+        int count_7;
+        int the_values[6];
+    } packet_a;
     unsigned char *record_8;
     int compound_9;
     int session_n;
@@ -46,8 +48,8 @@ void fill_empty_seats(int team, int other_team)
     int slot_9;
 
     for (row_2 = team; row_2 <= other_team; row_2 = row_2 + 1) {
-        count_7 = 0;
-        out_2 = the_values;
+        packet_a.count_7 = 0;
+        out_2 = packet_a.the_values;
         if (teams[row_2].control != 2) {
             for (session_n = 0; session_n < 3; session_n = session_n + 1) {
                 if ((find_driver(row_2, session_n) == 0) &&
@@ -99,13 +101,13 @@ void fill_empty_seats(int team, int other_team)
                         out_2 = out_2 + 1;
                         *out_2 = slot_9;
                         out_2 = out_2 + 1;
-                        count_7 = count_7 + 1;
+                        packet_a.count_7 = packet_a.count_7 + 1;
                     }
                 }
             }
             if ((network_mode != 0) && (network_player == 0)) {
                 if ((row_2 >= 0) && ((network_players + 0) > row_2)) {
-                    send_packet(0x55, 0, row_2, 0, &count_7, 0x1c);
+                    send_packet(0x55, 0, row_2, 0, &packet_a.count_7, 0x1c);
                 }
             }
         outer_bottom:

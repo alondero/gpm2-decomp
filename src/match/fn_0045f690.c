@@ -1,8 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045f690.
 
-extern int unused_0;
-extern int unused_1;
 extern char draw_internals_page[];
 extern char draw_externals_page[];
 extern int network_mode;
@@ -30,23 +28,23 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void copy_plans_panel_action(void)
 {
+    int title_8;
+    int count_9;
+    int control_a;
+    int text_5;
     int local_9;
     int title_9;
-    int title_7;
-    int control_a;
-    int local_13;
-    int title_8;
-    int text_4;
-    int text_3;
-    int text_5;
     int local_14;
-    int text;
-    int title;
-    int count_9;
-    int the_text;
-    int the_title;
+    int text_3;
+    int title_7;
+    int local_13;
     int this_team;
+    int the_title;
+    int text_4;
+    int the_text;
     int c;
+    int title;
+    int text;
 
     control_a = panel_control;
     local_13 = page_choice_2;

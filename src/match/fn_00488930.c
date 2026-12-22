@@ -5,6 +5,7 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "result.h"
 #include "course.h"
 #include "transport.h"
 #include "track.h"
@@ -33,7 +34,6 @@ extern unsigned char track_path_y;
 extern unsigned short cars_on_track;
 extern unsigned int time_per_point;
 extern unsigned short pit_time_count;
-extern unsigned short DAT_006b1cb2;
 extern unsigned short unread_race_number_2;
 extern unsigned short unread_race_number_3;
 extern unsigned short lap_record_broken;
@@ -186,7 +186,7 @@ void place_cars(int keep_qualifying)
         memset((void *)((int)cars[this_row].told_beaten_by), 0, 0x4e);
     }
     for (this_row = 0; (int)this_row < 0x1e; this_row = this_row + 1) {
-        (&DAT_006b1cb2)[this_row * 0xd] = 0;
+        qualifying_times[this_row].qualified = 0;
     }
     load_page_picture("racepan.pcx", 0, 0, 0x280, 0x1cc, 0x14);
     start_line_width = track_points / 0xdc / 2;

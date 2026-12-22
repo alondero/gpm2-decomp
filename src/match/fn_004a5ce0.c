@@ -7,10 +7,9 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "window.h"
 #include "transport.h"
 
-extern unsigned char DAT_006515b0;
-extern unsigned char DAT_006515bc;
 extern unsigned int page_choice_1;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -55,8 +54,8 @@ void draw_transport_row(int driver, int redraw)
         this_maximum = 4;
     }
     else {
-        value_4 = (unsigned int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62);
-        this_maximum = (int)*(short *)(&DAT_006515bc + driver * 2 + page_choice_1 * 0x62);
+        value_4 = (unsigned int)team_transport[page_choice_1].taken[driver];
+        this_maximum = (int)team_transport[page_choice_1].available[driver];
     }
     draw_bar(e, f, 100, 0x10, value_4, this_maximum, 4);
     text_colour = 0xb;
@@ -68,7 +67,7 @@ void draw_transport_row(int driver, int redraw)
     }
     else if (driver < 5) {
         sprintf(this_text, "%d",
-            (int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62));
+            (int)team_transport[page_choice_1].taken[driver]);
         x_3 = redraw_text(this_text, e + 0x9b, f, 0x28, 0);
         text_colour = 100;
         LoadStringA(app_instance, 0x1c1b, &text_buffer, 0xff);
@@ -76,26 +75,26 @@ void draw_transport_row(int driver, int redraw)
         x_3 = redraw_text(ptr_3c_2, x_3, f, 0x28, 0);
         text_colour = 0xb;
         sprintf(this_text, "%d",
-            (int)*(short *)(&DAT_006515bc + driver * 2 + page_choice_1 * 0x62));
+            (int)team_transport[page_choice_1].available[driver]);
         redraw_text(this_text, x_3, f, 0x28, 0);
     }
     else if (driver == 5) {
-        sprintf(this_text, "%d %%", (int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62));
+        sprintf(this_text, "%d %%", (int)team_transport[page_choice_1].taken[driver]);
         redraw_text(this_text, e + 0x9b, f, 0x28, 0);
     }
     if (driver < 4) {
         redraw_money("",
-            (int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62) *
+            (int)team_transport[page_choice_1].taken[driver] *
             team_transport[page_choice_1].person_cost, e + 0xd7, f, 0x3c, 0);
     }
     else if (driver == 4) {
         redraw_money("",
-            (int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62) *
+            (int)team_transport[page_choice_1].taken[driver] *
             team_transport[page_choice_1].car_cost, e + 0xd7, f, 0x3c, 0);
     }
     else if (driver == 5) {
         redraw_money("",
-            (int)*(short *)(&DAT_006515b0 + driver * 2 + page_choice_1 * 0x62) *
+            (int)team_transport[page_choice_1].taken[driver] *
             team_transport[page_choice_1].parts_cost, e + 0xd7, f, 0x3c, 0);
     }
     else if (driver == 6) {

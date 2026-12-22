@@ -153,7 +153,7 @@ void draw_personnel_summary_page(void)
             break;
         case 2:
             local_2 = find_designer(page_choice_1);
-            strcpy(trimmed_3, &designer_names + (char)designers[local_2].id * 0x14);
+            strcpy(trimmed_3, &designer_names + designers[local_2].id * 0x14);
             if (0 < designers[local_2].contract_left) {
                 local_2 = (unsigned int)teams[page_choice_1].contracts[0].person;
                 if (local_2 == 0x21) {
@@ -165,7 +165,7 @@ void draw_personnel_summary_page(void)
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x3c6);
                 }
                 else {
-                    strcpy(trimmed_2, &designer_names + (char)designers[local_2].id * 0x14);
+                    strcpy(trimmed_2, &designer_names + designers[local_2].id * 0x14);
                 }
             }
             else {
@@ -176,7 +176,7 @@ void draw_personnel_summary_page(void)
             break;
         case 3:
             local_2 = find_engineer(page_choice_1);
-            strcpy(trimmed_3, &engineer_names + (char)engineers[local_2].id * 0x14);
+            strcpy(trimmed_3, &engineer_names + engineers[local_2].id * 0x14);
             if (0 < engineers[local_2].contract_left) {
                 local_2 = (unsigned int)teams[page_choice_1].contracts[1].person;
                 if (local_2 == 0x21) {
@@ -188,7 +188,7 @@ void draw_personnel_summary_page(void)
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x3fa);
                 }
                 else {
-                    strcpy(trimmed_2, &engineer_names + (char)engineers[local_2].id * 0x14);
+                    strcpy(trimmed_2, &engineer_names + engineers[local_2].id * 0x14);
                 }
             }
             else {
@@ -199,7 +199,7 @@ void draw_personnel_summary_page(void)
             break;
         case 4:
             local_2 = find_mechanic(page_choice_1);
-            strcpy(trimmed_3, &mechanic_names + (char)designers[local_2].id * 0x14);
+            strcpy(trimmed_3, &mechanic_names + designers[local_2].id * 0x14);
             if (0 < mechanics[local_2].contract_left) {
                 local_2 = (unsigned int)teams[page_choice_1].contracts[2].person;
                 if (local_2 == 0x21) {
@@ -211,7 +211,7 @@ void draw_personnel_summary_page(void)
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x42e);
                 }
                 else {
-                    strcpy(trimmed_2, &mechanic_names + (char)mechanics[local_2].id * 0x14);
+                    strcpy(trimmed_2, &mechanic_names + mechanics[local_2].id * 0x14);
                 }
             }
             else {
@@ -222,7 +222,7 @@ void draw_personnel_summary_page(void)
             break;
         case 5:
             local_2 = find_commercial_manager(page_choice_1);
-            strcpy(trimmed_3, &commercial_manager_names + (char)designers[local_2].id * 0x14);
+            strcpy(trimmed_3, &commercial_manager_names + designers[local_2].id * 0x14);
             if (0 < commercial_managers[local_2].contract_left) {
                 local_2 = (unsigned int)teams[page_choice_1].contracts[3].person;
                 if (local_2 == 0x21) {
@@ -234,7 +234,7 @@ void draw_personnel_summary_page(void)
                     strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x462);
                 }
                 else {
-                    strcpy(trimmed_2, &commercial_manager_names + (char)commercial_managers[local_2].id * 0x14);
+                    strcpy(trimmed_2, &commercial_manager_names + commercial_managers[local_2].id * 0x14);
                 }
             }
             else {

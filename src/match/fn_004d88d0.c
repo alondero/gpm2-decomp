@@ -1,11 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d88d0.
 
-extern char DAT_005beb92[];
-extern char DAT_005beb96[];
-extern char DAT_005beb9a[];
-extern char DAT_005beb9e[];
-extern char DAT_005beba2[];
+#include "mail.h"
+
 extern int page_choice_3;
 extern char text_buffer[];
 extern int app_instance;
@@ -36,7 +33,7 @@ void draw_number_letter(int team)
     draw_text(text_3, 0x78, y, 0);
     LoadStringA(app_instance, 0xa0d, (int)text_buffer, 0xff);
     format_2 = (int)text_buffer;
-    sprintf((int)text, format_2, *(int *)(DAT_005beb92 + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9a + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9e + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beba2 + team * 0xb7c + page_choice_3 * 0x2a));
+    sprintf((int)text, format_2, mail[team][page_choice_3].values[0], mail[team][page_choice_3].values[1], mail[team][page_choice_3].values[2], mail[team][page_choice_3].values[3], mail[team][page_choice_3].values[4]);
     y += 0x14;
     draw_text((int)text, 0x78, y, 0);
 }

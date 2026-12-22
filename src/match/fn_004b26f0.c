@@ -13,59 +13,57 @@ int _unlink();
 
 unsigned int compress_file(LPCSTR name, LPCSTR other_name)
 {
-    struct frame {
-        HFILE input;
-        UINT read_count;
-        CHAR end_marker[4];
-        UINT write_count;
-        unsigned int compressed_size;
-        int failed;
-        unsigned short size_word[2];
-        CHAR start_marker[4];
-        HFILE output;
-    } f;
+    unsigned short size_word_2[2];
+    unsigned int compressed_size_2;
+    HFILE the_input;
+    int this_failed;
+    HFILE output_2;
+    UINT the_read_count;
+    UINT the_write_count;
+    CHAR the_end_marker[4];
+    CHAR this_start_marker[4];
 
-    f.end_marker[0] = 'Z';
-    f.start_marker[0] = 'X';
-    f.failed = 0;
-    f.input = _lopen(name, 0x10);
-    f.output = _lcreat(other_name, 0);
-    if ((f.input == -1) || (f.output == -1)) {
-        _lclose(f.output);
-        _lclose(f.input);
+    the_end_marker[0] = 'Z';
+    this_start_marker[0] = 'X';
+    this_failed = 0;
+    the_input = _lopen(name, 0x10);
+    output_2 = _lcreat(other_name, 0);
+    if ((the_input == -1) || (output_2 == -1)) {
+        _lclose(output_2);
+        _lclose(the_input);
         return 0;
     }
-    f.read_count = 0;
+    the_read_count = 0;
     do {
-        f.read_count = _lread(f.input, &file_input_buffer, 50000);
-        f.compressed_size = compress_block();
-        if (50000 < f.compressed_size) {
-            f.compressed_size = 50000;
+        the_read_count = _lread(the_input, &file_input_buffer, 50000);
+        compressed_size_2 = compress_block();
+        if (50000 < compressed_size_2) {
+            compressed_size_2 = 50000;
         }
-        f.write_count = _lwrite(f.output, f.start_marker, 1);
-        if ((f.write_count == 0xffffffff) || (f.write_count == 0)) {
-            f.failed = 1;
+        the_write_count = _lwrite(output_2, this_start_marker, 1);
+        if ((the_write_count == 0xffffffff) || (the_write_count == 0)) {
+            this_failed = 1;
         }
         else {
-            f.size_word[0] = (unsigned short)f.compressed_size;
-            f.write_count = _lwrite(f.output, (LPCCH)f.size_word, 2);
-            if ((f.write_count == 0xffffffff) || (f.write_count == 0)) {
-                f.failed = 1;
+            size_word_2[0] = (unsigned short)compressed_size_2;
+            the_write_count = _lwrite(output_2, (LPCCH)size_word_2, 2);
+            if ((the_write_count == 0xffffffff) || (the_write_count == 0)) {
+                this_failed = 1;
             }
             else {
-                f.write_count = _lwrite(f.output, &file_output_buffer, f.compressed_size);
-                if ((f.write_count == 0xffffffff) || (f.write_count == 0)) {
-                    f.failed = 1;
+                the_write_count = _lwrite(output_2, &file_output_buffer, compressed_size_2);
+                if ((the_write_count == 0xffffffff) || (the_write_count == 0)) {
+                    this_failed = 1;
                 }
             }
         }
-    } while ((f.read_count == 50000) && (f.failed == 0));
-    if (f.failed == 0) {
-        _lwrite(f.output, f.end_marker, 1);
+    } while ((the_read_count == 50000) && (this_failed == 0));
+    if (this_failed == 0) {
+        _lwrite(output_2, the_end_marker, 1);
     }
-    _lclose(f.output);
-    _lclose(f.input);
-    if (f.failed != 0) {
+    _lclose(output_2);
+    _lclose(the_input);
+    if (this_failed != 0) {
         _unlink(other_name);
         return 0;
     }

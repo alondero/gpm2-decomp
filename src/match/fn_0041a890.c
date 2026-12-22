@@ -9,7 +9,7 @@ int count_absent_drivers(void)
     int result;
 
     for (driver = 0, result = 0; driver < 0x4e; driver = driver + 1) {
-        if ((char)drivers[driver].absence_races != 0) {
+        if (drivers[driver].absence_races != 0) {
             result = result + 1;
         }
     }

@@ -3,8 +3,6 @@
 
 #include "car.h"
 
-extern unsigned int DAT_00638ba8;
-
 void compare_lap_zones(unsigned int faster, int car)
 {
     int this_aiStack_2c[5];
@@ -29,11 +27,11 @@ void compare_lap_zones(unsigned int faster, int car)
             (0 < cars[car].lap_speed[this_sample])) {
             local_1 = cars[car].best_zone[this_sample];
             this_aiStack_7c[local_1] =
-                this_aiStack_7c[local_1] + (int)*(unsigned char *)((char *)(car * 0x606 + DAT_00638ba8 + 0x19a) + this_sample);
+                this_aiStack_7c[local_1] + (int)*(unsigned char *)((char *)((int)cars[car].best_speed) + this_sample);
             aiStack_5[local_1] = aiStack_5[local_1] + 1;
             local_1 = cars[car].lap_zone[this_sample];
             aiStack_68[local_1] =
-                aiStack_68[local_1] + (int)*(unsigned char *)((char *)(car * 0x606 + DAT_00638ba8 + 0x82) + this_sample);
+                aiStack_68[local_1] + (int)*(unsigned char *)((char *)((int)cars[car].lap_speed) + this_sample);
             aiStack_40[local_1] = aiStack_40[local_1] + 1;
         }
     }

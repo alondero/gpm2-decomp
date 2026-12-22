@@ -26,7 +26,7 @@ void start_staff_contract(int team, int role, int person)
         designers[person].contract_length = (unsigned int)designers[person].contract_left;
         designers[person].team = (unsigned char)team;
         designers[person].seasons_without_team = 0;
-        strcpy(&designer_names + (char)designers[person].id * 0x14, iVar1 + 0x12);
+        strcpy(&designer_names + designers[person].id * 0x14, iVar1 + 0x12);
         break;
     case 5:
         engineers[person].last_team = engineers[person].team;
@@ -37,7 +37,7 @@ void start_staff_contract(int team, int role, int person)
         engineers[person].contract_length = (unsigned int)engineers[person].contract_left;
         engineers[person].team = (unsigned char)team;
         engineers[person].seasons_without_team = 0;
-        strcpy(&engineer_names + (char)engineers[person].id * 0x14, iVar1 + 0x12);
+        strcpy(&engineer_names + engineers[person].id * 0x14, iVar1 + 0x12);
         break;
     case 6:
         mechanics[person].last_team = mechanics[person].team;
@@ -48,7 +48,7 @@ void start_staff_contract(int team, int role, int person)
         mechanics[person].contract_length = (unsigned int)mechanics[person].contract_left;
         mechanics[person].team = (unsigned char)team;
         mechanics[person].seasons_without_team = 0;
-        strcpy(&mechanic_names + (char)mechanics[person].id * 0x14, iVar1 + 0x12);
+        strcpy(&mechanic_names + mechanics[person].id * 0x14, iVar1 + 0x12);
         break;
     case 7:
         commercial_managers[person].last_team = commercial_managers[person].team;
@@ -60,7 +60,7 @@ void start_staff_contract(int team, int role, int person)
         commercial_managers[person].contract_length = (unsigned int)commercial_managers[person].contract_left;
         commercial_managers[person].team = (unsigned char)team;
         commercial_managers[person].seasons_without_team = 0;
-        strcpy(&commercial_manager_names + (char)commercial_managers[person].id * 0x14, iVar1 + 0x12);
+        strcpy(&commercial_manager_names + commercial_managers[person].id * 0x14, iVar1 + 0x12);
         break;
     }
 }

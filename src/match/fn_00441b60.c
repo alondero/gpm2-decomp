@@ -4,7 +4,6 @@
 #include "engine.h"
 #include "staff.h"
 
-extern int unused_0;
 extern char chosen_value[];
 extern int page_choice_2;
 extern int page_choice_3;

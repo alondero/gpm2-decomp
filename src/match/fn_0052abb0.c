@@ -21,192 +21,200 @@ struct block_12 { char bytes[12]; };
 
 void draw_lap_times_page(void)
 {
-#pragma pack(push, 1)
+    int format_2;
+    int text_h;
+    int text_8;
+    int text_g;
+    int text_7;
+    int format_a;
+    int local_6;
+    int local_5;
+    int local_4;
+    int car_n;
+    int the_count;
+    int k;
+    char text_3[8];
+    int j;
+    int local_2;
+    int local_80;
+    int local_7c;
+    int local_1;
+    int local_18;
+    int local_70;
+    int count_l;
+    char text[8];
     struct {
-        int format;
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int format_2;
-        int local_a8;
-        int local_a4;
-        int local_a0;
-        int car;
-        int count;
-        int i;
-        char text_5[8];
-        int y;
-        int local_84;
-        int local_80;
-        int local_7c;
-        int local_78;
-        int local_74;
-        int local_70;
-        int count_2;
-        char text_6[8];
         short local_60;
         short local_5e;
+    } record_m;
+    struct {
         short other_minutes;
         short other_seconds;
+    } record_l;
+    struct {
         short other_fraction;
         char local_56;
         char local_55;
-        int local_54;
+    } record_k;
+    int local_54;
+    struct {
         short local_50;
         short count_3;
+    } record_j;
+    struct {
         short count_4;
         short count_5;
+    } record_i;
+    struct {
         short local_48;
         char local_46;
         char local_45;
-        char text_7[52];
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    } record_9;
+    char text_j[52];
+    int local_9;
+    int local_13;
+    int local_8;
+    int local_12;
 
-    _f.local_10 = 0x32;
-    _f.local_c = 0xc8;
-    _f.local_8 = 0x15e;
-    _f.local_4 = 0x1f4;
-    _f.local_7c = 0x17;
-    _f.local_78 = 0x17;
-    _f.local_74 = 0x14;
-    _f.local_70 = 0x14;
-    _f.car = page_choice_1;
-    _f.local_54 = -1;
-    _f.local_80 = (int)(lap_times[_f.car]);
-    _f.local_50 = 0;
-    _f.count_3 = 0;
-    _f.count_4 = 0;
-    _f.count_5 = 0;
-    _f.local_48 = 0;
-    _f.local_46 = 0;
-    _f.local_45 = 0;
-    _f.local_60 = 0;
-    _f.local_5e = 0x270f;
-    _f.other_minutes = 0x270f;
-    _f.other_seconds = 0x270f;
-    _f.other_fraction = 0x270f;
-    _f.local_56 = 0;
-    _f.local_55 = 0;
+    local_9 = 0x32;
+    local_13 = 0xc8;
+    local_8 = 0x15e;
+    local_12 = 0x1f4;
+    local_7c = 0x17;
+    local_1 = 0x17;
+    local_18 = 0x14;
+    local_70 = 0x14;
+    car_n = page_choice_1;
+    local_54 = -1;
+    local_80 = (int)(lap_times[car_n]);
+    record_j.local_50 = 0;
+    record_j.count_3 = 0;
+    record_i.count_4 = 0;
+    record_i.count_5 = 0;
+    record_9.local_48 = 0;
+    record_9.local_46 = 0;
+    record_9.local_45 = 0;
+    record_m.local_60 = 0;
+    record_m.local_5e = 0x270f;
+    record_l.other_minutes = 0x270f;
+    record_l.other_seconds = 0x270f;
+    record_k.other_fraction = 0x270f;
+    record_k.local_56 = 0;
+    record_k.local_55 = 0;
     load_backdrop("dumgame.pcx", 0x104);
     draw_page_background(0x60);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x2766, (int)text_buffer, 0xff);
-    _f.format_2 = (int)text_buffer;
-    sprintf((int)_f.text_7, _f.format_2, driver_name(cars[_f.car].driver));
-    draw_text((int)_f.text_7, _f.local_10 - 0x12, 0x12, 4);
+    format_a = (int)text_buffer;
+    sprintf((int)text_j, format_a, driver_name(cars[car_n].driver));
+    draw_text((int)text_j, local_9 - 0x12, 0x12, 4);
     LoadStringA(app_instance, 0x2764, (int)text_buffer, 0xff);
-    _f.text_4 = (int)text_buffer;
-    strcpy((int)_f.text_5, _f.text_4);
+    text_7 = (int)text_buffer;
+    strcpy((int)text_3, text_7);
     LoadStringA(app_instance, 0x3b6f, (int)text_buffer, 0xff);
-    _f.text_3 = (int)text_buffer;
-    strcpy((int)_f.text_6, _f.text_3);
+    text_g = (int)text_buffer;
+    strcpy((int)text, text_g);
     text_colour = 0xdc;
-    for (_f.i = 0; _f.i < 4; _f.i++) {
+    for (k = 0; k < 4; k++) {
         LoadStringA(app_instance, 0x1b9c, (int)text_buffer, 0xff);
-        _f.text_2 = (int)text_buffer;
-        draw_text(_f.text_2, *(int *)((char *)&_f.local_10 + _f.i * 4) - 0x12, 0x28, 0);
+        text_8 = (int)text_buffer;
+        draw_text(text_8, *(int *)((char *)&local_9 + k * 4) - 0x12, 0x28, 0);
         LoadStringA(app_instance, 0x1b9b, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        draw_text(_f.text, *(int *)((char *)&_f.local_10 + _f.i * 4) + 0x19, 0x28, 0);
+        text_h = (int)text_buffer;
+        draw_text(text_h, *(int *)((char *)&local_9 + k * 4) + 0x19, 0x28, 0);
     }
-    for (_f.i = 0; cars[_f.car].lap > _f.i; _f.i++) {
-        if (*(unsigned char *)(_f.local_80 + 0xb) == 1 && time_is_faster(0, *(short *)(_f.local_80 + 4), *(short *)(_f.local_80 + 6), *(short *)(_f.local_80 + 8), 0, _f.other_minutes, _f.other_seconds, _f.other_fraction) != 0) {
-            _f.local_54 = _f.i;
-            *(struct block_12 *)&_f.local_60 = *(struct block_12 *)(_f.local_80);
+    for (k = 0; cars[car_n].lap > k; k++) {
+        if (*(unsigned char *)(local_80 + 0xb) == 1 && time_is_faster(0, *(short *)(local_80 + 4), *(short *)(local_80 + 6), *(short *)(local_80 + 8), 0, record_l.other_minutes, record_l.other_seconds, record_k.other_fraction) != 0) {
+            local_54 = k;
+            *(struct block_12 *)&record_m.local_60 = *(struct block_12 *)(local_80);
         }
-        _f.local_80 += 0xc;
+        local_80 += 0xc;
     }
-    _f.local_80 = (int)(&lap_times[_f.car][1]);
-    _f.count = 0;
-    _f.count_2 = _f.count;
-    _f.local_84 = *(int *)((char *)&_f.local_10 + _f.count * 4);
-    _f.y = 0x39;
-    for (_f.i = 1; cars[_f.car].lap > _f.i; _f.i++) {
-        if (_f.i != 0) {
-            if (_f.local_54 == _f.i) {
+    local_80 = (int)(&lap_times[car_n][1]);
+    the_count = 0;
+    count_l = the_count;
+    local_2 = *(int *)((char *)&local_9 + the_count * 4);
+    j = 0x39;
+    for (k = 1; cars[car_n].lap > k; k++) {
+        if (k != 0) {
+            if (local_54 == k) {
                 text_colour = 0xdc;
             }
             else {
                 text_colour = 0xb;
             }
-            sprintf((int)_f.text_7, "%d.", _f.i);
-            draw_text((int)_f.text_7, _f.local_84 - text_width((int)_f.text_7, 0), _f.y, 0);
+            sprintf((int)text_j, "%d.", k);
+            draw_text((int)text_j, local_2 - text_width((int)text_j, 0), j, 0);
             goto LAB_0052b0da;
-            _f.local_a4 = lap_times[_f.car][0].fraction + *(short *)(_f.local_80 + 8);
-            _f.local_a0 = lap_times[_f.car][0].seconds + *(short *)(_f.local_80 + 6);
-            _f.local_a8 = lap_times[_f.car][0].minutes + *(short *)(_f.local_80 + 4);
-            if (_f.local_a4 >= 0x3e8) {
-                _f.local_a4 -= 0x3e8;
-                _f.local_a0++;
+            local_5 = lap_times[car_n][0].fraction + *(short *)(local_80 + 8);
+            local_4 = lap_times[car_n][0].seconds + *(short *)(local_80 + 6);
+            local_6 = lap_times[car_n][0].minutes + *(short *)(local_80 + 4);
+            if (local_5 >= 0x3e8) {
+                local_5 -= 0x3e8;
+                local_4++;
             }
-            if (_f.local_a0 >= 0x3c) {
-                _f.local_a0 -= 0x3c;
-                _f.local_a8++;
+            if (local_4 >= 0x3c) {
+                local_4 -= 0x3c;
+                local_6++;
             }
-            if (_f.local_a8 >= 0x3c) {
-                _f.local_a8 -= 0x3c;
+            if (local_6 >= 0x3c) {
+                local_6 -= 0x3c;
             }
-            sprintf((int)_f.text_7, "%d:%.2d:%.3d", _f.local_a8, _f.local_a0, _f.local_a4);
+            sprintf((int)text_j, "%d:%.2d:%.3d", local_6, local_4, local_5);
             goto LAB_0052b103;
         LAB_0052b0da:
             ;
-            sprintf((int)_f.text_7, "%d:%.2d:%.3d", *(short *)(_f.local_80 + 4), *(short *)(_f.local_80 + 6), *(short *)(_f.local_80 + 8));
+            sprintf((int)text_j, "%d:%.2d:%.3d", *(short *)(local_80 + 4), *(short *)(local_80 + 6), *(short *)(local_80 + 8));
         LAB_0052b103:
             ;
-            draw_text((int)_f.text_7, _f.local_84 + 0x19, _f.y, 0);
-            if (*(unsigned char *)(_f.local_80 + 0xb) == 0) {
-                if (_f.i == 0) {
-                    draw_text((int)_f.text_6, _f.local_84 + 0x5a, _f.y, 0);
+            draw_text((int)text_j, local_2 + 0x19, j, 0);
+            if (*(unsigned char *)(local_80 + 0xb) == 0) {
+                if (k == 0) {
+                    draw_text((int)text, local_2 + 0x5a, j, 0);
                 }
                 else {
-                    draw_text((int)_f.text_5, _f.local_84 + 0x5a, _f.y, 0);
+                    draw_text((int)text_3, local_2 + 0x5a, j, 0);
                 }
             }
-            _f.local_48 = *(short *)(_f.local_80 + 8) + _f.local_48;
-            while (_f.local_48 >= 0x3e8) {
-                _f.local_48 = _f.local_48 - 0x3e8;
-                _f.count_5++;
+            record_9.local_48 = *(short *)(local_80 + 8) + record_9.local_48;
+            while (record_9.local_48 >= 0x3e8) {
+                record_9.local_48 = record_9.local_48 - 0x3e8;
+                record_i.count_5++;
             }
-            _f.count_5 = *(short *)(_f.local_80 + 6) + _f.count_5;
-            while (_f.count_5 >= 0x3c) {
-                _f.count_5 = _f.count_5 - 0x3c;
-                _f.count_4++;
+            record_i.count_5 = *(short *)(local_80 + 6) + record_i.count_5;
+            while (record_i.count_5 >= 0x3c) {
+                record_i.count_5 = record_i.count_5 - 0x3c;
+                record_i.count_4++;
             }
-            _f.count_4 = *(short *)(_f.local_80 + 4) + _f.count_4;
-            while (_f.count_4 >= 0x3c) {
-                _f.count_4 = _f.count_4 - 0x3c;
-                _f.count_3++;
+            record_i.count_4 = *(short *)(local_80 + 4) + record_i.count_4;
+            while (record_i.count_4 >= 0x3c) {
+                record_i.count_4 = record_i.count_4 - 0x3c;
+                record_j.count_3++;
             }
-            _f.local_80 += 0xc;
-            if (_f.i != 0) {
-                _f.count_2++;
-                if (*(int *)((char *)&_f.local_7c + _f.count * 4) <= _f.count_2) {
-                    _f.count_2 = 0;
-                    _f.count++;
-                    _f.local_84 = *(int *)((char *)&_f.local_10 + _f.count * 4);
-                    _f.y = 0x39;
+            local_80 += 0xc;
+            if (k != 0) {
+                count_l++;
+                if (*(int *)((char *)&local_7c + the_count * 4) <= count_l) {
+                    count_l = 0;
+                    the_count++;
+                    local_2 = *(int *)((char *)&local_9 + the_count * 4);
+                    j = 0x39;
                 }
                 else {
-                    _f.y += 0x10;
+                    j += 0x10;
                 }
             }
         }
     }
-    if (cars[_f.car].lap <= 1) {
-        _f.local_48 = 0;
-        _f.count_5 = _f.local_48;
-        _f.count_4 = _f.count_5;
-        _f.count_3 = _f.count_4;
+    if (cars[car_n].lap <= 1) {
+        record_9.local_48 = 0;
+        record_i.count_5 = record_9.local_48;
+        record_i.count_4 = record_i.count_5;
+        record_j.count_3 = record_i.count_4;
     }
     text_colour = 0xb;
     LoadStringA(app_instance, 0x2765, (int)text_buffer, 0xff);
-    _f.format = (int)text_buffer;
-    sprintf((int)_f.text_7, _f.format, _f.count_3, _f.count_4, _f.count_5, _f.local_48);
-    draw_text((int)_f.text_7, 0x1bc, 0x186, 0);
+    format_2 = (int)text_buffer;
+    sprintf((int)text_j, format_2, record_j.count_3, record_i.count_4, record_i.count_5, record_9.local_48);
+    draw_text((int)text_j, 0x1bc, 0x186, 0);
 }

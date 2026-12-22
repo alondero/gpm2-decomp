@@ -4,8 +4,11 @@
 #include "control.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern int page_choice_2;
-extern char DAT_0069eea0[];
 extern char unsaved_changes;
 extern int mouse_x;
 extern char text_buffer[];
@@ -38,7 +41,7 @@ void research_project_page_action(void)
     int local_1c_a;
     int local_18_b;
     int local_14_b;
-    int local_10_f;
+    int line_9;
     int local_c_g;
     int local_8;
     int role_j;
@@ -79,7 +82,7 @@ void research_project_page_action(void)
         }
         else {
             role_j = (active_control - 4) / 3;
-            if (*(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18) < 0x64 && unshared_line_percent(player_team, role_j) > 0) {
+            if (teams[player_team].line_share[role_j].line[page_choice_2] < 0x64 && unshared_line_percent(player_team, role_j) > 0) {
                 (teams[player_team].line_share[role_j].line[page_choice_2])++;
             }
             unsaved_changes = 1;
@@ -100,7 +103,7 @@ void research_project_page_action(void)
         }
         else {
             role_j = (active_control - 5) / 3;
-            if (*(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18) > 0) {
+            if (teams[player_team].line_share[role_j].line[page_choice_2] > 0) {
                 (teams[player_team].line_share[role_j].line[page_choice_2])--;
             }
             unsaved_changes = 1;
@@ -123,15 +126,15 @@ void research_project_page_action(void)
         role_j = (active_control - 6) / 3;
         local_1c_a = mouse_x - (page_controls[active_control].left + 4);
         local_14_b = unshared_line_percent(player_team, role_j);
-        local_10_f = *(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18);
+        line_9 = teams[player_team].line_share[role_j].line[page_choice_2];
         local_18_b = (active_control - 6) / 3;
         local_c_g = 0x82;
         local_8 = local_18_b * 0x14 + 0x82;
         local_1c_a = local_1c_a > 0 ? local_1c_a : 0;
-        if (local_1c_a - local_10_f > local_14_b) {
-            local_1c_a = local_10_f + local_14_b;
+        if (local_1c_a - line_9 > local_14_b) {
+            local_1c_a = line_9 + local_14_b;
         }
-        *(short *)(DAT_0069eea0 + page_choice_2 * 2 + player_team * 0xe78 + role_j * 0x18) = local_1c_a;
+        teams[player_team].line_share[role_j].line[page_choice_2] = local_1c_a;
         draw_research_bar(page_choice_2, role_j, 2);
         draw_unallocated_research(role_j, 1);
         unsaved_changes = 1;

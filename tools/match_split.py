@@ -15,6 +15,7 @@ proposal is written only when the function is still EXACT.
     python tools/match_split.py                    # every file with a frame structure
     python tools/match_split.py 0x464a80 --show    # print one proposal without compiling
     python tools/match_split.py --sample 8 --orders 24
+    python tools/match_split.py --join             # one structure for locals that one call sends together
 """
 import argparse
 import collections
@@ -23,7 +24,6 @@ import heapq
 import os
 import random
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -35,17 +35,18 @@ from tools import match, match_read, match_records, match_variables  # noqa: E40
 from tools.match_decomp import bucket  # noqa: E402
 
 STRUCTURE = re.compile(r"(?m)^(?:#pragma pack\(push, 1\)\n)?[ \t]*struct(?: (\w+))? \{\n([^{}]*)\} (\w+);\n(?:#pragma pack\(pop\)\n)?")
-MEMBER = re.compile(r"\s*((?:unsigned |signed )?(?:char|short|int|long|float|double)|unsigned|struct \w+|[A-Z]\w*)\s*(\**)\s*(\w+)\s*((?:\[\w+\])*)\s*$")
+MEMBER = re.compile(r"\s*((?:unsigned |signed )?(?:char|short|int|long|float|double)|unsigned|struct \w+|[A-Z]\w*|void|size_t|va_list)\s*(\**)\s*(\w+)\s*((?:\[\w+\])*)\s*$")
 WINDOWS = {"HDC": 4, "HWND": 4, "HANDLE": 4, "HMENU": 4, "HGDIOBJ": 4, "UINT": 4, "DWORD": 4, "LPARAM": 4, "WPARAM": 4,
+           "HFILE": 4, "HBRUSH": 4, "HSZ": 4, "CHAR": 1, "size_t": 4, "va_list": 4, "WNDCLASSA": 40, "TEXTMETRICA": 56,
            "RECT": 16, "POINT": 8, "MSG": 28, "PAINTSTRUCT": 64}
 PLACEHOLDER = re.compile(r"(?:local_\w+|[a-z]{1,4}Var\d+|unused\w*|pad\w*)$")
 
 
 class Part:
-    """One local: its name, its declaration with %s for the name, and whether it was a member."""
+    """One local: its name, its declaration with %s for the name, whether it was a member, and the members it keeps."""
 
-    def __init__(self, name, declaration, member):
-        self.name, self.declaration, self.member = name, declaration, member
+    def __init__(self, name, declaration, member, inside=()):
+        self.name, self.declaration, self.member, self.inside = name, declaration, member, inside
 
 
 class Frame:
@@ -75,9 +76,136 @@ def size_of(words, stars, dimensions, structures):
     return total, one
 
 
-def segments(body, packed, structures):
-    """The members as separate locals, lowest address first; None when several share one word."""
-    parts, offset, padding = [], 0, 0
+# Functions whose last argument says how many bytes they read or write at an address.
+COUNTED = re.compile(r"\b(?:send_packet|send_link_packet|memcpy|memset|memmove|_lread|_lwrite|strncpy)\s*\(")
+ADDRESS = r"(?:\((?:unsigned )?(?:int|char|short|void)\s*\**\)\s*|\()*&?\s*%s\s*\.\s*(\w+)(?:\[0\])?\)*"
+
+
+def counted(code, variable, arrays):
+    """{member: bytes} that calls read or write from the start of a member on; None when a length is not a constant.
+
+    Only an address counts: &member, or the bare name of an array.
+    """
+    lengths = {}
+    for found in COUNTED.finditer(code):
+        arguments = [item.strip() for item in match_variables.split_list(code[found.end():match_variables.closing(code, found.end() - 1) - 1])]
+        for argument in arguments[:-1]:
+            place = re.fullmatch(ADDRESS % re.escape(variable), argument)
+            if not place or "&" not in argument and place[1] not in arrays:
+                continue
+            length = match_records.number(arguments[-1])
+            if length is None:
+                if "&" in argument:
+                    return None
+                continue
+            lengths[place[1]] = max(lengths.get(place[1], 0), length)
+    return lengths
+
+
+LOCAL = re.compile(r"\s*(.*?)\s*(\**)\s*(\w+)\s*((?:\[\w+\])*)\s*$", re.S)
+
+
+def frame_order(text):
+    """[(name, declaration, bytes or None)] of the locals from the lowest address up, and the code of the body."""
+    function = match_variables.Function(text)
+    if not function.found:
+        return [], ""
+    names = [name for name, _ in function.locals]
+    if len(set(names)) != len(names):
+        return [], function.body
+    slots = []
+    for name, declaration in function.locals:
+        line = re.search(r"\n[ \t]*([^;{}\n]*\b%s\b[^;{}\n]*);" % name, function.body) if declaration != "struct" else None
+        parts = LOCAL.match(line[1]) if line else None
+        sizes = size_of(parts[1], parts[2], parts[4], structures()) if parts and parts[3] == name else None
+        slots.append((name, line[1].strip() if line else declaration, sizes and sizes[0]))
+    slots.sort(key=lambda slot: (bucket(slot[0]), -names.index(slot[0])), reverse=True)
+    return slots, function.body
+
+
+def overruns(text):
+    """{local: bytes} where a call sends or copies more bytes from &local than the local has."""
+    if not COUNTED.search(text):
+        return {}
+    slots, code = frame_order(text)
+    sizes, found = {name: size for name, _, size in slots if size}, {}
+    for call in COUNTED.finditer(code):
+        arguments = match_variables.split_list(code[call.end():match_variables.closing(code, call.end() - 1) - 1])
+        length = match_records.number(arguments[-1]) if arguments else None
+        if arguments and length is None and re.fullmatch(r"\w+", arguments[-1]):
+            given = re.findall(r"\b%s = (0x[0-9a-f]+|\d+);" % arguments[-1], code)
+            length = max((int(value, 0) for value in given), default=None)
+        for argument in arguments[:-1]:
+            place = re.fullmatch(r"(?:\([\w\s*]+\)\s*|\()*&\s*(\w+)\)*", argument)
+            if place and length and place[1] in sizes and length > sizes[place[1]] + -sizes[place[1]] % 4:
+                found[place[1]] = max(found.get(place[1], 0), length)
+    return found
+
+
+def joined(text, count=12):
+    """Versions of the text where the locals that one call sends together are one structure again."""
+    slots, _ = frame_order(text)
+    names = [name for name, _, _ in slots]
+    texts, used = [text], set()
+    for first, length in sorted(overruns(text).items(), key=lambda item: names.index(item[0])):
+        if first in used:
+            continue
+        group, total = [], 0
+        for slot in slots[names.index(first):]:
+            if total >= length:
+                break
+            if slot[2] is None:
+                return []
+            group.append(slot)
+            total += slot[2] + -slot[2] % 4
+        if total < length:
+            return []
+        used |= {name for name, _, _ in group}
+        lines, pads = [], 0
+        for name, declaration, size in group:
+            lines.append("        %s;\n" % declaration)
+            if size % 4:
+                pads += 1
+                lines.append("        char pad_%d[%d];\n" % (pads, -size % 4))
+        taken = set(re.findall(r"\b[A-Za-z_]\w*\b", text))
+        homes = {bucket(name) for name, _, _ in group}
+        spellings = [name for name in options("packet") if name not in taken and bucket(name) in homes][:count]
+        inside = {name for name, _, _ in group}
+        new = []
+        for version in texts:
+            for name in spellings:
+                new.append(regroup(version, inside, first, name, "    struct {\n%s    } %s;\n" % ("".join(lines), name)))
+        texts = [version for version in new if version]
+    return texts if used else []
+
+
+def regroup(text, inside, first, name, block):
+    """The text with the declarations of the locals inside replaced by one structure, and their uses by members."""
+    names = "|".join(sorted(inside, key=len, reverse=True))
+    line = re.compile(r"(?m)^[ \t]+[^;{}\n(]*?\b(%s)\b(?:\[\w+\])*;\n" % names)
+    function = match_variables.Function(text)
+    head, body = text[:function.start], text[function.start:]
+    declared, mark = set(), "\x00"
+
+    def drop(found):
+        if found[1] in declared or "=" in found[0] or re.match(r"\s*return\b", found[0]):
+            return found[0]
+        declared.add(found[1])
+        return mark if found[1] == first else ""
+    body = line.sub(drop, body)
+    if declared != inside:
+        return None
+    body = match_read.in_code(body, lambda part: re.sub(r"(?<![\w.])(?<!->)(%s)\b" % names, name + r".\1", part))
+    return head + body.replace(mark, block)
+
+
+def segments(body, packed, structures, lengths=None):
+    """The members as separate locals, lowest address first, or None.
+
+    The compiler gives every local words of its own, so members that share a word belong together, and so do the
+    bytes that one call sends or copies (lengths). Such members stay one smaller structure.
+    """
+    members, offset = [], 0
     for item in body.split(";")[:-1]:
         found = MEMBER.match(item.replace("\n", " "))
         if not found:
@@ -90,17 +218,47 @@ def segments(body, packed, structures):
         if not packed:
             step = min(one, 4) if not words.startswith("struct") else 4
             offset += -offset % step
-        if re.match(r"pad", name) and words.endswith("char") and parts:
-            rest = max(size - (-offset % 4), 0)     # beyond the end of the word that the last member started
-            offset += size
-            if rest >= 4:
-                parts.append(Part("unused_%d" % len(parts), "char %%s[%d]" % rest, True))
-            continue
-        if offset % 4:
-            return None
-        parts.append(Part(name, "%s %s%%s%s" % (words, stars, dimensions), True))
+        padding = bool(re.match(r"pad", name)) and words.endswith("char")
+        members.append((name, "%s %s%s%s" % (words, stars, name, dimensions), offset, size, min(one, 4), padding))
         offset += size
+    spans = [(place, place + (lengths or {})[name]) for name, _, place, _, _, _ in members if name in (lengths or {})]
+    groups = []
+    for member in members:
+        place = member[2]
+        if not groups or place % 4 == 0 and not any(first < place < last for first, last in spans):
+            groups.append([])
+        groups[-1].append(member)
+    parts = []
+    for group in groups:
+        rest = 0
+        while len(group) > 1 and group[-1][5] and sum(not member[5] for member in group) == 1:
+            _, _, place, size, _, _ = group.pop()
+            rest += max(size - (-place % 4), 0)     # beyond the end of the word that the last member started
+        name, declaration, _, size, _, padding = group[0]
+        if len(group) > 1:
+            sent = any(member[0] in (lengths or {}) for member in group)
+            parts.append(whole(group, "packet" if sent else "record"))
+        elif padding:
+            rest += size
+        else:
+            parts.append(Part(name, re.sub(r"\b%s(?=(?:\[\w+\])*$)" % name, "%s", declaration), True))
+        if rest >= 4:
+            parts.append(Part("unused_%d" % len(parts), "char %%s[%d]" % rest, True))
     return parts
+
+
+def whole(group, name):
+    """The Part of members that stay together in a structure."""
+    first, natural = group[0][2], 0
+    packed = False
+    for _, _, place, size, step, _ in group:
+        natural += -natural % step
+        packed = packed or natural != place - first
+        natural = place - first + size
+    text = "struct {\n%s    } %%s" % "".join("        %s;\n" % declaration for _, declaration, _, _, _, _ in group)
+    if packed:
+        text = "#pragma pack(push, 1)\n    " + text + ";\n#pragma pack(pop)\n"
+    return Part(name, text, True, [member[0] for member in group])
 
 
 _structures = None
@@ -125,8 +283,11 @@ def read_frame(text):
     rest = code[found.end():]
     if re.search(r"\b%s\b(?!\s*\.)" % variable, rest) or (tag and re.search(r"\bstruct %s\b" % tag, rest)):
         return None
-    parts = segments(found[2], found[0].startswith("#pragma"), structures())
-    if not parts:
+    lengths = counted(rest, variable, set(re.findall(r"(\w+)\s*\[", found[2])))
+    if lengths is None:
+        return None
+    parts = segments(found[2], found[0].startswith("#pragma"), structures(), lengths)
+    if not parts or len(parts) == 1 and parts[0].inside:
         return None
     if re.search(r"\b(?:%s)\b" % "|".join(r"%s\s*\.\s*pad\w*" % variable for _ in (0,)), rest):
         return None
@@ -136,9 +297,8 @@ def read_frame(text):
     slots = []
     for name in sorted(others, key=lambda item: (bucket(item), -others.index(item))):
         slots += list(reversed(parts)) if name == variable else [Part(name, None, False)]
-    inside = {part.name for part in parts}
     taken = set(re.findall(r"\b[A-Za-z_]\w*\b", re.sub(r"\b%s\s*\.\s*\w+" % variable, "", code[:found.start()] + rest)))
-    return Frame(text, found, slots, taken - {part.name for part in slots if not part.member}) if inside else None
+    return Frame(text, found, slots, taken - {part.name for part in slots if not part.member})
 
 
 def options(name):
@@ -221,7 +381,9 @@ def rewrite(frame, order, plain=False):
     if names is None:
         return None
     members = {part.name: name for part, name in zip(frame.slots, names) if part.member}
-    lines = "".join("    %s;\n" % (frame.slots[slot].declaration % names[slot]) for slot in order if frame.slots[slot].member)
+    members.update((inner, name + "." + inner) for part, name in zip(frame.slots, names) for inner in part.inside)
+    texts = [frame.slots[slot].declaration % names[slot] for slot in order if frame.slots[slot].member]
+    lines = "".join(line if line.startswith("#pragma") else "    %s;\n" % line for line in texts)
     use = re.compile(r"\b%s\s*\.\s*(\w+)" % re.escape(frame.variable))
     tail = match_variables.in_code(frame.text[frame.found.end():],
                                    lambda part: use.sub(lambda item: members[item[1]], part))
@@ -266,37 +428,37 @@ def proposals(text, count, seed=0):
     return texts
 
 
+def together(text, headers, count, seed=0):
+    """Split versions with the table members applied and the order marks gone, under some padding.
+
+    The structure, the address sums and the marks all settle operand order, so a file may need them to change at once.
+    """
+    if match_read.LATE_NOTE in text or read_frame(text) is None:
+        return []
+    bare = match_read.unpadded(text)
+    bases = (match_read.member_versions(text, headers)[:2] or [match_read.without_marks(bare)]) + [bare]
+    splits = [new for base in dict.fromkeys(bases) for new in proposals(base, count, seed)]
+    return list(dict.fromkeys(match_read.shifted(new, shift) for shift in (0, 3, 6, 9, 12) for new in splits))
+
+
 def file_proposals(job):
     path, count, seed = job
-    return proposals(path.read_text(encoding="utf-8"), count, seed)
+    text = path.read_text(encoding="utf-8")
+    simple = proposals(text, count, seed)
+    return list(dict.fromkeys(simple + together(text, match_records.Headers(), count, seed)))
 
 
 def run(paths, count, session, seed=0, log=print):
-    """Try the proposals of every file in growing rounds and keep the first EXACT one of each. Returns the files rewritten."""
+    """Keep the first EXACT proposal of every file. Returns the files rewritten."""
     jobs = [(path, count, seed) for path in paths]
     if len(jobs) > 40:
         with concurrent.futures.ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) // 2)) as pool:
             lists = list(pool.map(file_proposals, jobs, chunksize=8))
     else:
         lists = [file_proposals(job) for job in jobs]
-    waiting = {path: texts for path, texts in zip(paths, lists) if texts}
-    total, done, start, turn = len(waiting), [], 0, 0
-    work = match.OUT / "read-split"
-    work.mkdir(parents=True, exist_ok=True)
-    while waiting:
-        batch = min(2 << turn, 16)      # most files need only the first proposals
-        trials = [(path, text) for path, texts in waiting.items() for text in texts[start:start + batch]]
-        if not trials:
-            break
-        results = match_read.exact_texts(session, work, [(path.stem, text) for path, text in trials], "obj-read-split")
-        for (path, text), good in zip(trials, results):
-            if good and path in waiting:
-                path.write_text(text, encoding="utf-8", newline="\n")
-                del waiting[path]
-                done.append(path)
-        start, turn = start + batch, turn + 1
-        log("round %d: tried %d, %d of %d files split" % (turn, len(trials), len(done), total))
-    shutil.rmtree(match.OUT / "obj-read-split", ignore_errors=True)
+    result = match_read.settle(session, {path: texts for path, texts in zip(paths, lists) if texts}, log)
+    done = [path for path, index in result.items() if index is not None]
+    log("split: %d of %d files" % (len(done), len(result)))
     return done
 
 
@@ -306,9 +468,15 @@ def main(argv=None):
     parser.add_argument("--show", action="store_true", help="print the first proposal instead of compiling")
     parser.add_argument("--orders", type=int, default=12, help="declaration orders to try for each file")
     parser.add_argument("--seed", type=int, default=0, help="another seed tries other random orders")
+    parser.add_argument("--join", action="store_true", help="join locals that one call sends together")
     parser.add_argument("--sample", type=int, default=1, help="only every N-th file")
     arguments = parser.parse_args(argv)
     paths = [match.find_source(int(address, 16)) for address in arguments.addresses] or match.source_files()
+    if arguments.join:
+        texts = {path: joined(path.read_text(encoding="utf-8")) for path in paths}
+        result = match_read.settle(match.Session(), {path: found for path, found in texts.items() if found}, print)
+        print("join: %d of %d files" % (sum(index is not None for index in result.values()), len(result)))
+        return 0
     paths = [path for path in paths if " struct" in path.read_text(encoding="utf-8")][::arguments.sample]
     if arguments.show:
         for path in paths:

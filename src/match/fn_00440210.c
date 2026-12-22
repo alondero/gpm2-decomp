@@ -76,16 +76,16 @@ void show_customise_engine_panel(int choice)
         height_2 = 0xf;
         switch(page_choice_2) {
         case 1:
-            the_first = &designer_names + (char)designers[the_row].id * 0x14;
+            the_first = &designer_names + designers[the_row].id * 0x14;
             break;
         case 2:
-            the_first = &engineer_names + (char)engineers[the_row].id * 0x14;
+            the_first = &engineer_names + engineers[the_row].id * 0x14;
             break;
         case 3:
-            the_first = &mechanic_names + (char)mechanics[the_row].id * 0x14;
+            the_first = &mechanic_names + mechanics[the_row].id * 0x14;
             break;
         case 4:
-            the_first = &commercial_manager_names + (char)commercial_managers[the_row].id * 0x14;
+            the_first = &commercial_manager_names + commercial_managers[the_row].id * 0x14;
             break;
         case 5:
             the_first = &engine_names + engines[the_row].name * 0x14;
@@ -95,10 +95,10 @@ void show_customise_engine_panel(int choice)
             break;
         }
         trim_name(the_first, this_text);
-        add_panel_text_field(0x14, (this_step | 0) * the_row + 0x2c, 0xa5, (this_step | 0) * the_row + 0x3e, 0, height_2, this_text, 8);
+        add_panel_text_field(0x14, this_step * the_row + 0x2c, 0xa5, this_step * the_row + 0x3e, 0, height_2, this_text, 8);
         if (page_choice_2 == 5) {
             trim_name(this_second, this_text);
-            add_panel_text_field(200, (this_step | 0) * the_row + 0x2c, 0x17c, (this_step | 0) * the_row + 0x3e, 0, height_2, this_text, 8);
+            add_panel_text_field(200, this_step * the_row + 0x2c, 0x17c, this_step * the_row + 0x3e, 0, height_2, this_text, 8);
         }
     }
 LOOP0_DONE:
@@ -112,8 +112,8 @@ LOOP0_DONE:
     }
     else {
         for (the_row = 0; the_row < count_8; the_row = the_row + 1) {
-            add_panel_control(1, "", 0x136, (this_step | 0) * the_row + 0x2b, 2, 0x2d, 0xe, 0, 0x10);
-            add_panel_control(2, "", 0x19a, (this_step | 0) * the_row + 0x2b, 2, 0x3d, 0xe, 0, 8);
+            add_panel_control(1, "", 0x136, this_step * the_row + 0x2b, 2, 0x2d, 0xe, 0, 0x10);
+            add_panel_control(2, "", 0x19a, this_step * the_row + 0x2b, 2, 0x3d, 0xe, 0, 8);
         }
     }
 LOOP2_DONE:

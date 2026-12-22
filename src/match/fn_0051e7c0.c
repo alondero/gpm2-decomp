@@ -7,13 +7,10 @@
 extern int orders_before;
 extern int network_player;
 extern int network_mode;
-extern int DAT_00638ba8;
 extern short focus_car;
 extern short page_context;
 extern short two_cars_view_on;
 extern char session_started;
-extern char DAT_006adb2c[];
-extern char DAT_006adb34[];
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -60,7 +57,7 @@ void driver_orders_panel_action(void)
                 set_race_slider(1, 2);
                 set_race_slider(2, 2);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    play_commentary(0x3d, 0, 6, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
+                    play_commentary(0x3d, 0, 6, drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
                 break;
             case 8:
@@ -68,18 +65,18 @@ void driver_orders_panel_action(void)
                 set_race_slider(1, 0x17);
                 set_race_slider(2, 0x17);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    play_commentary(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
+                    play_commentary(0x3d, 0, 9, drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
                 break;
             case 7:
-                value_2 = *(char *)(DAT_006adb34 + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) < *(char *)(DAT_006adb2c + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) ? *(char *)(DAT_006adb34 + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae) : *(char *)(DAT_006adb2c + *(short *)(focus_car * 0x606 + DAT_00638ba8 + 0x22) * 0xae);
+                value_2 = (char)drivers[cars[focus_car].driver].experience < (char)drivers[cars[focus_car].driver].quickness ? (char)drivers[cars[focus_car].driver].experience : (char)drivers[cars[focus_car].driver].quickness;
                 value_2 = value_2 * 3;
                 value_2 += 0x17;
                 set_race_slider(0, value_2);
                 set_race_slider(1, value_2);
                 set_race_slider(2, value_2);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    play_commentary(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
+                    play_commentary(0x3d, 0, 9, drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
                 break;
             default:

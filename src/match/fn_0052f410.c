@@ -42,25 +42,25 @@ int strcpy();
 
 void send_watched_car_out(void)
 {
+    int title_8;
+    int title_7;
+    int format_l;
+    int text_2;
+    int the_text;
+    int this_cccc;
+    int sprite_3;
+    char this_name[52];
+    char message_j[52];
+    char this_text[200];
     struct {
-        int title;
-        int title_2;
-        int format;
-        int text_2;
-        int text_3;
-        int cccc;
-        int sprite;
-        char name[52];
-        char message[52];
-        char text[200];
         unsigned char first;
         unsigned char second;
-    } frame;
+    } packet_2;
 
     if ((network_mode != 0) && (network_player != 0)) {
-        frame.first = (unsigned char)race_seat;
-        frame.second = (unsigned char)race_team;
-        send_packet(0x39, 0, 0xfc, 0, &frame.first, 2);  }
+        packet_2.first = (unsigned char)race_seat;
+        packet_2.second = (unsigned char)race_team;
+        send_packet(0x39, 0, 0xfc, 0, &packet_2.first, 2);  }
     else {
         if (session_type != 5) {
             if ((session_type == 2) && (car_passes_check((int)focus_car, 0x3b6e) == 0)) {
@@ -72,53 +72,53 @@ void send_watched_car_out(void)
                 *(unsigned char *)(focus_car * 0x606 + 0x22 - 1 + DAT_00638ba8))))) {
                 if ((session_type == 1) || ((race_flags & 8) != 0)) {
                     LoadStringA(app_instance, 0x240f, &text_buffer, 0xff);
-                    frame.cccc = (int)&text_buffer;
-                    strcpy(frame.message, frame.cccc);
+                    this_cccc = (int)&text_buffer;
+                    strcpy(message_j, this_cccc);
                 }
                 else if (session_type == 2) {
                     LoadStringA(app_instance, 0x240e, &text_buffer, 0xff);
-                    frame.text_3 = (int)&text_buffer;
-                    strcpy(frame.message, frame.text_3);
+                    the_text = (int)&text_buffer;
+                    strcpy(message_j, the_text);
                 }
                 else {
                     LoadStringA(app_instance, 0x2410, &text_buffer, 0xff);
-                    frame.text_2 = (int)&text_buffer;
-                    strcpy(frame.message, frame.text_2);
+                    text_2 = (int)&text_buffer;
+                    strcpy(message_j, text_2);
                 }
-                trim_name((int)driver_name((int)cars[focus_car].driver), (int)frame.name);
+                trim_name((int)driver_name((int)cars[focus_car].driver), (int)this_name);
                 LoadStringA(app_instance, 0x1bf5, &text_buffer, 0xff);
-                frame.format = (int)&text_buffer;
-                sprintf(frame.text, frame.format, frame.name, frame.message);
+                format_l = (int)&text_buffer;
+                sprintf(this_text, format_l, this_name, message_j);
                 if ((network_mode != 0) && (network_player == 0) &&
                     (cars[focus_car].team != network_player)) {
                     LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
-                    frame.title_2 = (int)&title_buffer;
+                    title_7 = (int)&title_buffer;
                     send_plain_race_text((int)cars[focus_car].team, main_window,
-                        frame.text, frame.title_2, 0);
+                        this_text, title_7, 0);
                 }
                 else {
                     LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
-                    frame.title = (int)&title_buffer;
-                    show_message_over_race(main_window, frame.text, frame.title, 0);
+                    title_8 = (int)&title_buffer;
+                    show_message_over_race(main_window, this_text, title_8, 0);
                 }
             }
             else if ((cars[focus_car].state == 0x8d) &&
                 (cars[focus_car].status < 8)) {
-                frame.sprite = 0x82;
+                sprite_3 = 0x82;
                 restore_area((int)cars[focus_car].x,
                     (int)cars[focus_car].y, 0xc, 0xc);
                 if ((cars[focus_car].lap == 0) &&
                     (cars[focus_car].status < 8)) {
-                    cars[focus_car].track_position = (&grid_slots)[frame.sprite];
-                    frame.sprite = frame.sprite + 1;
-                    cars[focus_car].x = (&grid_slots)[frame.sprite];
-                    frame.sprite = frame.sprite + 1;
-                    cars[focus_car].y = (&grid_slots)[frame.sprite];
-                    frame.sprite = frame.sprite + 1;
-                    cars[focus_car].heading = (&grid_slots)[frame.sprite] * 2;
-                    frame.sprite = frame.sprite + 1;
-                    cars[focus_car].lane_target = (&grid_slots)[frame.sprite];
-                    frame.sprite = frame.sprite + 1;
+                    cars[focus_car].track_position = (&grid_slots)[sprite_3];
+                    sprite_3 = sprite_3 + 1;
+                    cars[focus_car].x = (&grid_slots)[sprite_3];
+                    sprite_3 = sprite_3 + 1;
+                    cars[focus_car].y = (&grid_slots)[sprite_3];
+                    sprite_3 = sprite_3 + 1;
+                    cars[focus_car].heading = (&grid_slots)[sprite_3] * 2;
+                    sprite_3 = sprite_3 + 1;
+                    cars[focus_car].lane_target = (&grid_slots)[sprite_3];
+                    sprite_3 = sprite_3 + 1;
                     cars[focus_car].lane_offset =
                         cars[focus_car].lane_target;
                     cars[focus_car].stop_counter = 0;

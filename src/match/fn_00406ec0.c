@@ -10,8 +10,8 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
+extern int unused_7;
 extern int (*panel_handler)();
-extern char DAT_006e575c;
 extern unsigned int pressed_key;
 extern int panel_control_count;
 extern unsigned int panel_flags;
@@ -29,7 +29,7 @@ void panel_mouse_down(void)
         (panel_controls[panel_control].type == 10)) {
         panel_control = panel_control_under_mouse();
         if (panel_control != 9999) {
-            if (((((&DAT_006e575c)[panel_control * 0x40] & 1) == 1) == 0)) {
+            if ((((panel_controls[panel_control].flags & 1) == 1) == 0)) {
                 if (panel_controls[panel_control].type == 4) {
                     (*panel_handler)();
                     panel_control = 9999;

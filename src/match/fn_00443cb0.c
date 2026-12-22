@@ -9,7 +9,6 @@ extern char chosen_country;
 extern char edited_calendar[];
 extern int calendar_race;
 extern char season_tracks[];
-extern char DAT_006b6604[];
 extern char ui_mode;
 extern char page_background;
 extern int panel_control;
@@ -58,14 +57,14 @@ void race_calendar_page_action(void)
                 restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
                 show_area(local_c - 4, local_10 - 4, 0x48, 0x48);
                 chosen_circuit = *(char *)(season_tracks + calendar_race * 2);
-                chosen_country = *(char *)(DAT_006b6604 + chosen_circuit * 0x94);
+                chosen_country = tracks[chosen_circuit].country;
                 draw_chosen_circuit(1);
             }
         }
         else {
             restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);
             chosen_circuit = active_control - 3;
-            chosen_country = *(char *)(DAT_006b6604 + chosen_circuit * 0x94);
+            chosen_country = tracks[chosen_circuit].country;
             *(short *)(season_tracks + calendar_race * 2) = chosen_circuit;
             draw_chosen_circuit(1);
             draw_calendar_row(calendar_race, 1);

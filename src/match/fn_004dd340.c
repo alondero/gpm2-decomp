@@ -221,7 +221,7 @@ void draw_supplier_mail(int team)
         LoadStringA(app_instance, 0x2298, (int)text_buffer, 0xff);
         _f.text_3 = (int)text_buffer;
         draw_text(_f.text_3, 0x78, _f.y, 0);
-        _f.title = (int)(engineer_names + (char)engineers[find_engineer(team)].id * 0x14);
+        _f.title = (int)(engineer_names + engineers[find_engineer(team)].id * 0x14);
         LoadStringA(app_instance, 0x242a, (int)text_buffer, 0xff);
         _f.format_4 = (int)text_buffer;
         sprintf((int)_f.text_20, _f.format_4, _f.title);
@@ -257,7 +257,7 @@ void draw_supplier_mail(int team)
         draw_text(_f.text, 0x78, _f.y, 0);
     LAB_004de1cd:
         ;
-        _f.title = (int)(engineer_names + (char)engineers[find_engineer(team)].id * 0x14);
+        _f.title = (int)(engineer_names + engineers[find_engineer(team)].id * 0x14);
         LoadStringA(app_instance, 0x242a, (int)text_buffer, 0xff);
         _f.format = (int)text_buffer;
         sprintf((int)_f.text_20, _f.format, _f.title);

@@ -1,14 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00410f70.
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern int credits_page;
 extern int credits_pages;
 extern char credits_page_lines[];
@@ -26,10 +18,10 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_credits_text(int flags)
 {
+    int local_2;
     int local_1;
     int string_id_5;
     int y;
-    int local_2;
     int the_text;
 
     string_id_5 = 0x1388;

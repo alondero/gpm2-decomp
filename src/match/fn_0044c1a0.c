@@ -12,6 +12,14 @@
 #undef strcpy
 #undef strlen
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern int network_players;
 extern unsigned char text_buffer;
 extern int app_instance;
@@ -36,7 +44,7 @@ void send_player_list(void)
     LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
     the_text = (int)&text_buffer;
     log_link_text(the_text);
-    for (i = 0; (&network_players)[0] > i; i = i + 1) {
+    for (i = 0; network_players > i; i = i + 1) {
         log_link_text(this_text);
         strcpy(strchr(data_9, 0) + 1, this_text);
         local_1 = strlen(this_text) + 1;

@@ -3,7 +3,6 @@
 
 #include "team.h"
 
-extern int unused_0;
 extern int page_choice_1;
 extern int page_choice_2;
 extern unsigned char text_buffer[];
@@ -21,11 +20,11 @@ __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, cha
 
 void show_select_car_panel(void)
 {
-    int p;
-    int count_7;
-    int race_driver_n;
     int ww;
     int title_a;
+    int race_driver_n;
+    int count_7;
+    int p;
 
     count_7 = 0;
     page_choice_2 = page_choice_1;

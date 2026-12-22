@@ -8,33 +8,33 @@ unsigned int send_packet(int type, int send_options, int target, unsigned int fl
 
 void send_event(unsigned char type, unsigned char team, unsigned char value_2, int param_4, ...)
 {
+    unsigned char the_counter;
+    int *cursor_4;
+    int the_value;
     struct {
-        unsigned char counter;
-        int *cursor;
-        int value;
         unsigned char first;
         unsigned char second;
         unsigned char third;
         int values[10];
-    } frame;
+    } the_packet;
 
-    frame.counter = 0;
+    the_counter = 0;
     if ((teams[(unsigned int)team].control != 1) || (team == 0)) {
     }
     else {
-        frame.first = type;
-        frame.second = team;
-        frame.third = value_2;
-        frame.cursor = &param_4;
+        the_packet.first = type;
+        the_packet.second = team;
+        the_packet.third = value_2;
+        cursor_4 = &param_4;
         do {
-            frame.cursor = frame.cursor + 1;
-            frame.value = frame.cursor[-1];
-            frame.values[frame.counter] = frame.value;
-            frame.counter++;
-        } while (frame.value != -1 && (unsigned int)frame.counter < 10);
-        frame.cursor = 0;
+            cursor_4 = cursor_4 + 1;
+            the_value = cursor_4[-1];
+            the_packet.values[the_counter] = the_value;
+            the_counter++;
+        } while (the_value != -1 && (unsigned int)the_counter < 10);
+        cursor_4 = 0;
         if (network_mode != 0) {
-            send_packet(0x53, 0, team, 0, &frame.first, 0x2c);
+            send_packet(0x53, 0, team, 0, &the_packet.first, 0x2c);
         }
     }
 }

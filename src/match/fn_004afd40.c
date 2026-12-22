@@ -1,25 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004afd40.
 
+#include "driver.h"
+#include "engine.h"
+#include "staff.h"
+#include "team.h"
 #include "network.h"
 
 extern int network_players;
 extern int network_mode;
-extern char DAT_0069d240[];
 extern char mechanic_names[];
-extern char DAT_0069def0[];
 extern char team_names[];
 extern char engine_names[];
-extern char DAT_0069eb30[];
-extern char DAT_006ac4e0[];
 extern char engineer_names[];
-extern char DAT_006ad150[];
-extern char DAT_006adb20[];
 extern char designer_names[];
 extern char driver_names[];
 extern char commercial_manager_names[];
 extern char points_for_place[];
-extern char DAT_006b3d30[];
 extern char manufacturer_names[];
 extern char currency_choice[];
 extern char manager_names[];
@@ -49,10 +46,10 @@ int write_link_game(int file)
     for (i = 0; i < 4; i++) {
         _lwrite(file, (int)(link_machines[i].name), 0x14);
     }
-    if (_lwrite(file, (int)DAT_0069eb30, 0xca90) == -1) {
+    if (_lwrite(file, (int)teams, 0xca90) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006adb20, 0x3504) == -1) {
+    if (_lwrite(file, (int)drivers, 0x3504) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)currency_choice, 0xc) == -1) {
@@ -86,22 +83,22 @@ int write_link_game(int file)
         return 0;
     }
     write_names(file, (int)manager_names, 0x10);
-    if (_lwrite(file, (int)DAT_006b3d30, 0x980) == -1) {
+    if (_lwrite(file, (int)designers, 0x980) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006ac4e0, 0x980) == -1) {
+    if (_lwrite(file, (int)engineers, 0x980) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006ad150, 0x980) == -1) {
+    if (_lwrite(file, (int)mechanics, 0x980) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0069d240, 0x9c0) == -1) {
+    if (_lwrite(file, (int)commercial_managers, 0x9c0) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006adb20, 0x3504) == -1) {
+    if (_lwrite(file, (int)drivers, 0x3504) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0069def0, 0x200) == -1) {
+    if (_lwrite(file, (int)engines, 0x200) == -1) {
         return 0;
     }
     return 1;

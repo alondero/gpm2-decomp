@@ -6,6 +6,14 @@
 #include "control.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern int kept_choice;
 extern int page_draw;
 extern int page_choice_1;
@@ -48,7 +56,7 @@ void other_car_designs_panel_action(void)
         else {
             page_choice_1 = panel_controls[page_choice_1 + 2].value;
             close_panel(0);
-            if ((&kept_choice)[0] != page_choice_1) {
+            if (kept_choice != page_choice_1) {
                 if (page_draw == draw_internals_page) {
                     load_internal_part_pictures();
                     if (player_team == page_choice_1) {

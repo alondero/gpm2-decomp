@@ -55,28 +55,28 @@ void set_file_filters(unsigned int handle, int mode)
         text = (int)&text_buffer;
         strcpy(&file_filter_text, text);
         strcpy(&(&file_filter_text)[0x17], "*.gps");
-        file_dialog_extension = (int)"gps";
+        file_dialog_extension = "gps";
     }
     else if ((mode == 0x20) || (mode == 0x40)) {
         LoadStringA(app_instance, 0x17ae, &text_buffer, 0xff);
         the_text = (int)&text_buffer;
         strcpy(&file_filter_text, the_text);
         strcpy(&(&file_filter_text)[0x17], "*.tel                 ");
-        file_dialog_extension = (int)"tel";
+        file_dialog_extension = "tel";
     }
     else if ((mode == 0x200) || (mode == 0x100)) {
         LoadStringA(app_instance, 0x17af, &text_buffer, 0xff);
         text_2 = (int)&text_buffer;
         strcpy(&file_filter_text, text_2);
         strcpy(&(&file_filter_text)[0x17], "*.csu");
-        file_dialog_extension = (int)"csu";
+        file_dialog_extension = "csu";
     }
     else {
         LoadStringA(app_instance, 0x17b0, &text_buffer, 0xff);
         text_3 = (int)&text_buffer;
         strcpy(&file_filter_text, text_3);
         strcpy(&(&file_filter_text)[0x17], "*.gcf");
-        file_dialog_extension = (int)"gcf";
+        file_dialog_extension = "gcf";
     }
     file_dialog_extension = &(&file_filter_text)[0x17];
     for (outer_2 = 0; outer_2 < 5; outer_2 = outer_2 + 1) {

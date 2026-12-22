@@ -4,9 +4,10 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_0069f61e;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 
 int find_driver_with_number(unsigned int car_number)
 {
@@ -14,9 +15,7 @@ int find_driver_with_number(unsigned int car_number)
 
     for (driver = 0; driver < 0x4e; driver = driver + 1) {
         if ((drivers[driver].team < 0xd) &&
-            ((unsigned char)(&DAT_0069f61e)
-            [(unsigned int)(unsigned char)(&DAT_006adb21)[driver * 0xae] * 0xe78 +
-            (unsigned int)(unsigned char)(&DAT_006adb22)[driver * 0xae]] == car_number)) {
+            (teams[(unsigned int)drivers[driver].team].car_number[(unsigned int)drivers[driver].seat] == car_number)) {
             return driver;
         }
     }

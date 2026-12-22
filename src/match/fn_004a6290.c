@@ -9,14 +9,12 @@ int memchr();
 void draw_shaded_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y,
     unsigned int width, unsigned int shade)
 {
-    struct {
-        unsigned char first[20];
-        void *result;
-        unsigned char buf[120];
-    } s;
+    unsigned char the_first[20];
+    void *result_2;
+    unsigned char buf_2[120];
 
-    s.result = memchr(s.first, 0, 100);
-    format_money(currency_glyph, s.buf, prefix, amount);
-    draw_shaded_text(s.buf, x, y, width, shade);
+    result_2 = memchr(the_first, 0, 100);
+    format_money(currency_glyph, buf_2, prefix, amount);
+    draw_shaded_text(buf_2, x, y, width, shade);
     return;
 }

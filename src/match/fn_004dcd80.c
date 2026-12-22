@@ -1,24 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dcd80.
 
+#include "mail.h"
+#include "supplier.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern char DAT_005beb92[];
-extern char DAT_005beb96[];
 extern int page_choice_3;
 extern char text_buffer[];
 extern char text_colour;
-extern char DAT_006dfa30[];
 extern char title_buffer[];
 extern int app_instance;
 extern char security_adviser_names[];
@@ -49,7 +38,7 @@ void draw_security_mail(int team)
     int p;
 
     c = 0x8c;
-    switch (*(int *)(DAT_005beb92 + team * 0xb7c + page_choice_3 * 0x2a)) {
+    switch (mail[team][page_choice_3].values[0]) {
     case 2:
         LoadStringA(app_instance, 0x1018, (int)text_buffer, 0xff);
         this_text = (int)text_buffer;
@@ -59,7 +48,7 @@ void draw_security_mail(int team)
         draw_text(text_l, 0x78, c, 0);
         LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
         format = (int)text_buffer;
-        sprintf((int)text_10, format, (int)(DAT_006dfa30 + *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) * 0x24));
+        sprintf((int)text_10, format, (int)(security_firms[mail[team][page_choice_3].values[1]].name));
         c += 0x10;
         p = draw_text((int)text_10, 0x78, c, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
@@ -75,7 +64,7 @@ void draw_security_mail(int team)
         draw_text(text, 0x78, 0x64, 0);
         LoadStringA(app_instance, 0x22a8, (int)text_buffer, 0xff);
         this_format = (int)text_buffer;
-        sprintf((int)text_10, this_format, (int)(DAT_006dfa30 + *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) * 0x24));
+        sprintf((int)text_10, this_format, (int)(security_firms[mail[team][page_choice_3].values[1]].name));
         p = draw_text((int)text_10, 0x78, c, 0);
         LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;

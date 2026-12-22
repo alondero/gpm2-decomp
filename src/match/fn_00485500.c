@@ -21,8 +21,10 @@ unsigned int send_packet(int type, int send_options, int target, unsigned int fl
 void pick_car_with_mouse(void)
 {
     int the_index;
-    int this_packetzero;
-    int the_packettype;
+    struct {
+        int the_packettype;
+        int this_packetzero;
+    } packet_5;
 
     switch (active_control) {
     case 1:
@@ -48,9 +50,9 @@ void pick_car_with_mouse(void)
     default:
         picking_car_on_track = 0;
         if (network_mode != 0) {
-            the_packettype = 6;
-            this_packetzero = 0;
-            send_packet(0x1d, 0, 0xfe, 0, &the_packettype, 8);
+            packet_5.the_packettype = 6;
+            packet_5.this_packetzero = 0;
+            send_packet(0x1d, 0, 0xfe, 0, &packet_5.the_packettype, 8);
         }
         show_race_page();
         restore_window(0);

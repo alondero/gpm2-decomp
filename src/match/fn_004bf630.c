@@ -28,41 +28,43 @@ int strcpy();
 
 void improve_engines(void)
 {
-    struct frame {
-        char *slot;
-        unsigned char buffer [16];
-        char text [200];
-        char text_2 [20];
+    char *this_slot;
+    unsigned char buffer_j[16];
+    char the_text[200];
+    char text_2[20];
+    struct {
         unsigned short local_64;
         unsigned short local_62;
-        unsigned char gap_5c [6];
+    } record_a;
+    struct {
+        unsigned char gap_5c[6];
         unsigned short local_5a;
-        unsigned char gap_54 [4];
-        unsigned int local_54;
-        int engine;
-        unsigned char trimmed [72];
-    } f;
+    } the_record;
+    unsigned char gap[4];
+    unsigned int local_54;
+    int other_engine;
+    unsigned char trimmed_2[72];
 
-    memset(f.buffer, 0, 0x10);
-    strcpy(f.text_2, "img63.pcx");
-    f.local_64 = 0x139;
-    f.local_62 = 0x96;
-    f.local_5a = 0x29;
-    f.local_54 = 0;
-    for (f.engine = 0; f.engine < 0x10; f.engine = f.engine + 1) {
-        if (((rand() * 3) / 0x7fff == 0) && (f.buffer[engines[f.engine].manufacturer] == 0))
+    memset(buffer_j, 0, 0x10);
+    strcpy(text_2, "img63.pcx");
+    record_a.local_64 = 0x139;
+    record_a.local_62 = 0x96;
+    the_record.local_5a = 0x29;
+    local_54 = 0;
+    for (other_engine = 0; other_engine < 0x10; other_engine = other_engine + 1) {
+        if (((rand() * 3) / 0x7fff == 0) && (buffer_j[engines[other_engine].manufacturer] == 0))
         {
-            engines[f.engine].horsepower = engines[f.engine].horsepower + 10
+            engines[other_engine].horsepower = engines[other_engine].horsepower + 10
                 ;
-            engines[f.engine].age = 0;
+            engines[other_engine].age = 0;
             if ((season_number != 9) || (race_index != 0)) {
-                trim_name(&manufacturer_names + engines[f.engine].name * 0x14, f.trimmed);
+                trim_name(&manufacturer_names + engines[other_engine].name * 0x14, trimmed_2);
                 LoadStringA(app_instance, 0x25f7, &text_buffer, 0xff);
-                f.slot = &text_buffer;
-                sprintf(f.text, f.slot, f.trimmed);
-                add_story(latest_news.stories, f.text);
+                this_slot = &text_buffer;
+                sprintf(the_text, this_slot, trimmed_2);
+                add_story(latest_news.stories, the_text);
             }
         }
-        f.buffer[engines[f.engine].manufacturer] = 1;
+        buffer_j[engines[other_engine].manufacturer] = 1;
     }
 }

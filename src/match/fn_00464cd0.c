@@ -3,22 +3,17 @@
 
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern unsigned int page_draw;
 int draw_driver_aids_page(void);
 unsigned char * newest_part(int team, int component);
 
 int part_worth_swapping(int team, int other_team, int component_to_skip)
 {
+    int component;
+    int jj;
+    int result;
     int pp;
     int mm;
-    int component;
-    int result;
-    int jj;
 
     component = 0;
     jj = 0;

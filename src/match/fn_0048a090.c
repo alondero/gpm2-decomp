@@ -6,11 +6,8 @@
 #include "track.h"
 #include "car.h"
 
-extern int unused_0;
 extern short grid_slots[];
 extern unsigned char session_type;
-extern unsigned char DAT_00680f90;
-extern unsigned char DAT_006907e0;
 int put_car_in_pit(int car, int team);
 int memset();
 
@@ -93,11 +90,11 @@ void put_car_in_garage(unsigned char car)
     }
     for (n = 0; n < 6; n = n + 1) {
         cars[(unsigned int)car].corner_speed[n] =
-            *(unsigned short *)(&DAT_00680f90 + team * 0x24 + n * 2 + seat_index * 0xc);
+            corner_speeds[team][seat_index].speed[n];
         cars[(unsigned int)car].corner_speed_copy[n] =
             cars[(unsigned int)car].corner_speed[n];
         cars[(unsigned int)car].straight_speed[n] =
-            *(unsigned short *)(&DAT_006907e0 + team * 0x24 + n * 2 + seat_index * 0xc);
+            straight_speeds[team][seat_index].speed[n];
         cars[(unsigned int)car].straight_speed_copy[n] =
             cars[(unsigned int)car].straight_speed[n];
     }

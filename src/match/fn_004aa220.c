@@ -14,10 +14,7 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_00638ba8;
 extern char team_names;
-extern char DAT_006b1ca8;
-extern char DAT_006b1caa;
 extern short qualifying_count;
 extern char text_buffer;
 extern char text_colour;
@@ -41,228 +38,227 @@ struct AA220Record {
 
 void draw_failed_to_qualify_page(void)
 {
+    int x4_4;
+    int driver_2;
+    int cache26d4_2;
+    char current_record_8[26];
+    int x2_4;
+    int last_driver_k;
+    char entries_3[432];
+    int this_index;
+    int packet_entries_2;
+    int this_cache3b2e;
+    int finishers_6;
+    int the_row;
+    char *this_cursor;
+    int cache26d3_2;
+    int x1_4;
+    int cache26d2_2;
     struct {
-        int cache26d5;
-        int format;
-        int cache26d4;
-        int cache3b2e;
-        int cache26d3;
-        int cache26d2;
-        int cache26d1;
-        int cache26d0;
-        int cache26cf;
-        int cache26ce;
-        char input_record[28];
-        int index;
-        int row;
-        int y;
-        int ranking[39];
-        char current_record[26];
-        char pad2ca[2];
-        char entries[432];
-        char *cursor;
-        int displayed;
-        int total_count;
-        int initial_zero;
-        int right;
-        char text[200];
-        int x4;
-        int driver;
-        int x2;
-        int last_driver;
-        int packet_entries;
-        int finishers;
-        int x1;
-        int first_three;
-        char pad1c[8];
         short delta_hour;
         short delta_minute;
-        short delta_millis;
-        char padend[14];
-    } f;
+    } record_8;
+    int total_count_8;
+    int cache26d1_2;
+    int cache26d0_2;
+    int f;
+    short delta_millis_2;
+    int the_first_three;
+    int initial_zero_l;
+    char unused_13[12];
+    int displayed_a;
+    int cache26d5_4;
+    int this_ranking[39];
+    int the_right;
+    int cache26cf_a;
+    int cache26ce_a;
+    char this_text[200];
+    char unused_14[8];
+    int format_2;
+    char this_input_record[28];
 
-    f.initial_zero = 0;
-    f.x1 = 0x32;
-    f.x2 = 0x9b;
-    f.x4 = 0xdc;
-    f.right = 0x122;
-    f.first_three = 0;
-    f.last_driver = 0;
-    f.cursor = f.entries + 0x10;
-    f.packet_entries = 0;
+    initial_zero_l = 0;
+    x1_4 = 0x32;
+    x2_4 = 0x9b;
+    x4_4 = 0xdc;
+    the_right = 0x122;
+    the_first_three = 0;
+    last_driver_k = 0;
+    this_cursor = entries_3 + 0x10;
+    packet_entries_2 = 0;
     draw_page_background(0x5e);
     if (qualifying_count != 0) {
-        *(struct AA220Record *)f.current_record =
-            *(struct AA220Record *)slowest_allowed_time(f.input_record);
+        *(struct AA220Record *)current_record_8 =
+            *(struct AA220Record *)slowest_allowed_time(this_input_record);
     }
-    f.finishers = 0;
-    for (f.index = 0; f.index < (qualifying_count + 0); f.index = f.index + 1) {
-        if (time_is_longer(0, (int)qualifying_times[f.index].minutes,
-            (int)qualifying_times[f.index].seconds,
-            (int)qualifying_times[f.index].fraction, 0,
-            (int)*(short *)(f.current_record + 8),
-            (int)*(short *)(f.current_record + 10),
-            (int)*(short *)(f.current_record + 12)) != 0) {
-            f.finishers = f.finishers + 1;
+    finishers_6 = 0;
+    for (this_index = 0; this_index < qualifying_count; this_index = this_index + 1) {
+        if (time_is_longer(0, (int)qualifying_times[this_index].minutes,
+            (int)qualifying_times[this_index].seconds,
+            (int)qualifying_times[this_index].fraction, 0,
+            (int)*(short *)(current_record_8 + 8),
+            (int)*(short *)(current_record_8 + 10),
+            (int)*(short *)(current_record_8 + 12)) != 0) {
+            finishers_6 = finishers_6 + 1;
         }
     }
     text_colour = 0xb;
     LoadStringA(app_instance, 0x26ce, &text_buffer, 0xff);
-    f.cache26ce = (int)&text_buffer;
-    draw_text(f.cache26ce, 0x32, 0x32, 6);
+    cache26ce_a = (int)&text_buffer;
+    draw_text(cache26ce_a, 0x32, 0x32, 6);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x26cf, &text_buffer, 0xff);
-    f.cache26cf = (int)&text_buffer;
-    draw_text(f.cache26cf, 0x32, 0x46, 0);
+    cache26cf_a = (int)&text_buffer;
+    draw_text(cache26cf_a, 0x32, 0x46, 0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x26d0, &text_buffer, 0xff);
-    f.cache26d0 = (int)&text_buffer;
-    draw_text(f.cache26d0, f.x1, 0x78, 0);
+    cache26d0_2 = (int)&text_buffer;
+    draw_text(cache26d0_2, x1_4, 0x78, 0);
     LoadStringA(app_instance, 0x26d1, &text_buffer, 0xff);
-    f.cache26d1 = (int)&text_buffer;
-    draw_text(f.cache26d1, f.x2, 0x78, 0);
+    cache26d1_2 = (int)&text_buffer;
+    draw_text(cache26d1_2, x2_4, 0x78, 0);
     LoadStringA(app_instance, 0x26d2, &text_buffer, 0xff);
-    f.cache26d2 = (int)&text_buffer;
-    draw_text(f.cache26d2, f.x4, 0x78, 0);
+    cache26d2_2 = (int)&text_buffer;
+    draw_text(cache26d2_2, x4_4, 0x78, 0);
     LoadStringA(app_instance, 0x26d3, &text_buffer, 0xff);
-    f.cache26d3 = (int)&text_buffer;
-    draw_text(f.cache26d3, f.right, 0x78, 0);
-    f.total_count = (int)qualifying_count;
-    if (3 < f.finishers) {
-        for (f.index = 0; f.index < (f.finishers + 0); f.index = f.index + 1) {
-            f.ranking[f.index + 3] = f.total_count - (f.finishers - f.index);
+    cache26d3_2 = (int)&text_buffer;
+    draw_text(cache26d3_2, the_right, 0x78, 0);
+    total_count_8 = (int)qualifying_count;
+    if (3 < finishers_6) {
+        for (this_index = 0; this_index < finishers_6; this_index = this_index + 1) {
+            this_ranking[this_index + 3] = total_count_8 - (finishers_6 - this_index);
         }
-        f.ranking[0] = f.total_count - 3;
-        f.ranking[1] = f.total_count - 2;
-        f.ranking[2] = f.total_count - 1;
+        this_ranking[0] = total_count_8 - 3;
+        this_ranking[1] = total_count_8 - 2;
+        this_ranking[2] = total_count_8 - 1;
     }
     else {
-        for (f.index = 0; f.index < (f.finishers + 0); f.index = f.index + 1) {
-            f.ranking[f.index] = f.total_count - (f.finishers - f.index);
+        for (this_index = 0; this_index < finishers_6; this_index = this_index + 1) {
+            this_ranking[this_index] = total_count_8 - (finishers_6 - this_index);
         }
     }
-    f.displayed = 0;
-    f.y = 0x76;
-    for (f.row = 0; f.row < f.finishers; f.row = f.row + 1) {
-        f.index = f.ranking[f.row];
-        f.driver = (int)qualifying_times[f.index].car;
-        f.y = f.y + 0x10;
-        f.displayed = f.displayed + 1;
-        if ((3 < f.finishers) && (f.row == 3)) {
+    displayed_a = 0;
+    f = 0x76;
+    for (the_row = 0; the_row < finishers_6; the_row = the_row + 1) {
+        this_index = this_ranking[the_row];
+        driver_2 = (int)qualifying_times[this_index].car;
+        f = f + 0x10;
+        displayed_a = displayed_a + 1;
+        if ((3 < finishers_6) && (the_row == 3)) {
             text_colour = 0xdc;
-            f.y = f.y + 6;
+            f = f + 6;
             LoadStringA(app_instance, 0x3b2e, &text_buffer, 0xff);
-            f.cache3b2e = (int)&text_buffer;
-            draw_text(f.cache3b2e, f.x1, f.y, 0);
-            f.y = f.y + 0x36;
+            this_cache3b2e = (int)&text_buffer;
+            draw_text(this_cache3b2e, x1_4, f, 0);
+            f = f + 0x36;
         }
-        if (f.displayed < 0x10) {
-            if (teams[cars[f.driver].team].control == 1) {
+        if (displayed_a < 0x10) {
+            if (teams[cars[driver_2].team].control == 1) {
                 text_colour = 100;
-                if (f.row < 3) {
-                    f.first_three = f.first_three + 1;
-                    f.last_driver = (int)(char)drivers[cars[f.driver].driver].id;
+                if (the_row < 3) {
+                    the_first_three = the_first_three + 1;
+                    last_driver_k = (int)drivers[cars[driver_2].driver].id;
                 }
             }
             else {
                 text_colour = 0xb;
             }
-            draw_text(driver_name((int)cars[f.driver].driver),
-                f.x1, f.y, 0);
+            draw_text(driver_name((int)cars[driver_2].driver),
+                x1_4, f, 0);
             draw_text(&team_names +
-                (unsigned int)teams[cars[f.driver].team].name * 0x14,
-                f.x2, f.y, 0);
-            sprintf(f.text, "%.2d:%.2d.%.3d",
-                (int)qualifying_times[f.index].minutes,
-                (int)qualifying_times[f.index].seconds,
-                (int)qualifying_times[f.index].fraction);
-            draw_text(f.text, f.x4, f.y, 0);
-            f.delta_hour = qualifying_times[f.index].minutes - *(short *)(f.current_record + 8);
-            f.delta_minute = qualifying_times[f.index].seconds - *(short *)(f.current_record + 10);
-            f.delta_millis = qualifying_times[f.index].fraction - *(short *)(f.current_record + 12);
-            if (f.delta_millis < 0) {
-                f.delta_millis = f.delta_millis + 1000;
-                f.delta_minute--;
+                (unsigned int)teams[cars[driver_2].team].name * 0x14,
+                x2_4, f, 0);
+            sprintf(this_text, "%.2d:%.2d.%.3d",
+                (int)qualifying_times[this_index].minutes,
+                (int)qualifying_times[this_index].seconds,
+                (int)qualifying_times[this_index].fraction);
+            draw_text(this_text, x4_4, f, 0);
+            record_8.delta_hour = qualifying_times[this_index].minutes - *(short *)(current_record_8 + 8);
+            record_8.delta_minute = qualifying_times[this_index].seconds - *(short *)(current_record_8 + 10);
+            delta_millis_2 = qualifying_times[this_index].fraction - *(short *)(current_record_8 + 12);
+            if (delta_millis_2 < 0) {
+                delta_millis_2 = delta_millis_2 + 1000;
+                record_8.delta_minute--;
             }
-            if (f.delta_minute < 0) {
-                f.delta_minute = f.delta_minute + 0x3c;
-                f.delta_hour--;
+            if (record_8.delta_minute < 0) {
+                record_8.delta_minute = record_8.delta_minute + 0x3c;
+                record_8.delta_hour--;
             }
-            if (f.delta_hour < 0) {
+            if (record_8.delta_hour < 0) {
                 LoadStringA(app_instance, 0x26d4, &text_buffer, 0xff);
-                f.cache26d4 = (int)&text_buffer;
-                draw_text(f.cache26d4, f.right, f.y, 0);
+                cache26d4_2 = (int)&text_buffer;
+                draw_text(cache26d4_2, the_right, f, 0);
             }
             else {
-                sprintf(f.text, "%.2d:%.2d.%.3d", (int)f.delta_hour, (int)f.delta_minute,
-                    (int)f.delta_millis);
-                draw_text(f.text, f.right, f.y, 0);
+                sprintf(this_text, "%.2d:%.2d.%.3d", (int)record_8.delta_hour, (int)record_8.delta_minute,
+                    (int)delta_millis_2);
+                draw_text(this_text, the_right, f, 0);
             }
             if ((network_mode != 0) && (network_player == 0)) {
-                f.cursor[0] = *(unsigned char *)(f.driver * 0x606 + 0x22 + DAT_00638ba8);
-                f.cursor[1] = *(unsigned char *)(f.driver * 0x606 + 0x24 + DAT_00638ba8);
-                f.cursor[3] = text_colour;
-                f.cursor[4] = (unsigned char)f.delta_hour;
-                f.cursor[5] = (unsigned char)f.delta_minute;
-                *(short *)(f.cursor + 6) = f.delta_millis;
-                f.cursor = f.cursor + 8;
-                f.cursor[4] = (&DAT_006b1ca8)[f.index * 0x1a];
-                f.cursor[5] = (&DAT_006b1caa)[f.index * 0x1a];
-                *(short *)(f.cursor + 6) = qualifying_times[f.index].fraction;
-                f.cursor = f.cursor + 8;
-                f.packet_entries = f.packet_entries + 1;
+                this_cursor[0] = cars[driver_2].driver;
+                this_cursor[1] = cars[driver_2].team;
+                this_cursor[3] = text_colour;
+                this_cursor[4] = (unsigned char)record_8.delta_hour;
+                this_cursor[5] = (unsigned char)record_8.delta_minute;
+                *(short *)(this_cursor + 6) = delta_millis_2;
+                this_cursor = this_cursor + 8;
+                this_cursor[4] = qualifying_times[this_index].minutes;
+                this_cursor[5] = qualifying_times[this_index].seconds;
+                *(short *)(this_cursor + 6) = qualifying_times[this_index].fraction;
+                this_cursor = this_cursor + 8;
+                packet_entries_2 = packet_entries_2 + 1;
             }
         }
     }
     text_colour = 100;
     LoadStringA(app_instance, 0x2670, &text_buffer, 0xff);
-    f.format = (int)&text_buffer;
-    sprintf(f.text, f.format, (int)*(short *)(f.current_record + 8),
-        (int)*(short *)(f.current_record + 10), (int)*(short *)(f.current_record + 12));
-    draw_text(f.text, 0x32, f.y + 0x20, 0);
+    format_2 = (int)&text_buffer;
+    sprintf(this_text, format_2, (int)*(short *)(current_record_8 + 8),
+        (int)*(short *)(current_record_8 + 10), (int)*(short *)(current_record_8 + 12));
+    draw_text(this_text, 0x32, f + 0x20, 0);
     LoadStringA(app_instance, 0x26d5, &text_buffer, 0xff);
-    f.cache26d5 = (int)&text_buffer;
-    sprintf(f.text, f.cache26d5, (int)qualifying_times[0].minutes, (int)qualifying_times[0].seconds, (int)qualifying_times[0].fraction);
-    draw_text(f.text, 0x32, f.y + 0x30, 0);
+    cache26d5_4 = (int)&text_buffer;
+    sprintf(this_text, cache26d5_4, (int)qualifying_times[0].minutes, (int)qualifying_times[0].seconds, (int)qualifying_times[0].fraction);
+    draw_text(this_text, 0x32, f + 0x30, 0);
     if ((network_mode != 0) && (network_player == 0)) {
-        f.entries[0] = (unsigned char)f.packet_entries;
-        f.entries[4] = (unsigned char)*(short *)(f.current_record + 8);
-        f.entries[5] = (unsigned char)*(short *)(f.current_record + 10);
-        *(short *)(f.entries + 6) = *(short *)(f.current_record + 12);
-        f.entries[12] = DAT_006b1ca8;
-        f.entries[13] = DAT_006b1caa;
-        *(short *)(f.entries + 14) = qualifying_times[0].fraction;
-        send_packet(0x1c, 0, 0xfe, 0, (int)f.entries, (((f.cursor - f.entries) >> 2) >> 1) << 3);
+        entries_3[0] = (unsigned char)packet_entries_2;
+        entries_3[4] = (unsigned char)*(short *)(current_record_8 + 8);
+        entries_3[5] = (unsigned char)*(short *)(current_record_8 + 10);
+        *(short *)(entries_3 + 6) = *(short *)(current_record_8 + 12);
+        entries_3[12] = qualifying_times[0].minutes;
+        entries_3[13] = qualifying_times[0].seconds;
+        *(short *)(entries_3 + 14) = qualifying_times[0].fraction;
+        send_packet(0x1c, 0, 0xfe, 0, (int)entries_3, (((this_cursor - entries_3) >> 2) >> 1) << 3);
     }
     if (network_mode != 0) {} else {
-        if (1 < f.first_three) {
+        if (1 < the_first_three) {
             play_commentary(0x49, 1, 0x15, 0, 0, 0, 0);
         }
-        else if (f.first_three == 1) {
-            play_commentary(0x49, 1, 0x13, f.last_driver, 0, 0, 0);
+        else if (the_first_three == 1) {
+            play_commentary(0x49, 1, 0x13, last_driver_k, 0, 0, 0);
         }
         else {
-            f.driver = (rand() * 3) / 0x7fff;
-            switch (f.driver) {
+            driver_2 = (rand() * 3) / 0x7fff;
+            switch (driver_2) {
             case 0:
-                play_commentary(0x49, 1, 0xe, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);
+                play_commentary(0x49, 1, 0xe, (int)drivers[qualifying_times[0].driver].id, 0, 0, 0);
                 break;
             case 1:
-                if (f.finishers == 0) {
+                if (finishers_6 == 0) {
                     play_commentary(0x49, 1, 0x10, 0, 0, 0, 0);
                 }
-                else if (f.finishers == 1) {
+                else if (finishers_6 == 1) {
                     play_commentary(0x49, 1, 0x12, 0, 0, 0, 0);
                 }
                 else {
-                    if (3 < f.finishers) {
-                        f.finishers = 3;
+                    if (3 < finishers_6) {
+                        finishers_6 = 3;
                     }
-                    play_commentary(0x49, 1, 0x11, f.finishers, 0, 0, 0);
+                    play_commentary(0x49, 1, 0x11, finishers_6, 0, 0, 0);
                 }
                 break;
             case 2:
-                play_commentary(0x49, 1, 0x16, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);
+                play_commentary(0x49, 1, 0x16, (int)drivers[qualifying_times[0].driver].id, 0, 0, 0);
                 break;
             }
         }

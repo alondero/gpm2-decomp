@@ -5,7 +5,6 @@
 #include "track.h"
 
 extern unsigned char event_index;
-extern char DAT_005ca184[];
 extern short engine_capacity;
 extern short last_engine_capacity;
 extern char newest_legal_part[];
@@ -76,7 +75,7 @@ void draw_fia_notice_page(void)
     _f.y = 0x4b;
     _f.x_3 = 0x3c;
     _f.x_2 = 0x55;
-    _f.local_d0 = *(char *)(DAT_005ca184 + event_index * 0x2c);
+    _f.local_d0 = events[event_index].values[0];
     *(int *)_f.local_f0 = events[event_index].values[1];
     _f.local_dc = events[event_index].values[2];
     _f.amount = events[event_index].values[3];

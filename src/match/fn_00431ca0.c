@@ -3,27 +3,17 @@
 
 #include "driver.h"
 
-extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb38;
-extern unsigned char DAT_006adb3c;
-extern unsigned char DAT_006adb40;
-extern unsigned char DAT_006adb42;
-extern unsigned char DAT_006adb44;
-extern unsigned char DAT_006adb46;
-extern unsigned char DAT_006adb48;
-extern unsigned char DAT_006adb4a;
-
 void set_up_drivers(void)
 {
     int driver;
 
     drivers[0].age = 0x23;
-    *(short *)&DAT_006adb40 = 0x33;
-    *(short *)&DAT_006adb42 = 0xd;
-    *(short *)&DAT_006adb44 = 0xe5;
-    *(short *)&DAT_006adb46 = 0xb;
-    *(short *)&DAT_006adb48 = 0xe;
-    *(short *)&DAT_006adb4a = 0x21;
+    drivers[0].races = 0x33;
+    drivers[0].wins = 0xd;
+    drivers[0].points = 0xe5;
+    drivers[0].poles = 0xb;
+    drivers[0].fastest_laps = 0xe;
+    drivers[0].points_finishes = 0x21;
     drivers[0].championships = 0x0;
     drivers[0].character = 0x3;
     drivers[0].quickness = 0x3;
@@ -37,9 +27,9 @@ void set_up_drivers(void)
     drivers[0].experience = 0x4;
     drivers[0].overtaking = 0x2;
     drivers[0].morale = 0x4;
-    *(int *)&DAT_006adb24 = 0x5b8d80;
-    *(int *)&DAT_006adb38 = 0x61a8;
-    *(int *)&DAT_006adb3c = 0x186a0;
+    drivers[0].salary = 0x5b8d80;
+    drivers[0].race_bonus = 0x61a8;
+    drivers[0].championship_bonus = 0x186a0;
     driver = 0x1;
     drivers[driver].age = 0x18;
     drivers[driver].races = 0x0;

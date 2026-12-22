@@ -4,7 +4,6 @@
 #include "staff.h"
 #include "team.h"
 
-extern int unused_0;
 extern int page_choice_2;
 extern int sponsor_order;
 extern short player_team;
@@ -39,7 +38,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         _f.race_bonus = designers[person].race_bonus;
         _f.championship_bonus = designers[person].championship_bonus;
         _f.morale = designers[person].morale;
-        _f.ability = (char)designers[person].ability;
+        _f.ability = designers[person].ability;
         _f.age = designers[person].age;
         break;
     case 5:
@@ -50,7 +49,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         _f.race_bonus = engineers[person].race_bonus;
         _f.championship_bonus = engineers[person].championship_bonus;
         _f.morale = engineers[person].morale;
-        _f.ability = (char)engineers[person].ability;
+        _f.ability = engineers[person].ability;
         _f.age = engineers[person].age;
         break;
     case 6:
@@ -61,7 +60,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         _f.race_bonus = mechanics[person].race_bonus;
         _f.championship_bonus = mechanics[person].championship_bonus;
         _f.morale = mechanics[person].morale;
-        _f.ability = (char)mechanics[person].ability;
+        _f.ability = mechanics[person].ability;
         _f.age = mechanics[person].age;
         break;
     case 7:
@@ -72,7 +71,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         _f.race_bonus = commercial_managers[person].race_bonus;
         _f.championship_bonus = commercial_managers[person].championship_bonus;
         _f.morale = commercial_managers[person].morale;
-        _f.ability = (char)commercial_managers[person].ability;
+        _f.ability = commercial_managers[person].ability;
         _f.age = commercial_managers[person].age;
         break;
     }
@@ -174,7 +173,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         if (teams[_f.team].position < teams[team].position) {
             _f.local_18 = 3;
         }
-        if (((&races)[0] + 0) < _f.local_18) {
+        if ((races + 0) < _f.local_18) {
             return 3;
         }
     }
@@ -199,7 +198,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
     if (staff_kind == 7) {
     }
     else {
-        if (((&race_bonus_2)[0] + 0) < _f.race_bonus || ((&championship_bonus_2)[0] + 0) < _f.championship_bonus) {
+        if ((race_bonus_2 + 0) < _f.race_bonus || ((&championship_bonus_2)[0] + 0) < _f.championship_bonus) {
             return 5;
         }
     }

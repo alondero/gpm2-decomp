@@ -5,11 +5,6 @@
 #include <windows.h>
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer;
@@ -27,6 +22,9 @@ int draw_manufacturing_row(int row, int redraw);
 
 void draw_manufacturing_page(void)
 {
+    int local_8;
+    int local_1;
+    int i;
     char *slot4_3;
     char *slot3_3;
     char *slot2_3;
@@ -34,9 +32,6 @@ void draw_manufacturing_page(void)
     char *slot0_3;
     int iVar1;
     int the_count;
-    int local_1;
-    int i;
-    int local_8;
 
     local_8 = page_choice_1;
     iVar1 = page_choice_2;

@@ -6,27 +6,26 @@
 #include "team.h"
 
 extern unsigned char session_type;
-extern char DAT_006b4794[];
 extern int team_car();
 
-int straight_aids_bonus(int team, int param_2)
+int straight_aids_bonus(int team, int seat)
 {
     int car;
     int i;
     int result;
-    int local_4_l;
+    int driver_aids;
 
-    local_4_l = *(unsigned short *)(DAT_006b4794 + team * 0x1b0 + param_2 * 0x90);
+    driver_aids = chassis[team][seat].driver_aids;
     i = 0;
     result = 0;
     for (; i < 9; i++) {
-        if ((local_4_l & 1 << (char)i) != 0) {
+        if ((driver_aids & 1 << (char)i) != 0) {
             switch (i) {
             case 2:
                 result += teams[team].line_progress[i] / 0xa + 4;
                 break;
             case 5:
-                if ((local_4_l & 0x40) == 0) {
+                if ((driver_aids & 0x40) == 0) {
                     result += teams[team].line_progress[i] / 0xa;
                 }
                 break;

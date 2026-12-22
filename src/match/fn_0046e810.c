@@ -1,26 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046e810.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "part.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_0;
-extern int unused_1;
-extern int unused_0;
 extern unsigned char newest_legal_part;
 
 int lowest_rated_part(int team, unsigned int component)
 {
-    int score_2;
-    int the_score;
-    unsigned int part_owned_6;
-    int this_part;
     int the_result;
+    int the_score;
+    int this_part;
+    int score_2;
+    unsigned int part_owned_6;
 
     the_result = 0;
     the_score = 0x7fff;

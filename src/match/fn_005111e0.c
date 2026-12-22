@@ -5,8 +5,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char *DAT_00638ba8;
-extern unsigned char DAT_006b4780[];
 extern short minimum_weight;
 char setup_is_extreme();
 
@@ -20,8 +18,8 @@ int setup_penalty(int car)
 
     the_first = cars[car].driver;
     the_second = cars[car].team;
-    the_byte = DAT_00638ba8[car * 0x606 + 0x26];
-    this_row = &DAT_006b4780[the_second * 432 + the_byte * 144];
+    the_byte = cars[car].seat;
+    this_row = chassis[the_second][the_byte].part;
     if (teams[the_second].control != 1) {
         return 0;
     }

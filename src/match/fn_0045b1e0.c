@@ -7,12 +7,13 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "team.h"
+#include "window.h"
 #include "part.h"
 
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_0069f16c;
 extern int panel_y;
 extern char text_buffer;
 extern short player_team;
@@ -64,7 +65,7 @@ void draw_part_shelf_message(unsigned int line)
         name_2 = (char *)part_name(page_choice_1, page_choice_2, page_choice_3, line - 2, other_part_5);
         if (*name_2 != '-') {
             part_9 = line - 2;
-            line = (unsigned int)(unsigned char)*(&(&DAT_0069f16c)[(page_choice_1 * 926 << 2) + part_9] + page_choice_3 * 0x10);
+            line = (unsigned int)(unsigned char)*((char *)&teams[page_choice_1].part_owned[0][part_9] + page_choice_3 * 0x10);
             text_colour = 0xe0;
             val_j = parts[page_choice_3 * 0x10 + line].cost;
             if (val_j == 0) {

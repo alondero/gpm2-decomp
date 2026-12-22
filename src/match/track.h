@@ -30,7 +30,7 @@ struct track {
     unsigned char pole_minutes;         /* +0x7d pole position time of the last race */
     unsigned char pole_seconds;         /* +0x7e */
     char unknown_7f;                    /* +0x7f */
-    short pole_fraction;                /* +0x80 */
+    unsigned short pole_fraction;       /* +0x80 */
     unsigned char race_hours;           /* +0x82 winner's time in the last race */
     unsigned char race_minutes;         /* +0x83 */
     unsigned char race_seconds;         /* +0x84 */

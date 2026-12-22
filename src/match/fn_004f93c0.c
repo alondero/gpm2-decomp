@@ -17,20 +17,18 @@ int strlen();
 
 void draw_debug_mouse_position(HDC dc)
 {
-    struct {
-        TEXTMETRICA metrics;
-        RECT client;
-        RECT window;
-        char text[200];
-    } frame;
+    char this_text[200];
+    RECT the_window;
+    RECT this_client;
+    TEXTMETRICA the_metrics;
 
     if ((debug_kinds & 0x20) == 0x20) {
-        GetClientRect(debug_window, &frame.client);
-        GetWindowRect(debug_window, &frame.window);
-        GetTextMetricsA(dc, &frame.metrics);
-        sprintf(frame.text, "X,Y = %d,%d", debug_mouse_x - frame.window.left, debug_mouse_y - frame.window.top);
+        GetClientRect(debug_window, &this_client);
+        GetWindowRect(debug_window, &the_window);
+        GetTextMetricsA(dc, &the_metrics);
+        sprintf(this_text, "X,Y = %d,%d", debug_mouse_x - the_window.left, debug_mouse_y - the_window.top);
         SetBkColor(dc, 0xaaaaaa);
-        frame.client.top = frame.client.bottom - (frame.metrics.tmHeight + 1);
-        ExtTextOutA(dc, 2, frame.client.top, 2, &frame.client, frame.text, strlen(frame.text), 0);
+        this_client.top = this_client.bottom - (the_metrics.tmHeight + 1);
+        ExtTextOutA(dc, 2, this_client.top, 2, &this_client, this_text, strlen(this_text), 0);
     }
 }

@@ -28,6 +28,18 @@ int strcpy();
 
 void draw_test_report_page(void)
 {
+    unsigned int x_3;
+    int g;
+    unsigned int the_x;
+    unsigned int local_1;
+    int col3_3;
+    int col2_3;
+    int col1_3;
+    char the_text[200];
+    int i;
+    unsigned short *local_2;
+    int k;
+    short *psVar2;
     char *slot8_4;
     char *slot7_4;
     char *slot6_4;
@@ -38,18 +50,6 @@ void draw_test_report_page(void)
     char *slot1_4;
     char *slot0_4;
     int m;
-    int k;
-    short *psVar2;
-    unsigned short *local_2;
-    unsigned int local_1;
-    int col3_3;
-    int col2_3;
-    int col1_3;
-    char the_text[200];
-    int i;
-    int g;
-    unsigned int the_x;
-    unsigned int x_3;
 
     i = 0x6e;
     x_3 = 0x32;
@@ -113,7 +113,7 @@ void draw_test_report_page(void)
             else {
                 local_1 = 1;
             }
-            for (g = 0; g < ((int)local_1 + 0); g = g + 1) {
+            for (g = 0; g < ((int)local_1); g = g + 1) {
                 LoadStringA(app_instance, (unsigned int)*local_2, &text_buffer, 0xff);
                 slot8_4 = &text_buffer;
                 sprintf(the_text, slot8_4, (&component_names)[(short)local_2[1]]);

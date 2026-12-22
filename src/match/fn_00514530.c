@@ -5,30 +5,27 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_00638ba8;
 
 int laps_to_next_stop(int car)
 {
-    struct frame {
-        int i;
-        int best;
-        int score;
-    } f;
+    int the_best;
+    int i;
+    int score_8;
 
     if (network_mode != 0 && network_player != 0) {
-        f.best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1e] - ((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x21];
+        the_best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1e] - cars[car].lap;
     } else {
-        f.best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1c];
+        the_best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1c];
     }
-    for (f.i = 0; f.i < 4; f.i++) {
-        if (((unsigned char *)DAT_00638ba8)[f.i + car * 0x606 + 0x5e] != 0xff) {
-            f.score = ((unsigned char *)DAT_00638ba8)[f.i + car * 0x606 + 0x5e] - ((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x21];
-            if (f.best > (f.score + 0) && f.score > 0) {
-                f.best = f.score;
+    for (i = 0; i < 4; i++) {
+        if (cars[car].pit_lap[i] != 0xff) {
+            score_8 = cars[car].pit_lap[i] - cars[car].lap;
+            if (the_best > score_8 && score_8 > 0) {
+                the_best = score_8;
             }
         }
     }
-    f.best += 2;
-    f.best = (*(signed char *)&((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x7f] < f.best ? *(signed char *)&((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x7f] : f.best) > 0 ? (*(signed char *)&((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x7f] < f.best ? *(signed char *)&((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x7f] : f.best) : 0;
-    return f.best;
+    the_best += 2;
+    the_best = (*(signed char *)&cars[car].fuel_capacity < the_best ? *(signed char *)&cars[car].fuel_capacity : the_best) > 0 ? (*(signed char *)&cars[car].fuel_capacity < the_best ? *(signed char *)&cars[car].fuel_capacity : the_best) : 0;
+    return the_best;
 }

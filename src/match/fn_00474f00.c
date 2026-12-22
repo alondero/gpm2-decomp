@@ -12,7 +12,24 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 extern int unused_7;
-extern char DAT_0069ec20;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
+extern int unused_14;
+extern int unused_15;
+extern int unused_16;
+extern int unused_17;
+extern int unused_18;
+extern int unused_19;
+extern int unused_20;
+extern int unused_21;
+extern int unused_22;
+extern int unused_23;
+extern int unused_24;
+extern int unused_25;
 
 void work_out_insurance(unsigned int team)
 {
@@ -30,9 +47,7 @@ void work_out_insurance(unsigned int team)
         if (drivers[index_2].team == team) {
             the_factor = 0;
             teams[(unsigned int)drivers[index_2].team].insurance_premium[(unsigned int)drivers[index_2].seat] = 0;
-            if (((&DAT_0069ec20)
-                [(unsigned int)drivers[index_2].seat * 4 +
-                (unsigned int)drivers[index_2].team * 0xe78] & 4) == 4) {
+            if ((teams[(unsigned int)drivers[index_2].team].insurance_policy[(unsigned int)drivers[index_2].seat] & 4) == 4) {
                 the_factor = 0x1b - (char)drivers[index_2].experience * 2;
                 the_adjusted = (drivers[index_2].salary * the_factor) / 100 / 16;
                 if (the_adjusted < 10000) {
@@ -41,9 +56,7 @@ void work_out_insurance(unsigned int team)
                 teams[(unsigned int)drivers[index_2].team].insurance_premium[(unsigned int)drivers[index_2].seat] =
                     teams[(unsigned int)drivers[index_2].team].insurance_premium[(unsigned int)drivers[index_2].seat] + the_adjusted;
             }
-            if (((&DAT_0069ec20)
-                [(unsigned int)drivers[index_2].seat * 4 +
-                (unsigned int)drivers[index_2].team * 0xe78] & 2) == 2) {
+            if ((teams[(unsigned int)drivers[index_2].team].insurance_policy[(unsigned int)drivers[index_2].seat] & 2) == 2) {
                 the_factor = 7 - (char)drivers[index_2].experience;
                 the_adjusted = (drivers[index_2].salary * the_factor) / 100 / 16;
                 if (the_adjusted < 5000) {

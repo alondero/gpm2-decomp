@@ -1,10 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041db30.
 
-extern char DAT_0069d25e;
-extern char DAT_006ac4fc;
-extern char DAT_006ad16c;
-extern char DAT_006b3d4c;
+#include "staff.h"
+
 extern char text_colour;
 extern int page_subject;
 extern char staff_kind;
@@ -21,16 +19,16 @@ void draw_assistant_counts(int redraw)
     for (this_loop = 0; this_loop < 5; this_loop = this_loop + 1) {
         switch ((int)(char)staff_kind) {
         case 4:
-            value_2 = (int)*(short *)(&DAT_006b3d4c + (4 - this_loop) * 2 + page_subject * 0x4c);
+            value_2 = (int)designers[page_subject].assistants[4 - this_loop];
             break;
         case 5:
-            value_2 = (int)*(short *)(&DAT_006ac4fc + (4 - this_loop) * 2 + page_subject * 0x4c);
+            value_2 = (int)engineers[page_subject].assistants[4 - this_loop];
             break;
         case 6:
-            value_2 = (int)*(short *)(&DAT_006ad16c + (4 - this_loop) * 2 + page_subject * 0x4c);
+            value_2 = (int)mechanics[page_subject].assistants[4 - this_loop];
             break;
         case 7:
-            value_2 = (int)*(short *)(&DAT_0069d25e + (4 - this_loop) * 2 + page_subject * 0x4e);
+            value_2 = (int)commercial_managers[page_subject].assistants[4 - this_loop];
             break;
         }
         colourbase_4 = (4 - this_loop) * 6;

@@ -12,19 +12,16 @@ extern int unused_2;
 extern int unused_3;
 extern int unused_4;
 extern int unused_5;
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_0;
-extern int unused_1;
-extern int unused_0;
-extern char DAT_0065125c[];
-extern char DAT_00651258[];
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
 extern short car_count;
 extern int time_per_point;
-extern char DAT_0069cbb0[];
 extern int clear_result_table();
 extern int add_result();
 extern int rand();
@@ -58,7 +55,7 @@ void play_out_last_laps(int car)
     }
     lap_j = cars[car].lap_target - cars[car].lap;
     local_a4_h = current_track.fastest_lap_fraction + (current_track.fastest_lap_minutes * 0x3c + current_track.fastest_lap_seconds) * 0x3e8;
-    local_a0_h = (local_200_o + 0) * time_per_point;
+    local_a0_h = local_200_o * time_per_point;
     local_a0_h += lap_j * local_a4_h;
     for (car_e = 0; car_count > car_e; car_e++) {
         if (cars[car_e].status < 8) {
@@ -69,7 +66,7 @@ void play_out_last_laps(int car)
             local_1fc += rand() * 0xa / 0x7fff;
             cars[car_e].lap = cars[car_e].lap + lap_j;
             if (cars[car_e].state == 0x87 && (cars[car_e].previous_state == 0x86 || cars[car_e].previous_state == 0x85)) {
-                (cars[car_e].lap)--;
+                cars[car_e].lap--;
             }
             cars[car_e].race_fraction = (unsigned int)local_1fc % 0x3e8;
             cars[car_e].race_seconds = (unsigned int)((unsigned int)local_1fc / 0x3e8) % 0x3c;
@@ -89,7 +86,7 @@ void play_out_last_laps(int car)
         }
         else {
             count_8++;
-            *(int *)(local_148_m + car_5 * 4) = race_times[(&car_5)[0]].seconds * 0x64 + race_times[car_5].hours * 0x57e40 + *(short *)(DAT_0065125c + car_5 * 0xe) / 0x64 + *(short *)(DAT_00651258 + car_5 * 0xe) * 0x1770;
+            *(int *)(local_148_m + car_5 * 4) = race_times[(&car_5)[0]].seconds * 0x64 + race_times[car_5].hours * 0x57e40 + race_times[car_5].fraction / 0x64 + race_times[car_5].minutes * 0x1770;
             *(int *)(local_9c_p + car_5 * 4) = race_times[car_5].laps;
         }
     }
@@ -121,9 +118,9 @@ void play_out_last_laps(int car)
             }
         }
     }
-    clear_result_table((int)DAT_0069cbb0);
+    clear_result_table((int)race_finishers);
     for (car_5 = 0; car_5 < count_8; car_5++) {
         car_e = *(int *)(local_1e8_c + car_5 * 4);
-        add_result((int)DAT_0069cbb0, car_e, cars[car_e].race_hours, cars[car_e].race_minutes, cars[car_e].race_seconds, cars[car_e].race_fraction, cars[car_e].lap);
+        add_result((int)race_finishers, car_e, cars[car_e].race_hours, cars[car_e].race_minutes, cars[car_e].race_seconds, cars[car_e].race_fraction, cars[car_e].lap);
     }
 }

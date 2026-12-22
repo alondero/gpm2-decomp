@@ -32,20 +32,18 @@ int sprintf();
 
 void fuel_contract_page_action(void)
 {
-#pragma pack(push, 1)
     struct {
-        int title;
-        int format;
-        int control_value;
-        int text;
-        int title_2;
         char local_a0;
         unsigned char _pad1[3];
-        char text_2 [152];
-    } _f;
-#pragma pack(pop)
+    } record_8;
+    int this_title;
+    int this_control_value;
+    int this_text;
+    int title_a;
+    char text_9[152];
+    int this_format;
 
-    _f.local_a0 = 0;
+    record_8.local_a0 = 0;
     switch (active_control) {
     case 0:
         if (page_context == 10) {
@@ -57,10 +55,10 @@ void fuel_contract_page_action(void)
     case 1:
         if (teams[player_team].fuel_supplier == 5) {
             LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-            _f.title_2 = (int)&title_buffer;
+            title_a = (int)&title_buffer;
             LoadStringA(app_instance, 0x22f7, &text_buffer, 0xff);
-            _f.text = (int)&text_buffer;
-            show_message(main_window, _f.text, _f.title_2, 0);
+            this_text = (int)&text_buffer;
+            show_message(main_window, this_text, title_a, 0);
             break;
         }
         if (page_context == 10) {
@@ -72,21 +70,21 @@ void fuel_contract_page_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            _f.control_value = panel_controls[panel_control].value;
+            this_control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            this_control_value = page_controls[active_control].value;
         }
-        if (_f.control_value < 100) {
+        if (this_control_value < 100) {
             page_choice_2 = active_control - 2;
             fuel_supplier_teams = count_fuel_teams(page_choice_2);
             if (fuel_supplier_teams > 4) {
                 LoadStringA(app_instance, 0x22f6, &text_buffer, 0xff);
-                _f.format = (int)&text_buffer;
-                sprintf(_f.text_2, _f.format, fuel_suppliers[page_choice_2].name);
+                this_format = (int)&text_buffer;
+                sprintf(text_9, this_format, fuel_suppliers[page_choice_2].name);
                 LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-                _f.title = (int)&title_buffer;
-                show_message(main_window, _f.text_2, _f.title, 0);
+                this_title = (int)&title_buffer;
+                show_message(main_window, text_9, this_title, 0);
             }
             else {
                 show_page(0);

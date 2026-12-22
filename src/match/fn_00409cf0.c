@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00409cf0.
 
-extern unsigned char DAT_00692fac;
+#include "control.h"
+
 extern unsigned char menus_are_on;
 extern unsigned char menu_mode;
 extern char ui_mode;
@@ -15,7 +16,7 @@ int hide_control_label(void);
 
 void open_menu(char menu)
 {
-    if (!(((ui_mode == 11) || (ui_mode == 2)) && ((DAT_00692fac & 1) != 1))) {
+    if (!(((ui_mode == 11) || (ui_mode == 2)) && ((page_controls[0].flags & 1) != 1))) {
     }
     else {
         menus_are_on = 0;

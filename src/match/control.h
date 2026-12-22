@@ -23,7 +23,7 @@ struct control {
     int underline_width;                /* +0x30 line below the letter of the shortcut; 0 is none */
     int underline_x;                    /* +0x34 from the start of the text */
     int refresh_right;                  /* +0x38 right edge of the area that is redrawn */
-    int flags;                          /* +0x3c bits; docs/CONTROL-SYSTEM.md */
+    unsigned int flags;                 /* +0x3c bits; docs/CONTROL-SYSTEM.md */
 };
 
 extern struct control page_controls[190];

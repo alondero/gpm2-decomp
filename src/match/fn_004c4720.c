@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "event.h"
 
 extern unsigned char event_index;
-extern unsigned char DAT_005ca184;
 extern unsigned int control_pictures;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int no_key_action(void);
@@ -19,7 +19,7 @@ void show_fia_notice_page(void)
 {
     unsigned char cVar1;
 
-    cVar1 = (&DAT_005ca184)[(unsigned int)event_index * 0x2c];
+    cVar1 = events[(unsigned int)event_index].values[0];
     load_file("scruits.edy", control_pictures, 0x2940);
     open_page(draw_fia_notice_page, fia_notice_page_action, no_key_action);
     add_control(0, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);

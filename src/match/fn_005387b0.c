@@ -5,7 +5,6 @@
 
 extern int network_player;
 extern int network_players;
-extern unsigned char DAT_00589f00[];
 extern int chosen_session;
 extern int direct_play_options;
 extern int own_direct_play_player;
@@ -26,7 +25,7 @@ int open_direct_play(int session_name, int is_joining)
     int the_length;
 
     the_length = 0x14;
-    GetComputerNameA((char *)DAT_00589f00 + 4, &the_length);
+    GetComputerNameA(link_players[0].name, &the_length);
     direct_play_options = is_joining;
     if (is_joining != 0) {
         the_result = create_direct_play_session(session_name);

@@ -3,6 +3,7 @@
 
 #include "team.h"
 
+extern int unused_0;
 extern char ignore_key[];
 extern char draw_insurance_page[];
 extern char insurance_page_action[];
@@ -12,9 +13,6 @@ extern char insurance_before_3;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern char DAT_0069ec20[];
-extern char DAT_0069ec24[];
-extern char DAT_0069ec28[];
 extern unsigned short game_options;
 extern int control_pictures;
 extern short player_team;
@@ -53,9 +51,9 @@ void show_insurance_page(void)
     _f.local_8 = 0x9a;
     _f.local_4 = 0xcc;
     if (insurance_page_seen == 0) {
-        insurance_before = *(char *)(DAT_0069ec20 + player_team * 0xe78);
-        insurance_before_2 = *(char *)(DAT_0069ec24 + player_team * 0xe78);
-        insurance_before_3 = *(char *)(DAT_0069ec28 + player_team * 0xe78);
+        insurance_before = teams[player_team].insurance_policy[0];
+        insurance_before_2 = teams[player_team].insurance_policy[1];
+        insurance_before_3 = teams[player_team].insurance_policy[2];
         insurance_page_seen = 1;
     }
     page_choice_1 = find_driver(player_team, 0) - 1;

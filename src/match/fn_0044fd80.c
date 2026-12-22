@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern int unused_0;
-extern char DAT_00692fac;
+extern int unused_1;
 extern int control_count;
 char mouse_is_inside(int left, int top, int right, int bottom);
 
@@ -13,7 +13,7 @@ int control_under_mouse_from(int first)
     int index;
 
     for (index = first; index < control_count; index = index + 1) {
-        if (((((&DAT_00692fac)[index * 0x40] & 1) == 1) == 0)) {
+        if ((((page_controls[index].flags & 1) == 1) == 0)) {
             if (mouse_is_inside(page_controls[index].left,
                 page_controls[index].top,
                 page_controls[index].right,

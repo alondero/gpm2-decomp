@@ -348,13 +348,13 @@ void write_news_story(int list, int story, int driver, int team)
         _f.flags = 3;
         break;
     case 0x15:
-        if ((char)drivers[driver].absence_races <= 1 || (char)drivers[driver].absence_races > 0xc8) {
+        if (drivers[driver].absence_races <= 1 || drivers[driver].absence_races > 0xc8) {
             drivers[driver].absence_races = 2;
         }
         if (_f.other_team == 0) {
             LoadStringA(app_instance, 0x23b4, (int)text_buffer, 0xff);
             _f.format_30 = (int)text_buffer;
-            sprintf((int)_f.text_3, _f.format_30, _f.trimmed_2, (char)drivers[driver].absence_races);
+            sprintf((int)_f.text_3, _f.format_30, _f.trimmed_2, drivers[driver].absence_races);
         }
         else {
             if (_f.other_team == 0x64) {
@@ -365,7 +365,7 @@ void write_news_story(int list, int story, int driver, int team)
             else {
                 LoadStringA(app_instance, 0x10e3, (int)text_buffer, 0xff);
                 _f.format_28 = (int)text_buffer;
-                sprintf((int)_f.text_3, _f.format_28, _f.trimmed_2, (char)drivers[driver].absence_races - 1);
+                sprintf((int)_f.text_3, _f.format_28, _f.trimmed_2, drivers[driver].absence_races - 1);
             }
         }
         strcpy((int)_f.picture, "img25.pcx");

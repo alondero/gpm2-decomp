@@ -15,7 +15,6 @@ extern int teams_topic;
 extern char computer_name[];
 extern int chosen_team_row;
 extern char dde_dialog_result;
-extern char DAT_0054ccb0[];
 extern int host_dialog;
 extern int here_we_go_topic;
 extern char text_buffer[];
@@ -103,7 +102,7 @@ int __stdcall host_game_dialog(int handle, int param_2, int param_3, int param_4
         case 2:
             EndDialog(handle, 0);
             dde_dialog_result = 0;
-            *(char *)DAT_0054ccb0 = 0;
+            link_machines[0].name[0] = 0;
             dde_waiting = 1;
             DdePostAdvise(dde_instance, dde_topic, teams_topic);
             wait_for_messages(0xfa0);

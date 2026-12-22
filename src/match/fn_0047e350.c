@@ -4,7 +4,6 @@
 #include "sponsor.h"
 #include "team.h"
 
-extern char DAT_0069ed20[];
 extern char interest_wanted[];
 extern int sponsor_offer();
 
@@ -25,7 +24,7 @@ int sponsor_is_available(int team, int sponsor)
     }
     this_count = 0;
     for (; (unsigned int)other_team < 0x16; other_team++) {
-        if (*(unsigned char *)(DAT_0069ed20 + other_team + team * 0xe78) == sponsor) {
+        if (teams[team].sponsor[other_team] == sponsor) {
             this_count++;
         }
     }

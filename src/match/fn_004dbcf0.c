@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "mail.h"
+#include "window.h"
 #include "team.h"
 
-extern unsigned char DAT_005beb92;
-extern unsigned char DAT_005beb96;
 extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -42,7 +42,7 @@ void draw_sponsor_letter(int team)
     sprintf(this_text, format_6, trim_name((&manager_names)[teams[team].manager], this_temp));
     draw_text(this_text, 0x78, row_4, 0);
     row_4 = row_4 + 0x10;
-    switch (*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + team * 0xb7c)) {
+    switch (mail[team][page_choice_3].values[0]) {
     case 0:
         LoadStringA(app_instance, 4000, &text_buffer, 0xff);
         this_cachez1 = (int)&text_buffer;
@@ -51,7 +51,7 @@ void draw_sponsor_letter(int team)
         this_cachez2 = (int)&text_buffer;
         sprintf(this_text, this_cachez2,
             (&sponsor_names)
-            [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)]);
+            [mail[team][page_choice_3].values[1]]);
         draw_text(this_text, 0x78, 0x57, 0);
         row_4 = row_4 + 0x10;
         LoadStringA(app_instance, 0xfa2, &text_buffer, 0xff);
@@ -66,7 +66,7 @@ void draw_sponsor_letter(int team)
         cachen2_2 = (int)&text_buffer;
         sprintf(this_text, cachen2_2,
             (&sponsor_names)
-            [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)]);
+            [mail[team][page_choice_3].values[1]]);
         draw_text(this_text, 0x78, 0x57, 0);
         row_4 = row_4 + 0x10;
         LoadStringA(app_instance, 0x1006, &text_buffer, 0xff);
@@ -83,10 +83,10 @@ void draw_sponsor_letter(int team)
         break;
     }
     draw_coloured_panel_text((&sponsor_contact_names)
-        [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)], 0x122,
+        [mail[team][page_choice_3].values[1]], 0x122,
         row_4 + 0x20, 0xb);
     text_colour = 0xb;
     draw_text((&sponsor_contact_names)
-        [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)], 0x122,
+        [mail[team][page_choice_3].values[1]], 0x122,
         row_4 + 0x32, 0);
 }

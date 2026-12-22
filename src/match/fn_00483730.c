@@ -1,12 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00483730.
 
+#include "track.h"
 #include "course.h"
 #include "control.h"
 #include "car.h"
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern char next_session[];
 extern int prefers_two_cars_page;
 extern int network_player;
@@ -31,8 +40,6 @@ extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char session_started;
 extern short race_seat;
-extern char DAT_006811a0[];
-extern int DAT_0068ec62;
 extern int page_flags;
 extern char page_text[];
 extern int page_choice_1;
@@ -425,7 +432,7 @@ void race_page_action(void)
         if (_f.control_value_3 >= 0x50) {
             _f.car = _f.control_value_3 - 0x50;
             _f.local_10 = active_control - _f.car;
-            if (*(unsigned char *)(focus_car * 0x606 + _f.car + DAT_00638ba8 + 0x5e) == 0xff && (_f.car == 0 || *(unsigned char *)(focus_car * 0x606 + (int)((unsigned int)_f.car - 1) + DAT_00638ba8 + 0x5e) != 0xff)) {
+            if (cars[focus_car].pit_lap[_f.car] == 0xff && (_f.car == 0 || *(unsigned char *)(focus_car * 0x606 + (int)((unsigned int)_f.car - 1) + DAT_00638ba8 + 0x5e) != 0xff)) {
                 if (_f.car == 0) {
                     _f.lap_target = cars[focus_car].lap + 0xa;
                 }
@@ -435,7 +442,7 @@ void race_page_action(void)
                 if (cars[focus_car].lap_target < _f.lap_target) {
                     _f.lap_target = cars[focus_car].lap_target;
                 }
-                *(char *)(focus_car * 0x606 + _f.car + DAT_00638ba8 + 0x5e) = (char)_f.lap_target;
+                cars[focus_car].pit_lap[_f.car] = (char)_f.lap_target;
             }
         }
         push_window(0);
@@ -449,11 +456,11 @@ void race_page_action(void)
         }
         break;
     case 0x7d:
-        for (_f.i = 0; ((&DAT_0068ec62)[0] + 0) > _f.i; _f.i++) {
+        for (_f.i = 0; (course.pit_point_count + 0) > _f.i; _f.i++) {
             course.pit_points[_f.i].heading >>= 1;
         }
         sprintf((int)_f.name, "tracks\\file%d.trd", track_number);
-        save_file((int)_f.name, (int)DAT_006811a0, 0xf63e);
+        save_file((int)_f.name, (int)&course, 0xf63e);
         break;
     case 0x7b:
         show_grid_editor_page();

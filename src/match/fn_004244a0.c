@@ -13,7 +13,7 @@ void limit_unemployed_staff(unsigned int role, int person)
             if (2 < designers[person].morale) {
                 designers[person].morale = (short)((rand() * 3) / 0x7fff);
             }
-            if (2 < (char)designers[person].ability) {
+            if (2 < designers[person].ability) {
                 designers[person].ability = (char)((rand() * 3) / 0x7fff);
             }
             designers[person].contract_left = 0;
@@ -25,7 +25,7 @@ void limit_unemployed_staff(unsigned int role, int person)
             if (2 < engineers[person].morale) {
                 engineers[person].morale = (short)((rand() * 3) / 0x7fff);
             }
-            if (2 < (char)engineers[person].ability) {
+            if (2 < engineers[person].ability) {
                 engineers[person].ability = (char)((rand() * 3) / 0x7fff);
             }
             engineers[person].contract_left = 0;
@@ -37,7 +37,7 @@ void limit_unemployed_staff(unsigned int role, int person)
             if (2 < mechanics[person].morale) {
                 mechanics[person].morale = (short)((rand() * 3) / 0x7fff);
             }
-            if (2 < (char)mechanics[person].ability) {
+            if (2 < mechanics[person].ability) {
                 mechanics[person].ability = (char)((rand() * 3) / 0x7fff);
             }
             mechanics[person].contract_left = 0;
@@ -49,7 +49,7 @@ void limit_unemployed_staff(unsigned int role, int person)
             if (2 < commercial_managers[person].morale) {
                 commercial_managers[person].morale = (short)((rand() * 3) / 0x7fff);
             }
-            if (2 < (char)commercial_managers[person].ability) {
+            if (2 < commercial_managers[person].ability) {
                 commercial_managers[person].ability = (char)((rand() * 3) / 0x7fff);
             }
             commercial_managers[person].contract_left = 0;

@@ -111,16 +111,16 @@ void customise_engine_panel_action(void)
             }
             switch (page_choice_2) {
             case 1:
-                strcpy((int)(designer_names + (char)designers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(designer_names + designers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
                 break;
             case 2:
-                strcpy((int)(engineer_names + (char)engineers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(engineer_names + engineers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
                 break;
             case 3:
-                strcpy((int)(mechanic_names + (char)mechanics[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(mechanic_names + mechanics[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
                 break;
             case 4:
-                strcpy((int)(commercial_manager_names + (char)commercial_managers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(commercial_manager_names + commercial_managers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
                 break;
             case 5:
                 strcpy((int)(engine_names + engines[person_2].name * 0x14), (int)(panel_text + panel_control * 0x32));

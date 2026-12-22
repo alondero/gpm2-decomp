@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "chassis.h"
 
 extern int unused_0;
 extern int unused_1;
@@ -14,29 +15,28 @@ extern int unused_6;
 extern int unused_7;
 extern int unused_8;
 extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern unsigned int network_mode;
-extern unsigned char DAT_006b479c;
-extern unsigned char DAT_006b47aa;
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 
 void send_gear_ratios(int team, int seat)
 {
     struct {
-        unsigned char counter;
-        unsigned char padding[3];
         unsigned char first;
         unsigned char second;
         unsigned char third;
         unsigned char values[7];
-    } f;
+    } the_packet;
+    unsigned char the_counter;
 
     if (network_mode != 0) {
-        f.first = (unsigned char)team;
-        f.second = (unsigned char)seat;
-        f.third = (&DAT_006b47aa)[((seat * 9) << 4) + ((team * 0x1b) << 4)];
-        for (f.counter = 0; f.counter < 7; f.counter++) {
-            f.values[f.counter] = (&DAT_006b479c)[f.counter * 2 + (seat * 0x90) + team * 0x1b0];
+        the_packet.first = (unsigned char)team;
+        the_packet.second = (unsigned char)seat;
+        the_packet.third = chassis[team][seat].gears;
+        for (the_counter = 0; the_counter < 7; the_counter++) {
+            the_packet.values[the_counter] = chassis[team][seat].gear_ratio[the_counter];
         }
-        send_packet(0x6d, 0, 0xfe, 0, &f.first, 10);
+        send_packet(0x6d, 0, 0xfe, 0, &the_packet.first, 10);
     }
 }

@@ -14,27 +14,25 @@ extern int point_beside_car();
 
 void draw_focus_car_on_track(void)
 {
-#pragma pack(push, 1)
+    int local_2;
     struct {
         char local_1c[2];
         short local_1a;
-        int y;
-        int x;
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    } record_5;
+    int k;
+    int local_3;
+    int local_c;
+    int local_1;
+    int m;
 
-    _f.local_c = (int)&cars[focus_car];
-    _f.local_10 = (int)&cars[focus_car].y;
-    _f.local_4 = mouse_x - 4;
-    _f.local_8 = mouse_y - 4;
-    *(int *)_f.local_1c = point_beside_car(focus_car, cars[focus_car].lane_offset);
-    _f.x = *(short *)_f.local_1c;
-    _f.y = _f.local_1a;
-    restore_area(_f.x, _f.y, 8, 8);
-    draw_picture(cars[focus_car].heading, _f.x, _f.y, 8, 8, (int)car_pictures);
+    local_c = (int)&cars[focus_car];
+    local_3 = (int)&cars[focus_car].y;
+    local_1 = mouse_x - 4;
+    local_2 = mouse_y - 4;
+    *(int *)record_5.local_1c = point_beside_car(focus_car, cars[focus_car].lane_offset);
+    k = *(short *)record_5.local_1c;
+    m = record_5.local_1a;
+    restore_area(k, m, 8, 8);
+    draw_picture(cars[focus_car].heading, k, m, 8, 8, (int)car_pictures);
     show_area(0, 0, 0x280, 0x1cc);
 }

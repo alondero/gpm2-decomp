@@ -1,8 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ed780.
 
-extern int unused_0;
-extern int unused_1;
 extern int movie_x;
 extern int movie_width;
 extern int movie_y;
@@ -12,13 +10,13 @@ extern int repeat_movie_pixel(int, int, char, short);
 
 void draw_movie_runs(int pixels)
 {
+    char the_count;
+    int x;
+    int local_1;
     int local_8;
     int pixels_2;
     int the_pixels;
-    int x;
-    int local_1;
     int y;
-    char the_count;
 
     local_1 = movie_height;
     pixels_2 = pixels;

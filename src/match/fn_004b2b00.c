@@ -4,7 +4,6 @@
 extern int packed_run_length;
 extern char file_input_buffer[];
 extern char packed_block[];
-extern char DAT_00629d9f[];
 extern char file_output_buffer[];
 
 int compress_block(void)
@@ -51,7 +50,7 @@ int compress_block(void)
             }
             break;
         case 2:
-            if (*(unsigned char *)(DAT_00629d9f + this_count) == *(unsigned char *)(file_input_buffer + count)) {
+            if (*(unsigned char *)(file_output_buffer + this_count - 1) == *(unsigned char *)(file_input_buffer + count)) {
                 (*(char *)(file_output_buffer + local_1))--;
                 count--;
                 this_count--;

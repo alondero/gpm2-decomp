@@ -275,9 +275,9 @@ void draw_staff_offer_page(void)
         draw_money("", designers[page_subject].salary, dd + 5,
             0x9c, 0);
         draw_number((int)designers[page_subject].age, tt + 5, 0x83, 0);
-        draw_text((&ability_names)[(char)designers[page_subject].ability], rr + 5, 0x83, 0
+        draw_text((&ability_names)[designers[page_subject].ability], rr + 5, 0x83, 0
             );
-        draw_text(&designer_names + (char)designers[page_subject].id * 0x14, jj + 5, 0x75
+        draw_text(&designer_names + designers[page_subject].id * 0x14, jj + 5, 0x75
             , 0);
         draw_text((&morale_names)[designers[page_subject].morale],
             hh + 5, 0x83, 0);
@@ -286,9 +286,9 @@ void draw_staff_offer_page(void)
         draw_text(ii.slot28, uu + 5, 0x69, 0);
         draw_number((int)designers[page_choice_1].age, tt + gg + 5, 0x83, 0
             );
-        draw_text((&ability_names)[(char)designers[page_choice_1].ability],
+        draw_text((&ability_names)[designers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
-        text_4 = &designer_names + (char)designers[page_choice_1].id * 0x14;
+        text_4 = &designer_names + designers[page_choice_1].id * 0x14;
         draw_text(text_4, jj + gg + 5, 0x75, 0);
         if (page_choice_1 == 0x20) {
             LoadStringA(app_instance, 0x1fef, &text_buffer, 0xff);
@@ -343,9 +343,9 @@ void draw_staff_offer_page(void)
         draw_money("", engineers[page_subject].salary, dd + 5,
             0x9c, 0);
         draw_number((int)engineers[page_subject].age, tt + 5, 0x83, 0);
-        draw_text((&ability_names)[(char)engineers[page_subject].ability], rr + 5, 0x83, 0
+        draw_text((&ability_names)[engineers[page_subject].ability], rr + 5, 0x83, 0
             );
-        draw_text(&engineer_names + (char)engineers[page_subject].id * 0x14, jj + 5, 0x75
+        draw_text(&engineer_names + engineers[page_subject].id * 0x14, jj + 5, 0x75
             , 0);
         draw_text((&morale_names)[engineers[page_subject].morale],
             hh + 5, 0x83, 0);
@@ -354,9 +354,9 @@ void draw_staff_offer_page(void)
         draw_text(ii.slot34, uu + 5, 0x68, 0);
         draw_number((int)engineers[page_choice_1].age, tt + gg + 5, 0x83, 0
             );
-        draw_text((&ability_names)[(char)engineers[page_choice_1].ability],
+        draw_text((&ability_names)[engineers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
-        text_4 = &engineer_names + (char)engineers[page_choice_1].id * 0x14;
+        text_4 = &engineer_names + engineers[page_choice_1].id * 0x14;
         draw_text(text_4, jj + gg + 5, 0x75, 0);
         if (page_choice_1 == 0x20) {
             LoadStringA(app_instance, 0x1ff0, &text_buffer, 0xff);
@@ -413,18 +413,18 @@ void draw_staff_offer_page(void)
         draw_text((&morale_names)[mechanics[page_subject].morale],
             hh + 5, 0x83, 0);
         draw_number((int)mechanics[page_subject].age, tt + 5, 0x83, 0);
-        draw_text((&ability_names)[(char)mechanics[page_subject].ability], rr + 5, 0x83, 0
+        draw_text((&ability_names)[mechanics[page_subject].ability], rr + 5, 0x83, 0
             );
-        draw_text(&mechanic_names + (char)mechanics[page_subject].id * 0x14, jj + 5, 0x75
+        draw_text(&mechanic_names + mechanics[page_subject].id * 0x14, jj + 5, 0x75
             , 0);
         LoadStringA(app_instance, 0x195b, &text_buffer, 0xff);
         ii.slot40 = &text_buffer;
         draw_text(ii.slot40, uu + 5, 0x68, 0);
         draw_number((int)mechanics[page_choice_1].age, tt + gg + 5, 0x83, 0
             );
-        draw_text((&ability_names)[(char)mechanics[page_choice_1].ability],
+        draw_text((&ability_names)[mechanics[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
-        text_4 = &mechanic_names + (char)mechanics[page_choice_1].id * 0x14;
+        text_4 = &mechanic_names + mechanics[page_choice_1].id * 0x14;
         draw_text(text_4, jj + gg + 5, 0x75, 0);
         if (page_choice_1 == 0x20) {
             LoadStringA(app_instance, 0x1ff1, &text_buffer, 0xff);
@@ -478,9 +478,9 @@ void draw_staff_offer_page(void)
         draw_money("", commercial_managers[page_subject].salary, dd + 5,
             0x9c, 0);
         draw_number((int)commercial_managers[page_subject].age, tt + 5, 0x83, 0);
-        draw_text((&ability_names)[(char)commercial_managers[page_subject].ability], rr + 5, 0x83, 0
+        draw_text((&ability_names)[commercial_managers[page_subject].ability], rr + 5, 0x83, 0
             );
-        draw_text(&commercial_manager_names + (char)commercial_managers[page_subject].id * 0x14, jj + 5, 0x75
+        draw_text(&commercial_manager_names + commercial_managers[page_subject].id * 0x14, jj + 5, 0x75
             , 0);
         draw_text((&morale_names)[commercial_managers[page_subject].morale],
             hh + 5, 0x83, 0);
@@ -489,9 +489,9 @@ void draw_staff_offer_page(void)
         draw_text(ii.slot46, uu + 5, 0x68, 0);
         draw_number((int)commercial_managers[page_choice_1].age, tt + gg + 5, 0x83, 0
             );
-        draw_text((&ability_names)[(char)commercial_managers[page_choice_1].ability],
+        draw_text((&ability_names)[commercial_managers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
-        text_4 = &commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14;
+        text_4 = &commercial_manager_names + commercial_managers[page_choice_1].id * 0x14;
         draw_text(text_4, jj + gg + 5, 0x75, 0);
         if (page_choice_1 == 0x20) {
             LoadStringA(app_instance, 0x1ff2, &text_buffer, 0xff);

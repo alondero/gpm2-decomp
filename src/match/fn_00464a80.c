@@ -3,9 +3,6 @@
 
 #include "team.h"
 
-extern int unused_0;
-extern char DAT_0069f03d[];
-
 int copy_better_parts(int team, int other_team, int component)
 {
     int i;
@@ -14,8 +11,8 @@ int copy_better_parts(int team, int other_team, int component)
 
     i = 0;
     if (component >= 0x13) {
-        if (((unsigned char (*)[3704])(DAT_0069f03d + component))[other_team][0] < ((unsigned char (*)[3704])(DAT_0069f03d + component))[team][0]) {
-            ((char (*)[3704])(DAT_0069f03d + component))[other_team][0] = ((char (*)[3704])(DAT_0069f03d + component))[team][0];
+        if (teams[other_team].line_progress[component - 0x13] < teams[team].line_progress[component - 0x13]) {
+            teams[other_team].line_progress[component - 0x13] = teams[team].line_progress[component - 0x13];
         }
     }
     else {

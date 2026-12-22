@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043ebd0.
 
+#include "driver.h"
+
 extern unsigned int page_choice_2;
-extern unsigned char DAT_006adb2b;
 extern unsigned int panel_y;
 extern unsigned int panel_x;
 extern unsigned char *short_rating_bars;
@@ -30,7 +31,7 @@ void draw_driver_rating(int row, int redraw)
     if (redraw != 0) {
         shade_area(the_xpos + panel_x, the_ypos + panel_y, 0x4b, 0x10, 0x400);
     }
-    draw_panel_text((&short_rating_bars)[(char)(&DAT_006adb2b)[row + page_choice_2 * 0xae]],
+    draw_panel_text((&short_rating_bars)[(char)(&drivers[page_choice_2].character)[row]],
         the_xpos, the_ypos, 0, 0xdc);
     if (redraw != 0) {
         show_area(the_xpos + panel_x, the_ypos + panel_y, 0x50, 0x10);

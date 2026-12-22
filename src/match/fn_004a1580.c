@@ -10,6 +10,13 @@
 #include "result.h"
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern short focus_car;
 extern short car_count;
 extern char text_buffer;
@@ -32,7 +39,7 @@ void draw_lap_time_bar(void)
     fill_area(0x1c, 0xb8, 0x82, 0xc, 0x28);
     fill_area(0xa8, 0xb8, 0x78, 0xc, 0x28);
     text_colour = 10;
-    if (!(((focus_car + 0) < car_count) &&
+    if (!((focus_car < car_count) &&
         (cars[focus_car].lap_minutes != 9999))) {
         LoadStringA(app_instance, 0x1c05, &text_buffer, 0xff);
         format_4 = (int)&text_buffer;

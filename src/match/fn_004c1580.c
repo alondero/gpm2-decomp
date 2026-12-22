@@ -12,7 +12,7 @@ int mechanics_capacity(int mechanic)
     if ((mechanic < 0) || (mechanic >= 0x20)) {
         mechanic = 0;
     }
-    result = (char)mechanics[mechanic].ability * 0x32;
+    result = mechanics[mechanic].ability * 0x32;
     for (; the_assistant < 5; the_assistant = the_assistant + 1) {
         result = result + (int)mechanics[mechanic].assistants[the_assistant] *
             (the_assistant + 1) * 0x14;

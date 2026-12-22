@@ -21,8 +21,6 @@ extern unsigned char wind_tunnel_was_used;
 extern int page_event;
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_006b47fc[];
-extern char DAT_006b4802[];
 extern int mouse_x;
 extern int mouse_y;
 extern char text_buffer[];
@@ -57,24 +55,19 @@ extern double atan2();
 
 void wind_tunnel_page_action(void)
 {
-#pragma pack(push, 1)
+    int local_5;
+    char local_4[4];
+    int local_18;
+    int local_50;
+    char local_34[4];
+    char local_10[4];
+    int local_3;
+    int text_8;
+    int local_6;
+    char local_24[4];
+    int local_20;
+    int the_control_value;
     struct {
-        int text;
-        int title;
-        int local_50;
-        char local_4c[4];
-        int local_48;
-        char local_44[4];
-        int local_40;
-        char local_3c[4];
-        int local_38;
-        char local_34[4];
-        int local_30;
-        char local_2c[4];
-        int local_28;
-        char local_24[4];
-        int local_20;
-        int control_value;
         int file;
         int local_14;
         int local_10;
@@ -83,8 +76,11 @@ void wind_tunnel_page_action(void)
         short front_wing;
         short rear_wing;
         int local_4;
-    } _f;
-#pragma pack(pop)
+    } packet_2;
+    int local_2;
+    int title_m;
+    char local_1[4];
+    char local_44[4];
 
     switch (active_control) {
     case 0:
@@ -104,44 +100,44 @@ void wind_tunnel_page_action(void)
     case 2:
         if (wind_tunnel_state == 0) {
             wind_tunnel_was_used = 1;
-            _f.local_c = current_track.wing_angle;
+            packet_2.local_c = current_track.wing_angle;
             current_track.wing_angle = 1;
-            _f.local_4 = wing_angle_for_weather();
-            _f.local_10 = wing_reference_angle();
-            _f.front_wing = chassis[player_team][page_choice_2].front_wing;
-            _f.rear_wing = chassis[player_team][page_choice_2].rear_wing;
+            packet_2.local_4 = wing_angle_for_weather();
+            packet_2.local_10 = wing_reference_angle();
+            packet_2.front_wing = chassis[player_team][page_choice_2].front_wing;
+            packet_2.rear_wing = chassis[player_team][page_choice_2].rear_wing;
             chassis[player_team][page_choice_2].front_wing = 0;
             chassis[player_team][page_choice_2].rear_wing = 0;
             work_out_performance(0);
-            chassis[player_team][page_choice_2].front_wing = _f.front_wing;
-            chassis[player_team][page_choice_2].rear_wing = _f.rear_wing;
-            current_track.wing_angle = _f.local_c;
-            _f.local_14 = (*(short *)(DAT_006b4802 + player_team * 0x1b0 + page_choice_2 * 0x90) / 0x64 + 0x32) * 0x64;
-            if (_f.front_wing != _f.local_4) {
-                if (_f.front_wing > _f.local_4) {
-                    _f.front_wing = _f.front_wing - _f.local_4 >> 1;
+            chassis[player_team][page_choice_2].front_wing = packet_2.front_wing;
+            chassis[player_team][page_choice_2].rear_wing = packet_2.rear_wing;
+            current_track.wing_angle = packet_2.local_c;
+            packet_2.local_14 = (chassis[player_team][page_choice_2].top_speed / 0x64 + 0x32) * 0x64;
+            if (packet_2.front_wing != packet_2.local_4) {
+                if (packet_2.front_wing > packet_2.local_4) {
+                    packet_2.front_wing = packet_2.front_wing - packet_2.local_4 >> 1;
                 }
                 else {
-                    _f.front_wing = _f.local_4 - _f.front_wing >> 1;
+                    packet_2.front_wing = packet_2.local_4 - packet_2.front_wing >> 1;
                 }
             }
-            if (_f.rear_wing != _f.local_10) {
-                if (_f.rear_wing > _f.local_10) {
-                    _f.rear_wing = _f.rear_wing - _f.local_10 >> 1;
+            if (packet_2.rear_wing != packet_2.local_10) {
+                if (packet_2.rear_wing > packet_2.local_10) {
+                    packet_2.rear_wing = packet_2.rear_wing - packet_2.local_10 >> 1;
                 }
                 else {
-                    _f.rear_wing = _f.local_10 - _f.rear_wing >> 1;
+                    packet_2.rear_wing = packet_2.local_10 - packet_2.rear_wing >> 1;
                 }
-                _f.front_wing = ((&_f.rear_wing)[0]) + _f.front_wing;
+                packet_2.front_wing = ((&packet_2.rear_wing)[0]) + packet_2.front_wing;
             }
-            if (_f.front_wing < 0xa) {
-                _f.local_14 -= _f.front_wing * 0x50;
+            if (packet_2.front_wing < 0xa) {
+                packet_2.local_14 -= packet_2.front_wing * 0x50;
             }
             else {
-                _f.local_14 -= _f.front_wing * 0x3c;
+                packet_2.local_14 -= packet_2.front_wing * 0x3c;
             }
-            straight_speeds[player_team][page_choice_2].speed[0] = _f.local_14 / 0x64;
-            corner_speeds[player_team][page_choice_2].speed[0] = ((0xb4 - chassis[player_team][page_choice_2].front_wing) + chassis[player_team][page_choice_2].rear_wing >> 1) + *(short *)(DAT_006b47fc + player_team * 0x1b0 + page_choice_2 * 0x90) / 0x64 + 0x28;
+            straight_speeds[player_team][page_choice_2].speed[0] = packet_2.local_14 / 0x64;
+            corner_speeds[player_team][page_choice_2].speed[0] = ((0xb4 - chassis[player_team][page_choice_2].front_wing) + chassis[player_team][page_choice_2].rear_wing >> 1) + chassis[player_team][page_choice_2].corner_penalty / 0x64 + 0x28;
             if (straight_speeds[player_team][page_choice_2].speed[0] - 0xa <= corner_speeds[player_team][page_choice_2].speed[0]) {
                 corner_speeds[player_team][page_choice_2].speed[0] = straight_speeds[player_team][page_choice_2].speed[0] - 0xa;
             }
@@ -164,19 +160,19 @@ void wind_tunnel_page_action(void)
         *(short *)tunnel_point_count = (short)tunnel_point;
         break;
     case 7:
-        _f.file = _lcreat("tunnel1.wtd", 0);
-        _lwrite(_f.file, (int)tunnel_point_count, 2);
-        _lwrite(_f.file, (int)tunnel_points, 0x960);
-        _lclose(_f.file);
+        packet_2.file = _lcreat("tunnel1.wtd", 0);
+        _lwrite(packet_2.file, (int)tunnel_point_count, 2);
+        _lwrite(packet_2.file, (int)tunnel_points, 0x960);
+        _lclose(packet_2.file);
         break;
     default:
         if (ui_mode == 0xa) {
-            _f.control_value = panel_controls[panel_control].value;
+            the_control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            the_control_value = page_controls[active_control].value;
         }
-        if (_f.control_value >= 0x64) {
+        if (the_control_value >= 0x64) {
             icon_bar_action();
             return;
         }
@@ -185,68 +181,68 @@ void wind_tunnel_page_action(void)
         switch (active_control) {
         case 4:
             if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0 >= 90.0) {
-                *(int *)_f.local_2c = 0;
-                _f.local_28 = 0x40568000;
+                *(int *)local_1 = 0;
+                local_18 = 0x40568000;
             }
             else {
-                *(double *)_f.local_2c = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0;
+                *(double *)local_1 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0;
             }
-            if (*(double *)_f.local_2c > 0.0) {
+            if (*(double *)local_1 > 0.0) {
                 if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0 >= 90.0) {
-                    *(int *)_f.local_34 = 0;
-                    _f.local_30 = 0x40568000;
+                    *(int *)local_34 = 0;
+                    local_2 = 0x40568000;
                 }
                 else {
-                    *(double *)_f.local_34 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0;
+                    *(double *)local_34 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0;
                 }
-                _f.local_20 = _f.local_30;
-                *(int *)_f.local_24 = *(int *)_f.local_34;
+                local_20 = local_2;
+                *(int *)local_24 = *(int *)local_34;
             }
             else {
-                *(int *)_f.local_24 = 0;
-                _f.local_20 = 0;
+                *(int *)local_24 = 0;
+                local_20 = 0;
             }
-            chassis[page_choice_1][page_choice_2].front_wing = (int)*(double *)_f.local_24;
+            chassis[page_choice_1][page_choice_2].front_wing = (int)*(double *)local_24;
             draw_wing_angles(1, 1);
             break;
         case 5:
             if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0 >= 90.0) {
-                *(int *)_f.local_44 = 0;
-                _f.local_40 = 0x40568000;
+                *(int *)local_44 = 0;
+                local_5 = 0x40568000;
             }
             else {
-                *(double *)_f.local_44 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0;
+                *(double *)local_44 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0;
             }
-            if (*(double *)_f.local_44 > 0.0) {
+            if (*(double *)local_44 > 0.0) {
                 if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0 >= 90.0) {
-                    *(int *)_f.local_4c = 0;
-                    _f.local_48 = 0x40568000;
+                    *(int *)local_10 = 0;
+                    local_6 = 0x40568000;
                 }
                 else {
-                    *(double *)_f.local_4c = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0;
+                    *(double *)local_10 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0;
                 }
-                _f.local_38 = _f.local_48;
-                *(int *)_f.local_3c = *(int *)_f.local_4c;
+                local_3 = local_6;
+                *(int *)local_4 = *(int *)local_10;
             }
             else {
-                *(int *)_f.local_3c = 0;
-                _f.local_38 = 0;
+                *(int *)local_4 = 0;
+                local_3 = 0;
             }
-            chassis[page_choice_1][page_choice_2].rear_wing = (int)*(double *)_f.local_3c;
+            chassis[page_choice_1][page_choice_2].rear_wing = (int)*(double *)local_4;
             draw_wing_angles(1, 1);
             break;
         }
-        if ((active_control == 4 || active_control == 5) && (network_mode == 2 || (_f.local_50 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0)) {
+        if ((active_control == 4 || active_control == 5) && (network_mode == 2 || (local_50 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0)) {
             send_wing_angles(page_choice_1, page_choice_2);
         }
     }
     else {
         if (active_control >= 4 && active_control <= 5) {
             LoadStringA(app_instance, 0x1a93, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
+            title_m = (int)title_buffer;
             LoadStringA(app_instance, 0x1a92, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_message(main_window, _f.text, _f.title, 0x10);
+            text_8 = (int)text_buffer;
+            show_message(main_window, text_8, title_m, 0x10);
             active_control = 0x270f;
             restart_timers();
         }

@@ -11,8 +11,6 @@ extern unsigned int class_instance;
 extern unsigned int main_window;
 extern char message_class_name[];
 extern char chat_class_name[];
-extern char s_NullClass_0071b9c0[];
-extern char s_myedit_0071ba14[];
 int chat_edit_proc();
 LRESULT message_window_proc();
 int empty_window_proc();
@@ -37,7 +35,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     s.local_34.lpfnWndProc = (void *)chat_edit_proc;
     s.local_34.hInstance = class_instance;
     s.local_34.lpszMenuName = (LPCSTR)0x0;
-    s.local_34.lpszClassName = s_myedit_0071ba14;
+    s.local_34.lpszClassName = "myedit";
     s.local_34.style = GetClassLongA(s.hWnd, -0x1a);
     s.local_34.cbClsExtra = GetClassLongA(s.hWnd, -0x14);
     s.local_34.cbWndExtra = GetClassLongA(s.hWnd, -0x12);
@@ -61,7 +59,7 @@ unsigned int register_chat_classes(HINSTANCE instance)
     s.local_34.hIcon = (HICON)GetClassLongA(link_window, -0xe);
     s.local_34.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_WAIT);
     s.local_34.lpszMenuName = (LPCSTR)0x0;
-    s.local_34.lpszClassName = s_NullClass_0071b9c0;
+    s.local_34.lpszClassName = "NullClass";
     s.local_34.hbrBackground = (HBRUSH)0x6;
     s.local_34.hInstance = instance;
     s.local_34.style = 0x1003;

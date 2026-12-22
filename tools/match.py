@@ -715,7 +715,7 @@ def assemble_sources(paths, config, objects):
 
 
 # Compilers running at once; never more than half the processors.
-MAX_WORKERS = 8
+MAX_WORKERS = 12
 INCLUDE_LINE = re.compile(rb'(?m)^\s*#\s*include\s+"([^"]+)"')
 
 
@@ -898,6 +898,21 @@ class Session:
             else:
                 report[path] = {"error": None, "functions": self.evaluate_object(outcome.read_bytes())}
         return kind, description, report
+
+    def exact_sources(self, paths, cache="obj"):
+        """The set of these sources whose functions are all EXACT. Much quicker than a full report for wrong guesses."""
+        _, _, compiled = compile_sources(paths, cache=cache)
+        return {path for path, outcome in compiled.items() if not isinstance(outcome, str) and self.is_exact(outcome.read_bytes())}
+
+    def is_exact(self, obj_bytes):
+        obj = CoffObject(obj_bytes)
+        functions = list(obj.functions())
+        for symbol, section, start, end in functions:
+            va = symbol_va(symbol["name"])
+            linked, problems = link_function(obj, symbol, section, start, end, self.oracle, self.table)
+            if problems or va not in self.inventory or linked != self._oracle_info(va)["target"]:
+                return False
+        return bool(functions)
 
     def game_functions(self):
         return [va for va in self.inventory if va < GAME_CODE_END]

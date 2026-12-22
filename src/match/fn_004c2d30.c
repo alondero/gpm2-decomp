@@ -19,21 +19,21 @@ struct block_8 work_on_line(int team, int line)
     int local_4_l;
 
     person_index = find_designer(team);
-    local_18_b = (char)designers[person_index].ability * 0xa;
+    local_18_b = designers[person_index].ability * 0xa;
     local_18_b += designers[person_index].assistants[1];
     local_18_b += designers[person_index].assistants[2] * 2;
     local_18_b += designers[person_index].assistants[3] * 3;
     local_18_b += designers[person_index].assistants[4] * 5;
     local_18_b = (unsigned int)(teams[team].line_share[0].line[line] * teams[team].line_share[0].overall * local_18_b) / 0x190;
     person_index = find_engineer(team);
-    local_4_l = (char)engineers[person_index].ability * 0xf;
+    local_4_l = engineers[person_index].ability * 0xf;
     local_4_l += engineers[person_index].assistants[1];
     local_4_l += engineers[person_index].assistants[2] * 2;
     local_4_l += engineers[person_index].assistants[3] * 5;
     local_4_l += engineers[person_index].assistants[4] * 7;
     local_4_l = (unsigned int)(teams[team].line_share[1].line[line] * teams[team].line_share[1].overall * local_4_l) / 0x190;
     person_index = find_mechanic(team);
-    local_10_f = (char)mechanics[person_index].ability * 5;
+    local_10_f = mechanics[person_index].ability * 5;
     local_10_f += mechanics[person_index].assistants[1];
     local_10_f += mechanics[person_index].assistants[2] * 2;
     local_10_f += mechanics[person_index].assistants[3] * 5;

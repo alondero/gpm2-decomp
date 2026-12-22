@@ -6,11 +6,11 @@
 #include "control.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern unsigned int page_choice_1;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
-extern unsigned int DAT_006e5724;
-extern unsigned int DAT_006e5728;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_split(int x, int width);

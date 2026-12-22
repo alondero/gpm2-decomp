@@ -6,21 +6,19 @@
 
 void limit_colour_map(LPCSTR name)
 {
-    struct {
-        unsigned int loop;
-        unsigned char bytes[256];
-        HFILE handle;
-    } f;
+    unsigned char bytes_2[256];
+    HFILE handle_2;
+    unsigned int this_loop;
 
-    f.handle = _lopen(name, 0);
-    _lread(f.handle, f.bytes, 0x100);
-    _lclose(f.handle);
-    for (f.loop = 0; f.loop < 0x100; f.loop = f.loop + 1) {
-        if ((f.bytes[f.loop] < 10) || (0xf5 <= f.bytes[f.loop])) {
-            f.bytes[f.loop] = 0x12;
+    handle_2 = _lopen(name, 0);
+    _lread(handle_2, bytes_2, 0x100);
+    _lclose(handle_2);
+    for (this_loop = 0; this_loop < 0x100; this_loop = this_loop + 1) {
+        if ((bytes_2[this_loop] < 10) || (0xf5 <= bytes_2[this_loop])) {
+            bytes_2[this_loop] = 0x12;
         }
     }
-    f.handle = _lcreat(name, 0);
-    _lwrite(f.handle, (LPCCH)f.bytes, 0x100);
-    _lclose(f.handle);
+    handle_2 = _lcreat(name, 0);
+    _lwrite(handle_2, (LPCCH)bytes_2, 0x100);
+    _lclose(handle_2);
 }

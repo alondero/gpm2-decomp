@@ -1,13 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dc5f0.
 
+#include "mail.h"
 #include "team.h"
 
-extern char DAT_005beb92[];
-extern char DAT_005beb96[];
-extern char DAT_005beb9a[];
-extern char DAT_005beb9e[];
-extern char DAT_005beba2[];
 extern int page_choice_3;
 extern char text_buffer[];
 extern char text_colour;
@@ -47,7 +43,7 @@ void draw_bank_mail(int team)
     sprintf((int)text_9, the_format, trim_name(*(int *)(manager_names + teams[team].manager * 4), (int)trimmed_2));
     draw_text((int)text_9, 0x78, p, 0);
     p += 0x10;
-    switch (((int (*)[735])(DAT_005beb92 + page_choice_3 * 0x2a))[team][0]) {
+    switch (mail[team][page_choice_3].values[0]) {
     case 0x14:
         LoadStringA(app_instance, 0x229e, (int)text_buffer, 0xff);
         this_text = (int)text_buffer;
@@ -55,20 +51,20 @@ void draw_bank_mail(int team)
         if ((unsigned int)teams[team].loan_races_left < 0x20) {
             LoadStringA(app_instance, 0x229f, (int)text_buffer, 0xff);
             format_6 = (int)text_buffer;
-            sprintf((int)text_9, format_6, prefixed_money_text("", ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format_6, prefixed_money_text("", mail[team][page_choice_3].values[1]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
         else {
             LoadStringA(app_instance, 0x22a0, (int)text_buffer, 0xff);
             format = (int)text_buffer;
-            sprintf((int)text_9, format, prefixed_money_text("", ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format, prefixed_money_text("", mail[team][page_choice_3].values[1]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
         LoadStringA(app_instance, 0x22a1, (int)text_buffer, 0xff);
         this_format = (int)text_buffer;
-        sprintf((int)text_9, this_format, prefixed_money_text("", ((int (*)[735])(DAT_005beb9a + page_choice_3 * 0x2a))[team][0]), ((int (*)[735])(DAT_005beb9e + page_choice_3 * 0x2a))[team][0], prefixed_money_text_2("", ((int (*)[735])(DAT_005beba2 + page_choice_3 * 0x2a))[team][0]));
+        sprintf((int)text_9, this_format, prefixed_money_text("", mail[team][page_choice_3].values[2]), mail[team][page_choice_3].values[3], prefixed_money_text_2("", mail[team][page_choice_3].values[4]));
         p += 0x10;
         draw_text((int)text_9, 0x78, p, 0);
         LoadStringA(app_instance, 0xa18, (int)text_buffer, 0xff);
@@ -85,19 +81,19 @@ void draw_bank_mail(int team)
         if ((unsigned int)teams[team].loan_races_left > 0) {
             LoadStringA(app_instance, 0x22a4, (int)text_buffer, 0xff);
             format_a = (int)text_buffer;
-            sprintf((int)text_9, format_a, prefixed_money_text("", ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format_a, prefixed_money_text("", mail[team][page_choice_3].values[1]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
             LoadStringA(app_instance, 0x22a5, (int)text_buffer, 0xff);
             format_2 = (int)text_buffer;
-            sprintf((int)text_9, format_2, prefixed_money_text("", ((int (*)[735])(DAT_005beb9a + page_choice_3 * 0x2a))[team][0]), ((int (*)[735])(DAT_005beba2 + page_choice_3 * 0x2a))[team][0], prefixed_money_text_2("", ((int (*)[735])(DAT_005beb9e + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format_2, prefixed_money_text("", mail[team][page_choice_3].values[2]), mail[team][page_choice_3].values[4], prefixed_money_text_2("", mail[team][page_choice_3].values[3]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
         }
         else {
             LoadStringA(app_instance, 0x22a6, (int)text_buffer, 0xff);
             format_b = (int)text_buffer;
-            sprintf((int)text_9, format_b, prefixed_money_text("", ((int (*)[735])(DAT_005beb96 + page_choice_3 * 0x2a))[team][0]));
+            sprintf((int)text_9, format_b, prefixed_money_text("", mail[team][page_choice_3].values[1]));
             p += 0x10;
             draw_text((int)text_9, 0x78, p, 0);
             p += 0x10;

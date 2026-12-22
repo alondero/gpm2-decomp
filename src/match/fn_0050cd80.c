@@ -11,10 +11,6 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_2;
-extern int unused_0;
-extern int unused_1;
-extern int unused_0;
 extern char compare_unsigned[];
 extern int network_player;
 extern int network_mode;
@@ -23,10 +19,8 @@ extern char car_incident[];
 extern short car_order;
 extern char laps_to_run[];
 extern short car_count;
-extern char DAT_0069cbb0[];
 extern char season_tracks[];
 extern short race_index;
-extern char DAT_006b4802[];
 extern int FUN_0049d630();
 extern int car_in_place();
 extern int play_out_last_laps();
@@ -69,7 +63,7 @@ void play_out_race(void)
     unsigned char count_7;
     int other_car;
     int car_4;
-    int local_19;
+    int top_speed_l;
     int this_car;
     int local_7;
     char local_18[156];
@@ -111,8 +105,8 @@ void play_out_race(void)
             FUN_0049d630(this_car);
             *(char *)((char *)&local_2 + this_car * 6) = (char)this_car;
             *(int *)((char *)&local_3 + this_car * 6) = cars[this_car].corner_speed[0] + cars[this_car].straight_speed[0] * 2;
-            local_19 = *(short *)(DAT_006b4802 + cars[this_car].seat * 0x90 + cars[this_car].team * 0x1b0);
-            *(int *)((char *)&local_3 + this_car * 6) = (unsigned int)local_19 / 0x64 * 2 - (unsigned int)cars[this_car].brake_slowdown / 0xa;
+            top_speed_l = chassis[cars[this_car].team][cars[this_car].seat].top_speed;
+            *(int *)((char *)&local_3 + this_car * 6) = (unsigned int)top_speed_l / 0x64 * 2 - (unsigned int)cars[this_car].brake_slowdown / 0xa;
             if ((unsigned int)*(int *)((char *)&local_3 + this_car * 6) < 0) {
                 *(int *)((char *)&local_3 + this_car * 6) = 1;
             }
@@ -349,7 +343,7 @@ void play_out_race(void)
                     }
                     local_23 = cars[car_4].race_fraction + ((cars[car_4].race_hours * 0x3c + cars[car_4].race_minutes) * 0x3c + cars[car_4].race_seconds) * 0x3e8;
                     local_5 = local_23;
-                    local_23 -= ((unsigned short)session_track.pole_fraction + (session_track.pole_minutes * 0x3c + session_track.pole_seconds) * 0x3e8) * roll_a;
+                    local_23 -= (session_track.pole_fraction + (session_track.pole_minutes * 0x3c + session_track.pole_seconds) * 0x3e8) * roll_a;
                     cars[car_4].race_fraction = (unsigned int)local_23 % 0x3e8;
                     cars[car_4].race_seconds = (unsigned int)((unsigned int)local_23 / 0x3e8) % 0x3c;
                     cars[car_4].race_minutes = (unsigned int)((unsigned int)local_23 / 0xea60) % 0x3c;
@@ -423,7 +417,7 @@ void play_out_race(void)
                 break;
             }
         }
-        local_4 = (unsigned short)session_track.pole_fraction + (session_track.pole_minutes * 0x3c + session_track.pole_seconds) * 0x3e8;
+        local_4 = session_track.pole_fraction + (session_track.pole_minutes * 0x3c + session_track.pole_seconds) * 0x3e8;
         for (this_car = 0; car_count > this_car; this_car++) {
             if (cars[this_car].laps_since_pit == *(short *)laps_to_run && cars[this_car].state == 0x96) {
                 local_23 = cars[this_car].race_fraction + ((cars[this_car].race_hours * 0x3c + cars[this_car].race_minutes) * 0x3c + cars[this_car].race_seconds) * 0x3e8;
@@ -478,7 +472,7 @@ void play_out_race(void)
         }
         for (this_car = 0; this_car < 0x27; this_car++) {
             if (cars[this_car].status < 8 || cars[this_car].status == 0x19) {
-                add_race_time((int)DAT_0069cbb0, this_car, cars[this_car].race_hours, cars[this_car].race_minutes, cars[this_car].race_seconds, cars[this_car].race_fraction, cars[this_car].lap);
+                add_race_time((int)race_finishers, this_car, cars[this_car].race_hours, cars[this_car].race_minutes, cars[this_car].race_seconds, cars[this_car].race_fraction, cars[this_car].lap);
                 for (p = 0; p < 0x13; p++) {
                     if (part_can_fail(cars[this_car].team, cars[this_car].seat, p) != 0 && teams[cars[this_car].team].control == 1) {
                         condition_2 = (int)(&chassis[cars[this_car].team][cars[this_car].seat].condition[p]);

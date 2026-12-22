@@ -9,6 +9,19 @@
 #undef WinGStretchBlt
 #include "window.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
 extern unsigned int memory_dc;
 extern unsigned int palette;
 extern unsigned int current_window;
@@ -30,7 +43,7 @@ void paint_window(int window, int x, int y, int width, int height, unsigned char
     local_2 = 1;
     if (((0 <= window) && (windows[window].handle != 0)) &&
         (windows[window].in_use != 0)) {
-        if (window + 0 == current_window) {
+        if (window == current_window) {
             local_2 = 0;
         }
         if (local_2 != 0) {

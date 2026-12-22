@@ -4,7 +4,6 @@
 #include "part.h"
 #include "team.h"
 
-extern char DAT_0069f16c[];
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -45,7 +44,7 @@ void fit_cheapest_parts(int team, int seat, int first_component, int end_compone
             part_2 = newest_part(team, this_component);
             for (i = 0; i <= part_2; i++) {
                 if (parts[(this_component << 4) + i].cost <= the_cost) {
-                    local_1 = ((unsigned char (*)[16])(DAT_0069f16c + team * 0xe78 + i))[this_component][0];
+                    local_1 = ((unsigned char (*)[16])(&teams[team].part_owned[0][i]))[this_component][0];
                     the_cost = parts[(this_component << 4) + local_1].cost;
                     *(int *)(local_8 + this_component * 4) = local_1;
                 }
@@ -62,7 +61,7 @@ void fit_cheapest_parts(int team, int seat, int first_component, int end_compone
         title_m = (int)title_buffer;
         if (show_message(main_window, (int)this_text, title_m, 1) == 1) {
             for (this_component = first_component; this_component < end_component; this_component++) {
-                if (part_can_be_chosen(team, seat, this_component) != 0 && fit_part(team, seat, this_component, *(int *)(local_8 + this_component * 4), 0) == 0 && take_spare_parts(team, ((unsigned char (*)[16])(DAT_0069f16c + team * 0xe78 + i))[this_component][0]) != 0) {
+                if (part_can_be_chosen(team, seat, this_component) != 0 && fit_part(team, seat, this_component, *(int *)(local_8 + this_component * 4), 0) == 0 && take_spare_parts(team, ((unsigned char (*)[16])(&teams[team].part_owned[0][i]))[this_component][0]) != 0) {
                     fit_part(team, seat, this_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][lowest_rated_part(team, this_component)]))[this_component][0], 0);
                 }
             }

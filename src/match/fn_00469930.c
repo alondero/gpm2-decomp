@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef strcpy
 #undef strrchr
+#include "window.h"
 #include "control.h"
 #include "chassis.h"
 #include "driver.h"
@@ -14,8 +15,6 @@
 
 extern char seat_page_drivers;
 extern int page_choice_1;
-extern char DAT_006b47ae;
-extern char DAT_006b47fa;
 extern char tick_cross_pictures;
 extern char text_buffer;
 extern short player_team;
@@ -39,22 +38,22 @@ int strrchr();
 
 void draw_seat_and_car_page(void)
 {
-    int this_stringptr;
+    int the_driver;
+    unsigned int out_2[1];
     int row_n;
+    int this_stringptr;
     int m;
     int this_pit;
     char *split_5;
+    int modeflag_7;
+    char the_text[52];
     char *the_name;
     int total_4;
     int status_5;
     int iconx_5;
     int the_rowcopy;
-    int the_target;
-    char the_text[52];
-    int the_driver;
-    int modeflag_7;
     int this_scan;
-    unsigned int out_2[1];
+    int the_target;
 
     iconx_5 = 0x8b;
     m = 0x10;
@@ -65,12 +64,12 @@ void draw_seat_and_car_page(void)
     draw_page_background(0x5d);
     if (modeflag_7 != 0) {
         for (row_n = 0; row_n < 3; row_n = row_n + 1) {
-            if (*(short *)((&DAT_006b47fa + ((player_team * 0x1b0) + 0) + row_n * 0x90)) >= 0) {
+            if (*(short *)((&chassis[player_team][row_n].season_built)) >= 0) {
                 draw_team_car((int)player_team, row_n, row_n, 0x7fff);
             }
         }
         for (row_n = 0; row_n < 3; row_n = row_n + 1) {
-            if (*(short *)((&DAT_006b47fa + ((player_team * 0x1b0) + 0) + row_n * 0x90)) >= 0) {
+            if (*(short *)((&chassis[player_team][row_n].season_built)) >= 0) {
                 if (!((unsigned int)teams[player_team].absent == 0 &&
                     (car_is_legal((int)player_team, row_n, out_2) != 0))) {
                     status_5 = 3;
@@ -81,7 +80,7 @@ void draw_seat_and_car_page(void)
                     for (this_pit = 0; this_pit < 0x13; this_pit = this_pit + 1) {
                         if (part_can_be_changed(page_choice_1, row_n, this_pit) != 0) {
                             the_target = the_target + 100;
-                            total_4 = total_4 + ((short *)((int)(&DAT_006b47ae) + row_n * 0x90 + page_choice_1 * 0x1b0))[this_pit];
+                            total_4 = total_4 + chassis[page_choice_1][row_n].condition[this_pit];
                         }
                     }
                     if (total_4 == the_target) {
@@ -112,7 +111,7 @@ void draw_seat_and_car_page(void)
                 if (*(int *)(&seat_page_drivers + this_scan * 4) == the_driver) break;
             }
             draw_picture(this_scan, iconx_5, 0xdd, 0x40, 0x40, graphics_buffer);
-            if ((char)drivers[the_driver].absence_races != 0) {
+            if (drivers[the_driver].absence_races != 0) {
                 draw_picture(0, iconx_5 + 0xc, 0xeb, 0x28, 0x24, &tick_cross_pictures);
             }
             text_colour = 0xb;

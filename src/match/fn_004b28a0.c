@@ -11,53 +11,49 @@ unsigned int expand_block(void);
 
 unsigned int expand_file(LPCSTR name, LPCSTR other_name)
 {
-    struct {
-        unsigned int buffer_2;
-        UINT size;
-        int file;
-        unsigned short local_18;
-        unsigned char pad_12[2];
-        unsigned char local_14;
-        unsigned char pad_11[3];
-        int local_10;
-        char buffer[4];
-        HFILE file_2;
-    } s;
+    unsigned int buffer_9;
+    UINT size_a;
+    int the_file;
+    unsigned short local_18;
+    unsigned char local_14;
+    int local_9;
+    char the_buffer[4];
+    HFILE file_2;
 
-    s.local_10 = 0;
-    s.local_14 = 0x5a;
-    s.buffer[0] = 'X';
-    s.file = _lopen(name, 0x10);
-    s.file_2 = _lcreat(other_name, 0);
-    if ((s.file == -1) || (s.file_2 == -1)) {
-        _lclose(s.file_2);
-        _lclose(s.file);
+    local_9 = 0;
+    local_14 = 0x5a;
+    the_buffer[0] = 'X';
+    the_file = _lopen(name, 0x10);
+    file_2 = _lcreat(other_name, 0);
+    if ((the_file == -1) || (file_2 == -1)) {
+        _lclose(file_2);
+        _lclose(the_file);
         return 0;
     }
     {
         do {
-            _lread(s.file, s.buffer, 1);
-            if (s.buffer[0] == 'Z') {
+            _lread(the_file, the_buffer, 1);
+            if (the_buffer[0] == 'Z') {
                 break;
             }
-            else if (s.buffer[0] == 'X') {
-                _lread(s.file, &s.buffer_2, 2);
-                *(unsigned short *)&s.local_18 = (unsigned short)_lread(s.file, &file_input_buffer, s.buffer_2 & 0xffff);
-                s.size = expand_block();
-                if (50000 < (int)s.size) {
-                    s.size = 50000;
+            else if (the_buffer[0] == 'X') {
+                _lread(the_file, &buffer_9, 2);
+                *(unsigned short *)&local_18 = (unsigned short)_lread(the_file, &file_input_buffer, buffer_9 & 0xffff);
+                size_a = expand_block();
+                if (50000 < (int)size_a) {
+                    size_a = 50000;
                 }
-                _lwrite(s.file_2, &file_output_buffer, s.size);
-                s.local_10 = s.size + s.local_10;
+                _lwrite(file_2, &file_output_buffer, size_a);
+                local_9 = size_a + local_9;
             }
             else {
-                _lclose(s.file_2);
-                _lclose(s.file);
+                _lclose(file_2);
+                _lclose(the_file);
                 return 1;
             }
-        } while ((((&s.buffer_2)[0] + 0) & 0xffff) == (s.local_18 & 0xffff));
-        _lclose(s.file_2);
-        _lclose(s.file);
+        } while ((((&buffer_9)[0] + 0) & 0xffff) == (local_18 & 0xffff));
+        _lclose(file_2);
+        _lclose(the_file);
         return 1;
     }
 }

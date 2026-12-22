@@ -5,6 +5,12 @@
 #include <windows.h>
 #include "control.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern unsigned int page_choice_1;
 extern unsigned int panel_y;
 extern unsigned char title_buffer;
@@ -20,7 +26,7 @@ void draw_difficulty_row(int param_1, int redraw)
     int colour;
 
     colour = 0xb;
-    if ((&page_choice_1)[0] == param_1) {
+    if (page_choice_1 == param_1) {
         colour = 0xdc;
     }
     LoadStringA(app_instance, param_1 + 0x1cbb, &title_buffer, 0xff);

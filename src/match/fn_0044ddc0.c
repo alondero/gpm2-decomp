@@ -12,35 +12,35 @@ __declspec(dllimport) int __stdcall SelectPalette(int, int, int);
 
 void clear_system_palette(void)
 {
-#pragma pack(push, 1)
     struct {
-        int dc;
-        int local_40c;
-        int i;
-        short local_404;
-        short local_402;
         char buffer[1];
         char local_3ff[1];
         char local_3fe[1];
         char local_3fd[1021];
-    } _f;
-#pragma pack(pop)
+    } packet_2;
+    struct {
+        short local_404;
+        short local_402;
+    } the_record;
+    int i;
+    int local_40c;
+    int the_dc;
 
-    _f.local_404 = 0x300;
-    _f.local_402 = 0x100;
-    memset(_f.buffer, 0, 0x400);
-    _f.local_40c = 0;
-    for (_f.i = 0; _f.i < 0x100; _f.i++) {
-        *(char *)(_f.buffer + _f.i * 4) = 0;
-        *(char *)(_f.local_3ff + _f.i * 4) = 0;
-        *(char *)(_f.local_3fe + _f.i * 4) = 0;
-        *(char *)(_f.local_3fd + _f.i * 4) = 4;
+    the_record.local_404 = 0x300;
+    the_record.local_402 = 0x100;
+    memset(packet_2.buffer, 0, 0x400);
+    local_40c = 0;
+    for (i = 0; i < 0x100; i++) {
+        *(char *)(packet_2.buffer + i * 4) = 0;
+        *(char *)(packet_2.local_3ff + i * 4) = 0;
+        *(char *)(packet_2.local_3fe + i * 4) = 0;
+        *(char *)(packet_2.local_3fd + i * 4) = 4;
     }
-    _f.dc = GetDC(0);
-    _f.local_40c = CreatePalette((int)&_f.local_404);
-    _f.local_40c = SelectPalette(_f.dc, _f.local_40c, 0);
-    RealizePalette(_f.dc);
-    _f.local_40c = SelectPalette(_f.dc, _f.local_40c, 0);
-    DeleteObject(_f.local_40c);
-    ReleaseDC(0, _f.dc);
+    the_dc = GetDC(0);
+    local_40c = CreatePalette((int)&the_record.local_404);
+    local_40c = SelectPalette(the_dc, local_40c, 0);
+    RealizePalette(the_dc);
+    local_40c = SelectPalette(the_dc, local_40c, 0);
+    DeleteObject(local_40c);
+    ReleaseDC(0, the_dc);
 }

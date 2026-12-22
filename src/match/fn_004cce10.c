@@ -3,11 +3,6 @@
 
 #include "staff.h"
 
-extern unsigned char DAT_0069d248;
-extern unsigned char DAT_006ac4e8;
-extern unsigned char DAT_006ad158;
-extern unsigned char DAT_006b3d38;
-
 void appoint_assistant(unsigned char team, unsigned int role, int person)
 {
     switch(role) {
@@ -17,7 +12,7 @@ void appoint_assistant(unsigned char team, unsigned int role, int person)
         designers[person].race_bonus = designers[32].race_bonus;
         designers[person].championship_bonus = designers[32].championship_bonus;
         designers[person].contract_length = designers[32].contract_length;
-        designers[person].contract_left = (&DAT_006b3d38)[person * 0x4c];
+        designers[person].contract_left = designers[person].contract_length;
         designers[person].team = team;
         designers[person].seasons_without_team = 0;
         break;
@@ -27,7 +22,7 @@ void appoint_assistant(unsigned char team, unsigned int role, int person)
         engineers[person].race_bonus = engineers[32].race_bonus;
         engineers[person].championship_bonus = engineers[32].championship_bonus;
         engineers[person].contract_length = engineers[32].contract_length;
-        engineers[person].contract_left = (&DAT_006ac4e8)[person * 0x4c];
+        engineers[person].contract_left = engineers[person].contract_length;
         engineers[person].team = team;
         engineers[person].seasons_without_team = 0;
         break;
@@ -37,7 +32,7 @@ void appoint_assistant(unsigned char team, unsigned int role, int person)
         mechanics[person].race_bonus = mechanics[32].race_bonus;
         mechanics[person].championship_bonus = mechanics[32].championship_bonus;
         mechanics[person].contract_length = mechanics[32].contract_length;
-        mechanics[person].contract_left = (&DAT_006ad158)[person * 0x4c];
+        mechanics[person].contract_left = mechanics[person].contract_length;
         mechanics[person].team = team;
         mechanics[person].seasons_without_team = 0;
         break;
@@ -48,7 +43,7 @@ void appoint_assistant(unsigned char team, unsigned int role, int person)
         commercial_managers[person].race_bonus = commercial_managers[32].race_bonus;
         commercial_managers[person].championship_bonus = commercial_managers[32].championship_bonus;
         commercial_managers[person].contract_length = commercial_managers[32].contract_length;
-        commercial_managers[person].contract_left = (&DAT_0069d248)[person * 0x4e];
+        commercial_managers[person].contract_left = commercial_managers[person].contract_length;
         commercial_managers[person].team = team;
         commercial_managers[person].seasons_without_team = 0;
         break;

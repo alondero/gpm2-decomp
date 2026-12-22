@@ -7,42 +7,25 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
 extern char compare_unsigned[];
 extern unsigned char raced_track;
 extern char car_was_punished[];
 extern char finished_track[];
 extern unsigned char finished_race;
 extern unsigned char pole_driver;
-extern int DAT_00638ba8;
 extern char car_incident[];
 extern char driver_incidents[];
-extern char DAT_0066dc40[];
-extern char DAT_0066dc42[];
-extern char DAT_0066dc44[];
-extern char DAT_0066dc46[];
-extern char DAT_0066dc48[];
-extern char DAT_0066dc4a[];
-extern char DAT_0066dc4c[];
-extern short DAT_0066dc50;
-extern short DAT_0066dc5e;
-extern char DAT_0069cbb0[];
-extern char DAT_0069cbb2[];
-extern char DAT_0069cbb4[];
-extern char DAT_0069cbb6[];
-extern char DAT_0069cbb8[];
-extern char DAT_0069cbba[];
-extern char DAT_0069cbbc[];
-extern char DAT_0069cbbe[];
 extern short finisher_count;
 extern unsigned char races_in_season;
 extern char season_tracks[];
 extern char team_names[];
 extern short race_index;
-extern unsigned char DAT_006ac4cc;
-extern unsigned char DAT_006ac4cd;
 extern char DAT_006adb6d[];
-extern char DAT_006b1ca2[];
-extern char DAT_006b1cb2[];
 extern char points_for_place[];
 extern short points_for_fastest_lap;
 extern short points_for_pole;
@@ -133,7 +116,7 @@ void record_race_result(void)
         race_results[driver_2].seconds = race_finishers[driver_2].seconds;
         race_results[driver_2].fraction = race_finishers[driver_2].fraction;
         *(char *)(driver_incidents + driver_2) = *(char *)(car_incident + local_50_e);
-        drivers[driver_a].latest_position = *(char *)(local_50_e * 0x606 + DAT_00638ba8 + 0xc);
+        drivers[driver_a].latest_position = cars[local_50_e].position;
         drivers[driver_a].latest_points = 0;
         drivers[driver_a].races++;
         drivers[driver_a].season_races++;
@@ -143,8 +126,8 @@ void record_race_result(void)
         }
         *(char *)(the_buffer + cars[driver_2].team) = 1;
     }
-    local_4_l = *(short *)DAT_0066dc4c + ((*(short *)DAT_0066dc46 * 0x3c + *(short *)DAT_0066dc48) * 0x3c + *(short *)DAT_0066dc4a) * 0x3e8;
-    local_c_g = (unsigned short)current_track.pole_fraction + (current_track.pole_minutes * 0x3c + current_track.pole_seconds) * 0x3e8;
+    local_4_l = race_results[0].fraction + ((race_results[0].hours * 0x3c + race_results[0].minutes) * 0x3c + race_results[0].seconds) * 0x3e8;
+    local_c_g = current_track.pole_fraction + (current_track.pole_minutes * 0x3c + current_track.pole_seconds) * 0x3e8;
     for (local_50_e = 1; count_7 > local_50_e; local_50_e++) {
         if (race_results[local_50_e].laps == current_track.laps) {
             local_34_c = race_results[local_50_e].fraction + ((race_results[local_50_e].hours * 0x3c + race_results[local_50_e].minutes) * 0x3c + race_results[local_50_e].seconds) * 0x3e8;
@@ -154,9 +137,9 @@ void record_race_result(void)
             }
         }
     }
-    strcpy((int)(current_track.last_winner), driver_name(*(short *)DAT_0066dc40));
-    strcpy((int)(current_track.last_winning_team), (int)(team_names + teams[*(short *)DAT_0066dc42].name * 0x14));
-    (drivers[*(short *)DAT_0066dc40].season_wins)++;
+    strcpy((int)(current_track.last_winner), driver_name(race_results[0].driver));
+    strcpy((int)(current_track.last_winning_team), (int)(team_names + teams[race_results[0].team].name * 0x14));
+    (drivers[race_results[0].driver].season_wins)++;
     tracks[raced_track] = current_track;
     for (driver_2 = 0; (unsigned int)driver_2 < 0x14; driver_2++) {
         if (race_results[driver_2].team != -1) {
@@ -224,10 +207,10 @@ void record_race_result(void)
         }
     }
     for (driver_2 = 0; driver_2 < 0xd; driver_2++) {
-        if (*(short *)DAT_0066dc42 == driver_2) {
+        if (race_results[0].team == driver_2) {
             teams[driver_2].successive_wins++;
             teams[driver_2].wins++;
-            driver_a = *(short *)DAT_0066dc40;
+            driver_a = race_results[0].driver;
             drivers[driver_a].wins++;
             local_2c_a = find_designer(team_2);
             if (designers[local_2c_a].morale < 4) {
@@ -254,7 +237,7 @@ void record_race_result(void)
             teams[driver_2].successive_wins = 0;
         }
     }
-    (teams[*(short *)DAT_0066dc42].season_wins)++;
+    (teams[race_results[0].team].season_wins)++;
     if (race_results[1].team != -1) {
         (teams[race_results[1].team].season_seconds)++;
     }
@@ -318,7 +301,7 @@ void record_race_result(void)
             if ((race_index == 7 || race_index == 8 || race_index == 0xd) && teams[driver_2].control == 1 && teams[driver_2].points > 0 && teams[driver_2].last_position - 2 > teams[driver_2].position) {
                 add_news(0xf, driver_2, 0);
             }
-            if (*(short *)DAT_0066dc42 == driver_2 && race_results[1].team == driver_2) {
+            if (race_results[0].team == driver_2 && race_results[1].team == driver_2) {
                 add_news(0x13, driver_2, 0);
             }
         }
@@ -376,7 +359,7 @@ void record_race_result(void)
                 add_news(9, driver_2, 0);
             }
         }
-        if ((char)drivers[driver_2].absence_races != 0) {
+        if (drivers[driver_2].absence_races != 0) {
             local_2c_a = drivers[driver_2].team;
             if (*(unsigned char *)(car_was_punished + local_2c_a) != 0) {
                 send_mail(local_2c_a, 0, 0xa, driver_2, 0, -1);
@@ -388,7 +371,7 @@ void record_race_result(void)
                     book_payment(local_2c_a, 7, local_8);
                 }
                 else {
-                    if ((teams[drivers[driver_2].team].insurance_policy[drivers[driver_2].seat] & 4) != 0 && drivers[driver_2].absence_cause == 0x64 && (char)drivers[driver_2].absence_races == 0x64) {
+                    if ((teams[drivers[driver_2].team].insurance_policy[drivers[driver_2].seat] & 4) != 0 && drivers[driver_2].absence_cause == 0x64 && drivers[driver_2].absence_races == 0x64) {
                         drivers[driver_2].absence_races = 0x63;
                         local_8 = (unsigned int)drivers[driver_2].salary / drivers[driver_2].contract_races * drivers[driver_2].contract_races_left;
                         send_mail(local_2c_a, 0, 0xa, driver_2, local_8, -1);
@@ -396,7 +379,7 @@ void record_race_result(void)
                     }
                 }
             }
-            if (drivers[driver_2].absence_cause != 0x64 && --((char)drivers[driver_2].absence_races) <= 0) {
+            if (drivers[driver_2].absence_cause != 0x64 && --(drivers[driver_2].absence_races) <= 0) {
                 drivers[driver_2].absence_cause = 0;
                 team_2 = drivers[driver_2].team;
                 if (teams[team_2].control == 0 && team_2 < 0xe) {
@@ -442,7 +425,7 @@ void record_race_result(void)
                         else {
                             for (local_2c_a = 0; local_2c_a < 0x1e; local_2c_a++) {
                                 if (qualifying_times[local_2c_a].driver == driver_2) {
-                                    switch (*(short *)(DAT_006b1cb2 + local_2c_a * 0x1a)) {
+                                    switch (qualifying_times[local_2c_a].qualified) {
                                     case 1:
                                         if (drivers[driver_2].result[race_index] == 0xff) {
                                             drivers[driver_2].morale--;
@@ -491,13 +474,13 @@ void record_race_result(void)
     race_index = race_j;
     current_track = tracks[*(short *)(season_tracks + race_index * 2)];
     for (team_2 = 0; team_2 < 0xe; team_2++) {
-        if (teams[team_2].control != 2 && (local_2c_a = find_driver(team_2, 2)) > 0 && (char)drivers[local_2c_a].absence_races == 0) {
+        if (teams[team_2].control != 2 && (local_2c_a = find_driver(team_2, 2)) > 0 && drivers[local_2c_a].absence_races == 0) {
             local_2c_a--;
             for (seat_4 = 0; seat_4 < 2; seat_4++) {
                 driver_a = find_driver(team_2, seat_4);
                 if (driver_a != 0) {
                     driver_a--;
-                    if ((char)drivers[driver_a].absence_races != 0) {
+                    if (drivers[driver_a].absence_races != 0) {
                         drivers[local_2c_a].seat = drivers[driver_a].seat;
                         drivers[driver_a].seat = 2;
                         break;

@@ -8,69 +8,69 @@
 
 void set_system_colours(int colours, int count_2)
 {
+    int this_half;
+    unsigned char the_palette[1024];
+    int index_6;
     struct {
-        int half;
-        int remaining;
-        int index;
-        HDC dc;
         unsigned short version;
         unsigned short count;
-        unsigned char palette[1024];
-    } f;
+    } this_record;
+    HDC the_dc;
+    int remaining_a;
 
-    f.version = 0x300;
-    f.count = 0x100;
-    memset(f.palette, 0, 0x400);
-    f.dc = GetDC((HWND)0);
-    if (GetSystemPaletteUse(f.dc) == 2) {
-        for (f.index = 0; f.index < count_2; f.index = f.index + 1) {
-            f.palette[f.index * 4] = *(unsigned char *)(colours + 2 + f.index * 4);
-            f.palette[f.index * 4 + 1] = *(unsigned char *)(colours + 1 + f.index * 4);
-            f.palette[f.index * 4 + 2] = *(unsigned char *)(colours + f.index * 4);
-            f.palette[f.index * 4 + 3] = 1;
+    this_record.version = 0x300;
+    this_record.count = 0x100;
+    memset(the_palette, 0, 0x400);
+    the_dc = GetDC((HWND)0);
+    if (GetSystemPaletteUse(the_dc) == 2) {
+        for (index_6 = 0; index_6 < count_2; index_6 = index_6 + 1) {
+            the_palette[index_6 * 4] = *(unsigned char *)(colours + 2 + index_6 * 4);
+            the_palette[index_6 * 4 + 1] = *(unsigned char *)(colours + 1 + index_6 * 4);
+            the_palette[index_6 * 4 + 2] = *(unsigned char *)(colours + index_6 * 4);
+            the_palette[index_6 * 4 + 3] = 1;
         }
-        for (; f.index < 0x100; f.index = f.index + 1) {
-            f.palette[f.index * 4 + 3] = 1;
+        for (; index_6 < 0x100; index_6 = index_6 + 1) {
+            the_palette[index_6 * 4 + 3] = 1;
         }
-        f.palette[0x3fc] = 0xff;
-        f.palette[0x3fd] = 0xff;
-        f.palette[0x3fe] = 0xff;
-        f.palette[0x3ff] = 0;
-        f.palette[0] = 0;
-        f.palette[1] = 0;
-        f.palette[2] = 0;
-        f.palette[3] = 0;
+        the_palette[0x3fc] = 0xff;
+        the_palette[0x3fd] = 0xff;
+        the_palette[0x3fe] = 0xff;
+        the_palette[0x3ff] = 0;
+        the_palette[0] = 0;
+        the_palette[1] = 0;
+        the_palette[2] = 0;
+        the_palette[3] = 0;
     }
     else {
-        f.half = GetDeviceCaps(f.dc, 0x18);
-        GetSystemPaletteEntries(f.dc, 0, 0x100, f.palette);
-        f.half = f.half / 2;
-        for (f.index = 0; f.index < f.half; f.index = f.index + 1) {
-            f.palette[f.index * 4 + 3] = 0;
+        this_half = GetDeviceCaps(the_dc, 0x18);
+        GetSystemPaletteEntries(the_dc, 0, 0x100, the_palette);
+        this_half = this_half / 2;
+        for (index_6 = 0; index_6 < this_half; index_6 = index_6 + 1) {
+            the_palette[index_6 * 4 + 3] = 0;
         }
-        f.remaining = count_2 - f.half;
+        remaining_a = count_2 - this_half;
         goto copy2_test;
     copy2_inc:
-        f.index = f.index + 1;
+        index_6 = index_6 + 1;
     copy2_test:
-        if ((f.index * 1) < f.remaining) {
-            f.palette[f.index * 4] = *(unsigned char *)(colours + 2 + f.index * 4);
-            f.palette[f.index * 4 + 1] = *(unsigned char *)(colours + 1 + f.index * 4);
-            f.palette[f.index * 4 + 2] = *(unsigned char *)(colours + f.index * 4);
-            f.palette[f.index * 4 + 3] = 1;
+        if (index_6 < remaining_a) {
+            the_palette[index_6 * 4] = *(unsigned char *)(colours + 2 + index_6 * 4);
+            the_palette[index_6 * 4 + 1] = *(unsigned char *)(colours + 1 + index_6 * 4);
+            the_palette[index_6 * 4 + 2] = *(unsigned char *)(colours + index_6 * 4);
+            the_palette[index_6 * 4 + 3] = 1;
             goto copy2_inc;
         }
     copy2_done:
         ;
-        for (; f.index < 0x100 - f.half; f.index = f.index + 1) {
-            f.palette[f.index * 4 + 3] = 1;
+        for (; index_6 < 0x100 - this_half; index_6 = index_6 + 1) {
+            the_palette[index_6 * 4 + 3] = 1;
         }
-        for (f.index = 0x100 - f.half; f.index < 0x100; f.index = f.index + 1) {
-            f.palette[f.index * 4 + 3] = 0;
+        for (index_6 = 0x100 - this_half; index_6 < 0x100; index_6 = index_6 + 1) {
+            the_palette[index_6 * 4 + 3] = 0;
         }
     }
-    ReleaseDC((HWND)0, f.dc);
-    CreatePalette((LOGPALETTE *)&f.version);
+    ReleaseDC((HWND)0, the_dc);
+    CreatePalette((LOGPALETTE *)&this_record.version);
     goto palette_done;
 palette_done:
     ;

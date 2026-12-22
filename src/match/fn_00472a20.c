@@ -3,16 +3,17 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "team.h"
 #include "driver.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern char insurance_before;
 extern char insurance_before_2;
 extern char insurance_before_3;
 extern char DAT_0069ec20;
-extern char DAT_0069ec24;
-extern char DAT_0069ec28;
-extern char DAT_006adb8b;
 extern char unsaved_changes;
 extern char text_buffer;
 extern short player_team;
@@ -48,9 +49,9 @@ void insurance_page_action(void)
         break;
     case 1:
         insurance_page_seen = 0;
-        if ((((&DAT_0069ec20)[player_team * 0xe78] != insurance_before) ||
-            ((&DAT_0069ec24)[player_team * 0xe78] != insurance_before_2)) ||
-            ((&DAT_0069ec28)[player_team * 0xe78] != insurance_before_3)) {
+        if ((((char)teams[player_team].insurance_policy[0] != insurance_before) ||
+            ((char)teams[player_team].insurance_policy[1] != insurance_before_2)) ||
+            ((char)teams[player_team].insurance_policy[2] != insurance_before_3)) {
             delete_mail_of_kind((int)player_team, 10);
             send_mail((int)player_team, 0, 10, 0x14, 0xffffffff);
         }
@@ -71,7 +72,7 @@ void insurance_page_action(void)
     case 6:
     case 9:
         result_2 = find_driver((int)player_team, (active_control + 1) / 5);
-        if ((result_2 != 0) && ((char)drivers[result_2 - 1].absence_races != 0)) {
+        if ((result_2 != 0) && (drivers[result_2 - 1].absence_races != 0)) {
             LoadStringA(app_instance, 0x223e, &title_buffer, 0xff);
             the_title3 = (int)&title_buffer;
             LoadStringA(app_instance, 0x2413, &text_buffer, 0xff);
@@ -80,7 +81,7 @@ void insurance_page_action(void)
         }
         else {
             if ((result_2 != 0) ||
-                (((&DAT_0069ec20)[player_team * 0xe78 + ((active_control + 1) / 5) * 4] & 2) == 2)) {
+                ((teams[player_team].insurance_policy[(active_control + 1) / 5] & 2) == 2)) {
                 *(unsigned int *)(&DAT_0069ec20 + (active_control + 1) / 5 * 4 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069ec20 + (active_control + 1) / 5 * 4 + player_team * 0xe78) ^ 2;
                 work_out_insurance((int)player_team);
@@ -94,7 +95,7 @@ void insurance_page_action(void)
     case 7:
     case 10:
         result_2 = find_driver((int)player_team, active_control / 5);
-        if ((result_2 != 0) && ((char)drivers[result_2 - 1].absence_races != 0)) {
+        if ((result_2 != 0) && (drivers[result_2 - 1].absence_races != 0)) {
             LoadStringA(app_instance, 0x223e, &title_buffer, 0xff);
             the_title4 = (int)&title_buffer;
             LoadStringA(app_instance, 0x2413, &text_buffer, 0xff);
@@ -103,7 +104,7 @@ void insurance_page_action(void)
         }
         else {
             if ((result_2 != 0) ||
-                (((&DAT_0069ec20)[player_team * 0xe78 + (active_control / 5) * 4] & 4) == 4)) {
+                ((teams[player_team].insurance_policy[active_control / 5] & 4) == 4)) {
                 *(unsigned int *)(&DAT_0069ec20 + active_control / 5 * 4 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069ec20 + active_control / 5 * 4 + player_team * 0xe78) ^ 4;
                 work_out_insurance((int)player_team);
@@ -115,9 +116,9 @@ void insurance_page_action(void)
         break;
     default:
         insurance_page_seen = 0;
-        if ((((&DAT_0069ec20)[player_team * 0xe78] != insurance_before) ||
-            ((&DAT_0069ec24)[player_team * 0xe78] != insurance_before_2)) ||
-            ((&DAT_0069ec28)[player_team * 0xe78] != insurance_before_3)) {
+        if ((((char)teams[player_team].insurance_policy[0] != insurance_before) ||
+            ((char)teams[player_team].insurance_policy[1] != insurance_before_2)) ||
+            ((char)teams[player_team].insurance_policy[2] != insurance_before_3)) {
             delete_mail_of_kind((int)player_team, 10);
             send_mail((int)player_team, 0, 10, 0x14, 0xffffffff);
             unsaved_changes = 1;

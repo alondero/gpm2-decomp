@@ -5,9 +5,9 @@
 #include <windows.h>
 #include "course.h"
 
+extern int unused_0;
+extern int unused_1;
 extern unsigned int track_picture;
-extern int DAT_0068ec62;
-extern unsigned int DAT_0068ec66;
 extern unsigned int glyph_index;
 int draw_pixel(int x, int y);
 
@@ -30,9 +30,9 @@ void pit_course_from_picture(void)
     local_1 = 0;
     count_8 = 0;
     count = 0;
-    g = (int)course.points[DAT_0068ec66].x;
-    j = (int)course.points[DAT_0068ec66].y;
-    local_2 = course.points[DAT_0068ec66].heading;
+    g = (int)course.points[course.pit_entry].x;
+    j = (int)course.points[course.pit_entry].y;
+    local_2 = course.points[course.pit_entry].heading;
     this_count = 0;
     glyph_index = 0xdc;
     do {
@@ -74,7 +74,7 @@ void pit_course_from_picture(void)
                     break;
                 }
                 if ((uVar2 == 0x73) || (uVar2 == 0x60)) {
-                    DAT_0068ec62 = count;
+                    course.pit_point_count = count;
                 }
             }
         }

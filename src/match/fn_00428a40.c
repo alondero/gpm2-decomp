@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "window.h"
 #include "driver.h"
 #include "team.h"
 
@@ -12,7 +13,6 @@ extern unsigned int contract_person_name;
 extern int page_choice_1;
 extern int page_choice_3;
 extern char team_names;
-extern unsigned char DAT_0069eee4;
 extern int asking_price;
 extern int offered_driver;
 extern unsigned int replaced_driver;
@@ -92,7 +92,7 @@ void draw_signing_panel(void)
                     LoadStringA(app_instance, 0x1fe0, &text_buffer, 0xff);
                     slot4_3 = &text_buffer;
                     sprintf(this_text, slot4_3, the_trimmed,
-                        driver_name((&DAT_0069eee4)[(page_choice_3 + 4 + 0x40000000 - 0x40000000) * 0x34 + other_team * 0xe78]),
+                        driver_name(teams[other_team].contracts[page_choice_3 + 4].person),
                         money_text(amount_4));
                     i = i + 0x10;
                     draw_text(this_text, g, i, 0);
@@ -142,7 +142,7 @@ void draw_signing_panel(void)
                 LoadStringA(app_instance, 0x1fe0, &text_buffer, 0xff);
                 this_slot9 = &text_buffer;
                 sprintf(this_text, this_slot9, the_trimmed,
-                    driver_name((&DAT_0069eee4)[(page_choice_3 + 4 + 0x40000000 - 0x40000000) * 0x34 + other_team * 0xe78]),
+                    driver_name(teams[other_team].contracts[page_choice_3 + 4].person),
                     money_text(amount_4));
                 i = i + 0x10;
                 draw_text(this_text, g, i, 0);

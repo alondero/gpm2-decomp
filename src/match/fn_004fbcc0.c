@@ -12,9 +12,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern int testing_car;
 extern int test_seat;
 extern short ticks_between_cars;
@@ -47,20 +44,20 @@ int sprintf();
 
 void start_test_run(void)
 {
-    char *none_caption_2;
-    char *low_body_7;
     int best_index_8;
-    char *this_high_caption;
-    char *the_low_caption;
     char *the_none_body;
-    char *the_repair_caption;
-    int other_car;
-    int this_durability;
     char *repair_body_6;
-    int the_best;
+    int this_durability;
     char *high_body_7;
+    int the_best;
+    char *low_body_7;
+    char *this_high_caption;
+    int other_car;
+    char *the_repair_caption;
+    char *none_caption_2;
     int e;
     char this_text[200];
+    char *the_low_caption;
 
     other_car = (int)player_team;
     the_best = 0x65;

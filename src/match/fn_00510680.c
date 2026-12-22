@@ -135,6 +135,6 @@ void sort_cars_by_race_time(void)
             cars[car_2].race_fraction = race_times[car_2].fraction;
             race_results[the_car].fraction = cars[car_2].race_fraction;
         }
-        add_race_time((int)DAT_0069cbb0, car_2, cars[car_2].race_hours, cars[car_2].race_minutes, cars[car_2].race_seconds, cars[car_2].race_fraction, cars[car_2].lap);
+        add_race_time((int)race_finishers, car_2, cars[car_2].race_hours, cars[car_2].race_minutes, cars[car_2].race_seconds, cars[car_2].race_fraction, cars[car_2].lap);
     }
 }

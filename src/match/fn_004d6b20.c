@@ -21,7 +21,7 @@ int tag_player_touches(int player)
         if ((player + 0) != i) {
             local_1 = tag_players[i].x;
             local_c = tag_players[i].y;
-            if (((local_1 + 0) <= local_3 && local_1 + 0x10 >= local_3 && (local_c + 0) <= local_4 && local_c + 0x10 >= local_4) || (local_3 + 0x10 >= local_1 && local_3 + 0x10 <= local_1 + 0x10 && (local_c + 0) <= local_4 && local_c + 0x10 >= local_4) || (local_3 + 0x10 >= local_1 && local_3 + 0x10 <= local_1 + 0x10 && local_4 + 0x10 >= local_c && (local_c + 0x10 + 0) >= local_4 + 0x10) || ((local_1 + 0) <= local_3 && local_1 + 0x10 >= local_3 && local_4 + 0x10 >= local_c && (local_c + 0x10 + 0) >= local_4 + 0x10)) {
+            if (((local_1 + 0) <= local_3 && local_1 + 0x10 >= local_3 && (local_c + 0) <= local_4 && local_c + 0x10 >= local_4) || (local_3 + 0x10 >= local_1 && local_3 + 0x10 <= local_1 + 0x10 && (local_c + 0) <= local_4 && local_c + 0x10 >= local_4) || (local_3 + 0x10 >= local_1 && local_3 + 0x10 <= local_1 + 0x10 && local_4 + 0x10 >= local_c && (local_c + 0x10) >= local_4 + 0x10) || ((local_1 + 0) <= local_3 && local_1 + 0x10 >= local_3 && local_4 + 0x10 >= local_c && (local_c + 0x10) >= local_4 + 0x10)) {
                 return i + 1;
             }
         }

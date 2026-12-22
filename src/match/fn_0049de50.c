@@ -6,25 +6,12 @@
 #include "car.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
-extern int unused_8;
-extern int unused_9;
-extern int unused_10;
 extern int network_player;
 extern int network_mode;
 extern char cars_off_track;
-extern int DAT_00638ba8;
 extern short race_team;
 extern short focus_car;
 extern short first_finisher;
-extern char DAT_00651256[];
 extern char DAT_00651258[];
 extern char car_order[];
 extern short car_count;
@@ -180,7 +167,7 @@ void update_positions(void)
                     *(int *)(_f.local_438 + _f.i * 4) = _f.local_230;
                     continue;
                 }
-                if (*(int *)(_f.local_13c + ((&_f.i)[0] + 0) * 4) == *(int *)(_f.local_140 + _f.i * 4) && *(int *)(_f.local_398 + ((&_f.i)[0] + 0) * 4) >= *(int *)(_f.local_39c + _f.i * 4)) {
+                if (*(int *)(_f.local_13c + (_f.i + 0) * 4) == *(int *)(_f.local_140 + _f.i * 4) && *(int *)(_f.local_398 + ((&_f.i)[0] + 0) * 4) >= *(int *)(_f.local_39c + _f.i * 4)) {
                     _f.local_468 = *(int *)(_f.local_398 + _f.i * 4);
                     *(int *)(_f.local_398 + _f.i * 4) = *(int *)(_f.local_39c + _f.i * 4);
                     *(int *)(_f.local_39c + _f.i * 4) = _f.local_468;
@@ -206,7 +193,7 @@ void update_positions(void)
                 if (teams[cars[_f.other_car].team].control == 1 && cars[_f.other_car].previous_position != cars[_f.other_car].position) {
                     *(char *)(_f.local_478) = (char)_f.other_car;
                     _f.local_478++;
-                    *(char *)(_f.local_478) = *(char *)(_f.other_car * 0x606 + DAT_00638ba8 + 0xc);
+                    *(char *)(_f.local_478) = cars[_f.other_car].position;
                     _f.local_478++;
                     _f.count++;
                 }
@@ -274,7 +261,7 @@ void update_positions(void)
                 *(int *)(_f.local_140 + _f.other_car * 4) = -3;
             }
             else {
-                *(int *)(_f.local_39c + _f.other_car * 4) = race_times[_f.car_8].fraction / 0x64 + *(short *)(DAT_00651256 + _f.car_8 * 0xe) * 0x57e40 + ((short (*)[7])DAT_00651258)[_f.car_8][0] * 0x1770 + ((&race_times[_f.car_8].seconds)[0] + 0) * 0x64;
+                *(int *)(_f.local_39c + _f.other_car * 4) = race_times[_f.car_8].fraction / 0x64 + race_times[_f.car_8].hours * 0x57e40 + ((short (*)[7])DAT_00651258)[_f.car_8][0] * 0x1770 + ((&race_times[_f.car_8].seconds)[0] + 0) * 0x64;
                 *(int *)(_f.local_140 + _f.other_car * 4) = race_times[_f.car_8].laps;
             }
         }

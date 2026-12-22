@@ -64,7 +64,7 @@ void track_edit_page_key(void)
             if (local_74_a >= 0 || entered_9 >= 0x35b60) {
                 while (course.points[local_c_g].speed >= entered_9 && local_4_l != local_c_g) {
                     local_c_g++;
-                    if (*(short *)DAT_006811a0 <= local_c_g) {
+                    if (course.point_count <= local_c_g) {
                         local_c_g = 0;
                     }
                 }
@@ -72,7 +72,7 @@ void track_edit_page_key(void)
             else {
                 while (course.points[local_c_g].speed <= entered_9 && local_4_l != local_c_g) {
                     local_c_g++;
-                    if (*(short *)DAT_006811a0 <= local_c_g) {
+                    if (course.point_count <= local_c_g) {
                         local_c_g = 0;
                     }
                 }
@@ -89,7 +89,7 @@ void track_edit_page_key(void)
             return;
         case 4:
             sprintf((int)name_9, "tracks\\file%d.trd", track_number);
-            save_file((int)name_9, (int)DAT_006811a0, 0xf63e);
+            save_file((int)name_9, (int)&course, 0xf63e);
             return;
         case 5:
         case 6:
@@ -166,15 +166,15 @@ void track_edit_page_key(void)
             refresh_editor_positions(1);
             return;
         case 0xc:
-            for (local_c_g = 0; DAT_0068ec62 > local_c_g; local_c_g++) {
+            for (local_c_g = 0; course.pit_point_count > local_c_g; local_c_g++) {
                 course.pit_points[local_c_g].heading <<= 1;
             }
-            for (local_c_g = 0; *(short *)DAT_006811a0 > local_c_g; local_c_g++) {
+            for (local_c_g = 0; course.point_count > local_c_g; local_c_g++) {
                 course.points[local_c_g].heading <<= 1;
             }
             return;
         case 0xe:
-            editor_right_position = *(short *)DAT_006811a0;
+            editor_right_position = course.point_count;
             refresh_editor_positions(1);
             draw_editor_course(1);
             return;

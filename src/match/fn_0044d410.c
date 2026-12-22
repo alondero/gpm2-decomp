@@ -14,8 +14,6 @@ extern int unused_6;
 extern int unused_7;
 extern int unused_8;
 extern int unused_9;
-extern int unused_10;
-extern int unused_11;
 extern int network_players;
 extern unsigned char team_names;
 extern int network_game;
@@ -29,47 +27,47 @@ int strcpy();
 
 void start_link_game(unsigned char param_1)
 {
-    struct frame {
-        unsigned int network[50];
-        unsigned int index;
-        int machine;
+    unsigned int network_2[50];
+    unsigned int index_2;
+    int this_machine;
+    struct {
         unsigned char ac;
         unsigned char ab;
         unsigned char aa;
         unsigned char buffer[136];
-        unsigned int length;
-        int counter;
-        unsigned char pad[16];
-        unsigned int result;
-    } f;
+    } the_packet;
+    unsigned int this_length;
+    int counter_9;
+    char unused_13[16];
+    unsigned int result_a;
 
-    for (f.counter = 0; f.counter < 0xe; f.counter = f.counter + 1) {
-        teams[f.counter].control = 0;
+    for (counter_9 = 0; counter_9 < 0xe; counter_9 = counter_9 + 1) {
+        teams[counter_9].control = 0;
     }
-    for (f.machine = 0; (network_players + 0) > f.machine; f.machine = f.machine + 1) {
-        f.index = (unsigned int)link_players[f.machine].team;
-        teams[f.index].difficulty = link_players[f.machine].difficulty;
-        teams[f.index].control = 1;
-        f.length = 200;
-        f.result = (*(int (__stdcall **)(int, int, unsigned int *, unsigned int *))(*(int *)network_game + 0x54))
-            (network_game, link_players[f.machine].connection,
-            f.network, &f.length);
-        strcpy(link_machines[f.machine].name, (char *)f.network[2]);
+    for (this_machine = 0; network_players > this_machine; this_machine = this_machine + 1) {
+        index_2 = (unsigned int)link_players[this_machine].team;
+        teams[index_2].difficulty = link_players[this_machine].difficulty;
+        teams[index_2].control = 1;
+        this_length = 200;
+        result_a = (*(int (__stdcall **)(int, int, unsigned int *, unsigned int *))(*(int *)network_game + 0x54))
+            (network_game, link_players[this_machine].connection,
+            network_2, &this_length);
+        strcpy(link_machines[this_machine].name, (char *)network_2[2]);
         move_players_first();
     }
-    for (f.machine = 0; (network_players + 0) > f.machine; f.machine = f.machine + 1) {
-        strcpy(link_players[f.machine].name,
-            &team_names + (unsigned int)teams[f.machine].name * 0x14);
+    for (this_machine = 0; network_players > this_machine; this_machine = this_machine + 1) {
+        strcpy(link_players[this_machine].name,
+            &team_names + (unsigned int)teams[this_machine].name * 0x14);
     }
     teams[13].control = 2;
     teams[12].control = 2;
     teams[11].control = 2;
     set_up_new_game();
     no_action("sending DP_MSG_NET_MACHINE");
-    f.ac = 8;
-    f.ab = (unsigned char)network_players;
-    f.aa = param_1;
-    memcpy(f.buffer, &link_players[0], 0x88);
-    send_link_packet(0xfb, &f.ac, 0x8b);
+    the_packet.ac = 8;
+    the_packet.ab = (unsigned char)network_players;
+    the_packet.aa = param_1;
+    memcpy(the_packet.buffer, &link_players[0], 0x88);
+    send_link_packet(0xfb, &the_packet.ac, 0x8b);
     log_players();
 }

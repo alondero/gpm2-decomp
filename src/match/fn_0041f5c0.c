@@ -117,7 +117,7 @@ void recruitment_panel_action(void)
         row_2 = page_choice_2;
         page_choice_2 = panel_control - 4 + page_choice_1;
         page_choice_2 = panel_control - 4;
-        if ((page_choice_2 + 0) != row_2) {
+        if (page_choice_2 != row_2) {
             draw_recruitment_row(row_2, 1);
             draw_recruitment_row(page_choice_2, 1);
         }

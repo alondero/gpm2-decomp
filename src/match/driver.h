@@ -10,7 +10,7 @@
 #pragma pack(push, 1)
 
 struct driver {
-    unsigned char id;                   /* +0x00 */
+    char id;                            /* +0x00 */
     unsigned char team;                 /* +0x01 14 is a free agent */
     unsigned char seat;                 /* +0x02 */
     char unknown_03;                    /* +0x03 */
@@ -65,7 +65,7 @@ struct driver {
     unsigned char helmet;               /* +0x68 picture in helm1.edy (FUN_00414580) */
     unsigned char country;              /* +0x69 */
     unsigned char absence_cause;        /* +0x6a 0 "Illness", otherwise "Injured"; 100 "Perm." (FUN_0041ac80) */
-    unsigned char absence_races;        /* +0x6b races the driver still misses */
+    char absence_races;                 /* +0x6b races the driver still misses */
     char unknown_6c[2];                 /* +0x6c */
     unsigned char retired;              /* +0x6e */
     char unknown_6f[63];                /* +0x6f */

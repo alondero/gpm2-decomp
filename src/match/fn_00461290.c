@@ -36,7 +36,7 @@ void show_sell_facility_panel(void)
 
     facility = 0;
     y_4 = 0x32;
-    if (count_built_facilities((int)(&player_team)[0]) == 0) {
+    if (count_built_facilities((int)player_team) == 0) {
         show_area(0, 0, 0x280, 0x1cc);
         LoadStringA(app_instance, 0x1cd4, &title_buffer, 0xff);
         the_title = (int)&title_buffer;

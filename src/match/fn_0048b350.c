@@ -13,6 +13,8 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern char no_key_action[];
 extern char draw_race_page[];
 extern int network_player;
@@ -28,7 +30,7 @@ extern char car_was_stepped[];
 extern short running_seat;
 extern short first_finisher;
 extern char car_incident[];
-extern char tv_report;
+extern char tv_queue_block;
 extern short running_team;
 extern char pit_queue[];
 extern int next_commentary_place;
@@ -79,9 +81,7 @@ extern short race_step_count;
 extern short running_cars;
 extern short two_cars_view_on;
 extern char race_page_open;
-extern short DAT_006b1cb2;
 extern char points_for_place[];
-extern short DAT_006b37dc;
 extern unsigned char stages_to_play;
 extern char text_buffer[];
 extern char title_buffer[];
@@ -291,7 +291,7 @@ void race_step(void)
     }
 LAB_0048b44c:
     ;
-    (&tv_report)[1] = 0;
+    tv_queue_block = 0;
     unread_race_flag_1 = 0xff;
     unread_race_flag_3 = 0xff;
     _f.other_car = 0;
@@ -340,7 +340,7 @@ LAB_0048b44c:
                     }
                     running_team = *(unsigned char *)(teams_to_run + teams_run);
                     teams_run++;
-                    if ((teams_to_run_count + 0) < teams_run) {
+                    if (teams_to_run_count < teams_run) {
                         if ((race_flags & 8) == 0 && race_view_on != 0 && session_type == 2) {
                             play_commentary(0x49, 0, 0xc, 0, 0, 0, 0);
                             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
@@ -638,7 +638,7 @@ LAB_0048b44c:
                     continue;
                 }
                 if (*(char *)(car_has_stalled + _f.other_car) == 0 && cars[_f.other_car].laps_since_pit == 0 && said_formation_driver == 0 && rand() * 0x93 / 0x7fff == 0 && wanted_music == 0) {
-                    play_commentary(0x48, 0, 1, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                    play_commentary(0x48, 0, 1, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                     said_formation_driver = 1;
                 }
                 if (cars[_f.other_car].track_position > 0x2bc && cars[_f.other_car].laps_since_pit > 0 && rand() * 0xb / 0x7fff == 1) {
@@ -999,7 +999,7 @@ LAB_0048b44c:
                         }
                         if (cars[_f.other_car].orders == 6 && (cars[car_ahead].position + 0) > cars[_f.other_car].position) {
                             if (rand() * 0x83 / 0x7fff == 0) {
-                                play_commentary(0x3d, 0, 7, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                play_commentary(0x3d, 0, 7, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                             }
                             if (cars[_f.other_car].lane_marker != 0x73 && cars_off_track == 0 && session_type != 4) {
                                 goto LAB_0048f9ff;
@@ -1010,7 +1010,7 @@ LAB_0048b44c:
                             ;
                             if (car_speed_now(car_ahead, 0) < _f.speed) {
                                 if (session_type == 5 && rand() * 3 / 0x7fff == 0 && cars[_f.other_car].position > 0) {
-                                    play_commentary(0x43, 0, 1, (char)drivers[cars[_f.other_car].driver].id, (char)drivers[cars[car_ahead].driver].id, cars[_f.other_car].position, 0);
+                                    play_commentary(0x43, 0, 1, drivers[cars[_f.other_car].driver].id, drivers[cars[car_ahead].driver].id, cars[_f.other_car].position, 0);
                                 }
                                 switch (cars[_f.other_car].lane_marker) {
                                 case 0x71:
@@ -1043,14 +1043,14 @@ LAB_0048b44c:
                                         if (cars[_f.other_car].orders == 4) {
                                             cause_collision(_f.other_car, car_ahead);
                                             if (rand() * 0x1f / 0x7fff == 0) {
-                                                play_commentary(0x3d, 0, 5, (char)drivers[cars[car_ahead].driver].id, 0, 0, 0);
+                                                play_commentary(0x3d, 0, 5, drivers[cars[car_ahead].driver].id, 0, 0, 0);
                                             }
                                         }
                                         else {
                                             if (cars[car_ahead].orders == 1) {
                                                 cause_collision(car_ahead, _f.other_car);
                                                 if (rand() * 0x1f / 0x7fff == 0) {
-                                                    play_commentary(0x3d, 0, 1, (char)drivers[cars[car_ahead].driver].id, 0, 0, 0);
+                                                    play_commentary(0x3d, 0, 1, drivers[cars[car_ahead].driver].id, 0, 0, 0);
                                                 }
                                             }
                                         }
@@ -1086,14 +1086,14 @@ LAB_0048b44c:
                                         if (cars[_f.other_car].orders == 4) {
                                             cause_collision(_f.other_car, car_ahead);
                                             if (rand() * 0x1f / 0x7fff == 0) {
-                                                play_commentary(0x3d, 0, 5, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                                play_commentary(0x3d, 0, 5, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                             }
                                         }
                                         else {
                                             if (cars[car_ahead].orders == 1) {
                                                 cause_collision(car_ahead, _f.other_car);
                                                 if (rand() * 0x1f / 0x7fff == 0) {
-                                                    play_commentary(0x3d, 0, 1, (char)drivers[cars[car_ahead].driver].id, 0, 0, 0);
+                                                    play_commentary(0x3d, 0, 1, drivers[cars[car_ahead].driver].id, 0, 0, 0);
                                                 }
                                             }
                                         }
@@ -1302,13 +1302,13 @@ LAB_0048b44c:
                                 if (wanted_music == 0 && (*(unsigned char *)(coverage_flags + _f.other_car) & 2) == 0) {
                                     switch (_f.i) {
                                     case 1:
-                                        play_commentary(0x3e, 0, 0xb, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                        play_commentary(0x3e, 0, 0xb, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                         break;
                                     case 2:
-                                        play_commentary(0x3e, 0, 0xc, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                        play_commentary(0x3e, 0, 0xc, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                         break;
                                     case 3:
-                                        play_commentary(0x3e, 0, 0xd, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                        play_commentary(0x3e, 0, 0xd, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                         break;
                                     }
                                 }
@@ -1376,15 +1376,15 @@ LAB_0048b44c:
                         switch (_f.local_19c) {
                         case 0:
                             if (rand() * 2 / 0x7fff == 0) {
-                                play_commentary(0x41, 0, 0x15, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                play_commentary(0x41, 0, 0x15, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                             }
                             else {
-                                play_commentary(0x46, 0, 4, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                play_commentary(0x46, 0, 4, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                             }
                             break;
                         case 1:
                             if (rand() * 2 / 0x7fff == 0) {
-                                play_commentary(0x41, 0, 0x16, (char)drivers[cars[_f.other_car].driver].id, *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
+                                play_commentary(0x41, 0, 0x16, drivers[cars[_f.other_car].driver].id, *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
                             }
                             else {
                                 play_commentary(0x46, 0, 9, current_track.country, 0, 0, 0);
@@ -1392,15 +1392,15 @@ LAB_0048b44c:
                             break;
                         case 2:
                             if (rand() * 2 / 0x7fff == 0) {
-                                play_commentary(0x41, 0, 0x18, (char)drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
+                                play_commentary(0x41, 0, 0x18, drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
                             }
                             else {
                                 if (drivers[cars[_f.other_car].driver].races < 0x10 && drivers[cars[_f.other_car].driver].races > 1) {
-                                    play_commentary(0x45, 0, 4, drivers[cars[_f.other_car].driver].races - 1, (char)drivers[cars[_f.other_car].driver].id, 0, 0);
+                                    play_commentary(0x45, 0, 4, drivers[cars[_f.other_car].driver].races - 1, drivers[cars[_f.other_car].driver].id, 0, 0);
                                 }
                                 else {
                                     if (drivers[cars[_f.other_car].driver].races > 0x29) {
-                                        play_commentary(0x45, 0, 5, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                        play_commentary(0x45, 0, 5, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                     }
                                     else {
                                         play_commentary(0x45, 0, 6, 0, 0, 0, 0);
@@ -1410,21 +1410,21 @@ LAB_0048b44c:
                             break;
                         case 3:
                             if (cars[_f.other_car].position == 5) {
-                                play_commentary(0x41, 0, 0x19, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                play_commentary(0x41, 0, 0x19, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                             }
                             else {
                                 if (drivers[cars[_f.other_car].driver].contract_races_left < 4) {
-                                    play_commentary(0x46, 0, 1, (char)drivers[cars[_f.other_car].driver].id, teams[cars[_f.other_car].team].name, 0, 0);
+                                    play_commentary(0x46, 0, 1, drivers[cars[_f.other_car].driver].id, teams[cars[_f.other_car].team].name, 0, 0);
                                 }
                             }
                             break;
                         case 4:
                             if (cars[_f.other_car].position == 0) {
                                 if (rand() * 2 / 0x7fff == 0) {
-                                    play_commentary(0x41, 0, 0x1b, (char)drivers[cars[_f.other_car].driver].id, teams[cars[_f.other_car].team].name, 0, 0);
+                                    play_commentary(0x41, 0, 0x1b, drivers[cars[_f.other_car].driver].id, teams[cars[_f.other_car].team].name, 0, 0);
                                 }
                                 else {
-                                    play_commentary(0x46, 0, 6, (char)drivers[cars[_f.other_car].driver].id, teams[cars[_f.other_car].team].name, 0, 0);
+                                    play_commentary(0x46, 0, 6, drivers[cars[_f.other_car].driver].id, teams[cars[_f.other_car].team].name, 0, 0);
                                 }
                             }
                             break;
@@ -1432,33 +1432,33 @@ LAB_0048b44c:
                             _f.local_19c = rand() * 5 / 0x7fff;
                             switch (_f.local_19c) {
                             case 0:
-                                play_commentary(0x41, 0, 0x1d, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                play_commentary(0x41, 0, 0x1d, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 break;
                             case 1:
                                 if (drivers[cars[_f.other_car].driver].points == 0) {
-                                    play_commentary(0x46, 0, 0x14, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                    play_commentary(0x46, 0, 0x14, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 }
                                 break;
                             case 2:
                                 if (drivers[cars[_f.other_car].driver].season_points == 0) {
-                                    play_commentary(0x46, 0, 0x13, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                    play_commentary(0x46, 0, 0x13, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 }
                                 break;
                             case 3:
-                                play_commentary(0x46, 0, 0x15, (char)drivers[cars[_f.other_car].driver].id, *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
+                                play_commentary(0x46, 0, 0x15, drivers[cars[_f.other_car].driver].id, *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
                                 break;
                             case 4:
-                                play_commentary(0x46, 0, 0x16, (char)drivers[cars[_f.other_car].driver].id, ((&drivers[cars[_f.other_car].driver].season_points)[0] + 0) + *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
+                                play_commentary(0x46, 0, 0x16, drivers[cars[_f.other_car].driver].id, ((&drivers[cars[_f.other_car].driver].season_points)[0] + 0) + *(short *)(points_for_place + cars[_f.other_car].position * 2), 0, 0);
                                 break;
                             }
                             break;
                         case 6:
                             if (cars[_f.other_car].position == 0) {
                                 if (drivers[cars[_f.other_car].driver].wins > 0) {
-                                    play_commentary(0x41, 0, 0x1e, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                    play_commentary(0x41, 0, 0x1e, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 }
                                 else {
-                                    play_commentary(0x41, 0, 0x24, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                    play_commentary(0x41, 0, 0x24, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 }
                             }
                             break;
@@ -1476,7 +1476,7 @@ LAB_0048b44c:
                             break;
                         case 9:
                             if (cars[_f.other_car].position == 0 && cars[_f.other_car].lap > 0x3c) {
-                                play_commentary(0x46, 0, 2, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                play_commentary(0x46, 0, 2, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                             }
                             break;
                         }
@@ -1485,34 +1485,34 @@ LAB_0048b44c:
                         if (session_type == 5) {
                             switch (_f.local_19c) {
                             case 1:
-                                play_commentary(0x41, 0, 7, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                play_commentary(0x41, 0, 7, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 break;
                             case 2:
-                                play_commentary(0x33, 0, 3, (char)drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
+                                play_commentary(0x33, 0, 3, drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
                                 break;
                             case 3:
-                                if (DAT_006b37dc == 0 && cars[_f.other_car].position > 5) {
-                                    play_commentary(0x41, 0, 0x1a, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                if (((short *)points_for_place)[6] == 0 && cars[_f.other_car].position > 5) {
+                                    play_commentary(0x41, 0, 0x1a, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 }
                                 break;
                             case 4:
                                 if (target_weather > 2) {
-                                    play_commentary(0x44, 0, 3, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                    play_commentary(0x44, 0, 3, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 }
                                 else {
                                     if (cars[_f.other_car].position > 7) {
                                         if (rand() * 2 / 0x7fff == 0) {
-                                            play_commentary(0x45, 0, 0xe, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                            play_commentary(0x45, 0, 0xe, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                         }
                                         else {
-                                            play_commentary(0x46, 0, 0xd, (char)drivers[cars[_f.other_car].driver].id, current_track.country, 0, 0);
+                                            play_commentary(0x46, 0, 0xd, drivers[cars[_f.other_car].driver].id, current_track.country, 0, 0);
                                         }
                                     }
                                 }
                                 break;
                             case 5:
                                 if (cars[_f.other_car].fuel_laps < 0xa) {
-                                    play_commentary(0x44, 0, 6, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                    play_commentary(0x44, 0, 6, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 }
                                 else {
                                     if (cars[_f.other_car].position < 2) {
@@ -1524,22 +1524,22 @@ LAB_0048b44c:
                                 _f.car = rand() * 3 / 0x7fff;
                                 switch (_f.car) {
                                 case 0:
-                                    play_commentary(0x46, 0, 3, (char)drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
+                                    play_commentary(0x46, 0, 3, drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
                                     break;
                                 case 1:
-                                    play_commentary(0x46, 0, 5, (char)drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
+                                    play_commentary(0x46, 0, 5, drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
                                     break;
                                 case 2:
-                                    play_commentary(0x45, 0, 3, (char)drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
+                                    play_commentary(0x45, 0, 3, drivers[cars[_f.other_car].driver].id, cars[_f.other_car].position, 0, 0);
                                     break;
                                 }
                                 break;
                             case 7:
-                                play_commentary(0x45, 0, 2, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                play_commentary(0x45, 0, 2, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 break;
                             case 8:
                                 if (cars[_f.other_car].position > 9) {
-                                    play_commentary(0x45, 0, 7, (char)drivers[cars[_f.other_car].driver].id, 0, 0, 0);
+                                    play_commentary(0x45, 0, 7, drivers[cars[_f.other_car].driver].id, 0, 0, 0);
                                 }
                                 else {
                                     play_commentary(0x45, 0, 0xd, 0, 0, 0, 0);
@@ -1684,7 +1684,7 @@ LAB_004939dc:
         set_grid_from_qualifying();
         mark_qualifiers();
         show_qualifying_news();
-        if (network_mode != 0 && network_mode == 2 && race_view_on == 0 && race_step_count % 2 == 0 && DAT_006b1cb2 == 1) {
+        if (network_mode != 0 && network_mode == 2 && race_view_on == 0 && race_step_count % 2 == 0 && qualifying_times[0].qualified == 1) {
             send_qualifying_times();
         }
     }

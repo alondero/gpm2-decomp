@@ -234,3 +234,127 @@ def test_mark_proposals_replace_old_padding_and_then_take_marks_one_at_a_time():
     assert any("return a + (&b)[0];" in item for item in proposals)
     assert any("return (a + 0) + b;" in item for item in proposals)
     assert match_read.mark_proposals("int f(int b)\n{\n    return b;\n}\n") == []
+
+
+def test_marks_include_a_large_constant_added_and_taken_away():
+    assert match_read.without_marks("a = t[(page + 0x40000000 - 0x40000000) * 4];") == "a = t[page * 4];"
+    assert match_read.without_marks("a = t[i][page + 4 + 0x40000000 - 0x40000000];") == "a = t[i][page + 4];"
+    assert match_read.without_marks("a = b + 0x40000000 - 0x40000001;") == "a = b + 0x40000000 - 0x40000001;"
+
+
+LOCALS = """extern int unused_0;
+
+void f(int team)
+{
+    int count;
+    char name[200];
+    struct {
+        int a;
+    } s;
+    int i, j;
+    int seat;
+
+    count = team;
+}
+"""
+
+
+def test_declaration_orders_keep_every_stack_slot():
+    """Slots go by bucket, and in one bucket by the reverse of the declaration order."""
+    names = ["count", "name", "s", "seat"]
+    buckets = {name: match_read.bucket(name) for name in names}
+    texts = match_read.declaration_orders(LOCALS.replace("    int i, j;\n", ""), 20)
+    assert len(texts) > 3 and len(set(texts)) == len(texts)
+    for text in texts:
+        head = text[text.index("{\n"):text.index("    count = team")]
+        found = sorted(names, key=lambda name: head.index({"count": "int count;", "name": "char name[200];",
+                                                          "s": "    struct {\n        int a;\n    } s;", "seat": "int seat;"}[name]))
+        for one in names:
+            for other in names[names.index(one) + 1:]:
+                if buckets[one] == buckets[other]:
+                    assert found.index(one) < found.index(other)
+
+
+def test_declaration_orders_leave_a_file_alone_when_a_declaration_is_not_simple():
+    assert match_read.declaration_orders(LOCALS, 20) == []
+    assert match_read.declaration_orders(LOCALS.replace("int i, j;", "int i = team;"), 20) == []
+
+
+def test_member_proposals_replace_the_padding_and_try_every_amount(ledger):
+    text = ("// Oracle function at virtual address 0x00401000.\nextern int unused_0;\nextern char DAT_00600000[];\n\n"
+            "int FUN_00401000(int i)\n{\n    return *(int *)(DAT_00600000 + i * 4);\n}\n")
+    texts = match_read.member_proposals(text, match_read.match_records.Headers())
+    assert "return scores[i].total;" in texts[0] and "unused_" not in texts[0] and '#include "score.h"' in texts[0]
+    assert any("unused_11;" in item for item in texts) and all("scores[i]" in item for item in texts)
+    assert match_read.member_proposals(texts[0], match_read.match_records.Headers()) == []
+
+
+@pytest.mark.skipif(not match.ORACLE.is_file(), reason="oracle executable not present")
+def test_settle_takes_the_first_exact_text_of_a_long_list(tmp_path):
+    original = (match.SRC / "fn_004c3bb0.c").read_text(encoding="utf-8")
+    copy = tmp_path / "fn_004c3bb0.c"
+    copy.write_text(original, encoding="utf-8")
+    wrong = [original.replace("0xd", "0xe").replace("13", "14") + "/* %d */\n" % number for number in range(6)]
+    good = [original + "/* good %d */\n" % number for number in range(3)]
+    assert match_read.settle(match.Session(), {copy: wrong + good}) == {copy: 6}
+    assert copy.read_text(encoding="utf-8") == good[0]
+
+
+def test_tidy_trades_unused_globals_for_padding():
+    """Declarations that nothing uses only move the compiler's symbols; unused_N says so honestly."""
+    text = ("// MATCH: exact\n\nextern int unused_0;\nextern int unused_0;\nextern char DAT_0069eb35[];\nextern int player;\n\n"
+            "int f(void)\n{\n    return player;\n}\n")
+    texts = match_read.tidy_proposals(text)
+    assert texts[0] == "// MATCH: exact\n\nextern int player;\n\nint f(void)\n{\n    return player;\n}\n"
+    assert any("unused_11;" in item and "DAT_" not in item for item in texts)
+
+
+def test_padding_is_traded_for_another_order_of_the_locals():
+    text = LOCALS.replace("    int i, j;\n", "").replace("extern int unused_0;\n", "extern int a;\nextern int unused_0;\nextern int unused_1;\n")
+    texts = match_read.unpadded_proposals(text)
+    assert "unused_" not in texts[0] and "int count;\n    char name[200];" in texts[0]
+    assert any("unused_" not in item and "int count;\n    char name[200];" not in item for item in texts)
+    assert texts[-1].count("unused_") == 1
+    assert match_read.unpadded_proposals(texts[0]) == []
+
+
+def test_mark_proposals_try_other_orders_of_the_locals():
+    text = "extern int a;\n\nint f(void)\n{\n    int count;\n    int seat;\n    int team;\n\n    return (a + 0) + count;\n}\n"
+    texts = match_read.mark_proposals(text)
+    assert any("return a + count;" in item and "int team;\n    int seat;\n    int count;\n" in item for item in texts)
+
+
+def test_compound_assignments_replace_a_repeated_target():
+    text = "    a[i].b =\n        a[i].b - s.c;\n    x = x & 0xfe;\n    y = y - z + 1;\n    k = k2 + 1;\n    p = p * 2 + 1;\n"
+    assert match_read.compounds(text) == (
+        "    a[i].b -= s.c;\n    x &= 0xfe;\n    y = y - z + 1;\n    k = k2 + 1;\n    p = p * 2 + 1;\n")
+
+
+def test_member_versions_include_the_compound_spelling(ledger):
+    text = ("// Oracle function at virtual address 0x00401000.\nextern char DAT_00600000[];\n\n"
+            "void FUN_00401000(int i, int j)\n{\n    *(int *)(DAT_00600000 + i * 4) = *(int *)(DAT_00600000 + i * 4) - j;\n}\n")
+    versions = match_read.member_versions(text, match_read.match_records.Headers())
+    assert "scores[i].total = scores[i].total - j;" in versions[0]
+    assert any("scores[i].total -= j;" in version for version in versions)
+
+
+def test_a_cast_of_a_member_to_its_own_type_goes(ledger):
+    headers = match_read.match_records.Headers()
+    text = "a = (int)scores[i].total + (int)scores[(int)j].total;\nb = (char)scores[i].total;\nc = (int)scores;\nd = (int)p->total;\n"
+    assert match_read.without_own_casts(text, headers) == (
+        "a = scores[i].total + scores[(int)j].total;\nb = (char)scores[i].total;\nc = (int)scores;\nd = p->total;\n")
+
+
+def test_the_type_of_a_member_comes_from_its_own_table(tmp_path, monkeypatch):
+    (tmp_path / "names.tsv").write_text("dogs\t0x00600000\tx\ncats\t0x00700000\tx\n", encoding="utf-8")
+    (tmp_path / "pet.h").write_text("struct dog {\n    char id;\n};\nstruct cat {\n    short id;\n    struct dog foes[3];\n};\n"
+                                    "extern struct dog dogs[4];\nextern struct cat cats[4];\n", encoding="utf-8")
+    monkeypatch.setattr(match, "SRC", tmp_path)
+    headers = match_read.match_records.Headers()
+    text = "a = (char)dogs[i].id + (char)cats[i].id + (short)cats[i].id + (char)cats[t[i]].foes[2].id + (char)x[i].id;\n"
+    assert match_read.without_own_casts(text, headers) == (
+        "a = dogs[i].id + (char)cats[i].id + cats[i].id + cats[t[i]].foes[2].id + (char)x[i].id;\n")
+
+
+def test_marks_leave_casts_alone():
+    assert match_read.without_marks("a = (b + 0) + width((int)&c, (char)*d);") == "a = b + width((int)&c, (char)*d);"

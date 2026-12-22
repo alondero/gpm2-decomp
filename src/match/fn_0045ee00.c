@@ -31,7 +31,7 @@ void draw_other_car_designs_row(unsigned int row, int redraw)
         shade_area(panel_x + 0x14, row * 0x12 - -0x32 + panel_y, 0x118, 0x12, 0x700);
     }
     team = panel_controls[row + 2].value;
-    if (row + 0 == page_choice_1) {
+    if (row == page_choice_1) {
         text_colour = -0x24;
     }
     else {

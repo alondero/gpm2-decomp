@@ -5,13 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "window.h"
 #include "team.h"
 
 extern int page_choice_2;
-extern unsigned char DAT_0069ed20;
-extern char DAT_0069ed3e;
-extern char DAT_0069edb6;
-extern char DAT_0069edd4;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -66,7 +63,7 @@ void draw_sponsor_contracts_page(void)
     draw_text(head5_2, 0x18d, 0x86, 0);
     for (; (local_2 < 10 && (j < 0x16)); local_2 = local_2 + 1, j = j + 1) {
         i = local_2 * 0x14 + 0x9b;
-        if ((&DAT_0069ed20)[player_team * 0xe78 + j] == 0xff) {
+        if (teams[player_team].sponsor[j] == 0xff) {
             text_colour = 0xb;
             LoadStringA(app_instance, 8000, &text_buffer, 0xff);
             the_rowtext = (int)&text_buffer;
@@ -77,11 +74,11 @@ void draw_sponsor_contracts_page(void)
         else {
             text_colour = 0xdc;
             draw_text((&sponsor_names)
-                [(unsigned char)(&DAT_0069ed20)[player_team * 0xe78 + j]], 100, i, 0);
+                [teams[player_team].sponsor[j]], 100, i, 0);
             draw_money("",
-                ((unsigned int *)(&DAT_0069ed3e + player_team * 0xe78))[j] /
-                (unsigned int)(unsigned char)(&DAT_0069edd4)[player_team * 0xe78 + j], 0x129, i, 0);
-            sprintf(the_text, "%d", (unsigned int)(unsigned char)(&DAT_0069edb6)[player_team * 0xe78 + j]);
+                teams[player_team].sponsor_value[j] /
+                (unsigned int)teams[player_team].sponsor_races[j], 0x129, i, 0);
+            sprintf(the_text, "%d", (unsigned int)teams[player_team].sponsor_races_left[j]);
             draw_text(the_text, 0x18d, i, 0);
         }
         sprintf(the_text, "%c", (char)j + 0x41);
@@ -89,8 +86,8 @@ void draw_sponsor_contracts_page(void)
     }
     text_colour = 0xb;
     for (j = 0; j < 0x16; j = j + 1) {
-        if ((&DAT_0069ed20)[player_team * 0xe78 + j] != 0xff) {
-            this_amount = this_amount + (((int *)((int)&DAT_0069ed3e + player_team * 0xe78))[j] *
+        if (teams[player_team].sponsor[j] != 0xff) {
+            this_amount = this_amount + (((int *)(teams[player_team].sponsor_value))[j] *
                 (unsigned int)teams[player_team].sponsor_races_left[j]) /
                 (unsigned int)teams[player_team].sponsor_races[j];
         }

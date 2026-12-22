@@ -4,80 +4,78 @@
 #include "course.h"
 #include "car.h"
 
-extern char DAT_006811a0[];
-extern int DAT_0068ec62;
 extern int draw_line();
 extern int fill_rectangle();
 extern int point_beside_car();
 
 void draw_course(void)
 {
-#pragma pack(push, 1)
+    int j;
     struct {
-        int i;
         char local_2c[2];
         short local_2a;
-        int top;
-        int bottom;
-        int local_20;
-        int left;
-        int right;
-        int heading;
-        int local_10;
-        int local_c;
-        int local_8;
+    } record_2;
+    int top_9;
+    int bottom_2;
+    int local_1;
+    int this_left;
+    int this_right;
+    int the_heading;
+    int local_9;
+    int local_12;
+    int local_8;
+    struct {
         short local_4;
         short local_2;
-    } _f;
-#pragma pack(pop)
+    } record_8;
 
-    _f.i = 0;
-    _f.local_10 = *(short *)DAT_006811a0 / 3;
-    _f.local_20 = *(short *)DAT_006811a0 * 2 / 3;
-    _f.local_c = (int)(course.pit_points);
-    for (_f.i = 0; ((&DAT_0068ec62)[0] + 0) > _f.i; _f.i++) {
-        _f.left = *(short *)(_f.local_c) * 0x10b / 0x280 + 0x18;
-        _f.top = *(short *)(_f.local_c + 2) * 0x93 / 0x1cc + 0x23;
-        fill_rectangle(_f.left, _f.top, _f.left + 2, _f.top + 2, 0xa0);
-        _f.local_c += 0xe;
+    j = 0;
+    local_9 = course.point_count / 3;
+    local_1 = course.point_count * 2 / 3;
+    local_12 = (int)(course.pit_points);
+    for (j = 0; course.pit_point_count > j; j++) {
+        this_left = *(short *)(local_12) * 0x10b / 0x280 + 0x18;
+        top_9 = *(short *)(local_12 + 2) * 0x93 / 0x1cc + 0x23;
+        fill_rectangle(this_left, top_9, this_left + 2, top_9 + 2, 0xa0);
+        local_12 += 0xe;
     }
-    _f.local_c = (int)(course.points);
-    for (_f.i = 0; (*(short *)DAT_006811a0 + 0) > _f.i; _f.i++) {
-        _f.left = *(short *)(_f.local_c) * 0x10b / 0x280 + 0x18;
-        _f.top = *(short *)(_f.local_c + 2) * 0x93 / 0x1cc + 0x23;
-        fill_rectangle(_f.left, _f.top, _f.left + 2, _f.top + 2, 0x19);
-        _f.local_c += 0xe;
+    local_12 = (int)(course.points);
+    for (j = 0; course.point_count > j; j++) {
+        this_left = *(short *)(local_12) * 0x10b / 0x280 + 0x18;
+        top_9 = *(short *)(local_12 + 2) * 0x93 / 0x1cc + 0x23;
+        fill_rectangle(this_left, top_9, this_left + 2, top_9 + 2, 0x19);
+        local_12 += 0xe;
     }
-    for (_f.i = 0; _f.i < 3; _f.i++) {
-        switch (_f.i) {
+    for (j = 0; j < 3; j++) {
+        switch (j) {
         case 0:
-            _f.local_8 = 0;
+            local_8 = 0;
             break;
         case 1:
-            _f.local_8 = _f.local_10;
+            local_8 = local_9;
             break;
         case 2:
-            _f.local_8 = _f.local_20;
+            local_8 = local_1;
             break;
         }
-        _f.local_4 = cars[0].x;
-        _f.local_2 = cars[0].y;
-        _f.heading = cars[0].heading;
-        cars[0].x = course.points[_f.local_8].x;
-        cars[0].y = course.points[_f.local_8].y;
-        cars[0].heading = course.points[_f.local_8].heading;
-        *(int *)_f.local_2c = point_beside_car(0, 0xa);
-        _f.right = *(short *)_f.local_2c * 0x10b / 0x280 + 0x18;
-        _f.bottom = _f.local_2a * 0x93 / 0x1cc + 0x23;
-        *(int *)_f.local_2c = point_beside_car(0, -0xa);
-        _f.left = *(short *)_f.local_2c * 0x10b / 0x280 + 0x18;
-        _f.top = _f.local_2a * 0x93 / 0x1cc + 0x23;
-        draw_line(_f.left, _f.top, _f.right, _f.bottom, 0x40);
-        draw_line(_f.left + 1, _f.top, _f.right + 1, _f.bottom, 0xdc);
-        draw_line(_f.left + 1, _f.top, _f.right + 1, _f.bottom, 0x40);
-        draw_line(_f.left + 2, _f.top, _f.right + 2, _f.bottom, 0x40);
-        cars[0].x = _f.local_4;
-        cars[0].y = _f.local_2;
-        cars[0].heading = _f.heading;
+        record_8.local_4 = cars[0].x;
+        record_8.local_2 = cars[0].y;
+        the_heading = cars[0].heading;
+        cars[0].x = course.points[local_8].x;
+        cars[0].y = course.points[local_8].y;
+        cars[0].heading = course.points[local_8].heading;
+        *(int *)record_2.local_2c = point_beside_car(0, 0xa);
+        this_right = *(short *)record_2.local_2c * 0x10b / 0x280 + 0x18;
+        bottom_2 = record_2.local_2a * 0x93 / 0x1cc + 0x23;
+        *(int *)record_2.local_2c = point_beside_car(0, -0xa);
+        this_left = *(short *)record_2.local_2c * 0x10b / 0x280 + 0x18;
+        top_9 = record_2.local_2a * 0x93 / 0x1cc + 0x23;
+        draw_line(this_left, top_9, this_right, bottom_2, 0x40);
+        draw_line(this_left + 1, top_9, this_right + 1, bottom_2, 0xdc);
+        draw_line(this_left + 1, top_9, this_right + 1, bottom_2, 0x40);
+        draw_line(this_left + 2, top_9, this_right + 2, bottom_2, 0x40);
+        cars[0].x = record_8.local_4;
+        cars[0].y = record_8.local_2;
+        cars[0].heading = the_heading;
     }
 }

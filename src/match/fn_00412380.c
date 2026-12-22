@@ -1,26 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00412380.
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern int picture_area[4];
 
 int unpack_pcx(int screen, int data, int screen_width, int width, int height, int flags)
 {
+    int screen_width_2;
+    int i;
     int local_18_b;
     int local_14_b;
     int local_10_f;
     unsigned char local_c_g;
     int local_8;
     int local_4_l;
-    int i;
-    int screen_width_2;
 
     if ((*(int *)((char *)&flags + 1) & 2) != 0) {
         local_4_l = picture_area[0];

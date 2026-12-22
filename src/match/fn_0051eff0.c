@@ -65,7 +65,7 @@ void stall_cars(void)
                     cars[loop_4].team;
                 race_times[loop_4].laps =
                     (unsigned short)cars[loop_4].lap;
-                play_commentary(0x40, 0, 1, (int)(char)drivers[cars[loop_4].driver].id
+                play_commentary(0x40, 0, 1, (int)drivers[cars[loop_4].driver].id
                     , 0, 0, 0);
             }
             else if (session_type == 4) {

@@ -55,7 +55,7 @@ void show_post_test_report_page(void)
             test_results[the_loop].fraction = (short)local_8;
             other_seat = (unsigned int)((rand() << 2) / 0x7fff == 0);
             driver_a = find_driver(test_results[the_loop].team, other_seat) - 1;
-            if ((char)drivers[driver_a].absence_races != 0) {
+            if (drivers[driver_a].absence_races != 0) {
                 driver_a = find_driver(test_results[the_loop].team, 1 - other_seat) - 1;
             }
             test_results[the_loop].driver = (unsigned char)driver_a;

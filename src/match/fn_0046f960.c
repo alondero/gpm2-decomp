@@ -2,6 +2,7 @@
 // Oracle function at virtual address 0x0046f960.
 
 extern int unused_0;
+extern int unused_1;
 extern int text_field_cursor;
 extern int text_field_left;
 extern int text_field_right;
@@ -10,7 +11,6 @@ extern int text_field_flags;
 extern unsigned char text_field_overtype;
 extern unsigned char text_field_is_fresh;
 extern char text_field_text[];
-extern char DAT_006803d1[];
 extern char pressed_key[];
 extern int panel_control;
 extern int active_control;
@@ -35,8 +35,7 @@ void text_field_key(void)
     int the_width;
     char the_text[52];
     char text[52];
-    char this_text;
-    char local_70_a[48];
+    char new_text_2[50];
     char text_9[52];
     int local_c_g;
     int result_a;
@@ -112,16 +111,16 @@ void text_field_key(void)
         }
         else {
             if (text_field_cursor != 0) {
-                memset((int)&this_text, 0, 0x32);
+                memset((int)new_text_2, 0, 0x32);
                 if ((unsigned int)text_field_cursor > 1) {
-                    strncpy((int)&this_text, (int)text_field_text, text_field_cursor - 1);
+                    strncpy((int)new_text_2, (int)text_field_text, text_field_cursor - 1);
                 }
                 else {
-                    this_text = 0;
+                    new_text_2[0] = 0;
                 }
                 *(char *)((char *)((text + 0x33)) + text_field_cursor) = 0;
-                strcat((int)&this_text, (int)(text_field_text + text_field_cursor));
-                strcpy((int)text_field_text, (int)&this_text);
+                strcat((int)new_text_2, (int)(text_field_text + text_field_cursor));
+                strcpy((int)text_field_text, (int)new_text_2);
                 text_field_cursor--;
             }
         }
@@ -220,14 +219,14 @@ void text_field_key(void)
             if ((text_field_right + 0) - ((&text_field_left)[0] + 0) > the_width + width + 0xa - this_width) {
                 if ((unsigned int)(strlen((int)text_field_text) - 1) > text_field_cursor && strlen((int)text_field_text) != 0) {
                     if (*(char *)(text_field_text + text_field_cursor) == 0) {
-                        *(char *)(DAT_006803d1 + text_field_cursor) = 0;
+                        *(char *)(text_field_text + text_field_cursor + 1) = 0;
                     }
                     *(char *)(text_field_text + text_field_cursor) = letter_2;
                     text_field_cursor++;
                 }
                 else {
                     if (*(char *)(text_field_text + text_field_cursor) == 0) {
-                        *(char *)(DAT_006803d1 + text_field_cursor) = 0;
+                        *(char *)(text_field_text + text_field_cursor + 1) = 0;
                     }
                     *(char *)(text_field_text + text_field_cursor) = letter_2;
                     text_field_cursor++;

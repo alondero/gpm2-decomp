@@ -17,10 +17,10 @@ void read_driver_fields(int dialog, int index)
     int the_control;
     the_control = GetDlgItem(dialog, 0x3e8);
     this_length = SendMessageA(the_control, 0xc4, 0, driver_name(index));
-    if ((char)drivers[index].id < 0) {
-        invented_names[this_length + (((int)(-(unsigned int)(char)drivers[index].id) - 1) * 20)] = 0;
+    if (drivers[index].id < 0) {
+        invented_names[this_length + (((int)(-(unsigned int)drivers[index].id) - 1) * 20)] = 0;
     } else {
-        driver_names[this_length + (char)drivers[index].id * 21] = 0;
+        driver_names[this_length + drivers[index].id * 21] = 0;
     }
 
     the_control = GetDlgItem(dialog, 0x3e9);

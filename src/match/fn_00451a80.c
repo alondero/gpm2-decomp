@@ -58,7 +58,7 @@ void draw_engine_details(int redraw)
     for (this_driverloop = 0; this_driverloop < 0xd; this_driverloop = this_driverloop + 1) {
         if ((teams[this_driverloop].engine == page_subject) &&
             (teams[this_driverloop].control != 2)) {
-            if (this_driverloop != (page_choice_2 + 0)) {
+            if (this_driverloop != page_choice_2) {
                 this_count = this_count + 1;
                 the_tempy = this_icons;
                 this_icons = this_icons + 1;

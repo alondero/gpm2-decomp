@@ -21,10 +21,8 @@ struct course_point {
 struct course {
     short point_count;                  /* +0x0000 */
     struct course_point points[4000];   /* +0x0002 */
-    short pit_point_count;              /* +0xdac2 */
-    short unknown_dac4;                 /* +0xdac4 */
-    short pit_entry;                    /* +0xdac6 index in points */
-    short unknown_dac8;                 /* +0xdac8 */
+    int pit_point_count;                /* +0xdac2 */
+    int pit_entry;                      /* +0xdac6 index in points */
     struct course_point pit_points[500]; /* +0xdaca */
     short pit_places[14];               /* +0xf622 index in pit_points, by team */
 };

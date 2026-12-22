@@ -12,7 +12,6 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
-extern int unused_9;
 extern int network_mode;
 extern char new_game_is_open;
 extern short race_index;

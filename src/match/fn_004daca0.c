@@ -60,7 +60,7 @@ void draw_doctor_mail(int team)
         sprintf((int)text_9, format_10, driver_name(mail[team][page_choice_3].values[0]));
         a += 0x10;
         p = draw_text((int)text_9, 0x78, a, 0);
-        absence_races_k = (char)drivers[mail[team][page_choice_3].values[0]].absence_races;
+        absence_races_k = drivers[mail[team][page_choice_3].values[0]].absence_races;
         LoadStringA(app_instance, 0xfc2, (int)text_buffer, 0xff);
         the_format = (int)text_buffer;
         sprintf((int)text_9, the_format, absence_races_k);

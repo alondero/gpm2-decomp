@@ -6,7 +6,6 @@
 
 extern unsigned char kept_drop_down_control;
 extern unsigned int page_choice_2;
-extern unsigned char DAT_006adb2b;
 extern unsigned char ui_mode;
 int show_customise_driver_panel(void);
 int draw_drop_down_button(int control, int line);
@@ -17,7 +16,7 @@ void driver_rating_chosen(char line, unsigned char param_2)
 {
     if (line != -1) {
         if (param_2 < 0xe) {
-            (&DAT_006adb2b)[(unsigned int)param_2 - 2 + page_choice_2 * 0xae] = line;
+            (&drivers[page_choice_2].character)[(unsigned int)param_2 - 2] = line;
         }
         else if (param_2 == 0xe) {
             drivers[page_choice_2].country = line;

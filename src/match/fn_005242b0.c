@@ -5,7 +5,6 @@
 
 extern char track_path[];
 extern int track_picture;
-extern int DAT_0068ec66;
 extern int main_window;
 extern int show_message();
 extern int pit_course_from_picture();
@@ -61,7 +60,7 @@ void course_from_picture(void)
                 }
                 else {
                     if (_f.local_24 == 0x70) {
-                        DAT_0068ec66 = _f.i;
+                        course.pit_entry = _f.i;
                         pit_course_from_picture();
                     }
                     else {

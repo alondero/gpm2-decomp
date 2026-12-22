@@ -28,7 +28,7 @@ void draw_pit_repair_panel(void)
     int local_6c;
     int text;
 
-    local_8 = (char)mechanics[find_mechanic(page_choice_1)].ability >> 1;
+    local_8 = mechanics[find_mechanic(page_choice_1)].ability >> 1;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1cb9, (int)text_buffer, 0xff);
     format_8 = (int)text_buffer;

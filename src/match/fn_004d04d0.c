@@ -5,12 +5,6 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
 extern char engine_names[];
 extern unsigned char season_number;
 extern char text_buffer[];
@@ -33,28 +27,28 @@ extern int strcpy();
 
 void draw_buy_parts_page(void)
 {
-    int format_2;
-    int format_a;
-    int format_p;
-    int text_6;
-    int text_5;
-    int text_4;
-    int text_3;
-    int format_m;
     int format_l;
     int text_2;
+    int format_a;
     int the_text;
     int count_o;
     int seat_k;
+    char trimmed_2[452];
     int season_c;
     int season_3;
+    int text_5;
+    int text_3;
+    int text_4;
     int amount_4;
+    int format_p;
+    int text_6;
     int local_1;
-    int y;
-    int x;
     int local_1cc;
-    char trimmed_2[452];
+    int format_2;
+    int format_m;
+    int x;
     int local_8;
+    int y;
 
     x = 0x26;
     y = 0x50;

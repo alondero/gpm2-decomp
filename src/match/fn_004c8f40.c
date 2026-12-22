@@ -4,25 +4,24 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f3e2;
-extern unsigned char DAT_0069f61e;
-extern char DAT_0069f61f;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern unsigned char season_number;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb80;
 
 void give_champion_numbers(void)
 {
-    int b;
-    int driver_2;
-    unsigned int this_team;
-    int local_17;
     unsigned int other_team;
-    int team_3;
     int unused_3;
-    int the_other_team;
+    int b;
+    unsigned int this_team;
     int local_1;
+    int local_17;
+    int driver_2;
+    int team_3;
+    int the_other_team;
 
     the_other_team = -1;
     team_3 = -1;
@@ -63,7 +62,7 @@ void give_champion_numbers(void)
         }
         this_team = (unsigned int)drivers[driver_2].team;
         if (the_other_team != -1) {
-            teams[the_other_team].car_number[local_1] = (&DAT_0069f61e)[this_team * 0xe78 + ((local_1 + 0) + 0)];
+            teams[the_other_team].car_number[local_1] = teams[this_team].car_number[local_1];
         }
         if (team_3 != -1) {
             teams[team_3].car_number[local_17] = teams[this_team].car_number[local_17];

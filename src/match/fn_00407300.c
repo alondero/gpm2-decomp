@@ -14,7 +14,6 @@ extern int unused_7;
 extern int unused_8;
 extern int unused_9;
 extern int (*panel_handler)();
-extern char DAT_006e575c;
 extern int pressed_key;
 extern int panel_control_count;
 extern int panel_control;
@@ -31,7 +30,7 @@ void panel_key_down(void)
     else {
         for (; control < panel_control_count; control = control + 1) {
             if (key_matches(panel_controls[control].key, pressed_key) == 1) {
-                if (((((&DAT_006e575c)[control * 0x40] & 1) == 1) == 0)) {
+                if ((((panel_controls[control].flags & 1) == 1) == 0)) {
                     if (panel_controls[control].type == 4) {
                         panel_control = control;
                         (*panel_handler)();

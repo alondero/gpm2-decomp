@@ -5,8 +5,11 @@
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern char goods_wanted[];
-extern char DAT_0069ee24[];
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -51,7 +54,7 @@ int agree_licence(int team, int goods, int amount, char races)
         title_3 = (int)title_buffer;
         if (show_message(main_window, (int)text_9, title_3, 4) == 6) {
             teams[team].goods_state[goods] = 0x1a;
-            *(int *)(DAT_0069ee24 + (goods << 2) + team * 0xe78) = amount;
+            teams[team].goods_value[goods] = amount;
             teams[team].goods_races_left[goods] = races;
             teams[team].goods_races[goods] = races;
             send_mail(team, 0, 6, 0, goods, amount, (unsigned char)races);
@@ -70,7 +73,7 @@ int agree_licence(int team, int goods, int amount, char races)
         title = (int)title_buffer;
         if (show_message(main_window, (int)text_9, title, 4) == 6) {
             teams[team].goods_state[goods] = 0;
-            *(int *)(DAT_0069ee24 + (goods << 2) + team * 0xe78) = amount;
+            teams[team].goods_value[goods] = amount;
             teams[team].goods_races_left[goods] = races;
             teams[team].goods_races[goods] = races;
             send_mail(team, 0, 6, 1, goods, amount, (unsigned char)races);

@@ -6,7 +6,7 @@ a string with the oracle, and an empty one agrees with any zero, so the proof
 comes from the oracle's relocations. An address is a literal when
 
 - one instruction in the whole program refers to it, and that instruction
-  takes the address (push or mov with a constant) instead of the value;
+  takes the address (push or mov with a constant, to a register or a local) instead of the value;
 - it holds printable text, and zeros up to the next multiple of four;
 - the next address the program refers to follows directly, or after the four
   bytes that align the data of the next object file. Text of its own is proof
@@ -41,6 +41,11 @@ class Literals:
         self.oracle = oracle
         self.targets = sorted({va for site in oracle.relocation_sites() for va in oracle_word(oracle, site)})
 
+    def takes_address(self, site):
+        """Whether the word at site is a constant of a push, a mov to a register or a mov to a local."""
+        before = self.oracle.read(site - 6, 6)
+        return before[5] == 0x68 or 0xB8 <= before[5] <= 0xBF or before[3:5] == b"\xc7\x45" or before[:2] == b"\xc7\x85"
+
     def text(self, va):
         """The bytes of the literal at va, or None when it is a variable or not proven."""
         sites = self.oracle.uses(va)
@@ -48,8 +53,7 @@ class Literals:
             return None
         if not self.oracle.text_va <= sites[0] < self.oracle.text_end:
             return None
-        opcode = self.oracle.read(sites[0] - 1, 1)[0]
-        if opcode != 0x68 and not 0xB8 <= opcode <= 0xBF:
+        if not self.takes_address(sites[0]):
             return None
         data = self.oracle.read(va, 1024) or b""
         length = data.find(b"\0")

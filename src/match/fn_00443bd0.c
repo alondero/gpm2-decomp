@@ -12,7 +12,6 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
-extern int unused_9;
 extern unsigned int calendar_race;
 extern unsigned short season_tracks;
 extern unsigned char text_colour;

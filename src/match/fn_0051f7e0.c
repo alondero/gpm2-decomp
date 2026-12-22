@@ -3,7 +3,6 @@
 
 #include "car.h"
 
-extern unsigned char *DAT_00638ba8;
 extern unsigned char car_incident[];
 extern short track_points;
 extern unsigned char session_type;
@@ -17,7 +16,7 @@ void plan_incident(int car, int incident)
     }
     cars[car].incident_point =
         rand() * (track_points - 4) / 0x7fff + 2;
-    DAT_00638ba8[car * 0x606 + 0x50d] = 0x64;
+    cars[car].pit_wish = 0x64;
     car_incident[car] = incident;
     report_car_incident(car, car, 0x68, 0);
 }

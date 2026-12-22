@@ -4,14 +4,6 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern unsigned char part_count;
 int reset_sponsors(void);
 int work_out_insurance(unsigned int team);
@@ -20,8 +12,8 @@ int memset();
 
 void clear_team_season(void)
 {
-    int component;
     int team;
+    int component;
 
     for (team = 0; team < 0xe; team = team + 1) {
         teams[team].enquiries = 0;

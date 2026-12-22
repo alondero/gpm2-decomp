@@ -9,61 +9,59 @@ extern int rand();
 
 int pit_stop_time(int driver, int change_tyres, int fuel_to_add)
 {
-#pragma pack(push, 1)
+    int local_2;
+    int roll_3;
+    int local_1;
+    int the_roll;
     struct {
         char local_18[2];
         short roll;
-        int local_14;
-        int roll_2;
-        int roll_3;
-        int local_8;
-        int roll_4;
-    } _f;
-#pragma pack(pop)
+    } this_record;
+    int roll_4;
 
-    _f.roll_2 = 0;
-    _f.roll_4 = 0;
-    _f.roll_3 = 0;
+    roll_4 = 0;
+    the_roll = 0;
+    roll_3 = 0;
     if (change_tyres != 0) {
-        _f.roll_2 = rand() * 0x3e8 / 0x7fff + 0xfa0;
+        roll_4 = rand() * 0x3e8 / 0x7fff + 0xfa0;
     }
     if (fuel_to_add != 0) {
-        _f.roll_4 = rand() * 0x3e8 / 0x7fff + 0x7d0;
-        _f.roll_4 += fuel_to_add * 0x190;
+        the_roll = rand() * 0x3e8 / 0x7fff + 0x7d0;
+        the_roll += fuel_to_add * 0x190;
     }
-    _f.local_14 = _f.roll_4 > _f.roll_2 ? _f.roll_4 : _f.roll_2;
-    if (teams[drivers[driver].team].control == 1 && teams[player_team].training_result[3] != 0 && _f.local_14 > 0x258) {
-        _f.local_14 -= 0x1f4;
+    local_2 = the_roll > roll_4 ? the_roll : roll_4;
+    if (teams[drivers[driver].team].control == 1 && teams[player_team].training_result[3] != 0 && local_2 > 0x258) {
+        local_2 -= 0x1f4;
     }
-    _f.local_8 = (char)drivers[driver].experience + 0x3f;
-    if (rand() * _f.local_8 / 0x7fff == 0) {
-        _f.roll_3 = rand() * 3 / 0x7fff + 1;
-        switch (_f.roll_3) {
+    local_1 = (char)drivers[driver].experience + 0x3f;
+    if (rand() * local_1 / 0x7fff == 0) {
+        roll_3 = rand() * 3 / 0x7fff + 1;
+        switch (roll_3) {
         case 1:
             if (change_tyres != 0) {
-                _f.local_14 += rand() * 0xbb8 / 0x7fff + 0xbb8;
+                local_2 += rand() * 0xbb8 / 0x7fff + 0xbb8;
             }
             else {
-                _f.roll_3 = 0;
+                roll_3 = 0;
             }
             break;
         case 2:
             if (fuel_to_add != 0) {
-                _f.local_14 += rand() * 0x2328 / 0x7fff + 0xbb8;
+                local_2 += rand() * 0x2328 / 0x7fff + 0xbb8;
             }
             else {
-                _f.roll_3 = 0;
+                roll_3 = 0;
             }
             break;
         default:
-            _f.local_14 += rand() * 0x7d0 / 0x7fff + 0x7d0;
+            local_2 += rand() * 0x7d0 / 0x7fff + 0x7d0;
             break;
         }
     }
-    if (_f.local_14 < 0x7d0) {
-        _f.local_14 += rand() * 0x1f4 / 0x7fff + 0x7d0;
+    if (local_2 < 0x7d0) {
+        local_2 += rand() * 0x1f4 / 0x7fff + 0x7d0;
     }
-    *(short *)_f.local_18 = _f.local_14;
-    _f.roll = _f.roll_3;
-    return *(int *)_f.local_18;
+    *(short *)this_record.local_18 = local_2;
+    this_record.roll = roll_3;
+    return *(int *)this_record.local_18;
 }

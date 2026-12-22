@@ -10,19 +10,11 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
 extern int page_choice_2;
 extern int page_choice_3;
 extern unsigned char team_names;
 extern short race_index;
 extern unsigned int sponsor_order;
-extern unsigned int DAT_006b7434;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -40,23 +32,23 @@ int strcpy();
 
 void draw_drivers_championship_page(void)
 {
-    int index_3;
+    int the_limit;
     char *slot6_4;
     unsigned int same_high_4;
-    char *slot5_4;
-    char *slot3_3;
-    char *slot1_2;
-    unsigned int the_driver;
-    int the_limit;
     int i;
-    char *slot0_2;
-    int j;
-    unsigned int high_3;
-    char the_text[100];
-    int row_l;
     char *slot7_5;
+    unsigned int high_3;
+    char *slot3_3;
+    char *slot5_4;
+    char *slot1_2;
+    char *slot0_2;
     char *slot2_3;
     char *slot4_4;
+    int index_3;
+    int row_l;
+    int j;
+    char the_text[100];
+    unsigned int the_driver;
 
     index_3 = 0;
     row_l = 0;
@@ -90,7 +82,7 @@ void draw_drivers_championship_page(void)
         else {
             strcpy(the_text, "==.");
         }
-        same_high_4 = (unsigned int)((unsigned int)(unsigned short)((&DAT_006b7434)[index_3] >> 0x10) == high_3);
+        same_high_4 = (unsigned int)((unsigned int)(unsigned short)((&sponsor_order)[index_3 + 1] >> 0x10) == high_3);
         if ((drivers[the_driver].team < 0xe) &&
             (teams[(unsigned int)drivers[the_driver].team].control == 1)) {
             text_colour = 0xdc;
@@ -124,7 +116,7 @@ void draw_drivers_championship_page(void)
         slot5_4 = &text_buffer;
         draw_centred_text(slot5_4, 0x66, 0xd2, 3);
         draw_centred_text(driver_name(the_driver), 0x66, 0xe6, 0);
-        the_driver = (unsigned int)(unsigned short)DAT_006b7434;
+        the_driver = (unsigned int)(unsigned short)(&sponsor_order)[1];
         load_helmet(the_driver);
         draw_picture(0, 0x204, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;

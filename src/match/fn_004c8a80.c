@@ -2,6 +2,11 @@
 // Oracle function at virtual address 0x004c8a80.
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern char races_in_season[];
 extern char season_tracks[];
 extern short race_index;
@@ -12,18 +17,18 @@ extern int rand();
 
 void choose_next_calendar(void)
 {
+    int local_8;
     int k;
     int roll_3;
     int j;
-    int local_2;
     int the_roll;
-    int this_roll;
-    int roll_a;
-    char buffer_k[80];
-    int local_8;
     int roll_2;
-    int roll_5;
+    int this_roll;
+    int local_2;
+    int roll_a;
     int local_1;
+    int roll_5;
+    char buffer_k[80];
 
     roll_a = -2;
     roll_3 = (rand() << 4) / 0x7fff;
@@ -81,7 +86,7 @@ LAB_004c8c0b:
     if (rand() * 0x64 / 0x7fff < 0x1e) {
         roll_a = rand() * 0x14 / 0x7fff;
         for (j = 0; *(unsigned char *)races_in_season > j; j++) {
-            if (*(short *)(season_tracks + j * 2) == roll_a || roll_5 == roll_a || (roll_a + 0) == roll_2 || (local_2 + 0) == roll_a || *(short *)(season_tracks + roll_3 * 2) == roll_a || *(short *)(season_tracks + the_roll * 2) == roll_a) {
+            if (*(short *)(season_tracks + j * 2) == roll_a || roll_5 == roll_a || roll_a == roll_2 || local_2 == roll_a || *(short *)(season_tracks + roll_3 * 2) == roll_a || *(short *)(season_tracks + the_roll * 2) == roll_a) {
                 j = 0;
                 roll_a++;
                 if (roll_a == 0x14) {
@@ -115,7 +120,7 @@ LAB_004c8c0b:
             }
         }
     }
-    if (season_number != 9 || (*(unsigned char *)races_in_season + 0) > race_index + 1) {
+    if (season_number != 9 || (*(unsigned char *)races_in_season) > race_index + 1) {
         add_event(4, 0, 1, 4, roll_2, local_2, roll_a, local_8, roll_5, -1);
     }
 }

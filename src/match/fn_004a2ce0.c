@@ -6,6 +6,12 @@
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern char grid_slots[];
 extern short car_count;
 extern short track_points;
@@ -149,8 +155,8 @@ void grid_editor_page_action(void)
         cars[focus_car].y = mouse_y - 4;
         local_20_b = 2;
         local_1c_a = 0x3e7;
-        for (; (track_points + 0) > local_20_b; local_20_b += 2) {
-            if (((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] >= *(short *)(track_path + local_20_b * 2) - 2 && *(short *)(track_path_y + ((&local_20_b)[0] + 0) * 2) - 2 <= cars[focus_car].y && ((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] <= *(short *)(track_path + local_20_b * 2) + 2 && cars[focus_car].y <= *(short *)(track_path_y + local_20_b * 2) + 2) {
+        for (; track_points > local_20_b; local_20_b += 2) {
+            if (((short (*)[771])((int)&cars[0]))[focus_car][0] >= *(short *)(track_path + local_20_b * 2) - 2 && *(short *)(track_path_y + local_20_b * 2) - 2 <= cars[focus_car].y && ((short (*)[771])((int)&cars[0]))[focus_car][0] <= *(short *)(track_path + local_20_b * 2) + 2 && cars[focus_car].y <= *(short *)(track_path_y + local_20_b * 2) + 2) {
                 cars[focus_car].track_position = local_20_b;
                 local_8 = 1;
                 break;
@@ -162,11 +168,11 @@ void grid_editor_page_action(void)
         }
         break;
     case 0xf:
-        (cars[focus_car].lane_offset)--;
+        cars[focus_car].lane_offset--;
         local_8 = 1;
         break;
     case 0x10:
-        (cars[focus_car].lane_offset)++;
+        cars[focus_car].lane_offset++;
         local_8 = 1;
         break;
     case 0x19:

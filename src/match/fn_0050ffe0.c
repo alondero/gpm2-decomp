@@ -3,18 +3,18 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "window.h"
 #include "result.h"
 #include "car.h"
 
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
-extern int unused_0;
-extern unsigned char DAT_00651254;
-extern unsigned char DAT_00651256;
-extern unsigned char DAT_00651258;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern unsigned char DAT_0065125a;
-extern unsigned char DAT_0065125c;
 int add_result(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
 
 void end_race_at_two_hours(void)
@@ -49,7 +49,7 @@ void end_race_at_two_hours(void)
             count_9 = count_9 + 1;
             gg[car_6] =
                 (0 + (*(short *)(&DAT_0065125a + car_6 * 0xe))) * 100 +
-                (0 + (*(short *)(&DAT_00651256 + car_6 * 0xe))) * 360000 +
+                (0 + (race_times[car_6].hours)) * 360000 +
                 (int)(race_times[car_6].fraction * 1) / 100 +
                 race_times[car_6].minutes * 6000;
             gg[car_6] =

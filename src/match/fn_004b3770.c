@@ -13,7 +13,6 @@ typedef unsigned long DWORD_PTR;
 extern unsigned int sound_result;
 extern unsigned int sound_is_playing;
 extern unsigned short music_device;
-extern char s_waveaudio_00719478[];
 int stop_wave(void);
 int __stdcall mciGetErrorStringA(int, int, int);
 int __stdcall mciSendCommandA(int, int, int, int);
@@ -37,7 +36,7 @@ MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int file_name)
     Sleep(3);
     stop_wave();
     if (music_device == 0) {
-        f.local_e8 = s_waveaudio_00719478;
+        f.local_e8 = "waveaudio";
         f.file_name = file_name;
         f.result = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)f.local_f0);
         if (f.result != 0) {

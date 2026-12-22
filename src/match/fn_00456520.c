@@ -7,15 +7,17 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "part.h"
+#include "window.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char newest_legal_part;
 extern char DAT_0069f16c;
-extern char DAT_006b2250;
-extern char DAT_006b2254;
 extern int panel_y;
 extern char text_buffer;
 extern short player_team;
@@ -54,7 +56,7 @@ void draw_internal_part_row(int part, int redraw)
     if (name_number_l != 0x10) {
         this_name = (char *)part_name(page_choice_1, page_choice_2, page_choice_3, name_number_l, &part_index);
         if (*this_name != '-') {
-            table_value_2 = *(int *)(&DAT_006b2250 + (page_choice_3 * 0x10 + 0 + name_number_l) * 6);
+            table_value_2 = parts[page_choice_3 * 0x10 + name_number_l].cost;
             if (table_value_2 == 0) {
                 LoadStringA(app_instance, 900, &text_buffer, 0xff);
                 cached = (int)&text_buffer;
@@ -77,7 +79,7 @@ void draw_internal_part_row(int part, int redraw)
                 LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
                 the_cached_385_if = (int)&text_buffer;
                 sprintf(text_9, (char *)the_cached_385_if,
-                    (int)*(short *)(&DAT_006b2254 + (page_choice_3 * 0x10 + 0 + name_number_l) * 6));
+                    (int)parts[page_choice_3 * 0x10 + name_number_l].score);
                 draw_panel_text(text_9, 0xe6, part * 0x12 + 0x32, 0, the_colour);
                 draw_panel_text(this_text, 0x6e, part * 0x12 + 0x32, 0, the_colour);
                 LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
@@ -89,7 +91,7 @@ void draw_internal_part_row(int part, int redraw)
                 LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
                 the_cached_385_else = (int)&text_buffer;
                 sprintf(text_9, (char *)the_cached_385_else,
-                    (int)*(short *)(&DAT_006b2254 + (page_choice_3 * 0x10 + 0 + name_number_l) * 6));
+                    (int)parts[page_choice_3 * 0x10 + name_number_l].score);
                 draw_panel_text(text_9, 0x104, part * 0x12 + 0x32, 0, the_colour);
                 draw_panel_text(this_text, 0x82, part * 0x12 + 0x32, 0, the_colour);
                 merged_temp_3 = part_rating(page_choice_1, page_choice_3, part);

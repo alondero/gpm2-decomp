@@ -3,9 +3,6 @@
 
 #include "car.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
 extern short race_team;
 extern short focus_car;
 extern short car_count;
@@ -24,14 +21,14 @@ extern int car_number();
 void draw_pick_car_on_track_page(void)
 {
     int this_car;
+    int local_14;
     int this_other_car;
+    int the_number;
+    int colour;
     int the_car;
     int car;
     int colour_4;
     int local_1;
-    int local_14;
-    int the_number;
-    int colour;
 
     the_car = 0;
     car = team_car(0, race_team);

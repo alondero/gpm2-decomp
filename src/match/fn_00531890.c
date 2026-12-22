@@ -6,7 +6,6 @@
 #include "car.h"
 
 extern unsigned int network_mode;
-extern unsigned int DAT_00638ba8;
 unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int send_fast_packet(unsigned int type, void *data, size_t size, int param_4);
 int car_is_running(int car);
@@ -33,7 +32,7 @@ void send_car_places(int kind, unsigned int target)
         if ((((car_is_running(frame.loop) != 0) &&
             (cars[frame.loop].hidden == 0)) ||
             (frame.loop == 0)) || (frame.loop == 0x10)) {
-            *frame.out = *(unsigned char *)(frame.loop * 0x606 + 10 + DAT_00638ba8) | (unsigned char)((frame.loop & 0xf) << 4);
+            *frame.out = (unsigned char)cars[frame.loop].heading | (unsigned char)((frame.loop & 0xf) << 4);
             frame.out = frame.out + 1;
             *frame.out = (unsigned char)((int)cars[frame.loop].x / 3);
             frame.out = frame.out + 1;
@@ -41,7 +40,7 @@ void send_car_places(int kind, unsigned int target)
             frame.out = frame.out + 1;
             if ((car_is_running(frame.loop) != 0) &&
                 (cars[frame.loop].hidden == 0)) {
-                *frame.out = *(unsigned char *)(frame.loop * 0x606 + 6 + DAT_00638ba8);
+                *frame.out = cars[frame.loop].state;
                 frame.out = frame.out + 1;
             }
             else {

@@ -8,7 +8,6 @@
 #include "staff.h"
 #include "team.h"
 
-extern int unused_0;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char mechanic_names;
@@ -32,17 +31,17 @@ int strcpy();
 
 void draw_recruitment_row(int row, int redraw)
 {
-    int this_color;
-    char this_text[52];
-    int value_4;
-    int the_cache;
-    int a;
-    int c;
     int dead8_7;
+    char this_text[52];
+    int this_color;
+    int a;
     int the_row;
-    int the_rowtext;
-    int the_y2;
+    int the_cache;
+    int value_4;
+    int c;
     int this_name;
+    int the_y2;
+    int the_rowtext;
 
     c = 0x49;
     the_y2 = 0x99;
@@ -85,40 +84,40 @@ void draw_recruitment_row(int row, int redraw)
         }
         switch(staff_kind) {
         case 4:
-            the_rowtext = &designer_names + (char)designers[the_row].id * 0x14;
+            the_rowtext = &designer_names + designers[the_row].id * 0x14;
             this_name = &team_names +
                 (unsigned int)teams[(char)designers[the_row].team].name * 0x14;
-            value_4 = (int)(char)designers[the_row].ability;
+            value_4 = (int)designers[the_row].ability;
             if (((unsigned int)teams[(char)designers[the_row].team].control == 2) ||
                 ((char)designers[the_row].team == '\r')) {
                 this_name = this_text;
             }
             break;
         case 5:
-            the_rowtext = &engineer_names + (char)engineers[the_row].id * 0x14;
+            the_rowtext = &engineer_names + engineers[the_row].id * 0x14;
             this_name = &team_names +
                 (unsigned int)teams[(char)engineers[the_row].team].name * 0x14;
-            value_4 = (int)(char)engineers[the_row].ability;
+            value_4 = (int)engineers[the_row].ability;
             if (((unsigned int)teams[(char)engineers[the_row].team].control == 2) ||
                 ((char)engineers[the_row].team == '\r')) {
                 this_name = this_text;
             }
             break;
         case 6:
-            the_rowtext = &mechanic_names + (char)mechanics[the_row].id * 0x14;
+            the_rowtext = &mechanic_names + mechanics[the_row].id * 0x14;
             this_name = &team_names +
                 (unsigned int)teams[(char)mechanics[the_row].team].name * 0x14;
-            value_4 = (int)(char)mechanics[the_row].ability;
+            value_4 = (int)mechanics[the_row].ability;
             if (((unsigned int)teams[(char)mechanics[the_row].team].control == 2) ||
                 ((char)mechanics[the_row].team == '\r')) {
                 this_name = this_text;
             }
             break;
         case 7:
-            the_rowtext = &commercial_manager_names + (char)commercial_managers[the_row].id * 0x14;
+            the_rowtext = &commercial_manager_names + commercial_managers[the_row].id * 0x14;
             this_name = &team_names +
                 (unsigned int)teams[(char)commercial_managers[the_row].team].name * 0x14;
-            value_4 = (int)(char)commercial_managers[the_row].ability;
+            value_4 = (int)commercial_managers[the_row].ability;
             if (((unsigned int)teams[(char)commercial_managers[the_row].team].control == 2) ||
                 ((char)commercial_managers[the_row].team == '\r')) {
                 this_name = this_text;

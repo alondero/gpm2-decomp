@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051e690.
 
+#include "car.h"
+
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
-extern unsigned char *DAT_00638ba8;
 extern short focus_car;
 extern int panel_y;
 extern int app_instance;
@@ -13,7 +14,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, cha
 
 void draw_driver_orders_panel(void)
 {
-    int pp;
+    int orders_o;
     int x_2;
     int this_text;
     int the_text;
@@ -23,12 +24,12 @@ void draw_driver_orders_panel(void)
     this_text = (int)text_buffer;
     x_2 = draw_panel_text(this_text, 0x14, 0x1e, 0, 0xb);
     text_colour = 0xdc;
-    pp = DAT_00638ba8[focus_car * 0x606 + 0x16];
-    if (pp < 0 || pp > 8) {
-        pp = 0;
-        DAT_00638ba8[focus_car * 0x606 + 0x16] = pp;
+    orders_o = cars[focus_car].orders;
+    if (orders_o < 0 || orders_o > 8) {
+        orders_o = 0;
+        cars[focus_car].orders = orders_o;
     }
-    LoadStringA(app_instance, pp + 0x2134, (char *)text_buffer, 0xff);
+    LoadStringA(app_instance, orders_o + 0x2134, (char *)text_buffer, 0xff);
     text = (int)text_buffer;
     draw_text(text, x_2, panel_y + 0x1e, 0);
     text_colour = 0xb;

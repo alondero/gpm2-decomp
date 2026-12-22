@@ -3,15 +3,14 @@
 
 #include "car.h"
 
-extern unsigned int DAT_00638ba8;
 extern int allocated_cars;
 int free();
 
 void free_race_cars(void)
 {
-    if ((&allocated_cars)[0] != (void *)0x0) {
+    if (allocated_cars != (void *)0x0) {
         free(allocated_cars);
-        DAT_00638ba8 = 0;
+        (int)cars = 0;
         allocated_cars = (int)&cars[0];
     }
 }

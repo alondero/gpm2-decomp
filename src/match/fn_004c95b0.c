@@ -3,7 +3,6 @@
 
 #include "chassis.h"
 
-extern int unused_0;
 extern char newest_legal_part[];
 extern char part_count[];
 extern int fitted_part();

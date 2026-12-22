@@ -174,12 +174,16 @@ python tools/match_records.py teams      # offsets, widths and strides the code 
 python tools/match_records.py 0x0069def0 0x20 16 --files   # the same for a table with no header yet, with the files behind each line
 python tools/match_read.py padding car.h # the headers you edited; all of them take seven minutes
 python tools/match_read.py records       # members instead of byte offsets
+python tools/match_read.py members       # the same, trying padding, compound assignment and order marks at once
+python tools/match_read.py casts         # drivers[i].id instead of (char)drivers[i].id, where id is a char
 python tools/match_read.py literals      # strings instead of the variables Ghidra made of them
 python tools/match_read.py names         # names instead of addresses
 python tools/match_read.py tidy          # plain C types, indentation, unused declarations
 python tools/match_read.py marks         # x instead of (x + 0) and (&x)[0]; repeat until it rewrites nothing
+python tools/match_read.py unpad         # fewer unused_N declarations, or none
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
+python tools/match_split.py --join       # one structure for locals that one call sends together
 python tools/match.py check              # everything still exact
 ```
 
@@ -191,7 +195,16 @@ Each pass writes a file only when the result is EXACT. `records` tests all uses 
 
 The byte check proves offsets inside a record, never the number of records. `tests/test_match_records.py` therefore checks that no table reaches over the next named global. When a header turns a plain name into a table, a file that still uses the plain form gets `DAT_<address>` back (`match_records.release_tables`), so that it can include the header.
 
-**Order marks.** `marks` takes out `(x + 0)`, `(&x)[0]`, `x * 1` and `(x | 0)`, which add no code and only move an operand. It tries the file with every mark gone under several amounts of `unused_N` padding, then with one mark gone. A file it leaves alone needs its marks, or a declaration order that nobody has tried.
+`records` changes one thing at a time. `members` is for the files it leaves: it applies every member in the file, drops the order marks, tries `x -= y` for `x = x - y`, and searches the padding for each version. Pass addresses to try a few files; a 45 KB file takes minutes by itself.
+
+**When a member still will not settle, suspect its type.** Compile the closest attempt and read `match.py diff`:
+
+- A sign can be wrong in the header. `x = x & 0xfffffffe` compiled exactly once `flags` was unsigned, and `loan` was the same. To test a sign, change it in the header and run `check`: only the files that depend on it fail. A cast that nearly every use repeats is the other sign of a wrong type (`(char)drivers[i].id` in 77 of 94 places).
+- A width can be wrong. If every instruction on a member moves four bytes, it is an `int`, not a `short` with padding behind it.
+
+**The byte check cannot see a misleading member.** `contracts[6].name[component + 15]` and `line_progress[component - 0x13]` are the same address. The finder therefore accepts an index that starts outside a member only when it is close, and refuses it otherwise. Read a sample after changing one of its rules.
+
+**Order marks.** `marks` takes out `(x + 0)`, `(&x)[0]`, `x * 1` and `(x | 0)`, which add no code and only move an operand. It tries the file with every mark gone under several amounts of `unused_N` padding, then under other orders of the local declarations, then with one mark gone. Locals whose names give them different slots can change places without a new name.
 
 **An address inside an array.** `DAT_0071d33c` is `component_names + 3 * 4`: a symbol plus an offset gives the same bytes as a symbol of its own. Give the base array the type the code reads, so that the element is `part_count[14]` and not a cast. If the file stops matching, try `unused_N` padding (`match_read.shifted`).
 
@@ -199,7 +212,7 @@ The byte check proves offsets inside a record, never the number of records. `tes
 
 **Literal or variable?** Equal bytes cannot tell a string from a buffer that starts with the same text, and `""` agrees with any zero. The oracle's relocations can: the compiler gives every literal its own place, so one instruction in the whole program uses it, and that instruction takes its address. `tools/match_literals.py` writes a symbol as a string only on that evidence. The matcher refuses the reverse mistake (`the literal 'none' ... is the variable at 0x007191f8, which 7 places use; write its name`).
 
-**Splitting frame structures.** Tools kept the locals of many functions in one structure (`_f`, `f`, `s`, `frame`) because that fixes the stack layout. `tools/match_split.py` turns the members into locals. It tries several declaration orders, because the order of the declarations decides the order of some operands, and it computes names that keep every slot for each order. A member that shares a word with another member, or a structure used as a whole, stays a structure. `--orders 48 --seed 1` tries more orders on the files that are left.
+**Splitting frame structures.** Tools kept the locals of many functions in one structure (`_f`, `f`, `s`, `frame`) because that fixes the stack layout. `tools/match_split.py` turns the members into locals. It tries several declaration orders, because the order of the declarations decides the order of some operands, and it computes names that keep every slot for each order. Members that share a word stay together in a smaller structure, because the compiler gives every separate local words of its own. So do the bytes that one call sends or copies: `send_packet(..., (int)&kind, 8)` also sends the member after `kind`, so the splitter reads the length and keeps both (`the_packet`). It leaves a structure alone when that length is not a constant, or when the structure is used as a whole. The byte check cannot see this mistake: values behind the first local would look like dead code, and a port would drop them. `tests/test_match_split.py` therefore checks every file for a call that sends more than the local it names, and `--join` repairs one. `--orders 48 --seed 1` tries more orders on the files that are left.
 
 **Naming variables.** `variables` (`tools/match_variables.py`) works out what each variable holds: the table it indexes, the parameter it is passed to, the member or call it is set from. Meanings spread through calls in both directions. The best way to help it is a row in `src/match/signatures.tsv`, which says what a function's parameters are; one row can name variables in a hundred files.
 

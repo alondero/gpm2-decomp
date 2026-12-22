@@ -31,7 +31,7 @@ void draw_top_cars_window(void)
         draw_race_name_bar();
         fill_area(0x1a, 0x22, 0x108, 0x8a, 0xb);
         if (((session_type == 1) || (session_type == 3)) || (session_type == 4)) {
-            LoadStringA((&app_instance)[0], session_type + 0x261, &text_buffer, 0xff);
+            LoadStringA(app_instance, session_type + 0x261, &text_buffer, 0xff);
             local_10[1] = (int)&text_buffer;
             local_10[2] = text_width(local_10[1], 10);
             text_colour = 10;

@@ -33,7 +33,7 @@ void keep_season_history(int team)
         }
         else {
             ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[the_counter].first =
-                (short)(char)drivers[the_result].id;
+                (short)drivers[the_result].id;
             ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[the_counter].second =
                 (unsigned short)drivers[the_result].position;
             ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[the_counter].third =

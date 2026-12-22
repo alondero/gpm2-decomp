@@ -17,7 +17,6 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern int unused_8;
-extern int unused_9;
 extern unsigned char roll_row;
 extern unsigned char last_grand_prix;
 extern int roll_y;

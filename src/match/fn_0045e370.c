@@ -6,11 +6,11 @@
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern unsigned char wind_tunnel_target_drop;
 extern char tunnel_points[];
 extern char tunnel_points_y[];
-extern char DAT_00680620[];
-extern char DAT_00680622[];
 extern int wind_tunnel_corner_speed;
 extern int wind_tunnel_straight_speed;
 extern unsigned short tunnel_last_point;
@@ -113,8 +113,8 @@ void wind_tunnel_step(void)
     for (local_2 = tunnel_point; tunnel_last_point - 0x18 > local_2; local_2 += 0x18) {
         left_2 = *(unsigned short *)(tunnel_points + local_2 * 4);
         top_6 = *(unsigned short *)(tunnel_points_y + local_2 * 4);
-        this_right = *(unsigned short *)(DAT_00680620 + local_2 * 4);
-        this_bottom = *(unsigned short *)(DAT_00680622 + local_2 * 4);
+        this_right = *(unsigned short *)(tunnel_points + (local_2 + 8) * 4);
+        this_bottom = *(unsigned short *)(tunnel_points_y + (local_2 + 8) * 4);
         i = (left_2 < this_right ? left_2 : this_right) < i ? (left_2 < this_right ? left_2 : this_right) : i;
         j = ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) < j ? ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) : j;
         local_1 = (local_1 > this_right ? local_1 : this_right) > left_2 ? (local_1 > this_right ? local_1 : this_right) : left_2;
@@ -127,8 +127,8 @@ void wind_tunnel_step(void)
     for (local_2 = tunnel_point; tunnel_last_point - 0x18 > local_2; local_2 += 0x18) {
         left_2 = *(unsigned short *)(tunnel_points + local_2 * 4);
         top_6 = *(unsigned short *)(tunnel_points_y + local_2 * 4);
-        this_right = *(unsigned short *)(DAT_00680620 + local_2 * 4);
-        this_bottom = *(unsigned short *)(DAT_00680622 + local_2 * 4);
+        this_right = *(unsigned short *)(tunnel_points + (local_2 + 8) * 4);
+        this_bottom = *(unsigned short *)(tunnel_points_y + (local_2 + 8) * 4);
         i = left_2 < this_right ? left_2 : this_right;
         j = ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) - 0xa;
         local_1 = (left_2 > this_right ? left_2 : this_right) + 5;

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004fceb0.
 
+#include "event.h"
 #include "popup.h"
 #include "transport.h"
 #include "network.h"
@@ -15,6 +16,7 @@
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
+extern int unused_3;
 extern char app_title[];
 extern char no_key_action[];
 extern char draw_team_drivers_page[];
@@ -46,8 +48,6 @@ extern char draw_start_lights_page[];
 extern char draw_live_results_page[];
 extern char draw_two_cars_page[];
 extern char pit_choices_fixed;
-extern char DAT_0054e125;
-extern char DAT_0054e126;
 extern char link_choice[];
 extern char network_load_is_possible;
 extern int unread_team_panel_flag;
@@ -67,7 +67,6 @@ extern unsigned char players_ready;
 extern int players_after_race;
 extern int players_before_race;
 extern int events_to_run;
-extern char DAT_005ca180[];
 extern int DAT_00638ba8;
 extern short race_team;
 extern char focus_car[];
@@ -534,7 +533,7 @@ void receive_game_packet(int packet, int name)
         if (panel_draw == (int)draw_link_team_selection_panel) {
             _f.local_1f4 = *(int *)(_f.buffer_4);
             _f.buffer_4 += 4;
-            if (((&network_player)[0] + 0) != _f.local_1f4) {
+            if ((network_player + 0) != _f.local_1f4) {
                 chosen_link_team = *(char *)(_f.buffer_4);
                 show_panel(0);
             }
@@ -826,14 +825,14 @@ void receive_game_packet(int packet, int name)
             if (network_mode == 0x63 || network_mode == 1) {
                 _f.file = _lopen((int)_f.name, 0);
                 _lread(_f.file, (int)&_f.buffer_5, 4);
-                _lread(_f.file, (int)DAT_005ca180, 0xdc0);
+                _lread(_f.file, (int)events, 0xdc0);
                 _lclose(_f.file);
             }
             else {
                 _f.buffer = name;
                 _f.buffer_5 = *(int *)(_f.buffer);
                 _f.buffer += 4;
-                memcpy((int)DAT_005ca180, _f.buffer, 0xdc0);
+                memcpy((int)events, _f.buffer, 0xdc0);
             }
             events_to_run = _f.buffer_5;
         }
@@ -1033,9 +1032,9 @@ void receive_game_packet(int packet, int name)
                 _f.buffer_4 += 4;
                 pit_choices_fixed = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                DAT_0054e125 = *(char *)(_f.buffer_4);
+                (&pit_choices_fixed)[1] = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                DAT_0054e126 = *(char *)(_f.buffer_4);
+                (&pit_choices_fixed)[2] = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
                 _f.team = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
@@ -1052,17 +1051,17 @@ void receive_game_packet(int packet, int name)
                 _f.buffer_4 += 4;
                 session_was_resumed = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                *(short *)(network_player * 0x1212 + DAT_00638ba8 + 6) = *(int *)(_f.buffer_4);
+                cars[network_player * 3].state = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                *(short *)((network_player * 3 + 1) * 0x606 + DAT_00638ba8 + 6) = *(int *)(_f.buffer_4);
+                cars[network_player * 3 + 1].state = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                *(short *)((network_player * 3 + 2) * 0x606 + DAT_00638ba8 + 6) = *(int *)(_f.buffer_4);
+                cars[network_player * 3 + 2].state = *(int *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                *(char *)(network_player * 0x1212 + DAT_00638ba8 + 0x21) = *(char *)(_f.buffer_4);
+                cars[network_player * 3].lap = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                *(char *)((network_player * 3 + 1) * 0x606 + DAT_00638ba8 + 0x21) = *(char *)(_f.buffer_4);
+                cars[network_player * 3 + 1].lap = *(char *)(_f.buffer_4);
                 _f.buffer_4 += 4;
-                *(char *)((network_player * 3 + 2) * 0x606 + DAT_00638ba8 + 0x21) = *(char *)(_f.buffer_4);
+                cars[network_player * 3 + 2].lap = *(char *)(_f.buffer_4);
                 hide_windows();
                 if (ui_mode == 0xa) {
                     close_panel(4);
@@ -1808,7 +1807,7 @@ void receive_game_packet(int packet, int name)
         _f.buffer_4 += 4;
         chassis[_f.team][_f.local_d8].tyre_pressure = *(int *)(_f.buffer_4);
         _f.buffer_4 += 4;
-        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && ((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
+        if (ui_mode == 0xb && page_draw == (int)draw_car_setup_page && (page_choice_1 + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             fill_setup_fields();
             show_page(0);
         }

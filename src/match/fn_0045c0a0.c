@@ -9,9 +9,6 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_0;
 extern short minimum_weight;
 extern unsigned char season_number;
 extern unsigned char part_count[];

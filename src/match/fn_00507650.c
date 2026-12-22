@@ -1,6 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507650.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern int notice_dialog_parameter;
 extern char notice_dialog_call[];
 extern int notice_window;
@@ -91,7 +97,7 @@ int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
     case 0xf:
         dc_9 = BeginPaint(handle, (int)paint_7);
         GetClientRect(handle, (int)&the_rect);
-        if ((notice_window + 0) == handle) {
+        if (notice_window == handle) {
             the_rect += 0xa;
             local_9 -= 0x14;
             local_54 += 0x14;

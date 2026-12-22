@@ -1,15 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d91a0.
 
+#include "mail.h"
 #include "team.h"
 
-extern char DAT_005beb92[];
-extern char DAT_005beb96[];
-extern char DAT_005beb9a[];
-extern char DAT_005beba2[];
-extern char DAT_005beba6[];
-extern char DAT_005bebaa[];
-extern char DAT_005bebae[];
 extern int page_choice_3;
 extern char engineer_names[];
 extern char designer_names[];
@@ -68,7 +62,7 @@ void draw_designer_mail(int team)
     int local_8;
 
     a = 0x8c;
-    if (*(int *)(DAT_005beb92 + team * 0xb7c + page_choice_3 * 0x2a) == 5) {
+    if (mail[team][page_choice_3].values[0] == 5) {
         LoadStringA(app_instance, 0x3b7f, (int)text_buffer, 0xff);
         this_text = (int)text_buffer;
         draw_text(this_text, 0x78, 0x64, 0);
@@ -82,18 +76,18 @@ void draw_designer_mail(int team)
     LoadStringA(app_instance, 0xbdc, (int)text_buffer, 0xff);
     format = (int)text_buffer;
     sprintf((int)text_k, format, text_j);
-    switch (*(int *)(DAT_005beb92 + team * 0xb7c + page_choice_3 * 0x2a)) {
+    switch (mail[team][page_choice_3].values[0]) {
     case 5:
-        string_id_l = *(int *)(DAT_005beb9a + team * 0xb7c + page_choice_3 * 0x2a);
+        string_id_l = mail[team][page_choice_3].values[2];
         if (string_id_l != 0) {
-            LoadStringA(app_instance, *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) + 0x1cca, (int)title_buffer, 0xff);
+            LoadStringA(app_instance, mail[team][page_choice_3].values[1] + 0x1cca, (int)title_buffer, 0xff);
             title_2 = (int)title_buffer;
             LoadStringA(app_instance, 0x3b80, (int)text_buffer, 0xff);
             format_7 = (int)text_buffer;
             sprintf((int)text_9, format_7, title_2, string_id_l);
         }
         else {
-            LoadStringA(app_instance, *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) + 0x1cca, (int)title_buffer, 0xff);
+            LoadStringA(app_instance, mail[team][page_choice_3].values[1] + 0x1cca, (int)title_buffer, 0xff);
             the_title = (int)title_buffer;
             LoadStringA(app_instance, 0x3b7e, (int)text_buffer, 0xff);
             format_h = (int)text_buffer;
@@ -104,10 +98,10 @@ void draw_designer_mail(int team)
     case 0:
         LoadStringA(app_instance, 0xbb9, (int)text_buffer, 0xff);
         format_8 = (int)text_buffer;
-        sprintf((int)text_9, format_8, *(int *)(research_line_names + *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) * 4));
+        sprintf((int)text_9, format_8, *(int *)(research_line_names + mail[team][page_choice_3].values[1] * 4));
         draw_text((int)text_9, 0x78, a, 0);
         a += 0x10;
-        string_id_l = *(int *)(DAT_005beb9a + team * 0xb7c + page_choice_3 * 0x2a);
+        string_id_l = mail[team][page_choice_3].values[2];
         if ((string_id_l & 0x20) != 0) {
             LoadStringA(app_instance, 0xbbc, (int)text_buffer, 0xff);
             text_15 = (int)text_buffer;
@@ -115,7 +109,7 @@ void draw_designer_mail(int team)
             a += 0x14;
         }
         else {
-            local_8 = (unsigned int)(*(int *)(DAT_005beba2 + team * 0xb7c + page_choice_3 * 0x2a) * 0x64) / *(int *)(DAT_005bebae + team * 0xb7c + page_choice_3 * 0x2a);
+            local_8 = (unsigned int)(mail[team][page_choice_3].values[4] * 0x64) / mail[team][page_choice_3].values[7];
             if ((unsigned int)local_8 >= 0x64) {
                 local_8 = 0x63;
             }
@@ -133,7 +127,7 @@ void draw_designer_mail(int team)
                 draw_text(text, 0x78, a, 0);
             }
             if ((unsigned int)local_8 > 0x32) {
-                local_8 = (unsigned int)(*(int *)(DAT_005beba6 + team * 0xb7c + page_choice_3 * 0x2a) * 0x64) / *(int *)(DAT_005bebae + team * 0xb7c + page_choice_3 * 0x2a);
+                local_8 = (unsigned int)(mail[team][page_choice_3].values[5] * 0x64) / mail[team][page_choice_3].values[7];
                 if ((unsigned int)local_8 >= 0x64) {
                     local_8 = 0x63;
                 }
@@ -152,9 +146,9 @@ void draw_designer_mail(int team)
                         draw_text((int)text_9, 0x78, a, 0);
                     }
                 }
-                local_8 = (unsigned int)(*(int *)(DAT_005beba6 + team * 0xb7c + page_choice_3 * 0x2a) * 0x64) / *(int *)(DAT_005bebae + team * 0xb7c + page_choice_3 * 0x2a);
+                local_8 = (unsigned int)(mail[team][page_choice_3].values[5] * 0x64) / mail[team][page_choice_3].values[7];
                 if ((string_id_l & 0x10) == 0 && (string_id_l & 0x40) != 0 && (unsigned int)local_8 > 0x32) {
-                    local_8 = (unsigned int)(*(int *)(DAT_005bebaa + team * 0xb7c + page_choice_3 * 0x2a) * 0x190) / *(int *)(DAT_005bebae + team * 0xb7c + page_choice_3 * 0x2a);
+                    local_8 = (unsigned int)(mail[team][page_choice_3].values[6] * 0x190) / mail[team][page_choice_3].values[7];
                     if ((unsigned int)local_8 >= 0x64) {
                         local_8 = 0x63;
                     }
@@ -219,17 +213,17 @@ void draw_designer_mail(int team)
             draw_text(text_7, p, a, 0);
             a += 0x10;
         }
-        if (teams[player_team].line_progress[*(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a)] >= 0xa) {
+        if (teams[player_team].line_progress[mail[team][page_choice_3].values[1]] >= 0xa) {
             LoadStringA(app_instance, 0xbdb, (int)text_buffer, 0xff);
             format_a = (int)text_buffer;
-            sprintf((int)text_9, format_a, teams[player_team].line_progress[*(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a)] / 0xa);
+            sprintf((int)text_9, format_a, teams[player_team].line_progress[mail[team][page_choice_3].values[1]] / 0xa);
             a += 0x10;
             draw_text((int)text_9, 0x78, a, 0);
         }
         break;
     case 3:
         string_id_l = 0x20d0;
-        if (*(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) == 0) {
+        if (mail[team][page_choice_3].values[1] == 0) {
             string_id_l++;
         }
         LoadStringA(app_instance, string_id_l, (int)text_buffer, 0xff);
@@ -246,7 +240,7 @@ void draw_designer_mail(int team)
     case 2:
         LoadStringA(app_instance, 0x20d3, (int)text_buffer, 0xff);
         format_2 = (int)text_buffer;
-        sprintf((int)text_9, format_2, *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a));
+        sprintf((int)text_9, format_2, mail[team][page_choice_3].values[1]);
         p = draw_text((int)text_9, 0x78, a, 0);
         a += 0x1e;
         LoadStringA(app_instance, 0x20d4, (int)text_buffer, 0xff);
@@ -256,7 +250,7 @@ void draw_designer_mail(int team)
     case 4:
         LoadStringA(app_instance, 0x2359, (int)text_buffer, 0xff);
         format_b = (int)text_buffer;
-        sprintf((int)text_9, format_b, *(int *)(component_names + *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a) * 4));
+        sprintf((int)text_9, format_b, *(int *)(component_names + mail[team][page_choice_3].values[1] * 4));
         draw_text((int)text_9, 0x78, a, 0);
         break;
     }

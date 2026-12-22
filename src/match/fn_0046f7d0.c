@@ -3,7 +3,6 @@
 
 #include "control.h"
 
-extern unsigned char DAT_00692fac;
 extern int mouse_x;
 extern int mouse_y;
 extern int pressed_key;
@@ -21,7 +20,7 @@ void next_page_text_field(int first, int last)
     if (last + 1 == last_text_field) {
         last_text_field = first;
     }
-    while (((&DAT_00692fac)[last_text_field * 0x40] & 1) == 1) {
+    while ((page_controls[last_text_field].flags & 1) == 1) {
         last_text_field = last_text_field + 1;
         if (last + 1 == last_text_field) {
             last_text_field = first;

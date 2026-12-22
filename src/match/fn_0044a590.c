@@ -5,6 +5,10 @@
 #include <windows.h>
 #include "control.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern unsigned int toolbar_menu_first_picture;
 extern int toolbar_menu_pictures;
 extern char menu_row;
@@ -33,7 +37,7 @@ void draw_toolbar_menu_row(int row, int redraw)
 
     the_string_id = *(int *)(&toolbar_menu_strings + (unsigned int)drop_down_menu * 4) + row;
     i = (unsigned int)menu_left + 1;
-    j = (row * 0x10 + 0) + (unsigned int)menu_top + 1;
+    j = (row * 0x10) + (unsigned int)menu_top + 1;
     the_width = (panel_controls[0].right - i) - 2;
     the_copy = j;
     this_picture = row * 2 + toolbar_menu_first_picture;

@@ -31,7 +31,7 @@ void draw_wide_button(int x, int y, int tiles, int pressed, int first_text, int 
         glyph_index = 9;
     }
     draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
-    (&glyph_index)[0] = glyph_index + 1;
+    glyph_index = glyph_index + 1;
     for (i = 0; i < tiles; i = i + 1) {
         glyph_x = glyph_x + 0x20;
         draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);

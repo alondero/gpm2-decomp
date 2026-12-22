@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00517190.
 
+#include "coverage.h"
 #include "window.h"
 #include "control.h"
 
@@ -10,7 +11,6 @@ extern unsigned int restart_sound;
 extern unsigned int shown_tv_event;
 extern unsigned char tv_report;
 extern short race_view_on;
-extern unsigned char DAT_0066dea0;
 extern unsigned short race_flags;
 extern unsigned int page_draw;
 extern unsigned int main_window;
@@ -48,7 +48,7 @@ void show_tv_report_panel(void)
     stop_race_clock();
     shown_tv_text = 0;
     hide_windows();
-    tv_report = DAT_0066dea0;
+    tv_report = tv_events[0].kind;
     shown_tv_event = 0;
     open_panel("", 0, 0, 1, (void *)draw_tv_report_panel, (void *)tv_report_panel_action);
     panel_flags = panel_flags | 0x20;

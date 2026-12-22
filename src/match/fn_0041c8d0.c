@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041c8d0.
 
+#include "team.h"
+
 extern short page_context;
 extern char page_text[];
 extern char DAT_0069d25e[];
 extern char DAT_0069d268[];
-extern char DAT_0069eee4[];
 extern char DAT_006ac4fc[];
 extern char DAT_006ac506[];
 extern char DAT_006ad16c[];
@@ -252,7 +253,7 @@ void staff_page_action(void)
         return;
     case 0x12:
         local_8 = 1;
-        if (*(unsigned char *)(DAT_0069eee4 + player_team * 0xe78 + (staff_kind - 4) * 0x34) == 0x21) {
+        if (teams[player_team].contracts[staff_kind - 4].person == 0x21) {
             local_8 = 0;
         }
         if (local_8 == 1) {

@@ -13,28 +13,26 @@ extern unsigned int events_to_run;
 
 void add_event(unsigned char kind, unsigned char team, unsigned char next, ...)
 {
-    struct {
-        unsigned char count;
-        va_list local_10;
-        unsigned int event;
-        int iVar1;
-    } s;
+    unsigned char count_4;
+    va_list local_10;
+    unsigned int the_event;
+    int iVar1;
 
-    s.count = 0;
-    s.event = (unsigned int)event_count;
+    count_4 = 0;
+    the_event = (unsigned int)event_count;
     if (teams[(unsigned int)team].control != 1) {
     }
     else {
-        events[s.event].kind = kind;
-        events[s.event].team = team;
-        events[s.event].next = next;
-        va_start(s.local_10, next);
+        events[the_event].kind = kind;
+        events[the_event].team = team;
+        events[the_event].next = next;
+        va_start(local_10, next);
         do {
-            s.iVar1 = va_arg(s.local_10, int);
-            events[s.event].values[(unsigned int)s.count] = s.iVar1;
-            s.count++;
-        } while ((s.iVar1 != -1) && ((unsigned int)s.count < 10));
-        va_end(s.local_10);
+            iVar1 = va_arg(local_10, int);
+            events[the_event].values[(unsigned int)count_4] = iVar1;
+            count_4++;
+        } while ((iVar1 != -1) && ((unsigned int)count_4 < 10));
+        va_end(local_10);
         events_to_run = events_to_run + 1;
         event_count++;
     }

@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005185e0.
 
+#include "track.h"
 #include "result.h"
 #include "car.h"
 
 extern short pit_board_minutes;
-extern char DAT_0066d110[];
 extern short car_count;
 extern short pit_board_seconds;
 extern short pit_board_fraction;
@@ -52,7 +52,7 @@ void draw_pit_board_panel(void)
     pit_board_fraction = last_lap_times[page_choice_1].fraction;
     load_backdrop("pitboard.pcx", 0x34);
     text_colour = 0xb;
-    draw_big_letters((int)DAT_0066d110, a, q);
+    draw_big_letters((int)session_track.name, a, q);
     LoadStringA(app_instance, 0x23bd, (int)text_buffer, 0xff);
     the_format = (int)text_buffer;
     sprintf((int)text_j, the_format, car_number(page_choice_1));

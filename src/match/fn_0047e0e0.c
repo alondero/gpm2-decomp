@@ -11,67 +11,71 @@ extern int restore_area();
 
 void walking_figure_step(void)
 {
-#pragma pack(push, 1)
     struct {
-        unsigned char local_28;
-        char pad_1[3];
-        unsigned char local_24;
-        char pad_2[3];
-        unsigned char local_20;
-        char pad_3[3];
-        unsigned char local_1c;
-        char pad_4[3];
-        char local_18;
-        char local_17;
-        char local_16;
-        char local_15;
         char local_14;
         char local_13;
         char local_12;
         char local_11;
-        char local_10;
-        char local_f;
-        char local_e;
-        char local_d;
-        char local_c;
-        char local_b;
-        char local_a;
-        char local_9;
+    } this_record;
+    struct {
         char local_8;
         char local_7;
         char local_6;
         char local_5;
+    } the_record;
+    struct {
+        char local_c;
+        char local_b;
+        char local_a;
+        char local_9;
+    } record_2;
+    unsigned char local_4;
+    struct {
+        char local_10;
+        char local_f;
+        char local_e;
+        char local_d;
+    } record_3;
+    struct {
+        char local_18;
+        char local_17;
+        char local_16;
+        char local_15;
+    } record_4;
+    unsigned char local_5;
+    unsigned char local_7;
+    unsigned char local_6;
+    struct {
         char local_4;
         char local_3;
         char local_2;
         char local_1;
-    } _f;
-#pragma pack(pop)
+    } record_8;
 
-    _f.local_18 = 0;
-    _f.local_17 = 1;
-    _f.local_16 = 2;
-    _f.local_15 = 3;
-    _f.local_14 = 4;
-    _f.local_13 = 7;
-    _f.local_12 = 5;
-    _f.local_11 = 6;
-    _f.local_10 = 7;
-    _f.local_f = 8;
-    _f.local_e = 9;
-    _f.local_d = 7;
-    _f.local_c = 7;
-    _f.local_b = 9;
-    _f.local_a = 8;
-    _f.local_9 = 7;
-    _f.local_8 = 6;
-    _f.local_7 = 7;
-    _f.local_6 = 4;
-    _f.local_5 = 3;
-    _f.local_4 = 2;
-    _f.local_3 = 1;
-    _f.local_2 = 0;
-    _f.local_1 = 0xff;
+    record_4.local_18 = 0;
+    record_4.local_17 = 1;
+    record_4.local_16 = 2;
+    record_4.local_15 = 3;
+    this_record.local_14 = 4;
+    this_record.local_13 = 7;
+    this_record.local_12 = 5;
+    this_record.local_11 = 6;
+    record_3.local_10 = 7;
+    record_3.local_f = 8;
+    record_3.local_e = 9;
+    record_3.local_d = 7;
+    record_2.local_c = 7;
+    record_2.local_b = 9;
+    record_2.local_a = 8;
+    record_2.local_9 = 7;
+    the_record.local_8 = 6;
+    the_record.local_7 = 7;
+    the_record.local_6 = 4;
+    the_record.local_5 = 3;
+    record_8.local_4 = 2;
+    record_8.local_3 = 1;
+    record_8.local_2 = 0;
+    record_8.local_1 = 0xff;
     restore_area(walking_figure_x - 4, 0x1a0, 0x20, 0x18);
     draw_picture((unsigned char)walking_figure_picture, walking_figure_x, 0x1a0, 0x18, 0x18, page_button_pictures + 0x6720);
     show_area(walking_figure_x - 4, 0x1a0, 0x20, 0x18);
@@ -81,16 +85,16 @@ void walking_figure_step(void)
         if (walking_figure_x >= 0x1da) {
             walking_figure_state = 1;
         }
-        _f.local_1c = walking_figure_picture;
+        local_4 = walking_figure_picture;
         walking_figure_picture++;
-        if (_f.local_1c == 5) {
+        if (local_4 == 5) {
             walking_figure_picture = 0;
         }
         return;
     case 1:
-        _f.local_20 = walking_figure_picture;
+        local_5 = walking_figure_picture;
         walking_figure_picture++;
-        if (_f.local_20 == 0xc) {
+        if (local_5 == 0xc) {
             walking_figure_state = 2;
         }
         return;
@@ -99,16 +103,16 @@ void walking_figure_step(void)
         if (walking_figure_x <= 0x127) {
             walking_figure_state = 3;
         }
-        _f.local_24 = walking_figure_picture;
+        local_6 = walking_figure_picture;
         walking_figure_picture++;
-        if (_f.local_24 == 0x11) {
+        if (local_6 == 0x11) {
             walking_figure_picture = 0xd;
         }
         return;
     case 3:
-        _f.local_28 = walking_figure_picture;
+        local_7 = walking_figure_picture;
         walking_figure_picture++;
-        if (_f.local_28 == 0x18) {
+        if (local_7 == 0x18) {
             walking_figure_state = 0;
             walking_figure_picture = 0;
         }

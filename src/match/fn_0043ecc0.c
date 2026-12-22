@@ -4,12 +4,10 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
 extern char driver_name_before[];
 extern int page_choice_2;
-extern char DAT_0069f61e[];
 extern char DAT_006adb20[];
-extern char DAT_006adb21[];
-extern char DAT_006adb22[];
 extern char driver_names[];
 extern char text_buffer[];
 extern char panel_text[];
@@ -81,7 +79,7 @@ void customise_driver_panel_action(void)
         entered_2 = atoi((int)(panel_text + 0x578));
         the_driver = find_driver_with_number(entered_2);
         if (the_driver == -1 || the_driver == page_choice_2) {
-            *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78) = (char)entered_2;
+            teams[drivers[page_choice_2].team].car_number[drivers[page_choice_2].seat] = (char)entered_2;
         }
         else {
             trim_name(driver_name(the_driver), (int)the_trimmed);
@@ -91,12 +89,12 @@ void customise_driver_panel_action(void)
             LoadStringA(app_instance, 0x116d, (int)text_buffer, 0xff);
             title_m = (int)text_buffer;
             show_message(main_window, (int)the_text, title_m, 0);
-            sprintf((int)(panel_text + 0x578), "%d", *(unsigned char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78));
+            sprintf((int)(panel_text + 0x578), "%d", teams[drivers[page_choice_2].team].car_number[drivers[page_choice_2].seat]);
             draw_panel_control(0x1c, 0);
         }
         return;
     case 0x1b:
-        strcpy((int)(driver_names + (char)drivers[page_choice_2].id * 0x15), (int)(panel_text + 0x546));
+        strcpy((int)(driver_names + drivers[page_choice_2].id * 0x15), (int)(panel_text + 0x546));
         return;
     case 0x1d:
         drivers[page_choice_2].age = atoi((int)(panel_text + 0x5aa));

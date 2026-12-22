@@ -77,7 +77,7 @@ void draw_fastest_pit_times_page(void)
     text_colour = 0xb;
     the_record = &fastest_pit_times;
     text_colour = 0xb;
-    for (the_row = 0; the_row < ((int)pit_time_count + 0); the_row = the_row + 1) {
+    for (the_row = 0; the_row < ((int)pit_time_count); the_row = the_row + 1) {
         e = the_row < 0xd ? 7 : 0x145;
         ycalc_6 = the_row < 0xd ? the_row << 4 : (the_row - 0xd) << 4;
         f = ycalc_6 + 0x98;

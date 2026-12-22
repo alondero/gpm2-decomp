@@ -100,7 +100,7 @@ void testing_page_action(void)
         break;
     case 8:
         seat_7 = next_seat_with_car(test_seat);
-        if ((seat_7 + 0) != test_seat) {
+        if (seat_7 != test_seat) {
             tested_driver = (int)cars[testing_car].driver;
             test_seat = seat_7;
             testing_car = player_team * 3 + seat_7;

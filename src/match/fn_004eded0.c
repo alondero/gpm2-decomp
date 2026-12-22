@@ -46,7 +46,7 @@ int next_movie_frame(void)
                 if (i >= 0) {
                     i = draw_movie_frame(buffer, frame_2[0]);
                     if (movie_script != 0 && (movie_frame == movie_script_frame)) {
-                        for (i = 0; (movie_caption_lines[0] + 0x40000000 - 0x40000000) > i; i = i + 1) {
+                        for (i = 0; movie_caption_lines[0] > i; i = i + 1) {
                         }
                     }
                 }

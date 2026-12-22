@@ -1,11 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041b090.
 
+#include "staff.h"
+
 extern short page_context;
-extern char DAT_0069d268;
-extern char DAT_006ac506;
-extern char DAT_006ad176;
-extern char DAT_006b3d56;
 extern int page_after_draw;
 extern short player_team;
 extern int page_subject;
@@ -56,25 +54,25 @@ void show_staff_page(void)
         switch(staff_kind) {
         case 4:
             sprintf(text, "%ld",
-                *(unsigned int *)(&DAT_006b3d56 + (4 - i) * 4 + page_subject * 0x4c));
+                designers[page_subject].assistant_salary[4 - i]);
             add_text_field(0xe1, i * 0x14 + 0x110, 0x11b, i * 0x14 + 0x11e,
                 i * 0x14 + 0x112, 6, text, 0x80);
             break;
         case 5:
             sprintf(text, "%ld",
-                *(unsigned int *)(&DAT_006ac506 + (4 - i) * 4 + page_subject * 0x4c));
+                engineers[page_subject].assistant_salary[4 - i]);
             add_text_field(0xe1, i * 0x14 + 0x110, 0x11b, i * 0x14 + 0x11e,
                 i * 0x14 + 0x112, 6, text, 0x80);
             break;
         case 6:
             sprintf(text, "%ld",
-                *(unsigned int *)(&DAT_006ad176 + (4 - i) * 4 + page_subject * 0x4c));
+                mechanics[page_subject].assistant_salary[4 - i]);
             add_text_field(0xe1, i * 0x14 + 0x110, 0x11b, i * 0x14 + 0x11e,
                 i * 0x14 + 0x112, 6, text, 0x80);
             break;
         case 7:
             sprintf(text, "%ld",
-                *(unsigned int *)(&DAT_0069d268 + (4 - i) * 4 + page_subject * 0x4e));
+                commercial_managers[page_subject].assistant_salary[4 - i]);
             add_text_field(0xe1, i * 0x14 + 0x110, 0x11b, i * 0x14 + 0x11e,
                 i * 0x14 + 0x112, 6, text, 0x80);
             break;

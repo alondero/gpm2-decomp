@@ -10,24 +10,26 @@ extern int send_packet();
 
 void move_tag_player(int player, int key)
 {
-    int this_data;
+    struct {
+        int this_data;
+        int player_2;
+        int local_2;
+        int local_1;
+        char unused_1[4];
+    } the_packet;
     int local_9;
-    int player_2;
-    int local_1;
     int local_3;
     int local_8;
-    int local_2;
     int local_12;
     int local_14;
-    char unused_1[4];
 
     local_3 = 8;
     local_8 = tag_players[player].x;
     local_12 = local_8;
     local_14 = tag_players[player].y;
     local_9 = local_14;
-    this_data = 0;
-    player_2 = player;
+    the_packet.this_data = 0;
+    the_packet.player_2 = player;
     switch (key) {
     case 0x23:
     case 0x24:
@@ -37,7 +39,7 @@ void move_tag_player(int player, int key)
     case 0x67:
         if (local_8 > local_3) {
             local_8 -= local_3;
-            this_data = 1;
+            the_packet.this_data = 1;
         }
         break;
     case 0x21:
@@ -46,9 +48,9 @@ void move_tag_player(int player, int key)
     case 0x63:
     case 0x66:
     case 0x69:
-        if (local_8 * 1 + local_3 < 0x26c) {
+        if (local_8 + local_3 < 0x26c) {
             local_8 += local_3;
-            this_data = 1;
+            the_packet.this_data = 1;
         }
         break;
     }
@@ -61,10 +63,10 @@ void move_tag_player(int player, int key)
     case 0x69:
         if (local_14 > local_3) {
             local_14 -= local_3;
-            this_data = 1;
+            the_packet.this_data = 1;
         }
         else {
-            this_data = 0;
+            the_packet.this_data = 0;
         }
         break;
     case 0x22:
@@ -75,24 +77,24 @@ void move_tag_player(int player, int key)
     case 0x63:
         if (local_14 + local_3 < 0x17c) {
             local_14 += local_3;
-            this_data = 1;
+            the_packet.this_data = 1;
         }
         else {
-            this_data = 0;
+            the_packet.this_data = 0;
         }
         break;
     }
     tag_players[player].x = local_8;
     tag_players[player].y = local_14;
-    if (this_data == 1 && tag_player_touches(player) != 6) {
+    if (the_packet.this_data == 1 && tag_player_touches(player) != 6) {
         tag_players[player].x = local_12;
         tag_players[player].y = local_9;
-        local_2 = local_8;
-        local_1 = local_14;
+        the_packet.local_2 = local_8;
+        the_packet.local_1 = local_14;
         player = tag_player_it;
         pass_tag();
-        if (player == tag_player_it && this_data == 1) {
-            send_packet(0xfe, 0, 0xfb, 0, (int)&this_data, 0x14);
+        if (player == tag_player_it && the_packet.this_data == 1) {
+            send_packet(0xfe, 0, 0xfb, 0, (int)&the_packet.this_data, 0x14);
         }
     }
     else {

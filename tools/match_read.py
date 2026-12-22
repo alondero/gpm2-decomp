@@ -12,10 +12,14 @@ costs nothing.
     python tools/match_read.py names      # names from src/match/names.tsv instead of addresses
     python tools/match_read.py padding    # after editing a header: make including it leave operand order alone
     python tools/match_read.py records    # members of the tables declared in src/match/*.h instead of byte offsets
+    python tools/match_read.py members    # the members that records left, by padding and by the order of the locals
+    python tools/match_read.py casts      # drivers[i].id instead of (char)drivers[i].id, where id is a char
     python tools/match_read.py marks      # (x + 0) and (&x)[0], which only settle operand order, become x
+    python tools/match_read.py unpad      # another order of the locals instead of unused_N declarations
     python tools/match_read.py variables  # parameters and locals named after what they hold (tools/match_variables.py)
 """
 import argparse
+import random
 import re
 import shutil
 import sys
@@ -26,6 +30,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools import match, match_literals, match_records, match_variables  # noqa: E402
+from tools.match_decomp import bucket  # noqa: E402
 
 CACHE = "obj-read"
 NOT_CODE = re.compile(r'("(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|/\*.*?\*/|//[^\n]*)', re.S)
@@ -53,32 +58,35 @@ def settle(session, proposals, log=None):
 
     Returns {path: index of the accepted text, or None}. The object of an
     accepted text is copied into the normal cache, so a later check is quick.
+    Most files need only their first proposals, so the rounds start small and
+    grow; a file leaves the search as soon as one of its texts is EXACT.
     """
     work = match.OUT / "read"
     work.mkdir(parents=True, exist_ok=True)
     accepted = {path: None for path in proposals}
-    waiting = dict(proposals)
-    for turn in range(max((len(texts) for texts in proposals.values()), default=0)):
+    waiting, start, size, turn = dict(proposals), 0, 1, 0
+    while True:
         batch = {}
         for path, texts in waiting.items():
-            if turn < len(texts):
-                copy = work / path.name
-                copy.write_text(texts[turn], encoding="utf-8", newline="\n")
-                batch[copy] = path
+            for index in range(start, min(start + size, len(texts))):
+                copy = work / ("%s__%d.c" % (path.stem, index))
+                copy.write_text(texts[index], encoding="utf-8", newline="\n")
+                batch[copy] = (path, index)
         if not batch:
             break
-        _, _, report = session.evaluate_sources(sorted(batch), cache=CACHE)
-        for copy, path in batch.items():
-            entry = report[copy]
-            if not entry["error"] and entry["functions"] and all(item["exact"] for item in entry["functions"]):
-                path.write_text(waiting.pop(path)[turn], encoding="utf-8", newline="\n")
-                accepted[path] = turn
+        exact = session.exact_sources(list(batch), cache=CACHE)
+        for copy, (path, index) in batch.items():
+            copy.unlink()
+            if copy in exact and path in waiting:
+                path.write_text(waiting.pop(path)[index], encoding="utf-8", newline="\n")
+                accepted[path] = index
                 if path.parent == match.SRC:
+                    (match.OUT / "obj").mkdir(exist_ok=True)
                     for suffix in (".obj", ".key"):
-                        (match.OUT / "obj").mkdir(exist_ok=True)
-                        shutil.copyfile(match.OUT / CACHE / (path.stem + suffix), match.OUT / "obj" / (path.stem + suffix))
+                        shutil.copyfile(match.OUT / CACHE / (copy.stem + suffix), match.OUT / "obj" / (path.stem + suffix))
+        start, size, turn = start + size, min(size * 2, 16), turn + 1
         if log:
-            log("round %d: tried %d, %d still waiting" % (turn + 1, len(batch), len(waiting)))
+            log("round %d: tried %d, %d still waiting" % (turn, len(batch), len(waiting)))
     return accepted
 
 
@@ -241,6 +249,9 @@ def tidy(text, unused=True):
     return re.sub(r"\n{3,}", "\n\n", text).rstrip("\n") + "\n"
 
 
+PADDING = re.compile(r"(?m)^extern int unused_\d+;\n")
+
+
 def subtractions(text):
     """Write x + -1 as x - 1. The compiler may choose another instruction, so this needs its own proposal."""
     return in_code(text, lambda code: re.sub(r" \+ -(?=(?:0x[0-9a-f]+|\d+)\b)", " - ", code))
@@ -249,10 +260,58 @@ def subtractions(text):
 def shifted(text, count):
     """The text with unused declarations in front, which move the compiler's symbols and so settle operand order."""
     lines = "".join("extern int unused_%d;\n" % number for number in range(count))
-    return re.sub(r"(?m)^(?=[a-z_][^\n]*;$)", lambda found: lines, text, count=1)
+    if not lines:
+        return text
+    place = re.search(r"(?m)^(?=[a-z_][^\n]*;$)", text)
+    if place:
+        return text[:place.start()] + lines + text[place.start():]
+    # Every declaration comes from a header.
+    function = FUNCTION.search(text)
+    return text[:function.start()] + lines + "\n" + text[function.start():] if function else text
 
 
 SHIFTS = (1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 17, 20)
+# Every amount of padding within two symbol blocks: more reach than SHIFTS, for files that nothing else settles.
+EVERY_SHIFT = tuple(range(30))
+# Orders of the local declarations to try for each file.
+ORDERS = 24
+
+
+INDEX = r"\[(?:[^][;]|\[[^][;]*\])*\]"
+CAST_OF_MEMBER = re.compile(r"\(((?:unsigned )?(?:char|short|int))\)(?=((\w+)(?:%s)*(?:(?:\.|->)\w+(?:%s)*)+)(?![\w.[(]|->))" % (INDEX, INDEX))
+
+
+def member_types(headers, table, path):
+    """The scalar types that a path of member names can have, from a declared table or else from any structure."""
+    kinds = [headers.tables[table][1]] if table in headers.tables else None
+    while kinds and kinds[0].kind in ("array", "pointer"):
+        kinds = [kinds[0].of]
+    for name in path:
+        owners = headers.structures.values() if kinds is None else kinds
+        kinds = [kind for owner in owners for _, member, kind in owner.members if member == name]
+        for place, kind in enumerate(kinds):
+            while kind.kind in ("array", "pointer"):
+                kind = kind.of
+            kinds[place] = kind
+    return {kind.name for kind in kinds or []}
+
+
+def without_own_casts(text, headers):
+    """The text without casts of a member to the type it has: (char)drivers[i].id is drivers[i].id."""
+    def plain(found):
+        path = re.findall(r"\w+", re.sub(INDEX, "", found[2]))
+        return "" if member_types(headers, found[3], path[1:]) == {found[1]} else found[0]
+    return CAST_OF_MEMBER.sub(plain, text)
+
+
+def cast_pass():
+    """The proposals function of the casts pass."""
+    headers = match_records.Headers()
+
+    def proposals(text):
+        new = in_code(text, lambda part: without_own_casts(part, headers))
+        return [new] if new != text else []
+    return proposals
 
 
 def tidy_proposals(text):
@@ -261,9 +320,65 @@ def tidy_proposals(text):
     bare = without_windows(full)
     plain = ([tidy(bare)] if bare is not None else []) + [full]
     proposals = [subtractions(item) for item in plain] + plain + [tidy(text, unused=False)]
-    if "unused_" not in text and subtractions(full) != text and full != text:
-        proposals += [shifted(item, count) for count in SHIFTS for item in (subtractions(full), full)]
-    return [item for place, item in enumerate(proposals) if item != text and item not in proposals[:place]]
+    bare = unpadded(text)
+    if tidy(bare) != bare:
+        # Declarations that nothing uses may stand in for padding: drop them all, then look for the right amount.
+        neat = subtractions(tidy(bare))
+        proposals = [neat] + proposals + [shifted(item, count) for count in EVERY_SHIFT for item in (neat, tidy(bare))]
+    return [item for item in dict.fromkeys(proposals) if item != text]
+
+
+def unpadded(text):
+    """The text without its unused_N declarations; those below LATE_NOTE place the headers and stay."""
+    head, note, tail = text.partition(LATE_NOTE)
+    return PADDING.sub("", head) + note + tail
+
+
+def unpadded_proposals(text):
+    """The text without unused_N: as it is, then with its locals in another order, then with fewer of them."""
+    amount = len(PADDING.findall(text))
+    if not amount or LATE_NOTE in text:
+        return []
+    bare = unpadded(text)
+    return [bare] + declaration_orders(bare, ORDERS) + [shifted(bare, count) for count in range(1, amount)]
+
+
+BODY = re.compile(r"(?m)^\{\n")
+SIMPLE_LOCAL = re.compile(r"    (?!return\b|goto\b)[A-Za-z_][\w ]*[ *]+(\w+)(?:\[\w+\])*;\n")
+LOCAL_BLOCK = re.compile(r"(?:#pragma pack\(push, 1\)\n)?    struct(?: \w+)? \{\n[^{}]*\} (\w+);\n(?:#pragma pack\(pop\)\n)?")
+
+
+def declaration_orders(text, count, seed=0):
+    """The text with its local declarations in other orders that keep every stack slot, at most count of them.
+
+    Slots go by bucket(name), and in one bucket by the reverse of the declaration order. So any order will do in
+    which the names of one bucket follow each other as before. The order still moves the operands of some sums.
+    """
+    start = BODY.search(text)
+    if not start:
+        return []
+    place, items = start.end(), []
+    while True:
+        found = LOCAL_BLOCK.match(text, place) or SIMPLE_LOCAL.match(text, place)
+        if not found:
+            break
+        items.append((bucket(found[1]), found[0]))
+        place = found.end()
+    if len(items) < 2 or re.match(r"[ \t]*[A-Za-z_][\w ]*[ *]+\w+(?:\[\w+\])*\s*[,=][^;=]*;\n", text[place:]):
+        return []
+    head, tail = text[:start.end()], text[place:]
+    chooser, texts = random.Random(seed), []
+    for _ in range(count * 4):
+        order = items[::-1] if not texts else chooser.sample(items, len(items))
+        rows = {}
+        for spot, line in items:
+            rows.setdefault(spot, []).append(line)
+        new = head + "".join(rows[spot].pop(0) for spot, _ in order) + tail
+        if new != text and new not in texts:
+            texts.append(new)
+        if len(texts) == count:
+            break
+    return texts
 
 
 # --------------------------------------------------------------------------
@@ -287,11 +402,10 @@ def exact_texts(session, work, texts, cache):
         paths.append(path)
     if not paths:
         return []
-    _, _, report = session.evaluate_sources(paths, cache=cache)
+    exact = session.exact_sources(paths, cache=cache)
     for path in paths:
         path.unlink()
-    return [not report[path]["error"] and bool(report[path]["functions"])
-            and all(item["exact"] for item in report[path]["functions"]) for path in paths]
+    return [path in exact for path in paths]
 
 
 def neutral_padding(session, header, log=print, limit=20, counts=range(16)):
@@ -450,6 +564,63 @@ def rewrite_records(paths, session, tables=None, log=print):
             for path, entry in files.items()}
 
 
+REPEATED = re.compile(r"(?m)^([ \t]*)(\w[^\n=;]*?) =\s+\2 ([-+*/&|^]) ((?:\([^()\n]*\)|[\w.]+)(?:\[[^;\n]*?\])?);$")
+
+
+def compounds(text):
+    """x = x - y written as x -= y, where the right-hand side is one simple operand."""
+    return REPEATED.sub(r"\1\2 \3= \4;", text)
+
+
+def member_versions(text, headers, only=None):
+    """The text with every use of a table (or use number only) as a member, in each spelling, without padding."""
+    base = PADDING.sub("", text)
+    groups = match_records.groups(headers, base)
+    chosen = [index for index in range(len(groups)) if only in (None, index)]
+    versions = []
+    for version in range(max((len(groups[index][2]) for index in chosen), default=0)):
+        new = applied(base, groups, {index: min(version, len(groups[index][2]) - 1) for index in chosen})
+        needed = sorted({headers.home[name] for name in headers.tables if re.search(r"\b%s\b" % name, new)})
+        new = tidy(match_records.with_header(new, needed))
+        versions += [item for item in (without_marks(new), new, compounds(new)) if item not in versions]
+    return versions
+
+
+def member_proposals(text, headers):
+    """Members in every use, under each amount of padding, then under other orders of the local declarations."""
+    if LATE_NOTE in text:
+        return []
+    versions = member_versions(text, headers)
+    proposals = [shifted(version, count) for count in EVERY_SHIFT for version in versions]
+    for version in versions[:2]:
+        proposals += [shifted(order, count) for order in declaration_orders(version, ORDERS) for count in (0, 5, 10)]
+    return list(dict.fromkeys(proposals))
+
+
+def single_proposals(text, headers):
+    """One more use as a member, under some amounts of padding: for files where all the uses together fail."""
+    if LATE_NOTE in text:
+        return []
+    count = len(match_records.groups(headers, PADDING.sub("", text)))
+    versions = [version for only in range(count) for version in member_versions(text, headers, only)] if count > 1 else []
+    return list(dict.fromkeys(shifted(version, shift) for shift in (0,) + SHIFTS for version in versions))
+
+
+def members_pass(paths, session, log=print):
+    """Settle the members that the records pass left as addresses, by moving the compiler's symbols."""
+    headers = match_records.Headers()
+    texts = {path: path.read_text(encoding="utf-8") for path in paths}
+    left = {path for path, text in texts.items() if match_records.groups(headers, text)}
+    whole = settle(session, {path: member_proposals(texts[path], headers) for path in left}, log)
+    waiting = {path for path, index in whole.items() if index is None}
+    done, partly = len(left) - len(waiting), set()
+    while waiting:
+        proposals = {path: single_proposals(path.read_text(encoding="utf-8"), headers) for path in waiting}
+        waiting = {path for path, index in settle(session, proposals, log).items() if index is not None}
+        partly |= waiting
+    log("members: %d files settled whole, %d in part, %d left as they were" % (done, len(partly), len(left) - done - len(partly)))
+
+
 def records_pass(paths, session, log=print):
     result = rewrite_records(paths, session, log=log)
     done, uses = sum(item[0] for item in result.values()), sum(item[1] for item in result.values())
@@ -548,11 +719,8 @@ def literal_pass():
 # Marks: x instead of the spellings that only move an operand
 # --------------------------------------------------------------------------
 
-MARK = re.compile(r"(?P<address>\(&(?P<object>\w+(?:\.\w+|\[\w+\])*)\)\[0\])|(?P<nothing> (?:\+ 0|\| 0|\* 1)(?![\w.]))")
-LONE_NAME = re.compile(r"(?<![\w)\]])\((\w+(?:\.\w+|\[\w+\])*)\)(?=\s*(?:[-+*/%<>=!&|?:;,)\]]))")
-PADDING = re.compile(r"(?m)^extern int unused_\d+;\n")
-
-
+MARK = re.compile(r"(?P<address>\(&(?P<object>\w+(?:\.\w+|\[\w+\])*)\)\[0\])|(?P<nothing> (?:\+ 0x40000000 - 0x40000000|\+ 0|\| 0|\* 1)(?![\w.]))")
+LONE_NAME = re.compile(r"(?<![\w)\]])\((?!(?:unsigned|signed|char|short|int|long|float|double|HWND|HDC)\))(\w+(?:\.\w+|\[\w+\])*)\)(?=\s*(?:[-+*/%<>=!&|?:;,)\]]))")
 def without_marks(text, only=None):
     """The text without its marks, or without mark number only."""
     seen = iter(range(len(text)))
@@ -570,21 +738,22 @@ def without_marks(text, only=None):
 
 
 def mark_proposals(text):
-    """Every mark removed, under each amount of padding, then one mark at a time."""
+    """Every mark removed, under each amount of padding and other orders of the locals, then one mark at a time."""
     bare = without_marks(text)
     if bare == text:
         return []
     proposals = []
     if LATE_NOTE not in text:
         proposals += [shifted(PADDING.sub("", bare), count) for count in (0,) + SHIFTS]
+        proposals += declaration_orders(PADDING.sub("", bare), ORDERS)
     proposals.append(bare)
     marks = len(MARK.findall(code_only(text)))
     proposals += [without_marks(text, only) for only in range(marks)] if marks > 1 else []
     return [item for place, item in enumerate(proposals) if item != text and item not in proposals[:place]]
 
 
-PASSES = {"literals": literal_pass, "marks": lambda: mark_proposals, "names": name_pass,
-          "tidy": lambda: tidy_proposals, "variables": variable_pass}
+PASSES = {"casts": cast_pass, "literals": literal_pass, "marks": lambda: mark_proposals, "names": name_pass,
+          "tidy": lambda: tidy_proposals, "unpad": lambda: unpadded_proposals, "variables": variable_pass}
 
 
 def run_pass(name, paths, session, log=print):
@@ -603,7 +772,7 @@ def run_pass(name, paths, session, log=print):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=sorted(PASSES) + ["padding", "records"])
+    parser.add_argument("action", choices=sorted(PASSES) + ["members", "padding", "records"])
     parser.add_argument("addresses", nargs="*", help="functions to rewrite, or headers to pad (default: all)")
     parser.add_argument("--show", action="store_true", help="print the boldest proposal instead of writing")
     parser.add_argument("--sample", type=int, default=1, help="only every N-th file")
@@ -616,7 +785,7 @@ def main(argv=None):
         paths = [match.find_source(int(address, 16)) for address in arguments.addresses]
     else:
         paths = [path for path in match.source_files() if match.read_stamp(path) == "exact"][::arguments.sample]
-    if arguments.show and arguments.action != "records":
+    if arguments.show and arguments.action in PASSES:
         propose = PASSES[arguments.action]()
         for path in paths:
             texts = propose(path.read_text(encoding="utf-8"))
@@ -624,6 +793,8 @@ def main(argv=None):
         return 0
     if arguments.action == "records":
         records_pass(paths, match.Session())
+    elif arguments.action == "members":
+        members_pass(paths, match.Session())
     else:
         run_pass(arguments.action, paths, match.Session())
     return 0

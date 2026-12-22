@@ -52,9 +52,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - almost every function and global has a name (2026-12-22)</h2>
-<p><strong>All 2,277 functions are still exact</strong>. Unnamed functions fell from 212 to 46, and most of those are empty or unused. Global addresses fell from 628 to 395; all but 35 of these lie inside tables that already have a layout. Functions with an unnamed parameter fell from 127 to 7. A new pass removed spellings that only held an operand order, from 226 files down to 148.</p>
-<p>Next: the offsets inside tables that are still numbers, and the structures left among the locals.</p>
+<h2>Latest update - most table offsets are now members (2026-12-22)</h2>
+<p><strong>All 2,277 functions are still exact</strong>. Globals that are still numbers fell from 395 to 157, and spellings that only hold an operand order fell from 430 to 229. Several member types in the headers were wrong and are corrected. In about 15 functions, values sent over the network looked like dead code; they are structures again, and a test now checks every file for this.</p>
+<p>Next: the last 157 numbered globals, then the large structures left among the locals.</p>
 </div>
 
 <div class="position">
@@ -132,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, tenth part: numbered globals down from 395 to 157 (<code>match_read.py members</code>), corrected member types, redundant casts removed (<code>casts</code>), order marks down from 430 to 229, network packets restored as structures (<code>match_split.py --join</code>). Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, ninth part: about 370 more names (3,455 in all), 82 more parameter lists, array elements instead of fixed addresses, eleven more members named, and <code>match_read.py marks</code>, which removes spellings that only settle operand order. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, eighth part: about 1,700 string literals restored (<code>tools/match_literals.py</code>), about 560 more names, and a matcher rule that refuses a literal in place of a shared variable (37 functions corrected). Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, seventh part: about 1,050 more names and 186 more parameter lists; tables for laps (<code>lap.h</code>), TV and race events (<code>coverage.h</code>) and sponsor wealth groups; 24 more members named. Still 2,277/2,277 exact</td></tr>

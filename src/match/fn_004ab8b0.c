@@ -4,64 +4,53 @@
 #include "course.h"
 #include "car.h"
 
-extern int unused_0;
-extern int unused_1;
-extern int unused_2;
-extern int unused_3;
-extern int unused_4;
-extern int unused_5;
-extern int unused_6;
-extern int unused_7;
 extern char car_pictures[];
 extern int track_picture;
-extern char DAT_006811a0[];
 extern int draw_picture();
 extern int point_beside_car();
 
 void draw_course_points(void)
 {
-#pragma pack(push, 1)
+    int local_1;
+    int k;
     struct {
-        int local_1c;
-        int i;
         char local_14[2];
         short local_12;
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    } this_record;
+    int local_2;
+    int local_4;
+    int local_3;
+    int local_c;
 
-    _f.local_4 = (int)(course.points);
-    for (_f.i = 0; (*(short *)DAT_006811a0) > _f.i; _f.i++) {
-        _f.local_8 = *(short *)(_f.local_4);
-        _f.local_c = *(short *)(_f.local_4 + 2);
-        _f.local_10 = *(unsigned char *)(_f.local_c * 0x280 + _f.local_8 + track_picture);
-        switch (_f.local_10) {
+    local_1 = (int)(course.points);
+    for (k = 0; (course.point_count) > k; k++) {
+        local_2 = *(short *)(local_1);
+        local_c = *(short *)(local_1 + 2);
+        local_3 = *(unsigned char *)(local_c * 0x280 + local_2 + track_picture);
+        switch (local_3) {
         case 0x71:
         case 0x72:
         case 0x73:
-            _f.local_1c = _f.local_10;
+            local_4 = local_3;
             break;
         }
-        draw_picture(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)car_pictures);
-        cars[0].x = _f.local_8;
-        cars[0].y = _f.local_c;
-        cars[0].heading = *(short *)(_f.local_4 + 4);
-        switch (_f.local_1c) {
+        draw_picture(*(short *)(local_1 + 4), local_2 - 4, local_c - 4, 8, 8, (int)car_pictures);
+        cars[0].x = local_2;
+        cars[0].y = local_c;
+        cars[0].heading = *(short *)(local_1 + 4);
+        switch (local_4) {
         case 0x71:
-            *(int *)_f.local_14 = point_beside_car(0, 9);
-            _f.local_8 = *(short *)_f.local_14;
-            _f.local_c = _f.local_12;
+            *(int *)this_record.local_14 = point_beside_car(0, 9);
+            local_2 = *(short *)this_record.local_14;
+            local_c = this_record.local_12;
             break;
         case 0x72:
-            *(int *)_f.local_14 = point_beside_car(0, -9);
-            _f.local_8 = *(short *)_f.local_14;
-            _f.local_c = _f.local_12;
+            *(int *)this_record.local_14 = point_beside_car(0, -9);
+            local_2 = *(short *)this_record.local_14;
+            local_c = this_record.local_12;
             break;
         }
-        draw_picture(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)car_pictures);
-        _f.local_4 += 0xe;
+        draw_picture(*(short *)(local_1 + 4), local_2 - 4, local_c - 4, 8, 8, (int)car_pictures);
+        local_1 += 0xe;
     }
 }

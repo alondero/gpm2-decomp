@@ -10,7 +10,7 @@
 #pragma pack(push, 1)
 
 struct chief {
-    unsigned char id;                   /* +0x00 index in the name table for the job */
+    char id;                            /* +0x00 index in the name table for the job */
     unsigned char team;                 /* +0x01 13 is out of work */
     unsigned char last_team;            /* +0x02 */
     char unknown_03;                    /* +0x03 */
@@ -19,7 +19,7 @@ struct chief {
     unsigned char contract_left;        /* +0x0c */
     char unknown_0d;                    /* +0x0d */
     short age;                          /* +0x0e "Age" */
-    unsigned char ability;              /* +0x10 "Ability" */
+    char ability;                       /* +0x10 "Ability" */
     char unknown_11;                    /* +0x11 */
     short morale;                       /* +0x12 "Department Morale" */
     int race_bonus;                     /* +0x14 "Winning a Race" */
@@ -31,7 +31,7 @@ struct chief {
 };
 
 struct commercial_manager {
-    unsigned char id;                   /* +0x00 index in the name table for the job */
+    char id;                            /* +0x00 index in the name table for the job */
     unsigned char team;                 /* +0x01 13 is out of work */
     unsigned char last_team;            /* +0x02 */
     char unknown_03;                    /* +0x03 */
@@ -40,7 +40,7 @@ struct commercial_manager {
     unsigned char contract_left;        /* +0x0c */
     char unknown_0d;                    /* +0x0d */
     short age;                          /* +0x0e "Age" */
-    unsigned char ability;              /* +0x10 "Ability" */
+    char ability;                       /* +0x10 "Ability" */
     char unknown_11;                    /* +0x11 */
     short morale;                       /* +0x12 "Department Morale" */
     unsigned char commission;           /* +0x14 share of the money they bring in (FUN_004b82a0) */

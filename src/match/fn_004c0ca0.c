@@ -4,7 +4,6 @@
 #include "driver.h"
 #include "team.h"
 
-extern int unused_0;
 int find_driver(unsigned int team, unsigned int seat);
 
 void order_computer_drivers(void)

@@ -31,7 +31,7 @@ void sign_staff_member(unsigned int team, int role, int param_3, int person)
         designers[person].contract_length = (unsigned int)designers[person].contract_left;
         designers[person].age = (unsigned short)(unsigned char)puVar2[0x10];
         designers[person].ability = puVar2[0x11];
-        strcpy(&designer_names + (char)designers[person].id * 0x14, (char *)(puVar2 + 0x12));
+        strcpy(&designer_names + designers[person].id * 0x14, (char *)(puVar2 + 0x12));
         designers[person].team = (unsigned char)team;
         designers[person].seasons_without_team = 0;
         if (puVar2[6] == 1) {
@@ -48,7 +48,7 @@ void sign_staff_member(unsigned int team, int role, int param_3, int person)
         engineers[person].contract_length = (unsigned int)engineers[person].contract_left;
         engineers[person].age = (unsigned short)(unsigned char)puVar2[0x10];
         engineers[person].ability = puVar2[0x11];
-        strcpy(&engineer_names + (char)engineers[person].id * 0x14, (char *)(puVar2 + 0x12));
+        strcpy(&engineer_names + engineers[person].id * 0x14, (char *)(puVar2 + 0x12));
         engineers[person].team = (unsigned char)team;
         engineers[person].seasons_without_team = 0;
         if (puVar2[6] == 1) {
@@ -65,7 +65,7 @@ void sign_staff_member(unsigned int team, int role, int param_3, int person)
         mechanics[person].contract_length = (unsigned int)mechanics[person].contract_left;
         mechanics[person].age = (unsigned short)(unsigned char)puVar2[0x10];
         mechanics[person].ability = puVar2[0x11];
-        strcpy(&mechanic_names + (char)mechanics[person].id * 0x14, (char *)(puVar2 + 0x12));
+        strcpy(&mechanic_names + mechanics[person].id * 0x14, (char *)(puVar2 + 0x12));
         mechanics[person].team = (unsigned char)team;
         mechanics[person].seasons_without_team = 0;
         if (puVar2[6] == 1) {
@@ -83,7 +83,7 @@ void sign_staff_member(unsigned int team, int role, int param_3, int person)
         commercial_managers[person].contract_length = (unsigned int)commercial_managers[person].contract_left;
         commercial_managers[person].age = (unsigned short)(unsigned char)puVar2[0x10];
         commercial_managers[person].ability = puVar2[0x11];
-        strcpy(&commercial_manager_names + (char)commercial_managers[person].id * 0x14, (char *)(puVar2 + 0x12));
+        strcpy(&commercial_manager_names + commercial_managers[person].id * 0x14, (char *)(puVar2 + 0x12));
         commercial_managers[person].team = (unsigned char)team;
         commercial_managers[person].seasons_without_team = 0;
         if (puVar2[6] == 1) {

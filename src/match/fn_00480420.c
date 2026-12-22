@@ -1,13 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00480420.
 
+#include "car.h"
+
 typedef int code();
 
 extern unsigned int prefers_two_cars_page;
 extern unsigned int network_player;
 extern int network_players;
 extern unsigned int network_mode;
-extern unsigned int DAT_00638ba8;
 extern short race_team;
 extern unsigned short focus_car;
 extern unsigned int race_buttons_held;
@@ -40,9 +41,9 @@ void open_race_page(void)
             for (this_loop = 1; network_players > this_loop; this_loop = this_loop + 1) {
                 send_team_cars(this_loop);
                 send_car_places(2, this_loop, 0);
-                the_values[1] = (int)*(short *)(this_loop * 0x1212 + 0xc + DAT_00638ba8);
-                the_values[2] = (int)*(short *)((this_loop * 3 + 1) * 0x606 + 0xc + DAT_00638ba8);
-                the_values[3] = (int)*(short *)((this_loop * 3 + 2) * 0x606 + 0xc + DAT_00638ba8);
+                the_values[1] = (int)cars[this_loop * 3].position;
+                the_values[2] = (int)cars[this_loop * 3 + 1].position;
+                the_values[3] = (int)cars[this_loop * 3 + 2].position;
                 the_values[4] = (unsigned int)session_type;
                 if (race_page_is_opened_by_packet == 0) {
                     send_packet(0x1d, 0, this_loop, 0, the_values, 0x14);
