@@ -3,10 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern short DAT_00645d02;
-extern char DAT_00692f74;
-extern char DAT_00692f78;
 extern char DAT_006dace0;
 extern char DAT_006dd4f8;
 extern int DAT_006e8ed0;
@@ -48,8 +47,8 @@ void FUN_00457870(void)
     if (DAT_00645d02 == 6) {
         for (f.local_10 = 0; f.local_10 < 8; f.local_10 = f.local_10 + 1) {
             if (f.local_10 + 0xb != 0x10) {
-                FUN_00409670(f.local_10 * 2 + 1, *(unsigned int *)(&DAT_00692f74 + (f.local_10 + 5) * 0x40),
-                    *(unsigned int *)(&DAT_00692f78 + (f.local_10 + 5) * 0x40), 0x3c, 0x2c, DAT_006e8ed0,
+                FUN_00409670(f.local_10 * 2 + 1, page_controls[f.local_10 + 5].left,
+                    page_controls[f.local_10 + 5].top, 0x3c, 0x2c, DAT_006e8ed0,
                     0x700);
             }
         }

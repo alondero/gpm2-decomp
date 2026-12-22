@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004db4b0.
 
+#include "staff.h"
+
 extern char DAT_005beb92[];
 extern int DAT_0069c99c;
 extern char DAT_006b10e0[];
-extern char DAT_006b3d30[];
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -107,7 +108,7 @@ void FUN_004db4b0(int param_1)
     LoadStringA(DAT_006f7348, 0xfd9, (int)DAT_006dace0, 0xff);
     _f.local_108 = (int)DAT_006dace0;
     FUN_004039a0(_f.local_108, 0x78, _f.local_dc, 0);
-    FUN_00427c40((int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + FUN_00441650(param_1) * 0x4c) * 0x14), 0x122, _f.local_dc + 0x20, 0xb);
+    FUN_00427c40((int)(DAT_006b10e0 + (char)designers[FUN_00441650(param_1)].id * 0x14), 0x122, _f.local_dc + 0x20, 0xb);
     DAT_006dd4f8 = 0xb;
-    FUN_004039a0((int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + FUN_00441650(param_1) * 0x4c) * 0x14), 0x122, _f.local_dc + 0x32, 0);
+    FUN_004039a0((int)(DAT_006b10e0 + (char)designers[FUN_00441650(param_1)].id * 0x14), 0x122, _f.local_dc + 0x32, 0);
 }

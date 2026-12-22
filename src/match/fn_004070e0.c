@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004070e0.
 
+#include "control.h"
+
 extern int (*DAT_006be6f4)();
-extern char DAT_006e5720;
 extern int DAT_00715078;
 extern int DAT_00715088;
 extern int DAT_0071508c;
@@ -17,14 +18,14 @@ void FUN_004070e0(void)
     int iVar1;
 
     iVar1 = FUN_004074b0();
-    if (((DAT_00715090 < (&DAT_00715088)[0]) && (*(int *)(&DAT_006e5720 + DAT_00715090 * 0x40) == 10)) &&
+    if (((DAT_00715090 < (&DAT_00715088)[0]) && (panel_controls[DAT_00715090].type == 10)) &&
         (DAT_00715090 != iVar1)) {
         DAT_00715094 = 3;
         (*DAT_006be6f4)();
         DAT_00715090 = 9999;
     }
     else if (((DAT_00715090 > (DAT_00715088 + 0)) && (iVar1 < DAT_00715088)) &&
-        (((DAT_0071508c & 0x10) == 0x10) && (*(int *)(&DAT_006e5720 + iVar1 * 0x40) == 10))) {
+        (((DAT_0071508c & 0x10) == 0x10) && (panel_controls[iVar1].type == 10))) {
         if ((DAT_00715094 == 3) || (DAT_00715094 == 0)) {
             DAT_00715094 = 1;
         }
@@ -39,7 +40,7 @@ void FUN_004070e0(void)
         }
         else {
             if (DAT_00715090 == iVar1) {
-                if (*(int *)(&DAT_006e5720 + DAT_00715090 * 0x40) == 9) {
+                if (panel_controls[DAT_00715090].type == 9) {
                     DAT_0071508c = DAT_0071508c | 2;
                     DAT_0071508c = DAT_0071508c & 0xfe;
                     (*DAT_006be6f4)();

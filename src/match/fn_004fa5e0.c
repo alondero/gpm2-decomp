@@ -11,6 +11,7 @@
 #undef memcpy
 #undef rand
 #undef sprintf
+#include "control.h"
 #include "car.h"
 #include "team.h"
 
@@ -21,7 +22,6 @@ extern int DAT_0058a5fc;
 extern int DAT_0058a600;
 extern short DAT_00645d02;
 extern char DAT_00690a10;
-extern char DAT_00692f7c;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
@@ -147,16 +147,16 @@ void FUN_004fa5e0(void)
         }
         break;
     case 0xc:
-        s.sVar1 = *(unsigned int *)(&DAT_00692f7c + DAT_00717610 * 0x40);
-        *(unsigned int *)(&DAT_00692f7c + DAT_00717610 * 0x40) = 0x104;
+        s.sVar1 = page_controls[DAT_00717610].right;
+        page_controls[DAT_00717610].right = 0x104;
         FUN_00448b50(DAT_00717610, 0x15, (void *)FUN_004fb070);
-        *(unsigned int *)(&DAT_00692f7c + DAT_00717610 * 0x40) = s.sVar1;
+        page_controls[DAT_00717610].right = s.sVar1;
         break;
     case 0xd:
-        s.sVar1 = *(unsigned int *)(&DAT_00692f7c + DAT_00717610 * 0x40);
-        *(unsigned int *)(&DAT_00692f7c + DAT_00717610 * 0x40) = 0x104;
+        s.sVar1 = page_controls[DAT_00717610].right;
+        page_controls[DAT_00717610].right = 0x104;
         FUN_00448b50(DAT_00717610, 0x14, (void *)FUN_004faff0);
-        *(unsigned int *)(&DAT_00692f7c + DAT_00717610 * 0x40) = s.sVar1;
+        page_controls[DAT_00717610].right = s.sVar1;
         break;
     }
 }

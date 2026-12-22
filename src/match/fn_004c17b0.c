@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
 #include "team.h"
 
-extern unsigned char DAT_006ad162;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006e8a00;
 extern unsigned int DAT_006e932c;
@@ -28,8 +28,8 @@ unsigned int FUN_004c17b0(int param_1, int param_2)
         teams[param_1].field_626++;
 
         if (teams[param_1].field_626 == 25) {
-            if (0 < *(short *)(&DAT_006ad162 + FUN_00441710(param_1) * 0x4c)) {
-                (*(short *)(&DAT_006ad162 + FUN_00441710(param_1) * 0x4c))--;
+            if (0 < mechanics[FUN_00441710(param_1)].morale) {
+                (mechanics[FUN_00441710(param_1)].morale)--;
             }
         }
         return 0;

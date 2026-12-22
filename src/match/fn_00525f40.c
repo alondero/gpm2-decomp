@@ -8,7 +8,6 @@ extern int DAT_00693034;
 extern int DAT_00693038;
 extern int DAT_00693074;
 extern int DAT_00693078;
-extern char DAT_0069f621[];
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
 extern int DAT_006f7344;
@@ -74,7 +73,7 @@ void FUN_00525f40(void)
     DAT_006dd4f8 = 0xb;
     for (_f.local_1c = 0; _f.local_10 > _f.local_1c; _f.local_1c++) {
         if (teams[_f.local_1c >> 1].control != 2) {
-            _f.local_2c = *(char *)(DAT_0069f621 + (_f.local_1c & 1) + (_f.local_1c >> 1) * 0xe78);
+            _f.local_2c = teams[_f.local_1c >> 1].race_driver[_f.local_1c & 1];
             if (_f.local_2c >= 0) {
                 _f.local_8 = cars[_f.local_2c].driver;
                 _f.local_24 = cars[_f.local_2c].team;

@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00458b00.
 
+#include "control.h"
+
 extern short DAT_00645d02;
-extern char DAT_00692f74;
-extern char DAT_00692f78;
 extern char DAT_006dfb10;
 int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 
@@ -16,8 +16,8 @@ void FUN_00458b00(int param_1, int param_2)
         int part;
     } f;
 
-    f.x = *(int *)(&DAT_00692f74 + param_1 * 0x40);
-    f.y = *(int *)(&DAT_00692f78 + param_1 * 0x40);
+    f.x = page_controls[param_1].left;
+    f.y = page_controls[param_1].top;
     f.part = 0xc;
     if (((int)(short)DAT_00645d02 == 5) || ((int)(short)DAT_00645d02 == 7)) {
         param_2 = param_2 + 1;

@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern unsigned int DAT_00690a00;
-extern unsigned char DAT_00692f70;
 extern int (*DAT_00695f04)();
 extern unsigned int DAT_006973c0;
 extern unsigned int DAT_00715078;
@@ -23,9 +23,9 @@ void FUN_0044f6e0(void)
     else {
         FUN_0044eb90(DAT_00717610, 0);
         if ((FUN_0044fce0() == DAT_00717610) &&
-            (((*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) != 8 &&
-            (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) != 0x10)) ||
-            (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 10)))) {
+            (((page_controls[DAT_00717610].type != 8 &&
+            (page_controls[DAT_00717610].type != 0x10)) ||
+            (page_controls[DAT_00717610].type == 10)))) {
             DAT_006973c0 = 4;
             (*DAT_00695f04)();
         }

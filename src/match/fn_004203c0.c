@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "staff.h"
 #include "team.h"
 
 extern int unused_0;
@@ -198,16 +199,16 @@ void FUN_004203c0(void)
     bb = 0;
     switch(DAT_006e9328) {
     case 4:
-        oo = (int)(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c];
+        oo = (int)(char)designers[DAT_0069c994].team;
         break;
     case 5:
-        oo = (int)(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c];
+        oo = (int)(char)engineers[DAT_0069c994].team;
         break;
     case 6:
-        oo = (int)(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c];
+        oo = (int)(char)mechanics[DAT_0069c994].team;
         break;
     case 7:
-        oo = (int)(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e];
+        oo = (int)(char)commercial_managers[DAT_0069c994].team;
         break;
     }
     if ((oo < 0xd) && (teams[oo].control != 2)) {
@@ -317,38 +318,38 @@ void FUN_004203c0(void)
     DAT_006dd4f8 = 0xb;
     switch(DAT_006e9328) {
     case 4:
-        FUN_004037b0(*(unsigned int *)(&DAT_006b3d38 + DAT_006e8b04 * 0x4c), aa + 5, 0x9c, 0);
-        FUN_004a61e0(&DAT_00715e64, *(unsigned int *)(&DAT_006b3d44 + DAT_006e8b04 * 0x4c), kk + 5,
+        FUN_004037b0(designers[DAT_006e8b04].contract_length, aa + 5, 0x9c, 0);
+        FUN_004a61e0(&DAT_00715e64, designers[DAT_006e8b04].race_bonus, kk + 5,
             0xb5, 0);
-        FUN_004a61e0(&DAT_00715e68, *(unsigned int *)(&DAT_006b3d48 + DAT_006e8b04 * 0x4c), kk + 5,
+        FUN_004a61e0(&DAT_00715e68, designers[DAT_006e8b04].championship_bonus, kk + 5,
             0xc9, 0);
-        FUN_004a61e0(&DAT_00715e6c, *(unsigned int *)(&DAT_006b3d34 + DAT_006e8b04 * 0x4c), dd + 5,
+        FUN_004a61e0(&DAT_00715e6c, designers[DAT_006e8b04].salary, dd + 5,
             0x9c, 0);
-        FUN_004037b0((int)*(short *)(&DAT_006b3d3e + DAT_006e8b04 * 0x4c), tt + 5, 0x83, 0);
-        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)(&DAT_006b3d40)[DAT_006e8b04 * 0x4c]], rr + 5, 0x83, 0
+        FUN_004037b0((int)designers[DAT_006e8b04].age, tt + 5, 0x83, 0);
+        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)designers[DAT_006e8b04].ability], rr + 5, 0x83, 0
             );
-        FUN_004039a0(&DAT_006b10e0 + (char)(&DAT_006b3d30)[DAT_006e8b04 * 0x4c] * 0x14, jj + 5, 0x75
+        FUN_004039a0(&DAT_006b10e0 + (char)designers[DAT_006e8b04].id * 0x14, jj + 5, 0x75
             , 0);
-        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006b3d42 + DAT_006e8b04 * 0x4c)],
+        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[designers[DAT_006e8b04].morale],
             hh + 5, 0x83, 0);
         LoadStringA(DAT_006f7348, 0x1951, &DAT_006dace0, 0xff);
         ii.slot28 = &DAT_006dace0;
         FUN_004039a0(ii.slot28, uu + 5, 0x69, 0);
-        FUN_004037b0((int)*(short *)(&DAT_006b3d3e + DAT_0069c994 * 0x4c), tt * 1 + gg + 5, 0x83, 0
+        FUN_004037b0((int)designers[DAT_0069c994].age, tt * 1 + gg + 5, 0x83, 0
             );
-        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)(&DAT_006b3d40)[DAT_0069c994 * 0x4c]],
+        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)designers[DAT_0069c994].ability],
             rr + gg + 5, 0x83, 0);
-        ll = &DAT_006b10e0 + (char)(&DAT_006b3d30)[DAT_0069c994 * 0x4c] * 0x14;
+        ll = &DAT_006b10e0 + (char)designers[DAT_0069c994].id * 0x14;
         FUN_004039a0(ll, jj + gg + 5, 0x75, 0);
         if (DAT_0069c994 == 0x20) {
             LoadStringA(DAT_006f7348, 0x1fef, &DAT_006dace0, 0xff);
             ii.slot29 = &DAT_006dace0;
             sprintf(qq, ii.slot29,
                 &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c]].name * 0x14
+                (unsigned int)teams[(char)designers[DAT_0069c994].team].name * 0x14
                 );
         }
-        else if (teams[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c]].control == 2) {
+        else if (teams[(char)designers[DAT_0069c994].team].control == 2) {
             LoadStringA(DAT_006f7348, 0x1950, &DAT_006dace0, 0xff);
             ii.slot30 = &DAT_006dace0;
             sprintf(qq, ii.slot30, &DAT_0069e0f0 + 0x104);
@@ -358,7 +359,7 @@ void FUN_004203c0(void)
             ii.slot31 = &DAT_006dace0;
             sprintf(qq, ii.slot31,
                 &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006b3d31)[DAT_0069c994 * 0x4c]].name * 0x14
+                (unsigned int)teams[(char)designers[DAT_0069c994].team].name * 0x14
                 );
         }
         FUN_004039a0(qq, uu + gg + 5, 0x68, 0);
@@ -370,53 +371,53 @@ void FUN_004203c0(void)
         ii.slot33 = &DAT_006dace0;
         sprintf(qq, ii.slot33, DAT_00716120 + 1);
         FUN_004039a0(qq, xx, 0x51, 6);
-        FUN_004a61e0(&DAT_00715e70, *(unsigned int *)(&DAT_006b3d34 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715e70, designers[DAT_0069c994].salary,
             dd + gg + 5, 0x9c, 0);
-        FUN_004037b0(*(unsigned int *)(&DAT_006b3d38 + DAT_0069c994 * 0x4c), aa + gg + 5, 0x9c, 0
+        FUN_004037b0(designers[DAT_0069c994].contract_length, aa + gg + 5, 0x9c, 0
             );
-        FUN_004a61e0(&DAT_00715e74, *(unsigned int *)(&DAT_006b3d44 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715e74, designers[DAT_0069c994].race_bonus,
             kk + gg + 6, 0xb5, 0);
-        FUN_004a61e0(&DAT_00715e78, *(unsigned int *)(&DAT_006b3d48 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715e78, designers[DAT_0069c994].championship_bonus,
             kk + gg + 6, 0xc9, 0);
-        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006b3d42 + DAT_0069c994 * 0x4c)],
+        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[designers[DAT_0069c994].morale],
             hh + gg + 5, 0x83, 0);
         if (teams[DAT_006dc7e0].staff_talks[0][DAT_0069c994] == 3) {
             pp = 1;
         }
         break;
     case 5:
-        FUN_004037b0(*(unsigned int *)(&DAT_006ac4e8 + DAT_006e8b04 * 0x4c), aa + 5, 0x9c, 0);
-        FUN_004a61e0(&DAT_00715e7c, *(unsigned int *)(&DAT_006ac4f4 + DAT_006e8b04 * 0x4c), kk + 5,
+        FUN_004037b0(engineers[DAT_006e8b04].contract_length, aa + 5, 0x9c, 0);
+        FUN_004a61e0(&DAT_00715e7c, engineers[DAT_006e8b04].race_bonus, kk + 5,
             0xb5, 0);
-        FUN_004a61e0(&DAT_00715e80, *(unsigned int *)(&DAT_006ac4f8 + DAT_006e8b04 * 0x4c), kk + 5,
+        FUN_004a61e0(&DAT_00715e80, engineers[DAT_006e8b04].championship_bonus, kk + 5,
             0xc9, 0);
-        FUN_004a61e0(&DAT_00715e84, *(unsigned int *)(&DAT_006ac4e4 + DAT_006e8b04 * 0x4c), dd + 5,
+        FUN_004a61e0(&DAT_00715e84, engineers[DAT_006e8b04].salary, dd + 5,
             0x9c, 0);
-        FUN_004037b0((int)*(short *)(&DAT_006ac4ee + DAT_006e8b04 * 0x4c), tt + 5, 0x83, 0);
-        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)(&DAT_006ac4f0)[DAT_006e8b04 * 0x4c]], rr + 5, 0x83, 0
+        FUN_004037b0((int)engineers[DAT_006e8b04].age, tt + 5, 0x83, 0);
+        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)engineers[DAT_006e8b04].ability], rr + 5, 0x83, 0
             );
-        FUN_004039a0(&DAT_006aceb0 + (char)(&DAT_006ac4e0)[DAT_006e8b04 * 0x4c] * 0x14, jj + 5, 0x75
+        FUN_004039a0(&DAT_006aceb0 + (char)engineers[DAT_006e8b04].id * 0x14, jj + 5, 0x75
             , 0);
-        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006ac4f2 + DAT_006e8b04 * 0x4c)],
+        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[engineers[DAT_006e8b04].morale],
             hh + 5, 0x83, 0);
         LoadStringA(DAT_006f7348, 0x1956, &DAT_006dace0, 0xff);
         ii.slot34 = &DAT_006dace0;
         FUN_004039a0(ii.slot34, uu + 5, 0x68, 0);
-        FUN_004037b0((int)*(short *)(&DAT_006ac4ee + DAT_0069c994 * 0x4c), tt * 1 + gg + 5, 0x83, 0
+        FUN_004037b0((int)engineers[DAT_0069c994].age, tt * 1 + gg + 5, 0x83, 0
             );
-        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)(&DAT_006ac4f0)[DAT_0069c994 * 0x4c]],
+        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)engineers[DAT_0069c994].ability],
             rr + gg + 5, 0x83, 0);
-        ll = &DAT_006aceb0 + (char)(&DAT_006ac4e0)[DAT_0069c994 * 0x4c] * 0x14;
+        ll = &DAT_006aceb0 + (char)engineers[DAT_0069c994].id * 0x14;
         FUN_004039a0(ll, jj + gg + 5, 0x75, 0);
         if (DAT_0069c994 == 0x20) {
             LoadStringA(DAT_006f7348, 0x1ff0, &DAT_006dace0, 0xff);
             ii.slot35 = &DAT_006dace0;
             sprintf(qq, ii.slot35,
                 &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c]].name * 0x14
+                (unsigned int)teams[(char)engineers[DAT_0069c994].team].name * 0x14
                 );
         }
-        else if (teams[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c]].control == 2) {
+        else if (teams[(char)engineers[DAT_0069c994].team].control == 2) {
             LoadStringA(DAT_006f7348, 0x1955, &DAT_006dace0, 0xff);
             ii.slot36 = &DAT_006dace0;
             sprintf(qq, ii.slot36, &DAT_0069e0f0 + 0x104);
@@ -426,7 +427,7 @@ void FUN_004203c0(void)
             ii.slot37 = &DAT_006dace0;
             sprintf(qq, ii.slot37,
                 &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006ac4e1)[DAT_0069c994 * 0x4c]].name * 0x14
+                (unsigned int)teams[(char)engineers[DAT_0069c994].team].name * 0x14
                 );
         }
         FUN_004039a0(qq, uu + gg + 5, 0x68, 0);
@@ -438,53 +439,53 @@ void FUN_004203c0(void)
         ii.slot39 = &DAT_006dace0;
         sprintf(qq, ii.slot39, DAT_00716120 + 1);
         FUN_004039a0(qq, xx, 0x51, 6);
-        FUN_004a61e0(&DAT_00715e88, *(unsigned int *)(&DAT_006ac4e4 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715e88, engineers[DAT_0069c994].salary,
             dd + gg + 5, 0x9c, 0);
-        FUN_004037b0(*(unsigned int *)(&DAT_006ac4e8 + DAT_0069c994 * 0x4c), aa + gg + 5, 0x9c, 0
+        FUN_004037b0(engineers[DAT_0069c994].contract_length, aa + gg + 5, 0x9c, 0
             );
-        FUN_004a61e0(&DAT_00715e8c, *(unsigned int *)(&DAT_006ac4f4 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715e8c, engineers[DAT_0069c994].race_bonus,
             kk + gg + 5, 0xb5, 0);
-        FUN_004a61e0(&DAT_00715e90, *(unsigned int *)(&DAT_006ac4f8 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715e90, engineers[DAT_0069c994].championship_bonus,
             kk + gg + 5, 0xc9, 0);
-        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006ac4f2 + DAT_0069c994 * 0x4c)],
+        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[engineers[DAT_0069c994].morale],
             hh + gg + 5, 0x83, 0);
         if (teams[DAT_006dc7e0].staff_talks[2][DAT_0069c994] == 3) {
             pp = 1;
         }
         break;
     case 6:
-        FUN_004037b0(*(unsigned int *)(&DAT_006ad158 + DAT_006e8b04 * 0x4c), aa + 5, 0x9c, 0);
-        FUN_004a61e0(&DAT_00715e94, *(unsigned int *)(&DAT_006ad164 + DAT_006e8b04 * 0x4c), kk + 5,
+        FUN_004037b0(mechanics[DAT_006e8b04].contract_length, aa + 5, 0x9c, 0);
+        FUN_004a61e0(&DAT_00715e94, mechanics[DAT_006e8b04].race_bonus, kk + 5,
             0xb5, 0);
-        FUN_004a61e0(&DAT_00715e98, *(unsigned int *)(&DAT_006ad168 + DAT_006e8b04 * 0x4c), kk + 5,
+        FUN_004a61e0(&DAT_00715e98, mechanics[DAT_006e8b04].championship_bonus, kk + 5,
             0xc9, 0);
-        FUN_004a61e0(&DAT_00715e9c, *(unsigned int *)(&DAT_006ad154 + DAT_006e8b04 * 0x4c), dd + 5,
+        FUN_004a61e0(&DAT_00715e9c, mechanics[DAT_006e8b04].salary, dd + 5,
             0x9c, 0);
-        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006ad162 + DAT_006e8b04 * 0x4c)],
+        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[mechanics[DAT_006e8b04].morale],
             hh + 5, 0x83, 0);
-        FUN_004037b0((int)*(short *)(&DAT_006ad15e + DAT_006e8b04 * 0x4c), tt + 5, 0x83, 0);
-        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)(&DAT_006ad160)[DAT_006e8b04 * 0x4c]], rr + 5, 0x83, 0
+        FUN_004037b0((int)mechanics[DAT_006e8b04].age, tt + 5, 0x83, 0);
+        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)mechanics[DAT_006e8b04].ability], rr + 5, 0x83, 0
             );
-        FUN_004039a0(&DAT_0069dc50 + (char)(&DAT_006ad150)[DAT_006e8b04 * 0x4c] * 0x14, jj + 5, 0x75
+        FUN_004039a0(&DAT_0069dc50 + (char)mechanics[DAT_006e8b04].id * 0x14, jj + 5, 0x75
             , 0);
         LoadStringA(DAT_006f7348, 0x195b, &DAT_006dace0, 0xff);
         ii.slot40 = &DAT_006dace0;
         FUN_004039a0(ii.slot40, uu + 5, 0x68, 0);
-        FUN_004037b0((int)*(short *)(&DAT_006ad15e + DAT_0069c994 * 0x4c), tt * 1 + gg + 5, 0x83, 0
+        FUN_004037b0((int)mechanics[DAT_0069c994].age, tt * 1 + gg + 5, 0x83, 0
             );
-        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)(&DAT_006ad160)[DAT_0069c994 * 0x4c]],
+        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)mechanics[DAT_0069c994].ability],
             rr + gg + 5, 0x83, 0);
-        ll = &DAT_0069dc50 + (char)(&DAT_006ad150)[DAT_0069c994 * 0x4c] * 0x14;
+        ll = &DAT_0069dc50 + (char)mechanics[DAT_0069c994].id * 0x14;
         FUN_004039a0(ll, jj + gg + 5, 0x75, 0);
         if (DAT_0069c994 == 0x20) {
             LoadStringA(DAT_006f7348, 0x1ff1, &DAT_006dace0, 0xff);
             ii.slot41 = &DAT_006dace0;
             sprintf(qq, ii.slot41,
                 &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c]].name * 0x14
+                (unsigned int)teams[(char)mechanics[DAT_0069c994].team].name * 0x14
                 );
         }
-        else if (teams[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c]].control == 2) {
+        else if (teams[(char)mechanics[DAT_0069c994].team].control == 2) {
             LoadStringA(DAT_006f7348, 0x195a, &DAT_006dace0, 0xff);
             ii.slot42 = &DAT_006dace0;
             sprintf(qq, ii.slot42, &DAT_0069e0f0 + 0x104);
@@ -494,7 +495,7 @@ void FUN_004203c0(void)
             ii.slot43 = &DAT_006dace0;
             sprintf(qq, ii.slot43,
                 &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006ad151)[DAT_0069c994 * 0x4c]].name * 0x14
+                (unsigned int)teams[(char)mechanics[DAT_0069c994].team].name * 0x14
                 );
         }
         FUN_004039a0(qq, uu + gg + 5, 0x68, 0);
@@ -506,15 +507,15 @@ void FUN_004203c0(void)
         ii.slot45 = &DAT_006dace0;
         sprintf(qq, ii.slot45, DAT_00716120 + 1);
         FUN_004039a0(qq, xx, 0x51, 6);
-        FUN_004a61e0(&DAT_00715ea0, *(unsigned int *)(&DAT_006ad154 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715ea0, mechanics[DAT_0069c994].salary,
             dd + gg + 5, 0x9c, 0);
-        FUN_004037b0(*(unsigned int *)(&DAT_006ad158 + DAT_0069c994 * 0x4c), aa + gg + 5, 0x9c, 0
+        FUN_004037b0(mechanics[DAT_0069c994].contract_length, aa + gg + 5, 0x9c, 0
             );
-        FUN_004a61e0(&DAT_00715ea4, *(unsigned int *)(&DAT_006ad164 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715ea4, mechanics[DAT_0069c994].race_bonus,
             kk + gg + 5, 0xb5, 0);
-        FUN_004a61e0(&DAT_00715ea8, *(unsigned int *)(&DAT_006ad168 + DAT_0069c994 * 0x4c),
+        FUN_004a61e0(&DAT_00715ea8, mechanics[DAT_0069c994].championship_bonus,
             kk + gg + 5, 0xc9, 0);
-        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_006ad162 + DAT_0069c994 * 0x4c)],
+        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[mechanics[DAT_0069c994].morale],
             hh + gg + 6, 0x83, 0);
         if (teams[DAT_006dc7e0].staff_talks[1][DAT_0069c994] == 3) {
             pp = 1;
@@ -523,35 +524,35 @@ void FUN_004203c0(void)
     case 7:
         FUN_00422870();
         FUN_00422940();
-        FUN_004037b0(*(unsigned int *)(&DAT_0069d248 + DAT_006e8b04 * 0x4e), aa + 5, 0x9c, 0);
-        FUN_004039a0(&DAT_00715eac, FUN_004037b0((&DAT_0069d254)[DAT_006e8b04 * 0x4e], kk + 5, 0xb5, 0) + 2, 0xb5, 0);
-        FUN_004a61e0(&DAT_00715eb0, *(unsigned int *)(&DAT_0069d244 + DAT_006e8b04 * 0x4e), dd + 5,
+        FUN_004037b0(commercial_managers[DAT_006e8b04].contract_length, aa + 5, 0x9c, 0);
+        FUN_004039a0(&DAT_00715eac, FUN_004037b0(commercial_managers[DAT_006e8b04].field_14, kk + 5, 0xb5, 0) + 2, 0xb5, 0);
+        FUN_004a61e0(&DAT_00715eb0, commercial_managers[DAT_006e8b04].salary, dd + 5,
             0x9c, 0);
-        FUN_004037b0((int)*(short *)(&DAT_0069d24e + DAT_006e8b04 * 0x4e), tt + 5, 0x83, 0);
-        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)(&DAT_0069d250)[DAT_006e8b04 * 0x4e]], rr + 5, 0x83, 0
+        FUN_004037b0((int)commercial_managers[DAT_006e8b04].age, tt + 5, 0x83, 0);
+        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)commercial_managers[DAT_006e8b04].ability], rr + 5, 0x83, 0
             );
-        FUN_004039a0(&DAT_006b30e0 + (char)(&DAT_0069d240)[DAT_006e8b04 * 0x4e] * 0x14, jj + 5, 0x75
+        FUN_004039a0(&DAT_006b30e0 + (char)commercial_managers[DAT_006e8b04].id * 0x14, jj + 5, 0x75
             , 0);
-        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_0069d252 + DAT_006e8b04 * 0x4e)],
+        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[commercial_managers[DAT_006e8b04].morale],
             hh + 5, 0x83, 0);
         LoadStringA(DAT_006f7348, 0x1960, &DAT_006dace0, 0xff);
         ii.slot46 = &DAT_006dace0;
         FUN_004039a0(ii.slot46, uu + 5, 0x68, 0);
-        FUN_004037b0((int)*(short *)(&DAT_0069d24e + DAT_0069c994 * 0x4e), tt * 1 + gg + 5, 0x83, 0
+        FUN_004037b0((int)commercial_managers[DAT_0069c994].age, tt * 1 + gg + 5, 0x83, 0
             );
-        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)(&DAT_0069d250)[DAT_0069c994 * 0x4e]],
+        FUN_004039a0((&PTR_s_Fair_0071cd30)[(char)commercial_managers[DAT_0069c994].ability],
             rr + gg + 5, 0x83, 0);
-        ll = &DAT_006b30e0 + (char)(&DAT_0069d240)[DAT_0069c994 * 0x4e] * 0x14;
+        ll = &DAT_006b30e0 + (char)commercial_managers[DAT_0069c994].id * 0x14;
         FUN_004039a0(ll, jj + gg + 5, 0x75, 0);
         if (DAT_0069c994 == 0x20) {
             LoadStringA(DAT_006f7348, 0x1ff2, &DAT_006dace0, 0xff);
             ii.slot47 = &DAT_006dace0;
             sprintf(qq, ii.slot47,
                 &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e]].name * 0x14
+                (unsigned int)teams[(char)commercial_managers[DAT_0069c994].team].name * 0x14
                 );
         }
-        else if (teams[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e]].control == 2) {
+        else if (teams[(char)commercial_managers[DAT_0069c994].team].control == 2) {
             LoadStringA(DAT_006f7348, 0x195f, &DAT_006dace0, 0xff);
             ii.slot48 = &DAT_006dace0;
             sprintf(qq, ii.slot48, &DAT_0069e0f0 + 0x104);
@@ -561,7 +562,7 @@ void FUN_004203c0(void)
             ii.slot49 = &DAT_006dace0;
             sprintf(qq, ii.slot49,
                 &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_0069d241)[DAT_0069c994 * 0x4e]].name * 0x14
+                (unsigned int)teams[(char)commercial_managers[DAT_0069c994].team].name * 0x14
                 );
         }
         FUN_004039a0(qq, uu + gg + 5, 0x68, 0);
@@ -573,12 +574,12 @@ void FUN_004203c0(void)
         ii.slot51 = &DAT_006dace0;
         sprintf(qq, ii.slot51, DAT_00716120 + 1);
         FUN_004039a0(qq, xx, 0x51, 6);
-        FUN_004a61e0(&DAT_00715eb4, *(unsigned int *)(&DAT_0069d244 + DAT_0069c994 * 0x4e),
+        FUN_004a61e0(&DAT_00715eb4, commercial_managers[DAT_0069c994].salary,
             dd + gg + 5, 0x9c, 0);
-        FUN_004037b0(*(unsigned int *)(&DAT_0069d248 + DAT_0069c994 * 0x4e), aa + gg + 5, 0x9c, 0
+        FUN_004037b0(commercial_managers[DAT_0069c994].contract_length, aa + gg + 5, 0x9c, 0
             );
-        FUN_004039a0(&DAT_00715eb8, FUN_004037b0((&DAT_0069d254)[DAT_0069c994 * 0x4e], kk + gg + 5, 0xb5, 0) + 2, 0xb5, 0);
-        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[*(short *)(&DAT_0069d252 + DAT_0069c994 * 0x4e)],
+        FUN_004039a0(&DAT_00715eb8, FUN_004037b0(commercial_managers[DAT_0069c994].field_14, kk + gg + 5, 0xb5, 0) + 2, 0xb5, 0);
+        FUN_004039a0((&PTR_s_Very_Low_0071cd88)[commercial_managers[DAT_0069c994].morale],
             hh + gg + 5, 0x83, 0);
         FUN_0049d850(0x1cc, 0x14a, 0x96, 0x16);
         FUN_0049d850(0x1f0, 0x137, 0x24, 0x16);

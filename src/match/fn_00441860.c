@@ -3,14 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
 
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern unsigned char DAT_0069d250;
 extern unsigned char DAT_0069df01;
-extern unsigned char DAT_006ac4f0;
-extern unsigned char DAT_006ad160;
-extern unsigned char DAT_006b3d40;
 extern int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern int DAT_006e8eec;
@@ -33,16 +30,16 @@ void FUN_00441860(void)
     local_8 = 0;
     switch(DAT_0069c998) {
     case 1:
-        _DAT_00697430 = (int)(char)(&DAT_006b3d40)[DAT_0069c99c * 0x4c];
+        _DAT_00697430 = (int)(char)designers[DAT_0069c99c].ability;
         break;
     case 2:
-        _DAT_00697430 = (int)(char)(&DAT_006ac4f0)[DAT_0069c99c * 0x4c];
+        _DAT_00697430 = (int)(char)engineers[DAT_0069c99c].ability;
         break;
     case 3:
-        _DAT_00697430 = (int)(char)(&DAT_006ad160)[DAT_0069c99c * 0x4c];
+        _DAT_00697430 = (int)(char)mechanics[DAT_0069c99c].ability;
         break;
     case 4:
-        _DAT_00697430 = (int)(char)(&DAT_0069d250)[DAT_0069c99c * 0x4e];
+        _DAT_00697430 = (int)(char)commercial_managers[DAT_0069c99c].ability;
         break;
     case 5:
         _DAT_00697430 = (int)(char)(&DAT_0069df01)[DAT_0069c99c * 0x20];

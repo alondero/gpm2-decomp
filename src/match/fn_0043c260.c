@@ -1,12 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043c260.
 
+#include "control.h"
 #include "team.h"
 
-extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern char DAT_0069eb3b;
-extern char DAT_006e574c;
 extern char DAT_006e8ef0;
 extern int DAT_00715090;
 extern char DAT_00716256;
@@ -42,10 +41,10 @@ void FUN_0043c260(void)
     default:
         f.old = DAT_0069c994;
         if ((int)(char)DAT_006e8ef0 == 10) {
-            f.value = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+            f.value = panel_controls[DAT_00715090].value;
         }
         else {
-            f.value = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+            f.value = page_controls[DAT_00717610].value;
         }
         DAT_0069c994 = f.value - 2;
         if (f.old != ((&DAT_0069c994)[0] + 0)) {

@@ -3,7 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
+#include "team.h"
 
+extern int unused_0;
+extern int unused_1;
 extern int unused_0;
 extern unsigned int DAT_0057b2e6;
 extern int DAT_0057b2ee;
@@ -87,18 +91,18 @@ void FUN_004569e0(void)
         break;
     default:
         if (DAT_006e8ef0 == '\n') {
-            s.local_10 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+            s.local_10 = panel_controls[DAT_00715090].value;
         }
         else {
-            s.local_10 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+            s.local_10 = page_controls[DAT_00717610].value;
         }
         if (*(int *)(&DAT_006b2250 + (DAT_0069c99c * 0x10 + s.local_10) * 6) >= 0) {
             s.local_8 = FUN_00456dc0(DAT_0069c994, DAT_0069c998, DAT_0069c99c, 0xffffffff, 2);
             if (DAT_006e8ef0 == '\n') {
-                s.local_14 = *(unsigned int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                s.local_14 = panel_controls[DAT_00715090].value;
             }
             else {
-                s.local_14 = *(unsigned int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                s.local_14 = page_controls[DAT_00717610].value;
             }
             if (s.local_14 != (s.local_8 + 0)) {
                 FUN_00456dc0(DAT_0069c994, DAT_0069c998, DAT_0069c99c, 0xffffffff, 1);
@@ -110,10 +114,10 @@ void FUN_004569e0(void)
                 }
                 FUN_00456520(s.local_c, 1);
                 if (DAT_006e8ef0 == '\n') {
-                    s.local_18 = *(unsigned int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                    s.local_18 = panel_controls[DAT_00715090].value;
                 }
                 else {
-                    s.local_18 = *(unsigned int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                    s.local_18 = page_controls[DAT_00717610].value;
                 }
                 FUN_00456dc0(DAT_0069c994, DAT_0069c998, DAT_0069c99c, s.local_18, 1);
                 FUN_00456520(DAT_00715090 - 3, 1);

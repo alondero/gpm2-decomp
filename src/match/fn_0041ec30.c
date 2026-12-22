@@ -5,27 +5,16 @@
 #define strcpy strcpy_hidden
 #include <windows.h>
 #undef strcpy
+#include "staff.h"
 #include "team.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069d240;
-extern char DAT_0069d241;
-extern char DAT_0069d250;
 extern char DAT_0069dc50;
 extern char DAT_0069e0f0;
-extern char DAT_006ac4e0;
-extern char DAT_006ac4e1;
-extern char DAT_006ac4f0;
 extern char DAT_006aceb0;
-extern char DAT_006ad150;
-extern char DAT_006ad151;
-extern char DAT_006ad160;
 extern char DAT_006b10e0;
 extern char DAT_006b30e0;
-extern char DAT_006b3d30;
-extern char DAT_006b3d31;
-extern char DAT_006b3d40;
 extern int DAT_006be744;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -98,42 +87,42 @@ void FUN_0041ec30(int param_1, int param_2)
         }
         switch(DAT_006e9328) {
         case 4:
-            frame.rowtext = &DAT_006b10e0 + (char)(&DAT_006b3d30)[frame.row * 0x4c] * 0x14;
+            frame.rowtext = &DAT_006b10e0 + (char)designers[frame.row].id * 0x14;
             frame.name = &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006b3d31)[frame.row * 0x4c]].name * 0x14;
-            frame.value = (int)(char)(&DAT_006b3d40)[frame.row * 0x4c];
-            if (((unsigned int)teams[(char)(&DAT_006b3d31)[frame.row * 0x4c]].control == 2) ||
-                ((&DAT_006b3d31)[frame.row * 0x4c] == '\r')) {
+                (unsigned int)teams[(char)designers[frame.row].team].name * 0x14;
+            frame.value = (int)(char)designers[frame.row].ability;
+            if (((unsigned int)teams[(char)designers[frame.row].team].control == 2) ||
+                ((char)designers[frame.row].team == '\r')) {
                 frame.name = frame.text;
             }
             break;
         case 5:
-            frame.rowtext = &DAT_006aceb0 + (char)(&DAT_006ac4e0)[frame.row * 0x4c] * 0x14;
+            frame.rowtext = &DAT_006aceb0 + (char)engineers[frame.row].id * 0x14;
             frame.name = &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006ac4e1)[frame.row * 0x4c]].name * 0x14;
-            frame.value = (int)(char)(&DAT_006ac4f0)[frame.row * 0x4c];
-            if (((unsigned int)teams[(char)(&DAT_006ac4e1)[frame.row * 0x4c]].control == 2) ||
-                ((&DAT_006ac4e1)[frame.row * 0x4c] == '\r')) {
+                (unsigned int)teams[(char)engineers[frame.row].team].name * 0x14;
+            frame.value = (int)(char)engineers[frame.row].ability;
+            if (((unsigned int)teams[(char)engineers[frame.row].team].control == 2) ||
+                ((char)engineers[frame.row].team == '\r')) {
                 frame.name = frame.text;
             }
             break;
         case 6:
-            frame.rowtext = &DAT_0069dc50 + (char)(&DAT_006ad150)[frame.row * 0x4c] * 0x14;
+            frame.rowtext = &DAT_0069dc50 + (char)mechanics[frame.row].id * 0x14;
             frame.name = &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_006ad151)[frame.row * 0x4c]].name * 0x14;
-            frame.value = (int)(char)(&DAT_006ad160)[frame.row * 0x4c];
-            if (((unsigned int)teams[(char)(&DAT_006ad151)[frame.row * 0x4c]].control == 2) ||
-                ((&DAT_006ad151)[frame.row * 0x4c] == '\r')) {
+                (unsigned int)teams[(char)mechanics[frame.row].team].name * 0x14;
+            frame.value = (int)(char)mechanics[frame.row].ability;
+            if (((unsigned int)teams[(char)mechanics[frame.row].team].control == 2) ||
+                ((char)mechanics[frame.row].team == '\r')) {
                 frame.name = frame.text;
             }
             break;
         case 7:
-            frame.rowtext = &DAT_006b30e0 + (char)(&DAT_0069d240)[frame.row * 0x4e] * 0x14;
+            frame.rowtext = &DAT_006b30e0 + (char)commercial_managers[frame.row].id * 0x14;
             frame.name = &DAT_0069e0f0 +
-                (unsigned int)teams[(char)(&DAT_0069d241)[frame.row * 0x4e]].name * 0x14;
-            frame.value = (int)(char)(&DAT_0069d250)[frame.row * 0x4e];
-            if (((unsigned int)teams[(char)(&DAT_0069d241)[frame.row * 0x4e]].control == 2) ||
-                ((&DAT_0069d241)[frame.row * 0x4e] == '\r')) {
+                (unsigned int)teams[(char)commercial_managers[frame.row].team].name * 0x14;
+            frame.value = (int)(char)commercial_managers[frame.row].ability;
+            if (((unsigned int)teams[(char)commercial_managers[frame.row].team].control == 2) ||
+                ((char)commercial_managers[frame.row].team == '\r')) {
                 frame.name = frame.text;
             }
             break;

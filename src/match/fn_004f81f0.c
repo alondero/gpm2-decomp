@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f81f0.
 
+#include "control.h"
+
 extern unsigned char DAT_0058abc0[];
 extern int DAT_006909fc;
 extern int DAT_00690a00;
@@ -24,7 +26,6 @@ extern int DAT_006f7380;
 extern int DAT_00713d40;
 extern int DAT_0071760c;
 extern int DAT_0071b33c;
-extern int DAT_00692f70;
 extern int DAT_00692f30;
 extern int DAT_00690a10;
 void memcpy(int, int, int);
@@ -52,7 +53,7 @@ void FUN_004f81f0(int param_1)
     DAT_00695f18 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x50);
     DAT_00690a08 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x54);
     DAT_00695ef0 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x58);
-    memcpy((int)&DAT_00692f70, (int)(DAT_0058abc0 + param_1 * 0x555a + 0x5c), 0x2f80);
+    memcpy((int)&page_controls[0], (int)(DAT_0058abc0 + param_1 * 0x555a + 0x5c), 0x2f80);
     memcpy((int)&DAT_00692f30, (int)(DAT_0058abc0 + param_1 * 0x555a + 0x2fdc), 0x32);
     memcpy((int)&DAT_00690a10, (int)(DAT_0058abc0 + param_1 * 0x555a + 0x300e), 0x251c);
     DAT_00692f6c = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x552a);

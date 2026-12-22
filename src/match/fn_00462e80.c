@@ -3,6 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
+#include "team.h"
 
 extern unsigned char DAT_00681188;
 extern unsigned char DAT_00681194;
@@ -13,7 +15,6 @@ extern unsigned int DAT_0069c99c;
 extern unsigned char DAT_0069f050;
 extern unsigned int DAT_006be744;
 extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e5738;
 extern unsigned int DAT_006f7348;
 extern unsigned int DAT_006f734c;
 extern unsigned int DAT_00715088;
@@ -69,7 +70,7 @@ void FUN_00462e80(void)
         DAT_00681188 = 0x13;
         DAT_00681194 = 9;
     }
-    if (DAT_006909da == '') {
+    if (DAT_006909da == 2) {
         LoadStringA(DAT_006f7348, 0x2431, &DAT_006dace0, 0xff);
         f.cache1 = (int)&DAT_006dace0;
         FUN_00405b30(f.cache1, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
@@ -91,7 +92,7 @@ void FUN_00462e80(void)
             ((unsigned int)DAT_00681188 + f.local_48 != 0x12)) && ((unsigned int)DAT_00681188 + f.local_48 != 0x10)) {
             FUN_00406630((unsigned int)DAT_00681188 + f.local_48, 0x10, f.local_4c * 0x12 + 0x32, DAT_006f734c - 0x20,
                 0x12);
-            *(unsigned int *)(&DAT_006e5738 + (DAT_00715088 - 1) * 0x40) = f.local_44[f.local_4c];
+            panel_controls[DAT_00715088 - 1].key = f.local_44[f.local_4c];
             f.local_4c = f.local_4c + 1;
         }
     }

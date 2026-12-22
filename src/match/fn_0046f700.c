@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046f700.
 
+#include "control.h"
+
 extern int DAT_006be730;
 extern int DAT_006be734;
-extern int DAT_006e5724;
-extern int DAT_006e5728;
 extern char DAT_006e575c;
 extern int DAT_00715090;
 extern int DAT_00717ca4;
@@ -27,8 +27,8 @@ void FUN_0046f700(int param_1, int param_2)
         }
     }
     DAT_00715090 = DAT_00717ca4;
-    DAT_006be730 = (&DAT_006e5724)[DAT_00717ca4 * 0x10] + 2;
-    DAT_006be734 = (&DAT_006e5728)[DAT_00717ca4 * 0x10] + 2;
+    DAT_006be730 = panel_controls[DAT_00717ca4].left + 2;
+    DAT_006be734 = panel_controls[DAT_00717ca4].top + 2;
     FUN_0046f430(DAT_00717ca4);
     DAT_006be730 = uVar1;
     DAT_006be734 = uVar2;

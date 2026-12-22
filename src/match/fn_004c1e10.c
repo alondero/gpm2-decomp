@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c1e10.
 
+#include "staff.h"
 #include "team.h"
 
 extern unsigned char DAT_0069cf0c;
 extern short DAT_0069eb24;
-extern char DAT_006b3d40[];
 struct block_8 { char bytes[8]; };
 extern int FUN_00441650();
 extern struct block_8 FUN_004c2d30();
@@ -226,7 +226,7 @@ void FUN_004c1e10(int param_1)
                 }
                 if (local_c_g == local_e4_i) {
                     local_1c = (local_e8_i >> 1 > local_e0_i >> 1 ? local_e8_i >> 1 : local_e0_i >> 1) + (local_e8_i >> 1 > local_ec ? local_e8_i >> 1 : local_ec) + (local_e0_i >> 1);
-                    switch (*(char *)(DAT_006b3d40 + FUN_00441650(param_1) * 0x4c)) {
+                    switch ((char)designers[FUN_00441650(param_1)].ability) {
                     case 0:
                     case 1:
                         local_1c = -3;

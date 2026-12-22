@@ -176,7 +176,7 @@ python tools/match_read.py tidy          # plain C types, indentation, unused de
 python tools/match.py check              # everything still exact
 ```
 
-Each pass writes a file only when the result is EXACT. `records` tests all uses in a file together, then halves the set until it has found the ones that change the code; those stay as byte offsets and are listed.
+Each pass writes a file only when the result is EXACT. `records` tests all uses in a file together, then splits the set until it has found the ones that change the code; those stay as byte offsets and are listed.
 
 **Why headers carry padding.** The compiler orders the operands of some sums by where their symbols sit in its memory. It allocates symbols in blocks, so a header moves every later symbol unless it fills a whole number of blocks (about 14.5 declarations). The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own.
 

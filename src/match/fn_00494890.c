@@ -8,7 +8,6 @@
 
 extern unsigned int DAT_0054dfb0;
 extern unsigned int DAT_0054e134;
-extern unsigned int DAT_00638ba8;
 extern char DAT_00645de0;
 extern unsigned char DAT_0066dc37;
 extern short DAT_006811a0;
@@ -73,14 +72,14 @@ int FUN_00494890(int param_1)
                     }
                 }
                 if (((&DAT_00645de0)[tt] == 0) && (tt < 0x26)) {
-                    if (*(short *)((0 + tt) * 0x606 + 0x1a + DAT_00638ba8) ==
+                    if (cars[tt].laps_since_pit ==
                         cars[param_1].laps_since_pit) {
                         if ((int)cars[tt].track_position <=
                             cars[param_1].track_position + 0x30) {
                             mm = 0;
                         }
                     }
-                    else if (*(short *)((0 + tt) * 0x606 + 0x1a + DAT_00638ba8) <
+                    else if (cars[tt].laps_since_pit <
                         cars[param_1].laps_since_pit) {
                         mm = 0;
                     }

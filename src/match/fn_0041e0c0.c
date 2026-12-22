@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041e0c0.
 
+#include "staff.h"
+
 extern char DAT_0069d25e[];
 extern char DAT_0069d268[];
 extern char DAT_006ac4fc[];
@@ -37,16 +39,16 @@ int FUN_0041e0c0(int param_1, int param_2)
     for (; local_8 < 5; local_8++) {
         switch (param_2) {
         case 4:
-            local_4_l += *(short *)(DAT_006b3d4c + local_c_g * 0x4c + local_8 * 2) * *(int *)(DAT_006b3d56 + local_c_g * 0x4c + local_8 * 4);
+            local_4_l += designers[local_c_g].assistants[local_8] * designers[local_c_g].assistant_salary[local_8];
             break;
         case 5:
-            local_4_l += *(short *)(DAT_006ac4fc + local_c_g * 0x4c + local_8 * 2) * *(int *)(DAT_006ac506 + local_c_g * 0x4c + local_8 * 4);
+            local_4_l += engineers[local_c_g].assistants[local_8] * engineers[local_c_g].assistant_salary[local_8];
             break;
         case 6:
-            local_4_l += ((int *)(DAT_006ad176 + local_c_g * 0x4c))[local_8] * *(short *)(DAT_006ad16c + local_c_g * 0x4c + local_8 * 2);
+            local_4_l += ((int *)(mechanics[local_c_g].assistant_salary))[local_8] * mechanics[local_c_g].assistants[local_8];
             break;
         case 7:
-            local_4_l += *(short *)(DAT_0069d25e + local_c_g * 0x4e + local_8 * 2) * *(int *)(DAT_0069d268 + local_c_g * 0x4e + local_8 * 4);
+            local_4_l += commercial_managers[local_c_g].assistants[local_8] * commercial_managers[local_c_g].assistant_salary[local_8];
             break;
         }
     }

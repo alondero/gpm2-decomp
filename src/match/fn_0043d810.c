@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043d810.
 
+#include "control.h"
 #include "team.h"
 
 extern int DAT_006e8eec;
@@ -11,7 +12,6 @@ extern int DAT_006f7348;
 extern char DAT_006dace0[];
 extern int DAT_0071508c;
 extern int DAT_00715088;
-extern int DAT_006e5738[];
 void FUN_00411d80(char *, int);
 void FUN_00405b30(int, int, int, int, int, int);
 void FUN_0043da90(void);
@@ -50,12 +50,12 @@ void FUN_0043d810(void)
     FUN_004066f0(1, f.x, f.y + 0x98, f.x + 0x130, f.y + 0xbe);
 
     FUN_004066f0(1, f.x, f.y, f.x + 0x130, f.y + 0x26);
-    DAT_006e5738[(DAT_00715088 - 1) * 16] = 0x4025;
+    panel_controls[DAT_00715088 - 1].key = 0x4025;
     FUN_004066f0(1, f.x, f.y + 0x26, f.x + 0x130, f.y + 0x4c);
-    DAT_006e5738[(DAT_00715088 - 1) * 16] = 0x4027;
+    panel_controls[DAT_00715088 - 1].key = 0x4027;
     FUN_004066f0(1, f.x, f.y + 0x4c, f.x + 0x130, f.y + 0x72);
-    DAT_006e5738[(DAT_00715088 - 1) * 16] = 0x4026;
+    panel_controls[DAT_00715088 - 1].key = 0x4026;
     FUN_004066f0(1, f.x, f.y + 0x72, f.x + 0x130, f.y + 0x98);
-    DAT_006e5738[(DAT_00715088 - 1) * 16] = 0x4028;
+    panel_controls[DAT_00715088 - 1].key = 0x4028;
     FUN_00406770(0);
 }

@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "car.h"
 #include "team.h"
 
@@ -19,8 +20,6 @@ extern char DAT_0067d9d0;
 extern short DAT_0067d9d2;
 extern short DAT_0067d9d4;
 extern short DAT_0067d9d6;
-extern char DAT_00692f9c;
-extern char DAT_00692fa8;
 extern int DAT_006dc704;
 extern short DAT_006dc7e0;
 extern int DAT_006e8ed0;
@@ -146,7 +145,7 @@ void FUN_0052bd30(void)
                 sprintf(f.local_10, &DAT_0071c5e0,
                     (unsigned int)cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40]);
                 FUN_0046f600(f.xpos, f.consty, f.xpos + 0x19, f.consty + 0x10, f.consty, 2, f.local_10, 0x580);
-                *(int *)(&DAT_00692f9c + (DAT_0071760c - 1) * 0x40) = f.local_44 * 5 + f.local_40 + 0x28;
+                page_controls[DAT_0071760c - 1].value = f.local_44 * 5 + f.local_40 + 0x28;
                 if ((FUN_0051ef20((int)*(short *)(&DAT_0067d9d0 + f.local_44 * 2)) == 0) ||
                     (cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40] == 0xff)) {
                     FUN_00450010(DAT_0071760c - 1);
@@ -161,7 +160,7 @@ void FUN_0052bd30(void)
             }
             for (f.local_40 = 0; f.local_40 < 4; f.local_40 = f.local_40 + 1) {
                 FUN_0044e800(f.local_44 * 5 + f.local_40 + 0x32, f.xpos, f.consty, 0x14, 0x10);
-                *(int *)(&DAT_00692fa8 + (DAT_0071760c - 1) * 0x40) = f.xpos + 0x14;
+                page_controls[DAT_0071760c - 1].field_38 = f.xpos + 0x14;
                 if ((FUN_0051ef20((int)*(short *)(&DAT_0067d9d0 + f.local_44 * 2)) == 0) ||
                     (cars[*(short *)(&DAT_0067d9d0 + f.local_44 * 2)].pit_lap[f.local_40] != 0xff)) {
                     FUN_00450010(DAT_0071760c - 1);

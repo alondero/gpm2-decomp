@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00423180.
 
+#include "staff.h"
 #include "team.h"
 
 extern int DAT_0069c998;
@@ -66,48 +67,48 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
     FUN_0041e2a0();
     switch (param_2) {
     case 4:
-        _f.local_8 = (int)(DAT_0069eb30 + param_1 * 0xe78 + param_3 + 0x785);
-        _f.local_10 = *(int *)(DAT_006b3d34 + param_3 * 0x4c);
-        _f.local_20 = *(unsigned char *)(DAT_006b3d3c + param_3 * 0x4c);
-        _f.local_1c = *(char *)(DAT_006b3d31 + param_3 * 0x4c);
-        _f.local_28 = *(int *)(DAT_006b3d44 + param_3 * 0x4c);
-        _f.local_14 = *(int *)(DAT_006b3d48 + param_3 * 0x4c);
-        _f.local_24 = *(short *)(DAT_006b3d42 + param_3 * 0x4c);
-        _f.local_4 = *(char *)(DAT_006b3d40 + param_3 * 0x4c);
-        _f.local_c = *(short *)(DAT_006b3d3e + param_3 * 0x4c);
+        _f.local_8 = (int)(&teams[param_1].staff_talks[0][param_3]);
+        _f.local_10 = designers[param_3].salary;
+        _f.local_20 = designers[param_3].contract_left;
+        _f.local_1c = (char)designers[param_3].team;
+        _f.local_28 = designers[param_3].race_bonus;
+        _f.local_14 = designers[param_3].championship_bonus;
+        _f.local_24 = designers[param_3].morale;
+        _f.local_4 = (char)designers[param_3].ability;
+        _f.local_c = designers[param_3].age;
         break;
     case 5:
-        _f.local_8 = (int)(DAT_0069eb30 + param_1 * 0xe78 + param_3 + 0x7c7);
-        _f.local_10 = *(int *)(DAT_006ac4e4 + param_3 * 0x4c);
-        _f.local_20 = *(unsigned char *)(DAT_006ac4ec + param_3 * 0x4c);
-        _f.local_1c = *(char *)(DAT_006ac4e1 + param_3 * 0x4c);
-        _f.local_28 = *(int *)(DAT_006ac4f4 + param_3 * 0x4c);
-        _f.local_14 = *(int *)(DAT_006ac4f8 + param_3 * 0x4c);
-        _f.local_24 = *(short *)(DAT_006ac4f2 + param_3 * 0x4c);
-        _f.local_4 = *(char *)(DAT_006ac4f0 + param_3 * 0x4c);
-        _f.local_c = *(short *)(DAT_006ac4ee + param_3 * 0x4c);
+        _f.local_8 = (int)(&teams[param_1].staff_talks[2][param_3]);
+        _f.local_10 = engineers[param_3].salary;
+        _f.local_20 = engineers[param_3].contract_left;
+        _f.local_1c = (char)engineers[param_3].team;
+        _f.local_28 = engineers[param_3].race_bonus;
+        _f.local_14 = engineers[param_3].championship_bonus;
+        _f.local_24 = engineers[param_3].morale;
+        _f.local_4 = (char)engineers[param_3].ability;
+        _f.local_c = engineers[param_3].age;
         break;
     case 6:
-        _f.local_8 = (int)(DAT_0069eb30 + param_1 * 0xe78 + param_3 + 0x7a6);
-        _f.local_10 = *(int *)(DAT_006ad154 + param_3 * 0x4c);
-        _f.local_20 = *(unsigned char *)(DAT_006ad15c + param_3 * 0x4c);
-        _f.local_1c = *(char *)(DAT_006ad151 + param_3 * 0x4c);
-        _f.local_28 = *(int *)(DAT_006ad164 + param_3 * 0x4c);
-        _f.local_14 = *(int *)(DAT_006ad168 + param_3 * 0x4c);
-        _f.local_24 = *(short *)(DAT_006ad162 + param_3 * 0x4c);
-        _f.local_4 = *(char *)(DAT_006ad160 + param_3 * 0x4c);
-        _f.local_c = *(short *)(DAT_006ad15e + param_3 * 0x4c);
+        _f.local_8 = (int)(&teams[param_1].staff_talks[1][param_3]);
+        _f.local_10 = mechanics[param_3].salary;
+        _f.local_20 = mechanics[param_3].contract_left;
+        _f.local_1c = (char)mechanics[param_3].team;
+        _f.local_28 = mechanics[param_3].race_bonus;
+        _f.local_14 = mechanics[param_3].championship_bonus;
+        _f.local_24 = mechanics[param_3].morale;
+        _f.local_4 = (char)mechanics[param_3].ability;
+        _f.local_c = mechanics[param_3].age;
         break;
     case 7:
-        _f.local_8 = (int)(DAT_0069eb30 + param_1 * 0xe78 + param_3 + 0x7e8);
-        _f.local_10 = *(int *)(DAT_0069d244 + param_3 * 0x4e);
-        _f.local_20 = *(unsigned char *)(DAT_0069d24c + param_3 * 0x4e);
-        _f.local_1c = *(char *)(DAT_0069d241 + param_3 * 0x4e);
-        _f.local_28 = *(int *)(DAT_0069d256 + param_3 * 0x4e);
-        _f.local_14 = *(int *)(DAT_0069d25a + param_3 * 0x4e);
-        _f.local_24 = *(short *)(DAT_0069d252 + param_3 * 0x4e);
-        _f.local_4 = *(char *)(DAT_0069d250 + param_3 * 0x4e);
-        _f.local_c = *(short *)(DAT_0069d24e + param_3 * 0x4e);
+        _f.local_8 = (int)(&teams[param_1].staff_talks[3][param_3]);
+        _f.local_10 = commercial_managers[param_3].salary;
+        _f.local_20 = commercial_managers[param_3].contract_left;
+        _f.local_1c = (char)commercial_managers[param_3].team;
+        _f.local_28 = commercial_managers[param_3].race_bonus;
+        _f.local_14 = commercial_managers[param_3].championship_bonus;
+        _f.local_24 = commercial_managers[param_3].morale;
+        _f.local_4 = (char)commercial_managers[param_3].ability;
+        _f.local_c = commercial_managers[param_3].age;
         break;
     }
     if (*(unsigned char *)(_f.local_8) >= 3) {

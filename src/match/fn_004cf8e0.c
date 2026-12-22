@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004cf8e0.
 
+#include "staff.h"
 #include "driver.h"
 #include "team.h"
 
@@ -9,10 +10,6 @@ extern char DAT_004cfe70[];
 extern unsigned char DAT_005ca094;
 extern char DAT_005ca180[];
 extern char DAT_005ca188[];
-extern char DAT_0069d24c[];
-extern char DAT_006ac4ec[];
-extern char DAT_006ad15c[];
-extern char DAT_006b3d3c[];
 extern char DAT_006dace0[];
 extern short DAT_006dc7e0;
 extern int DAT_006f7348;
@@ -39,22 +36,22 @@ void FUN_004cf8e0(void)
 
     switch (*(unsigned char *)(DAT_005ca180 + DAT_005ca094 * 0x2c)) {
     case 0xd:
-        if (*(unsigned char *)(DAT_006b3d3c + FUN_00441650(DAT_006dc7e0) * 0x4c) == 1 && teams[DAT_006dc7e0].contracts[0].person != 0x20) {
+        if (designers[FUN_00441650(DAT_006dc7e0)].contract_left == 1 && teams[DAT_006dc7e0].contracts[0].person != 0x20) {
             FUN_004cf3d0();
         }
         return;
     case 0xe:
-        if (*(unsigned char *)(DAT_006ac4ec + FUN_004416b0(DAT_006dc7e0) * 0x4c) == 1 && teams[DAT_006dc7e0].contracts[1].person != 0x20) {
+        if (engineers[FUN_004416b0(DAT_006dc7e0)].contract_left == 1 && teams[DAT_006dc7e0].contracts[1].person != 0x20) {
             FUN_004cf3d0();
         }
         return;
     case 0xf:
-        if (*(unsigned char *)(DAT_006ad15c + FUN_00441710(DAT_006dc7e0) * 0x4c) == 1 && teams[DAT_006dc7e0].contracts[2].person != 0x20) {
+        if (mechanics[FUN_00441710(DAT_006dc7e0)].contract_left == 1 && teams[DAT_006dc7e0].contracts[2].person != 0x20) {
             FUN_004cf3d0();
         }
         return;
     case 0x10:
-        if (*(unsigned char *)(DAT_0069d24c + FUN_00441770(DAT_006dc7e0) * 0x4e) == 1 && teams[DAT_006dc7e0].contracts[3].person != 0x20) {
+        if (commercial_managers[FUN_00441770(DAT_006dc7e0)].contract_left == 1 && teams[DAT_006dc7e0].contracts[3].person != 0x20) {
             FUN_004cf3d0();
         }
         return;

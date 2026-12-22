@@ -3,17 +3,16 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern char DAT_005c80e0;
 extern short DAT_00645d02;
-extern char DAT_00692f9c;
 extern unsigned int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern char DAT_006b3d28;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
-extern char DAT_006e574c;
 extern char DAT_006e8a00;
 extern char DAT_006e8ef0;
 extern int DAT_006e932c;
@@ -61,10 +60,10 @@ void FUN_004d75a0(void)
         break;
     default:
         if (DAT_006e8ef0 == '\n') {
-            f.local_10 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+            f.local_10 = panel_controls[DAT_00715090].value;
         }
         else {
-            f.local_10 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+            f.local_10 = page_controls[DAT_00717610].value;
         }
         if (f.local_10 >= 100) {
             FUN_00450ad0();

@@ -1,8 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c1580.
 
-extern unsigned char DAT_006ad160;
-extern unsigned char DAT_006ad16c;
+#include "staff.h"
 
 int FUN_004c1580(int param_1)
 {
@@ -13,9 +12,9 @@ int FUN_004c1580(int param_1)
     if ((param_1 < 0) || (param_1 >= 0x20)) {
         param_1 = 0;
     }
-    local_8 = (char)(&DAT_006ad160)[param_1 * 0x4c] * 0x32;
+    local_8 = (char)mechanics[param_1].ability * 0x32;
     for (; local_c < 5; local_c = local_c + 1) {
-        local_8 = local_8 + (int)*(short *)(&DAT_006ad16c + param_1 * 0x4c + local_c * 2) *
+        local_8 = local_8 + (int)mechanics[param_1].assistants[local_c] *
             (local_c + 1) * 0x14;
     }
     return local_8;

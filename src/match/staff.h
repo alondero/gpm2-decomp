@@ -60,4 +60,10 @@ extern struct chief engineers[33];
 extern struct chief mechanics[33];
 extern struct commercial_manager commercial_managers[33];
 
+/* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
+ * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */
+extern int staff_padding_0, staff_padding_1, staff_padding_2, staff_padding_3, staff_padding_4,
+    staff_padding_5, staff_padding_6, staff_padding_7, staff_padding_8, staff_padding_9,
+    staff_padding_10;
+
 #endif

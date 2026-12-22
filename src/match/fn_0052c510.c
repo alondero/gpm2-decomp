@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052c510.
 
+#include "control.h"
+
 extern int DAT_0058ac3c[];
 extern int DAT_0058ac40[];
-extern int DAT_00692f90[];
-extern int DAT_00692f94[];
 extern int DAT_00695f00;
 void FUN_00481250();
 int FUN_0044ff50();
@@ -25,10 +25,10 @@ void FUN_0052c510(int apply, unsigned int flags)
     }
     if (s.slot != -1) {
         s.pair = FUN_0052c4f0();
-        DAT_00692f90[s.slot * 16] = s.pair - 1;
-        DAT_00692f94[s.slot * 16] = s.pair;
-        DAT_0058ac3c[s.slot * 16] = DAT_00692f90[s.slot * 16];
-        DAT_0058ac40[s.slot * 16] = DAT_00692f94[s.slot * 16];
+        page_controls[s.slot].field_20 = s.pair - 1;
+        page_controls[s.slot].field_24 = s.pair;
+        DAT_0058ac3c[s.slot * 16] = page_controls[s.slot].field_20;
+        DAT_0058ac40[s.slot * 16] = page_controls[s.slot].field_24;
         if (apply != 0) {
             FUN_0044eb90(s.slot, flags < 1 ? 4 : 0);
         }

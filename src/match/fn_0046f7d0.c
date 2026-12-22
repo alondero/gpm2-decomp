@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046f7d0.
 
-extern char DAT_00692f74;
-extern char DAT_00692f78;
+#include "control.h"
+
 extern unsigned char DAT_00692fac;
 extern int DAT_006be730;
 extern int DAT_006be734;
@@ -28,8 +28,8 @@ void FUN_0046f7d0(int param_1, int param_2)
         }
     }
     DAT_00717610 = DAT_00717ca4;
-    DAT_006be730 = *(int *)(&DAT_00692f74 + DAT_00717ca4 * 0x40) + 2;
-    DAT_006be734 = *(int *)(&DAT_00692f78 + DAT_00717ca4 * 0x40) + 2;
+    DAT_006be730 = page_controls[DAT_00717ca4].left + 2;
+    DAT_006be734 = page_controls[DAT_00717ca4].top + 2;
     FUN_0046f490(DAT_00717ca4);
     DAT_006be730 = uVar1;
     DAT_006be734 = uVar2;

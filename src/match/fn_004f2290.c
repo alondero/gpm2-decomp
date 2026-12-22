@@ -5,9 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "team.h"
 
-extern unsigned char DAT_00692f9c;
 extern unsigned char DAT_0069c874;
 extern unsigned int DAT_0069c994;
 extern unsigned char DAT_006dace0;
@@ -73,7 +73,7 @@ void FUN_004f2290(void)
     FUN_00406de0(f.slot5, 0x15f, f.row + 0xc, 0, 0xdc);
     f.row = f.row + 0x18;
     for (f.loop = 0; f.loop < 5; f.loop = f.loop + 1) {
-        f.value = *(unsigned int *)(&DAT_00692f9c + (f.loop + 2) * 0x40);
+        f.value = page_controls[f.loop + 2].value;
         if (teams[DAT_0069c994].security_adviser == f.value) {
             DAT_006dd4f8 = 'd';
         }

@@ -1,10 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00448b50.
 
-extern char DAT_00692f74;
-extern char DAT_00692f78;
-extern char DAT_00692f7c;
-extern char DAT_00692f80;
+#include "control.h"
+
 extern char DAT_0069c8b0;
 extern int DAT_0069c8bc;
 extern unsigned char DAT_0069c8cd;
@@ -14,10 +12,6 @@ extern short DAT_0069c946;
 extern char DAT_0069c948;
 extern char DAT_0069c990;
 extern char DAT_006dfb10;
-extern int DAT_006e5724;
-extern int DAT_006e5728;
-extern int DAT_006e572c;
-extern char DAT_006e5730;
 extern char DAT_006e8ef0;
 extern int DAT_0071508c;
 extern int DAT_00715090;
@@ -43,20 +37,20 @@ void FUN_00448b50(int param_1, unsigned char param_2, unsigned int param_3)
     } frame;
 
     frame.loop = 0;
-    frame.x = *(int *)(&DAT_00692f74 + param_1 * 0x40);
-    frame.y = *(int *)(&DAT_00692f78 + param_1 * 0x40);
-    frame.width = *(int *)(&DAT_00692f7c + param_1 * 0x40) - frame.x;
+    frame.x = page_controls[param_1].left;
+    frame.y = page_controls[param_1].top;
+    frame.width = page_controls[param_1].right - frame.x;
     DAT_0069c8cd = 0;
     if (DAT_006e8ef0 == '\n') {
-        frame.x = (&DAT_006e5724)[param_1 * 0x10];
-        frame.y = (&DAT_006e5728)[param_1 * 0x10];
-        frame.width = (&DAT_006e572c)[param_1 * 0x10] - frame.x;
-        if (*(int *)(&DAT_006e5730 + param_1 * 0x40) - (&DAT_006e5728)[param_1 * 0x10] == 0x20) {
-            DAT_0069c8cd = '';
+        frame.x = panel_controls[param_1].left;
+        frame.y = panel_controls[param_1].top;
+        frame.width = panel_controls[param_1].right - frame.x;
+        if (panel_controls[param_1].bottom - panel_controls[param_1].top == 0x20) {
+            DAT_0069c8cd = 1;
         }
         FUN_00406e20(4);
     }
-    else if (*(int *)(&DAT_00692f80 + param_1 * 0x40) - *(int *)(&DAT_00692f78 + param_1 * 0x40) ==
+    else if (page_controls[param_1].bottom - page_controls[param_1].top ==
         0x20) {
         DAT_0069c8cd = 1;
     }

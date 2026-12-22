@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c99d0.
 
+#include "staff.h"
+
 extern char DAT_0069d25e[];
 extern char DAT_006ac4fc[];
 extern char DAT_006ad16c[];
@@ -98,13 +100,13 @@ void FUN_004c99d0(void)
             _f.local_c = _f.local_14 < 0xa ? _f.local_14 : 0xa;
             _f.local_50 = _f.local_58 < 0xa ? _f.local_58 : 0xa;
             _f.local_5c = FUN_00441650(_f.local_4c);
-            *(short *)(DAT_006b3d4c + _f.local_5c * 0x4c + _f.local_40 * 2) = _f.local_1c;
+            designers[_f.local_5c].assistants[_f.local_40] = _f.local_1c;
             _f.local_60 = FUN_004416b0(_f.local_4c);
             *(short *)(DAT_006ac4fc + _f.local_60 * 0x4c + (_f.local_40 + 0) * 2) = _f.local_4;
             _f.local_64 = FUN_00441710(_f.local_4c);
-            *(short *)(DAT_006ad16c + _f.local_64 * 0x4c + (_f.local_40 + 0) * 2) = _f.local_c;
+            mechanics[_f.local_64].assistants[_f.local_40] = _f.local_c;
             _f.local_68 = FUN_00441770(_f.local_4c);
-            *(short *)(DAT_0069d25e + _f.local_68 * 0x4e + _f.local_40 * 2) = _f.local_50;
+            commercial_managers[_f.local_68].assistants[_f.local_40] = _f.local_50;
             _f.local_8 -= _f.local_1c;
             _f.local_30 -= _f.local_4;
             _f.local_14 -= _f.local_c;

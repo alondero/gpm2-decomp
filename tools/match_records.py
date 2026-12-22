@@ -69,6 +69,7 @@ class Headers:
 
     def read(self, path):
         text = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(encoding="utf-8"), flags=re.S)
+        text = re.sub(r"\s+", " ", text)  # aligned columns make the patterns below backtrack
         for found in re.finditer(r"struct (\w+) \{(.*?)\};|extern ([^;]*?)(\*?)\s*(\w+)((?:\[\w*\])*);", text, re.S):
             if found[1]:
                 members, offset = [], 0

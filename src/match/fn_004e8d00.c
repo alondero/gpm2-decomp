@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e8d00.
 
+#include "control.h"
+
 extern short DAT_00645d02;
-extern unsigned char DAT_006e574c;
 extern char DAT_006e8ef0;
 extern int DAT_00715090;
-extern unsigned char DAT_00692f9c;
 extern unsigned int DAT_007153fc;
 extern int DAT_00717610;
 int FUN_00409dc0(char param_1);
@@ -42,10 +42,10 @@ void FUN_004e8d00(void)
         break;
     case 2:
         if (DAT_006e8ef0 == '\n') {
-            local_8 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+            local_8 = panel_controls[DAT_00715090].value;
         }
         else {
-            local_8 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+            local_8 = page_controls[DAT_00717610].value;
         }
         if (100 < local_8) {
             FUN_00450ad0();

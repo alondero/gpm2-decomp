@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00526d10.
 
+#include "control.h"
+
 extern int DAT_00715090;
 extern int DAT_00717610;
 extern short DAT_00646048;
@@ -8,8 +10,6 @@ extern short DAT_00645fe0;
 extern short DAT_00645fe2;
 extern short DAT_00645fe6[];
 extern signed char DAT_006e8ef0;
-extern int DAT_006e574c[];
-extern int DAT_00692f9c[];
 void FUN_00406e20();
 void FUN_00523390();
 int FUN_0044ff50();
@@ -42,9 +42,9 @@ void FUN_00526d10(void)
     } else {
         f.ii = DAT_00646048;
         if (DAT_006e8ef0 == 10) {
-            DAT_00646048 = (short)DAT_006e574c[DAT_00715090 * 16];
+            DAT_00646048 = (short)panel_controls[DAT_00715090].value;
         } else {
-            DAT_00646048 = (short)DAT_00692f9c[DAT_00717610 * 16];
+            DAT_00646048 = (short)page_controls[DAT_00717610].value;
         }
         if ((DAT_00646048 + 0) != f.ii) {
             FUN_00526b70(DAT_00646048, 1);

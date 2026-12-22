@@ -1,20 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00440b00.
 
+#include "staff.h"
+
 extern char DAT_00692f9c[];
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern char DAT_0069d240[];
 extern char DAT_0069dc50[];
 extern char DAT_0069def0[];
 extern char DAT_0069defd[];
 extern char DAT_0069e890[];
-extern char DAT_006ac4e0[];
 extern char DAT_006aceb0[];
-extern char DAT_006ad150[];
 extern char DAT_006b10e0[];
 extern char DAT_006b30e0[];
-extern char DAT_006b3d30[];
 extern char DAT_006b60d0[];
 extern int DAT_006be734;
 extern char DAT_006dd500[];
@@ -84,16 +82,16 @@ void FUN_00440b00(void)
             _f.local_10 = (DAT_00715090 - _f.local_8) / 2;
             switch (DAT_0069c998) {
             case 1:
-                _f.local_4 = (int)(DAT_006b3d30 + _f.local_10 * 0x4c + 0x10);
+                _f.local_4 = (int)(&designers[_f.local_10].ability);
                 break;
             case 2:
-                _f.local_4 = (int)(DAT_006ac4e0 + _f.local_10 * 0x4c + 0x10);
+                _f.local_4 = (int)(&engineers[_f.local_10].ability);
                 break;
             case 3:
-                _f.local_4 = (int)(DAT_006ad150 + _f.local_10 * 0x4c + 0x10);
+                _f.local_4 = (int)(&mechanics[_f.local_10].ability);
                 break;
             case 4:
-                _f.local_4 = (int)(DAT_0069d240 + _f.local_10 * 0x4e + 0x10);
+                _f.local_4 = (int)(&commercial_managers[_f.local_10].ability);
                 break;
             case 5:
                 _f.local_4 = (int)(DAT_0069def0 + (_f.local_10 << 5) + 0x11);
@@ -122,16 +120,16 @@ void FUN_00440b00(void)
             }
             switch (DAT_0069c998) {
             case 1:
-                strcpy((int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+                strcpy((int)(DAT_006b10e0 + (char)designers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
                 break;
             case 2:
-                strcpy((int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+                strcpy((int)(DAT_006aceb0 + (char)engineers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
                 break;
             case 3:
-                strcpy((int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + _f.local_10 * 0x4c) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+                strcpy((int)(DAT_0069dc50 + (char)mechanics[_f.local_10].id * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
                 break;
             case 4:
-                strcpy((int)(DAT_006b30e0 + *(char *)(DAT_0069d240 + _f.local_10 * 0x4e) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+                strcpy((int)(DAT_006b30e0 + (char)commercial_managers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
                 break;
             case 5:
                 strcpy((int)(DAT_0069e890 + *(char *)(DAT_0069def0 + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));

@@ -11,6 +11,7 @@
 #undef strcpy
 #undef strlen
 #undef strrchr
+#include "control.h"
 #include "team.h"
 
 extern int unused_0;
@@ -86,8 +87,8 @@ void FUN_00454f30(int param_1)
         }
         strcpy(f.text, (&PTR_s_Electrical_System_0071d330)[param_1]);
         FUN_004039a0(f.text,
-            (*(int *)(&DAT_00692f74 + f.row * 0x40) + 0x1e) - (FUN_00407d40((int)f.text, 0) >> 1),
-            *(int *)(&DAT_00692f78 + f.row * 0x40) - 0xe, 0);
+            (page_controls[f.row].left + 0x1e) - (FUN_00407d40((int)f.text, 0) >> 1),
+            page_controls[f.row].top - 0xe, 0);
         if (DAT_00645d02 != 6) {
             f.otherrank = FUN_00456dc0(DAT_0069c994, DAT_0069c998, param_1, 0, 2);
             sprintf(f.text, &DAT_00717808, FUN_0045b630(DAT_0069c994, DAT_0069c998, param_1, f.otherrank, (unsigned int *)&f.rank));
@@ -105,7 +106,7 @@ void FUN_00454f30(int param_1)
             ((DAT_006dc7e0 != DAT_0069c994 && (param_1 != 10)))) {
             f.savedcolor = (int)DAT_006dd4f8;
             f.zero = 0;
-            f.yrow = *(int *)(&DAT_00692f80 + f.row * 0x40);
+            f.yrow = page_controls[f.row].bottom;
             if (DAT_00645d02 == 6) {
                 f.rank = FUN_004c9950((int)DAT_006dc7e0, param_1);
                 f.otherrank = FUN_004c9950(DAT_0069c994, param_1);
@@ -136,21 +137,21 @@ void FUN_00454f30(int param_1)
             f.signwidth = FUN_00407d40((int)&f.sign, f.zero);
             DAT_006dd4f8 = 10;
             FUN_004039a0(&f.sign,
-                ((*(int *)(&DAT_00692f74 + f.row * 0x40) + 0x1e) - (f.signwidth + f.halfwidth + 2)) + 1,
+                ((page_controls[f.row].left + 0x1e) - (f.signwidth + f.halfwidth + 2)) + 1,
                 f.yrow, f.zero);
-            FUN_004039a0(&f.sign, *(int *)(&DAT_00692f74 + f.row * 0x40) + f.halfwidth + 0x21, f.yrow, f.zero);
+            FUN_004039a0(&f.sign, page_controls[f.row].left + f.halfwidth + 0x21, f.yrow, f.zero);
             DAT_006dd4f8 = 0xdc;
             FUN_004039a0(&f.sign,
-                (*(int *)(&DAT_00692f74 + f.row * 0x40) + 0x1e) - (f.signwidth + f.halfwidth + 2),
+                (page_controls[f.row].left + 0x1e) - (f.signwidth + f.halfwidth + 2),
                 f.yrow - 1, f.zero);
-            FUN_004039a0(&f.sign, *(int *)(&DAT_00692f74 + f.row * 0x40) + f.halfwidth + 0x20, f.yrow - 1, f.zero);
+            FUN_004039a0(&f.sign, page_controls[f.row].left + f.halfwidth + 0x20, f.yrow - 1, f.zero);
             DAT_006dd4f8 = (char)f.savedcolor;
         }
-        FUN_004039a0(f.text, (*(int *)(&DAT_00692f74 + f.row * 0x40) + 0x1e) - f.halfwidth,
-            *(int *)(&DAT_00692f80 + f.row * 0x40) - 1, 0);
+        FUN_004039a0(f.text, (page_controls[f.row].left + 0x1e) - f.halfwidth,
+            page_controls[f.row].bottom - 1, 0);
         if ((param_1 != 10) && (DAT_00645d02 != 6)) {
-            FUN_00476150(*(int *)(&DAT_00692f74 + f.row * 0x40) - 6,
-                *(int *)(&DAT_00692f80 + f.row * 0x40) + 0xe, 0x44, 8,
+            FUN_00476150(page_controls[f.row].left - 6,
+                page_controls[f.row].bottom + 0xe, 0x44, 8,
                 (int)((short (*)[3][0x48])&DAT_006b47ae)[DAT_0069c994][DAT_0069c998][param_1], 100, 4);
             FUN_0045b630(DAT_0069c994, DAT_0069c998, param_1, 0, (unsigned int *)&f.rank);
             for (f.scan2 = 0; (int)f.scan2 < 0x10; f.scan2 = f.scan2 + 1) {
@@ -159,8 +160,8 @@ void FUN_00454f30(int param_1)
             f.rank = f.scan2;
             f.rank = FUN_0045b510(DAT_0069c994, param_1, f.rank) / 10;
             f.rank = (f.rank < 9 ? f.rank : 9) > 0 ? (f.rank < 9 ? f.rank : 9) : 0;
-            FUN_004097f0(f.rank, *(int *)(&DAT_00692f74 + f.row * 0x40) - 7,
-                *(int *)(&DAT_00692f78 + f.row * 0x40), 5, 0x2c, DAT_006e8ed0 + 0xe2e0);
+            FUN_004097f0(f.rank, page_controls[f.row].left - 7,
+                page_controls[f.row].top, 5, 0x2c, DAT_006e8ed0 + 0xe2e0);
         }
     }
 }

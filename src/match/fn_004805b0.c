@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "control.h"
 #include "car.h"
 
 extern int DAT_0057b2e6;
@@ -27,7 +28,6 @@ extern short DAT_0066e508;
 extern char DAT_0067db2a;
 extern char DAT_0067db2b;
 extern int DAT_006909fc;
-extern char DAT_00692f9c;
 extern short DAT_0069eb24;
 extern unsigned char DAT_006adb1e;
 extern short DAT_006b4754;
@@ -151,7 +151,7 @@ void FUN_004805b0(void)
         }
         FUN_0046f600(frame.rowloop * 0x28 + 0x1a4, frame.x + 5, frame.rowloop * 0x28 + 0x1c1, frame.x + 0x19, 0, 2,
             frame.text, 0x580);
-        *(int *)(&DAT_00692f9c + (DAT_0071760c - 1) * 0x40) = frame.rowloop + 0x37;
+        page_controls[DAT_0071760c - 1].value = frame.rowloop + 0x37;
         if (((DAT_00645d00 == -1) ||
             (cars[DAT_00645d00].pit_lap[frame.rowloop] == 0xff)) ||
             (FUN_0051ef20((int)DAT_00645d00) == 0)) {

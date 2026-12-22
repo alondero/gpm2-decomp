@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
 #include "chassis.h"
 #include "team.h"
 
@@ -42,25 +43,25 @@ void FUN_005022e0(LPCSTR param_1)
             switch(f.local_10) {
             case 0:
                 for (f.local_14 = 0; f.local_14 < 5; f.local_14 = f.local_14 + 1) {
-                    *(unsigned short *)(&DAT_006b3d4c + f.local_14 * 2 + f.local_c * 0x4c) = (unsigned short)*f.local_18;
+                    designers[f.local_c].assistants[f.local_14] = (unsigned short)*f.local_18;
                     f.local_18 = f.local_18 + 1;
                 }
                 break;
             case 1:
                 for (f.local_14 = 0; f.local_14 < 5; f.local_14 = f.local_14 + 1) {
-                    *(unsigned short *)(&DAT_006ac4fc + f.local_14 * 2 + f.local_c * 0x4c) = (unsigned short)*f.local_18;
+                    engineers[f.local_c].assistants[f.local_14] = (unsigned short)*f.local_18;
                     f.local_18 = f.local_18 + 1;
                 }
                 break;
             case 2:
                 for (f.local_14 = 0; f.local_14 < 5; f.local_14 = f.local_14 + 1) {
-                    *(unsigned short *)(&DAT_006ad16c + f.local_14 * 2 + f.local_c * 0x4c) = (unsigned short)*f.local_18;
+                    mechanics[f.local_c].assistants[f.local_14] = (unsigned short)*f.local_18;
                     f.local_18 = f.local_18 + 1;
                 }
                 break;
             case 3:
                 for (f.local_14 = 0; f.local_14 < 5; f.local_14 = f.local_14 + 1) {
-                    *(unsigned short *)(&DAT_0069d25e + f.local_14 * 2 + f.local_c * 0x4e) = (unsigned short)*f.local_18;
+                    commercial_managers[f.local_c].assistants[f.local_14] = (unsigned short)*f.local_18;
                     f.local_18 = f.local_18 + 1;
                 }
                 break;

@@ -3,19 +3,16 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
 
 extern int DAT_0069c998;
-extern unsigned char DAT_0069d240;
 extern unsigned char DAT_0069dc50;
 extern unsigned char DAT_0069def0;
 extern unsigned char DAT_0069defd;
 extern unsigned char DAT_0069e890;
-extern unsigned char DAT_006ac4e0;
 extern unsigned char DAT_006aceb0;
-extern unsigned char DAT_006ad150;
 extern unsigned char DAT_006b10e0;
 extern unsigned char DAT_006b30e0;
-extern unsigned char DAT_006b3d30;
 extern unsigned char DAT_006b60d0;
 extern int DAT_006be744;
 extern unsigned char DAT_006dace0;
@@ -87,16 +84,16 @@ void FUN_00440210(int param_1)
         f.height = 0xf;
         switch(DAT_0069c998) {
         case 1:
-            f.first = &DAT_006b10e0 + (char)(&DAT_006b3d30)[f.row * 0x4c] * 0x14;
+            f.first = &DAT_006b10e0 + (char)designers[f.row].id * 0x14;
             break;
         case 2:
-            f.first = &DAT_006aceb0 + (char)(&DAT_006ac4e0)[f.row * 0x4c] * 0x14;
+            f.first = &DAT_006aceb0 + (char)engineers[f.row].id * 0x14;
             break;
         case 3:
-            f.first = &DAT_0069dc50 + (char)(&DAT_006ad150)[f.row * 0x4c] * 0x14;
+            f.first = &DAT_0069dc50 + (char)mechanics[f.row].id * 0x14;
             break;
         case 4:
-            f.first = &DAT_006b30e0 + (char)(&DAT_0069d240)[f.row * 0x4e] * 0x14;
+            f.first = &DAT_006b30e0 + (char)commercial_managers[f.row].id * 0x14;
             break;
         case 5:
             f.first = &DAT_0069e890 + (char)(&DAT_0069def0)[f.row * 0x20] * 0x14;

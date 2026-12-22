@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern unsigned int DAT_0057b2e6;
 extern unsigned int DAT_0057b2ee;
@@ -11,8 +12,6 @@ extern unsigned char DAT_00651b80;
 extern unsigned int DAT_0066d1a8;
 extern short DAT_0066d40a;
 extern unsigned short DAT_0066e508;
-extern unsigned char DAT_00692f74;
-extern unsigned char DAT_00692f78;
 extern unsigned char DAT_00692fac[];
 int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -41,11 +40,11 @@ LAB_0048242e:
         if (FUN_004f5890(3) != 0) {
             f.sprite = f.sprite - 1;
         }
-        FUN_004097f0(f.sprite, *(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-            *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c, &DAT_00651b80);
+        FUN_004097f0(f.sprite, page_controls[f.index].left,
+            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(*(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-                *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c);
+            FUN_0044d6a0(page_controls[f.index].left,
+                page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
 NEXT0:
@@ -55,11 +54,11 @@ NEXT0:
         if (FUN_004f5890(5) != 0) {
             f.sprite = f.sprite - 1;
         }
-        FUN_004097f0(f.sprite, *(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-            *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c, &DAT_00651b80);
+        FUN_004097f0(f.sprite, page_controls[f.index].left,
+            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(*(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-                *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c);
+            FUN_0044d6a0(page_controls[f.index].left,
+                page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
 NEXT1:
@@ -69,11 +68,11 @@ NEXT1:
         if (FUN_004f5890(6) != 0) {
             f.sprite = f.sprite - 1;
         }
-        FUN_004097f0(f.sprite, *(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-            *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c, &DAT_00651b80);
+        FUN_004097f0(f.sprite, page_controls[f.index].left,
+            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(*(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-                *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c);
+            FUN_0044d6a0(page_controls[f.index].left,
+                page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
 NEXT2:
@@ -83,11 +82,11 @@ NEXT2:
         if (FUN_004f5890(1) != 0) {
             f.sprite = f.sprite - 1;
         }
-        FUN_004097f0(f.sprite, *(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-            *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c, &DAT_00651b80);
+        FUN_004097f0(f.sprite, page_controls[f.index].left,
+            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(*(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-                *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c);
+            FUN_0044d6a0(page_controls[f.index].left,
+                page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
 NEXT3:
@@ -97,11 +96,11 @@ NEXT3:
         if ((DAT_0066e508 & 0x10) != 0) {
             f.sprite = f.sprite - 1;
         }
-        FUN_004097f0(f.sprite, *(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-            *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c, &DAT_00651b80);
+        FUN_004097f0(f.sprite, page_controls[f.index].left,
+            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(*(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-                *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c);
+            FUN_0044d6a0(page_controls[f.index].left,
+                page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
 NEXT4:
@@ -111,16 +110,16 @@ NEXT4:
     else {
         if (f.index != -1) {
             if ((DAT_0066e508 & 0x100) != 0) {
-                FUN_004097f0(0x25, *(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-                    *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c, &DAT_00651b80);
+                FUN_004097f0(0x25, page_controls[f.index].left,
+                    page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
             }
             else {
-                FUN_004097f0(0x24, *(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-                    *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c, &DAT_00651b80);
+                FUN_004097f0(0x24, page_controls[f.index].left,
+                    page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
             }
             if (param_2 != 0) {
-                FUN_0044d6a0(*(unsigned int *)(&DAT_00692f74 + f.index * 0x40),
-                    *(unsigned int *)(&DAT_00692f78 + f.index * 0x40), 0x1e, 0x1c);
+                FUN_0044d6a0(page_controls[f.index].left,
+                    page_controls[f.index].top, 0x1e, 0x1c);
             }
         }
     }

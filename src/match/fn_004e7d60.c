@@ -5,14 +5,13 @@
 #define memcpy memcpy_hidden
 #include <windows.h>
 #undef memcpy
+#include "control.h"
 
 extern char DAT_005b7980;
 extern char DAT_005b7a30;
 extern int DAT_005bb144;
 extern short DAT_00645d02;
-extern char DAT_00692f9c;
 extern int DAT_0069c994;
-extern char DAT_006e574c;
 extern char DAT_006e8ef0;
 extern int DAT_006e932c;
 extern int DAT_00715090;
@@ -38,10 +37,10 @@ void FUN_004e7d60(void)
     int local_c;
 
     if (DAT_006e8ef0 == '\n') {
-        local_c = *(unsigned int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+        local_c = panel_controls[DAT_00715090].value;
     }
     else {
-        local_c = *(unsigned int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+        local_c = page_controls[DAT_00717610].value;
     }
     switch(local_c) {
     case 1:

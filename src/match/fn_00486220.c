@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00486220.
 
+#include "staff.h"
 #include "car.h"
 #include "team.h"
 
@@ -39,7 +40,6 @@ extern short DAT_0066d26a;
 extern char DAT_0066d3e0[];
 extern unsigned char DAT_0066dc37;
 extern unsigned short DAT_0066e508;
-extern char DAT_006ad160[];
 extern short DAT_006dc7e0;
 extern int DAT_0071877c;
 extern int DAT_00718780;
@@ -214,7 +214,7 @@ void FUN_00486220(void)
             if (_f.local_8 < 0 || _f.local_8 >= 0x20) {
                 _f.local_8 = 0;
             }
-            _f.local_c = *(char *)(DAT_006ad160 + _f.local_8 * 0x4c) * 0x32;
+            _f.local_c = (char)mechanics[_f.local_8].ability * 0x32;
             for (_f.local_50 = 1; _f.local_50 < 6; _f.local_50++) {
                 _f.local_c += *(short *)(DAT_006515ee + _f.local_4c * 0x62 + _f.local_50 * 2) * (_f.local_50 + 1) * 0x14;
             }

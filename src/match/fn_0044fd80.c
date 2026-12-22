@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044fd80.
 
+#include "control.h"
+
 extern char DAT_00692f74;
 extern char DAT_00692f78;
 extern char DAT_00692f7c;
@@ -15,10 +17,10 @@ int FUN_0044fd80(int param_1)
 
     for (index = param_1; index < DAT_0071760c; index = index + 1) {
         if (((((&DAT_00692fac)[index * 0x40] & 1) == 1) == 0)) {
-            if (FUN_00403630(*(int *)(&DAT_00692f74 + index * 0x40),
-                *(int *)(&DAT_00692f78 + index * 0x40),
-                *(int *)(&DAT_00692f7c + index * 0x40),
-                *(int *)(&DAT_00692f80 + index * 0x40)) == 1) {
+            if (FUN_00403630(page_controls[index].left,
+                page_controls[index].top,
+                page_controls[index].right,
+                page_controls[index].bottom) == 1) {
                 return index;
             }
         }

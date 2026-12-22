@@ -236,7 +236,7 @@ def shifted(text, count):
     return re.sub(r"(?m)^(?=[a-z_][^\n]*;$)", lambda found: lines, text, count=1)
 
 
-SHIFTS = (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 40)
+SHIFTS = (1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 17, 20)
 
 
 def tidy_proposals(text):
@@ -356,7 +356,8 @@ def rewrite_records(paths, session, tables=None, log=print):
                 entry["chosen"].update(chosen)
             elif len(chosen) > 1:
                 items = sorted(chosen.items())
-                waiting += [(path, dict(items[:len(items) // 2])), (path, dict(items[len(items) // 2:]))]
+                step = -(-len(items) // 4)
+                waiting += [(path, dict(items[at:at + step])) for at in range(0, len(items), step)]
             else:
                 (index, version), = chosen.items()
                 if version + 1 < len(entry["groups"][index][2]):
@@ -439,10 +440,14 @@ def run_pass(name, paths, session, log=print):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("action", choices=sorted(PASSES) + ["padding", "records"])
-    parser.add_argument("addresses", nargs="*", help="functions to rewrite (default: every exact file)")
+    parser.add_argument("addresses", nargs="*", help="functions to rewrite, or headers to pad (default: all)")
     parser.add_argument("--show", action="store_true", help="print the boldest proposal instead of writing")
     parser.add_argument("--sample", type=int, default=1, help="only every N-th file")
     arguments = parser.parse_args(argv)
+    if arguments.action == "padding":
+        for header in arguments.addresses or sorted(path.name for path in match.SRC.glob("*.h")):
+            neutral_padding(match.Session(), header)
+        return 0
     if arguments.addresses:
         paths = [match.find_source(int(address, 16)) for address in arguments.addresses]
     else:
@@ -452,10 +457,7 @@ def main(argv=None):
             texts = PASSES[arguments.action](path.read_text(encoding="utf-8"))
             print(texts[0] if texts else "%s: nothing to change" % path.name)
         return 0
-    if arguments.action == "padding":
-        for header in sorted(match.SRC.glob("*.h")):
-            neutral_padding(match.Session(), header.name)
-    elif arguments.action == "records":
+    if arguments.action == "records":
         records_pass(paths, match.Session())
     else:
         run_pass(arguments.action, paths, match.Session())

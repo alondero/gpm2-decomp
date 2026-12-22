@@ -7,24 +7,21 @@
 #include <windows.h>
 #undef strcpy
 #undef strncmp
+#include "staff.h"
 #include "driver.h"
 #include "team.h"
 
 extern unsigned char DAT_0061b270;
 extern unsigned char DAT_0069ced0;
-extern unsigned char DAT_0069d240;
 extern unsigned char DAT_0069dc50;
 extern unsigned char DAT_0069e0f0;
 extern unsigned char DAT_0069e890;
 extern unsigned char DAT_0069def0;
-extern unsigned char DAT_006ac4e0;
 extern unsigned char DAT_006aceb0;
-extern unsigned char DAT_006ad150;
 extern unsigned char DAT_006b10e0;
 extern unsigned char DAT_006b1620;
 extern unsigned char DAT_006b30e0;
 extern unsigned char DAT_006b37d0;
-extern unsigned char DAT_006b3d30;
 extern unsigned char DAT_006b60d0;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006e8a00;
@@ -155,29 +152,29 @@ unsigned int FUN_004adb60(HFILE param_1)
             frame.total = frame.total + 1;
         }
         for (frame.loop[0] = 0; frame.loop[0] < 0x20; frame.loop[0]++) {
-            _lread(param_1, &DAT_006b3d30 + frame.loop[0] * 0x4c + 0x10, 1);
+            _lread(param_1, &designers[frame.loop[0]].ability, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006b3d30 + frame.loop[0] * 0x4c + 1, 1);
+            _lread(param_1, &designers[frame.loop[0]].team, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006b3d30 + frame.loop[0] * 0x4c, 1);
+            _lread(param_1, &designers[frame.loop[0]], 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006ac4e0 + frame.loop[0] * 0x4c + 0x10, 1);
+            _lread(param_1, &engineers[frame.loop[0]].ability, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006ac4e0 + frame.loop[0] * 0x4c + 1, 1);
+            _lread(param_1, &engineers[frame.loop[0]].team, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006ac4e0 + frame.loop[0] * 0x4c, 1);
+            _lread(param_1, &engineers[frame.loop[0]], 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006ad150 + frame.loop[0] * 0x4c + 0x10, 1);
+            _lread(param_1, &mechanics[frame.loop[0]].ability, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006ad150 + frame.loop[0] * 0x4c + 1, 1);
+            _lread(param_1, &mechanics[frame.loop[0]].team, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_006ad150 + frame.loop[0] * 0x4c, 1);
+            _lread(param_1, &mechanics[frame.loop[0]], 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069d240 + frame.loop[0] * 0x4e + 0x10, 1);
+            _lread(param_1, &commercial_managers[frame.loop[0]].ability, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069d240 + frame.loop[0] * 0x4e + 1, 1);
+            _lread(param_1, &commercial_managers[frame.loop[0]].team, 1);
             frame.total = frame.total + 1;
-            _lread(param_1, &DAT_0069d240 + frame.loop[0] * 0x4e, 1);
+            _lread(param_1, &commercial_managers[frame.loop[0]], 1);
             frame.total = frame.total + 1;
         }
     }

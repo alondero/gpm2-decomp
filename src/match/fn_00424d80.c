@@ -7,19 +7,16 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "staff.h"
 #include "team.h"
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern unsigned char DAT_0069d240;
 extern char DAT_0069dc50;
 extern char DAT_0069e0f0;
-extern unsigned char DAT_006ac4e0;
 extern char DAT_006aceb0;
-extern unsigned char DAT_006ad150;
 extern char DAT_006b10e0;
 extern char DAT_006b30e0;
-extern unsigned char DAT_006b3d30;
 extern int DAT_006b742c;
 extern int DAT_006ba6e4;
 extern unsigned char DAT_006dace0;
@@ -75,16 +72,16 @@ void FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3)
     DAT_006dd4f8 = 0xb;
     switch(DAT_006e9328) {
     case 4:
-        fr.local_d8 = &DAT_006b10e0 + (char)(&DAT_006b3d30)[DAT_0069c994 * 0x4c] * 0x14;
+        fr.local_d8 = &DAT_006b10e0 + (char)designers[DAT_0069c994].id * 0x14;
         break;
     case 5:
-        fr.local_d8 = &DAT_006aceb0 + (char)(&DAT_006ac4e0)[DAT_0069c994 * 0x4c] * 0x14;
+        fr.local_d8 = &DAT_006aceb0 + (char)engineers[DAT_0069c994].id * 0x14;
         break;
     case 6:
-        fr.local_d8 = &DAT_0069dc50 + (char)(&DAT_006ad150)[DAT_0069c994 * 0x4c] * 0x14;
+        fr.local_d8 = &DAT_0069dc50 + (char)mechanics[DAT_0069c994].id * 0x14;
         break;
     case 7:
-        fr.local_d8 = &DAT_006b30e0 + (char)(&DAT_0069d240)[DAT_0069c994 * 0x4e] * 0x14;
+        fr.local_d8 = &DAT_006b30e0 + (char)commercial_managers[DAT_0069c994].id * 0x14;
         break;
     }
     fr.local_d8 = (unsigned char *)FUN_00520450((int)fr.local_d8);

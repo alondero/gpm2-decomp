@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00440140.
 
+#include "control.h"
 #include "driver.h"
 
 extern unsigned char DAT_0069c950;
 extern unsigned int DAT_0069c998;
 extern unsigned char DAT_006adb2b;
-extern unsigned char DAT_006e5720;
 extern unsigned int DAT_006e5724;
 extern unsigned int DAT_006e5728;
 extern unsigned char DAT_006e8ef0;
@@ -24,7 +24,7 @@ void FUN_00440140(char param_1, unsigned char param_2)
         else if (param_2 == 0xe) {
             drivers[DAT_0069c998].country = param_1;
         }
-        memcpy(&DAT_006e5720, &DAT_0069c950, 0x40);
+        memcpy(&panel_controls[0], &DAT_0069c950, 0x40);
         DAT_006e8ef0 = 10;
         FUN_00448940(0, (int)param_1);
         FUN_0044d6a0(DAT_006e5724, DAT_006e5728, 0xa0, 0x20);

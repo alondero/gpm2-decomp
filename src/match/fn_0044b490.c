@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044b490.
 
+#include "control.h"
+
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_006e5740;
-extern unsigned char DAT_006e5744;
 extern unsigned int _DAT_006e5738;
 extern unsigned int _DAT_006e5744;
 extern unsigned int _DAT_006e5778;
@@ -38,7 +38,7 @@ void FUN_0044b490(int param_1)
         FUN_00450270(2, 0);
     }
     for (local_8 = 0; local_8 < 3; local_8 = local_8 + 1) {
-        *(int *)(&DAT_006e5740 + local_8 * 0x40) = *(int *)(&DAT_006e5744 + local_8 * 0x40) - 1;
+        panel_controls[local_8].field_20 = panel_controls[local_8].field_24 - 1;
     }
     if (param_1 != 0) {
         for (local_8 = 0; local_8 < 3; local_8 = local_8 + 1) {

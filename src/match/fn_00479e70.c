@@ -3,15 +3,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "team.h"
 
 extern int DAT_0067dc3c;
-extern char DAT_00692f9c;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
-extern char DAT_006e574c;
 extern char DAT_006e8a00;
 extern char DAT_006e8ef0;
 extern int DAT_006e932c;
@@ -52,10 +51,10 @@ void FUN_00479e70(void)
             break;
         default:
             if (DAT_006e8ef0 == '\n') {
-                frame.local_8 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                frame.local_8 = panel_controls[DAT_00715090].value;
             }
             else {
-                frame.local_8 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                frame.local_8 = page_controls[DAT_00717610].value;
             }
             if (frame.local_8 >= 100) {
                 FUN_004d77a0();
@@ -64,10 +63,10 @@ void FUN_00479e70(void)
             }
             {
                 if (DAT_006e8ef0 == '\n') {
-                    frame.local_c = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                    frame.local_c = panel_controls[DAT_00715090].value;
                 }
                 else {
-                    frame.local_c = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                    frame.local_c = page_controls[DAT_00717610].value;
                 }
                 DAT_0069c99c = frame.local_c - 0x14;
                 if (teams[DAT_006dc7e0].sponsor[DAT_0069c99c] != 0xff) {

@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00517190.
 
+#include "control.h"
+
 extern unsigned char DAT_0054df40;
 extern unsigned int DAT_0058abe0;
 extern unsigned int DAT_0061b250;
@@ -11,7 +13,6 @@ extern short DAT_0066d40a;
 extern unsigned char DAT_0066dea0;
 extern unsigned short DAT_0066e508;
 extern unsigned int DAT_00695f00;
-extern unsigned char DAT_006e5738;
 extern unsigned int DAT_006e932c;
 extern unsigned int DAT_00715088;
 extern unsigned int DAT_0071508c;
@@ -56,9 +57,9 @@ void FUN_00517190(void)
     FUN_00405b30(&DAT_0071bfc8, 0, 0, 1, (void *)FUN_00517fd0, (void *)FUN_00518200);
     DAT_0071508c = DAT_0071508c | 0x20;
     FUN_00406630(0, 0, 0, 0x280, 0x1cc);
-    *(unsigned int *)(&DAT_006e5738 + (DAT_00715088 - 1) * 0x40) = 0x400d;
+    panel_controls[DAT_00715088 - 1].key = 0x400d;
     FUN_00406630(0, 0, 0, 0x280, 0x1cc);
-    *(unsigned int *)(&DAT_006e5738 + (DAT_00715088 - 1) * 0x40) = 0x4020;
+    panel_controls[DAT_00715088 - 1].key = 0x4020;
     FUN_004f7d80(0, DAT_006e932c);
     FUN_00406770(0);
     f.dispatch = DAT_006510d0;

@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004860d0.
 
-extern char DAT_00692f9c;
+#include "control.h"
+
 extern int DAT_0069c994;
 extern short DAT_006dc7e0;
 extern int DAT_00717610;
@@ -15,7 +16,7 @@ void FUN_004860d0(void)
 {
     FUN_00411d80(s_dumgame_pcx_00718890, 0x104);
     DAT_0069c994 = (int)(short)DAT_006dc7e0;
-    switch(*(int *)(&DAT_00692f9c + DAT_00717610 * 0x40)) {
+    switch(page_controls[DAT_00717610].value) {
     case 0x20:
         FUN_00453c40();
         break;

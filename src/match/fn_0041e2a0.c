@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
 #include "team.h"
 
 extern char DAT_0069d241;
@@ -59,65 +60,65 @@ void FUN_0041e2a0(void)
             switch(DAT_006e9328) {
             case 4:
                 if (f.outer < 5) {
-                    f.value = *(int *)(&DAT_006b3d56 + f.outer * 4 + f.inner * 0x4c);
-                    f.value2 = (int)*(short *)(&DAT_006b3d4c + f.outer * 2 + f.inner * 0x4c);
+                    f.value = designers[f.inner].assistant_salary[f.outer];
+                    f.value2 = (int)designers[f.inner].assistants[f.outer];
                 }
                 else if (f.outer == 5) {
-                    f.value = *(int *)(&DAT_006b3d34 + f.inner * 0x4c);
-                    f.value2 = *(int *)(&DAT_006b3d44 + f.inner * 0x4c);
+                    f.value = designers[f.inner].salary;
+                    f.value2 = designers[f.inner].race_bonus;
                 }
                 else {
-                    f.value = *(int *)(&DAT_006b3d38 + f.inner * 0x4c);
-                    f.value2 = *(int *)(&DAT_006b3d48 + f.inner * 0x4c);
+                    f.value = designers[f.inner].contract_length;
+                    f.value2 = designers[f.inner].championship_bonus;
                 }
                 break;
             case 5:
                 if (f.outer < 5) {
-                    f.value = *(int *)(&DAT_006ac506 + f.outer * 4 + f.inner * 0x4c);
-                    f.value2 = (int)*(short *)(&DAT_006ac4fc + f.outer * 2 + f.inner * 0x4c);
+                    f.value = engineers[f.inner].assistant_salary[f.outer];
+                    f.value2 = (int)engineers[f.inner].assistants[f.outer];
                 }
                 else if (f.outer == 5) {
-                    f.value = *(int *)(&DAT_006ac4e4 + f.inner * 0x4c);
-                    f.value2 = *(int *)(&DAT_006ac4f4 + f.inner * 0x4c);
+                    f.value = engineers[f.inner].salary;
+                    f.value2 = engineers[f.inner].race_bonus;
                 }
                 else {
-                    f.value = *(int *)(&DAT_006ac4e8 + f.inner * 0x4c);
-                    f.value2 = *(int *)(&DAT_006ac4f8 + f.inner * 0x4c);
+                    f.value = engineers[f.inner].contract_length;
+                    f.value2 = engineers[f.inner].championship_bonus;
                 }
                 break;
             case 6:
                 if (f.outer < 5) {
-                    f.value = *(int *)(&DAT_006ad176 + f.outer * 4 + f.inner * 0x4c);
-                    f.value2 = (int)*(short *)(&DAT_006ad16c + f.outer * 2 + f.inner * 0x4c);
+                    f.value = mechanics[f.inner].assistant_salary[f.outer];
+                    f.value2 = (int)mechanics[f.inner].assistants[f.outer];
                 }
                 else if (f.outer == 5) {
-                    f.value = *(int *)(&DAT_006ad154 + f.inner * 0x4c);
-                    f.value2 = *(int *)(&DAT_006ad164 + f.inner * 0x4c);
+                    f.value = mechanics[f.inner].salary;
+                    f.value2 = mechanics[f.inner].race_bonus;
                 }
                 else {
-                    f.value = *(int *)(&DAT_006ad158 + f.inner * 0x4c);
-                    f.value2 = *(int *)(&DAT_006ad168 + f.inner * 0x4c);
+                    f.value = mechanics[f.inner].contract_length;
+                    f.value2 = mechanics[f.inner].championship_bonus;
                 }
                 break;
             case 7:
-                f.tyre = (int)(char)(&DAT_0069d241)[f.inner * 0x4e];
+                f.tyre = (int)(char)commercial_managers[f.inner].team;
                 if (f.outer < 5) {
-                    f.value = *(int *)(&DAT_0069d268 + f.outer * 4 + f.inner * 0x4e);
-                    f.value2 = (int)*(short *)(&DAT_0069d25e + f.outer * 2 + f.inner * 0x4e);
+                    f.value = commercial_managers[f.inner].assistant_salary[f.outer];
+                    f.value2 = (int)commercial_managers[f.inner].assistants[f.outer];
                 }
                 else if ((f.outer == 5) && (f.tyre < 0xd)) {
-                    f.value = *(int *)(&DAT_0069d244 + f.inner * 0x4e);
-                    *(unsigned int *)(&DAT_0069d256 + f.inner * 0x4e) =
-                        ((unsigned int)(unsigned char)(&DAT_0069d254)[f.inner * 0x4e] *
+                    f.value = commercial_managers[f.inner].salary;
+                    commercial_managers[f.inner].race_bonus =
+                        ((unsigned int)commercial_managers[f.inner].field_14 *
                         teams[f.tyre].sponsor_income) / 100;
-                    f.value2 = *(int *)(&DAT_0069d256 + f.inner * 0x4e);
+                    f.value2 = commercial_managers[f.inner].race_bonus;
                 }
                 else if (f.tyre < 0xd) {
-                    f.value = *(int *)(&DAT_0069d248 + f.inner * 0x4e);
-                    *(unsigned int *)(&DAT_0069d25a + f.inner * 0x4e) =
-                        ((unsigned int)(unsigned char)(&DAT_0069d254)[f.inner * 0x4e] *
+                    f.value = commercial_managers[f.inner].contract_length;
+                    commercial_managers[f.inner].championship_bonus =
+                        ((unsigned int)commercial_managers[f.inner].field_14 *
                         teams[f.tyre].sponsor_income) / 100;
-                    f.value2 = *(int *)(&DAT_0069d25a + f.inner * 0x4e);
+                    f.value2 = commercial_managers[f.inner].championship_bonus;
                 }
             default:
                 break;

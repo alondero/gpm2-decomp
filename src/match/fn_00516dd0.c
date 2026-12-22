@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00516dd0.
 
+#include "staff.h"
+
 extern int DAT_0069c994;
-extern char DAT_006ad160[];
 extern char DAT_006dace0[];
 extern char DAT_006dd4f8;
 extern int DAT_006f7348;
@@ -31,7 +32,7 @@ void FUN_00516dd0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = *(char *)(DAT_006ad160 + FUN_00441710(DAT_0069c994) * 0x4c) >> 1;
+    _f.local_4 = (char)mechanics[FUN_00441710(DAT_0069c994)].ability >> 1;
     DAT_006dd4f8 = 0xb;
     LoadStringA(DAT_006f7348, 0x1cb9, (int)DAT_006dace0, 0xff);
     _f.local_70 = (int)DAT_006dace0;

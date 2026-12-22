@@ -615,7 +615,7 @@ void FUN_00465ab0(void)
                         if (FUN_004ce400(DAT_0069c994, DAT_0069c998, _f.local_7fc) != 0) {
                             FUN_0045b630(DAT_0069c994, DAT_0069c998, _f.local_7fc, 0, (int)&_f.local_55c);
                             for (_f.local_7f4 = 0xf; _f.local_7f4 >= 0; _f.local_7f4--) {
-                                if (((unsigned char (*)[16])(DAT_0069f16c + DAT_006dc7e0 * 0xe78 + _f.local_7f4))[_f.local_7fc][0] < *(unsigned char *)(DAT_00715f80 + _f.local_7fc) && ((short (*)[3])DAT_006b2254)[(_f.local_7fc << 4) + _f.local_7f4][0] < *(short *)(DAT_006b2254 + ((_f.local_7fc << 4) + _f.local_55c) * 6)) {
+                                if (((unsigned char (*)[16])(&teams[DAT_006dc7e0].part_owned[0][_f.local_7f4]))[_f.local_7fc][0] < *(unsigned char *)(DAT_00715f80 + _f.local_7fc) && ((short (*)[3])DAT_006b2254)[(_f.local_7fc << 4) + _f.local_7f4][0] < *(short *)(DAT_006b2254 + ((_f.local_7fc << 4) + _f.local_55c) * 6)) {
                                     _f.local_8c8 = _f.local_c;
                                     _f.local_c++;
                                     strcpy((int)(&((char *)&_f)[_f.local_8c8 * 0x64 + 0x3a0]), *(int *)(DAT_0071d330 + _f.local_7fc * 4));

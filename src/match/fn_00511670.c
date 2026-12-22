@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00511670.
 
+#include "staff.h"
+
 extern signed char DAT_006ad151[];
 int FUN_00441710();
 int FUN_00511610();
@@ -22,9 +24,9 @@ void FUN_00511670(int unused, char *out)
 
     for (ii = 0; ii < 0xd; ii++) {
         index = FUN_00441710(ii);
-        entries[ii].value = DAT_006ad151[index * 76];
-        entries[ii].score = ((*(short *)(DAT_006ad151 + index * 76 + 0x21) + 0) * 1) * 5 +
-            (*(short *)(DAT_006ad151 + index * 76 + 0x1f) * 1) * 2 +
+        entries[ii].value = mechanics[index].team;
+        entries[ii].score = ((mechanics[index].assistants[3] + 0) * 1) * 5 +
+            (mechanics[index].assistants[2] * 1) * 2 +
             DAT_006ad151[index * 76 + 0xf] * 5 +
             *(short *)(DAT_006ad151 + index * 76 + 0x23) * 10 +
             *(short *)(DAT_006ad151 + index * 76 + 0x1d);

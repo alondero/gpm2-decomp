@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004254e0.
 
+#include "staff.h"
+
 extern char DAT_0069d241[];
 extern char DAT_0069d25e[];
 extern char DAT_0069d27c[];
@@ -45,7 +47,7 @@ int FUN_004254e0(int param_1, int param_2)
             }
             break;
         case 7:
-            if (*(short *)(DAT_0069d25e + local_4_l * 0x4e + local_c_g * 2) > 0) {
+            if (commercial_managers[local_4_l].assistants[local_c_g] > 0) {
                 local_8 = local_c_g;
                 local_c_g = -1;
             }
@@ -56,44 +58,44 @@ int FUN_004254e0(int param_1, int param_2)
     case 4:
         local_8 = 0;
         local_10_f = 0;
-        (*(short *)(DAT_006b3d4c + local_8 * 2 + local_4_l * 0x4c))--;
+        (designers[local_4_l].assistants[local_8])--;
         for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if (*(char *)(DAT_006b3d31 + local_c_g * 0x4c) == 0xd && *(unsigned char *)(DAT_006b3d6a + local_c_g * 0x4c) >= local_10_f) {
+            if ((char)designers[local_c_g].team == 0xd && designers[local_c_g].field_3a >= local_10_f) {
                 local_8 = local_c_g;
-                local_10_f = *(unsigned char *)(DAT_006b3d6a + local_c_g * 0x4c);
+                local_10_f = designers[local_c_g].field_3a;
             }
         }
         return local_8;
     case 5:
         local_8 = 0;
         local_10_f = 0;
-        (*(short *)(DAT_006ac4fc + local_8 * 2 + local_4_l * 0x4c))--;
+        (engineers[local_4_l].assistants[local_8])--;
         for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if (*(char *)(DAT_006ac4e1 + local_c_g * 0x4c) == 0xd && *(unsigned char *)(DAT_006ac51a + local_c_g * 0x4c) >= local_10_f) {
+            if ((char)engineers[local_c_g].team == 0xd && engineers[local_c_g].field_3a >= local_10_f) {
                 local_8 = local_c_g;
-                local_10_f = *(unsigned char *)(DAT_006ac51a + local_c_g * 0x4c);
+                local_10_f = engineers[local_c_g].field_3a;
             }
         }
         return local_8;
     case 6:
         local_8 = 0;
         local_10_f = 0;
-        (*(short *)(DAT_006ad16c + local_8 * 2 + local_4_l * 0x4c))--;
+        (mechanics[local_4_l].assistants[local_8])--;
         for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if (*(char *)(DAT_006ad151 + local_c_g * 0x4c) == 0xd && *(unsigned char *)(DAT_006ad18a + local_c_g * 0x4c) >= local_10_f) {
+            if ((char)mechanics[local_c_g].team == 0xd && mechanics[local_c_g].field_3a >= local_10_f) {
                 local_8 = local_c_g;
-                local_10_f = *(unsigned char *)(DAT_006ad18a + local_c_g * 0x4c);
+                local_10_f = mechanics[local_c_g].field_3a;
             }
         }
         return local_8;
     case 7:
         local_8 = 0;
         local_10_f = 0;
-        (*(short *)(DAT_0069d25e + local_4_l * 0x4e + local_8 * 2))--;
+        (commercial_managers[local_4_l].assistants[local_8])--;
         for (local_c_g = 0; local_c_g < 0x20; local_c_g++) {
-            if (*(char *)(DAT_0069d241 + local_c_g * 0x4e) == 0xd && *(unsigned char *)(DAT_0069d27c + local_c_g * 0x4e) >= local_10_f) {
+            if ((char)commercial_managers[local_c_g].team == 0xd && commercial_managers[local_c_g].field_3c >= local_10_f) {
                 local_8 = local_c_g;
-                local_10_f = *(unsigned char *)(DAT_0069d27c + local_c_g * 0x4e);
+                local_10_f = commercial_managers[local_c_g].field_3c;
             }
         }
         return local_8;

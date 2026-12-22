@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dd340.
 
+#include "staff.h"
+
 extern char DAT_005beb92[];
 extern char DAT_005beb96[];
 extern int DAT_0069c99c;
 extern char DAT_0069def6[];
 extern char DAT_0069e890[];
-extern char DAT_006ac4e0[];
 extern char DAT_006aceb0[];
 extern char DAT_006b60d0[];
 extern char DAT_006be750[];
@@ -218,7 +219,7 @@ void FUN_004dd340(int param_1)
         LoadStringA(DAT_006f7348, 0x2298, (int)DAT_006dace0, 0xff);
         _f.local_160 = (int)DAT_006dace0;
         FUN_004039a0(_f.local_160, 0x78, _f.local_d0, 0);
-        _f.local_d4 = (int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + FUN_004416b0(param_1) * 0x4c) * 0x14);
+        _f.local_d4 = (int)(DAT_006aceb0 + (char)engineers[FUN_004416b0(param_1)].id * 0x14);
         LoadStringA(DAT_006f7348, 0x242a, (int)DAT_006dace0, 0xff);
         _f.local_164 = (int)DAT_006dace0;
         sprintf((int)_f.local_cc, _f.local_164, _f.local_d4);
@@ -254,7 +255,7 @@ void FUN_004dd340(int param_1)
         FUN_004039a0(_f.local_178, 0x78, _f.local_d0, 0);
     LAB_004de1cd:
         ;
-        _f.local_d4 = (int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + FUN_004416b0(param_1) * 0x4c) * 0x14);
+        _f.local_d4 = (int)(DAT_006aceb0 + (char)engineers[FUN_004416b0(param_1)].id * 0x14);
         LoadStringA(DAT_006f7348, 0x242a, (int)DAT_006dace0, 0xff);
         _f.local_17c = (int)DAT_006dace0;
         sprintf((int)_f.local_cc, _f.local_17c, _f.local_d4);

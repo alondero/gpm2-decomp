@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c9e00.
 
+#include "staff.h"
 #include "team.h"
 
 extern int DAT_0057b2ee;
@@ -101,10 +102,10 @@ void FUN_004c9e00(void)
 
     for (_f.local_7c4 = 0; _f.local_7c4 < 0xd; _f.local_7c4++) {
         for (_f.local_7c0 = 0; _f.local_7c0 < 5; _f.local_7c0++) {
-            *(int *)(_f.local_460 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = *(short *)(DAT_006b3d4c + _f.local_7c0 * 2 + FUN_00441650(_f.local_7c4) * 0x4c);
-            *(int *)(_f.local_44c + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = *(short *)(DAT_006ac4fc + _f.local_7c0 * 2 + FUN_004416b0(_f.local_7c4) * 0x4c);
-            *(int *)(_f.local_438 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = *(short *)(DAT_006ad16c + _f.local_7c0 * 2 + FUN_00441710(_f.local_7c4) * 0x4c);
-            *(int *)(_f.local_424 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = *(short *)(DAT_0069d25e + FUN_00441770(_f.local_7c4) * 0x4e + _f.local_7c0 * 2);
+            *(int *)(_f.local_460 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = designers[FUN_00441650(_f.local_7c4)].assistants[_f.local_7c0];
+            *(int *)(_f.local_44c + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = engineers[FUN_004416b0(_f.local_7c4)].assistants[_f.local_7c0];
+            *(int *)(_f.local_438 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = mechanics[FUN_00441710(_f.local_7c4)].assistants[_f.local_7c0];
+            *(int *)(_f.local_424 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = commercial_managers[FUN_00441770(_f.local_7c4)].assistants[_f.local_7c0];
         }
     }
     for (_f.local_7c4 = 0; _f.local_7c4 < 0xd; _f.local_7c4++) {
@@ -118,49 +119,49 @@ void FUN_004c9e00(void)
         *(int *)(_f.local_5fc + _f.local_7c4 * 4) = -1;
         if (teams[_f.local_7c4].control != 2) {
             _f.local_7c8 = FUN_00441650(_f.local_7c4);
-            (*(char *)(DAT_006b3d3c + _f.local_7c8 * 0x4c))--;
-            if (*(unsigned char *)(DAT_006b3d3c + _f.local_7c8 * 0x4c) == 0) {
+            (designers[_f.local_7c8].contract_left)--;
+            if (designers[_f.local_7c8].contract_left == 0) {
                 *(int *)(_f.local_670 + _f.local_7c4 * 4) = _f.local_7c8;
                 if (teams[_f.local_7c4].contracts[0].person <= 0x20) {
                     *(int *)(_f.local_800 + _f.local_7c4 * 4) = teams[_f.local_7c4].contracts[0].person;
                 }
-                *(char *)(DAT_006b3d31 + _f.local_7c8 * 0x4c) = 0xd;
+                designers[_f.local_7c8].team = 0xd;
             }
             else {
                 *(int *)(_f.local_800 + _f.local_7c4 * 4) = _f.local_7c8;
             }
             _f.local_7c8 = FUN_004416b0(_f.local_7c4);
-            (*(char *)(DAT_006ac4ec + _f.local_7c8 * 0x4c))--;
-            if (*(unsigned char *)(DAT_006ac4ec + _f.local_7c8 * 0x4c) == 0) {
+            (engineers[_f.local_7c8].contract_left)--;
+            if (engineers[_f.local_7c8].contract_left == 0) {
                 *(int *)(_f.local_498 + _f.local_7c4 * 4) = _f.local_7c8;
                 if (teams[_f.local_7c4].contracts[1].person <= 0x20) {
                     *(int *)(_f.local_6a8 + _f.local_7c4 * 4) = teams[_f.local_7c4].contracts[1].person;
                 }
-                *(char *)(DAT_006ac4e1 + _f.local_7c8 * 0x4c) = 0xd;
+                engineers[_f.local_7c8].team = 0xd;
             }
             else {
                 *(int *)(_f.local_6a8 + _f.local_7c4 * 4) = _f.local_7c8;
             }
             _f.local_7c8 = FUN_00441710(_f.local_7c4);
-            (*(char *)(DAT_006ad15c + _f.local_7c8 * 0x4c))--;
-            if (*(unsigned char *)(DAT_006ad15c + _f.local_7c8 * 0x4c) == 0) {
+            (mechanics[_f.local_7c8].contract_left)--;
+            if (mechanics[_f.local_7c8].contract_left == 0) {
                 *(int *)(_f.local_634 + _f.local_7c4 * 4) = _f.local_7c8;
                 if (teams[_f.local_7c4].contracts[2].person <= 0x20) {
                     *(int *)(_f.local_700 + _f.local_7c4 * 4) = teams[_f.local_7c4].contracts[2].person;
                 }
-                *(char *)(DAT_006ad151 + _f.local_7c8 * 0x4c) = 0xd;
+                mechanics[_f.local_7c8].team = 0xd;
             }
             else {
                 *(int *)(_f.local_700 + _f.local_7c4 * 4) = _f.local_7c8;
             }
             _f.local_7c8 = FUN_00441770(_f.local_7c4);
-            (*(char *)(DAT_0069d24c + _f.local_7c8 * 0x4e))--;
-            if (*(unsigned char *)(DAT_0069d24c + _f.local_7c8 * 0x4e) == 0) {
+            (commercial_managers[_f.local_7c8].contract_left)--;
+            if (commercial_managers[_f.local_7c8].contract_left == 0) {
                 *(int *)(_f.local_7bc + _f.local_7c4 * 4) = _f.local_7c8;
                 if (teams[_f.local_7c4].contracts[3].person <= 0x20) {
                     *(int *)(_f.local_5fc + _f.local_7c4 * 4) = teams[_f.local_7c4].contracts[3].person;
                 }
-                *(char *)(DAT_0069d241 + _f.local_7c8 * 0x4e) = 0xd;
+                commercial_managers[_f.local_7c8].team = 0xd;
             }
             else {
                 *(int *)(_f.local_5fc + _f.local_7c4 * 4) = _f.local_7c8;
@@ -183,7 +184,7 @@ void FUN_004c9e00(void)
         }
         if (DAT_006adb1e != 9 || DAT_0069eb24 != 0) {
             if (*(int *)(_f.local_670 + _f.local_7c4 * 4) != -1 && *(int *)(_f.local_800 + _f.local_7c4 * 4) == -1) {
-                FUN_00477ad0((int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + *(int *)(_f.local_670 + _f.local_7c4 * 4) * 0x4c) * 0x14), (int)_f.local_6c8);
+                FUN_00477ad0((int)(DAT_006b10e0 + (char)designers[*(int *)(_f.local_670 + _f.local_7c4 * 4)].id * 0x14), (int)_f.local_6c8);
                 LoadStringA(DAT_006f7348, 0x23fd, (int)DAT_006dace0, 0xff);
                 _f.local_804 = (int)DAT_006dace0;
                 sprintf((int)_f.local_5c4, _f.local_804, (int)_f.local_6c8);
@@ -194,12 +195,12 @@ void FUN_004c9e00(void)
                 }
                 *(int *)(_f.local_638) = 0;
                 _f.local_638 += 4;
-                *(int *)(_f.local_638) = *(char *)(DAT_006b3d30 + *(int *)(_f.local_670 + _f.local_7c4 * 4) * 0x4c);
+                *(int *)(_f.local_638) = (char)designers[*(int *)(_f.local_670 + _f.local_7c4 * 4)].id;
                 _f.local_638 += 4;
                 _f.local_784++;
             }
             if (*(int *)(_f.local_498 + _f.local_7c4 * 4) != -1 && *(int *)(_f.local_6a8 + _f.local_7c4 * 4) == -1) {
-                FUN_00477ad0((int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + *(int *)(_f.local_498 + _f.local_7c4 * 4) * 0x4c) * 0x14), (int)_f.local_6c8);
+                FUN_00477ad0((int)(DAT_006aceb0 + (char)engineers[*(int *)(_f.local_498 + _f.local_7c4 * 4)].id * 0x14), (int)_f.local_6c8);
                 LoadStringA(DAT_006f7348, 0x23fe, (int)DAT_006dace0, 0xff);
                 _f.local_80c = (int)DAT_006dace0;
                 sprintf((int)_f.local_5c4, _f.local_80c, (int)_f.local_6c8);
@@ -210,12 +211,12 @@ void FUN_004c9e00(void)
                 }
                 *(int *)(_f.local_638) = 1;
                 _f.local_638 += 4;
-                *(int *)(_f.local_638) = *(char *)(DAT_006ac4e0 + *(int *)(_f.local_498 + _f.local_7c4 * 4) * 0x4c);
+                *(int *)(_f.local_638) = (char)engineers[*(int *)(_f.local_498 + _f.local_7c4 * 4)].id;
                 _f.local_638 += 4;
                 _f.local_784++;
             }
             if (*(int *)(_f.local_634 + _f.local_7c4 * 4) != -1 && *(int *)(_f.local_700 + _f.local_7c4 * 4) == -1) {
-                FUN_00477ad0((int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + *(int *)(_f.local_634 + _f.local_7c4 * 4) * 0x4c) * 0x14), (int)_f.local_6c8);
+                FUN_00477ad0((int)(DAT_0069dc50 + (char)mechanics[*(int *)(_f.local_634 + _f.local_7c4 * 4)].id * 0x14), (int)_f.local_6c8);
                 LoadStringA(DAT_006f7348, 0x23ff, (int)DAT_006dace0, 0xff);
                 _f.local_814 = (int)DAT_006dace0;
                 sprintf((int)_f.local_5c4, _f.local_814, (int)_f.local_6c8);
@@ -226,12 +227,12 @@ void FUN_004c9e00(void)
                 }
                 *(int *)(_f.local_638) = 2;
                 _f.local_638 += 4;
-                *(int *)(_f.local_638) = *(char *)(DAT_006ad150 + *(int *)(_f.local_634 + _f.local_7c4 * 4) * 0x4c);
+                *(int *)(_f.local_638) = (char)mechanics[*(int *)(_f.local_634 + _f.local_7c4 * 4)].id;
                 _f.local_638 += 4;
                 _f.local_784++;
             }
             if (*(int *)(_f.local_7bc + _f.local_7c4 * 4) != -1 && *(int *)(_f.local_5fc + _f.local_7c4 * 4) == -1) {
-                FUN_00477ad0((int)(DAT_006b30e0 + *(char *)(DAT_0069d240 + *(int *)(_f.local_7bc + _f.local_7c4 * 4) * 0x4e) * 0x14), (int)_f.local_6c8);
+                FUN_00477ad0((int)(DAT_006b30e0 + (char)commercial_managers[*(int *)(_f.local_7bc + _f.local_7c4 * 4)].id * 0x14), (int)_f.local_6c8);
                 LoadStringA(DAT_006f7348, 0x2400, (int)DAT_006dace0, 0xff);
                 _f.local_81c = (int)DAT_006dace0;
                 sprintf((int)_f.local_5c4, _f.local_81c, (int)_f.local_6c8);
@@ -242,7 +243,7 @@ void FUN_004c9e00(void)
                 }
                 *(int *)(_f.local_638) = 3;
                 _f.local_638 += 4;
-                *(int *)(_f.local_638) = *(char *)(DAT_0069d240 + *(int *)(_f.local_7bc + _f.local_7c4 * 4) * 0x4e);
+                *(int *)(_f.local_638) = (char)commercial_managers[*(int *)(_f.local_7bc + _f.local_7c4 * 4)].id;
                 _f.local_638 += 4;
                 _f.local_784++;
             }
@@ -322,29 +323,29 @@ void FUN_004c9e00(void)
             _f.local_824 = FUN_00441650(_f.local_7c4);
             ((short (*)[38])(DAT_006b3d4c + _f.local_7c0 * 2))[_f.local_824][0] = ((int (*)[20])_f.local_460)[_f.local_7c4][((&_f.local_7c0)[0] + 0)];
             _f.local_828 = FUN_004416b0(_f.local_7c4);
-            *(short *)(DAT_006ac4fc + _f.local_828 * 0x4c + _f.local_7c0 * 2) = *(int *)(_f.local_44c + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
+            engineers[_f.local_828].assistants[_f.local_7c0] = *(int *)(_f.local_44c + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
             _f.local_82c = FUN_00441710(_f.local_7c4);
             ((short (*)[38])(DAT_006ad16c + _f.local_7c0 * 2))[_f.local_82c][0] = ((int (*)[20])_f.local_438)[_f.local_7c4][((&_f.local_7c0)[0] + 0)];
             _f.local_830 = FUN_00441770(_f.local_7c4);
-            *(short *)(DAT_0069d25e + _f.local_830 * 0x4e + _f.local_7c0 * 2) = *(int *)(_f.local_424 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
+            commercial_managers[_f.local_830].assistants[_f.local_7c0] = *(int *)(_f.local_424 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
         }
     }
     for (_f.local_7c4 = 0; _f.local_7c4 < 0xd; _f.local_7c4++) {
         if (teams[_f.local_7c4].control != 2) {
             _f.local_7c8 = FUN_00441650(_f.local_7c4);
-            if (*(unsigned char *)(DAT_006b3d3c + _f.local_7c8 * 0x4c) == 1) {
+            if (designers[_f.local_7c8].contract_left == 1) {
                 teams[_f.local_7c4].contracts[0].person = 0x21;
             }
             _f.local_7c8 = FUN_004416b0(_f.local_7c4);
-            if (*(unsigned char *)(DAT_006ac4ec + _f.local_7c8 * 0x4c) == 1) {
+            if (engineers[_f.local_7c8].contract_left == 1) {
                 teams[_f.local_7c4].contracts[1].person = 0x21;
             }
             _f.local_7c8 = FUN_00441710(_f.local_7c4);
-            if (*(unsigned char *)(DAT_006ad15c + _f.local_7c8 * 0x4c) == 1) {
+            if (mechanics[_f.local_7c8].contract_left == 1) {
                 teams[_f.local_7c4].contracts[2].person = 0x21;
             }
             _f.local_7c8 = FUN_00441770(_f.local_7c4);
-            if (*(unsigned char *)(DAT_0069d24c + _f.local_7c8 * 0x4e) == 1) {
+            if (commercial_managers[_f.local_7c8].contract_left == 1) {
                 teams[_f.local_7c4].contracts[3].person = 0x21;
             }
         }
@@ -353,7 +354,7 @@ void FUN_004c9e00(void)
         if (teams[_f.local_7c4].control != 2) {
             if ((*(int *)(_f.local_800 + _f.local_7c4 * 4) == -1 || *(int *)(_f.local_800 + _f.local_7c4 * 4) == 0x20) && FUN_0041de80(_f.local_7c4, 4) > 1) {
                 for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
-                    if (*(short *)(DAT_006b3d4c + _f.local_7c0 * 2 + FUN_00441650(_f.local_7c4) * 0x4c) != 0) {
+                    if (designers[FUN_00441650(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
                         _f.local_834 = FUN_00441650(_f.local_7c4);
                         (*(short *)((int)((unsigned int)(int)DAT_006b3d4c + ((_f.local_7c0 + 0) * 2)) + _f.local_834 * 0x4c))--;
                         break;
@@ -362,16 +363,16 @@ void FUN_004c9e00(void)
             }
             if ((*(int *)(_f.local_6a8 + _f.local_7c4 * 4) == -1 || *(int *)(_f.local_6a8 + _f.local_7c4 * 4) == 0x20) && FUN_0041de80(_f.local_7c4, 5) > 2) {
                 for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
-                    if (*(short *)(DAT_006ac4fc + _f.local_7c0 * 2 + FUN_004416b0(_f.local_7c4) * 0x4c) != 0) {
+                    if (engineers[FUN_004416b0(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
                         _f.local_838 = FUN_004416b0(_f.local_7c4);
-                        (*(short *)(DAT_006ac4fc + _f.local_838 * 0x4c + _f.local_7c0 * 2))--;
+                        (engineers[_f.local_838].assistants[_f.local_7c0])--;
                         break;
                     }
                 }
             }
             if ((*(int *)(_f.local_700 + _f.local_7c4 * 4) == -1 || *(int *)(_f.local_700 + _f.local_7c4 * 4) == 0x20) && FUN_0041de80(_f.local_7c4, 6) > 3) {
                 for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
-                    if (*(short *)(DAT_006ad16c + _f.local_7c0 * 2 + FUN_00441710(_f.local_7c4) * 0x4c) != 0) {
+                    if (mechanics[FUN_00441710(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
                         _f.local_83c = FUN_00441710(_f.local_7c4);
                         (*(short *)((int)((unsigned int)(int)DAT_006ad16c + ((_f.local_7c0 + 0) * 2)) + _f.local_83c * 0x4c))--;
                     }
@@ -379,9 +380,9 @@ void FUN_004c9e00(void)
             }
             if ((*(int *)(_f.local_5fc + _f.local_7c4 * 4) == -1 || *(int *)(_f.local_5fc + _f.local_7c4 * 4) == 0x20) && FUN_0041de80(_f.local_7c4, 7) > 1) {
                 for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
-                    if (*(short *)(DAT_0069d25e + FUN_00441770(_f.local_7c4) * 0x4e + _f.local_7c0 * 2) != 0) {
+                    if (commercial_managers[FUN_00441770(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
                         _f.local_840 = FUN_00441770(_f.local_7c4);
-                        (*(short *)(DAT_0069d25e + _f.local_840 * 0x4e + _f.local_7c0 * 2))--;
+                        (commercial_managers[_f.local_840].assistants[_f.local_7c0])--;
                         break;
                     }
                 }
@@ -389,9 +390,9 @@ void FUN_004c9e00(void)
         }
     }
     for (_f.local_7c0 = 0; _f.local_7c0 < 0x20; _f.local_7c0++) {
-        _f.local_7c4 = *(char *)(DAT_0069d241 + _f.local_7c0 * 0x4e);
-        if (_f.local_7c4 < 0xe && teams[_f.local_7c4].control != 1 && *(unsigned char *)(DAT_0069d254 + _f.local_7c0 * 0x4e) > 5) {
-            *(char *)(DAT_0069d254 + _f.local_7c0 * 0x4e) = 1;
+        _f.local_7c4 = (char)commercial_managers[_f.local_7c0].team;
+        if (_f.local_7c4 < 0xe && teams[_f.local_7c4].control != 1 && commercial_managers[_f.local_7c0].field_14 > 5) {
+            commercial_managers[_f.local_7c0].field_14 = 1;
         }
     }
 }

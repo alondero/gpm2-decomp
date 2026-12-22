@@ -7,9 +7,6 @@ extern char DAT_00692f74[];
 extern char DAT_00692f9c[];
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069eb30[];
-extern char DAT_0069eb6d[];
-extern char DAT_0069ebf2[];
 extern char DAT_0069f16c[];
 extern char DAT_006b2250[];
 extern char DAT_006b3d28;
@@ -76,7 +73,7 @@ void FUN_00462210(void)
         _f.local_150 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
     }
     _f.local_134 = _f.local_150 + DAT_0069c994;
-    _f.local_144 = (int)(DAT_0069eb30 + DAT_006dc7e0 * 0xe78 + _f.local_134 + 0x9c);
+    _f.local_144 = (int)(&teams[DAT_006dc7e0].part_allocation[_f.local_134]);
     _f.local_138 = (int)(&teams[DAT_006dc7e0].line_share[1]);
     _f.local_140 = 0;
     _f.local_14c = 0;
@@ -133,7 +130,7 @@ void FUN_00462210(void)
                 return;
             }
             else {
-                if (*(unsigned char *)(DAT_0069eb6d + _f.local_134 + DAT_006dc7e0 * 0xe78) >= 0xa) {
+                if (teams[DAT_006dc7e0].part_stage[_f.local_134] >= 0xa) {
                     FUN_00450770();
                     DAT_00717610 = 0x270f;
                     LoadStringA(DAT_006f7348, 0x67, (int)DAT_006e8a00, 0xff);
@@ -144,7 +141,7 @@ void FUN_00462210(void)
                     return;
                 }
             }
-            if (*(unsigned char *)(DAT_0069ebf2 + _f.local_134 + DAT_006dc7e0 * 0xe78) == 1) {
+            if (teams[DAT_006dc7e0].part_facility_hired[_f.local_134] == 1) {
                 _f.local_140 = 1;
             }
             else {
@@ -180,7 +177,7 @@ void FUN_00462210(void)
                 _f.local_174 = (int)DAT_006dace0;
                 if (FUN_0044d760(DAT_006e932c, (int)_f.local_12c, _f.local_174, 4) == 6) {
                     FUN_00475390(DAT_006dc7e0, 0xf, _f.local_14c);
-                    *(char *)(DAT_0069ebf2 + _f.local_134 + DAT_006dc7e0 * 0xe78) = 1;
+                    teams[DAT_006dc7e0].part_facility_hired[_f.local_134] = 1;
                     FUN_0040d630(1);
                     DAT_00717610 = _f.local_130;
                     FUN_00450650();

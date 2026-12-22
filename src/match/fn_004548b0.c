@@ -1,10 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004548b0.
 
-extern unsigned char DAT_00692f74;
-extern unsigned char DAT_00692f78;
-extern unsigned char DAT_00692f7c;
-extern unsigned char DAT_00692f80;
+#include "control.h"
+
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
 extern short DAT_006dc7e0;
@@ -30,12 +28,12 @@ void FUN_004548b0(int param_1, int param_2)
     } f;
 
     f.selected = FUN_00454e70((int)DAT_006dc7e0);
-    f.x = *(int *)(&DAT_00692f74 + (param_1 + 5) * 0x40);
-    f.y = *(int *)(&DAT_00692f78 + (param_1 + 5) * 0x40);
-    f.width = *(int *)(&DAT_00692f7c + (param_1 + 5) * 0x40) -
-        *(int *)(&DAT_00692f74 + (param_1 + 5) * 0x40);
-    f.height = *(int *)(&DAT_00692f80 + (param_1 + 5) * 0x40) -
-        *(int *)(&DAT_00692f78 + (param_1 + 5) * 0x40);
+    f.x = page_controls[param_1 + 5].left;
+    f.y = page_controls[param_1 + 5].top;
+    f.width = page_controls[param_1 + 5].right -
+        page_controls[param_1 + 5].left;
+    f.height = page_controls[param_1 + 5].bottom -
+        page_controls[param_1 + 5].top;
     if (param_1 >= 0) {
         FUN_0049d850(f.x - 0xb, f.y, f.width + 0x12, f.height + 0x1a);
         FUN_0044eb90(param_1 + 5, 4);

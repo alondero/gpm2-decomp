@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "chassis.h"
 
 extern int unused_0;
@@ -41,24 +42,24 @@ void FUN_0046d490(int param_1, int param_2)
     frame.base = frame.base + frame.start;
     DAT_006dd4f8 = 0xb;
     for (frame.loop = frame.start; frame.limit >= (frame.loop + 0); frame.loop = frame.loop + 1) {
-        FUN_0044af20(*(int *)(&DAT_00692f74 + frame.row * 0x40) + 0x14,
-            *(unsigned int *)(&DAT_00692f78 + frame.row * 0x40), 0x4a, 0x13, 0);
+        FUN_0044af20(page_controls[frame.row].left + 0x14,
+            page_controls[frame.row].top, 0x4a, 0x13, 0);
         LoadStringA(DAT_006f7348,
             chassis[DAT_0069c994][DAT_0069c998].suspension[(&frame.loop)[0]] +
             0x3ab7, &DAT_006dace0, 0xff);
         frame.text = &DAT_006dace0;
-        FUN_004039a0(frame.text, *(int *)(&DAT_00692f74 + frame.row * 0x40) + 0x18,
-            *(int *)(&DAT_00692f78 + frame.row * 0x40) + 3, 0);
+        FUN_004039a0(frame.text, page_controls[frame.row].left + 0x18,
+            page_controls[frame.row].top + 3, 0);
         frame.row = frame.row + 1;
     }
     if (param_2 != 0) {
         if (param_1 == -1) {
-            FUN_0044d6a0(*(int *)(&DAT_00692f74 + frame.base * 0x40) + 0x14,
-                *(unsigned int *)(&DAT_00692f78 + frame.base * 0x40), 200, 0x3c);
+            FUN_0044d6a0(page_controls[frame.base].left + 0x14,
+                page_controls[frame.base].top, 200, 0x3c);
         }
         else {
-            FUN_0044d6a0(*(int *)(&DAT_00692f74 + frame.base * 0x40) + 0x14,
-                *(unsigned int *)(&DAT_00692f78 + frame.base * 0x40), 100, 0x14);
+            FUN_0044d6a0(page_controls[frame.base].left + 0x14,
+                page_controls[frame.base].top, 100, 0x14);
         }
     }
 }

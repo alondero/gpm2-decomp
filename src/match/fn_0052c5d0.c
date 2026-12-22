@@ -169,7 +169,7 @@ void FUN_0052c5d0(int param_1, int param_2)
                         if (cars[DAT_00645d00].fuel_laps > cars[DAT_00645d00].fuel_capacity) {
                             cars[DAT_00645d00].fuel_laps = cars[DAT_00645d00].fuel_capacity;
                         }
-                        _f.local_78 = (*(char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x7e) < 0x64 ? *(char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x7e) : 0x64) > 0 ? (*(char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x7e) < 0x64 ? *(char *)(DAT_00645d00 * 0x606 + DAT_00638ba8 + 0x7e) : 0x64) : 0;
+                        _f.local_78 = (cars[DAT_00645d00].fuel_laps < 0x64 ? cars[DAT_00645d00].fuel_laps : 0x64) > 0 ? (cars[DAT_00645d00].fuel_laps < 0x64 ? cars[DAT_00645d00].fuel_laps : 0x64) : 0;
                         sprintf((int)_f.local_4c, (int)DAT_0071c5f0, _f.local_78);
                         FUN_0049d850(_f.local_7c, _f.local_80, 0x35, 0x11);
                         if (_f.local_a4 != 0) {

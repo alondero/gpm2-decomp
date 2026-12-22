@@ -1,15 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00481810.
 
+#include "control.h"
+
 extern unsigned int DAT_0057b2ee;
 extern unsigned char DAT_0064604e;
 extern unsigned char DAT_0066dc37;
-extern unsigned char DAT_00692f70;
-extern unsigned char DAT_00692f74;
-extern unsigned char DAT_00692f78;
-extern unsigned char DAT_00692f90;
-extern unsigned char DAT_00692f94;
-extern unsigned char DAT_00692f9c;
 extern unsigned int DAT_006e932c;
 int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044ff50(int param_1);
@@ -206,44 +202,44 @@ void FUN_00481810(int param_1)
     local_2dc[0x96] = 2;
     local_2dc[0x97] = FUN_0044ff50(0x46) + 1;
     if (param_1 != 0) {
-        FUN_0049d850(*(unsigned int *)(&DAT_00692f74 + local_2dc[0x97] * 0x40),
-            *(unsigned int *)(&DAT_00692f78 + local_2dc[0x97] * 0x40), 0x96, 0x1c);
+        FUN_0049d850(page_controls[local_2dc[0x97]].left,
+            page_controls[local_2dc[0x97]].top, 0x96, 0x1c);
     }
     if (DAT_0057b2ee != 0) {
         if (DAT_0066dc37 == 5) {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
                 if (((int (*)[5])&local_2dc[0x3d])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
-                    *(unsigned int *)(&DAT_00692f70 + local_2dc[0x97] * 0x40) = 4;
+                    page_controls[local_2dc[0x97]].type = 4;
                 }
                 else {
-                    *(unsigned int *)(&DAT_00692f70 + local_2dc[0x97] * 0x40) = 0x11;
-                    *(int *)(&DAT_00692f94 + local_2dc[0x97] * 0x40) =
+                    page_controls[local_2dc[0x97]].type = 0x11;
+                    page_controls[local_2dc[0x97]].field_24 =
                         ((int (*)[5])&local_2dc[0x79])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                    *(int *)(&DAT_00692f90 + local_2dc[0x97] * 0x40) =
-                        *(int *)(&DAT_00692f94 + local_2dc[0x97] * 0x40) - 1;
+                    page_controls[local_2dc[0x97]].field_20 =
+                        page_controls[local_2dc[0x97]].field_24 - 1;
                 }
-                *(int *)(&DAT_00692f9c + local_2dc[0x97] * 0x40) =
+                page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_2dc[0x6a])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
                 FUN_00450270(local_2dc[0x97], param_1);
             }
         }
         else {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
-                *(int *)(&DAT_00692f9c + local_2dc[0x97] * 0x40) =
+                page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_7c[0xf])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
                 if (((int (*)[5])&local_2dc[0x88])[(unsigned int)DAT_0064604e][local_2dc[0xf]] == 2) {
                     FUN_00450010(local_2dc[0x97]);
                 }
                 else {
                     if (((int (*)[5])&local_2dc[0x88])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
-                        *(unsigned int *)(&DAT_00692f70 + local_2dc[0x97] * 0x40) = 4;
+                        page_controls[local_2dc[0x97]].type = 4;
                     }
                     else {
-                        *(unsigned int *)(&DAT_00692f70 + local_2dc[0x97] * 0x40) = 0x11;
-                        *(int *)(&DAT_00692f94 + local_2dc[0x97] * 0x40) =
+                        page_controls[local_2dc[0x97]].type = 0x11;
+                        page_controls[local_2dc[0x97]].field_24 =
                             ((int (*)[5])&local_2dc[0x4c])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                        *(int *)(&DAT_00692f90 + local_2dc[0x97] * 0x40) =
-                            *(int *)(&DAT_00692f94 + local_2dc[0x97] * 0x40) - 1;
+                        page_controls[local_2dc[0x97]].field_20 =
+                            page_controls[local_2dc[0x97]].field_24 - 1;
                     }
                     FUN_00450270(local_2dc[0x97], param_1);
                 }
@@ -258,37 +254,37 @@ void FUN_00481810(int param_1)
         if (DAT_0066dc37 == 5) {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
                 if (((int (*)[5])&local_2dc[0x1f])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
-                    *(unsigned int *)(&DAT_00692f70 + local_2dc[0x97] * 0x40) = 4;
+                    page_controls[local_2dc[0x97]].type = 4;
                 }
                 else {
-                    *(unsigned int *)(&DAT_00692f70 + local_2dc[0x97] * 0x40) = 0x11;
-                    *(int *)(&DAT_00692f94 + local_2dc[0x97] * 0x40) =
+                    page_controls[local_2dc[0x97]].type = 0x11;
+                    page_controls[local_2dc[0x97]].field_24 =
                         ((int (*)[5])&local_2dc[0x10])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                    *(int *)(&DAT_00692f90 + local_2dc[0x97] * 0x40) =
-                        *(int *)(&DAT_00692f94 + local_2dc[0x97] * 0x40) - 1;
+                    page_controls[local_2dc[0x97]].field_20 =
+                        page_controls[local_2dc[0x97]].field_24 - 1;
                 }
-                *(int *)(&DAT_00692f9c + local_2dc[0x97] * 0x40) =
+                page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_2dc[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
                 FUN_00450270(local_2dc[0x97], param_1);
             }
         }
         else {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
-                *(int *)(&DAT_00692f9c + local_2dc[0x97] * 0x40) =
+                page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_2dc[0x5b])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
                 if (((int (*)[5])&local_7c[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]] == 2) {
                     FUN_00450010(local_2dc[0x97]);
                 }
                 else {
                     if (((int (*)[5])&local_7c[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
-                        *(unsigned int *)(&DAT_00692f70 + local_2dc[0x97] * 0x40) = 4;
+                        page_controls[local_2dc[0x97]].type = 4;
                     }
                     else {
-                        *(unsigned int *)(&DAT_00692f70 + local_2dc[0x97] * 0x40) = 0x11;
-                        *(int *)(&DAT_00692f94 + local_2dc[0x97] * 0x40) =
+                        page_controls[local_2dc[0x97]].type = 0x11;
+                        page_controls[local_2dc[0x97]].field_24 =
                             ((int (*)[5])&local_2dc[0x2e])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                        *(int *)(&DAT_00692f90 + local_2dc[0x97] * 0x40) =
-                            *(int *)(&DAT_00692f94 + local_2dc[0x97] * 0x40) - 1;
+                        page_controls[local_2dc[0x97]].field_20 =
+                            page_controls[local_2dc[0x97]].field_24 - 1;
                     }
                     FUN_00450270(local_2dc[0x97], param_1);
                 }
@@ -298,8 +294,8 @@ void FUN_00481810(int param_1)
     if (param_1 != 0) {
         FUN_004823f0(0, param_1);
         local_2dc[0x97] = FUN_0044ff50(0x46) + 1;
-        FUN_0044d6a0(*(unsigned int *)(&DAT_00692f74 + local_2dc[0x97] * 0x40),
-            *(unsigned int *)(&DAT_00692f78 + local_2dc[0x97] * 0x40), 0x96, 0x1c);
+        FUN_0044d6a0(page_controls[local_2dc[0x97]].left,
+            page_controls[local_2dc[0x97]].top, 0x96, 0x1c);
     }
     FUN_004f7d80(0, DAT_006e932c);
 }

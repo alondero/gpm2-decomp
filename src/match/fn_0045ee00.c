@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "team.h"
 
 extern int DAT_0069c994;
@@ -12,7 +13,6 @@ extern unsigned char DAT_0069e0f0;
 extern int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern char DAT_006dd4f8;
-extern unsigned char DAT_006e574c;
 extern int DAT_006e8eec;
 extern int DAT_006f7348;
 int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
@@ -30,7 +30,7 @@ void FUN_0045ee00(unsigned int param_1, int param_2)
     if (param_2 != 0) {
         FUN_00409ad0(DAT_006e8eec + 0x14, param_1 * 0x12 - -0x32 + DAT_006be744, 0x118, 0x12, 0x700);
     }
-    iVar1 = *(int *)(&DAT_006e574c + (param_1 + 2) * 0x40);
+    iVar1 = panel_controls[param_1 + 2].value;
     if (param_1 + 0 == DAT_0069c994) {
         DAT_006dd4f8 = -0x24;
     }

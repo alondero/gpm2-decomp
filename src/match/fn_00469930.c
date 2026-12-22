@@ -7,12 +7,12 @@
 #include <windows.h>
 #undef strcpy
 #undef strrchr
+#include "control.h"
 #include "chassis.h"
 #include "driver.h"
 #include "team.h"
 
 extern char DAT_00680f70;
-extern char DAT_00692f7c;
 extern int DAT_0069c994;
 extern char DAT_006b47ae;
 extern char DAT_006b47fa;
@@ -120,11 +120,11 @@ void FUN_00469930(void)
             DAT_006dd4f8 = 0xb;
             strcpy(f.text, (char *)FUN_004087b0(f.driver));
             f.name = FUN_00520450(f.text);
-            FUN_004039a0(f.name, *(int *)(&DAT_00692f7c + (f.row + 3) * 0x40) + 5, 0x1b2, 0);
+            FUN_004039a0(f.name, page_controls[f.row + 3].right + 5, 0x1b2, 0);
             f.split = strrchr(f.text, 0x20);
             if (f.split != (char *)0x0) {
                 *f.split = 0;
-                FUN_004039a0(f.text, *(int *)(&DAT_00692f7c + (f.row + 3) * 0x40) + 5, 0x1a2, 0);
+                FUN_004039a0(f.text, page_controls[f.row + 3].right + 5, 0x1a2, 0);
             }
         }
         else {

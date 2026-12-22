@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "chassis.h"
 
 extern int DAT_0057b2ee;
@@ -118,10 +119,10 @@ void FUN_00459890(void)
         break;
     default:
         if (DAT_006e8ef0 == '\n') {
-            _f.local_1c = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+            _f.local_1c = panel_controls[DAT_00715090].value;
         }
         else {
-            _f.local_1c = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+            _f.local_1c = page_controls[DAT_00717610].value;
         }
         if (_f.local_1c >= 100) {
             FUN_00450ad0();
@@ -139,19 +140,19 @@ void FUN_00459890(void)
                 if (FUN_004655a0(DAT_0069c994, DAT_0069c998) != 0) {
                     DAT_006b3d28 = 1;
                     if (DAT_006e8ef0 == '\n') {
-                        _f.local_28 = *(unsigned int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                        _f.local_28 = panel_controls[DAT_00715090].value;
                     }
                     else {
-                        _f.local_28 = *(unsigned int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                        _f.local_28 = page_controls[DAT_00717610].value;
                     }
                     if (FUN_0049d370(_f.local_28) != 0) {
                         chassis[DAT_0069c994][DAT_0069c998].field_56[6] = 0;
                     }
                     if (DAT_006e8ef0 == '\n') {
-                        _f.local_2c = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                        _f.local_2c = panel_controls[DAT_00715090].value;
                     }
                     else {
-                        _f.local_2c = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                        _f.local_2c = page_controls[DAT_00717610].value;
                     }
                     chassis[DAT_0069c994][DAT_0069c998].driver_aids =
                         chassis[DAT_0069c994][DAT_0069c998].driver_aids ^
@@ -159,10 +160,10 @@ void FUN_00459890(void)
                     chassis[DAT_0069c994][DAT_0069c998].weight =
                         FUN_00459eb0(DAT_0069c994, DAT_0069c998);
                     if (DAT_006e8ef0 == '\n') {
-                        _f.local_30 = *(unsigned int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                        _f.local_30 = panel_controls[DAT_00715090].value;
                     }
                     else {
-                        _f.local_30 = *(unsigned int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                        _f.local_30 = page_controls[DAT_00717610].value;
                     }
                     FUN_00459650(_f.local_30, 1);
                     FUN_0045a1d0(DAT_0069c994, DAT_0069c998, 0xf, 0x31, 1);

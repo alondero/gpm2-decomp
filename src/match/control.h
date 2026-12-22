@@ -29,4 +29,10 @@ struct control {
 extern struct control page_controls[190];
 extern struct control panel_controls[190];
 
+/* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
+ * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */
+extern int control_padding_0, control_padding_1, control_padding_2, control_padding_3, control_padding_4,
+    control_padding_5, control_padding_6, control_padding_7, control_padding_8, control_padding_9,
+    control_padding_10, control_padding_11, control_padding_12, control_padding_13;
+
 #endif

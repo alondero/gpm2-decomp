@@ -10,7 +10,6 @@ extern unsigned int DAT_0057b2ee;
 extern unsigned char DAT_0069f2a4;
 extern unsigned char DAT_006adb1e;
 extern unsigned char DAT_006adb2b;
-extern unsigned char DAT_006adb4c;
 int FUN_0042be60(void);
 int FUN_00430cf0(void);
 int FUN_004417d0(unsigned int param_1, unsigned int param_2);
@@ -46,14 +45,14 @@ void FUN_004bc0b0(void)
             switch (jj) {
             case 1:
                 if (500000 < drivers[dd].field_2c) {
-                    *(int *)(&DAT_006adb4c + dd * 0xae) =
-                        *(int *)(&DAT_006adb4c + dd * 0xae) - 500000;
+                    drivers[dd].field_2c =
+                        drivers[dd].field_2c - 500000;
                 }
                 break;
             case 2:
                 if (drivers[dd].field_2c < 3500000) {
-                    *(int *)(&DAT_006adb4c + dd * 0xae) =
-                        *(int *)(&DAT_006adb4c + dd * 0xae) + 500000;
+                    drivers[dd].field_2c =
+                        drivers[dd].field_2c + 500000;
                 }
                 break;
             }
@@ -65,14 +64,14 @@ void FUN_004bc0b0(void)
             switch (jj) {
             case 1:
                 if (500000 < drivers[dd].field_2c) {
-                    *(int *)(&DAT_006adb4c + dd * 0xae) =
-                        *(int *)(&DAT_006adb4c + dd * 0xae) - 500000;
+                    drivers[dd].field_2c =
+                        drivers[dd].field_2c - 500000;
                 }
                 break;
             case 2:
                 if (drivers[dd].field_2c < 3500000) {
-                    *(int *)(&DAT_006adb4c + dd * 0xae) =
-                        *(int *)(&DAT_006adb4c + dd * 0xae) + 5000000;
+                    drivers[dd].field_2c =
+                        drivers[dd].field_2c + 5000000;
                 }
                 break;
             }

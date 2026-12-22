@@ -5,15 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "team.h"
 
 extern char DAT_005b0224;
 extern short DAT_00645d02;
-extern char DAT_00692f9c;
 extern int DAT_0069c998;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
-extern char DAT_006e574c;
 extern unsigned char DAT_006e8a00;
 extern char DAT_006e8b10;
 extern char DAT_006e8ef0;
@@ -73,10 +72,10 @@ void FUN_004f17c0(void)
         break;
     default:
         if (DAT_006e8ef0 == '\n') {
-            _f.local_ac = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+            _f.local_ac = panel_controls[DAT_00715090].value;
         }
         else {
-            _f.local_ac = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+            _f.local_ac = page_controls[DAT_00717610].value;
         }
         if (_f.local_ac < 100) {
             DAT_0069c998 = DAT_00717610 - 2;

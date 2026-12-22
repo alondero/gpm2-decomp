@@ -5,7 +5,6 @@
 #include "team.h"
 
 extern char DAT_0069def2[];
-extern char DAT_006b4780[];
 
 int FUN_0049d290(int param_1, int param_2)
 {
@@ -16,7 +15,7 @@ int FUN_0049d290(int param_1, int param_2)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = (int)(DAT_006b4780 + param_1 * 0x1b0 + param_2 * 0x90);
+    _f.local_8 = (int)(chassis[param_1][param_2].part);
     _f.local_4 = 0;
     _f.local_4 += *(unsigned char *)(_f.local_8 + 1) * 0xe;
     _f.local_4 += *(unsigned char *)(_f.local_8 + 0x11) * 0xa;

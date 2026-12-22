@@ -1,5 +1,6 @@
 """Tests for tools/match_records.py: byte arithmetic on tables becomes structure members."""
 import re
+import time
 
 import pytest
 
@@ -98,3 +99,10 @@ def test_padding_is_not_mistaken_for_a_table(tmp_path, monkeypatch):
     (tmp_path / "names.tsv").write_text("squads\t0x00600000\tx\nline_up\t0x00700000\tx\n", encoding="utf-8")
     monkeypatch.setattr(match, "SRC", tmp_path)
     assert set(match_records.Headers().tables) == {"squads", "line_up"}
+
+
+def test_reading_the_project_headers_is_quick():
+    """Passes read the headers once for each source file, so a slow read costs minutes."""
+    started = time.perf_counter()
+    match_records.Headers()
+    assert time.perf_counter() - started < 0.2

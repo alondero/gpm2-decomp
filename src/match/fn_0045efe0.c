@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "team.h"
 
 extern int DAT_0068040c;
@@ -10,7 +11,6 @@ extern int DAT_00695f00;
 extern int DAT_0069c994;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
-extern char DAT_006e574c;
 extern char DAT_006e8a00;
 extern int DAT_006e932c;
 extern int DAT_006f7348;
@@ -40,7 +40,7 @@ void FUN_0045efe0(void)
         FUN_00406e20(0);
         break;
     case 0:
-        if (teams[*(int *)(&DAT_006e574c + (DAT_0069c994 + 2) * 0x40)].control == 2) {
+        if (teams[panel_controls[DAT_0069c994 + 2].value].control == 2) {
             LoadStringA(DAT_006f7348, 0x1ac5, &DAT_006e8a00, 0xff);
             frame.ff = (int)&DAT_006e8a00;
             LoadStringA(DAT_006f7348, 0x8ac, &DAT_006dace0, 0xff);
@@ -48,7 +48,7 @@ void FUN_0045efe0(void)
             FUN_0044d760(DAT_006e932c, frame.ss, frame.ff, 0);
         }
         else {
-            DAT_0069c994 = *(int *)(&DAT_006e574c + (DAT_0069c994 + 2) * 0x40);
+            DAT_0069c994 = panel_controls[DAT_0069c994 + 2].value;
             FUN_00406e20(0);
             if ((&DAT_0068040c)[0] != DAT_0069c994) {
                 if (DAT_00695f00 == FUN_004544d0) {

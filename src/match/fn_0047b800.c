@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "staff.h"
 
 extern unsigned char DAT_0067dc10;
 extern unsigned char DAT_0067dc25;
@@ -14,7 +15,6 @@ extern unsigned char DAT_0067dc30;
 extern unsigned char DAT_0067dc2e;
 extern char DAT_0067dc40;
 extern int DAT_0069c99c;
-extern char DAT_0069d252;
 extern char DAT_006b3d28;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
@@ -75,9 +75,9 @@ void FUN_0047b800(void)
         }
         else {
             if (((rand() * 2) / 0x7fff == 0) &&
-                (0 < *(short *)(&DAT_0069d252 + FUN_00441770((int)DAT_006dc7e0) * 0x4e))) {
+                (0 < commercial_managers[FUN_00441770((int)DAT_006dc7e0)].morale)) {
                 s.iVar2 = FUN_00441770((int)DAT_006dc7e0);
-                (*(short *)(&DAT_0069d252 + s.iVar2 * 0x4e))--;
+                (commercial_managers[s.iVar2].morale)--;
             }
             LoadStringA(DAT_006f7348, 0x1ef1, &DAT_006e8a00, 0xff);
             s.msg = &DAT_006e8a00;

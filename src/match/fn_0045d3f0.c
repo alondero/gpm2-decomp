@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "staff.h"
 #include "team.h"
 
 extern int unused_0;
@@ -88,7 +89,7 @@ void FUN_0045d3f0(void)
     DAT_006909dc = 0;
     DAT_00680410 = 0x1e - ((&DAT_006ac4f0)[(FUN_004416b0((int)DAT_006dc7e0) + 0) * 0x4c] +
         (&DAT_006ad160)[(FUN_00441710((int)DAT_006dc7e0) + 0) * 0x4c] +
-        (&DAT_006b3d40)[FUN_00441650((int)DAT_006dc7e0) * 0x4c]);
+        (char)designers[FUN_00441650((int)DAT_006dc7e0)].ability);
     DAT_00680410 = 0;
     DAT_00680f80 = 0;
     DAT_00680f7c = DAT_00680f80;

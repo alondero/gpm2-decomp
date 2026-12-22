@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00476b50.
 
+#include "control.h"
 #include "team.h"
 
-extern unsigned char DAT_00692f88;
 extern unsigned int DAT_00692fdc;
 extern unsigned int DAT_0069c994;
 extern unsigned short DAT_006b4754;
@@ -64,7 +64,7 @@ void FUN_00476b50(void)
                 s.copy = s.count;
                 s.count = s.count + 1;
                 FUN_0044e800(s.values[0], 0x28, s.copy * 0x10 + 0x6e, 0x14a, 0x10);
-                *(int *)(&DAT_00692f88 + (DAT_0071760c - 1) * 0x40) = s.values[s.count];
+                page_controls[DAT_0071760c - 1].key = s.values[s.count];
             }
         }
     }

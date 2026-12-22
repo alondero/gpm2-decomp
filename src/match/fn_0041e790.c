@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
 
 extern unsigned char DAT_0053e018;
 extern unsigned char DAT_0053e030;
@@ -24,56 +25,56 @@ void FUN_0041e790(unsigned int param_1, int param_2, int param_3)
         case 4:
             if (param_3 == 1) {
                 *(int *)(&DAT_0053e018 + local_8 * 4) =
-                    (int)*(short *)(&DAT_006b3d4c + local_8 * 2 + param_2 * 0x4c);
+                    (int)designers[param_2].assistants[local_8];
                 *(unsigned int *)(&DAT_0053e030 + local_8 * 4) =
-                    *(unsigned int *)(&DAT_006b3d56 + local_8 * 4 + param_2 * 0x4c);
+                    designers[param_2].assistant_salary[local_8];
             }
             else {
-                *(short *)(&DAT_006b3d4c + local_8 * 2 + param_2 * 0x4c) =
+                designers[param_2].assistants[local_8] =
                     (short)*(unsigned int *)(&DAT_0053e018 + local_8 * 4);
-                *(unsigned int *)(&DAT_006b3d56 + local_8 * 4 + param_2 * 0x4c) =
+                designers[param_2].assistant_salary[local_8] =
                     *(unsigned int *)(&DAT_0053e030 + local_8 * 4);
             }
             break;
         case 5:
             if (param_3 == 1) {
                 *(int *)(&DAT_0053e018 + local_8 * 4) =
-                    (int)*(short *)(&DAT_006ac4fc + local_8 * 2 + param_2 * 0x4c);
+                    (int)engineers[param_2].assistants[local_8];
                 *(unsigned int *)(&DAT_0053e030 + local_8 * 4) =
-                    *(unsigned int *)(&DAT_006ac506 + local_8 * 4 + param_2 * 0x4c);
+                    engineers[param_2].assistant_salary[local_8];
             }
             else {
-                *(short *)(&DAT_006ac4fc + local_8 * 2 + param_2 * 0x4c) =
+                engineers[param_2].assistants[local_8] =
                     (short)*(unsigned int *)(&DAT_0053e018 + local_8 * 4);
-                *(unsigned int *)(&DAT_006ac506 + local_8 * 4 + param_2 * 0x4c) =
+                engineers[param_2].assistant_salary[local_8] =
                     *(unsigned int *)(&DAT_0053e030 + local_8 * 4);
             }
             break;
         case 6:
             if (param_3 == 1) {
                 *(int *)(&DAT_0053e018 + local_8 * 4) =
-                    (int)*(short *)(&DAT_006ad16c + local_8 * 2 + param_2 * 0x4c);
+                    (int)mechanics[param_2].assistants[local_8];
                 *(unsigned int *)(&DAT_0053e030 + local_8 * 4) =
-                    *(unsigned int *)(&DAT_006ad176 + local_8 * 4 + param_2 * 0x4c);
+                    mechanics[param_2].assistant_salary[local_8];
             }
             else {
-                *(short *)(&DAT_006ad16c + local_8 * 2 + param_2 * 0x4c) =
+                mechanics[param_2].assistants[local_8] =
                     (short)*(unsigned int *)(&DAT_0053e018 + local_8 * 4);
-                *(unsigned int *)(&DAT_006ad176 + local_8 * 4 + param_2 * 0x4c) =
+                mechanics[param_2].assistant_salary[local_8] =
                     *(unsigned int *)(&DAT_0053e030 + local_8 * 4);
             }
             break;
         case 7:
             if (param_3 == 1) {
                 *(int *)(&DAT_0053e018 + local_8 * 4) =
-                    (int)*(short *)(&DAT_0069d25e + local_8 * 2 + param_2 * 0x4e);
+                    (int)commercial_managers[param_2].assistants[local_8];
                 *(unsigned int *)(&DAT_0053e030 + local_8 * 4) =
-                    *(unsigned int *)(&DAT_0069d268 + local_8 * 4 + param_2 * 0x4e);
+                    commercial_managers[param_2].assistant_salary[local_8];
             }
             else {
-                *(short *)(&DAT_0069d25e + local_8 * 2 + param_2 * 0x4e) =
+                commercial_managers[param_2].assistants[local_8] =
                     (short)*(unsigned int *)(&DAT_0053e018 + local_8 * 4);
-                *(unsigned int *)(&DAT_0069d268 + local_8 * 4 + param_2 * 0x4e) =
+                commercial_managers[param_2].assistant_salary[local_8] =
                     *(unsigned int *)(&DAT_0053e030 + local_8 * 4);
             }
             break;

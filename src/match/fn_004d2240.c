@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d2240.
 
+#include "control.h"
+
 extern unsigned int DAT_006803a8;
 extern unsigned int DAT_006803ac;
 extern unsigned char DAT_00690a10;
 extern unsigned char DAT_00690a42;
-extern unsigned char DAT_00692f88;
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_006be730;
 extern unsigned int DAT_006be734;
@@ -100,11 +101,11 @@ void FUN_004d2240(void)
         }
         for (; 0 < f.count; f.count = f.count - 1) {
             FUN_0044e800(f.index, 200, f.index * 0x14 + 0x50, 300, 0x14);
-            *(int *)(&DAT_00692f88 + (f.index + 1) * 0x40) = (int)f.keys[f.index];
+            page_controls[f.index + 1].key = (int)f.keys[f.index];
             f.index = f.index + 1;
         }
         FUN_0044e800(f.index + 5, 0x1b8, 0x127, 0x82, 0x1e);
-        *(unsigned int *)(&DAT_00692f88 + (f.index + 1) * 0x40) = 0x400d;
+        page_controls[f.index + 1].key = 0x400d;
         FUN_00407790((void *)FUN_004d39c0, 3);
     }
     FUN_0044e240(0x66, &DAT_00719f74, 0x235, 0x19d, 0, 0x401b, 0, 1, 0);

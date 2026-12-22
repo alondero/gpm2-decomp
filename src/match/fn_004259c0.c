@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004259c0.
 
+#include "staff.h"
 #include "driver.h"
 #include "team.h"
 
@@ -8,19 +9,11 @@ extern unsigned char DAT_005ca094;
 extern char DAT_005ca188[];
 extern char DAT_005ca18c[];
 extern int DAT_0069c994;
-extern char DAT_0069d240[];
-extern char DAT_0069d252[];
 extern char DAT_0069dc50[];
 extern char DAT_0069e0f0[];
-extern char DAT_006ac4e0[];
-extern char DAT_006ac4f2[];
 extern char DAT_006aceb0[];
-extern char DAT_006ad150[];
-extern char DAT_006ad162[];
 extern char DAT_006b10e0[];
 extern char DAT_006b30e0[];
-extern char DAT_006b3d30[];
-extern char DAT_006b3d42[];
 extern int DAT_006b7424;
 extern int DAT_006b7578;
 extern int DAT_006b7584;
@@ -154,9 +147,9 @@ void FUN_004259c0(void)
         _f.local_27c = (int)DAT_006dace0;
         FUN_004039a0(_f.local_27c, 0x91, _f.local_1c8, 0);
         _f.local_1c8 += 0xf;
-        FUN_00427c40((int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + FUN_00441710(DAT_006dc7e0) * 0x4c) * 0x14), 0xb9, _f.local_1c8, 0xb);
+        FUN_00427c40((int)(DAT_0069dc50 + (char)mechanics[FUN_00441710(DAT_006dc7e0)].id * 0x14), 0xb9, _f.local_1c8, 0xb);
         _f.local_1c8 += 0xf;
-        FUN_004039a0((int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + FUN_00441710(DAT_006dc7e0) * 0x4c) * 0x14), 0xb9, _f.local_1c8, 0);
+        FUN_004039a0((int)(DAT_0069dc50 + (char)mechanics[FUN_00441710(DAT_006dc7e0)].id * 0x14), 0xb9, _f.local_1c8, 0);
         return;
     case 0x48:
     case 0x4c:
@@ -186,16 +179,16 @@ void FUN_004259c0(void)
         FUN_004039a0((int)_f.local_1bc, 0x91, _f.local_1c8, 0);
         switch (DAT_006e9328) {
         case 4:
-            _f.local_1cc = (int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + DAT_006b7578 * 0x4c) * 0x14);
+            _f.local_1cc = (int)(DAT_006b10e0 + (char)designers[DAT_006b7578].id * 0x14);
             break;
         case 5:
-            _f.local_1cc = (int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + DAT_006b7578 * 0x4c) * 0x14);
+            _f.local_1cc = (int)(DAT_006aceb0 + (char)engineers[DAT_006b7578].id * 0x14);
             break;
         case 6:
-            _f.local_1cc = (int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + DAT_006b7578 * 0x4c) * 0x14);
+            _f.local_1cc = (int)(DAT_0069dc50 + (char)mechanics[DAT_006b7578].id * 0x14);
             break;
         case 7:
-            _f.local_1cc = (int)(DAT_006b30e0 + *(char *)(DAT_0069d240 + DAT_006b7578 * 0x4e) * 0x14);
+            _f.local_1cc = (int)(DAT_006b30e0 + (char)commercial_managers[DAT_006b7578].id * 0x14);
             break;
         case 8:
             _f.local_1cc = FUN_004087b0(DAT_006b7578);
@@ -251,23 +244,23 @@ void FUN_004259c0(void)
         switch (DAT_006e9328) {
         case 4:
             _f.local_1d4 = FUN_00441650(DAT_006dc7e0);
-            _f.local_1cc = (int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + _f.local_1d4 * 0x4c) * 0x14);
-            _f.local_1c4 = *(short *)(DAT_006b3d42 + _f.local_1d4 * 0x4c);
+            _f.local_1cc = (int)(DAT_006b10e0 + (char)designers[_f.local_1d4].id * 0x14);
+            _f.local_1c4 = designers[_f.local_1d4].morale;
             break;
         case 5:
             _f.local_1d4 = FUN_004416b0(DAT_006dc7e0);
-            _f.local_1cc = (int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + _f.local_1d4 * 0x4c) * 0x14);
-            _f.local_1c4 = *(short *)(DAT_006ac4f2 + _f.local_1d4 * 0x4c);
+            _f.local_1cc = (int)(DAT_006aceb0 + (char)engineers[_f.local_1d4].id * 0x14);
+            _f.local_1c4 = engineers[_f.local_1d4].morale;
             break;
         case 6:
             _f.local_1d4 = FUN_00441710(DAT_006dc7e0);
-            _f.local_1cc = (int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + _f.local_1d4 * 0x4c) * 0x14);
-            _f.local_1c4 = *(short *)(DAT_006ad162 + _f.local_1d4 * 0x4c);
+            _f.local_1cc = (int)(DAT_0069dc50 + (char)mechanics[_f.local_1d4].id * 0x14);
+            _f.local_1c4 = mechanics[_f.local_1d4].morale;
             break;
         case 7:
             _f.local_1d4 = FUN_00441770(DAT_006dc7e0);
-            _f.local_1cc = (int)(DAT_006b30e0 + *(char *)(DAT_0069d240 + _f.local_1d4 * 0x4e) * 0x14);
-            _f.local_1c4 = *(short *)(DAT_0069d252 + _f.local_1d4 * 0x4e);
+            _f.local_1cc = (int)(DAT_006b30e0 + (char)commercial_managers[_f.local_1d4].id * 0x14);
+            _f.local_1c4 = commercial_managers[_f.local_1d4].morale;
             break;
         case 8:
             _f.local_1cc = FUN_004087b0(DAT_0069c994);

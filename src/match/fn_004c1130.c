@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
 #include "team.h"
 
 extern int unused_0;
@@ -34,7 +35,7 @@ void FUN_004c1130(unsigned int param_1)
         pp = 0;
     }
     for (mm = 0, jj = 0; jj < 5; jj = jj + 1) {
-        mm = mm + (int)*(short *)(&DAT_006b3d4c + pp * 0x4c + jj * 2) *
+        mm = mm + (int)designers[pp].assistants[jj] *
             (jj + 1) * 0x14;
     }
     if (teams[param_1].facility_state[0] == 2) {
@@ -52,7 +53,7 @@ void FUN_004c1130(unsigned int param_1)
         pp = 0;
     }
     for (mm = 0, jj = 0; jj < 5; jj = jj + 1) {
-        mm = mm + (int)*(short *)(&DAT_006ac4fc + pp * 0x4c + jj * 2) *
+        mm = mm + (int)engineers[pp].assistants[jj] *
             (jj + 1) * 0x14;
     }
     if (teams[param_1].facility_state[1] == 2) {

@@ -93,7 +93,7 @@ void FUN_0052f410(void)
                     (*(short *)(DAT_00645d00 * 0x606 + 0x24 + DAT_00638ba8) != DAT_0057b2e6)) {
                     LoadStringA(DAT_006f7348, 0x1bf6, &DAT_006e8a00, 0xff);
                     frame.cc = (int)&DAT_006e8a00;
-                    FUN_00531b40((int)*(short *)(DAT_00645d00 * 0x606 + 0x24 + DAT_00638ba8), DAT_006e932c,
+                    FUN_00531b40((int)cars[DAT_00645d00].team, DAT_006e932c,
                         frame.text, frame.cc, 0);
                 }
                 else {
@@ -102,12 +102,12 @@ void FUN_0052f410(void)
                     FUN_0044d6d0(DAT_006e932c, frame.text, frame.ss, 0);
                 }
             }
-            else if ((*(short *)(DAT_00645d00 * 0x606 + 6 + DAT_00638ba8) == 0x8d) &&
-                (*(unsigned char *)(DAT_00645d00 * 0x606 + 0x514 + DAT_00638ba8) < 8)) {
+            else if ((cars[DAT_00645d00].state == 0x8d) &&
+                (cars[DAT_00645d00].status < 8)) {
                 frame.sprite = 0x82;
-                FUN_0049d850((int)*(short *)(DAT_00645d00 * 0x606 + DAT_00638ba8),
-                    (int)*(short *)(DAT_00645d00 * 0x606 + 2 + DAT_00638ba8), 0xc, 0xc);
-                if ((*(unsigned char *)(DAT_00645d00 * 0x606 + 0x21 + DAT_00638ba8) == 0) &&
+                FUN_0049d850((int)cars[DAT_00645d00].x,
+                    (int)cars[DAT_00645d00].y, 0xc, 0xc);
+                if ((cars[DAT_00645d00].lap == 0) &&
                     (cars[DAT_00645d00].status < 8)) {
                     cars[DAT_00645d00].track_position = (&DAT_00638bb0)[frame.sprite];
                     frame.sprite = frame.sprite + 1;

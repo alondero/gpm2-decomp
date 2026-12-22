@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
 #include "chassis.h"
 #include "driver.h"
 #include "team.h"
@@ -11,11 +12,7 @@
 typedef struct { unsigned char b[144]; } _copy_144;
 typedef struct { unsigned char b[3704]; } _copy_3704;
 #pragma pack(pop)
-extern unsigned char DAT_0069d241;
 extern unsigned char DAT_0069df00;
-extern unsigned char DAT_006ac4e1;
-extern unsigned char DAT_006ad151;
-extern unsigned char DAT_006b3d31;
 int FUN_00441650(int param_1);
 int FUN_004416b0(int param_1);
 int FUN_00441710(int param_1);
@@ -34,20 +31,20 @@ void FUN_005032e0(unsigned int param_1, unsigned int param_2)
 
     _f.local_8 = FUN_00441650(param_1);
     _f.uVar1 = FUN_00441650(param_2);
-    (&DAT_006b3d31)[_f.local_8 * 0x4c] = (unsigned char)param_2;
-    (&DAT_006b3d31)[_f.uVar1 * 0x4c] = (unsigned char)param_1;
+    designers[_f.local_8].team = (unsigned char)param_2;
+    designers[_f.uVar1].team = (unsigned char)param_1;
     _f.local_8 = FUN_004416b0(param_1);
     _f.uVar1 = FUN_004416b0(param_2);
-    (&DAT_006ac4e1)[_f.local_8 * 0x4c] = (unsigned char)param_2;
-    (&DAT_006ac4e1)[_f.uVar1 * 0x4c] = (unsigned char)param_1;
+    engineers[_f.local_8].team = (unsigned char)param_2;
+    engineers[_f.uVar1].team = (unsigned char)param_1;
     _f.local_8 = FUN_00441710(param_1);
     _f.uVar1 = FUN_00441710(param_2);
-    (&DAT_006ad151)[_f.local_8 * 0x4c] = (unsigned char)param_2;
-    (&DAT_006ad151)[_f.uVar1 * 0x4c] = (unsigned char)param_1;
+    mechanics[_f.local_8].team = (unsigned char)param_2;
+    mechanics[_f.uVar1].team = (unsigned char)param_1;
     _f.local_8 = FUN_00441770(param_1);
     _f.uVar1 = FUN_00441770(param_2);
-    (&DAT_0069d241)[_f.local_8 * 0x4e] = (unsigned char)param_2;
-    (&DAT_0069d241)[_f.uVar1 * 0x4e] = (unsigned char)param_1;
+    commercial_managers[_f.local_8].team = (unsigned char)param_2;
+    commercial_managers[_f.uVar1].team = (unsigned char)param_1;
     for (_f.local_8 = 0; (int)_f.local_8 < 0x4e; _f.local_8 = _f.local_8 + 1) {
         if (drivers[_f.local_8].team == param_1) {
             drivers[_f.local_8].team = (unsigned char)param_2;

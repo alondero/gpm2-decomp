@@ -9,16 +9,15 @@
 #undef sprintf
 #undef strcat
 #undef strchr
+#include "control.h"
 #include "team.h"
 
 extern short DAT_00645d02;
-extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
 extern char DAT_006dfa30;
-extern char DAT_006e574c;
 extern char DAT_006e8ef0;
 extern int DAT_006e932c;
 extern int DAT_006f7348;
@@ -66,17 +65,17 @@ void FUN_004f28d0(void)
         break;
     default:
         if (DAT_006e8ef0 == '\n') {
-            frame.value = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+            frame.value = panel_controls[DAT_00715090].value;
         }
         else {
-            frame.value = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+            frame.value = page_controls[DAT_00717610].value;
         }
         if (frame.value < 100) {
             if (DAT_006e8ef0 == '\n') {
-                DAT_0069c998 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                DAT_0069c998 = panel_controls[DAT_00715090].value;
             }
             else {
-                DAT_0069c998 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                DAT_0069c998 = page_controls[DAT_00717610].value;
             }
             if (DAT_0069c998 == 5) {
                 if (teams[DAT_006dc7e0].security_adviser != 5) {

@@ -135,3 +135,18 @@ def test_rename_leaves_tables_with_a_declared_layout_to_the_records_pass(ledger)
 
 def test_rename_avoids_a_name_the_function_already_uses(ledger):
     assert match_read.rename_proposals("extern int DAT_00700000;\nint f(int player)\n{\n    return DAT_00700000 + player;\n}\n") == []
+
+
+def test_padding_can_be_limited_to_named_headers(monkeypatch):
+    done = []
+    monkeypatch.setattr(match_read, "neutral_padding", lambda session, header: done.append(header))
+    monkeypatch.setattr(match, "Session", lambda: None)
+    match_read.main(["padding", "team.h"])
+    assert done == ["team.h"]
+
+
+def test_shifts_reach_every_part_of_the_compilers_symbol_block():
+    """A block holds about 14.5 declarations, so the shifts must leave no wide gap within one."""
+    places = sorted(count % 14.5 for count in match_read.SHIFTS)
+    gaps = [after - before for before, after in zip(places, places[1:] + [places[0] + 14.5])]
+    assert max(gaps) <= 2

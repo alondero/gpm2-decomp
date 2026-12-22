@@ -5,9 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "team.h"
 
-extern char DAT_00692f9c;
 extern char DAT_0069c874;
 extern char DAT_006bec10;
 extern char DAT_006bec2e;
@@ -76,7 +76,7 @@ void FUN_004f00f0(void)
     FUN_00406de0(frame.format7, frame.x, frame.y + 0xc, 0, 0xdc);
     frame.y = frame.y + 0x18;
     for (frame.outer_loop = 0; frame.outer_loop < 5; frame.outer_loop = frame.outer_loop + 1) {
-        frame.team = *(int *)(&DAT_00692f9c + (frame.outer_loop + 2) * 0x40);
+        frame.team = page_controls[frame.outer_loop + 2].value;
         if (teams[DAT_006dc7e0].tyre_supplier == frame.team) {
             DAT_006dd4f8 = 100;
         }

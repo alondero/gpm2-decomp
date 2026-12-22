@@ -5,6 +5,7 @@
 #define tolower tolower_hidden
 #include <windows.h>
 #undef tolower
+#include "control.h"
 
 struct record_flag_bit {
     unsigned int enabled:1;
@@ -70,9 +71,9 @@ void FUN_0044fa80(void)
                 if (candidate >= DAT_0071760c) {
                     candidate = 1;
                 }
-                if (*(int *)(&DAT_00692f7c + candidate * 0x40) - *(int *)(&DAT_00692f74 + candidate * 0x40) ==
+                if (page_controls[candidate].right - page_controls[candidate].left ==
                     0x3c) {
-                    if (((struct record_flag_bit *)(&DAT_00692fac + candidate * 0x40))->enabled == 0) {
+                    if (((struct record_flag_bit *)(&page_controls[candidate].flags))->enabled == 0) {
                         if (DAT_00695f14 == candidate) {
                             DAT_00695f14 = 0;
                             FUN_0044f460(candidate, 1);
@@ -92,13 +93,13 @@ void FUN_0044fa80(void)
             }
         }
     bottom_scan:
-        if ((DAT_00717610 != 0x270f) && (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) != 10)) goto function_done;
+        if ((DAT_00717610 != 0x270f) && (page_controls[DAT_00717610].type != 10)) goto function_done;
     scan_start:
         {
             for (index = 0; index < DAT_0071760c; index = index + 1) {
-                if (FUN_00407560(*(unsigned int *)(&DAT_00692f88 + index * 0x40), DAT_00715078) == 1) {
-                    if (((struct record_flag_bit *)(&DAT_00692fac + index * 0x40))->enabled == 0) {
-                        if (*(int *)(&DAT_00692f70 + index * 0x40) == 4) {
+                if (FUN_00407560(page_controls[index].key, DAT_00715078) == 1) {
+                    if (((struct record_flag_bit *)(&page_controls[index].flags))->enabled == 0) {
+                        if (page_controls[index].type == 4) {
                             DAT_00717610 = index;
                             (*DAT_00695f04)();
                             DAT_00717610 = 9999;

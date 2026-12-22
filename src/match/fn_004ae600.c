@@ -1,23 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ae600.
 
+#include "staff.h"
 #include "driver.h"
 #include "team.h"
 
 extern char DAT_0069ced0[];
-extern char DAT_0069d240[];
 extern char DAT_0069dc50[];
 extern char DAT_0069def0[];
 extern char DAT_0069e0f0[];
 extern char DAT_0069e890[];
-extern char DAT_006ac4e0[];
 extern char DAT_006aceb0[];
-extern char DAT_006ad150[];
 extern char DAT_006b10e0[];
 extern char DAT_006b1620[];
 extern char DAT_006b30e0[];
 extern char DAT_006b37d0[];
-extern char DAT_006b3d30[];
 extern char DAT_006b60d0[];
 extern char DAT_00716250[];
 extern char DAT_007191a8[];
@@ -210,51 +207,51 @@ int FUN_004ae600(int param_1)
         _f.local_8++;
     }
     for (_f.local_c = 0; _f.local_c < 0x20; _f.local_c++) {
-        if (_lwrite(param_1, (int)(DAT_006b3d30 + _f.local_c * 0x4c + 0x10), 1) == -1) {
+        if (_lwrite(param_1, (int)(&designers[_f.local_c].ability), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006b3d30 + _f.local_c * 0x4c + 1), 1) == -1) {
+        if (_lwrite(param_1, (int)(&designers[_f.local_c].team), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006b3d30 + _f.local_c * 0x4c), 1) == -1) {
+        if (_lwrite(param_1, (int)(&designers[_f.local_c]), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006ac4e0 + _f.local_c * 0x4c + 0x10), 1) == -1) {
+        if (_lwrite(param_1, (int)(&engineers[_f.local_c].ability), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006ac4e0 + _f.local_c * 0x4c + 1), 1) == -1) {
+        if (_lwrite(param_1, (int)(&engineers[_f.local_c].team), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006ac4e0 + _f.local_c * 0x4c), 1) == -1) {
+        if (_lwrite(param_1, (int)(&engineers[_f.local_c]), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006ad150 + _f.local_c * 0x4c + 0x10), 1) == -1) {
+        if (_lwrite(param_1, (int)(&mechanics[_f.local_c].ability), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006ad150 + _f.local_c * 0x4c + 1), 1) == -1) {
+        if (_lwrite(param_1, (int)(&mechanics[_f.local_c].team), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_006ad150 + _f.local_c * 0x4c), 1) == -1) {
+        if (_lwrite(param_1, (int)(&mechanics[_f.local_c]), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069d240 + _f.local_c * 0x4e + 0x10), 1) == -1) {
+        if (_lwrite(param_1, (int)(&commercial_managers[_f.local_c].ability), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069d240 + _f.local_c * 0x4e + 1), 1) == -1) {
+        if (_lwrite(param_1, (int)(&commercial_managers[_f.local_c].team), 1) == -1) {
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(DAT_0069d240 + _f.local_c * 0x4e), 1) == -1) {
+        if (_lwrite(param_1, (int)(&commercial_managers[_f.local_c]), 1) == -1) {
             return 0;
         }
         _f.local_8++;

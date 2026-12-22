@@ -1,22 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00422a10.
 
+#include "staff.h"
+
 extern char DAT_0058abc0[];
 extern short DAT_00645d02;
 extern char DAT_00690a10[];
 extern int DAT_0069c994;
-extern char DAT_0069d241[];
-extern char DAT_0069d248[];
-extern char DAT_0069d278[];
-extern char DAT_006ac4e1[];
-extern char DAT_006ac4e8[];
-extern char DAT_006ac516[];
-extern char DAT_006ad151[];
-extern char DAT_006ad158[];
-extern char DAT_006ad186[];
-extern char DAT_006b3d31[];
-extern char DAT_006b3d38[];
-extern char DAT_006b3d66[];
 extern int DAT_006b7420;
 extern int DAT_006b7578;
 extern char DAT_006dace0[];
@@ -91,22 +81,22 @@ void FUN_00422a10(void)
         _f.local_4 = 0;
         switch (DAT_006e9328) {
         case 4:
-            if (((&*(int *)(DAT_006b3d66 + DAT_0069c994 * 0x4c))[0] + 0) > atol((int)(DAT_00690a10 + 0x64))) {
+            if (((&designers[DAT_0069c994].assistant_salary[4])[0] + 0) > atol((int)(DAT_00690a10 + 0x64))) {
                 _f.local_4 = 1;
             }
             break;
         case 5:
-            if (((&*(int *)(DAT_006ac516 + DAT_0069c994 * 0x4c))[0] + 0) > atol((int)(DAT_00690a10 + 0x64))) {
+            if (((&engineers[DAT_0069c994].assistant_salary[4])[0] + 0) > atol((int)(DAT_00690a10 + 0x64))) {
                 _f.local_4 = 1;
             }
             break;
         case 6:
-            if ((*(int *)(DAT_006ad186 + DAT_0069c994 * 0x4c) + 0) > atol((int)(DAT_00690a10 + 0x64))) {
+            if ((mechanics[DAT_0069c994].assistant_salary[4] + 0) > atol((int)(DAT_00690a10 + 0x64))) {
                 _f.local_4 = 1;
             }
             break;
         case 7:
-            if (((&*(int *)(DAT_0069d278 + DAT_0069c994 * 0x4e))[0] + 0) > atol((int)(DAT_00690a10 + 0x64))) {
+            if (((&commercial_managers[DAT_0069c994].assistant_salary[4])[0] + 0) > atol((int)(DAT_00690a10 + 0x64))) {
                 _f.local_4 = 1;
             }
             break;
@@ -114,16 +104,16 @@ void FUN_00422a10(void)
         if (_f.local_4 != 0) {
             switch (DAT_006e9328) {
             case 4:
-                sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715ebc, *(int *)(DAT_006b3d66 + DAT_0069c994 * 0x4c));
+                sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715ebc, designers[DAT_0069c994].assistant_salary[4]);
                 break;
             case 5:
-                sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715ec0, *(int *)(DAT_006ac516 + DAT_0069c994 * 0x4c));
+                sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715ec0, engineers[DAT_0069c994].assistant_salary[4]);
                 break;
             case 6:
-                sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715ec4, *(int *)(DAT_006ad186 + DAT_0069c994 * 0x4c));
+                sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715ec4, mechanics[DAT_0069c994].assistant_salary[4]);
                 break;
             case 7:
-                sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715ec8, *(int *)(DAT_0069d278 + DAT_0069c994 * 0x4e));
+                sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715ec8, commercial_managers[DAT_0069c994].assistant_salary[4]);
                 break;
             }
             strcpy((int)(DAT_0058abc0 + 0x3072), (int)(DAT_00690a10 + 0x64));
@@ -148,16 +138,16 @@ void FUN_00422a10(void)
         if (atol((int)(DAT_00690a10 + 0x96)) <= 0) {
             switch (DAT_006e9328) {
             case 4:
-                sprintf((int)(DAT_00690a10 + 0x96), (int)DAT_00715ecc, *(int *)(DAT_006b3d38 + DAT_0069c994 * 0x4c));
+                sprintf((int)(DAT_00690a10 + 0x96), (int)DAT_00715ecc, designers[DAT_0069c994].contract_length);
                 break;
             case 5:
-                sprintf((int)(DAT_00690a10 + 0x96), (int)DAT_00715ed0, *(int *)(DAT_006ac4e8 + DAT_0069c994 * 0x4c));
+                sprintf((int)(DAT_00690a10 + 0x96), (int)DAT_00715ed0, engineers[DAT_0069c994].contract_length);
                 break;
             case 6:
-                sprintf((int)(DAT_00690a10 + 0x96), (int)DAT_00715ed4, *(int *)(DAT_006ad158 + DAT_0069c994 * 0x4c));
+                sprintf((int)(DAT_00690a10 + 0x96), (int)DAT_00715ed4, mechanics[DAT_0069c994].contract_length);
                 break;
             case 7:
-                sprintf((int)(DAT_00690a10 + 0x96), (int)DAT_00715ed8, *(int *)(DAT_0069d248 + DAT_0069c994 * 0x4e));
+                sprintf((int)(DAT_00690a10 + 0x96), (int)DAT_00715ed8, commercial_managers[DAT_0069c994].contract_length);
                 break;
             }
             FUN_0044eb90(3, 0);
@@ -177,16 +167,16 @@ void FUN_00422a10(void)
                 DAT_006b7420 = DAT_006e9328;
                 switch (DAT_006e9328) {
                 case 4:
-                    DAT_006b7578 = *(char *)(DAT_006b3d31 + DAT_0069c994 * 0x4c);
+                    DAT_006b7578 = (char)designers[DAT_0069c994].team;
                     break;
                 case 5:
-                    DAT_006b7578 = *(char *)(DAT_006ac4e1 + DAT_0069c994 * 0x4c);
+                    DAT_006b7578 = (char)engineers[DAT_0069c994].team;
                     break;
                 case 6:
-                    DAT_006b7578 = *(char *)(DAT_006ad151 + DAT_0069c994 * 0x4c);
+                    DAT_006b7578 = (char)mechanics[DAT_0069c994].team;
                     break;
                 case 7:
-                    DAT_006b7578 = *(char *)(DAT_0069d241 + DAT_0069c994 * 0x4e);
+                    DAT_006b7578 = (char)commercial_managers[DAT_0069c994].team;
                     break;
                 }
                 FUN_00425900(_f.local_4);

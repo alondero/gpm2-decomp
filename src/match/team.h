@@ -171,7 +171,7 @@ struct team {
     unsigned char season_wins;          /* +0x782 */
     unsigned char season_seconds;       /* +0x783 */
     unsigned char season_thirds;        /* +0x784 */
-    unsigned char staff_talks[4][33];   /* +0x785 state of talks, by role and person */
+    unsigned char staff_talks[4][33];   /* +0x785 talks held, by job (designer, mechanic, engineer, commercial) and person */
     unsigned char driver_talks[109];    /* +0x809 */
     char field_876[34];                 /* +0x876 */
     struct season_result history[10];   /* +0x898 */

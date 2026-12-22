@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern int unused_0;
 extern unsigned int DAT_0069c994;
@@ -28,7 +29,7 @@ void FUN_00449a90(void)
     iVar1 = (int)&DAT_006dace0;
     FUN_004039a0(iVar1, 0x22, 0x22, 4);
     for (; local_8 < 5; local_8 = local_8 + 1) {
-        FUN_00446ac0((&DAT_006e5724)[(local_8 + 2) * 0x10], (&DAT_006e5728)[(local_8 + 2) * 0x10], 4,
+        FUN_00446ac0(panel_controls[local_8 + 2].left, panel_controls[local_8 + 2].top, 4,
             DAT_0069c994 == local_8, 0x1cbb, local_8, 0);
     }
 }

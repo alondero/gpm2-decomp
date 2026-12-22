@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "team.h"
 
 extern char DAT_0067dc10;
@@ -13,7 +14,6 @@ extern int DAT_0069c99c;
 extern char DAT_006b2e40;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
-extern char DAT_006e5738;
 extern char DAT_006e8a00;
 extern int DAT_006e932c;
 extern int DAT_006f7348;
@@ -125,7 +125,7 @@ void FUN_0047b280(void)
         FUN_00405c90(2);
         for (f.local_50 = 0; f.local_50 < 10; f.local_50 = f.local_50 + 1) {
             FUN_00406630((&DAT_0067dc30)[f.local_50], 0x12, f.local_50 * 0x12 + 0x32, DAT_006f734c - 0x24, 0x12);
-            *(unsigned int *)(&DAT_006e5738 + (DAT_00715088 - 1) * 0x40) = f.local_4c[f.local_50];
+            panel_controls[DAT_00715088 - 1].key = f.local_4c[f.local_50];
         }
         FUN_00406770(0);
     }

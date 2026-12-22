@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern unsigned char DAT_00690a04;
 extern unsigned char DAT_00692f9c;
@@ -18,13 +19,13 @@ void FUN_004088f0(unsigned int param_1, unsigned int param_2)
     if (DAT_00690a04 != 0) {
     scan:
         local_c = local_c + 1;
-        if (*(int *)(&DAT_00692f9c + local_c * 0x40) < 100) goto scan;
+        if (page_controls[local_c].value < 100) goto scan;
         while (local_8 < param_2) {
             local_c = local_c + 1;
             local_8 = local_8 + 1;
         }
-        if ((param_2 == local_8) && (200 < *(int *)(&DAT_00692f9c + local_c * 0x40))) {
-            FUN_00451200(*(int *)(&DAT_00692f9c + local_c * 0x40) - 200);
+        if ((param_2 == local_8) && (200 < page_controls[local_c].value)) {
+            FUN_00451200(page_controls[local_c].value - 200);
         }
     }
 }

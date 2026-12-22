@@ -1,11 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041d970.
 
+#include "control.h"
+
 extern char DAT_00690a10;
-extern char DAT_00692f74;
-extern char DAT_00692f78;
-extern char DAT_00692f7c;
-extern char DAT_00692f80;
 extern char DAT_0069d268;
 extern char DAT_006ac506;
 extern char DAT_006ad176;
@@ -28,7 +26,7 @@ void FUN_0041d970(int param_1, int param_2)
     } frame;
 
     frame.left = param_1 * 4 + 0x14;
-    frame.baseline = *(int *)(&DAT_00692f74 + param_1 * 0x40);
+    frame.baseline = page_controls[param_1].left;
     frame.value = atol(&DAT_00690a10 + param_1 * 0x32);
     frame.width = (5 - param_1) * 6;
     switch(DAT_006e9328) {
@@ -46,12 +44,12 @@ void FUN_0041d970(int param_1, int param_2)
         break;
     }
     DAT_006dd4f8 = 0xb;
-    FUN_004a6230(&DAT_00715df8, frame.value, *(unsigned int *)(&DAT_00692f7c + param_1 * 0x40),
-        *(int *)(&DAT_00692f78 + param_1 * 0x40) + 2, 0);
+    FUN_004a6230(&DAT_00715df8, frame.value, page_controls[param_1].right,
+        page_controls[param_1].top + 2, 0);
     if ((param_2 & 2) != 0) {
-        FUN_0044d670(*(unsigned int *)(&DAT_00692f74 + param_1 * 0x40),
-            *(int *)(&DAT_00692f80 + param_1 * 0x40) - 0xf,
-            *(unsigned int *)(&DAT_00692f7c + param_1 * 0x40),
-            *(int *)(&DAT_00692f80 + param_1 * 0x40) + 1);
+        FUN_0044d670(page_controls[param_1].left,
+            page_controls[param_1].bottom - 0xf,
+            page_controls[param_1].right,
+            page_controls[param_1].bottom + 1);
     }
 }

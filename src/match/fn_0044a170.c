@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern unsigned char DAT_00692f74;
 extern unsigned char DAT_00692f78;
@@ -50,9 +51,9 @@ void FUN_0044a170(int param_1, unsigned char param_2, unsigned int param_3)
     int pp;
 
     qq = 0;
-    gg = *(int *)(&DAT_00692f74 + param_1 * 0x40);
-    tt = *(int *)(&DAT_00692f78 + param_1 * 0x40);
-    pp = *(int *)(&DAT_00692f7c + param_1 * 0x40);
+    gg = page_controls[param_1].left;
+    tt = page_controls[param_1].top;
+    pp = page_controls[param_1].right;
     DAT_00697444 = param_1;
     FUN_0044ac50(DAT_00697444, 0x42);
     DAT_00697440 = 0x50;
@@ -76,11 +77,11 @@ void FUN_0044a170(int param_1, unsigned char param_2, unsigned int param_3)
         gg = 0;
     }
     ww = (unsigned int)(unsigned char)(&DAT_00716fc0)[param_2] * 0x10;
-    if (0x1cb < *(int *)(&DAT_00692f80 + param_1 * 0x40) + ww) {
-        tt = *(int *)(&DAT_00692f78 + param_1 * 0x40) - ww;
+    if (0x1cb < page_controls[param_1].bottom + ww) {
+        tt = page_controls[param_1].top - ww;
     }
     else {
-        tt = *(int *)(&DAT_00692f80 + param_1 * 0x40);
+        tt = page_controls[param_1].bottom;
     }
     if (tt < 0x15) {
         tt = 0x15;

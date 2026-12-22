@@ -1,24 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a7350.
 
+#include "staff.h"
+
 extern unsigned char DAT_006515b0;
 extern unsigned char DAT_006515d6[];
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_006ac4fc;
-extern unsigned char DAT_006ac4fe;
-extern unsigned char DAT_006ac500;
-extern unsigned char DAT_006ac502;
-extern unsigned char DAT_006ac504;
-extern unsigned char DAT_006ad16c;
-extern unsigned char DAT_006ad16e;
-extern unsigned char DAT_006ad170;
-extern unsigned char DAT_006ad172;
-extern unsigned char DAT_006ad174;
-extern unsigned char DAT_006b3d4c;
-extern unsigned char DAT_006b3d4e;
-extern unsigned char DAT_006b3d50;
-extern unsigned char DAT_006b3d52;
-extern unsigned char DAT_006b3d54;
 int FUN_00441650(int param_1);
 int FUN_004416b0(int param_1);
 int FUN_00441710(int param_1);
@@ -46,27 +33,27 @@ void FUN_004a7350(void)
         switch (frame.outer) {
         case 0:
             frame.result = FUN_00441650(DAT_0069c994);
-            frame.values[1] = (int)*(short *)(&DAT_006b3d54 + frame.result * 0x4c);
-            frame.values[2] = (int)*(short *)(&DAT_006b3d52 + frame.result * 0x4c);
-            frame.values[3] = (int)*(short *)(&DAT_006b3d50 + frame.result * 0x4c);
-            frame.values[4] = (int)*(short *)(&DAT_006b3d4e + frame.result * 0x4c);
-            frame.values[5] = (int)*(short *)(&DAT_006b3d4c + frame.result * 0x4c);
+            frame.values[1] = (int)designers[frame.result].assistants[4];
+            frame.values[2] = (int)designers[frame.result].assistants[3];
+            frame.values[3] = (int)designers[frame.result].assistants[2];
+            frame.values[4] = (int)designers[frame.result].assistants[1];
+            frame.values[5] = (int)designers[frame.result].assistants[0];
             break;
         case 1:
             frame.result = FUN_004416b0(DAT_0069c994);
-            frame.values[1] = (int)*(short *)(&DAT_006ac504 + frame.result * 0x4c);
-            frame.values[2] = (int)*(short *)(&DAT_006ac502 + frame.result * 0x4c);
-            frame.values[3] = (int)*(short *)(&DAT_006ac500 + frame.result * 0x4c);
-            frame.values[4] = (int)*(short *)(&DAT_006ac4fe + frame.result * 0x4c);
-            frame.values[5] = (int)*(short *)(&DAT_006ac4fc + frame.result * 0x4c);
+            frame.values[1] = (int)engineers[frame.result].assistants[4];
+            frame.values[2] = (int)engineers[frame.result].assistants[3];
+            frame.values[3] = (int)engineers[frame.result].assistants[2];
+            frame.values[4] = (int)engineers[frame.result].assistants[1];
+            frame.values[5] = (int)engineers[frame.result].assistants[0];
             break;
         case 2:
             frame.result = FUN_00441710(DAT_0069c994);
-            frame.values[1] = (int)*(short *)(&DAT_006ad174 + frame.result * 0x4c);
-            frame.values[2] = (int)*(short *)(&DAT_006ad172 + frame.result * 0x4c);
-            frame.values[3] = (int)*(short *)(&DAT_006ad170 + frame.result * 0x4c);
-            frame.values[4] = (int)*(short *)(&DAT_006ad16e + frame.result * 0x4c);
-            frame.values[5] = (int)*(short *)(&DAT_006ad16c + frame.result * 0x4c);
+            frame.values[1] = (int)mechanics[frame.result].assistants[4];
+            frame.values[2] = (int)mechanics[frame.result].assistants[3];
+            frame.values[3] = (int)mechanics[frame.result].assistants[2];
+            frame.values[4] = (int)mechanics[frame.result].assistants[1];
+            frame.values[5] = (int)mechanics[frame.result].assistants[0];
             break;
         }
         frame.remaining = (int)*(short *)(&DAT_006515b0 + DAT_0069c994 * 0x62 + frame.outer * 2);

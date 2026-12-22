@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00441b60.
 
+#include "staff.h"
+
 extern char DAT_00697430[];
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
@@ -22,16 +24,16 @@ void FUN_00441b60(void)
     case 0:
         switch (DAT_0069c998) {
         case 1:
-            *(char *)(DAT_006b3d40 + DAT_0069c99c * 0x4c) = *(char *)DAT_00697430;
+            designers[DAT_0069c99c].ability = *(char *)DAT_00697430;
             break;
         case 2:
-            *(char *)(DAT_006ac4f0 + DAT_0069c99c * 0x4c) = *(char *)DAT_00697430;
+            engineers[DAT_0069c99c].ability = *(char *)DAT_00697430;
             break;
         case 3:
-            *(char *)(DAT_006ad160 + DAT_0069c99c * 0x4c) = *(char *)DAT_00697430;
+            mechanics[DAT_0069c99c].ability = *(char *)DAT_00697430;
             break;
         case 4:
-            *(char *)(DAT_0069d250 + DAT_0069c99c * 0x4e) = *(char *)DAT_00697430;
+            commercial_managers[DAT_0069c99c].ability = *(char *)DAT_00697430;
             break;
         case 5:
             *(char *)(DAT_0069df01 + (DAT_0069c99c << 5)) = *(char *)DAT_00697430;

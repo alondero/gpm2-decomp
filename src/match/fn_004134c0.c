@@ -6,9 +6,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "driver.h"
 
-extern unsigned char DAT_00692f7c;
 extern unsigned char DAT_006adb2b;
 extern unsigned char DAT_006dace0;
 extern unsigned char DAT_006dd4f8;
@@ -169,7 +169,7 @@ void FUN_004134c0(void)
         LoadStringA(DAT_006f7348, 0x2780, &DAT_006dace0, 0xff);
         f.slot17 = &DAT_006dace0;
         sprintf(f.text, f.slot17, (short)DAT_00716120 + 1);
-        f.xcache = *(int *)((char *)&DAT_00692f7c + (f.outer + 4) * 0x40) + 3;
+        f.xcache = page_controls[f.outer + 4].right + 3;
         FUN_004039a0(f.text, f.xcache, 0x183, 0);
         DAT_006dd4f8 = 0xb;
         FUN_00414700(DAT_006e8b04, f.outer, 0);

@@ -9,7 +9,6 @@ extern char DAT_005b7981[];
 extern int DAT_0069c994;
 extern char DAT_0069def0[];
 extern char DAT_0069e0f0[];
-extern char DAT_0069f3e2[];
 extern unsigned char DAT_006adb1e;
 extern char DAT_006b60d0[];
 extern char DAT_006dace0[];
@@ -501,21 +500,21 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
             strcpy((int)_f.local_d4, "img12501.pcx");
         }
         else {
-            if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position > *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
+            if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position > (short)teams[_f.local_2a0].history[DAT_006adb1e].position) {
                 LoadStringA(DAT_006f7348, 0x1100, (int)DAT_006dace0, 0xff);
                 _f.local_3d0 = (int)DAT_006dace0;
                 sprintf((int)_f.local_b0, _f.local_3d0, _f.local_304);
                 strcpy((int)_f.local_d4, (int)DAT_0071aec4);
             }
             else {
-                if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position == *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
+                if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position == (short)teams[_f.local_2a0].history[DAT_006adb1e].position) {
                     LoadStringA(DAT_006f7348, 0x2745, (int)DAT_006dace0, 0xff);
                     _f.local_3d4 = (int)DAT_006dace0;
                     sprintf((int)_f.local_b0, _f.local_3d4, _f.local_304);
                     strcpy((int)_f.local_d4, (int)DAT_0071aed0);
                 }
                 else {
-                    if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position < *(short *)(DAT_0069f3e2 + _f.local_2a0 * 0xe78 + DAT_006adb1e * 0x1c)) {
+                    if ((short)teams[_f.local_2a0].history[DAT_006adb1e - 1].position < (short)teams[_f.local_2a0].history[DAT_006adb1e].position) {
                         LoadStringA(DAT_006f7348, 0x1102, (int)DAT_006dace0, 0xff);
                         _f.local_3d8 = (int)DAT_006dace0;
                         sprintf((int)_f.local_b0, _f.local_3d8, _f.local_304);

@@ -84,7 +84,7 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
         FUN_00475390(param_1, 0xf, _f.local_f4);
         chassis[param_1][param_2].condition[param_3] = 0x64;
         if (teams[param_1].best_part[param_3] < _f.local_f8 && param_3 != 0xa) {
-            *(char *)(DAT_006b47d6 + param_1 * 0x1b0 + param_2 * 0x90 + param_3) = 0;
+            chassis[param_1][param_2].field_56[param_3] = 0;
         }
         chassis[param_1][param_2].weight = FUN_00459eb0(param_1, param_2);
         FUN_00456dc0(param_1, param_2, param_3, param_4, 1);

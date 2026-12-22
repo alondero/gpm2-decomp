@@ -1,9 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046a260.
 
+#include "chassis.h"
+#include "control.h"
+
 extern short DAT_00645d02;
-extern char DAT_00692f70;
-extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_006b4796;
@@ -105,21 +106,21 @@ void FUN_0046a260(void)
     FUN_0044e240(1, &DAT_00717c10, 0x4a, 0x8c, 4, 0x4026, 0, 0, 8);
     FUN_0044e240(2, &DAT_00717c14, 0x36, 0x8c, 4, 0x4028, 0, 0, 0x10);
     FUN_0046f600(0x13, 0x8c, 0x35, 0xa0, 0, 3, local_cc, 0);
-    *(unsigned int *)(&DAT_00692f9c + (DAT_0071760c - 1) * 0x40) = 4;
+    page_controls[DAT_0071760c - 1].value = 4;
     FUN_0044e980(3, 0x69, 0x66, 0x65, 0x3c);
     sprintf(local_cc, &DAT_00717c18,
         (int)*(short *)(&DAT_006b4796 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0));
     FUN_0044e240(0xb, &DAT_00717c1c, 0xa8, 199, 4, 0x4026, 0, 0, 8);
     FUN_0044e240(0xc, &DAT_00717c20, 0x94, 199, 4, 0x4028, 0, 0, 0x10);
     FUN_0046f600(0x94, 0xdc, 0xbc, 0xee, 0, 3, local_cc, 0);
-    *(unsigned int *)(&DAT_00692f9c + (DAT_0071760c - 1) * 0x40) = 0xd;
+    page_controls[DAT_0071760c - 1].value = 0xd;
     FUN_0044e980(0xe, 0xc5, 0xb9, 0x41, 0x41);
     sprintf(local_cc, &DAT_00717c24,
         (int)*(short *)(&DAT_006b4798 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0));
     FUN_0044e240(0x15, &DAT_00717c28, 0x15b, 199, 4, 0x4026, 0, 0, 8);
     FUN_0044e240(0x16, &DAT_00717c2c, 0x147, 199, 4, 0x4028, 0, 0, 0x10);
     FUN_0046f600(0x147, 0xdc, 0x16d, 0xee, 0, 3, local_cc, 0);
-    *(unsigned int *)(&DAT_00692f9c + (DAT_0071760c - 1) * 0x40) = 0x17;
+    page_controls[DAT_0071760c - 1].value = 0x17;
     FUN_0044e980(0x18, 0x179, 0xb9, 0x3c, 0x3c);
     FUN_0044e980(0x20, 0x1c1, 0x106, 0x5a, 0x5a);
     FUN_0044e240(0x1e, &DAT_00717c30, 0x19f, 0x147, 4, 0x4026, 0, 0, 8);
@@ -135,7 +136,7 @@ void FUN_0046a260(void)
     sprintf(local_cc, &DAT_00717c50,
         (int)*(short *)(&DAT_006b47f6 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0));
     FUN_0046f600(0xb8, 0x147, 0xe7, 0x15b, 0, 3, local_cc, 0);
-    *(unsigned int *)(&DAT_00692f9c + (DAT_0071760c - 1) * 0x40) = 0x2a;
+    page_controls[DAT_0071760c - 1].value = 0x2a;
     FUN_0044e240(0x3c, &DAT_00717c54, 0x43, 0x39, 1, 0, 0, 0x57, 0x8000);
     if (((DAT_00645d02 == 5) || (DAT_00645d02 == 6)) || (DAT_00645d02 == 7)) {
         FUN_00450010(DAT_0071760c - 1);
@@ -147,8 +148,8 @@ void FUN_0046a260(void)
     FUN_0046aad0();
     if (DAT_00645d02 == 6) {
         for (local_d0 = 5; local_d0 < (DAT_0071760c + 0); local_d0 = local_d0 + 1) {
-            if ((*(int *)(&DAT_00692f70 + local_d0 * 0x40) == 9) ||
-                (*(int *)(&DAT_00692f70 + local_d0 * 0x40) == 3)) {
+            if ((page_controls[local_d0].type == 9) ||
+                (page_controls[local_d0].type == 3)) {
                 FUN_00450010(local_d0);
             }
         }

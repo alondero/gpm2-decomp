@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "team.h"
 
 extern unsigned char DAT_0069e0f0;
@@ -11,8 +12,6 @@ extern unsigned char DAT_006b7588;
 extern unsigned int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern char DAT_006dd4f8;
-extern unsigned int DAT_006e5728;
-extern unsigned char DAT_006e574c;
 extern unsigned int DAT_006f7348;
 extern unsigned int DAT_00715088;
 int FUN_00406de0();
@@ -59,7 +58,7 @@ outer_increment:
     f.outer++;
 outer_test:
     if (((int)DAT_00715088 - 4 + 0) > f.outer) {
-        f.team = *(unsigned int *)(&DAT_006e574c + (f.outer + 4) * 0x40);
+        f.team = panel_controls[f.outer + 4].value;
         if (DAT_006b7588 == f.team) {
             DAT_006dd4f8 = 'd';
         }
@@ -67,7 +66,7 @@ outer_test:
             DAT_006dd4f8 = -0x24;
         }
         FUN_00406de0(&DAT_0069e0f0 + (unsigned int)teams[f.team].name * 0x14, 0x14,
-            (&DAT_006e5728)[(f.outer + 4) * 0x10] - DAT_006be744, 0, (int)DAT_006dd4f8);
+            panel_controls[f.outer + 4].top - DAT_006be744, 0, (int)DAT_006dd4f8);
         for (f.inner = 0; f.inner < 3; f.inner++) {
             if ((DAT_006b7575 == f.inner) && (DAT_006b7588 == f.team)) {
                 DAT_006dd4f8 = -0x24;
@@ -83,14 +82,14 @@ outer_test:
             }
             if (0 <= f.index) {
                 FUN_00406de0(FUN_004087b0(f.index), f.coords[f.inner],
-                    (&DAT_006e5728)[(f.outer + 4) * 0x10] - DAT_006be744, 0,
+                    panel_controls[f.outer + 4].top - DAT_006be744, 0,
                     (int)DAT_006dd4f8);
             }
             else {
                 LoadStringA(DAT_006f7348, 0x125c, &DAT_006dace0, 0xff);
                 f.string5 = &DAT_006dace0;
                 FUN_00406de0(f.string5, f.coords[f.inner],
-                    (&DAT_006e5728)[(f.outer + 4) * 0x10] - DAT_006be744, 0, (int)DAT_006dd4f8);
+                    panel_controls[f.outer + 4].top - DAT_006be744, 0, (int)DAT_006dd4f8);
             }
         }
         goto outer_increment;

@@ -3,44 +3,17 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "staff.h"
+#include "team.h"
 
-extern unsigned char DAT_0069d241;
-extern unsigned char DAT_0069d242;
-extern unsigned char DAT_0069d244;
-extern unsigned char DAT_0069d248;
-extern unsigned char DAT_0069d254;
-extern unsigned char DAT_0069d25e;
-extern unsigned char DAT_0069d268;
 extern unsigned char DAT_0069eee4;
 extern unsigned char DAT_0069f2b5;
 extern unsigned char DAT_0069f2d6;
 extern unsigned char DAT_0069f2f7;
 extern unsigned char DAT_0069f318;
-extern unsigned char DAT_006ac4e1;
-extern unsigned char DAT_006ac4e2;
-extern unsigned char DAT_006ac4e4;
-extern unsigned char DAT_006ac4e8;
-extern unsigned char DAT_006ac4f4;
-extern unsigned char DAT_006ac4f8;
 extern unsigned char DAT_006ac4fc;
-extern unsigned char DAT_006ac506;
-extern unsigned char DAT_006ad151;
-extern unsigned char DAT_006ad152;
-extern unsigned char DAT_006ad154;
-extern unsigned char DAT_006ad158;
-extern unsigned char DAT_006ad164;
-extern unsigned char DAT_006ad168;
 extern unsigned char DAT_006ad16c;
-extern unsigned char DAT_006ad176;
-extern unsigned char DAT_006b3d31;
-extern unsigned char DAT_006b3d32;
-extern unsigned char DAT_006b3d34;
-extern unsigned char DAT_006b3d38;
-extern unsigned char DAT_006b3d3c;
-extern unsigned char DAT_006b3d44;
-extern unsigned char DAT_006b3d48;
 extern unsigned char DAT_006b3d4c;
-extern unsigned char DAT_006b3d56;
 int FUN_004244a0(unsigned int param_1, int param_2);
 int FUN_00441650(int param_1);
 int FUN_004416b0(int param_1);
@@ -59,102 +32,102 @@ void FUN_00423b40(int param_1, int param_2, int param_3, unsigned int param_4, u
     } frame;
 
     frame.iVar3 = FUN_00441650(param_3);
-    frame.cached = (char)(&DAT_006b3d31)[param_2 * 0x4c];
+    frame.cached = (char)designers[param_2].team;
     switch(param_1) {
     case 4:
-        (&DAT_006b3d32)[frame.iVar3 * 0x4c] = (&DAT_006b3d31)[frame.iVar3 * 0x4c];
-        (&DAT_006b3d32)[param_2 * 0x4c] = (&DAT_006b3d31)[param_2 * 0x4c];
-        *(unsigned int *)(&DAT_006b3d38 + frame.iVar3 * 0x4c) = 1;
-        (&DAT_006b3d31)[frame.iVar3 * 0x4c] = (&DAT_006b3d31)[param_2 * 0x4c];
-        (&DAT_006b3d31)[param_2 * 0x4c] = (unsigned char)param_3;
-        *(unsigned int *)(&DAT_006b3d34 + param_2 * 0x4c) = param_4;
-        *(unsigned int *)(&DAT_006b3d38 + param_2 * 0x4c) = param_5;
-        (&DAT_006b3d3c)[param_2 * 0x4c] = (unsigned char)param_5;
-        *(unsigned int *)(&DAT_006b3d44 + param_2 * 0x4c) = param_6;
-        *(unsigned int *)(&DAT_006b3d48 + param_2 * 0x4c) = param_7;
+        designers[frame.iVar3].last_team = designers[frame.iVar3].team;
+        designers[param_2].last_team = designers[param_2].team;
+        designers[frame.iVar3].contract_length = 1;
+        designers[frame.iVar3].team = designers[param_2].team;
+        designers[param_2].team = (unsigned char)param_3;
+        designers[param_2].salary = param_4;
+        designers[param_2].contract_length = param_5;
+        designers[param_2].contract_left = (unsigned char)param_5;
+        designers[param_2].race_bonus = param_6;
+        designers[param_2].championship_bonus = param_7;
         for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
             frame.uVar1 = *(short *)(&DAT_006b3d4c + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2);
-            frame.uVar2 = *(unsigned int *)(&DAT_006b3d56 + frame.iVar3 * 0x4c + frame.local_18 * 4);
+            frame.uVar2 = designers[frame.iVar3].assistant_salary[frame.local_18];
             *(short *)(&DAT_006b3d4c + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2) =
-                *(short *)(&DAT_006b3d4c + frame.local_18 * 2 + param_2 * 0x4c);
-            *(unsigned int *)(&DAT_006b3d56 + frame.iVar3 * 0x4c + frame.local_18 * 4) =
-                *(unsigned int *)(&DAT_006b3d56 + frame.local_18 * 4 + param_2 * 0x4c);
-            *(short *)(&DAT_006b3d4c + frame.local_18 * 2 + param_2 * 0x4c) = frame.uVar1;
-            *(unsigned int *)(&DAT_006b3d56 + frame.local_18 * 4 + param_2 * 0x4c) = frame.uVar2;
+                designers[param_2].assistants[frame.local_18];
+            designers[frame.iVar3].assistant_salary[frame.local_18] =
+                designers[param_2].assistant_salary[frame.local_18];
+            designers[param_2].assistants[frame.local_18] = frame.uVar1;
+            designers[param_2].assistant_salary[frame.local_18] = frame.uVar2;
         }
         (&DAT_0069f2b5)[(param_2 + 0x40000000 - 0x40000000) + param_3 * 0xe78] = 0;
         FUN_004244a0(param_1, frame.iVar3);
         break;
     case 5:
         frame.iVar3 = FUN_004416b0(param_3);
-        frame.cached = (char)(&DAT_006ac4e1)[param_2 * 0x4c];
-        (&DAT_006ac4e2)[frame.iVar3 * 0x4c] = (&DAT_006ac4e1)[frame.iVar3 * 0x4c];
-        (&DAT_006ac4e2)[param_2 * 0x4c] = (&DAT_006ac4e1)[param_2 * 0x4c];
-        *(unsigned int *)(&DAT_006ac4e8 + frame.iVar3 * 0x4c) = 1;
-        (&DAT_006ac4e1)[frame.iVar3 * 0x4c] = (&DAT_006ac4e1)[param_2 * 0x4c];
-        (&DAT_006ac4e1)[param_2 * 0x4c] = (unsigned char)param_3;
-        *(unsigned int *)(&DAT_006ac4e4 + param_2 * 0x4c) = param_4;
-        *(unsigned int *)(&DAT_006ac4e8 + param_2 * 0x4c) = param_5;
-        *(unsigned int *)(&DAT_006ac4f4 + param_2 * 0x4c) = param_6;
-        *(unsigned int *)(&DAT_006ac4f8 + param_2 * 0x4c) = param_7;
+        frame.cached = (char)engineers[param_2].team;
+        engineers[frame.iVar3].last_team = engineers[frame.iVar3].team;
+        engineers[param_2].last_team = engineers[param_2].team;
+        engineers[frame.iVar3].contract_length = 1;
+        engineers[frame.iVar3].team = engineers[param_2].team;
+        engineers[param_2].team = (unsigned char)param_3;
+        engineers[param_2].salary = param_4;
+        engineers[param_2].contract_length = param_5;
+        engineers[param_2].race_bonus = param_6;
+        engineers[param_2].championship_bonus = param_7;
         for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
             frame.uVar1 = *(short *)(&DAT_006ac4fc + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2);
-            frame.uVar2 = *(unsigned int *)(&DAT_006ac506 + frame.iVar3 * 0x4c + frame.local_18 * 4);
+            frame.uVar2 = engineers[frame.iVar3].assistant_salary[frame.local_18];
             *(short *)(&DAT_006ac4fc + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2) =
-                *(short *)(&DAT_006ac4fc + frame.local_18 * 2 + param_2 * 0x4c);
-            *(unsigned int *)(&DAT_006ac506 + frame.iVar3 * 0x4c + frame.local_18 * 4) =
-                *(unsigned int *)(&DAT_006ac506 + frame.local_18 * 4 + param_2 * 0x4c);
-            *(short *)(&DAT_006ac4fc + frame.local_18 * 2 + param_2 * 0x4c) = frame.uVar1;
-            *(unsigned int *)(&DAT_006ac506 + frame.local_18 * 4 + param_2 * 0x4c) = frame.uVar2;
+                engineers[param_2].assistants[frame.local_18];
+            engineers[frame.iVar3].assistant_salary[frame.local_18] =
+                engineers[param_2].assistant_salary[frame.local_18];
+            engineers[param_2].assistants[frame.local_18] = frame.uVar1;
+            engineers[param_2].assistant_salary[frame.local_18] = frame.uVar2;
         }
         (&DAT_0069f2f7)[(param_2 + 0x40000000 - 0x40000000) + param_3 * 0xe78] = 0;
         FUN_004244a0(param_1, frame.iVar3);
         break;
     case 6:
         frame.iVar3 = FUN_00441710(param_3);
-        frame.cached = (char)(&DAT_006ad151)[param_2 * 0x4c];
-        (&DAT_006ad152)[frame.iVar3 * 0x4c] = (&DAT_006ad151)[frame.iVar3 * 0x4c];
-        (&DAT_006ad152)[param_2 * 0x4c] = (&DAT_006ad151)[param_2 * 0x4c];
-        *(unsigned int *)(&DAT_006ad158 + frame.iVar3 * 0x4c) = 1;
-        (&DAT_006ad151)[frame.iVar3 * 0x4c] = (&DAT_006ad151)[param_2 * 0x4c];
-        (&DAT_006ad151)[param_2 * 0x4c] = (unsigned char)param_3;
-        *(unsigned int *)(&DAT_006ad154 + param_2 * 0x4c) = param_4;
-        *(unsigned int *)(&DAT_006ad158 + param_2 * 0x4c) = param_5;
-        *(unsigned int *)(&DAT_006ad164 + param_2 * 0x4c) = param_6;
-        *(unsigned int *)(&DAT_006ad168 + param_2 * 0x4c) = param_7;
+        frame.cached = (char)mechanics[param_2].team;
+        mechanics[frame.iVar3].last_team = mechanics[frame.iVar3].team;
+        mechanics[param_2].last_team = mechanics[param_2].team;
+        mechanics[frame.iVar3].contract_length = 1;
+        mechanics[frame.iVar3].team = mechanics[param_2].team;
+        mechanics[param_2].team = (unsigned char)param_3;
+        mechanics[param_2].salary = param_4;
+        mechanics[param_2].contract_length = param_5;
+        mechanics[param_2].race_bonus = param_6;
+        mechanics[param_2].championship_bonus = param_7;
         for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
             frame.uVar1 = *(short *)(&DAT_006ad16c + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2);
-            frame.uVar2 = *(unsigned int *)(&DAT_006ad176 + frame.iVar3 * 0x4c + frame.local_18 * 4);
+            frame.uVar2 = mechanics[frame.iVar3].assistant_salary[frame.local_18];
             *(short *)(&DAT_006ad16c + (frame.iVar3 * 0x13) * 4 + frame.local_18 * 2) =
-                *(short *)(&DAT_006ad16c + frame.local_18 * 2 + param_2 * 0x4c);
-            *(unsigned int *)(&DAT_006ad176 + frame.iVar3 * 0x4c + frame.local_18 * 4) =
-                *(unsigned int *)(&DAT_006ad176 + frame.local_18 * 4 + param_2 * 0x4c);
-            *(short *)(&DAT_006ad16c + frame.local_18 * 2 + param_2 * 0x4c) = frame.uVar1;
-            *(unsigned int *)(&DAT_006ad176 + frame.local_18 * 4 + param_2 * 0x4c) = frame.uVar2;
+                mechanics[param_2].assistants[frame.local_18];
+            mechanics[frame.iVar3].assistant_salary[frame.local_18] =
+                mechanics[param_2].assistant_salary[frame.local_18];
+            mechanics[param_2].assistants[frame.local_18] = frame.uVar1;
+            mechanics[param_2].assistant_salary[frame.local_18] = frame.uVar2;
         }
         (&DAT_0069f2d6)[(param_2 + 0x40000000 - 0x40000000) + param_3 * 0xe78] = 0;
         FUN_004244a0(param_1, frame.iVar3);
         break;
     case 7:
         frame.iVar3 = FUN_00441770(param_3);
-        frame.cached = (char)(&DAT_0069d241)[param_2 * 0x4e];
-        (&DAT_0069d242)[frame.iVar3 * 0x4e] = (&DAT_0069d241)[frame.iVar3 * 0x4e];
-        (&DAT_0069d242)[param_2 * 0x4e] = (&DAT_0069d241)[param_2 * 0x4e];
-        *(unsigned int *)(&DAT_0069d248 + frame.iVar3 * 0x4e) = 1;
-        (&DAT_0069d241)[frame.iVar3 * 0x4e] = (&DAT_0069d241)[param_2 * 0x4e];
-        (&DAT_0069d241)[param_2 * 0x4e] = (unsigned char)param_3;
-        *(unsigned int *)(&DAT_0069d244 + param_2 * 0x4e) = param_4;
-        *(unsigned int *)(&DAT_0069d248 + param_2 * 0x4e) = param_5;
-        (&DAT_0069d254)[param_2 * 0x4e] = (unsigned char)param_6;
+        frame.cached = (char)commercial_managers[param_2].team;
+        commercial_managers[frame.iVar3].last_team = commercial_managers[frame.iVar3].team;
+        commercial_managers[param_2].last_team = commercial_managers[param_2].team;
+        commercial_managers[frame.iVar3].contract_length = 1;
+        commercial_managers[frame.iVar3].team = commercial_managers[param_2].team;
+        commercial_managers[param_2].team = (unsigned char)param_3;
+        commercial_managers[param_2].salary = param_4;
+        commercial_managers[param_2].contract_length = param_5;
+        commercial_managers[param_2].field_14 = (unsigned char)param_6;
         for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
-            frame.uVar1 = *(short *)(&DAT_0069d25e + frame.local_18 * 2 + frame.iVar3 * 0x4e);
-            frame.uVar2 = *(unsigned int *)(&DAT_0069d268 + frame.local_18 * 4 + frame.iVar3 * 0x4e);
-            *(short *)(&DAT_0069d25e + frame.local_18 * 2 + frame.iVar3 * 0x4e) =
-                *(short *)(&DAT_0069d25e + frame.local_18 * 2 + param_2 * 0x4e);
-            *(unsigned int *)(&DAT_0069d268 + frame.local_18 * 4 + frame.iVar3 * 0x4e) =
-                *(unsigned int *)(&DAT_0069d268 + frame.local_18 * 4 + param_2 * 0x4e);
-            *(short *)(&DAT_0069d25e + frame.local_18 * 2 + param_2 * 0x4e) = frame.uVar1;
-            *(unsigned int *)(&DAT_0069d268 + frame.local_18 * 4 + param_2 * 0x4e) = frame.uVar2;
+            frame.uVar1 = commercial_managers[frame.iVar3].assistants[frame.local_18];
+            frame.uVar2 = commercial_managers[frame.iVar3].assistant_salary[frame.local_18];
+            commercial_managers[frame.iVar3].assistants[frame.local_18] =
+                commercial_managers[param_2].assistants[frame.local_18];
+            commercial_managers[frame.iVar3].assistant_salary[frame.local_18] =
+                commercial_managers[param_2].assistant_salary[frame.local_18];
+            commercial_managers[param_2].assistants[frame.local_18] = frame.uVar1;
+            commercial_managers[param_2].assistant_salary[frame.local_18] = frame.uVar2;
         }
         (&DAT_0069f318)[(param_2 + 0x40000000 - 0x40000000) + param_3 * 0xe78] = 0;
         FUN_004244a0(param_1, frame.iVar3);

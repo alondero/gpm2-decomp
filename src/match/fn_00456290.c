@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "team.h"
 
 extern unsigned int DAT_0068040c;
@@ -12,7 +13,6 @@ extern unsigned int DAT_0069c99c;
 extern unsigned int DAT_006be744;
 extern unsigned char DAT_006dace0;
 extern short DAT_006dc7e0;
-extern unsigned char DAT_006e5738;
 extern unsigned int DAT_006f7348;
 extern unsigned int DAT_006f734c;
 extern unsigned int DAT_00715088;
@@ -70,7 +70,7 @@ void FUN_00456290(int param_1)
         if (teams[DAT_006dc7e0].part_owned[DAT_0069c99c][frame.row] != 16) {
             FUN_00406630(teams[DAT_006dc7e0].part_owned[DAT_0069c99c][frame.row], 0x12,
                 frame.row * 0x12 + 0x32, DAT_006f734c - 0x24, 0x12);
-            *(unsigned int *)(&DAT_006e5738 + (DAT_00715088 - 1) * 0x40) = frame.keys[frame.row];
+            panel_controls[DAT_00715088 - 1].key = frame.keys[frame.row];
         }
     }
     DAT_0068040c = FUN_00456dc0(DAT_0069c994, DAT_0069c998, DAT_0069c99c, 0, 2);

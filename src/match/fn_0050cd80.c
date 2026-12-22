@@ -321,7 +321,7 @@ void FUN_0050cd80(void)
                 _f.local_c4++;
             }
             else {
-                _f.local_c0 = (int)(DAT_006b4780 + (_f.local_17c + 0) * 0x1b0 + _f.local_270 * 0x90 + 0x2e);
+                _f.local_c0 = (int)(chassis[_f.local_17c][_f.local_270].condition);
                 for (_f.local_4 = 0; _f.local_4 < 0x13; _f.local_4++) {
                     if (FUN_005115b0(_f.local_17c, _f.local_270, _f.local_4) != 0) {
                         if (*(short *)(_f.local_c0) == 0) {

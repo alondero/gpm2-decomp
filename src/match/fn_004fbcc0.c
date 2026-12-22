@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef atoi
 #undef sprintf
+#include "control.h"
 #include "car.h"
 #include "chassis.h"
 #include "team.h"
@@ -125,7 +126,7 @@ void FUN_004fbcc0(void)
     FUN_0044eb90(9, 0);
     FUN_00509e50(0x7f02);
     for (f.i = 0; DAT_0071760c > f.i; f.i = f.i + 1) {
-        *(unsigned int *)(&DAT_00692fac + f.i * 0x40) = *(unsigned int *)(&DAT_00692fac + f.i * 0x40) | 3;
+        page_controls[f.i].flags = page_controls[f.i].flags | 3;
     }
     FUN_0045c0a0(1);
     if ((teams[f.car].field_afa < 300) &&

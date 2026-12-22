@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00429910.
 
+#include "staff.h"
 #include "driver.h"
 
 extern int DAT_0057b2ee;
 extern char DAT_00690a10;
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
-extern char DAT_0069d250;
 extern char DAT_0069dc50;
 extern char DAT_0069eb30;
 extern char DAT_0069eee4;
@@ -17,12 +17,9 @@ extern char DAT_0069eeec;
 extern char DAT_0069eef0;
 extern char DAT_0069eef4;
 extern char DAT_0069eef5;
-extern char DAT_006ac4f0;
 extern char DAT_006aceb0;
-extern char DAT_006ad160;
 extern char DAT_006b10e0;
 extern char DAT_006b30e0;
-extern char DAT_006b3d40;
 extern int DAT_006b7420;
 extern char DAT_006b7574;
 extern short DAT_006dc7e0;
@@ -85,25 +82,25 @@ void FUN_00429910(void)
         switch(DAT_006e9328) {
         case 4:
             (&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + DAT_006dc7e0 * 0xe78] =
-                (&DAT_006b3d40)[DAT_0069c994 * 0x4c];
+                designers[DAT_0069c994].ability;
             strcpy((char *)(DAT_006dc7e0 * 0xe78 + (DAT_006e9328 - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
                 &DAT_006b10e0 + DAT_0069c994 * 0x14);
             break;
         case 5:
             (&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + DAT_006dc7e0 * 0xe78] =
-                (&DAT_006ac4f0)[DAT_0069c994 * 0x4c];
+                engineers[DAT_0069c994].ability;
             strcpy((char *)(DAT_006dc7e0 * 0xe78 + (DAT_006e9328 - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
                 &DAT_006aceb0 + DAT_0069c994 * 0x14);
             break;
         case 6:
             (&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + DAT_006dc7e0 * 0xe78] =
-                (&DAT_006ad160)[DAT_0069c994 * 0x4c];
+                mechanics[DAT_0069c994].ability;
             strcpy((char *)(DAT_006dc7e0 * 0xe78 + (DAT_006e9328 - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
                 &DAT_0069dc50 + DAT_0069c994 * 0x14);
             break;
         case 7:
             (&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + DAT_006dc7e0 * 0xe78] =
-                (&DAT_0069d250)[DAT_0069c994 * 0x4e];
+                commercial_managers[DAT_0069c994].ability;
             strcpy((char *)(DAT_006dc7e0 * 0xe78 + (DAT_006e9328 - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
                 &DAT_006b30e0 + DAT_0069c994 * 0x14);
             break;

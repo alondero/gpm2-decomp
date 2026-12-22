@@ -1,10 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00473090.
 
-extern char DAT_00692f90;
-extern char DAT_00692f94;
-extern char DAT_006e5740;
-extern char DAT_006e5744;
+#include "control.h"
+
 extern char DAT_006e8ef0;
 
 void FUN_00473090(int param_1, int param_2, unsigned int param_3, int param_4)
@@ -29,14 +27,14 @@ void FUN_00473090(int param_1, int param_2, unsigned int param_3, int param_4)
     }
     if (DAT_006e8ef0 == 10) {
         for (; f.index <= param_2; f.index++) {
-            *(unsigned int *)(&DAT_006e5744 + f.index * 0x40) = ((param_3 < 1) ? 0 : 2) + f.width;
-            *(int *)(&DAT_006e5740 + f.index * 0x40) = *(int *)(&DAT_006e5744 + f.index * 0x40) - 1;
+            panel_controls[f.index].field_24 = ((param_3 < 1) ? 0 : 2) + f.width;
+            panel_controls[f.index].field_20 = panel_controls[f.index].field_24 - 1;
         }
     }
     else {
         for (; f.index <= param_2; f.index++) {
-            *(unsigned int *)(&DAT_00692f94 + f.index * 0x40) = ((param_3 < 1) ? 0 : 2) + f.width;
-            *(int *)(&DAT_00692f90 + f.index * 0x40) = *(int *)(&DAT_00692f94 + f.index * 0x40) - 1;
+            page_controls[f.index].field_24 = ((param_3 < 1) ? 0 : 2) + f.width;
+            page_controls[f.index].field_20 = page_controls[f.index].field_24 - 1;
         }
     }
 }

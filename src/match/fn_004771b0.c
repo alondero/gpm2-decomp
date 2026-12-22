@@ -5,14 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "team.h"
 
-extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern char DAT_0069e0f0;
 extern char DAT_006dace0;
 extern short DAT_006dc7e0;
-extern char DAT_006e574c;
 extern char DAT_006e8a00;
 extern char DAT_006e8ef0;
 extern int DAT_006e932c;
@@ -120,12 +119,12 @@ void FUN_004771b0(void)
         FUN_004757b0();
         break;
     default:
-        if (((DAT_006e8ef0 == 10 ? *(int *)(&DAT_006e574c + DAT_00715090 * 0x40) : *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40)) != DAT_0069c994) && ((DAT_006e8ef0 == 10 ? *(int *)(&DAT_006e574c + DAT_00715090 * 0x40) : *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40)) < 100)) {
+        if (((DAT_006e8ef0 == 10 ? panel_controls[DAT_00715090].value : page_controls[DAT_00717610].value) != DAT_0069c994) && ((DAT_006e8ef0 == 10 ? panel_controls[DAT_00715090].value : page_controls[DAT_00717610].value) < 100)) {
             if (DAT_006e8ef0 == 10) {
-                DAT_0069c994 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                DAT_0069c994 = panel_controls[DAT_00715090].value;
             }
             else {
-                DAT_0069c994 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                DAT_0069c994 = page_controls[DAT_00717610].value;
             }
             FUN_00477030();
             FUN_0044d6a0(0x32, 0x6e, 0x140, 0x100);

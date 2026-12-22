@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "team.h"
 
 extern char DAT_00692f9c;
@@ -69,20 +70,20 @@ void FUN_00460720(void)
         break;
     default:
         if (DAT_006e8ef0 == '\n') {
-            f.local_d4 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+            f.local_d4 = panel_controls[DAT_00715090].value;
         }
         else {
-            f.local_d4 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+            f.local_d4 = page_controls[DAT_00717610].value;
         }
         if (f.local_d4 >= 100) {
             FUN_00450ad0();
         }
         else {
             if (DAT_006e8ef0 == '\n') {
-                f.local_d0 = *(int *)(&DAT_006e574c + DAT_00715090 * 0x40);
+                f.local_d0 = panel_controls[DAT_00715090].value;
             }
             else {
-                f.local_d0 = *(int *)(&DAT_00692f9c + DAT_00717610 * 0x40);
+                f.local_d0 = page_controls[DAT_00717610].value;
             }
             if (teams[DAT_006dc7e0].facility_state[f.local_d0] == 0) {
                 if (*(unsigned int *)(&DAT_00717680 + f.local_d0 * 4) >

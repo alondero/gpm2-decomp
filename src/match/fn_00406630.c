@@ -1,10 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00406630.
 
-extern unsigned int DAT_006e5724;
-extern unsigned int DAT_006e5728;
-extern unsigned int DAT_006e572c;
-extern unsigned char DAT_006e5730;
+#include "control.h"
+
 extern unsigned int DAT_00715088;
 extern unsigned char DAT_007152c8;
 int FUN_00405f00(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
@@ -12,8 +10,8 @@ int FUN_00405f00(unsigned int param_1, char *param_2, unsigned int param_3, int 
 void FUN_00406630(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5)
 {
     FUN_00405f00(param_1, &DAT_007152c8, param_2, param_3, 0, 0, 0, 0, 4);
-    (&DAT_006e572c)[(DAT_00715088 - 1) * 0x10] =
-        (&DAT_006e5724)[(DAT_00715088 - 1) * 0x10] + param_4;
-    *(int *)(&DAT_006e5730 + (DAT_00715088 - 1) * 0x40) =
-        (&DAT_006e5728)[(DAT_00715088 - 1) * 0x10] + param_5;
+    panel_controls[DAT_00715088 - 1].right =
+        panel_controls[DAT_00715088 - 1].left + param_4;
+    panel_controls[DAT_00715088 - 1].bottom =
+        panel_controls[DAT_00715088 - 1].top + param_5;
 }

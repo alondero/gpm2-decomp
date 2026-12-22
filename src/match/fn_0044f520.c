@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern unsigned int DAT_00690a00;
-extern unsigned char DAT_00692f70;
 extern unsigned char DAT_00692f91;
 extern int (*DAT_00695f04)();
 extern unsigned int DAT_006973c0;
@@ -23,15 +23,15 @@ void FUN_0044f520(void)
 
     DAT_00690a00 = DAT_00690a00 | 4;
     if (((DAT_00715078 == 0) && (DAT_00717610 == 9999)) ||
-        ((DAT_00717610 != 9999 && (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 10)))) {
+        ((DAT_00717610 != 9999 && (page_controls[DAT_00717610].type == 10)))) {
         DAT_00717610 = FUN_0044fce0();
         if (DAT_00717610 != 9999) {
-            if ((*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 4) ||
-                (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 0xb)) {
+            if ((page_controls[DAT_00717610].type == 4) ||
+                (page_controls[DAT_00717610].type == 0xb)) {
                 (*DAT_00695f04)();
                 DAT_00717610 = 9999;
             }
-            else if (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 3) {
+            else if (page_controls[DAT_00717610].type == 3) {
                 if (((&DAT_00692f91)[DAT_00717610 * 0x40] & 4) == 4) {
                     selected = DAT_00717610;
                     DAT_00717610 = 0xfffffffe;
@@ -40,8 +40,8 @@ void FUN_0044f520(void)
                 }
                 FUN_0046f490(DAT_00717610);
             }
-            else if ((*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 9) ||
-                (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 10)) {
+            else if ((page_controls[DAT_00717610].type == 9) ||
+                (page_controls[DAT_00717610].type == 10)) {
                 DAT_006973c0 = 5;
                 DAT_00690a00 = DAT_00690a00 | 1;
                 (*DAT_00695f04)();
@@ -49,8 +49,8 @@ void FUN_0044f520(void)
             }
             else {
                 FUN_0044eb90(DAT_00717610, 0x40);
-                if ((*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 8) ||
-                    (*(int *)(&DAT_00692f70 + DAT_00717610 * 0x40) == 0x10)) {
+                if ((page_controls[DAT_00717610].type == 8) ||
+                    (page_controls[DAT_00717610].type == 0x10)) {
                     FUN_004505d0();
                 }
             }

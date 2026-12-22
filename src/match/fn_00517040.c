@@ -1,11 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00517040.
 
+#include "staff.h"
+
 extern int DAT_0054e12c;
 extern int DAT_0067d828;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern signed char DAT_006ad160[];
 extern unsigned char DAT_006b47ae[];
 extern int DAT_00715090;
 extern unsigned char DAT_0071be80[];
@@ -28,7 +29,7 @@ void FUN_00517040(void)
         DAT_0067d828 = 1;
         changed = DAT_0067d828;
         DAT_0054e12c = DAT_0071be88[DAT_0071be90] +
-            (9 - DAT_006ad160[FUN_00441710(DAT_0069c994) * 76]) * 1000;
+            (9 - (char)mechanics[FUN_00441710(DAT_0069c994)].ability) * 1000;
     }
     FUN_00406e20(0);
     if (changed != 0) {

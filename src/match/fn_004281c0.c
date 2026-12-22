@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004281c0.
 
+#include "staff.h"
 #include "driver.h"
 
 extern char DAT_00428990[];
@@ -10,29 +11,13 @@ extern char DAT_00429170[];
 extern int DAT_0069c920;
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
-extern char DAT_0069d240[];
-extern char DAT_0069d244[];
-extern char DAT_0069d24c[];
 extern char DAT_0069d24e[];
 extern char DAT_0069dc50[];
-extern char DAT_006ac4e0[];
-extern char DAT_006ac4e4[];
-extern char DAT_006ac4ec[];
 extern char DAT_006ac4ee[];
 extern char DAT_006aceb0[];
-extern char DAT_006ad150[];
-extern char DAT_006ad154[];
-extern char DAT_006ad15c[];
 extern char DAT_006ad15e[];
-extern char DAT_006adb21[];
-extern char DAT_006adb24[];
-extern char DAT_006adb28[];
-extern char DAT_006adb29[];
 extern char DAT_006b10e0[];
 extern char DAT_006b30e0[];
-extern char DAT_006b3d30[];
-extern char DAT_006b3d34[];
-extern char DAT_006b3d3c[];
 extern char DAT_006b3d3e[];
 extern int DAT_006b7414;
 extern int DAT_006b7424;
@@ -82,27 +67,27 @@ void FUN_004281c0(void)
 
     switch (DAT_006e9328) {
     case 4:
-        DAT_0069c920 = (int)(DAT_006b10e0 + *(char *)(DAT_006b3d30 + DAT_0069c994 * 0x4c) * 0x14);
-        DAT_006b7414 = *(int *)(DAT_006b3d34 + DAT_0069c994 * 0x4c);
-        _f.local_168 = *(unsigned char *)(DAT_006b3d3c + DAT_0069c994 * 0x4c);
+        DAT_0069c920 = (int)(DAT_006b10e0 + (char)designers[DAT_0069c994].id * 0x14);
+        DAT_006b7414 = designers[DAT_0069c994].salary;
+        _f.local_168 = designers[DAT_0069c994].contract_left;
         DAT_006b7574 = *(char *)(DAT_006b3d3e + DAT_0069c994 * 0x4c);
         break;
     case 5:
-        DAT_0069c920 = (int)(DAT_006aceb0 + *(char *)(DAT_006ac4e0 + DAT_0069c994 * 0x4c) * 0x14);
-        DAT_006b7414 = *(int *)(DAT_006ac4e4 + DAT_0069c994 * 0x4c);
-        _f.local_168 = *(unsigned char *)(DAT_006ac4ec + DAT_0069c994 * 0x4c);
+        DAT_0069c920 = (int)(DAT_006aceb0 + (char)engineers[DAT_0069c994].id * 0x14);
+        DAT_006b7414 = engineers[DAT_0069c994].salary;
+        _f.local_168 = engineers[DAT_0069c994].contract_left;
         DAT_006b7574 = *(char *)(DAT_006ac4ee + DAT_0069c994 * 0x4c);
         break;
     case 6:
-        DAT_0069c920 = (int)(DAT_0069dc50 + *(char *)(DAT_006ad150 + DAT_0069c994 * 0x4c) * 0x14);
-        DAT_006b7414 = *(int *)(DAT_006ad154 + DAT_0069c994 * 0x4c);
-        _f.local_168 = *(unsigned char *)(DAT_006ad15c + DAT_0069c994 * 0x4c);
+        DAT_0069c920 = (int)(DAT_0069dc50 + (char)mechanics[DAT_0069c994].id * 0x14);
+        DAT_006b7414 = mechanics[DAT_0069c994].salary;
+        _f.local_168 = mechanics[DAT_0069c994].contract_left;
         DAT_006b7574 = *(char *)(DAT_006ad15e + DAT_0069c994 * 0x4c);
         break;
     case 7:
-        DAT_0069c920 = (int)(DAT_006b30e0 + *(char *)(DAT_0069d240 + DAT_0069c994 * 0x4e) * 0x14);
-        DAT_006b7414 = *(int *)(DAT_0069d244 + DAT_0069c994 * 0x4e);
-        _f.local_168 = *(unsigned char *)(DAT_0069d24c + DAT_0069c994 * 0x4e);
+        DAT_0069c920 = (int)(DAT_006b30e0 + (char)commercial_managers[DAT_0069c994].id * 0x14);
+        DAT_006b7414 = commercial_managers[DAT_0069c994].salary;
+        _f.local_168 = commercial_managers[DAT_0069c994].contract_left;
         DAT_006b7574 = *(char *)(DAT_0069d24e + DAT_0069c994 * 0x4e);
         break;
     }

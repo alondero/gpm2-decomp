@@ -21,7 +21,7 @@ void FUN_004c0ca0(void)
             if (0 <= frame.first) {
                 frame.second = FUN_004417d0(frame.loop, 1) - 1;
                 if ((0 <= frame.second) &&
-                    (drivers[frame.second].salary < *(unsigned int *)(&DAT_006adb24 + frame.first * 0xae))) {
+                    (drivers[frame.second].salary < (unsigned int)drivers[frame.first].salary)) {
                     drivers[frame.second].seat = 2;
                     drivers[frame.first].seat = 1;
                 }
@@ -30,7 +30,7 @@ void FUN_004c0ca0(void)
             if (0 <= frame.first) {
                 frame.second = FUN_004417d0(frame.loop, 0) - 1;
                 if ((0 <= frame.second) &&
-                    (drivers[frame.second].salary < *(unsigned int *)(&DAT_006adb24 + frame.first * 0xae))) {
+                    (drivers[frame.second].salary < (unsigned int)drivers[frame.first].salary)) {
                     drivers[frame.second].seat = 1;
                     drivers[frame.first].seat = 0;
                 }
@@ -39,7 +39,7 @@ void FUN_004c0ca0(void)
             if (0 <= frame.first) {
                 frame.second = FUN_004417d0(frame.loop, 1) - 1;
                 if ((0 <= frame.second) &&
-                    (drivers[frame.second].salary < *(unsigned int *)(&DAT_006adb24 + frame.first * 0xae))) {
+                    (drivers[frame.second].salary < (unsigned int)drivers[frame.first].salary)) {
                     drivers[frame.second].seat = 2;
                     drivers[frame.first].seat = 1;
                 }

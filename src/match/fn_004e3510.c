@@ -9,24 +9,17 @@
 #undef sprintf
 #undef strcat
 #undef strcpy
+#include "staff.h"
 #include "driver.h"
 #include "team.h"
 
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_0069d240;
-extern unsigned char DAT_0069d24c;
 extern unsigned char DAT_0069dc50;
 extern unsigned char DAT_0069defd;
 extern unsigned char DAT_0069defe;
-extern unsigned char DAT_006ac4e0;
-extern unsigned char DAT_006ac4ec;
 extern unsigned char DAT_006aceb0;
-extern unsigned char DAT_006ad150;
-extern unsigned char DAT_006ad15c;
 extern unsigned char DAT_006b10e0;
 extern unsigned char DAT_006b30e0;
-extern unsigned char DAT_006b3d30;
-extern unsigned char DAT_006b3d3c;
 extern unsigned char DAT_006b60d0;
 extern unsigned char DAT_006b65f0;
 extern unsigned char DAT_006b6604;
@@ -172,8 +165,8 @@ void FUN_004e3510(void)
             break;
         case 2:
             f.iVar3 = FUN_00441650(DAT_0069c994);
-            strcpy(f.local_bc, &DAT_006b10e0 + (char)(&DAT_006b3d30)[f.iVar3 * 0x4c] * 0x14);
-            if (0 < (&DAT_006b3d3c)[f.iVar3 * 0x4c]) {
+            strcpy(f.local_bc, &DAT_006b10e0 + (char)designers[f.iVar3].id * 0x14);
+            if (0 < designers[f.iVar3].contract_left) {
                 f.iVar3 = (unsigned int)teams[DAT_0069c994].contracts[0].person;
                 if (f.iVar3 == 0x21) {
                     LoadStringA(DAT_006f7348, 0x21ff, &DAT_006dace0, 0xff);
@@ -184,7 +177,7 @@ void FUN_004e3510(void)
                     strcpy(f.local_60, (char *)&teams[DAT_0069c994] + 0x3c6);
                 }
                 else {
-                    strcpy(f.local_60, &DAT_006b10e0 + (char)(&DAT_006b3d30)[f.iVar3 * 0x4c] * 0x14);
+                    strcpy(f.local_60, &DAT_006b10e0 + (char)designers[f.iVar3].id * 0x14);
                 }
             }
             else {
@@ -195,8 +188,8 @@ void FUN_004e3510(void)
             break;
         case 3:
             f.iVar3 = FUN_004416b0(DAT_0069c994);
-            strcpy(f.local_bc, &DAT_006aceb0 + (char)(&DAT_006ac4e0)[f.iVar3 * 0x4c] * 0x14);
-            if (0 < (&DAT_006ac4ec)[f.iVar3 * 0x4c]) {
+            strcpy(f.local_bc, &DAT_006aceb0 + (char)engineers[f.iVar3].id * 0x14);
+            if (0 < engineers[f.iVar3].contract_left) {
                 f.iVar3 = (unsigned int)teams[DAT_0069c994].contracts[1].person;
                 if (f.iVar3 == 0x21) {
                     LoadStringA(DAT_006f7348, 0x21ff, &DAT_006dace0, 0xff);
@@ -207,7 +200,7 @@ void FUN_004e3510(void)
                     strcpy(f.local_60, (char *)&teams[DAT_0069c994] + 0x3fa);
                 }
                 else {
-                    strcpy(f.local_60, &DAT_006aceb0 + (char)(&DAT_006ac4e0)[f.iVar3 * 0x4c] * 0x14);
+                    strcpy(f.local_60, &DAT_006aceb0 + (char)engineers[f.iVar3].id * 0x14);
                 }
             }
             else {
@@ -218,8 +211,8 @@ void FUN_004e3510(void)
             break;
         case 4:
             f.iVar3 = FUN_00441710(DAT_0069c994);
-            strcpy(f.local_bc, &DAT_0069dc50 + (char)(&DAT_006b3d30)[f.iVar3 * 0x4c] * 0x14);
-            if (0 < (&DAT_006ad15c)[f.iVar3 * 0x4c]) {
+            strcpy(f.local_bc, &DAT_0069dc50 + (char)designers[f.iVar3].id * 0x14);
+            if (0 < mechanics[f.iVar3].contract_left) {
                 f.iVar3 = (unsigned int)teams[DAT_0069c994].contracts[2].person;
                 if (f.iVar3 == 0x21) {
                     LoadStringA(DAT_006f7348, 0x21ff, &DAT_006dace0, 0xff);
@@ -230,7 +223,7 @@ void FUN_004e3510(void)
                     strcpy(f.local_60, (char *)&teams[DAT_0069c994] + 0x42e);
                 }
                 else {
-                    strcpy(f.local_60, &DAT_0069dc50 + (char)(&DAT_006ad150)[f.iVar3 * 0x4c] * 0x14);
+                    strcpy(f.local_60, &DAT_0069dc50 + (char)mechanics[f.iVar3].id * 0x14);
                 }
             }
             else {
@@ -241,8 +234,8 @@ void FUN_004e3510(void)
             break;
         case 5:
             f.iVar3 = FUN_00441770(DAT_0069c994);
-            strcpy(f.local_bc, &DAT_006b30e0 + (char)(&DAT_006b3d30)[f.iVar3 * 0x4c] * 0x14);
-            if (0 < (&DAT_0069d24c)[f.iVar3 * 0x4e]) {
+            strcpy(f.local_bc, &DAT_006b30e0 + (char)designers[f.iVar3].id * 0x14);
+            if (0 < commercial_managers[f.iVar3].contract_left) {
                 f.iVar3 = (unsigned int)teams[DAT_0069c994].contracts[3].person;
                 if (f.iVar3 == 0x21) {
                     LoadStringA(DAT_006f7348, 0x21ff, &DAT_006dace0, 0xff);
@@ -253,7 +246,7 @@ void FUN_004e3510(void)
                     strcpy(f.local_60, (char *)&teams[DAT_0069c994] + 0x462);
                 }
                 else {
-                    strcpy(f.local_60, &DAT_006b30e0 + (char)(&DAT_0069d240)[f.iVar3 * 0x4e] * 0x14);
+                    strcpy(f.local_60, &DAT_006b30e0 + (char)commercial_managers[f.iVar3].id * 0x14);
                 }
             }
             else {
