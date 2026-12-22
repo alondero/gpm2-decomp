@@ -7,37 +7,33 @@ extern char DAT_00629da0[];
 
 int FUN_004b2a00(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int local_c;
-        int count;
-        int count_2;
-    } _f;
-#pragma pack(pop)
+    int this_count;
+    int count;
+    int i;
+    int local_1;
 
-    _f.i = 0;
-    _f.count = 0;
-    _f.local_c = 0;
-    _f.count_2 = 0;
-    while ((unsigned int)_f.count_2 < 0xc350) {
-        if (*(unsigned char *)(DAT_0061b340 + _f.count) > 0x7e) {
-            for (_f.i = 0; (unsigned int)(*(unsigned char *)(DAT_0061b340 + _f.count) - 0x7f & 0xffff) > _f.i; _f.i++) {
-                *(char *)(DAT_00629da0 + _f.count_2) = *(char *)(DAT_0061b341 + _f.count);
-                _f.count_2++;
+    i = 0;
+    this_count = 0;
+    local_1 = 0;
+    count = 0;
+    while ((unsigned int)count < 0xc350) {
+        if (*(unsigned char *)(DAT_0061b340 + this_count) > 0x7e) {
+            for (i = 0; (unsigned int)(*(unsigned char *)(DAT_0061b340 + this_count) - 0x7f & 0xffff) > i; i++) {
+                *(char *)(DAT_00629da0 + count) = *(char *)(DAT_0061b341 + this_count);
+                count++;
             }
-            _f.count++;
-            _f.count++;
+            this_count++;
+            this_count++;
         }
         else {
-            _f.local_c = *(unsigned char *)(DAT_0061b340 + _f.count);
-            _f.count++;
-            for (_f.i = 0; (unsigned int)_f.local_c > _f.i; _f.i++) {
-                *(char *)(DAT_00629da0 + _f.count_2) = *(char *)(DAT_0061b340 + _f.count);
-                _f.count++;
-                _f.count_2++;
+            local_1 = *(unsigned char *)(DAT_0061b340 + this_count);
+            this_count++;
+            for (i = 0; (unsigned int)local_1 > i; i++) {
+                *(char *)(DAT_00629da0 + count) = *(char *)(DAT_0061b340 + this_count);
+                this_count++;
+                count++;
             }
         }
     }
-    return _f.count_2;
+    return count;
 }

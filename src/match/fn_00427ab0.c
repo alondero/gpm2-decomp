@@ -7,20 +7,16 @@ extern int driver_has_next_contract();
 
 int FUN_00427ab0(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int driver;
-    } _f;
-#pragma pack(pop)
+    int the_driver;
 
-    for (_f.driver = 0; _f.driver < 0x4e; _f.driver++) {
-        if (drivers[_f.driver].team == 0xe && driver_has_next_contract(_f.driver) == 0) {
-            return _f.driver;
+    for (the_driver = 0; the_driver < 0x4e; the_driver++) {
+        if (drivers[the_driver].team == 0xe && driver_has_next_contract(the_driver) == 0) {
+            return the_driver;
         }
     }
-    for (_f.driver = 0; _f.driver < 0x4e; _f.driver++) {
-        if (drivers[_f.driver].team == 0xe) {
-            return _f.driver;
+    for (the_driver = 0; the_driver < 0x4e; the_driver++) {
+        if (drivers[the_driver].team == 0xe) {
+            return the_driver;
         }
     }
 }

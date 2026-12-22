@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051fad0.
 
+#include "testing.h"
 #include "team.h"
 
 extern short DAT_0066d250;
-extern unsigned char DAT_0066d3e0[];
 extern unsigned char player_team;
 int rand();
-void FUN_0051fad0(void);
+void pick_test_teams(void);
 
-void FUN_0051fad0(void)
+void pick_test_teams(void)
 {
     int team;
     int count;
@@ -19,18 +19,18 @@ void FUN_0051fad0(void)
     for (; team < 0xd && count < 4; team++) {
         if (teams[team].home_circuit == DAT_0066d250 || ((rand() << 2) / 0x7fff) == 0) {
             if (teams[team].control == 0) {
-                DAT_0066d3e0[count * 10] = team;
-                DAT_0066d3e0[count * 10 + 2] = 0;
-                *(short *)(DAT_0066d3e0 + count * 10 + 4) = 0x270f;
-                *(short *)(DAT_0066d3e0 + count * 10 + 6) = 0x270f;
-                *(short *)(DAT_0066d3e0 + count * 10 + 8) = 0x270f;
-                DAT_0066d3e0[count * 10 + 1] = 0;
+                test_results[count].team = team;
+                test_results[count].driver = 0;
+                test_results[count].minutes = 0x270f;
+                test_results[count].seconds = 0x270f;
+                test_results[count].fraction = 0x270f;
+                test_results[count].programme = 0;
                 count++;
             }
         }
     }
     if (count < 4) {
-        FUN_0051fad0();
+        pick_test_teams();
     }
-    DAT_0066d3e0[0] = player_team;
+    test_results[0].team = player_team;
 }

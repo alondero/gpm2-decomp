@@ -31,32 +31,30 @@ int acquire_part_panel_action(void);
 
 void show_acquire_part_panel(void)
 {
-    struct {
-        int label;
-        int title;
-        int title_2;
-        int count;
-        int i;
-        unsigned int local_44[16];
-    } f;
+    int this_count;
+    int p;
+    int title_2;
+    int the_label;
+    int the_title;
+    unsigned int local_8[16];
 
-    f.i = 0;
-    f.local_44[0] = 0x31;
-    f.local_44[1] = 0x32;
-    f.local_44[2] = 0x33;
-    f.local_44[3] = 0x34;
-    f.local_44[4] = 0x35;
-    f.local_44[5] = 0x36;
-    f.local_44[6] = 0x37;
-    f.local_44[7] = 0x38;
-    f.local_44[8] = 0x71;
-    f.local_44[9] = 0x77;
-    f.local_44[10] = 0x65;
-    f.local_44[0xb] = 0x72;
-    f.local_44[0xc] = 0x74;
-    f.local_44[0xd] = 0x79;
-    f.local_44[0xe] = 0x75;
-    f.local_44[0xf] = 0x69;
+    p = 0;
+    local_8[0] = 0x31;
+    local_8[1] = 0x32;
+    local_8[2] = 0x33;
+    local_8[3] = 0x34;
+    local_8[4] = 0x35;
+    local_8[5] = 0x36;
+    local_8[6] = 0x37;
+    local_8[7] = 0x38;
+    local_8[8] = 0x71;
+    local_8[9] = 0x77;
+    local_8[10] = 0x65;
+    local_8[0xb] = 0x72;
+    local_8[0xc] = 0x74;
+    local_8[0xd] = 0x79;
+    local_8[0xe] = 0x75;
+    local_8[0xf] = 0x69;
     page_choice_3 = 0xffffffff;
     if (page_draw == draw_internals_page) {
         DAT_00681188 = 0;
@@ -72,28 +70,28 @@ void show_acquire_part_panel(void)
     }
     if (DAT_006909da == 2) {
         LoadStringA(app_instance, 0x2431, &text_buffer, 0xff);
-        f.title_2 = (int)&text_buffer;
-        open_panel(f.title_2, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
+        title_2 = (int)&text_buffer;
+        open_panel(title_2, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
     }
     else {
         LoadStringA(app_instance, 0x242c, &text_buffer, 0xff);
-        f.title = (int)&text_buffer;
-        open_panel(f.title, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
+        the_title = (int)&text_buffer;
+        open_panel(the_title, 0x140, 0x180, 0, draw_acquire_part_panel, acquire_part_panel_action);
     }
     panel_y = panel_y - 8;
     add_panel_buttons(1);
     LoadStringA(app_instance, 0x12f4, &text_buffer, 0xff);
-    f.label = (int)&text_buffer;
-    add_panel_control(0, f.label, 0, 0, 2, 0x79, 1, 0, 0x5000);
+    the_label = (int)&text_buffer;
+    add_panel_control(0, the_label, 0, 0, 2, 0x79, 1, 0, 0x5000);
     disable_control(panel_control_count - 1);
-    f.count = 0;
-    for (; f.i < (int)(unsigned int)DAT_00681194; f.i = f.i + 1) {
-        if ((((DAT_00681188 != 0x13) || ((&DAT_0069f050)[page_choice_1 * 0xe78 + f.i] != 0)) &&
-            ((unsigned int)DAT_00681188 + f.i != 0x12)) && ((unsigned int)DAT_00681188 + f.i != 0x10)) {
-            add_panel_hotspot((unsigned int)DAT_00681188 + f.i, 0x10, f.count * 0x12 + 0x32, panel_width - 0x20,
+    this_count = 0;
+    for (; p < (int)(unsigned int)DAT_00681194; p = p + 1) {
+        if ((((DAT_00681188 != 0x13) || ((&DAT_0069f050)[page_choice_1 * 0xe78 + p] != 0)) &&
+            ((unsigned int)DAT_00681188 + p != 0x12)) && ((unsigned int)DAT_00681188 + p != 0x10)) {
+            add_panel_hotspot((unsigned int)DAT_00681188 + p, 0x10, this_count * 0x12 + 0x32, panel_width - 0x20,
                 0x12);
-            panel_controls[panel_control_count - 1].key = f.local_44[f.count];
-            f.count = f.count + 1;
+            panel_controls[panel_control_count - 1].key = local_8[this_count];
+            this_count = this_count + 1;
         }
     }
     show_panel(0);

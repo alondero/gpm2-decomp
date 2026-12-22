@@ -16,13 +16,13 @@ extern unsigned int DAT_0061b254;
 extern unsigned int DAT_0061b258;
 extern unsigned short game_options;
 extern unsigned int main_window;
-extern unsigned int DAT_007191ec;
+extern unsigned int wanted_music;
 extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern unsigned int _DAT_005cb114;
 extern char s_end_of_play_speech_007193c0[];
 unsigned int FUN_004b2f80(unsigned int param_1, char *text, unsigned int param_3);
-int FUN_004b38b0(void);
+int stop_wave(void);
 int FUN_004b81e0(void);
 int __stdcall sndPlaySoundA(int, int);
 int strcpy();
@@ -40,10 +40,10 @@ void FUN_004b2e70(int param_1, int param_2)
             strcpy(&DAT_007192c0, text);
             strcpy(&DAT_007191f8, text);
             DAT_0061b254 = 0;
-            DAT_007191ec = DAT_0061b248;
+            wanted_music = DAT_0061b248;
             SetTimer(main_window, 0x47, 100, (TIMERPROC)0x0);
             DAT_0061b258 = 0;
-            FUN_004b38b0();
+            stop_wave();
             _DAT_005cb114 = _DAT_005cb114 - 9;
             sndPlaySoundA(&DAT_005cb0e0, 7);
         }

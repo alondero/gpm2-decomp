@@ -11,87 +11,83 @@ extern int draw_line();
 
 void FUN_004a0c50(int car)
 {
-#pragma pack(push, 1)
-    struct {
-        int best_speed;
-        int i;
-        int top;
-        int top_2;
-        int bottom;
-        int left;
-        int right;
-        int local_10;
-        int lap_speed;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_9;
+    int top_3;
+    int the_bottom;
+    int best_speed_5;
+    int lap_speed_k;
+    int left_2;
+    int local_8;
+    int top_4;
+    int i;
+    int local_12;
+    int the_right;
 
-    _f.i = 0;
-    _f.lap_speed = (int)cars[car].lap_speed;
-    _f.best_speed = (int)cars[car].best_speed;
+    i = 0;
+    lap_speed_k = (int)cars[car].lap_speed;
+    best_speed_5 = (int)cars[car].best_speed;
     if (race_view_on == 0 || cars[car].seat != race_seat || cars[car].team != race_team) {
     }
     else {
         if (session_type == 5) {
-            _f.local_8 = 1;
+            local_8 = 1;
         }
         else {
-            _f.local_8 = 0;
+            local_8 = 0;
         }
-        if (cars[car].laps_since_pit > _f.local_8) {
-            _f.left = 0x17;
-            _f.right = _f.left;
-            _f.top_2 = 0x94;
-            _f.top = 0xb6;
-            for (_f.i = 0; _f.i < 0xdc; _f.i++) {
-                _f.bottom = 0xb6 - (*(unsigned char *)(_f.best_speed) >> 1);
-                _f.best_speed++;
-                _f.bottom = _f.bottom < 0xaa ? _f.bottom : 0xaa;
-                _f.top = _f.top < 0xaa ? _f.top : 0xaa;
-                draw_line(_f.left, _f.top, _f.right, _f.bottom, 0x40);
-                draw_line(_f.left, _f.top + 1, _f.right, _f.bottom + 1, 0x40);
-                _f.left = _f.right;
-                _f.right++;
-                _f.top = _f.bottom;
+        if (cars[car].laps_since_pit > local_8) {
+            left_2 = 0x17;
+            the_right = left_2;
+            top_3 = 0x94;
+            top_4 = 0xb6;
+            for (i = 0; i < 0xdc; i++) {
+                the_bottom = 0xb6 - (*(unsigned char *)(best_speed_5) >> 1);
+                best_speed_5++;
+                the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
+                top_4 = top_4 < 0xaa ? top_4 : 0xaa;
+                draw_line(left_2, top_4, the_right, the_bottom, 0x40);
+                draw_line(left_2, top_4 + 1, the_right, the_bottom + 1, 0x40);
+                left_2 = the_right;
+                the_right++;
+                top_4 = the_bottom;
             }
         }
-        _f.best_speed = (int)cars[car].best_speed;
-        _f.left = 0x17;
-        _f.right = _f.left;
-        _f.top_2 = 0xb6;
-        _f.top = _f.top_2;
-        _f.top_2 = 0xb6 - (cars[car].lap_speed[0] >> 1);
-        _f.top = (*(unsigned char *)(_f.best_speed) - *(unsigned char *)(_f.lap_speed) >> 3) + 0x94;
-        for (_f.i = 0; cars[car].sample_count > _f.i; _f.i++) {
-            _f.bottom = 0xb6 - (*(unsigned char *)(_f.lap_speed) >> 1);
-            _f.bottom = _f.bottom < 0xaa ? _f.bottom : 0xaa;
-            _f.top_2 = _f.top_2 < 0xaa ? _f.top_2 : 0xaa;
-            draw_line(_f.left, _f.top_2, _f.right, _f.bottom, 0x19);
-            draw_line(_f.left + 1, _f.top_2, _f.right + 1, _f.bottom, 0x19);
-            _f.top_2 = _f.bottom;
-            _f.lap_speed++;
-            _f.left = _f.right;
-            _f.right++;
+        best_speed_5 = (int)cars[car].best_speed;
+        left_2 = 0x17;
+        the_right = left_2;
+        top_3 = 0xb6;
+        top_4 = top_3;
+        top_3 = 0xb6 - (cars[car].lap_speed[0] >> 1);
+        top_4 = (*(unsigned char *)(best_speed_5) - *(unsigned char *)(lap_speed_k) >> 3) + 0x94;
+        for (i = 0; cars[car].sample_count > i; i++) {
+            the_bottom = 0xb6 - (*(unsigned char *)(lap_speed_k) >> 1);
+            the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
+            top_3 = top_3 < 0xaa ? top_3 : 0xaa;
+            draw_line(left_2, top_3, the_right, the_bottom, 0x19);
+            draw_line(left_2 + 1, top_3, the_right + 1, the_bottom, 0x19);
+            top_3 = the_bottom;
+            lap_speed_k++;
+            left_2 = the_right;
+            the_right++;
         }
-        _f.lap_speed = (int)cars[car].lap_speed;
-        _f.best_speed = (int)cars[car].best_speed;
-        if (cars[car].laps_since_pit > _f.local_8) {
-            _f.left = 0x17;
-            _f.right = _f.left;
-            for (_f.i = 0; cars[car].sample_count > _f.i; _f.i++) {
-                _f.local_10 = *(unsigned char *)(_f.best_speed);
-                _f.local_4 = *(unsigned char *)(_f.lap_speed);
-                _f.bottom = (_f.local_10 - _f.local_4) / 8 + 0x94;
-                _f.bottom = _f.bottom < 0xaa ? _f.bottom : 0xaa;
-                _f.top = _f.top < 0xaa ? _f.top : 0xaa;
-                draw_line(_f.left, _f.top, _f.right, _f.bottom, 0xe0);
-                draw_line(_f.left, _f.top + 1, _f.right, _f.bottom + 1, 0xe0);
-                _f.top = _f.bottom;
-                _f.best_speed++;
-                _f.lap_speed++;
-                _f.left = _f.right;
-                _f.right++;
+        lap_speed_k = (int)cars[car].lap_speed;
+        best_speed_5 = (int)cars[car].best_speed;
+        if (cars[car].laps_since_pit > local_8) {
+            left_2 = 0x17;
+            the_right = left_2;
+            for (i = 0; cars[car].sample_count > i; i++) {
+                local_9 = *(unsigned char *)(best_speed_5);
+                local_12 = *(unsigned char *)(lap_speed_k);
+                the_bottom = (local_9 - local_12) / 8 + 0x94;
+                the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
+                top_4 = top_4 < 0xaa ? top_4 : 0xaa;
+                draw_line(left_2, top_4, the_right, the_bottom, 0xe0);
+                draw_line(left_2, top_4 + 1, the_right, the_bottom + 1, 0xe0);
+                top_4 = the_bottom;
+                best_speed_5++;
+                lap_speed_k++;
+                left_2 = the_right;
+                the_right++;
             }
         }
     }

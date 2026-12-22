@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004afd40.
 
-extern char DAT_0054ccb0[];
+#include "network.h"
+
 extern int network_players;
 extern int network_mode;
 extern char DAT_0069d240[];
@@ -28,31 +29,26 @@ __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 
 int FUN_004afd40(int file)
 {
-#pragma pack(push, 1)
-    struct {
-        short i;
-        char pad_1[2];
-    } _f;
-#pragma pack(pop)
+    short i;
 
     if (_lwrite(file, (int)DAT_007191d8, 0xe) == -1) {
         return 0;
     }
-    _f.i = 1;
-    _lwrite(file, (int)&_f.i, 2);
-    _f.i = 3;
-    _lwrite(file, (int)&_f.i, 2);
+    i = 1;
+    _lwrite(file, (int)&i, 2);
+    i = 3;
+    _lwrite(file, (int)&i, 2);
     if (network_mode != 0) {
-        _f.i = network_mode;
+        i = network_mode;
     }
     else {
-        _f.i = 0;
+        i = 0;
     }
-    _lwrite(file, (int)&_f.i, 2);
-    _f.i = network_players;
-    _lwrite(file, (int)&_f.i, 2);
-    for (_f.i = 0; _f.i < 4; _f.i++) {
-        _lwrite(file, (int)(DAT_0054ccb0 + _f.i * 0x46), 0x14);
+    _lwrite(file, (int)&i, 2);
+    i = network_players;
+    _lwrite(file, (int)&i, 2);
+    for (i = 0; i < 4; i++) {
+        _lwrite(file, (int)(link_machines[i].name), 0x14);
     }
     if (_lwrite(file, (int)DAT_0069eb30, 0xca90) == -1) {
         return 0;

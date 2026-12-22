@@ -8,7 +8,7 @@ extern int find_engineer();
 extern int find_mechanic();
 extern int find_commercial_manager();
 
-int FUN_0041de80(int team, int role)
+int count_assistants(int team, int role)
 {
     int person;
 

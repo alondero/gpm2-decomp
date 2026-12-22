@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00527fb0.
 
-extern int DAT_0066d3ac;
+extern int car_out_shown;
 extern char ui_mode;
 void close_panel();
 void resume_race_clock();
@@ -15,8 +15,8 @@ int FUN_00528050();
 
 void car_out_panel_action()
 {
-    DAT_0066d3ac++;
-    if (FUN_00528050() <= DAT_0066d3ac) {
+    car_out_shown++;
+    if (FUN_00528050() <= car_out_shown) {
         if (ui_mode == 0xa) {
             close_panel(0);
         }

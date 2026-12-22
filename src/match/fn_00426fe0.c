@@ -32,58 +32,56 @@ int sprintf();
 
 void FUN_00426fe0(int letter_number, unsigned int amount, unsigned int param_3)
 {
-    struct {
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot0;
-        char *slot1;
-        int x;
-        unsigned int uVar2;
-        int name;
-        char text[200];
-    } f;
+    char *slot4_2;
+    char *slot3_2;
+    char *slot2_2;
+    char *slot0_2;
+    char *slot1_2;
+    int i;
+    unsigned int local_1;
+    int this_name;
+    char this_text[200];
 
     if ((letter_number == -1) || ((letter_number == 0x47) || (letter_number == 0x48))) {
     }
     else {
         text_colour = 100;
-        f.x = draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14,
+        i = draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14,
             0x1e, DAT_006b742c + 0xf, 0);
         if (drivers[page_choice_1].pays_to_drive != 0) {
             LoadStringA(app_instance, 0x2769, &text_buffer, 0xff);
-            f.slot1 = &text_buffer;
-            sprintf(f.text, f.slot1, prefixed_money_text(&DAT_00715f34, amount), param_3);
+            slot1_2 = &text_buffer;
+            sprintf(this_text, slot1_2, prefixed_money_text(&DAT_00715f34, amount), param_3);
         }
         else {
             LoadStringA(app_instance, 0x19aa, &text_buffer, 0xff);
-            f.slot0 = &text_buffer;
-            sprintf(f.text, f.slot0, prefixed_money_text(&DAT_00715f38, amount), param_3);
+            slot0_2 = &text_buffer;
+            sprintf(this_text, slot0_2, prefixed_money_text(&DAT_00715f38, amount), param_3);
         }
         DAT_006b742c = DAT_006b742c + 0xf;
-        draw_text(f.text, f.x + 10, DAT_006b742c, 0);
+        draw_text(this_text, i + 10, DAT_006b742c, 0);
         text_colour = 0xb;
-        f.name = driver_name(page_choice_1);
-        f.x = draw_text(last_name(f.name), 0x1e, DAT_006b742c + 0xf, 0);
+        this_name = driver_name(page_choice_1);
+        i = draw_text(last_name(this_name), 0x1e, DAT_006b742c + 0xf, 0);
         if (letter_number == 0x4b) {
-            f.uVar2 = FUN_0042b1d0((int)player_team, page_choice_2);
+            local_1 = FUN_0042b1d0((int)player_team, page_choice_2);
             LoadStringA(app_instance, 0x3af5, &text_buffer, 0xff);
-            f.slot2 = &text_buffer;
-            sprintf(f.text, f.slot2, f.uVar2);
+            slot2_2 = &text_buffer;
+            sprintf(this_text, slot2_2, local_1);
             DAT_006b742c = DAT_006b742c + 0xf;
-            draw_text(f.text, f.x + 10, DAT_006b742c, 0);
+            draw_text(this_text, i + 10, DAT_006b742c, 0);
         }
         else {
             DAT_006b742c = DAT_006b742c + 0xf;
             LoadStringA(app_instance, letter_number + 700, &text_buffer, 0xff);
-            f.slot3 = &text_buffer;
-            draw_text(f.slot3, f.x + 10, DAT_006b742c, 0);
+            slot3_2 = &text_buffer;
+            draw_text(slot3_2, i + 10, DAT_006b742c, 0);
         }
         if (FUN_00417310((int)player_team, page_choice_1) == 0) {
             DAT_006b742c = DAT_006b742c + 0xf;
             LoadStringA(app_instance, 0x19ab, &text_buffer, 0xff);
-            f.slot4 = &text_buffer;
-            draw_text(f.slot4, f.x + 10, DAT_006b742c, 0);
+            slot4_2 = &text_buffer;
+            draw_text(slot4_2, i + 10, DAT_006b742c, 0);
             shade_control(DAT_006ba6e4 - 1, 0);
             restore_control_area(DAT_006ba6e4 - 1, 1);
         }

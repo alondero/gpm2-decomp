@@ -15,36 +15,34 @@ int rand();
 
 void FUN_004bbd30(void)
 {
-    struct {
-        int choice;
-        int vals[7];
-    } s;
+    int this_vals[7];
+    int the_choice;
 
-    s.vals[6] = 0xc;
-    s.vals[5] = 0;
-    s.vals[0] = 3;
-    s.vals[1] = 4;
-    s.vals[2] = 5;
-    s.vals[3] = 0x14;
-    s.vals[4] = 0x15;
+    this_vals[6] = 0xc;
+    this_vals[5] = 0;
+    this_vals[0] = 3;
+    this_vals[1] = 4;
+    this_vals[2] = 5;
+    this_vals[3] = 0x14;
+    this_vals[4] = 0x15;
     if ((current_year == 0x7cc) && (race_index < 3)) {
     }
     else {
         FUN_004bbf50();
         for (player_team = 0; player_team < 0xd; player_team++) {
             if (teams[player_team].control == 0) {
-                FUN_004bbff0((int)player_team, s.vals + 5, s.vals + 6);
-                s.choice = s.vals[(rand() * 5) / 0x7fff];
-                if (teams[player_team].sponsor[s.choice] == 0xff) {
-                    teams[player_team].sponsor[s.choice] =
-                        (char)(*(int *)(&DAT_005ca150 + s.vals[5] * 8) +
-                        ((rand() * s.vals[6]) / 0x7fff));
-                    ((unsigned int *)(&DAT_0069ed3e + player_team * 0xe78))[s.choice] = 0;
-                    teams[player_team].sponsor_races_left[s.choice] =
+                FUN_004bbff0((int)player_team, this_vals + 5, this_vals + 6);
+                the_choice = this_vals[(rand() * 5) / 0x7fff];
+                if (teams[player_team].sponsor[the_choice] == 0xff) {
+                    teams[player_team].sponsor[the_choice] =
+                        (char)(*(int *)(&DAT_005ca150 + this_vals[5] * 8) +
+                        ((rand() * this_vals[6]) / 0x7fff));
+                    ((unsigned int *)(&DAT_0069ed3e + player_team * 0xe78))[the_choice] = 0;
+                    teams[player_team].sponsor_races_left[the_choice] =
                         (unsigned char)(races_in_season - race_index) + 1;
-                    teams[player_team].sponsor_races[s.choice] =
+                    teams[player_team].sponsor_races[the_choice] =
                         (unsigned char)(races_in_season - race_index) + 1;
-                    teams[player_team].field_2c2[s.choice] = 0;
+                    teams[player_team].field_2c2[the_choice] = 0;
                 }
             }
         }

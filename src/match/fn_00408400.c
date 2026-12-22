@@ -6,7 +6,7 @@ extern char game_folder;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern char DAT_00715008[];
+extern char media_folder[];
 extern char DAT_007152e0[];
 extern char DAT_007152f8[];
 extern int load_file();
@@ -38,24 +38,24 @@ int FUN_00408400(void)
     local_4_l = 0;
     GetPrivateProfileStringA((int)DAT_007152f8, "CD", "d:\\", (int)&local_90_a, 0x14, (int)DAT_007152e0);
     letter = game_folder;
-    *(char *)DAT_00715008 = local_90_a;
-    sprintf((int)(DAT_00715008 + 1), ":\\gpm2\\tunnel1.wtd");
+    *(char *)media_folder = local_90_a;
+    sprintf((int)(media_folder + 1), ":\\gpm2\\tunnel1.wtd");
     while (local_4_l == 0) {
-        if (toupper(*(char *)DAT_00715008) == toupper(letter)) {
+        if (toupper(*(char *)media_folder) == toupper(letter)) {
         }
         else {
-            local_4_l = load_file((int)DAT_00715008, (int)buffer_a, 0x14);
+            local_4_l = load_file((int)media_folder, (int)buffer_a, 0x14);
         }
         if (load_file("clear.bat", (int)buffer_a, 2) != 0) {
             if (local_4_l == 0) {
-                *(char *)DAT_00715008 = 0;
+                *(char *)media_folder = 0;
             }
             local_4_l = 1;
         }
         else {
             if (local_4_l != 0) {
                 for (f = 0; f < 4; f++) {
-                    sprintf((int)this_name, "%c:\\gpm2\\wal\\ig%d_m.wav", *(char *)DAT_00715008, f + 1);
+                    sprintf((int)this_name, "%c:\\gpm2\\wal\\ig%d_m.wav", *(char *)media_folder, f + 1);
                     file = _lopen((int)this_name, 0);
                     _llseek(file, 0x1ea45c, 0);
                     if (_lread(file, (int)buffer, 2) != 2) {
@@ -68,17 +68,17 @@ int FUN_00408400(void)
         if (local_4_l == 0) {
             LoadStringA(app_instance, 0x21fc, (int)text_buffer, 0xff);
             this_format = (int)text_buffer;
-            sprintf((int)text_9, this_format, *(char *)DAT_00715008);
+            sprintf((int)text_9, this_format, *(char *)media_folder);
             LoadStringA(app_instance, 0x21fd, (int)title_buffer, 0xff);
             title = (int)title_buffer;
             if (show_message(main_window, (int)text_9, title, 5) == 2) {
                 local_4_l = 1;
-                *(char *)DAT_00715008 = 0;
+                *(char *)media_folder = 0;
                 return 0;
             }
         }
         else {
-            sprintf((int)(DAT_00715008 + 1), ":\\gpm2\\");
+            sprintf((int)(media_folder + 1), ":\\gpm2\\");
         }
     }
 }

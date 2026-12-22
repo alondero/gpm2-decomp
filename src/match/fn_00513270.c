@@ -7,7 +7,7 @@ extern int network_mode;
 extern int DAT_00718758;
 int FUN_0051bd00();
 void FUN_00513300();
-void FUN_005131c0();
+void show_pit_stops();
 
 void FUN_00513270()
 {
@@ -22,6 +22,6 @@ void FUN_00513270()
             DAT_00718758 = 0;
         }
     } else {
-        FUN_005131c0(0, 0, 1);
+        show_pit_stops(0, 0, 1);
     }
 }

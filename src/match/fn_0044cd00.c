@@ -1,60 +1,55 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044cd00.
 
+#include "network.h"
+
 extern int network_player;
 extern char network_players[];
-extern char link_players[];
-extern char DAT_00589f1c[];
-extern char DAT_00589f21[];
 extern int DAT_0069c8c0;
-extern char DAT_0069c930[];
-extern int FUN_0044cea0();
-extern int FUN_0044cfd0();
-extern int FUN_0044d030();
+extern char link_team_player[];
+extern int list_link_players();
+extern int send_link_teams();
+extern int list_link_teams();
 extern int no_action();
-extern int FUN_00538510();
+extern int send_direct_play();
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 extern int memcpy();
 extern int sprintf();
 extern int strcpy();
 
-int FUN_0044cd00(int param_1)
+int add_link_player(int message)
 {
-#pragma pack(push, 1)
-    struct {
-        char text[200];
-        int i;
-        int buffer;
-        char local_18[24];
-    } _f;
-#pragma pack(pop)
+    char the_data[24];
+    int this_buffer;
+    char the_text[200];
+    int i;
 
-    for (_f.i = 0; _f.i < 0xe; _f.i++) {
-        if (*(unsigned char *)(DAT_0069c930 + _f.i) >= 0x64) {
-            *(char *)(DAT_0069c930 + _f.i) = *(char *)network_players;
+    for (i = 0; i < 0xe; i++) {
+        if (*(unsigned char *)(link_team_player + i) >= 0x64) {
+            *(char *)(link_team_player + i) = *(char *)network_players;
             break;
         }
     }
-    _f.buffer = (int)_f.local_18;
-    *(char *)(_f.buffer) = 3;
-    _f.buffer++;
-    *(char *)(_f.buffer) = (char)_f.i;
-    _f.buffer++;
-    *(char *)(_f.buffer) = *(char *)network_players;
-    _f.buffer++;
-    memcpy(_f.buffer, (int)DAT_0069c930, 0xe);
-    _f.buffer += 0xe;
-    *(int *)(_f.buffer) = *(int *)(DAT_00589f1c + network_player * 0x22);
-    _f.buffer += 4;
-    FUN_0044d030(GetDlgItem(DAT_0069c8c0, 0x3f5));
-    sprintf((int)_f.text, "sending DP_MSG_INITIAL_TEAM to %d", *(int *)network_players);
-    no_action((int)_f.text);
-    FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(param_1 + 8), 1, (int)_f.local_18, 0x16);
-    *(char *)(DAT_00589f21 + *(int *)network_players * 0x22) = (char)_f.i;
-    *(int *)(DAT_00589f1c + *(int *)network_players * 0x22) = *(int *)(param_1 + 8);
-    strcpy((int)(link_players + *(int *)network_players * 0x22 + 4), *(int *)(param_1 + 0x20));
+    this_buffer = (int)the_data;
+    *(char *)(this_buffer) = 3;
+    this_buffer++;
+    *(char *)(this_buffer) = (char)i;
+    this_buffer++;
+    *(char *)(this_buffer) = *(char *)network_players;
+    this_buffer++;
+    memcpy(this_buffer, (int)link_team_player, 0xe);
+    this_buffer += 0xe;
+    *(int *)(this_buffer) = link_players[network_player].connection;
+    this_buffer += 4;
+    list_link_teams(GetDlgItem(DAT_0069c8c0, 0x3f5));
+    sprintf((int)the_text, "sending DP_MSG_INITIAL_TEAM to %d", *(int *)network_players);
+    no_action((int)the_text);
+    send_direct_play(link_players[network_player].connection, *(int *)(message + 8), 1, (int)the_data, 0x16);
+    link_players[*(int *)network_players].team = (char)i;
+    link_players[*(int *)network_players].connection = *(int *)(message + 8);
+    strcpy((int)(link_players[*(int *)network_players].name), *(int *)(message + 0x20));
     (*(int *)network_players)++;
-    FUN_0044cfd0();
-    FUN_0044cea0();
+    send_link_teams();
+    list_link_players();
     return 1;
 }

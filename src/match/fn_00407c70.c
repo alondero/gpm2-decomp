@@ -6,7 +6,7 @@
 extern char DAT_007152d8[];
 void draw_money();
 
-void FUN_00407c70(int team)
+void draw_cash(int team)
 {
     int x;
 

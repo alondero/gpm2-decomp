@@ -4,18 +4,18 @@
 #include "car.h"
 
 extern short DAT_00645ddc;
-extern unsigned char *DAT_0067d820;
+extern unsigned char *track_picture;
 
 char FUN_005221f0(int car)
 {
     char ok;
     ok = 1;
-    DAT_00645ddc = DAT_0067d820[((cars[car].y + 3) * 640) +
+    DAT_00645ddc = track_picture[((cars[car].y + 3) * 640) +
         (cars[car].x - -3)];
     if (DAT_00645ddc < 0x60 || DAT_00645ddc > 0x75) {
         ok = 0;
     }
-    DAT_00645ddc = DAT_0067d820[((cars[car].y - 3) * 640) +
+    DAT_00645ddc = track_picture[((cars[car].y - 3) * 640) +
         (cars[car].x - 3)];
     if (DAT_00645ddc < 0x60 || DAT_00645ddc > 0x75) {
         ok = 0;

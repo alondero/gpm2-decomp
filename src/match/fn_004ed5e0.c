@@ -16,7 +16,7 @@ extern unsigned int window_dc;
 extern unsigned int memory_dc;
 extern unsigned int palette;
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
-int FUN_0044dae0(int colours, int count);
+int set_system_colours(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
 void FUN_004ed5e0(short *param_1)
@@ -62,7 +62,7 @@ void FUN_004ed5e0(short *param_1)
     if (palette != (HGDIOBJ)0x0) {
         DeleteObject(palette);
     }
-    palette = (HGDIOBJ)FUN_0044dae0((int)&DAT_005b04d0, 0x100);
+    palette = (HGDIOBJ)set_system_colours((int)&DAT_005b04d0, 0x100);
     use_palette((HDC)DAT_005b03e0, (HPALETTE)palette, 0);
     use_palette((HDC)window_dc, (HPALETTE)palette, 0);
     WinGSetDIBColorTable(DAT_005b03e0, 0, 0x100, (int)&DAT_005b04d0);

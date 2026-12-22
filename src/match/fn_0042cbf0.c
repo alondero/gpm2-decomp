@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0042cbf0.
 
-extern int DAT_006f7378;
+extern int large_buttons;
 int load_file();
 
-void FUN_0042cbf0()
+void load_large_buttons()
 {
-    load_file("mbex.edy", DAT_006f7378, 0x3de0);
+    load_file("mbex.edy", large_buttons, 0x3de0);
 }

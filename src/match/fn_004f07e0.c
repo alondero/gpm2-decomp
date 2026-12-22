@@ -12,27 +12,25 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 
 unsigned int FUN_004f07e0(unsigned int team, unsigned int param_2, int param_3)
 {
-    struct {
-        char *high_message;
-        char *high_title;
-        char *low_message;
-        char *low_title;
-    } local;
+    char *the_low_message;
+    char *low_title_5;
+    char *this_high_title;
+    char *the_high_message;
 
     if (param_3 < 8) {
         LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-        local.low_title = &title_buffer;
+        low_title_5 = &title_buffer;
         LoadStringA(app_instance, 0x270b, &text_buffer, 0xff);
-        local.low_message = &text_buffer;
-        show_message(main_window, local.low_message, local.low_title, 0);
+        the_low_message = &text_buffer;
+        show_message(main_window, the_low_message, low_title_5, 0);
     }
     else {
         if (0x30 < param_3) {
             LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-            local.high_title = &title_buffer;
+            this_high_title = &title_buffer;
             LoadStringA(app_instance, 0x270c, &text_buffer, 0xff);
-            local.high_message = &text_buffer;
-            show_message(main_window, local.high_message, local.high_title, 0);
+            the_high_message = &text_buffer;
+            show_message(main_window, the_high_message, this_high_title, 0);
         }
         else {
             return 1;

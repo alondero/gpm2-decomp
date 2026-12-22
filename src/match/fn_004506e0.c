@@ -7,7 +7,7 @@ extern char ui_mode;
 extern int panel_control;
 extern int DAT_0071755c;
 extern int active_control;
-int FUN_004074b0();
+int panel_control_under_mouse();
 int control_under_mouse();
 int FUN_00450770();
 
@@ -24,7 +24,7 @@ void FUN_004506e0(void)
             }
             break;
         case 10:
-            if (FUN_004074b0() == panel_control) {
+            if (panel_control_under_mouse() == panel_control) {
                 ((void (*)(void))panel_handler)();
             }
             break;

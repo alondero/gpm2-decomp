@@ -22,74 +22,72 @@ int frame_controls(int first, int last, unsigned int flags);
 
 void draw_pick_driver_to_hire_panel(void)
 {
-    struct frame {
-        char *string5;
-        char *string4;
-        char *string3;
-        char *string2;
-        char *string1;
-        int inner;
-        unsigned int team;
-        int outer;
-        int index;
-        int coords [3];
-    } f;
+    char *this_string5;
+    char *this_string4;
+    char *this_string3;
+    char *this_string2;
+    char *this_string1;
+    int inner_3;
+    unsigned int team_3;
+    int outer_2;
+    int the_index;
+    int this_coords[3];
 
-    f.outer = 0;
-    f.team = 0;
-    f.coords[0] = 0xb4;
-    f.coords[1] = 0x140;
-    f.coords[2] = 0x1cc;
+    outer_2 = 0;
+    team_3 = 0;
+    this_coords[0] = 0xb4;
+    this_coords[1] = 0x140;
+    this_coords[2] = 0x1cc;
     frame_controls(4, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x2203, &text_buffer, 0xff);
-    f.string1 = &text_buffer;
-    draw_panel_text(f.string1, 0x14, 0x24, 0, 0xdc);
+    this_string1 = &text_buffer;
+    draw_panel_text(this_string1, 0x14, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x134, &text_buffer, 0xff);
-    f.string2 = &text_buffer;
-    draw_panel_text(f.string2, 0xb4, 0x24, 0, 0xdc);
+    this_string2 = &text_buffer;
+    draw_panel_text(this_string2, 0xb4, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x135, &text_buffer, 0xff);
-    f.string3 = &text_buffer;
-    draw_panel_text(f.string3, 0x140, 0x24, 0, 0xdc);
+    this_string3 = &text_buffer;
+    draw_panel_text(this_string3, 0x140, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
-    f.string4 = &text_buffer;
-    draw_panel_text(f.string4, 0x1cc, 0x24, 0, 0xdc);
+    this_string4 = &text_buffer;
+    draw_panel_text(this_string4, 0x1cc, 0x24, 0, 0xdc);
     goto outer_test;
 outer_increment:
-    f.outer++;
+    outer_2++;
 outer_test:
-    if (((int)panel_control_count - 4 + 0) > f.outer) {
-        f.team = panel_controls[f.outer + 4].value;
-        if (DAT_006b7588 == f.team) {
+    if (((int)panel_control_count - 4 + 0) > outer_2) {
+        team_3 = panel_controls[outer_2 + 4].value;
+        if (DAT_006b7588 == team_3) {
             text_colour = 'd';
         }
         else {
             text_colour = -0x24;
         }
-        draw_panel_text(&team_names + (unsigned int)teams[f.team].name * 0x14, 0x14,
-            panel_controls[f.outer + 4].top - panel_y, 0, (int)text_colour);
-        for (f.inner = 0; f.inner < 3; f.inner++) {
-            if ((DAT_006b7575 == f.inner) && (DAT_006b7588 == f.team)) {
+        draw_panel_text(&team_names + (unsigned int)teams[team_3].name * 0x14, 0x14,
+            panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
+        for (inner_3 = 0; inner_3 < 3; inner_3++) {
+            if ((DAT_006b7575 == inner_3) && (DAT_006b7588 == team_3)) {
                 text_colour = -0x24;
             }
             else {
                 text_colour = 11;
             }
-            f.index = find_driver(f.team, f.inner) - 1;
-            if (0 <= f.index) {
-                if (driver_has_next_contract(f.index) != 0) {
+            the_index = find_driver(team_3, inner_3) - 1;
+            if (0 <= the_index) {
+                if (driver_has_next_contract(the_index) != 0) {
                     text_colour = -0x20;
                 }
             }
-            if (0 <= f.index) {
-                draw_panel_text(driver_name(f.index), f.coords[f.inner],
-                    panel_controls[f.outer + 4].top - panel_y, 0,
+            if (0 <= the_index) {
+                draw_panel_text(driver_name(the_index), this_coords[inner_3],
+                    panel_controls[outer_2 + 4].top - panel_y, 0,
                     (int)text_colour);
             }
             else {
                 LoadStringA(app_instance, 0x125c, &text_buffer, 0xff);
-                f.string5 = &text_buffer;
-                draw_panel_text(f.string5, f.coords[f.inner],
-                    panel_controls[f.outer + 4].top - panel_y, 0, (int)text_colour);
+                this_string5 = &text_buffer;
+                draw_panel_text(this_string5, this_coords[inner_3],
+                    panel_controls[outer_2 + 4].top - panel_y, 0, (int)text_colour);
             }
         }
         goto outer_increment;

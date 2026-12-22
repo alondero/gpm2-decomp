@@ -11,7 +11,7 @@ int FUN_005080b0();
 void FUN_0050a6f0();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-int FUN_00504cf0()
+int leave_network_game()
 {
     FUN_005066c0();
     FUN_004119f0();

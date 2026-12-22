@@ -908,3 +908,200 @@ date_text	0x00475400	day, month name (string 0x834 + month), two figures of the 
 car_is_legal	0x004a8dd0	banned driver aids, newest_legal_part and minimum_weight; the third parameter gets a bit for each problem
 draw_department_bar	0x004555d0	draw_bar of teams[].design, .engineering or .mechanics available
 hide_and_fade	0x004a2050	hide_windows, then fade_to_black
+sponsors	0x006b2e30	26 records of 0x1a bytes; layout in sponsor.h (FUN_004b00d0 saves 0x2a4 bytes)
+link_machines	0x0054ccb0	4 records of 0x46 bytes; layout in network.h (FUN_00534030)
+news_flash	0x005b0c90	the list show_news_flash_page fills; the same layout as latest_news
+shown_news	0x005bb144	pointer to the list show_news_page was given
+sponsor_names	0x0071e380	26 text pointers, "Alonso Oil" first; indexed by sponsors[].id
+sponsor_order	0x006b7430	sponsor numbers sorted by wealth, richest first (FUN_0047e7f0)
+sort_sponsors	0x0047e7f0	fills sponsor_order
+interest_wanted	0x00717ec8	sponsor interest that counts as full, by sponsors[].wealth: 750, 500, 350, 175, 0 (docs/FINANCE.md)
+zone_class	0x007180f0	which of five price classes each place on the car is in (docs/FINANCE.md)
+sponsor_is_available	0x0047e350	0 when the sponsor is taken, full, uninterested or out of money (docs/FINANCE.md)
+sponsor_offer	0x0047e590	what a sponsor pays for one place on the car (docs/FINANCE.md)
+offer_to_sponsor	0x0047b040	counts the offer, then sign_sponsor when it is low enough (docs/FINANCE.md)
+sponsor_money	0x0047bae0	sum of sponsors[].money_signed for one team
+reset_sponsors	0x00430f10	no team, budget by wealth
+roll_sponsor_wealth	0x00431200	deals out sponsors[].wealth at random
+add_story	0x004e77e0	appends to a news list with room; 1 when it was added
+find_free_machine	0x00535bb0	first link_machines[] with an empty name; 4 is none
+find_machine	0x00535f40	link_machines[] by name
+find_machine_by_conversation	0x00535ee0	link_machines[] by conversation
+clear_machines	0x00537960	empties link_machines[]
+link_team_player	0x0069c930	14 bytes: the player who chose each team, 100 when free (FUN_0044d030)
+send_link_teams	0x0044cfd0	sends link_team_player to every player
+list_link_teams	0x0044d030	fills the list box with the free teams and this player's own
+list_link_players	0x0044cea0	fills the list box with the name and team of every other player
+add_link_player	0x0044cd00	gives a newly joined player a free team and sends it
+start_link_game	0x0044d410	sets teams[].control and .difficulty from link_players and sends the table
+send_direct_play	0x00538510	(from, to, flags, data, size) calls the DirectPlay send method, up to ten tries
+tyre_suppliers	0x006bec10	6 records of 0x24 bytes; layout in supplier.h, names from FUN_00537cf0
+parts_suppliers	0x006be750	the same for spare parts
+fuel_suppliers	0x006e8b10	the same for fuel
+security_firms	0x006dfa30	the same for security
+team_transport	0x006515b0	14 records of 0x62 bytes; layout in transport.h, labels in draw_transport_page
+transport_plans	0x006514e0	13 records of 0x0e bytes, saved as 0xb6 bytes; layout in transport.h
+course	0x006811a0	the .trk file in use, 0xf63e bytes; layout in course.h (FUN_00489800)
+test_results	0x0066d3e0	4 records of 0x0a bytes; layout in testing.h
+cars_out	0x0066d270	26 records of 0x0c bytes; layout in popup.h (FUN_00528070)
+car_out_count	0x0066d3a8	records in cars_out (FUN_00528070)
+car_out_shown	0x0066d3ac	the record in cars_out that draw_car_out_panel shows
+menu_lines	0x00713d50	15 records of 0x14 bytes: rectangles of the lines of a drop-down menu (FUN_0040a980)
+menu_line_shown	0x00715404	the highlighted line of menu_lines; 9999 is none (FUN_0040ae50)
+tag_players	0x005c94a0	4 records of 0x0c bytes; layout in popup.h (FUN_004d6d80)
+tag_player_it	0x005c9490	the player in tag_players who has to catch another (FUN_004d6d80)
+pit_is_busy	0x006515a0	16 bytes, by team: 1 while a car stands in its pit (FUN_00495a20)
+cost_of_transport	0x004a7600	(team) people, cars, spare parts and hospitality
+hospitality_cost	0x004a76f0	(team) team_transport[].hospitality for each sponsor
+plan_transport	0x004a51a0	fills transport_plans at the start of a career
+share_out_staff	0x004a7350	fills team_transport[].staff from taken, the chief first
+raised_price	0x004f1d00	(price, percent, step) adds a percentage and rounds up to a step
+name_suppliers	0x00537cf0	writes the supplier names
+pick_test_teams	0x0051fad0	fills test_results with the player and three computer teams
+add_car_out	0x00528070	(car, kind, value) appends to cars_out
+menu_line_at_mouse	0x0040ac00	the record in menu_lines under the mouse; 9999 is none
+highlight_menu_line	0x0040ae50	(line) moves the highlight in a drop-down menu
+draw_menu	0x0040a980	(x, y, width, ?, text) draws a drop-down menu and fills menu_lines
+move_tag_player	0x004d66d0	(player, key) moves by the arrow keys; touching another player passes "it" on
+tag_player_touches	0x004d6b20	(player) 1 to 4 for another player, 5 or 6 for the picture, 0 for nothing
+course_from_picture	0x005242b0	Track Edit: builds course.points from the line on the track picture
+pit_course_from_picture	0x005244d0	Track Edit: the same for course.pit_points
+draw_course	0x004f6ce0	small map of course with its pit lane and three timing lines
+game_colours	0x006e8bd0	0x300 bytes read from gpm.pal: red, green and blue for each colour (FUN_00403110)
+big_font	0x006becd0	0xe000 bytes read from fontglg.edy (FUN_00403110)
+stop_waiting_cursor	0x0050ac70	stops the timer that shows the hourglass, restores the title and cursor
+start_waiting_cursor	0x0050ac20	SetTimer: after four seconds show_waiting_cursor
+waiting_cursor_timer	0x0071b9f4	timer of start_waiting_cursor
+waiting_cursor_shown	0x0071b9f8	set by the callback of waiting_cursor_timer
+hold_input	0x0050ab10	sets input_is_held
+release_input	0x0050ab30	clears input_is_held
+input_is_held	0x0055dc0c	1 between hold_input and release_input
+start_network_transfer	0x00506b90	(target, flags, header, mode) copies a six-word header and sends 0x84 bytes as packet 7 or 3
+report_car_incident	0x005126f0	(car, other car, incident, component) race message such as strings 0x26ba and 0x230b
+part_can_be_changed	0x004ce400	(team, seat, component) 0 for components without a choice
+component_has_choice	0x004ce4c0	0 for components 8, 9 and 16
+point_beside_car	0x004a1b80	(car, offset) the car's position moved sideways to its heading; x and y in one int
+free_track_pictures	0x004a3cf0	frees DAT_0066e538
+draw_negotiation_strip	0x00429f90	"Grand Prix Manager 2 - Contract Negotiations" across the top of the page
+count_human_teams	0x004ab610	teams with control 1
+load_icon_bar	0x0042bf40	hotbutts.edy
+fit_part	0x0045bae0	(team, seat, component, part, ?) asks before fitting a banned part
+load_internal_part_pictures	0x00453b20	part%d.edy for components 0 to 7 and 10
+load_external_part_pictures	0x00453a20	part%d.edy for components 11 to 18
+draw_page_title	0x004654a0	"Race In Progress" or "%s Testing" with the cash
+load_race_pictures	0x00518b90	tmprace.edy, phasebut.edy, racebutt.edy, slidebar.edy, carcrash.edy
+add_system_menu	0x00523150	File, Options and Help in the window's own menu
+remove_system_menu	0x00523130	GetSystemMenu with revert set
+show_pit_stops	0x005131c0	(team, seat, ?) opens the pit stops page during a session
+time_is_faster	0x004c3230	(hours, minutes, seconds, fraction, then the same) 1 when the first time is lower
+clear_screen	0x0040fba0	(colour) fills framebuffer; always with colour 10
+set_system_colours	0x0044dae0	(colours, count) realises a palette of 256 entries
+send_staff_change	0x00504890	four bytes in packet 0x50, and marks the game as changed
+draw_mechanics_bar	0x004555a0	draw_department_bar for department 2
+show_network_message	0x00531b00	(window, text, title, flags) sends the message to every player and shows it
+part_can_fail	0x005115b0	part_can_be_changed without components 8, 9, 10 and 16
+report_incident	0x0052e690	(incident, car, other car) race incident, sent to every player in a network game
+stop_wave	0x004b38b0	closes the wave device
+play_silence	0x004b3f60	null.wav
+panel_control_under_mouse	0x004074b0	index in panel_controls; 9999 is none
+save_or_restore_area	0x004082b0	(x, y, width, height, flags) BitBlt to and from a spare bitmap: 1 keeps, 2 puts back
+count_assistants	0x0041de80	(team, role) sums five grades of assistants of one department
+next_seat_with_car	0x004f9db0	(seat) next seat with a fit driver, a finished car and an engine; -1 is none
+reload_part_pictures	0x0046ec20	for the internals or externals page
+remove_deleted_mail	0x004de6b0	(team) closes the gaps left by messages with a negative kind
+create_chat_window	0x005050f0	class ChatClass
+stop_page_key_timers	0x00450620	kills timers 10 and 11
+hide_control_label	0x00451550	removes the label that appears beside a toolbar button
+leave_network_game	0x00504cf0	kills the network timers and clears network_mode
+wing_reference_angle	0x004e2c10	current_track.wing_angle + 7, five more in the wet; at most 0x57
+copy_better_parts	0x00464a80	(team, other team, component) raises part_owned of the second team to that of the first
+take_spare_parts	0x0045c000	(team, percent) from team_transport[].taken[5] during a race; 0 when there are too few
+redraw_whole_window	0x004f5fd0	paint_window over the client area
+paint_window	0x004f60b0	(window, x, y, width, height, flags)
+draw_race_message	0x00512650	(text)
+show_race_message	0x00512530	(kind, string) for the car in focus, sent to every player
+signed_person	0x0042ae80	(team, role) the person who signed for next season; -1 is none
+send_driver_teams	0x0042b430	team and seat of every driver, two bits for the seat
+driver_can_be_approached	0x00429720	(driver) without a team, or with at most eight races left
+draw_team_driver	0x00445cf0	(team, row, seat, colour, ?, redraw) one name on the team list
+clear_car_report	0x0046ee00	(team, seat) teams[].field_e48
+gearbox_is_strong_enough	0x0049d1f0	(team, seat, horsepower) the gear box, with some more for four or five gears
+cooling_is_good_enough	0x0049d290	(team, seat) cooling system, side pods, air box and vanes against the horsepower of the engine
+work_out_insurance	0x00474f00	(team) teams[].insurance_premium from experience and salary
+next_human_team	0x004449a0	(team) the next team with control 1; 0 is none
+close_menu	0x0040a840	removes the drop-down menu
+close_direct_play_session	0x00538940	FUN_005380d0 with the player id, then FUN_00538a00
+stop_link_play	0x00538730	leaves the DirectPlay session and clears network_mode
+send_link_packet	0x005397a0	(target, data, size) send_direct_play to the host (0xfc) or everyone (0xfb)
+send_link_lobby_packet	0x00533b50	packet 0x1d
+draw_split	0x00411410	(x, width) shaded gap between two windows
+page_background	0x00715080	the background draw_page_background drew last; 0xff makes it draw again
+link_choice	0x0054e6c0	the way to play on the link play panel; 1 modem, 2 network
+asking_price	0x006b7414	salary or contract value under negotiation
+laps_to_run	0x0066d252	laps of the session
+link_app	0x0057b2ca	structure of the network library
+connection_window	0x005424ec	link_window, kept by the DDE code
+invented_names	0x006b3940	20 bytes each: drivers whose id is negative
+track_picture	0x0067d820	screen memory of the track, 640 bytes a row; cars read its colours
+link_instance	0x0057b2c4	application instance for the link dialogs
+team_logo	0x006daf00	0x400 bytes from compicon.edy (load_team_logo)
+text_field_left	0x006803a0	the text field being edited (FUN_0046f310)
+text_field_top	0x006803a4	the same
+text_field_right	0x006803a8	the same
+text_field_bottom	0x006803ac	the same
+text_field_flags	0x006803c4	4 editing, 0x10 on a page or panel (FUN_00470100)
+text_field_text	0x006803d0	the text itself; strlen in FUN_0046f960
+wanted_music	0x007191ec	the tune wanted next (FUN_004b2e70)
+cars_on_track	0x0067d82c	counts cars that have left the pits
+shown_cars	0x0067d9d0	the cars on the two cars page
+dde_instance	0x0071c8dc	first argument of every Dde call
+computer_name	0x0054cb90	GetComputerNameA
+small_pictures	0x006f7390	mini_std.edy: tick boxes of 20 by 20
+timer_periods	0x00715068	milliseconds for each timer slot
+timer_is_held	0x0071506c	set and cleared around timer 1 (FUN_00407980)
+letter_font	0x00705cf0	handfont.edy
+testing_car	0x0058a5f8	the car on the testing page
+drop_down_menu	0x0069c990	which menu show_drop_down_panel opened
+class_instance	0x006be6fc	WinMain's instance, for window classes
+debug_window	0x0058aa38	class DebugWin
+teams_topic	0x0054ba50	DDE string handle "AVAILABLE_TEAMS"
+dde_conversation	0x0071c8e4	conversation argument of DdeClientTransaction
+short_team_names	0x0071c810	10 bytes each, for the DDE link
+chat_window	0x0057b2d2	class ChatClass (create_chat_window)
+grouped_text	0x006dbc60	draw_grouped_number writes the digits and separators here
+shading	0x006bd6e0	256 colours for each shade: shading[shade + colour]
+cheats_on	0x006ba644	cheat_panel_action switches it
+last_grand_prix	0x005b0af0	name of the track of the last race announcement
+fastest_pit_times	0x0069cf30	0x30e bytes; draw_fastest_pit_times_page
+menu_mode	0x006e89ef	ui_mode to go back to when the menu closes
+panel_pictures	0x006dfb10	panel.edy: 32 by 32 pieces of panel frames
+font_15	0x006cccd0	font15.edy, font 2
+thin_font	0x006be740	thinfont.edy, font 4
+letter_font_2	0x006f7cf0	letter2.edy, font 7
+regular_font	0x006e9340	fontgsm.edy
+flag_picture	0x0066d410	0x800 bytes from flagpics.edy: the flag of the current track
+packet_topic	0x0054cca4	DDE string handle; FUN_00535b30 hands over queued packets under it
+next_test_car	0x004f9d10	testing page: moves to the seat before and finds one with a car
+rating_bars	0x00716050	text pointers: "xxxx" bars, used for staff ability and sponsor interest
+supplier_bars	0x0071ce00	text pointers: copies of rating_bars for supplier quality (FUN_0042bf70)
+restart_timer	0x00407840	(slot) starts timer 1 with timer_periods[slot]
+play_race_tune	0x004810e0	tunes 0x27 to 0x2e
+large_buttons	0x006f7378	0x3de0 bytes from mbex.edy: buttons of 60 by 44
+load_large_buttons	0x0042cbf0	mbex.edy
+media_folder	0x00715008	path load_file puts before a file name; FUN_00408400 finds it by looking for tunnel1.wtd
+show_waiting_cursor	0x0050ad10	callback of waiting_cursor_timer: hourglass, title and hold_input
+draw_cash	0x00407c70	(team) teams[].cash at the top right
+draw_title_text	0x00465570	(text) centred at the top of the page
+record_split_time	0x0049a8f0	(car, split) lap and race time at the line (0) or at split_point_1 and 2
+split_point_1	0x0066d258	track position where FUN_0048b350 records split 1
+split_point_2	0x0066d25c	the same for split 2
+last_split_passed	0x00522490	(car) cars[].last_split
+split_time	0x005226a0	(car, split) the record of one split
+setup_becomes_known	0x0046ed50	(team, seat) after the first lap since a pit stop
+setup_item_changed	0x0046edc0	(team, seat, item) clears setup_is_known
+is_setup_known	0x0046ee70	(team, seat, item)
+send_setup_known	0x0046efc0	(team, seat) packet 0x77
+time_left_for_sponsors	0x00407cc0	(team, kind) 100 less every sponsor_time
+draw_sponsor_time	0x0047f320	(row, redraw) bar and percentage of one sponsor
+draw_merchandising_time	0x0047f0a0	(redraw) the two shares of the commercial department's time
+update_sponsor_interest	0x004cdda0	every team: from sponsor_time, the manager and the merchandising share

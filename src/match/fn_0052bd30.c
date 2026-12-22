@@ -16,7 +16,7 @@ extern int network_mode;
 extern short DAT_0061b262;
 extern short race_team;
 extern short race_view_on;
-extern char DAT_0067d9d0;
+extern char shown_cars;
 extern short DAT_0067d9d2;
 extern short DAT_0067d9d4;
 extern short two_cars_view_on;
@@ -53,7 +53,7 @@ int disable_control(int control);
 int add_text_field(int left, int top, int right, int bottom, int text_y, unsigned int text_x, char *text, unsigned int length);
 int start_race_clock(void);
 int fade_to_black(code *callback);
-int FUN_004ab610(void);
+int count_human_teams(void);
 int stop_movie(int run_callback);
 int close_windows(void);
 int store_window(int window, unsigned int handle);
@@ -68,30 +68,28 @@ int sprintf();
 
 void show_two_cars_page(void)
 {
-    struct frame {
-        int i;
-        int stop;
-        int consty;
-        int xpos;
-        unsigned int local_34 [9];
-        char text [12];
-    } f;
+    unsigned int local_15[9];
+    int the_xpos;
+    int i;
+    int stop_index;
+    char this_text[12];
+    int this_consty;
 
-    f.local_34[0] = 7;
-    f.local_34[1] = 0x19;
-    f.local_34[2] = 0x1b;
-    f.local_34[3] = 0x31;
-    f.local_34[4] = 0x2d;
-    f.local_34[5] = 0x1d;
-    f.local_34[6] = 0x2b;
-    f.local_34[7] = 0x2f;
-    f.local_34[8] = 0;
+    local_15[0] = 7;
+    local_15[1] = 0x19;
+    local_15[2] = 0x1b;
+    local_15[3] = 0x31;
+    local_15[4] = 0x2d;
+    local_15[5] = 0x1d;
+    local_15[6] = 0x2b;
+    local_15[7] = 0x2f;
+    local_15[8] = 0;
     FUN_00526e60();
     DAT_0071be78 = 0;
-    for (f.i = 0; f.i < 3; f.i = f.i + 1) {
+    for (i = 0; i < 3; i = i + 1) {
         player_team = race_team;
-        *(short *)(&DAT_0067d9d0 + f.i * 2) =
-            (short)teams[player_team].race_driver[f.i];
+        *(short *)(&shown_cars + i * 2) =
+            (short)teams[player_team].race_driver[i];
     }
     if (DAT_0067d9d2 == -1) {
         DAT_0067d9d2 = DAT_0067d9d4;
@@ -113,80 +111,80 @@ void show_two_cars_page(void)
     if ((network_mode != 0) && (network_player != 0)) {
         disable_control(control_count - 1);
     }
-    f.consty = 0x177;
-    for (f.i = 0; f.i < 2; f.i = f.i + 1) {
-        if (f.i == 0) {
-            f.xpos = 0xf6;
+    this_consty = 0x177;
+    for (i = 0; i < 2; i = i + 1) {
+        if (i == 0) {
+            the_xpos = 0xf6;
         }
         else {
-            f.xpos = 0x1b9;
+            the_xpos = 0x1b9;
         }
-        f.xpos = f.xpos + 0x1e;
-        add_control(f.i + 10, &DAT_0071c5cc, f.xpos, f.consty, 1, 0, 0, 1, 0x11);
-        f.xpos = f.xpos + 0x1e;
-        add_control(f.i + 0xc, &DAT_0071c5d0, f.xpos, f.consty, 1, 0, 0, 3, 0x11);
-        f.xpos = f.xpos + 0x1e;
-        add_control(f.i + 0xe, &DAT_0071c5d4, f.xpos, f.consty, 1, f.i + 0x31, 0, 0x1f, 0x11);
-        f.xpos = f.xpos + 0x1e;
-        add_control(f.i + 0x10, &DAT_0071c5d8, f.xpos, f.consty, 1, f.i + 0x31, 0, 0x21, 0x11);
-        f.xpos = f.xpos + 0x1e;
-        add_control(f.i + 0x12, &DAT_0071c5dc, f.xpos, f.consty, 1, f.i + 0x31, 0, 0x23, 0x11);
+        the_xpos = the_xpos + 0x1e;
+        add_control(i + 10, &DAT_0071c5cc, the_xpos, this_consty, 1, 0, 0, 1, 0x11);
+        the_xpos = the_xpos + 0x1e;
+        add_control(i + 0xc, &DAT_0071c5d0, the_xpos, this_consty, 1, 0, 0, 3, 0x11);
+        the_xpos = the_xpos + 0x1e;
+        add_control(i + 0xe, &DAT_0071c5d4, the_xpos, this_consty, 1, i + 0x31, 0, 0x1f, 0x11);
+        the_xpos = the_xpos + 0x1e;
+        add_control(i + 0x10, &DAT_0071c5d8, the_xpos, this_consty, 1, i + 0x31, 0, 0x21, 0x11);
+        the_xpos = the_xpos + 0x1e;
+        add_control(i + 0x12, &DAT_0071c5dc, the_xpos, this_consty, 1, i + 0x31, 0, 0x23, 0x11);
     }
-    f.consty = 0x164;
-    for (f.i = 0; f.i < 2; f.i = f.i + 1) {
-        if (*(short *)(&DAT_0067d9d0 + f.i * 2) != -1) {
-            if (f.i == 0) {
-                f.xpos = 0x11e;
+    this_consty = 0x164;
+    for (i = 0; i < 2; i = i + 1) {
+        if (*(short *)(&shown_cars + i * 2) != -1) {
+            if (i == 0) {
+                the_xpos = 0x11e;
             }
             else {
-                f.xpos = 0x1e2;
+                the_xpos = 0x1e2;
             }
-            for (f.stop = 0; f.stop < 4; f.stop = f.stop + 1) {
-                sprintf(f.text, &DAT_0071c5e0,
-                    (unsigned int)cars[*(short *)(&DAT_0067d9d0 + f.i * 2)].pit_lap[f.stop]);
-                add_text_field(f.xpos, f.consty, f.xpos + 0x19, f.consty + 0x10, f.consty, 2, f.text, 0x580);
-                page_controls[control_count - 1].value = f.i * 5 + f.stop + 0x28;
-                if ((car_is_running((int)*(short *)(&DAT_0067d9d0 + f.i * 2)) == 0) ||
-                    (cars[*(short *)(&DAT_0067d9d0 + f.i * 2)].pit_lap[f.stop] == 0xff)) {
+            for (stop_index = 0; stop_index < 4; stop_index = stop_index + 1) {
+                sprintf(this_text, &DAT_0071c5e0,
+                    (unsigned int)cars[*(short *)(&shown_cars + i * 2)].pit_lap[stop_index]);
+                add_text_field(the_xpos, this_consty, the_xpos + 0x19, this_consty + 0x10, this_consty, 2, this_text, 0x580);
+                page_controls[control_count - 1].value = i * 5 + stop_index + 0x28;
+                if ((car_is_running((int)*(short *)(&shown_cars + i * 2)) == 0) ||
+                    (cars[*(short *)(&shown_cars + i * 2)].pit_lap[stop_index] == 0xff)) {
                     disable_control(control_count - 1);
                 }
-                f.xpos = f.xpos + 0x27;
+                the_xpos = the_xpos + 0x27;
             }
-            if (f.i == 0) {
-                f.xpos = 0x11e;
+            if (i == 0) {
+                the_xpos = 0x11e;
             }
             else {
-                f.xpos = 0x1e2;
+                the_xpos = 0x1e2;
             }
-            for (f.stop = 0; f.stop < 4; f.stop = f.stop + 1) {
-                add_hotspot(f.i * 5 + f.stop + 0x32, f.xpos, f.consty, 0x14, 0x10);
-                page_controls[control_count - 1].field_38 = f.xpos + 0x14;
-                if ((car_is_running((int)*(short *)(&DAT_0067d9d0 + f.i * 2)) == 0) ||
-                    (cars[*(short *)(&DAT_0067d9d0 + f.i * 2)].pit_lap[f.stop] != 0xff)) {
+            for (stop_index = 0; stop_index < 4; stop_index = stop_index + 1) {
+                add_hotspot(i * 5 + stop_index + 0x32, the_xpos, this_consty, 0x14, 0x10);
+                page_controls[control_count - 1].field_38 = the_xpos + 0x14;
+                if ((car_is_running((int)*(short *)(&shown_cars + i * 2)) == 0) ||
+                    (cars[*(short *)(&shown_cars + i * 2)].pit_lap[stop_index] != 0xff)) {
                     disable_control(control_count - 1);
                 }
-                f.xpos = f.xpos + 0x27;
+                the_xpos = the_xpos + 0x27;
             }
         }
     }
-    f.consty = 0x19c;
-    f.xpos = 0xd5;
-    f.local_34[7] = FUN_0052c4f0();
-    for (f.i = 0; f.i < 8; f.i = f.i + 1) {
-        f.xpos = f.xpos + 0x1e;
-        add_control(f.i + 0x1e, &DAT_0071c5e4, f.xpos, f.consty, 1, 0, 0, f.local_34[f.i], 0x11);
+    this_consty = 0x19c;
+    the_xpos = 0xd5;
+    local_15[7] = FUN_0052c4f0();
+    for (i = 0; i < 8; i = i + 1) {
+        the_xpos = the_xpos + 0x1e;
+        add_control(i + 0x1e, &DAT_0071c5e4, the_xpos, this_consty, 1, 0, 0, local_15[i], 0x11);
     }
-    if ((network_mode != 0) || (FUN_004ab610() == 0)) {
+    if ((network_mode != 0) || (count_human_teams() == 0)) {
         disable_control(find_control(0x1e));
     }
 LAB_0052c2f7:
-    f.consty = 0x146;
-    for (f.i = 0; f.i < 2; f.i = f.i + 1) {
-        if (*(short *)(&DAT_0067d9d0 + f.i * 2) != -1) {
-            f.xpos = ((unsigned int)f.i < 1 ? 252 : 450) - 1;
-            FUN_0044e980(f.i + 0x3c, f.xpos, f.consty, 0x32, 0x1e);
-            FUN_0044e980(f.i + 0x3e, f.xpos + 0x3c, f.consty, 0x32, 0x1e);
-            FUN_0044e980(f.i + 0x40, f.xpos + 0x78, f.consty, 0x32, 0x1e);
+    this_consty = 0x146;
+    for (i = 0; i < 2; i = i + 1) {
+        if (*(short *)(&shown_cars + i * 2) != -1) {
+            the_xpos = ((unsigned int)i < 1 ? 252 : 450) - 1;
+            FUN_0044e980(i + 0x3c, the_xpos, this_consty, 0x32, 0x1e);
+            FUN_0044e980(i + 0x3e, the_xpos + 0x3c, this_consty, 0x32, 0x1e);
+            FUN_0044e980(i + 0x40, the_xpos + 0x78, this_consty, 0x32, 0x1e);
         }
     }
     add_hotspot(5, 0x115, 0x25, 0x140, 200);

@@ -56,10 +56,10 @@ extern int show_message();
 extern int show_page_busy();
 extern int draw_control();
 extern int find_control();
-extern int FUN_00450620();
+extern int stop_page_key_timers();
 extern int FUN_00450770();
 extern int icon_bar_action();
-extern int FUN_004555a0();
+extern int draw_mechanics_bar();
 extern int FUN_00455c60();
 extern int FUN_00455db0();
 extern int FUN_00455f10();
@@ -78,7 +78,7 @@ extern int FUN_0046afe0();
 extern int FUN_0046d020();
 extern int FUN_0046d070();
 extern int FUN_0046ec70();
-extern int FUN_0046edc0();
+extern int setup_item_changed();
 extern int FUN_0046f080();
 extern int FUN_0046f100();
 extern int FUN_0046f160();
@@ -340,8 +340,8 @@ void car_setup_page_action(void)
                 _f.control = find_control(4);
                 sprintf((int)(page_text + _f.control * 0x32), (int)DAT_00717c80, chassis[page_choice_1][page_choice_2].gears);
                 draw_control(_f.control, 0);
-                FUN_004555a0(0x56, 0x3a, 1);
-                FUN_0046edc0(page_choice_1, page_choice_2, 1);
+                draw_mechanics_bar(0x56, 0x3a, 1);
+                setup_item_changed(page_choice_1, page_choice_2, 1);
                 if (network_mode != 0) {
                     FUN_0046f160(page_choice_1, page_choice_2);
                 }
@@ -419,8 +419,8 @@ void car_setup_page_action(void)
                 _f.local_10 = find_control(0xd);
                 sprintf((int)(page_text + _f.local_10 * 0x32), (int)DAT_00717c84, chassis[page_choice_1][page_choice_2].front_wing);
                 draw_control(_f.local_10, 0);
-                FUN_004555a0(0x56, 0x3a, 1);
-                FUN_0046edc0(page_choice_1, page_choice_2, 0);
+                draw_mechanics_bar(0x56, 0x3a, 1);
+                setup_item_changed(page_choice_1, page_choice_2, 0);
                 if (network_mode == 2 || ((_f.local_70 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && _f.control_value_6 == 0xe)) {
                     FUN_0046f080(page_choice_1, page_choice_2);
                 }
@@ -496,8 +496,8 @@ void car_setup_page_action(void)
                 _f.local_10 = find_control(0x17);
                 sprintf((int)(page_text + _f.local_10 * 0x32), (int)DAT_00717c88, chassis[page_choice_1][page_choice_2].rear_wing);
                 draw_control(_f.local_10, 0);
-                FUN_004555a0(0x56, 0x3a, 1);
-                FUN_0046edc0(page_choice_1, page_choice_2, 0);
+                draw_mechanics_bar(0x56, 0x3a, 1);
+                setup_item_changed(page_choice_1, page_choice_2, 0);
                 if (network_mode == 2 || ((_f.local_90 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && _f.control_value_6 == 0x18)) {
                     FUN_0046f080(page_choice_1, page_choice_2);
                 }
@@ -541,8 +541,8 @@ void car_setup_page_action(void)
                 }
             }
             FUN_00457b20(4, 1);
-            FUN_004555a0(0x56, 0x3a, 1);
-            FUN_0046edc0(page_choice_1, page_choice_2, 4);
+            draw_mechanics_bar(0x56, 0x3a, 1);
+            setup_item_changed(page_choice_1, page_choice_2, 4);
             if (network_mode != 0 && (network_mode == 2 || ((_f.local_98 = ui_mode == 0xa ? panel_event == 4 : page_event == 4) != 0 && _f.control_value_6 == 0x20))) {
                 FUN_0046f100(page_choice_1, page_choice_2);
             }
@@ -570,7 +570,7 @@ void car_setup_page_action(void)
             _f.local_20 = (_f.local_20 < 0x80 ? _f.local_20 : 0x80) > 0 ? (_f.local_20 < 0x80 ? _f.local_20 : 0x80) : 0;
             *(short *)(_f.brake_balance) = _f.local_20;
             FUN_0046afe0(1);
-            FUN_0046edc0(page_choice_1, page_choice_2, 3);
+            setup_item_changed(page_choice_1, page_choice_2, 3);
             if (network_mode != 0) {
                 FUN_0046d070(0xfe, page_choice_1, page_choice_2);
             }
@@ -620,12 +620,12 @@ void car_setup_page_action(void)
                 sprintf((int)(page_text + _f.local_10 * 0x32), (int)DAT_00717c90, chassis[page_choice_1][page_choice_2].ballast);
                 draw_control(_f.local_10, 0);
                 draw_chassis_weight(page_choice_1, page_choice_2, 0x15b, 0x19b, 1);
-                FUN_004555a0(0x56, 0x3a, 1);
+                draw_mechanics_bar(0x56, 0x3a, 1);
                 if (chassis[page_choice_1][page_choice_2].ballast == 0) {
                     chassis[page_choice_1][page_choice_2].centre_of_gravity = FUN_0046d020(page_choice_1, page_choice_2);
                     FUN_0046aad0();
                     FUN_0046af70(1);
-                    FUN_0046edc0(page_choice_1, page_choice_2, 2);
+                    setup_item_changed(page_choice_1, page_choice_2, 2);
                 }
                 if (network_mode != 0) {
                     FUN_0046d070(0xfe, page_choice_1, page_choice_2);
@@ -636,7 +636,7 @@ void car_setup_page_action(void)
         case 0x33:
         case 0x34:
             if (chassis[page_choice_1][page_choice_2].ballast == 0) {
-                FUN_00450620();
+                stop_page_key_timers();
                 draw_control(active_control, 0);
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x1ef2, (int)title_buffer, 0xff);
@@ -670,8 +670,8 @@ void car_setup_page_action(void)
                 DAT_00680f60 = (DAT_00680f60 < 0x152 ? DAT_00680f60 : 0x152) > 0xce ? (DAT_00680f60 < 0x152 ? DAT_00680f60 : 0x152) : 0xce;
                 chassis[page_choice_1][page_choice_2].centre_of_gravity = 0x152 - DAT_00680f60;
                 FUN_0046af70(1);
-                FUN_004555a0(0x56, 0x3a, 1);
-                FUN_0046edc0(page_choice_1, page_choice_2, 2);
+                draw_mechanics_bar(0x56, 0x3a, 1);
+                setup_item_changed(page_choice_1, page_choice_2, 2);
                 if (network_mode != 0) {
                     FUN_0046d070(0xfe, page_choice_1, page_choice_2);
                 }

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004815c0.
 
-extern char DAT_00715080;
+extern char page_background;
 extern short track_number;
 extern char s_tracks_track_d_pcx_007187dc[];
 extern char s_tracks_track_da_pcx_007187f0[];
@@ -32,5 +32,5 @@ void FUN_004815c0(int param_1)
         load_backdrop(s_tracks_trakbase_pcx_0071882c, 0x34);
         save_screen();
     }
-    DAT_00715080 = 0x12;
+    page_background = 0x12;
 }

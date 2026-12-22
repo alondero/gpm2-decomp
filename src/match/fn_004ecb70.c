@@ -34,54 +34,52 @@ int sprintf();
 
 void FUN_004ecb70(void)
 {
-    struct frame {
-        int textptr2;
-        int textptr1;
-        int index;
-        int xwidth;
-        int ypos;
-        char text [52];
-        int unused;
-    } f;
+    int unused;
+    int this_xwidth;
+    int the_textptr2;
+    char this_text[52];
+    int the_textptr1;
+    int the_ypos;
+    int this_index;
 
-    f.ypos = roll_y;
-    f.index = (unsigned int)roll_row;
-    f.unused = 0;
+    the_ypos = roll_y;
+    this_index = (unsigned int)roll_row;
+    unused = 0;
     restore_screen();
-    while ((f.ypos < 0x168) && ((int)f.index < ((int)page_choice_1 + 0))) {
-        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[f.index] + 0xb) == 2) {
-            f.text[0] = 0;
+    while ((the_ypos < 0x168) && ((int)this_index < ((int)page_choice_1 + 0))) {
+        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[this_index] + 0xb) == 2) {
+            this_text[0] = 0;
         }
         else {
-            sprintf(f.text, &DAT_0071b1a0,
-                *(short *)(DAT_005b0bd0[f.index] + 0x8b2 + (unsigned int)season_number * 0x1c) + 1);
+            sprintf(this_text, &DAT_0071b1a0,
+                *(short *)(DAT_005b0bd0[this_index] + 0x8b2 + (unsigned int)season_number * 0x1c) + 1);
         }
-        draw_aligned_text(f.text, 0x34, f.ypos + 5, 10, 0, 0);
-        draw_aligned_text(f.text, 0x32, f.ypos + 3, 0xdc, 0, 0);
-        draw_picture((unsigned int)*(unsigned char *)(DAT_005b0bd0[f.index] + 3), 0x64, f.ypos, 0x80, 0x1e,
+        draw_aligned_text(this_text, 0x34, the_ypos + 5, 10, 0, 0);
+        draw_aligned_text(this_text, 0x32, the_ypos + 3, 0xdc, 0, 0);
+        draw_picture((unsigned int)*(unsigned char *)(DAT_005b0bd0[this_index] + 3), 0x64, the_ypos, 0x80, 0x1e,
             graphics_buffer);
-        f.ypos = f.ypos + 3;
-        draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[f.index] * 0x14, 0xf2,
-            f.ypos + 2, 10, 0, 0);
-        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[f.index] + 0xb) == 1) {
-            draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[f.index] * 0x14, 0xf0, f.ypos,
+        the_ypos = the_ypos + 3;
+        draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[this_index] * 0x14, 0xf2,
+            the_ypos + 2, 10, 0, 0);
+        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[this_index] + 0xb) == 1) {
+            draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[this_index] * 0x14, 0xf0, the_ypos,
                 0xe0, 0, 0);
         }
         else {
-            draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[f.index] * 0x14, 0xf0, f.ypos,
+            draw_aligned_text(&team_names + (unsigned int)*(unsigned char *)DAT_005b0bd0[this_index] * 0x14, 0xf0, the_ypos,
                 0xdc, 0, 0);
         }
-        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[f.index] + 0xb) == 2) {
-            f.text[0] = 0;
+        if ((unsigned int)*(unsigned char *)(DAT_005b0bd0[this_index] + 0xb) == 2) {
+            this_text[0] = 0;
         }
         else {
-            sprintf(f.text, &DAT_0071b1a4,
-                FUN_004111c0((unsigned int)(&DAT_005b0ab0)[f.index], (unsigned int)season_number));
+            sprintf(this_text, &DAT_0071b1a4,
+                FUN_004111c0((unsigned int)(&DAT_005b0ab0)[this_index], (unsigned int)season_number));
         }
-        draw_aligned_text(f.text, 0x21e, f.ypos + 2, 10, 0, 0);
-        draw_aligned_text(f.text, 0x21c, f.ypos, 0xdc, 0, 0);
-        f.ypos = f.ypos + 0x20;
-        f.index = f.index + 1;
+        draw_aligned_text(this_text, 0x21e, the_ypos + 2, 10, 0, 0);
+        draw_aligned_text(this_text, 0x21c, the_ypos, 0xdc, 0, 0);
+        the_ypos = the_ypos + 0x20;
+        this_index = this_index + 1;
     }
 LAB_004ecdd8:
     roll_y = roll_y - 4;
@@ -101,16 +99,16 @@ LAB_004ecdd8:
     else {
         draw_control(1, 0);
     }
-    f.xwidth = 0x16;
+    this_xwidth = 0x16;
     LoadStringA(app_instance, 0x22fd, &text_buffer, 0xff);
-    f.textptr1 = (int)&text_buffer;
-    draw_aligned_text(f.textptr1, f.xwidth, 0x1b, 10, 0, 0);
+    the_textptr1 = (int)&text_buffer;
+    draw_aligned_text(the_textptr1, this_xwidth, 0x1b, 10, 0, 0);
     LoadStringA(app_instance, 0x22fd, &text_buffer, 0xff);
-    f.textptr2 = (int)&text_buffer;
-    f.xwidth = draw_aligned_text(f.textptr2, f.xwidth - 3, 0x18, 0xdc, 0, 0);
-    sprintf(f.text, &DAT_0071b1a8, (int)current_year);
-    draw_aligned_text(f.text, f.xwidth + 9, 0x1b, 10, 0, 0);
-    draw_aligned_text(f.text, f.xwidth + 6, 0x18, 0xe0, 0, 0);
+    the_textptr2 = (int)&text_buffer;
+    this_xwidth = draw_aligned_text(the_textptr2, this_xwidth - 3, 0x18, 0xdc, 0, 0);
+    sprintf(this_text, &DAT_0071b1a8, (int)current_year);
+    draw_aligned_text(this_text, this_xwidth + 9, 0x1b, 10, 0, 0);
+    draw_aligned_text(this_text, this_xwidth + 6, 0x18, 0xe0, 0, 0);
     show_area(0x13, 0x14, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);
 }

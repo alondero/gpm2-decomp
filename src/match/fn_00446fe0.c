@@ -35,21 +35,19 @@ int disable_control(int control);
 
 void show_car_colours_panel(void)
 {
-    struct {
-        char *text;
-        int team;
-        int limit;
-        int saved_y;
-        int saved_x;
-        int *out;
-    } s;
+    int the_saved_x;
+    int *out_2;
+    int the_team;
+    char *the_text;
+    int this_limit;
+    int the_saved_y;
 
-    s.team = 0;
-    s.out = (int *)scratch_buffer;
-    s.limit = 3;
-    for (; s.team < 0xd; s.team = s.team + 1) {
-        *s.out = (unsigned int)teams[s.team].livery;
-        s.out = s.out + 1;
+    the_team = 0;
+    out_2 = (int *)scratch_buffer;
+    this_limit = 3;
+    for (; the_team < 0xd; the_team = the_team + 1) {
+        *out_2 = (unsigned int)teams[the_team].livery;
+        out_2 = out_2 + 1;
     }
     page_choice_2 = 0xffffffff;
     page_choice_3 = 0;
@@ -58,24 +56,24 @@ void show_car_colours_panel(void)
     load_file(s_abort_edy_0071730c, control_pictures, 0x3de0);
     load_file(s_resulcar_edy_00717318, graphics_buffer, 0xd200);
     LoadStringA(app_instance, 0x1270, &text_buffer, 0xff);
-    s.text = &text_buffer;
-    open_panel(s.text, 0x184, 0x100, 0, draw_car_colours_panel, car_colours_panel_action);
+    the_text = &text_buffer;
+    open_panel(the_text, 0x184, 0x100, 0, draw_car_colours_panel, car_colours_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;
-    s.saved_x = panel_x;
-    s.saved_y = panel_y;
+    the_saved_x = panel_x;
+    the_saved_y = panel_y;
     panel_y = 0;
     panel_x = panel_y;
     add_panel_control(0, &DAT_00717328, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     add_panel_control(0, &DAT_0071732c, 500, 0x199, 2, 0x401b, 1, 3, 0);
     add_panel_control(0, &DAT_00717330, 0x1ae, 0x199, 2, 0x61, 1, 5, 0);
     disable_control(panel_control_count - 1);
-    panel_x = s.saved_x;
-    panel_y = s.saved_y;
-    s.team = 0;
-    for (; s.team < 0xd; s.team = s.team + 1) {
-        add_panel_area(s.team, 0x14, s.team * 0x1e + 0x41, 0x140, s.team * 0x1e + 0x5f);
+    panel_x = the_saved_x;
+    panel_y = the_saved_y;
+    the_team = 0;
+    for (; the_team < 0xd; the_team = the_team + 1) {
+        add_panel_area(the_team, 0x14, the_team * 0x1e + 0x41, 0x140, the_team * 0x1e + 0x5f);
     }
     show_panel(0);
 }

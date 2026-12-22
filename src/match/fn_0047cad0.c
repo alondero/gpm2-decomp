@@ -22,26 +22,24 @@ int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigne
 
 void FUN_0047cad0(int redraw)
 {
-    struct {
-        int text;
-        int text_2;
-        int i;
-        int x;
-        unsigned int mm;
-        int amount;
-    } s;
+    unsigned int mm_6;
+    int g;
+    int the_text;
+    int text_2;
+    int this_amount;
+    int i;
 
-    s.amount = 0;
-    for (s.i = 0; s.i < 0x14; s.i = s.i + 1) {
-        if ((unsigned char)(&DAT_0069ee10)[player_team * 0xe78 + s.i] < 0x1a) {
-            s.mm = (unsigned int)races_in_season - (int)race_index;
-            if ((int)(unsigned int)(unsigned char)(&DAT_0069ee74)[player_team * 0xe78 + s.i] > (int)s.mm) {
+    this_amount = 0;
+    for (i = 0; i < 0x14; i = i + 1) {
+        if ((unsigned char)(&DAT_0069ee10)[player_team * 0xe78 + i] < 0x1a) {
+            mm_6 = (unsigned int)races_in_season - (int)race_index;
+            if ((int)(unsigned int)(unsigned char)(&DAT_0069ee74)[player_team * 0xe78 + i] > (int)mm_6) {
             }
             else {
-                s.mm = (unsigned int)(unsigned char)(&DAT_0069ee74)[player_team * 0xe78 + s.i];
+                mm_6 = (unsigned int)(unsigned char)(&DAT_0069ee74)[player_team * 0xe78 + i];
             }
-            s.amount = ((unsigned int *)(&DAT_0069ee24 + player_team * 0xe78))[s.i] /
-                (unsigned int)(unsigned char)(&DAT_0069ee88)[player_team * 0xe78 + s.i] * s.mm + s.amount;
+            this_amount = ((unsigned int *)(&DAT_0069ee24 + player_team * 0xe78))[i] /
+                (unsigned int)(unsigned char)(&DAT_0069ee88)[player_team * 0xe78 + i] * mm_6 + this_amount;
         }
     }
     if (redraw != 0) {
@@ -49,14 +47,14 @@ void FUN_0047cad0(int redraw)
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x18cf, &text_buffer, 0xff);
-    s.text_2 = (int)&text_buffer;
-    s.x = draw_text(s.text_2, 0x14, 0x19a, 0);
+    text_2 = (int)&text_buffer;
+    g = draw_text(text_2, 0x14, 0x19a, 0);
     text_colour = 0xb;
-    s.x = draw_money(&DAT_00718698, s.amount, s.x + 4, 0x19a, 0);
+    g = draw_money(&DAT_00718698, this_amount, g + 4, 0x19a, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x18d0, &text_buffer, 0xff);
-    s.text = (int)&text_buffer;
-    draw_text(s.text, 0x14, 0x1aa, 0);
+    the_text = (int)&text_buffer;
+    draw_text(the_text, 0x14, 0x1aa, 0);
     if (redraw != 0) {
         show_area(0x14, 0x19a, 0x15e, 0x20);
     }

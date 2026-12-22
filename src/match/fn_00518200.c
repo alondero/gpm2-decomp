@@ -13,12 +13,12 @@ void FUN_00520e30();
 void activate_window();
 void close_panel();
 void FUN_00481230();
-void FUN_004b3f60();
+void play_silence();
 void FUN_0040fa50();
 void load_backdrop();
 void restore_screen();
 void show_page();
-void FUN_004810e0();
+void play_race_tune();
 void resume_race_clock();
 void set_cursor();
 
@@ -41,14 +41,14 @@ void tv_report_panel_action(void)
         close_panel(0);
         FUN_00481230(1);
     } else if (DAT_006510d0 >= 1 && DAT_006510d0 <= 0xa) {
-        FUN_004b3f60();
+        play_silence();
         FUN_0040fa50(1);
         load_backdrop("dumrace.pcx", 0x104);
         close_panel(4);
         restore_screen();
         current_music = 0;
         show_page(0);
-        FUN_004810e0();
+        play_race_tune();
     }
     show_windows();
     resume_race_clock();

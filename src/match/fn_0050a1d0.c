@@ -22,10 +22,8 @@ __declspec(dllimport) int __stdcall EndPaint(int handle, int *paint);
 
 int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lparam)
 {
-    struct frame {
-        int hdc;
-        int paint[16];
-    } f;
+    int the_paint[16];
+    int the_hdc;
 
     switch (message) {
     case 0x110:
@@ -44,15 +42,15 @@ int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lpa
         FUN_00509970();
         break;
     case 0xf:
-        f.hdc = BeginPaint(dialog, f.paint);
+        the_hdc = BeginPaint(dialog, the_paint);
         GetClientRect(dialog, (int)&DAT_00541e70);
         DAT_00541e70 += 0xa;
         DAT_00541e78 -= 0x14;
         DAT_00541e74 += 0x14;
         DAT_00541e7c -= 0x28;
-        SetTextColor(f.hdc, 0);
-        DrawTextA(f.hdc, (char *)DAT_0054e8d0, strlen((char *)DAT_0054e8d0), (int)&DAT_00541e70, 0x110);
-        EndPaint(dialog, f.paint);
+        SetTextColor(the_hdc, 0);
+        DrawTextA(the_hdc, (char *)DAT_0054e8d0, strlen((char *)DAT_0054e8d0), (int)&DAT_00541e70, 0x110);
+        EndPaint(dialog, the_paint);
         break;
     }
     return 0;

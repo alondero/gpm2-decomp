@@ -15,33 +15,31 @@ int sprintf();
 
 void FUN_00476520(int param_1)
 {
-    struct {
-        int overall;
-        int x;
-        char text[40];
-        int x_2;
-    } s;
+    int x_2;
+    int i;
+    char the_text[40];
+    int the_overall;
 
-    s.overall = teams[player_team].line_share[page_choice_1].overall;
+    the_overall = teams[player_team].line_share[page_choice_1].overall;
     if (page_choice_1 == 0) {
-        s.x = 0xc5;
+        i = 0xc5;
     }
     else if (page_choice_1 == 1) {
-        s.x = 0xa8;
+        i = 0xa8;
     }
     else {
-        s.x = 0xda;
+        i = 0xda;
     }
-    s.x_2 = 0x103;
-    restore_area(s.x, 0x54, 0x28, 0x14);
+    x_2 = 0x103;
+    restore_area(i, 0x54, 0x28, 0x14);
     text_colour = 0xb;
-    sprintf(s.text, s__d____00717e50, (int)s.overall);
-    draw_text(s.text, s.x, 0x5a, 6);
-    restore_area(s.x_2, 0x6a, 0x28, 0x14);
-    sprintf(s.text, s__d____00717e58, 100 - s.overall);
-    draw_text(s.text, s.x_2, 0x6a, 0);
+    sprintf(the_text, s__d____00717e50, (int)the_overall);
+    draw_text(the_text, i, 0x5a, 6);
+    restore_area(x_2, 0x6a, 0x28, 0x14);
+    sprintf(the_text, s__d____00717e58, 100 - the_overall);
+    draw_text(the_text, x_2, 0x6a, 0);
     if (param_1 == 1) {
-        show_area(s.x, 0x54, 0x28, 0x14);
-        show_area(s.x_2, 0x6a, 0x28, 0x14);
+        show_area(i, 0x54, 0x28, 0x14);
+        show_area(x_2, 0x6a, 0x28, 0x14);
     }
 }

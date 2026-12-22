@@ -18,16 +18,12 @@ extern int unshared_line_percent();
 
 void design_spending_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_1;
+    int local_2;
+    int local_4;
+    int local_3;
+    int local_c;
+    int local_5;
 
     switch (active_control) {
     case 0:
@@ -101,17 +97,17 @@ void design_spending_page_action(void)
     case 0x1a:
     case 0x1d:
     case 0x20:
-        _f.local_18 = mouse_x - (page_controls[active_control].left + 0xa);
-        _f.local_10 = unshared_line_percent(player_team, page_choice_1);
-        _f.local_c = *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18);
-        _f.local_14 = (active_control - 8) / 3;
-        _f.local_8 = 0x82;
-        _f.local_4 = _f.local_14 * 0x14 + 0x82;
-        _f.local_18 = _f.local_18 > 0 ? _f.local_18 : 0;
-        if (_f.local_18 - _f.local_c > _f.local_10) {
-            _f.local_18 = ((&_f.local_c)[0] + 0) + _f.local_10;
+        local_5 = mouse_x - (page_controls[active_control].left + 0xa);
+        local_3 = unshared_line_percent(player_team, page_choice_1);
+        local_c = *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18);
+        local_4 = (active_control - 8) / 3;
+        local_2 = 0x82;
+        local_1 = local_4 * 0x14 + 0x82;
+        local_5 = local_5 > 0 ? local_5 : 0;
+        if (local_5 - local_c > local_3) {
+            local_5 = (local_c + 0) + local_3;
         }
-        *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18) = _f.local_18;
+        *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18) = local_5;
         return;
         break;
     default:

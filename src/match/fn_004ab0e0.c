@@ -21,45 +21,43 @@ unsigned char * driver_name(int driver);
 int enable_control(int control, int redraw);
 int FUN_004ab2b0(void);
 HCURSOR set_cursor(LPCSTR cursor_id);
-int FUN_00523150(void);
+int add_system_menu(void);
 unsigned int FUN_0052fb30(int car, UINT string_id);
-int FUN_00531b00(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
+int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
 int sprintf();
 
 void FUN_004ab0e0(void)
 {
-    struct {
-        char *caption;
-        char *format;
-        char text[200];
-        int index;
-    } local;
+    char this_text[200];
+    int the_index;
+    char *this_caption;
+    char *this_format;
 
     enable_control(1, 1);
     set_cursor(0x7f00);
     DAT_0061b262 = 5;
     if (network_mode == 0) {
-        FUN_00523150();
+        add_system_menu();
     }
     FUN_004ab2b0();
     if (_DAT_0064604c != 0) {
         LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
-        local.format = (char *)&text_buffer;
-        sprintf(local.text, local.format, driver_name((int)qualifying_times[0].driver),
+        this_format = (char *)&text_buffer;
+        sprintf(this_text, this_format, driver_name((int)qualifying_times[0].driver),
             (int)qualifying_times[0].minutes, (int)qualifying_times[0].seconds, (int)qualifying_times[0].fraction);
         race_page_open = 0;
         if (!((network_mode == 0) || ((network_mode != 99) && (network_mode != 1)))) {
         }
         else {
             LoadStringA(app_instance, 0x2404, &title_buffer, 0xff);
-            local.caption = (char *)&title_buffer;
-            FUN_00531b00(main_window, local.text, local.caption, 0);
+            this_caption = (char *)&title_buffer;
+            show_network_message(main_window, this_text, this_caption, 0);
         }
     }
-    for (local.index = 0; local.index < 0x27; local.index = local.index + 1) {
-        if ((cars[local.index].status < 8) &&
-            (teams[cars[local.index].team].control == 1)) {
-            FUN_0052fb30(local.index, 0x3b9a);
+    for (the_index = 0; the_index < 0x27; the_index = the_index + 1) {
+        if ((cars[the_index].status < 8) &&
+            (teams[cars[the_index].team].control == 1)) {
+            FUN_0052fb30(the_index, 0x3b9a);
         }
     }
 }

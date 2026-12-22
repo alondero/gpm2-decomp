@@ -22,14 +22,12 @@ int strcpy();
 
 void FUN_004a1580(void)
 {
-    struct {
-        int text;
-        int format;
-        int format_2;
-        int format_3;
-        int format_4;
-        char text_2[68];
-    } s;
+    char text_9[68];
+    int format_4;
+    int the_format;
+    int format;
+    int this_format;
+    int the_text;
 
     fill_area(0x1c, 0xb8, 0x82, 0xc, 0x28);
     fill_area(0xa8, 0xb8, 0x78, 0xc, 0x28);
@@ -37,35 +35,35 @@ void FUN_004a1580(void)
     if (!(((focus_car + 0) < car_count) &&
         (cars[focus_car].lap_minutes != 9999))) {
         LoadStringA(app_instance, 0x1c05, &text_buffer, 0xff);
-        s.format_4 = (int)&text_buffer;
-        sprintf(s.text_2, s.format_4);
+        format_4 = (int)&text_buffer;
+        sprintf(text_9, format_4);
     }
     else {
         if (cars[focus_car].laps_since_pit < 1) {
             LoadStringA(app_instance, 0x2671, &text_buffer, 0xff);
-            s.format_3 = (int)&text_buffer;
-            sprintf(s.text_2, s.format_3);
+            the_format = (int)&text_buffer;
+            sprintf(text_9, the_format);
         }
         else {
             LoadStringA(app_instance, 0x1c06, &text_buffer, 0xff);
-            s.format_2 = (int)&text_buffer;
-            sprintf(s.text_2, s.format_2, (int)last_lap_times[focus_car].minutes,
+            format = (int)&text_buffer;
+            sprintf(text_9, format, (int)last_lap_times[focus_car].minutes,
                 (int)last_lap_times[focus_car].seconds,
                 (int)last_lap_times[focus_car].fraction);
         }
     }
-    draw_text(s.text_2, 0xab, 0xb7, 0);
+    draw_text(text_9, 0xab, 0xb7, 0);
     if (cars[focus_car].best_minutes != 9999) {
         LoadStringA(app_instance, 0x1c07, &text_buffer, 0xff);
-        s.format = (int)&text_buffer;
-        sprintf(s.text_2, s.format, (int)cars[focus_car].best_minutes,
+        this_format = (int)&text_buffer;
+        sprintf(text_9, this_format, (int)cars[focus_car].best_minutes,
             (int)cars[focus_car].best_seconds,
             (int)cars[focus_car].best_fraction);
     }
     else {
         LoadStringA(app_instance, 0x1c08, &text_buffer, 0xff);
-        s.text = (int)&text_buffer;
-        strcpy(s.text_2, s.text);
+        the_text = (int)&text_buffer;
+        strcpy(text_9, the_text);
     }
-    draw_text(s.text_2, 0x1f, 0xb7, 0);
+    draw_text(text_9, 0x1f, 0xb7, 0);
 }

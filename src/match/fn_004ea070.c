@@ -21,7 +21,7 @@ extern int page_choice_3[];
 extern unsigned char races_in_season;
 extern char team_names;
 extern short race_index;
-extern int DAT_006b7430;
+extern int sponsor_order;
 extern unsigned int DAT_006b7434;
 extern unsigned char text_buffer;
 extern char text_colour;
@@ -44,31 +44,26 @@ int strcpy();
 
 void draw_drivers_points_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int rowcount;
-        int row;
-        int y;
-        int same;
-        int xconst;
-        unsigned char temp;
-        unsigned char pad[3];
-        int dead;
-        int position;
-        char text [100];
-        unsigned int driver;
-        int local_8;
-    } fr;
-#pragma pack(pop)
+    int rowcount_2;
+    int the_row;
+    int this_dead;
+    char *slot3_2;
+    int same_6;
+    char *slot2_2;
+    int f;
+    char *slot5_3;
+    char *slot1_2;
+    int the_position;
+    char text_9[100];
+    unsigned int driver_a;
+    int local_8;
+    int the_xconst;
+    char *slot4_3;
+    unsigned char this_temp;
+    char *slot0_2;
 
-    fr.rowcount = 0;
-    fr.same = 0;
+    rowcount_2 = 0;
+    same_6 = 0;
     if (races_in_season == 0x10) {
         draw_page_background(0x3b);
     }
@@ -78,82 +73,82 @@ void draw_drivers_points_page(void)
     text_colour = 0xb;
     if (page_choice_1 == 0) {
         LoadStringA(app_instance, 0x1bbf, &text_buffer, 0xff);
-        fr.slot0 = &text_buffer;
-        sprintf(fr.text, fr.slot0, (int)current_year);
+        slot0_2 = &text_buffer;
+        sprintf(text_9, slot0_2, (int)current_year);
     }
     else {
         LoadStringA(app_instance, 0x1bc0, &text_buffer, 0xff);
-        fr.slot1 = &text_buffer;
-        sprintf(fr.text, fr.slot1, (int)current_year);
+        slot1_2 = &text_buffer;
+        sprintf(text_9, slot1_2, (int)current_year);
     }
-    draw_aligned_text(fr.text, 0x27, 0x37, 10, 0, 0);
-    draw_aligned_text(fr.text, 0x25, 0x35, 0xe0, 0, 0);
-    fr.xconst = 0x41;
+    draw_aligned_text(text_9, 0x27, 0x37, 10, 0, 0);
+    draw_aligned_text(text_9, 0x25, 0x35, 0xe0, 0, 0);
+    the_xconst = 0x41;
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    fr.slot2 = &text_buffer;
-    draw_text(fr.slot2, fr.xconst, 100, 0);
+    slot2_2 = &text_buffer;
+    draw_text(slot2_2, the_xconst, 100, 0);
     LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    fr.slot3 = &text_buffer;
-    draw_text(fr.slot3, 0xc9, 100, 0);
+    slot3_2 = &text_buffer;
+    draw_text(slot3_2, 0xc9, 100, 0);
     if (page_choice_1 == 0) {
         LoadStringA(app_instance, 0x1bc1, &text_buffer, 0xff);
-        fr.slot4 = &text_buffer;
-        draw_centred_text(fr.slot4, 0x1b6, 0x5e, 0);
+        slot4_3 = &text_buffer;
+        draw_centred_text(slot4_3, 0x1b6, 0x5e, 0);
     }
     else {
         LoadStringA(app_instance, 0x1bc2, &text_buffer, 0xff);
-        fr.slot5 = &text_buffer;
-        draw_centred_text(fr.slot5, 0x1b6, 0x5e, 0);
+        slot5_3 = &text_buffer;
+        draw_centred_text(slot5_3, 0x1b6, 0x5e, 0);
     }
     text_colour = 0xb;
-    for (fr.row = 1; fr.row < (int)(races_in_season + 1); fr.row = fr.row + 1) {
-        sprintf(fr.text, &DAT_0071b0c8, fr.row);
-        draw_text(fr.text, (fr.row * 0x10 + 0x137) - text_width(fr.text, 0), 0x6a, 0);
+    for (the_row = 1; the_row < (int)(races_in_season + 1); the_row = the_row + 1) {
+        sprintf(text_9, &DAT_0071b0c8, the_row);
+        draw_text(text_9, (the_row * 0x10 + 0x137) - text_width(text_9, 0), 0x6a, 0);
     }
-    for (fr.row = page_choice_2[0]; (fr.row < page_choice_2[0] + 0x10) && (page_choice_3[0] > fr.row);
-        fr.row = fr.row + 1) {
-        fr.driver = (unsigned int)*(unsigned short *)(&DAT_006b7430 + fr.row);
-        fr.position = (unsigned int)(unsigned short)((unsigned int)(&DAT_006b7430)[fr.row] >> 0x10);
-        fr.y = fr.rowcount * 0x10 + 0x78;
-        if ((fr.same == 0) || (fr.row == (page_choice_2[0] + 0))) {
-            sprintf(fr.text, s___2d__0071b0cc, fr.position + 1);
+    for (the_row = page_choice_2[0]; (the_row < page_choice_2[0] + 0x10) && (page_choice_3[0] > the_row);
+        the_row = the_row + 1) {
+        driver_a = (unsigned int)*(unsigned short *)(&sponsor_order + the_row);
+        the_position = (unsigned int)(unsigned short)((unsigned int)(&sponsor_order)[the_row] >> 0x10);
+        f = rowcount_2 * 0x10 + 0x78;
+        if ((same_6 == 0) || (the_row == page_choice_2[0])) {
+            sprintf(text_9, s___2d__0071b0cc, the_position + 1);
         }
         else {
-            strcpy(fr.text, &DAT_0071b0d4);
+            strcpy(text_9, &DAT_0071b0d4);
         }
-        fr.same = (unsigned int)(unsigned short)((&DAT_006b7434)[fr.row] >> 0x10) == fr.position;
-        if ((drivers[fr.driver].team < 0xe) &&
-            (teams[(unsigned int)drivers[fr.driver].team].control == 1)) {
+        same_6 = (unsigned int)(unsigned short)((&DAT_006b7434)[the_row] >> 0x10) == the_position;
+        if ((drivers[driver_a].team < 0xe) &&
+            (teams[(unsigned int)drivers[driver_a].team].control == 1)) {
             text_colour = 0xdc;
         }
         else {
             text_colour = 0xb;
         }
-        draw_text(fr.text, fr.xconst, fr.y, 0);
-        draw_text(driver_name(fr.driver), fr.xconst + 0x16, fr.y, 0);
+        draw_text(text_9, the_xconst, f, 0);
+        draw_text(driver_name(driver_a), the_xconst + 0x16, f, 0);
         draw_text(&team_names +
-            (unsigned int)teams[(unsigned int)drivers[fr.driver].team].name *
-            0x14, 0xc9, fr.y, 0);
-        for (fr.dead = 0, fr.local_8 = 0; fr.local_8 < (int)(unsigned int)races_in_season; fr.local_8 = fr.local_8 + 1) {
-            if ((int)race_index <= fr.local_8) {
-                strcpy(fr.text, &DAT_0071b0d8);
+            (unsigned int)teams[(unsigned int)drivers[driver_a].team].name *
+            0x14, 0xc9, f, 0);
+        for (this_dead = 0, local_8 = 0; local_8 < (int)(unsigned int)races_in_season; local_8 = local_8 + 1) {
+            if ((int)race_index <= local_8) {
+                strcpy(text_9, &DAT_0071b0d8);
             }
             else {
                 if (page_choice_1 == 0) {
-                    fr.temp = drivers[fr.driver].race_points[fr.local_8];
+                    this_temp = drivers[driver_a].race_points[local_8];
                 }
                 else {
-                    fr.temp = drivers[fr.driver].result[fr.local_8] + 1;
+                    this_temp = drivers[driver_a].result[local_8] + 1;
                 }
-                sprintf(fr.text, &DAT_0071b0dc, (unsigned int)fr.temp);
-                fr.temp = drivers[fr.driver].result[fr.local_8] + 1;
-                if ((fr.temp == 0) || (fr.temp == 0x100)) {
-                    strcpy(fr.text, &DAT_0071b0e0);
+                sprintf(text_9, &DAT_0071b0dc, (unsigned int)this_temp);
+                this_temp = drivers[driver_a].result[local_8] + 1;
+                if ((this_temp == 0) || (this_temp == 0x100)) {
+                    strcpy(text_9, &DAT_0071b0e0);
                 }
             }
-            draw_text(fr.text, (fr.local_8 * 0x10 + 0x147) - text_width(fr.text, 0), fr.y, 0);
+            draw_text(text_9, (local_8 * 0x10 + 0x147) - text_width(text_9, 0), f, 0);
         }
-        fr.rowcount = fr.rowcount + 1;
+        rowcount_2 = rowcount_2 + 1;
     }
 }

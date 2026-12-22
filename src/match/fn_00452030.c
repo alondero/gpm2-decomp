@@ -24,27 +24,23 @@ int show_next_engine_panel(void);
 int next_page_text_field(int first, int last);
 int next_event(void);
 int FUN_004ef350();
-int FUN_00504890();
+int send_staff_change();
 int sprintf();
 
 void engine_contract_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        char * text;
-        char * caption;
-        char * format2;
-        char * format1;
-        char text_2 [200];
-        int local_8;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    char *the_format1;
+    char *the_caption;
+    char this_text[200];
+    char *the_format2;
+    char *the_text;
 
-    _f.local_8 = 1;
+    local_8 = 1;
     switch(active_control) {
     case 0xffffffff:
         next_page_text_field(5, 6);
-        _f.local_8 = 0;
+        local_8 = 0;
         break;
     case 0:
         if (page_context == 10) {
@@ -52,34 +48,34 @@ void engine_contract_page_action(void)
         else {
             advance_game(0);
         }
-        _f.local_8 = 0;
+        local_8 = 0;
         break;
     case 1:
         show_engine_suppliers_panel();
-        _f.local_8 = 0;
+        local_8 = 0;
         break;
     case 2:
         if (teams[player_team].engine_races_left < 0x10) {
             LoadStringA(app_instance, 0x2220, &text_buffer, 0xff);
-            _f.format1 = &text_buffer;
-            sprintf(_f.text_2, _f.format1, current_year + 1);
+            the_format1 = &text_buffer;
+            sprintf(this_text, the_format1, current_year + 1);
             LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
-            _f.format2 = &text_buffer;
-            show_message(main_window, _f.text_2, _f.format2, 0);
+            the_format2 = &text_buffer;
+            show_message(main_window, this_text, the_format2, 0);
             return;
         }
         show_next_engine_panel();
-        _f.local_8 = 0;
+        local_8 = 0;
         break;
     case 3:
-        _f.local_8 = 0;
+        local_8 = 0;
         if (teams[player_team].engine_seasons == 0) {
             LoadStringA(app_instance, 0x1784, &title_buffer, 0xff);
-            _f.caption = &title_buffer;
+            the_caption = &title_buffer;
             LoadStringA(app_instance, 0x92d, &text_buffer, 0xff);
-            _f.text = &text_buffer;
-            show_message(main_window, _f.text, _f.caption, 0);
-            FUN_00504890((int)player_team, 8, 0xe);
+            the_text = &text_buffer;
+            show_message(main_window, the_text, the_caption, 0);
+            send_staff_change((int)player_team, 8, 0xe);
             teams[player_team].engine_seasons = 1;
             teams[player_team].engine = 0xe;
         }
@@ -92,10 +88,10 @@ void engine_contract_page_action(void)
         break;
     default:
         icon_bar_action();
-        _f.local_8 = 0;
+        local_8 = 0;
         break;
     }
-    if (_f.local_8 == 1) {
+    if (local_8 == 1) {
         show_page(0);
     }
 }

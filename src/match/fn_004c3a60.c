@@ -18,32 +18,30 @@ int add_event(unsigned char kind, unsigned char team, unsigned char next);
 
 void FUN_004c3a60(void)
 {
-    struct {
-        int mask;
-        int loop;
-    } f;
+    int the_loop;
+    int the_mask;
 
-    f.mask = 0;
-    f.mask = ((unsigned int)(unsigned short)banned_driver_aids + 0) ^ (unsigned int)(unsigned short)next_banned_driver_aids;
+    the_mask = 0;
+    the_mask = ((unsigned int)(unsigned short)banned_driver_aids + 0) ^ (unsigned int)(unsigned short)next_banned_driver_aids;
     banned_driver_aids = next_banned_driver_aids;
-    for (f.loop = 0; f.loop < 0x13; f.loop = f.loop + 1) {
-        if ((*(char *)((int)&newest_legal_part + f.loop) + 0) != (&next_legal_part)[f.loop]) {
-            f.mask = f.mask | 1 << (f.loop + 9);
+    for (the_loop = 0; the_loop < 0x13; the_loop = the_loop + 1) {
+        if ((*(char *)((int)&newest_legal_part + the_loop) + 0) != (&next_legal_part)[the_loop]) {
+            the_mask = the_mask | 1 << (the_loop + 9);
         }
-        *(unsigned char *)((int)&newest_legal_part + f.loop) = (&next_legal_part)[f.loop];
+        *(unsigned char *)((int)&newest_legal_part + the_loop) = (&next_legal_part)[the_loop];
     }
     if (DAT_0069cf00 != DAT_0069ced0) {
-        f.mask = f.mask | 0x20000000;
+        the_mask = the_mask | 0x20000000;
         DAT_0069ced2 = DAT_0069ced0;
         DAT_0069ced0 = DAT_0069cf00;
     }
     if ((minimum_weight + 0) != DAT_0069cf02) {
-        f.mask = f.mask | 0x10000000;
+        the_mask = the_mask | 0x10000000;
         minimum_weight = DAT_0069cf02;
     }
-    DAT_0069cf08 = f.mask;
+    DAT_0069cf08 = the_mask;
     if ((DAT_0069cf08 != 0) &&
         (((unsigned int)(unsigned char)season_number != 9) || ((int)(unsigned char)races_in_season > race_index + 1))) {
-        add_event(1, 0, 1, 1, f.mask, 0xffffffff);
+        add_event(1, 0, 1, 1, the_mask, 0xffffffff);
     }
 }

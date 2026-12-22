@@ -13,7 +13,7 @@ int close_panel(unsigned char flags);
 int toggle_control(int control, int style);
 int set_controls_on(int first, int last, int on, int style);
 int FUN_00481050(void);
-int FUN_004b38b0(void);
+int stop_wave(void);
 int random_music(void);
 int enable_race_menus(void);
 int show_race_windows(void);
@@ -36,7 +36,7 @@ void sound_options_panel_action(void)
             (*(unsigned char *)((char *)&DAT_0061b23c + 0)) = 1;
             (*(unsigned char *)((char *)&DAT_0061b250 + 0)) = 0;
             (*(unsigned char *)((char *)&DAT_0061b258 + 0)) = 0;
-            FUN_004b38b0();
+            stop_wave();
         }
         close_panel(0);
         enable_race_menus();

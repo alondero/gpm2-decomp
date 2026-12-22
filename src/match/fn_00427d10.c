@@ -3,16 +3,12 @@
 
 int FUN_00427d10(unsigned char param_1)
 {
-#pragma pack(push, 1)
-    struct {
-        int result;
-    } _f;
-#pragma pack(pop)
+    int the_result;
 
-    _f.result = 9;
+    the_result = 9;
     switch (param_1) {
     case 0xc6:
-        _f.result = 0x10;
+        the_result = 0x10;
         break;
     case 0x30:
     case 0x31:
@@ -40,7 +36,7 @@ int FUN_00427d10(unsigned char param_1)
     case 0xfa:
     case 0xfb:
     case 0xfc:
-        _f.result = 0xa;
+        the_result = 0xa;
         break;
     case 0x33:
     case 0x34:
@@ -55,7 +51,7 @@ int FUN_00427d10(unsigned char param_1)
     case 0x76:
     case 0x77:
     case 0xa5:
-        _f.result = 0xb;
+        the_result = 0xb;
         break;
     case 0x43:
     case 0x46:
@@ -64,18 +60,18 @@ int FUN_00427d10(unsigned char param_1)
     case 0x56:
     case 0x57:
     case 0xc7:
-        _f.result = 0xc;
+        the_result = 0xc;
         break;
     case 0x48:
     case 0x52:
     case 0x58:
     case 0x9e:
     case 0xa3:
-        _f.result = 0xd;
+        the_result = 0xd;
         break;
     case 0x50:
     case 0x6d:
-        _f.result = 0xe;
+        the_result = 0xe;
         break;
     case 0x3f:
     case 0x49:
@@ -93,7 +89,7 @@ int FUN_00427d10(unsigned char param_1)
     case 0xe9:
     case 0xea:
     case 0xeb:
-        _f.result = 9;
+        the_result = 9;
         break;
     case 0x20:
     case 0x28:
@@ -110,7 +106,7 @@ int FUN_00427d10(unsigned char param_1)
     case 0xf4:
     case 0xf6:
     case 0xff:
-        _f.result = 8;
+        the_result = 8;
         break;
     case 0x29:
     case 0x61:
@@ -125,21 +121,21 @@ int FUN_00427d10(unsigned char param_1)
     case 0xe4:
     case 0xe5:
     case 0xe7:
-        _f.result = 7;
+        the_result = 7;
         break;
     case 0x74:
-        _f.result = 6;
+        the_result = 6;
         break;
     case 0x22:
     case 0x6c:
-        _f.result = 5;
+        the_result = 5;
         break;
     case 0x27:
     case 0x2e:
-        _f.result = 1;
+        the_result = 1;
         break;
     case 0x2c:
-        _f.result = 2;
+        the_result = 2;
         break;
     case 0x69:
     case 0x8c:
@@ -147,8 +143,8 @@ int FUN_00427d10(unsigned char param_1)
     case 0xed:
     case 0xee:
     case 0xef:
-        _f.result = 4;
+        the_result = 4;
         break;
     }
-    return _f.result;
+    return the_result;
 }

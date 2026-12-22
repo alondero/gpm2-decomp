@@ -11,7 +11,7 @@ extern int page_choice_1;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern int app_instance;
-extern unsigned char DAT_00715080;
+extern unsigned char page_background;
 extern int panel_control;
 extern unsigned char DAT_00717054;
 extern unsigned char DAT_00717058;
@@ -54,7 +54,7 @@ void customise_game_panel_action(void)
     case 0:
         close_panel(4);
         FUN_00430b50();
-        DAT_00715080 = 0xff;
+        page_background = 0xff;
         load_team_logo();
         if (DAT_00697439 == 1) {
             FUN_0043c3a0();

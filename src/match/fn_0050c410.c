@@ -12,34 +12,32 @@ int FUN_0050ca80(int car, int param_2, int param_3);
 
 void FUN_0050c410(void)
 {
-    struct {
-        int count;
-        int tyre_set;
-        int car;
-        int other_tyre_set;
-    } f;
+    int this_car;
+    int other_tyre_set_2;
+    int the_count;
+    int this_tyre_set;
 
-    f.car = 0;
+    this_car = 0;
     if (session_type == 2) {
         FUN_0050c5f0();
     }
     else if (session_type != 4) {
-        for (f.car = 0; f.car < (car_count+0); f.car = f.car + 1) {
-            if ((cars[f.car].status < 8) &&
-                (teams[cars[f.car].team].control == 1)) {
-                f.count = 0;
-                for (f.tyre_set = 0; f.tyre_set < 8; f.tyre_set = f.tyre_set + 1) {
-                    if ((cars[f.car].tyres[f.tyre_set].compound != 0) &&
-                        ((char)cars[f.car].tyres[f.tyre_set].condition < 'd')) {
-                        f.count = f.count + 1;
+        for (this_car = 0; this_car < (car_count+0); this_car = this_car + 1) {
+            if ((cars[this_car].status < 8) &&
+                (teams[cars[this_car].team].control == 1)) {
+                the_count = 0;
+                for (this_tyre_set = 0; this_tyre_set < 8; this_tyre_set = this_tyre_set + 1) {
+                    if ((cars[this_car].tyres[this_tyre_set].compound != 0) &&
+                        ((char)cars[this_car].tyres[this_tyre_set].condition < 'd')) {
+                        the_count = the_count + 1;
                     }
                 }
-                if (f.count < 4) {
-                    f.other_tyre_set = cars[f.car].tyre_set;
+                if (the_count < 4) {
+                    other_tyre_set_2 = cars[this_car].tyre_set;
                     if ((FUN_00487130() != 6) && ((session_type == 2 || (session_type == 3)))) {
-                        FUN_0050ca80(f.car, 9, 1);
+                        FUN_0050ca80(this_car, 9, 1);
                     }
-                    cars[f.car].tyre_set = f.other_tyre_set;
+                    cars[this_car].tyre_set = other_tyre_set_2;
                 }
             }
         }

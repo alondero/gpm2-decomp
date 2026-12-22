@@ -22,32 +22,30 @@ int add_customise_buttons(unsigned char buttons);
 
 void show_customise_drivers_panel(void)
 {
-    struct {
-        int title;
-        int y;
-        int dead;
-        int y1;
-        int y2;
-        int y3;
-    } f;
+    int this_y1;
+    int the_y2;
+    int this_dead;
+    int this_title;
+    int g;
+    int y3_3;
 
-    f.y = 0x40;
-    f.dead = f.y + 0xd2;
-    f.y1 = 0xb4;
-    f.y2 = 0x140;
-    f.y3 = 0x1cc;
+    g = 0x40;
+    this_dead = g + 0xd2;
+    this_y1 = 0xb4;
+    the_y2 = 0x140;
+    y3_3 = 0x1cc;
     page_choice_2 = 0;
     page_choice_3 = 0;
     load_backdrop(s_custom_pcx_00717380, 0x14);
     LoadStringA(app_instance, 0x242f, &text_buffer, 0xff);
-    f.title = (int)&text_buffer;
-    open_panel(f.title, 0x260, 0x168, 0, draw_customise_drivers_panel, customise_drivers_panel_action);
+    this_title = (int)&text_buffer;
+    open_panel(this_title, 0x260, 0x168, 0, draw_customise_drivers_panel, customise_drivers_panel_action);
     panel_x = 0xf;
     panel_y = 0x22;
     panel_flags = panel_flags | 0x20;
     add_customise_buttons(1);
-    add_panel_hotspot(1, f.y1 - panel_x, f.y, 0x88, 0xd0);
-    add_panel_hotspot(1, f.y2 - panel_x, f.y, 0x88, 0xd0);
-    add_panel_hotspot(2, f.y3 - panel_x, f.y, 0x88, 0xd0);
+    add_panel_hotspot(1, this_y1 - panel_x, g, 0x88, 0xd0);
+    add_panel_hotspot(1, the_y2 - panel_x, g, 0x88, 0xd0);
+    add_panel_hotspot(2, y3_3 - panel_x, g, 0x88, 0xd0);
     show_panel(0);
 }

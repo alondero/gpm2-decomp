@@ -16,7 +16,7 @@ extern unsigned char DAT_0069c93e;
 extern unsigned short DAT_0069c944;
 extern unsigned short DAT_0069c946;
 extern unsigned char DAT_0069c948;
-extern unsigned char DAT_0069c990;
+extern unsigned char drop_down_menu;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned int panel_x;
@@ -86,7 +86,7 @@ void show_toolbar_menu_panel(int control, unsigned char param_2, unsigned int pa
     mm = DAT_00697440;
     DAT_0069c8cd = 0;
     DAT_0069c8f8 = 0;
-    DAT_0069c990 = param_2;
+    drop_down_menu = param_2;
     DAT_0069c93e = 0xff;
     dd = *(int *)(&DAT_00716fd0 + (unsigned int)param_2 * 4);
     DAT_0069c948 = 0;

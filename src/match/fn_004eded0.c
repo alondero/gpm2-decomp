@@ -30,30 +30,26 @@ int __stdcall WinGStretchBlt(int, int, int, int, int, int, int, int, int, int);
 
 int FUN_004eded0(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_24;
-        int iVar1;
-        int i;
-        int local_1c[2];
-        int local_14[4];
-    } _f;
-#pragma pack(pop)
+    int local_14[4];
+    int i;
+    int local_4;
+    int local_1[2];
+    int iVar1;
 
-    _f.i = FUN_004ee7d0(_f.local_14, 0x10);
-    if (_f.i >= 0) {
-        if ((_f.local_14[1] & 0xffff) == 0xf1fa) {
-            _f.iVar1 = _f.local_14[0] - 0x10;
-            if ((0 < _f.iVar1) && ((_f.i = FUN_004ee700(_f.local_1c, _f.iVar1)) >= 0)) {
-                _f.i = FUN_004ee820(_f.local_1c, _f.iVar1);
-                if (_f.i >= 0) {
-                    _f.i = FUN_004edd70(_f.local_14, _f.local_1c[0]);
+    i = FUN_004ee7d0(local_14, 0x10);
+    if (i >= 0) {
+        if ((local_14[1] & 0xffff) == 0xf1fa) {
+            iVar1 = local_14[0] - 0x10;
+            if ((0 < iVar1) && ((i = FUN_004ee700(local_1, iVar1)) >= 0)) {
+                i = FUN_004ee820(local_1, iVar1);
+                if (i >= 0) {
+                    i = FUN_004edd70(local_14, local_1[0]);
                     if (DAT_005b03e8 != 0 && (DAT_005b04ac + 0 == DAT_005b08d8)) {
-                        for (_f.i = 0; (DAT_005b04a4[0] + 0x40000000 - 0x40000000) > _f.i; _f.i = _f.i + 1) {
+                        for (i = 0; (DAT_005b04a4[0] + 0x40000000 - 0x40000000) > i; i = i + 1) {
                         }
                     }
                 }
-                FUN_004ee750(_f.local_1c);
+                FUN_004ee750(local_1);
             }
             if (((DAT_005b04bc & 0x10) == 0x10) == 0) {
             }
@@ -69,15 +65,15 @@ int FUN_004eded0(void)
                     WinGBitBlt(window_dc, DAT_005b04b8, DAT_005b04c4, DAT_005b08d0, DAT_005b0a84, DAT_005b03e0, 0, 0);
                 }
             }
-            _f.local_24 = DAT_005b04ac;
+            local_4 = DAT_005b04ac;
             DAT_005b04ac++;
-            if (_f.local_24 == (DAT_005b08d8 + 0x40000000 - 0x40000000)) {
+            if (local_4 == (DAT_005b08d8 + 0x40000000 - 0x40000000)) {
                 FUN_004ee3d0();
             }
         }
         else {
-            _f.i = -3;
+            i = -3;
         }
     }
-    return _f.i;
+    return i;
 }

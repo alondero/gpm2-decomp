@@ -8,42 +8,38 @@ extern int show_area();
 
 void FUN_004428f0(int redraw)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int j;
-        int screen;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int local_1;
+    int the_screen;
+    int n;
+    int local_3;
+    int local_12;
+    int local_2;
+    int i;
+    int local_4;
 
-    _f.local_8 = DAT_006973d8;
-    _f.local_14 = _f.local_8 % 5 * 0x51 + 0x21;
-    _f.local_18 = (_f.local_8 / 5 & 3) * 0x64 + 0x32;
-    _f.local_20 = 0;
-    _f.screen = framebuffer;
-    _f.local_1c = _f.local_18 * 0x280 + _f.local_14;
-    FUN_0043dc10(_f.local_14 - 4, _f.local_18 - 4, 0x48, 0x48, 0xb);
-    FUN_0043dc10(_f.local_14 - 2, _f.local_18 - 2, 0x44, 0x44, 0xb);
-    FUN_0043dc10(_f.local_14 - 1, _f.local_18 - 1, 0x42, 0x42, 0xa);
-    FUN_0043dc10(_f.local_14 - 3, _f.local_18 - 3, 0x46, 0x46, 0xa);
-    _f.local_4 = _f.local_1c * 1 + _f.screen;
-    for (_f.i = 0; _f.i < 0x40; _f.i++) {
-        for (_f.j = 0; _f.j < 0x40; _f.j++) {
-            if (*(unsigned char *)(_f.local_4) == 0x23) {
-                *(char *)(_f.local_4) = 0xb;
+    local_8 = DAT_006973d8;
+    local_1 = local_8 % 5 * 0x51 + 0x21;
+    local_2 = (local_8 / 5 & 3) * 0x64 + 0x32;
+    local_4 = 0;
+    the_screen = framebuffer;
+    local_3 = local_2 * 0x280 + local_1;
+    FUN_0043dc10(local_1 - 4, local_2 - 4, 0x48, 0x48, 0xb);
+    FUN_0043dc10(local_1 - 2, local_2 - 2, 0x44, 0x44, 0xb);
+    FUN_0043dc10(local_1 - 1, local_2 - 1, 0x42, 0x42, 0xa);
+    FUN_0043dc10(local_1 - 3, local_2 - 3, 0x46, 0x46, 0xa);
+    local_12 = local_3 * 1 + the_screen;
+    for (n = 0; n < 0x40; n++) {
+        for (i = 0; i < 0x40; i++) {
+            if (*(unsigned char *)(local_12) == 0x23) {
+                *(char *)(local_12) = 0xb;
             }
-            _f.local_4++;
+            local_12++;
         }
-        _f.local_4 -= 0x40;
-        _f.local_4 += 0x280;
+        local_12 -= 0x40;
+        local_12 += 0x280;
     }
     if (redraw != 0) {
-        show_area(_f.local_14 - 4, _f.local_18 - 4, 0x48, 0x48);
+        show_area(local_1 - 4, local_2 - 4, 0x48, 0x48);
     }
 }

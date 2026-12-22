@@ -6,7 +6,7 @@
 extern unsigned int network_mode;
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
-void FUN_0042b430(void)
+void send_driver_teams(void)
 {
     struct {
         unsigned char *cursor;

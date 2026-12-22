@@ -13,26 +13,24 @@ extern unsigned int app_instance;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
-int FUN_004ab610(void);
+int count_human_teams(void);
 int FUN_004ab680(void);
 
 void FUN_0043cca0(int y, int team)
 {
-    struct {
-        char *changed_message;
-        char *changed_title;
-        char *first_message;
-        char *first_title;
-        int initial;
-    } local;
+    int initial_2;
+    char *first_message_4;
+    char *changed_message_3;
+    char *this_first_title;
+    char *the_changed_title;
 
-    local.initial = teams[team].control;
+    initial_2 = teams[team].control;
     if (teams[0].scenario != 0) {
         LoadStringA(app_instance, 0x1163, &title_buffer, 0xff);
-        local.first_title = &title_buffer;
+        this_first_title = &title_buffer;
         LoadStringA(app_instance, 0x23b2, &text_buffer, 0xff);
-        local.first_message = &text_buffer;
-        show_message(main_window, local.first_message, local.first_title, 0);
+        first_message_4 = &text_buffer;
+        show_message(main_window, first_message_4, this_first_title, 0);
     }
     else {
         teams[team].control++;
@@ -40,11 +38,11 @@ void FUN_0043cca0(int y, int team)
         if (2 < teams[team].control) {
             teams[team].control = 0;
         }
-        if (FUN_004ab610() == 0) {
+        if (count_human_teams() == 0) {
             teams[team].control = 1;
         }
         if (teams[team].control == 1) {
-            if (4 < FUN_004ab610()) {
+            if (4 < count_human_teams()) {
                 teams[team].control = 2;
             }
         }
@@ -53,12 +51,12 @@ void FUN_0043cca0(int y, int team)
                 teams[team].control = 0;
             }
         }
-        if (teams[team].control == local.initial) {
+        if (teams[team].control == initial_2) {
             LoadStringA(app_instance, 0x1163, &title_buffer, 0xff);
-            local.changed_title = &title_buffer;
+            the_changed_title = &title_buffer;
             LoadStringA(app_instance, 0x1162, &text_buffer, 0xff);
-            local.changed_message = &text_buffer;
-            show_message(main_window, local.changed_message, local.changed_title, 0);
+            changed_message_3 = &text_buffer;
+            show_message(main_window, changed_message_3, the_changed_title, 0);
         }
         else {
             draw_picture(teams[team].control + 2, 0x23f, y, 0x10, 0x10, page_button_pictures);

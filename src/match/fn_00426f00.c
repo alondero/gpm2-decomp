@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-extern unsigned int DAT_006b7430;
+extern unsigned int sponsor_order;
 extern unsigned int DAT_006b7434;
 
 void FUN_00426f00(void)
@@ -12,8 +12,8 @@ void FUN_00426f00(void)
 
     for (driver = 0; driver < 0x4e; driver = driver + 1) {
         if (drivers[driver].team != 2) {
-            if (DAT_006b7430 < drivers[driver].race_bonus) {
-                DAT_006b7430 = drivers[driver].race_bonus;
+            if (sponsor_order < drivers[driver].race_bonus) {
+                sponsor_order = drivers[driver].race_bonus;
             }
             if (DAT_006b7434 < drivers[driver].championship_bonus) {
                 DAT_006b7434 = drivers[driver].championship_bonus;

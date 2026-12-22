@@ -8,7 +8,7 @@ extern char designer_names;
 extern char engineer_names;
 extern char mechanic_names;
 extern char commercial_manager_names;
-extern char DAT_006b3940;
+extern char invented_names;
 extern short player_team;
 extern char staff_kind;
 int FUN_004075d0(void);
@@ -34,7 +34,7 @@ void FUN_0041fa00(void)
         designers[32].ability = (unsigned char)((rand() << 2) / 0x7fff);
         designers[32].contract_length = 1;
         FUN_004075d0();
-        strcpy(&designer_names + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
+        strcpy(&designer_names + 0x280, &invented_names + DAT_006adb1c * 0x14);
         break;
     case 5:
         person = find_engineer((int)player_team);
@@ -46,7 +46,7 @@ void FUN_0041fa00(void)
         engineers[32].ability = (unsigned char)((rand() << 2) / 0x7fff);
         engineers[32].contract_length = 1;
         FUN_004075d0();
-        strcpy(&engineer_names + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
+        strcpy(&engineer_names + 0x280, &invented_names + DAT_006adb1c * 0x14);
         break;
     case 6:
         person = find_mechanic((int)player_team);
@@ -58,7 +58,7 @@ void FUN_0041fa00(void)
         mechanics[32].ability = (unsigned char)((rand() << 2) / 0x7fff);
         mechanics[32].contract_length = 1;
         FUN_004075d0();
-        strcpy(&mechanic_names + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
+        strcpy(&mechanic_names + 0x280, &invented_names + DAT_006adb1c * 0x14);
         break;
     case 7:
         person = find_commercial_manager((int)player_team);
@@ -71,7 +71,7 @@ void FUN_0041fa00(void)
         commercial_managers[32].ability = (unsigned char)((rand() << 2) / 0x7fff);
         commercial_managers[32].contract_length = 1;
         FUN_004075d0();
-        strcpy(&commercial_manager_names + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
+        strcpy(&commercial_manager_names + 0x280, &invented_names + DAT_006adb1c * 0x14);
         break;
     }
 }

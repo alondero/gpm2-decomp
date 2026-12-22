@@ -1,12 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040a980.
 
+#include "popup.h"
+
 extern unsigned int DAT_006b9554;
 extern unsigned char text_colour;
-extern unsigned char DAT_00713d50;
-extern unsigned char DAT_00713d54;
-extern unsigned char DAT_00713d58;
-extern unsigned char DAT_00713d5c;
 extern unsigned int DAT_00715408;
 int draw_text(unsigned char *text, int x, int y, int font);
 int label_letter_width(unsigned char letter);
@@ -14,80 +12,78 @@ int FUN_00404f90(int x, int y, int param_3, int param_4);
 int FUN_00405150(int x, unsigned int y, int param_3);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int FUN_0040ada0(int x, int y, int param_3, int param_4);
-int FUN_0040ae50(int param_1);
+int highlight_menu_line(int line);
 
-void FUN_0040a980(int x, int y, int param_3, unsigned int param_4, char *param_5)
+void draw_menu(int x, int y, int param_3, unsigned int param_4, char *param_5)
 {
-    struct frame {
-        char current;
-        int xbase;
-        int xcursor;
-        char text[52];
-        int box;
-        char *cursor;
-        int ybase;
-        int width;
-        int length;
-    } f;
+    int width_9;
+    char *this_cursor;
+    int the_ybase;
+    int the_box;
+    int length_7;
+    char the_text[52];
+    int xbase_3;
+    char current_2;
+    int this_xcursor;
 
-    f.cursor = param_5;
-    f.xbase = x + 10;
-    f.ybase = y + 8;
-    f.length = 0;
+    this_cursor = param_5;
+    xbase_3 = x + 10;
+    the_ybase = y + 8;
+    length_7 = 0;
     FUN_0040ada0(x, y, param_3 * 0x10 + x + 0x14, y + 200);
     text_colour = 10;
     DAT_006b9554 = 0;
-    for (f.box = 0; f.box < 0xf; f.box = f.box + 1) {
-        *(unsigned int *)(&DAT_00713d50 + f.box * 0x14) = 0;
-        *(unsigned int *)(&DAT_00713d54 + f.box * 0x14) = 0;
-        *(unsigned int *)(&DAT_00713d58 + f.box * 0x14) = 0;
-        *(unsigned int *)(&DAT_00713d5c + f.box * 0x14) = 0;
+    for (the_box = 0; the_box < 0xf; the_box = the_box + 1) {
+        menu_lines[the_box].left = 0;
+        menu_lines[the_box].top = 0;
+        menu_lines[the_box].right = 0;
+        menu_lines[the_box].bottom = 0;
     }
     FUN_00404f90(x, y, param_3, param_4);
-    y = f.ybase;
-    f.box = 0;
+    y = the_ybase;
+    the_box = 0;
     while (1) {
-        if (*f.cursor == '@') break;
-        if (*f.cursor == '~') {
+        if (*this_cursor == '@') break;
+        if (*this_cursor == '~') {
             y = y - 1;
             FUN_00405150(x, y, param_3);
             y = y + 0xb;
-            f.cursor = f.cursor + 2;
+            this_cursor = this_cursor + 2;
         }
         else {
-            if (*f.cursor != 0) {
-                *(int *)(&DAT_00713d50 + f.box * 0x14) = f.xbase - 10;
-                *(int *)(&DAT_00713d54 + f.box * 0x14) = y;
-                *(int *)(&DAT_00713d58 + f.box * 0x14) = (f.xbase - 10) + param_3 * 0x10;
-                *(int *)(&DAT_00713d5c + f.box * 0x14) = y + 0xf;
-                f.box = f.box + 1;
-                f.length = 0;
-                f.xcursor = f.xbase;
-                f.current = *f.cursor;
-                f.cursor = f.cursor + 1;
-                while (f.current != 0) {
-                    if (f.current == '&') {
-                        f.width = label_letter_width((unsigned int)(unsigned char)*f.cursor);
-                        draw_line(f.xcursor, y + 0xc, f.width + f.xcursor, y + 0xc, 10);
+            if (*this_cursor != 0) {
+                menu_lines[the_box].left = xbase_3 - 10;
+                menu_lines[the_box].top = y;
+                menu_lines[the_box].right = (xbase_3 - 10) + param_3 * 0x10;
+                menu_lines[the_box].bottom = y + 0xf;
+                the_box = the_box + 1;
+                length_7 = 0;
+                this_xcursor = xbase_3;
+                current_2 = *this_cursor;
+                this_cursor = this_cursor + 1;
+                while (current_2 != 0) {
+                    if (current_2 == '&') {
+                        width_9 = label_letter_width((unsigned int)(unsigned char)*this_cursor);
+                        draw_line(this_xcursor, y + 0xc, width_9 + this_xcursor, y + 0xc, 10);
                     }
                     else {
-                        f.text[f.length] = f.current;
-                        f.length = f.length + 1;
-                        f.xcursor = f.xcursor + label_letter_width((int)f.current) + 1;
+                        the_text[length_7] = current_2;
+                        length_7 = length_7 + 1;
+                        this_xcursor = this_xcursor + label_letter_width((int)current_2) + 1;
                     }
-                    f.current = *f.cursor;
-                    f.cursor = f.cursor + 1;
+                    current_2 = *this_cursor;
+                    this_cursor = this_cursor + 1;
                 }
-                f.text[f.length] = 0;
-                draw_text(f.text, f.xbase, y, 7);
+                the_text[length_7] = 0;
+                draw_text(the_text, xbase_3, y, 7);
                 y = y + 0x10;
             }
             else {
-                f.cursor = f.cursor + 1;
+                this_cursor = this_cursor + 1;
             }
         }
     }
 outer_done:
-    DAT_006b9554 = f.box - 1;
-    FUN_0040ae50(DAT_00715408);
+    DAT_006b9554 = the_box - 1;
+    highlight_menu_line(DAT_00715408);
 }

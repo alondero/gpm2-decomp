@@ -9,7 +9,7 @@
 
 extern int page_choice_1;
 extern int DAT_006b7428;
-extern int DAT_006b7430;
+extern int sponsor_order;
 extern int panel_y;
 extern char text_buffer;
 extern int panel_x;
@@ -57,7 +57,7 @@ void show_team_selection_panel(void)
     }
     qsort(s.entries, 0xd, 6, compare_unsigned);
     for (s.local_10 = 0; s.local_10 < 0xd; s.local_10 = s.local_10 + 1) {
-        (&DAT_006b7430)[s.local_10] = (unsigned int)s.entries[s.local_10].value;
+        (&sponsor_order)[s.local_10] = (unsigned int)s.entries[s.local_10].value;
     }
     page_choice_1 = (&DAT_006b7428)[s.local_c[_DAT_00716256]];
     LoadStringA(app_instance, 0x1ac3, &text_buffer, 0xff);
@@ -68,7 +68,7 @@ void show_team_selection_panel(void)
     panel_y = 0x22;
     add_customise_buttons(2);
     for (s.local_10 = 0; s.local_10 < 0xd; s.local_10 = s.local_10 + 1) {
-        add_panel_hotspot((&DAT_006b7430)[s.local_10] + 2, 0x12, s.local_10 * 0x11 + 0x1e, panel_width - 0x24, 0x10
+        add_panel_hotspot((&sponsor_order)[s.local_10] + 2, 0x12, s.local_10 * 0x11 + 0x1e, panel_width - 0x24, 0x10
             );
     }
     show_panel(0);

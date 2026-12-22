@@ -10,7 +10,7 @@ extern unsigned char DAT_0069f16c;
 extern unsigned char season_number;
 extern unsigned char part_count;
 int FUN_00430bb0(int team, int seat);
-unsigned int FUN_00464a80(int team, int other_team, int component);
+unsigned int copy_better_parts(int team, int other_team, int component);
 int FUN_004c3bb0(unsigned int position);
 int FUN_004c9230(int team, int last_position);
 int FUN_004c95b0(void);
@@ -84,7 +84,7 @@ void FUN_004bedf0(void)
         f.random_front = rand() * 0xd / 0x7fff;
         f.random_rear = rand() * 0x1c / 0x7fff;
         if (0 < ((int)teams[f.random_front].security_adviser + 1) * rand() / 0x7fff) {
-            FUN_00464a80(f.random_front, f.selector, f.random_rear);
+            copy_better_parts(f.random_front, f.selector, f.random_rear);
         }
     }
 }

@@ -54,12 +54,12 @@ extern int find_mechanic();
 extern int find_commercial_manager();
 extern int find_driver();
 extern int book_payment();
-extern int FUN_004c3230();
+extern int time_is_faster();
 extern int send_mail();
 extern int add_news();
 extern int FUN_004e5ae0();
 extern int FUN_004e9b20();
-extern int FUN_005115b0();
+extern int part_can_fail();
 extern int memset();
 extern int qsort();
 extern int rand();
@@ -169,7 +169,7 @@ void FUN_004c5be0(void)
                 if (driver_2 < 0xd && (local_50_e = race_results[driver_2].team) != -1) {
                     teams[local_50_e].points = teams[local_50_e].points + *(short *)(points_for_place + driver_2 * 2);
                     for (b = 0; b < 0x1a; b++) {
-                        if (teams[local_50_e].field_100[b][0] != 0) {
+                        if (teams[local_50_e].sponsor_time[b][0] != 0) {
                             teams[local_50_e].sponsor_interest[b] = teams[local_50_e].sponsor_interest[b] + *(short *)(points_for_place + driver_2 * 2) * 0xa;
                         }
                     }
@@ -266,7 +266,7 @@ void FUN_004c5be0(void)
     best_fraction_k = 0x270f;
     driver_4 = -1;
     for (driver_2 = 0; driver_2 < 0x27; driver_2++) {
-        if (FUN_004c3230(0, cars[driver_2].best_minutes, cars[driver_2].best_seconds, cars[driver_2].best_fraction, 0, best_minutes_9, best_seconds_p, best_fraction_k) != 0) {
+        if (time_is_faster(0, cars[driver_2].best_minutes, cars[driver_2].best_seconds, cars[driver_2].best_fraction, 0, best_minutes_9, best_seconds_p, best_fraction_k) != 0) {
             driver_4 = cars[driver_2].driver;
             best_minutes_9 = cars[driver_2].best_minutes;
             best_seconds_p = cars[driver_2].best_seconds;
@@ -480,7 +480,7 @@ void FUN_004c5be0(void)
             if (teams[driver_2].control == 0) {
                 for (seat_4 = 0; seat_4 < 3; seat_4++) {
                     for (b = 0; b < 0x13; b++) {
-                        if (FUN_005115b0(driver_2, seat_4, b) != 0) {
+                        if (part_can_fail(driver_2, seat_4, b) != 0) {
                             chassis[driver_2][seat_4].condition[b] = rand() * 0xa / 0x7fff + 0x4b;
                         }
                     }

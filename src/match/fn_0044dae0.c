@@ -6,7 +6,7 @@
 
 #pragma intrinsic(memset)
 
-void FUN_0044dae0(int colours, int count_2)
+void set_system_colours(int colours, int count_2)
 {
     struct {
         int half;

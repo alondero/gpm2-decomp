@@ -19,11 +19,9 @@ __declspec(dllimport) int __stdcall KillTimer(int handle, int id);
 
 int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lparam)
 {
-    struct frame {
-        int rect[4];
-        int hdc;
-        int paint[16];
-    } f;
+    int the_paint[16];
+    int the_hdc;
+    int this_rect[4];
 
     switch (message) {
     case 0x110:
@@ -37,9 +35,9 @@ int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lpa
         send_packet(9, 0, 0, 0, DAT_0056c6a8);
         return 1;
     case 0xf:
-        f.hdc = BeginPaint(dialog, f.paint);
-        GetClientRect(dialog, f.rect);
-        EndPaint(dialog, f.paint);
+        the_hdc = BeginPaint(dialog, the_paint);
+        GetClientRect(dialog, this_rect);
+        EndPaint(dialog, the_paint);
         return 1;
         break;
     case 0x204:

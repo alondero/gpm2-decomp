@@ -1,9 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e1190.
 
+#include "sponsor.h"
 #include "chassis.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int unused_0;
 extern unsigned char DAT_005c80fa;
 extern char DAT_005c8100[];
@@ -14,11 +20,7 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern char newest_legal_part[];
 extern unsigned short banned_driver_aids;
-extern char DAT_006b2e34[];
-extern char DAT_006b2e42[];
-extern char DAT_006b2e46[];
 extern unsigned short game_options;
-extern char DAT_006b47ae[];
 extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
@@ -28,11 +30,11 @@ extern char DAT_0071aa80[];
 extern char DAT_0071aa84[];
 extern char DAT_0071aa88[];
 extern char component_names[];
-extern char DAT_0071e380[];
+extern char sponsor_names[];
 extern char DAT_0071e6f8[];
 extern int part_name();
 extern int trim_name();
-extern int FUN_0047e350();
+extern int sponsor_is_available();
 extern int FUN_004e2630();
 extern int FUN_004e2710();
 extern int FUN_004e2760();
@@ -40,7 +42,7 @@ extern int FUN_004e2960();
 extern int FUN_004e2aa0();
 extern int FUN_004e2b20();
 extern int FUN_004e2bd0();
-extern int FUN_004e2c10();
+extern int wing_reference_angle();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 extern int sprintf();
@@ -244,7 +246,7 @@ void FUN_004e1190(int format)
                     break;
                 }
             }
-            _f.roll = FUN_004e2c10();
+            _f.roll = wing_reference_angle();
             if (chassis[player_team][DAT_00680404].rear_wing < _f.roll) {
                 LoadStringA(app_instance, 0x2426, (int)text_buffer, 0xff);
                 _f.text_9 = (int)text_buffer;
@@ -341,20 +343,20 @@ void FUN_004e1190(int format)
     case 0x25:
         _f.local_18c4 = -1;
         for (_f.component = 0; _f.component < 0x1a; _f.component++) {
-            if (FUN_0047e350(player_team, _f.component, 0x10) != 0) {
-                if (*(short *)(DAT_006b2e34 + _f.component * 0x1a) != player_team) {
+            if (sponsor_is_available(player_team, _f.component, 0x10) != 0) {
+                if (sponsors[_f.component].team != player_team) {
                     LoadStringA(app_instance, 0x22bd, (int)text_buffer, 0xff);
                     _f.format_5 = (int)text_buffer;
-                    sprintf((int)&_f.text_25, _f.format_5, *(int *)(DAT_0071e380 + _f.component * 4));
+                    sprintf((int)&_f.text_25, _f.format_5, *(int *)(sponsor_names + _f.component * 4));
                     strcpy((int)DAT_005c8100, (int)&_f.text_25);
                     break;
                 }
             }
             else {
-                if (*(short *)(DAT_006b2e34 + _f.component * 0x1a) == player_team) {
+                if (sponsors[_f.component].team == player_team) {
                     LoadStringA(app_instance, 0x22be, (int)text_buffer, 0xff);
                     _f.format_4 = (int)text_buffer;
-                    sprintf((int)&_f.text_25, _f.format_4, *(int *)(DAT_0071e380 + _f.component * 4));
+                    sprintf((int)&_f.text_25, _f.format_4, *(int *)(sponsor_names + _f.component * 4));
                     strcpy((int)DAT_005c8100, (int)&_f.text_25);
                     break;
                 }
@@ -368,14 +370,14 @@ void FUN_004e1190(int format)
             }
             else {
                 for (_f.i = 0; _f.i < 0x1a; _f.i++) {
-                    if ((_f.local_18c4 == -1 || *(int *)(DAT_006b2e42 + _f.i * 0x1a) > *(int *)(DAT_006b2e42 + _f.local_18c4 * 0x1a)) && (int)((unsigned int)*(int *)(DAT_006b2e46 + _f.i * 0x1a) >> 1) <= *(int *)(DAT_006b2e42 + _f.i * 0x1a)) {
+                    if ((_f.local_18c4 == -1 || sponsors[_f.i].money_left > sponsors[_f.local_18c4].money_left) && (int)((unsigned int)sponsors[_f.i].budget >> 1) <= sponsors[_f.i].money_left) {
                         _f.local_18c4 = _f.i;
                     }
                 }
                 if (_f.local_18c4 > -1) {
                     LoadStringA(app_instance, 0x22c0, (int)text_buffer, 0xff);
                     _f.format_3 = (int)text_buffer;
-                    sprintf((int)&_f.text_25, _f.format_3, trim_name(*(int *)(DAT_0071e380 + _f.local_18c4 * 4), (int)&_f.trimmed));
+                    sprintf((int)&_f.text_25, _f.format_3, trim_name(*(int *)(sponsor_names + _f.local_18c4 * 4), (int)&_f.trimmed));
                     strcpy((int)DAT_005c8100, (int)&_f.text_25);
                     return;
                 }

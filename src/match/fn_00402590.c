@@ -13,7 +13,7 @@ extern char ui_mode;
 extern int main_window;
 extern unsigned char team_bar_shown;
 int FUN_00409cf0();
-int FUN_0040a840();
+int close_menu();
 int FUN_0044ac00();
 int FUN_00523440();
 
@@ -31,7 +31,7 @@ int FUN_00402590(unsigned short param_1, int param_2)
         ff[2] = 0x48;
         FUN_0044ac00();
         if (ui_mode == 2) {
-            FUN_0040a840();
+            close_menu();
         }
         if (aa[0] == param_1 || ff[0] == param_1) {
             FUN_00409cf0(1);

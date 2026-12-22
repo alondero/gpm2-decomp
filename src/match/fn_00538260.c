@@ -17,26 +17,24 @@ int malloc();
 
 int FUN_00538260()
 {
-    struct {
-        int result;
-        int size;
-    } s;
+    int the_size;
+    int the_result;
 
-    s.result = 0x80004005;
+    the_result = 0x80004005;
     if (DAT_005487d8 != 0) {
         free(DAT_005487d8);
         DAT_005487d8 = 0;
     }
     if (network_game != 0) {
-        s.result = network_game->vtbl->read(network_game, 0, &s.size);
-        if (s.result == 0x8877001e) {
-            DAT_005487d8 = malloc(s.size);
+        the_result = network_game->vtbl->read(network_game, 0, &the_size);
+        if (the_result == 0x8877001e) {
+            DAT_005487d8 = malloc(the_size);
             if (DAT_005487d8 != 0) {
-                s.result = network_game->vtbl->read(network_game, DAT_005487d8, &s.size);
+                the_result = network_game->vtbl->read(network_game, DAT_005487d8, &the_size);
             } else {
-                s.result = 0x8007000e;
+                the_result = 0x8007000e;
             }
         }
     }
-    return s.result;
+    return the_result;
 }

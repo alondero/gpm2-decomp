@@ -5,16 +5,14 @@ int letter_width(unsigned char letter, int font);
 
 int text_width(int text, unsigned int font)
 {
-    struct {
-        int acc;
-        int index;
-        char ch;
-    } frame;
+    int index_3;
+    char ch_2;
+    int acc_2;
 
-    frame.acc = 0;
-    frame.index = 0;
-    while ((frame.ch = *(char *)(frame.index++ + text)) != 0) {
-        frame.acc += letter_width(frame.ch, font);
+    acc_2 = 0;
+    index_3 = 0;
+    while ((ch_2 = *(char *)(index_3++ + text)) != 0) {
+        acc_2 += letter_width(ch_2, font);
     }
-    return frame.acc;
+    return acc_2;
 }

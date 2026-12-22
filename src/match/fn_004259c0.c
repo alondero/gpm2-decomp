@@ -41,258 +41,254 @@ extern int strcpy();
 
 void draw_illegal_car_letter_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int text_6;
-        int format;
-        int format_2;
-        int text_7;
-        int text_8;
-        int format_3;
-        int format_4;
-        int format_5;
-        int text_9;
-        int text_10;
-        int text_11;
-        int text_12;
-        int text_13;
-        int text_14;
-        int text_15;
-        int format_6;
-        int format_7;
-        int local_25c;
-        char trimmed[132];
-        int person;
-        int i;
-        int name;
-        int y;
-        int morale;
-        int x;
-        char local_1bc[300];
-        int text_16;
-        int driver;
-        int count;
-        char trimmed_2[132];
-    } _f;
-#pragma pack(pop)
+    int text_7;
+    int text_6;
+    int text_5;
+    int text_4;
+    int text_c;
+    int text_3;
+    int format_m;
+    int format_l;
+    int text_2;
+    int the_text;
+    int format_i;
+    int this_format;
+    int format_9;
+    int text_o;
+    int text;
+    int text_n;
+    int text_m;
+    int text_13;
+    int text_l;
+    int this_text;
+    int format_6;
+    int format;
+    int local_15;
+    char trimmed_5[132];
+    int the_person;
+    int c;
+    int other_name;
+    int a;
+    int morale_j;
+    int p;
+    char local_8[300];
+    int text_9;
+    int driver_a;
+    int this_count;
+    char trimmed_2[132];
 
-    _f.y = 0x5f;
-    _f.count = 0;
+    a = 0x5f;
+    this_count = 0;
     draw_page_background(0x20);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1996, (int)text_buffer, 0xff);
-    _f.format_7 = (int)text_buffer;
-    sprintf((int)_f.local_1bc, _f.format_7, *(int *)(manager_names + teams[player_team].manager * 4));
-    draw_text((int)_f.local_1bc, 0x91, 0x5e, 0);
-    _f.y += 0xf;
+    format = (int)text_buffer;
+    sprintf((int)local_8, format, *(int *)(manager_names + teams[player_team].manager * 4));
+    draw_text((int)local_8, 0x91, 0x5e, 0);
+    a += 0xf;
     switch (DAT_006b7584) {
     case 0xa:
-        _f.driver = find_driver(player_team, events[event_index].values[1]) - 1;
-        trim_name(driver_name(_f.driver), (int)_f.trimmed);
+        driver_a = find_driver(player_team, events[event_index].values[1]) - 1;
+        trim_name(driver_name(driver_a), (int)trimmed_5);
         LoadStringA(app_instance, 0x1997, (int)text_buffer, 0xff);
-        _f.format_6 = (int)text_buffer;
-        sprintf((int)_f.local_1bc, _f.format_6, (int)_f.trimmed);
-        _f.y += 0xf;
-        draw_text((int)_f.local_1bc, 0x91, _f.y, 0);
-        _f.y += 0xf;
+        format_6 = (int)text_buffer;
+        sprintf((int)local_8, format_6, (int)trimmed_5);
+        a += 0xf;
+        draw_text((int)local_8, 0x91, a, 0);
+        a += 0xf;
         LoadStringA(app_instance, 0x1998, (int)text_buffer, 0xff);
-        _f.text_15 = (int)text_buffer;
-        draw_text(_f.text_15, 0x91, _f.y, 0);
-        _f.local_25c = events[event_index].values[2];
-        for (_f.i = 0; _f.i < 0x1c && _f.y < 0x104 && _f.count < 3; _f.i++) {
-            _f.x = 0x91;
-            if ((_f.local_25c & 1 << (char)_f.i) != 0) {
-                if (_f.i < 9) {
-                    _f.y += 0xf;
-                    draw_text(*(int *)(DAT_0071e6f8 + _f.i * 4), _f.x, _f.y, 0);
+        this_text = (int)text_buffer;
+        draw_text(this_text, 0x91, a, 0);
+        local_15 = events[event_index].values[2];
+        for (c = 0; c < 0x1c && a < 0x104 && this_count < 3; c++) {
+            p = 0x91;
+            if ((local_15 & 1 << (char)c) != 0) {
+                if (c < 9) {
+                    a += 0xf;
+                    draw_text(*(int *)(DAT_0071e6f8 + c * 4), p, a, 0);
                 }
                 else {
-                    _f.y += 0xf;
-                    draw_text(*(int *)(DAT_0071d30c + _f.i * 4), _f.x, _f.y, 0);
+                    a += 0xf;
+                    draw_text(*(int *)(DAT_0071d30c + c * 4), p, a, 0);
                 }
-                _f.count++;
+                this_count++;
             }
         }
-        if (_f.i != 0x1c) {
-            _f.y += 0xf;
+        if (c != 0x1c) {
+            a += 0xf;
             LoadStringA(app_instance, 0x1999, (int)text_buffer, 0xff);
-            _f.text_14 = (int)text_buffer;
-            draw_text(_f.text_14, 0x91, _f.y, 0);
+            text_l = (int)text_buffer;
+            draw_text(text_l, 0x91, a, 0);
         }
         else {
-            if ((_f.local_25c & 1 << (char)_f.i) != 0) {
-                _f.y += 0xf;
+            if ((local_15 & 1 << (char)c) != 0) {
+                a += 0xf;
                 LoadStringA(app_instance, 0x199a, (int)text_buffer, 0xff);
-                _f.text_13 = (int)text_buffer;
-                draw_text(_f.text_13, 0x91, _f.y, 0);
-                _f.y += 0xf;
+                text_13 = (int)text_buffer;
+                draw_text(text_13, 0x91, a, 0);
+                a += 0xf;
                 LoadStringA(app_instance, 0x199b, (int)text_buffer, 0xff);
-                _f.text_12 = (int)text_buffer;
-                draw_text(_f.text_12, 0x91, _f.y, 0);
+                text_m = (int)text_buffer;
+                draw_text(text_m, 0x91, a, 0);
             }
         }
-        _f.y += 0xf;
+        a += 0xf;
         LoadStringA(app_instance, 0x199c, (int)text_buffer, 0xff);
-        _f.text_11 = (int)text_buffer;
-        draw_text(_f.text_11, 0x91, _f.y, 0);
-        _f.y += 0xa;
-        _f.y += 0xf;
+        text_n = (int)text_buffer;
+        draw_text(text_n, 0x91, a, 0);
+        a += 0xa;
+        a += 0xf;
         LoadStringA(app_instance, 0x199d, (int)text_buffer, 0xff);
-        _f.text_10 = (int)text_buffer;
-        draw_text(_f.text_10, 0x91, _f.y, 0);
-        _f.y += 0xf;
-        draw_coloured_panel_text((int)(mechanic_names + (char)mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, _f.y, 0xb);
-        _f.y += 0xf;
-        draw_text((int)(mechanic_names + (char)mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, _f.y, 0);
+        text = (int)text_buffer;
+        draw_text(text, 0x91, a, 0);
+        a += 0xf;
+        draw_coloured_panel_text((int)(mechanic_names + (char)mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, a, 0xb);
+        a += 0xf;
+        draw_text((int)(mechanic_names + (char)mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, a, 0);
         return;
     case 0x48:
     case 0x4c:
         LoadStringA(app_instance, 0x199e, (int)text_buffer, 0xff);
-        _f.text_9 = (int)text_buffer;
-        strcpy((int)_f.local_1bc, _f.text_9);
+        text_o = (int)text_buffer;
+        strcpy((int)local_8, text_o);
         if (staff_kind == 8) {
-            _f.text_16 = *(int *)(manager_names + teams[drivers[DAT_006b7578].team].manager * 4);
+            text_9 = *(int *)(manager_names + teams[drivers[DAT_006b7578].team].manager * 4);
         }
         else {
-            _f.text_16 = *(int *)(manager_names + teams[DAT_006b7578].manager * 4);
+            text_9 = *(int *)(manager_names + teams[DAT_006b7578].manager * 4);
         }
-        sprintf(strchr((int)_f.local_1bc, 0), " %s", _f.text_16);
-        trim_name((int)_f.local_1bc, (int)_f.local_1bc);
+        sprintf(strchr((int)local_8, 0), " %s", text_9);
+        trim_name((int)local_8, (int)local_8);
         if (staff_kind == 8) {
             LoadStringA(app_instance, 0x199f, (int)text_buffer, 0xff);
-            _f.format_5 = (int)text_buffer;
-            sprintf(strchr((int)_f.local_1bc, 0), _f.format_5, (int)(team_names + teams[drivers[DAT_006b7578].team].name * 0x14));
+            format_9 = (int)text_buffer;
+            sprintf(strchr((int)local_8, 0), format_9, (int)(team_names + teams[drivers[DAT_006b7578].team].name * 0x14));
         }
         else {
             LoadStringA(app_instance, 0x199f, (int)text_buffer, 0xff);
-            _f.format_4 = (int)text_buffer;
-            sprintf(strchr((int)_f.local_1bc, 0), _f.format_4, (int)(team_names + teams[DAT_006b7578].name * 0x14));
+            this_format = (int)text_buffer;
+            sprintf(strchr((int)local_8, 0), this_format, (int)(team_names + teams[DAT_006b7578].name * 0x14));
         }
-        trim_name((int)_f.local_1bc, (int)_f.local_1bc);
-        _f.y += 0xf;
-        draw_text((int)_f.local_1bc, 0x91, _f.y, 0);
+        trim_name((int)local_8, (int)local_8);
+        a += 0xf;
+        draw_text((int)local_8, 0x91, a, 0);
         switch (staff_kind) {
         case 4:
-            _f.name = (int)(designer_names + (char)designers[DAT_006b7578].id * 0x14);
+            other_name = (int)(designer_names + (char)designers[DAT_006b7578].id * 0x14);
             break;
         case 5:
-            _f.name = (int)(engineer_names + (char)engineers[DAT_006b7578].id * 0x14);
+            other_name = (int)(engineer_names + (char)engineers[DAT_006b7578].id * 0x14);
             break;
         case 6:
-            _f.name = (int)(mechanic_names + (char)mechanics[DAT_006b7578].id * 0x14);
+            other_name = (int)(mechanic_names + (char)mechanics[DAT_006b7578].id * 0x14);
             break;
         case 7:
-            _f.name = (int)(commercial_manager_names + (char)commercial_managers[DAT_006b7578].id * 0x14);
+            other_name = (int)(commercial_manager_names + (char)commercial_managers[DAT_006b7578].id * 0x14);
             break;
         case 8:
-            _f.name = driver_name(DAT_006b7578);
+            other_name = driver_name(DAT_006b7578);
             break;
         }
-        trim_name(_f.name, (int)_f.trimmed_2);
+        trim_name(other_name, (int)trimmed_2);
         LoadStringA(app_instance, 0x19a0, (int)text_buffer, 0xff);
-        _f.format_3 = (int)text_buffer;
-        sprintf((int)_f.local_1bc, _f.format_3, (int)_f.trimmed_2);
-        _f.y += 0xf;
-        draw_text((int)_f.local_1bc, 0x91, _f.y, 0);
-        _f.y += 0xf;
+        format_i = (int)text_buffer;
+        sprintf((int)local_8, format_i, (int)trimmed_2);
+        a += 0xf;
+        draw_text((int)local_8, 0x91, a, 0);
+        a += 0xf;
         LoadStringA(app_instance, 0x19a1, (int)text_buffer, 0xff);
-        _f.text_8 = (int)text_buffer;
-        draw_text(_f.text_8, 0x91, _f.y, 0);
-        _f.y += 0x1e;
+        the_text = (int)text_buffer;
+        draw_text(the_text, 0x91, a, 0);
+        a += 0x1e;
         LoadStringA(app_instance, 0x19a2, (int)text_buffer, 0xff);
-        _f.text_7 = (int)text_buffer;
-        draw_text(_f.text_7, 0x91, _f.y, 0);
-        _f.y += 0xf;
-        draw_coloured_panel_text(_f.text_16, 0x91, _f.y, 0xb);
-        _f.y += 0xf;
-        draw_text(_f.text_16, 0x91, _f.y, 0);
+        text_2 = (int)text_buffer;
+        draw_text(text_2, 0x91, a, 0);
+        a += 0xf;
+        draw_coloured_panel_text(text_9, 0x91, a, 0xb);
+        a += 0xf;
+        draw_text(text_9, 0x91, a, 0);
         return;
     case 0x4a:
         LoadStringA(app_instance, 0x2437, (int)text_buffer, 0xff);
-        _f.format_2 = (int)text_buffer;
-        sprintf((int)_f.local_1bc, _f.format_2, drivers[DAT_006b7424].contract_races_left);
-        _f.y += 0x1e;
-        draw_text((int)_f.local_1bc, 0x91, _f.y, 0);
-        _f.y += 0x37;
-        draw_coloured_panel_text(driver_name(DAT_006b7424), 0x91, _f.y, 0xb);
-        _f.y += 0xf;
-        draw_text(driver_name(DAT_006b7424), 0x91, _f.y, 0);
+        format_l = (int)text_buffer;
+        sprintf((int)local_8, format_l, drivers[DAT_006b7424].contract_races_left);
+        a += 0x1e;
+        draw_text((int)local_8, 0x91, a, 0);
+        a += 0x37;
+        draw_coloured_panel_text(driver_name(DAT_006b7424), 0x91, a, 0xb);
+        a += 0xf;
+        draw_text(driver_name(DAT_006b7424), 0x91, a, 0);
         return;
     case 0x49:
         LoadStringA(app_instance, 0x2436, (int)text_buffer, 0xff);
-        _f.format = (int)text_buffer;
-        sprintf((int)_f.local_1bc, _f.format, drivers[DAT_006b7424].contract_races_left, driver_name(DAT_006b7424));
-        _f.y += 0x1e;
-        draw_text((int)_f.local_1bc, 0x91, _f.y, 0);
-        _f.text_16 = *(int *)(manager_names + teams[drivers[DAT_006b7424].team].manager * 4);
-        _f.y += 0x2d;
-        draw_coloured_panel_text(_f.text_16, 0x91, _f.y, 0xb);
-        _f.y += 0xf;
-        draw_text(_f.text_16, 0x91, _f.y, 0);
+        format_m = (int)text_buffer;
+        sprintf((int)local_8, format_m, drivers[DAT_006b7424].contract_races_left, driver_name(DAT_006b7424));
+        a += 0x1e;
+        draw_text((int)local_8, 0x91, a, 0);
+        text_9 = *(int *)(manager_names + teams[drivers[DAT_006b7424].team].manager * 4);
+        a += 0x2d;
+        draw_coloured_panel_text(text_9, 0x91, a, 0xb);
+        a += 0xf;
+        draw_text(text_9, 0x91, a, 0);
         return;
     case 0x47:
-        _f.y += 0xf;
+        a += 0xf;
         LoadStringA(app_instance, 0x19a3, (int)text_buffer, 0xff);
-        _f.text_6 = (int)text_buffer;
-        draw_text(_f.text_6, 0x91, _f.y, 0);
+        text_3 = (int)text_buffer;
+        draw_text(text_3, 0x91, a, 0);
         switch (staff_kind) {
         case 4:
-            _f.person = find_designer(player_team);
-            _f.name = (int)(designer_names + (char)designers[_f.person].id * 0x14);
-            _f.morale = designers[_f.person].morale;
+            the_person = find_designer(player_team);
+            other_name = (int)(designer_names + (char)designers[the_person].id * 0x14);
+            morale_j = designers[the_person].morale;
             break;
         case 5:
-            _f.person = find_engineer(player_team);
-            _f.name = (int)(engineer_names + (char)engineers[_f.person].id * 0x14);
-            _f.morale = engineers[_f.person].morale;
+            the_person = find_engineer(player_team);
+            other_name = (int)(engineer_names + (char)engineers[the_person].id * 0x14);
+            morale_j = engineers[the_person].morale;
             break;
         case 6:
-            _f.person = find_mechanic(player_team);
-            _f.name = (int)(mechanic_names + (char)mechanics[_f.person].id * 0x14);
-            _f.morale = mechanics[_f.person].morale;
+            the_person = find_mechanic(player_team);
+            other_name = (int)(mechanic_names + (char)mechanics[the_person].id * 0x14);
+            morale_j = mechanics[the_person].morale;
             break;
         case 7:
-            _f.person = find_commercial_manager(player_team);
-            _f.name = (int)(commercial_manager_names + (char)commercial_managers[_f.person].id * 0x14);
-            _f.morale = commercial_managers[_f.person].morale;
+            the_person = find_commercial_manager(player_team);
+            other_name = (int)(commercial_manager_names + (char)commercial_managers[the_person].id * 0x14);
+            morale_j = commercial_managers[the_person].morale;
             break;
         case 8:
-            _f.name = driver_name(page_choice_1);
-            _f.morale = (char)drivers[page_choice_1].morale;
+            other_name = driver_name(page_choice_1);
+            morale_j = (char)drivers[page_choice_1].morale;
             break;
         }
-        _f.y += 0xf;
-        LoadStringA(app_instance, _f.morale * 2 + 0x226, (int)text_buffer, 0xff);
-        _f.text_5 = (int)text_buffer;
-        draw_text(_f.text_5, 0x91, _f.y, 0);
-        _f.y += 0xf;
-        LoadStringA(app_instance, _f.morale * 2 + 0x227, (int)text_buffer, 0xff);
-        _f.text_4 = (int)text_buffer;
-        draw_text(_f.text_4, 0x91, _f.y, 0);
-        _f.y += 0x2d;
+        a += 0xf;
+        LoadStringA(app_instance, morale_j * 2 + 0x226, (int)text_buffer, 0xff);
+        text_c = (int)text_buffer;
+        draw_text(text_c, 0x91, a, 0);
+        a += 0xf;
+        LoadStringA(app_instance, morale_j * 2 + 0x227, (int)text_buffer, 0xff);
+        text_4 = (int)text_buffer;
+        draw_text(text_4, 0x91, a, 0);
+        a += 0x2d;
         LoadStringA(app_instance, 0x19a2, (int)text_buffer, 0xff);
-        _f.text_3 = (int)text_buffer;
-        draw_text(_f.text_3, 0x91, _f.y, 0);
-        _f.y += 0xf;
-        draw_coloured_panel_text(_f.name, 0xb9, _f.y, 0xb);
-        _f.y += 0xf;
-        draw_text(_f.name, 0x91, _f.y, 0);
-        _f.y += 0xf;
+        text_5 = (int)text_buffer;
+        draw_text(text_5, 0x91, a, 0);
+        a += 0xf;
+        draw_coloured_panel_text(other_name, 0xb9, a, 0xb);
+        a += 0xf;
+        draw_text(other_name, 0x91, a, 0);
+        a += 0xf;
         switch (staff_kind) {
         case 8:
             LoadStringA(app_instance, 0x19a4, (int)text_buffer, 0xff);
-            _f.text_2 = (int)text_buffer;
-            draw_text(_f.text_2, 0x91, _f.y, 0);
+            text_6 = (int)text_buffer;
+            draw_text(text_6, 0x91, a, 0);
             break;
         default:
             LoadStringA(app_instance, 4 - staff_kind + 0x12c, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            draw_text(_f.text, draw_text("ex-", 0x91, _f.y, 0), _f.y, 0);
+            text_7 = (int)text_buffer;
+            draw_text(text_7, draw_text("ex-", 0x91, a, 0), a, 0);
             break;
         }
         return;

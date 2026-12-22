@@ -9,6 +9,7 @@
 #undef memcpy
 #undef strcpy
 #undef strlen
+#include "popup.h"
 #include "window.h"
 #include "car.h"
 
@@ -16,8 +17,7 @@ extern int network_player;
 extern int network_players;
 extern int network_mode;
 extern char DAT_00661140;
-extern char DAT_0066d270;
-extern int DAT_0066d3ac;
+extern int car_out_shown;
 extern short race_view_on;
 extern int DAT_00695f00;
 int restore_window(int window);
@@ -54,9 +54,9 @@ void FUN_005272f0(void)
                 f.count = 0;
                 f.data = (unsigned char)f.local_8;
                 for (f.i = 0; f.i < (int)(unsigned int)f.data; f.i = f.i + 1) {
-                    if (cars[*(int *)(&DAT_0066d270 + f.i * 0xc)].team ==
+                    if (cars[cars_out[f.i].car].team ==
                         f.team) {
-                        memcpy(f.local_10, &DAT_0066d270 + f.i * 0xc, f.size);
+                        memcpy(f.local_10, &cars_out[f.i], f.size);
                         f.local_10 = f.local_10 + f.size;
                         f.count = f.count + 1;
                     }
@@ -69,7 +69,7 @@ void FUN_005272f0(void)
             }
         }
         restore_window(0);
-        DAT_0066d3ac = 0;
+        car_out_shown = 0;
         show_car_out_panel();
     }
 function_end:

@@ -14,32 +14,30 @@ int find_mechanic(int team);
 
 unsigned int FUN_00443160(int team, unsigned int track)
 {
-    struct {
-        unsigned int result;
-        int sum;
-        int loop;
-        int second;
-        int first;
-    } f;
+    int loop_2;
+    int the_sum;
+    unsigned int the_result;
+    int this_second;
+    int the_first;
 
-    f.result = 50000;
-    f.sum = 0;
-    f.first = find_engineer(team);
-    f.second = find_mechanic(team);
-    for (f.loop = 0; f.loop < 5; f.loop = f.loop + 1) {
-        f.sum = f.sum +
-            ((int)mechanics[f.second].assistants[f.loop] +
-            (int)engineers[f.first].assistants[f.loop]);
+    the_result = 50000;
+    the_sum = 0;
+    the_first = find_engineer(team);
+    this_second = find_mechanic(team);
+    for (loop_2 = 0; loop_2 < 5; loop_2 = loop_2 + 1) {
+        the_sum = the_sum +
+            ((int)mechanics[this_second].assistants[loop_2] +
+            (int)engineers[the_first].assistants[loop_2]);
     }
-    f.result = f.result + f.sum * 500;
+    the_result = the_result + the_sum * 500;
     if ((unsigned int)teams[team].home_circuit != track) {
-        f.result = f.result +
+        the_result = the_result +
             (unsigned int)(*(int *)(&DAT_007168d8 +
             (unsigned int)teams[team].home_country * 4 +
-            tracks[track].country * 0x54) * f.sum) / 100;
+            tracks[track].country * 0x54) * the_sum) / 100;
     }
     else {
-        f.result = f.result / 10;
+        the_result = the_result / 10;
     }
-    return f.result;
+    return the_result;
 }

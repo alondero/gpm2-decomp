@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00403830.
 
-extern char DAT_006dbc60[];
+extern char grouped_text[];
 int draw_text();
 int _ltoa();
 
@@ -11,8 +11,8 @@ void draw_grouped_number(int number, int x, int y, int font)
     char *mm;
     int i;
 
-    _ltoa(number, DAT_006dbc60, 0xa);
-    mm = DAT_006dbc60;
+    _ltoa(number, grouped_text, 0xa);
+    mm = grouped_text;
     for (i = 0; i < 0x11; i++) {
         if (*mm == 0) {
             break;
@@ -21,18 +21,18 @@ void draw_grouped_number(int number, int x, int y, int font)
     }
     pp = (char)((i - 1) / 3);
     if (pp > 0) {
-        DAT_006dbc60[i + pp] = 0;
+        grouped_text[i + pp] = 0;
         while (pp > 0) {
             i--;
-            DAT_006dbc60[i + pp] = DAT_006dbc60[i];
+            grouped_text[i + pp] = grouped_text[i];
             i--;
-            DAT_006dbc60[i + pp] = DAT_006dbc60[i];
+            grouped_text[i + pp] = grouped_text[i];
             i--;
-            DAT_006dbc60[i + pp] = DAT_006dbc60[i];
+            grouped_text[i + pp] = grouped_text[i];
             pp--;
-            DAT_006dbc60[i + pp] = 0x2c;
+            grouped_text[i + pp] = 0x2c;
         }
     }
-    draw_text(DAT_006dbc60, x, y, font);
+    draw_text(grouped_text, x, y, font);
     return;
 }

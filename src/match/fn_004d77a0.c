@@ -6,7 +6,7 @@
 
 extern char mail_count;
 extern short player_team;
-int FUN_004de6b0(int team);
+int remove_deleted_mail(int team);
 
 void FUN_004d77a0(void)
 {
@@ -27,5 +27,5 @@ void FUN_004d77a0(void)
             mail[player_team][the_message].kind = 0xffff;
         }
     }
-    FUN_004de6b0((int)player_team);
+    remove_deleted_mail((int)player_team);
 }

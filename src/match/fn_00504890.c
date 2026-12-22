@@ -5,7 +5,7 @@ extern int network_mode;
 extern char unsaved_changes;
 int send_packet();
 
-void FUN_00504890(int team, int param_2, int param_3, int param_4)
+void send_staff_change(int team, int param_2, int param_3, int param_4)
 {
     char data[4];
 

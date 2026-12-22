@@ -1,10 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00427580.
 
-#define WIN32_LEAN_AND_MEAN
-#define rand rand_hidden
-#include <windows.h>
-#undef rand
 #include "driver.h"
 #include "team.h"
 
@@ -15,15 +11,11 @@ int rand();
 
 int FUN_00427580(int driver, int other_driver)
 {
-#pragma pack(push, 1)
-    struct {
-        int team;
-        int local_c0;
-        unsigned int local_bc [44];
-        int other_team;
-        int local_8;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int the_other_team;
+    unsigned int local_bc[44];
+    int local_c0;
+    int other_team;
 
     if ((other_driver < 0) || (other_driver >= 78)) {
         other_driver = FUN_00427ab0();
@@ -33,16 +25,16 @@ int FUN_00427580(int driver, int other_driver)
             driver = (rand() * 0x30) / 0x7fff + 0x1e;
         } while (drivers[driver].team != 14);
     }
-    *(struct driver *)(_f.local_bc) = drivers[other_driver];
+    *(struct driver *)(local_bc) = drivers[other_driver];
     drivers[other_driver] = drivers[driver];
-    drivers[driver] = *(struct driver *)(_f.local_bc);
-    FUN_0042b030(other_driver, &_f.team, &_f.local_c0);
-    FUN_0042b030(driver, &_f.other_team, &_f.local_8);
+    drivers[driver] = *(struct driver *)(local_bc);
+    FUN_0042b030(other_driver, &other_team, &local_c0);
+    FUN_0042b030(driver, &the_other_team, &local_8);
     if (driver_has_next_contract(other_driver) != 0) {
-        teams[_f.team].contracts[_f.local_c0 + 4].person = (unsigned char)driver;
+        teams[other_team].contracts[local_c0 + 4].person = (unsigned char)driver;
     }
     if (driver_has_next_contract(driver) != 0) {
-        teams[_f.other_team].contracts[_f.local_8 + 4].person = (unsigned char)other_driver;
+        teams[the_other_team].contracts[local_8 + 4].person = (unsigned char)other_driver;
     }
     return other_driver;
 }

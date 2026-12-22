@@ -1,14 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051fc00.
 
+#include "testing.h"
 #include "track.h"
 #include "driver.h"
 
-extern unsigned char DAT_0066d3e0;
-extern unsigned char DAT_0066d3e2;
-extern unsigned char DAT_0066d3e4;
-extern unsigned char DAT_0066d3e6;
-extern unsigned char DAT_0066d3e8;
 extern unsigned char DAT_006ba645;
 extern unsigned char DAT_0071c2e0;
 int no_key_action(void);
@@ -23,49 +19,47 @@ int rand();
 
 void show_post_test_report_page(void)
 {
-    struct frame {
-        unsigned int hour_carry;
-        int loop;
-        unsigned int count;
-        unsigned int seat;
-        unsigned int local_10;
-        int driver;
-        unsigned int count_2;
-    } f;
+    unsigned int the_hour_carry;
+    int the_loop;
+    unsigned int this_count;
+    unsigned int other_seat;
+    unsigned int local_8;
+    int driver_a;
+    unsigned int count;
 
-    f.loop = 0;
-    f.hour_carry = 0;
+    the_loop = 0;
+    the_hour_carry = 0;
     DAT_006ba645 = 0;
-    f.count = (unsigned int)session_track.fastest_lap_minutes;
-    f.count_2 = (unsigned int)session_track.fastest_lap_seconds;
-    f.local_10 = (unsigned int)session_track.fastest_lap_fraction;
-    for (; f.loop < 4; f.loop = f.loop + 1) {
-        if (*(unsigned short *)(&DAT_0066d3e4 + f.loop * 10) == 9999) {
-            f.local_10 = f.local_10 + (rand() * 2000) / 0x7fff;
-            while ((int)f.local_10 >= 1000) {
-                f.local_10 = f.local_10 - 1000;
-                f.count_2 = f.count_2 + 1;
-                if (f.count_2 == 0x3c) {
-                    f.count_2 = 0;
-                    f.count = f.count + 1;
-                    if (f.count == 0x3c) {
-                        f.count = 0;
-                        f.hour_carry = f.hour_carry + 1;
+    this_count = (unsigned int)session_track.fastest_lap_minutes;
+    count = (unsigned int)session_track.fastest_lap_seconds;
+    local_8 = (unsigned int)session_track.fastest_lap_fraction;
+    for (; the_loop < 4; the_loop = the_loop + 1) {
+        if (test_results[the_loop].minutes == 9999) {
+            local_8 = local_8 + (rand() * 2000) / 0x7fff;
+            while ((int)local_8 >= 1000) {
+                local_8 = local_8 - 1000;
+                count = count + 1;
+                if (count == 0x3c) {
+                    count = 0;
+                    this_count = this_count + 1;
+                    if (this_count == 0x3c) {
+                        this_count = 0;
+                        the_hour_carry = the_hour_carry + 1;
                     }
                 }
             }
             if ((rand() * 10) / 0x7fff == 0) {
-                f.count_2 = f.count_2 - 1;
+                count = count - 1;
             }
-            *(short *)(&DAT_0066d3e4 + f.loop * 10) = (short)f.count;
-            *(short *)(&DAT_0066d3e6 + f.loop * 10) = (short)f.count_2;
-            *(short *)(&DAT_0066d3e8 + f.loop * 10) = (short)f.local_10;
-            f.seat = (unsigned int)((rand() << 2) / 0x7fff == 0);
-            f.driver = find_driver((&DAT_0066d3e0)[f.loop * 10], f.seat) - 1;
-            if ((char)drivers[f.driver].absence_races != 0) {
-                f.driver = find_driver((&DAT_0066d3e0)[f.loop * 10], 1 - f.seat) - 1;
+            test_results[the_loop].minutes = (short)this_count;
+            test_results[the_loop].seconds = (short)count;
+            test_results[the_loop].fraction = (short)local_8;
+            other_seat = (unsigned int)((rand() << 2) / 0x7fff == 0);
+            driver_a = find_driver(test_results[the_loop].team, other_seat) - 1;
+            if ((char)drivers[driver_a].absence_races != 0) {
+                driver_a = find_driver(test_results[the_loop].team, 1 - other_seat) - 1;
             }
-            (&DAT_0066d3e2)[f.loop * 10] = (unsigned char)f.driver;
+            test_results[the_loop].driver = (unsigned char)driver_a;
         }
     }
     play_music(0x22, 0);

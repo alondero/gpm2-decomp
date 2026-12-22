@@ -8,23 +8,19 @@ __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
 int __stdcall FUN_00413100(int handle, int param_2, int param_3, int param_4)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_4;
 
     switch (param_2 & 0xffff) {
     case 0x110:
-        _f.local_4 = GetDlgItem(handle, 0x3e8);
-        SendMessageA(_f.local_4, 0xc, 0, (int)DAT_006be700);
-        SendMessageA(_f.local_4, 0xc5, 0x14, 0);
+        local_4 = GetDlgItem(handle, 0x3e8);
+        SendMessageA(local_4, 0xc, 0, (int)DAT_006be700);
+        SendMessageA(local_4, 0xc5, 0x14, 0);
         return 1;
     case 0x111:
         switch (param_3 & 0xffff) {
         case 1:
-            _f.local_4 = GetDlgItem(handle, 0x3e8);
-            SendMessageA(_f.local_4, 0xd, 0x15, (int)DAT_006be700);
+            local_4 = GetDlgItem(handle, 0x3e8);
+            SendMessageA(local_4, 0xd, 0x15, (int)DAT_006be700);
         case 2:
             EndDialog(handle, 0);
             return 1;

@@ -18,7 +18,7 @@ extern char DAT_0055dc20[];
 extern char DAT_0055dc40[];
 extern char DAT_0056c820[];
 extern char DAT_0056c821;
-extern int DAT_0057b2ca;
+extern int link_app;
 extern char network_player[];
 extern int DAT_0057b2f6;
 extern int DAT_0057b3cc;
@@ -72,7 +72,7 @@ void FUN_00508950(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_3c = *(int *)(DAT_0057b2ca + 0x866);
+    _f.local_3c = *(int *)(link_app + 0x866);
     _f.local_38 = 0;
     _f.local_c = 0;
     _f.local_4 = 0;

@@ -44,18 +44,16 @@ int strcpy();
 
 void show_main_picture_page(void)
 {
-    struct {
-        RECT rect;
-        int i;
-        int place;
-        int local_10;
-        int local_c;
-        int local_8;
-    } frame;
+    int local_8;
+    int local_1;
+    int local_2;
+    int k;
+    int the_place;
+    RECT this_rect;
 
-    for (frame.i = 0; frame.i < 0xb; frame.i = frame.i + 1) {
-        *(unsigned short *)(&DAT_0069c880 + frame.i * 4) = *(unsigned short *)(&DAT_006b4710 + frame.i * 2);
-        *(unsigned short *)(&DAT_0069c882 + frame.i * 4) = *(unsigned short *)(&DAT_006b472c + frame.i * 2);
+    for (k = 0; k < 0xb; k = k + 1) {
+        *(unsigned short *)(&DAT_0069c880 + k * 4) = *(unsigned short *)(&DAT_006b4710 + k * 2);
+        *(unsigned short *)(&DAT_0069c882 + k * 4) = *(unsigned short *)(&DAT_006b472c + k * 2);
     }
     strcpy(&DAT_0069c910, &DAT_006b4700);
     control_pictures = page_button_pictures;
@@ -65,19 +63,19 @@ void show_main_picture_page(void)
     FUN_0044e980(0, 0, 0xf, 0x280, 0x1cc);
     show_page(0);
     store_window(0, main_window);
-    GetWindowRect(GetDesktopWindow(), &frame.rect);
-    if (0x280 < frame.rect.right) {
-        GetWindowRect(main_window, &frame.rect);
-        frame.local_10 = frame.rect.bottom + 2;
-        frame.place = ((frame.rect.right - frame.rect.left) - 0x23a >> 1) + frame.rect.left;
+    GetWindowRect(GetDesktopWindow(), &this_rect);
+    if (0x280 < this_rect.right) {
+        GetWindowRect(main_window, &this_rect);
+        local_2 = this_rect.bottom + 2;
+        the_place = ((this_rect.right - this_rect.left) - 0x23a >> 1) + this_rect.left;
     }
     else {
-        frame.local_10 = 0;
-        frame.place = frame.local_10;
+        local_2 = 0;
+        the_place = local_2;
     }
-    frame.local_c = 0x232;
-    frame.local_8 = 0x35;
-    if (open_window(10, &frame.place, 0, 0xd4, FUN_00444d80, FUN_00444df0, no_key_action) != 0) {
+    local_1 = 0x232;
+    local_8 = 0x35;
+    if (open_window(10, &the_place, 0, 0xd4, FUN_00444d80, FUN_00444df0, no_key_action) != 0) {
         disable_control(0);
         add_control(0, &DAT_00717268, 5, 5, 0, 0x20, 0, 0xd, 0x81);
         add_control(0, &DAT_0071726c, 0x4b, 5, 0, 0x31, 0, 3, 0x81);

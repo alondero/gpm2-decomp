@@ -26,12 +26,8 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void show_vacancy_panel(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int seat;
-    } _f;
-#pragma pack(pop)
+    int seat_index;
+    int the_title;
 
     switch (events[event_index].kind) {
     case 0xd:
@@ -55,11 +51,11 @@ void show_vacancy_panel(void)
         }
         return;
     case 0x11:
-        _f.seat = events[event_index].values[1];
-        if (drivers[find_driver(player_team, _f.seat) - 1].contract_races_left == 0) {
+        seat_index = events[event_index].values[1];
+        if (drivers[find_driver(player_team, seat_index) - 1].contract_races_left == 0) {
             LoadStringA(app_instance, 0x1b6c, (int)text_buffer, 0xff);
-            _f.title = (int)text_buffer;
-            open_panel(_f.title, 0x1e0, 0x100, 0, (int)draw_vacancy_panel, (int)vacancy_panel_action);
+            the_title = (int)text_buffer;
+            open_panel(the_title, 0x1e0, 0x100, 0, (int)draw_vacancy_panel, (int)vacancy_panel_action);
             add_panel_buttons(0x10);
             show_panel(0);
         }

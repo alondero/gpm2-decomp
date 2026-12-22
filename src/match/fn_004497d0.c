@@ -16,25 +16,23 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 void FUN_004497d0(unsigned int team, unsigned int seat, unsigned int x, unsigned int y,
     unsigned char param_5, int redraw)
 {
-    struct {
-        int cache;
-        int result;
-        int saved;
-    } f;
+    int the_saved;
+    int this_result;
+    int the_cache;
 
-    f.saved = (int)(char)text_colour;
+    the_saved = (int)(char)text_colour;
     shade_box(x, y, 0x6a, 0xf, 0x700);
     text_colour = param_5;
-    f.result = find_driver(team, seat) - 1;
-    if (f.result == -1) {
+    this_result = find_driver(team, seat) - 1;
+    if (this_result == -1) {
         LoadStringA(app_instance, 0x125c, &text_buffer, 0xff);
-        f.cache = (int)&text_buffer;
-        draw_text(f.cache, x, y, 0);
+        the_cache = (int)&text_buffer;
+        draw_text(the_cache, x, y, 0);
     }
     else {
-        draw_text((int)driver_name(f.result), x, y, 0);
+        draw_text((int)driver_name(this_result), x, y, 0);
     }
-    text_colour = (unsigned char)f.saved;
+    text_colour = (unsigned char)the_saved;
     if (redraw != 0) {
         show_area(x, y, 0x7e, 0x10);
     }

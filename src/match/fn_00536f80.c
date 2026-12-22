@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00536f80.
 
-extern int DAT_0054cca4;
-extern int DAT_0054ba50;
-extern int DAT_0071c8e4;
+extern int packet_topic;
+extern int teams_topic;
+extern int dde_conversation;
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
 int __stdcall DdeDisconnect(int);
 __declspec(dllimport) int __stdcall EndDialog(int handle, int result);
@@ -21,9 +21,9 @@ int __stdcall FUN_00536f80(int dialog, int message, int wparam, int lparam)
     case 0x111:
         switch (wparam) {
         case 0x3ef:
-            DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054cca4, 1, 0x8040, -1, 0);
-            DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054ba50, 1, 0x8040, -1, 0);
-            DdeDisconnect(DAT_0071c8e4);
+            DdeClientTransaction(0, 0, dde_conversation, packet_topic, 1, 0x8040, -1, 0);
+            DdeClientTransaction(0, 0, dde_conversation, teams_topic, 1, 0x8040, -1, 0);
+            DdeDisconnect(dde_conversation);
             EndDialog(dialog, 0);
             return 1;
         case 0x3ec:

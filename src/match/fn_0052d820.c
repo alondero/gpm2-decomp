@@ -12,7 +12,7 @@ extern short race_team;
 extern short focus_car;
 extern short page_context;
 extern short DAT_00645fc6;
-extern char DAT_0067d9d0[];
+extern char shown_cars[];
 extern short two_cars_view_on;
 extern char session_started;
 extern char page_text[];
@@ -41,7 +41,7 @@ extern int FUN_0050bf00();
 extern int FUN_00511840();
 extern int FUN_00516750();
 extern int show_driver_orders_panel();
-extern int FUN_00523150();
+extern int add_system_menu();
 extern int FUN_00525ac0();
 extern int open_two_cars_page();
 extern int draw_two_cars_panel();
@@ -92,7 +92,7 @@ void two_cars_page_action(void)
                 _f.local_c = 1;
             }
         }
-        _f.car = *(short *)(DAT_0067d9d0 + _f.local_c * 2);
+        _f.car = *(short *)(shown_cars + _f.local_c * 2);
         focus_car = _f.car;
     }
     else {
@@ -251,7 +251,7 @@ void two_cars_page_action(void)
         open_race_page();
         resume_race_clock();
         if (network_mode != 0) {
-            FUN_00523150();
+            add_system_menu();
         }
         break;
     case 3:

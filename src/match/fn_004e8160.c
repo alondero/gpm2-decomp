@@ -10,22 +10,20 @@ int draw_news_page(void);
 
 void draw_news_flash_page(void)
 {
-    struct frame {
-        int uVar2;
-        unsigned int uVar4;
-        int uVar1;
-        int uVar3;
-    } f;
+    int local_1;
+    unsigned int local_2;
+    int uVar1;
+    int uVar2;
 
-    f.uVar1 = DAT_005b7980;
-    f.uVar2 = DAT_005b7981;
-    f.uVar3 = DAT_005b7982;
-    f.uVar4 = page_choice_1;
+    uVar1 = DAT_005b7980;
+    uVar2 = DAT_005b7981;
+    local_1 = DAT_005b7982;
+    local_2 = page_choice_1;
     page_choice_1 = 0;
     DAT_005b7980 = DAT_005bb142;
     draw_news_page();
-    page_choice_1 = f.uVar4;
-    DAT_005b7980 = f.uVar1;
-    DAT_005b7981 = f.uVar2;
-    DAT_005b7982 = f.uVar3;
+    page_choice_1 = local_2;
+    DAT_005b7980 = uVar1;
+    DAT_005b7981 = uVar2;
+    DAT_005b7982 = local_1;
 }

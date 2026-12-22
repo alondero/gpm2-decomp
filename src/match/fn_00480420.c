@@ -28,26 +28,24 @@ int set_window_title(int mode);
 
 void open_race_page(void)
 {
-    struct {
-        int loop;
-        int values[5];
-    } f;
+    int the_values[5];
+    int this_loop;
 
     if (DAT_0054df34 != 0) {
         open_two_cars_page();
     }
     else {
         if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
-            f.values[0] = 0;
-            for (f.loop = 1; (network_players + 0) > f.loop; f.loop = f.loop + 1) {
-                FUN_00531520(f.loop);
-                FUN_00531890(2, f.loop, 0);
-                f.values[1] = (int)*(short *)(f.loop * 0x1212 + 0xc + DAT_00638ba8);
-                f.values[2] = (int)*(short *)((f.loop * 3 + 1) * 0x606 + 0xc + DAT_00638ba8);
-                f.values[3] = (int)*(short *)((f.loop * 3 + 2) * 0x606 + 0xc + DAT_00638ba8);
-                f.values[4] = (unsigned int)session_type;
+            the_values[0] = 0;
+            for (this_loop = 1; network_players > this_loop; this_loop = this_loop + 1) {
+                FUN_00531520(this_loop);
+                FUN_00531890(2, this_loop, 0);
+                the_values[1] = (int)*(short *)(this_loop * 0x1212 + 0xc + DAT_00638ba8);
+                the_values[2] = (int)*(short *)((this_loop * 3 + 1) * 0x606 + 0xc + DAT_00638ba8);
+                the_values[3] = (int)*(short *)((this_loop * 3 + 2) * 0x606 + 0xc + DAT_00638ba8);
+                the_values[4] = (unsigned int)session_type;
                 if (DAT_0071b634 == 0) {
-                    send_packet(0x1d, 0, f.loop, 0, f.values, 0x14);
+                    send_packet(0x1d, 0, this_loop, 0, the_values, 0x14);
                 }
             }
         }

@@ -41,7 +41,7 @@ extern char DAT_00717d50[];
 extern char DAT_00717d54[];
 extern int draw_text();
 extern int draw_page_background();
-extern int FUN_00465570();
+extern int draw_title_text();
 extern int FUN_004a6230();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -178,7 +178,7 @@ void draw_finance_page(void)
     if (page_context == 0xa) {
         LoadStringA(app_instance, 0x2414, (int)text_buffer, 0xff);
         _f.text_51 = (int)text_buffer;
-        FUN_00465570(_f.text_51);
+        draw_title_text(_f.text_51);
     }
     text_colour = 0xb;
     if (page_choice_1 == 0) {

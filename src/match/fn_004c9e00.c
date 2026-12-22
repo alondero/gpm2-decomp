@@ -22,7 +22,7 @@ extern char text_buffer[];
 extern char staff_kind;
 extern int main_window;
 extern int app_instance;
-extern int FUN_0041de80();
+extern int count_assistants();
 extern int FUN_0041fa00();
 extern int hire_assistant();
 extern int find_designer();
@@ -335,7 +335,7 @@ void FUN_004c9e00(void)
     }
     for (_f.team = 0; _f.team < 0xd; _f.team++) {
         if (teams[_f.team].control != 2) {
-            if ((*(int *)(_f.local_800 + _f.team * 4) == -1 || *(int *)(_f.local_800 + _f.team * 4) == 0x20) && FUN_0041de80(_f.team, 4) > 1) {
+            if ((*(int *)(_f.local_800 + _f.team * 4) == -1 || *(int *)(_f.local_800 + _f.team * 4) == 0x20) && count_assistants(_f.team, 4) > 1) {
                 for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
                     if (designers[find_designer(_f.team)].assistants[_f.assistant] != 0) {
                         _f.designer = find_designer(_f.team);
@@ -344,7 +344,7 @@ void FUN_004c9e00(void)
                     }
                 }
             }
-            if ((*(int *)(_f.local_6a8 + _f.team * 4) == -1 || *(int *)(_f.local_6a8 + _f.team * 4) == 0x20) && FUN_0041de80(_f.team, 5) > 2) {
+            if ((*(int *)(_f.local_6a8 + _f.team * 4) == -1 || *(int *)(_f.local_6a8 + _f.team * 4) == 0x20) && count_assistants(_f.team, 5) > 2) {
                 for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
                     if (engineers[find_engineer(_f.team)].assistants[_f.assistant] != 0) {
                         _f.engineer = find_engineer(_f.team);
@@ -353,7 +353,7 @@ void FUN_004c9e00(void)
                     }
                 }
             }
-            if ((*(int *)(_f.local_700 + _f.team * 4) == -1 || *(int *)(_f.local_700 + _f.team * 4) == 0x20) && FUN_0041de80(_f.team, 6) > 3) {
+            if ((*(int *)(_f.local_700 + _f.team * 4) == -1 || *(int *)(_f.local_700 + _f.team * 4) == 0x20) && count_assistants(_f.team, 6) > 3) {
                 for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
                     if (mechanics[find_mechanic(_f.team)].assistants[_f.assistant] != 0) {
                         _f.mechanic = find_mechanic(_f.team);
@@ -361,7 +361,7 @@ void FUN_004c9e00(void)
                     }
                 }
             }
-            if ((*(int *)(_f.local_5fc + _f.team * 4) == -1 || *(int *)(_f.local_5fc + _f.team * 4) == 0x20) && FUN_0041de80(_f.team, 7) > 1) {
+            if ((*(int *)(_f.local_5fc + _f.team * 4) == -1 || *(int *)(_f.local_5fc + _f.team * 4) == 0x20) && count_assistants(_f.team, 7) > 1) {
                 for (_f.assistant = 4; _f.assistant >= 0; _f.assistant--) {
                     if (commercial_managers[find_commercial_manager(_f.team)].assistants[_f.assistant] != 0) {
                         _f.manager = find_commercial_manager(_f.team);

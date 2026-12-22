@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ef440.
 
+#include "supplier.h"
+
 extern short page_context;
 extern int page_choice_1;
 extern unsigned short game_options;
-extern char DAT_006be750;
 extern short player_team;
 extern char DAT_0071b298;
 int no_key_action(void);
@@ -31,7 +32,7 @@ void show_spares_contract_page(void)
     }
     add_control(0, &DAT_0071b298, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (value = 0; value < 5; value = value + 1) {
-        add_control(value, &DAT_006be750 + value * 0x24, 0x1c, value * 0x26 + 0x58, 5, 0, 0, 0, 0);
+        add_control(value, parts_suppliers[value].name, 0x1c, value * 0x26 + 0x58, 5, 0, 0, 0, 0);
     }
     if (page_context == 10) {
         disable_control(0);

@@ -17,7 +17,7 @@ int show_toolbar_menu_panel(int control, unsigned char param_2, unsigned int par
 int show_page(unsigned int flags);
 int icon_bar_action(void);
 int FUN_00451200(int param_1);
-int show_all_news(unsigned int param_1);
+int show_all_news(unsigned int story);
 
 void FUN_0040b310(void)
 {

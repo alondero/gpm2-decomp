@@ -17,7 +17,7 @@ void FUN_0051fa20()
         mask = 4;
     }
     for (; team < 0xe; team++) {
-        teams[team].field_0e1 &= mask;
+        teams[team].test_benefits &= mask;
         teams[team].field_0e2 = 0;
     }
 }

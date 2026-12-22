@@ -12,7 +12,7 @@ extern int DAT_006b74b8;
 extern int DAT_006b74d0;
 extern short player_team;
 extern char staff_kind;
-extern int FUN_0041de80();
+extern int count_assistants();
 extern int FUN_0041e2a0();
 
 int FUN_00423180(int team, int role, int person, int param_4, int param_5, int param_6, int param_7)
@@ -165,7 +165,7 @@ int FUN_00423180(int team, int role, int person, int param_4, int param_5, int p
         if (_f.morale >= 2) {
             return 8;
         }
-        if (_f.morale > 1 && FUN_0041de80(_f.team, role) >= FUN_0041de80(team, role)) {
+        if (_f.morale > 1 && count_assistants(_f.team, role) >= count_assistants(team, role)) {
             return 6;
         }
     }

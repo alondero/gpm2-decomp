@@ -5,34 +5,29 @@ extern int toupper();
 
 void upper_case(int text)
 {
-#pragma pack(push, 1)
-    struct {
-        char letter;
-        char pad_1[3];
-    } _f;
-#pragma pack(pop)
+    char the_letter;
 
-    while ((_f.letter = *(char *)(text)) != 0) {
-        if ((unsigned char)_f.letter > 0x7f) {
-            switch (_f.letter) {
+    while ((the_letter = *(char *)(text)) != 0) {
+        if ((unsigned char)the_letter > 0x7f) {
+            switch (the_letter) {
             case -4:
-                _f.letter = 0xdc;
+                the_letter = 0xdc;
                 break;
             case -0x17:
-                _f.letter = 0xc9;
+                the_letter = 0xc9;
                 break;
             case -0x1c:
-                _f.letter = 0xc4;
+                the_letter = 0xc4;
                 break;
             case -0xa:
-                _f.letter = 0xd6;
+                the_letter = 0xd6;
                 break;
             }
-            *(char *)(text) = _f.letter;
+            *(char *)(text) = the_letter;
             text++;
         }
         else {
-            *(char *)(text) = toupper(_f.letter);
+            *(char *)(text) = toupper(the_letter);
             text++;
         }
     }

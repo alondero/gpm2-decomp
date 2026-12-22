@@ -63,12 +63,12 @@ extern int load_helmet();
 extern int find_driver();
 extern int part_name();
 extern int FUN_0045c0a0();
-extern int FUN_004654a0();
+extern int draw_page_title();
 extern int FUN_00467c90();
 extern int FUN_0049d120();
-extern int FUN_0049d1f0();
-extern int FUN_0049d290();
-extern int FUN_004ce400();
+extern int gearbox_is_strong_enough();
+extern int cooling_is_good_enough();
+extern int part_can_be_changed();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int memset();
 extern int qsort();
@@ -309,7 +309,7 @@ void draw_mechanics_report_page(void)
         }
     }
     draw_page_background(0x5b);
-    FUN_004654a0();
+    draw_page_title();
     text_colour = 0xb;
     LoadStringA(app_instance, 0x264e, (int)text_buffer, 0xff);
     _f.text_16 = (int)text_buffer;
@@ -375,20 +375,20 @@ void draw_mechanics_report_page(void)
                 _f.format_15 = (int)text_buffer;
                 sprintf((int)&_f.text_18, _f.format_15, (int)_f.local_548, (int)_f.local_4e4, (int)_f.local_480, (int)_f.local_41c);
             }
-            if (FUN_0049d1f0(page_choice_1, page_choice_2, engines[teams[page_choice_1].engine].horsepower) == 0) {
+            if (gearbox_is_strong_enough(page_choice_1, page_choice_2, engines[teams[page_choice_1].engine].horsepower) == 0) {
                 strcat((int)&_f.text_18, (int)DAT_00717b30);
                 LoadStringA(app_instance, 0x2657, (int)text_buffer, 0xff);
                 _f.text_11 = (int)text_buffer;
                 strcat(strchr((int)&_f.text_18, 0), _f.text_11);
             }
-            if (FUN_0049d290(page_choice_1, page_choice_2) == 0) {
+            if (cooling_is_good_enough(page_choice_1, page_choice_2) == 0) {
                 strcat((int)&_f.text_18, (int)DAT_00717b34);
                 LoadStringA(app_instance, 0x265b, (int)text_buffer, 0xff);
                 _f.text_10 = (int)text_buffer;
                 strcat(strchr((int)&_f.text_18, 0), _f.text_10);
                 for (_f.i = 0; _f.i < 4; _f.i++) {
                     _f.component = *(int *)((char *)&_f.local_218 + _f.i * 4);
-                    if (FUN_004ce400(page_choice_1, page_choice_2, _f.component) != 0) {
+                    if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
                         part_name(page_choice_1, page_choice_2, _f.component, 0, (int)&_f.part_3);
                         if (((unsigned char (*)[16])(DAT_0069f16c + (int)((unsigned int)_f.part_3 + 1) + player_team * 0xe78))[_f.component][0] < 0x10) {
                             LoadStringA(app_instance, 0x265e, (int)text_buffer, 0xff);
@@ -581,7 +581,7 @@ void draw_mechanics_report_page(void)
                 } while (text_width((int)&_f.text_18, 0) > 0x1ae);
             }
             for (_f.local_7f4 = 0; _f.local_7f4 < 0x13; _f.local_7f4++) {
-                if (*(unsigned char *)(_f.local_7f4 + _f.other_part + 0x56) == 0 && FUN_004ce400(_f.team, _f.seat, _f.local_7f4) != 0) {
+                if (*(unsigned char *)(_f.local_7f4 + _f.other_part + 0x56) == 0 && part_can_be_changed(_f.team, _f.seat, _f.local_7f4) != 0) {
                     LoadStringA(app_instance, 0x2709, (int)text_buffer, 0xff);
                     _f.format_9 = (int)text_buffer;
                     sprintf((int)&_f.text_18, _f.format_9, *(int *)(component_names + _f.local_7f4 * 4));
@@ -620,7 +620,7 @@ void draw_mechanics_report_page(void)
                     sprintf((int)&_f.text_18, _f.format_6, _f.local_568 - _f.local_204);
                     strcat((int)&_f.text_18, (int)DAT_00717b38);
                     for (_f.component = 0; _f.component < 0x13 && _f.count < 3; _f.component++) {
-                        if (FUN_004ce400(page_choice_1, page_choice_2, _f.component) != 0) {
+                        if (part_can_be_changed(page_choice_1, page_choice_2, _f.component) != 0) {
                             part_name(page_choice_1, page_choice_2, _f.component, 0, (int)&_f.part_3);
                             for (_f.local_7f4 = 0xf; _f.local_7f4 >= 0; _f.local_7f4--) {
                                 if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.local_7f4]))[_f.component][0] < *(unsigned char *)(part_count + _f.component) && ((short (*)[3])DAT_006b2254)[(_f.component << 4) + _f.local_7f4][0] < parts[(_f.component << 4) + _f.part_3].score) {
@@ -652,7 +652,7 @@ void draw_mechanics_report_page(void)
             _f.component = 0;
             _f.local_204 = 0;
             for (_f.local_7f4 = 0; _f.local_7f4 < 0x13; _f.local_7f4++) {
-                if (FUN_004ce400(page_choice_1, page_choice_2, _f.local_7f4) != 0) {
+                if (part_can_be_changed(page_choice_1, page_choice_2, _f.local_7f4) != 0) {
                     _f.local_204 += 0x64;
                     _f.local_568 += *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);
                     *(int *)((char *)&_f.local_7f0 + _f.component * 6) = *(short *)(_f.other_part + _f.local_7f4 * 2 + 0x2e);

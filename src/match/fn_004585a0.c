@@ -24,13 +24,13 @@ extern int panel_control;
 extern int active_control;
 extern char DAT_007178e8;
 int advance_game(char key);
-int FUN_0042cbf0();
+int load_large_buttons();
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page_busy(int flags);
 int FUN_00450770(void);
 int icon_bar_action(void);
 int FUN_00453950();
-int FUN_00453a20(void);
+int load_external_part_pictures(void);
 unsigned int FUN_00459df0(int seat);
 int show_part_shelf_panel(void);
 int show_wind_tunnel_page(void);
@@ -50,24 +50,20 @@ int sprintf();
 
 void externals_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        char * s8;
-        char * s7;
-        char * s6;
-        char * s5;
-        char * s4;
-        char * s3;
-        int sel;
-        char * s2;
-        char * s1;
-        int valid;
-        int result;
-    } _f;
-#pragma pack(pop)
+    int sel_j;
+    char *the_s6;
+    char *the_s2;
+    char *the_s3;
+    char *the_s8;
+    char *this_s1;
+    char *the_s7;
+    char *the_s5;
+    int the_result;
+    char *the_s4;
+    int the_valid;
 
-    _f.result = 0;
-    _f.valid = 1;
+    the_result = 0;
+    the_valid = 1;
     switch(active_control) {
     case 0:
         if ((page_context != 5) && (page_context != 7)) {
@@ -96,15 +92,15 @@ void externals_page_action(void)
             }
             else {
                 LoadStringA(app_instance, 0x1a1e, &title_buffer, 0xff);
-                _f.s1 = &title_buffer;
+                this_s1 = &title_buffer;
                 LoadStringA(app_instance, 0x1a1d, &text_buffer, 0xff);
-                _f.s2 = &text_buffer;
-                show_message(main_window, _f.s2, _f.s1, 0);
+                the_s2 = &text_buffer;
+                show_message(main_window, the_s2, this_s1, 0);
             }
         }
         return;
     case 3:
-        FUN_0042cbf0();
+        load_large_buttons();
         if (page_context == 0) {
             FUN_00453950();
         }
@@ -122,23 +118,23 @@ void externals_page_action(void)
         }
         return;
     case 4:
-        _f.result = FUN_00459df0(page_choice_2);
+        the_result = FUN_00459df0(page_choice_2);
         sprintf((char *)&page_text + 0x47e, &DAT_007178e8,
             (int)chassis[page_choice_1][page_choice_2].ballast);
         break;
     default:
-        _f.sel = (ui_mode == '\n') ? panel_controls[panel_control].value
+        sel_j = (ui_mode == '\n') ? panel_controls[panel_control].value
             : page_controls[active_control].value;
-        if (_f.sel >= 100) {
-            FUN_0042cbf0();
+        if (sel_j >= 100) {
+            load_large_buttons();
             icon_bar_action();
             return;
         }
     }
-    if (((active_control != 0x14) && (_f.result == 0)) && (player_team == page_choice_1)) {
-        _f.valid = FUN_004655a0(page_choice_1, page_choice_2);
+    if (((active_control != 0x14) && (the_result == 0)) && (player_team == page_choice_1)) {
+        the_valid = FUN_004655a0(page_choice_1, page_choice_2);
     }
-    if (((player_team == page_choice_1) || (active_control < 5)) && (_f.valid != 0)) {
+    if (((player_team == page_choice_1) || (active_control < 5)) && (the_valid != 0)) {
         switch(active_control) {
         case 5:
         case 6:
@@ -157,17 +153,17 @@ void externals_page_action(void)
         case 0xe:
             if (page_context == 5) {
                 LoadStringA(app_instance, 0x1aff, &title_buffer, 0xff);
-                _f.s3 = &title_buffer;
+                the_s3 = &title_buffer;
                 LoadStringA(app_instance, 0x2395, &text_buffer, 0xff);
-                _f.s4 = &text_buffer;
-                show_message(main_window, _f.s4, _f.s3, 0);
+                the_s4 = &text_buffer;
+                show_message(main_window, the_s4, the_s3, 0);
             }
             else if (page_context == 7) {
                 LoadStringA(app_instance, 0x1aff, &title_buffer, 0xff);
-                _f.s5 = &title_buffer;
+                the_s5 = &title_buffer;
                 LoadStringA(app_instance, 0x26ff, &text_buffer, 0xff);
-                _f.s6 = &text_buffer;
-                show_message(main_window, _f.s6, _f.s5, 0);
+                the_s6 = &text_buffer;
+                show_message(main_window, the_s6, the_s5, 0);
             }
             else {
                 if (mechanics_have_work((int)player_team, 0x32) == 1) {
@@ -186,17 +182,17 @@ void externals_page_action(void)
     }
     else if (player_team != page_choice_1) {
         LoadStringA(app_instance, 0x1a20, &title_buffer, 0xff);
-        _f.s7 = &title_buffer;
+        the_s7 = &title_buffer;
         LoadStringA(app_instance, 0x1a1f, &text_buffer, 0xff);
-        _f.s8 = &text_buffer;
-        show_message(main_window, _f.s8, _f.s7, 0);
+        the_s8 = &text_buffer;
+        show_message(main_window, the_s8, the_s7, 0);
         active_control = 9999;
     }
-    if (_f.valid == 0) {
+    if (the_valid == 0) {
         FUN_00450770();
     }
-    if (_f.result == 1) {
-        FUN_00453a20();
+    if (the_result == 1) {
+        load_external_part_pictures();
         show_page_busy(0);
     }
 }

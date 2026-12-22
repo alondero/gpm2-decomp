@@ -33,29 +33,25 @@ extern int show_page();
 extern int disable_control();
 extern int hide_and_fade();
 extern int FUN_004f8bf0();
-extern int FUN_0050ac70();
+extern int stop_waiting_cursor();
 extern int FUN_00526e60();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void show_tv_coverage_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_2c;
-        int label;
-        int race_driver;
-        int count;
-        int local_1c;
-        int count_2;
-        int team;
-        int local_10;
-        int x;
-        int picture;
-        int i;
-    } _f;
-#pragma pack(pop)
+    int other_team;
+    int race_driver_9;
+    int local_1;
+    int count_2;
+    int local_6;
+    int i;
+    int label_n;
+    int count_3;
+    int h;
+    int local_5;
+    int the_picture;
 
-    FUN_0050ac70();
+    stop_waiting_cursor();
     FUN_00526e60();
     control_pictures = page_button_pictures;
     load_file((int)DAT_0071c4b0, graphics_buffer, 0xa000);
@@ -72,51 +68,51 @@ void show_tv_coverage_page(void)
     add_control(-2, (int)DAT_0071c4e0, 0xaa, 0x1a6, 1, 0, 0, (DAT_00645fe0 == 0 ? 0 : 2) + 0xb, 0x8000);
     add_control(-3, (int)DAT_0071c4e4, 0x10e, 0x1a6, 1, 0, 0, DAT_00645fe0 == 0 ? 0xd : 0xb, 0x8000);
     LoadStringA(app_instance, 0x2684, (int)text_buffer, 0xff);
-    _f.label = (int)text_buffer;
-    add_control(-4, _f.label, 0x168, 0x1a4, 2, 1, 1, 0, 0);
+    label_n = (int)text_buffer;
+    add_control(-4, label_n, 0x168, 0x1a4, 2, 1, 1, 0, 0);
     add_control(-5, (int)DAT_0071c4e8, 0xaa, 0x16a, 1, 0, 0, (DAT_00645fe4 == 0 ? 0 : 2) + 0xb, 0x8000);
     disable_control(control_count - 1);
-    _f.local_1c = 0xd;
-    _f.count = 0;
-    _f.count_2 = 0;
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        if (teams[_f.team].control != 2) {
-            if (teams[_f.team].race_driver[0] >= 0) {
-                _f.count_2++;
+    local_5 = 0xd;
+    count_3 = 0;
+    count_2 = 0;
+    for (other_team = 0; other_team < 0xd; other_team++) {
+        if (teams[other_team].control != 2) {
+            if (teams[other_team].race_driver[0] >= 0) {
+                count_2++;
             }
-            if (teams[_f.team].race_driver[1] >= 0) {
-                _f.count_2++;
+            if (teams[other_team].race_driver[1] >= 0) {
+                count_2++;
             }
         }
     }
-    _f.count_2 = _f.local_1c & -2;
-    for (_f.team = 0; _f.local_1c * 2 > _f.team; _f.team++) {
-        if (teams[_f.team >> 1].control != 2) {
-            _f.race_driver = teams[_f.team >> 1].race_driver[_f.team & 1];
-            if (_f.race_driver >= 0) {
-                _f.local_10 = 0;
-                for (_f.i = 0; _f.i < 4; _f.i++) {
-                    _f.x = ((_f.count + 0) < _f.count_2 ? 0x14 : 0x14a) + _f.i * 0x14 + 0x82;
-                    if (_f.i == 3) {
-                        _f.x += 0xa;
-                        _f.picture = 0x63 - (_f.local_10 == 0 ? 2 : 0);
+    count_2 = local_5 & -2;
+    for (other_team = 0; local_5 * 2 > other_team; other_team++) {
+        if (teams[other_team >> 1].control != 2) {
+            race_driver_9 = teams[other_team >> 1].race_driver[other_team & 1];
+            if (race_driver_9 >= 0) {
+                local_1 = 0;
+                for (h = 0; h < 4; h++) {
+                    i = (count_3 < count_2 ? 0x14 : 0x14a) + h * 0x14 + 0x82;
+                    if (h == 3) {
+                        i += 0xa;
+                        the_picture = 0x63 - (local_1 == 0 ? 2 : 0);
                     }
                     else {
-                        _f.picture = 0xb;
-                        if ((1 << _f.i & *(unsigned char *)(DAT_0066e4e0 + _f.race_driver)) != 0) {
-                            _f.picture += 2;
-                            _f.local_10 = 1;
+                        the_picture = 0xb;
+                        if ((1 << h & *(unsigned char *)(DAT_0066e4e0 + race_driver_9)) != 0) {
+                            the_picture += 2;
+                            local_1 = 1;
                         }
                     }
-                    if ((_f.count + 0) >= _f.count_2) {
-                        _f.local_2c = (_f.count - _f.count_2) * 0x14;
+                    if (count_3 >= count_2) {
+                        local_6 = (count_3 - count_2) * 0x14;
                     }
                     else {
-                        _f.local_2c = _f.count * 0x14;
+                        local_6 = count_3 * 0x14;
                     }
-                    add_control((_f.race_driver << 8) + _f.i, (int)DAT_0071c4ec, _f.x, _f.local_2c + 0x57, 1, 0, 0, _f.picture, 0x8000);
+                    add_control((race_driver_9 << 8) + h, (int)DAT_0071c4ec, i, local_6 + 0x57, 1, 0, 0, the_picture, 0x8000);
                 }
-                _f.count++;
+                count_3++;
             }
         }
     }

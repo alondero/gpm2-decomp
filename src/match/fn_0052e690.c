@@ -9,7 +9,7 @@ extern int network_mode;
 extern unsigned char DAT_0064604f;
 extern short DAT_0066d3bc;
 extern unsigned char session_type;
-extern char DAT_0067d9d0[];
+extern char shown_cars[];
 extern short two_cars_view_on;
 extern short DAT_0067da2c;
 extern short DAT_0067da2e;
@@ -21,7 +21,7 @@ extern int FUN_0052e2d0();
 extern int send_race_action();
 extern int memcpy();
 
-void FUN_0052e690(int incident, int car, int other_car)
+void report_incident(int incident, int car, int other_car)
 {
     int i;
 
@@ -59,7 +59,7 @@ void FUN_0052e690(int incident, int car, int other_car)
                 DAT_0067da2c--;
             }
             for (i = DAT_0067da2c; i >= 0; i--) {
-                memcpy((int)(DAT_0067d9d0 + (i + 1) * 0xa + 0x5e), (int)(DAT_0067d9d0 + i * 0xa + 0x5e), 0xa);
+                memcpy((int)(shown_cars + (i + 1) * 0xa + 0x5e), (int)(shown_cars + i * 0xa + 0x5e), 0xa);
             }
             DAT_0067da2e = incident;
             DAT_0067da30 = car;

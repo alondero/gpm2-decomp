@@ -4,7 +4,7 @@
 extern char DAT_00646080[];
 extern short DAT_0067dbd4;
 int strcpy();
-void FUN_00512530();
+void show_race_message();
 
 void FUN_00512f50(char *text)
 {
@@ -15,5 +15,5 @@ void FUN_00512f50(char *text)
     }
     strcpy(DAT_00646080 + 0x54f, text);
     DAT_0067dbd4 = 9;
-    FUN_00512530(0, DAT_0067dbd4);
+    show_race_message(0, DAT_0067dbd4);
 }

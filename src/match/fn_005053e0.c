@@ -62,20 +62,16 @@ extern int strlen();
 
 int __stdcall FUN_005053e0(int handle, int message, int wparam, int lparam)
 {
-#pragma pack(push, 1)
-    struct {
-        int format;
-        int text;
-        int local_50;
-        int local_4c;
-        int local_48;
-        int dc;
-        int local_40;
-        int local_3c;
-        int local_38;
-        char text_2[52];
-    } _f;
-#pragma pack(pop)
+    int format_2;
+    int text_7;
+    int local_50;
+    int local_4c;
+    int local_2;
+    int dc_2;
+    int local_40;
+    int local_3c;
+    int local_1;
+    char text_2[52];
 
     switch ((unsigned int)message) {
     case 0x100:
@@ -92,8 +88,8 @@ int __stdcall FUN_005053e0(int handle, int message, int wparam, int lparam)
         }
         break;
     case 0x84:
-        _f.local_38 = DefWindowProcA(handle, message, wparam, lparam);
-        switch (_f.local_38) {
+        local_1 = DefWindowProcA(handle, message, wparam, lparam);
+        switch (local_1) {
         case 0xa:
         case 0xb:
         case 0xc:
@@ -110,9 +106,9 @@ int __stdcall FUN_005053e0(int handle, int message, int wparam, int lparam)
         DAT_00541e9c = BeginPaint(handle, (int)DAT_005422b0);
         DAT_005423a8 = CreateFontA(DAT_0071b9dc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, DAT_0071b9fc);
         DAT_0053eccc = SelectObject(DAT_00541e9c, DAT_005423a8);
-        GetTextExtentPoint32A(DAT_00541e9c, (int)DAT_0071ba48, 1, (int)&_f.local_40);
-        DAT_0053ecb8 = _f.local_40;
-        DAT_00542308 = _f.local_3c;
+        GetTextExtentPoint32A(DAT_00541e9c, (int)DAT_0071ba48, 1, (int)&local_40);
+        DAT_0053ecb8 = local_40;
+        DAT_00542308 = local_3c;
         *(int *)DAT_005423e8 = 0;
         DAT_005423ec = 0;
         DAT_005423f0 = 0x190;
@@ -125,8 +121,8 @@ int __stdcall FUN_005053e0(int handle, int message, int wparam, int lparam)
         DAT_0053e884 += DAT_00542308 * 3;
         DAT_0053e884 += DAT_00542404 - DAT_005423fc;
         if (DAT_00542308 == DAT_00542304) {
-            GetTextExtentPoint32A(DAT_00541e9c, (int)(DAT_0057b3d0 + 4), strlen((int)(DAT_0057b3d0 + 4)), (int)&_f.local_40);
-            DAT_0053ecc0 = _f.local_40;
+            GetTextExtentPoint32A(DAT_00541e9c, (int)(DAT_0057b3d0 + 4), strlen((int)(DAT_0057b3d0 + 4)), (int)&local_40);
+            DAT_0053ecc0 = local_40;
             *(int *)DAT_0053e878 = 0;
             DAT_0053e87c = 0;
             DAT_0053e880 = (DAT_0053ecb8 << 3) + DAT_0053ecc0 < 0x190 ? (DAT_0053ecb8 << 3) + DAT_0053ecc0 : 0x190;
@@ -161,25 +157,25 @@ int __stdcall FUN_005053e0(int handle, int message, int wparam, int lparam)
     case 1:
         centre_window(handle, main_window);
         LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        strcpy((int)_f.text_2, _f.text);
-        DAT_00541e80 = CreateWindowExA(0, "button", (int)_f.text_2, 0x40000001, 0, 0, 0x4b, 0x14, handle, 0, GetWindowLongA(main_window, -6), 0);
+        text_7 = (int)text_buffer;
+        strcpy((int)text_2, text_7);
+        DAT_00541e80 = CreateWindowExA(0, "button", (int)text_2, 0x40000001, 0, 0, 0x4b, 0x14, handle, 0, GetWindowLongA(main_window, -6), 0);
         GetWindowRect(DAT_00541e80, (int)DAT_005423f8);
         DAT_00541e98 = DAT_00542400 - *(int *)DAT_005423f8;
         return 0;
     case 5:
         if (wparam == 0 || wparam == 2) {
-            _f.dc = GetDC(handle);
-            GetTextMetricsA(_f.dc, (int)DAT_005423b0);
-            _f.local_48 = lparam & 0xffff;
-            _f.local_4c = (unsigned int)lparam >> 0x10 & 0xffff;
+            dc_2 = GetDC(handle);
+            GetTextMetricsA(dc_2, (int)DAT_005423b0);
+            local_2 = lparam & 0xffff;
+            local_4c = (unsigned int)lparam >> 0x10 & 0xffff;
             LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-            _f.format = (int)text_buffer;
-            sprintf((int)_f.text_2, _f.format);
-            GetTextExtentPoint32A(_f.dc, (int)_f.text_2, strlen((int)_f.text_2), (int)&_f.local_40);
-            _f.local_50 = _f.local_40 * 2 + 0x14;
-            SetWindowPos(DAT_00541e80, 0, (_f.local_48 - DAT_00541e98) / 2, _f.local_4c - (*(int *)DAT_005423b0 + 0xf), _f.local_50 + 0xa, *(int *)DAT_005423b0 + 0xa, 4);
-            ReleaseDC(handle, _f.dc);
+            format_2 = (int)text_buffer;
+            sprintf((int)text_2, format_2);
+            GetTextExtentPoint32A(dc_2, (int)text_2, strlen((int)text_2), (int)&local_40);
+            local_50 = local_40 * 2 + 0x14;
+            SetWindowPos(DAT_00541e80, 0, (local_2 - DAT_00541e98) / 2, local_4c - (*(int *)DAT_005423b0 + 0xf), local_50 + 0xa, *(int *)DAT_005423b0 + 0xa, 4);
+            ReleaseDC(handle, dc_2);
             return 0;
         }
         break;

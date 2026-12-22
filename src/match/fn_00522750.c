@@ -6,16 +6,16 @@
 extern int unused_0;
 extern int unused_1;
 struct block_12 { char bytes[12]; };
-extern int FUN_004c3230();
-extern int FUN_00522490();
-extern int FUN_005226a0();
+extern int time_is_faster();
+extern int last_split_passed();
+extern int split_time();
 extern int memcpy();
 
 int FUN_00522750(int param_1, int car, int other_car)
 {
 #pragma pack(push, 1)
     struct {
-        int local_1c;
+        int split;
         short buffer_2;
         short local_16;
         short local_14;
@@ -25,30 +25,30 @@ int FUN_00522750(int param_1, int car, int other_car)
         char local_d;
         int local_c;
         int buffer;
-        int local_4;
+        int split_2;
     } _f;
 #pragma pack(pop)
 
-    _f.local_1c = FUN_00522490(car);
+    _f.split = last_split_passed(car);
     if (other_car == car) {
-        _f.buffer = FUN_005226a0(car, _f.local_1c);
+        _f.buffer = split_time(car, _f.split);
         memcpy((int)&_f.buffer_2, _f.buffer, 0xc);
         _f.buffer_2 = 0;
         _f.local_d = 1;
     }
     else {
-        _f.local_4 = FUN_00522490(other_car);
-        if (_f.local_1c == -1 || (_f.local_4 < _f.local_1c && cars[car].lap == cars[other_car].lap) || (_f.local_4 > _f.local_1c && cars[car].lap - 1 == cars[other_car].lap) || cars[car].lap - 1 > cars[other_car].lap) {
+        _f.split_2 = last_split_passed(other_car);
+        if (_f.split == -1 || (_f.split_2 < _f.split && cars[car].lap == cars[other_car].lap) || (_f.split_2 > _f.split && cars[car].lap - 1 == cars[other_car].lap) || cars[car].lap - 1 > cars[other_car].lap) {
             _f.buffer_2 = 0xffff;
         }
         else {
-            _f.buffer = FUN_005226a0(car, _f.local_1c);
-            _f.local_c = FUN_005226a0(other_car, _f.local_1c);
+            _f.buffer = split_time(car, _f.split);
+            _f.local_c = split_time(other_car, _f.split);
             if (*(short *)(_f.local_c) == -1 || (*(short *)(_f.local_c) + 0) != *(short *)(_f.buffer)) {
                 _f.buffer_2 = 0xffff;
             }
             else {
-                if (FUN_004c3230(*(short *)(_f.buffer + 2), *(short *)(_f.buffer + 4), *(short *)(_f.buffer + 6), *(short *)(_f.buffer + 8), *(short *)(_f.local_c + 2), *(short *)(_f.local_c + 4), *(short *)(_f.local_c + 6), *(short *)(_f.local_c + 8)) != 0) {
+                if (time_is_faster(*(short *)(_f.buffer + 2), *(short *)(_f.buffer + 4), *(short *)(_f.buffer + 6), *(short *)(_f.buffer + 8), *(short *)(_f.local_c + 2), *(short *)(_f.local_c + 4), *(short *)(_f.local_c + 6), *(short *)(_f.local_c + 8)) != 0) {
                     _f.local_d = 1;
                     _f.local_16 = *(short *)(_f.local_c + 2) - *(short *)(_f.buffer + 2);
                     _f.local_14 = *(short *)(_f.local_c + 4) - *(short *)(_f.buffer + 4);

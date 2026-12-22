@@ -56,16 +56,12 @@ int set_window_title(int mode);
 
 void show_scrutineering_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int loop;
-        int packet[7];
-        int third;
-        int second;
-        int first;
-        int tail[4];
-    } f;
-#pragma pack(pop)
+    int loop_j;
+    int the_packet[7];
+    int third_2;
+    int this_second;
+    int the_first;
+    int tail_2[4];
 
     close_windows();
     set_window_title(0);
@@ -86,37 +82,37 @@ void show_scrutineering_page(void)
         DAT_0071c800 = 1;
     }
     show_page_busy(0);
-    f.first = (int)race_finishers[0].car;
-    f.second = (int)race_finishers[1].car;
-    f.third = (int)race_finishers[2].car;
+    the_first = (int)race_finishers[0].car;
+    this_second = (int)race_finishers[1].car;
+    third_2 = (int)race_finishers[2].car;
     if ((network_mode != 0) && (network_player == 0)) {
-        f.packet[0] = 0x4e;
-        f.packet[1] = 0;
-        f.packet[2] = 2;
-        f.packet[3] = 0;
-        f.packet[4] = 0;
-        f.packet[5] = 0;
-        f.packet[6] = 0;
-        for (f.loop = 0; f.loop < (network_players + 0); f.loop = f.loop + 1) {
-            if (cars[f.first].team == f.loop) {
-                f.packet[2] = 2;
+        the_packet[0] = 0x4e;
+        the_packet[1] = 0;
+        the_packet[2] = 2;
+        the_packet[3] = 0;
+        the_packet[4] = 0;
+        the_packet[5] = 0;
+        the_packet[6] = 0;
+        for (loop_j = 0; loop_j < network_players; loop_j = loop_j + 1) {
+            if (cars[the_first].team == loop_j) {
+                the_packet[2] = 2;
             }
-            else if ((cars[f.second].team == f.loop) ||
-                (cars[f.third].team == f.loop)) {
-                f.packet[2] = 3;
+            else if ((cars[this_second].team == loop_j) ||
+                (cars[third_2].team == loop_j)) {
+                the_packet[2] = 3;
             }
             else {
-                f.packet[2] = 5;
+                the_packet[2] = 5;
             }
         }
-        send_packet(0x52, 0, f.loop, 0, f.packet, 0x1c);
+        send_packet(0x52, 0, loop_j, 0, the_packet, 0x1c);
     }
     else {
-        if (teams[cars[f.first].team].control == 1) {
+        if (teams[cars[the_first].team].control == 1) {
             play_commentary(0x4e, 0, 2, 0, 0, 0, 0);
         }
-        else if ((teams[cars[f.second].team].control == 1)
-            || (teams[cars[f.third].team].control ==
+        else if ((teams[cars[this_second].team].control == 1)
+            || (teams[cars[third_2].team].control ==
             1)) {
             play_commentary(0x4e, 0, 3, 0, 0, 0, 0);
         }
@@ -131,11 +127,11 @@ void show_scrutineering_page(void)
     start_page_timer((void *)FUN_004a8000, 5);
     if (network_mode != 0) {
         if (network_player == 0) {
-            f.tail[0] = 3;
-            f.tail[1] = (int)race_finishers[0].car;
-            f.tail[2] = (int)race_finishers[1].car;
-            f.tail[3] = (int)race_finishers[2].car;
-            send_packet(0x1d, 0, 0xfe, 0, f.tail, 0x10);
+            tail_2[0] = 3;
+            tail_2[1] = (int)race_finishers[0].car;
+            tail_2[2] = (int)race_finishers[1].car;
+            tail_2[3] = (int)race_finishers[2].car;
+            send_packet(0x1d, 0, 0xfe, 0, tail_2, 0x10);
             FUN_0050ada0();
             active_control = 1;
             FUN_004076e0((void *)scrutineering_page_action, 5000);

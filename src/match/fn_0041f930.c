@@ -17,12 +17,8 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_0041f930(int param_1)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-    } _f;
-#pragma pack(pop)
+    int the_title;
+    int the_text;
 
     if (param_1 != 0) {
         if (staff_kind == 8) {
@@ -37,9 +33,9 @@ void FUN_0041f930(int param_1)
     else {
         show_area(0, 0, 0x280, 0x1cc);
         LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-        _f.title = (int)title_buffer;
+        the_title = (int)title_buffer;
         LoadStringA(app_instance, 0x3aa3, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        show_message(main_window, _f.text, _f.title, 0);
+        the_text = (int)text_buffer;
+        show_message(main_window, the_text, the_title, 0);
     }
 }

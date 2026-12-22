@@ -7,7 +7,7 @@
 extern int unused_0;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
-extern unsigned char DAT_006dfb10;
+extern unsigned char panel_pictures;
 extern int glyph_x;
 extern int glyph_y;
 extern int app_instance;
@@ -30,15 +30,15 @@ void FUN_00446ac0(int x, int y, int param_3, int param_4, int param_5, int param
     else {
         _DAT_006dfb08 = 9;
     }
-    draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &DAT_006dfb10);
+    draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     (&_DAT_006dfb08)[0] = _DAT_006dfb08 + 1;
     for (i = 0; i < param_3; i = i + 1) {
         glyph_x = glyph_x + 0x20;
-        draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &DAT_006dfb10);
+        draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     }
     _DAT_006dfb08 = _DAT_006dfb08 + 1;
     glyph_x = glyph_x + 0x20;
-    draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &DAT_006dfb10);
+    draw_shadowed_picture(_DAT_006dfb08, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
     LoadStringA(app_instance, param_6 + param_5, &text_buffer, 0xff);
     the_text = (int)&text_buffer;

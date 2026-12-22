@@ -37,25 +37,21 @@ extern int sprintf();
 
 void choose_circuit_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int text_2;
-        int title_2;
-        int title_3;
-        int format;
-        int amount;
-        int local_d4;
-        int local_d0;
-        int local_cc;
-        char text_3[200];
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int the_text;
+    int format_6;
+    int this_title;
+    int the_title;
+    int text;
+    int local_9;
+    int this_amount;
+    int title_3;
+    int local_12;
+    char text_9[200];
 
-    _f.local_cc = DAT_006973d8;
-    _f.local_d0 = _f.local_cc % 5 * 0x51 + 0x21;
-    _f.local_d4 = (_f.local_cc / 5 & 3) * 0x64 + 0x32;
+    local_12 = DAT_006973d8;
+    local_8 = local_12 % 5 * 0x51 + 0x21;
+    local_9 = (local_12 / 5 & 3) * 0x64 + 0x32;
     switch (active_control) {
         return;
     case 1:
@@ -64,24 +60,24 @@ void choose_circuit_page_action(void)
             teams[page_choice_1].home_country = DAT_006973d9;
         }
         else {
-            _f.amount = FUN_00443160(player_team, DAT_006973d8);
-            if ((unsigned int)teams[player_team].cash >= _f.amount) {
+            this_amount = FUN_00443160(player_team, DAT_006973d8);
+            if ((unsigned int)teams[player_team].cash >= this_amount) {
                 LoadStringA(app_instance, 0x1da6, (int)text_buffer, 0xff);
-                _f.format = (int)text_buffer;
-                sprintf((int)_f.text_3, _f.format, (int)(tracks[DAT_006973d8].name), money_text(_f.amount), money_text_2(0x7d0));
+                format_6 = (int)text_buffer;
+                sprintf((int)text_9, format_6, (int)(tracks[DAT_006973d8].name), money_text(this_amount), money_text_2(0x7d0));
                 LoadStringA(app_instance, 0x1d9c, (int)title_buffer, 0xff);
-                _f.title_3 = (int)title_buffer;
-                if (show_message(main_window, (int)_f.text_3, _f.title_3, 4) == 6) {
+                title_3 = (int)title_buffer;
+                if (show_message(main_window, (int)text_9, title_3, 4) == 6) {
                     book_payment(player_team, 0x15, FUN_00443160(player_team, DAT_006973d8));
                     FUN_00518d50(1, DAT_006973d8);
                 }
             }
             else {
                 LoadStringA(app_instance, 0x21ea, (int)title_buffer, 0xff);
-                _f.title_2 = (int)title_buffer;
+                the_title = (int)title_buffer;
                 LoadStringA(app_instance, 0x21e9, (int)text_buffer, 0xff);
-                _f.text_2 = (int)text_buffer;
-                show_message(main_window, _f.text_2, _f.title_2, 0);
+                text = (int)text_buffer;
+                show_message(main_window, text, the_title, 0);
                 FUN_00518d50(0, 0);
             }
             return;
@@ -110,17 +106,17 @@ void choose_circuit_page_action(void)
     default:
         if (page_context == 7 && FUN_00442a60(player_team, active_control - 3) == 0) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
+            this_title = (int)title_buffer;
             LoadStringA(app_instance, 0x3b33, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_message(main_window, _f.text, _f.title, 0);
+            the_text = (int)text_buffer;
+            show_message(main_window, the_text, this_title, 0);
             return;
         }
-        restore_area(_f.local_d0 - 4, _f.local_d4 - 4, 0x48, 0x48);
+        restore_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
         DAT_006973d8 = active_control - 3;
         DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
         FUN_004428c0(1);
-        show_area(_f.local_d0 - 4, _f.local_d4 - 4, 0x48, 0x48);
+        show_area(local_8 - 4, local_9 - 4, 0x48, 0x48);
         return;
     case 0:
         ;

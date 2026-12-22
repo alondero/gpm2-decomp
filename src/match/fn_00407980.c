@@ -5,17 +5,17 @@
 #include <windows.h>
 
 extern unsigned int main_window;
-extern unsigned int DAT_00715068;
-extern unsigned int DAT_0071506c;
+extern unsigned int timer_periods;
+extern unsigned int timer_is_held;
 extern unsigned int _DAT_00715060;
-int FUN_00407840(int slot);
+int restart_timer(int slot);
 
 void FUN_00407980(void)
 {
-    DAT_0071506c = 0;
+    timer_is_held = 0;
     KillTimer(main_window, 1);
-    if (DAT_00715068 != 0) {
-        FUN_00407840(0);
+    if (timer_periods != 0) {
+        restart_timer(0);
     }
     else {
         _DAT_00715060 = 0;

@@ -18,33 +18,31 @@ int atol();
 
 void FUN_0041d970(int control, int param_2)
 {
-    struct {
-        int left;
-        int baseline;
-        long value;
-        int width;
-    } frame;
+    int width_9;
+    long value_2;
+    int the_baseline;
+    int this_left;
 
-    frame.left = control * 4 + 0x14;
-    frame.baseline = page_controls[control].left;
-    frame.value = atol(&page_text + control * 0x32);
-    frame.width = (5 - control) * 6;
+    this_left = control * 4 + 0x14;
+    the_baseline = page_controls[control].left;
+    value_2 = atol(&page_text + control * 0x32);
+    width_9 = (5 - control) * 6;
     switch(staff_kind) {
     case 4:
-        frame.value = *(long *)(&DAT_006b3d56 + (5 - control) * 4 + page_subject * 0x4c);
+        value_2 = *(long *)(&DAT_006b3d56 + (5 - control) * 4 + page_subject * 0x4c);
         break;
     case 5:
-        frame.value = *(long *)(&DAT_006ac506 + (5 - control) * 4 + page_subject * 0x4c);
+        value_2 = *(long *)(&DAT_006ac506 + (5 - control) * 4 + page_subject * 0x4c);
         break;
     case 6:
-        frame.value = *(long *)(&DAT_006ad176 + (5 - control) * 4 + page_subject * 0x4c);
+        value_2 = *(long *)(&DAT_006ad176 + (5 - control) * 4 + page_subject * 0x4c);
         break;
     case 7:
-        frame.value = *(long *)(&DAT_0069d268 + (5 - control) * 4 + page_subject * 0x4e);
+        value_2 = *(long *)(&DAT_0069d268 + (5 - control) * 4 + page_subject * 0x4e);
         break;
     }
     text_colour = 0xb;
-    FUN_004a6230(&DAT_00715df8, frame.value, page_controls[control].right,
+    FUN_004a6230(&DAT_00715df8, value_2, page_controls[control].right,
         page_controls[control].top + 2, 0);
     if ((param_2 & 2) != 0) {
         refresh_area(page_controls[control].left,

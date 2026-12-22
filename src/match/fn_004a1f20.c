@@ -7,26 +7,22 @@ extern short focus_car;
 
 int team_car(int seat, int team)
 {
-#pragma pack(push, 1)
-    struct {
-        int car;
-        int other_car;
-    } _f;
-#pragma pack(pop)
+    int this_car;
+    int this_other_car;
 
-    _f.other_car = focus_car;
-    _f.car = 0;
-    _f.car = team * 3 + seat;
-    if (cars[_f.car].state == 0x8e || cars[_f.car].status >= 8) {
+    this_other_car = focus_car;
+    this_car = 0;
+    this_car = team * 3 + seat;
+    if (cars[this_car].state == 0x8e || cars[this_car].status >= 8) {
         return focus_car;
     }
     else {
-        return _f.car;
+        return this_car;
     }
-    for (; _f.car < 0x27; _f.car++) {
-        if (cars[_f.car].team == team && cars[_f.car].seat == seat && cars[_f.car].state != 0x8e) {
-            return _f.car;
+    for (; this_car < 0x27; this_car++) {
+        if (cars[this_car].team == team && cars[this_car].seat == seat && cars[this_car].state != 0x8e) {
+            return this_car;
         }
     }
-    return _f.other_car;
+    return this_other_car;
 }

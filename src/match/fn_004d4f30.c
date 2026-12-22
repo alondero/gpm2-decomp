@@ -11,21 +11,19 @@ int atoi();
 
 void FUN_004d4f30(void)
 {
-    struct {
-        unsigned int entered;
-        int height;
-        int width;
-    } s;
+    int the_width;
+    unsigned int entered_4;
+    int this_height;
 
-    s.width = atoi(&page_text + 0x64);
-    s.height = atoi(&page_text + 0x96);
-    s.entered = atoi(&page_text + 0xc8);
-    fill_area(400, 0xfa, s.width, s.height, 0xe);
-    draw_picture(DAT_00719a18, 400, 0xfa, s.width, s.height, DAT_00719a14);
-    show_area(400, 0xfa, s.width, s.height);
+    the_width = atoi(&page_text + 0x64);
+    this_height = atoi(&page_text + 0x96);
+    entered_4 = atoi(&page_text + 0xc8);
+    fill_area(400, 0xfa, the_width, this_height, 0xe);
+    draw_picture(DAT_00719a18, 400, 0xfa, the_width, this_height, DAT_00719a14);
+    show_area(400, 0xfa, the_width, this_height);
     DAT_00719a18++;
 
-    if (s.entered <= DAT_00719a18) {
+    if (entered_4 <= DAT_00719a18) {
         DAT_00719a18 = 0;
     }
 }

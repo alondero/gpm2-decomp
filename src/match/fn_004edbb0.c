@@ -9,7 +9,7 @@
 #undef strcpy
 
 extern unsigned int DAT_005b03e4;
-extern unsigned char DAT_00715008;
+extern unsigned char media_folder;
 int stop_movie(int run_callback);
 unsigned int FUN_004ee790(LPCSTR name);
 unsigned int FUN_004ee7d0(LPVOID param_1, int param_2);
@@ -23,7 +23,7 @@ int FUN_004edbb0(int param_1, char *text)
 
     result = FUN_004ee790(text);
     if (result < 0) {
-        strcpy(the_text, &DAT_00715008);
+        strcpy(the_text, &media_folder);
         strcat(the_text, text);
         text = the_text;
         result = FUN_004ee790(text);

@@ -6,7 +6,7 @@
 
 extern int page_choice_1[1];
 extern char team_names;
-extern int DAT_006b7430;
+extern int sponsor_order;
 extern int panel_y;
 extern int panel_x;
 extern short _DAT_00716256;
@@ -17,33 +17,31 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void FUN_0043c0e0(int param_1, int redraw)
 {
-    struct {
-        int row;
-        int color;
-        unsigned char table[8];
-    } local_10;
+    int color_3;
+    unsigned char the_table[8];
+    int the_row;
 
-    local_10.table[0] = 2;
-    local_10.table[1] = 5;
-    local_10.table[2] = 7;
-    local_10.table[3] = 10;
-    local_10.table[4] = 0xc;
+    the_table[0] = 2;
+    the_table[1] = 5;
+    the_table[2] = 7;
+    the_table[3] = 10;
+    the_table[4] = 0xc;
     if (redraw != 0) {
         shade_area(panel_x + 0x16, param_1 * 0x11 - -0x1e + panel_y, 0x42, 0x10, 0x700);
     }
-    local_10.row = (&DAT_006b7430)[param_1];
-    if (((int)(unsigned int)local_10.table[_DAT_00716256] >= param_1) &&
-        (param_1 >= (int)(local_10.table[_DAT_00716256] - 2))) {
-        local_10.color = 100;
+    the_row = (&sponsor_order)[param_1];
+    if (((int)(unsigned int)the_table[_DAT_00716256] >= param_1) &&
+        (param_1 >= (int)(the_table[_DAT_00716256] - 2))) {
+        color_3 = 100;
     }
     else {
-        local_10.color = 0xb;
+        color_3 = 0xb;
     }
-    if (local_10.row == page_choice_1[0] + 0) {
-        local_10.color = 0xdc;
+    if (the_row == page_choice_1[0] + 0) {
+        color_3 = 0xdc;
     }
-    draw_panel_text(&team_names + (unsigned int)teams[local_10.row].name * 0x14,
-        0x16, param_1 * 0x11 + 0x1e, 0, local_10.color);
+    draw_panel_text(&team_names + (unsigned int)teams[the_row].name * 0x14,
+        0x16, param_1 * 0x11 + 0x1e, 0, color_3);
     draw_line(panel_controls[2].left, param_1 * 0x11 + panel_y + 0x2c, panel_controls[2].right,
         param_1 * 0x11 + panel_y + 0x2c, 0xe);
     if (redraw != 0) {

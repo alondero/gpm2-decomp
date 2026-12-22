@@ -4,7 +4,7 @@
 #include "mail.h"
 
 extern unsigned char mail_count;
-int FUN_004de6b0(int team);
+int remove_deleted_mail(int team);
 int abs();
 
 void FUN_004d8450(unsigned int team, int param_2)
@@ -16,5 +16,5 @@ void FUN_004d8450(unsigned int team, int param_2)
             mail[team][message].kind = -abs((int)mail[team][message].kind);
         }
     }
-    FUN_004de6b0(team);
+    remove_deleted_mail(team);
 }

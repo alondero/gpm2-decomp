@@ -1,58 +1,52 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00520490.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "car.h"
 
 extern unsigned int DAT_00638ba8;
 
-void FUN_00520490(unsigned int param_1, int car)
+void FUN_00520490(unsigned int faster, int car)
 {
-#pragma pack(push, 1)
-    struct {
-        int bVar1;
-        int sample;
-        int aiStack_7c [5];
-        int aiStack_68 [5];
-        int aiStack_54 [5];
-        int aiStack_40 [5];
-        int aiStack_2c [5];
-        int aiStack_18 [5];
-    } _f;
-#pragma pack(pop)
+    int this_aiStack_2c[5];
+    int aiStack_18[5];
+    int aiStack_68[5];
+    int this_aiStack_7c[5];
+    int aiStack_5[5];
+    int aiStack_40[5];
+    int local_1;
+    int this_sample;
 
-    for (_f.sample = 0; _f.sample < 5; _f.sample = _f.sample + 1) {
-        _f.aiStack_7c[_f.sample] = 0;
-        _f.aiStack_68[_f.sample] = 0;
-        _f.aiStack_54[_f.sample] = 0;
-        _f.aiStack_40[_f.sample] = 0;
-        _f.aiStack_2c[_f.sample] = 0;
-        _f.aiStack_18[_f.sample] = 0;
+    for (this_sample = 0; this_sample < 5; this_sample = this_sample + 1) {
+        this_aiStack_7c[this_sample] = 0;
+        aiStack_68[this_sample] = 0;
+        aiStack_5[this_sample] = 0;
+        aiStack_40[this_sample] = 0;
+        this_aiStack_2c[this_sample] = 0;
+        aiStack_18[this_sample] = 0;
     }
-    for (_f.sample = 0; _f.sample < 0x118; _f.sample = _f.sample + 1) {
-        if ((0 < cars[car].best_speed[_f.sample]) &&
-            (0 < cars[car].lap_speed[_f.sample])) {
-            _f.bVar1 = cars[car].best_zone[_f.sample];
-            _f.aiStack_7c[_f.bVar1] =
-                _f.aiStack_7c[_f.bVar1] + (int)*(unsigned char *)((char *)(car * 0x606 + DAT_00638ba8 + 0x19a) + _f.sample);
-            _f.aiStack_54[_f.bVar1] = _f.aiStack_54[_f.bVar1] + 1;
-            _f.bVar1 = cars[car].lap_zone[_f.sample];
-            _f.aiStack_68[_f.bVar1] =
-                _f.aiStack_68[_f.bVar1] + (int)*(unsigned char *)((char *)(car * 0x606 + DAT_00638ba8 + 0x82) + _f.sample);
-            _f.aiStack_40[_f.bVar1] = _f.aiStack_40[_f.bVar1] + 1;
+    for (this_sample = 0; this_sample < 0x118; this_sample = this_sample + 1) {
+        if ((0 < cars[car].best_speed[this_sample]) &&
+            (0 < cars[car].lap_speed[this_sample])) {
+            local_1 = cars[car].best_zone[this_sample];
+            this_aiStack_7c[local_1] =
+                this_aiStack_7c[local_1] + (int)*(unsigned char *)((char *)(car * 0x606 + DAT_00638ba8 + 0x19a) + this_sample);
+            aiStack_5[local_1] = aiStack_5[local_1] + 1;
+            local_1 = cars[car].lap_zone[this_sample];
+            aiStack_68[local_1] =
+                aiStack_68[local_1] + (int)*(unsigned char *)((char *)(car * 0x606 + DAT_00638ba8 + 0x82) + this_sample);
+            aiStack_40[local_1] = aiStack_40[local_1] + 1;
         }
     }
-    for (_f.sample = 0; _f.sample < 5; _f.sample = _f.sample + 1) {
-        if (0 < _f.aiStack_54[_f.sample]) {
-            _f.aiStack_2c[_f.sample] = _f.aiStack_7c[_f.sample] / _f.aiStack_54[_f.sample];
+    for (this_sample = 0; this_sample < 5; this_sample = this_sample + 1) {
+        if (0 < aiStack_5[this_sample]) {
+            this_aiStack_2c[this_sample] = this_aiStack_7c[this_sample] / aiStack_5[this_sample];
         }
-        if (0 < _f.aiStack_40[_f.sample]) {
-            _f.aiStack_18[_f.sample] = _f.aiStack_68[_f.sample] / _f.aiStack_40[_f.sample];
+        if (0 < aiStack_40[this_sample]) {
+            aiStack_18[this_sample] = aiStack_68[this_sample] / aiStack_40[this_sample];
         }
     }
-    for (_f.sample = 0x109; _f.sample < 0x10e; _f.sample = _f.sample + 1) {
-        cars[car].lap_zone[_f.sample] = _f.aiStack_18[_f.sample - 0x109];
-        cars[car].best_zone[_f.sample] = _f.aiStack_2c[_f.sample - 0x109];
+    for (this_sample = 0x109; this_sample < 0x10e; this_sample = this_sample + 1) {
+        cars[car].lap_zone[this_sample] = aiStack_18[this_sample - 0x109];
+        cars[car].best_zone[this_sample] = this_aiStack_2c[this_sample - 0x109];
     }
 }

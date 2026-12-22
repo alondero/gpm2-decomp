@@ -1,6 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004fceb0.
 
+#include "popup.h"
+#include "transport.h"
+#include "network.h"
+#include "sponsor.h"
 #include "result.h"
 #include "window.h"
 #include "car.h"
@@ -8,6 +12,11 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -46,7 +55,7 @@ extern char draw_two_cars_page[];
 extern char DAT_0054e124;
 extern char DAT_0054e125;
 extern char DAT_0054e126;
-extern char DAT_0054e6c0[];
+extern char link_choice[];
 extern char DAT_0054e6f4;
 extern int DAT_0055d418;
 extern char DAT_0055dc20[];
@@ -55,8 +64,6 @@ extern int link_window;
 extern int network_player;
 extern int network_players;
 extern int network_mode;
-extern char link_players[];
-extern char DAT_00589f02[];
 extern unsigned char DAT_00589fa2;
 extern int race_list_owner;
 extern unsigned char DAT_00589fac;
@@ -64,7 +71,6 @@ extern int DAT_00589fc0;
 extern int DAT_00589fd0;
 extern int DAT_00589fd4;
 extern unsigned char DAT_00589fd8;
-extern int DAT_0058abe0;
 extern int DAT_005ca004;
 extern int DAT_005ca00c;
 extern int DAT_005ca098;
@@ -78,18 +84,10 @@ extern unsigned char DAT_00645fd0;
 extern char DAT_00646057[];
 extern char DAT_00646670[];
 extern char car_incident[];
-extern char DAT_00651250[];
-extern char DAT_00651252[];
-extern char DAT_00651254[];
-extern char DAT_00651258[];
-extern char DAT_0065125a[];
-extern char DAT_0065125c[];
-extern char DAT_006514e0[];
 extern char DAT_00662c80[];
 extern char DAT_0066d1b4[];
-extern short DAT_0066d252;
-extern char DAT_0066d270[];
-extern int DAT_0066d3a8;
+extern short laps_to_run;
+extern int car_out_count;
 extern short race_view_on;
 extern unsigned char session_type;
 extern char DAT_0066dea0[];
@@ -107,55 +105,12 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
 extern char DAT_0069cba4;
-extern short DAT_0069cbb0;
-extern short DAT_0069cbca;
-extern short DAT_0069cbe4;
-extern char DAT_0069cf30[];
+extern char fastest_pit_times[];
 extern char team_names[];
-extern char DAT_0069eb30[];
-extern char DAT_0069eb35[];
-extern char DAT_0069eb37[];
-extern char DAT_0069eb38[];
-extern char DAT_0069eb3c[];
-extern char DAT_0069eb3e[];
-extern char DAT_0069eb3f[];
-extern char DAT_0069eb44[];
-extern char DAT_0069eb48[];
-extern char DAT_0069eb4a[];
-extern char DAT_0069eb4b[];
-extern char DAT_0069eb50[];
-extern char DAT_0069eb51[];
-extern char DAT_0069eb52[];
-extern char DAT_0069eb66[];
-extern char DAT_0069eb68[];
-extern char DAT_0069eb6a[];
-extern char DAT_0069eb6c[];
-extern char DAT_0069f050[];
-extern char DAT_0069f16c[];
-extern char DAT_0069f4ec[];
-extern char DAT_0069f621[];
-extern char DAT_0069f622[];
-extern char DAT_0069f623[];
-extern char DAT_0069f970[];
-extern char DAT_0069f971[];
 extern char DAT_0069f978[];
-extern char DAT_0069f98a[];
 extern char season_number;
-extern char DAT_006adb20[];
-extern char DAT_006adb21[];
-extern char DAT_006adb22[];
 extern char DAT_006adb2b[];
-extern char DAT_006b2e30[];
 extern char stages_to_play;
-extern char DAT_006b4780[];
-extern char DAT_006b4796[];
-extern char DAT_006b4798[];
-extern char DAT_006b479a[];
-extern char DAT_006b479c[];
-extern char DAT_006b47aa[];
-extern char DAT_006b47ae[];
-extern char DAT_006b47fa[];
-extern char DAT_006b4808[];
 extern int panel_draw;
 extern char text_buffer[];
 extern char player_team[];
@@ -194,8 +149,8 @@ extern int show_message(int, int, int, short);
 extern int show_page();
 extern int enable_control();
 extern int FUN_00450a70();
-extern int FUN_00453a20();
-extern int FUN_00453b20();
+extern int load_external_part_pictures();
+extern int load_internal_part_pictures();
 extern int show_pick_internal_part_panel();
 extern int fitted_part();
 extern int show_part_shelf_panel();
@@ -242,7 +197,7 @@ extern int pop_window();
 extern int FUN_00502130();
 extern int FUN_005022e0();
 extern int FUN_00504ca0();
-extern int FUN_00504cf0();
+extern int leave_network_game();
 extern int send_file();
 extern int send_packet();
 extern int notice_is_open();
@@ -257,8 +212,8 @@ extern int no_action();
 extern int set_cursor();
 extern int FUN_00509f70();
 extern int FUN_0050a340();
-extern int FUN_0050ab10();
-extern int FUN_0050ab30();
+extern int hold_input();
+extern int release_input();
 extern int FUN_0050abc0();
 extern int FUN_0050ad70();
 extern int FUN_0050add0();
@@ -267,12 +222,12 @@ extern int show_start_lights_page();
 extern int FUN_0050be40();
 extern int FUN_0050bf20();
 extern int FUN_00512f50();
-extern int FUN_005131c0();
+extern int show_pit_stops();
 extern int show_tv_report_panel();
 extern int show_race_list_page();
 extern int race_list_page_action();
 extern int live_results_page_action();
-extern int FUN_00523150();
+extern int add_system_menu();
 extern int FUN_005272f0();
 extern int show_two_cars_page();
 extern int FUN_0052f410();
@@ -284,7 +239,7 @@ extern int FUN_005315d0();
 extern int FUN_00531c30();
 extern int FUN_00532910();
 extern int FUN_00532e50();
-extern int FUN_00533b50();
+extern int send_link_lobby_packet();
 extern int set_window_title();
 __declspec(dllimport) int __stdcall DestroyWindow(int);
 __declspec(dllimport) int __stdcall KillTimer(int, int);
@@ -416,7 +371,7 @@ void FUN_004fceb0(int param_1, int name)
             if (DAT_0054e6f4 != 0) {
                 *(struct block_18 *)_f.local_1f0 = *(struct block_18 *)(param_1);
                 _f.local_1ee = *(unsigned char *)(_f.data_2 + 1);
-                sprintf((int)_f.other_name, "%s%s", (int)(DAT_0054e6c0 + 0x34), _f.data_2 + 2);
+                sprintf((int)_f.other_name, "%s%s", (int)(link_choice + 0x34), _f.data_2 + 2);
                 _f.local_1dc = 0x80;
                 FUN_004fceb0((int)_f.local_1f0, (int)_f.other_name);
                 if (DAT_00695f00 != (int)draw_transport_page) {
@@ -450,7 +405,7 @@ void FUN_004fceb0(int param_1, int name)
                     no_action("SM_MSG_LOAD_NET_FILE->NET_LOAD_START:get file");
                     save_or_load(0x400, (int)_f.other_name);
                     *(short *)player_team = network_player;
-                    strcpy((int)(link_players + *(short *)player_team * 0x22 + 4), (int)(team_names + teams[*(short *)player_team].name * 0x14));
+                    strcpy((int)(link_players[*(short *)player_team].name), (int)(team_names + teams[*(short *)player_team].name * 0x14));
                     load_team_logo();
                     FUN_004accc0();
                     if (network_mode == 2) {
@@ -472,7 +427,7 @@ void FUN_004fceb0(int param_1, int name)
         no_action("SM_MSG_LOAD_START_FILE");
         save_or_load(0x400, _f.data_2);
         *(short *)player_team = network_player;
-        strcpy((int)(link_players + *(short *)player_team * 0x22 + 4), (int)(team_names + teams[*(short *)player_team].name * 0x14));
+        strcpy((int)(link_players[*(short *)player_team].name), (int)(team_names + teams[*(short *)player_team].name * 0x14));
         DAT_00589fd4 = 0;
         load_team_logo();
         FUN_004accc0();
@@ -512,7 +467,7 @@ void FUN_004fceb0(int param_1, int name)
                 break;
             case 0x7a:
             case 0x82:
-                FUN_00533b50();
+                send_link_lobby_packet();
                 break;
             case 0x7b:
                 send_packet(0x7e, 0, 0xfe, 0, (int)player_team, 2);
@@ -561,7 +516,7 @@ void FUN_004fceb0(int param_1, int name)
     case 0x86:
         DAT_00589fac++;
         if (DAT_00589fac == network_players) {
-            FUN_00504cf0();
+            leave_network_game();
             if (*(unsigned char *)(_f.data_2) != network_player) {
                 if (*(unsigned char *)(_f.data_2) != 0) {
                     LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
@@ -677,8 +632,8 @@ void FUN_004fceb0(int param_1, int name)
         network_player = *(unsigned char *)(param_1 + 0xe);
         network_players = (unsigned int)*(unsigned short *)(param_1 + 0xe) >> 8 & 0xff;
         network_mode = 2;
-        *(char *)(link_players + network_player * 0x22) = 0;
-        *(short *)(DAT_00589f02 + network_player * 0x22) = *(unsigned char *)(param_1 + 0xe);
+        link_players[network_player].is_host = 0;
+        link_players[network_player].number = *(unsigned char *)(param_1 + 0xe);
         return;
     case 0x67:
         _f.text_18 = _f.data_2;
@@ -697,23 +652,23 @@ void FUN_004fceb0(int param_1, int name)
             switch (*(int *)(param_1 + 0xe)) {
             case 0x86:
                 FUN_004119f0();
-                FUN_00504cf0();
+                leave_network_game();
                 DestroyWindow(link_window);
                 break;
             case 0x85:
                 FUN_004119f0();
-                FUN_00504cf0();
+                leave_network_game();
                 if (palette_is_black() != 0) {
                     fade_to_black((int)no_key_action);
                 }
                 show_career_options_page();
                 break;
             case 0x15:
-                FUN_00504cf0();
+                leave_network_game();
                 DestroyWindow(link_window);
                 break;
             case 0x14:
-                FUN_00504cf0();
+                leave_network_game();
                 if (palette_is_black() != 0) {
                     fade_to_black((int)no_key_action);
                 }
@@ -721,33 +676,33 @@ void FUN_004fceb0(int param_1, int name)
                 break;
             case 0x13:
                 FUN_004119f0();
-                FUN_0050ab10();
+                hold_input();
                 wait_for_network(0xbb8);
                 DAT_0071b944 = 0;
-                FUN_00504cf0();
+                leave_network_game();
                 wait_for_network(0x7d0);
                 DestroyWindow(main_window);
                 break;
             case 0xf:
-                FUN_00504cf0();
+                leave_network_game();
                 if (palette_is_black() != 0) {
                     fade_to_black((int)no_key_action);
                 }
                 show_career_options_page();
                 break;
             case 0xe:
-                FUN_00504cf0();
+                leave_network_game();
                 DestroyWindow(link_window);
                 break;
             case 0x12:
-                FUN_00504cf0();
+                leave_network_game();
                 break;
             case 0x5f:
                 break;
             case 0x6e:
             case 0x73:
             case 0x81:
-                FUN_00504cf0();
+                leave_network_game();
                 break;
             case 0x70:
                 if (network_player == 0) {
@@ -801,7 +756,7 @@ void FUN_004fceb0(int param_1, int name)
         }
         return;
     case 0x4e:
-        memcpy((int)(DAT_006b2e30 + *(unsigned char *)(_f.data_2) * 0x1a), _f.data_2 + 2, 0x1a);
+        memcpy((int)(&sponsors[*(unsigned char *)(_f.data_2)]), _f.data_2 + 2, 0x1a);
         return;
     case 0x4c:
     case 0x8a:
@@ -832,7 +787,7 @@ void FUN_004fceb0(int param_1, int name)
         LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
         _f.text_9 = (int)text_buffer;
         show_message(main_window, _f.text_9, "Grand Prix Manager 2", 0);
-        FUN_00504cf0();
+        leave_network_game();
         if (palette_is_black() != 0) {
             fade_to_black((int)no_key_action);
         }
@@ -855,7 +810,7 @@ void FUN_004fceb0(int param_1, int name)
             _f.text_7 = (int)text_buffer;
             show_message(main_window, _f.text_7, "Grand Prix Manager 2", 0);
         }
-        FUN_00504cf0();
+        leave_network_game();
         if (palette_is_black() != 0) {
             fade_to_black((int)no_key_action);
         }
@@ -871,7 +826,7 @@ void FUN_004fceb0(int param_1, int name)
         DAT_00589fd0++;
         if (network_players <= DAT_00589fd0) {
             wait_for_network(0x5dc);
-            FUN_00533b50();
+            send_link_lobby_packet();
             close_notice();
             if (save_or_load(DAT_00589fc0, (int)DAT_0071b7bc) == 0) {
                 FUN_0050a340(0xfd, 1, 0, 0);
@@ -912,7 +867,7 @@ void FUN_004fceb0(int param_1, int name)
             *(short *)player_team = network_player;
             load_team_logo();
             DAT_00589fd8 = 0;
-            FUN_0050ab30();
+            release_input();
             if (network_mode == 2) {
                 send_packet(0x7b, 0, 0xfc, 0, (int)player_team, 2);
             }
@@ -1125,7 +1080,7 @@ void FUN_004fceb0(int param_1, int name)
                 if (ui_mode == 0xa) {
                     close_panel(4);
                 }
-                FUN_005131c0(network_player, _f.team, _f.local_d8);
+                show_pit_stops(network_player, _f.team, _f.local_d8);
             }
             break;
         case 3:
@@ -1320,7 +1275,7 @@ void FUN_004fceb0(int param_1, int name)
             control_count = 0;
         }
         FUN_005309c0(name);
-        FUN_00523150();
+        add_system_menu();
         if (_f.team != 0) {
             load_backdrop((int)DAT_0071b7c0, 0x104);
         }
@@ -1354,7 +1309,7 @@ void FUN_004fceb0(int param_1, int name)
         }
         switch (_f.data_5) {
         case 0x22:
-            DAT_0066d252 = *(unsigned char *)(_f.data_2);
+            laps_to_run = *(unsigned char *)(_f.data_2);
             _f.data_2++;
             _f.data_2++;
             for (_f.car = 0; _f.car < 0x27; _f.car++) {
@@ -1373,7 +1328,7 @@ void FUN_004fceb0(int param_1, int name)
             }
             break;
         case 0x23:
-            DAT_0066d252 = *(unsigned char *)(_f.data_2);
+            laps_to_run = *(unsigned char *)(_f.data_2);
             _f.data_2++;
             _f.data_2++;
             for (_f.car = 0; _f.car < 0x27; _f.car++) {
@@ -1504,7 +1459,7 @@ void FUN_004fceb0(int param_1, int name)
             }
             return;
         case 0x2b:
-            memcpy((int)DAT_0069cf30, _f.data_2, 0x30e);
+            memcpy((int)fastest_pit_times, _f.data_2, 0x30e);
             break;
         case 0x2c:
             memcpy((int)DAT_0066e4e0, _f.data_2 - 2, 0x27);
@@ -1649,10 +1604,10 @@ void FUN_004fceb0(int param_1, int name)
         if (_f.local_e8 != 0) {
             _f.local_3c0 = 0;
             _f.team = 0xc;
-            DAT_0066d3a8 = *(unsigned char *)(_f.data_2);
+            car_out_count = *(unsigned char *)(_f.data_2);
             _f.data_2++;
-            for (_f.car = 0; ((&DAT_0066d3a8)[0] + 0) > _f.car; _f.car++) {
-                memcpy((int)(DAT_0066d270 + _f.car * 0xc), _f.data_2, _f.team);
+            for (_f.car = 0; ((&car_out_count)[0] + 0) > _f.car; _f.car++) {
+                memcpy((int)(&cars_out[_f.car]), _f.data_2, _f.team);
                 _f.data_2 += _f.team;
             }
             if (_f.local_4 == 0 && push_window(0) != -1) {
@@ -1801,11 +1756,11 @@ void FUN_004fceb0(int param_1, int name)
         teams[_f.team].cash = *(int *)(_f.data_2);
         if (((&page_choice_1)[0] + 0) == _f.team && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             if (DAT_00695f00 == (int)draw_internals_page) {
-                FUN_00453b20();
+                load_internal_part_pictures();
             }
             else {
                 if (DAT_00695f00 == (int)draw_externals_page) {
-                    FUN_00453a20();
+                    load_external_part_pictures();
                 }
             }
             show_page(0);
@@ -1930,7 +1885,7 @@ void FUN_004fceb0(int param_1, int name)
         }
         return;
     case 0x81:
-        FUN_00504cf0();
+        leave_network_game();
         show_career_end_page();
         return;
     case 0x88:
@@ -1942,7 +1897,7 @@ void FUN_004fceb0(int param_1, int name)
     case 0x8b:
         _f.team = *(short *)(_f.buffer_3);
         _f.buffer_3 += 2;
-        memcpy((int)(DAT_006514e0 + _f.team * 0xe), _f.buffer_3, 0xe);
+        memcpy((int)(transport_plans[_f.team].wanted), _f.buffer_3, 0xe);
         return;
     case 0xfc:
     case 0xfe:

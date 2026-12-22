@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004449a0(int team)
+int next_human_team(int team)
 {
     do {
         team = team + 1;

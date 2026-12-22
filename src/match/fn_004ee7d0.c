@@ -8,14 +8,12 @@ extern unsigned int DAT_005b03e4;
 
 unsigned int FUN_004ee7d0(LPVOID param_1, int param_2)
 {
-    struct {
-        int length;
-        long result;
-    } local;
+    long the_result;
+    int the_length;
 
-    local.length = param_2;
-    local.result = _hread(DAT_005b03e4, param_1, local.length);
-    if ((&local.result)[0] != local.length) {
+    the_length = param_2;
+    the_result = _hread(DAT_005b03e4, param_1, the_length);
+    if ((&the_result)[0] != the_length) {
         return 0xfffffffa;
     }
     else {

@@ -41,17 +41,13 @@ extern int strcpy();
 
 void staff_offer_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int text_2;
-        int title_2;
-        int text_3;
-        int title_3;
-        int letter_number;
-    } _f;
-#pragma pack(pop)
+    int title;
+    int text_3;
+    int text_2;
+    int title_7;
+    int the_text;
+    int the_letter_number;
+    int title_8;
 
     switch (active_control) {
     case -1:
@@ -78,30 +74,30 @@ void staff_offer_page_action(void)
         }
         return;
     case 2:
-        _f.letter_number = 0;
+        the_letter_number = 0;
         switch (staff_kind) {
         case 4:
             if (((&designers[page_choice_1].assistant_salary[4])[0] + 0) > atol((int)(page_text + 0x64))) {
-                _f.letter_number = 1;
+                the_letter_number = 1;
             }
             break;
         case 5:
             if (((&engineers[page_choice_1].assistant_salary[4])[0] + 0) > atol((int)(page_text + 0x64))) {
-                _f.letter_number = 1;
+                the_letter_number = 1;
             }
             break;
         case 6:
             if ((mechanics[page_choice_1].assistant_salary[4] + 0) > atol((int)(page_text + 0x64))) {
-                _f.letter_number = 1;
+                the_letter_number = 1;
             }
             break;
         case 7:
             if (((&commercial_managers[page_choice_1].assistant_salary[4])[0] + 0) > atol((int)(page_text + 0x64))) {
-                _f.letter_number = 1;
+                the_letter_number = 1;
             }
             break;
         }
-        if (_f.letter_number != 0) {
+        if (the_letter_number != 0) {
             switch (staff_kind) {
             case 4:
                 sprintf((int)(page_text + 0x64), (int)DAT_00715ebc, designers[page_choice_1].assistant_salary[4]);
@@ -120,17 +116,17 @@ void staff_offer_page_action(void)
             draw_control(2, 0);
             if (staff_kind == 7) {
                 LoadStringA(app_instance, 0x12c, (int)title_buffer, 0xff);
-                _f.title_3 = (int)title_buffer;
+                title = (int)title_buffer;
                 LoadStringA(app_instance, 0x1fee, (int)text_buffer, 0xff);
-                _f.text_3 = (int)text_buffer;
-                show_message(main_window, _f.text_3, _f.title_3, 0);
+                the_text = (int)text_buffer;
+                show_message(main_window, the_text, title, 0);
             }
             else {
                 LoadStringA(app_instance, 0x12c, (int)title_buffer, 0xff);
-                _f.title_2 = (int)title_buffer;
+                title_7 = (int)title_buffer;
                 LoadStringA(app_instance, 0x1fed, (int)text_buffer, 0xff);
-                _f.text_2 = (int)text_buffer;
-                show_message(main_window, _f.text_2, _f.title_2, 0);
+                text_2 = (int)text_buffer;
+                show_message(main_window, text_2, title_7, 0);
             }
         }
         return;
@@ -153,17 +149,17 @@ void staff_offer_page_action(void)
             draw_control(3, 0);
             strcpy((int)(windows[0].text[3]), (int)(page_text + 0x96));
             LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
+            title_8 = (int)title_buffer;
             LoadStringA(app_instance, 0x1ff3, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_message(main_window, _f.text, _f.title, 0);
+            text_3 = (int)text_buffer;
+            show_message(main_window, text_3, title_8, 0);
         }
         return;
     case 6:
-        _f.letter_number = FUN_00423180(player_team, staff_kind, page_choice_1, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
-        if (_f.letter_number != 0) {
-            FUN_00424d80(_f.letter_number, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
-            if (_f.letter_number == 0x48) {
+        the_letter_number = FUN_00423180(player_team, staff_kind, page_choice_1, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
+        if (the_letter_number != 0) {
+            FUN_00424d80(the_letter_number, atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), atol((int)(page_text + 0xfa)));
+            if (the_letter_number == 0x48) {
                 DAT_006b7420 = staff_kind;
                 switch (staff_kind) {
                 case 4:
@@ -179,7 +175,7 @@ void staff_offer_page_action(void)
                     DAT_006b7578 = (char)commercial_managers[page_choice_1].team;
                     break;
                 }
-                show_illegal_car_letter_page(_f.letter_number);
+                show_illegal_car_letter_page(the_letter_number);
             }
         }
         else {

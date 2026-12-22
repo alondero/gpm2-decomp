@@ -20,22 +20,20 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void show_pit_job_menu_panel(int mode)
 {
-    struct frame {
-        int text;
-        int value;
-    } f;
+    int the_text;
+    int the_value;
 
-    f.value = 0;
+    the_value = 0;
     DAT_0054e138 = mode;
     open_panel((int)&DAT_0071bfc0, 0xa0, 0x70, 0, (int)draw_pit_job_menu_panel, (int)pit_job_menu_panel_action);
     panel_flags |= 0x20;
     panel_y = mode * 0x16 + 0xca;
     panel_x = 0x9c;
     LoadStringA(app_instance, 0x11de, (int)text_buffer, 0xff);
-    f.text = (int)text_buffer;
-    add_panel_control(0, f.text, 0x57, 0x3d, 2, 0x63, 1, 0, 0);
-    for (; f.value < 4; f.value++) {
-        add_panel_hotspot(f.value, 8, f.value * 0x10 + 5, 0x8c, 0x10);
+    the_text = (int)text_buffer;
+    add_panel_control(0, the_text, 0x57, 0x3d, 2, 0x63, 1, 0, 0);
+    for (; the_value < 4; the_value++) {
+        add_panel_hotspot(the_value, 8, the_value * 0x10 + 5, 0x8c, 0x10);
     }
     show_panel(0);
     store_window(0, main_window);

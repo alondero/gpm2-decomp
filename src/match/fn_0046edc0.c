@@ -6,7 +6,7 @@
 
 #include "team.h"
 
-void FUN_0046edc0(int team, int param_2, int param_3)
+void setup_item_changed(int team, int seat, int item)
 {
-    teams[team].field_e48[(&param_3)[0]][param_2] = 0;
+    teams[team].setup_is_known[(&item)[0]][seat] = 0;
 }

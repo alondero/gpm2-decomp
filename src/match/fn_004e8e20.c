@@ -21,12 +21,8 @@ extern int FUN_004e8400();
 
 void championship_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int control_value;
-        int control_value_2;
-    } _f;
-#pragma pack(pop)
+    int control_value_2;
+    int the_control_value;
 
     switch (active_control) {
     case 0:
@@ -49,12 +45,12 @@ void championship_page_action(void)
         return;
     case 2:
         if (ui_mode == 0xa) {
-            _f.control_value_2 = panel_controls[panel_control].value;
+            control_value_2 = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value_2 = page_controls[active_control].value;
+            control_value_2 = page_controls[active_control].value;
         }
-        if (_f.control_value_2 > 0x64) {
+        if (control_value_2 > 0x64) {
             icon_bar_action();
             return;
         }
@@ -73,12 +69,12 @@ void championship_page_action(void)
         return;
     case 3:
         if (ui_mode == 0xa) {
-            _f.control_value = panel_controls[panel_control].value;
+            the_control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            the_control_value = page_controls[active_control].value;
         }
-        if (_f.control_value > 0x64) {
+        if (the_control_value > 0x64) {
             icon_bar_action();
             return;
         }

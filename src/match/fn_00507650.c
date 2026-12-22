@@ -27,22 +27,18 @@ extern int strlen();
 
 int __stdcall FUN_00507650(int handle, int param_2, int param_3, int param_4)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int rect;
-        int local_54;
-        int local_50;
-        int local_4c;
-        int dc;
-        int file;
-        char paint[64];
-    } _f;
-#pragma pack(pop)
+    char paint_7[64];
+    int text_3;
+    int local_9;
+    int the_text;
+    int the_rect;
+    int local_13;
+    int dc_9;
+    int text_4;
+    int text;
+    int local_54;
+    int file_2;
+    int text_5;
 
     switch ((unsigned int)param_2) {
     case 0x110:
@@ -51,31 +47,31 @@ int __stdcall FUN_00507650(int handle, int param_2, int param_3, int param_4)
         switch (param_4) {
         case 1:
             LoadStringA(app_instance, 0x3e86, (int)text_buffer, 0xff);
-            _f.text_5 = (int)text_buffer;
-            SetWindowTextA(handle, _f.text_5);
+            text = (int)text_buffer;
+            SetWindowTextA(handle, text);
             LoadStringA(app_instance, 0x12f9, (int)text_buffer, 0xff);
-            _f.text_4 = (int)text_buffer;
-            SetWindowTextA(GetDlgItem(handle, 2), _f.text_4);
+            the_text = (int)text_buffer;
+            SetWindowTextA(GetDlgItem(handle, 2), the_text);
             break;
         case 0:
             LoadStringA(app_instance, 0x3e87, (int)text_buffer, 0xff);
-            _f.text_3 = (int)text_buffer;
-            SetWindowTextA(handle, _f.text_3);
+            text_3 = (int)text_buffer;
+            SetWindowTextA(handle, text_3);
             LoadStringA(app_instance, 0x12f9, (int)text_buffer, 0xff);
-            _f.text_2 = (int)text_buffer;
-            SetWindowTextA(GetDlgItem(handle, 2), _f.text_2);
+            text_4 = (int)text_buffer;
+            SetWindowTextA(GetDlgItem(handle, 2), text_4);
             break;
         case 2:
             LoadStringA(app_instance, 0x3a9f, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            SetWindowTextA(handle, _f.text);
+            text_5 = (int)text_buffer;
+            SetWindowTextA(handle, text_5);
             break;
         }
-        _f.file = _lopen("c:\\gpm2\\clear.bat", 0);
-        if (_f.file == -1 && DAT_0055d5cc == 1) {
+        file_2 = _lopen("c:\\gpm2\\clear.bat", 0);
+        if (file_2 == -1 && DAT_0055d5cc == 1) {
             ShowWindow(GetDlgItem(handle, 2), 0);
         }
-        _lclose(_f.file);
+        _lclose(file_2);
         ShowWindow(handle, 5);
         return 1;
     case 0x111:
@@ -93,16 +89,16 @@ int __stdcall FUN_00507650(int handle, int param_2, int param_3, int param_4)
         FUN_00509970();
         break;
     case 0xf:
-        _f.dc = BeginPaint(handle, (int)_f.paint);
-        GetClientRect(handle, (int)&_f.rect);
+        dc_9 = BeginPaint(handle, (int)paint_7);
+        GetClientRect(handle, (int)&the_rect);
         if ((notice_window + 0) == handle) {
-            _f.rect += 0xa;
-            _f.local_50 -= 0x14;
-            _f.local_54 += 0x14;
-            _f.local_4c -= 0x28;
-            DrawTextA(_f.dc, (int)(DAT_0055d5c0 + 0x14), strlen((int)(DAT_0055d5c0 + 0x14)), (int)&_f.rect, 0x110);
+            the_rect += 0xa;
+            local_9 -= 0x14;
+            local_54 += 0x14;
+            local_13 -= 0x28;
+            DrawTextA(dc_9, (int)(DAT_0055d5c0 + 0x14), strlen((int)(DAT_0055d5c0 + 0x14)), (int)&the_rect, 0x110);
         }
-        EndPaint(handle, (int)_f.paint);
+        EndPaint(handle, (int)paint_7);
         return 0;
     default:
         break;

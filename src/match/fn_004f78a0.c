@@ -32,51 +32,47 @@ unsigned int
 open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw,
     unsigned int handler, unsigned int key_handler)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_448;
-        int window;
-        unsigned char local_440 [1064];
-        int other_window;
-        HDC dc;
-        int local_10;
-        HGDIOBJ old_object;
-        int window_3;
-    } _f;
-#pragma pack(pop)
+    int local_1;
+    int local_4;
+    int other_window;
+    HGDIOBJ old_object_2;
+    int window_3;
+    unsigned char local_2[1064];
+    int this_other_window;
+    HDC dc_2;
 
-    _f.window = 0;
-    _f.local_10 = 1;
-    _f.window_3 = current_window;
-    for (; _f.window < 7; _f.window = _f.window + 1) {
-        if (windows[_f.window].in_use == 0) {
-            current_window = _f.window;
-            _f.local_10 = 0;
+    other_window = 0;
+    local_1 = 1;
+    window_3 = current_window;
+    for (; other_window < 7; other_window = other_window + 1) {
+        if (windows[other_window].in_use == 0) {
+            current_window = other_window;
+            local_1 = 0;
             break;
         }
     }
-    if (_f.local_10 != 0) {
+    if (local_1 != 0) {
         return 0;
     }
-    _f.other_window = current_window;
-    for (_f.window = 0; _f.window < 7; _f.window = _f.window + 1) {
-        if ((windows[_f.window].in_use != 0) &&
-            (windows[_f.window].kind == kind)) {
-            current_window = _f.window;
-            activate_window(_f.window);
+    this_other_window = current_window;
+    for (other_window = 0; other_window < 7; other_window = other_window + 1) {
+        if ((windows[other_window].in_use != 0) &&
+            (windows[other_window].kind == kind)) {
+            current_window = other_window;
+            activate_window(other_window);
             return 0;
         }
     }
     if (current_window == 0) {
         return 0;
     }
-    _f.dc = (HDC)FUN_0044dfc0();
-    _f.old_object = SelectObject(_f.dc, DAT_00717604);
-    SelectObject(_f.dc, _f.old_object);
-    use_palette(_f.dc, palette, 0);
+    dc_2 = (HDC)FUN_0044dfc0();
+    old_object_2 = SelectObject(dc_2, DAT_00717604);
+    SelectObject(dc_2, old_object_2);
+    use_palette(dc_2, palette, 0);
     window_handle = 0;
-    memory_dc = _f.dc;
-    framebuffer = WinGGetDIBPointer(_f.old_object, _f.local_440);
+    memory_dc = dc_2;
+    framebuffer = WinGGetDIBPointer(old_object_2, local_2);
     if ((flags & 4) != 0) {
         start_page(draw, handler, key_handler, 0);
     }
@@ -85,18 +81,18 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
         title = s_GPM_2_0071b318;
     }
     if ((flags & 4) != 0) {
-        _f.local_448 = FUN_004f4bd0(current_window, kind, place, flags, title, (void *)FUN_004f8570,
+        local_4 = FUN_004f4bd0(current_window, kind, place, flags, title, (void *)FUN_004f8570,
             (void *)FUN_004f8620);
     }
     else if ((flags & 2) != 0) {
-        _f.local_448 = FUN_004f4bd0(current_window, kind, place, flags, title, draw, handler);
+        local_4 = FUN_004f4bd0(current_window, kind, place, flags, title, draw, handler);
     }
     windows[current_window].kind = kind;
-    *(HDC *)((int)&windows[current_window].memory_dc) = _f.dc;
-    windows[current_window].handle = _f.local_448;
+    *(HDC *)((int)&windows[current_window].memory_dc) = dc_2;
+    windows[current_window].handle = local_4;
     windows[current_window].framebuffer = framebuffer;
     windows[current_window].flags = flags;
-    windows[current_window].previous = _f.window_3;
+    windows[current_window].previous = window_3;
     if ((flags & 4) != 0) {
         windows[current_window].control_count = 1;
     }
@@ -107,7 +103,7 @@ open_window(int kind, unsigned int place, char *title, unsigned int flags, unsig
     *(LPVOID *)(&windows[current_window].saved_screen) =
         GlobalLock(*(HGLOBAL *)(&windows[current_window].saved_screen_memory));
     FUN_004013c0();
-    if ((_f.local_448 != 0) && (windows[current_window].memory_dc != 0) &&
+    if ((local_4 != 0) && (windows[current_window].memory_dc != 0) &&
         (windows[current_window].framebuffer != 0) &&
         (windows[current_window].saved_screen != 0)) {
         restore_window(current_window);

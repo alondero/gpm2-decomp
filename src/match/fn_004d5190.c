@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-extern unsigned char DAT_006b3940[];
+extern unsigned char invented_names[];
 extern unsigned char driver_names[];
 int driver_name(int);
 int atoi(char *);
@@ -12,51 +12,49 @@ __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
 void FUN_004d5190(int dialog, int index)
 {
-    struct frame {
-        int control;
-        int length;
-        char text[100];
-    } f;
-    f.control = GetDlgItem(dialog, 0x3e8);
-    f.length = SendMessageA(f.control, 0xc4, 0, driver_name(index));
+    char this_text[100];
+    int this_length;
+    int the_control;
+    the_control = GetDlgItem(dialog, 0x3e8);
+    this_length = SendMessageA(the_control, 0xc4, 0, driver_name(index));
     if ((char)drivers[index].id < 0) {
-        DAT_006b3940[f.length + (((int)(-(unsigned int)(char)drivers[index].id) - 1) * 20)] = 0;
+        invented_names[this_length + (((int)(-(unsigned int)(char)drivers[index].id) - 1) * 20)] = 0;
     } else {
-        driver_names[f.length + (char)drivers[index].id * 21] = 0;
+        driver_names[this_length + (char)drivers[index].id * 21] = 0;
     }
 
-    f.control = GetDlgItem(dialog, 0x3e9);
-    f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
-    f.text[f.length] = 0;
-    drivers[index].age = atoi(f.text);
+    the_control = GetDlgItem(dialog, 0x3e9);
+    this_length = SendMessageA(the_control, 0xc4, 0, (int)this_text);
+    this_text[this_length] = 0;
+    drivers[index].age = atoi(this_text);
 
-    f.control = GetDlgItem(dialog, 0x3ef);
-    f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
-    f.text[f.length] = 0;
-    drivers[index].races = atoi(f.text);
+    the_control = GetDlgItem(dialog, 0x3ef);
+    this_length = SendMessageA(the_control, 0xc4, 0, (int)this_text);
+    this_text[this_length] = 0;
+    drivers[index].races = atoi(this_text);
 
-    f.control = GetDlgItem(dialog, 0x3f3);
-    f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
-    f.text[f.length] = 0;
-    drivers[index].poles = atoi(f.text);
+    the_control = GetDlgItem(dialog, 0x3f3);
+    this_length = SendMessageA(the_control, 0xc4, 0, (int)this_text);
+    this_text[this_length] = 0;
+    drivers[index].poles = atoi(this_text);
 
-    f.control = GetDlgItem(dialog, 0x3f4);
-    f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
-    f.text[f.length] = 0;
-    drivers[index].wins = atoi(f.text);
+    the_control = GetDlgItem(dialog, 0x3f4);
+    this_length = SendMessageA(the_control, 0xc4, 0, (int)this_text);
+    this_text[this_length] = 0;
+    drivers[index].wins = atoi(this_text);
 
-    f.control = GetDlgItem(dialog, 0x3f5);
-    f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
-    f.text[f.length] = 0;
-    drivers[index].points_finishes = atoi(f.text);
+    the_control = GetDlgItem(dialog, 0x3f5);
+    this_length = SendMessageA(the_control, 0xc4, 0, (int)this_text);
+    this_text[this_length] = 0;
+    drivers[index].points_finishes = atoi(this_text);
 
-    f.control = GetDlgItem(dialog, 0x3f6);
-    f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
-    f.text[f.length] = 0;
-    drivers[index].fastest_laps = atoi(f.text);
+    the_control = GetDlgItem(dialog, 0x3f6);
+    this_length = SendMessageA(the_control, 0xc4, 0, (int)this_text);
+    this_text[this_length] = 0;
+    drivers[index].fastest_laps = atoi(this_text);
 
-    f.control = GetDlgItem(dialog, 0x3ea);
-    f.length = SendMessageA(f.control, 0xc4, 0, (int)f.text);
-    f.text[f.length] = 0;
-    drivers[index].field_65 = atoi(f.text);
+    the_control = GetDlgItem(dialog, 0x3ea);
+    this_length = SendMessageA(the_control, 0xc4, 0, (int)this_text);
+    this_text[this_length] = 0;
+    drivers[index].field_65 = atoi(this_text);
 }

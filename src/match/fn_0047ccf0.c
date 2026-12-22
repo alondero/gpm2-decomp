@@ -21,23 +21,21 @@ int sprintf();
 
 void FUN_0047ccf0(int param_1, int param_2, int redraw)
 {
-    struct {
-        int format;
-        int format_2;
-        int text_2;
-        int row_y;
-        int twenty;
-        int drawn_width;
-        char text[100];
-    } frame;
+    char this_text[100];
+    int the_drawn_width;
+    int format_b;
+    int this_twenty;
+    int text_2;
+    int this_row_y;
+    int format_2;
 
-    frame.twenty = 0x14;
-    frame.row_y = param_1 * 0x10 + 0x50;
+    this_twenty = 0x14;
+    this_row_y = param_1 * 0x10 + 0x50;
     if (param_1 == -1) {
     }
     else {
         if (redraw != 0) {
-            restore_area(frame.twenty, frame.row_y, 0xe1, 0x10);
+            restore_area(this_twenty, this_row_y, 0xe1, 0x10);
         }
         if (param_2 != 0) {
             text_colour = 0xdc;
@@ -50,10 +48,10 @@ void FUN_0047ccf0(int param_1, int param_2, int redraw)
                 text_colour = 0xb;
             }
         }
-        frame.drawn_width = draw_number(param_1 + 1, frame.twenty, frame.row_y, 0);
+        the_drawn_width = draw_number(param_1 + 1, this_twenty, this_row_y, 0);
         LoadStringA(app_instance, param_1 + 0x901, &text_buffer, 0xff);
-        frame.text_2 = (int)&text_buffer;
-        draw_text(frame.text_2, 0x23, frame.row_y, 0);
+        text_2 = (int)&text_buffer;
+        draw_text(text_2, 0x23, this_row_y, 0);
         if ((&DAT_00680380)[param_1] == 0) {
         }
         else {
@@ -62,21 +60,21 @@ void FUN_0047ccf0(int param_1, int param_2, int redraw)
             else {
                 if (teams[player_team].goods_state[param_1] == 26) {
                     LoadStringA(app_instance, 0x3b31, &text_buffer, 0xff);
-                    frame.format_2 = (int)&text_buffer;
-                    sprintf(frame.text, frame.format_2, money_text(teams[player_team].goods_value[param_1]),
+                    format_2 = (int)&text_buffer;
+                    sprintf(this_text, format_2, money_text(teams[player_team].goods_value[param_1]),
                         teams[player_team].goods_races[param_1]);
                 }
                 else {
                     LoadStringA(app_instance, 0x3b2a, &text_buffer, 0xff);
-                    frame.format = (int)&text_buffer;
-                    sprintf(frame.text, frame.format, money_text(teams[player_team].goods_value[param_1]),
+                    format_b = (int)&text_buffer;
+                    sprintf(this_text, format_b, money_text(teams[player_team].goods_value[param_1]),
                         teams[player_team].goods_races[param_1]);
                 }
-                draw_text(frame.text, 0x82, frame.row_y, 0);
+                draw_text(this_text, 0x82, this_row_y, 0);
             }
         }
         if (redraw != 0) {
-            show_area(frame.twenty, frame.row_y, 0xe1, 0x10);
+            show_area(this_twenty, this_row_y, 0xe1, 0x10);
         }
     }
 }

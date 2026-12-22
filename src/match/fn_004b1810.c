@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "transport.h"
 #include "result.h"
 #include "car.h"
 
@@ -45,10 +46,8 @@ extern unsigned char DAT_00651240;
 extern unsigned char DAT_00651474;
 extern unsigned char DAT_006514ce;
 extern unsigned char DAT_006514d0;
-extern unsigned char DAT_006514e0;
 extern unsigned char DAT_00651596;
-extern unsigned char DAT_006515a0;
-extern unsigned char DAT_006515b0;
+extern unsigned char pit_is_busy;
 extern unsigned char DAT_00651b0c;
 extern unsigned char DAT_00651b10;
 extern unsigned char DAT_00651b20;
@@ -64,7 +63,7 @@ extern unsigned char DAT_0066d1ac;
 extern unsigned char DAT_0066d200;
 extern unsigned char DAT_0066d24e;
 extern unsigned char DAT_0066d250;
-extern unsigned char DAT_0066d252;
+extern unsigned char laps_to_run;
 extern unsigned char DAT_0066d260;
 extern unsigned char DAT_0066d261;
 extern unsigned char DAT_0066d262;
@@ -88,7 +87,7 @@ extern unsigned char DAT_0066e507;
 extern unsigned char race_flags;
 extern unsigned char DAT_0066e510;
 extern unsigned char DAT_006789d0;
-extern unsigned char DAT_0067d82c;
+extern unsigned char cars_on_track;
 extern unsigned char DAT_0067d82e;
 extern unsigned char DAT_0067d840;
 extern unsigned char DAT_0067d9c6;
@@ -101,7 +100,7 @@ extern unsigned char DAT_0067dbd4;
 extern unsigned char DAT_0067dbe0;
 extern unsigned char DAT_00680f90;
 extern unsigned char DAT_006907e0;
-extern unsigned char DAT_0069cf30;
+extern unsigned char fastest_pit_times;
 extern unsigned char DAT_006b3380;
 extern unsigned char DAT_00718768;
 extern unsigned char DAT_0071876c;
@@ -120,7 +119,7 @@ void read_race_state(HFILE file)
     _lread(file, &this_buffer, 2);
     _lread(file, (int)&cars[0], this_buffer & 0xffff);
     _lread(file, &this_buffer, 2);
-    _lread(file, &DAT_006515b0, this_buffer & 0xffff);
+    _lread(file, team_transport[0].taken, this_buffer & 0xffff);
     _lread(file, &DAT_006907e0, 0x1f8);
     _lread(file, &DAT_00680f90, 0x1f8);
     _lread(file, &first_finisher, 2);
@@ -158,7 +157,7 @@ void read_race_state(HFILE file)
     _lread(file, &first_finisher, 2);
     _lread(file, &DAT_0066d24e, 2);
     _lread(file, &DAT_00638a32, 1);
-    _lread(file, &DAT_006514e0, 0xb6);
+    _lread(file, transport_plans[0].wanted, 0xb6);
     _lread(file, &DAT_0067dbd0, 4);
     _lread(file, &DAT_00661208, 2);
     _lread(file, &DAT_00646080, 0x5e6);
@@ -166,7 +165,7 @@ void read_race_state(HFILE file)
     _lread(file, &DAT_00647430, 0x27);
     _lread(file, &DAT_0066d3b2, 1);
     _lread(file, &DAT_00645dd8, 2);
-    _lread(file, &DAT_006515a0, 0x10);
+    _lread(file, &pit_is_busy, 0x10);
     _lread(file, &DAT_00651b78, 2);
     _lread(file, &DAT_0066d26c, 2);
     _lread(file, &DAT_0066d408, 2);
@@ -195,7 +194,7 @@ void read_race_state(HFILE file)
     _lread(file, &DAT_006510d0, 1);
     _lread(file, &DAT_0066de70, 0x28);
     _lread(file, &DAT_0066d3c0, 2);
-    _lread(file, &DAT_0067d82c, 2);
+    _lread(file, &cars_on_track, 2);
     _lread(file, &DAT_0066e507, 1);
     _lread(file, &DAT_00651596, 2);
     _lread(file, &DAT_00651b0c, 2);
@@ -210,7 +209,7 @@ void read_race_state(HFILE file)
     _lread(file, &race_finishers[0], 0x30e);
     _lread(file, &qualifying_times[0], 0x30e);
     _lread(file, &DAT_006b3380, 0x30e);
-    _lread(file, &DAT_0069cf30, 0x30e);
+    _lread(file, &fastest_pit_times, 0x30e);
     _lread(file, &DAT_0067d840, 0x186);
     _lread(file, &DAT_00645e40, 0x186);
     _lread(file, &DAT_006789d0, 0x27);
@@ -221,7 +220,7 @@ void read_race_state(HFILE file)
     _lread(file, &DAT_0066e510, 0x27);
     _lread(file, &DAT_0067db00, 0x27);
     _lread(file, &DAT_0067dbe0, 0x27);
-    _lread(file, &DAT_0066d252, 2);
+    _lread(file, &laps_to_run, 2);
     _lread(file, &page_context, 2);
     _lread(file, &DAT_006514d0, 2);
     _lread(file, &DAT_00645dac, 2);

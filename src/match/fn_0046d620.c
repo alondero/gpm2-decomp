@@ -18,35 +18,33 @@ int new_parts_panel_action(void);
 
 void show_new_parts_panel(void)
 {
-    struct {
-        int label;
-        int label_2;
-        int label_3;
-        int label_4;
-        int label_5;
-        int title;
-        int mode;
-    } f;
+    int mode_2;
+    int label_7;
+    int label_5;
+    int label_6;
+    int the_label;
+    int the_title;
+    int this_label;
 
-    f.mode = 0;
+    mode_2 = 0;
     LoadStringA(app_instance, 0x2713, &text_buffer, 0xff);
-    f.title = (int)&text_buffer;
-    open_panel(f.title, (((unsigned int)f.mode >= 1 ? -1 : 0) & 0x20) + 0xe1, 0x120, 0, draw_new_parts_panel, new_parts_panel_action);
+    the_title = (int)&text_buffer;
+    open_panel(the_title, (((unsigned int)mode_2 >= 1 ? -1 : 0) & 0x20) + 0xe1, 0x120, 0, draw_new_parts_panel, new_parts_panel_action);
     LoadStringA(app_instance, 0x11de, &text_buffer, 0xff);
-    f.label_5 = (int)&text_buffer;
-    add_panel_control(0, f.label_5, 0, 0, 2, 99, 1, 0, 0x4100);
+    label_5 = (int)&text_buffer;
+    add_panel_control(0, label_5, 0, 0, 2, 99, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x2714, &text_buffer, 0xff);
-    f.label_4 = (int)&text_buffer;
-    add_panel_control(0, f.label_4, 0, 0x28, f.mode + 5, 0x31, 0, 0, 0x200);
+    label_6 = (int)&text_buffer;
+    add_panel_control(0, label_6, 0, 0x28, mode_2 + 5, 0x31, 0, 0, 0x200);
     LoadStringA(app_instance, 0x2715, &text_buffer, 0xff);
-    f.label_3 = (int)&text_buffer;
-    add_panel_control(0, f.label_3, 0, 0x50, f.mode + 5, 0x32, 0, 0, 0x200);
+    the_label = (int)&text_buffer;
+    add_panel_control(0, the_label, 0, 0x50, mode_2 + 5, 0x32, 0, 0, 0x200);
     LoadStringA(app_instance, 0x2716, &text_buffer, 0xff);
-    f.label_2 = (int)&text_buffer;
-    add_panel_control(0, f.label_2, 0, 0x78, f.mode + 5, 0x33, 0, 0, 0x200);
+    label_7 = (int)&text_buffer;
+    add_panel_control(0, label_7, 0, 0x78, mode_2 + 5, 0x33, 0, 0, 0x200);
     LoadStringA(app_instance, 0x2717, &text_buffer, 0xff);
-    f.label = (int)&text_buffer;
-    add_panel_control(0, f.label, 0, 0xa0, f.mode + 5, 0x33, 0, 0, 0x200);
+    this_label = (int)&text_buffer;
+    add_panel_control(0, this_label, 0, 0xa0, mode_2 + 5, 0x33, 0, 0, 0x200);
     if (page_context == 5) {
         add_panel_control(0, &DAT_00717c98, 0x14, 200, 1, 0, 0, ((DAT_007176e0 != 0 ? -1 : 0) & 2) + 0xb, 0x8000);
     }

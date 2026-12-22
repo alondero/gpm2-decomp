@@ -11,16 +11,12 @@ extern int tolower();
 
 void FUN_0040bc70(void)
 {
-#pragma pack(push, 1)
-    struct {
-        char local_c[12];
-    } _f;
-#pragma pack(pop)
+    char local_c[12];
 
-    *(struct block_10 *)_f.local_c = *(struct block_10 *)DAT_00715434;
-    if (*(char *)(_f.local_c + DAT_006ba6e3) == tolower(pressed_key)) {
+    *(struct block_10 *)local_c = *(struct block_10 *)DAT_00715434;
+    if (*(char *)(local_c + DAT_006ba6e3) == tolower(pressed_key)) {
         DAT_006ba6e3++;
-        if (*(char *)(_f.local_c + DAT_006ba6e3) == 0) {
+        if (*(char *)(local_c + DAT_006ba6e3) == 0) {
             DAT_006ba6e3 = 0;
             show_cheat_panel();
         }

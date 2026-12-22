@@ -5,7 +5,7 @@
 #include "driver.h"
 
 extern unsigned char car_incident;
-int FUN_005126f0(int car, unsigned int other_car, unsigned int incident, int component);
+int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
 int rand();
 
 void FUN_0051ed70(int car, int other_car)
@@ -16,14 +16,14 @@ void FUN_0051ed70(int car, int other_car)
         cars[other_car].lane_offset =
             cars[other_car].heading;
         (&car_incident)[other_car] = ((rand() * 3) / 0x7fff) + '\n';
-        FUN_005126f0(other_car, other_car, 0x67, 0);
+        report_car_incident(other_car, other_car, 0x67, 0);
         if ((rand() * 2) / 0x7fff == 0) {
             cars[car].spin_ticks = 0;
             cars[car].state = 0x80;
             cars[car].lane_offset =
                 cars[car].heading;
             (&car_incident)[car] = ((rand() * 3) / 0x7fff) + '\n';
-            FUN_005126f0(car, car, 0x67, 0);
+            report_car_incident(car, car, 0x67, 0);
         }
     }
 }

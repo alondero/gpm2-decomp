@@ -11,19 +11,17 @@ int rand();
 
 void FUN_00419450(unsigned char team, int driver, unsigned char param_3)
 {
-    struct {
-        int temp0;
-        int temp1;
-        int loop;
-        int target;
-        int bestindex;
-        int value;
-    } frame;
+    int target_8;
+    int bestindex_9;
+    int this_loop;
+    int the_temp0;
+    int temp1_2;
+    int value_2;
 
-    frame.loop = 0;
+    this_loop = 0;
     do {
-        frame.target = (rand() * 0x1e) / 0x7fff + 0x1e;
-    } while (drivers[frame.target].team <= 0xd);
+        target_8 = (rand() * 0x1e) / 0x7fff + 0x1e;
+    } while (drivers[target_8].team <= 0xd);
     if (0x4e <= driver) {
     high_scan_loop:
         driver = driver - 1;
@@ -37,30 +35,30 @@ void FUN_00419450(unsigned char team, int driver, unsigned char param_3)
         if (drivers[driver].team == 0xe) goto low_done;
     low_candidate:
         if (driver != 0x4e) {
-            frame.value = 0x7fff;
-            for (frame.loop = 0; frame.loop < 0xd; frame.loop = frame.loop + 1) {
-                if ((teams[frame.loop].control == 0) &&
-                    (drivers[find_driver(frame.loop, 0) - 1].season_points <
-                    (unsigned short)frame.value)) {
-                    frame.value = drivers[find_driver(frame.loop, 0) - 1].season_points;
-                    frame.bestindex = frame.loop;
+            value_2 = 0x7fff;
+            for (this_loop = 0; this_loop < 0xd; this_loop = this_loop + 1) {
+                if ((teams[this_loop].control == 0) &&
+                    (drivers[find_driver(this_loop, 0) - 1].season_points <
+                    (unsigned short)value_2)) {
+                    value_2 = drivers[find_driver(this_loop, 0) - 1].season_points;
+                    bestindex_9 = this_loop;
                 }
             }
-            frame.temp1 = find_driver(frame.bestindex, 1);
-            drivers[frame.temp1 - 1].seat = 2;
-            frame.temp0 = find_driver(frame.bestindex, 0);
-            drivers[frame.temp0 - 1].seat = 1;
-            frame.value = find_driver(frame.bestindex, 2) - 1;
-            if (0 <= frame.value) {
-                memcpy(&drivers[frame.value], &drivers[driver], 0xae);
-                drivers[frame.value].team = (unsigned char)frame.bestindex;
-                drivers[frame.value].seat = 0;
+            temp1_2 = find_driver(bestindex_9, 1);
+            drivers[temp1_2 - 1].seat = 2;
+            the_temp0 = find_driver(bestindex_9, 0);
+            drivers[the_temp0 - 1].seat = 1;
+            value_2 = find_driver(bestindex_9, 2) - 1;
+            if (0 <= value_2) {
+                memcpy(&drivers[value_2], &drivers[driver], 0xae);
+                drivers[value_2].team = (unsigned char)bestindex_9;
+                drivers[value_2].seat = 0;
             }
         }
     low_done:
         ;
     }
-    FUN_00427580(frame.target + 0x1e, driver);
+    FUN_00427580(target_8 + 0x1e, driver);
     if (drivers[driver].team != 14) {
         drivers[driver].team = team;
         drivers[driver].seat = param_3;

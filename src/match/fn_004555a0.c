@@ -3,7 +3,7 @@
 
 int draw_department_bar();
 
-void FUN_004555a0(int x, int y, int redraw)
+void draw_mechanics_bar(int x, int y, int redraw)
 {
     draw_department_bar(2, x, y, redraw, 1);
 }

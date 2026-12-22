@@ -28,104 +28,102 @@ int strcpy();
 
 void draw_research_project_page(void)
 {
-    struct {
-        char *slot9;
-        char *slot8;
-        char *slot7;
-        char *slot6;
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int i;
-        unsigned int local_e4;
-        unsigned int j;
-        int y;
-        int x;
-        int iVar1;
-        char text [200];
-        unsigned int local_8;
-    } fr;
+    char *this_slot9;
+    char *this_slot8;
+    char *slot7_2;
+    char *slot6_2;
+    char *slot5_2;
+    char *slot4_2;
+    char *slot3_2;
+    char *slot2_2;
+    char *slot1_2;
+    char *slot0_2;
+    int k;
+    unsigned int local_2;
+    unsigned int j;
+    int i;
+    int g;
+    int local_15;
+    char this_text[200];
+    unsigned int local_8;
 
     draw_page_background(0x14);
-    strcpy(fr.text, (&PTR_s_Active_Suspension_0071e6f8)[page_choice_2]);
-    upper_case(fr.text);
+    strcpy(this_text, (&PTR_s_Active_Suspension_0071e6f8)[page_choice_2]);
+    upper_case(this_text);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x17ed, &text_buffer, 0xff);
-    fr.slot0 = &text_buffer;
-    fr.x = draw_text(fr.slot0, 0x28, 0x32, 4) + 10;
-    draw_text(fr.text, fr.x, 0x32, 6);
+    slot0_2 = &text_buffer;
+    g = draw_text(slot0_2, 0x28, 0x32, 4) + 10;
+    draw_text(this_text, g, 0x32, 6);
     text_colour = 0xdc;
     if (teams[player_team].line_progress[page_choice_2] == 'd') {
         LoadStringA(app_instance, 0x26c5, &text_buffer, 0xff);
-        fr.slot1 = &text_buffer;
-        sprintf(fr.text, fr.slot1);
+        slot1_2 = &text_buffer;
+        sprintf(this_text, slot1_2);
     }
     else {
         LoadStringA(app_instance, 0x26c2, &text_buffer, 0xff);
-        fr.slot2 = &text_buffer;
-        sprintf(fr.text, fr.slot2,
+        slot2_2 = &text_buffer;
+        sprintf(this_text, slot2_2,
             teams[player_team].line_progress[page_choice_2] / 10 + 1);
     }
-    draw_text(fr.text, 0x28, 0x52, 0);
+    draw_text(this_text, 0x28, 0x52, 0);
     LoadStringA(app_instance, 0x26c7, &text_buffer, 0xff);
-    fr.slot3 = &text_buffer;
-    draw_text(fr.slot3, 0x82, 0xe1, 0);
+    slot3_2 = &text_buffer;
+    draw_text(slot3_2, 0x82, 0xe1, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x26c3, &text_buffer, 0xff);
-    fr.slot4 = &text_buffer;
-    draw_text(fr.slot4, 0x82, 0x6e, 0);
-    for (fr.i = 0; fr.i < 3; fr.i = fr.i + 1) {
-        FUN_00475ec0(page_choice_2, fr.i, 0);
+    slot4_2 = &text_buffer;
+    draw_text(slot4_2, 0x82, 0x6e, 0);
+    for (k = 0; k < 3; k = k + 1) {
+        FUN_00475ec0(page_choice_2, k, 0);
         text_colour = 0xb;
-        LoadStringA(app_instance, fr.i + 0x26bf, &text_buffer, 0xff);
-        fr.slot5 = &text_buffer;
-        draw_text(fr.slot5, 0x28, fr.i * 0x14 + 0x82, 0);
+        LoadStringA(app_instance, k + 0x26bf, &text_buffer, 0xff);
+        slot5_2 = &text_buffer;
+        draw_text(slot5_2, 0x28, k * 0x14 + 0x82, 0);
         if (teams[player_team].line_progress[page_choice_2] == 'd') {
             LoadStringA(app_instance, 0x23a5, &text_buffer, 0xff);
-            fr.slot6 = &text_buffer;
-            draw_centred_text(fr.slot6, 0xb4, fr.i * 0x14 + 0x83, 0);
+            slot6_2 = &text_buffer;
+            draw_centred_text(slot6_2, 0xb4, k * 0x14 + 0x83, 0);
         }
     }
-    fr.x = 0x82;
-    fr.y = 0xf2;
-    for (fr.i = 0; fr.i < 3; fr.i = fr.i + 1, fr.y = fr.y + 0x14) {
-        fr.x = 0x82;
+    g = 0x82;
+    i = 0xf2;
+    for (k = 0; k < 3; k = k + 1, i = i + 0x14) {
+        g = 0x82;
         text_colour = 0xb;
-        LoadStringA(app_instance, fr.i + 0x26bf, &text_buffer, 0xff);
-        fr.slot7 = &text_buffer;
-        draw_text(fr.slot7, 0x28, fr.y + 2, 0);
-        fr.local_8 = ((unsigned int *)(&teams[player_team].line_needed[page_choice_2]))[fr.i];
-        fr.iVar1 = ((int *)(&teams[player_team].line_done[page_choice_2]))[fr.i];
-        if (fr.local_8 == 0) {
-            fr.local_e4 = 0;
+        LoadStringA(app_instance, k + 0x26bf, &text_buffer, 0xff);
+        slot7_2 = &text_buffer;
+        draw_text(slot7_2, 0x28, i + 2, 0);
+        local_8 = ((unsigned int *)(&teams[player_team].line_needed[page_choice_2]))[k];
+        local_15 = ((int *)(&teams[player_team].line_done[page_choice_2]))[k];
+        if (local_8 == 0) {
+            local_2 = 0;
         }
         else {
-            fr.local_e4 = (unsigned int)(fr.iVar1 * 100) / fr.local_8;
+            local_2 = (unsigned int)(local_15 * 100) / local_8;
         }
-        fr.local_e4 = fr.local_e4 >= 100 ? 100 : fr.local_e4;
-        if (fr.local_e4 == 0) {
+        local_2 = local_2 >= 100 ? 100 : local_2;
+        if (local_2 == 0) {
             LoadStringA(app_instance, 0x26c8, &text_buffer, 0xff);
-            fr.slot8 = &text_buffer;
-            draw_text(fr.slot8, 0x82, fr.y + 2, 0);
+            this_slot8 = &text_buffer;
+            draw_text(this_slot8, 0x82, i + 2, 0);
         }
-        else if (fr.local_e4 <= 0) {
+        else if (local_2 <= 0) {
             LoadStringA(app_instance, 0x26c9, &text_buffer, 0xff);
-            fr.slot9 = &text_buffer;
-            draw_text(fr.slot9, 0x82, fr.y + 2, 0);
+            this_slot9 = &text_buffer;
+            draw_text(this_slot9, 0x82, i + 2, 0);
         }
         else {
-            fr.local_e4 = fr.local_e4 / 10;
+            local_2 = local_2 / 10;
         }
-        for (fr.j = 0; (int)fr.j < ((int)fr.local_e4 + 0); fr.j = fr.j + 1) {
-            if ((fr.j & 1) != 0) {
-                draw_picture(fr.i + 1, fr.x, fr.y, 0x14, 0x14, page_button_pictures);
-                fr.x = fr.x + 0x14;
+        for (j = 0; (int)j < ((int)local_2 + 0); j = j + 1) {
+            if ((j & 1) != 0) {
+                draw_picture(k + 1, g, i, 0x14, 0x14, page_button_pictures);
+                g = g + 0x14;
             }
             else {
-                draw_picture(fr.i + 4, fr.x, fr.y, 0x14, 0x14, page_button_pictures);
+                draw_picture(k + 4, g, i, 0x14, 0x14, page_button_pictures);
             }
         }
     }

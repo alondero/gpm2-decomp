@@ -7,7 +7,7 @@ extern char no_key_action[];
 extern char draw_car_setup_page[];
 extern char DAT_004d62f0[];
 extern int DAT_0053e000;
-extern int DAT_0057b2d2;
+extern int chat_window;
 extern int network_mode;
 extern int DAT_005b03ec;
 extern int current_music;
@@ -53,9 +53,9 @@ extern int FUN_004080c0();
 extern int FUN_004081c0();
 extern int use_palette();
 extern int advance_game();
-extern int FUN_0040a840();
+extern int close_menu();
 extern int FUN_0040ad20();
-extern int FUN_0040fba0();
+extern int clear_screen();
 extern int FUN_004114f0();
 extern int FUN_00411a40();
 extern int load_backdrop();
@@ -84,11 +84,11 @@ extern int store_window();
 extern int restore_window();
 extern int centre_window();
 extern int show_message_window();
-extern int FUN_005050f0();
+extern int create_chat_window();
 extern int FUN_005051e0();
 extern int send_file();
 extern int FUN_00509970();
-extern int FUN_0050ab30();
+extern int release_input();
 extern int FUN_0050ab80();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall BringWindowToTop(int);
@@ -221,7 +221,7 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
                     }
                     else {
                         if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".txt") == 0 || _stricmp((int)(&((char *)&_f)[_f.local_124 + 0x3a]), ".c") == 0) {
-                            FUN_0040fba0(0xb);
+                            clear_screen(0xb);
                             FUN_004e0fa0((int)_f.name, 0xa, 0xa, 0, 0xa);
                         }
                         else {
@@ -325,12 +325,12 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
         }
         if (network_mode != 0 && DAT_0071b954 != 0 && (DAT_0071b950 + 0) == wparam) {
             if (FUN_005051e0() == 0) {
-                FUN_005050f0();
+                create_chat_window();
             }
             if (DAT_0071b96c != 0) {
-                centre_window(DAT_0057b2d2, main_window);
+                centre_window(chat_window, main_window);
             }
-            BringWindowToTop(DAT_0057b2d2);
+            BringWindowToTop(chat_window);
             pressed_key = 0;
         }
         return 0;
@@ -394,7 +394,7 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
             DAT_006e5710 = 0;
             hide_windows();
             if (ui_mode == 2) {
-                FUN_0040a840();
+                close_menu();
             }
             if ((game_options & 1) != 0) {
                 FUN_004b3930();
@@ -433,11 +433,11 @@ int __stdcall FUN_00401710(int handle, int param_2, int wparam, int lparam)
         return 0;
     case 2:
         FUN_00402a10();
-        FUN_0050ab30();
+        release_input();
         return 0;
     case 0x10:
         if (ui_mode == 2) {
-            FUN_0040a840();
+            close_menu();
         }
         FUN_00411a40();
         return 0;

@@ -3,7 +3,7 @@
 
 #include "control.h"
 
-extern int DAT_0054e6c0;
+extern int link_choice;
 extern int network_players;
 extern int DAT_00589fc4;
 extern int page_choice_1;
@@ -23,18 +23,14 @@ extern int FUN_005030d0();
 extern int FUN_00503700();
 extern int FUN_00504470();
 extern int FUN_00504ca0();
-extern int FUN_005050f0();
+extern int create_chat_window();
 extern int FUN_00533ff0();
 
 void FUN_0044b680(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int control_value;
-        int control_value_2;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int control_value_2;
+    int the_control_value;
 
     if (panel_control < 3) {
         if (page_choice_1 == 1) {
@@ -46,7 +42,7 @@ void FUN_0044b680(void)
             case 1:
             case 2:
                 DAT_00589fc4 = 0;
-                DAT_0054e6c0 = 1;
+                link_choice = 1;
                 if (FUN_005030d0(panel_control == 2 ? 1 : 0) != 0) {
                     close_panel(4);
                     network_players = 2;
@@ -68,12 +64,12 @@ void FUN_0044b680(void)
         }
     }
     if (ui_mode == 0xa) {
-        _f.control_value_2 = panel_controls[panel_control].value;
+        control_value_2 = panel_controls[panel_control].value;
     }
     else {
-        _f.control_value_2 = page_controls[active_control].value;
+        control_value_2 = page_controls[active_control].value;
     }
-    if (_f.control_value_2 == 0xa) {
+    if (control_value_2 == 0xa) {
         if (page_choice_1 == 1) {
             panel_control = 4;
         }
@@ -85,12 +81,12 @@ void FUN_0044b680(void)
     }
     else {
         if (ui_mode == 0xa) {
-            _f.control_value = panel_controls[panel_control].value;
+            the_control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            the_control_value = page_controls[active_control].value;
         }
-        if (_f.control_value == 0xb) {
+        if (the_control_value == 0xb) {
             panel_control = 0;
             FUN_0044b680();
         }
@@ -100,7 +96,7 @@ void FUN_0044b680(void)
         DAT_00589fc4 = 0;
         switch (page_choice_1) {
         case 1:
-            DAT_0054e6c0 = 1;
+            link_choice = 1;
             if (FUN_005030d0(0) != 0) {
                 network_players = 2;
                 show_link_team_selection_panel();
@@ -110,10 +106,10 @@ void FUN_0044b680(void)
             }
             break;
         case 2:
-            DAT_0054e6c0 = 2;
+            link_choice = 2;
             FUN_004fce80();
-            _f.local_4 = FUN_00533ff0();
-            switch (_f.local_4) {
+            local_8 = FUN_00533ff0();
+            switch (local_8) {
             case 3:
                 FUN_00504ca0();
                 show_career_options_page();
@@ -123,11 +119,11 @@ void FUN_0044b680(void)
                 break;
             case 1:
             case 2:
-                FUN_005050f0();
-                FUN_00504470(_f.local_4);
+                create_chat_window();
+                FUN_00504470(local_8);
                 break;
             }
-            switch (_f.local_4) {
+            switch (local_8) {
             case 1:
             case 3:
                 break;
@@ -153,9 +149,9 @@ void FUN_0044b680(void)
     case 3:
     case 4:
         if (panel_control - 2 != page_choice_1) {
-            _f.local_4 = page_choice_1;
+            local_8 = page_choice_1;
             page_choice_1 = panel_control - 2;
-            FUN_00446ac0(panel_controls[_f.local_4 + 2].left, (_f.local_4 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, _f.local_4 - 1, 1);
+            FUN_00446ac0(panel_controls[local_8 + 2].left, (local_8 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, local_8 - 1, 1);
             FUN_00446ac0(panel_controls[page_choice_1 + 2].left, (page_choice_1 - 1) * 0x1e + panel_y + 0x20, 3, 1, 0x3a9a, page_choice_1 - 1, 1);
             FUN_0044b5d0(1);
             FUN_0044b490(1);

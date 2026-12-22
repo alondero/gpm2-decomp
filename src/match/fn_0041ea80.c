@@ -27,32 +27,30 @@ int sprintf();
 
 void show_recruitment_panel(void)
 {
-    struct {
-        int label;
-        int label_2;
-        int format;
-        int index;
-        char text[140];
-    } s;
+    int the_index;
+    char this_text[140];
+    int this_label;
+    int this_format;
+    int the_label;
 
-    s.index = 0;
+    the_index = 0;
     page_choice_1 = 0;
     page_choice_2 = FUN_004415c0((int)staff_kind, (int)player_team);
     LoadStringA(app_instance, 0x193c, &text_buffer, 0xff);
-    s.format = (int)&text_buffer;
-    sprintf(s.text, s.format);
-    open_panel(s.text, 0x140, 0x1a0, 4, draw_recruitment_panel, recruitment_panel_action);
+    this_format = (int)&text_buffer;
+    sprintf(this_text, this_format);
+    open_panel(this_text, 0x140, 0x1a0, 4, draw_recruitment_panel, recruitment_panel_action);
     panel_x = 0x12f;
     panel_y = 0x1e;
     add_panel_buttons(1);
     LoadStringA(app_instance, 0x12f3, &text_buffer, 0xff);
-    s.label_2 = (int)&text_buffer;
-    add_panel_control(0, s.label_2, 0x40, 0, 3, 0x6e, 1, 0, 0x4000);
+    the_label = (int)&text_buffer;
+    add_panel_control(0, the_label, 0x40, 0, 3, 0x6e, 1, 0, 0x4000);
     LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
-    s.label = (int)&text_buffer;
-    add_panel_control(0, s.label, 0xa9, 0, 2, 0x66, 2, 0, 0x4000);
-    for (; s.index < 0x10; s.index = s.index + 1) {
-        add_panel_hotspot(s.index, 0x12, s.index * 0x10 + 0x37, panel_width - 0x24, 0x14);
+    this_label = (int)&text_buffer;
+    add_panel_control(0, this_label, 0xa9, 0, 2, 0x66, 2, 0, 0x4000);
+    for (; the_index < 0x10; the_index = the_index + 1) {
+        add_panel_hotspot(the_index, 0x12, the_index * 0x10 + 0x37, panel_width - 0x24, 0x14);
     }
     show_panel(0);
 }

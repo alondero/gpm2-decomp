@@ -11,28 +11,26 @@ extern short page_context;
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
-int FUN_00407c70(int team);
-int FUN_00465570(unsigned int text);
+int draw_cash(int team);
+int draw_title_text(unsigned int text);
 int sprintf();
 
-void FUN_004654a0(void)
+void draw_page_title(void)
 {
-    struct {
-        char *title7;
-        char *title5;
-        char text[200];
-    } s;
+    char this_text[200];
+    char *the_title5;
+    char *the_title7;
 
     if (page_context == 5) {
         LoadStringA(app_instance, 0x2406, &text_buffer, 0xff);
-        s.title5 = &text_buffer;
-        FUN_00465570(s.title5);
+        the_title5 = &text_buffer;
+        draw_title_text(the_title5);
     }
     else if (page_context == 7) {
         LoadStringA(app_instance, 0x2700, &text_buffer, 0xff);
-        s.title7 = &text_buffer;
-        sprintf(s.text, s.title7, session_track.name);
-        FUN_00465570(s.text);
-        FUN_00407c70((int)player_team);
+        the_title7 = &text_buffer;
+        sprintf(this_text, the_title7, session_track.name);
+        draw_title_text(this_text);
+        draw_cash((int)player_team);
     }
 }

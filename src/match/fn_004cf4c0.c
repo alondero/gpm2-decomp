@@ -22,53 +22,51 @@ int sprintf();
 
 void draw_contract_expired_panel(void)
 {
-    struct {
-        char *third_row;
-        char *second_row;
-        char *first_row;
-        char *else_format;
-        char *else_text;
-        char *if_format;
-        char *if_text;
-        int y;
-        int x;
-        char text[272];
-    } frame;
+    char *first_row_9;
+    int i;
+    char *this_else_format;
+    char *third_row_n;
+    char the_text[272];
+    char *second_row_2;
+    int j;
+    char *else_text_2;
+    char *if_format_6;
+    char *if_text_2;
 
-    frame.x = 0x140;
-    frame.y = 0x5f;
+    i = 0x140;
+    j = 0x5f;
     load_backdrop(s_td_pman2_pcx_007199c0, 0x34);
     text_colour = 0xb;
-    draw_text((&manager_names)[teams[player_team].manager], frame.x,
-        frame.y, 0);
-    frame.y = frame.y + 0x14;
+    draw_text((&manager_names)[teams[player_team].manager], i,
+        j, 0);
+    j = j + 0x14;
     if (events[(unsigned int)event_index].kind == 0x11) {
         LoadStringA(app_instance, events[(unsigned int)event_index].values[1] + 0x131,
             &title_buffer, 0xff);
-        frame.if_text = (char *)&title_buffer;
+        if_text_2 = (char *)&title_buffer;
         LoadStringA(app_instance, 0x1b6d, &text_buffer, 0xff);
-        frame.if_format = (char *)&text_buffer;
-        sprintf(frame.text, frame.if_format, frame.if_text);
+        if_format_6 = (char *)&text_buffer;
+        sprintf(the_text, if_format_6, if_text_2);
     }
     else {
         LoadStringA(app_instance, events[(unsigned int)event_index].kind + 0x11f, &title_buffer,
             0xff);
-        frame.else_text = (char *)&title_buffer;
+        else_text_2 = (char *)&title_buffer;
         LoadStringA(app_instance, 0x1b6d, &text_buffer, 0xff);
-        frame.else_format = (char *)&text_buffer;
-        sprintf(frame.text, frame.else_format, frame.else_text);
+        this_else_format = (char *)&text_buffer;
+        sprintf(the_text, this_else_format, else_text_2);
     }
-    draw_text(frame.text, frame.x, frame.y, 0);
-    frame.y = frame.y + 0x10;
+    draw_text(the_text, i, j, 0);
+    j = j + 0x10;
     LoadStringA(app_instance, 0x8ad, &text_buffer, 0xff);
-    frame.first_row = (char *)&text_buffer;
-    draw_text(frame.first_row, frame.x, frame.y, 0);
-    frame.y = frame.y + 0x10;
+    first_row_9 = (char *)&text_buffer;
+    draw_text(first_row_9, i, j, 0);
+    j = j + 0x10;
     LoadStringA(app_instance, 0x8ae, &text_buffer, 0xff);
-    frame.second_row = (char *)&text_buffer;
-    draw_text(frame.second_row, frame.x, frame.y, 0);
-    frame.y = frame.y + 0x10;
+    second_row_2 = (char *)&text_buffer;
+    draw_text(second_row_2, i, j, 0);
+    j = j + 0x10;
     LoadStringA(app_instance, 0x8af, &text_buffer, 0xff);
-    frame.third_row = (char *)&text_buffer;
-    draw_text(frame.third_row, frame.x, frame.y, 0);
+    third_row_n = (char *)&text_buffer;
+    draw_text(third_row_n, i, j, 0);
 }

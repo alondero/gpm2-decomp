@@ -28,21 +28,19 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(unsigned int flags);
 int icon_bar_action(void);
 int toggle_control(int control, int style);
-int FUN_00474f00(unsigned int team);
+int work_out_insurance(unsigned int team);
 int FUN_004d8450(int team, int param_2);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
 void insurance_page_action(void)
 {
-    struct {
-        int text4;
-        int title4;
-        int text3;
-        int title3;
-        int text2;
-        int title2;
-        int result;
-    } frame;
+    int the_title2;
+    int the_text4;
+    int the_title3;
+    int the_title4;
+    int result_2;
+    int the_text2;
+    int the_text3;
 
     switch(active_control) {
     case 0:
@@ -63,29 +61,29 @@ void insurance_page_action(void)
     case 8:
         if (find_driver((int)player_team, (active_control - 2) / 3) != 0) {
             LoadStringA(app_instance, 0x223e, &title_buffer, 0xff);
-            frame.title2 = (int)&title_buffer;
+            the_title2 = (int)&title_buffer;
             LoadStringA(app_instance, 0x223d, &text_buffer, 0xff);
-            frame.text2 = (int)&text_buffer;
-            show_message(main_window, (char *)frame.text2, (char *)frame.title2, 0);
+            the_text2 = (int)&text_buffer;
+            show_message(main_window, (char *)the_text2, (char *)the_title2, 0);
         }
         break;
     case 3:
     case 6:
     case 9:
-        frame.result = find_driver((int)player_team, (active_control + 1) / 5);
-        if ((frame.result != 0) && ((char)drivers[frame.result - 1].absence_races != 0)) {
+        result_2 = find_driver((int)player_team, (active_control + 1) / 5);
+        if ((result_2 != 0) && ((char)drivers[result_2 - 1].absence_races != 0)) {
             LoadStringA(app_instance, 0x223e, &title_buffer, 0xff);
-            frame.title3 = (int)&title_buffer;
+            the_title3 = (int)&title_buffer;
             LoadStringA(app_instance, 0x2413, &text_buffer, 0xff);
-            frame.text3 = (int)&text_buffer;
-            show_message(main_window, (char *)frame.text3, (char *)frame.title3, 0);
+            the_text3 = (int)&text_buffer;
+            show_message(main_window, (char *)the_text3, (char *)the_title3, 0);
         }
         else {
-            if ((frame.result != 0) ||
+            if ((result_2 != 0) ||
                 (((&DAT_0069ec20)[player_team * 0xe78 + ((active_control + 1) / 5) * 4] & 2) == 2)) {
                 *(unsigned int *)(&DAT_0069ec20 + (active_control + 1) / 5 * 4 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069ec20 + (active_control + 1) / 5 * 4 + player_team * 0xe78) ^ 2;
-                FUN_00474f00((int)player_team);
+                work_out_insurance((int)player_team);
                 toggle_control(active_control, 0);
                 show_page(0);
                 unsaved_changes = 1;
@@ -95,20 +93,20 @@ void insurance_page_action(void)
     case 4:
     case 7:
     case 10:
-        frame.result = find_driver((int)player_team, active_control / 5);
-        if ((frame.result != 0) && ((char)drivers[frame.result - 1].absence_races != 0)) {
+        result_2 = find_driver((int)player_team, active_control / 5);
+        if ((result_2 != 0) && ((char)drivers[result_2 - 1].absence_races != 0)) {
             LoadStringA(app_instance, 0x223e, &title_buffer, 0xff);
-            frame.title4 = (int)&title_buffer;
+            the_title4 = (int)&title_buffer;
             LoadStringA(app_instance, 0x2413, &text_buffer, 0xff);
-            frame.text4 = (int)&text_buffer;
-            show_message(main_window, (char *)frame.text4, (char *)frame.title4, 0);
+            the_text4 = (int)&text_buffer;
+            show_message(main_window, (char *)the_text4, (char *)the_title4, 0);
         }
         else {
-            if ((frame.result != 0) ||
+            if ((result_2 != 0) ||
                 (((&DAT_0069ec20)[player_team * 0xe78 + (active_control / 5) * 4] & 4) == 4)) {
                 *(unsigned int *)(&DAT_0069ec20 + active_control / 5 * 4 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069ec20 + active_control / 5 * 4 + player_team * 0xe78) ^ 4;
-                FUN_00474f00((int)player_team);
+                work_out_insurance((int)player_team);
                 toggle_control(active_control, 0);
                 show_page(0);
                 unsaved_changes = 1;

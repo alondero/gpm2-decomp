@@ -9,7 +9,7 @@
 #undef strlen
 
 extern unsigned char DAT_0058aa20;
-extern unsigned int DAT_0058aa38;
+extern unsigned int debug_window;
 extern unsigned int DAT_0058aa44;
 extern unsigned int DAT_0058aa48;
 extern char s_X_Y____d__d_0071b558[];
@@ -26,8 +26,8 @@ void FUN_004f93c0(HDC dc)
     } frame;
 
     if ((DAT_0058aa20 & 0x20) == 0x20) {
-        GetClientRect(DAT_0058aa38, &frame.client);
-        GetWindowRect(DAT_0058aa38, &frame.window);
+        GetClientRect(debug_window, &frame.client);
+        GetWindowRect(debug_window, &frame.window);
         GetTextMetricsA(dc, &frame.metrics);
         sprintf(frame.text, s_X_Y____d__d_0071b558, DAT_0058aa44 - frame.window.left, DAT_0058aa48 - frame.window.top);
         SetBkColor(dc, 0xaaaaaa);

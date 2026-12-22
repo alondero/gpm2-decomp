@@ -11,29 +11,25 @@ extern int draw_glyph(char, int);
 
 int draw_text(int text, int x, int y, int font)
 {
-#pragma pack(push, 1)
-    struct {
-        int x;
-        int local_8;
-        int left;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int the_left;
+    int i;
 
-    _f.x = x;
+    i = x;
     while (*(unsigned char *)(text) != 0) {
-        _f.left = x;
-        _f.local_8 = 0;
+        the_left = x;
+        local_8 = 0;
         if (*(unsigned char *)(text) == 0x7e) {
             y += 0xf;
             text++;
-            x = _f.x;
+            x = i;
             if (*(unsigned char *)(text) == 0) {
                 break;
             }
         }
         else {
             if (*(unsigned char *)(text) == 0x5c && *(unsigned char *)(text + 1) == 0x26) {
-                _f.local_8 = 1;
+                local_8 = 1;
                 text += 2;
             }
         }
@@ -107,8 +103,8 @@ int draw_text(int text, int x, int y, int font)
             break;
         }
         x += letter_width(*(char *)(text), font);
-        if (_f.local_8 != 0) {
-            draw_line(_f.left, y + 0xc, x, y + 0xc, text_colour);
+        if (local_8 != 0) {
+            draw_line(the_left, y + 0xc, x, y + 0xc, text_colour);
         }
         text++;
     }

@@ -18,19 +18,17 @@ int FUN_0047e000(int team);
 
 void FUN_0047a9f0(void)
 {
-    struct {
-        char *second;
-        char *first;
-    } s;
+    char *the_first;
+    char *the_second;
 
     LoadStringA(app_instance, 0x1892, &text_buffer, 0xff);
-    s.first = &text_buffer;
-    open_panel(s.first, 0x1c4, 0x13a, 0, FUN_0047aad0, FUN_0047b000);
+    the_first = &text_buffer;
+    open_panel(the_first, 0x1c4, 0x13a, 0, FUN_0047aad0, FUN_0047b000);
     add_panel_buttons(1);
     if ((FUN_0047df70((int)player_team) != 0) || (FUN_0047e000((int)player_team) != 0)) {
         LoadStringA(app_instance, 0x1893, &text_buffer, 0xff);
-        s.second = &text_buffer;
-        add_panel_control(0, s.second, 0, 0, 2, 0x67, 1, 0, 0x5000);
+        the_second = &text_buffer;
+        add_panel_control(0, the_second, 0, 0, 2, 0x67, 1, 0, 0x5000);
     }
     show_panel(0);
 }

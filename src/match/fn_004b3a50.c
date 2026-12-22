@@ -16,11 +16,11 @@ extern int main_window;
 extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern unsigned char DAT_007194a0;
-int FUN_004810e0(void);
+int play_race_tune(void);
 int play_music(int tune);
 int FUN_004b3690(unsigned int param_1, LPCSTR name);
 MCIERROR FUN_004b3770(unsigned char param_1, unsigned int handle, unsigned int param_3);
-int FUN_004b38b0(void);
+int stop_wave(void);
 int strcmp();
 
 void FUN_004b3a50(void)
@@ -43,10 +43,10 @@ void FUN_004b3a50(void)
                     play_music(0x22, 0);
                 }
                 else if (current_music == 0x26) {
-                    FUN_004810e0();
+                    play_race_tune();
                 }
                 else if (current_music == 1) {
-                    FUN_004b38b0();
+                    stop_wave();
                 }
                 else {
                     name = (char *)&DAT_007191f8 + 0xb;
@@ -55,7 +55,7 @@ void FUN_004b3a50(void)
             }
         }
         else {
-            FUN_004b38b0();
+            stop_wave();
         }
         if (DAT_0061b25c == current_music) {
             FUN_004b3770(0, main_window, &DAT_007191f8);

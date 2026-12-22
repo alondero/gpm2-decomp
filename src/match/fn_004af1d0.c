@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004af1d0.
 
+#include "network.h"
+
 extern char DAT_0054ccb0[];
 extern int network_player;
 extern int network_players;
@@ -116,7 +118,7 @@ int FUN_004af1d0(int file)
             _lread(file, (int)local_34_b, 0x14);
             *(int *)(local_50_b + c * 4) = -1;
             for (p = 0; network_players > p; p++) {
-                if (strcmp((int)local_34_b, (int)(DAT_0054ccb0 + p * 0x46)) == 0) {
+                if (strcmp((int)local_34_b, (int)(link_machines[p].name)) == 0) {
                     *(int *)(local_50_b + c * 4) = p;
                     *(int *)(local_278_k + p * 4) = 1;
                 }

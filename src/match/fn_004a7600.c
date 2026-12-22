@@ -1,30 +1,23 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a7600.
 
+#include "transport.h"
+
 extern char DAT_006515b0[];
-extern char DAT_006515b8[];
-extern char DAT_006515ba[];
-extern char DAT_006515c8[];
-extern char DAT_006515cc[];
-extern char DAT_006515d0[];
-extern int FUN_004a76f0();
+extern int hospitality_cost();
 
-int FUN_004a7600(int param_1)
+int cost_of_transport(int team)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int result;
-    } _f;
-#pragma pack(pop)
+    int the_result;
+    int i;
 
-    _f.i = 0;
-    _f.result = 0;
-    for (; _f.i < 4; _f.i++) {
-        _f.result += *(short *)((int)((unsigned int)(int)DAT_006515b0 + ((_f.i + 0) * 2)) + param_1 * 0x62) * *(int *)(DAT_006515c8 + param_1 * 0x62);
+    i = 0;
+    the_result = 0;
+    for (; i < 4; i++) {
+        the_result += *(short *)((int)((unsigned int)(int)DAT_006515b0 + (i * 2)) + team * 0x62) * team_transport[team].person_cost;
     }
-    _f.result += *(short *)(DAT_006515b8 + param_1 * 0x62) * *(int *)(DAT_006515cc + param_1 * 0x62);
-    _f.result += *(short *)(DAT_006515ba + param_1 * 0x62) * *(int *)(DAT_006515d0 + param_1 * 0x62);
-    _f.result += FUN_004a76f0(param_1);
-    return _f.result;
+    the_result += team_transport[team].taken[4] * team_transport[team].car_cost;
+    the_result += team_transport[team].taken[5] * team_transport[team].parts_cost;
+    the_result += hospitality_cost(team);
+    return the_result;
 }

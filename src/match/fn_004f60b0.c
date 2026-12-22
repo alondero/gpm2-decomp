@@ -18,56 +18,54 @@ int pop_window(void);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 int __stdcall WinGStretchBlt(int, int, int, int, int, int, int, int, int, int);
 
-void FUN_004f60b0(int window, int x, int y, int width, int height, unsigned char flags)
+void paint_window(int window, int x, int y, int width, int height, unsigned char flags)
 {
-    struct {
-        int local_30;
-        RECT rect;
-        unsigned int local_1c;
-        HDC dc;
-        RECT rc;
-    } s;
+    RECT the_rc;
+    RECT rect_2;
+    unsigned int local_2;
+    int local_3;
+    HDC dc_2;
 
-    s.local_30 = 0;
-    s.local_1c = 1;
+    local_3 = 0;
+    local_2 = 1;
     if (((0 <= window) && (windows[window].handle != 0)) &&
         (windows[window].in_use != 0)) {
         if (window + 0 == current_window) {
-            s.local_1c = 0;
+            local_2 = 0;
         }
-        if (s.local_1c != 0) {
+        if (local_2 != 0) {
             push_window(window);
         }
-        GetClientRect(*(HWND *)((int)&windows[window].handle), &s.rect);
-        s.rc = s.rect;
-        s.dc = GetDC(*(HWND *)((int)&windows[window].handle));
+        GetClientRect(*(HWND *)((int)&windows[window].handle), &rect_2);
+        the_rc = rect_2;
+        dc_2 = GetDC(*(HWND *)((int)&windows[window].handle));
         if ((flags & 4) == 4) {
         }
         else {
-            s.rect.left = s.rect.left < x ? s.rect.left : x;
-            s.rect.top = s.rect.top < y ? s.rect.top : y;
-            s.rect.right = s.rect.right - s.rect.left;
-            s.rect.bottom = s.rect.bottom - s.rect.top;
-            s.rect.right = s.rect.right < width ? s.rect.right : width;
-            s.rect.bottom = s.rect.bottom < height ? s.rect.bottom : height;
+            rect_2.left = rect_2.left < x ? rect_2.left : x;
+            rect_2.top = rect_2.top < y ? rect_2.top : y;
+            rect_2.right = rect_2.right - rect_2.left;
+            rect_2.bottom = rect_2.bottom - rect_2.top;
+            rect_2.right = rect_2.right < width ? rect_2.right : width;
+            rect_2.bottom = rect_2.bottom < height ? rect_2.bottom : height;
         }
         if ((flags & 1) == 1) {
-            s.local_30 = 0x1cc;
+            local_3 = 0x1cc;
         }
-        if (0x5af < s.rect.bottom + s.local_30) {
-            s.rect.bottom = 0x5af - s.local_30;
+        if (0x5af < rect_2.bottom + local_3) {
+            rect_2.bottom = 0x5af - local_3;
         }
-        use_palette(s.dc, palette, 0);
+        use_palette(dc_2, palette, 0);
         if ((flags & 2) == 2) {
-            WinGStretchBlt(s.dc, s.rect.left, s.rect.top, s.rect.right, s.rect.bottom, memory_dc
+            WinGStretchBlt(dc_2, rect_2.left, rect_2.top, rect_2.right, rect_2.bottom, memory_dc
                 , x, y, width, height);
         }
         else {
-            WinGBitBlt(s.dc, s.rect.left, s.rect.top, s.rect.right, s.rect.bottom, memory_dc,
-                x, s.local_30 + y);
+            WinGBitBlt(dc_2, rect_2.left, rect_2.top, rect_2.right, rect_2.bottom, memory_dc,
+                x, local_3 + y);
         }
-        ReleaseDC(*(HWND *)((int)&windows[window].handle), s.dc);
-        if (s.local_1c != 0) {
+        ReleaseDC(*(HWND *)((int)&windows[window].handle), dc_2);
+        if (local_2 != 0) {
             pop_window();
         }
     }

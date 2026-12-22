@@ -26,71 +26,69 @@ int sprintf();
 
 void FUN_0045aa80(unsigned int param_1)
 {
-    struct frame {
-        int cache_100;
-        unsigned int local_100;
-        int y;
-        unsigned char local_f8 [16];
-        unsigned int local_e8;
-        int x;
-        unsigned int local_e0;
-        unsigned char local_dc [216];
-    } f;
+    int j;
+    int the_cache;
+    unsigned int local_4;
+    unsigned int local_2;
+    unsigned char local_1[216];
+    int k;
+    unsigned char local_f8[16];
+    unsigned int local_3;
 
-    f.local_dc[0] = 3;
-    f.local_dc[1] = 3;
-    f.local_dc[2] = 3;
-    f.local_dc[3] = 3;
-    f.local_dc[4] = 4;
-    f.local_dc[5] = 4;
-    f.local_dc[6] = 4;
-    f.local_dc[7] = 4;
-    f.local_dc[8] = 4;
-    f.local_dc[9] = 4;
-    f.local_dc[10] = 4;
-    f.local_dc[0xb] = 4;
-    f.local_dc[0xc] = 4;
-    f.local_dc[0xd] = 4;
-    f.local_dc[0xe] = 4;
-    f.local_dc[0xf] = 4;
-    f.local_f8[0] = 4;
-    f.local_f8[1] = 4;
-    f.local_f8[2] = 4;
-    f.local_f8[3] = 4;
-    f.local_f8[4] = 5;
-    f.local_f8[5] = 5;
-    f.local_f8[6] = 5;
-    f.local_f8[7] = 5;
-    f.local_f8[8] = 6;
-    f.local_f8[9] = 6;
-    f.local_f8[10] = 6;
-    f.local_f8[0xb] = 6;
-    f.local_f8[0xc] = 6;
-    f.local_f8[0xd] = 6;
-    f.local_f8[0xe] = 6;
-    f.local_f8[0xf] = 6;
-    f.cache_100 = DAT_006909e0;
-    sprintf((char *)(f.local_dc + 0x10), s_part_part_d_edy_00717988, page_choice_3);
-    f.local_e0 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + param_1) | 0];
+    local_1[0] = 3;
+    local_1[1] = 3;
+    local_1[2] = 3;
+    local_1[3] = 3;
+    local_1[4] = 4;
+    local_1[5] = 4;
+    local_1[6] = 4;
+    local_1[7] = 4;
+    local_1[8] = 4;
+    local_1[9] = 4;
+    local_1[10] = 4;
+    local_1[0xb] = 4;
+    local_1[0xc] = 4;
+    local_1[0xd] = 4;
+    local_1[0xe] = 4;
+    local_1[0xf] = 4;
+    local_f8[0] = 4;
+    local_f8[1] = 4;
+    local_f8[2] = 4;
+    local_f8[3] = 4;
+    local_f8[4] = 5;
+    local_f8[5] = 5;
+    local_f8[6] = 5;
+    local_f8[7] = 5;
+    local_f8[8] = 6;
+    local_f8[9] = 6;
+    local_f8[10] = 6;
+    local_f8[0xb] = 6;
+    local_f8[0xc] = 6;
+    local_f8[0xd] = 6;
+    local_f8[0xe] = 6;
+    local_f8[0xf] = 6;
+    the_cache = DAT_006909e0;
+    sprintf((char *)(local_1 + 0x10), s_part_part_d_edy_00717988, page_choice_3);
+    local_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + param_1) | 0];
     if ((int)param_1 >= 0x10) {
     }
     else {
-        load_file_block(f.local_dc + 0x10, graphics_buffer, 0x14a0, f.local_e0);
+        load_file_block(local_1 + 0x10, graphics_buffer, 0x14a0, local_2);
         if (DAT_006909e0 == param_1) {
-            f.local_100 = 0xb;
-            f.local_e8 = 0;
+            local_4 = 0xb;
+            local_3 = 0;
         }
         else {
-            f.local_100 = 10;
-            f.local_e8 = 0x700;
+            local_4 = 10;
+            local_3 = 0x700;
         }
-        f.y = (*(&DAT_007176c8[0] + ((int)param_1 >> 2)) | 0) + (unsigned int)f.local_f8[param_1];
-        f.x = (unsigned int)f.local_dc[param_1] + (param_1 & 3) * 0x45 + 0xb6;
-        FUN_00409670(0, f.x, f.y, 0x3c, 0x2c, graphics_buffer, f.local_e8);
-        draw_bevel(f.x, f.y, f.x + 0x3c, f.y + 0x2c, f.local_100, f.local_100, 0);
+        k = (*(&DAT_007176c8[0] + ((int)param_1 >> 2)) | 0) + (unsigned int)local_f8[param_1];
+        j = (unsigned int)local_1[param_1] + (param_1 & 3) * 0x45 + 0xb6;
+        FUN_00409670(0, j, k, 0x3c, 0x2c, graphics_buffer, local_3);
+        draw_bevel(j, k, j + 0x3c, k + 0x2c, local_4, local_4, 0);
         if ((int)*(char *)((int)&newest_legal_part + page_choice_3) < (int)param_1) {
-            draw_picture(2, f.x + 0xf, f.y + 9, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(2, j + 0xf, k + 9, 0x28, 0x24, &DAT_006b9560);
         }
-        show_area(f.x, f.y, 0x3d, 0x2d);
+        show_area(j, k, 0x3d, 0x2d);
     }
 }

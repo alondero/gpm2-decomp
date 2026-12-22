@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "car.h"
 
-extern int DAT_0058a5f8;
+extern int testing_car;
 extern unsigned char text_buffer;
 extern char text_colour;
 extern int app_instance;
@@ -19,7 +19,7 @@ void FUN_004fb150(int redraw)
     int the_text;
 
     text_colour = 0xb;
-    if (cars[DAT_0058a5f8].tyres[0].compound == 6) {
+    if (cars[testing_car].tyres[0].compound == 6) {
         LoadStringA(app_instance, 0x3b3f, &text_buffer, 0xff);
         text = (int)&text_buffer;
         redraw_text(text, 0x9d, 0x83, 100, 0);

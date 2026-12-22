@@ -1,21 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005242b0.
 
+#include "course.h"
+
 extern char track_path[];
-extern int DAT_0067d820;
-extern short DAT_006811a0;
-extern char DAT_006811a2[];
-extern char DAT_006811a4[];
-extern char DAT_006811a6[];
-extern char DAT_006811a8[];
-extern char DAT_006811aa[];
-extern char DAT_006811ac[];
+extern int track_picture;
 extern int DAT_0068ec66;
 extern int main_window;
 extern int show_message();
-extern int FUN_005244d0();
+extern int pit_course_from_picture();
 
-void FUN_005242b0(void)
+void course_from_picture(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -48,15 +43,15 @@ void FUN_005242b0(void)
     else {
         for (; ; _f.i++) {
             if (*(short *)(_f.local_4) == 0) {
-                DAT_006811a0 = _f.i;
+                course.point_count = _f.i;
                 return;
             }
-            *(short *)(DAT_006811a2 + _f.i * 0xe) = *(short *)(_f.local_4);
+            course.points[_f.i].x = *(short *)(_f.local_4);
             _f.local_4 += 2;
-            *(short *)(DAT_006811a4 + _f.i * 0xe) = *(short *)(_f.local_4);
+            course.points[_f.i].y = *(short *)(_f.local_4);
             _f.local_4 += 2;
-            *(short *)(DAT_006811a8 + _f.i * 0xe) = 0;
-            _f.local_24 = *(unsigned char *)(*(short *)(DAT_006811a4 + _f.i * 0xe) * 0x280 + *(short *)(DAT_006811a2 + _f.i * 0xe) + DAT_0067d820);
+            course.points[_f.i].marker = 0;
+            _f.local_24 = *(unsigned char *)(course.points[_f.i].y * 0x280 + course.points[_f.i].x + track_picture);
             if (_f.local_24 >= 0x61 && _f.local_24 <= 0x68) {
                 _f.local_2c = _f.local_24 - 0x61;
             }
@@ -67,11 +62,11 @@ void FUN_005242b0(void)
                 else {
                     if (_f.local_24 == 0x70) {
                         DAT_0068ec66 = _f.i;
-                        FUN_005244d0();
+                        pit_course_from_picture();
                     }
                     else {
                         if (_f.local_24 >= 0x71 && _f.local_24 <= 0x73) {
-                            *(short *)(DAT_006811a8 + _f.i * 0xe) = _f.local_24;
+                            course.points[_f.i].marker = _f.local_24;
                         }
                         else {
                             if (_f.local_24 == 0x75) {
@@ -81,9 +76,9 @@ void FUN_005242b0(void)
                     }
                 }
             }
-            *(short *)(DAT_006811ac + _f.i * 0xe) = _f.local_20;
-            *(short *)(DAT_006811aa + _f.i * 0xe) = _f.local_1c;
-            *(short *)(DAT_006811a6 + _f.i * 0xe) = _f.local_2c;
+            course.points[_f.i].field_0a = _f.local_20;
+            course.points[_f.i].speed = _f.local_1c;
+            course.points[_f.i].heading = _f.local_2c;
         }
     }
 }

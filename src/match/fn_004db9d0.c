@@ -24,56 +24,54 @@ int sprintf();
 
 void FUN_004db9d0(int team)
 {
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int format;
-        int format_2;
-        int text_4;
-        int text_5;
-        int format_3;
-        unsigned char trimmed[52];
-        int y;
-        char text_6[200];
-    } f;
+    int text_3;
+    int text_2;
+    int the_text;
+    int this_format;
+    int format;
+    int this_text;
+    int text_i;
+    int format_3;
+    unsigned char trimmed_2[52];
+    int p;
+    char text_9[200];
 
-    f.y = 0x7c;
+    p = 0x7c;
     LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
-    f.format_3 = (int)&text_buffer;
-    sprintf(f.text_6, f.format_3,
+    format_3 = (int)&text_buffer;
+    sprintf(text_9, format_3,
         trim_name((&manager_names)[teams[team].manager],
-        f.trimmed));
-    draw_text(f.text_6, 0x78, f.y, 0);
-    f.y = f.y + 0x10;
+        trimmed_2));
+    draw_text(text_9, 0x78, p, 0);
+    p = p + 0x10;
     LoadStringA(app_instance, 0xfe6, &text_buffer, 0xff);
-    f.text_5 = (int)&text_buffer;
-    draw_text(f.text_5, 0x78, 100, 0);
+    text_i = (int)&text_buffer;
+    draw_text(text_i, 0x78, 100, 0);
     LoadStringA(app_instance, 0xfe7, &text_buffer, 0xff);
-    f.text_4 = (int)&text_buffer;
-    draw_text(f.text_4, 0x78, 0x57, 0);
+    this_text = (int)&text_buffer;
+    draw_text(this_text, 0x78, 0x57, 0);
     LoadStringA(app_instance, 0xfe9, &text_buffer, 0xff);
-    f.format_2 = (int)&text_buffer;
-    sprintf(f.text_6, f.format_2,
+    format = (int)&text_buffer;
+    sprintf(text_9, format,
         prefixed_money_text(&DAT_0071a894,
         mail[team][page_choice_3].values[0]));
-    f.y = f.y + 0x10;
-    draw_text(f.text_6, 0x78, f.y, 0);
+    p = p + 0x10;
+    draw_text(text_9, 0x78, p, 0);
     LoadStringA(app_instance, 0xfea, &text_buffer, 0xff);
-    f.format = (int)&text_buffer;
-    sprintf(f.text_6, f.format,
+    this_format = (int)&text_buffer;
+    sprintf(text_9, this_format,
         tracks[mail[team][page_choice_3].values[1]].name);
-    f.y = f.y + 0x10;
-    draw_text(f.text_6, 0x78, f.y, 0);
+    p = p + 0x10;
+    draw_text(text_9, 0x78, p, 0);
     LoadStringA(app_instance, 0xfec, &text_buffer, 0xff);
-    f.text_3 = (int)&text_buffer;
-    draw_coloured_panel_text(f.text_3, 0x122, f.y + 0x20, 0xb);
+    the_text = (int)&text_buffer;
+    draw_coloured_panel_text(the_text, 0x122, p + 0x20, 0xb);
     text_colour = 0xb;
     LoadStringA(app_instance, 0xfec, &text_buffer, 0xff);
-    f.text_2 = (int)&text_buffer;
-    draw_text(f.text_2, 0x122, f.y + 0x32, 0);
-    f.y = f.y + 0x40;
+    text_2 = (int)&text_buffer;
+    draw_text(text_2, 0x122, p + 0x32, 0);
+    p = p + 0x40;
     LoadStringA(app_instance, 0xfed, &text_buffer, 0xff);
-    f.text = (int)&text_buffer;
-    draw_text(f.text, 0x78, f.y, 0);
+    text_3 = (int)&text_buffer;
+    draw_text(text_3, 0x78, p, 0);
 }

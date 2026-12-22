@@ -15,7 +15,7 @@ extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned int app_instance;
 extern unsigned char DAT_00718670;
-extern unsigned char *PTR_s_Alonso_Oil_0071e380;
+extern unsigned char *sponsor_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 char * trim_name(char *name, char *trimmed);
 int draw_sponsor_zones_page(void);
@@ -25,40 +25,38 @@ int sprintf();
 
 void draw_sponsor_deal_page(void)
 {
-    struct {
-        int format4;
-        int format3;
-        int format2;
-        int format1;
-        int x;
-        unsigned char team[32];
-        int saved_mode;
-        char text[100];
-    } f;
+    int saved_mode_6;
+    int format4_2;
+    char this_text[100];
+    int format3_2;
+    int i;
+    unsigned char the_team[32];
+    int format2_2;
+    int format1_2;
 
-    f.x = 0xea;
-    f.saved_mode = page_choice_1;
+    i = 0xea;
+    saved_mode_6 = page_choice_1;
     page_choice_1 = (unsigned int)DAT_0067dc07;
     draw_sponsor_zones_page();
-    page_choice_1 = f.saved_mode;
+    page_choice_1 = saved_mode_6;
     restore_area(0xd6, 0x136, 0xfa, 0x6b);
-    trim_name((&PTR_s_Alonso_Oil_0071e380)[DAT_0067dc07], f.team);
+    trim_name((&sponsor_names)[DAT_0067dc07], the_team);
     LoadStringA(app_instance, 0x1888, &text_buffer, 0xff);
-    f.format1 = (int)&text_buffer;
-    sprintf(f.text, f.format1, f.team);
-    draw_text(f.text, f.x, 0x13a, 0);
+    format1_2 = (int)&text_buffer;
+    sprintf(this_text, format1_2, the_team);
+    draw_text(this_text, i, 0x13a, 0);
     LoadStringA(app_instance, 0x1889, &text_buffer, 0xff);
-    f.format2 = (int)&text_buffer;
-    sprintf(f.text, f.format2,
+    format2_2 = (int)&text_buffer;
+    sprintf(this_text, format2_2,
         prefixed_money_text((int)&DAT_00718670, DAT_0067dc08),
         &team_names + (unsigned int)teams[player_team].name * 0x14);
-    draw_text(f.text, f.x, 0x14a, 0);
+    draw_text(this_text, i, 0x14a, 0);
     LoadStringA(app_instance, 0x188a, &text_buffer, 0xff);
-    f.format3 = (int)&text_buffer;
-    sprintf(f.text, f.format3);
-    draw_text(f.text, f.x, 0x15a, 0);
+    format3_2 = (int)&text_buffer;
+    sprintf(this_text, format3_2);
+    draw_text(this_text, i, 0x15a, 0);
     LoadStringA(app_instance, 0x188b, &text_buffer, 0xff);
-    f.format4 = (int)&text_buffer;
-    sprintf(f.text, f.format4);
-    draw_text(f.text, f.x, 0x168, 0);
+    format4_2 = (int)&text_buffer;
+    sprintf(this_text, format4_2);
+    draw_text(this_text, i, 0x168, 0);
 }

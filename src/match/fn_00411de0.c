@@ -19,7 +19,7 @@ extern unsigned int framebuffer;
 extern unsigned int main_window;
 extern unsigned int memory_dc;
 extern unsigned int palette;
-extern unsigned char DAT_00715008;
+extern unsigned char media_folder;
 extern char s_I_don_t_think_this_is_a_real_PCX_00715c54[];
 extern char s_PCX_loader_00715c48[];
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
@@ -27,7 +27,7 @@ unsigned int FUN_00412380(unsigned char *screen, unsigned char *param_2, int par
 int FUN_004127b0(int colours);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
-int FUN_0044dae0(int colours, int count);
+int set_system_colours(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 int free();
 int malloc();
@@ -57,7 +57,7 @@ unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height_
     f.screen = framebuffer;
     f.file = _lopen(name, 0);
     if (f.file == -1) {
-        strcpy(f.filename, &DAT_00715008);
+        strcpy(f.filename, &media_folder);
         strcat(f.filename, name);
         f.file = _lopen(f.filename, 0);
         if (f.file == -1) {
@@ -149,7 +149,7 @@ valid_header:
             f.color_table[f.palette_index * 4] = f.system_palette[f.palette_index].peBlue;
             f.color_table[f.palette_index * 4 + 3] = 0;
         }
-        palette = (HPALETTE)FUN_0044dae0(f.color_table, 0x100);
+        palette = (HPALETTE)set_system_colours(f.color_table, 0x100);
         use_palette(window_dc, palette, 0);
         WinGSetDIBColorTable(memory_dc, 0, 0x100, f.color_table);
     }

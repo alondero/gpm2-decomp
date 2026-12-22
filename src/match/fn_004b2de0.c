@@ -18,12 +18,10 @@ int __stdcall mciSendCommandA(int, int, int, int);
 
 void FUN_004b2de0(unsigned int name, int param_2)
 {
-    struct {
-        int pad_low;
-        int result;
-        int command;
-        int pad_high;
-    } s;
+    int pad_high;
+    int command_2;
+    int the_result;
+    int pad_low;
 
     if ((game_options & 2) != 0) {
         if (DAT_0061b23c != 0) {
@@ -32,9 +30,9 @@ void FUN_004b2de0(unsigned int name, int param_2)
         else {
             param_2 = 0;
         }
-        s.command = 2;
+        command_2 = 2;
         mciSendCommandA((unsigned int)DAT_007191f4, 0x814, 2, 0);
-        DAT_0061b230 = s.result;
+        DAT_0061b230 = the_result;
         DAT_0061b258 = 1;
         FUN_004b81e0(s_play_fx_sample_007193b0);
         FUN_004b3690(param_2, name);

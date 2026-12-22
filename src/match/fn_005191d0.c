@@ -14,7 +14,7 @@ extern unsigned char DAT_0071c170[];
 int palette_is_black();
 void hide_and_fade();
 int no_key_action();
-void FUN_0050ac70();
+void stop_waiting_cursor();
 void stop_movie();
 void FUN_004f8bf0();
 void show_live_results_page();
@@ -33,7 +33,7 @@ void show_race_list_page(void)
     if (palette_is_black() != 0) {
         hide_and_fade((int)no_key_action, 0);
     }
-    FUN_0050ac70();
+    stop_waiting_cursor();
     stop_movie(0);
     FUN_004f8bf0();
     race_page_open = 0;

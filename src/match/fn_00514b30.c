@@ -24,74 +24,72 @@ int sprintf();
 
 void FUN_00514b30(int redraw)
 {
-    struct {
-        int text_2;
-        int text_3;
-        int format;
-        int text_4;
-        int loop;
-        int y;
-        int temp;
-        int base;
-        int uid;
-        char text[100];
-        int color;
-    } f;
+    int text_8;
+    int text_7;
+    int format_a;
+    int text_4;
+    int this_loop;
+    int f;
+    int this_temp;
+    int the_base;
+    int uid_4;
+    char this_text[100];
+    int this_color;
 
-    f.loop = 0;
+    this_loop = 0;
     if (redraw != 0) {
         restore_area(0x9a, 0xdc, 0xbe, 0xb4);
         restore_area(0x32, 0xdc, 0x46, 0xb4);
     }
-    f.y = 0x78;
+    f = 0x78;
     text_colour = 0xdc;
-    f.base = (int)&cars[page_choice_3].tyres[(unsigned int)cars[page_choice_3].tyre_set];
-    f.y = 0xe0;
-    for (; f.loop < 8; f.loop = f.loop + 1) {
-        draw_bevel(0x99, f.y - 2, 0x152, f.y + 0x12, 0xb, 10, 0);
-        if (((unsigned int)cars[page_choice_3].tyre_set == f.loop) &&
-            ((unsigned int)*(unsigned char *)f.base != 0)) {
+    the_base = (int)&cars[page_choice_3].tyres[(unsigned int)cars[page_choice_3].tyre_set];
+    f = 0xe0;
+    for (; this_loop < 8; this_loop = this_loop + 1) {
+        draw_bevel(0x99, f - 2, 0x152, f + 0x12, 0xb, 10, 0);
+        if (((unsigned int)cars[page_choice_3].tyre_set == this_loop) &&
+            ((unsigned int)*(unsigned char *)the_base != 0)) {
             text_colour = 100;
-            f.color = (int)text_colour;
+            this_color = (int)text_colour;
         }
         else {
             text_colour = 0xb;
-            f.color = (int)text_colour;
+            this_color = (int)text_colour;
         }
-        if (f.loop == 7) {
+        if (this_loop == 7) {
             LoadStringA(app_instance, 0x1ca5, &text_buffer, 0xff);
-            f.text_4 = (int)&text_buffer;
-            draw_text(f.text_4, 0x33, f.y, 0);
+            text_4 = (int)&text_buffer;
+            draw_text(text_4, 0x33, f, 0);
         }
         else {
             LoadStringA(app_instance, 0x1ca6, &text_buffer, 0xff);
-            f.format = (int)&text_buffer;
-            sprintf(f.text, f.format, f.loop + 1);
-            f.temp = draw_text(f.text, 0x33, f.y, 0);
+            format_a = (int)&text_buffer;
+            sprintf(this_text, format_a, this_loop + 1);
+            this_temp = draw_text(this_text, 0x33, f, 0);
         }
-        if ((unsigned int)cars[page_choice_3].tyres[f.loop].compound != 0) {
-            if (f.loop == 7) {
+        if ((unsigned int)cars[page_choice_3].tyres[this_loop].compound != 0) {
+            if (this_loop == 7) {
                 LoadStringA(app_instance, 0x1ca7, &text_buffer, 0xff);
-                f.text_3 = (int)&text_buffer;
-                draw_text(f.text_3, 0x9c, f.y, 0);
+                text_7 = (int)&text_buffer;
+                draw_text(text_7, 0x9c, f, 0);
             }
             else {
-                f.uid = FUN_00514f50((unsigned int)cars[page_choice_3].tyres[f.loop].compound);
-                LoadStringA(app_instance, f.uid, &text_buffer, 0xff);
-                f.text_2 = (int)&text_buffer;
-                f.temp = draw_text(f.text_2, 0x9c, f.y, 0);
+                uid_4 = FUN_00514f50((unsigned int)cars[page_choice_3].tyres[this_loop].compound);
+                LoadStringA(app_instance, uid_4, &text_buffer, 0xff);
+                text_8 = (int)&text_buffer;
+                this_temp = draw_text(text_8, 0x9c, f, 0);
             }
-            sprintf(f.text, &DAT_0071bf98,
-                (unsigned int)cars[page_choice_3].tyres[f.loop].laps);
-            f.temp = draw_centred_text(f.text, 0xfa, f.y, 0);
-            draw_bar(0x11b, f.y, 0x32, 0x10,
-                (int)(char)cars[page_choice_3].tyres[f.loop].condition, 100, 0x1c);
-            sprintf(f.text, s__d____0071bf9c,
-                (int)(char)cars[page_choice_3].tyres[f.loop].condition);
-            text_colour = (unsigned char)f.color;
-            f.temp = draw_centred_text(f.text, 0x139, f.y, 0);
+            sprintf(this_text, &DAT_0071bf98,
+                (unsigned int)cars[page_choice_3].tyres[this_loop].laps);
+            this_temp = draw_centred_text(this_text, 0xfa, f, 0);
+            draw_bar(0x11b, f, 0x32, 0x10,
+                (int)(char)cars[page_choice_3].tyres[this_loop].condition, 100, 0x1c);
+            sprintf(this_text, s__d____0071bf9c,
+                (int)(char)cars[page_choice_3].tyres[this_loop].condition);
+            text_colour = (unsigned char)this_color;
+            this_temp = draw_centred_text(this_text, 0x139, f, 0);
         }
-        f.y = f.y + 0x16;
+        f = f + 0x16;
     }
     if (redraw != 0) {
         show_area(0x99, 0xdc, 0xbe, 0xb4);

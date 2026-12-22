@@ -5,19 +5,19 @@
 
 extern char DAT_006b2250[];
 extern char DAT_006b3690[];
-extern char DAT_006b3940[];
+extern char invented_names[];
 extern char DAT_006b9560[];
 extern short player_team;
-extern char DAT_006e89ef;
+extern char menu_mode;
 extern unsigned char DAT_00715f8f;
 extern char DAT_00715fc0[];
-extern char DAT_00716050[];
+extern char rating_bars[];
 extern char DAT_007160f0[];
 extern char DAT_007162f8[];
 extern char DAT_00716308[];
 extern char DAT_0071cd30[];
 extern char DAT_0071cd88[];
-extern char DAT_0071ce00[];
+extern char supplier_bars[];
 extern char manager_names[];
 extern char DAT_0071d940[];
 extern char DAT_0071ddf8[];
@@ -27,19 +27,19 @@ extern char DAT_0071dfc0[];
 extern char DAT_0071e058[];
 extern char DAT_0071e110[];
 extern char DAT_0071e1a0[];
-extern char DAT_0071e380[];
+extern char sponsor_names[];
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int load_file();
 extern int load_backdrop();
 extern int FUN_0042cbc0();
-extern int FUN_0042cbf0();
+extern int load_large_buttons();
 extern int FUN_0042cc20();
 extern int FUN_0043a250();
 extern int FUN_0043ae60();
 extern int FUN_0043b340();
 extern int trim_name();
-extern int FUN_00537cf0();
+extern int name_suppliers();
 extern int strcpy();
 extern int strlen();
 
@@ -199,10 +199,10 @@ void FUN_0042bf70(void)
     FUN_0043b340();
     FUN_0043ae60();
     for (i = 0; i < 0x32; i++) {
-        trim_name((int)(DAT_006b3940 + i * 0x14), (int)(DAT_006b3940 + i * 0x14));
+        trim_name((int)(invented_names + i * 0x14), (int)(invented_names + i * 0x14));
     }
     for (i = 0; i < 0x1a; i++) {
-        trim_name(*(int *)(DAT_0071e380 + i * 4), *(int *)(DAT_0071e380 + i * 4));
+        trim_name(*(int *)(sponsor_names + i * 4), *(int *)(sponsor_names + i * 4));
     }
     for (i = 0; i < 0xd; i++) {
         trim_name(*(int *)(manager_names + i * 4), *(int *)(manager_names + i * 4));
@@ -214,15 +214,15 @@ void FUN_0042bf70(void)
         strcpy(*(int *)(DAT_0071cd88 + i * 4), *(int *)(DAT_00715fc0 + i * 4));
     }
     for (i = 0; i < 0xa; i++) {
-        strcpy(*(int *)(DAT_00716050 + i * 4), (int)(local_3c_p + i * 6));
-        strcpy(*(int *)(DAT_0071cd30 + i * 4), *(int *)(DAT_00716050 + i * 4));
-        strcpy(*(int *)(DAT_0071ce00 + i * 4), *(int *)(DAT_00716050 + i * 4));
-        strcpy(*(int *)(DAT_007160f0 + i * 4), *(int *)(DAT_00716050 + i * 4));
-        for (j = 0; strlen(*(int *)(DAT_00716050 + i * 4)) > j; j++) {
+        strcpy(*(int *)(rating_bars + i * 4), (int)(local_3c_p + i * 6));
+        strcpy(*(int *)(DAT_0071cd30 + i * 4), *(int *)(rating_bars + i * 4));
+        strcpy(*(int *)(supplier_bars + i * 4), *(int *)(rating_bars + i * 4));
+        strcpy(*(int *)(DAT_007160f0 + i * 4), *(int *)(rating_bars + i * 4));
+        for (j = 0; strlen(*(int *)(rating_bars + i * 4)) > j; j++) {
             *(char *)(*(int *)(DAT_007160f0 + i * 4) + j) = *(char *)(*(int *)(DAT_007160f0 + i * 4) + j) + 2;
         }
     }
-    FUN_00537cf0();
+    name_suppliers();
     for (j = 0; j < 0x13; j++) {
         local_40_b = 3;
         local_a4_h = 2;
@@ -376,7 +376,7 @@ void FUN_0042bf70(void)
     }
     FUN_0042cc20();
     load_backdrop((int)DAT_00716308, 0x104);
-    DAT_006e89ef = 0xb;
+    menu_mode = 0xb;
     FUN_0042cbc0();
-    FUN_0042cbf0();
+    load_large_buttons();
 }

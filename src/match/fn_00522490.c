@@ -3,73 +3,69 @@
 
 #include "car.h"
 
-int FUN_00522490(int car)
+int last_split_passed(int car)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_24;
-        int i;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int result;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int result_2;
+    int local_9;
+    int local_14;
+    int local_12;
+    int local_18;
+    int i;
+    int local_2;
+    int local_1;
 
-    _f.result = -1;
-    _f.local_24 = -1;
-    _f.local_8 = -1;
-    _f.local_14 = -1;
-    _f.local_1c = -1;
-    _f.local_4 = -1;
-    return cars[car].field_5a0;
-    for (_f.i = 0; _f.i < 3; _f.i++) {
-        _f.local_18 = 1;
-        _f.local_24 = _f.result;
-        switch (_f.i) {
+    result_2 = -1;
+    local_2 = -1;
+    local_8 = -1;
+    local_14 = -1;
+    local_1 = -1;
+    local_12 = -1;
+    return cars[car].last_split;
+    for (i = 0; i < 3; i++) {
+        local_18 = 1;
+        local_2 = result_2;
+        switch (i) {
         case 0:
-            _f.local_c = (int)cars[car].field_594;
+            local_9 = (int)cars[car].time_at_line;
             break;
         case 1:
-            _f.local_c = (int)cars[car].field_57c;
+            local_9 = (int)cars[car].time_at_split_1;
             break;
         case 2:
-            _f.local_c = (int)cars[car].field_588;
+            local_9 = (int)cars[car].time_at_split_2;
             break;
         }
-        if (*(short *)(_f.local_c) != -1) {
-            if (*(short *)(_f.local_c + 2) > _f.local_8) {
-                _f.result = _f.i;
+        if (*(short *)(local_9) != -1) {
+            if (*(short *)(local_9 + 2) > local_8) {
+                result_2 = i;
             }
             else {
-                if (*(short *)(_f.local_c + 2) == _f.local_8) {
-                    if (*(short *)(_f.local_c + 4) > _f.local_14) {
-                        _f.result = _f.i;
+                if (*(short *)(local_9 + 2) == local_8) {
+                    if (*(short *)(local_9 + 4) > local_14) {
+                        result_2 = i;
                     }
                     else {
-                        if (*(short *)(_f.local_c + 4) == _f.local_14) {
-                            if (*(short *)(_f.local_c + 6) > _f.local_1c) {
-                                _f.result = _f.i;
+                        if (*(short *)(local_9 + 4) == local_14) {
+                            if (*(short *)(local_9 + 6) > local_1) {
+                                result_2 = i;
                             }
                             else {
-                                if (*(short *)(_f.local_c + 6) == _f.local_1c && *(short *)(_f.local_c + 8) > _f.local_4) {
-                                    _f.result = _f.i;
+                                if (*(short *)(local_9 + 6) == local_1 && *(short *)(local_9 + 8) > local_12) {
+                                    result_2 = i;
                                 }
                             }
                         }
                     }
                 }
             }
-            if ((_f.local_24 + 0) != _f.result) {
-                _f.local_8 = *(short *)(_f.local_c + 2);
-                _f.local_14 = *(short *)(_f.local_c + 4);
-                _f.local_1c = *(short *)(_f.local_c + 6);
-                _f.local_4 = *(short *)(_f.local_c + 8);
+            if (local_2 != result_2) {
+                local_8 = *(short *)(local_9 + 2);
+                local_14 = *(short *)(local_9 + 4);
+                local_1 = *(short *)(local_9 + 6);
+                local_12 = *(short *)(local_9 + 8);
             }
         }
     }
-    return _f.result;
+    return result_2;
 }

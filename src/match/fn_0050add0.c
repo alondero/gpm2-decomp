@@ -11,7 +11,7 @@ extern unsigned short first_finisher;
 extern unsigned char DAT_00651240;
 extern short DAT_00651b48;
 extern unsigned char DAT_00661137;
-extern unsigned short DAT_0066d252;
+extern unsigned short laps_to_run;
 extern unsigned char DAT_0066d268;
 extern short car_count;
 extern unsigned char session_type;
@@ -23,7 +23,7 @@ int FUN_00486220();
 int FUN_004877e0();
 int FUN_00487f10();
 int show_qualifying_times_page();
-int FUN_0050ac70();
+int stop_waiting_cursor();
 int set_session_started();
 int show_start_lights_page();
 int show_race_list_page();
@@ -34,11 +34,11 @@ void FUN_0050add0(int param_1)
 {
     int car;
 
-    FUN_0050ac70();
+    stop_waiting_cursor();
     DAT_00651b48 = 0;
     set_session_started(0);
     race_flags = 0;
-    DAT_0066d252 = ((race_flags & 8) != 0 || session_type != 5) ? 3 : session_track.laps;
+    laps_to_run = ((race_flags & 8) != 0 || session_type != 5) ? 3 : session_track.laps;
     if (param_1 != 0 && session_type >= 4) {
         DAT_00661137 = 1;
     }
@@ -48,7 +48,7 @@ void FUN_0050add0(int param_1)
     }
     DAT_00651240 = 0;
     if (session_type == 4) {
-        DAT_0066d252 = 1;
+        laps_to_run = 1;
     }
     if (session_type != 5) {
         FUN_0051f7a0();

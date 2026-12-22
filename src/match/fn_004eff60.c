@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004eff60.
 
+#include "supplier.h"
+
 extern short page_context;
 extern int page_choice_1;
-extern char DAT_006bec10;
-extern char DAT_006bec2e;
 extern short player_team;
 extern char DAT_0071b2a4;
 int no_key_action(void);
@@ -28,7 +28,7 @@ void show_tyre_contract_page(void)
 
     for (i = 0; i < 5; i = i + 1) {
         abStack_24[i * 6 + 4] = (unsigned char)i;
-        *(int *)(abStack_24 + i * 6) = 10 - *(short *)(&DAT_006bec2e + i * 0x24);
+        *(int *)(abStack_24 + i * 6) = 10 - tyre_suppliers[i].quality;
     }
     qsort(abStack_24, 5, 6, compare_unsigned);
     page_choice_1 = (int)player_team;
@@ -41,7 +41,7 @@ void show_tyre_contract_page(void)
     add_control(0, &DAT_0071b2a4, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     this_y = 0x56;
     for (i = 0; i < 5; i = i + 1) {
-        add_control(abStack_24[i * 6 + 4], &DAT_006bec10 + (unsigned int)abStack_24[i * 6 + 4] * 0x24, 0x1b
+        add_control(abStack_24[i * 6 + 4], tyre_suppliers[(unsigned int)abStack_24[i * 6 + 4]].name, 0x1b
             , this_y, 5, 0, 0, 0, 0);
         this_y = this_y + 0x26;
     }

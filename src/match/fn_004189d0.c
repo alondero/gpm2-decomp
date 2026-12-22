@@ -12,7 +12,7 @@ extern int DAT_0069c920;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern int DAT_006b7414;
+extern int asking_price;
 extern char DAT_006b7418;
 extern int DAT_006b7420;
 extern int DAT_006b7578;
@@ -46,20 +46,16 @@ extern int sprintf();
 
 void driver_offer_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int label;
-        int label_2;
-        int title;
-        int text;
-        int title_2;
-        int control_value;
-        int letter_number;
-    } _f;
-#pragma pack(pop)
+    int letter_number_6;
+    int the_control_value;
+    int this_label;
+    int title_2;
+    int title_7;
+    int the_text;
+    int label;
 
     if (active_control >= 0) {
-        _f.control_value = page_controls[active_control].value;
+        the_control_value = page_controls[active_control].value;
     }
     switch (active_control) {
     case -1:
@@ -75,10 +71,10 @@ void driver_offer_page_action(void)
     case 2:
         if (atoi((int)(page_text + 0x64)) <= 0) {
             LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-            _f.title_2 = (int)title_buffer;
+            title_2 = (int)title_buffer;
             LoadStringA(app_instance, 0x1ff3, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_message(main_window, _f.text, _f.title_2, 0);
+            the_text = (int)text_buffer;
+            show_message(main_window, the_text, title_2, 0);
             sprintf((int)(page_text + 0x64), (int)DAT_00715d60, drivers[page_choice_1].contract_races);
             draw_control(2, 0);
         }
@@ -88,22 +84,22 @@ void driver_offer_page_action(void)
         break;
     }
     if (active_control > 5) {
-        switch (_f.control_value) {
+        switch (the_control_value) {
         case 1:
-            _f.letter_number = FUN_00419950(player_team, page_choice_1, atol((int)(page_text + 0x32)), atoi((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), page_choice_3);
-            if (_f.letter_number != 0) {
-                FUN_00426fe0(_f.letter_number, atol((int)(page_text + 0x32)), atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)));
-                if (_f.letter_number == 0x47) {
+            letter_number_6 = FUN_00419950(player_team, page_choice_1, atol((int)(page_text + 0x32)), atoi((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)), page_choice_3);
+            if (letter_number_6 != 0) {
+                FUN_00426fe0(letter_number_6, atol((int)(page_text + 0x32)), atol((int)(page_text + 0x64)), atol((int)(page_text + 0x96)), atol((int)(page_text + 0xc8)));
+                if (letter_number_6 == 0x47) {
                     DAT_006b7420 = 8;
                     DAT_006b7578 = page_choice_1;
-                    show_illegal_car_letter_page(_f.letter_number);
+                    show_illegal_car_letter_page(letter_number_6);
                     FUN_00419450(player_team, page_choice_1, page_choice_3);
                 }
                 else {
-                    if (_f.letter_number == 0x48 && drivers[page_choice_1].team != player_team) {
+                    if (letter_number_6 == 0x48 && drivers[page_choice_1].team != player_team) {
                         DAT_006b7420 = 8;
                         DAT_006b7578 = page_choice_1;
-                        show_illegal_car_letter_page(_f.letter_number);
+                        show_illegal_car_letter_page(letter_number_6);
                     }
                 }
             }
@@ -125,17 +121,17 @@ void driver_offer_page_action(void)
             }
             return;
         case 4:
-            DAT_006b7414 = contract_value(page_choice_1);
+            asking_price = contract_value(page_choice_1);
             DAT_0069c920 = driver_name(page_choice_1);
             LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
-            _f.title = (int)text_buffer;
-            open_panel(_f.title, 0x140, 0x100, 0, (int)DAT_00418f70, (int)DAT_00419000);
+            title_7 = (int)text_buffer;
+            open_panel(title_7, 0x140, 0x100, 0, (int)DAT_00418f70, (int)DAT_00419000);
             LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
-            _f.label_2 = (int)text_buffer;
-            add_panel_control(0, _f.label_2, 0, 0, 2, 0x79, 1, 0, 0x5000);
+            label = (int)text_buffer;
+            add_panel_control(0, label, 0, 0, 2, 0x79, 1, 0, 0x5000);
             LoadStringA(app_instance, 0x12f5, (int)text_buffer, 0xff);
-            _f.label = (int)text_buffer;
-            add_panel_control(0, _f.label, 0, 0, 2, 0x6e, 1, 0, 0x4100);
+            this_label = (int)text_buffer;
+            add_panel_control(0, this_label, 0, 0, 2, 0x6e, 1, 0, 0x4100);
             show_panel(0);
             return;
         }

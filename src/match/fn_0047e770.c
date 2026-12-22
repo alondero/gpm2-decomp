@@ -10,11 +10,11 @@ extern unsigned int page_button_pictures;
 extern char s_sponbutt_edy_007186c0[];
 extern char s_sponpics_edy_007186d0[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
-int FUN_0047e7f0(void);
+int sort_sponsors(void);
 
 void FUN_0047e770(void)
 {
-    FUN_0047e7f0();
+    sort_sponsors();
     page_choice_1 = 0;
     control_pictures = page_button_pictures;
     load_file(s_sponbutt_edy_007186c0, control_pictures, 0xa500);

@@ -11,13 +11,13 @@ extern int main_window;
 extern int app_instance;
 extern int close_panel();
 extern int show_message();
-extern int FUN_0045bae0();
-extern int FUN_0045c000();
+extern int fit_part();
+extern int take_spare_parts();
 extern int FUN_0046daa0();
 extern int FUN_0046db80();
 extern int FUN_0046e810();
 extern int FUN_0046e8c0();
-extern int FUN_0046ec20();
+extern int reload_part_pictures();
 extern int money_text();
 extern int newest_part();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -25,54 +25,50 @@ extern int sprintf();
 
 void FUN_0046e0b0(int team, int seat, int param_3, int param_4)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int format;
-        int component;
-        int amount;
-        int work;
-        int local_124;
-        int i;
-        int cost;
-        char text[200];
-        int part;
-        char local_4c[76];
-    } _f;
-#pragma pack(pop)
+    int the_cost;
+    char local_8[76];
+    int this_component;
+    int the_work;
+    int title_m;
+    int part_2;
+    int format_2;
+    int local_1;
+    int i;
+    int amount_5;
+    char this_text[200];
 
-    _f.amount = 0;
-    _f.work = 0;
-    for (_f.component = param_3; _f.component < param_4; _f.component++) {
-        if (FUN_0046e8c0(team, seat, _f.component) != 0) {
-            _f.cost = 0x7fffffff;
-            _f.part = newest_part(team, _f.component);
-            for (_f.i = 0; _f.i <= _f.part; _f.i++) {
-                if (parts[(_f.component << 4) + _f.i].cost <= _f.cost) {
-                    _f.local_124 = ((unsigned char (*)[16])(DAT_0069f16c + team * 0xe78 + _f.i))[_f.component][0];
-                    _f.cost = parts[(_f.component << 4) + _f.local_124].cost;
-                    *(int *)(_f.local_4c + _f.component * 4) = _f.local_124;
+    amount_5 = 0;
+    the_work = 0;
+    for (this_component = param_3; this_component < param_4; this_component++) {
+        if (FUN_0046e8c0(team, seat, this_component) != 0) {
+            the_cost = 0x7fffffff;
+            part_2 = newest_part(team, this_component);
+            for (i = 0; i <= part_2; i++) {
+                if (parts[(this_component << 4) + i].cost <= the_cost) {
+                    local_1 = ((unsigned char (*)[16])(DAT_0069f16c + team * 0xe78 + i))[this_component][0];
+                    the_cost = parts[(this_component << 4) + local_1].cost;
+                    *(int *)(local_8 + this_component * 4) = local_1;
                 }
             }
-            _f.amount += parts[*(int *)(_f.local_4c + _f.component * 4) + (_f.component << 4)].cost;
-            _f.work += 0xa;
+            amount_5 += parts[*(int *)(local_8 + this_component * 4) + (this_component << 4)].cost;
+            the_work += 0xa;
         }
     }
-    if (FUN_0046db80(team, _f.work, _f.amount) != 0) {
+    if (FUN_0046db80(team, the_work, amount_5) != 0) {
         LoadStringA(app_instance, 0x271a, (int)text_buffer, 0xff);
-        _f.format = (int)text_buffer;
-        sprintf((int)_f.text, _f.format, money_text(_f.amount));
+        format_2 = (int)text_buffer;
+        sprintf((int)this_text, format_2, money_text(amount_5));
         LoadStringA(app_instance, 0x26fa, (int)title_buffer, 0xff);
-        _f.title = (int)title_buffer;
-        if (show_message(main_window, (int)_f.text, _f.title, 1) == 1) {
-            for (_f.component = param_3; _f.component < param_4; _f.component++) {
-                if (FUN_0046e8c0(team, seat, _f.component) != 0 && FUN_0045bae0(team, seat, _f.component, *(int *)(_f.local_4c + _f.component * 4), 0) == 0 && FUN_0045c000(team, ((unsigned char (*)[16])(DAT_0069f16c + team * 0xe78 + _f.i))[_f.component][0]) != 0) {
-                    FUN_0045bae0(team, seat, _f.component, ((unsigned char (*)[16])(&teams[team].part_owned[0][FUN_0046e810(team, _f.component)]))[_f.component][0], 0);
+        title_m = (int)title_buffer;
+        if (show_message(main_window, (int)this_text, title_m, 1) == 1) {
+            for (this_component = param_3; this_component < param_4; this_component++) {
+                if (FUN_0046e8c0(team, seat, this_component) != 0 && fit_part(team, seat, this_component, *(int *)(local_8 + this_component * 4), 0) == 0 && take_spare_parts(team, ((unsigned char (*)[16])(DAT_0069f16c + team * 0xe78 + i))[this_component][0]) != 0) {
+                    fit_part(team, seat, this_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][FUN_0046e810(team, this_component)]))[this_component][0], 0);
                 }
             }
             FUN_0046daa0(team, seat);
             close_panel(4);
-            FUN_0046ec20();
+            reload_part_pictures();
         }
     }
 }

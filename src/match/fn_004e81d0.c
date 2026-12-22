@@ -22,20 +22,18 @@ int sprintf();
 
 void news_flash_page_action(void)
 {
-    struct frame {
-        char *title;
-        char *format;
-        char text[300];
-    } f;
+    char this_text[300];
+    char *this_format;
+    char *this_title;
 
     if (active_control == 1) {
         if (DAT_005bb142 == ' ') {
             LoadStringA(app_instance, 7999, &text_buffer, 0xff);
-            f.format = &text_buffer;
-            sprintf(f.text, f.format, money_text(DAT_005bb148));
+            this_format = &text_buffer;
+            sprintf(this_text, this_format, money_text(DAT_005bb148));
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            f.title = &title_buffer;
-            show_message(main_window, f.text, f.title, 0);
+            this_title = &title_buffer;
+            show_message(main_window, this_text, this_title, 0);
             book_payment((int)player_team, 0x1b, DAT_005bb148);
         }
         (*DAT_005b42f4)();

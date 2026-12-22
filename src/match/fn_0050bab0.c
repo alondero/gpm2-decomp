@@ -11,7 +11,7 @@ void start_page_timer();
 int FUN_0050b920();
 void FUN_0050bca0();
 void wait_for_network();
-void FUN_00523150();
+void add_system_menu();
 
 void start_lights_page_action()
 {
@@ -27,7 +27,7 @@ void start_lights_page_action()
             FUN_0050bca0();
             wait_for_network(0x5dc);
             if (network_mode != 0 && network_mode == 2) {
-                FUN_00523150();
+                add_system_menu();
             }
         }
     }

@@ -10,8 +10,8 @@ extern char DAT_0069c93e;
 extern unsigned short DAT_0069c944;
 extern short DAT_0069c946;
 extern char DAT_0069c948;
-extern char DAT_0069c990;
-extern char DAT_006dfb10;
+extern char drop_down_menu;
+extern char panel_pictures;
 extern char ui_mode;
 extern int panel_flags;
 extern int panel_control;
@@ -28,23 +28,21 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void show_drop_down_panel(int control, unsigned char param_2, unsigned int param_3)
 {
-    struct {
-        int loop;
-        int dead;
-        int y;
-        int x;
-        int width;
-    } frame;
+    int i;
+    int the_width;
+    int loop_l;
+    int j;
+    int the_dead;
 
-    frame.loop = 0;
-    frame.x = page_controls[control].left;
-    frame.y = page_controls[control].top;
-    frame.width = page_controls[control].right - frame.x;
+    loop_l = 0;
+    i = page_controls[control].left;
+    j = page_controls[control].top;
+    the_width = page_controls[control].right - i;
     DAT_0069c8cd = 0;
     if (ui_mode == '\n') {
-        frame.x = panel_controls[control].left;
-        frame.y = panel_controls[control].top;
-        frame.width = panel_controls[control].right - frame.x;
+        i = panel_controls[control].left;
+        j = panel_controls[control].top;
+        the_width = panel_controls[control].right - i;
         if (panel_controls[control].bottom - panel_controls[control].top == 0x20) {
             DAT_0069c8cd = 1;
         }
@@ -54,33 +52,33 @@ void show_drop_down_panel(int control, unsigned char param_2, unsigned int param
         0x20) {
         DAT_0069c8cd = 1;
     }
-    DAT_0069c990 = param_2;
+    drop_down_menu = param_2;
     DAT_0069c93e = 0xff;
-    frame.dead = 0x12f0;
+    the_dead = 0x12f0;
     DAT_0069c948 = 1;
     DAT_0069c8b0 = 0;
     DAT_0069c8bc = param_3;
     if (DAT_0069c8cd == 1) {
-        draw_shadowed_picture(0x15, frame.x, frame.y, 0x20, 0x20, &DAT_006dfb10);
-        show_area(frame.x, frame.y, 0x20, 0x20);
+        draw_shadowed_picture(0x15, i, j, 0x20, 0x20, &panel_pictures);
+        show_area(i, j, 0x20, 0x20);
     }
     open_panel(&DAT_00717378, 0, 0, 1, draw_drop_down_panel, drop_down_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 4;
-    DAT_0069c944 = (unsigned short)frame.x;
+    DAT_0069c944 = (unsigned short)i;
     if (DAT_0069c8cd == 1) {
-        DAT_0069c946 = (short)0x1c + frame.y;
-        frame.y = frame.y - 4;
+        DAT_0069c946 = (short)0x1c + j;
+        j = j - 4;
     }
     else {
-        DAT_0069c946 = (short)(frame.y + 0x14);
-        frame.y = frame.y - 0xc;
+        DAT_0069c946 = (short)(j + 0x14);
+        j = j - 0xc;
     }
-    for (; frame.loop < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)param_2 * 2);
-        frame.loop = frame.loop + 1) {
-        FUN_00407420(frame.loop, DAT_0069c944 - 0x10, frame.y, frame.width, 0x10);
-        frame.y = frame.y + 0x10;
+    for (; loop_l < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)param_2 * 2);
+        loop_l = loop_l + 1) {
+        FUN_00407420(loop_l, DAT_0069c944 - 0x10, j, the_width, 0x10);
+        j = j + 0x10;
     }
     FUN_00407420(0xffffffff, 0, 0, 0x280, 0x1cc);
     show_panel(0);

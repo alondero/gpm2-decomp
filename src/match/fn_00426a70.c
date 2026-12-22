@@ -19,7 +19,7 @@ int load_team_drivers_page(void);
 int show_pick_driver_to_hire_panel(void);
 int show_staff_page(void);
 unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
-unsigned int FUN_0045bae0(int team, int seat, int component, int param_4, int param_5);
+unsigned int fit_part(int team, int seat, int component, int part, int param_5);
 int next_event(void);
 unsigned char * newest_part(int team, int component);
 int show_vacancy_panel(void);
@@ -52,7 +52,7 @@ void illegal_car_letter_page_action(void)
                     }
                     teams[player_team].mechanics.available =
                         teams[player_team].mechanics.available + 10;
-                    FUN_0045bae0((int)player_team,
+                    fit_part((int)player_team,
                         events[(unsigned int)event_index].values[1], component, this_part
                         , 0);
                 }

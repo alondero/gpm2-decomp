@@ -22,58 +22,56 @@ int sprintf();
 
 void draw_vacancy_panel(void)
 {
-    struct frame {
-        int cache_ec;
-        int cache_e8;
-        int cache_e4;
-        int cache_e0;
-        int cache_dc;
-        int cache_d8;
-        int loop;
-        int y;
-        int x;
-        char text [200];
-    } f;
+    char this_text[200];
+    int this_loop;
+    int the_cache_e0;
+    int e;
+    int the_cache_ec;
+    int f;
+    int cache_e8_a;
+    int this_cache_d8;
+    int the_cache_dc;
+    int cache_e4_a;
 
-    f.x = 0x15e;
-    f.y = 0x50;
-    f.loop = 0;
+    e = 0x15e;
+    f = 0x50;
+    this_loop = 0;
     load_backdrop(s_td_pman2_pcx_007199d0, 0x34);
     text_colour = 0xb;
-    draw_text((&manager_names)[teams[player_team].manager], f.x,
-        f.y, 0);
-    f.y = f.y + 0x14;
+    draw_text((&manager_names)[teams[player_team].manager], e,
+        f, 0);
+    f = f + 0x14;
     if (events[(unsigned int)event_index].kind == 17) {
         LoadStringA(app_instance, events[(unsigned int)event_index].values[1] + 0x131,
             &title_buffer, 0xff);
-        f.cache_d8 = (int)&title_buffer;
+        this_cache_d8 = (int)&title_buffer;
         LoadStringA(app_instance, 0x1b6e, &text_buffer, 0xff);
-        f.cache_dc = (int)&text_buffer;
-        sprintf(f.text, f.cache_dc, f.cache_d8);
+        the_cache_dc = (int)&text_buffer;
+        sprintf(this_text, the_cache_dc, this_cache_d8);
     }
     else {
         LoadStringA(app_instance, events[(unsigned int)event_index].kind + 0x11f, &title_buffer,
             0xff);
-        f.cache_e0 = (int)&title_buffer;
+        the_cache_e0 = (int)&title_buffer;
         LoadStringA(app_instance, 0x1b6e, &text_buffer, 0xff);
-        f.cache_e4 = (int)&text_buffer;
-        sprintf(f.text, f.cache_e4, f.cache_e0);
+        cache_e4_a = (int)&text_buffer;
+        sprintf(this_text, cache_e4_a, the_cache_e0);
     }
-    draw_text(f.text, f.x, f.y, 0);
+    draw_text(this_text, e, f, 0);
     if (events[(unsigned int)event_index].kind == 17) {
-        for (; f.loop < 2; f.loop = f.loop + 1) {
-            f.y = f.y + 0x10;
-            LoadStringA(app_instance, f.loop + 0x8bb, &text_buffer, 0xff);
-            f.cache_e8 = (int)&text_buffer;
-            draw_text((unsigned char *)f.cache_e8, f.x, f.y, 0);
+        for (; this_loop < 2; this_loop = this_loop + 1) {
+            f = f + 0x10;
+            LoadStringA(app_instance, this_loop + 0x8bb, &text_buffer, 0xff);
+            cache_e8_a = (int)&text_buffer;
+            draw_text((unsigned char *)cache_e8_a, e, f, 0);
         }
     }
     else {
-        for (; f.loop < 5; f.loop = f.loop + 1) {
-            f.y = f.y + 0x10;
-            LoadStringA(app_instance, f.loop + 0x8b6, &text_buffer, 0xff);
-            f.cache_ec = (int)&text_buffer;
-            draw_text((unsigned char *)f.cache_ec, f.x, f.y, 0);
+        for (; this_loop < 5; this_loop = this_loop + 1) {
+            f = f + 0x10;
+            LoadStringA(app_instance, this_loop + 0x8b6, &text_buffer, 0xff);
+            the_cache_ec = (int)&text_buffer;
+            draw_text((unsigned char *)the_cache_ec, e, f, 0);
         }
     }
 }

@@ -5,15 +5,13 @@
 
 unsigned int FUN_00464eb0(int team, int seat)
 {
-    struct {
-        short *cursor;
-        int index;
-    } f;
+    int the_index;
+    short *this_cursor;
 
-    f.index = 0;
-    f.cursor = (short *)((int)(chassis[team][seat].part) + 0x2e);
-    for (; f.index < 0x13; f.index = f.index + 1) {
-        if (*f.cursor++ != 0) {
+    the_index = 0;
+    this_cursor = (short *)((int)(chassis[team][seat].part) + 0x2e);
+    for (; the_index < 0x13; the_index = the_index + 1) {
+        if (*this_cursor++ != 0) {
             return 0;
         }
     }

@@ -19,7 +19,7 @@ extern int panel_control;
 extern int active_control;
 extern int show_page();
 extern int start_session();
-extern int FUN_004a1b80();
+extern int point_beside_car();
 extern int FUN_004a39e0();
 
 void grid_editor_page_action(void)
@@ -35,7 +35,7 @@ void grid_editor_page_action(void)
     int count;
 
     local_8 = 0;
-    *(int *)local_14_b = FUN_004a1b80(focus_car, cars[focus_car].lane_offset);
+    *(int *)local_14_b = point_beside_car(focus_car, cars[focus_car].lane_offset);
     local_c_g = *(short *)local_14_b;
     local_10_f = *(short *)((local_14_b + 2));
     if (ui_mode == 0xa) {
@@ -206,7 +206,7 @@ void grid_editor_page_action(void)
     if (local_8 != 0) {
         cars[focus_car].x = *(short *)(track_path + cars[focus_car].track_position * 2);
         cars[focus_car].y = *(short *)(DAT_00678a02 + cars[focus_car].track_position * 2);
-        *(int *)local_14_b = FUN_004a1b80(focus_car, cars[focus_car].lane_offset);
+        *(int *)local_14_b = point_beside_car(focus_car, cars[focus_car].lane_offset);
         cars[focus_car].x = *(short *)local_14_b;
         cars[focus_car].y = *(short *)((local_14_b + 2));
     }

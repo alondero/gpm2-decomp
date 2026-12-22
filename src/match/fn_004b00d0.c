@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b00d0.
 
-extern char DAT_005b0af0[];
+extern char last_grand_prix[];
 extern char latest_news[];
 extern char DAT_005b7980[];
 extern char race_news[];
@@ -17,7 +17,7 @@ extern char DAT_0066d3c0[];
 extern char session_type[];
 extern char DAT_0066dc40[];
 extern char DAT_0066e540[];
-extern char DAT_0067d9d0[];
+extern char shown_cars[];
 extern char DAT_0069cbb0[];
 extern char DAT_0069ced0[];
 extern char race_index[];
@@ -38,19 +38,14 @@ __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 
 int FUN_004b00d0(int file)
 {
-#pragma pack(push, 1)
-    struct {
-        short buffer;
-        char pad_1[2];
-    } _f;
-#pragma pack(pop)
+    short the_buffer;
 
-    _f.buffer = 1;
-    if (_lwrite(file, (int)&_f.buffer, 2) == -1) {
+    the_buffer = 1;
+    if (_lwrite(file, (int)&the_buffer, 2) == -1) {
         return 0;
     }
-    _f.buffer = 3;
-    if (_lwrite(file, (int)&_f.buffer, 2) == -1) {
+    the_buffer = 3;
+    if (_lwrite(file, (int)&the_buffer, 2) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_00716118, 0x132) == -1) {
@@ -62,7 +57,7 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)player_team, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_005b0af0, 0x14) == -1) {
+    if (_lwrite(file, (int)last_grand_prix, 0x14) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_006b2e30, 0x2a4) == -1) {
@@ -137,7 +132,7 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)DAT_00662c80, 0xa488) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0067d9d0, 0x126) == -1) {
+    if (_lwrite(file, (int)shown_cars, 0x126) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)car_incident, 0x27) == -1) {

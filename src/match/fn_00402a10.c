@@ -8,7 +8,7 @@ extern int main_window;
 extern int palette;
 int FUN_004076a0();
 int stop_page_timer();
-int FUN_004b3f60();
+int play_silence();
 int stop_movie();
 int FUN_00504ca0();
 
@@ -16,7 +16,7 @@ void FUN_00402a10(void)
 {
     FUN_00504ca0();
     stop_movie(0);
-    FUN_004b3f60();
+    play_silence();
     stop_page_timer();
     FUN_004076a0();
     WinHelpA((HWND)main_window, "gpmhelp.hlp", 2, 0);

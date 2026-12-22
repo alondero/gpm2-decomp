@@ -22,100 +22,96 @@ extern int sprintf();
 
 void draw_pit_board_panel(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int format;
-        int format_2;
-        int format_3;
-        int format_4;
-        int format_5;
-        int format_6;
-        int format_7;
-        int car;
-        int other_car;
-        int minutes;
-        int y;
-        int car_3;
-        int x;
-        int local_d8;
-        int fraction;
-        int position;
-        char text[200];
-        int seconds;
-    } _f;
-#pragma pack(pop)
+    int format_2;
+    int this_format;
+    int format_7;
+    int format_6;
+    int format;
+    int format_5;
+    int the_format;
+    int car_4;
+    int other_car_7;
+    int the_minutes;
+    int q;
+    int car_3;
+    int a;
+    int local_9;
+    int fraction_6;
+    int position_6;
+    char text_j[200];
+    int this_seconds;
 
-    _f.x = 0x80;
-    _f.y = 0x15a;
-    _f.local_d8 = 0x15a;
-    _f.other_car = 0;
-    _f.car = -1;
-    _f.car_3 = -1;
+    a = 0x80;
+    q = 0x15a;
+    local_9 = 0x15a;
+    other_car_7 = 0;
+    car_4 = -1;
+    car_3 = -1;
     DAT_00651b78 = last_lap_times[page_choice_1].minutes;
     DAT_0066d26c = last_lap_times[page_choice_1].seconds;
     DAT_0066d408 = last_lap_times[page_choice_1].fraction;
     load_backdrop("pitboard.pcx", 0x34);
     text_colour = 0xb;
-    FUN_0050b630((int)DAT_0066d110, _f.x, _f.y);
+    FUN_0050b630((int)DAT_0066d110, a, q);
     LoadStringA(app_instance, 0x23bd, (int)text_buffer, 0xff);
-    _f.format_7 = (int)text_buffer;
-    sprintf((int)_f.text, _f.format_7, car_number(page_choice_1));
-    _f.y += 0x19;
-    FUN_0050b630((int)_f.text, _f.x, _f.y);
+    the_format = (int)text_buffer;
+    sprintf((int)text_j, the_format, car_number(page_choice_1));
+    q += 0x19;
+    FUN_0050b630((int)text_j, a, q);
     if (session_type == 5) {
-        _f.position = cars[page_choice_1].position + 1;
+        position_6 = cars[page_choice_1].position + 1;
         LoadStringA(app_instance, 0x23be, (int)text_buffer, 0xff);
-        _f.format_6 = (int)text_buffer;
-        sprintf((int)_f.text, _f.format_6, _f.position);
-        _f.y += 0x1b;
-        FUN_0050b630((int)_f.text, _f.x, _f.y);
+        format_5 = (int)text_buffer;
+        sprintf((int)text_j, format_5, position_6);
+        q += 0x1b;
+        FUN_0050b630((int)text_j, a, q);
     }
     else {
-        _f.y += 0x1b;
+        q += 0x1b;
     }
-    _f.minutes = last_lap_times[page_choice_1].minutes;
-    _f.seconds = last_lap_times[page_choice_1].seconds;
-    _f.fraction = last_lap_times[page_choice_1].fraction;
+    the_minutes = last_lap_times[page_choice_1].minutes;
+    this_seconds = last_lap_times[page_choice_1].seconds;
+    fraction_6 = last_lap_times[page_choice_1].fraction;
     LoadStringA(app_instance, 0x23bf, (int)text_buffer, 0xff);
-    _f.format_5 = (int)text_buffer;
-    sprintf((int)_f.text, _f.format_5, _f.minutes, _f.seconds, _f.fraction);
-    _f.y += 0x1a;
-    FUN_0050b630((int)_f.text, _f.x, _f.y);
-    _f.position = cars[page_choice_1].position;
-    for (_f.other_car = 0; (car_count + 0) > _f.other_car; _f.other_car++) {
-        if (cars[_f.other_car].position == _f.position - 1) {
-            _f.car = _f.other_car;
+    format = (int)text_buffer;
+    sprintf((int)text_j, format, the_minutes, this_seconds, fraction_6);
+    q += 0x1a;
+    FUN_0050b630((int)text_j, a, q);
+    position_6 = cars[page_choice_1].position;
+    for (other_car_7 = 0; car_count > other_car_7; other_car_7++) {
+        if (cars[other_car_7].position == position_6 - 1) {
+            car_4 = other_car_7;
         }
         else {
-            if (cars[_f.other_car].position == _f.position + 1) {
-                _f.car_3 = _f.other_car;
+            if (cars[other_car_7].position == position_6 + 1) {
+                car_3 = other_car_7;
             }
         }
     }
-    _f.x = 0xd8;
-    _f.y = 0x158;
-    if (_f.car != -1 && session_type == 5) {
+    a = 0xd8;
+    q = 0x158;
+    if (car_4 != -1 && session_type == 5) {
         LoadStringA(app_instance, 0x23c0, (int)text_buffer, 0xff);
-        _f.format_4 = (int)text_buffer;
-        sprintf((int)_f.text, _f.format_4, car_number(_f.car));
+        format_6 = (int)text_buffer;
+        sprintf((int)text_j, format_6, car_number(car_4));
     }
     else {
         LoadStringA(app_instance, 0x23c2, (int)text_buffer, 0xff);
-        _f.format_3 = (int)text_buffer;
-        sprintf((int)_f.text, _f.format_3);
+        format_7 = (int)text_buffer;
+        sprintf((int)text_j, format_7);
     }
-    _f.y += 0x1b;
-    FUN_0050b630((int)_f.text, _f.x, _f.y);
-    if (_f.car_3 != -1 && session_type == 5) {
+    q += 0x1b;
+    FUN_0050b630((int)text_j, a, q);
+    if (car_3 != -1 && session_type == 5) {
         LoadStringA(app_instance, 0x23c1, (int)text_buffer, 0xff);
-        _f.format_2 = (int)text_buffer;
-        sprintf((int)_f.text, _f.format_2, car_number(_f.car_3));
+        this_format = (int)text_buffer;
+        sprintf((int)text_j, this_format, car_number(car_3));
     }
     else {
         LoadStringA(app_instance, 0x23c3, (int)text_buffer, 0xff);
-        _f.format = (int)text_buffer;
-        sprintf((int)_f.text, _f.format);
+        format_2 = (int)text_buffer;
+        sprintf((int)text_j, format_2);
     }
-    _f.y += 0x1b;
-    FUN_0050b630((int)_f.text, _f.x, _f.y);
+    q += 0x1b;
+    FUN_0050b630((int)text_j, a, q);
 }

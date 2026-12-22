@@ -19,13 +19,9 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void show_advice_options_panel(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int label;
-        int label_2;
-        int title;
-    } _f;
-#pragma pack(pop)
+    int the_title;
+    int this_label;
+    int label;
 
     if ((game_options & 8) != 0) {
         game_options = game_options & 0xfff7;
@@ -41,13 +37,13 @@ void show_advice_options_panel(void)
     disable_race_menus();
     hide_race_windows();
     LoadStringA(app_instance, 0x12c0, (int)text_buffer, 0xff);
-    _f.title = (int)text_buffer;
-    open_panel(_f.title, 0x184, 0x164, 0, (int)draw_advice_options_panel, (int)advice_options_panel_action);
+    the_title = (int)text_buffer;
+    open_panel(the_title, 0x184, 0x164, 0, (int)draw_advice_options_panel, (int)advice_options_panel_action);
     LoadStringA(app_instance, 0x12c1, (int)text_buffer, 0xff);
-    _f.label_2 = (int)text_buffer;
-    add_panel_control(0, _f.label_2, 0xbe, 0x12c, 2, 0x79, 1, 0, 0);
+    label = (int)text_buffer;
+    add_panel_control(0, label, 0xbe, 0x12c, 2, 0x79, 1, 0, 0);
     LoadStringA(app_instance, 0x12c2, (int)text_buffer, 0xff);
-    _f.label = (int)text_buffer;
-    add_panel_control(0, _f.label, 0x118, 0x12c, 2, 0x6e, 1, 0, 0);
+    this_label = (int)text_buffer;
+    add_panel_control(0, this_label, 0x118, 0x12c, 2, 0x6e, 1, 0, 0);
     show_panel(0);
 }

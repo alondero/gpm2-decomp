@@ -20,56 +20,52 @@ extern int strcpy();
 
 void draw_pit_repair_panel(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int format;
-        int text_2;
-        int format_2;
-        int local_6c;
-        char text_3[100];
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int format_8;
+    int the_text;
+    char this_text[100];
+    int this_format;
+    int local_6c;
+    int text;
 
-    _f.local_4 = (char)mechanics[find_mechanic(page_choice_1)].ability >> 1;
+    local_8 = (char)mechanics[find_mechanic(page_choice_1)].ability >> 1;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1cb9, (int)text_buffer, 0xff);
-    _f.format_2 = (int)text_buffer;
-    sprintf((int)_f.text_3, _f.format_2, *(int *)(component_names + *(unsigned char *)(DAT_0071be80 + DAT_0071be90) * 4));
-    draw_panel_text((int)_f.text_3, 0x23, 0x1e, 0, 0xb);
-    switch (_f.local_4) {
+    format_8 = (int)text_buffer;
+    sprintf((int)this_text, format_8, *(int *)(component_names + *(unsigned char *)(DAT_0071be80 + DAT_0071be90) * 4));
+    draw_panel_text((int)this_text, 0x23, 0x1e, 0, 0xb);
+    switch (local_8) {
     case 0:
         LoadStringA(app_instance, 0x899, (int)text_buffer, 0xff);
-        _f.text_2 = (int)text_buffer;
-        strcpy((int)_f.text_3, _f.text_2);
+        text = (int)text_buffer;
+        strcpy((int)this_text, text);
         break;
     case 1:
-        _f.local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) * rand() / 0x7fff;
+        local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) * rand() / 0x7fff;
         break;
     case 2:
-        _f.local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) - 0x64 + rand() * 0xc8 / 0x7fff;
+        local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) - 0x64 + rand() * 0xc8 / 0x7fff;
         break;
     case 3:
-        _f.local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) - 0x32 + rand() * 0x64 / 0x7fff;
+        local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2) - 0x32 + rand() * 0x64 / 0x7fff;
         break;
     default:
-        _f.local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2);
+        local_6c = *(unsigned short *)(DAT_0071be88 + DAT_0071be90 * 2);
         break;
     }
-    if (_f.local_6c <= 0) {
-        _f.local_6c = -_f.local_6c;
+    if (local_6c <= 0) {
+        local_6c = -local_6c;
     }
-    if (_f.local_6c < 0x64) {
-        _f.local_6c = 0x64;
+    if (local_6c < 0x64) {
+        local_6c = 0x64;
     }
-    if (_f.local_4 != 0) {
+    if (local_8 != 0) {
         LoadStringA(app_instance, 0x89a, (int)text_buffer, 0xff);
-        _f.format = (int)text_buffer;
-        sprintf((int)_f.text_3, _f.format, _f.local_6c / 0xa);
+        this_format = (int)text_buffer;
+        sprintf((int)this_text, this_format, local_6c / 0xa);
     }
-    draw_panel_text((int)_f.text_3, 0x23, 0x2e, 0, 0xb);
+    draw_panel_text((int)this_text, 0x23, 0x2e, 0, 0xb);
     LoadStringA(app_instance, 0x1cba, (int)text_buffer, 0xff);
-    _f.text = (int)text_buffer;
-    draw_panel_text(_f.text, 0x23, 0x3c, 0, 0x64);
+    the_text = (int)text_buffer;
+    draw_panel_text(the_text, 0x23, 0x3c, 0, 0x64);
 }

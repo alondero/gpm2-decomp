@@ -18,66 +18,62 @@ extern int rand();
 
 void FUN_004c95b0(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int team;
-        int component;
-        int local_1c;
-        char local_18[16];
-        int part;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int the_part;
+    int i;
+    int local_1c;
+    int the_component;
+    int the_team;
+    int local_8;
+    char local_9[16];
 
-    _f.local_1c = (int)_f.local_18;
-    _f.i = 0;
-    _f.local_4 = FUN_004c9d00(_f.local_1c);
-    for (_f.i = 0; _f.local_4 >= _f.i; _f.i++) {
-        _f.team = *(unsigned char *)(_f.local_1c);
-        _f.local_1c++;
-        for (_f.component = 0; _f.component < 0x13; _f.component++) {
-            if (_f.i < 3) {
-                _f.part = *(unsigned char *)(part_count + _f.component);
+    local_1c = (int)local_9;
+    i = 0;
+    local_8 = FUN_004c9d00(local_1c);
+    for (i = 0; local_8 >= i; i++) {
+        the_team = *(unsigned char *)(local_1c);
+        local_1c++;
+        for (the_component = 0; the_component < 0x13; the_component++) {
+            if (i < 3) {
+                the_part = *(unsigned char *)(part_count + the_component);
                 if (rand() * 0xa / 0x7fff == 1) {
-                    _f.part -= rand() * 3 / 0x7fff;
+                    the_part -= rand() * 3 / 0x7fff;
                 }
             }
             else {
-                if (_f.i < 6) {
-                    _f.part = *(unsigned char *)(part_count + _f.component);
+                if (i < 6) {
+                    the_part = *(unsigned char *)(part_count + the_component);
                     if (rand() * 2 / 0x7fff == 1) {
-                        _f.part -= rand() * 5 / 0x7fff;
+                        the_part -= rand() * 5 / 0x7fff;
                     }
                 }
                 else {
-                    if (_f.i < 0xb) {
-                        _f.part = *(unsigned char *)(part_count + _f.component) - rand() * 7 / 0x7fff;
+                    if (i < 0xb) {
+                        the_part = *(unsigned char *)(part_count + the_component) - rand() * 7 / 0x7fff;
                     }
                     else {
-                        _f.part = *(unsigned char *)(part_count + _f.component) - rand() * 6 / 0x7fff;
+                        the_part = *(unsigned char *)(part_count + the_component) - rand() * 6 / 0x7fff;
                     }
                 }
             }
-            if (*(char *)(newest_legal_part + _f.component) < _f.part) {
-                _f.part = *(char *)(newest_legal_part + _f.component);
+            if (*(char *)(newest_legal_part + the_component) < the_part) {
+                the_part = *(char *)(newest_legal_part + the_component);
             }
             else {
-                if (_f.part < 0) {
-                    _f.part = 0;
+                if (the_part < 0) {
+                    the_part = 0;
                 }
             }
-            if (newest_part(_f.team, _f.component) < _f.part) {
-                _f.part = newest_part(_f.team, _f.component);
+            if (newest_part(the_team, the_component) < the_part) {
+                the_part = newest_part(the_team, the_component);
             }
-            fitted_part(_f.team, 0, _f.component, _f.part, 1);
+            fitted_part(the_team, 0, the_component, the_part, 1);
         }
-        FUN_004c9870(_f.team, 0);
-        memcpy((int)(chassis[_f.team][1].part), (int)(chassis[_f.team]), 0x90);
-        memcpy((int)(chassis[_f.team][2].part), (int)(chassis[_f.team]), 0x90);
-        FUN_004d1c00(_f.team, 0);
-        FUN_004d1c00(_f.team, 1);
-        FUN_004d1c00(_f.team, 2);
-        book_payment(_f.team, 0xf, FUN_00460130(_f.team, 0) * 3);
+        FUN_004c9870(the_team, 0);
+        memcpy((int)(chassis[the_team][1].part), (int)(chassis[the_team]), 0x90);
+        memcpy((int)(chassis[the_team][2].part), (int)(chassis[the_team]), 0x90);
+        FUN_004d1c00(the_team, 0);
+        FUN_004d1c00(the_team, 1);
+        FUN_004d1c00(the_team, 2);
+        book_payment(the_team, 0xf, FUN_00460130(the_team, 0) * 3);
     }
 }

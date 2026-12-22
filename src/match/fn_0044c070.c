@@ -7,10 +7,10 @@
 #include <windows.h>
 #undef memset
 #undef sprintf
+#include "network.h"
 #include "team.h"
 
 extern int network_players;
-extern unsigned char DAT_00589f1c;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern int app_instance;
@@ -35,7 +35,7 @@ void FUN_0044c070(void)
     for (team = 0; team < (&network_players)[0]; team = team + 1) {
         mm = 200;
         (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)network_game + 0x54))
-            (network_game, *(unsigned int *)((int)&DAT_00589f1c + team * 0x22), ww,
+            (network_game, link_players[team].connection, ww,
             &mm);
         sprintf(lparam_2, s__s____s_00717488, ww[2],
             &team_names + (unsigned int)teams[team].name * 0x14);

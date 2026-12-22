@@ -32,7 +32,7 @@ void FUN_00475820(int param_1)
         show_car_design_page();
         break;
     case 2:
-        if (teams[player_team].field_0e0 > 0) {
+        if (teams[player_team].technology_enquiries > 0) {
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
             the_title = (int)&title_buffer;
             LoadStringA(app_instance, 0x1edd, &text_buffer, 0xff);

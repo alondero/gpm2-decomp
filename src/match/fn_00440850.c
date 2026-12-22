@@ -17,50 +17,48 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void FUN_00440850(int param_1, int redraw)
 {
-    struct {
-        int height;
-        int y;
-        unsigned char *text;
-        unsigned char *text_2;
-    } s;
+    int this_height;
+    int i;
+    unsigned char *the_text;
+    unsigned char *text_2;
 
-    s.height = 0x14;
+    this_height = 0x14;
     switch(page_choice_2) {
     case 1:
-        s.text_2 = &team_names +
+        text_2 = &team_names +
             (unsigned int)teams[(char)designers[param_1].team].name * 0x14;
-        s.text = (&PTR_s_Fair_0071cd30)[(char)designers[param_1].ability];
+        the_text = (&PTR_s_Fair_0071cd30)[(char)designers[param_1].ability];
         break;
     case 2:
-        s.text_2 = &team_names +
+        text_2 = &team_names +
             (unsigned int)teams[(char)engineers[param_1].team].name * 0x14;
-        s.text = (&PTR_s_Fair_0071cd30)[(char)engineers[param_1].ability];
+        the_text = (&PTR_s_Fair_0071cd30)[(char)engineers[param_1].ability];
         break;
     case 3:
-        s.text_2 = &team_names +
+        text_2 = &team_names +
             (unsigned int)teams[(char)mechanics[param_1].team].name * 0x14;
-        s.text = (&PTR_s_Fair_0071cd30)[(char)mechanics[param_1].ability];
+        the_text = (&PTR_s_Fair_0071cd30)[(char)mechanics[param_1].ability];
         break;
     case 4:
-        s.text_2 = &team_names +
+        text_2 = &team_names +
             (unsigned int)teams[(char)commercial_managers[param_1].team].name * 0x14;
-        s.text = (&PTR_s_Fair_0071cd30)[(char)commercial_managers[param_1].ability];
+        the_text = (&PTR_s_Fair_0071cd30)[(char)commercial_managers[param_1].ability];
         break;
     case 5:
-        s.text = (&PTR_s_Fair_0071cd30)[(char)engines[param_1].quality];
+        the_text = (&PTR_s_Fair_0071cd30)[(char)engines[param_1].quality];
         break;
     }
     text_colour = 0xb;
-    s.y = s.height * param_1 + 0x4f;
+    i = this_height * param_1 + 0x4f;
     if (page_choice_2 != 5) {
-        draw_text(s.text_2, panel_x + 200, s.y, 0);
-        draw_text(s.text, 0x15d, s.y, 0);
+        draw_text(text_2, panel_x + 200, i, 0);
+        draw_text(the_text, 0x15d, i, 0);
     }
     else {
-        draw_text(s.text, 0x1c1, s.y, 0);
+        draw_text(the_text, 0x1c1, i, 0);
     }
-    draw_line(panel_controls[2].left, s.y + 0x10, panel_controls[2].right, s.y + 0x10, 0xe);
+    draw_line(panel_controls[2].left, i + 0x10, panel_controls[2].right, i + 0x10, 0xe);
     if (redraw != 0) {
-        show_area(0x15d, s.y, 200, s.height);
+        show_area(0x15d, i, 200, this_height);
     }
 }

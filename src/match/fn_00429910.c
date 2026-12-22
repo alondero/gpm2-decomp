@@ -28,7 +28,7 @@ extern char staff_kind;
 int load_team_drivers_page(void);
 int show_letter_page(void);
 int FUN_00427330(int driver, unsigned int team, unsigned int seat, unsigned int param_4, unsigned char param_5, unsigned int param_6, unsigned int param_7);
-int FUN_0042b430(void);
+int send_driver_teams(void);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 int atoi();
 int atol();
@@ -62,7 +62,7 @@ void FUN_00429910(void)
                 memcpy(frame.buffer_2, &drivers[frame.other_driver], 0xae);
                 send_packet(0x4b, 0, 0xfb, 0, &frame.driver, 0xb0);
             }
-            FUN_0042b430();
+            send_driver_teams();
         }
         page_choice_1 = (int)player_team;
         page_subject = page_choice_1;

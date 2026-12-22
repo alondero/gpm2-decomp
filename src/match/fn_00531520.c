@@ -8,19 +8,17 @@ void FUN_00508fc0(int type, int data, int size, int param_4);
 
 void FUN_00531520(int record)
 {
-    struct {
-        int seat;
-        int pos;
-        unsigned char buffer[152];
-        unsigned char *out;
-    } s;
+    unsigned char *out_2;
+    unsigned char the_buffer[152];
+    int the_pos;
+    int the_seat;
 
-    s.out = s.buffer;
-    *s.out = record;
-    s.out++;
-    for (s.seat = 0; s.seat < 3; s.seat++) {
-        s.pos = (int)&cars[record * 3 + s.seat];
-        s.out = (unsigned char *)FUN_00531720(s.pos, s.out);
+    out_2 = the_buffer;
+    *out_2 = record;
+    out_2++;
+    for (the_seat = 0; the_seat < 3; the_seat++) {
+        the_pos = (int)&cars[record * 3 + the_seat];
+        out_2 = (unsigned char *)FUN_00531720(the_pos, out_2);
     }
-    FUN_00508fc0(0x3e, s.buffer, (int)s.out - (int)s.buffer, 1);
+    FUN_00508fc0(0x3e, the_buffer, (int)out_2 - (int)the_buffer, 1);
 }

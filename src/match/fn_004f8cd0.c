@@ -4,7 +4,7 @@
 extern int DAT_0058aa20;
 extern int DAT_0058aa24;
 extern int DAT_0058aa30;
-extern int DAT_0058aa38;
+extern int debug_window;
 extern int main_window;
 extern char DAT_0071b488[];
 extern int FUN_004f8f10();
@@ -20,22 +20,18 @@ __declspec(dllimport) int __stdcall ShowWindow(int, int);
 
 int FUN_004f8cd0(int param_1, int param_2, int param_3)
 {
-#pragma pack(push, 1)
-    struct {
-        char rect[8];
-        int local_48;
-        int local_44;
-        int local_40;
-        int local_3c;
-        int local_38;
-        int local_34;
-        char local_30[40];
-        int result;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int this_result;
+    int local_6;
+    int local_34;
+    int local_44;
+    int local_1;
+    int local_5;
+    char this_rect[8];
+    int local_4;
+    int local_3;
+    char local_2[40];
 
-    _f.result = 0;
+    this_result = 0;
     if (param_3 == 0) {
         param_1 = 0x64;
         param_2 = -1;
@@ -43,39 +39,39 @@ int FUN_004f8cd0(int param_1, int param_2, int param_3)
         param_3 = 0xa;
     }
     if ((param_3 & 0x40) != 0) {
-        _f.result = 0;
+        this_result = 0;
     }
     else {
         DAT_0058aa30 = param_3;
-        _f.local_4 = GetWindowLongA(main_window, -6);
-        if (GetClassInfoA(_f.local_4, "DebugWin", (int)_f.local_30) == 0) {
-            _f.result = FUN_004f8f80(0);
+        local_1 = GetWindowLongA(main_window, -6);
+        if (GetClassInfoA(local_1, "DebugWin", (int)local_2) == 0) {
+            this_result = FUN_004f8f80(0);
         }
-        _f.result = 1;
-        if (_f.result != 0) {
-            GetWindowRect(GetDesktopWindow(), (int)_f.rect);
-            _f.local_38 = 0x96;
-            _f.local_34 = 0x190;
+        this_result = 1;
+        if (this_result != 0) {
+            GetWindowRect(GetDesktopWindow(), (int)this_rect);
+            local_3 = 0x96;
+            local_34 = 0x190;
             if ((param_3 & 2) != 0) {
-                _f.local_40 = _f.local_48 - _f.local_38;
+                local_5 = local_6 - local_3;
             }
             else {
-                _f.local_40 = 0;
+                local_5 = 0;
             }
             if ((param_3 & 8) != 0) {
-                _f.local_3c = _f.local_44 - _f.local_34;
+                local_4 = local_44 - local_34;
             }
             else {
-                _f.local_3c = 0;
+                local_4 = 0;
             }
-            DAT_0058aa38 = CreateWindowExA(0, "DebugWin", "Grand Prix Manager 2", 0xf0000, _f.local_40, _f.local_3c, _f.local_38, _f.local_34, 0, 0, _f.local_4, 0);
-            if (DAT_0058aa38 != 0) {
-                _f.result = 1;
+            debug_window = CreateWindowExA(0, "DebugWin", "Grand Prix Manager 2", 0xf0000, local_5, local_4, local_3, local_34, 0, 0, local_1, 0);
+            if (debug_window != 0) {
+                this_result = 1;
                 if ((param_3 & 0x10) != 0) {
-                    ShowWindow(DAT_0058aa38, 6);
+                    ShowWindow(debug_window, 6);
                 }
                 else {
-                    ShowWindow(DAT_0058aa38, 5);
+                    ShowWindow(debug_window, 5);
                 }
                 DAT_0058aa20 = param_2;
                 DAT_0058aa24 = -1;
@@ -89,5 +85,5 @@ int FUN_004f8cd0(int param_1, int param_2, int param_3)
             }
         }
     }
-    return _f.result;
+    return this_result;
 }

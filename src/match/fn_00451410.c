@@ -17,7 +17,7 @@ extern unsigned int DAT_00717614;
 int draw_text(unsigned char *text, int x, int y, int font);
 int text_width(int text, unsigned int font);
 int draw_bevel(unsigned int left, unsigned int top, unsigned int right, int bottom, unsigned int dark, unsigned int light, unsigned char flags);
-int FUN_004082b0(int x, int y, int width, int height, unsigned char flags);
+int save_or_restore_area(int x, int y, int width, int height, unsigned char flags);
 int shade_area(int x, int y, int width, int height, int shade);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int strcpy();
@@ -36,7 +36,7 @@ void FUN_00451410(void)
     local_70.hidden = (int)&text_buffer;
     strcpy(local_70.buffer, local_70.hidden);
     local_70.width = text_width(local_70.buffer, 0) + 10;
-    FUN_004082b0(DAT_00692f64, DAT_00692f68 + 0x14, local_70.width + 2, 0x1e, 1);
+    save_or_restore_area(DAT_00692f64, DAT_00692f68 + 0x14, local_70.width + 2, 0x1e, 1);
     shade_area(DAT_00692f64, DAT_00692f68 + 0x14, local_70.width, 0x12, 0);
     draw_bevel(DAT_00692f64, DAT_00692f68 + 0x14, local_70.width + DAT_00692f64 - 1, DAT_00692f68 + 0x25, 10, 10,
         0);

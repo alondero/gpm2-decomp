@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x005370e0.
 
 extern char DAT_00536360[];
-extern int DAT_005424ec;
+extern int connection_window;
 extern int DAT_00542554;
 extern char DAT_005425c0[];
 extern int DAT_005488f8;
@@ -14,19 +14,19 @@ extern char DAT_0054b850[];
 extern char DAT_0054b95f[];
 extern char DAT_0054b960[];
 extern int DAT_0054b980;
-extern int DAT_0054ba50;
-extern char DAT_0054cb90[];
+extern int teams_topic;
+extern char computer_name[];
 extern int DAT_0054cc14;
 extern char DAT_0054cc30;
-extern int DAT_0054cca4;
+extern int packet_topic;
 extern int DAT_0054ce7c;
 extern char DAT_0054cf80[];
 extern int DAT_0054df30;
-extern char DAT_0054e6c0[];
+extern char link_choice[];
 extern char text_buffer[];
 extern int app_instance;
 extern int DAT_0071c8d8;
-extern int DAT_0071c8e4;
+extern int dde_conversation;
 extern int centre_window();
 extern int FUN_00536ce0();
 extern int wait_for_messages();
@@ -52,23 +52,19 @@ extern int strcpy();
 
 int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
 {
-#pragma pack(push, 1)
-    struct {
-        int format;
-        int text;
-        int format_2;
-        int format_3;
-        int text_2;
-    } _f;
-#pragma pack(pop)
+    int format;
+    int this_text;
+    int format_2;
+    int this_format;
+    int the_text;
 
     switch (param_2) {
     case 0x110:
-        centre_window(handle, DAT_005424ec);
+        centre_window(handle, connection_window);
         DAT_005498bc = handle;
         DAT_005498c4 = 7;
         SetWindowTextA(handle, "Grand Prix Manager 2");
-        SetWindowTextA(GetDlgItem(handle, 0x3f0), (int)(DAT_0054e6c0 + 0xfc));
+        SetWindowTextA(GetDlgItem(handle, 0x3f0), (int)(link_choice + 0xfc));
         SetFocus(GetDlgItem(handle, 0x3f0));
         return 0;
     case 0x111:
@@ -79,39 +75,39 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
             *(char *)(DAT_0054b95f + *(int *)DAT_005425c0) = 0;
             if (*(char *)DAT_0054b960 == 0) {
                 LoadStringA(app_instance, 0x3e96, (int)text_buffer, 0xff);
-                _f.text_2 = (int)text_buffer;
-                MessageBoxA(handle, _f.text_2, "Grand Prix Manager 2", 0x2000);
+                this_text = (int)text_buffer;
+                MessageBoxA(handle, this_text, "Grand Prix Manager 2", 0x2000);
                 break;
             }
-            DAT_0071c8e4 = FUN_00536ce0((int)DAT_0054b960);
+            dde_conversation = FUN_00536ce0((int)DAT_0054b960);
             *(int *)DAT_0054cf80 = SetCursor(LoadCursorA(0, 0x7f02));
             SetClassLongA(handle, -0xc, LoadCursorA(0, 0x7f02) & 0xffff);
             LoadStringA(app_instance, 0x3e97, (int)text_buffer, 0xff);
-            _f.format_3 = (int)text_buffer;
-            sprintf((int)DAT_0054b850, _f.format_3, (int)DAT_0054b960);
+            format = (int)text_buffer;
+            sprintf((int)DAT_0054b850, format, (int)DAT_0054b960);
             SetWindowTextA(handle, (int)DAT_0054b850);
             EnableWindow(GetDlgItem(handle, 1), 0);
             EnableWindow(GetDlgItem(handle, 2), 0);
             FUN_00537890(handle);
             DAT_005498b4 = 1;
-            DdeClientTransaction((int)DAT_0054cb90, lstrlenA((int)DAT_0054cb90) + 1, DAT_0071c8e4, DAT_0054ce7c, 1, 0x4090, -1, 0);
+            DdeClientTransaction((int)computer_name, lstrlenA((int)computer_name) + 1, dde_conversation, DAT_0054ce7c, 1, 0x4090, -1, 0);
             DAT_00542554 = wait_for_messages(0x4e20);
             SetCursor(*(int *)DAT_0054cf80);
             SetClassLongA(handle, -0xc, *(unsigned short *)DAT_0054cf80);
             if (DAT_00542554 != 0) {
-                if (DAT_0071c8e4 != 0) {
-                    DdeDisconnect(DAT_0071c8e4);
+                if (dde_conversation != 0) {
+                    DdeDisconnect(dde_conversation);
                 }
                 LoadStringA(app_instance, 0x3e98, (int)text_buffer, 0xff);
-                _f.format_2 = (int)text_buffer;
-                sprintf((int)DAT_0054b850, _f.format_2, (int)DAT_0054b960);
+                this_format = (int)text_buffer;
+                sprintf((int)DAT_0054b850, this_format, (int)DAT_0054b960);
                 SetWindowTextA(handle, (int)DAT_0054b850);
                 FUN_005378f0(handle);
                 EnableWindow(GetDlgItem(handle, 1), 1);
                 EnableWindow(GetDlgItem(handle, 2), 1);
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                MessageBoxA(handle, _f.text, "Grand Prix Manager 2", 0);
+                the_text = (int)text_buffer;
+                MessageBoxA(handle, the_text, "Grand Prix Manager 2", 0);
                 break;
             }
             else {
@@ -119,20 +115,20 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
                 EnableWindow(GetDlgItem(handle, 1), 1);
                 EnableWindow(GetDlgItem(handle, 2), 1);
                 LoadStringA(app_instance, 0x3e9a, (int)text_buffer, 0xff);
-                _f.format = (int)text_buffer;
-                sprintf((int)DAT_0054b850, _f.format, (int)DAT_0054b960);
+                format_2 = (int)text_buffer;
+                sprintf((int)DAT_0054b850, format_2, (int)DAT_0054b960);
                 SetWindowTextA(handle, (int)DAT_0054b850);
-                strcpy((int)(DAT_0054e6c0 + 0xfc), (int)DAT_0054b960);
+                strcpy((int)(link_choice + 0xfc), (int)DAT_0054b960);
                 DAT_0071c8d8 = 3;
                 DAT_0054cc30 = 1;
-                DdeClientTransaction((int)DAT_0054cb90, lstrlenA((int)DAT_0054cb90) + 1, DAT_0071c8e4, DAT_0054cc14, 1, 0x4090, -1, 0);
-                DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054cca4, 1, 0x1038, -1, 0);
-                DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054ba50, 1, 0x1038, -1, 0);
-                DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054df30, 1, 0x1038, -1, 0);
-                DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054a890, 1, 0x20b0, -1, 0);
+                DdeClientTransaction((int)computer_name, lstrlenA((int)computer_name) + 1, dde_conversation, DAT_0054cc14, 1, 0x4090, -1, 0);
+                DdeClientTransaction(0, 0, dde_conversation, packet_topic, 1, 0x1038, -1, 0);
+                DdeClientTransaction(0, 0, dde_conversation, teams_topic, 1, 0x1038, -1, 0);
+                DdeClientTransaction(0, 0, dde_conversation, DAT_0054df30, 1, 0x1038, -1, 0);
+                DdeClientTransaction(0, 0, dde_conversation, DAT_0054a890, 1, 0x20b0, -1, 0);
                 EndDialog(handle, 0);
                 DAT_0054b980 = (int)DAT_00536360;
-                DialogBoxParamA(DAT_005488f8, 0x68, DAT_005424ec, DAT_0054b980, 0);
+                DialogBoxParamA(DAT_005488f8, 0x68, connection_window, DAT_0054b980, 0);
             }
             return 0;
         case 2:

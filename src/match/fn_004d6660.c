@@ -3,7 +3,7 @@
 
 extern int network_player;
 extern int pressed_key;
-int FUN_004d66d0();
+int move_tag_player();
 int send_packet();
 
 void FUN_004d6660()
@@ -11,7 +11,7 @@ void FUN_004d6660()
     int data[3];
 
     if (network_player == 0) {
-        FUN_004d66d0(network_player, pressed_key);
+        move_tag_player(network_player, pressed_key);
     } else {
         data[0] = 3;
         data[1] = network_player;

@@ -20,33 +20,29 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void choose_engine_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int local_c;
-        int engine;
-        int other_engine;
-    } _f;
-#pragma pack(pop)
+    int text_4;
+    int title_9;
+    int local_c;
+    int engine_index;
+    int other_engine_2;
 
-    _f.other_engine = teams[page_choice_1].engine;
+    other_engine_2 = teams[page_choice_1].engine;
     switch (panel_control) {
     case 0:
-        if (FUN_00452350(*(int *)DAT_0069c8c8) >= 5 && _f.other_engine != *(int *)DAT_0069c8c8) {
+        if (FUN_00452350(*(int *)DAT_0069c8c8) >= 5 && other_engine_2 != *(int *)DAT_0069c8c8) {
             LoadStringA(app_instance, 0x1217, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
+            title_9 = (int)title_buffer;
             LoadStringA(app_instance, 0x1216, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            if (show_message(main_window, _f.text, _f.title, 0x34) == 6) {
+            text_4 = (int)text_buffer;
+            if (show_message(main_window, text_4, title_9, 0x34) == 6) {
                 *(int *)DAT_0069c8c8 = teams[page_choice_1].engine;
                 show_panel(0);
                 return;
             }
         }
         else {
-            _f.local_c = -1;
-            if (_f.other_engine != *(int *)DAT_0069c8c8) {
+            local_c = -1;
+            if (other_engine_2 != *(int *)DAT_0069c8c8) {
                 teams[page_choice_1].engine = *(char *)DAT_0069c8c8;
             }
         }
@@ -55,10 +51,10 @@ void choose_engine_panel_action(void)
         FUN_00443f30();
         return;
     default:
-        _f.engine = *(int *)DAT_0069c8c8;
+        engine_index = *(int *)DAT_0069c8c8;
         *(int *)DAT_0069c8c8 = panel_control - 2;
-        if (_f.engine != *(int *)DAT_0069c8c8) {
-            FUN_00441e90(_f.engine, 1);
+        if (engine_index != *(int *)DAT_0069c8c8) {
+            FUN_00441e90(engine_index, 1);
             FUN_00441e90(*(int *)DAT_0069c8c8, 1);
         }
         return;

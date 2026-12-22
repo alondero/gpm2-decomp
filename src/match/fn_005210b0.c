@@ -26,114 +26,112 @@ int sprintf();
 
 void draw_retirements_page(void)
 {
-    struct {
-        char *slot10;
-        int local_ec;
-        char *slot9;
-        char *slot8;
-        char *slot7;
-        char *slot6;
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int car;
-        int i;
-        int y;
-        int x;
-        char text[152];
-        unsigned int local_8;
-    } f;
-    f.i = 0;
-    f.local_8 = 0;
+    char *the_slot10;
+    int local_3;
+    char *slot9_2;
+    char *this_slot8;
+    char *slot7_2;
+    char *slot6_2;
+    char *slot5_2;
+    char *slot4_2;
+    char *slot3_2;
+    char *slot2_2;
+    char *slot1_2;
+    char *slot0_2;
+    int this_car;
+    int j;
+    int i;
+    int g;
+    char this_text[152];
+    unsigned int local_8;
+    j = 0;
+    local_8 = 0;
     draw_page_background(0x68);
     text_colour = 10;
     LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
-    f.slot0 = &text_buffer;
-    draw_centred_text(f.slot0, 0x13e, 0x3f, 9);
+    slot0_2 = &text_buffer;
+    draw_centred_text(slot0_2, 0x13e, 0x3f, 9);
     text_colour = 0xe0;
     LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
-    f.slot1 = &text_buffer;
-    draw_centred_text(f.slot1, 0x140, 0x3d, 9);
+    slot1_2 = &text_buffer;
+    draw_centred_text(slot1_2, 0x140, 0x3d, 9);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    f.slot2 = &text_buffer;
-    draw_text(f.slot2, 7, 0x88, 0);
+    slot2_2 = &text_buffer;
+    draw_text(slot2_2, 7, 0x88, 0);
     LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    f.slot3 = &text_buffer;
-    draw_text(f.slot3, 0x145, 0x88, 0);
+    slot3_2 = &text_buffer;
+    draw_text(slot3_2, 0x145, 0x88, 0);
     LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    f.slot4 = &text_buffer;
-    draw_text(f.slot4, 0x8e, 0x88, 0);
+    slot4_2 = &text_buffer;
+    draw_text(slot4_2, 0x8e, 0x88, 0);
     LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    f.slot5 = &text_buffer;
-    draw_text(f.slot5, 0x1cc, 0x88, 0);
+    slot5_2 = &text_buffer;
+    draw_text(slot5_2, 0x1cc, 0x88, 0);
     LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
-    f.slot6 = &text_buffer;
-    draw_text(f.slot6, 0xe4, 0x88, 0);
+    slot6_2 = &text_buffer;
+    draw_text(slot6_2, 0xe4, 0x88, 0);
     LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
-    f.slot7 = &text_buffer;
-    draw_text(f.slot7, 0x223, 0x88, 0);
+    slot7_2 = &text_buffer;
+    draw_text(slot7_2, 0x223, 0x88, 0);
     LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    f.slot8 = &text_buffer;
-    draw_text(f.slot8, 0x125, 0x88, 0);
+    this_slot8 = &text_buffer;
+    draw_text(this_slot8, 0x125, 0x88, 0);
     LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    f.slot9 = &text_buffer;
-    draw_text(f.slot9, 0x263, 0x88, 0);
-    for (; f.i < 0x1a; f.i++) {
-        if (race_results[f.i].team != -1) {
-            if (f.i >= 0xd) {
-                f.x = 0x145;
+    slot9_2 = &text_buffer;
+    draw_text(slot9_2, 0x263, 0x88, 0);
+    for (; j < 0x1a; j++) {
+        if (race_results[j].team != -1) {
+            if (j >= 0xd) {
+                g = 0x145;
             }
             else {
-                f.x = 7;
+                g = 7;
             }
-            if (f.i >= 0xd) {
-                f.local_ec = (f.i - 0xd) * 0x10;
+            if (j >= 0xd) {
+                local_3 = (j - 0xd) * 0x10;
             }
             else {
-                f.local_ec = f.i << 4;
+                local_3 = j << 4;
             }
-            f.y = f.local_ec + 0x98;
-            for (f.car = 0; f.car < 0x27; f.car++) {
-                if ((cars[f.car].driver + 0) == race_results[f.i].driver) {
+            i = local_3 + 0x98;
+            for (this_car = 0; this_car < 0x27; this_car++) {
+                if ((cars[this_car].driver + 0) == race_results[j].driver) {
                     break;
                 }
             }
-            if (0x27 <= f.car) {
+            if (0x27 <= this_car) {
                 continue;
             }
             {
-                if ((cars[f.car].state == 0x82) ||
-                    ((&car_incident)[f.car] != 0)) {
+                if ((cars[this_car].state == 0x82) ||
+                    ((&car_incident)[this_car] != 0)) {
                     text_colour = 100;
                 }
                 else {
                     text_colour = 0xb;
                 }
-                if (teams[cars[f.car].team].control == 1) {
+                if (teams[cars[this_car].team].control == 1) {
                     text_colour = 0xdc;
                 }
-                sprintf(f.text, s___2d__0071c310, f.i + 1);
-                draw_text(f.text, f.x, f.y, 0);
-                draw_text(driver_name((int)race_results[f.i].driver), f.x + 0x16, f.y, 0);
+                sprintf(this_text, s___2d__0071c310, j + 1);
+                draw_text(this_text, g, i, 0);
+                draw_text(driver_name((int)race_results[j].driver), g + 0x16, i, 0);
                 draw_text(&team_names +
-                    (unsigned int)teams[race_results[f.i].team].name *
-                    0x14, f.x + 0x87, f.y, 0);
-                if ((cars[f.car].state == 0x82) ||
-                    ((&car_incident)[f.car] != 0)) {
-                    FUN_00521d40((int)(char)(&car_incident)[f.car], f.text);
+                    (unsigned int)teams[race_results[j].team].name *
+                    0x14, g + 0x87, i, 0);
+                if ((cars[this_car].state == 0x82) ||
+                    ((&car_incident)[this_car] != 0)) {
+                    FUN_00521d40((int)(char)(&car_incident)[this_car], this_text);
                 }
                 else {
                     LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);
-                    f.slot10 = &text_buffer;
-                    sprintf(f.text, f.slot10);
+                    the_slot10 = &text_buffer;
+                    sprintf(this_text, the_slot10);
                 }
-                draw_text(f.text, f.x + 0xdf, f.y, 0);
-                sprintf(f.text, &DAT_0071c318, (int)race_results[f.i].laps);
-                draw_text(f.text, (f.x + 0x12e) - text_width(f.text, 0), f.y, 0);
+                draw_text(this_text, g + 0xdf, i, 0);
+                sprintf(this_text, &DAT_0071c318, (int)race_results[j].laps);
+                draw_text(this_text, (g + 0x12e) - text_width(this_text, 0), i, 0);
             }
         }
     }

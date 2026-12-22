@@ -29,54 +29,50 @@ int load_driver_aids_page(void);
 int show_car_report_page(int value);
 int load_car_setup_page(void);
 int show_car_setup_page(void);
-int FUN_004f9d10(void);
-int FUN_004f9db0(int param_1);
+int next_test_car(void);
+int next_seat_with_car(int seat);
 int FUN_004fccf0();
 
 void car_report_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int control_value;
-        int control_value_2;
-        char * text;
-        char * caption;
-        int control_value_3;
-    } _f;
-#pragma pack(pop)
+    int control_value;
+    char *caption_2;
+    int control_value_4;
+    char *this_text;
+    int this_control_value;
 
     if (active_control == 0) {
         advance_game(0);
     }
     else if (page_context == 7) {
         if (ui_mode == '\n') {
-            _f.control_value_3 = panel_controls[panel_control].value;
+            control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value_3 = page_controls[active_control].value;
+            control_value = page_controls[active_control].value;
         }
-        DAT_00681190 = _f.control_value_3 == 4;
+        DAT_00681190 = control_value == 4;
         switch(active_control) {
         case 1:
             LoadStringA(app_instance, 0x2733, &title_buffer, 0xff);
-            _f.caption = &title_buffer;
+            caption_2 = &title_buffer;
             LoadStringA(app_instance, 0x3b72, &text_buffer, 0xff);
-            _f.text = &text_buffer;
-            if (show_message(main_window, _f.text, _f.caption, 1) == 1) {
+            this_text = &text_buffer;
+            if (show_message(main_window, this_text, caption_2, 1) == 1) {
                 FUN_004fccf0();
             }
             break;
         case 2:
-            FUN_004f9d10();
+            next_test_car();
             break;
         case 3:
             if (ui_mode == '\n') {
-                _f.control_value_2 = panel_controls[panel_control].value;
+                control_value_4 = panel_controls[panel_control].value;
             }
             else {
-                _f.control_value_2 = page_controls[active_control].value;
+                control_value_4 = page_controls[active_control].value;
             }
-            if (_f.control_value_2 == 4) {
+            if (control_value_4 == 4) {
                 show_car_report_page(3);
             }
             else {
@@ -101,19 +97,19 @@ void car_report_page_action(void)
             load_internals_page();
             break;
         case 8:
-            page_choice_2 = FUN_004f9db0(page_choice_2);
+            page_choice_2 = next_seat_with_car(page_choice_2);
             show_page(0);
             break;
         }
     }
     else {
         if (ui_mode == '\n') {
-            _f.control_value = panel_controls[panel_control].value;
+            this_control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            this_control_value = page_controls[active_control].value;
         }
-        switch(_f.control_value) {
+        switch(this_control_value) {
         case 3:
             show_internals_page();
             break;

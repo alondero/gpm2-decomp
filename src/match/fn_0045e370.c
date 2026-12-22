@@ -29,27 +29,21 @@ extern int rand();
 
 void FUN_0045e370(void)
 {
-#pragma pack(push, 1)
-    struct {
-        unsigned char local_34;
-        char pad_1[3];
-        int local_30;
-        int local_2c;
-        int y;
-        int x;
-        int local_20;
-        int bottom;
-        int top;
-        int right;
-        int left;
-        int front_wing;
-        unsigned char local_8;
-        char pad_2[3];
-        int rear_wing;
-    } _f;
-#pragma pack(pop)
+    unsigned char local_4;
+    int front_wing_9;
+    int left_2;
+    int local_2;
+    int top_6;
+    unsigned char local_8;
+    int rear_wing_2;
+    int i;
+    int j;
+    int this_bottom;
+    int local_3;
+    int this_right;
+    int local_1;
 
-    _f.local_8 = 0;
+    local_8 = 0;
     if (DAT_006909dc == 3) {
         if (DAT_00680f80 > 8) {
             DAT_00680f80 -= 8;
@@ -72,13 +66,13 @@ void FUN_0045e370(void)
                 DAT_00680f80 += 8;
             }
             else {
-                _f.local_8 = 1;
+                local_8 = 1;
             }
             if (*(short *)(DAT_00680f90 + player_team * 0x24 + page_choice_2 * 0xc) - DAT_00680410 > DAT_00680f7c) {
                 DAT_00680f7c += 7;
             }
             else {
-                if (_f.local_8 == 1) {
+                if (local_8 == 1) {
                     DAT_006909dc = 2;
                 }
             }
@@ -108,37 +102,37 @@ void FUN_0045e370(void)
             }
         }
     }
-    _f.x = 0x3e7;
-    _f.y = 0x3e7;
-    _f.right = 0;
-    _f.bottom = 0;
-    _f.local_20 = 0;
-    _f.local_30 = 0;
+    i = 0x3e7;
+    j = 0x3e7;
+    this_right = 0;
+    this_bottom = 0;
+    local_1 = 0;
+    local_3 = 0;
     glyph_index = 0xb;
-    for (_f.local_2c = DAT_006909e4; DAT_00681192 - 0x18 > _f.local_2c; _f.local_2c += 0x18) {
-        _f.left = *(unsigned short *)(DAT_00680600 + _f.local_2c * 4);
-        _f.top = *(unsigned short *)(DAT_00680602 + _f.local_2c * 4);
-        _f.right = *(unsigned short *)(DAT_00680620 + _f.local_2c * 4);
-        _f.bottom = *(unsigned short *)(DAT_00680622 + _f.local_2c * 4);
-        _f.x = (_f.left < _f.right ? _f.left : _f.right) < _f.x ? (_f.left < _f.right ? _f.left : _f.right) : _f.x;
-        _f.y = ((&_f.top)[0] < _f.bottom ? (&_f.top)[0] : _f.bottom) < _f.y ? ((&_f.top)[0] < _f.bottom ? (&_f.top)[0] : _f.bottom) : _f.y;
-        _f.local_20 = (_f.local_20 > _f.right ? _f.local_20 : _f.right) > _f.left ? (_f.local_20 > _f.right ? _f.local_20 : _f.right) : _f.left;
-        _f.local_30 = (_f.local_30 > _f.bottom ? _f.local_30 : _f.bottom) > _f.top ? (_f.local_30 > _f.bottom ? _f.local_30 : _f.bottom) : _f.top;
-        draw_line(_f.left, _f.top, _f.right, _f.bottom, 0xdc);
-        draw_line(_f.left + 5, _f.top - 0xa, _f.right + 5, _f.bottom - 0xa, 0xb);
-        draw_line(_f.left + 3, _f.top - 5, _f.right + 3, _f.bottom - 5, 0xa);
+    for (local_2 = DAT_006909e4; DAT_00681192 - 0x18 > local_2; local_2 += 0x18) {
+        left_2 = *(unsigned short *)(DAT_00680600 + local_2 * 4);
+        top_6 = *(unsigned short *)(DAT_00680602 + local_2 * 4);
+        this_right = *(unsigned short *)(DAT_00680620 + local_2 * 4);
+        this_bottom = *(unsigned short *)(DAT_00680622 + local_2 * 4);
+        i = (left_2 < this_right ? left_2 : this_right) < i ? (left_2 < this_right ? left_2 : this_right) : i;
+        j = ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) < j ? ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) : j;
+        local_1 = (local_1 > this_right ? local_1 : this_right) > left_2 ? (local_1 > this_right ? local_1 : this_right) : left_2;
+        local_3 = (local_3 > this_bottom ? local_3 : this_bottom) > top_6 ? (local_3 > this_bottom ? local_3 : this_bottom) : top_6;
+        draw_line(left_2, top_6, this_right, this_bottom, 0xdc);
+        draw_line(left_2 + 5, top_6 - 0xa, this_right + 5, this_bottom - 0xa, 0xb);
+        draw_line(left_2 + 3, top_6 - 5, this_right + 3, this_bottom - 5, 0xa);
     }
     show_area(0x1e, 0x8c, 0x258, 0xc8);
-    for (_f.local_2c = DAT_006909e4; DAT_00681192 - 0x18 > _f.local_2c; _f.local_2c += 0x18) {
-        _f.left = *(unsigned short *)(DAT_00680600 + _f.local_2c * 4);
-        _f.top = *(unsigned short *)(DAT_00680602 + _f.local_2c * 4);
-        _f.right = *(unsigned short *)(DAT_00680620 + _f.local_2c * 4);
-        _f.bottom = *(unsigned short *)(DAT_00680622 + _f.local_2c * 4);
-        _f.x = _f.left < _f.right ? _f.left : _f.right;
-        _f.y = ((&_f.top)[0] < _f.bottom ? (&_f.top)[0] : _f.bottom) - 0xa;
-        _f.local_20 = (_f.left > _f.right ? _f.left : _f.right) + 5;
-        _f.local_30 = ((&_f.top)[0] > _f.bottom ? (&_f.top)[0] : _f.bottom) + 5;
-        restore_area(_f.x, _f.y, _f.local_20 - _f.x, _f.local_30 - _f.y);
+    for (local_2 = DAT_006909e4; DAT_00681192 - 0x18 > local_2; local_2 += 0x18) {
+        left_2 = *(unsigned short *)(DAT_00680600 + local_2 * 4);
+        top_6 = *(unsigned short *)(DAT_00680602 + local_2 * 4);
+        this_right = *(unsigned short *)(DAT_00680620 + local_2 * 4);
+        this_bottom = *(unsigned short *)(DAT_00680622 + local_2 * 4);
+        i = left_2 < this_right ? left_2 : this_right;
+        j = ((&top_6)[0] < this_bottom ? (&top_6)[0] : this_bottom) - 0xa;
+        local_1 = (left_2 > this_right ? left_2 : this_right) + 5;
+        local_3 = ((&top_6)[0] > this_bottom ? (&top_6)[0] : this_bottom) + 5;
+        restore_area(i, j, local_1 - i, local_3 - j);
     }
     DAT_006909e4 = DAT_006909e4 + 8;
     if (DAT_006909dc == 3) {
@@ -160,9 +154,9 @@ void FUN_0045e370(void)
     }
     if ((unsigned char)DAT_006909d9 < 0x32 || DAT_006909dc == 3) {
         FUN_0045e230(1);
-        _f.local_34 = DAT_006909d9;
+        local_4 = DAT_006909d9;
         DAT_006909d9++;
-        if (_f.local_34 >= 0x31) {
+        if (local_4 >= 0x31) {
             DAT_006909dc = 4;
         }
     }
@@ -189,22 +183,22 @@ void FUN_0045e370(void)
         else {
             DAT_00680f80 = *(short *)(DAT_006907e0 + player_team * 0x24 + page_choice_2 * 0xc);
             DAT_00680f7c = *(short *)(DAT_00680f90 + player_team * 0x24 + page_choice_2 * 0xc);
-            _f.front_wing = chassis[player_team][page_choice_2].front_wing;
-            _f.rear_wing = chassis[player_team][page_choice_2].rear_wing;
-            if (_f.front_wing < 1 && _f.rear_wing < 1) {
+            front_wing_9 = chassis[player_team][page_choice_2].front_wing;
+            rear_wing_2 = chassis[player_team][page_choice_2].rear_wing;
+            if (front_wing_9 < 1 && rear_wing_2 < 1) {
                 DAT_00680f80 -= 0x19;
                 DAT_00680f7c -= 0x19;
             }
-            if ((_f.rear_wing + 0) < _f.front_wing) {
-                if (_f.front_wing - _f.rear_wing > 0x1e) {
-                    DAT_00680f80 -= (_f.front_wing - _f.rear_wing) + 0xf >> 2;
-                    DAT_00680f7c -= (_f.front_wing - _f.rear_wing) + 0xf >> 2;
+            if ((rear_wing_2 + 0) < front_wing_9) {
+                if (front_wing_9 - rear_wing_2 > 0x1e) {
+                    DAT_00680f80 -= (front_wing_9 - rear_wing_2) + 0xf >> 2;
+                    DAT_00680f7c -= (front_wing_9 - rear_wing_2) + 0xf >> 2;
                 }
             }
             else {
-                if (_f.rear_wing - _f.front_wing > 0x1e) {
-                    DAT_00680f80 -= (_f.rear_wing - _f.front_wing) + 0xf >> 2;
-                    DAT_00680f7c -= (_f.rear_wing - _f.front_wing) + 0xf >> 2;
+                if (rear_wing_2 - front_wing_9 > 0x1e) {
+                    DAT_00680f80 -= (rear_wing_2 - front_wing_9) + 0xf >> 2;
+                    DAT_00680f7c -= (rear_wing_2 - front_wing_9) + 0xf >> 2;
                 }
             }
             FUN_0045e230(1);

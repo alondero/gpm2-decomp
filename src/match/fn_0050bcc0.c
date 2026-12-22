@@ -16,8 +16,8 @@ void resume_race_clock();
 void FUN_0050bd90();
 void FUN_0050be40();
 void FUN_0050c2f0();
-void FUN_00518b90();
-void FUN_00523150();
+void load_race_pictures();
+void add_system_menu();
 void open_two_cars_page();
 void send_car_action();
 
@@ -38,10 +38,10 @@ void FUN_0050bcc0(void)
     if (two_cars_view_on != 0) {
         open_two_cars_page();
     } else {
-        FUN_00518b90();
+        load_race_pictures();
         open_race_page();
         if (network_mode != 0 && network_mode == 2) {
-            FUN_00523150();
+            add_system_menu();
         }
         if (session_started != 0) {
             resume_race_clock();

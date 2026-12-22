@@ -7,6 +7,7 @@
 #include <windows.h>
 #undef rand
 #undef sprintf
+#include "course.h"
 #include "track.h"
 #include "car.h"
 #include "driver.h"
@@ -17,16 +18,11 @@ extern unsigned int network_mode;
 extern short focus_car;
 extern short DAT_00645dd8;
 extern char car_incident;
-extern char DAT_006515a0;
+extern char pit_is_busy;
 extern short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern short DAT_006811a0;
 extern int DAT_0068ec62;
-extern short DAT_0068ec6a;
-extern short DAT_0068ec6c;
-extern unsigned char DAT_0068ec6e;
-extern unsigned char DAT_006907c2;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
@@ -38,20 +34,20 @@ unsigned int FUN_00487130(void);
 unsigned int FUN_004972e0(int car);
 char FUN_0049b730(int car, int param_2, int param_3);
 int FUN_0049de50(void);
-unsigned int FUN_004a1b80(int car, int offset);
+unsigned int point_beside_car(int car, int offset);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-int FUN_005126f0(int car, unsigned int other_car, unsigned int incident, int component);
+int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
 int FUN_005207e0(int car);
 int FUN_00520980(int car);
 int FUN_005209f0(int car, int other_car, int param_3);
 int FUN_00524aa0(int x, int y);
 int FUN_00528bb0(int car);
-int FUN_0052e690(unsigned int incident, int car, int other_car);
+int report_incident(unsigned int incident, int car, int other_car);
 unsigned int FUN_0052fd50(int driver, int param_2, int fuel_to_add);
 int FUN_0052ffd0(int car, int param_2);
 int FUN_00530560(int value);
-int FUN_00531b00(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
+int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
 int FUN_00531b70(unsigned char param_1, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
 int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 int rand();
@@ -81,11 +77,9 @@ void FUN_00495a20(int car)
             (short)(((int)(int)cars[car].pit_progress *
             (int)DAT_0068ec62 & 0xffffffffU) / 0xbe);
         if ((race_view_on != 0) &&
-            (FUN_0049b730(car, (short)(&DAT_0068ec6a)
-            [cars[car].pit_position * 7]
+            (FUN_0049b730(car, course.pit_points[cars[car].pit_position].x
             - 4,
-            (short)(&DAT_0068ec6c)
-            [cars[car].pit_position * 7] - 4) == 1) &&
+            course.pit_points[cars[car].pit_position].y - 4) == 1) &&
             (cars[car].state == 0x85)) {
             if (cars[car].track_position <
                 cars[DAT_00645dd8].track_position) {
@@ -102,11 +96,11 @@ void FUN_00495a20(int car)
         }
         if (cars[car].pit_position < DAT_0068ec62) {
             cars[car].x =
-                (&DAT_0068ec6a)[cars[car].pit_position * 7] - 4;
+                course.pit_points[cars[car].pit_position].x - 4;
             cars[car].y =
-                (&DAT_0068ec6c)[cars[car].pit_position * 7] - 4;
+                course.pit_points[cars[car].pit_position].y - 4;
             cars[car].heading =
-                *(unsigned short *)(&DAT_0068ec6e + cars[car].pit_position * 0xe);
+                course.pit_points[cars[car].pit_position].heading;
         }
         if ((session_type == 5) && (cars[car].state == 0x84) &&
             ((rand() * 300) / 0x7fff == 0) &&
@@ -130,17 +124,17 @@ LAB_00495e91:
             }
             {
                 if (cars[car].pit_request == 3) {
-                    FUN_0052e690(0x10, car, 0);
+                    report_incident(0x10, car, 0);
                     FUN_005209f0(car, 0, 8);
                 }
                 cars[car].stop_counter = 0;
-                (&DAT_006515a0)[cars[car].team] = 0;
+                (&pit_is_busy)[cars[car].team] = 0;
                 cars[car].field_506 = 0;
                 cars[car].pit_request = 0;
                 cars[car].x =
-                    (&DAT_0068ec6a)[cars[car].pit_position * 7] - 4;
+                    course.pit_points[cars[car].pit_position].x - 4;
                 cars[car].y =
-                    (&DAT_0068ec6c)[cars[car].pit_position * 7] - 4;
+                    course.pit_points[cars[car].pit_position].y - 4;
                 if (focus_car == car) {
                     update_race_panel(0x18, 1);
                 }
@@ -161,20 +155,20 @@ LAB_00495e91:
                         send_car_action(1, car, 0x70, (int)cars[car].state,
                             cars[car].status);
                     }
-                    FUN_005126f0(car, car, 0x6a, 0);
+                    report_car_incident(car, car, 0x6a, 0);
                 }
             }
         }
         return;
     }
     if ((cars[car].state == 0x84) &&
-        (*(short *)(&DAT_006907c2 + cars[car].team * 2) <=
+        (course.pit_places[cars[car].team] <=
         cars[car].pit_position)) {
         FUN_004972e0(car);
-        if ((&DAT_006515a0)[cars[car].team] == 1) {
+        if ((&pit_is_busy)[cars[car].team] == 1) {
             cars[car].state = 0x85;
             cars[car].field_506 = 0;
-            (&DAT_006515a0)[cars[car].team] = 0;
+            (&pit_is_busy)[cars[car].team] = 0;
             cars[car].laps_since_pit = 0xffff;
             if (session_type == 5) {
                 play_commentary(0x3e, 0, 0x18,
@@ -187,17 +181,17 @@ LAB_00495e91:
                 if (cars[car].pit_request == 2) {
                     cars[car].state = 0x82;
                     (&car_incident)[car] = 0xd;
-                    FUN_005126f0(car, car, 0x69, 0);
+                    report_car_incident(car, car, 0x69, 0);
                     play_commentary(0x3d, 0, 0xb,
                         (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
                     return;
                 }
-                FUN_005126f0(car, car, 0x6c, 0);
-                (&DAT_006515a0)[cars[car].team] = 1;
+                report_car_incident(car, car, 0x6c, 0);
+                (&pit_is_busy)[cars[car].team] = 1;
                 cars[car].state = 0x85;
                 if (cars[car].pit_request == 3) {
                     cars[car].stop_counter = 0x23;
-                    FUN_0052e690(0x10, car, 0);
+                    report_incident(0x10, car, 0);
                 }
                 else {
                     cars[car].stop_counter = 0;
@@ -219,13 +213,13 @@ LAB_00495e91:
                     send_packet(0x6b, 0, 0xfe, 0, &f.data, 2);
                 }
             }
-            f.local_b4.dword = FUN_004a1b80(car, (int)session_track.field_90);
-            cars[car].field_508 = f.local_b4.word[0];
+            f.local_b4.dword = point_beside_car(car, (int)session_track.field_90);
+            cars[car].pit_x = f.local_b4.word[0];
             cars[car].x =
-                cars[car].field_508;
-            cars[car].field_50a = f.local_b4.word[1];
+                cars[car].pit_x;
+            cars[car].pit_y = f.local_b4.word[1];
             cars[car].y =
-                cars[car].field_50a;
+                cars[car].pit_y;
             if (teams[cars[car].team].control == 1) {
                 if (cars[car].pit_request != 3) {
                     if ((network_mode != 0) && (network_player == 0) && (FUN_004816f0() != 0))
@@ -234,15 +228,15 @@ LAB_00495e91:
                         cars[car].pit_position =
                             (short)(((int)(int)cars[car].pit_progress *
                             (int)DAT_0068ec62 & 0xffffffffU) / 0xbe);
-                        cars[car].field_508 =
-                            (&DAT_0068ec6a)[cars[car].pit_position * 7] - 4;
+                        cars[car].pit_x =
+                            course.pit_points[cars[car].pit_position].x - 4;
                         cars[car].x =
-                            cars[car].field_508;
-                        cars[car].field_50a =
-                            (&DAT_0068ec6c)[cars[car].pit_position * 7] - 4;
+                            cars[car].pit_x;
+                        cars[car].pit_y =
+                            course.pit_points[cars[car].pit_position].y - 4;
                         cars[car].y =
-                            cars[car].field_50a;
-                        (&DAT_006515a0)[cars[car].team] = 0;
+                            cars[car].pit_y;
+                        (&pit_is_busy)[cars[car].team] = 0;
                         cars[car].state = 0x84;
                         cars[car].stop_counter = 0;
                     }
@@ -281,8 +275,8 @@ LAB_00495e91:
     if (cars[car].pit_position >= DAT_0068ec62) {
         cars[car].x = (short)f.local_a0;
         cars[car].y = (short)f.local_a4;
-        f.local_a0 = (int)(&DAT_0068ec6a)[(DAT_0068ec62 - 1) * 7] - 4;
-        f.local_a4 = (int)(&DAT_0068ec6c)[(DAT_0068ec62 - 1) * 7] - 4;
+        f.local_a0 = (int)course.pit_points[DAT_0068ec62 - 1].x - 4;
+        f.local_a4 = (int)course.pit_points[DAT_0068ec62 - 1].y - 4;
         cars[car].state = 8;
         cars[car].speed_step = 0;
         cars[car].track_position =
@@ -297,7 +291,7 @@ LAB_00495e91:
         cars[car].speed = 7000;
         cars[car].revs = 16000;
         cars[car].sample_count =
-            (short)((cars[car].track_position * 0xdc) / (int)DAT_006811a0);
+            (short)((cars[car].track_position * 0xdc) / (int)course.point_count);
         if (cars[car].fuel_laps <= 0) {
             if (((session_type == 5) &&
                 ((short)(unsigned short)cars[car].lap <
@@ -305,7 +299,7 @@ LAB_00495e91:
                 cars[car].fuel_laps = 0;
                 cars[car].state = 0x82;
                 (&car_incident)[car] = 2;
-                FUN_005126f0(car, car, 0x6a, 0);
+                report_car_incident(car, car, 0x6a, 0);
             }
         }
         else {
@@ -322,7 +316,7 @@ LAB_00495e91:
                 cars[car].pit_request = 3;
                 play_commentary(0x3e, 0, 1, (int)(char)drivers[cars[car].driver].id,
                     0, 0, 0);
-                FUN_0052e690(7, car, 0xffffffff);
+                report_incident(7, car, 0xffffffff);
                 LoadStringA(app_instance, 0x238f, &text_buffer, 0xff);
                 f.local_str1 = &text_buffer;
                 sprintf(f.local_9c, f.local_str1, driver_name((int)cars[car].driver));
@@ -334,7 +328,7 @@ LAB_00495e91:
                 else if (race_view_on != 0) {
                     LoadStringA(app_instance, 0x2308, &text_buffer, 0xff);
                     f.local_str3 = &text_buffer;
-                    FUN_00531b00(main_window, f.local_9c, f.local_str3, 0);
+                    show_network_message(main_window, f.local_9c, f.local_str3, 0);
                 }
             }
         }

@@ -17,24 +17,20 @@ extern int car_is_running();
 
 void FUN_00494590(int param_1, int redraw)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_20;
-        int count;
-        int car;
-        int y;
-        int x;
-        int y_2;
-        int x_2;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int y_2;
+    int local_4;
+    int the_count;
+    int x_2;
+    int local_8;
+    int this_car;
+    int j;
+    int i;
 
-    _f.count = 0;
-    _f.x_2 = 0x27f;
-    _f.local_20 = 0;
-    _f.y_2 = 0x1cb;
-    _f.local_4 = 0;
+    the_count = 0;
+    x_2 = 0x27f;
+    local_4 = 0;
+    y_2 = 0x1cb;
+    local_8 = 0;
     if (race_view_on == 0 || windows[0].page_draw != (int)draw_race_page) {
     }
     else {
@@ -42,30 +38,30 @@ void FUN_00494590(int param_1, int redraw)
             FUN_00494860();
         }
         else {
-            for (_f.car = 0; (car_count + 0) > _f.car; _f.car++) {
-                if (param_1 != 0 && car_is_running(_f.car) != 0 && cars[_f.car].hidden == 0) {
-                    _f.x = cars[_f.car].x - 4;
-                    _f.y = cars[_f.car].y - 4;
-                    _f.x = (_f.x < 0x26a ? _f.x : 0x26a) > 0 ? (_f.x < 0x26a ? _f.x : 0x26a) : 0;
-                    _f.y = (_f.y < 0x1ba ? _f.y : 0x1ba) > 0 ? (_f.y < 0x1ba ? _f.y : 0x1ba) : 0;
-                    restore_area(_f.x, _f.y, 0x16, 0x12);
+            for (this_car = 0; car_count > this_car; this_car++) {
+                if (param_1 != 0 && car_is_running(this_car) != 0 && cars[this_car].hidden == 0) {
+                    i = cars[this_car].x - 4;
+                    j = cars[this_car].y - 4;
+                    i = (i < 0x26a ? i : 0x26a) > 0 ? (i < 0x26a ? i : 0x26a) : 0;
+                    j = (j < 0x1ba ? j : 0x1ba) > 0 ? (j < 0x1ba ? j : 0x1ba) : 0;
+                    restore_area(i, j, 0x16, 0x12);
                 }
                 else {
-                    restore_area(cars[_f.car].x, cars[_f.car].y, 8, 8);
+                    restore_area(cars[this_car].x, cars[this_car].y, 8, 8);
                 }
             }
         }
-        for (_f.car = 0; (car_count + 0) > _f.car; _f.car++) {
-            if (FUN_004940e0(_f.car) != 0) {
-                _f.x_2 = cars[_f.car].x < _f.x_2 ? cars[_f.car].x : _f.x_2;
-                _f.local_20 = cars[_f.car].x + 8 > _f.local_20 ? cars[_f.car].x + 8 : _f.local_20;
-                _f.y_2 = cars[_f.car].y < _f.y_2 ? cars[_f.car].y : _f.y_2;
-                _f.local_4 = cars[_f.car].y + 8 > _f.local_4 ? cars[_f.car].y + 8 : _f.local_4;
-                _f.count++;
+        for (this_car = 0; car_count > this_car; this_car++) {
+            if (FUN_004940e0(this_car) != 0) {
+                x_2 = cars[this_car].x < x_2 ? cars[this_car].x : x_2;
+                local_4 = cars[this_car].x + 8 > local_4 ? cars[this_car].x + 8 : local_4;
+                y_2 = cars[this_car].y < y_2 ? cars[this_car].y : y_2;
+                local_8 = cars[this_car].y + 8 > local_8 ? cars[this_car].y + 8 : local_8;
+                the_count++;
             }
         }
         if (redraw != 0) {
-            show_area(_f.x_2, _f.y_2, _f.local_20 - _f.x_2, _f.local_4 - _f.y_2);
+            show_area(x_2, y_2, local_4 - x_2, local_8 - y_2);
         }
     }
 }

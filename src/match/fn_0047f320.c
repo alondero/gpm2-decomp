@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern int DAT_006b7430;
+extern int sponsor_order;
 extern short player_team;
 extern char text_colour;
 extern char s__d____00718720[];
@@ -14,25 +14,23 @@ int draw_bar(int x, int y, int width, int height, int value, int maximum, unsign
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void FUN_0047f320(int param_1, int redraw)
+void draw_sponsor_time(int row, int redraw)
 {
-    struct {
-        int row;
-        int left;
-        int value;
-        char text[12];
-    } f;
+    int value_4;
+    char this_text[12];
+    int the_row;
+    int this_left;
 
-    f.left = 0x131;
-    f.row = param_1 * 0x14 + 0x9b;
-    f.value = (unsigned int)teams[player_team].field_100[(&DAT_006b7430)[page_choice_1 + param_1]][0];
-    restore_area(f.left, f.row, 100, 0x10);
-    restore_area(f.left + 0x96, f.row, 0x22, 0x10);
-    draw_bar(f.left, f.row, 100, 0x10, f.value, 100, 4);
+    this_left = 0x131;
+    the_row = row * 0x14 + 0x9b;
+    value_4 = (unsigned int)teams[player_team].sponsor_time[(&sponsor_order)[page_choice_1 + row]][0];
+    restore_area(this_left, the_row, 100, 0x10);
+    restore_area(this_left + 0x96, the_row, 0x22, 0x10);
+    draw_bar(this_left, the_row, 100, 0x10, value_4, 100, 4);
     text_colour = 0xb;
-    sprintf(f.text, s__d____00718720, f.value);
-    draw_text(f.text, f.left + 0x96, f.row, 0);
+    sprintf(this_text, s__d____00718720, value_4);
+    draw_text(this_text, this_left + 0x96, the_row, 0);
     if (redraw != 0) {
-        show_area(f.left, f.row, 200, 0x11);
+        show_area(this_left, the_row, 200, 0x11);
     }
 }

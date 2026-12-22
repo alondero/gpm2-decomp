@@ -19,33 +19,31 @@ char * trim_name(char *name, char *trimmed);
 
 void draw_race_calendar_page(void)
 {
-    struct {
-        int ff2;
-        int ff1;
-        int counter;
-        int y;
-        int x;
-        char buf[32];
-    } s;
+    char buf_2[32];
+    int i;
+    int the_ff1;
+    int the_counter;
+    int j;
+    int the_ff2;
 
     draw_page_background(0x13);
     draw_box(0x1cc, 0x32, 0x98, 0x14a, 0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3af3, &text_buffer, 0xff);
-    s.ff1 = (int)&text_buffer;
-    draw_text(s.ff1, 0x1d1, 0x38, 0);
+    the_ff1 = (int)&text_buffer;
+    draw_text(the_ff1, 0x1d1, 0x38, 0);
     LoadStringA(app_instance, 0x3af2, &text_buffer, 0xff);
-    s.ff2 = (int)&text_buffer;
-    draw_text(s.ff2, 0x21, 0x14, 4);
+    the_ff2 = (int)&text_buffer;
+    draw_text(the_ff2, 0x21, 0x14, 4);
     text_colour = 0xb;
-    for (s.counter = 0; s.counter < 0x14; s.counter = s.counter + 1) {
-        s.x = (s.counter % 5) * 0x51 + 0x21;
-        s.y = (s.counter / 5 & 3U) * 100 + 0x32;
-        trim_name((&country_names)[tracks[s.counter].country], s.buf);
-        draw_centred_text(s.buf, s.x + 0x22, s.y + 0x46, 0);
+    for (the_counter = 0; the_counter < 0x14; the_counter = the_counter + 1) {
+        i = (the_counter % 5) * 0x51 + 0x21;
+        j = (the_counter / 5 & 3U) * 100 + 0x32;
+        trim_name((&country_names)[tracks[the_counter].country], buf_2);
+        draw_centred_text(buf_2, i + 0x22, j + 0x46, 0);
     }
-    for (s.counter = 0; s.counter < 0x10; s.counter = s.counter + 2 - 1) {
-        FUN_00443bd0(s.counter, 0);
+    for (the_counter = 0; the_counter < 0x10; the_counter = the_counter + 2 - 1) {
+        FUN_00443bd0(the_counter, 0);
     }
     FUN_004428f0(1);
 }

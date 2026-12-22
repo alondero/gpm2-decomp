@@ -4,16 +4,16 @@
 extern int page_draw;
 int draw_internals_page();
 int draw_externals_page();
-void FUN_00453b20();
-void FUN_00453a20();
+void load_internal_part_pictures();
+void load_external_part_pictures();
 void show_page_busy();
 
-void FUN_0046ec20()
+void reload_part_pictures()
 {
     if (page_draw == (int)draw_internals_page) {
-        FUN_00453b20();
+        load_internal_part_pictures();
     } else if (page_draw == (int)draw_externals_page) {
-        FUN_00453a20();
+        load_external_part_pictures();
     }
     show_page_busy(0);
 }

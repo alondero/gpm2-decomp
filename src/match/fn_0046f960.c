@@ -2,13 +2,13 @@
 // Oracle function at virtual address 0x0046f960.
 
 extern int DAT_0068039c;
-extern int DAT_006803a0;
-extern int DAT_006803a8;
+extern int text_field_left;
+extern int text_field_right;
 extern int DAT_006803bc;
-extern int DAT_006803c4;
+extern int text_field_flags;
 extern unsigned char DAT_006803c8;
 extern unsigned char DAT_006803c9;
-extern char DAT_006803d0[];
+extern char text_field_text[];
 extern char DAT_006803d1[];
 extern char pressed_key[];
 extern int panel_control;
@@ -73,10 +73,10 @@ void FUN_0046f960(void)
         break;
     case 0x27:
         if (((short)GetKeyState(0x11) & 0x8000) != 0) {
-            DAT_0068039c = strlen((int)DAT_006803d0);
+            DAT_0068039c = strlen((int)text_field_text);
         }
         else {
-            if ((unsigned int)strlen((int)DAT_006803d0) > DAT_0068039c) {
+            if ((unsigned int)strlen((int)text_field_text) > DAT_0068039c) {
                 DAT_0068039c++;
             }
         }
@@ -101,27 +101,27 @@ void FUN_0046f960(void)
         DAT_006803c9 = 0;
         break;
     case 0x23:
-        DAT_0068039c = strlen((int)DAT_006803d0);
+        DAT_0068039c = strlen((int)text_field_text);
         DAT_006803c9 = 0;
         break;
     case 8:
         if (((short)GetKeyState(0x11) & 0x8000) != 0) {
-            strcpy((int)text_9, (int)(DAT_006803d0 + DAT_0068039c));
-            strcpy((int)DAT_006803d0, (int)text_9);
+            strcpy((int)text_9, (int)(text_field_text + DAT_0068039c));
+            strcpy((int)text_field_text, (int)text_9);
             DAT_0068039c = 0;
         }
         else {
             if (DAT_0068039c != 0) {
                 memset((int)&this_text, 0, 0x32);
                 if ((unsigned int)DAT_0068039c > 1) {
-                    strncpy((int)&this_text, (int)DAT_006803d0, DAT_0068039c - 1);
+                    strncpy((int)&this_text, (int)text_field_text, DAT_0068039c - 1);
                 }
                 else {
                     this_text = 0;
                 }
                 *(char *)((char *)((text + 0x33)) + DAT_0068039c) = 0;
-                strcat((int)&this_text, (int)(DAT_006803d0 + DAT_0068039c));
-                strcpy((int)DAT_006803d0, (int)&this_text);
+                strcat((int)&this_text, (int)(text_field_text + DAT_0068039c));
+                strcpy((int)text_field_text, (int)&this_text);
                 DAT_0068039c--;
             }
         }
@@ -130,12 +130,12 @@ void FUN_0046f960(void)
     case 0x2e:
         memset((int)text, 0, 0x32);
         if (((short)GetKeyState(0x11) & 0x8000) != 0) {
-            *(char *)(DAT_006803d0 + DAT_0068039c) = 0;
+            *(char *)(text_field_text + DAT_0068039c) = 0;
             break;
         }
         else {
             if (DAT_0068039c != 0) {
-                strncpy((int)text, (int)DAT_006803d0, DAT_0068039c);
+                strncpy((int)text, (int)text_field_text, DAT_0068039c);
                 *(char *)(text + DAT_0068039c) = 0;
             }
             else {
@@ -143,10 +143,10 @@ void FUN_0046f960(void)
                 *(char *)((text + 1)) = 0;
             }
         }
-        if ((unsigned int)strlen((int)DAT_006803d0) > DAT_0068039c) {
-            strcat((int)text, (int)(DAT_006803d0 + DAT_0068039c + 1));
+        if ((unsigned int)strlen((int)text_field_text) > DAT_0068039c) {
+            strcat((int)text, (int)(text_field_text + DAT_0068039c + 1));
         }
-        strcpy((int)DAT_006803d0, (int)text);
+        strcpy((int)text_field_text, (int)text);
         DAT_006803c9 = 0;
         break;
     case 0x60:
@@ -163,7 +163,7 @@ void FUN_0046f960(void)
         break;
     }
     letter_2 = 0;
-    if ((unsigned int)*(int *)pressed_key >= 0x41 && (unsigned int)*(int *)pressed_key <= 0x5a && (DAT_006803c4 & 8) != 0) {
+    if ((unsigned int)*(int *)pressed_key >= 0x41 && (unsigned int)*(int *)pressed_key <= 0x5a && (text_field_flags & 8) != 0) {
         if (local_c_g == 0) {
             letter_2 = tolower(*(int *)pressed_key);
         }
@@ -181,29 +181,29 @@ void FUN_0046f960(void)
             }
         }
         else {
-            if (*(int *)pressed_key == 0x20 && (DAT_006803c4 & 8) != 0) {
+            if (*(int *)pressed_key == 0x20 && (text_field_flags & 8) != 0) {
                 letter_2 = 0x20;
             }
         }
     }
-    if (DAT_006803c9 == 0 && (unsigned int)strlen((int)DAT_006803d0) >= DAT_006803bc) {
+    if (DAT_006803c9 == 0 && (unsigned int)strlen((int)text_field_text) >= DAT_006803bc) {
         letter_2 = 0;
     }
     if (letter_2 != 0) {
         if (DAT_006803c9 == 1) {
-            *(char *)DAT_006803d0 = 0;
+            *(char *)text_field_text = 0;
             DAT_0068039c = 0;
         }
         DAT_006803c9 = 0;
         if (DAT_006803c8 == 0) {
-            if (label_letter_width(letter_2) + text_width((int)DAT_006803d0, 0) + 0xa < DAT_006803a8 - DAT_006803a0) {
+            if (label_letter_width(letter_2) + text_width((int)text_field_text, 0) + 0xa < text_field_right - text_field_left) {
                 if (DAT_0068039c != 0) {
-                    strncpy((int)the_text, (int)DAT_006803d0, DAT_0068039c);
+                    strncpy((int)the_text, (int)text_field_text, DAT_0068039c);
                 }
                 *(char *)(the_text + DAT_0068039c) = letter_2;
                 *(char *)((char *)((the_text + 1)) + DAT_0068039c) = 0;
-                strcat((int)the_text, (int)(DAT_006803d0 + DAT_0068039c));
-                strcpy((int)DAT_006803d0, (int)the_text);
+                strcat((int)the_text, (int)(text_field_text + DAT_0068039c));
+                strcpy((int)text_field_text, (int)the_text);
                 DAT_0068039c++;
             }
             else {
@@ -211,25 +211,25 @@ void FUN_0046f960(void)
             }
         }
         else {
-            width = text_width((int)DAT_006803d0, 0);
-            this_width = label_letter_width(*(char *)(DAT_006803d0 + DAT_0068039c));
+            width = text_width((int)text_field_text, 0);
+            this_width = label_letter_width(*(char *)(text_field_text + DAT_0068039c));
             the_width = label_letter_width(letter_2);
-            if (*(char *)(DAT_006803d0 + DAT_0068039c) == 0) {
+            if (*(char *)(text_field_text + DAT_0068039c) == 0) {
                 this_width = 0;
             }
-            if (((&DAT_006803a8)[0] + 0) - ((&DAT_006803a0)[0] + 0) > the_width + width + 0xa - this_width) {
-                if ((unsigned int)(strlen((int)DAT_006803d0) - 1) > DAT_0068039c && strlen((int)DAT_006803d0) != 0) {
-                    if (*(char *)(DAT_006803d0 + DAT_0068039c) == 0) {
+            if (((&text_field_right)[0] + 0) - ((&text_field_left)[0] + 0) > the_width + width + 0xa - this_width) {
+                if ((unsigned int)(strlen((int)text_field_text) - 1) > DAT_0068039c && strlen((int)text_field_text) != 0) {
+                    if (*(char *)(text_field_text + DAT_0068039c) == 0) {
                         *(char *)(DAT_006803d1 + DAT_0068039c) = 0;
                     }
-                    *(char *)(DAT_006803d0 + DAT_0068039c) = letter_2;
+                    *(char *)(text_field_text + DAT_0068039c) = letter_2;
                     DAT_0068039c++;
                 }
                 else {
-                    if (*(char *)(DAT_006803d0 + DAT_0068039c) == 0) {
+                    if (*(char *)(text_field_text + DAT_0068039c) == 0) {
                         *(char *)(DAT_006803d1 + DAT_0068039c) = 0;
                     }
-                    *(char *)(DAT_006803d0 + DAT_0068039c) = letter_2;
+                    *(char *)(text_field_text + DAT_0068039c) = letter_2;
                     DAT_0068039c++;
                 }
             }
@@ -242,6 +242,6 @@ void FUN_0046f960(void)
         FUN_00470270(local_8);
     }
     else {
-        FUN_00470430((int)DAT_006803d0, DAT_006803c4 | 7);
+        FUN_00470430((int)text_field_text, text_field_flags | 7);
     }
 }

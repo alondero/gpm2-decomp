@@ -33,7 +33,7 @@ int live_results_page_action(void);
 int FUN_0051bd80(void);
 int FUN_0051c0e0(void);
 int FUN_00522300(int param_1);
-int FUN_00523130(void);
+int remove_system_menu(void);
 int FUN_00531520(int record);
 unsigned int wait_for_messages(unsigned int timeout);
 
@@ -42,7 +42,7 @@ void show_live_results_page(int param_1)
     unsigned int data;
 
     if (network_mode != 0) {
-        FUN_00523130();
+        remove_system_menu();
     }
     if (((network_mode != 0) && (network_player == 0)) && (param_1 == 0xc)) {
         FUN_00522300(0);

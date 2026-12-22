@@ -7,7 +7,7 @@
 extern unsigned int DAT_006b7584;
 extern unsigned int control_pictures;
 extern unsigned int page_button_pictures;
-extern unsigned char DAT_00705cf0;
+extern unsigned char letter_font;
 extern unsigned char DAT_00715f24;
 extern unsigned char DAT_00715f28;
 extern char s_handfont_edy_00715f04[];
@@ -23,7 +23,7 @@ int show_page(unsigned int flags);
 void show_illegal_car_letter_page(int letter_number)
 {
     control_pictures = page_button_pictures;
-    load_file(s_handfont_edy_00715f04, &DAT_00705cf0, 0xe000);
+    load_file(s_handfont_edy_00715f04, &letter_font, 0xe000);
     load_file(s_lettbutt_edy_00715f14, control_pictures, 0x6000);
     DAT_006b7584 = letter_number;
     open_page(draw_illegal_car_letter_page, illegal_car_letter_page_action, no_key_action);

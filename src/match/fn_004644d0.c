@@ -15,7 +15,7 @@ extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_3;
 extern char team_names;
-extern int DAT_006b7414;
+extern int asking_price;
 extern int panel_handler;
 extern char text_buffer;
 extern short player_team;
@@ -41,51 +41,49 @@ int strcpy();
 
 void FUN_004644d0(void)
 {
-    struct {
-        int format;
-        int format_2;
-        int text;
-        int local_d4;
-        char text_2[200];
-        int local_8;
-    } s;
+    int local_8;
+    int the_text;
+    int local_1;
+    char text_2[200];
+    int format_b;
+    int format_2;
 
     LoadStringA(app_instance, 0x12f5, &text_buffer, 0xff);
-    s.text = (int)&text_buffer;
-    strcpy(&panel_text, s.text);
+    the_text = (int)&text_buffer;
+    strcpy(&panel_text, the_text);
     panel_controls[0].key = 0x6e;
     panel_controls[0].field_30 = label_letter_width(panel_text);
     enable_control(0, 0);
     enable_control(1, 0);
     panel_handler = FUN_00464030;
-    s.local_8 = FUN_00464cd0(page_choice_1, (int)player_team, page_choice_3);
-    if (s.local_8 == -1) {
+    local_8 = FUN_00464cd0(page_choice_1, (int)player_team, page_choice_3);
+    if (local_8 == -1) {
         if (page_draw == draw_driver_aids_page) {
-            s.local_d4 = FUN_00476d50(page_choice_1, page_choice_3 - 0x13);
+            local_1 = FUN_00476d50(page_choice_1, page_choice_3 - 0x13);
         }
         else {
-            s.local_d4 = parts[(unsigned int)(unsigned char)(&part_count)[page_choice_3] + page_choice_3 * 0x10 - 1].cost;
+            local_1 = parts[(unsigned int)(unsigned char)(&part_count)[page_choice_3] + page_choice_3 * 0x10 - 1].cost;
         }
         LoadStringA(app_instance, 0x1f3b, &text_buffer, 0xff);
-        s.format_2 = (int)&text_buffer;
-        sprintf(s.text_2, s.format_2,
+        format_2 = (int)&text_buffer;
+        sprintf(text_2, format_2,
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
-            prefixed_money_text(&DAT_00717ae0, s.local_d4));
+            prefixed_money_text(&DAT_00717ae0, local_1));
         text_colour = 0xb;
-        draw_text(s.text_2, 0xaf, 0x140, 0);
+        draw_text(text_2, 0xaf, 0x140, 0);
         panel_handler = FUN_00464750;
-        DAT_006b7414 = s.local_d4;
+        asking_price = local_1;
     }
     else {
         LoadStringA(app_instance, 0x1f3d, &text_buffer, 0xff);
-        s.format = (int)&text_buffer;
-        sprintf(s.text_2, s.format,
+        format_b = (int)&text_buffer;
+        sprintf(text_2, format_b,
             &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
-            (&component_names)[s.local_8]);
+            (&component_names)[local_8]);
         text_colour = 0xb;
-        draw_text(s.text_2, 0xaf, 0x140, 0);
+        draw_text(text_2, 0xaf, 0x140, 0);
         panel_handler = FUN_00464920;
-        DAT_006b7414 = s.local_8;
+        asking_price = local_8;
     }
     refresh_panel();
 }

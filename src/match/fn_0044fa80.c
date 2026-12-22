@@ -45,7 +45,7 @@ unsigned int FUN_00407560(unsigned int key, unsigned int param_2);
 int FUN_0040a750(void);
 int draw_control(int control, unsigned int flags);
 int FUN_0044f460(int control, int param_2);
-int FUN_00451550(void);
+int hide_control_label(void);
 int tolower();
 
 void FUN_0044fa80(void)
@@ -55,7 +55,7 @@ void FUN_0044fa80(void)
 
     index = 0;
     if (((pressed_key == 0x20) || (pressed_key == 0xd)) && (focused_control != 0)) {
-        FUN_00451550();
+        hide_control_label();
         active_control = focused_control;
         draw_control(active_control, 0x40);
         goto function_done;
@@ -80,7 +80,7 @@ void FUN_0044fa80(void)
                             FUN_0044f460(candidate, 1);
                         }
                         else {
-                            FUN_00451550();
+                            hide_control_label();
                             index = focused_control;
                             focused_control = candidate;
                             FUN_0044f460(index, 1);

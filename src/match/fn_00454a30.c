@@ -19,117 +19,113 @@ extern int strcpy();
 
 void FUN_00454a30(int param_1, int param_2, int redraw)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_7c;
-        int local_78;
-        int local_74;
-        int local_70;
-        int i;
-        int part;
-        int local_64;
-        int local_60;
-        int y;
-        int x;
-        int height;
-        int width;
-        char name[20];
-        int y_2;
-        int x_2;
-        int local_30;
-        int local_2c;
-        int local_28;
-        int local_24;
-        int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_30;
+    int local_21;
+    int i;
+    int local_5;
+    char name_a[20];
+    int local_14;
+    int k;
+    int the_x;
+    int local_2c;
+    int local_23;
+    int local_2;
+    int part_k;
+    int local_78;
+    int local_15;
+    int local_4;
+    int the_y;
+    int local_9;
+    int local_22;
+    int local_16;
+    int local_3;
+    int j;
+    int height_8;
+    int local_8;
+    int local_17;
+    int the_width;
+    int local_7;
+    int local_13;
 
-    _f.x_2 = 0x280;
-    _f.local_60 = 0;
-    _f.y_2 = 0x1e0;
-    _f.local_64 = 0;
-    _f.i = param_1;
-    _f.local_20 = 0x94;
-    _f.local_1c = 0x12c;
-    _f.local_18 = 0x148;
-    _f.local_14 = 0x1cd;
-    _f.local_30 = 0xec;
-    _f.local_2c = 0x12c;
-    _f.local_28 = 0x6d;
-    _f.local_24 = 0x96;
-    _f.local_7c = 0x4d;
-    _f.local_78 = 0x4e;
-    _f.local_74 = 0x41;
-    _f.local_70 = 0x41;
-    _f.local_10 = 0x49;
-    _f.local_c = 0x2f;
-    _f.local_8 = 0x40;
-    _f.local_4 = 0x4b;
-    for (; ((&param_2)[0] + 0) >= _f.i; _f.i++) {
+    the_x = 0x280;
+    local_2 = 0;
+    the_y = 0x1e0;
+    local_3 = 0;
+    k = param_1;
+    local_22 = 0x94;
+    local_16 = 0x12c;
+    local_21 = 0x148;
+    local_15 = 0x1cd;
+    local_30 = 0xec;
+    local_2c = 0x12c;
+    local_23 = 0x6d;
+    local_17 = 0x96;
+    local_7 = 0x4d;
+    local_78 = 0x4e;
+    local_5 = 0x41;
+    local_4 = 0x41;
+    local_14 = 0x49;
+    local_9 = 0x2f;
+    local_13 = 0x40;
+    local_8 = 0x4b;
+    for (; ((&param_2)[0] + 0) >= k; k++) {
         if (page_context == 6) {
-            _f.part = newest_part(page_choice_1, _f.i + 0xb);
+            part_k = newest_part(page_choice_1, k + 0xb);
         }
         else {
-            _f.part = fitted_part(page_choice_1, page_choice_2, _f.i + 0xb, 0, 2);
+            part_k = fitted_part(page_choice_1, page_choice_2, k + 0xb, 0, 2);
         }
-        sprintf((int)_f.name, "extover%d.edy", _f.i);
-        switch (_f.i) {
+        sprintf((int)name_a, "extover%d.edy", k);
+        switch (k) {
         case 1:
-            _f.x = 0x145;
-            _f.y = 0x92;
-            _f.width = 0x5d;
-            _f.height = 0x4d;
-            _f.x = 0x1ba;
-            _f.y = 0x8c;
+            i = 0x145;
+            j = 0x92;
+            the_width = 0x5d;
+            height_8 = 0x4d;
+            i = 0x1ba;
+            j = 0x8c;
             break;
         case 7:
-            _f.part = fitted_part(page_choice_1, page_choice_2, 0xd, 0, 2);
-            strcpy((int)_f.name, "extover2.edy");
+            part_k = fitted_part(page_choice_1, page_choice_2, 0xd, 0, 2);
+            strcpy((int)name_a, "extover2.edy");
         case 2:
             if (chassis[page_choice_1][page_choice_2].part[18] == 1) {
-                strcpy((int)_f.name, "extovera.edy");
+                strcpy((int)name_a, "extovera.edy");
             }
-            _f.x = 0xf2;
-            _f.y = 0x11b;
-            _f.width = 0xb8;
-            _f.height = 0x83;
+            i = 0xf2;
+            j = 0x11b;
+            the_width = 0xb8;
+            height_8 = 0x83;
             break;
         case 3:
-            _f.x = 0x1fb;
-            _f.y = 0x42;
-            _f.width = 0x6a;
-            _f.height = 0x50;
+            i = 0x1fb;
+            j = 0x42;
+            the_width = 0x6a;
+            height_8 = 0x50;
             break;
         case 6:
-            _f.x = 0xf0;
-            _f.y = 0xd7;
-            _f.width = 0x99;
-            _f.height = 0x61;
-            _f.x = 0x16f;
-            _f.y = 0xd1;
+            i = 0xf0;
+            j = 0xd7;
+            the_width = 0x99;
+            height_8 = 0x61;
+            i = 0x16f;
+            j = 0xd1;
             break;
         default:
-            _f.x = 0;
+            i = 0;
             break;
         }
-        if (_f.x != 0) {
-            load_file_block((int)_f.name, scratch_buffer, (unsigned short)((_f.height & 0xffff) * (_f.width & 0xffff)), _f.part);
-            draw_picture(0, _f.x, _f.y, _f.width, _f.height, scratch_buffer);
-            _f.x_2 = (&_f.x_2)[0] < _f.x ? (&_f.x_2)[0] : _f.x;
-            _f.y_2 = (&_f.y_2)[0] < _f.y ? (&_f.y_2)[0] : _f.y;
-            _f.local_60 = _f.width * 1 + _f.x > _f.local_60 ? _f.width * 1 + _f.x : _f.local_60;
-            _f.local_64 = _f.height + _f.y > _f.local_64 ? _f.height + _f.y : _f.local_64;
-            FUN_0046ecc0(_f.x, _f.y, _f.width, _f.height);
+        if (i != 0) {
+            load_file_block((int)name_a, scratch_buffer, (unsigned short)((height_8 & 0xffff) * (the_width & 0xffff)), part_k);
+            draw_picture(0, i, j, the_width, height_8, scratch_buffer);
+            the_x = (&the_x)[0] < i ? (&the_x)[0] : i;
+            the_y = (&the_y)[0] < j ? (&the_y)[0] : j;
+            local_2 = the_width * 1 + i > local_2 ? the_width * 1 + i : local_2;
+            local_3 = height_8 + j > local_3 ? height_8 + j : local_3;
+            FUN_0046ecc0(i, j, the_width, height_8);
         }
     }
     if (redraw != 0) {
-        show_area(_f.x_2, _f.y_2, _f.local_60 - _f.x_2, _f.local_64 - _f.y_2);
+        show_area(the_x, the_y, local_2 - the_x, local_3 - the_y);
     }
 }

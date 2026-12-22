@@ -5,11 +5,11 @@
 #define memcpy memcpy_hidden
 #include <windows.h>
 #undef memcpy
+#include "news.h"
 #include "control.h"
 
 extern char DAT_005b7980;
 extern char DAT_005b7a30;
-extern int DAT_005bb144;
 extern short page_context;
 extern int page_choice_1;
 extern char ui_mode;
@@ -62,7 +62,7 @@ void news_page_action(void)
         break;
     case 2:
         page_choice_1 = page_choice_1 + 1;
-        if (*(short *)(DAT_005bb144 + 0x3660) - 1 == page_choice_1) {
+        if (shown_news->count - 1 == page_choice_1) {
             dim_control(2, 0);
         }
         undim_control(3, 0);

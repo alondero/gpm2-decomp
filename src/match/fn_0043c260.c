@@ -18,10 +18,8 @@ int FUN_0043cc80(void);
 
 void team_selection_panel_action(void)
 {
-    struct {
-        int value;
-        int old;
-    } f;
+    int the_old;
+    int the_value;
 
     switch(panel_control) {
     case 0:
@@ -38,16 +36,16 @@ void team_selection_panel_action(void)
         show_career_options_page();
         break;
     default:
-        f.old = page_choice_1;
+        the_old = page_choice_1;
         if ((int)(char)ui_mode == 10) {
-            f.value = panel_controls[panel_control].value;
+            the_value = panel_controls[panel_control].value;
         }
         else {
-            f.value = page_controls[active_control].value;
+            the_value = page_controls[active_control].value;
         }
-        page_choice_1 = f.value - 2;
-        if (f.old != ((&page_choice_1)[0] + 0)) {
-            FUN_0043c0e0(f.old, 1);
+        page_choice_1 = the_value - 2;
+        if (the_old != (page_choice_1 + 0)) {
+            FUN_0043c0e0(the_old, 1);
             FUN_0043c0e0(page_choice_1, 1);
         }
         break;

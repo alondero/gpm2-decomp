@@ -15,7 +15,7 @@ extern int FUN_00402ac0();
 extern int use_palette();
 extern int show_message();
 extern int FUN_004b3a50();
-extern int FUN_004b3f60();
+extern int play_silence();
 extern int FUN_004ed4c0();
 extern int FUN_004ed4e0();
 extern int stop_movie();
@@ -31,15 +31,11 @@ extern int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
 int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int dc;
-        int result;
-        char paint[64];
-    } _f;
-#pragma pack(pop)
+    int the_result;
+    char the_paint[64];
+    int text_3;
+    int title_8;
+    int dc_2;
 
     switch (param_2 & 0xffff) {
     case 0x113:
@@ -69,29 +65,29 @@ int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
             break;
         }
     case 0x30f:
-        _f.dc = GetDC(handle);
-        _f.result = use_palette(window_dc, palette, 0);
-        ReleaseDC(handle, _f.dc);
-        if (_f.result != 0) {
+        dc_2 = GetDC(handle);
+        the_result = use_palette(window_dc, palette, 0);
+        ReleaseDC(handle, dc_2);
+        if (the_result != 0) {
             InvalidateRect(handle, 0, 1);
         }
-        return _f.result;
+        return the_result;
     case 0xf:
-        _f.dc = BeginPaint(handle, (int)_f.paint);
+        dc_2 = BeginPaint(handle, (int)the_paint);
         if (palette != 0) {
-            use_palette(_f.dc, palette, 1);
+            use_palette(dc_2, palette, 1);
         }
         WinGBitBlt(window_dc, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
         FUN_004ee0c0();
-        EndPaint(handle, (int)_f.paint);
+        EndPaint(handle, (int)the_paint);
         return 0;
     case 0x10:
         FUN_004ed4c0();
         LoadStringA(app_instance, 0x12ef, (int)title_buffer, 0xff);
-        _f.title = (int)title_buffer;
+        title_8 = (int)title_buffer;
         LoadStringA(app_instance, 0x12ee, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        if (show_message(handle, _f.text, _f.title, 0x31) == 1) {
+        text_3 = (int)text_buffer;
+        if (show_message(handle, text_3, title_8, 0x31) == 1) {
             FUN_00402a10();
         }
         else {
@@ -99,7 +95,7 @@ int __stdcall FUN_00402730(int handle, int param_2, int wparam, int lparam)
         }
         return 0;
     case 2:
-        FUN_004b3f60();
+        play_silence();
         return 0;
     }
     return DefWindowProcA(handle, param_2 & 0xffff, wparam, lparam);

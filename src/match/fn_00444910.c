@@ -3,25 +3,23 @@
 
 #include "team.h"
 
-int FUN_004449a0(int team);
+int next_human_team(int team);
 int FUN_005032e0(unsigned int team, unsigned int other_team);
 
 void FUN_00444910(void)
 {
-    struct {
-        int loop;
-        int count;
-    } frame;
+    int the_loop;
+    int this_count;
 
-    frame.count = 0;
-    for (frame.loop = 0; frame.loop < 0xd; frame.loop++) {
-        if (teams[frame.loop].control != 1) {
-            frame.count = FUN_004449a0(frame.loop);
-            if (frame.count == 0) {
+    this_count = 0;
+    for (the_loop = 0; the_loop < 0xd; the_loop++) {
+        if (teams[the_loop].control != 1) {
+            this_count = next_human_team(the_loop);
+            if (this_count == 0) {
                 return;
             }
-            FUN_005032e0(frame.loop, frame.count);
-            frame.count++;
+            FUN_005032e0(the_loop, this_count);
+            this_count++;
         }
     }
 }

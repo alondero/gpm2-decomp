@@ -4,7 +4,7 @@
 extern int main_window;
 __declspec(dllimport) int __stdcall GetSystemMenu(int, int);
 
-void FUN_00523130()
+void remove_system_menu()
 {
     GetSystemMenu(main_window, 1);
 }

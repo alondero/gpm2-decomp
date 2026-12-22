@@ -11,7 +11,7 @@
 extern unsigned char DAT_005c80fa;
 extern unsigned char DAT_005c8100;
 extern short player_team;
-extern unsigned char DAT_00715008;
+extern unsigned char media_folder;
 extern unsigned char DAT_00716122;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
@@ -39,7 +39,7 @@ FUN_004e0fa0(LPCSTR name, unsigned int x, unsigned int y, unsigned int font,
         load_file(name, &DAT_005c8100, 5000);
         file_2 = _lopen(name, 0);
         if (file_2 == -1) {
-            strcpy(the_name, &DAT_00715008);
+            strcpy(the_name, &media_folder);
             strcat(the_name, name);
             file_2 = _lopen(the_name, 0);
             if (file_2 == -1) {

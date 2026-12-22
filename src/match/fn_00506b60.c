@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00506b60.
 
-int FUN_00506b90();
+int start_network_transfer();
 
-void FUN_00506b60(int a, int flags, int a3)
+void FUN_00506b60(int a, int flags, int header)
 {
-    FUN_00506b90(a, flags, a3, 0);
+    start_network_transfer(a, flags, header, 0);
 }

@@ -10,7 +10,7 @@ extern unsigned int page_choice_2;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned int DAT_006f7378;
+extern unsigned int large_buttons;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -29,11 +29,11 @@ void FUN_00455db0(int redraw)
     if (redraw != 0) {
         restore_area(99, 0x66, 0x73, 0x41);
     }
-    draw_picture(0, 0x62, 0x6f, 5, 0x2c, DAT_006f7378 + 0x7c10);
+    draw_picture(0, 0x62, 0x6f, 5, 0x2c, large_buttons + 0x7c10);
     for (; s.i < chassis[page_choice_1][page_choice_2].gears - 1;
         s.i = s.i + 1) {
         s.x = chassis[page_choice_1][page_choice_2].gear_ratio[s.i] + 100;
-        draw_picture(0, s.x, 0x6f, 5, 0x2c, DAT_006f7378 + 0x7c10);
+        draw_picture(0, s.x, 0x6f, 5, 0x2c, large_buttons + 0x7c10);
     }
     text_colour = 0xb;
     LoadStringA(app_instance, 0x19f6, &text_buffer, 0xff);

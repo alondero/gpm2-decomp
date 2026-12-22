@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005131c0.
 
+#include "transport.h"
+
 extern int DAT_0054e12c;
-extern unsigned char DAT_006515d4[];
 extern short race_view_on;
 extern int DAT_0067d828;
 extern short two_cars_view_on;
@@ -13,7 +14,7 @@ void FUN_00513600(int team, int seat, int param_3);
 void show_pit_stops_page();
 void FUN_00516460();
 
-void FUN_005131c0(int player, int a, int b)
+void show_pit_stops(int player, int a, int b)
 {
     if (race_view_on == 0 && two_cars_view_on == 0) {
         return;
@@ -21,7 +22,7 @@ void FUN_005131c0(int player, int a, int b)
     DAT_0067d828 = 0;
     DAT_0054e12c = 0;
     race_page_open = 0;
-    if (*(short *)(DAT_006515d4 + player * 0x62) & 1) {
+    if (team_transport[player].flags & 1) {
         FUN_00516460();
     } else {
         FUN_00513600(player, a, b);

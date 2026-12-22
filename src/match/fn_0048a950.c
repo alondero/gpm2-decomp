@@ -25,25 +25,23 @@ int strcpy();
 
 void FUN_0048a950(void)
 {
-    struct frame {
-        char text [32];
-        unsigned int y;
-        unsigned int x;
-    } f;
+    unsigned int i;
+    char text_3[32];
+    unsigned int j;
 
-    f.x = 0xd3;
-    f.y = 0x36;
-    sprintf(f.text, s_tracks_track_d_trk_00718904, (int)track_number);
+    i = 0xd3;
+    j = 0x36;
+    sprintf(text_3, s_tracks_track_d_trk_00718904, (int)track_number);
     DAT_0066d1b0 = &track_path;
     DAT_00661138 = DAT_0066d1b0;
     DAT_0066d1b0 = DAT_0066d1b0 + 4;
     DAT_00647458 = 0;
-    f.x = FUN_00412f40(f.x, 0x280, 0);
-    f.y = FUN_00412f40(f.y, 0x1cc, 0);
-    FUN_0048aa60(f.x, f.y);
+    i = FUN_00412f40(i, 0x280, 0);
+    j = FUN_00412f40(j, 0x1cc, 0);
+    FUN_0048aa60(i, j);
     *(short *)DAT_00661138 = DAT_00647458 - 2;
-    sprintf(f.text, s_tracks_track_d_ttd_00718918, (int)track_number);
-    strcpy(&DAT_006be700, f.text);
+    sprintf(text_3, s_tracks_track_d_ttd_00718918, (int)track_number);
+    strcpy(&DAT_006be700, text_3);
     FUN_004130c0(0);
     save_file(&DAT_006be700, (LPCCH)DAT_00661138, (((int)DAT_0066d1b0 - (int)DAT_00661138) >> 1) << 1);
 }

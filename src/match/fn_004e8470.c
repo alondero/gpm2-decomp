@@ -26,10 +26,8 @@ int show_past_winners_page(void);
 
 void FUN_004e8470(unsigned int param_1)
 {
-    struct {
-        int message;
-        int title;
-    } f;
+    int the_title;
+    int the_message;
 
     control_pictures = page_button_pictures;
     load_file(s_general_edy_0071aff8, control_pictures, 0x7bc0);
@@ -47,10 +45,10 @@ void FUN_004e8470(unsigned int param_1)
     case 3:
         if ((int)(short)current_year == 0x7cc) {
             LoadStringA(app_instance, 0x9c5, &title_buffer, 0xff);
-            f.title = (int)&title_buffer;
+            the_title = (int)&title_buffer;
             LoadStringA(app_instance, 0x1b92, &text_buffer, 0xff);
-            f.message = (int)&text_buffer;
-            show_message(main_window, f.message, f.title, 0x30);
+            the_message = (int)&text_buffer;
+            show_message(main_window, the_message, the_title, 0x30);
         }
         else {
             page_context = 0xffff;

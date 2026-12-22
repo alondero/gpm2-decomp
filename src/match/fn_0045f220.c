@@ -22,83 +22,81 @@ int strcpy();
 
 void show_copy_plans_panel(void)
 {
-    struct {
-        char *slot12;
-        char *slot11;
-        char *slot10;
-        char *slot9;
-        char *slot8;
-        char *slot7;
-        char *slot6;
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int unused;
-        int mode;
-        char label[52];
-        char label_2[52];
-        char label_3[52];
-    } frame;
+    char *slot12_6;
+    char *the_slot11;
+    char *the_slot10;
+    char *this_slot9;
+    char *this_slot8;
+    char *slot7_2;
+    char *slot6_2;
+    char *slot5_2;
+    char *slot4_2;
+    char *slot3_2;
+    char *slot2_2;
+    char *slot1_2;
+    char *slot0_2;
+    int unused_3;
+    int the_mode;
+    char the_label[52];
+    char label_4[52];
+    char label_3[52];
 
-    frame.unused = 0;
-    frame.mode = page_choice_2;
+    unused_3 = 0;
+    the_mode = page_choice_2;
     LoadStringA(app_instance, 0x1af4, &text_buffer, 0xff);
-    frame.slot0 = &text_buffer;
-    strcpy(frame.label_3, frame.slot0);
+    slot0_2 = &text_buffer;
+    strcpy(label_3, slot0_2);
     LoadStringA(app_instance, 0x1af4, &text_buffer, 0xff);
-    frame.slot1 = &text_buffer;
-    strcpy(frame.label_2, frame.slot1);
+    slot1_2 = &text_buffer;
+    strcpy(label_4, slot1_2);
     LoadStringA(app_instance, 0x1af4, &text_buffer, 0xff);
-    frame.slot2 = &text_buffer;
-    strcpy(frame.label, frame.slot2);
+    slot2_2 = &text_buffer;
+    strcpy(the_label, slot2_2);
     if (page_context == 6) {
-        frame.mode = 2;
+        the_mode = 2;
     }
-    switch (frame.mode) {
+    switch (the_mode) {
     case 0:
         LoadStringA(app_instance, 0x1af5, &text_buffer, 0xff);
-        frame.slot3 = &text_buffer;
-        strcat(frame.label_3, frame.slot3);
+        slot3_2 = &text_buffer;
+        strcat(label_3, slot3_2);
         LoadStringA(app_instance, 0x1af6, &text_buffer, 0xff);
-        frame.slot4 = &text_buffer;
-        strcat(frame.label_2, frame.slot4);
+        slot4_2 = &text_buffer;
+        strcat(label_4, slot4_2);
         break;
     case 1:
         LoadStringA(app_instance, 0x1af7, &text_buffer, 0xff);
-        frame.slot5 = &text_buffer;
-        strcat(frame.label_3, frame.slot5);
+        slot5_2 = &text_buffer;
+        strcat(label_3, slot5_2);
         LoadStringA(app_instance, 0x1af6, &text_buffer, 0xff);
-        frame.slot6 = &text_buffer;
-        strcat(frame.label_2, frame.slot6);
+        slot6_2 = &text_buffer;
+        strcat(label_4, slot6_2);
         break;
     case 2:
         LoadStringA(app_instance, 0x1af7, &text_buffer, 0xff);
-        frame.slot7 = &text_buffer;
-        strcat(frame.label_3, frame.slot7);
+        slot7_2 = &text_buffer;
+        strcat(label_3, slot7_2);
         LoadStringA(app_instance, 0x1af5, &text_buffer, 0xff);
-        frame.slot8 = &text_buffer;
-        strcat(frame.label_2, frame.slot8);
+        this_slot8 = &text_buffer;
+        strcat(label_4, this_slot8);
         LoadStringA(app_instance, 0x1af6, &text_buffer, 0xff);
-        frame.slot9 = &text_buffer;
-        strcat(frame.label, frame.slot9);
+        this_slot9 = &text_buffer;
+        strcat(the_label, this_slot9);
         break;
     }
     LoadStringA(app_instance, 0x1af8, &text_buffer, 0xff);
-    frame.slot10 = &text_buffer;
-    open_panel(frame.slot10, 0xe1, 0x100, 0, draw_copy_plans_panel, copy_plans_panel_action);
+    the_slot10 = &text_buffer;
+    open_panel(the_slot10, 0xe1, 0x100, 0, draw_copy_plans_panel, copy_plans_panel_action);
     LoadStringA(app_instance, 0x11de, &text_buffer, 0xff);
-    frame.slot11 = &text_buffer;
-    add_panel_control(0, frame.slot11, 0, 0, 2, 99, 1, 0, 0x4100);
+    the_slot11 = &text_buffer;
+    add_panel_control(0, the_slot11, 0, 0, 2, 99, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x1af9, &text_buffer, 0xff);
-    frame.slot12 = &text_buffer;
-    add_panel_control(0, frame.slot12, 0, 0x28, 5, 0x31, 0, 0, 0x200);
-    add_panel_control(0, frame.label_3, 0, 0x50, 5, 0x32, 0, 0, 0x200);
-    add_panel_control(0, frame.label_2, 0, 0x78, 5, 0x33, 0, 0, 0x200);
+    slot12_6 = &text_buffer;
+    add_panel_control(0, slot12_6, 0, 0x28, 5, 0x31, 0, 0, 0x200);
+    add_panel_control(0, label_3, 0, 0x50, 5, 0x32, 0, 0, 0x200);
+    add_panel_control(0, label_4, 0, 0x78, 5, 0x33, 0, 0, 0x200);
     if (page_context == 6) {
-        add_panel_control(0, frame.label, 0, 0xa0, 5, 0x34, 0, 0, 0x200);
+        add_panel_control(0, the_label, 0, 0xa0, 5, 0x34, 0, 0, 0x200);
     }
     show_panel(0);
 }

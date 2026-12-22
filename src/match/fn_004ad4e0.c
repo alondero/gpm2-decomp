@@ -31,34 +31,30 @@ struct block_63 { char bytes[63]; };
 
 int read_save_file(int name, int mode, int param_3)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int file;
-        char text_2[64];
-        int local_68;
-        char buffer[100];
-    } _f;
-#pragma pack(pop)
+    int local_9;
+    char the_buffer[100];
+    int this_title;
+    int the_text;
+    int the_file;
+    char text[64];
 
-    *(struct block_63 *)_f.text_2 = *(struct block_63 *)DAT_00719118;
-    _f.local_68 = 0;
-    _f.file = _lopen(name, 0x10);
-    if (_f.file == -1) {
+    *(struct block_63 *)text = *(struct block_63 *)DAT_00719118;
+    local_9 = 0;
+    the_file = _lopen(name, 0x10);
+    if (the_file == -1) {
         return 1;
     }
     if (mode == 8) {
-        _f.local_68 = FUN_004af1d0(_f.file);
-        if (_f.local_68 == 1) {
-            FUN_004af9c0(_f.file);
-            _lread(_f.file, (int)_f.buffer, 3);
-            if (strncmp((int)_f.buffer, (int)_f.text_2, 3) == 0) {
+        local_9 = FUN_004af1d0(the_file);
+        if (local_9 == 1) {
+            FUN_004af9c0(the_file);
+            _lread(the_file, (int)the_buffer, 3);
+            if (strncmp((int)the_buffer, (int)text, 3) == 0) {
                 session_type = 0;
             }
-            _llseek(_f.file, -3, 1);
+            _llseek(the_file, -3, 1);
             if (session_type != 0) {
-                read_race_state(_f.file);
+                read_race_state(the_file);
             }
             if (param_3 != 0) {
                 strcpy("none", name);
@@ -67,42 +63,42 @@ int read_save_file(int name, int mode, int param_3)
     }
     else {
         if (mode == 0x10) {
-            _f.local_68 = FUN_004adb60(_f.file);
-            if (_f.local_68 != 0 && param_3 != 0) {
+            local_9 = FUN_004adb60(the_file);
+            if (local_9 != 0 && param_3 != 0) {
                 strcpy("*.gcf", name);
             }
         }
         else {
             if (mode == 0x20) {
-                _f.local_68 = FUN_004b05b0(_f.file);
+                local_9 = FUN_004b05b0(the_file);
             }
             else {
                 if (mode == 0x200) {
-                    _f.local_68 = FUN_004b20e0(_f.file);
-                    if (_f.local_68 != 0) {
+                    local_9 = FUN_004b20e0(the_file);
+                    if (local_9 != 0) {
                         strcpy((int)(teams[player_team].setup_name[page_choice_2]), name);
                     }
                 }
             }
         }
     }
-    if (_f.local_68 == 0) {
-        _lclose(_f.file);
+    if (local_9 == 0) {
+        _lclose(the_file);
         return 2;
     }
     if (mode != 0x20 && mode != 0x200) {
-        _lread(_f.file, (int)_f.buffer, strlen((int)_f.text_2) + 1);
-        if (strcmp((int)_f.buffer, (int)_f.text_2) != 0) {
+        _lread(the_file, (int)the_buffer, strlen((int)text) + 1);
+        if (strcmp((int)the_buffer, (int)text) != 0) {
             LoadStringA(app_instance, 0x17b2, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
+            this_title = (int)title_buffer;
             LoadStringA(app_instance, 0x17b1, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_message(main_window, _f.text, _f.title, 0);
-            _lclose(_f.file);
+            the_text = (int)text_buffer;
+            show_message(main_window, the_text, this_title, 0);
+            _lclose(the_file);
             return 2;
         }
     }
-    if (_lclose(_f.file) == -1) {
+    if (_lclose(the_file) == -1) {
         return 2;
     }
     return 0;

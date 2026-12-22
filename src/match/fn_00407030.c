@@ -9,8 +9,8 @@ extern unsigned int panel_flags;
 extern unsigned int panel_control;
 extern unsigned int panel_event;
 int draw_panel_control(int control, unsigned char flags);
-int FUN_004074b0(void);
-int FUN_00450620(void);
+int panel_control_under_mouse(void);
+int stop_page_key_timers(void);
 
 void FUN_00407030(void)
 {
@@ -19,13 +19,13 @@ void FUN_00407030(void)
     }
     else {
         draw_panel_control(panel_control, 0);
-        if ((FUN_004074b0() == panel_control) &&
+        if ((panel_control_under_mouse() == panel_control) &&
             ((panel_controls[panel_control].type != 8 &&
             (panel_controls[panel_control].type != 0x10)))) {
             panel_event = 4;
             (*panel_handler)();
         }
-        FUN_00450620();
+        stop_page_key_timers();
         panel_control = 9999;
         panel_flags = panel_flags & 0xfd;
     }

@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004b3f80.
 
 extern char DAT_005cafe0;
-extern char DAT_00715008;
+extern char media_folder;
 extern char DAT_007191f0;
 extern char s_gpm2_spchexc__007194e4[];
 extern char s_spchexc__007194d8[];
@@ -18,7 +18,7 @@ void FUN_004b3f80(char *text)
         the_text[8] = 0;
     }
     else {
-        strcpy(the_text, &DAT_00715008);
+        strcpy(the_text, &media_folder);
         the_text[3] = 0;
         strcat(the_text, s_gpm2_spchexc__007194e4);
     }

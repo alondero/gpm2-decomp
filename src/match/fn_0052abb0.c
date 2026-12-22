@@ -20,7 +20,7 @@ extern int text_width();
 extern int driver_name();
 extern int draw_page_background();
 extern int load_backdrop();
-extern int FUN_004c3230();
+extern int time_is_faster();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
@@ -54,9 +54,9 @@ void draw_lap_times_page(void)
         char text_6[8];
         short local_60;
         short local_5e;
-        short local_5c;
-        short local_5a;
-        short local_58;
+        short other_minutes;
+        short other_seconds;
+        short other_fraction;
         char local_56;
         char local_55;
         int local_54;
@@ -95,9 +95,9 @@ void draw_lap_times_page(void)
     _f.local_45 = 0;
     _f.local_60 = 0;
     _f.local_5e = 0x270f;
-    _f.local_5c = 0x270f;
-    _f.local_5a = 0x270f;
-    _f.local_58 = 0x270f;
+    _f.other_minutes = 0x270f;
+    _f.other_seconds = 0x270f;
+    _f.other_fraction = 0x270f;
     _f.local_56 = 0;
     _f.local_55 = 0;
     load_backdrop((int)DAT_0071c568, 0x104);
@@ -123,7 +123,7 @@ void draw_lap_times_page(void)
         draw_text(_f.text, *(int *)((char *)&_f.local_10 + _f.i * 4) + 0x19, 0x28, 0);
     }
     for (_f.i = 0; cars[_f.car].lap > _f.i; _f.i++) {
-        if (*(unsigned char *)(_f.local_80 + 0xb) == 1 && FUN_004c3230(0, *(short *)(_f.local_80 + 4), *(short *)(_f.local_80 + 6), *(short *)(_f.local_80 + 8), 0, _f.local_5c, _f.local_5a, _f.local_58) != 0) {
+        if (*(unsigned char *)(_f.local_80 + 0xb) == 1 && time_is_faster(0, *(short *)(_f.local_80 + 4), *(short *)(_f.local_80 + 6), *(short *)(_f.local_80 + 8), 0, _f.other_minutes, _f.other_seconds, _f.other_fraction) != 0) {
             _f.local_54 = _f.i;
             *(struct block_12 *)&_f.local_60 = *(struct block_12 *)(_f.local_80);
         }

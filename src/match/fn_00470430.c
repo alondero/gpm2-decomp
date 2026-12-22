@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x00470430.
 
 extern unsigned int DAT_0068039c;
-extern unsigned int DAT_006803a0;
-extern unsigned int DAT_006803a4;
-extern unsigned int DAT_006803a8;
-extern unsigned int DAT_006803ac;
+extern unsigned int text_field_left;
+extern unsigned int text_field_top;
+extern unsigned int text_field_right;
+extern unsigned int text_field_bottom;
 extern unsigned int DAT_006803b0;
 extern unsigned int DAT_006803b4;
 extern unsigned char text_colour;
@@ -19,71 +19,69 @@ int strlen();
 
 void FUN_00470430(char *text, unsigned int param_2)
 {
-    struct {
-        int left;
-        unsigned int local_14;
-        int width;
-        int y;
-        int offset;
-    } s;
+    int left_8;
+    unsigned int local_1;
+    int the_width;
+    int i;
+    int offset_2;
 
-    s.y = DAT_006803a4;
+    i = text_field_top;
     if ((param_2 & 0x200) != 0) {
-        s.offset = 0x1c;
+        offset_2 = 0x1c;
     }
     else {
-        s.offset = 0xe;
+        offset_2 = 0xe;
     }
     if ((param_2 & 0x100) != 0) {
-        restore_area(DAT_006803a0 + 1, s.y, DAT_006803a8 - DAT_006803a0,
-            DAT_006803ac - DAT_006803a4);
+        restore_area(text_field_left + 1, i, text_field_right - text_field_left,
+            text_field_bottom - text_field_top);
     }
     else {
         if ((param_2 & 0x20) == 0) {
-            shade_area(DAT_006803a0 + 1, DAT_006803a4, DAT_006803a8 - DAT_006803a0,
-                DAT_006803ac - DAT_006803a4, 0x700);
+            shade_area(text_field_left + 1, text_field_top, text_field_right - text_field_left,
+                text_field_bottom - text_field_top, 0x700);
         }
     }
     if ((param_2 & 0x80) == 0) {
         if ((param_2 & 1) != 0) {
-            draw_line(DAT_006803a0, DAT_006803a4, DAT_006803a8, DAT_006803a4, 0xb);
-            draw_line(DAT_006803a8, DAT_006803a4, DAT_006803a8, DAT_006803ac, 0xb);
-            draw_line(DAT_006803a8, DAT_006803ac, DAT_006803a0, DAT_006803ac, 10);
-            draw_line(DAT_006803a0, DAT_006803ac, DAT_006803a0, DAT_006803a4, 10);
+            draw_line(text_field_left, text_field_top, text_field_right, text_field_top, 0xb);
+            draw_line(text_field_right, text_field_top, text_field_right, text_field_bottom, 0xb);
+            draw_line(text_field_right, text_field_bottom, text_field_left, text_field_bottom, 10);
+            draw_line(text_field_left, text_field_bottom, text_field_left, text_field_top, 10);
         }
         else {
-            draw_line(DAT_006803a0, DAT_006803a4, DAT_006803a8, DAT_006803a4, 10);
-            draw_line(DAT_006803a8, DAT_006803a4, DAT_006803a8, DAT_006803ac, 10);
-            draw_line(DAT_006803a8, DAT_006803ac, DAT_006803a0, DAT_006803ac, 0xb);
-            draw_line(DAT_006803a0, DAT_006803ac, DAT_006803a0, DAT_006803a4, 0xb);
+            draw_line(text_field_left, text_field_top, text_field_right, text_field_top, 10);
+            draw_line(text_field_right, text_field_top, text_field_right, text_field_bottom, 10);
+            draw_line(text_field_right, text_field_bottom, text_field_left, text_field_bottom, 0xb);
+            draw_line(text_field_left, text_field_bottom, text_field_left, text_field_top, 0xb);
         }
     }
     if ((param_2 & 0x100) != 0) {
-        restore_area(DAT_006803b0, DAT_006803b4 + 0xc, DAT_006803a8 - DAT_006803a0, 1);
+        restore_area(DAT_006803b0, DAT_006803b4 + 0xc, text_field_right - text_field_left, 1);
     }
     else {
         if ((param_2 & 0x20) == 0) {
-            shade_area(DAT_006803b0, DAT_006803b4, DAT_006803a8 - DAT_006803b0, 1, 0x700);
+            shade_area(DAT_006803b0, DAT_006803b4, text_field_right - DAT_006803b0, 1, 0x700);
         }
     }
     if ((param_2 & 4) != 0) {
-        s.left = DAT_006803b0;
-        s.local_14 = DAT_0068039c;
-        s.width = 0;
-        while (0 < (int)s.local_14--) {
-            s.left = s.left + label_letter_width(text[s.width++]);
+        left_8 = DAT_006803b0;
+        local_1 = DAT_0068039c;
+        the_width = 0;
+        while (0 < (int)local_1--) {
+            left_8 = left_8 + label_letter_width(text[the_width++]);
         }
         if (strlen(text) <= DAT_0068039c) {
-            s.width = 5;
+            the_width = 5;
         }
         else {
-            s.width = label_letter_width(text[DAT_0068039c]);
+            the_width = label_letter_width(text[DAT_0068039c]);
         }
-        draw_line(s.left, DAT_006803b4 + 0xc, s.width + s.left, DAT_006803b4 + 0xc, 0xb);
+        draw_line(left_8, DAT_006803b4 + 0xc, the_width + left_8, DAT_006803b4 + 0xc, 0xb);
     }
     text_colour = 0xb;
     draw_text(text, DAT_006803b0, DAT_006803b4, 0);
     if ((param_2 & 2) != 0) {
-        refresh_area(DAT_006803a0, DAT_006803a4, DAT_006803a8, DAT_006803ac);
+        refresh_area(text_field_left, text_field_top, text_field_right, text_field_bottom);
     }
 }

@@ -9,7 +9,7 @@
 #include "team.h"
 
 extern unsigned char roll_row;
-extern unsigned char DAT_005b0af0;
+extern unsigned char last_grand_prix;
 extern int roll_y;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
@@ -31,41 +31,39 @@ int strcpy();
 
 void FUN_004eb3f0(void)
 {
-    struct {
-        int text;
-        int text_2;
-        int picture;
-        unsigned int name;
-        int width;
-        int team;
-        int y;
-        char text_3[52];
-        int driver;
-    } s;
+    int text_3;
+    int text_2;
+    int the_picture;
+    unsigned int name_2;
+    int the_width;
+    int other_team;
+    int i;
+    char the_text[52];
+    int the_driver;
 
-    s.y = roll_y;
-    s.picture = (unsigned int)roll_row;
+    i = roll_y;
+    the_picture = (unsigned int)roll_row;
     restore_screen();
-    strcpy(s.text_3, &DAT_005b0af0);
-    upper_case(s.text_3);
-    for (; s.y < 0x168 && s.picture < 0x1a;) {
-        s.driver = (int)race_results[s.picture].driver;
-        s.team = (int)race_results[s.picture].team;
-        if (race_results[s.picture].team != -1) {
-            s.name = last_name(driver_name(s.driver));
-            draw_picture(s.picture, 0x32, s.y - 3, 0x21, 0x21, scratch_buffer);
-            draw_picture(teams[s.team].livery, 0x1c2 - s.y, s.y, 0x80, 0x1e, graphics_buffer);
-            if (teams[s.team].control == 1) {
-                draw_aligned_text(s.name, 0x82, s.y, 0xe0, 0, 0);
+    strcpy(the_text, &last_grand_prix);
+    upper_case(the_text);
+    for (; i < 0x168 && the_picture < 0x1a;) {
+        the_driver = (int)race_results[the_picture].driver;
+        other_team = (int)race_results[the_picture].team;
+        if (race_results[the_picture].team != -1) {
+            name_2 = last_name(driver_name(the_driver));
+            draw_picture(the_picture, 0x32, i - 3, 0x21, 0x21, scratch_buffer);
+            draw_picture(teams[other_team].livery, 0x1c2 - i, i, 0x80, 0x1e, graphics_buffer);
+            if (teams[other_team].control == 1) {
+                draw_aligned_text(name_2, 0x82, i, 0xe0, 0, 0);
             }
             else {
-                draw_aligned_text(s.name, 0x82, s.y, 0xdc, 0, 0);
+                draw_aligned_text(name_2, 0x82, i, 0xdc, 0, 0);
             }
-            draw_aligned_text(&team_names + (unsigned int)teams[s.team].name * 0x14, 0x186, s.y,
+            draw_aligned_text(&team_names + (unsigned int)teams[other_team].name * 0x14, 0x186, i,
                 0xe0, 0, 0);
         }
-        s.y = s.y + 0x23;
-        s.picture = s.picture + 1;
+        i = i + 0x23;
+        the_picture = the_picture + 1;
     }
     roll_y = roll_y - 4;
     if (roll_y < 0x28) {
@@ -86,13 +84,13 @@ void FUN_004eb3f0(void)
         draw_control(1, 0);
     }
     LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
-    s.text_2 = (int)&text_buffer;
-    s.width = draw_aligned_text(s.text_2, 0x15, 0x1b, 10, 0, 0);
-    draw_aligned_text(s.text_3, s.width, 0x1b, 10, 0, 0);
+    text_2 = (int)&text_buffer;
+    the_width = draw_aligned_text(text_2, 0x15, 0x1b, 10, 0, 0);
+    draw_aligned_text(the_text, the_width, 0x1b, 10, 0, 0);
     LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
-    s.text = (int)&text_buffer;
-    s.width = draw_aligned_text(s.text, 0x13, 0x19, 0xdc, 0, 0);
-    draw_aligned_text(s.text_3, s.width, 0x19, 0xe0, 0, 0);
+    text_3 = (int)&text_buffer;
+    the_width = draw_aligned_text(text_3, 0x13, 0x19, 0xdc, 0, 0);
+    draw_aligned_text(the_text, the_width, 0x19, 0xe0, 0, 0);
     show_area(0x13, 0x19, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);
 }

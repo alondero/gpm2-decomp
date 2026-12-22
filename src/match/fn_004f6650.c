@@ -13,7 +13,7 @@ extern short DAT_00645fe2;
 extern int memory_dc;
 int show_page(int flags);
 int find_window(int kind);
-int FUN_004f60b0(int window, int x, int y, int width, int height, unsigned char flags);
+int paint_window(int window, int x, int y, int width, int height, unsigned char flags);
 int push_window(unsigned int window);
 int pop_window(void);
 int car_is_running(int car);
@@ -67,7 +67,7 @@ void FUN_004f6650(void)
             }
         }
         memory_dc = windows[0].memory_dc;
-        FUN_004f60b0(window_2, x_3, y_3, width_9, height_2, 6);
+        paint_window(window_2, x_3, y_3, width_9, height_2, 6);
         memory_dc = windows[window_2].memory_dc;
     }
 }

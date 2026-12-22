@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00535bb0.
 
-extern char DAT_0054ccb0[];
+#include "network.h"
 
-int FUN_00535bb0()
+int find_free_machine()
 {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (DAT_0054ccb0[i * 70] != 0) {
+        if (link_machines[i].name[0] != 0) {
             continue;
         } else {
             break;

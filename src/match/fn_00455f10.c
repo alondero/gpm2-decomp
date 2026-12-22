@@ -18,9 +18,9 @@ extern int panel_event;
 extern int page_choice_2;
 extern int page_choice_1;
 extern int active_control;
-extern int FUN_004555a0();
+extern int draw_mechanics_bar();
 extern int FUN_00455db0();
-extern int FUN_0046edc0();
+extern int setup_item_changed();
 extern int FUN_0046f160();
 extern int take_mechanics_work();
 extern int abs();
@@ -54,8 +54,8 @@ LAB_00456044:
     ;
     if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && chassis[page_choice_1][page_choice_2].gear_ratio[DAT_0053e17c] != DAT_0053e180) {
         take_mechanics_work(player_team, 1);
-        FUN_004555a0(0x56, 0x3a, 1);
-        FUN_0046edc0(page_choice_1, page_choice_2, 1);
+        draw_mechanics_bar(0x56, 0x3a, 1);
+        setup_item_changed(page_choice_1, page_choice_2, 1);
         if (network_mode != 0) {
             FUN_0046f160(page_choice_1, page_choice_2);
         }

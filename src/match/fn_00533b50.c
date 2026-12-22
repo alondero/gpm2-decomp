@@ -4,7 +4,7 @@
 extern int network_mode;
 int send_packet();
 
-void FUN_00533b50()
+void send_link_lobby_packet()
 {
     int pp;
     int data;

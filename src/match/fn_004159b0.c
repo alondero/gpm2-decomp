@@ -18,34 +18,32 @@ int frame_controls(int first, int last, unsigned int flags);
 
 void draw_driver_new_role_panel(void)
 {
-    struct {
-        int text;
-        int text_2;
-        int loop;
-        int x;
-        int result;
-    } f;
+    int the_result;
+    int this_loop;
+    int the_text;
+    int f;
+    int text_2;
 
-    f.loop = 0;
-    f.x = 0x6e;
+    this_loop = 0;
+    f = 0x6e;
     frame_controls(1, panel_control_count - 1, 1);
-    for (; f.loop < 3; f.loop = f.loop + 1) {
-        if (DAT_006b7588 == f.loop) {
+    for (; this_loop < 3; this_loop = this_loop + 1) {
+        if (DAT_006b7588 == this_loop) {
             text_colour = -0x24;
         }
         else {
             text_colour = 11;
         }
-        f.result = find_driver((int)player_team, f.loop) - 1;
-        if (0 <= f.result) {
-            draw_panel_text(driver_name(f.result), f.x, f.loop * 0x14 + 0x28, 0, (int)text_colour);
-            LoadStringA(app_instance, f.loop + 0x134, &text_buffer, 0xff);
-            f.text_2 = (int)&text_buffer;
-            draw_panel_text(f.text_2, 0x14, f.loop * 0x14 + 0x28, 0, (int)text_colour);
+        the_result = find_driver((int)player_team, this_loop) - 1;
+        if (0 <= the_result) {
+            draw_panel_text(driver_name(the_result), f, this_loop * 0x14 + 0x28, 0, (int)text_colour);
+            LoadStringA(app_instance, this_loop + 0x134, &text_buffer, 0xff);
+            text_2 = (int)&text_buffer;
+            draw_panel_text(text_2, 0x14, this_loop * 0x14 + 0x28, 0, (int)text_colour);
         }
     }
     LoadStringA(app_instance, 0x1fdb, &text_buffer, 0xff);
-    f.text = (int)&text_buffer;
-    draw_panel_text(f.text, 0x14, 0x6e, 0, 0xdc);
+    the_text = (int)&text_buffer;
+    draw_panel_text(the_text, 0x14, 0x6e, 0, 0xdc);
     draw_panel_text(driver_name(find_driver((int)player_team, page_choice_2) - 1), 0x14, 0x7e, 0, 100);
 }

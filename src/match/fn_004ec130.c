@@ -9,11 +9,9 @@ int FUN_004e8400(void);
 
 void teams_podium_page_action(void)
 {
-    struct frame {
-        int enabled;
-    } f;
+    int the_enabled;
 
-    f.enabled = active_control;
+    the_enabled = active_control;
     goto outer_test;
 outer_body:
     do {
@@ -34,7 +32,7 @@ outer_body:
     outer_dead2:
         goto function_done;
     outer_test: ;
-    } while (f.enabled == 1);
+    } while (the_enabled == 1);
     goto function_done;
 function_done:
     ;

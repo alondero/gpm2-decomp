@@ -20,10 +20,8 @@ int window_is_open(int kind);
 
 void draw_race_buttons(unsigned int param_1, int redraw)
 {
-    struct frame {
-        int sprite;
-        int index;
-    } f;
+    int the_index;
+    int this_sprite;
 
     if ((short)race_view_on == 0) {
         return;
@@ -34,92 +32,92 @@ void draw_race_buttons(unsigned int param_1, int redraw)
         return;
     }
 LAB_0048242e:
-    f.index = find_control(0xb);
-    if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
-        f.sprite = 0xd;
+    the_index = find_control(0xb);
+    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+        this_sprite = 0xd;
         if (window_is_open(3) != 0) {
-            f.sprite = f.sprite - 1;
+            this_sprite = this_sprite - 1;
         }
-        draw_shadowed_picture(f.sprite, page_controls[f.index].left,
-            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
+        draw_shadowed_picture(this_sprite, page_controls[the_index].left,
+            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (redraw != 0) {
-            show_area(page_controls[f.index].left,
-                page_controls[f.index].top, 0x1e, 0x1c);
+            show_area(page_controls[the_index].left,
+                page_controls[the_index].top, 0x1e, 0x1c);
         }
     }
 NEXT0:
-    f.index = find_control(10);
-    if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
-        f.sprite = 0xb;
+    the_index = find_control(10);
+    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+        this_sprite = 0xb;
         if (window_is_open(5) != 0) {
-            f.sprite = f.sprite - 1;
+            this_sprite = this_sprite - 1;
         }
-        draw_shadowed_picture(f.sprite, page_controls[f.index].left,
-            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
+        draw_shadowed_picture(this_sprite, page_controls[the_index].left,
+            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (redraw != 0) {
-            show_area(page_controls[f.index].left,
-                page_controls[f.index].top, 0x1e, 0x1c);
+            show_area(page_controls[the_index].left,
+                page_controls[the_index].top, 0x1e, 0x1c);
         }
     }
 NEXT1:
-    f.index = find_control(0xc);
-    if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
-        f.sprite = 0xf;
+    the_index = find_control(0xc);
+    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+        this_sprite = 0xf;
         if (window_is_open(6) != 0) {
-            f.sprite = f.sprite - 1;
+            this_sprite = this_sprite - 1;
         }
-        draw_shadowed_picture(f.sprite, page_controls[f.index].left,
-            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
+        draw_shadowed_picture(this_sprite, page_controls[the_index].left,
+            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (redraw != 0) {
-            show_area(page_controls[f.index].left,
-                page_controls[f.index].top, 0x1e, 0x1c);
+            show_area(page_controls[the_index].left,
+                page_controls[the_index].top, 0x1e, 0x1c);
         }
     }
 NEXT2:
-    f.index = find_control(0x1b);
-    if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
-        f.sprite = 0x2f;
+    the_index = find_control(0x1b);
+    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+        this_sprite = 0x2f;
         if (window_is_open(1) != 0) {
-            f.sprite = f.sprite - 1;
+            this_sprite = this_sprite - 1;
         }
-        draw_shadowed_picture(f.sprite, page_controls[f.index].left,
-            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
+        draw_shadowed_picture(this_sprite, page_controls[the_index].left,
+            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (redraw != 0) {
-            show_area(page_controls[f.index].left,
-                page_controls[f.index].top, 0x1e, 0x1c);
+            show_area(page_controls[the_index].left,
+                page_controls[the_index].top, 0x1e, 0x1c);
         }
     }
 NEXT3:
-    f.index = find_control(0x10);
-    if ((f.index != -1) && (((DAT_00692fac[f.index * 0x40] & 1) == 1) == 0)) {
-        f.sprite = 0x11;
+    the_index = find_control(0x10);
+    if ((the_index != -1) && (((DAT_00692fac[the_index * 0x40] & 1) == 1) == 0)) {
+        this_sprite = 0x11;
         if ((race_flags & 0x10) != 0) {
-            f.sprite = f.sprite - 1;
+            this_sprite = this_sprite - 1;
         }
-        draw_shadowed_picture(f.sprite, page_controls[f.index].left,
-            page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
+        draw_shadowed_picture(this_sprite, page_controls[the_index].left,
+            page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (redraw != 0) {
-            show_area(page_controls[f.index].left,
-                page_controls[f.index].top, 0x1e, 0x1c);
+            show_area(page_controls[the_index].left,
+                page_controls[the_index].top, 0x1e, 0x1c);
         }
     }
 NEXT4:
-    f.index = find_control(0x1d);
+    the_index = find_control(0x1d);
     if (!((network_mode == 0) || (network_player == 0))) {
     }
     else {
-        if (f.index != -1) {
+        if (the_index != -1) {
             if ((race_flags & 0x100) != 0) {
-                draw_shadowed_picture(0x25, page_controls[f.index].left,
-                    page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
+                draw_shadowed_picture(0x25, page_controls[the_index].left,
+                    page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
             }
             else {
-                draw_shadowed_picture(0x24, page_controls[f.index].left,
-                    page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
+                draw_shadowed_picture(0x24, page_controls[the_index].left,
+                    page_controls[the_index].top, 0x1e, 0x1c, &DAT_00651b80);
             }
             if (redraw != 0) {
-                show_area(page_controls[f.index].left,
-                    page_controls[f.index].top, 0x1e, 0x1c);
+                show_area(page_controls[the_index].left,
+                    page_controls[the_index].top, 0x1e, 0x1c);
             }
         }
     }

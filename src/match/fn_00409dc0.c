@@ -22,10 +22,10 @@ extern int FUN_00409c50();
 extern int FUN_00409cf0(char);
 extern int FUN_0040a750();
 extern int FUN_0040a770();
-extern int FUN_0040a840();
-extern int FUN_0040ac00();
+extern int close_menu();
+extern int menu_line_at_mouse();
 extern int FUN_0040adf0();
-extern int FUN_0040ae50();
+extern int highlight_menu_line();
 extern int show_race_news_options_panel();
 extern int show_sound_options_panel();
 extern int show_toolbar_options_page();
@@ -39,45 +39,40 @@ extern int show_customise_game_panel();
 extern int show_main_picture_page();
 extern int refresh_area();
 extern int show_message();
-extern int FUN_004ab610();
+extern int count_human_teams();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void advance_game(char key)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int text_2;
-        int title_2;
-        int text_3;
-        int title_3;
-        char local_c;
-        char pad_1[3];
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int the_text;
+    char local_9;
+    int title_3;
+    int text;
+    int title;
+    int title_7;
+    int text_2;
+    int local_12;
 
-    _f.local_4 = 0x270f;
-    _f.local_8 = 0;
-    _f.local_c = 0;
+    local_12 = 0x270f;
+    local_8 = 0;
+    local_9 = 0;
     if (team_bar_shown == 0) {
     }
     else {
         if (key == 0 && FUN_00409c50() != 0) {
-            _f.local_8 = 1;
+            local_8 = 1;
         }
         switch (key) {
         case 0x25:
             if (DAT_00715074 == 2) {
-                _f.local_c = 1;
-                _f.local_8 = 1;
+                local_9 = 1;
+                local_8 = 1;
             }
             else {
                 if (DAT_00715074 == 3) {
-                    _f.local_c = 2;
-                    _f.local_8 = 1;
+                    local_9 = 2;
+                    local_8 = 1;
                 }
                 else {
                     return;
@@ -86,13 +81,13 @@ void advance_game(char key)
             break;
         case 0x27:
             if (DAT_00715074 == 1) {
-                _f.local_c = 2;
-                _f.local_8 = 1;
+                local_9 = 2;
+                local_8 = 1;
             }
             else {
                 if (DAT_00715074 == 2) {
-                    _f.local_c = 3;
-                    _f.local_8 = 1;
+                    local_9 = 3;
+                    local_8 = 1;
                 }
                 else {
                     return;
@@ -102,18 +97,18 @@ void advance_game(char key)
         case 0x26:
             if (DAT_00715408 > 0) {
                 DAT_00715408--;
-                FUN_0040ae50(DAT_00715408);
+                highlight_menu_line(DAT_00715408);
             }
             return;
         case 0x28:
             if (DAT_00715408 == 0x270f) {
                 DAT_00715408 = 0;
-                FUN_0040ae50(DAT_00715408);
+                highlight_menu_line(DAT_00715408);
             }
             else {
                 if ((DAT_00715408 + 0) < DAT_006b9554) {
                     DAT_00715408++;
-                    FUN_0040ae50(DAT_00715408);
+                    highlight_menu_line(DAT_00715408);
                 }
             }
             return;
@@ -124,75 +119,75 @@ void advance_game(char key)
             key = DAT_00715408 + 1;
             break;
         }
-        if (_f.local_8 == 1) {
+        if (local_8 == 1) {
             FUN_0040adf0();
             refresh_area(0, 0x14, 0x280, 0x10e);
-            FUN_00409cf0(_f.local_c);
+            FUN_00409cf0(local_9);
             DAT_00715400 = 0;
         }
         else {
             if (key == 0x20) {
-                FUN_0040a840();
+                close_menu();
             }
             switch (DAT_00715074) {
             case 1:
                 if (key == 0) {
-                    DAT_00715408 = FUN_0040ac00();
+                    DAT_00715408 = menu_line_at_mouse();
                 }
                 else {
-                    _f.local_4 = 0x270f;
+                    local_12 = 0x270f;
                     switch (key) {
                     case 1:
                     case 0x4f:
                     case 0x6f:
-                        _f.local_4 = 0;
+                        local_12 = 0;
                         break;
                     case 2:
                     case 0x53:
                     case 0x73:
-                        _f.local_4 = 1;
+                        local_12 = 1;
                         break;
                     case 3:
                     case 0x41:
                     case 0x61:
-                        _f.local_4 = 2;
+                        local_12 = 2;
                         break;
                     case 4:
                     case 0x52:
                     case 0x72:
-                        _f.local_4 = 3;
+                        local_12 = 3;
                         break;
                     case 5:
                     case 0x58:
                     case 0x78:
-                        _f.local_4 = 4;
+                        local_12 = 4;
                         break;
                     }
                 }
-                switch (_f.local_4) {
+                switch (local_12) {
                 case 0:
-                    FUN_0040a840();
+                    close_menu();
                     DAT_006dc700 = 0;
                     FUN_004114f0(0);
                     DAT_006dc700 = 1;
                     break;
                 case 1:
-                    FUN_0040a840();
+                    close_menu();
                     FUN_00411600(4);
                     DAT_006dc700 = 1;
                     break;
                 case 2:
-                    FUN_0040a840();
+                    close_menu();
                     DAT_006dc700 = 0;
                     FUN_00411600(1);
                     DAT_006dc700 = 1;
                     break;
                 case 3:
-                    FUN_0040a840();
+                    close_menu();
                     FUN_00411700();
                     break;
                 case 4:
-                    FUN_0040a840();
+                    close_menu();
                     DAT_006dc700 = 0;
                     FUN_00411a40();
                     break;
@@ -202,59 +197,59 @@ void advance_game(char key)
                 break;
             case 2:
                 if (key == 0) {
-                    DAT_00715408 = FUN_0040ac00();
+                    DAT_00715408 = menu_line_at_mouse();
                 }
                 else {
-                    _f.local_4 = 0x270f;
+                    local_12 = 0x270f;
                     switch (key) {
                     case 1:
                     case 0x53:
                     case 0x73:
-                        _f.local_4 = 0;
+                        local_12 = 0;
                         break;
                     case 2:
                     case 0x43:
                     case 0x63:
-                        _f.local_4 = 1;
+                        local_12 = 1;
                         break;
                     case 3:
                     case 0x48:
                     case 0x68:
-                        _f.local_4 = 2;
+                        local_12 = 2;
                         break;
                     case 4:
                     case 0x4d:
                     case 0x6d:
-                        _f.local_4 = 3;
+                        local_12 = 3;
                         break;
                     case 5:
                     case 0x4e:
                     case 0x6e:
-                        _f.local_4 = 4;
+                        local_12 = 4;
                         break;
                     }
                 }
-                switch (_f.local_4) {
+                switch (local_12) {
                 case 0:
-                    FUN_0040a840();
+                    close_menu();
                     show_sound_options_panel(0);
                     break;
                 case 1:
-                    FUN_0040a840();
+                    close_menu();
                     if (network_mode != 0) {
                         LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                        _f.title_3 = (int)title_buffer;
+                        title_3 = (int)title_buffer;
                         LoadStringA(app_instance, 0x3aa5, (int)text_buffer, 0xff);
-                        _f.text_3 = (int)text_buffer;
-                        show_message(main_window, _f.text_3, _f.title_3, 0);
+                        text = (int)text_buffer;
+                        show_message(main_window, text, title_3, 0);
                     }
                     else {
-                        if (teams[0].scenario != 0 || FUN_004ab610() != 1) {
+                        if (teams[0].scenario != 0 || count_human_teams() != 1) {
                             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                            _f.title_2 = (int)title_buffer;
+                            title = (int)title_buffer;
                             LoadStringA(app_instance, 0x2433, (int)text_buffer, 0xff);
-                            _f.text_2 = (int)text_buffer;
-                            show_message(main_window, _f.text_2, _f.title_2, 0);
+                            text_2 = (int)text_buffer;
+                            show_message(main_window, text_2, title, 0);
                         }
                         else {
                             if (DAT_0071505c != 0 || (race_index == 0 && current_year == 0x7cc)) {
@@ -264,24 +259,24 @@ void advance_game(char key)
                             }
                             else {
                                 LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
-                                _f.title = (int)title_buffer;
+                                title_7 = (int)title_buffer;
                                 LoadStringA(app_instance, 0x23a2, (int)text_buffer, 0xff);
-                                _f.text = (int)text_buffer;
-                                show_message(main_window, _f.text, _f.title, 0);
+                                the_text = (int)text_buffer;
+                                show_message(main_window, the_text, title_7, 0);
                             }
                         }
                     }
                     break;
                 case 2:
-                    FUN_0040a840();
+                    close_menu();
                     show_toolbar_options_page();
                     break;
                 case 3:
-                    FUN_0040a840();
+                    close_menu();
                     show_main_picture_page();
                     break;
                 case 4:
-                    FUN_0040a840();
+                    close_menu();
                     show_race_news_options_panel();
                     break;
                 default:
@@ -290,39 +285,39 @@ void advance_game(char key)
                 break;
             case 3:
                 if (key == 0) {
-                    DAT_00715408 = FUN_0040ac00();
+                    DAT_00715408 = menu_line_at_mouse();
                 }
                 else {
-                    _f.local_4 = 0x270f;
+                    local_12 = 0x270f;
                     switch (key) {
                     case 1:
                     case 0x48:
                     case 0x68:
-                        _f.local_4 = 0;
+                        local_12 = 0;
                         break;
                     case 2:
                     case 0x43:
                     case 0x63:
-                        _f.local_4 = 1;
+                        local_12 = 1;
                         break;
                     case 3:
                     case 0x41:
                     case 0x61:
-                        _f.local_4 = 2;
+                        local_12 = 2;
                         break;
                     }
                 }
-                switch (_f.local_4) {
+                switch (local_12) {
                 case 0:
-                    FUN_0040a840();
+                    close_menu();
                     FUN_0040a750();
                     break;
                 case 2:
-                    FUN_0040a840();
+                    close_menu();
                     FUN_0040a770();
                     break;
                 case 1:
-                    FUN_0040a840();
+                    close_menu();
                     show_credits_panel();
                     break;
                 default:
@@ -330,10 +325,10 @@ void advance_game(char key)
                 }
                 break;
             default:
-                FUN_0040a840();
+                close_menu();
             }
-            if (DAT_00715408 == 0x270f && _f.local_4 == 0x270f) {
-                FUN_0040a840();
+            if (DAT_00715408 == 0x270f && local_12 == 0x270f) {
+                close_menu();
             }
         }
     }

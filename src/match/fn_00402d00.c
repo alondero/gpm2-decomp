@@ -5,7 +5,7 @@
 
 extern int palette;
 extern int DAT_00715058;
-int FUN_0044dae0();
+int set_system_colours();
 
 void FUN_00402d00(void)
 {
@@ -32,5 +32,5 @@ void FUN_00402d00(void)
     if (palette != 0) {
         DeleteObject((HPALETTE)palette);
     }
-    palette = FUN_0044dae0(pe, 0x100);
+    palette = set_system_colours(pe, 0x100);
 }

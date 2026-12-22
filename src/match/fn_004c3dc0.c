@@ -4,12 +4,12 @@
 extern char DAT_005ca098;
 extern char event_count;
 extern char event_index;
-void FUN_0050ab30();
+void release_input();
 void next_event();
 
 void start_events()
 {
-    FUN_0050ab30();
+    release_input();
     event_count = DAT_005ca098;
     *(int *)&DAT_005ca098 = 0;
     event_index = 0xff;

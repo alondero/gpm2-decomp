@@ -17,7 +17,7 @@ extern short player_team;
 extern char text_colour;
 extern int page_subject;
 extern int app_instance;
-extern unsigned char *PTR_s_xxxxxxxxxx_00716050;
+extern unsigned char *rating_bars;
 extern char s________0071764c[];
 extern char s_compicon_edy_00717654[];
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
@@ -33,53 +33,51 @@ int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
 
 void FUN_00451a80(int redraw)
 {
-    struct {
-        int tempy;
-        int cache;
-        int value;
-        int driverloop;
-        char bitmap[1024];
-        int coord;
-        int x;
-        int icons;
-        char filename[152];
-        int count;
-    } frame;
+    int the_tempy;
+    int this_cache;
+    int value_4;
+    int this_driverloop;
+    char bitmap_3[1024];
+    int coord_9;
+    int p;
+    int this_icons;
+    char filename_6[152];
+    int this_count;
 
-    frame.icons = 0;
+    this_icons = 0;
     text_colour = 0xb;
-    frame.x = 0x7e;
-    redraw_text(&engine_names + engines[page_subject].name * 0x14, frame.x, 0x69, 0x46, 0);
-    frame.coord = draw_number((int)engines[page_subject].weight, frame.x, 0xa5, 0);
+    p = 0x7e;
+    redraw_text(&engine_names + engines[page_subject].name * 0x14, p, 0x69, 0x46, 0);
+    coord_9 = draw_number((int)engines[page_subject].weight, p, 0xa5, 0);
     LoadStringA(app_instance, 0x23af, &text_buffer, 0xff);
-    frame.cache = (int)&text_buffer;
-    draw_text(frame.cache, frame.coord + 3, 0xa5, 0);
-    draw_number((int)engines[page_subject].horsepower, frame.x, 0x91, 0);
-    redraw_text(&manufacturer_names + engines[page_subject].manufacturer * 0x14, frame.x, 0x7d, 100, 0
+    this_cache = (int)&text_buffer;
+    draw_text(this_cache, coord_9 + 3, 0xa5, 0);
+    draw_number((int)engines[page_subject].horsepower, p, 0x91, 0);
+    redraw_text(&manufacturer_names + engines[page_subject].manufacturer * 0x14, p, 0x7d, 100, 0
         );
-    FUN_004432a0((int)engines[page_subject].age, frame.x, 0xb9, 0x28, 0);
-    frame.count = 0;
-    for (frame.driverloop = 0; frame.driverloop < 0xd; frame.driverloop = frame.driverloop + 1) {
-        if ((teams[frame.driverloop].engine == page_subject) &&
-            (teams[frame.driverloop].control != 2)) {
-            if (frame.driverloop != ((&page_choice_2)[0] + 0)) {
-                frame.count = frame.count + 1;
-                frame.tempy = frame.icons;
-                frame.icons = frame.icons + 1;
-                redraw_text(&team_names + (unsigned int)teams[frame.driverloop].name * 0x14, 0x11d,
-                    frame.tempy * 0xf + 0x69, 100, 0);
+    FUN_004432a0((int)engines[page_subject].age, p, 0xb9, 0x28, 0);
+    this_count = 0;
+    for (this_driverloop = 0; this_driverloop < 0xd; this_driverloop = this_driverloop + 1) {
+        if ((teams[this_driverloop].engine == page_subject) &&
+            (teams[this_driverloop].control != 2)) {
+            if (this_driverloop != (page_choice_2 + 0)) {
+                this_count = this_count + 1;
+                the_tempy = this_icons;
+                this_icons = this_icons + 1;
+                redraw_text(&team_names + (unsigned int)teams[this_driverloop].name * 0x14, 0x11d,
+                    the_tempy * 0xf + 0x69, 100, 0);
             }
         }
     }
-    if (frame.count == 0) {
+    if (this_count == 0) {
         redraw_text(s________0071764c, 0x11d, 0x69, 100, 0);
     }
-    draw_text((&PTR_s_xxxxxxxxxx_00716050)[(char)engines[page_subject].quality], 0xfa, 0xb9, 0)
+    draw_text((&rating_bars)[(char)engines[page_subject].quality], 0xfa, 0xb9, 0)
         ;
-    frame.coord = 0xaa;
-    trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, frame.filename);
+    coord_9 = 0xaa;
+    trim_name(&manufacturer_names + engines[page_subject].manufacturer * 0x14, filename_6);
     if (0 <= page_choice_2) {
-        load_file_block(s_compicon_edy_00717654, frame.bitmap, 0x400,
+        load_file_block(s_compicon_edy_00717654, bitmap_3, 0x400,
             teams[page_choice_2].logo);
         if (teams[page_choice_2].control != 2) {
             text_colour = 10;
@@ -88,26 +86,26 @@ void FUN_00451a80(int redraw)
         if (FUN_00452350(teams[page_choice_2].engine) != 0) {
             trim_name(&manufacturer_names +
                 engines[(unsigned int)teams[page_choice_2].engine].manufacturer *
-                0x14, frame.filename);
+                0x14, filename_6);
         }
     }
     restore_area(0x1e, 0x148, 200, 0x3c);
     if (teams[player_team].engine == page_subject) {
-        frame.value = (unsigned int)races_in_season - (int)race_index;
+        value_4 = (unsigned int)races_in_season - (int)race_index;
         if ((unsigned int)teams[player_team].engine ==
             (unsigned int)teams[player_team].engine_races_left) {
             if (teams[player_team].engine_races_left != 16) {
-                frame.value = frame.value + (teams[player_team].engine_seasons - 1) * 0x10;
+                value_4 = value_4 + (teams[player_team].engine_seasons - 1) * 0x10;
             }
         }
         if (teams[player_team].engine_seasons == 0) {
             FUN_004f05b0(0xffffffff,
                 &manufacturer_names + (unsigned int)teams[player_team].engine * 0x14,
-                frame.value);
+                value_4);
         }
         else {
             FUN_004f05b0(0, &manufacturer_names + (unsigned int)teams[player_team].engine * 0x14,
-                frame.value);
+                value_4);
         }
         show_area(0x1e, 0x148, 200, 0x3c);
     }

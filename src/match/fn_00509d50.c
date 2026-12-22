@@ -13,27 +13,25 @@ void send_packet();
 
 void FUN_00509d50(int target, int type, int buffer_2, void *buffer, int size)
 {
-    struct {
-        int fd;
-        char *copy;
-        char path[100];
-    } f;
+    char *this_copy;
+    char this_path[100];
+    int the_fd;
 
     if (network_mode == 0x63 || network_mode == 1) {
-        sprintf(f.path, "%s\\DataFile.tmp", game_folder);
-        f.fd = _lcreat(f.path, 0);
-        _lwrite(f.fd, (char *)&buffer_2, 4);
-        _lwrite(f.fd, buffer, size);
-        _lclose(f.fd);
-        send_file(target, f.path, type);
+        sprintf(this_path, "%s\\DataFile.tmp", game_folder);
+        the_fd = _lcreat(this_path, 0);
+        _lwrite(the_fd, (char *)&buffer_2, 4);
+        _lwrite(the_fd, buffer, size);
+        _lclose(the_fd);
+        send_file(target, this_path, type);
     } else {
-        f.copy = (char *)malloc(size + 4);
-        if (f.copy != 0) {
-            *(int *)f.copy = buffer_2;
-            memcpy(f.copy + 4, buffer, size);
+        this_copy = (char *)malloc(size + 4);
+        if (this_copy != 0) {
+            *(int *)this_copy = buffer_2;
+            memcpy(this_copy + 4, buffer, size);
             size += 4;
-            send_packet(type, 0, target, 0, f.copy, size);
-            free(f.copy);
+            send_packet(type, 0, target, 0, this_copy, size);
+            free(this_copy);
         }
     }
 }

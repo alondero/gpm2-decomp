@@ -26,79 +26,77 @@ int sprintf();
 
 void FUN_004dc120(int team)
 {
-    struct {
-        int format;
-        int format_2;
-        int format_3;
-        int format_4;
-        int cache100f;
-        int text_2;
-        int cache100e;
-        int cacheinitial;
-        unsigned char temp1[32];
-        unsigned char pad[68];
-        int ptr;
-        int row;
-        unsigned char temp2[100];
-        char text[252];
-    } f;
+    int format_2;
+    int this_format;
+    int format_6;
+    int format;
+    int the_cache100f;
+    int this_text;
+    int the_cache100e;
+    int the_cacheinitial;
+    unsigned char temp1_8[32];
+    char unused_14[68];
+    int ptr_2;
+    int row_2;
+    unsigned char the_temp2[100];
+    char text_9[252];
 
-    f.row = 0x7c;
+    row_2 = 0x7c;
     LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
-    f.cacheinitial = (int)&text_buffer;
-    sprintf(f.text, f.cacheinitial, trim_name((&manager_names)[teams[team].manager], f.temp1));
-    draw_text(f.text, 0x78, f.row, 0);
-    f.row = f.row + 0x10;
+    the_cacheinitial = (int)&text_buffer;
+    sprintf(text_9, the_cacheinitial, trim_name((&manager_names)[teams[team].manager], temp1_8));
+    draw_text(text_9, 0x78, row_2, 0);
+    row_2 = row_2 + 0x10;
     switch ((unsigned int)mail[team][page_choice_3].values[0]) {
     case 0:
     case 1:
         if (mail[team][page_choice_3].values[0] == 1) {
             LoadStringA(app_instance, 0x100e, &text_buffer, 0xff);
-            f.cache100e = (int)&text_buffer;
-            draw_text(f.cache100e, 0x78, 100, 0);
+            the_cache100e = (int)&text_buffer;
+            draw_text(the_cache100e, 0x78, 100, 0);
         }
         else {
             LoadStringA(app_instance, 0x2411, &text_buffer, 0xff);
-            f.text_2 = (int)&text_buffer;
-            draw_text(f.text_2, 0x78, 100, 0);
+            this_text = (int)&text_buffer;
+            draw_text(this_text, 0x78, 100, 0);
         }
-        FUN_0047e090(mail[team][page_choice_3].values[1], f.temp2);
+        FUN_0047e090(mail[team][page_choice_3].values[1], the_temp2);
         LoadStringA(app_instance, 0x100f, &text_buffer, 0xff);
-        f.cache100f = (int)&text_buffer;
-        sprintf(f.text, f.cache100f, f.temp2);
-        f.row = f.row + 0x10;
-        draw_text(f.text, 0x78, f.row, 0);
+        the_cache100f = (int)&text_buffer;
+        sprintf(text_9, the_cache100f, the_temp2);
+        row_2 = row_2 + 0x10;
+        draw_text(text_9, 0x78, row_2, 0);
         LoadStringA(app_instance, 0x1010, &text_buffer, 0xff);
-        f.format_4 = (int)&text_buffer;
-        sprintf(f.text, f.format_4,
+        format = (int)&text_buffer;
+        sprintf(text_9, format,
             mail[team][page_choice_3].values[3]);
-        f.row = f.row + 0x10;
-        draw_text(f.text, 0x78, f.row, 0);
+        row_2 = row_2 + 0x10;
+        draw_text(text_9, 0x78, row_2, 0);
         if (mail[team][page_choice_3].values[0] == 1) {
             LoadStringA(app_instance, 0x1011, &text_buffer, 0xff);
-            f.format_3 = (int)&text_buffer;
-            sprintf(f.text, f.format_3,
+            format_6 = (int)&text_buffer;
+            sprintf(text_9, format_6,
                 prefixed_money_text(&DAT_0071a898,
                 mail[team][page_choice_3].values[2]));
         }
         else {
             LoadStringA(app_instance, 0x1015, &text_buffer, 0xff);
-            f.format_2 = (int)&text_buffer;
-            sprintf(f.text, f.format_2,
+            this_format = (int)&text_buffer;
+            sprintf(text_9, this_format,
                 prefixed_money_text(&DAT_0071a89c,
                 mail[team][page_choice_3].values[2]));
         }
-        f.row = f.row + 0x10;
-        draw_text(f.text, 0x78, f.row, 0);
-        f.ptr = (int)(&commercial_manager_names + find_commercial_manager(team) * 0x14);
+        row_2 = row_2 + 0x10;
+        draw_text(text_9, 0x78, row_2, 0);
+        ptr_2 = (int)(&commercial_manager_names + find_commercial_manager(team) * 0x14);
         LoadStringA(app_instance, 0x1012, &text_buffer, 0xff);
-        f.format = (int)&text_buffer;
-        sprintf(f.text, f.format, f.ptr);
-        draw_text(f.text, 0x78, 0x57, 0);
-        f.row = f.row + 0x20;
+        format_2 = (int)&text_buffer;
+        sprintf(text_9, format_2, ptr_2);
+        draw_text(text_9, 0x78, 0x57, 0);
+        row_2 = row_2 + 0x20;
         break;
     }
-    draw_coloured_panel_text(f.ptr, 0x122, f.row + 0x20, 0xb);
+    draw_coloured_panel_text(ptr_2, 0x122, row_2 + 0x20, 0xb);
     text_colour = 0xb;
-    draw_text(f.ptr, 0x122, f.row + 0x32, 0);
+    draw_text(ptr_2, 0x122, row_2 + 0x32, 0);
 }

@@ -16,30 +16,26 @@ extern int rand();
 
 void FUN_004a10c0(int car, int param_2)
 {
-#pragma pack(push, 1)
-    struct {
-        int best_speed;
-        int top;
-        int left;
-        int sample_count;
-        int bottom;
-        int window;
-        int lap_speed;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int window_2;
+    int best_speed_2;
+    int top_6;
+    int lap_speed_k;
+    int local_8;
+    int this_left;
+    int the_sample_count;
+    int the_bottom;
 
-    _f.sample_count = (int)&cars[car].sample_count;
-    _f.lap_speed = (int)&cars[car].lap_speed[*(short *)(_f.sample_count)];
-    _f.best_speed = (int)&cars[car].best_speed[*(short *)(_f.sample_count)];
-    if (*(short *)(_f.sample_count) >= 0xdc) {
+    the_sample_count = (int)&cars[car].sample_count;
+    lap_speed_k = (int)&cars[car].lap_speed[*(short *)(the_sample_count)];
+    best_speed_2 = (int)&cars[car].best_speed[*(short *)(the_sample_count)];
+    if (*(short *)(the_sample_count) >= 0xdc) {
     }
     else {
         if (session_type == 5) {
-            _f.local_4 = 1;
+            local_8 = 1;
         }
         else {
-            _f.local_4 = 0;
+            local_8 = 0;
         }
         param_2 -= rand() * 0x258 / 0x7fff;
         param_2 = param_2 / 0x64;
@@ -49,40 +45,40 @@ void FUN_004a10c0(int car, int param_2)
         if (param_2 < 0) {
             param_2 = 0;
         }
-        cars[car].lap_speed[*(short *)(_f.sample_count)] = (char)param_2;
-        cars[car].lap_zone[*(short *)(_f.sample_count)] = *(char *)(car * 0x606 + DAT_00638ba8 + 0x28);
+        cars[car].lap_speed[*(short *)(the_sample_count)] = (char)param_2;
+        cars[car].lap_zone[*(short *)(the_sample_count)] = *(char *)(car * 0x606 + DAT_00638ba8 + 0x28);
         if (race_view_on == 0) {
             return;
         }
         else {
             if (focus_car == car) {
-                _f.window = find_window(3);
-                if (_f.window != -1) {
-                    push_window(_f.window);
-                    _f.left = *(short *)(_f.sample_count) + 0x17;
-                    if (*(short *)(_f.sample_count) != 0) {
-                        _f.top = 0xb6 - (*(unsigned char *)(_f.lap_speed - 1) >> 1);
+                window_2 = find_window(3);
+                if (window_2 != -1) {
+                    push_window(window_2);
+                    this_left = *(short *)(the_sample_count) + 0x17;
+                    if (*(short *)(the_sample_count) != 0) {
+                        top_6 = 0xb6 - (*(unsigned char *)(lap_speed_k - 1) >> 1);
                     }
                     else {
-                        _f.top = 0xb6;
+                        top_6 = 0xb6;
                     }
-                    _f.bottom = 0xb6 - (*(unsigned char *)(_f.lap_speed) >> 1);
-                    _f.top = _f.top < 0xaa ? _f.top : 0xaa;
-                    _f.bottom = _f.bottom < 0xaa ? _f.bottom : 0xaa;
-                    draw_line(_f.left, _f.top, _f.left + 1, _f.bottom, 0x19);
-                    draw_line(_f.left + 1, _f.top, _f.left + 2, _f.bottom, 0x19);
-                    if (cars[car].laps_since_pit > _f.local_4) {
-                        if (*(short *)(_f.sample_count) != 0) {
-                            _f.top = (*(unsigned char *)(_f.best_speed - 1) - *(unsigned char *)(_f.lap_speed - 1) >> 3) + 0x94;
+                    the_bottom = 0xb6 - (*(unsigned char *)(lap_speed_k) >> 1);
+                    top_6 = top_6 < 0xaa ? top_6 : 0xaa;
+                    the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
+                    draw_line(this_left, top_6, this_left + 1, the_bottom, 0x19);
+                    draw_line(this_left + 1, top_6, this_left + 2, the_bottom, 0x19);
+                    if (cars[car].laps_since_pit > local_8) {
+                        if (*(short *)(the_sample_count) != 0) {
+                            top_6 = (*(unsigned char *)(best_speed_2 - 1) - *(unsigned char *)(lap_speed_k - 1) >> 3) + 0x94;
                         }
                         else {
-                            _f.top = 0x94;
+                            top_6 = 0x94;
                         }
-                        _f.bottom = (*(unsigned char *)(_f.best_speed) - *(unsigned char *)(_f.lap_speed) >> 3) + 0x94;
-                        _f.top = _f.top < 0xaa ? _f.top : 0xaa;
-                        _f.bottom = _f.bottom < 0xaa ? _f.bottom : 0xaa;
-                        draw_line(_f.left, _f.top, _f.left + 1, _f.bottom, 0xe0);
-                        draw_line(_f.left, _f.top + 1, _f.left + 1, _f.bottom + 1, 0xe0);
+                        the_bottom = (*(unsigned char *)(best_speed_2) - *(unsigned char *)(lap_speed_k) >> 3) + 0x94;
+                        top_6 = top_6 < 0xaa ? top_6 : 0xaa;
+                        the_bottom = the_bottom < 0xaa ? the_bottom : 0xaa;
+                        draw_line(this_left, top_6, this_left + 1, the_bottom, 0xe0);
+                        draw_line(this_left, top_6 + 1, this_left + 1, the_bottom + 1, 0xe0);
                     }
                     FUN_004f7450();
                     pop_window();

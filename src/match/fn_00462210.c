@@ -38,44 +38,40 @@ extern int sprintf();
 
 void manufacturing_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int format;
-        int text;
-        int title_2;
-        int text_2;
-        int title_3;
-        int control_value;
-        int local_158;
-        int local_154;
-        int control_value_2;
-        int amount;
-        int local_148;
-        int part_allocation;
-        int local_140;
-        int local_13c;
-        int line_share;
-        int local_134;
-        int control;
-        char text_3[300];
-    } _f;
-#pragma pack(pop)
+    int title_m;
+    int format_2;
+    int the_text;
+    int title;
+    int text;
+    int title_3;
+    int control_value_5;
+    int local_158;
+    int local_16;
+    int this_control_value;
+    int this_amount;
+    int local_9;
+    int part_allocation_6;
+    int local_13;
+    int local_8;
+    int line_share_2;
+    int local_12;
+    int control_a;
+    char text_9[300];
 
-    _f.local_148 = active_control - 5;
-    _f.local_13c = _f.local_148 % 3;
+    local_9 = active_control - 5;
+    local_8 = local_9 % 3;
     if (ui_mode == 0xa) {
-        _f.control_value_2 = panel_controls[panel_control].value;
+        this_control_value = panel_controls[panel_control].value;
     }
     else {
-        _f.control_value_2 = page_controls[active_control].value;
+        this_control_value = page_controls[active_control].value;
     }
-    _f.local_134 = _f.control_value_2 + page_choice_1;
-    _f.part_allocation = (int)(&teams[player_team].part_allocation[_f.local_134]);
-    _f.line_share = (int)(&teams[player_team].line_share[1]);
-    _f.local_140 = 0;
-    _f.amount = 0;
-    _f.control = active_control;
+    local_12 = this_control_value + page_choice_1;
+    part_allocation_6 = (int)(&teams[player_team].part_allocation[local_12]);
+    line_share_2 = (int)(&teams[player_team].line_share[1]);
+    local_13 = 0;
+    this_amount = 0;
+    control_a = active_control;
     switch (active_control) {
     case 0:
         advance_game(0);
@@ -95,122 +91,122 @@ void manufacturing_page_action(void)
         show_manufacturing_page();
         return;
     case 3:
-        if (*(short *)(_f.line_share) > 0) {
-            (*(short *)(_f.line_share))--;
+        if (*(short *)(line_share_2) > 0) {
+            (*(short *)(line_share_2))--;
         }
         FUN_00461de0(1);
         return;
     case 4:
-        if (*(short *)(_f.line_share) < 0x64) {
-            (*(short *)(_f.line_share))++;
+        if (*(short *)(line_share_2) < 0x64) {
+            (*(short *)(line_share_2))++;
         }
         FUN_00461de0(1);
         return;
     default:
         if (ui_mode == 0xa) {
-            _f.control_value = panel_controls[panel_control].value;
+            control_value_5 = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            control_value_5 = page_controls[active_control].value;
         }
-        if (_f.control_value >= 0x64) {
+        if (control_value_5 >= 0x64) {
             icon_bar_action();
         }
         else {
-            if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(part_count + _f.local_134) - 1 + player_team * 0xe78) + _f.local_134 * 0x10) == *(unsigned char *)(part_count + _f.local_134) - 1) {
+            if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(part_count + local_12) - 1 + player_team * 0xe78) + local_12 * 0x10) == *(unsigned char *)(part_count + local_12) - 1) {
                 FUN_00450770();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-                _f.title_3 = (int)title_buffer;
+                title_3 = (int)title_buffer;
                 LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
-                _f.text_2 = (int)text_buffer;
-                show_message(main_window, _f.text_2, _f.title_3, 0);
+                text = (int)text_buffer;
+                show_message(main_window, text, title_3, 0);
                 return;
             }
             else {
-                if (teams[player_team].part_stage[_f.local_134] >= 0xa) {
+                if (teams[player_team].part_stage[local_12] >= 0xa) {
                     FUN_00450770();
                     active_control = 0x270f;
                     LoadStringA(app_instance, 0x67, (int)title_buffer, 0xff);
-                    _f.title_2 = (int)title_buffer;
+                    title = (int)title_buffer;
                     LoadStringA(app_instance, 0x23a6, (int)text_buffer, 0xff);
-                    _f.text = (int)text_buffer;
-                    show_message(main_window, _f.text, _f.title_2, 0);
+                    the_text = (int)text_buffer;
+                    show_message(main_window, the_text, title, 0);
                     return;
                 }
             }
-            if (teams[player_team].part_facility_hired[_f.local_134] == 1) {
-                _f.local_140 = 1;
+            if (teams[player_team].part_facility_hired[local_12] == 1) {
+                local_13 = 1;
             }
             else {
-                if (_f.local_134 <= 7) {
+                if (local_12 <= 7) {
                     if (teams[player_team].facility_state[4] != 2) {
-                        _f.local_140 = 2;
+                        local_13 = 2;
                     }
                     else {
-                        _f.local_140 = 1;
+                        local_13 = 1;
                     }
                 }
                 else {
                     if (teams[player_team].facility_state[2] != 2) {
-                        _f.local_140 = 2;
+                        local_13 = 2;
                     }
                     else {
-                        _f.local_140 = 1;
+                        local_13 = 1;
                     }
                 }
             }
-            if (_f.local_140 == 2) {
-                _f.amount = parts[(*(unsigned char *)(part_count + _f.local_134) + (_f.local_134 << 4)) - 1].cost * 2;
-                if ((unsigned int)_f.amount < 0x3e8) {
-                    _f.amount = 0x3e8;
+            if (local_13 == 2) {
+                this_amount = parts[(*(unsigned char *)(part_count + local_12) + (local_12 << 4)) - 1].cost * 2;
+                if ((unsigned int)this_amount < 0x3e8) {
+                    this_amount = 0x3e8;
                 }
                 LoadStringA(app_instance, 0x1d27, (int)text_buffer, 0xff);
-                _f.format = (int)text_buffer;
-                sprintf((int)_f.text_3, _f.format, money_text(_f.amount));
-                _f.control = active_control;
+                format_2 = (int)text_buffer;
+                sprintf((int)text_9, format_2, money_text(this_amount));
+                control_a = active_control;
                 FUN_00450770();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x1d28, (int)text_buffer, 0xff);
-                _f.title = (int)text_buffer;
-                if (show_message(main_window, (int)_f.text_3, _f.title, 4) == 6) {
-                    book_payment(player_team, 0xf, _f.amount);
-                    teams[player_team].part_facility_hired[_f.local_134] = 1;
+                title_m = (int)text_buffer;
+                if (show_message(main_window, (int)text_9, title_m, 4) == 6) {
+                    book_payment(player_team, 0xf, this_amount);
+                    teams[player_team].part_facility_hired[local_12] = 1;
                     draw_team_bar(1);
-                    active_control = _f.control;
+                    active_control = control_a;
                     FUN_00450650();
                 }
                 else {
-                    _f.local_140 = 0;
+                    local_13 = 0;
                     FUN_00450770();
                 }
             }
-            if (_f.local_140 != 0) {
+            if (local_13 != 0) {
                 unsaved_changes = 1;
-                if (_f.local_13c == 2) {
-                    _f.local_158 = (mouse_x - page_controls[active_control].left) - 0x19;
-                    _f.local_154 = FUN_00461fe0(player_team) + *(unsigned char *)(_f.part_allocation);
-                    _f.local_158 = ((&_f.local_154)[0] < _f.local_158 ? (&_f.local_154)[0] : _f.local_158) > 0 ? ((&_f.local_154)[0] < _f.local_158 ? (&_f.local_154)[0] : _f.local_158) : 0;
-                    if (_f.local_154 - _f.local_158 > 0) {
-                        *(char *)(_f.part_allocation) = (char)_f.local_158;
+                if (local_8 == 2) {
+                    local_158 = (mouse_x - page_controls[active_control].left) - 0x19;
+                    local_16 = FUN_00461fe0(player_team) + *(unsigned char *)(part_allocation_6);
+                    local_158 = (local_16 < local_158 ? local_16 : local_158) > 0 ? (local_16 < local_158 ? local_16 : local_158) : 0;
+                    if (local_16 - local_158 > 0) {
+                        *(char *)(part_allocation_6) = (char)local_158;
                     }
                     else {
-                        *(char *)(_f.part_allocation) = (char)_f.local_154;
+                        *(char *)(part_allocation_6) = (char)local_16;
                     }
                 }
                 else {
-                    if (_f.local_13c == 0 && FUN_00461fe0(player_team) > 0) {
-                        (*(char *)(_f.part_allocation))++;
+                    if (local_8 == 0 && FUN_00461fe0(player_team) > 0) {
+                        (*(char *)(part_allocation_6))++;
                     }
                     else {
-                        if (_f.local_13c == 1 && *(unsigned char *)(_f.part_allocation) > 0) {
-                            (*(char *)(_f.part_allocation))--;
+                        if (local_8 == 1 && *(unsigned char *)(part_allocation_6) > 0) {
+                            (*(char *)(part_allocation_6))--;
                         }
                     }
                 }
-                FUN_00462050(_f.control_value_2, 1);
+                FUN_00462050(this_control_value, 1);
                 FUN_00461ed0(1);
-                if (_f.local_140 == 2) {
+                if (local_13 == 2) {
                     FUN_00450770();
                 }
             }

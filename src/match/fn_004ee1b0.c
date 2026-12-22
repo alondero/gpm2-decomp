@@ -9,7 +9,7 @@ extern int DAT_005b03e4;
 extern unsigned int DAT_005b03ec;
 extern int DAT_005b04ac;
 extern int DAT_005b08dc;
-extern int DAT_007191ec;
+extern int wanted_music;
 extern int DAT_0071b1cc;
 extern int _DAT_005b04b4;
 int stop_movie(int run_callback);
@@ -26,7 +26,7 @@ void FUN_004ee1b0(void)
             FUN_004eded0();
         }
         else {
-            if (DAT_007191ec == 0) {
+            if (wanted_music == 0) {
                 _DAT_005b04b4 = 1;
                 stop_movie(1);
             }

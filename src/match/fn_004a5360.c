@@ -3,6 +3,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "transport.h"
+#include "sponsor.h"
 #include "track.h"
 #include "chassis.h"
 #include "team.h"
@@ -11,38 +13,11 @@ extern int unused_0;
 extern int network_player;
 extern int network_mode;
 extern unsigned char DAT_0064604e;
-extern char DAT_006514e0;
-extern char DAT_006514e2;
-extern char DAT_006514e4;
-extern char DAT_006514e6;
-extern char DAT_006514e8;
-extern char DAT_006514ea;
 extern unsigned char DAT_006514ec;
-extern char DAT_006515b0;
-extern char DAT_006515b2;
-extern char DAT_006515b4;
-extern char DAT_006515b6;
-extern char DAT_006515b8;
-extern char DAT_006515ba;
-extern char DAT_006515bc;
-extern char DAT_006515be;
-extern char DAT_006515c0;
-extern char DAT_006515c2;
-extern char DAT_006515c4;
-extern char DAT_006515c6;
-extern char DAT_006515c8;
-extern char DAT_006515cc;
-extern char DAT_006515d0;
-extern char DAT_006515d4;
-extern unsigned char DAT_0065160f;
-extern unsigned char DAT_00651610;
-extern unsigned char DAT_00651611;
 extern unsigned short DAT_0066d264;
 extern unsigned short race_flags;
 extern int page_choice_1;
 extern short race_index;
-extern char DAT_006b2e32;
-extern char DAT_006b2e34;
 extern int common_button_pictures;
 extern int control_pictures;
 extern short player_team;
@@ -55,7 +30,7 @@ extern char DAT_00718b2c;
 extern char DAT_00718b30;
 extern char DAT_00718b34;
 int no_key_action();
-int FUN_0041de80(unsigned int team, int role);
+int count_assistants(unsigned int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
 int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
@@ -63,10 +38,10 @@ int FUN_0044e980(int value, int x, int y, int width, int height);
 int show_page(int flags);
 int disable_control(int control);
 int start_session(int session);
-int FUN_004a51a0(void);
+int plan_transport(void);
 int draw_transport_page(void);
 int transport_page_action(void);
-int FUN_004a7600(int param_1);
+int cost_of_transport(int team);
 int FUN_004a7780();
 int FUN_004a8310(void);
 int set_cursor(int cursor_id);
@@ -119,67 +94,67 @@ void show_transport_page(void)
         set_cursor(0x7f00);
     }
     if ((race_index == 0) && (current_year == 0x7cc)) {
-        FUN_004a51a0();
+        plan_transport();
     }
     for (; team_4 < 0xd; team_4 = team_4 + 1) {
-        dd = *(short *)(&DAT_006514e0 + team_4 * 0xe);
-        *(short *)(&DAT_006515bc + team_4 * 0x62) = FUN_0041de80(team_4, 4) + 1;
-        if (*(short *)(&DAT_006515bc + team_4 * 0x62) < dd) {
-            dd = *(short *)(&DAT_006515bc + team_4 * 0x62);
+        dd = transport_plans[team_4].wanted[0];
+        team_transport[team_4].available[0] = count_assistants(team_4, 4) + 1;
+        if (team_transport[team_4].available[0] < dd) {
+            dd = team_transport[team_4].available[0];
         }
-        *(short *)(&DAT_006515b0 + team_4 * 0x62) = dd;
-        dd = *(short *)(&DAT_006514e2 + team_4 * 0xe);
-        *(short *)(&DAT_006515be + team_4 * 0x62) = FUN_0041de80(team_4, 5) + 1;
-        if (*(short *)(&DAT_006515be + team_4 * 0x62) < dd) {
-            dd = *(short *)(&DAT_006515be + team_4 * 0x62);
+        team_transport[team_4].taken[0] = dd;
+        dd = transport_plans[team_4].wanted[1];
+        team_transport[team_4].available[1] = count_assistants(team_4, 5) + 1;
+        if (team_transport[team_4].available[1] < dd) {
+            dd = team_transport[team_4].available[1];
         }
-        *(short *)(&DAT_006515b2 + team_4 * 0x62) = dd;
-        dd = *(short *)(&DAT_006514e4 + team_4 * 0xe);
-        *(short *)(&DAT_006515c0 + team_4 * 0x62) = FUN_0041de80(team_4, 6) + 1;
-        if (*(short *)(&DAT_006515c0 + team_4 * 0x62) < dd) {
-            dd = *(short *)(&DAT_006515c0 + team_4 * 0x62);
+        team_transport[team_4].taken[1] = dd;
+        dd = transport_plans[team_4].wanted[2];
+        team_transport[team_4].available[2] = count_assistants(team_4, 6) + 1;
+        if (team_transport[team_4].available[2] < dd) {
+            dd = team_transport[team_4].available[2];
         }
-        *(short *)(&DAT_006515b4 + team_4 * 0x62) = dd;
+        team_transport[team_4].taken[2] = dd;
         count = 0;
         for (the_team = 0; the_team < 3; the_team = the_team + 1) {
             if (chassis[team_4][the_team].season_built != -1) {
                 count = count + 1;
             }
         }
-        dd = *(short *)(&DAT_006514e6 + team_4 * 0xe);
+        dd = transport_plans[team_4].wanted[3];
         if (find_driver(team_4, 2) != 0) {
-            *(unsigned short *)(&DAT_006515c2 + team_4 * 0x62) = 3;
+            team_transport[team_4].available[3] = 3;
         }
         else {
-            *(unsigned short *)(&DAT_006515c2 + team_4 * 0x62) = 2;
+            team_transport[team_4].available[3] = 2;
         }
-        if (*(short *)(&DAT_006515c2 + team_4 * 0x62) < dd) {
-            dd = *(short *)(&DAT_006515c2 + team_4 * 0x62);
+        if (team_transport[team_4].available[3] < dd) {
+            dd = team_transport[team_4].available[3];
         }
-        *(short *)(&DAT_006515b6 + team_4 * 0x62) = dd;
-        *(short *)(&DAT_006515c4 + team_4 * 0x62) = (short)count;
-        *(short *)(&DAT_006515b8 + team_4 * 0x62) =
-            min(*(short *)(&DAT_006514e8 + team_4 * 0xe), count);
-        *(unsigned short *)(&DAT_006515c6 + team_4 * 0x62) = 100;
-        *(unsigned short *)(&DAT_006515ba + team_4 * 0x62) =
-            *(unsigned short *)(&DAT_006514ea + team_4 * 0xe);
-        (&DAT_0065160f)[team_4 * 0x62] = 0;
-        (&DAT_00651611)[team_4 * 0x62] = 0;
+        team_transport[team_4].taken[3] = dd;
+        team_transport[team_4].available[4] = (short)count;
+        team_transport[team_4].taken[4] =
+            min(transport_plans[team_4].wanted[4], count);
+        team_transport[team_4].available[5] = 100;
+        team_transport[team_4].taken[5] =
+            transport_plans[team_4].wanted[5];
+        team_transport[team_4].sponsors = 0;
+        team_transport[team_4].home_sponsor = 0;
         for (the_team = 0; the_team < 0x1a; the_team = the_team + 1) {
-            if (*(short *)(&DAT_006b2e34 + the_team * 0x1a) == team_4) {
-                ++(&DAT_0065160f)[team_4 * 0x62];
-                if (*(short *)(&DAT_006b2e32 + the_team * 0x1a) == current_track.country) {
-                    (&DAT_00651611)[team_4 * 0x62] = 1;
+            if (sponsors[the_team].team == team_4) {
+                ++team_transport[team_4].sponsors;
+                if (sponsors[the_team].country == current_track.country) {
+                    team_transport[team_4].home_sponsor = 1;
                 }
             }
         }
-        (&DAT_00651610)[team_4 * 0x62] = (&DAT_006514ec)[team_4 * 0xe];
-        *(unsigned short *)(&DAT_006515d4 + team_4 * 0x62) = 0;
+        team_transport[team_4].hospitality = (&DAT_006514ec)[team_4 * 0xe];
+        team_transport[team_4].flags = 0;
         gg = *(int *)(&DAT_007168d8 +
             (unsigned int)teams[team_4].home_country * 0x54 + current_track.country * 4);
-        *(unsigned int *)(&DAT_006515c8 + team_4 * 0x62) = (unsigned int)(gg * 0x12) / 100 / 20;
-        *(unsigned int *)(&DAT_006515cc + team_4 * 0x62) = (unsigned int)(gg * 0x36) / 100 / 3;
-        *(unsigned int *)(&DAT_006515d0 + team_4 * 0x62) = (unsigned int)(gg * 0x1c) / 100 / 100;
+        team_transport[team_4].person_cost = (unsigned int)(gg * 0x12) / 100 / 20;
+        team_transport[team_4].car_cost = (unsigned int)(gg * 0x36) / 100 / 3;
+        team_transport[team_4].parts_cost = (unsigned int)(gg * 0x1c) / 100 / 100;
         teams[team_4].transport_cost = 0;
     }
     page_choice_1 = -1;
@@ -195,7 +170,7 @@ void show_transport_page(void)
     else {
         for (the_team = 0; the_team < 0xd; the_team = the_team + 1) {
             if (teams[the_team].absent != 0) {
-                *(unsigned short *)(&DAT_006515d4 + the_team * 0x62) = 1;
+                team_transport[the_team].flags = 1;
             }
             else {
                 if (teams[the_team].control == 1) {
@@ -203,7 +178,7 @@ void show_transport_page(void)
                     the_team = 0xd;
                 }
                 else {
-                    teams[the_team].transport_cost = FUN_004a7600(the_team);
+                    teams[the_team].transport_cost = cost_of_transport(the_team);
                 }
             }
         }

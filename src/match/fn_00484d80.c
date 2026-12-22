@@ -24,7 +24,7 @@ int stop_race_clock(void);
 int redraw_window(int window);
 int find_window(int kind);
 int store_window(int window, unsigned int handle);
-int FUN_0050ac70(void);
+int stop_waiting_cursor(void);
 unsigned int car_is_running(int car);
 
 void show_pick_car_on_track_page(void)
@@ -54,5 +54,5 @@ void show_pick_car_on_track_page(void)
     save_screen();
     store_window(0, main_window);
     redraw_window(find_window(1));
-    FUN_0050ac70();
+    stop_waiting_cursor();
 }

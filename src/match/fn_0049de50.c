@@ -1,10 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049de50.
 
+#include "transport.h"
 #include "result.h"
 #include "car.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern int unused_0;
 extern int unused_1;
 extern int network_player;
@@ -17,7 +21,6 @@ extern short first_finisher;
 extern char DAT_00651256[];
 extern char DAT_00651258[];
 extern char DAT_0065125c[];
-extern char DAT_006515fa[];
 extern char DAT_0066d200[];
 extern short car_count;
 extern short race_view_on;
@@ -47,13 +50,13 @@ extern int team_car();
 extern int FUN_004aba40();
 extern int window_is_open();
 extern int find_window();
-extern int FUN_004f5fd0();
+extern int redraw_whole_window();
 extern int push_window();
 extern int pop_window();
 extern int send_packet();
 extern int FUN_005209f0();
-extern int FUN_00522490();
-extern int FUN_005226a0();
+extern int last_split_passed();
+extern int split_time();
 extern int FUN_00522750();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int abs();
@@ -308,7 +311,7 @@ void FUN_0049de50(void)
             *(int *)((char *)&_f.car_9 + _f.other_car * 4) = *(int *)(_f.local_438 + _f.other_car * 4);
         }
         _f.car_4 = _f.car_9;
-        if (cars[focus_car].position < 6 || *(unsigned char *)(DAT_006515fa + race_team * 0x62) == 0) {
+        if (cars[focus_car].position < 6 || (unsigned char)team_transport[race_team].cars_sent_out == 0) {
             _f.car_7 = 0;
         }
         else {
@@ -352,13 +355,13 @@ void FUN_0049de50(void)
             }
             else {
                 draw_number(_f.j + 1, 0x21, _f.y, 0);
-                if ((cars[_f.car_5].laps_since_pit < 0 && cars[_f.car_5].lap > 1 && cars[_f.car_4].field_5a0 == 0) || cars[_f.car_5].state == 0x8d || (char)FUN_004aba40(_f.car_5) != 0) {
+                if ((cars[_f.car_5].laps_since_pit < 0 && cars[_f.car_5].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_5].state == 0x8d || (char)FUN_004aba40(_f.car_5) != 0) {
                     LoadStringA(app_instance, 0x2671, (int)text_buffer, 0xff);
                     _f.text_5 = (int)text_buffer;
                     strcpy((int)&_f.text_8, _f.text_5);
                 }
                 else {
-                    if (session_type == 5 && cars[_f.car_5].laps_since_pit <= 1 && cars[_f.car_5].field_57c[0] == -1) {
+                    if (session_type == 5 && cars[_f.car_5].laps_since_pit <= 1 && cars[_f.car_5].time_at_split_1[0] == -1) {
                         LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
                         _f.text_4 = (int)text_buffer;
                         strcpy((int)&_f.text_8, _f.text_4);
@@ -405,7 +408,7 @@ void FUN_0049de50(void)
             _f.count_2++;
         }
         if (_f.car_7 == 0 && session_type == 5 && car_count != 0) {
-            if ((char)FUN_004aba40(_f.car_4) != 0 || (cars[_f.car_4].laps_since_pit <= 0 && cars[_f.car_4].lap > 1 && cars[_f.car_4].field_5a0 == 0) || cars[_f.car_4].state == 0x8d) {
+            if ((char)FUN_004aba40(_f.car_4) != 0 || (cars[_f.car_4].laps_since_pit <= 0 && cars[_f.car_4].lap > 1 && cars[_f.car_4].last_split == 0) || cars[_f.car_4].state == 0x8d) {
                 LoadStringA(app_instance, 0x2671, (int)text_buffer, 0xff);
                 _f.text_2 = (int)text_buffer;
                 strcpy((int)&_f.text_8, _f.text_2);
@@ -415,21 +418,21 @@ void FUN_0049de50(void)
                     sprintf((int)&_f.text_8, "%d:%.2d:%.2d.%.3d", cars[_f.car_9].lap_hours, cars[_f.car_9].lap_minutes, cars[_f.car_9].lap_seconds, cars[_f.car_9].lap_fraction);
                 }
                 else {
-                    _f.j = FUN_00522490(_f.car_4);
-                    if (cars[_f.car_4].laps_since_pit <= 1 && cars[_f.car_4].field_57c[0] == -1) {
+                    _f.j = last_split_passed(_f.car_4);
+                    if (cars[_f.car_4].laps_since_pit <= 1 && cars[_f.car_4].time_at_split_1[0] == -1) {
                         LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
                         _f.text = (int)text_buffer;
                         strcpy((int)&_f.text_8, _f.text);
                     }
                     else {
-                        _f.local_224 = FUN_005226a0(_f.car_4, _f.j);
+                        _f.local_224 = split_time(_f.car_4, _f.j);
                         sprintf((int)&_f.text_8, (int)DAT_007189c0, *(short *)(_f.local_224 + 2), *(short *)(_f.local_224 + 4), *(short *)(_f.local_224 + 6), *(short *)(_f.local_224 + 8));
                     }
                 }
             }
             draw_text((int)&_f.text_8, 0xd8, 0x2f, 0);
         }
-        FUN_004f5fd0();
+        redraw_whole_window();
         pop_window();
     }
 }

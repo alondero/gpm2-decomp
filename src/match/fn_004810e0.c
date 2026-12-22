@@ -6,7 +6,7 @@ extern unsigned char DAT_00718784;
 extern int play_music();
 extern int window_is_open();
 
-void FUN_004810e0(void)
+void play_race_tune(void)
 {
     DAT_0061b258 = 1;
     if (window_is_open(1) == 0) {

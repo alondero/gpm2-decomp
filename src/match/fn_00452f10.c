@@ -32,18 +32,16 @@ int strcpy();
 
 void FUN_00452f10(unsigned int engine, int redraw)
 {
-    struct {
-        int text_2;
-        int format;
-        int selected;
-        int row_y;
-        char text[200];
-        int row;
-    } frame;
+    int row_2;
+    char this_text[200];
+    int this_format;
+    int selected_8;
+    int the_row_y;
+    int text_2;
 
-    frame.row_y = engine * 0x12 + 0x32;
+    the_row_y = engine * 0x12 + 0x32;
     if (redraw != 0) {
-        shade_area(panel_x + 0x14, frame.row_y * 1 + panel_y, 100, 0x10, 0x700);
+        shade_area(panel_x + 0x14, the_row_y * 1 + panel_y, 100, 0x10, 0x700);
     }
     if (engine == page_subject) {
         text_colour = -0x24;
@@ -51,44 +49,44 @@ void FUN_00452f10(unsigned int engine, int redraw)
     else {
         text_colour = 11;
     }
-    frame.selected = -1;
+    selected_8 = -1;
     draw_panel_text(&engine_names + engine * 0x14, 0x14, engine * 0x12 + 0x32, 0, text_colour);
     if (teams[player_team].engine == engine) {
-        frame.selected = (int)player_team;
+        selected_8 = (int)player_team;
     }
     else {
-        for (frame.row = 0; frame.row < 0xd; frame.row = frame.row + 1) {
-            if ((teams[frame.row].engine == engine) &&
-                (teams[frame.row].control != 2)) {
-                frame.selected = frame.row;
+        for (row_2 = 0; row_2 < 0xd; row_2 = row_2 + 1) {
+            if ((teams[row_2].engine == engine) &&
+                (teams[row_2].control != 2)) {
+                selected_8 = row_2;
                 break;
             }
         }
     }
-    if (frame.selected == -1) {
+    if (selected_8 == -1) {
         draw_panel_text(s_________00717664, 0x87, engine * 0x12 + 0x32, 0, text_colour);
     }
     else {
-        draw_panel_text(&team_names + (unsigned int)teams[frame.selected].name * 0x14, 0x87,
+        draw_panel_text(&team_names + (unsigned int)teams[selected_8].name * 0x14, 0x87,
             engine * 0x12 + 0x32, 0, text_colour);
     }
-    if (frame.selected == -1) {
-        strcpy(frame.text, s________0071766c);
+    if (selected_8 == -1) {
+        strcpy(this_text, s________0071766c);
     }
     else {
-        if (teams[frame.selected].control != 2) {
+        if (teams[selected_8].control != 2) {
             LoadStringA(app_instance, 0x17a4, &text_buffer, 0xff);
-            frame.format = (int)&text_buffer;
-            sprintf(frame.text, frame.format, teams[frame.selected].position + 1);
+            this_format = (int)&text_buffer;
+            sprintf(this_text, this_format, teams[selected_8].position + 1);
         }
         else {
             LoadStringA(app_instance, 0x17a5, &text_buffer, 0xff);
-            frame.text_2 = (int)&text_buffer;
-            strcpy(frame.text, frame.text_2);
+            text_2 = (int)&text_buffer;
+            strcpy(this_text, text_2);
         }
     }
-    draw_panel_text(frame.text, 0xf5, engine * 0x12 + 0x32, 0, text_colour);
+    draw_panel_text(this_text, 0xf5, engine * 0x12 + 0x32, 0, text_colour);
     if (redraw != 0) {
-        show_area(panel_x + 0x14, frame.row_y * 1 + panel_y, 0x11d, 0x10);
+        show_area(panel_x + 0x14, the_row_y * 1 + panel_y, 0x11d, 0x10);
     }
 }

@@ -20,7 +20,7 @@ extern char s_main3_pcx_007162d0[];
 extern char s_scr_cfg_scg_007162dc[];
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int FUN_00411cd0(void);
-int FUN_0042bf40(void);
+int load_icon_bar(void);
 int FUN_00445380(int param_1);
 unsigned int FUN_004b3460(void);
 int FUN_00518b30(void);
@@ -58,7 +58,7 @@ void FUN_0042b4e0(void)
     _DAT_0071612a = 0xffffffff;
     _DAT_0071612e = 0xffffffff;
     FUN_00445380(0);
-    FUN_0042bf40();
+    load_icon_bar();
     for (i = 0; i < 0xc; i = i + 1) {
         (&DAT_006b4748)[i] = 0xfa;
     }

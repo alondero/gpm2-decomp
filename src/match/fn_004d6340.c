@@ -6,7 +6,7 @@
 extern int unused_0;
 extern int network_player;
 extern int network_players;
-extern int DAT_005c9490;
+extern int tag_player_it;
 extern char team_names[];
 extern char text_colour;
 extern int draw_text();
@@ -35,7 +35,7 @@ void FUN_004d6340(int redraw)
             text_colour = 0x19;
         }
         draw_text((int)(team_names + teams[_f.team].name * 0x14), _f.x, _f.y, 0);
-        if (_f.team == DAT_005c9490) {
+        if (_f.team == tag_player_it) {
             draw_text("IT!", _f.x + 0xc8, _f.y, 0);
         }
         _f.y += 0x14;

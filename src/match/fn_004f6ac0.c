@@ -9,7 +9,7 @@ extern int current_window;
 int fill_area(int x, int y, int width, int height, int colour);
 int FUN_004a1450(void);
 int find_window(int kind);
-int FUN_004f6ce0(void);
+int draw_course(void);
 int FUN_004f7070(int car, int param_2);
 int push_window(int window);
 int pop_window(void);
@@ -30,7 +30,7 @@ void FUN_004f6ac0(void)
             FUN_004a1450();
             fill_area(0x1a, 0x22, 0x108, 0x8a, 10);
             DAT_005b01f8 = 0;
-            FUN_004f6ce0();
+            draw_course();
             FUN_004f7070((int)focus_car, 0xe0, 0);
         }
         if (mm != 0) {

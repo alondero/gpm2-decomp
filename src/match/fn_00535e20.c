@@ -4,8 +4,8 @@
 extern int DAT_0054cc14;
 extern int DAT_0054b950;
 extern int DAT_0054a890;
-extern int DAT_0054ba50;
-extern int DAT_0054cca4;
+extern int teams_topic;
+extern int packet_topic;
 extern int DAT_005498e4;
 extern int DAT_0054cc10;
 extern int DAT_0054ce7c;
@@ -20,8 +20,8 @@ void FUN_00535e20(int instance)
     DdeFreeStringHandle(instance, DAT_0054cc14);
     DdeFreeStringHandle(instance, DAT_0054b950);
     DdeFreeStringHandle(instance, DAT_0054a890);
-    DdeFreeStringHandle(instance, DAT_0054ba50);
-    DdeFreeStringHandle(instance, DAT_0054cca4);
+    DdeFreeStringHandle(instance, teams_topic);
+    DdeFreeStringHandle(instance, packet_topic);
     DdeFreeStringHandle(instance, DAT_005498e4);
     DdeFreeStringHandle(instance, DAT_0054cc10);
     DdeFreeStringHandle(instance, DAT_0054ce7c);

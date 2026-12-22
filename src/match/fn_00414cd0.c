@@ -28,12 +28,12 @@ extern int show_pick_driver_to_hire_panel();
 extern int FUN_00416e90();
 extern int contract_value();
 extern int contract_is_signed();
-extern int FUN_0042ae80();
+extern int signed_person();
 extern int driver_has_next_contract();
 extern int FUN_0042b140();
 extern int FUN_0042b1d0();
 extern int FUN_0042b270();
-extern int FUN_0042b430();
+extern int send_driver_teams();
 extern int find_driver();
 extern int show_message();
 extern int show_page();
@@ -117,7 +117,7 @@ void FUN_00414cd0(void)
             else {
                 if (contract_is_signed(*(short *)player_team, page_choice_2) != 0) {
                     _f.local_9c = FUN_0042b1d0(*(short *)player_team, page_choice_2);
-                    _f.driver = FUN_0042ae80(*(short *)player_team, page_choice_2);
+                    _f.driver = signed_person(*(short *)player_team, page_choice_2);
                     LoadStringA(app_instance, 0x3af4, (int)text_buffer, 0xff);
                     _f.format_7 = (int)text_buffer;
                     sprintf((int)_f.text_4, _f.format_7, driver_name(_f.driver), _f.local_9c);
@@ -164,7 +164,7 @@ void FUN_00414cd0(void)
         else {
             if (contract_is_signed(*(short *)player_team, page_choice_2) != 0) {
                 _f.local_9c = FUN_0042b1d0(*(short *)player_team, page_choice_2);
-                _f.driver = FUN_0042ae80(*(short *)player_team, page_choice_2);
+                _f.driver = signed_person(*(short *)player_team, page_choice_2);
                 if (_f.local_9c != 0) {
                     LoadStringA(app_instance, 0x3af4, (int)text_buffer, 0xff);
                     _f.format_3 = (int)text_buffer;
@@ -247,7 +247,7 @@ void FUN_00414cd0(void)
                     drivers[_f.driver].team = 0xe;
                     drivers[_f.driver].absence_cause = 0;
                     drivers[_f.driver].absence_races = 0;
-                    FUN_0042b430();
+                    send_driver_teams();
                     close_panel(4);
                     show_page(0);
                     LoadStringA(app_instance, 0x12e, (int)title_buffer, 0xff);

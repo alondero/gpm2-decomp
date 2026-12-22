@@ -3,14 +3,14 @@
 
 extern unsigned char part_count[];
 
-int FUN_004ce4c0(int component);
+int component_has_choice(int component);
 int part_name(int team, int seat, int component, int zero, int *part);
 
-int FUN_004ce400(int first, int second, int index)
+int part_can_be_changed(int first, int second, int index)
 {
     int local;
 
-    if (!FUN_004ce4c0(index))
+    if (!component_has_choice(index))
     {
         return 0;
     }

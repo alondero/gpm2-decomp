@@ -6,70 +6,68 @@
 
 extern unsigned int saved_screen;
 extern unsigned char DAT_006ba800;
-extern unsigned char DAT_006bd6e0;
+extern unsigned char shading;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int palette_is_black(void);
 
 void draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures)
 {
-    struct frame {
-        unsigned int *local_50;
-        unsigned int local_4c;
-        unsigned int local_48;
-        unsigned int local_44;
-        unsigned int local_40;
-        unsigned int local_3c;
-        unsigned int local_38;
-        unsigned int local_34;
-        unsigned int local_30;
-        unsigned int local_2c;
-        unsigned int local_28;
-        unsigned int local_24;
-        unsigned int local_20;
-        unsigned int local_1c;
-        int i;
-        int j;
-        unsigned char *local_10;
-        unsigned char *saved;
-        unsigned char *pictures;
-    } f;
+    unsigned int *local_50;
+    unsigned int local_4c;
+    unsigned int local_3;
+    unsigned int local_2;
+    unsigned int local_40;
+    unsigned int local_3c;
+    unsigned int local_1;
+    unsigned int local_18;
+    unsigned int local_30;
+    unsigned int local_2c;
+    unsigned int local_15;
+    unsigned int local_14;
+    unsigned int local_20;
+    unsigned int local_1c;
+    int a;
+    int p;
+    unsigned char *local_8;
+    unsigned char *saved_n;
+    unsigned char *this_pictures;
 
-    f.saved = (unsigned char *)saved_screen;
-    f.pictures = (unsigned char *)pictures;
-    f.local_10 = &DAT_006ba800;
-    f.local_4c = 0;
-    f.local_48 = 0;
-    f.local_44 = 0x100;
-    f.local_40 = 0x400;
-    f.local_3c = 0x500;
-    f.local_38 = 0x600;
-    f.local_34 = 0x700;
-    f.local_30 = 0x800;
-    f.local_2c = 0x900;
-    f.local_28 = 0xc00;
-    f.local_24 = 0xd00;
-    f.local_20 = 0xe00;
-    f.local_1c = 0xf00;
-    f.local_50 = &f.local_4c;
-    f.saved += y * 0x280 + x;
-    f.pictures += height * width * picture;
+    saved_n = (unsigned char *)saved_screen;
+    this_pictures = (unsigned char *)pictures;
+    local_8 = &DAT_006ba800;
+    local_4c = 0;
+    local_3 = 0;
+    local_2 = 0x100;
+    local_40 = 0x400;
+    local_3c = 0x500;
+    local_1 = 0x600;
+    local_18 = 0x700;
+    local_30 = 0x800;
+    local_2c = 0x900;
+    local_15 = 0xc00;
+    local_14 = 0xd00;
+    local_20 = 0xe00;
+    local_1c = 0xf00;
+    local_50 = &local_4c;
+    saved_n += y * 0x280 + x;
+    this_pictures += height * width * picture;
     if (palette_is_black() != 0) {
-        f.local_50 = &f.local_34;
+        local_50 = &local_18;
     }
-    for (f.i = 0; f.i < height; f.i = f.i + 1) {
-        for (f.j = 0; f.j < width; f.j = f.j + 1) {
-            if ((*f.pictures <= 6) && (*f.pictures != 0)) {
-                *f.local_10 = (&DAT_006bd6e0)[(unsigned int)*f.saved + f.local_50[*f.pictures]];
+    for (a = 0; a < height; a = a + 1) {
+        for (p = 0; p < width; p = p + 1) {
+            if ((*this_pictures <= 6) && (*this_pictures != 0)) {
+                *local_8 = (&shading)[(unsigned int)*saved_n + local_50[*this_pictures]];
             }
             else {
-                *f.local_10 = *f.pictures;
+                *local_8 = *this_pictures;
             }
-            f.saved = f.saved + 1;
-            f.pictures = f.pictures + 1;
-            f.local_10 = f.local_10 + 1;
+            saved_n = saved_n + 1;
+            this_pictures = this_pictures + 1;
+            local_8 = local_8 + 1;
         }
-        f.saved = f.saved + 0x280;
-        f.saved = f.saved - width;
+        saved_n = saved_n + 0x280;
+        saved_n = saved_n - width;
     }
     draw_picture(0, x, y, width, height, &DAT_006ba800);
 }

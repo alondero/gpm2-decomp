@@ -14,54 +14,50 @@ int sprintf();
 
 void FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3)
 {
-#pragma pack(push, 1)
-    struct {
-        char * text;
-        char * text_2;
-        char * format;
-        char * text_3;
-        char * text_4;
-        char * text_5;
-        unsigned int x;
-        char text_6 [200];
-        unsigned int x_2;
-        int y;
-    } _f;
-#pragma pack(pop)
+    char *text_5;
+    char *text_2;
+    char *text_7;
+    unsigned int the_x;
+    char *format_a;
+    int g;
+    unsigned int i;
+    char *text_8;
+    char the_text[200];
+    char *text_4;
 
-    _f.x_2 = 0x1e;
-    _f.y = 0x148;
+    the_x = 0x1e;
+    g = 0x148;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x22e4, &text_buffer, 0xff);
-    _f.text_5 = &text_buffer;
-    draw_text(_f.text_5, _f.x_2, _f.y, 0);
+    text_2 = &text_buffer;
+    draw_text(text_2, the_x, g, 0);
     text_colour = 0xdc;
     if (param_1 != -1) {
-        _f.y = _f.y + 0x10;
+        g = g + 0x10;
         LoadStringA(app_instance, 0x22e6, &text_buffer, 0xff);
-        _f.text_4 = &text_buffer;
-        _f.x = draw_text(_f.text_4, _f.x_2, _f.y, 0);
+        text_4 = &text_buffer;
+        i = draw_text(text_4, the_x, g, 0);
         text_colour = 0xb;
-        draw_text(text, _f.x, _f.y, 0);
+        draw_text(text, i, g, 0);
         text_colour = 0xdc;
-        _f.y = _f.y + 0x10;
+        g = g + 0x10;
         LoadStringA(app_instance, 0x22e7, &text_buffer, 0xff);
-        _f.text_3 = &text_buffer;
-        _f.x = draw_text(_f.text_3, _f.x_2, _f.y, 0);
+        text_5 = &text_buffer;
+        i = draw_text(text_5, the_x, g, 0);
         text_colour = 0xb;
         LoadStringA(app_instance, 0x22e8, &text_buffer, 0xff);
-        _f.format = &text_buffer;
-        sprintf(_f.text_6, _f.format, param_3);
-        draw_text(_f.text_6, _f.x, _f.y, 0);
+        format_a = &text_buffer;
+        sprintf(the_text, format_a, param_3);
+        draw_text(the_text, i, g, 0);
     }
     else {
-        _f.y = _f.y + 0x10;
+        g = g + 0x10;
         LoadStringA(app_instance, 0x22e6, &text_buffer, 0xff);
-        _f.text_2 = &text_buffer;
-        _f.x = draw_text(_f.text_2, _f.x_2, _f.y, 0);
+        text_7 = &text_buffer;
+        i = draw_text(text_7, the_x, g, 0);
         text_colour = 0xb;
         LoadStringA(app_instance, 0x22e9, &text_buffer, 0xff);
-        _f.text = &text_buffer;
-        draw_text(_f.text, _f.x, _f.y, 0);
+        text_8 = &text_buffer;
+        draw_text(text_8, i, g, 0);
     }
 }

@@ -38,21 +38,19 @@ int sprintf();
 
 void facilities_page_action(void)
 {
-    struct frame {
-        int c_f8;
-        int c_f4;
-        int c_f0;
-        int c_ec;
-        int c_e8;
-        int c_e4;
-        int c_e0;
-        int c_dc;
-        int c_d8;
-        int c_d4;
-        int control_value;
-        int facility;
-        char text [200];
-    } f;
+    int this_c_f8;
+    int c_f4_3;
+    int c_f0_4;
+    int the_c_ec;
+    int c_e8_3;
+    int c_e4_4;
+    int c_e0_4;
+    int c_dc_2;
+    int c_d8_2;
+    int the_c_d4;
+    int control_value_7;
+    int the_facility;
+    char this_text[200];
 
     switch(active_control) {
     case 0:
@@ -69,60 +67,60 @@ void facilities_page_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            f.control_value = panel_controls[panel_control].value;
+            control_value_7 = panel_controls[panel_control].value;
         }
         else {
-            f.control_value = page_controls[active_control].value;
+            control_value_7 = page_controls[active_control].value;
         }
-        if (f.control_value >= 100) {
+        if (control_value_7 >= 100) {
             icon_bar_action();
         }
         else {
             if (ui_mode == '\n') {
-                f.facility = panel_controls[panel_control].value;
+                the_facility = panel_controls[panel_control].value;
             }
             else {
-                f.facility = page_controls[active_control].value;
+                the_facility = page_controls[active_control].value;
             }
-            if (teams[player_team].facility_state[f.facility] == 0) {
-                if (*(unsigned int *)(&DAT_00717680 + f.facility * 4) >
+            if (teams[player_team].facility_state[the_facility] == 0) {
+                if (*(unsigned int *)(&DAT_00717680 + the_facility * 4) >
                     teams[player_team].cash) {
                     LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
-                    f.c_d4 = (int)&title_buffer;
+                    the_c_d4 = (int)&title_buffer;
                     LoadStringA(app_instance, 0x2419, &text_buffer, 0xff);
-                    f.c_d8 = (int)&text_buffer;
-                    show_message(main_window, f.c_d8, f.c_d4, 0);
+                    c_d8_2 = (int)&text_buffer;
+                    show_message(main_window, c_d8_2, the_c_d4, 0);
                 }
                 else {
-                    LoadStringA(app_instance, f.facility + 0x1cca, &title_buffer, 0xff);
-                    f.c_dc = (int)&title_buffer;
+                    LoadStringA(app_instance, the_facility + 0x1cca, &title_buffer, 0xff);
+                    c_dc_2 = (int)&title_buffer;
                     LoadStringA(app_instance, 0x1cd5, &text_buffer, 0xff);
-                    f.c_e0 = (int)&text_buffer;
-                    sprintf(f.text, f.c_e0, f.c_dc, money_text(*(unsigned int *)(&DAT_00717680 + f.facility * 4)), &title_buffer);
+                    c_e0_4 = (int)&text_buffer;
+                    sprintf(this_text, c_e0_4, c_dc_2, money_text(*(unsigned int *)(&DAT_00717680 + the_facility * 4)), &title_buffer);
                     LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
-                    f.c_e4 = (int)&text_buffer;
-                    if (show_message(main_window, f.text, f.c_e4, 4) == 6) {
-                        book_payment((int)player_team, 0x1b, *(unsigned int *)(&DAT_00717680 + f.facility * 4));
+                    c_e4_4 = (int)&text_buffer;
+                    if (show_message(main_window, this_text, c_e4_4, 4) == 6) {
+                        book_payment((int)player_team, 0x1b, *(unsigned int *)(&DAT_00717680 + the_facility * 4));
                         if (teams[player_team].cash != 0) {
-                            teams[player_team].facility_state[f.facility] = 1;
-                            teams[player_team].facility_races_left[f.facility] = 0x10;
+                            teams[player_team].facility_state[the_facility] = 1;
+                            teams[player_team].facility_races_left[the_facility] = 0x10;
                             disable_control(active_control);
                         }
                         show_page(0);
                     }
                 }
             }
-            else if (teams[player_team].facility_state[f.facility] == 2) {
-                LoadStringA(app_instance, f.facility + 0x1cca, &title_buffer, 0xff);
-                f.c_e8 = (int)&title_buffer;
+            else if (teams[player_team].facility_state[the_facility] == 2) {
+                LoadStringA(app_instance, the_facility + 0x1cca, &title_buffer, 0xff);
+                c_e8_3 = (int)&title_buffer;
                 LoadStringA(app_instance, 0x1cdb, &text_buffer, 0xff);
-                f.c_ec = (int)&text_buffer;
-                sprintf(f.text, f.c_ec, f.c_e8, money_text(*(unsigned int *)(&DAT_00717698 + f.facility * 4)));
+                the_c_ec = (int)&text_buffer;
+                sprintf(this_text, the_c_ec, c_e8_3, money_text(*(unsigned int *)(&DAT_00717698 + the_facility * 4)));
                 LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
-                f.c_f0 = (int)&text_buffer;
-                if (show_message(main_window, f.text, f.c_f0, 4) == 6) {
-                    book_payment((int)player_team, 0x1c, *(unsigned int *)(&DAT_00717698 + f.facility * 4));
-                    teams[player_team].facility_state[f.facility] = 0;
+                c_f0_4 = (int)&text_buffer;
+                if (show_message(main_window, this_text, c_f0_4, 4) == 6) {
+                    book_payment((int)player_team, 0x1c, *(unsigned int *)(&DAT_00717698 + the_facility * 4));
+                    teams[player_team].facility_state[the_facility] = 0;
                     set_controls_on(active_control, active_control, 0, 0);
                     enable_control(active_control, 0);
                     show_page(0);
@@ -130,10 +128,10 @@ void facilities_page_action(void)
             }
             else {
                 LoadStringA(app_instance, 0x1cd4, &title_buffer, 0xff);
-                f.c_f4 = (int)&title_buffer;
+                c_f4_3 = (int)&title_buffer;
                 LoadStringA(app_instance, 0x2415, &text_buffer, 0xff);
-                f.c_f8 = (int)&text_buffer;
-                show_message(main_window, f.c_f8, f.c_f4, 0);
+                this_c_f8 = (int)&text_buffer;
+                show_message(main_window, this_c_f8, c_f4_3, 0);
             }
         }
         break;

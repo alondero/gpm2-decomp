@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_004ab610(void)
+int count_human_teams(void)
 {
     int the_team;
     int the_result;

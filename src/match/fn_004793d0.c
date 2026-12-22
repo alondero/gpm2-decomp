@@ -4,21 +4,19 @@
 extern unsigned int network_mode;
 int show_sponsor_zones_page(int param_1);
 int FUN_00502670();
-int FUN_00506b90(unsigned int a, unsigned int flags, unsigned int *param_3, int param_4);
+int start_network_transfer(unsigned int target, unsigned int flags, unsigned int *header, int mode);
 int FUN_00509ed0(void);
 
 void FUN_004793d0(void)
 {
-    struct {
-        unsigned char text[16];
-        unsigned int val;
-        unsigned int pad;
-    } frame;
+    unsigned int val_8;
+    unsigned int unused_1;
+    unsigned char the_text[16];
 
     if (network_mode != 0) {
         FUN_00509ed0();
-        frame.val = 0x4d;
-        FUN_00506b90(0xfe, 0, frame.text, FUN_00502670);
+        val_8 = 0x4d;
+        start_network_transfer(0xfe, 0, the_text, FUN_00502670);
         goto prompt_done;
     }
     else {

@@ -31,83 +31,81 @@ int sprintf();
 
 void FUN_004cc8c0(int team, int other_team)
 {
-    struct {
-        int caption_string;
-        int format_string;
-        int name_string;
-        int row;
-        int count;
-        int values[6];
-        unsigned char *record;
-        int compound;
-        int session;
-        int durability;
-        int *out;
-        char text[200];
-        int slot;
-    } f;
+    int the_caption_string;
+    int the_format_string;
+    int this_name_string;
+    int row_2;
+    int count_7;
+    int the_values[6];
+    unsigned char *record_8;
+    int compound_9;
+    int session_n;
+    int durability_2;
+    int *out_2;
+    char text_9[200];
+    int slot_9;
 
-    for (f.row = team; f.row <= other_team; f.row = f.row + 1) {
-        f.count = 0;
-        f.out = f.values;
-        if (teams[f.row].control != 2) {
-            for (f.session = 0; f.session < 3; f.session = f.session + 1) {
-                if ((find_driver(f.row, f.session) == 0) &&
-                    ((teams[f.row].control == 0 || (f.session < 2)))) {
-                    f.slot = 0;
-                    while (((drivers[f.slot].retired != 0 ||
-                        (drivers[f.slot].team != 14)) && (f.slot < 0x4e))) {
-                        f.slot = f.slot + 1;
+    for (row_2 = team; row_2 <= other_team; row_2 = row_2 + 1) {
+        count_7 = 0;
+        out_2 = the_values;
+        if (teams[row_2].control != 2) {
+            for (session_n = 0; session_n < 3; session_n = session_n + 1) {
+                if ((find_driver(row_2, session_n) == 0) &&
+                    ((teams[row_2].control == 0 || (session_n < 2)))) {
+                    slot_9 = 0;
+                    while (((drivers[slot_9].retired != 0 ||
+                        (drivers[slot_9].team != 14)) && (slot_9 < 0x4e))) {
+                        slot_9 = slot_9 + 1;
                     }
-                    if (f.slot >= 0x4e) {
-                        f.slot = (int)(char)FUN_00427580(0xffffffff, f.slot);
-                    }
-                    else {
-                        f.record = &drivers[f.slot];
-                    }
-                    f.durability = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)races_in_season - (int)race_index);
-                    if (teams[f.row].control == 1) {
-                        f.durability = 1;
+                    if (slot_9 >= 0x4e) {
+                        slot_9 = (int)(char)FUN_00427580(0xffffffff, slot_9);
                     }
                     else {
-                        if (driver_has_next_contract(f.slot) != 0) {
-                            f.compound = (int)next_contract(f.row, f.session);
-                            if (*(short *)(f.compound + 0x32) > 0) {
-                                f.durability = (int)*(short *)(f.compound + 0x32);
+                        record_8 = &drivers[slot_9];
+                    }
+                    durability_2 = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)races_in_season - (int)race_index);
+                    if (teams[row_2].control == 1) {
+                        durability_2 = 1;
+                    }
+                    else {
+                        if (driver_has_next_contract(slot_9) != 0) {
+                            compound_9 = (int)next_contract(row_2, session_n);
+                            if (*(short *)(compound_9 + 0x32) > 0) {
+                                durability_2 = (int)*(short *)(compound_9 + 0x32);
                             }
                             else {
-                                f.durability = 1;
+                                durability_2 = 1;
                             }
                         }
                     }
-                    f.record[1] = (unsigned char)f.row;
-                    f.record[2] = (unsigned char)f.session;
-                    f.record[9] = (unsigned char)f.durability;
-                    f.record[8] = f.record[9];
-                    if (teams[f.row].control == 1) {
-                        LoadStringA(app_instance, f.session + 0x134, &title_buffer, 0xff);
-                        f.name_string = (int)&title_buffer;
+                    record_8[1] = (unsigned char)row_2;
+                    record_8[2] = (unsigned char)session_n;
+                    record_8[9] = (unsigned char)durability_2;
+                    record_8[8] = record_8[9];
+                    if (teams[row_2].control == 1) {
+                        LoadStringA(app_instance, session_n + 0x134, &title_buffer, 0xff);
+                        this_name_string = (int)&title_buffer;
                         LoadStringA(app_instance, 0x23a0, &text_buffer, 0xff);
-                        f.format_string = (int)&text_buffer;
-                        sprintf(f.text, f.format_string, f.name_string, driver_name(f.slot));
+                        the_format_string = (int)&text_buffer;
+                        sprintf(text_9, the_format_string, this_name_string, driver_name(slot_9));
                         if (network_mode != 0) goto message_done;
                     message_body:
                         LoadStringA(app_instance, 0x2201, &text_buffer, 0xff);
-                        f.caption_string = (int)&text_buffer;
-                        show_message_box(main_window, f.text, f.caption_string, 0);
+                        the_caption_string = (int)&text_buffer;
+                        show_message_box(main_window, text_9, the_caption_string, 0);
                     message_done:
                         ;
-                        *f.out = f.session;
-                        f.out = f.out + 1;
-                        *f.out = f.slot;
-                        f.out = f.out + 1;
-                        f.count = f.count + 1;
+                        *out_2 = session_n;
+                        out_2 = out_2 + 1;
+                        *out_2 = slot_9;
+                        out_2 = out_2 + 1;
+                        count_7 = count_7 + 1;
                     }
                 }
             }
             if ((network_mode != 0) && (network_player == 0)) {
-                if ((f.row >= 0) && (((network_players + 0) + 0) > f.row)) {
-                    send_packet(0x55, 0, f.row, 0, &f.count, 0x1c);
+                if ((row_2 >= 0) && ((network_players + 0) > row_2)) {
+                    send_packet(0x55, 0, row_2, 0, &count_7, 0x1c);
                 }
             }
         outer_bottom:

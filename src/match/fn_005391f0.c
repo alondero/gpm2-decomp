@@ -1,39 +1,38 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005391f0.
 
+#include "network.h"
+
 extern char DAT_005487d4;
 extern int DAT_005487d8;
 extern int DAT_005487dc;
 extern char network_player[];
 extern int network_players;
-extern char link_players[];
+extern char DAT_00589f00[];
 extern char DAT_00589f1c[];
-extern char DAT_00589f20[];
-extern char DAT_00589f21[];
 extern int DAT_0069c8b4;
 extern int DAT_0069c8c0;
-extern char DAT_0069c930[];
+extern char link_team_player[];
 extern char DAT_0069c94c;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
 extern char DAT_0071eb24[];
 extern char DAT_0071eb58[];
-struct block_34 { char bytes[34]; };
-extern int FUN_0044cea0();
-extern int FUN_0044cfd0();
-extern int FUN_0044d030();
+extern int list_link_players();
+extern int send_link_teams();
+extern int list_link_teams();
 extern int FUN_0044d190();
 extern int show_message();
-extern int FUN_005050f0();
+extern int create_chat_window();
 extern int FUN_005072d0();
 extern int show_waiting_notice();
 extern int no_action();
 extern int set_cursor();
-extern int FUN_0050ab30();
+extern int release_input();
 extern int FUN_00538260();
-extern int FUN_00538730();
-extern int FUN_005397a0();
+extern int stop_link_play();
+extern int send_link_packet();
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall PostMessageA(int, int, int, int);
@@ -48,7 +47,7 @@ void FUN_005391f0(int param_1)
         char pad_1[4];
         int local_1a8;
         char pad_2[200];
-        int local_dc;
+        int team;
         char data;
         char local_d7;
         char local_d6;
@@ -65,7 +64,7 @@ void FUN_005391f0(int param_1)
         return;
     case 9:
         set_cursor(0x7f00);
-        FUN_0050ab30();
+        release_input();
         _f.local_4 = FUN_00538260();
         if (_f.local_4 >= 0) {
             LoadStringA(app_instance, 0x3e98, (int)text_buffer, 0xff);
@@ -73,69 +72,69 @@ void FUN_005391f0(int param_1)
             sprintf((int)_f.text, _f.format, *(int *)(DAT_005487d8 + 0x30));
             show_message(main_window, (int)_f.text, "Grand Prix Manager 2", 0);
         }
-        FUN_00538730();
+        stop_link_play();
         return;
     case 4:
         _f.buffer++;
         _f.local_1a8 = *(unsigned char *)(_f.buffer);
         _f.buffer++;
-        _f.local_dc = *(unsigned char *)(_f.buffer);
+        _f.team = *(unsigned char *)(_f.buffer);
         _f.buffer++;
-        if (*(unsigned char *)(DAT_0069c930 + _f.local_dc) >= 0x64) {
-            *(char *)(DAT_0069c930 + _f.local_dc) = (char)_f.local_1a8;
-            *(char *)(DAT_0069c930 + *(unsigned char *)(DAT_00589f21 + _f.local_1a8 * 0x22)) = 0x64;
-            *(char *)(DAT_00589f21 + _f.local_1a8 * 0x22) = (char)_f.local_dc;
+        if (*(unsigned char *)(link_team_player + _f.team) >= 0x64) {
+            *(char *)(link_team_player + _f.team) = (char)_f.local_1a8;
+            *(char *)(link_team_player + link_players[_f.local_1a8].team) = 0x64;
+            link_players[_f.local_1a8].team = (char)_f.team;
         }
         else {
-            _f.local_dc = *(unsigned char *)(DAT_00589f21 + _f.local_1a8 * 0x22);
+            _f.team = link_players[_f.local_1a8].team;
         }
-        FUN_0044cfd0();
-        FUN_0044cea0();
-        FUN_0044d030(GetDlgItem(DAT_0069c8c0, 0x3f5));
+        send_link_teams();
+        list_link_players();
+        list_link_teams(GetDlgItem(DAT_0069c8c0, 0x3f5));
         return;
     case 2:
         _f.buffer++;
         network_players = *(unsigned char *)(_f.buffer);
         _f.buffer++;
-        memcpy((int)DAT_0069c930, _f.buffer, 0xe);
-        FUN_0044d030(GetDlgItem(DAT_0069c8b4, 0x3f5));
+        memcpy((int)link_team_player, _f.buffer, 0xe);
+        list_link_teams(GetDlgItem(DAT_0069c8b4, 0x3f5));
         sprintf((int)_f.text, "dplay data: num=%d", network_players);
         no_action((int)_f.text);
         return;
     case 7:
         _f.buffer++;
-        _f.local_dc = *(unsigned char *)(_f.buffer);
+        _f.team = *(unsigned char *)(_f.buffer);
         _f.buffer++;
-        if (((&*(int *)network_player)[0] + 0) > _f.local_dc) {
+        if (((&*(int *)network_player)[0] + 0) > _f.team) {
             (*(int *)network_player)--;
-            *(struct block_34 *)(link_players + *(int *)network_player * 0x22) = *(struct block_34 *)(link_players + (*(int *)network_player + 1) * 0x22);
+            link_players[*(int *)network_player] = link_players[*(int *)network_player + 1];
         }
-        memcpy((int)DAT_0069c930, _f.buffer, 0xe);
-        FUN_0044d030(GetDlgItem(DAT_0069c8b4, 0x3f5));
+        memcpy((int)link_team_player, _f.buffer, 0xe);
+        list_link_teams(GetDlgItem(DAT_0069c8b4, 0x3f5));
         return;
     case 3:
         _f.buffer++;
-        _f.local_dc = *(unsigned char *)(_f.buffer);
+        _f.team = *(unsigned char *)(_f.buffer);
         _f.buffer++;
         *(int *)network_player = *(unsigned char *)(_f.buffer);
         _f.buffer++;
         sprintf((int)_f.text, (int)DAT_0071eb24, network_players);
         no_action((int)_f.text);
-        *(char *)(DAT_00589f21 + *(int *)network_player * 0x22) = (char)_f.local_dc;
-        *(char *)(DAT_00589f20 + *(int *)network_player * 0x22) = DAT_0069c94c;
-        *(int *)(DAT_00589f1c + *(int *)network_player * 0x22) = DAT_005487dc;
-        *(char *)(link_players + *(int *)network_player * 0x22) = 0;
+        link_players[*(int *)network_player].team = (char)_f.team;
+        link_players[*(int *)network_player].difficulty = DAT_0069c94c;
+        link_players[*(int *)network_player].connection = DAT_005487dc;
+        link_players[*(int *)network_player].is_host = 0;
         sprintf((int)_f.text, "index=%d\tid=%ld", *(int *)network_player, DAT_005487dc);
         no_action((int)_f.text);
-        memcpy((int)DAT_0069c930, _f.buffer, 0xe);
+        memcpy((int)link_team_player, _f.buffer, 0xe);
         _f.buffer += 0xe;
         *(int *)DAT_00589f1c = *(int *)(_f.buffer);
-        FUN_0050ab30();
+        release_input();
         set_cursor(0x7f00);
         _f.data = 6;
         _f.local_d7 = *(char *)network_player;
         _f.local_d6 = DAT_0069c94c;
-        FUN_005397a0(0xfc, (int)&_f.data, 3);
+        send_link_packet(0xfc, (int)&_f.data, 3);
         FUN_0044d190();
         return;
     case 8:
@@ -145,21 +144,21 @@ void FUN_005391f0(int param_1)
         _f.buffer++;
         sprintf((int)_f.text, (int)DAT_0071eb58, network_players);
         no_action((int)_f.text);
-        _f.local_dc = *(unsigned char *)(_f.buffer);
+        _f.team = *(unsigned char *)(_f.buffer);
         _f.buffer++;
-        memcpy((int)link_players, _f.buffer, 0x88);
+        memcpy((int)DAT_00589f00, _f.buffer, 0x88);
         PostMessageA(DAT_0069c8b4, 0x10, 0, 0);
-        FUN_005050f0();
+        create_chat_window();
         DAT_005487d4 = 1;
-        if (_f.local_dc == 2) {
+        if (_f.team == 2) {
             show_waiting_notice();
         }
         return;
     case 6:
         _f.buffer++;
-        _f.local_dc = *(unsigned char *)(_f.buffer);
+        _f.team = *(unsigned char *)(_f.buffer);
         _f.buffer++;
-        *(char *)(DAT_00589f20 + _f.local_dc * 0x22) = *(char *)(_f.buffer);
+        link_players[_f.team].difficulty = *(char *)(_f.buffer);
         _f.buffer++;
         no_action("Diff rcv");
         return;

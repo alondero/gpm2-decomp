@@ -12,23 +12,21 @@ extern unsigned int page_choice_1;
 int FUN_004a3e10(void);
 int show_race_announcement_page(void);
 int FUN_00502670();
-int FUN_00506b90(unsigned int a, unsigned int flags, unsigned int *param_3, int param_4);
+int start_network_transfer(unsigned int target, unsigned int flags, unsigned int *header, int mode);
 int FUN_00509ed0(void);
 
 void FUN_004a3d80(void)
 {
-    struct {
-        unsigned char packet[16];
-        int timeout;
-        int unused;
-    } f;
+    int unused;
+    int the_timeout;
+    unsigned char this_packet[16];
 
     if ((network_mode != 0) && (network_player != 0) && (page_choice_1 == 0)) {
         DAT_0066d108 = (void *)FUN_004a3e10;
         DAT_0067d824 = SetTimer((HWND)0, 0, 5000, DAT_0066d108);
         FUN_00509ed0();
-        f.timeout = 0x32;
-        FUN_00506b90(0xfc, 0, f.packet, (void *)FUN_00502670);
+        the_timeout = 0x32;
+        start_network_transfer(0xfc, 0, this_packet, (void *)FUN_00502670);
     }
     else {
         show_race_announcement_page();

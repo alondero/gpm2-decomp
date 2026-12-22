@@ -6,15 +6,13 @@ int text_width(int text, unsigned int font);
 
 void draw_centred_text(unsigned int text_2, int x, unsigned int y, unsigned int font)
 {
-    struct {
-        int width;
-        unsigned int text;
-    } local;
+    int the_width;
+    unsigned int the_text;
 
-    local.text = text_2;
-    local.width = 0;
-    local.width = text_width(text_2, font);
-    x = x - (local.width >> 1);
+    the_text = text_2;
+    the_width = 0;
+    the_width = text_width(text_2, font);
+    x = x - (the_width >> 1);
     draw_text(text_2, x, y, font);
     return;
 }

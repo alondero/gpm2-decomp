@@ -1,14 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6d80.
 
+#include "popup.h"
+
 extern unsigned int network_player;
-extern unsigned int DAT_005c9490;
-extern unsigned char DAT_005c94a0;
-extern unsigned char DAT_005c94a4;
-extern unsigned char DAT_005c94a8;
+extern unsigned int tag_player_it;
 int show_page(unsigned int flags);
 int FUN_004d6240(void);
-int FUN_004d6b20(int param_1);
+int tag_player_touches(int player);
 int rand();
 
 void FUN_004d6d80(void)
@@ -16,16 +15,16 @@ void FUN_004d6d80(void)
     int count;
 
     if (network_player == 0) {
-        count = FUN_004d6b20(DAT_005c9490);
+        count = tag_player_touches(tag_player_it);
         if (count >= 1) {
             if (count <= 4) {
                 count = count - 1;
                 do {
-                    *(int *)(&DAT_005c94a0 + DAT_005c9490 * 0xc) = ((rand() * 0x4b) / 0x7fff) * 8 + 0x14;
-                    *(int *)(&DAT_005c94a4 + DAT_005c9490 * 0xc) = ((rand() * 0x34) / 0x7fff) * 8 + 10;
-                    *(int *)(&DAT_005c94a8 + DAT_005c9490 * 0xc) = 100;
-                } while (FUN_004d6b20(DAT_005c9490) != 0);
-                DAT_005c9490 = count;
+                    tag_players[tag_player_it].x = ((rand() * 0x4b) / 0x7fff) * 8 + 0x14;
+                    tag_players[tag_player_it].y = ((rand() * 0x34) / 0x7fff) * 8 + 10;
+                    tag_players[tag_player_it].ticks = 100;
+                } while (tag_player_touches(tag_player_it) != 0);
+                tag_player_it = count;
                 FUN_004d6240();
                 show_page(0);
             }

@@ -21,38 +21,34 @@ int sprintf();
 
 void draw_best_team_vote_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int format;
-        int format_2;
-        int format_3;
-        unsigned char text [12];
-        unsigned int local_120;
-        char text_2 [280];
-    } _f;
-#pragma pack(pop)
+    unsigned int local_120;
+    char text_9[280];
+    int this_format;
+    int format_2;
+    int format;
+    unsigned char this_text[12];
 
-    _f.local_120 = 0;
+    local_120 = 0;
     draw_page_background(0x5a);
     text_colour = 10;
     LoadStringA(app_instance, 0x241b, &text_buffer, 0xff);
-    _f.format_3 = (int)&text_buffer;
-    sprintf(_f.text_2, _f.format_3,
+    format = (int)&text_buffer;
+    sprintf(text_9, format,
         &team_names + (unsigned int)teams[player_team].name * 0x14, (int)current_year
         );
-    draw_centred_text(_f.text_2, 0x140, 0x191, 8);
+    draw_centred_text(text_9, 0x140, 0x191, 8);
     if (FUN_004108b0((int)player_team) >= 9) {
         LoadStringA(app_instance, 0x241d, &text_buffer, 0xff);
-        _f.format_2 = (int)&text_buffer;
-        sprintf(_f.text_2, _f.format_2,
+        this_format = (int)&text_buffer;
+        sprintf(text_9, this_format,
             &team_names + (unsigned int)teams[player_team].name * 0x14);
     }
     else {
         LoadStringA(app_instance, 0x241c, &text_buffer, 0xff);
-        _f.format = (int)&text_buffer;
-        sprintf(_f.text_2, _f.format,
+        format_2 = (int)&text_buffer;
+        sprintf(text_9, format_2,
             &team_names + (unsigned int)teams[player_team].name * 0x14,
-            FUN_0040f7c0(10 - FUN_004108b0((int)player_team), _f.text));
+            FUN_0040f7c0(10 - FUN_004108b0((int)player_team), this_text));
     }
-    draw_centred_text(_f.text_2, 0x140, 0x1b2, 8);
+    draw_centred_text(text_9, 0x140, 0x1b2, 8);
 }

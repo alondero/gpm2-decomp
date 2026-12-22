@@ -7,23 +7,21 @@ void FUN_0052b4d0();
 
 void FUN_0052b420(int step)
 {
-    struct {
-        int result;
-        int value;
-        int i;
-    } s;
+    int this_result;
+    int the_value;
+    int i;
 
-    s.value = page_choice_1;
-    for (s.i = 0; s.i < 0x1a; s.i++) {
-        s.value += step;
-        if (s.value < 0) {
-            s.value = 0x26;
-        } else if (s.value >= 0x27) {
-            s.value = 0;
+    the_value = page_choice_1;
+    for (i = 0; i < 0x1a; i++) {
+        the_value += step;
+        if (the_value < 0) {
+            the_value = 0x26;
+        } else if (the_value >= 0x27) {
+            the_value = 0;
         }
-        s.result = ((signed char *)&DAT_0069f621[(s.value / 3) * 926])[s.value % 3];
-        if (s.result >= 0) {
-            FUN_0052b4d0(s.result);
+        this_result = ((signed char *)&DAT_0069f621[(the_value / 3) * 926])[the_value % 3];
+        if (this_result >= 0) {
+            FUN_0052b4d0(this_result);
             break;
         }
     }

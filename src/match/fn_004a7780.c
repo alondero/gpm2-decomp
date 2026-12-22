@@ -6,17 +6,17 @@
 extern int DAT_00638ba8;
 extern int DAT_0066e538;
 extern int DAT_0066e53c;
-extern int DAT_0067d820;
-int FUN_004a3cf0();
+extern int track_picture;
+int free_track_pictures();
 int free_race_cars();
 int calloc();
 
 void FUN_004a7780()
 {
     free_race_cars();
-    FUN_004a3cf0();
+    free_track_pictures();
     DAT_00638ba8 = calloc(0x27, 0x606);
     DAT_0066e53c = (int)&cars[0];
-    DAT_0067d820 = calloc(1, 0x47b80);
-    DAT_0066e538 = DAT_0067d820;
+    track_picture = calloc(1, 0x47b80);
+    DAT_0066e538 = track_picture;
 }

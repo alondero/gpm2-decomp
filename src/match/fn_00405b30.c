@@ -21,7 +21,7 @@ extern unsigned int _DAT_006e8b00;
 int FUN_00407980(void);
 int FUN_00408280(unsigned int flags);
 int upper_case(unsigned char *text);
-int FUN_00451550(void);
+int hide_control_label(void);
 int activate_window(int window);
 int strcpy();
 
@@ -30,7 +30,7 @@ void open_panel(char *title, unsigned int width, unsigned int height, int place,
     if (current_window != 0) {
         activate_window(0);
     }
-    FUN_00451550();
+    hide_control_label();
     _DAT_006e8b00 = (unsigned int)(unsigned char)team_bar_shown;
     panel_control_count = 0;
     panel_flags = 0;

@@ -18,36 +18,32 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void draw_team_logo_panel(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int picture;
-        int i;
-        int j;
-        int logo;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int this_logo;
+    int h;
+    int the_text;
+    int the_picture;
+    int i;
+    int local_12;
 
-    _f.j = 0;
-    _f.i = 0;
-    _f.picture = -1;
-    _f.local_8 = panel_x + 0x19;
-    _f.local_4 = panel_y + 0x37;
+    h = 0;
+    i = 0;
+    the_picture = -1;
+    local_8 = panel_x + 0x19;
+    local_12 = panel_y + 0x37;
     draw_panel_title(0);
     frame_controls(2, 6, 1);
     LoadStringA(app_instance, 0x118b, (int)text_buffer, 0xff);
-    _f.text = (int)text_buffer;
-    draw_panel_text(_f.text, 0x14, 0x23, 0, 0xdc);
-    for (; _f.i < 5; _f.i++) {
-        for (_f.j = 0; _f.j < 8; _f.j++) {
-            _f.picture++;
-            draw_picture(_f.picture, _f.j * 0x26 + _f.local_8, _f.i * 0x26 + _f.local_4, 0x20, 0x20, graphics_buffer);
+    the_text = (int)text_buffer;
+    draw_panel_text(the_text, 0x14, 0x23, 0, 0xdc);
+    for (; i < 5; i++) {
+        for (h = 0; h < 8; h++) {
+            the_picture++;
+            draw_picture(the_picture, h * 0x26 + local_8, i * 0x26 + local_12, 0x20, 0x20, graphics_buffer);
         }
     }
-    _f.logo = teams[page_choice_1].logo;
-    _f.j = _f.logo % 8 * 0x26 + _f.local_8;
-    _f.i = _f.logo / 8 * 0x26 + _f.local_4;
-    FUN_0043dc10(_f.j - 2, _f.i - 2, 0x24, 0x24, 0xb);
+    this_logo = teams[page_choice_1].logo;
+    h = this_logo % 8 * 0x26 + local_8;
+    i = this_logo / 8 * 0x26 + local_12;
+    FUN_0043dc10(h - 2, i - 2, 0x24, 0x24, 0xb);
 }

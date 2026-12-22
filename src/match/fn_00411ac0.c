@@ -10,13 +10,13 @@ extern unsigned int main_window;
 extern unsigned int DAT_0071b944;
 int FUN_004103e0(void);
 int FUN_004118c0(int param_1);
-int FUN_004b3f60(void);
+int play_silence(void);
 int FUN_0050a830(void);
 
 void FUN_00411ac0(void)
 {
     if (FUN_004103e0() == 1) {
-        FUN_004b3f60();
+        play_silence();
         if ((DAT_0071b944 == 0) && (network_mode == 1)) {
             DestroyWindow(main_window);
         }

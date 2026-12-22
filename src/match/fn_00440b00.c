@@ -30,23 +30,19 @@ extern int strcpy();
 
 void customise_engine_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int person;
-        int local_c;
-        int local_8;
-        int ability;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int ability_2;
+    int local_1;
+    int person_2;
 
-    _f.local_c = 0x14;
+    local_1 = 0x14;
     if (page_choice_2 == 5) {
-        _f.local_8 = 0x22;
+        local_8 = 0x22;
     }
     else {
-        _f.local_8 = 0x10;
+        local_8 = 0x10;
     }
-    page_choice_3 = (mouse_y - 0x4e) / _f.local_c;
+    page_choice_3 = (mouse_y - 0x4e) / local_1;
     switch (panel_control) {
     case -1:
         if (page_choice_2 == 5) {
@@ -75,61 +71,61 @@ void customise_engine_panel_action(void)
         }
     default:
         if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 1 || (ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 2) {
-            _f.person = (panel_control - _f.local_8) / 2;
+            person_2 = (panel_control - local_8) / 2;
             switch (page_choice_2) {
             case 1:
-                _f.ability = (int)(&designers[_f.person].ability);
+                ability_2 = (int)(&designers[person_2].ability);
                 break;
             case 2:
-                _f.ability = (int)(&engineers[_f.person].ability);
+                ability_2 = (int)(&engineers[person_2].ability);
                 break;
             case 3:
-                _f.ability = (int)(&mechanics[_f.person].ability);
+                ability_2 = (int)(&mechanics[person_2].ability);
                 break;
             case 4:
-                _f.ability = (int)(&commercial_managers[_f.person].ability);
+                ability_2 = (int)(&commercial_managers[person_2].ability);
                 break;
             case 5:
-                _f.ability = (int)(&engines[_f.person].quality);
+                ability_2 = (int)(&engines[person_2].quality);
                 break;
             }
-            if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 1 && *(unsigned char *)(_f.ability) > 0) {
-                (*(char *)(_f.ability))--;
+            if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 1 && *(unsigned char *)(ability_2) > 0) {
+                (*(char *)(ability_2))--;
             }
             else {
-                if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 2 && *(unsigned char *)(_f.ability) < 9) {
-                    (*(char *)(_f.ability))++;
+                if ((ui_mode == 0xa ? panel_controls[panel_control].value : page_controls[active_control].value) == 2 && *(unsigned char *)(ability_2) < 9) {
+                    (*(char *)(ability_2))++;
                 }
             }
-            _f.person <<= 1;
-            _f.person += _f.local_8;
-            shade_area(panel_controls[_f.person].left + 0x14, panel_controls[_f.person].top, 0x50, 0x14, 0x400);
-            FUN_00440850((_f.person - _f.local_8) / 2, 1);
+            person_2 <<= 1;
+            person_2 += local_8;
+            shade_area(panel_controls[person_2].left + 0x14, panel_controls[person_2].top, 0x50, 0x14, 0x400);
+            FUN_00440850((person_2 - local_8) / 2, 1);
         }
         else {
             if (page_choice_2 == 5) {
-                _f.person = panel_control - 2 >> 1;
-                panel_control = _f.person * 2 + 2;
+                person_2 = panel_control - 2 >> 1;
+                panel_control = person_2 * 2 + 2;
             }
             else {
-                _f.person = panel_control - 3;
+                person_2 = panel_control - 3;
             }
             switch (page_choice_2) {
             case 1:
-                strcpy((int)(designer_names + (char)designers[_f.person].id * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(designer_names + (char)designers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
                 break;
             case 2:
-                strcpy((int)(engineer_names + (char)engineers[_f.person].id * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(engineer_names + (char)engineers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
                 break;
             case 3:
-                strcpy((int)(mechanic_names + (char)mechanics[_f.person].id * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(mechanic_names + (char)mechanics[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
                 break;
             case 4:
-                strcpy((int)(commercial_manager_names + (char)commercial_managers[_f.person].id * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(commercial_manager_names + (char)commercial_managers[person_2].id * 0x14), (int)(panel_text + panel_control * 0x32));
                 break;
             case 5:
-                strcpy((int)(engine_names + engines[_f.person].name * 0x14), (int)(panel_text + panel_control * 0x32));
-                strcpy((int)(manufacturer_names + engines[_f.person].manufacturer * 0x14), (int)(panel_text + (panel_control + 1) * 0x32));
+                strcpy((int)(engine_names + engines[person_2].name * 0x14), (int)(panel_text + panel_control * 0x32));
+                strcpy((int)(manufacturer_names + engines[person_2].manufacturer * 0x14), (int)(panel_text + (panel_control + 1) * 0x32));
                 break;
             }
         }

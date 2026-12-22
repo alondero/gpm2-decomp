@@ -6,7 +6,7 @@
 extern int unused_0;
 extern int DAT_00548778;
 extern char DAT_005487c0[];
-extern int DAT_0054e6c0;
+extern int link_choice;
 extern int DAT_0054e7f2;
 extern int DAT_0054e7f6;
 extern int DAT_006973dc;
@@ -29,11 +29,11 @@ extern int FUN_0044c8e0();
 extern int show_message();
 extern int FUN_004fce80();
 extern int set_cursor();
-extern int FUN_0050ab10();
-extern int FUN_0050ab30();
+extern int hold_input();
+extern int release_input();
 extern int FUN_00538320();
 extern int FUN_005386a0();
-extern int FUN_00538730();
+extern int stop_link_play();
 extern int FUN_005387b0();
 __declspec(dllimport) int __stdcall GetComputerNameA(int, int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -76,7 +76,7 @@ void link_play_panel_action(void)
             if (panel_control != 0 && *(int *)(DAT_0069c8d0 + page_choice_1 * 4) != 0) {
                 *(struct block_16 *)DAT_005487c0 = *(struct block_16 *)(*(int *)(DAT_0069c8d0 + page_choice_1 * 4));
                 DAT_00548778 = (int)DAT_005487c0;
-                DAT_0054e6c0 = page_choice_1;
+                link_choice = page_choice_1;
                 if (_strnicmp((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "Modem", 3) == 0) {
                     DAT_0054e7f2 = 0;
                 }
@@ -109,7 +109,7 @@ void link_play_panel_action(void)
         case 1:
             p = 0;
             set_cursor(0x7f02);
-            FUN_0050ab10();
+            hold_input();
             if (FUN_005386a0() != 0) {
                 local_d8_h = FUN_00538320();
                 local_d8_h -= 0x12;
@@ -123,14 +123,14 @@ void link_play_panel_action(void)
                     p = 1;
                 }
                 else {
-                    FUN_00538730();
-                    FUN_0050ab30();
+                    stop_link_play();
+                    release_input();
                     set_cursor(0x7f00);
                 }
             }
             else {
-                FUN_0050ab30();
-                FUN_00538730();
+                release_input();
+                stop_link_play();
                 close_panel(4);
                 show_career_options_page();
             }
@@ -166,7 +166,7 @@ void link_play_panel_action(void)
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
                 the_text = (int)text_buffer;
                 show_message(main_window, the_text, "Grand Prix Manager 2", 0);
-                FUN_00538730();
+                stop_link_play();
             }
             return;
         default:

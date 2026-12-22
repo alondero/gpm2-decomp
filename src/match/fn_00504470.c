@@ -9,20 +9,16 @@
 #undef memcpy
 #undef sprintf
 #undef strcmp
+#include "network.h"
 #include "team.h"
 
 extern unsigned char DAT_005498d8;
 extern unsigned char DAT_0054cb58;
-extern unsigned char DAT_0054ccb0;
-extern unsigned char DAT_0054ccc4;
 extern unsigned char DAT_0054ccf2;
-extern unsigned char DAT_0054ccf4;
-extern unsigned int DAT_0054e6c0;
+extern unsigned int link_choice;
 extern unsigned int network_player;
 extern unsigned int network_players;
 extern unsigned int network_mode;
-extern unsigned char link_players;
-extern unsigned char DAT_00589f02;
 extern unsigned int DAT_00589fa8;
 extern unsigned char DAT_00589fd8;
 extern unsigned char DAT_0069c94c;
@@ -65,7 +61,7 @@ void FUN_00504470(int param_1)
 
     f.j = 0;
     network_mode = 2;
-    DAT_0054e6c0 = 2;
+    link_choice = 2;
     if (DAT_0071c8c4 != 0) {
         DAT_0054cb58 = 0;
         DAT_005498d8 = DAT_0054cb58;
@@ -83,7 +79,7 @@ void FUN_00504470(int param_1)
         player_scan_test:
             if (f.team < 0xd) {
                 if (strcmp(&team_names + (unsigned int)teams[f.team].name * 0x14,
-                    &DAT_0054ccb0 + f.j * 0x46 + 0x18) == 0) {
+                    link_machines[f.j].team_name) == 0) {
                 }
                 else {
                     goto player_scan_increment;
@@ -91,8 +87,8 @@ void FUN_00504470(int param_1)
             }
         player_scan_done:
             ;
-            *(short *)(&DAT_00589f02 + f.j * 0x22) = (short)f.j;
-            (&link_players)[f.j * 0x22] = 0;
+            link_players[f.j].number = (short)f.j;
+            link_players[f.j].is_host = 0;
             teams[f.team].control = 1;
             if (f.j == 0) {
                 teams[f.team].difficulty = DAT_0069c94c;
@@ -103,15 +99,15 @@ void FUN_00504470(int param_1)
             FUN_00444910();
         }
         for (f.i = 1; f.i < 4; f.i = f.i + 1) {
-            if (*(int *)((int)&DAT_0054ccc4 + f.i * 0x46) != 0) {
-                teams[*(short *)(&DAT_0054ccf4 + f.i * 0x46)].difficulty =
+            if (link_machines[f.i].conversation != 0) {
+                teams[link_machines[f.i].team].difficulty =
                     (&DAT_0054ccf2)[f.i * 0x46];
             }
         }
         teams[13].control = 2;
         teams[12].control = 2;
         teams[11].control = 2;
-        link_players = 1;
+        link_players[0].is_host = 1;
         f.j = 1;
         goto send_test;
     send_increment:

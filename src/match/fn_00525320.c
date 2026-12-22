@@ -1,16 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00525320.
 
+#include "course.h"
 #include "control.h"
 
 extern int DAT_0054dfc8;
 extern char DAT_006811a0[];
-extern char DAT_006811a6[];
-extern char DAT_006811aa[];
 extern int DAT_0054dfac;
-extern char DAT_006811ac[];
 extern int DAT_0068ec62;
-extern char DAT_0068ec6e[];
 extern char page_text[];
 extern char ui_mode;
 extern int panel_control;
@@ -20,8 +17,8 @@ extern char DAT_0071c498[];
 extern int save_file();
 extern int next_page_text_field();
 extern int open_race_page();
-extern int FUN_005242b0();
-extern int FUN_005244d0();
+extern int course_from_picture();
+extern int pit_course_from_picture();
 extern int FUN_00524cf0();
 extern int FUN_00525030();
 extern int FUN_005250c0();
@@ -60,12 +57,12 @@ void FUN_00525320(void)
             open_race_page();
             return;
         case 2:
-            entered_9 = *(short *)(DAT_006811aa + DAT_0054dfc8 * 0xe);
-            local_74_a = entered_9 - *(short *)(DAT_006811aa + DAT_0054dfac * 0xe);
+            entered_9 = course.points[DAT_0054dfc8].speed;
+            local_74_a = entered_9 - course.points[DAT_0054dfac].speed;
             local_c_g = DAT_0054dfc8 + 1;
             local_4_l = local_c_g;
             if (local_74_a >= 0 || entered_9 >= 0x35b60) {
-                while (*(short *)(DAT_006811aa + local_c_g * 0xe) >= entered_9 && local_4_l != local_c_g) {
+                while (course.points[local_c_g].speed >= entered_9 && local_4_l != local_c_g) {
                     local_c_g++;
                     if (*(short *)DAT_006811a0 <= local_c_g) {
                         local_c_g = 0;
@@ -73,7 +70,7 @@ void FUN_00525320(void)
                 }
             }
             else {
-                while (*(short *)(DAT_006811aa + local_c_g * 0xe) <= entered_9 && local_4_l != local_c_g) {
+                while (course.points[local_c_g].speed <= entered_9 && local_4_l != local_c_g) {
                     local_c_g++;
                     if (*(short *)DAT_006811a0 <= local_c_g) {
                         local_c_g = 0;
@@ -86,7 +83,7 @@ void FUN_00525320(void)
             FUN_00525030();
             return;
         case 3:
-            FUN_005242b0();
+            course_from_picture();
             FUN_00524cf0(1);
             FUN_005250c0(1);
             return;
@@ -108,9 +105,9 @@ void FUN_00525320(void)
             else {
                 local_c_g = DAT_0054dfc8;
             }
-            (*(short *)(DAT_006811a6 + local_c_g * 0xe))++;
-            if (*(short *)(DAT_006811a6 + local_c_g * 0xe) >= 0x10) {
-                *(short *)(DAT_006811a6 + local_c_g * 0xe) = 0;
+            (course.points[local_c_g].heading)++;
+            if (course.points[local_c_g].heading >= 0x10) {
+                course.points[local_c_g].heading = 0;
             }
             FUN_005250c0(1);
             return;
@@ -128,27 +125,27 @@ void FUN_00525320(void)
             else {
                 local_c_g = DAT_0054dfc8;
             }
-            local_8c_p = *(short *)(DAT_006811a6 + local_c_g * 0xe);
-            (*(short *)(DAT_006811a6 + local_c_g * 0xe))--;
+            local_8c_p = course.points[local_c_g].heading;
+            (course.points[local_c_g].heading)--;
             if (local_8c_p == 0) {
-                *(short *)(DAT_006811a6 + local_c_g * 0xe) = 0xf;
+                course.points[local_c_g].heading = 0xf;
             }
             FUN_005250c0(1);
             return;
         case 7:
             entered_9 = atoi((int)(page_text + 0x32));
-            *(short *)(DAT_006811aa + DAT_0054dfac * 0xe) = entered_9;
+            course.points[DAT_0054dfac].speed = entered_9;
             return;
         case 8:
             entered_9 = atoi((int)(page_text + 0x64));
-            *(short *)(DAT_006811aa + DAT_0054dfc8 * 0xe) = entered_9;
+            course.points[DAT_0054dfc8].speed = entered_9;
             return;
         case 9:
             local_8 = DAT_0054dfc8 - DAT_0054dfac;
             local_74_a = atoi((int)(page_text + 0x64)) - atoi((int)(page_text + 0x32));
             for (p = 0; local_8 >= p; p++) {
                 entered_9 = atoi((int)(page_text + 0x32)) + local_74_a * p / local_8;
-                *(short *)(DAT_006811aa + (DAT_0054dfac + p) * 0xe) = entered_9;
+                course.points[DAT_0054dfac + p].speed = entered_9;
             }
             return;
         case 0xa:
@@ -165,15 +162,15 @@ void FUN_00525320(void)
             else {
                 local_c_g = DAT_0054dfc8;
             }
-            *(short *)(DAT_006811ac + local_c_g * 0xe) = 1 - *(short *)(DAT_006811ac + local_c_g * 0xe);
+            course.points[local_c_g].field_0a = 1 - course.points[local_c_g].field_0a;
             FUN_005250c0(1);
             return;
         case 0xc:
             for (local_c_g = 0; DAT_0068ec62 > local_c_g; local_c_g++) {
-                *(short *)(DAT_0068ec6e + local_c_g * 0xe) <<= 1;
+                course.pit_points[local_c_g].heading <<= 1;
             }
             for (local_c_g = 0; *(short *)DAT_006811a0 > local_c_g; local_c_g++) {
-                *(short *)(DAT_006811a6 + local_c_g * 0xe) <<= 1;
+                course.points[local_c_g].heading <<= 1;
             }
             return;
         case 0xe:
@@ -190,13 +187,13 @@ void FUN_00525320(void)
                 the_control_value = page_controls[active_control].value;
             }
             if (the_control_value == 0xf) {
-                entered_9 = *(short *)(DAT_006811a6 + DAT_0054dfac * 0xe);
+                entered_9 = course.points[DAT_0054dfac].heading;
             }
             else {
-                entered_9 = *(short *)(DAT_006811a6 + DAT_0054dfc8 * 0xe);
+                entered_9 = course.points[DAT_0054dfc8].heading;
             }
             for (local_c_g = DAT_0054dfac; local_c_g <= DAT_0054dfc8; local_c_g++) {
-                *(short *)(DAT_006811a6 + local_c_g * 0xe) = entered_9;
+                course.points[local_c_g].heading = entered_9;
             }
             FUN_005250c0(1);
             return;
@@ -209,18 +206,18 @@ void FUN_00525320(void)
                 this_control_value = page_controls[active_control].value;
             }
             if (this_control_value == 0x11) {
-                entered_9 = *(short *)(DAT_006811ac + DAT_0054dfac * 0xe);
+                entered_9 = course.points[DAT_0054dfac].field_0a;
             }
             else {
-                entered_9 = *(short *)(DAT_006811ac + DAT_0054dfc8 * 0xe);
+                entered_9 = course.points[DAT_0054dfc8].field_0a;
             }
             for (local_c_g = DAT_0054dfac; local_c_g <= DAT_0054dfc8; local_c_g++) {
-                *(short *)(DAT_006811ac + local_c_g * 0xe) = entered_9;
+                course.points[local_c_g].field_0a = entered_9;
             }
             FUN_005250c0(1);
             return;
         case 0x1e:
-            FUN_005244d0();
+            pit_course_from_picture();
             return;
         }
     }

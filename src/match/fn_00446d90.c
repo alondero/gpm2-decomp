@@ -16,23 +16,21 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void FUN_00446d90(int redraw)
 {
-    struct {
-        int text;
-        int i;
-        int y;
-        int x;
-    } s;
+    int i;
+    int j;
+    int text_4;
+    int k;
 
-    s.x = panel_x + 0xbe;
-    s.y = panel_y + 0x37;
-    draw_box(s.x, s.y, 0x10d, 0xaa, 0);
+    i = panel_x + 0xbe;
+    j = panel_y + 0x37;
+    draw_box(i, j, 0x10d, 0xaa, 0);
     text_colour = 0xdc;
-    for (s.i = 0; s.i < 7; s.i = s.i + 1) {
-        LoadStringA(app_instance, page_choice_1 * 7 + s.i + 7, &text_buffer, 0xff);
-        s.text = (int)&text_buffer;
-        draw_text(s.text, s.x + 5, s.i * 0x10 + s.y + 3, 0);
+    for (k = 0; k < 7; k = k + 1) {
+        LoadStringA(app_instance, page_choice_1 * 7 + k + 7, &text_buffer, 0xff);
+        text_4 = (int)&text_buffer;
+        draw_text(text_4, i + 5, k * 0x10 + j + 3, 0);
     }
     if (redraw != 0) {
-        show_area(s.x, s.y, 0x10d, 0xaa);
+        show_area(i, j, 0x10d, 0xaa);
     }
 }

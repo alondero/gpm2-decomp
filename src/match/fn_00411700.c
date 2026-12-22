@@ -13,7 +13,7 @@ int FUN_004117b0();
 int FUN_004119f0();
 int stop_race_clock();
 int set_cursor();
-int FUN_0050ab10();
+int hold_input();
 
 void FUN_00411700(void)
 {
@@ -22,7 +22,7 @@ void FUN_00411700(void)
     }
     if (network_mode != 0) {
         set_cursor(0x7f02);
-        FUN_0050ab10();
+        hold_input();
         FUN_004119f0();
         DAT_007153f4 = (int)FUN_00411780;
         DAT_007153f8 = (int)SetTimer((HWND)0, 0, 0x7d0, (TIMERPROC)DAT_007153f4);

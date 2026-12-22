@@ -13,7 +13,7 @@ extern unsigned int panel_width;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, int height);
 int show_panel(unsigned char flags);
-int FUN_004449a0(int team);
+int next_human_team(int team);
 int draw_select_team_panel(void);
 int select_team_panel_action(void);
 int add_customise_buttons(unsigned char buttons);
@@ -25,7 +25,7 @@ void show_select_team_panel(void)
     int h;
 
     h = 0;
-    DAT_0069c8b8 = FUN_004449a0(0);
+    DAT_0069c8b8 = next_human_team(0);
     LoadStringA(app_instance, 0x1260, &text_buffer, 0xff);
     title = (int)&text_buffer;
     open_panel(title, 0x120, 0x140, 0, draw_select_team_panel, select_team_panel_action);

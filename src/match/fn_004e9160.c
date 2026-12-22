@@ -19,7 +19,7 @@ extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_006adb21;
 extern unsigned char DAT_006adb5a;
-extern unsigned int DAT_006b7430;
+extern unsigned int sponsor_order;
 extern unsigned int DAT_006b7434;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -41,106 +41,104 @@ int strcpy();
 
 void draw_drivers_championship_page(void)
 {
-    struct frame {
-        char *slot7;
-        char *slot6;
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int row;
-        int index;
-        int y;
-        unsigned int same_high;
-        int x;
-        unsigned int high;
-        char text[100];
-        unsigned int driver;
-        int limit;
-    } f;
+    int index_3;
+    char *slot6_4;
+    unsigned int same_high_4;
+    char *slot5_4;
+    char *slot3_3;
+    char *slot1_2;
+    unsigned int the_driver;
+    int the_limit;
+    int i;
+    char *slot0_2;
+    int j;
+    unsigned int high_3;
+    char the_text[100];
+    int row_l;
+    char *slot7_5;
+    char *slot2_3;
+    char *slot4_4;
 
-    f.index = 0;
-    f.row = 0;
+    index_3 = 0;
+    row_l = 0;
     draw_page_background(0x23);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1bbc, &text_buffer, 0xff);
-    f.slot0 = &text_buffer;
-    sprintf(f.text, f.slot0, (int)current_year);
-    draw_aligned_text(f.text, 0x27, 0x37, 10, 0, 0);
-    draw_aligned_text(f.text, 0x25, 0x35, 0xe0, 0, 0);
+    slot0_2 = &text_buffer;
+    sprintf(the_text, slot0_2, (int)current_year);
+    draw_aligned_text(the_text, 0x27, 0x37, 10, 0, 0);
+    draw_aligned_text(the_text, 0x25, 0x35, 0xe0, 0, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    f.slot1 = &text_buffer;
-    draw_text(f.slot1, 0xac, 100, 0);
+    slot1_2 = &text_buffer;
+    draw_text(slot1_2, 0xac, 100, 0);
     LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    f.slot2 = &text_buffer;
-    draw_text(f.slot2, 0x14f, 100, 0);
+    slot2_3 = &text_buffer;
+    draw_text(slot2_3, 0x14f, 100, 0);
     LoadStringA(app_instance, 0x1197, &text_buffer, 0xff);
-    f.slot3 = &text_buffer;
-    draw_text(f.slot3, 0x1b8, 100, 0);
+    slot3_3 = &text_buffer;
+    draw_text(slot3_3, 0x1b8, 100, 0);
     text_colour = 0xb;
-    f.limit = page_choice_3 <= page_choice_2 + 0x10 ? page_choice_3 : page_choice_2 + 0x10;
-    for (f.index = page_choice_2; f.index < f.limit; f.index = f.index + 1) {
-        f.driver = (unsigned int)(unsigned short)(&DAT_006b7430)[f.index];
-        f.high = (unsigned int)(unsigned short)((&DAT_006b7430)[f.index] >> 0x10);
-        f.x = 0xac;
-        f.y = f.row * 0x10 + 0x74;
-        if ((f.same_high == 0) || ((page_choice_2 + 0) == f.index)) {
-            sprintf(f.text, s___2d__0071b06c, f.high + 1);
+    the_limit = page_choice_3 <= page_choice_2 + 0x10 ? page_choice_3 : page_choice_2 + 0x10;
+    for (index_3 = page_choice_2; index_3 < the_limit; index_3 = index_3 + 1) {
+        the_driver = (unsigned int)(unsigned short)(&sponsor_order)[index_3];
+        high_3 = (unsigned int)(unsigned short)((&sponsor_order)[index_3] >> 0x10);
+        i = 0xac;
+        j = row_l * 0x10 + 0x74;
+        if ((same_high_4 == 0) || (page_choice_2 == index_3)) {
+            sprintf(the_text, s___2d__0071b06c, high_3 + 1);
         }
         else {
-            strcpy(f.text, &DAT_0071b074);
+            strcpy(the_text, &DAT_0071b074);
         }
-        f.same_high = (unsigned int)((unsigned int)(unsigned short)((&DAT_006b7434)[f.index] >> 0x10) == f.high);
-        if ((drivers[f.driver].team < 0xe) &&
-            (teams[(unsigned int)drivers[f.driver].team].control == 1)) {
+        same_high_4 = (unsigned int)((unsigned int)(unsigned short)((&DAT_006b7434)[index_3] >> 0x10) == high_3);
+        if ((drivers[the_driver].team < 0xe) &&
+            (teams[(unsigned int)drivers[the_driver].team].control == 1)) {
             text_colour = 0xdc;
         }
         else {
             text_colour = 0xb;
         }
-        draw_text(f.text, f.x, f.y, 0);
-        draw_text(driver_name(f.driver), 0xc3, f.y, 0);
-        if (drivers[f.driver].team == 14) {
+        draw_text(the_text, i, j, 0);
+        draw_text(driver_name(the_driver), 0xc3, j, 0);
+        if (drivers[the_driver].team == 14) {
             LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
-            f.slot4 = &text_buffer;
-            draw_text(f.slot4, 0x14f, f.y, 0);
+            slot4_4 = &text_buffer;
+            draw_text(slot4_4, 0x14f, j, 0);
         }
         else {
             draw_text(&team_names +
-                (unsigned int)teams[(unsigned int)drivers[f.driver].team].name
-                * 0x14, 0x14f, f.y, 0);
+                (unsigned int)teams[(unsigned int)drivers[the_driver].team].name
+                * 0x14, 0x14f, j, 0);
         }
-        sprintf(f.text, &DAT_0071b078, (unsigned int)drivers[f.driver].season_points);
-        draw_text(f.text, 0x1c2, f.y, 0);
-        f.row = f.row + 1;
+        sprintf(the_text, &DAT_0071b078, (unsigned int)drivers[the_driver].season_points);
+        draw_text(the_text, 0x1c2, j, 0);
+        row_l = row_l + 1;
     }
     if (race_index != 0) {
-        f.driver = (unsigned int)(unsigned short)DAT_006b7430;
-        f.row = f.driver;
-        load_helmet(f.driver);
+        the_driver = (unsigned int)(unsigned short)sponsor_order;
+        row_l = the_driver;
+        load_helmet(the_driver);
         draw_picture(0, 0x48, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x2770, &text_buffer, 0xff);
-        f.slot5 = &text_buffer;
-        draw_centred_text(f.slot5, 0x66, 0xd2, 3);
-        draw_centred_text(driver_name(f.driver), 0x66, 0xe6, 0);
-        f.driver = (unsigned int)(unsigned short)DAT_006b7434;
-        load_helmet(f.driver);
+        slot5_4 = &text_buffer;
+        draw_centred_text(slot5_4, 0x66, 0xd2, 3);
+        draw_centred_text(driver_name(the_driver), 0x66, 0xe6, 0);
+        the_driver = (unsigned int)(unsigned short)DAT_006b7434;
+        load_helmet(the_driver);
         draw_picture(0, 0x204, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
-        if (drivers[f.row].season_points == drivers[f.driver].season_points) {
+        if (drivers[row_l].season_points == drivers[the_driver].season_points) {
             LoadStringA(app_instance, 0x277f, &text_buffer, 0xff);
-            f.slot6 = &text_buffer;
-            draw_centred_text(f.slot6, 0x224, 0xd2, 3);
+            slot6_4 = &text_buffer;
+            draw_centred_text(slot6_4, 0x224, 0xd2, 3);
         }
         else {
             LoadStringA(app_instance, 0x2771, &text_buffer, 0xff);
-            f.slot7 = &text_buffer;
-            draw_centred_text(f.slot7, 0x224, 0xd2, 3);
+            slot7_5 = &text_buffer;
+            draw_centred_text(slot7_5, 0x224, 0xd2, 3);
         }
-        draw_centred_text(driver_name(f.driver), 0x224, 0xe6, 0);
+        draw_centred_text(driver_name(the_driver), 0x224, 0xe6, 0);
     }
 }

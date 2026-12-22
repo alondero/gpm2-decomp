@@ -7,12 +7,10 @@ int memcpy();
 
 void save_screen(void)
 {
-    struct {
-        int destination;
-        int source;
-    } s;
+    int source_2;
+    int the_destination;
 
-    s.source = framebuffer;
-    s.destination = saved_screen;
-    memcpy(s.destination, s.source, 0x47b80);
+    source_2 = framebuffer;
+    the_destination = saved_screen;
+    memcpy(the_destination, source_2, 0x47b80);
 }

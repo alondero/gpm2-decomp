@@ -12,26 +12,24 @@ int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned
 
 void draw_loan_amount_panel(void)
 {
-    struct {
-        char *third;
-        char *second;
-        char *first;
-        int x;
-    } s;
+    char *first_7;
+    int i;
+    char *the_second;
+    char *this_third;
 
-    s.x = 0x14;
+    i = 0x14;
     if (page_choice_1 == 1) {
         LoadStringA(app_instance, 0x2260, &text_buffer, 0xff);
-        s.first = &text_buffer;
-        draw_panel_text(s.first, s.x, 0x1e, 0, 0xdc);
+        first_7 = &text_buffer;
+        draw_panel_text(first_7, i, 0x1e, 0, 0xdc);
         LoadStringA(app_instance, 0x2261, &text_buffer, 0xff);
-        s.second = &text_buffer;
-        draw_panel_text(s.second, s.x, 0x2a, 0, 0xdc);
+        the_second = &text_buffer;
+        draw_panel_text(the_second, i, 0x2a, 0, 0xdc);
     }
     else {
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x2262, &text_buffer, 0xff);
-        s.third = &text_buffer;
-        draw_panel_text(s.third, 0x14, 0x1e, 0, 0xdc);
+        this_third = &text_buffer;
+        draw_panel_text(this_third, 0x14, 0x1e, 0, 0xdc);
     }
 }

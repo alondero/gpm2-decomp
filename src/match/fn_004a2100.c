@@ -14,9 +14,9 @@ extern unsigned char ui_mode;
 extern unsigned int memory_dc;
 extern unsigned int palette;
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
-int FUN_0040fba0(void);
+int clear_screen(void);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_0044dae0(int colours, int count);
+int set_system_colours(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
 void fade_to_black(code *callback_2)
@@ -65,11 +65,11 @@ void fade_to_black(code *callback_2)
             f.cursor->peFlags = 0;
             f.cursor = f.cursor + 1;
         }
-        palette = (HPALETTE)FUN_0044dae0((int)f.dest, 0x100);
+        palette = (HPALETTE)set_system_colours((int)f.dest, 0x100);
         use_palette(window_dc, palette, 0);
         WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)f.dest);
     }
-    FUN_0040fba0(10);
+    clear_screen(10);
     refresh_area(0, 0, 0x280, 0x1cc);
     ui_mode = 0xb;
     (*f.callback)();

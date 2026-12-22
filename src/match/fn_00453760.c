@@ -22,15 +22,13 @@ int FUN_00452f10(unsigned int engine, int redraw);
 int FUN_004c0fd0(int team, int engine);
 int next_event(void);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
-int FUN_00504890();
+int send_staff_change();
 
 void engine_terms_panel_action(void)
 {
-    struct {
-        int text;
-        int title;
-        int saved;
-    } f;
+    int the_saved;
+    int this_title;
+    int the_text;
 
     switch (panel_control) {
     case 1:
@@ -41,27 +39,27 @@ void engine_terms_panel_action(void)
         close_panel(0);
         send_mail((int)player_team, 0, 0xe, 6, page_subject, 0xffffffff);
         LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-        f.title = (int)&title_buffer;
+        this_title = (int)&title_buffer;
         LoadStringA(app_instance, 0x2227, &text_buffer, 0xff);
-        f.text = (int)&text_buffer;
-        show_message(main_window, f.text, f.title, 0);
+        the_text = (int)&text_buffer;
+        show_message(main_window, the_text, this_title, 0);
         if (page_context == 10) {
             FUN_004c0fd0((int)player_team, page_subject);
             next_event();
-            FUN_00504890((int)player_team, 5, page_subject);
+            send_staff_change((int)player_team, 5, page_subject);
         }
         else {
             teams[player_team].engine_races_left = (unsigned char)page_subject;
             page_choice_2 = (int)player_team;
             page_subject = (unsigned int)teams[player_team].engine;
             show_page(0);
-            FUN_00504890((int)player_team, 9, teams[player_team].engine_races_left);
+            send_staff_change((int)player_team, 9, teams[player_team].engine_races_left);
         }
         break;
     default:
-        f.saved = page_subject;
+        the_saved = page_subject;
         page_subject = panel_control - 2;
-        FUN_00452f10(f.saved, 1);
+        FUN_00452f10(the_saved, 1);
         FUN_00452f10(page_subject, 1);
         break;
     }

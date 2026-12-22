@@ -3,7 +3,7 @@
 
 extern int DAT_005c948c;
 extern int DAT_005c94d0;
-int FUN_0040fba0();
+int clear_screen();
 int save_screen();
 int open_page();
 int show_page();
@@ -16,7 +16,7 @@ __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
 void FUN_004d6290(void)
 {
-    FUN_0040fba0(0xb);
+    clear_screen(0xb);
     save_screen();
     open_page((int)FUN_004d62f0, (int)FUN_004d65c0, (int)FUN_004d6660);
     show_page(0);

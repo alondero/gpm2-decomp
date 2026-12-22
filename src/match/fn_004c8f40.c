@@ -14,63 +14,61 @@ extern unsigned char DAT_006adb80;
 
 void FUN_004c8f40(void)
 {
-    struct {
-        unsigned int team;
-        int unused_20;
-        int local_20;
-        int local_1c;
-        int other_team;
-        int team_3;
-        int i;
-        int driver;
-        unsigned int team_4;
-    } s;
+    int b;
+    int driver_2;
+    unsigned int this_team;
+    int local_17;
+    unsigned int other_team;
+    int team_3;
+    int unused_3;
+    int the_other_team;
+    int local_1;
 
-    s.other_team = -1;
-    s.team_3 = -1;
-    s.driver = -1;
-    for (s.team = 0; (int)s.team < 0x4e; s.team = s.team + 1) {
-        if ((drivers[s.team].last_position == 0) && (drivers[s.team].team != 14))
+    the_other_team = -1;
+    team_3 = -1;
+    driver_2 = -1;
+    for (other_team = 0; (int)other_team < 0x4e; other_team = other_team + 1) {
+        if ((drivers[other_team].last_position == 0) && (drivers[other_team].team != 14))
         {
-            s.driver = s.team;
+            driver_2 = other_team;
         }
     }
-    s.team_4 = 0xffffffff;
-    if (s.driver == -1) {
-        for (s.team = 0; (int)s.team < 0xd; s.team = s.team + 1) {
-            if (((short)teams[s.team].history[season_number - 1].position == 0) &&
-                (teams[s.team].control != 2)) {
-                s.team_4 = s.team;
+    this_team = 0xffffffff;
+    if (driver_2 == -1) {
+        for (other_team = 0; (int)other_team < 0xd; other_team = other_team + 1) {
+            if (((short)teams[other_team].history[season_number - 1].position == 0) &&
+                (teams[other_team].control != 2)) {
+                this_team = other_team;
                 break;
             }
         }
     }
     else {
-        s.team_4 = (unsigned int)drivers[s.driver].team;
+        this_team = (unsigned int)drivers[driver_2].team;
     }
-    if (s.team_4 == 0xffffffff) {
+    if (this_team == 0xffffffff) {
     }
     else {
-        for (s.team = 0; (int)s.team < 0xd; s.team = s.team + 1) {
-            for (s.i = 0; s.i < 3; s.i = s.i + 1) {
-                if (teams[s.team].car_number[s.i] == 1) {
-                    s.other_team = s.team;
-                    s.local_20 = s.i;
+        for (other_team = 0; (int)other_team < 0xd; other_team = other_team + 1) {
+            for (b = 0; b < 3; b = b + 1) {
+                if (teams[other_team].car_number[b] == 1) {
+                    the_other_team = other_team;
+                    local_1 = b;
                 }
-                else if (teams[s.team].car_number[s.i] == 2) {
-                    s.team_3 = s.team;
-                    s.local_1c = s.i;
+                else if (teams[other_team].car_number[b] == 2) {
+                    team_3 = other_team;
+                    local_17 = b;
                 }
             }
         }
-        s.team_4 = (unsigned int)drivers[s.driver].team;
-        if (s.other_team != -1) {
-            teams[s.other_team].car_number[s.local_20] = (&DAT_0069f61e)[s.team_4 * 0xe78 + ((s.local_20 + 0) + 0)];
+        this_team = (unsigned int)drivers[driver_2].team;
+        if (the_other_team != -1) {
+            teams[the_other_team].car_number[local_1] = (&DAT_0069f61e)[this_team * 0xe78 + ((local_1 + 0) + 0)];
         }
-        if (s.team_3 != -1) {
-            teams[s.team_3].car_number[s.local_1c] = teams[s.team_4].car_number[s.local_1c];
+        if (team_3 != -1) {
+            teams[team_3].car_number[local_17] = teams[this_team].car_number[local_17];
         }
-        teams[s.team_4].car_number[0] = 1;
-        teams[s.team_4].car_number[1] = 2;
+        teams[this_team].car_number[0] = 1;
+        teams[this_team].car_number[1] = 2;
     }
 }

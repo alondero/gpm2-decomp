@@ -12,114 +12,110 @@ extern int rand();
 
 void FUN_004c8a80(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int roll;
-        int roll_2;
-        int j;
-        int local_6c;
-        char buffer[80];
-        int roll_3;
-        int local_14;
-        int roll_4;
-        int roll_5;
-        int roll_6;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int k;
+    int roll_3;
+    int j;
+    int local_2;
+    int the_roll;
+    int this_roll;
+    int roll_a;
+    char buffer_k[80];
+    int local_8;
+    int roll_2;
+    int roll_5;
+    int local_1;
 
-    _f.roll_5 = -2;
-    _f.roll_3 = (rand() << 4) / 0x7fff;
-    _f.local_14 = 2;
-    _f.local_4 = -2;
-    _f.roll = 0;
-    _f.roll_2 = -1;
+    roll_a = -2;
+    roll_3 = (rand() << 4) / 0x7fff;
+    local_1 = 2;
+    local_8 = -2;
+    this_roll = 0;
+    roll_5 = -1;
     goto LAB_004c8b94;
-    _f.roll_2 = rand() * 0x14 / 0x7fff;
-    for (_f.j = 0; *(unsigned char *)races_in_season > _f.j; _f.j++) {
-        if (*(short *)(season_tracks + _f.j * 2) == _f.roll_2) {
-            _f.j = 0;
-            _f.roll_2++;
-            if (_f.roll_2 == 0x14) {
-                _f.roll_2 = 0;
+    roll_5 = rand() * 0x14 / 0x7fff;
+    for (j = 0; *(unsigned char *)races_in_season > j; j++) {
+        if (*(short *)(season_tracks + j * 2) == roll_5) {
+            j = 0;
+            roll_5++;
+            if (roll_5 == 0x14) {
+                roll_5 = 0;
             }
         }
     }
     *(char *)races_in_season = 0x11;
-    _f.roll = rand() * 0x11 / 0x7fff;
-    for (_f.j = 0x10; _f.roll < _f.j; _f.j--) {
-        *(short *)(season_tracks + _f.j * 2) = *(short *)(races_in_season + _f.j * 2);
+    this_roll = rand() * 0x11 / 0x7fff;
+    for (j = 0x10; this_roll < j; j--) {
+        *(short *)(season_tracks + j * 2) = *(short *)(races_in_season + j * 2);
     }
-    *(short *)(season_tracks + _f.roll * 2) = _f.roll_2;
+    *(short *)(season_tracks + this_roll * 2) = roll_5;
     goto LAB_004c8c0b;
 LAB_004c8b94:
     ;
     if (*(unsigned char *)races_in_season == 0x11) {
         *(char *)races_in_season = 0x10;
         do {
-            _f.roll = (rand() << 4) / 0x7fff;
-        } while (_f.roll == _f.roll_3);
-        _f.roll_2 = *(short *)(season_tracks + _f.roll * 2);
-        for (_f.j = _f.roll; _f.j < 0x11; _f.j++) {
-            *(short *)(season_tracks + _f.j * 2) = *(short *)(DAT_0069cf10 + _f.j * 2);
+            this_roll = (rand() << 4) / 0x7fff;
+        } while (this_roll == roll_3);
+        roll_5 = *(short *)(season_tracks + this_roll * 2);
+        for (j = this_roll; j < 0x11; j++) {
+            *(short *)(season_tracks + j * 2) = *(short *)(DAT_0069cf10 + j * 2);
         }
     }
 LAB_004c8c0b:
     ;
     do {
-        _f.roll_6 = rand() * *(unsigned char *)races_in_season / 0x7fff;
-    } while (_f.roll_6 == _f.roll_3);
-    _f.roll_4 = rand() * 0x14 / 0x7fff;
-    for (_f.j = 0; *(unsigned char *)races_in_season > _f.j; _f.j++) {
-        if (*(short *)(season_tracks + _f.j * 2) == _f.roll_4 || (_f.roll_2 + 0) == _f.roll_4 || *(short *)(season_tracks + _f.roll_3 * 2) == _f.roll_4 || *(short *)(season_tracks + _f.roll_6 * 2) == _f.roll_4) {
-            _f.j = 0;
-            _f.roll_4++;
-            if (_f.roll_4 == 0x14) {
-                _f.roll_4 = 0;
+        the_roll = rand() * *(unsigned char *)races_in_season / 0x7fff;
+    } while (the_roll == roll_3);
+    roll_2 = rand() * 0x14 / 0x7fff;
+    for (j = 0; *(unsigned char *)races_in_season > j; j++) {
+        if (*(short *)(season_tracks + j * 2) == roll_2 || (roll_5 + 0) == roll_2 || *(short *)(season_tracks + roll_3 * 2) == roll_2 || *(short *)(season_tracks + the_roll * 2) == roll_2) {
+            j = 0;
+            roll_2++;
+            if (roll_2 == 0x14) {
+                roll_2 = 0;
             }
         }
     }
-    _f.local_6c = *(short *)(season_tracks + _f.roll_3 * 2);
-    *(short *)(season_tracks + _f.roll_3 * 2) = _f.roll_4;
+    local_2 = *(short *)(season_tracks + roll_3 * 2);
+    *(short *)(season_tracks + roll_3 * 2) = roll_2;
     if (rand() * 0x64 / 0x7fff < 0x1e) {
-        _f.roll_5 = rand() * 0x14 / 0x7fff;
-        for (_f.j = 0; *(unsigned char *)races_in_season > _f.j; _f.j++) {
-            if (*(short *)(season_tracks + _f.j * 2) == _f.roll_5 || _f.roll_2 == _f.roll_5 || (_f.roll_5 + 0) == _f.roll_4 || (_f.local_6c + 0) == _f.roll_5 || *(short *)(season_tracks + _f.roll_3 * 2) == _f.roll_5 || *(short *)(season_tracks + _f.roll_6 * 2) == _f.roll_5) {
-                _f.j = 0;
-                _f.roll_5++;
-                if (_f.roll_5 == 0x14) {
-                    _f.roll_5 = 0;
+        roll_a = rand() * 0x14 / 0x7fff;
+        for (j = 0; *(unsigned char *)races_in_season > j; j++) {
+            if (*(short *)(season_tracks + j * 2) == roll_a || roll_5 == roll_a || (roll_a + 0) == roll_2 || (local_2 + 0) == roll_a || *(short *)(season_tracks + roll_3 * 2) == roll_a || *(short *)(season_tracks + the_roll * 2) == roll_a) {
+                j = 0;
+                roll_a++;
+                if (roll_a == 0x14) {
+                    roll_a = 0;
                 }
             }
         }
-        _f.local_4 = *(short *)(season_tracks + _f.roll_6 * 2);
-        *(short *)(season_tracks + _f.roll_6 * 2) = _f.roll_5;
+        local_8 = *(short *)(season_tracks + the_roll * 2);
+        *(short *)(season_tracks + the_roll * 2) = roll_a;
     }
-    memset((int)_f.buffer, 0, 0x50);
-    for (_f.j = 0; *(unsigned char *)races_in_season > _f.j; _f.j++) {
-        (*(int *)(_f.buffer + *(short *)(season_tracks + _f.j * 2) * 4))++;
+    memset((int)buffer_k, 0, 0x50);
+    for (j = 0; *(unsigned char *)races_in_season > j; j++) {
+        (*(int *)(buffer_k + *(short *)(season_tracks + j * 2) * 4))++;
     }
-    for (_f.j = 0; *(unsigned char *)races_in_season > _f.j; _f.j++) {
-        if (*(int *)(_f.buffer + *(short *)(season_tracks + _f.j * 2) * 4) > 1) {
-            for (_f.i = 0; _f.i < 0x14; _f.i++) {
-                if (*(int *)(_f.buffer + _f.i * 4) == 0) {
-                    if (*(short *)(season_tracks + _f.j * 2) == _f.roll_4) {
-                        _f.roll_4 = *(short *)(season_tracks + _f.j * 2);
+    for (j = 0; *(unsigned char *)races_in_season > j; j++) {
+        if (*(int *)(buffer_k + *(short *)(season_tracks + j * 2) * 4) > 1) {
+            for (k = 0; k < 0x14; k++) {
+                if (*(int *)(buffer_k + k * 4) == 0) {
+                    if (*(short *)(season_tracks + j * 2) == roll_2) {
+                        roll_2 = *(short *)(season_tracks + j * 2);
                     }
                     else {
-                        if (*(short *)(season_tracks + _f.j * 2) == _f.roll_5) {
-                            _f.roll_5 = *(short *)(season_tracks + _f.j * 2);
+                        if (*(short *)(season_tracks + j * 2) == roll_a) {
+                            roll_a = *(short *)(season_tracks + j * 2);
                         }
                     }
-                    *(short *)(season_tracks + _f.j * 2) = _f.i;
-                    (*(int *)(_f.buffer + _f.i * 4))++;
+                    *(short *)(season_tracks + j * 2) = k;
+                    (*(int *)(buffer_k + k * 4))++;
                     break;
                 }
             }
         }
     }
     if (season_number != 9 || (*(unsigned char *)races_in_season + 0) > race_index + 1) {
-        add_event(4, 0, 1, 4, _f.roll_4, _f.local_6c, _f.roll_5, _f.local_4, _f.roll_2, -1);
+        add_event(4, 0, 1, 4, roll_2, local_2, roll_a, local_8, roll_5, -1);
     }
 }

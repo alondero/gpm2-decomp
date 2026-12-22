@@ -1,19 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004078d0.
 
-extern unsigned int DAT_00715068;
-extern unsigned int DAT_0071506c;
+extern unsigned int timer_periods;
+extern unsigned int timer_is_held;
 extern unsigned int _DAT_00715060;
-int FUN_00407840(int slot);
+int restart_timer(int slot);
 
 void FUN_004078d0(void)
 {
-    if (DAT_0071506c != 0) {
-        FUN_00407840(1);
+    if (timer_is_held != 0) {
+        restart_timer(1);
     }
     else {
-        if (DAT_00715068 != 0) {
-            FUN_00407840(0);
+        if (timer_periods != 0) {
+            restart_timer(0);
         }
         else {
             _DAT_00715060 = 0;

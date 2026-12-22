@@ -14,37 +14,35 @@ int strcpy();
 
 void add_race_sound(int number_2, char append, char variant)
 {
-    struct {
-        char text[20];
-        char number[12];
-    } local_20;
+    char the_number[12];
+    char the_text[20];
 
-    strcpy(local_20.text, &DAT_00719760);
+    strcpy(the_text, &DAT_00719760);
     if (0 < number_2) {
-        _itoa(number_2, local_20.number, 10);
-        strcat(local_20.text, local_20.number);
+        _itoa(number_2, the_number, 10);
+        strcat(the_text, the_number);
     }
     switch(variant) {
     case 1:
-        strcat(local_20.text, &DAT_00719768);
+        strcat(the_text, &DAT_00719768);
         break;
     case 2:
-        strcat(local_20.text, &DAT_0071976c);
+        strcat(the_text, &DAT_0071976c);
         break;
     case 3:
-        strcat(local_20.text, &DAT_00719770);
+        strcat(the_text, &DAT_00719770);
         break;
     case 4:
-        strcat(local_20.text, &DAT_00719774);
+        strcat(the_text, &DAT_00719774);
         break;
     default:
         break;
     }
-    strcat(local_20.text, s__wav__00719778);
+    strcat(the_text, s__wav__00719778);
     if (append == 0) {
-        strcpy(&commentary_text, local_20.text);
+        strcpy(&commentary_text, the_text);
     }
     else {
-        strcat(&commentary_text, local_20.text);
+        strcat(&commentary_text, the_text);
     }
 }

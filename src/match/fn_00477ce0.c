@@ -12,7 +12,7 @@ extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char DAT_00715080;
+extern unsigned char page_background;
 extern unsigned char team_bar_shown;
 extern char s_td_rad_pcx_00717e70[];
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -29,7 +29,7 @@ void draw_research_menu_page(void)
 
     load_backdrop(s_td_rad_pcx_00717e70, 0x14);
     save_screen();
-    DAT_00715080 = 0xff;
+    page_background = 0xff;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b38, &text_buffer, 0xff);
     the_text = (int)&text_buffer;

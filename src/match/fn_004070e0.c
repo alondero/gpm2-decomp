@@ -11,13 +11,13 @@ extern int panel_control;
 extern int panel_event;
 extern int DAT_00715098;
 int draw_panel_control(int control, unsigned char flags);
-int FUN_004074b0(void);
+int panel_control_under_mouse(void);
 
 void FUN_004070e0(void)
 {
     int control;
 
-    control = FUN_004074b0();
+    control = panel_control_under_mouse();
     if (((panel_control < (&panel_control_count)[0]) && (panel_controls[panel_control].type == 10)) &&
         (panel_control != control)) {
         panel_event = 3;

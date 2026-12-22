@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00506c40.
 
+#include "network.h"
+
 extern int DAT_0054e8c8;
 extern char DAT_0054e9a0[];
 extern char DAT_0054e9b0[];
@@ -14,12 +16,11 @@ extern int DAT_0056c6cc;
 extern int DAT_0057b294;
 extern char DAT_0057b2a0[];
 extern int link_window;
-extern int DAT_0057b2ca;
+extern int link_app;
 extern int network_player;
 extern int network_players;
 extern int network_mode;
 extern int DAT_0057b2f6;
-extern char DAT_00589f1c[];
 extern int DAT_0071b944;
 extern int DAT_0071b9e0;
 struct block_18 { char bytes[18]; };
@@ -27,7 +28,7 @@ struct block_132 { char bytes[132]; };
 extern int FUN_005072d0();
 extern int FUN_005080d0();
 extern int no_action();
-extern int FUN_00538510();
+extern int send_direct_play();
 __declspec(dllimport) int __stdcall GlobalUnlock(int);
 extern int memcpy();
 extern int memset();
@@ -45,7 +46,7 @@ int send_packet(int type, int param_2, int target, int flags, int data)
         int local_62;
         int local_5e;
         char pad_3[2];
-        int local_58;
+        int result_2;
         char pad_4[8];
         int local_4c;
         int local_48;
@@ -82,7 +83,7 @@ int send_packet(int type, int param_2, int target, int flags, int data)
 LAB_00506c8e:
     ;
     if (network_mode == 0x63 || network_mode == 1) {
-        _f.local_28 = DAT_0057b2ca;
+        _f.local_28 = link_app;
         if (_f.local_28 == 0) {
             return 0;
         }
@@ -228,12 +229,12 @@ LAB_00506c8e:
             if (_f.type == 0x17) {
                 no_action("Send SM_MSG_LOAD_NET_FILE");
             }
-            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.i * 0x22), 1, (int)DAT_0054e9b0, _f.size + 0x13);
+            _f.result_2 = send_direct_play(link_players[network_player].connection, link_players[_f.i].connection, 1, (int)DAT_0054e9b0, _f.size + 0x13);
             goto LAB_005071e3;
-            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.i * 0x22), 0, (int)DAT_0054e9b0, _f.size + 0x13);
+            _f.result_2 = send_direct_play(link_players[network_player].connection, link_players[_f.i].connection, 0, (int)DAT_0054e9b0, _f.size + 0x13);
         LAB_005071e3:
             ;
-            if (_f.local_58 >= 0) {
+            if (_f.result_2 >= 0) {
                 *(struct block_18 *)&_f.local_6c = *(struct block_18 *)(DAT_0054e9b0 + 1);
                 _f.local_5e = _f.local_6a;
                 _f.local_6a = 0xc;

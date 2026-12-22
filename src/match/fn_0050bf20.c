@@ -3,9 +3,9 @@
 
 extern unsigned short race_flags;
 extern int main_window;
-extern unsigned char DAT_00715080;
+extern unsigned char page_background;
 int load_backdrop();
-int FUN_0042bf40();
+int load_icon_bar();
 int show_scrutineering_page();
 int FUN_0050bfa0();
 int FUN_0050cd80();
@@ -15,13 +15,13 @@ __declspec(dllimport) int __stdcall GetSystemMenu(int, int);
 void FUN_0050bf20()
 {
     load_backdrop("dumgame.pcx", 0x104);
-    FUN_0042bf40();
+    load_icon_bar();
     if ((race_flags & 8) != 0) {
         FUN_0050bfa0();
     } else {
         FUN_0050cd80();
     }
-    DAT_00715080 = 0xff;
+    page_background = 0xff;
     if ((race_flags & 8) == 0) {
         show_scrutineering_page();
     } else {

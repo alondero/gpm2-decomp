@@ -9,65 +9,61 @@
 extern char target_weather;
 extern unsigned char season_number;
 extern char DAT_006b47ae[];
-extern int FUN_005115b0();
+extern int part_can_fail();
 extern double sqrt();
 
 int FUN_00511300(int car)
 {
-#pragma pack(push, 1)
-    struct {
-        int team;
-        int i;
-        int result;
-        int local_14;
-        char local_10[4];
-        int local_c;
-        int driver;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int other_team;
+    int local_8;
+    int local_14;
+    char local_9[4];
+    int the_result;
+    int local_13;
+    int driver_2;
+    int i;
 
-    _f.driver = cars[car].driver;
-    _f.team = cars[car].team;
-    _f.result = 0;
-    if (_f.driver == -1) {
+    driver_2 = cars[car].driver;
+    other_team = cars[car].team;
+    the_result = 0;
+    if (driver_2 == -1) {
         return 0;
     }
-    _f.result += (char)drivers[_f.driver].quickness * 2;
-    _f.result += (char)drivers[_f.driver].experience;
-    _f.result += (char)drivers[_f.driver].stamina - 2;
-    _f.result += (char)drivers[_f.driver].intelligence / 2;
-    _f.result += (char)drivers[_f.driver].reliability / 2;
+    the_result += (char)drivers[driver_2].quickness * 2;
+    the_result += (char)drivers[driver_2].experience;
+    the_result += (char)drivers[driver_2].stamina - 2;
+    the_result += (char)drivers[driver_2].intelligence / 2;
+    the_result += (char)drivers[driver_2].reliability / 2;
     if (target_weather >= 2) {
-        _f.result += (char)drivers[_f.driver].wet_weather * 2;
+        the_result += (char)drivers[driver_2].wet_weather * 2;
     }
-    *(double *)_f.local_10 = (double)(9 - teams[_f.team].quality);
-    *(double *)_f.local_10 = *(double *)_f.local_10 * *(double *)_f.local_10 * *(double *)_f.local_10;
-    *(double *)_f.local_10 = sqrt(*(int *)_f.local_10, _f.local_c);
-    _f.result += (int)*(double *)_f.local_10;
-    if (chassis[_f.team][cars[car].seat].season_built < season_number) {
-        _f.result -= 0x32;
+    *(double *)local_9 = (double)(9 - teams[other_team].quality);
+    *(double *)local_9 = *(double *)local_9 * *(double *)local_9 * *(double *)local_9;
+    *(double *)local_9 = sqrt(*(int *)local_9, local_13);
+    the_result += (int)*(double *)local_9;
+    if (chassis[other_team][cars[car].seat].season_built < season_number) {
+        the_result -= 0x32;
     }
-    if (teams[_f.team].control == 1) {
-        for (_f.i = 0; _f.i < 0x13; _f.i++) {
-            if (FUN_005115b0(_f.team, car, _f.i) != 0) {
-                _f.local_14 = ((short (*)[216])(DAT_006b47ae + car * 0x90 + _f.i * 2))[_f.team][0];
-                if ((_f.local_14 + 0) < _f.local_4) {
-                    _f.local_4 = _f.local_14;
+    if (teams[other_team].control == 1) {
+        for (i = 0; i < 0x13; i++) {
+            if (part_can_fail(other_team, car, i) != 0) {
+                local_14 = ((short (*)[216])(DAT_006b47ae + car * 0x90 + i * 2))[other_team][0];
+                if (local_14 < local_8) {
+                    local_8 = local_14;
                 }
             }
         }
-        if (_f.local_4 < 5) {
-            _f.result = 0;
+        if (local_8 < 5) {
+            the_result = 0;
         }
         else {
-            if (_f.local_4 < 0x28) {
-                _f.result -= 0x14;
+            if (local_8 < 0x28) {
+                the_result -= 0x14;
             }
         }
     }
-    if (_f.result > 0x37) {
-        _f.result = 0x32;
+    if (the_result > 0x37) {
+        the_result = 0x32;
     }
-    return _f.result;
+    return the_result;
 }

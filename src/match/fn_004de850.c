@@ -10,7 +10,7 @@ extern unsigned int active_control;
 int advance_game(char key);
 int show_mail_list_page(void);
 int show_new_mail_page(void);
-int FUN_004de6b0(int team);
+int remove_deleted_mail(int team);
 int abs();
 
 void FUN_004de850(void)
@@ -22,7 +22,7 @@ void FUN_004de850(void)
     case 1:
         mail[(unsigned int)DAT_005c9489][(unsigned int)DAT_005c9488].kind =
             -abs((int)mail[(unsigned int)DAT_005c9489][(unsigned int)DAT_005c9488].kind);
-        FUN_004de6b0(DAT_005c9489);
+        remove_deleted_mail(DAT_005c9489);
     case 2:
         if (page_context == 10) {
             show_new_mail_page();

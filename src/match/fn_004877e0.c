@@ -6,81 +6,77 @@
 #include "team.h"
 
 extern short qualifying_count;
-extern int FUN_004c3230();
+extern int time_is_faster();
 
 void FUN_004877e0(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int car;
-        int other_car;
-        int car_3;
-        int local_1ec;
-        int local_1e8;
-        int car_4;
-        int local_1e0;
-        int local_1dc;
-        int local_1d8;
-        char local_1d4[4];
-        char local_1d0[4];
-        char local_1cc[460];
-    } _f;
-#pragma pack(pop)
+    int this_car;
+    int this_other_car;
+    int the_car;
+    int local_1;
+    int other_fraction_8;
+    int other_car;
+    int other_seconds_4;
+    int the_other_minutes;
+    int local_13;
+    char local_9[4];
+    char local_8[4];
+    char local_12[460];
 
-    _f.car_4 = 0;
-    _f.local_1d8 = 0;
-    _f.local_1ec = 0x27;
-    _f.car = 0;
-    for (; _f.car_4 < 0x27; _f.car_4++) {
-        cars[_f.car_4].grid_slot = 0x27;
+    other_car = 0;
+    local_13 = 0;
+    local_1 = 0x27;
+    this_car = 0;
+    for (; other_car < 0x27; other_car++) {
+        cars[other_car].grid_slot = 0x27;
     }
-    for (_f.car_4 = 0; (qualifying_count + 0) > _f.car_4; _f.car_4++) {
-        _f.car_3 = qualifying_times[_f.car_4].car;
-        cars[_f.car_3].qualifying_minutes = qualifying_times[_f.car_4].minutes;
-        cars[_f.car_3].qualifying_seconds = qualifying_times[_f.car_4].seconds;
-        cars[_f.car_3].qualifying_fraction = qualifying_times[_f.car_4].fraction;
-        cars[_f.car_3].grid_slot = _f.car_4;
+    for (other_car = 0; qualifying_count > other_car; other_car++) {
+        the_car = qualifying_times[other_car].car;
+        cars[the_car].qualifying_minutes = qualifying_times[other_car].minutes;
+        cars[the_car].qualifying_seconds = qualifying_times[other_car].seconds;
+        cars[the_car].qualifying_fraction = qualifying_times[other_car].fraction;
+        cars[the_car].grid_slot = other_car;
     }
     return;
-    for (; _f.car_4 < 0x27; _f.car_4++) {
-        _f.car_3 = _f.car_4;
-        if (FUN_004c3230(0, cars[_f.car_3].best_minutes, cars[_f.car_3].best_seconds, cars[_f.car_3].best_fraction, 0, cars[_f.car_4].qualifying_minutes, cars[_f.car_4].qualifying_seconds, cars[_f.car_4].qualifying_fraction) != 0) {
-            cars[_f.car_4].qualifying_minutes = cars[_f.car_3].best_minutes;
-            cars[_f.car_4].qualifying_seconds = cars[_f.car_3].best_seconds;
-            cars[_f.car_4].qualifying_fraction = cars[_f.car_3].best_fraction;
-            if (cars[_f.car_4].lap == 1 && teams[cars[_f.car_4].team].last_position >= 5) {
-                cars[_f.car_4].qualifying_seconds = cars[_f.car_4].qualifying_seconds + 5;
-                if (cars[_f.car_4].qualifying_seconds >= 0x3c) {
-                    cars[_f.car_4].qualifying_seconds = 0;
-                    (cars[_f.car_4].qualifying_minutes)++;
+    for (; other_car < 0x27; other_car++) {
+        the_car = other_car;
+        if (time_is_faster(0, cars[the_car].best_minutes, cars[the_car].best_seconds, cars[the_car].best_fraction, 0, cars[other_car].qualifying_minutes, cars[other_car].qualifying_seconds, cars[other_car].qualifying_fraction) != 0) {
+            cars[other_car].qualifying_minutes = cars[the_car].best_minutes;
+            cars[other_car].qualifying_seconds = cars[the_car].best_seconds;
+            cars[other_car].qualifying_fraction = cars[the_car].best_fraction;
+            if (cars[other_car].lap == 1 && teams[cars[other_car].team].last_position >= 5) {
+                cars[other_car].qualifying_seconds = cars[other_car].qualifying_seconds + 5;
+                if (cars[other_car].qualifying_seconds >= 0x3c) {
+                    cars[other_car].qualifying_seconds = 0;
+                    (cars[other_car].qualifying_minutes)++;
                 }
             }
         }
-        cars[_f.car_4].qualifying_minutes = 0x270f;
-        cars[_f.car_4].qualifying_seconds = 0x270f;
-        cars[_f.car_4].qualifying_fraction = 0x270f;
-        cars[_f.car_4].grid_slot = _f.local_1ec - 1;
+        cars[other_car].qualifying_minutes = 0x270f;
+        cars[other_car].qualifying_seconds = 0x270f;
+        cars[other_car].qualifying_fraction = 0x270f;
+        cars[other_car].grid_slot = local_1 - 1;
     }
-    for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
-        *(int *)(_f.local_1d4 + _f.other_car * 0xc) = cars[_f.other_car].qualifying_minutes;
-        *(int *)(_f.local_1d0 + _f.other_car * 0xc) = cars[_f.other_car].qualifying_seconds;
-        *(int *)(_f.local_1cc + _f.other_car * 0xc) = cars[_f.other_car].qualifying_fraction;
+    for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
+        *(int *)(local_9 + this_other_car * 0xc) = cars[this_other_car].qualifying_minutes;
+        *(int *)(local_8 + this_other_car * 0xc) = cars[this_other_car].qualifying_seconds;
+        *(int *)(local_12 + this_other_car * 0xc) = cars[this_other_car].qualifying_fraction;
     }
-    for (_f.car_4 = 0; _f.car_4 < 0x27; _f.car_4++) {
-        _f.local_1e8 = 0x2710;
-        _f.local_1e0 = _f.local_1e8;
-        _f.local_1dc = _f.local_1e0;
-        for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
-            if (FUN_004c3230(0, *(int *)(_f.local_1d4 + _f.other_car * 0xc), *(int *)(_f.local_1d0 + _f.other_car * 0xc), *(int *)(_f.local_1cc + _f.other_car * 0xc), 0, _f.local_1dc, _f.local_1e0, _f.local_1e8) != 0) {
-                _f.car = _f.other_car;
-                _f.local_1dc = *(int *)(_f.local_1d4 + _f.other_car * 0xc);
-                _f.local_1e0 = *(int *)(_f.local_1d0 + _f.other_car * 0xc);
-                _f.local_1e8 = *(int *)(_f.local_1cc + _f.other_car * 0xc);
+    for (other_car = 0; other_car < 0x27; other_car++) {
+        other_fraction_8 = 0x2710;
+        other_seconds_4 = other_fraction_8;
+        the_other_minutes = other_seconds_4;
+        for (this_other_car = 0; this_other_car < 0x27; this_other_car++) {
+            if (time_is_faster(0, *(int *)(local_9 + this_other_car * 0xc), *(int *)(local_8 + this_other_car * 0xc), *(int *)(local_12 + this_other_car * 0xc), 0, the_other_minutes, other_seconds_4, other_fraction_8) != 0) {
+                this_car = this_other_car;
+                the_other_minutes = *(int *)(local_9 + this_other_car * 0xc);
+                other_seconds_4 = *(int *)(local_8 + this_other_car * 0xc);
+                other_fraction_8 = *(int *)(local_12 + this_other_car * 0xc);
             }
         }
-        cars[_f.car].grid_slot = _f.car_4;
-        *(int *)(_f.local_1d4 + _f.car * 0xc) = 0x2710;
-        *(int *)(_f.local_1d0 + _f.car * 0xc) = 0x2710;
-        *(int *)(_f.local_1cc + _f.car * 0xc) = 0x2710;
+        cars[this_car].grid_slot = other_car;
+        *(int *)(local_9 + this_car * 0xc) = 0x2710;
+        *(int *)(local_8 + this_car * 0xc) = 0x2710;
+        *(int *)(local_12 + this_car * 0xc) = 0x2710;
     }
 }

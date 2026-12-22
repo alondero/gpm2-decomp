@@ -8,19 +8,17 @@ int rand();
 
 void FUN_0042be60(void)
 {
-    struct {
-        int i;
-        int experience;
-        int j;
-    } s;
+    int j;
+    int the_experience;
+    int n;
 
-    for (s.i = 0; s.i < 0x1e; s.i = s.i + 1) {
-        if (drivers[s.i + 48].races == 0) {
-            s.experience = (int)(char)drivers[s.i + 48].experience;
-            for (s.j = 0; s.j < 0xc; s.j = s.j + 1) {
-                (&DAT_006adb2b)[s.j + (s.i + 0x30) * 0xae] = (char)((rand() << 2) / 0x7fff);
+    for (n = 0; n < 0x1e; n = n + 1) {
+        if (drivers[n + 48].races == 0) {
+            the_experience = (int)(char)drivers[n + 48].experience;
+            for (j = 0; j < 0xc; j = j + 1) {
+                (&DAT_006adb2b)[j + (n + 0x30) * 0xae] = (char)((rand() << 2) / 0x7fff);
             }
-            drivers[s.i + 48].experience = s.experience;
+            drivers[n + 48].experience = the_experience;
         }
     }
 }

@@ -7,17 +7,15 @@ extern int page_choice_1;
 
 int FUN_00461fe0(int team)
 {
-    struct {
-        int loop;
-        int score;
-        int dead;
-    } frame;
+    int score_9;
+    int this_dead;
+    int this_loop;
 
-    frame.loop = 0;
-    frame.dead = page_choice_1;
-    frame.score = 100;
-    for (; frame.loop < 0x13; frame.loop = frame.loop + 1) {
-        frame.score -= teams[team].part_allocation[frame.loop];
+    this_loop = 0;
+    this_dead = page_choice_1;
+    score_9 = 100;
+    for (; this_loop < 0x13; this_loop = this_loop + 1) {
+        score_9 -= teams[team].part_allocation[this_loop];
     }
-    return frame.score;
+    return score_9;
 }

@@ -22,27 +22,25 @@ int sprintf();
 
 void FUN_0046afe0(int redraw)
 {
-    struct {
-        int format;
-        int sVar1;
-        int iVar2;
-        char text[200];
-        int percent;
-    } s;
+    int the_percent;
+    int local_1;
+    char the_text[200];
+    int local_2;
+    int format_2;
 
-    s.sVar1 = *(short *)(&DAT_006b47ac + page_choice_2 * 0x90 + page_choice_1 * 0x1b0);
+    local_2 = *(short *)(&DAT_006b47ac + page_choice_2 * 0x90 + page_choice_1 * 0x1b0);
     if (redraw != 0) {
         restore_area(0xf, 0x165, 0x226, 0xe);
         restore_area(0xd1, 0x17e, 0xb3, 0x10);
     }
-    s.iVar2 = s.sVar1 * 100 / 128;
-    s.percent = 100 - s.iVar2;
+    local_1 = local_2 * 100 / 128;
+    the_percent = 100 - local_1;
     draw_picture(0, DAT_0068118c, 0x168, 0x10, 0xc, page_button_pictures + 0x9060);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x26b3, &text_buffer, 0xff);
-    s.format = (int)&text_buffer;
-    sprintf(s.text, s.format, s.iVar2, s.percent);
-    draw_text(s.text, 0xd1, 0x17e, 0);
+    format_2 = (int)&text_buffer;
+    sprintf(the_text, format_2, local_1, the_percent);
+    draw_text(the_text, 0xd1, 0x17e, 0);
     if (redraw != 0) {
         show_area(0x16, 0x165, 0x230, 0x28);
     }

@@ -5,7 +5,7 @@ extern unsigned short DAT_007191f4;
 int FUN_004b38f0(void);
 int __stdcall mciSendCommandA(int, int, int, int);
 
-void FUN_004b38b0(void)
+void stop_wave(void)
 {
     FUN_004b38f0();
     if (DAT_007191f4 != 0) {

@@ -10,7 +10,7 @@ __declspec(dllimport) int __stdcall InsertMenuA(int menu, int position, int flag
 __declspec(dllimport) int __stdcall LoadMenuA(int instance, int name);
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int string_id, char *text, int size);
 
-void FUN_00523150(void)
+void add_system_menu(void)
 {
     int menu_8;
     int mm;

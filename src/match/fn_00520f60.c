@@ -13,26 +13,24 @@ void send_race_action();
 
 void FUN_00520f60(int pp, int mm, int now)
 {
-    struct frame {
-        int value;
-        int y;
-        int x;
-        int xx;
-    } f;
+    int the_xx;
+    int x;
+    int the_value;
+    int y;
 
-    f.xx = 0x86;
-    f.x = 0x1e;
-    f.y = 0x1ac;
+    the_xx = 0x86;
+    x = 0x1e;
+    y = 0x1ac;
     if (session_type == 2) {
         if (mm != 0) {
-            f.value = (pp + 0) * f.xx / mm;
+            the_value = pp * the_xx / mm;
         } else {
-            f.value = 0;
+            the_value = 0;
         }
-        restore_area(f.x, f.y, 0x8d, 0x1c);
-        draw_bar(f.x + 4, f.y + 5, f.xx, 0x15, f.value, f.xx, 4);
+        restore_area(x, y, 0x8d, 0x1c);
+        draw_bar(x + 4, y + 5, the_xx, 0x15, the_value, the_xx, 4);
         if (now != 0) {
-            show_area(f.x, f.y, 0x8d, 0x1c);
+            show_area(x, y, 0x8d, 0x1c);
         }
         if (network_mode != 0 && network_player + 0 == 0) {
             send_race_action(0, 0, 0x67, DAT_0066d266, DAT_0066d1ac);

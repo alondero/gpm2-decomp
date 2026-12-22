@@ -10,17 +10,15 @@ int FUN_004d54c0(HWND dialog, int index);
 
 unsigned int __stdcall FUN_004d5040(HWND handle, unsigned short param_2, unsigned short param_3, int param_4)
 {
-    struct {
-        int i;
-        HWND pHVar1;
-    } s;
+    HWND pHVar1_2;
+    int i;
 
     switch (param_2) {
     case 0x110:
-        s.pHVar1 = GetDlgItem(handle, 0x3ee);
-        for (s.i = 0; s.i < 0x4e; s.i = s.i + 1) {
+        pHVar1_2 = GetDlgItem(handle, 0x3ee);
+        for (i = 0; i < 0x4e; i = i + 1) {
         }
-        SendMessageA(s.pHVar1, 0x186, 0, 0);
+        SendMessageA(pHVar1_2, 0x186, 0, 0);
         FUN_004d54c0(handle, 0);
         return 1;
     case 0x111:
@@ -29,9 +27,9 @@ unsigned int __stdcall FUN_004d5040(HWND handle, unsigned short param_2, unsigne
             EndDialog(handle, 0);
             return 1;
         case 0x3ee:
-            s.pHVar1 = GetDlgItem(handle, 0x3ee);
+            pHVar1_2 = GetDlgItem(handle, 0x3ee);
             FUN_004d5190(handle, DAT_005c9495);
-            DAT_005c9495 = SendMessageA(s.pHVar1, 0x188, 0, 0);
+            DAT_005c9495 = SendMessageA(pHVar1_2, 0x188, 0, 0);
             FUN_004d54c0(handle, DAT_005c9495);
             return 1;
         }

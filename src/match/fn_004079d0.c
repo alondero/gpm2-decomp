@@ -3,8 +3,8 @@
 
 extern int DAT_00713d38;
 extern int DAT_00713d3c;
-extern int DAT_00715068;
-extern int DAT_0071506c;
+extern int timer_periods;
+extern int timer_is_held;
 
 void FUN_004079d0(int param_1)
 {
@@ -17,10 +17,10 @@ void FUN_004079d0(int param_1)
         mode = 4;
     }
     param_1 &= ~2;
-    if ((param_1 == 0) && (DAT_00715068 != 0)) {
+    if ((param_1 == 0) && (timer_periods != 0)) {
         ((void (*)(int))DAT_00713d38)(mode);
     }
-    else if ((param_1 == 1) && (DAT_0071506c != 0)) {
+    else if ((param_1 == 1) && (timer_is_held != 0)) {
         ((void (*)(int))DAT_00713d3c)(mode);
     }
 }

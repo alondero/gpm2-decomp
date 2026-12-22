@@ -116,20 +116,20 @@ struct team {
     unsigned char training_area;        /* +0x0dc */
     unsigned char test_laps;            /* +0x0dd laps for the next test, 3 to 100 */
     unsigned char tests_today;          /* +0x0de two at most */
-    unsigned char field_0df;            /* +0x0df */
-    unsigned char field_0e0;            /* +0x0e0 */
-    unsigned char field_0e1;            /* +0x0e1 flags */
+    unsigned char races_since_test;     /* +0x0df at 4 the staff lose morale and it starts again */
+    unsigned char technology_enquiries; /* +0x0e0 string 0x1edd: more only after the next race */
+    unsigned char test_benefits;        /* +0x0e1 one bit for each test programme, strings 0x234b to 0x2350 */
     unsigned char field_0e2;            /* +0x0e2 */
     char unknown_0e3;                   /* +0x0e3 */
     int insurance_premium[3];           /* +0x0e4 by seat; docs/FINANCE.md */
     int insurance_policy[3];            /* +0x0f0 by seat, bits */
     int insurance_cost;                 /* +0x0fc */
-    unsigned char field_100[26][6];     /* +0x100 by sponsor */
+    unsigned char sponsor_time[26][6];  /* +0x100 by sponsor; [0] is the percentage of time given to it, string 0x1f44 */
     unsigned short sponsor_interest[26]; /* +0x19c by sponsor */
     int sponsor_income;                 /* +0x1d0 total signed (FUN_0047b0f0) */
     unsigned char sponsor_offers[26];   /* +0x1d4 offers made to each sponsor */
     unsigned char sponsor_count;        /* +0x1ee */
-    unsigned char field_1ef;            /* +0x1ef percent */
+    unsigned char merchandising_time;   /* +0x1ef percent of the commercial department's time, string 0x1f47 */
     unsigned char sponsor[30];          /* +0x1f0 by place on the car; 0xff is empty */
     int sponsor_value[30];              /* +0x20e */
     unsigned char sponsor_races_left[30]; /* +0x286 */
@@ -153,7 +153,7 @@ struct team {
     unsigned char field_628;            /* +0x628 */
     unsigned char best_part[19];        /* +0x629 highest part number reached, by component */
     unsigned char part_owned[19][16];   /* +0x63c by component and part number; 0x10 is empty */
-    int field_76c;                      /* +0x76c */
+    int last_merchandising_time;        /* +0x76c copy taken when the interest of the sponsors is worked out */
     unsigned char times_cheated;        /* +0x770 "Times Cheated" */
     unsigned char absent;               /* +0x771 not at this race (docs/RACE-CAR-STATE.md) */
     unsigned char dismissals;           /* +0x772 contracts bought out this season; people refuse to sign above 5 */
@@ -216,7 +216,7 @@ struct team {
     int parts_cost;                     /* +0xe42 per race */
     unsigned char field_e46;            /* +0xe46 */
     unsigned char field_e47;            /* +0xe47 */
-    unsigned char field_e48[6][3];      /* +0xe48 */
+    unsigned char setup_is_known[6][3]; /* +0xe48 by setup item and seat: 1 after a lap with it, 0 when it changes */
     unsigned char difficulty;           /* +0xe5a */
     char unknown_e5b[29];               /* +0xe5b */
 };

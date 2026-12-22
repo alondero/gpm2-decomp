@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00537770.
 
-int FUN_00535ee0();
+int find_machine_by_conversation();
 
-void FUN_00537770(int param_1)
+void FUN_00537770(int conversation)
 {
-    int aa;
+    int machine;
 
-    aa = FUN_00535ee0(param_1);
+    machine = find_machine_by_conversation(conversation);
 }

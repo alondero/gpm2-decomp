@@ -8,35 +8,33 @@ unsigned char * newest_part(int team, int component);
 
 int FUN_0045b510(int team, int component, int other_part)
 {
-    struct {
-        int skill;
-        int part;
-        int result;
-    } f;
+    int the_result;
+    int this_part;
+    int the_skill;
 
-    f.result = 0;
-    f.part = (unsigned int)teams[team].part_owned[component][other_part];
-    if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == f.part) {
-        f.skill = newest_part(team, component);
-        if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == f.skill) {
-            ++f.skill;
+    the_result = 0;
+    this_part = (unsigned int)teams[team].part_owned[component][other_part];
+    if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == this_part) {
+        the_skill = newest_part(team, component);
+        if ((unsigned int)(unsigned char)(&part_count)[component] - 1 == the_skill) {
+            ++the_skill;
         }
-        f.result = (f.skill * 100) / (int)(unsigned int)(unsigned char)(&part_count)[component];
-        f.result = f.result + 5;
+        the_result = (the_skill * 100) / (int)(unsigned int)(unsigned char)(&part_count)[component];
+        the_result = the_result + 5;
     }
     else {
         if (other_part != 0) {
-            f.result = ((other_part + 1) * 100) /
+            the_result = ((other_part + 1) * 100) /
                 (int)(unsigned int)(unsigned char)(&part_count)[component];
         }
         else {
             if (other_part == 0) {
-                f.result = 1;
+                the_result = 1;
             }
         }
     }
-    if (100 < f.result) {
-        f.result = 100;
+    if (100 < the_result) {
+        the_result = 100;
     }
-    return f.result;
+    return the_result;
 }

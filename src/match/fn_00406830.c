@@ -6,7 +6,7 @@
 extern char DAT_006db300;
 extern char text_colour;
 extern char panel_text;
-extern char DAT_006dfb10;
+extern char panel_pictures;
 extern char DAT_006e575c[];
 extern int icon_bar_pictures;
 extern int DAT_006f7374;
@@ -18,39 +18,37 @@ int FUN_0046f310(int control, unsigned int text_x, unsigned int text, unsigned i
 
 void draw_panel_control(int control, int flags)
 {
-    struct frame {
-        int i;
-        int y;
-        int tiles;
-        int x;
-        int picture;
-        int x_2;
-        unsigned int local_c;
-        unsigned int local_8;
-    } f;
+    int x_2;
+    unsigned int local_9;
+    unsigned int local_8;
+    int j;
+    int i;
+    int this_tiles;
+    int the_picture;
+    int k;
 
-    f.x = panel_controls[control].left;
-    f.y = panel_controls[control].top;
-    f.tiles = panel_controls[control].tiles;
-    f.x_2 = f.x;
-    f.local_8 = 0;
-    f.local_c = 0;
+    i = panel_controls[control].left;
+    j = panel_controls[control].top;
+    this_tiles = panel_controls[control].tiles;
+    x_2 = i;
+    local_8 = 0;
+    local_9 = 0;
     if ((control == -1) || ((DAT_006e575c[control * 0x40] & 1) == 1)) return;
     if (((panel_controls[control].type != 4) &&
         (panel_controls[control].type != 9)) &&
         (panel_controls[control].type != 10)) {
         if ((flags & 0x40) != 0) {
-            f.picture = panel_controls[control].pressed_picture;
-            f.local_8 = 1;
-            f.local_c = 1;
+            the_picture = panel_controls[control].pressed_picture;
+            local_8 = 1;
+            local_9 = 1;
         }
         else {
-            f.picture = panel_controls[control].picture;
+            the_picture = panel_controls[control].picture;
         }
         if (((panel_controls[control].type == 8) ||
             (panel_controls[control].type == 0x10)) ||
             (panel_controls[control].type == 0x20)) {
-            draw_shadowed_picture(f.picture, f.x, f.y, 0x14, 0x14, &DAT_006db300);
+            draw_shadowed_picture(the_picture, i, j, 0x14, 0x14, &DAT_006db300);
             if ((flags & 4) != 0) goto function_end;
             refresh_area(panel_controls[control].left, panel_controls[control].top,
                 panel_controls[control].field_38,
@@ -59,7 +57,7 @@ void draw_panel_control(int control, int flags)
         }
         else if ((panel_controls[control].type == 2) &&
             (panel_controls[control].tiles == -2)) {
-            draw_shadowed_picture(f.picture, f.x, f.y, 0x20, 0x20, &DAT_006dfb10);
+            draw_shadowed_picture(the_picture, i, j, 0x20, 0x20, &panel_pictures);
             if ((flags & 4) != 0) goto function_end;
             refresh_area(panel_controls[control].left, panel_controls[control].top,
                 panel_controls[control].field_38,
@@ -79,45 +77,45 @@ void draw_panel_control(int control, int flags)
             return;
         }
         if (panel_controls[control].field_14 == 0) {
-            draw_shadowed_picture(f.picture, f.x, f.y, 0x20, 0x20, &DAT_006dfb10);
-            f.picture = f.picture + 1;
-            if (0 < f.tiles) {
-                for (f.i = 0; f.i < f.tiles; f.i = f.i + 1) {
-                    f.x = f.x + 0x20;
-                    draw_shadowed_picture(f.picture, f.x, f.y, 0x20, 0x20, &DAT_006dfb10);
+            draw_shadowed_picture(the_picture, i, j, 0x20, 0x20, &panel_pictures);
+            the_picture = the_picture + 1;
+            if (0 < this_tiles) {
+                for (k = 0; k < this_tiles; k = k + 1) {
+                    i = i + 0x20;
+                    draw_shadowed_picture(the_picture, i, j, 0x20, 0x20, &panel_pictures);
                 }
             }
-            f.picture = f.picture + 1;
-            f.x = f.x + 0x20;
-            draw_shadowed_picture(f.picture, f.x, f.y, 0x20, 0x20, &DAT_006dfb10);
+            the_picture = the_picture + 1;
+            i = i + 0x20;
+            draw_shadowed_picture(the_picture, i, j, 0x20, 0x20, &panel_pictures);
         }
         else if (panel_controls[control].type == -0x8000) {
-            draw_shadowed_picture(f.picture, f.x, f.y, 0x14, 0x14, icon_bar_pictures);
+            draw_shadowed_picture(the_picture, i, j, 0x14, 0x14, icon_bar_pictures);
         }
         else {
-            draw_shadowed_picture(f.picture, f.x, f.y, 0x3c, 0x2c, DAT_006f7374);
+            draw_shadowed_picture(the_picture, i, j, 0x3c, 0x2c, DAT_006f7374);
         }
         text_colour = 0xb;
         if (panel_controls[control].type == 2) {
-            f.x_2 = f.x_2 + 0x28;
-            draw_text(&panel_text + control * 0x32, f.x_2, f.y + 8, 0xb);
+            x_2 = x_2 + 0x28;
+            draw_text(&panel_text + control * 0x32, x_2, j + 8, 0xb);
         }
         else {
-            f.x_2 = panel_controls[control].text_x + f.local_8;
-            draw_text(&panel_text + control * 0x32, f.x_2,
-                panel_controls[control].top + f.local_c + 8, 0xb);
+            x_2 = panel_controls[control].text_x + local_8;
+            draw_text(&panel_text + control * 0x32, x_2,
+                panel_controls[control].top + local_9 + 8, 0xb);
         }
         if (panel_controls[control].field_30 != 0) {
-            draw_line(panel_controls[control].field_34 + f.x_2 - 1,
-                panel_controls[control].top + f.local_c + 0x13,
+            draw_line(panel_controls[control].field_34 + x_2 - 1,
+                panel_controls[control].top + local_9 + 0x13,
                 (panel_controls[control].field_30 | 0) +
-                panel_controls[control].field_34 + f.x_2 - 1,
-                panel_controls[control].top + f.local_c + 0x13, 10);
-            draw_line(panel_controls[control].field_34 + f.x_2,
-                panel_controls[control].top + f.local_c + 0x14,
+                panel_controls[control].field_34 + x_2 - 1,
+                panel_controls[control].top + local_9 + 0x13, 10);
+            draw_line(panel_controls[control].field_34 + x_2,
+                panel_controls[control].top + local_9 + 0x14,
                 (panel_controls[control].field_30 | 0) +
-                panel_controls[control].field_34 + f.x_2,
-                panel_controls[control].top + f.local_c + 0x14, 0xb);
+                panel_controls[control].field_34 + x_2,
+                panel_controls[control].top + local_9 + 0x14, 0xb);
         }
     }
     if ((flags & 4) != 0) goto function_end;

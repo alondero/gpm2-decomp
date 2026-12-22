@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005037c0.
 
-extern int DAT_0054e6c0;
+extern int link_choice;
 extern int main_window;
 extern int DAT_0071b828;
 void centre_window(int handle, int other_handle);
@@ -21,7 +21,7 @@ int __stdcall FUN_005037c0(int dialog, int message, int wparam, int lparam)
     switch (message) {
     case 0x110:
         centre_window(dialog, main_window);
-        SetWindowTextA(GetDlgItem(dialog, 0x3e8), (char *)&DAT_0054e6c0 + 0x34);
+        SetWindowTextA(GetDlgItem(dialog, 0x3e8), (char *)&link_choice + 0x34);
         return 1;
     case 0xf:
         dc = GetDC(dialog);
@@ -30,9 +30,9 @@ int __stdcall FUN_005037c0(int dialog, int message, int wparam, int lparam)
     case 0x111:
         switch (wparam) {
         case 1:
-            GetWindowTextA(GetDlgItem(dialog, 0x3e8), (char *)&DAT_0054e6c0 + 0x34, 0xc8);
-            if (strlen((char *)&DAT_0054e6c0 + 0x34) > 1 && ((char *)&DAT_0054e6c0)[strlen((char *)&DAT_0054e6c0 + 0x34) + 0x33] != 0x5c) {
-                strcat((char *)&DAT_0054e6c0 + 0x34, (char *)&DAT_0071b828);
+            GetWindowTextA(GetDlgItem(dialog, 0x3e8), (char *)&link_choice + 0x34, 0xc8);
+            if (strlen((char *)&link_choice + 0x34) > 1 && ((char *)&link_choice)[strlen((char *)&link_choice + 0x34) + 0x33] != 0x5c) {
+                strcat((char *)&link_choice + 0x34, (char *)&DAT_0071b828);
             }
         case 2:
             EndDialog(dialog, 1);

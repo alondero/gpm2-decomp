@@ -21,56 +21,52 @@ int FUN_00476520(int param_1);
 
 void draw_design_spending_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        char * slot7;
-        char * slot6;
-        char * slot3;
-        char * slot2;
-        char * slot5;
-        char * slot4;
-        char * slot1;
-        char * slot0;
-        int i;
-        int x;
-    } _f;
-#pragma pack(pop)
+    char *slot7_2;
+    char *slot6_2;
+    char *slot3_2;
+    char *slot2_2;
+    char *slot5_2;
+    char *slot4_2;
+    char *slot1_2;
+    char *slot0_2;
+    int j;
+    int i;
 
     text_colour = 0xb;
     switch (page_choice_1) {
     case 0:
         draw_page_background(0x14);
         LoadStringA(app_instance, 0x17f2, &text_buffer, 0xff);
-        _f.slot0 = &text_buffer;
-        draw_text(_f.slot0, 0x1e, 0x40, 6);
+        slot0_2 = &text_buffer;
+        draw_text(slot0_2, 0x1e, 0x40, 6);
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x17f3, &text_buffer, 0xff);
-        _f.slot1 = &text_buffer;
-        _f.x = draw_text(_f.slot1, 0x1e, 0x5a, 0);
+        slot1_2 = &text_buffer;
+        i = draw_text(slot1_2, 0x1e, 0x5a, 0);
         page_controls[1].picture = 0xf;
         page_controls[2].picture = 0x13;
         break;
     case 2:
         draw_page_background(0x15);
         LoadStringA(app_instance, 0x17f4, &text_buffer, 0xff);
-        _f.slot4 = &text_buffer;
-        draw_text(_f.slot4, 0x1e, 0x40, 6);
+        slot4_2 = &text_buffer;
+        draw_text(slot4_2, 0x1e, 0x40, 6);
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x17f5, &text_buffer, 0xff);
-        _f.slot5 = &text_buffer;
-        _f.x = draw_text(_f.slot5, 0x1e, 0x5a, 0);
+        slot5_2 = &text_buffer;
+        i = draw_text(slot5_2, 0x1e, 0x5a, 0);
         page_controls[1].picture = 0x13;
         page_controls[2].picture = 0x11;
         break;
     case 1:
         draw_page_background(0x16);
         LoadStringA(app_instance, 0x17f6, &text_buffer, 0xff);
-        _f.slot2 = &text_buffer;
-        draw_text(_f.slot2, 0x1e, 0x40, 6);
+        slot2_2 = &text_buffer;
+        draw_text(slot2_2, 0x1e, 0x40, 6);
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x17f7, &text_buffer, 0xff);
-        _f.slot3 = &text_buffer;
-        _f.x = draw_text(_f.slot3, 0x1e, 0x5a, 0);
+        slot3_2 = &text_buffer;
+        i = draw_text(slot3_2, 0x1e, 0x5a, 0);
         page_controls[1].picture = 0x11;
         page_controls[2].picture = 0xf;
         break;
@@ -78,18 +74,18 @@ void draw_design_spending_page(void)
     page_controls[1].pressed_picture = page_controls[1].picture - 1;
     page_controls[2].pressed_picture = page_controls[2].picture - 1;
     LoadStringA(app_instance, 0x17f8, &text_buffer, 0xff);
-    _f.slot6 = &text_buffer;
-    draw_text(_f.slot6, 0x1e, 0x6a, 0);
+    slot6_2 = &text_buffer;
+    draw_text(slot6_2, 0x1e, 0x6a, 0);
     LoadStringA(app_instance, 0x17f9, &text_buffer, 0xff);
-    _f.slot7 = &text_buffer;
-    draw_text(_f.slot7, 0x1e, 0x7a, 0);
-    for (_f.i = 0; _f.i < teams[player_team].line_share[page_choice_1].active_lines
-        ; _f.i = _f.i + 1) {
-        FUN_00475ec0(_f.i, 0, 0);
+    slot7_2 = &text_buffer;
+    draw_text(slot7_2, 0x1e, 0x7a, 0);
+    for (j = 0; j < teams[player_team].line_share[page_choice_1].active_lines
+        ; j = j + 1) {
+        FUN_00475ec0(j, 0, 0);
         text_colour = 100;
-        draw_text((&PTR_s_Active_Suspension_0071e6f8)[_f.i], 0x32, _f.i * 0x14 + 0x82, 0);
-        draw_picture(teams[player_team].line_progress[_f.i] / 0xb, 0x1e,
-            _f.i * 0x14 + 0x7e, 0x10, 0x10, graphics_buffer);
+        draw_text((&PTR_s_Active_Suspension_0071e6f8)[j], 0x32, j * 0x14 + 0x82, 0);
+        draw_picture(teams[player_team].line_progress[j] / 0xb, 0x1e,
+            j * 0x14 + 0x7e, 0x10, 0x10, graphics_buffer);
     }
     FUN_00476520(0);
 }

@@ -20,21 +20,19 @@ unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
 void FUN_00485500(void)
 {
-    struct {
-        int packettype;
-        int packetzero;
-        int index;
-    } frame;
+    int the_index;
+    int this_packetzero;
+    int the_packettype;
 
     switch (active_control) {
     case 1:
-        for (frame.index = (int)car_count - 1; frame.index >= 0; frame.index = frame.index - 1) {
-            if (FUN_00485fc0(frame.index) != 0) {
-                if (mouse_is_inside(cars[frame.index].x - 1,
-                    cars[frame.index].y - 1,
-                    cars[frame.index].x + 0x11,
-                    cars[frame.index].y + 0xc) != 0) {
-                    show_car_details_panel(frame.index);
+        for (the_index = (int)car_count - 1; the_index >= 0; the_index = the_index - 1) {
+            if (FUN_00485fc0(the_index) != 0) {
+                if (mouse_is_inside(cars[the_index].x - 1,
+                    cars[the_index].y - 1,
+                    cars[the_index].x + 0x11,
+                    cars[the_index].y + 0xc) != 0) {
+                    show_car_details_panel(the_index);
                     break;
                 }
             }
@@ -50,9 +48,9 @@ void FUN_00485500(void)
     default:
         DAT_0066d3b2 = 0;
         if (network_mode != 0) {
-            frame.packettype = 6;
-            frame.packetzero = 0;
-            send_packet(0x1d, 0, 0xfe, 0, &frame.packettype, 8);
+            the_packettype = 6;
+            this_packetzero = 0;
+            send_packet(0x1d, 0, 0xfe, 0, &the_packettype, 8);
         }
         show_race_page();
         restore_window(0);

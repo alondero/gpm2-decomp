@@ -48,50 +48,45 @@ extern int set_session_started();
 extern int FUN_0050b0c0();
 extern int FUN_0050bf20();
 extern int FUN_0050c410();
-extern int FUN_00523130();
+extern int remove_system_menu();
 
 void show_start_lights_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        unsigned char local_24;
-        char pad_1[3];
-        int data;
-        int local_1c;
-        char name[12];
-        char buffer[8];
-        int car;
-    } _f;
-#pragma pack(pop)
+    int car_2;
+    int local_1c;
+    char other_name[12];
+    char the_buffer[8];
+    unsigned char local_24;
+    int the_data;
 
     race_view_on = 1;
     DAT_00651474 = 0;
     DAT_00651596 = DAT_0067db28;
     DAT_00651b0c = DAT_00651596;
     FUN_00486220();
-    for (_f.car = 0; _f.car < 0x27; _f.car++) {
-        if (cars[_f.car].status < 8) {
-            cars[_f.car].status = (char)session_type;
+    for (car_2 = 0; car_2 < 0x27; car_2++) {
+        if (cars[car_2].status < 8) {
+            cars[car_2].status = (char)session_type;
         }
     }
     if ((stages_to_play >> session_type - 1 & 1) != 0) {
-        *(struct block_12 *)_f.name = *(struct block_12 *)DAT_0071bea4;
-        memset(_f.buffer, 0, 8);
-        load_file((int)_f.name, graphics_buffer, 0x2e40);
+        *(struct block_12 *)other_name = *(struct block_12 *)DAT_0071bea4;
+        memset(the_buffer, 0, 8);
+        load_file((int)other_name, graphics_buffer, 0x2e40);
         load_file("stlites.edy", graphics_buffer + 0x4e20, 0x1a40);
         if (session_type == 5) {
             play_music(0x2f, 0);
         }
         if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
-            _f.data = 4;
-            _f.local_1c = session_type;
-            send_packet(0x1d, 0, 0xfe, 0, (int)&_f.data, 8);
+            the_data = 4;
+            local_1c = session_type;
+            send_packet(0x1d, 0, 0xfe, 0, (int)&the_data, 8);
         }
         control_pictures = page_button_pictures;
         DAT_0061b26e = 0;
         DAT_0061b262 = 1;
         if (network_mode != 0 && network_mode == 2) {
-            FUN_00523130();
+            remove_system_menu();
         }
         open_page((int)draw_start_lights_page, (int)start_lights_page_action, (int)no_key_action);
         add_control(0, (int)DAT_0071bebc, 0x23a, 0x199, 0, 0x400d, 0, 7, 0);
@@ -115,9 +110,9 @@ void show_start_lights_page(void)
                 session_type--;
             }
             set_session_started(0);
-            _f.local_24 = (char)session_type;
+            local_24 = (char)session_type;
             session_type++;
-            if (_f.local_24 >= 5) {
+            if (local_24 >= 5) {
                 FUN_0050bf20();
             }
             else {

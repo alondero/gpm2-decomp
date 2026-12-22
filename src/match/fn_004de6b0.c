@@ -5,7 +5,7 @@
 
 extern char mail_count[];
 
-void FUN_004de6b0(int team)
+void remove_deleted_mail(int team)
 {
     int the_message;
     int message;

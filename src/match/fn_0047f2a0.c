@@ -6,19 +6,15 @@ extern char DAT_0069ec30[];
 
 int FUN_0047f2a0(int team)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int result;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int i;
+    int this_result;
+    int local_1;
 
-    _f.i = 0;
-    _f.local_4 = page_choice_1;
-    _f.result = 0x64;
-    for (; _f.i < 0x1a; _f.i++) {
-        _f.result -= *(unsigned char *)((int)((unsigned int)(int)DAT_0069ec30 + ((team + 0) * 0xe78)) + _f.i * 6);
+    i = 0;
+    local_1 = page_choice_1;
+    this_result = 0x64;
+    for (; i < 0x1a; i++) {
+        this_result -= *(unsigned char *)((int)((unsigned int)(int)DAT_0069ec30 + (team * 0xe78)) + i * 6);
     }
-    return _f.result;
+    return this_result;
 }

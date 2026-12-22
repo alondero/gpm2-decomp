@@ -3,7 +3,7 @@
 
 #include "control.h"
 
-extern unsigned int DAT_006803c4;
+extern unsigned int text_field_flags;
 extern unsigned char panel_text;
 extern unsigned int panel_control;
 extern unsigned int DAT_00717ca4;
@@ -11,8 +11,8 @@ int FUN_0046f210(int control, unsigned int text_x, unsigned int text, unsigned i
 
 void FUN_0046f430(int control)
 {
-    DAT_006803c4 = 0;
+    text_field_flags = 0;
     DAT_00717ca4 = panel_control;
     FUN_0046f210(control, panel_controls[control].text_x,
-        &panel_text + control * 0x32, DAT_006803c4 | 2);
+        &panel_text + control * 0x32, text_field_flags | 2);
 }

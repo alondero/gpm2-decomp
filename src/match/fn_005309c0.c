@@ -34,64 +34,60 @@ int strcpy();
 
 void FUN_005309c0(unsigned char *name)
 {
-#pragma pack(push, 1)
-    struct {
-        char *slot2;
-        int y0;
-        char *slot1;
-        char *slot0;
-        int row;
-        int y;
-        int x;
-        unsigned char *cursor;
-        unsigned char *base;
-        int count;
-        char text [200];
-    } fr;
-#pragma pack(pop)
+    int this_count;
+    unsigned char *the_base;
+    char *slot1_2;
+    int this_row;
+    int f;
+    char *slot0_2;
+    char *slot2_5;
+    int the_y0;
+    unsigned char *this_cursor;
+    char text_9[200];
+    int g;
 
-    fr.cursor = name;
-    fr.base = fr.cursor;
+    this_cursor = name;
+    the_base = this_cursor;
     close_notice();
     draw_qualifying_times_page();
-    if (fr.cursor[2] != 0) {
+    if (this_cursor[2] != 0) {
         LoadStringA(app_instance, 0x2670, &text_buffer, 0xff);
-        fr.slot0 = &text_buffer;
-        sprintf(fr.text, fr.slot0, (unsigned int)fr.cursor[4], (unsigned int)fr.cursor[5], (int)*(short *)(fr.cursor + 6));
+        slot0_2 = &text_buffer;
+        sprintf(text_9, slot0_2, (unsigned int)this_cursor[4], (unsigned int)this_cursor[5], (int)*(short *)(this_cursor + 6));
         text_colour = 0xdc;
-        draw_text(fr.text, 8, 0x178, 0);
+        draw_text(text_9, 8, 0x178, 0);
     }
     text_colour = 0xdc;
-    draw_picture(fr.cursor[1] + 0x4e, 0x140, 0x176, 0x14, 0x14, icon_bar_pictures);
-    LoadStringA(app_instance, fr.cursor[1] + 0x267b, &text_buffer, 0xff);
-    fr.slot1 = &text_buffer;
-    draw_text(fr.slot1, 0x159, 0x178, 0);
-    fr.count = (unsigned int)*fr.cursor;
-    qualifying_count = (unsigned short)fr.count;
-    for (fr.row = 0; fr.row < ((int)(unsigned int)fr.count + 0); fr.row = fr.row + 1) {
-        fr.cursor = fr.cursor + 8;
-        if (fr.row >= 0xd) {
-            fr.x = 0x144;
+    draw_picture(this_cursor[1] + 0x4e, 0x140, 0x176, 0x14, 0x14, icon_bar_pictures);
+    LoadStringA(app_instance, this_cursor[1] + 0x267b, &text_buffer, 0xff);
+    slot1_2 = &text_buffer;
+    draw_text(slot1_2, 0x159, 0x178, 0);
+    this_count = (unsigned int)*this_cursor;
+    qualifying_count = (unsigned short)this_count;
+    for (this_row = 0; this_row < ((int)(unsigned int)this_count + 0); this_row = this_row + 1) {
+        this_cursor = this_cursor + 8;
+        if (this_row >= 0xd) {
+            f = 0x144;
         }
         else {
-            fr.x = 7;
+            f = 7;
         }
-        if (fr.row >= 0xd) {
-            fr.y0 = (fr.row - 0xd) * 0x10;
-        }
-        else {
-            fr.y0 = fr.row << 4;
-        }
-        fr.y = fr.y0 + 0x98;
-        if (*(short *)(fr.cursor + 6) == 9999) {
-            strcpy(fr.text, &DAT_0071c7a8);
+        if (this_row >= 0xd) {
+            the_y0 = (this_row - 0xd) * 0x10;
         }
         else {
-            sprintf(fr.text, s___2d__0071c7ac, fr.row + 1);
+            the_y0 = this_row << 4;
         }
-        (&DAT_006b1cb2)[fr.row * 0xd] = (unsigned short)fr.cursor[3];
-        if (fr.cursor[3] == 1) {
-            if (teams[(unsigned int)fr.cursor[1]].control == 1) {
+        g = the_y0 + 0x98;
+        if (*(short *)(this_cursor + 6) == 9999) {
+            strcpy(text_9, &DAT_0071c7a8);
+        }
+        else {
+            sprintf(text_9, s___2d__0071c7ac, this_row + 1);
+        }
+        (&DAT_006b1cb2)[this_row * 0xd] = (unsigned short)this_cursor[3];
+        if (this_cursor[3] == 1) {
+            if (teams[(unsigned int)this_cursor[1]].control == 1) {
                 text_colour = 0xdc;
             }
             else {
@@ -101,36 +97,36 @@ void FUN_005309c0(unsigned char *name)
         else {
             text_colour = 100;
         }
-        draw_text(fr.text, fr.x, fr.y, 0);
-        draw_text(driver_name((unsigned int)fr.cursor[0]), fr.x + 0x16, fr.y, 0);
-        draw_text(&team_names + (unsigned int)teams[(unsigned int)fr.cursor[1]].name * 0x14,
-            fr.x + 0x8a, fr.y, 0);
-        if (*(short *)(fr.cursor + 6) == 9999) {
-            strcpy(fr.text, s__________0071c7b4);
+        draw_text(text_9, f, g, 0);
+        draw_text(driver_name((unsigned int)this_cursor[0]), f + 0x16, g, 0);
+        draw_text(&team_names + (unsigned int)teams[(unsigned int)this_cursor[1]].name * 0x14,
+            f + 0x8a, g, 0);
+        if (*(short *)(this_cursor + 6) == 9999) {
+            strcpy(text_9, s__________0071c7b4);
         }
         else {
-            sprintf(fr.text, s___2d___2d___3d_0071c7c0, (unsigned int)fr.cursor[4], (unsigned int)fr.cursor[5],
-                (int)*(short *)(fr.cursor + 6));
+            sprintf(text_9, s___2d___2d___3d_0071c7c0, (unsigned int)this_cursor[4], (unsigned int)this_cursor[5],
+                (int)*(short *)(this_cursor + 6));
         }
-        qualifying_times[fr.row].driver = (unsigned short)fr.cursor[0];
-        qualifying_times[fr.row].team = (unsigned short)fr.cursor[1];
-        qualifying_times[fr.row].minutes = (unsigned short)fr.cursor[4];
-        qualifying_times[fr.row].seconds = (unsigned short)fr.cursor[5];
-        qualifying_times[fr.row].fraction = *(unsigned short *)(fr.cursor + 6);
-        qualifying_times[fr.row].car = (unsigned short)fr.cursor[2];
-        draw_text(fr.text, fr.x + 0xe0, fr.y, 0);
+        qualifying_times[this_row].driver = (unsigned short)this_cursor[0];
+        qualifying_times[this_row].team = (unsigned short)this_cursor[1];
+        qualifying_times[this_row].minutes = (unsigned short)this_cursor[4];
+        qualifying_times[this_row].seconds = (unsigned short)this_cursor[5];
+        qualifying_times[this_row].fraction = *(unsigned short *)(this_cursor + 6);
+        qualifying_times[this_row].car = (unsigned short)this_cursor[2];
+        draw_text(text_9, f + 0xe0, g, 0);
     }
     show_area(0, 0, 0x280, 0x1cc);
-    fr.cursor = fr.base;
-    if (fr.cursor[2] != 0) {
-        if (fr.cursor[3] != 0) {
-            fr.cursor = fr.cursor + 8;
+    this_cursor = the_base;
+    if (this_cursor[2] != 0) {
+        if (this_cursor[3] != 0) {
+            this_cursor = this_cursor + 8;
             LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
-            fr.slot2 = &text_buffer;
-            sprintf(fr.text, fr.slot2, driver_name((unsigned int)fr.cursor[0]), (unsigned int)fr.cursor[4], (unsigned int)fr.cursor[5],
-                (int)*(short *)(fr.cursor + 6));
+            slot2_5 = &text_buffer;
+            sprintf(text_9, slot2_5, driver_name((unsigned int)this_cursor[0]), (unsigned int)this_cursor[4], (unsigned int)this_cursor[5],
+                (int)*(short *)(this_cursor + 6));
         }
-        *(unsigned char *)&qualifying_count = (unsigned char)fr.count;
+        *(unsigned char *)&qualifying_count = (unsigned char)this_count;
         roll_length = (unsigned char)qualifying_count;
         set_cursor(0x7f00);
     }

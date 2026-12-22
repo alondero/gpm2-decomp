@@ -7,39 +7,37 @@
 
 void FUN_00431000(void)
 {
-    struct {
-        int row;
-        int value;
-    } f;
+    int value_2;
+    int the_row;
 
-    for (f.row = 0; f.row < 0xe; f.row = f.row + 1) {
-        f.value = (unsigned int)teams[f.row].position;
-        if (f.value <= 2) {
-            teams[f.row].morale = 4;
+    for (the_row = 0; the_row < 0xe; the_row = the_row + 1) {
+        value_2 = (unsigned int)teams[the_row].position;
+        if (value_2 <= 2) {
+            teams[the_row].morale = 4;
         }
-        else if (f.value <= 9) {
-            teams[f.row].morale = 3;
-        }
-        else {
-            teams[f.row].morale = 2;
-        }
-    }
-    for (f.row = 0; f.row < 0x20; f.row = f.row + 1) {
-        designers[f.row].morale = 4;
-        engineers[f.row].morale = 4;
-        mechanics[f.row].morale = 4;
-        commercial_managers[f.row].morale = 4;
-    }
-    for (f.row = 0; f.row < 0x4e; f.row = f.row + 1) {
-        f.value = (unsigned int)teams[(unsigned int)drivers[f.row].team].last_position;
-        if (f.value < 3) {
-            drivers[f.row].morale = 4;
-        }
-        else if (f.value < 7) {
-            drivers[f.row].morale = 3;
+        else if (value_2 <= 9) {
+            teams[the_row].morale = 3;
         }
         else {
-            drivers[f.row].morale = 2;
+            teams[the_row].morale = 2;
+        }
+    }
+    for (the_row = 0; the_row < 0x20; the_row = the_row + 1) {
+        designers[the_row].morale = 4;
+        engineers[the_row].morale = 4;
+        mechanics[the_row].morale = 4;
+        commercial_managers[the_row].morale = 4;
+    }
+    for (the_row = 0; the_row < 0x4e; the_row = the_row + 1) {
+        value_2 = (unsigned int)teams[(unsigned int)drivers[the_row].team].last_position;
+        if (value_2 < 3) {
+            drivers[the_row].morale = 4;
+        }
+        else if (value_2 < 7) {
+            drivers[the_row].morale = 3;
+        }
+        else {
+            drivers[the_row].morale = 2;
         }
     }
 }

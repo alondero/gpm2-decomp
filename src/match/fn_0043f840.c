@@ -28,35 +28,33 @@ int sprintf();
 
 void show_driver_salary_panel(void)
 {
-    struct {
-        int format;
-        int i;
-        char title[100];
-    } f;
+    char the_title[100];
+    int i;
+    int format_2;
 
-    f.i = 0;
+    i = 0;
     restore_screen();
     LoadStringA(app_instance, 0x3b32, &text_buffer, 0xff);
-    f.format = (int)&text_buffer;
-    sprintf(f.title, f.format, driver_name(page_choice_2));
-    open_panel(f.title, 0x158, 0xca, 8, draw_driver_salary_panel, driver_salary_panel_action);
+    format_2 = (int)&text_buffer;
+    sprintf(the_title, format_2, driver_name(page_choice_2));
+    open_panel(the_title, 0x158, 0xca, 8, draw_driver_salary_panel, driver_salary_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);
-    for (; f.i < 3; f.i = f.i + 1) {
-        switch (f.i) {
+    for (; i < 3; i = i + 1) {
+        switch (i) {
         case 0:
-            sprintf(f.title, &DAT_00717120, drivers[page_choice_2].salary);
+            sprintf(the_title, &DAT_00717120, drivers[page_choice_2].salary);
             break;
         case 1:
-            sprintf(f.title, &DAT_00717124, drivers[page_choice_2].race_bonus);
+            sprintf(the_title, &DAT_00717124, drivers[page_choice_2].race_bonus);
             break;
         case 2:
-            sprintf(f.title, &DAT_00717128, drivers[page_choice_2].championship_bonus);
+            sprintf(the_title, &DAT_00717128, drivers[page_choice_2].championship_bonus);
             break;
         }
-        add_panel_text_field(0xa5, f.i * 0x19 + 0x3c, 0xf0, f.i * 0x19 + 0x50, 0, 9, f.title, 0);
+        add_panel_text_field(0xa5, i * 0x19 + 0x3c, 0xf0, i * 0x19 + 0x50, 0, 9, the_title, 0);
     }
     show_panel(0);
 }

@@ -1,16 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e7a80.
 
-extern unsigned char DAT_006ba644;
+extern unsigned char cheats_on;
 extern unsigned int pressed_key;
-int add_news(unsigned int story, unsigned int param_2, unsigned int param_3);
+int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
 int FUN_004e82b0(void);
 int FUN_004e8320(void);
 int FUN_004e8390(void);
 
 void FUN_004e7a80(void)
 {
-    if (DAT_006ba644 != 0) {
+    if (cheats_on != 0) {
         if (pressed_key == 0x61) {
             FUN_004e82b0();
         }

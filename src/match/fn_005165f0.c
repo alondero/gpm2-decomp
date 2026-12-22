@@ -13,7 +13,7 @@ void dim_control();
 void send_packet();
 void open_notice();
 void FUN_0050a6f0();
-void FUN_00518b90();
+void load_race_pictures();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_005165f0(void)
@@ -23,7 +23,7 @@ void FUN_005165f0(void)
     focus_car = page_choice_3;
     race_team = cars[page_choice_3].team;
     race_seat = cars[page_choice_3].seat;
-    FUN_00518b90();
+    load_race_pictures();
     dim_control(1, 1);
     LoadStringA(app_instance, 0x3b21, (int)text_buffer, 0xff);
     text = (int)text_buffer;

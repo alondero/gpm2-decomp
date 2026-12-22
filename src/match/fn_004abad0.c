@@ -9,53 +9,51 @@ int rand();
 
 void FUN_004abad0(void)
 {
-    struct frame {
-        int valid;
-        int other_count;
-        int table_count;
-        int index;
-        int active_count;
-        int table [39];
-    } f;
+    int the_table[39];
+    int this_table_count;
+    int this_index;
+    int this_active_count;
+    int the_valid;
+    int this_other_count;
 
-    f.active_count = 0;
-    f.table_count = 0;
-    f.other_count = 0;
-    for (f.index = 0; f.index < 0x27; f.index++) {
-        if ((cars[f.index].status == 5) ||
-            (cars[f.index].status == 25)) {
-            f.valid = 1;
+    this_active_count = 0;
+    this_table_count = 0;
+    this_other_count = 0;
+    for (this_index = 0; this_index < 0x27; this_index++) {
+        if ((cars[this_index].status == 5) ||
+            (cars[this_index].status == 25)) {
+            the_valid = 1;
         }
         else {
-            f.valid = 0;
+            the_valid = 0;
         }
-        if (f.valid == 0) {
+        if (the_valid == 0) {
             goto scan_bottom;
         }
-        f.active_count++;
-        if (cars[f.index].state == 0x82) {
-            f.table[f.table_count] =
-                (int)(char)drivers[cars[f.index].driver].id;
-            f.table_count++;
+        this_active_count++;
+        if (cars[this_index].state == 0x82) {
+            the_table[this_table_count] =
+                (int)(char)drivers[cars[this_index].driver].id;
+            this_table_count++;
         }
         else {
-            f.other_count++;
+            this_other_count++;
         }
     scan_bottom:
         ;
     }
-    if (1 < f.table_count) {
-        if (7 < f.table_count) {
+    if (1 < this_table_count) {
+        if (7 < this_table_count) {
             if ((rand() * 3) / 0x7fff == 0) {
-                f.index = (rand() * 3) / 0x7fff;
-                play_commentary(0x42, 0, 3, f.table[f.index], f.table[f.index + 1], f.table[f.index + 2], 0);
+                this_index = (rand() * 3) / 0x7fff;
+                play_commentary(0x42, 0, 3, the_table[this_index], the_table[this_index + 1], the_table[this_index + 2], 0);
             }
             else {
-                play_commentary(0x42, 0, 2, f.other_count, 0, 0, 0);
+                play_commentary(0x42, 0, 2, this_other_count, 0, 0, 0);
             }
         }
         else {
-            play_commentary(0x42, 0, 1, f.table_count, 0, 0, 0);
+            play_commentary(0x42, 0, 1, this_table_count, 0, 0, 0);
         }
     }
 }

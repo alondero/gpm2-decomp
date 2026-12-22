@@ -32,7 +32,7 @@ draw_picture	-	picture x y width height pictures	pictures holds blocks of width 
 draw_shadowed_picture	-	picture x y width height pictures	like draw_picture
 load_page_picture	-	name x y width height flags	opens a .pcx file
 load_backdrop	-	name flags	load_page_picture over the whole page
-FUN_004082b0	-	x y width height flags	BitBlt to and from a spare bitmap: 1 keeps, 2 puts back
+save_or_restore_area	-	x y width height flags	BitBlt to and from a spare bitmap: 1 keeps, 2 puts back
 load_file	-	name buffer size	_lopen, _lread
 load_file_block	-	name buffer size block	_llseek to block * size
 save_file	-	name buffer size	_lcreat, _lwrite
@@ -103,8 +103,8 @@ newest_part	part	team component	last entry of teams[team].part_owned[component] 
 newest_legal_part	part	-	
 fitted_part	part	team seat component part mode	reads chassis[team][seat].part[component]
 part_name	name	team seat component - part	
-FUN_004ce400	-	team seat component	passes them to part_name
-FUN_004ce4c0	-	component	leaves out components 8, 9 and 16
+part_can_be_changed	-	team seat component	passes them to part_name
+component_has_choice	-	component	leaves out components 8, 9 and 16
 chassis_parts_score	-	team seat	sums parts[].score over the chassis
 chassis_cost	cost	team seat	adds engines[].price when no engine is fitted
 team_car	car	seat team	
@@ -121,15 +121,15 @@ contract_is_signed	-	team role	teams[team].contracts[role + 4].is_signed
 next_contract	contract	team role	address of teams[team].contracts[role + 4]
 mechanics_have_work	-	team work	compares teams[team].mechanics.available
 take_mechanics_work	-	team work	takes work from teams[team].mechanics.available
-FUN_0041de80	-	team role	sums the assistants of one department
+count_assistants	-	team role	sums the assistants of one department
 discounted_price	price	price discount step	takes discount percent off, rounded up to a step
 add_event	-	kind team next	events[].kind, .team, .next
 send_mail	-	team	first index of mail
-add_news	-	story	
+add_news	-	kind subject other_subject	passes them to write_news_story
 send_race_action	-	- car action	
 send_car_action	-	- car action	reads cars[car] for the action
 send_file	-	- name -	copies the part after the last backslash
-FUN_0052e690	-	incident car other_car	
+report_incident	-	incident car other_car	
 play_music	-	tune	string 16999 + tune is the file name
 start_session	-	session	
 set_window_title	-	mode	
@@ -199,30 +199,30 @@ sign_sponsor	-	sponsor team slot amount races	teams[team].sponsor[slot]
 date_text	text	text day month year	
 car_is_legal	-	team seat problems	
 draw_department_bar	-	department x y redraw label	switch over design, engineering and mechanics; label adds a caption
-FUN_004555a0	-	x y redraw	draw_department_bar for mechanics
+draw_mechanics_bar	-	x y redraw	draw_department_bar for mechanics
 hide_and_fade	-	callback show	show brings the windows back
 draw_page_background	-	background	switch over the page kinds
 add_panel_buttons	-	buttons	bits: 1 and 4 add string 0x12f0, 2 adds two buttons
 add_customise_buttons	-	buttons	bits like those of add_panel_buttons
 open_window	-	kind place title flags draw handler key_handler	
 draw_race_buttons	-	- redraw	
-FUN_005126f0	-	car other_car incident	switch over the incident
-FUN_004a1b80	-	car offset	moves the map position sideways by offset
+report_car_incident	-	car other_car incident	switch over the incident
+point_beside_car	-	car offset	moves the map position sideways by offset
 draw_chassis_weight	-	team seat x y redraw	stores chassis_parts_score in chassis[team][seat].weight and draws it
 show_illegal_car_letter_page	-	letter_number	
-FUN_005131c0	-	team seat	
+show_pit_stops	-	team seat	
 FUN_00513600	-	team seat	
-FUN_004f60b0	-	window x y width height flags	
+paint_window	-	window x y width height flags	
 show_qualifying_times_page	-	busy	disables the last button and shows the hourglass
 FUN_004ee590	-	x y pixels count	copies a run of pixels
 FUN_00405410	-	x y width height step	steps along a sloping line
 FUN_004cd1d0	-	team role person	switch over the four staff tables
 FUN_00459df0	-	seat	compares with next_running_seat
-FUN_005397a0	-	target data size	
-FUN_0044dae0	-	colours count	copies count colours of four bytes
+send_link_packet	-	target data size	
+set_system_colours	-	colours count	copies count colours of four bytes
 FUN_004a7e80	-	team seat place flags	loads cars\carovr<livery>.pcx in one of three places
 FUN_00452f10	-	engine redraw	
-FUN_0045c000	-	team work	
+take_spare_parts	-	team work	
 FUN_00522750	-	- car other_car	
 FUN_00407700	-	callback milliseconds slot	SetTimer 3
 SendMessageA	-	handle message wparam lparam	Windows
@@ -299,3 +299,58 @@ tolower	letter	letter	C library
 atan2	angle	-	C library
 sin	-	angle	C library
 cos	-	angle	C library
+sponsor_is_available	available	team sponsor -	sponsors[sponsor].team, .money_left
+sponsor_offer	money	team sponsor zone	zone_class[zone], sponsors[sponsor].budget
+offer_to_sponsor	signed	sponsor team zone amount races	calls sponsor_offer and sign_sponsor
+sponsor_money	money	team	sums sponsors[].money_signed
+write_news_story	-	list kind subject other_subject	news_story members
+news_is_new	-	list kind	compares stories[].kind
+add_story	added	list story	stories[list->count]
+show_news_page	-	story list	shown_news
+find_machine	machine	name	strcmp with link_machines[].name
+find_free_machine	machine		first empty name
+find_machine_by_conversation	machine	conversation	compares link_machines[].conversation
+list_link_teams	-	handle	SendMessageA
+send_direct_play	result	from to flags data size	the DirectPlay send method
+add_link_player	-	message	.connection is at +8 and the name at +0x20
+part_can_fail	can	team seat component	passes them to part_can_be_changed
+fit_part	-	team seat component part -	newest_part(team, component)
+time_is_faster	faster	hours minutes seconds fraction other_hours other_minutes other_seconds other_fraction	compares them in turn
+show_network_message	-	handle text title flags	show_message
+panel_control_under_mouse	control		index in panel_controls
+next_seat_with_car	seat	seat	find_driver(player_team, seat)
+remove_deleted_mail	-	team	mail[team]
+copy_better_parts	-	team other_team component	teams[].part_owned[component]
+restart_timer	-	slot	timer_periods[slot]
+show_race_message	-	kind string_id	LoadStringA
+draw_race_message	-	text	draw_text
+signed_person	person	team role	teams[team].contracts[role + 4].person
+driver_can_be_approached	-	driver	drivers[driver].team
+draw_team_driver	-	team row seat colour y redraw	find_driver(team, seat)
+clear_car_report	-	team seat	teams[team].field_e48
+gearbox_is_strong_enough	-	team seat horsepower	chassis[team][seat]
+cooling_is_good_enough	-	team seat	chassis[team][seat]
+work_out_insurance	-	team	teams[team].insurance_premium
+next_human_team	team	team	teams[].control
+draw_split	-	x width	shade_area
+draw_cash	-	team	teams[team].cash
+draw_title_text	-	text	draw_centred_text
+start_network_transfer	-	target flags header mode	send_packet
+send_staff_change	-	team - - -	first byte of the packet
+raised_price	price	price percent step	like discounted_price
+cost_of_transport	cost	team	team_transport[team]
+hospitality_cost	cost	team	team_transport[team].sponsors
+highlight_menu_line	-	line	menu_lines[line]
+add_car_out	-	car kind value	cars_out members
+move_tag_player	-	player key	tag_players[player]
+tag_player_touches	touched	player	tag_players[player]
+record_split_time	-	car split	cars[car].time_at_line
+last_split_passed	split	car	cars[car].last_split
+split_time	-	car split	switch over the three records
+setup_becomes_known	-	team seat	teams[team].setup_is_known
+setup_item_changed	-	team seat item	teams[team].setup_is_known
+is_setup_known	-	team seat item	teams[team].setup_is_known
+send_setup_known	-	team seat	teams[team].setup_is_known
+time_left_for_sponsors	-	team -	teams[team].sponsor_time
+draw_sponsor_time	-	row redraw	show_area
+draw_merchandising_time	-	redraw	show_area

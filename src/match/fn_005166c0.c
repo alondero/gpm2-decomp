@@ -11,7 +11,7 @@ extern int page_choice_2;
 extern int control_pictures;
 extern int page_button_pictures;
 int team_car();
-void FUN_00518b90();
+void load_race_pictures();
 void FUN_0050c2f0();
 void open_two_cars_page();
 void open_race_page();
@@ -23,7 +23,7 @@ void FUN_005166c0()
     race_seat = page_choice_2;
     race_team = page_choice_1;
     control_pictures = page_button_pictures;
-    FUN_00518b90();
+    load_race_pictures();
     FUN_0050c2f0();
     if (two_cars_view_on != 0) {
         open_two_cars_page();

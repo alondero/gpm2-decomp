@@ -14,12 +14,12 @@ extern int page_choice_2;
 extern int page_choice_3;
 extern char team_names;
 extern char text_buffer;
-extern char DAT_006daf00;
+extern char team_logo;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
 extern int scratch_buffer;
-extern char DAT_00715080;
+extern char page_background;
 extern char DAT_0071bf88;
 extern char s_pit_men_pcx_0071bf7c[];
 extern char s_pit_scr_pcx_0071bf70[];
@@ -44,34 +44,32 @@ int sprintf();
 
 void draw_pit_stops_page(void)
 {
-    struct {
-        int c_a4;
-        int c_a0;
-        int c_9c;
-        int c_98;
-        int c_94;
-        int c_90;
-        int c_8c;
-        int c_88;
-        int c_84;
-        int c_80;
-        int c_7c;
-        int dead78;
-        int dead74;
-        int width;
-        int y;
-        char text[100];
-        int driver;
-    } frame;
+    int the_c_a4;
+    int c_a0_4;
+    int the_c_9c;
+    int c_98;
+    int c_94;
+    int c_4;
+    int c_8c_6;
+    int c_88;
+    int c;
+    int the_c;
+    int the_c_7c;
+    int dead78_8;
+    int dead74_8;
+    int width_9;
+    int p;
+    char text_9[100];
+    int driver_a;
 
-    frame.dead74 = 0;
-    frame.dead78 = 0;
-    frame.y = 0x28;
-    if (DAT_00715080 != '_') {
-        sprintf(frame.text, s_pit_scr_pcx_0071bf70);
-        load_backdrop(frame.text, 4);
+    dead74_8 = 0;
+    dead78_8 = 0;
+    p = 0x28;
+    if (page_background != '_') {
+        sprintf(text_9, s_pit_scr_pcx_0071bf70);
+        load_backdrop(text_9, 4);
         save_screen();
-        DAT_00715080 = '_';
+        page_background = '_';
     }
     else {
         restore_screen();
@@ -88,75 +86,75 @@ void draw_pit_stops_page(void)
         0xc, 9);
     player_team = (unsigned short)page_choice_1;
     load_team_logo();
-    draw_picture(0, 600, 7, 0x20, 0x20, &DAT_006daf00);
+    draw_picture(0, 600, 7, 0x20, 0x20, &team_logo);
     text_colour = 0xdc;
-    frame.y = 0x3d;
-    frame.driver = (int)cars[page_choice_3].driver;
-    sprintf(frame.text, &DAT_0071bf88, car_number(page_choice_3));
-    frame.width = draw_text(frame.text, 0x33, frame.y, 0);
-    if (0x5f < frame.driver) {
-        frame.driver = 0;
+    p = 0x3d;
+    driver_a = (int)cars[page_choice_3].driver;
+    sprintf(text_9, &DAT_0071bf88, car_number(page_choice_3));
+    width_9 = draw_text(text_9, 0x33, p, 0);
+    if (0x5f < driver_a) {
+        driver_a = 0;
     }
-    load_helmet(frame.driver);
+    load_helmet(driver_a);
     draw_picture(0, 0x113, 0x28, 0x40, 0x40, scratch_buffer);
     text_colour = 0xb;
-    frame.width = draw_text(driver_name(frame.driver), frame.width, frame.y, 0);
+    width_9 = draw_text(driver_name(driver_a), width_9, p, 0);
     LoadStringA(app_instance, 0x25ea, &text_buffer, 0xff);
-    frame.c_7c = (int)&text_buffer;
-    draw_text((char *)frame.c_7c, 0x33, 0x29, 4);
+    the_c_7c = (int)&text_buffer;
+    draw_text((char *)the_c_7c, 0x33, 0x29, 4);
     if (cars[page_choice_3].status >= 8) {
         text_colour = 0xb;
         LoadStringA(app_instance, 0x2407, &text_buffer, 0xff);
-        frame.c_80 = (int)&text_buffer;
-        draw_text((char *)frame.c_80, 0x34, 0x88, 0);
+        the_c = (int)&text_buffer;
+        draw_text((char *)the_c, 0x34, 0x88, 0);
     }
     else {
-        frame.y = 0x4e;
+        p = 0x4e;
         text_colour = 100;
         LoadStringA(app_instance, 0x23ab, &text_buffer, 0xff);
-        frame.c_84 = (int)&text_buffer;
-        frame.width = draw_text((char *)frame.c_84, 0xc1, frame.y, 0);
+        c = (int)&text_buffer;
+        width_9 = draw_text((char *)c, 0xc1, p, 0);
         if (cars[page_choice_3].lap_target <
             (short)(unsigned short)cars[page_choice_3].lap) {
             cars[page_choice_3].lap =
                 *(unsigned char *)(page_choice_3 * 0x606 + 0x1e + DAT_00638ba8);
         }
         text_colour = 0xb;
-        draw_number(cars[page_choice_3].lap, 0xfb, frame.y, 0);
-        frame.y = frame.y + 0x12;
+        draw_number(cars[page_choice_3].lap, 0xfb, p, 0);
+        p = p + 0x12;
         text_colour = 100;
         LoadStringA(app_instance, 0x1c9f, &text_buffer, 0xff);
-        frame.c_88 = (int)&text_buffer;
-        frame.width = draw_text((char *)frame.c_88, 0xc1, frame.y, 0);
+        c_88 = (int)&text_buffer;
+        width_9 = draw_text((char *)c_88, 0xc1, p, 0);
         text_colour = 0xb;
-        draw_number((int)cars[page_choice_3].lap_target, 0xfb, frame.y, 0);
+        draw_number((int)cars[page_choice_3].lap_target, 0xfb, p, 0);
         LoadStringA(app_instance, 0x277c, &text_buffer, 0xff);
-        frame.c_8c = (int)&text_buffer;
-        frame.width = draw_text((char *)frame.c_8c, 0x33, 0x5a, 0);
+        c_8c_6 = (int)&text_buffer;
+        width_9 = draw_text((char *)c_8c_6, 0x33, 0x5a, 0);
         text_colour = 100;
         LoadStringA(app_instance, 0x25eb, &text_buffer, 0xff);
-        frame.c_90 = (int)&text_buffer;
-        frame.width = draw_text((char *)frame.c_90, 0xc1, 0x72, 0);
+        c_4 = (int)&text_buffer;
+        width_9 = draw_text((char *)c_4, 0xc1, 0x72, 0);
         FUN_005144a0(0);
         text_colour = 0xdc;
-        frame.y = 0xca;
+        p = 0xca;
         LoadStringA(app_instance, 0x25ec, &text_buffer, 0xff);
-        frame.c_94 = (int)&text_buffer;
-        draw_text((char *)frame.c_94, 0x33, frame.y, 0);
+        c_94 = (int)&text_buffer;
+        draw_text((char *)c_94, 0x33, p, 0);
         LoadStringA(app_instance, 0x1c99, &text_buffer, 0xff);
-        frame.c_98 = (int)&text_buffer;
-        draw_centred_text((char *)frame.c_98, 0xb4, frame.y, 0);
+        c_98 = (int)&text_buffer;
+        draw_centred_text((char *)c_98, 0xb4, p, 0);
         LoadStringA(app_instance, 0x1c9a, &text_buffer, 0xff);
-        frame.c_9c = (int)&text_buffer;
-        draw_centred_text((char *)frame.c_9c, 0xfa, frame.y, 0);
+        the_c_9c = (int)&text_buffer;
+        draw_centred_text((char *)the_c_9c, 0xfa, p, 0);
         LoadStringA(app_instance, 0x1c9b, &text_buffer, 0xff);
-        frame.c_a0 = (int)&text_buffer;
-        draw_centred_text((char *)frame.c_a0, 0x139, frame.y, 0);
+        c_a0_4 = (int)&text_buffer;
+        draw_centred_text((char *)c_a0_4, 0x139, p, 0);
         FUN_00514b30(0);
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x1c9d, &text_buffer, 0xff);
-        frame.c_a4 = (int)&text_buffer;
-        draw_text((char *)frame.c_a4, 0x33, 0x97, 0);
+        the_c_a4 = (int)&text_buffer;
+        draw_text((char *)the_c_a4, 0x33, 0x97, 0);
         FUN_005146b0(0);
         FUN_00514a50(0);
     }

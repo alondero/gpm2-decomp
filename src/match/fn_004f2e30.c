@@ -7,15 +7,12 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "supplier.h"
 
 extern unsigned int DAT_005b0220;
 extern unsigned int page_choice_2;
 extern unsigned int panel_y;
-extern unsigned char DAT_006be770;
-extern unsigned char DAT_006bec30;
 extern unsigned char text_buffer;
-extern unsigned char DAT_006dfa50;
-extern unsigned char DAT_006e8b30;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned char DAT_0071b2e8;
@@ -33,57 +30,55 @@ int strcpy();
 
 void show_supplier_offer_panel(unsigned int param_1)
 {
-    struct {
-        int cccc;
-        int label;
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        unsigned int local_3c;
-        char title[52];
-    } f;
+    int this_text;
+    unsigned int this_price;
+    char title_a[52];
+    int this_label;
+    int text_2;
+    int text_3;
+    int the_text;
+    int cccc_2;
 
     DAT_005b0220 = param_1;
     switch(DAT_005b0220) {
     case 1:
         LoadStringA(app_instance, 0x22eb, &text_buffer, 0xff);
-        f.text_4 = (int)&text_buffer;
-        strcpy(f.title, f.text_4);
-        f.local_3c = *(unsigned int *)(&DAT_006bec30 + page_choice_2 * 0x24);
+        this_text = (int)&text_buffer;
+        strcpy(title_a, this_text);
+        this_price = tyre_suppliers[page_choice_2].price;
         break;
     case 2:
         LoadStringA(app_instance, 0x22f8, &text_buffer, 0xff);
-        f.text_3 = (int)&text_buffer;
-        strcpy(f.title, f.text_3);
-        f.local_3c = *(unsigned int *)(&DAT_006e8b30 + page_choice_2 * 0x24);
+        the_text = (int)&text_buffer;
+        strcpy(title_a, the_text);
+        this_price = fuel_suppliers[page_choice_2].price;
         break;
     case 3:
         LoadStringA(app_instance, 0x3aaa, &text_buffer, 0xff);
-        f.text_2 = (int)&text_buffer;
-        strcpy(f.title, f.text_2);
-        f.local_3c = *(unsigned int *)(&DAT_006be770 + page_choice_2 * 0x24);
+        text_2 = (int)&text_buffer;
+        strcpy(title_a, text_2);
+        this_price = parts_suppliers[page_choice_2].price;
         break;
     case 4:
         LoadStringA(app_instance, 0x277e, &text_buffer, 0xff);
-        f.text = (int)&text_buffer;
-        strcpy(f.title, f.text);
-        f.local_3c = *(unsigned int *)(&DAT_006dfa50 + page_choice_2 * 0x24);
+        text_3 = (int)&text_buffer;
+        strcpy(title_a, text_3);
+        this_price = security_firms[page_choice_2].price;
         break;
     }
-    open_panel(f.title, 0x140, 0x118, 0, draw_supplier_offer_panel, supplier_offer_panel_action);
+    open_panel(title_a, 0x140, 0x118, 0, draw_supplier_offer_panel, supplier_offer_panel_action);
     panel_x = 200;
     panel_y = 0x34;
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    f.label = (int)&text_buffer;
-    add_panel_control(0, f.label, 0, 0, 2, 0x6f, 1, 0, 0x4100);
+    this_label = (int)&text_buffer;
+    add_panel_control(0, this_label, 0, 0, 2, 0x6f, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
-    f.cccc = (int)&text_buffer;
-    add_panel_control(0, f.cccc, 0, 0, 2, 99, 2, 0, 0x5000);
+    cccc_2 = (int)&text_buffer;
+    add_panel_control(0, cccc_2, 0, 0, 2, 99, 2, 0, 0x5000);
     add_panel_control(0, &DAT_0071b2e8, 0x119, 0x78, 2, 99, 0, 0, 8);
     add_panel_control(0, &DAT_0071b2ec, 0x105, 0x78, 2, 99, 0, 0, 0x10);
     add_panel_text_field(0xd7, 0x78, 0x104, 0x8c, 0, 3, &DAT_0071b2f0, 0);
-    sprintf(f.title, &DAT_0071b2f4, f.local_3c);
-    add_panel_text_field(0xd7, 0xa0, 0x104, 0xb4, 0, 6, f.title, 0);
+    sprintf(title_a, &DAT_0071b2f4, this_price);
+    add_panel_text_field(0xd7, 0xa0, 0x104, 0xb4, 0, 6, title_a, 0);
     show_panel(0);
 }

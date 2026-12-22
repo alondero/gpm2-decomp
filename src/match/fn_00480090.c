@@ -38,22 +38,20 @@ int next_running_seat(unsigned int team, int seat);
 int FUN_0050bd90(void);
 int FUN_0050be40(unsigned int team);
 int FUN_0051dff0(int param_1, unsigned int param_2, unsigned int c, unsigned int param_4);
-int FUN_00523130(void);
-int FUN_00523150(void);
+int remove_system_menu(void);
+int add_system_menu(void);
 int FUN_0052bc30(void);
 int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
 int rand();
 
 void FUN_00480090(void)
 {
-    struct {
-        int loop;
-        int mode;
-    } frame;
+    int mode_2;
+    int this_loop;
 
-    frame.mode = page_choice_1;
+    mode_2 = page_choice_1;
     FUN_0045c0a0(1);
-    if (((frame.mode == 2) || (frame.mode == 8)) || (frame.mode == 4)) {
+    if (((mode_2 == 2) || (mode_2 == 8)) || (mode_2 == 4)) {
         FUN_0050bd90();
         FUN_0050be40((int)player_team);
         FUN_0052bc30();
@@ -95,14 +93,14 @@ void FUN_00480090(void)
             wait_for_network(0x5dc);
         }
         FUN_00488930(0);
-        if ((frame.mode == 4) || (frame.mode == 8)) {
+        if ((mode_2 == 4) || (mode_2 == 8)) {
             session_type = 1;
-            for (frame.loop = 0; frame.loop < 0x27; frame.loop = frame.loop + 1) {
-                if ((teams[cars[frame.loop].team].control == 1)
-                    || ('d' < cars[frame.loop].fuel_laps)) {
-                    cars[frame.loop].fuel_laps = 7;
+            for (this_loop = 0; this_loop < 0x27; this_loop = this_loop + 1) {
+                if ((teams[cars[this_loop].team].control == 1)
+                    || ('d' < cars[this_loop].fuel_laps)) {
+                    cars[this_loop].fuel_laps = 7;
                 }
-                FUN_004952d0(frame.loop);
+                FUN_004952d0(this_loop);
             }
         }
     }
@@ -119,15 +117,15 @@ void FUN_00480090(void)
     race_seat = next_running_seat((int)race_team, 0);
     focus_car = team_car((int)race_seat, (int)race_team);
     DAT_00661100 = 9;
-    if (frame.mode == 8) {
+    if (mode_2 == 8) {
     }
     else {
         if ((race_flags & 8) != 0) {
-            FUN_00523130();
+            remove_system_menu();
         }
         else {
-            FUN_00523150();
-            if (frame.mode == 1) {
+            add_system_menu();
+            if (mode_2 == 1) {
                 FUN_0050add0(1);
             }
             else {

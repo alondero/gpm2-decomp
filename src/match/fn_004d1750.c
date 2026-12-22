@@ -13,15 +13,11 @@ extern int rand();
 
 void FUN_004d1750(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int team;
-        char buffer[36];
-        int part;
-        int component;
-        char buffer_2[76];
-    } _f;
-#pragma pack(pop)
+    char buffer_2[76];
+    int the_team;
+    char this_buffer[36];
+    int the_component;
+    int part_index;
 
     switch (race_index) {
     case 2:
@@ -32,39 +28,39 @@ void FUN_004d1750(void)
     default:
         return;
     }
-    memset((int)_f.buffer, 0, 0x24);
-    memset((int)_f.buffer_2, 0, 0x4c);
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        if (teams[_f.team].control == 1) {
-            for (_f.component = 0; _f.component < 9; _f.component++) {
-                if (teams[_f.team].line_progress[_f.component] > *(int *)(_f.buffer + _f.component * 4)) {
-                    *(int *)(_f.buffer + _f.component * 4) = teams[_f.team].line_progress[_f.component];
+    memset((int)this_buffer, 0, 0x24);
+    memset((int)buffer_2, 0, 0x4c);
+    for (the_team = 0; the_team < 0xd; the_team++) {
+        if (teams[the_team].control == 1) {
+            for (the_component = 0; the_component < 9; the_component++) {
+                if (teams[the_team].line_progress[the_component] > *(int *)(this_buffer + the_component * 4)) {
+                    *(int *)(this_buffer + the_component * 4) = teams[the_team].line_progress[the_component];
                 }
             }
-            for (_f.component = 0; _f.component < 0x13; _f.component++) {
-                _f.part = newest_part(_f.team, _f.component);
-                if (*(unsigned char *)(DAT_0069f16c + (_f.component << 4) + ((&_f.team)[0] + 0) * 0xe78 + _f.part) != _f.part) {
-                    *(int *)(_f.buffer_2 + _f.component * 4) = _f.part;
+            for (the_component = 0; the_component < 0x13; the_component++) {
+                part_index = newest_part(the_team, the_component);
+                if (*(unsigned char *)(DAT_0069f16c + (the_component << 4) + (the_team + 0) * 0xe78 + part_index) != part_index) {
+                    *(int *)(buffer_2 + the_component * 4) = part_index;
                 }
             }
         }
     }
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        if (teams[_f.team].control == 0) {
-            for (_f.component = 0; _f.component < 9; _f.component++) {
-                if (teams[_f.team].line_progress[_f.component] <= 0x5a && (teams[_f.team].line_progress[_f.component] + 0x14 < *(int *)(_f.buffer + _f.component * 4) || (teams[_f.team].line_progress[_f.component] >= 0x50 && *(int *)(_f.buffer + _f.component * 4) >= 0x50))) {
-                    teams[_f.team].line_progress[_f.component] = teams[_f.team].line_progress[_f.component] + 0xa;
+    for (the_team = 0; the_team < 0xd; the_team++) {
+        if (teams[the_team].control == 0) {
+            for (the_component = 0; the_component < 9; the_component++) {
+                if (teams[the_team].line_progress[the_component] <= 0x5a && (teams[the_team].line_progress[the_component] + 0x14 < *(int *)(this_buffer + the_component * 4) || (teams[the_team].line_progress[the_component] >= 0x50 && *(int *)(this_buffer + the_component * 4) >= 0x50))) {
+                    teams[the_team].line_progress[the_component] = teams[the_team].line_progress[the_component] + 0xa;
                 }
             }
-            if (rand() * 3 / 0x7fff + 3 > teams[_f.team].quality) {
-                for (_f.component = 0; _f.component < 0x13; _f.component++) {
-                    if (*(int *)(_f.buffer_2 + _f.component * 4) != 0) {
-                        _f.part = newest_part(_f.team, _f.component);
-                        if (*(unsigned char *)(DAT_0069f16c + (_f.component << 4) + ((&_f.team)[0] + 0) * 0xe78 + _f.part) == _f.part) {
-                            teams[_f.team].part_owned[_f.component][_f.part + 1] = *(unsigned char *)(part_count + _f.component) - 1;
-                            fitted_part(_f.team, 0, _f.component, teams[_f.team].part_owned[_f.component][_f.part + 1], 1);
-                            fitted_part(_f.team, 1, _f.component, teams[_f.team].part_owned[_f.component][_f.part + 1], 1);
-                            fitted_part(_f.team, 2, _f.component, teams[_f.team].part_owned[_f.component][_f.part + 1], 1);
+            if (rand() * 3 / 0x7fff + 3 > teams[the_team].quality) {
+                for (the_component = 0; the_component < 0x13; the_component++) {
+                    if (*(int *)(buffer_2 + the_component * 4) != 0) {
+                        part_index = newest_part(the_team, the_component);
+                        if (*(unsigned char *)(DAT_0069f16c + (the_component << 4) + (the_team + 0) * 0xe78 + part_index) == part_index) {
+                            teams[the_team].part_owned[the_component][part_index + 1] = *(unsigned char *)(part_count + the_component) - 1;
+                            fitted_part(the_team, 0, the_component, teams[the_team].part_owned[the_component][part_index + 1], 1);
+                            fitted_part(the_team, 1, the_component, teams[the_team].part_owned[the_component][part_index + 1], 1);
+                            fitted_part(the_team, 2, the_component, teams[the_team].part_owned[the_component][part_index + 1], 1);
                         }
                     }
                 }

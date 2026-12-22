@@ -13,18 +13,16 @@ int strlen();
 
 unsigned int FUN_004adac0(HFILE file, int param_2, int param_3)
 {
-    struct {
-        char text[52];
-        short len;
-    } frame;
+    short the_len;
+    char the_text[52];
 
     while (param_3-- > 0) {
-        frame.len = (short)(strlen(*(char **)(param_2 + param_3 * 4)) + 1);
-        if (_lwrite(file, (LPCCH)&frame.len, 2) == 0xffffffff) {
+        the_len = (short)(strlen(*(char **)(param_2 + param_3 * 4)) + 1);
+        if (_lwrite(file, (LPCCH)&the_len, 2) == 0xffffffff) {
             return 0;
         }
-        strcpy(frame.text, *(char **)(param_2 + param_3 * 4));
-        if (_lwrite(file, frame.text, (int)frame.len) == 0xffffffff) {
+        strcpy(the_text, *(char **)(param_2 + param_3 * 4));
+        if (_lwrite(file, the_text, (int)the_len) == 0xffffffff) {
             return 0;
         }
     }

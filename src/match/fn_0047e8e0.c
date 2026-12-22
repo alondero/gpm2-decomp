@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0047e8e0.
 
 extern int page_choice_1;
-extern int DAT_006b7430;
+extern int sponsor_order;
 extern unsigned int control_count;
 extern char DAT_007186e0;
 extern char DAT_007186e4;
@@ -71,11 +71,11 @@ void show_sponsors_time_page(void)
     for (i = 0; (i < 10 && (page_choice_1 + i < 0x1a)); i = i + 1) {
         local_5c[0x14] = 0xd2;
         local_5c[0x15] = the_count * 0x14 + 0x9b;
-        add_control((&DAT_006b7430)[i], &DAT_00718704, 0xdc + local_5c[0x14], local_5c[0x15] - 2, 0,
+        add_control((&sponsor_order)[i], &DAT_00718704, 0xdc + local_5c[0x14], local_5c[0x15] - 2, 0,
             local_5c[the_count * 2], 0, 0, 8);
-        add_control((&DAT_006b7430)[i], &DAT_00718708, local_5c[0x14] + 200, local_5c[0x15] - 2, 0,
+        add_control((&sponsor_order)[i], &DAT_00718708, local_5c[0x14] + 200, local_5c[0x15] - 2, 0,
             local_5c[the_count * 2 + 1], 0, 0, 0x10);
-        FUN_0044e980((&DAT_006b7430)[i], local_5c[0x14] + 0x46, local_5c[0x15], 0x82, 0x10);
+        FUN_0044e980((&sponsor_order)[i], local_5c[0x14] + 0x46, local_5c[0x15], 0x82, 0x10);
         the_count = the_count + 1;
     }
     add_icon_bar();

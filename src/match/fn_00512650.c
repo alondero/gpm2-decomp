@@ -10,7 +10,7 @@ void update_race_panel();
 void draw_text();
 void show_area();
 
-void FUN_00512650(int text)
+void draw_race_message(int text)
 {
     int y;
 

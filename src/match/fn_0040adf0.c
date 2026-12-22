@@ -5,12 +5,12 @@ extern short DAT_006ba6e8;
 extern short DAT_006ba6ea;
 extern short DAT_006ba6ec;
 extern short DAT_006ba6ee;
-int FUN_004082b0(int x, int y, int width, int height, unsigned char flags);
+int save_or_restore_area(int x, int y, int width, int height, unsigned char flags);
 
 void FUN_0040adf0(void)
 {
     if (DAT_006ba6e8 >= 0) {
-        FUN_004082b0((int)DAT_006ba6e8, (int)DAT_006ba6ea, (int)DAT_006ba6ec - (int)DAT_006ba6e8,
+        save_or_restore_area((int)DAT_006ba6e8, (int)DAT_006ba6ea, (int)DAT_006ba6ec - (int)DAT_006ba6e8,
             (int)DAT_006ba6ee - (int)DAT_006ba6ea, 2);
     }
 }

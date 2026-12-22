@@ -9,12 +9,8 @@ extern int FUN_004568d0();
 
 int FUN_00489a20(int car)
 {
-#pragma pack(push, 1)
-    struct {
-        int result;
-    } _f;
-#pragma pack(pop)
+    int the_result;
 
-    _f.result = FUN_004568d0(*(unsigned char *)(DAT_00718770 + chassis[cars[car].team][cars[car].seat].part[10]));
-    return _f.result;
+    the_result = FUN_004568d0(*(unsigned char *)(DAT_00718770 + chassis[cars[car].team][cars[car].seat].part[10]));
+    return the_result;
 }

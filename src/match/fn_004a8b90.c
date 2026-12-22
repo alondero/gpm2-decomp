@@ -15,38 +15,36 @@ int FUN_004c9870(int team, int seat);
 
 void FUN_004a8b90(void)
 {
-    struct {
-        int seat;
-        unsigned int problems;
-        int team;
-        unsigned int local_c;
-        int local_8;
-    } s;
+    int local_8;
+    int other_team;
+    unsigned int local_1;
+    unsigned int this_problems;
+    int the_seat;
 
-    s.team = 0;
-    s.seat = 0;
-    s.local_c = 0;
-    s.local_8 = 1;
-    s.problems = 0;
+    other_team = 0;
+    the_seat = 0;
+    local_1 = 0;
+    local_8 = 1;
+    this_problems = 0;
     clear_events();
-    for (; s.team < 0xd; s.team = s.team + 1) {
-        if (teams[s.team].absent == 0) {
-            for (s.seat = 0; s.seat < 3; s.seat = s.seat + 1) {
-                if (car_is_legal(s.team, s.seat, &s.problems) == 0) {
-                    if (find_driver(s.team, s.seat) != 0) {
-                        add_event(10, s.team, 2, 10, s.seat, s.problems, 0xffffffff);
-                        if (teams[s.team].control == 1) {
-                            s.local_8 = 0;
+    for (; other_team < 0xd; other_team = other_team + 1) {
+        if (teams[other_team].absent == 0) {
+            for (the_seat = 0; the_seat < 3; the_seat = the_seat + 1) {
+                if (car_is_legal(other_team, the_seat, &this_problems) == 0) {
+                    if (find_driver(other_team, the_seat) != 0) {
+                        add_event(10, other_team, 2, 10, the_seat, this_problems, 0xffffffff);
+                        if (teams[other_team].control == 1) {
+                            local_8 = 0;
                         }
                         else {
-                            FUN_004c9870(s.team, s.seat);
+                            FUN_004c9870(other_team, the_seat);
                         }
                     }
                 }
             }
         }
     }
-    if (s.local_8 != 0) {
+    if (local_8 != 0) {
         stop_time_limit();
         page_choice_1 = 0;
         FUN_004a3d80();

@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0042cc20.
 
+#include "supplier.h"
+#include "sponsor.h"
 #include "engine.h"
 #include "result.h"
 #include "track.h"
@@ -132,11 +134,11 @@ void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int FUN_0042b670();
 extern int FUN_0042be60();
-extern int FUN_0042cbf0();
+extern int load_large_buttons();
 extern int FUN_00430b50();
 extern int FUN_00430cf0();
 extern int FUN_00431000();
-extern int FUN_00431200();
+extern int roll_sponsor_wealth();
 extern int FUN_00431410();
 extern int FUN_00431880();
 extern int FUN_00431ca0();
@@ -146,12 +148,12 @@ extern int FUN_00455c60();
 extern int chassis_parts_score();
 extern int FUN_0046d020();
 extern int FUN_0046ec70();
-extern int FUN_0046ee00();
+extern int clear_car_report();
 extern int FUN_0046ef20();
 extern int add_to_ledger();
 extern int trim_name();
-extern int FUN_0049d1f0();
-extern int FUN_0049d290();
+extern int gearbox_is_strong_enough();
+extern int cooling_is_good_enough();
 extern int FUN_004c1130();
 extern int FUN_004c95b0();
 extern int newest_part();
@@ -827,53 +829,53 @@ void FUN_0042cc20(void)
     _f.local_228 = 0;
     _f.local_224 = 0;
     _f.local_220 = 0;
-    FUN_0042cbf0();
+    load_large_buttons();
     *(struct block_96 *)DAT_0069ced0 = *(struct block_96 *)&_f.local_2dc;
     DAT_00716258 = 0;
     DAT_00716259 = 0;
     DAT_0071625a = 0;
-    DAT_006bec2e = 9;
-    DAT_006bec30 = 0x2710;
-    DAT_006bec52 = 8;
-    DAT_006bec54 = 0x1f40;
-    DAT_006bec76 = 5;
-    DAT_006bec78 = 0x1b58;
-    DAT_006bec9a = 3;
-    DAT_006bec9c = 0x1388;
-    DAT_006becbe = 0;
-    DAT_006becc0 = 0x3e8;
-    DAT_006be76e = 9;
-    DAT_006be770 = 0x1388;
-    DAT_006be792 = 8;
-    DAT_006be794 = 0x9c4;
-    DAT_006be7b6 = 5;
-    DAT_006be7b8 = 0x3e8;
-    DAT_006be7da = 3;
-    DAT_006be7dc = 0x2ee;
-    DAT_006be7fe = 0;
-    DAT_006be800 = 0x1f4;
-    DAT_006e8b2e = 9;
-    DAT_006e8b30 = 0x2ee0;
-    DAT_006e8b52 = 8;
-    DAT_006e8b54 = 0x2710;
-    DAT_006e8b76 = 5;
-    DAT_006e8b78 = 0x1b58;
-    DAT_006e8b9a = 3;
-    DAT_006e8b9c = 0xbb8;
-    DAT_006e8bbe = 0;
-    DAT_006e8bc0 = 0x3e8;
-    DAT_006dfa4e = 9;
-    DAT_006dfa50 = 0x2710;
-    DAT_006dfa72 = 8;
-    DAT_006dfa74 = 0x1b58;
-    DAT_006dfa96 = 5;
-    DAT_006dfa98 = 0xdac;
-    DAT_006dfaba = 3;
-    DAT_006dfabc = 0x7d0;
-    DAT_006dfade = 0;
-    DAT_006dfae0 = 0x3e8;
-    DAT_006dfb02 = 0;
-    DAT_006dfb04 = 0;
+    tyre_suppliers[0].quality = 9;
+    tyre_suppliers[0].price = 0x2710;
+    tyre_suppliers[1].quality = 8;
+    tyre_suppliers[1].price = 0x1f40;
+    tyre_suppliers[2].quality = 5;
+    tyre_suppliers[2].price = 0x1b58;
+    tyre_suppliers[3].quality = 3;
+    tyre_suppliers[3].price = 0x1388;
+    tyre_suppliers[4].quality = 0;
+    tyre_suppliers[4].price = 0x3e8;
+    parts_suppliers[0].quality = 9;
+    parts_suppliers[0].price = 0x1388;
+    parts_suppliers[1].quality = 8;
+    parts_suppliers[1].price = 0x9c4;
+    parts_suppliers[2].quality = 5;
+    parts_suppliers[2].price = 0x3e8;
+    parts_suppliers[3].quality = 3;
+    parts_suppliers[3].price = 0x2ee;
+    parts_suppliers[4].quality = 0;
+    parts_suppliers[4].price = 0x1f4;
+    fuel_suppliers[0].quality = 9;
+    fuel_suppliers[0].price = 0x2ee0;
+    fuel_suppliers[1].quality = 8;
+    fuel_suppliers[1].price = 0x2710;
+    fuel_suppliers[2].quality = 5;
+    fuel_suppliers[2].price = 0x1b58;
+    fuel_suppliers[3].quality = 3;
+    fuel_suppliers[3].price = 0xbb8;
+    fuel_suppliers[4].quality = 0;
+    fuel_suppliers[4].price = 0x3e8;
+    security_firms[0].quality = 9;
+    security_firms[0].price = 0x2710;
+    security_firms[1].quality = 8;
+    security_firms[1].price = 0x1b58;
+    security_firms[2].quality = 5;
+    security_firms[2].price = 0xdac;
+    security_firms[3].quality = 3;
+    security_firms[3].price = 0x7d0;
+    security_firms[4].quality = 0;
+    security_firms[4].price = 0x3e8;
+    security_firms[5].quality = 0;
+    security_firms[5].price = 0;
     for (_f.local_278 = 0; _f.local_278 < 0xa; _f.local_278++) {
         sprintf((int)(DAT_006b2cd0 + _f.local_278 * 0x22), "Part %d", _f.local_278);
         *(int *)(DAT_006b2cee + _f.local_278 * 0x22) = 0;
@@ -906,10 +908,10 @@ void FUN_0042cc20(void)
     race_index = 0;
     FUN_00431000();
     for (_f.local_278 = 0; _f.local_278 < 0x1a; _f.local_278++) {
-        *(short *)(DAT_006b2e30 + _f.local_278 * 0x1a) = _f.local_278;
-        *(short *)(DAT_006b2e34 + _f.local_278 * 0x1a) = 0xe;
-        *(int *)(DAT_006b2e36 + _f.local_278 * 0x1a) = 0;
-        *(short *)(DAT_006b2e32 + _f.local_278 * 0x1a) = _f.local_278 % 0x14;
+        sponsors[_f.local_278].id = _f.local_278;
+        sponsors[_f.local_278].team = 0xe;
+        sponsors[_f.local_278].money_signed = 0;
+        sponsors[_f.local_278].country = _f.local_278 % 0x14;
     }
     FUN_0043b0e0();
     for (_f.local_278 = 0; _f.local_278 < 0x16; _f.local_278++) {
@@ -1043,10 +1045,10 @@ void FUN_0042cc20(void)
         teams[_f.local_278].livery = (char)_f.local_278;
         teams[_f.local_278].field_004 = (char)_f.local_278;
         teams[_f.local_278].tests_today = 0;
-        teams[_f.local_278].field_0df = 0;
+        teams[_f.local_278].races_since_test = 0;
         teams[_f.local_278].field_0e2 = 0;
-        teams[_f.local_278].field_0e0 = 0;
-        teams[_f.local_278].field_0e1 = 0;
+        teams[_f.local_278].technology_enquiries = 0;
+        teams[_f.local_278].test_benefits = 0;
         teams[_f.local_278].newest_chassis = 0;
         FUN_0046ef20(_f.local_278, -1);
         FUN_0046ec70(_f.local_278, 0);
@@ -1079,7 +1081,7 @@ void FUN_0042cc20(void)
         teams[_f.local_278].chassis_work_needed = 0x19;
         teams[_f.local_278].chassis_year = 0x7cc;
         teams[_f.local_278].chassis_percent = 0;
-        teams[_f.local_278].field_0e0 = 0;
+        teams[_f.local_278].technology_enquiries = 0;
         teams[_f.local_278].absent = 0;
         for (_f.seat = 0; _f.seat < 9; _f.seat++) {
             teams[_f.local_278].line_progress[_f.seat] = 0;
@@ -1150,8 +1152,8 @@ void FUN_0042cc20(void)
         FUN_00539bee((int)(teams[_f.local_278].field_876), 0, 0x22);
         teams[_f.local_278].control = 0;
         teams[_f.local_278].dismissals = 0;
-        teams[_f.local_278].field_1ef = 0;
-        teams[_f.local_278].field_76c = teams[_f.local_278].field_1ef;
+        teams[_f.local_278].merchandising_time = 0;
+        teams[_f.local_278].last_merchandising_time = teams[_f.local_278].merchandising_time;
         teams[_f.local_278].loan = 0;
         teams[_f.local_278].loan_borrow = 0;
         teams[_f.local_278].loan_repay = 0;
@@ -1178,7 +1180,7 @@ void FUN_0042cc20(void)
         teams[_f.local_278].car_number[2] = *(char *)((char *)&_f.local_4a + _f.local_278 * 3);
         for (_f.seat = 0; _f.seat < 0x1a; _f.seat++) {
             for (_f.component = 0; _f.component < 6; _f.component++) {
-                teams[_f.local_278].field_100[_f.seat][_f.component] = 0;
+                teams[_f.local_278].sponsor_time[_f.seat][_f.component] = 0;
             }
         }
         for (_f.seat = 0; _f.seat < 0x6c; _f.seat++) {
@@ -1213,7 +1215,7 @@ void FUN_0042cc20(void)
             chassis_parts_score(_f.local_278, _f.seat);
             chassis[_f.local_278][_f.seat].brake_balance = FUN_004e26c0(_f.local_278, _f.seat);
             chassis[_f.local_278][_f.seat].centre_of_gravity = FUN_0046d020(_f.local_278, _f.seat);
-            FUN_0046ee00(_f.local_278, _f.seat);
+            clear_car_report(_f.local_278, _f.seat);
             page_choice_1 = _f.local_278;
             page_choice_2 = _f.seat;
             FUN_00455c60();
@@ -1272,7 +1274,7 @@ void FUN_0042cc20(void)
             teams[_f.local_278].sponsor_interest[_f.seat] = 0;
         }
     }
-    FUN_00431200();
+    roll_sponsor_wealth();
     FUN_00430cf0();
     FUN_00431880();
     FUN_00431ca0();
@@ -1295,7 +1297,7 @@ void FUN_0042cc20(void)
     for (_f.local_278 = 0; _f.local_278 < 0xe; _f.local_278++) {
         if (teams[_f.local_278].control != 1) {
             for (_f.seat = 0; _f.seat < 3; _f.seat++) {
-                while (FUN_0049d1f0(_f.local_278, _f.seat, engines[teams[_f.local_278].engine].horsepower) == 0) {
+                while (gearbox_is_strong_enough(_f.local_278, _f.seat, engines[teams[_f.local_278].engine].horsepower) == 0) {
                     _f.part = newest_part(_f.local_278, 2);
                     if (DAT_00715f82 - 1 > _f.part) {
                         _f.part++;
@@ -1309,7 +1311,7 @@ void FUN_0042cc20(void)
                         (chassis[_f.local_278][_f.seat].part[6])++;
                     }
                 }
-                while (FUN_0049d290(_f.local_278, _f.seat) == 0) {
+                while (cooling_is_good_enough(_f.local_278, _f.seat) == 0) {
                     _f.component = (rand() << 2) / 0x7fff;
                     switch (_f.component) {
                     case 0:

@@ -26,7 +26,7 @@ extern int unused_0;
 extern int unused_1;
 extern char DAT_0069defe[];
 extern char DAT_0069f2a6[];
-extern int DAT_006b7430;
+extern int sponsor_order;
 extern int DAT_006b7434;
 extern short player_team;
 extern int FUN_00426f00();
@@ -194,7 +194,7 @@ int FUN_00419950(int team, int driver, int param_3, int param_4, int param_5, in
     }
     if (teams[the_team].position < 3 && the_race_bonus > param_5 && championship_bonus > param_6) {
         FUN_00426f00();
-        if (DAT_006b7430 * 0x4b / 0x64 > param_5 || DAT_006b7434 * 0x4b / 0x64 > param_6) {
+        if (sponsor_order * 0x4b / 0x64 > param_5 || DAT_006b7434 * 0x4b / 0x64 > param_6) {
             return 6;
         }
     }

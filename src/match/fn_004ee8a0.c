@@ -17,28 +17,26 @@ int __stdcall WinGRecommendDIBFormat(int);
 
 HDC FUN_004ee8a0(unsigned int param_1, int param_2)
 {
-    struct frame {
-        HGDIOBJ h;
-        unsigned char local_434 [4];
-        HDC dc;
-        unsigned char bitmap_info [0x428];
-    } f;
+    unsigned char this_bitmap_info[0x428];
+    HGDIOBJ j;
+    unsigned char local_2[4];
+    HDC dc_2;
 
-    if (WinGRecommendDIBFormat(f.bitmap_info) == 0) {
+    if (WinGRecommendDIBFormat(this_bitmap_info) == 0) {
         return (HDC)0x0;
     }
-    *(int *)(f.bitmap_info + 8) = -param_2;
-    *(unsigned int *)(f.bitmap_info + 4) = param_1;
-    f.dc = (HDC)WinGCreateDC();
-    if (f.dc != (HDC)0x0) {
-        f.h = (HGDIOBJ)WinGCreateBitmap(f.dc, f.bitmap_info, f.local_434);
-        if (f.h != (HGDIOBJ)0x0) {
-            DAT_00717604 = SelectObject(f.dc, f.h);
+    *(int *)(this_bitmap_info + 8) = -param_2;
+    *(unsigned int *)(this_bitmap_info + 4) = param_1;
+    dc_2 = (HDC)WinGCreateDC();
+    if (dc_2 != (HDC)0x0) {
+        j = (HGDIOBJ)WinGCreateBitmap(dc_2, this_bitmap_info, local_2);
+        if (j != (HGDIOBJ)0x0) {
+            DAT_00717604 = SelectObject(dc_2, j);
         }
         else {
-            DeleteDC(f.dc);
-            f.dc = (HDC)0x0;
+            DeleteDC(dc_2);
+            dc_2 = (HDC)0x0;
         }
     }
-    return f.dc;
+    return dc_2;
 }

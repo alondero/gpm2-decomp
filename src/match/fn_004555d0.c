@@ -22,19 +22,17 @@ int strcpy();
 
 void draw_department_bar(int department, int x, int y, int redraw, int label)
 {
-    struct {
-        int cache;
-        char text[20];
-        int saved;
-    } f;
+    int the_saved;
+    char the_text[20];
+    int the_cache;
 
-    f.saved = (int)text_colour;
+    the_saved = (int)text_colour;
     text_colour = 0xb;
     if (label != 0) {
         LoadStringA(app_instance, 0x3b05, &text_buffer, 0xff);
-        f.cache = (int)&text_buffer;
-        strcpy(f.text, f.cache);
-        draw_text(f.text, x - (text_width(f.text, 0) + 0x19), y + 3, 0);
+        the_cache = (int)&text_buffer;
+        strcpy(the_text, the_cache);
+        draw_text(the_text, x - (text_width(the_text, 0) + 0x19), y + 3, 0);
     }
     if (player_team == page_choice_1) {
         switch (department) {
@@ -62,5 +60,5 @@ void draw_department_bar(int department, int x, int y, int redraw, int label)
     if (redraw != 0) {
         show_area(x, y, 0x55, 0x21);
     }
-    text_colour = (unsigned char)f.saved;
+    text_colour = (unsigned char)the_saved;
 }

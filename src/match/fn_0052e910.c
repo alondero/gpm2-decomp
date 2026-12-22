@@ -47,27 +47,23 @@ extern int strcpy();
 
 void FUN_0052e910(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int text_6;
-        int text_7;
-        int text_8;
-        int text_9;
-        int text_10;
-        int text_11;
-        int car;
-        int local_80;
-        int local_7c;
-        char name[20];
-        char other_name;
-        char pad_1[99];
-    } _f;
-#pragma pack(pop)
+    int text_8;
+    int text_7;
+    int text_6;
+    int text_e;
+    int text_5;
+    int text_4;
+    int text_c;
+    int text_3;
+    int text_b;
+    int text_2;
+    int the_text;
+    int the_car;
+    int local_1;
+    int local_7c;
+    char name_2[20];
+    char this_other_name;
+    char unused_16[96];
 
     if (two_cars_view_on == 0) {
     }
@@ -80,119 +76,119 @@ void FUN_0052e910(void)
             if (DAT_00695f00 != (int)draw_two_cars_page && windows[0].page_draw != (int)draw_two_cars_page) {
                 return;
             }
-            _f.local_7c = *(short *)(DAT_0067da2e + DAT_0067da2c * 0xa);
-            _f.car = *(short *)(DAT_0067da30 + DAT_0067da2c * 0xa);
-            _f.local_80 = *(short *)(DAT_0067da32 + DAT_0067da2c * 0xa);
-            switch (_f.local_7c) {
+            local_7c = *(short *)(DAT_0067da2e + DAT_0067da2c * 0xa);
+            the_car = *(short *)(DAT_0067da30 + DAT_0067da2c * 0xa);
+            local_1 = *(short *)(DAT_0067da32 + DAT_0067da2c * 0xa);
+            switch (local_7c) {
             case 0xb:
                 draw_weather_report_panel();
                 break;
             case 0xe:
                 stop_race_clock();
                 FUN_0040fac0(1);
-                sprintf((int)&_f.other_name, "flis\\%d%c.fli", _f.car, (char)(_f.local_80 + 0x61));
-                if (strcmp((int)&_f.other_name, (int)DAT_0054df40) == 0) {
+                sprintf((int)&this_other_name, "flis\\%d%c.fli", the_car, (char)(local_1 + 0x61));
+                if (strcmp((int)&this_other_name, (int)DAT_0054df40) == 0) {
                     return;
                 }
-                if (play_movie((int)&_f.other_name, (int)DAT_0071c670, 0xa, 0x114, 0x24, 0, (int)DAT_0052f3b0) == 0) {
+                if (play_movie((int)&this_other_name, (int)DAT_0071c670, 0xa, 0x114, 0x24, 0, (int)DAT_0052f3b0) == 0) {
                     FUN_0052f3b0();
                 }
                 else {
-                    strcpy((int)DAT_0054df40, (int)&_f.other_name);
+                    strcpy((int)DAT_0054df40, (int)&this_other_name);
                     return;
                 }
                 break;
             default:
-                _f.other_name = 0;
-                sprintf((int)_f.name, "tvs\\tyre%c.pcx", teams[cars[_f.car].team].livery + 0x41);
-                switch (_f.local_7c) {
+                this_other_name = 0;
+                sprintf((int)name_2, "tvs\\tyre%c.pcx", teams[cars[the_car].team].livery + 0x41);
+                switch (local_7c) {
                 case 1:
                 case 2:
                     LoadStringA(app_instance, 0x3ad3, (int)text_buffer, 0xff);
-                    _f.text_11 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_11);
-                    if (_f.car > 2 && cars[_f.car].position != 0) {
+                    the_text = (int)text_buffer;
+                    strcpy((int)&this_other_name, the_text);
+                    if (the_car > 2 && cars[the_car].position != 0) {
                     }
-                    sprintf((int)_f.name, "tvs\\end%c.pcx", teams[cars[_f.car].team].livery + 0x41);
+                    sprintf((int)name_2, "tvs\\end%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 3:
-                    sprintf((int)_f.name, "tvs\\over%c.pcx", teams[cars[_f.car].team].livery + 0x41);
+                    sprintf((int)name_2, "tvs\\over%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     LoadStringA(app_instance, 0x3ad4, (int)text_buffer, 0xff);
-                    _f.text_10 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_10);
+                    text_2 = (int)text_buffer;
+                    strcpy((int)&this_other_name, text_2);
                     break;
                 case 4:
                     LoadStringA(app_instance, 0x3ad5, (int)text_buffer, 0xff);
-                    _f.text_9 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_9);
-                    sprintf((int)_f.name, "tvs\\pits%c.pcx", teams[cars[_f.car].team].livery + 0x41);
+                    text_b = (int)text_buffer;
+                    strcpy((int)&this_other_name, text_b);
+                    sprintf((int)name_2, "tvs\\pits%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 5:
                     LoadStringA(app_instance, 0x3ad6, (int)text_buffer, 0xff);
-                    _f.text_8 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_8);
+                    text_3 = (int)text_buffer;
+                    strcpy((int)&this_other_name, text_3);
                     if (rand() * 2 / 0x7fff == 0) {
-                        sprintf((int)_f.name, "tvs\\spin%c.pcx", teams[cars[_f.car].team].livery + 0x41);
+                        sprintf((int)name_2, "tvs\\spin%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     }
                     else {
-                        sprintf((int)_f.name, "tvs\\engb%c.pcx", teams[cars[_f.car].team].livery + 0x41);
+                        sprintf((int)name_2, "tvs\\engb%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     }
                     break;
                 case 6:
                     LoadStringA(app_instance, 0x3ad7, (int)text_buffer, 0xff);
-                    _f.text_7 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_7);
-                    sprintf((int)_f.name, (int)DAT_0071c6d8, teams[cars[_f.car].team].livery + 0x41);
+                    text_c = (int)text_buffer;
+                    strcpy((int)&this_other_name, text_c);
+                    sprintf((int)name_2, (int)DAT_0071c6d8, teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 8:
                     LoadStringA(app_instance, 0x3ad8, (int)text_buffer, 0xff);
-                    _f.text_6 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_6);
-                    sprintf((int)_f.name, "tvs\\record_%c.pcx", teams[cars[_f.car].team].livery + 0x41);
+                    text_4 = (int)text_buffer;
+                    strcpy((int)&this_other_name, text_4);
+                    sprintf((int)name_2, "tvs\\record_%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0x11:
                     LoadStringA(app_instance, 0x3b04, (int)text_buffer, 0xff);
-                    _f.text_5 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_5);
-                    sprintf((int)_f.name, (int)DAT_0071c6fc, teams[cars[_f.car].team].livery + 0x41);
+                    text_5 = (int)text_buffer;
+                    strcpy((int)&this_other_name, text_5);
+                    sprintf((int)name_2, (int)DAT_0071c6fc, teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0x10:
-                    sprintf((int)_f.name, "tvs\\tens%c.pcx", teams[cars[_f.car].team].livery + 0x41);
+                    sprintf((int)name_2, "tvs\\tens%c.pcx", teams[cars[the_car].team].livery + 0x41);
                 case 7:
                 case 9:
                 case 0xa:
                     LoadStringA(app_instance, 0x3ad9, (int)text_buffer, 0xff);
-                    _f.text_4 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_4);
+                    text_e = (int)text_buffer;
+                    strcpy((int)&this_other_name, text_e);
                     break;
                 case 0xc:
                     LoadStringA(app_instance, 0x3adb, (int)text_buffer, 0xff);
-                    _f.text_3 = (int)text_buffer;
-                    strcpy((int)&_f.other_name, _f.text_3);
-                    sprintf((int)_f.name, "tvs\\stall%c.pcx", teams[cars[_f.car].team].livery + 0x41);
+                    text_6 = (int)text_buffer;
+                    strcpy((int)&this_other_name, text_6);
+                    sprintf((int)name_2, "tvs\\stall%c.pcx", teams[cars[the_car].team].livery + 0x41);
                     break;
                 case 0xf:
-                    if (_f.local_80 != 0) {
+                    if (local_1 != 0) {
                         LoadStringA(app_instance, 0x3b36, (int)text_buffer, 0xff);
-                        _f.text_2 = (int)text_buffer;
-                        strcpy((int)&_f.other_name, _f.text_2);
+                        text_7 = (int)text_buffer;
+                        strcpy((int)&this_other_name, text_7);
                     }
                     else {
                         LoadStringA(app_instance, 0x3b37, (int)text_buffer, 0xff);
-                        _f.text = (int)text_buffer;
-                        strcpy((int)&_f.other_name, _f.text);
+                        text_8 = (int)text_buffer;
+                        strcpy((int)&this_other_name, text_8);
                     }
-                    sprintf((int)_f.name, (int)DAT_0071c730, teams[cars[_f.car].team].livery + 0x41);
+                    sprintf((int)name_2, (int)DAT_0071c730, teams[cars[the_car].team].livery + 0x41);
                     break;
                 }
-                load_page_picture((int)_f.name, 0x115, 0x25, 0x140, 0xc8, 0x14);
+                load_page_picture((int)name_2, 0x115, 0x25, 0x140, 0xc8, 0x14);
                 text_colour = 0xb;
-                draw_text((int)&_f.other_name, 0x19b, 0xb9, 0);
-                draw_text((int)(team_names + teams[cars[_f.car].team].name * 0x14), 0x119, 0xce, 9);
-                draw_text(driver_name(cars[_f.car].driver), 0x19b, 0xa9, 0);
-                load_helmet(cars[_f.car].driver);
+                draw_text((int)&this_other_name, 0x19b, 0xb9, 0);
+                draw_text((int)(team_names + teams[cars[the_car].team].name * 0x14), 0x119, 0xce, 9);
+                draw_text(driver_name(cars[the_car].driver), 0x19b, 0xa9, 0);
+                load_helmet(cars[the_car].driver);
                 draw_picture(0, 0x213, 0xa6, 0x40, 0x40, scratch_buffer);
-                load_file_block((int)DAT_0071c740, scratch_buffer, 0xf00, teams[cars[_f.car].team].livery);
+                load_file_block((int)DAT_0071c740, scratch_buffer, 0xf00, teams[cars[the_car].team].livery);
                 draw_picture(0, 0x119, 0xab, 0x80, 0x1e, scratch_buffer);
                 break;
             }

@@ -6,7 +6,7 @@ extern unsigned char DAT_00541eac;
 extern unsigned char DAT_00541eaf;
 extern char DAT_00542310[];
 extern unsigned char DAT_00542311;
-extern int DAT_0057b2ca;
+extern int link_app;
 extern int network_player;
 extern int DAT_0057b2f6;
 extern unsigned char DAT_0057b2fe;
@@ -40,7 +40,7 @@ char FUN_00508590(char param_1)
     } _f;
 #pragma pack(pop)
 
-    _f.local_c = *(int *)(DAT_0057b2ca + 0x866);
+    _f.local_c = *(int *)(link_app + 0x866);
     _f.count = 0;
     if (DAT_0071b9e4 != 0) {
         return 0;

@@ -11,7 +11,7 @@ extern int page_choice_2;
 extern int page_choice_3;
 extern char ui_mode;
 extern int main_window;
-extern int DAT_00715068;
+extern int timer_periods;
 extern int panel_control;
 extern int active_control;
 extern int DAT_00719a10;
@@ -50,54 +50,50 @@ extern int sprintf();
 
 void FUN_004d2690(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int picture;
-        int control_value;
-        int control_value_2;
-        int count;
-        int i;
-        int entered;
-        int local_24;
-        int local_20;
-        int j;
-        char name[16];
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    char this_name[16];
+    int control_value_n;
+    int local_8;
+    int entered_3;
+    int k;
+    int local_12;
+    int control_value_m;
+    int local_1;
+    int i;
+    int picture_2;
+    int local_2;
+    int the_count;
 
-    _f.local_4 = 0;
-    _f.local_8 = 0;
+    local_12 = 0;
+    local_8 = 0;
     switch (active_control) {
     case 0:
         return;
     }
-    if (DAT_00715068 != 0 && DAT_00719a10 != 0) {
+    if (timer_periods != 0 && DAT_00719a10 != 0) {
         stop_page_timer();
         GlobalUnlock(DAT_00719a10);
         DAT_00719a10 = GlobalFree(DAT_00719a10);
     }
     if (active_control >= 0) {
         if (ui_mode == 0xa) {
-            _f.control_value_2 = panel_controls[panel_control].value;
+            control_value_m = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value_2 = page_controls[active_control].value;
+            control_value_m = page_controls[active_control].value;
         }
-        switch (_f.control_value_2) {
+        switch (control_value_m) {
         case 0x66:
             show_main_page();
             return;
         case 0x64:
         case 0x65:
             if (ui_mode == 0xa) {
-                _f.control_value = panel_controls[panel_control].value;
+                control_value_n = panel_controls[panel_control].value;
             }
             else {
-                _f.control_value = page_controls[active_control].value;
+                control_value_n = page_controls[active_control].value;
             }
-            FUN_004d3660(0x65 - _f.control_value);
+            FUN_004d3660(0x65 - control_value_n);
             return;
         }
     }
@@ -176,7 +172,7 @@ void FUN_004d2690(void)
         return;
     case 2:
         if (active_control == 0xa) {
-            _f.local_4 = 1;
+            local_12 = 1;
             goto LAB_004d2a28;
         }
     LAB_004d2a28:
@@ -184,7 +180,7 @@ void FUN_004d2690(void)
         break;
     case 3:
         if (active_control == 0xc) {
-            _f.local_4 = 1;
+            local_12 = 1;
         }
         else {
             if (active_control == 0xb) {
@@ -196,7 +192,7 @@ void FUN_004d2690(void)
         break;
     case 4:
         if (active_control == 7) {
-            _f.local_4 = 1;
+            local_12 = 1;
             goto LAB_004d2a76;
         }
     LAB_004d2a76:
@@ -219,13 +215,13 @@ void FUN_004d2690(void)
         return;
     case 0xb:
         if (active_control == 5 || active_control == 6) {
-            _f.count = 0;
-            _f.local_20 = atoi((int)(page_text + 0x64));
-            _f.local_24 = atoi((int)(page_text + 0x96));
-            _f.entered = atoi((int)(page_text + 0xc8));
-            DAT_00719a10 = GlobalAlloc(0, (int)((unsigned int)((_f.entered + 0)) * _f.local_24) * _f.local_20);
+            the_count = 0;
+            local_1 = atoi((int)(page_text + 0x64));
+            local_2 = atoi((int)(page_text + 0x96));
+            entered_3 = atoi((int)(page_text + 0xc8));
+            DAT_00719a10 = GlobalAlloc(0, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
             DAT_00719a14 = GlobalLock(DAT_00719a10);
-            if (_f.local_20 == 0 || _f.local_24 == 0 || _f.entered == 0) {
+            if (local_1 == 0 || local_2 == 0 || entered_3 == 0) {
                 MessageBeep(0);
             }
             else {
@@ -234,13 +230,13 @@ void FUN_004d2690(void)
                 }
                 else {
                     fill_area(0xe6, 0x3c, 0x168, 0xfa, 0xb);
-                    sprintf((int)_f.name, "%s.edy", (int)(page_text + 0x32));
-                    load_file((int)_f.name, DAT_00719a14, (int)((unsigned int)((_f.entered + 0)) * _f.local_24) * _f.local_20);
-                    for (_f.j = 0; (int)((unsigned int)0xfa / _f.local_24) > _f.j && (unsigned int)(_f.count & 0xffff) < _f.entered; _f.j++) {
-                        for (_f.i = 0; (int)((unsigned int)0x140 / _f.local_20) > _f.i && (unsigned int)(_f.count & 0xffff) < _f.entered; _f.i++) {
-                            _f.picture = _f.count;
-                            _f.count++;
-                            draw_picture(_f.picture, _f.local_20 * _f.i + 0xe6, _f.local_24 * _f.j + 0x3c, _f.local_20, _f.local_24, DAT_00719a14);
+                    sprintf((int)this_name, "%s.edy", (int)(page_text + 0x32));
+                    load_file((int)this_name, DAT_00719a14, (int)((unsigned int)((entered_3 + 0)) * local_2) * local_1);
+                    for (i = 0; (int)((unsigned int)0xfa / local_2) > i && (unsigned int)(the_count & 0xffff) < entered_3; i++) {
+                        for (k = 0; (int)((unsigned int)0x140 / local_1) > k && (unsigned int)(the_count & 0xffff) < entered_3; k++) {
+                            picture_2 = the_count;
+                            the_count++;
+                            draw_picture(picture_2, local_1 * k + 0xe6, local_2 * i + 0x3c, local_1, local_2, DAT_00719a14);
                         }
                     }
                     show_area(0xe6, 0x3c, 0x168, 0xfa);
@@ -262,7 +258,7 @@ void FUN_004d2690(void)
         }
         return;
     }
-    if (_f.local_4 != 0) {
+    if (local_12 != 0) {
         page_choice_1 = 1;
         FUN_004d2240();
     }

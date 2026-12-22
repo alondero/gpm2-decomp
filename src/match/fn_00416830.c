@@ -21,26 +21,24 @@ int pick_driver_to_view_panel_action(void);
 
 void show_pick_driver_to_view_panel(void)
 {
-    struct {
-        int title;
-        int count;
-        int team;
-        int dead;
-    } s;
+    int this_count;
+    int this_team;
+    int dead_a;
+    int the_title;
 
-    s.team = 0;
-    s.count = 0;
-    s.dead = scratch_buffer;
+    this_team = 0;
+    this_count = 0;
+    dead_a = scratch_buffer;
     DAT_006b756c = (unsigned char)page_subject;
     LoadStringA(app_instance, 0x1914, &text_buffer, 0xff);
-    s.title = (int)&text_buffer;
-    open_panel(s.title, 0, 0, 1, draw_pick_driver_to_view_panel, pick_driver_to_view_panel_action);
+    the_title = (int)&text_buffer;
+    open_panel(the_title, 0, 0, 1, draw_pick_driver_to_view_panel, pick_driver_to_view_panel_action);
     add_panel_buttons(2);
-    for (; s.team < 0xd; s.team = s.team + 1) {
-        if (teams[s.team].control != 2) {
-            add_panel_area(s.team, panel_x + 0x10, s.count * 0x10 + 0x60,
-                panel_width + panel_x - 0x10, s.count * 0x10 + 0x71);
-            s.count = s.count + 1;
+    for (; this_team < 0xd; this_team = this_team + 1) {
+        if (teams[this_team].control != 2) {
+            add_panel_area(this_team, panel_x + 0x10, this_count * 0x10 + 0x60,
+                panel_width + panel_x - 0x10, this_count * 0x10 + 0x71);
+            this_count = this_count + 1;
         }
     }
     show_panel(0);

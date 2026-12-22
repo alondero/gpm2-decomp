@@ -5,7 +5,7 @@
 
 extern unsigned short DAT_0069c944;
 extern unsigned short DAT_0069c946;
-extern unsigned char DAT_0069c990;
+extern unsigned char drop_down_menu;
 extern int DAT_0069743c;
 extern int DAT_00716fd0;
 extern unsigned char DAT_00716fc0;
@@ -14,27 +14,25 @@ int FUN_0044a590(int param_1, int redraw);
 
 void draw_toolbar_menu_panel(void)
 {
-    struct frame {
-        int unused_global;
-        int ycopy;
-        int row;
-        int y;
-        int x;
-        int width;
-        int unused_table;
-    } f;
+    int unused_global;
+    int the_ycopy;
+    int this_row;
+    int h;
+    int x;
+    int width_a;
+    int unused_table;
 
-    f.row = 0;
-    f.unused_table = (&DAT_00716fd0)[DAT_0069c990];
-    f.x = (unsigned int)DAT_0069c944;
-    f.y = (unsigned int)DAT_0069c946;
-    f.width = panel_controls[0].right - f.x;
-    f.ycopy = f.y;
-    f.unused_global = DAT_0069743c;
-    for (; f.row < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[DAT_0069c990]; f.row = f.row + 1) {
-        FUN_0044a590(f.row, 0);
+    this_row = 0;
+    unused_table = (&DAT_00716fd0)[drop_down_menu];
+    x = (unsigned int)DAT_0069c944;
+    h = (unsigned int)DAT_0069c946;
+    width_a = panel_controls[0].right - x;
+    the_ycopy = h;
+    unused_global = DAT_0069743c;
+    for (; this_row < (int)(unsigned int)(unsigned char)(&DAT_00716fc0)[drop_down_menu]; this_row = this_row + 1) {
+        FUN_0044a590(this_row, 0);
     }
-    draw_bevel(f.x, f.ycopy, (f.width + f.x) - 2,
-        (unsigned int)(unsigned char)(&DAT_00716fc0)[DAT_0069c990] * 0x10 + f.ycopy + 1,
+    draw_bevel(x, the_ycopy, (width_a + x) - 2,
+        (unsigned int)(unsigned char)(&DAT_00716fc0)[drop_down_menu] * 0x10 + the_ycopy + 1,
         10, 10, 0);
 }

@@ -6,7 +6,7 @@
 
 extern int page_choice_1;
 extern int page_choice_3;
-extern int DAT_006b7414;
+extern int asking_price;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
@@ -19,12 +19,12 @@ int draw_team_bar(int redraw);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_acquire_part_panel(void);
 int FUN_004641b0(int team, int param_2);
-unsigned int FUN_00464a80(int team, int other_team, int component);
+unsigned int copy_better_parts(int team, int other_team, int component);
 int FUN_00464bd0(int team, int other_team, int param_3, unsigned char param_4);
 int book_payment(unsigned int team, int item, int amount);
 int FUN_00477e50(void);
 int newest_part(int team, int component);
-int FUN_004e5950(unsigned int story, unsigned int param_2, unsigned int param_3);
+int FUN_004e5950(unsigned int story, unsigned int subject, unsigned int other_subject);
 
 void FUN_00464030(void)
 {
@@ -38,8 +38,8 @@ void FUN_00464030(void)
         LoadStringA(app_instance, 0x960, &text_buffer, 0xff);
         text = (int)&text_buffer;
         show_message(main_window, text, the_title, 0);
-        if (book_payment((int)player_team, 0x16, DAT_006b7414) != 3) {
-            FUN_00464a80(page_choice_1, (int)player_team, page_choice_3);
+        if (book_payment((int)player_team, 0x16, asking_price) != 3) {
+            copy_better_parts(page_choice_1, (int)player_team, page_choice_3);
             FUN_00464bd0(page_choice_1, (int)player_team, page_choice_3, 1);
             draw_team_bar(1);
             FUN_004e5950(0x26, page_choice_1, 0);

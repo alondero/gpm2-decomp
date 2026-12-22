@@ -6,7 +6,7 @@ extern int panel_control;
 extern int active_control;
 int draw_panel_control(int control, unsigned char flags);
 int draw_control(int control, unsigned int flags);
-int FUN_00450620(void);
+int stop_page_key_timers(void);
 
 void FUN_00450770(void)
 {
@@ -16,14 +16,14 @@ void FUN_00450770(void)
             draw_control(active_control, 0);
         }
         active_control = 9999;
-        FUN_00450620();
+        stop_page_key_timers();
         break;
     case 10:
         if (panel_control != 9999) {
             draw_panel_control(panel_control, 0);
         }
         panel_control = 9999;
-        FUN_00450620();
+        stop_page_key_timers();
         break;
     }
 }

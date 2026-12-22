@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508130.
 
-extern int DAT_0057b2ca;
+extern int link_app;
 
 int FUN_00508130(int param_1, int param_2, int param_3)
 {
     int pp;
     int result;
-    pp = DAT_0057b2ca;
+    pp = link_app;
     if (pp == 0) {
         return 0;
     }

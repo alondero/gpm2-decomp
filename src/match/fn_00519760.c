@@ -4,14 +4,14 @@
 extern int network_mode;
 extern unsigned char session_type;
 extern char session_started;
-extern unsigned char DAT_00715080;
+extern unsigned char page_background;
 void open_race_page();
 void resume_race_clock();
 
 void FUN_00519760()
 {
     if (network_mode != 0) {
-        DAT_00715080 = 0xff;
+        page_background = 0xff;
     }
     open_race_page();
     if (session_type == 5 && session_started == 0) {

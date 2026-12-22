@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00402ac0.
 
-extern char DAT_006e89ef;
+extern char menu_mode;
 extern char ui_mode;
 extern unsigned char DAT_00715084;
 void FUN_00407730();
@@ -40,7 +40,7 @@ void FUN_00402ac0(int param_1)
             FUN_004079d0(3);
             break;
         case 0xc:
-            if (DAT_006e89ef == 10) {
+            if (menu_mode == 10) {
                 FUN_004079d0(3);
             } else {
                 FUN_004079d0(2);

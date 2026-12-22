@@ -3,7 +3,7 @@
 
 extern int glyph_index;
 extern int framebuffer;
-extern int DAT_006e9340;
+extern int regular_font;
 int FUN_00408c30(char colour, char font, int param_3, int param_4);
 
 void draw_glyph(char colour, char font)
@@ -12,7 +12,7 @@ void draw_glyph(char colour, char font)
     int table;
 
     saved_mode = framebuffer;
-    table = (int)&DAT_006e9340;
+    table = (int)&regular_font;
     if ((glyph_index < 0) || (glyph_index == 0x83)) {
         goto function_done;
     }

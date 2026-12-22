@@ -10,7 +10,7 @@ extern unsigned char session_type;
 extern int current_window;
 extern int FUN_004a1450();
 extern int find_window();
-extern int FUN_004f5fd0();
+extern int redraw_whole_window();
 extern int FUN_004f7070();
 extern int push_window();
 extern int pop_window();
@@ -18,32 +18,28 @@ extern int send_race_action();
 
 void FUN_004f6bb0(int car, int param_2)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_c;
-        int window;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int the_window;
+    int local_c;
 
-    _f.window = find_window(7);
-    _f.local_4 = 4;
-    if (_f.window != -1) {
-        push_window(_f.window);
+    the_window = find_window(7);
+    local_8 = 4;
+    if (the_window != -1) {
+        push_window(the_window);
         if (windows[current_window].in_use != 0 && windows[current_window].handle != 0) {
             FUN_004f7070(car, param_2, 1);
             if (param_2 == 0) {
                 FUN_004a1450();
-                FUN_004f5fd0();
+                redraw_whole_window();
             }
         }
         pop_window();
     }
     if (network_mode != 0 && network_mode == 2 && network_player == 0 && (race_view_on != 0 || session_type == 5)) {
-        _f.local_c = _f.local_4;
-        _f.local_4--;
-        if (_f.local_c == 0) {
-            _f.local_4 = 4;
+        local_c = local_8;
+        local_8--;
+        if (local_c == 0) {
+            local_8 = 4;
             send_race_action(0, car, 0x6a, 0, 0);
         }
     }

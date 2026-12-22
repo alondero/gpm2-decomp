@@ -7,30 +7,26 @@ int rand();
 
 void FUN_004f1b80(void)
 {
-    struct frame {
-        char value;
-        char pad_0f [3];
-        int counter;
-        char counts [5];
-        char pad_end [3];
-    } f;
+    char this_counts[5];
+    int the_counter;
+    char this_value;
 
-    f.counts[0] = 0;
-    f.counts[1] = 0;
-    f.counts[2] = 0;
-    f.counts[3] = 0;
-    f.counts[4] = 0;
-    for (f.counter = 0; f.counter < 0x10; f.counter = f.counter + 1) {
-        f.value = (char)((rand() * 5) / 0x7fff);
-        while (f.counts[f.value] >= 5) {
-            if (f.value >= 4) {
-                f.value = 0;
+    this_counts[0] = 0;
+    this_counts[1] = 0;
+    this_counts[2] = 0;
+    this_counts[3] = 0;
+    this_counts[4] = 0;
+    for (the_counter = 0; the_counter < 0x10; the_counter = the_counter + 1) {
+        this_value = (char)((rand() * 5) / 0x7fff);
+        while (this_counts[this_value] >= 5) {
+            if (this_value >= 4) {
+                this_value = 0;
             }
             else {
-                f.value = f.value + 1;
+                this_value = this_value + 1;
             }
         }
-        engines[f.counter].fuel_supplier = f.value;
-        f.counts[f.value]++;
+        engines[the_counter].fuel_supplier = this_value;
+        this_counts[this_value]++;
     }
 }

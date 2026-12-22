@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern unsigned int DAT_005b0204;
-extern unsigned int DAT_006be6fc;
+extern unsigned int class_instance;
 extern unsigned int _DAT_005b01fc;
 extern char s_APPICON_0071b348[];
 extern char s_ChildClass_0071b330[];
@@ -16,11 +16,11 @@ void FUN_004f4a50(void)
     WNDCLASSA local_2c;
 
     local_2c.hCursor = LoadCursorA((HINSTANCE)0x0, IDC_ARROW);
-    local_2c.hIcon = LoadIconA(DAT_006be6fc, s_APPICON_0071b348);
+    local_2c.hIcon = LoadIconA(class_instance, s_APPICON_0071b348);
     local_2c.lpszMenuName = (LPCSTR)0x0;
     local_2c.lpszClassName = s_ChildClass_0071b330;
     local_2c.hbrBackground = (HBRUSH)0x6;
-    local_2c.hInstance = DAT_006be6fc;
+    local_2c.hInstance = class_instance;
     local_2c.style = 0x1003;
     local_2c.lpfnWndProc = (void *)FUN_004f5950;
     local_2c.cbWndExtra = 0;

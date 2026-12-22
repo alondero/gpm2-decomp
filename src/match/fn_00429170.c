@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern int page_choice_1;
-extern int DAT_006b7414;
+extern int asking_price;
 extern int DAT_006b7420;
 extern int DAT_006b7424;
 extern int DAT_006b7568;
@@ -22,7 +22,7 @@ extern int close_panel();
 extern int driver_name();
 extern int load_team_drivers_page();
 extern int show_illegal_car_letter_page();
-extern int FUN_00429720();
+extern int driver_can_be_approached();
 extern int FUN_004297a0();
 extern int FUN_00429910();
 extern int FUN_0042b270();
@@ -33,50 +33,46 @@ extern int sprintf();
 
 void FUN_00429170(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int title_2;
-        int format;
-        int text_2;
-        int title_3;
-        int title_4;
-        int format_2;
-        int team;
-        int amount;
-        char text_3[352];
-        int seat;
-    } _f;
-#pragma pack(pop)
+    int the_text;
+    int this_title;
+    int title;
+    int this_format;
+    int text;
+    int title_3;
+    int the_title;
+    int format;
+    int team_3;
+    int this_amount;
+    char this_text[352];
+    int seat_index;
 
     if (panel_control == 0) {
-        if (FUN_00429720(DAT_006b7424) == 0) {
+        if (driver_can_be_approached(DAT_006b7424) == 0) {
             FUN_004297a0();
             LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);
-            _f.format_2 = (int)text_buffer;
-            sprintf((int)_f.text_3, _f.format_2, driver_name(DAT_006b7424));
+            format = (int)text_buffer;
+            sprintf((int)this_text, format, driver_name(DAT_006b7424));
             LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
-            _f.title_4 = (int)title_buffer;
-            show_message(main_window, (int)_f.text_3, _f.title_4, 0);
+            the_title = (int)title_buffer;
+            show_message(main_window, (int)this_text, the_title, 0);
             close_panel(4);
             load_team_drivers_page();
             return;
         }
-        if ((unsigned int)teams[player_team].cash > DAT_006b7414) {
+        if ((unsigned int)teams[player_team].cash > asking_price) {
             close_panel(4);
             switch (staff_kind) {
             case 4:
-                book_payment(player_team, 0xb, DAT_006b7414);
+                book_payment(player_team, 0xb, asking_price);
                 break;
             case 5:
-                book_payment(player_team, 0xc, DAT_006b7414);
+                book_payment(player_team, 0xc, asking_price);
                 break;
             case 6:
-                book_payment(player_team, 0xd, DAT_006b7414);
+                book_payment(player_team, 0xd, asking_price);
                 break;
             case 7:
-                book_payment(player_team, 0xa, DAT_006b7414);
+                book_payment(player_team, 0xa, asking_price);
                 break;
             case 8:
                 if (page_subject != 0xe && drivers[page_choice_1].contract_races_left >= 8) {
@@ -85,7 +81,7 @@ void FUN_00429170(void)
                     show_illegal_car_letter_page(0x48);
                     return;
                 }
-                book_payment(player_team, 0xe, DAT_006b7414);
+                book_payment(player_team, 0xe, asking_price);
                 break;
             }
             (teams[player_team].dismissals)++;
@@ -94,39 +90,39 @@ void FUN_00429170(void)
         else {
             close_panel(0);
             LoadStringA(app_instance, 0x2264, (int)title_buffer, 0xff);
-            _f.title_3 = (int)title_buffer;
+            title_3 = (int)title_buffer;
             LoadStringA(app_instance, 0x2419, (int)text_buffer, 0xff);
-            _f.text_2 = (int)text_buffer;
-            show_message(main_window, _f.text_2, _f.title_3, 0);
+            text = (int)text_buffer;
+            show_message(main_window, text, title_3, 0);
         }
     }
     else {
         if (panel_control == 1) {
             if (page_subject != 0xe) {
-                if (FUN_00429720(DAT_006b7424) == 0) {
+                if (driver_can_be_approached(DAT_006b7424) == 0) {
                     close_panel(0);
                     return;
                 }
                 if (drivers[DAT_006b7568].contract_races_left == drivers[DAT_006b7424].contract_races_left) {
-                    _f.team = drivers[DAT_006b7568].team;
-                    _f.seat = drivers[DAT_006b7568].seat;
-                    _f.amount = FUN_0042b270(_f.team, _f.seat);
-                    if ((unsigned int)teams[_f.team].cash > _f.amount) {
-                        book_payment(_f.team, 0xe, _f.amount);
+                    team_3 = drivers[DAT_006b7568].team;
+                    seat_index = drivers[DAT_006b7568].seat;
+                    this_amount = FUN_0042b270(team_3, seat_index);
+                    if ((unsigned int)teams[team_3].cash > this_amount) {
+                        book_payment(team_3, 0xe, this_amount);
                         FUN_004297a0();
                         LoadStringA(app_instance, 0x220f, (int)text_buffer, 0xff);
-                        _f.format = (int)text_buffer;
-                        sprintf((int)_f.text_3, _f.format, driver_name(DAT_006b7424));
+                        this_format = (int)text_buffer;
+                        sprintf((int)this_text, this_format, driver_name(DAT_006b7424));
                         LoadStringA(app_instance, 0x1b6c, (int)title_buffer, 0xff);
-                        _f.title_2 = (int)title_buffer;
-                        show_message(main_window, (int)_f.text_3, _f.title_2, 0);
+                        title = (int)title_buffer;
+                        show_message(main_window, (int)this_text, title, 0);
                     }
                     else {
                         LoadStringA(app_instance, 0x2264, (int)title_buffer, 0xff);
-                        _f.title = (int)title_buffer;
+                        this_title = (int)title_buffer;
                         LoadStringA(app_instance, 0x2419, (int)text_buffer, 0xff);
-                        _f.text = (int)text_buffer;
-                        show_message(main_window, _f.text, _f.title, 0);
+                        the_text = (int)text_buffer;
+                        show_message(main_window, the_text, this_title, 0);
                     }
                 }
                 else {

@@ -1,9 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00483730.
 
+#include "course.h"
 #include "control.h"
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -35,7 +47,6 @@ extern char session_started;
 extern short race_seat;
 extern char DAT_006811a0[];
 extern int DAT_0068ec62;
-extern char DAT_0068ec6e[];
 extern int page_flags;
 extern char page_text[];
 extern int page_choice_1;
@@ -89,9 +100,9 @@ extern int FUN_0050c600();
 extern int FUN_00511840();
 extern int FUN_00511b00();
 extern int show_weather_report_panel();
-extern int FUN_00512650();
+extern int draw_race_message();
 extern int FUN_00513120();
-extern int FUN_005131c0();
+extern int show_pit_stops();
 extern int FUN_00516750();
 extern int FUN_0051dfa0();
 extern int show_driver_orders_panel();
@@ -203,7 +214,7 @@ void race_page_action(void)
         store_window(0, main_window);
         update_race_panel(0xffff, 1);
         FUN_004a1850();
-        FUN_00512650((int)DAT_00718868);
+        draw_race_message((int)DAT_00718868);
         if ((race_flags & 0x100) == 0 && session_type == 5) {
             FUN_00494590(0, 1);
         }
@@ -454,7 +465,7 @@ void race_page_action(void)
         break;
     case 0x7d:
         for (_f.i = 0; ((&DAT_0068ec62)[0] + 0) > _f.i; _f.i++) {
-            *(short *)(DAT_0068ec6e + _f.i * 0xe) >>= 1;
+            course.pit_points[_f.i].heading >>= 1;
         }
         sprintf((int)_f.name, "tracks\\file%d.trd", track_number);
         save_file((int)_f.name, (int)DAT_006811a0, 0xf63e);
@@ -500,7 +511,7 @@ void race_page_action(void)
                     send_race_action(0, focus_car, 0xa, 0, 0);
                 }
                 else {
-                    FUN_005131c0(race_team, race_seat, 1);
+                    show_pit_stops(race_team, race_seat, 1);
                 }
             }
             else {

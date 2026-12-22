@@ -20,16 +20,12 @@ int FUN_00475610(void);
 
 void bank_loans_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        char * text3;
-        char * caption3;
-        char * text2;
-        char * caption2;
-        char * text;
-        char * caption;
-    } _f;
-#pragma pack(pop)
+    char *the_caption;
+    char *text2_3;
+    char *this_caption2;
+    char *the_text;
+    char *text3_4;
+    char *this_caption3;
 
     switch(active_control) {
     case 0:
@@ -44,27 +40,27 @@ void bank_loans_page_action(void)
         }
         else {
             LoadStringA(app_instance, 0x17ca, &title_buffer, 0xff);
-            _f.caption = &title_buffer;
+            the_caption = &title_buffer;
             LoadStringA(app_instance, 0x3acc, &text_buffer, 0xff);
-            _f.text = &text_buffer;
-            show_message(main_window, _f.text, _f.caption, 0);
+            the_text = &text_buffer;
+            show_message(main_window, the_text, the_caption, 0);
         }
         break;
     case 3:
         if (FUN_00475610() < 1) {
             if ((unsigned int)teams[player_team].loan > 0) {
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
-                _f.caption2 = &title_buffer;
+                this_caption2 = &title_buffer;
                 LoadStringA(app_instance, 0x2397, &text_buffer, 0xff);
-                _f.text2 = &text_buffer;
-                show_message(main_window, _f.text2, _f.caption2, 0);
+                text2_3 = &text_buffer;
+                show_message(main_window, text2_3, this_caption2, 0);
             }
             else {
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
-                _f.caption3 = &title_buffer;
+                this_caption3 = &title_buffer;
                 LoadStringA(app_instance, 0x2396, &text_buffer, 0xff);
-                _f.text3 = &text_buffer;
-                show_message(main_window, _f.text3, _f.caption3, 0);
+                text3_4 = &text_buffer;
+                show_message(main_window, text3_4, this_caption3, 0);
             }
         }
         else {

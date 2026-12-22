@@ -14,7 +14,7 @@ extern char DAT_00662c80[];
 extern short DAT_0066d24e;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern char DAT_0067d9d0[];
+extern char shown_cars[];
 extern short two_cars_view_on;
 extern short DAT_0067d9d8;
 extern char DAT_0067d9da[];
@@ -116,7 +116,7 @@ void draw_two_cars_panel(int mask, int now)
         }
         else {
             for (_f.i = 0; _f.i < 2; _f.i++) {
-                _f.car = *(short *)(DAT_0067d9d0 + _f.i * 2);
+                _f.car = *(short *)(shown_cars + _f.i * 2);
                 if (_f.car != -1) {
                     focus_car = _f.car;
                     if (focus_car >= 0 && car_is_running(focus_car) != 0) {

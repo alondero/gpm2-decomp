@@ -16,36 +16,34 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 
 void FUN_00417370(int param_1)
 {
-    struct {
-        unsigned char *text_else;
-        unsigned char *text_second;
-        unsigned char *text_first;
-        int top[1];
-        int left;
-    } local;
+    int the_left;
+    int this_top[1];
+    unsigned char *the_text_first;
+    unsigned char *the_text_second;
+    unsigned char *the_text_else;
 
-    local.top[0] = 0x2b;
-    local.left = 0x153;
+    this_top[0] = 0x2b;
+    the_left = 0x153;
     if (drivers[page_choice_1].team == player_team) {
-        local.left = 0x24;
+        the_left = 0x24;
     }
     text_colour = 0xb;
     if (page_choice_3 == 0) {
         LoadStringA(app_instance, 0x13e, &text_buffer, 0xff);
-        local.text_first = &text_buffer;
-        draw_text(local.text_first, local.top[0] + local.left, 100, 0);
+        the_text_first = &text_buffer;
+        draw_text(the_text_first, this_top[0] + the_left, 100, 0);
     }
     else if (page_choice_3 == 1) {
         LoadStringA(app_instance, 0x13f, &text_buffer, 0xff);
-        local.text_second = &text_buffer;
-        draw_text(local.text_second, local.top[0] + local.left, 100, 0);
+        the_text_second = &text_buffer;
+        draw_text(the_text_second, this_top[0] + the_left, 100, 0);
     }
     else {
         LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
-        local.text_else = &text_buffer;
-        draw_text(local.text_else, local.top[0] + local.left, 100, 0);
+        the_text_else = &text_buffer;
+        draw_text(the_text_else, this_top[0] + the_left, 100, 0);
     }
     if ((param_1 & 4) == 0) {
-        refresh_area(local.left + 0x2b, 100, 10, 0x75);
+        refresh_area(the_left + 0x2b, 100, 10, 0x75);
     }
 }

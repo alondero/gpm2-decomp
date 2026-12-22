@@ -9,7 +9,7 @@ extern int DAT_005b0210;
 extern int DAT_005b0214;
 extern int DAT_005b0218;
 extern int DAT_005b021c;
-extern int DAT_006be6fc;
+extern int class_instance;
 extern int main_window;
 extern int current_window;
 extern int activate_window();
@@ -22,76 +22,72 @@ __declspec(dllimport) int __stdcall ShowWindow(int, int);
 
 int FUN_004f4bd0(int window, int kind, int place, int flags, int title, int draw)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_2c;
-        int local_28;
-        int local_24;
-        int local_20;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int local_12;
+    int local_1;
+    int local_5;
+    int local_9;
+    int local_2;
+    int local_3;
+    int local_13;
+    int local_18;
+    int local_14;
+    int local_4;
 
-    _f.local_4 = 0xf0;
-    _f.local_c = 0xf0;
-    _f.local_8 = -0x80000000;
-    _f.local_10 = -0x80000000;
-    _f.local_28 = -0x80000000;
-    _f.local_24 = -0x80000000;
-    _f.local_20 = 0xf0;
-    _f.local_1c = 0xf0;
+    local_12 = 0xf0;
+    local_13 = 0xf0;
+    local_8 = -0x80000000;
+    local_9 = -0x80000000;
+    local_4 = -0x80000000;
+    local_3 = -0x80000000;
+    local_2 = 0xf0;
+    local_1 = 0xf0;
     if (windows[window].handle == 0) {
-        _f.local_4 = FUN_004f89e0(kind);
-        if (_f.local_4 != -1) {
-            _f.local_18 = (int)(DAT_0058ab30 + _f.local_4 * 0x14 + 4);
-            _f.local_2c = GetVersion();
-            if ((unsigned char)_f.local_2c >= 4 || (unsigned char)(((unsigned short)_f.local_2c >> 8) & 0xff) == 0x5f) {
-                *(int *)(_f.local_18 + 8) += GetSystemMetrics(7) * 2;
-                *(int *)(_f.local_18 + 0xc) += GetSystemMetrics(8) * 2;
+        local_12 = FUN_004f89e0(kind);
+        if (local_12 != -1) {
+            local_18 = (int)(DAT_0058ab30 + local_12 * 0x14 + 4);
+            local_5 = GetVersion();
+            if ((unsigned char)local_5 >= 4 || (unsigned char)(((unsigned short)local_5 >> 8) & 0xff) == 0x5f) {
+                *(int *)(local_18 + 8) += GetSystemMetrics(7) * 2;
+                *(int *)(local_18 + 0xc) += GetSystemMetrics(8) * 2;
             }
             else {
-                *(int *)(_f.local_18 + 8) -= GetSystemMetrics(7);
-                *(int *)(_f.local_18 + 0xc) -= GetSystemMetrics(8);
+                *(int *)(local_18 + 8) -= GetSystemMetrics(7);
+                *(int *)(local_18 + 0xc) -= GetSystemMetrics(8);
             }
-            _f.local_2c = (unsigned int)(_f.local_2c & 0xffff) >> 8 & 0xff;
+            local_5 = (unsigned int)(local_5 & 0xffff) >> 8 & 0xff;
         }
         else {
-            _f.local_18 = (int)&_f.local_28;
+            local_18 = (int)&local_4;
             if (place != 0) {
-                *(int *)(_f.local_18) = *(int *)(place);
-                *(int *)(_f.local_18 + 4) = *(int *)(place + 4);
-                *(int *)(_f.local_18 + 8) = *(int *)(place + 8);
-                *(int *)(_f.local_18 + 0xc) = *(int *)(place + 0xc);
+                *(int *)(local_18) = *(int *)(place);
+                *(int *)(local_18 + 4) = *(int *)(place + 4);
+                *(int *)(local_18 + 8) = *(int *)(place + 8);
+                *(int *)(local_18 + 0xc) = *(int *)(place + 0xc);
             }
             if (FUN_0050a740() == 0) {
-                *(int *)(_f.local_18 + 8) -= 4;
-                *(int *)(_f.local_18 + 0xc) -= 2;
+                *(int *)(local_18 + 8) -= 4;
+                *(int *)(local_18 + 0xc) -= 2;
             }
         }
-        _f.local_8 = *(int *)(_f.local_18);
-        _f.local_10 = *(int *)(_f.local_18 + 4);
-        _f.local_4 = *(int *)(_f.local_18 + 8);
-        _f.local_c = *(int *)(_f.local_18 + 0xc);
-        DAT_005b0210 = _f.local_8;
-        DAT_005b0214 = _f.local_10;
-        DAT_005b0218 = _f.local_4;
-        DAT_005b021c = _f.local_c;
+        local_8 = *(int *)(local_18);
+        local_9 = *(int *)(local_18 + 4);
+        local_12 = *(int *)(local_18 + 8);
+        local_13 = *(int *)(local_18 + 0xc);
+        DAT_005b0210 = local_8;
+        DAT_005b0214 = local_9;
+        DAT_005b0218 = local_12;
+        DAT_005b021c = local_13;
         if ((flags & 0x10) != 0) {
-            _f.local_4 += GetSystemMetrics(5) * 2;
-            _f.local_c += GetSystemMetrics(6);
+            local_12 += GetSystemMetrics(5) * 2;
+            local_13 += GetSystemMetrics(6);
         }
         else {
-            _f.local_4 += GetSystemMetrics(7) * 2;
-            _f.local_c += GetSystemMetrics(8) * 2;
-            _f.local_c -= GetSystemMetrics(6);
+            local_12 += GetSystemMetrics(7) * 2;
+            local_13 += GetSystemMetrics(8) * 2;
+            local_13 -= GetSystemMetrics(6);
         }
-        _f.local_c += GetSystemMetrics(4);
+        local_13 += GetSystemMetrics(4);
         if ((flags & 0x20) != 0 && place != 0) {
             if ((flags & 0x10) != 0) {
                 *(int *)(place + 8) += GetSystemMetrics(5) * 2;
@@ -110,17 +106,17 @@ int FUN_004f4bd0(int window, int kind, int place, int flags, int title, int draw
             windows[window].width = 0x27e;
             windows[window].height = 0x1cc;
         }
-        _f.local_14 = 0xcf0000;
+        local_14 = 0xcf0000;
         if ((flags & 0x10) != 0) {
-            _f.local_14 &= -0x50001;
+            local_14 &= -0x50001;
         }
         if ((flags & 0x40) != 0) {
-            _f.local_14 &= -0x80001;
+            local_14 &= -0x80001;
         }
         if ((flags & 0x80) != 0) {
-            _f.local_14 &= -0x20001;
+            local_14 &= -0x20001;
         }
-        windows[window].handle = CreateWindowExA(0, "ChildClass", title, _f.local_14, _f.local_8, _f.local_10, _f.local_4, _f.local_c, main_window, 0, DAT_006be6fc, 0);
+        windows[window].handle = CreateWindowExA(0, "ChildClass", title, local_14, local_8, local_9, local_12, local_13, main_window, 0, class_instance, 0);
         windows[window].previous = current_window;
         *(int *)(DAT_0058ab10 + window * 4) = draw;
     }

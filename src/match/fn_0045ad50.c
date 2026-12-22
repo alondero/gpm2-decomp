@@ -34,8 +34,8 @@ extern int panel_event;
 extern int active_control;
 extern int close_panel();
 extern int draw_team_bar();
-extern int FUN_00453a20();
-extern int FUN_00453b20();
+extern int load_external_part_pictures();
+extern int load_internal_part_pictures();
 extern int FUN_00454760();
 extern int FUN_004548b0();
 extern int show_pick_internal_part_panel();
@@ -43,7 +43,7 @@ extern int fitted_part();
 extern int draw_chassis_weight();
 extern int FUN_0045aa80();
 extern int FUN_0045b1e0();
-extern int FUN_0045bae0();
+extern int fit_part();
 extern int send_race_action();
 extern int send_car_action();
 
@@ -73,7 +73,7 @@ void part_shelf_panel_action(void)
         close_panel(0);
         _f.local_c = ((unsigned char (*)[16])(DAT_0069f16c + page_choice_1 * 0xe78 + _f.local_c))[page_choice_3][0];
         if (_f.local_c != 0x10 && parts[(page_choice_3 << 4) + _f.local_c].cost >= 0) {
-            if (FUN_0045bae0(page_choice_1, page_choice_2, page_choice_3, _f.local_c, 1) == 0) {
+            if (fit_part(page_choice_1, page_choice_2, page_choice_3, _f.local_c, 1) == 0) {
             }
             else {
                 unsaved_changes = 1;
@@ -90,12 +90,12 @@ void part_shelf_panel_action(void)
                 }
             }
             if (page_choice_3 >= 0xb) {
-                FUN_00453a20();
+                load_external_part_pictures();
                 FUN_004548b0(page_choice_3 - 0xb, 1);
                 draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
             }
             else {
-                FUN_00453b20();
+                load_internal_part_pictures();
                 FUN_00454760(page_choice_3, 1);
                 draw_chassis_weight(page_choice_1, page_choice_2, 0x191, 0x19b, 1);
             }

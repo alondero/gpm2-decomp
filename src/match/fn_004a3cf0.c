@@ -4,7 +4,7 @@
 extern unsigned int DAT_0066e538;
 int free();
 
-void FUN_004a3cf0(void)
+void free_track_pictures(void)
 {
     if (DAT_0066e538 != (void *)0x0) {
         free(DAT_0066e538);

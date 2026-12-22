@@ -22,32 +22,28 @@ extern char DAT_00717620;
 extern int draw_picture();
 extern int show_area();
 extern int FUN_00451200();
-extern int FUN_00451550();
+extern int hide_control_label();
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
 void icon_bar_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_1;
+    int local_2;
 
     if (page_controls[*(int *)active_control].value > 0xc8) {
         if (ui_mode == 0xa ? panel_event == 4 : page_event == 4) {
             if ((DAT_00695ef4 + 0) == DAT_00695f0c && DAT_00695ef4 != -1) {
-                _f.local_4 = 1;
+                local_1 = 1;
             }
             else {
-                _f.local_4 = 0;
+                local_1 = 0;
             }
-            FUN_00451550();
+            hide_control_label();
             if (DAT_00695ef4 != -1) {
                 draw_picture(page_controls[*(int *)DAT_006909f8].pressed_picture, page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14, icon_bar_pictures);
                 show_area(page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14);
             }
-            if (_f.local_4 != 0) {
+            if (local_1 != 0) {
                 *(int *)DAT_006909f8 = DAT_00695ef4 + 1;
                 if (*(int *)DAT_006909f8 >= 0 && *(int *)DAT_006909f8 <= 0x30) {
                     if (*(int *)DAT_006909f8 == 0x2a) {
@@ -69,9 +65,9 @@ void icon_bar_action(void)
             }
         }
         if (ui_mode == 0xa ? panel_event == 1 : page_event == 1) {
-            _f.local_8 = *(int *)active_control;
-            FUN_00451550();
-            *(int *)active_control = _f.local_8;
+            local_2 = *(int *)active_control;
+            hide_control_label();
+            *(int *)active_control = local_2;
             SetTimer(main_window, 0xc, 0x1f4, 0);
             DAT_00695f0c = page_controls[*(int *)active_control].value - 0xc9;
             DAT_00692f64 = page_controls[*(int *)active_control].left;
@@ -91,7 +87,7 @@ void icon_bar_action(void)
             show_area(page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14);
         }
         if (ui_mode == 0xa ? panel_event == 3 : page_event == 3) {
-            FUN_00451550();
+            hide_control_label();
             if (DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c) {
                 draw_picture(page_controls[*(int *)DAT_006909f8].pressed_picture, page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14, icon_bar_pictures);
                 show_area(page_controls[*(int *)DAT_006909f8].left, page_controls[*(int *)DAT_006909f8].top, 0x14, 0x14);

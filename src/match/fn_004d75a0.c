@@ -30,13 +30,11 @@ int FUN_004de580(int team, int param_2, int param_3, int param_4);
 
 void mail_list_page_action(void)
 {
-    struct frame {
-        int text;
-        int title;
-        int control_value;
-        int text_2;
-        int title_2;
-    } f;
+    int this_text;
+    int title_a;
+    int the_text;
+    int this_control_value;
+    int the_title;
 
     switch(active_control) {
     case 0:
@@ -46,10 +44,10 @@ void mail_list_page_action(void)
         break;
     case 1:
         LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);
-        f.title_2 = (int)&title_buffer;
+        title_a = (int)&title_buffer;
         LoadStringA(app_instance, 0x23a3, &text_buffer, 0xff);
-        f.text_2 = (int)&text_buffer;
-        if (show_message(main_window, f.text_2, f.title_2, 0x34) == 6) {
+        this_text = (int)&text_buffer;
+        if (show_message(main_window, this_text, title_a, 0x34) == 6) {
             unsaved_changes = 1;
             *(unsigned short *)(&mail_count + player_team * 2) = 0;
             show_mail_list_page();
@@ -60,12 +58,12 @@ void mail_list_page_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            f.control_value = panel_controls[panel_control].value;
+            this_control_value = panel_controls[panel_control].value;
         }
         else {
-            f.control_value = page_controls[active_control].value;
+            this_control_value = page_controls[active_control].value;
         }
-        if (f.control_value >= 100) {
+        if (this_control_value >= 100) {
             icon_bar_action();
         }
         else {
@@ -73,10 +71,10 @@ void mail_list_page_action(void)
             page_choice_2 = FUN_004de500((int)player_team, page_choice_1);
             if (page_choice_2 == 0) {
                 LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);
-                f.title = (int)&title_buffer;
+                the_title = (int)&title_buffer;
                 LoadStringA(app_instance, 0x9f8, &text_buffer, 0xff);
-                f.text = (int)&text_buffer;
-                show_message(main_window, f.text, f.title, 0x30);
+                the_text = (int)&text_buffer;
+                show_message(main_window, the_text, the_title, 0x30);
             }
             else {
                 page_choice_3 = FUN_004de580((int)player_team, page_choice_1, 0xffffffff, 1);

@@ -3,7 +3,7 @@
 
 extern char DAT_0069eb30;
 extern short DAT_006adb1c;
-extern char DAT_006b3940;
+extern char invented_names;
 extern char staff_kind;
 int FUN_004075d0(void);
 int FUN_0041fa00(void);
@@ -26,5 +26,5 @@ void FUN_004cbca0(int team, int param_2)
         ((rand() * 10) / 0x7fff) + 0x14;
     *(char *)(pointer + 0x11) = (char)((rand() * 5) / 0x7fff);
     FUN_004075d0();
-    strcpy((char *)(pointer + 0x12), &DAT_006b3940 + (int)(short)DAT_006adb1c * 0x14);
+    strcpy((char *)(pointer + 0x12), &invented_names + (int)(short)DAT_006adb1c * 0x14);
 }

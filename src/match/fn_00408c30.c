@@ -1,63 +1,59 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00408c30.
 
-extern int DAT_006be740;
-extern char DAT_006becd0[];
-extern char DAT_006cccd0[];
+extern int thin_font;
+extern char big_font[];
+extern char font_15[];
 extern int framebuffer;
 extern int glyph_index;
 extern int glyph_x;
 extern int glyph_y;
-extern char DAT_006e9340[];
+extern char regular_font[];
 extern int DAT_006f7360;
 extern int DAT_006f7364;
 extern int DAT_006f7368;
 extern int DAT_006f736c;
-extern char DAT_006f7cf0[];
-extern char DAT_00705cf0[];
+extern char letter_font_2[];
+extern char letter_font[];
 extern int scratch_buffer;
 extern int FUN_00408ea0();
 
 void FUN_00408c30(char colour, char font, int param_3, int param_4)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int j;
-        int local_c;
-        int screen;
-        int screen_2;
-    } _f;
-#pragma pack(pop)
+    int screen;
+    int this_screen;
+    int local_1;
+    int j;
+    int k;
 
-    _f.screen = framebuffer;
-    _f.local_c = (int)DAT_006e9340;
+    this_screen = framebuffer;
+    local_1 = (int)regular_font;
     switch (font) {
     case 2:
-        _f.local_c = (int)DAT_006cccd0;
+        local_1 = (int)font_15;
         break;
     case 3:
-        _f.local_c = scratch_buffer;
+        local_1 = scratch_buffer;
         break;
     case 4:
-        _f.local_c = DAT_006be740;
+        local_1 = thin_font;
         break;
     case 5:
-        _f.local_c = (int)DAT_006becd0;
+        local_1 = (int)big_font;
         break;
     case 7:
-        _f.local_c = (int)DAT_006f7cf0;
+        local_1 = (int)letter_font_2;
         break;
     case 8:
-        _f.local_c = (int)DAT_00705cf0;
+        local_1 = (int)letter_font;
         break;
     case 9:
         if (glyph_index >= 0x9f) {
             glyph_index -= 0x9f;
-            _f.local_c = DAT_006f7368;
+            local_1 = DAT_006f7368;
         }
         else {
-            _f.local_c = DAT_006f7360;
+            local_1 = DAT_006f7360;
         }
         if (glyph_index > 0x5a) {
             return;
@@ -66,10 +62,10 @@ void FUN_00408c30(char colour, char font, int param_3, int param_4)
     case 0xa:
         if (glyph_index >= 0x9f) {
             glyph_index -= 0x9f;
-            _f.local_c = DAT_006f736c;
+            local_1 = DAT_006f736c;
         }
         else {
-            _f.local_c = DAT_006f7364;
+            local_1 = DAT_006f7364;
         }
         if (glyph_index > 0x5a) {
             return;
@@ -86,27 +82,27 @@ void FUN_00408c30(char colour, char font, int param_3, int param_4)
             }
             else {
                 if (((&param_3)[0] + 0) + glyph_x > 0x27f) {
-                    FUN_00408ea0(_f.local_c, (unsigned char)colour, param_3, param_4);
+                    FUN_00408ea0(local_1, (unsigned char)colour, param_3, param_4);
                 }
                 else {
-                    _f.local_c += (int)((unsigned int)param_4 * param_3) * glyph_index;
-                    _f.screen += glyph_y * 0x280 + glyph_x;
-                    _f.screen_2 = _f.screen;
-                    for (_f.i = 0; ((&param_4)[0] + 0) > _f.i; _f.i++) {
-                        for (_f.j = 0; ((&param_3)[0] + 0) > _f.j; _f.j++) {
-                            if (*(unsigned char *)(_f.local_c) == 0xf) {
-                                *(char *)(_f.screen) = colour;
+                    local_1 += (int)((unsigned int)param_4 * param_3) * glyph_index;
+                    this_screen += glyph_y * 0x280 + glyph_x;
+                    screen = this_screen;
+                    for (k = 0; ((&param_4)[0] + 0) > k; k++) {
+                        for (j = 0; ((&param_3)[0] + 0) > j; j++) {
+                            if (*(unsigned char *)(local_1) == 0xf) {
+                                *(char *)(this_screen) = colour;
                             }
                             else {
-                                if (*(unsigned char *)(_f.local_c) != 0) {
-                                    *(char *)(_f.screen) = *(char *)(_f.local_c);
+                                if (*(unsigned char *)(local_1) != 0) {
+                                    *(char *)(this_screen) = *(char *)(local_1);
                                 }
                             }
-                            _f.local_c++;
-                            _f.screen++;
+                            local_1++;
+                            this_screen++;
                         }
-                        _f.screen -= param_3;
-                        _f.screen += 0x280;
+                        this_screen -= param_3;
+                        this_screen += 0x280;
                     }
                 }
             }

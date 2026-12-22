@@ -23,22 +23,20 @@ int FUN_00462050(int param_1, int redraw);
 
 void draw_manufacturing_page(void)
 {
-    struct {
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int iVar1;
-        int count;
-        int local_10;
-        int x;
-        int local_8;
-    } fr;
+    char *slot4_3;
+    char *slot3_3;
+    char *slot2_3;
+    char *slot1_3;
+    char *slot0_3;
+    int iVar1;
+    int the_count;
+    int local_1;
+    int i;
+    int local_8;
 
-    fr.local_8 = page_choice_1;
-    fr.iVar1 = page_choice_2;
-    fr.count = 0;
+    local_8 = page_choice_1;
+    iVar1 = page_choice_2;
+    the_count = 0;
     if (page_choice_1 == 0) {
         draw_page_background(0x45);
     }
@@ -47,30 +45,30 @@ void draw_manufacturing_page(void)
     }
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b0d, &text_buffer, 0xff);
-    fr.slot0 = &text_buffer;
-    fr.x = draw_text(fr.slot0, 0x1e, 0x41, 4);
+    slot0_3 = &text_buffer;
+    i = draw_text(slot0_3, 0x1e, 0x41, 4);
     LoadStringA(app_instance, 0x1d66, &text_buffer, 0xff);
-    fr.slot1 = &text_buffer;
-    draw_text(fr.slot1, fr.x + 8, 0x41, 6);
-    for (fr.local_10 = 0; fr.local_10 < (&fr.iVar1)[0]; fr.local_10 = fr.local_10 + 1, fr.local_8 = fr.local_8 + 1) {
-        if ((((fr.local_8 != 8) && (fr.local_8 != 9)) && (fr.local_8 != 10)) && (fr.local_8 != 0x10)) {
-            FUN_00462050(fr.count, 0);
+    slot1_3 = &text_buffer;
+    draw_text(slot1_3, i + 8, 0x41, 6);
+    for (local_1 = 0; local_1 < (&iVar1)[0]; local_1 = local_1 + 1, local_8 = local_8 + 1) {
+        if ((((local_8 != 8) && (local_8 != 9)) && (local_8 != 10)) && (local_8 != 0x10)) {
+            FUN_00462050(the_count, 0);
             text_colour = 100;
-            draw_text((&component_names)[fr.local_8], 0x32, fr.count * 0x14 + 0x91, 0);
-            draw_picture(min(teams[player_team].part_stage[fr.local_8], 9), 0x1e, fr.count * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
-            fr.count = fr.count + 1;
+            draw_text((&component_names)[local_8], 0x32, the_count * 0x14 + 0x91, 0);
+            draw_picture(min(teams[player_team].part_stage[local_8], 9), 0x1e, the_count * 0x14 + 0x8f, 0x10, 0x10, graphics_buffer);
+            the_count = the_count + 1;
         }
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1d63, &text_buffer, 0xff);
-    fr.slot2 = &text_buffer;
-    draw_text(fr.slot2, 0x1e, 0x55, 0);
+    slot2_3 = &text_buffer;
+    draw_text(slot2_3, 0x1e, 0x55, 0);
     LoadStringA(app_instance, 0x1d64, &text_buffer, 0xff);
-    fr.slot3 = &text_buffer;
-    draw_text(fr.slot3, 0x1e, 0x65, 0);
+    slot3_3 = &text_buffer;
+    draw_text(slot3_3, 0x1e, 0x65, 0);
     LoadStringA(app_instance, 0x1d65, &text_buffer, 0xff);
-    fr.slot4 = &text_buffer;
-    draw_text(fr.slot4, 0x1e, 0x75, 0);
+    slot4_3 = &text_buffer;
+    draw_text(slot4_3, 0x1e, 0x75, 0);
     FUN_00461de0(0);
     FUN_00461ed0(0);
 }

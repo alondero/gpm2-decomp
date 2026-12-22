@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00536030.
 
-extern int DAT_005424ec;
+extern int connection_window;
 extern int DAT_005488f8;
 extern unsigned char DAT_0054b9d0[];
 extern int DAT_0054cc2c;
@@ -22,7 +22,7 @@ int __stdcall FUN_00536030(int dialog, int message, int wparam, int lparam)
 
     switch (message) {
     case 0x110:
-        centre_window(dialog, DAT_005424ec);
+        centre_window(dialog, connection_window);
         return 1;
     case 0x111:
         switch (wparam) {
@@ -38,7 +38,7 @@ int __stdcall FUN_00536030(int dialog, int message, int wparam, int lparam)
             }
             EndDialog(dialog, 0);
             DAT_0054cc2c = (int)FUN_005361a0;
-            DialogBoxParamA(DAT_005488f8, 0x66, DAT_005424ec, DAT_0054cc2c, 0);
+            DialogBoxParamA(DAT_005488f8, 0x66, connection_window, DAT_0054cc2c, 0);
             return 1;
         case 2:
             EndDialog(dialog, 0);

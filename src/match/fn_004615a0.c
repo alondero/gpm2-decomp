@@ -32,17 +32,13 @@ int sprintf();
 
 void sell_facility_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int format;
-        int title_2;
-        int local_d4;
-        char text [200];
-    } _f;
-#pragma pack(pop)
+    int local_15;
+    char this_text[200];
+    int this_title;
+    int title_2;
+    int this_format;
 
-    _f.local_d4 = 0;
+    local_15 = 0;
     switch (panel_control) {
     case 0:
         close_panel(0);
@@ -58,13 +54,13 @@ void sell_facility_panel_action(void)
         break;
     case 1:
         LoadStringA(app_instance, page_choice_1 + 0x1cca, &title_buffer, 0xff);
-        _f.title_2 = (int)&title_buffer;
+        title_2 = (int)&title_buffer;
         LoadStringA(app_instance, 0x1cdb, &text_buffer, 0xff);
-        _f.format = (int)&text_buffer;
-        sprintf(_f.text, _f.format, _f.title_2, money_text(*(unsigned int *)(&DAT_00717698 + page_choice_1 * 4)));
+        this_format = (int)&text_buffer;
+        sprintf(this_text, this_format, title_2, money_text(*(unsigned int *)(&DAT_00717698 + page_choice_1 * 4)));
         LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
-        _f.title = (int)&text_buffer;
-        if (show_message(main_window, _f.text, _f.title, 4) == 6) {
+        this_title = (int)&text_buffer;
+        if (show_message(main_window, this_text, this_title, 4) == 6) {
             unsaved_changes = 1;
             book_payment((int)player_team, 0x1c, *(unsigned int *)(&DAT_00717698 + page_choice_1 * 4));
             teams[player_team].facility_state[page_choice_1] = 0;

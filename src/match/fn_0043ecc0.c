@@ -40,18 +40,14 @@ extern int strcpy();
 
 void customise_driver_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int format;
-        char trimmed[200];
-        char text[200];
-        int entered;
-        int driver;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int local_12;
+    char the_text[200];
+    char the_trimmed[200];
+    int entered_2;
+    int the_driver;
+    int title_m;
+    int format_2;
 
     switch (panel_control) {
     case -1:
@@ -84,19 +80,19 @@ void customise_driver_panel_action(void)
         show_customise_drivers_panel();
         return;
     case 0x1c:
-        _f.entered = atoi((int)(panel_text + 0x578));
-        _f.driver = FUN_00440070(_f.entered);
-        if (_f.driver == -1 || _f.driver == page_choice_2) {
-            *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78) = (char)_f.entered;
+        entered_2 = atoi((int)(panel_text + 0x578));
+        the_driver = FUN_00440070(entered_2);
+        if (the_driver == -1 || the_driver == page_choice_2) {
+            *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78) = (char)entered_2;
         }
         else {
-            trim_name(driver_name(_f.driver), (int)_f.trimmed);
+            trim_name(driver_name(the_driver), (int)the_trimmed);
             LoadStringA(app_instance, 0x235d, (int)text_buffer, 0xff);
-            _f.format = (int)text_buffer;
-            sprintf((int)_f.text, _f.format, (int)_f.trimmed);
+            format_2 = (int)text_buffer;
+            sprintf((int)the_text, format_2, (int)the_trimmed);
             LoadStringA(app_instance, 0x116d, (int)text_buffer, 0xff);
-            _f.title = (int)text_buffer;
-            show_message(main_window, (int)_f.text, _f.title, 0);
+            title_m = (int)text_buffer;
+            show_message(main_window, (int)the_text, title_m, 0);
             sprintf((int)(panel_text + 0x578), (int)DAT_007170f8, *(unsigned char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78));
             draw_panel_control(0x1c, 0);
         }
@@ -119,19 +115,19 @@ void customise_driver_panel_action(void)
         show_driver_salary_panel();
         return;
     default:
-        _f.local_8 = (panel_control - 2) / 2;
-        _f.local_4 = (int)(DAT_006adb20 + (page_choice_2 + 0) * 0xae + _f.local_8 + 0xb);
+        local_8 = (panel_control - 2) / 2;
+        local_12 = (int)(DAT_006adb20 + (page_choice_2 + 0) * 0xae + local_8 + 0xb);
         if ((panel_control & 1) != 0) {
-            if (*(char *)(_f.local_4) < 4) {
-                (*(char *)(_f.local_4))++;
+            if (*(char *)(local_12) < 4) {
+                (*(char *)(local_12))++;
             }
         }
         else {
-            if (*(char *)(_f.local_4) > 0) {
-                (*(char *)(_f.local_4))--;
+            if (*(char *)(local_12) > 0) {
+                (*(char *)(local_12))--;
             }
         }
-        FUN_0043ebd0(_f.local_8, 1);
+        FUN_0043ebd0(local_8, 1);
         return;
     }
 }

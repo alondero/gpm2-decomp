@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502a10.
 
+#include "network.h"
 #include "window.h"
 #include "team.h"
 
@@ -12,7 +13,6 @@ extern char draw_race_announcement_page[];
 extern char draw_transport_page[];
 extern int network_player;
 extern int network_players;
-extern char link_players[];
 extern char DAT_00589fb0[];
 extern int DAT_00589fb4;
 extern int DAT_00589fc4;
@@ -36,7 +36,7 @@ extern int save_or_load();
 extern int FUN_005032c0();
 extern int FUN_00504160();
 extern int send_file();
-extern int FUN_00506b90();
+extern int start_network_transfer();
 extern int send_packet();
 extern int notice_is_open();
 extern int close_notice();
@@ -47,18 +47,14 @@ extern int sprintf();
 
 void FUN_00502a10(int param_1, int param_2)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int data;
-        int local_e8;
-        int i;
-        char local_e0[16];
-        int local_d0;
-        char pad_1[4];
-        char name[200];
-    } _f;
-#pragma pack(pop)
+    int local_19;
+    int text_3;
+    int this_data;
+    char unused_1[4];
+    char this_name[200];
+    int local_1;
+    int i;
+    char the_header[16];
 
     switch (*(int *)(param_1 + 0x10)) {
     case 0:
@@ -101,26 +97,26 @@ void FUN_00502a10(int param_1, int param_2)
         }
         return;
     case 3:
-        if (*(unsigned char *)(link_players + network_player * 0x22) == 1) {
+        if (link_players[network_player].is_host == 1) {
             teams[*(int *)(param_1)].control = 1;
             *(int *)(DAT_00589fb0 + *(int *)(param_1 + 4) * 4) = *(int *)(param_1);
-            _f.local_e8 = *(int *)(param_1);
-            _f.data = *(int *)(param_1 + 4);
-            send_packet(0x5e, 0, 0xfb, 0, (int)&_f.data, 8);
+            local_1 = *(int *)(param_1);
+            this_data = *(int *)(param_1 + 4);
+            send_packet(0x5e, 0, 0xfb, 0, (int)&this_data, 8);
             DAT_00589fc4++;
             if ((network_players + 0) == DAT_00589fc4) {
                 close_notice();
-                for (_f.i = 0; ((&network_players)[0] + 0) > _f.i; _f.i++) {
-                    FUN_005032c0(*(int *)(DAT_00589fb0 + _f.i * 4), _f.i);
+                for (i = 0; ((&network_players)[0] + 0) > i; i++) {
+                    FUN_005032c0(*(int *)(DAT_00589fb0 + i * 4), i);
                     if (DAT_00589fb4 == 0) {
                         DAT_00589fb4 = *(int *)DAT_00589fb0;
                     }
                 }
                 FUN_0043c3a0();
-                _f.local_d0 = 4;
-                FUN_00506b90(0xfe, 0, (int)_f.local_e0, 0);
-                sprintf((int)_f.name, (int)DAT_0071b80c, (int)game_folder, "GpGame.mod");
-                save_or_load(1, (int)_f.name);
+                local_19 = 4;
+                start_network_transfer(0xfe, 0, (int)the_header, 0);
+                sprintf((int)this_name, (int)DAT_0071b80c, (int)game_folder, "GpGame.mod");
+                save_or_load(1, (int)this_name);
                 send_file(0xfb, (int)DAT_0071b814, 0x46);
             }
         }
@@ -163,8 +159,8 @@ void FUN_00502a10(int param_1, int param_2)
         else {
             *(int *)(param_2) = 0;
             LoadStringA(app_instance, 0x3b27, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
+            text_3 = (int)text_buffer;
+            show_message(main_window, text_3, "Grand Prix Manager 2", 0);
         }
         return;
     }

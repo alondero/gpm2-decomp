@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00494890.
 
+#include "course.h"
 #include "car.h"
 #include "chassis.h"
 #include "driver.h"
@@ -10,7 +11,6 @@ extern unsigned int DAT_0054dfb0;
 extern unsigned int DAT_0054e134;
 extern char DAT_00645de0;
 extern unsigned char session_type;
-extern short DAT_006811a0;
 int rand();
 
 int FUN_00494890(int car)
@@ -83,7 +83,7 @@ int FUN_00494890(int car)
                         cars[car].laps_since_pit) {
                         speed_2 = 0;
                     }
-                    else if ((int)cars[the_car].track_position + DAT_006811a0 * 2 <=
+                    else if ((int)cars[the_car].track_position + course.point_count * 2 <=
                         cars[car].track_position + 0x30) {
                         speed_2 = 0;
                     }

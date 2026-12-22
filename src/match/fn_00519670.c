@@ -17,7 +17,7 @@ void send_packet();
 void set_cursor();
 void FUN_00519760();
 void open_two_cars_page();
-void FUN_00533b50();
+void send_link_lobby_packet();
 
 void race_list_page_action(void)
 {
@@ -36,7 +36,7 @@ void race_list_page_action(void)
             open_two_cars_page();
         } else {
             load_file((int)DAT_0071c1f0, scratch_buffer, 0x5a68);
-            FUN_00533b50();
+            send_link_lobby_packet();
             FUN_00519760();
         }
         break;

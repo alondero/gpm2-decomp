@@ -34,36 +34,34 @@ int sprintf();
 
 void draw_mail_message(int team, int message)
 {
-    struct {
-        char *name_format;
-        char *number_format;
-        char *negative_format;
-        int unused_y;
-        int action;
-        char text[200];
-    } frame;
+    char this_text[200];
+    int the_action;
+    char *the_number_format;
+    char *the_negative_format;
+    int unused_1;
+    char *the_name_format;
 
-    frame.action = (int)mail[team][message].kind;
-    frame.unused_y = 0x91;
+    the_action = (int)mail[team][message].kind;
+    unused_1 = 0x91;
     restore_area(0x58, 0x32, 0x1d4, 0x152);
     text_colour = 0xb;
-    if (frame.action < 0) {
-        frame.action = -frame.action;
+    if (the_action < 0) {
+        the_action = -the_action;
         LoadStringA(app_instance, 0x9fa, &text_buffer, 0xff);
-        frame.negative_format = (char *)&text_buffer;
-        draw_text(frame.negative_format, 0x186, 0x147, 0);
+        the_negative_format = (char *)&text_buffer;
+        draw_text(the_negative_format, 0x186, 0x147, 0);
     }
     LoadStringA(app_instance, 0x9fb, &text_buffer, 0xff);
-    frame.number_format = (char *)&text_buffer;
-    sprintf(frame.text, frame.number_format, ((int)page_choice_2 >> 8) + 1, page_choice_2 & 0xff);
-    draw_text(frame.text, 0x1a4, 0x37, 0);
+    the_number_format = (char *)&text_buffer;
+    sprintf(this_text, the_number_format, ((int)page_choice_2 >> 8) + 1, page_choice_2 & 0xff);
+    draw_text(this_text, 0x1a4, 0x37, 0);
     draw_text(&team_names + (unsigned int)teams[team].name * 0x14, 0x78, 0x37, 0);
     LoadStringA(app_instance, 0x9fc, &text_buffer, 0xff);
-    frame.name_format = (char *)&text_buffer;
-    sprintf(frame.text, frame.name_format,
+    the_name_format = (char *)&text_buffer;
+    sprintf(this_text, the_name_format,
         (&manager_names)[teams[team].manager]);
-    draw_text(frame.text, 0x78, 0x4b, 0);
-    switch(frame.action) {
+    draw_text(this_text, 0x78, 0x4b, 0);
+    switch(the_action) {
     case 0:
         FUN_004d88d0(team);
         break;

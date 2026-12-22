@@ -23,55 +23,53 @@ int strcpy();
 
 void draw_winning_points_panel(void)
 {
-    struct {
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int text_6;
-        int text_7;
-        int text_8;
-        int loop;
-        int dead;
-        char text[12];
-    } f;
+    char text_9[12];
+    int this_text;
+    int text_2;
+    int text_4;
+    int text_3;
+    int loop_2;
+    int text_6;
+    int this_dead;
+    int the_text;
+    int text_5;
 
-    f.loop = 0;
-    f.dead = 1;
+    loop_2 = 0;
+    this_dead = 1;
     draw_page_background(99);
     draw_panel_title(0);
     LoadStringA(app_instance, 0x1195, &text_buffer, 0xff);
-    f.text_8 = (int)&text_buffer;
-    draw_panel_text(f.text_8, 0x17, 0xf2, 0, 0xdc);
+    this_text = (int)&text_buffer;
+    draw_panel_text(this_text, 0x17, 0xf2, 0, 0xdc);
     LoadStringA(app_instance, 0x1196, &text_buffer, 0xff);
-    f.text_7 = (int)&text_buffer;
-    draw_panel_text(f.text_7, 0x17, 0x23, 0, 0xdc);
+    the_text = (int)&text_buffer;
+    draw_panel_text(the_text, 0x17, 0x23, 0, 0xdc);
     LoadStringA(app_instance, 0x1197, &text_buffer, 0xff);
-    f.text_6 = (int)&text_buffer;
-    draw_panel_text(f.text_6, 0x49, 0x23, 0, 0xdc);
+    text_2 = (int)&text_buffer;
+    draw_panel_text(text_2, 0x49, 0x23, 0, 0xdc);
     LoadStringA(app_instance, 0x1198, &text_buffer, 0xff);
-    f.text_5 = (int)&text_buffer;
-    draw_panel_text(f.text_5, 0xba, 0x23, 0, 0xdc);
+    text_3 = (int)&text_buffer;
+    draw_panel_text(text_3, 0xba, 0x23, 0, 0xdc);
     LoadStringA(app_instance, 0x1199, &text_buffer, 0xff);
-    f.text_4 = (int)&text_buffer;
-    draw_panel_text(f.text_4, 0xea, 0x23, 0, 0xdc);
-    for (; f.loop < 10; f.loop = f.loop + 1) {
-        if (f.loop == 9) {
-            strcpy(f.text, &DAT_007170c0);
+    text_4 = (int)&text_buffer;
+    draw_panel_text(text_4, 0xea, 0x23, 0, 0xdc);
+    for (; loop_2 < 10; loop_2 = loop_2 + 1) {
+        if (loop_2 == 9) {
+            strcpy(text_9, &DAT_007170c0);
         }
         else {
-            sprintf(f.text, &DAT_007170c4, f.loop + 1);
+            sprintf(text_9, &DAT_007170c4, loop_2 + 1);
         }
-        draw_panel_text(f.text, 0x1e, f.loop * 0x12 + 0x38, 0, 0xdc);
-        sprintf(f.text, &DAT_007170cc, f.loop + 0xb);
-        draw_panel_text(f.text, 0xc1, f.loop * 0x12 + 0x38, 0, 0xdc);
+        draw_panel_text(text_9, 0x1e, loop_2 * 0x12 + 0x38, 0, 0xdc);
+        sprintf(text_9, &DAT_007170cc, loop_2 + 0xb);
+        draw_panel_text(text_9, 0xc1, loop_2 * 0x12 + 0x38, 0, 0xdc);
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x119a, &text_buffer, 0xff);
-    f.text_3 = (int)&text_buffer;
-    draw_text(f.text_3, 0x28, 0x139, 0);
+    text_5 = (int)&text_buffer;
+    draw_text(text_5, 0x28, 0x139, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x3b0e, &text_buffer, 0xff);
-    f.text_2 = (int)&text_buffer;
-    draw_text(f.text_2, 0x28, 0x15d, 0);
+    text_6 = (int)&text_buffer;
+    draw_text(text_6, 0x28, 0x15d, 0);
 }

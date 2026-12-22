@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "supplier.h"
 #include "control.h"
 #include "team.h"
 
@@ -14,7 +15,6 @@ extern int page_choice_2;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
-extern char DAT_006e8b10;
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -83,7 +83,7 @@ void fuel_contract_page_action(void)
             if (DAT_005b0224 > 4) {
                 LoadStringA(app_instance, 0x22f6, &text_buffer, 0xff);
                 _f.format = (int)&text_buffer;
-                sprintf(_f.text_2, _f.format, &DAT_006e8b10 + page_choice_2 * 0x24);
+                sprintf(_f.text_2, _f.format, fuel_suppliers[page_choice_2].name);
                 LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
                 _f.title = (int)&title_buffer;
                 show_message(main_window, _f.text_2, _f.title, 0);

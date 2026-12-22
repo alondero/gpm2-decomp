@@ -9,7 +9,7 @@
 #include "team.h"
 
 extern unsigned char roll_row;
-extern unsigned char DAT_005b0af0;
+extern unsigned char last_grand_prix;
 extern int roll_y;
 extern unsigned char roll_length;
 extern unsigned char team_names;
@@ -35,42 +35,40 @@ int strcpy();
 
 void FUN_0051c0e0(void)
 {
-    struct {
-        int text_2;
-        int text_3;
-        int row;
-        int textptr;
-        int width;
-        int driver;
-        int y;
-        char text[52];
-        int temp;
-    } f;
+    char this_text[52];
+    int this_row;
+    int this_textptr;
+    int this_temp;
+    int g;
+    int width_a;
+    int text_2;
+    int the_text;
+    int the_driver;
 
-    f.y = roll_y;
-    f.row = (unsigned int)roll_row;
+    g = roll_y;
+    this_row = (unsigned int)roll_row;
     restore_screen();
     if (0x1a < roll_length) {
         roll_length = 0x1a;
     }
     roll_length = (char)(((int)(short)qualifying_count * 1) < (int)(unsigned int)(unsigned char)roll_length ?
         ((int)(short)qualifying_count * 1) : (int)(unsigned int)(unsigned char)roll_length);
-    while (f.y < 0x168 && f.row < (int)(unsigned int)roll_length) {
-        f.temp = (int)qualifying_times[f.row].driver;
-        f.driver = (int)qualifying_times[f.row].team;
-        f.textptr = (int)last_name(driver_name(f.temp));
-        draw_picture(f.row, 0x32, f.y - 3, 0x21, 0x21, scratch_buffer);
-        draw_picture(teams[f.driver].livery, 0x1c2 - f.y, f.y, 0x80, 0x1e, graphics_buffer);
-        f.y = f.y + 3;
-        if (teams[f.driver].control == 1) {
-            draw_aligned_text(f.textptr, 0x82, f.y, 0xe0, 0, 0);
+    while (g < 0x168 && this_row < (int)(unsigned int)roll_length) {
+        this_temp = (int)qualifying_times[this_row].driver;
+        the_driver = (int)qualifying_times[this_row].team;
+        this_textptr = (int)last_name(driver_name(this_temp));
+        draw_picture(this_row, 0x32, g - 3, 0x21, 0x21, scratch_buffer);
+        draw_picture(teams[the_driver].livery, 0x1c2 - g, g, 0x80, 0x1e, graphics_buffer);
+        g = g + 3;
+        if (teams[the_driver].control == 1) {
+            draw_aligned_text(this_textptr, 0x82, g, 0xe0, 0, 0);
         }
         else {
-            draw_aligned_text(f.textptr, 0x82, f.y, 0xdc, 0, 0);
+            draw_aligned_text(this_textptr, 0x82, g, 0xdc, 0, 0);
         }
-        draw_aligned_text(&team_names + (unsigned int)teams[f.driver].name * 0x14, 0x186, f.y, 0xe0, 0, 0);
-        f.y = f.y + 0x20;
-        f.row = f.row + 1;
+        draw_aligned_text(&team_names + (unsigned int)teams[the_driver].name * 0x14, 0x186, g, 0xe0, 0, 0);
+        g = g + 0x20;
+        this_row = this_row + 1;
     }
     roll_y = roll_y - 4;
     if (roll_y < 0x28) {
@@ -89,16 +87,16 @@ void FUN_0051c0e0(void)
     else {
         draw_control(1, 0);
     }
-    strcpy(f.text, &DAT_005b0af0);
-    upper_case(f.text);
+    strcpy(this_text, &last_grand_prix);
+    upper_case(this_text);
     LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
-    f.text_3 = (int)&text_buffer;
-    f.width = draw_aligned_text(f.text_3, 0x15, 0x1b, 10, 0, 0);
-    draw_aligned_text(f.text, f.width, 0x1b, 10, 0, 0);
+    the_text = (int)&text_buffer;
+    width_a = draw_aligned_text(the_text, 0x15, 0x1b, 10, 0, 0);
+    draw_aligned_text(this_text, width_a, 0x1b, 10, 0, 0);
     LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
-    f.text_2 = (int)&text_buffer;
-    f.width = draw_aligned_text(f.text_2, 0x13, 0x19, 0xdc, 0, 0);
-    draw_aligned_text(f.text, f.width, 0x19, 0xe0, 0, 0);
+    text_2 = (int)&text_buffer;
+    width_a = draw_aligned_text(text_2, 0x13, 0x19, 0xdc, 0, 0);
+    draw_aligned_text(this_text, width_a, 0x19, 0xe0, 0, 0);
     show_area(0x13, 0x19, 0x24e, 0x1e);
     show_area(0x32, 0x3c, 0x24e, 300);
 }

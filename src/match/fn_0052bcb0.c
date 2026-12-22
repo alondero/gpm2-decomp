@@ -6,7 +6,7 @@ extern int network_player;
 extern int network_mode;
 extern short two_cars_view_on;
 void open_race_page();
-void FUN_00523130();
+void remove_system_menu();
 void send_race_action();
 void show_two_cars_page();
 
@@ -16,7 +16,7 @@ void open_two_cars_page()
         open_race_page();
     } else {
         if (network_mode != 0) {
-            FUN_00523130();
+            remove_system_menu();
         }
         send_race_action(0, 0, 0xc, 0, 0);
         if (network_mode != 0 && network_player != 0) {

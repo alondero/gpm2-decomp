@@ -26,54 +26,51 @@ int sprintf();
 
 void FUN_00509780(void)
 {
-    struct {
-        char final_text[100];
-        char done_text[100];
-        int copy_index;
-        char tag;
-        char pad[3];
-        unsigned char *out;
-        unsigned char *packet;
-        int packet_index;
-    } f;
+    char the_final_text[100];
+    char tag_4;
+    int packet_index_9;
+    char done_text_3[100];
+    unsigned char *out_4;
+    unsigned char *packet_2;
+    int the_copy_index;
 
     if (DAT_0057b294 < 1) {
         goto queue_done;
     }
     {
         log_network_text(s_Stored_Packets_Sent_0071bdb0);
-        f.packet_index = 0;
+        packet_index_9 = 0;
         do {
-            f.out = &DAT_00541ea8;
-            f.packet = &DAT_0053ecd0 + f.packet_index * 0x7f;
-            DAT_0057b2fe = *f.packet;
-            f.tag = f.packet[4];
-            for (f.copy_index = 0; f.copy_index < (int)(unsigned int)DAT_0057b2fe; f.copy_index = f.copy_index + 1) {
-                *f.out = *f.packet;
-                f.packet = f.packet + 1;
-                f.out = f.out + 1;
+            out_4 = &DAT_00541ea8;
+            packet_2 = &DAT_0053ecd0 + packet_index_9 * 0x7f;
+            DAT_0057b2fe = *packet_2;
+            tag_4 = packet_2[4];
+            for (the_copy_index = 0; the_copy_index < (int)(unsigned int)DAT_0057b2fe; the_copy_index = the_copy_index + 1) {
+                *out_4 = *packet_2;
+                packet_2 = packet_2 + 1;
+                out_4 = out_4 + 1;
             }
-            *f.out = 0;
-            if (FUN_00508590(f.tag) == 0) {
-                for (f.copy_index = 0; f.copy_index < DAT_0057b294 - f.packet_index; f.copy_index = f.copy_index + 1) {
-                    memmove(&DAT_0053ecd0 + f.copy_index * 0x7f, &DAT_0053ecd0 + (f.packet_index + f.copy_index) * 0x7f, 0x7f);
+            *out_4 = 0;
+            if (FUN_00508590(tag_4) == 0) {
+                for (the_copy_index = 0; the_copy_index < DAT_0057b294 - packet_index_9; the_copy_index = the_copy_index + 1) {
+                    memmove(&DAT_0053ecd0 + the_copy_index * 0x7f, &DAT_0053ecd0 + (packet_index_9 + the_copy_index) * 0x7f, 0x7f);
                 }
-                if ((DAT_0057b294 -= f.packet_index) < 0) {
+                if ((DAT_0057b294 -= packet_index_9) < 0) {
                     DAT_0057b294 = 0;
                 }
                 if (DAT_0054e7fa == 1) {
                     FUN_00509060(1, 0);
                     log_network_text(s_BATON_BACK___message_sent_for_im_0071bdc4);
                 }
-                sprintf(f.done_text, s_packet_bin____d__done__d_0071bdfc, DAT_0057b294, f.packet_index);
-                log_network_text(f.done_text);
+                sprintf(done_text_3, s_packet_bin____d__done__d_0071bdfc, DAT_0057b294, packet_index_9);
+                log_network_text(done_text_3);
                 return;
             }
-            f.packet_index = f.packet_index + 1;
-        } while (f.packet_index < DAT_0057b294);
+            packet_index_9 = packet_index_9 + 1;
+        } while (packet_index_9 < DAT_0057b294);
         DAT_0057b294 = 0;
-        sprintf(f.final_text, s_packet_bin____d_0071be18, DAT_0057b294);
-        log_network_text(f.final_text);
+        sprintf(the_final_text, s_packet_bin____d_0071be18, DAT_0057b294);
+        log_network_text(the_final_text);
     }
 queue_done:
     ;

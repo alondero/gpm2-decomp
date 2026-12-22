@@ -3,7 +3,7 @@
 
 int shade_area(int x, int y, int width, int height, int shade);
 
-void FUN_00411410(int x, int width)
+void draw_split(int x, int width)
 {
     if (7 < x) {
         x = x - 7;

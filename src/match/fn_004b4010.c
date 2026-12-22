@@ -9,7 +9,7 @@ extern short race_view_on;
 extern unsigned char session_type;
 extern short two_cars_view_on;
 extern unsigned short game_options;
-extern int DAT_007191ec;
+extern int wanted_music;
 extern int DAT_00719388;
 extern int DAT_0071938c;
 extern int DAT_00719390;
@@ -60,20 +60,16 @@ extern int rand();
 
 void play_commentary(int kind, int flags, int number, int number_2, int number_3, int number_4, int number_5)
 {
-#pragma pack(push, 1)
-    struct {
-        int kind;
-        int flags;
-        int number;
-        int number_2;
-        int number_3;
-        int number_4;
-        int number_5;
-        int roll;
-    } _f;
-#pragma pack(pop)
+    int the_number;
+    int the_roll;
+    int number_7;
+    int number_6;
+    int number_8;
+    int this_number;
+    int kind_6;
+    int flags_2;
 
-    if ((flags & 1) == 0 && DAT_007191ec != 0) {
+    if ((flags & 1) == 0 && wanted_music != 0) {
     }
     else {
         DAT_0061b260 = 0;
@@ -90,22 +86,22 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
                 }
                 break;
             case 5:
-                _f.roll = (rand() << 2) / 0x7fff;
-                if (_f.roll < 3) {
-                    number += _f.roll;
+                the_roll = (rand() << 2) / 0x7fff;
+                if (the_roll < 3) {
+                    number += the_roll;
                 }
                 else {
                     number = 0xf;
                 }
                 break;
             case 0xb:
-                _f.roll = rand() * 9 / 0x7fff;
-                if (_f.roll < 4) {
-                    number += _f.roll;
+                the_roll = rand() * 9 / 0x7fff;
+                if (the_roll < 4) {
+                    number += the_roll;
                 }
                 else {
-                    if (_f.roll < 8) {
-                        number = _f.roll + 0x17;
+                    if (the_roll < 8) {
+                        number = the_roll + 0x17;
                     }
                     else {
                         number = 0x17;
@@ -116,9 +112,9 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
                 number += rand() * 3 / 0x7fff;
                 break;
             case 0x20:
-                _f.roll = rand() * 5 / 0x7fff;
-                if (_f.roll < 4) {
-                    number += _f.roll;
+                the_roll = rand() * 5 / 0x7fff;
+                if (the_roll < 4) {
+                    number += the_roll;
                 }
                 else {
                     number = 0x27;
@@ -670,20 +666,20 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             }
             switch (number) {
             case 1:
-                _f.roll = rand() * 0xf / 0x7fff;
-                if (_f.roll < 4) {
-                    number += _f.roll;
+                the_roll = rand() * 0xf / 0x7fff;
+                if (the_roll < 4) {
+                    number += the_roll;
                 }
                 else {
-                    if (_f.roll == 4) {
+                    if (the_roll == 4) {
                         number = 8;
                     }
                     else {
-                        if (_f.roll < 0xb) {
+                        if (the_roll < 0xb) {
                             number = rand() * 6 / 0x7fff + 0xc;
                         }
                         else {
-                            if (_f.roll < 0xd) {
+                            if (the_roll < 0xd) {
                                 number = rand() * 2 / 0x7fff + 0x13;
                             }
                             else {
@@ -1064,14 +1060,14 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
         }
         if (network_mode != 0 && (flags & 4) == 0) {
             if (network_player == 0) {
-                _f.kind = kind;
-                _f.flags = flags;
-                _f.number = number;
-                _f.number_2 = number_2;
-                _f.number_3 = number_3;
-                _f.number_4 = number_4;
-                _f.number_5 = number_5;
-                send_packet(0x52, 0, 0xfe, 0, (int)&_f.kind, 0x1c);
+                kind_6 = kind;
+                flags_2 = flags;
+                this_number = number;
+                number_8 = number_2;
+                number_7 = number_3;
+                number_6 = number_4;
+                the_number = number_5;
+                send_packet(0x52, 0, 0xfe, 0, (int)&kind_6, 0x1c);
             }
             else {
                 if ((flags & 2) == 0) {

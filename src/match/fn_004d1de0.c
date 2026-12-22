@@ -10,36 +10,34 @@ unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 
 void FUN_004d1de0(unsigned int target, int team)
 {
-    struct {
-        int loop[1];
-        unsigned int packet[21];
-        unsigned int *out;
-    } frame;
+    unsigned int *out_2;
+    unsigned int packet_2[21];
+    int this_loop[1];
 
-    frame.out = frame.packet;
-    *frame.out = team;
-    frame.out = frame.out + 1;
-    *frame.out = (int)current_year;
-    frame.out = frame.out + 1;
-    *frame.out = (unsigned int)season_number;
-    frame.out = frame.out + 1;
-    *frame.out = (unsigned int)teams[team].engine;
-    frame.out = frame.out + 1;
-    *frame.out = teams[team].cash;
-    frame.out = frame.out + 1;
-    *frame.out = (unsigned int)teams[team].chassis_percent;
-    frame.out = frame.out + 1;
-    *frame.out = (unsigned int)teams[team].chassis_work_needed;
-    frame.out = frame.out + 1;
-    *frame.out = (unsigned int)teams[team].chassis_work;
-    frame.out = frame.out + 1;
-    *frame.out = (unsigned int)teams[team].chassis_year;
-    frame.out = frame.out + 1;
-    for (frame.loop[0] = 0; frame.loop[0] < 3; frame.loop[0] = frame.loop[0] + 1) {
-        *frame.out = (unsigned int)(unsigned char)((unsigned char (*)[0x90])(&chassis[team][0].engine_fitted))[frame.loop[0]][0];
-        frame.out = frame.out + 1;
-        *frame.out = (int)*(short *)&((unsigned char (*)[0x90])(&chassis[team][0].season_built))[frame.loop[0]][0];
-        frame.out = frame.out + 1;
+    out_2 = packet_2;
+    *out_2 = team;
+    out_2 = out_2 + 1;
+    *out_2 = (int)current_year;
+    out_2 = out_2 + 1;
+    *out_2 = (unsigned int)season_number;
+    out_2 = out_2 + 1;
+    *out_2 = (unsigned int)teams[team].engine;
+    out_2 = out_2 + 1;
+    *out_2 = teams[team].cash;
+    out_2 = out_2 + 1;
+    *out_2 = (unsigned int)teams[team].chassis_percent;
+    out_2 = out_2 + 1;
+    *out_2 = (unsigned int)teams[team].chassis_work_needed;
+    out_2 = out_2 + 1;
+    *out_2 = (unsigned int)teams[team].chassis_work;
+    out_2 = out_2 + 1;
+    *out_2 = (unsigned int)teams[team].chassis_year;
+    out_2 = out_2 + 1;
+    for (this_loop[0] = 0; this_loop[0] < 3; this_loop[0] = this_loop[0] + 1) {
+        *out_2 = (unsigned int)(unsigned char)((unsigned char (*)[0x90])(&chassis[team][0].engine_fitted))[this_loop[0]][0];
+        out_2 = out_2 + 1;
+        *out_2 = (int)*(short *)&((unsigned char (*)[0x90])(&chassis[team][0].season_built))[this_loop[0]][0];
+        out_2 = out_2 + 1;
     }
-    send_packet(0x56, 0, target, 0, frame.packet, 0x54);
+    send_packet(0x56, 0, target, 0, packet_2, 0x54);
 }

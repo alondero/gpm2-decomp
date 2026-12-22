@@ -8,7 +8,7 @@ extern short page_context;
 extern unsigned int page_choice_1;
 extern int page_choice_2;
 extern int page_button_pictures;
-extern int DAT_006f7378;
+extern int large_buttons;
 extern char s_arrows_edy_00717bdc[];
 extern char s_carset_edy_00717ba8[];
 extern char s_intmini_edy_00717bc4[];
@@ -30,8 +30,8 @@ void load_car_setup_page(void)
     }
     load_file(s_carset_edy_00717ba8, page_button_pictures, 0x9060);
     load_file(s_windtunn_edy_00717bb4, page_button_pictures + 0x7bc0, 0x14a0);
-    load_file(s_intmini_edy_00717bc4, DAT_006f7378 + 0x7bc0, 300);
-    load_file(s_plusneg_edy_00717bd0, DAT_006f7378 + 0x9060, 0x300);
+    load_file(s_intmini_edy_00717bc4, large_buttons + 0x7bc0, 300);
+    load_file(s_plusneg_edy_00717bd0, large_buttons + 0x9060, 0x300);
     load_file(s_arrows_edy_00717bdc, page_button_pictures + 0x9060, 0x5a0);
     show_car_setup_page();
 }

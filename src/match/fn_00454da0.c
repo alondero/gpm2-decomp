@@ -10,29 +10,27 @@ int fitted_part(int team, int seat, unsigned int component, unsigned char part, 
 
 int FUN_00454da0(unsigned int team)
 {
-    struct frame {
-        int helper;
-        int counter;
-        int sum;
-        int save99c;
-        int save998;
-        int save994;
-    } f;
+    int the_save994;
+    int this_sum;
+    int save99c_l;
+    int the_save998;
+    int the_helper;
+    int the_counter;
 
-    f.counter = 0;
-    f.save994 = page_choice_1;
-    f.save998 = page_choice_2;
-    f.save99c = page_choice_3;
-    f.sum = 0;
+    the_counter = 0;
+    the_save994 = page_choice_1;
+    the_save998 = page_choice_2;
+    save99c_l = page_choice_3;
+    this_sum = 0;
     page_choice_1 = team;
-    for (; f.counter <= 7; f.counter = f.counter + 1) {
+    for (; the_counter <= 7; the_counter = the_counter + 1) {
         for (page_choice_2 = 0; page_choice_2 < 3; page_choice_2 = page_choice_2 + 1) {
-            f.helper = fitted_part(page_choice_1, page_choice_2, f.counter, 0, 2);
-            f.sum = f.sum + parts[f.counter * 0x10 + f.helper].cost;
+            the_helper = fitted_part(page_choice_1, page_choice_2, the_counter, 0, 2);
+            this_sum = this_sum + parts[the_counter * 0x10 + the_helper].cost;
         }
     }
-    page_choice_1 = f.save994;
-    page_choice_2 = f.save998;
-    page_choice_3 = f.save99c;
-    return f.sum;
+    page_choice_1 = the_save994;
+    page_choice_2 = the_save998;
+    page_choice_3 = save99c_l;
+    return this_sum;
 }

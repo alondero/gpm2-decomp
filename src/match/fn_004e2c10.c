@@ -5,7 +5,7 @@
 
 extern int _DAT_00645fca;
 
-unsigned int FUN_004e2c10(void)
+unsigned int wing_reference_angle(void)
 {
     int result;
 

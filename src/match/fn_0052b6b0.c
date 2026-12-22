@@ -14,35 +14,33 @@ void draw_panel_text();
 
 void draw_select_car_panel(void)
 {
-    struct frame {
-        int yy;
-        int driver;
-        int count;
-        int i;
-        int color;
-    } f;
+    int this_color;
+    int count_8;
+    int this_yy;
+    int b;
+    int the_driver;
 
-    f.count = 0;
+    count_8 = 0;
     draw_box(panel_x + 0x12, panel_y + 0x22, panel_width - 0x24, 0xeb, 1);
-    for (f.i = 0; f.i < 0x1a; f.i++) {
-        f.driver = teams[f.i >> 1].race_driver[f.i & 1];
-        if (f.driver >= 0) {
-            if ((page_choice_2 - 2 + 0) == f.count) {
-                f.color = 100;
+    for (b = 0; b < 0x1a; b++) {
+        the_driver = teams[b >> 1].race_driver[b & 1];
+        if (the_driver >= 0) {
+            if ((page_choice_2 - 2 + 0) == count_8) {
+                this_color = 100;
             } else {
-                f.color = 11;
+                this_color = 11;
             }
-            if (f.count >= 0xd) {
-                f.yy = (f.count - 0xd) * 16;
+            if (count_8 >= 0xd) {
+                this_yy = (count_8 - 0xd) * 16;
             } else {
-                f.yy = f.count * 16;
+                this_yy = count_8 * 16;
             }
-            draw_panel_text(driver_name(cars[f.driver].driver),
-                (f.count < 0xd ? 0x23 : 0xf0) - 0xa,
-                f.yy + 0x24,
+            draw_panel_text(driver_name(cars[the_driver].driver),
+                (count_8 < 0xd ? 0x23 : 0xf0) - 0xa,
+                this_yy + 0x24,
                 0,
-                f.color);
-            f.count++;
+                this_color);
+            count_8++;
         }
     }
 }

@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f0e90.
 
-extern unsigned char DAT_006bec2e;
+#include "supplier.h"
+
 int rand();
 
 void FUN_004f0e90(void)
@@ -24,7 +25,7 @@ void FUN_004f0e90(void)
     choose_unique:
         roll = (char)((rand() * 10) / 0x7fff);
         if (pp[roll] == -1) goto choose_unique;
-        *(short *)(&DAT_006bec2e + i * 0x24) = (short)roll;
+        tyre_suppliers[i].quality = (short)roll;
         pp[roll] = -1;
     }
 }

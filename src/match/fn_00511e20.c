@@ -5,7 +5,7 @@ extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_flags;
-void FUN_0050ac70();
+void stop_waiting_cursor();
 void stop_race_clock();
 void disable_race_menus();
 void hide_race_windows();
@@ -21,7 +21,7 @@ void show_weather_report_panel()
 {
     int title;
 
-    FUN_0050ac70();
+    stop_waiting_cursor();
     stop_race_clock();
     disable_race_menus();
     hide_race_windows();

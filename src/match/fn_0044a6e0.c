@@ -11,7 +11,7 @@ extern int DAT_0069c8bc;
 extern int DAT_0069c8f8;
 extern char DAT_0069c93e;
 extern unsigned char DAT_0069c948;
-extern unsigned char DAT_0069c990;
+extern unsigned char drop_down_menu;
 extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_flags;
@@ -20,39 +20,35 @@ extern int panel_event;
 extern char DAT_00716fc0[];
 extern int active_control;
 extern int close_panel();
-extern int FUN_004074b0();
+extern int panel_control_under_mouse();
 extern int FUN_0044a590();
 extern int FUN_0044ac00();
 extern int FUN_0044ac50();
 
 void toolbar_menu_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int control_value;
-        int control_value_2;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int control_value_2;
+    int the_control_value;
 
-    _f.local_4 = DAT_0069c93e;
+    local_8 = DAT_0069c93e;
     if (ui_mode == 0xa) {
-        _f.control_value_2 = panel_controls[panel_control].value;
+        control_value_2 = panel_controls[panel_control].value;
     }
     else {
-        _f.control_value_2 = page_controls[active_control].value;
+        control_value_2 = page_controls[active_control].value;
     }
-    if (_f.control_value_2 > 0x14) {
+    if (control_value_2 > 0x14) {
         if (ui_mode == 0xa) {
-            _f.control_value = panel_controls[panel_control].value;
+            the_control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            the_control_value = page_controls[active_control].value;
         }
-        switch (_f.control_value) {
+        switch (the_control_value) {
         case 0x15:
             if (DAT_0069c93e == -1) {
-                DAT_0069c93e = *(unsigned char *)(DAT_00716fc0 + DAT_0069c990) - 1;
+                DAT_0069c93e = *(unsigned char *)(DAT_00716fc0 + drop_down_menu) - 1;
             }
             else {
                 if (DAT_0069c93e > 0) {
@@ -65,7 +61,7 @@ void toolbar_menu_panel_action(void)
                 DAT_0069c93e = 0;
             }
             else {
-                if (*(unsigned char *)(DAT_00716fc0 + DAT_0069c990) - 1 > DAT_0069c93e) {
+                if (*(unsigned char *)(DAT_00716fc0 + drop_down_menu) - 1 > DAT_0069c93e) {
                     DAT_0069c93e++;
                 }
             }
@@ -75,14 +71,14 @@ void toolbar_menu_panel_action(void)
         case 0x17:
             close_panel(0);
             FUN_0044ac50(DAT_00697444, 2);
-            (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
+            (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)drop_down_menu);
             return;
         }
         DAT_0069c8f8 = 1;
-        if (DAT_0069c93e != _f.local_4) {
-            DAT_0069c93e = (*(unsigned char *)(DAT_00716fc0 + DAT_0069c990) - 1 < DAT_0069c93e ? *(unsigned char *)(DAT_00716fc0 + DAT_0069c990) - 1 : DAT_0069c93e) > -1 ? (*(unsigned char *)(DAT_00716fc0 + DAT_0069c990) - 1 < DAT_0069c93e ? *(unsigned char *)(DAT_00716fc0 + DAT_0069c990) - 1 : DAT_0069c93e) : -1;
-            if (_f.local_4 != -1) {
-                FUN_0044a590(_f.local_4, 1);
+        if (DAT_0069c93e != local_8) {
+            DAT_0069c93e = (*(unsigned char *)(DAT_00716fc0 + drop_down_menu) - 1 < DAT_0069c93e ? *(unsigned char *)(DAT_00716fc0 + drop_down_menu) - 1 : DAT_0069c93e) > -1 ? (*(unsigned char *)(DAT_00716fc0 + drop_down_menu) - 1 < DAT_0069c93e ? *(unsigned char *)(DAT_00716fc0 + drop_down_menu) - 1 : DAT_0069c93e) : -1;
+            if (local_8 != -1) {
+                FUN_0044a590(local_8, 1);
             }
             if (DAT_0069c93e != -1) {
                 FUN_0044a590(DAT_0069c93e, 1);
@@ -91,8 +87,8 @@ void toolbar_menu_panel_action(void)
     }
     else {
         if (ui_mode == 0xa ? panel_event == 1 : page_event == 1) {
-            panel_control = FUN_004074b0();
-            if (*(unsigned char *)(DAT_00716fc0 + DAT_0069c990) > panel_control) {
+            panel_control = panel_control_under_mouse();
+            if (*(unsigned char *)(DAT_00716fc0 + drop_down_menu) > panel_control) {
                 if (ui_mode == 0xa) {
                     DAT_0069c93e = *(char *)(DAT_006e574c + (panel_control << 6));
                 }
@@ -118,19 +114,19 @@ void toolbar_menu_panel_action(void)
             DAT_0069c8f8 = 1;
             if (DAT_0069c93e == -1) {
                 FUN_0044ac00();
-                (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
+                (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)drop_down_menu);
                 return;
             }
         }
-        if (_f.local_4 != -1) {
-            FUN_0044a590(_f.local_4, 1);
+        if (local_8 != -1) {
+            FUN_0044a590(local_8, 1);
         }
         if (DAT_0069c93e != -1) {
             FUN_0044a590(DAT_0069c93e, 1);
         }
         if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && DAT_0069c948 == 1 && DAT_0069c8f8 != 0) {
             FUN_0044ac00();
-            (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
+            (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)drop_down_menu);
         }
     }
 }

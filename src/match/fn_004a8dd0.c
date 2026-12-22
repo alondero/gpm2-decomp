@@ -12,34 +12,32 @@ unsigned char * newest_part(int team, int component);
 
 int car_is_legal(int team, int seat, unsigned int *problems)
 {
-    struct frame {
-        int counter;
-        int valid;
-        int lap;
-        unsigned int bits;
-    } f;
+    unsigned int the_bits;
+    int the_lap;
+    int the_valid;
+    int the_counter;
 
-    f.bits = (unsigned int)*(unsigned short *)(&DAT_006b4794 + (seat * 0x90 + sizeof(char) - 1) + team * 0x1b0) & banned_driver_aids;
-    if (f.bits != 0) {
-        f.valid = 0;
+    the_bits = (unsigned int)*(unsigned short *)(&DAT_006b4794 + (seat * 0x90 + sizeof(char) - 1) + team * 0x1b0) & banned_driver_aids;
+    if (the_bits != 0) {
+        the_valid = 0;
     }
     else {
-        f.valid = 1;
+        the_valid = 1;
     }
-    for (f.counter = 0; f.counter < 0x13; f.counter = f.counter + 1) {
-        part_name(team, seat, f.counter, 0, &f.lap);
-        if ((unsigned char)(&part_count)[f.counter] - 1 == f.lap) {
-            f.lap = newest_part(team, f.counter);
+    for (the_counter = 0; the_counter < 0x13; the_counter = the_counter + 1) {
+        part_name(team, seat, the_counter, 0, &the_lap);
+        if ((unsigned char)(&part_count)[the_counter] - 1 == the_lap) {
+            the_lap = newest_part(team, the_counter);
         }
-        if (*(char *)((int)&newest_legal_part + f.counter) < f.lap) {
-            f.valid = 0;
-            f.bits = f.bits | 1 << (f.counter + 9);
+        if (*(char *)((int)&newest_legal_part + the_counter) < the_lap) {
+            the_valid = 0;
+            the_bits = the_bits | 1 << (the_counter + 9);
         }
     }
     if (chassis_parts_score(team, seat) < minimum_weight) {
-        f.bits = f.bits | 0x10000000;
-        f.valid = 0;
+        the_bits = the_bits | 0x10000000;
+        the_valid = 0;
     }
-    *problems = f.bits;
-    return f.valid;
+    *problems = the_bits;
+    return the_valid;
 }

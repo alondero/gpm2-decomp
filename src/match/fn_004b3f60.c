@@ -3,7 +3,7 @@
 
 int FUN_004b3e90();
 
-int FUN_004b3f60()
+int play_silence()
 {
     return FUN_004b3e90("null.wav", 0);
 }

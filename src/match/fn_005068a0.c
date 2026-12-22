@@ -3,7 +3,7 @@
 
 extern char DAT_00542310[];
 extern char DAT_00542311;
-extern char DAT_0054e6c0[];
+extern char link_choice[];
 extern int DAT_0054e7f2;
 extern int DAT_0054e7f6;
 extern char DAT_0054e800[];
@@ -31,24 +31,20 @@ extern int strrchr();
 
 void send_file(int target, int name, int param_3)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_e4;
-        int data;
-        int file;
-        int count;
-        char text[200];
-        int local_c;
-        int local_8;
-        int name;
-    } _f;
-#pragma pack(pop)
+    int local_9;
+    int local_2;
+    int this_data;
+    int local_8;
+    int name_9;
+    int the_file;
+    int count_9;
+    char this_text[200];
 
     goto LAB_00506937;
     strcpy((int)DAT_0054e800, name);
-    _f.name = strrchr(name, 0x5c);
-    if (_f.name != 0) {
-        strcpy((int)DAT_0055dc20, _f.name + 1);
+    name_9 = strrchr(name, 0x5c);
+    if (name_9 != 0) {
+        strcpy((int)DAT_0055dc20, name_9 + 1);
     }
     else {
         strcpy((int)DAT_0055dc20, name);
@@ -62,15 +58,15 @@ void send_file(int target, int name, int param_3)
 LAB_00506937:
     ;
     goto LAB_005069e7;
-    _f.name = strrchr(name, 0x5c);
-    if (_f.name != 0) {
-        _f.name++;
+    name_9 = strrchr(name, 0x5c);
+    if (name_9 != 0) {
+        name_9++;
     }
     else {
-        _f.name = name;
+        name_9 = name;
     }
-    sprintf((int)_f.text, "%sTempFile.Pl%d", (int)(DAT_0054e6c0 + 0x34), network_player);
-    FUN_00509fa0(name, (int)_f.text);
+    sprintf((int)this_text, "%sTempFile.Pl%d", (int)(link_choice + 0x34), network_player);
+    FUN_00509fa0(name, (int)this_text);
     *(char *)DAT_00542310 = 2;
     DAT_00542311 = (char)param_3;
     sprintf((int)(DAT_00542310 + 2), (int)DAT_0071ba80, network_player);
@@ -78,30 +74,30 @@ LAB_00506937:
     return;
 LAB_005069e7:
     ;
-    _f.file = _lopen(name, 0x10);
-    _f.local_c = _llseek(_f.file, 0, 2);
-    _f.local_8 = DAT_0054e7f6;
-    _f.data = malloc(DAT_0054e7f6 + 3);
-    if (_f.data != 0) {
-        send_packet(0x63, 0, target, 0, (int)&_f.count, 1);
+    the_file = _lopen(name, 0x10);
+    local_9 = _llseek(the_file, 0, 2);
+    local_8 = DAT_0054e7f6;
+    this_data = malloc(DAT_0054e7f6 + 3);
+    if (this_data != 0) {
+        send_packet(0x63, 0, target, 0, (int)&count_9, 1);
         wait_for_network(0x7d0);
-        _f.count = 0;
-        *(char *)(_f.data) = 3;
-        *(char *)(_f.data + 1) = (char)param_3;
-        _llseek(_f.file, 0, 0);
+        count_9 = 0;
+        *(char *)(this_data) = 3;
+        *(char *)(this_data + 1) = (char)param_3;
+        _llseek(the_file, 0, 0);
         do {
-            *(char *)(_f.data + 2) = (char)_f.count;
-            _f.local_e4 = _hread(_f.file, _f.data + 3, _f.local_8);
-            if (_f.local_8 != _f.local_e4) {
-                *(char *)(_f.data + 2) = *(unsigned char *)(_f.data + 2) | 0x80;
+            *(char *)(this_data + 2) = (char)count_9;
+            local_2 = _hread(the_file, this_data + 3, local_8);
+            if (local_8 != local_2) {
+                *(char *)(this_data + 2) = *(unsigned char *)(this_data + 2) | 0x80;
             }
-            send_packet(0x17, 0, target, 0, _f.data, _f.local_e4 + 3);
-            _f.count++;
+            send_packet(0x17, 0, target, 0, this_data, local_2 + 3);
+            count_9++;
             if (DAT_0054e7f2 == 2) {
                 Sleep(0x14);
             }
-        } while (_f.local_8 == _f.local_e4);
+        } while (local_8 == local_2);
     }
-    free(_f.data);
-    _lclose(_f.file);
+    free(this_data);
+    _lclose(the_file);
 }

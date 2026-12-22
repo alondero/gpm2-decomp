@@ -4,15 +4,15 @@
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 extern int main_window;
 extern int DAT_00715060;
-extern int DAT_00715068;
+extern int timer_periods;
 
-void FUN_00407840(int slot)
+void restart_timer(int slot)
 {
-    if (SetTimer(main_window, 1, (&DAT_00715068)[slot], 0) != 0) {
+    if (SetTimer(main_window, 1, (&timer_periods)[slot], 0) != 0) {
         DAT_00715060 = 1;
     }
     else {
-        (&DAT_00715068)[slot] = 0;
+        (&timer_periods)[slot] = 0;
         DAT_00715060 = 0;
     }
 }

@@ -7,16 +7,12 @@ extern int framebuffer;
 
 void draw_picture(int picture, int x, int y, int width, int height, int pictures)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int j;
-        int pictures;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int the_pictures;
+    int i;
+    int j;
 
-    _f.pictures = pictures;
+    the_pictures = pictures;
     if (picture < 0) {
     }
     else {
@@ -36,9 +32,9 @@ void draw_picture(int picture, int x, int y, int width, int height, int pictures
                     else {
                         pictures += height * width * picture;
                         DAT_006ba6f4 += y * 0x280 + x;
-                        _f.local_4 = DAT_006ba6f4;
-                        for (_f.i = 0; ((&height)[0] + 0) > _f.i; _f.i++) {
-                            for (_f.j = 0; ((&width)[0] + 0) > _f.j; _f.j++) {
+                        local_8 = DAT_006ba6f4;
+                        for (j = 0; (height + 0) > j; j++) {
+                            for (i = 0; (width + 0) > i; i++) {
                                 if (*(unsigned char *)(pictures) != 0) {
                                     *(char *)(DAT_006ba6f4) = *(char *)(pictures);
                                 }

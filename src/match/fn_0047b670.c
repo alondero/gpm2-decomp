@@ -17,7 +17,7 @@ extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
 extern unsigned char DAT_00718680;
-extern unsigned char *PTR_s_Alonso_Oil_0071e380;
+extern unsigned char *sponsor_names;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
 int frame_controls(int first, int last, unsigned int flags);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
@@ -44,7 +44,7 @@ void draw_sponsor_offers_panel(void)
             else {
                 colour_2 = 0xb;
             }
-            draw_panel_text((&PTR_s_Alonso_Oil_0071e380)[(unsigned char)(&DAT_0067dc30)[i]], 0x14,
+            draw_panel_text((&sponsor_names)[(unsigned char)(&DAT_0067dc30)[i]], 0x14,
                 i * 0x12 + 0x32, 0, colour_2);
             text_colour = colour_2;
             draw_money(&DAT_00718680, *(unsigned int *)(&DAT_0067dc40 + i * 4), panel_x + 0x82,

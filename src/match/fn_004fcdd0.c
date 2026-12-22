@@ -12,28 +12,26 @@ extern int window_dc;
 extern int memory_dc;
 extern int palette;
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
-int FUN_0044dae0(int colours, int count);
+int set_system_colours(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
 void FUN_004fcdd0(void)
 {
-    struct frame {
-        unsigned int counter;
-        int first;
-        int *entry;
-        int saved;
-    } f;
+    int saved_2;
+    int first_3;
+    int *this_entry;
+    unsigned int the_counter;
 
-    f.saved = framebuffer;
-    f.entry = (int *)&DAT_0058a610;
-    f.entry = (int *)&DAT_0058a610 + 10;
-    f.first = *f.entry;
-    for (f.counter = 10; f.counter < 0xfe; f.counter = f.counter + 1) {
-        *f.entry = f.entry[1];
-        f.entry = f.entry + 1;
+    saved_2 = framebuffer;
+    this_entry = (int *)&DAT_0058a610;
+    this_entry = (int *)&DAT_0058a610 + 10;
+    first_3 = *this_entry;
+    for (the_counter = 10; the_counter < 0xfe; the_counter = the_counter + 1) {
+        *this_entry = this_entry[1];
+        this_entry = this_entry + 1;
     }
-    f.entry[-1] = f.first;
-    palette = FUN_0044dae0(&DAT_0058a610, 0x100);
+    this_entry[-1] = first_3;
+    palette = set_system_colours(&DAT_0058a610, 0x100);
     use_palette(window_dc, palette, 0);
     WinGSetDIBColorTable(memory_dc, 0, 0x100, &DAT_0058a610);
 }

@@ -14,29 +14,27 @@ int sprintf();
 
 void FUN_00448800(int param_1, int redraw)
 {
-    struct frame {
-        int value;
-        int xpos;
-        char text [20];
-        int saved;
-    } f;
+    char this_text[20];
+    int saved_a;
+    int the_xpos;
+    int the_value;
 
-    f.value = (int)DAT_0071625a;
-    f.saved = (int)text_colour;
-    f.xpos = 0xfa;
-    if (((unsigned char)team_bar_shown == 1) && (f.value != 0)) {
+    the_value = (int)DAT_0071625a;
+    saved_a = (int)text_colour;
+    the_xpos = 0xfa;
+    if (((unsigned char)team_bar_shown == 1) && (the_value != 0)) {
         if (param_1 != 0) {
-            restore_area(f.xpos, 4, 0x28, 0x14);
+            restore_area(the_xpos, 4, 0x28, 0x14);
         }
         else {
             FUN_004488f0();
         }
-        sprintf(f.text, s__d____d_00717360, (unsigned int)DAT_0069c900, f.value);
+        sprintf(this_text, s__d____d_00717360, (unsigned int)DAT_0069c900, the_value);
         text_colour = 10;
-        draw_text(f.text, f.xpos, 4, 7);
+        draw_text(this_text, the_xpos, 4, 7);
         if (redraw != 0) {
-            show_area(f.xpos, 4, 0x28, 0x14);
+            show_area(the_xpos, 4, 0x28, 0x14);
         }
-        text_colour = (char)f.saved;
+        text_colour = (char)saved_a;
     }
 }

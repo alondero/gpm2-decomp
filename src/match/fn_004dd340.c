@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004dd340.
 
+#include "supplier.h"
 #include "engine.h"
 #include "mail.h"
 #include "staff.h"
@@ -14,12 +15,9 @@ extern int page_choice_3;
 extern char engine_names[];
 extern char engineer_names[];
 extern char manufacturer_names[];
-extern char DAT_006be750[];
-extern char DAT_006bec10[];
 extern char text_buffer[];
 extern char text_colour;
 extern char title_buffer[];
-extern char DAT_006e8b10[];
 extern int app_instance;
 extern int draw_text();
 extern int draw_coloured_panel_text();
@@ -86,7 +84,7 @@ void FUN_004dd340(int team)
         draw_text(_f.text_19, 0x78, 0x64, 0);
         LoadStringA(app_instance, 0x22ae, (int)text_buffer, 0xff);
         _f.format_17 = (int)text_buffer;
-        sprintf((int)_f.text_20, _f.format_17, (int)(DAT_006be750 + mail[team][page_choice_3].values[1] * 0x24));
+        sprintf((int)_f.text_20, _f.format_17, (int)(parts_suppliers[mail[team][page_choice_3].values[1]].name));
         _f.y += 0x10;
         _f.x = draw_text((int)_f.text_20, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
@@ -109,7 +107,7 @@ void FUN_004dd340(int team)
         draw_text(_f.text_16, 0x78, 0x64, 0);
         LoadStringA(app_instance, 0x22af, (int)text_buffer, 0xff);
         _f.format_15 = (int)text_buffer;
-        sprintf((int)_f.text_20, _f.format_15, (int)(DAT_006bec10 + mail[team][page_choice_3].values[1] * 0x24));
+        sprintf((int)_f.text_20, _f.format_15, (int)(tyre_suppliers[mail[team][page_choice_3].values[1]].name));
         _f.y += 0x10;
         _f.x = draw_text((int)_f.text_20, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
@@ -132,7 +130,7 @@ void FUN_004dd340(int team)
         draw_text(_f.text_13, 0x78, 0x64, 0);
         LoadStringA(app_instance, 0x22b0, (int)text_buffer, 0xff);
         _f.format_13 = (int)text_buffer;
-        sprintf((int)_f.text_20, _f.format_13, (int)(DAT_006e8b10 + mail[team][page_choice_3].values[1] * 0x24));
+        sprintf((int)_f.text_20, _f.format_13, (int)(fuel_suppliers[mail[team][page_choice_3].values[1]].name));
         _f.y += 0x10;
         _f.x = draw_text((int)_f.text_20, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
@@ -159,7 +157,7 @@ void FUN_004dd340(int team)
         draw_text(_f.text_9, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
         _f.format_11 = (int)text_buffer;
-        sprintf((int)_f.text_20, _f.format_11, (int)(DAT_006be750 + mail[team][page_choice_3].values[1] * 0x24));
+        sprintf((int)_f.text_20, _f.format_11, (int)(parts_suppliers[mail[team][page_choice_3].values[1]].name));
         _f.y += 0x10;
         _f.x = draw_text((int)_f.text_20, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
@@ -179,7 +177,7 @@ void FUN_004dd340(int team)
         draw_text(_f.text_7, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
         _f.format_9 = (int)text_buffer;
-        sprintf((int)_f.text_20, _f.format_9, (int)(DAT_006bec10 + mail[team][page_choice_3].values[1] * 0x24));
+        sprintf((int)_f.text_20, _f.format_9, (int)(tyre_suppliers[mail[team][page_choice_3].values[1]].name));
         _f.y += 0x10;
         _f.x = draw_text((int)_f.text_20, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
@@ -199,7 +197,7 @@ void FUN_004dd340(int team)
         draw_text(_f.text_5, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
         _f.format_7 = (int)text_buffer;
-        sprintf((int)_f.text_20, _f.format_7, (int)(DAT_006e8b10 + mail[team][page_choice_3].values[1] * 0x24));
+        sprintf((int)_f.text_20, _f.format_7, (int)(fuel_suppliers[mail[team][page_choice_3].values[1]].name));
         _f.y += 0x10;
         _f.x = draw_text((int)_f.text_20, 0x78, _f.y, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);

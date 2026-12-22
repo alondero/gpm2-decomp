@@ -25,78 +25,76 @@ unsigned char * driver_name(int driver);
 int restore_area(int x, int y, int width, int height);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_0051f4e0(int car, int team);
-int FUN_0052e690(unsigned int incident, int car, int other_car);
-int FUN_00531b00(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
+int report_incident(unsigned int incident, int car, int other_car);
+int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
 int FUN_00531b70(unsigned char param_1, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
 int rand();
 int sprintf();
 
 void FUN_0051eff0(void)
 {
-    struct {
-        int text_2;
-        int text_3;
-        int format;
-        int format_2;
-        int loop;
-        int random;
-        int flag;
-        int counter;
-        char text[100];
-    } f;
+    int counter_9;
+    int this_format;
+    int format;
+    char text_9[100];
+    int flag_2;
+    int loop_4;
+    int text_2;
+    int the_text;
+    int the_random;
 
-    f.flag = 0;
-    for (f.loop = 0; f.loop < 0x27; f.loop = f.loop + 1) {
-        if (cars[f.loop].status >= 8) continue;
-        if (cars[f.loop].state == 0x87) continue;
-        if (cars[f.loop].state == 0x82) continue;
-        if (cars[f.loop].state == 0x8d) continue;
-        if (cars[f.loop].state == 0x85) continue;
-        if (cars[f.loop].state == 0x13) continue;
-        if (cars[f.loop].state == 0x8e) continue;
-        f.random = ((int)(char)drivers[cars[f.loop].driver].experience * 0x23 + 0x1a) * rand() / 0x7fff;
-        if ((f.random == 0) && (!f.flag)) {
+    flag_2 = 0;
+    for (loop_4 = 0; loop_4 < 0x27; loop_4 = loop_4 + 1) {
+        if (cars[loop_4].status >= 8) continue;
+        if (cars[loop_4].state == 0x87) continue;
+        if (cars[loop_4].state == 0x82) continue;
+        if (cars[loop_4].state == 0x8d) continue;
+        if (cars[loop_4].state == 0x85) continue;
+        if (cars[loop_4].state == 0x13) continue;
+        if (cars[loop_4].state == 0x8e) continue;
+        the_random = ((int)(char)drivers[cars[loop_4].driver].experience * 0x23 + 0x1a) * rand() / 0x7fff;
+        if ((the_random == 0) && (!flag_2)) {
             if (session_type == 5) {
-                cars[f.loop].state = 0x8f;
+                cars[loop_4].state = 0x8f;
                 LoadStringA(app_instance, 0x2345, &text_buffer, 0xff);
-                f.format_2 = (int)&text_buffer;
-                sprintf(f.text, f.format_2, driver_name((int)cars[f.loop].driver));
-                race_times[f.loop].driver =
-                    cars[f.loop].driver;
-                race_times[f.loop].team =
-                    cars[f.loop].team;
-                race_times[f.loop].laps =
-                    (unsigned short)cars[f.loop].lap;
-                play_commentary(0x40, 0, 1, (int)(char)drivers[cars[f.loop].driver].id
+                format = (int)&text_buffer;
+                sprintf(text_9, format, driver_name((int)cars[loop_4].driver));
+                race_times[loop_4].driver =
+                    cars[loop_4].driver;
+                race_times[loop_4].team =
+                    cars[loop_4].team;
+                race_times[loop_4].laps =
+                    (unsigned short)cars[loop_4].lap;
+                play_commentary(0x40, 0, 1, (int)(char)drivers[cars[loop_4].driver].id
                     , 0, 0, 0);
             }
             else if (session_type == 4) {
                 DAT_0054dfb0 = 1;
-                DAT_0054e134 = f.loop;
-                (&DAT_00645de0)[f.loop] = 1;
-                cars[f.loop].state = 0x13;
-                f.counter = 0x82;
-                cars[f.loop].track_position = (&grid_slots)[f.counter];
-                f.counter = f.counter + 1;
-                restore_area((int)cars[f.loop].x,
-                    (int)cars[f.loop].y, 8, 8);
-                FUN_0051f4e0(f.loop, 10);
+                DAT_0054e134 = loop_4;
+                (&DAT_00645de0)[loop_4] = 1;
+                cars[loop_4].state = 0x13;
+                counter_9 = 0x82;
+                cars[loop_4].track_position = (&grid_slots)[counter_9];
+                counter_9 = counter_9 + 1;
+                restore_area((int)cars[loop_4].x,
+                    (int)cars[loop_4].y, 8, 8);
+                FUN_0051f4e0(loop_4, 10);
                 LoadStringA(app_instance, 0x2346, &text_buffer, 0xff);
-                f.format = (int)&text_buffer;
-                sprintf(f.text, f.format, driver_name((int)cars[f.loop].driver));
+                this_format = (int)&text_buffer;
+                sprintf(text_9, this_format, driver_name((int)cars[loop_4].driver));
             }
-            FUN_0052e690(0xc, f.loop, 0xffffffff);
+            report_incident(0xc, loop_4, 0xffffffff);
             if (network_mode != 0) {
                 LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
-                f.text_3 = (int)&text_buffer;
-                FUN_00531b70(1, 0xfb, main_window, f.text, f.text_3, 0);
+                the_text = (int)&text_buffer;
+                FUN_00531b70(1, 0xfb, main_window, text_9, the_text, 0);
             }
             else if (race_view_on != 0) {
                 LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
-                f.text_2 = (int)&text_buffer;
-                FUN_00531b00(main_window, f.text, f.text_2, 0);
+                text_2 = (int)&text_buffer;
+                show_network_message(main_window, text_9, text_2, 0);
             }
-            f.flag = 1;
+            flag_2 = 1;
         }
     }
 }

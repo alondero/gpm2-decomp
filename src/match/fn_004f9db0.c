@@ -16,28 +16,26 @@ extern unsigned char DAT_006b4808;
 extern short player_team;
 int find_driver(unsigned int team, unsigned int seat);
 
-int FUN_004f9db0(int param_1)
+int next_seat_with_car(int seat)
 {
-    struct {
-        int loop;
-        int candidate;
-        int result;
-    } frame;
+    int candidate_4;
+    int result_2;
+    int this_loop;
 
-    frame.loop = 0;
-    for (frame.loop = 1; frame.loop < 4; frame.loop++) {
-        frame.candidate = frame.loop + param_1;
-        if (2 < frame.candidate) {
-            frame.candidate = frame.candidate - 3;
+    this_loop = 0;
+    for (this_loop = 1; this_loop < 4; this_loop++) {
+        candidate_4 = this_loop + seat;
+        if (2 < candidate_4) {
+            candidate_4 = candidate_4 - 3;
         }
-        frame.result = find_driver((int)player_team, frame.candidate);
-        if (frame.result == 0) goto loop_end;
-        if ((((char)drivers[frame.result - 1].absence_races == 0) &&
-            (chassis[player_team][frame.candidate].season_built >= 0)) &&
-            (chassis[player_team][frame.candidate].engine_fitted != 0)) {
-            cars[DAT_0058a600 * 3 + frame.candidate].status = 1;
-            cars[DAT_0058a600 * 3 + frame.candidate].state = 8;
-            return frame.candidate;
+        result_2 = find_driver((int)player_team, candidate_4);
+        if (result_2 == 0) goto loop_end;
+        if ((((char)drivers[result_2 - 1].absence_races == 0) &&
+            (chassis[player_team][candidate_4].season_built >= 0)) &&
+            (chassis[player_team][candidate_4].engine_fitted != 0)) {
+            cars[DAT_0058a600 * 3 + candidate_4].status = 1;
+            cars[DAT_0058a600 * 3 + candidate_4].state = 8;
+            return candidate_4;
         }
     loop_end:
         ;

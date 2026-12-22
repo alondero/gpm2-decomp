@@ -3,7 +3,7 @@
 
 extern unsigned char DAT_00542310[];
 extern int DAT_0057b294;
-extern int DAT_0057b2ca;
+extern int link_app;
 extern int network_mode;
 extern int DAT_0071b974;
 extern char DAT_0071b988;
@@ -19,7 +19,7 @@ void FUN_00509970(void)
     int ff;
     int rr;
 
-    oo = *(int *)(DAT_0057b2ca + 0x866);
+    oo = *(int *)(link_app + 0x866);
     if (DAT_0071b988 != 0 || oo == 0) {
         return;
     }

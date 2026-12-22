@@ -1,33 +1,32 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047e7f0.
 
-extern unsigned char DAT_006b2e40;
+#include "sponsor.h"
+
 extern unsigned int DAT_006b742c;
-extern unsigned int DAT_006b7430;
+extern unsigned int sponsor_order;
 
-void FUN_0047e7f0(void)
+void sort_sponsors(void)
 {
-    struct {
-        int i;
-        int j;
-        int k;
-        unsigned int uVar1;
-        int local_8;
-    } s;
+    int local_8;
+    int i;
+    unsigned int local_1;
+    int j;
+    int k;
 
-    s.local_8 = 0x19;
-    for (s.k = 0; s.k < 0x1a; s.k = s.k + 1) {
-        (&DAT_006b7430)[s.k] = s.k;
+    local_8 = 0x19;
+    for (i = 0; i < 0x1a; i = i + 1) {
+        (&sponsor_order)[i] = i;
     }
-    for (s.j = 4; s.j >= 0; s.j = s.j - 1) {
-        for (s.k = 0x19; s.k >= 0; s.k = s.k - 1) {
-            if (*(short *)(&DAT_006b2e40 + (&DAT_006b7430)[s.k] * 0x1a) == s.j) {
-                s.uVar1 = (&DAT_006b7430)[s.k];
-                for (s.i = s.k + 1; s.local_8 >= (s.i + 0); s.i = s.i + 1) {
-                    (&DAT_006b742c)[s.i] = (&DAT_006b7430)[s.i];
+    for (j = 4; j >= 0; j = j - 1) {
+        for (i = 0x19; i >= 0; i = i - 1) {
+            if (sponsors[(&sponsor_order)[i]].wealth == j) {
+                local_1 = (&sponsor_order)[i];
+                for (k = i + 1; local_8 >= k; k = k + 1) {
+                    (&DAT_006b742c)[k] = (&sponsor_order)[k];
                 }
-                (&DAT_006b7430)[s.local_8] = s.uVar1;
-                s.local_8 = s.local_8 - 1;
+                (&sponsor_order)[local_8] = local_1;
+                local_8 = local_8 - 1;
             }
         }
     }

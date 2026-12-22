@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-unsigned int FUN_00429720(int driver)
+unsigned int driver_can_be_approached(int driver)
 {
     if (0xe <= drivers[driver].team) {
         return 1;

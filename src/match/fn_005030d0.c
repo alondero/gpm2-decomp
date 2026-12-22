@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005030d0.
 
-extern char DAT_0054e6c0[];
+extern char link_choice[];
 extern int DAT_0054e6c4;
 extern int link_window;
 extern int DAT_0057b2ce;
@@ -14,7 +14,7 @@ struct block_314 { char bytes[314]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int FUN_004fce80();
-extern int FUN_005050f0();
+extern int create_chat_window();
 extern int FUN_00506790();
 extern int FUN_005072c0();
 extern int FUN_00507f70();
@@ -44,7 +44,7 @@ int FUN_005030d0(int param_1)
     } _f;
 #pragma pack(pop)
 
-    *(struct block_314 *)&_f.local_164 = *(struct block_314 *)DAT_0054e6c0;
+    *(struct block_314 *)&_f.local_164 = *(struct block_314 *)link_choice;
     _f.local_24 = 1;
     _f.local_22 = 0;
     _f.text_2 = DAT_0071b824;
@@ -80,10 +80,10 @@ int FUN_005030d0(int param_1)
         if (page_choice_1 != 0x63 && FUN_00506790((int)&_f.local_24) == -1) {
             return 0;
         }
-        *(int *)DAT_0054e6c0 = _f.local_164;
+        *(int *)link_choice = _f.local_164;
         FUN_005072c0();
         FUN_004fce80();
-        FUN_005050f0();
+        create_chat_window();
     }
     return 1;
 }

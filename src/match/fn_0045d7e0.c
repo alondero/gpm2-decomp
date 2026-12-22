@@ -53,7 +53,7 @@ extern int show_car_setup_page();
 extern int FUN_0046f080();
 extern int book_payment();
 extern int FUN_004e2bd0();
-extern int FUN_004e2c10();
+extern int wing_reference_angle();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall _lclose(int);
 __declspec(dllimport) int __stdcall _lcreat(int, int);
@@ -112,7 +112,7 @@ void wind_tunnel_page_action(void)
             _f.local_c = current_track.wing_angle;
             current_track.wing_angle = 1;
             _f.local_4 = FUN_004e2bd0();
-            _f.local_10 = FUN_004e2c10();
+            _f.local_10 = wing_reference_angle();
             _f.front_wing = chassis[player_team][page_choice_2].front_wing;
             _f.rear_wing = chassis[player_team][page_choice_2].rear_wing;
             chassis[player_team][page_choice_2].front_wing = 0;

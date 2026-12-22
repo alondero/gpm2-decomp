@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050ab50.
 
-extern int DAT_0055dc0c;
+extern int input_is_held;
 
 int FUN_0050ab50()
 {
-    return DAT_0055dc0c == 0 ? 1 : 0;
+    return input_is_held == 0 ? 1 : 0;
 }

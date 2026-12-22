@@ -26,51 +26,49 @@ unsigned int fitted_part(int team, int seat, unsigned int component, unsigned ch
 
 void show_pick_internal_part_panel(int param_1)
 {
-    struct {
-        int cccc;
-        int label;
-        int label_2;
-        int title;
-        int row;
-        int keys[16];
-    } frame;
+    int row_2;
+    int this_keys[16];
+    int this_label;
+    int cccc_2;
+    int the_label;
+    int the_title;
 
-    frame.row = 0;
-    frame.keys[0] = 0x31;
-    frame.keys[1] = 0x32;
-    frame.keys[2] = 0x33;
-    frame.keys[3] = 0x34;
-    frame.keys[4] = 0x35;
-    frame.keys[5] = 0x36;
-    frame.keys[6] = 0x37;
-    frame.keys[7] = 0x38;
-    frame.keys[8] = 0x71;
-    frame.keys[9] = 0x77;
-    frame.keys[10] = 0x65;
-    frame.keys[0xb] = 0x72;
-    frame.keys[0xc] = 0x74;
-    frame.keys[0xd] = 0x79;
-    frame.keys[0xe] = 0x75;
-    frame.keys[0xf] = 0x69;
+    row_2 = 0;
+    this_keys[0] = 0x31;
+    this_keys[1] = 0x32;
+    this_keys[2] = 0x33;
+    this_keys[3] = 0x34;
+    this_keys[4] = 0x35;
+    this_keys[5] = 0x36;
+    this_keys[6] = 0x37;
+    this_keys[7] = 0x38;
+    this_keys[8] = 0x71;
+    this_keys[9] = 0x77;
+    this_keys[10] = 0x65;
+    this_keys[0xb] = 0x72;
+    this_keys[0xc] = 0x74;
+    this_keys[0xd] = 0x79;
+    this_keys[0xe] = 0x75;
+    this_keys[0xf] = 0x69;
     page_choice_3 = param_1;
     LoadStringA(app_instance, 0x1a0e, &text_buffer, 0xff);
-    frame.title = (int)&text_buffer;
-    open_panel(frame.title, 0x140, 0x180, 0, draw_pick_internal_part_panel, pick_internal_part_panel_action);
+    the_title = (int)&text_buffer;
+    open_panel(the_title, 0x140, 0x180, 0, draw_pick_internal_part_panel, pick_internal_part_panel_action);
     panel_y = panel_y - 8;
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-    frame.label_2 = (int)&text_buffer;
-    add_panel_control(0, frame.label_2, 0, 0x156, 2, 0x6f, 1, 0, 0x100);
+    the_label = (int)&text_buffer;
+    add_panel_control(0, the_label, 0, 0x156, 2, 0x6f, 1, 0, 0x100);
     LoadStringA(app_instance, 0x12f1, &text_buffer, 0xff);
-    frame.label = (int)&text_buffer;
-    add_panel_control(0, frame.label, 0, 0x156, 2, 99, 1, 0, 0x1000);
+    this_label = (int)&text_buffer;
+    add_panel_control(0, this_label, 0, 0x156, 2, 99, 1, 0, 0x1000);
     LoadStringA(app_instance, 0x1a0f, &text_buffer, 0xff);
-    frame.cccc = (int)&text_buffer;
-    add_panel_control(0, frame.cccc, 0, 0x156, 2, 0x73, 1, 0, 0x2000);
-    for (; frame.row < 0x10; frame.row = frame.row + 1) {
-        if (teams[player_team].part_owned[page_choice_3][frame.row] != 16) {
-            add_panel_hotspot(teams[player_team].part_owned[page_choice_3][frame.row], 0x12,
-                frame.row * 0x12 + 0x32, panel_width - 0x24, 0x12);
-            panel_controls[panel_control_count - 1].key = frame.keys[frame.row];
+    cccc_2 = (int)&text_buffer;
+    add_panel_control(0, cccc_2, 0, 0x156, 2, 0x73, 1, 0, 0x2000);
+    for (; row_2 < 0x10; row_2 = row_2 + 1) {
+        if (teams[player_team].part_owned[page_choice_3][row_2] != 16) {
+            add_panel_hotspot(teams[player_team].part_owned[page_choice_3][row_2], 0x12,
+                row_2 * 0x12 + 0x32, panel_width - 0x24, 0x12);
+            panel_controls[panel_control_count - 1].key = this_keys[row_2];
         }
     }
     DAT_0068040c = fitted_part(page_choice_1, page_choice_2, page_choice_3, 0, 2);

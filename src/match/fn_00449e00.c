@@ -3,14 +3,14 @@
 
 extern char DAT_0069c8c4;
 extern char DAT_0069c8cc;
-int FUN_0040fba0();
+int clear_screen();
 int save_screen();
 int FUN_00449e50();
 int show_area();
 
 void FUN_00449e00()
 {
-    FUN_0040fba0(0xa);
+    clear_screen(0xa);
     save_screen();
     show_area(0, 0, 0x280, 0x1cc);
     DAT_0069c8c4 = 0;

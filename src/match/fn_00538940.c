@@ -5,7 +5,7 @@ extern int DAT_005487dc;
 int FUN_005380d0(int);
 void FUN_00538a00();
 
-int FUN_00538940()
+int close_direct_play_session()
 {
     int pp;
 

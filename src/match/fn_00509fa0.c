@@ -13,50 +13,46 @@ extern int malloc();
 
 int FUN_00509fa0(int name, int text)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_10;
-        int buffer;
-        int local_8;
-        int size;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int size_9;
+    int the_buffer;
+    int local_10;
 
-    _f.size = 0xff00;
-    _f.local_10 = _open(name, 0x8000);
-    if (_f.local_10 == -1) {
+    size_9 = 0xff00;
+    local_10 = _open(name, 0x8000);
+    if (local_10 == -1) {
         return *(int *)(_errno());
     }
-    _f.local_8 = _open(text, 0x8502, 0x180);
+    local_8 = _open(text, 0x8502, 0x180);
     if (*(int *)(_errno()) == 0x11) {
-        _f.local_8 = _open(text, 0x8302, 0x180);
+        local_8 = _open(text, 0x8302, 0x180);
     }
-    if (_f.local_8 == -1) {
+    if (local_8 == -1) {
         return *(int *)(_errno());
     }
-    if ((unsigned int)_filelength(_f.local_10) < _f.size) {
-        _f.size = _filelength(_f.local_10);
+    if ((unsigned int)_filelength(local_10) < size_9) {
+        size_9 = _filelength(local_10);
     }
-    _f.buffer = malloc(_f.size);
-    if (_f.buffer == 0) {
-        _f.size = 0x2ee0;
-        _f.buffer = malloc(_f.size);
-        if (_f.buffer == 0) {
+    the_buffer = malloc(size_9);
+    if (the_buffer == 0) {
+        size_9 = 0x2ee0;
+        the_buffer = malloc(size_9);
+        if (the_buffer == 0) {
             return 0xc;
         }
     }
-    while (_eof(_f.local_10) == 0) {
-        _f.size = _read(_f.local_10, _f.buffer, _f.size);
-        if (_f.size == -1) {
+    while (_eof(local_10) == 0) {
+        size_9 = _read(local_10, the_buffer, size_9);
+        if (size_9 == -1) {
             return *(int *)(_errno());
         }
-        _f.size = _write(_f.local_8, _f.buffer, _f.size);
-        if (_f.size == -1) {
+        size_9 = _write(local_8, the_buffer, size_9);
+        if (size_9 == -1) {
             return *(int *)(_errno());
         }
     }
-    _close(_f.local_10);
-    _close(_f.local_8);
-    free(_f.buffer);
+    _close(local_10);
+    _close(local_8);
+    free(the_buffer);
     return 0;
 }

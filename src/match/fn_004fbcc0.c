@@ -20,11 +20,11 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 extern int unused_7;
-extern int DAT_0058a5f8;
+extern int testing_car;
 extern int DAT_0058a5fc;
 extern short DAT_00651596;
 extern short race_view_on;
-extern short DAT_0067d82c;
+extern short cars_on_track;
 extern char page_text;
 extern char text_buffer;
 extern short player_team;
@@ -46,121 +46,119 @@ int FUN_00489dd0(unsigned int seat, int team);
 int store_window(int window, unsigned int handle);
 HCURSOR set_cursor(LPCSTR cursor_id);
 int FUN_0050c940(int car, short param_2);
-unsigned int FUN_005115b0(unsigned int team, unsigned int seat, int component);
+unsigned int part_can_fail(unsigned int team, unsigned int seat, int component);
 int FUN_005235a0(void);
 int atoi();
 int sprintf();
 
 void FUN_004fbcc0(void)
 {
-    struct {
-        char *repair_caption;
-        char *repair_body;
-        char *none_caption;
-        char *none_body;
-        char *low_body;
-        char *low_caption;
-        char *high_body;
-        char *high_caption;
-        int car;
-        int i;
-        int best_index;
-        int durability;
-        int best;
-        char text[200];
-    } f;
+    char *none_caption_2;
+    char *low_body_7;
+    int best_index_8;
+    char *this_high_caption;
+    char *the_low_caption;
+    char *the_none_body;
+    char *the_repair_caption;
+    int other_car;
+    int this_durability;
+    char *repair_body_6;
+    int the_best;
+    char *high_body_7;
+    int e;
+    char this_text[200];
 
-    f.car = (int)player_team;
-    f.best = 0x65;
-    f.durability = atoi(&page_text + 0x1c2);
-    for (f.i = 0; f.i < 0x13; f.i = f.i + 1) {
-        if (FUN_005115b0((int)player_team, DAT_0058a5fc, f.i) != 0) {
-            if (chassis[player_team][DAT_0058a5fc].condition[f.i] < f.best) {
-                f.best_index = f.i;
-                f.best = chassis[player_team][DAT_0058a5fc].condition[f.i];
+    other_car = (int)player_team;
+    the_best = 0x65;
+    this_durability = atoi(&page_text + 0x1c2);
+    for (e = 0; e < 0x13; e = e + 1) {
+        if (part_can_fail((int)player_team, DAT_0058a5fc, e) != 0) {
+            if (chassis[player_team][DAT_0058a5fc].condition[e] < the_best) {
+                best_index_8 = e;
+                the_best = chassis[player_team][DAT_0058a5fc].condition[e];
             }
         }
     }
-    if (f.durability > 100) {
+    if (this_durability > 100) {
         LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
-        f.high_caption = &title_buffer;
+        this_high_caption = &title_buffer;
         LoadStringA(app_instance, 0x2734, &text_buffer, 0xff);
-        f.high_body = &text_buffer;
-        show_message(main_window, f.high_body, f.high_caption, 0);
-        f.durability = 100;
+        high_body_7 = &text_buffer;
+        show_message(main_window, high_body_7, this_high_caption, 0);
+        this_durability = 100;
     }
     else {
-        if (f.durability < 3) {
+        if (this_durability < 3) {
             LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
-            f.low_caption = &title_buffer;
+            the_low_caption = &title_buffer;
             LoadStringA(app_instance, 0x2746, &text_buffer, 0xff);
-            f.low_body = &text_buffer;
-            show_message(main_window, f.low_body, f.low_caption, 0);
-            f.durability = 3;
+            low_body_7 = &text_buffer;
+            show_message(main_window, low_body_7, the_low_caption, 0);
+            this_durability = 3;
         }
         else {
-            if (f.best == 0) {
+            if (the_best == 0) {
                 LoadStringA(app_instance, 0x2736, &text_buffer, 0xff);
-                f.none_body = &text_buffer;
-                sprintf(f.text, f.none_body, (&component_names)[f.best_index]);
+                the_none_body = &text_buffer;
+                sprintf(this_text, the_none_body, (&component_names)[best_index_8]);
                 LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
-                f.none_caption = &title_buffer;
-                show_message(main_window, f.text, f.none_caption, 0);
+                none_caption_2 = &title_buffer;
+                show_message(main_window, this_text, none_caption_2, 0);
                 return;
             }
             else {
-                if (f.durability > (f.best + 0)) {
+                if (this_durability > the_best) {
                     LoadStringA(app_instance, 0x2735, &text_buffer, 0xff);
-                    f.repair_body = &text_buffer;
-                    sprintf(f.text, f.repair_body, (&component_names)[f.best_index], f.durability,
-                        f.best);
+                    repair_body_6 = &text_buffer;
+                    sprintf(this_text, repair_body_6, (&component_names)[best_index_8], this_durability,
+                        the_best);
                     LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
-                    f.repair_caption = &title_buffer;
-                    show_message(main_window, f.text, f.repair_caption, 0);
-                    f.durability = f.best;
+                    the_repair_caption = &title_buffer;
+                    show_message(main_window, this_text, the_repair_caption, 0);
+                    this_durability = the_best;
                 }
             }
         }
     }
-    sprintf(&page_text + 0x1c2, &DAT_0071b628, f.durability);
+    sprintf(&page_text + 0x1c2, &DAT_0071b628, this_durability);
     draw_control(9, 0);
     set_cursor(0x7f02);
-    for (f.i = 0; control_count > f.i; f.i = f.i + 1) {
-        page_controls[f.i].flags = page_controls[f.i].flags | 3;
+    for (e = 0; control_count > e; e = e + 1) {
+        page_controls[e].flags = page_controls[e].flags | 3;
     }
     FUN_0045c0a0(1);
-    if ((teams[f.car].chassis_test_laps < 300) &&
+    if ((teams[other_car].chassis_test_laps < 300) &&
         (chassis[player_team][DAT_0058a5fc].season_built ==
         teams[player_team].newest_chassis)) {
-        teams[f.car].chassis_test_laps =
-            (short)(teams[f.car].chassis_test_laps + f.durability);
+        teams[other_car].chassis_test_laps =
+            (short)(teams[other_car].chassis_test_laps + this_durability);
     }
-    if (teams[f.car].engine_test_laps < 100) {
-        teams[f.car].engine_test_laps =
-            (short)(teams[f.car].engine_test_laps + f.durability);
+    if (teams[other_car].engine_test_laps < 100) {
+        teams[other_car].engine_test_laps =
+            (short)(teams[other_car].engine_test_laps + this_durability);
     }
-    teams[f.car].test_laps = (unsigned char)f.durability;
-    book_payment(f.car, 0x15, f.durability * 2000);
-    for (f.i = 0; f.i < 0x27; f.i = f.i + 1) {
-        cars[f.i].status = 8;
+    teams[other_car].test_laps = (unsigned char)this_durability;
+    book_payment(other_car, 0x15, this_durability * 2000);
+    for (e = 0; e < 0x27; e = e + 1) {
+        cars[e].status = 8;
     }
     store_window(current_window, window_handle);
     race_view_on = 0;
-    cars[DAT_0058a5f8].tyre_set = 0;
-    cars[DAT_0058a5f8].lap = 0;
-    cars[DAT_0058a5f8].laps_since_pit = 0xffff;
-    cars[DAT_0058a5f8].pit_wish = 0;
-    cars[DAT_0058a5f8].status = 0;
-    cars[DAT_0058a5f8].braking = 1;
-    cars[DAT_0058a5f8].fuel_laps = 5;
-    cars[DAT_0058a5f8].pit_lap[0] = 3;
-    cars[DAT_0058a5f8].tyres[0].condition = 0x5a;
-    cars[DAT_0058a5f8].tyres[0].laps = 3;
+    cars[testing_car].tyre_set = 0;
+    cars[testing_car].lap = 0;
+    cars[testing_car].laps_since_pit = 0xffff;
+    cars[testing_car].pit_wish = 0;
+    cars[testing_car].status = 0;
+    cars[testing_car].braking = 1;
+    cars[testing_car].fuel_laps = 5;
+    cars[testing_car].pit_lap[0] = 3;
+    cars[testing_car].tyres[0].condition = 0x5a;
+    cars[testing_car].tyres[0].laps = 3;
     FUN_005235a0();
-    DAT_0067d82c = 0;
+    cars_on_track = 0;
     DAT_00651596 = 0;
     FUN_00489aa0(DAT_0058a5fc, (int)player_team);
     FUN_00489dd0(DAT_0058a5fc, (int)player_team);
-    FUN_0050c940(DAT_0058a5f8, 0x14);
+    FUN_0050c940(testing_car, 0x14);
     start_race_clock();
 }

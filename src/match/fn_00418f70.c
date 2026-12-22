@@ -7,7 +7,7 @@
 #undef sprintf
 
 extern unsigned int DAT_0069c920;
-extern unsigned int DAT_006b7414;
+extern unsigned int asking_price;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int panel_x;
@@ -25,6 +25,6 @@ void FUN_00418f70(void)
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
     format = &text_buffer;
-    sprintf(this_text, format, prefixed_money_text(&DAT_00715d64, DAT_006b7414), DAT_0069c920);
+    sprintf(this_text, format, prefixed_money_text(&DAT_00715d64, asking_price), DAT_0069c920);
     draw_text(this_text, panel_x + 0x19, 100, 0);
 }

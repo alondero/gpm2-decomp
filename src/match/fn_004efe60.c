@@ -5,9 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "supplier.h"
 #include "team.h"
 
-extern unsigned char DAT_006be76e;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
@@ -17,23 +17,21 @@ int sprintf();
 
 int FUN_004efe60(int team, int param_2)
 {
-    struct {
-        int address2;
-        int address1;
-        char text[200];
-        unsigned int cost;
-    } f;
+    int the_address1;
+    char this_text[200];
+    unsigned int the_cost;
+    int the_address2;
 
-    f.cost = *(short *)(&DAT_006be76e + param_2 * 0x24);
-    f.cost = f.cost * 1000000;
-    if (teams[team].cash >= f.cost) {
+    the_cost = parts_suppliers[param_2].quality;
+    the_cost = the_cost * 1000000;
+    if (teams[team].cash >= the_cost) {
         return 1;
     }
     LoadStringA(app_instance, 0x2708, &text_buffer, 0xff);
-    f.address1 = (int)&text_buffer;
-    sprintf(f.text, f.address1, money_text(f.cost));
+    the_address1 = (int)&text_buffer;
+    sprintf(this_text, the_address1, money_text(the_cost));
     LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
-    f.address2 = (int)&text_buffer;
-    show_message(main_window, f.text, f.address2, 0);
+    the_address2 = (int)&text_buffer;
+    show_message(main_window, this_text, the_address2, 0);
     return 0;
 }

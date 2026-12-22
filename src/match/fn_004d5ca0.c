@@ -8,44 +8,42 @@ __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
 void FUN_004d5ca0(int dialog, int index)
 {
-    struct frame {
-        int base;
-        int control;
-        char text[100];
-        int list;
-    } f;
+    int the_list;
+    char the_text[100];
+    int base_3;
+    int this_control;
 
-    f.base = scratch_buffer;
-    f.list = GetDlgItem(dialog, 0x3fe);
-    SendMessageA(f.list, 0x186, *(short *)(f.base + index * 0x94 + 0x14), 0);
+    base_3 = scratch_buffer;
+    the_list = GetDlgItem(dialog, 0x3fe);
+    SendMessageA(the_list, 0x186, *(short *)(base_3 + index * 0x94 + 0x14), 0);
 
-    f.control = GetDlgItem(dialog, 0x3e8);
-    SendMessageA(f.control, 0xc, 0, f.base + index * 0x94);
+    this_control = GetDlgItem(dialog, 0x3e8);
+    SendMessageA(this_control, 0xc, 0, base_3 + index * 0x94);
 
-    sprintf(f.text, "%d", *(short *)(f.base + index * 0x94 + 0x18));
-    f.control = GetDlgItem(dialog, 0x3f7);
-    SendMessageA(f.control, 0xc, 0, (int)f.text);
+    sprintf(the_text, "%d", *(short *)(base_3 + index * 0x94 + 0x18));
+    this_control = GetDlgItem(dialog, 0x3f7);
+    SendMessageA(this_control, 0xc, 0, (int)the_text);
 
-    sprintf(f.text, "%d", *(short *)(f.base + index * 0x94 + 0x1a));
-    f.control = GetDlgItem(dialog, 0x3f8);
-    SendMessageA(f.control, 0xc, 0, (int)f.text);
+    sprintf(the_text, "%d", *(short *)(base_3 + index * 0x94 + 0x1a));
+    this_control = GetDlgItem(dialog, 0x3f8);
+    SendMessageA(this_control, 0xc, 0, (int)the_text);
 
-    sprintf(f.text, "%d", *(short *)(f.base + index * 0x94 + 0x1c));
-    f.control = GetDlgItem(dialog, 0x3f9);
-    SendMessageA(f.control, 0xc, 0, (int)f.text);
+    sprintf(the_text, "%d", *(short *)(base_3 + index * 0x94 + 0x1c));
+    this_control = GetDlgItem(dialog, 0x3f9);
+    SendMessageA(this_control, 0xc, 0, (int)the_text);
 
-    f.control = GetDlgItem(dialog, 0x3f3);
-    SendMessageA(f.control, 0xc, 0, f.base + index * 0x94 + 0x1e);
+    this_control = GetDlgItem(dialog, 0x3f3);
+    SendMessageA(this_control, 0xc, 0, base_3 + index * 0x94 + 0x1e);
 
-    f.control = GetDlgItem(dialog, 0x3f4);
-    SendMessageA(f.control, 0xc, 0, f.base + index * 0x94 + 0x32);
+    this_control = GetDlgItem(dialog, 0x3f4);
+    SendMessageA(this_control, 0xc, 0, base_3 + index * 0x94 + 0x32);
 
-    f.control = GetDlgItem(dialog, 0x3f5);
-    SendMessageA(f.control, 0xc, 0, f.base + index * 0x94 + 0x46);
+    this_control = GetDlgItem(dialog, 0x3f5);
+    SendMessageA(this_control, 0xc, 0, base_3 + index * 0x94 + 0x46);
 
-    f.control = GetDlgItem(dialog, 0x3f6);
-    SendMessageA(f.control, 0xc, 0, (int)f.text);
+    this_control = GetDlgItem(dialog, 0x3f6);
+    SendMessageA(this_control, 0xc, 0, (int)the_text);
 
-    f.control = GetDlgItem(dialog, 0x3ff);
-    SendMessageA(f.control, 0xc, 0, (int)f.text);
+    this_control = GetDlgItem(dialog, 0x3ff);
+    SendMessageA(this_control, 0xc, 0, (int)the_text);
 }

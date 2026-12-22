@@ -11,9 +11,9 @@
 #undef rand
 #undef sprintf
 #undef strcpy
+#include "news.h"
 #include "engine.h"
 
-extern char latest_news;
 extern short race_index;
 extern unsigned char season_number;
 extern char manufacturer_names;
@@ -21,7 +21,7 @@ extern char text_buffer;
 extern int app_instance;
 extern char s_img63_pcx_007198c0[];
 char * trim_name(char *name, char *trimmed);
-char FUN_004e77e0(int param_1, void *buffer);
+char add_story(int list, void *story);
 int memset();
 int rand();
 int sprintf();
@@ -61,7 +61,7 @@ void FUN_004bf630(void)
                 LoadStringA(app_instance, 0x25f7, &text_buffer, 0xff);
                 f.slot = &text_buffer;
                 sprintf(f.text, f.slot, f.trimmed);
-                FUN_004e77e0(&latest_news, f.text);
+                add_story(latest_news.stories, f.text);
             }
         }
         f.buffer[engines[f.engine].manufacturer] = 1;

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d410.
 
+#include "network.h"
 #include "team.h"
 
 extern int unused_0;
@@ -8,7 +9,7 @@ extern int unused_1;
 extern int unused_2;
 extern unsigned char DAT_0054ccb0;
 extern int network_players;
-extern unsigned char link_players;
+extern unsigned char DAT_00589f00;
 extern unsigned char DAT_00589f1c;
 extern unsigned char DAT_00589f20;
 extern unsigned char DAT_00589f21;
@@ -22,11 +23,11 @@ int FUN_0043c3a0(void);
 int FUN_00444910(void);
 int FUN_0044c070(void);
 int no_action(void);
-char FUN_005397a0(int target, unsigned int data, unsigned int size);
+char send_link_packet(int target, unsigned int data, unsigned int size);
 int memcpy();
 int strcpy();
 
-void FUN_0044d410(unsigned char param_1)
+void start_link_game(unsigned char param_1)
 {
     struct frame {
         unsigned int network[50];
@@ -46,18 +47,18 @@ void FUN_0044d410(unsigned char param_1)
         teams[f.counter].control = 0;
     }
     for (f.machine = 0; (network_players + 0) > f.machine; f.machine = f.machine + 1) {
-        f.index = (unsigned int)(unsigned char)(&DAT_00589f21)[f.machine * 0x22];
-        teams[f.index].difficulty = (&DAT_00589f20)[f.machine * 0x22];
+        f.index = (unsigned int)link_players[f.machine].team;
+        teams[f.index].difficulty = link_players[f.machine].difficulty;
         teams[f.index].control = 1;
         f.length = 200;
         f.result = (*(int (__stdcall **)(int, int, unsigned int *, unsigned int *))(*(int *)network_game + 0x54))
-            (network_game, *(unsigned int *)((int)&DAT_00589f1c + f.machine * 0x22),
+            (network_game, link_players[f.machine].connection,
             f.network, &f.length);
-        strcpy(&DAT_0054ccb0 + f.machine * 0x46, (char *)f.network[2]);
+        strcpy(link_machines[f.machine].name, (char *)f.network[2]);
         FUN_00444910();
     }
     for (f.machine = 0; (network_players + 0) > f.machine; f.machine = f.machine + 1) {
-        strcpy(&link_players + f.machine * 0x22 + 4,
+        strcpy(link_players[f.machine].name,
             &team_names + (unsigned int)teams[f.machine].name * 0x14);
     }
     teams[13].control = 2;
@@ -68,7 +69,7 @@ void FUN_0044d410(unsigned char param_1)
     f.ac = 8;
     f.ab = (unsigned char)network_players;
     f.aa = param_1;
-    memcpy(f.buffer, &link_players, 0x88);
-    FUN_005397a0(0xfb, &f.ac, 0x8b);
+    memcpy(f.buffer, &link_players[0], 0x88);
+    send_link_packet(0xfb, &f.ac, 0x8b);
     FUN_0044c070();
 }

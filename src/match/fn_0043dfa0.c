@@ -30,36 +30,34 @@ int sprintf();
 
 void show_winning_points_panel(void)
 {
-    struct {
-        int address;
-        int i;
-        int *local_14;
-        char text[12];
-    } f;
+    int i;
+    int *local_1;
+    char the_text[12];
+    int this_address;
 
-    f.local_14 = scratch_buffer;
+    local_1 = scratch_buffer;
     LoadStringA(app_instance, 0x1194, &text_buffer, 0xff);
-    f.address = (int)&text_buffer;
-    open_panel(f.address, 0x158, 0x184, 0, draw_winning_points_panel, winning_points_panel_action);
+    this_address = (int)&text_buffer;
+    open_panel(this_address, 0x158, 0x184, 0, draw_winning_points_panel, winning_points_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);
-    for (f.i = 0; f.i < 0x16; f.i = f.i + 1) {
-        *f.local_14 = (int)*(short *)(&points_for_place + f.i * 2);
-        f.local_14 = f.local_14 + 1;
+    for (i = 0; i < 0x16; i = i + 1) {
+        *local_1 = (int)*(short *)(&points_for_place + i * 2);
+        local_1 = local_1 + 1;
     }
-    for (f.i = 0; f.i < 10; f.i = f.i + 1) {
-        sprintf(f.text, &DAT_007170b0, (int)*(short *)(&points_for_place + f.i * 2));
-        add_panel_text_field(0x46, f.i * 0x12 + 0x36, 0x69, f.i * 0x12 + 0x46, 0, 2, f.text, 0);
+    for (i = 0; i < 10; i = i + 1) {
+        sprintf(the_text, &DAT_007170b0, (int)*(short *)(&points_for_place + i * 2));
+        add_panel_text_field(0x46, i * 0x12 + 0x36, 0x69, i * 0x12 + 0x46, 0, 2, the_text, 0);
     }
-    for (f.i = 0; f.i < 10; f.i = f.i + 1) {
-        sprintf(f.text, &DAT_007170b4, (int)*(short *)(&DAT_006b37e4 + f.i * 2));
-        add_panel_text_field(0xe6, f.i * 0x12 + 0x36, 0x109, f.i * 0x12 + 0x46, 0, 2, f.text, 0);
+    for (i = 0; i < 10; i = i + 1) {
+        sprintf(the_text, &DAT_007170b4, (int)*(short *)(&DAT_006b37e4 + i * 2));
+        add_panel_text_field(0xe6, i * 0x12 + 0x36, 0x109, i * 0x12 + 0x46, 0, 2, the_text, 0);
     }
-    sprintf(f.text, &DAT_007170b8, (int)DAT_006b37f8);
-    add_panel_text_field(0x46, 0x129, 0x6e, 0x139, 0, 2, f.text, 0);
-    sprintf(f.text, &DAT_007170bc, (int)points_for_pole);
-    add_panel_text_field(0x46, 0x14c, 0x6e, 0x15c, 0, 2, f.text, 0);
+    sprintf(the_text, &DAT_007170b8, (int)DAT_006b37f8);
+    add_panel_text_field(0x46, 0x129, 0x6e, 0x139, 0, 2, the_text, 0);
+    sprintf(the_text, &DAT_007170bc, (int)points_for_pole);
+    add_panel_text_field(0x46, 0x14c, 0x6e, 0x15c, 0, 2, the_text, 0);
     show_panel(0);
 }

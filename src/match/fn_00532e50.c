@@ -32,10 +32,10 @@ extern char ui_mode;
 extern int main_window;
 extern int start_page_timer();
 extern int show_page();
-extern int FUN_00453a20();
-extern int FUN_00453b20();
+extern int load_external_part_pictures();
+extern int load_internal_part_pictures();
 extern int part_name();
-extern int FUN_0045bae0();
+extern int fit_part();
 extern int FUN_0045c0a0();
 extern int FUN_0046aad0();
 extern int FUN_0046d0f0();
@@ -53,64 +53,60 @@ extern int FUN_0050a390();
 extern int FUN_00513300();
 extern int FUN_0052e2d0();
 extern int FUN_0052e550();
-extern int FUN_0052e690();
+extern int report_incident();
 extern int FUN_00533bf0();
 
 void FUN_00532e50(int buffer)
 {
-#pragma pack(push, 1)
-    struct {
-        int part;
-        int buffer;
-        int seat;
-        int team;
-        int other_seat;
-        int other_team;
-        int seat_3;
-        int car;
-        int component;
-        int local_10;
-        int local_c;
-        char other_part[4];
-        int other_car;
-    } _f;
-#pragma pack(pop)
+    int this_other_team;
+    char other_part_l[4];
+    int seat_4;
+    int team_3;
+    int seat_6;
+    int other_seat_5;
+    int local_9;
+    int car_4;
+    int the_component;
+    int local_14;
+    int this_buffer;
+    int this_part;
+    int other_car_6;
 
-    _f.car = *(int *)(buffer);
+    car_4 = *(int *)(buffer);
     buffer += 4;
-    _f.local_10 = *(int *)(buffer);
+    local_14 = *(int *)(buffer);
     buffer += 4;
-    if (_f.car < 0) {
+    if (car_4 < 0) {
     }
     else {
-        switch (_f.local_10) {
+        switch (local_14) {
         case 2:
-            cars[_f.car].fuel_mix = *(int *)(buffer);
+            cars[car_4].fuel_mix = *(int *)(buffer);
             buffer += 4;
             return;
         case 3:
-            cars[_f.car].tyre_use = *(int *)(buffer);
+            cars[car_4].tyre_use = *(int *)(buffer);
             buffer += 4;
             return;
         case 1:
-            cars[_f.car].field_06e = *(int *)(buffer);
+            cars[car_4].field_06e = *(int *)(buffer);
             buffer += 4;
             return;
         case 0x69:
-            cars[_f.car].fuel_laps = *(char *)(buffer);
+            cars[car_4].fuel_laps = *(char *)(buffer);
             buffer += 4;
-            cars[_f.car].lap = *(char *)(buffer);
+            cars[car_4].lap = *(char *)(buffer);
             buffer += 4;
-            cars[_f.car].tyres[cars[_f.car].tyre_set].condition = *(char *)(buffer);
+            cars[car_4].tyres[cars[car_4].tyre_set].condition = *(char *)(buffer);
             buffer += 4;
             update_race_panel(0x1c, 1);
             return;
         case 0x70:
-            cars[_f.car].state = *(int *)(buffer);
+            cars[car_4].state = *(int *)(buffer);
             buffer += 4;
-            cars[_f.car].status = *(char *)(buffer);
+            cars[car_4].status = *(char *)(buffer);
             buffer += 4;
-            if ((focus_car + 0) == _f.car) {
+            if (focus_car == car_4) {
                 update_race_panel(0xffff, 1);
                 draw_race_buttons(0, 1);
             }
@@ -124,13 +120,13 @@ void FUN_00532e50(int buffer)
             }
             return;
         case 4:
-            cars[_f.car].orders = *(char *)(buffer);
+            cars[car_4].orders = *(char *)(buffer);
             buffer += 4;
-            cars[_f.car].field_06e = *(int *)(buffer);
+            cars[car_4].field_06e = *(int *)(buffer);
             buffer += 4;
-            cars[_f.car].fuel_mix = *(int *)(buffer);
+            cars[car_4].fuel_mix = *(int *)(buffer);
             buffer += 4;
-            cars[_f.car].tyre_use = *(int *)(buffer);
+            cars[car_4].tyre_use = *(int *)(buffer);
             buffer += 4;
             return;
         case 0x68:
@@ -148,13 +144,13 @@ void FUN_00532e50(int buffer)
             update_race_panel(1, 1);
             return;
         case 5:
-            cars[_f.car].pit_request = *(int *)(buffer);
+            cars[car_4].pit_request = *(int *)(buffer);
             return;
         case 8:
             if (two_cars_view_on != 0) {
             }
             else {
-                cars[_f.car].position = *(int *)(buffer);
+                cars[car_4].position = *(int *)(buffer);
                 update_race_panel(0x40, 1);
             }
             return;
@@ -173,31 +169,31 @@ void FUN_00532e50(int buffer)
             update_race_panel(0x200, 1);
             return;
         case 0xca:
-            _f.other_team = _f.car / 3;
-            _f.seat_3 = _f.car % 3;
-            chassis[_f.other_team][_f.seat_3].driver_aids = *(int *)(buffer);
-            if (((&page_choice_1)[0] + 0) == _f.other_team && ((&page_choice_2)[0] + 0) == _f.seat_3 && page_draw == (int)draw_driver_aids_page) {
+            this_other_team = car_4 / 3;
+            seat_4 = car_4 % 3;
+            chassis[this_other_team][seat_4].driver_aids = *(int *)(buffer);
+            if ((page_choice_1 + 0) == this_other_team && (page_choice_2 + 0) == seat_4 && page_draw == (int)draw_driver_aids_page) {
                 show_page(0);
             }
             return;
         case 0xc9:
-            _f.team = _f.car / 3;
-            _f.other_seat = _f.car % 3;
-            _f.component = *(int *)(buffer);
+            team_3 = car_4 / 3;
+            other_seat_5 = car_4 % 3;
+            the_component = *(int *)(buffer);
             buffer += 4;
-            _f.local_c = *(int *)(buffer);
+            local_9 = *(int *)(buffer);
             buffer += 4;
-            part_name(_f.team, _f.other_seat, _f.component, 0, (int)_f.other_part);
-            if (FUN_0045bae0(_f.team, _f.other_seat, _f.component, _f.local_c, 0) != 0 && ui_mode == 0xb) {
-                if (_f.component <= 7 || _f.component == 0xa) {
-                    if (_f.team == page_choice_1 && _f.other_seat == page_choice_2 && page_draw == (int)draw_internals_page) {
-                        FUN_00453b20();
+            part_name(team_3, other_seat_5, the_component, 0, (int)other_part_l);
+            if (fit_part(team_3, other_seat_5, the_component, local_9, 0) != 0 && ui_mode == 0xb) {
+                if (the_component <= 7 || the_component == 0xa) {
+                    if (team_3 == page_choice_1 && other_seat_5 == page_choice_2 && page_draw == (int)draw_internals_page) {
+                        load_internal_part_pictures();
                         show_page(0);
                     }
                 }
                 else {
-                    if (_f.component >= 0xb && _f.team == page_choice_1 && _f.other_seat == page_choice_2 && page_draw == (int)draw_externals_page) {
-                        FUN_00453a20();
+                    if (the_component >= 0xb && team_3 == page_choice_1 && other_seat_5 == page_choice_2 && page_draw == (int)draw_externals_page) {
+                        load_external_part_pictures();
                         show_page(0);
                     }
                 }
@@ -207,12 +203,12 @@ void FUN_00532e50(int buffer)
             ;
             return;
         case 6:
-            _f.component = *(int *)(buffer);
+            the_component = *(int *)(buffer);
             buffer += 4;
-            _f.local_c = *(int *)(buffer);
+            local_9 = *(int *)(buffer);
             buffer += 4;
-            part_name(cars[_f.car].team, cars[_f.car].seat, _f.component, 0, (int)_f.other_part);
-            if (FUN_0045bae0(cars[_f.car].team, cars[_f.car].seat, _f.component, _f.local_c, 0) != 0) {
+            part_name(cars[car_4].team, cars[car_4].seat, the_component, 0, (int)other_part_l);
+            if (fit_part(cars[car_4].team, cars[car_4].seat, the_component, local_9, 0) != 0) {
                 goto LAB_0053349a;
             }
         LAB_0053349a:
@@ -225,109 +221,109 @@ void FUN_00532e50(int buffer)
             buffer += 4;
             session_type = *(char *)(buffer);
             buffer += 4;
-            if (_f.local_10 == 0x72 && page_choice_1 == 0) {
+            if (local_14 == 0x72 && page_choice_1 == 0) {
                 FUN_004a4af0(1);
             }
             return;
         case 7:
-            _f.buffer = buffer;
-            _f.local_c = *(int *)(_f.buffer);
-            _f.buffer += 4;
-            _f.seat = *(int *)(_f.buffer);
-            _f.buffer += 4;
-            _f.part = (int)(chassis[_f.local_c][_f.seat].part);
-            FUN_0046d0f0(_f.buffer);
-            if (page_draw == (int)draw_car_setup_page && _f.local_c == page_choice_1 && _f.seat == page_choice_2) {
+            this_buffer = buffer;
+            local_9 = *(int *)(this_buffer);
+            this_buffer += 4;
+            seat_6 = *(int *)(this_buffer);
+            this_buffer += 4;
+            this_part = (int)(chassis[local_9][seat_6].part);
+            FUN_0046d0f0(this_buffer);
+            if (page_draw == (int)draw_car_setup_page && local_9 == page_choice_1 && seat_6 == page_choice_2) {
                 FUN_0046aad0();
                 show_page(0);
             }
             FUN_0045c0a0(1);
             return;
         case 9:
-            chassis[cars[_f.car].team][cars[_f.car].seat].driver_aids = *(int *)(buffer);
+            chassis[cars[car_4].team][cars[car_4].seat].driver_aids = *(int *)(buffer);
             FUN_0045c0a0(1);
             return;
         case 0xa:
             stop_race_clock();
-            FUN_00533bf0(cars[_f.car].team);
-            FUN_00513300(cars[_f.car].team, cars[_f.car].seat, 1);
+            FUN_00533bf0(cars[car_4].team);
+            FUN_00513300(cars[car_4].team, cars[car_4].seat, 1);
             return;
         case 0xb:
-            cars[_f.car].pit_lap[0] = *(char *)(buffer);
+            cars[car_4].pit_lap[0] = *(char *)(buffer);
             buffer += 4;
-            cars[_f.car].pit_lap[1] = *(char *)(buffer);
+            cars[car_4].pit_lap[1] = *(char *)(buffer);
             buffer += 4;
-            cars[_f.car].pit_lap[2] = *(char *)(buffer);
+            cars[car_4].pit_lap[2] = *(char *)(buffer);
             buffer += 4;
-            cars[_f.car].pit_lap[3] = *(char *)(buffer);
+            cars[car_4].pit_lap[3] = *(char *)(buffer);
             buffer += 4;
             return;
         case 0x6a:
-            cars[_f.car].sample_count = *(int *)(buffer);
+            cars[car_4].sample_count = *(int *)(buffer);
             buffer += 4;
-            cars[_f.car].best_speed[cars[_f.car].sample_count] = *(char *)(buffer);
+            cars[car_4].best_speed[cars[car_4].sample_count] = *(char *)(buffer);
             buffer += 4;
-            cars[_f.car].lap_speed[cars[_f.car].sample_count] = *(char *)(buffer);
+            cars[car_4].lap_speed[cars[car_4].sample_count] = *(char *)(buffer);
             buffer += 4;
-            cars[_f.car].track_position = *(unsigned char *)(buffer);
+            cars[car_4].track_position = *(unsigned char *)(buffer);
             buffer += 4;
-            _f.local_c = find_window(3);
-            if (_f.local_c != -1) {
-                redraw_window(_f.local_c);
+            local_9 = find_window(3);
+            if (local_9 != -1) {
+                redraw_window(local_9);
             }
-            _f.local_c = find_window(7);
-            if (_f.local_c != -1) {
-                redraw_window(_f.local_c);
+            local_9 = find_window(7);
+            if (local_9 != -1) {
+                redraw_window(local_9);
             }
             return;
         case 0x6b:
-            cars[_f.car].position = *(int *)(buffer);
+            cars[car_4].position = *(int *)(buffer);
             buffer += 4;
-            last_lap_times[_f.car].minutes = *(int *)(buffer);
+            last_lap_times[car_4].minutes = *(int *)(buffer);
             buffer += 4;
-            last_lap_times[_f.car].seconds = *(int *)(buffer);
+            last_lap_times[car_4].seconds = *(int *)(buffer);
             buffer += 4;
-            last_lap_times[_f.car].fraction = *(int *)(buffer);
+            last_lap_times[car_4].fraction = *(int *)(buffer);
             buffer += 4;
-            if (cars[_f.car].team == network_player) {
+            if (cars[car_4].team == network_player) {
             }
             return;
         case 0x6f:
-            _f.local_c = *(int *)(buffer);
+            local_9 = *(int *)(buffer);
             buffer += 4;
-            _f.other_car = *(int *)(buffer);
+            other_car_6 = *(int *)(buffer);
             buffer += 4;
-            FUN_0052e550(_f.car, _f.local_c, _f.other_car);
+            FUN_0052e550(car_4, local_9, other_car_6);
             return;
         case 0x6e:
-            _f.local_c = *(int *)(buffer);
+            local_9 = *(int *)(buffer);
             buffer += 4;
-            _f.other_car = *(int *)(buffer);
+            other_car_6 = *(int *)(buffer);
             buffer += 4;
-            FUN_0052e690(_f.car, _f.local_c, _f.other_car);
+            report_incident(car_4, local_9, other_car_6);
             return;
         case 0xc:
-            _f.local_c = *(int *)(buffer);
+            local_9 = *(int *)(buffer);
             buffer += 4;
-            _f.other_car = *(int *)(buffer);
+            other_car_6 = *(int *)(buffer);
             buffer += 4;
-            *(char *)(DAT_0064604f + _f.local_c) = *(unsigned char *)(DAT_0064604f + _f.local_c) | 1 << (char)_f.other_car;
-            if (_f.local_c == 0 && network_player == 0) {
+            *(char *)(DAT_0064604f + local_9) = *(unsigned char *)(DAT_0064604f + local_9) | 1 << (char)other_car_6;
+            if (local_9 == 0 && network_player == 0) {
                 FUN_0052e2d0();
             }
             return;
         case 0xe:
-            _f.local_c = *(int *)(buffer);
+            local_9 = *(int *)(buffer);
             buffer += 4;
-            _f.other_car = *(int *)(buffer);
+            other_car_6 = *(int *)(buffer);
             buffer += 4;
-            *(char *)(DAT_0064604f + _f.local_c) = *(unsigned char *)(DAT_0064604f + _f.local_c) & ~(1 << (char)_f.other_car);
-            if (_f.local_c == 0) {
+            *(char *)(DAT_0064604f + local_9) = *(unsigned char *)(DAT_0064604f + local_9) & ~(1 << (char)other_car_6);
+            if (local_9 == 0) {
                 FUN_0050a390();
             }
             return;
         case 0xf:
-            *(char *)(DAT_00646057 + *(int *)(buffer)) = (char)_f.car;
+            *(char *)(DAT_00646057 + *(int *)(buffer)) = (char)car_4;
             return;
         case 0x73:
             start_page_timer((int)DAT_0050b920, 8);

@@ -18,26 +18,22 @@ extern int strcpy();
 
 void FUN_00411600(int mode)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        char text_3[200];
-    } _f;
-#pragma pack(pop)
+    char text[200];
+    int the_text;
+    int text_2;
 
     if (network_mode != 0) {
         if (network_player != 0) {
             LoadStringA(app_instance, 0x3b20, (int)text_buffer, 0xff);
-            _f.text_2 = (int)text_buffer;
-            show_message(main_window, _f.text_2, "Grand Prix Manager 2", 0);
+            text_2 = (int)text_buffer;
+            show_message(main_window, text_2, "Grand Prix Manager 2", 0);
             return;
             goto LAB_004116d0;
         }
         LoadStringA(app_instance, 0x3b22, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        strcpy((int)_f.text_3, _f.text);
-        open_notice((int)_f.text_3, 1, 0);
+        the_text = (int)text_buffer;
+        strcpy((int)text, the_text);
+        open_notice((int)text, 1, 0);
         FUN_005040a0(mode);
     }
     else {

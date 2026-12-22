@@ -5,13 +5,13 @@ typedef int code();
 
 extern unsigned char DAT_00647457;
 extern unsigned int DAT_00697434;
-extern unsigned char DAT_00715080;
+extern unsigned char page_background;
 extern char s_dumgame_pcx_00717350[];
 int close_panel(unsigned char flags);
 int no_key_action(void);
 int show_main_page(void);
 int load_backdrop(char *name, unsigned int flags);
-int FUN_0042bf40(void);
+int load_icon_bar(void);
 int start_time_limit(void);
 int update_race_panel(unsigned int mask, unsigned int now);
 int resume_race_clock(void);
@@ -29,10 +29,10 @@ void team_to_play_panel_action(void)
         if (DAT_00697434 == 3) {
             fade_to_black(no_key_action);
             load_backdrop(s_dumgame_pcx_00717350, 0x104);
-            FUN_0042bf40();
+            load_icon_bar();
         }
         close_panel(4);
-        DAT_00715080 = 0xff;
+        page_background = 0xff;
         show_main_page();
         start_time_limit();
     }

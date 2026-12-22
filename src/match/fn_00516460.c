@@ -14,16 +14,16 @@ extern int page_choice_1;
 extern int page_choice_3;
 extern short focus_car;
 extern unsigned char DAT_0066d268;
-extern unsigned char DAT_00715080;
+extern unsigned char page_background;
 void FUN_00531520(int);
-void FUN_00533b50();
+void send_link_lobby_packet();
 void FUN_005166c0();
 void FUN_005165f0();
 void FUN_00481790();
-int FUN_004449a0(int);
-void FUN_00518b90();
+int next_human_team(int);
+void load_race_pictures();
 void FUN_0050add0(int);
-void FUN_005131c0(int, int, int);
+void show_pit_stops(int, int, int);
 
 void FUN_00516460()
 {
@@ -35,7 +35,7 @@ void FUN_00516460()
     }
     if (network_mode != 0) {
         if (session_started != 0 || DAT_0071875c == 0) {
-            FUN_00533b50();
+            send_link_lobby_packet();
             FUN_005166c0();
         } else {
             DAT_0067d9c6 = 1;
@@ -49,20 +49,20 @@ void FUN_00516460()
         if ((race_flags & 8) == 0 &&
             (session_type == 4 || session_type == 5) &&
             session_started == 0 &&
-            FUN_004449a0(page_choice_1) == 0) {
+            next_human_team(page_choice_1) == 0) {
             focus_car = page_choice_3;
-            FUN_00518b90();
+            load_race_pictures();
             FUN_0050add0(0);
             return;
         }
-        result = FUN_004449a0(page_choice_1);
+        result = next_human_team(page_choice_1);
         if (result == 0 || session_started != 0) {
             FUN_005166c0();
         } else {
             DAT_0066d268 = 1;
-            DAT_00715080 = 0;
+            page_background = 0;
             page_choice_1 = result;
-            FUN_005131c0(page_choice_1, 0, 1);
+            show_pit_stops(page_choice_1, 0, 1);
         }
     }
 }

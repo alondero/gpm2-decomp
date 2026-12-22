@@ -14,10 +14,10 @@ extern char DAT_00651254[];
 extern char DAT_00651258[];
 extern char DAT_0065125a[];
 extern char DAT_0065125c[];
-extern char DAT_0066d252;
+extern char laps_to_run;
 extern char DAT_0066e4e0[];
 extern char DAT_0066e540[];
-extern char DAT_0069cf30[];
+extern char fastest_pit_times[];
 extern int send_packet();
 extern int FUN_00526e60();
 extern int memcpy();
@@ -52,7 +52,7 @@ void FUN_00531c30(int target, int team, int param_3)
         }
         switch (team) {
         case 0:
-            _f.lap_2 = DAT_0066d252;
+            _f.lap_2 = laps_to_run;
             _f.buffer_2 = 0x27;
             _f.buffer = (int)_f.local_320;
             for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
@@ -73,7 +73,7 @@ void FUN_00531c30(int target, int team, int param_3)
             _f.lap = _f.buffer - (int)&_f.target;
             break;
         case 1:
-            _f.lap_2 = DAT_0066d252;
+            _f.lap_2 = laps_to_run;
             _f.buffer_2 = 0x27;
             _f.buffer = (int)_f.local_320;
             for (_f.other_car = 0; _f.other_car < 0x27; _f.other_car++) {
@@ -201,7 +201,7 @@ void FUN_00531c30(int target, int team, int param_3)
             break;
         case 9:
             _f.data = (int)&_f.target;
-            memcpy((int)&_f.lap_2, (int)DAT_0069cf30, 0x30e);
+            memcpy((int)&_f.lap_2, (int)fastest_pit_times, 0x30e);
             _f.lap = 0x310;
             break;
         case 0xa:

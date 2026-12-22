@@ -8,31 +8,29 @@ void FUN_005391f0();
 
 int FUN_00538e60(void)
 {
-    struct {
-        int third;
-        int second;
-        unsigned int rate;
-        int result;
-    } s;
+    int the_result;
+    unsigned int the_rate;
+    int the_second;
+    int this_third;
 
-    s.rate = 0x61a8;
+    the_rate = 0x61a8;
     do {
-        s.second = 0;
-        s.third = 0;
-        s.result = FUN_00538440((int)&s.second, (int)&s.third, 1, (int)&DAT_005425d0, (int)&s.rate);
-        if (s.result == 0x8877001e) {
+        the_second = 0;
+        this_third = 0;
+        the_result = FUN_00538440((int)&the_second, (int)&this_third, 1, (int)&DAT_005425d0, (int)&the_rate);
+        if (the_result == 0x8877001e) {
             continue;
         }
-        if (s.result == 0 && (s.rate >= 1 || s.rate >= 4)) {
-            if (s.second == 0) {
-                FUN_00538f30((int)&DAT_005425d0, s.rate, s.second, s.third);
+        if (the_result == 0 && (the_rate >= 1 || the_rate >= 4)) {
+            if (the_second == 0) {
+                FUN_00538f30((int)&DAT_005425d0, the_rate, the_second, this_third);
             } else {
-                FUN_005391f0((int)&DAT_005425d0, s.rate, s.second, s.third);
+                FUN_005391f0((int)&DAT_005425d0, the_rate, the_second, this_third);
             }
         } else {
             goto loop_exit;
         }
     } while (1);
 loop_exit:
-    return s.result;
+    return the_result;
 }

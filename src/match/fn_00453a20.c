@@ -17,23 +17,21 @@ int fitted_part(int team, int seat, unsigned int component, unsigned char part, 
 unsigned char * newest_part(int team, int component);
 int sprintf();
 
-void FUN_00453a20(void)
+void load_external_part_pictures(void)
 {
-    struct {
-        int i;
-        unsigned int local_1c;
-        char name[20];
-    } f;
+    char this_name[20];
+    int i;
+    unsigned int local_1;
 
-    for (f.i = 0; f.i < 8; f.i = f.i + 1) {
-        sprintf(f.name, s_part_part_d_edy_007176e8, f.i + 0xb);
+    for (i = 0; i < 8; i = i + 1) {
+        sprintf(this_name, s_part_part_d_edy_007176e8, i + 0xb);
         if (page_context == 6) {
-            f.local_1c = newest_part(page_choice_1, f.i + 0xb);
-            f.local_1c = (unsigned int)teams[page_choice_1].part_owned[f.i + 11][f.local_1c];
+            local_1 = newest_part(page_choice_1, i + 0xb);
+            local_1 = (unsigned int)teams[page_choice_1].part_owned[i + 11][local_1];
         }
         else {
-            f.local_1c = fitted_part(page_choice_1, page_choice_2, f.i + 0xb, 0, 2);
+            local_1 = fitted_part(page_choice_1, page_choice_2, i + 0xb, 0, 2);
         }
-        load_file_block(f.name, f.i * 0x14a0 + control_pictures, 0x14a0, f.local_1c);
+        load_file_block(this_name, i * 0x14a0 + control_pictures, 0x14a0, local_1);
     }
 }

@@ -7,7 +7,7 @@ extern unsigned int panel_x;
 extern unsigned int panel_width;
 extern unsigned char panel_title;
 int draw_text(unsigned char *text, int x, int y, int font);
-int FUN_00411410(int x, int width);
+int draw_split(int x, int width);
 int FUN_0044c800(char *text);
 int memmove();
 int strchr();
@@ -16,25 +16,23 @@ int strlen();
 
 int draw_panel_title(int param_1)
 {
-    struct frame {
-        int result;
-        char *colon;
-        char text[100];
-    } f;
+    char *colon_2;
+    char this_text[100];
+    int the_result;
 
-    FUN_00411410(panel_x + 7, panel_width - 0xe, 0);
+    draw_split(panel_x + 7, panel_width - 0xe, 0);
     if (param_1 != 0) {
-        f.result = FUN_0044c800(&panel_title);
+        the_result = FUN_0044c800(&panel_title);
     }
     else {
         text_colour = 0xb;
-        strcpy(f.text, &panel_title);
-        f.colon = strchr(f.text, 0x3a);
-        if (f.colon != (char *)0x0) {
-            memmove(f.colon, f.colon + 1, strlen(f.colon));
+        strcpy(this_text, &panel_title);
+        colon_2 = strchr(this_text, 0x3a);
+        if (colon_2 != (char *)0x0) {
+            memmove(colon_2, colon_2 + 1, strlen(colon_2));
         }
         text_colour = 0xb;
-        f.result = draw_text(f.text, panel_x + 0xe, panel_y + 2, 4) + 2;
+        the_result = draw_text(this_text, panel_x + 0xe, panel_y + 2, 4) + 2;
     }
-    return f.result;
+    return the_result;
 }

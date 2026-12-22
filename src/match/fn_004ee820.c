@@ -8,21 +8,19 @@ unsigned int FUN_004ee7d0(LPVOID param_1, int param_2);
 
 int FUN_004ee820(int *param_1, unsigned int param_2)
 {
-    struct {
-        int result;
-        unsigned int chunk;
-        unsigned int position;
-    } local;
+    unsigned int the_position;
+    unsigned int the_chunk;
+    int the_result;
 
-    local.position = *param_1;
+    the_position = *param_1;
     while (param_2 != 0) {
-        local.chunk = param_2 < 0xfff0 ? param_2 : 0xfff0;
-        local.result = FUN_004ee7d0(local.position, local.chunk);
-        if (local.result < 0) {
-            return local.result;
+        the_chunk = param_2 < 0xfff0 ? param_2 : 0xfff0;
+        the_result = FUN_004ee7d0(the_position, the_chunk);
+        if (the_result < 0) {
+            return the_result;
         }
-        local.position += local.chunk;
-        param_2 -= local.chunk;
+        the_position += the_chunk;
+        param_2 -= the_chunk;
     }
     return 0;
 }

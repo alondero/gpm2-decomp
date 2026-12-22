@@ -7,7 +7,7 @@
 extern unsigned int link_window;
 extern unsigned int DAT_0057b2e2;
 extern unsigned int DAT_0057b3d0;
-extern unsigned int DAT_006be6fc;
+extern unsigned int class_instance;
 extern unsigned int main_window;
 extern unsigned char DAT_0071ba08;
 extern unsigned char DAT_0071ba0c;
@@ -33,11 +33,11 @@ unsigned int FUN_00504db0(HINSTANCE param_1)
         param_1 = (HINSTANCE)GetWindowLongA(link_window, -6);
     }
     s.hWnd = CreateWindowExA(0, &DAT_0071ba0c, &DAT_0071ba08, 0x40000000, 0, 0, 0, 0, main_window, (HMENU)0x0,
-        DAT_006be6fc, (LPVOID)0x0);
+        class_instance, (LPVOID)0x0);
     s.temp = GetWindowLongA(s.hWnd, -4);
     DAT_0057b2e2 = s.temp;
     s.local_34.lpfnWndProc = (void *)FUN_00505210;
-    s.local_34.hInstance = DAT_006be6fc;
+    s.local_34.hInstance = class_instance;
     s.local_34.lpszMenuName = (LPCSTR)0x0;
     s.local_34.lpszClassName = s_myedit_0071ba14;
     s.local_34.style = GetClassLongA(s.hWnd, -0x1a);

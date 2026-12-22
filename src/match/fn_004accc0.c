@@ -27,13 +27,13 @@ int no_key_action();
 int show_main_page(void);
 int palette_is_black(void);
 int load_backdrop(char *name, int flags);
-int FUN_0042bf40();
-int FUN_0042cbf0();
+int load_icon_bar();
+int load_large_buttons();
 int open_race_page(void);
 int FUN_004815c0(int param_1);
 int FUN_00489800(void);
 int fade_to_black(code *callback);
-int FUN_004a3cf0(void);
+int free_track_pictures(void);
 int free_race_cars(void);
 int show_qualifying_times_page(int busy);
 int show_failed_to_qualify_page();
@@ -42,10 +42,10 @@ int close_windows(void);
 int FUN_0050b0c0();
 int show_start_lights_page(void);
 int FUN_0050bd90();
-int FUN_005131c0(int team, int seat, int b);
-int FUN_00518b90();
-int FUN_00523130();
-int FUN_00523150(void);
+int show_pit_stops(int team, int seat, int b);
+int load_race_pictures();
+int remove_system_menu();
+int add_system_menu(void);
 int open_two_cars_page();
 
 void FUN_004accc0(void)
@@ -53,7 +53,7 @@ void FUN_004accc0(void)
     if (session_type != 0) {
         fade_to_black((void *)no_key_action);
         control_pictures = page_button_pictures;
-        FUN_00518b90();
+        load_race_pictures();
         FUN_00489800();
         FUN_004815c0(1);
         DAT_00651108 = 0;
@@ -66,7 +66,7 @@ void FUN_004accc0(void)
             race_view_on = 1;
             DAT_00718758 = 1;
             DAT_0071875c = 1;
-            FUN_005131c0((int)race_team, (int)race_seat, 1);
+            show_pit_stops((int)race_team, (int)race_seat, 1);
             load_backdrop(s_dumgame_pcx_00719040, 0x104);
             break;
         case 5:
@@ -98,18 +98,18 @@ void FUN_004accc0(void)
             break;
         }
         (*(unsigned char *)((char *)&team_bar_shown + 0)) = 0;
-        FUN_00523150();
+        add_system_menu();
     }
     else {
         close_windows();
         free_race_cars();
-        FUN_004a3cf0();
-        FUN_00523130();
+        free_track_pictures();
+        remove_system_menu();
         if (palette_is_black() != 0) {
             fade_to_black((void *)no_key_action);
         }
-        FUN_0042cbf0();
-        FUN_0042bf40();
+        load_large_buttons();
+        load_icon_bar();
         show_main_page();
         load_backdrop(s_dumgame_pcx_00719094, 0x104);
     }

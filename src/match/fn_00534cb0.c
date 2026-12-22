@@ -12,9 +12,9 @@ extern int DAT_0054bb64[];
 extern int DAT_0054a8a0[];
 extern int DAT_0054a8a4[];
 extern unsigned char DAT_0071c800;
-extern int DAT_0054cca4;
+extern int packet_topic;
 extern int DAT_005498e4;
-extern int DAT_0071c8dc;
+extern int dde_instance;
 void FUN_00535420();
 int FUN_0050a9b0();
 void FUN_00537b30();
@@ -43,7 +43,7 @@ void FUN_00534cb0(int param_1)
     FUN_00537b70();
     if (DAT_00548900[DAT_005498d8] != 0) {
         DAT_0071c800 = 1;
-        FUN_00535470(DAT_0071c8dc, DAT_005498e4, DAT_0054cca4);
+        FUN_00535470(dde_instance, DAT_005498e4, packet_topic);
     } else {
         DAT_0071c800 = 1;
     }

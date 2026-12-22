@@ -1,8 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00485b50.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "car.h"
 
 extern short car_count;
@@ -22,16 +20,14 @@ int car_number(int car);
 
 void car_details_panel_action(void)
 {
-    struct frame {
-        int selection;
-        int threshold;
-        int baseline;
-        int original;
-    } f;
+    int this_original;
+    int the_baseline;
+    int the_threshold;
+    int the_selection;
 
-    f.original = _DAT_00645fcc > 0 ? _DAT_00645fcc : 0;
-    f.selection = 0;
-    f.threshold = 0;
+    this_original = _DAT_00645fcc > 0 ? _DAT_00645fcc : 0;
+    the_selection = 0;
+    the_threshold = 0;
     push_window(0);
     close_panel(4);
     if (panel_control == 0) {
@@ -40,72 +36,72 @@ void car_details_panel_action(void)
         FUN_00485500();
     }
     else if (panel_control == 0x3df) {
-        f.baseline = car_number(f.original);
-        f.threshold = -1;
+        the_baseline = car_number(this_original);
+        the_threshold = -1;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (FUN_00485fc0(_DAT_00645fcc) != 0) {
-                if (car_number(_DAT_00645fcc) < f.baseline) {
-                    if (f.threshold < car_number(_DAT_00645fcc)) {
-                        f.selection = _DAT_00645fcc;
-                        f.threshold = (int)cars[_DAT_00645fcc].position;
+                if (car_number(_DAT_00645fcc) < the_baseline) {
+                    if (the_threshold < car_number(_DAT_00645fcc)) {
+                        the_selection = _DAT_00645fcc;
+                        the_threshold = (int)cars[_DAT_00645fcc].position;
                     }
                 }
             }
         }
-        if (f.threshold == -1) {
-            f.selection = f.original;
+        if (the_threshold == -1) {
+            the_selection = this_original;
         }
-        show_car_details_panel(f.selection);
+        show_car_details_panel(the_selection);
     }
     else if (panel_control == 0x3e0) {
-        f.threshold = 9999;
-        f.baseline = car_number(f.original);
+        the_threshold = 9999;
+        the_baseline = car_number(this_original);
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (FUN_00485fc0(_DAT_00645fcc) != 0) {
-                if (f.baseline < car_number(_DAT_00645fcc)) {
-                    if (car_number(_DAT_00645fcc) < f.threshold) {
-                        f.selection = _DAT_00645fcc;
-                        f.threshold = (int)cars[_DAT_00645fcc].position;
+                if (the_baseline < car_number(_DAT_00645fcc)) {
+                    if (car_number(_DAT_00645fcc) < the_threshold) {
+                        the_selection = _DAT_00645fcc;
+                        the_threshold = (int)cars[_DAT_00645fcc].position;
                     }
                 }
             }
         }
-        if (f.threshold == 9999) {
-            f.selection = f.original;
+        if (the_threshold == 9999) {
+            the_selection = this_original;
         }
-        show_car_details_panel(f.selection);
+        show_car_details_panel(the_selection);
     }
     else if (panel_control == 3) {
-        f.threshold = -1;
+        the_threshold = -1;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (((FUN_00485fc0(_DAT_00645fcc) != 0) &&
                 (((cars[_DAT_00645fcc].position) | 0) <
-                cars[f.original].position)) &&
-                (f.threshold < cars[_DAT_00645fcc].position)) {
-                f.selection = _DAT_00645fcc;
-                f.threshold = cars[_DAT_00645fcc].position;
+                cars[this_original].position)) &&
+                (the_threshold < cars[_DAT_00645fcc].position)) {
+                the_selection = _DAT_00645fcc;
+                the_threshold = cars[_DAT_00645fcc].position;
             }
         }
-        if (f.threshold == -1) {
-            f.selection = f.original;
+        if (the_threshold == -1) {
+            the_selection = this_original;
         }
-        show_car_details_panel(f.selection);
+        show_car_details_panel(the_selection);
     }
     else if (panel_control == 4) {
-        f.threshold = 9999;
+        the_threshold = 9999;
         for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (((FUN_00485fc0(_DAT_00645fcc) != 0) &&
-                (cars[f.original].position <
+                (cars[this_original].position <
                 ((cars[_DAT_00645fcc].position) | 0))) &&
-                (cars[_DAT_00645fcc].position < f.threshold)) {
-                f.selection = _DAT_00645fcc;
-                f.threshold = cars[_DAT_00645fcc].position;
+                (cars[_DAT_00645fcc].position < the_threshold)) {
+                the_selection = _DAT_00645fcc;
+                the_threshold = cars[_DAT_00645fcc].position;
             }
         }
-        if (f.threshold == 9999) {
-            f.selection = f.original;
+        if (the_threshold == 9999) {
+            the_selection = this_original;
         }
-        show_car_details_panel(f.selection);
+        show_car_details_panel(the_selection);
     }
     if (_DAT_00645fcc == -1) {
         show_area(0, 0, 0x280, 0x1cc);

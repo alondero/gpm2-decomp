@@ -1,53 +1,49 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047e590.
 
+#include "sponsor.h"
 #include "team.h"
 
-extern char DAT_006b2e40;
-extern char DAT_006b2e42;
-extern char DAT_006b2e46;
-extern char DAT_00717ec8;
-extern char DAT_007180f0;
+extern char interest_wanted;
+extern char zone_class;
 
-unsigned int FUN_0047e590(int team, int param_2, int param_3)
+unsigned int sponsor_offer(int team, int sponsor, int zone)
 {
-    struct {
-        unsigned int value;
-        int zero;
-        int weights[5];
-        int dead;
-        unsigned int percent;
-    } frame;
+    int the_weights[5];
+    int this_dead;
+    unsigned int the_percent;
+    unsigned int the_value;
+    int this_zero;
 
-    frame.weights[0] = 0x2d;
-    frame.weights[1] = 0x19;
-    frame.weights[2] = 0xf;
-    frame.weights[3] = 10;
-    frame.weights[4] = 5;
-    frame.zero = 0;
-    frame.dead = 0;
-    frame.value = (unsigned int)(frame.weights[*(int *)(&DAT_007180f0 + param_3 * 4)] *
-        *(int *)(&DAT_006b2e46 + param_2 * 0x1a)) / 100;
-    if (*(unsigned int *)(&DAT_006b2e42 + param_2 * 0x1a) < frame.value) {
-        frame.value = 0;
+    the_weights[0] = 0x2d;
+    the_weights[1] = 0x19;
+    the_weights[2] = 0xf;
+    the_weights[3] = 10;
+    the_weights[4] = 5;
+    this_zero = 0;
+    this_dead = 0;
+    the_value = (unsigned int)(the_weights[*(int *)(&zone_class + zone * 4)] *
+        sponsors[sponsor].budget) / 100;
+    if (sponsors[sponsor].money_left < the_value) {
+        the_value = 0;
     }
-    if (*(int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + param_2 * 0x1a) * 4) == 0) {
-        frame.percent = 100;
+    if (*(int *)(&interest_wanted + sponsors[sponsor].wealth * 4) == 0) {
+        the_percent = 100;
     }
     else {
-        frame.percent = ((unsigned int)teams[team].sponsor_interest[param_2] * 100) /
-            *(unsigned int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + param_2 * 0x1a) * 4);
-        frame.percent = frame.percent < 100 ? frame.percent : 100;
+        the_percent = ((unsigned int)teams[team].sponsor_interest[sponsor] * 100) /
+            *(unsigned int *)(&interest_wanted + sponsors[sponsor].wealth * 4);
+        the_percent = the_percent < 100 ? the_percent : 100;
     }
-    if ((teams[frame.zero].scenario == 3) && (frame.percent < 10)) {
-        frame.percent = 10;
+    if ((teams[this_zero].scenario == 3) && (the_percent < 10)) {
+        the_percent = 10;
     }
-    frame.value = (frame.value + 0) * frame.percent;
-    frame.value = frame.value / 100;
-    frame.value = frame.value + (param_2 / 10) * 1000;
-    frame.value = frame.value / 1000;
-    frame.value = frame.value * 1000;
-    frame.value = *(unsigned int *)(&DAT_006b2e42 + param_2 * 0x1a) < frame.value ?
-        *(unsigned int *)(&DAT_006b2e42 + param_2 * 0x1a) : frame.value;
-    return frame.value;
+    the_value = the_value * the_percent;
+    the_value = the_value / 100;
+    the_value = the_value + (sponsor / 10) * 1000;
+    the_value = the_value / 1000;
+    the_value = the_value * 1000;
+    the_value = sponsors[sponsor].money_left < the_value ?
+        sponsors[sponsor].money_left : the_value;
+    return the_value;
 }

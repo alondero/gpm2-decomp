@@ -3,7 +3,7 @@
 
 extern int page_button_pictures;
 extern int control_pictures;
-extern unsigned char DAT_00705cf0;
+extern unsigned char letter_font;
 void show_main_page();
 void random_music();
 void load_file();
@@ -15,6 +15,6 @@ void FUN_004d7160()
     return;
     random_music();
     control_pictures = page_button_pictures;
-    load_file("handfont.edy", (int)&DAT_00705cf0, 0xe000);
+    load_file("handfont.edy", (int)&letter_font, 0xe000);
     FUN_004d71a0();
 }

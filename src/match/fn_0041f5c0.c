@@ -24,30 +24,26 @@ extern int FUN_0041fa00();
 extern int show_staff_offer_page();
 extern int show_message();
 extern int show_vacancy_panel();
-extern int FUN_00506b90();
+extern int start_network_transfer();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
 void recruitment_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int format;
-        int text;
-        int text_2;
-        int local_e8;
-        char pad_1[4];
-        int local_e0;
-        char pad_2[4];
-        int local_d8;
-        char pad_3[4];
-        char text_3[200];
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int text_5;
+    int title_m;
+    int this_header;
+    char unused_1[4];
+    int format_2;
+    char unused_3[4];
+    int local_1;
+    int local_2;
+    char unused_5[4];
+    int local_12;
+    char text[200];
+    int text_6;
 
     switch (panel_control) {
     case 0:
@@ -60,15 +56,15 @@ void recruitment_panel_action(void)
         panel_controls[1].key = 0x70;
         if (page_choice_1 == 0) {
             LoadStringA(app_instance, 0x23fa, (int)text_buffer, 0xff);
-            _f.text_2 = (int)text_buffer;
-            strcpy((int)(panel_text + 0x32), _f.text_2);
+            text_5 = (int)text_buffer;
+            strcpy((int)(panel_text + 0x32), text_5);
             panel_controls[1].field_30 = 7;
             panel_controls[1].field_34 = 0;
         }
         else {
             LoadStringA(app_instance, 0x12f3, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            strcpy((int)(panel_text + 0x32), _f.text);
+            text_6 = (int)text_buffer;
+            strcpy((int)(panel_text + 0x32), text_6);
             panel_controls[1].key = 0x6e;
             panel_controls[1].field_30 = 7;
             panel_controls[1].field_34 = 0;
@@ -85,44 +81,44 @@ void recruitment_panel_action(void)
     case 2:
         if (page_choice_2 == -1 && page_choice_1 == 0) {
             FUN_0041fa00();
-            _f.local_8 = 0x20;
+            local_8 = 0x20;
         }
         else {
-            _f.local_8 = page_choice_2 + page_choice_1;
+            local_8 = page_choice_2 + page_choice_1;
         }
-        if (FUN_0041d4d0(staff_kind, _f.local_8) != 0xe) {
-            _f.local_8 = current_year;
+        if (FUN_0041d4d0(staff_kind, local_8) != 0xe) {
+            local_8 = current_year;
             if (page_context != 0xa) {
-                _f.local_8++;
+                local_8++;
             }
             LoadStringA(app_instance, 0x2009, (int)text_buffer, 0xff);
-            _f.format = (int)text_buffer;
-            sprintf((int)_f.text_3, _f.format, _f.local_8);
+            format_2 = (int)text_buffer;
+            sprintf((int)text, format_2, local_8);
             LoadStringA(app_instance, 0x850, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
-            show_message(main_window, (int)_f.text_3, _f.title, 0);
+            title_m = (int)title_buffer;
+            show_message(main_window, (int)text, title_m, 0);
             return;
         }
-        if (network_mode != 0 && _f.local_8 < 0x20) {
-            _f.local_d8 = 0x47;
-            _f.local_e8 = staff_kind;
-            _f.local_e0 = _f.local_8;
-            FUN_00506b90(0xfe, 0, (int)&_f.local_e8, (int)DAT_00502670);
+        if (network_mode != 0 && local_8 < 0x20) {
+            local_1 = 0x47;
+            this_header = staff_kind;
+            local_2 = local_8;
+            start_network_transfer(0xfe, 0, (int)&this_header, (int)DAT_00502670);
             return;
         }
-        if (_f.local_8 <= 0x20) {
-            page_choice_1 = _f.local_8;
+        if (local_8 <= 0x20) {
+            page_choice_1 = local_8;
             close_panel(4);
             show_staff_offer_page();
         }
         return;
     default:
-        _f.local_4 = page_choice_2 - page_choice_1;
-        _f.local_4 = page_choice_2;
+        local_12 = page_choice_2 - page_choice_1;
+        local_12 = page_choice_2;
         page_choice_2 = panel_control - 4 + page_choice_1;
         page_choice_2 = panel_control - 4;
-        if (((&page_choice_2)[0] + 0) != _f.local_4) {
-            FUN_0041ec30(_f.local_4, 1);
+        if ((page_choice_2 + 0) != local_12) {
+            FUN_0041ec30(local_12, 1);
             FUN_0041ec30(page_choice_2, 1);
         }
         return;

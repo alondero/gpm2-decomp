@@ -28,31 +28,29 @@ char * last_name(char *name);
 
 void draw_scrutineering_page(void)
 {
-    struct {
-        int temp;
-        int row;
-        int loop;
-        unsigned char text[100];
-    } f;
+    unsigned char this_text[100];
+    int the_row;
+    int this_loop;
+    int the_temp;
 
-    f.row = 0;
+    the_row = 0;
     load_backdrop(s_im0013_3_pcx_00718b8c, 4);
-    for (f.loop = 0; f.loop < 3; f.loop = f.loop + 1) {
-        f.row = (int)race_finishers[f.loop].car;
-        FUN_004a7e80((int)cars[f.row].team,
-            cars[f.row].seat, f.loop, 0x7fff);
-        f.temp = last_name(driver_name((int)cars[f.row].driver));
+    for (this_loop = 0; this_loop < 3; this_loop = this_loop + 1) {
+        the_row = (int)race_finishers[this_loop].car;
+        FUN_004a7e80((int)cars[the_row].team,
+            cars[the_row].seat, this_loop, 0x7fff);
+        the_temp = last_name(driver_name((int)cars[the_row].driver));
         text_colour = 10;
-        draw_centred_text(f.temp, f.loop * 0xd6 + 0x72, 0xb, 9);
+        draw_centred_text(the_temp, this_loop * 0xd6 + 0x72, 0xb, 9);
         text_colour = 0xdc;
-        draw_centred_text(f.temp, f.loop * 0xd6 + 0x70, 9, 9);
-        if (teams[cars[f.row].team].control == 1) {
-            page_choice_1 = (int)cars[f.row].position;
+        draw_centred_text(the_temp, this_loop * 0xd6 + 0x70, 9, 9);
+        if (teams[cars[the_row].team].control == 1) {
+            page_choice_1 = (int)cars[the_row].position;
         }
         text_colour = 0xb;
-        draw_text(FUN_0040f7c0(f.loop + 1, f.text), f.loop * 0xd6 + 0x37, 0x19a, 9);
-        load_file_block(s_helm1_edy_00718b9c, graphics_buffer, 0x1000, helmet_number((int)cars[f.row].driver));
-        draw_picture(0, f.loop * 0xd6 + 0x78, 0x108, 0x40, 0x40, graphics_buffer);
+        draw_text(FUN_0040f7c0(this_loop + 1, this_text), this_loop * 0xd6 + 0x37, 0x19a, 9);
+        load_file_block(s_helm1_edy_00718b9c, graphics_buffer, 0x1000, helmet_number((int)cars[the_row].driver));
+        draw_picture(0, this_loop * 0xd6 + 0x78, 0x108, 0x40, 0x40, graphics_buffer);
     }
     page_choice_1 = page_choice_1 * 0xd6;
     page_choice_1 = page_choice_1 + 0x8c;

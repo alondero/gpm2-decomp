@@ -22,7 +22,7 @@ extern int close_panel();
 extern int refresh_panel();
 extern int draw_pick_driver_to_hire_panel();
 extern int FUN_00416e90();
-extern int FUN_00429720();
+extern int driver_can_be_approached();
 extern int FUN_0042a220();
 extern int FUN_0042aa90();
 extern int driver_has_next_contract();
@@ -33,23 +33,19 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void pick_driver_to_hire_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int text_2;
-        int title_2;
-        int text_3;
-        int title_3;
-        int local_14;
-        int driver;
-        int local_c;
-        int seat;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int other_seat;
+    int the_text;
+    int text;
+    int driver_2;
+    int title_3;
+    int title;
+    int title_7;
+    int text_2;
+    int local_9;
+    int local_14;
+    int local_8;
 
-    _f.local_4 = DAT_006b7588;
+    local_8 = DAT_006b7588;
     switch (panel_control) {
     case 0:
         close_panel(0);
@@ -59,32 +55,32 @@ void pick_driver_to_hire_panel_action(void)
         }
         return;
     case 1:
-        _f.driver = find_driver(page_subject, DAT_006b7575) - 1;
+        driver_2 = find_driver(page_subject, DAT_006b7575) - 1;
         if (DAT_006b7588 == 0xd) {
         }
         else {
             page_subject = DAT_006b7588;
-            _f.driver = find_driver(page_subject, DAT_006b7575) - 1;
-            _f.local_c = find_driver(player_team, page_choice_2) - 1;
-            if (_f.local_c == -1 && _f.driver >= 0 && FUN_00429720(_f.driver) == 0) {
+            driver_2 = find_driver(page_subject, DAT_006b7575) - 1;
+            local_9 = find_driver(player_team, page_choice_2) - 1;
+            if (local_9 == -1 && driver_2 >= 0 && driver_can_be_approached(driver_2) == 0) {
                 LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
-                _f.title_3 = (int)title_buffer;
+                title_3 = (int)title_buffer;
                 LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
-                _f.text_3 = (int)text_buffer;
-                show_message(main_window, _f.text_3, _f.title_3, 0);
+                text = (int)text_buffer;
+                show_message(main_window, text, title_3, 0);
             }
             else {
-                if (_f.driver >= 0 && driver_has_next_contract(_f.driver) == 1) {
+                if (driver_2 >= 0 && driver_has_next_contract(driver_2) == 1) {
                     LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
-                    _f.title_2 = (int)title_buffer;
+                    title = (int)title_buffer;
                     LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
-                    _f.text_2 = (int)text_buffer;
-                    show_message(main_window, _f.text_2, _f.title_2, 0);
+                    text_2 = (int)text_buffer;
+                    show_message(main_window, text_2, title, 0);
                 }
                 else {
-                    if (_f.driver >= 0) {
+                    if (driver_2 >= 0) {
                         close_panel(4);
-                        page_choice_1 = _f.driver;
+                        page_choice_1 = driver_2;
                         FUN_00416e90();
                     }
                 }
@@ -101,35 +97,35 @@ void pick_driver_to_hire_panel_action(void)
         return;
     default:
         if (ui_mode == 0xa) {
-            _f.local_14 = panel_controls[panel_control].value;
+            local_14 = panel_controls[panel_control].value;
         }
         else {
-            _f.local_14 = page_controls[active_control].value;
+            local_14 = page_controls[active_control].value;
         }
         if (mouse_x < 0x12c) {
-            _f.seat = 0;
+            other_seat = 0;
         }
         else {
             if (mouse_x < 0x1b8) {
-                _f.seat = 1;
+                other_seat = 1;
             }
             else {
-                _f.seat = 2;
+                other_seat = 2;
             }
         }
-        _f.local_c = find_driver(player_team, page_choice_2) - 1;
-        _f.driver = find_driver(_f.local_14, _f.seat);
-        if (_f.driver != 0 || _f.local_14 == 0xd) {
-            if (_f.driver > 0 && driver_has_next_contract(_f.driver - 1) != 0) {
+        local_9 = find_driver(player_team, page_choice_2) - 1;
+        driver_2 = find_driver(local_14, other_seat);
+        if (driver_2 != 0 || local_14 == 0xd) {
+            if (driver_2 > 0 && driver_has_next_contract(driver_2 - 1) != 0) {
                 LoadStringA(app_instance, 0x2205, (int)title_buffer, 0xff);
-                _f.title = (int)title_buffer;
+                title_7 = (int)title_buffer;
                 LoadStringA(app_instance, 0x2204, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                show_message(main_window, _f.text, _f.title, 0);
+                the_text = (int)text_buffer;
+                show_message(main_window, the_text, title_7, 0);
             }
             else {
-                DAT_006b7588 = (char)_f.local_14;
-                DAT_006b7575 = (char)_f.seat;
+                DAT_006b7588 = (char)local_14;
+                DAT_006b7575 = (char)other_seat;
                 draw_pick_driver_to_hire_panel();
                 refresh_panel();
             }

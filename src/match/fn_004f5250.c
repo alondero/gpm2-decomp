@@ -8,7 +8,7 @@
 extern unsigned int page_draw;
 extern unsigned int _DAT_0066d264;
 int FUN_0044e090(HDC dc);
-int FUN_004810e0(void);
+int play_race_tune(void);
 int draw_race_page(void);
 int draw_race_buttons(unsigned int param_1, int redraw);
 int activate_window(int window);
@@ -33,7 +33,7 @@ void destroy_window(int window)
             break;
         case 1:
             _DAT_0066d264 = 0;
-            FUN_004810e0();
+            play_race_tune();
             send_race_action(0, 0, 0xe, 4, 0);
             break;
         case 6:

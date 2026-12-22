@@ -16,28 +16,26 @@ int sprintf();
 int strlen();
 int car_number();
 void send_packet();
-void FUN_00512650();
+void draw_race_message();
 
-void FUN_00512530(int param_1, int string_id)
+void show_race_message(int kind, int string_id)
 {
-    struct {
-        char *text;
-        char buf[200];
-    } f;
+    char buf_2[200];
+    char *the_text;
 
     if (race_view_on == 0) {
         return;
     }
     text_colour = 0xb;
-    if (param_1 == 1) {
+    if (kind == 1) {
         LoadStringA(app_instance, string_id, text_buffer, 0xff);
-        f.text = text_buffer;
-        sprintf(f.buf, "%d: %s", car_number(focus_car), f.text);
+        the_text = text_buffer;
+        sprintf(buf_2, "%d: %s", car_number(focus_car), the_text);
     } else {
-        strcpy(f.buf, &DAT_00646080[string_id * 151]);
+        strcpy(buf_2, &DAT_00646080[string_id * 151]);
         if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
-            send_packet(0x36, 2, 0xfd, 0, f.buf, strlen(f.buf) + 1);
+            send_packet(0x36, 2, 0xfd, 0, buf_2, strlen(buf_2) + 1);
         }
     }
-    FUN_00512650(f.buf);
+    draw_race_message(buf_2);
 }

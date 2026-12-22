@@ -15,32 +15,28 @@ extern int sprintf();
 
 void FUN_004d88d0(int team)
 {
-#pragma pack(push, 1)
-    struct {
-        int format;
-        int text;
-        int text_2;
-        int text_3;
-        int y;
-        char text_4[100];
-    } _f;
-#pragma pack(pop)
+    char text[100];
+    int text_2;
+    int the_text;
+    int y;
+    int format_2;
+    int text_3;
 
-    _f.y = 0x91;
+    y = 0x91;
     LoadStringA(app_instance, 0xa0a, (int)text_buffer, 0xff);
-    _f.text_3 = (int)text_buffer;
-    draw_text(_f.text_3, 0x78, 0x64, 0);
-    _f.y += 0x14;
+    the_text = (int)text_buffer;
+    draw_text(the_text, 0x78, 0x64, 0);
+    y += 0x14;
     LoadStringA(app_instance, 0xa0b, (int)text_buffer, 0xff);
-    _f.text_2 = (int)text_buffer;
-    draw_text(_f.text_2, 0x78, _f.y, 0);
-    _f.y += 0x14;
+    text_2 = (int)text_buffer;
+    draw_text(text_2, 0x78, y, 0);
+    y += 0x14;
     LoadStringA(app_instance, 0xa0c, (int)text_buffer, 0xff);
-    _f.text = (int)text_buffer;
-    draw_text(_f.text, 0x78, _f.y, 0);
+    text_3 = (int)text_buffer;
+    draw_text(text_3, 0x78, y, 0);
     LoadStringA(app_instance, 0xa0d, (int)text_buffer, 0xff);
-    _f.format = (int)text_buffer;
-    sprintf((int)_f.text_4, _f.format, *(int *)(DAT_005beb92 + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9a + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9e + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beba2 + team * 0xb7c + page_choice_3 * 0x2a));
-    _f.y += 0x14;
-    draw_text((int)_f.text_4, 0x78, _f.y, 0);
+    format_2 = (int)text_buffer;
+    sprintf((int)text, format_2, *(int *)(DAT_005beb92 + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb96 + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9a + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9e + team * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beba2 + team * 0xb7c + page_choice_3 * 0x2a));
+    y += 0x14;
+    draw_text((int)text, 0x78, y, 0);
 }

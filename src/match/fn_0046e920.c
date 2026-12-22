@@ -11,12 +11,12 @@ extern int main_window;
 extern int app_instance;
 extern int close_panel();
 extern int show_message();
-extern int FUN_0045bae0();
-extern int FUN_0045c000();
+extern int fit_part();
+extern int take_spare_parts();
 extern int FUN_0046daa0();
 extern int FUN_0046db80();
 extern int FUN_0046e8c0();
-extern int FUN_0046ec20();
+extern int reload_part_pictures();
 extern int money_text();
 extern int newest_part();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -51,14 +51,14 @@ void FUN_0046e920(int team, int seat, int param_3, int param_4)
             for (the_component = param_3; (the_component + 0) < param_4; the_component++) {
                 if (FUN_0046e8c0(team, seat, the_component) != 0) {
                     the_part = newest_part(team, the_component);
-                    if (FUN_0045bae0(team, seat, the_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][the_part]))[the_component][0], 0) == 0 && FUN_0045c000(team, ((unsigned char (*)[16])(&teams[team].part_owned[0][the_part]))[the_component][0]) != 0) {
-                        FUN_0045bae0(team, seat, the_component, teams[team].part_owned[the_component][*(char *)(newest_legal_part + the_component)], 0);
+                    if (fit_part(team, seat, the_component, ((unsigned char (*)[16])(&teams[team].part_owned[0][the_part]))[the_component][0], 0) == 0 && take_spare_parts(team, ((unsigned char (*)[16])(&teams[team].part_owned[0][the_part]))[the_component][0]) != 0) {
+                        fit_part(team, seat, the_component, teams[team].part_owned[the_component][*(char *)(newest_legal_part + the_component)], 0);
                     }
                 }
             }
             FUN_0046daa0(team, seat);
             close_panel(4);
-            FUN_0046ec20();
+            reload_part_pictures();
         }
     }
 }

@@ -13,7 +13,7 @@ extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned char *PTR_s_Alonso_Oil_0071e380;
+extern unsigned char *sponsor_names;
 extern unsigned char *manager_names;
 extern unsigned char *PTR_s_Roger_Entwhistle_0071e588;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -23,72 +23,70 @@ int sprintf();
 
 void FUN_004dbcf0(int team)
 {
-    struct {
-        int cachen5;
-        int cachen4;
-        int cachen3;
-        int cachen2;
-        int cachen1;
-        int cachez3;
-        int cachez2;
-        int cachez1;
-        int format;
-        unsigned char temp[32];
-        int row;
-        char text[200];
-    } f;
+    int this_cachen5;
+    int this_cachen4;
+    int cachen3_2;
+    int cachen2_2;
+    int cachen1_2;
+    int this_cachez3;
+    int this_cachez2;
+    int this_cachez1;
+    int format_6;
+    unsigned char this_temp[32];
+    int row_4;
+    char this_text[200];
 
-    f.row = 0x7c;
+    row_4 = 0x7c;
     LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
-    f.format = (int)&text_buffer;
-    sprintf(f.text, f.format, trim_name((&manager_names)[teams[team].manager], f.temp));
-    draw_text(f.text, 0x78, f.row, 0);
-    f.row = f.row + 0x10;
+    format_6 = (int)&text_buffer;
+    sprintf(this_text, format_6, trim_name((&manager_names)[teams[team].manager], this_temp));
+    draw_text(this_text, 0x78, row_4, 0);
+    row_4 = row_4 + 0x10;
     switch (*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + team * 0xb7c)) {
     case 0:
         LoadStringA(app_instance, 4000, &text_buffer, 0xff);
-        f.cachez1 = (int)&text_buffer;
-        draw_text(f.cachez1, 0x78, 100, 0);
+        this_cachez1 = (int)&text_buffer;
+        draw_text(this_cachez1, 0x78, 100, 0);
         LoadStringA(app_instance, 0xfa1, &text_buffer, 0xff);
-        f.cachez2 = (int)&text_buffer;
-        sprintf(f.text, f.cachez2,
-            (&PTR_s_Alonso_Oil_0071e380)
+        this_cachez2 = (int)&text_buffer;
+        sprintf(this_text, this_cachez2,
+            (&sponsor_names)
             [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)]);
-        draw_text(f.text, 0x78, 0x57, 0);
-        f.row = f.row + 0x10;
+        draw_text(this_text, 0x78, 0x57, 0);
+        row_4 = row_4 + 0x10;
         LoadStringA(app_instance, 0xfa2, &text_buffer, 0xff);
-        f.cachez3 = (int)&text_buffer;
-        draw_text(f.cachez3, 0x78, f.row, 0);
+        this_cachez3 = (int)&text_buffer;
+        draw_text(this_cachez3, 0x78, row_4, 0);
         break;
     default:
         LoadStringA(app_instance, 0x1004, &text_buffer, 0xff);
-        f.cachen1 = (int)&text_buffer;
-        draw_text(f.cachen1, 0x78, 100, 0);
+        cachen1_2 = (int)&text_buffer;
+        draw_text(cachen1_2, 0x78, 100, 0);
         LoadStringA(app_instance, 0x1005, &text_buffer, 0xff);
-        f.cachen2 = (int)&text_buffer;
-        sprintf(f.text, f.cachen2,
-            (&PTR_s_Alonso_Oil_0071e380)
+        cachen2_2 = (int)&text_buffer;
+        sprintf(this_text, cachen2_2,
+            (&sponsor_names)
             [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)]);
-        draw_text(f.text, 0x78, 0x57, 0);
-        f.row = f.row + 0x10;
+        draw_text(this_text, 0x78, 0x57, 0);
+        row_4 = row_4 + 0x10;
         LoadStringA(app_instance, 0x1006, &text_buffer, 0xff);
-        f.cachen3 = (int)&text_buffer;
-        draw_text(f.cachen3, 0x78, f.row, 0);
-        f.row = f.row + 0x10;
+        cachen3_2 = (int)&text_buffer;
+        draw_text(cachen3_2, 0x78, row_4, 0);
+        row_4 = row_4 + 0x10;
         LoadStringA(app_instance, 0x1007, &text_buffer, 0xff);
-        f.cachen4 = (int)&text_buffer;
-        draw_text(f.cachen4, 0x78, f.row, 0);
-        f.row = f.row + 0x10;
+        this_cachen4 = (int)&text_buffer;
+        draw_text(this_cachen4, 0x78, row_4, 0);
+        row_4 = row_4 + 0x10;
         LoadStringA(app_instance, 0x1008, &text_buffer, 0xff);
-        f.cachen5 = (int)&text_buffer;
-        draw_text(f.cachen5, 0xdc, f.row, 0);
+        this_cachen5 = (int)&text_buffer;
+        draw_text(this_cachen5, 0xdc, row_4, 0);
         break;
     }
     draw_coloured_panel_text((&PTR_s_Roger_Entwhistle_0071e588)
         [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)], 0x122,
-        f.row + 0x20, 0xb);
+        row_4 + 0x20, 0xb);
     text_colour = 0xb;
     draw_text((&PTR_s_Roger_Entwhistle_0071e588)
         [*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + team * 0xb7c)], 0x122,
-        f.row + 0x32, 0);
+        row_4 + 0x32, 0);
 }

@@ -49,7 +49,7 @@ typedef int code();
 
 extern unsigned char DAT_00000067;
 extern unsigned int link_window;
-extern unsigned int DAT_0057b2c4;
+extern unsigned int link_instance;
 extern unsigned char DAT_00589fd8;
 extern unsigned char game_folder;
 extern unsigned char DAT_007174a8;
@@ -77,7 +77,7 @@ void FUN_0044c8e0(void)
   
   FUN_00402aa0();
   local_d0 = (void *)FUN_0044ca00;
-  data = DialogBoxParamA(DAT_0057b2c4,(LPSTR)0x67,link_window,(void *)local_d0,0);
+  data = DialogBoxParamA(link_instance,(LPSTR)0x67,link_window,(void *)local_d0,0);
   if (data == 1) {
   }
   else if (data == 2) {

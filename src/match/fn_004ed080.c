@@ -33,25 +33,23 @@ int strchr();
 
 void FUN_004ed080(void)
 {
-    struct {
-        int format2;
-        int format1;
-        int row;
-        int x;
-        int y;
-        char text[52];
-        int zero;
-    } f;
-    f.y = roll_y;
-    f.row = (unsigned int)roll_row;
-    f.zero = 0;
+    int zero_2;
+    char this_text[52];
+    int format2_2;
+    int f;
+    int this_row;
+    int g;
+    int format1_2;
+    f = roll_y;
+    this_row = (unsigned int)roll_row;
+    zero_2 = 0;
     restore_screen();
-    while ((f.y < 0x168) && (f.row < (int)(unsigned int)races_in_season)) {
-        draw_aligned_text(tracks[((short *)&season_tracks)[f.row]].name, 100, f.y, 0x19, 0, 0);
-        draw_aligned_text((&country_names)[tracks[((short *)&season_tracks)[f.row]].country], 0x15e,
-            f.y, 0xe0, 0, 0);
-        f.y = f.y + 0x23;
-        f.row = f.row + 1;
+    while ((f < 0x168) && (this_row < (int)(unsigned int)races_in_season)) {
+        draw_aligned_text(tracks[((short *)&season_tracks)[this_row]].name, 100, f, 0x19, 0, 0);
+        draw_aligned_text((&country_names)[tracks[((short *)&season_tracks)[this_row]].country], 0x15e,
+            f, 0xe0, 0, 0);
+        f = f + 0x23;
+        this_row = this_row + 1;
     }
     roll_y = roll_y - 4;
     if (roll_y < 0x32) {
@@ -70,16 +68,16 @@ void FUN_004ed080(void)
     else {
         draw_control(1, 0);
     }
-    sprintf(f.text, &DAT_0071b1c0, current_year + 1);
+    sprintf(this_text, &DAT_0071b1c0, current_year + 1);
     LoadStringA(app_instance, 0x22fe, &text_buffer, 0xff);
-    f.format1 = (int)&text_buffer;
-    sprintf(strchr(f.text, 0), &DAT_0071b1c4, f.format1);
-    f.x = 0x140 - (text_width((int)f.text, 9) >> 1);
-    sprintf(f.text, &DAT_0071b1c8, current_year + 1);
-    f.x = draw_aligned_text(f.text, f.x, 0x24, 0xe0, 0, 0);
+    format1_2 = (int)&text_buffer;
+    sprintf(strchr(this_text, 0), &DAT_0071b1c4, format1_2);
+    g = 0x140 - (text_width((int)this_text, 9) >> 1);
+    sprintf(this_text, &DAT_0071b1c8, current_year + 1);
+    g = draw_aligned_text(this_text, g, 0x24, 0xe0, 0, 0);
     LoadStringA(app_instance, 0x22fe, &text_buffer, 0xff);
-    f.format2 = (int)&text_buffer;
-    draw_aligned_text(f.format2, f.x, 0x24, 0xb, 0, 0);
+    format2_2 = (int)&text_buffer;
+    draw_aligned_text(format2_2, g, 0x24, 0xb, 0, 0);
     show_area(0x13, 0x14, 0x24e, 0x28);
     show_area(0x32, 0x3c, 0x24e, 300);
 }

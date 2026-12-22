@@ -4,7 +4,7 @@
 extern short page_context;
 extern int page_choice_1;
 extern int page_choice_2;
-int FUN_004f9db0(int param_1);
+int next_seat_with_car(int seat);
 int next_running_seat(unsigned int team, int seat);
 
 unsigned int FUN_00459df0(int seat)
@@ -19,7 +19,7 @@ unsigned int FUN_00459df0(int seat)
         }
     }
     else if (page_context == 7) {
-        page_choice_2 = FUN_004f9db0(page_choice_2);
+        page_choice_2 = next_seat_with_car(page_choice_2);
         return 1;
     }
     else {

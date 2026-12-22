@@ -5,7 +5,7 @@
 
 extern unsigned char DAT_00680380;
 extern unsigned char DAT_006b9560;
-extern unsigned char DAT_006daf00;
+extern unsigned char team_logo;
 extern short player_team;
 extern int DAT_00718150;
 extern int DAT_0071819c;
@@ -24,7 +24,7 @@ void FUN_0047c8c0(unsigned int redraw)
                 &DAT_006b9560);
         }
         if (teams[player_team].goods_state[i] != 0xff) {
-            draw_picture(0, (&DAT_00718150)[i], (&DAT_007181a0)[i], 0x20, 0x20, &DAT_006daf00);
+            draw_picture(0, (&DAT_00718150)[i], (&DAT_007181a0)[i], 0x20, 0x20, &team_logo);
         }
     }
     if (redraw != 0) {

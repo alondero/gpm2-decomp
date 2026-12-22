@@ -14,7 +14,7 @@ int FUN_00411980(void);
 int FUN_004119b0(void);
 unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
 HCURSOR set_cursor(LPCSTR cursor_id);
-int FUN_0050ab10(void);
+int hold_input(void);
 
 void FUN_004118c0(int param_1)
 {
@@ -29,7 +29,7 @@ void FUN_004118c0(int param_1)
         send_packet(0x13, 0, 0xfe, 0, &DAT_006dc700, 1);
     }
     set_cursor(0x7f02);
-    FUN_0050ab10();
+    hold_input();
     if (param_1 != 0) {
         DAT_007153f4 = FUN_00411980;
     }

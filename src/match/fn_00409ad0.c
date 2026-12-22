@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00409ad0.
 
 extern int saved_screen;
-extern char DAT_006bd6e0[];
+extern char shading[];
 extern int framebuffer;
 
 void shade_area(int x, int y, int width, int height, int shade)
@@ -24,7 +24,7 @@ void shade_area(int x, int y, int width, int height, int shade)
     _f.screen += y * 0x280 + x;
     for (_f.i = 0; _f.i < height; _f.i++) {
         for (_f.j = 0; _f.j < width; _f.j++) {
-            *(char *)(_f.screen) = *(char *)(DAT_006bd6e0 + *(unsigned char *)(_f.saved) + shade);
+            *(char *)(_f.screen) = *(char *)(shading + *(unsigned char *)(_f.saved) + shade);
             _f.saved++;
             _f.screen++;
         }

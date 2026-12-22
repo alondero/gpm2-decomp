@@ -14,46 +14,44 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 
 unsigned int FUN_00407f50(void)
 {
-    struct frame {
-        int caption;
-        int title;
-        int counter;
-        int sizes[14];
-    } f;
+    int counter_9;
+    int sizes_8[14];
+    int the_title;
+    int this_caption;
 
-    f.counter = 0;
-    f.sizes[0] = 0x47b80;
-    f.sizes[1] = 0xce40;
-    f.sizes[2] = 0xa4cc;
-    f.sizes[3] = 0xf610;
-    f.sizes[4] = 0x9790;
-    f.sizes[5] = 64000;
-    f.sizes[6] = 0x6780;
-    f.sizes[7] = 0xd480;
-    f.sizes[8] = 62000;
-    f.sizes[9] = 62000;
-    f.sizes[10] = 60000;
-    f.sizes[0xb] = 62000;
-    f.sizes[0xc] = 62000;
-    f.sizes[0xd] = 0;
-    for (; f.counter < 0xe; f.counter = f.counter + 1) {
-        if (f.sizes[f.counter] != 0) {
-            (&DAT_006e86a0)[f.counter] = GlobalAlloc(0, f.sizes[f.counter]);
-            if ((&DAT_006e86a0)[f.counter] == 0) {
-                while (0 < f.counter) {
-                    f.counter = f.counter - 1;
-                    GlobalFree((HGLOBAL)(&DAT_006e86a0)[f.counter]);
+    counter_9 = 0;
+    sizes_8[0] = 0x47b80;
+    sizes_8[1] = 0xce40;
+    sizes_8[2] = 0xa4cc;
+    sizes_8[3] = 0xf610;
+    sizes_8[4] = 0x9790;
+    sizes_8[5] = 64000;
+    sizes_8[6] = 0x6780;
+    sizes_8[7] = 0xd480;
+    sizes_8[8] = 62000;
+    sizes_8[9] = 62000;
+    sizes_8[10] = 60000;
+    sizes_8[0xb] = 62000;
+    sizes_8[0xc] = 62000;
+    sizes_8[0xd] = 0;
+    for (; counter_9 < 0xe; counter_9 = counter_9 + 1) {
+        if (sizes_8[counter_9] != 0) {
+            (&DAT_006e86a0)[counter_9] = GlobalAlloc(0, sizes_8[counter_9]);
+            if ((&DAT_006e86a0)[counter_9] == 0) {
+                while (0 < counter_9) {
+                    counter_9 = counter_9 - 1;
+                    GlobalFree((HGLOBAL)(&DAT_006e86a0)[counter_9]);
                 }
                 LoadStringA(app_instance, 0x12f8, &title_buffer, 0xff);
-                f.title = (int)&title_buffer;
+                the_title = (int)&title_buffer;
                 LoadStringA(app_instance, 0x12f7, &text_buffer, 0xff);
-                f.caption = (int)&text_buffer;
-                show_message(0, f.caption, f.title, 0);
+                this_caption = (int)&text_buffer;
+                show_message(0, this_caption, the_title, 0);
                 return 0;
             }
         }
         else {
-            (&DAT_006e86a0)[f.counter] = 0;
+            (&DAT_006e86a0)[counter_9] = 0;
         }
     }
     FUN_004080c0();

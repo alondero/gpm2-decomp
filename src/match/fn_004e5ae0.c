@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e5ae0.
 
-extern short DAT_005b7960;
+#include "news.h"
 
 int FUN_004e5ae0()
 {
-    return DAT_005b7960;
+    return latest_news.count;
 }

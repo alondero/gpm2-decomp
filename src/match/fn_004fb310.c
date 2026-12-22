@@ -24,59 +24,57 @@ int strcpy();
 
 void FUN_004fb310(int redraw)
 {
-    struct {
-        int empty_format;
-        int heading4;
-        int heading3;
-        int heading2;
-        int heading1;
-        int row;
-        int record;
-        int box_x;
-        int time_x;
-        char text[200];
-        int y;
-        int right_x;
-        int left_x;
-    } f;
+    int the_empty_format;
+    int this_heading4;
+    int heading3_5;
+    int heading2_5;
+    int heading1_5;
+    int row_8;
+    int the_record;
+    int the_box_x;
+    int time_x_2;
+    char this_text[200];
+    int c;
+    int right_x_8;
+    int left_x_2;
 
-    f.y = 0xbc;
-    f.left_x = 0x2e;
-    f.right_x = 0x50;
-    f.time_x = 0xff;
-    f.box_x = 0x12c;
+    c = 0xbc;
+    left_x_2 = 0x2e;
+    right_x_8 = 0x50;
+    time_x_2 = 0xff;
+    the_box_x = 0x12c;
     text_colour = 100;
     LoadStringA(app_instance, 0x2722, &text_buffer, 0xff);
-    f.heading1 = (int)&text_buffer;
-    draw_text(f.heading1, f.left_x, f.y, 0);
-    f.y = f.y + 0x14;
+    heading1_5 = (int)&text_buffer;
+    draw_text(heading1_5, left_x_2, c, 0);
+    c = c + 0x14;
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x272d, &text_buffer, 0xff);
-    f.heading2 = (int)&text_buffer;
-    draw_text(f.heading2, f.left_x, f.y, 0);
+    heading2_5 = (int)&text_buffer;
+    draw_text(heading2_5, left_x_2, c, 0);
     LoadStringA(app_instance, 0x272e, &text_buffer, 0xff);
-    f.heading3 = (int)&text_buffer;
-    draw_text(f.heading3, f.right_x, f.y, 0);
+    heading3_5 = (int)&text_buffer;
+    draw_text(heading3_5, right_x_8, c, 0);
     LoadStringA(app_instance, 0x2730, &text_buffer, 0xff);
-    f.heading4 = (int)&text_buffer;
-    draw_text(f.heading4, f.time_x, f.y, 0);
-    f.y = f.y + 0x12;
+    this_heading4 = (int)&text_buffer;
+    draw_text(this_heading4, time_x_2, c, 0);
+    c = c + 0x12;
     text_colour = 0xb;
-    for (f.row = 0; f.row < teams[player_team].test_count; f.row = f.row + 1) {
-        f.record = (int)(&DAT_0069eb30 + (player_team * 0xe78 | 0) + f.row * 0x34 + 0xbc6);
-        draw_number(f.row + 1, f.left_x, f.y, 0);
-        draw_text(driver_name((int)*(short *)f.record), f.right_x, f.y, 0);
-        if ((*(unsigned short *)(f.record + 0x2a) == 0) || (*(short *)(f.record + 0x12) == 9999)) {
+    for (row_8 = 0; row_8 < teams[player_team].test_count; row_8 = row_8 + 1) {
+        the_record = (int)(&DAT_0069eb30 + (player_team * 0xe78 | 0) + row_8 * 0x34 + 0xbc6);
+        draw_number(row_8 + 1, left_x_2, c, 0);
+        draw_text(driver_name((int)*(short *)the_record), right_x_8, c, 0);
+        if ((*(unsigned short *)(the_record + 0x2a) == 0) || (*(short *)(the_record + 0x12) == 9999)) {
             LoadStringA(app_instance, 0x272b, &text_buffer, 0xff);
-            f.empty_format = (int)&text_buffer;
-            strcpy(f.text, f.empty_format);
+            the_empty_format = (int)&text_buffer;
+            strcpy(this_text, the_empty_format);
         }
         else {
-            sprintf(f.text, s__d___2d___3d_0071b604, (int)*(short *)(f.record + 0x12),
-                (int)*(short *)(f.record + 0x14), (int)*(short *)(f.record + 0x16));
+            sprintf(this_text, s__d___2d___3d_0071b604, (int)*(short *)(the_record + 0x12),
+                (int)*(short *)(the_record + 0x14), (int)*(short *)(the_record + 0x16));
         }
-        draw_text(f.text, f.time_x, f.y, 0);
-        f.y = f.y + 0xf;
+        draw_text(this_text, time_x_2, c, 0);
+        c = c + 0xf;
     }
     if (redraw != 0) {
         show_area(0x2d, 0xb4, 300, 0xfa);

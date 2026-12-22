@@ -5,7 +5,7 @@ extern char text_buffer[];
 extern int app_instance;
 void FUN_005040e0();
 void open_notice();
-void FUN_00518b90();
+void load_race_pictures();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_00530970()
@@ -16,5 +16,5 @@ void FUN_00530970()
     text = (int)text_buffer;
     open_notice(text, 1, 0);
     FUN_005040e0();
-    FUN_00518b90();
+    load_race_pictures();
 }

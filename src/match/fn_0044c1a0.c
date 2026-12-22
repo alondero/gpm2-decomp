@@ -27,23 +27,21 @@ void FUN_0044c1a0(void)
     int the_text;
     int i;
 
-    struct frame {
-        char data [500];
-        int local_d0;
-        char text [200];
-    } pp;
+    char data_9[500];
+    int local_1;
+    char this_text[200];
 
-    pp.data[0] = 0;
-    pp.local_d0 = 0;
+    data_9[0] = 0;
+    local_1 = 0;
     LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
     the_text = (int)&text_buffer;
     FUN_00509ad0(the_text);
     for (i = 0; (&network_players)[0] > i; i = i + 1) {
-        FUN_00509ad0(pp.text);
-        strcpy(strchr(pp.data, 0) + 1, pp.text);
-        pp.local_d0 = strlen(pp.text) + 1;
+        FUN_00509ad0(this_text);
+        strcpy(strchr(data_9, 0) + 1, this_text);
+        local_1 = strlen(this_text) + 1;
     }
-    memset(pp.text, 0x2d, 0xc6);
-    FUN_00509ad0(pp.text);
-    send_packet(0x67, 0, 0xfe, 0, pp.data, pp.local_d0);
+    memset(this_text, 0x2d, 0xc6);
+    FUN_00509ad0(this_text);
+    send_packet(0x67, 0, 0xfe, 0, data_9, local_1);
 }

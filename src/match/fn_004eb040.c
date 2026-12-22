@@ -19,7 +19,7 @@ extern int unused_7;
 extern int unused_8;
 extern int unused_9;
 extern unsigned char roll_row;
-extern unsigned char DAT_005b0af0;
+extern unsigned char last_grand_prix;
 extern int roll_y;
 extern unsigned char roll_length;
 extern short finisher_count;
@@ -43,21 +43,19 @@ int strcpy();
 
 void FUN_004eb040(void)
 {
-    struct frame {
-        int footer2;
-        int footer1;
-        int index;
-        char *name;
-        int width;
-        int record;
-        int counter;
-        int y;
-        char text[52];
-        int participant;
-    } f;
+    int this_participant;
+    int i;
+    int this_footer1;
+    int the_counter;
+    char the_text[52];
+    int index_6;
+    int this_record;
+    int this_footer2;
+    char *the_name;
+    int this_width;
 
-    f.y = roll_y;
-    f.index = (int)(unsigned char)roll_row;
+    i = roll_y;
+    index_6 = (int)(unsigned char)roll_row;
     DAT_0071be7c++;
     if ((int)DAT_0071be7c < 3) {
         goto function_done;
@@ -71,32 +69,32 @@ counter_reset_done:
         roll_length = 0x1a;
     }
     roll_length = (finisher_count * 1) < (int)(unsigned int)roll_length ? (finisher_count * 1) : (int)(unsigned int)roll_length;
-    if ((int)(unsigned char)roll_length == f.index) {
+    if ((int)(unsigned char)roll_length == index_6) {
         roll_row = 0;
-        f.index = (int)(unsigned char)roll_row;
+        index_6 = (int)(unsigned char)roll_row;
     }
-    f.y = 0x46;
-    for (f.counter = 0; f.counter < 8; f.counter = f.counter + 1) {
-        if ((int)(unsigned char)roll_length > f.index) {
-            f.participant = (int)race_results[f.index].driver;
-            f.record = (int)race_results[f.index].team;
-            if (race_results[f.index].team != -1) {
-                f.participant = (int)race_results[f.index].driver;
-                f.record = (int)race_results[f.index].team;
-                f.name = last_name(driver_name(f.participant));
-                draw_picture(f.index, 0x32, f.y - 3, 0x21, 0x21, scratch_buffer);
-                draw_picture(teams[f.record].livery, 0x136, f.y, 0x80, 0x1e, graphics_buffer);
-                f.y = f.y + 3;
-                if (teams[f.record].control == 1) {
-                    draw_aligned_text(f.name, 0x82, f.y, 0xe0, 0, 0);
+    i = 0x46;
+    for (the_counter = 0; the_counter < 8; the_counter = the_counter + 1) {
+        if ((int)(unsigned char)roll_length > index_6) {
+            this_participant = (int)race_results[index_6].driver;
+            this_record = (int)race_results[index_6].team;
+            if (race_results[index_6].team != -1) {
+                this_participant = (int)race_results[index_6].driver;
+                this_record = (int)race_results[index_6].team;
+                the_name = last_name(driver_name(this_participant));
+                draw_picture(index_6, 0x32, i - 3, 0x21, 0x21, scratch_buffer);
+                draw_picture(teams[this_record].livery, 0x136, i, 0x80, 0x1e, graphics_buffer);
+                i = i + 3;
+                if (teams[this_record].control == 1) {
+                    draw_aligned_text(the_name, 0x82, i, 0xe0, 0, 0);
                 }
                 else {
-                    draw_aligned_text(f.name, 0x82, f.y, 0xdc, 0, 0);
+                    draw_aligned_text(the_name, 0x82, i, 0xdc, 0, 0);
                 }
-                draw_aligned_text(&team_names + (unsigned int)teams[f.record].name * 0x14, 0x1cc, f.y,
+                draw_aligned_text(&team_names + (unsigned int)teams[this_record].name * 0x14, 0x1cc, i,
                     0xe0, 0, 0);
-                f.y = f.y + 0x20;
-                f.index = f.index + 1;
+                i = i + 0x20;
+                index_6 = index_6 + 1;
                 roll_row++;
             }
             else {
@@ -113,16 +111,16 @@ counter_reset_done:
     else {
         draw_control(1, 0);
     }
-    strcpy(f.text, &DAT_005b0af0);
-    upper_case(f.text);
+    strcpy(the_text, &last_grand_prix);
+    upper_case(the_text);
     LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
-    f.footer1 = (int)&text_buffer;
-    f.width = draw_aligned_text(f.footer1, 0x15, 0x1b, 10, 0, 0);
-    draw_aligned_text(f.text, f.width, 0x1b, 10, 0, 0);
+    this_footer1 = (int)&text_buffer;
+    this_width = draw_aligned_text(this_footer1, 0x15, 0x1b, 10, 0, 0);
+    draw_aligned_text(the_text, this_width, 0x1b, 10, 0, 0);
     LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
-    f.footer2 = (int)&text_buffer;
-    f.width = draw_aligned_text(f.footer2, 0x13, 0x19, 0xdc, 0, 0);
-    draw_aligned_text(f.text, f.width, 0x19, 0xe0, 0, 0);
+    this_footer2 = (int)&text_buffer;
+    this_width = draw_aligned_text(this_footer2, 0x13, 0x19, 0xdc, 0, 0);
+    draw_aligned_text(the_text, this_width, 0x19, 0xe0, 0, 0);
     show_area(0, 0, 0x280, 0x1e0);
 function_done:
     ;

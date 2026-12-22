@@ -12,16 +12,12 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_00428040(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-    } _f;
-#pragma pack(pop)
+    int the_title;
 
     return;
     LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
-    _f.title = (int)text_buffer;
-    open_panel(_f.title, 0x1e0, 0x100, 0, (int)DAT_004280b0, (int)DAT_00428180);
+    the_title = (int)text_buffer;
+    open_panel(the_title, 0x1e0, 0x100, 0, (int)DAT_004280b0, (int)DAT_00428180);
     add_panel_buttons(0x10);
     show_panel(0);
 }

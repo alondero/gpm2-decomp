@@ -3,24 +3,20 @@
 
 #include "control.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern int panel_y;
 extern char panel_text[];
-extern char DAT_006e5720[];
-extern char DAT_006e5724[];
-extern char DAT_006e5728[];
-extern char DAT_006e572c[];
-extern char DAT_006e5730[];
-extern char DAT_006e5734[];
-extern char DAT_006e5738[];
-extern char DAT_006e573c[];
-extern char DAT_006e5740[];
-extern char DAT_006e5744[];
-extern char DAT_006e5748[];
-extern char DAT_006e574c[];
-extern char DAT_006e5750[];
-extern char DAT_006e5754[];
-extern char DAT_006e5758[];
-extern char DAT_006e575c[];
 extern int panel_x;
 extern int panel_height;
 extern int panel_width;
@@ -31,23 +27,19 @@ extern int tolower();
 
 void add_panel_control(int value, int label, int x, int y, int tiles, int key, int key_position, int picture, int flags)
 {
-#pragma pack(push, 1)
-    struct {
-        int label;
-        int local_10;
-        int local_c;
-        int local_8;
-        int label_2;
-    } _f;
-#pragma pack(pop)
+    int local_14;
+    int label_2;
+    int this_label;
+    int local_1;
+    int local_2;
 
-    _f.local_10 = 0x1a;
-    _f.local_c = 0;
-    _f.label_2 = label;
+    local_2 = 0x1a;
+    local_1 = 0;
+    label_2 = label;
     panel_controls[panel_control_count].tiles = tiles - 2;
     panel_controls[panel_control_count].value = value;
     panel_controls[panel_control_count].flags = 0;
-    _f.local_8 = tiles - 2 << 5;
+    local_14 = tiles - 2 << 5;
     tiles <<= 5;
     panel_controls[panel_control_count].field_38 = panel_controls[panel_control_count].left + tiles;
     if ((flags & 0x80) != 0) {
@@ -55,19 +47,19 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
     }
     else {
         if ((*(int *)((char *)&flags + 1) & 1) != 0) {
-            x = panel_width - 0x50 - _f.local_8;
+            x = panel_width - 0x50 - local_14;
         }
         else {
             if ((*(int *)((char *)&flags + 1) & 2) != 0) {
-                x = (unsigned int)(panel_width - 0x40 - _f.local_8) >> 1;
+                x = (unsigned int)(panel_width - 0x40 - local_14) >> 1;
             }
             else {
                 if ((*(int *)((char *)&flags + 1) & 0x10) != 0) {
-                    x = (panel_width - 0x50 - _f.local_8) - 0x4a;
+                    x = (panel_width - 0x50 - local_14) - 0x4a;
                 }
                 else {
                     if ((*(int *)((char *)&flags + 1) & 0x20) != 0) {
-                        x = (panel_width - 0x50 - _f.local_8) - 0x94;
+                        x = (panel_width - 0x50 - local_14) - 0x94;
                     }
                     else {
                         if ((*(int *)((char *)&flags + 1) & 4) != 0) {
@@ -98,25 +90,25 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
             if ((flags & 8) != 0) {
                 panel_controls[panel_control_count].type = 8;
                 tiles = 0x14;
-                _f.local_10 = 0x14;
+                local_2 = 0x14;
             }
             else {
                 if ((flags & 0x10) != 0) {
                     panel_controls[panel_control_count].type = 0x10;
                     tiles = 0x14;
-                    _f.local_10 = 0x14;
+                    local_2 = 0x14;
                 }
                 else {
                     if ((flags & 0x20) != 0) {
                         panel_controls[panel_control_count].type = 0x20;
                         tiles = 0x14;
-                        _f.local_10 = 0x14;
+                        local_2 = 0x14;
                     }
                     else {
                         if ((flags & -0x8000) != 0) {
                             panel_controls[panel_control_count].type = -0x8000;
                             tiles = 0x14;
-                            _f.local_10 = 0x14;
+                            local_2 = 0x14;
                         }
                         else {
                             panel_controls[panel_control_count].type = 1;
@@ -129,7 +121,7 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
     panel_controls[panel_control_count].field_14 = picture;
     if (panel_controls[panel_control_count].field_14 != 0 && panel_controls[panel_control_count].type != -0x8000) {
         tiles = 0x3c;
-        _f.local_10 = 0x2c;
+        local_2 = 0x2c;
     }
     if ((flags & 2) == 0) {
         panel_controls[panel_control_count].field_38 = panel_controls[panel_control_count].left + tiles;
@@ -137,26 +129,26 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
     panel_controls[panel_control_count].left = x + panel_x;
     panel_controls[panel_control_count].top = y + panel_y;
     panel_controls[panel_control_count].right = panel_controls[panel_control_count].left + tiles;
-    panel_controls[panel_control_count].bottom = panel_controls[panel_control_count].top + _f.local_10;
+    panel_controls[panel_control_count].bottom = panel_controls[panel_control_count].top + local_2;
     if (key != 0 && key_position != 0 && (*(int *)((char *)&key + 1) & 0x40) == 0) {
         key = tolower(*(char *)(key_position * 1 + label - 1));
     }
     panel_controls[panel_control_count].key = key;
     panel_controls[panel_control_count].field_30 = 0;
     panel_controls[panel_control_count].field_34 = 0;
-    _f.local_c = 0;
-    if (_f.label_2 != 0) {
-        while (*(char *)(_f.label_2) != 0) {
+    local_1 = 0;
+    if (label_2 != 0) {
+        while (*(char *)(label_2) != 0) {
             if (--key_position == 0) {
-                panel_controls[panel_control_count].field_30 = label_letter_width(*(char *)(_f.label_2)) - 1;
-                panel_controls[panel_control_count].field_34 = _f.local_c;
+                panel_controls[panel_control_count].field_30 = label_letter_width(*(char *)(label_2)) - 1;
+                panel_controls[panel_control_count].field_34 = local_1;
             }
-            _f.label = _f.label_2;
-            _f.label_2++;
-            _f.local_c += label_letter_width(*(char *)(_f.label));
+            this_label = label_2;
+            label_2++;
+            local_1 += label_letter_width(*(char *)(this_label));
         }
     }
-    panel_controls[panel_control_count].text_x = panel_controls[panel_control_count].left + (tiles - _f.local_c >> 1);
+    panel_controls[panel_control_count].text_x = panel_controls[panel_control_count].left + (tiles - local_1 >> 1);
     switch (panel_controls[panel_control_count].type) {
     case 1:
         panel_controls[panel_control_count].pressed_picture = 0xc;

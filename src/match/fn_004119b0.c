@@ -5,7 +5,7 @@ void FUN_004119f0();
 int palette_is_black();
 int no_key_action();
 void fade_to_black();
-void FUN_00504cf0();
+void leave_network_game();
 void show_career_options_page();
 
 void __stdcall FUN_004119b0(int param_1, int param_2, int param_3, int param_4)
@@ -14,6 +14,6 @@ void __stdcall FUN_004119b0(int param_1, int param_2, int param_3, int param_4)
     if (palette_is_black() != 0) {
         fade_to_black(no_key_action);
     }
-    FUN_00504cf0();
+    leave_network_game();
     show_career_options_page();
 }

@@ -302,7 +302,7 @@ def neutral_padding(session, header, log=print, limit=20, counts=range(16)):
     texts = []
     # Long functions hold the most expressions whose operand order can move, so they are the best witnesses.
     for source in sorted(match.source_files(), key=lambda item: -item.stat().st_size):
-        text = source.read_text(encoding="utf-8")
+        text = match_records.release_tables(headers, source.read_text(encoding="utf-8"))
         if line in text or match_records.groups(headers, text, tables):
             texts.append((source.stem, match_records.with_header(text, [header])))
         if len(texts) == limit:
@@ -398,7 +398,7 @@ def rewrite_records(paths, session, tables=None, log=print):
     cache = "obj-read-records"
     files, trials = {}, []
     for path in paths:
-        text = path.read_text(encoding="utf-8")
+        text = match_records.release_tables(headers, path.read_text(encoding="utf-8"))
         groups = match_records.groups(headers, text, tables)
         if not groups:
             continue

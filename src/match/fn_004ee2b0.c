@@ -16,7 +16,7 @@
 #undef strcpy
 
 extern unsigned int DAT_005b03e8;
-extern unsigned char DAT_00715008;
+extern unsigned char media_folder;
 extern unsigned char DAT_0071b1e8;
 extern unsigned char DAT_0071b1f0;
 extern unsigned char DAT_0071b1f4;
@@ -30,10 +30,8 @@ int strcpy();
 
 unsigned int FUN_004ee2b0(char *name)
 {
-    struct frame {
-        char path[200];
-        char line[80];
-    } f;
+    char the_line[80];
+    char the_path[200];
 
     if (((name == (char *)0x0) || (*name == 0)) ||
         (strcmp(name, &DAT_0071b1e8) == 0)) {
@@ -44,15 +42,15 @@ unsigned int FUN_004ee2b0(char *name)
     }
     DAT_005b03e8 = fopen(name, &DAT_0071b1f0);
     if (DAT_005b03e8 == 0) {
-        strcpy(f.path, &DAT_00715008);
-        strcat(f.path, name);
-        DAT_005b03e8 = fopen(f.path, &DAT_0071b1f4);
+        strcpy(the_path, &media_folder);
+        strcat(the_path, name);
+        DAT_005b03e8 = fopen(the_path, &DAT_0071b1f4);
         if (DAT_005b03e8 == 0) {
             return 0;
         }
     }
-    fgets(f.line, 0x4e, DAT_005b03e8);
-    if (strcmp(f.line, s__FLI_snd_0071b1f8) != 0) {
+    fgets(the_line, 0x4e, DAT_005b03e8);
+    if (strcmp(the_line, s__FLI_snd_0071b1f8) != 0) {
         return 0;
     }
     FUN_004ee3d0();

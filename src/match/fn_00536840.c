@@ -1,15 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00536840.
 
+#include "network.h"
+
 extern int DAT_0054247c;
-extern int DAT_005424ec;
+extern int connection_window;
 extern char DAT_005424f0[];
 extern int DAT_005498a0;
 extern int DAT_005498b4;
 extern int DAT_005498c4;
 extern int DAT_005498e4;
-extern int DAT_0054ba50;
-extern char DAT_0054cb90[];
+extern int teams_topic;
+extern char computer_name[];
 extern int DAT_0054cc1c;
 extern char DAT_0054cc30;
 extern char DAT_0054ccb0[];
@@ -17,9 +19,9 @@ extern int DAT_0054ce74;
 extern int DAT_0054df30;
 extern char text_buffer[];
 extern int app_instance;
-extern char DAT_0071c810[];
+extern char short_team_names[];
 extern int DAT_0071c8cc;
-extern int DAT_0071c8dc;
+extern int dde_instance;
 extern char DAT_0071cb98[];
 extern int centre_window();
 extern int FUN_005352d0();
@@ -39,28 +41,24 @@ extern int strcpy();
 
 int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int the_text;
+    int text_2;
+    int local_1;
 
     switch (param_2) {
     case 0x110:
-        centre_window(handle, DAT_005424ec);
+        centre_window(handle, connection_window);
         DAT_005498c4 = 3;
         DAT_005498a0 = 1;
         DAT_0054ce74 = handle;
         FUN_00536b90(handle);
         FUN_00536700(handle);
-        sprintf((int)DAT_005424f0, (int)DAT_0071cb98, (int)DAT_0054cb90);
+        sprintf((int)DAT_005424f0, (int)DAT_0071cb98, (int)computer_name);
         DAT_0054247c = GetDlgItem(handle, 0x3f7);
         SetWindowTextA(DAT_0054247c, (int)DAT_005424f0);
         LoadStringA(app_instance, 0x3e92, (int)text_buffer, 0xff);
-        _f.text_2 = (int)text_buffer;
-        SetWindowTextA(handle, _f.text_2);
+        text_2 = (int)text_buffer;
+        SetWindowTextA(handle, text_2);
         return 1;
     case 0x111:
         switch ((unsigned int)param_3) {
@@ -69,9 +67,9 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
             case 1:
                 DAT_0054cc1c = SendDlgItemMessageA(handle, 0x3f5, 0x147, 0, 0);
                 DAT_0054cc1c = SendDlgItemMessageA(handle, 0x3f5, 0x150, DAT_0054cc1c, 0);
-                FUN_00536cd0(_f.local_4);
-                strcpy((int)(DAT_0054ccb0 + 0x18), (int)(DAT_0071c810 + DAT_0054cc1c * 0xa));
-                DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054ba50);
+                FUN_00536cd0(local_1);
+                strcpy((int)(link_machines[0].team_name), (int)(short_team_names + DAT_0054cc1c * 0xa));
+                DdePostAdvise(dde_instance, DAT_005498e4, teams_topic);
                 break;
             }
             return 1;
@@ -79,8 +77,8 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
         case 0x3e9:
             if (DAT_0071c8cc == 0) {
                 LoadStringA(app_instance, 0x3e94, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                if (MessageBoxA(handle, _f.text, "Grand Prix Manager 2", 0x24) == 6) {
+                the_text = (int)text_buffer;
+                if (MessageBoxA(handle, the_text, "Grand Prix Manager 2", 0x24) == 6) {
                     EndDialog(handle, 0);
                     DAT_0054cc30 = 3;
                 }
@@ -91,7 +89,7 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
             else {
                 DAT_005498b4 = 1;
                 DAT_005498a0 = 0;
-                DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054df30);
+                DdePostAdvise(dde_instance, DAT_005498e4, DAT_0054df30);
                 wait_for_messages(0x7d0);
                 EndDialog(handle, 0);
                 if (param_3 == 3) {
@@ -107,7 +105,7 @@ int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
             DAT_0054cc30 = 0;
             *(char *)DAT_0054ccb0 = 0;
             DAT_005498b4 = 1;
-            DdePostAdvise(DAT_0071c8dc, DAT_005498e4, DAT_0054ba50);
+            DdePostAdvise(dde_instance, DAT_005498e4, teams_topic);
             wait_for_messages(0xfa0);
             FUN_005352d0(0, 0, 0, 0);
             return 1;

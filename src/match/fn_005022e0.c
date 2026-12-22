@@ -3,18 +3,17 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "transport.h"
 #include "staff.h"
 #include "chassis.h"
 #include "team.h"
 
 extern int unused_0;
-extern unsigned char DAT_006515b0;
-extern unsigned char DAT_0069d25e;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_006ac4fc;
-extern unsigned char DAT_006ad16c;
-extern unsigned char DAT_006b3d4c;
-extern unsigned char DAT_006b4780;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_0;
 
 void FUN_005022e0(LPCSTR name)
 {
@@ -31,7 +30,7 @@ void FUN_005022e0(LPCSTR name)
     if (f.file != -1) {
         _lread(f.file, &f.local_c, 4);
         _lread(f.file, &teams[f.local_c], 0xe78);
-        _lread(f.file, &DAT_006515b0 + f.local_c * 0x62, 0x62);
+        _lread(f.file, team_transport[f.local_c].taken, 0x62);
         _lread(f.file, chassis[f.local_c], 0x90);
         _lread(f.file, (LPVOID)(((char *)chassis[f.local_c]) + 0x90), 0x90);
         _lread(f.file, (LPVOID)(((char *)chassis[f.local_c]) + 0x120), 0x90);

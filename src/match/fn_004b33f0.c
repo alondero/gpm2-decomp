@@ -6,15 +6,15 @@
 
 extern int DAT_0061b254;
 extern int main_window;
-extern int DAT_007191ec;
-int FUN_004810e0(void);
+extern int wanted_music;
+int play_race_tune(void);
 
 void FUN_004b33f0(void)
 {
     DAT_0061b254 = DAT_0061b254 + 1;
-    if (DAT_007191ec <= DAT_0061b254) {
+    if (wanted_music <= DAT_0061b254) {
         KillTimer(main_window, 0x47);
-        FUN_004810e0();
-        DAT_007191ec = 0;
+        play_race_tune();
+        wanted_music = 0;
     }
 }

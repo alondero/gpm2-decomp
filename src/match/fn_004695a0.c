@@ -37,17 +37,15 @@ int seat_and_car_page_action(void);
 
 void show_seat_and_car_page(void)
 {
-    struct {
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int index;
-        int graphics;
-        int result;
-    } s;
+    int this_graphics;
+    char *this_slot0;
+    int the_index;
+    char *this_slot1;
+    int result_2;
+    char *this_slot2;
+    char *this_slot4;
+    char *this_slot5;
+    char *this_slot3;
 
     control_pictures = page_button_pictures;
     page_choice_1 = (int)player_team;
@@ -58,37 +56,37 @@ void show_seat_and_car_page(void)
     add_control(2, &DAT_00717b74, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     add_control(2, &DAT_00717b78, 0x23a, 0x167, 2, 0x400d, 1, 5, 0);
     LoadStringA(app_instance, 0x1bfb, &text_buffer, 0xff);
-    s.slot0 = &text_buffer;
-    add_control(2, s.slot0, 6, 0x1a3, 2, 0x31, 0, 0, 0);
+    this_slot0 = &text_buffer;
+    add_control(2, this_slot0, 6, 0x1a3, 2, 0x31, 0, 0, 0);
     LoadStringA(app_instance, 0x1bfb, &text_buffer, 0xff);
-    s.slot1 = &text_buffer;
-    add_control(2, s.slot1, 200, 0x1a3, 2, 0x32, 0, 0, 0);
+    this_slot1 = &text_buffer;
+    add_control(2, this_slot1, 200, 0x1a3, 2, 0x32, 0, 0, 0);
     LoadStringA(app_instance, 0x1bfb, &text_buffer, 0xff);
-    s.slot2 = &text_buffer;
-    add_control(2, s.slot2, 0x1a4, 0x1a3, 2, 0x33, 0, 0, 0);
+    this_slot2 = &text_buffer;
+    add_control(2, this_slot2, 0x1a4, 0x1a3, 2, 0x33, 0, 0, 0);
     LoadStringA(app_instance, 0x3ae0, &text_buffer, 0xff);
-    s.slot3 = &text_buffer;
-    add_control(2, s.slot3, 6, 0x182, 2, 0x71, 0, 0, 0);
+    this_slot3 = &text_buffer;
+    add_control(2, this_slot3, 6, 0x182, 2, 0x71, 0, 0, 0);
     LoadStringA(app_instance, 0x3ae0, &text_buffer, 0xff);
-    s.slot4 = &text_buffer;
-    add_control(2, s.slot4, 200, 0x182, 2, 0x77, 0, 0, 0);
+    this_slot4 = &text_buffer;
+    add_control(2, this_slot4, 200, 0x182, 2, 0x77, 0, 0, 0);
     LoadStringA(app_instance, 0x3ae0, &text_buffer, 0xff);
-    s.slot5 = &text_buffer;
-    add_control(2, s.slot5, 0x1a4, 0x182, 2, 0x65, 0, 0, 0);
-    s.graphics = graphics_buffer;
-    for (s.index = 0; s.index < 3; s.index = s.index + 1) {
-        load_file_block(s_redbloks_edy_00717b7c, s.index * 0x441 + scratch_buffer, 0x441,
-            teams[player_team].car_number[s.index]);
-        s.result = find_driver((int)player_team, s.index);
-        if (s.result != 0) {
-            s.result = s.result - 1;
-            *(int *)(&DAT_00680f70 + s.index * 4) = s.result;
-            load_file_block(s_helm1_edy_00717b8c, s.graphics, 0x1000, helmet_number(s.result));
-            s.graphics = s.graphics + 0x1000;
+    this_slot5 = &text_buffer;
+    add_control(2, this_slot5, 0x1a4, 0x182, 2, 0x65, 0, 0, 0);
+    this_graphics = graphics_buffer;
+    for (the_index = 0; the_index < 3; the_index = the_index + 1) {
+        load_file_block(s_redbloks_edy_00717b7c, the_index * 0x441 + scratch_buffer, 0x441,
+            teams[player_team].car_number[the_index]);
+        result_2 = find_driver((int)player_team, the_index);
+        if (result_2 != 0) {
+            result_2 = result_2 - 1;
+            *(int *)(&DAT_00680f70 + the_index * 4) = result_2;
+            load_file_block(s_helm1_edy_00717b8c, this_graphics, 0x1000, helmet_number(result_2));
+            this_graphics = this_graphics + 0x1000;
         }
         else {
-            disable_control(s.index + 3);
-            disable_control(s.index + 6);
+            disable_control(the_index + 3);
+            disable_control(the_index + 6);
         }
     }
     load_file_block(s_redbloks_edy_00717b98, scratch_buffer + 0x882, 0x441, 0x1c);

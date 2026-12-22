@@ -1,58 +1,54 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6b20.
 
+#include "popup.h"
+
 extern int network_players;
-extern char DAT_005c94a0[];
-extern char DAT_005c94a4[];
 extern int saved_screen;
 
-int FUN_004d6b20(int param_1)
+int tag_player_touches(int player)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_18;
-        int local_14;
-        int local_10;
-        int local_c;
-        int local_8;
-        int i;
-    } _f;
-#pragma pack(pop)
+    int local_1;
+    int i;
+    int local_4;
+    int local_5;
+    int local_3;
+    int local_c;
 
-    _f.local_10 = *(int *)(DAT_005c94a0 + param_1 * 0xc);
-    _f.local_14 = *(int *)(DAT_005c94a4 + param_1 * 0xc);
-    for (_f.i = 0; ((&network_players)[0] + 0) > _f.i; _f.i++) {
-        if (((&param_1)[0] + 0) != _f.i) {
-            _f.local_8 = *(int *)(DAT_005c94a0 + _f.i * 0xc);
-            _f.local_c = *(int *)(DAT_005c94a4 + _f.i * 0xc);
-            if (((_f.local_8 + 0) <= _f.local_10 && _f.local_8 + 0x10 >= _f.local_10 && (_f.local_c + 0) <= _f.local_14 && _f.local_c + 0x10 >= _f.local_14) || (_f.local_10 + 0x10 >= _f.local_8 && _f.local_10 + 0x10 <= _f.local_8 + 0x10 && (_f.local_c + 0) <= _f.local_14 && _f.local_c + 0x10 >= _f.local_14) || (_f.local_10 + 0x10 >= _f.local_8 && _f.local_10 + 0x10 <= _f.local_8 + 0x10 && _f.local_14 + 0x10 >= _f.local_c && (_f.local_c + 0x10 + 0) >= _f.local_14 + 0x10) || ((_f.local_8 + 0) <= _f.local_10 && _f.local_8 + 0x10 >= _f.local_10 && _f.local_14 + 0x10 >= _f.local_c && (_f.local_c + 0x10 + 0) >= _f.local_14 + 0x10)) {
-                return _f.i + 1;
+    local_3 = tag_players[player].x;
+    local_4 = tag_players[player].y;
+    for (i = 0; ((&network_players)[0] + 0) > i; i++) {
+        if (((&player)[0] + 0) != i) {
+            local_1 = tag_players[i].x;
+            local_c = tag_players[i].y;
+            if (((local_1 + 0) <= local_3 && local_1 + 0x10 >= local_3 && (local_c + 0) <= local_4 && local_c + 0x10 >= local_4) || (local_3 + 0x10 >= local_1 && local_3 + 0x10 <= local_1 + 0x10 && (local_c + 0) <= local_4 && local_c + 0x10 >= local_4) || (local_3 + 0x10 >= local_1 && local_3 + 0x10 <= local_1 + 0x10 && local_4 + 0x10 >= local_c && (local_c + 0x10 + 0) >= local_4 + 0x10) || ((local_1 + 0) <= local_3 && local_1 + 0x10 >= local_3 && local_4 + 0x10 >= local_c && (local_c + 0x10 + 0) >= local_4 + 0x10)) {
+                return i + 1;
             }
         }
     }
-    _f.local_8 = _f.local_10;
-    _f.local_c = _f.local_14;
-    for (_f.i = 0; _f.i < 4; _f.i++) {
-        _f.local_10 = _f.local_8;
-        _f.local_14 = _f.local_c;
-        switch (_f.i) {
+    local_1 = local_3;
+    local_c = local_4;
+    for (i = 0; i < 4; i++) {
+        local_3 = local_1;
+        local_4 = local_c;
+        switch (i) {
         case 1:
-            _f.local_10 += 0x10;
+            local_3 += 0x10;
             break;
         case 2:
-            _f.local_14 += 0x10;
+            local_4 += 0x10;
             break;
         case 3:
-            _f.local_10 += 0x10;
-            _f.local_14 += 0x10;
+            local_3 += 0x10;
+            local_4 += 0x10;
             break;
         }
-        _f.local_18 = *(unsigned char *)(_f.local_14 * 0x280 + _f.local_10 + saved_screen);
-        if (_f.local_18 > 0xc8) {
+        local_5 = *(unsigned char *)(local_4 * 0x280 + local_3 + saved_screen);
+        if (local_5 > 0xc8) {
             return 5;
         }
         else {
-            if (_f.local_18 > 0x80) {
+            if (local_5 > 0x80) {
                 return 6;
             }
         }

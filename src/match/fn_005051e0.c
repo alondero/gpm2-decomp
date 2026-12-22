@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005051e0.
 
-extern int DAT_0057b2d2;
+extern int chat_window;
 
 int FUN_005051e0()
 {
-    if (DAT_0057b2d2 != 0) {
+    if (chat_window != 0) {
         return 1;
     } else {
         return 0;

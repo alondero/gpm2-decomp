@@ -26,44 +26,42 @@ int sprintf();
 
 void show_loan_amount_panel(int param_1)
 {
-    struct {
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-    } s;
+    char *this_slot0;
+    char *this_slot1;
+    char *this_slot2;
+    char *this_slot3;
+    char *this_slot4;
+    char *this_slot5;
     char this_text [80];
 
     page_choice_1 = param_1;
     if (param_1 == 1) {
         LoadStringA(app_instance, 0x2430, &text_buffer, 0xff);
-        s.slot0 = &text_buffer;
-        open_panel(s.slot0, 0x118, 0xb4, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
+        this_slot0 = &text_buffer;
+        open_panel(this_slot0, 0x118, 0xb4, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
     }
     else {
         LoadStringA(app_instance, 0x2430, &text_buffer, 0xff);
-        s.slot1 = &text_buffer;
-        open_panel(s.slot1, 0x118, 0xaa, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
+        this_slot1 = &text_buffer;
+        open_panel(this_slot1, 0x118, 0xaa, 2, (void *)draw_loan_amount_panel, (void *)loan_amount_panel_action);
     }
     panel_y = 0x82;
     panel_x = panel_y;
     if (param_1 == 1) {
         LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-        s.slot2 = &text_buffer;
-        add_panel_control(0, s.slot2, 0, 0, 2, 0x6f, 1, 0, 0x4100);
+        this_slot2 = &text_buffer;
+        add_panel_control(0, this_slot2, 0, 0, 2, 0x6f, 1, 0, 0x4100);
         LoadStringA(app_instance, 0x225e, &text_buffer, 0xff);
-        s.slot3 = &text_buffer;
-        add_panel_control(0, s.slot3, 0, 0, 3, 0x61, 1, 0, 0x5000);
+        this_slot3 = &text_buffer;
+        add_panel_control(0, this_slot3, 0, 0, 3, 0x61, 1, 0, 0x5000);
     }
     else {
         LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
-        s.slot4 = &text_buffer;
-        add_panel_control(0, s.slot4, 0, 0, 2, 0x6f, 1, 0, 0x4100);
+        this_slot4 = &text_buffer;
+        add_panel_control(0, this_slot4, 0, 0, 2, 0x6f, 1, 0, 0x4100);
         LoadStringA(app_instance, 0x225f, &text_buffer, 0xff);
-        s.slot5 = &text_buffer;
-        add_panel_control(0, s.slot5, 0, 0, 3, 0x6d, 1, 0, 0x5000);
+        this_slot5 = &text_buffer;
+        add_panel_control(0, this_slot5, 0, 0, 3, 0x6d, 1, 0, 0x5000);
     }
     if (param_1 == 1) {
         sprintf(this_text, &DAT_00717dc0, FUN_00475610());

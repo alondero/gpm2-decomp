@@ -7,7 +7,7 @@ extern char DAT_006e575c;
 extern int panel_control_count;
 char mouse_is_inside(unsigned int left, int top, unsigned int right, int bottom);
 
-int FUN_004074b0(void)
+int panel_control_under_mouse(void)
 {
     int index;
 

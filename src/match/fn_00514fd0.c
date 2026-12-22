@@ -40,7 +40,7 @@ extern int show_message_box();
 extern int draw_control();
 extern int shade_control();
 extern int enable_control();
-extern int FUN_00450620();
+extern int stop_page_key_timers();
 extern int load_internals_page();
 extern int load_externals_page();
 extern int load_driver_aids_page();
@@ -59,7 +59,7 @@ extern int FUN_00516bb0();
 extern int FUN_00516ca0();
 extern int show_pit_repair_panel();
 extern int show_driver_orders_panel();
-extern int FUN_00523150();
+extern int add_system_menu();
 extern int FUN_00528bb0();
 extern int FUN_0052fd50();
 extern int FUN_0052ffd0();
@@ -183,7 +183,7 @@ void pit_stops_page_action(void)
             send_packet(0x74, 0, 0xfc, 0, (int)&_f.control, 0x18);
         }
         if (network_mode != 0) {
-            FUN_00523150();
+            add_system_menu();
         }
         FUN_00516460();
         return;
@@ -217,7 +217,7 @@ void pit_stops_page_action(void)
                     }
                     else {
                         draw_control(active_control, 0);
-                        FUN_00450620();
+                        stop_page_key_timers();
                         active_control = 0x270f;
                         LoadStringA(app_instance, 0x1cb8, (int)title_buffer, 0xff);
                         _f.title_7 = (int)title_buffer;

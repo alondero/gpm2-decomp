@@ -31,146 +31,142 @@ extern int sprintf();
 
 void FUN_00457ed0(int param_1, int param_2)
 {
-#pragma pack(push, 1)
-    struct {
-        int format;
-        int text;
-        int text_2;
-        int format_2;
-        int format_3;
-        int x;
-        int x_2;
-        char local_58[4];
-        int local_54;
-        int old_object;
-        char local_4c[4];
-        int local_48;
-        int x_3;
-        char text_3[40];
-        int old_object_2;
-        int x_4;
-        int height;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    char text[40];
+    int old_object_4;
+    int local_8;
+    int local_9;
+    int old_object_n;
+    int format_a;
+    int x;
+    int local_3;
+    int format_p;
+    int x_4;
+    int format_2;
+    int height_2;
+    int text_h;
+    int x_l;
+    char local_4[4];
+    char local_2[4];
+    int m;
+    int text_8;
+    int local_13;
+    int local_1;
 
-    _f.local_c = 1;
-    _f.local_8 = 0;
-    _f.local_4 = 0;
-    _f.old_object = SelectObject(memory_dc, CreateBrushIndirect((int)&_f.local_c));
-    _f.old_object_2 = SelectObject(memory_dc, CreatePen(0, 2, 0xffffff));
+    local_9 = 1;
+    local_13 = 0;
+    local_8 = 0;
+    old_object_4 = SelectObject(memory_dc, CreateBrushIndirect((int)&local_9));
+    old_object_n = SelectObject(memory_dc, CreatePen(0, 2, 0xffffff));
     if (param_1 == 1) {
-        _f.x_4 = 0x1ec;
-        _f.height = 0x5e;
-        _f.x_3 = 0x232;
+        x_4 = 0x1ec;
+        height_2 = 0x5e;
+        x = 0x232;
     }
     else {
         if (param_1 == 4) {
-            _f.x_4 = 0xc5;
-            _f.height = 0xf2;
-            _f.x_3 = 0x179;
+            x_4 = 0xc5;
+            height_2 = 0xf2;
+            x = 0x179;
         }
         else {
-            _f.x_4 = 0x1ee;
-            _f.height = 0x58;
-            _f.x_3 = 0x234;
+            x_4 = 0x1ee;
+            height_2 = 0x58;
+            x = 0x234;
         }
     }
     if (param_2 != 0) {
         if (param_1 == 4) {
-            restore_area(_f.x_4 - 2, 0xb2, 0x41, 0x41);
-            restore_area(_f.x_3 - 2, 0xb2, 0x41, 0x41);
+            restore_area(x_4 - 2, 0xb2, 0x41, 0x41);
+            restore_area(x - 2, 0xb2, 0x41, 0x41);
         }
         else {
-            restore_area(_f.x_4 - 2, 0x1a, 0x89, _f.height);
+            restore_area(x_4 - 2, 0x1a, 0x89, height_2);
         }
     }
-    *(double *)_f.local_4c = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * DAT_00714058 / DAT_00714060;
-    *(double *)_f.local_4c = cos(*(int *)_f.local_4c, _f.local_48);
-    *(double *)_f.local_4c = *(double *)_f.local_4c * DAT_00714070;
-    *(double *)_f.local_58 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * DAT_00714058 / DAT_00714060;
-    *(double *)_f.local_58 = -sin(*(int *)_f.local_58, _f.local_54);
-    if ((*(double *)_f.local_58 = *(double *)_f.local_58 * DAT_00714070) == DAT_00714078) {
-        *(int *)_f.local_58 = 0;
-        _f.local_54 = -0x40100000;
+    *(double *)local_2 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * DAT_00714058 / DAT_00714060;
+    *(double *)local_2 = cos(*(int *)local_2, local_1);
+    *(double *)local_2 = *(double *)local_2 * DAT_00714070;
+    *(double *)local_4 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * DAT_00714058 / DAT_00714060;
+    *(double *)local_4 = -sin(*(int *)local_4, local_3);
+    if ((*(double *)local_4 = *(double *)local_4 * DAT_00714070) == DAT_00714078) {
+        *(int *)local_4 = 0;
+        local_3 = -0x40100000;
     }
-    if (*(double *)_f.local_4c <= DAT_00714088) {
-        *(int *)_f.local_4c = 0;
-        _f.local_48 = -0x40100000;
+    if (*(double *)local_2 <= DAT_00714088) {
+        *(int *)local_2 = 0;
+        local_1 = -0x40100000;
     }
     if (chassis[page_choice_1][page_choice_2].front_wing != 0) {
-        Pie(memory_dc, _f.x_4 - 0x3c, _f.height - 0x3c, _f.x_4 + 0x3c, _f.height + 0x3c, _f.x_4 + 0x3c, _f.height, _f.x_4 + (int)*(double *)_f.local_4c, _f.height + (int)*(double *)_f.local_58);
+        Pie(memory_dc, x_4 - 0x3c, height_2 - 0x3c, x_4 + 0x3c, height_2 + 0x3c, x_4 + 0x3c, height_2, x_4 + (int)*(double *)local_2, height_2 + (int)*(double *)local_4);
     }
     else {
-        MoveToEx(memory_dc, _f.x_4, _f.height, 0);
-        LineTo(memory_dc, _f.x_4 + 0x3c, _f.height);
+        MoveToEx(memory_dc, x_4, height_2, 0);
+        LineTo(memory_dc, x_4 + 0x3c, height_2);
     }
-    *(double *)_f.local_4c = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * DAT_00714058 / DAT_00714060;
-    *(double *)_f.local_4c = cos(*(int *)_f.local_4c, _f.local_48);
-    *(double *)_f.local_4c = *(double *)_f.local_4c * DAT_00714070;
-    *(double *)_f.local_58 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * DAT_00714058 / DAT_00714060;
-    *(double *)_f.local_58 = -sin(*(int *)_f.local_58, _f.local_54);
-    *(double *)_f.local_58 = *(double *)_f.local_58 * DAT_00714070;
-    if (*(double *)_f.local_4c <= DAT_00714088) {
-        *(int *)_f.local_4c = 0;
-        _f.local_48 = -0x40100000;
+    *(double *)local_2 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * DAT_00714058 / DAT_00714060;
+    *(double *)local_2 = cos(*(int *)local_2, local_1);
+    *(double *)local_2 = *(double *)local_2 * DAT_00714070;
+    *(double *)local_4 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * DAT_00714058 / DAT_00714060;
+    *(double *)local_4 = -sin(*(int *)local_4, local_3);
+    *(double *)local_4 = *(double *)local_4 * DAT_00714070;
+    if (*(double *)local_2 <= DAT_00714088) {
+        *(int *)local_2 = 0;
+        local_1 = -0x40100000;
     }
-    if (*(double *)_f.local_58 == DAT_00714078) {
-        *(int *)_f.local_58 = 0;
-        _f.local_54 = -0x40100000;
+    if (*(double *)local_4 == DAT_00714078) {
+        *(int *)local_4 = 0;
+        local_3 = -0x40100000;
     }
     if (chassis[page_choice_1][page_choice_2].rear_wing != 0) {
-        Pie(memory_dc, _f.x_3 - 0x3c, _f.height - 0x3c, _f.x_3 + 0x3c, _f.height + 0x3c, _f.x_3 + 0x3c, _f.height, _f.x_3 + (int)*(double *)_f.local_4c, _f.height + (int)*(double *)_f.local_58);
+        Pie(memory_dc, x - 0x3c, height_2 - 0x3c, x + 0x3c, height_2 + 0x3c, x + 0x3c, height_2, x + (int)*(double *)local_2, height_2 + (int)*(double *)local_4);
     }
     else {
-        MoveToEx(memory_dc, _f.x_3, _f.height, 0);
-        LineTo(memory_dc, _f.x_3 + 0x3c, _f.height);
+        MoveToEx(memory_dc, x, height_2, 0);
+        LineTo(memory_dc, x + 0x3c, height_2);
     }
-    *(int *)_f.local_58 = 0;
-    _f.local_54 = 0x4056c000;
+    *(int *)local_4 = 0;
+    local_3 = 0x4056c000;
     if (param_1 == 1) {
-        *(int *)_f.local_58 = 0;
-        _f.local_54 = 0x405b0000;
+        *(int *)local_4 = 0;
+        local_3 = 0x405b0000;
     }
     else {
         LoadStringA(app_instance, 0x1a1a, (int)text_buffer, 0xff);
-        _f.format_3 = (int)text_buffer;
-        sprintf((int)_f.text_3, _f.format_3);
+        format_p = (int)text_buffer;
+        sprintf((int)text, format_p);
     }
     LoadStringA(app_instance, 0x1a1b, (int)text_buffer, 0xff);
-    _f.format_2 = (int)text_buffer;
-    sprintf((int)_f.text_3, _f.format_2, chassis[page_choice_1][page_choice_2].front_wing);
+    format_a = (int)text_buffer;
+    sprintf((int)text, format_a, chassis[page_choice_1][page_choice_2].front_wing);
     if (param_1 == 4) {
-        _f.x_2 = 0x96;
-        _f.x = 0x147;
+        x_l = 0x96;
+        m = 0x147;
         text_colour = 0xb;
         LoadStringA(app_instance, 0x26b4, (int)text_buffer, 0xff);
-        _f.text_2 = (int)text_buffer;
-        draw_text(_f.text_2, _f.x_2, 0xb7, 0);
+        text_8 = (int)text_buffer;
+        draw_text(text_8, x_l, 0xb7, 0);
         LoadStringA(app_instance, 0x26b5, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        draw_text(_f.text, _f.x, 0xb7, 0);
+        text_h = (int)text_buffer;
+        draw_text(text_h, m, 0xb7, 0);
     }
     else {
         text_colour = 0xb;
-        draw_text((int)_f.text_3, _f.x_4, (int)*(double *)_f.local_58, 0);
+        draw_text((int)text, x_4, (int)*(double *)local_4, 0);
         LoadStringA(app_instance, 0x1a1c, (int)text_buffer, 0xff);
-        _f.format = (int)text_buffer;
-        sprintf((int)_f.text_3, _f.format, chassis[page_choice_1][page_choice_2].rear_wing);
+        format_2 = (int)text_buffer;
+        sprintf((int)text, format_2, chassis[page_choice_1][page_choice_2].rear_wing);
         text_colour = 0xb;
-        draw_text((int)_f.text_3, _f.x_3, (int)*(double *)_f.local_58, 0);
+        draw_text((int)text, x, (int)*(double *)local_4, 0);
     }
-    DeleteObject(SelectObject(memory_dc, _f.old_object));
-    DeleteObject(SelectObject(memory_dc, _f.old_object_2));
+    DeleteObject(SelectObject(memory_dc, old_object_4));
+    DeleteObject(SelectObject(memory_dc, old_object_n));
     if (param_2 != 0) {
         if (param_1 == 4) {
-            show_area(_f.x_4 - 2, 0xb2, 0x41, 0x46);
-            show_area(_f.x_3 - 2, 0xb2, 0x41, 0x46);
+            show_area(x_4 - 2, 0xb2, 0x41, 0x46);
+            show_area(x - 2, 0xb2, 0x41, 0x46);
         }
         else {
-            show_area(_f.x_4 - 2, 0x1a, 0x89, _f.height);
+            show_area(x_4 - 2, 0x1a, 0x89, height_2);
         }
     }
 }

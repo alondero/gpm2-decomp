@@ -11,7 +11,7 @@ extern char DAT_00638d00;
 extern short focus_car;
 extern char text_buffer;
 extern int app_instance;
-extern char DAT_00715080;
+extern char page_background;
 extern short track_number;
 extern char s_tracks_track_d_pcx_00718a74[];
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
@@ -24,39 +24,37 @@ int sprintf();
 
 void draw_grid_editor_page(void)
 {
-    struct {
-        int third;
-        int second;
-        int first;
-        int counter;
-        char buffer[52];
-    } local_44;
+    char the_buffer[52];
+    int first_8;
+    int the_counter;
+    int the_second;
+    int this_third;
 
-    local_44.counter = 0;
-    sprintf(local_44.buffer, s_tracks_track_d_pcx_00718a74, (int)track_number);
-    if (DAT_00715080 != 18) {
-        load_backdrop(local_44.buffer, 4);
+    the_counter = 0;
+    sprintf(the_buffer, s_tracks_track_d_pcx_00718a74, (int)track_number);
+    if (page_background != 18) {
+        load_backdrop(the_buffer, 4);
         save_screen();
-        DAT_00715080 = 18;
+        page_background = 18;
     }
     else {
         restore_screen();
     }
-    for (; local_44.counter < 0x1a; local_44.counter = local_44.counter + 1) {
-        draw_picture((int)cars[local_44.counter].heading,
-            (int)cars[local_44.counter].x,
-            (int)cars[local_44.counter].y, 8, 8, &DAT_00638d00);
-        draw_number((int)cars[local_44.counter].x, 0x14, local_44.counter * 0xf + 0x14, 0);
-        draw_number((int)cars[local_44.counter].y, 0x46, local_44.counter * 0xf + 0x14, 0);
+    for (; the_counter < 0x1a; the_counter = the_counter + 1) {
+        draw_picture((int)cars[the_counter].heading,
+            (int)cars[the_counter].x,
+            (int)cars[the_counter].y, 8, 8, &DAT_00638d00);
+        draw_number((int)cars[the_counter].x, 0x14, the_counter * 0xf + 0x14, 0);
+        draw_number((int)cars[the_counter].y, 0x46, the_counter * 0xf + 0x14, 0);
     }
     LoadStringA(app_instance, 0x1c0c, &text_buffer, 0xff);
-    local_44.first = (int)&text_buffer;
-    draw_text(local_44.first, 0xbe, 0xfe, 0);
+    first_8 = (int)&text_buffer;
+    draw_text(first_8, 0xbe, 0xfe, 0);
     LoadStringA(app_instance, 0x1c0d, &text_buffer, 0xff);
-    local_44.second = (int)&text_buffer;
-    draw_text(local_44.second, 0xbe, 0xd6, 0);
+    the_second = (int)&text_buffer;
+    draw_text(the_second, 0xbe, 0xd6, 0);
     LoadStringA(app_instance, 0x1c0e, &text_buffer, 0xff);
-    local_44.third = (int)&text_buffer;
-    draw_text(local_44.third, 0x1cc, 0x168, 0);
+    this_third = (int)&text_buffer;
+    draw_text(this_third, 0x1cc, 0x168, 0);
     draw_number((int)focus_car, 0x1cc, 0x186, 0);
 }

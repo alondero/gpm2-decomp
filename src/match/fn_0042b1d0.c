@@ -9,18 +9,16 @@ int find_driver(unsigned int team, unsigned int seat);
 
 unsigned int FUN_0042b1d0(unsigned int team, unsigned int param_2)
 {
-    struct {
-        unsigned char *rec;
-        int result;
-        int index;
-    } frame;
+    int the_index;
+    int the_result;
+    unsigned char *the_rec;
 
-    frame.index = find_driver(team, param_2) - 1;
-    if ((frame.index >= 0) && (FUN_0042b140(team, param_2) != 0)) {
-        frame.rec = next_contract(team, param_2);
-        frame.result = (int)drivers[frame.index].contract_races_left <= (int)*(short *)(frame.rec + 0x32)
-            ? (int)*(short *)(frame.rec + 0x32) : (int)drivers[frame.index].contract_races_left;
-        return frame.result;
+    the_index = find_driver(team, param_2) - 1;
+    if ((the_index >= 0) && (FUN_0042b140(team, param_2) != 0)) {
+        the_rec = next_contract(team, param_2);
+        the_result = (int)drivers[the_index].contract_races_left <= (int)*(short *)(the_rec + 0x32)
+            ? (int)*(short *)(the_rec + 0x32) : (int)drivers[the_index].contract_races_left;
+        return the_result;
     }
     else {
         return 0;

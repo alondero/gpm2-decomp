@@ -31,7 +31,7 @@ extern int fitted_part();
 extern int FUN_00457d80();
 extern int FUN_0046d020();
 extern int FUN_0049d640();
-extern int FUN_004ce400();
+extern int part_can_be_changed();
 extern int FUN_004d1cb0();
 extern int FUN_004d1d60();
 extern int FUN_004e26c0();
@@ -136,7 +136,7 @@ void FUN_0045c0a0(int param_1)
             }
             if (teams[team_4].control == 1) {
                 for (component_7 = 0; component_7 < 0x13; component_7++) {
-                    if (*(unsigned char *)(component_7 + part_2 + 0x56) == 0 && FUN_004ce400(team_4, seat, component_7) != 0) {
+                    if (*(unsigned char *)(component_7 + part_2 + 0x56) == 0 && part_can_be_changed(team_4, seat, component_7) != 0) {
                         local_c0_h -= 0x3c;
                     }
                 }

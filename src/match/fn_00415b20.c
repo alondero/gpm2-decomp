@@ -15,7 +15,7 @@ extern int panel_control;
 int close_panel(int flags);
 int refresh_panel();
 int draw_driver_new_role_panel(void);
-int FUN_0042b430(void);
+int send_driver_teams(void);
 int find_driver(unsigned int team, unsigned int seat);
 int show_page_busy(int flags);
 int show_page(int flags);
@@ -23,12 +23,10 @@ int FUN_005022a0(int param_1, int param_2, int param_3);
 
 void driver_new_role_panel_action(void)
 {
-    struct {
-        int first;
-        int second;
-    } f;
-#define first f.first
-#define second f.second
+    int the_first;
+    int this_second;
+#define first the_first
+#define second this_second
 
     switch(panel_control) {
     case 0:
@@ -78,7 +76,7 @@ void driver_new_role_panel_action(void)
             }
             FUN_005022a0(first, 0xb, 1);
             FUN_005022a0(second, 0xb, 0xffffffff);
-            FUN_0042b430();
+            send_driver_teams();
             show_page_busy(0);
         }
         break;

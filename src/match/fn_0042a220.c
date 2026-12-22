@@ -22,43 +22,39 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_0042a220(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int label;
-        int label_2;
-        int title_2;
-        int count;
-        int driver;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int count_7;
+    int local_8;
+    int driver_2;
+    int label_4;
+    int title_2;
+    int this_title;
+    int the_label;
+    int the_text;
 
     LoadStringA(app_instance, 0x1914, (int)text_buffer, 0xff);
-    _f.title_2 = (int)text_buffer;
-    open_panel(_f.title_2, 0, 0, 1, (int)DAT_0042a450, (int)DAT_0042a9b0);
+    title_2 = (int)text_buffer;
+    open_panel(title_2, 0, 0, 1, (int)DAT_0042a450, (int)DAT_0042a9b0);
     LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
-    _f.label_2 = (int)text_buffer;
-    add_panel_control(0, _f.label_2, 0, 0, 2, 0x6f, 1, 0, 0x4100);
+    label_4 = (int)text_buffer;
+    add_panel_control(0, label_4, 0, 0, 2, 0x6f, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x1ef1, (int)text_buffer, 0xff);
-    _f.label = (int)text_buffer;
-    add_panel_control(0, _f.label, 0, 0, 2, 0x66, 2, 0, 0x5000);
-    _f.count = 0;
+    the_label = (int)text_buffer;
+    add_panel_control(0, the_label, 0, 0, 2, 0x66, 2, 0, 0x5000);
+    count_7 = 0;
     DAT_006b7580 = 2;
-    for (_f.driver = 0; _f.driver < 0x4e; _f.driver++) {
-        _f.local_4 = (int)(&drivers[_f.driver]);
-        if (driver_is_known(_f.driver) == 0) {
-            add_panel_area(_f.driver, _f.count % 4 * 0x96 + 0x2d, _f.count / 4 * 0x11 + 0x46, _f.count % 4 * 0x96 + 0xb9, _f.count / 4 * 0x11 + 0x56);
-            _f.count++;
+    for (driver_2 = 0; driver_2 < 0x4e; driver_2++) {
+        local_8 = (int)(&drivers[driver_2]);
+        if (driver_is_known(driver_2) == 0) {
+            add_panel_area(driver_2, count_7 % 4 * 0x96 + 0x2d, count_7 / 4 * 0x11 + 0x46, count_7 % 4 * 0x96 + 0xb9, count_7 / 4 * 0x11 + 0x56);
+            count_7++;
         }
     }
-    if (_f.count == 0) {
+    if (count_7 == 0) {
         LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-        _f.title = (int)title_buffer;
+        this_title = (int)title_buffer;
         LoadStringA(app_instance, 0x2739, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        show_message(main_window, _f.text, _f.title, 0);
+        the_text = (int)text_buffer;
+        show_message(main_window, the_text, this_title, 0);
         close_panel(4);
         show_pick_driver_to_hire_panel();
     }

@@ -22,53 +22,49 @@ extern int FUN_004a3e30();
 extern int show_race_announcement_page();
 extern int FUN_00509f70();
 extern int FUN_0050a6f0();
-extern int FUN_00533b50();
+extern int send_link_lobby_packet();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_00502670(int param_1)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int i;
-        int local_c;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_1;
+    int text_4;
+    int k;
+    int local_2;
+    int local_c;
 
-    _f.i = 0;
-    _f.local_8 = 1;
-    _f.local_4 = *(int *)(param_1 + 0x10);
-    _f.local_c = param_1 + 0x20;
-    for (; _f.i < 4; _f.i++) {
-        if (*(int *)(_f.local_c + 0x14) != 0) {
-            switch (_f.local_4) {
+    k = 0;
+    local_2 = 1;
+    local_1 = *(int *)(param_1 + 0x10);
+    local_c = param_1 + 0x20;
+    for (; k < 4; k++) {
+        if (*(int *)(local_c + 0x14) != 0) {
+            switch (local_1) {
             case 0:
                 break;
             case 0x47:
-                if (*(int *)(_f.local_c) == 1) {
-                    _f.local_8 = 0;
+                if (*(int *)(local_c) == 1) {
+                    local_2 = 0;
                 }
                 break;
             case 0x4d:
-                if (*(int *)(_f.local_c) == 1) {
-                    _f.local_8 = 0;
+                if (*(int *)(local_c) == 1) {
+                    local_2 = 0;
                 }
                 break;
             case 0x32:
-                if (*(int *)(_f.local_c) == 1) {
-                    _f.local_8 = 0;
+                if (*(int *)(local_c) == 1) {
+                    local_2 = 0;
                 }
                 break;
             case 0x75:
-                if (*(int *)(_f.local_c) == 0) {
-                    _f.local_8 = 0;
+                if (*(int *)(local_c) == 0) {
+                    local_2 = 0;
                 }
                 break;
             }
         }
-        _f.local_c += 0x18;
+        local_c += 0x18;
     }
     if (*(int *)(param_1 + 0x18) < *(int *)(param_1 + 0x1c)) {
         DAT_0057b294 = 0;
@@ -76,27 +72,27 @@ void FUN_00502670(int param_1)
     if (*(int *)(param_1 + 0x18) == *(int *)(param_1 + 0x1c)) {
         DAT_0056c6c8 = 0;
         DAT_0056c6cc = 0;
-        switch (_f.local_4) {
+        switch (local_1) {
         case 0:
-            switch (_f.local_8) {
+            switch (local_2) {
                 break;
             }
             return;
         case 0x47:
             FUN_00509f70();
-            FUN_0041f930(_f.local_8 == 0 ? 0 : 1);
+            FUN_0041f930(local_2 == 0 ? 0 : 1);
             return;
         case 0x4d:
             FUN_00509f70();
-            show_sponsor_zones_page(_f.local_8);
+            show_sponsor_zones_page(local_2);
             return;
         case 0x32:
             FUN_00509f70();
             FUN_004a3e30();
-            if (_f.local_8 != 0) {
+            if (local_2 != 0) {
                 LoadStringA(app_instance, 0x3b26, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                show_message(main_window, _f.text, "Grand Prix Manager 2", 0);
+                text_4 = (int)text_buffer;
+                show_message(main_window, text_4, "Grand Prix Manager 2", 0);
                 if (ui_mode == 0xb && page_draw == (int)draw_illegal_car_letter_page && DAT_006b7584 == 0xa) {
                     player_team = network_player;
                     show_main_page();
@@ -108,9 +104,9 @@ void FUN_00502670(int param_1)
             }
             return;
         case 0x75:
-            if (_f.local_8 != 0) {
+            if (local_2 != 0) {
                 FUN_00509f70();
-                FUN_00533b50();
+                send_link_lobby_packet();
                 FUN_0050a6f0();
             }
             else {

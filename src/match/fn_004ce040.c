@@ -1,37 +1,35 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ce040.
 
+#include "sponsor.h"
 #include "track.h"
 #include "team.h"
 
-extern unsigned char DAT_006b2e32;
-unsigned int FUN_0047e350(int team, unsigned int param_2);
-int FUN_0047e590(int team, int param_2, int param_3);
+unsigned int sponsor_is_available(int team, unsigned int sponsor);
+int sponsor_offer(int team, int sponsor, int zone);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
 
 void FUN_004ce040(void)
 {
-    struct {
-        int team;
-        int i;
-        int j;
-        int iVar1;
-    } s;
+    int local_8;
+    int h;
+    int other_team;
+    int i;
 
-    for (s.team = 0; s.team < 0xd; s.team = s.team + 1) {
-        if (teams[s.team].control == 1) {
-            for (s.j = 0; s.j < 0x1a; s.j = s.j + 1) {
-                if (*(short *)(&DAT_006b2e32 + s.j * 0x1a) == current_track.country) {
-                    if (FUN_0047e350(s.team, s.j, 1) == 1) {
-                        for (s.i = 0; s.i < 0x16; s.i = s.i + 1) {
-                            if (teams[s.team].sponsor[s.i] == 0xff) {
-                                s.iVar1 = FUN_0047e590(s.team, s.j, s.i) / 0x14;
-                                s.iVar1 = s.iVar1 * 1000;
-                                s.iVar1 = s.iVar1 / 1000;
-                                if (1000 < s.iVar1) {
-                                    send_mail(s.team, 0, 4, 0, s.j, s.i, s.iVar1, 1, 0xffffffff);
-                                    s.i = 0x1e;
-                                    s.j = 0x1a;
+    for (other_team = 0; other_team < 0xd; other_team = other_team + 1) {
+        if (teams[other_team].control == 1) {
+            for (h = 0; h < 0x1a; h = h + 1) {
+                if (sponsors[h].country == current_track.country) {
+                    if (sponsor_is_available(other_team, h, 1) == 1) {
+                        for (i = 0; i < 0x16; i = i + 1) {
+                            if (teams[other_team].sponsor[i] == 0xff) {
+                                local_8 = sponsor_offer(other_team, h, i) / 0x14;
+                                local_8 = local_8 * 1000;
+                                local_8 = local_8 / 1000;
+                                if (1000 < local_8) {
+                                    send_mail(other_team, 0, 4, 0, h, i, local_8, 1, 0xffffffff);
+                                    i = 0x1e;
+                                    h = 0x1a;
                                 }
                             }
                         }

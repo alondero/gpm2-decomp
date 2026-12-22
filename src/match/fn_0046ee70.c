@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_0046ee70(int team, int param_2, int param_3)
+int is_setup_known(int team, int seat, int item)
 {
-    return teams[team].field_e48[param_3][param_2];
+    return teams[team].setup_is_known[item][seat];
 }

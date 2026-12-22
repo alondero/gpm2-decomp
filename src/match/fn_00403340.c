@@ -8,7 +8,7 @@
 #undef strcat
 #undef strcpy
 
-extern unsigned char DAT_00715008;
+extern unsigned char media_folder;
 int strcat();
 int strcpy();
 
@@ -19,7 +19,7 @@ unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size)
 
     file = _lopen(name, 0);
     if (file == -1) {
-        strcpy(the_name, &DAT_00715008);
+        strcpy(the_name, &media_folder);
         strcat(the_name, name);
         file = _lopen(the_name, 0);
         if (file == -1) {

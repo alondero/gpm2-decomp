@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern char DAT_0058aa30;
-extern int DAT_0058aa38;
+extern int debug_window;
 extern char s_Debug_Window_0071b4b0[];
 extern char s_The_CloseDebugWindow_function_ha_0071b4c0[];
 
@@ -14,13 +14,13 @@ unsigned int FUN_004f8ea0(void)
     unsigned int result;
 
     result = 0;
-    if (DAT_0058aa38 != (HWND)0x0) {
+    if (debug_window != (HWND)0x0) {
         if ((DAT_0058aa30 & 0x20) == 0x20) {
-            MessageBoxA(DAT_0058aa38, s_The_CloseDebugWindow_function_ha_0071b4c0, s_Debug_Window_0071b4b0, 0
+            MessageBoxA(debug_window, s_The_CloseDebugWindow_function_ha_0071b4c0, s_Debug_Window_0071b4b0, 0
                 );
         }
         else {
-            DestroyWindow(DAT_0058aa38);
+            DestroyWindow(debug_window);
             result = 1;
         }
     }

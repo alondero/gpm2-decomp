@@ -19,34 +19,32 @@ void FUN_004eede0(void)
 {
     int text;
 
-    struct {
-        int count;
-        int count_2;
-        int bVar1;
-        int local_c;
-    } s;
+    int local_15;
+    int count_j;
+    int count_k;
+    int bVar1;
     char this_text [4];
 
-    s.count_2 = 0;
-    s.count = 0;
-    s.local_c = 0;
-    s.bVar1 = 0;
+    count_j = 0;
+    count_k = 0;
+    local_15 = 0;
+    bVar1 = 0;
     do {
-        LoadStringA(app_instance, s.count_2 + 5000, &text_buffer, 0xff);
+        LoadStringA(app_instance, count_j + 5000, &text_buffer, 0xff);
         text = (int)&text_buffer;
         strncpy(this_text, text, 3);
         if (this_text[0] == '-') {
-            *(int *)(&DAT_005b0310 + s.count * 4) = s.local_c;
-            *(int *)(&DAT_005b0240 + s.count * 4) = s.count_2 - s.local_c;
-            s.count = s.count + 1;
-            s.local_c = s.count_2 + 1;
+            *(int *)(&DAT_005b0310 + count_k * 4) = local_15;
+            *(int *)(&DAT_005b0240 + count_k * 4) = count_j - local_15;
+            count_k = count_k + 1;
+            local_15 = count_j + 1;
         }
         else if (this_text[0] == '!') {
-            s.bVar1 = 1;
+            bVar1 = 1;
         }
-        s.count_2 = s.count_2 + 1;
-    } while (s.bVar1 == 0);
-    DAT_005b0234 = s.count;
+        count_j = count_j + 1;
+    } while (bVar1 == 0);
+    DAT_005b0234 = count_k;
     DAT_005b022c = 0;
     _DAT_005b0228 = 0;
 }

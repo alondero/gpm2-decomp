@@ -49,13 +49,11 @@ int memset();
 
 void show_race_announcement_page(void)
 {
-    struct {
-        char *backup_text;
-        int row_y;
-        int loop;
-    } frame;
+    int the_loop;
+    int the_row_y;
+    char *the_backup_text;
 
-    frame.loop = 0;
+    the_loop = 0;
     if ((network_mode != 0) && (page_choice_1 == 0)) {
         race_flags = 0;
         memset(&DAT_0066d1b4, 0, 4);
@@ -94,25 +92,25 @@ void show_race_announcement_page(void)
                 disable_control(control_count - 1);
                 disable_control(control_count - 2);
             }
-            for (frame.loop = 0; frame.loop < 5; frame.loop = frame.loop + 1) {
-                if (3 <= frame.loop) {
-                    frame.row_y = (frame.loop - 3) * 0x30 + 0xdc;
+            for (the_loop = 0; the_loop < 5; the_loop = the_loop + 1) {
+                if (3 <= the_loop) {
+                    the_row_y = (the_loop - 3) * 0x30 + 0xdc;
                 }
                 else {
-                    frame.row_y = frame.loop * 0x30 + 0xdc;
+                    the_row_y = the_loop * 0x30 + 0xdc;
                 }
-                add_control(0, &DAT_00718aa4, ((frame.loop < 3) - 1 & 0xb8) + 0x88, frame.row_y, 0x3c,
-                    0, 0, ((((unsigned int)(((int)(unsigned int)stages_to_play >> (char)frame.loop) & 1U) < 1) ? -1 : 0) & 0xfffffffe) + 3, 0);
+                add_control(0, &DAT_00718aa4, ((the_loop < 3) - 1 & 0xb8) + 0x88, the_row_y, 0x3c,
+                    0, 0, ((((unsigned int)(((int)(unsigned int)stages_to_play >> (char)the_loop) & 1U) < 1) ? -1 : 0) & 0xfffffffe) + 3, 0);
             }
         }
         show_page(0);
         if (((network_mode != 0) && (network_player == 0)) && (page_choice_1 == 0)) {
             save_or_load(1, s_Backup_Gps_00718aa8);
             LoadStringA(app_instance, 0x3b4d, &text_buffer, 0xff);
-            frame.backup_text = &text_buffer;
-            FUN_00531b40(0xfe, main_window, frame.backup_text, s_Grand_Prix_Manager_2_00715030, 0);
-            for (frame.loop = 0; frame.loop < 8; frame.loop = frame.loop + 1) {
-                (&DAT_0064604f)[frame.loop] = 0;
+            the_backup_text = &text_buffer;
+            FUN_00531b40(0xfe, main_window, the_backup_text, s_Grand_Prix_Manager_2_00715030, 0);
+            for (the_loop = 0; the_loop < 8; the_loop = the_loop + 1) {
+                (&DAT_0064604f)[the_loop] = 0;
             }
         }
     }

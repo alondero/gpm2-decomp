@@ -6,21 +6,19 @@
 #include "team.h"
 
 int contract_is_signed(int team, int role);
-unsigned int FUN_0042ae80(int team, int role);
+unsigned int signed_person(int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
 int FUN_00452350(unsigned int engine);
 
 unsigned int FUN_004523e0(int team, unsigned int engine)
 {
-    struct {
-        int flag;
-        int category;
-        int loop;
-        int temp;
-    } frame;
+    int this_temp;
+    int this_loop;
+    int the_category;
+    int the_flag;
 
-    frame.category = FUN_00452350(engine);
-    if (frame.category > 4) {
+    the_category = FUN_00452350(engine);
+    if (the_category > 4) {
         return 1;
     }
     if ((engines[engine].contract_type == 2) &&
@@ -30,29 +28,29 @@ unsigned int FUN_004523e0(int team, unsigned int engine)
     if ((engines[engine].contract_type == 2) &&
         (engines[engine].price == 0) &&
         (teams[team].last_position < 8)) {
-        frame.flag = 0;
+        the_flag = 0;
         if ((int)teams[team].home_circuit ==
             engines[engine].country) {
-            frame.flag = 1;
+            the_flag = 1;
         }
         else {
-            for (frame.loop = 0; frame.loop < 3; frame.loop = frame.loop + 1) {
-                frame.temp = find_driver(team, frame.loop) - 1;
-                if ((frame.temp >= 0) &&
-                    ((int)drivers[frame.temp].country ==
+            for (this_loop = 0; this_loop < 3; this_loop = this_loop + 1) {
+                this_temp = find_driver(team, this_loop) - 1;
+                if ((this_temp >= 0) &&
+                    ((int)drivers[this_temp].country ==
                     engines[engine].country)) {
-                    frame.flag = 1;
+                    the_flag = 1;
                 }
-                if (contract_is_signed(team, frame.loop) != 0) {
-                    frame.temp = FUN_0042ae80(team, frame.loop);
-                    if ((int)drivers[frame.temp].country ==
+                if (contract_is_signed(team, this_loop) != 0) {
+                    this_temp = signed_person(team, this_loop);
+                    if ((int)drivers[this_temp].country ==
                         engines[engine].country) {
-                        frame.flag = 1;
+                        the_flag = 1;
                     }
                 }
             }
         }
-        if (frame.flag == 0) {
+        if (the_flag == 0) {
             return 3;
         }
     }
@@ -76,12 +74,12 @@ unsigned int FUN_004523e0(int team, unsigned int engine)
         return 5;
     }
 postguard:;
-    if ((frame.category >= 2) &&
+    if ((the_category >= 2) &&
         (engines[engine].contract_type == 1)) {
         return 6;
     }
     if ((teams[team].engine != engine) &&
-        (frame.category >= 1) &&
+        (the_category >= 1) &&
         (engines[engine].contract_type == 0)) {
         return 7;
     }

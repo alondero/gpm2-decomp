@@ -11,7 +11,7 @@
 #undef strcpy
 
 extern unsigned short game_options;
-extern unsigned char DAT_00715008;
+extern unsigned char media_folder;
 extern unsigned char DAT_007194c0;
 int __stdcall sndPlaySoundA(int, int);
 int strcat();
@@ -25,7 +25,7 @@ unsigned int FUN_004b3e90(LPCSTR name, unsigned int param_2)
     if ((game_options & 1) != 0) {
         file = _lopen(name, 0);
         if (file == -1) {
-            strcpy(the_name, &DAT_00715008);
+            strcpy(the_name, &media_folder);
             strcat(the_name, &DAT_007194c0);
             strcat(the_name, name);
             file = _lopen(the_name, 0);

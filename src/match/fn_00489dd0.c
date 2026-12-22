@@ -1,62 +1,60 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00489dd0.
 
+#include "transport.h"
 #include "car.h"
 
 extern unsigned short focus_car;
-extern unsigned char DAT_006515fa;
 extern unsigned char session_type;
 extern unsigned short race_flags;
-extern unsigned short DAT_0067d82c;
+extern unsigned short cars_on_track;
 int FUN_0048a090(unsigned char car);
 int team_car(int seat, int team);
 
 void FUN_00489dd0(int seat, int team)
 {
-    struct {
-        int result;
-        int unused_c;
-        int original;
-        int unused_4;
-    } f;
+    int the_original;
+    int unused_1;
+    int this_result;
+    int unused_c;
 
-    f.unused_4 = 0;
-    f.unused_c = 0;
-    f.original = (short)focus_car;
+    unused_1 = 0;
+    unused_c = 0;
+    the_original = (short)focus_car;
     if (team == 0x10) {
         return;
     }
     focus_car = 0xffff;
-    f.result = team_car(seat, team);
-    focus_car = (short)f.original;
-    if (f.result == -1) {
+    this_result = team_car(seat, team);
+    focus_car = (short)the_original;
+    if (this_result == -1) {
         seat = 2;
         focus_car = 0xffff;
-        f.result = team_car(seat, team);
-        focus_car = (short)f.original;
-        if (f.result == -1) {
+        this_result = team_car(seat, team);
+        focus_car = (short)the_original;
+        if (this_result == -1) {
             return;
         }
     }
-    ++DAT_0067d82c;
-    if ((cars[f.result].state == 0x87) || ((race_flags & 8) != 0)) {
-        FUN_0048a090(f.result);
+    ++cars_on_track;
+    if ((cars[this_result].state == 0x87) || ((race_flags & 8) != 0)) {
+        FUN_0048a090(this_result);
     }
     if (session_type == 1) {
-        cars[f.result].pit_lap[0] = 0x12;
-        cars[f.result].pit_lap[1] = 0xff;
-        cars[f.result].pit_lap[2] = 0xff;
-        cars[f.result].pit_lap[3] = 0xff;
-        cars[f.result].lap_target = 0x3c;
+        cars[this_result].pit_lap[0] = 0x12;
+        cars[this_result].pit_lap[1] = 0xff;
+        cars[this_result].pit_lap[2] = 0xff;
+        cars[this_result].pit_lap[3] = 0xff;
+        cars[this_result].lap_target = 0x3c;
     }
     else {
-        cars[f.result].pit_lap[0] = 3;
-        cars[f.result].pit_lap[1] = 6;
-        cars[f.result].pit_lap[2] = 9;
-        cars[f.result].lap_target = 0xc;
+        cars[this_result].pit_lap[0] = 3;
+        cars[this_result].pit_lap[1] = 6;
+        cars[this_result].pit_lap[2] = 9;
+        cars[this_result].lap_target = 0xc;
     }
-    cars[f.result].flags =
-        (unsigned short)((int)cars[f.result].flags & -0x11);
-    cars[f.result].state = 0x85;
-    ++(&DAT_006515fa)[team * 0x62];
+    cars[this_result].flags =
+        (unsigned short)((int)cars[this_result].flags & -0x11);
+    cars[this_result].state = 0x85;
+    ++team_transport[team].cars_sent_out;
 }

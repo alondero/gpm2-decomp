@@ -59,7 +59,7 @@ extern char DAT_006b3d44;
 extern char DAT_006b3d48;
 extern int DAT_006ba6e4;
 extern char text_buffer;
-extern char DAT_006daf00;
+extern char team_logo;
 extern short player_team;
 extern char text_colour;
 extern int page_subject;
@@ -100,7 +100,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int draw_page_background(char background);
 int FUN_00422870(void);
 int FUN_00422940(void);
-int FUN_00429f90(void);
+int draw_negotiation_strip(void);
 int disable_control(int control);
 int restore_area(int x, int y, int width, int height);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
@@ -194,7 +194,7 @@ void draw_staff_offer_page(void)
     x_3 = 0;
     x_2 = 0x1d0;
     draw_page_background(7);
-    FUN_00429f90();
+    draw_negotiation_strip();
     text_colour = 0xb;
     bb = 0;
     switch(staff_kind) {
@@ -220,7 +220,7 @@ void draw_staff_offer_page(void)
     if (bb) {
         draw_picture(0, 0x23a, 0x3c, 0x20, 0x20, pictures);
     }
-    draw_picture(0, 0x104, 0x3c, 0x20, 0x20, &DAT_006daf00);
+    draw_picture(0, 0x104, 0x3c, 0x20, 0x20, &team_logo);
     LoadStringA(app_instance, 0x26aa, &text_buffer, 0xff);
     ii.slot0 = &text_buffer;
     draw_panel_text(ii.slot0, x_2, 0xf4, 0, 0xb);

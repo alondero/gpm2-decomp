@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00519640.
 
-extern int DAT_0066d410;
+extern int flag_picture;
 int draw_picture();
 
 void FUN_00519640()
 {
-    draw_picture(0, 6, 0x37, 0x40, 0x20, &DAT_0066d410);
+    draw_picture(0, 6, 0x37, 0x40, 0x20, &flag_picture);
 }

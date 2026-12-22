@@ -34,21 +34,19 @@ int sprintf();
 
 void acquire_technology_page_action(void)
 {
-    struct frame {
-        char *text_2;
-        char *title;
-        char *text_3;
-        char *title_2;
-        char *text_4;
-        char *title_3;
-        char *title_4;
-        char *format;
-        char *text_5;
-        char *title_5;
-        char *text_6;
-        char *title_6;
-        char text[200];
-    } f;
+    char *title_7;
+    char *text_4;
+    char *this_text;
+    char *text_n;
+    char text_9[200];
+    char *title_4;
+    char *this_title;
+    char *the_title;
+    char *title_8;
+    char *the_text;
+    char *title_a;
+    char *this_format;
+    char *text_3;
 
     switch(active_control) {
     case 0:
@@ -57,27 +55,27 @@ void acquire_technology_page_action(void)
     case 1:
         if (page_choice_1 == -1) {
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            f.title_6 = &title_buffer;
+            title_a = &title_buffer;
             LoadStringA(app_instance, 0x1edf, &text_buffer, 0xff);
-            f.text_6 = &text_buffer;
-            show_message(main_window, f.text_6, f.title_6, 0);
+            this_text = &text_buffer;
+            show_message(main_window, this_text, title_a, 0);
         }
-        else if (0 < (int)(unsigned int)teams[player_team].field_0e0) {
+        else if (0 < (int)(unsigned int)teams[player_team].technology_enquiries) {
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            f.title_5 = &title_buffer;
+            the_title = &title_buffer;
             LoadStringA(app_instance, 0x1edd, &text_buffer, 0xff);
-            f.text_5 = &text_buffer;
-            show_message(main_window, f.text_5, f.title_5, 0);
+            text_n = &text_buffer;
+            show_message(main_window, text_n, the_title, 0);
         }
         else {
             LoadStringA(app_instance, 0x1ee0, &text_buffer, 0xff);
-            f.format = &text_buffer;
-            sprintf(f.text, f.format,
+            this_format = &text_buffer;
+            sprintf(text_9, this_format,
                 &team_names + (unsigned int)teams[page_choice_1].name * 0x14,
                 money_text((6 - (unsigned int)teams[page_choice_1].security_adviser) * 10000));
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-            f.title_4 = &title_buffer;
-            if (show_message(main_window, f.text, f.title_4, 4) == 6) {
+            title_4 = &title_buffer;
+            if (show_message(main_window, text_9, title_4, 4) == 6) {
                 add_to_ledger((int)player_team, 0x16,
                     (6 - (unsigned int)teams[page_choice_1].security_adviser) * 10000);
                 if ((6 - (unsigned int)teams[page_choice_1].security_adviser) * 10000 <
@@ -86,30 +84,30 @@ void acquire_technology_page_action(void)
                         (6 - (unsigned int)teams[page_choice_1].security_adviser) * -10000);
                     if (FUN_004777f0((int)player_team, page_choice_1) == 0) {
                         LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-                        f.title_3 = &title_buffer;
+                        this_title = &title_buffer;
                         LoadStringA(app_instance, 0x1ee1, &text_buffer, 0xff);
-                        f.text_4 = &text_buffer;
-                        show_message(main_window, f.text_4, f.title_3, 0);
+                        the_text = &text_buffer;
+                        show_message(main_window, the_text, this_title, 0);
                         teams[player_team].enquiries =
                             teams[player_team].enquiries |
                             1 << (unsigned char)page_choice_1;
                     }
                     else {
                         LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-                        f.title_2 = &title_buffer;
+                        title_7 = &title_buffer;
                         LoadStringA(app_instance, 0x25ee, &text_buffer, 0xff);
-                        f.text_3 = &text_buffer;
-                        show_message(main_window, f.text_3, f.title_2, 0);
+                        text_3 = &text_buffer;
+                        show_message(main_window, text_3, title_7, 0);
                         show_research_menu_page();
                         return;
                     }
                 }
                 else {
                     LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
-                    f.title = &title_buffer;
+                    title_8 = &title_buffer;
                     LoadStringA(app_instance, 0x3b6a, &text_buffer, 0xff);
-                    f.text_2 = &text_buffer;
-                    show_message(main_window, f.text_2, f.title, 0);
+                    text_4 = &text_buffer;
+                    show_message(main_window, text_4, title_8, 0);
                 }
                 draw_team_bar(1);
             }

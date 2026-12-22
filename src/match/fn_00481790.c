@@ -6,13 +6,13 @@
 extern unsigned char DAT_006510e0;
 int FUN_004816f0(void);
 int FUN_00481710(int param_1);
-int FUN_005131c0(int team, unsigned int seat, unsigned int param_3);
+int show_pit_stops(int team, unsigned int seat, unsigned int param_3);
 int FUN_005166c0(void);
 
 void FUN_00481790(void)
 {
     if (FUN_004816f0() != 0) {
-        FUN_005131c0((int)cars[(unsigned int)(&DAT_006510e0)[0]].team,
+        show_pit_stops((int)cars[(unsigned int)(&DAT_006510e0)[0]].team,
             cars[(unsigned int)DAT_006510e0].seat, 1);
         FUN_00481710(0);
     }

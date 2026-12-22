@@ -1,28 +1,25 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051f4e0.
 
+#include "course.h"
 #include "car.h"
 
 extern int DAT_0068ec62;
-extern short DAT_0068ec6a;
-extern short DAT_0068ec6c;
-extern char DAT_0068ec6e;
-extern char DAT_006907c2;
 
 void FUN_0051f4e0(int car, int team)
 {
     cars[car].x =
-        (&DAT_0068ec6a)[*(short *)(&DAT_006907c2 + team * 2) * 7] - 4;
-    cars[car].field_508 =
+        course.pit_points[course.pit_places[team]].x - 4;
+    cars[car].pit_x =
         cars[car].x;
     cars[car].y =
-        (&DAT_0068ec6c)[*(short *)(&DAT_006907c2 + team * 2) * 7] - 4;
-    cars[car].field_50a =
+        course.pit_points[course.pit_places[team]].y - 4;
+    cars[car].pit_y =
         cars[car].y;
     cars[car].heading =
-        *(unsigned short *)(&DAT_0068ec6e + *(short *)(&DAT_006907c2 + team * 2) * 0xe);
+        course.pit_points[course.pit_places[team]].heading;
     cars[car].field_02c = 0;
-    cars[car].pit_position = *(short *)(&DAT_006907c2 + team * 2) + 1;
+    cars[car].pit_position = course.pit_places[team] + 1;
     cars[car].pit_progress =
         (short)((cars[car].pit_position * 0xbe) / DAT_0068ec62);
 }

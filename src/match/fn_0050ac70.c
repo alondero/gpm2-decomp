@@ -3,32 +3,32 @@
 
 extern int network_mode;
 extern int DAT_0071b9f0;
-extern int DAT_0071b9f4;
-extern int DAT_0071b9f8;
+extern int waiting_cursor_timer;
+extern int waiting_cursor_shown;
 void set_window_title();
 void set_cursor();
 int notice_is_open();
-void FUN_0050ab30();
+void release_input();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_0050ac70()
+void stop_waiting_cursor()
 {
     if (DAT_0071b9f0 != 0) {
     }
     DAT_0071b9f0 = 0;
-    if (DAT_0071b9f4 != 0) {
-        if (KillTimer(0, DAT_0071b9f4) != 0) {
-            DAT_0071b9f4 = 0;
+    if (waiting_cursor_timer != 0) {
+        if (KillTimer(0, waiting_cursor_timer) != 0) {
+            waiting_cursor_timer = 0;
         }
     }
     if (network_mode != 0) {
-        if (DAT_0071b9f8 != 0) {
+        if (waiting_cursor_shown != 0) {
             set_window_title(0);
         }
         set_cursor(0x7f00);
         if (notice_is_open() == 0) {
-            FUN_0050ab30();
+            release_input();
         }
     }
-    DAT_0071b9f8 = 0;
+    waiting_cursor_shown = 0;
 }

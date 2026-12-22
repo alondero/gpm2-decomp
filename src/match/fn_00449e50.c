@@ -23,39 +23,37 @@ int strcpy();
 
 void FUN_00449e50(void)
 {
-    struct {
-        int flag;
-        unsigned char *local_3c[7];
-        char text[20];
-        char text_2[8];
-    } f;
+    unsigned char *local_3c[7];
+    char the_text[20];
+    char text_2[8];
+    int the_flag;
 
-    f.local_3c[0] = &DAT_00717398;
-    f.local_3c[1] = &(unsigned char)DAT_007173a8;
-    f.local_3c[2] = &(unsigned char)DAT_007173b8;
-    f.local_3c[3] = &DAT_007173c8;
-    f.local_3c[4] = &DAT_007173d8;
-    f.local_3c[5] = &DAT_007173e4;
-    f.local_3c[6] = &DAT_007173f0;
-    f.flag = 0;
+    local_3c[0] = &DAT_00717398;
+    local_3c[1] = &(unsigned char)DAT_007173a8;
+    local_3c[2] = &(unsigned char)DAT_007173b8;
+    local_3c[3] = &DAT_007173c8;
+    local_3c[4] = &DAT_007173d8;
+    local_3c[5] = &DAT_007173e4;
+    local_3c[6] = &DAT_007173f0;
+    the_flag = 0;
     if (DAT_0069c8c4 >= 7) {
-        f.text_2[0] = DAT_0069c8c4 + 0x3a;
-        f.text_2[1] = 0;
+        text_2[0] = DAT_0069c8c4 + 0x3a;
+        text_2[1] = 0;
     }
     else {
-        strcpy(f.text_2, f.local_3c[DAT_0069c8c4]);
+        strcpy(text_2, local_3c[DAT_0069c8c4]);
     }
-    sprintf(f.text, s_f__gpm2_flis__s_cpal_fli_007173f8, f.text_2, DAT_0069c8cc + 0x41);
+    sprintf(the_text, s_f__gpm2_flis__s_cpal_fli_007173f8, text_2, DAT_0069c8cc + 0x41);
     fill_area(0, 0, 100, 0x14, 0xb);
     text_colour = 10;
-    draw_text(f.text, 2, 2, 0);
+    draw_text(the_text, 2, 2, 0);
     show_area(0, 0, 100, 0x14);
-    if (play_movie(f.text, &DAT_00717414, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50) == 0) {
+    if (play_movie(the_text, &DAT_00717414, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50) == 0) {
         if (0x13 < DAT_0069c8c4) {
             show_career_options_page();
         }
         else {
-            f.flag = 1;
+            the_flag = 1;
         }
     }
     if (DAT_0069c8cc < 0xc) {
@@ -65,7 +63,7 @@ void FUN_00449e50(void)
         DAT_0069c8c4++;
         DAT_0069c8cc = 0;
     }
-    if (f.flag != 0) {
+    if (the_flag != 0) {
         FUN_00449e50();
     }
 }

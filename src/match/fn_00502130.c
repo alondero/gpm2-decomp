@@ -6,7 +6,7 @@ extern short player_team;
 extern unsigned char text_buffer[];
 extern int app_instance;
 extern int main_window;
-extern unsigned char DAT_00715080;
+extern unsigned char page_background;
 void FUN_00508030();
 void load_team_logo();
 void close_notice();
@@ -40,7 +40,7 @@ void FUN_00502130(int command)
             text = (char *)text_buffer;
             show_message(main_window, text, "Grand Prix Manager 2", 0);
         }
-        DAT_00715080 = 0xff;
+        page_background = 0xff;
         FUN_004accc0();
         break;
     case 0x70:
@@ -52,7 +52,7 @@ void FUN_00502130(int command)
         }
         break;
     default:
-        DAT_00715080 = 0xff;
+        page_background = 0xff;
         FUN_004accc0();
         break;
     }

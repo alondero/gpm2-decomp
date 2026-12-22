@@ -14,7 +14,7 @@ extern unsigned int DAT_0061b230;
 extern unsigned int DAT_0061b23c;
 extern unsigned short DAT_007191f4;
 extern char s_waveaudio_00719478[];
-int FUN_004b38b0(void);
+int stop_wave(void);
 int __stdcall mciGetErrorStringA(int, int, int);
 int __stdcall mciSendCommandA(int, int, int, int);
 
@@ -35,7 +35,7 @@ MCIERROR FUN_004b3770(int param_1, unsigned int handle, unsigned int param_3)
     } f;
 
     Sleep(3);
-    FUN_004b38b0();
+    stop_wave();
     if (DAT_007191f4 == 0) {
         f.local_e8 = s_waveaudio_00719478;
         f.local_e4 = param_3;

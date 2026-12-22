@@ -1,16 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e77e0.
 
+#include "news.h"
+
 int memcpy();
 
-int FUN_004e77e0(int param_1, void *buffer)
+int add_story(struct news_list *list, void *story)
 {
-    if (*(short *)(param_1 + 0x3660) >= 0x3a) {
+    if (list->count >= 58) {
         return 0;
     }
     else {
-        memcpy((void *)(*(short *)(param_1 + 0x3660) * 0xf0 + param_1), buffer, 0xf0);
-        (*(short *)(param_1 + 0x3660))++;
+        memcpy(&list->stories[list->count], story, 0xf0);
+        list->count++;
     }
     return 1;
 }

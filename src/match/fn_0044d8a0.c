@@ -16,24 +16,22 @@ int FUN_004f8950(void);
 
 int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned int flags)
 {
-    struct {
-        int result;
-        int second;
-        int first;
-    } s;
+    int this_second;
+    int the_first;
+    int the_result;
 
-    s.first = current_window;
-    s.second = window_handle;
+    the_first = current_window;
+    this_second = window_handle;
     FUN_004078a0();
     store_window(current_window, window_handle);
     DAT_0071755c = 1;
     MessageBeep(flags & 0xffff);
-    s.result = MessageBoxA((HWND)0x0, text, title, (unsigned int)(unsigned short)flags | 0x2000);
+    the_result = MessageBoxA((HWND)0x0, text, title, (unsigned int)(unsigned short)flags | 0x2000);
     activate_window(0);
     FUN_004f8950();
     DAT_0071755c = 0;
     if (race_page_open == 1) {
         FUN_004078d0();
     }
-    return s.result;
+    return the_result;
 }

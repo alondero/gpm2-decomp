@@ -23,30 +23,28 @@ int show_advice_panel(int advice);
 
 void show_acquire_technology_page(void)
 {
-    struct {
-        int copy;
-        int count;
-        int values [17];
-    } s;
+    int the_values[17];
+    int the_copy;
+    int the_count;
 
-    s.values[0] = 0;
-    s.count = 0;
-    s.values[1] = 0x31;
-    s.values[2] = 0x32;
-    s.values[3] = 0x33;
-    s.values[4] = 0x34;
-    s.values[5] = 0x35;
-    s.values[6] = 0x36;
-    s.values[7] = 0x37;
-    s.values[8] = 0x38;
-    s.values[9] = 0x71;
-    s.values[10] = 0x77;
-    s.values[0xb] = 0x65;
-    s.values[0xc] = 0x72;
-    s.values[0xd] = 0x74;
-    s.values[0xe] = 0x79;
-    s.values[0xf] = 0x75;
-    s.values[0x10] = 0x69;
+    the_values[0] = 0;
+    the_count = 0;
+    the_values[1] = 0x31;
+    the_values[2] = 0x32;
+    the_values[3] = 0x33;
+    the_values[4] = 0x34;
+    the_values[5] = 0x35;
+    the_values[6] = 0x36;
+    the_values[7] = 0x37;
+    the_values[8] = 0x38;
+    the_values[9] = 0x71;
+    the_values[10] = 0x77;
+    the_values[0xb] = 0x65;
+    the_values[0xc] = 0x72;
+    the_values[0xd] = 0x74;
+    the_values[0xe] = 0x79;
+    the_values[0xf] = 0x75;
+    the_values[0x10] = 0x69;
     if (player_team == 0) {
         page_choice_1 = 1;
     }
@@ -57,17 +55,17 @@ void show_acquire_technology_page(void)
     open_page(draw_acquire_technology_page, acquire_technology_page_action, ignore_key);
     add_control(0, &DAT_00717e60, 500, 0x199, 2, 0x71, 0, 9, 0);
     add_control(0, &DAT_00717e64, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
-    for (; s.values[0] < 0xd; s.values[0] = s.values[0] + 1) {
-        if ((((&player_team)[0] + 0) != s.values[0]) && (teams[s.values[0]].control != 2)) {
-            if (FUN_00464e40(s.values[0]) == 0) {
-                s.copy = s.count;
-                s.count = s.count + 1;
-                add_hotspot(s.values[0], 0x28, s.copy * 0x10 + 0x6e, 0x14a, 0x10);
-                page_controls[control_count - 1].key = s.values[s.count];
+    for (; the_values[0] < 0xd; the_values[0] = the_values[0] + 1) {
+        if (((player_team + 0) != the_values[0]) && (teams[the_values[0]].control != 2)) {
+            if (FUN_00464e40(the_values[0]) == 0) {
+                the_copy = the_count;
+                the_count = the_count + 1;
+                add_hotspot(the_values[0], 0x28, the_copy * 0x10 + 0x6e, 0x14a, 0x10);
+                page_controls[control_count - 1].key = the_values[the_count];
             }
         }
     }
-    page_controls[1].value = s.count;
+    page_controls[1].value = the_count;
     add_icon_bar();
     show_page(0);
     if ((game_options & 8) != 0) {

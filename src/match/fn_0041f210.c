@@ -18,79 +18,77 @@ int sprintf();
 
 void draw_recruitment_panel(void)
 {
-    struct frame {
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int loop_index;
-        int base_index;
-        int dead_39;
-        int dead_e6;
-        int bound;
-        char text [200];
-        unsigned int local_8;
-    } f;
+    char *this_slot4;
+    char *this_slot3;
+    char *this_slot2;
+    char *this_slot1;
+    char *this_slot0;
+    int loop_index_4;
+    int the_base_index;
+    int dead_39;
+    int this_dead_e6;
+    int bound_7;
+    char text_9[200];
+    unsigned int local_8;
 
-    f.base_index = 0;
-    f.dead_39 = 0x39;
-    f.local_8 = 0x99;
-    f.dead_e6 = 0xe6;
+    the_base_index = 0;
+    dead_39 = 0x39;
+    local_8 = 0x99;
+    this_dead_e6 = 0xe6;
     frame_controls(3, 0x12, 1);
     switch(staff_kind) {
     case 4:
         LoadStringA(app_instance, 0x193e, &text_buffer, 0xff);
-        f.slot0 = &text_buffer;
-        draw_panel_text(f.slot0, 0x14, 0x23, 0, 0xdc);
+        this_slot0 = &text_buffer;
+        draw_panel_text(this_slot0, 0x14, 0x23, 0, 0xdc);
         break;
     case 5:
         LoadStringA(app_instance, 0x193f, &text_buffer, 0xff);
-        f.slot1 = &text_buffer;
-        draw_panel_text(f.slot1, 0x14, 0x23, 0, 0xdc);
+        this_slot1 = &text_buffer;
+        draw_panel_text(this_slot1, 0x14, 0x23, 0, 0xdc);
         break;
     case 6:
         LoadStringA(app_instance, 0x1940, &text_buffer, 0xff);
-        f.slot2 = &text_buffer;
-        draw_panel_text(f.slot2, 0x14, 0x23, 0, 0xdc);
+        this_slot2 = &text_buffer;
+        draw_panel_text(this_slot2, 0x14, 0x23, 0, 0xdc);
         break;
     case 7:
         LoadStringA(app_instance, 0x1941, &text_buffer, 0xff);
-        f.slot3 = &text_buffer;
-        draw_panel_text(f.slot3, 0x14, 0x23, 0, 0xdc);
+        this_slot3 = &text_buffer;
+        draw_panel_text(this_slot3, 0x14, 0x23, 0, 0xdc);
         break;
     }
     LoadStringA(app_instance, 0x200a, &text_buffer, 0xff);
-    f.slot4 = &text_buffer;
-    sprintf(f.text, f.slot4, current_year + 1);
-    draw_panel_text(f.text, 0x14, 0x14f, 0, 100);
+    this_slot4 = &text_buffer;
+    sprintf(text_9, this_slot4, current_year + 1);
+    draw_panel_text(text_9, 0x14, 0x14f, 0, 100);
     if (page_choice_1 == 0) {
-        f.base_index = 0;
-        f.bound = 0xf;
+        the_base_index = 0;
+        bound_7 = 0xf;
     }
     else {
-        f.base_index = 0x10;
-        f.bound = 0x1f;
+        the_base_index = 0x10;
+        bound_7 = 0x1f;
     }
     switch(staff_kind) {
     case 4:
-        for (f.loop_index = f.base_index - 1; (f.loop_index + 0) < f.bound; f.loop_index = f.loop_index + 1) {
-            FUN_0041ec30(f.loop_index - f.base_index, 0);
+        for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
+            FUN_0041ec30(loop_index_4 - the_base_index, 0);
         }
         break;
     case 5:
-        for (f.loop_index = f.base_index - 1; (f.loop_index + 0) < f.bound; f.loop_index = f.loop_index + 1) {
-            FUN_0041ec30(f.loop_index - f.base_index, 0);
+        for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
+            FUN_0041ec30(loop_index_4 - the_base_index, 0);
         }
         break;
     case 6:
-        for (f.loop_index = f.base_index - 1; (f.loop_index + 0) < f.bound; f.loop_index = f.loop_index + 1) {
-            FUN_0041ec30(f.loop_index - f.base_index, 0);
+        for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
+            FUN_0041ec30(loop_index_4 - the_base_index, 0);
         }
         break;
     case 7:
-        for (f.loop_index = f.base_index - 1; (f.loop_index + 0) < f.bound; f.loop_index = f.loop_index + 1) {
-            FUN_0041ec30(f.loop_index - f.base_index, 0);
+        for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
+            FUN_0041ec30(loop_index_4 - the_base_index, 0);
         }
         break;
     }

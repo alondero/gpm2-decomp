@@ -12,25 +12,23 @@ extern int DAT_0055d564[];
 extern int DAT_0055d5b0;
 int send_packet();
 
-void FUN_00506b90(int a, int flags, int source, int mode)
+void start_network_transfer(int a, int flags, int source, int mode)
 {
-    struct {
-        int i;
-        int type;
-    } s;
+    int this_type;
+    int i;
 
     DAT_0055d5b0 = mode;
     DAT_0055d548 = 0;
     DAT_0055d54c = 0;
-    for (s.i = 0; s.i < 4; s.i++) {
-        DAT_0055d564[s.i * 6] = 0;
+    for (i = 0; i < 4; i++) {
+        DAT_0055d564[i * 6] = 0;
     }
     *(struct Fun00506b90Copy *)DAT_0055d530 = *(struct Fun00506b90Copy *)source;
     if (mode == 0) {
-        s.type = 7;
+        this_type = 7;
     } else {
-        s.type = 3;
+        this_type = 3;
         flags |= 2;
     }
-    send_packet(s.type, 1, a, flags, DAT_0055d530, 0x84);
+    send_packet(this_type, 1, a, flags, DAT_0055d530, 0x84);
 }

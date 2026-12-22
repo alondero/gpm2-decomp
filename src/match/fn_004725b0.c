@@ -25,40 +25,38 @@ int sprintf();
 
 void draw_insurance_page(void)
 {
-    struct {
-        char *row_format;
-        char *row3;
-        char *row2;
-        char *row1;
-        char *fallback;
-        char *label3;
-        char *label2;
-        char *label1;
-        char *heading2;
-        char *heading1;
-        int loop;
-        int position;
-        int width;
-        char text[92];
-    } frame;
+    char *this_row_format;
+    char *row3_7;
+    char *this_row2;
+    char *this_row1;
+    char *the_fallback;
+    char *the_label3;
+    char *the_label2;
+    char *the_label1;
+    char *the_heading2;
+    char *the_heading1;
+    int the_loop;
+    int the_position;
+    int width_9;
+    char text_9[92];
 
-    frame.position = 0x172;
+    the_position = 0x172;
     draw_page_background(0x19);
     LoadStringA(app_instance, 0x3afe, &text_buffer, 0xff);
-    frame.heading1 = &text_buffer;
-    frame.width = draw_panel_text(frame.heading1, 0x1e, 0x40, 4, 0xb) + 10;
+    the_heading1 = &text_buffer;
+    width_9 = draw_panel_text(the_heading1, 0x1e, 0x40, 4, 0xb) + 10;
     LoadStringA(app_instance, 0x17c0, &text_buffer, 0xff);
-    frame.heading2 = &text_buffer;
-    draw_panel_text(frame.heading2, frame.width, 0x40, 6, 0xb);
+    the_heading2 = &text_buffer;
+    draw_panel_text(the_heading2, width_9, 0x40, 6, 0xb);
     LoadStringA(app_instance, 0x2234, &text_buffer, 0xff);
-    frame.label1 = &text_buffer;
-    draw_panel_text(frame.label1, 0x22, 0x68, 0, 100);
+    the_label1 = &text_buffer;
+    draw_panel_text(the_label1, 0x22, 0x68, 0, 100);
     LoadStringA(app_instance, 0x2235, &text_buffer, 0xff);
-    frame.label2 = &text_buffer;
-    draw_panel_text(frame.label2, 0x22, 0x9a, 0, 100);
+    the_label2 = &text_buffer;
+    draw_panel_text(the_label2, 0x22, 0x9a, 0, 100);
     LoadStringA(app_instance, 0x2236, &text_buffer, 0xff);
-    frame.label3 = &text_buffer;
-    draw_panel_text(frame.label3, 0x22, 0xcc, 0, 100);
+    the_label3 = &text_buffer;
+    draw_panel_text(the_label3, 0x22, 0xcc, 0, 100);
     draw_panel_text(driver_name(page_choice_1), 0x22, 0x7c, 0, 100);
     draw_panel_text(driver_name(page_choice_2), 0x22, 0xae, 0, 100);
     if (0 <= page_choice_3) {
@@ -66,28 +64,28 @@ void draw_insurance_page(void)
     }
     else {
         LoadStringA(app_instance, 0x85c, &text_buffer, 0xff);
-        frame.fallback = &text_buffer;
-        draw_panel_text(frame.fallback, 0x22, 0xe0, 0, 100);
+        the_fallback = &text_buffer;
+        draw_panel_text(the_fallback, 0x22, 0xe0, 0, 100);
     }
     LoadStringA(app_instance, 0x2237, &text_buffer, 0xff);
-    frame.row1 = &text_buffer;
-    draw_panel_text(frame.row1, 0x56, 0x54, 0, 0xdc);
+    this_row1 = &text_buffer;
+    draw_panel_text(this_row1, 0x56, 0x54, 0, 0xdc);
     LoadStringA(app_instance, 0x2238, &text_buffer, 0xff);
-    frame.row2 = &text_buffer;
-    draw_panel_text(frame.row2, 0xb5, 0x54, 0, 0xdc);
+    this_row2 = &text_buffer;
+    draw_panel_text(this_row2, 0xb5, 0x54, 0, 0xdc);
     LoadStringA(app_instance, 0x2239, &text_buffer, 0xff);
-    frame.row3 = &text_buffer;
-    draw_panel_text(frame.row3, 0x10b, 0x54, 0, 0xdc);
+    row3_7 = &text_buffer;
+    draw_panel_text(row3_7, 0x10b, 0x54, 0, 0xdc);
     LoadStringA(app_instance, 0x223a, &text_buffer, 0xff);
-    frame.row_format = &text_buffer;
-    sprintf(frame.text, frame.row_format, (unsigned int)(unsigned char)currency_glyph);
-    draw_panel_text(frame.text, 0x161, 0x54, 0, 0xdc);
-    frame.position = 0x36;
+    this_row_format = &text_buffer;
+    sprintf(text_9, this_row_format, (unsigned int)(unsigned char)currency_glyph);
+    draw_panel_text(text_9, 0x161, 0x54, 0, 0xdc);
+    the_position = 0x36;
     text_colour = 0xb;
-    for (frame.loop = 0; frame.loop < 3; frame.loop = frame.loop + 1) {
-        frame.position = frame.position + 0x32;
-        draw_money(&DAT_00717d80, *(unsigned int *)(&DAT_0069ec14 + (player_team * 0xe78 + 0) + frame.loop * 4),
-            0x16a, frame.position, 0);
+    for (the_loop = 0; the_loop < 3; the_loop = the_loop + 1) {
+        the_position = the_position + 0x32;
+        draw_money(&DAT_00717d80, *(unsigned int *)(&DAT_0069ec14 + (player_team * 0xe78 + 0) + the_loop * 4),
+            0x16a, the_position, 0);
     }
     FUN_00472930();
 }

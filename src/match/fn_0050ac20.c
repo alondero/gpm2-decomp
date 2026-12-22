@@ -3,18 +3,18 @@
 
 extern int network_mode;
 extern int DAT_0071b9f0;
-extern int DAT_0071b9f4;
-extern int DAT_0071b9f8;
-int FUN_0050ac70();
-int FUN_0050ad10();
+extern int waiting_cursor_timer;
+extern int waiting_cursor_shown;
+int stop_waiting_cursor();
+int show_waiting_cursor();
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
-void FUN_0050ac20()
+void start_waiting_cursor()
 {
     if (network_mode != 0) {
-        FUN_0050ac70();
-        DAT_0071b9f0 = (int)FUN_0050ad10;
-        DAT_0071b9f4 = SetTimer(0, 0, 0xfa0, DAT_0071b9f0);
-        DAT_0071b9f8 = 0;
+        stop_waiting_cursor();
+        DAT_0071b9f0 = (int)show_waiting_cursor;
+        waiting_cursor_timer = SetTimer(0, 0, 0xfa0, DAT_0071b9f0);
+        waiting_cursor_shown = 0;
     }
 }

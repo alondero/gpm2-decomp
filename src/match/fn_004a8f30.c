@@ -26,7 +26,7 @@ int qualifying_times_page_action(void);
 int close_windows(void);
 int store_window(int window, unsigned int handle);
 HCURSOR set_cursor(LPCSTR cursor_id);
-int FUN_00523130(void);
+int remove_system_menu(void);
 
 void show_qualifying_times_page(int busy)
 {
@@ -34,7 +34,7 @@ void show_qualifying_times_page(int busy)
 
     close_windows();
     if (network_mode != 0) {
-        FUN_00523130();
+        remove_system_menu();
     }
     load_backdrop(s_dumgame_pcx_00718c38, 0x104);
     for (i = 0; i < 0x27; i = i + 1) {
@@ -55,5 +55,5 @@ void show_qualifying_times_page(int busy)
     show_page(0);
     DAT_00651b48 = (unsigned short)busy;
     store_window(0, main_window);
-    FUN_00523130();
+    remove_system_menu();
 }

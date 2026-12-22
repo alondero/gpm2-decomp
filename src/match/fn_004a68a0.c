@@ -1,30 +1,28 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a68a0.
 
+#include "transport.h"
+#include "sponsor.h"
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern int network_player;
 extern int network_mode;
-extern char DAT_006514e0[];
-extern char DAT_006514ec[];
 extern char DAT_006515b0[];
 extern char DAT_006515b2[];
 extern char DAT_006515b4[];
-extern char DAT_006515b6[];
-extern char DAT_006515b8[];
 extern char DAT_006515bc[];
 extern char DAT_006515be[];
 extern char DAT_006515c0[];
-extern char DAT_006515c2[];
-extern char DAT_006515c4[];
-extern char DAT_006515d4[];
-extern char DAT_00651610[];
 extern char session_type;
 extern int page_choice_1;
 extern char DAT_0069eccc[];
-extern char DAT_006b2e34[];
-extern char DAT_006b2e40[];
 extern char unsaved_changes;
 extern int mouse_x;
 extern char text_buffer[];
@@ -42,11 +40,11 @@ extern int show_page();
 extern int disable_control();
 extern int restore_control_area();
 extern int start_session();
-extern int FUN_004a3cf0();
+extern int free_track_pictures();
 extern int free_race_cars();
 extern int FUN_004a5ce0();
-extern int FUN_004a7350();
-extern int FUN_004a7600();
+extern int share_out_staff();
+extern int cost_of_transport();
 extern int FUN_004a8310();
 extern int FUN_005022a0();
 extern int send_packet();
@@ -68,7 +66,7 @@ void transport_page_action(void)
         int title_3;
         int text_4;
         int title_4;
-        unsigned char local_20;
+        unsigned char hospitality;
         char pad_1[3];
         short data;
         char buffer[14];
@@ -86,8 +84,8 @@ void transport_page_action(void)
     case 0xd:
     case 0x10:
         _f.driver = (active_control - 1) / 3;
-        if (*(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.driver * 2) > *(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.driver * 2)) {
-            (*(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.driver * 2))++;
+        if (team_transport[page_choice_1].available[_f.driver] > team_transport[page_choice_1].taken[_f.driver]) {
+            (team_transport[page_choice_1].taken[_f.driver])++;
             FUN_004a5ce0(_f.driver, 1);
         }
         return;
@@ -98,8 +96,8 @@ void transport_page_action(void)
     case 0xe:
     case 0x11:
         _f.driver = (active_control - 2) / 3;
-        if (*(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.driver * 2) > 0) {
-            (*(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.driver * 2))--;
+        if (team_transport[page_choice_1].taken[_f.driver] > 0) {
+            (team_transport[page_choice_1].taken[_f.driver])--;
             FUN_004a5ce0(_f.driver, 1);
         }
         return;
@@ -110,40 +108,40 @@ void transport_page_action(void)
     case 0xf:
     case 0x12:
         _f.driver = (active_control - 3) / 3;
-        _f.local_4 = *(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.driver * 2) * (mouse_x - 0x78) / 0x64;
-        _f.local_4 = (*(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.driver * 2) < _f.local_4 + 1 ? *(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.driver * 2) : _f.local_4 + 1) > 0 ? (*(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.driver * 2) < _f.local_4 + 1 ? *(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.driver * 2) : _f.local_4 + 1) : 0;
-        *(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.driver * 2) = _f.local_4;
+        _f.local_4 = team_transport[page_choice_1].available[_f.driver] * (mouse_x - 0x78) / 0x64;
+        _f.local_4 = (team_transport[page_choice_1].available[_f.driver] < _f.local_4 + 1 ? team_transport[page_choice_1].available[_f.driver] : _f.local_4 + 1) > 0 ? (team_transport[page_choice_1].available[_f.driver] < _f.local_4 + 1 ? team_transport[page_choice_1].available[_f.driver] : _f.local_4 + 1) : 0;
+        team_transport[page_choice_1].taken[_f.driver] = _f.local_4;
         FUN_004a5ce0(_f.driver, 1);
         return;
     case 0x13:
-        (*(char *)(DAT_00651610 + page_choice_1 * 0x62))++;
-        if (*(unsigned char *)(DAT_00651610 + page_choice_1 * 0x62) >= 5) {
-            *(char *)(DAT_00651610 + page_choice_1 * 0x62) = 4;
+        (team_transport[page_choice_1].hospitality)++;
+        if (team_transport[page_choice_1].hospitality >= 5) {
+            team_transport[page_choice_1].hospitality = 4;
         }
         FUN_004a5ce0(6, 1);
         return;
     case 0x14:
-        _f.local_20 = *(char *)(DAT_00651610 + page_choice_1 * 0x62);
-        (*(char *)(DAT_00651610 + page_choice_1 * 0x62))--;
-        if (_f.local_20 == 0) {
-            *(char *)(DAT_00651610 + page_choice_1 * 0x62) = 0;
+        _f.hospitality = team_transport[page_choice_1].hospitality;
+        (team_transport[page_choice_1].hospitality)--;
+        if (_f.hospitality == 0) {
+            team_transport[page_choice_1].hospitality = 0;
         }
         FUN_004a5ce0(6, 1);
         return;
     case 0x15:
         _f.local_4 = ((mouse_x - 0x78) * 5) / 0x64;
-        *(char *)(DAT_00651610 + page_choice_1 * 0x62) = (_f.local_4 < 4 ? _f.local_4 : 4) > 0 ? (_f.local_4 < 4 ? _f.local_4 : 4) : 0;
+        team_transport[page_choice_1].hospitality = (_f.local_4 < 4 ? _f.local_4 : 4) > 0 ? (_f.local_4 < 4 ? _f.local_4 : 4) : 0;
         FUN_004a5ce0(6, 1);
         return;
     case 0x17:
         load_team_logo();
-        FUN_004a3cf0();
+        free_track_pictures();
         free_race_cars();
         session_type = 0;
         show_main_page();
         return;
     case 0x16:
-        if (*(short *)(DAT_006515b8 + page_choice_1 * 0x62) < 2 && *(short *)(DAT_006515c4 + page_choice_1 * 0x62) >= 2) {
+        if (team_transport[page_choice_1].taken[4] < 2 && team_transport[page_choice_1].available[4] >= 2) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
             _f.title_4 = (int)title_buffer;
             LoadStringA(app_instance, 0x2401, (int)text_buffer, 0xff);
@@ -151,7 +149,7 @@ void transport_page_action(void)
             show_message(main_window, _f.text_4, _f.title_4, 0);
             return;
         }
-        if (*(short *)(DAT_006515b6 + page_choice_1 * 0x62) < 2 && *(short *)(DAT_006515c2 + page_choice_1 * 0x62) >= 2) {
+        if (team_transport[page_choice_1].taken[3] < 2 && team_transport[page_choice_1].available[3] >= 2) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
             _f.title_3 = (int)title_buffer;
             LoadStringA(app_instance, 0x2402, (int)text_buffer, 0xff);
@@ -172,24 +170,24 @@ void transport_page_action(void)
             }
         }
         unsaved_changes = 1;
-        if ((unsigned int)teams[(&page_choice_1)[0]].cash < FUN_004a7600(page_choice_1)) {
+        if ((unsigned int)teams[(&page_choice_1)[0]].cash < cost_of_transport(page_choice_1)) {
             LoadStringA(app_instance, 0x1c5a, (int)title_buffer, 0xff);
             _f.title = (int)title_buffer;
             LoadStringA(app_instance, 0x1c59, (int)text_buffer, 0xff);
             _f.text = (int)text_buffer;
             show_message_box(main_window, _f.text, _f.title, 0x30);
-            *(short *)(DAT_006515d4 + page_choice_1 * 0x62) = *(short *)(DAT_006515d4 + page_choice_1 * 0x62) | 1;
+            team_transport[page_choice_1].flags = team_transport[page_choice_1].flags | 1;
         }
-        FUN_004a7350();
-        teams[page_choice_1].transport_cost = FUN_004a7600(page_choice_1);
+        share_out_staff();
+        teams[page_choice_1].transport_cost = cost_of_transport(page_choice_1);
         for (_f.driver = 0; _f.driver < 0x1a; _f.driver++) {
-            if (*(short *)(DAT_006b2e34 + _f.driver * 0x1a) == page_choice_1) {
+            if (sponsors[_f.driver].team == page_choice_1) {
                 _f.local_c = ((unsigned short *)(DAT_0069eccc + page_choice_1 * 0xe78))[_f.driver];
-                if (*(unsigned char *)(DAT_00651610 + ((&page_choice_1)[0] + 0) * 0x62) >= *(short *)(DAT_006b2e40 + _f.driver * 0x1a)) {
+                if (team_transport[(&page_choice_1)[0]].hospitality >= sponsors[_f.driver].wealth) {
                     _f.local_c = _f.local_c * 0x69;
                 }
                 else {
-                    if (*(unsigned char *)(DAT_00651610 + ((&page_choice_1)[0] + 0) * 0x62) < *(short *)(DAT_006b2e40 + _f.driver * 0x1a)) {
+                    if (team_transport[(&page_choice_1)[0]].hospitality < sponsors[_f.driver].wealth) {
                         _f.local_c = _f.local_c * 0x5a;
                     }
                     else {
@@ -201,16 +199,16 @@ void transport_page_action(void)
             }
         }
         for (_f.driver = 0; _f.driver < 6; _f.driver++) {
-            *(short *)(DAT_006514e0 + page_choice_1 * 0xe + _f.driver * 2) = *(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.driver * 2);
+            transport_plans[page_choice_1].wanted[_f.driver] = team_transport[page_choice_1].taken[_f.driver];
         }
-        *(short *)(DAT_006514ec + page_choice_1 * 0xe) = *(unsigned char *)(DAT_00651610 + page_choice_1 * 0x62);
+        transport_plans[page_choice_1].hospitality = team_transport[page_choice_1].hospitality;
         if (network_mode != 0 && network_player != 0) {
             _f.data = page_choice_1;
-            memcpy((int)_f.buffer, (int)(DAT_006514e0 + page_choice_1 * 0xe), 0xe);
+            memcpy((int)_f.buffer, (int)(transport_plans[page_choice_1].wanted), 0xe);
             send_packet(0x8b, 0, 0xfc, 0, (int)&_f.data, 0x10);
             wait_for_network(0x5dc);
         }
-        if (*(short *)(DAT_006515b6 + page_choice_1 * 0x62) == 3 && rand() * 7 / 0x7fff == 0) {
+        if (team_transport[page_choice_1].taken[3] == 3 && rand() * 7 / 0x7fff == 0) {
             _f.driver = find_driver(page_choice_1, 2);
             if (_f.driver != 0) {
                 if ((char)drivers[_f.driver].experience < 1) {

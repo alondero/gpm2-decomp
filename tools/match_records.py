@@ -674,6 +674,16 @@ def with_header(text, names):
     return text[:at] + lines + gap + text[at:]
 
 
+def release_tables(headers, text):
+    """The text with addresses for names it declares as plain data and a header now declares as a table."""
+    declared = re.findall(r"(?m)^extern [^\n;(]*?\b(\w+)\s*(?:\[[^\n;]*\])?;$", text)
+    names = {name: "DAT_%08x" % headers.tables[name][0] for name in declared if name in headers.tables}
+    if not names:
+        return text
+    pattern = re.compile(r"(\"(?:\\.|[^\"\\\n])*\")|\b(%s)\b" % "|".join(names))
+    return pattern.sub(lambda found: found[1] or names[found[2]], text)
+
+
 PADDING = re.compile(r"/\* Unused\.[^\n]*\n(?:[^\n]*\*/\n)?extern int \w+_padding_0[^;]*;\n\n")
 PADDING_NOTE = """/* Unused. They round this header up to a whole number of the compiler's symbol blocks, so that
  * including it leaves operand order alone. `python tools/match_read.py padding` works out how many. */

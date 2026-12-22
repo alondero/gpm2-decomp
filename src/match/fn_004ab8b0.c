@@ -1,13 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ab8b0.
 
+#include "course.h"
 #include "car.h"
 
 extern char DAT_00638d00[];
-extern int DAT_0067d820;
+extern int track_picture;
 extern char DAT_006811a0[];
 extern int draw_picture();
-extern int FUN_004a1b80();
+extern int point_beside_car();
 
 void FUN_004ab8b0(void)
 {
@@ -24,11 +25,11 @@ void FUN_004ab8b0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (int)(DAT_006811a0 + 2);
+    _f.local_4 = (int)(course.points);
     for (_f.i = 0; (*(short *)DAT_006811a0 + 0) > _f.i; _f.i++) {
         _f.local_8 = *(short *)(_f.local_4);
         _f.local_c = *(short *)(_f.local_4 + 2);
-        _f.local_10 = *(unsigned char *)(_f.local_c * 0x280 + _f.local_8 + DAT_0067d820);
+        _f.local_10 = *(unsigned char *)(_f.local_c * 0x280 + _f.local_8 + track_picture);
         switch (_f.local_10) {
         case 0x71:
         case 0x72:
@@ -42,12 +43,12 @@ void FUN_004ab8b0(void)
         cars[0].heading = *(short *)(_f.local_4 + 4);
         switch (_f.local_1c) {
         case 0x71:
-            *(int *)_f.local_14 = FUN_004a1b80(0, 9);
+            *(int *)_f.local_14 = point_beside_car(0, 9);
             _f.local_8 = *(short *)_f.local_14;
             _f.local_c = _f.local_12;
             break;
         case 0x72:
-            *(int *)_f.local_14 = FUN_004a1b80(0, -9);
+            *(int *)_f.local_14 = point_beside_car(0, -9);
             _f.local_8 = *(short *)_f.local_14;
             _f.local_c = _f.local_12;
             break;

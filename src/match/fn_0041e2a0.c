@@ -4,121 +4,119 @@
 #include "staff.h"
 #include "team.h"
 
-extern int DAT_006b7430;
+extern int sponsor_order;
 extern char staff_kind;
 
 void FUN_0041e2a0(void)
 {
-    struct frame {
-        int max2;
-        int inner;
-        int tyre;
-        int value;
-        int value2;
-        int outer;
-        int min2;
-        int min1;
-        int out;
-        int max1;
-    } f;
+    int this_min1;
+    int out_2;
+    int max2_8;
+    int this_value2;
+    int outer_3;
+    int this_min2;
+    int max1_k;
+    int tyre_2;
+    int the_value;
+    int the_inner;
 
-    f.out = 0;
-    for (f.outer = 0; f.outer < 7; f.outer = f.outer + 1) {
-        f.min1 = 999999;
-        f.min2 = 0x7f;
-        f.max1 = 0;
-        f.max2 = 0;
-        for (f.inner = 0; f.inner < 0x20; f.inner = f.inner + 1) {
+    out_2 = 0;
+    for (outer_3 = 0; outer_3 < 7; outer_3 = outer_3 + 1) {
+        this_min1 = 999999;
+        this_min2 = 0x7f;
+        max1_k = 0;
+        max2_8 = 0;
+        for (the_inner = 0; the_inner < 0x20; the_inner = the_inner + 1) {
             switch(staff_kind) {
             case 4:
-                if (f.outer < 5) {
-                    f.value = designers[f.inner].assistant_salary[f.outer];
-                    f.value2 = (int)designers[f.inner].assistants[f.outer];
+                if (outer_3 < 5) {
+                    the_value = designers[the_inner].assistant_salary[outer_3];
+                    this_value2 = (int)designers[the_inner].assistants[outer_3];
                 }
-                else if (f.outer == 5) {
-                    f.value = designers[f.inner].salary;
-                    f.value2 = designers[f.inner].race_bonus;
+                else if (outer_3 == 5) {
+                    the_value = designers[the_inner].salary;
+                    this_value2 = designers[the_inner].race_bonus;
                 }
                 else {
-                    f.value = designers[f.inner].contract_length;
-                    f.value2 = designers[f.inner].championship_bonus;
+                    the_value = designers[the_inner].contract_length;
+                    this_value2 = designers[the_inner].championship_bonus;
                 }
                 break;
             case 5:
-                if (f.outer < 5) {
-                    f.value = engineers[f.inner].assistant_salary[f.outer];
-                    f.value2 = (int)engineers[f.inner].assistants[f.outer];
+                if (outer_3 < 5) {
+                    the_value = engineers[the_inner].assistant_salary[outer_3];
+                    this_value2 = (int)engineers[the_inner].assistants[outer_3];
                 }
-                else if (f.outer == 5) {
-                    f.value = engineers[f.inner].salary;
-                    f.value2 = engineers[f.inner].race_bonus;
+                else if (outer_3 == 5) {
+                    the_value = engineers[the_inner].salary;
+                    this_value2 = engineers[the_inner].race_bonus;
                 }
                 else {
-                    f.value = engineers[f.inner].contract_length;
-                    f.value2 = engineers[f.inner].championship_bonus;
+                    the_value = engineers[the_inner].contract_length;
+                    this_value2 = engineers[the_inner].championship_bonus;
                 }
                 break;
             case 6:
-                if (f.outer < 5) {
-                    f.value = mechanics[f.inner].assistant_salary[f.outer];
-                    f.value2 = (int)mechanics[f.inner].assistants[f.outer];
+                if (outer_3 < 5) {
+                    the_value = mechanics[the_inner].assistant_salary[outer_3];
+                    this_value2 = (int)mechanics[the_inner].assistants[outer_3];
                 }
-                else if (f.outer == 5) {
-                    f.value = mechanics[f.inner].salary;
-                    f.value2 = mechanics[f.inner].race_bonus;
+                else if (outer_3 == 5) {
+                    the_value = mechanics[the_inner].salary;
+                    this_value2 = mechanics[the_inner].race_bonus;
                 }
                 else {
-                    f.value = mechanics[f.inner].contract_length;
-                    f.value2 = mechanics[f.inner].championship_bonus;
+                    the_value = mechanics[the_inner].contract_length;
+                    this_value2 = mechanics[the_inner].championship_bonus;
                 }
                 break;
             case 7:
-                f.tyre = (int)(char)commercial_managers[f.inner].team;
-                if (f.outer < 5) {
-                    f.value = commercial_managers[f.inner].assistant_salary[f.outer];
-                    f.value2 = (int)commercial_managers[f.inner].assistants[f.outer];
+                tyre_2 = (int)(char)commercial_managers[the_inner].team;
+                if (outer_3 < 5) {
+                    the_value = commercial_managers[the_inner].assistant_salary[outer_3];
+                    this_value2 = (int)commercial_managers[the_inner].assistants[outer_3];
                 }
-                else if ((f.outer == 5) && (f.tyre < 0xd)) {
-                    f.value = commercial_managers[f.inner].salary;
-                    commercial_managers[f.inner].race_bonus =
-                        ((unsigned int)commercial_managers[f.inner].commission *
-                        teams[f.tyre].sponsor_income) / 100;
-                    f.value2 = commercial_managers[f.inner].race_bonus;
+                else if ((outer_3 == 5) && (tyre_2 < 0xd)) {
+                    the_value = commercial_managers[the_inner].salary;
+                    commercial_managers[the_inner].race_bonus =
+                        ((unsigned int)commercial_managers[the_inner].commission *
+                        teams[tyre_2].sponsor_income) / 100;
+                    this_value2 = commercial_managers[the_inner].race_bonus;
                 }
-                else if (f.tyre < 0xd) {
-                    f.value = commercial_managers[f.inner].contract_length;
-                    commercial_managers[f.inner].championship_bonus =
-                        ((unsigned int)commercial_managers[f.inner].commission *
-                        teams[f.tyre].sponsor_income) / 100;
-                    f.value2 = commercial_managers[f.inner].championship_bonus;
+                else if (tyre_2 < 0xd) {
+                    the_value = commercial_managers[the_inner].contract_length;
+                    commercial_managers[the_inner].championship_bonus =
+                        ((unsigned int)commercial_managers[the_inner].commission *
+                        teams[tyre_2].sponsor_income) / 100;
+                    this_value2 = commercial_managers[the_inner].championship_bonus;
                 }
             default:
                 break;
             }
-            if (f.value < f.min1) {
-                f.min1 = f.value;
+            if (the_value < this_min1) {
+                this_min1 = the_value;
             }
-            if (f.max1 < f.value) {
-                f.max1 = f.value;
+            if (max1_k < the_value) {
+                max1_k = the_value;
             }
-            if (f.value2 < f.min2) {
-                f.min2 = f.value2;
+            if (this_value2 < this_min2) {
+                this_min2 = this_value2;
             }
-            if ((f.max2 + 0) < f.value2) {
-                f.max2 = f.value2;
+            if ((max2_8 + 0) < this_value2) {
+                max2_8 = this_value2;
             }
         }
-        (&DAT_006b7430)[f.out] = f.min1;
-        f.out++;
-        (&DAT_006b7430)[f.out] = f.max1;
-        f.out++;
-        (&DAT_006b7430)[f.out] = f.max1 - f.min1;
-        f.out++;
-        (&DAT_006b7430)[f.out] = f.min2;
-        f.out++;
-        (&DAT_006b7430)[f.out] = f.max2;
-        f.out++;
-        (&DAT_006b7430)[f.out] = f.max2 - f.min2;
-        f.out++;
+        (&sponsor_order)[out_2] = this_min1;
+        out_2++;
+        (&sponsor_order)[out_2] = max1_k;
+        out_2++;
+        (&sponsor_order)[out_2] = max1_k - this_min1;
+        out_2++;
+        (&sponsor_order)[out_2] = this_min2;
+        out_2++;
+        (&sponsor_order)[out_2] = max2_8;
+        out_2++;
+        (&sponsor_order)[out_2] = max2_8 - this_min2;
+        out_2++;
     }
 }

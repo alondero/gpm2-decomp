@@ -7,16 +7,14 @@ int memcpy();
 
 void FUN_00407ee0(int param_1, int param_2)
 {
-    struct {
-        int rows;
-        int destination;
-        int source;
-    } f;
+    int source_2;
+    int the_rows;
+    int the_destination;
 
-    f.source = saved_screen;
-    f.destination = framebuffer;
-    f.rows = param_2 - param_1;
-    f.source = param_1 * 0x280 + saved_screen;
-    f.destination = param_1 * 0x280 + framebuffer;
-    memcpy((void *)f.destination, (void *)f.source, f.rows * 0x280);
+    source_2 = saved_screen;
+    the_destination = framebuffer;
+    the_rows = param_2 - param_1;
+    source_2 = param_1 * 0x280 + saved_screen;
+    the_destination = param_1 * 0x280 + framebuffer;
+    memcpy((void *)the_destination, (void *)source_2, the_rows * 0x280);
 }

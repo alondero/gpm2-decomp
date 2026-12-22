@@ -34,130 +34,128 @@ int strcpy();
 
 void FUN_0051a3e0(void)
 {
-    struct {
-        int final_string;
-        int row_offset;
-        int valid;
-        int heading8;
-        int heading7;
-        int heading6;
-        int heading5;
-        int heading4;
-        int heading3;
-        int heading2;
-        int heading1;
-        int alt_title;
-        int title;
-        int inner;
-        int driver;
-        int row;
-        int time_swap;
-        int order[39];
-        int count;
-        int y;
-        int times[39];
-        int x;
-        int swap;
-        char text[152];
-        int zero;
-        int positions[39];
-    } f;
+    int zero_2;
+    int order_k[39];
+    int the_row_offset;
+    int heading2_4;
+    int alt_title_l;
+    int inner_4;
+    int count_8;
+    int r;
+    int time_swap_9;
+    char text_j[152];
+    int this_heading6;
+    int driver_5;
+    int times_8[39];
+    int b;
+    int positions_l[39];
+    int the_title;
+    int this_heading4;
+    int this_heading5;
+    int this_heading8;
+    int the_final_string;
+    int this_heading7;
+    int row_5;
+    int valid_3;
+    int heading1_4;
+    int heading3_5;
+    int swap_3;
 
-    f.row = 0;
-    f.zero = 0;
-    f.count = 0;
+    row_5 = 0;
+    zero_2 = 0;
+    count_8 = 0;
     if (page_context == 10) {
         LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
-        f.title = (int)&text_buffer;
-        strcpy(f.text, f.title);
+        the_title = (int)&text_buffer;
+        strcpy(text_j, the_title);
     }
     else {
         LoadStringA(app_instance, 0x2323, &text_buffer, 0xff);
-        f.alt_title = (int)&text_buffer;
-        strcpy(f.text, f.alt_title);
+        alt_title_l = (int)&text_buffer;
+        strcpy(text_j, alt_title_l);
     }
     text_colour = 10;
-    draw_centred_text(f.text, 0x140, 0x3f, 9);
+    draw_centred_text(text_j, 0x140, 0x3f, 9);
     text_colour = 0xe0;
-    draw_centred_text(f.text, 0x140, 0x3d, 9);
+    draw_centred_text(text_j, 0x140, 0x3d, 9);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    f.heading1 = (int)&text_buffer;
-    draw_text(f.heading1, 7, 0x88, 0);
+    heading1_4 = (int)&text_buffer;
+    draw_text(heading1_4, 7, 0x88, 0);
     LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
-    f.heading2 = (int)&text_buffer;
-    draw_text(f.heading2, 0x145, 0x88, 0);
+    heading2_4 = (int)&text_buffer;
+    draw_text(heading2_4, 0x145, 0x88, 0);
     LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    f.heading3 = (int)&text_buffer;
-    draw_text(f.heading3, 0x8e, 0x88, 0);
+    heading3_5 = (int)&text_buffer;
+    draw_text(heading3_5, 0x8e, 0x88, 0);
     LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    f.heading4 = (int)&text_buffer;
-    draw_text(f.heading4, 0x1cc, 0x88, 0);
+    this_heading4 = (int)&text_buffer;
+    draw_text(this_heading4, 0x1cc, 0x88, 0);
     LoadStringA(app_instance, 0x1b9b, &text_buffer, 0xff);
-    f.heading5 = (int)&text_buffer;
-    draw_text(f.heading5, 0xe4, 0x88, 0);
+    this_heading5 = (int)&text_buffer;
+    draw_text(this_heading5, 0xe4, 0x88, 0);
     LoadStringA(app_instance, 0x1b9b, &text_buffer, 0xff);
-    f.heading6 = (int)&text_buffer;
-    draw_text(f.heading6, 0x223, 0x88, 0);
+    this_heading6 = (int)&text_buffer;
+    draw_text(this_heading6, 0x223, 0x88, 0);
     LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    f.heading7 = (int)&text_buffer;
-    draw_text(f.heading7, 0x125, 0x88, 0);
+    this_heading7 = (int)&text_buffer;
+    draw_text(this_heading7, 0x125, 0x88, 0);
     LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
-    f.heading8 = (int)&text_buffer;
-    draw_text(f.heading8, 0x263, 0x88, 0);
-    for (f.row = 0; f.row < 0x27; f.row = f.row + 1) {
-        f.order[f.row] = f.row;
-        if ((cars[f.row].status == 5) ||
-            (cars[f.row].status == 25)) {
-            f.valid = 1;
+    this_heading8 = (int)&text_buffer;
+    draw_text(this_heading8, 0x263, 0x88, 0);
+    for (row_5 = 0; row_5 < 0x27; row_5 = row_5 + 1) {
+        order_k[row_5] = row_5;
+        if ((cars[row_5].status == 5) ||
+            (cars[row_5].status == 25)) {
+            valid_3 = 1;
         }
         else {
-            f.valid = 0;
+            valid_3 = 0;
         }
-        if (f.valid == 0) {
-            f.times[f.row] = -3;
-            f.positions[f.row] = -3;
+        if (valid_3 == 0) {
+            times_8[row_5] = -3;
+            positions_l[row_5] = -3;
         }
         else {
-            f.count = f.count + 1;
-            f.times[f.row] =
-                (race_times[f.row].seconds * 100 | 0) +
-                race_times[f.row].hours * 360000 +
-                race_times[f.row].minutes * 6000 +
-                (int)race_times[f.row].fraction / 100;
-            f.positions[f.row] = (int)race_times[f.row].laps;
+            count_8 = count_8 + 1;
+            times_8[row_5] =
+                (race_times[row_5].seconds * 100 | 0) +
+                race_times[row_5].hours * 360000 +
+                race_times[row_5].minutes * 6000 +
+                (int)race_times[row_5].fraction / 100;
+            positions_l[row_5] = (int)race_times[row_5].laps;
         }
     }
-    for (f.row = 0; f.row < 0x26; f.row = f.row + 1) {
-        f.inner = 0;
+    for (row_5 = 0; row_5 < 0x26; row_5 = row_5 + 1) {
+        inner_4 = 0;
         goto inner_test;
     inner_increment:
-        f.inner = f.inner + 1;
+        inner_4 = inner_4 + 1;
     inner_test:
-        if (f.inner < 0x26) {
-            if (f.positions[f.inner] < f.positions[f.inner + 1]) {
-                f.time_swap = f.times[f.inner + 1];
-                f.times[f.inner + 1] = f.times[f.inner];
-                f.times[f.inner] = f.time_swap;
-                f.swap = f.positions[f.inner + 1];
-                f.positions[f.inner + 1] = f.positions[f.inner];
-                f.positions[f.inner] = f.swap;
-                f.swap = f.order[f.inner + 1];
-                f.order[f.inner + 1] = f.order[f.inner];
-                f.order[f.inner] = f.swap;
+        if (inner_4 < 0x26) {
+            if (positions_l[inner_4] < positions_l[inner_4 + 1]) {
+                time_swap_9 = times_8[inner_4 + 1];
+                times_8[inner_4 + 1] = times_8[inner_4];
+                times_8[inner_4] = time_swap_9;
+                swap_3 = positions_l[inner_4 + 1];
+                positions_l[inner_4 + 1] = positions_l[inner_4];
+                positions_l[inner_4] = swap_3;
+                swap_3 = order_k[inner_4 + 1];
+                order_k[inner_4 + 1] = order_k[inner_4];
+                order_k[inner_4] = swap_3;
                 goto inner_increment;
             }
-            if ((f.positions[f.inner + 1] == f.positions[f.inner]) &&
-                (f.times[f.inner + 1] < f.times[f.inner])) {
-                f.time_swap = f.times[f.inner + 1];
-                f.times[f.inner + 1] = f.times[f.inner];
-                f.times[f.inner] = f.time_swap;
-                f.swap = f.positions[f.inner + 1];
-                f.positions[f.inner + 1] = f.positions[f.inner];
-                f.positions[f.inner] = f.swap;
-                f.swap = f.order[f.inner + 1];
-                f.order[f.inner + 1] = f.order[f.inner];
-                f.order[f.inner] = f.swap;
+            if ((positions_l[inner_4 + 1] == positions_l[inner_4]) &&
+                (times_8[inner_4 + 1] < times_8[inner_4])) {
+                time_swap_9 = times_8[inner_4 + 1];
+                times_8[inner_4 + 1] = times_8[inner_4];
+                times_8[inner_4] = time_swap_9;
+                swap_3 = positions_l[inner_4 + 1];
+                positions_l[inner_4 + 1] = positions_l[inner_4];
+                positions_l[inner_4] = swap_3;
+                swap_3 = order_k[inner_4 + 1];
+                order_k[inner_4 + 1] = order_k[inner_4];
+                order_k[inner_4] = swap_3;
                 goto inner_increment;
             }
         inner_bottom:
@@ -165,48 +163,48 @@ void FUN_0051a3e0(void)
         }
     }
     if (session_started == 0) {
-        for (f.row = 0; (qualifying_count | 0) > f.row; f.row = f.row + 1) {
-            f.order[f.row] = (int)qualifying_times[f.row].car;
+        for (row_5 = 0; (qualifying_count | 0) > row_5; row_5 = row_5 + 1) {
+            order_k[row_5] = (int)qualifying_times[row_5].car;
         }
     }
-    for (f.row = 0; f.row < f.count; f.row = f.row + 1) {
-        if (f.row >= 0xd) {
-            f.x = 0x145;
+    for (row_5 = 0; row_5 < count_8; row_5 = row_5 + 1) {
+        if (row_5 >= 0xd) {
+            b = 0x145;
         }
         else {
-            f.x = 7;
+            b = 7;
         }
-        if (f.row >= 0xd) {
-            f.row_offset = (f.row - 0xd) << 4;
+        if (row_5 >= 0xd) {
+            the_row_offset = (row_5 - 0xd) << 4;
         }
         else {
-            f.row_offset = f.row << 4;
+            the_row_offset = row_5 << 4;
         }
-        f.y = f.row_offset + 0x98;
-        f.driver = f.order[f.row];
+        r = the_row_offset + 0x98;
+        driver_5 = order_k[row_5];
         text_colour = 0xb;
-        if (cars[f.driver].state == 0x82) {
+        if (cars[driver_5].state == 0x82) {
             text_colour = 100;
         }
-        if (teams[cars[f.driver].team].control == 1) {
+        if (teams[cars[driver_5].team].control == 1) {
             text_colour = 0xdc;
         }
-        sprintf(f.text, s___2d__0071c230, f.row + 1);
-        draw_text(f.text, f.x, f.y, 0);
-        draw_text(driver_name((int)race_times[f.driver].driver), f.x + 0x16, f.y, 0);
+        sprintf(text_j, s___2d__0071c230, row_5 + 1);
+        draw_text(text_j, b, r, 0);
+        draw_text(driver_name((int)race_times[driver_5].driver), b + 0x16, r, 0);
         draw_text(&team_names +
-            (unsigned int)teams[race_times[f.driver].team].name * 0x14
-            , f.x + 0x87, f.y, 0);
-        if (cars[f.driver].state == 0x82) {
-            FUN_00521d40((int)(char)(&car_incident)[f.driver], f.text);
+            (unsigned int)teams[race_times[driver_5].team].name * 0x14
+            , b + 0x87, r, 0);
+        if (cars[driver_5].state == 0x82) {
+            FUN_00521d40((int)(char)(&car_incident)[driver_5], text_j);
         }
         else {
             LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);
-            f.final_string = (int)&text_buffer;
-            sprintf(f.text, f.final_string);
+            the_final_string = (int)&text_buffer;
+            sprintf(text_j, the_final_string);
         }
-        draw_text(f.text, f.x + 0xdf, f.y, 0);
-        sprintf(f.text, &DAT_0071c238, (unsigned int)cars[f.driver].lap);
-        draw_text(f.text, f.x + 0x12e - text_width(f.text, 0), f.y, 0);
+        draw_text(text_j, b + 0xdf, r, 0);
+        sprintf(text_j, &DAT_0071c238, (unsigned int)cars[driver_5].lap);
+        draw_text(text_j, b + 0x12e - text_width(text_j, 0), r, 0);
     }
 }

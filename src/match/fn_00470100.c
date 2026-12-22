@@ -2,14 +2,14 @@
 // Oracle function at virtual address 0x00470100.
 
 extern int DAT_0068039c;
-extern int DAT_006803a0;
-extern int DAT_006803a4;
-extern int DAT_006803a8;
-extern int DAT_006803ac;
+extern int text_field_left;
+extern int text_field_top;
+extern int text_field_right;
+extern int text_field_bottom;
 extern int DAT_006803b0;
-extern int DAT_006803c4;
+extern int text_field_flags;
 extern char DAT_006803c9;
-extern char DAT_006803d0[];
+extern char text_field_text[];
 extern int page_handler;
 extern int panel_handler;
 extern int mouse_x;
@@ -27,28 +27,24 @@ extern int strlen();
 
 void FUN_00470100(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int length;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_1;
+    int the_length;
+    int local_2;
 
-    if ((DAT_006803a0 + 0) <= mouse_x && (DAT_006803a8 + 0) >= mouse_x && DAT_006803a4 <= mouse_y && DAT_006803ac >= mouse_y) {
-        _f.length = strlen((int)DAT_006803d0);
-        _f.local_8 = DAT_006803b0;
-        _f.local_4 = 0;
+    if ((text_field_left + 0) <= mouse_x && (text_field_right + 0) >= mouse_x && text_field_top <= mouse_y && text_field_bottom >= mouse_y) {
+        the_length = strlen((int)text_field_text);
+        local_2 = DAT_006803b0;
+        local_1 = 0;
         DAT_0068039c = 0;
-        while (_f.length-- >= 0 && _f.local_8 <= mouse_x) {
-            DAT_0068039c = _f.local_4;
-            _f.local_8 += label_letter_width(*(char *)(DAT_006803d0 + _f.local_4++));
+        while (the_length-- >= 0 && local_2 <= mouse_x) {
+            DAT_0068039c = local_1;
+            local_2 += label_letter_width(*(char *)(text_field_text + local_1++));
         }
-        FUN_00470430((int)DAT_006803d0, DAT_006803c4 | 7);
+        FUN_00470430((int)text_field_text, text_field_flags | 7);
         DAT_006803c9 = 0;
     }
     else {
-        if ((DAT_006803c4 & 0x10) != 0) {
+        if ((text_field_flags & 0x10) != 0) {
             pressed_key = 0;
             FUN_00470270(1);
             if (ui_mode == 0xa) {

@@ -4,7 +4,7 @@
 extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
-extern int DAT_006f7390;
+extern int small_pictures;
 void draw_page_background();
 void draw_text();
 void draw_picture();
@@ -31,7 +31,7 @@ void FUN_00518e90(void)
     draw_text(text_2, x_2, 0x41, 0);
     text_colour = 0xb;
     for (; e < 6; e++) {
-        draw_picture(0, 0xc8, e * 25 + 0x96, 0x14, 0x14, (int)&DAT_006f7390);
+        draw_picture(0, 0xc8, e * 25 + 0x96, 0x14, 0x14, (int)&small_pictures);
         LoadStringA(app_instance, e + 0x1d93, (char *)text_buffer, 0xff);
         the_text = (int)text_buffer;
         draw_text(the_text, x_2, e * 25 + 0x96, 0);

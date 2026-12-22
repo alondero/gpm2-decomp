@@ -10,7 +10,7 @@ extern unsigned int main_window;
 extern unsigned int palette;
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_0044dae0(int colours, int count);
+int set_system_colours(int colours, int count);
 
 void FUN_004127b0(int colours)
 {
@@ -32,7 +32,7 @@ void FUN_004127b0(int colours)
         if (palette != (HGDIOBJ)0x0) {
             DeleteObject(palette);
         }
-        palette = (HGDIOBJ)FUN_0044dae0(the_colours, 0x100);
+        palette = (HGDIOBJ)set_system_colours(the_colours, 0x100);
         use_palette(window_dc, palette, 0);
         for (b = 0; b < 0x100; b = b + 1) {
             the_colours[b * 4 + 2] = the_colours[b * 4 + 2] + 5;

@@ -28,7 +28,7 @@ extern int FUN_0041b640();
 extern int FUN_0041d550();
 extern int FUN_0041db30();
 extern int FUN_0041dcd0();
-extern int FUN_0041de80();
+extern int count_assistants();
 extern int FUN_0041e2a0();
 extern int FUN_0041e790();
 extern int show_recruitment_panel();
@@ -47,24 +47,20 @@ extern int sprintf();
 
 void staff_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int format;
-        int text;
-        int title_2;
-        int text_2;
-        int title_3;
-        int text_3;
-        int title_4;
-        int text_4;
-        int title_5;
-        char text_5[200];
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int text_3;
+    int title_4;
+    int text_2;
+    int title_m;
+    int title_7;
+    int the_text;
+    int text;
+    int local_8;
+    int the_title;
+    char this_text[200];
+    int format_2;
+    int title_8;
 
-    _f.local_4 = 1;
+    local_8 = 1;
     switch (active_control) {
     case -1:
         FUN_0041b640();
@@ -170,13 +166,13 @@ void staff_page_action(void)
         switch (staff_kind) {
         case 4:
             if (*(short *)(DAT_006b3d4c + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
-                if (FUN_0041de80(player_team, staff_kind) == 1) {
+                if (count_assistants(player_team, staff_kind) == 1) {
                     FUN_00450770();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
-                    _f.title_5 = (int)title_buffer;
+                    the_title = (int)title_buffer;
                     LoadStringA(app_instance, 0x1934, (int)text_buffer, 0xff);
-                    _f.text_4 = (int)text_buffer;
-                    show_message(main_window, _f.text_4, _f.title_5, 0x30);
+                    text = (int)text_buffer;
+                    show_message(main_window, text, the_title, 0x30);
                 }
                 else {
                     FUN_004c18f0(player_team, 0xf - active_control, 1);
@@ -190,13 +186,13 @@ void staff_page_action(void)
             break;
         case 5:
             if (*(short *)(DAT_006ac4fc + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
-                if (FUN_0041de80(player_team, staff_kind) == 2) {
+                if (count_assistants(player_team, staff_kind) == 2) {
                     FUN_00450770();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
-                    _f.title_4 = (int)title_buffer;
+                    title_4 = (int)title_buffer;
                     LoadStringA(app_instance, 0x1936, (int)text_buffer, 0xff);
-                    _f.text_3 = (int)text_buffer;
-                    show_message(main_window, _f.text_3, _f.title_4, 0x30);
+                    the_text = (int)text_buffer;
+                    show_message(main_window, the_text, title_4, 0x30);
                 }
                 else {
                     FUN_004c1b80(player_team, 0xf - active_control, 1);
@@ -210,13 +206,13 @@ void staff_page_action(void)
             break;
         case 6:
             if (*(short *)(DAT_006ad16c + page_subject * 0x4c + (0xf - active_control) * 2) > 0) {
-                if (FUN_0041de80(player_team, staff_kind) == 3) {
+                if (count_assistants(player_team, staff_kind) == 3) {
                     FUN_00450770();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
-                    _f.title_3 = (int)title_buffer;
+                    title_7 = (int)title_buffer;
                     LoadStringA(app_instance, 0x1937, (int)text_buffer, 0xff);
-                    _f.text_2 = (int)text_buffer;
-                    show_message(main_window, _f.text_2, _f.title_3, 0x30);
+                    text_2 = (int)text_buffer;
+                    show_message(main_window, text_2, title_7, 0x30);
                 }
                 else {
                     FUN_004c1620(player_team, 0xf - active_control, 1);
@@ -230,13 +226,13 @@ void staff_page_action(void)
             break;
         case 7:
             if (*(short *)(DAT_0069d25e + page_subject * 0x4e + (0xf - active_control) * 2) > 0) {
-                if (FUN_0041de80(player_team, staff_kind) == 1) {
+                if (count_assistants(player_team, staff_kind) == 1) {
                     FUN_00450770();
                     LoadStringA(app_instance, 0x1935, (int)title_buffer, 0xff);
-                    _f.title_2 = (int)title_buffer;
+                    title_8 = (int)title_buffer;
                     LoadStringA(app_instance, 0x1938, (int)text_buffer, 0xff);
-                    _f.text = (int)text_buffer;
-                    show_message(main_window, _f.text, _f.title_2, 0x30);
+                    text_3 = (int)text_buffer;
+                    show_message(main_window, text_3, title_8, 0x30);
                 }
                 else {
                     unsaved_changes = 1;
@@ -255,17 +251,17 @@ void staff_page_action(void)
         FUN_00412a40();
         return;
     case 0x12:
-        _f.local_4 = 1;
+        local_8 = 1;
         if (*(unsigned char *)(DAT_0069eee4 + player_team * 0xe78 + (staff_kind - 4) * 0x34) == 0x21) {
-            _f.local_4 = 0;
+            local_8 = 0;
         }
-        if (_f.local_4 == 1) {
+        if (local_8 == 1) {
             LoadStringA(app_instance, 0x2008, (int)text_buffer, 0xff);
-            _f.format = (int)text_buffer;
-            sprintf((int)_f.text_5, _f.format, current_year + 1);
+            format_2 = (int)text_buffer;
+            sprintf((int)this_text, format_2, current_year + 1);
             LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
-            show_message(main_window, (int)_f.text_5, _f.title, 0);
+            title_m = (int)title_buffer;
+            show_message(main_window, (int)this_text, title_m, 0);
         }
         else {
             show_recruitment_panel();

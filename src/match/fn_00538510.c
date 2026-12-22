@@ -14,28 +14,26 @@ extern struct Fun00538510Object *network_game;
 void no_action();
 __declspec(dllimport) void __stdcall Sleep(int);
 
-int FUN_00538510(int a, int b, int c, char *packet, int size)
+int send_direct_play(int a, int b, int c, char *packet, int size)
 {
-    struct {
-        int retries;
-        int result;
-    } s;
+    int the_result;
+    int this_retries;
 
-    s.result = 0x80004005;
-    s.retries = 10;
+    the_result = 0x80004005;
+    this_retries = 10;
     if ((unsigned char)packet[0] == 3) {
         no_action("Sending '3'");
-        s.result++;
+        the_result++;
     }
     if (network_game != 0) {
-        while (s.result < 0 && s.retries != 0) {
-            s.result = network_game->vtbl->send(network_game, a, b, c, packet, size);
-            s.retries--;
-            if (s.result < 0) {
+        while (the_result < 0 && this_retries != 0) {
+            the_result = network_game->vtbl->send(network_game, a, b, c, packet, size);
+            this_retries--;
+            if (the_result < 0) {
                 no_action("Send failed - dplay:365");
                 Sleep(0xc8);
             }
         }
     }
-    return s.result;
+    return the_result;
 }

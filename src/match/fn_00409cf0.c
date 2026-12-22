@@ -3,15 +3,15 @@
 
 extern unsigned char DAT_00692fac;
 extern unsigned char DAT_006dc700;
-extern unsigned char DAT_006e89ef;
+extern unsigned char menu_mode;
 extern char ui_mode;
 extern char DAT_00715074;
-extern int DAT_00715404;
+extern int menu_line_shown;
 extern int DAT_00715408;
 unsigned int FUN_00409c50(void);
 int FUN_0040a8e0(void);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_00451550(void);
+int hide_control_label(void);
 
 void FUN_00409cf0(char param_1)
 {
@@ -19,7 +19,7 @@ void FUN_00409cf0(char param_1)
     }
     else {
         DAT_006dc700 = 0;
-        FUN_00451550();
+        hide_control_label();
         if (param_1 == 0) {
             DAT_00715074 = FUN_00409c50();
         }
@@ -29,10 +29,10 @@ void FUN_00409cf0(char param_1)
         if (DAT_00715074 == 0) {
         }
         else {
-            DAT_00715404 = 9999;
+            menu_line_shown = 9999;
             DAT_00715408 = 9999;
             if (ui_mode != 2) {
-                DAT_006e89ef = ui_mode;
+                menu_mode = ui_mode;
             }
             ui_mode = 2;
             FUN_0040a8e0();

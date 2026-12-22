@@ -5,14 +5,13 @@
 #define qsort qsort_hidden
 #include <windows.h>
 #undef qsort
+#include "supplier.h"
 #include "team.h"
 
 extern short page_context;
 extern int page_choice_1;
 extern int control_pictures;
 extern short player_team;
-extern char DAT_006dfa30;
-extern char DAT_006dfa4e;
 extern int page_button_pictures;
 extern char DAT_0071b2d4;
 extern char s_okadvice_edy_0071b2c4[];
@@ -41,7 +40,7 @@ void show_security_contract_page(void)
     this_y = 0x2f;
     for (i = 0; i < 5; i = i + 1) {
         abStack_24[i * 6] = (unsigned char)i;
-        *(int *)((int)&local_2c + i * 6) = 10 - *(short *)(&DAT_006dfa4e + i * 0x24);
+        *(int *)((int)&local_2c + i * 6) = 10 - security_firms[i].quality;
     }
     qsort(&local_2c, 5, 6, compare_unsigned);
     page_choice_1 = (int)player_team;
@@ -59,11 +58,11 @@ void show_security_contract_page(void)
     add_control(0, &DAT_0071b2d4, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (i = 0; i < 5; i = i + 1) {
         this_y = this_y + 0x26;
-        add_control(abStack_24[i * 6], &DAT_006dfa30 + (unsigned int)abStack_24[i * 6] * 0x24, 0x1b
+        add_control(abStack_24[i * 6], security_firms[(unsigned int)abStack_24[i * 6]].name, 0x1b
             , this_y, 5, 0, 0, 0, 0);
     }
     this_y = this_y + 0x28;
-    add_control(5, &DAT_006dfa30 + 0xb4, 0x1b, this_y, 5, 0, 0, 0, 0);
+    add_control(5, security_firms[5].name, 0x1b, this_y, 5, 0, 0, 0, 0);
     if (page_context == 10) {
         disable_control(0);
     }

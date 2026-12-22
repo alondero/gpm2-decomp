@@ -13,7 +13,7 @@ extern int page_draw;
 extern int page_choice_1;
 extern int page_choice_3;
 extern char team_names[];
-extern int DAT_006b7414;
+extern int asking_price;
 extern int panel_handler;
 extern char text_buffer[];
 extern short player_team;
@@ -48,17 +48,13 @@ extern int strcpy();
 
 void acquire_part_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int format;
-        int text;
-        int format_2;
-        int local_d0;
-        char text_2[200];
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    char text_9[200];
+    int local_8;
+    int this_text;
+    int this_format;
+    int this_title;
+    int local_9;
+    int format;
 
     switch (panel_control) {
     case 0:
@@ -79,23 +75,23 @@ void acquire_part_panel_action(void)
         if (FUN_00464470(player_team, page_choice_1, page_choice_3) == 1) {
             show_panel(4);
             if (page_draw == (int)draw_driver_aids_page) {
-                _f.local_d0 = FUN_00476d50(page_choice_1, page_choice_3 - 0x13);
+                local_9 = FUN_00476d50(page_choice_1, page_choice_3 - 0x13);
             }
             else {
-                _f.local_d0 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 1].cost >> 3;
+                local_9 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 1].cost >> 3;
                 if (page_choice_3 == 0xf) {
-                    _f.local_d0 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 2].cost >> 3;
+                    local_9 = parts[(*(unsigned char *)(part_count + page_choice_3) + (page_choice_3 << 4)) - 2].cost >> 3;
                 }
             }
-            DAT_006b7414 = _f.local_d0;
+            asking_price = local_9;
             LoadStringA(app_instance, 0x1f38, (int)text_buffer, 0xff);
-            _f.format_2 = (int)text_buffer;
-            sprintf((int)_f.text_2, _f.format_2, prefixed_money_text((int)DAT_00717ad8, DAT_006b7414));
+            format = (int)text_buffer;
+            sprintf((int)text_9, format, prefixed_money_text((int)DAT_00717ad8, asking_price));
             text_colour = 0xb;
-            draw_text((int)_f.text_2, 0xaf, 0x140, 0);
+            draw_text((int)text_9, 0xaf, 0x140, 0);
             LoadStringA(app_instance, 0x12f5, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            strcpy((int)panel_text, _f.text);
+            this_text = (int)text_buffer;
+            strcpy((int)panel_text, this_text);
             panel_controls[0].key = 0x6e;
             enable_control(0, 1);
             enable_control(1, 1);
@@ -106,18 +102,18 @@ void acquire_part_panel_action(void)
             if (FUN_00463ea0(player_team) != 0) {
                 close_panel(4);
                 FUN_004e5950(0x28, player_team, page_choice_1);
-                _f.local_4 = teams[player_team].offences * 0x61a8 + 0x186a0;
-                FUN_004e5950(0x27, player_team, (unsigned int)_f.local_4 / 0x3e8);
-                book_payment(player_team, 0x18, -_f.local_4);
-                show_news_flash_page(0x20, _f.local_4, (int)DAT_00475710);
+                local_8 = teams[player_team].offences * 0x61a8 + 0x186a0;
+                FUN_004e5950(0x27, player_team, (unsigned int)local_8 / 0x3e8);
+                book_payment(player_team, 0x18, -local_8);
+                show_news_flash_page(0x20, local_8, (int)DAT_00475710);
             }
             else {
                 LoadStringA(app_instance, 0x1f39, (int)text_buffer, 0xff);
-                _f.format = (int)text_buffer;
-                sprintf((int)_f.text_2, _f.format, (int)(team_names + teams[page_choice_1].name * 0x14));
+                this_format = (int)text_buffer;
+                sprintf((int)text_9, this_format, (int)(team_names + teams[page_choice_1].name * 0x14));
                 LoadStringA(app_instance, 0x1ede, (int)title_buffer, 0xff);
-                _f.title = (int)title_buffer;
-                show_message(main_window, (int)_f.text_2, _f.title, 0);
+                this_title = (int)title_buffer;
+                show_message(main_window, (int)text_9, this_title, 0);
                 FUN_004e5950(0x21, page_choice_1, 0);
                 send_mail(page_choice_1, 0, 8, -1);
             }

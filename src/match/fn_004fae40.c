@@ -12,19 +12,17 @@ int rand();
 
 void FUN_004fae40(void)
 {
-    struct {
-        int loop;
-        int y;
-        int x;
-        int offset;
-    } f;
+    int i;
+    int offset_2;
+    int loop_k;
+    int j;
 
-    for (f.loop = 0; f.loop < 400; f.loop = f.loop + 1) {
-        f.x = (rand() << 6) / 0x7fff;
-        f.y = (rand() << 6) / 0x7fff;
-        f.offset = f.y * 0x40 + f.x;
-        glyph_index = (int)*(char *)(f.offset + scratch_buffer);
-        draw_pixel(f.x + 0x113, f.y + 0x4c);
+    for (loop_k = 0; loop_k < 400; loop_k = loop_k + 1) {
+        i = (rand() << 6) / 0x7fff;
+        j = (rand() << 6) / 0x7fff;
+        offset_2 = j * 0x40 + i;
+        glyph_index = (int)*(char *)(offset_2 + scratch_buffer);
+        draw_pixel(i + 0x113, j + 0x4c);
     }
     show_area(0x113, 0x4c, 0x40, 0x40);
     DAT_00589fe0 = DAT_00589fe0 + 1;

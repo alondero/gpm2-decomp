@@ -16,38 +16,36 @@ int frame_controls(int first, int last, unsigned int flags);
 
 void draw_build_facility_panel(void)
 {
-    struct {
-        int text;
-        int text_2;
-        int y;
-        int facility;
-        UINT string_id;
-        unsigned int colour;
-    } f;
+    unsigned int the_colour;
+    UINT this_string_id;
+    int the_text;
+    int text_2;
+    int the_facility;
+    int i;
 
-    f.facility = 0;
-    f.y = 0x32;
-    f.string_id = 0x1cca;
+    the_facility = 0;
+    i = 0x32;
+    this_string_id = 0x1cca;
     frame_controls(2, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x1cd6, &text_buffer, 0xff);
-    f.text_2 = (int)&text_buffer;
-    draw_panel_text(f.text_2, 0x14, 0x1e, 0, 0xdc);
-    for (; f.facility < 6; f.facility = f.facility + 1) {
-        if (teams[player_team].facility_state[f.facility] == 0) {
-            if (f.facility == page_choice_1) {
-                f.colour = 0xdc;
+    text_2 = (int)&text_buffer;
+    draw_panel_text(text_2, 0x14, 0x1e, 0, 0xdc);
+    for (; the_facility < 6; the_facility = the_facility + 1) {
+        if (teams[player_team].facility_state[the_facility] == 0) {
+            if (the_facility == page_choice_1) {
+                the_colour = 0xdc;
             }
             else {
-                f.colour = 0xb;
+                the_colour = 0xb;
             }
-            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
-            f.text = (int)&text_buffer;
-            draw_panel_text(f.text, 0x14, f.y, 0, f.colour);
-            f.y = f.y + 0x12;
+            LoadStringA(app_instance, this_string_id, &text_buffer, 0xff);
+            the_text = (int)&text_buffer;
+            draw_panel_text(the_text, 0x14, i, 0, the_colour);
+            i = i + 0x12;
         }
-        f.string_id = f.string_id + 1;
+        this_string_id = this_string_id + 1;
     }
-    if (f.y == 0x32) {
+    if (i == 0x32) {
         page_choice_2 = 1;
     }
 }

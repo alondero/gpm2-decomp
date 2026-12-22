@@ -5,73 +5,71 @@
 #include "team.h"
 
 int contract_is_signed(int team, int role);
-unsigned int FUN_0042ae80(int team, int role);
+unsigned int signed_person(int team, int role);
 unsigned char * next_contract(int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
 int FUN_004cc8c0(int team, int other_team);
 
 void FUN_004cc4b0(void)
 {
-    struct frame {
-        int team;
-        unsigned int auStack_288 [78];
-        int driver_number;
-        int contract;
-        int role;
-        unsigned int auStack_144 [78];
-        int driver;
-        int other_driver;
-    } f;
+    int team_9;
+    unsigned int auStack_3[78];
+    int driver_number_4;
+    int this_contract;
+    int role_2;
+    unsigned int auStack_2[78];
+    int the_driver;
+    int the_other_driver;
 
-    f.driver = 0;
-    f.role = 0;
-    for (f.driver = 0; f.driver < 0x4e; f.driver = f.driver + 1) {
-        f.auStack_144[f.driver] = 0;
-        --drivers[f.driver].contract_races_left;
-        if (drivers[f.driver].contract_races_left == 0) {
-            f.auStack_288[f.driver] = 1;
-            drivers[f.driver].team = 0xe;
+    the_driver = 0;
+    role_2 = 0;
+    for (the_driver = 0; the_driver < 0x4e; the_driver = the_driver + 1) {
+        auStack_2[the_driver] = 0;
+        --drivers[the_driver].contract_races_left;
+        if (drivers[the_driver].contract_races_left == 0) {
+            auStack_3[the_driver] = 1;
+            drivers[the_driver].team = 0xe;
         }
         else {
-            f.auStack_288[f.driver] = 0;
+            auStack_3[the_driver] = 0;
         }
     }
-    for (f.team = 0; f.team < 0xd; f.team = f.team + 1) {
-        if (teams[f.team].control != 2) {
-            for (f.role = 0; f.role < 3; f.role = f.role + 1) {
-                if (contract_is_signed(f.team, f.role) != 0) {
-                    --teams[f.team].contracts[f.role + 4].field_32;
+    for (team_9 = 0; team_9 < 0xd; team_9 = team_9 + 1) {
+        if (teams[team_9].control != 2) {
+            for (role_2 = 0; role_2 < 3; role_2 = role_2 + 1) {
+                if (contract_is_signed(team_9, role_2) != 0) {
+                    --teams[team_9].contracts[role_2 + 4].field_32;
                 }
             }
         }
     }
-    for (f.team = 0; f.team < 0xd; f.team = f.team + 1) {
-        if (teams[f.team].control != 2) {
-            for (f.role = 0; f.role < 3; f.role = f.role + 1) {
-                f.driver_number = find_driver(f.team, f.role);
-                if (f.driver_number != 0) {
-                    if (drivers[f.driver_number - 1].contract_races_left != 0) {
-                        f.driver_number = 0;
+    for (team_9 = 0; team_9 < 0xd; team_9 = team_9 + 1) {
+        if (teams[team_9].control != 2) {
+            for (role_2 = 0; role_2 < 3; role_2 = role_2 + 1) {
+                driver_number_4 = find_driver(team_9, role_2);
+                if (driver_number_4 != 0) {
+                    if (drivers[driver_number_4 - 1].contract_races_left != 0) {
+                        driver_number_4 = 0;
                     }
                     else {
                     }
                 }
                 else {
-                    f.driver_number = 1;
+                    driver_number_4 = 1;
                 }
 
-                if ((f.driver_number != 0) && (contract_is_signed(f.team, f.role) != 0)) {
-                    f.contract = next_contract(f.team, f.role);
-                    f.other_driver = FUN_0042ae80(f.team, f.role);
-                    if (drivers[f.other_driver].team == 14) {
-                        drivers[f.other_driver].team = (unsigned char)f.team;
-                        drivers[f.other_driver].seat = (unsigned char)f.role;
-                        drivers[f.other_driver].salary = *(unsigned int *)(f.contract + 2);
-                        drivers[f.other_driver].race_bonus = *(unsigned int *)(f.contract + 8);
-                        drivers[f.other_driver].championship_bonus = *(unsigned int *)(f.contract + 0xc);
-                        drivers[f.other_driver].contract_races = *(unsigned char *)(f.contract + 6);
-                        drivers[f.other_driver].contract_races_left = drivers[f.other_driver].contract_races;
-                        *(unsigned char *)(f.contract + 0x30) = 0;
+                if ((driver_number_4 != 0) && (contract_is_signed(team_9, role_2) != 0)) {
+                    this_contract = next_contract(team_9, role_2);
+                    the_other_driver = signed_person(team_9, role_2);
+                    if (drivers[the_other_driver].team == 14) {
+                        drivers[the_other_driver].team = (unsigned char)team_9;
+                        drivers[the_other_driver].seat = (unsigned char)role_2;
+                        drivers[the_other_driver].salary = *(unsigned int *)(this_contract + 2);
+                        drivers[the_other_driver].race_bonus = *(unsigned int *)(this_contract + 8);
+                        drivers[the_other_driver].championship_bonus = *(unsigned int *)(this_contract + 0xc);
+                        drivers[the_other_driver].contract_races = *(unsigned char *)(this_contract + 6);
+                        drivers[the_other_driver].contract_races_left = drivers[the_other_driver].contract_races;
+                        *(unsigned char *)(this_contract + 0x30) = 0;
                         goto inner_continue;
                     }
                 }

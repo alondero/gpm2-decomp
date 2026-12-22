@@ -3,92 +3,80 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "course.h"
 
-extern unsigned int DAT_0067d820;
-extern unsigned short DAT_006811a2;
-extern unsigned short DAT_006811a4;
-extern short DAT_006811a6;
+extern unsigned int track_picture;
 extern int DAT_0068ec62;
 extern unsigned int DAT_0068ec66;
-extern short DAT_0068ec6a;
-extern short DAT_0068ec6c;
-extern unsigned char DAT_0068ec6e;
-extern unsigned char DAT_0068ec72;
-extern unsigned char DAT_0068ec74;
-extern unsigned char DAT_006907c2;
 extern unsigned int glyph_index;
 int draw_pixel(int x, int y);
 
-void FUN_005244d0(void)
+void pit_course_from_picture(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int uVar2;
-        int sVar3;
-        int y;
-        int bVar1;
-        int y_2;
-        int x;
-        int x_2;
-        int count;
-        int i;
-        int j;
-        int count_2;
-        int count_3;
-    } _f;
-#pragma pack(pop)
+    int x_2;
+    int count_8;
+    int local_2;
+    int this_count;
+    int the_y;
+    int local_1;
+    int b;
+    int a;
+    int count;
+    int g;
+    int j;
+    int uVar2;
 
-    _f.sVar3 = 0;
-    _f.bVar1 = 0;
-    _f.count = 0;
-    _f.count_3 = 0;
-    _f.x = (int)(short)(&DAT_006811a2)[DAT_0068ec66 * 7];
-    _f.y = (int)(short)(&DAT_006811a4)[DAT_0068ec66 * 7];
-    _f.sVar3 = (&DAT_006811a6)[DAT_0068ec66 * 7];
-    _f.count_2 = 0;
+    local_2 = 0;
+    local_1 = 0;
+    count_8 = 0;
+    count = 0;
+    g = (int)course.points[DAT_0068ec66].x;
+    j = (int)course.points[DAT_0068ec66].y;
+    local_2 = course.points[DAT_0068ec66].heading;
+    this_count = 0;
     glyph_index = 0xdc;
     do {
-        _f.bVar1 = 1;
-        for (_f.j = _f.x - 1; _f.j < _f.x + 2; _f.j = _f.j + 1) {
-            for (_f.i = _f.y - 1; _f.i < _f.y + 2; _f.i = _f.i + 1) {
-                if ((_f.j == (_f.x + 0)) && (_f.y == _f.i)) {
+        local_1 = 1;
+        for (a = g - 1; a < g + 2; a = a + 1) {
+            for (b = j - 1; b < j + 2; b = b + 1) {
+                if ((a == g) && (j == b)) {
                     continue;
                 }
-                if ((_f.j == _f.x_2) && (_f.i == _f.y_2)) {
+                if ((a == x_2) && (b == the_y)) {
                     continue;
                 }
-                _f.uVar2 = (unsigned short)*(unsigned char *)(_f.i * 0x280 + _f.j + DAT_0067d820);
-                if (((_f.uVar2 == 0x6e) || (_f.uVar2 == 0x69)) || ((_f.uVar2 >= 0x61 && (_f.uVar2 <= 0x68)))) {
-                    _f.bVar1 = 0;
-                    if ((_f.uVar2 >= 0x61) && (_f.uVar2 <= 0x68)) {
-                        _f.sVar3 = _f.uVar2 - 0x61;
+                uVar2 = (unsigned short)*(unsigned char *)(b * 0x280 + a + track_picture);
+                if (((uVar2 == 0x6e) || (uVar2 == 0x69)) || ((uVar2 >= 0x61 && (uVar2 <= 0x68)))) {
+                    local_1 = 0;
+                    if ((uVar2 >= 0x61) && (uVar2 <= 0x68)) {
+                        local_2 = uVar2 - 0x61;
                     }
                     else {
-                        if ((_f.uVar2 == 0x69) && (_f.count < 0xf)) {
-                            *(short *)(&DAT_006907c2 + _f.count * 2) = (short)_f.count_2;
-                            _f.count = _f.count + 1;
+                        if ((uVar2 == 0x69) && (count_8 < 0xf)) {
+                            course.pit_places[count_8] = (short)this_count;
+                            count_8 = count_8 + 1;
                         }
                     }
-                    (&DAT_0068ec6a)[_f.count_2 * 7] = (short)_f.j;
-                    (&DAT_0068ec6c)[_f.count_2 * 7] = (short)_f.i;
-                    *(short *)(&DAT_0068ec6e + _f.count_2 * 0xe) = _f.sVar3;
-                    *(unsigned short *)(&DAT_0068ec72 + _f.count_2 * 0xe) = 0x46;
-                    *(unsigned short *)(&DAT_0068ec74 + _f.count_2 * 0xe) = 0;
-                    _f.count_2 = _f.count_2 + 1;
-                    draw_pixel(_f.x, _f.y);
-                    _f.x_2 = _f.x;
-                    _f.y_2 = _f.y;
-                    _f.x = _f.j;
-                    _f.y = _f.i;
-                    _f.j = _f.j + 2;
-                    _f.i = _f.i + 2;
-                    _f.count_3 = _f.count_3 + 1;
+                    course.pit_points[this_count].x = (short)a;
+                    course.pit_points[this_count].y = (short)b;
+                    course.pit_points[this_count].heading = local_2;
+                    course.pit_points[this_count].speed = 0x46;
+                    course.pit_points[this_count].field_0a = 0;
+                    this_count = this_count + 1;
+                    draw_pixel(g, j);
+                    x_2 = g;
+                    the_y = j;
+                    g = a;
+                    j = b;
+                    a = a + 2;
+                    b = b + 2;
+                    count = count + 1;
                     break;
                 }
-                if ((_f.uVar2 == 0x73) || (_f.uVar2 == 0x60)) {
-                    DAT_0068ec62 = _f.count_3;
+                if ((uVar2 == 0x73) || (uVar2 == 0x60)) {
+                    DAT_0068ec62 = count;
                 }
             }
         }
-    } while (_f.bVar1 == 0);
+    } while (local_1 == 0);
 }

@@ -22,7 +22,7 @@ extern unsigned char engineer_names;
 extern unsigned char designer_names;
 extern unsigned char driver_names;
 extern unsigned char commercial_manager_names;
-extern unsigned char DAT_006b3940;
+extern unsigned char invented_names;
 extern unsigned char manufacturer_names;
 extern unsigned char DAT_00716830;
 extern char s_persname_dat_00716834[];
@@ -35,112 +35,110 @@ int strcpy();
 
 void FUN_0043b340(void)
 {
-    struct {
-        int counter;
-        char *newline;
-        FILE *file;
-        char text[80];
-    } f;
+    char this_text[80];
+    FILE *the_file;
+    int the_counter;
+    char *the_newline;
 
-    f.counter = 0;
-    f.file = fopen(s_persname_dat_00716834, &DAT_00716830);
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0xe)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    the_file = fopen(s_persname_dat_00716834, &DAT_00716830);
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0xe)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&team_names + f.counter++ * 0x14, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&team_names + the_counter++ * 0x14, this_text);
         }
     }
-    f.counter = 0;
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0x4e)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0x4e)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&driver_names + f.counter++ * 0x15, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&driver_names + the_counter++ * 0x15, this_text);
         }
     }
-    f.counter = 0;
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0x20)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0x20)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&designer_names + f.counter++ * 0x14, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&designer_names + the_counter++ * 0x14, this_text);
         }
     }
-    f.counter = 0;
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0x20)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0x20)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&engineer_names + f.counter++ * 0x14, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&engineer_names + the_counter++ * 0x14, this_text);
         }
     }
-    f.counter = 0;
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0x20)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0x20)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&mechanic_names + f.counter++ * 0x14, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&mechanic_names + the_counter++ * 0x14, this_text);
         }
     }
-    f.counter = 0;
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0x20)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0x20)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&commercial_manager_names + f.counter++ * 0x14, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&commercial_manager_names + the_counter++ * 0x14, this_text);
         }
     }
-    f.counter = 0;
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0x10)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0x10)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&engine_names + f.counter++ * 0x14, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&engine_names + the_counter++ * 0x14, this_text);
         }
     }
-    f.counter = 0;
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0x10)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0x10)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&manufacturer_names + f.counter++ * 0x14, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&manufacturer_names + the_counter++ * 0x14, this_text);
         }
     }
-    f.counter = 0;
-    while ((fgets(f.text, 0x50, f.file) != 0) && (f.counter < 0x32)) {
-        if (f.text[0] != '/') {
-            f.newline = strchr(f.text, 10);
-            if (f.newline != (char *)0x0) {
-                *f.newline = 0;
+    the_counter = 0;
+    while ((fgets(this_text, 0x50, the_file) != 0) && (the_counter < 0x32)) {
+        if (this_text[0] != '/') {
+            the_newline = strchr(this_text, 10);
+            if (the_newline != (char *)0x0) {
+                *the_newline = 0;
             }
-            trim_name(f.text, f.text);
-            strcpy(&DAT_006b3940 + f.counter++ * 0x14, f.text);
+            trim_name(this_text, this_text);
+            strcpy(&invented_names + the_counter++ * 0x14, this_text);
         }
     }
-    fclose(f.file);
+    fclose(the_file);
 }

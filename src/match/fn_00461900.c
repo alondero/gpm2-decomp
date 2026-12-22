@@ -22,34 +22,32 @@ int show_advice_panel(int advice);
 
 void show_manufacturing_page(void)
 {
-    struct frame {
-        int count;
-        int value;
-        int xbase;
-        int ypos;
-        int local_50 [19];
-    } f;
+    int the_value;
+    int xbase_2;
+    int ypos_4;
+    int the_count;
+    int local_1[19];
 
-    f.count = 0;
-    f.local_50[0x12] = page_choice_1;
-    f.local_50[0] = 0x31;
-    f.local_50[1] = 0x71;
-    f.local_50[2] = 0x32;
-    f.local_50[3] = 0x77;
-    f.local_50[4] = 0x33;
-    f.local_50[5] = 0x65;
-    f.local_50[6] = 0x34;
-    f.local_50[7] = 0x72;
-    f.local_50[8] = 0x35;
-    f.local_50[9] = 0x74;
-    f.local_50[10] = 0x36;
-    f.local_50[0xb] = 0x79;
-    f.local_50[0xc] = 0x37;
-    f.local_50[0xd] = 0x75;
-    f.local_50[0xe] = 0x38;
-    f.local_50[0xf] = 0x69;
-    f.local_50[0x10] = 0x39;
-    f.local_50[0x11] = 0x6f;
+    the_count = 0;
+    local_1[0x12] = page_choice_1;
+    local_1[0] = 0x31;
+    local_1[1] = 0x71;
+    local_1[2] = 0x32;
+    local_1[3] = 0x77;
+    local_1[4] = 0x33;
+    local_1[5] = 0x65;
+    local_1[6] = 0x34;
+    local_1[7] = 0x72;
+    local_1[8] = 0x35;
+    local_1[9] = 0x74;
+    local_1[10] = 0x36;
+    local_1[0xb] = 0x79;
+    local_1[0xc] = 0x37;
+    local_1[0xd] = 0x75;
+    local_1[0xe] = 0x38;
+    local_1[0xf] = 0x69;
+    local_1[0x10] = 0x39;
+    local_1[0x11] = 0x6f;
     open_page((void *)draw_manufacturing_page, (void *)manufacturing_page_action, (void *)ignore_key);
     add_control(0, &DAT_00717a70, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     if (page_choice_1 == 0) {
@@ -60,15 +58,15 @@ void show_manufacturing_page(void)
     }
     add_control(0, &DAT_00717a7c, 0xf3, 0x50, 0, 0x3d, 0, 0, 8);
     add_control(0, &DAT_00717a80, 0xdf, 0x50, 0, 0x2d, 0, 0, 0x10);
-    for (f.value = 0; f.value < page_choice_2; f.value = f.value + 1, f.local_50[0x12] = f.local_50[0x12] + 1) {
-        if ((((f.local_50[0x12] != 8) && (f.local_50[0x12] != 9)) && (f.local_50[0x12] != 10)) &&
-            (f.local_50[0x12] != 0x10)) {
-            f.xbase = 0x32;
-            f.ypos = f.count * 0x14 + 0x91;
-            add_control(f.value, &DAT_00717a84, f.xbase + 0xdc, f.ypos - 3, 0, f.local_50[f.count * 2], 0, 0, 8);
-            add_control(f.value, &DAT_00717a88, f.xbase + 0xc8, f.ypos - 3, 0, f.local_50[f.count * 2 + 1], 0, 0, 0x10);
-            FUN_0044e980(f.value, f.xbase + 0x46, f.ypos - 2, 0x82, 0x10);
-            f.count = f.count + 1;
+    for (the_value = 0; the_value < page_choice_2; the_value = the_value + 1, local_1[0x12] = local_1[0x12] + 1) {
+        if ((((local_1[0x12] != 8) && (local_1[0x12] != 9)) && (local_1[0x12] != 10)) &&
+            (local_1[0x12] != 0x10)) {
+            xbase_2 = 0x32;
+            ypos_4 = the_count * 0x14 + 0x91;
+            add_control(the_value, &DAT_00717a84, xbase_2 + 0xdc, ypos_4 - 3, 0, local_1[the_count * 2], 0, 0, 8);
+            add_control(the_value, &DAT_00717a88, xbase_2 + 0xc8, ypos_4 - 3, 0, local_1[the_count * 2 + 1], 0, 0, 0x10);
+            FUN_0044e980(the_value, xbase_2 + 0x46, ypos_4 - 2, 0x82, 0x10);
+            the_count = the_count + 1;
         }
     }
     add_icon_bar();

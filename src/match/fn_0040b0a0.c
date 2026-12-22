@@ -18,18 +18,18 @@ extern char DAT_0071542c;
 extern char DAT_00715430;
 extern unsigned char DAT_00716fc0;
 extern int control_count;
-int FUN_004082b0(int x, int y, int width, int height, unsigned char flags);
+int save_or_restore_area(int x, int y, int width, int height, unsigned char flags);
 int FUN_0040b2f0();
 int FUN_0040b310(void);
 int FUN_0040bc70(void);
-int FUN_0042bf40();
+int load_icon_bar();
 int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int FUN_0044e780(int value, int x, int y, int width, int height, int key);
 int show_page(int flags);
 int disable_control(int control);
 int add_icon_bar();
-int FUN_004ab610(void);
+int count_human_teams(void);
 int random_music(void);
 
 void show_main_page(void)
@@ -38,9 +38,9 @@ void show_main_page(void)
 
     i = 0;
     control_pictures = DAT_006be73c;
-    FUN_004082b0(0, 0, 0, 0, 4);
+    save_or_restore_area(0, 0, 0, 0, 4);
     if (network_mode != 0) {
-        FUN_0042bf40();
+        load_icon_bar();
     }
     DAT_006b9550 = race_index & 7;
     DAT_006ba6e3 = 0;
@@ -76,7 +76,7 @@ void show_main_page(void)
     if (network_mode != 0) {
         disable_control(control_count - 1);
     }
-    if (FUN_004ab610() == 1) {
+    if (count_human_teams() == 1) {
         disable_control(control_count - 1);
     }
     add_icon_bar();

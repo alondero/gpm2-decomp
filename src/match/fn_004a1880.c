@@ -6,17 +6,15 @@ int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 
 void FUN_004a1880(void)
 {
-    struct {
-        int index;
-        int y;
-        int x;
-    } f;
+    int x;
+    int index_2;
+    int y;
 
-    f.index = 0;
-    f.x = 0x17;
-    f.y = 0xac;
-    for (; f.index < 0x10e; f.index = f.index + 1) {
-        draw_line(f.x, f.y, f.x, 0xb6, (unsigned int)(unsigned char)(&DAT_00651110)[f.index]);
-        f.x = f.x + 1;
+    index_2 = 0;
+    x = 0x17;
+    y = 0xac;
+    for (; index_2 < 0x10e; index_2 = index_2 + 1) {
+        draw_line(x, y, x, 0xb6, (unsigned int)(unsigned char)(&DAT_00651110)[index_2]);
+        x = x + 1;
     }
 }

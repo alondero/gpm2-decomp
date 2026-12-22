@@ -52,9 +52,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - parameters and local variables have names (2026-12-22)</h2>
-<p><strong>All 2,277 functions are still exact</strong>. A new pass works out what a variable holds from the table it indexes and the calls it is passed to, then picks a name that keeps the variable in its original stack position. About 9,300 variables had names like <code>param_1</code> or <code>local_8</code>; about 3,400 still do.</p>
-<p>About 450 more byte offsets, mostly buttons and other screen controls, are now named members. Next: the sponsor, news and network tables, then splitting the invented <code>_f</code> structures into ordinary variables.</p>
+<h2>Latest update - ordinary local variables, and eight more kinds of record (2026-12-22)</h2>
+<p><strong>All 2,277 functions are still exact</strong>. Most functions that kept their variables in an invented structure now have ordinary ones: a new tool, <code>tools/match_split.py</code>, picks names and an order that leave every variable where the original compiler put it. Sponsors, network players, news, suppliers, race transport, the race course, test results and pop-up lines are now proper structures, and about 200 more functions, globals and members have names.</p>
+<p>Next: the remaining unnamed functions, globals and parameters, then the wing settings and race incident tables.</p>
 </div>
 
 <div class="position">
@@ -132,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, fifth part: invented frame structures split into ordinary locals (<code>tools/match_split.py</code>); eight new headers (sponsors, network, news, suppliers, transport, course, testing, pop-ups); about 200 more names. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, fourth part: names for parameters and locals (<code>tools/match_variables.py</code>, <code>signatures.tsv</code>), about 5,900 of 9,300; 908 function and global names; 450 more table members. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, third part: 835 names, taken mostly from screen titles; structures for mail, component parts, events and race times; 31 more members named. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, second part: structures for engines, tracks, race results and windows; whole-record copies and fixed addresses become members; 207 names; eleven more members named. Still 2,277/2,277 exact</td></tr>

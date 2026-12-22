@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "transport.h"
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char DAT_006515b0;
 extern unsigned char DAT_0069d25e;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
@@ -35,7 +35,7 @@ void FUN_00504160(unsigned int param_1, int team, unsigned int param_3)
     f.file = _lcreat(f.path, 0);
     _lwrite(f.file, (LPCCH)&team, 4);
     _lwrite(f.file, &teams[team], 0xe78);
-    _lwrite(f.file, &DAT_006515b0 + team * 0x62, 0x62);
+    _lwrite(f.file, team_transport[team].taken, 0x62);
     _lwrite(f.file, chassis[team], 0x90);
     _lwrite(f.file, chassis[team][1].part, 0x90);
     _lwrite(f.file, chassis[team][2].part, 0x90);

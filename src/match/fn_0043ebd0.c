@@ -12,29 +12,27 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 
 void FUN_0043ebd0(int param_1, int redraw)
 {
-    struct frame {
-        int ypos;
-        int xpos;
-        int xhigh;
-        int xlow;
-    } f;
+    int the_ypos;
+    int the_xpos;
+    int this_xlow;
+    int xhigh_2;
 
-    f.xlow = 0x9a;
-    f.xhigh = 0x171;
-    f.ypos = param_1 * 0x14 + 0x34;
+    this_xlow = 0x9a;
+    xhigh_2 = 0x171;
+    the_ypos = param_1 * 0x14 + 0x34;
     if (param_1 < 6) {
-        f.xpos = f.xlow;
+        the_xpos = this_xlow;
     }
     else {
-        f.xpos = f.xhigh;
-        f.ypos = f.ypos - 0x78;
+        the_xpos = xhigh_2;
+        the_ypos = the_ypos - 0x78;
     }
     if (redraw != 0) {
-        shade_area(f.xpos + panel_x, f.ypos + panel_y, 0x4b, 0x10, 0x400);
+        shade_area(the_xpos + panel_x, the_ypos + panel_y, 0x4b, 0x10, 0x400);
     }
     draw_panel_text((&PTR_s_xxxxx_00715fc0)[(char)(&DAT_006adb2b)[param_1 + page_choice_2 * 0xae]],
-        f.xpos, f.ypos, 0, 0xdc);
+        the_xpos, the_ypos, 0, 0xdc);
     if (redraw != 0) {
-        show_area(f.xpos + panel_x, f.ypos + panel_y, 0x50, 0x10);
+        show_area(the_xpos + panel_x, the_ypos + panel_y, 0x50, 0x10);
     }
 }

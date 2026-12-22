@@ -13,29 +13,27 @@ extern unsigned char part_count;
 
 unsigned int FUN_004bf7b0(int team, int param_2)
 {
-    struct {
-        int slot;
-        int found;
-        unsigned char *part;
-    } f;
+    unsigned char *the_part;
+    int the_found;
+    int this_slot;
 
-    f.slot = 0;
-    f.part = (unsigned char *)((int)(&DAT_0069eb30 + team * 0xe78 + param_2 * 0x10) + 0x63c);
-    f.found = 0;
+    this_slot = 0;
+    the_part = (unsigned char *)((int)(&DAT_0069eb30 + team * 0xe78 + param_2 * 0x10) + 0x63c);
+    the_found = 0;
     if ((param_2 != 10) && (param_2 != 0x12)) {
-        for (; f.slot < 0x10; f.slot = f.slot + 1) {
-            if (((DAT_006b2250[(param_2 + 0) * 0x10 + f.slot].value >= 0) &&
-                ((unsigned char)(&part_count)[param_2] - 1 == (unsigned int)*f.part)) &&
-                ((unsigned char)(&part_count)[param_2] - 1 != f.slot)) {
-                *f.part = (unsigned char)f.slot;
-                f.found = 1;
+        for (; this_slot < 0x10; this_slot = this_slot + 1) {
+            if (((DAT_006b2250[param_2 * 0x10 + this_slot].value >= 0) &&
+                ((unsigned char)(&part_count)[param_2] - 1 == (unsigned int)*the_part)) &&
+                ((unsigned char)(&part_count)[param_2] - 1 != this_slot)) {
+                *the_part = (unsigned char)this_slot;
+                the_found = 1;
                 goto end;
             }
             else {
-                f.part = f.part + 1;
+                the_part = the_part + 1;
             }
         }
     }
 end:
-    return f.found;
+    return the_found;
 }

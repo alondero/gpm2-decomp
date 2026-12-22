@@ -1,23 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00537960.
 
-extern short DAT_0054ccb0[];
-extern short DAT_0054ccc4[];
-extern short DAT_0054ccc8[];
-extern short DAT_0054ccf0[];
-extern short DAT_0054ccf2[];
-extern short DAT_0054ccf4[];
+#include "network.h"
 
-void FUN_00537960()
+void clear_machines()
 {
     int i;
 
     for (i = 0; i < 4; i++) {
-        *(unsigned char *)&DAT_0054ccb0[i * 35] = 0;
-        *(int *)&DAT_0054ccc4[i * 35] = 0;
-        *(unsigned char *)&DAT_0054ccc8[i * 35] = 0;
-        *(unsigned char *)&DAT_0054ccf0[i * 35] = 0;
-        DAT_0054ccf2[i * 35] = 0;
-        DAT_0054ccf4[i * 35] = 0;
+        link_machines[i].name[0] = 0;
+        link_machines[i].conversation = 0;
+        link_machines[i].team_name[0] = 0;
+        link_machines[i].player = 0;
+        link_machines[i].difficulty = 0;
+        link_machines[i].team = 0;
     }
 }

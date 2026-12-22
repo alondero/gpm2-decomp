@@ -3,7 +3,7 @@
 
 extern int saved_screen;
 extern char DAT_006ba800[];
-extern char DAT_006bd6e0[];
+extern char shading[];
 extern int draw_picture();
 extern int palette_is_black();
 
@@ -58,7 +58,7 @@ void FUN_00409670(int param_1, int x, int y, int width, int height, int param_6,
     for (_f.i = 0; _f.i < height; _f.i++) {
         for (_f.j = 0; _f.j < width; _f.j++) {
             if (*(unsigned char *)(_f.local_4) <= 6 && *(unsigned char *)(_f.local_4) != 0) {
-                *(char *)(_f.local_c) = *(char *)(DAT_006bd6e0 + *(unsigned char *)(_f.saved) + param_7);
+                *(char *)(_f.local_c) = *(char *)(shading + *(unsigned char *)(_f.saved) + param_7);
             }
             else {
                 *(char *)(_f.local_c) = *(char *)(_f.local_4);

@@ -15,7 +15,7 @@ extern unsigned char DAT_00645fd0;
 void send_packet();
 void stop_page_timer();
 void load_file();
-void FUN_00533b50();
+void send_link_lobby_packet();
 void FUN_00518c50();
 void open_two_cars_page();
 void open_race_page();
@@ -24,7 +24,7 @@ void FUN_005117d0();
 void FUN_00487f10();
 void FUN_00513270();
 int FUN_0051bd00();
-void FUN_005131c0();
+void show_pit_stops();
 
 void live_results_page_action(void)
 {
@@ -35,7 +35,7 @@ void live_results_page_action(void)
         stop_page_timer();
         load_file("tinycars.edy", scratch_buffer, 0x5a68);
         if (page_context == 1) {
-            FUN_00533b50();
+            send_link_lobby_packet();
             if (two_cars_view_on != 0) {
                 FUN_00518c50();
                 open_two_cars_page();
@@ -55,7 +55,7 @@ void live_results_page_action(void)
                     goto end;
                 }
             } else {
-                FUN_005131c0(0, FUN_0051bd00(0), 1);
+                show_pit_stops(0, FUN_0051bd00(0), 1);
             }
         }
     end:

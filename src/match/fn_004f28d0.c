@@ -9,6 +9,7 @@
 #undef sprintf
 #undef strcat
 #undef strchr
+#include "supplier.h"
 #include "control.h"
 #include "team.h"
 
@@ -17,7 +18,6 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer;
 extern short player_team;
-extern char DAT_006dfa30;
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -33,21 +33,19 @@ int icon_bar_action(void);
 char *money_text(int amount);
 int next_event(void);
 int show_supplier_offer_panel(unsigned int param_1);
-void FUN_00504890(int team, int param_2, int param_3, int param_4);
+void send_staff_change(int team, int param_2, int param_3, int param_4);
 int sprintf();
 int strcat();
 int strchr();
 
 void security_contract_page_action(void)
 {
-    struct {
-        char *prompt_format;
-        char *name_format;
-        char *cost_format;
-        int value;
-        char text[100];
-        int cost;
-    } frame;
+    char *the_cost_format;
+    char *this_name_format;
+    char *prompt_format_2;
+    int value_4;
+    char this_text[100];
+    int the_cost;
 
     switch (active_control) {
     case 0:
@@ -65,12 +63,12 @@ void security_contract_page_action(void)
         break;
     default:
         if (ui_mode == '\n') {
-            frame.value = panel_controls[panel_control].value;
+            value_4 = panel_controls[panel_control].value;
         }
         else {
-            frame.value = page_controls[active_control].value;
+            value_4 = page_controls[active_control].value;
         }
-        if (frame.value < 100) {
+        if (value_4 < 100) {
             if (ui_mode == '\n') {
                 page_choice_2 = panel_controls[panel_control].value;
             }
@@ -79,27 +77,27 @@ void security_contract_page_action(void)
             }
             if (page_choice_2 == 5) {
                 if (teams[player_team].security_adviser != 5) {
-                    frame.cost = (unsigned int)teams[player_team].security_races_left *
+                    the_cost = (unsigned int)teams[player_team].security_races_left *
                         teams[player_team].security_cost;
-                    if (frame.cost != 0) {
+                    if (the_cost != 0) {
                         if (0 < teams[player_team].security_races_left) {
                             LoadStringA(app_instance, 0x22f0, &text_buffer, 0xff);
-                            frame.cost_format = &text_buffer;
-                            sprintf(frame.text, frame.cost_format, money_text(frame.cost),
-                                &DAT_006dfa30 + (unsigned int)teams[page_choice_1].security_adviser * 0x24);
-                            strcat(frame.text, &DAT_0071b2e4);
+                            the_cost_format = &text_buffer;
+                            sprintf(this_text, the_cost_format, money_text(the_cost),
+                                security_firms[(unsigned int)teams[page_choice_1].security_adviser].name);
+                            strcat(this_text, &DAT_0071b2e4);
                             LoadStringA(app_instance, 0x22ef, &text_buffer, 0xff);
-                            frame.name_format = &text_buffer;
-                            sprintf(strchr(frame.text, 0), frame.name_format,
-                                &DAT_006dfa30 + (unsigned int)teams[page_choice_1].security_adviser * 0x24);
+                            this_name_format = &text_buffer;
+                            sprintf(strchr(this_text, 0), this_name_format,
+                                security_firms[(unsigned int)teams[page_choice_1].security_adviser].name);
                             LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
-                            frame.prompt_format = &text_buffer;
-                            if (show_message(main_window, frame.text, frame.prompt_format, 1) == 2) {
+                            prompt_format_2 = &text_buffer;
+                            if (show_message(main_window, this_text, prompt_format_2, 1) == 2) {
                                 return;
                             }
                             else {
-                                change_cash((int)player_team, -frame.cost);
-                                FUN_00504890((int)player_team, 4, 5, 0);
+                                change_cash((int)player_team, -the_cost);
+                                send_staff_change((int)player_team, 4, 5, 0);
                             }
                         }
                     }

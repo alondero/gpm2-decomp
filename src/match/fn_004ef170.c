@@ -18,32 +18,30 @@ int strcpy();
 
 void FUN_004ef170(void)
 {
-    struct {
-        int loaded;
-        char copy[200];
-        int y;
-        char *newline;
-        char text[200];
-        char *current;
-    } f;
+    char *the_current;
+    int j;
+    char *the_newline;
+    char the_text[200];
+    int loaded_m;
+    char the_copy[200];
 
-    f.y = 400;
+    j = 400;
     LoadStringA(app_instance, 0x251c, &text_buffer, 0xff);
-    f.loaded = (int)&text_buffer;
-    strcpy(f.text, f.loaded);
+    loaded_m = (int)&text_buffer;
+    strcpy(the_text, loaded_m);
     fill_area(0xf, 0x18b, 0x262, 0x37, 10);
     text_colour = 0xb;
-    strcpy(f.copy, f.text);
-    f.current = f.text;
+    strcpy(the_copy, the_text);
+    the_current = the_text;
     do {
-        f.newline = strchr(f.current, 10);
-        if (f.newline != (char *)0x0) {
-            *f.newline = 0;
+        the_newline = strchr(the_current, 10);
+        if (the_newline != (char *)0x0) {
+            *the_newline = 0;
         }
-        draw_centred_text(f.current, 0x140, f.y, 0);
-        f.y = f.y + 0xf;
-        if (f.newline != (char *)0x0) {
-            f.current = f.newline + 1;
+        draw_centred_text(the_current, 0x140, j, 0);
+        j = j + 0xf;
+        if (the_newline != (char *)0x0) {
+            the_current = the_newline + 1;
         }
-    } while (f.newline != (char *)0x0);
+    } while (the_newline != (char *)0x0);
 }

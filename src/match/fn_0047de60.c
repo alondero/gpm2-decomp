@@ -9,45 +9,41 @@ extern int FUN_0047df70();
 
 int FUN_0047de60(int team, int param_2)
 {
-#pragma pack(push, 1)
-    struct {
-        int result;
-        int local_10;
-        int position;
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int the_position;
+    int local_8;
+    int local_12;
+    int this_result;
+    int local_1;
 
-    _f.position = teams[team].position;
-    _f.local_4 = *(unsigned char *)(DAT_00718240 + param_2) * *(int *)(DAT_007181f0 + param_2 * 4) * 0x3e8;
-    _f.local_10 = _f.local_4 + FUN_0047df70(team);
-    if (_f.position < 3) {
-        _f.local_8 = 5;
+    the_position = teams[team].position;
+    local_12 = *(unsigned char *)(DAT_00718240 + param_2) * *(int *)(DAT_007181f0 + param_2 * 4) * 0x3e8;
+    local_1 = local_12 + FUN_0047df70(team);
+    if (the_position < 3) {
+        local_8 = 5;
     }
     else {
-        if (_f.position < 6) {
-            _f.local_8 = 4;
+        if (the_position < 6) {
+            local_8 = 4;
         }
         else {
-            if (_f.position < 0xa) {
-                _f.local_8 = 2;
+            if (the_position < 0xa) {
+                local_8 = 2;
             }
             else {
-                if (_f.position < 0xc) {
-                    _f.local_8 = 1;
+                if (the_position < 0xc) {
+                    local_8 = 1;
                 }
                 else {
-                    _f.local_8 = 0;
+                    local_8 = 0;
                 }
             }
         }
     }
-    if ((unsigned int)(_f.local_8 * 0x186a0) > _f.local_10) {
-        _f.result = 0;
+    if ((unsigned int)(local_8 * 0x186a0) > local_1) {
+        this_result = 0;
     }
     else {
-        _f.result = 1;
+        this_result = 1;
     }
-    return _f.result;
+    return this_result;
 }

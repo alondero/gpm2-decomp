@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005274b0.
 
+#include "popup.h"
+
 extern char draw_car_out_panel[];
-extern char DAT_0066d270[];
-extern char DAT_0066d274[];
-extern int DAT_0066d3ac;
+extern int car_out_shown;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -25,22 +25,18 @@ extern int strcpy();
 
 void show_car_out_panel(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        char title[200];
-    } _f;
-#pragma pack(pop)
+    char the_title[200];
+    int the_text;
+    int text_2;
 
-    if (FUN_00528050() <= DAT_0066d3ac) {
+    if (FUN_00528050() <= car_out_shown) {
         FUN_00528030();
         resume_race_clock();
     }
     else {
-        if (*(int *)(DAT_0066d274 + DAT_0066d3ac * 0xc) == 0x1c) {
-            if (show_pit_board_panel(*(int *)(DAT_0066d270 + DAT_0066d3ac * 0xc)) == 0) {
-                if (FUN_00528050() <= DAT_0066d3ac + 1) {
+        if (cars_out[car_out_shown].kind == 0x1c) {
+            if (show_pit_board_panel(cars_out[car_out_shown].car) == 0) {
+                if (FUN_00528050() <= car_out_shown + 1) {
                     car_out_panel_action();
                     return;
                     FUN_00528030();
@@ -59,19 +55,19 @@ void show_car_out_panel(void)
         }
         else {
             goto LAB_00527671;
-            switch (*(int *)(DAT_0066d274 + DAT_0066d3ac * 0xc)) {
+            switch (cars_out[car_out_shown].kind) {
             case 0x1b:
                 LoadStringA(app_instance, 0x2701, (int)text_buffer, 0xff);
-                _f.text_2 = (int)text_buffer;
-                strcpy((int)_f.title, _f.text_2);
+                text_2 = (int)text_buffer;
+                strcpy((int)the_title, text_2);
                 break;
             default:
                 LoadStringA(app_instance, 0x26da, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                strcpy((int)_f.title, _f.text);
+                the_text = (int)text_buffer;
+                strcpy((int)the_title, the_text);
                 break;
             }
-            open_panel((int)_f.title, 0x140, 0x100, 0, (int)draw_car_out_panel, (int)car_out_panel_action);
+            open_panel((int)the_title, 0x140, 0x100, 0, (int)draw_car_out_panel, (int)car_out_panel_action);
             add_panel_buttons(1);
             show_panel(0);
             store_window(0, main_window);

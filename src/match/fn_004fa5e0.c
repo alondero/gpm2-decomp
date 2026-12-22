@@ -17,7 +17,7 @@
 
 extern int DAT_00589fdc;
 extern int DAT_00589fe0;
-extern int DAT_0058a5f8;
+extern int testing_car;
 extern int DAT_0058a5fc;
 extern int DAT_0058a600;
 extern short page_context;
@@ -25,7 +25,7 @@ extern char page_text;
 extern int page_choice_1;
 extern int page_choice_2;
 extern int page_choice_3;
-extern unsigned char DAT_006ba644;
+extern unsigned char cheats_on;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -44,7 +44,7 @@ int show_page(int flags);
 int draw_control(int control, unsigned int flags);
 int show_car_report_page(int value);
 int load_car_setup_page(void);
-int FUN_004f9db0(int param_1);
+int next_seat_with_car(int seat);
 int FUN_004faa90(void);
 int FUN_004fae40(void);
 int FUN_004faf00(void);
@@ -61,17 +61,15 @@ void testing_page_action(void)
 {
     int the_title;
     int text;
-    struct {
-        int iVar3;
-        int sVar1;
-        unsigned int entered;
-    } s;
+    unsigned int the_entered;
+    int seat_7;
+    int sVar1;
 
     page_context = 7;
     if ((active_control >= 1) && (active_control <= 4)) {
         page_choice_1 = DAT_0058a600;
         page_choice_2 = DAT_0058a5fc;
-        page_choice_3 = DAT_0058a5f8;
+        page_choice_3 = testing_car;
     }
     switch(active_control) {
     case 0:
@@ -103,18 +101,18 @@ void testing_page_action(void)
         }
         break;
     case 8:
-        s.iVar3 = FUN_004f9db0(DAT_0058a5fc);
-        if ((s.iVar3 + 0) != DAT_0058a5fc) {
-            _DAT_00589fe4 = (int)cars[DAT_0058a5f8].driver;
-            DAT_0058a5fc = s.iVar3;
-            DAT_0058a5f8 = player_team * 3 + s.iVar3;
-            if (DAT_006ba644 != 0) {
+        seat_7 = next_seat_with_car(DAT_0058a5fc);
+        if ((seat_7 + 0) != DAT_0058a5fc) {
+            _DAT_00589fe4 = (int)cars[testing_car].driver;
+            DAT_0058a5fc = seat_7;
+            testing_car = player_team * 3 + seat_7;
+            if (cheats_on != 0) {
                 DAT_00589fe0 = 0;
-                s.sVar1 = cars[DAT_0058a5f8].driver;
+                sVar1 = cars[testing_car].driver;
                 memcpy((void *)((int)scratch_buffer + 0x1000), scratch_buffer, 0x1000);
-                load_helmet((int)s.sVar1);
-                s.sVar1 = (rand() * 3) / 0x7fff;
-                switch (s.sVar1) {
+                load_helmet((int)sVar1);
+                sVar1 = (rand() * 3) / 0x7fff;
+                switch (sVar1) {
                 case 1:
                     start_page_timer((void *)FUN_004faf00, 10);
                     break;
@@ -132,31 +130,31 @@ void testing_page_action(void)
         }
         break;
     case 9:
-        s.entered = atoi(&page_text + 0x1c2);
+        the_entered = atoi(&page_text + 0x1c2);
         break;
     case 10:
-        s.entered = atoi(&page_text + 0x1c2);
-        sprintf(&page_text + 0x1c2, &DAT_0071b5f8, s.entered + 1);
+        the_entered = atoi(&page_text + 0x1c2);
+        sprintf(&page_text + 0x1c2, &DAT_0071b5f8, the_entered + 1);
         draw_control(9, 0);
         break;
     case 0xb:
-        s.entered = atoi(&page_text + 0x1c2);
-        if (1 < (int)s.entered) {
-            sprintf(&page_text + 0x1c2, &DAT_0071b5fc, s.entered - 1);
+        the_entered = atoi(&page_text + 0x1c2);
+        if (1 < (int)the_entered) {
+            sprintf(&page_text + 0x1c2, &DAT_0071b5fc, the_entered - 1);
             draw_control(9, 0);
         }
         break;
     case 0xc:
-        s.sVar1 = page_controls[active_control].right;
+        sVar1 = page_controls[active_control].right;
         page_controls[active_control].right = 0x104;
         show_drop_down_panel(active_control, 0x15, (void *)FUN_004fb070);
-        page_controls[active_control].right = s.sVar1;
+        page_controls[active_control].right = sVar1;
         break;
     case 0xd:
-        s.sVar1 = page_controls[active_control].right;
+        sVar1 = page_controls[active_control].right;
         page_controls[active_control].right = 0x104;
         show_drop_down_panel(active_control, 0x14, (void *)FUN_004faff0);
-        page_controls[active_control].right = s.sVar1;
+        page_controls[active_control].right = sVar1;
         break;
     }
 }

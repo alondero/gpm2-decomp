@@ -22,97 +22,93 @@ extern int show_message();
 extern int show_message_box();
 extern int fitted_part();
 extern int chassis_parts_score();
-extern int FUN_0045c000();
+extern int take_spare_parts();
 extern int book_payment();
 extern int take_mechanics_work();
 extern int newest_part();
-extern int FUN_004ce4c0();
+extern int component_has_choice();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-int FUN_0045bae0(int team, int seat, int component, int param_4, int param_5)
+int fit_part(int team, int seat, int component, int other_part, int param_5)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int title_2;
-        int format;
-        int title_3;
-        int format_2;
-        int part;
-        int local_f4;
-        int component;
-        int result;
-        char name[232];
-    } _f;
-#pragma pack(pop)
+    int result_2;
+    int this_format;
+    int local_14;
+    int format;
+    int the_component;
+    int this_title;
+    int part_index;
+    int title_3;
+    int title;
+    char other_name[232];
+    int the_text;
 
-    _f.result = 0;
-    if (FUN_004ce4c0(component) == 0) {
+    result_2 = 0;
+    if (component_has_choice(component) == 0) {
         return 0;
     }
-    if (*(unsigned char *)(part_count + component) - 1 == param_4) {
-        _f.part = newest_part(team, component);
+    if (*(unsigned char *)(part_count + component) - 1 == other_part) {
+        part_index = newest_part(team, component);
     }
     else {
-        _f.part = param_4;
+        part_index = other_part;
     }
-    if (_f.part >= 0x10) {
+    if (part_index >= 0x10) {
         return 0;
     }
-    if (*(char *)(newest_legal_part + component) < _f.part && teams[team].control == 1) {
+    if (*(char *)(newest_legal_part + component) < part_index && teams[team].control == 1) {
         LoadStringA(app_instance, 0x1a50, (int)text_buffer, 0xff);
-        _f.format_2 = (int)text_buffer;
-        sprintf((int)_f.name, _f.format_2, *(int *)(component_names + component * 4));
+        format = (int)text_buffer;
+        sprintf((int)other_name, format, *(int *)(component_names + component * 4));
         LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
-        _f.title_3 = (int)title_buffer;
-        if (show_message(main_window, (int)_f.name, _f.title_3, 0x104) == 7) {
+        title_3 = (int)title_buffer;
+        if (show_message(main_window, (int)other_name, title_3, 0x104) == 7) {
             return 0;
         }
     }
-    if (FUN_0045c000(team, param_4) == 0) {
+    if (take_spare_parts(team, other_part) == 0) {
         LoadStringA(app_instance, 0x3bb1, (int)text_buffer, 0xff);
-        _f.format = (int)text_buffer;
-        sprintf((int)_f.name, _f.format, *(int *)(component_names + component * 4));
+        this_format = (int)text_buffer;
+        sprintf((int)other_name, this_format, *(int *)(component_names + component * 4));
         LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
-        _f.title_2 = (int)title_buffer;
-        show_message_box(main_window, (int)_f.name, _f.title_2, 0);
+        title = (int)title_buffer;
+        show_message_box(main_window, (int)other_name, title, 0);
         return 0;
     }
-    _f.local_f4 = parts[(component << 4) + param_4].cost;
-    if ((unsigned int)teams[team].cash >= _f.local_f4 && take_mechanics_work(team, 0xa) == 1) {
-        _f.result = 1;
-        book_payment(team, 0xf, _f.local_f4);
+    local_14 = parts[(component << 4) + other_part].cost;
+    if ((unsigned int)teams[team].cash >= local_14 && take_mechanics_work(team, 0xa) == 1) {
+        result_2 = 1;
+        book_payment(team, 0xf, local_14);
         chassis[team][seat].condition[component] = 0x64;
-        if (teams[team].best_part[component] < _f.part && component != 0xa) {
+        if (teams[team].best_part[component] < part_index && component != 0xa) {
             chassis[team][seat].field_56[component] = 0;
         }
         chassis[team][seat].weight = chassis_parts_score(team, seat);
-        fitted_part(team, seat, component, param_4, 1);
-        teams[team].best_part[component] = teams[team].best_part[component] > _f.part ? teams[team].best_part[component] : _f.part;
+        fitted_part(team, seat, component, other_part, 1);
+        teams[team].best_part[component] = teams[team].best_part[component] > part_index ? teams[team].best_part[component] : part_index;
         if (param_5 == 1 && teams[team].control == 1) {
             if (component >= 0xb) {
-                _f.component = component - 0xb;
+                the_component = component - 0xb;
             }
             else {
-                _f.component = component;
+                the_component = component;
             }
-            sprintf((int)_f.name, (int)DAT_007179a0, component);
-            load_file_block((int)_f.name, _f.component * 0x14a0 + control_pictures, 0x14a0, param_4);
+            sprintf((int)other_name, (int)DAT_007179a0, component);
+            load_file_block((int)other_name, the_component * 0x14a0 + control_pictures, 0x14a0, other_part);
         }
     }
     else {
         if (teams[team].control == 1) {
-            _f.local_f4 = parts[(component << 4) + param_4].cost;
-            if ((unsigned int)teams[team].cash < _f.local_f4) {
+            local_14 = parts[(component << 4) + other_part].cost;
+            if ((unsigned int)teams[team].cash < local_14) {
                 LoadStringA(app_instance, 0x1a53, (int)title_buffer, 0xff);
-                _f.title = (int)title_buffer;
+                this_title = (int)title_buffer;
                 LoadStringA(app_instance, 0x1a52, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                show_message(main_window, _f.text, _f.title, 0);
+                the_text = (int)text_buffer;
+                show_message(main_window, the_text, this_title, 0);
             }
         }
     }
-    return _f.result;
+    return result_2;
 }

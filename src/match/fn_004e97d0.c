@@ -26,67 +26,65 @@ int strcpy();
 
 void draw_constructors_championship_page(void)
 {
-    struct {
-        int text_2;
-        int text_3;
-        int text_4;
-        int format;
-        int rows;
-        int outer;
-        int y;
-        int seen;
-        int x;
-        char text[100];
-        int inner;
-    } frame;
+    int this_inner;
+    int text_4;
+    int the_text;
+    int the_rows;
+    int outer_3;
+    int seen_5;
+    int d;
+    int c;
+    int this_format;
+    int text_3;
+    char this_text[100];
 
-    frame.outer = 0;
-    frame.rows = 0;
+    outer_3 = 0;
+    the_rows = 0;
     draw_page_background(0x24);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1bbd, &text_buffer, 0xff);
-    frame.format = (int)&text_buffer;
-    sprintf(frame.text, frame.format, (int)current_year);
-    draw_aligned_text(frame.text, 0x27, 0x37, 10, 0, 0);
-    draw_aligned_text(frame.text, 0x25, 0x35, 0xe0, 0, 0);
+    this_format = (int)&text_buffer;
+    sprintf(this_text, this_format, (int)current_year);
+    draw_aligned_text(this_text, 0x27, 0x37, 10, 0, 0);
+    draw_aligned_text(this_text, 0x25, 0x35, 0xe0, 0, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1bbe, &text_buffer, 0xff);
-    frame.text_4 = (int)&text_buffer;
-    draw_text(frame.text_4, 0xa8, 0x78, 0);
+    the_text = (int)&text_buffer;
+    draw_text(the_text, 0xa8, 0x78, 0);
     LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
-    frame.text_3 = (int)&text_buffer;
-    draw_text(frame.text_3, 0xcf, 0x78, 0);
+    text_3 = (int)&text_buffer;
+    draw_text(text_3, 0xcf, 0x78, 0);
     LoadStringA(app_instance, 0x1197, &text_buffer, 0xff);
-    frame.text_2 = (int)&text_buffer;
-    draw_text(frame.text_2, 0x1b8, 0x78, 0);
+    text_4 = (int)&text_buffer;
+    draw_text(text_4, 0x1b8, 0x78, 0);
     text_colour = 0xb;
-    for (; (int)frame.outer < 0x10; frame.outer = frame.outer + 1) {
-        frame.seen = 0;
-        for (frame.inner = 0; frame.inner < 0xd; frame.inner = frame.inner + 1) {
-            if ((teams[frame.inner].position == frame.outer) &&
-                ((teams[frame.inner].control != 2 ||
-                ((unsigned int)teams[frame.inner].points != 0)))) {
-                frame.x = 0xac;
-                frame.y = frame.rows * 0x10 + 0x88;
-                if (frame.seen == 1) {
-                    strcpy(frame.text, &DAT_0071b090);
+    for (; (int)outer_3 < 0x10; outer_3 = outer_3 + 1) {
+        seen_5 = 0;
+        for (this_inner = 0; this_inner < 0xd; this_inner = this_inner + 1) {
+            if ((teams[this_inner].position == outer_3) &&
+                ((teams[this_inner].control != 2 ||
+                ((unsigned int)teams[this_inner].points != 0)))) {
+                c = 0xac;
+                d = the_rows * 0x10 + 0x88;
+                if (seen_5 == 1) {
+                    strcpy(this_text, &DAT_0071b090);
                 }
                 else {
-                    frame.seen = 1;
-                    sprintf(frame.text, s___2d__0071b094, frame.outer + 1);
+                    seen_5 = 1;
+                    sprintf(this_text, s___2d__0071b094, outer_3 + 1);
                 }
-                if (teams[frame.inner].control == 1) {
+                if (teams[this_inner].control == 1) {
                     text_colour = 0xdc;
                 }
                 else {
                     text_colour = 0xb;
                 }
-                draw_text(frame.text, frame.x, frame.y, 0);
-                draw_text(&team_names + (unsigned int)teams[frame.inner].name * 0x14, 0xcf, frame.y,
+                draw_text(this_text, c, d, 0);
+                draw_text(&team_names + (unsigned int)teams[this_inner].name * 0x14, 0xcf, d,
                     0);
-                sprintf(frame.text, &DAT_0071b09c, (unsigned int)teams[frame.inner].points);
-                draw_text(frame.text, 0x1d1 - text_width(frame.text, 0), frame.y, 0);
-                frame.rows = frame.rows + 1;
+                sprintf(this_text, &DAT_0071b09c, (unsigned int)teams[this_inner].points);
+                draw_text(this_text, 0x1d1 - text_width(this_text, 0), d, 0);
+                the_rows = the_rows + 1;
             }
         }
     }

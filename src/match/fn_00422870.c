@@ -12,23 +12,21 @@ int restore_area(int x, int y, int width, int height);
 
 void FUN_00422870(void)
 {
-    struct {
-        char *second;
-        char *first;
-        int x;
-        int original;
-    } s;
+    int the_original;
+    char *first_7;
+    int i;
+    char *the_second;
 
-    s.original = (int)(char)text_colour;
-    s.x = 0x49;
+    the_original = (int)(char)text_colour;
+    i = 0x49;
     restore_area(0x49, 0xb1, 0x87, 0x26);
     restore_area(0xcf, 0xc6, 0x50, 0x15);
     text_colour = 100;
     LoadStringA(app_instance, 0x196e, &text_buffer, 0xff);
-    s.first = &text_buffer;
-    draw_text(s.first, s.x, 0xb5, 0);
+    first_7 = &text_buffer;
+    draw_text(first_7, i, 0xb5, 0);
     LoadStringA(app_instance, 0x196f, &text_buffer, 0xff);
-    s.second = &text_buffer;
-    draw_text(s.second, s.x, 0xc4, 0);
-    text_colour = (unsigned char)s.original;
+    the_second = &text_buffer;
+    draw_text(the_second, i, 0xc4, 0);
+    text_colour = (unsigned char)the_original;
 }

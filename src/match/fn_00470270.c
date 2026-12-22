@@ -3,11 +3,11 @@
 
 extern int DAT_006803b8;
 extern int DAT_006803c0;
-extern int DAT_006803c4;
-extern char DAT_006803d0;
+extern int text_field_flags;
+extern char text_field_text;
 extern int (*page_handler)();
 extern int (*panel_handler)();
-extern char DAT_006e89ef;
+extern char menu_mode;
 extern char ui_mode;
 extern int pressed_key;
 extern int panel_control;
@@ -21,25 +21,25 @@ void FUN_00470270(int param_1)
 {
     int count;
 
-    ui_mode = DAT_006e89ef;
-    if ((param_1 == 1) && ((&DAT_006803d0)[0] != 0)) {
-        if ((DAT_006803c4 & 8) != 0) {
-            strcpy(DAT_006803b8, &DAT_006803d0);
+    ui_mode = menu_mode;
+    if ((param_1 == 1) && ((&text_field_text)[0] != 0)) {
+        if ((text_field_flags & 8) != 0) {
+            strcpy(DAT_006803b8, &text_field_text);
         }
         else {
             count = 0;
-            while (((int)strlen(&DAT_006803d0) > count) && ((&DAT_006803d0)[count] != 0)) {
-                if ((&DAT_006803d0)[count] == ',') {
-                    memmove(&DAT_006803d0 + count, &(&DAT_006803d0)[count + 1], strlen(&(&DAT_006803d0)[count + 1]) + 1);
+            while (((int)strlen(&text_field_text) > count) && ((&text_field_text)[count] != 0)) {
+                if ((&text_field_text)[count] == ',') {
+                    memmove(&text_field_text + count, &(&text_field_text)[count + 1], strlen(&(&text_field_text)[count + 1]) + 1);
                 }
                 else {
                     count = count + 1;
                 }
             }
-            strcpy(DAT_006803b8, &DAT_006803d0);
+            strcpy(DAT_006803b8, &text_field_text);
         }
     }
-    FUN_00470430(DAT_006803b8, DAT_006803c4 | 2);
+    FUN_00470430(DAT_006803b8, text_field_flags | 2);
     pressed_key = 0;
     if (ui_mode == '\n') {
         if (panel_control == -1) {

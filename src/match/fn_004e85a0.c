@@ -16,17 +16,15 @@ int show_race_results_page(void);
 
 void FUN_004e85a0(void)
 {
-    struct {
-        char *message;
-        char *title;
-    } local;
+    char *the_title;
+    char *the_message;
 
     if ((race_index == 0) && (season_number == 0)) {
         LoadStringA(app_instance, 0x1b96, &title_buffer, 0xff);
-        local.title = &title_buffer;
+        the_title = &title_buffer;
         LoadStringA(app_instance, 0x1b95, &text_buffer, 0xff);
-        local.message = &text_buffer;
-        show_message(main_window, local.message, local.title, 0x30);
+        the_message = &text_buffer;
+        show_message(main_window, the_message, the_title, 0x30);
         return;
     }
     else {

@@ -8,19 +8,17 @@ int pop_window(void);
 
 void FUN_004f5dc0(unsigned int handle)
 {
-    struct {
-        int refresh;
-        int object;
-    } local;
+    int this_object;
+    int this_refresh;
 
-    local.object = FUN_004f5e30(handle);
-    local.refresh = 1;
-    if (local.object != -1) {
-        if (push_window(local.object) == -1) {
-            local.refresh = 0;
+    this_object = FUN_004f5e30(handle);
+    this_refresh = 1;
+    if (this_object != -1) {
+        if (push_window(this_object) == -1) {
+            this_refresh = 0;
         }
         FUN_004f5ec0();
-        if (local.refresh != 0) {
+        if (this_refresh != 0) {
             pop_window();
         }
         return;

@@ -1,17 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f7070.
 
+#include "course.h"
 #include "car.h"
 
 extern int DAT_005b0138;
 extern int DAT_005b01f8;
 extern int DAT_005b0200;
 extern short DAT_00645ddc;
-extern short DAT_006811a0;
-extern short DAT_006811a2;
-extern short DAT_006811a4;
-extern unsigned short DAT_0068ec6a;
-extern unsigned short DAT_0068ec6c;
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int restore_area(int x, int y, int width, int height);
 
@@ -27,23 +23,21 @@ void FUN_004f7070(unsigned int car, int param_2)
         if (((cars[car].state == 0x84) ||
             (cars[car].state == 0x86)) ||
             (cars[car].state == 0x85)) {
-            local_8 = ((short)(&DAT_0068ec6a)[cars[car].pit_position * 7] *
+            local_8 = (course.pit_points[cars[car].pit_position].x *
                 0x10b) / 0x280 + 0x18;
-            local_c = ((short)(&DAT_0068ec6c)[cars[car].pit_position * 7] *
+            local_c = (course.pit_points[cars[car].pit_position].y *
                 0x93) / 0x1cc + 0x23;
         }
         else {
-            if ((((int)cars[car].track_position >> 1) + 0xc >= (int)DAT_006811a0)
+            if ((((int)cars[car].track_position >> 1) + 0xc >= (int)course.point_count)
                 || (cars[car].track_position < 0xc)) {
-                local_8 = (DAT_006811a2 * 0x10b) / 0x280 + 0x18;
-                local_c = (DAT_006811a4 * 0x93) / 0x1cc + 0x23;
+                local_8 = (course.points[0].x * 0x10b) / 0x280 + 0x18;
+                local_c = (course.points[0].y * 0x93) / 0x1cc + 0x23;
             }
             else {
-                local_8 = (*(short *)((int)&DAT_006811a2 +
-                    ((int)cars[car].track_position >> 1) * 0xe)
+                local_8 = (course.points[(int)cars[car].track_position >> 1].x
                     * 0x10b) / 0x280 + 0x18;
-                local_c = (*(short *)((int)&DAT_006811a4 +
-                    ((int)cars[car].track_position >> 1) * 0xe)
+                local_c = (course.points[(int)cars[car].track_position >> 1].y
                     * 0x93) / 0x1cc + 0x23;
             }
         }

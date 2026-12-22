@@ -11,57 +11,55 @@ extern int page_subject;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
-int FUN_00445cf0(unsigned int team, int param_2, int seat, unsigned char param_4, int param_5, char redraw);
+int draw_team_driver(unsigned int team, int row, int seat, unsigned char colour, int y, char redraw);
 int frame_controls(int first, int last, unsigned int flags);
 
 void draw_pick_driver_to_view_panel(void)
 {
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int local_14;
-        int count;
-        int team;
-        int colour;
-    } frame;
+    int the_colour;
+    int colour_2;
+    int count_8;
+    int team_2;
+    int text_3;
+    int text_4;
+    int text_5;
+    int the_text;
+    int text_2;
 
-    frame.team = 0;
-    frame.count = 0;
+    team_2 = 0;
+    count_8 = 0;
     frame_controls(2, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x1915, &text_buffer, 0xff);
-    frame.text_5 = (int)&text_buffer;
-    draw_panel_text(frame.text_5, 0x14, 0x24, 0, 0xdc);
+    text_2 = (int)&text_buffer;
+    draw_panel_text(text_2, 0x14, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x134, &text_buffer, 0xff);
-    frame.text_4 = (int)&text_buffer;
-    draw_panel_text(frame.text_4, 0xb4, 0x24, 0, 0xdc);
+    the_text = (int)&text_buffer;
+    draw_panel_text(the_text, 0xb4, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x135, &text_buffer, 0xff);
-    frame.text_3 = (int)&text_buffer;
-    draw_panel_text(frame.text_3, 0x140, 0x24, 0, 0xdc);
+    text_3 = (int)&text_buffer;
+    draw_panel_text(text_3, 0x140, 0x24, 0, 0xdc);
     LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
-    frame.text_2 = (int)&text_buffer;
-    draw_panel_text(frame.text_2, 0x1cc, 0x24, 0, 0xdc);
-    for (; frame.team < 0xd; frame.team = frame.team + 1) {
-        if (teams[frame.team].control != 2) {
-            if (frame.team == page_subject + 0 + 0) {
-                frame.colour = 0xdc;
-                frame.local_14 = 0xdc;
+    text_4 = (int)&text_buffer;
+    draw_panel_text(text_4, 0x1cc, 0x24, 0, 0xdc);
+    for (; team_2 < 0xd; team_2 = team_2 + 1) {
+        if (teams[team_2].control != 2) {
+            if (team_2 == page_subject + 0 + 0) {
+                the_colour = 0xdc;
+                colour_2 = 0xdc;
             }
             else {
-                frame.colour = 0xdc;
-                frame.local_14 = 0xb;
+                the_colour = 0xdc;
+                colour_2 = 0xb;
             }
-            draw_panel_text(&team_names + (unsigned int)teams[frame.team].name * 0x14, 0x14,
-                frame.count * 0x10 + 0x41, 0, frame.colour);
-            FUN_00445cf0(frame.team, frame.count, 0, frame.local_14, 0xffffffe2, 0);
-            FUN_00445cf0(frame.team, frame.count, 1, frame.local_14, 0xffffffe2, 0);
-            FUN_00445cf0(frame.team, frame.count, 2, frame.local_14, 0xffffffe2, 0);
-            frame.count = frame.count + 1;
+            draw_panel_text(&team_names + (unsigned int)teams[team_2].name * 0x14, 0x14,
+                count_8 * 0x10 + 0x41, 0, the_colour);
+            draw_team_driver(team_2, count_8, 0, colour_2, 0xffffffe2, 0);
+            draw_team_driver(team_2, count_8, 1, colour_2, 0xffffffe2, 0);
+            draw_team_driver(team_2, count_8, 2, colour_2, 0xffffffe2, 0);
+            count_8 = count_8 + 1;
         }
     }
     LoadStringA(app_instance, 0x1916, &text_buffer, 0xff);
-    frame.text = (int)&text_buffer;
-    draw_panel_text(frame.text, 0x14, 0x154, 0, 0xdc);
+    text_5 = (int)&text_buffer;
+    draw_panel_text(text_5, 0x14, 0x154, 0, 0xdc);
 }

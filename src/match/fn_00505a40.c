@@ -7,15 +7,13 @@ __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
 
 int __stdcall FUN_00505a40(int handle, int message, int wparam, int lparam)
 {
-    struct {
-        int hdc;
-        int paint[16];
-    } aa;
+    int the_paint[16];
+    int the_hdc;
 
     switch (message) {
     case 0xf:
-        aa.hdc = BeginPaint(handle, aa.paint);
-        EndPaint(handle, aa.paint);
+        the_hdc = BeginPaint(handle, the_paint);
+        EndPaint(handle, the_paint);
         break;
     case 1:
         break;

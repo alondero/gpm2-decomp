@@ -5,13 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "supplier.h"
 #include "control.h"
 #include "team.h"
 
 extern char currency_glyph;
-extern char DAT_006bec10;
-extern char DAT_006bec2e;
-extern char DAT_006bec30;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -19,95 +17,93 @@ extern int app_instance;
 extern char DAT_0071b2a8;
 extern char DAT_0071b2ac;
 extern char DAT_0071b2b0;
-extern unsigned char *PTR_DAT_0071ce00;
+extern unsigned char *supplier_bars;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
-int FUN_00429f90(void);
+int draw_negotiation_strip(void);
 int FUN_004f05b0(int param_1, unsigned int text, unsigned int param_3);
 int sprintf();
 
 void draw_tyre_contract_page(void)
 {
-    struct {
-        char *format7;
-        char *format6;
-        char *format5;
-        char *format4;
-        char *format3;
-        char *format2;
-        char *format1;
-        int inner_loop;
-        int team;
-        int y;
-        int outer_loop;
-        int x;
-        char text[36];
-        int final_y;
-        int final_x;
-        int count;
-    } frame;
+    char *this_format7;
+    char *this_format6;
+    char *format5_2;
+    char *format4_2;
+    char *format3_2;
+    char *format2_2;
+    char *format1_2;
+    int inner_loop_6;
+    int other_team;
+    int i;
+    int the_outer_loop;
+    int g;
+    char this_text[36];
+    int final_y_7;
+    int final_x_7;
+    int this_count;
 
-    frame.team = 0;
+    other_team = 0;
     draw_page_background(0x1b);
-    FUN_00429f90();
+    draw_negotiation_strip();
     LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
-    frame.format1 = &text_buffer;
-    frame.x = draw_panel_text(frame.format1, 0x1e, 0x35, 4, 0xb) + 10;
+    format1_2 = &text_buffer;
+    g = draw_panel_text(format1_2, 0x1e, 0x35, 4, 0xb) + 10;
     LoadStringA(app_instance, 0x1a31, &text_buffer, 0xff);
-    frame.format2 = &text_buffer;
-    draw_panel_text(frame.format2, frame.x, 0x35, 6, 0xb);
-    frame.y = 0x43;
+    format2_2 = &text_buffer;
+    draw_panel_text(format2_2, g, 0x35, 6, 0xb);
+    i = 0x43;
     LoadStringA(app_instance, 0x1a2d, &text_buffer, 0xff);
-    frame.format3 = &text_buffer;
-    draw_panel_text(frame.format3, 0xe4, frame.y, 0, 0xdc);
+    format3_2 = &text_buffer;
+    draw_panel_text(format3_2, 0xe4, i, 0, 0xdc);
     LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
-    frame.format4 = &text_buffer;
-    sprintf(frame.text, frame.format4, (unsigned int)(unsigned char)currency_glyph);
-    draw_panel_text(frame.text, 0x140, frame.y, 0, 0xdc);
+    format4_2 = &text_buffer;
+    sprintf(this_text, format4_2, (unsigned int)(unsigned char)currency_glyph);
+    draw_panel_text(this_text, 0x140, i, 0, 0xdc);
     LoadStringA(app_instance, 0x22e5, &text_buffer, 0xff);
-    frame.format5 = &text_buffer;
-    draw_panel_text(frame.format5, 0x140, frame.y + 0xc, 0, 0xdc);
-    frame.x = 0x18b;
+    format5_2 = &text_buffer;
+    draw_panel_text(format5_2, 0x140, i + 0xc, 0, 0xdc);
+    g = 0x18b;
     LoadStringA(app_instance, 0x1a2f, &text_buffer, 0xff);
-    frame.format6 = &text_buffer;
-    draw_panel_text(frame.format6, frame.x, frame.y, 0, 0xdc);
+    this_format6 = &text_buffer;
+    draw_panel_text(this_format6, g, i, 0, 0xdc);
     LoadStringA(app_instance, 0x1a30, &text_buffer, 0xff);
-    frame.format7 = &text_buffer;
-    draw_panel_text(frame.format7, frame.x, frame.y + 0xc, 0, 0xdc);
-    frame.y = frame.y + 0x18;
-    for (frame.outer_loop = 0; frame.outer_loop < 5; frame.outer_loop = frame.outer_loop + 1) {
-        frame.team = page_controls[frame.outer_loop + 2].value;
-        if (teams[player_team].tyre_supplier == frame.team) {
+    this_format7 = &text_buffer;
+    draw_panel_text(this_format7, g, i + 0xc, 0, 0xdc);
+    i = i + 0x18;
+    for (the_outer_loop = 0; the_outer_loop < 5; the_outer_loop = the_outer_loop + 1) {
+        other_team = page_controls[the_outer_loop + 2].value;
+        if (teams[player_team].tyre_supplier == other_team) {
             text_colour = 100;
         }
         else {
             text_colour = 0xb;
         }
-        draw_panel_text((&PTR_DAT_0071ce00)[*(short *)(&DAT_006bec2e + frame.team * 0x24)], 0xe4, frame.y, 0,
+        draw_panel_text((&supplier_bars)[tyre_suppliers[other_team].quality], 0xe4, i, 0,
             (int)text_colour);
-        if (teams[player_team].tyre_supplier == frame.team) {
-            sprintf(frame.text, &DAT_0071b2a8, teams[player_team].tyre_cost);
+        if (teams[player_team].tyre_supplier == other_team) {
+            sprintf(this_text, &DAT_0071b2a8, teams[player_team].tyre_cost);
         }
         else {
-            sprintf(frame.text, &DAT_0071b2ac, *(int *)(&DAT_006bec30 + frame.team * 0x24));
+            sprintf(this_text, &DAT_0071b2ac, tyre_suppliers[other_team].price);
         }
-        draw_panel_text(frame.text, 0x14f, frame.y, 0, (int)text_colour);
-        frame.count = 0;
-        for (frame.inner_loop = 0; frame.inner_loop < 0xd; frame.inner_loop = frame.inner_loop + 1) {
-            if ((teams[frame.inner_loop].control != 2) &&
-                (teams[frame.inner_loop].tyre_supplier == frame.team)) {
-                frame.count = frame.count + 1;
+        draw_panel_text(this_text, 0x14f, i, 0, (int)text_colour);
+        this_count = 0;
+        for (inner_loop_6 = 0; inner_loop_6 < 0xd; inner_loop_6 = inner_loop_6 + 1) {
+            if ((teams[inner_loop_6].control != 2) &&
+                (teams[inner_loop_6].tyre_supplier == other_team)) {
+                this_count = this_count + 1;
             }
         }
-        sprintf(frame.text, &DAT_0071b2b0, frame.count);
-        draw_panel_text(frame.text, 0x195, frame.y, 0, (int)text_colour);
-        frame.y = frame.y + 0x26;
+        sprintf(this_text, &DAT_0071b2b0, this_count);
+        draw_panel_text(this_text, 0x195, i, 0, (int)text_colour);
+        i = i + 0x26;
     }
-    frame.final_y = 0xcb;
-    frame.final_x = 0x171;
+    final_y_7 = 0xcb;
+    final_x_7 = 0x171;
     if (teams[player_team].tyre_supplier != 5) {
         FUN_004f05b0((unsigned int)teams[player_team].tyre_supplier,
-            &DAT_006bec10 + (unsigned int)teams[player_team].tyre_supplier * 0x24,
+            tyre_suppliers[(unsigned int)teams[player_team].tyre_supplier].name,
             (unsigned int)teams[player_team].tyre_races_left);
     }
     else {

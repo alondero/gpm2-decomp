@@ -11,24 +11,22 @@ void send_packet();
 
 void FUN_00520e70(void)
 {
-    struct {
-        int counter;
-        int buffer[250];
-        int *out;
-    } s;
+    int *out_2;
+    int the_buffer[250];
+    int the_counter;
 
-    s.out = s.buffer;
+    out_2 = the_buffer;
     if (network_mode != 0 && network_player == 0) {
-        *s.out = DAT_0066e50c[0];
-        s.out += 1;
-        for (s.counter = 0; s.counter < DAT_0066e50c[0] + 0; s.counter++) {
-            *s.out = DAT_0066dea0[s.counter * 4];
-            s.out += 1;
-            *s.out = DAT_0066dea4[s.counter * 4];
-            s.out += 1;
-            *s.out = DAT_0066dea8[s.counter * 4];
-            s.out += 1;
+        *out_2 = DAT_0066e50c[0];
+        out_2 += 1;
+        for (the_counter = 0; the_counter < DAT_0066e50c[0] + 0; the_counter++) {
+            *out_2 = DAT_0066dea0[the_counter * 4];
+            out_2 += 1;
+            *out_2 = DAT_0066dea4[the_counter * 4];
+            out_2 += 1;
+            *out_2 = DAT_0066dea8[the_counter * 4];
+            out_2 += 1;
         }
-        send_packet(0x42, 0, 0xfd, 0, s.buffer, (s.out - s.buffer) * sizeof(int));
+        send_packet(0x42, 0, 0xfd, 0, the_buffer, (out_2 - the_buffer) * sizeof(int));
     }
 }

@@ -24,60 +24,56 @@ int sprintf();
 
 void draw_weather_report_panel(void)
 {
-#pragma pack(push, 1)
-    struct {
-        char *text;
-        int y;
-        int x;
-        int table [25];
-        char name [20];
-        int selected;
-    } f;
-#pragma pack(pop)
+    int this_selected;
+    char this_name[20];
+    int the_table[25];
+    char *text_3;
+    int i;
+    int j;
 
-    f.table[0] = 0;
-    f.table[1] = 0;
-    f.table[2] = 1;
-    f.table[3] = 1;
-    f.table[4] = 1;
-    f.table[5] = 0;
-    f.table[6] = 0;
-    f.table[7] = 1;
-    f.table[8] = 1;
-    f.table[9] = 1;
-    f.table[10] = 3;
-    f.table[0xb] = 3;
-    f.table[0xc] = 2;
-    f.table[0xd] = 2;
-    f.table[0xe] = 2;
-    f.table[0xf] = 3;
-    f.table[0x10] = 3;
-    f.table[0x11] = 2;
-    f.table[0x12] = 2;
-    f.table[0x13] = 2;
-    f.table[0x14] = 3;
-    f.table[0x15] = 3;
-    f.table[0x16] = 2;
-    f.table[0x17] = 2;
-    f.table[0x18] = 2;
+    the_table[0] = 0;
+    the_table[1] = 0;
+    the_table[2] = 1;
+    the_table[3] = 1;
+    the_table[4] = 1;
+    the_table[5] = 0;
+    the_table[6] = 0;
+    the_table[7] = 1;
+    the_table[8] = 1;
+    the_table[9] = 1;
+    the_table[10] = 3;
+    the_table[0xb] = 3;
+    the_table[0xc] = 2;
+    the_table[0xd] = 2;
+    the_table[0xe] = 2;
+    the_table[0xf] = 3;
+    the_table[0x10] = 3;
+    the_table[0x11] = 2;
+    the_table[0x12] = 2;
+    the_table[0x13] = 2;
+    the_table[0x14] = 3;
+    the_table[0x15] = 3;
+    the_table[0x16] = 2;
+    the_table[0x17] = 2;
+    the_table[0x18] = 2;
     text_colour = 0xb;
     if (two_cars_view_on != 0) {
-        sprintf(f.name, s_weatpic_d_pcx_0071bee0, target_weather + 1);
-        f.x = 0x11a;
-        f.y = 0xd4;
-        load_page_picture(f.name, 0x115, 0x24, 0x140, 200, 0x14);
+        sprintf(this_name, s_weatpic_d_pcx_0071bee0, target_weather + 1);
+        i = 0x11a;
+        j = 0xd4;
+        load_page_picture(this_name, 0x115, 0x24, 0x140, 200, 0x14);
     }
     else {
-        sprintf(f.name, s_weat_d_pcx_0071bef0, target_weather + 1);
-        load_backdrop(f.name, 0x34);
-        f.x = 0xa1;
-        f.y = 0x102;
+        sprintf(this_name, s_weat_d_pcx_0071bef0, target_weather + 1);
+        load_backdrop(this_name, 0x34);
+        i = 0xa1;
+        j = 0x102;
     }
-    fill_area(f.x, f.y, 0xa0, 0x10, 0x19);
-    draw_bevel(f.x, f.y, f.x + 0xa0, f.y + 0x10, 0xb, 0xb, 0);
+    fill_area(i, j, 0xa0, 0x10, 0x19);
+    draw_bevel(i, j, i + 0xa0, j + 0x10, 0xb, 0xb, 0);
     text_colour = 0xb;
-    f.selected = (f.table + ((int)weather_now + 0))[(int)target_weather * 5];
-    LoadStringA(app_instance, f.selected + 0x26b6, &text_buffer, 0xff);
-    f.text = (char *)&text_buffer;
-    draw_text(f.text, f.x + 3, f.y + 1, 0);
+    this_selected = (the_table + ((int)weather_now + 0))[(int)target_weather * 5];
+    LoadStringA(app_instance, this_selected + 0x26b6, &text_buffer, 0xff);
+    text_3 = (char *)&text_buffer;
+    draw_text(text_3, i + 3, j + 1, 0);
 }

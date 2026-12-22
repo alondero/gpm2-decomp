@@ -8,7 +8,7 @@ extern double DAT_007140e0;
 extern double DAT_007140e8;
 extern double DAT_007140f0;
 extern double DAT_007140f8;
-extern int FUN_0040fba0();
+extern int clear_screen();
 extern int show_area();
 extern int wait_for_network();
 extern int abs();
@@ -20,77 +20,73 @@ extern double sqrt();
 
 void FUN_004d6ed0(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_7c;
-        int local_78;
-        int local_74;
-        int local_70;
-        char local_6c[4];
-        int local_68;
-        char local_64[4];
-        int local_60;
-        char local_5c[4];
-        int local_58;
-        double local_54;
-        char local_4c[4];
-        int local_48;
-        char local_44[4];
-        int local_40;
-        double local_3c;
-        char local_34[4];
-        int local_30;
-        double local_2c;
-        int screen;
-        double local_20;
-        char local_18[4];
-        int local_14;
-        char local_10[4];
-        int local_c;
-        double local_8;
-    } _f;
-#pragma pack(pop)
+    int local_31;
+    int local_12;
+    char local_26[4];
+    int local_78;
+    char local_33[4];
+    char local_25[4];
+    double local_24;
+    int local_17;
+    int local_5;
+    int local_27;
+    char local_18[4];
+    double local_1;
+    int local_6;
+    double local_20;
+    int local_29;
+    int local_2;
+    int local_9;
+    char local_4[4];
+    int local_7;
+    int the_screen;
+    char local_14[4];
+    char local_3[4];
+    char local_13[4];
+    int local_19;
+    double local_2c;
+    double local_8;
 
-    _f.screen = framebuffer;
+    the_screen = framebuffer;
     return;
-    *(int *)_f.local_18 = 0;
-    _f.local_14 = 0x40740000;
-    *(int *)_f.local_34 = 0;
-    _f.local_30 = 0x406b8000;
-    *(int *)_f.local_6c = 0x31e32a1c;
-    _f.local_68 = 0x404ca5dc;
-    _f.local_78 = -0x6c5622db;
-    _f.local_74 = 0x3f91df46;
-    *(int *)_f.local_10 = 0;
-    _f.local_c = 0;
-    for (; *(double *)_f.local_10 < DAT_007140e8; *(double *)_f.local_10 = *(double *)_f.local_10 + DAT_007140e0) {
-        FUN_0040fba0(0xa);
-        _f.local_7c = 0;
-        *(int *)_f.local_64 = 0;
-        _f.local_60 = 0;
-        for (; *(double *)_f.local_64 < DAT_007140f0; *(double *)_f.local_64 = *(double *)_f.local_64 + DAT_007140e0) {
-            *(int *)_f.local_5c = 0;
-            _f.local_58 = 0;
-            for (; *(double *)_f.local_5c < DAT_007140f8; *(double *)_f.local_5c = *(double *)_f.local_5c + DAT_007140e0) {
-                _f.local_20 = (double)abs((int)(*(double *)_f.local_5c - *(double *)_f.local_18));
-                _f.local_54 = (double)abs((int)(*(double *)_f.local_64 - *(double *)_f.local_34));
-                *(double *)_f.local_4c = _f.local_20 * (_f.local_20 + 0) + _f.local_54 * _f.local_54;
-                *(double *)_f.local_4c = sqrt(*(int *)_f.local_4c, _f.local_48);
-                *(double *)_f.local_44 = asin(_f.local_54 / *(double *)_f.local_4c);
-                _f.local_3c = acos(_f.local_20 / *(double *)_f.local_4c);
-                *(double *)_f.local_44 = *(double *)_f.local_10 * *(double *)_f.local_6c + *(double *)_f.local_44;
-                _f.local_54 = sin(*(int *)_f.local_44, _f.local_40) * *(double *)_f.local_4c;
-                _f.local_20 = cos(*(int *)_f.local_44, _f.local_40) * *(double *)_f.local_4c;
-                _f.local_8 = _f.local_20 + *(double *)_f.local_18;
-                _f.local_2c = (_f.local_54 + 0) + *(double *)_f.local_34;
-                if (_f.local_8 < DAT_007140d8 || _f.local_2c < DAT_007140d8 || _f.local_8 > DAT_007140f8 || _f.local_2c > DAT_007140f0) {
+    *(int *)local_14 = 0;
+    local_9 = 0x40740000;
+    *(int *)local_18 = 0;
+    local_17 = 0x406b8000;
+    *(int *)local_4 = 0x31e32a1c;
+    local_29 = 0x404ca5dc;
+    local_78 = -0x6c5622db;
+    local_6 = 0x3f91df46;
+    *(int *)local_13 = 0;
+    local_12 = 0;
+    for (; *(double *)local_13 < DAT_007140e8; *(double *)local_13 = *(double *)local_13 + DAT_007140e0) {
+        clear_screen(0xa);
+        local_7 = 0;
+        *(int *)local_3 = 0;
+        local_2 = 0;
+        for (; *(double *)local_3 < DAT_007140f0; *(double *)local_3 = *(double *)local_3 + DAT_007140e0) {
+            *(int *)local_33 = 0;
+            local_27 = 0;
+            for (; *(double *)local_33 < DAT_007140f8; *(double *)local_33 = *(double *)local_33 + DAT_007140e0) {
+                local_20 = (double)abs((int)(*(double *)local_33 - *(double *)local_14));
+                local_1 = (double)abs((int)(*(double *)local_3 - *(double *)local_18));
+                *(double *)local_26 = local_20 * (local_20 + 0) + local_1 * local_1;
+                *(double *)local_26 = sqrt(*(int *)local_26, local_31);
+                *(double *)local_25 = asin(local_1 / *(double *)local_26);
+                local_24 = acos(local_20 / *(double *)local_26);
+                *(double *)local_25 = *(double *)local_13 * *(double *)local_4 + *(double *)local_25;
+                local_1 = sin(*(int *)local_25, local_19) * *(double *)local_26;
+                local_20 = cos(*(int *)local_25, local_19) * *(double *)local_26;
+                local_8 = local_20 + *(double *)local_14;
+                local_2c = (local_1 + 0) + *(double *)local_18;
+                if (local_8 < DAT_007140d8 || local_2c < DAT_007140d8 || local_8 > DAT_007140f8 || local_2c > DAT_007140f0) {
                 }
                 else {
-                    _f.local_70 = (int)_f.local_2c * 0x280;
-                    _f.local_70 += (int)_f.local_8;
-                    *(char *)(_f.local_70 * 1 + _f.screen) = *(char *)(_f.local_7c + saved_screen);
+                    local_5 = (int)local_2c * 0x280;
+                    local_5 += (int)local_8;
+                    *(char *)(local_5 * 1 + the_screen) = *(char *)(local_7 + saved_screen);
                 }
-                _f.local_7c++;
+                local_7++;
             }
         }
         show_area(0, 0, 0x280, 0x1cc);

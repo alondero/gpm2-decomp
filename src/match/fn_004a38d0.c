@@ -10,7 +10,7 @@ extern int mouse_y;
 extern int draw_picture();
 extern int show_area();
 extern int restore_area();
-extern int FUN_004a1b80();
+extern int point_beside_car();
 
 void FUN_004a38d0(void)
 {
@@ -31,7 +31,7 @@ void FUN_004a38d0(void)
     _f.local_10 = (int)&cars[focus_car].y;
     _f.local_4 = mouse_x - 4;
     _f.local_8 = mouse_y - 4;
-    *(int *)_f.local_1c = FUN_004a1b80(focus_car, cars[focus_car].lane_offset);
+    *(int *)_f.local_1c = point_beside_car(focus_car, cars[focus_car].lane_offset);
     _f.x = *(short *)_f.local_1c;
     _f.y = _f.local_1a;
     restore_area(_f.x, _f.y, 8, 8);

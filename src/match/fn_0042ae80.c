@@ -5,7 +5,7 @@
 
 int contract_is_signed(int team, int role);
 
-unsigned int FUN_0042ae80(int team, int role)
+unsigned int signed_person(int team, int role)
 {
     if (contract_is_signed(team, role) != 0) {
         return (unsigned int)teams[team].contracts[role + 4].person;

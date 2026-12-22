@@ -24,20 +24,18 @@ int sprintf();
 
 void FUN_004f1e20(int redraw)
 {
-    struct {
-        int hidden;
-        char buffer[232];
-        int value;
-    } local_f0;
+    char the_buffer[232];
+    int value_2;
+    int the_hidden;
 
     if (redraw != 0) {
         shade_area(panel_x + 0x12, panel_y + 0xab, 0xc3, 0x10, 0x700);
     }
-    local_f0.value = FUN_004f2010(page_choice_2, atoi(&(&panel_text)[200]));
+    value_2 = FUN_004f2010(page_choice_2, atoi(&(&panel_text)[200]));
     LoadStringA(app_instance, 0x3aa7, &text_buffer, 0xff);
-    local_f0.hidden = (int)&text_buffer;
-    sprintf(local_f0.buffer, local_f0.hidden, money_text(local_f0.value));
-    draw_panel_text(local_f0.buffer, 0x12, 0xab, 0, 0xdc);
+    the_hidden = (int)&text_buffer;
+    sprintf(the_buffer, the_hidden, money_text(value_2));
+    draw_panel_text(the_buffer, 0x12, 0xab, 0, 0xdc);
     if (redraw != 0) {
         show_area(panel_x + 0x12, panel_y + 0xab, 0xc3, 0x10);
     }

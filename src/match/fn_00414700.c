@@ -14,7 +14,7 @@ extern char title_buffer;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
-unsigned int FUN_0042ae80(int team, int role);
+unsigned int signed_person(int team, int role);
 int find_driver(unsigned int team, unsigned int seat);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
@@ -23,43 +23,41 @@ int strcpy();
 
 void FUN_00414700(unsigned int team, int seat, int redraw)
 {
-    struct {
-        int title;
-        int first;
-        int iVar1;
-        int iVar1c;
-        char buf[200];
-        int old_colour;
-        int driver;
-    } s;
+    int title_8;
+    int first_8;
+    int local_2;
+    int iVar1c_2;
+    char buf_7[200];
+    int the_old_colour;
+    int driver_2;
 
-    s.first = find_driver(team, seat) - 1;
-    s.iVar1 = page_controls[seat + 4].right + 3;
-    s.iVar1c = s.iVar1;
-    s.old_colour = (int)text_colour;
-    s.driver = s.first;
+    first_8 = find_driver(team, seat) - 1;
+    local_2 = page_controls[seat + 4].right + 3;
+    iVar1c_2 = local_2;
+    the_old_colour = (int)text_colour;
+    driver_2 = first_8;
     if (redraw != 0) {
-        restore_area(s.iVar1c, 0x192, 100, 0x10);
+        restore_area(iVar1c_2, 0x192, 100, 0x10);
     }
     text_colour = 0xb;
-    s.driver = 0xffffffff;
-    s.driver = FUN_0042ae80(team, seat);
-    if (s.driver == -1) {
+    driver_2 = 0xffffffff;
+    driver_2 = signed_person(team, seat);
+    if (driver_2 == -1) {
         LoadStringA(app_instance, 0x21ff, &title_buffer, 0xff);
-        s.title = (int)&title_buffer;
-        draw_text(s.title, s.iVar1c, 0x192, 0);
+        title_8 = (int)&title_buffer;
+        draw_text(title_8, iVar1c_2, 0x192, 0);
     }
     else {
-        if (strchr((char *)driver_name(s.driver), 0x20) == (char *)0x0) {
-            strcpy(s.buf, (char *)driver_name(s.driver));
+        if (strchr((char *)driver_name(driver_2), 0x20) == (char *)0x0) {
+            strcpy(buf_7, (char *)driver_name(driver_2));
         }
         else {
-            strcpy(s.buf, strchr((char *)driver_name(s.driver), 0x20) + 1);
+            strcpy(buf_7, strchr((char *)driver_name(driver_2), 0x20) + 1);
         }
-        draw_text(s.buf, s.iVar1c, 0x192, 0);
+        draw_text(buf_7, iVar1c_2, 0x192, 0);
     }
-    text_colour = (unsigned char)s.old_colour;
+    text_colour = (unsigned char)the_old_colour;
     if (redraw != 0) {
-        show_area(s.iVar1c, 0x192, 100, 0x10);
+        show_area(iVar1c_2, 0x192, 100, 0x10);
     }
 }

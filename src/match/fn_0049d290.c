@@ -13,22 +13,18 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 
-int FUN_0049d290(int team, int seat)
+int cooling_is_good_enough(int team, int seat)
 {
-#pragma pack(push, 1)
-    struct {
-        int part;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int the_part;
+    int local_8;
 
-    _f.part = (int)(chassis[team][seat].part);
-    _f.local_4 = 0;
-    _f.local_4 += *(unsigned char *)(_f.part + 1) * 0xe;
-    _f.local_4 += *(unsigned char *)(_f.part + 0x11) * 0xa;
-    _f.local_4 += *(unsigned char *)(_f.part + 0xc) * 0x19;
-    _f.local_4 += *(unsigned char *)(_f.part + 0xb) * 0x12;
-    if (engines[teams[team].engine].horsepower - 0x258 > _f.local_4) {
+    the_part = (int)(chassis[team][seat].part);
+    local_8 = 0;
+    local_8 += *(unsigned char *)(the_part + 1) * 0xe;
+    local_8 += *(unsigned char *)(the_part + 0x11) * 0xa;
+    local_8 += *(unsigned char *)(the_part + 0xc) * 0x19;
+    local_8 += *(unsigned char *)(the_part + 0xb) * 0x12;
+    if (engines[teams[team].engine].horsepower - 0x258 > local_8) {
         return 0;
     }
     else {

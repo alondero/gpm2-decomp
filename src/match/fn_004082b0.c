@@ -10,7 +10,7 @@ extern unsigned int DAT_0053e010;
 extern int memory_dc;
 extern unsigned char DAT_0071509c;
 
-void FUN_004082b0(int x, int y, int width, int height, unsigned char flags)
+void save_or_restore_area(int x, int y, int width, int height, unsigned char flags)
 {
     if (((flags & 2) == 2) || (DAT_0071509c > 1)) {
         DAT_0071509c = 0;

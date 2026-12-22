@@ -1,17 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00487f10.
 
+#include "transport.h"
 #include "track.h"
 #include "car.h"
 #include "team.h"
 
+extern int unused_0;
 extern int network_mode;
 extern int DAT_00638ba8;
 extern char grid_slots[];
 extern unsigned char DAT_00651240;
-extern char DAT_006515fa[];
 extern char DAT_00661137;
-extern short DAT_0066d252;
+extern short laps_to_run;
 extern short car_count;
 extern unsigned char session_type;
 extern int FUN_004870a0();
@@ -37,9 +38,9 @@ void FUN_00487f10(void)
     _f.count_2 = 0;
     _f.count = 0;
     for (_f.car = 0; _f.car < 0xd; _f.car++) {
-        *(char *)(DAT_006515fa + _f.car * 0x62) = 0;
+        team_transport[_f.car].cars_sent_out = 0;
     }
-    DAT_0066d252 = session_track.laps;
+    laps_to_run = session_track.laps;
     for (_f.grid_slot = 0; _f.grid_slot < 0x1a; _f.grid_slot++) {
         for (_f.car = 0; _f.car < 0x27; _f.car++) {
             if (cars[_f.car].grid_slot == _f.grid_slot && cars[_f.car].status < 8) {
@@ -49,7 +50,7 @@ void FUN_00487f10(void)
         if (_f.car < 0x27) {
             if (cars[_f.car].status != 5 && cars[_f.car].status < 8) {
             }
-            (*(char *)(DAT_006515fa + cars[_f.car].team * 0x62))++;
+            (team_transport[cars[_f.car].team].cars_sent_out)++;
             _f.count++;
             cars[_f.car].blocked_ticks = 0;
             cars[_f.car].track_position = *(short *)(grid_slots + _f.count_2 * 2);
@@ -65,8 +66,8 @@ void FUN_00487f10(void)
             _f.count_2++;
             cars[_f.car].speed_class = 0;
             cars[_f.car].laps_since_pit = 0;
-            cars[_f.car].laps_left = DAT_0066d252;
-            cars[_f.car].lap_target = DAT_0066d252;
+            cars[_f.car].laps_left = laps_to_run;
+            cars[_f.car].lap_target = laps_to_run;
             cars[_f.car].position = _f.grid_slot;
             cars[_f.car].lap_fraction = 0;
             cars[_f.car].lap_seconds = cars[_f.car].lap_fraction;

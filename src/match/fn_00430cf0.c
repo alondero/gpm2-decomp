@@ -13,8 +13,8 @@ extern int unused_5;
 extern int unused_6;
 extern int unused_7;
 extern unsigned char part_count;
-int FUN_00430f10(void);
-int FUN_00474f00(unsigned int team);
+int reset_sponsors(void);
+int work_out_insurance(unsigned int team);
 unsigned char * newest_part(int team, int component);
 int memset();
 
@@ -38,12 +38,12 @@ void FUN_00430cf0(void)
                 }
             }
         }
-        FUN_00474f00(team);
+        work_out_insurance(team);
         teams[team].season_wins = 0;
         teams[team].season_seconds = 0;
         teams[team].season_thirds = 0;
     }
-    FUN_00430f10();
+    reset_sponsors();
     for (team = 0; team < 0x4e; team = team + 1) {
         memset(drivers[team].result, -1, 0x11);
     }

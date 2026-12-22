@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005080b0.
 
-int FUN_00538730();
-int FUN_00538940();
+int stop_link_play();
+int close_direct_play_session();
 
 void FUN_005080b0()
 {
-    FUN_00538940();
-    FUN_00538730();
+    close_direct_play_session();
+    stop_link_play();
 }

@@ -5,9 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "news.h"
 #include "event.h"
 
-extern int DAT_005bb144;
 extern unsigned char event_index;
 extern short page_context;
 extern int page_choice_1;
@@ -35,32 +35,32 @@ void draw_news_page(void)
     unsigned int month;
     unsigned char buffer_4 [4];
     char this_name [92];
-    int this_text;
+    struct news_story *this_text;
     int day;
 
-    this_text = page_choice_1 * 0xf0 + DAT_005bb144;
+    this_text = &shown_news->stories[page_choice_1];
     text_colour = 10;
-    if ((*(char *)(this_text + 0xec) & 1) == 1) {
+    if ((this_text->flags & 1) == 1) {
         draw_page_background(0x37);
         draw_wrapped_text(this_text, 0xba, 0x40, 10, 10, 0x140);
-        if ((*(unsigned char *)(this_text + 0xec) & 2) == 2) {
-            if (0x4e < *(short *)(this_text + 0xe8)) {
-                *(unsigned short *)(this_text + 0xe8) = 0;
+        if ((this_text->flags & 2) == 2) {
+            if (0x4e < this_text->subject) {
+                this_text->subject = 0;
             }
-            sprintf(this_name, s_news_df_d_pcx_0071af98, helmet_number((int)*(short *)(this_text + 0xe8)));
+            sprintf(this_name, s_news_df_d_pcx_0071af98, helmet_number((int)this_text->subject));
             if (load_file(this_name, buffer_4, 1) == 0) {
-                sprintf(this_name, s_news__s_0071afa8, this_text + 200);
+                sprintf(this_name, s_news__s_0071afa8, this_text->picture);
             }
         }
         else {
-            sprintf(this_name, s_news__s_0071afb0, this_text + 200);
+            sprintf(this_name, s_news__s_0071afb0, this_text->picture);
         }
         load_page_picture(this_name, 0x168, 0x41, 0x100, 0x15e, 0x37);
     }
     else {
         draw_page_background(0x36);
         draw_wrapped_text(this_text, 0x141, 0x10e, 10, 10, 0x24e);
-        sprintf(this_name, s_news__s_0071afb8, this_text + 200);
+        sprintf(this_name, s_news__s_0071afb8, this_text->picture);
         load_page_picture(this_name, 0x1a, 0x40, 0x24e, 200, 0x27);
     }
     day = (unsigned char)(&DAT_00716260)[race_index] - 3;

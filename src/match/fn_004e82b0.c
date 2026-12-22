@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004e82b0.
 
 extern unsigned char DAT_005b7980;
-int add_news(unsigned int story, unsigned int param_2, unsigned int param_3);
+int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
 
 void FUN_004e82b0(void)
 {

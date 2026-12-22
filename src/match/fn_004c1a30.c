@@ -15,26 +15,24 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 
 unsigned int FUN_004c1a30(int team, int param_2)
 {
-    struct {
-        int helper;
-        char *second;
-        char *first;
-    } frame;
+    char *this_second;
+    char *the_first;
+    int the_helper;
 
     if (param_2 < teams[team].design.available) {
         teams[team].design.available = teams[team].design.available - param_2;
     }
     else {
         LoadStringA(app_instance, 0x1b01, &title_buffer, 0xff);
-        frame.first = &title_buffer;
+        the_first = &title_buffer;
         LoadStringA(app_instance, 0x1b00, &text_buffer, 0xff);
-        frame.second = &text_buffer;
-        show_message(main_window, frame.second, frame.first, 0);
+        this_second = &text_buffer;
+        show_message(main_window, this_second, the_first, 0);
         ++teams[team].field_627;
         if (teams[team].field_627 == 25) {
             if (0 < designers[find_designer(team)].morale) {
-                frame.helper = find_designer(team);
-                --designers[frame.helper].morale;
+                the_helper = find_designer(team);
+                --designers[the_helper].morale;
             }
         }
         return 0;

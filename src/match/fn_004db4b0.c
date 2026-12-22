@@ -21,94 +21,90 @@ extern int sprintf();
 
 void FUN_004db4b0(int team)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int format;
-        int format_2;
-        int text_4;
-        int text_5;
-        int text_6;
-        int y;
-        int local_e4;
-        int count;
-        int y_2;
-        int seat;
-        int i;
-        int x;
-        int y_3;
-        char text_7[200];
-    } _f;
-#pragma pack(pop)
+    int text_3;
+    int text_2;
+    int the_text;
+    int format_9;
+    int this_format;
+    int text;
+    int text_l;
+    int this_text;
+    int c;
+    int local_e4;
+    int count_8;
+    int y_2;
+    int seat_4;
+    int b;
+    int a;
+    int this_y;
+    char text_9[200];
 
-    _f.y_2 = 0x69;
-    _f.y = 0;
-    _f.local_e4 = 0;
+    y_2 = 0x69;
+    c = 0;
+    local_e4 = 0;
     LoadStringA(app_instance, 0xfd2, (int)text_buffer, 0xff);
-    _f.text_6 = (int)text_buffer;
-    draw_text(_f.text_6, 0x78, 0x64, 0);
+    this_text = (int)text_buffer;
+    draw_text(this_text, 0x78, 0x64, 0);
     LoadStringA(app_instance, 0xfd3, (int)text_buffer, 0xff);
-    _f.text_5 = (int)text_buffer;
-    draw_text(_f.text_5, 0x78, 0x57, 0);
-    _f.y_2 += 0x14;
+    text_l = (int)text_buffer;
+    draw_text(text_l, 0x78, 0x57, 0);
+    y_2 += 0x14;
     LoadStringA(app_instance, 0xfd4, (int)text_buffer, 0xff);
-    _f.text_4 = (int)text_buffer;
-    draw_text(_f.text_4, 0x78, _f.y_2, 0);
+    text = (int)text_buffer;
+    draw_text(text, 0x78, y_2, 0);
     LoadStringA(app_instance, 0xfd5, (int)text_buffer, 0xff);
-    _f.format_2 = (int)text_buffer;
-    sprintf((int)_f.text_7, _f.format_2);
-    _f.y_2 += 0x10;
-    draw_text((int)_f.text_7, 0x78, _f.y_2, 0);
+    this_format = (int)text_buffer;
+    sprintf((int)text_9, this_format);
+    y_2 += 0x10;
+    draw_text((int)text_9, 0x78, y_2, 0);
     LoadStringA(app_instance, 0xfd6, (int)text_buffer, 0xff);
-    _f.format = (int)text_buffer;
-    sprintf((int)_f.text_7, _f.format);
-    _f.y_2 += 0x10;
-    draw_text((int)_f.text_7, 0x78, _f.y_2, 0);
-    _f.y_3 = _f.y_2;
-    for (_f.seat = 0; _f.seat < 3; _f.seat++) {
-        _f.x = _f.seat * 0x82 + 0x78;
-        _f.y_2 = _f.y_3;
-        _f.count = 0;
-        if (_f.seat != 2 || find_driver(team, _f.seat) != 0) {
-            sprintf((int)_f.text_7, (int)DAT_0071a890, driver_name(find_driver(team, _f.seat) - 1));
-            _f.y_2 += 0x10;
-            draw_text((int)_f.text_7, _f.x, _f.y_2, 0);
-            _f.y_2 += 3;
-            for (_f.i = 0; _f.i < 0x11 && _f.count < 3; _f.i++) {
-                if ((*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((team + 0) * 0xb7c) + page_choice_3 * 0x2a) + _f.seat * 4) & 1 << _f.i) != 0) {
-                    _f.y_2 += 0x10;
-                    draw_text(*(int *)(component_names + _f.i * 4), _f.x, _f.y_2, 0);
-                    _f.count++;
+    format_9 = (int)text_buffer;
+    sprintf((int)text_9, format_9);
+    y_2 += 0x10;
+    draw_text((int)text_9, 0x78, y_2, 0);
+    this_y = y_2;
+    for (seat_4 = 0; seat_4 < 3; seat_4++) {
+        a = seat_4 * 0x82 + 0x78;
+        y_2 = this_y;
+        count_8 = 0;
+        if (seat_4 != 2 || find_driver(team, seat_4) != 0) {
+            sprintf((int)text_9, (int)DAT_0071a890, driver_name(find_driver(team, seat_4) - 1));
+            y_2 += 0x10;
+            draw_text((int)text_9, a, y_2, 0);
+            y_2 += 3;
+            for (b = 0; b < 0x11 && count_8 < 3; b++) {
+                if ((*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((team + 0) * 0xb7c) + page_choice_3 * 0x2a) + seat_4 * 4) & 1 << b) != 0) {
+                    y_2 += 0x10;
+                    draw_text(*(int *)(component_names + b * 4), a, y_2, 0);
+                    count_8++;
                 }
             }
-            if (_f.count >= 3) {
-                _f.local_e4 = 1;
+            if (count_8 >= 3) {
+                local_e4 = 1;
             }
-            if (*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((team + 0) * 0xb7c) + page_choice_3 * 0x2a) + _f.seat * 4) == 0) {
-                _f.y_2 += 0x10;
+            if (*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((team + 0) * 0xb7c) + page_choice_3 * 0x2a) + seat_4 * 4) == 0) {
+                y_2 += 0x10;
                 LoadStringA(app_instance, 0xfd8, (int)text_buffer, 0xff);
-                _f.text_3 = (int)text_buffer;
-                draw_text(_f.text_3, _f.x, _f.y_2, 0);
+                the_text = (int)text_buffer;
+                draw_text(the_text, a, y_2, 0);
             }
         }
-        if ((_f.y + 0) < _f.y_2) {
-            _f.y = _f.y_2;
+        if ((c + 0) < y_2) {
+            c = y_2;
         }
     }
-    _f.y_2 = _f.y;
-    if (_f.local_e4 != 0) {
-        _f.y_2 += 0x10;
+    y_2 = c;
+    if (local_e4 != 0) {
+        y_2 += 0x10;
         LoadStringA(app_instance, 0x2295, (int)text_buffer, 0xff);
-        _f.text_2 = (int)text_buffer;
-        draw_text(_f.text_2, 0x78, _f.y_2, 0);
+        text_2 = (int)text_buffer;
+        draw_text(text_2, 0x78, y_2, 0);
     }
-    _f.y_2 += 0x10;
+    y_2 += 0x10;
     LoadStringA(app_instance, 0xfd9, (int)text_buffer, 0xff);
-    _f.text = (int)text_buffer;
-    draw_text(_f.text, 0x78, _f.y_2, 0);
-    draw_coloured_panel_text((int)(designer_names + (char)designers[find_designer(team)].id * 0x14), 0x122, _f.y_2 + 0x20, 0xb);
+    text_3 = (int)text_buffer;
+    draw_text(text_3, 0x78, y_2, 0);
+    draw_coloured_panel_text((int)(designer_names + (char)designers[find_designer(team)].id * 0x14), 0x122, y_2 + 0x20, 0xb);
     text_colour = 0xb;
-    draw_text((int)(designer_names + (char)designers[find_designer(team)].id * 0x14), 0x122, _f.y_2 + 0x32, 0);
+    draw_text((int)(designer_names + (char)designers[find_designer(team)].id * 0x14), 0x122, y_2 + 0x32, 0);
 }

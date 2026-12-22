@@ -6,13 +6,13 @@
 
 extern int unused_0;
 extern int DAT_0065123c;
-extern int DAT_007191ec;
+extern int wanted_music;
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
 int rand();
 
 void FUN_004abcf0(int param_1)
 {
-    if ((DAT_0065123c < param_1) && (DAT_007191ec == 0)) {
+    if ((DAT_0065123c < param_1) && (wanted_music == 0)) {
         if ((rand() * 7) / 0x7fff == 0) {
             if (DAT_0065123c == 0) {
                 play_commentary(0x48, 0, 2, (int)(char)drivers[qualifying_times[0].driver].id, 0, 0, 0);

@@ -24,7 +24,7 @@ int show_panel(unsigned char flags);
 int FUN_0040faa0(unsigned int redraw);
 int load_backdrop(char *name, unsigned int flags);
 int stop_race_clock(void);
-int FUN_004b38b0(void);
+int stop_wave(void);
 int hide_windows(void);
 int store_window(int window, unsigned int handle);
 int draw_pit_stops_page(void);
@@ -37,14 +37,12 @@ int FUN_00520e70(void);
 
 void show_tv_report_panel(void)
 {
-    struct {
-        int dispatch;
-        int dead_low;
-        int dead_high;
-    } f;
+    int the_dead_high;
+    int this_dead_low;
+    int the_dispatch;
 
-    f.dead_low = -1;
-    f.dead_high = -1;
+    this_dead_low = -1;
+    the_dead_high = -1;
     if (((race_flags & 8) != 0) || (FUN_00520e50() == 0) || (race_view_on == 0)) goto function_done;
     if (((int)DAT_00695f00 == (int)draw_pit_stops_page) || (windows[0].page_draw == (int)draw_pit_stops_page)) goto function_done;
     FUN_00518580();
@@ -62,12 +60,12 @@ void show_tv_report_panel(void)
     panel_controls[panel_control_count - 1].key = 0x4020;
     store_window(0, main_window);
     show_panel(0);
-    f.dispatch = DAT_006510d0;
+    the_dispatch = DAT_006510d0;
     goto dispatch_test;
 dispatch_dead0:
     goto function_done;
 dispatch_body:
-    FUN_004b38b0();
+    stop_wave();
     DAT_0061b250 = 0;
     DAT_0061b258 = 0;
     FUN_0040faa0(1);
@@ -79,7 +77,7 @@ dispatch_body:
 dispatch_dead1:
     goto function_done;
 dispatch_test:
-    if (f.dispatch != 0x14) goto dispatch_body;
+    if (the_dispatch != 0x14) goto dispatch_body;
 function_done:
     ;
 }

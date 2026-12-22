@@ -9,7 +9,7 @@ extern short page_context;
 extern char weather_now;
 extern int page_choice_1;
 extern int page_choice_2;
-extern unsigned char DAT_006ba644;
+extern unsigned char cheats_on;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -25,9 +25,9 @@ extern int draw_picture();
 extern int draw_page_background();
 extern int load_helmet();
 extern int find_driver();
-extern int FUN_004654a0();
+extern int draw_page_title();
 extern int FUN_00469520();
-extern int FUN_0046ee70();
+extern int is_setup_known();
 extern int FUN_004d1cb0();
 extern int FUN_004e2630();
 extern int FUN_004e2710();
@@ -36,7 +36,7 @@ extern int FUN_004e2960();
 extern int FUN_004e2aa0();
 extern int FUN_004e2b20();
 extern int FUN_004e2bd0();
-extern int FUN_004e2c10();
+extern int wing_reference_angle();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcat();
@@ -129,7 +129,7 @@ void draw_drivers_report_page(void)
     _f.y = _f.local_ec;
     _f.part = (int)(chassis[page_choice_1][page_choice_2].part);
     draw_page_background(0x5b);
-    FUN_004654a0();
+    draw_page_title();
     if (page_context == 7) {
         _f.driver = find_driver(page_choice_1, page_choice_2) - 1;
         if (_f.driver != -1) {
@@ -203,7 +203,7 @@ void draw_drivers_report_page(void)
                     }
                 }
             }
-            _f.local_e8 = FUN_004e2c10();
+            _f.local_e8 = wing_reference_angle();
             if (FUN_00469520(page_choice_1, page_choice_2) != 0) {
                 if (*(short *)(_f.part + 0x18) < _f.local_e8) {
                     LoadStringA(app_instance, 0x2426, (int)text_buffer, 0xff);
@@ -453,7 +453,7 @@ void draw_drivers_report_page(void)
             }
             break;
         }
-        if (DAT_006ba644 == 0 && FUN_0046ee70(page_choice_1, page_choice_2, _f.i) == 0) {
+        if (cheats_on == 0 && is_setup_known(page_choice_1, page_choice_2, _f.i) == 0) {
             LoadStringA(app_instance, 0x3b92, (int)text_buffer, 0xff);
             _f.text_2 = (int)text_buffer;
             strcpy((int)&_f.text_42, _f.text_2);

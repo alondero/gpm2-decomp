@@ -14,7 +14,7 @@ extern short player_team;
 extern int main_window;
 extern int app_instance;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
-int FUN_0046ec20(void);
+int reload_part_pictures(void);
 int book_payment(unsigned int team, int item, int amount);
 unsigned char * money_text(unsigned int amount);
 int chassis_cost(int team, int seat);
@@ -24,34 +24,32 @@ int sprintf();
 
 int FUN_004655a0(int team, int seat)
 {
-    struct {
-        char *title2;
-        char *title1;
-        unsigned int value;
-        int result;
-        char text[200];
-    } s;
+    char this_text[200];
+    char *title2_3;
+    char *title1_3;
+    int the_result;
+    unsigned int the_value;
 
-    s.value = chassis_cost(team, seat);
-    s.result = 0;
+    the_value = chassis_cost(team, seat);
+    the_result = 0;
     if ((chassis[team][seat].season_built == -1) ||
         (0xfe <= chassis[team][seat].season_built)) {
         LoadStringA(app_instance, 0x242b, &text_buffer, 0xff);
-        s.title1 = &text_buffer;
-        sprintf(s.text, s.title1, money_text(s.value));
+        title1_3 = &text_buffer;
+        sprintf(this_text, title1_3, money_text(the_value));
         LoadStringA(app_instance, 0x67, &text_buffer, 0xff);
-        s.title2 = &text_buffer;
-        if (show_message(main_window, s.text, s.title2, 4) == 6) {
+        title2_3 = &text_buffer;
+        if (show_message(main_window, this_text, title2_3, 4) == 6) {
             FUN_004d0200(team, seat, teams[player_team].chassis_year - 0x7cc);
             book_payment((int)player_team, 0xf, FUN_004d0030(team, 1));
             book_payment((int)player_team, 0x10,
                 engines[(unsigned int)teams[player_team].engine].price);
-            FUN_0046ec20();
-            s.result = 1;
+            reload_part_pictures();
+            the_result = 1;
         }
     }
     else {
-        s.result = 1;
+        the_result = 1;
     }
-    return s.result;
+    return the_result;
 }

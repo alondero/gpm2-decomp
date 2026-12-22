@@ -4,7 +4,7 @@
 extern int framebuffer;
 int memset();
 
-void FUN_0040fba0()
+void clear_screen()
 {
     memset(framebuffer, 0xa, 0x47b80);
 }

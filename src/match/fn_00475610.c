@@ -7,22 +7,18 @@ extern short player_team;
 
 int FUN_00475610(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int result;
-    } _f;
-#pragma pack(pop)
+    int the_result;
 
-    _f.result = (unsigned int)(teams[player_team].cash - teams[player_team].loan) >> 2;
+    the_result = (unsigned int)(teams[player_team].cash - teams[player_team].loan) >> 2;
     if ((unsigned int)teams[player_team].cash < teams[player_team].loan) {
-        _f.result = 0;
+        the_result = 0;
     }
     else {
-        _f.result = _f.result / 0x3e8 * 0x3e8;
-        _f.result -= teams[player_team].loan;
-        if (_f.result < 1) {
-            _f.result = 0;
+        the_result = the_result / 0x3e8 * 0x3e8;
+        the_result -= teams[player_team].loan;
+        if (the_result < 1) {
+            the_result = 0;
         }
     }
-    return _f.result;
+    return the_result;
 }

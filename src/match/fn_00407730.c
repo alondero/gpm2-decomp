@@ -8,13 +8,13 @@ extern int main_window;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 int stop_page_timer();
 int FUN_00407980();
-int FUN_0040a840();
+int close_menu();
 
 void FUN_00407730(void)
 {
     KillTimer(main_window, 3);
     if (ui_mode == 2) {
-        FUN_0040a840();
+        close_menu();
     }
     if (ui_mode == 10) {
         FUN_00407980();

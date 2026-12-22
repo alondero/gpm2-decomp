@@ -6,7 +6,7 @@
 
 extern int window_handle;
 int FUN_004f5e30(int handle);
-int FUN_004f60b0(int window, int x, int y, int width, int height, unsigned char flags);
+int paint_window(int window, int x, int y, int width, int height, unsigned char flags);
 int push_window(int window);
 int pop_window(void);
 
@@ -23,7 +23,7 @@ void FUN_004f6020(int handle)
         if (push_window(0) == -1) {
             iVar1 = 0;
         }
-        FUN_004f60b0(window_2, rect.left, rect.top, rect.right - rect.left,
+        paint_window(window_2, rect.left, rect.top, rect.right - rect.left,
             rect.bottom - rect.top, 2);
         if (iVar1 != 0) {
             pop_window();

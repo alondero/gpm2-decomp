@@ -32,15 +32,11 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void spares_contract_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int control_value;
-        int control_value_2;
-        int text;
-        int title;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int control_value_4;
+    int this_text;
+    int this_control_value;
+    int title_a;
 
     switch (active_control) {
     case 0:
@@ -51,10 +47,10 @@ void spares_contract_page_action(void)
     case 1:
         if (teams[player_team].parts_supplier == 5) {
             LoadStringA(app_instance, 0x2221, (int)title_buffer, 0xff);
-            _f.title = (int)title_buffer;
+            title_a = (int)title_buffer;
             LoadStringA(app_instance, 0x22e3, (int)text_buffer, 0xff);
-            _f.text = (int)text_buffer;
-            show_message(main_window, _f.text, _f.title, 0);
+            this_text = (int)text_buffer;
+            show_message(main_window, this_text, title_a, 0);
         }
         else {
             if (page_context == 0xa) {
@@ -67,12 +63,12 @@ void spares_contract_page_action(void)
         return;
     default:
         if (ui_mode == 0xa) {
-            _f.control_value_2 = panel_controls[panel_control].value;
+            control_value_4 = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value_2 = page_controls[active_control].value;
+            control_value_4 = page_controls[active_control].value;
         }
-        if (_f.control_value_2 > 0x64) {
+        if (control_value_4 > 0x64) {
             icon_bar_action();
         }
         else {
@@ -81,15 +77,15 @@ void spares_contract_page_action(void)
         }
         return;
         if (active_control >= 7 && active_control <= 0xb) {
-            _f.local_4 = active_control - 7;
+            local_8 = active_control - 7;
             if (FUN_004731c0(active_control, 0) != 0) {
                 toggle_control(active_control, 0);
                 teams[page_choice_1].parts_renewal = 0xa;
             }
             else {
-                if (FUN_004efe60(page_choice_1, _f.local_4) != 0) {
+                if (FUN_004efe60(page_choice_1, local_8) != 0) {
                     FUN_00473050(7, 0xb, active_control, 0);
-                    teams[page_choice_1].parts_supplier = (char)_f.local_4;
+                    teams[page_choice_1].parts_supplier = (char)local_8;
                     teams[page_choice_1].parts_renewal = teams[page_choice_1].parts_supplier;
                 }
                 else {
@@ -100,15 +96,15 @@ void spares_contract_page_action(void)
             return;
         }
         if (ui_mode == 0xa) {
-            _f.control_value = panel_controls[panel_control].value;
+            this_control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            this_control_value = page_controls[active_control].value;
         }
-        if (_f.control_value < 0x64) {
-            _f.local_4 = active_control - 2;
-            if (FUN_004efe60(page_choice_1, _f.local_4) != 0) {
-                teams[page_choice_1].parts_supplier = (char)_f.local_4;
+        if (this_control_value < 0x64) {
+            local_8 = active_control - 2;
+            if (FUN_004efe60(page_choice_1, local_8) != 0) {
+                teams[page_choice_1].parts_supplier = (char)local_8;
                 set_controls_on(7, 0xb, 0, 0);
                 if (teams[page_choice_1].parts_renewal < 6) {
                     teams[page_choice_1].parts_renewal = teams[page_choice_1].parts_supplier;

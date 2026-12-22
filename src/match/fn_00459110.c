@@ -12,7 +12,7 @@ extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern int DAT_006f7378;
+extern int large_buttons;
 extern unsigned char DAT_0071505c;
 extern char DAT_00717958[];
 extern char DAT_0071e6f8[];
@@ -23,7 +23,7 @@ extern int draw_page_background();
 extern int FUN_00454370();
 extern int FUN_00459650();
 extern int draw_chassis_weight();
-extern int FUN_004654a0();
+extern int draw_page_title();
 extern int draw_bar();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -99,7 +99,7 @@ void draw_driver_aids_page(void)
     _f.text_3 = 0;
     _f.local_43 = 0;
     draw_page_background(0xa);
-    FUN_004654a0();
+    draw_page_title();
     text_colour = 0xe0;
     draw_chassis_weight(page_choice_1, page_choice_2, 0xf, 0x31, 0);
     _f.control = 5;
@@ -159,7 +159,7 @@ void draw_driver_aids_page(void)
                     _f.picture = 2;
                 }
             }
-            draw_picture(_f.picture, page_controls[_f.control].left + 0x46, page_controls[_f.control].top + 0x2d, 0x10, 0x10, DAT_006f7378 + 0x9060);
+            draw_picture(_f.picture, page_controls[_f.control].left + 0x46, page_controls[_f.control].top + 0x2d, 0x10, 0x10, large_buttons + 0x9060);
             _f.control++;
         }
     }

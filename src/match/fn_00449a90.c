@@ -13,7 +13,7 @@ extern unsigned int DAT_006e5724;
 extern unsigned int DAT_006e5728;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
-int FUN_00411410(int x, int width);
+int draw_split(int x, int width);
 int FUN_00446ac0(int x, int y, int param_3, int param_4, int param_5, int param_6, int redraw);
 
 void draw_difficulty_panel(void)
@@ -23,7 +23,7 @@ void draw_difficulty_panel(void)
     int i;
 
     i = 0;
-    FUN_00411410(0x16, 0xd8, 0);
+    draw_split(0x16, 0xd8, 0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b0f, &text_buffer, 0xff);
     the_text = (int)&text_buffer;

@@ -27,39 +27,37 @@ int buy_parts_page_action(void);
 
 void show_buy_parts_page(void)
 {
-    struct {
-        char *second;
-        char *first;
-        int dead14;
-        int row;
-        int y;
-        int dead8;
-        int flag;
-    } s;
+    int this_flag;
+    char *first_8;
+    int g;
+    int this_row;
+    int the_dead14;
+    int the_dead8;
+    char *the_second;
 
-    s.dead8 = 0;
-    s.dead14 = 0;
-    s.y = 0x8f;
-    s.flag = 0;
+    the_dead8 = 0;
+    the_dead14 = 0;
+    g = 0x8f;
+    this_flag = 0;
     load_file_block(s_resulcar_edy_007199f0, graphics_buffer, 0xf00,
         teams[player_team].livery);
     page_choice_1 = 0;
     open_page(draw_buy_parts_page, buy_parts_page_action, no_key_action);
     add_control(1, &DAT_00719a00, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     if (engines[(unsigned int)teams[player_team].engine].price == 0) {
-        s.flag = 1;
+        this_flag = 1;
     }
-    for (s.row = 0; s.row < 3; s.row = s.row + 1) {
+    for (this_row = 0; this_row < 3; this_row = this_row + 1) {
         LoadStringA(app_instance, 0x26e9, &text_buffer, 0xff);
-        s.first = &text_buffer;
-        add_control(s.row, s.first, 0x10e, s.y, 3, 0, 0, 0, 0);
+        first_8 = &text_buffer;
+        add_control(this_row, first_8, 0x10e, g, 3, 0, 0, 0, 0);
         LoadStringA(app_instance, 0x26e8, &text_buffer, 0xff);
-        s.second = &text_buffer;
-        add_control(s.row, s.second, 0x10e, s.y + 0x20, 3, 0, 0, 0, 0);
-        if (s.flag != 0) {
+        the_second = &text_buffer;
+        add_control(this_row, the_second, 0x10e, g + 0x20, 3, 0, 0, 0, 0);
+        if (this_flag != 0) {
             disable_control(control_count - 1);
         }
-        s.y = s.y + 0x48;
+        g = g + 0x48;
     }
     if (page_context != 10) {
         add_icon_bar();

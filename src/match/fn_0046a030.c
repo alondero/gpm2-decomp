@@ -6,7 +6,7 @@
 extern int page_choice_2;
 extern int page_choice_3;
 extern short player_team;
-extern char DAT_00715080;
+extern char page_background;
 extern int panel_control;
 int close_panel(int flags);
 int refresh_panel();
@@ -27,7 +27,7 @@ void swap_car_panel_action(void)
             *(struct chassis *)(local_94) = chassis[player_team][page_choice_2];
             chassis[player_team][page_choice_2] = chassis[player_team][page_choice_3];
             chassis[player_team][page_choice_3] = *(struct chassis *)(local_94);
-            DAT_00715080 = 0xff;
+            page_background = 0xff;
             show_page_busy(0);
         }
         break;

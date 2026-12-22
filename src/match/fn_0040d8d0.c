@@ -5,11 +5,7 @@ extern int toupper();
 
 int FUN_0040d8d0(char letter, char param_2)
 {
-#pragma pack(push, 1)
-    struct {
-        int result;
-    } _f;
-#pragma pack(pop)
+    int the_result;
 
     if (param_2 == 4) {
         switch (toupper(letter)) {
@@ -23,7 +19,7 @@ int FUN_0040d8d0(char letter, char param_2)
         case 0x58:
         case 0x91:
         case 0x99:
-            _f.result = 0x10;
+            the_result = 0x10;
             break;
         case 0x42:
         case 0x44:
@@ -32,34 +28,34 @@ int FUN_0040d8d0(char letter, char param_2)
         case 0x8e:
         case 0x8f:
         case 0xa5:
-            _f.result = 0xf;
+            the_result = 0xf;
             break;
         case 0x45:
         case 0x50:
-            _f.result = 0xe;
+            the_result = 0xe;
             break;
         case 0x46:
         case 0x4c:
         case 0x80:
         case 0x9a:
-            _f.result = 0xd;
+            the_result = 0xd;
             break;
         case 0x31:
         case 0x90:
         case 0xe1:
-            _f.result = 0xc;
+            the_result = 0xc;
             break;
         case 0x27:
         case 0x49:
-            _f.result = 5;
+            the_result = 5;
             break;
         case 0x20:
-            _f.result = 8;
+            the_result = 8;
             break;
         default:
-            _f.result = 0x11;
+            the_result = 0x11;
             break;
         }
     }
-    return _f.result;
+    return the_result;
 }

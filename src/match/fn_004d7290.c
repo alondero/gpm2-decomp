@@ -6,7 +6,7 @@
 
 extern char mail_count;
 extern short player_team;
-extern char DAT_00705cf0;
+extern char letter_font;
 extern char DAT_0071a840;
 extern char DAT_0071a844;
 extern char s_handfont_edy_0071a830[];
@@ -27,7 +27,7 @@ void show_mail_list_page(void)
     int i;
 
     i = 1;
-    load_file(s_handfont_edy_0071a830, &DAT_00705cf0, 0xe000);
+    load_file(s_handfont_edy_0071a830, &letter_font, 0xe000);
     FUN_004d77a0();
     open_page(draw_mail_list_page, mail_list_page_action, ignore_key);
     add_control(0, &DAT_0071a840, 0x23a, 0x167, 0, 0x402e, 0, 7, 0);

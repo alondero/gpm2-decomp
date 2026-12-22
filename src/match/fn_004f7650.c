@@ -18,21 +18,19 @@ int send_race_action(unsigned int param_1, unsigned int car, unsigned int action
 
 void FUN_004f7650(void)
 {
-    struct {
-        unsigned int text;
-        unsigned int place;
-        unsigned int local_10;
-        unsigned int local_c;
-        unsigned int local_8;
-    } s;
+    unsigned int local_8;
+    unsigned int local_2;
+    unsigned int text_4;
+    unsigned int local_1;
+    unsigned int the_place;
 
-    s.place = 0x80000000;
-    s.local_10 = 0x80000000;
-    s.local_c = 0x13a;
-    s.local_8 = 0xe2;
+    the_place = 0x80000000;
+    local_2 = 0x80000000;
+    local_1 = 0x13a;
+    local_8 = 0xe2;
     LoadStringA(app_instance, 0x25f2, &text_buffer, 0xff);
-    s.text = (unsigned int)&text_buffer;
-    if (open_window(6, &s.place, s.text, 0x24, FUN_004f7710, no_key_action, 0) != 0) {
+    text_4 = (unsigned int)&text_buffer;
+    if (open_window(6, &the_place, text_4, 0x24, FUN_004f7710, no_key_action, 0) != 0) {
         send_race_action(0, 0, 0xc, 2, network_player);
         load_page_picture(s_racepan_pcx_0071b388, 0, 0, 0x280, 0x1cc, 0x14);
         save_screen();

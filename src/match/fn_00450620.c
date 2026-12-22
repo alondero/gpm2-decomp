@@ -4,7 +4,7 @@
 extern int main_window;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_00450620()
+void stop_page_key_timers()
 {
     KillTimer(main_window, 0xa);
     KillTimer(main_window, 0xb);

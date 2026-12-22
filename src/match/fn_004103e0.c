@@ -31,14 +31,12 @@ int strcat();
 
 int FUN_004103e0(void)
 {
-    struct {
-        char *title4;
-        char *title3;
-        char *title2;
-        char *title1;
-        int result;
-        char text[500];
-    } s;
+    int result_4;
+    char this_text[500];
+    char *this_title3;
+    char *this_title4;
+    char *this_title2;
+    char *this_title1;
 
     if (DAT_00715410 != 0) {
         return 2;
@@ -47,22 +45,22 @@ int FUN_004103e0(void)
     hide_windows();
     FUN_004f8bf0();
     LoadStringA(app_instance, 0x128e, &text_buffer, 0xff);
-    s.title1 = &text_buffer;
-    sprintf(s.text, &DAT_00715be8, s.title1);
+    this_title1 = &text_buffer;
+    sprintf(this_text, &DAT_00715be8, this_title1);
     if (unsaved_changes != 0) {
-        strcat(s.text, &DAT_00715bec);
+        strcat(this_text, &DAT_00715bec);
         LoadStringA(app_instance, 0x3b81, &text_buffer, 0xff);
-        s.title2 = &text_buffer;
-        strcat(s.text, s.title2);
+        this_title2 = &text_buffer;
+        strcat(this_text, this_title2);
     }
-    strcat(s.text, &DAT_00715bf0);
+    strcat(this_text, &DAT_00715bf0);
     LoadStringA(app_instance, 0x251c, &text_buffer, 0xff);
-    s.title3 = &text_buffer;
-    strcat(s.text, s.title3);
+    this_title3 = &text_buffer;
+    strcat(this_text, this_title3);
     LoadStringA(app_instance, 0x12ef, &title_buffer, 0xff);
-    s.title4 = &title_buffer;
-    s.result = show_message(main_window, s.text, s.title4, 0x31);
-    if (s.result == 2) {
+    this_title4 = &title_buffer;
+    result_4 = show_message(main_window, this_text, this_title4, 0x31);
+    if (result_4 == 2) {
         FUN_004f8c20();
         show_windows();
     }
@@ -73,5 +71,5 @@ int FUN_004103e0(void)
         start_race_clock();
     }
     DAT_00715410 = 0;
-    return s.result;
+    return result_4;
 }

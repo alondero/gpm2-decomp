@@ -9,18 +9,16 @@ int FUN_00514530();
 
 void FUN_00520720()
 {
-    struct {
-        int car;
-        int unused;
-    } s;
+    int unused;
+    int the_car;
 
-    s.car = 0;
-    s.unused = 0;
-    for (; s.car < 0x27; s.car++) {
+    the_car = 0;
+    unused = 0;
+    for (; the_car < 0x27; the_car++) {
         if (((unsigned char *)&DAT_0069eb3b[
-            cars[s.car].team * 926])[0] == 0 &&
-            DAT_00638ba8[s.car * 0x606 + 0x514] < 8) {
-            DAT_00638ba8[s.car * 0x606 + 0x7e] = FUN_00514530(s.car);
+            cars[the_car].team * 926])[0] == 0 &&
+            DAT_00638ba8[the_car * 0x606 + 0x514] < 8) {
+            DAT_00638ba8[the_car * 0x606 + 0x7e] = FUN_00514530(the_car);
         }
     }
 }

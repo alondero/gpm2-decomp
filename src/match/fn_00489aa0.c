@@ -3,17 +3,19 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "transport.h"
 #include "car.h"
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_0;
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern short focus_car;
-extern unsigned char DAT_006515a0;
-extern unsigned char DAT_006515fa;
+extern unsigned char pit_is_busy;
 extern unsigned char session_type;
-extern unsigned short DAT_0067d82c;
+extern unsigned short cars_on_track;
 int draw_race_buttons(unsigned int param_1, int redraw);
 int update_race_panel(unsigned int mask, unsigned int now);
 int team_car(int seat, int team);
@@ -22,63 +24,61 @@ int send_race_action(unsigned int param_1, unsigned int car, unsigned int action
 
 void FUN_00489aa0(unsigned int seat, int team)
 {
-    struct {
-        int result;
-        int dead14;
-        int dead10;
-        int saved;
-        int dead8;
-        int dead4;
-    } frame;
+    int this_result;
+    int dead14_2;
+    int dead10_2;
+    int the_saved;
+    int the_dead8;
+    int the_dead4;
 
-    frame.dead4 = 0;
-    frame.dead14 = 0;
-    frame.dead8 = 0;
-    frame.dead10 = 0;
-    frame.saved = (int)focus_car;
+    the_dead4 = 0;
+    dead14_2 = 0;
+    the_dead8 = 0;
+    dead10_2 = 0;
+    the_saved = (int)focus_car;
     focus_car = 0xffff;
-    frame.result = team_car(seat, team);
-    focus_car = frame.saved;
-    if (frame.result == -1) {
+    this_result = team_car(seat, team);
+    focus_car = the_saved;
+    if (this_result == -1) {
         seat = 2;
         focus_car = 0xffff;
-        frame.result = team_car(seat, team);
-        focus_car = frame.saved;
-        if (frame.result == -1) return;
+        this_result = team_car(seat, team);
+        focus_car = the_saved;
+        if (this_result == -1) return;
     }
-    FUN_0051f4e0(frame.result, (int)cars[frame.result].team);
-    DAT_0067d82c++;
+    FUN_0051f4e0(this_result, (int)cars[this_result].team);
+    cars_on_track++;
 
-    (&DAT_006515a0)[cars[frame.result].team] = 0;
-    cars[frame.result].hidden = 0;
-    cars[frame.result].field_506 = 0;
-    cars[frame.result].pit_request = 0;
+    (&pit_is_busy)[cars[this_result].team] = 0;
+    cars[this_result].hidden = 0;
+    cars[this_result].field_506 = 0;
+    cars[this_result].pit_request = 0;
     if ((network_mode != 0) && (network_player != 0)) {
-        send_race_action(0, frame.result, 5, (int)cars[frame.result].pit_request, 0);
+        send_race_action(0, this_result, 5, (int)cars[this_result].pit_request, 0);
     }
-    cars[frame.result].flags =
-        cars[frame.result].flags & 0xffffffef;
-    cars[frame.result].state = 0x85;
-    (&DAT_006515fa)[team * 0x62]++;
+    cars[this_result].flags =
+        cars[this_result].flags & 0xffffffef;
+    cars[this_result].state = 0x85;
+    team_transport[team].cars_sent_out++;
 
-    if (teams[cars[frame.result].team].control == 0) {
-        cars[frame.result].fuel_laps = 5;
+    if (teams[cars[this_result].team].control == 0) {
+        cars[this_result].fuel_laps = 5;
         if (session_type == 1) {
-            cars[frame.result].fuel_laps = 0x14;
+            cars[this_result].fuel_laps = 0x14;
         }
         goto session_flags;
     }
 session_flags:
     ;
     if ((network_mode != 0) && (network_player != team)) goto skip_session;
-    if (focus_car == frame.result) {
+    if (focus_car == this_result) {
         update_race_panel(0xffff, 1);
         draw_race_buttons(0, 1);
     }
 skip_session:
     ;
     if ((network_mode != 0) && (network_player == 0)) {
-        send_race_action(1, frame.result, 0x70, (int)cars[frame.result].state,
-            cars[frame.result].status);
+        send_race_action(1, this_result, 0x70, (int)cars[this_result].state,
+            cars[this_result].status);
     }
 }

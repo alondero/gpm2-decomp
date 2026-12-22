@@ -41,86 +41,84 @@ int strcpy();
 
 void draw_letter_page(void)
 {
-    struct frame {
-        char *slot2;
-        UINT oldid;
-        char *slot1;
-        int oldcount;
-        char *slot0;
-        int count;
-        int skill;
-        char *rowptr;
-        int saved;
-        int y;
-        int switchval;
-        UINT stringid;
-        char text [200];
-    } f;
+    char *slot2_3;
+    UINT oldid_m;
+    char *slot1_3;
+    int oldcount_2;
+    char *slot0_3;
+    int the_count;
+    int the_skill;
+    char *rowptr_2;
+    int this_saved;
+    int i;
+    int switchval_2;
+    UINT stringid_2;
+    char this_text[200];
 
-    f.y = 0x41;
-    f.saved = panel_x;
+    i = 0x41;
+    this_saved = panel_x;
     panel_x = 0x6e;
     panel_y = 0x19;
     text_colour = 0xb;
     load_backdrop(s_peracc_pcx_00715ef0, 0x34);
     LoadStringA(app_instance, 0x1979, &text_buffer, 0xff);
-    f.slot0 = &text_buffer;
-    strcpy(f.text, f.slot0);
+    slot0_3 = &text_buffer;
+    strcpy(this_text, slot0_3);
     trim_name((&manager_names)[teams[player_team].manager],
-        strchr(f.text, 0));
-    strcat(f.text, &DAT_00715efc);
+        strchr(this_text, 0));
+    strcat(this_text, &DAT_00715efc);
     text_colour = 0xb;
-    draw_text(f.text, panel_x + 0x1e, 0x32, 0);
-    f.skill = (unsigned char)(&DAT_0069eee4)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
-    f.rowptr = &DAT_0069eb30 + (staff_kind - 4) * 0x34 + player_team * 0xe78 + 0x3c6;
-    f.switchval = (unsigned char)(&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
+    draw_text(this_text, panel_x + 0x1e, 0x32, 0);
+    the_skill = (unsigned char)(&DAT_0069eee4)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
+    rowptr_2 = &DAT_0069eb30 + (staff_kind - 4) * 0x34 + player_team * 0xe78 + 0x3c6;
+    switchval_2 = (unsigned char)(&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
     if (page_context == 10) {
         FUN_004cd6a0((int)player_team, (int)staff_kind,
-            FUN_004415c0((int)staff_kind, (int)player_team), f.skill);
+            FUN_004415c0((int)staff_kind, (int)player_team), the_skill);
     }
-    switch(f.switchval) {
+    switch(switchval_2) {
     case 0:
     case 1:
-        f.count = 5;
-        f.stringid = 0x36f;
+        the_count = 5;
+        stringid_2 = 0x36f;
         break;
     case 2:
     case 3:
-        f.count = 4;
-        f.stringid = 0x368;
+        the_count = 4;
+        stringid_2 = 0x368;
         break;
     case 4:
     case 5:
-        f.count = 2;
-        f.stringid = 0x360;
+        the_count = 2;
+        stringid_2 = 0x360;
         break;
     case 6:
     case 7:
-        f.count = 3;
-        f.stringid = 0x35a;
+        the_count = 3;
+        stringid_2 = 0x35a;
         break;
     case 8:
     case 9:
-        f.count = 4;
-        f.stringid = 0x353;
+        the_count = 4;
+        stringid_2 = 0x353;
         break;
     }
     text_colour = 0xb;
-    while ((f.oldcount = f.count--) > 0) {
-        f.oldid = f.stringid++;
-        LoadStringA(app_instance, f.oldid, &text_buffer, 0xff);
-        f.slot1 = &text_buffer;
-        sprintf(f.text, f.slot1,
+    while ((oldcount_2 = the_count--) > 0) {
+        oldid_m = stringid_2++;
+        LoadStringA(app_instance, oldid_m, &text_buffer, 0xff);
+        slot1_3 = &text_buffer;
+        sprintf(this_text, slot1_3,
             &team_names + (unsigned int)teams[player_team].name * 0x14);
-        f.y = f.y + 0x10;
-        draw_text(f.text, panel_x + 0x1e, f.y, 0);
+        i = i + 0x10;
+        draw_text(this_text, panel_x + 0x1e, i, 0);
     }
-    f.y = f.y + 0x10;
-    f.y = f.y + 0x10;
+    i = i + 0x10;
+    i = i + 0x10;
     LoadStringA(app_instance, 0x197a, &text_buffer, 0xff);
-    f.slot2 = &text_buffer;
-    draw_text(f.slot2, panel_x + 0x1e, f.y, 0);
-    f.y = f.y + 0x10;
-    draw_coloured_panel_text(f.rowptr, 0x50, f.y, 0xb);
-    panel_x = f.saved;
+    slot2_3 = &text_buffer;
+    draw_text(slot2_3, panel_x + 0x1e, i, 0);
+    i = i + 0x10;
+    draw_coloured_panel_text(rowptr_2, 0x50, i, 0xb);
+    panel_x = this_saved;
 }

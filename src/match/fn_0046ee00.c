@@ -7,14 +7,14 @@
 
 extern int unused_0;
 extern unsigned char DAT_0069f978;
-int FUN_0046efc0(int team, int seat);
+int send_setup_known(int team, int seat);
 
-void FUN_0046ee00(int team, int seat)
+void clear_car_report(int team, int seat)
 {
     int i;
 
     for (i = 0; i < 6; i = i + 1) {
-        teams[team].field_e48[i][seat] = 0;
+        teams[team].setup_is_known[i][seat] = 0;
     }
-    FUN_0046efc0(team, seat);
+    send_setup_known(team, seat);
 }

@@ -37,24 +37,22 @@ int sprintf();
 
 void FUN_00424d80(int letter_number, unsigned int amount, unsigned int param_3)
 {
-    struct {
-        char *slot9;
-        char *slot8;
-        char *slot7;
-        char *slot6;
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        unsigned char *name;
-        char roll;
-        int x;
-        char text [200];
-    } fr;
+    char *this_slot9;
+    char *this_slot8;
+    char *slot7_2;
+    char *slot6_2;
+    char *slot5_2;
+    char *slot4_2;
+    char *slot3_2;
+    char *slot2_2;
+    char *slot1_2;
+    char *slot0_2;
+    unsigned char *name_2;
+    char roll_3;
+    int i;
+    char the_text[200];
 
-    fr.roll = (char)((rand() << 2) / 0x7fff);
+    roll_3 = (char)((rand() << 2) / 0x7fff);
     if (letter_number == -1 || letter_number == 0x47) {
         return;
     }
@@ -62,90 +60,90 @@ void FUN_00424d80(int letter_number, unsigned int amount, unsigned int param_3)
         return;
     }
     text_colour = 100;
-    fr.x = draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14, 0x1e
+    i = draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14, 0x1e
         , DAT_006b742c + 0xf, 0);
     LoadStringA(app_instance, 0x197b, &text_buffer, 0xff);
-    fr.slot0 = &text_buffer;
-    sprintf(fr.text, fr.slot0, prefixed_money_text(&DAT_00715f00, amount), param_3);
+    slot0_2 = &text_buffer;
+    sprintf(the_text, slot0_2, prefixed_money_text(&DAT_00715f00, amount), param_3);
     DAT_006b742c = DAT_006b742c + 0xf;
-    draw_text(fr.text, fr.x + 10, DAT_006b742c, 0);
+    draw_text(the_text, i + 10, DAT_006b742c, 0);
     text_colour = 0xb;
     switch(staff_kind) {
     case 4:
-        fr.name = &designer_names + (char)designers[page_choice_1].id * 0x14;
+        name_2 = &designer_names + (char)designers[page_choice_1].id * 0x14;
         break;
     case 5:
-        fr.name = &engineer_names + (char)engineers[page_choice_1].id * 0x14;
+        name_2 = &engineer_names + (char)engineers[page_choice_1].id * 0x14;
         break;
     case 6:
-        fr.name = &mechanic_names + (char)mechanics[page_choice_1].id * 0x14;
+        name_2 = &mechanic_names + (char)mechanics[page_choice_1].id * 0x14;
         break;
     case 7:
-        fr.name = &commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14;
+        name_2 = &commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14;
         break;
     }
-    fr.name = (unsigned char *)last_name((int)fr.name);
-    fr.x = draw_text(fr.name, 0x1e, DAT_006b742c + 0xf, 0);
+    name_2 = (unsigned char *)last_name((int)name_2);
+    i = draw_text(name_2, 0x1e, DAT_006b742c + 0xf, 0);
     switch(letter_number) {
     case 0xe:
         DAT_006b742c = DAT_006b742c + 0xf;
         LoadStringA(app_instance, 0x2cc, &text_buffer, 0xff);
-        fr.slot1 = &text_buffer;
-        draw_text(fr.slot1, fr.x + 10, DAT_006b742c, 0);
+        slot1_2 = &text_buffer;
+        draw_text(slot1_2, i + 10, DAT_006b742c, 0);
         break;
     default:
         DAT_006b742c = DAT_006b742c + 0xf;
-        LoadStringA(app_instance, (int)fr.roll + (letter_number * 1 - 1) * 4 + 0x2ef, &text_buffer, 0xff);
-        fr.slot2 = &text_buffer;
-        draw_text(fr.slot2, fr.x + 10, DAT_006b742c, 0);
+        LoadStringA(app_instance, (int)roll_3 + (letter_number * 1 - 1) * 4 + 0x2ef, &text_buffer, 0xff);
+        slot2_2 = &text_buffer;
+        draw_text(slot2_2, i + 10, DAT_006b742c, 0);
         break;
     }
     switch(letter_number) {
     case 4:
         DAT_006b742c = DAT_006b742c + 0xf;
         LoadStringA(app_instance, 0x197c, &text_buffer, 0xff);
-        fr.slot3 = &text_buffer;
-        draw_text(fr.slot3, fr.x + 10, DAT_006b742c, 0);
+        slot3_2 = &text_buffer;
+        draw_text(slot3_2, i + 10, DAT_006b742c, 0);
         break;
     case 6:
-        switch(fr.roll) {
+        switch(roll_3) {
         case 0:
         case 1:
             DAT_006b742c = DAT_006b742c + 0xf;
             LoadStringA(app_instance, 0x197d, &text_buffer, 0xff);
-            fr.slot4 = &text_buffer;
-            draw_text(fr.slot4, fr.x + 10, DAT_006b742c, 0);
+            slot4_2 = &text_buffer;
+            draw_text(slot4_2, i + 10, DAT_006b742c, 0);
             break;
         case 2:
             DAT_006b742c = DAT_006b742c + 0xf;
             LoadStringA(app_instance, 0x197e, &text_buffer, 0xff);
-            fr.slot5 = &text_buffer;
-            draw_text(fr.slot5, fr.x + 10, DAT_006b742c, 0);
+            slot5_2 = &text_buffer;
+            draw_text(slot5_2, i + 10, DAT_006b742c, 0);
             break;
         default:
             DAT_006b742c = DAT_006b742c + 0xf;
             LoadStringA(app_instance, 0x197f, &text_buffer, 0xff);
-            fr.slot6 = &text_buffer;
-            draw_text(fr.slot6, fr.x + 10, DAT_006b742c, 0);
+            slot6_2 = &text_buffer;
+            draw_text(slot6_2, i + 10, DAT_006b742c, 0);
             break;
         }
         break;
     default:
         DAT_006b742c = DAT_006b742c + 0xf;
         LoadStringA(app_instance, 0x1980, &text_buffer, 0xff);
-        fr.slot7 = &text_buffer;
-        draw_text(fr.slot7, fr.x + 10, DAT_006b742c, 0);
+        slot7_2 = &text_buffer;
+        draw_text(slot7_2, i + 10, DAT_006b742c, 0);
         break;
     }
     if (page_choice_2 == 1) {
         DAT_006b742c = DAT_006b742c + 0xf;
         LoadStringA(app_instance, 0x1981, &text_buffer, 0xff);
-        fr.slot8 = &text_buffer;
-        draw_text(fr.slot8, fr.x + 10, DAT_006b742c, 0);
+        this_slot8 = &text_buffer;
+        draw_text(this_slot8, i + 10, DAT_006b742c, 0);
         DAT_006b742c = DAT_006b742c + 0xf;
         LoadStringA(app_instance, 0x1982, &text_buffer, 0xff);
-        fr.slot9 = &text_buffer;
-        draw_text(fr.slot9, fr.x + 10, DAT_006b742c, 0);
+        this_slot9 = &text_buffer;
+        draw_text(this_slot9, i + 10, DAT_006b742c, 0);
         shade_control(control_count - 1, 0);
         restore_control_area(control_count - 1, 1);
         control_count = DAT_006ba6e4 - 5;

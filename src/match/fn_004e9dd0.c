@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern int DAT_006b7430;
+extern int sponsor_order;
 
 int FUN_004e9dd0(void)
 {
@@ -19,7 +19,7 @@ int FUN_004e9dd0(void)
                 (drivers[driver_2].team != 14)) &&
                 (teams[(unsigned int)drivers[driver_2].team].control != 2)) ||
                 (drivers[driver_2].season_points > 0)))) {
-                (&DAT_006b7430)[result] = (unsigned int)(unsigned short)position_6 << 0x10 | driver_2 & 0xffff;
+                (&sponsor_order)[result] = (unsigned int)(unsigned short)position_6 << 0x10 | driver_2 & 0xffff;
                 result = result + 1;
             }
         }

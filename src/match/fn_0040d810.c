@@ -8,21 +8,16 @@ extern int text_width();
 
 void draw_aligned_text(int text, int x, int y, char colour, int width, int flags)
 {
-#pragma pack(push, 1)
-    struct {
-        char local_c;
-        char pad_1[3];
-        int x;
-        int old_colour;
-    } _f;
-#pragma pack(pop)
+    int the_old_colour;
+    int i;
+    char local_c;
 
-    _f.old_colour = text_colour;
-    _f.x = x;
+    the_old_colour = text_colour;
+    i = x;
     if (width == 0) {
         width = 0x280;
     }
-    _f.local_c = 4;
+    local_c = 4;
     text_colour = colour;
     if ((flags & 2) != 0) {
         draw_text(text, x - text_width(text, 9), y, 9);

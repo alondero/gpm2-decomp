@@ -15,7 +15,7 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char DAT_0071a88c;
-extern unsigned char *PTR_s_Alonso_Oil_0071e380;
+extern unsigned char *sponsor_names;
 extern unsigned char *manager_names;
 extern unsigned char *PTR_s_Roger_Entwhistle_0071e588;
 int draw_text(unsigned char *text, int x, int y, int font);
@@ -26,49 +26,47 @@ int sprintf();
 
 void FUN_004da0b0(int team)
 {
-    struct {
-        int format;
-        int text_2;
-        int format_2;
-        int text_3;
-        int format_3;
-        unsigned char temp[32];
-        int row;
-        char text[252];
-    } f;
+    char text_9[252];
+    int text_2;
+    int this_format;
+    int this_text;
+    int format_2;
+    int format;
+    int row_2;
+    unsigned char this_temp[32];
 
-    f.row = 0x7c;
+    row_2 = 0x7c;
     LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
-    f.format_3 = (int)&text_buffer;
-    sprintf(f.text, f.format_3, trim_name((&manager_names)[teams[team].manager], f.temp));
-    draw_text(f.text, 0x78, f.row, 0);
-    f.row = f.row + 0x10;
+    format = (int)&text_buffer;
+    sprintf(text_9, format, trim_name((&manager_names)[teams[team].manager], this_temp));
+    draw_text(text_9, 0x78, row_2, 0);
+    row_2 = row_2 + 0x10;
     LoadStringA(app_instance, 0xbea, &text_buffer, 0xff);
-    f.text_3 = (int)&text_buffer;
-    draw_text(f.text_3, 0x78, 100, 0);
+    this_text = (int)&text_buffer;
+    draw_text(this_text, 0x78, 100, 0);
     LoadStringA(app_instance, 0xbeb, &text_buffer, 0xff);
-    f.format_2 = (int)&text_buffer;
-    sprintf(f.text, f.format_2,
-        (&PTR_s_Alonso_Oil_0071e380)
+    this_format = (int)&text_buffer;
+    sprintf(text_9, this_format,
+        (&sponsor_names)
         [mail[team][page_choice_3].values[0]]);
-    draw_text(f.text, 0x78, 0x57, 0);
-    f.row = f.row + 0x10;
+    draw_text(text_9, 0x78, 0x57, 0);
+    row_2 = row_2 + 0x10;
     LoadStringA(app_instance, 0xbec, &text_buffer, 0xff);
-    f.text_2 = (int)&text_buffer;
-    draw_text(f.text_2, 0x78, f.row, 0);
+    text_2 = (int)&text_buffer;
+    draw_text(text_2, 0x78, row_2, 0);
     LoadStringA(app_instance, 0xbed, &text_buffer, 0xff);
-    f.format = (int)&text_buffer;
-    sprintf(f.text, f.format,
+    format_2 = (int)&text_buffer;
+    sprintf(text_9, format_2,
         prefixed_money_text(&DAT_0071a88c,
         mail[team][page_choice_3].values[2]),
         (unsigned int)*(unsigned short *)(&DAT_005beb9e + page_choice_3 * 0x2a + team * 0xb7c));
-    f.row = f.row + 0x10;
-    draw_text(f.text, 0x78, f.row, 0);
-    f.row = f.row + 0x10;
+    row_2 = row_2 + 0x10;
+    draw_text(text_9, 0x78, row_2, 0);
+    row_2 = row_2 + 0x10;
     draw_coloured_panel_text((&PTR_s_Roger_Entwhistle_0071e588)
-        [mail[team][page_choice_3].values[0]], 0x122, f.row + 0x20, 0xb);
+        [mail[team][page_choice_3].values[0]], 0x122, row_2 + 0x20, 0xb);
     text_colour = 0xb;
     draw_text((&PTR_s_Roger_Entwhistle_0071e588)
         [mail[team][page_choice_3].values[0]], 0x122,
-        f.row + 0x32, 0);
+        row_2 + 0x32, 0);
 }

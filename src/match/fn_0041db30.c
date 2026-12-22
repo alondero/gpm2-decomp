@@ -14,31 +14,29 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 
 void FUN_0041db30(int param_1)
 {
-    struct {
-        int loop;
-        int value;
-        int colourbase;
-    } frame;
+    int colourbase_4;
+    int value_2;
+    int this_loop;
 
-    for (frame.loop = 0; frame.loop < 5; frame.loop = frame.loop + 1) {
+    for (this_loop = 0; this_loop < 5; this_loop = this_loop + 1) {
         switch ((int)(char)staff_kind) {
         case 4:
-            frame.value = (int)*(short *)(&DAT_006b3d4c + (4 - frame.loop) * 2 + page_subject * 0x4c);
+            value_2 = (int)*(short *)(&DAT_006b3d4c + (4 - this_loop) * 2 + page_subject * 0x4c);
             break;
         case 5:
-            frame.value = (int)*(short *)(&DAT_006ac4fc + (4 - frame.loop) * 2 + page_subject * 0x4c);
+            value_2 = (int)*(short *)(&DAT_006ac4fc + (4 - this_loop) * 2 + page_subject * 0x4c);
             break;
         case 6:
-            frame.value = (int)*(short *)(&DAT_006ad16c + (4 - frame.loop) * 2 + page_subject * 0x4c);
+            value_2 = (int)*(short *)(&DAT_006ad16c + (4 - this_loop) * 2 + page_subject * 0x4c);
             break;
         case 7:
-            frame.value = (int)*(short *)(&DAT_0069d25e + (4 - frame.loop) * 2 + page_subject * 0x4e);
+            value_2 = (int)*(short *)(&DAT_0069d25e + (4 - this_loop) * 2 + page_subject * 0x4e);
             break;
         }
-        frame.colourbase = (4 - frame.loop) * 6;
-        FUN_004253d0(0x82, frame.loop * 0x14 + 0x112, 0x2d, 0xd, frame.value, frame.colourbase + 3, 0);
+        colourbase_4 = (4 - this_loop) * 6;
+        FUN_004253d0(0x82, this_loop * 0x14 + 0x112, 0x2d, 0xd, value_2, colourbase_4 + 3, 0);
         text_colour = 0xb;
-        draw_number(frame.value, 0x96, frame.loop * 0x14 + 0x112, 0);
+        draw_number(value_2, 0x96, this_loop * 0x14 + 0x112, 0);
     }
     if ((param_1 & 2) != 0) {
         refresh_area(0x82, 0x112, 0xaf, 0x188);

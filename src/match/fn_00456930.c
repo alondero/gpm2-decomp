@@ -18,19 +18,17 @@ int sprintf();
 
 void draw_pick_internal_part_panel(void)
 {
-    struct {
-        int text;
-        int i;
-        char text_2[100];
-    } s;
+    int the_text;
+    int i;
+    char text_2[100];
 
-    s.i = 0;
+    i = 0;
     frame_controls(3, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x1a10, &text_buffer, 0xff);
-    s.text = (int)&text_buffer;
-    sprintf(s.text_2, s.text, (&component_names)[page_choice_3]);
-    draw_panel_text(s.text_2, 0x14, 0x1e, 0, 0xdc);
-    for (; s.i < 0x10; s.i = s.i + 1) {
-        FUN_00456520(s.i, 0);
+    the_text = (int)&text_buffer;
+    sprintf(text_2, the_text, (&component_names)[page_choice_3]);
+    draw_panel_text(text_2, 0x14, 0x1e, 0, 0xdc);
+    for (; i < 0x10; i = i + 1) {
+        FUN_00456520(i, 0);
     }
 }

@@ -8,12 +8,12 @@
 #undef calloc
 #undef strcpy
 
-extern unsigned char DAT_0054e6c0;
+extern unsigned char link_choice;
 extern int DAT_0054e6c4;
 extern unsigned char DAT_0055d430;
 extern int link_window;
-extern int DAT_0057b2c4;
-extern int DAT_0057b2ca;
+extern int link_instance;
+extern int link_app;
 extern int DAT_0057b2ce;
 extern int network_players;
 extern int network_mode;
@@ -41,7 +41,7 @@ int FUN_005048f0(unsigned int param_1, unsigned int handle, unsigned int param_3
     network_players = 0;
     network_mode = 0;
     link_window = handle;
-    DAT_0057b2c4 = param_1;
+    link_instance = param_1;
     DAT_0057b2f6 = 0;
     DAT_0057b2f2 = 0;
     DAT_0057b2fa = 0;
@@ -51,7 +51,7 @@ int FUN_005048f0(unsigned int param_1, unsigned int handle, unsigned int param_3
         return 0;
     }
     else {
-        DAT_0057b2ca = puVar1;
+        link_app = puVar1;
     }
     *puVar1 = 0;
     *(unsigned int *)((int)puVar1 + 0x7d6) = 0;
@@ -89,8 +89,8 @@ int FUN_005048f0(unsigned int param_1, unsigned int handle, unsigned int param_3
     _DAT_0054e6d0 = 0x4e;
     _DAT_0054e6d4 = 8;
     _DAT_0054e6d8 = 1;
-    strcpy(&(&DAT_0054e6c0)[0x20], &DAT_0071ba00);
-    FUN_00503d30(&DAT_0054e6c0);
+    strcpy(&(&link_choice)[0x20], &DAT_0071ba00);
+    FUN_00503d30(&link_choice);
     for (n = 0; n < 5; n = n + 1) {
         *(unsigned int *)(&DAT_0055d430 + n * 0x32) = 0;
     }

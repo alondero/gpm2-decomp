@@ -13,36 +13,34 @@ int FUN_005351e0();
 
 int FUN_00534e70(int handle, char *param_2, int param_3, int param_4)
 {
-    struct {
-        char *error1;
-        char *error2;
-        int zero;
-        char buf[0x70];
-    } f;
+    int zero_3;
+    char buf_2[0x70];
+    char *the_error2;
+    char *this_error1;
 
-    f.zero = 0;
-    lstrcpyA(f.buf, param_2);
-    *(int *)(f.buf + 0x41) = param_3;
-    *(int *)(f.buf + 0x45) = param_4;
-    *(int *)(f.buf + 0x49) = (int)DAT_0071c8f8;
-    *(int *)(f.buf + 0x4d) = 0;
-    *(int *)(f.buf + 0x51) = 0x17;
-    *(int *)(f.buf + 0x55) = (int)DAT_0071c8fc;
-    *(int *)(f.buf + 0x59) = 0;
-    *(int *)(f.buf + 0x5d) = 0x17;
-    *(int *)(f.buf + 0x61) = (int)DAT_0071c900;
-    *(int *)(f.buf + 0x65) = 0;
-    *(int *)(f.buf + 0x69) = 0;
-    if (f.zero != 0) {
+    zero_3 = 0;
+    lstrcpyA(buf_2, param_2);
+    *(int *)(buf_2 + 0x41) = param_3;
+    *(int *)(buf_2 + 0x45) = param_4;
+    *(int *)(buf_2 + 0x49) = (int)DAT_0071c8f8;
+    *(int *)(buf_2 + 0x4d) = 0;
+    *(int *)(buf_2 + 0x51) = 0x17;
+    *(int *)(buf_2 + 0x55) = (int)DAT_0071c8fc;
+    *(int *)(buf_2 + 0x59) = 0;
+    *(int *)(buf_2 + 0x5d) = 0x17;
+    *(int *)(buf_2 + 0x61) = (int)DAT_0071c900;
+    *(int *)(buf_2 + 0x65) = 0;
+    *(int *)(buf_2 + 0x69) = 0;
+    if (zero_3 != 0) {
         LoadStringA(app_instance, 0x3e8b, text_buffer, 0xff);
-        f.error2 = text_buffer;
-        FUN_00534f80(handle, f.error2, f.zero);
+        the_error2 = text_buffer;
+        FUN_00534f80(handle, the_error2, zero_3);
         return 0;
     }
     if (FUN_005351e0() == 0) {
         LoadStringA(app_instance, 0x3e8c, text_buffer, 0xff);
-        f.error1 = text_buffer;
-        MessageBoxA(handle, f.error1, "Grand Prix Manager 2", 0);
+        this_error1 = text_buffer;
+        MessageBoxA(handle, this_error1, "Grand Prix Manager 2", 0);
         return 0;
     }
     return 1;

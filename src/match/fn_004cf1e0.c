@@ -17,38 +17,36 @@ int show_career_options_page(void);
 int FUN_00444910(void);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int FUN_004a3d60(void);
-int FUN_004ab610(void);
+int count_human_teams(void);
 int finish_career(void);
 int find_ended_team(void);
-unsigned int FUN_00504cf0(void);
+unsigned int leave_network_game(void);
 
 void FUN_004cf1e0(void)
 {
-    struct {
-        char *second_string;
-        char *first_string;
-        int index;
-    } local;
+    int the_index;
+    char *the_second_string;
+    char *this_first_string;
 
     if (network_mode != 0) {
-        for (local.index = 0; local.index < 4; local.index = local.index + 1) {
-            teams[local.index].control = 0;
+        for (the_index = 0; the_index < 4; the_index = the_index + 1) {
+            teams[the_index].control = 0;
         }
         page_choice_3 = 0;
-        FUN_00504cf0();
+        leave_network_game();
     }
     teams[page_choice_2].control = 0;
     if (page_choice_3 == 0x16) {
         LoadStringA(app_instance, 0x1b59, &title_buffer, 0xff);
-        local.first_string = (char *)&title_buffer;
+        this_first_string = (char *)&title_buffer;
         LoadStringA(app_instance, 7000, &text_buffer, 0xff);
-        local.second_string = (char *)&text_buffer;
-        if (show_message(main_window, local.second_string, local.first_string, 4) == 6) {
+        the_second_string = (char *)&text_buffer;
+        if (show_message(main_window, the_second_string, this_first_string, 4) == 6) {
             teams[page_choice_2].scenario = 0;
             teams[page_choice_2].control = 1;
         }
     }
-    if (FUN_004ab610() == 0) {
+    if (count_human_teams() == 0) {
         FUN_0042cc20();
         show_career_options_page();
     }

@@ -12,16 +12,14 @@ int FUN_00535870();
 
 void FUN_0050a3d0(void)
 {
-    struct frame {
-        char after[52];
-        char before[100];
-        int ptr17;
-        int i;
-        int ptr5;
-        int remaining;
-        int type;
-        int record;
-    } f;
+    int type_8;
+    char after_8[52];
+    int record_8;
+    char before_2[100];
+    int the_ptr5;
+    int the_remaining;
+    int the_ptr17;
+    int i;
 
     if (network_mode != 0) {
         if (network_mode == 2) {
@@ -31,34 +29,34 @@ void FUN_0050a3d0(void)
     }
     goto done;
 continuation:
-    sprintf(f.before, "$s B4 cull=%d", DAT_0057b294);
-    log_network_text(f.before);
-    f.remaining = DAT_0057b294 * 0x7f;
-    f.record = (int)DAT_0053ecd0;
-    for (f.i = 0; f.i < DAT_0057b294; f.i++) {
-        f.type = *(unsigned char *)(f.record + 4);
-        f.ptr5 = f.record + 5;
-        f.ptr17 = f.record + 0x17;
-        if (f.type == 2) {
-            if (FUN_00535870(*(int *)(f.ptr5 + 2)) == 0) {
-                if (*(int *)(f.ptr5 + 2) != 0x33 || *(int *)(f.ptr17 + 2) != 0x66) {
+    sprintf(before_2, "$s B4 cull=%d", DAT_0057b294);
+    log_network_text(before_2);
+    the_remaining = DAT_0057b294 * 0x7f;
+    record_8 = (int)DAT_0053ecd0;
+    for (i = 0; i < DAT_0057b294; i++) {
+        type_8 = *(unsigned char *)(record_8 + 4);
+        the_ptr5 = record_8 + 5;
+        the_ptr17 = record_8 + 0x17;
+        if (type_8 == 2) {
+            if (FUN_00535870(*(int *)(the_ptr5 + 2)) == 0) {
+                if (*(int *)(the_ptr5 + 2) != 0x33 || *(int *)(the_ptr17 + 2) != 0x66) {
                     goto delete;
                 }
             }
-            f.record += 0x7f;
+            record_8 += 0x7f;
             goto loopend;
         }
     delete:
-        memmove(f.record, f.record + 0x7f, f.remaining - 0x7f);
+        memmove(record_8, record_8 + 0x7f, the_remaining - 0x7f);
         DAT_0057b294--;
         if (DAT_0057b294 < 0) {
             DAT_0057b294 = 0;
         }
     loopend:
-        f.remaining -= 0x7f;
+        the_remaining -= 0x7f;
     }
-    sprintf(f.after, "$s after cull=%d", DAT_0057b294);
-    log_network_text(f.after);
+    sprintf(after_8, "$s after cull=%d", DAT_0057b294);
+    log_network_text(after_8);
 done:
     ;
 }

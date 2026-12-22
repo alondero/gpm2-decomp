@@ -5,9 +5,9 @@
 
 extern int network_player;
 extern int network_mode;
-extern char DAT_005b0af0[];
+extern char last_grand_prix[];
 extern char DAT_005c80fa;
-extern char DAT_0066d410[];
+extern char flag_picture[];
 extern int page_choice_1;
 extern int page_choice_2;
 extern char season_tracks[];
@@ -40,160 +40,156 @@ extern int strncmp();
 
 void draw_race_announcement_page(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int local_c0;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int text_6;
-        int text_7;
-        int text_8;
-        int text_9;
-        int text_10;
-        int text_11;
-        int text_12;
-        int text_13;
-        int text_14;
-        int text_15;
-        int text_16;
-        int text_17;
-        int text_18;
-        int text_19;
-        int i;
-        int y;
-        int x;
-        int x_2;
-        char text_20[100];
-    } _f;
-#pragma pack(pop)
+    int text_h;
+    int local_7;
+    int text_8;
+    int text_g;
+    int text_7;
+    int text_f;
+    int text_6;
+    int text_e;
+    int text_5;
+    int text_d;
+    int text_4;
+    int text_c;
+    int text_3;
+    int text_b;
+    int the_text;
+    int text_2;
+    int text_a;
+    int text_17;
+    int text;
+    int this_text;
+    int c;
+    int r;
+    int b;
+    int x_2;
+    char text_9[100];
 
-    _f.i = 0;
-    load_file_block((int)DAT_00718ab4, (int)DAT_0066d410, 0x800, current_track.country);
+    c = 0;
+    load_file_block((int)DAT_00718ab4, (int)flag_picture, 0x800, current_track.country);
     draw_page_background(0x31);
-    draw_picture(0, 0x140, 0x41, 0x40, 0x20, (int)DAT_0066d410);
+    draw_picture(0, 0x140, 0x41, 0x40, 0x20, (int)flag_picture);
     text_colour = 0xb;
     if (page_choice_1 == 0) {
         LoadStringA(app_instance, 0x1c0f, (int)text_buffer, 0xff);
-        _f.text_19 = (int)text_buffer;
-        draw_text(_f.text_19, 0x24, 0x3f, 4);
+        this_text = (int)text_buffer;
+        draw_text(this_text, 0x24, 0x3f, 4);
     }
     else {
         if (page_choice_1 == 1) {
             text_colour = 0xdc;
             LoadStringA(app_instance, 0x1c10, (int)text_buffer, 0xff);
-            _f.text_18 = (int)text_buffer;
-            draw_text(_f.text_18, 0x24, 0x3f, 4);
+            text = (int)text_buffer;
+            draw_text(text, 0x24, 0x3f, 4);
             LoadStringA(app_instance, 0x1c11, (int)text_buffer, 0xff);
-            _f.text_17 = (int)text_buffer;
-            draw_text(_f.text_17, 0x24, 0xcb, 6);
-            sprintf((int)_f.text_20, "cirkit%d.txt", *(short *)(season_tracks + race_index * 2));
+            text_17 = (int)text_buffer;
+            draw_text(text_17, 0x24, 0xcb, 6);
+            sprintf((int)text_9, "cirkit%d.txt", *(short *)(season_tracks + race_index * 2));
             DAT_005c80fa = 0;
-            FUN_004e0fa0((int)_f.text_20, 0x24, 0xe3, 0, 0xdc);
+            FUN_004e0fa0((int)text_9, 0x24, 0xe3, 0, 0xdc);
         }
         else {
             if (page_choice_1 == 2) {
                 text_colour = 0xdc;
                 LoadStringA(app_instance, 0x23aa, (int)text_buffer, 0xff);
-                _f.text_16 = (int)text_buffer;
-                draw_text(_f.text_16, 0x24, 0x3f, 6);
+                text_a = (int)text_buffer;
+                draw_text(text_a, 0x24, 0x3f, 6);
                 LoadStringA(app_instance, 0x1c11, (int)text_buffer, 0xff);
-                _f.text_15 = (int)text_buffer;
-                draw_text(_f.text_15, 0x24, 0xcb, 6);
-                sprintf((int)_f.text_20, (int)DAT_00718ad4, page_choice_2);
+                text_2 = (int)text_buffer;
+                draw_text(text_2, 0x24, 0xcb, 6);
+                sprintf((int)text_9, (int)DAT_00718ad4, page_choice_2);
                 DAT_005c80fa = 0;
-                FUN_004e0fa0((int)_f.text_20, 0x24, 0xe3, 0, 0xdc);
+                FUN_004e0fa0((int)text_9, 0x24, 0xe3, 0, 0xdc);
             }
         }
     }
     text_colour = 0xb;
-    _f.y = 0x56;
+    r = 0x56;
     LoadStringA(app_instance, 0x1c12, (int)text_buffer, 0xff);
-    _f.text_14 = (int)text_buffer;
-    FUN_004a4260(_f.text_14, (int)DAT_006ac440, 0xdc, 0xb, 0x24, _f.y, 0);
-    strcpy((int)DAT_005b0af0, (int)DAT_006ac440);
-    _f.y += 0x12;
+    the_text = (int)text_buffer;
+    FUN_004a4260(the_text, (int)DAT_006ac440, 0xdc, 0xb, 0x24, r, 0);
+    strcpy((int)last_grand_prix, (int)DAT_006ac440);
+    r += 0x12;
     LoadStringA(app_instance, 0x1c13, (int)text_buffer, 0xff);
-    _f.text_13 = (int)text_buffer;
-    FUN_004a4260(_f.text_13, *(int *)(country_names + current_track.country * 4), 0xdc, 0xb, 0x24, _f.y, 0);
-    _f.y += 0x12;
+    text_b = (int)text_buffer;
+    FUN_004a4260(text_b, *(int *)(country_names + current_track.country * 4), 0xdc, 0xb, 0x24, r, 0);
+    r += 0x12;
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    _f.text_12 = (int)text_buffer;
-    if (strncmp((int)(current_track.qualifying_record_driver), _f.text_12, 0xa) != 0 && current_track.qualifying_record_minutes != 0x270f) {
-        sprintf((int)_f.text_20, (int)DAT_00718ae4, current_track.qualifying_record_minutes, current_track.qualifying_record_seconds, current_track.qualifying_record_fraction);
+    text_3 = (int)text_buffer;
+    if (strncmp((int)(current_track.qualifying_record_driver), text_3, 0xa) != 0 && current_track.qualifying_record_minutes != 0x270f) {
+        sprintf((int)text_9, (int)DAT_00718ae4, current_track.qualifying_record_minutes, current_track.qualifying_record_seconds, current_track.qualifying_record_fraction);
     }
     else {
-        sprintf((int)_f.text_20, (int)DAT_00718af4);
+        sprintf((int)text_9, (int)DAT_00718af4);
     }
     LoadStringA(app_instance, 0x3b00, (int)text_buffer, 0xff);
-    _f.text_11 = (int)text_buffer;
-    _f.x = FUN_004a4260(_f.text_11, (int)_f.text_20, 0xdc, 0xb, 0x24, _f.y, 0) + 2;
+    text_c = (int)text_buffer;
+    b = FUN_004a4260(text_c, (int)text_9, 0xdc, 0xb, 0x24, r, 0) + 2;
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1c16, (int)text_buffer, 0xff);
-    _f.text_10 = (int)text_buffer;
-    _f.x_2 = draw_text(_f.text_10, _f.x, _f.y, 0);
+    text_4 = (int)text_buffer;
+    x_2 = draw_text(text_4, b, r, 0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    _f.text_9 = (int)text_buffer;
-    if (strncmp((int)(current_track.qualifying_record_driver), _f.text_9, 0xa) != 0) {
-        draw_text((int)(current_track.qualifying_record_driver), _f.x_2, _f.y, 0);
+    text_d = (int)text_buffer;
+    if (strncmp((int)(current_track.qualifying_record_driver), text_d, 0xa) != 0) {
+        draw_text((int)(current_track.qualifying_record_driver), x_2, r, 0);
     }
     else {
-        draw_text((int)DAT_00718afc, _f.x_2, _f.y, 0);
+        draw_text((int)DAT_00718afc, x_2, r, 0);
     }
-    _f.y += 0x12;
+    r += 0x12;
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    _f.text_8 = (int)text_buffer;
-    if (strncmp((int)(current_track.lap_record_driver), _f.text_8, 0xa) != 0 && current_track.qualifying_record_minutes != 0x270f) {
-        sprintf((int)_f.text_20, (int)DAT_00718b04, current_track.lap_record_minutes, current_track.lap_record_seconds, current_track.lap_record_fraction);
+    text_5 = (int)text_buffer;
+    if (strncmp((int)(current_track.lap_record_driver), text_5, 0xa) != 0 && current_track.qualifying_record_minutes != 0x270f) {
+        sprintf((int)text_9, (int)DAT_00718b04, current_track.lap_record_minutes, current_track.lap_record_seconds, current_track.lap_record_fraction);
     }
     else {
-        sprintf((int)_f.text_20, (int)DAT_00718b14);
+        sprintf((int)text_9, (int)DAT_00718b14);
     }
     LoadStringA(app_instance, 0x1c15, (int)text_buffer, 0xff);
-    _f.text_7 = (int)text_buffer;
-    _f.x = FUN_004a4260(_f.text_7, (int)_f.text_20, 0xdc, 0xb, 0x24, _f.y, 0);
+    text_e = (int)text_buffer;
+    b = FUN_004a4260(text_e, (int)text_9, 0xdc, 0xb, 0x24, r, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1c16, (int)text_buffer, 0xff);
-    _f.text_6 = (int)text_buffer;
-    _f.x_2 = draw_text(_f.text_6, _f.x, _f.y, 0);
+    text_6 = (int)text_buffer;
+    x_2 = draw_text(text_6, b, r, 0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
-    _f.text_5 = (int)text_buffer;
-    if (strncmp((int)(current_track.lap_record_driver), _f.text_5, 0xa) != 0) {
-        draw_text((int)(current_track.lap_record_driver), _f.x_2, _f.y, 0);
+    text_f = (int)text_buffer;
+    if (strncmp((int)(current_track.lap_record_driver), text_f, 0xa) != 0) {
+        draw_text((int)(current_track.lap_record_driver), x_2, r, 0);
     }
     else {
-        draw_text((int)DAT_00718b1c, _f.x_2, _f.y, 0);
+        draw_text((int)DAT_00718b1c, x_2, r, 0);
     }
-    _f.y += 0x12;
+    r += 0x12;
     LoadStringA(app_instance, 0x1c17, (int)text_buffer, 0xff);
-    _f.text_4 = (int)text_buffer;
-    FUN_004a4260(_f.text_4, (int)(current_track.last_winner), 0xdc, 0xb, 0x24, _f.y, 0);
-    _f.y += 0x12;
+    text_7 = (int)text_buffer;
+    FUN_004a4260(text_7, (int)(current_track.last_winner), 0xdc, 0xb, 0x24, r, 0);
+    r += 0x12;
     LoadStringA(app_instance, 0x1c18, (int)text_buffer, 0xff);
-    _f.text_3 = (int)text_buffer;
-    FUN_004a4260(_f.text_3, (int)(current_track.last_winning_team), 0xdc, 0xb, 0x24, _f.y, 0);
+    text_g = (int)text_buffer;
+    FUN_004a4260(text_g, (int)(current_track.last_winning_team), 0xdc, 0xb, 0x24, r, 0);
     if (network_mode != 0 && network_player != 0 && page_choice_1 == 0) {
         FUN_004a4af0(0);
     }
     else {
         if (page_choice_1 == 0) {
             LoadStringA(app_instance, 0x1c19, (int)text_buffer, 0xff);
-            _f.text_2 = (int)text_buffer;
-            draw_text(_f.text_2, 0x24, 0xcb, 6);
-            for (; _f.i < 5; _f.i++) {
-                if (_f.i >= 3) {
-                    _f.local_c0 = (_f.i - 3) * 0x30 + 0xdc;
+            text_8 = (int)text_buffer;
+            draw_text(text_8, 0x24, 0xcb, 6);
+            for (; c < 5; c++) {
+                if (c >= 3) {
+                    local_7 = (c - 3) * 0x30 + 0xdc;
                 }
                 else {
-                    _f.local_c0 = _f.i * 0x30 + 0xdc;
+                    local_7 = c * 0x30 + 0xdc;
                 }
-                LoadStringA(app_instance, _f.i + 0x262, (int)text_buffer, 0xff);
-                _f.text = (int)text_buffer;
-                draw_panel_text(_f.text, ((_f.i < 3) - 1 & 0xaf) + 0x23, _f.local_c0 + 8, 0, 0xdc);
+                LoadStringA(app_instance, c + 0x262, (int)text_buffer, 0xff);
+                text_h = (int)text_buffer;
+                draw_panel_text(text_h, ((c < 3) - 1 & 0xaf) + 0x23, local_7 + 8, 0, 0xdc);
             }
         }
     }

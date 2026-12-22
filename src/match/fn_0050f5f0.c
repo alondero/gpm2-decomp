@@ -1,10 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050f5f0.
 
+#include "course.h"
 #include "result.h"
 #include "track.h"
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -17,7 +24,6 @@ extern char DAT_0065125c[];
 extern char DAT_00651258[];
 extern short car_count;
 extern int DAT_0067dbd0;
-extern short DAT_006811a0;
 extern char DAT_0069cbb0[];
 extern int FUN_00522c70();
 extern int FUN_00522ca0();
@@ -44,8 +50,8 @@ void FUN_0050f5f0(int car)
     char local_98_a[152];
 
     count_8 = 0;
-    if (cars[car].track_position >> 1 <= DAT_006811a0) {
-        local_200_o = DAT_006811a0 - (cars[car].track_position >> 1);
+    if (cars[car].track_position >> 1 <= course.point_count) {
+        local_200_o = course.point_count - (cars[car].track_position >> 1);
     }
     else {
         local_200_o = 1;
@@ -58,7 +64,7 @@ void FUN_0050f5f0(int car)
         if (cars[car_e].status < 8) {
             local_1fc = race_times[car_e].fraction + ((race_times[car_e].hours * 0x3c + race_times[car_e].minutes) * 0x3c + race_times[car_e].seconds) * 0x3e8;
             local_1fc += cars[car_e].lap_fraction + (cars[car_e].lap_minutes * 0x3c + cars[car_e].lap_seconds) * 0x3e8;
-            local_1fc += (DAT_006811a0 - (cars[car_e].track_position >> 1)) * DAT_0067dbd0;
+            local_1fc += (course.point_count - (cars[car_e].track_position >> 1)) * DAT_0067dbd0;
             local_1fc += lap_j * local_a4_h;
             local_1fc += rand() * 0xa / 0x7fff;
             cars[car_e].lap = cars[car_e].lap + lap_j;

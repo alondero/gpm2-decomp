@@ -41,20 +41,15 @@ __declspec(dllimport) int __stdcall ReleaseCapture(void);
 
 void merchandise_page_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int title;
-        int local_1c;
-        int local_18;
-        int local_14;
-        int control_value;
-        char local_c;
-        char pad_1[3];
-        int amount;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    char local_15;
+    int local_1;
+    int text_4;
+    int this_control_value;
+    int local_8;
+    int title_9;
+    int local_2;
+    int local_3;
+    int this_amount;
 
     switch (active_control) {
     case 0:
@@ -71,70 +66,70 @@ void merchandise_page_action(void)
         return;
     default:
         if (ui_mode == 0xa) {
-            _f.control_value = panel_controls[panel_control].value;
+            this_control_value = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value = page_controls[active_control].value;
+            this_control_value = page_controls[active_control].value;
         }
-        if (_f.control_value >= 0x64) {
+        if (this_control_value >= 0x64) {
             icon_bar_action();
             return;
         }
         text_colour = 0xb;
         if (ui_mode == 0xa) {
             if (panel_event == 3) {
-                _f.local_14 = 1;
+                local_1 = 1;
             }
             else {
-                _f.local_14 = 0;
+                local_1 = 0;
             }
         }
         else {
             if (DAT_006973c0 == 3) {
-                _f.local_14 = 1;
+                local_1 = 1;
             }
             else {
-                _f.local_14 = 0;
+                local_1 = 0;
             }
         }
-        if (_f.local_14 != 0) {
+        if (local_1 != 0) {
         }
         else {
             if (ui_mode == 0xa) {
                 if (panel_event == 1) {
-                    _f.local_18 = 1;
+                    local_2 = 1;
                 }
                 else {
-                    _f.local_18 = 0;
+                    local_2 = 0;
                 }
             }
             else {
                 if (DAT_006973c0 == 1) {
-                    _f.local_18 = 1;
+                    local_2 = 1;
                 }
                 else {
-                    _f.local_18 = 0;
+                    local_2 = 0;
                 }
             }
-            if (_f.local_18 != 0) {
-                _f.local_4 = page_choice_3;
+            if (local_2 != 0) {
+                local_8 = page_choice_3;
                 if (ui_mode == 0xa) {
                     page_choice_3 = panel_controls[panel_control].value;
                 }
                 else {
                     page_choice_3 = page_controls[active_control].value;
                 }
-                FUN_0047ccf0(_f.local_4, 0, 1);
+                FUN_0047ccf0(local_8, 0, 1);
                 FUN_0047ccf0(page_choice_3, 1, 1);
             }
             else {
                 if (ui_mode == 0xa) {
-                    _f.local_1c = panel_flags & 1;
+                    local_3 = panel_flags & 1;
                 }
                 else {
-                    _f.local_1c = DAT_00690a00 & 1;
+                    local_3 = DAT_00690a00 & 1;
                 }
-                if (_f.local_1c != 0) {
+                if (local_3 != 0) {
                     DAT_00690a00 &= -2;
                     windows[0].page_flags = DAT_00690a00;
                     DAT_00690a00 &= -5;
@@ -143,15 +138,15 @@ void merchandise_page_action(void)
                     if (teams[player_team].goods_state[page_choice_3] != 0xff) {
                         FUN_0047d490(1);
                         LoadStringA(app_instance, 0x18c8, (int)title_buffer, 0xff);
-                        _f.title = (int)title_buffer;
+                        title_9 = (int)title_buffer;
                         LoadStringA(app_instance, 0x18c7, (int)text_buffer, 0xff);
-                        _f.text = (int)text_buffer;
-                        show_message(main_window, _f.text, _f.title, 0);
+                        text_4 = (int)text_buffer;
+                        show_message(main_window, text_4, title_9, 0);
                     }
                     else {
-                        _f.local_c = *(char *)(DAT_00718240 + page_choice_3);
-                        _f.amount = FUN_0047d350(player_team, page_choice_3, (unsigned char)_f.local_c);
-                        if (FUN_0047da40(player_team, page_choice_3, _f.amount, _f.local_c) != 0) {
+                        local_15 = *(char *)(DAT_00718240 + page_choice_3);
+                        this_amount = FUN_0047d350(player_team, page_choice_3, (unsigned char)local_15);
+                        if (FUN_0047da40(player_team, page_choice_3, this_amount, local_15) != 0) {
                             unsaved_changes = 1;
                             FUN_0047ccf0(page_choice_3, 1, 1);
                             FUN_0047c780();

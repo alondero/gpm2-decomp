@@ -22,7 +22,7 @@ extern short player_team;
 extern char text_colour;
 extern char title_buffer;
 extern int app_instance;
-extern char DAT_006f7390;
+extern char small_pictures;
 extern char part_count;
 extern short current_year;
 extern char DAT_0071a910;
@@ -152,10 +152,10 @@ void draw_rules_page(void)
                     part_index = newest_part((int)player_team, jjj);
                 }
                 if (*(char *)((int)&newest_legal_part + jjj) < part_index) {
-                    draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &DAT_006f7390);
+                    draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
                 }
                 else {
-                    draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &DAT_006f7390);
+                    draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
                 }
                 y_4 = y_4 + 0x10;
             }
@@ -191,12 +191,12 @@ void draw_rules_page(void)
         if (((chassis[player_team][0].weight < minimum_weight) ||
             (chassis[player_team][1].weight < minimum_weight)) ||
             (chassis[player_team][2].weight < minimum_weight)) {
-            draw_picture(2, x_2, 0x6d, 0x14, 0x14, &DAT_006f7390);
+            draw_picture(2, x_2, 0x6d, 0x14, 0x14, &small_pictures);
         }
         else {
-            draw_picture(3, x_2, 0x6d, 0x14, 0x14, &DAT_006f7390);
+            draw_picture(3, x_2, 0x6d, 0x14, 0x14, &small_pictures);
         }
-        draw_picture(3, x_2, 0x5d, 0x14, 0x14, &DAT_006f7390);
+        draw_picture(3, x_2, 0x5d, 0x14, 0x14, &small_pictures);
         y_4 = 0x7f;
         for (jjj = 0; jjj < 9; jjj = jjj + 1) {
             text_colour = 0xb;
@@ -221,10 +221,10 @@ void draw_rules_page(void)
             }
             if (((1 << jjj & (unsigned int)chassis[player_team][0].driver_aids)
                 != 0) && (mm != 0)) {
-                draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &DAT_006f7390);
+                draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
             }
             else {
-                draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &DAT_006f7390);
+                draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
             }
             y_4 = y_4 + 0x10;
         }
@@ -266,10 +266,10 @@ void draw_rules_page(void)
                     part_index = newest_part((int)player_team, jjj);
                 }
                 if (*(char *)((int)&newest_legal_part + jjj) < part_index) {
-                    draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &DAT_006f7390);
+                    draw_picture(2, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
                 }
                 else {
-                    draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &DAT_006f7390);
+                    draw_picture(3, x_2, y_4 - 2, 0x14, 0x14, &small_pictures);
                 }
                 y_4 = y_4 + 0x10;
             }

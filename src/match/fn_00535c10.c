@@ -6,11 +6,11 @@ extern int DAT_005498dc;
 extern int DAT_005498e4;
 extern int DAT_0054a890;
 extern int DAT_0054b950;
-extern int DAT_0054ba50;
+extern int teams_topic;
 extern int DAT_0054ba60;
 extern int DAT_0054cc10;
 extern int DAT_0054cc14;
-extern int DAT_0054cca4;
+extern int packet_topic;
 extern int DAT_0054cca8;
 extern int DAT_0054ce7c;
 extern int DAT_0054ce80;
@@ -31,12 +31,12 @@ int FUN_00535c10(int instance)
     if (DAT_0054a890 == 0) {
         return 0;
     }
-    DAT_0054ba50 = DdeCreateStringHandleA(instance, "AVAILABLE_TEAMS", 0);
-    if (DAT_0054ba50 == 0) {
+    teams_topic = DdeCreateStringHandleA(instance, "AVAILABLE_TEAMS", 0);
+    if (teams_topic == 0) {
         return 0;
     }
-    DAT_0054cca4 = DdeCreateStringHandleA(instance, (int)&DAT_0054ba60, 0);
-    if (DAT_0054cca4 == 0) {
+    packet_topic = DdeCreateStringHandleA(instance, (int)&DAT_0054ba60, 0);
+    if (packet_topic == 0) {
         return 0;
     }
     DAT_005498e4 = DdeCreateStringHandleA(instance, (int)&DAT_0054ce80, 0);

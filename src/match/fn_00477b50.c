@@ -28,7 +28,7 @@ void show_research_menu_page(void)
     int label;
 
     unsaved_changes = 1;
-    teams[player_team].field_0e0++;
+    teams[player_team].technology_enquiries++;
     DAT_00680396 = 0;
     control_pictures = common_button_pictures;
     open_page(draw_research_menu_page, research_menu_page_action, no_key_action);

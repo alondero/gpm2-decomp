@@ -12,19 +12,17 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, char *);
 
 void set_window_title(int mode)
 {
-    struct {
-        int text;
-        char buffer[200];
-    } s;
+    char the_buffer[200];
+    int the_text;
 
-    strcpy(s.buffer, "Grand Prix Manager 2");
+    strcpy(the_buffer, "Grand Prix Manager 2");
     switch (mode) {
     case 1:
-        strcat(s.buffer, (char *)&DAT_0071c7f0);
+        strcat(the_buffer, (char *)&DAT_0071c7f0);
         LoadStringA(app_instance, 0x3b24, text_buffer, 0xff);
-        s.text = (int)text_buffer;
-        strcat(s.buffer, s.text);
+        the_text = (int)text_buffer;
+        strcat(the_buffer, the_text);
         break;
     }
-    SetWindowTextA(main_window, s.buffer);
+    SetWindowTextA(main_window, the_buffer);
 }

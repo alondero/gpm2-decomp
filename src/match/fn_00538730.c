@@ -4,16 +4,16 @@
 extern int network_player;
 extern int network_players;
 extern int network_mode;
-void FUN_00538940();
+void close_direct_play_session();
 int FUN_00537f10();
 int FUN_005384a0();
 
-int FUN_00538730()
+int stop_link_play()
 {
     int pp;
     int mm;
 
-    FUN_00538940();
+    close_direct_play_session();
     pp = FUN_00537f10();
     network_mode = 0;
     network_players = 0;

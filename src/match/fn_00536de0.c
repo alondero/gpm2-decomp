@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00536de0.
 
-extern int DAT_005424ec;
-extern char DAT_0054ccb0[];
+#include "network.h"
+
+extern int connection_window;
 extern int DAT_0054ce78;
 extern int DAT_0071c8cc;
 extern int centre_window();
@@ -14,20 +15,16 @@ __declspec(dllimport) int __stdcall SendDlgItemMessageA(int, int, int, int, int)
 
 int __stdcall FUN_00536de0(int handle, int param_2, int param_3, int param_4)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int wparam;
-        int lparam;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_8;
+    int this_lparam;
+    int k;
+    int the_wparam;
 
     switch (param_2) {
     case 0x110:
-        centre_window(handle, DAT_005424ec);
-        for (_f.i = 1; (DAT_0071c8cc + 0) >= _f.i; _f.i++) {
-            _f.local_4 = SendDlgItemMessageA(handle, 0x3eb, 0x180, 0, (int)(DAT_0054ccb0 + _f.i * 0x46));
+        centre_window(handle, connection_window);
+        for (k = 1; DAT_0071c8cc >= k; k++) {
+            local_8 = SendDlgItemMessageA(handle, 0x3eb, 0x180, 0, (int)(link_machines[k].name));
         }
         return 1;
     case 0x111:
@@ -35,11 +32,11 @@ int __stdcall FUN_00536de0(int handle, int param_2, int param_3, int param_4)
         case 0x3ec:
             DAT_0054ce78 = SendDlgItemMessageA(handle, 0x3eb, 0x188, 0, 0);
             DAT_0054ce78++;
-            _f.wparam = SendDlgItemMessageA(handle, 0x3ee, 0xe, 0, 0) + 1;
-            if (allocate((int)&_f.lparam, _f.wparam) == 0) {
-                SendDlgItemMessageA(handle, 0x3ee, 0xd, _f.wparam, _f.lparam);
-                FUN_005354c0(DAT_0054ce78, _f.lparam, _f.wparam);
-                release((int)&_f.lparam);
+            the_wparam = SendDlgItemMessageA(handle, 0x3ee, 0xe, 0, 0) + 1;
+            if (allocate((int)&this_lparam, the_wparam) == 0) {
+                SendDlgItemMessageA(handle, 0x3ee, 0xd, the_wparam, this_lparam);
+                FUN_005354c0(DAT_0054ce78, this_lparam, the_wparam);
+                release((int)&this_lparam);
             }
             return 1;
         case 2:

@@ -13,15 +13,13 @@ int strlen();
 
 void FUN_004ada40(HFILE file, int param_2, int param_3)
 {
-    struct {
-        short len[2];
-        char text[52];
-    } frame;
+    char this_text[52];
+    short the_len[2];
 
     while (param_3-- > 0) {
-        frame.len[0] = (short)(strlen(*(char **)(param_2 + param_3 * 4)) + 1);
-        _lread(file, frame.len, 2);
-        _lread(file, frame.text, (int)frame.len[0]);
-        strcpy(*(char **)(param_2 + param_3 * 4), frame.text);
+        the_len[0] = (short)(strlen(*(char **)(param_2 + param_3 * 4)) + 1);
+        _lread(file, the_len, 2);
+        _lread(file, this_text, (int)the_len[0]);
+        strcpy(*(char **)(param_2 + param_3 * 4), this_text);
     }
 }

@@ -10,19 +10,17 @@ int strcpy();
 
 void add_t_sound(int number_2, char append)
 {
-    struct {
-        char text[20];
-        char number[12];
-    } local_20;
+    char the_number[12];
+    char the_text[20];
 
-    strcpy(local_20.text, &DAT_00719528);
-    _itoa(number_2, local_20.number, 10);
-    strcat(local_20.text, local_20.number);
-    strcat(local_20.text, s__wav__0071952c);
+    strcpy(the_text, &DAT_00719528);
+    _itoa(number_2, the_number, 10);
+    strcat(the_text, the_number);
+    strcat(the_text, s__wav__0071952c);
     if (append == 0) {
-        strcpy(&commentary_text, local_20.text);
+        strcpy(&commentary_text, the_text);
     }
     else {
-        strcat(&commentary_text, local_20.text);
+        strcat(&commentary_text, the_text);
     }
 }

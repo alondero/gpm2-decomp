@@ -26,32 +26,28 @@ extern int sprintf();
 
 void show_driver_nationality_panel(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int format;
-        int i;
-        int local_6c;
-        int x;
-        char title[100];
-    } _f;
-#pragma pack(pop)
+    char the_title[100];
+    int x;
+    int i;
+    int local_1;
+    int format_2;
 
-    _f.i = 0;
+    i = 0;
     load_file((int)DAT_00717130, graphics_buffer, 0xc000);
     LoadStringA(app_instance, 0x11b2, (int)text_buffer, 0xff);
-    _f.format = (int)text_buffer;
-    sprintf((int)_f.title, _f.format, driver_name(page_choice_2));
+    format_2 = (int)text_buffer;
+    sprintf((int)the_title, format_2, driver_name(page_choice_2));
     DAT_0069cba8 = drivers[page_choice_2].country;
     DAT_0069c9a0 = DAT_0069cba8;
-    open_panel((int)_f.title, 0x1a8, 0x180, 8, (int)draw_driver_nationality_panel, (int)driver_nationality_panel_action);
+    open_panel((int)the_title, 0x1a8, 0x180, 8, (int)draw_driver_nationality_panel, (int)driver_nationality_panel_action);
     panel_flags |= 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
     add_customise_buttons(2);
-    for (_f.i = 0; _f.i < 0x18; _f.i++) {
-        _f.x = _f.i % 4 * 0x66 + 0xf;
-        _f.local_6c = _f.i / 4 * 0x39 + 0x23;
-        add_panel_hotspot(0, _f.x, _f.local_6c - 3, 0x41, 0x37);
+    for (i = 0; i < 0x18; i++) {
+        x = i % 4 * 0x66 + 0xf;
+        local_1 = i / 4 * 0x39 + 0x23;
+        add_panel_hotspot(0, x, local_1 - 3, 0x41, 0x37);
     }
     show_panel(0);
 }

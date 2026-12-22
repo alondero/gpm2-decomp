@@ -18,30 +18,26 @@ extern int strcpy();
 
 void show_advice_panel(int advice)
 {
-#pragma pack(push, 1)
-    struct {
-        int title;
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int text_6;
-        int text_7;
-        int text_8;
-        int text_9;
-        int height;
-        int local_68;
-        int local_64;
-        char text_10[92];
-        int width;
-    } _f;
-#pragma pack(pop)
+    int local_9;
+    int this_text;
+    int text_4;
+    int text_3;
+    int text_5;
+    int title_l;
+    int height_2;
+    int text_2;
+    int text_6;
+    int local_8;
+    int text_7;
+    char text_10[92];
+    int width_9;
+    int the_text;
+    int text;
 
-    _f.height = 0xe4;
-    _f.width = 0x1a0;
-    _f.local_64 = 0x32;
-    _f.local_68 = 0x32;
+    height_2 = 0xe4;
+    width_9 = 0x1a0;
+    local_8 = 0x32;
+    local_9 = 0x32;
     switch (advice) {
         break;
     default:
@@ -59,86 +55,86 @@ void show_advice_panel(int advice)
     switch (advice) {
     case 0x24:
         LoadStringA(app_instance, 0x22b6, (int)text_buffer, 0xff);
-        _f.text_9 = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text_9);
+        this_text = (int)text_buffer;
+        strcpy((int)text_10, this_text);
         break;
     case 0x1b:
         LoadStringA(app_instance, 0x2358, (int)text_buffer, 0xff);
-        _f.text_8 = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text_8);
+        text = (int)text_buffer;
+        strcpy((int)text_10, text);
         break;
     case 0x1a:
     case 0x23:
     case 0x27:
         LoadStringA(app_instance, 0x22b7, (int)text_buffer, 0xff);
-        _f.text_7 = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text_7);
+        the_text = (int)text_buffer;
+        strcpy((int)text_10, the_text);
         break;
     case 0x25:
-        _f.width -= 0x40;
-        _f.height -= 0x20;
+        width_9 -= 0x40;
+        height_2 -= 0x20;
     case 0x15:
     case 0x22:
         LoadStringA(app_instance, 0x22b8, (int)text_buffer, 0xff);
-        _f.text_6 = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text_6);
+        text_2 = (int)text_buffer;
+        strcpy((int)text_10, text_2);
         break;
     case 0x1c:
     case 0x20:
         LoadStringA(app_instance, 0x7d4, (int)text_buffer, 0xff);
-        _f.text_5 = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text_5);
+        text_3 = (int)text_buffer;
+        strcpy((int)text_10, text_3);
         break;
     case 0x1d:
     case 0x28:
     case 0x29:
         LoadStringA(app_instance, 0x22b9, (int)text_buffer, 0xff);
-        _f.text_4 = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text_4);
+        text_4 = (int)text_buffer;
+        strcpy((int)text_10, text_4);
         break;
     case 0x17:
     case 0x18:
     case 0x21:
         LoadStringA(app_instance, 0x7d5, (int)text_buffer, 0xff);
-        _f.text_3 = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text_3);
+        text_5 = (int)text_buffer;
+        strcpy((int)text_10, text_5);
         break;
     case 0x14:
         LoadStringA(app_instance, 0x7d6, (int)text_buffer, 0xff);
-        _f.text_2 = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text_2);
+        text_6 = (int)text_buffer;
+        strcpy((int)text_10, text_6);
         break;
     default:
         LoadStringA(app_instance, 0x7d7, (int)text_buffer, 0xff);
-        _f.text = (int)text_buffer;
-        strcpy((int)_f.text_10, _f.text);
+        text_7 = (int)text_buffer;
+        strcpy((int)text_10, text_7);
         break;
     }
     switch (advice) {
     case 0x15:
-        _f.local_64 = 0x17;
-        _f.local_68 = 0x30;
+        local_8 = 0x17;
+        local_9 = 0x30;
         break;
     case 0x21:
-        _f.local_64 = 0x16;
-        _f.local_68 = 0x33;
+        local_8 = 0x16;
+        local_9 = 0x33;
         break;
     case 0x1b:
-        _f.local_64 = 0x17;
-        _f.local_68 = 0x30;
+        local_8 = 0x17;
+        local_9 = 0x30;
         break;
     case 0x24:
-        _f.local_64 = 0xf;
-        _f.local_68 = 0x30;
+        local_8 = 0xf;
+        local_9 = 0x30;
         break;
     case 0x1d:
-        _f.local_64 = 0x16;
-        _f.local_68 = 0x2b;
+        local_8 = 0x16;
+        local_9 = 0x2b;
         break;
     }
     LoadStringA(app_instance, 0x3b01, (int)text_buffer, 0xff);
-    _f.title = (int)text_buffer;
-    open_panel(_f.title, _f.width, _f.height, 0, (int)draw_advice_panel, (int)advice_panel_action);
+    title_l = (int)text_buffer;
+    open_panel(title_l, width_9, height_2, 0, (int)draw_advice_panel, (int)advice_panel_action);
     panel_y = 0x3c;
     DAT_005c80fa = (char)advice;
     add_panel_buttons(1);

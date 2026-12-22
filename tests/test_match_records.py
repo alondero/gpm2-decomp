@@ -149,3 +149,26 @@ def test_reading_the_project_headers_is_quick():
     started = time.perf_counter()
     match_records.Headers()
     assert time.perf_counter() - started < 0.2
+
+
+def test_a_name_that_became_a_table_gives_up_its_plain_declaration(headers):
+    """names.tsv may name an address long before a header describes the table there."""
+    text = "extern char squads[];\nextern char other[];\nvoid f(int i)\n{\n    x = *(int *)(squads + i * 0x24 + 2);\n    g(\"squads\");\n}\n"
+    released = match_records.release_tables(headers, text)
+    assert released == text.replace("char squads[]", "char DAT_00600000[]").replace("(squads +", "(DAT_00600000 +")
+    (start, end, versions), = match_records.groups(headers, released)
+    assert versions[0] == "squads[i].cash"
+
+
+def test_a_file_that_uses_the_header_keeps_the_table_name(headers):
+    text = '#include "squad.h"\nvoid f(int i)\n{\n    x = squads[i].cash;\n}\n'
+    assert match_records.release_tables(headers, text) == text
+
+
+def test_no_table_reaches_over_another_named_global():
+    """The bytes prove offsets, not lengths, so a table with a row too many shows only against its neighbours."""
+    tables = match_records.Headers().tables
+    named = {va: name for name, va in match.ledger_names().items()}
+    blocks = {name: (va, va + kind.size) for name, (va, kind) in tables.items() if kind.kind != "pointer"}
+    inside = [(name, named[va]) for name, (start, end) in blocks.items() for va in named if start < va < end]
+    assert inside == []

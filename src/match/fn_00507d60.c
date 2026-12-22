@@ -16,7 +16,7 @@ extern int DAT_0071b974;
 int FUN_00507650();
 int close_notice();
 int FUN_0050a690();
-int FUN_0050ab10();
+int hold_input();
 int FUN_0050ab80();
 int set_cursor();
 int strcpy();
@@ -41,7 +41,7 @@ int open_notice(int text, int param_2, int param_3)
     DAT_0055d5c8 = 0;
     DAT_0055d5d0 = 0;
     if (FUN_0050ab80() == 0) {
-        FUN_0050ab10();
+        hold_input();
         DAT_0055d5d0 = 1;
     }
     set_cursor(0x7f02);

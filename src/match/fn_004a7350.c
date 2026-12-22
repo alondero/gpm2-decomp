@@ -1,69 +1,67 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a7350.
 
+#include "transport.h"
 #include "staff.h"
 
-extern unsigned char DAT_006515b0;
 extern unsigned char DAT_006515d6[];
 extern unsigned int page_choice_1;
 int find_designer(int team);
 int find_engineer(int team);
 int find_mechanic(int team);
 
-void FUN_004a7350(void)
+void share_out_staff(void)
 {
-    struct {
-        int remaining;
-        int current;
-        int outer;
-        int result;
-        int values[6];
-        int inner;
-    } frame;
+    int this_inner;
+    int the_outer;
+    int the_result;
+    int the_values[6];
+    int remaining_9;
+    int the_current;
 
-    frame.inner = 0;
-    frame.outer = 0;
-    frame.values[0] = 1;
-    frame.values[1] = 0;
-    frame.values[2] = 0;
-    frame.values[3] = 0;
-    frame.values[4] = 0;
-    frame.values[5] = 0;
-    for (; frame.outer < 3; frame.outer = frame.outer + 1) {
-        switch (frame.outer) {
+    this_inner = 0;
+    the_outer = 0;
+    the_values[0] = 1;
+    the_values[1] = 0;
+    the_values[2] = 0;
+    the_values[3] = 0;
+    the_values[4] = 0;
+    the_values[5] = 0;
+    for (; the_outer < 3; the_outer = the_outer + 1) {
+        switch (the_outer) {
         case 0:
-            frame.result = find_designer(page_choice_1);
-            frame.values[1] = (int)designers[frame.result].assistants[4];
-            frame.values[2] = (int)designers[frame.result].assistants[3];
-            frame.values[3] = (int)designers[frame.result].assistants[2];
-            frame.values[4] = (int)designers[frame.result].assistants[1];
-            frame.values[5] = (int)designers[frame.result].assistants[0];
+            the_result = find_designer(page_choice_1);
+            the_values[1] = (int)designers[the_result].assistants[4];
+            the_values[2] = (int)designers[the_result].assistants[3];
+            the_values[3] = (int)designers[the_result].assistants[2];
+            the_values[4] = (int)designers[the_result].assistants[1];
+            the_values[5] = (int)designers[the_result].assistants[0];
             break;
         case 1:
-            frame.result = find_engineer(page_choice_1);
-            frame.values[1] = (int)engineers[frame.result].assistants[4];
-            frame.values[2] = (int)engineers[frame.result].assistants[3];
-            frame.values[3] = (int)engineers[frame.result].assistants[2];
-            frame.values[4] = (int)engineers[frame.result].assistants[1];
-            frame.values[5] = (int)engineers[frame.result].assistants[0];
+            the_result = find_engineer(page_choice_1);
+            the_values[1] = (int)engineers[the_result].assistants[4];
+            the_values[2] = (int)engineers[the_result].assistants[3];
+            the_values[3] = (int)engineers[the_result].assistants[2];
+            the_values[4] = (int)engineers[the_result].assistants[1];
+            the_values[5] = (int)engineers[the_result].assistants[0];
             break;
         case 2:
-            frame.result = find_mechanic(page_choice_1);
-            frame.values[1] = (int)mechanics[frame.result].assistants[4];
-            frame.values[2] = (int)mechanics[frame.result].assistants[3];
-            frame.values[3] = (int)mechanics[frame.result].assistants[2];
-            frame.values[4] = (int)mechanics[frame.result].assistants[1];
-            frame.values[5] = (int)mechanics[frame.result].assistants[0];
+            the_result = find_mechanic(page_choice_1);
+            the_values[1] = (int)mechanics[the_result].assistants[4];
+            the_values[2] = (int)mechanics[the_result].assistants[3];
+            the_values[3] = (int)mechanics[the_result].assistants[2];
+            the_values[4] = (int)mechanics[the_result].assistants[1];
+            the_values[5] = (int)mechanics[the_result].assistants[0];
             break;
         }
-        frame.remaining = (int)*(short *)(&DAT_006515b0 + page_choice_1 * 0x62 + frame.outer * 2);
-        for (frame.inner = 0; frame.inner < 6; frame.inner = frame.inner + 1) {
-            frame.current = frame.values[frame.inner];
-            if (frame.current > frame.remaining) {
-                frame.current = frame.remaining;
+        remaining_9 = (int)team_transport[page_choice_1].taken[the_outer];
+        for (this_inner = 0; this_inner < 6; this_inner = this_inner + 1) {
+            the_current = the_values[this_inner];
+            if (the_current > remaining_9) {
+                the_current = remaining_9;
             }
-            frame.remaining = frame.remaining - -(-frame.current);
-            *(short *)(DAT_006515d6 + (page_choice_1 * 0x62 + sizeof(char) - 1) + (frame.inner * 2 + sizeof(char) - 1) + frame.outer * 0xc) = (short)frame.current;
+            remaining_9 = remaining_9 - -(-the_current);
+            *(short *)(DAT_006515d6 + (page_choice_1 * 0x62 + sizeof(char) - 1) + (this_inner * 2 + sizeof(char) - 1) + the_outer * 0xc) = (short)the_current;
         }
     }
 }

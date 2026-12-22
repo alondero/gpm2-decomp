@@ -1,36 +1,34 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d64d0.
 
+#include "popup.h"
+
 extern unsigned int network_player;
-extern unsigned int DAT_005c9490;
-extern unsigned char DAT_005c94a0;
-extern unsigned char DAT_005c94a4;
+extern unsigned int tag_player_it;
 extern unsigned char DAT_00719a20;
 extern char *saved_screen;
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-int FUN_004d6b20(int param_1);
+int tag_player_touches(int player);
 
-void FUN_004d64d0(int param_1, int param_2)
+void FUN_004d64d0(int player, int param_2)
 {
-    struct {
-        int tile;
-        int picture;
-    } f;
+    int the_picture;
+    int the_tile;
 
-    f.picture = param_1;
-    f.tile = (unsigned char)((char *)saved_screen)[*(int *)(&DAT_005c94a4 + param_1 * 0xc) * 0x280 + *(int *)(&DAT_005c94a0 + param_1 * 0xc)];
-    if (((param_2 & 2) == 0) && (param_1 == DAT_005c9490)) {
-        f.picture = 4;
+    the_picture = player;
+    the_tile = (unsigned char)((char *)saved_screen)[tag_players[player].y * 0x280 + tag_players[player].x];
+    if (((param_2 & 2) == 0) && (player == tag_player_it)) {
+        the_picture = 4;
     }
-    if ((FUN_004d6b20(param_1) == 5) && (((&network_player)[0]) != param_1)) {
+    if ((tag_player_touches(player) == 5) && (((&network_player)[0]) != player)) {
     }
     else {
-        draw_picture(f.picture, *(unsigned int *)(&DAT_005c94a0 + param_1 * 0xc),
-            *(unsigned int *)(&DAT_005c94a4 + param_1 * 0xc), 0x10, 0x10, &DAT_00719a20);
+        draw_picture(the_picture, tag_players[player].x,
+            tag_players[player].y, 0x10, 0x10, &DAT_00719a20);
     }
     if ((param_2 & 1) != 0) {
-        show_area(*(unsigned int *)(&DAT_005c94a0 + param_1 * 0xc),
-            *(unsigned int *)(&DAT_005c94a4 + param_1 * 0xc), 0x10, 0x10);
+        show_area(tag_players[player].x,
+            tag_players[player].y, 0x10, 0x10);
     }
 }

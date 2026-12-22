@@ -7,7 +7,7 @@ extern char DAT_00645db0[];
 extern unsigned char DAT_00645e40[];
 extern unsigned char DAT_0066e510[];
 extern short DAT_0067dbd4;
-void FUN_00512530();
+void show_race_message();
 
 void FUN_00511d40(void)
 {
@@ -21,7 +21,7 @@ void FUN_00511d40(void)
     jj = (int *)&DAT_00645db0[focus_car];
     if (DAT_0067dbd4 < 9) {
         DAT_0067dbd4++;
-        FUN_00512530(0, DAT_0067dbd4);
+        show_race_message(0, DAT_0067dbd4);
     }
     if (mm == pp + 0) {
         return;
@@ -34,5 +34,5 @@ void FUN_00511d40(void)
     if (ww == 0) {
         *jj = 9;
     }
-    FUN_00512530(1, DAT_00645e40[*jj + focus_car * 10] + 1000);
+    show_race_message(1, DAT_00645e40[*jj + focus_car * 10] + 1000);
 }

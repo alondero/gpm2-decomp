@@ -18,13 +18,13 @@ extern int app_instance;
 extern int panel_control;
 extern int active_control;
 int advance_game(char key);
-int FUN_0042cbf0();
+int load_large_buttons();
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page_busy(int flags);
 int FUN_00450770(void);
 int icon_bar_action(void);
 int FUN_00453950();
-int FUN_00453b20(void);
+int load_internal_part_pictures(void);
 unsigned int FUN_00459df0(int seat);
 int show_part_shelf_panel(void);
 int show_other_car_designs_panel(void);
@@ -116,7 +116,7 @@ void internals_page_action(void)
     default:
         _f.sel = ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value;
         if (_f.sel >= 100) {
-            FUN_0042cbf0();
+            load_large_buttons();
             icon_bar_action();
             return;
         }
@@ -167,7 +167,7 @@ void internals_page_action(void)
         FUN_00450770();
     }
     if (_f.result == 1) {
-        FUN_00453b20();
+        load_internal_part_pictures();
         show_page_busy(0);
     }
 }

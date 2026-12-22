@@ -22,27 +22,23 @@ struct block_63 { char bytes[63]; };
 
 int write_save_file(int name, int mode, int param_3)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_48;
-        int file;
-        char local_40[64];
-    } _f;
-#pragma pack(pop)
+    char local_40[64];
+    int local_6;
+    int this_file;
 
-    *(struct block_63 *)_f.local_40 = *(struct block_63 *)DAT_00719158;
-    _f.file = _lcreat(name, 0);
-    if (_f.file == -1) {
+    *(struct block_63 *)local_40 = *(struct block_63 *)DAT_00719158;
+    this_file = _lcreat(name, 0);
+    if (this_file == -1) {
         return 1;
     }
     if (mode == 0x100) {
-        _f.local_48 = FUN_004b2080(_f.file);
+        local_6 = FUN_004b2080(this_file);
         strcpy((int)(teams[player_team].setup_name[page_choice_2]), name);
     }
     else {
         if (session_type == 0 && (mode == 1 || mode == 0x80 || mode == 4)) {
-            if (FUN_004afd40(_f.file) != 0) {
-                _f.local_48 = FUN_004b00d0(_f.file);
+            if (FUN_004afd40(this_file) != 0) {
+                local_6 = FUN_004b00d0(this_file);
             }
             if (param_3 != 0) {
                 strcpy("none", name);
@@ -50,34 +46,34 @@ int write_save_file(int name, int mode, int param_3)
         }
         else {
             if (mode == 2) {
-                _f.local_48 = FUN_004ae600(_f.file);
+                local_6 = FUN_004ae600(this_file);
                 if (param_3 != 0) {
                     strcpy("*.gcf", name);
                 }
             }
             else {
                 if (mode == 0x40) {
-                    FUN_004b07a0(_f.file);
+                    FUN_004b07a0(this_file);
                 }
                 else {
                     if (mode == 0x80 || session_type != 0) {
-                        _f.local_48 = 0;
-                        if (FUN_004afd40(_f.file) != 0 && FUN_004b00d0(_f.file) != 0 && write_race_state(_f.file) != 0) {
+                        local_6 = 0;
+                        if (FUN_004afd40(this_file) != 0 && FUN_004b00d0(this_file) != 0 && write_race_state(this_file) != 0) {
                             if (param_3 != 0) {
                                 strcpy("none", name);
                             }
-                            _f.local_48 = 1;
+                            local_6 = 1;
                         }
                     }
                 }
             }
         }
     }
-    if (_f.local_48 == 0 || _lwrite(_f.file, (int)_f.local_40, strlen((int)_f.local_40) + 1) == -1) {
-        _lclose(_f.file);
+    if (local_6 == 0 || _lwrite(this_file, (int)local_40, strlen((int)local_40) + 1) == -1) {
+        _lclose(this_file);
         return 2;
     }
-    if (_lclose(_f.file) == -1) {
+    if (_lclose(this_file) == -1) {
         return 2;
     }
     return 0;

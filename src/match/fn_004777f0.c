@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004777f0.
 
+#include "supplier.h"
 #include "team.h"
 
 extern char compare_unsigned[];
-extern char DAT_006dfa4e[];
 extern int qsort();
 extern int rand();
 
@@ -94,7 +94,7 @@ int FUN_004777f0(int team, int other_team)
     _f.local_8 = 0x32;
     for (_f.i = 0; _f.i < 5; _f.i++) {
         *(char *)(_f.local_b8 + _f.i * 6) = (char)_f.i;
-        *(int *)(_f.local_bc + _f.i * 6) = 0xa - *(short *)(DAT_006dfa4e + _f.i * 0x24);
+        *(int *)(_f.local_bc + _f.i * 6) = 0xa - security_firms[_f.i].quality;
     }
     qsort((int)_f.local_bc, 5, 6, (int)compare_unsigned);
     for (_f.k = 0; _f.k < 5 && *(unsigned char *)(_f.local_b8 + _f.k * 6) != teams[team].security_adviser; _f.k++) {

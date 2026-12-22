@@ -20,65 +20,61 @@ extern int sprintf();
 
 void FUN_0051b890(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int local_64;
-        int x;
-        int i;
-        int local_58;
-        int local_54;
-        int local_50;
-        int local_4c;
-        int local_48;
-        int local_44;
-        char text_5[60];
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int text_5;
+    int text_4;
+    int text_3;
+    int the_text;
+    int local_1;
+    int x;
+    int h;
+    int local_58;
+    int local_54;
+    int local_20;
+    int local_14;
+    int local_48;
+    int local_9;
+    char text_9[60];
+    int local_8;
 
-    _f.i = 0;
-    _f.local_4 = 0;
-    _f.local_54 = 0x10e;
-    _f.local_48 = 0x1e;
-    _f.local_44 = 0x163;
-    _f.local_64 = 0x41;
-    _f.local_58 = 0;
-    _f.local_50 = 0;
+    h = 0;
+    local_8 = 0;
+    local_54 = 0x10e;
+    local_48 = 0x1e;
+    local_9 = 0x163;
+    local_1 = 0x41;
+    local_58 = 0;
+    local_20 = 0;
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x2335, (int)text_buffer, 0xff);
-    _f.text_4 = (int)text_buffer;
-    draw_text(_f.text_4, 0x1e, 0x12, 9);
+    the_text = (int)text_buffer;
+    draw_text(the_text, 0x1e, 0x12, 9);
     LoadStringA(app_instance, 0x2336, (int)text_buffer, 0xff);
-    _f.text_3 = (int)text_buffer;
-    _f.x = draw_text(_f.text_3, 0x1e, 0x32, 9);
+    text_3 = (int)text_buffer;
+    x = draw_text(text_3, 0x1e, 0x32, 9);
     text_colour = 0xe0;
-    draw_text(driver_name(cars[focus_car].driver), _f.x, 0x32, 9);
-    draw_line(_f.local_48 - 6, _f.local_44 + 1, 0x212, _f.local_44 + 1, 0xa);
-    draw_line(_f.local_48 - 6, _f.local_44 - _f.local_54, _f.local_48 - 6, _f.local_44 + 1, 0xa);
-    for (_f.i = 1; _f.i < 0x53; _f.i++) {
-        if (*(char *)(DAT_00646670 + _f.i + focus_car * 0x5a) > 0x1b || cars[focus_car].lap <= _f.i) {
+    draw_text(driver_name(cars[focus_car].driver), x, 0x32, 9);
+    draw_line(local_48 - 6, local_9 + 1, 0x212, local_9 + 1, 0xa);
+    draw_line(local_48 - 6, local_9 - local_54, local_48 - 6, local_9 + 1, 0xa);
+    for (h = 1; h < 0x53; h++) {
+        if (*(char *)(DAT_00646670 + h + focus_car * 0x5a) > 0x1b || cars[focus_car].lap <= h) {
             break;
         }
-        _f.local_4c = 0x1b - *(char *)(DAT_00646670 + _f.i + focus_car * 0x5a) << 3;
-        FUN_0047c3e0(_f.i * 7 + 0x18, _f.local_44, 4, -_f.local_4c, 4, 6, 0xdc, 0xca, 0xbc);
-        if ((_f.i - 1) / 5 * 5 == _f.i - 1) {
+        local_14 = 0x1b - *(char *)(DAT_00646670 + h + focus_car * 0x5a) << 3;
+        FUN_0047c3e0(h * 7 + 0x18, local_9, 4, -local_14, 4, 6, 0xdc, 0xca, 0xbc);
+        if ((h - 1) / 5 * 5 == h - 1) {
             text_colour = 0xdc;
-            sprintf((int)_f.text_5, (int)DAT_0071c268, *(char *)(DAT_00646670 + _f.i + focus_car * 0x5a) + 1);
-            draw_text((int)_f.text_5, _f.i * 7 + 0x1b, 0x6e, 0);
+            sprintf((int)text_9, (int)DAT_0071c268, *(char *)(DAT_00646670 + h + focus_car * 0x5a) + 1);
+            draw_text((int)text_9, h * 7 + 0x1b, 0x6e, 0);
             text_colour = 0xb;
-            sprintf((int)_f.text_5, (int)DAT_0071c26c, _f.i);
-            draw_text((int)_f.text_5, _f.i * 7 + 0x1b, 0x168, 0);
+            sprintf((int)text_9, (int)DAT_0071c26c, h);
+            draw_text((int)text_9, h * 7 + 0x1b, 0x168, 0);
         }
     }
     text_colour = 0xb;
     LoadStringA(app_instance, 0x2337, (int)text_buffer, 0xff);
-    _f.text_2 = (int)text_buffer;
-    draw_text(_f.text_2, 0x12c, 0x179, 0);
+    text_4 = (int)text_buffer;
+    draw_text(text_4, 0x12c, 0x179, 0);
     LoadStringA(app_instance, 0x2338, (int)text_buffer, 0xff);
-    _f.text = (int)text_buffer;
-    FUN_00403950(_f.text, 0xb, 0xaa, 0);
+    text_5 = (int)text_buffer;
+    FUN_00403950(text_5, 0xb, 0xaa, 0);
 }

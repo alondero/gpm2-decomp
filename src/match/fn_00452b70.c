@@ -13,10 +13,8 @@ int FUN_00452f10(unsigned int engine, int redraw);
 
 void engine_suppliers_panel_action(void)
 {
-    struct {
-        int loop;
-        int old;
-    } f;
+    int the_loop;
+    int old_3;
 
     switch(panel_control) {
     case 1:
@@ -27,19 +25,19 @@ void engine_suppliers_panel_action(void)
         close_panel(0);
         page_choice_2 = page_subject;
         page_choice_2 = -1;
-        for (f.loop = 0; f.loop < 0xd; f.loop = f.loop + 1) {
-            if (((unsigned int)teams[f.loop].engine == page_subject) &&
-                ((unsigned int)teams[f.loop].control != 2)) {
-                page_choice_2 = f.loop;
+        for (the_loop = 0; the_loop < 0xd; the_loop = the_loop + 1) {
+            if (((unsigned int)teams[the_loop].engine == page_subject) &&
+                ((unsigned int)teams[the_loop].control != 2)) {
+                page_choice_2 = the_loop;
                 break;
             }
         }
         show_page(0);
         break;
     default:
-        f.old = page_subject;
+        old_3 = page_subject;
         page_subject = panel_control - 2;
-        FUN_00452f10(f.old, 1);
+        FUN_00452f10(old_3, 1);
         FUN_00452f10(page_subject, 1);
         break;
     }

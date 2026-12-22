@@ -1,19 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00528070.
 
+#include "popup.h"
 #include "car.h"
 
-extern int DAT_0066d270[];
-extern int DAT_0066d274[];
-extern int DAT_0066d278[];
-extern int DAT_0066d3a8;
+extern int car_out_count;
 extern int DAT_0069eb3b[];
 
-void FUN_00528070(int record, int mode, int value)
+void add_car_out(int record, int mode, int value)
 {
     int slot;
 
-    slot = DAT_0066d3a8;
+    slot = car_out_count;
     if (mode != 0x1c) {
         return;
     }
@@ -25,8 +23,8 @@ void FUN_00528070(int record, int mode, int value)
         return;
     }
 write:
-    DAT_0066d270[slot * 3] = record;
-    DAT_0066d274[slot * 3] = mode;
-    DAT_0066d278[slot * 3] = value;
-    DAT_0066d3a8++;
+    cars_out[slot].car = record;
+    cars_out[slot].kind = mode;
+    cars_out[slot].value = value;
+    car_out_count++;
 }

@@ -42,25 +42,23 @@ int sprintf();
 
 void sponsor_offers_panel_action(void)
 {
-    struct {
-        char *fmt1;
-        char *msg;
-        int manager;
-        char *arg0;
-        char *fmt0;
-        char buf[300];
-    } s;
+    char buf_2[300];
+    char *the_fmt0;
+    char *the_msg;
+    int manager_2;
+    char *this_arg0;
+    char *this_fmt1;
 
     switch (panel_control) {
     case 0:
         LoadStringA(app_instance, 0x1f73, &text_buffer, 0xff);
-        s.fmt0 = &text_buffer;
-        sprintf(s.buf, s.fmt0,
+        the_fmt0 = &text_buffer;
+        sprintf(buf_2, the_fmt0,
             money_text(*(unsigned int *)(&DAT_0067dc40 + (unsigned int)DAT_0067dc25 * 4)),
             (&DAT_0067dc10)[DAT_0067dc25]);
         LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
-        s.arg0 = &text_buffer;
-        if (show_message(main_window, s.buf, s.arg0, 4) == 6) {
+        this_arg0 = &text_buffer;
+        if (show_message(main_window, buf_2, this_arg0, 4) == 6) {
             close_panel(0);
             disable_control(find_control(page_choice_3 + 0x14));
             sign_sponsor((&DAT_0067dc30)[DAT_0067dc25], (int)player_team, page_choice_3,
@@ -76,14 +74,14 @@ void sponsor_offers_panel_action(void)
         else {
             if (((rand() * 2) / 0x7fff == 0) &&
                 (0 < commercial_managers[find_commercial_manager((int)player_team)].morale)) {
-                s.manager = find_commercial_manager((int)player_team);
-                (commercial_managers[s.manager].morale)--;
+                manager_2 = find_commercial_manager((int)player_team);
+                (commercial_managers[manager_2].morale)--;
             }
             LoadStringA(app_instance, 0x1ef1, &title_buffer, 0xff);
-            s.msg = &title_buffer;
+            the_msg = &title_buffer;
             LoadStringA(app_instance, 0x1ef4, &text_buffer, 0xff);
-            s.fmt1 = &text_buffer;
-            show_message(main_window, s.fmt1, s.msg, 0);
+            this_fmt1 = &text_buffer;
+            show_message(main_window, this_fmt1, the_msg, 0);
         }
         break;
     case 1:

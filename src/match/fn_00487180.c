@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00487180.
 
+#include "testing.h"
+
 typedef struct {
     char pad_0000[0x0006];
     short state_0006;
@@ -47,10 +49,6 @@ extern Car487180 *DAT_00638ba8;
 extern Timing487180 DAT_00651250[];
 extern Session487180 DAT_006515b6[];
 extern short car_count;
-extern unsigned char DAT_0066d3e0;
-extern unsigned char DAT_0066d3ea;
-extern unsigned char DAT_0066d3f4;
-extern unsigned char DAT_0066d3fe;
 extern short player_team;
 int find_driver();
 int FUN_00489540();
@@ -78,13 +76,13 @@ void FUN_00487180()
         DAT_00638ba8[i].byte_0061 = 0xff;
         DAT_00638ba8[i].word_001c = 0x5a;
         pp = 0;
-        if (DAT_00638ba8[i].team_0024 == DAT_0066d3e0) {
+        if (DAT_00638ba8[i].team_0024 == test_results[0].team) {
             pp = 1;
-        } else if (DAT_00638ba8[i].team_0024 == DAT_0066d3ea) {
+        } else if (DAT_00638ba8[i].team_0024 == test_results[1].team) {
             pp = 1;
-        } else if (DAT_00638ba8[i].team_0024 == DAT_0066d3f4) {
+        } else if (DAT_00638ba8[i].team_0024 == test_results[2].team) {
             pp = 1;
-        } else if (DAT_00638ba8[i].team_0024 == DAT_0066d3fe) {
+        } else if (DAT_00638ba8[i].team_0024 == test_results[3].team) {
             pp = 1;
         }
         if (pp == 0 || FUN_00489540(i) == 0) {

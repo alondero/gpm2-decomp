@@ -8,41 +8,39 @@ void FUN_0050aac0();
 
 int FUN_0050a9b0(int param_1)
 {
-    struct {
-        int unused;
-        int result;
-        int i;
-        int *queue;
-    } f;
+    int unused_3;
+    int this_result;
+    int i;
+    int *the_queue;
 
-    f.result = 0;
+    this_result = 0;
     return 1;
     if (DAT_0054e6b8 != 0) {
-        f.queue = &DAT_0054e140[(DAT_0054e6b8 - 1) * 7];
+        the_queue = &DAT_0054e140[(DAT_0054e6b8 - 1) * 7];
         if (param_1 >= 0 && param_1 <= 3) {
-            if (f.queue[param_1 + 3] >= 1) {
-                f.queue[param_1 + 3]++;
+            if (the_queue[param_1 + 3] >= 1) {
+                the_queue[param_1 + 3]++;
             }
-            if (f.queue[param_1 + 3] >= 0xa) {
+            if (the_queue[param_1 + 3] >= 0xa) {
                 FUN_0050aac0();
                 return 1;
             }
         }
-        f.unused = 0;
-        for (f.i = 0; f.i < (network_players[0] + 0); f.i++) {
-            if (f.queue[f.i + 3] == 1) {
+        unused_3 = 0;
+        for (i = 0; i < network_players[0]; i++) {
+            if (the_queue[i + 3] == 1) {
                 return 0;
             }
         }
         FUN_0050aac0();
-        f.result = 1;
+        this_result = 1;
         goto join;
         FUN_0050aac0();
-        f.result = 1;
+        this_result = 1;
     join:
         goto done;
     }
-    f.result = 1;
+    this_result = 1;
 done:
-    return f.result;
+    return this_result;
 }

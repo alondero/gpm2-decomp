@@ -3,8 +3,8 @@
 
 #include "control.h"
 
-extern unsigned int DAT_006803a8;
-extern unsigned int DAT_006803ac;
+extern unsigned int text_field_right;
+extern unsigned int text_field_bottom;
 extern unsigned char page_text;
 extern unsigned char DAT_00690a42;
 extern unsigned int page_choice_1;
@@ -41,36 +41,34 @@ int strcpy();
 
 void FUN_004d2240(void)
 {
-    struct frame {
-        int saved2;
-        int saved1;
-        int count;
-        int index;
-        char keys[12];
-    } f;
+    char this_keys[12];
+    int count_9;
+    int the_index;
+    int this_saved1;
+    int this_saved2;
 
-    f.count = 4;
-    f.index = 0;
-    f.keys[0] = '1';
-    f.keys[1] = '2';
-    f.keys[2] = '3';
-    f.keys[3] = '4';
-    f.keys[4] = '5';
-    f.keys[5] = '6';
-    f.keys[6] = '7';
-    f.keys[7] = '8';
-    f.keys[8] = '9';
-    f.keys[9] = '0';
-    f.keys[10] = '-';
-    f.keys[11] = '=';
+    count_9 = 4;
+    the_index = 0;
+    this_keys[0] = '1';
+    this_keys[1] = '2';
+    this_keys[2] = '3';
+    this_keys[3] = '4';
+    this_keys[4] = '5';
+    this_keys[5] = '6';
+    this_keys[6] = '7';
+    this_keys[7] = '8';
+    this_keys[8] = '9';
+    this_keys[9] = '0';
+    this_keys[10] = '-';
+    this_keys[11] = '=';
     open_page((void *)FUN_004d2660, (void *)FUN_004d2690, (void *)no_key_action);
     if (page_choice_1 == 0) {
         DAT_00690a42 = 0;
         add_text_field(0x15e, 0x8c, 0x1d6, 0x9e, 0, 0x14, &page_text + 0x32, 8);
     }
     else if (page_choice_1 == 10) {
-        for (f.count = 0; f.count < 0xe; f.count = f.count + 1) {
-            add_hotspot(f.count, 100, f.count * 0xf + 0x3c, 100, 0xf);
+        for (count_9 = 0; count_9 < 0xe; count_9 = count_9 + 1) {
+            add_hotspot(count_9, 100, count_9 * 0xf + 0x3c, 100, 0xf);
         }
     }
     else if (page_choice_1 == 0xb) {
@@ -90,22 +88,22 @@ void FUN_004d2240(void)
     else {
         switch (page_choice_1) {
         case 2:
-            f.count = 9;
+            count_9 = 9;
             break;
         case 3:
-            f.count = 0xb;
+            count_9 = 0xb;
             break;
         case 4:
-            f.count = 6;
+            count_9 = 6;
             break;
         }
-        for (; 0 < f.count; f.count = f.count - 1) {
-            add_hotspot(f.index, 200, f.index * 0x14 + 0x50, 300, 0x14);
-            page_controls[f.index + 1].key = (int)f.keys[f.index];
-            f.index = f.index + 1;
+        for (; 0 < count_9; count_9 = count_9 - 1) {
+            add_hotspot(the_index, 200, the_index * 0x14 + 0x50, 300, 0x14);
+            page_controls[the_index + 1].key = (int)this_keys[the_index];
+            the_index = the_index + 1;
         }
-        add_hotspot(f.index + 5, 0x1b8, 0x127, 0x82, 0x1e);
-        page_controls[f.index + 1].key = 0x400d;
+        add_hotspot(the_index + 5, 0x1b8, 0x127, 0x82, 0x1e);
+        page_controls[the_index + 1].key = 0x400d;
         start_page_timer((void *)FUN_004d39c0, 3);
     }
     add_control(0x66, &DAT_00719f74, 0x235, 0x19d, 0, 0x401b, 0, 1, 0);
@@ -113,14 +111,14 @@ void FUN_004d2240(void)
     FUN_0044e9c0(0x65, 0, 0, 0x280, 0x1e0);
     show_page(0);
     if (page_choice_1 == 0) {
-        f.saved1 = mouse_x;
-        f.saved2 = mouse_y;
-        mouse_x = DAT_006803a8;
-        mouse_y = DAT_006803ac;
+        this_saved1 = mouse_x;
+        this_saved2 = mouse_y;
+        mouse_x = text_field_right;
+        mouse_y = text_field_bottom;
         ui_mode = 0xc;
         FUN_00470100();
         FUN_0046f490(1);
-        mouse_x = f.saved1;
-        mouse_y = f.saved2;
+        mouse_x = this_saved1;
+        mouse_y = this_saved2;
     }
 }

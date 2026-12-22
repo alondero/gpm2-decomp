@@ -6,26 +6,22 @@
 
 int FUN_00495780(int team, int seat)
 {
-#pragma pack(push, 1)
-    struct {
-        int i;
-        int result;
-        int driver_aids;
-    } _f;
-#pragma pack(pop)
+    int the_driver_aids;
+    int the_result;
+    int i;
 
-    _f.driver_aids = chassis[team][seat].driver_aids;
-    _f.i = 0;
-    _f.result = 0;
-    for (; _f.i < 9; _f.i++) {
-        if ((_f.driver_aids & 1 << (char)_f.i) != 0) {
-            switch (_f.i) {
+    the_driver_aids = chassis[team][seat].driver_aids;
+    i = 0;
+    the_result = 0;
+    for (; i < 9; i++) {
+        if ((the_driver_aids & 1 << (char)i) != 0) {
+            switch (i) {
             case 0:
             case 8:
-                _f.result += teams[team].line_progress[_f.i] / 0xa;
+                the_result += teams[team].line_progress[i] / 0xa;
                 break;
             }
         }
     }
-    return _f.result;
+    return the_result;
 }

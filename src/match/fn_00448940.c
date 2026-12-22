@@ -7,7 +7,7 @@
 
 extern char text_buffer;
 extern char text_colour;
-extern char DAT_006dfb10;
+extern char panel_pictures;
 extern char ui_mode;
 extern int app_instance;
 extern char DAT_00716880;
@@ -18,48 +18,46 @@ int draw_shadowed_picture(int picture, int x, int y, int width, int height, int 
 
 void FUN_00448940(int control, int param_2)
 {
-    struct frame {
-        int text;
-        int i;
-        int y;
-        int x;
-        int x_2;
-        int local_10;
-        int string_id;
-        int control_value;
-    } f;
+    int i;
+    int x_9;
+    int text_4;
+    int the_control_value;
+    int the_string_id;
+    int j;
+    int k;
+    int local_1;
 
-    f.x = page_controls[control].left;
-    f.y = page_controls[control].top;
-    f.local_10 = ((page_controls[control].right - f.x) >> 5) - 3;
-    f.control_value = page_controls[control].value;
+    i = page_controls[control].left;
+    j = page_controls[control].top;
+    local_1 = ((page_controls[control].right - i) >> 5) - 3;
+    the_control_value = page_controls[control].value;
     if (ui_mode == '\n') {
-        f.x = panel_controls[control].left;
-        f.y = panel_controls[control].top;
-        f.local_10 = ((panel_controls[control].right - f.x) >> 5) - 3;
-        f.control_value = panel_controls[control].value;
+        i = panel_controls[control].left;
+        j = panel_controls[control].top;
+        local_1 = ((panel_controls[control].right - i) >> 5) - 3;
+        the_control_value = panel_controls[control].value;
     }
-    f.x_2 = f.x;
-    draw_shadowed_picture(0x16, f.x, f.y, 0x20, 0x20, &DAT_006dfb10);
-    f.x += 0x20;
-    draw_shadowed_picture(0xc, f.x, f.y, 0x20, 0x20, &DAT_006dfb10);
-    for (f.i = 0; f.i < f.local_10; f.i = f.i + 1) {
-        f.x += 0x20;
-        draw_shadowed_picture(0xd, f.x, f.y, 0x20, 0x20, &DAT_006dfb10);
+    x_9 = i;
+    draw_shadowed_picture(0x16, i, j, 0x20, 0x20, &panel_pictures);
+    i += 0x20;
+    draw_shadowed_picture(0xc, i, j, 0x20, 0x20, &panel_pictures);
+    for (k = 0; k < local_1; k = k + 1) {
+        i += 0x20;
+        draw_shadowed_picture(0xd, i, j, 0x20, 0x20, &panel_pictures);
     }
-    f.x += 0x20;
-    draw_shadowed_picture(0xe, f.x, f.y, 0x20, 0x20, &DAT_006dfb10);
+    i += 0x20;
+    draw_shadowed_picture(0xe, i, j, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
-    f.string_id = *(int *)(&DAT_00716880 + f.control_value * 4) + param_2;
-    if (f.control_value == 0xf) {
-        draw_text((&country_names)[param_2], f.x_2 + 0x2a, f.y + 6, 0);
+    the_string_id = *(int *)(&DAT_00716880 + the_control_value * 4) + param_2;
+    if (the_control_value == 0xf) {
+        draw_text((&country_names)[param_2], x_9 + 0x2a, j + 6, 0);
     }
-    else if (*(int *)(&DAT_00716880 + f.control_value * 4) == 0) {
-        draw_text((&PTR_s_xxxxx_00715fc0)[param_2], f.x_2 + 0x2a, f.y + 6, 0);
+    else if (*(int *)(&DAT_00716880 + the_control_value * 4) == 0) {
+        draw_text((&PTR_s_xxxxx_00715fc0)[param_2], x_9 + 0x2a, j + 6, 0);
     }
     else {
-        LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
-        f.text = (int)&text_buffer;
-        draw_text(f.text, f.x_2 + 0x2a, f.y + 6, 0);
+        LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
+        text_4 = (int)&text_buffer;
+        draw_text(text_4, x_9 + 0x2a, j + 6, 0);
     }
 }

@@ -30,7 +30,7 @@ extern int open_page();
 extern int add_control();
 extern int show_page();
 extern int add_icon_bar();
-extern int FUN_00474f00();
+extern int work_out_insurance();
 extern int show_advice_panel();
 
 void show_insurance_page(void)
@@ -65,7 +65,7 @@ void show_insurance_page(void)
     page_choice_1 = find_driver(player_team, 0) - 1;
     page_choice_2 = find_driver(player_team, 1) - 1;
     page_choice_3 = find_driver(player_team, 2) - 1;
-    FUN_00474f00(player_team);
+    work_out_insurance(player_team);
     control_pictures = page_button_pictures;
     load_file("okadvice.edy", control_pictures, 0x2940);
     open_page((int)draw_insurance_page, (int)insurance_page_action, (int)ignore_key);

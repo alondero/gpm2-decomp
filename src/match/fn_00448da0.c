@@ -8,7 +8,7 @@
 extern char DAT_0069c93e;
 extern unsigned short DAT_0069c944;
 extern unsigned short DAT_0069c946;
-extern unsigned char DAT_0069c990;
+extern unsigned char drop_down_menu;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -22,60 +22,58 @@ int fill_area(int x, int y, int width, int height, int colour);
 
 void draw_drop_down_panel(void)
 {
-    struct frame {
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        unsigned int height;
-        int row;
-        unsigned int y;
-        unsigned int x;
-        int width;
-        UINT string_id;
-    } f;
+    char *slot3_2;
+    char *slot2_2;
+    char *slot1_2;
+    char *slot0_2;
+    unsigned int this_height;
+    int row_k;
+    unsigned int j;
+    unsigned int i;
+    int the_width;
+    UINT the_string_id;
 
-    f.row = 0;
-    f.string_id = *(UINT *)(&DAT_00716880 + (unsigned int)DAT_0069c990 * 4);
-    f.x = (unsigned int)DAT_0069c944;
-    f.y = (unsigned int)DAT_0069c946;
-    f.width = panel_controls[0].right - f.x;
-    f.height = f.y;
-    for (; f.row < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)DAT_0069c990 * 2);
-        f.row = f.row + 1) {
-        if (DAT_0069c93e == f.row) {
-            fill_area(f.x, f.y, f.width, 0x10, 0xb);
+    row_k = 0;
+    the_string_id = *(UINT *)(&DAT_00716880 + (unsigned int)drop_down_menu * 4);
+    i = (unsigned int)DAT_0069c944;
+    j = (unsigned int)DAT_0069c946;
+    the_width = panel_controls[0].right - i;
+    this_height = j;
+    for (; row_k < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)drop_down_menu * 2);
+        row_k = row_k + 1) {
+        if (DAT_0069c93e == row_k) {
+            fill_area(i, j, the_width, 0x10, 0xb);
             text_colour = 10;
         }
         else {
-            shade_area(f.x, f.y, f.width, 0x10, 0x600);
+            shade_area(i, j, the_width, 0x10, 0x600);
             text_colour = 0xb;
         }
-        if (*(int *)(&DAT_00716880 + (unsigned int)DAT_0069c990 * 4) == 0) {
-            draw_text((&PTR_s_xxxxx_00715fc0)[f.row], f.x + 0x2a, f.y, 0);
+        if (*(int *)(&DAT_00716880 + (unsigned int)drop_down_menu * 4) == 0) {
+            draw_text((&PTR_s_xxxxx_00715fc0)[row_k], i + 0x2a, j, 0);
         }
-        else if (DAT_0069c990 == 0xe) {
-            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
-            f.slot0 = &text_buffer;
-            draw_text(f.slot0, f.x + 0x16, f.y, 0);
+        else if (drop_down_menu == 0xe) {
+            LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
+            slot0_2 = &text_buffer;
+            draw_text(slot0_2, i + 0x16, j, 0);
         }
-        else if (DAT_0069c990 == 0x14) {
-            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
-            f.slot1 = &text_buffer;
-            draw_text(f.slot1, f.x + 4, f.y, 0);
+        else if (drop_down_menu == 0x14) {
+            LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
+            slot1_2 = &text_buffer;
+            draw_text(slot1_2, i + 4, j, 0);
         }
-        else if ((DAT_0069c990 >= 0x10) && (DAT_0069c990 <= 0x13)) {
-            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
-            f.slot2 = &text_buffer;
-            draw_text(f.slot2, f.x + 0x16, f.y, 0);
+        else if ((drop_down_menu >= 0x10) && (drop_down_menu <= 0x13)) {
+            LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
+            slot2_2 = &text_buffer;
+            draw_text(slot2_2, i + 0x16, j, 0);
         }
         else {
-            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
-            f.slot3 = &text_buffer;
-            draw_text(f.slot3, f.x + 0x2a, f.y, 0);
+            LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);
+            slot3_2 = &text_buffer;
+            draw_text(slot3_2, i + 0x2a, j, 0);
         }
-        f.string_id = f.string_id + 1;
-        f.y = f.y + 0x10;
+        the_string_id = the_string_id + 1;
+        j = j + 0x10;
     }
-    draw_bevel(f.x, f.height, (f.width + 0) + f.x, f.y, 10, 10, 0);
+    draw_bevel(i, this_height, the_width + i, j, 10, 10, 0);
 }

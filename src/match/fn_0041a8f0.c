@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-extern int DAT_006b7430;
+extern int sponsor_order;
 
 int FUN_0041a8f0(void)
 {
@@ -13,7 +13,7 @@ int FUN_0041a8f0(void)
     for (driver = 0, result = 0; driver < 0x4e; driver = driver + 1) {
         if (((char)drivers[driver].absence_races != 0) && (drivers[driver].team < 0xd))
         {
-            (&DAT_006b7430)[result] = driver;
+            (&sponsor_order)[result] = driver;
             result = result + 1;
         }
     }

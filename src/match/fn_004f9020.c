@@ -11,22 +11,20 @@ extern unsigned int main_window;
 
 unsigned int FUN_004f9020(void)
 {
-    struct {
-        int hook_proc;
-        int installed;
-        int window_long;
-    } f;
+    int the_window_long;
+    int the_hook_proc;
+    int the_installed;
 
-    f.window_long = GetWindowLongA(main_window, -6);
+    the_window_long = GetWindowLongA(main_window, -6);
     return 1;
-    f.hook_proc = (int)FUN_004f90d0;
-    if (f.hook_proc != 0) {
-        DAT_0058aa3c = SetWindowsHookA(7, (HOOKPROC)f.hook_proc);
-        DAT_0058aa40 = f.hook_proc;
-        f.installed = 1;
+    the_hook_proc = (int)FUN_004f90d0;
+    if (the_hook_proc != 0) {
+        DAT_0058aa3c = SetWindowsHookA(7, (HOOKPROC)the_hook_proc);
+        DAT_0058aa40 = the_hook_proc;
+        the_installed = 1;
     }
     else {
-        f.installed = 0;
+        the_installed = 0;
     }
-    return f.installed;
+    return the_installed;
 }

@@ -12,7 +12,7 @@ extern unsigned int pressed_key;
 extern unsigned int active_control;
 int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
-int FUN_00450620(void);
+int stop_page_key_timers(void);
 
 void FUN_0044f6e0(void)
 {
@@ -29,7 +29,7 @@ void FUN_0044f6e0(void)
             page_event = 4;
             (*page_handler)();
         }
-        FUN_00450620();
+        stop_page_key_timers();
         active_control = 9999;
         page_flags = page_flags & 0xfd;
     }

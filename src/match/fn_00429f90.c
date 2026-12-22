@@ -12,7 +12,7 @@ extern char s_mtcstrip_pcx_00715f44[];
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int load_backdrop(char *name, unsigned int flags);
 
-void FUN_00429f90(void)
+void draw_negotiation_strip(void)
 {
     int this_old_colour;
     int text;

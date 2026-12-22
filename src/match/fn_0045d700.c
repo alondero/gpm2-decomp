@@ -14,23 +14,21 @@ int FUN_0045e230(char redraw);
 
 void draw_wind_tunnel_page(void)
 {
-    struct {
-        unsigned char *third;
-        unsigned char *second;
-        unsigned char *first;
-    } local;
+    unsigned char *the_first;
+    unsigned char *the_second;
+    unsigned char *this_third;
 
     draw_page_background(0x35);
     FUN_00457ed0(1, 0);
     FUN_0045e230(0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b12, &text_buffer, 0xff);
-    local.first = &text_buffer;
-    draw_text(local.first, 0x1e, 0x47, 4);
+    the_first = &text_buffer;
+    draw_text(the_first, 0x1e, 0x47, 4);
     LoadStringA(app_instance, 0x1a90, &text_buffer, 0xff);
-    local.second = &text_buffer;
-    draw_text(local.second, 0x1e, 0x62, 0);
+    the_second = &text_buffer;
+    draw_text(the_second, 0x1e, 0x62, 0);
     LoadStringA(app_instance, 0x1a91, &text_buffer, 0xff);
-    local.third = &text_buffer;
-    draw_text(local.third, 0x1e, 0x7e, 0);
+    this_third = &text_buffer;
+    draw_text(this_third, 0x1e, 0x7e, 0);
 }

@@ -8,43 +8,41 @@ int draw_box(int x, int y, int width, int height, int style);
 
 void frame_controls(int first, int last, unsigned int flags)
 {
-    struct {
-        int y;
-        int x;
-        int height;
-        int width;
-    } f;
+    int the_width;
+    int k;
+    int this_height;
+    int n;
 
     if (ui_mode == '\n') {
-        f.x = panel_controls[first].left - 2;
-        f.y = panel_controls[first].top - 2;
-        f.width = panel_controls[last].right - (panel_controls[first].left - 2);
-        f.height = panel_controls[last].bottom - (panel_controls[first].top - 2);
+        k = panel_controls[first].left - 2;
+        n = panel_controls[first].top - 2;
+        the_width = panel_controls[last].right - (panel_controls[first].left - 2);
+        this_height = panel_controls[last].bottom - (panel_controls[first].top - 2);
     }
     else {
-        f.x = page_controls[first].left - 2;
-        f.y = page_controls[first].top - 2;
-        f.width = page_controls[last].right -
+        k = page_controls[first].left - 2;
+        n = page_controls[first].top - 2;
+        the_width = page_controls[last].right -
             (page_controls[first].left - 2);
-        f.height = page_controls[last].bottom -
+        this_height = page_controls[last].bottom -
             (page_controls[first].top - 2);
     }
     if ((flags & 2) != 0) {
         flags = flags & 0xfffffffd;
         if (ui_mode == '\n') {
-            f.width = panel_controls[last].right <= panel_controls[first].right ?
+            the_width = panel_controls[last].right <= panel_controls[first].right ?
                 panel_controls[first].right : panel_controls[last].right;
-            f.height = panel_controls[last].bottom <= panel_controls[first].bottom ?
+            this_height = panel_controls[last].bottom <= panel_controls[first].bottom ?
                 panel_controls[first].bottom : panel_controls[last].bottom;
         }
         else {
-            f.width = page_controls[last].right <= page_controls[first].right ?
+            the_width = page_controls[last].right <= page_controls[first].right ?
                 page_controls[first].right : page_controls[last].right;
-            f.height = page_controls[last].bottom <= page_controls[first].bottom ?
+            this_height = page_controls[last].bottom <= page_controls[first].bottom ?
                 page_controls[first].bottom : page_controls[last].bottom;
         }
-        f.width = f.width - f.x;
-        f.height = f.height - f.y;
+        the_width = the_width - k;
+        this_height = this_height - n;
     }
-    draw_box(f.x, f.y, f.width, f.height, flags);
+    draw_box(k, n, the_width, this_height, flags);
 }

@@ -16,34 +16,30 @@ extern int fprintf();
 
 void FUN_004e4b90(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int driver;
-        int stream;
-        int other_driver;
-    } _f;
-#pragma pack(pop)
+    int the_other_driver;
+    int this_stream;
+    int the_driver;
 
-    _f.driver = 0;
-    _f.stream = fopen("stats.txt", (int)DAT_0071aad0);
-    fprintf(_f.stream, "DRIVERS\r\n");
-    for (_f.driver = 0; _f.driver < 0x4e; _f.driver++) {
-        if (drivers[_f.driver].team >= 0xe) {
-            fprintf(_f.stream, "%.2d %20s  %20s (%.2d)    %.2d  \r\n", _f.driver, driver_name(_f.driver), "No team", drivers[_f.driver].team, drivers[_f.driver].helmet);
+    the_driver = 0;
+    this_stream = fopen("stats.txt", (int)DAT_0071aad0);
+    fprintf(this_stream, "DRIVERS\r\n");
+    for (the_driver = 0; the_driver < 0x4e; the_driver++) {
+        if (drivers[the_driver].team >= 0xe) {
+            fprintf(this_stream, "%.2d %20s  %20s (%.2d)    %.2d  \r\n", the_driver, driver_name(the_driver), "No team", drivers[the_driver].team, drivers[the_driver].helmet);
         }
         else {
-            fprintf(_f.stream, (int)DAT_0071ab18, _f.driver, driver_name(_f.driver), (int)(team_names + teams[drivers[_f.driver].team].name * 0x14), drivers[_f.driver].team, drivers[_f.driver].helmet);
+            fprintf(this_stream, (int)DAT_0071ab18, the_driver, driver_name(the_driver), (int)(team_names + teams[drivers[the_driver].team].name * 0x14), drivers[the_driver].team, drivers[the_driver].helmet);
         }
     }
-    fprintf(_f.stream, "CARS IN RACE\r\n");
-    for (_f.driver = 0; _f.driver < 0x2a; _f.driver++) {
-        _f.other_driver = find_driver(_f.driver / 3, _f.driver % 3) - 1;
-        if (_f.other_driver >= 0) {
-            fprintf(_f.stream, "%.2d %20s  %20s (%.2d)\r\n", _f.driver, driver_name(_f.other_driver), (int)(team_names + teams[drivers[_f.other_driver].team].name * 0x14), drivers[_f.other_driver].team);
+    fprintf(this_stream, "CARS IN RACE\r\n");
+    for (the_driver = 0; the_driver < 0x2a; the_driver++) {
+        the_other_driver = find_driver(the_driver / 3, the_driver % 3) - 1;
+        if (the_other_driver >= 0) {
+            fprintf(this_stream, "%.2d %20s  %20s (%.2d)\r\n", the_driver, driver_name(the_other_driver), (int)(team_names + teams[drivers[the_other_driver].team].name * 0x14), drivers[the_other_driver].team);
         }
         else {
-            fprintf(_f.stream, (int)DAT_0071ab70, _f.driver, "No One", (int)(team_names + teams[drivers[_f.other_driver].team].name * 0x14), drivers[_f.other_driver].team);
+            fprintf(this_stream, (int)DAT_0071ab70, the_driver, "No One", (int)(team_names + teams[drivers[the_other_driver].team].name * 0x14), drivers[the_other_driver].team);
         }
     }
-    fclose(_f.stream);
+    fclose(this_stream);
 }

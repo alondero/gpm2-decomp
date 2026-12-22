@@ -9,7 +9,7 @@ extern int unused_1;
 extern int DAT_0067dc3c;
 extern int page_choice_1;
 extern char unsaved_changes;
-extern char DAT_006b7430[];
+extern char sponsor_order[];
 extern int mouse_x;
 extern short player_team;
 extern char ui_mode;
@@ -21,10 +21,10 @@ extern int icon_bar_action();
 extern int FUN_004793d0();
 extern int show_merchandise_page();
 extern int show_sponsors_time_page();
-extern int FUN_0047f0a0();
+extern int draw_merchandising_time();
 extern int FUN_0047f1a0();
 extern int FUN_0047f2a0();
-extern int FUN_0047f320();
+extern int draw_sponsor_time();
 extern int show_sponsor_contracts_page();
 extern int show_advice_panel();
 
@@ -33,7 +33,7 @@ void sponsors_time_page_action(void)
     int control_value;
     int local_1c_a;
     int local_18_b;
-    int local_14_b;
+    int row_a;
     unsigned char local_10_f;
     char local_c_g;
     int local_8;
@@ -70,7 +70,7 @@ void sponsors_time_page_action(void)
     case 8:
     case 9:
         unsaved_changes = 1;
-        local_8 = (int)(&teams[player_team].field_1ef);
+        local_8 = (int)(&teams[player_team].merchandising_time);
         if (active_control == 8) {
             if (*(unsigned char *)(local_8) < 0x64) {
                 (*(char *)(local_8))++;
@@ -81,7 +81,7 @@ void sponsors_time_page_action(void)
                 (*(char *)(local_8))--;
             }
         }
-        FUN_0047f0a0(1);
+        draw_merchandising_time(1);
         return;
     default:
         if (ui_mode == 0xa) {
@@ -96,9 +96,9 @@ void sponsors_time_page_action(void)
         else {
             unsaved_changes = 1;
             local_4_l = (mouse_x - page_controls[active_control].left) - 0x19;
-            local_14_b = (active_control - 0xa) / 3;
-            local_18_b = *(int *)(DAT_006b7430 + (page_choice_1 + local_14_b) * 4);
-            local_8 = (int)(teams[player_team].field_100[local_18_b]);
+            row_a = (active_control - 0xa) / 3;
+            local_18_b = *(int *)(sponsor_order + (page_choice_1 + row_a) * 4);
+            local_8 = (int)(teams[player_team].sponsor_time[local_18_b]);
             local_c_g = *(char *)(local_8);
             switch (active_control % 3) {
             case 1:
@@ -129,7 +129,7 @@ void sponsors_time_page_action(void)
             else {
                 *(char *)(local_8) = (char)local_10_f;
             }
-            FUN_0047f320(local_14_b, 1);
+            draw_sponsor_time(row_a, 1);
             FUN_0047f1a0(1);
         }
         return;

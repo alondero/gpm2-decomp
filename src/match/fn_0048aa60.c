@@ -15,35 +15,31 @@ int refresh_area(int x, int y, int width, int height);
 
 void FUN_0048aa60(unsigned int x, unsigned int y)
 {
-#pragma pack(push, 1)
-    struct {
-        int flag9;
-        int flag8;
-        int flag7;
-        int flag6;
-        int flag5;
-        int flag4;
-        int flag3;
-        int flag2;
-        int flag1;
-        int iVar2;
-    } _f;
-#pragma pack(pop)
+    int this_flag1;
+    int this_flag6;
+    int this_flag2;
+    int this_flag8;
+    int this_flag4;
+    int this_flag9;
+    int this_flag5;
+    int local_8;
+    int this_flag3;
+    int this_flag7;
 
     if (!((((x < 400) && (2 < x)) && (2 < y)) && (y < 400))) {
     }
     else {
-        _f.iVar2 = y * 0x280 + x;
-        DAT_00645ddc = (unsigned short)*(unsigned char *)(_f.iVar2 + saved_screen);
+        local_8 = y * 0x280 + x;
+        DAT_00645ddc = (unsigned short)*(unsigned char *)(local_8 + saved_screen);
         if (CELL_OK(DAT_00645ddc)) {
-            _f.flag1 = 1;
+            this_flag1 = 1;
         }
         else {
-            _f.flag1 = 0;
+            this_flag1 = 0;
         }
-        if (_f.flag1) {
-            *(unsigned char *)(_f.iVar2 + saved_screen) = 0x10;
-            *(unsigned char *)(_f.iVar2 + framebuffer) = 0xff;
+        if (this_flag1) {
+            *(unsigned char *)(local_8 + saved_screen) = 0x10;
+            *(unsigned char *)(local_8 + framebuffer) = 0xff;
             refresh_area(x, y, x + 2, y + 2);
             *DAT_0066d1b0 = (unsigned short)x;
             DAT_0066d1b0 = DAT_0066d1b0 + 1;
@@ -51,76 +47,76 @@ void FUN_0048aa60(unsigned int x, unsigned int y)
             DAT_0066d1b0 = DAT_0066d1b0 + 1;
             DAT_00647458++;
         }
-        if (CELL_OK(*(unsigned char *)(_f.iVar2 - 1 + saved_screen))) {
-            _f.flag2 = 1;
+        if (CELL_OK(*(unsigned char *)(local_8 - 1 + saved_screen))) {
+            this_flag2 = 1;
         }
         else {
-            _f.flag2 = 0;
+            this_flag2 = 0;
         }
-        if (_f.flag2) {
+        if (this_flag2) {
             FUN_0048aa60(x - 1, y);
         }
-        if (CELL_OK(*(unsigned char *)(_f.iVar2 + 1 + saved_screen))) {
-            _f.flag3 = 1;
+        if (CELL_OK(*(unsigned char *)(local_8 + 1 + saved_screen))) {
+            this_flag3 = 1;
         }
         else {
-            _f.flag3 = 0;
+            this_flag3 = 0;
         }
-        if (_f.flag3) {
+        if (this_flag3) {
             FUN_0048aa60(x + 1, y);
         }
-        if (CELL_OK(*(unsigned char *)(_f.iVar2 - 0x280 + saved_screen))) {
-            _f.flag4 = 1;
+        if (CELL_OK(*(unsigned char *)(local_8 - 0x280 + saved_screen))) {
+            this_flag4 = 1;
         }
         else {
-            _f.flag4 = 0;
+            this_flag4 = 0;
         }
-        if (_f.flag4) {
+        if (this_flag4) {
             FUN_0048aa60(x, y - 1);
         }
-        if (CELL_OK(*(unsigned char *)(_f.iVar2 + 0x280 + saved_screen))) {
-            _f.flag5 = 1;
+        if (CELL_OK(*(unsigned char *)(local_8 + 0x280 + saved_screen))) {
+            this_flag5 = 1;
         }
         else {
-            _f.flag5 = 0;
+            this_flag5 = 0;
         }
-        if (_f.flag5) {
+        if (this_flag5) {
             FUN_0048aa60(x, y + 1);
         }
-        if (CELL_OK(*(unsigned char *)(_f.iVar2 - 0x281 + saved_screen))) {
-            _f.flag6 = 1;
+        if (CELL_OK(*(unsigned char *)(local_8 - 0x281 + saved_screen))) {
+            this_flag6 = 1;
         }
         else {
-            _f.flag6 = 0;
+            this_flag6 = 0;
         }
-        if (_f.flag6) {
+        if (this_flag6) {
             FUN_0048aa60(x - 1, y - 1);
         }
-        if (CELL_OK(*(unsigned char *)(_f.iVar2 + 0x281 + saved_screen))) {
-            _f.flag7 = 1;
+        if (CELL_OK(*(unsigned char *)(local_8 + 0x281 + saved_screen))) {
+            this_flag7 = 1;
         }
         else {
-            _f.flag7 = 0;
+            this_flag7 = 0;
         }
-        if (_f.flag7) {
+        if (this_flag7) {
             FUN_0048aa60(x + 1, y + 1);
         }
-        if (CELL_OK(*(unsigned char *)(_f.iVar2 - 0x27f + saved_screen))) {
-            _f.flag8 = 1;
+        if (CELL_OK(*(unsigned char *)(local_8 - 0x27f + saved_screen))) {
+            this_flag8 = 1;
         }
         else {
-            _f.flag8 = 0;
+            this_flag8 = 0;
         }
-        if (_f.flag8) {
+        if (this_flag8) {
             FUN_0048aa60(x + 1, y - 1);
         }
-        if (CELL_OK(*(unsigned char *)(_f.iVar2 + 0x27f + saved_screen))) {
-            _f.flag9 = 1;
+        if (CELL_OK(*(unsigned char *)(local_8 + 0x27f + saved_screen))) {
+            this_flag9 = 1;
         }
         else {
-            _f.flag9 = 0;
+            this_flag9 = 0;
         }
-        if (_f.flag9) {
+        if (this_flag9) {
             FUN_0048aa60(x - 1, y + 1);
         }
     }

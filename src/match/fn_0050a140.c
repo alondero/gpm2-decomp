@@ -5,7 +5,7 @@ extern char DAT_0054e8d0[];
 extern int DAT_0056c740;
 extern int DAT_0056c744;
 extern int link_window;
-extern int DAT_0057b2c4;
+extern int link_instance;
 extern char DAT_0057b300[];
 extern int main_window;
 int FUN_0050a1d0();
@@ -17,7 +17,7 @@ void FUN_0050a140(int text, int text_2)
     int aa[2];
 
     aa[0] = link_window;
-    aa[1] = DAT_0057b2c4;
+    aa[1] = link_instance;
     if (DAT_0056c744 != 0) {
     } else {
         strcpy(DAT_0054e8d0, text);

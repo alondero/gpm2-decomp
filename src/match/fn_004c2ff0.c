@@ -19,29 +19,27 @@ int find_driver(unsigned int team, unsigned int seat);
 
 void FUN_004c2ff0(int team)
 {
-    struct {
-        int counter;
-        int result;
-    } frame;
+    int the_result;
+    int the_counter;
 
-    frame.counter = 0;
+    the_counter = 0;
     FUN_00411200(team, season_number, teams[team].points);
     teams[team].history[(unsigned int)season_number].position =
         (unsigned short)teams[team].position;
-    for (; frame.counter < 3; frame.counter = frame.counter + 1) {
-        frame.result = find_driver(team, frame.counter) - 1;
-        if (frame.result == -1) {
-            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[frame.counter].first = 0xff;
+    for (; the_counter < 3; the_counter = the_counter + 1) {
+        the_result = find_driver(team, the_counter) - 1;
+        if (the_result == -1) {
+            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[the_counter].first = 0xff;
         }
         else {
-            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[frame.counter].first =
-                (short)(char)drivers[frame.result].id;
-            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[frame.counter].second =
-                (unsigned short)drivers[frame.result].position;
-            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[frame.counter].third =
-                drivers[frame.result].season_points;
-            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[frame.counter].fourth =
-                (unsigned short)drivers[frame.result].season_wins;
+            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[the_counter].first =
+                (short)(char)drivers[the_result].id;
+            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[the_counter].second =
+                (unsigned short)drivers[the_result].position;
+            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[the_counter].third =
+                drivers[the_result].season_points;
+            ((F432_ROW *)(teams[team].history[(unsigned int)season_number].seats))[the_counter].fourth =
+                (unsigned short)drivers[the_result].season_wins;
         }
     }
 }

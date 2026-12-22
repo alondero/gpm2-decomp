@@ -16,7 +16,7 @@ extern unsigned char part_count;
 unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
 void add_event(unsigned char kind, unsigned char team, unsigned char next, ...);
 int newest_part(int team, int component);
-void add_news(unsigned int story, unsigned int param_2, unsigned int param_3);
+void add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
 int rand();
 
 void FUN_004c8680(int param_1)

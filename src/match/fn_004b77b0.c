@@ -12,29 +12,27 @@ int strcpy();
 
 void add_seas_sound(int number_2, char append, char variant)
 {
-    struct {
-        char text[20];
-        char number[12];
-    } f;
+    char the_number[12];
+    char the_text[20];
 
-    strcpy(f.text, &DAT_00719728);
-    _itoa(number_2, f.number, 10);
-    strcat(f.text, f.number);
+    strcpy(the_text, &DAT_00719728);
+    _itoa(number_2, the_number, 10);
+    strcat(the_text, the_number);
     switch ((int)variant) {
     case 1:
-        strcat(f.text, &DAT_00719730);
+        strcat(the_text, &DAT_00719730);
         break;
     case 2:
-        strcat(f.text, &DAT_00719734);
+        strcat(the_text, &DAT_00719734);
         break;
     default:
         break;
     }
-    strcat(f.text, s__wav__00719738);
+    strcat(the_text, s__wav__00719738);
     if (append == 0) {
-        strcpy(&commentary_text, f.text);
+        strcpy(&commentary_text, the_text);
     }
     else {
-        strcat(&commentary_text, f.text);
+        strcat(&commentary_text, the_text);
     }
 }

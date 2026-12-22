@@ -175,12 +175,19 @@ python tools/match_read.py records       # members instead of byte offsets
 python tools/match_read.py names         # names instead of addresses
 python tools/match_read.py tidy          # plain C types, indentation, unused declarations
 python tools/match_read.py variables     # parameters and locals named after what they hold
+python tools/match_split.py              # frame structures become ordinary locals
 python tools/match.py check              # everything still exact
 ```
 
 Each pass writes a file only when the result is EXACT. `records` tests all uses in a file together, then splits the set until it has found the ones that change the code; those stay as byte offsets and are listed. Uses that are exact alone can still clash with each other, so it then joins the pieces again and keeps the largest set that agrees.
 
 `records` handles three kinds of use: an address sum (`*(short *)(DAT_0069def2 + i * 0x20)`), a fixed address inside a table (`DAT_006ac4b8` is `current_track.laps`), and a copy of a whole record through an invented type (`*(struct block_148 *)a = *(struct block_148 *)b`).
+
+`records` also takes function addresses, which is much quicker after adding one table. Run one pass at a time: `records`, `names`, `tidy`, `variables` and `match_split.py` all rewrite `src/match/`, and each already compiles in parallel.
+
+The byte check proves offsets inside a record, never the number of records. `tests/test_match_records.py` therefore checks that no table reaches over the next named global. When a header turns a plain name into a table, a file that still uses the plain form gets `DAT_<address>` back (`match_records.release_tables`), so that it can include the header.
+
+**Splitting frame structures.** Tools kept the locals of many functions in one structure (`_f`, `f`, `s`, `frame`) because that fixes the stack layout. `tools/match_split.py` turns the members into locals. It tries several declaration orders, because the order of the declarations decides the order of some operands, and it computes names that keep every slot for each order. A member that shares a word with another member, or a structure used as a whole, stays a structure. `--orders 48 --seed 1` tries more orders on the files that are left.
 
 **Naming variables.** `variables` (`tools/match_variables.py`) works out what each variable holds: the table it indexes, the parameter it is passed to, the member or call it is set from. Meanings spread through calls in both directions. The best way to help it is a row in `src/match/signatures.tsv`, which says what a function's parameters are; one row can name variables in a hundred files.
 

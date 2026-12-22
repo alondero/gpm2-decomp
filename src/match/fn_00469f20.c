@@ -17,29 +17,27 @@ int frame_controls(int first, int last, unsigned int flags);
 
 void draw_swap_car_panel(void)
 {
-    struct {
-        int cache;
-        int loop;
-        int x;
-        int result;
-    } f;
+    int the_result;
+    int this_loop;
+    int f;
+    int the_cache;
 
-    f.loop = 0;
-    f.x = 0x6e;
+    this_loop = 0;
+    f = 0x6e;
     frame_controls(1, panel_control_count - 1, 1);
-    for (; f.loop < 3; f.loop = f.loop + 1) {
-        if (f.loop == (page_choice_2[0] + 0)) {
+    for (; this_loop < 3; this_loop = this_loop + 1) {
+        if (this_loop == page_choice_2[0]) {
             text_colour = -0x24;
         }
         else {
             text_colour = 11;
         }
-        f.result = find_driver((int)player_team, f.loop) - 1;
-        if (0 <= f.result) {
-            draw_panel_text(driver_name(f.result), f.x, f.loop * 0x14 + 0x28, 0, (int)text_colour);
+        the_result = find_driver((int)player_team, this_loop) - 1;
+        if (0 <= the_result) {
+            draw_panel_text(driver_name(the_result), f, this_loop * 0x14 + 0x28, 0, (int)text_colour);
         }
-        LoadStringA(app_instance, f.loop + 0x3ae2, &text_buffer, 0xff);
-        f.cache = (int)&text_buffer;
-        draw_panel_text(f.cache, 0x14, f.loop * 0x14 + 0x28, 0, (int)text_colour);
+        LoadStringA(app_instance, this_loop + 0x3ae2, &text_buffer, 0xff);
+        the_cache = (int)&text_buffer;
+        draw_panel_text(the_cache, 0x14, this_loop * 0x14 + 0x28, 0, (int)text_colour);
     }
 }

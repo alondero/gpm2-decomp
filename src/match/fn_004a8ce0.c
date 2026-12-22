@@ -14,26 +14,24 @@ int start_events(void);
 
 void FUN_004a8ce0(int team)
 {
-    struct {
-        int part;
-        int offer;
-        int result;
-    } f;
+    int result_2;
+    int this_offer;
+    int this_part;
 
-    f.result = 1;
-    f.offer = 0;
+    result_2 = 1;
+    this_offer = 0;
     clear_events();
     if ((unsigned int)teams[team].absent == 0) {
-        for (f.part = 0; f.part < 3; f.part = f.part + 1) {
-            if (car_is_legal(team, f.part, (unsigned int *)&f.offer) == 0) {
-                if (find_driver(team, f.part) != 0) {
-                    add_event(10, team, 2, 10, f.part, f.offer, 0xffffffff);
-                    f.result = 0;
+        for (this_part = 0; this_part < 3; this_part = this_part + 1) {
+            if (car_is_legal(team, this_part, (unsigned int *)&this_offer) == 0) {
+                if (find_driver(team, this_part) != 0) {
+                    add_event(10, team, 2, 10, this_part, this_offer, 0xffffffff);
+                    result_2 = 0;
                 }
             }
         }
     }
-    if (f.result != 0) {
+    if (result_2 != 0) {
         stop_time_limit();
         page_choice_1 = 0;
         FUN_004a3d80();

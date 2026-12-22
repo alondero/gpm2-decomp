@@ -55,272 +55,270 @@ int strcpy();
 
 void draw_personnel_summary_page(void)
 {
-    struct frame {
-        char *slot18;
-        char *slot19;
-        char *slot17;
-        char *slot16;
-        char *slot15;
-        char *slot14;
-        char *slot13;
-        char *slot12;
-        char *slot11;
-        char *slot10;
-        char *slot9;
-        char *slot8;
-        char *slot7;
-        char *slot6;
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        char *slot20;
-        int iVar3;
-        unsigned int uVar4;
-        int loopj;
-        int switchi;
-        int ypos;
-        unsigned char *contract;
-        int engine_seasons;
-        char trimmed[92];
-        char trimmed_2[92];
-    } f;
+    char *slot18_2;
+    char *this_slot19;
+    char *slot17_2;
+    char *slot16_2;
+    char *slot15_2;
+    char *slot14_2;
+    char *slot13_2;
+    char *slot12_2;
+    char *slot11_2;
+    char *slot10_2;
+    char *slot9_2;
+    char *this_slot8;
+    char *slot7_2;
+    char *slot6_2;
+    char *slot5_2;
+    char *slot4_2;
+    char *slot3_2;
+    char *slot2_2;
+    char *slot1_2;
+    char *slot0_2;
+    char *slot20_2;
+    int local_2;
+    unsigned int local_1;
+    int this_loopj;
+    int switchi_2;
+    int the_ypos;
+    unsigned char *the_contract;
+    int engine_seasons_8;
+    char trimmed_3[92];
+    char trimmed_2[92];
 
-    f.switchi = 0;
+    switchi_2 = 0;
     draw_page_background(0x39);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b3b, &title_buffer, 0xff);
-    f.slot20 = &title_buffer;
+    slot20_2 = &title_buffer;
     LoadStringA(app_instance, 0x3b3a, &text_buffer, 0xff);
-    f.slot0 = &text_buffer;
-    draw_text_pair(f.slot0, f.slot20, 0x2d, 0x38);
+    slot0_2 = &text_buffer;
+    draw_text_pair(slot0_2, slot20_2, 0x2d, 0x38);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x22c3, &text_buffer, 0xff);
-    f.slot1 = &text_buffer;
-    draw_text(f.slot1, 0xa7, 0x79, 0);
+    slot1_2 = &text_buffer;
+    draw_text(slot1_2, 0xa7, 0x79, 0);
     LoadStringA(app_instance, 0x22c4, &text_buffer, 0xff);
-    f.slot2 = &text_buffer;
-    draw_text(f.slot2, 0x14e, 0x79, 0);
+    slot2_2 = &text_buffer;
+    draw_text(slot2_2, 0x14e, 0x79, 0);
     LoadStringA(app_instance, 0x22c5, &text_buffer, 0xff);
-    f.slot3 = &text_buffer;
-    draw_text(f.slot3, 0x7e, 0xf8, 0);
+    slot3_2 = &text_buffer;
+    draw_text(slot3_2, 0x7e, 0xf8, 0);
     LoadStringA(app_instance, 0x22c6, &text_buffer, 0xff);
-    f.slot4 = &text_buffer;
-    draw_text(f.slot4, 0x13e, 0xf8, 0);
+    slot4_2 = &text_buffer;
+    draw_text(slot4_2, 0x13e, 0xf8, 0);
     LoadStringA(app_instance, 0x22c7, &text_buffer, 0xff);
-    f.slot5 = &text_buffer;
-    draw_text(f.slot5, 0x129, 0x177, 0);
+    slot5_2 = &text_buffer;
+    draw_text(slot5_2, 0x129, 0x177, 0);
     LoadStringA(app_instance, 100, &text_buffer, 0xff);
-    f.slot6 = &text_buffer;
-    draw_text(f.slot6, 0x32, 0x5a, 0);
+    slot6_2 = &text_buffer;
+    draw_text(slot6_2, 0x32, 0x5a, 0);
     LoadStringA(app_instance, 0x65, &text_buffer, 0xff);
-    f.slot7 = &text_buffer;
-    draw_text(f.slot7, 0x121, 0x5a, 0);
-    f.ypos = 0x78;
-    for (f.loopj = 0; f.loopj < 5; f.loopj = f.loopj + 1) {
-        f.ypos = f.ypos + 0x14;
-        LoadStringA(app_instance, f.loopj + 0x66, &text_buffer, 0xff);
-        f.slot8 = &text_buffer;
-        draw_text(f.slot8, 0x31, f.ypos, 0);
+    slot7_2 = &text_buffer;
+    draw_text(slot7_2, 0x121, 0x5a, 0);
+    the_ypos = 0x78;
+    for (this_loopj = 0; this_loopj < 5; this_loopj = this_loopj + 1) {
+        the_ypos = the_ypos + 0x14;
+        LoadStringA(app_instance, this_loopj + 0x66, &text_buffer, 0xff);
+        this_slot8 = &text_buffer;
+        draw_text(this_slot8, 0x31, the_ypos, 0);
     }
-    f.ypos = 0xf8;
-    for (f.loopj = 0; f.loopj < 3; f.loopj = f.loopj + 1) {
-        f.ypos = f.ypos + 0x14;
-        LoadStringA(app_instance, f.loopj + 0x6b, &text_buffer, 0xff);
-        f.slot9 = &text_buffer;
-        draw_text(f.slot9, 0x31, f.ypos, 0);
+    the_ypos = 0xf8;
+    for (this_loopj = 0; this_loopj < 3; this_loopj = this_loopj + 1) {
+        the_ypos = the_ypos + 0x14;
+        LoadStringA(app_instance, this_loopj + 0x6b, &text_buffer, 0xff);
+        slot9_2 = &text_buffer;
+        draw_text(slot9_2, 0x31, the_ypos, 0);
     }
-    f.ypos = 0x146;
-    for (f.loopj = 0; f.loopj < 3; f.loopj = f.loopj + 1) {
-        f.ypos = f.ypos + 0x14;
-        LoadStringA(app_instance, f.loopj + 0x6e, &text_buffer, 0xff);
-        f.slot10 = &text_buffer;
-        draw_text(f.slot10, 0x31, f.ypos, 0);
+    the_ypos = 0x146;
+    for (this_loopj = 0; this_loopj < 3; this_loopj = this_loopj + 1) {
+        the_ypos = the_ypos + 0x14;
+        LoadStringA(app_instance, this_loopj + 0x6e, &text_buffer, 0xff);
+        slot10_2 = &text_buffer;
+        draw_text(slot10_2, 0x31, the_ypos, 0);
     }
     LoadStringA(app_instance, 0x71, &text_buffer, 0xff);
-    f.slot11 = &text_buffer;
-    draw_text(f.slot11, 0x129, 0x158, 0);
+    slot11_2 = &text_buffer;
+    draw_text(slot11_2, 0x129, 0x158, 0);
     text_colour = 0xdc;
-    for (f.switchi = 0; f.switchi < 0xf; f.switchi = f.switchi + 1) {
-        f.engine_seasons = -1;
-        f.uVar4 = -1;
-        f.trimmed_2[0] = 0;
-        switch(f.switchi) {
+    for (switchi_2 = 0; switchi_2 < 0xf; switchi_2 = switchi_2 + 1) {
+        engine_seasons_8 = -1;
+        local_1 = -1;
+        trimmed_2[0] = 0;
+        switch(switchi_2) {
         case 0:
-            strcpy(f.trimmed, (&manager_names)[teams[page_choice_1].manager]
+            strcpy(trimmed_3, (&manager_names)[teams[page_choice_1].manager]
                 );
-            draw_text(f.trimmed, 0x9e, 0x5a, 0);
+            draw_text(trimmed_3, 0x9e, 0x5a, 0);
             break;
         case 1:
-            sprintf(f.trimmed, s__s___s_0071aaac,
+            sprintf(trimmed_3, s__s___s_0071aaac,
                 tracks[(unsigned int)teams[page_choice_1].home_circuit].name,
                 (&country_names)
                 [tracks[(unsigned int)teams[page_choice_1].home_circuit].country]
                 );
-            draw_text(f.trimmed, 0x169, 0x5a, 0);
+            draw_text(trimmed_3, 0x169, 0x5a, 0);
             break;
         case 2:
-            f.iVar3 = find_designer(page_choice_1);
-            strcpy(f.trimmed, &designer_names + (char)designers[f.iVar3].id * 0x14);
-            if (0 < designers[f.iVar3].contract_left) {
-                f.iVar3 = (unsigned int)teams[page_choice_1].contracts[0].person;
-                if (f.iVar3 == 0x21) {
+            local_2 = find_designer(page_choice_1);
+            strcpy(trimmed_3, &designer_names + (char)designers[local_2].id * 0x14);
+            if (0 < designers[local_2].contract_left) {
+                local_2 = (unsigned int)teams[page_choice_1].contracts[0].person;
+                if (local_2 == 0x21) {
                     LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                    f.slot12 = &text_buffer;
-                    strcpy(f.trimmed_2, f.slot12);
+                    slot12_2 = &text_buffer;
+                    strcpy(trimmed_2, slot12_2);
                 }
-                else if (f.iVar3 == 0x20) {
-                    strcpy(f.trimmed_2, (char *)&teams[page_choice_1] + 0x3c6);
+                else if (local_2 == 0x20) {
+                    strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x3c6);
                 }
                 else {
-                    strcpy(f.trimmed_2, &designer_names + (char)designers[f.iVar3].id * 0x14);
+                    strcpy(trimmed_2, &designer_names + (char)designers[local_2].id * 0x14);
                 }
             }
             else {
-                strcpy(f.trimmed_2, f.trimmed);
+                strcpy(trimmed_2, trimmed_3);
             }
-            draw_text(f.trimmed, 0xa5, 0x8e, 0);
-            draw_text(f.trimmed_2, 0x14d, 0x8e, 0);
+            draw_text(trimmed_3, 0xa5, 0x8e, 0);
+            draw_text(trimmed_2, 0x14d, 0x8e, 0);
             break;
         case 3:
-            f.iVar3 = find_engineer(page_choice_1);
-            strcpy(f.trimmed, &engineer_names + (char)engineers[f.iVar3].id * 0x14);
-            if (0 < engineers[f.iVar3].contract_left) {
-                f.iVar3 = (unsigned int)teams[page_choice_1].contracts[1].person;
-                if (f.iVar3 == 0x21) {
+            local_2 = find_engineer(page_choice_1);
+            strcpy(trimmed_3, &engineer_names + (char)engineers[local_2].id * 0x14);
+            if (0 < engineers[local_2].contract_left) {
+                local_2 = (unsigned int)teams[page_choice_1].contracts[1].person;
+                if (local_2 == 0x21) {
                     LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                    f.slot13 = &text_buffer;
-                    strcpy(f.trimmed_2, f.slot13);
+                    slot13_2 = &text_buffer;
+                    strcpy(trimmed_2, slot13_2);
                 }
-                else if (f.iVar3 == 0x20) {
-                    strcpy(f.trimmed_2, (char *)&teams[page_choice_1] + 0x3fa);
+                else if (local_2 == 0x20) {
+                    strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x3fa);
                 }
                 else {
-                    strcpy(f.trimmed_2, &engineer_names + (char)engineers[f.iVar3].id * 0x14);
+                    strcpy(trimmed_2, &engineer_names + (char)engineers[local_2].id * 0x14);
                 }
             }
             else {
-                strcpy(f.trimmed_2, f.trimmed);
+                strcpy(trimmed_2, trimmed_3);
             }
-            draw_text(f.trimmed, 0xa5, 0xa2, 0);
-            draw_text(f.trimmed_2, 0x14d, 0xa2, 0);
+            draw_text(trimmed_3, 0xa5, 0xa2, 0);
+            draw_text(trimmed_2, 0x14d, 0xa2, 0);
             break;
         case 4:
-            f.iVar3 = find_mechanic(page_choice_1);
-            strcpy(f.trimmed, &mechanic_names + (char)designers[f.iVar3].id * 0x14);
-            if (0 < mechanics[f.iVar3].contract_left) {
-                f.iVar3 = (unsigned int)teams[page_choice_1].contracts[2].person;
-                if (f.iVar3 == 0x21) {
+            local_2 = find_mechanic(page_choice_1);
+            strcpy(trimmed_3, &mechanic_names + (char)designers[local_2].id * 0x14);
+            if (0 < mechanics[local_2].contract_left) {
+                local_2 = (unsigned int)teams[page_choice_1].contracts[2].person;
+                if (local_2 == 0x21) {
                     LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                    f.slot14 = &text_buffer;
-                    strcpy(f.trimmed_2, f.slot14);
+                    slot14_2 = &text_buffer;
+                    strcpy(trimmed_2, slot14_2);
                 }
-                else if (f.iVar3 == 0x20) {
-                    strcpy(f.trimmed_2, (char *)&teams[page_choice_1] + 0x42e);
+                else if (local_2 == 0x20) {
+                    strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x42e);
                 }
                 else {
-                    strcpy(f.trimmed_2, &mechanic_names + (char)mechanics[f.iVar3].id * 0x14);
+                    strcpy(trimmed_2, &mechanic_names + (char)mechanics[local_2].id * 0x14);
                 }
             }
             else {
-                strcpy(f.trimmed_2, f.trimmed);
+                strcpy(trimmed_2, trimmed_3);
             }
-            draw_text(f.trimmed, 0xa5, 0xb6, 0);
-            draw_text(f.trimmed_2, 0x14d, 0xb6, 0);
+            draw_text(trimmed_3, 0xa5, 0xb6, 0);
+            draw_text(trimmed_2, 0x14d, 0xb6, 0);
             break;
         case 5:
-            f.iVar3 = find_commercial_manager(page_choice_1);
-            strcpy(f.trimmed, &commercial_manager_names + (char)designers[f.iVar3].id * 0x14);
-            if (0 < commercial_managers[f.iVar3].contract_left) {
-                f.iVar3 = (unsigned int)teams[page_choice_1].contracts[3].person;
-                if (f.iVar3 == 0x21) {
+            local_2 = find_commercial_manager(page_choice_1);
+            strcpy(trimmed_3, &commercial_manager_names + (char)designers[local_2].id * 0x14);
+            if (0 < commercial_managers[local_2].contract_left) {
+                local_2 = (unsigned int)teams[page_choice_1].contracts[3].person;
+                if (local_2 == 0x21) {
                     LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                    f.slot15 = &text_buffer;
-                    strcpy(f.trimmed_2, f.slot15);
+                    slot15_2 = &text_buffer;
+                    strcpy(trimmed_2, slot15_2);
                 }
-                else if (f.iVar3 == 0x20) {
-                    strcpy(f.trimmed_2, (char *)&teams[page_choice_1] + 0x462);
+                else if (local_2 == 0x20) {
+                    strcpy(trimmed_2, (char *)&teams[page_choice_1] + 0x462);
                 }
                 else {
-                    strcpy(f.trimmed_2, &commercial_manager_names + (char)commercial_managers[f.iVar3].id * 0x14);
+                    strcpy(trimmed_2, &commercial_manager_names + (char)commercial_managers[local_2].id * 0x14);
                 }
             }
             else {
-                strcpy(f.trimmed_2, f.trimmed);
+                strcpy(trimmed_2, trimmed_3);
             }
-            draw_text(f.trimmed, 0xa5, 0xca, 0);
-            draw_text(f.trimmed_2, 0x14d, 0xca, 0);
+            draw_text(trimmed_3, 0xa5, 0xca, 0);
+            draw_text(trimmed_2, 0x14d, 0xca, 0);
             break;
         case 6:
             trim_name(&manufacturer_names +
                 engines[(unsigned int)teams[page_choice_1].engine].manufacturer *
-                0x14, f.trimmed);
-            strcat(f.trimmed, &DAT_0071aab4);
-            strcat(f.trimmed, (&country_names)
+                0x14, trimmed_3);
+            strcat(trimmed_3, &DAT_0071aab4);
+            strcat(trimmed_3, (&country_names)
                 [engines[(unsigned int)teams[page_choice_1].engine].country]);
-            f.engine_seasons = teams[page_choice_1].engine_seasons;
+            engine_seasons_8 = teams[page_choice_1].engine_seasons;
             if (teams[page_choice_1].engine_races_left != 16) {
                 trim_name(&manufacturer_names + (unsigned int)teams[page_choice_1].engine_races_left * 0x14,
-                    f.trimmed_2);
-                strcat(f.trimmed_2, &DAT_0071aab8);
-                strcat(f.trimmed_2, (&country_names)
+                    trimmed_2);
+                strcat(trimmed_2, &DAT_0071aab8);
+                strcat(trimmed_2, (&country_names)
                     [engines[(unsigned int)teams[page_choice_1].engine_races_left].country]);
             }
-            else if (0 <= f.engine_seasons) {
+            else if (0 <= engine_seasons_8) {
                 LoadStringA(app_instance, 0x106a, &text_buffer, 0xff);
-                f.slot16 = &text_buffer;
-                sprintf(f.trimmed_2, f.slot16, (unsigned int)f.engine_seasons);
+                slot16_2 = &text_buffer;
+                sprintf(trimmed_2, slot16_2, (unsigned int)engine_seasons_8);
             }
-            draw_text(f.trimmed, 0xa5, 0xde, 0);
-            draw_text(f.trimmed_2, 0x14d, 0xde, 0);
+            draw_text(trimmed_3, 0xa5, 0xde, 0);
+            draw_text(trimmed_2, 0x14d, 0xde, 0);
             break;
         case 7:
         case 8:
         case 9:
-            f.iVar3 = find_driver(page_choice_1, f.switchi - 7) - 1;
-            if (f.iVar3 < 0) break;
+            local_2 = find_driver(page_choice_1, switchi_2 - 7) - 1;
+            if (local_2 < 0) break;
             LoadStringA(app_instance, 0x22c8, &text_buffer, 0xff);
-            f.slot17 = &text_buffer;
-            sprintf(f.trimmed, f.slot17, driver_name(f.iVar3),
-                (unsigned int)drivers[f.iVar3].contract_races_left);
-            draw_text(f.trimmed, 0x7c, (f.switchi - 7) * 0x14 + 0x10c, 0);
-            f.contract = (unsigned char *)next_contract(page_choice_1, f.switchi - 7);
-            if (f.contract[0x30] != 0) {
-                f.iVar3 = (unsigned int)*f.contract;
-                if (f.iVar3 < 0x4e) {
+            slot17_2 = &text_buffer;
+            sprintf(trimmed_3, slot17_2, driver_name(local_2),
+                (unsigned int)drivers[local_2].contract_races_left);
+            draw_text(trimmed_3, 0x7c, (switchi_2 - 7) * 0x14 + 0x10c, 0);
+            the_contract = (unsigned char *)next_contract(page_choice_1, switchi_2 - 7);
+            if (the_contract[0x30] != 0) {
+                local_2 = (unsigned int)*the_contract;
+                if (local_2 < 0x4e) {
                     LoadStringA(app_instance, 0x22c8, &text_buffer, 0xff);
-                    f.slot19 = &text_buffer;
-                    sprintf(f.trimmed, f.slot19, driver_name(f.iVar3), (unsigned int)f.contract[6]);
-                    draw_text(f.trimmed, 0x143, (f.switchi - 7) * 0x14 + 0x10c, 0);
+                    this_slot19 = &text_buffer;
+                    sprintf(trimmed_3, this_slot19, driver_name(local_2), (unsigned int)the_contract[6]);
+                    draw_text(trimmed_3, 0x143, (switchi_2 - 7) * 0x14 + 0x10c, 0);
                 }
             }
             else {
                 LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
-                f.slot18 = &text_buffer;
-                draw_text(f.slot18, 0x143, (f.switchi - 7) * 0x14 + 0x10c, 0);
+                slot18_2 = &text_buffer;
+                draw_text(slot18_2, 0x143, (switchi_2 - 7) * 0x14 + 0x10c, 0);
             }
             break;
         case 10:
-            sprintf(f.trimmed, &DAT_0071aabc, (unsigned int)teams[page_choice_1].season_wins);
-            draw_text(f.trimmed, 0xd4, 0x158, 0);
+            sprintf(trimmed_3, &DAT_0071aabc, (unsigned int)teams[page_choice_1].season_wins);
+            draw_text(trimmed_3, 0xd4, 0x158, 0);
             break;
         case 0xb:
-            sprintf(f.trimmed, &DAT_0071aac0, (unsigned int)teams[page_choice_1].season_seconds);
-            draw_text(f.trimmed, 0xd4, 0x16c, 0);
+            sprintf(trimmed_3, &DAT_0071aac0, (unsigned int)teams[page_choice_1].season_seconds);
+            draw_text(trimmed_3, 0xd4, 0x16c, 0);
             break;
         case 0xc:
-            sprintf(f.trimmed, &DAT_0071aac4, (unsigned int)teams[page_choice_1].season_thirds);
-            draw_text(f.trimmed, 0xd4, 0x180, 0);
+            sprintf(trimmed_3, &DAT_0071aac4, (unsigned int)teams[page_choice_1].season_thirds);
+            draw_text(trimmed_3, 0xd4, 0x180, 0);
             break;
         case 0xd:
-            sprintf(f.trimmed, &DAT_0071aac8, (unsigned int)teams[page_choice_1].points);
-            draw_text(f.trimmed, 0x1cc, 0x158, 0);
+            sprintf(trimmed_3, &DAT_0071aac8, (unsigned int)teams[page_choice_1].points);
+            draw_text(trimmed_3, 0x1cc, 0x158, 0);
             break;
         case 0xe:
-            sprintf(f.trimmed, &DAT_0071aacc, teams[page_choice_1].position + 1);
-            draw_text(f.trimmed, 0x1cc, 0x178, 0);
+            sprintf(trimmed_3, &DAT_0071aacc, teams[page_choice_1].position + 1);
+            draw_text(trimmed_3, 0x1cc, 0x178, 0);
             break;
         default:
             icon_bar_action();

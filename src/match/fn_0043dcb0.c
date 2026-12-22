@@ -23,19 +23,15 @@ extern int shade_box();
 
 void team_logo_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int y;
-        int x;
-        int local_10;
-        int local_c;
-        int local_8;
-        int picture;
-    } _f;
-#pragma pack(pop)
+    int local_1;
+    int the_picture;
+    int k;
+    int n;
+    int local_3;
+    int local_c;
 
-    _f.local_8 = (mouse_x - panel_controls[2].left) / 0x26;
-    _f.picture = *(int *)DAT_00697430;
+    local_1 = (mouse_x - panel_controls[2].left) / 0x26;
+    the_picture = *(int *)DAT_00697430;
     switch (panel_control) {
     case 0:
         teams[page_choice_1].logo = *(char *)DAT_00697430;
@@ -56,19 +52,19 @@ void team_logo_panel_action(void)
         }
         return;
     case 2:
-        *(int *)DAT_00697430 = _f.local_8;
+        *(int *)DAT_00697430 = local_1;
         break;
     case 3:
-        *(int *)DAT_00697430 = _f.local_8 + 8;
+        *(int *)DAT_00697430 = local_1 + 8;
         break;
     case 4:
-        *(int *)DAT_00697430 = _f.local_8 + 0x10;
+        *(int *)DAT_00697430 = local_1 + 0x10;
         break;
     case 5:
-        *(int *)DAT_00697430 = _f.local_8 + 0x18;
+        *(int *)DAT_00697430 = local_1 + 0x18;
         break;
     case 6:
-        *(int *)DAT_00697430 = _f.local_8 + 0x20;
+        *(int *)DAT_00697430 = local_1 + 0x20;
         break;
     case 7:
         if (*(int *)DAT_00697430 % 8 != 0) {
@@ -104,15 +100,15 @@ void team_logo_panel_action(void)
         break;
     }
     if (panel_control != 0) {
-        _f.local_10 = panel_x + 0x19;
-        _f.local_c = panel_y + 0x37;
-        _f.x = _f.picture % 8 * 0x26 + _f.local_10;
-        _f.y = _f.picture / 8 * 0x26 + _f.local_c;
-        shade_box(_f.x - 2, _f.y - 2, 0x24, 0x24, 0x700);
-        draw_picture(_f.picture, _f.x, _f.y, 0x20, 0x20, graphics_buffer);
-        _f.x = *(int *)DAT_00697430 % 8 * 0x26 + _f.local_10;
-        _f.y = *(int *)DAT_00697430 / 8 * 0x26 + _f.local_c;
-        FUN_0043dc10(_f.x - 2, _f.y - 2, 0x24, 0x24, 0xb);
+        local_3 = panel_x + 0x19;
+        local_c = panel_y + 0x37;
+        k = the_picture % 8 * 0x26 + local_3;
+        n = the_picture / 8 * 0x26 + local_c;
+        shade_box(k - 2, n - 2, 0x24, 0x24, 0x700);
+        draw_picture(the_picture, k, n, 0x20, 0x20, graphics_buffer);
+        k = *(int *)DAT_00697430 % 8 * 0x26 + local_3;
+        n = *(int *)DAT_00697430 / 8 * 0x26 + local_c;
+        FUN_0043dc10(k - 2, n - 2, 0x24, 0x24, 0xb);
         refresh_panel();
     }
 }

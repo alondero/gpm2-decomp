@@ -19,60 +19,58 @@ int car_in_place(int place);
 
 void FUN_0049fa30(void)
 {
-    struct {
-        int final_output;
-        int final_measure;
-        int second_output;
-        int second_measure;
-        int first_output;
-        int first_measure;
-        int row;
-        int car;
-        int row_count;
-        int y;
-    } f;
+    int this_row_count;
+    int final_measure_3;
+    int the_row;
+    int this_second_output;
+    int b;
+    int second_measure_2;
+    int the_final_output;
+    int first_output_5;
+    int this_first_measure;
+    int other_car;
 
-    f.row = 0;
-    f.y = 0x20;
+    the_row = 0;
+    b = 0x20;
     if ((race_flags & 8) != 0) {
-        f.row_count = 3;
+        this_row_count = 3;
     }
     else {
-        f.row_count = 6;
+        this_row_count = 6;
     }
     text_colour = 10;
     goto row_loop_test;
 row_loop_increment:
-    f.row = f.row + 1;
+    the_row = the_row + 1;
 row_loop_test:
-    if (f.row < (f.row_count + 0)) {
+    if (the_row < (this_row_count + 0)) {
         {
-            f.y = f.y + 0xf;
-            f.car = car_in_place(f.row);
-            draw_text(driver_name((int)cars[f.car].driver), 0x2e, f.y, 0);
+            b = b + 0xf;
+            other_car = car_in_place(the_row);
+            draw_text(driver_name((int)cars[other_car].driver), 0x2e, b, 0);
             LoadStringA(app_instance, 0x1c02, &text_buffer, 0xff);
-            f.first_measure = (int)&text_buffer;
+            this_first_measure = (int)&text_buffer;
             LoadStringA(app_instance, 0x1c02, &text_buffer, 0xff);
-            f.first_output = (int)&text_buffer;
-            draw_text(f.first_output, 0x11c - text_width(f.first_measure, 0), f.y, 0);
+            first_output_5 = (int)&text_buffer;
+            draw_text(first_output_5, 0x11c - text_width(this_first_measure, 0), b, 0);
             draw_text(&team_names +
-                (unsigned int)teams[cars[f.car].team].name * 0x14, 0x9f,
-                f.y, 0);
-            if (f.row != 0) {
+                (unsigned int)teams[cars[other_car].team].name * 0x14, 0x9f,
+                b, 0);
+            if (the_row != 0) {
                 LoadStringA(app_instance, 0x1c03, &text_buffer, 0xff);
-                f.second_measure = (int)&text_buffer;
+                second_measure_2 = (int)&text_buffer;
                 LoadStringA(app_instance, 0x1c03, &text_buffer, 0xff);
-                f.second_output = (int)&text_buffer;
-                draw_text(f.second_output, 0x10e - text_width(f.second_measure, 0), f.y, 0);
+                this_second_output = (int)&text_buffer;
+                draw_text(this_second_output, 0x10e - text_width(second_measure_2, 0), b, 0);
             }
-            draw_number(f.row + 1, 0x21, f.y, 0);
+            draw_number(the_row + 1, 0x21, b, 0);
         }
         goto row_loop_increment;
     }
 row_loop_done:
     LoadStringA(app_instance, 0x1c04, &text_buffer, 0xff);
-    f.final_measure = (int)&text_buffer;
+    final_measure_3 = (int)&text_buffer;
     LoadStringA(app_instance, 0x1c04, &text_buffer, 0xff);
-    f.final_output = (int)&text_buffer;
-    draw_text(f.final_output, 0x10e - text_width(f.final_measure, 0), 0x2f, 0);
+    the_final_output = (int)&text_buffer;
+    draw_text(the_final_output, 0x10e - text_width(final_measure_3, 0), 0x2f, 0);
 }

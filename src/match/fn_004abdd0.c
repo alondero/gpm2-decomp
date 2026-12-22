@@ -7,7 +7,7 @@
 extern int DAT_0065123c;
 extern char DAT_0066d1cc;
 extern int DAT_0071879c;
-extern int DAT_007191ec;
+extern int wanted_music;
 int car_in_place(int place);
 int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
 int rand();
@@ -16,7 +16,7 @@ void FUN_004abdd0(int car)
 {
     int the_car;
 
-    if ((DAT_007191ec == 0) && ((rand() * 7) / 0x7fff == 0)) {
+    if ((wanted_music == 0) && ((rand() * 7) / 0x7fff == 0)) {
         if (DAT_0065123c < car) {
             the_car = car_in_place(DAT_0065123c);
             if (DAT_0071879c == the_car) {

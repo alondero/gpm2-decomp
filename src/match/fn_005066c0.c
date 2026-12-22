@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005066c0.
 
-extern int DAT_0057b2d2;
+extern int chat_window;
 __declspec(dllimport) int __stdcall DestroyWindow(int);
 
 int FUN_005066c0()
 {
-    if (DAT_0057b2d2 != 0) {
-        DestroyWindow(DAT_0057b2d2);
+    if (chat_window != 0) {
+        DestroyWindow(chat_window);
         return 1;
     } else {
         return 0;

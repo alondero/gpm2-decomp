@@ -45,7 +45,7 @@ extern char DAT_006514ce[];
 extern char DAT_006514d0[];
 extern char DAT_006514e0[];
 extern char DAT_00651596[];
-extern char DAT_006515a0[];
+extern char pit_is_busy[];
 extern char DAT_006515b0[];
 extern char DAT_00651b0c[];
 extern char DAT_00651b10[];
@@ -62,7 +62,7 @@ extern char DAT_0066d1ac[];
 extern char DAT_0066d200[];
 extern char DAT_0066d24e[];
 extern char DAT_0066d250[];
-extern char DAT_0066d252[];
+extern char laps_to_run[];
 extern char DAT_0066d260[];
 extern char DAT_0066d261[];
 extern char DAT_0066d262[];
@@ -88,7 +88,7 @@ extern char race_flags[];
 extern char DAT_0066e510[];
 extern int DAT_0066e53c;
 extern char DAT_006789d0[];
-extern char DAT_0067d82c[];
+extern char cars_on_track[];
 extern char DAT_0067d82e[];
 extern char DAT_0067d840[];
 extern char DAT_0067d9c6[];
@@ -102,7 +102,7 @@ extern char DAT_0067dbe0[];
 extern char DAT_00680f90[];
 extern char DAT_006907e0[];
 extern char DAT_0069cbb0[];
-extern char DAT_0069cf30[];
+extern char fastest_pit_times[];
 extern char DAT_006b1ca0[];
 extern char DAT_006b3380[];
 extern char DAT_00718768[];
@@ -113,34 +113,29 @@ extern int _msize();
 
 int write_race_state(int file)
 {
-#pragma pack(push, 1)
-    struct {
-        int buffer;
-        short buffer_2;
-        char pad_1[2];
-    } _f;
-#pragma pack(pop)
+    int the_buffer;
+    short buffer_2;
 
-    _f.buffer_2 = 1;
-    if (_lwrite(file, (int)&_f.buffer_2, 2) == -1) {
+    buffer_2 = 1;
+    if (_lwrite(file, (int)&buffer_2, 2) == -1) {
         return 0;
     }
-    _f.buffer_2 = 0;
-    if (_lwrite(file, (int)&_f.buffer_2, 2) == -1) {
+    buffer_2 = 0;
+    if (_lwrite(file, (int)&buffer_2, 2) == -1) {
         return 0;
     }
-    *(short *)&_f.buffer = _msize(DAT_0066e53c);
-    if (_lwrite(file, (int)&_f.buffer, 2) == -1) {
+    *(short *)&the_buffer = _msize(DAT_0066e53c);
+    if (_lwrite(file, (int)&the_buffer, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)&cars[0], _f.buffer & 0xffff) == -1) {
+    if (_lwrite(file, (int)&cars[0], the_buffer & 0xffff) == -1) {
         return 0;
     }
-    *(short *)&_f.buffer = 0x55c;
-    if (_lwrite(file, (int)&_f.buffer, 2) == -1) {
+    *(short *)&the_buffer = 0x55c;
+    if (_lwrite(file, (int)&the_buffer, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006515b0, _f.buffer & 0xffff) == -1) {
+    if (_lwrite(file, (int)DAT_006515b0, the_buffer & 0xffff) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_006907e0, 0x1f8) == -1) {
@@ -278,7 +273,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)DAT_00645dd8, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006515a0, 0x10) == -1) {
+    if (_lwrite(file, (int)pit_is_busy, 0x10) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_00651b78, 2) == -1) {
@@ -365,7 +360,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)DAT_0066d3c0, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0067d82c, 2) == -1) {
+    if (_lwrite(file, (int)cars_on_track, 2) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_0066e507, 1) == -1) {
@@ -410,7 +405,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)DAT_006b3380, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0069cf30, 0x30e) == -1) {
+    if (_lwrite(file, (int)fastest_pit_times, 0x30e) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_0067d840, 0x186) == -1) {
@@ -443,7 +438,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)DAT_0067dbe0, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0066d252, 2) == -1) {
+    if (_lwrite(file, (int)laps_to_run, 2) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)page_context, 2) == -1) {

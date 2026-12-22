@@ -15,7 +15,7 @@ extern char DAT_00651258[];
 extern char DAT_0065125a[];
 extern char DAT_00651256[];
 extern char DAT_0065125c[];
-extern short DAT_0066d252;
+extern short laps_to_run;
 extern unsigned char session_type;
 extern char session_started;
 extern char team_names[];
@@ -203,8 +203,8 @@ void FUN_005197b0(void)
         }
         draw_text((int)text_j, x_a + 0xdf, y_a, 0);
         laps_a = race_times[local_238_m].laps;
-        if (session_type == 5 && DAT_0066d252 < laps_a) {
-            laps_a = DAT_0066d252;
+        if (session_type == 5 && laps_to_run < laps_a) {
+            laps_a = laps_to_run;
         }
         if (session_type == 5 && laps_a != 0) {
             laps_a--;

@@ -19,52 +19,50 @@ unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int save_file(LPCSTR name, LPCCH buffer, UINT size);
 int FUN_004130c0(void);
 int show_page(unsigned int flags);
-unsigned int FUN_004a1b80(int car, int offset);
+unsigned int point_beside_car(int car, int offset);
 int sprintf();
 int strcpy();
 
 void FUN_004a39e0(int param_1)
 {
-    struct {
-        int row;
-        int helper_result;
-        char text[40];
-        int count;
-        int packed_index;
-        int dead_constant;
-        int unpack_index;
-    } frame;
+    int this_dead_constant;
+    int the_packed_index;
+    char text_5[40];
+    int the_unpack_index;
+    int row_o;
+    int the_helper_result;
+    int the_count;
 
-    frame.row = 0;
-    frame.count = 3;
-    frame.packed_index = 0x82;
-    frame.dead_constant = 0x12;
-    frame.dead_constant = 0x104;
-    sprintf(frame.text, s_tracks_track_d_ttd_00718a88, (int)track_number);
+    row_o = 0;
+    the_count = 3;
+    the_packed_index = 0x82;
+    this_dead_constant = 0x12;
+    this_dead_constant = 0x104;
+    sprintf(text_5, s_tracks_track_d_ttd_00718a88, (int)track_number);
     if ((param_1 == 1) || (param_1 == 2)) {
-        frame.count = 0x1a;
-        frame.packed_index = 0;
+        the_count = 0x1a;
+        the_packed_index = 0;
     }
-    frame.unpack_index = frame.packed_index;
-    for (; frame.row < frame.count; frame.row = frame.row + 1) {
-        frame.helper_result = FUN_004a1b80(frame.row, (int)cars[frame.row].lane_offset);
-        *(unsigned short *)(&grid_slots + frame.packed_index * 2) =
-            cars[frame.row].track_position;
-        frame.packed_index = frame.packed_index + 1;
-        *(unsigned short *)(&grid_slots + frame.packed_index * 2) =
-            cars[frame.row].x;
-        frame.packed_index = frame.packed_index + 1;
-        *(unsigned short *)(&grid_slots + frame.packed_index * 2) =
-            cars[frame.row].y;
-        frame.packed_index = frame.packed_index + 1;
-        *(unsigned short *)(&grid_slots + frame.packed_index * 2) =
-            cars[frame.row].heading;
-        frame.packed_index = frame.packed_index + 1;
-        *(unsigned short *)(&grid_slots + frame.packed_index * 2) =
-            cars[frame.row].lane_offset;
-        frame.packed_index = frame.packed_index + 1;
+    the_unpack_index = the_packed_index;
+    for (; row_o < the_count; row_o = row_o + 1) {
+        the_helper_result = point_beside_car(row_o, (int)cars[row_o].lane_offset);
+        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+            cars[row_o].track_position;
+        the_packed_index = the_packed_index + 1;
+        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+            cars[row_o].x;
+        the_packed_index = the_packed_index + 1;
+        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+            cars[row_o].y;
+        the_packed_index = the_packed_index + 1;
+        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+            cars[row_o].heading;
+        the_packed_index = the_packed_index + 1;
+        *(unsigned short *)(&grid_slots + the_packed_index * 2) =
+            cars[row_o].lane_offset;
+        the_packed_index = the_packed_index + 1;
     }
-    strcpy(&DAT_006be700, frame.text);
+    strcpy(&DAT_006be700, text_5);
     FUN_004130c0(0);
     if ((param_1 == 2) || (param_1 == 4)) {
         save_file(&DAT_006be700, &grid_slots, 0x140);
@@ -73,21 +71,21 @@ void FUN_004a39e0(int param_1)
         load_file(&DAT_006be700, &grid_slots, 0x140);
     }
     if ((param_1 == 1) || (param_1 == 3)) {
-        for (frame.row = 0; frame.row < frame.count; frame.row = frame.row + 1) {
-            cars[frame.row].track_position =
-                *(unsigned short *)(&grid_slots + frame.unpack_index * 2);
-            frame.unpack_index = frame.unpack_index + 1;
-            cars[frame.row].x =
-                (&track_path)[cars[frame.row].track_position];
-            cars[frame.row].y =
-                *(unsigned short *)(&DAT_00678a02 + cars[frame.row].track_position * 2);
-            frame.unpack_index = frame.unpack_index + 2;
-            cars[frame.row].heading =
-                *(unsigned short *)(&grid_slots + frame.unpack_index * 2);
-            frame.unpack_index = frame.unpack_index + 1;
-            cars[frame.row].lane_offset =
-                *(unsigned short *)(&grid_slots + frame.unpack_index * 2);
-            frame.unpack_index = frame.unpack_index + 1;
+        for (row_o = 0; row_o < the_count; row_o = row_o + 1) {
+            cars[row_o].track_position =
+                *(unsigned short *)(&grid_slots + the_unpack_index * 2);
+            the_unpack_index = the_unpack_index + 1;
+            cars[row_o].x =
+                (&track_path)[cars[row_o].track_position];
+            cars[row_o].y =
+                *(unsigned short *)(&DAT_00678a02 + cars[row_o].track_position * 2);
+            the_unpack_index = the_unpack_index + 2;
+            cars[row_o].heading =
+                *(unsigned short *)(&grid_slots + the_unpack_index * 2);
+            the_unpack_index = the_unpack_index + 1;
+            cars[row_o].lane_offset =
+                *(unsigned short *)(&grid_slots + the_unpack_index * 2);
+            the_unpack_index = the_unpack_index + 1;
         }
     }
     show_page(0);

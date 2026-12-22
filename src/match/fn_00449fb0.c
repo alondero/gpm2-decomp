@@ -18,15 +18,11 @@ extern int add_panel_control();
 
 void add_customise_buttons(int buttons)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_8;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int local_1;
+    int local_2;
 
-    _f.local_4 = panel_x;
-    _f.local_8 = panel_y;
+    local_1 = panel_x;
+    local_2 = panel_y;
     panel_x = 0;
     panel_y = 0;
     control_pictures = common_button_pictures;
@@ -55,6 +51,6 @@ void add_customise_buttons(int buttons)
             }
         }
     }
-    panel_x = _f.local_4;
-    panel_y = _f.local_8;
+    panel_x = local_1;
+    panel_y = local_2;
 }

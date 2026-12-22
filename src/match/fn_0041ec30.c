@@ -32,114 +32,112 @@ int strcpy();
 
 void FUN_0041ec30(int param_1, int redraw)
 {
-    struct {
-        int cache;
-        int rowtext;
-        int row;
-        char text[52];
-        int value;
-        int y;
-        int name;
-        int color;
-        int x;
-        int dead8;
-        int y2;
-    } frame;
+    int this_color;
+    char this_text[52];
+    int value_4;
+    int the_cache;
+    int a;
+    int c;
+    int dead8_7;
+    int the_row;
+    int the_rowtext;
+    int the_y2;
+    int this_name;
 
-    frame.y = 0x49;
-    frame.y2 = 0x99;
-    frame.x = 0xe6;
+    c = 0x49;
+    the_y2 = 0x99;
+    a = 0xe6;
     LoadStringA(app_instance, 0x25e4, &text_buffer, 0xff);
-    frame.cache = (int)&text_buffer;
-    strcpy(frame.text, (char *)frame.cache);
-    frame.y = frame.y + (param_1 << 4);
+    the_cache = (int)&text_buffer;
+    strcpy(this_text, (char *)the_cache);
+    c = c + (param_1 << 4);
     if ((param_1 == -1) && (page_choice_1 == 0)) {
         LoadStringA(app_instance, 0x1942, &text_buffer, 0xff);
-        frame.rowtext = (int)&text_buffer;
-        frame.name = &team_names + (unsigned int)teams[player_team].name * 0x14;
-        frame.value = -1;
+        the_rowtext = (int)&text_buffer;
+        this_name = &team_names + (unsigned int)teams[player_team].name * 0x14;
+        value_4 = -1;
         if (page_choice_2 == -1) {
-            frame.color = 0xdc;
+            this_color = 0xdc;
         }
         else {
-            frame.color = 0xb;
+            this_color = 0xb;
         }
     }
     else {
         if (page_choice_1 == 0) {
-            frame.dead8 = 0xf;
+            dead8_7 = 0xf;
         }
         else {
             param_1 = param_1 + 0x10;
-            frame.dead8 = 0x20;
+            dead8_7 = 0x20;
         }
-        frame.row = param_1;
-        if (page_choice_2 + page_choice_1 == frame.row) {
-            frame.color = 0xdc;
+        the_row = param_1;
+        if (page_choice_2 + page_choice_1 == the_row) {
+            this_color = 0xdc;
         }
         else {
-            if (FUN_0041d4d0((int)staff_kind, frame.row) != 0xe) {
-                frame.color = 100;
+            if (FUN_0041d4d0((int)staff_kind, the_row) != 0xe) {
+                this_color = 100;
             }
             else {
-                frame.color = 0xb;
+                this_color = 0xb;
             }
         }
         switch(staff_kind) {
         case 4:
-            frame.rowtext = &designer_names + (char)designers[frame.row].id * 0x14;
-            frame.name = &team_names +
-                (unsigned int)teams[(char)designers[frame.row].team].name * 0x14;
-            frame.value = (int)(char)designers[frame.row].ability;
-            if (((unsigned int)teams[(char)designers[frame.row].team].control == 2) ||
-                ((char)designers[frame.row].team == '\r')) {
-                frame.name = frame.text;
+            the_rowtext = &designer_names + (char)designers[the_row].id * 0x14;
+            this_name = &team_names +
+                (unsigned int)teams[(char)designers[the_row].team].name * 0x14;
+            value_4 = (int)(char)designers[the_row].ability;
+            if (((unsigned int)teams[(char)designers[the_row].team].control == 2) ||
+                ((char)designers[the_row].team == '\r')) {
+                this_name = this_text;
             }
             break;
         case 5:
-            frame.rowtext = &engineer_names + (char)engineers[frame.row].id * 0x14;
-            frame.name = &team_names +
-                (unsigned int)teams[(char)engineers[frame.row].team].name * 0x14;
-            frame.value = (int)(char)engineers[frame.row].ability;
-            if (((unsigned int)teams[(char)engineers[frame.row].team].control == 2) ||
-                ((char)engineers[frame.row].team == '\r')) {
-                frame.name = frame.text;
+            the_rowtext = &engineer_names + (char)engineers[the_row].id * 0x14;
+            this_name = &team_names +
+                (unsigned int)teams[(char)engineers[the_row].team].name * 0x14;
+            value_4 = (int)(char)engineers[the_row].ability;
+            if (((unsigned int)teams[(char)engineers[the_row].team].control == 2) ||
+                ((char)engineers[the_row].team == '\r')) {
+                this_name = this_text;
             }
             break;
         case 6:
-            frame.rowtext = &mechanic_names + (char)mechanics[frame.row].id * 0x14;
-            frame.name = &team_names +
-                (unsigned int)teams[(char)mechanics[frame.row].team].name * 0x14;
-            frame.value = (int)(char)mechanics[frame.row].ability;
-            if (((unsigned int)teams[(char)mechanics[frame.row].team].control == 2) ||
-                ((char)mechanics[frame.row].team == '\r')) {
-                frame.name = frame.text;
+            the_rowtext = &mechanic_names + (char)mechanics[the_row].id * 0x14;
+            this_name = &team_names +
+                (unsigned int)teams[(char)mechanics[the_row].team].name * 0x14;
+            value_4 = (int)(char)mechanics[the_row].ability;
+            if (((unsigned int)teams[(char)mechanics[the_row].team].control == 2) ||
+                ((char)mechanics[the_row].team == '\r')) {
+                this_name = this_text;
             }
             break;
         case 7:
-            frame.rowtext = &commercial_manager_names + (char)commercial_managers[frame.row].id * 0x14;
-            frame.name = &team_names +
-                (unsigned int)teams[(char)commercial_managers[frame.row].team].name * 0x14;
-            frame.value = (int)(char)commercial_managers[frame.row].ability;
-            if (((unsigned int)teams[(char)commercial_managers[frame.row].team].control == 2) ||
-                ((char)commercial_managers[frame.row].team == '\r')) {
-                frame.name = frame.text;
+            the_rowtext = &commercial_manager_names + (char)commercial_managers[the_row].id * 0x14;
+            this_name = &team_names +
+                (unsigned int)teams[(char)commercial_managers[the_row].team].name * 0x14;
+            value_4 = (int)(char)commercial_managers[the_row].ability;
+            if (((unsigned int)teams[(char)commercial_managers[the_row].team].control == 2) ||
+                ((char)commercial_managers[the_row].team == '\r')) {
+                this_name = this_text;
             }
             break;
         }
     }
-    draw_panel_text(frame.rowtext, 0x14, frame.y, 0, frame.color);
-    draw_panel_text(frame.name, frame.y2, frame.y, 0, frame.color);
-    if (frame.value < 0) {
-        draw_panel_text(&DAT_00715dfc, frame.x, frame.y, 0, frame.color);
+    draw_panel_text(the_rowtext, 0x14, c, 0, this_color);
+    draw_panel_text(this_name, the_y2, c, 0, this_color);
+    if (value_4 < 0) {
+        draw_panel_text(&DAT_00715dfc, a, c, 0, this_color);
     }
-    else if (frame.color == 0xdc) {
-        draw_panel_text((&PTR_s_xxxxxxxxxx_007160f0)[frame.value], frame.x, frame.y, 0, frame.color);
+    else if (this_color == 0xdc) {
+        draw_panel_text((&PTR_s_xxxxxxxxxx_007160f0)[value_4], a, c, 0, this_color);
     }
     else {
-        draw_panel_text((&PTR_s_Fair_0071cd30)[frame.value], frame.x, frame.y, 0, frame.color);
+        draw_panel_text((&PTR_s_Fair_0071cd30)[value_4], a, c, 0, this_color);
     }
     if (redraw != 0) {
-        show_area(panel_x, frame.y + panel_y, panel_width, 0x10);
+        show_area(panel_x, c + panel_y, panel_width, 0x10);
     }
 }

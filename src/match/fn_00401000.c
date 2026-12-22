@@ -15,7 +15,7 @@
 
 extern unsigned int DAT_0058aa10;
 extern unsigned char race_page_open;
-extern unsigned int DAT_006be6fc;
+extern unsigned int class_instance;
 extern unsigned int window_dc;
 extern unsigned int DAT_006dc714;
 extern unsigned int framebuffer;
@@ -37,7 +37,7 @@ int FUN_004056c0(void);
 unsigned int FUN_00407f50(void);
 int FUN_00408400(void);
 int FUN_00408990(void);
-int FUN_0040fba0(void);
+int clear_screen(void);
 int FUN_0042b4e0(void);
 int FUN_0042bf70(void);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -79,7 +79,7 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *tex
     else {
         DAT_006dc714 = 0;
     }
-    DAT_006be6fc = param_1;
+    class_instance = param_1;
     f.dc = GetDC((HWND)0x0);
     if (f.dc != (HDC)0x0) {
         f.caps = GetDeviceCaps(f.dc, 0x26) & 0x100;
@@ -127,11 +127,11 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *tex
     DAT_0058aa10 = framebuffer;
     f.dib_copy = DAT_0058aa10;
     f.dib_address = (int)&DAT_0058aa10;
-    FUN_0040fba0(10);
+    clear_screen(10);
     FUN_0044ddc0();
     FUN_00402e20();
     FUN_004013c0();
-    FUN_0040fba0(10);
+    clear_screen(10);
     if (FUN_00408400() == 0) {
         return 0;
     }

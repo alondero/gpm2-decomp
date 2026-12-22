@@ -11,7 +11,7 @@ extern unsigned int panel_flags;
 extern int panel_control;
 extern unsigned int panel_event;
 int draw_panel_control(int control, unsigned char flags);
-int FUN_004074b0(void);
+int panel_control_under_mouse(void);
 int FUN_004505d0(void);
 int FUN_0046f430(int control);
 
@@ -20,7 +20,7 @@ void FUN_00406ec0(void)
     panel_flags = panel_flags | 4;
     if (((pressed_key == 0) && (panel_control == 9999)) ||
         (panel_controls[panel_control].type == 10)) {
-        panel_control = FUN_004074b0();
+        panel_control = panel_control_under_mouse();
         if (panel_control != 9999) {
             if (((((&DAT_006e575c)[panel_control * 0x40] & 1) == 1) == 0)) {
                 if (panel_controls[panel_control].type == 4) {

@@ -13,33 +13,31 @@ int atol();
 
 void driver_salary_panel_action(void)
 {
-    struct {
-        int i;
-        long lVar1;
-    } s;
+    int i;
+    long local_1;
 
-    s.i = 0;
+    i = 0;
     if (panel_control == -1) {
         next_panel_text_field(2, 4);
     }
     else if (panel_control == 0) {
-        for (; s.i < 3; s.i = s.i + 1) {
-            s.lVar1 = atol(&panel_text + (s.i + 2) * 50);
-            switch (s.i) {
+        for (; i < 3; i = i + 1) {
+            local_1 = atol(&panel_text + (i + 2) * 50);
+            switch (i) {
             case 0:
-                drivers[page_choice_2].salary = s.lVar1;
+                drivers[page_choice_2].salary = local_1;
                 drivers[page_choice_2].asking_price =
                     drivers[page_choice_2].salary;
                 *(unsigned int *)(scratch_buffer + 0x2c) = drivers[page_choice_2].asking_price;
                 *(unsigned int *)(scratch_buffer + 4) = drivers[page_choice_2].salary;
                 break;
             case 1:
-                drivers[page_choice_2].race_bonus = s.lVar1;
-                *(long *)(scratch_buffer + 0x18) = s.lVar1;
+                drivers[page_choice_2].race_bonus = local_1;
+                *(long *)(scratch_buffer + 0x18) = local_1;
                 break;
             case 2:
-                drivers[page_choice_2].championship_bonus = s.lVar1;
-                *(long *)(scratch_buffer + 0x1c) = s.lVar1;
+                drivers[page_choice_2].championship_bonus = local_1;
+                *(long *)(scratch_buffer + 0x1c) = local_1;
                 break;
             }
         }

@@ -11,27 +11,23 @@ extern int rand();
 
 void FUN_004197a0(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int local_8;
-        int driver;
-    } _f;
-#pragma pack(pop)
+    int the_driver;
+    int local_1;
 
-    _f.local_8 = 0;
-    _f.driver = 0x4e;
+    local_1 = 0;
+    the_driver = 0x4e;
     do {
         DAT_006b7428 = rand() * 0x1e / 0x7fff + 0x1e;
     } while (drivers[DAT_006b7428].team <= 0xd);
-    drivers[_f.driver] = drivers[DAT_006b7428];
-    drivers[_f.driver].season_wins = 0;
-    drivers[_f.driver].team = 0xe;
-    drivers[_f.driver].season_points = 0;
-    memset((int)(drivers[_f.driver].result), -1, 0x11);
-    drivers[_f.driver].latest_points = 0;
-    drivers[_f.driver].latest_position = 0xff;
-    drivers[_f.driver].championships = 0;
-    drivers[_f.driver].field_65 = 0;
-    drivers[_f.driver].morale = 0;
-    teams[player_team].driver_talks[_f.driver] = 0;
+    drivers[the_driver] = drivers[DAT_006b7428];
+    drivers[the_driver].season_wins = 0;
+    drivers[the_driver].team = 0xe;
+    drivers[the_driver].season_points = 0;
+    memset((int)(drivers[the_driver].result), -1, 0x11);
+    drivers[the_driver].latest_points = 0;
+    drivers[the_driver].latest_position = 0xff;
+    drivers[the_driver].championships = 0;
+    drivers[the_driver].field_65 = 0;
+    drivers[the_driver].morale = 0;
+    teams[player_team].driver_talks[the_driver] = 0;
 }

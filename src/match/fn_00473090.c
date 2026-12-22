@@ -7,34 +7,32 @@ extern char ui_mode;
 
 void set_controls_on(int first, int last, unsigned int on, int style)
 {
-    struct frame {
-        int index;
-        int width;
-    } f;
+    int index_2;
+    int the_width;
 
-    f.index = first;
-    f.width = 0x59;
+    index_2 = first;
+    the_width = 0x59;
     switch (style) {
     case 0:
-        f.width = 0x59;
+        the_width = 0x59;
         break;
     case 1:
-        f.width = 0xb;
+        the_width = 0xb;
         break;
     case 2:
-        f.width = 1;
+        the_width = 1;
         break;
     }
     if (ui_mode == 10) {
-        for (; f.index <= last; f.index++) {
-            panel_controls[f.index].picture = ((on < 1) ? 0 : 2) + f.width;
-            panel_controls[f.index].pressed_picture = panel_controls[f.index].picture - 1;
+        for (; index_2 <= last; index_2++) {
+            panel_controls[index_2].picture = ((on < 1) ? 0 : 2) + the_width;
+            panel_controls[index_2].pressed_picture = panel_controls[index_2].picture - 1;
         }
     }
     else {
-        for (; f.index <= last; f.index++) {
-            page_controls[f.index].picture = ((on < 1) ? 0 : 2) + f.width;
-            page_controls[f.index].pressed_picture = page_controls[f.index].picture - 1;
+        for (; index_2 <= last; index_2++) {
+            page_controls[index_2].picture = ((on < 1) ? 0 : 2) + the_width;
+            page_controls[index_2].pressed_picture = page_controls[index_2].picture - 1;
         }
     }
 }

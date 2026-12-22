@@ -9,7 +9,7 @@
 extern unsigned int page_choice_1;
 extern unsigned int page_choice_2;
 extern unsigned char team_names;
-extern unsigned int DAT_006b7430;
+extern unsigned int sponsor_order;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
@@ -21,49 +21,47 @@ int restore_area(int x, int y, int width, int height);
 
 void FUN_0041ac80(int param_1, int redraw)
 {
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int row;
-        int y;
-        int x;
-        int end;
-    } frame;
+    int this_end;
+    int this_row;
+    int text_3;
+    int f;
+    int text_2;
+    int g;
+    int the_text;
 
-    frame.row = page_choice_1;
-    frame.y = 0x55;
-    frame.end = page_choice_2;
-    frame.x = 0x154;
+    this_row = page_choice_1;
+    g = 0x55;
+    this_end = page_choice_2;
+    f = 0x154;
     if (param_1 != 0) {
         restore_area(0x1e, 100, 0x176, 0xcd);
     }
-    if (frame.row + 10 < frame.end) {
-        frame.end = frame.row + 10;
+    if (this_row + 10 < this_end) {
+        this_end = this_row + 10;
     }
-    for (; (frame.row + 0) < frame.end; frame.row = frame.row + 1) {
-        frame.y = frame.y + 0x14;
-        draw_panel_text(driver_name((&DAT_006b7430)[frame.row]), 0x23, frame.y, 0, 0xb);
+    for (; this_row < this_end; this_row = this_row + 1) {
+        g = g + 0x14;
+        draw_panel_text(driver_name((&sponsor_order)[this_row]), 0x23, g, 0, 0xb);
         draw_panel_text(&team_names +
-            (unsigned int)teams[(unsigned int)drivers[(&DAT_006b7430)[frame.row]].team].name
-            * 0x14, 0x9b, frame.y, 0, 0xb);
-        if (drivers[(&DAT_006b7430)[frame.row]].absence_cause == 0) {
+            (unsigned int)teams[(unsigned int)drivers[(&sponsor_order)[this_row]].team].name
+            * 0x14, 0x9b, g, 0, 0xb);
+        if (drivers[(&sponsor_order)[this_row]].absence_cause == 0) {
             LoadStringA(app_instance, 0x23b3, &text_buffer, 0xff);
-            frame.text_3 = (int)&text_buffer;
-            draw_panel_text(frame.text_3, 0xfa, frame.y, 0, 0xb);
+            the_text = (int)&text_buffer;
+            draw_panel_text(the_text, 0xfa, g, 0, 0xb);
         }
         else {
             LoadStringA(app_instance, 0x235e, &text_buffer, 0xff);
-            frame.text_2 = (int)&text_buffer;
-            draw_panel_text(frame.text_2, 0xfa, frame.y, 0, 0xb);
+            text_2 = (int)&text_buffer;
+            draw_panel_text(text_2, 0xfa, g, 0, 0xb);
         }
-        if (drivers[(&DAT_006b7430)[frame.row]].absence_cause == 'd') {
+        if (drivers[(&sponsor_order)[this_row]].absence_cause == 'd') {
             LoadStringA(app_instance, 0xc85, &text_buffer, 0xff);
-            frame.text = (int)&text_buffer;
-            draw_text(frame.text, frame.x, frame.y, 0);
+            text_3 = (int)&text_buffer;
+            draw_text(text_3, f, g, 0);
         }
         else {
-            draw_number((int)(char)drivers[(&DAT_006b7430)[frame.row]].absence_races, frame.x, frame.y, 0);
+            draw_number((int)(char)drivers[(&sponsor_order)[this_row]].absence_races, f, g, 0);
         }
     }
     if (redraw != 0) {

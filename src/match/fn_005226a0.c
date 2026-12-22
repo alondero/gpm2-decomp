@@ -3,19 +3,19 @@
 
 #include "car.h"
 
-int FUN_005226a0(int record, int part)
+int split_time(int record, int part)
 {
     int result;
 
     switch (part) {
     case 0:
-        result = (int)((int)cars[record].field_594);
+        result = (int)((int)cars[record].time_at_line);
         break;
     case 1:
-        result = (int)((int)cars[record].field_57c);
+        result = (int)((int)cars[record].time_at_split_1);
         break;
     case 2:
-        result = (int)((int)cars[record].field_588);
+        result = (int)((int)cars[record].time_at_split_2);
         break;
     }
     return result;

@@ -5,7 +5,7 @@ extern char DAT_00505fb0[];
 extern int DAT_0053e888;
 extern int DAT_00542390;
 extern int DAT_005423ac;
-extern int DAT_0057b2d2;
+extern int chat_window;
 extern int DAT_0057b2d6;
 extern int DAT_0057b2da;
 extern int DAT_0057b2de;
@@ -35,77 +35,72 @@ extern int strlen();
 
 int __stdcall FUN_00505ac0(int handle, int message, int wparam, int lparam)
 {
-#pragma pack(push, 1)
-    struct {
-        int format;
-        int format_2;
-        int local_1b0;
-        char pad_1[4];
-        int local_1a8;
-        int local_1a4;
-        int local_1a0;
-        char pad_2[4];
-        int metrics;
-        char pad_3[52];
-        int local_160;
-        int local_15c;
-        char rect[16];
-        int lparam;
-        int dc;
-        char local_140;
-        char pad_4[3];
-        char paint[64];
-        char text[252];
-    } _f;
-#pragma pack(pop)
+    int format_b;
+    int format_2;
+    int local_6;
+    char unused_7[4];
+    int local_5;
+    int local_4;
+    int local_1a0;
+    char unused_6[4];
+    int the_metrics;
+    char unused_5[52];
+    int local_3;
+    int local_2;
+    char rect_2[16];
+    int lparam_l;
+    int dc_2;
+    char local_140;
+    char the_paint[64];
+    char this_text[252];
 
-    _f.local_140 = 0x41;
+    local_140 = 0x41;
     switch ((unsigned int)message) {
     case 0x112:
         switch (wparam) {
         case 1:
-            _f.local_15c = (int)DAT_00505fb0;
-            DialogBoxParamA(app_instance, 0x89, DAT_0057b2d2, _f.local_15c, 0);
+            local_2 = (int)DAT_00505fb0;
+            DialogBoxParamA(app_instance, 0x89, chat_window, local_2, 0);
             break;
         }
         break;
     case 0xf:
-        _f.dc = BeginPaint(handle, (int)_f.paint);
-        EndPaint(handle, (int)_f.paint);
+        dc_2 = BeginPaint(handle, (int)the_paint);
+        EndPaint(handle, (int)the_paint);
         break;
     case 1:
-        _f.dc = GetDC(handle);
-        GetTextMetricsA(_f.dc, (int)&_f.metrics);
-        GetClientRect(handle, (int)_f.rect);
+        dc_2 = GetDC(handle);
+        GetTextMetricsA(dc_2, (int)&the_metrics);
+        GetClientRect(handle, (int)rect_2);
         DAT_005423ac = CreateWindowExA(0, (int)DAT_0071ba58, 0, 0x50600000, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
         DAT_0057b2d6 = DAT_005423ac;
         DAT_0053e888 = FUN_0050a790(handle);
         DAT_0057b2da = DAT_0053e888;
         LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
-        _f.format_2 = (int)text_buffer;
-        sprintf((int)_f.text, _f.format_2);
-        GetTextExtentPoint32A(_f.dc, (int)_f.text, strlen((int)_f.text), (int)&_f.local_1a0);
-        _f.local_160 = _f.local_1a0;
-        DAT_00542390 = CreateWindowExA(0, (int)DAT_0071ba60, (int)_f.text, 0x50000001, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
+        format_2 = (int)text_buffer;
+        sprintf((int)this_text, format_2);
+        GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&local_1a0);
+        local_3 = local_1a0;
+        DAT_00542390 = CreateWindowExA(0, (int)DAT_0071ba60, (int)this_text, 0x50000001, 0, 0, 0, 0, handle, 0, GetWindowLongA(handle, -6), 0);
         DAT_0057b2de = DAT_00542390;
-        ReleaseDC(handle, _f.dc);
+        ReleaseDC(handle, dc_2);
         SetFocus(DAT_0053e888);
         return 0;
     case 5:
         if (wparam == 0 || wparam == 2) {
-            _f.dc = GetDC(handle);
-            GetTextMetricsA(_f.dc, (int)&_f.metrics);
-            _f.local_1a4 = lparam & 0xffff;
-            _f.local_1a8 = (unsigned int)lparam >> 0x10 & 0xffff;
-            SetWindowPos(DAT_005423ac, 0, 5, 5, _f.local_1a4 - 0xa, _f.local_1a8 - (_f.metrics * 2 + 0x18) - _f.metrics, 4);
-            SetWindowPos(DAT_0053e888, 0, 5, _f.local_1a8 - (_f.metrics * 2 + 0x18), _f.local_1a4 - 0xa, _f.metrics + 0xa, 4);
+            dc_2 = GetDC(handle);
+            GetTextMetricsA(dc_2, (int)&the_metrics);
+            local_4 = lparam & 0xffff;
+            local_5 = (unsigned int)lparam >> 0x10 & 0xffff;
+            SetWindowPos(DAT_005423ac, 0, 5, 5, local_4 - 0xa, local_5 - (the_metrics * 2 + 0x18) - the_metrics, 4);
+            SetWindowPos(DAT_0053e888, 0, 5, local_5 - (the_metrics * 2 + 0x18), local_4 - 0xa, the_metrics + 0xa, 4);
             LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
-            _f.format = (int)text_buffer;
-            sprintf((int)_f.text, _f.format);
-            GetTextExtentPoint32A(_f.dc, (int)_f.text, strlen((int)_f.text), (int)&_f.local_1b0);
-            _f.local_160 = _f.local_1b0 + 0x14;
-            SetWindowPos(DAT_00542390, 0, _f.local_1a4 - (_f.local_160 + 0xf), _f.local_1a8 - (_f.metrics + 0xa), _f.local_160 + 0xa, _f.metrics + 5, 4);
-            ReleaseDC(handle, _f.dc);
+            format_b = (int)text_buffer;
+            sprintf((int)this_text, format_b);
+            GetTextExtentPoint32A(dc_2, (int)this_text, strlen((int)this_text), (int)&local_6);
+            local_3 = local_6 + 0x14;
+            SetWindowPos(DAT_00542390, 0, local_4 - (local_3 + 0xf), local_5 - (the_metrics + 0xa), local_3 + 0xa, the_metrics + 5, 4);
+            ReleaseDC(handle, dc_2);
             return 0;
         }
         break;
@@ -117,14 +112,14 @@ int __stdcall FUN_00505ac0(int handle, int message, int wparam, int lparam)
         }
         break;
     case 0x24:
-        _f.lparam = lparam;
-        *(int *)(_f.lparam + 0x18) = 0xaa;
-        *(int *)(_f.lparam + 0x1c) = 0xc8;
+        lparam_l = lparam;
+        *(int *)(lparam_l + 0x18) = 0xaa;
+        *(int *)(lparam_l + 0x1c) = 0xc8;
         break;
     case 6:
         break;
     case 2:
-        DAT_0057b2d2 = 0;
+        chat_window = 0;
         return 0;
     case 0x10:
         DestroyWindow(handle);

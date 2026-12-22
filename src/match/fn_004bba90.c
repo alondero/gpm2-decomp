@@ -4,32 +4,28 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int FUN_004e2c10();
+extern int wing_reference_angle();
 extern int rand();
 
 void FUN_004bba90(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int seat;
-        int team;
-        int part;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int the_part;
+    int local_8;
+    int the_team;
+    int the_seat;
 
-    for (_f.team = 0; _f.team < 0xd; _f.team++) {
-        if (teams[_f.team].control == 1) {
+    for (the_team = 0; the_team < 0xd; the_team++) {
+        if (teams[the_team].control == 1) {
             continue;
         }
-        _f.local_4 = FUN_004e2c10();
-        _f.local_4 -= teams[_f.team].quality + rand() * 0xa / 0x7fff + 4;
-        for (_f.seat = 0; _f.seat < 3; _f.seat++) {
-            _f.part = (int)(chassis[_f.team][_f.seat].part);
-            *(short *)(_f.part + 0x18) = _f.local_4;
-            *(short *)(_f.part + 0x16) = *(short *)(_f.part + 0x18) - 7;
-            if (*(short *)(_f.part + 0x16) < 5) {
-                *(short *)(_f.part + 0x16) = 5;
+        local_8 = wing_reference_angle();
+        local_8 -= teams[the_team].quality + rand() * 0xa / 0x7fff + 4;
+        for (the_seat = 0; the_seat < 3; the_seat++) {
+            the_part = (int)(chassis[the_team][the_seat].part);
+            *(short *)(the_part + 0x18) = local_8;
+            *(short *)(the_part + 0x16) = *(short *)(the_part + 0x18) - 7;
+            if (*(short *)(the_part + 0x16) < 5) {
+                *(short *)(the_part + 0x16) = 5;
             }
         }
     }

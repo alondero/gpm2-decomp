@@ -13,7 +13,7 @@ extern int page_choice_1;
 extern int page_choice_3;
 extern char team_names;
 extern unsigned char DAT_0069eee4;
-extern int DAT_006b7414;
+extern int asking_price;
 extern int DAT_006b7424;
 extern unsigned int DAT_006b7568;
 extern unsigned char text_buffer;
@@ -28,7 +28,7 @@ extern char DAT_00715f40;
 int draw_text(unsigned char *text, int x, int y, int font);
 unsigned char * driver_name(int driver);
 int FUN_004290b0(int driver);
-int FUN_00429720(int driver);
+int driver_can_be_approached(int driver);
 unsigned int FUN_0042b270(unsigned int team, unsigned int role);
 int driver_is_known(int driver);
 int find_driver(unsigned int team, unsigned int seat);
@@ -39,117 +39,115 @@ int sprintf();
 
 void FUN_00428a40(void)
 {
-    struct {
-        char *slot9;
-        char *slot8;
-        char *slot7;
-        char *slot6;
-        char *slot5;
-        char *slot4;
-        char *slot3;
-        char *slot2;
-        char *slot1;
-        char *slot0;
-        int driver;
-        char trimmed[80];
-        unsigned int team;
-        int amount;
-        int y;
-        int x;
-        char text[300];
-        unsigned int seat;
-    } f;
+    char *this_slot9;
+    char *slot8_3;
+    char *slot7_3;
+    char *slot6_3;
+    char *slot5_3;
+    char *slot4_3;
+    char *slot3_3;
+    char *slot2_3;
+    char *slot1_3;
+    char *slot0_3;
+    int this_driver;
+    char the_trimmed[80];
+    unsigned int other_team;
+    int amount_4;
+    int i;
+    int g;
+    char this_text[300];
+    unsigned int seat_index;
 
-    f.y = 0x54;
-    f.x = panel_x + 0x19;
+    i = 0x54;
+    g = panel_x + 0x19;
     text_colour = 0xb;
     if (staff_kind == 8) {
-        f.team = (unsigned int)drivers[DAT_006b7568].team;
-        f.seat = (unsigned int)drivers[DAT_006b7568].seat;
-        f.amount = FUN_0042b270(f.team, f.seat);
+        other_team = (unsigned int)drivers[DAT_006b7568].team;
+        seat_index = (unsigned int)drivers[DAT_006b7568].seat;
+        amount_4 = FUN_0042b270(other_team, seat_index);
         if (page_subject == 0xe) {
             if (driver_is_known(page_choice_1) != 0) {
-                f.y = f.y + 0x10;
+                i = i + 0x10;
                 LoadStringA(app_instance, 0x3bb2, &text_buffer, 0xff);
-                f.slot0 = &text_buffer;
-                draw_text(f.slot0, f.x, f.y, 0);
+                slot0_3 = &text_buffer;
+                draw_text(slot0_3, g, i, 0);
             }
             else {
-                f.y = f.y + 0x10;
+                i = i + 0x10;
                 LoadStringA(app_instance, 0x220c, &text_buffer, 0xff);
-                f.slot1 = &text_buffer;
-                draw_text(f.slot1, f.x, f.y, 0);
+                slot1_3 = &text_buffer;
+                draw_text(slot1_3, g, i, 0);
             }
-            if (DAT_006b7414 != 0) {
-                trim_name(DAT_0069c920, f.trimmed);
+            if (asking_price != 0) {
+                trim_name(DAT_0069c920, the_trimmed);
                 LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
-                f.slot2 = &text_buffer;
-                sprintf(f.text, f.slot2, prefixed_money_text(&DAT_00715f3c, DAT_006b7414), f.trimmed);
-                f.y = f.y + 0x10;
-                draw_text(f.text, f.x, f.y, 0);
-                f.y = f.y + 0x10;
-                f.y = f.y + 0x10;
+                slot2_3 = &text_buffer;
+                sprintf(this_text, slot2_3, prefixed_money_text(&DAT_00715f3c, asking_price), the_trimmed);
+                i = i + 0x10;
+                draw_text(this_text, g, i, 0);
+                i = i + 0x10;
+                i = i + 0x10;
                 LoadStringA(app_instance, 0x1fec, &text_buffer, 0xff);
-                f.slot3 = &text_buffer;
-                draw_text(f.slot3, f.x, f.y, 0);
-                if (f.amount != 0) {
+                slot3_3 = &text_buffer;
+                draw_text(slot3_3, g, i, 0);
+                if (amount_4 != 0) {
                     LoadStringA(app_instance, 0x1fe0, &text_buffer, 0xff);
-                    f.slot4 = &text_buffer;
-                    sprintf(f.text, f.slot4, f.trimmed,
-                        driver_name((&DAT_0069eee4)[(page_choice_3 + 4 + 0x40000000 - 0x40000000) * 0x34 + f.team * 0xe78]),
-                        money_text(f.amount));
-                    f.y = f.y + 0x10;
-                    draw_text(f.text, f.x, f.y, 0);
+                    slot4_3 = &text_buffer;
+                    sprintf(this_text, slot4_3, the_trimmed,
+                        driver_name((&DAT_0069eee4)[(page_choice_3 + 4 + 0x40000000 - 0x40000000) * 0x34 + other_team * 0xe78]),
+                        money_text(amount_4));
+                    i = i + 0x10;
+                    draw_text(this_text, g, i, 0);
                 }
             }
         }
         else {
-            f.driver = find_driver((int)player_team, page_choice_3) - 1;
-            if (FUN_00429720(DAT_006b7424) == 0) {
+            this_driver = find_driver((int)player_team, page_choice_3) - 1;
+            if (driver_can_be_approached(DAT_006b7424) == 0) {
                 LoadStringA(app_instance, 0x3b8a, &text_buffer, 0xff);
-                f.slot5 = &text_buffer;
-                sprintf(f.text, f.slot5,
+                slot5_3 = &text_buffer;
+                sprintf(this_text, slot5_3,
                     driver_name(page_choice_1),
                     &team_names +
                     (unsigned int)teams[(unsigned int)drivers[page_choice_1].team].name
                     * 0x14,
                     driver_name(page_choice_1));
-                draw_text(f.text, f.x, f.y, 0);
-                f.y = f.y + 0x10;
+                draw_text(this_text, g, i, 0);
+                i = i + 0x10;
                 return;
                 goto join;
             }
-            if ((FUN_004290b0(f.driver) == 0) || (f.driver < 0)) {
+            if ((FUN_004290b0(this_driver) == 0) || (this_driver < 0)) {
                 LoadStringA(app_instance, 0x1fea, &text_buffer, 0xff);
-                f.slot6 = &text_buffer;
-                draw_text(f.slot6, f.x, f.y, 0);
+                slot6_3 = &text_buffer;
+                draw_text(slot6_3, g, i, 0);
             }
             else {
                 LoadStringA(app_instance, 0x2782, &text_buffer, 0xff);
-                f.slot7 = &text_buffer;
-                sprintf(f.text, f.slot7,
+                slot7_3 = &text_buffer;
+                sprintf(this_text, slot7_3,
                     driver_name(page_choice_1),
-                    (unsigned int)drivers[f.driver].contract_races_left);
-                draw_text(f.text, f.x, f.y, 0);
-                f.y = f.y + 0x10;
+                    (unsigned int)drivers[this_driver].contract_races_left);
+                draw_text(this_text, g, i, 0);
+                i = i + 0x10;
             }
         join:
-            f.y = f.y + 0x20;
-            if (DAT_006b7414 != 0) {
+            i = i + 0x20;
+            if (asking_price != 0) {
                 LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
-                f.slot8 = &text_buffer;
-                sprintf(f.text, f.slot8, prefixed_money_text(&DAT_00715f40, DAT_006b7414), DAT_0069c920);
-                draw_text(f.text, f.x, f.y, 0);
-                f.y = f.y + 0x20;
+                slot8_3 = &text_buffer;
+                sprintf(this_text, slot8_3, prefixed_money_text(&DAT_00715f40, asking_price), DAT_0069c920);
+                draw_text(this_text, g, i, 0);
+                i = i + 0x20;
             }
-            if (f.amount != 0) {
+            if (amount_4 != 0) {
                 LoadStringA(app_instance, 0x1fe0, &text_buffer, 0xff);
-                f.slot9 = &text_buffer;
-                sprintf(f.text, f.slot9, f.trimmed,
-                    driver_name((&DAT_0069eee4)[(page_choice_3 + 4 + 0x40000000 - 0x40000000) * 0x34 + f.team * 0xe78]),
-                    money_text(f.amount));
-                f.y = f.y + 0x10;
-                draw_text(f.text, f.x, f.y, 0);
+                this_slot9 = &text_buffer;
+                sprintf(this_text, this_slot9, the_trimmed,
+                    driver_name((&DAT_0069eee4)[(page_choice_3 + 4 + 0x40000000 - 0x40000000) * 0x34 + other_team * 0xe78]),
+                    money_text(amount_4));
+                i = i + 0x10;
+                draw_text(this_text, g, i, 0);
             }
         }
     }

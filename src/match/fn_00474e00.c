@@ -8,19 +8,16 @@ int strcpy();
 
 void FUN_00474e00(int param_1, char *text)
 {
-    struct {
-        char currency;
-        char padding[3];
-        char buffer[52];
-    } local_38;
+    char the_buffer[52];
+    char the_currency;
 
-    local_38.currency = '$';
+    the_currency = '$';
     if (DAT_00716250 == 1) {
-        local_38.currency = -0x5d;
+        the_currency = -0x5d;
     }
     else if (DAT_00716250 == 2) {
-        local_38.currency = 'Y';
+        the_currency = 'Y';
     }
-    sprintf(local_38.buffer, s__c__ld_00717dc8, (int)local_38.currency, param_1);
-    strcpy(text, local_38.buffer);
+    sprintf(the_buffer, s__c__ld_00717dc8, (int)the_currency, param_1);
+    strcpy(text, the_buffer);
 }

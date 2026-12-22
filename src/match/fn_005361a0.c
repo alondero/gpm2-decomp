@@ -1,19 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005361a0.
 
+#include "network.h"
+
 extern char DAT_00536840[];
 extern char DAT_005370e0[];
-extern int DAT_005424ec;
+extern int connection_window;
 extern int DAT_005488f8;
 extern int DAT_005498c4;
 extern int DAT_005498d4;
 extern int DAT_0054b840;
-extern char DAT_0054cb90[];
+extern char computer_name[];
 extern char DAT_0054cc30;
 extern char DAT_0054ccb0[];
-extern int DAT_0054ccc4;
 extern int network_player;
-extern char DAT_0071c810[];
+extern char short_team_names[];
 extern int DAT_0071c8c4;
 extern int DAT_0071c8d8;
 extern int centre_window();
@@ -26,7 +27,7 @@ int __stdcall FUN_005361a0(int handle, int param_2, int param_3, int param_4)
     switch (param_2) {
     case 0x110:
         DAT_005498c4 = 2;
-        centre_window(handle, DAT_005424ec);
+        centre_window(handle, connection_window);
         return 1;
     case 0x111:
         switch ((unsigned int)param_3) {
@@ -35,17 +36,17 @@ int __stdcall FUN_005361a0(int handle, int param_2, int param_3, int param_4)
             DAT_0071c8c4 = 0;
             network_player = 1;
             DAT_0054b840 = (int)DAT_005370e0;
-            DialogBoxParamA(DAT_005488f8, 0x6b, DAT_005424ec, DAT_0054b840, 0);
+            DialogBoxParamA(DAT_005488f8, 0x6b, connection_window, DAT_0054b840, 0);
             return 1;
         case 0x3ef:
             DAT_0071c8d8 = 2;
-            strcpy((int)DAT_0054ccb0, (int)DAT_0054cb90);
-            DAT_0054ccc4 = 0;
-            strcpy((int)(DAT_0054ccb0 + 0x18), (int)DAT_0071c810);
+            strcpy((int)DAT_0054ccb0, (int)computer_name);
+            link_machines[0].conversation = 0;
+            strcpy((int)(link_machines[0].team_name), (int)short_team_names);
             DAT_0071c8c4 = 1;
             EndDialog(handle, 0);
             DAT_005498d4 = (int)DAT_00536840;
-            DialogBoxParamA(DAT_005488f8, 0x67, DAT_005424ec, DAT_005498d4, 0);
+            DialogBoxParamA(DAT_005488f8, 0x67, connection_window, DAT_005498d4, 0);
             return 1;
         case 2:
         case 0x3eb:

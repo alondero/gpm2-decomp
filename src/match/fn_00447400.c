@@ -22,25 +22,21 @@ extern int restore_control_area();
 
 void car_colours_panel_action(void)
 {
-#pragma pack(push, 1)
-    struct {
-        int control_value;
-        int local_18;
-        int local_14;
-        int control_value_2;
-        int team;
-        int livery;
-        int local_4;
-    } _f;
-#pragma pack(pop)
+    int this_team;
+    int this_livery;
+    int local_8;
+    int control_value_7;
+    int local_14;
+    int local_18;
+    int control_value_2;
 
-    _f.team = 0;
-    _f.local_4 = scratch_buffer;
+    this_team = 0;
+    local_8 = scratch_buffer;
     switch (panel_control) {
     case 1:
-        for (; _f.team < 0xd; _f.team++) {
-            teams[_f.team].livery = *(char *)(_f.local_4);
-            _f.local_4 += 4;
+        for (; this_team < 0xd; this_team++) {
+            teams[this_team].livery = *(char *)(local_8);
+            local_8 += 4;
         }
     case 0:
         close_panel(4);
@@ -54,16 +50,16 @@ void car_colours_panel_action(void)
         }
         return;
     case 2:
-        _f.livery = page_choice_2;
+        this_livery = page_choice_2;
         page_choice_2 = -1;
         if (ui_mode == 0xa) {
-            _f.control_value_2 = panel_controls[panel_control].value;
+            control_value_2 = panel_controls[panel_control].value;
         }
         else {
-            _f.control_value_2 = page_controls[active_control].value;
+            control_value_2 = page_controls[active_control].value;
         }
-        FUN_00447300(_f.control_value_2, 1);
-        FUN_00447300(_f.livery, 1);
+        FUN_00447300(control_value_2, 1);
+        FUN_00447300(this_livery, 1);
         page_choice_3 = 0;
         FUN_00447270(1);
         shade_control(2, 0);
@@ -71,45 +67,45 @@ void car_colours_panel_action(void)
         return;
     default:
         if (page_choice_3 == 0) {
-            _f.livery = page_choice_2;
+            this_livery = page_choice_2;
             if (ui_mode == 0xa) {
                 page_choice_2 = panel_controls[panel_control].value;
             }
             else {
                 page_choice_2 = page_controls[active_control].value;
             }
-            FUN_00447300(_f.livery, 1);
+            FUN_00447300(this_livery, 1);
             FUN_00447300(page_choice_2, 1);
             page_choice_3 = 1;
             FUN_00447270(1);
             enable_control(2, 1);
         }
         else {
-            _f.livery = teams[page_choice_2].livery;
+            this_livery = teams[page_choice_2].livery;
             if (ui_mode == 0xa) {
-                _f.local_14 = panel_controls[panel_control].value;
+                local_14 = panel_controls[panel_control].value;
             }
             else {
-                _f.local_14 = page_controls[active_control].value;
+                local_14 = page_controls[active_control].value;
             }
-            teams[page_choice_2].livery = teams[_f.local_14].livery;
+            teams[page_choice_2].livery = teams[local_14].livery;
             if (ui_mode == 0xa) {
-                _f.local_18 = panel_controls[panel_control].value;
+                local_18 = panel_controls[panel_control].value;
             }
             else {
-                _f.local_18 = page_controls[active_control].value;
+                local_18 = page_controls[active_control].value;
             }
-            teams[_f.local_18].livery = (char)_f.livery;
-            _f.livery = page_choice_2;
+            teams[local_18].livery = (char)this_livery;
+            this_livery = page_choice_2;
             page_choice_2 = -1;
             if (ui_mode == 0xa) {
-                _f.control_value = panel_controls[panel_control].value;
+                control_value_7 = panel_controls[panel_control].value;
             }
             else {
-                _f.control_value = page_controls[active_control].value;
+                control_value_7 = page_controls[active_control].value;
             }
-            FUN_00447300(_f.control_value, 1);
-            FUN_00447300(_f.livery, 1);
+            FUN_00447300(control_value_7, 1);
+            FUN_00447300(this_livery, 1);
             page_choice_3 = 0;
             FUN_00447270(1);
             shade_control(2, 0);

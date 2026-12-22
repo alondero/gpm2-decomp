@@ -9,39 +9,37 @@ extern unsigned char DAT_006ba6f1;
 
 void FUN_0040ed20(void)
 {
-    struct frame {
-        unsigned int i;
-        unsigned int j;
-        unsigned char auStack_38 [48];
-        int count;
-    } f;
+    int this_count;
+    unsigned char the_auStack[48];
+    unsigned int i;
+    unsigned int j;
 
-    f.count = 0;
+    this_count = 0;
     DAT_006b9558 = 0;
     DAT_006ba6f1 = 0;
-    for (f.i = 0; (int)f.i < 10; f.i = f.i + 1) {
-        if (*(unsigned short *)(&DAT_0069c880 + f.i * 4) != 0xfa) {
-            (&DAT_006ba680)[f.count * 2] = (&DAT_0069c880)[f.i * 4];
-            (&DAT_006ba681)[f.count * 2] = 1;
-            f.count = f.count + 1;
+    for (j = 0; (int)j < 10; j = j + 1) {
+        if (*(unsigned short *)(&DAT_0069c880 + j * 4) != 0xfa) {
+            (&DAT_006ba680)[this_count * 2] = (&DAT_0069c880)[j * 4];
+            (&DAT_006ba681)[this_count * 2] = 1;
+            this_count = this_count + 1;
             DAT_006ba6f1++;
         }
     }
-    for (f.i = 0; (int)f.i < 0x30; f.i = f.i + 1) {
-        f.j = 0;
-        for (; (int)(unsigned int)DAT_006ba6f1 > (int)f.j; f.j = f.j + 1) {
-            if ((unsigned int)(unsigned char)(&DAT_006ba680)[f.j * 2] == f.i) {
+    for (j = 0; (int)j < 0x30; j = j + 1) {
+        i = 0;
+        for (; (int)(unsigned int)DAT_006ba6f1 > (int)i; i = i + 1) {
+            if ((unsigned int)(unsigned char)(&DAT_006ba680)[i * 2] == j) {
                 break;
             }
         }
-        if (DAT_006ba6f1 == f.j) {
-            f.auStack_38[DAT_006b9558] = (unsigned char)f.i;
+        if (DAT_006ba6f1 == i) {
+            the_auStack[DAT_006b9558] = (unsigned char)j;
             DAT_006b9558++;
         }
     }
-    for (f.i = 0; (int)f.i < (int)(unsigned int)DAT_006b9558; f.i = f.i + 1) {
-        (&DAT_006ba680)[f.count * 2] = f.auStack_38[f.i];
-        (&DAT_006ba681)[f.count * 2] = 0;
-        f.count = f.count + 1;
+    for (j = 0; (int)j < (int)(unsigned int)DAT_006b9558; j = j + 1) {
+        (&DAT_006ba680)[this_count * 2] = the_auStack[j];
+        (&DAT_006ba681)[this_count * 2] = 0;
+        this_count = this_count + 1;
     }
 }

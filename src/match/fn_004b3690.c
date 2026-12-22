@@ -11,7 +11,7 @@ typedef DWORD MCIERROR;
 
 extern unsigned short game_options;
 extern unsigned int main_window;
-extern unsigned char DAT_00715008;
+extern unsigned char media_folder;
 extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern char s_gpm2_wal__0071946c[];
@@ -27,7 +27,7 @@ void FUN_004b3690(unsigned int param_1, LPCSTR name)
 
     file = _lopen(name, 0);
     if (file == -1) {
-        strcpy(text, &DAT_00715008);
+        strcpy(text, &media_folder);
         text[3] = 0;
         if ((game_options & 2) != 0) {
             strcat(text, s_gpm2_wav__00719460);

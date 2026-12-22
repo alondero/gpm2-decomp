@@ -96,8 +96,8 @@ struct car {
     unsigned char best_lap_is_new;      /* +0x504 */
     unsigned char best_lap_number;      /* +0x505 */
     unsigned short field_506;           /* +0x506 */
-    short field_508;                    /* +0x508 */
-    short field_50a;                    /* +0x50a */
+    short pit_x;                        /* +0x508 where the car stands or turns off in the pits */
+    short pit_y;                        /* +0x50a */
     char unknown_50c;                   /* +0x50c */
     unsigned char pit_wish;             /* +0x50d how much the driver wants to stop */
     short incident_point;               /* +0x50e track_position where a coming failure happens */
@@ -122,16 +122,16 @@ struct car {
     short weight;                       /* +0x576 copied from chassis */
     short pit_position;                 /* +0x578 place along the pit lane */
     short pit_progress;                 /* +0x57a ticks along the pit lane, of 190 */
-    short field_57c[6];                 /* +0x57c */
-    short field_588[6];                 /* +0x588 */
-    short field_594[6];                 /* +0x594 */
-    unsigned char field_5a0;            /* +0x5a0 */
+    short time_at_split_1[6];           /* +0x57c lap, hours, minutes, seconds, fraction; lap -1 is none */
+    short time_at_split_2[6];           /* +0x588 the same */
+    short time_at_line[6];              /* +0x594 the same */
+    unsigned char last_split;           /* +0x5a0 FUN_0049a8f0 always leaves 0 */
     unsigned char stability;            /* +0x5a1 */
     short field_5a2;                    /* +0x5a2 */
     short field_5a4;                    /* +0x5a4 */
     short field_5a6;                    /* +0x5a6 */
     short field_5a8;                    /* +0x5a8 */
-    short field_5aa;                    /* +0x5aa */
+    short provisional_grid_slot;        /* +0x5aa 9999 is none; compared with grid_slot for strings 0x2705 and 0x2706 */
     char unknown_5ac[4];                /* +0x5ac */
     short field_5b0;                    /* +0x5b0 */
     short field_5b2;                    /* +0x5b2 */

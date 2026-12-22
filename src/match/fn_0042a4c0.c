@@ -15,29 +15,25 @@ extern int memcpy();
 
 void FUN_0042a4c0(int control, int redraw)
 {
-#pragma pack(push, 1)
-    struct {
-        int driver;
-        int x;
-        int buffer;
-    } _f;
-#pragma pack(pop)
+    int the_buffer;
+    int the_driver;
+    int x;
 
     if (redraw != 0) {
         shade_area((control - 2) % 4 * 0x96 + 0x2d, (control - 2) / 4 * 0x11 + 0x46, 0x6c, 0x10, 0x700);
     }
-    _f.driver = panel_controls[control].value;
-    _f.buffer = (int)(&drivers[_f.driver]);
+    the_driver = panel_controls[control].value;
+    the_buffer = (int)(&drivers[the_driver]);
     if ((DAT_006b7580 + 0) == control) {
         text_colour = 0xdc;
-        memcpy((int)(DAT_006adb20 + 0x3504), _f.buffer, 0xae);
+        memcpy((int)(DAT_006adb20 + 0x3504), the_buffer, 0xae);
     }
     else {
         text_colour = 0xb;
     }
-    _f.x = draw_text(driver_name_from_byte(*(char *)(_f.buffer)), (control - 2) % 4 * 0x96 + 0x2d, (control - 2) / 4 * 0x11 + 0x46, 0);
-    if (*(unsigned char *)(_f.buffer + 0x30) != 0) {
-        draw_text("  *", _f.x, (control - 2) / 4 * 0x11 + 0x46, 0);
+    x = draw_text(driver_name_from_byte(*(char *)(the_buffer)), (control - 2) % 4 * 0x96 + 0x2d, (control - 2) / 4 * 0x11 + 0x46, 0);
+    if (*(unsigned char *)(the_buffer + 0x30) != 0) {
+        draw_text("  *", x, (control - 2) / 4 * 0x11 + 0x46, 0);
     }
     if (redraw != 0) {
         show_area((control - 2) % 4 * 0x96 + 0x2d, (control - 2) / 4 * 0x11 + 0x46, 0x90, 0x10);

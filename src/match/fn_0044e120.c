@@ -26,12 +26,12 @@ extern unsigned int control_count;
 extern unsigned int active_control;
 int no_key_action(void);
 int stop_page_timer(void);
-int FUN_00451550(void);
+int hide_control_label(void);
 
 void start_page(unsigned int draw, unsigned int handler, unsigned int key_handler, int stop_timer)
 {
     DAT_00717608 = 1;
-    FUN_00451550();
+    hide_control_label();
     DAT_00690a04 = 0;
     control_count = 1;
     page_flags = 0;

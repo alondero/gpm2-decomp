@@ -19,55 +19,53 @@ int draw_box(int x, int y, int width, int height, int style);
 
 void draw_customise_teams_panel(void)
 {
-    struct {
-        int text;
-        int text_2;
-        int text_3;
-        int text_4;
-        int text_5;
-        int text_6;
-        int text_7;
-        int loop;
-        int y;
-    } f;
+    int this_loop;
+    int text_2;
+    int the_text;
+    int text_3;
+    int f;
+    int text_4;
+    int text_6;
+    int text_7;
+    int text_5;
 
     draw_panel_title(0);
-    for (f.loop = 0; f.loop < 0xd; f.loop = f.loop + 1) {
-        f.y = f.loop * 0x12 + 0x57;
-        draw_box(0x20c, f.y - 1, 0x11, 0x11, 1);
-        draw_box(0x1da, f.y - 1, 0x11, 0x11, 1);
-        draw_box(0x23e, f.y - 1, 0x11, 0x11, 1);
+    for (this_loop = 0; this_loop < 0xd; this_loop = this_loop + 1) {
+        f = this_loop * 0x12 + 0x57;
+        draw_box(0x20c, f - 1, 0x11, 0x11, 1);
+        draw_box(0x1da, f - 1, 0x11, 0x11, 1);
+        draw_box(0x23e, f - 1, 0x11, 0x11, 1);
     }
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1236, &text_buffer, 0xff);
-    f.text_7 = (int)&text_buffer;
-    draw_text(f.text_7, 0x23, 0x46, 0);
+    the_text = (int)&text_buffer;
+    draw_text(the_text, 0x23, 0x46, 0);
     LoadStringA(app_instance, 0x1237, &text_buffer, 0xff);
-    f.text_6 = (int)&text_buffer;
-    draw_text(f.text_6, 0xf0, 0x46, 0);
+    text_2 = (int)&text_buffer;
+    draw_text(text_2, 0xf0, 0x46, 0);
     LoadStringA(app_instance, 0x1238, &text_buffer, 0xff);
-    f.text_5 = (int)&text_buffer;
-    draw_text(f.text_5, 0x181, 0x46, 0);
+    text_3 = (int)&text_buffer;
+    draw_text(text_3, 0x181, 0x46, 0);
     LoadStringA(app_instance, 0x1239, &text_buffer, 0xff);
-    f.text_4 = (int)&text_buffer;
-    draw_text(f.text_4, 0x1d1, 0x46, 0);
+    text_4 = (int)&text_buffer;
+    draw_text(text_4, 0x1d1, 0x46, 0);
     LoadStringA(app_instance, 0x123a, &text_buffer, 0xff);
-    f.text_3 = (int)&text_buffer;
-    draw_text(f.text_3, 0x209, 0x46, 0);
+    text_5 = (int)&text_buffer;
+    draw_text(text_5, 0x209, 0x46, 0);
     LoadStringA(app_instance, 0x123b, &text_buffer, 0xff);
-    f.text_2 = (int)&text_buffer;
-    draw_text(f.text_2, 0x233, 0x46, 0);
+    text_6 = (int)&text_buffer;
+    draw_text(text_6, 0x233, 0x46, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x123c, &text_buffer, 0xff);
-    f.text = (int)&text_buffer;
-    draw_text(f.text, 0x29, 0x145, 0);
+    text_7 = (int)&text_buffer;
+    draw_text(text_7, 0x29, 0x145, 0);
     text_colour = 0xb;
-    for (f.loop = 0; f.loop < 0xd; f.loop = f.loop + 1) {
-        f.y = f.loop * 0x12 + 0x57;
-        FUN_00409430(teams[f.loop].logo, 0x20d, f.y, 0x20, 0x20, graphics_buffer);
-        draw_picture(teams[f.loop].engine, 0x1db, f.y, 0x10, 0x10, graphics_buffer + 0xa000);
-        draw_picture(teams[f.loop].control + 2, 0x23f, f.y, 0x10, 0x10, page_button_pictures);
-        draw_box(0x181, f.y, 0x4f, 0x11, 1);
-        draw_text((&country_names)[teams[f.loop].home_country], 0x184, f.y + 1, 0);
+    for (this_loop = 0; this_loop < 0xd; this_loop = this_loop + 1) {
+        f = this_loop * 0x12 + 0x57;
+        FUN_00409430(teams[this_loop].logo, 0x20d, f, 0x20, 0x20, graphics_buffer);
+        draw_picture(teams[this_loop].engine, 0x1db, f, 0x10, 0x10, graphics_buffer + 0xa000);
+        draw_picture(teams[this_loop].control + 2, 0x23f, f, 0x10, 0x10, page_button_pictures);
+        draw_box(0x181, f, 0x4f, 0x11, 1);
+        draw_text((&country_names)[teams[this_loop].home_country], 0x184, f + 1, 0);
     }
 }

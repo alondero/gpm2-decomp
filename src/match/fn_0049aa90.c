@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049aa90.
 
+#include "course.h"
 #include "car.h"
 #include "driver.h"
 
@@ -12,19 +13,17 @@ extern short track_points;
 extern short race_view_on;
 extern unsigned char session_type;
 extern short track_path;
-extern int DAT_0067d820;
-extern char DAT_006811a2[];
-extern char DAT_006811a4[];
+extern int track_picture;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int FUN_00403710();
 extern int driver_name();
 extern int FUN_004972e0();
-extern int FUN_004a1b80();
+extern int point_beside_car();
 extern int play_commentary();
-extern int FUN_0052e690();
-extern int FUN_00531b00();
+extern int report_incident();
+extern int show_network_message();
 extern int FUN_00531b70();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
@@ -113,31 +112,31 @@ int FUN_0049aa90(int car, int param_2, int param_3)
                         if (cars[_f.car].track_position >= track_path * 2) {
                             cars[_f.car].track_position = (cars[_f.car].track_position - track_path * 2) + 2;
                         }
-                        cars[_f.car].x = *(short *)(DAT_006811a2 + (cars[_f.car].track_position >> 1) * 0xe);
-                        cars[_f.car].y = *(short *)(DAT_006811a4 + (cars[_f.car].track_position >> 1) * 0xe);
+                        cars[_f.car].x = course.points[cars[_f.car].track_position >> 1].x;
+                        cars[_f.car].y = course.points[cars[_f.car].track_position >> 1].y;
                         if (cars[_f.car].lane_marker == 0x72 || cars[_f.car].lane_marker == 0x71 || cars[_f.car].lane_marker == 0x3e8) {
                             _f.local_4 = 1;
                         }
                     }
                     if (_f.local_4 != 0) {
-                        *(int *)_f.local_70 = FUN_004a1b80(_f.car, 7);
+                        *(int *)_f.local_70 = point_beside_car(_f.car, 7);
                         _f.local_6c = 1;
-                        _f.track_position = ((unsigned char (*)[640])(*(short *)_f.local_70 + 3))[_f.local_6e + 3][DAT_0067d820];
+                        _f.track_position = ((unsigned char (*)[640])(*(short *)_f.local_70 + 3))[_f.local_6e + 3][track_picture];
                         if (_f.track_position < 0x60 || _f.track_position > 0x75) {
                             _f.local_6c = 0;
                         }
-                        _f.track_position = ((unsigned char (*)[640])(*(short *)_f.local_70 - 3))[_f.local_6e - 3][DAT_0067d820];
+                        _f.track_position = ((unsigned char (*)[640])(*(short *)_f.local_70 - 3))[_f.local_6e - 3][track_picture];
                         if (_f.track_position < 0x60 || _f.track_position > 0x75) {
                             _f.local_6c = 0;
                         }
                         if (_f.local_6c == 0) {
-                            *(int *)_f.local_70 = FUN_004a1b80(_f.car, -7);
+                            *(int *)_f.local_70 = point_beside_car(_f.car, -7);
                             _f.local_6c = 1;
-                            _f.track_position = ((unsigned char (*)[640])(*(short *)_f.local_70 + 3))[_f.local_6e + 3][DAT_0067d820];
+                            _f.track_position = ((unsigned char (*)[640])(*(short *)_f.local_70 + 3))[_f.local_6e + 3][track_picture];
                             if (_f.track_position < 0x60 || _f.track_position > 0x75) {
                                 _f.local_6c = 0;
                             }
-                            _f.track_position = ((unsigned char (*)[640])(*(short *)_f.local_70 - 3))[_f.local_6e - 3][DAT_0067d820];
+                            _f.track_position = ((unsigned char (*)[640])(*(short *)_f.local_70 - 3))[_f.local_6e - 3][track_picture];
                             if (_f.track_position < 0x60 || _f.track_position > 0x75) {
                                 _f.local_6c = 0;
                             }
@@ -151,7 +150,7 @@ int FUN_0049aa90(int car, int param_2, int param_3)
                             play_commentary(0x3d, 0, 1, (char)drivers[cars[DAT_00645dd8].driver].id, 0, 0, 0);
                             if (rand() * 0x64 / 0x7fff == 0) {
                                 cars[_f.car].pit_request = 3;
-                                FUN_0052e690(0xa, _f.car, -1);
+                                report_incident(0xa, _f.car, -1);
                                 LoadStringA(app_instance, 0x230a, (int)text_buffer, 0xff);
                                 _f.format = (int)text_buffer;
                                 sprintf((int)_f.text_3, _f.format, driver_name(cars[_f.car].driver));
@@ -164,7 +163,7 @@ int FUN_0049aa90(int car, int param_2, int param_3)
                                     if (race_view_on != 0) {
                                         LoadStringA(app_instance, 0x2308, (int)text_buffer, 0xff);
                                         _f.text = (int)text_buffer;
-                                        FUN_00531b00(main_window, (int)_f.text_3, _f.text, 0);
+                                        show_network_message(main_window, (int)_f.text_3, _f.text, 0);
                                     }
                                 }
                             }

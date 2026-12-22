@@ -26,11 +26,9 @@ int show_supplier_offer_panel(unsigned int param_1);
 
 void tyre_contract_page_action(void)
 {
-    struct {
-        int control;
-        char *bodytext;
-        char *titletext;
-    } frame;
+    char *the_titletext;
+    char *the_bodytext;
+    int this_control;
 
     switch (active_control) {
     case 0:
@@ -43,10 +41,10 @@ void tyre_contract_page_action(void)
     case 1:
         if ((unsigned int)teams[player_team].tyre_supplier == 5) {
             LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
-            frame.titletext = &title_buffer;
+            the_titletext = &title_buffer;
             LoadStringA(app_instance, 0x22ea, &text_buffer, 0xff);
-            frame.bodytext = &text_buffer;
-            show_message(main_window, frame.bodytext, frame.titletext, 0);
+            the_bodytext = &text_buffer;
+            show_message(main_window, the_bodytext, the_titletext, 0);
             goto screen_done;
         }
         if ((int)(short)page_context == 10) {
@@ -58,12 +56,12 @@ void tyre_contract_page_action(void)
         break;
     default:
         if ((int)(char)ui_mode == 10) {
-            frame.control = panel_controls[panel_control].value;
+            this_control = panel_controls[panel_control].value;
         }
         else {
-            frame.control = page_controls[active_control].value;
+            this_control = page_controls[active_control].value;
         }
-        if (frame.control < 100) {
+        if (this_control < 100) {
             page_choice_2 = active_control - 2;
             if ((int)(char)ui_mode == 10) {
                 page_choice_2 = panel_controls[panel_control].value;

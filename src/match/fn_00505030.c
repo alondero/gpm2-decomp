@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00505030.
 
-extern int DAT_0057b2c4;
+extern int link_instance;
 extern int DAT_0057b3d0;
 int strcpy();
 __declspec(dllimport) int __stdcall InvalidateRect(int, int, int);
@@ -18,7 +18,7 @@ int show_message_window(char *copy, char *title)
         InvalidateRect(DAT_0057b3d0, 0, 1);
         SetWindowTextA(DAT_0057b3d0, title);
     } else {
-        DAT_0057b3d0 = CreateWindowExA(0, "CMBClass", title, 0xc40000, 0, 0, 0x190, 0x64, 0, 0, DAT_0057b2c4, 0);
+        DAT_0057b3d0 = CreateWindowExA(0, "CMBClass", title, 0xc40000, 0, 0, 0x190, 0x64, 0, 0, link_instance, 0);
     }
     ShowWindow(DAT_0057b3d0, 5);
     BringWindowToTop(DAT_0057b3d0);

@@ -10,30 +10,28 @@ int rand();
 
 void FUN_004bf8a0(void)
 {
-    struct {
-        int inner1;
-        int inner2;
-        int dead;
-        int outer;
-    } f;
+    int the_outer;
+    int the_inner1;
+    int inner2_5;
+    int the_dead;
 
-    for (f.outer = 0; f.outer < 0x4e; f.outer = f.outer + 1) {
-        if ((driver_has_next_contract(f.outer) == 0) &&
-            (teams[(unsigned int)drivers[f.outer].team].control == 0) &&
-            (drivers[f.outer].contract_races_left <= 1)) {
+    for (the_outer = 0; the_outer < 0x4e; the_outer = the_outer + 1) {
+        if ((driver_has_next_contract(the_outer) == 0) &&
+            (teams[(unsigned int)drivers[the_outer].team].control == 0) &&
+            (drivers[the_outer].contract_races_left <= 1)) {
             if ((unsigned int)((rand() * 3) / 0x7fff) >= 0) {} goto scan;
-            f.dead = 0x4e;
+            the_dead = 0x4e;
             goto scan_end;
         scan:
-            for (f.inner1 = 0; f.inner1 < 0xd; f.inner1 = f.inner1 + 1) {
-                for (f.inner2 = 0; f.inner2 < 3; f.inner2 = f.inner2 + 1) {
-                    if (find_driver(f.inner1, f.inner2) == 0) {
-                        drivers[f.outer].team = (unsigned char)f.inner1;
-                        drivers[f.outer].seat = (unsigned char)f.inner2;
-                        drivers[f.outer].contract_races_left = 0x10;
-                        drivers[f.outer].contract_races = drivers[f.outer].contract_races_left;
-                        f.inner2 = 3;
-                        f.inner1 = 0xe;
+            for (the_inner1 = 0; the_inner1 < 0xd; the_inner1 = the_inner1 + 1) {
+                for (inner2_5 = 0; inner2_5 < 3; inner2_5 = inner2_5 + 1) {
+                    if (find_driver(the_inner1, inner2_5) == 0) {
+                        drivers[the_outer].team = (unsigned char)the_inner1;
+                        drivers[the_outer].seat = (unsigned char)inner2_5;
+                        drivers[the_outer].contract_races_left = 0x10;
+                        drivers[the_outer].contract_races = drivers[the_outer].contract_races_left;
+                        inner2_5 = 3;
+                        the_inner1 = 0xe;
                     }
                 }
             }

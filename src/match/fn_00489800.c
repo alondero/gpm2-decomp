@@ -5,15 +5,15 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "course.h"
 #include "track.h"
 
 extern char grid_slots;
-extern int DAT_0066d258;
-extern int DAT_0066d25c;
+extern int split_point_1;
+extern int split_point_2;
 extern short track_points;
-extern char DAT_0066d410;
+extern char flag_picture;
 extern short track_path;
-extern char DAT_006811a0;
 extern unsigned int scratch_buffer;
 extern short track_number;
 extern unsigned short _DAT_00638800;
@@ -30,7 +30,7 @@ void FUN_00489800(void)
 {
     char name [100];
 
-    load_file_block(s_flagpics_edy_007188a8, &DAT_0066d410, 0x800,
+    load_file_block(s_flagpics_edy_007188a8, &flag_picture, 0x800,
         tracks[track_number - 1].country);
     sprintf(name, s_tracks_track_d_trk_007188b8, (int)track_number);
     load_file(name, &track_path, 20000);
@@ -40,9 +40,9 @@ void FUN_00489800(void)
     track_points = track_path * 2;
     _DAT_00638800 = 0x16b;
     sprintf(name, s_tracks_file_d_trd_007188f0, (int)track_number);
-    load_file(name, &DAT_006811a0, 0xf63e);
-    DAT_0066d258 = (int)track_points / 3;
-    DAT_0066d25c = (track_points * 2) / 3;
-    DAT_0066d258 &= -2;
-    DAT_0066d25c &= -2;
+    load_file(name, &course, 0xf63e);
+    split_point_1 = (int)track_points / 3;
+    split_point_2 = (track_points * 2) / 3;
+    split_point_1 &= -2;
+    split_point_2 &= -2;
 }

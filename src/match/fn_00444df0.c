@@ -19,7 +19,7 @@ extern char DAT_006b4700;
 extern short DAT_006b470e;
 extern char DAT_006b4710;
 extern char DAT_006b472c;
-extern char DAT_00715080;
+extern char page_background;
 extern char DAT_007172a8;
 extern char DAT_007172b0;
 extern int active_control;
@@ -35,14 +35,12 @@ int strcpy();
 
 void FUN_00444df0(void)
 {
-    struct {
-        int coord;
-        int loop;
-        char text[52];
-        char text_2[52];
-    } f;
+    char text_9[52];
+    char this_text[52];
+    int this_loop;
+    int the_coord;
 
-    f.loop = 0;
+    this_loop = 0;
     switch(active_control) {
     case 0:
         break;
@@ -51,25 +49,25 @@ void FUN_00444df0(void)
             DAT_006b470e = 0;
         }
         else {
-            (&DAT_006b470e)[0] = 1 + DAT_006b470e;
+            DAT_006b470e = 1 + DAT_006b470e;
         }
-        DAT_00715080 = 0xff;
+        page_background = 0xff;
         if ((DAT_006b470e < 0) || (0x13 < DAT_006b470e)) {
             DAT_006b470e = 0;
         }
-        strcpy(f.text, &DAT_007172a8);
-        _itoa((&DAT_006b470e)[0] + 1, f.text_2, 10);
-        strcat(f.text, f.text_2);
-        strcat(f.text, &DAT_007172b0);
-        strcpy(&DAT_006b4700, f.text);
-        f.coord = window_handle;
+        strcpy(this_text, &DAT_007172a8);
+        _itoa(DAT_006b470e + 1, text_9, 10);
+        strcat(this_text, text_9);
+        strcat(this_text, &DAT_007172b0);
+        strcpy(&DAT_006b4700, this_text);
+        the_coord = window_handle;
         activate_window(0);
         show_page(0);
         break;
     case 8:
-        for (f.loop = 0; f.loop < 0xb; f.loop = f.loop + 1) {
-            *(unsigned short *)(&DAT_006b4710 + f.loop * 2) = *(unsigned short *)(&DAT_0069c880 + f.loop * 4);
-            *(unsigned short *)(&DAT_006b472c + f.loop * 2) = *(unsigned short *)(&DAT_0069c882 + f.loop * 4);
+        for (this_loop = 0; this_loop < 0xb; this_loop = this_loop + 1) {
+            *(unsigned short *)(&DAT_006b4710 + this_loop * 2) = *(unsigned short *)(&DAT_0069c880 + this_loop * 4);
+            *(unsigned short *)(&DAT_006b472c + this_loop * 2) = *(unsigned short *)(&DAT_0069c882 + this_loop * 4);
         }
         strcpy(&DAT_006b4700, &DAT_0069c910);
     case 7:

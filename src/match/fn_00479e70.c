@@ -27,12 +27,10 @@ int FUN_004d77a0(void);
 
 void sponsor_zones_page_action(void)
 {
-    struct {
-        int text;
-        int title;
-        int control_value;
-        int control_value_2;
-    } frame;
+    int control_value_2;
+    int the_control_value;
+    int the_title;
+    int the_text;
 
     if (page_choice_2 == 0) {
         switch(active_control) {
@@ -51,30 +49,30 @@ void sponsor_zones_page_action(void)
             break;
         default:
             if (ui_mode == '\n') {
-                frame.control_value_2 = panel_controls[panel_control].value;
+                control_value_2 = panel_controls[panel_control].value;
             }
             else {
-                frame.control_value_2 = page_controls[active_control].value;
+                control_value_2 = page_controls[active_control].value;
             }
-            if (frame.control_value_2 >= 100) {
+            if (control_value_2 >= 100) {
                 FUN_004d77a0();
                 icon_bar_action();
                 break;
             }
             {
                 if (ui_mode == '\n') {
-                    frame.control_value = panel_controls[panel_control].value;
+                    the_control_value = panel_controls[panel_control].value;
                 }
                 else {
-                    frame.control_value = page_controls[active_control].value;
+                    the_control_value = page_controls[active_control].value;
                 }
-                page_choice_3 = frame.control_value - 0x14;
+                page_choice_3 = the_control_value - 0x14;
                 if (teams[player_team].sponsor[page_choice_3] != 0xff) {
                     LoadStringA(app_instance, 0x187b, &title_buffer, 0xff);
-                    frame.title = (int)&title_buffer;
+                    the_title = (int)&title_buffer;
                     LoadStringA(app_instance, 0x187a, &text_buffer, 0xff);
-                    frame.text = (int)&text_buffer;
-                    show_message(main_window, frame.text, frame.title, 0);
+                    the_text = (int)&text_buffer;
+                    show_message(main_window, the_text, the_title, 0);
                 }
                 else {
                     show_sponsor_offers_panel();

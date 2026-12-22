@@ -9,8 +9,8 @@ void FUN_00489770(void)
 
     car = 0;
     for (car = 0; car < 0x27; car = car + 1) {
-        cars[car].field_57c[0] = 0xffff;
-        cars[car].field_588[0] = 0xffff;
-        cars[car].field_594[0] = 0xffff;
+        cars[car].time_at_split_1[0] = 0xffff;
+        cars[car].time_at_split_2[0] = 0xffff;
+        cars[car].time_at_line[0] = 0xffff;
     }
 }

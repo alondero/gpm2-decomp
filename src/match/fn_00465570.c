@@ -5,7 +5,7 @@ extern char text_colour;
 int draw_centred_text();
 int FUN_00411d00();
 
-void FUN_00465570(int text)
+void draw_title_text(int text)
 {
     FUN_00411d00();
     text_colour = 10;

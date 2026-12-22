@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern unsigned char DAT_006ba644;
+extern unsigned char cheats_on;
 extern short player_team;
 extern unsigned int pressed_key;
 extern char s_cars_carovr_d_pcx_007184c0[];
@@ -20,7 +20,7 @@ void FUN_00479850(void)
     int j;
     char name [200];
 
-    if ((DAT_006ba644 != 0) && (0x61 <= pressed_key) && (pressed_key <= 0x7a)) {
+    if ((cheats_on != 0) && (0x61 <= pressed_key) && (pressed_key <= 0x7a)) {
         j = 0;
         load_backdrop(s_spondeal_pcx_007184b0, 0x34);
         sprintf(name, s_cars_carovr_d_pcx_007184c0, (unsigned int)teams[player_team].livery)

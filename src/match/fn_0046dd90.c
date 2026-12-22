@@ -18,13 +18,13 @@ extern unsigned int app_instance;
 int close_panel(unsigned char flags);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
-unsigned int FUN_0045bae0(int team, int seat, int component, int param_4, int param_5);
-unsigned int FUN_0045c000(int team, int work);
+unsigned int fit_part(int team, int seat, int component, int part, int param_5);
+unsigned int take_spare_parts(int team, int work);
 int FUN_0046daa0(int team, int seat);
 unsigned int FUN_0046db80(int team, int work, unsigned int param_3);
-int FUN_0046ec20(void);
+int reload_part_pictures(void);
 unsigned char * money_text(unsigned int amount);
-unsigned int FUN_004ce400(unsigned int team, unsigned int seat, int component);
+unsigned int part_can_be_changed(unsigned int team, unsigned int seat, int component);
 int sprintf();
 
 void FUN_0046dd90(int team, int seat, int param_3, int param_4)
@@ -42,7 +42,7 @@ void FUN_0046dd90(int team, int seat, int param_3, int param_4)
     f.amount = 0;
     f.work = 0;
     for (f.component = param_3; f.component < param_4; f.component = f.component + 1) {
-        if ((FUN_004ce400(team, seat, f.component) != 0) &&
+        if ((part_can_be_changed(team, seat, f.component) != 0) &&
             (chassis[team][seat].condition[f.component] != 100)) {
             f.part = fitted_part(team, seat, f.component, 0, 2);
             f.amount = f.amount + parts[f.component * 0x10 + f.part].cost;
@@ -57,19 +57,19 @@ void FUN_0046dd90(int team, int seat, int param_3, int param_4)
         f.cached_title = (int)&title_buffer;
         if (show_message(main_window, f.text, (char *)f.cached_title, 1) == 1) {
             for (f.component = param_3; f.component < param_4; f.component = f.component + 1) {
-                if ((FUN_004ce400(team, seat, f.component) != 0) &&
+                if ((part_can_be_changed(team, seat, f.component) != 0) &&
                     (chassis[team][seat].condition[f.component] != 100)) {
                     f.part = fitted_part(team, seat, f.component, 0, 2);
-                    if (FUN_0045bae0(team, seat, f.component, f.part, 0) == 0) {
-                        if (FUN_0045c000(team, (int)(unsigned char)(&DAT_0069f16c + (team * 0x39e * 4 + (&f.part)[0]))[f.component * 0x10]) != 0) {
-                            FUN_0045bae0(team, seat, f.component, (int)(unsigned char)((char *)&teams[team].part_owned[0][(int)(char)(&newest_legal_part)[f.component]])[f.component * 0x10], 0);
+                    if (fit_part(team, seat, f.component, f.part, 0) == 0) {
+                        if (take_spare_parts(team, (int)(unsigned char)(&DAT_0069f16c + (team * 0x39e * 4 + (&f.part)[0]))[f.component * 0x10]) != 0) {
+                            fit_part(team, seat, f.component, (int)(unsigned char)((char *)&teams[team].part_owned[0][(int)(char)(&newest_legal_part)[f.component]])[f.component * 0x10], 0);
                         }
                     }
                 }
             }
             FUN_0046daa0(team, seat);
             close_panel(4);
-            FUN_0046ec20();
+            reload_part_pictures();
         }
     }
 }

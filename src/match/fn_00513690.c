@@ -61,12 +61,12 @@ int add_text_field(int left, int top, int right, int bottom, int text_y, unsigne
 int activate_window(int window);
 int store_window(int window, unsigned int handle);
 int FUN_004f8bf0(void);
-int FUN_0050ac70(void);
+int stop_waiting_cursor(void);
 int FUN_005134f0(int player, int slot);
 int draw_pit_stops_page(void);
 int FUN_00514450(void);
 int pit_stops_page_action(void);
-int FUN_00523130(void);
+int remove_system_menu(void);
 int memcpy();
 int sprintf();
 int strcpy();
@@ -89,9 +89,9 @@ void show_pit_stops_page(void)
     frame.threshold = 100;
     frame.saved = DAT_0054dfc0;
     if (network_mode != 0) {
-        FUN_00523130();
+        remove_system_menu();
     }
-    FUN_0050ac70();
+    stop_waiting_cursor();
     FUN_004f8bf0();
     activate_window(0);
     DAT_0061b262 = 3;
