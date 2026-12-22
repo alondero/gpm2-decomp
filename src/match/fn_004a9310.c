@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a9310.
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
-extern char DAT_00645fca;
+extern int network_player;
+extern int network_mode;
+extern char weather_now;
 extern char DAT_0066d3b6;
 extern short DAT_0066d40a;
 extern unsigned short DAT_0066e508;
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 unsigned int FUN_0051ef20(int param_1);
 int FUN_005329d0(int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
 
@@ -21,7 +21,7 @@ void FUN_004a9310(void)
     } f;
 
     f.ptr = f.values;
-    if ((((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) && ((DAT_0057b2ee == 99 || (DAT_0057b2ee == 1)))
+    if ((((network_mode != 0) && (network_player == 0)) && ((network_mode == 99 || (network_mode == 1)))
         ) && (DAT_0066d40a == 0)) {
         f.count = 0;
         for (f.local_34 = 0; f.local_34 < 0x27; f.local_34 = f.local_34 + 1) {
@@ -31,9 +31,9 @@ void FUN_004a9310(void)
                 f.count++;
             }
         }
-        FUN_00506c40(0x61, 0, 0xfd, 0, &f.count, (int)f.ptr - (int)&f.count);
+        send_packet(0x61, 0, 0xfd, 0, &f.count, (int)f.ptr - (int)&f.count);
     }
-    if (((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) && ((DAT_0066e508 & 8) == 0)) {
-        FUN_005329d0(1, 0, 0x66, (int)DAT_0066d3b6, (int)DAT_00645fca);
+    if (((network_mode != 0) && (network_player == 0)) && ((DAT_0066e508 & 8) == 0)) {
+        FUN_005329d0(1, 0, 0x66, (int)DAT_0066d3b6, (int)weather_now);
     }
 }

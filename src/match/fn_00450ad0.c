@@ -13,17 +13,17 @@ extern char DAT_00692f9c[];
 extern int DAT_00695ef4;
 extern int DAT_00695f0c;
 extern int DAT_006973c0;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
+extern char ui_mode;
+extern int main_window;
 extern int DAT_006f7350;
-extern int DAT_0071508c;
+extern int panel_flags;
 extern int DAT_00715094;
-extern char DAT_00717610[];
+extern char active_control[];
 extern int DAT_00717614;
 extern unsigned char DAT_0071761c;
 extern char DAT_00717620;
-extern int FUN_004091c0();
-extern int FUN_0044d6a0();
+extern int draw_picture();
+extern int show_area();
 extern int FUN_00451200();
 extern int FUN_00451550();
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
@@ -37,8 +37,8 @@ void FUN_00450ad0(void)
     } _f;
 #pragma pack(pop)
 
-    if (*(int *)(DAT_00692f9c + (*(int *)DAT_00717610 << 6)) > 0xc8) {
-        if (DAT_006e8ef0 == 0xa ? DAT_00715094 == 4 : DAT_006973c0 == 4) {
+    if (*(int *)(DAT_00692f9c + (*(int *)active_control << 6)) > 0xc8) {
+        if (ui_mode == 0xa ? DAT_00715094 == 4 : DAT_006973c0 == 4) {
             if ((DAT_00695ef4 + 0) == DAT_00695f0c && DAT_00695ef4 != -1) {
                 _f.local_4 = 1;
             }
@@ -47,8 +47,8 @@ void FUN_00450ad0(void)
             }
             FUN_00451550();
             if (DAT_00695ef4 != -1) {
-                FUN_004091c0(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
-                FUN_0044d6a0(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
+                draw_picture(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
+                show_area(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
             }
             if (_f.local_4 != 0) {
                 *(int *)DAT_006909f8 = DAT_00695ef4 + 1;
@@ -71,50 +71,50 @@ void FUN_00450ad0(void)
                 DAT_00695ef4 = -1;
             }
         }
-        if (DAT_006e8ef0 == 0xa ? DAT_00715094 == 1 : DAT_006973c0 == 1) {
-            _f.local_8 = *(int *)DAT_00717610;
+        if (ui_mode == 0xa ? DAT_00715094 == 1 : DAT_006973c0 == 1) {
+            _f.local_8 = *(int *)active_control;
             FUN_00451550();
-            *(int *)DAT_00717610 = _f.local_8;
-            SetTimer(DAT_006e932c, 0xc, 0x1f4, 0);
-            DAT_00695f0c = *(int *)(DAT_00692f9c + (*(int *)DAT_00717610 << 6)) - 0xc9;
-            DAT_00692f64 = *(int *)(DAT_00692f74 + (*(int *)DAT_00717610 << 6));
-            DAT_00692f68 = *(int *)(DAT_00692f78 + (*(int *)DAT_00717610 << 6));
+            *(int *)active_control = _f.local_8;
+            SetTimer(main_window, 0xc, 0x1f4, 0);
+            DAT_00695f0c = *(int *)(DAT_00692f9c + (*(int *)active_control << 6)) - 0xc9;
+            DAT_00692f64 = *(int *)(DAT_00692f74 + (*(int *)active_control << 6));
+            DAT_00692f68 = *(int *)(DAT_00692f78 + (*(int *)active_control << 6));
             DAT_00717614 = 1;
         }
-        if (DAT_006e8ef0 == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5) {
-            DAT_00695ef4 = *(int *)(DAT_00692f9c + (*(int *)DAT_00717610 << 6)) - 0xc9;
+        if (ui_mode == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5) {
+            DAT_00695ef4 = *(int *)(DAT_00692f9c + (*(int *)active_control << 6)) - 0xc9;
             DAT_00695f0c = DAT_00695ef4;
-            *(int *)DAT_006909f8 = *(int *)DAT_00717610;
-            DAT_00692f64 = *(int *)(DAT_00692f74 + (*(int *)DAT_00717610 << 6));
-            DAT_00692f68 = *(int *)(DAT_00692f78 + (*(int *)DAT_00717610 << 6));
+            *(int *)DAT_006909f8 = *(int *)active_control;
+            DAT_00692f64 = *(int *)(DAT_00692f74 + (*(int *)active_control << 6));
+            DAT_00692f68 = *(int *)(DAT_00692f78 + (*(int *)active_control << 6));
             DAT_00717614 = 1;
         }
-        if (((DAT_006e8ef0 == 0xa ? DAT_0071508c & 4 : DAT_00690a00 & 4) || (DAT_006e8ef0 == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5)) && DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c && !(DAT_006e8ef0 == 0xa ? DAT_00715094 == 3 : DAT_006973c0 == 3)) {
-            FUN_004091c0(*(int *)(DAT_00692f94 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
-            FUN_0044d6a0(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
+        if (((ui_mode == 0xa ? panel_flags & 4 : DAT_00690a00 & 4) || (ui_mode == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5)) && DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c && !(ui_mode == 0xa ? DAT_00715094 == 3 : DAT_006973c0 == 3)) {
+            draw_picture(*(int *)(DAT_00692f94 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
+            show_area(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
         }
-        if (DAT_006e8ef0 == 0xa ? DAT_00715094 == 3 : DAT_006973c0 == 3) {
+        if (ui_mode == 0xa ? DAT_00715094 == 3 : DAT_006973c0 == 3) {
             FUN_00451550();
             if (DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c) {
-                FUN_004091c0(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
-                FUN_0044d6a0(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
+                draw_picture(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
+                show_area(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
             }
         }
     }
     else {
-        if (*(int *)(DAT_00692f9c + (*(int *)DAT_00717610 << 6)) > 0x64) {
-            *(int *)DAT_00717610 = *(int *)(DAT_00692f9c + (*(int *)DAT_00717610 << 6)) - 0x64;
-            if (*(int *)DAT_00717610 >= 0 && *(int *)DAT_00717610 <= 0x30) {
-                if (*(int *)DAT_00717610 == 0x2a) {
-                    *(int *)DAT_00717610 = DAT_0071761c;
+        if (*(int *)(DAT_00692f9c + (*(int *)active_control << 6)) > 0x64) {
+            *(int *)active_control = *(int *)(DAT_00692f9c + (*(int *)active_control << 6)) - 0x64;
+            if (*(int *)active_control >= 0 && *(int *)active_control <= 0x30) {
+                if (*(int *)active_control == 0x2a) {
+                    *(int *)active_control = DAT_0071761c;
                     DAT_0071761c = DAT_00717620;
-                    DAT_00717620 = *(char *)DAT_00717610;
+                    DAT_00717620 = *(char *)active_control;
                 }
                 else {
                     DAT_0071761c = DAT_00717620;
-                    DAT_00717620 = *(char *)DAT_00717610;
+                    DAT_00717620 = *(char *)active_control;
                 }
-                FUN_00451200(*(int *)DAT_00717610);
+                FUN_00451200(*(int *)active_control);
             }
         }
     }

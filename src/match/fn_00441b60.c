@@ -3,15 +3,12 @@
 
 #include "staff.h"
 
+extern int unused_0;
 extern char DAT_00697430[];
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern char DAT_0069d250[];
 extern char DAT_0069df01[];
-extern char DAT_006ac4f0[];
-extern char DAT_006ad160[];
-extern char DAT_006b3d40[];
-extern int DAT_00715090;
+extern int panel_control;
 extern int FUN_00406e20();
 extern int FUN_00440210();
 extern int FUN_00441aa0();
@@ -20,7 +17,7 @@ void FUN_00441b60(void)
 {
     int local_4;
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         switch (DAT_0069c998) {
         case 1:
@@ -45,9 +42,9 @@ void FUN_00441b60(void)
         return;
     default:
         local_4 = *(int *)DAT_00697430;
-        *(int *)DAT_00697430 = DAT_00715090 - 2;
+        *(int *)DAT_00697430 = panel_control - 2;
         if (*(int *)DAT_00697430 != local_4) {
-            FUN_00441aa0(DAT_00715090 - 2, 1);
+            FUN_00441aa0(panel_control - 2, 1);
             FUN_00441aa0(local_4, 1);
         }
         return;

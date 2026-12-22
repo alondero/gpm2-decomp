@@ -12,8 +12,8 @@ extern short DAT_006811a2;
 extern short DAT_006811a4;
 extern unsigned short DAT_0068ec6a;
 extern unsigned short DAT_0068ec6c;
-int FUN_00405530(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 
 void FUN_004f7070(unsigned int param_1, int param_2)
 {
@@ -48,15 +48,15 @@ void FUN_004f7070(unsigned int param_1, int param_2)
             }
         }
         if (DAT_005b01f8 != 0) {
-            FUN_0049d850(DAT_005b0200 - 0xe, DAT_005b0138 - 0xe, 0x1c, 0x1c);
+            restore_area(DAT_005b0200 - 0xe, DAT_005b0138 - 0xe, 0x1c, 0x1c);
         }
         if (param_2 == 0) {
             DAT_00645ddc = 0xdc;
-            FUN_00405530(local_8 - 4, local_c - 4, local_8 + 4, local_c + 4, DAT_00645ddc);
-            FUN_00405530(local_8 + 4, local_c - 4, local_8 - 4, local_c + 4, (int)DAT_00645ddc);
+            draw_line(local_8 - 4, local_c - 4, local_8 + 4, local_c + 4, DAT_00645ddc);
+            draw_line(local_8 + 4, local_c - 4, local_8 - 4, local_c + 4, (int)DAT_00645ddc);
             local_8 = local_8 - 1;
-            FUN_00405530(local_8 - 4, local_c - 4, local_8 + 4, local_c + 4, (int)DAT_00645ddc);
-            FUN_00405530(local_8 + 4, local_c - 4, local_8 - 4, local_c + 4, (int)DAT_00645ddc);
+            draw_line(local_8 - 4, local_c - 4, local_8 + 4, local_c + 4, (int)DAT_00645ddc);
+            draw_line(local_8 + 4, local_c - 4, local_8 - 4, local_c + 4, (int)DAT_00645ddc);
             DAT_005b0200 = local_8;
             DAT_005b0138 = local_c;
             DAT_005b01f8 = 1;

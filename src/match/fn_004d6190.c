@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6190.
 
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_players;
+extern int network_mode;
 extern int DAT_005c9490;
 extern char DAT_005c94a0;
 int FUN_004d6240(void);
@@ -39,9 +39,9 @@ void FUN_004d6190(void)
     s.local_10 = 0x25c;
     s.local_c = 0x19e;
     s.local_8 = 100;
-    DAT_005c9490 = (rand() * DAT_0057b2ea) / 0x7fff;
+    DAT_005c9490 = (rand() * network_players) / 0x7fff;
     memcpy(&DAT_005c94a0, &s.local_34, 0x30);
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         FUN_004d6240();
     }
     else {

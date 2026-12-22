@@ -3,7 +3,7 @@
 
 extern unsigned int DAT_005b0220;
 extern unsigned char DAT_006dd500;
-extern int DAT_00715090;
+extern int panel_control;
 extern unsigned char DAT_0071b2f8;
 extern unsigned char DAT_0071b2fc;
 extern unsigned char DAT_0071b300;
@@ -21,7 +21,7 @@ void FUN_004f36f0(void)
 {
     int iVar1;
 
-    switch(DAT_00715090) {
+    switch(panel_control) {
     case 0:
         FUN_00406e20(0);
         break;

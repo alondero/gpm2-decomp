@@ -6,7 +6,7 @@ extern char DAT_005c94a0[];
 extern char DAT_005c94a4[];
 extern int FUN_004d6b20();
 extern int FUN_004d6d80();
-extern int FUN_00506c40();
+extern int send_packet();
 
 void FUN_004d66d0(int param_1, int param_2)
 {
@@ -96,7 +96,7 @@ void FUN_004d66d0(int param_1, int param_2)
         param_1 = DAT_005c9490;
         FUN_004d6d80();
         if (param_1 == DAT_005c9490 && _f.local_24 == 1) {
-            FUN_00506c40(0xfe, 0, 0xfb, 0, (int)&_f.local_24, 0x14);
+            send_packet(0xfe, 0, 0xfb, 0, (int)&_f.local_24, 0x14);
         }
     }
     else {

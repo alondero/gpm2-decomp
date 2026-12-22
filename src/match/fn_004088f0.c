@@ -5,8 +5,8 @@
 #include <windows.h>
 #include "control.h"
 
+extern int unused_0;
 extern unsigned char DAT_00690a04;
-extern unsigned char DAT_00692f9c;
 int FUN_00451200(int param_1);
 
 void FUN_004088f0(unsigned int param_1, unsigned int param_2)

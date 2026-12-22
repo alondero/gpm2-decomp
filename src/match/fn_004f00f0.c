@@ -12,15 +12,15 @@ extern char DAT_0069c874;
 extern char DAT_006bec10;
 extern char DAT_006bec2e;
 extern char DAT_006bec30;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern short player_team;
+extern char text_colour;
+extern int app_instance;
 extern char DAT_0071b2a8;
 extern char DAT_0071b2ac;
 extern char DAT_0071b2b0;
 extern unsigned char *PTR_DAT_0071ce00;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
 int FUN_0040bd30(char param_1);
 int FUN_00429f90(void);
 int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
@@ -50,48 +50,48 @@ void FUN_004f00f0(void)
     frame.team = 0;
     FUN_0040bd30(0x1b);
     FUN_00429f90();
-    LoadStringA(DAT_006f7348, 0x3af6, &DAT_006dace0, 0xff);
-    frame.format1 = &DAT_006dace0;
-    frame.x = FUN_00406de0(frame.format1, 0x1e, 0x35, 4, 0xb) + 10;
-    LoadStringA(DAT_006f7348, 0x1a31, &DAT_006dace0, 0xff);
-    frame.format2 = &DAT_006dace0;
-    FUN_00406de0(frame.format2, frame.x, 0x35, 6, 0xb);
+    LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
+    frame.format1 = &text_buffer;
+    frame.x = draw_panel_text(frame.format1, 0x1e, 0x35, 4, 0xb) + 10;
+    LoadStringA(app_instance, 0x1a31, &text_buffer, 0xff);
+    frame.format2 = &text_buffer;
+    draw_panel_text(frame.format2, frame.x, 0x35, 6, 0xb);
     frame.y = 0x43;
-    LoadStringA(DAT_006f7348, 0x1a2d, &DAT_006dace0, 0xff);
-    frame.format3 = &DAT_006dace0;
-    FUN_00406de0(frame.format3, 0xe4, frame.y, 0, 0xdc);
-    LoadStringA(DAT_006f7348, 0x1a2e, &DAT_006dace0, 0xff);
-    frame.format4 = &DAT_006dace0;
+    LoadStringA(app_instance, 0x1a2d, &text_buffer, 0xff);
+    frame.format3 = &text_buffer;
+    draw_panel_text(frame.format3, 0xe4, frame.y, 0, 0xdc);
+    LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
+    frame.format4 = &text_buffer;
     sprintf(frame.text, frame.format4, (unsigned int)(unsigned char)DAT_0069c874);
-    FUN_00406de0(frame.text, 0x140, frame.y, 0, 0xdc);
-    LoadStringA(DAT_006f7348, 0x22e5, &DAT_006dace0, 0xff);
-    frame.format5 = &DAT_006dace0;
-    FUN_00406de0(frame.format5, 0x140, frame.y + 0xc, 0, 0xdc);
+    draw_panel_text(frame.text, 0x140, frame.y, 0, 0xdc);
+    LoadStringA(app_instance, 0x22e5, &text_buffer, 0xff);
+    frame.format5 = &text_buffer;
+    draw_panel_text(frame.format5, 0x140, frame.y + 0xc, 0, 0xdc);
     frame.x = 0x18b;
-    LoadStringA(DAT_006f7348, 0x1a2f, &DAT_006dace0, 0xff);
-    frame.format6 = &DAT_006dace0;
-    FUN_00406de0(frame.format6, frame.x, frame.y, 0, 0xdc);
-    LoadStringA(DAT_006f7348, 0x1a30, &DAT_006dace0, 0xff);
-    frame.format7 = &DAT_006dace0;
-    FUN_00406de0(frame.format7, frame.x, frame.y + 0xc, 0, 0xdc);
+    LoadStringA(app_instance, 0x1a2f, &text_buffer, 0xff);
+    frame.format6 = &text_buffer;
+    draw_panel_text(frame.format6, frame.x, frame.y, 0, 0xdc);
+    LoadStringA(app_instance, 0x1a30, &text_buffer, 0xff);
+    frame.format7 = &text_buffer;
+    draw_panel_text(frame.format7, frame.x, frame.y + 0xc, 0, 0xdc);
     frame.y = frame.y + 0x18;
     for (frame.outer_loop = 0; frame.outer_loop < 5; frame.outer_loop = frame.outer_loop + 1) {
         frame.team = page_controls[frame.outer_loop + 2].value;
-        if (teams[DAT_006dc7e0].tyre_supplier == frame.team) {
-            DAT_006dd4f8 = 100;
+        if (teams[player_team].tyre_supplier == frame.team) {
+            text_colour = 100;
         }
         else {
-            DAT_006dd4f8 = 0xb;
+            text_colour = 0xb;
         }
-        FUN_00406de0((&PTR_DAT_0071ce00)[*(short *)(&DAT_006bec2e + frame.team * 0x24)], 0xe4, frame.y, 0,
-            (int)DAT_006dd4f8);
-        if (teams[DAT_006dc7e0].tyre_supplier == frame.team) {
-            sprintf(frame.text, &DAT_0071b2a8, teams[DAT_006dc7e0].tyre_cost);
+        draw_panel_text((&PTR_DAT_0071ce00)[*(short *)(&DAT_006bec2e + frame.team * 0x24)], 0xe4, frame.y, 0,
+            (int)text_colour);
+        if (teams[player_team].tyre_supplier == frame.team) {
+            sprintf(frame.text, &DAT_0071b2a8, teams[player_team].tyre_cost);
         }
         else {
             sprintf(frame.text, &DAT_0071b2ac, *(int *)(&DAT_006bec30 + frame.team * 0x24));
         }
-        FUN_00406de0(frame.text, 0x14f, frame.y, 0, (int)DAT_006dd4f8);
+        draw_panel_text(frame.text, 0x14f, frame.y, 0, (int)text_colour);
         frame.count = 0;
         for (frame.inner_loop = 0; frame.inner_loop < 0xd; frame.inner_loop = frame.inner_loop + 1) {
             if ((teams[frame.inner_loop].control != 2) &&
@@ -100,15 +100,15 @@ void FUN_004f00f0(void)
             }
         }
         sprintf(frame.text, &DAT_0071b2b0, frame.count);
-        FUN_00406de0(frame.text, 0x195, frame.y, 0, (int)DAT_006dd4f8);
+        draw_panel_text(frame.text, 0x195, frame.y, 0, (int)text_colour);
         frame.y = frame.y + 0x26;
     }
     frame.final_y = 0xcb;
     frame.final_x = 0x171;
-    if (teams[DAT_006dc7e0].tyre_supplier != 5) {
-        FUN_004f05b0((unsigned int)teams[DAT_006dc7e0].tyre_supplier,
-            &DAT_006bec10 + (unsigned int)teams[DAT_006dc7e0].tyre_supplier * 0x24,
-            (unsigned int)teams[DAT_006dc7e0].tyre_races_left);
+    if (teams[player_team].tyre_supplier != 5) {
+        FUN_004f05b0((unsigned int)teams[player_team].tyre_supplier,
+            &DAT_006bec10 + (unsigned int)teams[player_team].tyre_supplier * 0x24,
+            (unsigned int)teams[player_team].tyre_races_left);
     }
     else {
         FUN_004f05b0(-1, 0, 0);

@@ -6,9 +6,9 @@
 typedef unsigned int UINT_PTR;
 
 extern unsigned short DAT_005b03dc;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 extern char s_FLI_Play_0071b1dc[];
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004edd10(int param_1);
@@ -19,11 +19,11 @@ int FUN_004ed4e0(void)
 
     UINT_PTR UVar1;
 
-    UVar1 = SetTimer(DAT_006e932c, 0x1f, (unsigned int)DAT_005b03dc, (TIMERPROC)0x0);
+    UVar1 = SetTimer(main_window, 0x1f, (unsigned int)DAT_005b03dc, (TIMERPROC)0x0);
     if (UVar1 == 0) {
-        LoadStringA(DAT_006f7348, 0x2301, &DAT_006dace0, 0xff);
-        iVar1 = (int)&DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, iVar1, s_FLI_Play_0071b1dc, 0);
+        LoadStringA(app_instance, 0x2301, &text_buffer, 0xff);
+        iVar1 = (int)&text_buffer;
+        FUN_0044d760(main_window, iVar1, s_FLI_Play_0071b1dc, 0);
         FUN_004edd10(1);
         return 0;
     }

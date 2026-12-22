@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00408400.
 
-extern char DAT_006dace0[];
+extern char text_buffer[];
 extern char DAT_006dd3f0;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 extern char DAT_00715008[];
 extern char DAT_007152e0[];
 extern char DAT_007152f8[];
-extern int FUN_00403340();
+extern int load_file();
 extern int FUN_0044d760();
 __declspec(dllimport) int __stdcall GetPrivateProfileStringA(int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -44,9 +44,9 @@ int FUN_00408400(void)
         if (toupper(*(char *)DAT_00715008) == toupper(local_94_a)) {
         }
         else {
-            local_4_l = FUN_00403340((int)DAT_00715008, (int)local_7c_p, 0x14);
+            local_4_l = load_file((int)DAT_00715008, (int)local_7c_p, 0x14);
         }
-        if (FUN_00403340("clear.bat", (int)local_7c_p, 2) != 0) {
+        if (load_file("clear.bat", (int)local_7c_p, 2) != 0) {
             if (local_4_l == 0) {
                 *(char *)DAT_00715008 = 0;
             }
@@ -66,12 +66,12 @@ int FUN_00408400(void)
             }
         }
         if (local_4_l == 0) {
-            LoadStringA(DAT_006f7348, 0x21fc, (int)DAT_006dace0, 0xff);
-            local_16c_j = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x21fc, (int)text_buffer, 0xff);
+            local_16c_j = (int)text_buffer;
             sprintf((int)local_68_a, local_16c_j, *(char *)DAT_00715008);
-            LoadStringA(DAT_006f7348, 0x21fd, (int)DAT_006e8a00, 0xff);
-            local_170_k = (int)DAT_006e8a00;
-            if (FUN_0044d760(DAT_006e932c, (int)local_68_a, local_170_k, 5) == 2) {
+            LoadStringA(app_instance, 0x21fd, (int)title_buffer, 0xff);
+            local_170_k = (int)title_buffer;
+            if (FUN_0044d760(main_window, (int)local_68_a, local_170_k, 5) == 2) {
                 local_4_l = 1;
                 *(char *)DAT_00715008 = 0;
                 return 0;

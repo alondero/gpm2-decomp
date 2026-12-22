@@ -10,16 +10,16 @@
 extern unsigned char DAT_0067dc07;
 extern unsigned int DAT_0067dc08;
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned int DAT_006f7348;
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned int app_instance;
 extern unsigned char DAT_00718670;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-char * FUN_00477ad0(char *param_1, char *param_2);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+char * trim_name(char *param_1, char *param_2);
 int FUN_004799b0(void);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 char * FUN_004a63f0(int param_1, int param_2);
 int sprintf();
 
@@ -41,24 +41,24 @@ void FUN_0047a5e0(void)
     DAT_0069c994 = (unsigned int)DAT_0067dc07;
     FUN_004799b0();
     DAT_0069c994 = f.saved_mode;
-    FUN_0049d850(0xd6, 0x136, 0xfa, 0x6b);
-    FUN_00477ad0((&PTR_s_Alonso_Oil_0071e380)[DAT_0067dc07], f.team);
-    LoadStringA(DAT_006f7348, 0x1888, &DAT_006dace0, 0xff);
-    f.format1 = (int)&DAT_006dace0;
+    restore_area(0xd6, 0x136, 0xfa, 0x6b);
+    trim_name((&PTR_s_Alonso_Oil_0071e380)[DAT_0067dc07], f.team);
+    LoadStringA(app_instance, 0x1888, &text_buffer, 0xff);
+    f.format1 = (int)&text_buffer;
     sprintf(f.text, f.format1, f.team);
-    FUN_004039a0(f.text, f.x, 0x13a, 0);
-    LoadStringA(DAT_006f7348, 0x1889, &DAT_006dace0, 0xff);
-    f.format2 = (int)&DAT_006dace0;
+    draw_text(f.text, f.x, 0x13a, 0);
+    LoadStringA(app_instance, 0x1889, &text_buffer, 0xff);
+    f.format2 = (int)&text_buffer;
     sprintf(f.text, f.format2,
         FUN_004a63f0((int)&DAT_00718670, DAT_0067dc08),
-        &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14);
-    FUN_004039a0(f.text, f.x, 0x14a, 0);
-    LoadStringA(DAT_006f7348, 0x188a, &DAT_006dace0, 0xff);
-    f.format3 = (int)&DAT_006dace0;
+        &team_names + (unsigned int)teams[player_team].name * 0x14);
+    draw_text(f.text, f.x, 0x14a, 0);
+    LoadStringA(app_instance, 0x188a, &text_buffer, 0xff);
+    f.format3 = (int)&text_buffer;
     sprintf(f.text, f.format3);
-    FUN_004039a0(f.text, f.x, 0x15a, 0);
-    LoadStringA(DAT_006f7348, 0x188b, &DAT_006dace0, 0xff);
-    f.format4 = (int)&DAT_006dace0;
+    draw_text(f.text, f.x, 0x15a, 0);
+    LoadStringA(app_instance, 0x188b, &text_buffer, 0xff);
+    f.format4 = (int)&text_buffer;
     sprintf(f.text, f.format4);
-    FUN_004039a0(f.text, f.x, 0x168, 0);
+    draw_text(f.text, f.x, 0x168, 0);
 }

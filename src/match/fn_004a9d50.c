@@ -7,11 +7,11 @@
 #undef sprintf
 
 extern unsigned char DAT_0066d110;
-extern unsigned char DAT_0066dc37;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned char session_type;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_0040bd30(char param_1);
 int FUN_004e7f30(char *param_1, unsigned int param_2, int param_3, unsigned char param_4, int param_5, int param_6);
 int sprintf();
@@ -33,42 +33,42 @@ void FUN_004a9d50(void)
     } frame;
 
     FUN_0040bd30(0x21);
-    LoadStringA(DAT_006f7348, 0x1c84, &DAT_006dace0, 0xff);
-    frame.title_format = &DAT_006dace0;
+    LoadStringA(app_instance, 0x1c84, &text_buffer, 0xff);
+    frame.title_format = &text_buffer;
     sprintf(frame.text, frame.title_format, &DAT_0066d110);
     frame.y = 0x3e;
-    DAT_006dd4f8 = 10;
+    text_colour = 10;
     FUN_004e7f30(frame.text, 0x13e, frame.y + 2, 10, 9, 400);
-    DAT_006dd4f8 = 0xe0;
+    text_colour = 0xe0;
     FUN_004e7f30(frame.text, 0x140, frame.y, 0xe0, 9, 400);
-    DAT_006dd4f8 = 0xdc;
+    text_colour = 0xdc;
     frame.y = 0x8a;
-    LoadStringA(DAT_006f7348, 0x1b99, &DAT_006dace0, 0xff);
-    frame.left_first = &DAT_006dace0;
-    FUN_004039a0(frame.left_first, 6, frame.y, 0);
-    LoadStringA(DAT_006f7348, 0x1b99, &DAT_006dace0, 0xff);
-    frame.right_first = &DAT_006dace0;
-    FUN_004039a0(frame.right_first, 0x144, frame.y, 0);
-    LoadStringA(DAT_006f7348, 0x1b9a, &DAT_006dace0, 0xff);
-    frame.left_second = &DAT_006dace0;
-    FUN_004039a0(frame.left_second, 0x8e, frame.y, 0);
-    LoadStringA(DAT_006f7348, 0x1b9a, &DAT_006dace0, 0xff);
-    frame.right_second = &DAT_006dace0;
-    FUN_004039a0(frame.right_second, 0x1cb, frame.y, 0);
-    LoadStringA(DAT_006f7348, 0x1b9b, &DAT_006dace0, 0xff);
-    frame.left_third = &DAT_006dace0;
-    FUN_004039a0(frame.left_third, 0xe4, frame.y, 0);
-    LoadStringA(DAT_006f7348, 0x1b9b, &DAT_006dace0, 0xff);
-    frame.right_third = &DAT_006dace0;
-    FUN_004039a0(frame.right_third, 0x223, frame.y, 0);
-    if ((unsigned char)DAT_0066dc37 == 5) {
-        LoadStringA(DAT_006f7348, 0x1b9c, &DAT_006dace0, 0xff);
-        frame.first_optional = &DAT_006dace0;
-        FUN_004039a0(frame.first_optional, 0x124, frame.y, 0);
-        LoadStringA(DAT_006f7348, 0x1b9c, &DAT_006dace0, 0xff);
-        frame.second_optional = &DAT_006dace0;
-        FUN_004039a0(frame.second_optional, 0x263, frame.y, 0);
+    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
+    frame.left_first = &text_buffer;
+    draw_text(frame.left_first, 6, frame.y, 0);
+    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
+    frame.right_first = &text_buffer;
+    draw_text(frame.right_first, 0x144, frame.y, 0);
+    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
+    frame.left_second = &text_buffer;
+    draw_text(frame.left_second, 0x8e, frame.y, 0);
+    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
+    frame.right_second = &text_buffer;
+    draw_text(frame.right_second, 0x1cb, frame.y, 0);
+    LoadStringA(app_instance, 0x1b9b, &text_buffer, 0xff);
+    frame.left_third = &text_buffer;
+    draw_text(frame.left_third, 0xe4, frame.y, 0);
+    LoadStringA(app_instance, 0x1b9b, &text_buffer, 0xff);
+    frame.right_third = &text_buffer;
+    draw_text(frame.right_third, 0x223, frame.y, 0);
+    if ((unsigned char)session_type == 5) {
+        LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
+        frame.first_optional = &text_buffer;
+        draw_text(frame.first_optional, 0x124, frame.y, 0);
+        LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
+        frame.second_optional = &text_buffer;
+        draw_text(frame.second_optional, 0x263, frame.y, 0);
     }
-    if ((unsigned char)DAT_0066dc37 < 5) {
+    if ((unsigned char)session_type < 5) {
     }
 }

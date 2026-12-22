@@ -1,20 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00474f00.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "driver.h"
 #include "team.h"
 
-extern char DAT_0069ec14;
-extern char DAT_0069ec18;
-extern char DAT_0069ec1c;
 extern char DAT_0069ec20;
-extern char DAT_0069ec2c;
-extern char DAT_006adb21;
-extern char DAT_006adb22;
-extern char DAT_006adb24;
-extern char DAT_006adb34;
 
 void FUN_00474f00(unsigned int param_1)
 {

@@ -5,12 +5,12 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006e8a00;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00717610;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char title_buffer;
+extern int main_window;
+extern int app_instance;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_00450ad0(void);
@@ -31,7 +31,7 @@ void FUN_00473e40(void)
     } _f;
 #pragma pack(pop)
 
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         FUN_00409dc0(0);
         break;
@@ -39,32 +39,32 @@ void FUN_00473e40(void)
         FUN_004707d0();
         break;
     case 2:
-        if (teams[DAT_006dc7e0].loan_remaining != 0) {
+        if (teams[player_team].loan_remaining != 0) {
             FUN_00474040(0);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x17ca, &DAT_006e8a00, 0xff);
-            _f.caption = &DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x3acc, &DAT_006dace0, 0xff);
-            _f.text = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.text, _f.caption, 0);
+            LoadStringA(app_instance, 0x17ca, &title_buffer, 0xff);
+            _f.caption = &title_buffer;
+            LoadStringA(app_instance, 0x3acc, &text_buffer, 0xff);
+            _f.text = &text_buffer;
+            FUN_0044d760(main_window, _f.text, _f.caption, 0);
         }
         break;
     case 3:
         if (FUN_00475610() < 1) {
-            if ((unsigned int)teams[DAT_006dc7e0].loan > 0) {
-                LoadStringA(DAT_006f7348, 0x2264, &DAT_006e8a00, 0xff);
-                _f.caption2 = &DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x2397, &DAT_006dace0, 0xff);
-                _f.text2 = &DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.text2, _f.caption2, 0);
+            if ((unsigned int)teams[player_team].loan > 0) {
+                LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
+                _f.caption2 = &title_buffer;
+                LoadStringA(app_instance, 0x2397, &text_buffer, 0xff);
+                _f.text2 = &text_buffer;
+                FUN_0044d760(main_window, _f.text2, _f.caption2, 0);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x2264, &DAT_006e8a00, 0xff);
-                _f.caption3 = &DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x2396, &DAT_006dace0, 0xff);
-                _f.text3 = &DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.text3, _f.caption3, 0);
+                LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
+                _f.caption3 = &title_buffer;
+                LoadStringA(app_instance, 0x2396, &text_buffer, 0xff);
+                _f.text3 = &text_buffer;
+                FUN_0044d760(main_window, _f.text3, _f.caption3, 0);
             }
         }
         else {

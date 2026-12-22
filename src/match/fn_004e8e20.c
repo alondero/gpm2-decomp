@@ -6,10 +6,10 @@ extern char DAT_00692f9c[];
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
+extern char ui_mode;
+extern int panel_control;
 extern int DAT_007153fc;
-extern int DAT_00717610;
+extern int active_control;
 extern int FUN_00409dc0();
 extern int FUN_0044ead0();
 extern int FUN_0044fe20();
@@ -28,7 +28,7 @@ void FUN_004e8e20(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00717610) {
+    switch (active_control) {
     case 0:
         if (DAT_007153fc != 0) {
             FUN_00409dc0(0);
@@ -48,11 +48,11 @@ void FUN_004e8e20(void)
         }
         return;
     case 2:
-        if (DAT_006e8ef0 == 0xa) {
-            _f.local_4 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            _f.local_4 = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            _f.local_4 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            _f.local_4 = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         if (_f.local_4 > 0x64) {
             FUN_00450ad0();
@@ -72,11 +72,11 @@ void FUN_004e8e20(void)
         FUN_0044ead0(0);
         return;
     case 3:
-        if (DAT_006e8ef0 == 0xa) {
-            _f.local_8 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            _f.local_8 = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            _f.local_8 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            _f.local_8 = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         if (_f.local_8 > 0x64) {
             FUN_00450ad0();

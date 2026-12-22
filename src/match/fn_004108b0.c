@@ -7,7 +7,7 @@
 
 #define ZEXT14(x) ((unsigned int)(unsigned char)(x))
 
-extern unsigned char DAT_006adb1e;
+extern unsigned char season_number;
 int FUN_004111c0(int param_1, int param_2);
 
 unsigned int FUN_004108b0(int param_1)
@@ -64,7 +64,7 @@ unsigned int FUN_004108b0(int param_1)
     local_bc[0x2b] = 18000;
     local_bc[0x2c] = 20000;
     local_bc[0x2d] = 25000;
-    for (local_c4 = 0; local_c8 <= (int)(unsigned int)DAT_006adb1e; local_c8 = 1 + local_c8) {
+    for (local_c4 = 0; local_c8 <= (int)(unsigned int)season_number; local_c8 = 1 + local_c8) {
         local_c4 = local_c4 + FUN_004111c0(param_1, local_c8);
     }
     local_c0 = (unsigned int)teams[param_1].field_aea;

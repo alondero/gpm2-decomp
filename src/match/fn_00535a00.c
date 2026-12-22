@@ -7,7 +7,7 @@ extern int DAT_0054a8a0[];
 extern int DAT_0054bb60[];
 extern int DAT_0054cb58;
 extern int DAT_0054cf90[];
-extern int DAT_0057b2ee;
+extern int network_mode;
 void FUN_0050a3d0();
 int FUN_00535870();
 void FUN_00537b70();
@@ -18,8 +18,8 @@ void FUN_00535a00(void)
     int mm;
     int jj;
 
-    if (DAT_0057b2ee != 0) {
-        if (DAT_0057b2ee == 0x63 || DAT_0057b2ee == 1) {
+    if (network_mode != 0) {
+        if (network_mode == 0x63 || network_mode == 1) {
             FUN_0050a3d0();
         }
     } else {

@@ -4,7 +4,7 @@
 #include <windows.h>
 
 extern char DAT_006e8bd0[];
-extern int DAT_00713cf4;
+extern int palette;
 int FUN_0044dae0();
 
 void FUN_00402e20(void)
@@ -23,8 +23,8 @@ void FUN_00402e20(void)
         pe[pp].peGreen = (unsigned char)(DAT_006e8bd0[pp * 3 + 1] << 2);
         pe[pp].peRed = (unsigned char)(DAT_006e8bd0[pp * 3 + 2] << 2);
     }
-    if (DAT_00713cf4 != 0) {
-        DeleteObject((HPALETTE)DAT_00713cf4);
+    if (palette != 0) {
+        DeleteObject((HPALETTE)palette);
     }
-    DAT_00713cf4 = FUN_0044dae0(pe, 0x100);
+    palette = FUN_0044dae0(pe, 0x100);
 }

@@ -10,18 +10,18 @@ extern char DAT_0069f61e[];
 extern char DAT_006adb20[];
 extern char DAT_006adb21[];
 extern char DAT_006adb22[];
-extern char DAT_006b1620[];
-extern char DAT_006dace0[];
+extern char driver_names[];
+extern char text_buffer[];
 extern char DAT_006dd500[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 extern int DAT_00713cf0;
-extern int DAT_00715090;
+extern int panel_control;
 extern char DAT_007170f8[];
 extern char DAT_007170fc[];
 extern int FUN_00406830();
 extern int FUN_00406e20();
-extern int FUN_004087b0();
+extern int driver_name();
 extern int FUN_0043ebd0();
 extern int FUN_0043f200();
 extern int FUN_0043f840();
@@ -31,7 +31,7 @@ extern int FUN_00449390();
 extern int FUN_0044d760();
 extern int FUN_0046f700();
 extern int FUN_00472f60();
-extern int FUN_00477ad0();
+extern int trim_name();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int atoi();
 extern int memcpy();
@@ -53,14 +53,14 @@ void FUN_0043ecc0(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case -1:
         FUN_0046f700(0x1b, 0x1d);
         return;
     case 0:
     case 0x1a:
         FUN_00406e20(4);
-        if (DAT_00715090 == 0x1a) {
+        if (panel_control == 0x1a) {
             FUN_0043fca0();
         }
         else {
@@ -68,18 +68,18 @@ void FUN_0043ecc0(void)
         }
         return;
     case 0x1e:
-        FUN_00472f60(DAT_00715090, 0);
+        FUN_00472f60(panel_control, 0);
         if (drivers[DAT_0069c998].field_30 != 0) {
             drivers[DAT_0069c998].field_30 = 0;
         }
         else {
             drivers[DAT_0069c998].field_30 = 1;
         }
-        FUN_00406830(DAT_00715090, 1);
+        FUN_00406830(panel_control, 1);
         return;
     case 1:
         memcpy((int)(&drivers[DAT_0069c998]), DAT_00713cf0, 0xae);
-        strcpy(FUN_004087b0(DAT_0069c998), (int)DAT_0069c860);
+        strcpy(driver_name(DAT_0069c998), (int)DAT_0069c860);
         FUN_00406e20(4);
         FUN_00449390();
         return;
@@ -90,19 +90,19 @@ void FUN_0043ecc0(void)
             *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (DAT_0069c998 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + DAT_0069c998 * 0xae) * 0xe78) = (char)_f.local_10;
         }
         else {
-            FUN_00477ad0(FUN_004087b0(_f.local_c), (int)_f.local_1a0);
-            LoadStringA(DAT_006f7348, 0x235d, (int)DAT_006dace0, 0xff);
-            _f.local_1a4 = (int)DAT_006dace0;
+            trim_name(driver_name(_f.local_c), (int)_f.local_1a0);
+            LoadStringA(app_instance, 0x235d, (int)text_buffer, 0xff);
+            _f.local_1a4 = (int)text_buffer;
             sprintf((int)_f.local_d8, _f.local_1a4, (int)_f.local_1a0);
-            LoadStringA(DAT_006f7348, 0x116d, (int)DAT_006dace0, 0xff);
-            _f.local_1a8 = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, (int)_f.local_d8, _f.local_1a8, 0);
+            LoadStringA(app_instance, 0x116d, (int)text_buffer, 0xff);
+            _f.local_1a8 = (int)text_buffer;
+            FUN_0044d760(main_window, (int)_f.local_d8, _f.local_1a8, 0);
             sprintf((int)(DAT_006dd500 + 0x578), (int)DAT_007170f8, *(unsigned char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (DAT_0069c998 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + DAT_0069c998 * 0xae) * 0xe78));
             FUN_00406830(0x1c, 0);
         }
         return;
     case 0x1b:
-        strcpy((int)(DAT_006b1620 + (char)drivers[DAT_0069c998].id * 0x15), (int)(DAT_006dd500 + 0x546));
+        strcpy((int)(driver_names + (char)drivers[DAT_0069c998].id * 0x15), (int)(DAT_006dd500 + 0x546));
         return;
     case 0x1d:
         drivers[DAT_0069c998].age = atoi((int)(DAT_006dd500 + 0x5aa));
@@ -119,9 +119,9 @@ void FUN_0043ecc0(void)
         FUN_0043f840();
         return;
     default:
-        _f.local_8 = (DAT_00715090 - 2) / 2;
+        _f.local_8 = (panel_control - 2) / 2;
         _f.local_4 = (int)(DAT_006adb20 + (DAT_0069c998 + 0) * 0xae + _f.local_8 + 0xb);
-        if ((DAT_00715090 & 1) != 0) {
+        if ((panel_control & 1) != 0) {
             if (*(char *)(_f.local_4) < 4) {
                 (*(char *)(_f.local_4))++;
             }

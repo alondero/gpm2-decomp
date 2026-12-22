@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern unsigned short DAT_00645fe4;
 extern unsigned char DAT_006514e0;
 extern unsigned char DAT_006514e2;
@@ -14,7 +14,7 @@ extern unsigned char DAT_006514ea;
 extern unsigned char DAT_006514ec;
 extern unsigned char DAT_0066e4e0;
 int FUN_0041de80(unsigned int param_1, int param_2);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 
 void FUN_004a51a0(void)
 {
@@ -27,7 +27,7 @@ void FUN_004a51a0(void)
         *(short *)(&DAT_006514e0 + f.row * 0xe) = FUN_0041de80(f.row, 4) + 1;
         *(short *)(&DAT_006514e2 + f.row * 0xe) = FUN_0041de80(f.row, 5) + 1;
         *(short *)(&DAT_006514e4 + f.row * 0xe) = FUN_0041de80(f.row, 6) + 1;
-        if (FUN_004417d0(f.row, 2) != 0) {
+        if (find_driver(f.row, 2) != 0) {
             *(unsigned short *)(&DAT_006514e6 + f.row * 0xe) = 3;
         }
         else {
@@ -37,7 +37,7 @@ void FUN_004a51a0(void)
         *(unsigned short *)(&DAT_006514ea + f.row * 0xe) = 100;
         *(unsigned short *)(&DAT_006514ec + f.row * 0xe) = 4;
     }
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         DAT_00645fe4 = 0;
         for (f.car = 0; f.car < 0x27; f.car = f.car + 1) {
             cars[f.car].field_074 =

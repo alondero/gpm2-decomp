@@ -5,7 +5,7 @@ extern int DAT_0058aa20;
 extern int DAT_0058aa24;
 extern int DAT_0058aa30;
 extern int DAT_0058aa38;
-extern int DAT_006e932c;
+extern int main_window;
 extern char DAT_0071b488[];
 extern int FUN_004f8f10();
 extern int FUN_004f8f80();
@@ -47,7 +47,7 @@ int FUN_004f8cd0(int param_1, int param_2, int param_3)
     }
     else {
         DAT_0058aa30 = param_3;
-        _f.local_4 = GetWindowLongA(DAT_006e932c, -6);
+        _f.local_4 = GetWindowLongA(main_window, -6);
         if (GetClassInfoA(_f.local_4, "DebugWin", (int)_f.local_30) == 0) {
             _f.local_8 = FUN_004f8f80(0);
         }
@@ -84,7 +84,7 @@ int FUN_004f8cd0(int param_1, int param_2, int param_3)
                 }
                 FUN_004f8f10();
                 if (FUN_004f9020() == 0) {
-                    MessageBoxA(DAT_006e932c, "Message Hook failed to open", (int)DAT_0071b488, 0);
+                    MessageBoxA(main_window, "Message Hook failed to open", (int)DAT_0071b488, 0);
                 }
             }
         }

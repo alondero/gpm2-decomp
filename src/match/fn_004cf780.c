@@ -5,7 +5,7 @@ extern unsigned char DAT_005ca094;
 extern unsigned char DAT_005ca180;
 extern unsigned char DAT_005ca184;
 extern int DAT_0069c994;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_006e8b04;
 extern unsigned char DAT_006e9328;
 int FUN_00406e20(unsigned char param_1);
@@ -41,7 +41,7 @@ void FUN_004cf780(void)
         FUN_0041ea80();
         break;
     case 0x11:
-        DAT_006e8b04 = (int)DAT_006dc7e0;
+        DAT_006e8b04 = (int)player_team;
         FUN_00413200();
         break;
     }

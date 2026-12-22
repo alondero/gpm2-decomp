@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00411600.
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern char DAT_006b3d28;
-extern char DAT_006dace0[];
+extern char text_buffer[];
 extern char DAT_006dc700;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 extern char DAT_00715c14[];
 extern int FUN_0044d760();
 extern int FUN_004ac150();
@@ -26,16 +26,16 @@ void FUN_00411600(int param_1)
     } _f;
 #pragma pack(pop)
 
-    if (DAT_0057b2ee != 0) {
-        if (DAT_0057b2e6 != 0) {
-            LoadStringA(DAT_006f7348, 0x3b20, (int)DAT_006dace0, 0xff);
-            _f.local_cc = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_cc, "Grand Prix Manager 2", 0);
+    if (network_mode != 0) {
+        if (network_player != 0) {
+            LoadStringA(app_instance, 0x3b20, (int)text_buffer, 0xff);
+            _f.local_cc = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_cc, "Grand Prix Manager 2", 0);
             return;
             goto LAB_004116d0;
         }
-        LoadStringA(DAT_006f7348, 0x3b22, (int)DAT_006dace0, 0xff);
-        _f.local_d0 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x3b22, (int)text_buffer, 0xff);
+        _f.local_d0 = (int)text_buffer;
         strcpy((int)_f.local_c8, _f.local_d0);
         FUN_00507d60((int)_f.local_c8, 1, 0);
         FUN_005040a0(param_1);

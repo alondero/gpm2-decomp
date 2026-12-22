@@ -3,20 +3,20 @@
 
 #include "car.h"
 
-extern int DAT_00638ba8;
+extern int unused_0;
 extern short DAT_00638cf0;
-extern short DAT_00645d00;
+extern short focus_car;
 extern short DAT_0066d26a;
-extern unsigned char DAT_0066dc37;
-extern char DAT_006dd4f8;
+extern unsigned char session_type;
+extern char text_colour;
 extern char DAT_00718788;
 extern char DAT_00718884[];
 extern char DAT_00718888[];
-extern int FUN_004037b0();
-extern int FUN_004039a0();
-extern int FUN_00405530();
+extern int draw_number();
+extern int draw_text();
+extern int draw_line();
 extern int FUN_00407da0();
-extern int FUN_0049d850();
+extern int restore_area();
 extern int FUN_004a1f20();
 extern int FUN_0051ef20();
 extern int FUN_00527180();
@@ -41,31 +41,31 @@ void FUN_00484ef0(void)
     _f.local_18 = FUN_004a1f20(0, DAT_00638cf0);
     _f.local_20 = FUN_004a1f20(1, DAT_00638cf0);
     _f.local_24 = FUN_004a1f20(2, DAT_00638cf0);
-    if (DAT_00718788 > 0 && DAT_0066dc37 != 5) {
+    if (DAT_00718788 > 0 && session_type != 5) {
         DAT_00718788 = 0;
     }
-    FUN_0049d850(0, 0, 0x13a, 0xe6);
+    restore_area(0, 0, 0x13a, 0xe6);
     for (; DAT_0066d26a > _f.local_1c; _f.local_1c++) {
         if (FUN_0051ef20(_f.local_1c) != 0) {
             _f.local_10 = cars[_f.local_1c].y;
             _f.local_c = cars[_f.local_1c].x;
-            FUN_0049d850(_f.local_c, _f.local_10, 8, 8);
-            DAT_006dd4f8 = 0xb;
+            restore_area(_f.local_c, _f.local_10, 8, 8);
+            text_colour = 0xb;
             if ((_f.local_1c + 0) == _f.local_18) {
                 _f.local_4 = 0xe0;
             }
             else {
                 if ((_f.local_1c + 0) == _f.local_20) {
                     _f.local_4 = 0xdc;
-                    DAT_006dd4f8 = 0xa;
+                    text_colour = 0xa;
                 }
                 else {
                     if ((_f.local_1c + 0) == _f.local_24) {
                         _f.local_4 = 0xb;
-                        DAT_006dd4f8 = 0xa;
+                        text_colour = 0xa;
                     }
                     else {
-                        if ((cars[DAT_00645d00].position + 0) < cars[_f.local_1c].position) {
+                        if ((cars[focus_car].position + 0) < cars[_f.local_1c].position) {
                             _f.local_4 = 0xb4;
                         }
                         else {
@@ -78,29 +78,29 @@ void FUN_00484ef0(void)
                 _f.local_c = 0x26d;
             }
             _f.local_14 = _f.local_4 + 1;
-            FUN_00405530(_f.local_c + 1, _f.local_10, _f.local_c + 0x11, _f.local_10, _f.local_14);
-            FUN_00405530(_f.local_c + 1, _f.local_10 + 0xd, _f.local_c + 0x11, _f.local_10 + 0xd, _f.local_14);
-            FUN_00405530(_f.local_c, _f.local_10 + 1, _f.local_c, _f.local_10 + 0xd, _f.local_14);
-            FUN_00405530(_f.local_c + 0x11, _f.local_10 + 1, _f.local_c + 0x11, _f.local_10 + 0xd, _f.local_14);
+            draw_line(_f.local_c + 1, _f.local_10, _f.local_c + 0x11, _f.local_10, _f.local_14);
+            draw_line(_f.local_c + 1, _f.local_10 + 0xd, _f.local_c + 0x11, _f.local_10 + 0xd, _f.local_14);
+            draw_line(_f.local_c, _f.local_10 + 1, _f.local_c, _f.local_10 + 0xd, _f.local_14);
+            draw_line(_f.local_c + 0x11, _f.local_10 + 1, _f.local_c + 0x11, _f.local_10 + 0xd, _f.local_14);
             FUN_00407da0(_f.local_c + 1, _f.local_10 + 1, _f.local_c + 0x11, _f.local_10 + 0xc, _f.local_4);
             _f.local_8 = FUN_00527180(_f.local_1c);
             if (_f.local_8 < 0xa) {
                 _f.local_c += 4;
             }
-            FUN_004037b0(_f.local_8, _f.local_c + 3, cars[_f.local_1c].y, 0);
+            draw_number(_f.local_8, _f.local_c + 3, cars[_f.local_1c].y, 0);
             goto LAB_0048531f;
             if (cars[_f.local_1c].state == 0x84 || cars[_f.local_1c].state == 0x85 || cars[_f.local_1c].state == 0x86) {
-                FUN_004039a0((int)DAT_00718884, _f.local_c + 7, cars[_f.local_1c].y, 0);
+                draw_text((int)DAT_00718884, _f.local_c + 7, cars[_f.local_1c].y, 0);
             }
             else {
-                if (DAT_0066dc37 == 5) {
+                if (session_type == 5) {
                     if (cars[_f.local_1c].position < 9) {
                         _f.local_c += 4;
                     }
-                    FUN_004037b0(cars[_f.local_1c].position + 1, _f.local_c + 3, cars[_f.local_1c].y, 0);
+                    draw_number(cars[_f.local_1c].position + 1, _f.local_c + 3, cars[_f.local_1c].y, 0);
                 }
                 else {
-                    FUN_004039a0((int)DAT_00718888, _f.local_c + 3, cars[_f.local_1c].y, 0);
+                    draw_text((int)DAT_00718888, _f.local_c + 3, cars[_f.local_1c].y, 0);
                 }
             }
         }

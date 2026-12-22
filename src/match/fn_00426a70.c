@@ -12,9 +12,9 @@ extern short DAT_0069cefa;
 extern unsigned short DAT_0069cefc;
 extern int DAT_006b7420;
 extern int DAT_006b7584;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_00715f80;
-extern int DAT_00717610;
+extern int active_control;
 int FUN_00413200(void);
 int FUN_00415ee0(void);
 int FUN_0041b090(void);
@@ -30,38 +30,38 @@ void FUN_00426a70(void)
     int local_c;
     int local_8;
 
-    if (DAT_00717610 == 0) {
+    if (active_control == 0) {
         return;
     }
     switch(DAT_006b7584) {
     case 10:
-        if (DAT_00717610 == 2) {
-            chassis[DAT_006dc7e0][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].driver_aids =
-                chassis[DAT_006dc7e0][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].driver_aids &
+        if (active_control == 2) {
+            chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].driver_aids =
+                chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].driver_aids &
                 ~DAT_0069cefc;
             for (local_10 = 0; local_10 < 0x13; local_10 = local_10 + 1) {
-                FUN_0045b630((int)DAT_006dc7e0, *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c),
+                FUN_0045b630((int)player_team, *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c),
                     local_10, 0, &local_8);
                 if ((unsigned char)(&DAT_00715f80)[local_10] - 1 == local_8) {
-                    local_8 = FUN_004c9950((int)DAT_006dc7e0, local_10);
+                    local_8 = FUN_004c9950((int)player_team, local_10);
                 }
                 if (*(char *)((int)&DAT_0069ced4 + local_10) < local_8) {
-                    local_c = FUN_004c9950((int)DAT_006dc7e0, local_10);
+                    local_c = FUN_004c9950((int)player_team, local_10);
                     if (*(char *)((int)&DAT_0069ced4 + local_10) < local_c) {
                         local_c = (int)*(char *)((int)&DAT_0069ced4 + local_10);
                     }
-                    teams[DAT_006dc7e0].mechanics.available =
-                        teams[DAT_006dc7e0].mechanics.available + 10;
-                    FUN_0045bae0((int)DAT_006dc7e0,
+                    teams[player_team].mechanics.available =
+                        teams[player_team].mechanics.available + 10;
+                    FUN_0045bae0((int)player_team,
                         *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c), local_10, local_c
                         , 0);
                 }
             }
-            if (chassis[DAT_006dc7e0][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].weight < DAT_0069cefa) {
-                chassis[DAT_006dc7e0][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].ballast =
+            if (chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].weight < DAT_0069cefa) {
+                chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].ballast =
                     (DAT_0069cefa -
-                    chassis[DAT_006dc7e0][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].weight) +
-                    chassis[DAT_006dc7e0][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].ballast;
+                    chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].weight) +
+                    chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].ballast;
             }
         }
         FUN_004c3df0();

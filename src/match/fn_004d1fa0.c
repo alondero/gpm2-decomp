@@ -3,8 +3,8 @@
 
 #include "team.h"
 
+extern int unused_0;
 extern unsigned char DAT_005c9570;
-extern unsigned char DAT_0069f16c;
 
 void FUN_004d1fa0(void)
 {

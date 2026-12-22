@@ -5,9 +5,9 @@
 #include <windows.h>
 #include "team.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
-extern short DAT_00645d00;
+extern int network_player;
+extern int network_mode;
+extern short focus_car;
 int FUN_004a1f20(int param_1, int param_2);
 int FUN_00507f90(unsigned int param_1);
 int FUN_00508fc0(unsigned int param_1, void *param_2, size_t param_3, int param_4);
@@ -23,8 +23,8 @@ void FUN_00526e60(void)
     int mm;
     int pp;
 
-    mm = (int)DAT_00645d00;
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) {
+    mm = (int)focus_car;
+    if ((network_mode != 0) && (network_player != 0)) {
     }
     else {
         for (ww = 0; ww < 0xd; ww = ww + 1) {
@@ -35,7 +35,7 @@ void FUN_00526e60(void)
                     gg = -1;
                 }
                 else {
-                    DAT_00645d00 = -1;
+                    focus_car = -1;
                     gg = FUN_004a1f20(pp, ww);
                     if ((jj != 0) && (teams[ww].race_driver[0] == gg)) {
                         gg = -1;
@@ -44,7 +44,7 @@ void FUN_00526e60(void)
                 teams[ww].race_driver[jj] = (unsigned char)gg;
             }
         }
-        if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
+        if ((network_mode != 0) && (network_player == 0)) {
             tt = dd;
             for (ww = 0; ww < 0xe; ww = ww + 1) {
                 *tt = teams[ww].race_driver[0];
@@ -57,6 +57,6 @@ void FUN_00526e60(void)
             FUN_00508fc0(0x3b, dd, 0x2a, 0);
             FUN_00507f90(0x5dc);
         }
-        DAT_00645d00 = (short)mm;
+        focus_car = (short)mm;
     }
 }

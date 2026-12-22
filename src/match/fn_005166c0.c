@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x005166c0.
 
 extern short DAT_00638cf0;
-extern short DAT_00645d00;
+extern short focus_car;
 extern short DAT_0067d9d6;
 extern char DAT_0067db2b;
 extern short DAT_0067db2c;
@@ -19,7 +19,7 @@ void FUN_004875a0();
 
 void FUN_005166c0()
 {
-    DAT_00645d00 = FUN_004a1f20(DAT_0069c998, DAT_0069c994);
+    focus_car = FUN_004a1f20(DAT_0069c998, DAT_0069c994);
     DAT_0067db2c = DAT_0069c998;
     DAT_00638cf0 = DAT_0069c994;
     DAT_006dc704 = DAT_006e8ed0;

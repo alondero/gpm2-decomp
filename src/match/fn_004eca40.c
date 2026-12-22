@@ -7,12 +7,11 @@
 #undef qsort
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
 extern unsigned char DAT_005b0ab0;
 extern unsigned char DAT_005b0bd0;
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f61c;
 unsigned int FUN_00511610(unsigned int *param_1, unsigned int *param_2);
 int qsort();
 

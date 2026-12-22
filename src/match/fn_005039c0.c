@@ -6,9 +6,9 @@ extern char DAT_0054e6c0[];
 extern int DAT_0054e6c4;
 extern int DAT_0054e6c8;
 extern int DAT_0054e6cc;
-extern char DAT_006dace0[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int FUN_00503930();
 __declspec(dllimport) int __stdcall CheckRadioButton(int, int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
@@ -33,15 +33,15 @@ int __stdcall FUN_005039c0(int param_1, int param_2, int param_3, int param_4)
 
     switch (param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_006e932c);
+        FUN_00503930(param_1, main_window);
         DAT_0053e874 = param_4;
         switch (param_4) {
         case 0x63:
             SetWindowTextA(GetDlgItem(param_1, 0x3e8), (int)(DAT_0054e6c0 + 0x20));
             break;
         case 1:
-            LoadStringA(DAT_006f7348, 0x3aa4, (int)DAT_006dace0, 0xff);
-            _f.local_c = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x3aa4, (int)text_buffer, 0xff);
+            _f.local_c = (int)text_buffer;
             SetWindowTextA(param_1, _f.local_c);
             ShowWindow(GetDlgItem(param_1, -1), 0);
             ShowWindow(GetDlgItem(param_1, 0x3e8), 0);

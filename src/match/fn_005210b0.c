@@ -12,16 +12,16 @@ extern char DAT_00647460;
 extern short DAT_0066dc40;
 extern short DAT_0066dc42;
 extern short DAT_0066dc44;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern int app_instance;
 extern unsigned char DAT_0071c318;
 extern char s___2d__0071c310[];
-int FUN_004039a0();
-int FUN_00403d00(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00407d40(int param_1, unsigned int param_2);
-unsigned char * FUN_004087b0(int param_1);
+int draw_text();
+int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+int text_width(int param_1, unsigned int param_2);
+unsigned char * driver_name(int param_1);
 int FUN_0040bd30(char param_1);
 int FUN_00521d40(unsigned int param_1, char *param_2);
 int sprintf();
@@ -51,39 +51,39 @@ void FUN_005210b0(void)
     f.local_ac = 0;
     f.local_8 = 0;
     FUN_0040bd30(0x68);
-    DAT_006dd4f8 = 10;
-    LoadStringA(DAT_006f7348, 0x23ae, &DAT_006dace0, 0xff);
-    f.slot0 = &DAT_006dace0;
-    FUN_00403d00(f.slot0, 0x13e, 0x3f, 9);
-    DAT_006dd4f8 = 0xe0;
-    LoadStringA(DAT_006f7348, 0x23ae, &DAT_006dace0, 0xff);
-    f.slot1 = &DAT_006dace0;
-    FUN_00403d00(f.slot1, 0x140, 0x3d, 9);
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1b99, &DAT_006dace0, 0xff);
-    f.slot2 = &DAT_006dace0;
-    FUN_004039a0(f.slot2, 7, 0x88, 0);
-    LoadStringA(DAT_006f7348, 0x1b99, &DAT_006dace0, 0xff);
-    f.slot3 = &DAT_006dace0;
-    FUN_004039a0(f.slot3, 0x145, 0x88, 0);
-    LoadStringA(DAT_006f7348, 0x1b9a, &DAT_006dace0, 0xff);
-    f.slot4 = &DAT_006dace0;
-    FUN_004039a0(f.slot4, 0x8e, 0x88, 0);
-    LoadStringA(DAT_006f7348, 0x1b9a, &DAT_006dace0, 0xff);
-    f.slot5 = &DAT_006dace0;
-    FUN_004039a0(f.slot5, 0x1cc, 0x88, 0);
-    LoadStringA(DAT_006f7348, 0x22f9, &DAT_006dace0, 0xff);
-    f.slot6 = &DAT_006dace0;
-    FUN_004039a0(f.slot6, 0xe4, 0x88, 0);
-    LoadStringA(DAT_006f7348, 0x22f9, &DAT_006dace0, 0xff);
-    f.slot7 = &DAT_006dace0;
-    FUN_004039a0(f.slot7, 0x223, 0x88, 0);
-    LoadStringA(DAT_006f7348, 0x1b9c, &DAT_006dace0, 0xff);
-    f.slot8 = &DAT_006dace0;
-    FUN_004039a0(f.slot8, 0x125, 0x88, 0);
-    LoadStringA(DAT_006f7348, 0x1b9c, &DAT_006dace0, 0xff);
-    f.slot9 = &DAT_006dace0;
-    FUN_004039a0(f.slot9, 0x263, 0x88, 0);
+    text_colour = 10;
+    LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
+    f.slot0 = &text_buffer;
+    draw_centred_text(f.slot0, 0x13e, 0x3f, 9);
+    text_colour = 0xe0;
+    LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
+    f.slot1 = &text_buffer;
+    draw_centred_text(f.slot1, 0x140, 0x3d, 9);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
+    f.slot2 = &text_buffer;
+    draw_text(f.slot2, 7, 0x88, 0);
+    LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
+    f.slot3 = &text_buffer;
+    draw_text(f.slot3, 0x145, 0x88, 0);
+    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
+    f.slot4 = &text_buffer;
+    draw_text(f.slot4, 0x8e, 0x88, 0);
+    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
+    f.slot5 = &text_buffer;
+    draw_text(f.slot5, 0x1cc, 0x88, 0);
+    LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
+    f.slot6 = &text_buffer;
+    draw_text(f.slot6, 0xe4, 0x88, 0);
+    LoadStringA(app_instance, 0x22f9, &text_buffer, 0xff);
+    f.slot7 = &text_buffer;
+    draw_text(f.slot7, 0x223, 0x88, 0);
+    LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
+    f.slot8 = &text_buffer;
+    draw_text(f.slot8, 0x125, 0x88, 0);
+    LoadStringA(app_instance, 0x1b9c, &text_buffer, 0xff);
+    f.slot9 = &text_buffer;
+    draw_text(f.slot9, 0x263, 0x88, 0);
     for (; f.local_ac < 0x1a; f.local_ac++) {
         if ((&DAT_0066dc42)[f.local_ac * 7] != -1) {
             if (f.local_ac >= 0xd) {
@@ -110,18 +110,18 @@ void FUN_005210b0(void)
             {
                 if ((cars[f.local_b0].state == 0x82) ||
                     ((&DAT_00647460)[f.local_b0] != 0)) {
-                    DAT_006dd4f8 = 100;
+                    text_colour = 100;
                 }
                 else {
-                    DAT_006dd4f8 = 0xb;
+                    text_colour = 0xb;
                 }
                 if (teams[cars[f.local_b0].team].control == 1) {
-                    DAT_006dd4f8 = 0xdc;
+                    text_colour = 0xdc;
                 }
                 sprintf(f.local_a0, s___2d__0071c310, f.local_ac + 1);
-                FUN_004039a0(f.local_a0, f.local_a4, f.local_dc, 0);
-                FUN_004039a0(FUN_004087b0((int)(short)(&DAT_0066dc40)[f.local_ac * 7]), f.local_a4 + 0x16, f.local_dc, 0);
-                FUN_004039a0(&DAT_0069e0f0 +
+                draw_text(f.local_a0, f.local_a4, f.local_dc, 0);
+                draw_text(driver_name((int)(short)(&DAT_0066dc40)[f.local_ac * 7]), f.local_a4 + 0x16, f.local_dc, 0);
+                draw_text(&team_names +
                     (unsigned int)teams[(short)(&DAT_0066dc42)[f.local_ac * 7]].name *
                     0x14, f.local_a4 + 0x87, f.local_dc, 0);
                 if ((cars[f.local_b0].state == 0x82) ||
@@ -129,13 +129,13 @@ void FUN_005210b0(void)
                     FUN_00521d40((int)(char)(&DAT_00647460)[f.local_b0], f.local_a0);
                 }
                 else {
-                    LoadStringA(DAT_006f7348, 0x2333, &DAT_006dace0, 0xff);
-                    f.slot10 = &DAT_006dace0;
+                    LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);
+                    f.slot10 = &text_buffer;
                     sprintf(f.local_a0, f.slot10);
                 }
-                FUN_004039a0(f.local_a0, f.local_a4 + 0xdf, f.local_dc, 0);
+                draw_text(f.local_a0, f.local_a4 + 0xdf, f.local_dc, 0);
                 sprintf(f.local_a0, &DAT_0071c318, (int)(short)(&DAT_0066dc44)[f.local_ac * 7]);
-                FUN_004039a0(f.local_a0, (f.local_a4 + 0x12e) - FUN_00407d40(f.local_a0, 0), f.local_dc, 0);
+                draw_text(f.local_a0, (f.local_a4 + 0x12e) - text_width(f.local_a0, 0), f.local_dc, 0);
             }
         }
     }

@@ -9,14 +9,14 @@
 extern int DAT_0067dc3c;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char text_buffer;
+extern short player_team;
+extern char title_buffer;
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_0040b0a0(void);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
@@ -35,7 +35,7 @@ void FUN_00479e70(void)
     } frame;
 
     if (DAT_0069c998 == 0) {
-        switch(DAT_00717610) {
+        switch(active_control) {
         case 0:
             FUN_004d77a0();
             FUN_00409dc0(0);
@@ -50,11 +50,11 @@ void FUN_00479e70(void)
             }
             break;
         default:
-            if (DAT_006e8ef0 == '\n') {
-                frame.local_8 = panel_controls[DAT_00715090].value;
+            if (ui_mode == '\n') {
+                frame.local_8 = panel_controls[panel_control].value;
             }
             else {
-                frame.local_8 = page_controls[DAT_00717610].value;
+                frame.local_8 = page_controls[active_control].value;
             }
             if (frame.local_8 >= 100) {
                 FUN_004d77a0();
@@ -62,19 +62,19 @@ void FUN_00479e70(void)
                 break;
             }
             {
-                if (DAT_006e8ef0 == '\n') {
-                    frame.local_c = panel_controls[DAT_00715090].value;
+                if (ui_mode == '\n') {
+                    frame.local_c = panel_controls[panel_control].value;
                 }
                 else {
-                    frame.local_c = page_controls[DAT_00717610].value;
+                    frame.local_c = page_controls[active_control].value;
                 }
                 DAT_0069c99c = frame.local_c - 0x14;
-                if (teams[DAT_006dc7e0].sponsor[DAT_0069c99c] != 0xff) {
-                    LoadStringA(DAT_006f7348, 0x187b, &DAT_006e8a00, 0xff);
-                    frame.ff = (int)&DAT_006e8a00;
-                    LoadStringA(DAT_006f7348, 0x187a, &DAT_006dace0, 0xff);
-                    frame.ss = (int)&DAT_006dace0;
-                    FUN_0044d760(DAT_006e932c, frame.ss, frame.ff, 0);
+                if (teams[player_team].sponsor[DAT_0069c99c] != 0xff) {
+                    LoadStringA(app_instance, 0x187b, &title_buffer, 0xff);
+                    frame.ff = (int)&title_buffer;
+                    LoadStringA(app_instance, 0x187a, &text_buffer, 0xff);
+                    frame.ss = (int)&text_buffer;
+                    FUN_0044d760(main_window, frame.ss, frame.ff, 0);
                 }
                 else {
                     FUN_0047b280();

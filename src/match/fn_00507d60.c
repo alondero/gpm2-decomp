@@ -8,8 +8,8 @@ extern int DAT_0055d5cc;
 extern int DAT_0055d5d0;
 extern int DAT_0055d69c;
 extern int DAT_0057b2c0;
-extern int DAT_0057b2e6;
-extern unsigned char DAT_0066dc37;
+extern int network_player;
+extern unsigned char session_type;
 extern int DAT_0071b948;
 extern int DAT_0071b94c;
 extern int DAT_0071b974;
@@ -46,7 +46,7 @@ int FUN_00507d60(int param_1, int param_2, int param_3)
     }
     FUN_00509e50(0x7f02);
     DAT_0071b948 = (int)FUN_0050a690;
-    if (DAT_0057b2e6 == 0 || DAT_0066dc37 != 0) {
+    if (network_player == 0 || session_type != 0) {
         DAT_0071b94c = SetTimer(0, 1, 0x61a8, DAT_0071b948);
     } else {
         DAT_0071b94c = SetTimer(0, 1, 0x3a98, DAT_0071b948);

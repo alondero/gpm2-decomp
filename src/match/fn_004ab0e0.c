@@ -8,19 +8,19 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_0061b262;
 extern char DAT_0067db2a;
 extern short DAT_006b1ca2;
 extern short DAT_006b1cac;
-extern char DAT_006dace0;
-extern char DAT_006e8a00;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern char title_buffer;
+extern int main_window;
+extern int app_instance;
 extern short _DAT_0064604c;
 extern short _DAT_006b1ca8;
 extern short _DAT_006b1caa;
-unsigned char * FUN_004087b0(int param_1);
+unsigned char * driver_name(int param_1);
 int FUN_00450270(int param_1, int param_2);
 int FUN_004ab2b0(void);
 HCURSOR FUN_00509e50(LPCSTR param_1);
@@ -41,22 +41,22 @@ void FUN_004ab0e0(void)
     FUN_00450270(1, 1);
     FUN_00509e50(0x7f00);
     DAT_0061b262 = 5;
-    if (DAT_0057b2ee == 0) {
+    if (network_mode == 0) {
         FUN_00523150();
     }
     FUN_004ab2b0();
     if (_DAT_0064604c != 0) {
-        LoadStringA(DAT_006f7348, 0x3b10, &DAT_006dace0, 0xff);
-        local.format = (char *)&DAT_006dace0;
-        sprintf(local.text, local.format, FUN_004087b0((int)DAT_006b1ca2),
+        LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
+        local.format = (char *)&text_buffer;
+        sprintf(local.text, local.format, driver_name((int)DAT_006b1ca2),
             (int)_DAT_006b1ca8, (int)_DAT_006b1caa, (int)DAT_006b1cac);
         DAT_0067db2a = 0;
-        if (!((DAT_0057b2ee == 0) || ((DAT_0057b2ee != 99) && (DAT_0057b2ee != 1)))) {
+        if (!((network_mode == 0) || ((network_mode != 99) && (network_mode != 1)))) {
         }
         else {
-            LoadStringA(DAT_006f7348, 0x2404, &DAT_006e8a00, 0xff);
-            local.caption = (char *)&DAT_006e8a00;
-            FUN_00531b00(DAT_006e932c, local.text, local.caption, 0);
+            LoadStringA(app_instance, 0x2404, &title_buffer, 0xff);
+            local.caption = (char *)&title_buffer;
+            FUN_00531b00(main_window, local.text, local.caption, 0);
         }
     }
     for (local.index = 0; local.index < 0x27; local.index = local.index + 1) {

@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_0069eb24;
+extern short race_index;
 extern unsigned char DAT_007181f0;
 extern unsigned char DAT_00718480;
 
@@ -30,7 +30,7 @@ unsigned int FUN_0047d350(int param_1, int param_2, int param_3)
     local_48[0xf] = 0x5a;
     local_48[0x10] = 0x5a;
     local_4c = *(int *)(&DAT_007181f0 + param_2 * 4) * param_3 * 1000;
-    if (5 < DAT_0069eb24) {
+    if (5 < race_index) {
         if (((&DAT_00718480)[param_2] & 8) != 0) {
             local_4c = local_48[0x10 - (unsigned int)teams[param_1].position] * local_4c;
         }

@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_006dc7e0;
+extern short player_team;
 
 int FUN_00475610(void)
 {
@@ -13,13 +13,13 @@ int FUN_00475610(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (unsigned int)(teams[DAT_006dc7e0].cash - teams[DAT_006dc7e0].loan) >> 2;
-    if ((unsigned int)teams[DAT_006dc7e0].cash < teams[DAT_006dc7e0].loan) {
+    _f.local_4 = (unsigned int)(teams[player_team].cash - teams[player_team].loan) >> 2;
+    if ((unsigned int)teams[player_team].cash < teams[player_team].loan) {
         _f.local_4 = 0;
     }
     else {
         _f.local_4 = _f.local_4 / 0x3e8 * 0x3e8;
-        _f.local_4 -= teams[DAT_006dc7e0].loan;
+        _f.local_4 -= teams[player_team].loan;
         if (_f.local_4 < 1) {
             _f.local_4 = 0;
         }

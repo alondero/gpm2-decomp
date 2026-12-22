@@ -3,10 +3,10 @@
 
 #include "team.h"
 
-extern short DAT_0069eb24;
+extern short race_index;
 extern char DAT_0069f16c[];
 extern char DAT_00715f80[];
-extern int FUN_00456dc0();
+extern int fitted_part();
 extern int FUN_004c9950();
 extern int memset();
 extern int rand();
@@ -23,7 +23,7 @@ void FUN_004d1750(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_0069eb24) {
+    switch (race_index) {
     case 2:
     case 6:
     case 0xa:
@@ -62,9 +62,9 @@ void FUN_004d1750(void)
                         _f.local_54 = FUN_004c9950(_f.local_7c, _f.local_50);
                         if (*(unsigned char *)(DAT_0069f16c + (_f.local_50 << 4) + ((&_f.local_7c)[0] + 0) * 0xe78 + _f.local_54) == _f.local_54) {
                             teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1] = *(unsigned char *)(DAT_00715f80 + _f.local_50) - 1;
-                            FUN_00456dc0(_f.local_7c, 0, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
-                            FUN_00456dc0(_f.local_7c, 1, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
-                            FUN_00456dc0(_f.local_7c, 2, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
+                            fitted_part(_f.local_7c, 0, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
+                            fitted_part(_f.local_7c, 1, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
+                            fitted_part(_f.local_7c, 2, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);
                         }
                     }
                 }

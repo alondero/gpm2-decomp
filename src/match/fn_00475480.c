@@ -10,9 +10,9 @@
 #undef strcat
 #undef strcpy
 
-extern short DAT_0069eb24;
-extern char DAT_006dace0;
-extern int DAT_006f7348;
+extern short race_index;
+extern char text_buffer;
+extern int app_instance;
 extern char DAT_00716260;
 extern char DAT_00716278;
 int sprintf();
@@ -29,30 +29,30 @@ char * FUN_00475480(char *param_1)
         char *case1text;
     } frame;
 
-    switch ((unsigned char)(&DAT_00716260)[DAT_0069eb24]) {
+    switch ((unsigned char)(&DAT_00716260)[race_index]) {
     case 1:
-        LoadStringA(DAT_006f7348, 0x17df, &DAT_006dace0, 0xff);
-        frame.case1text = &DAT_006dace0;
+        LoadStringA(app_instance, 0x17df, &text_buffer, 0xff);
+        frame.case1text = &text_buffer;
         strcpy(param_1, frame.case1text);
         break;
     case 2:
-        LoadStringA(DAT_006f7348, 0x17e0, &DAT_006dace0, 0xff);
-        frame.case2text = &DAT_006dace0;
+        LoadStringA(app_instance, 0x17e0, &text_buffer, 0xff);
+        frame.case2text = &text_buffer;
         strcpy(param_1, frame.case2text);
         break;
     case 3:
-        LoadStringA(DAT_006f7348, 0x17e1, &DAT_006dace0, 0xff);
-        frame.case3text = &DAT_006dace0;
+        LoadStringA(app_instance, 0x17e1, &text_buffer, 0xff);
+        frame.case3text = &text_buffer;
         strcpy(param_1, frame.case3text);
         break;
     default:
-        LoadStringA(DAT_006f7348, 0x17e2, &DAT_006dace0, 0xff);
-        frame.defaulttext = &DAT_006dace0;
-        sprintf(param_1, frame.defaulttext, (unsigned int)(unsigned char)(&DAT_00716260)[DAT_0069eb24]);
+        LoadStringA(app_instance, 0x17e2, &text_buffer, 0xff);
+        frame.defaulttext = &text_buffer;
+        sprintf(param_1, frame.defaulttext, (unsigned int)(unsigned char)(&DAT_00716260)[race_index]);
         break;
     }
-    LoadStringA(DAT_006f7348, (unsigned char)(&DAT_00716278)[DAT_0069eb24] + 0x840, &DAT_006dace0, 0xff);
-    frame.tailtext = &DAT_006dace0;
+    LoadStringA(app_instance, (unsigned char)(&DAT_00716278)[race_index] + 0x840, &text_buffer, 0xff);
+    frame.tailtext = &text_buffer;
     strcat(param_1, frame.tailtext);
     return param_1;
 }

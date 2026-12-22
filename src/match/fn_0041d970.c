@@ -8,7 +8,7 @@ extern char DAT_0069d268;
 extern char DAT_006ac506;
 extern char DAT_006ad176;
 extern char DAT_006b3d56;
-extern char DAT_006dd4f8;
+extern char text_colour;
 extern int DAT_006e8b04;
 extern char DAT_006e9328;
 extern char DAT_00715df8;
@@ -43,7 +43,7 @@ void FUN_0041d970(int param_1, int param_2)
         frame.value = *(long *)(&DAT_0069d268 + (5 - param_1) * 4 + DAT_006e8b04 * 0x4e);
         break;
     }
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     FUN_004a6230(&DAT_00715df8, frame.value, page_controls[param_1].right,
         page_controls[param_1].top + 2, 0);
     if ((param_2 & 2) != 0) {

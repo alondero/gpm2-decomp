@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0048b2a0.
 
 extern char DAT_0054e7fa;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern unsigned int DAT_0057b3cc;
 extern unsigned char DAT_0066d254;
 extern unsigned int DAT_0066e53c;
@@ -19,7 +19,7 @@ void FUN_0048b2a0(void)
     if (DAT_00718760 != 0) {
     }
     else {
-        if ((DAT_0057b2ee == 99) || (DAT_0057b2ee == 1)) {
+        if ((network_mode == 99) || (network_mode == 1)) {
             DAT_0066d254++;
             if ((7 < DAT_0066d254) && (DAT_0054e7fa != 0)) {
                 DAT_0066d254 = 0;

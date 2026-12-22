@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00512650.
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern int DAT_00695f00;
-extern char DAT_006e8ef0;
+extern char ui_mode;
 int FUN_00481250();
-void FUN_0049d850();
+void restore_area();
 void FUN_00482840();
-void FUN_004039a0();
-void FUN_0044d6a0();
+void draw_text();
+void show_area();
 
 void FUN_00512650(int param_1)
 {
@@ -16,13 +16,13 @@ void FUN_00512650(int param_1)
 
     pp = 0x1b6;
     if (DAT_00695f00 == (int)FUN_00481250) {
-        if (DAT_006e8ef0 == 0xb) {
-            FUN_0049d850(0x23, pp, 0x87, 0x10);
-            if (DAT_0066dc37 == 2) {
+        if (ui_mode == 0xb) {
+            restore_area(0x23, pp, 0x87, 0x10);
+            if (session_type == 2) {
                 FUN_00482840(0x200, 0);
             }
-            FUN_004039a0(param_1, 0x23, pp, 0);
-            FUN_0044d6a0(0x23, pp, 0x87, 0x12);
+            draw_text(param_1, 0x23, pp, 0);
+            show_area(0x23, pp, 0x87, 0x12);
         }
     }
 }

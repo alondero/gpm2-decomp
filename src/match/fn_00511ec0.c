@@ -7,15 +7,15 @@
 #undef sprintf
 
 extern int unused_0;
-extern char DAT_00645fca;
+extern char weather_now;
 extern char DAT_0066d3b6;
 extern short DAT_0067d9d6;
-extern unsigned char DAT_006dace0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern unsigned char text_buffer;
+extern char text_colour;
+extern int app_instance;
 extern char s_weat_d_pcx_0071bef0[];
 extern char s_weatpic_d_pcx_0071bee0[];
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 int FUN_00411d80(char *param_1, unsigned int param_2);
 unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
@@ -60,7 +60,7 @@ void FUN_00511ec0(void)
     f.table[0x16] = 2;
     f.table[0x17] = 2;
     f.table[0x18] = 2;
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     if (DAT_0067d9d6 != 0) {
         sprintf(f.name, s_weatpic_d_pcx_0071bee0, DAT_0066d3b6 + 1);
         f.x = 0x11a;
@@ -75,9 +75,9 @@ void FUN_00511ec0(void)
     }
     FUN_00427b70(f.x, f.y, 0xa0, 0x10, 0x19);
     FUN_00407de0(f.x, f.y, f.x + 0xa0, f.y + 0x10, 0xb, 0xb, 0);
-    DAT_006dd4f8 = 0xb;
-    f.selected = (f.table + ((int)DAT_00645fca + 0))[(int)DAT_0066d3b6 * 5];
-    LoadStringA(DAT_006f7348, f.selected + 0x26b6, &DAT_006dace0, 0xff);
-    f.text = (char *)&DAT_006dace0;
-    FUN_004039a0(f.text, f.x + 3, f.y + 1, 0);
+    text_colour = 0xb;
+    f.selected = (f.table + ((int)weather_now + 0))[(int)DAT_0066d3b6 * 5];
+    LoadStringA(app_instance, f.selected + 0x26b6, &text_buffer, 0xff);
+    f.text = (char *)&text_buffer;
+    draw_text(f.text, f.x + 3, f.y + 1, 0);
 }

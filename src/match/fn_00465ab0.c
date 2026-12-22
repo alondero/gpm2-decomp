@@ -12,12 +12,12 @@ extern short DAT_0069cefa;
 extern unsigned short DAT_0069cefc;
 extern char DAT_0069def2[];
 extern char DAT_0069f16c[];
-extern unsigned char DAT_006adb1e;
+extern unsigned char season_number;
 extern char DAT_006b2254[];
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern short player_team;
+extern char text_colour;
+extern int app_instance;
 extern int DAT_00713cf0;
 extern char DAT_00715f80[];
 extern char DAT_00717b30[];
@@ -44,15 +44,15 @@ extern int DAT_0071d390;
 extern int DAT_0071d394;
 extern int DAT_0071d398;
 extern int DAT_0071d39c;
-extern int FUN_004039a0();
-extern int FUN_00405530();
-extern int FUN_00407d40();
+extern int draw_text();
+extern int draw_line();
+extern int text_width();
 extern int FUN_00407de0();
-extern int FUN_004087b0();
-extern int FUN_004091c0();
+extern int driver_name();
+extern int draw_picture();
 extern int FUN_0040bd30();
 extern int FUN_00414540();
-extern int FUN_004417d0();
+extern int find_driver();
 extern int FUN_0045b630();
 extern int FUN_0045c0a0();
 extern int FUN_004654a0();
@@ -302,27 +302,27 @@ void FUN_00465ab0(void)
     }
     FUN_0040bd30(0x5b);
     FUN_004654a0();
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x264e, (int)DAT_006dace0, 0xff);
-    _f.local_808 = (int)DAT_006dace0;
-    FUN_004039a0(_f.local_808, 0x1e, 0x4a, 4);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x264e, (int)text_buffer, 0xff);
+    _f.local_808 = (int)text_buffer;
+    draw_text(_f.local_808, 0x1e, 0x4a, 4);
     if (DAT_00645d02 == 7) {
-        _f.local_7f4 = FUN_004417d0(DAT_0069c994, DAT_0069c998) - 1;
+        _f.local_7f4 = find_driver(DAT_0069c994, DAT_0069c998) - 1;
         if (_f.local_7f4 != -1) {
             FUN_00414540(_f.local_7f4);
-            FUN_004091c0(0, 0x21f, 0x20, 0x40, 0x40, DAT_00713cf0);
-            DAT_006dd4f8 = 0xb;
-            FUN_004039a0(FUN_004087b0(_f.local_7f4), 0x212 - FUN_00407d40(FUN_004087b0(_f.local_7f4), 0), 0x2d, 0);
+            draw_picture(0, 0x21f, 0x20, 0x40, 0x40, DAT_00713cf0);
+            text_colour = 0xb;
+            draw_text(driver_name(_f.local_7f4), 0x212 - text_width(driver_name(_f.local_7f4), 0), 0x2d, 0);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x19e8, (int)DAT_006dace0, 0xff);
-            _f.local_80c = (int)DAT_006dace0;
-            LoadStringA(DAT_006f7348, 0x19e8, (int)DAT_006dace0, 0xff);
-            _f.local_810 = (int)DAT_006dace0;
-            FUN_004039a0(_f.local_810, 0x212 - FUN_00407d40(_f.local_80c, 0), 0x2d, 0);
+            LoadStringA(app_instance, 0x19e8, (int)text_buffer, 0xff);
+            _f.local_80c = (int)text_buffer;
+            LoadStringA(app_instance, 0x19e8, (int)text_buffer, 0xff);
+            _f.local_810 = (int)text_buffer;
+            draw_text(_f.local_810, 0x212 - text_width(_f.local_80c, 0), 0x2d, 0);
         }
     }
-    DAT_006dd4f8 = 0xdc;
+    text_colour = 0xdc;
     for (_f.local_558 = 0; _f.local_558 < 6; _f.local_558++) {
         _f.local_200 = 0;
         _f.local_c = 0;
@@ -332,8 +332,8 @@ void FUN_00465ab0(void)
             _f.local_204 = _f.local_5e0;
             _f.local_4 = 0;
             if (*(short *)(DAT_0069def2 + (teams[DAT_0069c994].engine << 5)) != _f.local_5bc) {
-                LoadStringA(DAT_006f7348, 0x265a, (int)DAT_006dace0, 0xff);
-                _f.local_814 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x265a, (int)text_buffer, 0xff);
+                _f.local_814 = (int)text_buffer;
                 _f.local_818 = _f.local_c;
                 _f.local_c++;
                 strcpy((int)(&((char *)&_f)[_f.local_818 * 0x64 + 0x3a0]), _f.local_814);
@@ -357,34 +357,34 @@ void FUN_00465ab0(void)
                 _f.local_c = 3;
             }
             if (_f.local_c == 0) {
-                LoadStringA(DAT_006f7348, 0x2658, (int)DAT_006dace0, 0xff);
-                _f.local_828 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x2658, (int)text_buffer, 0xff);
+                _f.local_828 = (int)text_buffer;
                 strcpy((int)&_f.local_200, _f.local_828);
                 _f.local_568 = _f.local_204;
             }
             else {
-                LoadStringA(DAT_006f7348, _f.local_c + 0x264f, (int)DAT_006dace0, 0xff);
-                _f.local_82c = (int)DAT_006dace0;
+                LoadStringA(app_instance, _f.local_c + 0x264f, (int)text_buffer, 0xff);
+                _f.local_82c = (int)text_buffer;
                 sprintf((int)&_f.local_200, _f.local_82c, (int)_f.local_548, (int)_f.local_4e4, (int)_f.local_480, (int)_f.local_41c);
             }
             if (FUN_0049d1f0(DAT_0069c994, DAT_0069c998, *(short *)(DAT_0069def2 + (teams[DAT_0069c994].engine << 5))) == 0) {
                 strcat((int)&_f.local_200, (int)DAT_00717b30);
-                LoadStringA(DAT_006f7348, 0x2657, (int)DAT_006dace0, 0xff);
-                _f.local_830 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x2657, (int)text_buffer, 0xff);
+                _f.local_830 = (int)text_buffer;
                 strcat(strchr((int)&_f.local_200, 0), _f.local_830);
             }
             if (FUN_0049d290(DAT_0069c994, DAT_0069c998) == 0) {
                 strcat((int)&_f.local_200, (int)DAT_00717b34);
-                LoadStringA(DAT_006f7348, 0x265b, (int)DAT_006dace0, 0xff);
-                _f.local_834 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x265b, (int)text_buffer, 0xff);
+                _f.local_834 = (int)text_buffer;
                 strcat(strchr((int)&_f.local_200, 0), _f.local_834);
                 for (_f.local_800 = 0; _f.local_800 < 4; _f.local_800++) {
                     _f.local_7fc = *(int *)((char *)&_f.local_218 + _f.local_800 * 4);
                     if (FUN_004ce400(DAT_0069c994, DAT_0069c998, _f.local_7fc) != 0) {
                         FUN_0045b630(DAT_0069c994, DAT_0069c998, _f.local_7fc, 0, (int)&_f.local_55c);
-                        if (((unsigned char (*)[16])(DAT_0069f16c + (int)((unsigned int)_f.local_55c + 1) + DAT_006dc7e0 * 0xe78))[_f.local_7fc][0] < 0x10) {
-                            LoadStringA(DAT_006f7348, 0x265e, (int)DAT_006dace0, 0xff);
-                            _f.local_838 = (int)DAT_006dace0;
+                        if (((unsigned char (*)[16])(DAT_0069f16c + (int)((unsigned int)_f.local_55c + 1) + player_team * 0xe78))[_f.local_7fc][0] < 0x10) {
+                            LoadStringA(app_instance, 0x265e, (int)text_buffer, 0xff);
+                            _f.local_838 = (int)text_buffer;
                             sprintf(strchr((int)&_f.local_200, 0), _f.local_838, *(int *)(DAT_0071d330 + _f.local_7fc * 4));
                             _f.local_7f4 = 0;
                             _f.local_800 = 0x64;
@@ -394,9 +394,9 @@ void FUN_00465ab0(void)
                 if (_f.local_800 < 0x64) {
                     for (_f.local_800 = 0; _f.local_800 < 4; _f.local_800++) {
                         _f.local_7fc = *(int *)((char *)&_f.local_218 + _f.local_800 * 4);
-                        if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(DAT_00715f80 + _f.local_7fc) - 1 + DAT_006dc7e0 * 0xe78) + _f.local_7fc * 0x10) != *(unsigned char *)(DAT_00715f80 + _f.local_7fc) - 1) {
-                            LoadStringA(DAT_006f7348, 0x265f, (int)DAT_006dace0, 0xff);
-                            _f.local_83c = (int)DAT_006dace0;
+                        if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(DAT_00715f80 + _f.local_7fc) - 1 + player_team * 0xe78) + _f.local_7fc * 0x10) != *(unsigned char *)(DAT_00715f80 + _f.local_7fc) - 1) {
+                            LoadStringA(app_instance, 0x265f, (int)text_buffer, 0xff);
+                            _f.local_83c = (int)text_buffer;
                             sprintf(strchr((int)&_f.local_200, 0), _f.local_83c, *(int *)(DAT_0071d330 + _f.local_7fc * 4));
                             _f.local_7f4 = 0;
                             _f.local_800 = 0x64;
@@ -430,8 +430,8 @@ void FUN_00465ab0(void)
                 strcpy((int)(&((char *)&_f)[_f.local_84c * 0x64 + 0x3a0]), DAT_0071d348);
             }
             if (_f.local_c == 0) {
-                LoadStringA(DAT_006f7348, 0x2659, (int)DAT_006dace0, 0xff);
-                _f.local_850 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x2659, (int)text_buffer, 0xff);
+                _f.local_850 = (int)text_buffer;
                 strcpy((int)&_f.local_200, _f.local_850);
                 _f.local_568 = _f.local_204;
             }
@@ -439,8 +439,8 @@ void FUN_00465ab0(void)
                 if (_f.local_c > 3) {
                     _f.local_c = 3;
                 }
-                LoadStringA(DAT_006f7348, _f.local_c + 0x264f, (int)DAT_006dace0, 0xff);
-                _f.local_854 = (int)DAT_006dace0;
+                LoadStringA(app_instance, _f.local_c + 0x264f, (int)text_buffer, 0xff);
+                _f.local_854 = (int)text_buffer;
                 sprintf((int)&_f.local_200, _f.local_854, (int)_f.local_548, (int)_f.local_4e4, (int)_f.local_480, (int)_f.local_41c);
             }
             break;
@@ -449,9 +449,9 @@ void FUN_00465ab0(void)
             _f.local_204 = _f.local_5b0;
             _f.local_4 = _f.local_5ac;
             _f.local_c = 0;
-            if (*(short *)(_f.local_220 + 0x7a) < DAT_006adb1e) {
-                LoadStringA(DAT_006f7348, 0x265d, (int)DAT_006dace0, 0xff);
-                _f.local_858 = (int)DAT_006dace0;
+            if (*(short *)(_f.local_220 + 0x7a) < season_number) {
+                LoadStringA(app_instance, 0x265d, (int)text_buffer, 0xff);
+                _f.local_858 = (int)text_buffer;
                 _f.local_85c = _f.local_c;
                 _f.local_c++;
                 strcpy((int)(&((char *)&_f)[_f.local_85c * 0x64 + 0x3a0]), _f.local_858);
@@ -492,8 +492,8 @@ void FUN_00465ab0(void)
                 strcpy((int)(&((char *)&_f)[_f.local_878 * 0x64 + 0x3a0]), DAT_0071d378);
             }
             if (_f.local_c == 0) {
-                LoadStringA(DAT_006f7348, 0x2660, (int)DAT_006dace0, 0xff);
-                _f.local_87c = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x2660, (int)text_buffer, 0xff);
+                _f.local_87c = (int)text_buffer;
                 strcpy((int)&_f.local_200, _f.local_87c);
                 _f.local_568 = _f.local_204;
             }
@@ -501,8 +501,8 @@ void FUN_00465ab0(void)
                 if (_f.local_c > 3) {
                     _f.local_c = 3;
                 }
-                LoadStringA(DAT_006f7348, _f.local_c + 0x264f, (int)DAT_006dace0, 0xff);
-                _f.local_880 = (int)DAT_006dace0;
+                LoadStringA(app_instance, _f.local_c + 0x264f, (int)text_buffer, 0xff);
+                _f.local_880 = (int)text_buffer;
                 sprintf((int)&_f.local_200, _f.local_880, (int)_f.local_548, (int)_f.local_4e4, (int)_f.local_480, (int)_f.local_41c);
             }
             break;
@@ -556,8 +556,8 @@ void FUN_00465ab0(void)
                 strcpy((int)(&((char *)&_f)[_f.local_8a4 * 0x64 + 0x3a0]), DAT_0071d380);
             }
             if (_f.local_c == 0) {
-                LoadStringA(DAT_006f7348, 0x265c, (int)DAT_006dace0, 0xff);
-                _f.local_8a8 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x265c, (int)text_buffer, 0xff);
+                _f.local_8a8 = (int)text_buffer;
                 strcpy((int)&_f.local_200, _f.local_8a8);
                 _f.local_568 = _f.local_204;
             }
@@ -566,28 +566,28 @@ void FUN_00465ab0(void)
                     _f.local_c = 3;
                 }
                 do {
-                    LoadStringA(DAT_006f7348, _f.local_c + 0x264f, (int)DAT_006dace0, 0xff);
-                    _f.local_8ac = (int)DAT_006dace0;
+                    LoadStringA(app_instance, _f.local_c + 0x264f, (int)text_buffer, 0xff);
+                    _f.local_8ac = (int)text_buffer;
                     sprintf((int)&_f.local_200, _f.local_8ac, (int)_f.local_548, (int)_f.local_4e4, (int)_f.local_480, (int)_f.local_41c);
                     _f.local_c--;
-                } while (FUN_00407d40((int)&_f.local_200, 0) > 0x1ae);
+                } while (text_width((int)&_f.local_200, 0) > 0x1ae);
             }
             for (_f.local_7f4 = 0; _f.local_7f4 < 0x13; _f.local_7f4++) {
                 if (*(unsigned char *)(_f.local_7f4 + _f.local_220 + 0x56) == 0 && FUN_004ce400(_f.local_7f8, _f.local_804, _f.local_7f4) != 0) {
-                    LoadStringA(DAT_006f7348, 0x2709, (int)DAT_006dace0, 0xff);
-                    _f.local_8b0 = (int)DAT_006dace0;
+                    LoadStringA(app_instance, 0x2709, (int)text_buffer, 0xff);
+                    _f.local_8b0 = (int)text_buffer;
                     sprintf((int)&_f.local_200, _f.local_8b0, *(int *)(DAT_0071d330 + _f.local_7f4 * 4));
                     break;
                 }
             }
             if (teams[DAT_0069c994].field_afa < 0x12c) {
-                LoadStringA(DAT_006f7348, 0x2710, (int)DAT_006dace0, 0xff);
-                _f.local_8b4 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x2710, (int)text_buffer, 0xff);
+                _f.local_8b4 = (int)text_buffer;
                 strcpy((int)&_f.local_200, _f.local_8b4);
             }
             if (teams[DAT_0069c994].field_afc < 0x64) {
-                LoadStringA(DAT_006f7348, 0x2710, (int)DAT_006dace0, 0xff);
-                _f.local_8b8 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x2710, (int)text_buffer, 0xff);
+                _f.local_8b8 = (int)text_buffer;
                 strcpy((int)&_f.local_200, _f.local_8b8);
             }
             break;
@@ -596,26 +596,26 @@ void FUN_00465ab0(void)
             _f.local_204 = DAT_0069cefa;
             _f.local_4 = 0;
             if ((_f.local_204 + 0) > _f.local_568) {
-                LoadStringA(DAT_006f7348, 0x2648, (int)DAT_006dace0, 0xff);
-                _f.local_8bc = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x2648, (int)text_buffer, 0xff);
+                _f.local_8bc = (int)text_buffer;
                 sprintf((int)&_f.local_200, _f.local_8bc, _f.local_204 - _f.local_568);
             }
             else {
                 if ((_f.local_204 + 0) == _f.local_568) {
-                    LoadStringA(DAT_006f7348, 0x2649, (int)DAT_006dace0, 0xff);
-                    _f.local_8c0 = (int)DAT_006dace0;
+                    LoadStringA(app_instance, 0x2649, (int)text_buffer, 0xff);
+                    _f.local_8c0 = (int)text_buffer;
                     sprintf((int)&_f.local_200, _f.local_8c0);
                 }
                 else {
-                    LoadStringA(DAT_006f7348, 0x264a, (int)DAT_006dace0, 0xff);
-                    _f.local_8c4 = (int)DAT_006dace0;
+                    LoadStringA(app_instance, 0x264a, (int)text_buffer, 0xff);
+                    _f.local_8c4 = (int)text_buffer;
                     sprintf((int)&_f.local_200, _f.local_8c4, _f.local_568 - _f.local_204);
                     strcat((int)&_f.local_200, (int)DAT_00717b38);
                     for (_f.local_7fc = 0; _f.local_7fc < 0x13 && _f.local_c < 3; _f.local_7fc++) {
                         if (FUN_004ce400(DAT_0069c994, DAT_0069c998, _f.local_7fc) != 0) {
                             FUN_0045b630(DAT_0069c994, DAT_0069c998, _f.local_7fc, 0, (int)&_f.local_55c);
                             for (_f.local_7f4 = 0xf; _f.local_7f4 >= 0; _f.local_7f4--) {
-                                if (((unsigned char (*)[16])(&teams[DAT_006dc7e0].part_owned[0][_f.local_7f4]))[_f.local_7fc][0] < *(unsigned char *)(DAT_00715f80 + _f.local_7fc) && ((short (*)[3])DAT_006b2254)[(_f.local_7fc << 4) + _f.local_7f4][0] < *(short *)(DAT_006b2254 + ((_f.local_7fc << 4) + _f.local_55c) * 6)) {
+                                if (((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.local_7f4]))[_f.local_7fc][0] < *(unsigned char *)(DAT_00715f80 + _f.local_7fc) && ((short (*)[3])DAT_006b2254)[(_f.local_7fc << 4) + _f.local_7f4][0] < *(short *)(DAT_006b2254 + ((_f.local_7fc << 4) + _f.local_55c) * 6)) {
                                     _f.local_8c8 = _f.local_c;
                                     _f.local_c++;
                                     strcpy((int)(&((char *)&_f)[_f.local_8c8 * 0x64 + 0x3a0]), *(int *)(DAT_0071d330 + _f.local_7fc * 4));
@@ -628,8 +628,8 @@ void FUN_00465ab0(void)
                         _f.local_c = 3;
                     }
                     if (_f.local_c != 0) {
-                        LoadStringA(DAT_006f7348, _f.local_c + 0x2661, (int)DAT_006dace0, 0xff);
-                        _f.local_8cc = (int)DAT_006dace0;
+                        LoadStringA(app_instance, _f.local_c + 0x2661, (int)text_buffer, 0xff);
+                        _f.local_8cc = (int)text_buffer;
                         sprintf(strchr((int)&_f.local_200, 0), _f.local_8cc, (int)_f.local_548, (int)_f.local_4e4, (int)_f.local_480, (int)_f.local_41c);
                     }
                 }
@@ -654,33 +654,33 @@ void FUN_00465ab0(void)
             }
             qsort((int)&_f.local_7f0, _f.local_7fc, 6, (int)DAT_00511610);
             if (_f.local_7f0 == 0x64) {
-                LoadStringA(DAT_006f7348, 0x264b, (int)DAT_006dace0, 0xff);
-                _f.local_8d0 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x264b, (int)text_buffer, 0xff);
+                _f.local_8d0 = (int)text_buffer;
                 strcpy((int)&_f.local_200, _f.local_8d0);
             }
             else {
                 if ((unsigned int)_f.local_7f0 >= 0x5a) {
-                    LoadStringA(DAT_006f7348, 0x3b88, (int)DAT_006dace0, 0xff);
-                    _f.local_8d4 = (int)DAT_006dace0;
+                    LoadStringA(app_instance, 0x3b88, (int)text_buffer, 0xff);
+                    _f.local_8d4 = (int)text_buffer;
                     strcpy((int)&_f.local_200, _f.local_8d4);
                 }
                 else {
                     if (_f.local_7f0 == 0) {
-                        LoadStringA(DAT_006f7348, 0x264c, (int)DAT_006dace0, 0xff);
-                        _f.local_8d8 = (int)DAT_006dace0;
+                        LoadStringA(app_instance, 0x264c, (int)text_buffer, 0xff);
+                        _f.local_8d8 = (int)text_buffer;
                         sprintf((int)&_f.local_200, _f.local_8d8, *(int *)(DAT_0071d330 + _f.local_7ec * 4));
                     }
                     else {
-                        LoadStringA(DAT_006f7348, 0x264d, (int)DAT_006dace0, 0xff);
-                        _f.local_8dc = (int)DAT_006dace0;
+                        LoadStringA(app_instance, 0x264d, (int)text_buffer, 0xff);
+                        _f.local_8dc = (int)text_buffer;
                         sprintf((int)&_f.local_200, _f.local_8dc, *(int *)(DAT_0071d330 + _f.local_7ec * 4), *(short *)(_f.local_220 + _f.local_7ec * 2 + 0x2e), *(int *)(DAT_0071d330 + _f.local_7e6 * 4), *(short *)(_f.local_220 + _f.local_7e6 * 2 + 0x2e), *(int *)(DAT_0071d330 + _f.local_7e0 * 4), *(short *)(_f.local_220 + _f.local_7e0 * 2 + 0x2e));
-                        if (FUN_00407d40((int)&_f.local_200, 0) > 0x1ae || _f.local_7e4 == 0x64) {
-                            LoadStringA(DAT_006f7348, 0x2653, (int)DAT_006dace0, 0xff);
-                            _f.local_8e0 = (int)DAT_006dace0;
+                        if (text_width((int)&_f.local_200, 0) > 0x1ae || _f.local_7e4 == 0x64) {
+                            LoadStringA(app_instance, 0x2653, (int)text_buffer, 0xff);
+                            _f.local_8e0 = (int)text_buffer;
                             sprintf((int)&_f.local_200, _f.local_8e0, *(int *)(DAT_0071d330 + _f.local_7ec * 4), *(short *)(_f.local_220 + _f.local_7ec * 2 + 0x2e), *(int *)(DAT_0071d330 + _f.local_7e6 * 4), *(short *)(_f.local_220 + _f.local_7e6 * 2 + 0x2e));
-                            if (FUN_00407d40((int)&_f.local_200, 0) > 0x1ae || _f.local_7ea == 0x64) {
-                                LoadStringA(DAT_006f7348, 0x26fe, (int)DAT_006dace0, 0xff);
-                                _f.local_8e4 = (int)DAT_006dace0;
+                            if (text_width((int)&_f.local_200, 0) > 0x1ae || _f.local_7ea == 0x64) {
+                                LoadStringA(app_instance, 0x26fe, (int)text_buffer, 0xff);
+                                _f.local_8e4 = (int)text_buffer;
                                 sprintf((int)&_f.local_200, _f.local_8e4, *(int *)(DAT_0071d330 + _f.local_7ec * 4), *(short *)(_f.local_220 + _f.local_7ec * 2 + 0x2e));
                             }
                         }
@@ -690,19 +690,19 @@ void FUN_00465ab0(void)
             break;
         }
         _f.local_21c = _f.local_550;
-        DAT_006dd4f8 = 0xdc;
-        LoadStringA(DAT_006f7348, _f.local_558 + 0x25f8, (int)DAT_006dace0, 0xff);
-        _f.local_8e8 = (int)DAT_006dace0;
-        FUN_004039a0(_f.local_8e8, 0x1e, _f.local_550 + 2, 0);
+        text_colour = 0xdc;
+        LoadStringA(app_instance, _f.local_558 + 0x25f8, (int)text_buffer, 0xff);
+        _f.local_8e8 = (int)text_buffer;
+        draw_text(_f.local_8e8, 0x1e, _f.local_550 + 2, 0);
         if (_f.local_558 == 5) {
             FUN_00467c90(_f.local_228, _f.local_550, _f.local_208, _f.local_224, 0xdc, 0x19, _f.local_4, _f.local_568, _f.local_204, 0);
-            FUN_00405530((_f.local_208 >> 1) + _f.local_228, _f.local_550 - 2, (_f.local_208 >> 1) + _f.local_228, _f.local_224 + _f.local_550 + 2, 0xa);
+            draw_line((_f.local_208 >> 1) + _f.local_228, _f.local_550 - 2, (_f.local_208 >> 1) + _f.local_228, _f.local_224 + _f.local_550 + 2, 0xa);
         }
         else {
             FUN_00467c90(_f.local_228, _f.local_550, _f.local_208, _f.local_224, 0x5b, 0xe0, _f.local_4, _f.local_568, _f.local_204, 0);
         }
-        DAT_006dd4f8 = 0xb;
-        FUN_004039a0((int)&_f.local_200, _f.local_228, _f.local_550 + 0x13, 0);
+        text_colour = 0xb;
+        draw_text((int)&_f.local_200, _f.local_228, _f.local_550 + 0x13, 0);
         _f.local_554 = (int)&_f.local_200;
         while ((_f.local_554 = strchr(_f.local_554, 0x7e)) != 0) {
             _f.local_550 += 0x10;
@@ -710,6 +710,6 @@ void FUN_00465ab0(void)
         }
         _f.local_550 += 0x28;
         FUN_00407de0(0x19, _f.local_21c - 5, 0x262, _f.local_550 - 5, 0xa, 0xa, 0);
-        FUN_00405530(_f.local_228 - 5, _f.local_21c - 5, _f.local_228 - 5, _f.local_550 - 5, 0xa);
+        draw_line(_f.local_228 - 5, _f.local_21c - 5, _f.local_228 - 5, _f.local_550 - 5, 0xa);
     }
 }

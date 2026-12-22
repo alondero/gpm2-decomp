@@ -4,7 +4,7 @@
 extern unsigned char DAT_00638b80[];
 extern unsigned char DAT_00645db0[];
 extern unsigned char DAT_00645e40[];
-extern short DAT_00645d00;
+extern short focus_car;
 extern unsigned char DAT_0066e510[];
 extern unsigned char DAT_0067dbe0[];
 void FUN_00512530();
@@ -14,19 +14,19 @@ void FUN_00511b00(int param_1)
     int pp;
 
     pp = 0;
-    if (DAT_0067dbe0[DAT_00645d00] != param_1 || param_1 == 7 || param_1 == 8) {
+    if (DAT_0067dbe0[focus_car] != param_1 || param_1 == 7 || param_1 == 8) {
         FUN_00512530(1, param_1 + 0x3e8);
-        DAT_00645e40[DAT_00645d00 * 10 + DAT_0066e510[DAT_00645d00]] = param_1;
-        DAT_0067dbe0[DAT_00645d00] = param_1;
-        DAT_00645db0[DAT_00645d00] = DAT_0066e510[DAT_00645d00];
-        DAT_0066e510[DAT_00645d00]++;
-        if (DAT_0066e510[DAT_00645d00] == 10) {
-            DAT_0066e510[DAT_00645d00] = 0;
+        DAT_00645e40[focus_car * 10 + DAT_0066e510[focus_car]] = param_1;
+        DAT_0067dbe0[focus_car] = param_1;
+        DAT_00645db0[focus_car] = DAT_0066e510[focus_car];
+        DAT_0066e510[focus_car]++;
+        if (DAT_0066e510[focus_car] == 10) {
+            DAT_0066e510[focus_car] = 0;
         }
-        if (DAT_00638b80[0 + DAT_00645d00] == DAT_0066e510[DAT_00645d00]) {
-            DAT_00638b80[DAT_00645d00]++;
-            if (DAT_00638b80[DAT_00645d00] == 10) {
-                DAT_00638b80[DAT_00645d00] = 0;
+        if (DAT_00638b80[0 + focus_car] == DAT_0066e510[focus_car]) {
+            DAT_00638b80[focus_car]++;
+            if (DAT_00638b80[focus_car] == 10) {
+                DAT_00638b80[focus_car] = 0;
             }
         }
     }

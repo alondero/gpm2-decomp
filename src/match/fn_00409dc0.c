@@ -1,22 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00409dc0.
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern char DAT_00697439;
-extern short DAT_0069eb24;
+extern short race_index;
 extern unsigned char DAT_0069f2a4;
 extern int DAT_006b9554;
-extern char DAT_006dace0[];
+extern char text_buffer[];
 extern char DAT_006dc700;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 extern unsigned char DAT_0071505c;
 extern char DAT_00715074;
 extern unsigned char DAT_007153fc;
 extern int DAT_00715400;
 extern int DAT_00715408;
-extern short DAT_00716120;
+extern short current_year;
 extern int FUN_00409c50();
 extern int FUN_00409cf0(char);
 extern int FUN_0040a750();
@@ -33,7 +33,7 @@ extern int FUN_004114f0();
 extern int FUN_00411600();
 extern int FUN_00411700();
 extern int FUN_00411a40();
-extern int FUN_004126e0();
+extern int save_screen();
 extern int FUN_0043cf50();
 extern int FUN_004449f0();
 extern int FUN_0044d670();
@@ -240,33 +240,33 @@ void FUN_00409dc0(char param_1)
                     break;
                 case 1:
                     FUN_0040a840();
-                    if (DAT_0057b2ee != 0) {
-                        LoadStringA(DAT_006f7348, 0x2404, (int)DAT_006e8a00, 0xff);
-                        _f.local_10 = (int)DAT_006e8a00;
-                        LoadStringA(DAT_006f7348, 0x3aa5, (int)DAT_006dace0, 0xff);
-                        _f.local_14 = (int)DAT_006dace0;
-                        FUN_0044d760(DAT_006e932c, _f.local_14, _f.local_10, 0);
+                    if (network_mode != 0) {
+                        LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
+                        _f.local_10 = (int)title_buffer;
+                        LoadStringA(app_instance, 0x3aa5, (int)text_buffer, 0xff);
+                        _f.local_14 = (int)text_buffer;
+                        FUN_0044d760(main_window, _f.local_14, _f.local_10, 0);
                     }
                     else {
                         if (DAT_0069f2a4 != 0 || FUN_004ab610() != 1) {
-                            LoadStringA(DAT_006f7348, 0x2404, (int)DAT_006e8a00, 0xff);
-                            _f.local_18 = (int)DAT_006e8a00;
-                            LoadStringA(DAT_006f7348, 0x2433, (int)DAT_006dace0, 0xff);
-                            _f.local_1c = (int)DAT_006dace0;
-                            FUN_0044d760(DAT_006e932c, _f.local_1c, _f.local_18, 0);
+                            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
+                            _f.local_18 = (int)title_buffer;
+                            LoadStringA(app_instance, 0x2433, (int)text_buffer, 0xff);
+                            _f.local_1c = (int)text_buffer;
+                            FUN_0044d760(main_window, _f.local_1c, _f.local_18, 0);
                         }
                         else {
-                            if (DAT_0071505c != 0 || (DAT_0069eb24 == 0 && DAT_00716120 == 0x7cc)) {
-                                FUN_004126e0();
+                            if (DAT_0071505c != 0 || (race_index == 0 && current_year == 0x7cc)) {
+                                save_screen();
                                 DAT_00697439 = 0;
                                 FUN_0043cf50();
                             }
                             else {
-                                LoadStringA(DAT_006f7348, 0x2404, (int)DAT_006e8a00, 0xff);
-                                _f.local_20 = (int)DAT_006e8a00;
-                                LoadStringA(DAT_006f7348, 0x23a2, (int)DAT_006dace0, 0xff);
-                                _f.local_24 = (int)DAT_006dace0;
-                                FUN_0044d760(DAT_006e932c, _f.local_24, _f.local_20, 0);
+                                LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
+                                _f.local_20 = (int)title_buffer;
+                                LoadStringA(app_instance, 0x23a2, (int)text_buffer, 0xff);
+                                _f.local_24 = (int)text_buffer;
+                                FUN_0044d760(main_window, _f.local_24, _f.local_20, 0);
                             }
                         }
                     }

@@ -5,7 +5,7 @@ extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern unsigned char DAT_006b2250;
-int FUN_00456dc0(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
+int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
 
 int FUN_00454da0(unsigned int param_1)
 {
@@ -26,7 +26,7 @@ int FUN_00454da0(unsigned int param_1)
     DAT_0069c994 = param_1;
     for (; f.counter <= 7; f.counter = f.counter + 1) {
         for (DAT_0069c998 = 0; DAT_0069c998 < 3; DAT_0069c998 = DAT_0069c998 + 1) {
-            f.helper = FUN_00456dc0(DAT_0069c994, DAT_0069c998, f.counter, 0, 2);
+            f.helper = fitted_part(DAT_0069c994, DAT_0069c998, f.counter, 0, 2);
             f.sum = f.sum + *(int *)(&DAT_006b2250 + (f.counter * 0x10 + f.helper) * 6);
         }
     }

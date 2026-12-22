@@ -3,11 +3,10 @@
 
 #include "team.h"
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
+extern int unused_0;
+extern unsigned int network_player;
+extern unsigned int network_mode;
+extern unsigned char team_names;
 extern unsigned char DAT_00719908;
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int strcat();
@@ -23,9 +22,9 @@ void FUN_004cba90(int param_1, unsigned int param_2, unsigned int param_3, char 
     if (teams[param_1].control == 1) {
         strcpy(local_d0, param_4);
         strcat(local_d0, &DAT_00719908);
-        strcat(local_d0, &DAT_0069e0f0 + (unsigned int)teams[param_1].name * 0x14);
-        if (DAT_0057b2ee != 0) {
-            if (DAT_0057b2e6 == param_1) {
+        strcat(local_d0, &team_names + (unsigned int)teams[param_1].name * 0x14);
+        if (network_mode != 0) {
+            if (network_player == param_1) {
                 local_8 = 1;
             }
             else {

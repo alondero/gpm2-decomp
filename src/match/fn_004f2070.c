@@ -10,13 +10,13 @@
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern int DAT_006dc704;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_006dfa30;
 extern char DAT_006dfa4e;
 extern int DAT_006e8ed0;
 extern char DAT_0071b2d4;
 extern char s_okadvice_edy_0071b2c4[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00407550(void);
 int FUN_0040bd00(void);
 int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
@@ -44,12 +44,12 @@ void FUN_004f2070(void)
         *(int *)((int)&local_2c + local_28 * 6) = 10 - *(short *)(&DAT_006dfa4e + local_28 * 0x24);
     }
     qsort(&local_2c, 5, 6, FUN_00511610);
-    DAT_0069c994 = (int)DAT_006dc7e0;
+    DAT_0069c994 = (int)player_team;
     if (5 < teams[DAT_0069c994].security_adviser) {
         teams[DAT_0069c994].security_adviser = 5;
     }
     DAT_006dc704 = DAT_006e8ed0;
-    FUN_00403340(s_okadvice_edy_0071b2c4, DAT_006dc704, 0x2940);
+    load_file(s_okadvice_edy_0071b2c4, DAT_006dc704, 0x2940);
     if (DAT_00645d02 == 10) {
         FUN_0044e0e0(FUN_004f2290, FUN_004f28d0, FUN_00407550);
     }

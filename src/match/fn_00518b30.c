@@ -3,11 +3,11 @@
 
 extern char DAT_00638d00[];
 extern char DAT_00651b80[];
-int FUN_00403340();
+int load_file();
 
 void FUN_00518b30()
 {
-    FUN_00403340("tcars16a.edy", DAT_00638d00, 0xd000);
-    FUN_00403340("tcars16b.edy", (char *)((int)&DAT_00638d00[0] + 0x36b0), 0x36b0);
-    FUN_00403340("race_30.edy", DAT_00651b80, 0xf578);
+    load_file("tcars16a.edy", DAT_00638d00, 0xd000);
+    load_file("tcars16b.edy", (char *)((int)&DAT_00638d00[0] + 0x36b0), 0x36b0);
+    load_file("race_30.edy", DAT_00651b80, 0xf578);
 }

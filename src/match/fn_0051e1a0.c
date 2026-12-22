@@ -6,14 +6,14 @@
 #include "car.h"
 
 extern int DAT_0054e130;
-extern short DAT_00645d00;
+extern short focus_car;
 extern short DAT_00645d02;
-extern unsigned char DAT_0066dc37;
-extern char DAT_006dace0;
-extern char DAT_006e8a00;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715088;
+extern unsigned char session_type;
+extern char text_buffer;
+extern char title_buffer;
+extern int main_window;
+extern int app_instance;
+extern int panel_control_count;
 extern char DAT_0071c2d8;
 int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_00405c90(unsigned char param_1);
@@ -57,78 +57,78 @@ void FUN_0051e1a0(void)
     } frame;
 
     frame.id = 0x2135;
-    if ((8 <= cars[DAT_00645d00].status) ||
-        ((DAT_0066dc37 == 5) && (cars[DAT_00645d00].state == 0x82))) {
-        LoadStringA(DAT_006f7348, 0x2404, &DAT_006e8a00, 0xff);
-        frame.error_title = &DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x3b70, &DAT_006dace0, 0xff);
-        frame.error_text = &DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, frame.error_text, frame.error_title, 0);
+    if ((8 <= cars[focus_car].status) ||
+        ((session_type == 5) && (cars[focus_car].state == 0x82))) {
+        LoadStringA(app_instance, 0x2404, &title_buffer, 0xff);
+        frame.error_title = &title_buffer;
+        LoadStringA(app_instance, 0x3b70, &text_buffer, 0xff);
+        frame.error_text = &text_buffer;
+        FUN_0044d760(main_window, frame.error_text, frame.error_title, 0);
     }
     else {
-        DAT_0054e130 = (unsigned int)cars[DAT_00645d00].field_016;
+        DAT_0054e130 = (unsigned int)cars[focus_car].field_016;
         FUN_00487760();
         FUN_005232f0();
         FUN_00527040();
-        LoadStringA(DAT_006f7348, 0x2340, &DAT_006dace0, 0xff);
-        frame.fmt0 = &DAT_006dace0;
+        LoadStringA(app_instance, 0x2340, &text_buffer, 0xff);
+        frame.fmt0 = &text_buffer;
         FUN_00405b30(frame.fmt0, 0x1e0, 0x140, 0, FUN_0051e690, FUN_0051e7c0);
         FUN_00405c90(1);
         FUN_00405f00(0, &DAT_0071c2d8, 0x1a8, 0xf6, 1, 0x70, 0,
-            ((((unsigned int)cars[DAT_00645d00].field_074) & 0x200) < 1 ? 2 : 0) + 0xb,
+            ((((unsigned int)cars[focus_car].field_074) & 0x200) < 1 ? 2 : 0) + 0xb,
             0x8000);
-        LoadStringA(DAT_006f7348, 0x2342, &DAT_006dace0, 0xff);
-        frame.fmt1 = &DAT_006dace0;
+        LoadStringA(app_instance, 0x2342, &text_buffer, 0xff);
+        frame.fmt1 = &text_buffer;
         FUN_00405f00(3, frame.fmt1, 0, 0xae, 6, 99, 1, 0, 0x800);
         frame.temp1 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp1, &DAT_006dace0, 0xff);
-        frame.fmt2 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp1, &text_buffer, 0xff);
+        frame.fmt2 = &text_buffer;
         FUN_00405f00(3, frame.fmt2, 0, 0x3c, 6, 0x62, 1, 0, 0x400);
         frame.temp2 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp2, &DAT_006dace0, 0xff);
-        frame.fmt3 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp2, &text_buffer, 0xff);
+        frame.fmt3 = &text_buffer;
         FUN_00405f00(3, frame.fmt3, 0, 0x62, 6, 0x61, 1, 0, 0x400);
         frame.temp3 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp3, &DAT_006dace0, 0xff);
-        frame.fmt4 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp3, &text_buffer, 0xff);
+        frame.fmt4 = &text_buffer;
         FUN_00405f00(3, frame.fmt4, 0, 0x88, 6, 0x74, 7, 0, 0x400);
         frame.temp4 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp4, &DAT_006dace0, 0xff);
-        frame.fmt5 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp4, &text_buffer, 0xff);
+        frame.fmt5 = &text_buffer;
         FUN_00405f00(3, frame.fmt5, 0, 0xae, 6, 0x64, 1, 0, 0x400);
         frame.temp5 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp5, &DAT_006dace0, 0xff);
-        frame.fmt6 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp5, &text_buffer, 0xff);
+        frame.fmt6 = &text_buffer;
         FUN_00405f00(3, frame.fmt6, 0, 0xd4, 6, 0x65, 1, 0, 0x400);
         frame.temp6 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp6, &DAT_006dace0, 0xff);
-        frame.fmt7 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp6, &text_buffer, 0xff);
+        frame.fmt7 = &text_buffer;
         FUN_00405f00(3, frame.fmt7, 0, 0x3c, 6, 0x6d, 1, 0, 0x800);
         frame.temp7 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp7, &DAT_006dace0, 0xff);
-        frame.fmt8 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp7, &text_buffer, 0xff);
+        frame.fmt8 = &text_buffer;
         FUN_00405f00(3, frame.fmt8, 0, 0x62, 6, 0x71, 7, 0, 0x800);
         frame.temp8 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp8, &DAT_006dace0, 0xff);
-        frame.fmt9 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp8, &text_buffer, 0xff);
+        frame.fmt9 = &text_buffer;
         FUN_00405f00(3, frame.fmt9, 0, 0x88, 6, 0x6e, 6, 0, 0x800);
         frame.temp9 = frame.id;
         frame.id++;
-        LoadStringA(DAT_006f7348, frame.temp9, &DAT_006dace0, 0xff);
-        frame.fmt10 = &DAT_006dace0;
+        LoadStringA(app_instance, frame.temp9, &text_buffer, 0xff);
+        frame.fmt10 = &text_buffer;
         FUN_00405f00(3, frame.fmt10, 0, 0xd4, 6, 0x74, 1, 0, 0x800);
-        if ((DAT_0066dc37 != 5) || (DAT_00645d02 == 5)) {
-            FUN_00450010(DAT_00715088 - 1);
+        if ((session_type != 5) || (DAT_00645d02 == 5)) {
+            FUN_00450010(panel_control_count - 1);
         }
         FUN_00406770(0);
-        FUN_004f7d80(0, DAT_006e932c);
+        FUN_004f7d80(0, main_window);
     }
 }

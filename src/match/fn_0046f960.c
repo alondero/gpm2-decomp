@@ -10,13 +10,13 @@ extern unsigned char DAT_006803c8;
 extern unsigned char DAT_006803c9;
 extern char DAT_006803d0[];
 extern char DAT_006803d1[];
-extern char DAT_00715078[];
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char pressed_key[];
+extern int panel_control;
+extern int active_control;
 extern int DAT_00717ca4;
 extern char DAT_00717cbc[];
 extern int FUN_00404210(char);
-extern int FUN_00407d40();
+extern int text_width();
 extern int FUN_00470270();
 extern int FUN_00470430();
 extern int FUN_004b2dc0();
@@ -43,7 +43,7 @@ void FUN_0046f960(void)
     char local_4_l;
 
     local_c_g = 0;
-    local_4_l = *(char *)DAT_00715078;
+    local_4_l = *(char *)pressed_key;
     local_8 = 0;
     if (((short)GetKeyState(0x14) & 1) != 0) {
         local_c_g = 1;
@@ -56,7 +56,7 @@ void FUN_0046f960(void)
             local_c_g = 1;
         }
     }
-    switch (*(int *)DAT_00715078) {
+    switch (*(int *)pressed_key) {
     case 0x2d:
         DAT_006803c8 = 1 - DAT_006803c8;
         break;
@@ -85,8 +85,8 @@ void FUN_0046f960(void)
     case 9:
         local_8 = 1;
         DAT_00717ca4++;
-        DAT_00715090 = -1;
-        DAT_00717610 = -1;
+        panel_control = -1;
+        active_control = -1;
         break;
     case 0xd:
         local_8 = 1;
@@ -159,29 +159,29 @@ void FUN_0046f960(void)
     case 0x67:
     case 0x68:
     case 0x69:
-        *(int *)DAT_00715078 -= 0x30;
+        *(int *)pressed_key -= 0x30;
         break;
     }
     local_4_l = 0;
-    if ((unsigned int)*(int *)DAT_00715078 >= 0x41 && (unsigned int)*(int *)DAT_00715078 <= 0x5a && (DAT_006803c4 & 8) != 0) {
+    if ((unsigned int)*(int *)pressed_key >= 0x41 && (unsigned int)*(int *)pressed_key <= 0x5a && (DAT_006803c4 & 8) != 0) {
         if (local_c_g == 0) {
-            local_4_l = tolower(*(int *)DAT_00715078);
+            local_4_l = tolower(*(int *)pressed_key);
         }
         else {
-            local_4_l = *(char *)DAT_00715078;
+            local_4_l = *(char *)pressed_key;
         }
     }
     else {
-        if (((unsigned int)*(int *)DAT_00715078 >= 0x30 && (unsigned int)*(int *)DAT_00715078 <= 0x39) || *(int *)DAT_00715078 == 0xbc) {
-            if (*(int *)DAT_00715078 == 0xbc) {
+        if (((unsigned int)*(int *)pressed_key >= 0x30 && (unsigned int)*(int *)pressed_key <= 0x39) || *(int *)pressed_key == 0xbc) {
+            if (*(int *)pressed_key == 0xbc) {
                 local_4_l = 0x2c;
             }
             else {
-                local_4_l = *(char *)DAT_00715078;
+                local_4_l = *(char *)pressed_key;
             }
         }
         else {
-            if (*(int *)DAT_00715078 == 0x20 && (DAT_006803c4 & 8) != 0) {
+            if (*(int *)pressed_key == 0x20 && (DAT_006803c4 & 8) != 0) {
                 local_4_l = 0x20;
             }
         }
@@ -196,7 +196,7 @@ void FUN_0046f960(void)
         }
         DAT_006803c9 = 0;
         if (DAT_006803c8 == 0) {
-            if (FUN_00404210(local_4_l) + FUN_00407d40((int)DAT_006803d0, 0) + 0xa < DAT_006803a8 - DAT_006803a0) {
+            if (FUN_00404210(local_4_l) + text_width((int)DAT_006803d0, 0) + 0xa < DAT_006803a8 - DAT_006803a0) {
                 if (DAT_0068039c != 0) {
                     strncpy((int)local_dc_f, (int)DAT_006803d0, DAT_0068039c);
                 }
@@ -211,7 +211,7 @@ void FUN_0046f960(void)
             }
         }
         else {
-            local_e8_g = FUN_00407d40((int)DAT_006803d0, 0);
+            local_e8_g = text_width((int)DAT_006803d0, 0);
             local_e4_h = FUN_00404210(*(char *)(DAT_006803d0 + DAT_0068039c));
             local_e0_h = FUN_00404210(local_4_l);
             if (*(char *)(DAT_006803d0 + DAT_0068039c) == 0) {

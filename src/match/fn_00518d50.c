@@ -5,7 +5,7 @@
 
 extern unsigned char DAT_006b3d28;
 extern short DAT_0066d250;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern short DAT_00645d02;
@@ -39,7 +39,7 @@ void FUN_00518d50(int param_1, int param_2)
         FUN_004a7780();
         FUN_0051fad0();
         FUN_00480000(2);
-        DAT_0069c994 = DAT_006dc7e0;
+        DAT_0069c994 = player_team;
         DAT_0069c998 = FUN_004f9db0(2);
         if (DAT_0069c998 == -1) {
             FUN_004a3cf0();
@@ -48,11 +48,11 @@ void FUN_00518d50(int param_1, int param_2)
             return;
         }
         DAT_006ac440 = DAT_0066d110;
-        teams[DAT_006dc7e0].test_count = 0;
-        teams[DAT_006dc7e0].training_area = 0;
-        teams[DAT_006dc7e0].field_0dd = 3;
-        teams[DAT_006dc7e0].tests_today++;
-        FUN_0046ef50(DAT_006dc7e0, param_2);
+        teams[player_team].test_count = 0;
+        teams[player_team].training_area = 0;
+        teams[player_team].field_0dd = 3;
+        teams[player_team].tests_today++;
+        FUN_0046ef50(player_team, param_2);
         DAT_00645d02 = 7;
         FUN_00465780(4);
     } else {

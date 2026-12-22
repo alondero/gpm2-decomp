@@ -9,8 +9,8 @@ extern int DAT_0057b2d2;
 extern int DAT_0057b2d6;
 extern int DAT_0057b2da;
 extern int DAT_0057b2de;
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int app_instance;
 extern char DAT_0071ba58[];
 extern char DAT_0071ba60[];
 extern int FUN_00506540();
@@ -65,7 +65,7 @@ int __stdcall FUN_00505ac0(int param_1, int param_2, int param_3, int param_4)
         switch (param_3) {
         case 1:
             _f.local_15c = (int)DAT_00505fb0;
-            DialogBoxParamA(DAT_006f7348, 0x89, DAT_0057b2d2, _f.local_15c, 0);
+            DialogBoxParamA(app_instance, 0x89, DAT_0057b2d2, _f.local_15c, 0);
             break;
         }
         break;
@@ -81,8 +81,8 @@ int __stdcall FUN_00505ac0(int param_1, int param_2, int param_3, int param_4)
         DAT_0057b2d6 = DAT_005423ac;
         DAT_0053e888 = FUN_0050a790(param_1);
         DAT_0057b2da = DAT_0053e888;
-        LoadStringA(DAT_006f7348, 0x3e80, (int)DAT_006dace0, 0xff);
-        _f.local_1b4 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
+        _f.local_1b4 = (int)text_buffer;
         sprintf((int)_f.local_fc, _f.local_1b4);
         GetTextExtentPoint32A(_f.local_144, (int)_f.local_fc, strlen((int)_f.local_fc), (int)&_f.local_1a0);
         _f.local_160 = _f.local_1a0;
@@ -99,8 +99,8 @@ int __stdcall FUN_00505ac0(int param_1, int param_2, int param_3, int param_4)
             _f.local_1a8 = (unsigned int)param_4 >> 0x10 & 0xffff;
             SetWindowPos(DAT_005423ac, 0, 5, 5, _f.local_1a4 - 0xa, _f.local_1a8 - (_f.local_198 * 2 + 0x18) - _f.local_198, 4);
             SetWindowPos(DAT_0053e888, 0, 5, _f.local_1a8 - (_f.local_198 * 2 + 0x18), _f.local_1a4 - 0xa, _f.local_198 + 0xa, 4);
-            LoadStringA(DAT_006f7348, 0x3e80, (int)DAT_006dace0, 0xff);
-            _f.local_1b8 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x3e80, (int)text_buffer, 0xff);
+            _f.local_1b8 = (int)text_buffer;
             sprintf((int)_f.local_fc, _f.local_1b8);
             GetTextExtentPoint32A(_f.local_144, (int)_f.local_fc, strlen((int)_f.local_fc), (int)&_f.local_1b0);
             _f.local_160 = _f.local_1b0 + 0x14;

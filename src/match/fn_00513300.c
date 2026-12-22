@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00513300.
 
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern unsigned int DAT_00638ba8;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 extern char DAT_0067db2b;
 extern unsigned int DAT_00718758;
 extern unsigned int DAT_0071be78;
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_005134f0(int param_1, int param_2);
 int FUN_005131c0(int param_1, unsigned int param_2, int param_3);
 int FUN_00531520(int param_1);
@@ -36,7 +36,7 @@ void FUN_00513300(int param_1, unsigned int param_2, unsigned int param_3)
 
     s.local_44 = 2;
     s.local_40 = (int)DAT_0067db2b;
-    s.local_3c = (unsigned int)DAT_0066dc37;
+    s.local_3c = (unsigned int)session_type;
     s.local_38 = 0;
     s.local_34 = 0;
     s.local_30 = 0;
@@ -50,7 +50,7 @@ void FUN_00513300(int param_1, unsigned int param_2, unsigned int param_3)
     s.local_10 = 0;
     s.local_c = 0;
     s.local_8 = 0;
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         FUN_00531520(param_1);
         s.local_38 = FUN_005134f0(param_1, 0);
         s.local_34 = FUN_005134f0(param_1, 1);
@@ -64,7 +64,7 @@ void FUN_00513300(int param_1, unsigned int param_2, unsigned int param_3)
         if ((DAT_00718758 == 0) && (DAT_0071be78 != 0)) {
         }
         else {
-            FUN_00506c40(0x1d, 0, param_1, 0, &s.local_44, 0x40);
+            send_packet(0x1d, 0, param_1, 0, &s.local_44, 0x40);
         }
         goto done;
         FUN_005131c0(param_1, param_2, 1);

@@ -3,9 +3,9 @@
 
 #include "team.h"
 
-extern unsigned char DAT_0069cf0c;
+extern unsigned char races_in_season;
 extern short DAT_0069cf0e;
-extern short DAT_0069eb24;
+extern short race_index;
 
 unsigned int FUN_00442a60(int param_1, unsigned int param_2)
 {
@@ -14,15 +14,15 @@ unsigned int FUN_00442a60(int param_1, unsigned int param_2)
     if (teams[param_1].home_circuit == param_2) {
         return 1;
     }
-    if (DAT_0069eb24 == 0) {
+    if (race_index == 0) {
         return 1;
     }
-    for (local_8 = 0; local_8 < DAT_0069eb24; local_8 = local_8 + 1) {
+    for (local_8 = 0; local_8 < race_index; local_8 = local_8 + 1) {
         if ((int)(short)(&DAT_0069cf0e)[local_8] == param_2) {
             return 1;
         }
     }
-    for (local_8 = 0; local_8 < (int)(unsigned int)DAT_0069cf0c; local_8 = local_8 + 1) {
+    for (local_8 = 0; local_8 < (int)(unsigned int)races_in_season; local_8 = local_8 + 1) {
         if ((int)(short)(&DAT_0069cf0e)[local_8] == param_2) {
             return 0;
         }

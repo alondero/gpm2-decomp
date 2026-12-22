@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern unsigned char DAT_0069def6;
-int FUN_00475390(unsigned int param_1, int param_2, int param_3);
+int book_payment(unsigned int param_1, int param_2, int param_3);
 int FUN_004d1570(int param_1);
 
 void FUN_004c0fd0(int param_1, int param_2)
@@ -18,5 +18,5 @@ void FUN_004c0fd0(int param_1, int param_2)
     if (teams[param_1].engine != teams[param_1].previous_engine) {
         FUN_004d1570(param_1);
     }
-    FUN_00475390(param_1, 0x10, *(int *)(&DAT_0069def6 + param_2 * 0x20) * 3);
+    book_payment(param_1, 0x10, *(int *)(&DAT_0069def6 + param_2 * 0x20) * 3);
 }

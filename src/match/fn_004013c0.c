@@ -3,8 +3,8 @@
 
 #include <windows.h>
 
-extern int DAT_006f7380;
-extern int DAT_00713cf4;
+extern int memory_dc;
+extern int palette;
 extern int __stdcall WinGSetDIBColorTable(int, int, int, void *);
 
 void FUN_004013c0(void)
@@ -13,12 +13,12 @@ void FUN_004013c0(void)
     PALETTEENTRY pe[256];
     int ii;
 
-    GetPaletteEntries((HPALETTE)DAT_00713cf4, 0, 0x100, pe);
+    GetPaletteEntries((HPALETTE)palette, 0, 0x100, pe);
     for (ii = 0; ii < 0x100; ii++) {
         rgb[ii].rgbRed = pe[ii].peRed;
         rgb[ii].rgbGreen = pe[ii].peGreen;
         rgb[ii].rgbBlue = pe[ii].peBlue;
         rgb[ii].rgbReserved = 0;
     }
-    WinGSetDIBColorTable(DAT_006f7380, 0, 0x100, rgb);
+    WinGSetDIBColorTable(memory_dc, 0, 0x100, rgb);
 }

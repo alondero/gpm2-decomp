@@ -8,10 +8,10 @@
 
 extern unsigned int DAT_0068040c;
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7348;
-extern unsigned int DAT_006f734c;
-extern unsigned int DAT_00715088;
+extern unsigned char text_buffer;
+extern unsigned int app_instance;
+extern unsigned int panel_width;
+extern unsigned int panel_control_count;
 int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_00405c90(unsigned char param_1);
 int FUN_00406630(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
@@ -49,14 +49,14 @@ void FUN_0045ebd0(void)
     local_50.table[0xf] = 0x69;
     DAT_0068040c = DAT_0069c994;
     local_50.cache = DAT_0069c994;
-    LoadStringA(DAT_006f7348, 0x1ac2, &DAT_006dace0, 0xff);
-    local_50.address = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1ac2, &text_buffer, 0xff);
+    local_50.address = (int)&text_buffer;
     FUN_00405b30(local_50.address, 0x140, 0x180, 0, FUN_0045ed60, FUN_0045efe0);
     FUN_00405c90(2);
     for (; local_50.counter < 0xd; local_50.counter = local_50.counter + 1) {
         if (teams[local_50.counter].control != 2) {
-            FUN_00406630(local_50.counter, 0x12, local_50.count * 0x12 + 0x32, DAT_006f734c - 0x24, 0x12);
-            panel_controls[DAT_00715088 - 1].key = local_50.table[local_50.count];
+            FUN_00406630(local_50.counter, 0x12, local_50.count * 0x12 + 0x32, panel_width - 0x24, 0x12);
+            panel_controls[panel_control_count - 1].key = local_50.table[local_50.count];
             if (local_50.cache + 0 == local_50.counter) {
                 DAT_0069c994 = local_50.count;
             }

@@ -7,7 +7,7 @@
 #include "team.h"
 
 extern char DAT_0066d3b6;
-extern unsigned char DAT_006adb1e;
+extern unsigned char season_number;
 extern char DAT_006b47ae[];
 extern int FUN_005115b0();
 extern double sqrt();
@@ -45,7 +45,7 @@ int FUN_00511300(int param_1)
     *(double *)_f.local_10 = *(double *)_f.local_10 * *(double *)_f.local_10 * *(double *)_f.local_10;
     *(double *)_f.local_10 = sqrt(*(int *)_f.local_10, _f.local_c);
     _f.local_18 += (int)*(double *)_f.local_10;
-    if (chassis[_f.local_20][cars[param_1].seat].season_built < DAT_006adb1e) {
+    if (chassis[_f.local_20][cars[param_1].seat].season_built < season_number) {
         _f.local_18 -= 0x32;
     }
     if (teams[_f.local_20].control == 1) {

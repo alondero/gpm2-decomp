@@ -5,10 +5,10 @@
 
 extern char DAT_0069f16c[];
 extern char DAT_006b2250[];
-extern char DAT_006dace0[];
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int FUN_00406e20();
 extern int FUN_0044d760();
 extern int FUN_0045bae0();
@@ -59,12 +59,12 @@ void FUN_0046e0b0(int param_1, int param_2, int param_3, int param_4)
         }
     }
     if (FUN_0046db80(param_1, _f.local_128, _f.local_12c) != 0) {
-        LoadStringA(DAT_006f7348, 0x271a, (int)DAT_006dace0, 0xff);
-        _f.local_134 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x271a, (int)text_buffer, 0xff);
+        _f.local_134 = (int)text_buffer;
         sprintf((int)_f.local_118, _f.local_134, FUN_004a6370(_f.local_12c));
-        LoadStringA(DAT_006f7348, 0x26fa, (int)DAT_006e8a00, 0xff);
-        _f.local_138 = (int)DAT_006e8a00;
-        if (FUN_0044d760(DAT_006e932c, (int)_f.local_118, _f.local_138, 1) == 1) {
+        LoadStringA(app_instance, 0x26fa, (int)title_buffer, 0xff);
+        _f.local_138 = (int)title_buffer;
+        if (FUN_0044d760(main_window, (int)_f.local_118, _f.local_138, 1) == 1) {
             for (_f.local_130 = param_3; _f.local_130 < param_4; _f.local_130++) {
                 if (FUN_0046e8c0(param_1, param_2, _f.local_130) != 0 && FUN_0045bae0(param_1, param_2, _f.local_130, *(int *)(_f.local_4c + _f.local_130 * 4), 0) == 0 && FUN_0045c000(param_1, ((unsigned char (*)[16])(DAT_0069f16c + param_1 * 0xe78 + _f.local_120))[_f.local_130][0]) != 0) {
                     FUN_0045bae0(param_1, param_2, _f.local_130, ((unsigned char (*)[16])(&teams[param_1].part_owned[0][FUN_0046e810(param_1, _f.local_130)]))[_f.local_130][0], 0);

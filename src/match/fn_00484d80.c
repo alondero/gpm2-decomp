@@ -3,15 +3,15 @@
 
 #include "car.h"
 
-extern int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern int network_player;
+extern unsigned int network_mode;
 extern unsigned int DAT_00589fa4;
 extern unsigned char DAT_0066d3b2;
 extern unsigned char DAT_0067db2a;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_0071760c;
+extern unsigned int main_window;
+extern unsigned int control_count;
 int FUN_00407550(void);
-int FUN_004126e0(void);
+int save_screen(void);
 int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_0044e800(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
 int FUN_0044e9c0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
@@ -38,8 +38,8 @@ void FUN_00484d80(void)
     FUN_00487760();
     FUN_0044e0e0(FUN_00484ef0, FUN_00485330, FUN_00407550);
     FUN_0044e800(0, 0, 0x191, 0x280, 0x1cc);
-    if (((DAT_0057b2ee != 0) && (DAT_00589fa4 != 200)) && ((&DAT_0057b2e6)[0] != DAT_00589fa4)) {
-        FUN_00450010(DAT_0071760c - 1);
+    if (((network_mode != 0) && (DAT_00589fa4 != 200)) && ((&network_player)[0] != DAT_00589fa4)) {
+        FUN_00450010(control_count - 1);
     }
     for (local_c = 0; local_c < 0x27; local_c = local_c + 1) {
         if (FUN_0051ef20(local_c) != 0) {
@@ -51,8 +51,8 @@ void FUN_00484d80(void)
         }
     }
     FUN_0044ead0(0);
-    FUN_004126e0();
-    FUN_004f7d80(0, DAT_006e932c);
+    save_screen();
+    FUN_004f7d80(0, main_window);
     FUN_004f5770(FUN_004f58c0(1));
     FUN_0050ac70();
 }

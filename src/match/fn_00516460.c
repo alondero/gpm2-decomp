@@ -2,17 +2,17 @@
 // Oracle function at virtual address 0x00516460.
 
 extern int DAT_0071be78;
-extern int DAT_0057b2ee;
-extern int DAT_0057b2e6;
-extern short DAT_006dc7e0;
+extern int network_mode;
+extern int network_player;
+extern short player_team;
 extern signed char DAT_0067db2b;
 extern int DAT_0071875c;
 extern unsigned char DAT_0067d9c6;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
-extern short DAT_00645d00;
+extern short focus_car;
 extern unsigned char DAT_0066d268;
 extern unsigned char DAT_00715080;
 void FUN_00531520(int);
@@ -30,10 +30,10 @@ void FUN_00516460()
     int result;
 
     DAT_0071be78 = 0;
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
-        FUN_00531520(DAT_006dc7e0);
+    if (network_mode != 0 && network_player != 0) {
+        FUN_00531520(player_team);
     }
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         if (DAT_0067db2b != 0 || DAT_0071875c == 0) {
             FUN_00533b50();
             FUN_005166c0();
@@ -42,15 +42,15 @@ void FUN_00516460()
             FUN_005165f0();
         }
     } else {
-        if (DAT_0066dc37 == 5 && DAT_0067db2b != 0) {
+        if (session_type == 5 && DAT_0067db2b != 0) {
             FUN_00481790();
             return;
         }
         if ((DAT_0066e508 & 8) == 0 &&
-            (DAT_0066dc37 == 4 || DAT_0066dc37 == 5) &&
+            (session_type == 4 || session_type == 5) &&
             DAT_0067db2b == 0 &&
             FUN_004449a0(DAT_0069c994) == 0) {
-            DAT_00645d00 = DAT_0069c99c;
+            focus_car = DAT_0069c99c;
             FUN_00518b90();
             FUN_0050add0(0);
             return;

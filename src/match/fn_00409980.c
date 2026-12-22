@@ -3,7 +3,7 @@
 
 extern char DAT_006ba800[];
 extern char DAT_006bd6e0[];
-extern int FUN_004091c0();
+extern int draw_picture();
 // Unused: the compiler orders the factors of a long product by where it has stored them, which these shift.
 extern int unused_1;
 extern int unused_2;
@@ -66,5 +66,5 @@ void FUN_00409980(int param_1, int param_2, int param_3, int param_4, int param_
             _f.local_8++;
         }
     }
-    FUN_004091c0(0, param_2, param_3, param_4, param_5, (int)DAT_006ba800);
+    draw_picture(0, param_2, param_3, param_4, param_5, (int)DAT_006ba800);
 }

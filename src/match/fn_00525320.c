@@ -12,9 +12,9 @@ extern char DAT_0068ec6e[];
 extern char DAT_00690a10[];
 extern char DAT_00692f9c[];
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_control;
+extern int active_control;
 extern short DAT_00718778;
 extern char DAT_0071c498[];
 extern int FUN_00403510();
@@ -45,15 +45,15 @@ void FUN_00525320(void)
     int local_8;
     int local_4_l;
 
-    if (DAT_00717610 == -1) {
+    if (active_control == -1) {
         FUN_0046f7d0(1, 2);
     }
     else {
-        if (DAT_006e8ef0 == 0xa) {
-            local_80_a = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            local_80_a = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            local_80_a = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            local_80_a = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         switch (local_80_a) {
         case 1:
@@ -96,11 +96,11 @@ void FUN_00525320(void)
             return;
         case 5:
         case 6:
-            if (DAT_006e8ef0 == 0xa) {
-                local_84_a = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                local_84_a = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                local_84_a = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                local_84_a = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             if (local_84_a == 5) {
                 local_c_g = DAT_0054dfac;
@@ -116,11 +116,11 @@ void FUN_00525320(void)
             return;
         case 0x19:
         case 0x1a:
-            if (DAT_006e8ef0 == 0xa) {
-                local_88_a = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                local_88_a = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                local_88_a = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                local_88_a = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             if (local_88_a == 0x19) {
                 local_c_g = DAT_0054dfac;
@@ -153,11 +153,11 @@ void FUN_00525320(void)
             return;
         case 0xa:
         case 0xb:
-            if (DAT_006e8ef0 == 0xa) {
-                local_90_a = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                local_90_a = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                local_90_a = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                local_90_a = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             if (local_90_a == 0xa) {
                 local_c_g = DAT_0054dfac;
@@ -183,11 +183,11 @@ void FUN_00525320(void)
             return;
         case 0xf:
         case 0x10:
-            if (DAT_006e8ef0 == 0xa) {
-                local_94_a = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                local_94_a = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                local_94_a = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                local_94_a = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             if (local_94_a == 0xf) {
                 local_78_a = *(short *)(DAT_006811a6 + DAT_0054dfac * 0xe);
@@ -202,11 +202,11 @@ void FUN_00525320(void)
             return;
         case 0x11:
         case 0x12:
-            if (DAT_006e8ef0 == 0xa) {
-                local_98_a = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                local_98_a = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                local_98_a = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                local_98_a = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             if (local_98_a == 0x11) {
                 local_78_a = *(short *)(DAT_006811ac + DAT_0054dfac * 0xe);

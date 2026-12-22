@@ -6,10 +6,10 @@
 #include "staff.h"
 #include "team.h"
 
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern int app_instance;
 int FUN_00441710(int param_1);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004c1760(int param_1, int param_2);
@@ -20,11 +20,11 @@ unsigned int FUN_004c17b0(int param_1, int param_2)
     char *pcVar4;
 
     if (FUN_004c1760(param_1, param_2) == 0) {
-        LoadStringA(DAT_006f7348, 0x1aff, &DAT_006e8a00, 0xff);
-        pcVar3 = &DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x1afe, &DAT_006dace0, 0xff);
-        pcVar4 = &DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, pcVar4, pcVar3, 0);
+        LoadStringA(app_instance, 0x1aff, &title_buffer, 0xff);
+        pcVar3 = &title_buffer;
+        LoadStringA(app_instance, 0x1afe, &text_buffer, 0xff);
+        pcVar4 = &text_buffer;
+        FUN_0044d760(main_window, pcVar4, pcVar3, 0);
         teams[param_1].field_626++;
 
         if (teams[param_1].field_626 == 25) {

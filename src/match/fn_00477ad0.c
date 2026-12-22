@@ -4,7 +4,7 @@
 int strcpy();
 int strlen();
 
-char * FUN_00477ad0(char *param_1, char *param_2)
+char * trim_name(char *param_1, char *param_2)
 {
     int local_8;
 

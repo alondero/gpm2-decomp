@@ -4,13 +4,13 @@
 #include "team.h"
 
 extern int DAT_0069c994;
-extern int DAT_006be744;
-extern char DAT_006dace0[];
-extern int DAT_006e8eec;
-extern int DAT_006f7344;
-extern int DAT_006f7348;
-extern int FUN_00406de0();
-extern int FUN_004091c0();
+extern int panel_y;
+extern char text_buffer[];
+extern int panel_x;
+extern int graphics_buffer;
+extern int app_instance;
+extern int draw_panel_text();
+extern int draw_picture();
 extern int FUN_00411340();
 extern int FUN_0043dc10();
 extern int FUN_0044ad40();
@@ -33,17 +33,17 @@ void FUN_0043da90(void)
     _f.local_10 = 0;
     _f.local_14 = 0;
     _f.local_18 = -1;
-    _f.local_8 = DAT_006e8eec + 0x19;
-    _f.local_4 = DAT_006be744 + 0x37;
+    _f.local_8 = panel_x + 0x19;
+    _f.local_4 = panel_y + 0x37;
     FUN_00411340(0);
     FUN_0044ad40(2, 6, 1);
-    LoadStringA(DAT_006f7348, 0x118b, (int)DAT_006dace0, 0xff);
-    _f.local_1c = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_1c, 0x14, 0x23, 0, 0xdc);
+    LoadStringA(app_instance, 0x118b, (int)text_buffer, 0xff);
+    _f.local_1c = (int)text_buffer;
+    draw_panel_text(_f.local_1c, 0x14, 0x23, 0, 0xdc);
     for (; _f.local_14 < 5; _f.local_14++) {
         for (_f.local_10 = 0; _f.local_10 < 8; _f.local_10++) {
             _f.local_18++;
-            FUN_004091c0(_f.local_18, _f.local_10 * 0x26 + _f.local_8, _f.local_14 * 0x26 + _f.local_4, 0x20, 0x20, DAT_006f7344);
+            draw_picture(_f.local_18, _f.local_10 * 0x26 + _f.local_8, _f.local_14 * 0x26 + _f.local_4, 0x20, 0x20, graphics_buffer);
         }
     }
     _f.local_c = teams[DAT_0069c994].logo;

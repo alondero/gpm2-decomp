@@ -3,14 +3,14 @@
 
 #include "staff.h"
 
-extern char DAT_0069d25e[];
-extern char DAT_0069d268[];
-extern char DAT_006ac4fc[];
-extern char DAT_006ac506[];
-extern char DAT_006ad16c[];
-extern char DAT_006ad176[];
-extern char DAT_006b3d4c[];
-extern char DAT_006b3d56[];
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern int FUN_00441650();
 extern int FUN_004416b0();
 extern int FUN_00441710();

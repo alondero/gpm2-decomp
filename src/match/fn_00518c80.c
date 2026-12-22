@@ -4,11 +4,11 @@
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern int DAT_0069ec0e[];
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern short player_team;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 void FUN_004421c0();
 void FUN_0044d760();
 void FUN_004b3530();
@@ -21,16 +21,16 @@ void FUN_00518c80()
         int title;
     } s;
 
-    if (((unsigned char *)&DAT_0069ec0e[DAT_006dc7e0 * 926])[0] >= 2) {
-        LoadStringA(DAT_006f7348, 0x1d9c, DAT_006e8a00, 0xff);
-        s.title = (int)DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x1d9e, DAT_006dace0, 0xff);
-        s.body = (int)DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, s.body, s.title, 0);
+    if (((unsigned char *)&DAT_0069ec0e[player_team * 926])[0] >= 2) {
+        LoadStringA(app_instance, 0x1d9c, title_buffer, 0xff);
+        s.title = (int)title_buffer;
+        LoadStringA(app_instance, 0x1d9e, text_buffer, 0xff);
+        s.body = (int)text_buffer;
+        FUN_0044d760(main_window, s.body, s.title, 0);
     } else {
         FUN_004b3530(3, 0);
         DAT_00645d02 = 7;
-        DAT_0069c994 = DAT_006dc7e0;
+        DAT_0069c994 = player_team;
         FUN_004421c0();
     }
 }

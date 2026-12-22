@@ -4,7 +4,7 @@
 extern char DAT_0058abc8;
 extern char DAT_0058abcc;
 extern int DAT_005b01f8;
-extern short DAT_00645d00;
+extern short focus_car;
 extern int DAT_0071b33c;
 int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
 int FUN_004a1450(void);
@@ -31,7 +31,7 @@ void FUN_004f6ac0(void)
             FUN_00427b70(0x1a, 0x22, 0x108, 0x8a, 10);
             DAT_005b01f8 = 0;
             FUN_004f6ce0();
-            FUN_004f7070((int)DAT_00645d00, 0xe0, 0);
+            FUN_004f7070((int)focus_car, 0xe0, 0);
         }
         if (mm != 0) {
             FUN_004f8830();

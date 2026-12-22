@@ -10,14 +10,14 @@
 
 extern unsigned int DAT_005b0220;
 extern unsigned int DAT_0069c998;
-extern unsigned int DAT_006be744;
+extern unsigned int panel_y;
 extern unsigned char DAT_006be770;
 extern unsigned char DAT_006bec30;
-extern unsigned char DAT_006dace0;
+extern unsigned char text_buffer;
 extern unsigned char DAT_006dfa50;
 extern unsigned char DAT_006e8b30;
-extern unsigned int DAT_006e8eec;
-extern unsigned int DAT_006f7348;
+extern unsigned int panel_x;
+extern unsigned int app_instance;
 extern unsigned char DAT_0071b2e8;
 extern unsigned char DAT_0071b2ec;
 extern unsigned char DAT_0071b2f0;
@@ -47,38 +47,38 @@ void FUN_004f2e30(unsigned int param_1)
     DAT_005b0220 = param_1;
     switch(DAT_005b0220) {
     case 1:
-        LoadStringA(DAT_006f7348, 0x22eb, &DAT_006dace0, 0xff);
-        f.ii = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x22eb, &text_buffer, 0xff);
+        f.ii = (int)&text_buffer;
         strcpy(f.local_38, f.ii);
         f.local_3c = *(unsigned int *)(&DAT_006bec30 + DAT_0069c998 * 0x24);
         break;
     case 2:
-        LoadStringA(DAT_006f7348, 0x22f8, &DAT_006dace0, 0xff);
-        f.vv = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x22f8, &text_buffer, 0xff);
+        f.vv = (int)&text_buffer;
         strcpy(f.local_38, f.vv);
         f.local_3c = *(unsigned int *)(&DAT_006e8b30 + DAT_0069c998 * 0x24);
         break;
     case 3:
-        LoadStringA(DAT_006f7348, 0x3aaa, &DAT_006dace0, 0xff);
-        f.ff = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x3aaa, &text_buffer, 0xff);
+        f.ff = (int)&text_buffer;
         strcpy(f.local_38, f.ff);
         f.local_3c = *(unsigned int *)(&DAT_006be770 + DAT_0069c998 * 0x24);
         break;
     case 4:
-        LoadStringA(DAT_006f7348, 0x277e, &DAT_006dace0, 0xff);
-        f.ss = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x277e, &text_buffer, 0xff);
+        f.ss = (int)&text_buffer;
         strcpy(f.local_38, f.ss);
         f.local_3c = *(unsigned int *)(&DAT_006dfa50 + DAT_0069c998 * 0x24);
         break;
     }
     FUN_00405b30(f.local_38, 0x140, 0x118, 0, FUN_004f3110, FUN_004f36f0);
-    DAT_006e8eec = 200;
-    DAT_006be744 = 0x34;
-    LoadStringA(DAT_006f7348, 0x12f0, &DAT_006dace0, 0xff);
-    f.cc = (int)&DAT_006dace0;
+    panel_x = 200;
+    panel_y = 0x34;
+    LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
+    f.cc = (int)&text_buffer;
     FUN_00405f00(0, f.cc, 0, 0, 2, 0x6f, 1, 0, 0x4100);
-    LoadStringA(DAT_006f7348, 0x1ef1, &DAT_006dace0, 0xff);
-    f.cccc = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
+    f.cccc = (int)&text_buffer;
     FUN_00405f00(0, f.cccc, 0, 0, 2, 99, 2, 0, 0x5000);
     FUN_00405f00(0, &DAT_0071b2e8, 0x119, 0x78, 2, 99, 0, 0, 8);
     FUN_00405f00(0, &DAT_0071b2ec, 0x105, 0x78, 2, 99, 0, 0, 0x10);

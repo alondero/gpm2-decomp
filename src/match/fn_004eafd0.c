@@ -2,14 +2,14 @@
 // Oracle function at virtual address 0x004eafd0.
 
 extern short DAT_00645d02;
-extern int DAT_00717610;
+extern int active_control;
 int FUN_00407920(void);
 int FUN_004c3df0(void);
 int FUN_004e8400(void);
 
 void FUN_004eafd0(void)
 {
-    if (DAT_00717610 != 0) {
+    if (active_control != 0) {
         FUN_00407920();
         switch ((int)DAT_00645d02) {
         case 0:

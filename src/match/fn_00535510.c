@@ -11,7 +11,7 @@ extern int DAT_0054a8a0[];
 extern int DAT_0054bb60[];
 extern int DAT_0054cf90[];
 extern unsigned char DAT_00661100;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern int DAT_0054cb58;
 int FUN_00482840(unsigned int param_1, unsigned int param_2);
 int FUN_00535760(int param_1, int param_2, int param_3, int param_4);
@@ -48,7 +48,7 @@ LAB_00535666:
         }
         if (0x19 < DAT_0054cb58) {
             FUN_00535a00();
-            if (DAT_0066dc37 != 0) {
+            if (session_type != 0) {
                 DAT_00661100 = 8;
                 FUN_00482840(0x20, 1);
             }
@@ -56,7 +56,7 @@ LAB_00535666:
     }
     else {
         FUN_00535a00();
-        if (DAT_0066dc37 != 0) {
+        if (session_type != 0) {
             DAT_00661100 = 8;
             FUN_00482840(0x20, 1);
         }

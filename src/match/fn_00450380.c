@@ -1,12 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00450380.
 
-#define WIN32_LEAN_AND_MEAN
-#define strcpy strcpy_hidden
-#define tolower tolower_hidden
-#include <windows.h>
-#undef strcpy
-#undef tolower
 #include "control.h"
 
 extern int unused_0;

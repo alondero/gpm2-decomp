@@ -5,14 +5,14 @@
 #include <windows.h>
 
 extern unsigned int DAT_0069c994;
-extern unsigned int DAT_006be744;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006e8eec;
-extern unsigned int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned int panel_y;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int panel_x;
+extern unsigned int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
 void FUN_00446d90(int param_1)
 {
@@ -23,16 +23,16 @@ void FUN_00446d90(int param_1)
         int iVar2;
     } s;
 
-    s.iVar2 = DAT_006e8eec + 0xbe;
-    s.iVar3 = DAT_006be744 + 0x37;
+    s.iVar2 = panel_x + 0xbe;
+    s.iVar3 = panel_y + 0x37;
     FUN_0044af20(s.iVar2, s.iVar3, 0x10d, 0xaa, 0);
-    DAT_006dd4f8 = 0xdc;
+    text_colour = 0xdc;
     for (s.local_10 = 0; s.local_10 < 7; s.local_10 = s.local_10 + 1) {
-        LoadStringA(DAT_006f7348, DAT_0069c994 * 7 + s.local_10 + 7, &DAT_006dace0, 0xff);
-        s.text = (int)&DAT_006dace0;
-        FUN_004039a0(s.text, s.iVar2 + 5, s.local_10 * 0x10 + s.iVar3 + 3, 0);
+        LoadStringA(app_instance, DAT_0069c994 * 7 + s.local_10 + 7, &text_buffer, 0xff);
+        s.text = (int)&text_buffer;
+        draw_text(s.text, s.iVar2 + 5, s.local_10 * 0x10 + s.iVar3 + 3, 0);
     }
     if (param_1 != 0) {
-        FUN_0044d6a0(s.iVar2, s.iVar3, 0x10d, 0xaa);
+        show_area(s.iVar2, s.iVar3, 0x10d, 0xaa);
     }
 }

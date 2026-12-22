@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004051f0.
 
-extern int DAT_006dd4f4;
+extern int framebuffer;
 extern char DAT_006dfb08;
 
 void FUN_004051f0(int param_1, int param_2)
@@ -10,7 +10,7 @@ void FUN_004051f0(int param_1, int param_2)
     int mm;
     int pp;
 
-    jj = DAT_006dd4f4;
+    jj = framebuffer;
     mm = param_1;
     pp = param_2;
     jj += pp * 640 + mm;

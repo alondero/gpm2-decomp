@@ -3,20 +3,20 @@
 
 extern int DAT_0053e1ac;
 extern char DAT_0053e258[];
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern int DAT_0061b264;
 extern int DAT_0061b338;
 extern short DAT_0061b33c;
-extern char DAT_0066dc37[];
+extern char session_type[];
 extern short DAT_0067d9d6;
-extern char DAT_006dace0[];
+extern char text_buffer[];
 extern char DAT_006dd3f0[];
-extern char DAT_006e8a00[];
+extern char title_buffer[];
 extern int DAT_006e8ee8;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
 extern char DAT_00718cc8[];
 extern char DAT_00718fe0[];
 extern char DAT_00718ff4[];
@@ -42,7 +42,7 @@ extern int FUN_004b2640();
 extern int FUN_004b26f0();
 extern int FUN_004b28a0();
 extern int FUN_004f4b30();
-extern int FUN_00506c40();
+extern int send_packet();
 extern int FUN_00509e50();
 extern int FUN_0050a340();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -80,10 +80,10 @@ int FUN_004ac150(int param_1, int param_2)
 
     _f.local_d8 = 4;
     _f.local_c = 0;
-    _f.local_8 = *(unsigned char *)DAT_0066dc37;
+    _f.local_8 = *(unsigned char *)session_type;
     _f.local_4 = 1;
     FUN_004078a0();
-    if (*(unsigned char *)DAT_0066dc37 != 0 && param_1 == 1) {
+    if (*(unsigned char *)session_type != 0 && param_1 == 1) {
         param_1 = 0x80;
     }
     if (param_1 == 9 || param_1 == 0x400) {
@@ -145,7 +145,7 @@ int FUN_004ac150(int param_1, int param_2)
             _f.local_c = 1;
         }
     }
-    FUN_004ad080(DAT_006e932c, param_1);
+    FUN_004ad080(main_window, param_1);
     if (_f.local_c == 1) {
         switch (param_1) {
         case 1:
@@ -154,7 +154,7 @@ int FUN_004ac150(int param_1, int param_2)
         case 0x40:
         case 0x80:
         case 0x100:
-            if (FUN_004ad480(DAT_006e932c, (int)DAT_00718cc8, (int)DAT_0053e258) == 0) {
+            if (FUN_004ad480(main_window, (int)DAT_00718cc8, (int)DAT_0053e258) == 0) {
                 param_1 = 0;
             }
             else {
@@ -165,7 +165,7 @@ int FUN_004ac150(int param_1, int param_2)
         case 0x10:
         case 0x20:
         case 0x200:
-            if (FUN_004ad420(DAT_006e932c, (int)DAT_00718cc8, (int)DAT_0053e258) == 0) {
+            if (FUN_004ad420(main_window, (int)DAT_00718cc8, (int)DAT_0053e258) == 0) {
                 param_1 = 0;
             }
             else {
@@ -193,18 +193,18 @@ int FUN_004ac150(int param_1, int param_2)
         }
         if (_f.local_c == 1 || param_1 == 4) {
             if (_f.local_d8 == 0) {
-                LoadStringA(DAT_006f7348, 0x1175, (int)DAT_006e8a00, 0xff);
-                _f.local_1a8 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x2409, (int)DAT_006dace0, 0xff);
-                _f.local_1ac = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_1ac, _f.local_1a8, 0);
+                LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
+                _f.local_1a8 = (int)title_buffer;
+                LoadStringA(app_instance, 0x2409, (int)text_buffer, 0xff);
+                _f.local_1ac = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_1ac, _f.local_1a8, 0);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x1175, (int)DAT_006e8a00, 0xff);
-                _f.local_1b0 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x240a, (int)DAT_006dace0, 0xff);
-                _f.local_1b4 = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_1b4, _f.local_1b0, 0);
+                LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
+                _f.local_1b0 = (int)title_buffer;
+                LoadStringA(app_instance, 0x240a, (int)text_buffer, 0xff);
+                _f.local_1b4 = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_1b4, _f.local_1b0, 0);
             }
             if (param_1 == 4) {
                 param_1 = 1;
@@ -217,18 +217,18 @@ int FUN_004ac150(int param_1, int param_2)
         _f.local_d8 = FUN_004ad7e0((int)DAT_00718cc8, param_1, _f.local_c);
         if (_f.local_c == 1 || param_1 == 4) {
             if (_f.local_d8 == 0) {
-                LoadStringA(DAT_006f7348, 0x1175, (int)DAT_006e8a00, 0xff);
-                _f.local_1b8 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x2409, (int)DAT_006dace0, 0xff);
-                _f.local_1bc = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_1bc, _f.local_1b8, 0);
+                LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
+                _f.local_1b8 = (int)title_buffer;
+                LoadStringA(app_instance, 0x2409, (int)text_buffer, 0xff);
+                _f.local_1bc = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_1bc, _f.local_1b8, 0);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x1175, (int)DAT_006e8a00, 0xff);
-                _f.local_1c0 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x240a, (int)DAT_006dace0, 0xff);
-                _f.local_1c4 = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_1c4, _f.local_1c0, 0);
+                LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
+                _f.local_1c0 = (int)title_buffer;
+                LoadStringA(app_instance, 0x240a, (int)text_buffer, 0xff);
+                _f.local_1c4 = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_1c4, _f.local_1c0, 0);
             }
             if (param_1 == 4) {
                 param_1 = 1;
@@ -241,7 +241,7 @@ int FUN_004ac150(int param_1, int param_2)
         if (_f.local_d8 != 0) {
             _f.local_d8 = FUN_004ad4e0((int)_f.local_d4, param_1, _f.local_c);
             if (_f.local_d8 == 0) {
-                if (DAT_006e8ef0 == 0xa) {
+                if (ui_mode == 0xa) {
                     FUN_00406e20(4);
                 }
                 if (_f.local_c != 0) {
@@ -249,12 +249,12 @@ int FUN_004ac150(int param_1, int param_2)
                 }
             }
             else {
-                if ((DAT_0061b33c == 0 && DAT_0057b2ee == 0) || (DAT_0061b33c == 1 && DAT_0057b2ee != 0)) {
-                    LoadStringA(DAT_006f7348, 0x17b4, (int)DAT_006e8a00, 0xff);
-                    _f.local_1c8 = (int)DAT_006e8a00;
-                    LoadStringA(DAT_006f7348, 0x17b3, (int)DAT_006dace0, 0xff);
-                    _f.local_1cc = (int)DAT_006dace0;
-                    FUN_0044d760(DAT_006e932c, _f.local_1cc, _f.local_1c8, 0);
+                if ((DAT_0061b33c == 0 && network_mode == 0) || (DAT_0061b33c == 1 && network_mode != 0)) {
+                    LoadStringA(app_instance, 0x17b4, (int)title_buffer, 0xff);
+                    _f.local_1c8 = (int)title_buffer;
+                    LoadStringA(app_instance, 0x17b3, (int)text_buffer, 0xff);
+                    _f.local_1cc = (int)text_buffer;
+                    FUN_0044d760(main_window, _f.local_1cc, _f.local_1c8, 0);
                 }
             }
         }
@@ -273,24 +273,24 @@ int FUN_004ac150(int param_1, int param_2)
     if (_f.local_d8 == 0 && param_1 == 8 && _f.local_4 != 0) {
         FUN_004f4b30();
         FUN_00509e50(0x7f00);
-        if (*(unsigned char *)DAT_0066dc37 != 0) {
+        if (*(unsigned char *)session_type != 0) {
             FUN_004a8720();
         }
-        if (DAT_0057b2ee != 0 && DAT_0057b2e6 == 0) {
-            FUN_00506c40(0x76, 0, 0xfe, 0, (int)DAT_0066dc37, 1);
+        if (network_mode != 0 && network_player == 0) {
+            send_packet(0x76, 0, 0xfe, 0, (int)session_type, 1);
         }
         FUN_004accc0();
-        if (DAT_0057b2ee != 0 && DAT_0057b2ee == 2 && *(unsigned char *)DAT_0066dc37 != 0 && DAT_0067d9d6 != 0) {
+        if (network_mode != 0 && network_mode == 2 && *(unsigned char *)session_type != 0 && DAT_0067d9d6 != 0) {
             FUN_00487760();
         }
-        if (DAT_0057b2ee == 0) {
-            LoadStringA(DAT_006f7348, 0x3b86, (int)DAT_006dace0, 0xff);
-            _f.local_1d0 = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_1d0, "Grand Prix Manager 2", 0);
+        if (network_mode == 0) {
+            LoadStringA(app_instance, 0x3b86, (int)text_buffer, 0xff);
+            _f.local_1d0 = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_1d0, "Grand Prix Manager 2", 0);
         }
     }
     if (param_1 == 1 || param_1 == 4 || param_1 == 0x80 || param_1 == 0) {
-        if (DAT_0057b2ee != 0 && DAT_0057b2e6 == 0 && DAT_0057b2ee == 2 && _f.local_d8 == 0 && _f.local_c != 0) {
+        if (network_mode != 0 && network_player == 0 && network_mode == 2 && _f.local_d8 == 0 && _f.local_c != 0) {
             FUN_0050a340(0xfe, 1, 0, 0);
         }
         FUN_004078d0();

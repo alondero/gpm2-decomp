@@ -8,11 +8,11 @@
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern unsigned char DAT_0069df01;
-extern int DAT_006be744;
-extern unsigned char DAT_006dace0;
-extern int DAT_006e8eec;
-extern int DAT_006f7348;
-extern int DAT_006f734c;
+extern int panel_y;
+extern unsigned char text_buffer;
+extern int panel_x;
+extern int app_instance;
+extern int panel_width;
 extern int _DAT_00697430;
 int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_004066f0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
@@ -45,15 +45,15 @@ void FUN_00441860(void)
         _DAT_00697430 = (int)(char)(&DAT_0069df01)[DAT_0069c99c * 0x20];
         break;
     }
-    LoadStringA(DAT_006f7348, 0x1202, &DAT_006dace0, 0xff);
-    iVar1 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1202, &text_buffer, 0xff);
+    iVar1 = (int)&text_buffer;
     FUN_00405b30(iVar1, 0x120, 0x120, 8, FUN_00441a10, FUN_00441b60);
-    DAT_006e8eec = 0xf;
-    DAT_006be744 = 0x22;
+    panel_x = 0xf;
+    panel_y = 0x22;
     FUN_00449fb0(2);
     for (; local_8 < 10; local_8 = local_8 + 1) {
-        FUN_004066f0(local_8, DAT_006e8eec + 0x12, local_8 * 0x12 + 100,
-            (&DAT_006e8eec)[0] + DAT_006f734c - 0x12, local_8 * 0x12 + 0x76);
+        FUN_004066f0(local_8, panel_x + 0x12, local_8 * 0x12 + 100,
+            (&panel_x)[0] + panel_width - 0x12, local_8 * 0x12 + 0x76);
     }
     FUN_00406770(0);
 }

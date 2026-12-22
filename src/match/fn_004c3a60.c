@@ -11,9 +11,9 @@ extern short DAT_0069cefe;
 extern short DAT_0069cf00;
 extern short DAT_0069cf02;
 extern int DAT_0069cf08;
-extern char DAT_0069cf0c;
-extern short DAT_0069eb24;
-extern char DAT_006adb1e;
+extern char races_in_season;
+extern short race_index;
+extern char season_number;
 int FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char param_3);
 
 void FUN_004c3a60(void)
@@ -43,7 +43,7 @@ void FUN_004c3a60(void)
     }
     DAT_0069cf08 = f.mask;
     if ((DAT_0069cf08 != 0) &&
-        (((unsigned int)(unsigned char)DAT_006adb1e != 9) || ((int)(unsigned char)DAT_0069cf0c > DAT_0069eb24 + 1))) {
+        (((unsigned int)(unsigned char)season_number != 9) || ((int)(unsigned char)races_in_season > race_index + 1))) {
         FUN_004c3c40(1, 0, 1, 1, f.mask, 0xffffffff);
     }
 }

@@ -3,8 +3,8 @@
 
 #include <windows.h>
 
-extern int DAT_006f7348;
-extern char DAT_006dace0[];
+extern int app_instance;
+extern char text_buffer[];
 extern char DAT_0071c8f8[];
 extern char DAT_0071c8fc[];
 extern char DAT_0071c900[];
@@ -34,14 +34,14 @@ int FUN_00534e70(int param_1, char *param_2, int param_3, int param_4)
     *(int *)(f.buf + 0x65) = 0;
     *(int *)(f.buf + 0x69) = 0;
     if (f.zero != 0) {
-        LoadStringA(DAT_006f7348, 0x3e8b, DAT_006dace0, 0xff);
-        f.error2 = DAT_006dace0;
+        LoadStringA(app_instance, 0x3e8b, text_buffer, 0xff);
+        f.error2 = text_buffer;
         FUN_00534f80(param_1, f.error2, f.zero);
         return 0;
     }
     if (FUN_005351e0() == 0) {
-        LoadStringA(DAT_006f7348, 0x3e8c, DAT_006dace0, 0xff);
-        f.error1 = DAT_006dace0;
+        LoadStringA(app_instance, 0x3e8c, text_buffer, 0xff);
+        f.error1 = text_buffer;
         MessageBoxA(param_1, f.error1, "Grand Prix Manager 2", 0);
         return 0;
     }

@@ -8,13 +8,13 @@
 #include "car.h"
 #include "team.h"
 
-extern unsigned int DAT_0057b2ee;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned int network_mode;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00475390(unsigned int param_1, int param_2, int param_3);
+int book_payment(unsigned int param_1, int param_2, int param_3);
 int FUN_004a8dd0(int param_1, int param_2, unsigned int *param_3);
 int FUN_00531b40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int rand();
@@ -32,22 +32,22 @@ unsigned int FUN_0052fb30(int param_1, UINT param_2)
         (10000 < (unsigned int)teams[cars[param_1].team].cash)
         ) && ((rand() * 3) / 0x7fff == 0)) {
         if (teams[cars[param_1].team].control == 1) {
-            if (DAT_0057b2ee != 0) {
-                LoadStringA(DAT_006f7348, 0x2404, &DAT_006e8a00, 0xff);
-                pp = (int)&DAT_006e8a00;
-                LoadStringA(DAT_006f7348, param_2, &DAT_006dace0, 0xff);
-                mm = (int)&DAT_006dace0;
-                FUN_00531b40((int)cars[param_1].team, DAT_006e932c,
+            if (network_mode != 0) {
+                LoadStringA(app_instance, 0x2404, &title_buffer, 0xff);
+                pp = (int)&title_buffer;
+                LoadStringA(app_instance, param_2, &text_buffer, 0xff);
+                mm = (int)&text_buffer;
+                FUN_00531b40((int)cars[param_1].team, main_window,
                     mm, pp, 0);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x2404, &DAT_006e8a00, 0xff);
-                jj = (int)&DAT_006e8a00;
-                LoadStringA(DAT_006f7348, param_2, &DAT_006dace0, 0xff);
-                ww = (int)&DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, ww, jj, 0);
+                LoadStringA(app_instance, 0x2404, &title_buffer, 0xff);
+                jj = (int)&title_buffer;
+                LoadStringA(app_instance, param_2, &text_buffer, 0xff);
+                ww = (int)&text_buffer;
+                FUN_0044d760(main_window, ww, jj, 0);
             }
-            FUN_00475390((int)cars[param_1].team, 0x18, 10000);
+            book_payment((int)cars[param_1].team, 0x18, 10000);
         }
         return 0;
     }

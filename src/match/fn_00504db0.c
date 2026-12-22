@@ -8,7 +8,7 @@ extern unsigned int DAT_0057b2c0;
 extern unsigned int DAT_0057b2e2;
 extern unsigned int DAT_0057b3d0;
 extern unsigned int DAT_006be6fc;
-extern unsigned int DAT_006e932c;
+extern unsigned int main_window;
 extern unsigned char DAT_0071ba08;
 extern unsigned char DAT_0071ba0c;
 extern char s_CMBClass_0071b9d0[];
@@ -32,7 +32,7 @@ unsigned int FUN_00504db0(HINSTANCE param_1)
     if (param_1 == (HINSTANCE)0x0) {
         param_1 = (HINSTANCE)GetWindowLongA(DAT_0057b2c0, -6);
     }
-    s.hWnd = CreateWindowExA(0, &DAT_0071ba0c, &DAT_0071ba08, 0x40000000, 0, 0, 0, 0, DAT_006e932c, (HMENU)0x0,
+    s.hWnd = CreateWindowExA(0, &DAT_0071ba0c, &DAT_0071ba08, 0x40000000, 0, 0, 0, 0, main_window, (HMENU)0x0,
         DAT_006be6fc, (LPVOID)0x0);
     s.temp = GetWindowLongA(s.hWnd, -4);
     DAT_0057b2e2 = s.temp;

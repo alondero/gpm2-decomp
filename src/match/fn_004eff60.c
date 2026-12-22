@@ -5,7 +5,7 @@ extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern char DAT_006bec10;
 extern char DAT_006bec2e;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_0071b2a4;
 int FUN_00407550(void);
 int FUN_0040bd00(void);
@@ -31,7 +31,7 @@ void FUN_004eff60(void)
         *(int *)(abStack_24 + local_2c * 6) = 10 - *(short *)(&DAT_006bec2e + local_2c * 0x24);
     }
     qsort(abStack_24, 5, 6, FUN_00511610);
-    DAT_0069c994 = (int)DAT_006dc7e0;
+    DAT_0069c994 = (int)player_team;
     if (DAT_00645d02 == 10) {
         FUN_0044e0e0(FUN_004f00f0, FUN_004f0ae0, FUN_00407550);
     }

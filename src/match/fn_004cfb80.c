@@ -10,14 +10,14 @@
 extern unsigned char DAT_005ca094;
 extern unsigned char DAT_005ca180;
 extern unsigned char DAT_005ca188;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006f7348;
-extern unsigned char *PTR_s_Flavio_Briatore_0071d168;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char text_colour;
+extern unsigned char title_buffer;
+extern unsigned int app_instance;
+extern unsigned char *manager_names;
 extern char s_td_pman2_pcx_007199d0[];
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00411d80(char *param_1, unsigned int param_2);
 int sprintf();
 
@@ -40,41 +40,41 @@ void FUN_004cfb80(void)
     f.y = 0x50;
     f.loop = 0;
     FUN_00411d80(s_td_pman2_pcx_007199d0, 0x34);
-    DAT_006dd4f8 = 0xb;
-    FUN_004039a0((&PTR_s_Flavio_Briatore_0071d168)[teams[DAT_006dc7e0].manager], f.x,
+    text_colour = 0xb;
+    draw_text((&manager_names)[teams[player_team].manager], f.x,
         f.y, 0);
     f.y = f.y + 0x14;
     if ((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == 17) {
-        LoadStringA(DAT_006f7348, *(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c) + 0x131,
-            &DAT_006e8a00, 0xff);
-        f.cache_d8 = (int)&DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x1b6e, &DAT_006dace0, 0xff);
-        f.cache_dc = (int)&DAT_006dace0;
+        LoadStringA(app_instance, *(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c) + 0x131,
+            &title_buffer, 0xff);
+        f.cache_d8 = (int)&title_buffer;
+        LoadStringA(app_instance, 0x1b6e, &text_buffer, 0xff);
+        f.cache_dc = (int)&text_buffer;
         sprintf(f.text, f.cache_dc, f.cache_d8);
     }
     else {
-        LoadStringA(DAT_006f7348, (unsigned char)(&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] + 0x11f, &DAT_006e8a00,
+        LoadStringA(app_instance, (unsigned char)(&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] + 0x11f, &title_buffer,
             0xff);
-        f.cache_e0 = (int)&DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x1b6e, &DAT_006dace0, 0xff);
-        f.cache_e4 = (int)&DAT_006dace0;
+        f.cache_e0 = (int)&title_buffer;
+        LoadStringA(app_instance, 0x1b6e, &text_buffer, 0xff);
+        f.cache_e4 = (int)&text_buffer;
         sprintf(f.text, f.cache_e4, f.cache_e0);
     }
-    FUN_004039a0(f.text, f.x, f.y, 0);
+    draw_text(f.text, f.x, f.y, 0);
     if ((&DAT_005ca180)[(unsigned int)DAT_005ca094 * 0x2c] == 17) {
         for (; f.loop < 2; f.loop = f.loop + 1) {
             f.y = f.y + 0x10;
-            LoadStringA(DAT_006f7348, f.loop + 0x8bb, &DAT_006dace0, 0xff);
-            f.cache_e8 = (int)&DAT_006dace0;
-            FUN_004039a0((unsigned char *)f.cache_e8, f.x, f.y, 0);
+            LoadStringA(app_instance, f.loop + 0x8bb, &text_buffer, 0xff);
+            f.cache_e8 = (int)&text_buffer;
+            draw_text((unsigned char *)f.cache_e8, f.x, f.y, 0);
         }
     }
     else {
         for (; f.loop < 5; f.loop = f.loop + 1) {
             f.y = f.y + 0x10;
-            LoadStringA(DAT_006f7348, f.loop + 0x8b6, &DAT_006dace0, 0xff);
-            f.cache_ec = (int)&DAT_006dace0;
-            FUN_004039a0((unsigned char *)f.cache_ec, f.x, f.y, 0);
+            LoadStringA(app_instance, f.loop + 0x8b6, &text_buffer, 0xff);
+            f.cache_ec = (int)&text_buffer;
+            draw_text((unsigned char *)f.cache_ec, f.x, f.y, 0);
         }
     }
 }

@@ -8,13 +8,13 @@
 #undef sprintf
 #undef strcat
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 extern unsigned char DAT_006b3d28;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 extern unsigned char DAT_00715410;
 extern unsigned char DAT_00715be8;
 extern unsigned char DAT_00715bec;
@@ -46,22 +46,22 @@ int FUN_004103e0(void)
     DAT_00715410 = 1;
     FUN_004f5540();
     FUN_004f8bf0();
-    LoadStringA(DAT_006f7348, 0x128e, &DAT_006dace0, 0xff);
-    s.title1 = &DAT_006dace0;
+    LoadStringA(app_instance, 0x128e, &text_buffer, 0xff);
+    s.title1 = &text_buffer;
     sprintf(s.text, &DAT_00715be8, s.title1);
     if (DAT_006b3d28 != 0) {
         strcat(s.text, &DAT_00715bec);
-        LoadStringA(DAT_006f7348, 0x3b81, &DAT_006dace0, 0xff);
-        s.title2 = &DAT_006dace0;
+        LoadStringA(app_instance, 0x3b81, &text_buffer, 0xff);
+        s.title2 = &text_buffer;
         strcat(s.text, s.title2);
     }
     strcat(s.text, &DAT_00715bf0);
-    LoadStringA(DAT_006f7348, 0x251c, &DAT_006dace0, 0xff);
-    s.title3 = &DAT_006dace0;
+    LoadStringA(app_instance, 0x251c, &text_buffer, 0xff);
+    s.title3 = &text_buffer;
     strcat(s.text, s.title3);
-    LoadStringA(DAT_006f7348, 0x12ef, &DAT_006e8a00, 0xff);
-    s.title4 = &DAT_006e8a00;
-    s.result = FUN_0044d760(DAT_006e932c, s.text, s.title4, 0x31);
+    LoadStringA(app_instance, 0x12ef, &title_buffer, 0xff);
+    s.title4 = &title_buffer;
+    s.result = FUN_0044d760(main_window, s.text, s.title4, 0x31);
     if (s.result == 2) {
         FUN_004f8c20();
         FUN_004f55b0();
@@ -69,7 +69,7 @@ int FUN_004103e0(void)
     else {
         FUN_004f4b30();
     }
-    if ((DAT_0066dc37 != 0) || ((DAT_0066e508 & 8) != 0)) {
+    if ((session_type != 0) || ((DAT_0066e508 & 8) != 0)) {
         FUN_004875c0();
     }
     DAT_00715410 = 0;

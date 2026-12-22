@@ -4,7 +4,7 @@
 extern int DAT_0069c994;
 extern int DAT_006be738;
 extern int DAT_006dc704;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_00717e88;
 extern char DAT_00717e8c;
 extern char DAT_00717e90;
@@ -25,7 +25,7 @@ void FUN_00477ea0(void)
 
     local_8 = 0x69;
     DAT_006dc704 = DAT_006be738;
-    DAT_0069c994 = (int)DAT_006dc7e0;
+    DAT_0069c994 = (int)player_team;
     FUN_0044e0e0(FUN_00477fe0, FUN_00478620, FUN_0040bd00);
     FUN_0044e240(0, &DAT_00717e88, 0x23a, 0x199, 2, 0x400d, 0, 0xb, 0);
     FUN_0044e240(0x3c, &DAT_00717e8c, 0x11b, 0x1ab, 1, 0, 0, 0x57, 0x8000);

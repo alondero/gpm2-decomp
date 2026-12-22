@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x0042cbf0.
 
 extern int DAT_006f7378;
-int FUN_00403340();
+int load_file();
 
 void FUN_0042cbf0()
 {
-    FUN_00403340("mbex.edy", DAT_006f7378, 0x3de0);
+    load_file("mbex.edy", DAT_006f7378, 0x3de0);
 }

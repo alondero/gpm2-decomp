@@ -4,12 +4,12 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_00638cf0;
 extern unsigned char DAT_00638d00;
 extern unsigned short DAT_0066e508;
 int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 unsigned int FUN_0051ef20(int param_1);
 
 unsigned int FUN_004940e0(unsigned int param_1)
@@ -24,7 +24,7 @@ unsigned int FUN_004940e0(unsigned int param_1)
             if (cars[param_1].team != DAT_00638cf0) {
                 local_c = 0;
                 local_8 = cars[param_1].heading + 0x50;
-                if ((DAT_0057b2ee != 0) &&
+                if ((network_mode != 0) &&
                     (teams[cars[param_1].team].control == 1)) {
                     local_c = 4;
                 }
@@ -34,11 +34,11 @@ unsigned int FUN_004940e0(unsigned int param_1)
             }
         }
         if ((cars[param_1].track_position & 3) != 0) {
-            FUN_004091c0(local_8, (int)cars[param_1].x,
+            draw_picture(local_8, (int)cars[param_1].x,
                 (int)cars[param_1].y, 8, 8, &DAT_00638d00);
         }
         else {
-            FUN_004091c0(local_8, (int)cars[param_1].x,
+            draw_picture(local_8, (int)cars[param_1].x,
                 (int)cars[param_1].y, 8, 8, &DAT_00638d00 + 0x36b0);
         }
         if ((DAT_0066e508 & 0x10) != 0) {

@@ -15,13 +15,13 @@ extern unsigned int DAT_00695f14;
 extern unsigned int DAT_00695f18;
 extern unsigned int DAT_006973c0;
 extern unsigned int DAT_006b741c;
-extern unsigned int DAT_006be744;
+extern unsigned int panel_y;
 extern unsigned int DAT_006dc704;
-extern unsigned int DAT_006e8eec;
-extern unsigned char DAT_006e8ef0;
+extern unsigned int panel_x;
+extern unsigned char ui_mode;
 extern unsigned int DAT_00717608;
-extern unsigned int DAT_0071760c;
-extern unsigned int DAT_00717610;
+extern unsigned int control_count;
+extern unsigned int active_control;
 extern unsigned int _DAT_00692f70;
 extern unsigned int _DAT_00692f74;
 extern unsigned int _DAT_00692f78;
@@ -37,16 +37,16 @@ void FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param
     DAT_00717608 = 1;
     FUN_00451550();
     DAT_00690a04 = 0;
-    DAT_0071760c = 1;
+    control_count = 1;
     DAT_00690a00 = 0;
     DAT_006973c0 = 0;
-    DAT_00717610 = 9999;
+    active_control = 9999;
     DAT_00695f00 = param_1;
     DAT_00695f04 = param_2;
     DAT_00695f08 = param_3;
     DAT_006909fc = FUN_00407550;
-    DAT_006e8eec = 0;
-    DAT_006be744 = 0;
+    panel_x = 0;
+    panel_y = 0;
     DAT_00695f14 = 0;
     DAT_00695f10 = 0;
     DAT_00695f18 = 0;
@@ -63,5 +63,5 @@ void FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param
         FUN_00407920();
     }
     DAT_006b741c = 0;
-    DAT_006e8ef0 = 0xb;
+    ui_mode = 0xb;
 }

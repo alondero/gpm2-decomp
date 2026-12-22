@@ -12,22 +12,22 @@ extern unsigned char DAT_005b0b10;
 extern int DAT_0069c994;
 extern unsigned char DAT_0069eb33;
 extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_006dace0;
-extern int DAT_006f7344;
-extern int DAT_006f7348;
-extern short DAT_00716120;
-extern int DAT_00717610;
+extern unsigned char text_buffer;
+extern int graphics_buffer;
+extern int app_instance;
+extern short current_year;
+extern int active_control;
 extern unsigned char DAT_0071b180;
 extern unsigned char DAT_0071b184;
 extern unsigned char DAT_0071b188;
 unsigned char * FUN_00408860(int param_1);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_0040d810();
 int FUN_00412760(void);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044eb90(int param_1, unsigned int param_2);
 int FUN_0044fce0(void);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 int sprintf();
 
 void FUN_004ec540(void)
@@ -51,9 +51,9 @@ void FUN_004ec540(void)
         if ((*(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) < 0xd) &&
             ((&DAT_0069eb3b)[(unsigned int)*(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78] !=
             2)) {
-            FUN_004091c0((&DAT_0069eb33)
+            draw_picture((&DAT_0069eb33)
                 [(unsigned int)*(unsigned char *)(*(int *)(&DAT_005b0b10 + gg * 4) + 1) * 0xe78], 100,
-                jj, 0x80, 0x1e, DAT_006f7344);
+                jj, 0x80, 0x1e, graphics_buffer);
         }
         jj = jj + 3;
         FUN_0040d810(FUN_00408860((int)**(signed char **)(&DAT_005b0b10 + gg * 4)), 0xf2, jj + 2, 10, 0, 0);
@@ -80,23 +80,23 @@ LAB_004ec7bd:
             DAT_005b0ae0 = 0;
         }
     }
-    FUN_0049d850(0x32, 0x28, 0x244, 0x1e);
-    FUN_0049d850(0x32, 0x168, 0x244, 0x1a);
-    if ((FUN_0044fce0() == 1) && (DAT_00717610 == 1)) {
+    restore_area(0x32, 0x28, 0x244, 0x1e);
+    restore_area(0x32, 0x168, 0x244, 0x1a);
+    if ((FUN_0044fce0() == 1) && (active_control == 1)) {
         FUN_0044eb90(1, 0x40);
     }
     else {
         FUN_0044eb90(1, 0);
     }
-    LoadStringA(DAT_006f7348, 0x22fc, &DAT_006dace0, 0xff);
-    tt = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x22fc, &text_buffer, 0xff);
+    tt = (int)&text_buffer;
     FUN_0040d810(tt, 0x16, 0x1b, 10, 0, 0);
-    LoadStringA(DAT_006f7348, 0x22fc, &DAT_006dace0, 0xff);
-    dd = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x22fc, &text_buffer, 0xff);
+    dd = (int)&text_buffer;
     ww = FUN_0040d810(dd, 0x13, 0x18, 0xdc, 0, 0);
-    sprintf(mm, &DAT_0071b188, (int)DAT_00716120);
+    sprintf(mm, &DAT_0071b188, (int)current_year);
     FUN_0040d810(mm, ww + 9, 0x1b, 10, 0, 0);
     FUN_0040d810(mm, ww + 6, 0x18, 0xe0, 0, 0);
-    FUN_0044d6a0(0x13, 0x14, 0x24e, 0x1e);
-    FUN_0044d6a0(0x32, 0x3c, 0x24e, 300);
+    show_area(0x13, 0x14, 0x24e, 0x1e);
+    show_area(0x32, 0x3c, 0x24e, 300);
 }

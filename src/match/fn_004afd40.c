@@ -2,27 +2,27 @@
 // Oracle function at virtual address 0x004afd40.
 
 extern char DAT_0054ccb0[];
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_players;
+extern int network_mode;
 extern char DAT_0069d240[];
-extern char DAT_0069dc50[];
+extern char mechanic_names[];
 extern char DAT_0069def0[];
-extern char DAT_0069e0f0[];
-extern char DAT_0069e890[];
+extern char team_names[];
+extern char engine_names[];
 extern char DAT_0069eb30[];
 extern char DAT_006ac4e0[];
-extern char DAT_006aceb0[];
+extern char engineer_names[];
 extern char DAT_006ad150[];
 extern char DAT_006adb20[];
-extern char DAT_006b10e0[];
-extern char DAT_006b1620[];
-extern char DAT_006b30e0[];
+extern char designer_names[];
+extern char driver_names[];
+extern char commercial_manager_names[];
 extern char DAT_006b37d0[];
 extern char DAT_006b3d30[];
 extern char DAT_006b60d0[];
 extern char DAT_00716250[];
 extern char DAT_007191d8[];
-extern char DAT_0071d168[];
+extern char manager_names[];
 extern int FUN_004adac0();
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 
@@ -42,14 +42,14 @@ int FUN_004afd40(int param_1)
     _lwrite(param_1, (int)&_f.local_4, 2);
     _f.local_4 = 3;
     _lwrite(param_1, (int)&_f.local_4, 2);
-    if (DAT_0057b2ee != 0) {
-        _f.local_4 = DAT_0057b2ee;
+    if (network_mode != 0) {
+        _f.local_4 = network_mode;
     }
     else {
         _f.local_4 = 0;
     }
     _lwrite(param_1, (int)&_f.local_4, 2);
-    _f.local_4 = DAT_0057b2ea;
+    _f.local_4 = network_players;
     _lwrite(param_1, (int)&_f.local_4, 2);
     for (_f.local_4 = 0; _f.local_4 < 4; _f.local_4++) {
         _lwrite(param_1, (int)(DAT_0054ccb0 + _f.local_4 * 0x46), 0x14);
@@ -66,31 +66,31 @@ int FUN_004afd40(int param_1)
     if (_lwrite(param_1, (int)DAT_006b37d0, 0x2c) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0069e0f0, 0x118) == -1) {
+    if (_lwrite(param_1, (int)team_names, 0x118) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006b1620, 0x67b) == -1) {
+    if (_lwrite(param_1, (int)driver_names, 0x67b) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006b10e0, 0x294) == -1) {
+    if (_lwrite(param_1, (int)designer_names, 0x294) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006aceb0, 0x294) == -1) {
+    if (_lwrite(param_1, (int)engineer_names, 0x294) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0069dc50, 0x294) == -1) {
+    if (_lwrite(param_1, (int)mechanic_names, 0x294) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006b30e0, 0x294) == -1) {
+    if (_lwrite(param_1, (int)commercial_manager_names, 0x294) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0069e890, 0x140) == -1) {
+    if (_lwrite(param_1, (int)engine_names, 0x140) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_006b60d0, 0x140) == -1) {
         return 0;
     }
-    FUN_004adac0(param_1, (int)DAT_0071d168, 0x10);
+    FUN_004adac0(param_1, (int)manager_names, 0x10);
     if (_lwrite(param_1, (int)DAT_006b3d30, 0x980) == -1) {
         return 0;
     }

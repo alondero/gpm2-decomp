@@ -14,22 +14,22 @@ extern char DAT_00661110[];
 extern char DAT_00662c80[];
 extern char DAT_0066d110[];
 extern char DAT_0066d3c0[];
-extern char DAT_0066dc37[];
+extern char session_type[];
 extern char DAT_0066dc40[];
 extern char DAT_0066e540[];
 extern char DAT_0067d9d0[];
 extern char DAT_0069cbb0[];
 extern char DAT_0069ced0[];
-extern char DAT_0069eb24[];
+extern char race_index[];
 extern char DAT_006ac440[];
-extern char DAT_006adb1e[];
+extern char season_number[];
 extern char DAT_006b2cd0[];
 extern char DAT_006b2e30[];
 extern char DAT_006b4780[];
 extern char DAT_006b65f0[];
 extern char DAT_006be750[];
 extern char DAT_006bec10[];
-extern char DAT_006dc7e0[];
+extern char player_team[];
 extern char DAT_006dfa30[];
 extern char DAT_006e8b10[];
 extern char DAT_00716118[];
@@ -59,7 +59,7 @@ int FUN_004b00d0(int param_1)
     if (_lwrite(param_1, (int)DAT_0069ced0, 0x60) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006dc7e0, 2) == -1) {
+    if (_lwrite(param_1, (int)player_team, 2) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_005b0af0, 0x14) == -1) {
@@ -92,10 +92,10 @@ int FUN_004b00d0(int param_1)
     if (_lwrite(param_1, (int)DAT_0066d110, 0x94) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0069eb24, 2) == -1) {
+    if (_lwrite(param_1, (int)race_index, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006adb1e, 1) == -1) {
+    if (_lwrite(param_1, (int)season_number, 1) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_005c80e0, 0x1a) == -1) {
@@ -149,7 +149,7 @@ int FUN_004b00d0(int param_1)
     if (_lwrite(param_1, (int)DAT_00661110, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066dc37, 1) == -1) {
+    if (_lwrite(param_1, (int)session_type, 1) == -1) {
         return 0;
     }
 }

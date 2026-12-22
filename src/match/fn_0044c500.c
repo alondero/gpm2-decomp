@@ -6,11 +6,11 @@
 #include <windows.h>
 #undef sprintf
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_mode;
 extern unsigned int DAT_0069c994;
 extern unsigned char DAT_006dd3f0;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control;
 extern unsigned char DAT_00717490;
 extern char s__s_SaveGame_GPS_00717494[];
 int FUN_00406770(unsigned char param_1);
@@ -33,7 +33,7 @@ void FUN_0044c500(void)
         char text[100];
     } f;
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         FUN_00507c60();
         f.command = 2;
@@ -46,14 +46,14 @@ void FUN_0044c500(void)
         FUN_0043b8a0();
         break;
     case 2:
-        if (((FUN_004ac150(8, &DAT_00717490) == 0) && (DAT_0057b2ee != 0)) && (DAT_0057b2e6 == 0)) {
+        if (((FUN_004ac150(8, &DAT_00717490) == 0) && (network_mode != 0)) && (network_player == 0)) {
             sprintf(f.text, s__s_SaveGame_GPS_00717494, &DAT_006dd3f0);
             FUN_004ac150(1, f.text);
             FUN_005068a0(0xfe, f.text, 0x20);
         }
         break;
     default:
-        DAT_0069c994 = DAT_00715090 - 3;
+        DAT_0069c994 = panel_control - 3;
         FUN_00406770(0);
         break;
     }

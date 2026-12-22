@@ -6,14 +6,14 @@
 #include "team.h"
 
 extern short DAT_00645d02;
-extern short DAT_0069eb24;
-extern unsigned char DAT_006adb1e;
-extern char DAT_006dace0;
+extern short race_index;
+extern unsigned char season_number;
+extern char text_buffer;
 extern int DAT_006dc704;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_006e8ed0;
-extern int DAT_006f7348;
-extern int DAT_0071760c;
+extern int app_instance;
+extern int control_count;
 extern char DAT_00717780;
 extern char DAT_00717784;
 extern char DAT_00717788;
@@ -66,19 +66,19 @@ void FUN_00453db0(void)
     }
     else {
         FUN_0044e240(0, &DAT_00717788, 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
-        LoadStringA(DAT_006f7348, 0x19e7, &DAT_006dace0, 0xff);
-        hCursor = &DAT_006dace0;
+        LoadStringA(app_instance, 0x19e7, &text_buffer, 0xff);
+        hCursor = &text_buffer;
         FUN_0044e240(0, hCursor, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
-        FUN_00450010(DAT_0071760c - 1);
+        FUN_00450010(control_count - 1);
     }
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
-        FUN_00450010(DAT_0071760c - 1);
-        FUN_00450010(DAT_0071760c - 2);
+        FUN_00450010(control_count - 1);
+        FUN_00450010(control_count - 2);
     }
     FUN_0044e240(0, &DAT_0071778c, 0x23a, 0x199, 4, 0x400d, 0, 0xfffffff9, 0);
     FUN_0044e240(0, &DAT_00717790, 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 6)) {
-        FUN_00450010(DAT_0071760c - 1);
+        FUN_00450010(control_count - 1);
     }
     FUN_0044e240(0, &DAT_00717794, 0x1d4, 0x14e, 4, 0x39, 0, 1, 0);
     FUN_0044e240(0, &DAT_00717798, 0x1b7, 0x58, 4, 0x34, 0, 3, 0);
@@ -89,28 +89,28 @@ void FUN_00453db0(void)
     FUN_0044e240(0, &DAT_007177ac, 0x180, 0x14e, 4, 0x38, 0, 0xd, 0);
     FUN_0044e240(0, &DAT_007177b0, 0x163, 0x58, 4, 0x33, 0, 0xf, 0);
     FUN_0044e240(0, &DAT_007177b4, 0x20b, 0x58, 4, 0x35, 0, 0x11, 0);
-    if ((teams[DAT_006dc7e0].difficulty != 0) && (DAT_00645d02 != 6)) {
+    if ((teams[player_team].difficulty != 0) && (DAT_00645d02 != 6)) {
         FUN_0044fe20(1, 0);
     }
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
         FUN_0044e240(0, &DAT_007177b8, 0x23a, 0x135, 4, 0x30, 0, 0x13, 0);
         if (DAT_00645d02 == 7) {
-            FUN_00450010(DAT_0071760c - 1);
+            FUN_00450010(control_count - 1);
         }
         FUN_0044e240(0, &DAT_007177bc, 0x43, 0x3a, 1, 0, 0, 0x57, 0x8000);
         FUN_0044e240(0, &DAT_007177c0, 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff5, 0);
     }
     else {
         FUN_0044e240(0, &DAT_007177c4, 0x23a, 0x103, 4, 0x30, 0, 0x13, 0);
-        if ((((DAT_00645d02 == 0) && (teams[DAT_006dc7e0].tests_today == 0)) &&
-            (DAT_0069eb24 == 0)) && (DAT_006adb1e == 0)) {
-            FUN_00450010(DAT_0071760c - 1);
+        if ((((DAT_00645d02 == 0) && (teams[player_team].tests_today == 0)) &&
+            (race_index == 0)) && (season_number == 0)) {
+            FUN_00450010(control_count - 1);
         }
         FUN_0044e240(0, &DAT_007177c8, 0x43, 0x3a, 1, 0, 0, 0x57, 0x8000);
         FUN_0044e240(0, &DAT_007177cc, 0x23a, 0x135, 4, 0x6c, 0, 0xfffffff5, 0);
     }
     if (DAT_00645d02 == 6) {
-        FUN_00450010(DAT_0071760c - 1);
+        FUN_00450010(control_count - 1);
     }
     if (DAT_00645d02 == 0) {
         FUN_004508b0();

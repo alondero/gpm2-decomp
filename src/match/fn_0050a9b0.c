@@ -3,7 +3,7 @@
 
 extern int DAT_0054e6b8;
 extern int DAT_0054e140[];
-extern int DAT_0057b2ea[];
+extern int network_players[];
 void FUN_0050aac0();
 
 int FUN_0050a9b0(int param_1)
@@ -29,7 +29,7 @@ int FUN_0050a9b0(int param_1)
             }
         }
         f.unused = 0;
-        for (f.ii = 0; f.ii < (DAT_0057b2ea[0] + 0); f.ii++) {
+        for (f.ii = 0; f.ii < (network_players[0] + 0); f.ii++) {
             if (f.queue[f.ii + 3] == 1) {
                 return 0;
             }

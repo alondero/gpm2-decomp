@@ -3,7 +3,7 @@
 
 extern unsigned int DAT_005caf60;
 extern unsigned int DAT_0061b258;
-extern short DAT_0069eb24;
+extern short race_index;
 extern char s_play_main_tune_music_007194a8[];
 int FUN_004b3530(int param_1);
 int FUN_004b81e0(void);
@@ -12,7 +12,7 @@ int rand();
 void FUN_004b3bb0(void)
 {
     DAT_0061b258 = (unsigned int)((rand() * 0x14) / 0x7fff == 0);
-    switch(DAT_0069eb24 & 7) {
+    switch(race_index & 7) {
     case 0:
         if (DAT_005caf60 != 9) {
             FUN_004b3530(9, 0);

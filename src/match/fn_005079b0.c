@@ -9,8 +9,8 @@
 #undef strlen
 
 extern unsigned int DAT_0055dbec;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int app_instance;
 extern unsigned int DAT_0071b9a8;
 extern unsigned int _DAT_0055dbe4;
 extern unsigned int _DAT_0055dbe8;
@@ -48,8 +48,8 @@ void __fastcall FUN_005079b0(int param_1)
                 FillRect(f.local_e0, &f.local_14, GetStockObject(2));
             }
         }
-        LoadStringA(DAT_006f7348, 0x3e83, &DAT_006dace0, 0xff);
-        f.string_ptr = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x3e83, &text_buffer, 0xff);
+        f.string_ptr = (int)&text_buffer;
         sprintf(f.local_dc, f.string_ptr, *(unsigned int *)(param_1 + 0xc), *(unsigned int *)(param_1 + 0x10));
         TextOutA(f.local_e0, f.local_14.left, (f.local_14.top - f.local_118.tmHeight) - 0x14, f.local_dc, strlen(f.local_dc));
     }

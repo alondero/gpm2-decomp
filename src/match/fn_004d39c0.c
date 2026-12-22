@@ -2,8 +2,8 @@
 // Oracle function at virtual address 0x004d39c0.
 
 extern unsigned int DAT_0069c998;
-int FUN_00405530(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
 void FUN_004d39c0(void)
 {
@@ -17,6 +17,6 @@ void FUN_004d39c0(void)
         local_8 = 0xf;
         DAT_0069c998 = 1;
     }
-    FUN_00405530(0x222, 0x136, 0x227, 0x136, local_8);
-    FUN_0044d6a0(0x222, 0x136, 5, 1);
+    draw_line(0x222, 0x136, 0x227, 0x136, local_8);
+    show_area(0x222, 0x136, 5, 1);
 }

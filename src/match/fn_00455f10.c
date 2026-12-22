@@ -3,22 +3,21 @@
 
 #include "chassis.h"
 
+extern int unused_0;
 extern int DAT_0053e17c;
 extern int DAT_0053e180;
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_00690a00;
 extern int DAT_006973c0;
 extern int DAT_0069c99c;
-extern char DAT_006b479c[];
-extern char DAT_006b47aa[];
-extern int DAT_006be730;
-extern short DAT_006dc7e0;
-extern char DAT_006e8ef0;
-extern int DAT_0071508c;
+extern int mouse_x;
+extern short player_team;
+extern char ui_mode;
+extern int panel_flags;
 extern int DAT_00715094;
 extern int DAT_0069c998;
 extern int DAT_0069c994;
-extern int DAT_00717610;
+extern int active_control;
 extern int FUN_004555a0();
 extern int FUN_00455db0();
 extern int FUN_0046edc0();
@@ -35,10 +34,10 @@ void FUN_00455f10(void)
     int local_4_l;
 
     local_c_g = 0x3e7;
-    local_4_l = DAT_006be730 - 0x66;
+    local_4_l = mouse_x - 0x66;
     local_14_b = 0;
     local_10_f = 0;
-    if (DAT_006e8ef0 == 0xa ? DAT_0071508c & 1 : DAT_00690a00 & 1) {
+    if (ui_mode == 0xa ? panel_flags & 1 : DAT_00690a00 & 1) {
         for (; chassis[DAT_0069c994][DAT_0069c998].gears - 1 > local_10_f; local_10_f++) {
             local_8 = abs(local_4_l - chassis[DAT_0069c994][DAT_0069c998].gear_ratio[local_10_f]);
             if (local_8 < local_c_g) {
@@ -49,15 +48,15 @@ void FUN_00455f10(void)
         DAT_0053e17c = DAT_0069c99c;
         DAT_0053e180 = chassis[DAT_0069c994][DAT_0069c998].gear_ratio[DAT_0069c99c];
         goto LAB_00456044;
-        DAT_00717610 = 0x270f;
+        active_control = 0x270f;
     }
 LAB_00456044:
     ;
-    if ((DAT_006e8ef0 == 0xa ? DAT_00715094 == 4 : DAT_006973c0 == 4) && chassis[DAT_0069c994][DAT_0069c998].gear_ratio[DAT_0053e17c] != DAT_0053e180) {
-        FUN_004c17b0(DAT_006dc7e0, 1);
+    if ((ui_mode == 0xa ? DAT_00715094 == 4 : DAT_006973c0 == 4) && chassis[DAT_0069c994][DAT_0069c998].gear_ratio[DAT_0053e17c] != DAT_0053e180) {
+        FUN_004c17b0(player_team, 1);
         FUN_004555a0(0x56, 0x3a, 1);
         FUN_0046edc0(DAT_0069c994, DAT_0069c998, 1);
-        if (DAT_0057b2ee != 0) {
+        if (network_mode != 0) {
             FUN_0046f160(DAT_0069c994, DAT_0069c998);
         }
     }

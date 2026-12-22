@@ -6,10 +6,10 @@
 extern char DAT_005beb90[];
 extern char DAT_005beb92[];
 extern char DAT_005c80e0[];
-extern char DAT_006dace0[];
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int FUN_0044d760();
 extern int FUN_004de6b0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -47,11 +47,11 @@ LAB_004de3c6:
     *(short *)(DAT_005beb90 + param_1 * 0xb7c + *(short *)(DAT_005c80e0 + param_1 * 2) * 0x2a) = param_3;
     (*(short *)(DAT_005c80e0 + param_1 * 2))++;
     if (*(short *)(DAT_005c80e0 + param_1 * 2) == 0x46) {
-        LoadStringA(DAT_006f7348, 0x101e, (int)DAT_006e8a00, 0xff);
-        _f.local_14 = (int)DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x101d, (int)DAT_006dace0, 0xff);
-        _f.local_18 = (int)DAT_006dace0;
-        if (FUN_0044d760(DAT_006e932c, _f.local_18, _f.local_14, 0x34) == 6) {
+        LoadStringA(app_instance, 0x101e, (int)title_buffer, 0xff);
+        _f.local_14 = (int)title_buffer;
+        LoadStringA(app_instance, 0x101d, (int)text_buffer, 0xff);
+        _f.local_18 = (int)text_buffer;
+        if (FUN_0044d760(main_window, _f.local_18, _f.local_14, 0x34) == 6) {
             _f.local_10 = 0;
             goto LAB_004de4bb;
         LAB_004de48f:

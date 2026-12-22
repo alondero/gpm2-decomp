@@ -4,8 +4,8 @@
 #include "staff.h"
 #include "team.h"
 
-extern unsigned char DAT_006ac4fc;
-extern unsigned char DAT_006ad16c;
+extern int unused_0;
+extern int unused_1;
 extern unsigned char DAT_006b6604;
 extern unsigned char DAT_007168d8;
 int FUN_004416b0(int param_1);

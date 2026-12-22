@@ -62,7 +62,7 @@ int FUN_0040b0a0(void);
 undefined4 FUN_0044ca00();
 int FUN_004ac150(int param_1,char *param_2);
 int FUN_005068a0(undefined4 param_1,LPCSTR param_2,undefined1 param_3);
-undefined4 FUN_00506c40(int param_1,int param_2,int param_3,uint param_4);
+undefined4 send_packet(int param_1,int param_2,int param_3,uint param_4);
 int FUN_00507c60(void);
 int FUN_00509b10(void);
 int sprintf();
@@ -89,7 +89,7 @@ void FUN_0044c8e0(void)
     DAT_00589fd8 = 0;
     _DAT_00589fd4 = 1;
     FUN_00509b10(s_sending_SM_MSG_LOADED_GAME_START_007174bc);
-    FUN_00506c40(0x82,0,0xfc,0,&local_d4,1);
+    send_packet(0x82,0,0xfc,0,&local_d4,1);
     FUN_00509b10(s_sending_FILE_007174e0);
     if (local_d4 == 1) {
       FUN_0040b0a0();

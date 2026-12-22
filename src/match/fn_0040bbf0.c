@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_006dc7e0;
+extern short player_team;
 int FUN_0040d760(void);
 
 void FUN_0040bbf0(void)
@@ -12,11 +12,11 @@ void FUN_0040bbf0(void)
 
     found = 0;
     do {
-        ++DAT_006dc7e0;
-        if ((int)(short)DAT_006dc7e0 == 0xd) {
-            DAT_006dc7e0 = 0;
+        ++player_team;
+        if ((int)(short)player_team == 0xd) {
+            player_team = 0;
         }
-        if ((unsigned int)teams[(int)(short)DAT_006dc7e0].control == 1) {
+        if ((unsigned int)teams[(int)(short)player_team].control == 1) {
             found = 1;
         }
     } while (found == 0);

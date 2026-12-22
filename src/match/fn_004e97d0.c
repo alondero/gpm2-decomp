@@ -9,16 +9,16 @@
 #undef strcpy
 #include "team.h"
 
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-extern short DAT_00716120;
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+extern short current_year;
 extern unsigned char DAT_0071b090;
 extern unsigned char DAT_0071b09c;
 extern char s___2d__0071b094[];
-int FUN_004039a0();
-int FUN_00407d40(int param_1, unsigned int param_2);
+int draw_text();
+int text_width(int param_1, unsigned int param_2);
 int FUN_0040bd30(char param_1);
 int FUN_0040d810(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
 int sprintf();
@@ -43,23 +43,23 @@ void FUN_004e97d0(void)
     frame.outer = 0;
     frame.rows = 0;
     FUN_0040bd30(0x24);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x1bbd, &DAT_006dace0, 0xff);
-    frame.vv = (int)&DAT_006dace0;
-    sprintf(frame.text, frame.vv, (int)DAT_00716120);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x1bbd, &text_buffer, 0xff);
+    frame.vv = (int)&text_buffer;
+    sprintf(frame.text, frame.vv, (int)current_year);
     FUN_0040d810(frame.text, 0x27, 0x37, 10, 0, 0);
     FUN_0040d810(frame.text, 0x25, 0x35, 0xe0, 0, 0);
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1bbe, &DAT_006dace0, 0xff);
-    frame.ff = (int)&DAT_006dace0;
-    FUN_004039a0(frame.ff, 0xa8, 0x78, 0);
-    LoadStringA(DAT_006f7348, 0x1b9a, &DAT_006dace0, 0xff);
-    frame.ss = (int)&DAT_006dace0;
-    FUN_004039a0(frame.ss, 0xcf, 0x78, 0);
-    LoadStringA(DAT_006f7348, 0x1197, &DAT_006dace0, 0xff);
-    frame.cc = (int)&DAT_006dace0;
-    FUN_004039a0(frame.cc, 0x1b8, 0x78, 0);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1bbe, &text_buffer, 0xff);
+    frame.ff = (int)&text_buffer;
+    draw_text(frame.ff, 0xa8, 0x78, 0);
+    LoadStringA(app_instance, 0x1b9a, &text_buffer, 0xff);
+    frame.ss = (int)&text_buffer;
+    draw_text(frame.ss, 0xcf, 0x78, 0);
+    LoadStringA(app_instance, 0x1197, &text_buffer, 0xff);
+    frame.cc = (int)&text_buffer;
+    draw_text(frame.cc, 0x1b8, 0x78, 0);
+    text_colour = 0xb;
     for (; (int)frame.outer < 0x10; frame.outer = frame.outer + 1) {
         frame.seen = 0;
         for (frame.inner = 0; frame.inner < 0xd; frame.inner = frame.inner + 1) {
@@ -76,16 +76,16 @@ void FUN_004e97d0(void)
                     sprintf(frame.text, s___2d__0071b094, frame.outer + 1);
                 }
                 if (teams[frame.inner].control == 1) {
-                    DAT_006dd4f8 = 0xdc;
+                    text_colour = 0xdc;
                 }
                 else {
-                    DAT_006dd4f8 = 0xb;
+                    text_colour = 0xb;
                 }
-                FUN_004039a0(frame.text, frame.x, frame.y, 0);
-                FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[frame.inner].name * 0x14, 0xcf, frame.y,
+                draw_text(frame.text, frame.x, frame.y, 0);
+                draw_text(&team_names + (unsigned int)teams[frame.inner].name * 0x14, 0xcf, frame.y,
                     0);
                 sprintf(frame.text, &DAT_0071b09c, (unsigned int)teams[frame.inner].points);
-                FUN_004039a0(frame.text, 0x1d1 - FUN_00407d40(frame.text, 0), frame.y, 0);
+                draw_text(frame.text, 0x1d1 - text_width(frame.text, 0), frame.y, 0);
                 frame.rows = frame.rows + 1;
             }
         }

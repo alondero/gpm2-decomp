@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern short DAT_00645d00;
+extern short focus_car;
 int FUN_004a1f20();
 
 int FUN_0050bbd0(int mode, int start)
@@ -14,19 +14,19 @@ int FUN_0050bbd0(int mode, int start)
     int ww;
 
     jj = 0;
-    ww = DAT_00645d00;
-    DAT_00645d00 = 0xffff;
+    ww = focus_car;
+    focus_car = 0xffff;
     for (; jj < 3; jj++) {
         pp = jj + start;
         if (pp > 2) {
             pp -= 3;
         }
         mm = FUN_004a1f20(pp, mode);
-        if (DAT_00645d00 != mm && cars[mm].status < 8) {
-            DAT_00645d00 = ww;
+        if (focus_car != mm && cars[mm].status < 8) {
+            focus_car = ww;
             return pp;
         }
     }
-    DAT_00645d00 = ww;
+    focus_car = ww;
     return start;
 }

@@ -5,7 +5,7 @@ extern int DAT_0058abc0;
 extern int DAT_0058abc4;
 extern int DAT_0058abd0;
 extern int DAT_0058abd4;
-extern int DAT_006e932c;
+extern int main_window;
 int FUN_004f7d80();
 
 void FUN_004f8990()
@@ -14,5 +14,5 @@ void FUN_004f8990()
     DAT_0058abc4 = 0;
     DAT_0058abd4 = 0;
     DAT_0058abd0 = 0;
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
 }

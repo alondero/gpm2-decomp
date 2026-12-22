@@ -13,7 +13,7 @@ extern int DAT_005b0214;
 extern int DAT_005b0218;
 extern int DAT_005b021c;
 extern int DAT_006be6fc;
-extern int DAT_006e932c;
+extern int main_window;
 extern int DAT_0071b33c;
 extern int FUN_004f50e0();
 extern int FUN_004f89e0();
@@ -123,7 +123,7 @@ int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5
         if ((param_4 & 0x80) != 0) {
             _f.local_14 &= -0x20001;
         }
-        *(int *)(DAT_0058abcc + param_1 * 0x555a) = CreateWindowExA(0, "ChildClass", param_5, _f.local_14, _f.local_8, _f.local_10, _f.local_4, _f.local_c, DAT_006e932c, 0, DAT_006be6fc, 0);
+        *(int *)(DAT_0058abcc + param_1 * 0x555a) = CreateWindowExA(0, "ChildClass", param_5, _f.local_14, _f.local_8, _f.local_10, _f.local_4, _f.local_c, main_window, 0, DAT_006be6fc, 0);
         *(int *)(DAT_0058abd0 + param_1 * 0x555a) = DAT_0071b33c;
         *(int *)(DAT_0058ab10 + param_1 * 4) = param_6;
     }

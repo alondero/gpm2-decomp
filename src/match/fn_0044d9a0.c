@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d9a0.
 
-extern int DAT_006e932c;
+extern int main_window;
 extern int DAT_00715000;
 extern int DAT_0071755c;
 extern int DAT_00717564;
@@ -35,7 +35,7 @@ int __stdcall FUN_0044d9a0(int param_1, int param_2, int param_3, int param_4)
         }
         return 1;
     case 0x18:
-        GetWindowRect(DAT_006e932c, (int)&_f.local_24);
+        GetWindowRect(main_window, (int)&_f.local_24);
         GetWindowRect(param_1, (int)&_f.local_14);
         _f.local_28 = _f.local_c - _f.local_14;
         _f.local_2c = _f.local_8 - _f.local_10;

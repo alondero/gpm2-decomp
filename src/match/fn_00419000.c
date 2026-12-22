@@ -6,22 +6,22 @@
 #include "driver.h"
 #include "team.h"
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_0069c994;
 extern char DAT_006b3d28;
 extern int DAT_006b7414;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
+extern char text_buffer;
+extern short player_team;
+extern char title_buffer;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
 int FUN_00406e20(unsigned char param_1);
 int FUN_00413200(void);
 int FUN_0042b430(void);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_0044ead0(unsigned int param_1);
-int FUN_00475390(unsigned int param_1, int param_2, int param_3);
+int book_payment(unsigned int param_1, int param_2, int param_3);
 
 void FUN_00419000(void)
 {
@@ -29,19 +29,19 @@ void FUN_00419000(void)
     int mm;
     int jj;
     int ww;
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0: {
             if (drivers[DAT_0069c994].seat == 2) {
-                LoadStringA(DAT_006f7348, 0x12e, &DAT_006e8a00, 0xff);
-                pp = (int)&DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x2768, &DAT_006dace0, 0xff);
-                mm = (int)&DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, mm, pp, 0);
+                LoadStringA(app_instance, 0x12e, &title_buffer, 0xff);
+                pp = (int)&title_buffer;
+                LoadStringA(app_instance, 0x2768, &text_buffer, 0xff);
+                mm = (int)&text_buffer;
+                FUN_0044d760(main_window, mm, pp, 0);
             }
-            if (DAT_006b7414 < (unsigned int)teams[DAT_006dc7e0].cash) {
+            if (DAT_006b7414 < (unsigned int)teams[player_team].cash) {
                 FUN_00406e20(4);
-                FUN_00475390((int)DAT_006dc7e0, 0xe, DAT_006b7414);
-                teams[DAT_006dc7e0].field_772++;
+                book_payment((int)player_team, 0xe, DAT_006b7414);
+                teams[player_team].field_772++;
 
                 drivers[DAT_0069c994].team = 0xe;
                 drivers[DAT_0069c994].field_6a = 0;
@@ -52,17 +52,17 @@ void FUN_00419000(void)
             }
             else {
                 FUN_00406e20(0);
-                LoadStringA(DAT_006f7348, 0x2264, &DAT_006e8a00, 0xff);
-                jj = (int)&DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x2419, &DAT_006dace0, 0xff);
-                ww = (int)&DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, ww, jj, 0);
+                LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
+                jj = (int)&title_buffer;
+                LoadStringA(app_instance, 0x2419, &text_buffer, 0xff);
+                ww = (int)&text_buffer;
+                FUN_0044d760(main_window, ww, jj, 0);
             }
         }
         break;
     case 1:
         FUN_00406e20(0);
-        if (DAT_0057b2ee != 0) {
+        if (network_mode != 0) {
             FUN_0044ead0(0);
         }
         break;

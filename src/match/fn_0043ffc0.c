@@ -5,7 +5,7 @@
 
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_0069c9a0;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control;
 extern unsigned int _DAT_0069c9a0;
 int FUN_00406e20(unsigned char param_1);
 int FUN_0043e580(void);
@@ -15,7 +15,7 @@ void FUN_0043ffc0(void)
 {
     unsigned int old;
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         drivers[DAT_0069c998].country = DAT_0069c9a0;
     case 1:
@@ -24,7 +24,7 @@ void FUN_0043ffc0(void)
         break;
     default:
         old = _DAT_0069c9a0;
-        _DAT_0069c9a0 = DAT_00715090 - 2;
+        _DAT_0069c9a0 = panel_control - 2;
         FUN_0043fe60(old, 1);
         FUN_0043fe60(_DAT_0069c9a0, 1);
         break;

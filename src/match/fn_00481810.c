@@ -3,16 +3,16 @@
 
 #include "control.h"
 
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern unsigned char DAT_0064604e;
-extern unsigned char DAT_0066dc37;
-extern unsigned int DAT_006e932c;
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+extern unsigned char session_type;
+extern unsigned int main_window;
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044ff50(int param_1);
 int FUN_00450010(int param_1);
 int FUN_00450270(int param_1, int param_2);
 int FUN_004823f0(unsigned int param_1, int param_2);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 int FUN_004f7d80(int param_1, unsigned int param_2);
 
 void FUN_00481810(int param_1)
@@ -202,11 +202,11 @@ void FUN_00481810(int param_1)
     local_2dc[0x96] = 2;
     local_2dc[0x97] = FUN_0044ff50(0x46) + 1;
     if (param_1 != 0) {
-        FUN_0049d850(page_controls[local_2dc[0x97]].left,
+        restore_area(page_controls[local_2dc[0x97]].left,
             page_controls[local_2dc[0x97]].top, 0x96, 0x1c);
     }
-    if (DAT_0057b2ee != 0) {
-        if (DAT_0066dc37 == 5) {
+    if (network_mode != 0) {
+        if (session_type == 5) {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
                 if (((int (*)[5])&local_2dc[0x3d])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
                     page_controls[local_2dc[0x97]].type = 4;
@@ -245,13 +245,13 @@ void FUN_00481810(int param_1)
                 }
             }
         }
-        if (DAT_0066dc37 != 5) {
+        if (session_type != 5) {
             local_2dc[0x97] = FUN_0044ff50(0x46);
             FUN_00450010(local_2dc[0x97]);
         }
     }
     else {
-        if (DAT_0066dc37 == 5) {
+        if (session_type == 5) {
             for (local_2dc[0xf] = 0; local_2dc[0xf] < 5; local_2dc[0xf] = local_2dc[0xf] + 1, local_2dc[0x97] = local_2dc[0x97] + 1) {
                 if (((int (*)[5])&local_2dc[0x1f])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
                     page_controls[local_2dc[0x97]].type = 4;
@@ -294,8 +294,8 @@ void FUN_00481810(int param_1)
     if (param_1 != 0) {
         FUN_004823f0(0, param_1);
         local_2dc[0x97] = FUN_0044ff50(0x46) + 1;
-        FUN_0044d6a0(page_controls[local_2dc[0x97]].left,
+        show_area(page_controls[local_2dc[0x97]].left,
             page_controls[local_2dc[0x97]].top, 0x96, 0x1c);
     }
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
 }

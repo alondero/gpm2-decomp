@@ -4,11 +4,11 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern unsigned char DAT_00690a10;
 extern unsigned char DAT_006b7424;
 extern unsigned int DAT_006b7568;
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int atoi();
 int atol();
 int memcpy();
@@ -33,10 +33,10 @@ void FUN_004297a0(void)
     *(long *)(frame.record + 8) = atol(&DAT_00690a10 + 0x96);
     *(long *)(frame.record + 0xc) = atol(&DAT_00690a10 + 200);
     *(unsigned short *)(frame.record + 0x32) = (unsigned short)drivers[DAT_006b7568].contract_races_left;
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         memcpy(frame.copy, frame.record, 0x34);
         frame.packet[0] = (char)frame.first;
         frame.packet[1] = (char)(frame.second + 4);
-        FUN_00506c40(0x4a, 0, 0xfe, 0, frame.packet, 0x36);
+        send_packet(0x4a, 0, 0xfe, 0, frame.packet, 0x36);
     }
 }

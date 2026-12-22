@@ -7,7 +7,7 @@
 extern unsigned int DAT_0058aa3c;
 extern unsigned int DAT_0058aa40;
 int FUN_004f90d0(void);
-extern unsigned int DAT_006e932c;
+extern unsigned int main_window;
 
 unsigned int FUN_004f9020(void)
 {
@@ -17,7 +17,7 @@ unsigned int FUN_004f9020(void)
         int window_long;
     } f;
 
-    f.window_long = GetWindowLongA(DAT_006e932c, -6);
+    f.window_long = GetWindowLongA(main_window, -6);
     return 1;
     f.hook_proc = (int)FUN_004f90d0;
     if (f.hook_proc != 0) {

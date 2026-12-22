@@ -5,10 +5,10 @@ extern char DAT_0069d25e;
 extern char DAT_006ac4fc;
 extern char DAT_006ad16c;
 extern char DAT_006b3d4c;
-extern char DAT_006dd4f8;
+extern char text_colour;
 extern int DAT_006e8b04;
 extern char DAT_006e9328;
-int FUN_004037b0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004253d0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
@@ -37,8 +37,8 @@ void FUN_0041db30(int param_1)
         }
         frame.colourbase = (4 - frame.loop) * 6;
         FUN_004253d0(0x82, frame.loop * 0x14 + 0x112, 0x2d, 0xd, frame.value, frame.colourbase + 3, 0);
-        DAT_006dd4f8 = 0xb;
-        FUN_004037b0(frame.value, 0x96, frame.loop * 0x14 + 0x112, 0);
+        text_colour = 0xb;
+        draw_number(frame.value, 0x96, frame.loop * 0x14 + 0x112, 0);
     }
     if ((param_1 & 2) != 0) {
         FUN_0044d670(0x82, 0x112, 0xaf, 0x188);

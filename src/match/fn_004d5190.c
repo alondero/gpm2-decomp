@@ -4,8 +4,8 @@
 #include "driver.h"
 
 extern unsigned char DAT_006b3940[];
-extern unsigned char DAT_006b1620[];
-int FUN_004087b0(int);
+extern unsigned char driver_names[];
+int driver_name(int);
 int atoi(char *);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
@@ -18,11 +18,11 @@ void FUN_004d5190(int dialog, int index)
         char text[100];
     } f;
     f.control = GetDlgItem(dialog, 0x3e8);
-    f.length = SendMessageA(f.control, 0xc4, 0, FUN_004087b0(index));
+    f.length = SendMessageA(f.control, 0xc4, 0, driver_name(index));
     if ((char)drivers[index].id < 0) {
         DAT_006b3940[f.length + (((int)(-(unsigned int)(char)drivers[index].id) - 1) * 20)] = 0;
     } else {
-        DAT_006b1620[f.length + (char)drivers[index].id * 21] = 0;
+        driver_names[f.length + (char)drivers[index].id * 21] = 0;
     }
 
     f.control = GetDlgItem(dialog, 0x3e9);

@@ -5,10 +5,10 @@
 #include <windows.h>
 typedef unsigned long SIZE_T;
 
-extern unsigned char DAT_006dace0;
+extern unsigned char text_buffer;
 extern unsigned int DAT_006e86a0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006f7348;
+extern unsigned char title_buffer;
+extern unsigned int app_instance;
 int FUN_004080c0(void);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
@@ -44,10 +44,10 @@ unsigned int FUN_00407f50(void)
                     f.counter = f.counter - 1;
                     GlobalFree((HGLOBAL)(&DAT_006e86a0)[f.counter]);
                 }
-                LoadStringA(DAT_006f7348, 0x12f8, &DAT_006e8a00, 0xff);
-                f.title = (int)&DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x12f7, &DAT_006dace0, 0xff);
-                f.caption = (int)&DAT_006dace0;
+                LoadStringA(app_instance, 0x12f8, &title_buffer, 0xff);
+                f.title = (int)&title_buffer;
+                LoadStringA(app_instance, 0x12f7, &text_buffer, 0xff);
+                f.caption = (int)&text_buffer;
                 FUN_0044d760(0, f.caption, f.title, 0);
                 return 0;
             }

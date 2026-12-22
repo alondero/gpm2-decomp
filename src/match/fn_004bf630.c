@@ -17,13 +17,13 @@ extern char DAT_0069def0;
 extern char DAT_0069def2;
 extern char DAT_0069defc;
 extern char DAT_0069defd;
-extern short DAT_0069eb24;
-extern unsigned char DAT_006adb1e;
+extern short race_index;
+extern unsigned char season_number;
 extern char DAT_006b60d0;
-extern char DAT_006dace0;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern int app_instance;
 extern char s_img63_pcx_007198c0[];
-char * FUN_00477ad0(char *param_1, char *param_2);
+char * trim_name(char *param_1, char *param_2);
 char FUN_004e77e0(int param_1, void *param_2);
 int memset();
 int rand();
@@ -59,10 +59,10 @@ void FUN_004bf630(void)
             *(short *)(&DAT_0069def2 + f.local_50 * 0x20) = *(short *)(&DAT_0069def2 + f.local_50 * 0x20) + 10
                 ;
             (&DAT_0069defc)[f.local_50 * 0x20] = 0;
-            if ((DAT_006adb1e != 9) || (DAT_0069eb24 != 0)) {
-                FUN_00477ad0(&DAT_006b60d0 + (char)(&DAT_0069def0)[f.local_50 * 0x20] * 0x14, f.local_4c);
-                LoadStringA(DAT_006f7348, 0x25f7, &DAT_006dace0, 0xff);
-                f.slot = &DAT_006dace0;
+            if ((season_number != 9) || (race_index != 0)) {
+                trim_name(&DAT_006b60d0 + (char)(&DAT_0069def0)[f.local_50 * 0x20] * 0x14, f.local_4c);
+                LoadStringA(app_instance, 0x25f7, &text_buffer, 0xff);
+                f.slot = &text_buffer;
                 sprintf(f.local_140, f.slot, f.local_4c);
                 FUN_004e77e0(&DAT_005b4300, f.local_140);
             }

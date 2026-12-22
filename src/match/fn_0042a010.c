@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_006e9328;
 extern int DAT_00715ca4;
 extern char s_Malcolm_Dugdale_00715f54[];
@@ -12,8 +12,8 @@ int strcpy();
 
 void FUN_0042a010(void)
 {
-    strcpy((char *)(((char *)&teams[DAT_006dc7e0]) + 0x3c6), s_Malcolm_Dugdale_00715f54);
-    teams[DAT_006dc7e0].contracts[0].ability = 0;
+    strcpy((char *)(((char *)&teams[player_team]) + 0x3c6), s_Malcolm_Dugdale_00715f54);
+    teams[player_team].contracts[0].ability = 0;
     DAT_006e9328 = 4;
     DAT_00715ca4 = 0;
     FUN_00424860();

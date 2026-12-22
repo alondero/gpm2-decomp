@@ -23,10 +23,10 @@ extern char DAT_006adae0;
 extern int DAT_006adae4;
 extern int DAT_006adae8;
 extern short DAT_006adb1c;
-extern char DAT_006b10e0;
-extern char DAT_006aceb0;
-extern char DAT_0069dc50;
-extern char DAT_006b30e0;
+extern char designer_names;
+extern char engineer_names;
+extern char mechanic_names;
+extern char commercial_manager_names;
 extern char DAT_006b3940;
 extern char DAT_006b46b0;
 extern int DAT_006b46b4;
@@ -34,7 +34,7 @@ extern int DAT_006b46b8;
 extern char DAT_006b46c0;
 extern int DAT_006b46c4;
 extern int DAT_006b46c8;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_006e9328;
 extern short _DAT_0069dc0e;
 extern short _DAT_006ace6e;
@@ -54,7 +54,7 @@ void FUN_0041fa00(void)
 
     switch(DAT_006e9328) {
     case 4:
-        iVar1 = FUN_00441650((int)DAT_006dc7e0);
+        iVar1 = FUN_00441650((int)player_team);
         _DAT_006b46be = (short)((rand() * 0x14) / 0x7fff + 0x14);
         DAT_006b46b0 = 0x20;
         DAT_006b46b4 = designers[iVar1].assistant_salary[4];
@@ -63,10 +63,10 @@ void FUN_0041fa00(void)
         DAT_006b46c0 = (unsigned char)((rand() << 2) / 0x7fff);
         DAT_006b46b8 = 1;
         FUN_004075d0();
-        strcpy(&DAT_006b10e0 + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
+        strcpy(&designer_names + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
         break;
     case 5:
-        iVar1 = FUN_004416b0((int)DAT_006dc7e0);
+        iVar1 = FUN_004416b0((int)player_team);
         _DAT_006ace6e = (short)((rand() * 0x14) / 0x7fff + 0x14);
         DAT_006ace60 = 0x20;
         DAT_006ace64 = engineers[iVar1].assistant_salary[4];
@@ -75,10 +75,10 @@ void FUN_0041fa00(void)
         DAT_006ace70 = (unsigned char)((rand() << 2) / 0x7fff);
         DAT_006ace68 = 1;
         FUN_004075d0();
-        strcpy(&DAT_006aceb0 + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
+        strcpy(&engineer_names + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
         break;
     case 6:
-        iVar1 = FUN_00441710((int)DAT_006dc7e0);
+        iVar1 = FUN_00441710((int)player_team);
         _DAT_006adade = (short)((rand() * 0x14) / 0x7fff + 0x14);
         DAT_006adad0 = 0x20;
         DAT_006adad4 = mechanics[iVar1].assistant_salary[4];
@@ -87,10 +87,10 @@ void FUN_0041fa00(void)
         DAT_006adae0 = (unsigned char)((rand() << 2) / 0x7fff);
         DAT_006adad8 = 1;
         FUN_004075d0();
-        strcpy(&DAT_0069dc50 + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
+        strcpy(&mechanic_names + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
         break;
     case 7:
-        iVar1 = FUN_00441770((int)DAT_006dc7e0);
+        iVar1 = FUN_00441770((int)player_team);
         _DAT_0069dc0e = (short)((rand() * 0x14) / 0x7fff + 0x14);
         DAT_0069dc00 = 0x20;
         DAT_0069dc04 = commercial_managers[iVar1].assistant_salary[4];
@@ -100,7 +100,7 @@ void FUN_0041fa00(void)
         DAT_0069dc10 = (unsigned char)((rand() << 2) / 0x7fff);
         DAT_0069dc08 = 1;
         FUN_004075d0();
-        strcpy(&DAT_006b30e0 + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
+        strcpy(&commercial_manager_names + 0x280, &DAT_006b3940 + DAT_006adb1c * 0x14);
         break;
     }
 }

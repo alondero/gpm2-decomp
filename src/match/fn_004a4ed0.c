@@ -3,8 +3,8 @@
 
 #include "team.h"
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_mode;
 extern unsigned char DAT_00718b24;
 int FUN_00407550(void);
 int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
@@ -13,7 +13,7 @@ int FUN_0044ead0(unsigned int param_1);
 int FUN_004a5000(void);
 int FUN_004a5140(void);
 int FUN_004a5360(void);
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 
 void FUN_004a4ed0(void)
 {
@@ -27,19 +27,19 @@ void FUN_004a4ed0(void)
             local_8 = local_8 + 1;
         }
     }
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
+    if ((network_mode != 0) && (network_player == 0)) {
         local_10 = 0xc;
         if (local_8 == 0) {
             local_10 = 0xb;
         }
-        FUN_00506c40(0x1d, 0, 0xfe, 0, &local_10, 4);
+        send_packet(0x1d, 0, 0xfe, 0, &local_10, 4);
     }
     if (local_8 == 0) {
         FUN_004a5360();
     }
     else {
         FUN_0044e0e0(FUN_004a5000, FUN_004a5140, FUN_00407550);
-        if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) {
+        if ((network_mode != 0) && (network_player != 0)) {
         }
         else {
             FUN_0044e240(0, &DAT_00718b24, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);

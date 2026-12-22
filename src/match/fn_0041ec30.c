@@ -10,24 +10,24 @@
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069dc50;
-extern char DAT_0069e0f0;
-extern char DAT_006aceb0;
-extern char DAT_006b10e0;
-extern char DAT_006b30e0;
-extern int DAT_006be744;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern int DAT_006e8eec;
+extern char mechanic_names;
+extern char team_names;
+extern char engineer_names;
+extern char designer_names;
+extern char commercial_manager_names;
+extern int panel_y;
+extern char text_buffer;
+extern short player_team;
+extern int panel_x;
 extern char DAT_006e9328;
-extern int DAT_006f7348;
-extern int DAT_006f734c;
+extern int app_instance;
+extern int panel_width;
 extern char DAT_00715dfc;
 extern unsigned char *PTR_s_Fair_0071cd30;
 extern unsigned char *PTR_s_xxxxxxxxxx_007160f0;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_0041d4d0(int param_1, unsigned int param_2);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int strcpy();
 
 void FUN_0041ec30(int param_1, int param_2)
@@ -49,14 +49,14 @@ void FUN_0041ec30(int param_1, int param_2)
     frame.y = 0x49;
     frame.y2 = 0x99;
     frame.x = 0xe6;
-    LoadStringA(DAT_006f7348, 0x25e4, &DAT_006dace0, 0xff);
-    frame.cache = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x25e4, &text_buffer, 0xff);
+    frame.cache = (int)&text_buffer;
     strcpy(frame.text, (char *)frame.cache);
     frame.y = frame.y + (param_1 << 4);
     if ((param_1 == -1) && (DAT_0069c994 == 0)) {
-        LoadStringA(DAT_006f7348, 0x1942, &DAT_006dace0, 0xff);
-        frame.rowtext = (int)&DAT_006dace0;
-        frame.name = &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14;
+        LoadStringA(app_instance, 0x1942, &text_buffer, 0xff);
+        frame.rowtext = (int)&text_buffer;
+        frame.name = &team_names + (unsigned int)teams[player_team].name * 0x14;
         frame.value = -1;
         if (DAT_0069c998 == -1) {
             frame.color = 0xdc;
@@ -87,8 +87,8 @@ void FUN_0041ec30(int param_1, int param_2)
         }
         switch(DAT_006e9328) {
         case 4:
-            frame.rowtext = &DAT_006b10e0 + (char)designers[frame.row].id * 0x14;
-            frame.name = &DAT_0069e0f0 +
+            frame.rowtext = &designer_names + (char)designers[frame.row].id * 0x14;
+            frame.name = &team_names +
                 (unsigned int)teams[(char)designers[frame.row].team].name * 0x14;
             frame.value = (int)(char)designers[frame.row].ability;
             if (((unsigned int)teams[(char)designers[frame.row].team].control == 2) ||
@@ -97,8 +97,8 @@ void FUN_0041ec30(int param_1, int param_2)
             }
             break;
         case 5:
-            frame.rowtext = &DAT_006aceb0 + (char)engineers[frame.row].id * 0x14;
-            frame.name = &DAT_0069e0f0 +
+            frame.rowtext = &engineer_names + (char)engineers[frame.row].id * 0x14;
+            frame.name = &team_names +
                 (unsigned int)teams[(char)engineers[frame.row].team].name * 0x14;
             frame.value = (int)(char)engineers[frame.row].ability;
             if (((unsigned int)teams[(char)engineers[frame.row].team].control == 2) ||
@@ -107,8 +107,8 @@ void FUN_0041ec30(int param_1, int param_2)
             }
             break;
         case 6:
-            frame.rowtext = &DAT_0069dc50 + (char)mechanics[frame.row].id * 0x14;
-            frame.name = &DAT_0069e0f0 +
+            frame.rowtext = &mechanic_names + (char)mechanics[frame.row].id * 0x14;
+            frame.name = &team_names +
                 (unsigned int)teams[(char)mechanics[frame.row].team].name * 0x14;
             frame.value = (int)(char)mechanics[frame.row].ability;
             if (((unsigned int)teams[(char)mechanics[frame.row].team].control == 2) ||
@@ -117,8 +117,8 @@ void FUN_0041ec30(int param_1, int param_2)
             }
             break;
         case 7:
-            frame.rowtext = &DAT_006b30e0 + (char)commercial_managers[frame.row].id * 0x14;
-            frame.name = &DAT_0069e0f0 +
+            frame.rowtext = &commercial_manager_names + (char)commercial_managers[frame.row].id * 0x14;
+            frame.name = &team_names +
                 (unsigned int)teams[(char)commercial_managers[frame.row].team].name * 0x14;
             frame.value = (int)(char)commercial_managers[frame.row].ability;
             if (((unsigned int)teams[(char)commercial_managers[frame.row].team].control == 2) ||
@@ -128,18 +128,18 @@ void FUN_0041ec30(int param_1, int param_2)
             break;
         }
     }
-    FUN_00406de0(frame.rowtext, 0x14, frame.y, 0, frame.color);
-    FUN_00406de0(frame.name, frame.y2, frame.y, 0, frame.color);
+    draw_panel_text(frame.rowtext, 0x14, frame.y, 0, frame.color);
+    draw_panel_text(frame.name, frame.y2, frame.y, 0, frame.color);
     if (frame.value < 0) {
-        FUN_00406de0(&DAT_00715dfc, frame.x, frame.y, 0, frame.color);
+        draw_panel_text(&DAT_00715dfc, frame.x, frame.y, 0, frame.color);
     }
     else if (frame.color == 0xdc) {
-        FUN_00406de0((&PTR_s_xxxxxxxxxx_007160f0)[frame.value], frame.x, frame.y, 0, frame.color);
+        draw_panel_text((&PTR_s_xxxxxxxxxx_007160f0)[frame.value], frame.x, frame.y, 0, frame.color);
     }
     else {
-        FUN_00406de0((&PTR_s_Fair_0071cd30)[frame.value], frame.x, frame.y, 0, frame.color);
+        draw_panel_text((&PTR_s_Fair_0071cd30)[frame.value], frame.x, frame.y, 0, frame.color);
     }
     if (param_2 != 0) {
-        FUN_0044d6a0(DAT_006e8eec, frame.y + DAT_006be744, DAT_006f734c, 0x10);
+        show_area(panel_x, frame.y + panel_y, panel_width, 0x10);
     }
 }

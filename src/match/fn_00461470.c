@@ -7,11 +7,11 @@
 
 extern unsigned int DAT_0069c994[];
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006dace0;
-extern unsigned short DAT_006dc7e0;
-extern unsigned int DAT_006f7348;
-extern unsigned int DAT_00715088;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+extern unsigned char text_buffer;
+extern unsigned short player_team;
+extern unsigned int app_instance;
+extern unsigned int panel_control_count;
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
 
 void FUN_00461470(void)
@@ -28,21 +28,21 @@ void FUN_00461470(void)
     f.index = 0;
     f.y = 0x32;
     f.string_id = 0x1cca;
-    FUN_0044ad40(2, DAT_00715088 - 1, 1);
-    LoadStringA(DAT_006f7348, 0x1cdc, &DAT_006dace0, 0xff);
-    f.cache_outer = (int)&DAT_006dace0;
-    FUN_00406de0(f.cache_outer, 0x14, 0x1e, 0, 0xdc);
+    FUN_0044ad40(2, panel_control_count - 1, 1);
+    LoadStringA(app_instance, 0x1cdc, &text_buffer, 0xff);
+    f.cache_outer = (int)&text_buffer;
+    draw_panel_text(f.cache_outer, 0x14, 0x1e, 0, 0xdc);
     for (; f.index < 6; f.index = f.index + 1) {
-        if (teams[(int)(short)DAT_006dc7e0].facility_state[f.index] == 2) {
+        if (teams[(int)(short)player_team].facility_state[f.index] == 2) {
             if (f.index == (int)(DAT_0069c994[0] + 0)) {
                 f.colour = 0xdc;
             }
             else {
                 f.colour = 0xb;
             }
-            LoadStringA(DAT_006f7348, f.string_id, &DAT_006dace0, 0xff);
-            f.cache_inner = (int)&DAT_006dace0;
-            FUN_00406de0(f.cache_inner, 0x14, f.y, 0, f.colour);
+            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
+            f.cache_inner = (int)&text_buffer;
+            draw_panel_text(f.cache_inner, 0x14, f.y, 0, f.colour);
             f.y = f.y + 0x12;
         }
         f.string_id = f.string_id + 1;

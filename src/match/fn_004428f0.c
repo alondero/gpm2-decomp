@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x004428f0.
 
 extern unsigned char DAT_006973d8;
-extern int DAT_006dd4f4;
+extern int framebuffer;
 extern int FUN_0043dc10();
-extern int FUN_0044d6a0();
+extern int show_area();
 
 void FUN_004428f0(int param_1)
 {
@@ -26,7 +26,7 @@ void FUN_004428f0(int param_1)
     _f.local_14 = _f.local_8 % 5 * 0x51 + 0x21;
     _f.local_18 = (_f.local_8 / 5 & 3) * 0x64 + 0x32;
     _f.local_20 = 0;
-    _f.local_c = DAT_006dd4f4;
+    _f.local_c = framebuffer;
     _f.local_1c = _f.local_18 * 0x280 + _f.local_14;
     FUN_0043dc10(_f.local_14 - 4, _f.local_18 - 4, 0x48, 0x48, 0xb);
     FUN_0043dc10(_f.local_14 - 2, _f.local_18 - 2, 0x44, 0x44, 0xb);
@@ -44,6 +44,6 @@ void FUN_004428f0(int param_1)
         _f.local_4 += 0x280;
     }
     if (param_1 != 0) {
-        FUN_0044d6a0(_f.local_14 - 4, _f.local_18 - 4, 0x48, 0x48);
+        show_area(_f.local_14 - 4, _f.local_18 - 4, 0x48, 0x48);
     }
 }

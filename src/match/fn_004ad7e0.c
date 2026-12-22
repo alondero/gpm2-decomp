@@ -3,9 +3,9 @@
 
 #include "team.h"
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern int DAT_0069c998;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_00719158[];
 extern int FUN_004ae600();
 extern int FUN_004afd40();
@@ -37,10 +37,10 @@ int FUN_004ad7e0(int param_1, int param_2, int param_3)
     }
     if (param_2 == 0x100) {
         _f.local_48 = FUN_004b2080(_f.local_44);
-        strcpy((int)(teams[DAT_006dc7e0].setup_name[DAT_0069c998]), param_1);
+        strcpy((int)(teams[player_team].setup_name[DAT_0069c998]), param_1);
     }
     else {
-        if (DAT_0066dc37 == 0 && (param_2 == 1 || param_2 == 0x80 || param_2 == 4)) {
+        if (session_type == 0 && (param_2 == 1 || param_2 == 0x80 || param_2 == 4)) {
             if (FUN_004afd40(_f.local_44) != 0) {
                 _f.local_48 = FUN_004b00d0(_f.local_44);
             }
@@ -60,7 +60,7 @@ int FUN_004ad7e0(int param_1, int param_2, int param_3)
                     FUN_004b07a0(_f.local_44);
                 }
                 else {
-                    if (param_2 == 0x80 || DAT_0066dc37 != 0) {
+                    if (param_2 == 0x80 || session_type != 0) {
                         _f.local_48 = 0;
                         if (FUN_004afd40(_f.local_44) != 0 && FUN_004b00d0(_f.local_44) != 0 && FUN_004b07f0(_f.local_44) != 0) {
                             if (param_3 != 0) {

@@ -8,14 +8,14 @@ extern char DAT_0069c93e;
 extern unsigned short DAT_0069c944;
 extern unsigned short DAT_0069c946;
 extern unsigned char DAT_0069c990;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
 extern unsigned int DAT_006e572c;
-extern unsigned int DAT_006f7348;
+extern unsigned int app_instance;
 extern unsigned char DAT_00716850;
 extern unsigned char DAT_00716880;
 extern unsigned char *PTR_s_xxxxx_00715fc0;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
 int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
@@ -45,34 +45,34 @@ void FUN_00448da0(void)
         f.row = f.row + 1) {
         if (DAT_0069c93e == f.row) {
             FUN_00427b70(f.x, f.y, f.width, 0x10, 0xb);
-            DAT_006dd4f8 = 10;
+            text_colour = 10;
         }
         else {
             FUN_00409ad0(f.x, f.y, f.width, 0x10, 0x600);
-            DAT_006dd4f8 = 0xb;
+            text_colour = 0xb;
         }
         if (*(int *)(&DAT_00716880 + (unsigned int)DAT_0069c990 * 4) == 0) {
-            FUN_004039a0((&PTR_s_xxxxx_00715fc0)[f.row], f.x + 0x2a, f.y, 0);
+            draw_text((&PTR_s_xxxxx_00715fc0)[f.row], f.x + 0x2a, f.y, 0);
         }
         else if (DAT_0069c990 == 0xe) {
-            LoadStringA(DAT_006f7348, f.string_id, &DAT_006dace0, 0xff);
-            f.slot0 = &DAT_006dace0;
-            FUN_004039a0(f.slot0, f.x + 0x16, f.y, 0);
+            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
+            f.slot0 = &text_buffer;
+            draw_text(f.slot0, f.x + 0x16, f.y, 0);
         }
         else if (DAT_0069c990 == 0x14) {
-            LoadStringA(DAT_006f7348, f.string_id, &DAT_006dace0, 0xff);
-            f.slot1 = &DAT_006dace0;
-            FUN_004039a0(f.slot1, f.x + 4, f.y, 0);
+            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
+            f.slot1 = &text_buffer;
+            draw_text(f.slot1, f.x + 4, f.y, 0);
         }
         else if ((DAT_0069c990 >= 0x10) && (DAT_0069c990 <= 0x13)) {
-            LoadStringA(DAT_006f7348, f.string_id, &DAT_006dace0, 0xff);
-            f.slot2 = &DAT_006dace0;
-            FUN_004039a0(f.slot2, f.x + 0x16, f.y, 0);
+            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
+            f.slot2 = &text_buffer;
+            draw_text(f.slot2, f.x + 0x16, f.y, 0);
         }
         else {
-            LoadStringA(DAT_006f7348, f.string_id, &DAT_006dace0, 0xff);
-            f.slot3 = &DAT_006dace0;
-            FUN_004039a0(f.slot3, f.x + 0x2a, f.y, 0);
+            LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
+            f.slot3 = &text_buffer;
+            draw_text(f.slot3, f.x + 0x2a, f.y, 0);
         }
         f.string_id = f.string_id + 1;
         f.y = f.y + 0x10;

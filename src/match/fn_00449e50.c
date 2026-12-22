@@ -3,7 +3,7 @@
 
 extern unsigned char DAT_0069c8c4;
 extern unsigned char DAT_0069c8cc;
-extern unsigned char DAT_006dd4f8;
+extern unsigned char text_colour;
 extern unsigned char DAT_00717398;
 extern unsigned char DAT_007173a8;
 extern unsigned char DAT_007173b8;
@@ -13,10 +13,10 @@ extern unsigned char DAT_007173e4;
 extern unsigned char DAT_007173f0;
 extern unsigned char DAT_00717414;
 extern char s_f__gpm2_flis__s_cpal_fli_007173f8[];
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
 int FUN_0043b8a0(void);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 unsigned int FUN_004ed300(char *param_1, unsigned int param_2, int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
 int sprintf();
 int strcpy();
@@ -47,9 +47,9 @@ void FUN_00449e50(void)
     }
     sprintf(f.local_20, s_f__gpm2_flis__s_cpal_fli_007173f8, f.local_c, DAT_0069c8cc + 0x41);
     FUN_00427b70(0, 0, 100, 0x14, 0xb);
-    DAT_006dd4f8 = 10;
-    FUN_004039a0(f.local_20, 2, 2, 0);
-    FUN_0044d6a0(0, 0, 100, 0x14);
+    text_colour = 10;
+    draw_text(f.local_20, 2, 2, 0);
+    show_area(0, 0, 100, 0x14);
     if (FUN_004ed300(f.local_20, &DAT_00717414, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50) == 0) {
         if (0x13 < DAT_0069c8c4) {
             FUN_0043b8a0();

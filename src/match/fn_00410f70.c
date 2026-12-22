@@ -5,11 +5,11 @@ extern int DAT_005b022c;
 extern int DAT_005b0234;
 extern char DAT_005b0240[];
 extern char DAT_005b0310[];
-extern int DAT_006be744;
-extern char DAT_006dace0[];
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
-extern int FUN_00403d00();
+extern int panel_y;
+extern char text_buffer[];
+extern char text_colour;
+extern int app_instance;
+extern int draw_centred_text();
 extern int FUN_00406770();
 extern int FUN_00407470();
 extern int FUN_004110d0();
@@ -35,26 +35,26 @@ void FUN_00410f70(int param_1)
         FUN_00406770(4);
     }
     _f.local_c += *(int *)(DAT_005b0310 + DAT_005b022c * 4);
-    _f.local_8 = DAT_006be744 + 0x28;
+    _f.local_8 = panel_y + 0x28;
     _f.local_8 += (0xc - *(int *)(DAT_005b0240 + DAT_005b022c * 4)) / 2 << 4;
     _f.local_10 = 0;
     for (; *(int *)(DAT_005b0240 + DAT_005b022c * 4) > _f.local_10; _f.local_10++, _f.local_c++) {
-        LoadStringA(DAT_006f7348, _f.local_c, (int)DAT_006dace0, 0xff);
-        _f.local_4 = (int)DAT_006dace0;
+        LoadStringA(app_instance, _f.local_c, (int)text_buffer, 0xff);
+        _f.local_4 = (int)text_buffer;
         if (*(char *)(_f.local_4) == 0x2a) {
             if (FUN_004112e0() != 0) {
-                DAT_006dd4f8 = 0x8e;
+                text_colour = 0x8e;
             }
             else {
-                DAT_006dd4f8 = 0x64;
+                text_colour = 0x64;
             }
             _f.local_4++;
         }
         else {
-            DAT_006dd4f8 = 0xdc;
+            text_colour = 0xdc;
         }
         FUN_004110d0(_f.local_4);
-        FUN_00403d00(_f.local_4, 0x140, _f.local_8, 0);
+        draw_centred_text(_f.local_4, 0x140, _f.local_8, 0);
         _f.local_8 += 0x10;
     }
     _f.local_14 = DAT_005b022c;

@@ -3,10 +3,10 @@
 
 #include "driver.h"
 
-extern char DAT_006b1620[];
+extern char driver_names[];
 extern char DAT_006b3940[];
 
-int FUN_004087b0(int param_1)
+int driver_name(int param_1)
 {
 #pragma pack(push, 1)
     struct {
@@ -27,7 +27,7 @@ int FUN_004087b0(int param_1)
             return (int)(DAT_006b3940 + _f.local_4 * 0x14);
         }
         else {
-            return (int)(DAT_006b1620 + _f.local_4 * 0x15);
+            return (int)(driver_names + _f.local_4 * 0x15);
         }
     }
 }

@@ -6,11 +6,11 @@
 
 extern int unused_0;
 extern unsigned int DAT_0069c994;
-extern unsigned int DAT_006be744;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006e8eec;
-extern unsigned int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned int panel_y;
+extern unsigned char text_buffer;
+extern unsigned int panel_x;
+extern unsigned int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00411340(int param_1);
 int FUN_00446ac0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_00446d90(int param_1);
@@ -24,11 +24,11 @@ void FUN_004469f0(void)
     local_8 = 0;
     FUN_00411340(0);
     for (; local_8 < 5; local_8 = local_8 + 1) {
-        FUN_00446ac0(DAT_006e8eec + 0x14, local_8 * 0x23 + DAT_006be744 + 0x37, 3, DAT_0069c994 == local_8,
+        FUN_00446ac0(panel_x + 0x14, local_8 * 0x23 + panel_y + 0x37, 3, DAT_0069c994 == local_8,
             1, local_8, 0);
     }
     FUN_00446d90(0);
-    LoadStringA(DAT_006f7348, 0x1267, &DAT_006dace0, 0xff);
-    iVar1 = (int)&DAT_006dace0;
-    FUN_004039a0(iVar1, DAT_006e8eec + 0x14, DAT_006be744 + 0x14, 0);
+    LoadStringA(app_instance, 0x1267, &text_buffer, 0xff);
+    iVar1 = (int)&text_buffer;
+    draw_text(iVar1, panel_x + 0x14, panel_y + 0x14, 0);
 }

@@ -10,8 +10,8 @@ extern unsigned int DAT_005b022c;
 extern unsigned int DAT_005b0234;
 extern unsigned char DAT_005b0240;
 extern unsigned char DAT_005b0310;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int app_instance;
 extern unsigned int _DAT_005b0228;
 int strncpy();
 
@@ -32,8 +32,8 @@ void FUN_004eede0(void)
     s.local_c = 0;
     s.bVar1 = 0;
     do {
-        LoadStringA(DAT_006f7348, s.local_14 + 5000, &DAT_006dace0, 0xff);
-        iVar1 = (int)&DAT_006dace0;
+        LoadStringA(app_instance, s.local_14 + 5000, &text_buffer, 0xff);
+        iVar1 = (int)&text_buffer;
         strncpy(local_8, iVar1, 3);
         if (local_8[0] == '-') {
             *(int *)(&DAT_005b0310 + s.local_18 * 4) = s.local_c;

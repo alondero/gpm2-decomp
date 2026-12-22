@@ -4,14 +4,14 @@
 #include "control.h"
 
 extern char DAT_00692fac;
-extern int DAT_0071760c;
+extern int control_count;
 char FUN_00403630(unsigned int param_1, int param_2, unsigned int param_3, int param_4);
 
 int FUN_0044fce0(void)
 {
     int index;
 
-    for (index = 0; DAT_0071760c > (index + 0); index = index + 1) {
+    for (index = 0; control_count > (index + 0); index = index + 1) {
         if (((((&DAT_00692fac)[index * 0x40] & 1) == 1) == 0)) {
             if (FUN_00403630(page_controls[index].left,
                 page_controls[index].top,

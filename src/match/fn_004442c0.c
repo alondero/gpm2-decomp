@@ -5,14 +5,14 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
 extern unsigned int DAT_006e8ed0;
-extern unsigned int DAT_006f7344;
-extern unsigned int DAT_006f7348;
-extern unsigned char *PTR_s_Brazil_0071e800;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+extern unsigned int graphics_buffer;
+extern unsigned int app_instance;
+extern unsigned char *country_names;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00409430(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00411340(int param_1);
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
@@ -38,36 +38,36 @@ void FUN_004442c0(void)
         FUN_0044af20(0x1da, f.y - 1, 0x11, 0x11, 1);
         FUN_0044af20(0x23e, f.y - 1, 0x11, 0x11, 1);
     }
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1236, &DAT_006dace0, 0xff);
-    f.cache1 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache1, 0x23, 0x46, 0);
-    LoadStringA(DAT_006f7348, 0x1237, &DAT_006dace0, 0xff);
-    f.cache2 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache2, 0xf0, 0x46, 0);
-    LoadStringA(DAT_006f7348, 0x1238, &DAT_006dace0, 0xff);
-    f.cache3 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache3, 0x181, 0x46, 0);
-    LoadStringA(DAT_006f7348, 0x1239, &DAT_006dace0, 0xff);
-    f.cache4 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache4, 0x1d1, 0x46, 0);
-    LoadStringA(DAT_006f7348, 0x123a, &DAT_006dace0, 0xff);
-    f.cache5 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache5, 0x209, 0x46, 0);
-    LoadStringA(DAT_006f7348, 0x123b, &DAT_006dace0, 0xff);
-    f.cache6 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache6, 0x233, 0x46, 0);
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x123c, &DAT_006dace0, 0xff);
-    f.cache7 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache7, 0x29, 0x145, 0);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1236, &text_buffer, 0xff);
+    f.cache1 = (int)&text_buffer;
+    draw_text(f.cache1, 0x23, 0x46, 0);
+    LoadStringA(app_instance, 0x1237, &text_buffer, 0xff);
+    f.cache2 = (int)&text_buffer;
+    draw_text(f.cache2, 0xf0, 0x46, 0);
+    LoadStringA(app_instance, 0x1238, &text_buffer, 0xff);
+    f.cache3 = (int)&text_buffer;
+    draw_text(f.cache3, 0x181, 0x46, 0);
+    LoadStringA(app_instance, 0x1239, &text_buffer, 0xff);
+    f.cache4 = (int)&text_buffer;
+    draw_text(f.cache4, 0x1d1, 0x46, 0);
+    LoadStringA(app_instance, 0x123a, &text_buffer, 0xff);
+    f.cache5 = (int)&text_buffer;
+    draw_text(f.cache5, 0x209, 0x46, 0);
+    LoadStringA(app_instance, 0x123b, &text_buffer, 0xff);
+    f.cache6 = (int)&text_buffer;
+    draw_text(f.cache6, 0x233, 0x46, 0);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x123c, &text_buffer, 0xff);
+    f.cache7 = (int)&text_buffer;
+    draw_text(f.cache7, 0x29, 0x145, 0);
+    text_colour = 0xb;
     for (f.loop = 0; f.loop < 0xd; f.loop = f.loop + 1) {
         f.y = f.loop * 0x12 + 0x57;
-        FUN_00409430(teams[f.loop].logo, 0x20d, f.y, 0x20, 0x20, DAT_006f7344);
-        FUN_004091c0(teams[f.loop].engine, 0x1db, f.y, 0x10, 0x10, DAT_006f7344 + 0xa000);
-        FUN_004091c0(teams[f.loop].control + 2, 0x23f, f.y, 0x10, 0x10, DAT_006e8ed0);
+        FUN_00409430(teams[f.loop].logo, 0x20d, f.y, 0x20, 0x20, graphics_buffer);
+        draw_picture(teams[f.loop].engine, 0x1db, f.y, 0x10, 0x10, graphics_buffer + 0xa000);
+        draw_picture(teams[f.loop].control + 2, 0x23f, f.y, 0x10, 0x10, DAT_006e8ed0);
         FUN_0044af20(0x181, f.y, 0x4f, 0x11, 1);
-        FUN_004039a0((&PTR_s_Brazil_0071e800)[teams[f.loop].home_country], 0x184, f.y + 1, 0);
+        draw_text((&country_names)[teams[f.loop].home_country], 0x184, f.y + 1, 0);
     }
 }

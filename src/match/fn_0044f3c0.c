@@ -4,8 +4,8 @@
 #include "control.h"
 
 extern unsigned char DAT_00695f20;
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
 void FUN_0044f3c0(int param_1, char param_2, int param_3)
 {
@@ -16,13 +16,13 @@ void FUN_0044f3c0(int param_1, char param_2, int param_3)
     uVar2 = page_controls[param_1].top;
     if (param_1 != 0) {
         if ((param_2 & 0x40) == 0x40) {
-            FUN_004091c0(0, uVar1, uVar2, 0x3c, 0x2c, &DAT_00695f20);
+            draw_picture(0, uVar1, uVar2, 0x3c, 0x2c, &DAT_00695f20);
         }
         else {
-            FUN_004091c0(1, uVar1, uVar2, 0x3c, 0x2c, &DAT_00695f20);
+            draw_picture(1, uVar1, uVar2, 0x3c, 0x2c, &DAT_00695f20);
         }
         if (param_3 != 0) {
-            FUN_0044d6a0(uVar1, uVar2, 0x3c, 0x2c);
+            show_area(uVar1, uVar2, 0x3c, 0x2c);
         }
     }
 }

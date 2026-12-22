@@ -9,7 +9,7 @@ extern char DAT_00651b50;
 extern short DAT_0066d3b4;
 extern short DAT_00651596;
 extern short DAT_0067db28;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern short DAT_00651b0c;
 extern short DAT_006510d2;
 extern short DAT_0066120a;
@@ -29,7 +29,7 @@ void FUN_00486160(void)
     memset(&DAT_00651b50, 0, 0x27);
     DAT_00651596 = DAT_0066d3b4 / FUN_004ab760();
     DAT_0067db28 = DAT_00651596;
-    if (DAT_0066dc37 == 1) {
+    if (session_type == 1) {
         DAT_00651596 = DAT_00651596 * 4;
     }
     DAT_00651b0c = 0x10;

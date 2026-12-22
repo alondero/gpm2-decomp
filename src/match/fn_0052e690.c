@@ -4,11 +4,11 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern unsigned char DAT_0064604f;
 extern short DAT_0066d3bc;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern char DAT_0067d9d0[];
 extern short DAT_0067d9d6;
 extern short DAT_0067da2c;
@@ -25,10 +25,10 @@ void FUN_0052e690(int param_1, int param_2, int param_3)
 {
     int local_4;
 
-    if (DAT_0066dc37 != 5) {
+    if (session_type != 5) {
     }
     else {
-        if (DAT_0057b2ee != 0 && DAT_0057b2e6 == 0 && DAT_0064604f != 0) {
+        if (network_mode != 0 && network_player == 0 && DAT_0064604f != 0) {
             FUN_00532960(0, param_1, 0x6f, param_2, param_3);
             if (param_2 < 0) {
             }
@@ -38,7 +38,7 @@ void FUN_0052e690(int param_1, int param_2, int param_3)
                     local_4 = 1;
                 }
                 else {
-                    if (DAT_0057b2ee == 0x63 || DAT_0057b2ee == 1) {
+                    if (network_mode == 0x63 || network_mode == 1) {
                         if (teams[cars[param_2].team].control == 1 || (param_3 != -1 && teams[cars[param_3].team].control == 1)) {
                             local_4 = 1;
                         }

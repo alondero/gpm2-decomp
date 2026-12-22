@@ -6,7 +6,7 @@
 extern short DAT_00645d02;
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_006e8b04;
-extern unsigned int DAT_00717610;
+extern unsigned int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_00412a40(void);
 int FUN_004148b0(void);
@@ -21,7 +21,7 @@ void FUN_004148c0(void)
     int bVar1;
 
     bVar1 = 1;
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         bVar1 = 0;
         if (DAT_00645d02 == 10) {
@@ -57,7 +57,7 @@ void FUN_004148c0(void)
     case 4:
     case 5:
     case 6:
-        DAT_0069c998 = DAT_00717610 - 4;
+        DAT_0069c998 = active_control - 4;
         FUN_00414a10();
         bVar1 = 0;
         break;

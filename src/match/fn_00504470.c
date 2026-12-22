@@ -18,15 +18,15 @@ extern unsigned char DAT_0054ccc4;
 extern unsigned char DAT_0054ccf2;
 extern unsigned char DAT_0054ccf4;
 extern unsigned int DAT_0054e6c0;
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ea;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_players;
+extern unsigned int network_mode;
 extern unsigned char DAT_00589f00;
 extern unsigned char DAT_00589f02;
 extern unsigned int DAT_00589fa8;
 extern unsigned char DAT_00589fd8;
 extern unsigned char DAT_0069c94c;
-extern unsigned char DAT_0069e0f0;
+extern unsigned char team_names;
 extern unsigned char DAT_006a8a63;
 extern unsigned char DAT_006a98db;
 extern unsigned char DAT_006aa753;
@@ -67,14 +67,14 @@ void FUN_00504470(int param_1)
 #pragma pack(pop)
 
     f.local_1b4 = 0;
-    DAT_0057b2ee = 2;
+    network_mode = 2;
     DAT_0054e6c0 = 2;
     if (DAT_0071c8c4 != 0) {
         DAT_0054cb58 = 0;
         DAT_005498d8 = DAT_0054cb58;
         f.local_d4 = DAT_0071c8cc + 1;
-        DAT_0057b2ea = f.local_d4;
-        DAT_0057b2e6 = 0;
+        network_players = f.local_d4;
+        network_player = 0;
         for (f.local_d0 = 0; f.local_d0 < 0xe; f.local_d0 = f.local_d0 + 1) {
             teams[f.local_d0].control = 0;
         }
@@ -85,7 +85,7 @@ void FUN_00504470(int param_1)
             f.local_d0 = f.local_d0 + 1;
         player_scan_test:
             if (f.local_d0 < 0xd) {
-                if (strcmp(&DAT_0069e0f0 + (unsigned int)teams[f.local_d0].name * 0x14,
+                if (strcmp(&team_names + (unsigned int)teams[f.local_d0].name * 0x14,
                     &DAT_0054ccb0 + f.local_1b4 * 0x46 + 0x18) == 0) {
                 }
                 else {

@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_mode;
 extern unsigned int DAT_0066d108;
 extern unsigned int DAT_0067d824;
 extern unsigned int DAT_0069c994;
@@ -23,7 +23,7 @@ void FUN_004a3d80(void)
         int unused;
     } f;
 
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0) && (DAT_0069c994 == 0)) {
+    if ((network_mode != 0) && (network_player != 0) && (DAT_0069c994 == 0)) {
         DAT_0066d108 = (void *)FUN_004a3e10;
         DAT_0067d824 = SetTimer((HWND)0, 0, 5000, DAT_0066d108);
         FUN_00509ed0();

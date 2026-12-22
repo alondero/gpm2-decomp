@@ -4,22 +4,22 @@
 #include "control.h"
 
 extern int DAT_0069c99c;
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_control;
+extern int active_control;
 int FUN_00406e20(unsigned char param_1);
 int FUN_00417370(unsigned char param_1);
 int FUN_004174c0(unsigned char param_1);
 
 void FUN_004193c0(void)
 {
-    switch (DAT_00715090) {
+    switch (panel_control) {
     default:
-        if (DAT_006e8ef0 == 10) {
-            DAT_0069c99c = panel_controls[DAT_00715090].value;
+        if (ui_mode == 10) {
+            DAT_0069c99c = panel_controls[panel_control].value;
         }
         else {
-            DAT_0069c99c = page_controls[DAT_00717610].value;
+            DAT_0069c99c = page_controls[active_control].value;
         }
     case 0:
         FUN_00406e20(0);

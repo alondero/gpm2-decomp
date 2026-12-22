@@ -5,11 +5,11 @@ extern unsigned char DAT_0067db2a;
 extern int DAT_006e8ed0;
 extern int DAT_006dc704;
 extern int DAT_0069c994;
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_00589fa4;
-extern int DAT_0057b2e6;
-extern int DAT_0071760c;
-extern int DAT_006e932c;
+extern int network_player;
+extern int control_count;
+extern int main_window;
 extern unsigned char DAT_0071c170[];
 int FUN_004112e0();
 void FUN_004a2050();
@@ -52,11 +52,11 @@ void FUN_005191d0(void)
     default:
         FUN_0044e0e0((int)FUN_00519530, (int)FUN_00519670, (int)FUN_00407550);
         FUN_0044e240(2, (int)DAT_0071c170, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-        if (DAT_0057b2ee != 0 && DAT_00589fa4 != 0xc8 && DAT_0057b2e6 != DAT_00589fa4) {
-            FUN_00450010(DAT_0071760c - 1);
+        if (network_mode != 0 && DAT_00589fa4 != 0xc8 && network_player != DAT_00589fa4) {
+            FUN_00450010(control_count - 1);
         }
         FUN_0044ead0(0);
         break;
     }
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
 }

@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050b630.
 
-extern int DAT_006f7344;
-extern int FUN_004091c0();
+extern int graphics_buffer;
+extern int draw_picture();
 extern int FUN_00411bf0();
 extern int strcpy();
 
@@ -91,7 +91,7 @@ void FUN_0050b630(int param_1, int param_2, int param_3)
                 _f.local_8 = 0x24;
             }
         }
-        FUN_004091c0(_f.local_8, param_2, param_3, 0x14, 0x10, DAT_006f7344);
+        draw_picture(_f.local_8, param_2, param_3, 0x14, 0x10, graphics_buffer);
         param_2 += _f.local_34;
     }
 }

@@ -7,21 +7,21 @@
 #undef sprintf
 #include "team.h"
 
-extern unsigned char DAT_0069ed20;
-extern char DAT_0069edb6;
+extern int unused_0;
+extern int unused_1;
 extern short DAT_006ac454;
 extern char DAT_006b2e30;
 extern char DAT_006b2e32;
 extern char DAT_006b2e34;
-extern int DAT_006be744;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern int DAT_006f7348;
+extern int panel_y;
+extern char text_buffer;
+extern short player_team;
+extern int app_instance;
 extern char DAT_00718678;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
-extern unsigned char *PTR_s_Brazil_0071e800;
-int FUN_00405530(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+extern unsigned char *country_names;
+int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int sprintf();
 
 void FUN_0047aad0(void)
@@ -50,38 +50,38 @@ void FUN_0047aad0(void)
     f.scan = 0;
     f.group = 0;
     f.y = 0x46;
-    LoadStringA(DAT_006f7348, 0x1894, &DAT_006dace0, 0xff);
-    f.cache1894 = (int)&DAT_006dace0;
-    FUN_00406de0(f.cache1894, 0x14, 0x20, 0, 0xdc);
-    FUN_00406de0((&PTR_s_Brazil_0071e800)[DAT_006ac454], 0x14, 0x2e, 0, 100);
-    LoadStringA(DAT_006f7348, 0x1895, &DAT_006dace0, 0xff);
-    f.cache1895 = (int)&DAT_006dace0;
-    FUN_00406de0(f.cache1895, 0x14, 0x3c, 0, 0xdc);
+    LoadStringA(app_instance, 0x1894, &text_buffer, 0xff);
+    f.cache1894 = (int)&text_buffer;
+    draw_panel_text(f.cache1894, 0x14, 0x20, 0, 0xdc);
+    draw_panel_text((&country_names)[DAT_006ac454], 0x14, 0x2e, 0, 100);
+    LoadStringA(app_instance, 0x1895, &text_buffer, 0xff);
+    f.cache1895 = (int)&text_buffer;
+    draw_panel_text(f.cache1895, 0x14, 0x3c, 0, 0xdc);
     for (f.scan = 0; f.scan < 0x1a; f.scan = f.scan + 1) {
         if (*(short *)(&DAT_006b2e32 + f.scan * 0x1a) == DAT_006ac454) {
             f.y = f.y + 0xe;
-            FUN_00406de0((&PTR_s_Alonso_Oil_0071e380)[*(short *)(&DAT_006b2e30 + f.scan * 0x1a)], 0x14,
+            draw_panel_text((&PTR_s_Alonso_Oil_0071e380)[*(short *)(&DAT_006b2e30 + f.scan * 0x1a)], 0x14,
                 f.y, 0, 0xb);
-            if (*(short *)(&DAT_006b2e34 + f.scan * 0x1a) == DAT_006dc7e0) {
-                FUN_00406de0(&DAT_00718678, 0xb9, f.y, 0, 0xb);
+            if (*(short *)(&DAT_006b2e34 + f.scan * 0x1a) == player_team) {
+                draw_panel_text(&DAT_00718678, 0xb9, f.y, 0, 0xb);
             }
         }
     }
-    LoadStringA(DAT_006f7348, 0x1896, &DAT_006dace0, 0xff);
-    f.cache1896 = (int)&DAT_006dace0;
-    FUN_00406de0(f.cache1896, 0x14, f.y + 0x1e, 0, 0xdc);
-    LoadStringA(DAT_006f7348, 0x1897, &DAT_006dace0, 0xff);
-    f.cache1897 = (int)&DAT_006dace0;
-    FUN_00406de0(f.cache1897, 0x14, f.y + 0x2c, 0, 0xdc);
-    FUN_00405530(0x131, DAT_006be744 + 0x32, 0x131, DAT_006be744 + 0xeb, 0xb);
-    FUN_00405530(0x132, DAT_006be744 + 0x32, 0x132, DAT_006be744 + 0xeb, 100);
-    LoadStringA(DAT_006f7348, 0x1898, &DAT_006dace0, 0xff);
-    f.cache1898 = (int)&DAT_006dace0;
-    FUN_00406de0(f.cache1898, 0xd7, 0x20, 0, 0xdc);
+    LoadStringA(app_instance, 0x1896, &text_buffer, 0xff);
+    f.cache1896 = (int)&text_buffer;
+    draw_panel_text(f.cache1896, 0x14, f.y + 0x1e, 0, 0xdc);
+    LoadStringA(app_instance, 0x1897, &text_buffer, 0xff);
+    f.cache1897 = (int)&text_buffer;
+    draw_panel_text(f.cache1897, 0x14, f.y + 0x2c, 0, 0xdc);
+    draw_line(0x131, panel_y + 0x32, 0x131, panel_y + 0xeb, 0xb);
+    draw_line(0x132, panel_y + 0x32, 0x132, panel_y + 0xeb, 100);
+    LoadStringA(app_instance, 0x1898, &text_buffer, 0xff);
+    f.cache1898 = (int)&text_buffer;
+    draw_panel_text(f.cache1898, 0xd7, 0x20, 0, 0xdc);
     for (f.scan = 0; f.scan < 0x1e; f.scan = f.scan + 1) {
-        if (teams[DAT_006dc7e0].sponsor[f.scan] != 0xff) {
-            f.pairs[f.count * 2] = (unsigned int)teams[DAT_006dc7e0].sponsor[f.scan];
-            f.pairs[f.count * 2 + 1] = (unsigned int)teams[DAT_006dc7e0].sponsor_races_left[f.scan];
+        if (teams[player_team].sponsor[f.scan] != 0xff) {
+            f.pairs[f.count * 2] = (unsigned int)teams[player_team].sponsor[f.scan];
+            f.pairs[f.count * 2 + 1] = (unsigned int)teams[player_team].sponsor_races_left[f.scan];
             f.count = f.count + 1;
         }
     }
@@ -98,15 +98,15 @@ void FUN_0047aad0(void)
                     f.flag = 1;
                     if (f.pairs[f.scan * 2 + 1] == f.group) {
                         f.y = f.y + 0xe;
-                        FUN_00406de0((&PTR_s_Alonso_Oil_0071e380)
+                        draw_panel_text((&PTR_s_Alonso_Oil_0071e380)
                             [*(short *)(&DAT_006b2e30 + f.pairs[f.scan * 2] * 0x1a)], 0xd7,
                             f.y, 0, 0xb);
                         f.displayed = f.displayed + 1;
                         if (f.flag == 1) {
-                            LoadStringA(DAT_006f7348, 0x1899, &DAT_006dace0, 0xff);
-                            f.cache1899 = (int)&DAT_006dace0;
+                            LoadStringA(app_instance, 0x1899, &text_buffer, 0xff);
+                            f.cache1899 = (int)&text_buffer;
                             sprintf(f.text, f.cache1899, f.pairs[f.scan * 2 + 1]);
-                            FUN_00406de0(f.text, 0x17c, f.y, 0, 0xb);
+                            draw_panel_text(f.text, 0x17c, f.y, 0, 0xb);
                         }
                         else {
                             f.flag = 0;
@@ -121,8 +121,8 @@ void FUN_0047aad0(void)
         } while (((int)f.post < 0xb) || (++f.displayed < 0xb));
     }
     else {
-        LoadStringA(DAT_006f7348, 0x189a, &DAT_006dace0, 0xff);
-        f.cache_fallback = (int)&DAT_006dace0;
-        FUN_00406de0(f.cache_fallback, 0xeb, 0x32, 0, 0xb);
+        LoadStringA(app_instance, 0x189a, &text_buffer, 0xff);
+        f.cache_fallback = (int)&text_buffer;
+        draw_panel_text(f.cache_fallback, 0xeb, 0x32, 0, 0xb);
     }
 }

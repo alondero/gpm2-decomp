@@ -11,14 +11,14 @@ extern unsigned int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern char DAT_006b3d28;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char text_buffer;
+extern short player_team;
+extern char title_buffer;
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_00450ad0(void);
@@ -38,20 +38,20 @@ void FUN_004d75a0(void)
         int mm;
     } f;
 
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         if (DAT_00645d02 != 10) {
             FUN_00409dc0(0);
         }
         break;
     case 1:
-        LoadStringA(DAT_006f7348, 0x9f9, &DAT_006e8a00, 0xff);
-        f.mm = (int)&DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x23a3, &DAT_006dace0, 0xff);
-        f.jj = (int)&DAT_006dace0;
-        if (FUN_0044d760(DAT_006e932c, f.jj, f.mm, 0x34) == 6) {
+        LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);
+        f.mm = (int)&title_buffer;
+        LoadStringA(app_instance, 0x23a3, &text_buffer, 0xff);
+        f.jj = (int)&text_buffer;
+        if (FUN_0044d760(main_window, f.jj, f.mm, 0x34) == 6) {
             DAT_006b3d28 = 1;
-            *(unsigned short *)(&DAT_005c80e0 + DAT_006dc7e0 * 2) = 0;
+            *(unsigned short *)(&DAT_005c80e0 + player_team * 2) = 0;
             FUN_004d7290();
         }
         break;
@@ -59,27 +59,27 @@ void FUN_004d75a0(void)
         FUN_004d71a0();
         break;
     default:
-        if (DAT_006e8ef0 == '\n') {
-            f.local_10 = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            f.local_10 = panel_controls[panel_control].value;
         }
         else {
-            f.local_10 = page_controls[DAT_00717610].value;
+            f.local_10 = page_controls[active_control].value;
         }
         if (f.local_10 >= 100) {
             FUN_00450ad0();
         }
         else {
-            DAT_0069c994 = DAT_00717610 - 2;
-            DAT_0069c998 = FUN_004de500((int)DAT_006dc7e0, DAT_0069c994);
+            DAT_0069c994 = active_control - 2;
+            DAT_0069c998 = FUN_004de500((int)player_team, DAT_0069c994);
             if (DAT_0069c998 == 0) {
-                LoadStringA(DAT_006f7348, 0x9f9, &DAT_006e8a00, 0xff);
-                f.ww = (int)&DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x9f8, &DAT_006dace0, 0xff);
-                f.gg = (int)&DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, f.gg, f.ww, 0x30);
+                LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);
+                f.ww = (int)&title_buffer;
+                LoadStringA(app_instance, 0x9f8, &text_buffer, 0xff);
+                f.gg = (int)&text_buffer;
+                FUN_0044d760(main_window, f.gg, f.ww, 0x30);
             }
             else {
-                DAT_0069c99c = FUN_004de580((int)DAT_006dc7e0, DAT_0069c994, 0xffffffff, 1);
+                DAT_0069c99c = FUN_004de580((int)player_team, DAT_0069c994, 0xffffffff, 1);
                 FUN_004d7960();
             }
         }

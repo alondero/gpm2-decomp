@@ -9,25 +9,25 @@
 
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
 extern unsigned int DAT_00713cf0;
 extern unsigned char DAT_00715d40;
 extern unsigned char DAT_00715d44;
 extern unsigned char DAT_00715d48;
-extern unsigned char *PTR_s_Brazil_0071e800;
+extern unsigned char *country_names;
 extern char s__d__d_00715d38[];
-int FUN_004037b0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004039a0();
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-unsigned char * FUN_004087b0(int param_1);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text();
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+unsigned char * driver_name(int param_1);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00414540(unsigned int param_1);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 int FUN_004a61e0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
 
@@ -62,59 +62,59 @@ void FUN_004174c0(int param_1)
         int width_4;
     } frame;
 
-    frame.driver = FUN_004417d0((int)(short)DAT_006dc7e0, DAT_0069c99c) - 1;
+    frame.driver = find_driver((int)(short)player_team, DAT_0069c99c) - 1;
     frame.x = 0x24;
-    if (drivers[DAT_0069c994].team == DAT_006dc7e0) {
+    if (drivers[DAT_0069c994].team == player_team) {
     }
     else {
-        DAT_006dd4f8 = 0xb;
-        FUN_0049d850(0x154, 0x5f, 0xfa, 0x8c);
-        FUN_0049d850(0x1fe, 0xaf, 0x46, 0x2d);
-        LoadStringA(DAT_006f7348, 0x268a, &DAT_006dace0, 0xff);
-        frame.c_c0 = &DAT_006dace0;
-        FUN_00406de0(frame.c_c0, frame.x, 0x3c, 4, 0xb);
-        LoadStringA(DAT_006f7348, 0x26a6, &DAT_006dace0, 0xff);
-        frame.c_c4 = &DAT_006dace0;
-        frame.width_b8 = FUN_00406de0(frame.c_c4, frame.x, 100, 0, 0xc1);
-        LoadStringA(DAT_006f7348, 0x268c, &DAT_006dace0, 0xff);
-        frame.c_c8 = &DAT_006dace0;
-        frame.width_4 = FUN_00406de0(frame.c_c8, frame.x, 0x73, 0, 0xc1);
-        LoadStringA(DAT_006f7348, 0x268d, &DAT_006dace0, 0xff);
-        frame.c_cc = &DAT_006dace0;
-        frame.width_8 = FUN_00406de0(frame.c_cc, frame.x, 0x83, 0, 0xc1);
-        LoadStringA(DAT_006f7348, 0x268f, &DAT_006dace0, 0xff);
-        frame.c_d0 = &DAT_006dace0;
-        frame.width_c = FUN_00406de0(frame.c_d0, frame.x, 0xa1, 0, 0xc1);
-        LoadStringA(DAT_006f7348, 0x26a5, &DAT_006dace0, 0xff);
-        frame.c_d4 = &DAT_006dace0;
-        frame.width_ac = FUN_00406de0(frame.c_d4, frame.x + 0x78, 0xa1, 0, 0xc1);
-        LoadStringA(DAT_006f7348, 0x2679, &DAT_006dace0, 0xff);
-        frame.c_d8 = &DAT_006dace0;
-        frame.width_a8 = FUN_00406de0(frame.c_d8, frame.x, 0x91, 0, 0xc1);
+        text_colour = 0xb;
+        restore_area(0x154, 0x5f, 0xfa, 0x8c);
+        restore_area(0x1fe, 0xaf, 0x46, 0x2d);
+        LoadStringA(app_instance, 0x268a, &text_buffer, 0xff);
+        frame.c_c0 = &text_buffer;
+        draw_panel_text(frame.c_c0, frame.x, 0x3c, 4, 0xb);
+        LoadStringA(app_instance, 0x26a6, &text_buffer, 0xff);
+        frame.c_c4 = &text_buffer;
+        frame.width_b8 = draw_panel_text(frame.c_c4, frame.x, 100, 0, 0xc1);
+        LoadStringA(app_instance, 0x268c, &text_buffer, 0xff);
+        frame.c_c8 = &text_buffer;
+        frame.width_4 = draw_panel_text(frame.c_c8, frame.x, 0x73, 0, 0xc1);
+        LoadStringA(app_instance, 0x268d, &text_buffer, 0xff);
+        frame.c_cc = &text_buffer;
+        frame.width_8 = draw_panel_text(frame.c_cc, frame.x, 0x83, 0, 0xc1);
+        LoadStringA(app_instance, 0x268f, &text_buffer, 0xff);
+        frame.c_d0 = &text_buffer;
+        frame.width_c = draw_panel_text(frame.c_d0, frame.x, 0xa1, 0, 0xc1);
+        LoadStringA(app_instance, 0x26a5, &text_buffer, 0xff);
+        frame.c_d4 = &text_buffer;
+        frame.width_ac = draw_panel_text(frame.c_d4, frame.x + 0x78, 0xa1, 0, 0xc1);
+        LoadStringA(app_instance, 0x2679, &text_buffer, 0xff);
+        frame.c_d8 = &text_buffer;
+        frame.width_a8 = draw_panel_text(frame.c_d8, frame.x, 0x91, 0, 0xc1);
         if (drivers[DAT_0069c994].field_30 == 0) {
-            LoadStringA(DAT_006f7348, 0x2691, &DAT_006dace0, 0xff);
-            frame.c_dc = &DAT_006dace0;
-            frame.width_b4 = FUN_00406de0(frame.c_dc, frame.x, 0xb4, 0, 0xc1);
-            LoadStringA(DAT_006f7348, 0x2692, &DAT_006dace0, 0xff);
-            frame.c_e0 = &DAT_006dace0;
-            FUN_00406de0(frame.c_e0, frame.width_b4 + 5, 0xb4, 0, 100);
-            LoadStringA(DAT_006f7348, 0x2693, &DAT_006dace0, 0xff);
-            frame.c_e4 = &DAT_006dace0;
-            frame.width_b4 = FUN_00406de0(frame.c_e4, frame.width_b4 + 5, 0xc4, 0, 100);
+            LoadStringA(app_instance, 0x2691, &text_buffer, 0xff);
+            frame.c_dc = &text_buffer;
+            frame.width_b4 = draw_panel_text(frame.c_dc, frame.x, 0xb4, 0, 0xc1);
+            LoadStringA(app_instance, 0x2692, &text_buffer, 0xff);
+            frame.c_e0 = &text_buffer;
+            draw_panel_text(frame.c_e0, frame.width_b4 + 5, 0xb4, 0, 100);
+            LoadStringA(app_instance, 0x2693, &text_buffer, 0xff);
+            frame.c_e4 = &text_buffer;
+            frame.width_b4 = draw_panel_text(frame.c_e4, frame.width_b4 + 5, 0xc4, 0, 100);
         }
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xb;
         if (frame.driver < 0) {
-            LoadStringA(DAT_006f7348, 0x141, &DAT_006dace0, 0xff);
-            frame.c_e8 = &DAT_006dace0;
-            FUN_004039a0(frame.c_e8, frame.width_4 + 5, 0x73, 0);
-            LoadStringA(DAT_006f7348, 0x136, &DAT_006dace0, 0xff);
-            frame.c_ec = &DAT_006dace0;
-            FUN_004039a0(frame.c_ec, frame.width_b8 + 5, 100, 0);
+            LoadStringA(app_instance, 0x141, &text_buffer, 0xff);
+            frame.c_e8 = &text_buffer;
+            draw_text(frame.c_e8, frame.width_4 + 5, 0x73, 0);
+            LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
+            frame.c_ec = &text_buffer;
+            draw_text(frame.c_ec, frame.width_b8 + 5, 100, 0);
         }
         else {
             sprintf(frame.text, s__d__d_00715d38, (unsigned int)drivers[frame.driver].contract_races_left,
                 (unsigned int)drivers[frame.driver].contract_races);
-            FUN_004039a0(frame.text, frame.width_ac + 5, 0xa1, 0);
+            draw_text(frame.text, frame.width_ac + 5, 0xa1, 0);
             if (drivers[DAT_0069c994].field_30 == 0) {
                 FUN_004a61e0(&DAT_00715d40, drivers[frame.driver].race_bonus, frame.width_b4 + 5, 0xb4, 0
                     );
@@ -122,26 +122,26 @@ void FUN_004174c0(int param_1)
                     );
             }
             FUN_004a61e0(&DAT_00715d48, drivers[frame.driver].salary, frame.width_c + 5, 0xa1, 0);
-            FUN_004037b0(drivers[frame.driver].age, frame.width_8 + 5, 0x83, 0);
-            FUN_004039a0(FUN_004087b0(frame.driver), frame.width_4 + 5, 0x73, 0);
-            FUN_004039a0((&PTR_s_Brazil_0071e800)[drivers[frame.driver].country], frame.width_a8 + 5, 0x91, 0);
+            draw_number(drivers[frame.driver].age, frame.width_8 + 5, 0x83, 0);
+            draw_text(driver_name(frame.driver), frame.width_4 + 5, 0x73, 0);
+            draw_text((&country_names)[drivers[frame.driver].country], frame.width_a8 + 5, 0x91, 0);
             if (drivers[frame.driver].seat == 0) {
-                LoadStringA(DAT_006f7348, 0x13e, &DAT_006dace0, 0xff);
-                frame.c_f0 = &DAT_006dace0;
-                FUN_004039a0(frame.c_f0, frame.width_b8 + 5, 100, 0);
+                LoadStringA(app_instance, 0x13e, &text_buffer, 0xff);
+                frame.c_f0 = &text_buffer;
+                draw_text(frame.c_f0, frame.width_b8 + 5, 100, 0);
             }
             else if (drivers[frame.driver].seat == 1) {
-                LoadStringA(DAT_006f7348, 0x13f, &DAT_006dace0, 0xff);
-                frame.c_f4 = &DAT_006dace0;
-                FUN_004039a0(frame.c_f4, frame.width_b8 + 5, 100, 0);
+                LoadStringA(app_instance, 0x13f, &text_buffer, 0xff);
+                frame.c_f4 = &text_buffer;
+                draw_text(frame.c_f4, frame.width_b8 + 5, 100, 0);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x136, &DAT_006dace0, 0xff);
-                frame.c_f8 = &DAT_006dace0;
-                FUN_004039a0(frame.c_f8, frame.width_b8 + 5, 100, 0);
+                LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
+                frame.c_f8 = &text_buffer;
+                draw_text(frame.c_f8, frame.width_b8 + 5, 100, 0);
             }
             FUN_00414540(frame.driver);
-            FUN_004091c0(0, 0xed, 0x38, 0x40, 0x40, DAT_00713cf0);
+            draw_picture(0, 0xed, 0x38, 0x40, 0x40, DAT_00713cf0);
         }
         if ((param_1 & 4) == 0) {
             FUN_0044d670(0x154, 0x37, 0x118, 0xe1);

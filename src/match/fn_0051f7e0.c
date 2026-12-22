@@ -6,13 +6,13 @@
 extern unsigned char *DAT_00638ba8;
 extern unsigned char DAT_00647460[];
 extern short DAT_0066d3b4;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 int rand();
 void FUN_005126f0();
 
 void FUN_0051f7e0(int car, int incident)
 {
-    if (DAT_0066dc37 == 4 || cars[car].state == 0x84) {
+    if (session_type == 4 || cars[car].state == 0x84) {
         return;
     }
     cars[car].field_50e =

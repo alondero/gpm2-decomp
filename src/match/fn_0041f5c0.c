@@ -2,21 +2,21 @@
 // Oracle function at virtual address 0x0041f5c0.
 
 extern char DAT_00502670[];
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_006dace0[];
+extern char text_buffer[];
 extern char DAT_006dd500[];
 extern int DAT_006e5778;
 extern int DAT_006e5790;
 extern int DAT_006e5794;
-extern char DAT_006e8a00[];
+extern char title_buffer[];
 extern char DAT_006e9328;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
-extern short DAT_00716120;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
+extern short current_year;
 extern int FUN_00406770();
 extern int FUN_00406e20();
 extern int FUN_0041d4d0();
@@ -50,7 +50,7 @@ void FUN_0041f5c0(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         FUN_00406e20(0);
         if (DAT_00645d02 == 0xa) {
@@ -60,15 +60,15 @@ void FUN_0041f5c0(void)
     case 1:
         DAT_006e5778 = 0x70;
         if (DAT_0069c994 == 0) {
-            LoadStringA(DAT_006f7348, 0x23fa, (int)DAT_006dace0, 0xff);
-            _f.local_ec = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x23fa, (int)text_buffer, 0xff);
+            _f.local_ec = (int)text_buffer;
             strcpy((int)(DAT_006dd500 + 0x32), _f.local_ec);
             DAT_006e5790 = 7;
             DAT_006e5794 = 0;
         }
         else {
-            LoadStringA(DAT_006f7348, 0x12f3, (int)DAT_006dace0, 0xff);
-            _f.local_f0 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x12f3, (int)text_buffer, 0xff);
+            _f.local_f0 = (int)text_buffer;
             strcpy((int)(DAT_006dd500 + 0x32), _f.local_f0);
             DAT_006e5778 = 0x6e;
             DAT_006e5790 = 7;
@@ -92,19 +92,19 @@ void FUN_0041f5c0(void)
             _f.local_8 = DAT_0069c998 + DAT_0069c994;
         }
         if (FUN_0041d4d0(DAT_006e9328, _f.local_8) != 0xe) {
-            _f.local_8 = DAT_00716120;
+            _f.local_8 = current_year;
             if (DAT_00645d02 != 0xa) {
                 _f.local_8++;
             }
-            LoadStringA(DAT_006f7348, 0x2009, (int)DAT_006dace0, 0xff);
-            _f.local_f4 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x2009, (int)text_buffer, 0xff);
+            _f.local_f4 = (int)text_buffer;
             sprintf((int)_f.local_d0, _f.local_f4, _f.local_8);
-            LoadStringA(DAT_006f7348, 0x850, (int)DAT_006e8a00, 0xff);
-            _f.local_f8 = (int)DAT_006e8a00;
-            FUN_0044d760(DAT_006e932c, (int)_f.local_d0, _f.local_f8, 0);
+            LoadStringA(app_instance, 0x850, (int)title_buffer, 0xff);
+            _f.local_f8 = (int)title_buffer;
+            FUN_0044d760(main_window, (int)_f.local_d0, _f.local_f8, 0);
             return;
         }
-        if (DAT_0057b2ee != 0 && _f.local_8 < 0x20) {
+        if (network_mode != 0 && _f.local_8 < 0x20) {
             _f.local_d8 = 0x47;
             _f.local_e8 = DAT_006e9328;
             _f.local_e0 = _f.local_8;
@@ -120,8 +120,8 @@ void FUN_0041f5c0(void)
     default:
         _f.local_4 = DAT_0069c998 - DAT_0069c994;
         _f.local_4 = DAT_0069c998;
-        DAT_0069c998 = DAT_00715090 - 4 + DAT_0069c994;
-        DAT_0069c998 = DAT_00715090 - 4;
+        DAT_0069c998 = panel_control - 4 + DAT_0069c994;
+        DAT_0069c998 = panel_control - 4;
         if (((&DAT_0069c998)[0] + 0) != _f.local_4) {
             FUN_0041ec30(_f.local_4, 1);
             FUN_0041ec30(DAT_0069c998, 1);

@@ -5,7 +5,7 @@
 
 extern short DAT_0066d250;
 extern unsigned char DAT_0066d3e0[];
-extern unsigned char DAT_006dc7e0;
+extern unsigned char player_team;
 int rand();
 void FUN_0051fad0(void);
 
@@ -32,5 +32,5 @@ void FUN_0051fad0(void)
     if (jj < 4) {
         FUN_0051fad0();
     }
-    DAT_0066d3e0[0] = DAT_006dc7e0;
+    DAT_0066d3e0[0] = player_team;
 }

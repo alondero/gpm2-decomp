@@ -19,8 +19,8 @@ struct copy94 {
 #pragma pack(pop)
 
 extern int DAT_0054df34;
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_players;
+extern int network_mode;
 extern char DAT_00589f00;
 extern char DAT_005b0af0;
 extern char DAT_005b4300;
@@ -35,7 +35,7 @@ extern char DAT_00661110;
 extern char DAT_00662c80;
 extern char DAT_0066d110;
 extern char DAT_0066d3c0;
-extern char DAT_0066dc37;
+extern char session_type;
 extern char DAT_0066dc40;
 extern char DAT_0066e540;
 extern char DAT_0067d9d0;
@@ -43,16 +43,16 @@ extern short DAT_0067d9d6;
 extern char DAT_0069cbb0;
 extern char DAT_0069ced0;
 extern short DAT_0069cf0e;
-extern char DAT_0069e0f0;
-extern short DAT_0069eb24;
+extern char team_names;
+extern short race_index;
 extern char DAT_006ac440;
-extern char DAT_006adb1e;
+extern char season_number;
 extern char DAT_006b2cd0;
 extern char DAT_006b2e30;
 extern char DAT_006b65f0;
 extern char DAT_006be750;
 extern char DAT_006bec10;
-extern char DAT_006dc7e0;
+extern char player_team;
 extern char DAT_006dfa30;
 extern char DAT_006e8b10;
 extern char DAT_00716118;
@@ -71,7 +71,7 @@ unsigned int FUN_004af9c0(HFILE param_1)
     _lread(param_1, local_8, 2);
     _lread(param_1, &DAT_00716118, 0x132);
     _lread(param_1, &DAT_0069ced0, 0x60);
-    _lread(param_1, &DAT_006dc7e0, 2);
+    _lread(param_1, &player_team, 2);
     _lread(param_1, &DAT_005b0af0, 0x14);
     _lread(param_1, &DAT_006b2e30, 0x2a4);
     _lread(param_1, chassis[0], 0x17a0);
@@ -82,8 +82,8 @@ unsigned int FUN_004af9c0(HFILE param_1)
     _lread(param_1, &DAT_006ac440, 0x94);
     _lread(param_1, &DAT_006b65f0, 0xb90);
     _lread(param_1, &DAT_0066d110, 0x94);
-    _lread(param_1, &DAT_0069eb24, 2);
-    _lread(param_1, &DAT_006adb1e, 1);
+    _lread(param_1, &race_index, 2);
+    _lread(param_1, &season_number, 1);
     _lread(param_1, &DAT_005c80e0, 0x1a);
     _lread(param_1, &DAT_005beb90, 0x954c);
     _lread(param_1, &DAT_0071ac6c, 1);
@@ -106,14 +106,14 @@ unsigned int FUN_004af9c0(HFILE param_1)
     else {
         memset(&DAT_00661110, 0, 0x27);
     }
-    _lread(param_1, &DAT_0066dc37, 1);
-    *(struct copy94 *)&DAT_006ac440 = *(struct copy94 *)(&DAT_006b65f0 + (short)(&DAT_0069cf0e)[DAT_0069eb24] * 0x94);
+    _lread(param_1, &session_type, 1);
+    *(struct copy94 *)&DAT_006ac440 = *(struct copy94 *)(&DAT_006b65f0 + (short)(&DAT_0069cf0e)[race_index] * 0x94);
     DAT_0054df34 = (int)DAT_0067d9d6;
     FUN_00430c60();
-    if (DAT_0057b2ee != 0) {
-        for (local_c = 0; local_c < (&DAT_0057b2ea)[0]; local_c = 1 + local_c) {
+    if (network_mode != 0) {
+        for (local_c = 0; local_c < (&network_players)[0]; local_c = 1 + local_c) {
             strcpy((&DAT_00589f00 + local_c * 0x22) + 4,
-                &DAT_0069e0f0 + (unsigned int)teams[local_c].name * 0x14);
+                &team_names + (unsigned int)teams[local_c].name * 0x14);
         }
     }
     return 1;

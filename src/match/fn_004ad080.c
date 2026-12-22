@@ -12,8 +12,8 @@ extern int DAT_0053e1cc;
 extern char DAT_0053e1e0;
 extern char DAT_0053e23c;
 extern char DAT_0053e23d;
-extern char DAT_006dace0;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern int app_instance;
 extern char DAT_007190d0;
 extern char DAT_007190d4;
 extern int _DAT_0053e190;
@@ -59,35 +59,35 @@ void FUN_004ad080(unsigned int param_1, int param_2)
 
     frame.outer = 0;
     memset(&DAT_0053e1e0, 0x20, 0x73);
-    LoadStringA(DAT_006f7348, 0x17ac, &DAT_006dace0, 0xff);
-    frame.cc = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x17ac, &text_buffer, 0xff);
+    frame.cc = (int)&text_buffer;
     strcpy(&(&DAT_0053e1e0)[0x2e], frame.cc);
     strcpy(&(&DAT_0053e1e0)[0x45], &DAT_007190d0);
     strcpy(&(&DAT_0053e1e0)[0x5c], &DAT_007190d4);
     if ((((param_2 == 1) || (param_2 == 0x80)) || (param_2 == 8)) || (param_2 == 4)) {
-        LoadStringA(DAT_006f7348, 0x17ad, &DAT_006dace0, 0xff);
-        frame.ii = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x17ad, &text_buffer, 0xff);
+        frame.ii = (int)&text_buffer;
         strcpy(&DAT_0053e1e0, frame.ii);
         strcpy(&(&DAT_0053e1e0)[0x17], s___gps_007190d8);
         DAT_0053e1cc = (int)&DAT_007190e0;
     }
     else if ((param_2 == 0x20) || (param_2 == 0x40)) {
-        LoadStringA(DAT_006f7348, 0x17ae, &DAT_006dace0, 0xff);
-        frame.vv = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x17ae, &text_buffer, 0xff);
+        frame.vv = (int)&text_buffer;
         strcpy(&DAT_0053e1e0, frame.vv);
         strcpy(&(&DAT_0053e1e0)[0x17], s___tel_007190e4);
         DAT_0053e1cc = (int)&DAT_007190fc;
     }
     else if ((param_2 == 0x200) || (param_2 == 0x100)) {
-        LoadStringA(DAT_006f7348, 0x17af, &DAT_006dace0, 0xff);
-        frame.ff = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x17af, &text_buffer, 0xff);
+        frame.ff = (int)&text_buffer;
         strcpy(&DAT_0053e1e0, frame.ff);
         strcpy(&(&DAT_0053e1e0)[0x17], s___csu_00719100);
         DAT_0053e1cc = (int)&DAT_00719108;
     }
     else {
-        LoadStringA(DAT_006f7348, 0x17b0, &DAT_006dace0, 0xff);
-        frame.ss = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x17b0, &text_buffer, 0xff);
+        frame.ss = (int)&text_buffer;
         strcpy(&DAT_0053e1e0, frame.ss);
         strcpy(&(&DAT_0053e1e0)[0x17], s___gcf_0071910c);
         DAT_0053e1cc = (int)&DAT_00719114;

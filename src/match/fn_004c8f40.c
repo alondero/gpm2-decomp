@@ -8,7 +8,7 @@ extern unsigned char DAT_0069eb3b;
 extern unsigned char DAT_0069f3e2;
 extern unsigned char DAT_0069f61e;
 extern char DAT_0069f61f;
-extern unsigned char DAT_006adb1e;
+extern unsigned char season_number;
 extern unsigned char DAT_006adb21;
 extern unsigned char DAT_006adb80;
 
@@ -38,7 +38,7 @@ void FUN_004c8f40(void)
     s.local_8 = 0xffffffff;
     if (s.local_c == -1) {
         for (s.local_28 = 0; (int)s.local_28 < 0xd; s.local_28 = s.local_28 + 1) {
-            if (((short)teams[s.local_28].history[DAT_006adb1e - 1].position == 0) &&
+            if (((short)teams[s.local_28].history[season_number - 1].position == 0) &&
                 (teams[s.local_28].control != 2)) {
                 s.local_8 = s.local_28;
                 break;

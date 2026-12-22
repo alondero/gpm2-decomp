@@ -3,8 +3,8 @@
 
 #include "car.h"
 
-extern short DAT_00645d00;
-extern unsigned char DAT_0066dc37;
+extern short focus_car;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 int FUN_004a1850(void);
 unsigned int FUN_004c3230(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
@@ -23,7 +23,7 @@ void FUN_004a18f0(int param_1)
         (int)cars[param_1].best_minutes,
         (int)cars[param_1].best_seconds,
         (int)cars[param_1].best_fraction);
-    if (DAT_0066dc37 == 5) {
+    if (session_type == 5) {
         sVar1 = 2;
     }
     else {
@@ -44,7 +44,7 @@ void FUN_004a18f0(int param_1)
     cars[param_1].sample_count = 0;
     memset((void *)((int)cars[param_1].lap_speed), 0, 0x118);
     memset((void *)((int)cars[param_1].lap_zone), 0, 4);
-    if (((DAT_0066e508 & 7) != 3) && (DAT_00645d00 == param_1)) {
+    if (((DAT_0066e508 & 7) != 3) && (focus_car == param_1)) {
         FUN_004a1850();
     }
 }

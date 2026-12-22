@@ -9,19 +9,19 @@
 #include "driver.h"
 
 extern unsigned int DAT_006b7580;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
 extern unsigned int DAT_00713cf0;
 extern unsigned char DAT_00715f68;
 extern unsigned char DAT_00715f6c;
-extern unsigned char *PTR_s_Brazil_0071e800;
-int FUN_004039a0();
+extern unsigned char *country_names;
+int draw_text();
 unsigned char * FUN_00408860(int param_1);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00414540(unsigned int param_1);
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004a61e0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
 
@@ -44,45 +44,45 @@ void FUN_0042a680(int param_1)
     FUN_0044af20(0x24, 0x143, 0x108, 0x5f, 0);
     f.row = panel_controls[DAT_006b7580].value;
     f.base = (int)&drivers[f.row];
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x268a, &DAT_006dace0, 0xff);
-    f.cache1 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache1, 0x2d, 0x14a, 6);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x268a, &text_buffer, 0xff);
+    f.cache1 = (int)&text_buffer;
+    draw_text(f.cache1, 0x2d, 0x14a, 6);
     f.y = 0x15e;
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x268c, &DAT_006dace0, 0xff);
-    f.cache2 = (int)&DAT_006dace0;
-    f.temp = FUN_004039a0(f.cache2, 0x2d, f.y, 0);
-    DAT_006dd4f8 = 0xb;
-    FUN_004039a0(FUN_00408860((int)*(char *)f.base), f.temp + 5, f.y, 0);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x268c, &text_buffer, 0xff);
+    f.cache2 = (int)&text_buffer;
+    f.temp = draw_text(f.cache2, 0x2d, f.y, 0);
+    text_colour = 0xb;
+    draw_text(FUN_00408860((int)*(char *)f.base), f.temp + 5, f.y, 0);
     f.y = f.y + 0x10;
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x268d, &DAT_006dace0, 0xff);
-    f.cache3 = (int)&DAT_006dace0;
-    f.temp = FUN_004039a0(f.cache3, 0x2d, f.y, 0);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x268d, &text_buffer, 0xff);
+    f.cache3 = (int)&text_buffer;
+    f.temp = draw_text(f.cache3, 0x2d, f.y, 0);
     sprintf(f.text, &DAT_00715f68, (unsigned int)*(unsigned char *)(f.base + 10));
-    DAT_006dd4f8 = 0xb;
-    FUN_004039a0(f.text, f.temp + 5, f.y, 0);
+    text_colour = 0xb;
+    draw_text(f.text, f.temp + 5, f.y, 0);
     f.y = f.y + 0x10;
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1c13, &DAT_006dace0, 0xff);
-    f.cache4 = (int)&DAT_006dace0;
-    f.temp = FUN_004039a0(f.cache4, 0x2d, f.y, 0);
-    DAT_006dd4f8 = 0xb;
-    FUN_004039a0((&PTR_s_Brazil_0071e800)[*(unsigned char *)(f.base + 0x69)], f.temp + 5, f.y, 0);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1c13, &text_buffer, 0xff);
+    f.cache4 = (int)&text_buffer;
+    f.temp = draw_text(f.cache4, 0x2d, f.y, 0);
+    text_colour = 0xb;
+    draw_text((&country_names)[*(unsigned char *)(f.base + 0x69)], f.temp + 5, f.y, 0);
     f.y = f.y + 0x10;
     FUN_00414540(f.row);
-    FUN_004091c0(0, 0xde, 0x14d, 0x40, 0x40, DAT_00713cf0);
+    draw_picture(0, 0xde, 0x14d, 0x40, 0x40, DAT_00713cf0);
     if ((unsigned int)*(unsigned char *)(f.base + 0x30) != 0){
-        DAT_006dd4f8 = 0xdc;
-        LoadStringA(DAT_006f7348, 0x276a, &DAT_006dace0, 0xff);
-        f.cache5 = (int)&DAT_006dace0;
-        f.temp = FUN_004039a0(f.cache5, 0x2d, f.y, 0);
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xdc;
+        LoadStringA(app_instance, 0x276a, &text_buffer, 0xff);
+        f.cache5 = (int)&text_buffer;
+        f.temp = draw_text(f.cache5, 0x2d, f.y, 0);
+        text_colour = 0xb;
         FUN_004a61e0(&DAT_00715f6c, *(unsigned int *)(f.base + 0x2c), f.temp + 5, f.y, 0);
         f.y = f.y + 0x10;
     }
     if (param_1 != 0) {
-        FUN_0044d6a0(0x23, 0x143, 0x108, 0x5f);
+        show_area(0x23, 0x143, 0x108, 0x5f);
     }
 }

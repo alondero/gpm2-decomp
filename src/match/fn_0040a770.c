@@ -6,10 +6,10 @@
 #include <windows.h>
 #undef sprintf
 
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern int main_window;
+extern int app_instance;
 extern char s_1_02b_00715414[];
 extern char s__s__s__s_0071541c[];
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
@@ -23,12 +23,12 @@ void FUN_0040a770(void)
 
     char local_194 [400];
 
-    LoadStringA(DAT_006f7348, 0x251c, &DAT_006e8a00, 0xff);
-    iVar1 = (int)&DAT_006e8a00;
-    LoadStringA(DAT_006f7348, 0x1298, &DAT_006dace0, 0xff);
-    ff = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x251c, &title_buffer, 0xff);
+    iVar1 = (int)&title_buffer;
+    LoadStringA(app_instance, 0x1298, &text_buffer, 0xff);
+    ff = (int)&text_buffer;
     sprintf(local_194, s__s__s__s_0071541c, ff, s_1_02b_00715414, iVar1);
-    LoadStringA(DAT_006f7348, 0x1299, &DAT_006e8a00, 0xff);
-    ss = (int)&DAT_006e8a00;
-    FUN_0044d760(DAT_006e932c, local_194, ss, 0x30);
+    LoadStringA(app_instance, 0x1299, &title_buffer, 0xff);
+    ss = (int)&title_buffer;
+    FUN_0044d760(main_window, local_194, ss, 0x30);
 }

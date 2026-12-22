@@ -4,13 +4,13 @@
 #include "team.h"
 
 extern int DAT_0069c994;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
+extern short player_team;
+extern char text_colour;
 extern char s__d____00717e50[];
 extern char s__d____00717e58[];
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 int sprintf();
 
 void FUN_00476520(int param_1)
@@ -22,7 +22,7 @@ void FUN_00476520(int param_1)
         int local_8;
     } s;
 
-    s.sVar1 = teams[DAT_006dc7e0].line_share[DAT_0069c994].overall;
+    s.sVar1 = teams[player_team].line_share[DAT_0069c994].overall;
     if (DAT_0069c994 == 0) {
         s.local_34 = 0xc5;
     }
@@ -33,15 +33,15 @@ void FUN_00476520(int param_1)
         s.local_34 = 0xda;
     }
     s.local_8 = 0x103;
-    FUN_0049d850(s.local_34, 0x54, 0x28, 0x14);
-    DAT_006dd4f8 = 0xb;
+    restore_area(s.local_34, 0x54, 0x28, 0x14);
+    text_colour = 0xb;
     sprintf(s.local_30, s__d____00717e50, (int)s.sVar1);
-    FUN_004039a0(s.local_30, s.local_34, 0x5a, 6);
-    FUN_0049d850(s.local_8, 0x6a, 0x28, 0x14);
+    draw_text(s.local_30, s.local_34, 0x5a, 6);
+    restore_area(s.local_8, 0x6a, 0x28, 0x14);
     sprintf(s.local_30, s__d____00717e58, 100 - s.sVar1);
-    FUN_004039a0(s.local_30, s.local_8, 0x6a, 0);
+    draw_text(s.local_30, s.local_8, 0x6a, 0);
     if (param_1 == 1) {
-        FUN_0044d6a0(s.local_34, 0x54, 0x28, 0x14);
-        FUN_0044d6a0(s.local_8, 0x6a, 0x28, 0x14);
+        show_area(s.local_34, 0x54, 0x28, 0x14);
+        show_area(s.local_8, 0x6a, 0x28, 0x14);
     }
 }

@@ -9,17 +9,17 @@
 extern int unused_0;
 extern int DAT_005c94e0;
 extern int DAT_005ca010;
-extern unsigned char DAT_0069dc50;
-extern unsigned char DAT_006aceb0;
-extern unsigned char DAT_006b10e0;
-extern unsigned char DAT_006b30e0;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern int DAT_006f7348;
-unsigned char * FUN_004087b0(int param_1);
+extern unsigned char mechanic_names;
+extern unsigned char engineer_names;
+extern unsigned char designer_names;
+extern unsigned char commercial_manager_names;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern int app_instance;
+unsigned char * driver_name(int param_1);
 int FUN_0044d8a0(unsigned int param_1, LPCSTR param_2, LPCSTR param_3, unsigned int param_4);
-char * FUN_00477ad0(char *param_1, char *param_2);
+char * trim_name(char *param_1, char *param_2);
 int sprintf();
 
 void FUN_004cb750(void)
@@ -48,28 +48,28 @@ void FUN_004cb750(void)
         mm.local_194 = mm.local_194 + 1;
         switch(mm.local_19c) {
         case 0:
-            FUN_00477ad0(&DAT_006b10e0 + ww.local_228 * 0x14, mm.local_220);
+            trim_name(&designer_names + ww.local_228 * 0x14, mm.local_220);
             mm.local_198 = 0x23fd;
             break;
         case 1:
-            FUN_00477ad0(&DAT_006aceb0 + ww.local_228 * 0x14, mm.local_220);
+            trim_name(&engineer_names + ww.local_228 * 0x14, mm.local_220);
             mm.local_198 = 0x23fe;
             break;
         case 2:
-            FUN_00477ad0(&DAT_0069dc50 + ww.local_228 * 0x14, mm.local_220);
+            trim_name(&mechanic_names + ww.local_228 * 0x14, mm.local_220);
             mm.local_198 = 0x23ff;
             break;
         case 3:
-            FUN_00477ad0(&DAT_006b30e0 + ww.local_228 * 0x14, mm.local_220);
+            trim_name(&commercial_manager_names + ww.local_228 * 0x14, mm.local_220);
             mm.local_198 = 0x2400;
             break;
         }
-        LoadStringA(DAT_006f7348, mm.local_198, &DAT_006dace0, 0xff);
-        ww.local_22c = &DAT_006dace0;
+        LoadStringA(app_instance, mm.local_198, &text_buffer, 0xff);
+        ww.local_22c = &text_buffer;
         sprintf(pp, ww.local_22c, mm.local_220);
-        LoadStringA(DAT_006f7348, 0x2201, &DAT_006e8a00, 0xff);
-        ww.local_230 = &DAT_006e8a00;
-        FUN_0044d8a0(DAT_006e932c, pp, ww.local_230, 0);
+        LoadStringA(app_instance, 0x2201, &title_buffer, 0xff);
+        ww.local_230 = &title_buffer;
+        FUN_0044d8a0(main_window, pp, ww.local_230, 0);
     }
     mm.local_194 = &DAT_005c94e0 + 1;
     for (jj = 0; jj < DAT_005c94e0; jj = jj + 1) {
@@ -77,14 +77,14 @@ void FUN_004cb750(void)
         mm.local_194 = mm.local_194 + 1;
         ww.local_228 = *mm.local_194;
         mm.local_194 = mm.local_194 + 1;
-        LoadStringA(DAT_006f7348, mm.local_19c + 0x134, &DAT_006e8a00, 0xff);
-        ww.local_234 = &DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x23a0, &DAT_006dace0, 0xff);
-        ww.local_238 = &DAT_006dace0;
-        sprintf(pp, ww.local_238, ww.local_234, FUN_004087b0(ww.local_228));
-        LoadStringA(DAT_006f7348, 0x2201, &DAT_006e8a00, 0xff);
-        ww.local_23c = &DAT_006e8a00;
-        FUN_0044d8a0(DAT_006e932c, pp, ww.local_23c, 0);
+        LoadStringA(app_instance, mm.local_19c + 0x134, &title_buffer, 0xff);
+        ww.local_234 = &title_buffer;
+        LoadStringA(app_instance, 0x23a0, &text_buffer, 0xff);
+        ww.local_238 = &text_buffer;
+        sprintf(pp, ww.local_238, ww.local_234, driver_name(ww.local_228));
+        LoadStringA(app_instance, 0x2201, &title_buffer, 0xff);
+        ww.local_23c = &title_buffer;
+        FUN_0044d8a0(main_window, pp, ww.local_23c, 0);
     }
     DAT_005c94e0 = 0;
     DAT_005ca010 = DAT_005c94e0;

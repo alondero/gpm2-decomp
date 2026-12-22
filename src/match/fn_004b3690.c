@@ -10,7 +10,7 @@ typedef DWORD MCIERROR;
 #undef strcpy
 
 extern unsigned short DAT_006b4754;
-extern unsigned int DAT_006e932c;
+extern unsigned int main_window;
 extern unsigned char DAT_00715008;
 extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
@@ -43,6 +43,6 @@ void FUN_004b3690(unsigned int param_1, LPCSTR param_2)
     strcat(local_6c, param_2);
     strcpy(&DAT_007192c0, local_6c);
     strcpy(&DAT_007191f8, local_6c);
-    FUN_004b3770(0, DAT_006e932c, local_6c);
+    FUN_004b3770(0, main_window, local_6c);
     return;
 }

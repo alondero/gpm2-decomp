@@ -4,8 +4,8 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_006adb24;
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+extern int unused_0;
+int find_driver(unsigned int param_1, unsigned int param_2);
 
 void FUN_004c0ca0(void)
 {
@@ -17,27 +17,27 @@ void FUN_004c0ca0(void)
 
     for (frame.loop = 0; frame.loop < 0xd; frame.loop = frame.loop + 1) {
         if (teams[frame.loop].control == 0) {
-            frame.first = FUN_004417d0(frame.loop, 2) - 1;
+            frame.first = find_driver(frame.loop, 2) - 1;
             if (0 <= frame.first) {
-                frame.second = FUN_004417d0(frame.loop, 1) - 1;
+                frame.second = find_driver(frame.loop, 1) - 1;
                 if ((0 <= frame.second) &&
                     (drivers[frame.second].salary < (unsigned int)drivers[frame.first].salary)) {
                     drivers[frame.second].seat = 2;
                     drivers[frame.first].seat = 1;
                 }
             }
-            frame.first = FUN_004417d0(frame.loop, 1) - 1;
+            frame.first = find_driver(frame.loop, 1) - 1;
             if (0 <= frame.first) {
-                frame.second = FUN_004417d0(frame.loop, 0) - 1;
+                frame.second = find_driver(frame.loop, 0) - 1;
                 if ((0 <= frame.second) &&
                     (drivers[frame.second].salary < (unsigned int)drivers[frame.first].salary)) {
                     drivers[frame.second].seat = 1;
                     drivers[frame.first].seat = 0;
                 }
             }
-            frame.first = FUN_004417d0(frame.loop, 2) - 1;
+            frame.first = find_driver(frame.loop, 2) - 1;
             if (0 <= frame.first) {
-                frame.second = FUN_004417d0(frame.loop, 1) - 1;
+                frame.second = find_driver(frame.loop, 1) - 1;
                 if ((0 <= frame.second) &&
                     (drivers[frame.second].salary < (unsigned int)drivers[frame.first].salary)) {
                     drivers[frame.second].seat = 2;

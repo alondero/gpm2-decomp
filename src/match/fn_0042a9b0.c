@@ -7,7 +7,7 @@ extern unsigned int DAT_0069c994;
 extern unsigned int DAT_006b7428;
 extern unsigned int DAT_006b7580;
 extern unsigned int DAT_006e8b04;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control;
 int FUN_00406e20(unsigned char param_1);
 int FUN_00415ee0(void);
 int FUN_00416e90(void);
@@ -18,7 +18,7 @@ void FUN_0042a9b0(void)
 {
     int iVar1;
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         FUN_00406e20(4);
         FUN_00415ee0();
@@ -33,7 +33,7 @@ void FUN_0042a9b0(void)
         break;
     default:
         iVar1 = DAT_006b7580;
-        DAT_006b7580 = DAT_00715090;
+        DAT_006b7580 = panel_control;
         FUN_0042a4c0(iVar1, 1);
         FUN_0042a4c0(DAT_006b7580, 1);
         FUN_0042a680(1);

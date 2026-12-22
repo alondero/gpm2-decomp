@@ -11,12 +11,12 @@ extern unsigned char DAT_00692f74;
 extern unsigned char DAT_00692f78;
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044ff50(int param_1);
 
 void FUN_0046d490(int param_1, int param_2)
@@ -40,25 +40,25 @@ void FUN_0046d490(int param_1, int param_2)
     }
     frame.row = frame.row + frame.start;
     frame.base = frame.base + frame.start;
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     for (frame.loop = frame.start; frame.limit >= (frame.loop + 0); frame.loop = frame.loop + 1) {
         FUN_0044af20(page_controls[frame.row].left + 0x14,
             page_controls[frame.row].top, 0x4a, 0x13, 0);
-        LoadStringA(DAT_006f7348,
+        LoadStringA(app_instance,
             chassis[DAT_0069c994][DAT_0069c998].suspension[(&frame.loop)[0]] +
-            0x3ab7, &DAT_006dace0, 0xff);
-        frame.text = &DAT_006dace0;
-        FUN_004039a0(frame.text, page_controls[frame.row].left + 0x18,
+            0x3ab7, &text_buffer, 0xff);
+        frame.text = &text_buffer;
+        draw_text(frame.text, page_controls[frame.row].left + 0x18,
             page_controls[frame.row].top + 3, 0);
         frame.row = frame.row + 1;
     }
     if (param_2 != 0) {
         if (param_1 == -1) {
-            FUN_0044d6a0(page_controls[frame.base].left + 0x14,
+            show_area(page_controls[frame.base].left + 0x14,
                 page_controls[frame.base].top, 200, 0x3c);
         }
         else {
-            FUN_0044d6a0(page_controls[frame.base].left + 0x14,
+            show_area(page_controls[frame.base].left + 0x14,
                 page_controls[frame.base].top, 100, 0x14);
         }
     }

@@ -31,7 +31,7 @@ extern unsigned int _DAT_0069f4ec;
 int FUN_0040d760(void);
 int FUN_00430f10(void);
 int FUN_0043cad0(void);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_00444910(void);
 int FUN_00447820(void);
 int FUN_00447990(void);
@@ -68,14 +68,14 @@ void FUN_0043c3a0(void)
     else if (teams[f.row].field_774 == 3) {
         DAT_0069eb3b = 0;
         DAT_006a5efb = 1;
-        f.result = FUN_004417d0(8, 0);
+        f.result = find_driver(8, 0);
         if (f.result != 0) {
             f.result = f.result - 1;
             for (f.values[10] = 0; f.values[10] < 5; f.values[10] = f.values[10] + 1) {
                 (&DAT_006adb2b)[f.values[10] + f.result * 0xae] = 4;
             }
         }
-        f.result = FUN_004417d0(8, 1);
+        f.result = find_driver(8, 1);
         if (f.result != 0) {
             f.result = f.result - 1;
             for (f.values[10] = 0; f.values[10] < 5; f.values[10] = f.values[10] + 1) {

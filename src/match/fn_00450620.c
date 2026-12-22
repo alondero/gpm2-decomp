@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00450620.
 
-extern int DAT_006e932c;
+extern int main_window;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
 void FUN_00450620()
 {
-    KillTimer(DAT_006e932c, 0xa);
-    KillTimer(DAT_006e932c, 0xb);
+    KillTimer(main_window, 0xa);
+    KillTimer(main_window, 0xb);
 }

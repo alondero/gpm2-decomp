@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6b20.
 
-extern int DAT_0057b2ea;
+extern int network_players;
 extern char DAT_005c94a0[];
 extern char DAT_005c94a4[];
-extern int DAT_006b75f0;
+extern int saved_screen;
 
 int FUN_004d6b20(int param_1)
 {
@@ -21,7 +21,7 @@ int FUN_004d6b20(int param_1)
 
     _f.local_10 = *(int *)(DAT_005c94a0 + param_1 * 0xc);
     _f.local_14 = *(int *)(DAT_005c94a4 + param_1 * 0xc);
-    for (_f.local_4 = 0; ((&DAT_0057b2ea)[0] + 0) > _f.local_4; _f.local_4++) {
+    for (_f.local_4 = 0; ((&network_players)[0] + 0) > _f.local_4; _f.local_4++) {
         if (((&param_1)[0] + 0) != _f.local_4) {
             _f.local_8 = *(int *)(DAT_005c94a0 + _f.local_4 * 0xc);
             _f.local_c = *(int *)(DAT_005c94a4 + _f.local_4 * 0xc);
@@ -47,7 +47,7 @@ int FUN_004d6b20(int param_1)
             _f.local_14 += 0x10;
             break;
         }
-        _f.local_18 = *(unsigned char *)(_f.local_14 * 0x280 + _f.local_10 + DAT_006b75f0);
+        _f.local_18 = *(unsigned char *)(_f.local_14 * 0x280 + _f.local_10 + saved_screen);
         if (_f.local_18 > 0xc8) {
             return 5;
         }

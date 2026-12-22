@@ -15,12 +15,12 @@ extern int DAT_0057b2c0;
 extern int DAT_0057b2c4;
 extern int DAT_0057b2ca;
 extern int DAT_0057b2ce;
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_players;
+extern int network_mode;
 extern int DAT_0057b2f2;
 extern int DAT_0057b2f6;
 extern int DAT_0057b2fa;
-extern int DAT_006e932c;
+extern int main_window;
 extern unsigned char DAT_0071ba00;
 extern int _DAT_0054e6c8;
 extern int _DAT_0054e6d0;
@@ -38,8 +38,8 @@ int FUN_005048f0(unsigned int param_1, unsigned int param_2, unsigned int param_
     int local_10;
 
     bVar4 = 0;
-    DAT_0057b2ea = 0;
-    DAT_0057b2ee = 0;
+    network_players = 0;
+    network_mode = 0;
     DAT_0057b2c0 = param_2;
     DAT_0057b2c4 = param_1;
     DAT_0057b2f6 = 0;
@@ -77,7 +77,7 @@ int FUN_005048f0(unsigned int param_1, unsigned int param_2, unsigned int param_
     *(unsigned int *)((int)puVar1 + 0x83a) = 0xffffff;
     *(unsigned int *)((int)puVar1 + 0x7ea) = 1;
     *(unsigned int *)((int)puVar1 + 0x7ee) = 1;
-    *(unsigned int *)((int)puVar1 + 0x876) = DAT_006e932c;
+    *(unsigned int *)((int)puVar1 + 0x876) = main_window;
     *(HANDLE *)((int)puVar1 + 0x86a) = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 1, 1, (LPCSTR)0x0);
     if (*(int *)((int)puVar1 + 0x86a) == 0) {
         CloseHandle(*(HANDLE *)((int)puVar1 + 0x8a2));

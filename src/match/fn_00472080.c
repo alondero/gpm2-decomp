@@ -3,7 +3,7 @@
 
 extern short DAT_00645d02;
 extern int DAT_0069c994;
-extern int DAT_00717610;
+extern int active_control;
 extern char DAT_00717d58;
 extern char DAT_00717d5c;
 int FUN_00409dc0(char param_1);
@@ -15,7 +15,7 @@ int FUN_004c3df0(void);
 
 void FUN_00472080(void)
 {
-    switch (DAT_00717610) {
+    switch (active_control) {
     case 0:
         if (DAT_00645d02 != 10) {
             FUN_00409dc0(0);

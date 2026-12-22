@@ -4,8 +4,8 @@
 #include "car.h"
 #include "driver.h"
 
-extern char DAT_00645fca;
-extern unsigned char DAT_0066dc37;
+extern char weather_now;
+extern unsigned char session_type;
 extern short DAT_0069cefa;
 
 void FUN_004952d0(int param_1)
@@ -85,30 +85,30 @@ void FUN_004952d0(int param_1)
     else {
         local_4_l = (char)drivers[cars[param_1].driver].wet_weather;
         local_c_g = cars[param_1].tyres[cars[param_1].tyre_set].compound;
-        if (DAT_00645fca >= 2) {
-            local_10_f += DAT_00645fca * 0x7530 + 0xfa0;
-            if (DAT_00645fca > local_4_l) {
-                local_14_b -= (DAT_00645fca - local_4_l) * 0x19;
+        if (weather_now >= 2) {
+            local_10_f += weather_now * 0x7530 + 0xfa0;
+            if (weather_now > local_4_l) {
+                local_14_b -= (weather_now - local_4_l) * 0x19;
                 if (local_c_g != 6) {
-                    local_14_b -= (DAT_00645fca - local_4_l) * 0xc8;
+                    local_14_b -= (weather_now - local_4_l) * 0xc8;
                 }
             }
-            local_10_f += *(int *)((char *)&local_8c_p + (local_c_g - 6) * 0x14 + DAT_00645fca * 4) * 0x2710;
+            local_10_f += *(int *)((char *)&local_8c_p + (local_c_g - 6) * 0x14 + weather_now * 4) * 0x2710;
         }
         else {
-            local_10_f += *(int *)((char *)&local_8c_p + (local_c_g - 6) * 0x14 + DAT_00645fca * 4) * 0x1f4;
+            local_10_f += *(int *)((char *)&local_8c_p + (local_c_g - 6) * 0x14 + weather_now * 4) * 0x1f4;
         }
         local_8 = cars[param_1].field_576 - DAT_0069cefa;
         local_8 += cars[param_1].fuel_laps * 2;
         if (cars[param_1].fuel_laps > 7) {
             local_8 += (cars[param_1].fuel_laps - 7) * 0x64;
         }
-        if (cars[param_1].laps_since_pit < 5 && DAT_0066dc37 == 5) {
+        if (cars[param_1].laps_since_pit < 5 && session_type == 5) {
             local_10_f += (5 - cars[param_1].laps_since_pit) * 0x1770;
         }
         local_10_f += local_8 * 0x16;
         local_14_b -= local_10_f / 0x64;
-        if (DAT_00645fca >= 2) {
+        if (weather_now >= 2) {
         }
         else {
             if (local_90_a < 0xb) {

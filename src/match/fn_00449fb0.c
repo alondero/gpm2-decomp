@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x00449fb0.
 
 extern int DAT_006be738;
-extern int DAT_006be744;
+extern int panel_y;
 extern int DAT_006dc704;
-extern int DAT_006e8eec;
+extern int panel_x;
 extern int DAT_006f7374;
 extern char DAT_00717420[];
 extern char DAT_00717424[];
@@ -25,10 +25,10 @@ void FUN_00449fb0(int param_1)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = DAT_006e8eec;
-    _f.local_8 = DAT_006be744;
-    DAT_006e8eec = 0;
-    DAT_006be744 = 0;
+    _f.local_4 = panel_x;
+    _f.local_8 = panel_y;
+    panel_x = 0;
+    panel_y = 0;
     DAT_006dc704 = DAT_006be738;
     DAT_006f7374 = DAT_006dc704;
     if ((param_1 & 1) != 0 || (param_1 & 4) != 0) {
@@ -55,6 +55,6 @@ void FUN_00449fb0(int param_1)
             }
         }
     }
-    DAT_006e8eec = _f.local_4;
-    DAT_006be744 = _f.local_8;
+    panel_x = _f.local_4;
+    panel_y = _f.local_8;
 }

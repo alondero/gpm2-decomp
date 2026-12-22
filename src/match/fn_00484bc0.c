@@ -6,7 +6,7 @@
 extern unsigned int DAT_0058abe0;
 extern unsigned char DAT_00690a10;
 extern unsigned int DAT_00695f00;
-extern char DAT_006e8ef0;
+extern char ui_mode;
 extern unsigned char DAT_00718880;
 int FUN_0044eb90(int param_1, unsigned int param_2);
 int FUN_0044ff50(int param_1);
@@ -26,7 +26,7 @@ void FUN_00484bc0(int param_1)
     } s;
 
     s.local_10 = 0;
-    if ((DAT_006e8ef0 == 0xb) && (DAT_00695f00 == (unsigned int)FUN_00481250) && (DAT_0058abe0 == (unsigned int)FUN_00481250)){
+    if ((ui_mode == 0xb) && (DAT_00695f00 == (unsigned int)FUN_00481250) && (DAT_0058abe0 == (unsigned int)FUN_00481250)){
         goto body;
     }
     goto end;

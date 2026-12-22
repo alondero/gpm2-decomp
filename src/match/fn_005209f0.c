@@ -4,7 +4,7 @@
 #include "car.h"
 
 extern unsigned char DAT_006510d1;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern char DAT_0066dea0[];
 extern char DAT_0066dea4[];
 extern char DAT_0066dea8[];
@@ -35,7 +35,7 @@ void FUN_005209f0(int param_1, int param_2, int param_3)
         _f.local_14 = cars[param_1].team;
         _f.local_8 = cars[param_1].driver;
     }
-    if (DAT_0066dc37 == 5) {
+    if (session_type == 5) {
         switch (param_3) {
         case 2:
         case 4:

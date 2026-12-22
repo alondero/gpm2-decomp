@@ -4,7 +4,7 @@
 extern int DAT_006be740;
 extern char DAT_006becd0[];
 extern char DAT_006cccd0[];
-extern int DAT_006dd4f4;
+extern int framebuffer;
 extern int DAT_006dfb08;
 extern int DAT_006e5714;
 extern int DAT_006e5718;
@@ -30,7 +30,7 @@ void FUN_00408c30(char param_1, char param_2, int param_3, int param_4)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = DAT_006dd4f4;
+    _f.local_8 = framebuffer;
     _f.local_c = (int)DAT_006e9340;
     switch (param_2) {
     case 2:

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004052d0.
 
-extern unsigned int DAT_006dd4f4;
+extern unsigned int framebuffer;
 extern unsigned int DAT_006dfb08;
 
 void FUN_004052d0(int param_1, int param_2, int param_3, int param_4, unsigned int param_5)
@@ -14,7 +14,7 @@ void FUN_004052d0(int param_1, int param_2, int param_3, int param_4, unsigned i
         int local_8;
     } f;
 
-    f.local_14 = (unsigned char *)DAT_006dd4f4;
+    f.local_14 = (unsigned char *)framebuffer;
     f.cache_x = param_1;
     f.cache_y = param_2;
     DAT_006dfb08 = param_5;

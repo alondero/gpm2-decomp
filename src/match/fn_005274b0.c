@@ -6,9 +6,9 @@ extern char DAT_00527fb0[];
 extern char DAT_0066d270[];
 extern char DAT_0066d274[];
 extern int DAT_0066d3ac;
-extern char DAT_006dace0[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int FUN_00405b30();
 extern int FUN_00405c90();
 extern int FUN_00406770();
@@ -55,27 +55,27 @@ void FUN_005274b0(void)
                 }
             }
             else {
-                FUN_004f7d80(0, DAT_006e932c);
+                FUN_004f7d80(0, main_window);
             }
         }
         else {
             goto LAB_00527671;
             switch (*(int *)(DAT_0066d274 + DAT_0066d3ac * 0xc)) {
             case 0x1b:
-                LoadStringA(DAT_006f7348, 0x2701, (int)DAT_006dace0, 0xff);
-                _f.local_cc = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x2701, (int)text_buffer, 0xff);
+                _f.local_cc = (int)text_buffer;
                 strcpy((int)_f.local_c8, _f.local_cc);
                 break;
             default:
-                LoadStringA(DAT_006f7348, 0x26da, (int)DAT_006dace0, 0xff);
-                _f.local_d0 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x26da, (int)text_buffer, 0xff);
+                _f.local_d0 = (int)text_buffer;
                 strcpy((int)_f.local_c8, _f.local_d0);
                 break;
             }
             FUN_00405b30((int)_f.local_c8, 0x140, 0x100, 0, (int)DAT_00527690, (int)DAT_00527fb0);
             FUN_00405c90(1);
             FUN_00406770(0);
-            FUN_004f7d80(0, DAT_006e932c);
+            FUN_004f7d80(0, main_window);
             goto LAB_00527676;
         LAB_00527671:
             ;

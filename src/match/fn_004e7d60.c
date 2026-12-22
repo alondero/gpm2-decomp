@@ -12,10 +12,10 @@ extern char DAT_005b7a30;
 extern int DAT_005bb144;
 extern short DAT_00645d02;
 extern int DAT_0069c994;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int main_window;
+extern int panel_control;
+extern int active_control;
 extern char DAT_0071ac6c;
 extern unsigned char DAT_0071ac70;
 extern char DAT_0071ac74;
@@ -36,11 +36,11 @@ void FUN_004e7d60(void)
     HMENU hh;
     int local_c;
 
-    if (DAT_006e8ef0 == '\n') {
-        local_c = panel_controls[DAT_00715090].value;
+    if (ui_mode == '\n') {
+        local_c = panel_controls[panel_control].value;
     }
     else {
-        local_c = page_controls[DAT_00717610].value;
+        local_c = page_controls[active_control].value;
     }
     switch(local_c) {
     case 1:
@@ -77,7 +77,7 @@ void FUN_004e7d60(void)
         FUN_0044ead0(0);
         break;
     case 4:
-        hh = GetSystemMenu(DAT_006e932c, 0);
+        hh = GetSystemMenu(main_window, 0);
         AppendMenuA(hh, 0x800, 100, (LPCSTR)0x0);
         AppendMenuA(hh, 0, 100, s_Click_Me_For_A_Cheat__0071afc0);
         break;

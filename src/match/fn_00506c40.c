@@ -15,9 +15,9 @@ extern int DAT_0057b294;
 extern char DAT_0057b2a0[];
 extern int DAT_0057b2c0;
 extern int DAT_0057b2ca;
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_players;
+extern int network_mode;
 extern int DAT_0057b2f6;
 extern char DAT_00589f1c[];
 extern int DAT_0071b944;
@@ -34,7 +34,7 @@ extern int memset();
 extern int sprintf();
 extern int strlen();
 
-int FUN_00506c40(int param_1, int param_2, int param_3, int param_4, int param_5)
+int send_packet(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
 #pragma pack(push, 1)
     struct {
@@ -72,7 +72,7 @@ int FUN_00506c40(int param_1, int param_2, int param_3, int param_4, int param_5
 #pragma pack(pop)
 
     _f.local_24 = DAT_0057b2c0;
-    if (DAT_0071b944 == 0 && DAT_0057b2ee == 1) {
+    if (DAT_0071b944 == 0 && network_mode == 1) {
         return 0;
     }
     if (DAT_0071b9e0 == 0) {
@@ -81,7 +81,7 @@ int FUN_00506c40(int param_1, int param_2, int param_3, int param_4, int param_5
     }
 LAB_00506c8e:
     ;
-    if (DAT_0057b2ee == 0x63 || DAT_0057b2ee == 1) {
+    if (network_mode == 0x63 || network_mode == 1) {
         _f.local_28 = DAT_0057b2ca;
         if (_f.local_28 == 0) {
             return 0;
@@ -96,12 +96,12 @@ LAB_00506c8e:
         }
     }
     else {
-        if (DAT_0057b2ee == 2) {
+        if (network_mode == 2) {
         }
     }
     _f.local_4c = (int)&param_5;
     FUN_005080d0();
-    if (DAT_0057b2ee == 0x63 || DAT_0057b2ee == 1) {
+    if (network_mode == 0x63 || network_mode == 1) {
         (*(int (__fastcall *)(int))*(int *)(*(int *)(_f.local_28 + 0x866) + 0x54))(*(int *)(_f.local_28 + 0x866));
     }
     DAT_0055dc00 = 0;
@@ -109,31 +109,31 @@ LAB_00506c8e:
     case 0xfb:
     case 0xfe:
         _f.local_14 = 0;
-        _f.local_4 = DAT_0057b2ea - 1;
+        _f.local_4 = network_players - 1;
         break;
     case 0xfd:
         _f.local_14 = 1;
-        _f.local_4 = DAT_0057b2ea - 1;
+        _f.local_4 = network_players - 1;
         break;
     case 0xfc:
         _f.local_4 = 0;
         _f.local_14 = _f.local_4;
         break;
     case 0xff:
-        _f.local_4 = DAT_0057b2e6;
+        _f.local_4 = network_player;
         _f.local_14 = _f.local_4;
         break;
     default:
         _f.local_4 = param_3;
         _f.local_14 = _f.local_4;
-        if (param_3 < 0 || (DAT_0057b2ea + 0) <= param_3) {
+        if (param_3 < 0 || (network_players + 0) <= param_3) {
             return 0;
         }
         break;
     }
     _f.local_40 = 0x1f;
     _f.local_3e = param_1;
-    _f.local_36 = DAT_0057b2e6;
+    _f.local_36 = network_player;
     switch (param_1) {
     case 0:
         _f.local_4c += 4;
@@ -196,7 +196,7 @@ LAB_00506c8e:
     DAT_0054e8c8 = _f.local_18;
     if (param_1 == 3) {
         for (_f.local_8 = _f.local_14; _f.local_4 >= _f.local_8; _f.local_8++) {
-            if ((((&DAT_0057b2e6)[0] + 0) == _f.local_8 && param_3 != 0xfe) || ((&DAT_0057b2e6)[0] + 0) != _f.local_8) {
+            if ((((&network_player)[0] + 0) == _f.local_8 && param_3 != 0xfe) || ((&network_player)[0] + 0) != _f.local_8) {
                 (*(int *)(_f.local_2c + 0x18))++;
                 if (_f.local_2c != (int)DAT_0055d530) {
                     DAT_0055d548++;
@@ -211,7 +211,7 @@ LAB_00506c8e:
     }
     memset((int)DAT_0054e9a0, 0, 0x10);
     for (_f.local_8 = _f.local_14; _f.local_4 >= _f.local_8; _f.local_8++) {
-        if (((&DAT_0057b2e6)[0] + 0) == _f.local_8) {
+        if (((&network_player)[0] + 0) == _f.local_8) {
             if (param_3 != 0xfe) {
                 FUN_00509b10("Self-Process msg:");
                 FUN_005072d0((int)&_f.local_40, _f.local_18);
@@ -228,9 +228,9 @@ LAB_00506c8e:
             if (_f.local_3e == 0x17) {
                 FUN_00509b10("Send SM_MSG_LOAD_NET_FILE");
             }
-            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + DAT_0057b2e6 * 0x22), *(int *)(DAT_00589f1c + _f.local_8 * 0x22), 1, (int)DAT_0054e9b0, _f.local_3a + 0x13);
+            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.local_8 * 0x22), 1, (int)DAT_0054e9b0, _f.local_3a + 0x13);
             goto LAB_005071e3;
-            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + DAT_0057b2e6 * 0x22), *(int *)(DAT_00589f1c + _f.local_8 * 0x22), 0, (int)DAT_0054e9b0, _f.local_3a + 0x13);
+            _f.local_58 = FUN_00538510(*(int *)(DAT_00589f1c + network_player * 0x22), *(int *)(DAT_00589f1c + _f.local_8 * 0x22), 0, (int)DAT_0054e9b0, _f.local_3a + 0x13);
         LAB_005071e3:
             ;
             if (_f.local_58 >= 0) {
@@ -238,7 +238,7 @@ LAB_00506c8e:
                 _f.local_5e = _f.local_6a;
                 _f.local_6a = 0xc;
                 _f.local_6c = 1;
-                if (DAT_0057b2e6 == 0) {
+                if (network_player == 0) {
                     _f.local_62 = 1;
                 }
                 else {

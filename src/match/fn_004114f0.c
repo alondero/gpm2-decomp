@@ -4,14 +4,14 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_mode;
 extern unsigned int DAT_00589fa8;
 extern unsigned char DAT_00589fd8;
 extern unsigned char DAT_006b3d28;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 extern char s_Grand_Prix_Manager_2_00715030[];
 int FUN_0040d760(void);
 int FUN_00411b80(unsigned int param_1);
@@ -28,19 +28,19 @@ void FUN_004114f0(unsigned char *param_1)
     if (param_1 == (unsigned char *)0x0) {
         param_1 = f.local_8;
     }
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) {
-        LoadStringA(DAT_006f7348, 0x3b20, &DAT_006dace0, 0xff);
-        *(int *)&f.string_ptr = (int)&DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, *(int *)&f.string_ptr, s_Grand_Prix_Manager_2_00715030, 0);
+    if ((network_mode != 0) && (network_player != 0)) {
+        LoadStringA(app_instance, 0x3b20, &text_buffer, 0xff);
+        *(int *)&f.string_ptr = (int)&text_buffer;
+        FUN_0044d760(main_window, *(int *)&f.string_ptr, s_Grand_Prix_Manager_2_00715030, 0);
     }
     else {
         DAT_00589fa8 = 1;
         if (FUN_004ac150(8, param_1) == 0) {
-            if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
+            if ((network_mode != 0) && (network_player == 0)) {
                 DAT_00589fd8 = 1;
                 FUN_00507f90(2000);
                 FUN_00411b80(0x20);
-                if (DAT_0057b2ee == 2) {
+                if (network_mode == 2) {
                     FUN_00507f90(2000);
                     FUN_00507c60();
                 }

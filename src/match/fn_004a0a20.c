@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 
 int FUN_004a0a20(int param_1)
 {
@@ -19,8 +19,8 @@ int FUN_004a0a20(int param_1)
     f.unused2 = 0;
     do {
         if (cars[f.index].position == param_1) {
-            if ((cars[f.index].status == DAT_0066dc37) ||
-                ((unsigned int)cars[f.index].status == DAT_0066dc37 + 0x14)) {
+            if ((cars[f.index].status == session_type) ||
+                ((unsigned int)cars[f.index].status == session_type + 0x14)) {
                 f.valid = 1;
             }
             else {

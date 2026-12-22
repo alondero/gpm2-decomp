@@ -11,18 +11,18 @@ extern int DAT_006ba648;
 extern char DAT_006ba680[];
 extern char DAT_006ba681[];
 extern unsigned char DAT_006ba6f1;
-extern int DAT_006be734;
-extern char DAT_006dace0[];
+extern int mouse_y;
+extern char text_buffer[];
 extern char DAT_006e574c[];
-extern char DAT_006e8a00[];
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
+extern char title_buffer[];
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
 extern char DAT_0071540c;
 extern char DAT_007159b4[];
-extern int DAT_00717610;
-extern int FUN_00403340();
+extern int active_control;
+extern int load_file();
 extern int FUN_0040b0a0();
 extern int FUN_0040eec0();
 extern int FUN_0040f060();
@@ -53,18 +53,18 @@ void FUN_0040f100(void)
 #pragma pack(pop)
 
     _f.local_3c = 0;
-    if (DAT_006e8ef0 == 0xa) {
-        _f.local_b8 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+    if (ui_mode == 0xa) {
+        _f.local_b8 = *(int *)(DAT_006e574c + (panel_control << 6));
     }
     else {
-        _f.local_b8 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+        _f.local_b8 = *(int *)(DAT_00692f9c + (active_control << 6));
     }
     switch (_f.local_b8) {
     case 0xa:
         FUN_0040b0a0();
         return;
     case 0xb:
-        FUN_00403340((int)DAT_007159b4, (int)_f.local_b4, 0x76);
+        load_file((int)DAT_007159b4, (int)_f.local_b4, 0x76);
         DAT_006ba6f1 = 0;
         for (_f.local_3c = 0; _f.local_3c < 0x30; _f.local_3c++) {
             *(char *)(DAT_006ba681 + _f.local_3c * 2) = 0;
@@ -133,8 +133,8 @@ void FUN_0040f100(void)
         FUN_0040b0a0();
         return;
     case 4:
-        _f.local_8 = (DAT_006be734 - 0x42) / 0x14;
-        _f.local_8 = _f.local_8 * 1 + (DAT_00717610 - 7) * 0xe;
+        _f.local_8 = (mouse_y - 0x42) / 0x14;
+        _f.local_8 = _f.local_8 * 1 + (active_control - 7) * 0xe;
         if (_f.local_8 < 0x2a && _f.local_8 != DAT_0069c994) {
             _f.local_3c = DAT_0069c994;
             DAT_0069c994 = -1;
@@ -144,27 +144,27 @@ void FUN_0040f100(void)
         }
         return;
     case 5:
-        _f.local_8 = DAT_00717610 - 0xa;
+        _f.local_8 = active_control - 0xa;
         if (_f.local_8 < 0x2a) {
             if (*(unsigned char *)(DAT_006ba681 + _f.local_8 * 2) != 0) {
                 *(char *)(DAT_006ba681 + _f.local_8 * 2) = *(unsigned char *)(DAT_006ba681 + _f.local_8 * 2) ^ 1;
                 DAT_006ba6f1--;
-                FUN_00472f60(DAT_00717610, 0);
-                FUN_0044eb90(DAT_00717610, 0);
+                FUN_00472f60(active_control, 0);
+                FUN_0044eb90(active_control, 0);
             }
             else {
                 if (DAT_006ba6f1 < 0xa) {
                     *(char *)(DAT_006ba681 + _f.local_8 * 2) = *(unsigned char *)(DAT_006ba681 + _f.local_8 * 2) ^ 1;
                     DAT_006ba6f1++;
-                    FUN_00472f60(DAT_00717610, 0);
-                    FUN_0044eb90(DAT_00717610, 0);
+                    FUN_00472f60(active_control, 0);
+                    FUN_0044eb90(active_control, 0);
                 }
                 else {
-                    LoadStringA(DAT_006f7348, 0x21fb, (int)DAT_006e8a00, 0xff);
-                    _f.local_bc = (int)DAT_006e8a00;
-                    LoadStringA(DAT_006f7348, 0x21fa, (int)DAT_006dace0, 0xff);
-                    _f.local_c0 = (int)DAT_006dace0;
-                    FUN_0044d760(DAT_006e932c, _f.local_c0, _f.local_bc, 0);
+                    LoadStringA(app_instance, 0x21fb, (int)title_buffer, 0xff);
+                    _f.local_bc = (int)title_buffer;
+                    LoadStringA(app_instance, 0x21fa, (int)text_buffer, 0xff);
+                    _f.local_c0 = (int)text_buffer;
+                    FUN_0044d760(main_window, _f.local_c0, _f.local_bc, 0);
                     return;
                 }
             }
@@ -172,8 +172,8 @@ void FUN_0040f100(void)
         return;
     case 6:
         DAT_0071540c = (unsigned char)DAT_0071540c ^ 1;
-        FUN_00472f60(DAT_00717610, 0);
-        FUN_0044eb90(DAT_00717610, 0);
+        FUN_00472f60(active_control, 0);
+        FUN_0044eb90(active_control, 0);
         return;
     }
 }

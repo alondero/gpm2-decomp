@@ -12,19 +12,19 @@
 
 extern unsigned int DAT_0054dfb0;
 extern unsigned int DAT_0054e134;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern short DAT_00638bb0;
 extern unsigned char DAT_00645de0;
 extern unsigned char DAT_00651250;
 extern unsigned char DAT_00651252;
 extern unsigned char DAT_00651254;
 extern short DAT_0066d40a;
-extern unsigned char DAT_0066dc37;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
-unsigned char * FUN_004087b0(int param_1);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+extern unsigned char session_type;
+extern unsigned char text_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
+unsigned char * driver_name(int param_1);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_0051f4e0(int param_1, int param_2);
 int FUN_0052e690(unsigned int param_1, int param_2, int param_3);
@@ -58,11 +58,11 @@ void FUN_0051eff0(void)
         if (cars[f.loop].state == 0x8e) continue;
         f.random = ((int)(char)drivers[cars[f.loop].driver].experience * 0x23 + 0x1a) * rand() / 0x7fff;
         if ((f.random == 0) && (!f.flag)) {
-            if (DAT_0066dc37 == 5) {
+            if (session_type == 5) {
                 cars[f.loop].state = 0x8f;
-                LoadStringA(DAT_006f7348, 0x2345, &DAT_006dace0, 0xff);
-                f.cache1 = (int)&DAT_006dace0;
-                sprintf(f.text, f.cache1, FUN_004087b0((int)cars[f.loop].driver));
+                LoadStringA(app_instance, 0x2345, &text_buffer, 0xff);
+                f.cache1 = (int)&text_buffer;
+                sprintf(f.text, f.cache1, driver_name((int)cars[f.loop].driver));
                 *(unsigned short *)(&DAT_00651250 + f.loop * 0xe) =
                     cars[f.loop].driver;
                 *(unsigned short *)(&DAT_00651252 + f.loop * 0xe) =
@@ -72,7 +72,7 @@ void FUN_0051eff0(void)
                 FUN_004b4010(0x40, 0, 1, (int)(char)drivers[cars[f.loop].driver].id
                     , 0, 0, 0);
             }
-            else if (DAT_0066dc37 == 4) {
+            else if (session_type == 4) {
                 DAT_0054dfb0 = 1;
                 DAT_0054e134 = f.loop;
                 (&DAT_00645de0)[f.loop] = 1;
@@ -80,23 +80,23 @@ void FUN_0051eff0(void)
                 f.counter = 0x82;
                 cars[f.loop].track_position = (&DAT_00638bb0)[f.counter];
                 f.counter = f.counter + 1;
-                FUN_0049d850((int)cars[f.loop].x,
+                restore_area((int)cars[f.loop].x,
                     (int)cars[f.loop].y, 8, 8);
                 FUN_0051f4e0(f.loop, 10);
-                LoadStringA(DAT_006f7348, 0x2346, &DAT_006dace0, 0xff);
-                f.cache2 = (int)&DAT_006dace0;
-                sprintf(f.text, f.cache2, FUN_004087b0((int)cars[f.loop].driver));
+                LoadStringA(app_instance, 0x2346, &text_buffer, 0xff);
+                f.cache2 = (int)&text_buffer;
+                sprintf(f.text, f.cache2, driver_name((int)cars[f.loop].driver));
             }
             FUN_0052e690(0xc, f.loop, 0xffffffff);
-            if (DAT_0057b2ee != 0) {
-                LoadStringA(DAT_006f7348, 0x2347, &DAT_006dace0, 0xff);
-                f.cache3 = (int)&DAT_006dace0;
-                FUN_00531b70(1, 0xfb, DAT_006e932c, f.text, f.cache3, 0);
+            if (network_mode != 0) {
+                LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
+                f.cache3 = (int)&text_buffer;
+                FUN_00531b70(1, 0xfb, main_window, f.text, f.cache3, 0);
             }
             else if (DAT_0066d40a != 0) {
-                LoadStringA(DAT_006f7348, 0x2347, &DAT_006dace0, 0xff);
-                f.cache4 = (int)&DAT_006dace0;
-                FUN_00531b00(DAT_006e932c, f.text, f.cache4, 0);
+                LoadStringA(app_instance, 0x2347, &text_buffer, 0xff);
+                f.cache4 = (int)&text_buffer;
+                FUN_00531b00(main_window, f.text, f.cache4, 0);
             }
             f.flag = 1;
         }

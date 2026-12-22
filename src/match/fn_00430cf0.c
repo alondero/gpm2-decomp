@@ -4,17 +4,14 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_0069eb6d;
-extern unsigned char DAT_0069ebcc;
-extern unsigned char DAT_0069ebdf;
-extern unsigned char DAT_0069ebf2;
-extern unsigned char DAT_0069ed1e;
-extern unsigned char DAT_0069f2b2;
-extern unsigned char DAT_0069f2b3;
-extern unsigned char DAT_0069f2b4;
-extern unsigned char DAT_0069f624;
-extern unsigned char DAT_0069f626;
-extern unsigned char DAT_006adb20;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern unsigned char DAT_00715f80;
 int FUN_00430f10(void);
 int FUN_00474f00(unsigned int param_1);

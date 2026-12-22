@@ -51,8 +51,8 @@ extern unsigned char DAT_0066d3e0;
 extern unsigned char DAT_0066d3ea;
 extern unsigned char DAT_0066d3f4;
 extern unsigned char DAT_0066d3fe;
-extern short DAT_006dc7e0;
-int FUN_004417d0();
+extern short player_team;
+int find_driver();
 int FUN_00489540();
 
 void FUN_00487180()
@@ -61,14 +61,14 @@ void FUN_00487180()
     int mm;
 
     mm = 0;
-    DAT_006515b6[DAT_006dc7e0].word_0000 = 3;
-    DAT_006515b6[DAT_006dc7e0].word_0002 = DAT_006515b6[DAT_006dc7e0].word_0000;
-    DAT_006515b6[DAT_006dc7e0].word_001e = 0;
+    DAT_006515b6[player_team].word_0000 = 3;
+    DAT_006515b6[player_team].word_0002 = DAT_006515b6[player_team].word_0000;
+    DAT_006515b6[player_team].word_001e = 0;
     DAT_0066d26a = 0x27;
     for (; mm < 0x27; mm++) {
         DAT_00638ba8[mm].team_0024 = mm / 3;
         DAT_00638ba8[mm].seat_0026 = mm % 3;
-        DAT_00638ba8[mm].driver_0022 = FUN_004417d0(DAT_00638ba8[mm].team_0024, DAT_00638ba8[mm].seat_0026) - 1;
+        DAT_00638ba8[mm].driver_0022 = find_driver(DAT_00638ba8[mm].team_0024, DAT_00638ba8[mm].seat_0026) - 1;
         DAT_00638ba8[mm].word_0028 = 0;
         DAT_00638ba8[mm].word_0064 = 0;
         DAT_00638ba8[mm].word_0078 = 0;

@@ -7,15 +7,15 @@ extern char DAT_00638bb0[];
 extern short DAT_0066d26a;
 extern short DAT_0066d3b4;
 extern char DAT_00678a00[];
-extern short DAT_00645d00;
+extern short focus_car;
 extern char DAT_00678a02[];
 extern char DAT_00692f9c[];
-extern int DAT_006be730;
-extern int DAT_006be734;
+extern int mouse_x;
+extern int mouse_y;
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_control;
+extern int active_control;
 extern int FUN_0044ead0();
 extern int FUN_00480000();
 extern int FUN_004a1b80();
@@ -34,49 +34,49 @@ void FUN_004a2ce0(void)
     int local_4_l;
 
     local_8 = 0;
-    *(int *)local_14_b = FUN_004a1b80(DAT_00645d00, cars[DAT_00645d00].lane_offset);
+    *(int *)local_14_b = FUN_004a1b80(focus_car, cars[focus_car].lane_offset);
     local_c_g = *(short *)local_14_b;
     local_10_f = *(short *)((local_14_b + 2));
-    if (DAT_006e8ef0 == 0xa) {
-        local_24_b = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+    if (ui_mode == 0xa) {
+        local_24_b = *(int *)(DAT_006e574c + (panel_control << 6));
     }
     else {
-        local_24_b = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+        local_24_b = *(int *)(DAT_00692f9c + (active_control << 6));
     }
     switch (local_24_b) {
     case 3:
         FUN_00480000(4);
         break;
     case 4:
-        if (DAT_00645d00 > 0) {
-            DAT_00645d00 = DAT_00645d00 - 1;
+        if (focus_car > 0) {
+            focus_car = focus_car - 1;
         }
         else {
-            DAT_00645d00 = DAT_0066d26a - 1;
+            focus_car = DAT_0066d26a - 1;
         }
         break;
     case 5:
-        if (DAT_0066d26a - 1 <= DAT_00645d00) {
-            DAT_00645d00 = 0;
+        if (DAT_0066d26a - 1 <= focus_car) {
+            focus_car = 0;
         }
         else {
-            DAT_00645d00 = DAT_00645d00 + 1;
+            focus_car = focus_car + 1;
         }
         break;
     case 6:
-        if (cars[DAT_00645d00].heading > 0) {
-            cars[DAT_00645d00].heading = cars[DAT_00645d00].heading - 1;
+        if (cars[focus_car].heading > 0) {
+            cars[focus_car].heading = cars[focus_car].heading - 1;
         }
         else {
-            cars[DAT_00645d00].heading = 0xf;
+            cars[focus_car].heading = 0xf;
         }
         break;
     case 7:
-        if (cars[DAT_00645d00].heading >= 0xf) {
-            cars[DAT_00645d00].heading = 0;
+        if (cars[focus_car].heading >= 0xf) {
+            cars[focus_car].heading = 0;
         }
         else {
-            cars[DAT_00645d00].heading = cars[DAT_00645d00].heading + 1;
+            cars[focus_car].heading = cars[focus_car].heading + 1;
         }
         break;
     case 0xa:
@@ -112,7 +112,7 @@ void FUN_004a2ce0(void)
         FUN_0044ead0(0);
         break;
     case 0xb:
-        DAT_00645d00 = 1;
+        focus_car = 1;
         DAT_0066d26a = 3;
         local_4_l = 0;
         for (local_18_b = 0; local_18_b < 0x1a; local_18_b++) {
@@ -144,13 +144,13 @@ void FUN_004a2ce0(void)
         }
         break;
     case 0xc:
-        cars[DAT_00645d00].x = DAT_006be730 - 4;
-        cars[DAT_00645d00].y = DAT_006be734 - 4;
+        cars[focus_car].x = mouse_x - 4;
+        cars[focus_car].y = mouse_y - 4;
         local_20_b = 2;
         local_1c_a = 0x3e7;
         for (; (DAT_0066d3b4 + 0) > local_20_b; local_20_b += 2) {
-            if (((short (*)[771])((int)&cars[0]))[((&DAT_00645d00)[0] + 0)][0] >= *(short *)(DAT_00678a00 + local_20_b * 2) - 2 && *(short *)(DAT_00678a02 + ((&local_20_b)[0] + 0) * 2) - 2 <= cars[DAT_00645d00].y && ((short (*)[771])((int)&cars[0]))[((&DAT_00645d00)[0] + 0)][0] <= *(short *)(DAT_00678a00 + local_20_b * 2) + 2 && cars[DAT_00645d00].y <= *(short *)(DAT_00678a02 + local_20_b * 2) + 2) {
-                cars[DAT_00645d00].track_position = local_20_b;
+            if (((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] >= *(short *)(DAT_00678a00 + local_20_b * 2) - 2 && *(short *)(DAT_00678a02 + ((&local_20_b)[0] + 0) * 2) - 2 <= cars[focus_car].y && ((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] <= *(short *)(DAT_00678a00 + local_20_b * 2) + 2 && cars[focus_car].y <= *(short *)(DAT_00678a02 + local_20_b * 2) + 2) {
+                cars[focus_car].track_position = local_20_b;
                 local_8 = 1;
                 break;
             }
@@ -161,19 +161,19 @@ void FUN_004a2ce0(void)
         }
         break;
     case 0xf:
-        (cars[DAT_00645d00].lane_offset)--;
+        (cars[focus_car].lane_offset)--;
         local_8 = 1;
         break;
     case 0x10:
-        (cars[DAT_00645d00].lane_offset)++;
+        (cars[focus_car].lane_offset)++;
         local_8 = 1;
         break;
     case 0x19:
-        cars[DAT_00645d00].track_position = cars[DAT_00645d00].track_position - 4;
+        cars[focus_car].track_position = cars[focus_car].track_position - 4;
     case 0x1a:
-        cars[DAT_00645d00].track_position = cars[DAT_00645d00].track_position + 2;
-        cars[DAT_00645d00].x = *(short *)(DAT_00678a00 + cars[DAT_00645d00].track_position * 2);
-        cars[DAT_00645d00].y = *(short *)(DAT_00678a02 + cars[DAT_00645d00].track_position * 2);
+        cars[focus_car].track_position = cars[focus_car].track_position + 2;
+        cars[focus_car].x = *(short *)(DAT_00678a00 + cars[focus_car].track_position * 2);
+        cars[focus_car].y = *(short *)(DAT_00678a02 + cars[focus_car].track_position * 2);
         local_8 = 1;
         break;
     case 8:
@@ -203,11 +203,11 @@ void FUN_004a2ce0(void)
         break;
     }
     if (local_8 != 0) {
-        cars[DAT_00645d00].x = *(short *)(DAT_00678a00 + cars[DAT_00645d00].track_position * 2);
-        cars[DAT_00645d00].y = *(short *)(DAT_00678a02 + cars[DAT_00645d00].track_position * 2);
-        *(int *)local_14_b = FUN_004a1b80(DAT_00645d00, cars[DAT_00645d00].lane_offset);
-        cars[DAT_00645d00].x = *(short *)local_14_b;
-        cars[DAT_00645d00].y = *(short *)((local_14_b + 2));
+        cars[focus_car].x = *(short *)(DAT_00678a00 + cars[focus_car].track_position * 2);
+        cars[focus_car].y = *(short *)(DAT_00678a02 + cars[focus_car].track_position * 2);
+        *(int *)local_14_b = FUN_004a1b80(focus_car, cars[focus_car].lane_offset);
+        cars[focus_car].x = *(short *)local_14_b;
+        cars[focus_car].y = *(short *)((local_14_b + 2));
     }
     FUN_0044ead0(0);
 }

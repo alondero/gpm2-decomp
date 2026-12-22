@@ -9,10 +9,10 @@
 typedef int code();
 
 extern unsigned int DAT_006dacd0;
-extern unsigned int DAT_006dd4f4;
-extern unsigned char DAT_006e8ef0;
-extern unsigned int DAT_006f7380;
-extern unsigned int DAT_00713cf4;
+extern unsigned int framebuffer;
+extern unsigned char ui_mode;
+extern unsigned int memory_dc;
+extern unsigned int palette;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 int FUN_0040fba0(void);
 int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -31,10 +31,10 @@ void FUN_004a2100(code *param_1)
         unsigned int saved_mode;
     } f;
 
-    f.saved_mode = DAT_006dd4f4;
+    f.saved_mode = framebuffer;
     f.cursor = f.dest;
     f.callback = param_1;
-    GetPaletteEntries(DAT_00713cf4, 0, 0x100, f.source);
+    GetPaletteEntries(palette, 0, 0x100, f.source);
     for (f.outer = 0; f.outer < 0x100; f.outer = f.outer + 1) {
         f.dest[f.outer].peBlue = f.source[f.outer].peRed;
         f.dest[f.outer].peGreen = f.source[f.outer].peGreen;
@@ -65,12 +65,12 @@ void FUN_004a2100(code *param_1)
             f.cursor->peFlags = 0;
             f.cursor = f.cursor + 1;
         }
-        DAT_00713cf4 = (HPALETTE)FUN_0044dae0((int)f.dest, 0x100);
-        FUN_00408740(DAT_006dacd0, DAT_00713cf4, 0);
-        WinGSetDIBColorTable(DAT_006f7380, 0, 0x100, (int)f.dest);
+        palette = (HPALETTE)FUN_0044dae0((int)f.dest, 0x100);
+        FUN_00408740(DAT_006dacd0, palette, 0);
+        WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)f.dest);
     }
     FUN_0040fba0(10);
     FUN_0044d670(0, 0, 0x280, 0x1cc);
-    DAT_006e8ef0 = 0xb;
+    ui_mode = 0xb;
     (*f.callback)();
 }

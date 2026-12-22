@@ -4,7 +4,7 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_00638ba8;
 extern char DAT_00638bb0[];
 extern unsigned char DAT_00651240;
@@ -13,7 +13,7 @@ extern char DAT_00661137;
 extern unsigned char DAT_0066d188;
 extern short DAT_0066d252;
 extern short DAT_0066d26a;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern int FUN_004870a0();
 extern int FUN_00514530();
 extern int FUN_0051f690();
@@ -127,10 +127,10 @@ void FUN_00487f10(void)
             }
         }
     }
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
     }
     DAT_0066d26a = 0x27;
-    if (DAT_0066dc37 == 5) {
+    if (session_type == 5) {
         FUN_0051f690();
         FUN_00520720();
     }

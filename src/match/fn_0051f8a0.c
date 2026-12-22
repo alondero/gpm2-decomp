@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051f8a0.
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern int DAT_00638ba8;
 extern unsigned char DAT_006b479a[];
 extern unsigned char DAT_006b47ac[];
@@ -14,7 +14,7 @@ char FUN_0051f8a0(int car)
 {
     int value;
 
-    if (DAT_0066dc37 == 4) {
+    if (session_type == 4) {
         return 0;
     }
     if (MIXED(DAT_006b47ac) > 0x50) {

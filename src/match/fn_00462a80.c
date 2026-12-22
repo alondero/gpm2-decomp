@@ -7,12 +7,12 @@
 #undef sprintf
 #include "team.h"
 
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-extern unsigned short DAT_00716120;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+extern unsigned short current_year;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_0040bd30(char param_1);
 int FUN_00462c10(int param_1);
 int sprintf();
@@ -25,26 +25,26 @@ void FUN_00462a80(void)
     char local_6c [100];
     int local_8;
 
-    local_8 = (short)DAT_00716120 + 1;
+    local_8 = (short)current_year + 1;
     FUN_0040bd30(0x43);
-    if (teams[DAT_006dc7e0].chassis_year < DAT_00716120) {
+    if (teams[player_team].chassis_year < current_year) {
         local_8 = local_8 - 1;
     }
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1d7e, &DAT_006dace0, 0xff);
-    ff = (int)&DAT_006dace0;
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1d7e, &text_buffer, 0xff);
+    ff = (int)&text_buffer;
     sprintf(local_6c, ff, local_8);
-    FUN_004039a0(local_6c, 0x14, 0x37, 6);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x1d7f, &DAT_006dace0, 0xff);
-    ss = (int)&DAT_006dace0;
+    draw_text(local_6c, 0x14, 0x37, 6);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x1d7f, &text_buffer, 0xff);
+    ss = (int)&text_buffer;
     sprintf(local_6c, ss, local_8);
-    FUN_004039a0(local_6c, 0x14, 0x47, 0);
-    LoadStringA(DAT_006f7348, 0x1d81, &DAT_006dace0, 0xff);
-    cc = (int)&DAT_006dace0;
+    draw_text(local_6c, 0x14, 0x47, 0);
+    LoadStringA(app_instance, 0x1d81, &text_buffer, 0xff);
+    cc = (int)&text_buffer;
     sprintf(local_6c, cc, local_8,
-        ((int)teams[DAT_006dc7e0].chassis_percent < 100 ? (int)teams[DAT_006dc7e0].chassis_percent : 100) > 0 ?
-        ((int)teams[DAT_006dc7e0].chassis_percent < 100 ? (int)teams[DAT_006dc7e0].chassis_percent : 100) : 0);
-    FUN_004039a0(local_6c, 0x14, 0x92, 0);
+        ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) > 0 ?
+        ((int)teams[player_team].chassis_percent < 100 ? (int)teams[player_team].chassis_percent : 100) : 0);
+    draw_text(local_6c, 0x14, 0x92, 0);
     FUN_00462c10(0);
 }

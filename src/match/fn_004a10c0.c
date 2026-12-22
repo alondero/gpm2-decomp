@@ -4,10 +4,10 @@
 #include "car.h"
 
 extern int DAT_00638ba8;
-extern short DAT_00645d00;
+extern short focus_car;
 extern short DAT_0066d40a;
-extern unsigned char DAT_0066dc37;
-extern int FUN_00405530();
+extern unsigned char session_type;
+extern int draw_line();
 extern int FUN_004f58c0();
 extern int FUN_004f7450();
 extern int FUN_004f86d0();
@@ -35,7 +35,7 @@ void FUN_004a10c0(int param_1, int param_2)
     if (*(short *)(_f.local_14) >= 0xdc) {
     }
     else {
-        if (DAT_0066dc37 == 5) {
+        if (session_type == 5) {
             _f.local_4 = 1;
         }
         else {
@@ -55,7 +55,7 @@ void FUN_004a10c0(int param_1, int param_2)
             return;
         }
         else {
-            if (DAT_00645d00 == param_1) {
+            if (focus_car == param_1) {
                 _f.local_c = FUN_004f58c0(3);
                 if (_f.local_c != -1) {
                     FUN_004f86d0(_f.local_c);
@@ -69,8 +69,8 @@ void FUN_004a10c0(int param_1, int param_2)
                     _f.local_10 = 0xb6 - (*(unsigned char *)(_f.local_8) >> 1);
                     _f.local_1c = _f.local_1c < 0xaa ? _f.local_1c : 0xaa;
                     _f.local_10 = _f.local_10 < 0xaa ? _f.local_10 : 0xaa;
-                    FUN_00405530(_f.local_18, _f.local_1c, _f.local_18 + 1, _f.local_10, 0x19);
-                    FUN_00405530(_f.local_18 + 1, _f.local_1c, _f.local_18 + 2, _f.local_10, 0x19);
+                    draw_line(_f.local_18, _f.local_1c, _f.local_18 + 1, _f.local_10, 0x19);
+                    draw_line(_f.local_18 + 1, _f.local_1c, _f.local_18 + 2, _f.local_10, 0x19);
                     if (cars[param_1].laps_since_pit > _f.local_4) {
                         if (*(short *)(_f.local_14) != 0) {
                             _f.local_1c = (*(unsigned char *)(_f.local_20 - 1) - *(unsigned char *)(_f.local_8 - 1) >> 3) + 0x94;
@@ -81,8 +81,8 @@ void FUN_004a10c0(int param_1, int param_2)
                         _f.local_10 = (*(unsigned char *)(_f.local_20) - *(unsigned char *)(_f.local_8) >> 3) + 0x94;
                         _f.local_1c = _f.local_1c < 0xaa ? _f.local_1c : 0xaa;
                         _f.local_10 = _f.local_10 < 0xaa ? _f.local_10 : 0xaa;
-                        FUN_00405530(_f.local_18, _f.local_1c, _f.local_18 + 1, _f.local_10, 0xe0);
-                        FUN_00405530(_f.local_18, _f.local_1c + 1, _f.local_18 + 1, _f.local_10 + 1, 0xe0);
+                        draw_line(_f.local_18, _f.local_1c, _f.local_18 + 1, _f.local_10, 0xe0);
+                        draw_line(_f.local_18, _f.local_1c + 1, _f.local_18 + 1, _f.local_10 + 1, 0xe0);
                     }
                     FUN_004f7450();
                     FUN_004f8830();

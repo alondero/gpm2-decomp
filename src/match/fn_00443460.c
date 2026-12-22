@@ -12,23 +12,23 @@ extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_006b65f0[];
 extern char DAT_006b6604[];
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00717610;
+extern char text_buffer[];
+extern short player_team;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
+extern int active_control;
 extern int FUN_0040bd30();
 extern int FUN_0043cc80();
 extern int FUN_004428c0();
 extern int FUN_00442a60();
 extern int FUN_00443160();
 extern int FUN_00443f30();
-extern int FUN_0044d6a0();
+extern int show_area();
 extern int FUN_0044d760();
 extern int FUN_0046a170();
-extern int FUN_00475390();
-extern int FUN_0049d850();
+extern int book_payment();
+extern int restore_area();
 extern int FUN_004a6370();
 extern int FUN_004a63b0();
 extern int FUN_00518d50();
@@ -56,7 +56,7 @@ void FUN_00443460(void)
     _f.local_cc = DAT_006973d8;
     _f.local_d0 = _f.local_cc % 5 * 0x51 + 0x21;
     _f.local_d4 = (_f.local_cc / 5 & 3) * 0x64 + 0x32;
-    switch (DAT_00717610) {
+    switch (active_control) {
         return;
     case 1:
         if (DAT_00645d02 == 0) {
@@ -64,24 +64,24 @@ void FUN_00443460(void)
             teams[DAT_0069c994].home_country = DAT_006973d9;
         }
         else {
-            _f.local_d8 = FUN_00443160(DAT_006dc7e0, DAT_006973d8);
-            if ((unsigned int)teams[DAT_006dc7e0].cash >= _f.local_d8) {
-                LoadStringA(DAT_006f7348, 0x1da6, (int)DAT_006dace0, 0xff);
-                _f.local_dc = (int)DAT_006dace0;
+            _f.local_d8 = FUN_00443160(player_team, DAT_006973d8);
+            if ((unsigned int)teams[player_team].cash >= _f.local_d8) {
+                LoadStringA(app_instance, 0x1da6, (int)text_buffer, 0xff);
+                _f.local_dc = (int)text_buffer;
                 sprintf((int)_f.local_c8, _f.local_dc, (int)(DAT_006b65f0 + DAT_006973d8 * 0x94), FUN_004a6370(_f.local_d8), FUN_004a63b0(0x7d0));
-                LoadStringA(DAT_006f7348, 0x1d9c, (int)DAT_006e8a00, 0xff);
-                _f.local_e0 = (int)DAT_006e8a00;
-                if (FUN_0044d760(DAT_006e932c, (int)_f.local_c8, _f.local_e0, 4) == 6) {
-                    FUN_00475390(DAT_006dc7e0, 0x15, FUN_00443160(DAT_006dc7e0, DAT_006973d8));
+                LoadStringA(app_instance, 0x1d9c, (int)title_buffer, 0xff);
+                _f.local_e0 = (int)title_buffer;
+                if (FUN_0044d760(main_window, (int)_f.local_c8, _f.local_e0, 4) == 6) {
+                    book_payment(player_team, 0x15, FUN_00443160(player_team, DAT_006973d8));
                     FUN_00518d50(1, DAT_006973d8);
                 }
             }
             else {
-                LoadStringA(DAT_006f7348, 0x21ea, (int)DAT_006e8a00, 0xff);
-                _f.local_e4 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x21e9, (int)DAT_006dace0, 0xff);
-                _f.local_e8 = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_e8, _f.local_e4, 0);
+                LoadStringA(app_instance, 0x21ea, (int)title_buffer, 0xff);
+                _f.local_e4 = (int)title_buffer;
+                LoadStringA(app_instance, 0x21e9, (int)text_buffer, 0xff);
+                _f.local_e8 = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_e8, _f.local_e4, 0);
                 FUN_00518d50(0, 0);
             }
             return;
@@ -108,19 +108,19 @@ void FUN_00443460(void)
         }
         return;
     default:
-        if (DAT_00645d02 == 7 && FUN_00442a60(DAT_006dc7e0, DAT_00717610 - 3) == 0) {
-            LoadStringA(DAT_006f7348, 0x2404, (int)DAT_006e8a00, 0xff);
-            _f.local_ec = (int)DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x3b33, (int)DAT_006dace0, 0xff);
-            _f.local_f0 = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_f0, _f.local_ec, 0);
+        if (DAT_00645d02 == 7 && FUN_00442a60(player_team, active_control - 3) == 0) {
+            LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
+            _f.local_ec = (int)title_buffer;
+            LoadStringA(app_instance, 0x3b33, (int)text_buffer, 0xff);
+            _f.local_f0 = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_f0, _f.local_ec, 0);
             return;
         }
-        FUN_0049d850(_f.local_d0 - 4, _f.local_d4 - 4, 0x48, 0x48);
-        DAT_006973d8 = DAT_00717610 - 3;
+        restore_area(_f.local_d0 - 4, _f.local_d4 - 4, 0x48, 0x48);
+        DAT_006973d8 = active_control - 3;
         DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
         FUN_004428c0(1);
-        FUN_0044d6a0(_f.local_d0 - 4, _f.local_d4 - 4, 0x48, 0x48);
+        show_area(_f.local_d0 - 4, _f.local_d4 - 4, 0x48, 0x48);
         return;
     case 0:
         ;

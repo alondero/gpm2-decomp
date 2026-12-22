@@ -9,7 +9,7 @@ extern short DAT_0066d26a;
 extern unsigned char DAT_0069ced4;
 extern short DAT_0069cefa;
 extern unsigned short DAT_0069cefc;
-extern short DAT_0069eb24;
+extern short race_index;
 extern unsigned char DAT_006b4794;
 extern unsigned char DAT_006b47f4;
 extern unsigned char DAT_00715f80;
@@ -90,7 +90,7 @@ void FUN_004c8680(int param_1)
                         f.not_two = 1;
                     }
                     FUN_004c3c40(2, f.driver, 1, 2, f.session, f.value, f.amount, f.small_level, f.not_two, f.row, 0xffffffff);
-                    if (((DAT_0069eb24 & 7) == 0) && (teams[f.driver].control == 0)) {
+                    if (((race_index & 7) == 0) && (teams[f.driver].control == 0)) {
                         FUN_004e59b0(0x10, f.driver, ((rand() * 10) / 0x7fff) << 2);
                     }
                     *(unsigned char *)(f.driver + param_1) = 1;

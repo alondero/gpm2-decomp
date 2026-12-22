@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x00524e90.
 
 extern int DAT_00690a00;
-extern char DAT_006e8ef0;
-extern int DAT_0071508c;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_flags;
+extern int active_control;
 void FUN_00524f00();
 void FUN_005250c0();
 
@@ -12,9 +12,9 @@ void FUN_00524e90()
 {
     int pp;
 
-    if (DAT_00717610 == 1) {
-        if (DAT_006e8ef0 == 0xa) {
-            pp = DAT_0071508c & 1;
+    if (active_control == 1) {
+        if (ui_mode == 0xa) {
+            pp = panel_flags & 1;
         } else {
             pp = DAT_00690a00 & 1;
         }

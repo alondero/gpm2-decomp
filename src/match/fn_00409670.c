@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00409670.
 
-extern int DAT_006b75f0;
+extern int saved_screen;
 extern char DAT_006ba800[];
 extern char DAT_006bd6e0[];
-extern int FUN_004091c0();
+extern int draw_picture();
 extern int FUN_004112e0();
 
 void FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
@@ -33,7 +33,7 @@ void FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = DAT_006b75f0;
+    _f.local_8 = saved_screen;
     _f.local_4 = param_6;
     _f.local_c = (int)DAT_006ba800;
     _f.local_48 = 0;
@@ -70,5 +70,5 @@ void FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_
         _f.local_8 += 0x280;
         _f.local_8 -= param_4;
     }
-    FUN_004091c0(0, param_2, param_3, param_4, param_5, (int)DAT_006ba800);
+    draw_picture(0, param_2, param_3, param_4, param_5, (int)DAT_006ba800);
 }

@@ -7,9 +7,9 @@ extern int DAT_0056c6c8[];
 extern int DAT_0056c6cc;
 extern int DAT_0056c6d0[];
 extern int DAT_0056c6e4[];
-extern int DAT_006dc7e0;
+extern int player_team;
 void FUN_00502670();
-int FUN_00506c40();
+int send_packet();
 
 void FUN_005025b0()
 {
@@ -30,5 +30,5 @@ void FUN_005025b0()
         FUN_00502670(&DAT_0056c6b0);
         pp++;
     }
-    FUN_00506c40(0x78, 0, 0xfe, 0, &DAT_006dc7e0, 2);
+    send_packet(0x78, 0, 0xfe, 0, &player_team, 2);
 }

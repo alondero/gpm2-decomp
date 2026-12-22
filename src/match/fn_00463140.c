@@ -13,18 +13,18 @@ extern char DAT_0069f03d[];
 extern char DAT_0069f050[];
 extern char DAT_0069f16c[];
 extern char DAT_006b2250[];
-extern int DAT_006be744;
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
+extern int panel_y;
+extern char text_buffer[];
+extern short player_team;
 extern int DAT_006e8ed0;
-extern int DAT_006e8eec;
-extern int DAT_006f7348;
-extern int DAT_00715088;
+extern int panel_x;
+extern int app_instance;
+extern int panel_control_count;
 extern char DAT_00715f80[];
 extern char DAT_00717ad0[];
 extern char DAT_00717ad4[];
 extern char DAT_0071d330[];
-extern int FUN_00406de0();
+extern int draw_panel_text();
 extern int FUN_004097f0();
 extern int FUN_0044ad40();
 extern int FUN_0045b510();
@@ -69,67 +69,67 @@ void FUN_00463140(void)
     _f.local_4 = 0;
     for (_f.local_ac = DAT_00681188; DAT_00681194 + DAT_00681188 > _f.local_ac; _f.local_ac++) {
         if (DAT_00681188 != 0x13 || *(unsigned char *)(DAT_0069f050 + (_f.local_ac - DAT_00681188) + DAT_0069c994 * 0xe78) != 0) {
-            FUN_0044ad40(2, DAT_00715088 - 1, 1);
+            FUN_0044ad40(2, panel_control_count - 1, 1);
             break;
         }
     }
     if (DAT_0069c99c != -1) {
         if (DAT_0069c99c >= 0x13) {
-            LoadStringA(DAT_006f7348, 0x1f3e, (int)DAT_006dace0, 0xff);
-            _f.local_b4 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x1f3e, (int)text_buffer, 0xff);
+            _f.local_b4 = (int)text_buffer;
             sprintf((int)_f.local_90, _f.local_b4, *(int *)(DAT_0071d330 + DAT_0069c99c * 4), ((unsigned char (*)[3704])(DAT_0069f03d + DAT_0069c99c))[DAT_0069c994][0] / 0xa);
-            FUN_00406de0((int)_f.local_90, _f.local_94, 0xe6, 0, 0x64);
+            draw_panel_text((int)_f.local_90, _f.local_94, 0xe6, 0, 0x64);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x1f36, (int)DAT_006dace0, 0xff);
-            _f.local_b8 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x1f36, (int)text_buffer, 0xff);
+            _f.local_b8 = (int)text_buffer;
             sprintf((int)_f.local_90, _f.local_b8, *(int *)(DAT_0071d330 + DAT_0069c99c * 4));
-            FUN_00406de0((int)_f.local_90, _f.local_9c, 0xe6, 0, 0x64);
+            draw_panel_text((int)_f.local_90, _f.local_9c, 0xe6, 0, 0x64);
             _f.local_a0 = FUN_004c9950(DAT_0069c994, DAT_0069c99c);
-            FUN_004097f0((DAT_0069c99c - DAT_00681188) * 2 + 1, _f.local_94 + DAT_006e8eec, DAT_006be744 + 0xe8, 0x3c, 0x2c, DAT_006e8ed0);
+            FUN_004097f0((DAT_0069c99c - DAT_00681188) * 2 + 1, _f.local_94 + panel_x, panel_y + 0xe8, 0x3c, 0x2c, DAT_006e8ed0);
             _f.local_b0 = FUN_0045b510(DAT_0069c994, DAT_0069c99c, _f.local_a0);
             if (*(unsigned char *)(DAT_0069f16c + DAT_0069c994 * 0xe78 + _f.local_a0 + DAT_0069c99c * 0x10) == *(unsigned char *)(DAT_00715f80 + DAT_0069c99c) - 1) {
                 _f.local_a0 = *(unsigned char *)(DAT_00715f80 + DAT_0069c99c) - 1;
             }
-            LoadStringA(DAT_006f7348, 0x222a, (int)DAT_006dace0, 0xff);
-            _f.local_bc = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x222a, (int)text_buffer, 0xff);
+            _f.local_bc = (int)text_buffer;
             sprintf((int)_f.local_90, _f.local_bc, FUN_0045b630(DAT_0069c994, DAT_0069c998, DAT_0069c99c, _f.local_a0, (int)_f.local_a4), _f.local_b0);
-            FUN_00406de0((int)_f.local_90, _f.local_9c, 0xf6, 0, 0xdc);
-            _f.local_a0 = FUN_004c9950(DAT_006dc7e0, DAT_0069c99c);
-            FUN_004097f0((DAT_0069c99c - DAT_00681188) * 2 + 1, _f.local_94 + DAT_006e8eec, DAT_006be744 + 0xe6, 0x3c, 0x2c, DAT_006e8ed0);
-            _f.local_b0 = FUN_0045b510(DAT_006dc7e0, DAT_0069c99c, _f.local_a0);
-            if (*(unsigned char *)(DAT_0069f16c + DAT_006dc7e0 * 0xe78 + _f.local_a0 + DAT_0069c99c * 0x10) == *(unsigned char *)(DAT_00715f80 + DAT_0069c99c) - 1) {
+            draw_panel_text((int)_f.local_90, _f.local_9c, 0xf6, 0, 0xdc);
+            _f.local_a0 = FUN_004c9950(player_team, DAT_0069c99c);
+            FUN_004097f0((DAT_0069c99c - DAT_00681188) * 2 + 1, _f.local_94 + panel_x, panel_y + 0xe6, 0x3c, 0x2c, DAT_006e8ed0);
+            _f.local_b0 = FUN_0045b510(player_team, DAT_0069c99c, _f.local_a0);
+            if (*(unsigned char *)(DAT_0069f16c + player_team * 0xe78 + _f.local_a0 + DAT_0069c99c * 0x10) == *(unsigned char *)(DAT_00715f80 + DAT_0069c99c) - 1) {
                 _f.local_a0 = *(unsigned char *)(DAT_00715f80 + DAT_0069c99c) - 1;
             }
-            LoadStringA(DAT_006f7348, 0x222b, (int)DAT_006dace0, 0xff);
-            _f.local_c0 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x222b, (int)text_buffer, 0xff);
+            _f.local_c0 = (int)text_buffer;
             sprintf((int)_f.local_90, _f.local_c0, FUN_0045b630(DAT_0069c994, DAT_0069c998, DAT_0069c99c, _f.local_a0, (int)_f.local_a4), _f.local_b0);
-            FUN_00406de0((int)_f.local_90, _f.local_9c, 0x106, 0, 0xdc);
+            draw_panel_text((int)_f.local_90, _f.local_9c, 0x106, 0, 0xdc);
         }
     }
     _f.local_a0 = 0;
-    LoadStringA(DAT_006f7348, 0x222c, (int)DAT_006dace0, 0xff);
-    _f.local_c4 = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_c4, _f.local_94, 0x22, 0, 0x64);
+    LoadStringA(app_instance, 0x222c, (int)text_buffer, 0xff);
+    _f.local_c4 = (int)text_buffer;
+    draw_panel_text(_f.local_c4, _f.local_94, 0x22, 0, 0x64);
     if (DAT_006909da == 1) {
         if (DAT_0069c99c < 0x13) {
             _f.local_9c = 0xc8;
-            LoadStringA(DAT_006f7348, 0x222d, (int)DAT_006dace0, 0xff);
-            _f.local_c8 = (int)DAT_006dace0;
-            FUN_00406de0(_f.local_c8, _f.local_9c, 0x22, 0, 0x64);
+            LoadStringA(app_instance, 0x222d, (int)text_buffer, 0xff);
+            _f.local_c8 = (int)text_buffer;
+            draw_panel_text(_f.local_c8, _f.local_9c, 0x22, 0, 0x64);
         }
         else {
             _f.local_9c = 0xc8;
-            LoadStringA(DAT_006f7348, 0x222d, (int)DAT_006dace0, 0xff);
-            _f.local_cc = (int)DAT_006dace0;
-            FUN_00406de0(_f.local_cc, _f.local_9c, 0x22, 0, 0x64);
+            LoadStringA(app_instance, 0x222d, (int)text_buffer, 0xff);
+            _f.local_cc = (int)text_buffer;
+            draw_panel_text(_f.local_cc, _f.local_9c, 0x22, 0, 0x64);
         }
     }
     else {
         _f.local_9c = 0xc8;
-        LoadStringA(DAT_006f7348, 0x222e, (int)DAT_006dace0, 0xff);
-        _f.local_d0 = (int)DAT_006dace0;
-        FUN_00406de0(_f.local_d0, _f.local_9c, 0x22, 0, 0x64);
+        LoadStringA(app_instance, 0x222e, (int)text_buffer, 0xff);
+        _f.local_d0 = (int)text_buffer;
+        draw_panel_text(_f.local_d0, _f.local_9c, 0x22, 0, 0x64);
     }
     _f.local_4 = 0;
     for (_f.local_ac = DAT_00681188; DAT_00681194 + DAT_00681188 > _f.local_ac; _f.local_ac++) {
@@ -154,23 +154,23 @@ void FUN_00463140(void)
             _f.local_a8 = *(int *)(DAT_006b2250 + (*(unsigned char *)(DAT_00715f80 + _f.local_ac) + (_f.local_ac << 4) - 2) * 6) >> 3;
         }
         if ((DAT_00681188 != 0x13 || *(unsigned char *)(DAT_0069f050 + (_f.local_ac - DAT_00681188) + DAT_0069c994 * 0xe78) != 0) && _f.local_ac != 0x12 && _f.local_ac != 0x10) {
-            FUN_00406de0(*(int *)(DAT_0071d330 + _f.local_ac * 4), _f.local_94, _f.local_a0 * 0x12 + 0x32, 0, _f.local_98);
+            draw_panel_text(*(int *)(DAT_0071d330 + _f.local_ac * 4), _f.local_94, _f.local_a0 * 0x12 + 0x32, 0, _f.local_98);
             _f.local_4++;
             if (DAT_006909da == 1) {
-                LoadStringA(DAT_006f7348, 0x1f37, (int)DAT_006dace0, 0xff);
-                _f.local_d4 = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x1f37, (int)text_buffer, 0xff);
+                _f.local_d4 = (int)text_buffer;
                 sprintf((int)_f.local_90, _f.local_d4, FUN_004a63f0((int)DAT_00717ad0, _f.local_a8));
-                FUN_00406de0((int)_f.local_90, _f.local_9c, _f.local_a0 * 0x12 + 0x32, 0, _f.local_98);
+                draw_panel_text((int)_f.local_90, _f.local_9c, _f.local_a0 * 0x12 + 0x32, 0, _f.local_98);
             }
             else {
-                FUN_00406de0(FUN_004a63f0((int)DAT_00717ad4, _f.local_a8), _f.local_9c, _f.local_a0 * 0x12 + 0x32, 0, _f.local_98);
+                draw_panel_text(FUN_004a63f0((int)DAT_00717ad4, _f.local_a8), _f.local_9c, _f.local_a0 * 0x12 + 0x32, 0, _f.local_98);
             }
             _f.local_a0++;
         }
     }
     if (_f.local_4 == 0) {
-        LoadStringA(DAT_006f7348, 0x240d, (int)DAT_006dace0, 0xff);
-        _f.local_d8 = (int)DAT_006dace0;
-        FUN_00406de0(_f.local_d8, _f.local_94, 0x40, 0, 0xdc);
+        LoadStringA(app_instance, 0x240d, (int)text_buffer, 0xff);
+        _f.local_d8 = (int)text_buffer;
+        draw_panel_text(_f.local_d8, _f.local_94, 0x40, 0, 0xdc);
     }
 }

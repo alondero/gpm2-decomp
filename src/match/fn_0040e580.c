@@ -4,8 +4,8 @@
 extern char DAT_0040e6e0[];
 extern char DAT_0040e870[];
 extern unsigned short DAT_006b4754;
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int app_instance;
 extern int DAT_00716122;
 extern int DAT_00716126;
 extern int DAT_0071612a;
@@ -40,14 +40,14 @@ void FUN_0040e580(void)
     return;
     FUN_005232f0();
     FUN_00527040();
-    LoadStringA(DAT_006f7348, 0x12c0, (int)DAT_006dace0, 0xff);
-    _f.local_4 = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x12c0, (int)text_buffer, 0xff);
+    _f.local_4 = (int)text_buffer;
     FUN_00405b30(_f.local_4, 0x184, 0x164, 0, (int)DAT_0040e6e0, (int)DAT_0040e870);
-    LoadStringA(DAT_006f7348, 0x12c1, (int)DAT_006dace0, 0xff);
-    _f.local_8 = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x12c1, (int)text_buffer, 0xff);
+    _f.local_8 = (int)text_buffer;
     FUN_00405f00(0, _f.local_8, 0xbe, 0x12c, 2, 0x79, 1, 0, 0);
-    LoadStringA(DAT_006f7348, 0x12c2, (int)DAT_006dace0, 0xff);
-    _f.local_c = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x12c2, (int)text_buffer, 0xff);
+    _f.local_c = (int)text_buffer;
     FUN_00405f00(0, _f.local_c, 0x118, 0x12c, 2, 0x6e, 1, 0, 0);
     FUN_00406770(0);
 }

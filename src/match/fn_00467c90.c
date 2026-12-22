@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00467c90.
 
-int FUN_00405530(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
+int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
 int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
 
@@ -31,5 +31,5 @@ void FUN_00467c90(int param_1, int param_2, int param_3, int param_4, unsigned i
     }
     FUN_00427b70(param_1, param_2, local_c, param_4, param_6);
     FUN_00407de0(param_1, param_2, param_3 + param_1, param_4 + param_2, 10, 10, 0);
-    FUN_00405530(param_1 + local_c, param_2, param_1 + local_c, param_4 + param_2, 10);
+    draw_line(param_1 + local_c, param_2, param_1 + local_c, param_4 + param_2, 10);
 }

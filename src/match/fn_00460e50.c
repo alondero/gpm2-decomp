@@ -7,11 +7,11 @@
 
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned int DAT_006f7348;
-extern unsigned int DAT_00715088;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned int app_instance;
+extern unsigned int panel_control_count;
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
 
 void FUN_00460e50(void)
@@ -28,21 +28,21 @@ void FUN_00460e50(void)
     f.local_10 = 0;
     f.local_14 = 0x32;
     f.local_c = 0x1cca;
-    FUN_0044ad40(2, DAT_00715088 - 1, 1);
-    LoadStringA(DAT_006f7348, 0x1cd6, &DAT_006dace0, 0xff);
-    f.mm = (int)&DAT_006dace0;
-    FUN_00406de0(f.mm, 0x14, 0x1e, 0, 0xdc);
+    FUN_0044ad40(2, panel_control_count - 1, 1);
+    LoadStringA(app_instance, 0x1cd6, &text_buffer, 0xff);
+    f.mm = (int)&text_buffer;
+    draw_panel_text(f.mm, 0x14, 0x1e, 0, 0xdc);
     for (; f.local_10 < 6; f.local_10 = f.local_10 + 1) {
-        if (teams[DAT_006dc7e0].facility_state[f.local_10] == 0) {
+        if (teams[player_team].facility_state[f.local_10] == 0) {
             if (f.local_10 == DAT_0069c994) {
                 f.local_8 = 0xdc;
             }
             else {
                 f.local_8 = 0xb;
             }
-            LoadStringA(DAT_006f7348, f.local_c, &DAT_006dace0, 0xff);
-            f.jj = (int)&DAT_006dace0;
-            FUN_00406de0(f.jj, 0x14, f.local_14, 0, f.local_8);
+            LoadStringA(app_instance, f.local_c, &text_buffer, 0xff);
+            f.jj = (int)&text_buffer;
+            draw_panel_text(f.jj, 0x14, f.local_14, 0, f.local_8);
             f.local_14 = f.local_14 + 0x12;
         }
         f.local_c = f.local_c + 1;

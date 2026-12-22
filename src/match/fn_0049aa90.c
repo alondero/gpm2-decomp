@@ -4,22 +4,22 @@
 #include "car.h"
 #include "driver.h"
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_00645dd8;
 extern char DAT_00647460[];
 extern short DAT_0066d26a;
 extern short DAT_0066d3b4;
 extern short DAT_0066d40a;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern short DAT_00678a00;
 extern int DAT_0067d820;
 extern char DAT_006811a2[];
 extern char DAT_006811a4[];
-extern char DAT_006dace0[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int FUN_00403710();
-extern int FUN_004087b0();
+extern int driver_name();
 extern int FUN_004972e0();
 extern int FUN_004a1b80();
 extern int FUN_004b4010();
@@ -90,10 +90,10 @@ int FUN_0049aa90(int param_1, int param_2, int param_3)
             if (_f.local_78 > 0x1f4 && cars[param_1].track_position > 0x32 && cars[_f.local_7c].track_position > 0x32) {
                 continue;
             }
-            if (DAT_0066dc37 != 5 && DAT_0066d40a == 0) {
+            if (session_type != 5 && DAT_0066d40a == 0) {
                 return 0;
             }
-            if (DAT_0066dc37 == 5) {
+            if (session_type == 5) {
                 if (cars[_f.local_7c].position < cars[param_1].position) {
                     DAT_00645dd8 = _f.local_7c;
                     return 1;
@@ -152,19 +152,19 @@ int FUN_0049aa90(int param_1, int param_2, int param_3)
                             if (rand() * 0x64 / 0x7fff == 0) {
                                 cars[_f.local_7c].field_078 = 3;
                                 FUN_0052e690(0xa, _f.local_7c, -1);
-                                LoadStringA(DAT_006f7348, 0x230a, (int)DAT_006dace0, 0xff);
-                                _f.local_80 = (int)DAT_006dace0;
-                                sprintf((int)_f.local_68, _f.local_80, FUN_004087b0(cars[_f.local_7c].driver));
-                                if (DAT_0057b2ee != 0) {
-                                    LoadStringA(DAT_006f7348, 0x2308, (int)DAT_006dace0, 0xff);
-                                    _f.local_84 = (int)DAT_006dace0;
-                                    FUN_00531b70(1, 0xfb, DAT_006e932c, (int)_f.local_68, _f.local_84, 0);
+                                LoadStringA(app_instance, 0x230a, (int)text_buffer, 0xff);
+                                _f.local_80 = (int)text_buffer;
+                                sprintf((int)_f.local_68, _f.local_80, driver_name(cars[_f.local_7c].driver));
+                                if (network_mode != 0) {
+                                    LoadStringA(app_instance, 0x2308, (int)text_buffer, 0xff);
+                                    _f.local_84 = (int)text_buffer;
+                                    FUN_00531b70(1, 0xfb, main_window, (int)_f.local_68, _f.local_84, 0);
                                 }
                                 else {
                                     if (DAT_0066d40a != 0) {
-                                        LoadStringA(DAT_006f7348, 0x2308, (int)DAT_006dace0, 0xff);
-                                        _f.local_88 = (int)DAT_006dace0;
-                                        FUN_00531b00(DAT_006e932c, (int)_f.local_68, _f.local_88, 0);
+                                        LoadStringA(app_instance, 0x2308, (int)text_buffer, 0xff);
+                                        _f.local_88 = (int)text_buffer;
+                                        FUN_00531b00(main_window, (int)_f.local_68, _f.local_88, 0);
                                     }
                                 }
                             }
@@ -181,7 +181,7 @@ int FUN_0049aa90(int param_1, int param_2, int param_3)
                         }
                     }
                     else {
-                        if (DAT_0066dc37 == 5 && rand() * 0x33 / 0x7fff == 0 && cars[param_1].lap > 0xa && *(char *)(DAT_00647460 + param_1) == 0 && *(char *)(DAT_00647460 + _f.local_7c) == 0) {
+                        if (session_type == 5 && rand() * 0x33 / 0x7fff == 0 && cars[param_1].lap > 0xa && *(char *)(DAT_00647460 + param_1) == 0 && *(char *)(DAT_00647460 + _f.local_7c) == 0) {
                             FUN_004b4010(0x43, 0, 5, (char)drivers[cars[param_1].driver].id, (char)drivers[cars[_f.local_7c].driver].id, 0, 0);
                         }
                     }

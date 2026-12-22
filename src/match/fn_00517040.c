@@ -8,7 +8,7 @@ extern int DAT_0067d828;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern unsigned char DAT_006b47ae[];
-extern int DAT_00715090;
+extern int panel_control;
 extern unsigned char DAT_0071be80[];
 extern unsigned short DAT_0071be88[];
 extern int DAT_0071be90;
@@ -23,7 +23,7 @@ void FUN_00517040(void)
     int changed;
 
     changed = 0;
-    if (DAT_00715090 == 0) {
+    if (panel_control == 0) {
         *(short *)((char *)DAT_006b47ae + DAT_0069c994 * 432 +
             DAT_0071be80[DAT_0071be90] * 2 + DAT_0069c998 * 144) = 100;
         DAT_0067d828 = 1;

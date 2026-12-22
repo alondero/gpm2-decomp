@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_00645fe0;
 extern char DAT_0066e4e0[];
 extern short DAT_0067d9d6;
@@ -12,15 +12,15 @@ extern char DAT_00692f90[];
 extern char DAT_00692f94[];
 extern char DAT_00692f9c[];
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_control;
+extern int active_control;
 extern int FUN_0044eb90();
 extern int FUN_0044fe20();
 extern int FUN_00473090();
 extern int FUN_00480420();
 extern int FUN_004875a0();
-extern int FUN_00506c40();
+extern int send_packet();
 extern int FUN_00509e50();
 extern int FUN_00526450();
 extern int FUN_005268a0();
@@ -40,12 +40,12 @@ void FUN_00526520(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00717610) {
+    switch (active_control) {
         return;
     case 1:
         FUN_00533b50();
-        if (DAT_0057b2ee != 0) {
-            FUN_00506c40(0x3d, 0, 0xfc, 0, (int)DAT_0066e4e0, 0x27);
+        if (network_mode != 0) {
+            send_packet(0x3d, 0, 0xfc, 0, (int)DAT_0066e4e0, 0x27);
             FUN_0044fe20(1, 1);
             FUN_00509e50(0x7f02);
         }
@@ -60,27 +60,27 @@ void FUN_00526520(void)
         }
         return;
     default:
-        if (DAT_006e8ef0 == 0xa) {
-            _f.local_8 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            _f.local_8 = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            _f.local_8 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            _f.local_8 = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         switch (_f.local_8) {
         case -2:
             DAT_00645fe0 = 1;
-            FUN_00473090(DAT_00717610, DAT_00717610, 1, 1);
-            FUN_00473090(DAT_00717610 + 1, DAT_00717610 + 1, 0, 1);
-            FUN_0044eb90(DAT_00717610, 0);
-            FUN_0044eb90(DAT_00717610 + 1, 0);
+            FUN_00473090(active_control, active_control, 1, 1);
+            FUN_00473090(active_control + 1, active_control + 1, 0, 1);
+            FUN_0044eb90(active_control, 0);
+            FUN_0044eb90(active_control + 1, 0);
             FUN_00526450(1);
             break;
         case -3:
             DAT_00645fe0 = 0;
-            FUN_00473090(DAT_00717610 - 1, DAT_00717610 - 1, 0, 1);
-            FUN_00473090(DAT_00717610, DAT_00717610, 1, 1);
-            FUN_0044eb90(DAT_00717610, 0);
-            FUN_0044eb90(DAT_00717610 - 1, 0);
+            FUN_00473090(active_control - 1, active_control - 1, 0, 1);
+            FUN_00473090(active_control, active_control, 1, 1);
+            FUN_0044eb90(active_control, 0);
+            FUN_0044eb90(active_control - 1, 0);
             FUN_00526450(1);
             break;
         case -4:
@@ -91,7 +91,7 @@ void FUN_00526520(void)
             _f.local_14 = cars[_f.local_18].team;
             _f.local_4 = _f.local_8 & 0xff;
             if (_f.local_4 == 3) {
-                if (*(int *)(DAT_00692f94 + (DAT_00717610 << 6)) == 0x63) {
+                if (*(int *)(DAT_00692f94 + (active_control << 6)) == 0x63) {
                     _f.local_c = 0xb;
                     *(char *)(DAT_0066e4e0 + _f.local_18) = 0;
                 }
@@ -100,9 +100,9 @@ void FUN_00526520(void)
                     *(char *)(DAT_0066e4e0 + _f.local_18) = 0xff;
                 }
                 for (_f.local_10 = 1; _f.local_10 <= 3; _f.local_10++) {
-                    *(int *)(DAT_00692f90 + (DAT_00717610 - _f.local_10 << 6)) = _f.local_c - 1;
-                    *(int *)(DAT_00692f94 + (DAT_00717610 - _f.local_10 << 6)) = _f.local_c;
-                    FUN_0044eb90(DAT_00717610 - _f.local_10, 0);
+                    *(int *)(DAT_00692f90 + (active_control - _f.local_10 << 6)) = _f.local_c - 1;
+                    *(int *)(DAT_00692f94 + (active_control - _f.local_10 << 6)) = _f.local_c;
+                    FUN_0044eb90(active_control - _f.local_10, 0);
                 }
             }
             else {
@@ -112,7 +112,7 @@ void FUN_00526520(void)
                 _f.local_c += 0x56;
             }
             else {
-                _f.local_c = *(int *)(DAT_00692f94 + (DAT_00717610 << 6));
+                _f.local_c = *(int *)(DAT_00692f94 + (active_control << 6));
                 if (_f.local_c == 0xb) {
                     _f.local_c = 0xd;
                 }
@@ -120,9 +120,9 @@ void FUN_00526520(void)
                     _f.local_c = 0xb;
                 }
             }
-            *(int *)(DAT_00692f90 + (DAT_00717610 << 6)) = _f.local_c - 1;
-            *(int *)(DAT_00692f94 + (DAT_00717610 << 6)) = _f.local_c;
-            FUN_0044eb90(DAT_00717610, 0);
+            *(int *)(DAT_00692f90 + (active_control << 6)) = _f.local_c - 1;
+            *(int *)(DAT_00692f94 + (active_control << 6)) = _f.local_c;
+            FUN_0044eb90(active_control, 0);
             break;
         }
     case 0:

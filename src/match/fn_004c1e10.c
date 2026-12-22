@@ -4,8 +4,8 @@
 #include "staff.h"
 #include "team.h"
 
-extern unsigned char DAT_0069cf0c;
-extern short DAT_0069eb24;
+extern unsigned char races_in_season;
+extern short race_index;
 struct block_8 { char bytes[8]; };
 extern int FUN_00441650();
 extern struct block_8 FUN_004c2d30();
@@ -106,7 +106,7 @@ void FUN_004c1e10(int param_1)
             local_78_b = local_18_c;
             local_20_c = *(short *)((local_dc_g + 2));
             local_8 = local_20_c;
-            if (DAT_0069cf0c - 1 == DAT_0069eb24) {
+            if (races_in_season - 1 == race_index) {
                 local_18_c <<= 2;
                 local_7c_a <<= 2;
                 local_20_c <<= 2;
@@ -233,7 +233,7 @@ void FUN_004c1e10(int param_1)
                         break;
                     case 2:
                     case 3:
-                        if (DAT_0069eb24 < 6) {
+                        if (race_index < 6) {
                             local_1c = -2;
                         }
                         else {

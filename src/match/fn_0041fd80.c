@@ -31,9 +31,9 @@ extern char DAT_00715e44;
 extern char DAT_00715e48;
 extern char DAT_00715e4c;
 extern char DAT_00715e50;
-extern int DAT_0071760c;
+extern int control_count;
 extern char s_persbutt_edy_00715e00[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_0040bd00(void);
 int FUN_004203c0(void);
 int FUN_00422a10(void);
@@ -49,7 +49,7 @@ void FUN_0041fd80(void)
     char local_88 [132];
 
     DAT_006dc704 = DAT_006e8ed0;
-    FUN_00403340(s_persbutt_edy_00715e00, DAT_006dc704, 0x5280);
+    load_file(s_persbutt_edy_00715e00, DAT_006dc704, 0x5280);
     DAT_006b3d28 = 1;
     DAT_006b742c = 0xf4;
     FUN_0044e0e0(FUN_004203c0, FUN_00422a10, FUN_0040bd00);
@@ -96,6 +96,6 @@ void FUN_0041fd80(void)
         break;
     }
     FUN_0044e240(0, &DAT_00715e50, 0x1d9, 0x195, 2, 0, 1, 7, 0);
-    DAT_006ba6e4 = DAT_0071760c;
+    DAT_006ba6e4 = control_count;
     FUN_0044ead0(0);
 }

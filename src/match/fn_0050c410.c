@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern short DAT_0066d26a;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 unsigned int FUN_00487130(void);
 int FUN_0050c5f0(void);
 int FUN_0050ca80(int param_1, int param_2, int param_3);
@@ -20,10 +20,10 @@ void FUN_0050c410(void)
     } f;
 
     f.local_c = 0;
-    if (DAT_0066dc37 == 2) {
+    if (session_type == 2) {
         FUN_0050c5f0();
     }
-    else if (DAT_0066dc37 != 4) {
+    else if (session_type != 4) {
         for (f.local_c = 0; f.local_c < (DAT_0066d26a+0); f.local_c = f.local_c + 1) {
             if ((cars[f.local_c].status < 8) &&
                 (teams[cars[f.local_c].team].control == 1)) {
@@ -36,7 +36,7 @@ void FUN_0050c410(void)
                 }
                 if (f.local_14 < 4) {
                     f.uVar1 = cars[f.local_c].tyre_set;
-                    if ((FUN_00487130() != 6) && ((DAT_0066dc37 == 2 || (DAT_0066dc37 == 3)))) {
+                    if ((FUN_00487130() != 6) && ((session_type == 2 || (session_type == 3)))) {
                         FUN_0050ca80(f.local_c, 9, 1);
                     }
                     cars[f.local_c].tyre_set = f.uVar1;

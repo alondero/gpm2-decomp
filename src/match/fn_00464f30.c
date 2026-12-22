@@ -5,8 +5,8 @@
 #include <windows.h>
 
 extern unsigned int DAT_00680408;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int app_instance;
 extern unsigned char DAT_00717ae8;
 extern unsigned char DAT_00717aec;
 int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
@@ -24,18 +24,18 @@ void FUN_00464f30(int param_1)
     int jj;
     DAT_00680408 = param_1;
     if (DAT_00680408 == 0) {
-        LoadStringA(DAT_006f7348, 0x26ca, &DAT_006dace0, 0xff);
-        pp = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x26ca, &text_buffer, 0xff);
+        pp = (int)&text_buffer;
         FUN_00405b30(pp, 0x140, 0x8c, 0, FUN_004650b0, FUN_004653a0);
     }
     else if (DAT_00680408 == 2) {
-        LoadStringA(DAT_006f7348, 0x222f, &DAT_006dace0, 0xff);
-        mm = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x222f, &text_buffer, 0xff);
+        mm = (int)&text_buffer;
         FUN_00405b30(mm, 0x140, 0x8c, 0, FUN_004650b0, FUN_004653a0);
     }
     else if (DAT_00680408 == 1) {
-        LoadStringA(DAT_006f7348, 0x2775, &DAT_006dace0, 0xff);
-        jj = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x2775, &text_buffer, 0xff);
+        jj = (int)&text_buffer;
         FUN_00405b30(jj, 0x140, 0x8c, 0, FUN_004650b0, FUN_004653a0);
     }
     FUN_00405c90(1);

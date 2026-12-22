@@ -3,9 +3,9 @@
 
 extern int DAT_006ba6f4;
 extern int DAT_006be6e0;
-extern int DAT_006dd4f4;
+extern int framebuffer;
 
-void FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+void draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
 #pragma pack(push, 1)
     struct {
@@ -20,8 +20,8 @@ void FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_
     if (param_1 < 0) {
     }
     else {
-        DAT_006ba6f4 = DAT_006dd4f4;
-        DAT_006be6e0 = DAT_006dd4f4;
+        DAT_006ba6f4 = framebuffer;
+        DAT_006be6e0 = framebuffer;
         if (param_2 < 0) {
         }
         else {

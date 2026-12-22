@@ -3,7 +3,7 @@
 
 #include "chassis.h"
 
-int FUN_00456dc0(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5)
+int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5)
 {
     unsigned char *local_8;
 

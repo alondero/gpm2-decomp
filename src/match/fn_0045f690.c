@@ -3,18 +3,18 @@
 
 extern char DAT_004544d0[];
 extern char DAT_00457870[];
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_00645d02;
 extern int DAT_00695f00;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_006b3d28;
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
+extern char text_buffer[];
+extern short player_team;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
 extern char DAT_007179f8[];
 extern char DAT_007179fc[];
 extern int FUN_00406e20();
@@ -52,12 +52,12 @@ void FUN_0045f690(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = DAT_00715090;
+    _f.local_8 = panel_control;
     _f.local_c = DAT_0069c998;
     _f.local_14 = 0;
     FUN_00406e20(0);
     if (DAT_00645d02 == 6) {
-        _f.local_4 = DAT_006dc7e0;
+        _f.local_4 = player_team;
         _f.local_c = 2;
     }
     else {
@@ -92,19 +92,19 @@ void FUN_0045f690(void)
             }
         }
         if (_f.local_1c == _f.local_10) {
-            LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
-            _f.local_20 = (int)DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x3bac, (int)DAT_006dace0, 0xff);
-            _f.local_24 = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_24, _f.local_20, 0);
+            LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
+            _f.local_20 = (int)title_buffer;
+            LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
+            _f.local_24 = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_24, _f.local_20, 0);
         }
         else {
             if (_f.local_1c != 0) {
-                LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
-                _f.local_28 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x3bb0, (int)DAT_006dace0, 0xff);
-                _f.local_2c = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_2c, _f.local_28, 0);
+                LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
+                _f.local_28 = (int)title_buffer;
+                LoadStringA(app_instance, 0x3bb0, (int)text_buffer, 0xff);
+                _f.local_2c = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_2c, _f.local_28, 0);
                 goto LAB_0045f8ab;
             }
         }
@@ -125,11 +125,11 @@ void FUN_0045f690(void)
             break;
         }
         if (FUN_0045fc30(DAT_0069c994, DAT_0069c998, _f.local_4, _f.local_18) != 0) {
-            LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
-            _f.local_30 = (int)DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x3bac, (int)DAT_006dace0, 0xff);
-            _f.local_34 = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_34, _f.local_30, 0);
+            LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
+            _f.local_30 = (int)title_buffer;
+            LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
+            _f.local_34 = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_34, _f.local_30, 0);
         }
         FUN_004555a0(0x56, 0x3a, 1);
         break;
@@ -146,22 +146,22 @@ void FUN_0045f690(void)
             break;
         }
         if (FUN_0045fc30(DAT_0069c994, DAT_0069c998, _f.local_4, _f.local_18) != 0) {
-            LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
-            _f.local_38 = (int)DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x3bac, (int)DAT_006dace0, 0xff);
-            _f.local_3c = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_3c, _f.local_38, 0);
+            LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
+            _f.local_38 = (int)title_buffer;
+            LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
+            _f.local_3c = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_3c, _f.local_38, 0);
         }
         _f.local_14 = 1;
         break;
     case 4:
         if (DAT_00645d02 == 6) {
             if (FUN_0045fc30(DAT_0069c994, DAT_0069c998, _f.local_4, 2) != 0) {
-                LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
-                _f.local_40 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x3bac, (int)DAT_006dace0, 0xff);
-                _f.local_44 = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_44, _f.local_40, 0);
+                LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
+                _f.local_40 = (int)title_buffer;
+                LoadStringA(app_instance, 0x3bac, (int)text_buffer, 0xff);
+                _f.local_44 = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_44, _f.local_40, 0);
             }
         }
         else {
@@ -174,7 +174,7 @@ void FUN_0045f690(void)
             return;
         }
         else {
-            if (DAT_0057b2ee != 0) {
+            if (network_mode != 0) {
                 FUN_0046d070(0xfe, DAT_0069c994, DAT_0069c998);
             }
             _f.local_14 = 1;

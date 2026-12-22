@@ -7,10 +7,10 @@
 
 extern short DAT_00645d02;
 extern int DAT_0069c994;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern int DAT_006f7348;
-extern int DAT_0071760c;
+extern char text_buffer;
+extern short player_team;
+extern int app_instance;
+extern int control_count;
 extern char DAT_00717940;
 extern char DAT_00717944;
 extern char DAT_00717948;
@@ -65,34 +65,34 @@ void FUN_00458d90(void)
     }
     else {
         FUN_0044e240(0, &DAT_00717948, 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
-        LoadStringA(DAT_006f7348, 0x19e7, &DAT_006dace0, 0xff);
-        ss = &DAT_006dace0;
+        LoadStringA(app_instance, 0x19e7, &text_buffer, 0xff);
+        ss = &text_buffer;
         FUN_0044e240(0, ss, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
-        FUN_00450010(DAT_0071760c - 1);
+        FUN_00450010(control_count - 1);
     }
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
-        FUN_00450010(DAT_0071760c - 1);
-        FUN_00450010(DAT_0071760c - 2);
+        FUN_00450010(control_count - 1);
+        FUN_00450010(control_count - 2);
     }
     FUN_0044e240(0, &DAT_0071794c, 0x23a, 0x199, 4, 0x400d, 0, 0xfffffff9, 0);
     FUN_0044e240(0, &DAT_00717950, 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 6)) {
-        FUN_00450010(DAT_0071760c - 1);
+        FUN_00450010(control_count - 1);
     }
     for (; local_50 < 9; local_50 = local_50 + 1) {
         FUN_0044e240(local_50, &DAT_00717954, local_4c[local_50 + 9], local_4c[local_50], 0, local_50 + 0x31,
             0, local_50 * 2 + 1, 0);
-        if ((teams[DAT_0069c994].line_progress[local_50] != 0) && (DAT_006dc7e0 == DAT_0069c994)
+        if ((teams[DAT_0069c994].line_progress[local_50] != 0) && (player_team == DAT_0069c994)
             ) {
         }
         else {
-            FUN_00450010(DAT_0071760c - 1);
+            FUN_00450010(control_count - 1);
         }
     }
     if (DAT_00645d02 == 0) {
         FUN_004508b0();
     }
-    if (teams[DAT_006dc7e0].difficulty != 0) {
+    if (teams[player_team].difficulty != 0) {
         FUN_00450010(1);
     }
     FUN_0044ead0(0);

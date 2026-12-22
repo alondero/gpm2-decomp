@@ -5,11 +5,11 @@
 #include <windows.h>
 
 extern int DAT_006dc704;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_006e8ed0;
 extern char DAT_00715c04;
 extern char s_contcanc_edy_00715bf4[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00407550(void);
 int FUN_00410640(void);
 int FUN_00410830(void);
@@ -21,8 +21,8 @@ int FUN_004b3d40(int param_1);
 void FUN_004105b0(void)
 {
     DAT_006dc704 = DAT_006e8ed0;
-    FUN_004b3d40((int)DAT_006dc7e0);
-    FUN_00403340(s_contcanc_edy_00715bf4, DAT_006dc704, 0x14a0);
+    FUN_004b3d40((int)player_team);
+    load_file(s_contcanc_edy_00715bf4, DAT_006dc704, 0x14a0);
     FUN_0044e0e0(FUN_00410640, FUN_00410830, FUN_00407550);
     FUN_0044e240(2, &DAT_00715c04, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     FUN_0044ead0(0);

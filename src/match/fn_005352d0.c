@@ -3,7 +3,7 @@
 
 extern int DAT_005498a0;
 extern int DAT_0054cca4;
-extern int DAT_0057b2e6;
+extern int network_player;
 extern int DAT_0071c8dc;
 extern int DAT_0071c8e4;
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
@@ -18,7 +18,7 @@ int FUN_005352d0()
 {
     int pp;
 
-    if (DAT_0057b2e6 != 0) {
+    if (network_player != 0) {
         DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054cca4, 1, 0x8040, -1, 0);
     }
     DdeDisconnect(DAT_0071c8e4);

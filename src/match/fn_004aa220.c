@@ -11,30 +11,30 @@
 #include "driver.h"
 #include "team.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern int DAT_00638ba8;
-extern char DAT_0069e0f0;
+extern char team_names;
 extern short DAT_006b1ca0;
 extern short DAT_006b1ca2;
 extern char DAT_006b1ca8;
 extern char DAT_006b1caa;
 extern short DAT_006b1cac;
 extern short DAT_006b1fac;
-extern char DAT_006dace0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern char text_colour;
+extern int app_instance;
 extern short _DAT_006b1ca8;
 extern short _DAT_006b1caa;
 extern char s___2d___2d___3d_00718c7c[];
 extern char s___2d___2d___3d_00718c8c[];
-int FUN_004039a0();
-unsigned char * FUN_004087b0(int param_1);
+int draw_text();
+unsigned char * driver_name(int param_1);
 int FUN_0040bd30(char param_1);
 unsigned int * FUN_004aad90(unsigned int *param_1);
 int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 unsigned int FUN_004c32f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int rand();
 int sprintf();
 
@@ -112,27 +112,27 @@ void FUN_004aa220(void)
             f.finishers = f.finishers + 1;
         }
     }
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x26ce, &DAT_006dace0, 0xff);
-    f.cache26ce = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache26ce, 0x32, 0x32, 6);
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x26cf, &DAT_006dace0, 0xff);
-    f.cache26cf = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache26cf, 0x32, 0x46, 0);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x26d0, &DAT_006dace0, 0xff);
-    f.cache26d0 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache26d0, f.x1, 0x78, 0);
-    LoadStringA(DAT_006f7348, 0x26d1, &DAT_006dace0, 0xff);
-    f.cache26d1 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache26d1, f.x2, 0x78, 0);
-    LoadStringA(DAT_006f7348, 0x26d2, &DAT_006dace0, 0xff);
-    f.cache26d2 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache26d2, f.x4, 0x78, 0);
-    LoadStringA(DAT_006f7348, 0x26d3, &DAT_006dace0, 0xff);
-    f.cache26d3 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache26d3, f.right, 0x78, 0);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x26ce, &text_buffer, 0xff);
+    f.cache26ce = (int)&text_buffer;
+    draw_text(f.cache26ce, 0x32, 0x32, 6);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x26cf, &text_buffer, 0xff);
+    f.cache26cf = (int)&text_buffer;
+    draw_text(f.cache26cf, 0x32, 0x46, 0);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x26d0, &text_buffer, 0xff);
+    f.cache26d0 = (int)&text_buffer;
+    draw_text(f.cache26d0, f.x1, 0x78, 0);
+    LoadStringA(app_instance, 0x26d1, &text_buffer, 0xff);
+    f.cache26d1 = (int)&text_buffer;
+    draw_text(f.cache26d1, f.x2, 0x78, 0);
+    LoadStringA(app_instance, 0x26d2, &text_buffer, 0xff);
+    f.cache26d2 = (int)&text_buffer;
+    draw_text(f.cache26d2, f.x4, 0x78, 0);
+    LoadStringA(app_instance, 0x26d3, &text_buffer, 0xff);
+    f.cache26d3 = (int)&text_buffer;
+    draw_text(f.cache26d3, f.right, 0x78, 0);
     f.total_count = (int)DAT_006b1fac;
     if (3 < f.finishers) {
         for (f.index = 0; f.index < (f.finishers + 0); f.index = f.index + 1) {
@@ -155,34 +155,34 @@ void FUN_004aa220(void)
         f.y = f.y + 0x10;
         f.displayed = f.displayed + 1;
         if ((3 < f.finishers) && (f.row == 3)) {
-            DAT_006dd4f8 = 0xdc;
+            text_colour = 0xdc;
             f.y = f.y + 6;
-            LoadStringA(DAT_006f7348, 0x3b2e, &DAT_006dace0, 0xff);
-            f.cache3b2e = (int)&DAT_006dace0;
-            FUN_004039a0(f.cache3b2e, f.x1, f.y, 0);
+            LoadStringA(app_instance, 0x3b2e, &text_buffer, 0xff);
+            f.cache3b2e = (int)&text_buffer;
+            draw_text(f.cache3b2e, f.x1, f.y, 0);
             f.y = f.y + 0x36;
         }
         if (f.displayed < 0x10) {
             if (teams[cars[f.driver].team].control == 1) {
-                DAT_006dd4f8 = 100;
+                text_colour = 100;
                 if (f.row < 3) {
                     f.first_three = f.first_three + 1;
                     f.last_driver = (int)(char)drivers[cars[f.driver].driver].id;
                 }
             }
             else {
-                DAT_006dd4f8 = 0xb;
+                text_colour = 0xb;
             }
-            FUN_004039a0(FUN_004087b0((int)cars[f.driver].driver),
+            draw_text(driver_name((int)cars[f.driver].driver),
                 f.x1, f.y, 0);
-            FUN_004039a0(&DAT_0069e0f0 +
+            draw_text(&team_names +
                 (unsigned int)teams[cars[f.driver].team].name * 0x14,
                 f.x2, f.y, 0);
             sprintf(f.text, s___2d___2d___3d_00718c7c,
                 (int)*(short *)(&DAT_006b1ca8 + f.index * 0x1a),
                 (int)*(short *)(&DAT_006b1caa + f.index * 0x1a),
                 (int)(&DAT_006b1cac)[f.index * 0xd]);
-            FUN_004039a0(f.text, f.x4, f.y, 0);
+            draw_text(f.text, f.x4, f.y, 0);
             f.delta_hour = *(short *)(&DAT_006b1ca8 + f.index * 0x1a) - *(short *)(f.current_record + 8);
             f.delta_minute = *(short *)(&DAT_006b1caa + f.index * 0x1a) - *(short *)(f.current_record + 10);
             f.delta_millis = (&DAT_006b1cac)[f.index * 0xd] - *(short *)(f.current_record + 12);
@@ -195,19 +195,19 @@ void FUN_004aa220(void)
                 f.delta_hour--;
             }
             if (f.delta_hour < 0) {
-                LoadStringA(DAT_006f7348, 0x26d4, &DAT_006dace0, 0xff);
-                f.cache26d4 = (int)&DAT_006dace0;
-                FUN_004039a0(f.cache26d4, f.right, f.y, 0);
+                LoadStringA(app_instance, 0x26d4, &text_buffer, 0xff);
+                f.cache26d4 = (int)&text_buffer;
+                draw_text(f.cache26d4, f.right, f.y, 0);
             }
             else {
                 sprintf(f.text, s___2d___2d___3d_00718c8c, (int)f.delta_hour, (int)f.delta_minute,
                     (int)f.delta_millis);
-                FUN_004039a0(f.text, f.right, f.y, 0);
+                draw_text(f.text, f.right, f.y, 0);
             }
-            if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
+            if ((network_mode != 0) && (network_player == 0)) {
                 f.cursor[0] = *(unsigned char *)(f.driver * 0x606 + 0x22 + DAT_00638ba8);
                 f.cursor[1] = *(unsigned char *)(f.driver * 0x606 + 0x24 + DAT_00638ba8);
-                f.cursor[3] = DAT_006dd4f8;
+                f.cursor[3] = text_colour;
                 f.cursor[4] = (unsigned char)f.delta_hour;
                 f.cursor[5] = (unsigned char)f.delta_minute;
                 *(short *)(f.cursor + 6) = f.delta_millis;
@@ -220,17 +220,17 @@ void FUN_004aa220(void)
             }
         }
     }
-    DAT_006dd4f8 = 100;
-    LoadStringA(DAT_006f7348, 0x2670, &DAT_006dace0, 0xff);
-    f.cache2670 = (int)&DAT_006dace0;
+    text_colour = 100;
+    LoadStringA(app_instance, 0x2670, &text_buffer, 0xff);
+    f.cache2670 = (int)&text_buffer;
     sprintf(f.text, f.cache2670, (int)*(short *)(f.current_record + 8),
         (int)*(short *)(f.current_record + 10), (int)*(short *)(f.current_record + 12));
-    FUN_004039a0(f.text, 0x32, f.y + 0x20, 0);
-    LoadStringA(DAT_006f7348, 0x26d5, &DAT_006dace0, 0xff);
-    f.cache26d5 = (int)&DAT_006dace0;
+    draw_text(f.text, 0x32, f.y + 0x20, 0);
+    LoadStringA(app_instance, 0x26d5, &text_buffer, 0xff);
+    f.cache26d5 = (int)&text_buffer;
     sprintf(f.text, f.cache26d5, (int)_DAT_006b1ca8, (int)_DAT_006b1caa, (int)DAT_006b1cac);
-    FUN_004039a0(f.text, 0x32, f.y + 0x30, 0);
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
+    draw_text(f.text, 0x32, f.y + 0x30, 0);
+    if ((network_mode != 0) && (network_player == 0)) {
         f.entries[0] = (unsigned char)f.packet_entries;
         f.entries[4] = (unsigned char)*(short *)(f.current_record + 8);
         f.entries[5] = (unsigned char)*(short *)(f.current_record + 10);
@@ -238,9 +238,9 @@ void FUN_004aa220(void)
         f.entries[12] = DAT_006b1ca8;
         f.entries[13] = DAT_006b1caa;
         *(short *)(f.entries + 14) = DAT_006b1cac;
-        FUN_00506c40(0x1c, 0, 0xfe, 0, (int)f.entries, (((f.cursor - f.entries) >> 2) >> 1) << 3);
+        send_packet(0x1c, 0, 0xfe, 0, (int)f.entries, (((f.cursor - f.entries) >> 2) >> 1) << 3);
     }
-    if (DAT_0057b2ee != 0) {} else {
+    if (network_mode != 0) {} else {
         if (1 < f.first_three) {
             FUN_004b4010(0x49, 1, 0x15, 0, 0, 0, 0);
         }

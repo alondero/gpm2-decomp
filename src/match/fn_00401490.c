@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00401490.
 
 extern int DAT_006b4700;
-extern int DAT_006f7380;
+extern int memory_dc;
 extern int DAT_00715054;
 int FUN_00403510();
 int FUN_00407920();
@@ -28,8 +28,8 @@ void FUN_00401490(void)
     FUN_00403510("scr_cfg.scg", &DAT_006b4700, 0x76);
     FUN_004a3cf0();
     FUN_004a3d20();
-    if (DAT_006f7380 != 0) {
-        FUN_0044e090(DAT_006f7380);
+    if (memory_dc != 0) {
+        FUN_0044e090(memory_dc);
     }
     if (DAT_00715054 != 0) {
         FUN_0044dee0(0);

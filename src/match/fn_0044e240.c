@@ -16,7 +16,7 @@ extern char DAT_00692fac[];
 extern int DAT_00695ef0;
 extern int DAT_00695f10;
 extern int DAT_00695f18;
-extern int DAT_0071760c;
+extern int control_count;
 extern int FUN_00450380();
 
 void FUN_0044e240(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9)
@@ -35,9 +35,9 @@ void FUN_0044e240(int param_1, int param_2, int param_3, int param_4, int param_
     _f.local_10 = 0x1a;
     _f.local_c = 0;
     _f.local_8 = param_2;
-    *(int *)(DAT_00692f98 + (DAT_0071760c << 6)) = param_5 - 2;
-    *(int *)(DAT_00692f9c + (DAT_0071760c << 6)) = param_1;
-    *(int *)(DAT_00692fac + (DAT_0071760c << 6)) = 0;
+    *(int *)(DAT_00692f98 + (control_count << 6)) = param_5 - 2;
+    *(int *)(DAT_00692f9c + (control_count << 6)) = param_1;
+    *(int *)(DAT_00692fac + (control_count << 6)) = 0;
     _f.local_14 = param_5 - 2 << 5;
     param_5 <<= 5;
     if (param_9 == 0x81) {
@@ -81,47 +81,47 @@ void FUN_0044e240(int param_1, int param_2, int param_3, int param_4, int param_
         param_4 = DAT_00695ef0 - 0x2d;
     }
     if ((param_9 & 4) != 0) {
-        *(int *)(DAT_00692f70 + (DAT_0071760c << 6)) = 4;
+        *(int *)(DAT_00692f70 + (control_count << 6)) = 4;
     }
     else {
         if (param_9 == 0x11) {
-            *(int *)(DAT_00692f70 + (DAT_0071760c << 6)) = 0x11;
+            *(int *)(DAT_00692f70 + (control_count << 6)) = 0x11;
             param_5 = 0x1e;
             _f.local_10 = 0x1c;
             param_9 = 0;
         }
         else {
             if ((param_9 & 2) != 0) {
-                *(int *)(DAT_00692f70 + (DAT_0071760c << 6)) = 2;
+                *(int *)(DAT_00692f70 + (control_count << 6)) = 2;
                 param_5 = 0x20;
                 _f.local_14 = -0x20;
             }
             else {
                 if ((param_9 & 8) != 0) {
-                    *(int *)(DAT_00692f70 + (DAT_0071760c << 6)) = 8;
+                    *(int *)(DAT_00692f70 + (control_count << 6)) = 8;
                     param_5 = 0x14;
                     _f.local_10 = 0x14;
                 }
                 else {
                     if ((param_9 & 0x10) != 0) {
-                        *(int *)(DAT_00692f70 + (DAT_0071760c << 6)) = 0x10;
+                        *(int *)(DAT_00692f70 + (control_count << 6)) = 0x10;
                         param_5 = 0x14;
                         _f.local_10 = 0x14;
                     }
                     else {
                         if ((param_9 & 0x20) != 0) {
-                            *(int *)(DAT_00692f70 + (DAT_0071760c << 6)) = 0x20;
+                            *(int *)(DAT_00692f70 + (control_count << 6)) = 0x20;
                             param_5 = 0x14;
                             _f.local_10 = 0x14;
                         }
                         else {
                             if ((param_9 & -0x8000) != 0) {
-                                *(int *)(DAT_00692f70 + (DAT_0071760c << 6)) = -0x8000;
-                                param_5 = (*(int *)(DAT_00692f98 + (DAT_0071760c << 6)) + 2) * 0x14;
+                                *(int *)(DAT_00692f70 + (control_count << 6)) = -0x8000;
+                                param_5 = (*(int *)(DAT_00692f98 + (control_count << 6)) + 2) * 0x14;
                                 _f.local_10 = 0x14;
                             }
                             else {
-                                *(int *)(DAT_00692f70 + (DAT_0071760c << 6)) = 1;
+                                *(int *)(DAT_00692f70 + (control_count << 6)) = 1;
                             }
                         }
                     }
@@ -129,41 +129,41 @@ void FUN_0044e240(int param_1, int param_2, int param_3, int param_4, int param_
             }
         }
     }
-    *(int *)(DAT_00692f74 + (DAT_0071760c << 6)) = param_3 + DAT_00695f10;
-    *(int *)(DAT_00692f78 + (DAT_0071760c << 6)) = param_4 + DAT_00695f18;
-    *(int *)(DAT_00692f7c + (DAT_0071760c << 6)) = *(int *)(DAT_00692f74 + (DAT_0071760c << 6)) + param_5;
-    *(int *)(DAT_00692f80 + (DAT_0071760c << 6)) = *(int *)(DAT_00692f78 + (DAT_0071760c << 6)) + _f.local_10;
+    *(int *)(DAT_00692f74 + (control_count << 6)) = param_3 + DAT_00695f10;
+    *(int *)(DAT_00692f78 + (control_count << 6)) = param_4 + DAT_00695f18;
+    *(int *)(DAT_00692f7c + (control_count << 6)) = *(int *)(DAT_00692f74 + (control_count << 6)) + param_5;
+    *(int *)(DAT_00692f80 + (control_count << 6)) = *(int *)(DAT_00692f78 + (control_count << 6)) + _f.local_10;
     if ((param_9 & 2) != 0) {
-        *(int *)(DAT_00692fa8 + (DAT_0071760c << 6)) = *(int *)(DAT_00692f74 + (DAT_0071760c << 6)) + _f.local_14 + 0x40;
+        *(int *)(DAT_00692fa8 + (control_count << 6)) = *(int *)(DAT_00692f74 + (control_count << 6)) + _f.local_14 + 0x40;
     }
     else {
-        *(int *)(DAT_00692fa8 + (DAT_0071760c << 6)) = *(int *)(DAT_00692f7c + (DAT_0071760c << 6));
+        *(int *)(DAT_00692fa8 + (control_count << 6)) = *(int *)(DAT_00692f7c + (control_count << 6));
     }
-    switch (*(int *)(DAT_00692f70 + (DAT_0071760c << 6))) {
+    switch (*(int *)(DAT_00692f70 + (control_count << 6))) {
     case 1:
-        *(int *)(DAT_00692f90 + (DAT_0071760c << 6)) = 0xc;
-        *(int *)(DAT_00692f94 + (DAT_0071760c << 6)) = 9;
+        *(int *)(DAT_00692f90 + (control_count << 6)) = 0xc;
+        *(int *)(DAT_00692f94 + (control_count << 6)) = 9;
         break;
     case 2:
-        *(int *)(DAT_00692f90 + (DAT_0071760c << 6)) = 0x12;
-        *(int *)(DAT_00692f94 + (DAT_0071760c << 6)) = 0xf;
+        *(int *)(DAT_00692f90 + (control_count << 6)) = 0x12;
+        *(int *)(DAT_00692f94 + (control_count << 6)) = 0xf;
         break;
     case 8:
-        *(int *)(DAT_00692f90 + (DAT_0071760c << 6)) = 3;
-        *(int *)(DAT_00692f94 + (DAT_0071760c << 6)) = 2;
+        *(int *)(DAT_00692f90 + (control_count << 6)) = 3;
+        *(int *)(DAT_00692f94 + (control_count << 6)) = 2;
         break;
     case 0x10:
-        *(int *)(DAT_00692f90 + (DAT_0071760c << 6)) = 5;
-        *(int *)(DAT_00692f94 + (DAT_0071760c << 6)) = 4;
+        *(int *)(DAT_00692f90 + (control_count << 6)) = 5;
+        *(int *)(DAT_00692f94 + (control_count << 6)) = 4;
         break;
     case 0x20:
-        *(int *)(DAT_00692f90 + (DAT_0071760c << 6)) = 1;
-        *(int *)(DAT_00692f94 + (DAT_0071760c << 6)) = 0;
+        *(int *)(DAT_00692f90 + (control_count << 6)) = 1;
+        *(int *)(DAT_00692f94 + (control_count << 6)) = 0;
         break;
     }
-    FUN_00450380(DAT_0071760c, param_2, param_6, param_7, param_8, param_9, 0);
+    FUN_00450380(control_count, param_2, param_6, param_7, param_8, param_9, 0);
     if (_f.local_4 != 0) {
-        *(int *)(DAT_00692f9c + (DAT_0071760c << 6)) = 0x81;
+        *(int *)(DAT_00692f9c + (control_count << 6)) = 0x81;
     }
-    DAT_0071760c++;
+    control_count++;
 }

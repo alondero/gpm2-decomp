@@ -6,8 +6,8 @@
 #include <windows.h>
 #undef strcpy
 
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int app_instance;
 int strcpy();
 
 void FUN_0043d6a0(int param_1, char *param_2)
@@ -20,18 +20,18 @@ void FUN_0043d6a0(int param_1, char *param_2)
 
     switch (param_1) {
     case 0:
-        LoadStringA(DAT_006f7348, 0x1180, &DAT_006dace0, 0xff);
-        f.cache0 = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x1180, &text_buffer, 0xff);
+        f.cache0 = (int)&text_buffer;
         strcpy(param_2, f.cache0);
         break;
     case 1:
-        LoadStringA(DAT_006f7348, 0x1181, &DAT_006dace0, 0xff);
-        f.cache1 = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x1181, &text_buffer, 0xff);
+        f.cache1 = (int)&text_buffer;
         strcpy(param_2, f.cache1);
         break;
     case 2:
-        LoadStringA(DAT_006f7348, 0x1182, &DAT_006dace0, 0xff);
-        f.cache2 = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x1182, &text_buffer, 0xff);
+        f.cache2 = (int)&text_buffer;
         strcpy(param_2, f.cache2);
         break;
     }

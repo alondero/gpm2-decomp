@@ -8,12 +8,12 @@
 #undef sprintf
 #undef strcpy
 
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern char DAT_006e8a00;
-extern int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern char text_buffer;
+extern short player_team;
+extern char text_colour;
+extern char title_buffer;
+extern int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_0040bd30(char param_1);
 int FUN_004de500(int param_1, int param_2);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -34,32 +34,32 @@ void FUN_004d7390(void)
 
     local_134 = 1;
     FUN_0040bd30(0x1d);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x92c, &DAT_006e8a00, 0xff);
-    iVar1 = (int)&DAT_006e8a00;
-    LoadStringA(DAT_006f7348, 0x3b3a, &DAT_006dace0, 0xff);
-    ii = (int)&DAT_006dace0;
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x92c, &title_buffer, 0xff);
+    iVar1 = (int)&title_buffer;
+    LoadStringA(app_instance, 0x3b3a, &text_buffer, 0xff);
+    ii = (int)&text_buffer;
     FUN_004e4810(ii, iVar1, 0x5f, 0x38);
-    DAT_006dd4f8 = 100;
-    LoadStringA(DAT_006f7348, 0x92a, &DAT_006dace0, 0xff);
-    ff = (int)&DAT_006dace0;
-    FUN_004039a0(ff, 0x5f, 0x4b, 0);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 100;
+    LoadStringA(app_instance, 0x92a, &text_buffer, 0xff);
+    ff = (int)&text_buffer;
+    draw_text(ff, 0x5f, 0x4b, 0);
+    text_colour = 0xb;
     for (; local_134 < 0xf; local_134 = local_134 + 1) {
-        cccc = FUN_004de500((int)DAT_006dc7e0, local_134);
+        cccc = FUN_004de500((int)player_team, local_134);
         if (cccc == 0) {
-            LoadStringA(DAT_006f7348, 0x9f6, &DAT_006dace0, 0xff);
-            vv = (int)&DAT_006dace0;
+            LoadStringA(app_instance, 0x9f6, &text_buffer, 0xff);
+            vv = (int)&text_buffer;
             strcpy(local_130, vv);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x9f7, &DAT_006dace0, 0xff);
-            cc = (int)&DAT_006dace0;
+            LoadStringA(app_instance, 0x9f7, &text_buffer, 0xff);
+            cc = (int)&text_buffer;
             sprintf(local_130, cc, cccc);
         }
-        LoadStringA(DAT_006f7348, local_134 + 0x77, &DAT_006dace0, 0xff);
-        ss = (int)&DAT_006dace0;
-        FUN_004039a0(ss, 0x5f, local_134 * 0x10 + 0x50, 0);
-        FUN_004039a0(local_130, 0x14a, local_134 * 0x10 + 0x50, 0);
+        LoadStringA(app_instance, local_134 + 0x77, &text_buffer, 0xff);
+        ss = (int)&text_buffer;
+        draw_text(ss, 0x5f, local_134 * 0x10 + 0x50, 0);
+        draw_text(local_130, 0x14a, local_134 * 0x10 + 0x50, 0);
     }
 }

@@ -13,8 +13,8 @@ extern unsigned char DAT_005b04d1;
 extern char DAT_005b04d2;
 extern unsigned char DAT_005b04d3;
 extern unsigned int DAT_006dacd0;
-extern unsigned int DAT_006f7380;
-extern unsigned int DAT_00713cf4;
+extern unsigned int memory_dc;
+extern unsigned int palette;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 int FUN_0044dae0(int param_1, int param_2);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
@@ -59,12 +59,12 @@ void FUN_004ed5e0(short *param_1)
             _f.acc = _f.acc + 1;
         }
     }
-    if (DAT_00713cf4 != (HGDIOBJ)0x0) {
-        DeleteObject(DAT_00713cf4);
+    if (palette != (HGDIOBJ)0x0) {
+        DeleteObject(palette);
     }
-    DAT_00713cf4 = (HGDIOBJ)FUN_0044dae0((int)&DAT_005b04d0, 0x100);
-    FUN_00408740((HDC)DAT_005b03e0, (HPALETTE)DAT_00713cf4, 0);
-    FUN_00408740((HDC)DAT_006dacd0, (HPALETTE)DAT_00713cf4, 0);
+    palette = (HGDIOBJ)FUN_0044dae0((int)&DAT_005b04d0, 0x100);
+    FUN_00408740((HDC)DAT_005b03e0, (HPALETTE)palette, 0);
+    FUN_00408740((HDC)DAT_006dacd0, (HPALETTE)palette, 0);
     WinGSetDIBColorTable(DAT_005b03e0, 0, 0x100, (int)&DAT_005b04d0);
-    WinGSetDIBColorTable(DAT_006f7380, 0, 0x100, (int)&DAT_005b04d0);
+    WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)&DAT_005b04d0);
 }

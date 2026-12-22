@@ -6,12 +6,12 @@
 #include "team.h"
 
 extern unsigned char DAT_0069f2a4;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
 extern unsigned int DAT_006e8ed0;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+extern unsigned int main_window;
+extern unsigned int app_instance;
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004ab610(void);
@@ -29,11 +29,11 @@ void FUN_0043cca0(int param_1, int param_2)
 
     local.initial = teams[param_2].control;
     if (DAT_0069f2a4 != 0) {
-        LoadStringA(DAT_006f7348, 0x1163, &DAT_006e8a00, 0xff);
-        local.first_title = &DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x23b2, &DAT_006dace0, 0xff);
-        local.first_message = &DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, local.first_message, local.first_title, 0);
+        LoadStringA(app_instance, 0x1163, &title_buffer, 0xff);
+        local.first_title = &title_buffer;
+        LoadStringA(app_instance, 0x23b2, &text_buffer, 0xff);
+        local.first_message = &text_buffer;
+        FUN_0044d760(main_window, local.first_message, local.first_title, 0);
     }
     else {
         teams[param_2].control++;
@@ -55,14 +55,14 @@ void FUN_0043cca0(int param_1, int param_2)
             }
         }
         if (teams[param_2].control == local.initial) {
-            LoadStringA(DAT_006f7348, 0x1163, &DAT_006e8a00, 0xff);
-            local.changed_title = &DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x1162, &DAT_006dace0, 0xff);
-            local.changed_message = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, local.changed_message, local.changed_title, 0);
+            LoadStringA(app_instance, 0x1163, &title_buffer, 0xff);
+            local.changed_title = &title_buffer;
+            LoadStringA(app_instance, 0x1162, &text_buffer, 0xff);
+            local.changed_message = &text_buffer;
+            FUN_0044d760(main_window, local.changed_message, local.changed_title, 0);
         }
         else {
-            FUN_004091c0(teams[param_2].control + 2, 0x23f, param_1, 0x10, 0x10, DAT_006e8ed0);
+            draw_picture(teams[param_2].control + 2, 0x23f, param_1, 0x10, 0x10, DAT_006e8ed0);
             FUN_0044d670(0x23f, param_1, 0x25d, param_1 + 0x10);
         }
     }

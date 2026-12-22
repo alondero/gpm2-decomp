@@ -20,15 +20,15 @@ extern char DAT_0069eccc;
 extern char DAT_0069f050;
 extern char DAT_0069f16c;
 extern char DAT_006ba644;
-extern short DAT_006dc7e0;
-extern int DAT_00715090;
+extern short player_team;
+extern int panel_control;
 extern char DAT_00715f80;
 extern char DAT_007191f0;
 extern char s_WAVTEST_TXT_00715b20[];
 int FUN_00406830(int param_1, unsigned char param_2);
 int FUN_00406e20(unsigned char param_1);
 int FUN_00407470(void);
-unsigned int FUN_00407a50(int param_1, int param_2);
+unsigned int change_cash(int param_1, int param_2);
 int FUN_0040d630(int param_1);
 int FUN_0040fbc0(void);
 int FUN_00410350(void);
@@ -47,22 +47,22 @@ void FUN_0040fda0(void)
     } f;
 
     f.row = 0;
-    f.cache1 = (int)DAT_006dc7e0;
-    f.cache2 = (int)DAT_006dc7e0;
-    if (((DAT_00715090 < 5) && (0 < DAT_00715090)) || (6 < DAT_00715090)) {
+    f.cache1 = (int)player_team;
+    f.cache2 = (int)player_team;
+    if (((panel_control < 5) && (0 < panel_control)) || (6 < panel_control)) {
         MessageBeep(0);
     }
-    switch(DAT_00715090) {
+    switch(panel_control) {
     case 0:
         FUN_00406e20(0);
         FUN_0040d630(1);
         break;
     case 1:
         for (; f.row < 0x13; f.row = f.row + 1) {
-            if (FUN_004bf7b0((int)DAT_006dc7e0, f.row) == 0) {
-                f.inner = FUN_004c9950((int)DAT_006dc7e0, f.row);
+            if (FUN_004bf7b0((int)player_team, f.row) == 0) {
+                f.inner = FUN_004c9950((int)player_team, f.row);
                 if (f.inner < (int)((unsigned char)(&DAT_00715f80)[f.row] - 1)) {
-                    *(&DAT_0069f16c + (((DAT_006dc7e0 * 0xe78 * 1) + (f.inner + 1 | 0)) + f.row * 0x10)) = (unsigned char)(f.inner + 1);
+                    *(&DAT_0069f16c + (((player_team * 0xe78 * 1) + (f.inner + 1 | 0)) + f.row * 0x10)) = (unsigned char)(f.inner + 1);
                 }
             }
         }
@@ -70,13 +70,13 @@ void FUN_0040fda0(void)
     case 2:
         for (; f.row < 0x13; f.row = f.row + 1) {
             for (f.inner = 0; f.inner < (int)(unsigned int)(unsigned char)(&DAT_00715f80)[f.row]; f.inner = f.inner + 1) {
-                *(&DAT_0069f16c + ((DAT_006dc7e0 * 0xe78 + (f.inner | 0)) + f.row * 0x10)) = (unsigned char)f.inner;
+                *(&DAT_0069f16c + ((player_team * 0xe78 + (f.inner | 0)) + f.row * 0x10)) = (unsigned char)f.inner;
             }
         }
         break;
     case 3:
         for (; f.row < 6; f.row = f.row + 1) {
-            teams[DAT_006dc7e0].facility_state[f.row] = 2;
+            teams[player_team].facility_state[f.row] = 2;
         }
         break;
     case 4:
@@ -90,18 +90,18 @@ void FUN_0040fda0(void)
         DAT_0069cf08 = 0;
         break;
     case 6:
-        FUN_00407a50((int)DAT_006dc7e0, 5000000);
+        change_cash((int)player_team, 5000000);
         FUN_00410350();
         FUN_00407470();
         break;
     case 5:
-        FUN_00407a50((int)DAT_006dc7e0, -5000000);
+        change_cash((int)player_team, -5000000);
         FUN_00410350();
         FUN_00407470();
         break;
     case 7:
         for (f.row = 0; f.row < 0x1a; f.row = f.row + 1) {
-            teams[DAT_006dc7e0].sponsor_interest[f.row] = 0xffff;
+            teams[player_team].sponsor_interest[f.row] = 0xffff;
         }
         break;
     case 8:
@@ -116,12 +116,12 @@ void FUN_0040fda0(void)
         break;
     case 9:
         for (f.row = 0; f.row < 9; f.row = f.row + 1) {
-            if ((int)teams[DAT_006dc7e0].line_progress[f.row] < 0x5a) {
-                teams[DAT_006dc7e0].line_progress[f.row] =
-                    teams[DAT_006dc7e0].line_progress[f.row] + '\n';
+            if ((int)teams[player_team].line_progress[f.row] < 0x5a) {
+                teams[player_team].line_progress[f.row] =
+                    teams[player_team].line_progress[f.row] + '\n';
             }
             else {
-                teams[DAT_006dc7e0].line_progress[f.row] = 100;
+                teams[player_team].line_progress[f.row] = 100;
             }
         }
         break;

@@ -8,14 +8,14 @@
 #undef memset
 #undef sprintf
 
-extern unsigned int DAT_006b75f0;
-extern unsigned int DAT_006dd4f4;
+extern unsigned int saved_screen;
+extern unsigned int framebuffer;
 extern char s_c__gpm2_work_map_d_dat_00715a00[];
 extern char s_c__gpm2_work_new3_allcols_pcx_007159c0[];
 extern char s_c__gpm2_work_new3_mapcols_pcx_007159e0[];
 unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
 int FUN_00411d80(char *param_1, unsigned int param_2);
-int FUN_004126e0(void);
+int save_screen(void);
 int memset();
 int sprintf();
 
@@ -30,10 +30,10 @@ void FUN_0040f900(void)
     unsigned char *mm;
     char pp [100];
 
-    gg = DAT_006dd4f4;
-    mm = DAT_006b75f0;
+    gg = framebuffer;
+    mm = saved_screen;
     FUN_00411d80(s_c__gpm2_work_new3_allcols_pcx_007159c0, 0);
-    FUN_004126e0();
+    save_screen();
     FUN_00411d80(s_c__gpm2_work_new3_mapcols_pcx_007159e0, 0);
     for (aa = 0; aa < 0xc; aa = aa + 1) {
         memset(ww, 0xe, 0x100);

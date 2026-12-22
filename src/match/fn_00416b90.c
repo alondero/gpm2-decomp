@@ -6,14 +6,14 @@
 #include "team.h"
 
 extern int unused_0;
-extern unsigned char DAT_0069e0f0;
+extern unsigned char team_names;
 extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_0069eb3b;
-extern unsigned int DAT_006be744;
-extern unsigned int DAT_006e8eec;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+extern unsigned int panel_y;
+extern unsigned int panel_x;
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_00445cf0(unsigned int param_1, int param_2, int param_3, unsigned char param_4, int param_5, char param_6);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
 void FUN_00416b90(int param_1, int param_2)
 {
@@ -42,10 +42,10 @@ void FUN_00416b90(int param_1, int param_2)
             s.local_14 = s.local_14 + 1;
         }
     }
-    FUN_00406de0(&DAT_0069e0f0 + (unsigned int)teams[s.local_10].name * 0x14, 0x14, s.xx, 0,
+    draw_panel_text(&team_names + (unsigned int)teams[s.local_10].name * 0x14, 0x14, s.xx, 0,
         s.local_8);
     FUN_00445cf0(param_1, s.local_14, 0, s.local_18, 0xffffffe2, 0);
     FUN_00445cf0(param_1, s.local_14, 1, s.local_18, 0xffffffe2, 0);
     FUN_00445cf0(param_1, s.local_14, 2, s.local_18, 0xffffffe2, 0);
-    FUN_0044d6a0(DAT_006e8eec + 0x14, DAT_006be744 * 1 + s.xx, 600, 0x10);
+    show_area(panel_x + 0x14, panel_y * 1 + s.xx, 600, 0x10);
 }

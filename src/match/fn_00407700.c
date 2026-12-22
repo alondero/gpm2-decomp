@@ -5,10 +5,10 @@
 #include <windows.h>
 
 extern unsigned int DAT_006e8ee0;
-extern unsigned int DAT_006e932c;
+extern unsigned int main_window;
 
 void FUN_00407700(unsigned int param_1, UINT param_2, int param_3)
 {
-    SetTimer(DAT_006e932c, 3, param_2, (TIMERPROC)0x0);
+    SetTimer(main_window, 3, param_2, (TIMERPROC)0x0);
     (&DAT_006e8ee0)[param_3] = param_1;
 }

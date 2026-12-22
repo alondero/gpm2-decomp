@@ -6,19 +6,19 @@
 #include "team.h"
 
 extern char DAT_0069ced0[];
-extern char DAT_0069dc50[];
+extern char mechanic_names[];
 extern char DAT_0069def0[];
-extern char DAT_0069e0f0[];
-extern char DAT_0069e890[];
-extern char DAT_006aceb0[];
-extern char DAT_006b10e0[];
-extern char DAT_006b1620[];
-extern char DAT_006b30e0[];
+extern char team_names[];
+extern char engine_names[];
+extern char engineer_names[];
+extern char designer_names[];
+extern char driver_names[];
+extern char commercial_manager_names[];
 extern char DAT_006b37d0[];
 extern char DAT_006b60d0[];
 extern char DAT_00716250[];
 extern char DAT_007191a8[];
-extern char DAT_0071d168[];
+extern char manager_names[];
 extern int FUN_004adac0();
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 
@@ -55,31 +55,31 @@ int FUN_004ae600(int param_1)
         return 0;
     }
     _f.local_8 += 0x2c;
-    if (_lwrite(param_1, (int)DAT_0069e0f0, 0x118) == -1) {
+    if (_lwrite(param_1, (int)team_names, 0x118) == -1) {
         return 0;
     }
     _f.local_8 += 0x118;
-    if (_lwrite(param_1, (int)DAT_006b1620, 0x67b) == -1) {
+    if (_lwrite(param_1, (int)driver_names, 0x67b) == -1) {
         return 0;
     }
     _f.local_8 += 0x67b;
-    if (_lwrite(param_1, (int)DAT_006b10e0, 0x294) == -1) {
+    if (_lwrite(param_1, (int)designer_names, 0x294) == -1) {
         return 0;
     }
     _f.local_8 += 0x294;
-    if (_lwrite(param_1, (int)DAT_006aceb0, 0x294) == -1) {
+    if (_lwrite(param_1, (int)engineer_names, 0x294) == -1) {
         return 0;
     }
     _f.local_8 += 0x294;
-    if (_lwrite(param_1, (int)DAT_0069dc50, 0x294) == -1) {
+    if (_lwrite(param_1, (int)mechanic_names, 0x294) == -1) {
         return 0;
     }
     _f.local_8 += 0x294;
-    if (_lwrite(param_1, (int)DAT_006b30e0, 0x294) == -1) {
+    if (_lwrite(param_1, (int)commercial_manager_names, 0x294) == -1) {
         return 0;
     }
     _f.local_8 += 0x294;
-    if (_lwrite(param_1, (int)DAT_0069e890, 0x140) == -1) {
+    if (_lwrite(param_1, (int)engine_names, 0x140) == -1) {
         return 0;
     }
     _f.local_8 += 0x140;
@@ -87,7 +87,7 @@ int FUN_004ae600(int param_1)
         return 0;
     }
     _f.local_8 += 0x140;
-    FUN_004adac0(param_1, (int)DAT_0071d168, 0x10);
+    FUN_004adac0(param_1, (int)manager_names, 0x10);
     for (_f.local_c = 0; _f.local_c < 0xe; _f.local_c++) {
         if (_lwrite(param_1, (int)(&teams[_f.local_c]), 1) == -1) {
             return 0;

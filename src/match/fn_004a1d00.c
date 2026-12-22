@@ -3,9 +3,9 @@
 
 #include "car.h"
 
-extern int DAT_00638ba8;
+extern int unused_0;
 extern short DAT_00638cf0;
-extern short DAT_00645d00;
+extern short focus_car;
 extern unsigned short DAT_0066e508;
 extern short DAT_0067db2c;
 int FUN_004a1f20(int param_1, int param_2);
@@ -23,9 +23,9 @@ void FUN_004a1d00(void)
     } frame;
 
     frame.next = (int)DAT_0067db2c;
-    frame.current = (int)DAT_00645d00;
-    frame.original = (int)DAT_00645d00;
-    DAT_00645d00 = -1;
+    frame.current = (int)focus_car;
+    frame.original = (int)focus_car;
+    focus_car = -1;
     frame.next = frame.next + 1;
     if (frame.next == 3) {
         frame.next = 0;
@@ -34,8 +34,8 @@ void FUN_004a1d00(void)
         frame.first = FUN_004a1f20(2, (int)DAT_00638cf0);
         frame.second = FUN_004a1f20(0, (int)DAT_00638cf0);
         frame.third = FUN_004a1f20(1, (int)DAT_00638cf0);
-        if ((int)(&DAT_00645d00)[0] != frame.second) {
-            if (((int)DAT_00645d00 != frame.third) &&
+        if ((int)(&focus_car)[0] != frame.second) {
+            if (((int)focus_car != frame.third) &&
                 (((cars[frame.second].status < 8) &&
                 (cars[frame.third].status < 8)) ||
                 (8 <= cars[frame.first].status))) {
@@ -48,10 +48,10 @@ void FUN_004a1d00(void)
     frame.next = FUN_0050bbd0((int)DAT_00638cf0, frame.next);
     frame.current = FUN_004a1f20(frame.next, (int)DAT_00638cf0);
     if (frame.current == -1) {
-        DAT_00645d00 = (short)frame.original;
+        focus_car = (short)frame.original;
     }
     else {
-        DAT_00645d00 = (short)frame.current;
+        focus_car = (short)frame.current;
         DAT_0067db2c = (short)frame.next;
     }
 }

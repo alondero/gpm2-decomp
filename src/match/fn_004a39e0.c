@@ -15,7 +15,7 @@ extern char DAT_00678a02;
 extern char DAT_006be700;
 extern short DAT_00718778;
 extern char s_tracks_track_d_ttd_00718a88[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
 int FUN_004130c0(void);
 int FUN_0044ead0(unsigned int param_1);
@@ -70,7 +70,7 @@ void FUN_004a39e0(int param_1)
         FUN_00403510(&DAT_006be700, &DAT_00638bb0, 0x140);
     }
     else {
-        FUN_00403340(&DAT_006be700, &DAT_00638bb0, 0x140);
+        load_file(&DAT_006be700, &DAT_00638bb0, 0x140);
     }
     if ((param_1 == 1) || (param_1 == 3)) {
         for (frame.row = 0; frame.row < frame.count; frame.row = frame.row + 1) {

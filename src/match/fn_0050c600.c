@@ -6,8 +6,8 @@
 
 typedef int code();
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern short DAT_00651596;
 extern short DAT_00651b0c;
 extern char DAT_0066d3b6;
@@ -22,7 +22,7 @@ int FUN_00489aa0(unsigned int param_1, int param_2);
 int FUN_00489dd0(unsigned int param_1, int param_2);
 int FUN_004a2100(code *param_1);
 int FUN_004a8f30(int param_1);
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_0050c940(int param_1, short param_2);
 int FUN_0050ca80();
 
@@ -69,9 +69,9 @@ void FUN_0050c600(void)
     }
     FUN_004a8f30(1);
     FUN_004875c0();
-    if (((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) && ((DAT_0066e508 & 8) == 0)) {
+    if (((network_mode != 0) && (network_player == 0)) && ((DAT_0066e508 & 8) == 0)) {
         local_10 = 8;
         local_c = 0;
-        FUN_00506c40(0x1d, 0, 0xfd, 0, &local_10, 8);
+        send_packet(0x1d, 0, 0xfd, 0, &local_10, 8);
     }
 }

@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0052ba40.
 
 extern int DAT_00713cf0;
-extern int FUN_004091c0();
+extern int draw_picture();
 
 void FUN_0052ba40(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
 {
@@ -28,25 +28,25 @@ void FUN_0052ba40(int param_1, int param_2, int param_3, int param_4, int param_
         }
     }
     if ((param_7 & 4) != 0) {
-        FUN_004091c0(param_1, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
+        draw_picture(param_1, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
         _f.local_8 += 2;
     }
     _f.local_8 += _f.local_4;
-    FUN_004091c0(param_2 / 0xa, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
+    draw_picture(param_2 / 0xa, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
     _f.local_8 += _f.local_4;
-    FUN_004091c0(param_2 % 0xa, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
+    draw_picture(param_2 % 0xa, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
     _f.local_8 += 2;
     _f.local_8 += _f.local_4;
-    FUN_004091c0(param_3 / 0xa, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
+    draw_picture(param_3 / 0xa, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
     _f.local_8 += _f.local_4;
-    FUN_004091c0(param_3 % 0xa, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
+    draw_picture(param_3 % 0xa, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
     _f.local_8 += 4;
     _f.local_8 += _f.local_4;
     _f.local_14 = param_4 / 0x64;
-    FUN_004091c0(_f.local_14, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
+    draw_picture(_f.local_14, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
     _f.local_8 += _f.local_4;
     _f.local_10 = (param_4 - _f.local_14 * 0x64) / 0xa;
-    FUN_004091c0(_f.local_10, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
+    draw_picture(_f.local_10, _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
     _f.local_8 += _f.local_4;
-    FUN_004091c0(param_4 - ((_f.local_14 + 0) * 0x64 + _f.local_10 * 0xa), _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
+    draw_picture(param_4 - ((_f.local_14 + 0) * 0x64 + _f.local_10 * 0xa), _f.local_8, _f.local_c, 0x10, 0x10, DAT_00713cf0);
 }

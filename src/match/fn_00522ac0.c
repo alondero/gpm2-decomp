@@ -3,8 +3,8 @@
 
 #include "car.h"
 
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int app_instance;
 extern char DAT_0071c320[];
 extern char DAT_0071c324[];
 extern char DAT_0071c328[];
@@ -40,13 +40,13 @@ int FUN_00522ac0(int param_1, int param_2, int param_3, int param_4)
     if (_f.local_c == -1) {
         _f.local_10 = cars[param_1].lap - cars[param_2].lap;
         if (_f.local_10 != 0) {
-            LoadStringA(DAT_006f7348, 0x12e0, (int)DAT_006dace0, 0xff);
-            _f.local_24 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x12e0, (int)text_buffer, 0xff);
+            _f.local_24 = (int)text_buffer;
             sprintf(param_3, _f.local_24, abs(_f.local_10));
         }
         else {
-            LoadStringA(DAT_006f7348, 0x2672, (int)DAT_006dace0, 0xff);
-            _f.local_28 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
+            _f.local_28 = (int)text_buffer;
             strcpy(param_3, _f.local_28);
         }
     }

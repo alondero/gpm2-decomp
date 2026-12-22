@@ -13,7 +13,7 @@ extern unsigned int DAT_006e8ed0;
 extern unsigned char DAT_00717180;
 extern unsigned char DAT_00717184;
 extern char s_contcanc_edy_00717170[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00407550(void);
 int FUN_00442300(void);
 int FUN_00443460(void);
@@ -28,7 +28,7 @@ void FUN_004421c0(void)
 
     local_8 = 0;
     DAT_006dc704 = DAT_006e8ed0 + 0x400;
-    FUN_00403340(s_contcanc_edy_00717170, DAT_006dc704, 0x2940);
+    load_file(s_contcanc_edy_00717170, DAT_006dc704, 0x2940);
     DAT_006973d8 = teams[DAT_0069c994].home_circuit;
     DAT_006973d9 = teams[DAT_0069c994].home_country;
     FUN_0044e0e0(FUN_00442300, FUN_00443460, FUN_00407550);

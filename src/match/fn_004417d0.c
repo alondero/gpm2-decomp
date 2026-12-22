@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-int FUN_004417d0(unsigned int param_1, unsigned int param_2)
+int find_driver(unsigned int param_1, unsigned int param_2)
 {
     int local_8;
 

@@ -4,7 +4,7 @@
 extern int DAT_0054dfac;
 extern int DAT_0054dfc8;
 extern int DAT_006909fc;
-extern int DAT_006e932c;
+extern int main_window;
 extern int DAT_00713d40;
 extern int DAT_0071c39c;
 extern int DAT_0071c3a0;
@@ -36,7 +36,7 @@ void FUN_00524740()
     FUN_0044e980(1, 0, 0, 0x280, 0x190);
     DAT_006909fc = (int)FUN_00524f90;
     FUN_0044ead0(0);
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
     FUN_004f78a0(0xa, 0, "Track Edit", 4, (int)FUN_00524fb0, (int)FUN_00525320, (int)FUN_00407550);
     FUN_0046f600(0x32, 0x14, 0x73, 0x2a, 0, 7, (int)&DAT_0071c39c, 0);
     FUN_0046f600(0x32, 0x2d, 0x73, 0x43, 0, 7, (int)&DAT_0071c3a0, 0);

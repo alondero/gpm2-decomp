@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004090a0.
 
-extern int DAT_006dd4f4;
-extern char DAT_006dd4f8;
+extern int framebuffer;
+extern char text_colour;
 extern int DAT_006dfb08;
 extern int DAT_006e5714;
 extern int DAT_006e5718;
@@ -18,7 +18,7 @@ void FUN_004090a0(int param_1)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = DAT_006dd4f4;
+    _f.local_8 = framebuffer;
     if (DAT_006e5714 < 0) {
     }
     else {
@@ -37,7 +37,7 @@ void FUN_004090a0(int param_1)
                     for (_f.local_10 = 0; _f.local_10 < 8; _f.local_10++) {
                         for (_f.local_c = 0; _f.local_c < 8; _f.local_c++) {
                             if (*(unsigned char *)(param_1) == 0xf) {
-                                *(char *)(_f.local_8) = DAT_006dd4f8;
+                                *(char *)(_f.local_8) = text_colour;
                             }
                             else {
                                 if (*(unsigned char *)(param_1) != 0) {

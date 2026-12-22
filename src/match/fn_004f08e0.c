@@ -4,10 +4,10 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
 unsigned int FUN_004f08e0(unsigned int param_1, unsigned int param_2, int param_3)
@@ -20,19 +20,19 @@ unsigned int FUN_004f08e0(unsigned int param_1, unsigned int param_2, int param_
     } local;
 
     if (param_3 < 8) {
-        LoadStringA(DAT_006f7348, 0x2221, &DAT_006e8a00, 0xff);
-        local.low_title = &DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x270f, &DAT_006dace0, 0xff);
-        local.low_message = &DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, local.low_message, local.low_title, 0);
+        LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
+        local.low_title = &title_buffer;
+        LoadStringA(app_instance, 0x270f, &text_buffer, 0xff);
+        local.low_message = &text_buffer;
+        FUN_0044d760(main_window, local.low_message, local.low_title, 0);
     }
     else {
         if (0x30 < param_3) {
-            LoadStringA(DAT_006f7348, 0x2221, &DAT_006e8a00, 0xff);
-            local.high_title = &DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x270c, &DAT_006dace0, 0xff);
-            local.high_message = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, local.high_message, local.high_title, 0);
+            LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
+            local.high_title = &title_buffer;
+            LoadStringA(app_instance, 0x270c, &text_buffer, 0xff);
+            local.high_message = &text_buffer;
+            FUN_0044d760(main_window, local.high_message, local.high_title, 0);
         }
         else {
             return 1;

@@ -4,14 +4,14 @@
 #include "control.h"
 
 extern char DAT_006e575c;
-extern int DAT_00715088;
+extern int panel_control_count;
 char FUN_00403630(unsigned int param_1, int param_2, unsigned int param_3, int param_4);
 
 int FUN_004074b0(void)
 {
     int index;
 
-    for (index = 0; DAT_00715088 > (index + 0); index = index + 1) {
+    for (index = 0; panel_control_count > (index + 0); index = index + 1) {
         if (FUN_00403630(panel_controls[index].left, panel_controls[index].top,
             panel_controls[index].right,
             panel_controls[index].bottom) == 1) {

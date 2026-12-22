@@ -6,10 +6,10 @@
 #include "staff.h"
 #include "team.h"
 
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 int FUN_00441650(int param_1);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
@@ -25,11 +25,11 @@ unsigned int FUN_004c1a30(int param_1, int param_2)
         teams[param_1].design.available = teams[param_1].design.available - param_2;
     }
     else {
-        LoadStringA(DAT_006f7348, 0x1b01, &DAT_006e8a00, 0xff);
-        frame.first = &DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x1b00, &DAT_006dace0, 0xff);
-        frame.second = &DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, frame.second, frame.first, 0);
+        LoadStringA(app_instance, 0x1b01, &title_buffer, 0xff);
+        frame.first = &title_buffer;
+        LoadStringA(app_instance, 0x1b00, &text_buffer, 0xff);
+        frame.second = &text_buffer;
+        FUN_0044d760(main_window, frame.second, frame.first, 0);
         ++teams[param_1].field_627;
         if (teams[param_1].field_627 == 25) {
             if (0 < designers[FUN_00441650(param_1)].morale) {

@@ -6,18 +6,18 @@ extern unsigned short DAT_0066e508;
 extern char DAT_00680420[];
 extern int DAT_006e8ed0;
 extern int DAT_006f7350;
-void FUN_00403340();
+void load_file();
 void FUN_00518c50();
 
 void FUN_00518b90()
 {
     if ((DAT_0066e508 & 8) == 0) {
-        FUN_00403340("tmprace.edy", DAT_006e8ed0, 0x3de0);
-        FUN_00403340("phasebut.edy", DAT_006e8ed0 + 0x3de0, 0x2940);
-        FUN_00403340("general.edy", DAT_006e8ed0, 0x3de0);
-        FUN_00403340("racebutt.edy", DAT_006f7350, 0x9c40);
-        FUN_00403340("slidebar.edy", DAT_00680420, 0x120);
-        FUN_00403340("carcrash.edy", DAT_00661210, 0x1a68);
+        load_file("tmprace.edy", DAT_006e8ed0, 0x3de0);
+        load_file("phasebut.edy", DAT_006e8ed0 + 0x3de0, 0x2940);
+        load_file("general.edy", DAT_006e8ed0, 0x3de0);
+        load_file("racebutt.edy", DAT_006f7350, 0x9c40);
+        load_file("slidebar.edy", DAT_00680420, 0x120);
+        load_file("carcrash.edy", DAT_00661210, 0x1a68);
         FUN_00518c50();
     }
 }

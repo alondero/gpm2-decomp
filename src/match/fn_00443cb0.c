@@ -11,16 +11,16 @@ extern char DAT_006ac440[];
 extern char DAT_006b65f0[];
 extern char DAT_006b6604[];
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
+extern char ui_mode;
 extern char DAT_00715080;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern int panel_control;
+extern int active_control;
 struct block_148 { char bytes[148]; };
 extern int FUN_0043cf50();
 extern int FUN_004428f0();
 extern int FUN_00443bd0();
-extern int FUN_0044d6a0();
-extern int FUN_0049d850();
+extern int show_area();
+extern int restore_area();
 
 void FUN_00443cb0(void)
 {
@@ -37,7 +37,7 @@ void FUN_00443cb0(void)
     _f.local_4 = DAT_006973d8;
     _f.local_c = _f.local_4 % 5 * 0x51 + 0x21;
     _f.local_10 = (_f.local_4 / 5 & 3) * 0x64 + 0x32;
-    switch (DAT_00717610) {
+    switch (active_control) {
         return;
     case 2:
         for (_f.local_4 = 0; _f.local_4 < 0x10; _f.local_4++) {
@@ -49,33 +49,33 @@ void FUN_00443cb0(void)
         FUN_0043cf50();
         return;
     default:
-        if (DAT_006e8ef0 == 0xa) {
-            _f.local_14 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            _f.local_14 = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            _f.local_14 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            _f.local_14 = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         if (_f.local_14 == 1) {
             _f.local_8 = DAT_0069c8fc;
-            DAT_0069c8fc = DAT_00717610 - 0x17;
+            DAT_0069c8fc = active_control - 0x17;
             if (((&DAT_0069c8fc)[0] + 0) != _f.local_8) {
                 FUN_00443bd0(_f.local_8, 1);
                 FUN_00443bd0(DAT_0069c8fc, 1);
-                FUN_0049d850(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
-                FUN_0044d6a0(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
+                restore_area(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
+                show_area(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
                 DAT_006973d8 = *(char *)(DAT_0069cf0e + DAT_0069c8fc * 2);
                 DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
                 FUN_004428f0(1);
             }
         }
         else {
-            FUN_0049d850(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
-            DAT_006973d8 = DAT_00717610 - 3;
+            restore_area(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
+            DAT_006973d8 = active_control - 3;
             DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
             *(short *)(DAT_0069cf0e + DAT_0069c8fc * 2) = DAT_006973d8;
             FUN_004428f0(1);
             FUN_00443bd0(DAT_0069c8fc, 1);
-            FUN_0044d6a0(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
+            show_area(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
         }
         return;
     case 0:

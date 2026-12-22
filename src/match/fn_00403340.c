@@ -12,7 +12,7 @@ extern unsigned char DAT_00715008;
 int strcat();
 int strcpy();
 
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3)
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3)
 {
     char local_6c [100];
     HFILE local_8;

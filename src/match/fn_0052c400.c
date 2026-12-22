@@ -4,10 +4,10 @@
 #include "car.h"
 
 extern short DAT_0067d9d0[];
-extern char DAT_006dd4f8;
-int FUN_004037b0();
-int FUN_004039a0();
-int FUN_004087b0();
+extern char text_colour;
+int draw_number();
+int draw_text();
+int driver_name();
 void FUN_0040bd30();
 int FUN_00527180();
 void FUN_0052c5d0();
@@ -31,10 +31,10 @@ void FUN_0052c400(void)
             } else {
                 f.xx = 0x1bf;
             }
-            DAT_006dd4f8 = 0xdc;
-            f.xx = FUN_004037b0(FUN_00527180(f.driver), f.xx, f.yy, 0) + 6;
-            DAT_006dd4f8 = 0xb;
-            FUN_004039a0(FUN_004087b0(cars[f.driver].driver), f.xx, f.yy, 0);
+            text_colour = 0xdc;
+            f.xx = draw_number(FUN_00527180(f.driver), f.xx, f.yy, 0) + 6;
+            text_colour = 0xb;
+            draw_text(driver_name(cars[f.driver].driver), f.xx, f.yy, 0);
         }
     }
     FUN_0052c5d0(0xffff, 0);

@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00533c90.
 
-extern char DAT_006dace0[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int main_window;
+extern int app_instance;
 extern unsigned char DAT_0071c7f0;
 int strcpy();
 int strcat();
@@ -21,10 +21,10 @@ void FUN_00533c90(int mode)
     switch (mode) {
     case 1:
         strcat(s.buffer, (char *)&DAT_0071c7f0);
-        LoadStringA(DAT_006f7348, 0x3b24, DAT_006dace0, 0xff);
-        s.text = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x3b24, text_buffer, 0xff);
+        s.text = (int)text_buffer;
         strcat(s.buffer, s.text);
         break;
     }
-    SetWindowTextA(DAT_006e932c, s.buffer);
+    SetWindowTextA(main_window, s.buffer);
 }

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00408860.
 
-extern char DAT_006b1620[];
+extern char driver_names[];
 extern char DAT_006b3940[];
 
 int FUN_00408860(char param_1)
@@ -25,7 +25,7 @@ int FUN_00408860(char param_1)
             return (int)(DAT_006b3940 + _f.local_4 * 0x14);
         }
         else {
-            return (int)(DAT_006b1620 + _f.local_4 * 0x15);
+            return (int)(driver_names + _f.local_4 * 0x15);
         }
     }
 }

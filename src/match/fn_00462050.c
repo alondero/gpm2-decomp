@@ -4,16 +4,16 @@
 extern int DAT_0069c994;
 extern char DAT_0069eb6d[];
 extern char DAT_0069ebcc[];
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern short player_team;
+extern char text_colour;
+extern int app_instance;
 extern char DAT_00717aa0[];
-extern int FUN_004039a0();
-extern int FUN_00403d00();
-extern int FUN_0044d6a0();
+extern int draw_text();
+extern int draw_centred_text();
+extern int show_area();
 extern int FUN_00476150();
-extern int FUN_0049d850();
+extern int restore_area();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -39,20 +39,20 @@ void FUN_00462050(int param_1, int param_2)
             _f.local_18 = (param_1 - 1) * 0x14 + 0x90;
         }
     }
-    _f.local_10 = ((unsigned char (*)[3704])(DAT_0069ebcc + param_1 + DAT_0069c994))[DAT_006dc7e0][0];
-    FUN_0049d850(_f.local_14, _f.local_18, 0x64, 0x10);
-    FUN_0049d850(_f.local_14 + 0x96, _f.local_18, 0x28, 0x10);
+    _f.local_10 = ((unsigned char (*)[3704])(DAT_0069ebcc + param_1 + DAT_0069c994))[player_team][0];
+    restore_area(_f.local_14, _f.local_18, 0x64, 0x10);
+    restore_area(_f.local_14 + 0x96, _f.local_18, 0x28, 0x10);
     FUN_00476150(_f.local_14, _f.local_18, 0x64, 0xf, _f.local_10, 0x64, 4);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     sprintf((int)_f.local_c, (int)DAT_00717aa0, _f.local_10);
-    FUN_004039a0((int)_f.local_c, _f.local_14 + 0x96, _f.local_18, 0);
-    if (((unsigned char (*)[3704])(DAT_0069eb6d + param_1 + DAT_0069c994))[DAT_006dc7e0][0] >= 0xa) {
-        DAT_006dd4f8 = 0xb;
-        LoadStringA(DAT_006f7348, 0x23a5, (int)DAT_006dace0, 0xff);
-        _f.local_1c = (int)DAT_006dace0;
-        FUN_00403d00(_f.local_1c, _f.local_14 + 0x32, _f.local_18 + 1, 0);
+    draw_text((int)_f.local_c, _f.local_14 + 0x96, _f.local_18, 0);
+    if (((unsigned char (*)[3704])(DAT_0069eb6d + param_1 + DAT_0069c994))[player_team][0] >= 0xa) {
+        text_colour = 0xb;
+        LoadStringA(app_instance, 0x23a5, (int)text_buffer, 0xff);
+        _f.local_1c = (int)text_buffer;
+        draw_centred_text(_f.local_1c, _f.local_14 + 0x32, _f.local_18 + 1, 0);
     }
     if (param_2 != 0) {
-        FUN_0044d6a0(_f.local_14, _f.local_18, 0xc8, 0x11);
+        show_area(_f.local_14, _f.local_18, 0xc8, 0x11);
     }
 }

@@ -11,28 +11,28 @@
 extern unsigned int DAT_0069c920;
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
-extern char DAT_0069e0f0;
+extern char team_names;
 extern unsigned char DAT_0069eee4;
 extern int DAT_006b7414;
 extern int DAT_006b7424;
 extern unsigned int DAT_006b7568;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
+extern unsigned char text_buffer;
+extern short player_team;
+extern char text_colour;
 extern int DAT_006e8b04;
-extern int DAT_006e8eec;
+extern int panel_x;
 extern char DAT_006e9328;
-extern int DAT_006f7348;
+extern int app_instance;
 extern char DAT_00715f3c;
 extern char DAT_00715f40;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-unsigned char * FUN_004087b0(int param_1);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+unsigned char * driver_name(int param_1);
 int FUN_004290b0(int param_1);
 int FUN_00429720(int param_1);
 unsigned int FUN_0042b270(unsigned int param_1, unsigned int param_2);
 int FUN_0042b350(int param_1);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
-char * FUN_00477ad0(char *param_1, char *param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
+char * trim_name(char *param_1, char *param_2);
 char *FUN_004a6370(int param_1);
 char *FUN_004a63f0(int param_1, int param_2);
 int sprintf();
@@ -61,8 +61,8 @@ void FUN_00428a40(void)
     } f;
 
     f.local_13c = 0x54;
-    f.local_138 = DAT_006e8eec + 0x19;
-    DAT_006dd4f8 = 0xb;
+    f.local_138 = panel_x + 0x19;
+    text_colour = 0xb;
     if (DAT_006e9328 == 8) {
         f.local_144 = (unsigned int)drivers[DAT_006b7568].team;
         f.local_8 = (unsigned int)drivers[DAT_006b7568].seat;
@@ -70,86 +70,86 @@ void FUN_00428a40(void)
         if (DAT_006e8b04 == 0xe) {
             if (FUN_0042b350(DAT_0069c994) != 0) {
                 f.local_13c = f.local_13c + 0x10;
-                LoadStringA(DAT_006f7348, 0x3bb2, &DAT_006dace0, 0xff);
-                f.slot0 = &DAT_006dace0;
-                FUN_004039a0(f.slot0, f.local_138, f.local_13c, 0);
+                LoadStringA(app_instance, 0x3bb2, &text_buffer, 0xff);
+                f.slot0 = &text_buffer;
+                draw_text(f.slot0, f.local_138, f.local_13c, 0);
             }
             else {
                 f.local_13c = f.local_13c + 0x10;
-                LoadStringA(DAT_006f7348, 0x220c, &DAT_006dace0, 0xff);
-                f.slot1 = &DAT_006dace0;
-                FUN_004039a0(f.slot1, f.local_138, f.local_13c, 0);
+                LoadStringA(app_instance, 0x220c, &text_buffer, 0xff);
+                f.slot1 = &text_buffer;
+                draw_text(f.slot1, f.local_138, f.local_13c, 0);
             }
             if (DAT_006b7414 != 0) {
-                FUN_00477ad0(DAT_0069c920, f.local_194);
-                LoadStringA(DAT_006f7348, 0x1feb, &DAT_006dace0, 0xff);
-                f.slot2 = &DAT_006dace0;
+                trim_name(DAT_0069c920, f.local_194);
+                LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
+                f.slot2 = &text_buffer;
                 sprintf(f.local_134, f.slot2, FUN_004a63f0(&DAT_00715f3c, DAT_006b7414), f.local_194);
                 f.local_13c = f.local_13c + 0x10;
-                FUN_004039a0(f.local_134, f.local_138, f.local_13c, 0);
+                draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x10;
                 f.local_13c = f.local_13c + 0x10;
-                LoadStringA(DAT_006f7348, 0x1fec, &DAT_006dace0, 0xff);
-                f.slot3 = &DAT_006dace0;
-                FUN_004039a0(f.slot3, f.local_138, f.local_13c, 0);
+                LoadStringA(app_instance, 0x1fec, &text_buffer, 0xff);
+                f.slot3 = &text_buffer;
+                draw_text(f.slot3, f.local_138, f.local_13c, 0);
                 if (f.local_140 != 0) {
-                    LoadStringA(DAT_006f7348, 0x1fe0, &DAT_006dace0, 0xff);
-                    f.slot4 = &DAT_006dace0;
+                    LoadStringA(app_instance, 0x1fe0, &text_buffer, 0xff);
+                    f.slot4 = &text_buffer;
                     sprintf(f.local_134, f.slot4, f.local_194,
-                        FUN_004087b0((&DAT_0069eee4)[(DAT_0069c99c + 4 + 0x40000000 - 0x40000000) * 0x34 + f.local_144 * 0xe78]),
+                        driver_name((&DAT_0069eee4)[(DAT_0069c99c + 4 + 0x40000000 - 0x40000000) * 0x34 + f.local_144 * 0xe78]),
                         FUN_004a6370(f.local_140));
                     f.local_13c = f.local_13c + 0x10;
-                    FUN_004039a0(f.local_134, f.local_138, f.local_13c, 0);
+                    draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 }
             }
         }
         else {
-            f.iVar1 = FUN_004417d0((int)DAT_006dc7e0, DAT_0069c99c) - 1;
+            f.iVar1 = find_driver((int)player_team, DAT_0069c99c) - 1;
             if (FUN_00429720(DAT_006b7424) == 0) {
-                LoadStringA(DAT_006f7348, 0x3b8a, &DAT_006dace0, 0xff);
-                f.slot5 = &DAT_006dace0;
+                LoadStringA(app_instance, 0x3b8a, &text_buffer, 0xff);
+                f.slot5 = &text_buffer;
                 sprintf(f.local_134, f.slot5,
-                    FUN_004087b0(DAT_0069c994),
-                    &DAT_0069e0f0 +
+                    driver_name(DAT_0069c994),
+                    &team_names +
                     (unsigned int)teams[(unsigned int)drivers[DAT_0069c994].team].name
                     * 0x14,
-                    FUN_004087b0(DAT_0069c994));
-                FUN_004039a0(f.local_134, f.local_138, f.local_13c, 0);
+                    driver_name(DAT_0069c994));
+                draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x10;
                 return;
                 goto join;
             }
             if ((FUN_004290b0(f.iVar1) == 0) || (f.iVar1 < 0)) {
-                LoadStringA(DAT_006f7348, 0x1fea, &DAT_006dace0, 0xff);
-                f.slot6 = &DAT_006dace0;
-                FUN_004039a0(f.slot6, f.local_138, f.local_13c, 0);
+                LoadStringA(app_instance, 0x1fea, &text_buffer, 0xff);
+                f.slot6 = &text_buffer;
+                draw_text(f.slot6, f.local_138, f.local_13c, 0);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x2782, &DAT_006dace0, 0xff);
-                f.slot7 = &DAT_006dace0;
+                LoadStringA(app_instance, 0x2782, &text_buffer, 0xff);
+                f.slot7 = &text_buffer;
                 sprintf(f.local_134, f.slot7,
-                    FUN_004087b0(DAT_0069c994),
+                    driver_name(DAT_0069c994),
                     (unsigned int)drivers[f.iVar1].contract_races_left);
-                FUN_004039a0(f.local_134, f.local_138, f.local_13c, 0);
+                draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x10;
             }
         join:
             f.local_13c = f.local_13c + 0x20;
             if (DAT_006b7414 != 0) {
-                LoadStringA(DAT_006f7348, 0x1feb, &DAT_006dace0, 0xff);
-                f.slot8 = &DAT_006dace0;
+                LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
+                f.slot8 = &text_buffer;
                 sprintf(f.local_134, f.slot8, FUN_004a63f0(&DAT_00715f40, DAT_006b7414), DAT_0069c920);
-                FUN_004039a0(f.local_134, f.local_138, f.local_13c, 0);
+                draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x20;
             }
             if (f.local_140 != 0) {
-                LoadStringA(DAT_006f7348, 0x1fe0, &DAT_006dace0, 0xff);
-                f.slot9 = &DAT_006dace0;
+                LoadStringA(app_instance, 0x1fe0, &text_buffer, 0xff);
+                f.slot9 = &text_buffer;
                 sprintf(f.local_134, f.slot9, f.local_194,
-                    FUN_004087b0((&DAT_0069eee4)[(DAT_0069c99c + 4 + 0x40000000 - 0x40000000) * 0x34 + f.local_144 * 0xe78]),
+                    driver_name((&DAT_0069eee4)[(DAT_0069c99c + 4 + 0x40000000 - 0x40000000) * 0x34 + f.local_144 * 0xe78]),
                     FUN_004a6370(f.local_140));
                 f.local_13c = f.local_13c + 0x10;
-                FUN_004039a0(f.local_134, f.local_138, f.local_13c, 0);
+                draw_text(f.local_134, f.local_138, f.local_13c, 0);
             }
         }
     }

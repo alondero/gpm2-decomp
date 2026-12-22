@@ -9,11 +9,11 @@
 #undef sprintf
 #include "team.h"
 
-extern int DAT_0057b2ea;
+extern int network_players;
 extern unsigned char DAT_00589f1c;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern int DAT_006f7348;
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern int app_instance;
 extern int DAT_0071eaa4;
 extern char s__s____s_00717488[];
 int FUN_00509ad0(LPARAM param_1);
@@ -29,16 +29,16 @@ void FUN_0044c070(void)
     int mm;
     char pp [200];
 
-    LoadStringA(DAT_006f7348, 0x3b93, &DAT_006dace0, 0xff);
-    gg = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x3b93, &text_buffer, 0xff);
+    gg = (int)&text_buffer;
     FUN_00509ad0(gg);
-    for (jj = 0; jj < (&DAT_0057b2ea)[0]; jj = jj + 1) {
+    for (jj = 0; jj < (&network_players)[0]; jj = jj + 1) {
         mm = 200;
         (*(int (__stdcall **)(int, int, unsigned int *, int *))(*(int *)DAT_0071eaa4 + 0x54))
             (DAT_0071eaa4, *(unsigned int *)((int)&DAT_00589f1c + jj * 0x22), ww,
             &mm);
         sprintf(pp, s__s____s_00717488, ww[2],
-            &DAT_0069e0f0 + (unsigned int)teams[jj].name * 0x14);
+            &team_names + (unsigned int)teams[jj].name * 0x14);
         FUN_00509ad0(pp);
     }
     memset(pp, 0x2d, 199);

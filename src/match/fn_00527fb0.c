@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00527fb0.
 
 extern int DAT_0066d3ac;
-extern char DAT_006e8ef0;
+extern char ui_mode;
 void FUN_00406e20();
 void FUN_004875a0();
 void FUN_00517190();
@@ -17,7 +17,7 @@ void FUN_00527fb0()
 {
     DAT_0066d3ac++;
     if (FUN_00528050() <= DAT_0066d3ac) {
-        if (DAT_006e8ef0 == 0xa) {
+        if (ui_mode == 0xa) {
             FUN_00406e20(0);
         }
         FUN_00528030();

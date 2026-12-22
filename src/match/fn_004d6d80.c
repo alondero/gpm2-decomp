@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6d80.
 
-extern unsigned int DAT_0057b2e6;
+extern unsigned int network_player;
 extern unsigned int DAT_005c9490;
 extern unsigned char DAT_005c94a0;
 extern unsigned char DAT_005c94a4;
@@ -15,7 +15,7 @@ void FUN_004d6d80(void)
 {
     int count;
 
-    if (DAT_0057b2e6 == 0) {
+    if (network_player == 0) {
         count = FUN_004d6b20(DAT_005c9490);
         if (count >= 1) {
             if (count <= 4) {

@@ -9,26 +9,26 @@
 #undef strcpy
 #include "chassis.h"
 
-extern unsigned int DAT_0057b2ee;
-extern unsigned char DAT_0066dc37;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern unsigned int network_mode;
+extern unsigned char session_type;
 extern unsigned int DAT_0069c994;
 extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_006b4780;
-extern unsigned char DAT_006b4796;
-extern unsigned char DAT_006b4798;
-extern unsigned char DAT_006b479a;
-extern unsigned char DAT_006b479c;
-extern unsigned char DAT_006b47aa;
-extern unsigned char DAT_006b47ac;
-extern unsigned char DAT_006b47f2;
-extern unsigned char DAT_006b47f4;
-extern unsigned char DAT_006b47f6;
-extern unsigned char DAT_006b4809;
-extern unsigned char DAT_006b480d;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 int FUN_0044d8a0(unsigned int param_1, LPCSTR param_2, LPCSTR param_3, unsigned int param_4);
 int FUN_00459eb0(int param_1, int param_2);
 int FUN_0046d070(unsigned int param_1, unsigned int param_2, unsigned int param_3);
@@ -57,31 +57,31 @@ unsigned int FUN_0045fc30(int param_1, int param_2, int param_3, int param_4)
 
     f.ret = 1;
     f.base = (int)(chassis[param_1][param_2].part);
-    if ((DAT_0066dc37 != 0) && (FUN_0051ef20(param_3 * 3 + param_4) != 0)) {
+    if ((session_type != 0) && (FUN_0051ef20(param_3 * 3 + param_4) != 0)) {
         if (param_4 == 2) {
-            LoadStringA(DAT_006f7348, 0x1af8, &DAT_006e8a00, 0xff);
-            f.cache1 = (int)&DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x3baf, &DAT_006dace0, 0xff);
-            f.cache2 = (int)&DAT_006dace0;
-            FUN_0044d8a0(DAT_006e932c, f.cache2, f.cache1, 0);
+            LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
+            f.cache1 = (int)&title_buffer;
+            LoadStringA(app_instance, 0x3baf, &text_buffer, 0xff);
+            f.cache2 = (int)&text_buffer;
+            FUN_0044d8a0(main_window, f.cache2, f.cache1, 0);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x3bae, &DAT_006dace0, 0xff);
-            f.cache3 = (int)&DAT_006dace0;
+            LoadStringA(app_instance, 0x3bae, &text_buffer, 0xff);
+            f.cache3 = (int)&text_buffer;
             sprintf(f.text, f.cache3, param_4 + 1);
-            LoadStringA(DAT_006f7348, 0x1af8, &DAT_006e8a00, 0xff);
-            f.cache4 = (int)&DAT_006e8a00;
-            FUN_0044d8a0(DAT_006e932c, f.text, f.cache4, 0);
+            LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
+            f.cache4 = (int)&title_buffer;
+            FUN_0044d8a0(main_window, f.text, f.cache4, 0);
         }
         return 0;
     }
     f.result = FUN_004b24d0((int)(chassis[param_3][param_4].part), f.base);
     if (FUN_004c1760(DAT_0069c994, f.result) == 0) {
-        LoadStringA(DAT_006f7348, 0x1af8, &DAT_006e8a00, 0xff);
-        f.cache5 = (int)&DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x3b95, &DAT_006dace0, 0xff);
-        f.cache6 = (int)&DAT_006dace0;
-        FUN_0044d8a0(DAT_006e932c, f.cache6, f.cache5, 0);
+        LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
+        f.cache5 = (int)&title_buffer;
+        LoadStringA(app_instance, 0x3b95, &text_buffer, 0xff);
+        f.cache6 = (int)&text_buffer;
+        FUN_0044d8a0(main_window, f.cache6, f.cache5, 0);
         return 0;
     }
     else {
@@ -106,7 +106,7 @@ unsigned int FUN_0045fc30(int param_1, int param_2, int param_3, int param_4)
                 (char *)((int)(&DAT_0069eb30 + param_2 * 0x42 + param_3 * 0xe78) + 0xafe));
         }
         FUN_0046ee00(param_3, param_4);
-        if (DAT_0057b2ee != 0) {
+        if (network_mode != 0) {
             FUN_0046d070(0xfe, param_3, param_4);
         }
     }

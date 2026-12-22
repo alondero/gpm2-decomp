@@ -5,12 +5,12 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned char DAT_006e8a00;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char text_colour;
+extern unsigned char title_buffer;
+extern int main_window;
+extern int app_instance;
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_00462980(void);
 int FUN_00475730(void);
@@ -22,7 +22,7 @@ void FUN_00475820(int param_1)
     int iVar1;
     int iVar2;
 
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     FUN_00475730();
     switch (param_1) {
     case 0:
@@ -32,12 +32,12 @@ void FUN_00475820(int param_1)
         FUN_00462980();
         break;
     case 2:
-        if (teams[DAT_006dc7e0].field_0e0 > 0) {
-            LoadStringA(DAT_006f7348, 0x1ede, &DAT_006e8a00, 0xff);
-            iVar1 = (int)&DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x1edd, &DAT_006dace0, 0xff);
-            iVar2 = (int)&DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, iVar2, iVar1, 0);
+        if (teams[player_team].field_0e0 > 0) {
+            LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
+            iVar1 = (int)&title_buffer;
+            LoadStringA(app_instance, 0x1edd, &text_buffer, 0xff);
+            iVar2 = (int)&text_buffer;
+            FUN_0044d760(main_window, iVar2, iVar1, 0);
         }
         else {
             FUN_00476b50();

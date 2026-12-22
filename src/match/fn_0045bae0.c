@@ -4,24 +4,24 @@
 #include "chassis.h"
 #include "team.h"
 
+extern int unused_0;
 extern char DAT_0069ced4[];
 extern char DAT_006b2250[];
-extern char DAT_006b47d6[];
-extern char DAT_006dace0[];
+extern char text_buffer[];
 extern int DAT_006dc704;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 extern char DAT_00715f80[];
 extern char DAT_007179a0[];
 extern char DAT_0071d330[];
-extern int FUN_00403460();
+extern int load_file_block();
 extern int FUN_0044d760();
 extern int FUN_0044d8a0();
-extern int FUN_00456dc0();
+extern int fitted_part();
 extern int FUN_00459eb0();
 extern int FUN_0045c000();
-extern int FUN_00475390();
+extern int book_payment();
 extern int FUN_004c17b0();
 extern int FUN_004c9950();
 extern int FUN_004ce4c0();
@@ -60,34 +60,34 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
         return 0;
     }
     if (*(char *)(DAT_0069ced4 + param_3) < _f.local_f8 && teams[param_1].control == 1) {
-        LoadStringA(DAT_006f7348, 0x1a50, (int)DAT_006dace0, 0xff);
-        _f.local_fc = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x1a50, (int)text_buffer, 0xff);
+        _f.local_fc = (int)text_buffer;
         sprintf((int)_f.local_e8, _f.local_fc, *(int *)(DAT_0071d330 + param_3 * 4));
-        LoadStringA(DAT_006f7348, 0x1a51, (int)DAT_006e8a00, 0xff);
-        _f.local_100 = (int)DAT_006e8a00;
-        if (FUN_0044d760(DAT_006e932c, (int)_f.local_e8, _f.local_100, 0x104) == 7) {
+        LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
+        _f.local_100 = (int)title_buffer;
+        if (FUN_0044d760(main_window, (int)_f.local_e8, _f.local_100, 0x104) == 7) {
             return 0;
         }
     }
     if (FUN_0045c000(param_1, param_4) == 0) {
-        LoadStringA(DAT_006f7348, 0x3bb1, (int)DAT_006dace0, 0xff);
-        _f.local_104 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x3bb1, (int)text_buffer, 0xff);
+        _f.local_104 = (int)text_buffer;
         sprintf((int)_f.local_e8, _f.local_104, *(int *)(DAT_0071d330 + param_3 * 4));
-        LoadStringA(DAT_006f7348, 0x1a51, (int)DAT_006e8a00, 0xff);
-        _f.local_108 = (int)DAT_006e8a00;
-        FUN_0044d8a0(DAT_006e932c, (int)_f.local_e8, _f.local_108, 0);
+        LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
+        _f.local_108 = (int)title_buffer;
+        FUN_0044d8a0(main_window, (int)_f.local_e8, _f.local_108, 0);
         return 0;
     }
     _f.local_f4 = *(int *)(DAT_006b2250 + ((param_3 << 4) + param_4) * 6);
     if ((unsigned int)teams[param_1].cash >= _f.local_f4 && FUN_004c17b0(param_1, 0xa) == 1) {
         _f.local_ec = 1;
-        FUN_00475390(param_1, 0xf, _f.local_f4);
+        book_payment(param_1, 0xf, _f.local_f4);
         chassis[param_1][param_2].condition[param_3] = 0x64;
         if (teams[param_1].best_part[param_3] < _f.local_f8 && param_3 != 0xa) {
             chassis[param_1][param_2].field_56[param_3] = 0;
         }
         chassis[param_1][param_2].weight = FUN_00459eb0(param_1, param_2);
-        FUN_00456dc0(param_1, param_2, param_3, param_4, 1);
+        fitted_part(param_1, param_2, param_3, param_4, 1);
         teams[param_1].best_part[param_3] = teams[param_1].best_part[param_3] > _f.local_f8 ? teams[param_1].best_part[param_3] : _f.local_f8;
         if (param_5 == 1 && teams[param_1].control == 1) {
             if (param_3 >= 0xb) {
@@ -97,18 +97,18 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
                 _f.local_f0 = param_3;
             }
             sprintf((int)_f.local_e8, (int)DAT_007179a0, param_3);
-            FUN_00403460((int)_f.local_e8, _f.local_f0 * 0x14a0 + DAT_006dc704, 0x14a0, param_4);
+            load_file_block((int)_f.local_e8, _f.local_f0 * 0x14a0 + DAT_006dc704, 0x14a0, param_4);
         }
     }
     else {
         if (teams[param_1].control == 1) {
             _f.local_f4 = *(int *)(DAT_006b2250 + ((param_3 << 4) + param_4) * 6);
             if ((unsigned int)teams[param_1].cash < _f.local_f4) {
-                LoadStringA(DAT_006f7348, 0x1a53, (int)DAT_006e8a00, 0xff);
-                _f.local_10c = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x1a52, (int)DAT_006dace0, 0xff);
-                _f.local_110 = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_110, _f.local_10c, 0);
+                LoadStringA(app_instance, 0x1a53, (int)title_buffer, 0xff);
+                _f.local_10c = (int)title_buffer;
+                LoadStringA(app_instance, 0x1a52, (int)text_buffer, 0xff);
+                _f.local_110 = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_110, _f.local_10c, 0);
             }
         }
     }

@@ -3,8 +3,8 @@
 
 #include "chassis.h"
 
-extern unsigned char DAT_006adb1e;
-extern short DAT_006dc7e0;
+extern unsigned char season_number;
+extern short player_team;
 int FUN_004c3df0(void);
 int FUN_004d0300(void);
 int FUN_00507e90(void);
@@ -16,9 +16,9 @@ void FUN_004d0140(void)
 
     local_c = -1;
     for (local_8 = 0; local_8 < 3; local_8 = local_8 + 1) {
-        if ((chassis[DAT_006dc7e0][local_8].season_built <
-            (short)(unsigned short)DAT_006adb1e) ||
-            (chassis[DAT_006dc7e0][local_8].field_88 == 0)) {
+        if ((chassis[player_team][local_8].season_built <
+            (short)(unsigned short)season_number) ||
+            (chassis[player_team][local_8].field_88 == 0)) {
             local_c = local_8;
         }
     }

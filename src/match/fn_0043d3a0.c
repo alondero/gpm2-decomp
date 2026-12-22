@@ -8,11 +8,11 @@
 
 extern unsigned char DAT_00697439;
 extern int DAT_0069c994;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006e932c;
-extern int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int main_window;
+extern int app_instance;
 extern unsigned char DAT_00715080;
-extern int DAT_00715090;
+extern int panel_control;
 extern unsigned char DAT_00717054;
 extern unsigned char DAT_00717058;
 extern unsigned char DAT_00717078;
@@ -50,7 +50,7 @@ void FUN_0043d3a0(void)
     } _f;
 #pragma pack(pop)
 
-    switch(DAT_00715090) {
+    switch(panel_control) {
     case 0:
         FUN_00406e20(4);
         FUN_00430b50();
@@ -86,7 +86,7 @@ void FUN_0043d3a0(void)
     case 7:
         FUN_00406e20(4);
         FUN_004ac150(1, s_gptmp__tm_00717048);
-        FUN_00440210(DAT_00715090 - 2);
+        FUN_00440210(panel_control - 2);
         break;
     case 8:
         FUN_00406e20(4);
@@ -94,16 +94,16 @@ void FUN_0043d3a0(void)
         break;
     case 9:
         if (FUN_004ac150(0x10, &DAT_00717054) == 0) {
-            LoadStringA(DAT_006f7348, 0x3b86, &DAT_006dace0, 0xff);
-            _f.text1 = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.text1, s_Grand_Prix_Manager_2_00715030, 0);
+            LoadStringA(app_instance, 0x3b86, &text_buffer, 0xff);
+            _f.text1 = &text_buffer;
+            FUN_0044d760(main_window, _f.text1, s_Grand_Prix_Manager_2_00715030, 0);
         }
         break;
     case 10:
         if (FUN_004ac150(2, &DAT_00717058) == 0) {
-            LoadStringA(DAT_006f7348, 0x2409, &DAT_006dace0, 0xff);
-            _f.text2 = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.text2, s_Grand_Prix_Manager_2_00715030, 0);
+            LoadStringA(app_instance, 0x2409, &text_buffer, 0xff);
+            _f.text2 = &text_buffer;
+            FUN_0044d760(main_window, _f.text2, s_Grand_Prix_Manager_2_00715030, 0);
         }
         break;
     case 0xb:
@@ -112,9 +112,9 @@ void FUN_0043d3a0(void)
             s_GPM2MICP_INI_0071705c);
         strcat(_f.local_cc, s__defaults_gcf_0071708c);
         if (FUN_004ac150(0x10, _f.local_cc) == 0) {
-            LoadStringA(DAT_006f7348, 0x3bad, &DAT_006dace0, 0xff);
-            _f.text3 = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.text3, s_Grand_Prix_Manager_2_00715030, 0);
+            LoadStringA(app_instance, 0x3bad, &text_buffer, 0xff);
+            _f.text3 = &text_buffer;
+            FUN_0044d760(main_window, _f.text3, s_Grand_Prix_Manager_2_00715030, 0);
         }
         break;
     case 0xc:

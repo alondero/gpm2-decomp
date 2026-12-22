@@ -6,7 +6,7 @@
 extern unsigned int DAT_0069c998;
 extern unsigned char DAT_006dd500;
 extern unsigned int DAT_00713cf0;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control;
 int FUN_0043e580(void);
 int FUN_0046f700(int param_1, int param_2);
 int atol();
@@ -19,10 +19,10 @@ void FUN_0043fad0(void)
     } s;
 
     s.local_c = 0;
-    if (DAT_00715090 == -1) {
+    if (panel_control == -1) {
         FUN_0046f700(2, 4);
     }
-    else if (DAT_00715090 == 0) {
+    else if (panel_control == 0) {
         for (; s.local_c < 3; s.local_c = s.local_c + 1) {
             s.lVar1 = atol(&DAT_006dd500 + (s.local_c + 2) * 50);
             switch (s.local_c) {
@@ -44,7 +44,7 @@ void FUN_0043fad0(void)
             }
         }
     }
-    if ((DAT_00715090 == 0) || (DAT_00715090 == 1)) {
+    if ((panel_control == 0) || (panel_control == 1)) {
         FUN_0043e580();
     }
 }

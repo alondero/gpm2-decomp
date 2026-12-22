@@ -5,12 +5,12 @@
 #include <windows.h>
 
 extern char DAT_005c80e0;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_00705cf0;
 extern char DAT_0071a840;
 extern char DAT_0071a844;
 extern char s_handfont_edy_0071a830[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_0040bd00(void);
 int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
@@ -27,7 +27,7 @@ void FUN_004d7290(void)
     int local_8;
 
     local_8 = 1;
-    FUN_00403340(s_handfont_edy_0071a830, &DAT_00705cf0, 0xe000);
+    load_file(s_handfont_edy_0071a830, &DAT_00705cf0, 0xe000);
     FUN_004d77a0();
     FUN_0044e0e0(FUN_004d7390, FUN_004d75a0, FUN_0040bd00);
     FUN_0044e240(0, &DAT_0071a840, 0x23a, 0x167, 0, 0x402e, 0, 7, 0);
@@ -35,7 +35,7 @@ void FUN_004d7290(void)
     for (; local_8 < 0xf; local_8 = local_8 + 1) {
         FUN_0044e800(0, 0x48, local_8 * 0x10 + 0x50, 0x181, 0x10);
     }
-    if (*(short *)(&DAT_005c80e0 + DAT_006dc7e0 * 2) == 0) {
+    if (*(short *)(&DAT_005c80e0 + player_team * 2) == 0) {
         FUN_00450010(1);
     }
     FUN_004508b0();

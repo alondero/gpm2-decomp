@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6ed0.
 
-extern int DAT_006b75f0;
-extern int DAT_006dd4f4;
+extern int saved_screen;
+extern int framebuffer;
 extern double DAT_007140d8;
 extern double DAT_007140e0;
 extern double DAT_007140e8;
 extern double DAT_007140f0;
 extern double DAT_007140f8;
 extern int FUN_0040fba0();
-extern int FUN_0044d6a0();
+extern int show_area();
 extern int FUN_00507f90();
 extern int abs();
 extern double acos();
@@ -51,7 +51,7 @@ void FUN_004d6ed0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_24 = DAT_006dd4f4;
+    _f.local_24 = framebuffer;
     return;
     *(int *)_f.local_18 = 0;
     _f.local_14 = 0x40740000;
@@ -88,12 +88,12 @@ void FUN_004d6ed0(void)
                 else {
                     _f.local_70 = (int)_f.local_2c * 0x280;
                     _f.local_70 += (int)_f.local_8;
-                    *(char *)(_f.local_70 * 1 + _f.local_24) = *(char *)(_f.local_7c + DAT_006b75f0);
+                    *(char *)(_f.local_70 * 1 + _f.local_24) = *(char *)(_f.local_7c + saved_screen);
                 }
                 _f.local_7c++;
             }
         }
-        FUN_0044d6a0(0, 0, 0x280, 0x1cc);
+        show_area(0, 0, 0x280, 0x1cc);
         FUN_00507f90(0xa);
     }
 }

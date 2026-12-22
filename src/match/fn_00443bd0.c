@@ -4,11 +4,11 @@
 extern unsigned int DAT_0069c8fc;
 extern unsigned short DAT_0069cf0e;
 extern unsigned char DAT_006b65f0;
-extern unsigned char DAT_006dd4f8;
+extern unsigned char text_colour;
 extern char s__d___s_00717200[];
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
 
 void FUN_00443bd0(int param_1, int param_2)
@@ -25,15 +25,15 @@ void FUN_00443bd0(int param_1, int param_2)
         FUN_00409ad0(s.width, s.x, 0x82, 0x10, 0x700);
     }
     if ((DAT_0069c8fc + 0) == param_1) {
-        DAT_006dd4f8 = 0xdc;
+        text_colour = 0xdc;
     }
     else {
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xb;
     }
     sprintf(s.text, s__d___s_00717200, param_1 + 1,
         &DAT_006b65f0 + (short)(&DAT_0069cf0e)[param_1] * 0x94);
-    FUN_004039a0(s.text, s.width + 2, s.x, 0);
+    draw_text(s.text, s.width + 2, s.x, 0);
     if (param_2 != 0) {
-        FUN_0044d6a0(s.width, s.x, 0x82, 0x10);
+        show_area(s.width, s.x, 0x82, 0x10);
     }
 }

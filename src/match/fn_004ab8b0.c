@@ -6,7 +6,7 @@
 extern char DAT_00638d00[];
 extern int DAT_0067d820;
 extern char DAT_006811a0[];
-extern int FUN_004091c0();
+extern int draw_picture();
 extern int FUN_004a1b80();
 
 void FUN_004ab8b0(void)
@@ -36,7 +36,7 @@ void FUN_004ab8b0(void)
             _f.local_1c = _f.local_10;
             break;
         }
-        FUN_004091c0(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)DAT_00638d00);
+        draw_picture(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)DAT_00638d00);
         cars[0].x = _f.local_8;
         cars[0].y = _f.local_c;
         cars[0].heading = *(short *)(_f.local_4 + 4);
@@ -52,7 +52,7 @@ void FUN_004ab8b0(void)
             _f.local_c = _f.local_12;
             break;
         }
-        FUN_004091c0(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)DAT_00638d00);
+        draw_picture(*(short *)(_f.local_4 + 4), _f.local_8 - 4, _f.local_c - 4, 8, 8, (int)DAT_00638d00);
         _f.local_4 += 0xe;
     }
 }

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d69e0.
 
-extern int DAT_0057b2ea;
+extern int network_players;
 extern int DAT_005c9490;
 extern char DAT_005c94a0;
 extern char DAT_005c94a4;
@@ -29,7 +29,7 @@ void FUN_004d69e0(int *param_1)
         param_1 = param_1 + 1;
         *(int *)(&DAT_005c94a4 + value * 0xc) = *param_1;
         param_1 = param_1 + 1;
-        for (value = 0; (DAT_0057b2ea + 0) > value; value = value + 1) {
+        for (value = 0; (network_players + 0) > value; value = value + 1) {
             FUN_004d64d0(value, 1);
         }
         FUN_004d6d80();

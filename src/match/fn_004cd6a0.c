@@ -3,11 +3,11 @@
 
 #include "staff.h"
 
-extern unsigned char DAT_0069dc50;
+extern unsigned char mechanic_names;
 extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_006aceb0;
-extern unsigned char DAT_006b10e0;
-extern unsigned char DAT_006b30e0;
+extern unsigned char engineer_names;
+extern unsigned char designer_names;
+extern unsigned char commercial_manager_names;
 int FUN_00426e40(unsigned int param_1, int param_2);
 int memcpy();
 int strcpy();
@@ -31,7 +31,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         designers[param_4].contract_length = (unsigned int)designers[param_4].contract_left;
         designers[param_4].age = (unsigned short)(unsigned char)puVar2[0x10];
         designers[param_4].ability = puVar2[0x11];
-        strcpy(&DAT_006b10e0 + (char)designers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
+        strcpy(&designer_names + (char)designers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
         designers[param_4].team = (unsigned char)param_1;
         designers[param_4].field_3a = 0;
         if (puVar2[6] == 1) {
@@ -48,7 +48,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         engineers[param_4].contract_length = (unsigned int)engineers[param_4].contract_left;
         engineers[param_4].age = (unsigned short)(unsigned char)puVar2[0x10];
         engineers[param_4].ability = puVar2[0x11];
-        strcpy(&DAT_006aceb0 + (char)engineers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
+        strcpy(&engineer_names + (char)engineers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
         engineers[param_4].team = (unsigned char)param_1;
         engineers[param_4].field_3a = 0;
         if (puVar2[6] == 1) {
@@ -65,7 +65,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         mechanics[param_4].contract_length = (unsigned int)mechanics[param_4].contract_left;
         mechanics[param_4].age = (unsigned short)(unsigned char)puVar2[0x10];
         mechanics[param_4].ability = puVar2[0x11];
-        strcpy(&DAT_0069dc50 + (char)mechanics[param_4].id * 0x14, (char *)(puVar2 + 0x12));
+        strcpy(&mechanic_names + (char)mechanics[param_4].id * 0x14, (char *)(puVar2 + 0x12));
         mechanics[param_4].team = (unsigned char)param_1;
         mechanics[param_4].field_3a = 0;
         if (puVar2[6] == 1) {
@@ -83,7 +83,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         commercial_managers[param_4].contract_length = (unsigned int)commercial_managers[param_4].contract_left;
         commercial_managers[param_4].age = (unsigned short)(unsigned char)puVar2[0x10];
         commercial_managers[param_4].ability = puVar2[0x11];
-        strcpy(&DAT_006b30e0 + (char)commercial_managers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
+        strcpy(&commercial_manager_names + (char)commercial_managers[param_4].id * 0x14, (char *)(puVar2 + 0x12));
         commercial_managers[param_4].team = (unsigned char)param_1;
         commercial_managers[param_4].field_3c = 0;
         if (puVar2[6] == 1) {

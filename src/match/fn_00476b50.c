@@ -7,8 +7,8 @@
 extern unsigned int DAT_00692fdc;
 extern unsigned int DAT_0069c994;
 extern unsigned short DAT_006b4754;
-extern short DAT_006dc7e0;
-extern unsigned int DAT_0071760c;
+extern short player_team;
+extern unsigned int control_count;
 extern unsigned char DAT_00717e60;
 extern unsigned char DAT_00717e64;
 int FUN_0040bd00(void);
@@ -48,7 +48,7 @@ void FUN_00476b50(void)
     s.values[0xe] = 0x79;
     s.values[0xf] = 0x75;
     s.values[0x10] = 0x69;
-    if (DAT_006dc7e0 == 0) {
+    if (player_team == 0) {
         DAT_0069c994 = 1;
     }
     else {
@@ -59,12 +59,12 @@ void FUN_00476b50(void)
     FUN_0044e240(0, &DAT_00717e60, 500, 0x199, 2, 0x71, 0, 9, 0);
     FUN_0044e240(0, &DAT_00717e64, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     for (; s.values[0] < 0xd; s.values[0] = s.values[0] + 1) {
-        if ((((&DAT_006dc7e0)[0] + 0) != s.values[0]) && (teams[s.values[0]].control != 2)) {
+        if ((((&player_team)[0] + 0) != s.values[0]) && (teams[s.values[0]].control != 2)) {
             if (FUN_00464e40(s.values[0]) == 0) {
                 s.copy = s.count;
                 s.count = s.count + 1;
                 FUN_0044e800(s.values[0], 0x28, s.copy * 0x10 + 0x6e, 0x14a, 0x10);
-                page_controls[DAT_0071760c - 1].key = s.values[s.count];
+                page_controls[control_count - 1].key = s.values[s.count];
             }
         }
     }

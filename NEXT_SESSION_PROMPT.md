@@ -1,21 +1,26 @@
-# Next session: every function matches; choose what follows
+# Next session: make the exact C readable
 
-Exact C is at **100%**: all 2,277 game functions, 1,262,717 bytes. `python tools/relink.py --strict` links them, with no assembly scaffolds, into the oracle's `.text` section byte for byte.
+All 2,277 game functions are exact C. Adam chose readable code as the next job (2026-12-22): the port needs names, structures and types. Every step must keep `python tools/match.py check` at 0 failures.
 
-## Decision for Adam
+## Done so far
 
-Ask which of these comes first; neither has been started.
+- Plain C types, indentation and constants everywhere (`match_read.py tidy`).
+- Structures for teams, cars, drivers, chassis, staff and screen controls in `src/match/*.h`, used in place of byte offsets wherever that keeps the bytes.
+- About 70 names in `src/match/names.tsv`, such as `player_team` and `draw_text`, used in place of addresses.
 
-1. **Readable code.** The C is exact but uses addresses for names and byte offsets for structures. The port needs names, structures and types. The byte check catches any mistake, so this can go function by function, starting with the global tables most functions share.
-2. **The rest of the executable.** The relink still copies initialised data, the import table and the C runtime from the oracle. Rebuilding those completes the byte-matching milestone (M7 in `docs/ROADMAP.md`) but does little for the port.
+Read "Making exact code readable" in `docs/MATCHING.md` first. It has the commands and explains the padding in the headers.
 
-## How to work
+## Next, in this order
 
-- After any change in `src/match/`: `python tools/match.py check` (seconds), and `python tools/relink.py --strict` before handing over.
-- Search "What the decompiler knows" and the codegen facts in `docs/MATCHING.md` before rewriting an expression. Many odd spellings, such as `((&x)[0] + 0)` or `(int)((unsigned int)a + b)`, are there only to keep an order. Names matter too: the name of a local decides its stack slot.
-- `python tools/match_decomp.py 0xVA` writes a function again from the oracle. `--measure --sample 8 --quick` checks the tool itself (expect 214 or more).
+1. **More tables:** engines `0x0069def0` (0x20 each), tracks `0x006b65f0` (0x94 each), then the window records at `0x0058abc8` (0x555a each).
+2. **More names.** Start with the functions and globals used in the most files. Screen strings are the best evidence. `DAT_0069c994`, `DAT_0069c998` and `DAT_0069c99c` are the most used unnamed globals: each screen uses them for its own choices, often team, seat and component.
+3. **Members still called `field_XXX`** (about 800 uses).
+4. **Parameters and locals.** Nothing renames these yet. A local's name decides its stack slot, so a pass has to search for names that keep the slot.
 
-## Known oddities
+## Known gaps
 
-- `fn_00408ea0.c` and `fn_00409980.c` start with unused declarations that settle the order of a product. They stand in for whatever the original source file declared there.
-- One function per file is our layout, not the original one. `python tools/tu_boundaries.py` has evidence for the original files.
+- `fn_004c5be0.c` (race results) still uses byte offsets for 192 table uses: including any header changes its code, and no number of `unused_N` lines tried puts it back.
+- About 230 other uses, in 83 files, stay as offsets because the member spelling changes the code. `match_read.py records` lists the files.
+- About 110 files start with `unused_N` declarations that settle operand order.
+
+The other open job is rebuilding initialised data, the import table and the C runtime (M7 in `docs/ROADMAP.md`).

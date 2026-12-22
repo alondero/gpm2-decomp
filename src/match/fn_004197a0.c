@@ -7,7 +7,7 @@
 extern char DAT_0069f339[];
 extern char DAT_006adb20[];
 extern int DAT_006b7428;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int memset();
 extern int rand();
 struct block_174 { char bytes[174]; };
@@ -36,5 +36,5 @@ void FUN_004197a0(void)
     drivers[_f.local_4].championships = 0;
     drivers[_f.local_4].field_65 = 0;
     drivers[_f.local_4].morale = 0;
-    *(char *)(DAT_0069f339 + _f.local_4 + DAT_006dc7e0 * 0xe78) = 0;
+    *(char *)(DAT_0069f339 + _f.local_4 + player_team * 0xe78) = 0;
 }

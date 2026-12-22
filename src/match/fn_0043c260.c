@@ -6,10 +6,10 @@
 
 extern int DAT_0069c994;
 extern char DAT_0069eb3b;
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
+extern char ui_mode;
+extern int panel_control;
 extern char DAT_00716256;
-extern int DAT_00717610;
+extern int active_control;
 extern short _DAT_00716254;
 int FUN_00406e20(unsigned char param_1);
 int FUN_0043b8a0(void);
@@ -24,7 +24,7 @@ void FUN_0043c260(void)
         int old;
     } f;
 
-    switch(DAT_00715090) {
+    switch(panel_control) {
     case 0:
         FUN_00406e20(4);
         DAT_0069eb3b = 0;
@@ -40,11 +40,11 @@ void FUN_0043c260(void)
         break;
     default:
         f.old = DAT_0069c994;
-        if ((int)(char)DAT_006e8ef0 == 10) {
-            f.value = panel_controls[DAT_00715090].value;
+        if ((int)(char)ui_mode == 10) {
+            f.value = panel_controls[panel_control].value;
         }
         else {
-            f.value = page_controls[DAT_00717610].value;
+            f.value = page_controls[active_control].value;
         }
         DAT_0069c994 = f.value - 2;
         if (f.old != ((&DAT_0069c994)[0] + 0)) {

@@ -3,9 +3,9 @@
 
 extern char DAT_00448020[];
 extern char DAT_00448320[];
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
-extern int DAT_0071508c;
+extern char text_buffer[];
+extern int app_instance;
+extern int panel_flags;
 extern char DAT_00716258;
 extern char DAT_0071625a;
 extern char DAT_00717338[];
@@ -37,10 +37,10 @@ int FUN_00447e90(void)
         FUN_00448530();
         return 0;
     }
-    LoadStringA(DAT_006f7348, 0x127a, (int)DAT_006dace0, 0xff);
-    _f.local_18 = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x127a, (int)text_buffer, 0xff);
+    _f.local_18 = (int)text_buffer;
     FUN_00405b30(_f.local_18, 0x1a4, 0xa8, 0, (int)DAT_00448020, (int)DAT_00448320);
-    DAT_0071508c |= 0x20;
+    panel_flags |= 0x20;
     FUN_00449fb0(1);
     FUN_00406630(0, 0x14, 0x46, 0x78, 0x14);
     FUN_00406630(0, 0x14, 0x5f, 0x78, 0x14);

@@ -5,15 +5,15 @@
 #include <windows.h>
 #include "control.h"
 
-extern char DAT_006dace0;
-extern char DAT_006dd4f8;
+extern char text_buffer;
+extern char text_colour;
 extern char DAT_006dfb10;
-extern char DAT_006e8ef0;
-extern int DAT_006f7348;
+extern char ui_mode;
+extern int app_instance;
 extern char DAT_00716880;
-extern unsigned char *PTR_s_Brazil_0071e800;
+extern unsigned char *country_names;
 extern unsigned char *PTR_s_xxxxx_00715fc0;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 
 void FUN_00448940(int param_1, int param_2)
@@ -33,7 +33,7 @@ void FUN_00448940(int param_1, int param_2)
     f.local_1c = page_controls[param_1].top;
     f.local_10 = ((page_controls[param_1].right - f.local_18) >> 5) - 3;
     f.local_8 = page_controls[param_1].value;
-    if (DAT_006e8ef0 == '\n') {
+    if (ui_mode == '\n') {
         f.local_18 = panel_controls[param_1].left;
         f.local_1c = panel_controls[param_1].top;
         f.local_10 = ((panel_controls[param_1].right - f.local_18) >> 5) - 3;
@@ -49,17 +49,17 @@ void FUN_00448940(int param_1, int param_2)
     }
     f.local_18 += 0x20;
     FUN_004097f0(0xe, f.local_18, f.local_1c, 0x20, 0x20, &DAT_006dfb10);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     f.string_id = *(int *)(&DAT_00716880 + f.local_8 * 4) + param_2;
     if (f.local_8 == 0xf) {
-        FUN_004039a0((&PTR_s_Brazil_0071e800)[param_2], f.iVar1 + 0x2a, f.local_1c + 6, 0);
+        draw_text((&country_names)[param_2], f.iVar1 + 0x2a, f.local_1c + 6, 0);
     }
     else if (*(int *)(&DAT_00716880 + f.local_8 * 4) == 0) {
-        FUN_004039a0((&PTR_s_xxxxx_00715fc0)[param_2], f.iVar1 + 0x2a, f.local_1c + 6, 0);
+        draw_text((&PTR_s_xxxxx_00715fc0)[param_2], f.iVar1 + 0x2a, f.local_1c + 6, 0);
     }
     else {
-        LoadStringA(DAT_006f7348, f.string_id, &DAT_006dace0, 0xff);
-        f.mm = (int)&DAT_006dace0;
-        FUN_004039a0(f.mm, f.iVar1 + 0x2a, f.local_1c + 6, 0);
+        LoadStringA(app_instance, f.string_id, &text_buffer, 0xff);
+        f.mm = (int)&text_buffer;
+        draw_text(f.mm, f.iVar1 + 0x2a, f.local_1c + 6, 0);
     }
 }

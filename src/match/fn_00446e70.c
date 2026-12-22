@@ -3,9 +3,9 @@
 
 extern int DAT_0069c994;
 extern char DAT_0069f2a4;
-extern int DAT_006be744;
-extern int DAT_006e8eec;
-extern int DAT_00715090;
+extern int panel_y;
+extern int panel_x;
+extern int panel_control;
 int FUN_00406e20(unsigned char param_1);
 int FUN_0040b0a0(void);
 int FUN_0043b8a0(void);
@@ -17,7 +17,7 @@ void FUN_00446e70(void)
 {
     int old;
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         DAT_0069f2a4 = (char)(DAT_0069c994 + 1);
         FUN_00406e20(4);
@@ -33,20 +33,20 @@ void FUN_00446e70(void)
     case 4:
     case 5:
     case 6:
-        if (DAT_00715090 - 2 != DAT_0069c994) {
+        if (panel_control - 2 != DAT_0069c994) {
             old = DAT_0069c994;
-            DAT_0069c994 = DAT_00715090 - 2;
-            FUN_00446ac0(DAT_006e8eec + 0x14, old * 0x23 + DAT_006be744 + 0x37, 3, 0, 1, old, 1);
-            FUN_00446ac0(DAT_006e8eec + 0x14, DAT_0069c994 * 0x23 + DAT_006be744 + 0x37, 3, 1, 1, DAT_0069c994,
+            DAT_0069c994 = panel_control - 2;
+            FUN_00446ac0(panel_x + 0x14, old * 0x23 + panel_y + 0x37, 3, 0, 1, old, 1);
+            FUN_00446ac0(panel_x + 0x14, DAT_0069c994 * 0x23 + panel_y + 0x37, 3, 1, 1, DAT_0069c994,
                 1);
             FUN_00446d90(1);
         }
         break;
     case 7:
-        DAT_00715090 = DAT_0069c994 + 2;
-        DAT_00715090++;
-        if (6 < DAT_00715090) {
-            DAT_00715090 = 2;
+        panel_control = DAT_0069c994 + 2;
+        panel_control++;
+        if (6 < panel_control) {
+            panel_control = 2;
         }
         FUN_00446e70();
         break;

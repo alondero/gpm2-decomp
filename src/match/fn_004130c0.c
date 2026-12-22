@@ -2,13 +2,13 @@
 // Oracle function at virtual address 0x004130c0.
 
 extern int DAT_0053e044;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 int FUN_00413100();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
 void FUN_004130c0()
 {
     DAT_0053e044 = (int)FUN_00413100;
-    DialogBoxParamA(DAT_006f7348, "EditText", DAT_006e932c, DAT_0053e044, 0);
+    DialogBoxParamA(app_instance, "EditText", main_window, DAT_0053e044, 0);
 }

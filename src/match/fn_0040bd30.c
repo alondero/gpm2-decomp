@@ -6,12 +6,12 @@
 extern short DAT_00645d02;
 extern char DAT_0066d410[];
 extern int DAT_0069c994;
-extern char DAT_0069e0f0[];
+extern char team_names[];
 extern char DAT_006b4700[];
 extern char DAT_006b60d0[];
 extern char DAT_006daf00[];
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
+extern short player_team;
+extern char text_colour;
 extern int DAT_006e8b04;
 extern char DAT_00715080;
 extern char DAT_007153fc;
@@ -23,17 +23,17 @@ extern char DAT_00715830[];
 extern char DAT_00715840[];
 extern char DAT_00715860[];
 extern char DAT_00715870[];
-extern int FUN_00403460(int, int, int, char);
-extern int FUN_004039a0();
+extern int load_file_block(int, int, int, char);
+extern int draw_text();
 extern int FUN_00407bb0();
-extern int FUN_00407d40();
-extern int FUN_004091c0();
+extern int text_width();
+extern int draw_picture();
 extern int FUN_00409ba0();
 extern int FUN_0040d500();
 extern int FUN_0040d760();
 extern int FUN_00410870();
 extern int FUN_00411d80();
-extern int FUN_004126e0();
+extern int save_screen();
 extern int FUN_00412760();
 extern int FUN_004129e0();
 extern int FUN_00450820();
@@ -79,14 +79,14 @@ void FUN_0040bd30(char param_1)
     _f.local_14 = 0x186;
     _f.local_534 = 0;
     _f.local_4 = 0;
-    _f.local_124 = DAT_006dc7e0;
+    _f.local_124 = player_team;
     _f.local_10 = 0;
     _f.local_128 = 0xe0;
     _f.local_530 = 0;
     _f.local_52c = -1;
     memcpy((int)_f.local_528, (int)DAT_006daf00, 0x400);
     _f.local_120 = 0;
-    _f.local_52c = FUN_004f16f0(DAT_006dc7e0);
+    _f.local_52c = FUN_004f16f0(player_team);
     switch (param_1) {
     case 0xc:
         strcat((int)&_f.local_120, "carint.pcx");
@@ -616,7 +616,7 @@ void FUN_0040bd30(char param_1)
             FUN_00450820();
             break;
         case 0x43:
-            *(short *)&_f.local_548 = teams[DAT_006dc7e0].chassis_percent;
+            *(short *)&_f.local_548 = teams[player_team].chassis_percent;
             _f.local_544 = 0;
             _f.local_540 = 0;
             _f.local_53c = (_f.local_548 & 0xffff) * 0x1fc / 0x64 + 0x28;
@@ -626,13 +626,13 @@ void FUN_0040bd30(char param_1)
             break;
         case 0x50:
         case 0x55:
-            FUN_004091c0(0, 0x222, 0x14, 0x40, 0x20, (int)DAT_0066d410);
+            draw_picture(0, 0x222, 0x14, 0x40, 0x20, (int)DAT_0066d410);
             break;
         case 0x21:
             FUN_00519640();
             break;
         }
-        FUN_004126e0();
+        save_screen();
         DAT_00715080 = param_1;
     }
     else {
@@ -652,20 +652,20 @@ void FUN_0040bd30(char param_1)
             _f.local_8 -= 0x20;
         }
         if (_f.local_534 != -1) {
-            _f.local_554 = DAT_006dd4f8;
-            DAT_006dd4f8 = 0xa;
+            _f.local_554 = text_colour;
+            text_colour = 0xa;
             if ((_f.local_550 & 2) != 0) {
-                FUN_004039a0((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), _f.local_534 + 2 - FUN_00407d40((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), 9), _f.local_4 + 2, 9);
+                draw_text((int)(team_names + teams[_f.local_124].name * 0x14), _f.local_534 + 2 - text_width((int)(team_names + teams[_f.local_124].name * 0x14), 9), _f.local_4 + 2, 9);
             }
             else {
-                _f.local_18 = FUN_004039a0((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), _f.local_534 + 2, _f.local_4 + 2, 9);
+                _f.local_18 = draw_text((int)(team_names + teams[_f.local_124].name * 0x14), _f.local_534 + 2, _f.local_4 + 2, 9);
             }
-            DAT_006dd4f8 = (char)_f.local_128;
+            text_colour = (char)_f.local_128;
             if ((_f.local_550 & 2) != 0) {
-                FUN_004039a0((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), _f.local_534 - FUN_00407d40((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), 9), _f.local_4, 9);
+                draw_text((int)(team_names + teams[_f.local_124].name * 0x14), _f.local_534 - text_width((int)(team_names + teams[_f.local_124].name * 0x14), 9), _f.local_4, 9);
             }
             else {
-                _f.local_18 = FUN_004039a0((int)(DAT_0069e0f0 + teams[_f.local_124].name * 0x14), _f.local_534, _f.local_4, 9);
+                _f.local_18 = draw_text((int)(team_names + teams[_f.local_124].name * 0x14), _f.local_534, _f.local_4, 9);
             }
             if (_f.local_530 != 0) {
                 if (_f.local_52c == -1) {
@@ -673,24 +673,24 @@ void FUN_0040bd30(char param_1)
                 }
                 _f.local_18 += 0xe;
                 if (_f.local_52c < 0x10) {
-                    DAT_006dd4f8 = 0xa;
-                    FUN_004039a0((int)(DAT_006b60d0 + _f.local_52c * 0x14), _f.local_18 + 2, _f.local_4 + 2, 9);
-                    DAT_006dd4f8 = 0xdc;
-                    FUN_004039a0((int)(DAT_006b60d0 + _f.local_52c * 0x14), _f.local_18, _f.local_4, 9);
+                    text_colour = 0xa;
+                    draw_text((int)(DAT_006b60d0 + _f.local_52c * 0x14), _f.local_18 + 2, _f.local_4 + 2, 9);
+                    text_colour = 0xdc;
+                    draw_text((int)(DAT_006b60d0 + _f.local_52c * 0x14), _f.local_18, _f.local_4, 9);
                 }
             }
-            DAT_006dd4f8 = (char)_f.local_554;
+            text_colour = (char)_f.local_554;
         }
         if (_f.local_8 > 0) {
-            if ((DAT_006dc7e0 + 0) != _f.local_124) {
-                FUN_00403460("compicon.edy", (int)_f.local_528, 0x400, teams[_f.local_124].logo);
+            if ((player_team + 0) != _f.local_124) {
+                load_file_block("compicon.edy", (int)_f.local_528, 0x400, teams[_f.local_124].logo);
             }
-            FUN_004091c0(0, _f.local_8, _f.local_14, 0x20, 0x20, (int)_f.local_528);
+            draw_picture(0, _f.local_8, _f.local_14, 0x20, 0x20, (int)_f.local_528);
         }
     }
     if (_f.local_1c == 1) {
         DAT_007153fc = 1;
-        FUN_00407bb0(DAT_006dc7e0, 4);
+        FUN_00407bb0(player_team, 4);
     }
     else {
         DAT_007153fc = 0;

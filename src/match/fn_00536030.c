@@ -5,8 +5,8 @@ extern int DAT_005424ec;
 extern int DAT_005488f8;
 extern unsigned char DAT_0054b9d0[];
 extern int DAT_0054cc2c;
-extern unsigned char DAT_006dace0[];
-extern int DAT_006f7348;
+extern unsigned char text_buffer[];
+extern int app_instance;
 void FUN_00503930(int dialog, int parent);
 int FUN_005361a0();
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int dialog, int item, int message, int wparam, int lparam);
@@ -31,8 +31,8 @@ int __stdcall FUN_00536030(int dialog, int message, int wparam, int lparam)
             len = SendDlgItemMessageA(dialog, 0x3ed, 0xc4, 0, (int)DAT_0054b9d0);
             DAT_0054b9d0[len] = 0;
             if (DAT_0054b9d0[0] == 0) {
-                LoadStringA(DAT_006f7348, 0x3e93, (char *)DAT_006dace0, 0xff);
-                error = (char *)DAT_006dace0;
+                LoadStringA(app_instance, 0x3e93, (char *)text_buffer, 0xff);
+                error = (char *)text_buffer;
                 MessageBoxA(dialog, error, "Grand Prix Manager 2", 0x2000);
                 break;
             }

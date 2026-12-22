@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-unsigned int FUN_00407a50(int param_1, int param_2)
+unsigned int change_cash(int param_1, int param_2)
 {
     if ((0 < param_2) &&
         ((unsigned int)(teams[param_1].cash + param_2) <

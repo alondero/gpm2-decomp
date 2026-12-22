@@ -10,28 +10,28 @@ extern char DAT_00459110[];
 extern char DAT_0046ac90[];
 extern char DAT_0050b460[];
 extern char DAT_0050b920[];
-extern int DAT_0057b2e6;
+extern int network_player;
 extern char DAT_00638818[];
 extern char DAT_0063881a[];
 extern char DAT_0063881c[];
-extern short DAT_00645d00;
+extern short focus_car;
 extern short DAT_00645fc6;
-extern char DAT_00645fca;
+extern char weather_now;
 extern char DAT_0064604f[];
 extern char DAT_00646057[];
 extern char DAT_00661100;
 extern short DAT_0066d1ac;
 extern short DAT_0066d266;
 extern char DAT_0066d3b6;
-extern char DAT_0066dc37;
+extern char session_type;
 extern short DAT_0067d9d6;
 extern char DAT_0067db2b;
 extern int DAT_00695f00;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_006b4756;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
+extern char ui_mode;
+extern int main_window;
 extern int FUN_00407790();
 extern int FUN_0044ead0();
 extern int FUN_00453a20();
@@ -112,17 +112,17 @@ void FUN_00532e50(int param_1)
             param_1 += 4;
             cars[_f.local_18].status = *(char *)(param_1);
             param_1 += 4;
-            if ((DAT_00645d00 + 0) == _f.local_18) {
+            if ((focus_car + 0) == _f.local_18) {
                 FUN_00482840(0xffff, 1);
                 FUN_004823f0(0, 1);
             }
             return;
         case 0x74:
             cars[*(int *)(param_1)].field_078 = 0;
-            if (DAT_00645d00 == *(int *)(param_1)) {
-                FUN_00484bc0(DAT_00645d00);
+            if (focus_car == *(int *)(param_1)) {
+                FUN_00484bc0(focus_car);
                 FUN_00482840(0x80, 1);
-                FUN_004f7d80(0, DAT_006e932c);
+                FUN_004f7d80(0, main_window);
             }
             return;
         case 4:
@@ -163,7 +163,7 @@ void FUN_00532e50(int param_1)
         case 0x66:
             DAT_0066d3b6 = *(char *)(param_1);
             param_1 += 4;
-            DAT_00645fca = *(char *)(param_1);
+            weather_now = *(char *)(param_1);
             param_1 += 4;
             FUN_00481230(1);
             return;
@@ -190,7 +190,7 @@ void FUN_00532e50(int param_1)
             _f.local_c = *(int *)(param_1);
             param_1 += 4;
             FUN_0045b630(_f.local_28, _f.local_24, _f.local_14, 0, (int)_f.local_8);
-            if (FUN_0045bae0(_f.local_28, _f.local_24, _f.local_14, _f.local_c, 0) != 0 && DAT_006e8ef0 == 0xb) {
+            if (FUN_0045bae0(_f.local_28, _f.local_24, _f.local_14, _f.local_c, 0) != 0 && ui_mode == 0xb) {
                 if (_f.local_14 <= 7 || _f.local_14 == 0xa) {
                     if (_f.local_28 == DAT_0069c994 && _f.local_24 == DAT_0069c998 && DAT_00695f00 == (int)DAT_004544d0) {
                         FUN_00453b20();
@@ -225,7 +225,7 @@ void FUN_00532e50(int param_1)
         case 0x72:
             DAT_006b4756 = *(char *)(param_1);
             param_1 += 4;
-            DAT_0066dc37 = *(char *)(param_1);
+            session_type = *(char *)(param_1);
             param_1 += 4;
             if (_f.local_10 == 0x72 && DAT_0069c994 == 0) {
                 FUN_004a4af0(1);
@@ -291,7 +291,7 @@ void FUN_00532e50(int param_1)
             param_1 += 4;
             *(short *)(DAT_0063881c + _f.local_18 * 0xe) = *(int *)(param_1);
             param_1 += 4;
-            if (cars[_f.local_18].team == DAT_0057b2e6) {
+            if (cars[_f.local_18].team == network_player) {
             }
             return;
         case 0x6f:
@@ -314,7 +314,7 @@ void FUN_00532e50(int param_1)
             _f.local_4 = *(int *)(param_1);
             param_1 += 4;
             *(char *)(DAT_0064604f + _f.local_c) = *(unsigned char *)(DAT_0064604f + _f.local_c) | 1 << (char)_f.local_4;
-            if (_f.local_c == 0 && DAT_0057b2e6 == 0) {
+            if (_f.local_c == 0 && network_player == 0) {
                 FUN_0052e2d0();
             }
             return;

@@ -6,7 +6,7 @@ extern int DAT_0054dfc8;
 extern short DAT_006811a0;
 extern int DAT_006dfb08;
 int FUN_004051f0(int param_1, int param_2);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004f86d0(int param_1);
 int FUN_004f8830(void);
 
@@ -43,7 +43,7 @@ void FUN_00524cf0(int param_1)
         }
     }
     if (param_1 != 0) {
-        FUN_0044d6a0(0, 0, 0x280, 0x1cc);
+        show_area(0, 0, 0x280, 0x1cc);
         FUN_004f8830();
     }
 }

@@ -7,13 +7,13 @@
 extern short DAT_00645d02;
 extern int DAT_0069c998;
 extern int DAT_006dc704;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_006e8ed0;
 extern char DAT_00717640;
 extern char DAT_00717644;
 extern char DAT_00717648;
 extern char s_engine_edy_00717634[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00407550(void);
 int FUN_0040bd00(void);
 int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
@@ -27,8 +27,8 @@ int FUN_004e06a0(int param_1);
 void FUN_00451710(void)
 {
     DAT_006dc704 = DAT_006e8ed0;
-    FUN_00403340(s_engine_edy_00717634, DAT_006e8ed0 + 0x14a0, 0x2940);
-    DAT_0069c998 = (int)DAT_006dc7e0;
+    load_file(s_engine_edy_00717634, DAT_006e8ed0 + 0x14a0, 0x2940);
+    DAT_0069c998 = (int)player_team;
     if (DAT_00645d02 == 10) {
         FUN_0044e0e0(FUN_00451830, FUN_00452030, FUN_00407550);
     }

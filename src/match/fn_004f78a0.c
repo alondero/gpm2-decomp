@@ -16,9 +16,9 @@ extern unsigned char DAT_00590102;
 extern unsigned char DAT_00590106;
 extern unsigned char DAT_0059010a;
 extern unsigned char DAT_0059010e;
-extern unsigned int DAT_006dd4f4;
-extern unsigned int DAT_006f7380;
-extern unsigned int DAT_00713cf4;
+extern unsigned int framebuffer;
+extern unsigned int memory_dc;
+extern unsigned int palette;
 extern unsigned int DAT_00713d40;
 extern unsigned int DAT_00717604;
 extern unsigned char DAT_0071b320;
@@ -82,10 +82,10 @@ FUN_004f78a0(int param_1, unsigned int param_2, char *param_3, unsigned int para
     _f.local_14 = (HDC)FUN_0044dfc0();
     _f.local_c = SelectObject(_f.local_14, DAT_00717604);
     SelectObject(_f.local_14, _f.local_c);
-    FUN_00408740(_f.local_14, DAT_00713cf4, 0);
+    FUN_00408740(_f.local_14, palette, 0);
     DAT_00713d40 = 0;
-    DAT_006f7380 = _f.local_14;
-    DAT_006dd4f4 = WinGGetDIBPointer(_f.local_c, _f.local_440);
+    memory_dc = _f.local_14;
+    framebuffer = WinGGetDIBPointer(_f.local_c, _f.local_440);
     if ((param_4 & 4) != 0) {
         FUN_0044e120(param_5, param_6, param_7, 0);
     }
@@ -103,7 +103,7 @@ FUN_004f78a0(int param_1, unsigned int param_2, char *param_3, unsigned int para
     *(int *)(&DAT_0058abc0 + DAT_0071b33c * 0x555a) = param_1;
     *(HDC *)((int)&DAT_00590106 + DAT_0071b33c * 0x555a) = _f.local_14;
     *(int *)((int)&DAT_0058abcc + DAT_0071b33c * 0x555a) = _f.local_448;
-    *(unsigned int *)((int)&DAT_00590102 + DAT_0071b33c * 0x555a) = DAT_006dd4f4;
+    *(unsigned int *)((int)&DAT_00590102 + DAT_0071b33c * 0x555a) = framebuffer;
     *(unsigned int *)(&DAT_0058abd4 + DAT_0071b33c * 0x555a) = param_4;
     *(int *)(&DAT_0058abd0 + DAT_0071b33c * 0x555a) = _f.local_8;
     if ((param_4 & 4) != 0) {

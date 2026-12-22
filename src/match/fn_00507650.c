@@ -7,9 +7,9 @@ extern int DAT_0055d5c4;
 extern int DAT_0055d5c8;
 extern int DAT_0055d5cc;
 extern int DAT_0055dc00;
-extern char DAT_006dace0[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int FUN_00503930();
 extern int FUN_00507e90();
 extern int FUN_00509970();
@@ -46,28 +46,28 @@ int __stdcall FUN_00507650(int param_1, int param_2, int param_3, int param_4)
 
     switch ((unsigned int)param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_006e932c);
+        FUN_00503930(param_1, main_window);
         DAT_00541ea0 = param_4;
         switch (param_4) {
         case 1:
-            LoadStringA(DAT_006f7348, 0x3e86, (int)DAT_006dace0, 0xff);
-            _f.local_5c = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x3e86, (int)text_buffer, 0xff);
+            _f.local_5c = (int)text_buffer;
             SetWindowTextA(param_1, _f.local_5c);
-            LoadStringA(DAT_006f7348, 0x12f9, (int)DAT_006dace0, 0xff);
-            _f.local_60 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x12f9, (int)text_buffer, 0xff);
+            _f.local_60 = (int)text_buffer;
             SetWindowTextA(GetDlgItem(param_1, 2), _f.local_60);
             break;
         case 0:
-            LoadStringA(DAT_006f7348, 0x3e87, (int)DAT_006dace0, 0xff);
-            _f.local_64 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x3e87, (int)text_buffer, 0xff);
+            _f.local_64 = (int)text_buffer;
             SetWindowTextA(param_1, _f.local_64);
-            LoadStringA(DAT_006f7348, 0x12f9, (int)DAT_006dace0, 0xff);
-            _f.local_68 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x12f9, (int)text_buffer, 0xff);
+            _f.local_68 = (int)text_buffer;
             SetWindowTextA(GetDlgItem(param_1, 2), _f.local_68);
             break;
         case 2:
-            LoadStringA(DAT_006f7348, 0x3a9f, (int)DAT_006dace0, 0xff);
-            _f.local_6c = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x3a9f, (int)text_buffer, 0xff);
+            _f.local_6c = (int)text_buffer;
             SetWindowTextA(param_1, _f.local_6c);
             break;
         }

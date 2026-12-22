@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0050bf20.
 
 extern unsigned short DAT_0066e508;
-extern int DAT_006e932c;
+extern int main_window;
 extern unsigned char DAT_00715080;
 int FUN_00411d80();
 int FUN_0042bf40();
@@ -25,7 +25,7 @@ void FUN_0050bf20()
     if ((DAT_0066e508 & 8) == 0) {
         FUN_004a77e0();
     } else {
-        GetSystemMenu(DAT_006e932c, 1);
+        GetSystemMenu(main_window, 1);
         FUN_0051fc00();
     }
 }

@@ -3,14 +3,14 @@
 
 #include "team.h"
 
-extern unsigned short DAT_006dc7e0;
+extern unsigned short player_team;
 int FUN_0040d760(void);
 
 void FUN_0040d7b0(void)
 {
     int local_8;
 
-    DAT_006dc7e0 = 0;
+    player_team = 0;
     FUN_0040d760();
     for (local_8 = 0; local_8 < 0xe; local_8 = local_8 + 1) {
         teams[local_8].difficulty = 0;

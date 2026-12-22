@@ -13,22 +13,22 @@
 
 extern unsigned char DAT_0061b270;
 extern unsigned char DAT_0069ced0;
-extern unsigned char DAT_0069dc50;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069e890;
+extern unsigned char mechanic_names;
+extern unsigned char team_names;
+extern unsigned char engine_names;
 extern unsigned char DAT_0069def0;
-extern unsigned char DAT_006aceb0;
-extern unsigned char DAT_006b10e0;
-extern unsigned char DAT_006b1620;
-extern unsigned char DAT_006b30e0;
+extern unsigned char engineer_names;
+extern unsigned char designer_names;
+extern unsigned char driver_names;
+extern unsigned char commercial_manager_names;
 extern unsigned char DAT_006b37d0;
 extern unsigned char DAT_006b60d0;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 extern unsigned char DAT_00716250;
-extern unsigned char *PTR_s_Flavio_Briatore_0071d168;
+extern unsigned char *manager_names;
 extern char s_GPM__v2_00_XX_00719198[];
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004ada40(HFILE param_1, int param_2, int param_3);
@@ -50,11 +50,11 @@ unsigned int FUN_004adb60(HFILE param_1)
     _lread(param_1, frame.header, 0xe);
     frame.total = 0xe;
     if (strncmp(frame.header, s_GPM__v2_00_XX_00719198, 5) != 0) {
-        LoadStringA(DAT_006f7348, 0x17b4, &DAT_006e8a00, 0xff);
-        frame.message1 = &DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x17b3, &DAT_006dace0, 0xff);
-        frame.message2 = &DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, frame.message2, frame.message1, 0);
+        LoadStringA(app_instance, 0x17b4, &title_buffer, 0xff);
+        frame.message1 = &title_buffer;
+        LoadStringA(app_instance, 0x17b3, &text_buffer, 0xff);
+        frame.message2 = &text_buffer;
+        FUN_0044d760(main_window, frame.message2, frame.message1, 0);
         return 0;
     }
     else {
@@ -68,23 +68,23 @@ unsigned int FUN_004adb60(HFILE param_1)
         frame.total = frame.total + 0xc;
         _lread(param_1, &DAT_006b37d0, 0x2c);
         frame.total = frame.total + 0x2c;
-        _lread(param_1, &DAT_0069e0f0, 0x118);
+        _lread(param_1, &team_names, 0x118);
         frame.total = frame.total + 0x118;
-        _lread(param_1, &DAT_006b1620, 0x67b);
+        _lread(param_1, &driver_names, 0x67b);
         frame.total = frame.total + 0x67b;
-        _lread(param_1, &DAT_006b10e0, 0x294);
+        _lread(param_1, &designer_names, 0x294);
         frame.total = frame.total + 0x294;
-        _lread(param_1, &DAT_006aceb0, 0x294);
+        _lread(param_1, &engineer_names, 0x294);
         frame.total = frame.total + 0x294;
-        _lread(param_1, &DAT_0069dc50, 0x294);
+        _lread(param_1, &mechanic_names, 0x294);
         frame.total = frame.total + 0x294;
-        _lread(param_1, &DAT_006b30e0, 0x294);
+        _lread(param_1, &commercial_manager_names, 0x294);
         frame.total = frame.total + 0x294;
-        _lread(param_1, &DAT_0069e890, 0x140);
+        _lread(param_1, &engine_names, 0x140);
         frame.total = frame.total + 0x140;
         _lread(param_1, &DAT_006b60d0, 0x140);
         frame.total = frame.total + 0x140;
-        FUN_004ada40(param_1, &PTR_s_Flavio_Briatore_0071d168, 0x10);
+        FUN_004ada40(param_1, &manager_names, 0x10);
         for (frame.loop[0] = 0; frame.loop[0] < 0xe; frame.loop[0]++) {
             _lread(param_1, &teams[frame.loop[0]], 1);
             frame.total = frame.total + 1;

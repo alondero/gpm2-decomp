@@ -5,8 +5,8 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern char DAT_00638810[];
 extern char DAT_00638812[];
 extern char DAT_00638814[];
@@ -38,9 +38,9 @@ extern short DAT_0066d266;
 extern unsigned char DAT_0066d268;
 extern short DAT_0066d26a;
 extern char DAT_0066d3e0[];
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_0071877c;
 extern int DAT_00718780;
 extern int FUN_00441710();
@@ -95,23 +95,23 @@ void FUN_00486220(void)
     DAT_0064745a = 0;
     DAT_0066d266 = 0;
     if ((DAT_0066e508 & 8) != 0) {
-        DAT_00638cf0 = DAT_006dc7e0;
+        DAT_00638cf0 = player_team;
         DAT_0066d1ac = 3;
     }
     else {
-        if (DAT_0057b2ee != 0) {
-            DAT_00638cf0 = DAT_0057b2e6;
+        if (network_mode != 0) {
+            DAT_00638cf0 = network_player;
         }
         else {
             DAT_00638cf0 = 0;
         }
-        DAT_006dc7e0 = DAT_00638cf0;
+        player_team = DAT_00638cf0;
         DAT_0066d1ac = _f.local_4;
     }
     for (_f.local_4c = 0; _f.local_4c < 0x10; _f.local_4c++) {
         *(char *)(DAT_006515a0 + _f.local_4c) = 0;
     }
-    if ((DAT_0066dc37 != 5 && DAT_0066dc37 != 4) || (DAT_0066e508 & 8) != 0) {
+    if ((session_type != 5 && session_type != 4) || (DAT_0066e508 & 8) != 0) {
         for (_f.local_4c = 0; _f.local_4c < 0x27; _f.local_4c++) {
             if (cars[_f.local_4c].status < 8) {
                 cars[_f.local_4c].position = _f.local_48;
@@ -129,7 +129,7 @@ void FUN_00486220(void)
             cars[_f.local_4c].field_020 = 0xc;
             cars[_f.local_4c].laps_left = 0xc;
             cars[_f.local_4c].lap_target = 0xc;
-            if (DAT_0066dc37 == 1) {
+            if (session_type == 1) {
                 cars[_f.local_4c].lap_target = 0x3c;
                 cars[_f.local_4c].laps_left = 0x3c;
                 cars[_f.local_4c].field_020 = 0x3c;
@@ -225,7 +225,7 @@ void FUN_00486220(void)
         }
     }
     DAT_00645fc6 = 0;
-    if (DAT_0066dc37 == 2) {
+    if (session_type == 2) {
         for (_f.local_4c = 0; _f.local_4c < 0x27; _f.local_4c++) {
             for (_f.local_50 = 0; _f.local_50 < 0x5a; _f.local_50++) {
                 *(char *)(DAT_00646670 + _f.local_50 + _f.local_4c * 0x5a) = 0x63;

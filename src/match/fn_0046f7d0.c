@@ -4,10 +4,10 @@
 #include "control.h"
 
 extern unsigned char DAT_00692fac;
-extern int DAT_006be730;
-extern int DAT_006be734;
-extern int DAT_00715078;
-extern int DAT_00717610;
+extern int mouse_x;
+extern int mouse_y;
+extern int pressed_key;
+extern int active_control;
 extern int DAT_00717ca4;
 int FUN_0046f490(int param_1);
 
@@ -16,8 +16,8 @@ void FUN_0046f7d0(int param_1, int param_2)
     unsigned int uVar1;
     unsigned int uVar2;
 
-    uVar1 = DAT_006be730;
-    uVar2 = DAT_006be734;
+    uVar1 = mouse_x;
+    uVar2 = mouse_y;
     if (param_2 + 1 == DAT_00717ca4) {
         DAT_00717ca4 = param_1;
     }
@@ -27,12 +27,12 @@ void FUN_0046f7d0(int param_1, int param_2)
             DAT_00717ca4 = param_1;
         }
     }
-    DAT_00717610 = DAT_00717ca4;
-    DAT_006be730 = page_controls[DAT_00717ca4].left + 2;
-    DAT_006be734 = page_controls[DAT_00717ca4].top + 2;
+    active_control = DAT_00717ca4;
+    mouse_x = page_controls[DAT_00717ca4].left + 2;
+    mouse_y = page_controls[DAT_00717ca4].top + 2;
     FUN_0046f490(DAT_00717ca4);
-    DAT_006be730 = uVar1;
-    DAT_006be734 = uVar2;
-    DAT_00717610 = 9999;
-    DAT_00715078 = 0;
+    mouse_x = uVar1;
+    mouse_y = uVar2;
+    active_control = 9999;
+    pressed_key = 0;
 }

@@ -1,14 +1,14 @@
 // MATCH: exact
-extern int DAT_00715078;
-extern int DAT_00717610;
+extern int pressed_key;
+extern int active_control;
 int FUN_00450060();
 void FUN_00514fd0();
 
 void FUN_00514450()
 {
-    if (DAT_00715078 == 0x20 && FUN_00450060(2) == 0) {
-        DAT_00717610 = 2;
+    if (pressed_key == 0x20 && FUN_00450060(2) == 0) {
+        active_control = 2;
         FUN_00514fd0();
-        DAT_00715078 = 0;
+        pressed_key = 0;
     }
 }

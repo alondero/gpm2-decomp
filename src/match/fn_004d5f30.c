@@ -5,9 +5,9 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned char DAT_0069e0f0;
-extern unsigned short DAT_006dc7e0;
-extern unsigned int DAT_006e932c;
+extern unsigned char team_names;
+extern unsigned short player_team;
+extern unsigned int main_window;
 extern unsigned char DAT_0071a7c8;
 extern char s_NO_SPACE_IN_COMBO_BOX_0071a7cc[];
 int FUN_004d6120(int param_1);
@@ -29,9 +29,9 @@ unsigned int __stdcall FUN_004d5f30(HWND param_1, unsigned int param_2, unsigned
         SendMessageA(s.pHVar1, 0x14b, 0, 0);
         for (s.local_c = 0; (int)s.local_c < 0xe; s.local_c = s.local_c + 1) {
             if (SendMessageA(s.pHVar1, 0x143, s.local_c,
-                (LPARAM)(&DAT_0069e0f0 +
+                (LPARAM)(&team_names +
                 (unsigned int)teams[s.local_c].name * 0x14)) != 0) {
-                MessageBoxA(DAT_006e932c, s_NO_SPACE_IN_COMBO_BOX_0071a7cc, &DAT_0071a7c8, 0);
+                MessageBoxA(main_window, s_NO_SPACE_IN_COMBO_BOX_0071a7cc, &DAT_0071a7c8, 0);
             }
         }
         SendMessageA(s.pHVar1, 0x14e, 0, 0);
@@ -40,7 +40,7 @@ unsigned int __stdcall FUN_004d5f30(HWND param_1, unsigned int param_2, unsigned
         switch((unsigned short)param_3) {
         case 1:
             s.pHVar1 = GetDlgItem(param_1, 0x3ff);
-            DAT_006dc7e0 = (unsigned short)SendMessageA(s.pHVar1, 0x147, 0, 0);
+            player_team = (unsigned short)SendMessageA(s.pHVar1, 0x147, 0, 0);
             s.pHVar1 = GetDlgItem(param_1, 0x3ee);
             FUN_004d6120(SendMessageA(s.pHVar1, 0x188, 0, 0));
         case 2:

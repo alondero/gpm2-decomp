@@ -5,15 +5,15 @@
 
 extern int DAT_005b0220;
 extern int DAT_0069c998;
-extern char DAT_0069e0f0[];
+extern char team_names[];
 extern char DAT_006be750[];
 extern char DAT_006bec10[];
-extern char DAT_006dace0[];
-extern char DAT_006dd4f8;
+extern char text_buffer[];
+extern char text_colour;
 extern char DAT_006dfa30[];
 extern char DAT_006e8b10[];
-extern int DAT_006f7348;
-extern int FUN_00406de0();
+extern int app_instance;
+extern int draw_panel_text();
 extern int FUN_0044af20();
 extern int FUN_004f3660();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -45,35 +45,35 @@ void FUN_004f3110(void)
     _f.local_4 = 0;
     _f.local_8 = 0x28;
     FUN_0044af20(0xd4, 0xa6, 0x125, 0x59, 3);
-    DAT_006dd4f8 = 0xdc;
+    text_colour = 0xdc;
     switch (DAT_005b0220) {
     case 1:
-        LoadStringA(DAT_006f7348, 0x22ec, (int)DAT_006dace0, 0xff);
-        _f.local_b4 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
+        _f.local_b4 = (int)text_buffer;
         sprintf((int)_f.local_a4, _f.local_b4, (int)(DAT_006bec10 + DAT_0069c998 * 0x24));
         _f.local_ac = teams[_f.local_b0].tyre_supplier;
         break;
     case 2:
-        LoadStringA(DAT_006f7348, 0x22ec, (int)DAT_006dace0, 0xff);
-        _f.local_b8 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
+        _f.local_b8 = (int)text_buffer;
         sprintf((int)_f.local_a4, _f.local_b8, (int)(DAT_006e8b10 + DAT_0069c998 * 0x24));
         _f.local_ac = teams[_f.local_b0].fuel_supplier;
         break;
     case 3:
-        LoadStringA(DAT_006f7348, 0x22ec, (int)DAT_006dace0, 0xff);
-        _f.local_bc = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
+        _f.local_bc = (int)text_buffer;
         sprintf((int)_f.local_a4, _f.local_bc, (int)(DAT_006be750 + DAT_0069c998 * 0x24));
         _f.local_ac = teams[_f.local_b0].parts_supplier;
         break;
     case 4:
-        LoadStringA(DAT_006f7348, 0x22ec, (int)DAT_006dace0, 0xff);
-        _f.local_c0 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
+        _f.local_c0 = (int)text_buffer;
         sprintf((int)_f.local_a4, _f.local_c0, (int)(DAT_006dfa30 + DAT_0069c998 * 0x24));
         _f.local_ac = teams[_f.local_b0].security_adviser;
         break;
     }
-    FUN_00406de0((int)_f.local_a4, 0xf, 0x1e, 0, 0xdc);
-    DAT_006dd4f8 = 0xb;
+    draw_panel_text((int)_f.local_a4, 0xf, 0x1e, 0, 0xdc);
+    text_colour = 0xb;
     _f.local_a8 = 0;
     for (; _f.local_b0 < 0xd; _f.local_b0++) {
         if (teams[_f.local_b0].control != 2) {
@@ -96,22 +96,22 @@ void FUN_004f3110(void)
                 break;
             }
             if (_f.local_ac == DAT_0069c998) {
-                FUN_00406de0((int)(DAT_0069e0f0 + teams[_f.local_b0].name * 0x14), _f.local_4 * 0x5a + _f.local_8, _f.local_c, 0, DAT_006dd4f8);
+                draw_panel_text((int)(team_names + teams[_f.local_b0].name * 0x14), _f.local_4 * 0x5a + _f.local_8, _f.local_c, 0, text_colour);
                 _f.local_4++;
                 _f.local_a8++;
             }
         }
     }
     if (_f.local_a8 == 0) {
-        LoadStringA(DAT_006f7348, 0x3b7d, (int)DAT_006dace0, 0xff);
-        _f.local_c4 = (int)DAT_006dace0;
-        FUN_00406de0(_f.local_c4, _f.local_8, _f.local_c, 0, 0xb);
+        LoadStringA(app_instance, 0x3b7d, (int)text_buffer, 0xff);
+        _f.local_c4 = (int)text_buffer;
+        draw_panel_text(_f.local_c4, _f.local_8, _f.local_c, 0, 0xb);
     }
-    LoadStringA(DAT_006f7348, 0x270e, (int)DAT_006dace0, 0xff);
-    _f.local_c8 = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_c8, 0x12, 0x78, 0, 0xdc);
-    LoadStringA(DAT_006f7348, 0x3aa6, (int)DAT_006dace0, 0xff);
-    _f.local_cc = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_cc, 0x12, 0x9b, 0, 0xdc);
+    LoadStringA(app_instance, 0x270e, (int)text_buffer, 0xff);
+    _f.local_c8 = (int)text_buffer;
+    draw_panel_text(_f.local_c8, 0x12, 0x78, 0, 0xdc);
+    LoadStringA(app_instance, 0x3aa6, (int)text_buffer, 0xff);
+    _f.local_cc = (int)text_buffer;
+    draw_panel_text(_f.local_cc, 0x12, 0x9b, 0, 0xdc);
     FUN_004f3660(0);
 }

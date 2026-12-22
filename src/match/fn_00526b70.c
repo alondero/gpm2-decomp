@@ -6,14 +6,14 @@
 
 extern char DAT_00645fe6;
 extern short DAT_00646048;
-extern char DAT_0069e0f0;
-extern int DAT_006be744;
-extern char DAT_006dd4f8;
-extern int DAT_006e8eec;
+extern char team_names;
+extern int panel_y;
+extern char text_colour;
+extern int panel_x;
 extern char DAT_0071c4f0;
-int FUN_00406de0();
-unsigned char * FUN_004087b0(int param_1);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_panel_text();
+unsigned char * driver_name(int param_1);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_00527180(int param_1);
 int sprintf();
 
@@ -44,20 +44,20 @@ void FUN_00526b70(int param_1, int param_2)
     frame.y = frame.columnbase + 0x24;
     sprintf(frame.text, &DAT_0071c4f0, FUN_00527180(frame.carid));
     if (DAT_00646048 == param_1) {
-        DAT_006dd4f8 = 'd';
-        frame.shade = (int)(char)DAT_006dd4f8;
+        text_colour = 'd';
+        frame.shade = (int)(char)text_colour;
     }
     else {
-        DAT_006dd4f8 = 11;
+        text_colour = 11;
         frame.shade = 0xdc;
     }
-    FUN_00406de0(frame.text, frame.x, frame.y, 0, DAT_006dd4f8);
-    FUN_00406de0(FUN_004087b0((int)cars[frame.carid].driver),
+    draw_panel_text(frame.text, frame.x, frame.y, 0, text_colour);
+    draw_panel_text(driver_name((int)cars[frame.carid].driver),
         frame.x + 0x19, frame.y, 0, frame.shade);
-    FUN_00406de0(&DAT_0069e0f0 +
+    draw_panel_text(&team_names +
         (unsigned int)teams[cars[frame.carid].team].name
-        * 0x14, frame.x + 0x8c, frame.y, 0, (int)DAT_006dd4f8);
+        * 0x14, frame.x + 0x8c, frame.y, 0, (int)text_colour);
     if (param_2 != 0) {
-        FUN_0044d6a0(frame.x + DAT_006e8eec, (DAT_006be744 + sizeof(char) - 1) + frame.y, 200, 0x10);
+        show_area(frame.x + panel_x, (panel_y + sizeof(char) - 1) + frame.y, 200, 0x10);
     }
 }

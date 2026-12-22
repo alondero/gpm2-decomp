@@ -6,9 +6,9 @@
 extern char DAT_00692f74[];
 extern int DAT_0069c994;
 extern char DAT_0069eea0[];
-extern int DAT_006be730;
-extern short DAT_006dc7e0;
-extern int DAT_00717610;
+extern int mouse_x;
+extern short player_team;
+extern int active_control;
 extern int FUN_00409dc0();
 extern int FUN_0044ead0();
 extern int FUN_00450ad0();
@@ -29,7 +29,7 @@ void FUN_00476650(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00717610) {
+    switch (active_control) {
     case 0:
         FUN_00409dc0(0);
         return;
@@ -55,14 +55,14 @@ void FUN_00476650(void)
         FUN_004757b0();
         return;
     case 4:
-        if (teams[DAT_006dc7e0].line_share[DAT_0069c994].overall < 0x64) {
-            (teams[DAT_006dc7e0].line_share[DAT_0069c994].overall)++;
+        if (teams[player_team].line_share[DAT_0069c994].overall < 0x64) {
+            (teams[player_team].line_share[DAT_0069c994].overall)++;
         }
         FUN_00476520(1);
         return;
     case 5:
-        if (teams[DAT_006dc7e0].line_share[DAT_0069c994].overall > 0) {
-            (teams[DAT_006dc7e0].line_share[DAT_0069c994].overall)--;
+        if (teams[player_team].line_share[DAT_0069c994].overall > 0) {
+            (teams[player_team].line_share[DAT_0069c994].overall)--;
         }
         FUN_00476520(1);
         return;
@@ -75,8 +75,8 @@ void FUN_00476650(void)
     case 0x18:
     case 0x1b:
     case 0x1e:
-        if (*(short *)(DAT_0069eea0 + DAT_006dc7e0 * 0xe78 + (DAT_00717610 - 6) / 3 * 2 + DAT_0069c994 * 0x18) < 0x64 && FUN_00476ab0(DAT_006dc7e0, DAT_0069c994) > 0) {
-            (*(short *)(DAT_0069eea0 + DAT_006dc7e0 * 0xe78 + (DAT_00717610 - 6) / 3 * 2 + DAT_0069c994 * 0x18))++;
+        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + DAT_0069c994 * 0x18) < 0x64 && FUN_00476ab0(player_team, DAT_0069c994) > 0) {
+            (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + DAT_0069c994 * 0x18))++;
         }
         return;
     case 7:
@@ -88,8 +88,8 @@ void FUN_00476650(void)
     case 0x19:
     case 0x1c:
     case 0x1f:
-        if (*(short *)(DAT_0069eea0 + DAT_006dc7e0 * 0xe78 + (DAT_00717610 - 7) / 3 * 2 + DAT_0069c994 * 0x18) > 0) {
-            (*(short *)(DAT_0069eea0 + DAT_006dc7e0 * 0xe78 + (DAT_00717610 - 7) / 3 * 2 + DAT_0069c994 * 0x18))--;
+        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 7) / 3 * 2 + DAT_0069c994 * 0x18) > 0) {
+            (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 7) / 3 * 2 + DAT_0069c994 * 0x18))--;
         }
         return;
     case 8:
@@ -101,17 +101,17 @@ void FUN_00476650(void)
     case 0x1a:
     case 0x1d:
     case 0x20:
-        _f.local_18 = DAT_006be730 - (*(int *)(DAT_00692f74 + (DAT_00717610 << 6)) + 0xa);
-        _f.local_10 = FUN_00476ab0(DAT_006dc7e0, DAT_0069c994);
-        _f.local_c = *(short *)(DAT_0069eea0 + DAT_006dc7e0 * 0xe78 + (DAT_00717610 - 8) / 3 * 2 + DAT_0069c994 * 0x18);
-        _f.local_14 = (DAT_00717610 - 8) / 3;
+        _f.local_18 = mouse_x - (*(int *)(DAT_00692f74 + (active_control << 6)) + 0xa);
+        _f.local_10 = FUN_00476ab0(player_team, DAT_0069c994);
+        _f.local_c = *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + DAT_0069c994 * 0x18);
+        _f.local_14 = (active_control - 8) / 3;
         _f.local_8 = 0x82;
         _f.local_4 = _f.local_14 * 0x14 + 0x82;
         _f.local_18 = _f.local_18 > 0 ? _f.local_18 : 0;
         if (_f.local_18 - _f.local_c > _f.local_10) {
             _f.local_18 = ((&_f.local_c)[0] + 0) + _f.local_10;
         }
-        *(short *)(DAT_0069eea0 + DAT_006dc7e0 * 0xe78 + (DAT_00717610 - 8) / 3 * 2 + DAT_0069c994 * 0x18) = _f.local_18;
+        *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + DAT_0069c994 * 0x18) = _f.local_18;
         return;
         break;
     default:

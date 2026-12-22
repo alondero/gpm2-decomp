@@ -3,8 +3,8 @@
 
 #include "car.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern int DAT_00638ba8;
 
 int FUN_00514530(int car)
@@ -15,7 +15,7 @@ int FUN_00514530(int car)
         int score;
     } f;
 
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
+    if (network_mode != 0 && network_player != 0) {
         f.best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1e] - ((unsigned char *)DAT_00638ba8)[car * 0x606 + 0x21];
     } else {
         f.best = *(short *)&((char *)&cars[0])[car * 0x606 + 0x1c];

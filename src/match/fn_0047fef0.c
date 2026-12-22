@@ -3,7 +3,7 @@
 
 extern unsigned int DAT_0067dc3c;
 extern unsigned int DAT_0069c998;
-extern unsigned int DAT_00717610;
+extern unsigned int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_0040b0a0(void);
 int FUN_0044ead0(unsigned int param_1);
@@ -15,7 +15,7 @@ int FUN_0047e8e0(void);
 
 void FUN_0047fef0(void)
 {
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         FUN_00409dc0(0);
         break;
@@ -33,7 +33,7 @@ void FUN_0047fef0(void)
     case 2:
         DAT_0069c998 = DAT_0069c998 + 10;
         if (DAT_0069c998 + 10 >= 0x16) {
-            FUN_0044fe20(DAT_00717610, 0);
+            FUN_0044fe20(active_control, 0);
         }
         FUN_0044fe90(3, 0);
         FUN_0044ead0(0);
@@ -41,7 +41,7 @@ void FUN_0047fef0(void)
     case 3:
         DAT_0069c998 = DAT_0069c998 - 10;
         if ((int)(DAT_0069c998 - 10) < 0) {
-            FUN_0044fe20(DAT_00717610, 0);
+            FUN_0044fe20(active_control, 0);
         }
         FUN_0044fe90(2, 0);
         FUN_0044ead0(0);

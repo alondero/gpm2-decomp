@@ -1,10 +1,10 @@
 // MATCH: exact
 extern signed char DAT_0066d3b6;
-extern signed char DAT_00645fca;
+extern signed char weather_now;
 
 int FUN_00487130()
 {
-    if (DAT_0066d3b6 >= 2 || DAT_00645fca >= 2) {
+    if (DAT_0066d3b6 >= 2 || weather_now >= 2) {
         return 6;
     } else {
         return 9;

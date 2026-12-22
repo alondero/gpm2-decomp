@@ -7,7 +7,7 @@ extern int FUN_00405280();
 extern int FUN_00405410();
 extern int FUN_004054a0();
 
-void FUN_00405530(int param_1, int param_2, int param_3, int param_4, int param_5)
+void draw_line(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
 #pragma pack(push, 1)
     struct {

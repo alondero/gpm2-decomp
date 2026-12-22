@@ -3,14 +3,14 @@
 
 extern char DAT_00692fac;
 extern char DAT_006e575c;
-extern char DAT_006e8ef0;
+extern char ui_mode;
 
 unsigned int FUN_00450060(int param_1)
 {
     if (param_1 == -1) {
         return 1;
     }
-    if (DAT_006e8ef0 == 11) {
+    if (ui_mode == 11) {
         if (((&DAT_00692fac)[param_1 * 0x40] & 1) == 1) {
             return 1;
         }

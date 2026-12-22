@@ -3,8 +3,8 @@
 
 extern unsigned char DAT_0054cb90[];
 extern unsigned char DAT_0054ccb0[];
-extern unsigned char DAT_006dace0[];
-extern int DAT_006f7348;
+extern unsigned char text_buffer[];
+extern int app_instance;
 extern int DAT_0071cba0;
 int strcmp();
 int sprintf();
@@ -26,8 +26,8 @@ void FUN_00536b90(int param_1)
             continue;
         }
         if (*(char *)(DAT_0054ccb0 + f.ii * 70) != 0) {
-            LoadStringA(DAT_006f7348, 0x3e95, (char *)DAT_006dace0, 0xff);
-            f.text = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x3e95, (char *)text_buffer, 0xff);
+            f.text = (int)text_buffer;
             sprintf(f.buf, (int)&DAT_0071cba0, DAT_0054ccb0 + f.ii * 70, f.text, DAT_0054ccb0 + f.ii * 70 + 0x18);
             f.result = SendDlgItemMessageA(param_1, 0x3f4, 0x180, 0, (int)f.buf);
         }

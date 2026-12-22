@@ -7,7 +7,7 @@ extern char DAT_006ac506;
 extern char DAT_006ad176;
 extern char DAT_006b3d56;
 extern int DAT_006b741c;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_006e8b04;
 extern char DAT_006e9328;
 extern char DAT_00715d84;
@@ -27,7 +27,7 @@ extern char DAT_00715db8;
 extern char DAT_00715dbc;
 extern char DAT_00715dc0;
 extern char DAT_00715dc4;
-extern int DAT_0071760c;
+extern int control_count;
 int FUN_0040bd00(void);
 int FUN_0041b640(void);
 int FUN_0041b680(void);
@@ -55,16 +55,16 @@ void FUN_0041b090(void)
     FUN_0041e2a0();
     switch(DAT_006e9328) {
     case 4:
-        DAT_006e8b04 = FUN_00441650((int)DAT_006dc7e0);
+        DAT_006e8b04 = FUN_00441650((int)player_team);
         break;
     case 5:
-        DAT_006e8b04 = FUN_004416b0((int)DAT_006dc7e0);
+        DAT_006e8b04 = FUN_004416b0((int)player_team);
         break;
     case 6:
-        DAT_006e8b04 = FUN_00441710((int)DAT_006dc7e0);
+        DAT_006e8b04 = FUN_00441710((int)player_team);
         break;
     case 7:
-        DAT_006e8b04 = FUN_00441770((int)DAT_006dc7e0);
+        DAT_006e8b04 = FUN_00441770((int)player_team);
         break;
     }
     FUN_0041e790((int)DAT_006e9328, DAT_006e8b04, 1);
@@ -96,7 +96,7 @@ void FUN_0041b090(void)
                 local_a0 * 0x14 + 0x112, 6, local_9c, 0x80);
             break;
         }
-        FUN_00450010(DAT_0071760c - 1);
+        FUN_00450010(control_count - 1);
     }
     FUN_0044e240(0, &DAT_00715d94, 0xb3, 0x10e, 1, 0, 0, 0, 8);
     FUN_0044e240(0, &DAT_00715d98, 0xb3, 0x122, 1, 0, 0, 0, 8);

@@ -4,7 +4,7 @@
 #include "car.h"
 #include "chassis.h"
 
-extern int DAT_0057b2ea;
+extern int network_players;
 extern int DAT_00638ba8;
 extern char DAT_00646057[];
 extern char DAT_00646670[];
@@ -17,7 +17,7 @@ extern char DAT_0066d252;
 extern char DAT_0066e4e0[];
 extern char DAT_0066e540[];
 extern char DAT_0069cf30[];
-extern int FUN_00506c40();
+extern int send_packet();
 extern int FUN_00526e60();
 extern int memcpy();
 
@@ -43,7 +43,7 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
 
     _f.local_334 = param_3 / 3;
     _f.local_328 = param_3 % 3;
-    for (_f.local_4 = 0; ((&DAT_0057b2ea)[0] + 0) > _f.local_4; _f.local_4++) {
+    for (_f.local_4 = 0; ((&network_players)[0] + 0) > _f.local_4; _f.local_4++) {
         _f.local_324 = (char)param_1;
         _f.local_33c = *(unsigned char *)(DAT_00646057 + _f.local_4);
         if (((&param_1)[0] + 0) == _f.local_4) {
@@ -217,11 +217,11 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             _f.local_340 = 2;
         }
         if (_f.local_324 == 0x78) {
-            FUN_00506c40(param_2 + 0x22, 0, param_1, 0, _f.local_330, _f.local_340);
+            send_packet(param_2 + 0x22, 0, param_1, 0, _f.local_330, _f.local_340);
             return;
         }
         else {
-            FUN_00506c40(param_2 + 0x22, 0, _f.local_4, 0, _f.local_330, _f.local_340);
+            send_packet(param_2 + 0x22, 0, _f.local_4, 0, _f.local_330, _f.local_340);
         }
     }
 }

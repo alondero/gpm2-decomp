@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern char DAT_00680380;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_007181f0;
 extern char DAT_00718258;
 extern unsigned char DAT_00718480;
@@ -17,12 +17,12 @@ void FUN_0047c780(void)
     for (local_8 = 0; local_8 < 0x14; local_8 = local_8 + 1) {
         (&DAT_00680380)[local_8] = 1;
         if ((((&DAT_00718480)[local_8] & 4) != 0) &&
-            (teams[DAT_006dc7e0].goods_state[local_8] == 0xff)) {
-            if ((0x10 - teams[DAT_006dc7e0].last_position <=
+            (teams[player_team].goods_state[local_8] == 0xff)) {
+            if ((0x10 - teams[player_team].last_position <=
                 *(unsigned int *)(&DAT_007181f0 + local_8 * 4)) ||
-                ((unsigned int)teams[DAT_006dc7e0].last_position + (unsigned int)(unsigned char)(&DAT_00718258)[local_8] +
-                0xb > teams[DAT_006dc7e0].field_76c) ||
-                (FUN_0047de60((int)DAT_006dc7e0, local_8) == 1)) {
+                ((unsigned int)teams[player_team].last_position + (unsigned int)(unsigned char)(&DAT_00718258)[local_8] +
+                0xb > teams[player_team].field_76c) ||
+                (FUN_0047de60((int)player_team, local_8) == 1)) {
                 (&DAT_00680380)[local_8] = 0;
             }
         }

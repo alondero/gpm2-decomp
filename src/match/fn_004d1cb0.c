@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d1cb0.
 
-extern signed char DAT_00645fca;
+extern signed char weather_now;
 
 int FUN_004d1cb0(int first, int second, int mode)
 {
@@ -26,7 +26,7 @@ int FUN_004d1cb0(int first, int second, int mode)
             ++value;
         }
     }
-    if (DAT_00645fca >= 2)
+    if (weather_now >= 2)
     {
         if (value > 0)
         {

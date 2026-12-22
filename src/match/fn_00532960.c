@@ -4,15 +4,15 @@
 // inner return trampoline while this shape jumps directly to the epilogue.
 // Best 97.3%.
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_0066d40a;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 void FUN_005329d0();
 
 void FUN_00532960(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
-    if (DAT_0057b2ee == 0 || (DAT_0066d40a == 0 && DAT_0066dc37 != 5)) {
+    if (network_mode == 0 || (DAT_0066d40a == 0 && session_type != 5)) {
         return;
     }
     if ((DAT_0066e508 & 8) != 0) {

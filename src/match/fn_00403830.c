@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00403830.
 
 extern char DAT_006dbc60[];
-int FUN_004039a0();
+int draw_text();
 int _ltoa();
 
 void FUN_00403830(int param_1, int param_2, int param_3, int param_4)
@@ -33,6 +33,6 @@ void FUN_00403830(int param_1, int param_2, int param_3, int param_4)
             DAT_006dbc60[ii + pp] = 0x2c;
         }
     }
-    FUN_004039a0(DAT_006dbc60, param_2, param_3, param_4);
+    draw_text(DAT_006dbc60, param_2, param_3, param_4);
     return;
 }

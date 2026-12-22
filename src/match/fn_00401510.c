@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_006dc714;
 int FUN_00401000();
 int FUN_00401490();
@@ -33,7 +33,7 @@ int __stdcall FUN_00401510(int param_1, int param_2, int param_3, int param_4)
             DispatchMessageA(&msg);
             FUN_004015f0();
         } else {
-            if (DAT_0057b2ee != 0) {
+            if (network_mode != 0) {
                 FUN_00538e60();
             }
             if (FUN_004015f0() != 0) {

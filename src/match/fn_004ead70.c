@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x004ead70.
 
 extern int DAT_0069c994;
-extern unsigned char DAT_006adb1e;
+extern unsigned char season_number;
 extern int DAT_007153fc;
-extern int DAT_00717610;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_0044ead0(unsigned int param_1);
 int FUN_0044fe20(int param_1, int param_2);
@@ -15,7 +15,7 @@ int FUN_004e8400(void);
 
 void FUN_004ead70(void)
 {
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         if (DAT_007153fc != 0) {
             FUN_00409dc0(0);
@@ -29,8 +29,8 @@ void FUN_004ead70(void)
         break;
     case 3:
         DAT_0069c994 = DAT_0069c994 + 0x10;
-        if ((int)(DAT_006adb1e - 1) <= DAT_0069c994) {
-            DAT_0069c994 = DAT_006adb1e - 1;
+        if ((int)(season_number - 1) <= DAT_0069c994) {
+            DAT_0069c994 = season_number - 1;
             FUN_0044fe20(3, 0);
         }
         FUN_0044fe90(4, 0);

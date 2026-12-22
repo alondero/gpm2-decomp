@@ -4,14 +4,14 @@
 #include "car.h"
 
 extern int DAT_0069c998;
-extern int DAT_006be744;
+extern int panel_y;
 extern char DAT_006e574c[];
-extern int DAT_006e8eec;
-extern int DAT_00715090;
-extern int FUN_00406de0();
+extern int panel_x;
+extern int panel_control;
+extern int draw_panel_text();
 extern int FUN_00406e20();
-extern int FUN_004087b0();
-extern int FUN_0044d6a0();
+extern int driver_name();
+extern int show_area();
 extern int FUN_0052b4d0();
 
 void FUN_0052b7e0(void)
@@ -26,7 +26,7 @@ void FUN_0052b7e0(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         FUN_00406e20(4);
         FUN_0052b4d0(*(int *)(DAT_006e574c + (DAT_0069c998 << 6)));
@@ -35,7 +35,7 @@ void FUN_0052b7e0(void)
         FUN_00406e20(0);
         return;
     default:
-        if (DAT_00715090 != DAT_0069c998) {
+        if (panel_control != DAT_0069c998) {
             _f.local_4 = DAT_0069c998 - 2;
             if (_f.local_4 >= 0) {
                 if (_f.local_4 >= 0xd) {
@@ -44,16 +44,16 @@ void FUN_0052b7e0(void)
                 else {
                     _f.local_8 = _f.local_4 << 4;
                 }
-                FUN_00406de0(FUN_004087b0(cars[*(int *)(DAT_006e574c + (DAT_0069c998 << 6))].driver), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_8 + 0x24, 0, 0xb);
+                draw_panel_text(driver_name(cars[*(int *)(DAT_006e574c + (DAT_0069c998 << 6))].driver), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_8 + 0x24, 0, 0xb);
                 if (_f.local_4 >= 0xd) {
                     _f.local_c = _f.local_4 - 0xd << 4;
                 }
                 else {
                     _f.local_c = _f.local_4 << 4;
                 }
-                FUN_0044d6a0((_f.local_4 < 0xd ? 0x23 : 0xf0) + DAT_006e8eec - 0xa, (int)((unsigned int)_f.local_c + 0x24) + DAT_006be744, 0x96, 0x10);
+                show_area((_f.local_4 < 0xd ? 0x23 : 0xf0) + panel_x - 0xa, (int)((unsigned int)_f.local_c + 0x24) + panel_y, 0x96, 0x10);
             }
-            DAT_0069c998 = DAT_00715090;
+            DAT_0069c998 = panel_control;
             _f.local_4 = DAT_0069c998 - 2;
             if (_f.local_4 >= 0xd) {
                 _f.local_10 = _f.local_4 - 0xd << 4;
@@ -61,14 +61,14 @@ void FUN_0052b7e0(void)
             else {
                 _f.local_10 = _f.local_4 << 4;
             }
-            FUN_00406de0(FUN_004087b0(cars[*(int *)(DAT_006e574c + (DAT_0069c998 << 6))].driver), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_10 + 0x24, 0, 0x64);
+            draw_panel_text(driver_name(cars[*(int *)(DAT_006e574c + (DAT_0069c998 << 6))].driver), (_f.local_4 < 0xd ? 0x23 : 0xf0) - 0xa, _f.local_10 + 0x24, 0, 0x64);
             if (_f.local_4 >= 0xd) {
                 _f.local_14 = _f.local_4 - 0xd << 4;
             }
             else {
                 _f.local_14 = _f.local_4 << 4;
             }
-            FUN_0044d6a0((_f.local_4 < 0xd ? 0x23 : 0xf0) + DAT_006e8eec - 0xa, (int)((unsigned int)_f.local_14 + 0x24) + DAT_006be744, 0x96, 0x10);
+            show_area((_f.local_4 < 0xd ? 0x23 : 0xf0) + panel_x - 0xa, (int)((unsigned int)_f.local_14 + 0x24) + panel_y, 0x96, 0x10);
         }
         return;
     }

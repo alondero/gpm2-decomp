@@ -5,8 +5,8 @@ extern char DAT_005487c0[];
 extern int DAT_00548778;
 extern int DAT_005487d0;
 extern char DAT_005487d4;
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_players;
+extern int network_mode;
 extern int DAT_0071eaa4;
 int FUN_00537f50();
 void FUN_00538980();
@@ -16,9 +16,9 @@ int FUN_005386a0()
     int pp;
 
     DAT_005487d4 = 0;
-    DAT_0057b2ea = 0;
+    network_players = 0;
     DAT_0071eaa4 = 0;
-    DAT_0057b2ea = 0;
+    network_players = 0;
     DAT_005487d0 = 0;
     DAT_00548778 = (int)DAT_005487c0;
     pp = FUN_00537f50(DAT_005487c0);
@@ -26,6 +26,6 @@ int FUN_005386a0()
         return 0;
     }
     FUN_00538980(0);
-    DAT_0057b2ee = 2;
+    network_mode = 2;
     return 1;
 }

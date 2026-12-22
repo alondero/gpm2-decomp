@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern short DAT_00645d00;
+extern short focus_car;
 
 int FUN_004a1f20(int param_1, int param_2)
 {
@@ -14,11 +14,11 @@ int FUN_004a1f20(int param_1, int param_2)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = DAT_00645d00;
+    _f.local_4 = focus_car;
     _f.local_8 = 0;
     _f.local_8 = param_2 * 3 + param_1;
     if (cars[_f.local_8].state == 0x8e || cars[_f.local_8].status >= 8) {
-        return DAT_00645d00;
+        return focus_car;
     }
     else {
         return _f.local_8;

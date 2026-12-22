@@ -10,9 +10,9 @@ extern char DAT_004cfe70[];
 extern unsigned char DAT_005ca094;
 extern char DAT_005ca180[];
 extern char DAT_005ca188[];
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern short player_team;
+extern int app_instance;
 extern int FUN_00405b30();
 extern int FUN_00405c90();
 extern int FUN_00406770();
@@ -20,7 +20,7 @@ extern int FUN_00441650();
 extern int FUN_004416b0();
 extern int FUN_00441710();
 extern int FUN_00441770();
-extern int FUN_004417d0();
+extern int find_driver();
 extern int FUN_004c3df0();
 extern int FUN_004cf3d0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -36,30 +36,30 @@ void FUN_004cf8e0(void)
 
     switch (*(unsigned char *)(DAT_005ca180 + DAT_005ca094 * 0x2c)) {
     case 0xd:
-        if (designers[FUN_00441650(DAT_006dc7e0)].contract_left == 1 && teams[DAT_006dc7e0].contracts[0].person != 0x20) {
+        if (designers[FUN_00441650(player_team)].contract_left == 1 && teams[player_team].contracts[0].person != 0x20) {
             FUN_004cf3d0();
         }
         return;
     case 0xe:
-        if (engineers[FUN_004416b0(DAT_006dc7e0)].contract_left == 1 && teams[DAT_006dc7e0].contracts[1].person != 0x20) {
+        if (engineers[FUN_004416b0(player_team)].contract_left == 1 && teams[player_team].contracts[1].person != 0x20) {
             FUN_004cf3d0();
         }
         return;
     case 0xf:
-        if (mechanics[FUN_00441710(DAT_006dc7e0)].contract_left == 1 && teams[DAT_006dc7e0].contracts[2].person != 0x20) {
+        if (mechanics[FUN_00441710(player_team)].contract_left == 1 && teams[player_team].contracts[2].person != 0x20) {
             FUN_004cf3d0();
         }
         return;
     case 0x10:
-        if (commercial_managers[FUN_00441770(DAT_006dc7e0)].contract_left == 1 && teams[DAT_006dc7e0].contracts[3].person != 0x20) {
+        if (commercial_managers[FUN_00441770(player_team)].contract_left == 1 && teams[player_team].contracts[3].person != 0x20) {
             FUN_004cf3d0();
         }
         return;
     case 0x11:
         _f.local_4 = *(int *)(DAT_005ca188 + DAT_005ca094 * 0x2c);
-        if (drivers[FUN_004417d0(DAT_006dc7e0, _f.local_4) - 1].contract_races_left == 0) {
-            LoadStringA(DAT_006f7348, 0x1b6c, (int)DAT_006dace0, 0xff);
-            _f.local_8 = (int)DAT_006dace0;
+        if (drivers[find_driver(player_team, _f.local_4) - 1].contract_races_left == 0) {
+            LoadStringA(app_instance, 0x1b6c, (int)text_buffer, 0xff);
+            _f.local_8 = (int)text_buffer;
             FUN_00405b30(_f.local_8, 0x1e0, 0x100, 0, (int)DAT_004cfb80, (int)DAT_004cfe70);
             FUN_00405c90(0x10);
             FUN_00406770(0);

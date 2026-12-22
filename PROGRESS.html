@@ -52,10 +52,9 @@ This page is the narrative milestone plan. Update it at the end of every working
 </div>
 
 <div class="latest">
-<h2>Latest update - 100%: every game function is exact C (2026-12-22)</h2>
-<p><strong>Decompiled to C: 2,277/2,277 functions, 1,262,717/1,262,717 game-code bytes</strong>, up from 80.68%. Linked together with the original linker, they reproduce the game's whole code section byte for byte.</p>
-<p>The last 69 functions came from teaching the decompiler more compiler patterns and from a new line solver (<code>tools/match_spell.py</code>), which tests thousands of spellings of only the lines that are wrong. The byte total is 67 lower than before because the linker's import jumps had been counted as part of the last function.</p>
-<p>The C is exact but not yet readable: it uses addresses for names and byte offsets for structures. Next is a choice between naming and structures for the port, and rebuilding the data, import and runtime parts of the executable.</p>
+<h2>Latest update - the exact C is becoming readable (2026-12-22)</h2>
+<p><strong>All 2,277 functions are still exact</strong>, and the code now says much more of what it means. Teams, cars, drivers, chassis, staff and screen controls have proper structures, and the most used variables and functions have names: a byte offset such as <code>*(int *)(DAT_0069f4ec + DAT_006dc7e0 * 0xe78)</code> is now <code>teams[player_team].cash</code>.</p>
+<p>About 9,300 table uses read this way, checked byte for byte. Next: engines, tracks and window records, then more names, starting with whatever the most files share.</p>
 </div>
 
 <div class="position">
@@ -133,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code: plain C in every file, structures for six kinds of record (<code>src/match/*.h</code>), about 70 names (<code>names.tsv</code>), and the byte-checked rewriting tool <code>tools/match_read.py</code>. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>The last 69 functions: line solver (<code>tools/match_spell.py</code>) and new decompiler patterns; total 2,277/2,277 and 1,262,717 bytes (100%). Relink of <code>.text</code> exact from C alone</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Decompiler for the original compiler's unoptimised output (<code>tools/match_decomp.py</code>): 276 more exact functions; total 2,208/2,277 and 1,018,756 bytes (80.68%). Verification gate split into parallel parts</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-21</td><td>Four exact conversions: <code>FUN_0050bfa0</code> (485 B), <code>FUN_00476150</code> (572 B), <code>FUN_005146b0</code> (907 B network rows), <code>FUN_00470430</code> (827 B UI type-3 text and border draw); total 1,932/2,277 and 705,373 bytes (55.86%)</td></tr>

@@ -12,7 +12,7 @@ extern int DAT_0061b23c;
 extern int DAT_0061b250;
 extern int DAT_0061b258;
 extern int DAT_0061b25c;
-extern int DAT_006e932c;
+extern int main_window;
 extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern unsigned char DAT_007194a0;
@@ -58,7 +58,7 @@ void FUN_004b3a50(void)
             FUN_004b38b0();
         }
         if (DAT_0061b25c == DAT_005caf60) {
-            FUN_004b3770(0, DAT_006e932c, &DAT_007191f8);
+            FUN_004b3770(0, main_window, &DAT_007191f8);
         }
     }
 }

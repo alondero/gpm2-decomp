@@ -14,19 +14,19 @@ extern unsigned char DAT_00645dda;
 extern short DAT_0066dc40;
 extern short DAT_0066dc42;
 extern short DAT_0069cebc;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern int DAT_006f7344;
-extern int DAT_006f7348;
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern int graphics_buffer;
+extern int app_instance;
 extern int DAT_00713cf0;
-extern int DAT_00717610;
+extern int active_control;
 extern unsigned int DAT_0071be7c;
-unsigned char * FUN_004087b0(int param_1);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+unsigned char * driver_name(int param_1);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_0040d810(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
 int FUN_00411bf0(unsigned char *param_1);
 int FUN_00412760(void);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044eb90(int param_1, unsigned int param_2);
 int FUN_0044fce0(void);
 char * FUN_00520450(char *param_1);
@@ -74,9 +74,9 @@ counter_reset_done:
             if ((&DAT_0066dc42)[f.index * 7] != -1) {
                 f.participant = (int)(&DAT_0066dc40)[f.index * 7];
                 f.record = (int)(&DAT_0066dc42)[f.index * 7];
-                f.name = FUN_00520450(FUN_004087b0(f.participant));
-                FUN_004091c0(f.index, 0x32, f.y - 3, 0x21, 0x21, DAT_00713cf0);
-                FUN_004091c0(teams[f.record].livery, 0x136, f.y, 0x80, 0x1e, DAT_006f7344);
+                f.name = FUN_00520450(driver_name(f.participant));
+                draw_picture(f.index, 0x32, f.y - 3, 0x21, 0x21, DAT_00713cf0);
+                draw_picture(teams[f.record].livery, 0x136, f.y, 0x80, 0x1e, graphics_buffer);
                 f.y = f.y + 3;
                 if (teams[f.record].control == 1) {
                     FUN_0040d810(f.name, 0x82, f.y, 0xe0, 0, 0);
@@ -84,7 +84,7 @@ counter_reset_done:
                 else {
                     FUN_0040d810(f.name, 0x82, f.y, 0xdc, 0, 0);
                 }
-                FUN_0040d810(&DAT_0069e0f0 + (unsigned int)teams[f.record].name * 0x14, 0x1cc, f.y,
+                FUN_0040d810(&team_names + (unsigned int)teams[f.record].name * 0x14, 0x1cc, f.y,
                     0xe0, 0, 0);
                 f.y = f.y + 0x20;
                 f.index = f.index + 1;
@@ -98,7 +98,7 @@ counter_reset_done:
             DAT_005b0ae0 = 0;
         }
     }
-    if ((FUN_0044fce0() == 1) && (DAT_00717610 == 1)) {
+    if ((FUN_0044fce0() == 1) && (active_control == 1)) {
         FUN_0044eb90(1, 0x40);
     }
     else {
@@ -106,15 +106,15 @@ counter_reset_done:
     }
     strcpy(f.text, &DAT_005b0af0);
     FUN_00411bf0(f.text);
-    LoadStringA(DAT_006f7348, 0x7d2, &DAT_006dace0, 0xff);
-    f.footer1 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
+    f.footer1 = (int)&text_buffer;
     f.width = FUN_0040d810(f.footer1, 0x15, 0x1b, 10, 0, 0);
     FUN_0040d810(f.text, f.width, 0x1b, 10, 0, 0);
-    LoadStringA(DAT_006f7348, 0x7d2, &DAT_006dace0, 0xff);
-    f.footer2 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x7d2, &text_buffer, 0xff);
+    f.footer2 = (int)&text_buffer;
     f.width = FUN_0040d810(f.footer2, 0x13, 0x19, 0xdc, 0, 0);
     FUN_0040d810(f.text, f.width, 0x19, 0xe0, 0, 0);
-    FUN_0044d6a0(0, 0, 0x280, 0x1e0);
+    show_area(0, 0, 0x280, 0x1e0);
 function_done:
     ;
 }

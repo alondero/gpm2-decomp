@@ -7,8 +7,8 @@ extern int DAT_005425c8;
 extern char DAT_005487a0[];
 extern char DAT_0054e6c0[];
 extern int DAT_0057b2c0;
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int app_instance;
 extern char DAT_0071eb08[];
 extern int FUN_00503930();
 extern int FUN_00538170();
@@ -60,8 +60,8 @@ int __stdcall FUN_00538a90(int param_1, int param_2, int param_3, int param_4)
             EnableWindow(GetDlgItem(param_1, 1), 0);
             SetFocus(GetDlgItem(param_1, 2));
         }
-        LoadStringA(DAT_006f7348, 0x3e82, (int)DAT_006dace0, 0xff);
-        _f.local_d8 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x3e82, (int)text_buffer, 0xff);
+        _f.local_d8 = (int)text_buffer;
         SetWindowTextA(param_1, _f.local_d8);
         break;
     case 0x111:

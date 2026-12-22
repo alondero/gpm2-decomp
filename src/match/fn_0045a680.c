@@ -10,15 +10,15 @@ extern char DAT_0069ced4[];
 extern char DAT_0069eb30[];
 extern char DAT_006b2250[];
 extern char DAT_006b9560[];
-extern short DAT_006dc7e0;
-extern int DAT_006f7344;
+extern short player_team;
+extern int graphics_buffer;
 extern char DAT_007153fc;
 extern char DAT_007176c8[];
 extern char DAT_00717974[];
-extern int FUN_00403340();
-extern int FUN_00403460();
+extern int load_file();
+extern int load_file_block();
 extern int FUN_00407de0();
-extern int FUN_004091c0();
+extern int draw_picture();
 extern int FUN_00409670();
 extern int FUN_00411d80();
 extern int FUN_0045b1e0();
@@ -90,7 +90,7 @@ void FUN_0045a680(void)
 
     _f.local_78 = 0;
     _f.local_80 = 0;
-    _f.local_4 = (int)(DAT_0069eb30 + (DAT_0069c99c << 4) + DAT_006dc7e0 * 0xe78 + 0x63c);
+    _f.local_4 = (int)(DAT_0069eb30 + (DAT_0069c99c << 4) + player_team * 0xe78 + 0x63c);
     _f.local_70 = 0;
     _f.local_6f = 0;
     _f.local_6e = 0;
@@ -144,7 +144,7 @@ void FUN_0045a680(void)
         DAT_007153fc = 1;
     }
     sprintf((int)_f.local_38, (int)DAT_00717974, DAT_0069c99c);
-    FUN_00403340((int)_f.local_38, DAT_006f7344, 0xa500);
+    load_file((int)_f.local_38, graphics_buffer, 0xa500);
     for (; _f.local_78 < 0x10; _f.local_78++) {
         if (*(unsigned char *)(_f.local_4) >= 8) {
             _f.local_7c = *(unsigned char *)(_f.local_4) - 8;
@@ -163,20 +163,20 @@ void FUN_0045a680(void)
             }
             _f.local_60 = *(unsigned char *)((char *)&_f.local_58 + _f.local_78) + ((int *)DAT_007176c8)[_f.local_78 >> 2];
             _f.local_5c = *(unsigned char *)((char *)&_f.local_48 + _f.local_78) + (_f.local_78 & 3) * 0x45 + 0xb6;
-            FUN_00409670(_f.local_7c * 2, _f.local_5c, _f.local_60, 0x3c, 0x2c, DAT_006f7344, _f.local_84);
+            FUN_00409670(_f.local_7c * 2, _f.local_5c, _f.local_60, 0x3c, 0x2c, graphics_buffer, _f.local_84);
             FUN_00407de0(_f.local_5c, _f.local_60, _f.local_5c + 0x3c, _f.local_60 + 0x2c, _f.local_74, _f.local_74, 0);
         }
         _f.local_4++;
         if (*(unsigned char *)(_f.local_4) >= 8 && _f.local_80 == 0) {
-            FUN_00403460((int)_f.local_38, DAT_006f7344, 0xa500, 1);
+            load_file_block((int)_f.local_38, graphics_buffer, 0xa500, 1);
             _f.local_80 = 1;
         }
     }
     for (_f.local_78 = 0; _f.local_78 < 0x10; _f.local_78++) {
-        if (*(int *)(DAT_006b2250 + ((DAT_0069c99c << 4) + _f.local_78) * 6) >= 0 && teams[DAT_006dc7e0].part_owned[DAT_0069c99c][_f.local_78] != 0x10 && *(char *)(DAT_0069ced4 + DAT_0069c99c) < _f.local_78) {
+        if (*(int *)(DAT_006b2250 + ((DAT_0069c99c << 4) + _f.local_78) * 6) >= 0 && teams[player_team].part_owned[DAT_0069c99c][_f.local_78] != 0x10 && *(char *)(DAT_0069ced4 + DAT_0069c99c) < _f.local_78) {
             _f.local_5c = *(unsigned char *)((char *)&_f.local_48 + _f.local_78) + (_f.local_78 & 3) * 0x45 + 0xb6;
             _f.local_60 = *(unsigned char *)((char *)&_f.local_58 + _f.local_78) + ((int *)DAT_007176c8)[_f.local_78 >> 2];
-            FUN_004091c0(2, _f.local_5c + 0xf, _f.local_60 + 9, 0x28, 0x24, (int)DAT_006b9560);
+            draw_picture(2, _f.local_5c + 0xf, _f.local_60 + 9, 0x28, 0x24, (int)DAT_006b9560);
         }
     }
     FUN_0045b1e0(0, 0);

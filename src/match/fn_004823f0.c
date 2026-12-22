@@ -5,8 +5,8 @@
 #include <windows.h>
 #include "control.h"
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_mode;
 extern unsigned int DAT_00651108;
 extern unsigned char DAT_00651b80;
 extern unsigned int DAT_0066d1a8;
@@ -14,7 +14,7 @@ extern short DAT_0066d40a;
 extern unsigned short DAT_0066e508;
 extern unsigned char DAT_00692fac[];
 int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044ff50(int param_1);
 int FUN_004f5890(int param_1);
 
@@ -43,7 +43,7 @@ LAB_0048242e:
         FUN_004097f0(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(page_controls[f.index].left,
+            show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
@@ -57,7 +57,7 @@ NEXT0:
         FUN_004097f0(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(page_controls[f.index].left,
+            show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
@@ -71,7 +71,7 @@ NEXT1:
         FUN_004097f0(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(page_controls[f.index].left,
+            show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
@@ -85,7 +85,7 @@ NEXT2:
         FUN_004097f0(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(page_controls[f.index].left,
+            show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
@@ -99,13 +99,13 @@ NEXT3:
         FUN_004097f0(f.sprite, page_controls[f.index].left,
             page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
         if (param_2 != 0) {
-            FUN_0044d6a0(page_controls[f.index].left,
+            show_area(page_controls[f.index].left,
                 page_controls[f.index].top, 0x1e, 0x1c);
         }
     }
 NEXT4:
     f.index = FUN_0044ff50(0x1d);
-    if (!((DAT_0057b2ee == 0) || (DAT_0057b2e6 == 0))) {
+    if (!((network_mode == 0) || (network_player == 0))) {
     }
     else {
         if (f.index != -1) {
@@ -118,7 +118,7 @@ NEXT4:
                     page_controls[f.index].top, 0x1e, 0x1c, &DAT_00651b80);
             }
             if (param_2 != 0) {
-                FUN_0044d6a0(page_controls[f.index].left,
+                show_area(page_controls[f.index].left,
                     page_controls[f.index].top, 0x1e, 0x1c);
             }
         }

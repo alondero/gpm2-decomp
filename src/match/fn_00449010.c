@@ -17,17 +17,17 @@ extern unsigned char DAT_0069c990;
 extern unsigned char DAT_006dfb10;
 extern unsigned int DAT_006e572c;
 extern unsigned char DAT_006e574c;
-extern char DAT_006e8ef0;
-extern unsigned int DAT_0071508c;
-extern int DAT_00715090;
+extern char ui_mode;
+extern unsigned int panel_flags;
+extern int panel_control;
 extern unsigned int DAT_00715094;
 extern unsigned char DAT_00716850;
-extern int DAT_00717610;
+extern int active_control;
 int FUN_00406e20(int param_1);
 int FUN_004074b0(void);
 int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 int FUN_00448da0(void);
-int FUN_0044d6a0(int a1, int a2, int a3, int a4);
+int show_area(int a1, int a2, int a3, int a4);
 
 void FUN_00449010(void)
 {
@@ -43,7 +43,7 @@ void FUN_00449010(void)
     } _f;
 #pragma pack(pop)
 
-    if (DAT_006e8ef0 == '\n') {
+    if (ui_mode == '\n') {
         _f.bVar1 = DAT_00715094 == 1;
     }
     else if (DAT_006973c0 == 1) {
@@ -53,15 +53,15 @@ void FUN_00449010(void)
         _f.bVar1 = 0;
     }
     if (_f.bVar1) {
-        DAT_00715090 = FUN_004074b0();
-        if (DAT_00715090 < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)DAT_0069c990 * 2)) {
-            if (DAT_006e8ef0 == '\n') {
-                DAT_0069c93e = (&DAT_006e574c)[DAT_00715090 * 0x40];
+        panel_control = FUN_004074b0();
+        if (panel_control < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)DAT_0069c990 * 2)) {
+            if (ui_mode == '\n') {
+                DAT_0069c93e = (&DAT_006e574c)[panel_control * 0x40];
             }
             else {
-                DAT_0069c93e = (&DAT_00692f9c)[DAT_00717610 * 0x40];
+                DAT_0069c93e = (&DAT_00692f9c)[active_control * 0x40];
             }
-            if (DAT_006e8ef0 == '\n') {
+            if (ui_mode == '\n') {
                 _f.bVar2 = DAT_00715094 == 5;
             }
             else if (DAT_006973c0 == 5) {
@@ -82,7 +82,7 @@ void FUN_00449010(void)
         }
     }
     else {
-        if (DAT_006e8ef0 == '\n') {
+        if (ui_mode == '\n') {
             _f.bVar3 = DAT_00715094 == 3;
         }
         else if (DAT_006973c0 == 3) {
@@ -95,8 +95,8 @@ void FUN_00449010(void)
             DAT_0069c93e = 0xff;
         }
     }
-    if (DAT_006e8ef0 == '\n') {
-        _f.local_18 = DAT_0071508c & 4;
+    if (ui_mode == '\n') {
+        _f.local_18 = panel_flags & 4;
     }
     else {
         _f.local_18 = DAT_00690a00 & 4;
@@ -104,7 +104,7 @@ void FUN_00449010(void)
     if (_f.local_18 != 0) {
         DAT_0069c8b0 = 1;
     }
-    if (DAT_006e8ef0 == '\n') {
+    if (ui_mode == '\n') {
         _f.bVar4 = DAT_00715094 == 4;
     }
     else if (DAT_006973c0 == 4) {
@@ -117,10 +117,10 @@ void FUN_00449010(void)
         _f.local_8 = 1;
     }
     FUN_00448da0();
-    FUN_0044d6a0(DAT_0069c944, DAT_0069c946, DAT_006e572c - (unsigned int)DAT_0069c944,
+    show_area(DAT_0069c944, DAT_0069c946, DAT_006e572c - (unsigned int)DAT_0069c944,
         (unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)DAT_0069c990 * 2) << 4);
-    if (DAT_006e8ef0 == '\n') {
-        _f.local_20 = DAT_0071508c & 4;
+    if (ui_mode == '\n') {
+        _f.local_20 = panel_flags & 4;
     }
     else {
         _f.local_20 = DAT_00690a00 & 4;
@@ -129,7 +129,7 @@ void FUN_00449010(void)
         FUN_00406e20(0);
         if (DAT_0069c8cd != 0) {
             FUN_004097f0(0x16, DAT_0069c944, DAT_0069c946 - 0x1c, 0x20, 0x20, &DAT_006dfb10);
-            FUN_0044d6a0(DAT_0069c944, DAT_0069c946 - 0x1c, 0x20, 0x20);
+            show_area(DAT_0069c944, DAT_0069c946 - 0x1c, 0x20, 0x20);
         }
         (*DAT_0069c8bc)(DAT_0069c93e, DAT_0069c990);
     }

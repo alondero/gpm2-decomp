@@ -6,7 +6,7 @@ extern char DAT_006b2254[];
 extern char DAT_006b3690[];
 extern char DAT_006b3940[];
 extern char DAT_006b9560[];
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_006e89ef;
 extern unsigned char DAT_00715f8f;
 extern char DAT_00715fc0[];
@@ -17,7 +17,7 @@ extern char DAT_00716308[];
 extern char DAT_0071cd30[];
 extern char DAT_0071cd88[];
 extern char DAT_0071ce00[];
-extern char DAT_0071d168[];
+extern char manager_names[];
 extern char DAT_0071d940[];
 extern char DAT_0071ddf8[];
 extern char DAT_0071dea0[];
@@ -29,7 +29,7 @@ extern char DAT_0071e1a0[];
 extern char DAT_0071e380[];
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-extern int FUN_00403340();
+extern int load_file();
 extern int FUN_00411d80();
 extern int FUN_0042cbc0();
 extern int FUN_0042cbf0();
@@ -37,7 +37,7 @@ extern int FUN_0042cc20();
 extern int FUN_0043a250();
 extern int FUN_0043ae60();
 extern int FUN_0043b340();
-extern int FUN_00477ad0();
+extern int trim_name();
 extern int FUN_00537cf0();
 extern int strcpy();
 extern int strlen();
@@ -193,19 +193,19 @@ void FUN_0042bf70(void)
     *(char *)((local_4_l + 1)) = 0x80;
     *(char *)((local_4_l + 2)) = 0x80;
     *(char *)((local_4_l + 3)) = 0;
-    DAT_006dc7e0 = 0;
-    FUN_00403340((int)DAT_007162f8, (int)DAT_006b9560, 0x10e0);
+    player_team = 0;
+    load_file((int)DAT_007162f8, (int)DAT_006b9560, 0x10e0);
     FUN_0043b340();
     FUN_0043ae60();
     for (local_124_l = 0; local_124_l < 0x32; local_124_l++) {
-        FUN_00477ad0((int)(DAT_006b3940 + local_124_l * 0x14), (int)(DAT_006b3940 + local_124_l * 0x14));
+        trim_name((int)(DAT_006b3940 + local_124_l * 0x14), (int)(DAT_006b3940 + local_124_l * 0x14));
     }
     for (local_124_l = 0; local_124_l < 0x1a; local_124_l++) {
-        FUN_00477ad0(*(int *)(DAT_0071e380 + local_124_l * 4), *(int *)(DAT_0071e380 + local_124_l * 4));
+        trim_name(*(int *)(DAT_0071e380 + local_124_l * 4), *(int *)(DAT_0071e380 + local_124_l * 4));
     }
     for (local_124_l = 0; local_124_l < 0xd; local_124_l++) {
-        FUN_00477ad0(*(int *)(DAT_0071d168 + local_124_l * 4), *(int *)(DAT_0071d168 + local_124_l * 4));
-        FUN_00477ad0((int)(DAT_006b3690 + local_124_l * 0x14), (int)(DAT_006b3690 + local_124_l * 0x14));
+        trim_name(*(int *)(manager_names + local_124_l * 4), *(int *)(manager_names + local_124_l * 4));
+        trim_name((int)(DAT_006b3690 + local_124_l * 0x14), (int)(DAT_006b3690 + local_124_l * 0x14));
     }
     for (local_124_l = 0; local_124_l < 5; local_124_l++) {
         strcpy(*(int *)(DAT_00715fc0 + local_124_l * 4), (int)local_48_b);

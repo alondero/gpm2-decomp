@@ -9,8 +9,8 @@
 extern unsigned int DAT_005caf60;
 extern unsigned int DAT_0061b258;
 extern unsigned short DAT_006b4754;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int app_instance;
 extern char s_end_play_music_sample_00719448[];
 extern char s_play_music_sample__early_exit_00719428[];
 int FUN_004b3690(unsigned int param_1, LPCSTR param_2);
@@ -29,8 +29,8 @@ void FUN_004b3530(int param_1)
             return;
         }
         DAT_0061b258 = 1;
-        LoadStringA(DAT_006f7348, param_1 + 16999, &DAT_006dace0, 0xff);
-        ff = (int)&DAT_006dace0;
+        LoadStringA(app_instance, param_1 + 16999, &text_buffer, 0xff);
+        ff = (int)&text_buffer;
         strcpy(local_18, ff);
         FUN_004b3690(0, local_18);
         DAT_005caf60 = param_1;

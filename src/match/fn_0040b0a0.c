@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040b0a0.
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_00645d02;
-extern short DAT_0069eb24;
+extern short race_index;
 extern char DAT_006b4710;
 extern short DAT_006b4724;
 extern char DAT_006b472c;
@@ -17,7 +17,7 @@ extern char DAT_00715428;
 extern char DAT_0071542c;
 extern char DAT_00715430;
 extern unsigned char DAT_00716fc0;
-extern int DAT_0071760c;
+extern int control_count;
 int FUN_004082b0(int param_1, int param_2, int param_3, int param_4, unsigned char param_5);
 int FUN_0040b2f0();
 int FUN_0040b310(void);
@@ -39,10 +39,10 @@ void FUN_0040b0a0(void)
     local_8 = 0;
     DAT_006dc704 = DAT_006be73c;
     FUN_004082b0(0, 0, 0, 0, 4);
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         FUN_0042bf40();
     }
-    DAT_006b9550 = DAT_0069eb24 & 7;
+    DAT_006b9550 = race_index & 7;
     DAT_006ba6e3 = 0;
     FUN_004b3bb0();
     DAT_006ba645 = 0;
@@ -73,11 +73,11 @@ void FUN_0040b0a0(void)
         FUN_0044e240(0, &DAT_0071542c, (int)DAT_006b4724, (int)DAT_006b4740, 0, 0x2d, 0, 0xfffffffb, 0);
     }
     FUN_0044e240(0, &DAT_00715430, 10, 0x154, 0, 0x20, 0, 0xffffffff, 0);
-    if (DAT_0057b2ee != 0) {
-        FUN_00450010(DAT_0071760c - 1);
+    if (network_mode != 0) {
+        FUN_00450010(control_count - 1);
     }
     if (FUN_004ab610() == 1) {
-        FUN_00450010(DAT_0071760c - 1);
+        FUN_00450010(control_count - 1);
     }
     FUN_004508b0();
     FUN_0044ead0(0);

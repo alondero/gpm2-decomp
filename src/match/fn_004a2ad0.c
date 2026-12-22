@@ -8,17 +8,17 @@
 #include "car.h"
 
 extern char DAT_00638d00;
-extern short DAT_00645d00;
-extern char DAT_006dace0;
-extern int DAT_006f7348;
+extern short focus_car;
+extern char text_buffer;
+extern int app_instance;
 extern char DAT_00715080;
 extern short DAT_00718778;
 extern char s_tracks_track_d_pcx_00718a74[];
-int FUN_004037b0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00411d80(char *param_1, unsigned int param_2);
-int FUN_004126e0(void);
+int save_screen(void);
 int FUN_00412760(void);
 int sprintf();
 
@@ -36,27 +36,27 @@ void FUN_004a2ad0(void)
     sprintf(local_44.buffer, s_tracks_track_d_pcx_00718a74, (int)DAT_00718778);
     if (DAT_00715080 != 18) {
         FUN_00411d80(local_44.buffer, 4);
-        FUN_004126e0();
+        save_screen();
         DAT_00715080 = 18;
     }
     else {
         FUN_00412760();
     }
     for (; local_44.counter < 0x1a; local_44.counter = local_44.counter + 1) {
-        FUN_004091c0((int)cars[local_44.counter].heading,
+        draw_picture((int)cars[local_44.counter].heading,
             (int)cars[local_44.counter].x,
             (int)cars[local_44.counter].y, 8, 8, &DAT_00638d00);
-        FUN_004037b0((int)cars[local_44.counter].x, 0x14, local_44.counter * 0xf + 0x14, 0);
-        FUN_004037b0((int)cars[local_44.counter].y, 0x46, local_44.counter * 0xf + 0x14, 0);
+        draw_number((int)cars[local_44.counter].x, 0x14, local_44.counter * 0xf + 0x14, 0);
+        draw_number((int)cars[local_44.counter].y, 0x46, local_44.counter * 0xf + 0x14, 0);
     }
-    LoadStringA(DAT_006f7348, 0x1c0c, &DAT_006dace0, 0xff);
-    local_44.first = (int)&DAT_006dace0;
-    FUN_004039a0(local_44.first, 0xbe, 0xfe, 0);
-    LoadStringA(DAT_006f7348, 0x1c0d, &DAT_006dace0, 0xff);
-    local_44.second = (int)&DAT_006dace0;
-    FUN_004039a0(local_44.second, 0xbe, 0xd6, 0);
-    LoadStringA(DAT_006f7348, 0x1c0e, &DAT_006dace0, 0xff);
-    local_44.third = (int)&DAT_006dace0;
-    FUN_004039a0(local_44.third, 0x1cc, 0x168, 0);
-    FUN_004037b0((int)DAT_00645d00, 0x1cc, 0x186, 0);
+    LoadStringA(app_instance, 0x1c0c, &text_buffer, 0xff);
+    local_44.first = (int)&text_buffer;
+    draw_text(local_44.first, 0xbe, 0xfe, 0);
+    LoadStringA(app_instance, 0x1c0d, &text_buffer, 0xff);
+    local_44.second = (int)&text_buffer;
+    draw_text(local_44.second, 0xbe, 0xd6, 0);
+    LoadStringA(app_instance, 0x1c0e, &text_buffer, 0xff);
+    local_44.third = (int)&text_buffer;
+    draw_text(local_44.third, 0x1cc, 0x168, 0);
+    draw_number((int)focus_car, 0x1cc, 0x186, 0);
 }

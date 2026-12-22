@@ -6,13 +6,13 @@
 #include "control.h"
 
 extern short DAT_00645d02;
-extern char DAT_006dace0;
-extern char DAT_006dd4f8;
+extern char text_buffer;
+extern char text_colour;
 extern int DAT_006e8ed0;
-extern int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00403d00(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+extern int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_0040bd30(char param_1);
 int FUN_00454370(int param_1);
@@ -56,26 +56,26 @@ void FUN_00457870(void)
     for (f.local_10 = 0; f.local_10 < 8; f.local_10 = f.local_10 + 1) {
         FUN_00454f30(f.local_10 + 0xb);
     }
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x19f0, &DAT_006dace0, 0xff);
-    f.vv = (int)&DAT_006dace0;
-    FUN_004039a0(f.vv, 0xf, 0x60, 0);
-    LoadStringA(DAT_006f7348, 0x19f1, &DAT_006dace0, 0xff);
-    f.ff = (int)&DAT_006dace0;
-    FUN_00403d00(f.ff, 0x5a, f.ybase + 0xf0, 0);
-    LoadStringA(DAT_006f7348, 0x19f2, &DAT_006dace0, 0xff);
-    f.ss = (int)&DAT_006dace0;
-    FUN_00403d00(f.ss, 0x5a, f.ybase + 0x12a, 0);
-    LoadStringA(DAT_006f7348, 0x19f3, &DAT_006dace0, 0xff);
-    f.cc = (int)&DAT_006dace0;
-    FUN_00403d00(f.cc, 0x5a, f.ybase + 0x14a, 0);
-    LoadStringA(DAT_006f7348, 0x19f4, &DAT_006dace0, 0xff);
-    f.cccc = (int)&DAT_006dace0;
-    FUN_004039a0(f.cccc, 0xf, f.ybase + 0x102, 0);
-    LoadStringA(DAT_006f7348, 0x19f5, &DAT_006dace0, 0xff);
-    f.ccccc = (int)&DAT_006dace0;
-    FUN_004039a0(f.ccccc, 0xf, f.ybase + 0x110, 0);
-    FUN_004091c0(0, 0x34, 0x6f, 5, 0x2c, DAT_006e8ed0 + 0xe2e0);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x19f0, &text_buffer, 0xff);
+    f.vv = (int)&text_buffer;
+    draw_text(f.vv, 0xf, 0x60, 0);
+    LoadStringA(app_instance, 0x19f1, &text_buffer, 0xff);
+    f.ff = (int)&text_buffer;
+    draw_centred_text(f.ff, 0x5a, f.ybase + 0xf0, 0);
+    LoadStringA(app_instance, 0x19f2, &text_buffer, 0xff);
+    f.ss = (int)&text_buffer;
+    draw_centred_text(f.ss, 0x5a, f.ybase + 0x12a, 0);
+    LoadStringA(app_instance, 0x19f3, &text_buffer, 0xff);
+    f.cc = (int)&text_buffer;
+    draw_centred_text(f.cc, 0x5a, f.ybase + 0x14a, 0);
+    LoadStringA(app_instance, 0x19f4, &text_buffer, 0xff);
+    f.cccc = (int)&text_buffer;
+    draw_text(f.cccc, 0xf, f.ybase + 0x102, 0);
+    LoadStringA(app_instance, 0x19f5, &text_buffer, 0xff);
+    f.ccccc = (int)&text_buffer;
+    draw_text(f.ccccc, 0xf, f.ybase + 0x110, 0);
+    draw_picture(0, 0x34, 0x6f, 5, 0x2c, DAT_006e8ed0 + 0xe2e0);
     FUN_00476150(0x32, 0xac, 0x50, 8, 0x50, 100, 4);
     if (DAT_00645d02 != 6) {
         FUN_00454370(0);

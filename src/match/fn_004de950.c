@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004de950.
 
-extern unsigned char DAT_0069cf0c;
+extern unsigned char races_in_season;
 extern unsigned short DAT_0069cf0e;
 extern unsigned int DAT_006dc704;
 extern unsigned int DAT_006e8ed0;
@@ -41,7 +41,7 @@ void FUN_004de950(void)
     DAT_006dc704 = DAT_006e8ed0;
     FUN_0044e0e0(FUN_004deaa0, FUN_004ded40, FUN_0040bd00);
     FUN_0044e240(0, &DAT_0071a8c8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-    for (local_4c = 0; local_4c < (int)(unsigned int)DAT_0069cf0c; local_4c = local_4c + 1) {
+    for (local_4c = 0; local_4c < (int)(unsigned int)races_in_season; local_4c = local_4c + 1) {
         FUN_0044e240((int)(short)(&DAT_0069cf0e)[local_4c], &DAT_0071a8cc, 0x2a, local_4c * 0x14 + 0x6c, 1,
             local_48[local_4c], 0, 0x55, 0x8000);
     }

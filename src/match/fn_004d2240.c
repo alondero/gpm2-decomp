@@ -8,10 +8,10 @@ extern unsigned int DAT_006803ac;
 extern unsigned char DAT_00690a10;
 extern unsigned char DAT_00690a42;
 extern unsigned int DAT_0069c994;
-extern unsigned int DAT_006be730;
-extern unsigned int DAT_006be734;
-extern unsigned char DAT_006e8ef0;
-extern unsigned int DAT_0071760c;
+extern unsigned int mouse_x;
+extern unsigned int mouse_y;
+extern unsigned char ui_mode;
+extern unsigned int control_count;
 extern unsigned char DAT_00719f48;
 extern unsigned char DAT_00719f4c;
 extern unsigned char DAT_00719f50;
@@ -85,7 +85,7 @@ void FUN_004d2240(void)
         FUN_0044e7c0(0, 0x32, 0x104, 100, 0x14, 0x400d);
         FUN_0044e7c0(0, 0x32, 0x122, 100, 0x14, 0x61);
         FUN_0046f600(0xa0, 0x122, 200, 0x134, 0, 0x14, &DAT_00719f6c, 0);
-        strcpy(&DAT_00690a10 + (DAT_0071760c - 1) * 5 * 10, &DAT_00719f70);
+        strcpy(&DAT_00690a10 + (control_count - 1) * 5 * 10, &DAT_00719f70);
     }
     else {
         switch (DAT_0069c994) {
@@ -113,14 +113,14 @@ void FUN_004d2240(void)
     FUN_0044e9c0(0x65, 0, 0, 0x280, 0x1e0);
     FUN_0044ead0(0);
     if (DAT_0069c994 == 0) {
-        f.saved1 = DAT_006be730;
-        f.saved2 = DAT_006be734;
-        DAT_006be730 = DAT_006803a8;
-        DAT_006be734 = DAT_006803ac;
-        DAT_006e8ef0 = 0xc;
+        f.saved1 = mouse_x;
+        f.saved2 = mouse_y;
+        mouse_x = DAT_006803a8;
+        mouse_y = DAT_006803ac;
+        ui_mode = 0xc;
         FUN_00470100();
         FUN_0046f490(1);
-        DAT_006be730 = f.saved1;
-        DAT_006be734 = f.saved2;
+        mouse_x = f.saved1;
+        mouse_y = f.saved2;
     }
 }

@@ -5,7 +5,7 @@
 #include "team.h"
 
 int FUN_00427580(int param_1, int param_2);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int memcpy();
 int rand();
 
@@ -40,17 +40,17 @@ void FUN_00419450(unsigned char param_1, int param_2, unsigned char param_3)
             frame.value = 0x7fff;
             for (frame.loop = 0; frame.loop < 0xd; frame.loop = frame.loop + 1) {
                 if ((teams[frame.loop].control == 0) &&
-                    (drivers[FUN_004417d0(frame.loop, 0) - 1].season_points <
+                    (drivers[find_driver(frame.loop, 0) - 1].season_points <
                     (unsigned short)frame.value)) {
-                    frame.value = drivers[FUN_004417d0(frame.loop, 0) - 1].season_points;
+                    frame.value = drivers[find_driver(frame.loop, 0) - 1].season_points;
                     frame.bestindex = frame.loop;
                 }
             }
-            frame.temp1 = FUN_004417d0(frame.bestindex, 1);
+            frame.temp1 = find_driver(frame.bestindex, 1);
             drivers[frame.temp1 - 1].seat = 2;
-            frame.temp0 = FUN_004417d0(frame.bestindex, 0);
+            frame.temp0 = find_driver(frame.bestindex, 0);
             drivers[frame.temp0 - 1].seat = 1;
-            frame.value = FUN_004417d0(frame.bestindex, 2) - 1;
+            frame.value = find_driver(frame.bestindex, 2) - 1;
             if (0 <= frame.value) {
                 memcpy(&drivers[frame.value], &drivers[param_2], 0xae);
                 drivers[frame.value].team = (unsigned char)frame.bestindex;

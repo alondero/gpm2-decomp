@@ -4,7 +4,7 @@
 #include "car.h"
 #include "driver.h"
 
-int FUN_004417d0();
+int find_driver();
 void FUN_0050c2f0();
 
 void FUN_0050c190(int param_1)
@@ -12,7 +12,7 @@ void FUN_0050c190(int param_1)
     if (drivers[param_1].seat == 2) {
         param_1 = 0x4e;
     } else {
-        param_1 = FUN_004417d0(drivers[param_1].team, 2);
+        param_1 = find_driver(drivers[param_1].team, 2);
         if (param_1 != 0) {
             cars[param_1].driver = (short)(param_1 - 1);
         } else {

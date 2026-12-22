@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00523440.
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern short DAT_0061b262;
 void FUN_00487760();
 void FUN_004114f0();
@@ -18,7 +18,7 @@ void FUN_0040a770();
 
 int FUN_00523440(unsigned int param_1)
 {
-    if (DAT_0066dc37 > 0 && param_1 < 0xa23f && DAT_0061b262 == 2) {
+    if (session_type > 0 && param_1 < 0xa23f && DAT_0061b262 == 2) {
         FUN_00487760();
     }
     switch (param_1) {

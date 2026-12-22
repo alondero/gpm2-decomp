@@ -11,6 +11,8 @@ struct record_flag_bit {
     unsigned int enabled:1;
 };
 
+typedef int code();
+
 extern int unused_0;
 extern int unused_1;
 extern int unused_2;
@@ -27,7 +29,6 @@ extern int unused_12;
 extern int unused_13;
 extern int unused_14;
 extern int unused_15;
-typedef int code();
 
 extern char DAT_00692f70;
 extern char DAT_00692f74;
@@ -37,9 +38,9 @@ extern unsigned char DAT_00692fac;
 extern int (*DAT_00695f04)();
 extern int (*DAT_00695f08)();
 extern int DAT_00695f14;
-extern int DAT_00715078;
-extern int DAT_0071760c;
-extern int DAT_00717610;
+extern int pressed_key;
+extern int control_count;
+extern int active_control;
 unsigned int FUN_00407560(unsigned int param_1, unsigned int param_2);
 int FUN_0040a750(void);
 int FUN_0044eb90(int param_1, unsigned int param_2);
@@ -53,22 +54,22 @@ void FUN_0044fa80(void)
     int index;
 
     index = 0;
-    if (((DAT_00715078 == 0x20) || (DAT_00715078 == 0xd)) && (DAT_00695f14 != 0)) {
+    if (((pressed_key == 0x20) || (pressed_key == 0xd)) && (DAT_00695f14 != 0)) {
         FUN_00451550();
-        DAT_00717610 = DAT_00695f14;
-        FUN_0044eb90(DAT_00717610, 0x40);
+        active_control = DAT_00695f14;
+        FUN_0044eb90(active_control, 0x40);
         goto function_done;
     dead_enter_scan:
         goto bottom_scan;
     }
     {
-        if (DAT_00715078 == 0x70) {
+        if (pressed_key == 0x70) {
             FUN_0040a750();
         }
-        else if (DAT_00715078 == 9) {
+        else if (pressed_key == 9) {
             candidate = DAT_00695f14 + 1;
-            for (index = 0; index < DAT_0071760c; index = index + 1) {
-                if (candidate >= DAT_0071760c) {
+            for (index = 0; index < control_count; index = index + 1) {
+                if (candidate >= control_count) {
                     candidate = 1;
                 }
                 if (page_controls[candidate].right - page_controls[candidate].left ==
@@ -93,27 +94,27 @@ void FUN_0044fa80(void)
             }
         }
     bottom_scan:
-        if ((DAT_00717610 != 0x270f) && (page_controls[DAT_00717610].type != 10)) goto function_done;
+        if ((active_control != 0x270f) && (page_controls[active_control].type != 10)) goto function_done;
     scan_start:
         {
-            for (index = 0; index < DAT_0071760c; index = index + 1) {
-                if (FUN_00407560(page_controls[index].key, DAT_00715078) == 1) {
+            for (index = 0; index < control_count; index = index + 1) {
+                if (FUN_00407560(page_controls[index].key, pressed_key) == 1) {
                     if (((struct record_flag_bit *)(&page_controls[index].flags))->enabled == 0) {
                         if (page_controls[index].type == 4) {
-                            DAT_00717610 = index;
+                            active_control = index;
                             (*DAT_00695f04)();
-                            DAT_00717610 = 9999;
+                            active_control = 9999;
                             return;
                         }
-                        DAT_00717610 = index;
-                        FUN_0044eb90(DAT_00717610, 0x40);
+                        active_control = index;
+                        FUN_0044eb90(active_control, 0x40);
                         return;
                     }
                 }
             scan_next:
                 ;
             }
-            DAT_00715078 = tolower(DAT_00715078);
+            pressed_key = tolower(pressed_key);
             if (DAT_00695f08 != (code *)0x0) {
                 (*DAT_00695f08)();
             }

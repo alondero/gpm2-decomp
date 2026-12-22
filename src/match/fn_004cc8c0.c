@@ -10,22 +10,22 @@
 #include "driver.h"
 #include "team.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
-extern unsigned char DAT_0069cf0c;
-extern short DAT_0069eb24;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
-unsigned char * FUN_004087b0(int param_1);
+extern int network_player;
+extern int network_players;
+extern int network_mode;
+extern unsigned char races_in_season;
+extern short race_index;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
+unsigned char * driver_name(int param_1);
 int FUN_00427580(int param_1, int param_2);
 unsigned char * FUN_0042aef0(int param_1, int param_2);
 unsigned int FUN_0042af30(unsigned int param_1);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_0044d8a0(unsigned int param_1, LPCSTR param_2, LPCSTR param_3, unsigned int param_4);
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int rand();
 int sprintf();
 
@@ -52,7 +52,7 @@ void FUN_004cc8c0(int param_1, int param_2)
         f.out = f.values;
         if (teams[f.row].control != 2) {
             for (f.session = 0; f.session < 3; f.session = f.session + 1) {
-                if ((FUN_004417d0(f.row, f.session) == 0) &&
+                if ((find_driver(f.row, f.session) == 0) &&
                     ((teams[f.row].control == 0 || (f.session < 2)))) {
                     f.slot = 0;
                     while (((drivers[f.slot].retired != 0 ||
@@ -65,7 +65,7 @@ void FUN_004cc8c0(int param_1, int param_2)
                     else {
                         f.record = &drivers[f.slot];
                     }
-                    f.durability = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)DAT_0069cf0c - (int)DAT_0069eb24);
+                    f.durability = ((rand() * 2) / 0x7fff) * 0x10 + ((unsigned int)races_in_season - (int)race_index);
                     if (teams[f.row].control == 1) {
                         f.durability = 1;
                     }
@@ -85,16 +85,16 @@ void FUN_004cc8c0(int param_1, int param_2)
                     f.record[9] = (unsigned char)f.durability;
                     f.record[8] = f.record[9];
                     if (teams[f.row].control == 1) {
-                        LoadStringA(DAT_006f7348, f.session + 0x134, &DAT_006e8a00, 0xff);
-                        f.name_string = (int)&DAT_006e8a00;
-                        LoadStringA(DAT_006f7348, 0x23a0, &DAT_006dace0, 0xff);
-                        f.format_string = (int)&DAT_006dace0;
-                        sprintf(f.text, f.format_string, f.name_string, FUN_004087b0(f.slot));
-                        if (DAT_0057b2ee != 0) goto message_done;
+                        LoadStringA(app_instance, f.session + 0x134, &title_buffer, 0xff);
+                        f.name_string = (int)&title_buffer;
+                        LoadStringA(app_instance, 0x23a0, &text_buffer, 0xff);
+                        f.format_string = (int)&text_buffer;
+                        sprintf(f.text, f.format_string, f.name_string, driver_name(f.slot));
+                        if (network_mode != 0) goto message_done;
                     message_body:
-                        LoadStringA(DAT_006f7348, 0x2201, &DAT_006dace0, 0xff);
-                        f.caption_string = (int)&DAT_006dace0;
-                        FUN_0044d8a0(DAT_006e932c, f.text, f.caption_string, 0);
+                        LoadStringA(app_instance, 0x2201, &text_buffer, 0xff);
+                        f.caption_string = (int)&text_buffer;
+                        FUN_0044d8a0(main_window, f.text, f.caption_string, 0);
                     message_done:
                         ;
                         *f.out = f.session;
@@ -105,9 +105,9 @@ void FUN_004cc8c0(int param_1, int param_2)
                     }
                 }
             }
-            if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
-                if ((f.row >= 0) && (((DAT_0057b2ea + 0) + 0) > f.row)) {
-                    FUN_00506c40(0x55, 0, f.row, 0, &f.count, 0x1c);
+            if ((network_mode != 0) && (network_player == 0)) {
+                if ((f.row >= 0) && (((network_players + 0) + 0) > f.row)) {
+                    send_packet(0x55, 0, f.row, 0, &f.count, 0x1c);
                 }
             }
         outer_bottom:

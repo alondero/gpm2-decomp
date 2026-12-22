@@ -18,7 +18,7 @@ extern unsigned char DAT_00541ead;
 extern int DAT_0057b294;
 extern unsigned char DAT_0057b2fe;
 extern unsigned char DAT_00661100;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern char s_Duplicate_FAST_packet__replaced_0071bd18[];
 extern char s_Duplicate_SPEECH_packet__replace_0071bd38[];
 extern char s_Duplicate_Stored_Packet_Prevente_0071bd5c[];
@@ -87,7 +87,7 @@ void FUN_005094f0(void)
             if (99 < DAT_0057b294) {
                 DAT_0057b294 = 99;
             }
-            if (DAT_0066dc37 != 0) {
+            if (session_type != 0) {
                 DAT_00661100 = 8;
                 FUN_00482840(0x20, 1);
             }

@@ -12,13 +12,13 @@
 extern unsigned char DAT_005beb92;
 extern unsigned char DAT_005beb96;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00427c40(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int sprintf();
 int strcpy();
 
@@ -52,104 +52,104 @@ void FUN_004d8ab0(int param_1)
     } fr;
 
     fr.row = 0x6e;
-    LoadStringA(DAT_006f7348, 0xa14, &DAT_006dace0, 0xff);
-    fr.slot_a14 = &DAT_006dace0;
-    FUN_004039a0(fr.slot_a14, 0x78, 100, 0);
-    LoadStringA(DAT_006f7348, 0xa15, &DAT_006dace0, 0xff);
-    fr.slot_a15 = &DAT_006dace0;
+    LoadStringA(app_instance, 0xa14, &text_buffer, 0xff);
+    fr.slot_a14 = &text_buffer;
+    draw_text(fr.slot_a14, 0x78, 100, 0);
+    LoadStringA(app_instance, 0xa15, &text_buffer, 0xff);
+    fr.slot_a15 = &text_buffer;
     sprintf(fr.text, fr.slot_a15,
         (&PTR_s_Alonso_Oil_0071e380)
         [*(int *)&((unsigned char (*)[0xb7c])(&DAT_005beb92 + DAT_0069c99c * 0x2a))[param_1][0]]);
-    FUN_004039a0(fr.text, 0x78, 0x57, 0);
+    draw_text(fr.text, 0x78, 0x57, 0);
     fr.row = fr.row + 0x14;
-    LoadStringA(DAT_006f7348, 0x8fd, &DAT_006dace0, 0xff);
-    fr.slot_8fd = &DAT_006dace0;
-    FUN_004039a0(fr.slot_8fd, 0x78, fr.row, 0);
+    LoadStringA(app_instance, 0x8fd, &text_buffer, 0xff);
+    fr.slot_8fd = &text_buffer;
+    draw_text(fr.slot_8fd, 0x78, fr.row, 0);
     fr.flags = *(unsigned int *)&((unsigned char (*)[0xb7c])(&DAT_005beb96 + DAT_0069c99c * 0x2a))[param_1][0];
     if ((fr.flags & 1) != 0) {
         fr.row = fr.row + 0x10;
-        LoadStringA(DAT_006f7348, 0x66, &DAT_006dace0, 0xff);
-        fr.slot_66 = &DAT_006dace0;
-        FUN_004039a0(fr.slot_66, 0x96, fr.row, 0);
+        LoadStringA(app_instance, 0x66, &text_buffer, 0xff);
+        fr.slot_66 = &text_buffer;
+        draw_text(fr.slot_66, 0x96, fr.row, 0);
     }
     if ((fr.flags & 2) != 0) {
         fr.row = fr.row + 0x10;
-        LoadStringA(DAT_006f7348, 0x67, &DAT_006dace0, 0xff);
-        fr.slot_67 = &DAT_006dace0;
-        FUN_004039a0(fr.slot_67, 0x96, fr.row, 0);
+        LoadStringA(app_instance, 0x67, &text_buffer, 0xff);
+        fr.slot_67 = &text_buffer;
+        draw_text(fr.slot_67, 0x96, fr.row, 0);
     }
     if ((fr.flags & 4) != 0) {
         fr.row = fr.row + 0x10;
-        LoadStringA(DAT_006f7348, 0x68, &DAT_006dace0, 0xff);
-        fr.slot_68 = &DAT_006dace0;
-        FUN_004039a0(fr.slot_68, 0x96, fr.row, 0);
+        LoadStringA(app_instance, 0x68, &text_buffer, 0xff);
+        fr.slot_68 = &text_buffer;
+        draw_text(fr.slot_68, 0x96, fr.row, 0);
     }
     if ((fr.flags & 8) != 0) {
         fr.row = fr.row + 0x10;
-        LoadStringA(DAT_006f7348, 0x69, &DAT_006dace0, 0xff);
-        fr.slot_69 = &DAT_006dace0;
-        FUN_004039a0(fr.slot_69, 0x96, fr.row, 0);
+        LoadStringA(app_instance, 0x69, &text_buffer, 0xff);
+        fr.slot_69 = &text_buffer;
+        draw_text(fr.slot_69, 0x96, fr.row, 0);
     }
     if ((fr.flags & 0x10) != 0) {
         fr.row = fr.row + 0x10;
-        LoadStringA(DAT_006f7348, 0x134, &DAT_006dace0, 0xff);
-        fr.slot_134 = &DAT_006dace0;
-        FUN_004039a0(fr.slot_134, 0x96, fr.row, 0);
-        fr.local_c = (unsigned int)drivers[FUN_004417d0(param_1, 0) - 1].contract_races_left;
-        LoadStringA(DAT_006f7348, 0xa16, &DAT_006dace0, 0xff);
-        fr.slot_a16_first = &DAT_006dace0;
+        LoadStringA(app_instance, 0x134, &text_buffer, 0xff);
+        fr.slot_134 = &text_buffer;
+        draw_text(fr.slot_134, 0x96, fr.row, 0);
+        fr.local_c = (unsigned int)drivers[find_driver(param_1, 0) - 1].contract_races_left;
+        LoadStringA(app_instance, 0xa16, &text_buffer, 0xff);
+        fr.slot_a16_first = &text_buffer;
         sprintf(fr.text, fr.slot_a16_first, fr.local_c);
         if (fr.local_c == 1) {
-            LoadStringA(DAT_006f7348, 0x8fc, &DAT_006dace0, 0xff);
-            fr.slot_8fc_first = &DAT_006dace0;
+            LoadStringA(app_instance, 0x8fc, &text_buffer, 0xff);
+            fr.slot_8fc_first = &text_buffer;
             strcpy(fr.text, fr.slot_8fc_first);
         }
-        FUN_004039a0(fr.text, 0x10e, fr.row, 0);
+        draw_text(fr.text, 0x10e, fr.row, 0);
     }
     if ((fr.flags & 0x20) != 0) {
         fr.row = fr.row + 0x10;
-        LoadStringA(DAT_006f7348, 0x135, &DAT_006dace0, 0xff);
-        fr.slot_135 = &DAT_006dace0;
-        FUN_004039a0(fr.slot_135, 0x96, fr.row, 0);
-        fr.local_c = (unsigned int)drivers[FUN_004417d0(param_1, 1) - 1].contract_races_left;
-        LoadStringA(DAT_006f7348, 0xa16, &DAT_006dace0, 0xff);
-        fr.slot_a16_second = &DAT_006dace0;
+        LoadStringA(app_instance, 0x135, &text_buffer, 0xff);
+        fr.slot_135 = &text_buffer;
+        draw_text(fr.slot_135, 0x96, fr.row, 0);
+        fr.local_c = (unsigned int)drivers[find_driver(param_1, 1) - 1].contract_races_left;
+        LoadStringA(app_instance, 0xa16, &text_buffer, 0xff);
+        fr.slot_a16_second = &text_buffer;
         sprintf(fr.text, fr.slot_a16_second, fr.local_c);
         if (fr.local_c == 1) {
-            LoadStringA(DAT_006f7348, 0x8fc, &DAT_006dace0, 0xff);
-            fr.slot_8fc_second = &DAT_006dace0;
+            LoadStringA(app_instance, 0x8fc, &text_buffer, 0xff);
+            fr.slot_8fc_second = &text_buffer;
             strcpy(fr.text, fr.slot_8fc_second);
         }
-        FUN_004039a0(fr.text, 0x10e, fr.row, 0);
+        draw_text(fr.text, 0x10e, fr.row, 0);
     }
     if ((fr.flags & 0x40) != 0) {
         fr.row = fr.row + 0x10;
-        LoadStringA(DAT_006f7348, 0x136, &DAT_006dace0, 0xff);
-        fr.slot_136 = &DAT_006dace0;
-        FUN_004039a0(fr.slot_136, 0x96, fr.row, 0);
-        fr.index = FUN_004417d0(param_1, 2) - 1;
+        LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
+        fr.slot_136 = &text_buffer;
+        draw_text(fr.slot_136, 0x96, fr.row, 0);
+        fr.index = find_driver(param_1, 2) - 1;
         if (fr.index >= 0) {
             fr.local_c = (unsigned int)drivers[fr.index].contract_races_left;
-            LoadStringA(DAT_006f7348, 0xa16, &DAT_006dace0, 0xff);
-            fr.slot_a16_third = &DAT_006dace0;
+            LoadStringA(app_instance, 0xa16, &text_buffer, 0xff);
+            fr.slot_a16_third = &text_buffer;
             sprintf(fr.text, fr.slot_a16_third, fr.local_c);
             if (fr.local_c == 1) {
-                LoadStringA(DAT_006f7348, 0x8fc, &DAT_006dace0, 0xff);
-                fr.slot_8fc_third = &DAT_006dace0;
+                LoadStringA(app_instance, 0x8fc, &text_buffer, 0xff);
+                fr.slot_8fc_third = &text_buffer;
                 strcpy(fr.text, fr.slot_8fc_third);
             }
-            FUN_004039a0(fr.text, 0x10e, fr.row, 0);
+            draw_text(fr.text, 0x10e, fr.row, 0);
         }
     }
     fr.row = fr.row + 0x10;
-    LoadStringA(DAT_006f7348, 0x8fe, &DAT_006dace0, 0xff);
-    fr.slot_8fe = &DAT_006dace0;
-    FUN_004039a0(fr.slot_8fe, 0x78, fr.row, 0);
-    LoadStringA(DAT_006f7348, 0xa18, &DAT_006dace0, 0xff);
-    fr.slot_a18_first = &DAT_006dace0;
+    LoadStringA(app_instance, 0x8fe, &text_buffer, 0xff);
+    fr.slot_8fe = &text_buffer;
+    draw_text(fr.slot_8fe, 0x78, fr.row, 0);
+    LoadStringA(app_instance, 0xa18, &text_buffer, 0xff);
+    fr.slot_a18_first = &text_buffer;
     FUN_00427c40(fr.slot_a18_first, 0x122, fr.row + 0x20, 0xb);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0xa18, &DAT_006dace0, 0xff);
-    fr.slot_a18_second = &DAT_006dace0;
-    FUN_004039a0(fr.slot_a18_second, 0x122, fr.row + 0x32, 0);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0xa18, &text_buffer, 0xff);
+    fr.slot_a18_second = &text_buffer;
+    draw_text(fr.slot_a18_second, 0x122, fr.row + 0x32, 0);
 }

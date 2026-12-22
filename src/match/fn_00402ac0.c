@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00402ac0.
 
 extern char DAT_006e89ef;
-extern char DAT_006e8ef0;
+extern char ui_mode;
 extern unsigned char DAT_00715084;
 void FUN_00407730();
 void FUN_004079d0();
@@ -31,7 +31,7 @@ void FUN_00402ac0(int param_1)
     } else if (param_1 == 0x47) {
         FUN_004b33f0();
     } else if (param_1 == 1) {
-        switch (DAT_006e8ef0) {
+        switch (ui_mode) {
         case 0xb:
         case 100:
             FUN_004079d0(2);

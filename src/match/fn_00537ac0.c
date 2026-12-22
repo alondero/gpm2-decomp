@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00537ac0.
 
-extern int DAT_0057b2e6;
+extern int network_player;
 int __stdcall DdeGetData(int, int *, int, int);
 
 int FUN_00537ac0(int param_1)
@@ -9,7 +9,7 @@ int FUN_00537ac0(int param_1)
     int pp;
 
     return 0;
-    if (DAT_0057b2e6 != 0) {
+    if (network_player != 0) {
         return 0;
     }
     if (param_1 == 0) {

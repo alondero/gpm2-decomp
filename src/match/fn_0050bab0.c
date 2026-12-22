@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050bab0.
 
-extern int DAT_0057b2ee;
-extern unsigned char DAT_0066dc37;
-extern int DAT_00717610;
+extern int network_mode;
+extern unsigned char session_type;
+extern int active_control;
 void FUN_004b3530();
 void FUN_00450010();
 void FUN_00407920();
@@ -15,9 +15,9 @@ void FUN_00523150();
 
 void FUN_0050bab0()
 {
-    if (DAT_00717610 == 0) {
+    if (active_control == 0) {
     } else {
-        if (DAT_0066dc37 == 5) {
+        if (session_type == 5) {
             FUN_004b3530(0x30, 0);
             FUN_00450010(0);
             FUN_00450010(1);
@@ -26,7 +26,7 @@ void FUN_0050bab0()
         } else {
             FUN_0050bca0();
             FUN_00507f90(0x5dc);
-            if (DAT_0057b2ee != 0 && DAT_0057b2ee == 2) {
+            if (network_mode != 0 && network_mode == 2) {
                 FUN_00523150();
             }
         }

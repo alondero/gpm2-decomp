@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0040e870.
 
 extern unsigned short DAT_006b4754;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control;
 extern unsigned int _DAT_00716122;
 extern unsigned int _DAT_00716126;
 extern unsigned int _DAT_0071612a;
@@ -13,7 +13,7 @@ int FUN_005270a0(void);
 
 void FUN_0040e870(void)
 {
-    switch(DAT_00715090) {
+    switch(panel_control) {
     case 0:
         DAT_006b4754 = DAT_006b4754 | 8;
         _DAT_00716122 = 0;

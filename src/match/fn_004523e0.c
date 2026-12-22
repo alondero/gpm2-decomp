@@ -9,7 +9,7 @@ extern unsigned char DAT_0069defe;
 extern unsigned char DAT_0069df04;
 int FUN_0042ae40(int param_1, int param_2);
 unsigned int FUN_0042ae80(int param_1, int param_2);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_00452350(unsigned int param_1);
 
 unsigned int FUN_004523e0(int param_1, unsigned int param_2)
@@ -39,7 +39,7 @@ unsigned int FUN_004523e0(int param_1, unsigned int param_2)
         }
         else {
             for (frame.loop = 0; frame.loop < 3; frame.loop = frame.loop + 1) {
-                frame.temp = FUN_004417d0(param_1, frame.loop) - 1;
+                frame.temp = find_driver(param_1, frame.loop) - 1;
                 if ((frame.temp >= 0) &&
                     ((int)drivers[frame.temp].country ==
                     *(short *)(&DAT_0069defe + param_2 * 0x20))) {
@@ -66,12 +66,12 @@ unsigned int FUN_004523e0(int param_1, unsigned int param_2)
     if ((*(short *)(&DAT_0069df04 + param_2 * 0x20) == 1) &&
         (*(int *)(&DAT_0069def6 + param_2 * 0x20) == 0)) {
         if (((int)teams[param_1].home_circuit == *(short *)(&DAT_0069defe + param_2 * 0x20)) ||
-            ((int)drivers[FUN_004417d0(param_1, 0) - 1].country == *(short *)(&DAT_0069defe + param_2 * 0x20)) ||
-            ((int)drivers[FUN_004417d0(param_1, 1) - 1].country == *(short *)(&DAT_0069defe + param_2 * 0x20))) {
+            ((int)drivers[find_driver(param_1, 0) - 1].country == *(short *)(&DAT_0069defe + param_2 * 0x20)) ||
+            ((int)drivers[find_driver(param_1, 1) - 1].country == *(short *)(&DAT_0069defe + param_2 * 0x20))) {
             goto postguard;
         }
-        if (FUN_004417d0(param_1, 2) != 0) {
-            if ((int)drivers[FUN_004417d0(param_1, 2) - 1].country == (int)teams[param_1].home_circuit) {
+        if (find_driver(param_1, 2) != 0) {
+            if ((int)drivers[find_driver(param_1, 2) - 1].country == (int)teams[param_1].home_circuit) {
                 goto postguard;
             }
         }

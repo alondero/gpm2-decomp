@@ -5,16 +5,13 @@
 #include <windows.h>
 #include "staff.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern unsigned char DAT_0053e018;
 extern unsigned char DAT_0053e030;
-extern unsigned char DAT_0069d25e;
-extern unsigned char DAT_0069d268;
-extern unsigned char DAT_006ac4fc;
-extern unsigned char DAT_006ac506;
-extern unsigned char DAT_006ad16c;
-extern unsigned char DAT_006ad176;
-extern unsigned char DAT_006b3d4c;
-extern unsigned char DAT_006b3d56;
 
 void FUN_0041e790(unsigned int param_1, int param_2, int param_3)
 {

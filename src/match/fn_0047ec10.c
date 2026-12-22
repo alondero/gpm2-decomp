@@ -9,18 +9,18 @@ extern int DAT_0069c994;
 extern char DAT_006b2e32;
 extern char DAT_006b2e40;
 extern int DAT_006b7430;
-extern char DAT_006dace0;
+extern char text_buffer;
 extern int DAT_006dc704;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern char DAT_006e8a00;
-extern int DAT_006f7348;
+extern short player_team;
+extern char text_colour;
+extern char title_buffer;
+extern int app_instance;
 extern char DAT_00717ec8;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
-extern unsigned char *PTR_s_Brazil_0071e800;
+extern unsigned char *country_names;
 extern unsigned char *PTR_s_xxxxxxxxxx_00716050;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_0040bd30(char param_1);
 unsigned int FUN_0047e350(int param_1, unsigned int param_2);
 int FUN_0047f0a0(int param_1);
@@ -56,42 +56,42 @@ void FUN_0047ec10(void)
     FUN_0047f0a0(0);
     FUN_0047f1a0(0);
     f.local_y = 0x87;
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1f41, &DAT_006dace0, 0xff);
-    f.slot0 = &DAT_006dace0;
-    FUN_004039a0(f.slot0, 0x32, f.local_y, 0);
-    LoadStringA(DAT_006f7348, 0x1f42, &DAT_006dace0, 0xff);
-    f.slot1 = &DAT_006dace0;
-    FUN_004039a0(f.slot1, 0x8c, f.local_y, 0);
-    LoadStringA(DAT_006f7348, 0x1f43, &DAT_006dace0, 0xff);
-    f.slot2 = &DAT_006dace0;
-    FUN_004039a0(f.slot2, 0xdc, f.local_y, 0);
-    LoadStringA(DAT_006f7348, 0x1f44, &DAT_006dace0, 0xff);
-    f.slot3 = &DAT_006dace0;
-    FUN_004039a0(f.slot3, 0x13a, f.local_y, 0);
-    LoadStringA(DAT_006f7348, 0x1f45, &DAT_006dace0, 0xff);
-    f.slot4 = &DAT_006dace0;
-    FUN_004039a0(f.slot4, 500, f.local_y, 0);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1f41, &text_buffer, 0xff);
+    f.slot0 = &text_buffer;
+    draw_text(f.slot0, 0x32, f.local_y, 0);
+    LoadStringA(app_instance, 0x1f42, &text_buffer, 0xff);
+    f.slot1 = &text_buffer;
+    draw_text(f.slot1, 0x8c, f.local_y, 0);
+    LoadStringA(app_instance, 0x1f43, &text_buffer, 0xff);
+    f.slot2 = &text_buffer;
+    draw_text(f.slot2, 0xdc, f.local_y, 0);
+    LoadStringA(app_instance, 0x1f44, &text_buffer, 0xff);
+    f.slot3 = &text_buffer;
+    draw_text(f.slot3, 0x13a, f.local_y, 0);
+    LoadStringA(app_instance, 0x1f45, &text_buffer, 0xff);
+    f.slot4 = &text_buffer;
+    draw_text(f.slot4, 500, f.local_y, 0);
     for (; (f.local_20 < 10 && (f.local_1c < 0x1a)); f.local_20 = f.local_20 + 1, f.local_1c = f.local_1c + 1) {
         FUN_0047f320(f.local_20, 0);
         f.local_y = f.local_20 * 0x14 + 0x9b;
-        DAT_006dd4f8 = 0xb;
-        FUN_004039a0((&PTR_s_Alonso_Oil_0071e380)[(&DAT_006b7430)[f.local_1c]], 0x32, f.local_y, 0);
+        text_colour = 0xb;
+        draw_text((&PTR_s_Alonso_Oil_0071e380)[(&DAT_006b7430)[f.local_1c]], 0x32, f.local_y, 0);
         f.local_c = 0x89;
         f.local_row = f.local_20 * 0x14 + 0x9c;
         for (f.local_8 = 0; f.local_8 < 5 - *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a);
             f.local_8 = f.local_8 + 1) {
-            FUN_004091c0(0, f.local_c, f.local_row, 0x10, 0x10, DAT_006dc704 + 0xa500);
+            draw_picture(0, f.local_c, f.local_row, 0x10, 0x10, DAT_006dc704 + 0xa500);
             f.local_c = f.local_c + 0xe;
         }
-        FUN_004039a0((&PTR_s_Brazil_0071e800)
+        draw_text((&country_names)
             [*(short *)(&DAT_006b2e32 + (&DAT_006b7430)[f.local_1c] * 0x1a)], 0xdc, f.local_y, 0);
-        if (FUN_0047e350((int)DAT_006dc7e0, (&DAT_006b7430)[f.local_1c], 0x10) != 0) {
+        if (FUN_0047e350((int)player_team, (&DAT_006b7430)[f.local_1c], 0x10) != 0) {
             if (*(int *)(&DAT_00717ec8 +
                 *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a) * 4) != 0) {
                 f.local_14 = (int)((int)
                     (unsigned int)
-                    ((unsigned int)teams[DAT_006dc7e0].sponsor_interest[(&DAT_006b7430)[f.local_1c]] * 10) /
+                    ((unsigned int)teams[player_team].sponsor_interest[(&DAT_006b7430)[f.local_1c]] * 10) /
                     (int)
                     *(int *)(&DAT_00717ec8 +
                     *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a) * 4));
@@ -105,22 +105,22 @@ void FUN_0047ec10(void)
         else {
             f.local_14 = 0;
         }
-        FUN_004039a0((&PTR_s_xxxxxxxxxx_00716050)[f.local_14], 0x1eb, f.local_20 * 0x14 + 0x9d, 0);
+        draw_text((&PTR_s_xxxxxxxxxx_00716050)[f.local_14], 0x1eb, f.local_20 * 0x14 + 0x9d, 0);
     }
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x26a2, &DAT_006e8a00, 0xff);
-    f.cache_e8a00 = &DAT_006e8a00;
-    LoadStringA(DAT_006f7348, 0x3b3c, &DAT_006dace0, 0xff);
-    f.slot5 = &DAT_006dace0;
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x26a2, &title_buffer, 0xff);
+    f.cache_e8a00 = &title_buffer;
+    LoadStringA(app_instance, 0x3b3c, &text_buffer, 0xff);
+    f.slot5 = &text_buffer;
     FUN_004e4810(f.slot5, f.cache_e8a00, 0x1e, 0x40);
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1f46, &DAT_006dace0, 0xff);
-    f.slot6 = &DAT_006dace0;
-    FUN_004039a0(f.slot6, 0x1e, 0x50, 0);
-    LoadStringA(DAT_006f7348, 0x1f47, &DAT_006dace0, 0xff);
-    f.slot7 = &DAT_006dace0;
-    FUN_004039a0(f.slot7, 0x1e, 0x60, 0);
-    LoadStringA(DAT_006f7348, 0x1f48, &DAT_006dace0, 0xff);
-    f.slot8 = &DAT_006dace0;
-    FUN_004039a0(f.slot8, 0x1e, 0x70, 0);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1f46, &text_buffer, 0xff);
+    f.slot6 = &text_buffer;
+    draw_text(f.slot6, 0x1e, 0x50, 0);
+    LoadStringA(app_instance, 0x1f47, &text_buffer, 0xff);
+    f.slot7 = &text_buffer;
+    draw_text(f.slot7, 0x1e, 0x60, 0);
+    LoadStringA(app_instance, 0x1f48, &text_buffer, 0xff);
+    f.slot8 = &text_buffer;
+    draw_text(f.slot8, 0x1e, 0x70, 0);
 }

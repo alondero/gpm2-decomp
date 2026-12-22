@@ -10,8 +10,8 @@
 
 extern unsigned char DAT_0058abc8;
 extern unsigned char DAT_0058abcc;
-extern unsigned int DAT_006f7380;
-extern unsigned int DAT_00713cf4;
+extern unsigned int memory_dc;
+extern unsigned int palette;
 extern unsigned int DAT_0071b33c;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 int FUN_004f86d0(int param_1);
@@ -58,13 +58,13 @@ void FUN_004f60b0(int param_1, int param_2, int param_3, int param_4, int param_
         if (0x5af < s.local_2c.bottom + s.local_30) {
             s.local_2c.bottom = 0x5af - s.local_30;
         }
-        FUN_00408740(s.local_18, DAT_00713cf4, 0);
+        FUN_00408740(s.local_18, palette, 0);
         if ((param_6 & 2) == 2) {
-            WinGStretchBlt(s.local_18, s.local_2c.left, s.local_2c.top, s.local_2c.right, s.local_2c.bottom, DAT_006f7380
+            WinGStretchBlt(s.local_18, s.local_2c.left, s.local_2c.top, s.local_2c.right, s.local_2c.bottom, memory_dc
                 , param_2, param_3, param_4, param_5);
         }
         else {
-            WinGBitBlt(s.local_18, s.local_2c.left, s.local_2c.top, s.local_2c.right, s.local_2c.bottom, DAT_006f7380,
+            WinGBitBlt(s.local_18, s.local_2c.left, s.local_2c.top, s.local_2c.right, s.local_2c.bottom, memory_dc,
                 param_2, s.local_30 + param_3);
         }
         ReleaseDC(*(HWND *)((int)&DAT_0058abcc + param_1 * 0x555a), s.local_18);

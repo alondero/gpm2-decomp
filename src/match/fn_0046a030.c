@@ -10,9 +10,9 @@ typedef struct { unsigned char b[144]; } _copy_144;
 #pragma pack(pop)
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_00715080;
-extern int DAT_00715090;
+extern int panel_control;
 int FUN_00406e20(int param_1);
 int FUN_00407470();
 int FUN_0044ea90(int a1);
@@ -22,22 +22,22 @@ void FUN_0046a030(void)
 {
     unsigned int local_94 [36];
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         if (DAT_0069c99c == DAT_0069c998) {
             FUN_00406e20(0);
         }
         else {
             FUN_00406e20(4);
-            *(_copy_144 *)(local_94) = *(_copy_144 *)((unsigned int *)(chassis[DAT_006dc7e0][DAT_0069c998].part));
-            *(_copy_144 *)((unsigned int *)(chassis[DAT_006dc7e0][DAT_0069c998].part)) = *(_copy_144 *)((unsigned int *)(chassis[DAT_006dc7e0][DAT_0069c99c].part));
-            *(_copy_144 *)((unsigned int *)(chassis[DAT_006dc7e0][DAT_0069c99c].part)) = *(_copy_144 *)(local_94);
+            *(_copy_144 *)(local_94) = *(_copy_144 *)((unsigned int *)(chassis[player_team][DAT_0069c998].part));
+            *(_copy_144 *)((unsigned int *)(chassis[player_team][DAT_0069c998].part)) = *(_copy_144 *)((unsigned int *)(chassis[player_team][DAT_0069c99c].part));
+            *(_copy_144 *)((unsigned int *)(chassis[player_team][DAT_0069c99c].part)) = *(_copy_144 *)(local_94);
             DAT_00715080 = 0xff;
             FUN_0044ea90(0);
         }
         break;
     default:
-        DAT_0069c998 = DAT_00715090 - 1;
+        DAT_0069c998 = panel_control - 1;
         FUN_00469f20();
         FUN_00407470();
         break;

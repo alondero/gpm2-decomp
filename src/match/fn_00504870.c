@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00504870.
 
-extern int DAT_0057b2e6;
+extern int network_player;
 
 void FUN_00504870()
 {
     int aa;
     char pp;
 
-    aa = DAT_0057b2e6;
+    aa = network_player;
     pp = 3;
 }

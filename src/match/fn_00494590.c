@@ -4,15 +4,15 @@
 #include "car.h"
 
 extern char DAT_00481250[];
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern int DAT_0058abe0;
 extern short DAT_0066d26a;
 extern short DAT_0066d40a;
-extern int FUN_0044d6a0();
+extern int show_area();
 extern int FUN_004940e0();
 extern int FUN_00494860();
-extern int FUN_0049d850();
+extern int restore_area();
 extern int FUN_0051ef20();
 
 void FUN_00494590(int param_1, int param_2)
@@ -38,7 +38,7 @@ void FUN_00494590(int param_1, int param_2)
     if (DAT_0066d40a == 0 || DAT_0058abe0 != (int)DAT_00481250) {
     }
     else {
-        if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
+        if (network_mode != 0 && network_player != 0) {
             FUN_00494860();
         }
         else {
@@ -48,10 +48,10 @@ void FUN_00494590(int param_1, int param_2)
                     _f.local_14 = cars[_f.local_18].y - 4;
                     _f.local_10 = (_f.local_10 < 0x26a ? _f.local_10 : 0x26a) > 0 ? (_f.local_10 < 0x26a ? _f.local_10 : 0x26a) : 0;
                     _f.local_14 = (_f.local_14 < 0x1ba ? _f.local_14 : 0x1ba) > 0 ? (_f.local_14 < 0x1ba ? _f.local_14 : 0x1ba) : 0;
-                    FUN_0049d850(_f.local_10, _f.local_14, 0x16, 0x12);
+                    restore_area(_f.local_10, _f.local_14, 0x16, 0x12);
                 }
                 else {
-                    FUN_0049d850(cars[_f.local_18].x, cars[_f.local_18].y, 8, 8);
+                    restore_area(cars[_f.local_18].x, cars[_f.local_18].y, 8, 8);
                 }
             }
         }
@@ -65,7 +65,7 @@ void FUN_00494590(int param_1, int param_2)
             }
         }
         if (param_2 != 0) {
-            FUN_0044d6a0(_f.local_8, _f.local_c, _f.local_20 - _f.local_8, _f.local_4 - _f.local_c);
+            show_area(_f.local_8, _f.local_c, _f.local_20 - _f.local_8, _f.local_4 - _f.local_c);
         }
     }
 }

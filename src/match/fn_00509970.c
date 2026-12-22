@@ -4,7 +4,7 @@
 extern unsigned char DAT_00542310[];
 extern int DAT_0057b294;
 extern int DAT_0057b2ca;
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_0071b974;
 extern char DAT_0071b988;
 extern char DAT_0071b98c;
@@ -29,7 +29,7 @@ void FUN_00509970(void)
     if (DAT_0071b990 > 0 && (DAT_0057b294 == 0 || DAT_0071b974 != 0)) {
     } else {
     }
-    if (DAT_0057b2ee == 0x63 || DAT_0057b2ee == 1) {
+    if (network_mode == 0x63 || network_mode == 1) {
         ff = 1;
     } else {
         ff = 0;

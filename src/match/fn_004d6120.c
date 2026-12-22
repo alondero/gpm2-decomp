@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_006dc7e0;
+extern short player_team;
 int FUN_004ce500(void);
 
 void FUN_004d6120(int param_1)
@@ -13,7 +13,7 @@ void FUN_004d6120(int param_1)
         FUN_004ce500();
         break;
     case 1:
-        teams[(int)(short)DAT_006dc7e0].cash = 0;
+        teams[(int)(short)player_team].cash = 0;
         break;
     }
 }

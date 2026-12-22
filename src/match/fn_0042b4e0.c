@@ -18,7 +18,7 @@ extern unsigned int _DAT_0071612a;
 extern unsigned int _DAT_0071612e;
 extern char s_main3_pcx_007162d0[];
 extern char s_scr_cfg_scg_007162dc[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00411cd0(void);
 int FUN_0042bf40(void);
 int FUN_00445380(int param_1);
@@ -66,5 +66,5 @@ void FUN_0042b4e0(void)
         (&DAT_006b4748)[local_30] = *(unsigned char *)(local_2c + local_30);
     }
     DAT_006b4757 = 1;
-    FUN_00403340(s_scr_cfg_scg_007162dc, &DAT_006b4700, 0x76);
+    load_file(s_scr_cfg_scg_007162dc, &DAT_006b4700, 0x76);
 }

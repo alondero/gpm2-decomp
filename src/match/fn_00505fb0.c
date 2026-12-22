@@ -3,10 +3,10 @@
 
 #include "team.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ea;
-extern char DAT_0069e0f0[];
-extern int DAT_006e932c;
+extern int network_player;
+extern int network_players;
+extern char team_names[];
+extern int main_window;
 extern int DAT_0071b950;
 extern int DAT_0071b954;
 extern int DAT_0071b958;
@@ -56,9 +56,9 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
     _f.local_c = 0x3f6;
     switch (param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_006e932c);
+        FUN_00503930(param_1, main_window);
         for (_f.local_30 = 0; _f.local_30 < 4; _f.local_30++) {
-            if (((&DAT_0057b2ea)[0] + 0) <= _f.local_30 || ((&DAT_0057b2e6)[0] + 0) == _f.local_30) {
+            if (((&network_players)[0] + 0) <= _f.local_30 || ((&network_player)[0] + 0) == _f.local_30) {
                 CheckDlgButton(param_1, _f.local_30 + 0x405, 2);
             }
             else {
@@ -69,8 +69,8 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
                     CheckDlgButton(param_1, _f.local_30 + 0x405, 0);
                 }
             }
-            if (((&DAT_0057b2ea)[0] + 0) > _f.local_30) {
-                SetWindowTextA(GetDlgItem(param_1, _f.local_30 + 0x405), (int)(DAT_0069e0f0 + teams[_f.local_30].name * 0x14));
+            if (((&network_players)[0] + 0) > _f.local_30) {
+                SetWindowTextA(GetDlgItem(param_1, _f.local_30 + 0x405), (int)(team_names + teams[_f.local_30].name * 0x14));
             }
         }
         if (DAT_0071b958 != 0) {
@@ -111,17 +111,17 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
         case 0x406:
         case 0x407:
         case 0x408:
-            if (((&DAT_0057b2e6)[0] + 0) == param_3 - 0x405) {
+            if (((&network_player)[0] + 0) == param_3 - 0x405) {
                 return 0;
             }
-            if (((&DAT_0057b2ea)[0] + 0u) <= param_3 - 0x405) {
+            if (((&network_players)[0] + 0u) <= param_3 - 0x405) {
                 return 0;
             }
             CheckDlgButton(param_1, param_3, IsDlgButtonChecked(param_1, param_3) == 0 ? 1 : 0);
             break;
         case 1:
             _f.local_8 = 0;
-            for (_f.local_30 = 0; ((&DAT_0057b2ea)[0] + 0) > _f.local_30; _f.local_30++) {
+            for (_f.local_30 = 0; ((&network_players)[0] + 0) > _f.local_30; _f.local_30++) {
                 if (IsDlgButtonChecked(param_1, _f.local_30 + 0x405) != 0) {
                     _f.local_8 = (unsigned char)_f.local_8 | 1 << _f.local_30;
                 }

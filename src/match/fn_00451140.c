@@ -4,8 +4,8 @@
 #include "control.h"
 
 extern int DAT_006f7350;
-extern int DAT_0071760c;
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+extern int control_count;
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 
 void FUN_00451140(void)
 {
@@ -17,9 +17,9 @@ scan:
     local_8 = local_8 + 1;
     if (page_controls[local_8].value < 100) goto scan;
     local_c = 0;
-    for (; ((local_c < 10 && (local_8 < DAT_0071760c))); local_c = local_c + 1) {
+    for (; ((local_c < 10 && (local_8 < control_count))); local_c = local_c + 1) {
         if (page_controls[local_8].value < 100) break;
-        FUN_004091c0(page_controls[local_8].field_20,
+        draw_picture(page_controls[local_8].field_20,
             page_controls[local_8].left,
             page_controls[local_8].top, 0x14, 0x14, DAT_006f7350);
         local_8 = local_8 + 1;

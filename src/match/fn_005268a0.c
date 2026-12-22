@@ -12,9 +12,9 @@ extern char DAT_00645fe6;
 extern short DAT_00646046;
 extern short DAT_00646048;
 extern short DAT_0066d26a;
-extern char DAT_006dace0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern int main_window;
+extern int app_instance;
 int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_00405c90(unsigned char param_1);
 int FUN_00406630(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
@@ -56,8 +56,8 @@ void FUN_005268a0(void)
     }
     DAT_00646046 = (unsigned short)f.local_8;
     FUN_005232f0();
-    LoadStringA(DAT_006f7348, 0x2687, &DAT_006dace0, 0xff);
-    f.string_ptr = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x2687, &text_buffer, 0xff);
+    f.string_ptr = (int)&text_buffer;
     FUN_00405b30(f.string_ptr, 0x1e2, 0x170, 0, (void *)FUN_00526b00, (void *)FUN_00526d10);
     FUN_00405c90(2);
     for (f.local_f8 = 0; f.local_f8 < (int)(f.local_8 + 0); f.local_f8 = f.local_f8 + 1) {
@@ -70,5 +70,5 @@ void FUN_005268a0(void)
         FUN_00406630(f.local_f8, (((f.local_f8 < 0xd) - 1 & 0xcd) + 0x23) - (0xa + sizeof(char) - 1), f.local_100 + 0x24, 200, 0x10);
     }
     FUN_00406770(0);
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
 }

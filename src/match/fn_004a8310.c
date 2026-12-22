@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern unsigned short DAT_00645fe4;
 extern unsigned char DAT_0069cbb0;
 extern unsigned char DAT_006b1ca0;
@@ -16,7 +16,7 @@ void FUN_004a8310(void)
     int local_8;
 
     local_c = 0;
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         local_8 = 0x200;
     }
     else {
@@ -25,7 +25,7 @@ void FUN_004a8310(void)
     for (local_c = 0; local_c < 0x1a; local_c = local_c + 1) {
         cars[local_c].field_074 = local_8;
     }
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         DAT_00645fe4 = 0;
     }
     FUN_00522c70(&DAT_0069cbb0);

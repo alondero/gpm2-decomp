@@ -5,8 +5,8 @@
 #include <windows.h>
 #include "team.h"
 
+extern int unused_0;
 extern unsigned char DAT_0069ced4;
-extern unsigned char DAT_0069f16c;
 extern unsigned char DAT_006b2254;
 
 int FUN_0046e810(int param_1, unsigned int param_2)

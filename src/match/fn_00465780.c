@@ -8,10 +8,10 @@
 
 extern short DAT_00645d02;
 extern int DAT_006be738;
-extern char DAT_006dace0;
+extern char text_buffer;
 extern int DAT_006dc704;
 extern int DAT_006e8ed0;
-extern int DAT_006f7348;
+extern int app_instance;
 extern char DAT_00717b10;
 extern char DAT_00717b14;
 extern char DAT_00717b18;
@@ -21,7 +21,7 @@ extern char DAT_00717b24;
 extern char DAT_00717b28;
 extern char DAT_00717b2c;
 extern char s_testbutt_edy_00717b00[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00407550(void);
 int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
@@ -58,7 +58,7 @@ void FUN_00465780(int param_1)
     }
     if (DAT_00645d02 == 7) {
         DAT_006dc704 = DAT_006e8ed0;
-        FUN_00403340(s_testbutt_edy_00717b00, DAT_006dc704, 0xce40);
+        load_file(s_testbutt_edy_00717b00, DAT_006dc704, 0xce40);
         FUN_0044e240(param_1, &DAT_00717b10, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
         FUN_0044e240(param_1, &DAT_00717b14, 500, 0x199, 2, 0x73, 0, 0x13, 0);
         FUN_0044e240(param_1, &DAT_00717b18, 0x1ae, 0x199, 2, (param_1 == 4 ? 2 : 0) + 0x4025, 0, 3, 0);
@@ -72,8 +72,8 @@ void FUN_00465780(int param_1)
         else {
             memcpy((void *)(DAT_006dc704 + 0x14a0), (void *)(DAT_006be738 + 0x7bc0), 0x14a0);
         }
-        LoadStringA(DAT_006f7348, 0x1c93, &DAT_006dace0, 0xff);
-        iVar1 = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x1c93, &text_buffer, 0xff);
+        iVar1 = (int)&text_buffer;
         FUN_0044e240(0, iVar1, 0x1d2, 0x43, 2, 100, 1, 0, 0);
     }
     else {

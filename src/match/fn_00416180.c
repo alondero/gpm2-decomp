@@ -6,18 +6,18 @@
 #include "control.h"
 #include "team.h"
 
-extern unsigned char DAT_0069e0f0;
+extern unsigned char team_names;
 extern unsigned char DAT_006b7575;
 extern unsigned char DAT_006b7588;
-extern unsigned int DAT_006be744;
-extern unsigned char DAT_006dace0;
-extern char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-extern unsigned int DAT_00715088;
-int FUN_00406de0();
-unsigned char * FUN_004087b0(int param_1);
+extern unsigned int panel_y;
+extern unsigned char text_buffer;
+extern char text_colour;
+extern unsigned int app_instance;
+extern unsigned int panel_control_count;
+int draw_panel_text();
+unsigned char * driver_name(int param_1);
 unsigned int FUN_0042af30(unsigned int param_1);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
 
 void FUN_00416180(void)
@@ -40,56 +40,56 @@ void FUN_00416180(void)
     f.coords[0] = 0xb4;
     f.coords[1] = 0x140;
     f.coords[2] = 0x1cc;
-    FUN_0044ad40(4, DAT_00715088 - 1, 1);
-    LoadStringA(DAT_006f7348, 0x2203, &DAT_006dace0, 0xff);
-    f.string1 = &DAT_006dace0;
-    FUN_00406de0(f.string1, 0x14, 0x24, 0, 0xdc);
-    LoadStringA(DAT_006f7348, 0x134, &DAT_006dace0, 0xff);
-    f.string2 = &DAT_006dace0;
-    FUN_00406de0(f.string2, 0xb4, 0x24, 0, 0xdc);
-    LoadStringA(DAT_006f7348, 0x135, &DAT_006dace0, 0xff);
-    f.string3 = &DAT_006dace0;
-    FUN_00406de0(f.string3, 0x140, 0x24, 0, 0xdc);
-    LoadStringA(DAT_006f7348, 0x136, &DAT_006dace0, 0xff);
-    f.string4 = &DAT_006dace0;
-    FUN_00406de0(f.string4, 0x1cc, 0x24, 0, 0xdc);
+    FUN_0044ad40(4, panel_control_count - 1, 1);
+    LoadStringA(app_instance, 0x2203, &text_buffer, 0xff);
+    f.string1 = &text_buffer;
+    draw_panel_text(f.string1, 0x14, 0x24, 0, 0xdc);
+    LoadStringA(app_instance, 0x134, &text_buffer, 0xff);
+    f.string2 = &text_buffer;
+    draw_panel_text(f.string2, 0xb4, 0x24, 0, 0xdc);
+    LoadStringA(app_instance, 0x135, &text_buffer, 0xff);
+    f.string3 = &text_buffer;
+    draw_panel_text(f.string3, 0x140, 0x24, 0, 0xdc);
+    LoadStringA(app_instance, 0x136, &text_buffer, 0xff);
+    f.string4 = &text_buffer;
+    draw_panel_text(f.string4, 0x1cc, 0x24, 0, 0xdc);
     goto outer_test;
 outer_increment:
     f.outer++;
 outer_test:
-    if (((int)DAT_00715088 - 4 + 0) > f.outer) {
+    if (((int)panel_control_count - 4 + 0) > f.outer) {
         f.team = panel_controls[f.outer + 4].value;
         if (DAT_006b7588 == f.team) {
-            DAT_006dd4f8 = 'd';
+            text_colour = 'd';
         }
         else {
-            DAT_006dd4f8 = -0x24;
+            text_colour = -0x24;
         }
-        FUN_00406de0(&DAT_0069e0f0 + (unsigned int)teams[f.team].name * 0x14, 0x14,
-            panel_controls[f.outer + 4].top - DAT_006be744, 0, (int)DAT_006dd4f8);
+        draw_panel_text(&team_names + (unsigned int)teams[f.team].name * 0x14, 0x14,
+            panel_controls[f.outer + 4].top - panel_y, 0, (int)text_colour);
         for (f.inner = 0; f.inner < 3; f.inner++) {
             if ((DAT_006b7575 == f.inner) && (DAT_006b7588 == f.team)) {
-                DAT_006dd4f8 = -0x24;
+                text_colour = -0x24;
             }
             else {
-                DAT_006dd4f8 = 11;
+                text_colour = 11;
             }
-            f.index = FUN_004417d0(f.team, f.inner) - 1;
+            f.index = find_driver(f.team, f.inner) - 1;
             if (0 <= f.index) {
                 if (FUN_0042af30(f.index) != 0) {
-                    DAT_006dd4f8 = -0x20;
+                    text_colour = -0x20;
                 }
             }
             if (0 <= f.index) {
-                FUN_00406de0(FUN_004087b0(f.index), f.coords[f.inner],
-                    panel_controls[f.outer + 4].top - DAT_006be744, 0,
-                    (int)DAT_006dd4f8);
+                draw_panel_text(driver_name(f.index), f.coords[f.inner],
+                    panel_controls[f.outer + 4].top - panel_y, 0,
+                    (int)text_colour);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x125c, &DAT_006dace0, 0xff);
-                f.string5 = &DAT_006dace0;
-                FUN_00406de0(f.string5, f.coords[f.inner],
-                    panel_controls[f.outer + 4].top - DAT_006be744, 0, (int)DAT_006dd4f8);
+                LoadStringA(app_instance, 0x125c, &text_buffer, 0xff);
+                f.string5 = &text_buffer;
+                draw_panel_text(f.string5, f.coords[f.inner],
+                    panel_controls[f.outer + 4].top - panel_y, 0, (int)text_colour);
             }
         }
         goto outer_increment;

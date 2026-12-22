@@ -5,10 +5,10 @@ extern char DAT_004e0b10[];
 extern char DAT_004e0f80[];
 extern char DAT_005c80fa;
 extern unsigned short DAT_006b4754;
-extern int DAT_006be744;
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern int DAT_006f7348;
+extern int panel_y;
+extern char text_buffer[];
+extern short player_team;
+extern int app_instance;
 extern char DAT_00716122[];
 extern int FUN_00405b30();
 extern int FUN_00405c90();
@@ -48,7 +48,7 @@ void FUN_004e06a0(int param_1)
         if ((DAT_006b4754 & 8) == 0) {
             return;
         }
-        if ((*(int *)(DAT_00716122 + DAT_006dc7e0 * 4) & 1 << param_1 - 0x14) != 0) {
+        if ((*(int *)(DAT_00716122 + player_team * 4) & 1 << param_1 - 0x14) != 0) {
             return;
         }
     case 0x25:
@@ -58,20 +58,20 @@ void FUN_004e06a0(int param_1)
     }
     switch (param_1) {
     case 0x24:
-        LoadStringA(DAT_006f7348, 0x22b6, (int)DAT_006dace0, 0xff);
-        _f.local_70 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x22b6, (int)text_buffer, 0xff);
+        _f.local_70 = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_70);
         break;
     case 0x1b:
-        LoadStringA(DAT_006f7348, 0x2358, (int)DAT_006dace0, 0xff);
-        _f.local_74 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x2358, (int)text_buffer, 0xff);
+        _f.local_74 = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_74);
         break;
     case 0x1a:
     case 0x23:
     case 0x27:
-        LoadStringA(DAT_006f7348, 0x22b7, (int)DAT_006dace0, 0xff);
-        _f.local_78 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x22b7, (int)text_buffer, 0xff);
+        _f.local_78 = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_78);
         break;
     case 0x25:
@@ -79,38 +79,38 @@ void FUN_004e06a0(int param_1)
         _f.local_6c -= 0x20;
     case 0x15:
     case 0x22:
-        LoadStringA(DAT_006f7348, 0x22b8, (int)DAT_006dace0, 0xff);
-        _f.local_7c = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x22b8, (int)text_buffer, 0xff);
+        _f.local_7c = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_7c);
         break;
     case 0x1c:
     case 0x20:
-        LoadStringA(DAT_006f7348, 0x7d4, (int)DAT_006dace0, 0xff);
-        _f.local_80 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x7d4, (int)text_buffer, 0xff);
+        _f.local_80 = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_80);
         break;
     case 0x1d:
     case 0x28:
     case 0x29:
-        LoadStringA(DAT_006f7348, 0x22b9, (int)DAT_006dace0, 0xff);
-        _f.local_84 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x22b9, (int)text_buffer, 0xff);
+        _f.local_84 = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_84);
         break;
     case 0x17:
     case 0x18:
     case 0x21:
-        LoadStringA(DAT_006f7348, 0x7d5, (int)DAT_006dace0, 0xff);
-        _f.local_88 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x7d5, (int)text_buffer, 0xff);
+        _f.local_88 = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_88);
         break;
     case 0x14:
-        LoadStringA(DAT_006f7348, 0x7d6, (int)DAT_006dace0, 0xff);
-        _f.local_8c = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x7d6, (int)text_buffer, 0xff);
+        _f.local_8c = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_8c);
         break;
     default:
-        LoadStringA(DAT_006f7348, 0x7d7, (int)DAT_006dace0, 0xff);
-        _f.local_90 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x7d7, (int)text_buffer, 0xff);
+        _f.local_90 = (int)text_buffer;
         strcpy((int)_f.local_60, _f.local_90);
         break;
     }
@@ -136,10 +136,10 @@ void FUN_004e06a0(int param_1)
         _f.local_68 = 0x2b;
         break;
     }
-    LoadStringA(DAT_006f7348, 0x3b01, (int)DAT_006dace0, 0xff);
-    _f.local_94 = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x3b01, (int)text_buffer, 0xff);
+    _f.local_94 = (int)text_buffer;
     FUN_00405b30(_f.local_94, _f.local_4, _f.local_6c, 0, (int)DAT_004e0b10, (int)DAT_004e0f80);
-    DAT_006be744 = 0x3c;
+    panel_y = 0x3c;
     DAT_005c80fa = (char)param_1;
     FUN_00405c90(1);
     FUN_00406770(0);

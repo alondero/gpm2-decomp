@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00523390.
 
-extern int DAT_006e932c;
+extern int main_window;
 __declspec(dllimport) int __stdcall GetSystemMenu(int, int);
 __declspec(dllimport) int __stdcall GetSubMenu(int, int);
 __declspec(dllimport) int __stdcall EnableMenuItem(int, int, int);
@@ -13,7 +13,7 @@ void FUN_00523390()
         int menu;
     } s;
 
-    s.menu = GetSystemMenu(DAT_006e932c, 0);
+    s.menu = GetSystemMenu(main_window, 0);
     if (GetSubMenu(s.menu, 8) != 0) {
         s.submenu = GetSubMenu(s.menu, 7);
         EnableMenuItem(s.submenu, 0x9c4b, 0);

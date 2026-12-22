@@ -6,8 +6,8 @@
 #include "chassis.h"
 #include "team.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern unsigned char DAT_0064604e;
 extern char DAT_006514e0;
 extern char DAT_006514e2;
@@ -38,24 +38,24 @@ extern unsigned char DAT_00651611;
 extern unsigned short DAT_0066d264;
 extern unsigned short DAT_0066e508;
 extern int DAT_0069c994;
-extern short DAT_0069eb24;
+extern short race_index;
 extern short DAT_006ac454;
 extern char DAT_006b2e32;
 extern char DAT_006b2e34;
 extern int DAT_006be738;
 extern int DAT_006dc704;
-extern short DAT_006dc7e0;
-extern int DAT_006e932c;
-extern short DAT_00716120;
+extern short player_team;
+extern int main_window;
+extern short current_year;
 extern char DAT_007168d8;
-extern int DAT_0071760c;
+extern int control_count;
 extern char DAT_00718b28;
 extern char DAT_00718b2c;
 extern char DAT_00718b30;
 extern char DAT_00718b34;
 int FUN_00407550();
 int FUN_0041de80(unsigned int param_1, int param_2);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_0044e0e0(int a1, int a2, int a3);
 int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int FUN_0044e980(int param_1, int param_2, int param_3, int param_4, int param_5);
@@ -101,23 +101,23 @@ void FUN_004a5360(void)
     pp[0xf] = 0x69;
     pp[0x10] = 0x39;
     pp[0x11] = 0x6f;
-    if ((DAT_0057b2ee == 2) && (DAT_0057b2e6 != 0)) {
-        SetTimer(DAT_006e932c, 0x1e, 4000, (TIMERPROC)0x0);
+    if ((network_mode == 2) && (network_player != 0)) {
+        SetTimer(main_window, 0x1e, 4000, (TIMERPROC)0x0);
     }
     DAT_0069c994 = 0;
-    if (DAT_0057b2ee != 0) {
-        DAT_0069c994 = (int)DAT_006dc7e0;
+    if (network_mode != 0) {
+        DAT_0069c994 = (int)player_team;
     }
     else {
         FUN_004a7780();
     }
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) {
+    if ((network_mode != 0) && (network_player != 0)) {
         FUN_00509e50(0x7f02);
         FUN_00480000(8);
         DAT_006dc704 = DAT_006be738;
         FUN_00509e50(0x7f00);
     }
-    if ((DAT_0069eb24 == 0) && (DAT_00716120 == 0x7cc)) {
+    if ((race_index == 0) && (current_year == 0x7cc)) {
         FUN_004a51a0();
     }
     for (; tt < 0xd; tt = tt + 1) {
@@ -146,7 +146,7 @@ void FUN_004a5360(void)
             }
         }
         dd = *(short *)(&DAT_006514e6 + tt * 0xe);
-        if (FUN_004417d0(tt, 2) != 0) {
+        if (find_driver(tt, 2) != 0) {
             *(unsigned short *)(&DAT_006515c2 + tt * 0x62) = 3;
         }
         else {
@@ -182,9 +182,9 @@ void FUN_004a5360(void)
         teams[tt].transport_cost = 0;
     }
     DAT_0069c994 = -1;
-    if (DAT_0057b2ee != 0) {
-        if (teams[DAT_006dc7e0].absent == 0) {
-            DAT_0069c994 = (int)DAT_006dc7e0;
+    if (network_mode != 0) {
+        if (teams[player_team].absent == 0) {
+            DAT_0069c994 = (int)player_team;
         }
         else {
             FUN_00530970();
@@ -235,8 +235,8 @@ void FUN_004a5360(void)
         }
         FUN_0044e240(0, &DAT_00718b30, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
         FUN_0044e240(0, &DAT_00718b34, 500, 0x199, 2, 0x401b, 1, 9, 0);
-        if (DAT_0057b2ee != 0) {
-            FUN_00450010(DAT_0071760c - 1);
+        if (network_mode != 0) {
+            FUN_00450010(control_count - 1);
         }
         FUN_0044ead0(0);
     }

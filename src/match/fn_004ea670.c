@@ -4,7 +4,7 @@
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_007153fc;
-extern unsigned int DAT_00717610;
+extern unsigned int active_control;
 extern unsigned char DAT_0071b0e4;
 extern unsigned char DAT_0071b0e8;
 int FUN_00409dc0(char param_1);
@@ -17,7 +17,7 @@ int FUN_004e8400(void);
 
 void FUN_004ea670(void)
 {
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         if (DAT_007153fc != 0) {
             FUN_00409dc0(0);

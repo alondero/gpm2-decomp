@@ -3,11 +3,11 @@
 
 #include "car.h"
 
-extern int DAT_0057b2e6;
+extern int network_player;
 extern char DAT_00638818[];
 extern char DAT_0063881a[];
 extern char DAT_0063881c[];
-extern int FUN_00506c40();
+extern int send_packet();
 
 void FUN_005329d0(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
@@ -71,18 +71,18 @@ void FUN_005329d0(int param_1, int param_2, int param_3, int param_4, int param_
         break;
     case 0xc:
     case 0xe:
-        _f.local_18 = DAT_0057b2e6;
+        _f.local_18 = network_player;
         break;
     }
     if (param_3 >= 0xc8) {
-        FUN_00506c40(_f.local_4, 0, 0xfe, 0, (int)&_f.local_24, _f.local_28);
+        send_packet(_f.local_4, 0, 0xfe, 0, (int)&_f.local_24, _f.local_28);
     }
-    if (param_3 >= 0x64 && DAT_0057b2e6 == 0) {
-        FUN_00506c40(_f.local_4, 0, 0xfd, 0, (int)&_f.local_24, _f.local_28);
+    if (param_3 >= 0x64 && network_player == 0) {
+        send_packet(_f.local_4, 0, 0xfd, 0, (int)&_f.local_24, _f.local_28);
     }
     else {
         if (param_3 < 0x64) {
-            FUN_00506c40(_f.local_4, 0, 0xfc, 0, (int)&_f.local_24, _f.local_28);
+            send_packet(_f.local_4, 0, 0xfc, 0, (int)&_f.local_24, _f.local_28);
         }
     }
 }

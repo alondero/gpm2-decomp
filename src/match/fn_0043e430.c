@@ -4,7 +4,7 @@
 extern char DAT_006b37d0[];
 extern char DAT_006dd500[];
 extern int DAT_00713cf0;
-extern int DAT_00715090;
+extern int panel_control;
 extern char DAT_007170d0[];
 extern int FUN_00406830();
 extern int FUN_00406e20();
@@ -30,7 +30,7 @@ void FUN_0043e430(void)
     _f.local_18 = 0x32;
     _f.local_10 = 0;
     _f.local_4 = DAT_00713cf0;
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case -1:
         FUN_0046f700(2, 0x16);
         return;
@@ -44,12 +44,12 @@ void FUN_0043e430(void)
         FUN_0043cf50();
         return;
     default:
-        _f.local_c = DAT_00715090 - 2;
-        _f.local_8 = atoi((int)(DAT_006dd500 + DAT_00715090 * 0x32));
+        _f.local_c = panel_control - 2;
+        _f.local_8 = atoi((int)(DAT_006dd500 + panel_control * 0x32));
         _f.local_8 = _f.local_8 < 0x55 ? _f.local_8 : 0x55;
         *(short *)(DAT_006b37d0 + _f.local_c * 2) = _f.local_8;
-        sprintf((int)(DAT_006dd500 + DAT_00715090 * 0x32), (int)DAT_007170d0, *(short *)(DAT_006b37d0 + _f.local_c * 2));
-        FUN_00406830(DAT_00715090, 0);
+        sprintf((int)(DAT_006dd500 + panel_control * 0x32), (int)DAT_007170d0, *(short *)(DAT_006b37d0 + _f.local_c * 2));
+        FUN_00406830(panel_control, 0);
         FUN_00407470();
         return;
     }

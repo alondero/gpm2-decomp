@@ -1,8 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00423b40.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "staff.h"
 #include "team.h"
 

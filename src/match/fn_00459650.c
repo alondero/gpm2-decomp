@@ -8,10 +8,10 @@ extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern unsigned short DAT_0069cefc;
 extern unsigned char DAT_006b9560;
-extern int DAT_006f7344;
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+extern int graphics_buffer;
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 
 void FUN_00459650(unsigned int param_1, int param_2)
 {
@@ -35,25 +35,25 @@ void FUN_00459650(unsigned int param_1, int param_2)
     local_4c[6] = 0x136;
     local_4c[7] = 0x136;
     local_4c[8] = 0x136;
-    FUN_0049d850(local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x28);
+    restore_area(local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x28);
     if (teams[DAT_0069c994].line_progress[param_1] != 0) {
         if ((teams[DAT_0069c994].line_progress[param_1] != 0) &&
             ((1 << param_1 &
             (unsigned int)chassis[DAT_0069c994][DAT_0069c998].driver_aids) != 0)) {
-            FUN_004091c0(1, local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(1, local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x24, &DAT_006b9560);
         }
         else {
-            FUN_004091c0(0, local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x24, &DAT_006b9560);
+            draw_picture(0, local_4c[param_1 + 9] - 0x29, local_4c[param_1] + 2, 0x28, 0x24, &DAT_006b9560);
         }
     }
     if (DAT_0069cefc & 1 << param_1) {
-        FUN_004091c0(3, local_4c[param_1 + 9] + 0x41, local_4c[param_1] + 2, 0x28, 0x2c, DAT_006f7344 + 15000
+        draw_picture(3, local_4c[param_1 + 9] + 0x41, local_4c[param_1] + 2, 0x28, 0x2c, graphics_buffer + 15000
             );
     }
     else {
-        FUN_0049d850(local_4c[param_1 + 9] + 0x41, local_4c[param_1] + 2, 0x26, 0x28);
+        restore_area(local_4c[param_1 + 9] + 0x41, local_4c[param_1] + 2, 0x26, 0x28);
     }
     if (param_2 != 0) {
-        FUN_0044d6a0(local_4c[param_1 + 9] - 0x28, local_4c[param_1] + 2, 0xbe, 0x46);
+        show_area(local_4c[param_1 + 9] - 0x28, local_4c[param_1] + 2, 0xbe, 0x46);
     }
 }

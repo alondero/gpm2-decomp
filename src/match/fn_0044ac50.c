@@ -8,7 +8,7 @@ extern char DAT_00692f9c[];
 extern int DAT_006dfb08;
 extern int DAT_006f7378;
 extern int FUN_004097f0();
-extern int FUN_0044d6a0();
+extern int show_area();
 
 void FUN_0044ac50(int param_1, int param_2)
 {
@@ -40,6 +40,6 @@ void FUN_0044ac50(int param_1, int param_2)
         FUN_004097f0(DAT_006dfb08, _f.local_8, _f.local_c, 0x3c, 0x2c, DAT_006f7378);
     }
     if ((param_2 & 2) != 0) {
-        FUN_0044d6a0(_f.local_8, _f.local_c, 0x3c, 0x2c);
+        show_area(_f.local_8, _f.local_c, 0x3c, 0x2c);
     }
 }

@@ -9,12 +9,12 @@ extern char DAT_00692f9c[];
 extern int DAT_0069c994;
 extern char DAT_006b3d28;
 extern char DAT_006b7430[];
-extern int DAT_006be730;
-extern short DAT_006dc7e0;
+extern int mouse_x;
+extern short player_team;
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_control;
+extern int active_control;
 extern int FUN_00409dc0();
 extern int FUN_0040b0a0();
 extern int FUN_00450ad0();
@@ -40,7 +40,7 @@ void FUN_0047f4a0(void)
     int local_4_l;
 
     DAT_0067dc3c = 1;
-    switch (DAT_00717610) {
+    switch (active_control) {
     case 0:
         FUN_00409dc0(0);
         return;
@@ -70,8 +70,8 @@ void FUN_0047f4a0(void)
     case 8:
     case 9:
         DAT_006b3d28 = 1;
-        local_8 = (int)(&teams[DAT_006dc7e0].field_1ef);
-        if (DAT_00717610 == 8) {
+        local_8 = (int)(&teams[player_team].field_1ef);
+        if (active_control == 8) {
             if (*(unsigned char *)(local_8) < 0x64) {
                 (*(char *)(local_8))++;
             }
@@ -84,23 +84,23 @@ void FUN_0047f4a0(void)
         FUN_0047f0a0(1);
         return;
     default:
-        if (DAT_006e8ef0 == 0xa) {
-            local_20_b = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            local_20_b = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            local_20_b = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            local_20_b = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         if (local_20_b >= 0x64) {
             FUN_00450ad0();
         }
         else {
             DAT_006b3d28 = 1;
-            local_4_l = (DAT_006be730 - *(int *)(DAT_00692f74 + (DAT_00717610 << 6))) - 0x19;
-            local_14_b = (DAT_00717610 - 0xa) / 3;
+            local_4_l = (mouse_x - *(int *)(DAT_00692f74 + (active_control << 6))) - 0x19;
+            local_14_b = (active_control - 0xa) / 3;
             local_18_b = *(int *)(DAT_006b7430 + (DAT_0069c994 + local_14_b) * 4);
-            local_8 = (int)(teams[DAT_006dc7e0].field_100[local_18_b]);
+            local_8 = (int)(teams[player_team].field_100[local_18_b]);
             local_c_g = *(char *)(local_8);
-            switch (DAT_00717610 % 3) {
+            switch (active_control % 3) {
             case 1:
                 if (*(unsigned char *)(local_8) < 0x64) {
                     local_1c_a = *(unsigned char *)(local_8) + 1;
@@ -121,7 +121,7 @@ void FUN_0047f4a0(void)
                 local_1c_a = local_4_l;
                 break;
             }
-            local_10_f = FUN_0047f2a0(DAT_006dc7e0) + *(unsigned char *)(local_8);
+            local_10_f = FUN_0047f2a0(player_team) + *(unsigned char *)(local_8);
             local_1c_a = (local_10_f < local_1c_a ? local_10_f : local_1c_a) > 0 ? (local_10_f < local_1c_a ? local_10_f : local_1c_a) : 0;
             if (local_10_f - local_1c_a > 0) {
                 *(char *)(local_8) = (char)local_1c_a;

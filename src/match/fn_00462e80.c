@@ -13,11 +13,11 @@ extern unsigned int DAT_00695f00;
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c99c;
 extern unsigned char DAT_0069f050;
-extern unsigned int DAT_006be744;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7348;
-extern unsigned int DAT_006f734c;
-extern unsigned int DAT_00715088;
+extern unsigned int panel_y;
+extern unsigned char text_buffer;
+extern unsigned int app_instance;
+extern unsigned int panel_width;
+extern unsigned int panel_control_count;
 int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_00405c90(unsigned char param_1);
 int FUN_00405f00(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
@@ -71,28 +71,28 @@ void FUN_00462e80(void)
         DAT_00681194 = 9;
     }
     if (DAT_006909da == 2) {
-        LoadStringA(DAT_006f7348, 0x2431, &DAT_006dace0, 0xff);
-        f.cache1 = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x2431, &text_buffer, 0xff);
+        f.cache1 = (int)&text_buffer;
         FUN_00405b30(f.cache1, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
     }
     else {
-        LoadStringA(DAT_006f7348, 0x242c, &DAT_006dace0, 0xff);
-        f.cache2 = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x242c, &text_buffer, 0xff);
+        f.cache2 = (int)&text_buffer;
         FUN_00405b30(f.cache2, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
     }
-    DAT_006be744 = DAT_006be744 - 8;
+    panel_y = panel_y - 8;
     FUN_00405c90(1);
-    LoadStringA(DAT_006f7348, 0x12f4, &DAT_006dace0, 0xff);
-    f.cache3 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x12f4, &text_buffer, 0xff);
+    f.cache3 = (int)&text_buffer;
     FUN_00405f00(0, f.cache3, 0, 0, 2, 0x79, 1, 0, 0x5000);
-    FUN_00450010(DAT_00715088 - 1);
+    FUN_00450010(panel_control_count - 1);
     f.local_4c = 0;
     for (; f.local_48 < (int)(unsigned int)DAT_00681194; f.local_48 = f.local_48 + 1) {
         if ((((DAT_00681188 != 0x13) || ((&DAT_0069f050)[DAT_0069c994 * 0xe78 + f.local_48] != 0)) &&
             ((unsigned int)DAT_00681188 + f.local_48 != 0x12)) && ((unsigned int)DAT_00681188 + f.local_48 != 0x10)) {
-            FUN_00406630((unsigned int)DAT_00681188 + f.local_48, 0x10, f.local_4c * 0x12 + 0x32, DAT_006f734c - 0x20,
+            FUN_00406630((unsigned int)DAT_00681188 + f.local_48, 0x10, f.local_4c * 0x12 + 0x32, panel_width - 0x20,
                 0x12);
-            panel_controls[DAT_00715088 - 1].key = f.local_44[f.local_4c];
+            panel_controls[panel_control_count - 1].key = f.local_44[f.local_4c];
             f.local_4c = f.local_4c + 1;
         }
     }

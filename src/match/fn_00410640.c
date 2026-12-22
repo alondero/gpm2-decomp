@@ -7,13 +7,13 @@
 #undef sprintf
 #include "team.h"
 
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006dd4f8;
-extern int DAT_006f7348;
-extern short DAT_00716120;
-int FUN_00403d00(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char text_colour;
+extern int app_instance;
+extern short current_year;
+int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0040bd30(char param_1);
 char * FUN_0040f7c0();
 int FUN_004108b0();
@@ -34,25 +34,25 @@ void FUN_00410640(void)
 
     _f.local_120 = 0;
     FUN_0040bd30(0x5a);
-    DAT_006dd4f8 = 10;
-    LoadStringA(DAT_006f7348, 0x241b, &DAT_006dace0, 0xff);
-    _f.ff = (int)&DAT_006dace0;
+    text_colour = 10;
+    LoadStringA(app_instance, 0x241b, &text_buffer, 0xff);
+    _f.ff = (int)&text_buffer;
     sprintf(_f.local_11c, _f.ff,
-        &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14, (int)DAT_00716120
+        &team_names + (unsigned int)teams[player_team].name * 0x14, (int)current_year
         );
-    FUN_00403d00(_f.local_11c, 0x140, 0x191, 8);
-    if (FUN_004108b0((int)DAT_006dc7e0) >= 9) {
-        LoadStringA(DAT_006f7348, 0x241d, &DAT_006dace0, 0xff);
-        _f.vv = (int)&DAT_006dace0;
+    draw_centred_text(_f.local_11c, 0x140, 0x191, 8);
+    if (FUN_004108b0((int)player_team) >= 9) {
+        LoadStringA(app_instance, 0x241d, &text_buffer, 0xff);
+        _f.vv = (int)&text_buffer;
         sprintf(_f.local_11c, _f.vv,
-            &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14);
+            &team_names + (unsigned int)teams[player_team].name * 0x14);
     }
     else {
-        LoadStringA(DAT_006f7348, 0x241c, &DAT_006dace0, 0xff);
-        _f.ii = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x241c, &text_buffer, 0xff);
+        _f.ii = (int)&text_buffer;
         sprintf(_f.local_11c, _f.ii,
-            &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14,
-            FUN_0040f7c0(10 - FUN_004108b0((int)DAT_006dc7e0), _f.local_12c));
+            &team_names + (unsigned int)teams[player_team].name * 0x14,
+            FUN_0040f7c0(10 - FUN_004108b0((int)player_team), _f.local_12c));
     }
-    FUN_00403d00(_f.local_11c, 0x140, 0x1b2, 8);
+    draw_centred_text(_f.local_11c, 0x140, 0x1b2, 8);
 }

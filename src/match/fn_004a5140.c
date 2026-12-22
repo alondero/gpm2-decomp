@@ -1,21 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a5140.
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
-extern int DAT_00717610;
+extern int network_player;
+extern int network_mode;
+extern int active_control;
 int FUN_004a5360();
-int FUN_00506c40();
+int send_packet();
 
 void FUN_004a5140()
 {
     int pp;
 
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 == 0) {
+    if (network_mode != 0 && network_player == 0) {
         pp = 0xb;
-        FUN_00506c40(0x1d, 0, 0xfe, 0, &pp, 4);
+        send_packet(0x1d, 0, 0xfe, 0, &pp, 4);
     }
-    if (DAT_00717610 != 0) {
+    if (active_control != 0) {
         FUN_004a5360();
     }
 }

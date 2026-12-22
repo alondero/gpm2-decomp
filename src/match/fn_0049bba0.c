@@ -6,18 +6,18 @@
 #include "driver.h"
 #include "team.h"
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_00638ba8;
-extern char DAT_00645fca;
+extern char weather_now;
 extern char DAT_00647460[];
 extern unsigned char DAT_0066d188;
 extern short DAT_0066d3b4;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 extern short DAT_0067d830;
 extern char DAT_0069def2[];
 extern char DAT_006b4780[];
-extern int FUN_00456dc0();
+extern int fitted_part();
 extern int FUN_00482840();
 extern int FUN_00487130();
 extern int FUN_0049d1f0();
@@ -99,7 +99,7 @@ void FUN_0049bba0(int param_1)
             FUN_005126f0(param_1, FUN_00527180(param_1), 0x79, 0);
         }
         cars[param_1].field_5a2 = (cars[param_1].stability - 0x64) * 5 + cars[param_1].field_5a4;
-        if (DAT_00645fca >= 2 && cars[param_1].stability > 0x5b) {
+        if (weather_now >= 2 && cars[param_1].stability > 0x5b) {
             (cars[param_1].stability)--;
         }
         if (cars[param_1].stability >= 0x78) {
@@ -108,7 +108,7 @@ void FUN_0049bba0(int param_1)
         if (cars[param_1].stability <= 0x50) {
             FUN_0051f7e0(param_1, 0xc);
         }
-        if (cars[param_1].laps_since_pit >= 0 && (DAT_0066dc37 != 5 || cars[param_1].lap > 1)) {
+        if (cars[param_1].laps_since_pit >= 0 && (session_type != 5 || cars[param_1].lap > 1)) {
             if (*(char *)(_f.local_1c + 2) < _f.local_18) {
                 *(char *)(_f.local_1c + 2) = 0;
                 cars[param_1].field_50e = rand() * (DAT_0066d3b4 - 4) / 0x7fff + 2;
@@ -144,13 +144,13 @@ void FUN_0049bba0(int param_1)
                 }
             }
         }
-        if (cars[param_1].fuel_laps <= 0 && cars[param_1].state != 0x84 && cars[param_1].state != 0x85 && cars[param_1].state != 0x86 && ((DAT_0066dc37 == 5 && cars[param_1].lap < cars[param_1].lap_target) || DAT_0066dc37 != 5)) {
+        if (cars[param_1].fuel_laps <= 0 && cars[param_1].state != 0x84 && cars[param_1].state != 0x85 && cars[param_1].state != 0x86 && ((session_type == 5 && cars[param_1].lap < cars[param_1].lap_target) || session_type != 5)) {
             cars[param_1].fuel_laps = 0;
             cars[param_1].state = 0x82;
             *(char *)(DAT_00647460 + param_1) = 2;
             FUN_005126f0(param_1, param_1, 0x6a, 0);
             FUN_00482840(0xffff, 1);
-            if (DAT_0057b2ee != 0) {
+            if (network_mode != 0) {
                 FUN_005329d0(1, param_1, 0x70, cars[param_1].state, cars[param_1].status);
             }
         }
@@ -159,7 +159,7 @@ void FUN_0049bba0(int param_1)
                 _f.local_c = (int)(DAT_006b4780 + _f.local_28 * 0x1b0 + (_f.local_24 + 0) * 2 + _f.local_8 * 0x90 + 0x2e);
                 _f.local_18 = 0;
                 if (_f.local_24 <= 7) {
-                    _f.local_2c = FUN_00456dc0(_f.local_28, _f.local_8, _f.local_24, 0, 2);
+                    _f.local_2c = fitted_part(_f.local_28, _f.local_8, _f.local_24, 0, 2);
                     if (rand() * 5 / 0x7fff == 0) {
                         _f.local_18 = 1;
                         if (rand() * 0xe6 / 0x7fff < 0x64 - _f.local_2c * 6) {
@@ -208,7 +208,7 @@ void FUN_0049bba0(int param_1)
         if (teams[cars[param_1].team].control != 1) {
             switch (*(unsigned char *)(_f.local_1c)) {
             case 6:
-                if (DAT_00645fca <= 1 && rand() * 3 / 0x7fff == 0) {
+                if (weather_now <= 1 && rand() * 3 / 0x7fff == 0) {
                     if (cars[param_1].lap < 5) {
                         cars[param_1].tyres[cars[param_1].tyre_set].compound = FUN_00487130();
                     }
@@ -218,7 +218,7 @@ void FUN_0049bba0(int param_1)
                 }
                 break;
             default:
-                if (DAT_00645fca > 1 && rand() * 3 / 0x7fff == 0) {
+                if (weather_now > 1 && rand() * 3 / 0x7fff == 0) {
                     if (cars[param_1].lap < 5) {
                         cars[param_1].tyres[cars[param_1].tyre_set].compound = FUN_00487130();
                     }
@@ -226,7 +226,7 @@ void FUN_0049bba0(int param_1)
                         cars[param_1].field_078 = 1;
                     }
                 }
-                if (DAT_00645fca == 2 && rand() * 3 / 0x7fff == 1) {
+                if (weather_now == 2 && rand() * 3 / 0x7fff == 1) {
                     cars[param_1].field_078 = 0;
                 }
                 break;
@@ -250,7 +250,7 @@ void FUN_0049bba0(int param_1)
                 FUN_004b4010(0x42, 0, 9, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
             }
             else {
-                if (DAT_00645fca > 2 && rand() * 5 / 0x7fff == 0) {
+                if (weather_now > 2 && rand() * 5 / 0x7fff == 0) {
                     switch (*(unsigned char *)(_f.local_1c)) {
                         break;
                     default:
@@ -282,7 +282,7 @@ void FUN_0049bba0(int param_1)
                 FUN_005126f0(param_1, FUN_00527180(param_1), 0x75, 0);
             }
         }
-        if (DAT_0066dc37 != 4) {
+        if (session_type != 4) {
             _f.local_18 = 0;
             if (*(short *)(_f.local_4 + 0x16) == 0 || *(short *)(_f.local_4 + 0x18) == 0) {
                 _f.local_18 = 0x11;

@@ -3,15 +3,15 @@
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_006dace0[];
-extern char DAT_006e8a00[];
+extern char text_buffer[];
+extern char title_buffer[];
 extern char DAT_006e9328;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 extern int FUN_00406e20();
 extern int FUN_00416f20();
 extern int FUN_0041fd80();
-extern int FUN_0044d6a0();
+extern int show_area();
 extern int FUN_0044d760();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -35,11 +35,11 @@ void FUN_0041f930(int param_1)
         }
     }
     else {
-        FUN_0044d6a0(0, 0, 0x280, 0x1cc);
-        LoadStringA(DAT_006f7348, 0x2201, (int)DAT_006e8a00, 0xff);
-        _f.local_4 = (int)DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x3aa3, (int)DAT_006dace0, 0xff);
-        _f.local_8 = (int)DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, _f.local_8, _f.local_4, 0);
+        show_area(0, 0, 0x280, 0x1cc);
+        LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
+        _f.local_4 = (int)title_buffer;
+        LoadStringA(app_instance, 0x3aa3, (int)text_buffer, 0xff);
+        _f.local_8 = (int)text_buffer;
+        FUN_0044d760(main_window, _f.local_8, _f.local_4, 0);
     }
 }

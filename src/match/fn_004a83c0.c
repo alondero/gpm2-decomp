@@ -5,9 +5,9 @@ extern short DAT_00647458;
 extern int DAT_00661138;
 extern int DAT_0066d1b0;
 extern char DAT_00678a00[];
-extern int DAT_006b75f0;
+extern int saved_screen;
 extern char DAT_006be700[];
-extern int DAT_006dd4f4;
+extern int framebuffer;
 extern short DAT_00718778;
 extern char DAT_00718bf0[];
 extern char DAT_00718c04[];
@@ -55,7 +55,7 @@ void FUN_004a83c0(void)
             for (local_4_l = -1; local_4_l < 2; local_4_l++) {
                 for (local_8 = -1; local_8 < 2; local_8++) {
                     local_c_g = (((&local_8)[0] + 0) + local_24_c) * 0x280 + (int)((unsigned int)local_4_l + local_20_c);
-                    if (((*(unsigned char *)(local_c_g + DAT_006b75f0) >= 0x60 && *(unsigned char *)(local_c_g + DAT_006b75f0) <= 0x6d) || *(unsigned char *)(local_c_g + DAT_006b75f0) == 0x70 || *(unsigned char *)(local_c_g + DAT_006b75f0) == 0x71 || *(unsigned char *)(local_c_g + DAT_006b75f0) == 0x72 || *(unsigned char *)(local_c_g + DAT_006b75f0) == 0x73 ? 1 : 0) && (local_4_l != 0 || local_8 != 0) && (local_4_l + local_20_c != local_14_b || local_8 + local_24_c != local_1c_a)) {
+                    if (((*(unsigned char *)(local_c_g + saved_screen) >= 0x60 && *(unsigned char *)(local_c_g + saved_screen) <= 0x6d) || *(unsigned char *)(local_c_g + saved_screen) == 0x70 || *(unsigned char *)(local_c_g + saved_screen) == 0x71 || *(unsigned char *)(local_c_g + saved_screen) == 0x72 || *(unsigned char *)(local_c_g + saved_screen) == 0x73 ? 1 : 0) && (local_4_l != 0 || local_8 != 0) && (local_4_l + local_20_c != local_14_b || local_8 + local_24_c != local_1c_a)) {
                         local_14_b = local_20_c;
                         local_1c_a = local_24_c;
                         local_20_c += local_4_l;
@@ -68,8 +68,8 @@ void FUN_004a83c0(void)
                         DAT_0066d1b0 += 2;
                         DAT_00647458++;
                         local_c_g = local_24_c * 0x280 + local_20_c;
-                        *(char *)(local_c_g + DAT_006b75f0) = 0x10;
-                        *(char *)(local_c_g + DAT_006dd4f4) = 0xb;
+                        *(char *)(local_c_g + saved_screen) = 0x10;
+                        *(char *)(local_c_g + framebuffer) = 0xb;
                         FUN_0044d670(local_20_c, local_24_c, 2, 2);
                     }
                 }

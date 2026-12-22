@@ -4,10 +4,10 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_006b75f0;
+extern unsigned int saved_screen;
 extern unsigned char DAT_006ba800;
 extern unsigned char DAT_006bd6e0;
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_004112e0(void);
 
 void FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
@@ -34,7 +34,7 @@ void FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_
         unsigned char *local_8;
     } f;
 
-    f.local_c = (unsigned char *)DAT_006b75f0;
+    f.local_c = (unsigned char *)saved_screen;
     f.local_8 = (unsigned char *)param_6;
     f.local_10 = &DAT_006ba800;
     f.local_4c = 0;
@@ -71,5 +71,5 @@ void FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_
         f.local_c = f.local_c + 0x280;
         f.local_c = f.local_c - param_4;
     }
-    FUN_004091c0(0, param_2, param_3, param_4, param_5, &DAT_006ba800);
+    draw_picture(0, param_2, param_3, param_4, param_5, &DAT_006ba800);
 }

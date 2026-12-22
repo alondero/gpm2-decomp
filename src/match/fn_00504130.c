@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00504130.
 
-extern short DAT_006dc7e0;
+extern short player_team;
 void FUN_00504160();
 
 void FUN_00504130()
 {
-    FUN_00504160(0xfc, DAT_006dc7e0, 0x4f);
+    FUN_00504160(0xfc, player_team, 0x4f);
 }

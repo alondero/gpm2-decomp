@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e7f30.
 
-extern char DAT_006dd4f8;
-extern int FUN_00403d00();
-extern int FUN_00407d40();
+extern char text_colour;
+extern int draw_centred_text();
+extern int text_width();
 extern int strcpy();
 extern int strlen();
 
@@ -25,10 +25,10 @@ void FUN_004e7f30(int param_1, int param_2, int param_3, char param_4, int param
     _f.local_4 = (int)_f.local_d8;
     strcpy(_f.local_4, param_1);
     do {
-        _f.local_c = FUN_00407d40(_f.local_4, param_5);
+        _f.local_c = text_width(_f.local_4, param_5);
         if (_f.local_c <= param_6) {
-            DAT_006dd4f8 = param_4;
-            FUN_00403d00(_f.local_4, param_2, param_3, param_5);
+            text_colour = param_4;
+            draw_centred_text(_f.local_4, param_2, param_3, param_5);
             _f.local_10 = 1;
         }
         else {
@@ -36,9 +36,9 @@ void FUN_004e7f30(int param_1, int param_2, int param_3, char param_4, int param
                 _f.local_8 = *(char *)(_f.local_dc * 1 + _f.local_4);
                 if (_f.local_8 == 0x20 || _f.local_8 == 0x2d) {
                     *(char *)(_f.local_dc * 1 + _f.local_4) = 0;
-                    _f.local_c = FUN_00407d40(_f.local_4, param_5);
+                    _f.local_c = text_width(_f.local_4, param_5);
                     if (_f.local_c <= param_6) {
-                        FUN_00403d00(_f.local_4, param_2, param_3, param_5);
+                        draw_centred_text(_f.local_4, param_2, param_3, param_5);
                         if (param_5 == 9 || param_5 == 0xa) {
                             param_3 += 0x1b;
                         }

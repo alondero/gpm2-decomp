@@ -4,10 +4,10 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
 unsigned int FUN_004f2d90(unsigned int param_1, unsigned int param_2, int param_3)
@@ -19,11 +19,11 @@ unsigned int FUN_004f2d90(unsigned int param_1, unsigned int param_2, int param_
     }
     else {
         if (param_3 > 0x10) {
-            LoadStringA(DAT_006f7348, 0x2221, &DAT_006e8a00, 0xff);
-            ff = (int)&DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x2712, &DAT_006dace0, 0xff);
-            ss = (int)&DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, ss, ff, 0);
+            LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
+            ff = (int)&title_buffer;
+            LoadStringA(app_instance, 0x2712, &text_buffer, 0xff);
+            ss = (int)&text_buffer;
+            FUN_0044d760(main_window, ss, ff, 0);
         }
         else {
             return 1;

@@ -8,19 +8,18 @@
 #include "control.h"
 #include "team.h"
 
-extern char DAT_00692f9c;
-extern unsigned char DAT_0069eb5a;
-extern char DAT_0069eb60;
-extern char DAT_0069f4ec;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006e574c;
-extern char DAT_006e8a00;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern char text_buffer;
+extern short player_team;
+extern char title_buffer;
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
+extern int active_control;
 extern char DAT_00717680;
 extern char DAT_00717698;
 int FUN_00409dc0(char param_1);
@@ -33,7 +32,7 @@ int FUN_00453950(void);
 int FUN_00460c70(void);
 int FUN_00461290(void);
 int FUN_00473090(int param_1, int param_2, int param_3, int param_4);
-int FUN_00475390(unsigned int param_1, int param_2, int param_3);
+int book_payment(unsigned int param_1, int param_2, int param_3);
 unsigned char * FUN_004a6370(unsigned int param_1);
 int sprintf();
 
@@ -55,7 +54,7 @@ void FUN_00460720(void)
         char local_cc [200];
     } f;
 
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         FUN_00409dc0(0);
         break;
@@ -69,72 +68,72 @@ void FUN_00460720(void)
         FUN_00461290();
         break;
     default:
-        if (DAT_006e8ef0 == '\n') {
-            f.local_d4 = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            f.local_d4 = panel_controls[panel_control].value;
         }
         else {
-            f.local_d4 = page_controls[DAT_00717610].value;
+            f.local_d4 = page_controls[active_control].value;
         }
         if (f.local_d4 >= 100) {
             FUN_00450ad0();
         }
         else {
-            if (DAT_006e8ef0 == '\n') {
-                f.local_d0 = panel_controls[DAT_00715090].value;
+            if (ui_mode == '\n') {
+                f.local_d0 = panel_controls[panel_control].value;
             }
             else {
-                f.local_d0 = page_controls[DAT_00717610].value;
+                f.local_d0 = page_controls[active_control].value;
             }
-            if (teams[DAT_006dc7e0].facility_state[f.local_d0] == 0) {
+            if (teams[player_team].facility_state[f.local_d0] == 0) {
                 if (*(unsigned int *)(&DAT_00717680 + f.local_d0 * 4) >
-                    teams[DAT_006dc7e0].cash) {
-                    LoadStringA(DAT_006f7348, 0x2264, &DAT_006e8a00, 0xff);
-                    f.c_d4 = (int)&DAT_006e8a00;
-                    LoadStringA(DAT_006f7348, 0x2419, &DAT_006dace0, 0xff);
-                    f.c_d8 = (int)&DAT_006dace0;
-                    FUN_0044d760(DAT_006e932c, f.c_d8, f.c_d4, 0);
+                    teams[player_team].cash) {
+                    LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
+                    f.c_d4 = (int)&title_buffer;
+                    LoadStringA(app_instance, 0x2419, &text_buffer, 0xff);
+                    f.c_d8 = (int)&text_buffer;
+                    FUN_0044d760(main_window, f.c_d8, f.c_d4, 0);
                 }
                 else {
-                    LoadStringA(DAT_006f7348, f.local_d0 + 0x1cca, &DAT_006e8a00, 0xff);
-                    f.c_dc = (int)&DAT_006e8a00;
-                    LoadStringA(DAT_006f7348, 0x1cd5, &DAT_006dace0, 0xff);
-                    f.c_e0 = (int)&DAT_006dace0;
-                    sprintf(f.local_cc, f.c_e0, f.c_dc, FUN_004a6370(*(unsigned int *)(&DAT_00717680 + f.local_d0 * 4)), &DAT_006e8a00);
-                    LoadStringA(DAT_006f7348, 0x1cd4, &DAT_006dace0, 0xff);
-                    f.c_e4 = (int)&DAT_006dace0;
-                    if (FUN_0044d760(DAT_006e932c, f.local_cc, f.c_e4, 4) == 6) {
-                        FUN_00475390((int)DAT_006dc7e0, 0x1b, *(unsigned int *)(&DAT_00717680 + f.local_d0 * 4));
-                        if (teams[DAT_006dc7e0].cash != 0) {
-                            teams[DAT_006dc7e0].facility_state[f.local_d0] = 1;
-                            teams[DAT_006dc7e0].facility_races_left[f.local_d0] = 0x10;
-                            FUN_00450010(DAT_00717610);
+                    LoadStringA(app_instance, f.local_d0 + 0x1cca, &title_buffer, 0xff);
+                    f.c_dc = (int)&title_buffer;
+                    LoadStringA(app_instance, 0x1cd5, &text_buffer, 0xff);
+                    f.c_e0 = (int)&text_buffer;
+                    sprintf(f.local_cc, f.c_e0, f.c_dc, FUN_004a6370(*(unsigned int *)(&DAT_00717680 + f.local_d0 * 4)), &title_buffer);
+                    LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
+                    f.c_e4 = (int)&text_buffer;
+                    if (FUN_0044d760(main_window, f.local_cc, f.c_e4, 4) == 6) {
+                        book_payment((int)player_team, 0x1b, *(unsigned int *)(&DAT_00717680 + f.local_d0 * 4));
+                        if (teams[player_team].cash != 0) {
+                            teams[player_team].facility_state[f.local_d0] = 1;
+                            teams[player_team].facility_races_left[f.local_d0] = 0x10;
+                            FUN_00450010(active_control);
                         }
                         FUN_0044ead0(0);
                     }
                 }
             }
-            else if (teams[DAT_006dc7e0].facility_state[f.local_d0] == 2) {
-                LoadStringA(DAT_006f7348, f.local_d0 + 0x1cca, &DAT_006e8a00, 0xff);
-                f.c_e8 = (int)&DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x1cdb, &DAT_006dace0, 0xff);
-                f.c_ec = (int)&DAT_006dace0;
+            else if (teams[player_team].facility_state[f.local_d0] == 2) {
+                LoadStringA(app_instance, f.local_d0 + 0x1cca, &title_buffer, 0xff);
+                f.c_e8 = (int)&title_buffer;
+                LoadStringA(app_instance, 0x1cdb, &text_buffer, 0xff);
+                f.c_ec = (int)&text_buffer;
                 sprintf(f.local_cc, f.c_ec, f.c_e8, FUN_004a6370(*(unsigned int *)(&DAT_00717698 + f.local_d0 * 4)));
-                LoadStringA(DAT_006f7348, 0x1cd4, &DAT_006dace0, 0xff);
-                f.c_f0 = (int)&DAT_006dace0;
-                if (FUN_0044d760(DAT_006e932c, f.local_cc, f.c_f0, 4) == 6) {
-                    FUN_00475390((int)DAT_006dc7e0, 0x1c, *(unsigned int *)(&DAT_00717698 + f.local_d0 * 4));
-                    teams[DAT_006dc7e0].facility_state[f.local_d0] = 0;
-                    FUN_00473090(DAT_00717610, DAT_00717610, 0, 0);
-                    FUN_00450270(DAT_00717610, 0);
+                LoadStringA(app_instance, 0x1cd4, &text_buffer, 0xff);
+                f.c_f0 = (int)&text_buffer;
+                if (FUN_0044d760(main_window, f.local_cc, f.c_f0, 4) == 6) {
+                    book_payment((int)player_team, 0x1c, *(unsigned int *)(&DAT_00717698 + f.local_d0 * 4));
+                    teams[player_team].facility_state[f.local_d0] = 0;
+                    FUN_00473090(active_control, active_control, 0, 0);
+                    FUN_00450270(active_control, 0);
                     FUN_0044ead0(0);
                 }
             }
             else {
-                LoadStringA(DAT_006f7348, 0x1cd4, &DAT_006e8a00, 0xff);
-                f.c_f4 = (int)&DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x2415, &DAT_006dace0, 0xff);
-                f.c_f8 = (int)&DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, f.c_f8, f.c_f4, 0);
+                LoadStringA(app_instance, 0x1cd4, &title_buffer, 0xff);
+                f.c_f4 = (int)&title_buffer;
+                LoadStringA(app_instance, 0x2415, &text_buffer, 0xff);
+                f.c_f8 = (int)&text_buffer;
+                FUN_0044d760(main_window, f.c_f8, f.c_f4, 0);
             }
         }
         break;

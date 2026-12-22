@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046d8f0.
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned int DAT_00695f00;
 extern unsigned int DAT_0069c994;
 extern unsigned int DAT_0069c998;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control;
 extern unsigned char DAT_007176e0;
 int FUN_00406830(int param_1, unsigned char param_2);
 int FUN_00406e20(unsigned char param_1);
@@ -35,7 +35,7 @@ void FUN_0046d8f0(void)
             local_8 = 0xb;
         }
     }
-    switch(DAT_00715090) {
+    switch(panel_control) {
     case 0:
         FUN_00406e20(0);
         break;
@@ -53,13 +53,13 @@ void FUN_0046d8f0(void)
         break;
     case 5:
         DAT_007176e0 = 1 - DAT_007176e0;
-        if (DAT_0066dc37 != 0) {
-            FUN_00473090(DAT_00715090, DAT_00715090, DAT_007176e0, 1);
+        if (session_type != 0) {
+            FUN_00473090(panel_control, panel_control, DAT_007176e0, 1);
         }
         else {
-            FUN_00473090(DAT_00715090, DAT_00715090, DAT_007176e0, 0);
+            FUN_00473090(panel_control, panel_control, DAT_007176e0, 0);
         }
-        FUN_00406830(DAT_00715090, 0);
+        FUN_00406830(panel_control, 0);
         break;
     }
 }

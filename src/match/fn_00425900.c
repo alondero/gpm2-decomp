@@ -12,7 +12,7 @@ extern unsigned char DAT_00715f24;
 extern unsigned char DAT_00715f28;
 extern char s_handfont_edy_00715f04[];
 extern char s_lettbutt_edy_00715f14[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00407550(void);
 int FUN_004259c0(void);
 int FUN_00426a70(void);
@@ -23,8 +23,8 @@ int FUN_0044ead0(unsigned int param_1);
 void FUN_00425900(int param_1)
 {
     DAT_006dc704 = DAT_006e8ed0;
-    FUN_00403340(s_handfont_edy_00715f04, &DAT_00705cf0, 0xe000);
-    FUN_00403340(s_lettbutt_edy_00715f14, DAT_006dc704, 0x6000);
+    load_file(s_handfont_edy_00715f04, &DAT_00705cf0, 0xe000);
+    load_file(s_lettbutt_edy_00715f14, DAT_006dc704, 0x6000);
     DAT_006b7584 = param_1;
     FUN_0044e0e0(FUN_004259c0, FUN_00426a70, FUN_00407550);
     FUN_0044e240(0, &DAT_00715f24, 0x23a, 0x199, 2, 0x400d, 1, 3, 0);

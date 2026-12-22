@@ -5,15 +5,15 @@
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern short DAT_006dc7e0;
+extern short player_team;
 int FUN_0040d630(int param_1);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044eb90(int param_1, unsigned int param_2);
 int FUN_00454da0(unsigned int param_1);
 int FUN_00454f30(int param_1);
 int FUN_004555a0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_0045a1d0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 
 void FUN_00454760(int param_1, int param_2)
 {
@@ -26,7 +26,7 @@ void FUN_00454760(int param_1, int param_2)
         int local8;
     } f;
 
-    f.dead = FUN_00454da0((int)DAT_006dc7e0);
+    f.dead = FUN_00454da0((int)player_team);
     f.local8 = param_1 + 5;
     if (param_1 == 10) {
         f.local8 = f.local8 - 2;
@@ -36,15 +36,15 @@ void FUN_00454760(int param_1, int param_2)
     f.width = page_controls[f.local8].right - f.x1;
     f.height = page_controls[f.local8].bottom - f.y1;
     if (param_1 >= 0) {
-        FUN_0049d850(f.x1 - 0xb, f.y1, f.width + 0x12, f.height + 0x1a);
+        restore_area(f.x1 - 0xb, f.y1, f.width + 0x12, f.height + 0x1a);
         FUN_0044eb90(f.local8, 4);
         FUN_00454f30(param_1);
-        FUN_0044d6a0(f.x1 - 0xb, f.y1, f.width + 0x12, f.height + 0x1a);
+        show_area(f.x1 - 0xb, f.y1, f.width + 0x12, f.height + 0x1a);
     }
     FUN_0045a1d0(DAT_0069c994, DAT_0069c998, 0x191, 0x19b, param_2);
     FUN_0040d630(param_2);
     FUN_004555a0(0x56, 0x3a, param_2);
     if (param_2 != 0) {
-        FUN_0044d6a0(0xd2, 0x1ae, 0xdc, 0x20);
+        show_area(0xd2, 0x1ae, 0xdc, 0x20);
     }
 }

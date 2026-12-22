@@ -8,10 +8,10 @@ extern char DAT_00692f9c[];
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
+extern char ui_mode;
 extern int DAT_00713cf0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern int panel_control;
+extern int active_control;
 extern int FUN_00406e20();
 extern int FUN_0043cc80();
 extern int FUN_00443f30();
@@ -37,7 +37,7 @@ void FUN_00447400(void)
 
     _f.local_c = 0;
     _f.local_4 = DAT_00713cf0;
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 1:
         for (; _f.local_c < 0xd; _f.local_c++) {
             teams[_f.local_c].livery = *(char *)(_f.local_4);
@@ -57,11 +57,11 @@ void FUN_00447400(void)
     case 2:
         _f.local_8 = DAT_0069c998;
         DAT_0069c998 = -1;
-        if (DAT_006e8ef0 == 0xa) {
-            _f.local_10 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            _f.local_10 = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            _f.local_10 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            _f.local_10 = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         FUN_00447300(_f.local_10, 1);
         FUN_00447300(_f.local_8, 1);
@@ -73,11 +73,11 @@ void FUN_00447400(void)
     default:
         if (DAT_0069c99c == 0) {
             _f.local_8 = DAT_0069c998;
-            if (DAT_006e8ef0 == 0xa) {
-                DAT_0069c998 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                DAT_0069c998 = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                DAT_0069c998 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                DAT_0069c998 = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             FUN_00447300(_f.local_8, 1);
             FUN_00447300(DAT_0069c998, 1);
@@ -87,27 +87,27 @@ void FUN_00447400(void)
         }
         else {
             _f.local_8 = teams[DAT_0069c998].livery;
-            if (DAT_006e8ef0 == 0xa) {
-                _f.local_14 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                _f.local_14 = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                _f.local_14 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                _f.local_14 = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             teams[DAT_0069c998].livery = teams[_f.local_14].livery;
-            if (DAT_006e8ef0 == 0xa) {
-                _f.local_18 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                _f.local_18 = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                _f.local_18 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                _f.local_18 = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             teams[_f.local_18].livery = (char)_f.local_8;
             _f.local_8 = DAT_0069c998;
             DAT_0069c998 = -1;
-            if (DAT_006e8ef0 == 0xa) {
-                _f.local_1c = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+            if (ui_mode == 0xa) {
+                _f.local_1c = *(int *)(DAT_006e574c + (panel_control << 6));
             }
             else {
-                _f.local_1c = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+                _f.local_1c = *(int *)(DAT_00692f9c + (active_control << 6));
             }
             FUN_00447300(_f.local_1c, 1);
             FUN_00447300(_f.local_8, 1);

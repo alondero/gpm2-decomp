@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00511d40.
 
 extern unsigned char DAT_00638b80[];
-extern short DAT_00645d00;
+extern short focus_car;
 extern char DAT_00645db0[];
 extern unsigned char DAT_00645e40[];
 extern unsigned char DAT_0066e510[];
@@ -16,9 +16,9 @@ void FUN_00511d40(void)
     int *jj;
     int ww;
 
-    mm = DAT_00638b80[DAT_00645d00];
-    pp = DAT_0066e510[DAT_00645d00];
-    jj = (int *)&DAT_00645db0[DAT_00645d00];
+    mm = DAT_00638b80[focus_car];
+    pp = DAT_0066e510[focus_car];
+    jj = (int *)&DAT_00645db0[focus_car];
     if (DAT_0067dbd4 < 9) {
         DAT_0067dbd4++;
         FUN_00512530(0, DAT_0067dbd4);
@@ -34,5 +34,5 @@ void FUN_00511d40(void)
     if (ww == 0) {
         *jj = 9;
     }
-    FUN_00512530(1, DAT_00645e40[*jj + DAT_00645d00 * 10] + 1000);
+    FUN_00512530(1, DAT_00645e40[*jj + focus_car * 10] + 1000);
 }

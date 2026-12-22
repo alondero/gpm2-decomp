@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern unsigned int DAT_0069c994;
-extern unsigned int DAT_00717610;
+extern unsigned int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_0044ead0(unsigned int param_1);
 int FUN_00450ad0(void);
@@ -14,7 +14,7 @@ void FUN_004e46f0(void)
 {
     int iVar1;
 
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         FUN_00409dc0(0);
         break;

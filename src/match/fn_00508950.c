@@ -19,20 +19,20 @@ extern char DAT_0055dc40[];
 extern char DAT_0056c820[];
 extern char DAT_0056c821;
 extern int DAT_0057b2ca;
-extern char DAT_0057b2e6[];
+extern char network_player[];
 extern int DAT_0057b2f6;
 extern int DAT_0057b3cc;
 extern char DAT_0069c94c;
-extern char DAT_006dace0[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int DAT_0071b944;
 extern int DAT_0071b994;
 extern int DAT_0071b998;
 extern int DAT_0071b99c;
 struct block_32 { char bytes[32]; };
 extern int FUN_0044d760();
-extern int FUN_00506c40();
+extern int send_packet();
 extern int FUN_005072d0();
 extern int FUN_00507e90();
 extern int FUN_00509060();
@@ -171,7 +171,7 @@ LAB_005089ce:
                     FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
                     switch (_f.local_10) {
                     case 7:
-                        if (*(int *)DAT_0057b2e6 != 0) {
+                        if (*(int *)network_player != 0) {
                             DAT_0057b3cc = 0;
                             DAT_0054e7fa = 1;
                             FUN_00509060(1, 0);
@@ -188,19 +188,19 @@ LAB_005089ce:
                                 DAT_0071b998 = 0;
                                 DAT_0071b99c = 0;
                                 FUN_00507e90();
-                                LoadStringA(DAT_006f7348, 0x3b63, (int)DAT_006dace0, 0xff);
-                                _f.local_48 = (int)DAT_006dace0;
-                                FUN_0044d760(DAT_006e932c, _f.local_48, "Grand Prix Manager 2", 0);
+                                LoadStringA(app_instance, 0x3b63, (int)text_buffer, 0xff);
+                                _f.local_48 = (int)text_buffer;
+                                FUN_0044d760(main_window, _f.local_48, "Grand Prix Manager 2", 0);
                                 DAT_0071b944 = 1;
                                 FUN_005094c0(0x64, 0x64);
-                                if (*(int *)DAT_0057b2e6 != 0) {
-                                    _f.local_44 = *(char *)DAT_0057b2e6;
+                                if (*(int *)network_player != 0) {
+                                    _f.local_44 = *(char *)network_player;
                                     _f.local_43 = DAT_0069c94c;
-                                    FUN_00506c40(0x72, 0, 0xfc, 0, (int)&_f.local_44, 2);
+                                    send_packet(0x72, 0, 0xfc, 0, (int)&_f.local_44, 2);
                                 }
                             }
                             else {
-                                if (DAT_0071b994 == 2 && *(int *)DAT_0057b2e6 == 0) {
+                                if (DAT_0071b994 == 2 && *(int *)network_player == 0) {
                                     FUN_00509060(0xa, 0);
                                 }
                             }
@@ -208,7 +208,7 @@ LAB_005089ce:
                         FUN_00509780();
                         return;
                     case 0xa:
-                        if (*(int *)DAT_0057b2e6 == 0) {
+                        if (*(int *)network_player == 0) {
                             DAT_0071b99c = 1;
                             return;
                         }

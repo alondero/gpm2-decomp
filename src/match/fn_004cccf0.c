@@ -7,7 +7,7 @@
 #undef sprintf
 #include "driver.h"
 
-extern int DAT_006e932c;
+extern int main_window;
 extern char s_ERROR_0071993c[];
 extern char s_drivers__d_and__d_point_to_the_s_0071990c[];
 int sprintf();
@@ -24,7 +24,7 @@ void FUN_004cccf0(void)
                 (drivers[local_c].seat == drivers[local_8].seat)) &&
                 ((local_c + 0) != local_8)) {
                 sprintf(local_d4, s_drivers__d_and__d_point_to_the_s_0071990c, local_c, local_8);
-                MessageBoxA(DAT_006e932c, local_d4, s_ERROR_0071993c, 0);
+                MessageBoxA(main_window, local_d4, s_ERROR_0071993c, 0);
             }
         }
     }

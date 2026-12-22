@@ -3,7 +3,7 @@
 
 extern int DAT_0069c994;
 extern int DAT_006b7430;
-extern unsigned int DAT_0071760c;
+extern unsigned int control_count;
 extern char DAT_007186e0;
 extern char DAT_007186e4;
 extern char DAT_007186e8;
@@ -60,11 +60,11 @@ void FUN_0047e8e0(void)
     FUN_0044e240(0, &DAT_007186f0, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
     FUN_0044e240(0, &DAT_007186f4, 500, 0x199, 2, 0x4027, 1, 0xd, 0);
     if (DAT_0069c994 + 10 >= 0x1a) {
-        FUN_0044fe20(DAT_0071760c - 1, 0);
+        FUN_0044fe20(control_count - 1, 0);
     }
     FUN_0044e240(0, &DAT_007186f8, 0x1ae, 0x199, 2, 0x4025, 1, 0xf, 0);
     if (DAT_0069c994 - 10 < 0) {
-        FUN_0044fe20(DAT_0071760c - 1, 0);
+        FUN_0044fe20(control_count - 1, 0);
     }
     FUN_0044e240(0, &DAT_007186fc, 0x113, 0x48, 0, 0x3d, 0, 0, 8);
     FUN_0044e240(0, &DAT_00718700, 0xff, 0x48, 0, 0x2d, 0, 0, 0x10);

@@ -6,7 +6,7 @@
 extern char DAT_00697430[];
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern int DAT_00715090;
+extern int panel_control;
 extern int FUN_00406e20();
 extern int FUN_00440210();
 extern int FUN_00441290();
@@ -24,7 +24,7 @@ void FUN_00441380(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         switch (DAT_0069c998) {
         case 1:
@@ -54,7 +54,7 @@ void FUN_00441380(void)
         return;
     default:
         _f.local_8 = *(int *)DAT_00697430;
-        *(int *)DAT_00697430 = DAT_00715090 - 2;
+        *(int *)DAT_00697430 = panel_control - 2;
         if (_f.local_8 != *(int *)DAT_00697430) {
             FUN_00441290(*(int *)DAT_00697430, 1);
             FUN_00441290(_f.local_8, 1);

@@ -7,7 +7,7 @@
 int FUN_0042ae40(int param_1, int param_2);
 unsigned int FUN_0042ae80(int param_1, int param_2);
 unsigned char * FUN_0042aef0(int param_1, int param_2);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_004cc8c0(int param_1, int param_2);
 
 void FUN_004cc4b0(void)
@@ -48,7 +48,7 @@ void FUN_004cc4b0(void)
     for (f.local_28c = 0; f.local_28c < 0xd; f.local_28c = f.local_28c + 1) {
         if (teams[f.local_28c].control != 2) {
             for (f.local_148 = 0; f.local_148 < 3; f.local_148 = f.local_148 + 1) {
-                f.local_150 = FUN_004417d0(f.local_28c, f.local_148);
+                f.local_150 = find_driver(f.local_28c, f.local_148);
                 if (f.local_150 != 0) {
                     if (drivers[f.local_150 - 1].contract_races_left != 0) {
                         f.local_150 = 0;

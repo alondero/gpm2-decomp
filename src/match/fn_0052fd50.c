@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int rand();
 
 int FUN_0052fd50(int param_1, int param_2, int param_3)
@@ -32,7 +32,7 @@ int FUN_0052fd50(int param_1, int param_2, int param_3)
         _f.local_4 += param_3 * 0x190;
     }
     _f.local_14 = _f.local_4 > _f.local_10 ? _f.local_4 : _f.local_10;
-    if (teams[drivers[param_1].team].control == 1 && teams[DAT_006dc7e0].training_result[3] != 0 && _f.local_14 > 0x258) {
+    if (teams[drivers[param_1].team].control == 1 && teams[player_team].training_result[3] != 0 && _f.local_14 > 0x258) {
         _f.local_14 -= 0x1f4;
     }
     _f.local_8 = (char)drivers[param_1].experience + 0x3f;

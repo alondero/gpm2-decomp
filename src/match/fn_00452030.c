@@ -8,13 +8,13 @@
 #include "team.h"
 
 extern short DAT_00645d02;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006e8a00;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern short DAT_00716120;
-extern int DAT_00717610;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char title_buffer;
+extern int main_window;
+extern int app_instance;
+extern short current_year;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_0044ead0(int a1);
@@ -41,7 +41,7 @@ void FUN_00452030(void)
 #pragma pack(pop)
 
     _f.local_8 = 1;
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0xffffffff:
         FUN_0046f7d0(5, 6);
         _f.local_8 = 0;
@@ -59,13 +59,13 @@ void FUN_00452030(void)
         _f.local_8 = 0;
         break;
     case 2:
-        if (teams[DAT_006dc7e0].engine_races_left < 0x10) {
-            LoadStringA(DAT_006f7348, 0x2220, &DAT_006dace0, 0xff);
-            _f.format1 = &DAT_006dace0;
-            sprintf(_f.local_d0, _f.format1, DAT_00716120 + 1);
-            LoadStringA(DAT_006f7348, 0x2221, &DAT_006dace0, 0xff);
-            _f.format2 = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_d0, _f.format2, 0);
+        if (teams[player_team].engine_races_left < 0x10) {
+            LoadStringA(app_instance, 0x2220, &text_buffer, 0xff);
+            _f.format1 = &text_buffer;
+            sprintf(_f.local_d0, _f.format1, current_year + 1);
+            LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
+            _f.format2 = &text_buffer;
+            FUN_0044d760(main_window, _f.local_d0, _f.format2, 0);
             return;
         }
         FUN_00452cb0();
@@ -73,15 +73,15 @@ void FUN_00452030(void)
         break;
     case 3:
         _f.local_8 = 0;
-        if (teams[DAT_006dc7e0].field_007 == 0) {
-            LoadStringA(DAT_006f7348, 0x1784, &DAT_006e8a00, 0xff);
-            _f.caption = &DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x92d, &DAT_006dace0, 0xff);
-            _f.text = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.text, _f.caption, 0);
-            FUN_00504890((int)DAT_006dc7e0, 8, 0xe);
-            teams[DAT_006dc7e0].field_007 = 1;
-            teams[DAT_006dc7e0].engine = 0xe;
+        if (teams[player_team].field_007 == 0) {
+            LoadStringA(app_instance, 0x1784, &title_buffer, 0xff);
+            _f.caption = &title_buffer;
+            LoadStringA(app_instance, 0x92d, &text_buffer, 0xff);
+            _f.text = &text_buffer;
+            FUN_0044d760(main_window, _f.text, _f.caption, 0);
+            FUN_00504890((int)player_team, 8, 0xe);
+            teams[player_team].field_007 = 1;
+            teams[player_team].engine = 0xe;
         }
         if (DAT_00645d02 == 10) {
             FUN_004c3df0();

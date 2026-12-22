@@ -14,25 +14,25 @@
 #include "team.h"
 
 extern short DAT_00645d02;
-extern char DAT_0069e0f0;
+extern char team_names;
 extern char DAT_0069eb30;
 extern char DAT_0069eee4;
 extern char DAT_0069eef5;
-extern int DAT_006be744;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern int DAT_006e8eec;
+extern int panel_y;
+extern char text_buffer;
+extern short player_team;
+extern char text_colour;
+extern int panel_x;
 extern char DAT_006e9328;
-extern int DAT_006f7348;
+extern int app_instance;
 extern char DAT_00715efc;
-extern unsigned char *PTR_s_Flavio_Briatore_0071d168;
+extern unsigned char *manager_names;
 extern char s_peracc_pcx_00715ef0[];
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00411d80(char *param_1, unsigned int param_2);
 int FUN_00427c40(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
 int FUN_004415c0(unsigned int param_1, unsigned int param_2);
-char * FUN_00477ad0(char *param_1, char *param_2);
+char * trim_name(char *param_1, char *param_2);
 int FUN_004cd6a0();
 int sprintf();
 int strcat();
@@ -58,25 +58,25 @@ void FUN_004248d0(void)
     } f;
 
     f.y = 0x41;
-    f.saved = DAT_006e8eec;
-    DAT_006e8eec = 0x6e;
-    DAT_006be744 = 0x19;
-    DAT_006dd4f8 = 0xb;
+    f.saved = panel_x;
+    panel_x = 0x6e;
+    panel_y = 0x19;
+    text_colour = 0xb;
     FUN_00411d80(s_peracc_pcx_00715ef0, 0x34);
-    LoadStringA(DAT_006f7348, 0x1979, &DAT_006dace0, 0xff);
-    f.slot0 = &DAT_006dace0;
+    LoadStringA(app_instance, 0x1979, &text_buffer, 0xff);
+    f.slot0 = &text_buffer;
     strcpy(f.local_cc, f.slot0);
-    FUN_00477ad0((&PTR_s_Flavio_Briatore_0071d168)[teams[DAT_006dc7e0].manager],
+    trim_name((&manager_names)[teams[player_team].manager],
         strchr(f.local_cc, 0));
     strcat(f.local_cc, &DAT_00715efc);
-    DAT_006dd4f8 = 0xb;
-    FUN_004039a0(f.local_cc, DAT_006e8eec + 0x1e, 0x32, 0);
-    f.skill = (unsigned char)(&DAT_0069eee4)[(DAT_006e9328 - 4) * 0x34 + DAT_006dc7e0 * 0xe78];
-    f.rowptr = &DAT_0069eb30 + (DAT_006e9328 - 4) * 0x34 + DAT_006dc7e0 * 0xe78 + 0x3c6;
-    f.switchval = (unsigned char)(&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + DAT_006dc7e0 * 0xe78];
+    text_colour = 0xb;
+    draw_text(f.local_cc, panel_x + 0x1e, 0x32, 0);
+    f.skill = (unsigned char)(&DAT_0069eee4)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78];
+    f.rowptr = &DAT_0069eb30 + (DAT_006e9328 - 4) * 0x34 + player_team * 0xe78 + 0x3c6;
+    f.switchval = (unsigned char)(&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78];
     if (DAT_00645d02 == 10) {
-        FUN_004cd6a0((int)DAT_006dc7e0, (int)DAT_006e9328,
-            FUN_004415c0((int)DAT_006e9328, (int)DAT_006dc7e0), f.skill);
+        FUN_004cd6a0((int)player_team, (int)DAT_006e9328,
+            FUN_004415c0((int)DAT_006e9328, (int)player_team), f.skill);
     }
     switch(f.switchval) {
     case 0:
@@ -105,22 +105,22 @@ void FUN_004248d0(void)
         f.stringid = 0x353;
         break;
     }
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     while ((f.oldcount = f.count--) > 0) {
         f.oldid = f.stringid++;
-        LoadStringA(DAT_006f7348, f.oldid, &DAT_006dace0, 0xff);
-        f.slot1 = &DAT_006dace0;
+        LoadStringA(app_instance, f.oldid, &text_buffer, 0xff);
+        f.slot1 = &text_buffer;
         sprintf(f.local_cc, f.slot1,
-            &DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14);
+            &team_names + (unsigned int)teams[player_team].name * 0x14);
         f.y = f.y + 0x10;
-        FUN_004039a0(f.local_cc, DAT_006e8eec + 0x1e, f.y, 0);
+        draw_text(f.local_cc, panel_x + 0x1e, f.y, 0);
     }
     f.y = f.y + 0x10;
     f.y = f.y + 0x10;
-    LoadStringA(DAT_006f7348, 0x197a, &DAT_006dace0, 0xff);
-    f.slot2 = &DAT_006dace0;
-    FUN_004039a0(f.slot2, DAT_006e8eec + 0x1e, f.y, 0);
+    LoadStringA(app_instance, 0x197a, &text_buffer, 0xff);
+    f.slot2 = &text_buffer;
+    draw_text(f.slot2, panel_x + 0x1e, f.y, 0);
     f.y = f.y + 0x10;
     FUN_00427c40(f.rowptr, 0x50, f.y, 0xb);
-    DAT_006e8eec = f.saved;
+    panel_x = f.saved;
 }

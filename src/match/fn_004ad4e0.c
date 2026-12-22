@@ -3,13 +3,13 @@
 
 #include "team.h"
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern int DAT_0069c998;
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern short player_team;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 extern char DAT_00719118[];
 extern int FUN_0044d760();
 extern int FUN_004adb60();
@@ -54,10 +54,10 @@ int FUN_004ad4e0(int param_1, int param_2, int param_3)
             FUN_004af9c0(_f.local_ac);
             _lread(_f.local_ac, (int)_f.local_64, 3);
             if (strncmp((int)_f.local_64, (int)_f.local_a8, 3) == 0) {
-                DAT_0066dc37 = 0;
+                session_type = 0;
             }
             _llseek(_f.local_ac, -3, 1);
-            if (DAT_0066dc37 != 0) {
+            if (session_type != 0) {
                 FUN_004b1810(_f.local_ac);
             }
             if (param_3 != 0) {
@@ -80,7 +80,7 @@ int FUN_004ad4e0(int param_1, int param_2, int param_3)
                 if (param_2 == 0x200) {
                     _f.local_68 = FUN_004b20e0(_f.local_ac);
                     if (_f.local_68 != 0) {
-                        strcpy((int)(teams[DAT_006dc7e0].setup_name[DAT_0069c998]), param_1);
+                        strcpy((int)(teams[player_team].setup_name[DAT_0069c998]), param_1);
                     }
                 }
             }
@@ -93,11 +93,11 @@ int FUN_004ad4e0(int param_1, int param_2, int param_3)
     if (param_2 != 0x20 && param_2 != 0x200) {
         _lread(_f.local_ac, (int)_f.local_64, strlen((int)_f.local_a8) + 1);
         if (strcmp((int)_f.local_64, (int)_f.local_a8) != 0) {
-            LoadStringA(DAT_006f7348, 0x17b2, (int)DAT_006e8a00, 0xff);
-            _f.local_b0 = (int)DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x17b1, (int)DAT_006dace0, 0xff);
-            _f.local_b4 = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_b4, _f.local_b0, 0);
+            LoadStringA(app_instance, 0x17b2, (int)title_buffer, 0xff);
+            _f.local_b0 = (int)title_buffer;
+            LoadStringA(app_instance, 0x17b1, (int)text_buffer, 0xff);
+            _f.local_b4 = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_b4, _f.local_b0, 0);
             _lclose(_f.local_ac);
             return 2;
         }

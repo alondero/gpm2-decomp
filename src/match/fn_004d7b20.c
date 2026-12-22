@@ -12,13 +12,13 @@ extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern char DAT_006b3d28;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_control;
+extern int active_control;
 extern int FUN_00409dc0();
-extern int FUN_0044d6a0();
+extern int show_area();
 extern int FUN_0044fe20();
 extern int FUN_0044fe90();
 extern int FUN_00450ad0();
@@ -40,42 +40,42 @@ void FUN_004d7b20(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = DAT_006dc7e0;
-    if (DAT_00717610 == 0 && DAT_00645d02 != 0xa) {
+    _f.local_4 = player_team;
+    if (active_control == 0 && DAT_00645d02 != 0xa) {
         FUN_00409dc0(0);
     }
     else {
-        if (DAT_006e8ef0 == 0xa) {
-            _f.local_c = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            _f.local_c = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            _f.local_c = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            _f.local_c = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         switch (_f.local_c) {
         case 2:
-            if (abs(*(short *)(DAT_005beb90 + DAT_006dc7e0 * 0xb7c + DAT_0069c99c * 0x2a)) == 0) {
-                FUN_004d8530(DAT_006dc7e0, DAT_0069c99c);
+            if (abs(*(short *)(DAT_005beb90 + player_team * 0xb7c + DAT_0069c99c * 0x2a)) == 0) {
+                FUN_004d8530(player_team, DAT_0069c99c);
             }
-            FUN_004de6b0(DAT_006dc7e0);
+            FUN_004de6b0(player_team);
             FUN_004d7290();
             return;
         case 1:
-            *(short *)(DAT_005beb90 + DAT_006dc7e0 * 0xb7c + DAT_0069c99c * 0x2a) = -(*(short *)(DAT_005beb90 + DAT_006dc7e0 * 0xb7c + DAT_0069c99c * 0x2a));
+            *(short *)(DAT_005beb90 + player_team * 0xb7c + DAT_0069c99c * 0x2a) = -(*(short *)(DAT_005beb90 + player_team * 0xb7c + DAT_0069c99c * 0x2a));
             DAT_006b3d28 = 1;
         case 3:
-            _f.local_8 = FUN_004de580(DAT_006dc7e0, DAT_0069c994, DAT_0069c99c, 1);
+            _f.local_8 = FUN_004de580(player_team, DAT_0069c994, DAT_0069c99c, 1);
             if (_f.local_8 == -1) {
-                if (DAT_00717610 == 1) {
-                    FUN_004de6b0(DAT_006dc7e0);
+                if (active_control == 1) {
+                    FUN_004de6b0(player_team);
                     FUN_004d7290();
                 }
             }
             else {
                 DAT_0069c998 += 0x100;
                 DAT_0069c99c = _f.local_8;
-                FUN_004d85a0(DAT_006dc7e0, DAT_0069c99c);
-                FUN_0044d6a0(0x64, 0x32, 0x1c2, 0x12c);
-                _f.local_8 = FUN_004de580(DAT_006dc7e0, DAT_0069c994, DAT_0069c99c, 1);
+                FUN_004d85a0(player_team, DAT_0069c99c);
+                show_area(0x64, 0x32, 0x1c2, 0x12c);
+                _f.local_8 = FUN_004de580(player_team, DAT_0069c994, DAT_0069c99c, 1);
                 if (_f.local_8 == -1) {
                     FUN_0044fe20(3, 1);
                 }
@@ -83,15 +83,15 @@ void FUN_004d7b20(void)
             }
             return;
         case 4:
-            _f.local_8 = FUN_004de580(DAT_006dc7e0, DAT_0069c994, DAT_0069c99c, -1);
+            _f.local_8 = FUN_004de580(player_team, DAT_0069c994, DAT_0069c99c, -1);
             if (_f.local_8 == -1) {
             }
             else {
                 DAT_0069c998 -= 0x100;
                 DAT_0069c99c = _f.local_8;
-                FUN_004d85a0(DAT_006dc7e0, DAT_0069c99c);
-                FUN_0044d6a0(0x64, 0x32, 0x1c2, 0x12c);
-                _f.local_8 = FUN_004de580(DAT_006dc7e0, DAT_0069c994, DAT_0069c99c, -1);
+                FUN_004d85a0(player_team, DAT_0069c99c);
+                show_area(0x64, 0x32, 0x1c2, 0x12c);
+                _f.local_8 = FUN_004de580(player_team, DAT_0069c994, DAT_0069c99c, -1);
                 if (_f.local_8 == -1) {
                     FUN_0044fe20(4, 1);
                 }

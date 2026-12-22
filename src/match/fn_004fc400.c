@@ -27,9 +27,9 @@ extern char DAT_00692fac;
 extern unsigned char DAT_0069eb30;
 extern char DAT_006b47d6;
 extern char DAT_006b4804;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_00713d40;
-extern int DAT_0071760c;
+extern int control_count;
 extern int DAT_0071b33c;
 int FUN_0046ed50(int param_1, int param_2);
 int FUN_00487760(void);
@@ -59,18 +59,18 @@ void FUN_004fc400(int param_1)
 
     FUN_00487760();
     DAT_0066e508 = DAT_0066e508 | 0x20;
-    for (f.counter = 0; f.counter < DAT_0071760c; f.counter = f.counter + 1) {
+    for (f.counter = 0; f.counter < control_count; f.counter = f.counter + 1) {
         *(unsigned int *)(&DAT_00692fac + f.counter * 0x40) =
             *(unsigned int *)(&DAT_00692fac + f.counter * 0x40) & 0xfffffffc;
     }
     FUN_004f7d80(DAT_0071b33c, DAT_00713d40);
     FUN_00487760();
-    f.rec = (short *)(teams[(int)DAT_006dc7e0].tests[teams[(int)DAT_006dc7e0].test_count].value);
+    f.rec = (short *)(teams[(int)player_team].tests[teams[(int)player_team].test_count].value);
     ((char *)f.rec)[0xc] = 0;
     f.out = (unsigned short *)((char *)f.rec + 0x1a);
     *f.rec = cars[DAT_0058a5f8].driver;
     f.car = (int)*f.rec;
-    strcpy(f.text, (char *)(teams[(int)DAT_006dc7e0].setup_name[DAT_0058a5fc]));
+    strcpy(f.text, (char *)(teams[(int)player_team].setup_name[DAT_0058a5fc]));
     f.cache = strrchr(f.text, 0x5c);
     if (f.cache == (char *)0x0) {
         f.cache = strrchr(f.text, 0x3a);
@@ -89,18 +89,18 @@ void FUN_004fc400(int param_1)
     f.rec[10] = *(short *)(&DAT_0063881a + DAT_0058a5f8 * 0xe);
     f.rec[0xb] = *(short *)(&DAT_0063881c + DAT_0058a5f8 * 0xe);
     f.rec[0x15] = (short)param_1;
-    if (*(int *)(&DAT_006b4804 + DAT_0058a5fc * 0x90 + (int)DAT_006dc7e0 * 0x1b0) != 0) {
+    if (*(int *)(&DAT_006b4804 + DAT_0058a5fc * 0x90 + (int)player_team * 0x1b0) != 0) {
         *f.out = 0x2723;
         f.out = f.out + 2;
     }
     if (param_1 != 0) {
-        f.local_18 = (unsigned int)teams[(int)DAT_006dc7e0].training_area;
-        teams[(int)DAT_006dc7e0].training_result[f.local_18] =
-            teams[(int)DAT_006dc7e0].training_result[f.local_18] + 4;
-        FUN_0046ed50((int)DAT_006dc7e0, drivers[f.car].seat);
+        f.local_18 = (unsigned int)teams[(int)player_team].training_area;
+        teams[(int)player_team].training_result[f.local_18] =
+            teams[(int)player_team].training_result[f.local_18] + 4;
+        FUN_0046ed50((int)player_team, drivers[f.car].seat);
         switch(f.local_18) {
         case 1:
-            if ((teams[(int)DAT_006dc7e0].field_0dd > 10) &&
+            if ((teams[(int)player_team].field_0dd > 10) &&
                 ((rand() * 3) / 0x7fff == 0)) {
                 *f.out = 0x3b40;
             }
@@ -111,7 +111,7 @@ void FUN_004fc400(int param_1)
             break;
         case 2:
             if (((rand() * 10) / 0x7fff == 0) &&
-                (0x1e < teams[(int)DAT_006dc7e0].field_0dd)) {
+                (0x1e < teams[(int)player_team].field_0dd)) {
                 if ((char)drivers[f.car].quickness < 4) {
                     drivers[f.car].quickness++;
                 }
@@ -124,7 +124,7 @@ void FUN_004fc400(int param_1)
             break;
         case 3:
             if (((rand() * 10) / 0x7fff == 0) ||
-                (teams[(int)DAT_006dc7e0].training_result[3] != 0)) {
+                (teams[(int)player_team].training_result[3] != 0)) {
                 *f.out = 0x3b44;
             }
             else {
@@ -145,7 +145,7 @@ void FUN_004fc400(int param_1)
             f.out = f.out + 2;
             break;
         case 5:
-            if ((teams[(int)DAT_006dc7e0].field_0dd < 10) ||
+            if ((teams[(int)player_team].field_0dd < 10) ||
                 ((rand() * 2) / 0x7fff == 0)) {
                 *f.out = 0x3b4c;
             }
@@ -158,8 +158,8 @@ void FUN_004fc400(int param_1)
         }
     }
     for (f.counter = 0; f.counter < 0x13; f.counter = f.counter + 1) {
-        if ((FUN_004ce400((int)DAT_006dc7e0, DAT_0058a5fc, f.counter) != 0) &&
-            ((unsigned char)(&DAT_006b47d6)[f.counter + (int)DAT_006dc7e0 * 0x1b0 + DAT_0058a5fc * 0x90] == 0)) {
+        if ((FUN_004ce400((int)player_team, DAT_0058a5fc, f.counter) != 0) &&
+            ((unsigned char)(&DAT_006b47d6)[f.counter + (int)player_team * 0x1b0 + DAT_0058a5fc * 0x90] == 0)) {
             *f.out = 0x2724;
             *(short *)(f.out + 1) = (short)f.counter;
             f.out = f.out + 2;
@@ -173,11 +173,11 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     f.flag = 0;
-    if (0 < teams[(int)DAT_006dc7e0].test_count) {
+    if (0 < teams[(int)player_team].test_count) {
         f.flag = 1;
-        for (f.counter = 0; f.counter < teams[(int)DAT_006dc7e0].test_count;
+        for (f.counter = 0; f.counter < teams[(int)player_team].test_count;
             f.counter = f.counter + 1) {
-            f.rowptr = (short *)((char *)((int (*)[926])0)[(int)DAT_006dc7e0] + f.counter * 0x34 + (int)&DAT_0069eb30 + 0xbd4);
+            f.rowptr = (short *)((char *)((int (*)[926])0)[(int)player_team] + f.counter * 0x34 + (int)&DAT_0069eb30 + 0xbd4);
             if (FUN_004c3230(0, (int)f.rec[9], (int)f.rec[10], (int)f.rec[0xb], 0,
                 (int)f.rowptr[2], (int)f.rowptr[3], (int)f.rowptr[4]) != 0) {
             }
@@ -190,9 +190,9 @@ void FUN_004fc400(int param_1)
         *f.out = 0x2726;
         f.out = f.out + 2;
     }
-    if (chassis[(int)DAT_006dc7e0][DAT_0058a5fc].season_built ==
-        teams[(int)DAT_006dc7e0].field_af8) {
-        if (teams[(int)DAT_006dc7e0].field_afa < 300) {
+    if (chassis[(int)player_team][DAT_0058a5fc].season_built ==
+        teams[(int)player_team].field_af8) {
+        if (teams[(int)player_team].field_afa < 300) {
             *f.out = 0x2727;
         }
         else {
@@ -201,7 +201,7 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     else {
-        if (teams[(int)DAT_006dc7e0].field_afc < 100) {
+        if (teams[(int)player_team].field_afc < 100) {
             *f.out = 0x272a;
         }
         else {
@@ -210,7 +210,7 @@ void FUN_004fc400(int param_1)
         f.out = f.out + 2;
     }
     ((char *)f.rec)[0xc] = (char)((int)f.out - (int)((char *)f.rec + 0x1a) >> 2);
-    ++teams[(int)DAT_006dc7e0].test_count;
+    ++teams[(int)player_team].test_count;
     FUN_004fb610();
     FUN_00509e50(0x7f00);
 }

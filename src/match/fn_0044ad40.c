@@ -1,11 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044ad40.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "control.h"
 
-extern char DAT_006e8ef0;
+extern char ui_mode;
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
 
 void FUN_0044ad40(int param_1, int param_2, unsigned int param_3)
@@ -17,7 +15,7 @@ void FUN_0044ad40(int param_1, int param_2, unsigned int param_3)
         int local_8;
     } f;
 
-    if (DAT_006e8ef0 == '\n') {
+    if (ui_mode == '\n') {
         f.local_10 = panel_controls[param_1].left - 2;
         f.local_14 = panel_controls[param_1].top - 2;
         f.local_8 = panel_controls[param_2].right - (panel_controls[param_1].left - 2);
@@ -33,7 +31,7 @@ void FUN_0044ad40(int param_1, int param_2, unsigned int param_3)
     }
     if ((param_3 & 2) != 0) {
         param_3 = param_3 & 0xfffffffd;
-        if (DAT_006e8ef0 == '\n') {
+        if (ui_mode == '\n') {
             f.local_8 = panel_controls[param_2].right <= panel_controls[param_1].right ?
                 panel_controls[param_1].right : panel_controls[param_2].right;
             f.local_c = panel_controls[param_2].bottom <= panel_controls[param_1].bottom ?

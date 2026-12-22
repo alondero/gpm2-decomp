@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 
 int FUN_0041a750(unsigned int param_1)
 {
@@ -12,9 +12,9 @@ int FUN_0041a750(unsigned int param_1)
     int iVar3;
     int local_8;
 
-    iVar1 = FUN_004417d0(param_1, 0) - 1;
-    iVar2 = FUN_004417d0(param_1, 1) - 1;
-    iVar3 = FUN_004417d0(param_1, 2);
+    iVar1 = find_driver(param_1, 0) - 1;
+    iVar2 = find_driver(param_1, 1) - 1;
+    iVar3 = find_driver(param_1, 2);
     local_8 = 0;
     if ((iVar1 >= 0) && (drivers[iVar1].field_30 == 1)) {
         local_8 = drivers[iVar1].salary + (unsigned int)local_8;

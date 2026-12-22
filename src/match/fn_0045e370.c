@@ -18,13 +18,13 @@ extern char DAT_006909d9;
 extern int DAT_006909dc;
 extern unsigned short DAT_006909e4;
 extern int DAT_0069c998;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int DAT_006dfb08;
-extern int FUN_00405530();
+extern int draw_line();
 extern int FUN_00407920();
-extern int FUN_0044d6a0();
+extern int show_area();
 extern int FUN_0045e230();
-extern int FUN_0049d850();
+extern int restore_area();
 extern int rand();
 
 void FUN_0045e370(void)
@@ -68,13 +68,13 @@ void FUN_0045e370(void)
     }
     else {
         if (DAT_006909dc == 1) {
-            if (*(short *)(DAT_006907e0 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) - DAT_00680410 > DAT_00680f80) {
+            if (*(short *)(DAT_006907e0 + player_team * 0x24 + DAT_0069c998 * 0xc) - DAT_00680410 > DAT_00680f80) {
                 DAT_00680f80 += 8;
             }
             else {
                 _f.local_8 = 1;
             }
-            if (*(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) - DAT_00680410 > DAT_00680f7c) {
+            if (*(short *)(DAT_00680f90 + player_team * 0x24 + DAT_0069c998 * 0xc) - DAT_00680410 > DAT_00680f7c) {
                 DAT_00680f7c += 7;
             }
             else {
@@ -88,7 +88,7 @@ void FUN_0045e370(void)
         else {
             if (DAT_006909dc == 2) {
                 if (rand() * 2 / 0x7fff == 1) {
-                    if (*(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) - DAT_00680410 > DAT_00680f7c) {
+                    if (*(short *)(DAT_00680f90 + player_team * 0x24 + DAT_0069c998 * 0xc) - DAT_00680410 > DAT_00680f7c) {
                         DAT_00680f7c += rand() * 6 / 0x7fff;
                     }
                     else {
@@ -96,7 +96,7 @@ void FUN_0045e370(void)
                     }
                 }
                 if (rand() * 2 / 0x7fff == 1) {
-                    if (*(short *)(DAT_006907e0 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) - DAT_00680410 > DAT_00680f80) {
+                    if (*(short *)(DAT_006907e0 + player_team * 0x24 + DAT_0069c998 * 0xc) - DAT_00680410 > DAT_00680f80) {
                         DAT_00680f80 += rand() * 6 / 0x7fff;
                     }
                     else {
@@ -124,11 +124,11 @@ void FUN_0045e370(void)
         _f.local_28 = ((&_f.local_18)[0] < _f.local_1c ? (&_f.local_18)[0] : _f.local_1c) < _f.local_28 ? ((&_f.local_18)[0] < _f.local_1c ? (&_f.local_18)[0] : _f.local_1c) : _f.local_28;
         _f.local_20 = (_f.local_20 > _f.local_14 ? _f.local_20 : _f.local_14) > _f.local_10 ? (_f.local_20 > _f.local_14 ? _f.local_20 : _f.local_14) : _f.local_10;
         _f.local_30 = (_f.local_30 > _f.local_1c ? _f.local_30 : _f.local_1c) > _f.local_18 ? (_f.local_30 > _f.local_1c ? _f.local_30 : _f.local_1c) : _f.local_18;
-        FUN_00405530(_f.local_10, _f.local_18, _f.local_14, _f.local_1c, 0xdc);
-        FUN_00405530(_f.local_10 + 5, _f.local_18 - 0xa, _f.local_14 + 5, _f.local_1c - 0xa, 0xb);
-        FUN_00405530(_f.local_10 + 3, _f.local_18 - 5, _f.local_14 + 3, _f.local_1c - 5, 0xa);
+        draw_line(_f.local_10, _f.local_18, _f.local_14, _f.local_1c, 0xdc);
+        draw_line(_f.local_10 + 5, _f.local_18 - 0xa, _f.local_14 + 5, _f.local_1c - 0xa, 0xb);
+        draw_line(_f.local_10 + 3, _f.local_18 - 5, _f.local_14 + 3, _f.local_1c - 5, 0xa);
     }
-    FUN_0044d6a0(0x1e, 0x8c, 0x258, 0xc8);
+    show_area(0x1e, 0x8c, 0x258, 0xc8);
     for (_f.local_2c = DAT_006909e4; DAT_00681192 - 0x18 > _f.local_2c; _f.local_2c += 0x18) {
         _f.local_10 = *(unsigned short *)(DAT_00680600 + _f.local_2c * 4);
         _f.local_18 = *(unsigned short *)(DAT_00680602 + _f.local_2c * 4);
@@ -138,7 +138,7 @@ void FUN_0045e370(void)
         _f.local_28 = ((&_f.local_18)[0] < _f.local_1c ? (&_f.local_18)[0] : _f.local_1c) - 0xa;
         _f.local_20 = (_f.local_10 > _f.local_14 ? _f.local_10 : _f.local_14) + 5;
         _f.local_30 = ((&_f.local_18)[0] > _f.local_1c ? (&_f.local_18)[0] : _f.local_1c) + 5;
-        FUN_0049d850(_f.local_24, _f.local_28, _f.local_20 - _f.local_24, _f.local_30 - _f.local_28);
+        restore_area(_f.local_24, _f.local_28, _f.local_20 - _f.local_24, _f.local_30 - _f.local_28);
     }
     DAT_006909e4 = DAT_006909e4 + 8;
     if (DAT_006909dc == 3) {
@@ -168,29 +168,29 @@ void FUN_0045e370(void)
     }
     else {
         if (DAT_006909dc == 4) {
-            if (*(short *)(DAT_006907e0 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) > DAT_00680f80) {
+            if (*(short *)(DAT_006907e0 + player_team * 0x24 + DAT_0069c998 * 0xc) > DAT_00680f80) {
                 DAT_00680f80++;
             }
             else {
-                if (*(short *)(DAT_006907e0 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) < DAT_00680f80) {
+                if (*(short *)(DAT_006907e0 + player_team * 0x24 + DAT_0069c998 * 0xc) < DAT_00680f80) {
                     DAT_00680f80--;
                 }
             }
-            if (*(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) > DAT_00680f7c) {
+            if (*(short *)(DAT_00680f90 + player_team * 0x24 + DAT_0069c998 * 0xc) > DAT_00680f7c) {
                 DAT_00680f7c++;
             }
             else {
-                if (*(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc) < DAT_00680f7c) {
+                if (*(short *)(DAT_00680f90 + player_team * 0x24 + DAT_0069c998 * 0xc) < DAT_00680f7c) {
                     DAT_00680f7c--;
                 }
             }
             FUN_0045e230(1);
         }
         else {
-            DAT_00680f80 = *(short *)(DAT_006907e0 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc);
-            DAT_00680f7c = *(short *)(DAT_00680f90 + DAT_006dc7e0 * 0x24 + DAT_0069c998 * 0xc);
-            _f.local_c = chassis[DAT_006dc7e0][DAT_0069c998].front_wing;
-            _f.local_4 = chassis[DAT_006dc7e0][DAT_0069c998].rear_wing;
+            DAT_00680f80 = *(short *)(DAT_006907e0 + player_team * 0x24 + DAT_0069c998 * 0xc);
+            DAT_00680f7c = *(short *)(DAT_00680f90 + player_team * 0x24 + DAT_0069c998 * 0xc);
+            _f.local_c = chassis[player_team][DAT_0069c998].front_wing;
+            _f.local_4 = chassis[player_team][DAT_0069c998].rear_wing;
             if (_f.local_c < 1 && _f.local_4 < 1) {
                 DAT_00680f80 -= 0x19;
                 DAT_00680f7c -= 0x19;

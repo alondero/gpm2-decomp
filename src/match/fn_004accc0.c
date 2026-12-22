@@ -7,7 +7,7 @@ extern short DAT_0061b262;
 extern short DAT_00638cf0;
 extern unsigned int DAT_00651108;
 extern short DAT_0066d40a;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern short DAT_0067d9d6;
 extern short DAT_0067db2c;
 extern int DAT_006dc704;
@@ -50,7 +50,7 @@ int FUN_0052bcb0();
 
 void FUN_004accc0(void)
 {
-    if (DAT_0066dc37 != 0) {
+    if (session_type != 0) {
         FUN_004a2100((void *)FUN_00407550);
         DAT_006dc704 = DAT_006e8ed0;
         FUN_00518b90();

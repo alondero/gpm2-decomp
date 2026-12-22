@@ -9,13 +9,13 @@
 #undef strcpy
 #include "car.h"
 
-extern short DAT_00645d00;
+extern short focus_car;
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
-extern char DAT_006dace0;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern int app_instance;
 extern char s__s____s_0071b350[];
-unsigned char * FUN_004087b0(int param_1);
+unsigned char * driver_name(int param_1);
 unsigned int FUN_0051ef20(int param_1);
 int sprintf();
 int strcpy();
@@ -26,10 +26,10 @@ void FUN_004f6370(char *param_1)
     int mm;
     int jj;
 
-    local_8 = (int)DAT_00645d00;
+    local_8 = (int)focus_car;
     if (local_8 == -1) {
-        LoadStringA(DAT_006f7348, 0x2521, &DAT_006dace0, 0xff);
-        mm = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x2521, &text_buffer, 0xff);
+        mm = (int)&text_buffer;
         strcpy(param_1, mm);
     }
     else {
@@ -38,8 +38,8 @@ void FUN_004f6370(char *param_1)
                 local_8 = (int)DAT_00645fe2;
             }
         }
-        LoadStringA(DAT_006f7348, 0x2521, &DAT_006dace0, 0xff);
-        jj = (int)&DAT_006dace0;
-        sprintf(param_1, s__s____s_0071b350, jj, FUN_004087b0((int)cars[local_8].driver));
+        LoadStringA(app_instance, 0x2521, &text_buffer, 0xff);
+        jj = (int)&text_buffer;
+        sprintf(param_1, s__s____s_0071b350, jj, driver_name((int)cars[local_8].driver));
     }
 }

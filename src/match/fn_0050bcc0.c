@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050bcc0.
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_0066d3bc;
 extern short DAT_0066de62;
 extern unsigned char DAT_0066d260;
@@ -24,7 +24,7 @@ void FUN_005329d0();
 void FUN_0050bcc0(void)
 {
     FUN_004076a0();
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         FUN_005329d0(0, 0, 0x73, 0, 0);
     }
     FUN_0050bd90();
@@ -40,7 +40,7 @@ void FUN_0050bcc0(void)
     } else {
         FUN_00518b90();
         FUN_00480420();
-        if (DAT_0057b2ee != 0 && DAT_0057b2ee == 2) {
+        if (network_mode != 0 && network_mode == 2) {
             FUN_00523150();
         }
         if (DAT_0067db2b != 0) {

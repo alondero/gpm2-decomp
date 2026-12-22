@@ -15,18 +15,18 @@
 #undef strchr
 #undef strcpy
 
-extern unsigned char DAT_0069dc50;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069e890;
-extern unsigned char DAT_006aceb0;
-extern unsigned char DAT_006b10e0;
-extern unsigned char DAT_006b1620;
-extern unsigned char DAT_006b30e0;
+extern unsigned char mechanic_names;
+extern unsigned char team_names;
+extern unsigned char engine_names;
+extern unsigned char engineer_names;
+extern unsigned char designer_names;
+extern unsigned char driver_names;
+extern unsigned char commercial_manager_names;
 extern unsigned char DAT_006b3940;
 extern unsigned char DAT_006b60d0;
 extern unsigned char DAT_00716830;
 extern char s_persname_dat_00716834[];
-char * FUN_00477ad0(char *param_1, char *param_2);
+char * trim_name(char *param_1, char *param_2);
 int fclose();
 int fgets();
 int fopen();
@@ -50,8 +50,8 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
-            strcpy(&DAT_0069e0f0 + f.counter++ * 0x14, f.text);
+            trim_name(f.text, f.text);
+            strcpy(&team_names + f.counter++ * 0x14, f.text);
         }
     }
     f.counter = 0;
@@ -61,8 +61,8 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
-            strcpy(&DAT_006b1620 + f.counter++ * 0x15, f.text);
+            trim_name(f.text, f.text);
+            strcpy(&driver_names + f.counter++ * 0x15, f.text);
         }
     }
     f.counter = 0;
@@ -72,8 +72,8 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
-            strcpy(&DAT_006b10e0 + f.counter++ * 0x14, f.text);
+            trim_name(f.text, f.text);
+            strcpy(&designer_names + f.counter++ * 0x14, f.text);
         }
     }
     f.counter = 0;
@@ -83,8 +83,8 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
-            strcpy(&DAT_006aceb0 + f.counter++ * 0x14, f.text);
+            trim_name(f.text, f.text);
+            strcpy(&engineer_names + f.counter++ * 0x14, f.text);
         }
     }
     f.counter = 0;
@@ -94,8 +94,8 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
-            strcpy(&DAT_0069dc50 + f.counter++ * 0x14, f.text);
+            trim_name(f.text, f.text);
+            strcpy(&mechanic_names + f.counter++ * 0x14, f.text);
         }
     }
     f.counter = 0;
@@ -105,8 +105,8 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
-            strcpy(&DAT_006b30e0 + f.counter++ * 0x14, f.text);
+            trim_name(f.text, f.text);
+            strcpy(&commercial_manager_names + f.counter++ * 0x14, f.text);
         }
     }
     f.counter = 0;
@@ -116,8 +116,8 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
-            strcpy(&DAT_0069e890 + f.counter++ * 0x14, f.text);
+            trim_name(f.text, f.text);
+            strcpy(&engine_names + f.counter++ * 0x14, f.text);
         }
     }
     f.counter = 0;
@@ -127,7 +127,7 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
+            trim_name(f.text, f.text);
             strcpy(&DAT_006b60d0 + f.counter++ * 0x14, f.text);
         }
     }
@@ -138,7 +138,7 @@ void FUN_0043b340(void)
             if (f.newline != (char *)0x0) {
                 *f.newline = 0;
             }
-            FUN_00477ad0(f.text, f.text);
+            trim_name(f.text, f.text);
             strcpy(&DAT_006b3940 + f.counter++ * 0x14, f.text);
         }
     }

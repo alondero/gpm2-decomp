@@ -5,8 +5,8 @@ extern char DAT_005beb90;
 extern char DAT_005beb92;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern short DAT_006dc7e0;
-extern int DAT_0071760c;
+extern short player_team;
+extern int control_count;
 extern char DAT_0071a848;
 extern char DAT_0071a84c;
 extern char DAT_0071a850;
@@ -33,10 +33,10 @@ void FUN_004d7960(void)
     if (DAT_0069c998 != 1) {
         FUN_0044e240(3, &DAT_0071a850, 500, 0x199, 0, 0x4027, 0, 5, 0);
         FUN_0044e240(4, &DAT_0071a854, 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);
-        FUN_0044fe20(DAT_0071760c - 1, 0);
+        FUN_0044fe20(control_count - 1, 0);
         iVar1 = iVar1 - 0x8c;
     }
-    if ((abs((int)*(short *)(&DAT_005beb90 + DAT_0069c99c * 0x2a + DAT_006dc7e0 * 0xb7c)) == 4) && (*(int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + DAT_006dc7e0 * 0xb7c) == 0)) {
+    if ((abs((int)*(short *)(&DAT_005beb90 + DAT_0069c99c * 0x2a + player_team * 0xb7c)) == 4) && (*(int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + player_team * 0xb7c) == 0)) {
         FUN_0044e240(5, &DAT_0071a858, 0x23a, 0x135, 0, 0x20, 0, 0xf, 0);
     }
     FUN_004508b0();

@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004ab2b0.
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
-extern char DAT_00645fca;
+extern int network_player;
+extern int network_mode;
+extern char weather_now;
 extern char DAT_0064604c;
 extern char DAT_006b1ca0[];
 extern char DAT_006b1ca2[];
@@ -13,7 +13,7 @@ extern char DAT_006b1caa[];
 extern char DAT_006b1cac[];
 extern char DAT_006b1cb2[];
 extern char DAT_006b1fac[];
-extern int FUN_00506c40();
+extern int send_packet();
 
 void FUN_004ab2b0(void)
 {
@@ -44,7 +44,7 @@ void FUN_004ab2b0(void)
 #pragma pack(pop)
 
     _f.local_4 = 0;
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 == 0) {
+    if (network_mode != 0 && network_player == 0) {
         for (_f.local_16c = 0; *(short *)DAT_006b1fac > _f.local_16c; _f.local_16c++) {
             *(char *)(_f.local_144 + _f.local_16c * 8) = *(char *)(DAT_006b1ca2 + _f.local_16c * 0x1a);
             *(char *)(_f.local_143 + _f.local_16c * 8) = *(char *)(DAT_006b1ca4 + _f.local_16c * 0x1a);
@@ -61,12 +61,12 @@ void FUN_004ab2b0(void)
         _f.local_15e = _f.local_4 / 0x3e8 - _f.local_160 * 0x3c;
         _f.local_15c = _f.local_4 % 0x3e8;
         _f.local_14c = *(char *)DAT_006b1fac;
-        _f.local_14b = DAT_00645fca;
+        _f.local_14b = weather_now;
         _f.local_149 = DAT_0064604c;
         _f.local_14a = 1;
         _f.local_148 = (char)_f.local_160;
         _f.local_147 = (char)_f.local_15e;
         _f.local_146 = _f.local_15c;
-        FUN_00506c40(0x1a, 0, 0xfe, 0, (int)&_f.local_14c, (*(short *)DAT_006b1fac + 1) * 8);
+        send_packet(0x1a, 0, 0xfe, 0, (int)&_f.local_14c, (*(short *)DAT_006b1fac + 1) * 8);
     }
 }

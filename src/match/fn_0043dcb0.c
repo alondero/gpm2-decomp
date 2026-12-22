@@ -6,15 +6,15 @@
 extern char DAT_00697430[];
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern int DAT_006be730;
-extern int DAT_006be744;
+extern int mouse_x;
+extern int panel_y;
 extern int DAT_006e57a4;
-extern int DAT_006e8eec;
-extern int DAT_006f7344;
-extern int DAT_00715090;
+extern int panel_x;
+extern int graphics_buffer;
+extern int panel_control;
 extern int FUN_00406e20();
 extern int FUN_00407470();
-extern int FUN_004091c0();
+extern int draw_picture();
 extern int FUN_0043cc80();
 extern int FUN_0043dc10();
 extern int FUN_00443f30();
@@ -34,9 +34,9 @@ void FUN_0043dcb0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = (DAT_006be730 - DAT_006e57a4) / 0x26;
+    _f.local_8 = (mouse_x - DAT_006e57a4) / 0x26;
     _f.local_4 = *(int *)DAT_00697430;
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         teams[DAT_0069c994].logo = *(char *)DAT_00697430;
     case 1:
@@ -75,7 +75,7 @@ void FUN_0043dcb0(void)
             (*(int *)DAT_00697430)--;
         }
         else {
-            DAT_00715090 = 0;
+            panel_control = 0;
         }
         break;
     case 8:
@@ -83,7 +83,7 @@ void FUN_0043dcb0(void)
             (*(int *)DAT_00697430)++;
         }
         else {
-            DAT_00715090 = 0;
+            panel_control = 0;
         }
         break;
     case 9:
@@ -91,7 +91,7 @@ void FUN_0043dcb0(void)
             *(int *)DAT_00697430 -= 8;
         }
         else {
-            DAT_00715090 = 0;
+            panel_control = 0;
         }
         break;
     case 0xa:
@@ -99,17 +99,17 @@ void FUN_0043dcb0(void)
             *(int *)DAT_00697430 += 8;
         }
         else {
-            DAT_00715090 = 0;
+            panel_control = 0;
         }
         break;
     }
-    if (DAT_00715090 != 0) {
-        _f.local_10 = DAT_006e8eec + 0x19;
-        _f.local_c = DAT_006be744 + 0x37;
+    if (panel_control != 0) {
+        _f.local_10 = panel_x + 0x19;
+        _f.local_c = panel_y + 0x37;
         _f.local_14 = _f.local_4 % 8 * 0x26 + _f.local_10;
         _f.local_18 = _f.local_4 / 8 * 0x26 + _f.local_c;
         FUN_0044b000(_f.local_14 - 2, _f.local_18 - 2, 0x24, 0x24, 0x700);
-        FUN_004091c0(_f.local_4, _f.local_14, _f.local_18, 0x20, 0x20, DAT_006f7344);
+        draw_picture(_f.local_4, _f.local_14, _f.local_18, 0x20, 0x20, graphics_buffer);
         _f.local_14 = *(int *)DAT_00697430 % 8 * 0x26 + _f.local_10;
         _f.local_18 = *(int *)DAT_00697430 / 8 * 0x26 + _f.local_c;
         FUN_0043dc10(_f.local_14 - 2, _f.local_18 - 2, 0x24, 0x24, 0xb);

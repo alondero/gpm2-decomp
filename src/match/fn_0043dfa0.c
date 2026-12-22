@@ -10,12 +10,12 @@ extern char DAT_006b37d0;
 extern char DAT_006b37e4;
 extern short DAT_006b37f8;
 extern short DAT_006b37fa;
-extern int DAT_006be744;
-extern char DAT_006dace0;
-extern int DAT_006e8eec;
-extern int DAT_006f7348;
+extern int panel_y;
+extern char text_buffer;
+extern int panel_x;
+extern int app_instance;
 extern int DAT_00713cf0;
-extern int DAT_0071508c;
+extern int panel_flags;
 extern char DAT_007170b0;
 extern char DAT_007170b4;
 extern char DAT_007170b8;
@@ -38,12 +38,12 @@ void FUN_0043dfa0(void)
     } f;
 
     f.local_14 = DAT_00713cf0;
-    LoadStringA(DAT_006f7348, 0x1194, &DAT_006dace0, 0xff);
-    f.address = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1194, &text_buffer, 0xff);
+    f.address = (int)&text_buffer;
     FUN_00405b30(f.address, 0x158, 0x184, 0, FUN_0043e1b0, FUN_0043e430);
-    DAT_0071508c = DAT_0071508c | 0x20;
-    DAT_006e8eec = 0xf;
-    DAT_006be744 = 0x22;
+    panel_flags = panel_flags | 0x20;
+    panel_x = 0xf;
+    panel_y = 0x22;
     FUN_00449fb0(2);
     for (f.local_18 = 0; f.local_18 < 0x16; f.local_18 = f.local_18 + 1) {
         *f.local_14 = (int)*(short *)(&DAT_006b37d0 + f.local_18 * 2);

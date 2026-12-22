@@ -9,12 +9,12 @@ extern char DAT_00690a10[];
 extern int DAT_0069c994;
 extern int DAT_006b7420;
 extern int DAT_006b7578;
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00[];
+extern char text_buffer[];
+extern short player_team;
+extern char title_buffer[];
 extern char DAT_006e9328;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 extern char DAT_00715ebc[];
 extern char DAT_00715ec0[];
 extern char DAT_00715ec4[];
@@ -23,7 +23,7 @@ extern char DAT_00715ecc[];
 extern char DAT_00715ed0[];
 extern char DAT_00715ed4[];
 extern char DAT_00715ed8[];
-extern int DAT_00717610;
+extern int active_control;
 extern int FUN_00409dc0();
 extern int FUN_0041b090();
 extern int FUN_00423180();
@@ -53,7 +53,7 @@ void FUN_00422a10(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00717610) {
+    switch (active_control) {
     case -1:
         if (DAT_006e9328 == 7) {
             FUN_0046f7d0(2, 4);
@@ -119,18 +119,18 @@ void FUN_00422a10(void)
             strcpy((int)(DAT_0058abc0 + 0x3072), (int)(DAT_00690a10 + 0x64));
             FUN_0044eb90(2, 0);
             if (DAT_006e9328 == 7) {
-                LoadStringA(DAT_006f7348, 0x12c, (int)DAT_006e8a00, 0xff);
-                _f.local_8 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x1fee, (int)DAT_006dace0, 0xff);
-                _f.local_c = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_c, _f.local_8, 0);
+                LoadStringA(app_instance, 0x12c, (int)title_buffer, 0xff);
+                _f.local_8 = (int)title_buffer;
+                LoadStringA(app_instance, 0x1fee, (int)text_buffer, 0xff);
+                _f.local_c = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_c, _f.local_8, 0);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x12c, (int)DAT_006e8a00, 0xff);
-                _f.local_10 = (int)DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x1fed, (int)DAT_006dace0, 0xff);
-                _f.local_14 = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_14, _f.local_10, 0);
+                LoadStringA(app_instance, 0x12c, (int)title_buffer, 0xff);
+                _f.local_10 = (int)title_buffer;
+                LoadStringA(app_instance, 0x1fed, (int)text_buffer, 0xff);
+                _f.local_14 = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_14, _f.local_10, 0);
             }
         }
         return;
@@ -152,15 +152,15 @@ void FUN_00422a10(void)
             }
             FUN_0044eb90(3, 0);
             strcpy((int)(DAT_0058abc0 + 0x30a4), (int)(DAT_00690a10 + 0x96));
-            LoadStringA(DAT_006f7348, 0x2201, (int)DAT_006e8a00, 0xff);
-            _f.local_18 = (int)DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x1ff3, (int)DAT_006dace0, 0xff);
-            _f.local_1c = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_1c, _f.local_18, 0);
+            LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
+            _f.local_18 = (int)title_buffer;
+            LoadStringA(app_instance, 0x1ff3, (int)text_buffer, 0xff);
+            _f.local_1c = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_1c, _f.local_18, 0);
         }
         return;
     case 6:
-        _f.local_4 = FUN_00423180(DAT_006dc7e0, DAT_006e9328, DAT_0069c994, atol((int)(DAT_00690a10 + 0x64)), atol((int)(DAT_00690a10 + 0x96)), atol((int)(DAT_00690a10 + 0xc8)), atol((int)(DAT_00690a10 + 0xfa)));
+        _f.local_4 = FUN_00423180(player_team, DAT_006e9328, DAT_0069c994, atol((int)(DAT_00690a10 + 0x64)), atol((int)(DAT_00690a10 + 0x96)), atol((int)(DAT_00690a10 + 0xc8)), atol((int)(DAT_00690a10 + 0xfa)));
         if (_f.local_4 != 0) {
             FUN_00424d80(_f.local_4, atol((int)(DAT_00690a10 + 0x64)), atol((int)(DAT_00690a10 + 0x96)), atol((int)(DAT_00690a10 + 0xc8)), atol((int)(DAT_00690a10 + 0xfa)));
             if (_f.local_4 == 0x48) {

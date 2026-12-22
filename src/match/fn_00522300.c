@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern unsigned char *DAT_00638ba8;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 int FUN_00489a20();
 int FUN_00514530();
 
@@ -17,7 +17,7 @@ void FUN_00522300(int param_1)
     for (nn = 0; nn < 0x27; nn++) {
         if (teams[cars[nn].team].control == 1) {
             aa = 0;
-            switch (DAT_0066dc37) {
+            switch (session_type) {
             case 5:
                 if (param_1 != 0) {
                     aa = 0;

@@ -25,7 +25,7 @@ extern char s_spons_sidecrsh_edy_00718618[];
 extern char s_spons_tleftarm_edy_007185a4[];
 extern char s_spons_topcrsh_edy_00718540[];
 extern char s_spons_visor_edy_00718520[];
-unsigned int FUN_00403460(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
+unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
 int strcpy();
 
 void FUN_0047a1a0(int param_1, unsigned int param_2, unsigned int param_3)
@@ -90,7 +90,7 @@ void FUN_0047a1a0(int param_1, unsigned int param_2, unsigned int param_3)
         strcpy(local_40, s_spons_general_edy_00718654);
         break;
     }
-    FUN_00403460(local_40, param_3,
+    load_file_block(local_40, param_3,
         *(int *)(&DAT_00718098 + param_1 * 4) * *(int *)(&DAT_00718040 + param_1 * 4) &
         0xffff, param_2);
 }

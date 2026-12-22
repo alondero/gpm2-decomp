@@ -4,11 +4,11 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_0066dc37;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned char session_type;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 
 void FUN_0049d8e0(void)
 {
@@ -22,32 +22,32 @@ void FUN_0049d8e0(void)
         char *slot6;
     } s;
 
-    DAT_006dd4f8 = 10;
-    LoadStringA(DAT_006f7348, 0x12c2, &DAT_006dace0, 0xff);
-    s.slot6 = &DAT_006dace0;
-    FUN_004039a0(s.slot6, 0x1c, 0x22, 0);
-    LoadStringA(DAT_006f7348, 0x1bfb, &DAT_006dace0, 0xff);
-    s.slot5 = &DAT_006dace0;
-    FUN_004039a0(s.slot5, 0x2f, 0x22, 0);
-    LoadStringA(DAT_006f7348, 0x115e, &DAT_006dace0, 0xff);
-    s.slot4 = &DAT_006dace0;
-    FUN_004039a0(s.slot4, 0xa1, 0x22, 0);
-    if (DAT_0066dc37 == '') {
-        LoadStringA(DAT_006f7348, 0x1bfc, &DAT_006dace0, 0xff);
-        s.slot3 = &DAT_006dace0;
-        FUN_004039a0(s.slot3, 0xd7, 0x22, 0);
+    text_colour = 10;
+    LoadStringA(app_instance, 0x12c2, &text_buffer, 0xff);
+    s.slot6 = &text_buffer;
+    draw_text(s.slot6, 0x1c, 0x22, 0);
+    LoadStringA(app_instance, 0x1bfb, &text_buffer, 0xff);
+    s.slot5 = &text_buffer;
+    draw_text(s.slot5, 0x2f, 0x22, 0);
+    LoadStringA(app_instance, 0x115e, &text_buffer, 0xff);
+    s.slot4 = &text_buffer;
+    draw_text(s.slot4, 0xa1, 0x22, 0);
+    if (session_type == 5) {
+        LoadStringA(app_instance, 0x1bfc, &text_buffer, 0xff);
+        s.slot3 = &text_buffer;
+        draw_text(s.slot3, 0xd7, 0x22, 0);
     }
-    else if (DAT_0066dc37 == '') {
-        LoadStringA(DAT_006f7348, 0x3b3d, &DAT_006dace0, 0xff);
-        s.slot2 = &DAT_006dace0;
-        FUN_004039a0(s.slot2, 0xd7, 0x22, 0);
+    else if (session_type == 2) {
+        LoadStringA(app_instance, 0x3b3d, &text_buffer, 0xff);
+        s.slot2 = &text_buffer;
+        draw_text(s.slot2, 0xd7, 0x22, 0);
     }
     else {
-        LoadStringA(DAT_006f7348, 0x1bfd, &DAT_006dace0, 0xff);
-        s.slot1 = &DAT_006dace0;
-        FUN_004039a0(s.slot1, 0xd7, 0x22, 0);
+        LoadStringA(app_instance, 0x1bfd, &text_buffer, 0xff);
+        s.slot1 = &text_buffer;
+        draw_text(s.slot1, 0xd7, 0x22, 0);
     }
-    LoadStringA(DAT_006f7348, 0x922, &DAT_006dace0, 0xff);
-    s.slot0 = &DAT_006dace0;
-    FUN_004039a0(s.slot0, 0x10f, 0x22, 0);
+    LoadStringA(app_instance, 0x922, &text_buffer, 0xff);
+    s.slot0 = &text_buffer;
+    draw_text(s.slot0, 0x10f, 0x22, 0);
 }

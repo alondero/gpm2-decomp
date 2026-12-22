@@ -3,16 +3,16 @@
 
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern unsigned char DAT_0054ccb0;
-extern int DAT_0057b2ea;
+extern int network_players;
 extern unsigned char DAT_00589f00;
 extern unsigned char DAT_00589f1c;
 extern unsigned char DAT_00589f20;
 extern unsigned char DAT_00589f21;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f98a;
+extern unsigned char team_names;
 extern unsigned char DAT_006a8a63;
 extern unsigned char DAT_006a98db;
 extern unsigned char DAT_006aa753;
@@ -45,7 +45,7 @@ void FUN_0044d410(unsigned char param_1)
     for (f.counter = 0; f.counter < 0xe; f.counter = f.counter + 1) {
         teams[f.counter].control = 0;
     }
-    for (f.machine = 0; (DAT_0057b2ea + 0) > f.machine; f.machine = f.machine + 1) {
+    for (f.machine = 0; (network_players + 0) > f.machine; f.machine = f.machine + 1) {
         f.index = (unsigned int)(unsigned char)(&DAT_00589f21)[f.machine * 0x22];
         teams[f.index].difficulty = (&DAT_00589f20)[f.machine * 0x22];
         teams[f.index].control = 1;
@@ -56,9 +56,9 @@ void FUN_0044d410(unsigned char param_1)
         strcpy(&DAT_0054ccb0 + f.machine * 0x46, (char *)f.network[2]);
         FUN_00444910();
     }
-    for (f.machine = 0; (DAT_0057b2ea + 0) > f.machine; f.machine = f.machine + 1) {
+    for (f.machine = 0; (network_players + 0) > f.machine; f.machine = f.machine + 1) {
         strcpy(&DAT_00589f00 + f.machine * 0x22 + 4,
-            &DAT_0069e0f0 + (unsigned int)teams[f.machine].name * 0x14);
+            &team_names + (unsigned int)teams[f.machine].name * 0x14);
     }
     DAT_006aa753 = 2;
     DAT_006a98db = 2;
@@ -66,7 +66,7 @@ void FUN_0044d410(unsigned char param_1)
     FUN_0043c3a0();
     FUN_00509b10(s_sending_DP_MSG_NET_MACHINE_00717540);
     f.ac = 8;
-    f.ab = (unsigned char)DAT_0057b2ea;
+    f.ab = (unsigned char)network_players;
     f.aa = param_1;
     memcpy(f.a9, &DAT_00589f00, 0x88);
     FUN_005397a0(0xfb, &f.ac, 0x8b);

@@ -16,17 +16,17 @@ extern int DAT_006b7414;
 extern char DAT_006b7418;
 extern int DAT_006b7420;
 extern int DAT_006b7578;
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern short player_team;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 extern char DAT_00715d60[];
-extern int DAT_00717610;
+extern int active_control;
 extern int FUN_00405b30();
 extern int FUN_00405f00();
 extern int FUN_00406770();
-extern int FUN_004087b0();
+extern int driver_name();
 extern int FUN_00409dc0();
 extern int FUN_00413200();
 extern int FUN_00418e90();
@@ -58,10 +58,10 @@ void FUN_004189d0(void)
     } _f;
 #pragma pack(pop)
 
-    if (DAT_00717610 >= 0) {
-        _f.local_8 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+    if (active_control >= 0) {
+        _f.local_8 = *(int *)(DAT_00692f9c + (active_control << 6));
     }
-    switch (DAT_00717610) {
+    switch (active_control) {
     case -1:
         FUN_0046f7d0(1, 4);
         break;
@@ -74,11 +74,11 @@ void FUN_004189d0(void)
         break;
     case 2:
         if (atoi((int)(DAT_00690a10 + 0x64)) <= 0) {
-            LoadStringA(DAT_006f7348, 0x2201, (int)DAT_006e8a00, 0xff);
-            _f.local_c = (int)DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x1ff3, (int)DAT_006dace0, 0xff);
-            _f.local_10 = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_10, _f.local_c, 0);
+            LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
+            _f.local_c = (int)title_buffer;
+            LoadStringA(app_instance, 0x1ff3, (int)text_buffer, 0xff);
+            _f.local_10 = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_10, _f.local_c, 0);
             sprintf((int)(DAT_00690a10 + 0x64), (int)DAT_00715d60, drivers[DAT_0069c994].contract_races);
             FUN_0044eb90(2, 0);
         }
@@ -87,20 +87,20 @@ void FUN_004189d0(void)
         FUN_00419220();
         break;
     }
-    if (DAT_00717610 > 5) {
+    if (active_control > 5) {
         switch (_f.local_8) {
         case 1:
-            _f.local_4 = FUN_00419950(DAT_006dc7e0, DAT_0069c994, atol((int)(DAT_00690a10 + 0x32)), atoi((int)(DAT_00690a10 + 0x64)), atol((int)(DAT_00690a10 + 0x96)), atol((int)(DAT_00690a10 + 0xc8)), DAT_0069c99c);
+            _f.local_4 = FUN_00419950(player_team, DAT_0069c994, atol((int)(DAT_00690a10 + 0x32)), atoi((int)(DAT_00690a10 + 0x64)), atol((int)(DAT_00690a10 + 0x96)), atol((int)(DAT_00690a10 + 0xc8)), DAT_0069c99c);
             if (_f.local_4 != 0) {
                 FUN_00426fe0(_f.local_4, atol((int)(DAT_00690a10 + 0x32)), atol((int)(DAT_00690a10 + 0x64)), atol((int)(DAT_00690a10 + 0x96)), atol((int)(DAT_00690a10 + 0xc8)));
                 if (_f.local_4 == 0x47) {
                     DAT_006b7420 = 8;
                     DAT_006b7578 = DAT_0069c994;
                     FUN_00425900(_f.local_4);
-                    FUN_00419450(DAT_006dc7e0, DAT_0069c994, DAT_0069c99c);
+                    FUN_00419450(player_team, DAT_0069c994, DAT_0069c99c);
                 }
                 else {
-                    if (_f.local_4 == 0x48 && drivers[DAT_0069c994].team != DAT_006dc7e0) {
+                    if (_f.local_4 == 0x48 && drivers[DAT_0069c994].team != player_team) {
                         DAT_006b7420 = 8;
                         DAT_006b7578 = DAT_0069c994;
                         FUN_00425900(_f.local_4);
@@ -117,7 +117,7 @@ void FUN_004189d0(void)
             FUN_004281c0();
             return;
         case 2:
-            if (DAT_0069c998 == 1 && drivers[DAT_0069c994].contract_races_left == 0 && drivers[DAT_0069c994].team == DAT_006dc7e0) {
+            if (DAT_0069c998 == 1 && drivers[DAT_0069c994].contract_races_left == 0 && drivers[DAT_0069c994].team == player_team) {
                 FUN_00425900(0x47);
             }
             else {
@@ -126,15 +126,15 @@ void FUN_004189d0(void)
             return;
         case 4:
             DAT_006b7414 = FUN_00418e90(DAT_0069c994);
-            DAT_0069c920 = FUN_004087b0(DAT_0069c994);
-            LoadStringA(DAT_006f7348, 0x198d, (int)DAT_006dace0, 0xff);
-            _f.local_14 = (int)DAT_006dace0;
+            DAT_0069c920 = driver_name(DAT_0069c994);
+            LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
+            _f.local_14 = (int)text_buffer;
             FUN_00405b30(_f.local_14, 0x140, 0x100, 0, (int)DAT_00418f70, (int)DAT_00419000);
-            LoadStringA(DAT_006f7348, 0x12f4, (int)DAT_006dace0, 0xff);
-            _f.local_18 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x12f4, (int)text_buffer, 0xff);
+            _f.local_18 = (int)text_buffer;
             FUN_00405f00(0, _f.local_18, 0, 0, 2, 0x79, 1, 0, 0x5000);
-            LoadStringA(DAT_006f7348, 0x12f5, (int)DAT_006dace0, 0xff);
-            _f.local_1c = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x12f5, (int)text_buffer, 0xff);
+            _f.local_1c = (int)text_buffer;
             FUN_00405f00(0, _f.local_1c, 0, 0, 2, 0x6e, 1, 0, 0x4100);
             FUN_00406770(0);
             return;

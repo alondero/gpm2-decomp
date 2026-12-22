@@ -5,9 +5,9 @@
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_control;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_00412a40(void);
 int FUN_0041ac80(int param_1, int param_2);
@@ -20,7 +20,7 @@ void FUN_0041aef0(void)
     int local_c;
     int local_8;
 
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         FUN_00409dc0(0);
         break;
@@ -28,11 +28,11 @@ void FUN_0041aef0(void)
         FUN_00412a40();
         break;
     case 2:
-        if (DAT_006e8ef0 == '\n') {
-            local_8 = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            local_8 = panel_controls[panel_control].value;
         }
         else {
-            local_8 = page_controls[DAT_00717610].value;
+            local_8 = page_controls[active_control].value;
         }
         if (local_8 > 0x64) {
             FUN_00450ad0();
@@ -49,11 +49,11 @@ void FUN_0041aef0(void)
         }
         break;
     case 3:
-        if (DAT_006e8ef0 == '\n') {
-            local_c = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            local_c = panel_controls[panel_control].value;
         }
         else {
-            local_c = page_controls[DAT_00717610].value;
+            local_c = page_controls[active_control].value;
         }
         if (local_c > 0x64) {
             FUN_00450ad0();

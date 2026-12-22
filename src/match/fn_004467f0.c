@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern unsigned char DAT_0069c8b8;
-extern int DAT_00715090;
+extern int panel_control;
 extern char DAT_00716256;
 extern int FUN_00406e20();
 extern int FUN_00444910();
@@ -21,7 +21,7 @@ void FUN_004467f0(void)
     } _f;
 #pragma pack(pop)
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         _f.local_8 = FUN_004449a0(0);
         teams[_f.local_8].control = 0;
@@ -34,7 +34,7 @@ void FUN_004467f0(void)
         return;
     default:
         _f.local_4 = DAT_0069c8b8;
-        DAT_0069c8b8 = DAT_00715090 - 2;
+        DAT_0069c8b8 = panel_control - 2;
         if (DAT_0069c8b8 != _f.local_4) {
             FUN_00446680(_f.local_4, 1);
             FUN_00446680(DAT_0069c8b8, 1);

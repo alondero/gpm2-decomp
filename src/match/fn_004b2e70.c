@@ -15,7 +15,7 @@ extern unsigned int DAT_0061b248;
 extern unsigned int DAT_0061b254;
 extern unsigned int DAT_0061b258;
 extern unsigned short DAT_006b4754;
-extern unsigned int DAT_006e932c;
+extern unsigned int main_window;
 extern unsigned int DAT_007191ec;
 extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
@@ -35,13 +35,13 @@ void FUN_004b2e70(int param_1, int param_2)
         if (((param_1 == DAT_005caf60) && (DAT_0061b258 == 0)) && (param_2 != -1)) {
             return;
         }
-        if ((char)FUN_004b2f80(param_1, &DAT_005caf70, param_2) == '') {
+        if ((char)FUN_004b2f80(param_1, &DAT_005caf70, param_2) == 1) {
             strcpy(local_68, &DAT_005caf70);
             strcpy(&DAT_007192c0, local_68);
             strcpy(&DAT_007191f8, local_68);
             DAT_0061b254 = 0;
             DAT_007191ec = DAT_0061b248;
-            SetTimer(DAT_006e932c, 0x47, 100, (TIMERPROC)0x0);
+            SetTimer(main_window, 0x47, 100, (TIMERPROC)0x0);
             DAT_0061b258 = 0;
             FUN_004b38b0();
             _DAT_005cb114 = _DAT_005cb114 - 9;

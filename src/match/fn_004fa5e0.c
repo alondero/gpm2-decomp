@@ -26,13 +26,13 @@ extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
 extern unsigned char DAT_006ba644;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006e8a00;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char title_buffer;
+extern int main_window;
+extern int app_instance;
 extern int DAT_00713cf0;
-extern int DAT_00717610;
+extern int active_control;
 extern char DAT_0071b5f8;
 extern char DAT_0071b5fc;
 extern int _DAT_00589fe4;
@@ -68,12 +68,12 @@ void FUN_004fa5e0(void)
     } s;
 
     DAT_00645d02 = 7;
-    if ((DAT_00717610 >= 1) && (DAT_00717610 <= 4)) {
+    if ((active_control >= 1) && (active_control <= 4)) {
         DAT_0069c994 = DAT_0058a600;
         DAT_0069c998 = DAT_0058a5fc;
         DAT_0069c99c = DAT_0058a5f8;
     }
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         break;
     case 4:
@@ -82,24 +82,24 @@ void FUN_004fa5e0(void)
         break;
     case 5:
         DAT_0069c998 = DAT_0058a5fc;
-        teams[DAT_006dc7e0].field_0dd = (char)atoi(&DAT_00690a10 + 0x1c2);
+        teams[player_team].field_0dd = (char)atoi(&DAT_00690a10 + 0x1c2);
         FUN_00465780(4);
         break;
     case 6:
-        teams[DAT_006dc7e0].field_0dd = (char)atoi(&DAT_00690a10 + 0x1c2);
+        teams[player_team].field_0dd = (char)atoi(&DAT_00690a10 + 0x1c2);
         FUN_004fb610();
         break;
     case 7:
-        teams[DAT_006dc7e0].field_0dd = (char)atoi(&DAT_00690a10 + 0x1c2);
-        if (teams[DAT_006dc7e0].test_count < 0xc) {
+        teams[player_team].field_0dd = (char)atoi(&DAT_00690a10 + 0x1c2);
+        if (teams[player_team].test_count < 0xc) {
             FUN_004fbcc0();
         }
         else {
-            LoadStringA(DAT_006f7348, 0x2733, &DAT_006e8a00, 0xff);
-            ff = (int)&DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x2732, &DAT_006dace0, 0xff);
-            ss = (int)&DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, ss, ff, 0);
+            LoadStringA(app_instance, 0x2733, &title_buffer, 0xff);
+            ff = (int)&title_buffer;
+            LoadStringA(app_instance, 0x2732, &text_buffer, 0xff);
+            ss = (int)&text_buffer;
+            FUN_0044d760(main_window, ss, ff, 0);
         }
         break;
     case 8:
@@ -107,7 +107,7 @@ void FUN_004fa5e0(void)
         if ((s.iVar3 + 0) != DAT_0058a5fc) {
             _DAT_00589fe4 = (int)cars[DAT_0058a5f8].driver;
             DAT_0058a5fc = s.iVar3;
-            DAT_0058a5f8 = DAT_006dc7e0 * 3 + s.iVar3;
+            DAT_0058a5f8 = player_team * 3 + s.iVar3;
             if (DAT_006ba644 != 0) {
                 DAT_00589fe0 = 0;
                 s.sVar1 = cars[DAT_0058a5f8].driver;
@@ -147,16 +147,16 @@ void FUN_004fa5e0(void)
         }
         break;
     case 0xc:
-        s.sVar1 = page_controls[DAT_00717610].right;
-        page_controls[DAT_00717610].right = 0x104;
-        FUN_00448b50(DAT_00717610, 0x15, (void *)FUN_004fb070);
-        page_controls[DAT_00717610].right = s.sVar1;
+        s.sVar1 = page_controls[active_control].right;
+        page_controls[active_control].right = 0x104;
+        FUN_00448b50(active_control, 0x15, (void *)FUN_004fb070);
+        page_controls[active_control].right = s.sVar1;
         break;
     case 0xd:
-        s.sVar1 = page_controls[DAT_00717610].right;
-        page_controls[DAT_00717610].right = 0x104;
-        FUN_00448b50(DAT_00717610, 0x14, (void *)FUN_004faff0);
-        page_controls[DAT_00717610].right = s.sVar1;
+        s.sVar1 = page_controls[active_control].right;
+        page_controls[active_control].right = 0x104;
+        FUN_00448b50(active_control, 0x14, (void *)FUN_004faff0);
+        page_controls[active_control].right = s.sVar1;
         break;
     }
 }

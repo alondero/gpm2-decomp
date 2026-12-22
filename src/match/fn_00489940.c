@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern unsigned int DAT_00638ba8;
+extern int unused_0;
 unsigned int FUN_00489a20(int param_1);
 
 void FUN_00489940(int param_1)

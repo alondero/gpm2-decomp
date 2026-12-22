@@ -6,10 +6,10 @@
 
 extern char DAT_005be7c0;
 extern short DAT_00645d02;
-extern char DAT_006dace0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00717610;
+extern char text_buffer;
+extern int main_window;
+extern int app_instance;
+extern int active_control;
 extern char s_Grand_Prix_Manager_2_00715030[];
 extern char s_records_dat_0071abbc[];
 unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
@@ -26,7 +26,7 @@ void FUN_004e5220(void)
 {
     int iVar1;
 
-    switch (DAT_00717610) {
+    switch (active_control) {
     case 0:
         break;
     case 1:
@@ -41,9 +41,9 @@ void FUN_004e5220(void)
         }
         break;
     case 2:
-        LoadStringA(DAT_006f7348, 0x3b84, &DAT_006dace0, 0xff);
-        iVar1 = (int)&DAT_006dace0;
-        if (FUN_0044d760(DAT_006e932c, iVar1, s_Grand_Prix_Manager_2_00715030, 1) == 1) {
+        LoadStringA(app_instance, 0x3b84, &text_buffer, 0xff);
+        iVar1 = (int)&text_buffer;
+        if (FUN_0044d760(main_window, iVar1, s_Grand_Prix_Manager_2_00715030, 1) == 1) {
             FUN_00450160(2, 0);
             FUN_004e54c0();
             FUN_00403510(s_records_dat_0071abbc, &DAT_005be7c0, 0x3c2);

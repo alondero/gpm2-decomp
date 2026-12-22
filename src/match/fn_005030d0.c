@@ -6,9 +6,9 @@ extern int DAT_0054e6c4;
 extern int DAT_0057b2c0;
 extern int DAT_0057b2ce;
 extern int DAT_0069c994;
-extern char DAT_0069e0f0[];
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
+extern char team_names[];
+extern char text_buffer[];
+extern int app_instance;
 extern char DAT_0071b824;
 struct block_314 { char bytes[314]; };
 void *memset(void *, int, unsigned int);
@@ -56,11 +56,11 @@ int FUN_005030d0(int param_1)
     _f.local_148 = 5;
     _f.local_148 = 0;
     _f.local_164 = DAT_0069c994;
-    strcpy((int)&_f.local_20, (int)DAT_0069e0f0);
+    strcpy((int)&_f.local_20, (int)team_names);
     if (param_1 == 0) {
         _f.local_24 = 0;
         _f.local_22 = 1;
-        strcpy((int)&_f.local_20, (int)(DAT_0069e0f0 + 0x14));
+        strcpy((int)&_f.local_20, (int)(team_names + 0x14));
     }
     else {
         if (_f.local_28 == 2) {
@@ -71,8 +71,8 @@ int FUN_005030d0(int param_1)
         return 0;
     }
     if (FUN_00507f70((int)&_f.local_164) == 0) {
-        LoadStringA(DAT_006f7348, 0x3b5c, (int)DAT_006dace0, 0xff);
-        _f.local_168 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x3b5c, (int)text_buffer, 0xff);
+        _f.local_168 = (int)text_buffer;
         MessageBoxA(DAT_0057b2c0, _f.local_168, DAT_0057b2ce, 0x30);
         return 0;
     }

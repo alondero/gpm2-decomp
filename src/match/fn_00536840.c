@@ -15,8 +15,8 @@ extern char DAT_0054cc30;
 extern char DAT_0054ccb0[];
 extern int DAT_0054ce74;
 extern int DAT_0054df30;
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int app_instance;
 extern char DAT_0071c810[];
 extern int DAT_0071c8cc;
 extern int DAT_0071c8dc;
@@ -58,8 +58,8 @@ int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
         sprintf((int)DAT_005424f0, (int)DAT_0071cb98, (int)DAT_0054cb90);
         DAT_0054247c = GetDlgItem(param_1, 0x3f7);
         SetWindowTextA(DAT_0054247c, (int)DAT_005424f0);
-        LoadStringA(DAT_006f7348, 0x3e92, (int)DAT_006dace0, 0xff);
-        _f.local_8 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x3e92, (int)text_buffer, 0xff);
+        _f.local_8 = (int)text_buffer;
         SetWindowTextA(param_1, _f.local_8);
         return 1;
     case 0x111:
@@ -78,8 +78,8 @@ int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
         case 3:
         case 0x3e9:
             if (DAT_0071c8cc == 0) {
-                LoadStringA(DAT_006f7348, 0x3e94, (int)DAT_006dace0, 0xff);
-                _f.local_c = (int)DAT_006dace0;
+                LoadStringA(app_instance, 0x3e94, (int)text_buffer, 0xff);
+                _f.local_c = (int)text_buffer;
                 if (MessageBoxA(param_1, _f.local_c, "Grand Prix Manager 2", 0x24) == 6) {
                     EndDialog(param_1, 0);
                     DAT_0054cc30 = 3;

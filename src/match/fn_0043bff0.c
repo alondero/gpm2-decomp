@@ -6,11 +6,11 @@
 #include <windows.h>
 #undef sprintf
 
-extern char DAT_006dace0;
-extern char DAT_006e8a00;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern char title_buffer;
+extern int app_instance;
 extern short _DAT_00716256;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_00411340(int param_1);
 int FUN_0043c0e0(int param_1, int param_2);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
@@ -26,12 +26,12 @@ void FUN_0043bff0(void)
     local_134 = 0;
     FUN_00411340(0);
     FUN_0044ad40(2, 0xe, 1);
-    LoadStringA((&DAT_006f7348)[0], (int)_DAT_00716256 + 0x1cbb, &DAT_006e8a00, 0xff);
-    iVar1 = (int)&DAT_006e8a00;
-    LoadStringA(DAT_006f7348, 0x1ac6, &DAT_006dace0, 0xff);
-    cc = (int)&DAT_006dace0;
+    LoadStringA((&app_instance)[0], (int)_DAT_00716256 + 0x1cbb, &title_buffer, 0xff);
+    iVar1 = (int)&title_buffer;
+    LoadStringA(app_instance, 0x1ac6, &text_buffer, 0xff);
+    cc = (int)&text_buffer;
     sprintf(local_130, cc, iVar1);
-    FUN_00406de0(local_130, 0x14, 0x10e, 0, 0xdc);
+    draw_panel_text(local_130, 0x14, 0x10e, 0, 0xdc);
     for (; local_134 < 0xd; local_134 = local_134 + 1) {
         FUN_0043c0e0(local_134, 0);
     }

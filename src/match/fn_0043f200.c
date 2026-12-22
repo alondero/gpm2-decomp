@@ -8,11 +8,11 @@
 #include "driver.h"
 
 extern int DAT_0069c998;
-extern int DAT_006be744;
-extern unsigned char DAT_006dace0;
-extern int DAT_006e8eec;
-extern int DAT_006f7348;
-extern int DAT_0071508c;
+extern int panel_y;
+extern unsigned char text_buffer;
+extern int panel_x;
+extern int app_instance;
+extern int panel_flags;
 extern unsigned char DAT_00717100;
 extern unsigned char DAT_00717104;
 extern unsigned char DAT_00717108;
@@ -22,7 +22,7 @@ extern unsigned char DAT_00717114;
 extern unsigned char DAT_00717118;
 int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_00406770(unsigned char param_1);
-unsigned char * FUN_004087b0(int param_1);
+unsigned char * driver_name(int param_1);
 int FUN_00412760(void);
 int FUN_0043f4c0(void);
 int FUN_0043f590(void);
@@ -38,13 +38,13 @@ void FUN_0043f200(void)
 
     mm = 0;
     FUN_00412760();
-    LoadStringA(DAT_006f7348, 0x3b32, &DAT_006dace0, 0xff);
-    jj = &DAT_006dace0;
-    sprintf(pp, jj, FUN_004087b0(DAT_0069c998));
+    LoadStringA(app_instance, 0x3b32, &text_buffer, 0xff);
+    jj = &text_buffer;
+    sprintf(pp, jj, driver_name(DAT_0069c998));
     FUN_00405b30(pp, 0x158, 0x12e, 8, FUN_0043f4c0, FUN_0043f590);
-    DAT_0071508c = DAT_0071508c | 0x20;
-    DAT_006e8eec = 0xf;
-    DAT_006be744 = 0x22;
+    panel_flags = panel_flags | 0x20;
+    panel_x = 0xf;
+    panel_y = 0x22;
     FUN_00449fb0(2);
     for (; mm < 7; mm = mm + 1) {
         switch(mm) {

@@ -10,14 +10,14 @@ extern short DAT_00645d02;
 extern unsigned char DAT_00681190;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006e8a00;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char title_buffer;
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_0044ead0(int a1);
@@ -45,24 +45,24 @@ void FUN_00467de0(void)
     } _f;
 #pragma pack(pop)
 
-    if (DAT_00717610 == 0) {
+    if (active_control == 0) {
         FUN_00409dc0(0);
     }
     else if (DAT_00645d02 == 7) {
-        if (DAT_006e8ef0 == '\n') {
-            _f.local_8 = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            _f.local_8 = panel_controls[panel_control].value;
         }
         else {
-            _f.local_8 = page_controls[DAT_00717610].value;
+            _f.local_8 = page_controls[active_control].value;
         }
         DAT_00681190 = _f.local_8 == 4;
-        switch(DAT_00717610) {
+        switch(active_control) {
         case 1:
-            LoadStringA(DAT_006f7348, 0x2733, &DAT_006e8a00, 0xff);
-            _f.caption = &DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x3b72, &DAT_006dace0, 0xff);
-            _f.text = &DAT_006dace0;
-            if (FUN_0044d760(DAT_006e932c, _f.text, _f.caption, 1) == 1) {
+            LoadStringA(app_instance, 0x2733, &title_buffer, 0xff);
+            _f.caption = &title_buffer;
+            LoadStringA(app_instance, 0x3b72, &text_buffer, 0xff);
+            _f.text = &text_buffer;
+            if (FUN_0044d760(main_window, _f.text, _f.caption, 1) == 1) {
                 FUN_004fccf0();
             }
             break;
@@ -70,11 +70,11 @@ void FUN_00467de0(void)
             FUN_004f9d10();
             break;
         case 3:
-            if (DAT_006e8ef0 == '\n') {
-                _f.local_14 = panel_controls[DAT_00715090].value;
+            if (ui_mode == '\n') {
+                _f.local_14 = panel_controls[panel_control].value;
             }
             else {
-                _f.local_14 = page_controls[DAT_00717610].value;
+                _f.local_14 = page_controls[active_control].value;
             }
             if (_f.local_14 == 4) {
                 FUN_00465780(3);
@@ -85,19 +85,19 @@ void FUN_00467de0(void)
             break;
         case 4:
             DAT_00589fdc = 0;
-            DAT_0069c994 = (int)DAT_006dc7e0;
+            DAT_0069c994 = (int)player_team;
             FUN_0046a170();
             break;
         case 5:
-            DAT_0069c994 = (int)DAT_006dc7e0;
+            DAT_0069c994 = (int)player_team;
             FUN_00458c60();
             break;
         case 6:
-            DAT_0069c994 = (int)DAT_006dc7e0;
+            DAT_0069c994 = (int)player_team;
             FUN_00457140();
             break;
         case 7:
-            DAT_0069c994 = (int)DAT_006dc7e0;
+            DAT_0069c994 = (int)player_team;
             FUN_00453c40();
             break;
         case 8:
@@ -107,11 +107,11 @@ void FUN_00467de0(void)
         }
     }
     else {
-        if (DAT_006e8ef0 == '\n') {
-            _f.local_18 = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            _f.local_18 = panel_controls[panel_control].value;
         }
         else {
-            _f.local_18 = page_controls[DAT_00717610].value;
+            _f.local_18 = page_controls[active_control].value;
         }
         switch(_f.local_18) {
         case 3:

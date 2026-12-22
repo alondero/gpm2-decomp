@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00451200.
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern short DAT_00645d02;
 extern int DAT_0066d1a4;
-extern unsigned char DAT_006adb1e;
-extern short DAT_006dc7e0;
+extern unsigned char season_number;
+extern short player_team;
 extern int FUN_0040b590();
 extern int FUN_00412a50();
 extern int FUN_00453970();
@@ -66,7 +66,7 @@ void FUN_00451200(int param_1)
         return;
     case 0x1b:
         DAT_0066d1a4 = 0;
-        if (FUN_0040b590(DAT_006dc7e0, 3) != 0) {
+        if (FUN_0040b590(player_team, 3) != 0) {
             FUN_00518c80();
         }
         return;
@@ -77,12 +77,12 @@ void FUN_00451200(int param_1)
         FUN_004707e0(param_1 - 0x1c);
         return;
     case 0x1f:
-        if (DAT_006adb1e > 0) {
+        if (season_number > 0) {
             FUN_004c0ca0();
         }
-        if (DAT_0057b2ee != 0) {
-            if (FUN_0040b590(DAT_006dc7e0, 1) != 0) {
-                FUN_004a8ce0(DAT_006dc7e0);
+        if (network_mode != 0) {
+            if (FUN_0040b590(player_team, 1) != 0) {
+                FUN_004a8ce0(player_team);
             }
             return;
         }
@@ -94,7 +94,7 @@ void FUN_00451200(int param_1)
     case 0x21:
     case 0x22:
     case 0x23:
-        if (DAT_006adb1e > 0) {
+        if (season_number > 0) {
             FUN_004c0ca0();
         }
         FUN_004d71d0(param_1 - 0x20);

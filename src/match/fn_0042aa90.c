@@ -6,10 +6,10 @@
 extern char DAT_0042a450[];
 extern char DAT_0042a9b0[];
 extern int DAT_006b7580;
-extern char DAT_006dace0[];
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int FUN_00405b30();
 extern int FUN_00405f00();
 extern int FUN_004066f0();
@@ -35,14 +35,14 @@ void FUN_0042aa90(void)
     } _f;
 #pragma pack(pop)
 
-    LoadStringA(DAT_006f7348, 0x1914, (int)DAT_006dace0, 0xff);
-    _f.local_10 = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x1914, (int)text_buffer, 0xff);
+    _f.local_10 = (int)text_buffer;
     FUN_00405b30(_f.local_10, 0, 0, 1, (int)DAT_0042a450, (int)DAT_0042a9b0);
-    LoadStringA(DAT_006f7348, 0x12f0, (int)DAT_006dace0, 0xff);
-    _f.local_14 = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
+    _f.local_14 = (int)text_buffer;
     FUN_00405f00(0, _f.local_14, 0, 0, 2, 0x6f, 1, 0, 0x4100);
-    LoadStringA(DAT_006f7348, 0x1ef1, (int)DAT_006dace0, 0xff);
-    _f.local_18 = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x1ef1, (int)text_buffer, 0xff);
+    _f.local_18 = (int)text_buffer;
     FUN_00405f00(0, _f.local_18, 0, 0, 2, 0x66, 2, 0, 0x5000);
     _f.local_c = 0;
     DAT_006b7580 = 2;
@@ -54,11 +54,11 @@ void FUN_0042aa90(void)
         }
     }
     if (_f.local_c == 0) {
-        LoadStringA(DAT_006f7348, 0x2201, (int)DAT_006e8a00, 0xff);
-        _f.local_1c = (int)DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x273a, (int)DAT_006dace0, 0xff);
-        _f.local_20 = (int)DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, _f.local_20, _f.local_1c, 0);
+        LoadStringA(app_instance, 0x2201, (int)title_buffer, 0xff);
+        _f.local_1c = (int)title_buffer;
+        LoadStringA(app_instance, 0x273a, (int)text_buffer, 0xff);
+        _f.local_20 = (int)text_buffer;
+        FUN_0044d760(main_window, _f.local_20, _f.local_1c, 0);
         FUN_00406e20(4);
         FUN_00415ee0();
     }

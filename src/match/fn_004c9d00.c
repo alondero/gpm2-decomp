@@ -7,8 +7,8 @@
 #undef qsort
 #include "team.h"
 
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069f2a8;
+extern int unused_0;
+extern int unused_1;
 int FUN_004c9de0(int param_1, int param_2);
 int qsort();
 

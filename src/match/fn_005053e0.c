@@ -27,9 +27,9 @@ extern int DAT_005423fc;
 extern int DAT_00542400;
 extern int DAT_00542404;
 extern char DAT_0057b3d0[];
-extern char DAT_006dace0[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int main_window;
+extern int app_instance;
 extern int DAT_0071b9dc;
 extern int DAT_0071b9fc;
 extern char DAT_0071ba48[];
@@ -132,7 +132,7 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
             DAT_0053e880 = (DAT_0053ecb8 << 3) + DAT_0053ecc0 < 0x190 ? (DAT_0053ecb8 << 3) + DAT_0053ecc0 : 0x190;
             DAT_0053e880 = ((&DAT_0053e880)[0] + 0) > DAT_00541e98 * 3 ? ((&DAT_0053e880)[0] + 0) : DAT_00541e98 * 3;
             SetWindowPos(param_1, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
-            FUN_00503930(param_1, DAT_006e932c);
+            FUN_00503930(param_1, main_window);
         }
         DAT_0053ecc8 = SetBkMode(DAT_00541e9c, 1);
         if (DAT_00542308 == DAT_00542304) {
@@ -141,7 +141,7 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
         }
         else {
             SetWindowPos(param_1, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
-            FUN_00503930(param_1, DAT_006e932c);
+            FUN_00503930(param_1, main_window);
             DAT_0053e87c += 0xa;
             *(int *)DAT_0053e878 += 0xa;
             DrawTextA(DAT_00541e9c, (int)(DAT_0057b3d0 + 4), strlen((int)(DAT_0057b3d0 + 4)), (int)DAT_0053e878, 0x110);
@@ -159,11 +159,11 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
         *(int *)DAT_0057b3d0 = 0;
         break;
     case 1:
-        FUN_00503930(param_1, DAT_006e932c);
-        LoadStringA(DAT_006f7348, 0x12f0, (int)DAT_006dace0, 0xff);
-        _f.local_54 = (int)DAT_006dace0;
+        FUN_00503930(param_1, main_window);
+        LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
+        _f.local_54 = (int)text_buffer;
         strcpy((int)_f.local_34, _f.local_54);
-        DAT_00541e80 = CreateWindowExA(0, "button", (int)_f.local_34, 0x40000001, 0, 0, 0x4b, 0x14, param_1, 0, GetWindowLongA(DAT_006e932c, -6), 0);
+        DAT_00541e80 = CreateWindowExA(0, "button", (int)_f.local_34, 0x40000001, 0, 0, 0x4b, 0x14, param_1, 0, GetWindowLongA(main_window, -6), 0);
         GetWindowRect(DAT_00541e80, (int)DAT_005423f8);
         DAT_00541e98 = DAT_00542400 - *(int *)DAT_005423f8;
         return 0;
@@ -173,8 +173,8 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
             GetTextMetricsA(_f.local_44, (int)DAT_005423b0);
             _f.local_48 = param_4 & 0xffff;
             _f.local_4c = (unsigned int)param_4 >> 0x10 & 0xffff;
-            LoadStringA(DAT_006f7348, 0x12f0, (int)DAT_006dace0, 0xff);
-            _f.local_58 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
+            _f.local_58 = (int)text_buffer;
             sprintf((int)_f.local_34, _f.local_58);
             GetTextExtentPoint32A(_f.local_44, (int)_f.local_34, strlen((int)_f.local_34), (int)&_f.local_40);
             _f.local_50 = _f.local_40 * 2 + 0x14;

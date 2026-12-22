@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041ab00.
 
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
-extern int FUN_00406de0();
+extern char text_buffer[];
+extern int app_instance;
+extern int draw_panel_text();
 extern int FUN_0040bd30();
 extern int FUN_0041ac80();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -32,28 +32,28 @@ void FUN_0041ab00(void)
     FUN_0040bd30(0x2c);
     _f.local_10 = _f.local_4;
     _f.local_4++;
-    LoadStringA(DAT_006f7348, _f.local_10, (int)DAT_006dace0, 0xff);
-    _f.local_c = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_c, 0x23, 0x3c, 4, 0xb);
+    LoadStringA(app_instance, _f.local_10, (int)text_buffer, 0xff);
+    _f.local_c = (int)text_buffer;
+    draw_panel_text(_f.local_c, 0x23, 0x3c, 4, 0xb);
     _f.local_18 = _f.local_4;
     _f.local_4++;
-    LoadStringA(DAT_006f7348, _f.local_18, (int)DAT_006dace0, 0xff);
-    _f.local_14 = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_14, 0x23, _f.local_8, 0, 0x64);
+    LoadStringA(app_instance, _f.local_18, (int)text_buffer, 0xff);
+    _f.local_14 = (int)text_buffer;
+    draw_panel_text(_f.local_14, 0x23, _f.local_8, 0, 0x64);
     _f.local_20 = _f.local_4;
     _f.local_4++;
-    LoadStringA(DAT_006f7348, _f.local_20, (int)DAT_006dace0, 0xff);
-    _f.local_1c = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_1c, 0x9b, _f.local_8, 0, 0x64);
+    LoadStringA(app_instance, _f.local_20, (int)text_buffer, 0xff);
+    _f.local_1c = (int)text_buffer;
+    draw_panel_text(_f.local_1c, 0x9b, _f.local_8, 0, 0x64);
     _f.local_28 = _f.local_4;
     _f.local_4++;
-    LoadStringA(DAT_006f7348, _f.local_28, (int)DAT_006dace0, 0xff);
-    _f.local_24 = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_24, 0xfa, _f.local_8, 0, 0x64);
+    LoadStringA(app_instance, _f.local_28, (int)text_buffer, 0xff);
+    _f.local_24 = (int)text_buffer;
+    draw_panel_text(_f.local_24, 0xfa, _f.local_8, 0, 0x64);
     _f.local_30 = _f.local_4;
     _f.local_4++;
-    LoadStringA(DAT_006f7348, _f.local_30, (int)DAT_006dace0, 0xff);
-    _f.local_2c = (int)DAT_006dace0;
-    FUN_00406de0(_f.local_2c, 0x154, _f.local_8, 0, 0x64);
+    LoadStringA(app_instance, _f.local_30, (int)text_buffer, 0xff);
+    _f.local_2c = (int)text_buffer;
+    draw_panel_text(_f.local_2c, 0x154, _f.local_8, 0, 0x64);
     FUN_0041ac80(0, 0);
 }

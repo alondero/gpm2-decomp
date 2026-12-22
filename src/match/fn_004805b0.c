@@ -10,29 +10,29 @@
 #include "control.h"
 #include "car.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern int DAT_005caf60;
 extern int DAT_0061b258;
 extern short DAT_0061b262;
 extern unsigned int DAT_00638ba8;
-extern short DAT_00645d00;
+extern short focus_car;
 extern char DAT_00645d10;
 extern char DAT_00645d11;
 extern char DAT_00645d12;
 extern char DAT_0066d1cd;
 extern short DAT_0066d264;
 extern char DAT_0066d3b6;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern short DAT_0066e508;
 extern char DAT_0067db2a;
 extern char DAT_0067db2b;
 extern int DAT_006909fc;
-extern short DAT_0069eb24;
-extern unsigned char DAT_006adb1e;
+extern short race_index;
+extern unsigned char season_number;
 extern short DAT_006b4754;
-extern int DAT_006e932c;
-extern int DAT_0071760c;
+extern int main_window;
+extern int control_count;
 extern short DAT_00718778;
 extern char DAT_007187a0;
 extern char DAT_007187a4;
@@ -131,45 +131,45 @@ void FUN_004805b0(void)
     if (((unsigned int)(unsigned short)DAT_0066e508 & 8) == 0) {
         FUN_0044e240(5, &DAT_007187c0, 0, frame.right, 1, 0x4009, 0, 7, 0x11);
     }
-    if ((FUN_004ab610() == 1) || (DAT_0057b2ee != 0)) {
-        FUN_00450010(DAT_0071760c - 1);
+    if ((FUN_004ab610() == 1) || (network_mode != 0)) {
+        FUN_00450010(control_count - 1);
     }
     FUN_0044e7c0(0x1d, 0x244, frame.right, 0x1e, 0x1e, 0x400d);
     FUN_0044e240(0x16, &DAT_007187c4, 0x261, frame.right, 1, 0x401b, 0, 9, 0x11);
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) {
-        FUN_00450010(DAT_0071760c - 2);
-        FUN_00450010(DAT_0071760c - 1);
+    if ((network_mode != 0) && (network_player != 0)) {
+        FUN_00450010(control_count - 2);
+        FUN_00450010(control_count - 1);
     }
     FUN_0044e240(0x1f, &DAT_007187c8, 0x261, 0, 1, 0x77, 0, DAT_0066d3b6 * 2 + 0x33, 0x11);
     for (frame.rowloop = 0, frame.x = 0x193; frame.rowloop < 4; frame.rowloop = frame.rowloop + 1) {
-        if (DAT_00645d00 == -1) {
+        if (focus_car == -1) {
             frame.text[0] = 0;
         }
         else {
             sprintf(frame.text, &DAT_007187cc,
-                (unsigned int)cars[DAT_00645d00].pit_lap[frame.rowloop]);
+                (unsigned int)cars[focus_car].pit_lap[frame.rowloop]);
         }
         FUN_0046f600(frame.rowloop * 0x28 + 0x1a4, frame.x + 5, frame.rowloop * 0x28 + 0x1c1, frame.x + 0x19, 0, 2,
             frame.text, 0x580);
-        page_controls[DAT_0071760c - 1].value = frame.rowloop + 0x37;
-        if (((DAT_00645d00 == -1) ||
-            (cars[DAT_00645d00].pit_lap[frame.rowloop] == 0xff)) ||
-            (FUN_0051ef20((int)DAT_00645d00) == 0)) {
-            FUN_00450010(DAT_0071760c - 1);
+        page_controls[control_count - 1].value = frame.rowloop + 0x37;
+        if (((focus_car == -1) ||
+            (cars[focus_car].pit_lap[frame.rowloop] == 0xff)) ||
+            (FUN_0051ef20((int)focus_car) == 0)) {
+            FUN_00450010(control_count - 1);
         }
     }
     for (frame.rowloop = 0; frame.rowloop < 4; frame.rowloop = frame.rowloop + 1) {
         FUN_0044e800(frame.rowloop + 0x50, frame.rowloop * 0x28 + 0x1a4, frame.x + 5, 0x14, 0x14);
-        if (!(((DAT_00645d00 != -1) &&
-            (cars[DAT_00645d00].pit_lap[frame.rowloop] != 0xff)) &&
-            (FUN_0051ef20((int)DAT_00645d00) != 0))) {
+        if (!(((focus_car != -1) &&
+            (cars[focus_car].pit_lap[frame.rowloop] != 0xff)) &&
+            (FUN_0051ef20((int)focus_car) != 0))) {
         }
         else {
-            FUN_00450010(DAT_0071760c - 1);
+            FUN_00450010(control_count - 1);
         }
     }
     FUN_0044ead0(0);
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
     FUN_00509e50(0x7f00);
     FUN_0050ac70();
     FUN_0050abc0();
@@ -183,19 +183,19 @@ void FUN_004805b0(void)
     FUN_004f55b0();
     FUN_004a1850();
     _DAT_0061b26e = 1;
-    if (((DAT_0066dc37 == 5) && (DAT_0066d1cd == 0)) && (DAT_0067db2b == 0)) {
-        if (DAT_0069eb24 == 0) {
+    if (((session_type == 5) && (DAT_0066d1cd == 0)) && (DAT_0067db2b == 0)) {
+        if (race_index == 0) {
             if ((rand() * 2) / 0x7fff == 0) {
                 FUN_004b4010(0x4b, 0, 1, 0, 0, 0, 0);
             }
             else {
-                FUN_004b4010(0x4b, 0, 2, (unsigned int)(unsigned char)DAT_006adb1e, 0, 0, 0);
+                FUN_004b4010(0x4b, 0, 2, (unsigned int)(unsigned char)season_number, 0, 0, 0);
             }
         }
         else {
             if ((rand() * 2) / 0x7fff == 0) {
-                if (0 < DAT_0069eb24) {
-                    FUN_004b4010(0x4d, 0, 1, (int)DAT_0069eb24, 0, 0, 0);
+                if (0 < race_index) {
+                    FUN_004b4010(0x4d, 0, 1, (int)race_index, 0, 0, 0);
                 }
                 else {
                     FUN_004b4010(0x4d, 0, 2, 0, 0, 0, 0);

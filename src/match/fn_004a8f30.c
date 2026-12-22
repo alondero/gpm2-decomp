@@ -4,14 +4,14 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_mode;
 extern unsigned short DAT_00651b48;
 extern unsigned char DAT_0067db30;
 extern unsigned int DAT_006be738;
 extern unsigned int DAT_006dc704;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_0071760c;
+extern unsigned int main_window;
+extern unsigned int control_count;
 extern unsigned char DAT_00718c44;
 extern char s_dumgame_pcx_00718c38[];
 int FUN_00407550(void);
@@ -33,7 +33,7 @@ void FUN_004a8f30(int param_1)
     int local_8;
 
     FUN_004f4b30();
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         FUN_00523130();
     }
     FUN_00411d80(s_dumgame_pcx_00718c38, 0x104);
@@ -41,7 +41,7 @@ void FUN_004a8f30(int param_1)
         *(unsigned int *)(&DAT_0067db30 + local_8 * 4) = 0;
     }
     DAT_006dc704 = DAT_006be738;
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) {
+    if ((network_mode != 0) && (network_player != 0)) {
         FUN_0044e0e0(FUN_004a9d50, FUN_004aa050, FUN_00407550);
     }
     else {
@@ -49,11 +49,11 @@ void FUN_004a8f30(int param_1)
     }
     FUN_0044e240(2, &DAT_00718c44, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
     if (param_1 != 0) {
-        FUN_00450010(DAT_0071760c - 1);
+        FUN_00450010(control_count - 1);
         FUN_00509e50((LPCSTR)0x7f02);
     }
     FUN_0044ead0(0);
     DAT_00651b48 = (unsigned short)param_1;
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
     FUN_00523130();
 }

@@ -8,7 +8,7 @@ extern char DAT_006811a2[];
 extern char DAT_006811a4[];
 extern char DAT_006811a6[];
 extern int DAT_0068ec62;
-extern int FUN_00405530();
+extern int draw_line();
 extern int FUN_00407da0();
 extern int FUN_004a1b80();
 
@@ -74,10 +74,10 @@ void FUN_004f6ce0(void)
         *(int *)_f.local_2c = FUN_004a1b80(0, -0xa);
         _f.local_1c = *(short *)_f.local_2c * 0x10b / 0x280 + 0x18;
         _f.local_28 = _f.local_2a * 0x93 / 0x1cc + 0x23;
-        FUN_00405530(_f.local_1c, _f.local_28, _f.local_18, _f.local_24, 0x40);
-        FUN_00405530(_f.local_1c + 1, _f.local_28, _f.local_18 + 1, _f.local_24, 0xdc);
-        FUN_00405530(_f.local_1c + 1, _f.local_28, _f.local_18 + 1, _f.local_24, 0x40);
-        FUN_00405530(_f.local_1c + 2, _f.local_28, _f.local_18 + 2, _f.local_24, 0x40);
+        draw_line(_f.local_1c, _f.local_28, _f.local_18, _f.local_24, 0x40);
+        draw_line(_f.local_1c + 1, _f.local_28, _f.local_18 + 1, _f.local_24, 0xdc);
+        draw_line(_f.local_1c + 1, _f.local_28, _f.local_18 + 1, _f.local_24, 0x40);
+        draw_line(_f.local_1c + 2, _f.local_28, _f.local_18 + 2, _f.local_24, 0x40);
         cars[0].x = _f.local_4;
         cars[0].y = _f.local_2;
         cars[0].heading = _f.local_14;

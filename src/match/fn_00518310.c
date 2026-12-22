@@ -3,32 +3,32 @@
 
 #include "car.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern short DAT_00638818[];
-extern unsigned char DAT_0066dc37;
-extern short DAT_00645d00;
+extern unsigned char session_type;
+extern short focus_car;
 extern short DAT_0066d40a;
 extern short DAT_0067d9d6;
 
 int FUN_00518310(int car)
 {
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
-        if (*(short *)&((char *)&cars[0])[car * 0x606 + 0x24] != DAT_0057b2e6) {
+    if (network_mode != 0 && network_player != 0) {
+        if (*(short *)&((char *)&cars[0])[car * 0x606 + 0x24] != network_player) {
             return 0;
         }
     } else {
         if (*(short *)&((char *)&cars[0])[car * 0x606 + 0x1a] < 1) {
             return 0;
         }
-        if ((DAT_0066dc37 == 4 || DAT_0066dc37 == 5) && *(short *)&((char *)&cars[0])[car * 0x606 + 0x1a] <= 1) {
+        if ((session_type == 4 || session_type == 5) && *(short *)&((char *)&cars[0])[car * 0x606 + 0x1a] <= 1) {
             return 0;
         }
     }
     if (DAT_00638818[car * 7] < 1) {
         return 0;
     }
-    if (DAT_00645d00 != car || (*(short *)&((char *)&cars[0])[car * 0x606 + 0x74] & 0x200) != 0) {
+    if (focus_car != car || (*(short *)&((char *)&cars[0])[car * 0x606 + 0x74] & 0x200) != 0) {
         return 0;
     }
     if (DAT_0066d40a == 0 || *(short *)&((char *)&cars[0])[car * 0x606 + 6] == 0x8d) {

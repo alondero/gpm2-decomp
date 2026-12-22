@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x00519640.
 
 extern int DAT_0066d410;
-int FUN_004091c0();
+int draw_picture();
 
 void FUN_00519640()
 {
-    FUN_004091c0(0, 6, 0x37, 0x40, 0x20, &DAT_0066d410);
+    draw_picture(0, 6, 0x37, 0x40, 0x20, &DAT_0066d410);
 }

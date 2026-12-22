@@ -13,8 +13,8 @@ extern int DAT_00638ba8;
 extern char DAT_006adb8b;
 extern char DAT_006b47fa;
 extern unsigned char DAT_006b4808;
-extern short DAT_006dc7e0;
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+extern short player_team;
+int find_driver(unsigned int param_1, unsigned int param_2);
 
 int FUN_004f9db0(int param_1)
 {
@@ -30,11 +30,11 @@ int FUN_004f9db0(int param_1)
         if (2 < frame.candidate) {
             frame.candidate = frame.candidate - 3;
         }
-        frame.result = FUN_004417d0((int)DAT_006dc7e0, frame.candidate);
+        frame.result = find_driver((int)player_team, frame.candidate);
         if (frame.result == 0) goto loop_end;
         if ((((char)drivers[frame.result - 1].field_6b == 0) &&
-            (chassis[DAT_006dc7e0][frame.candidate].season_built >= 0)) &&
-            (chassis[DAT_006dc7e0][frame.candidate].field_88 != 0)) {
+            (chassis[player_team][frame.candidate].season_built >= 0)) &&
+            (chassis[player_team][frame.candidate].field_88 != 0)) {
             cars[DAT_0058a600 * 3 + frame.candidate].status = 1;
             cars[DAT_0058a600 * 3 + frame.candidate].state = 8;
             return frame.candidate;

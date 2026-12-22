@@ -11,16 +11,16 @@ extern int DAT_006973dc;
 extern char DAT_0069c8d0[];
 extern int DAT_0069c994;
 extern char DAT_0069c9b0[];
-extern int DAT_006be744;
-extern char DAT_006dace0[];
+extern int panel_y;
+extern char text_buffer[];
 extern char DAT_006e5724[];
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
 extern char DAT_00717480[];
-extern int DAT_00717610;
+extern int active_control;
 struct block_16 { char bytes[16]; };
 extern int FUN_00406e20();
 extern int FUN_0043b8a0();
@@ -55,11 +55,11 @@ void FUN_0044bad0(void)
     int local_8;
     int local_4_l;
 
-    if (DAT_006e8ef0 == 0xa) {
-        local_dc_f = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+    if (ui_mode == 0xa) {
+        local_dc_f = *(int *)(DAT_006e574c + (panel_control << 6));
     }
     else {
-        local_dc_f = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+        local_dc_f = *(int *)(DAT_00692f9c + (active_control << 6));
     }
     if (local_dc_f == 0xa) {
         local_d4_h = DAT_0069c994;
@@ -67,13 +67,13 @@ void FUN_0044bad0(void)
         if ((local_d4_h + 0) >= DAT_006973dc) {
             local_d4_h = 0;
         }
-        DAT_00715090 = local_d4_h + 5;
+        panel_control = local_d4_h + 5;
         FUN_0044bad0();
         DAT_0069c994 = local_d4_h;
     }
     else {
-        if (DAT_00715090 >= 0 && DAT_00715090 <= 2) {
-            if (DAT_00715090 != 0 && *(int *)(DAT_0069c8d0 + DAT_0069c994 * 4) != 0) {
+        if (panel_control >= 0 && panel_control <= 2) {
+            if (panel_control != 0 && *(int *)(DAT_0069c8d0 + DAT_0069c994 * 4) != 0) {
                 *(struct block_16 *)DAT_005487c0 = *(struct block_16 *)(*(int *)(DAT_0069c8d0 + DAT_0069c994 * 4));
                 DAT_00548778 = (int)DAT_005487c0;
                 DAT_0054e6c0 = DAT_0069c994;
@@ -101,7 +101,7 @@ void FUN_0044bad0(void)
                 free(*(int *)(DAT_0069c8d0 + local_d4_h * 4));
             }
         }
-        switch (DAT_00715090) {
+        switch (panel_control) {
         case 0:
             FUN_00406e20(4);
             FUN_0043b8a0();
@@ -135,9 +135,9 @@ void FUN_0044bad0(void)
                 FUN_0043b8a0();
             }
             if (local_d4_h == 0) {
-                LoadStringA(DAT_006f7348, 0x3e99, (int)DAT_006dace0, 0xff);
-                local_e0_h = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, local_e0_h, "Grand Prix Manager 2", 0);
+                LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
+                local_e0_h = (int)text_buffer;
+                FUN_0044d760(main_window, local_e0_h, "Grand Prix Manager 2", 0);
             }
             return;
         case 2:
@@ -163,18 +163,18 @@ void FUN_0044bad0(void)
                 FUN_0043b8a0();
             }
             if (local_d4_h == 0) {
-                LoadStringA(DAT_006f7348, 0x3e99, (int)DAT_006dace0, 0xff);
-                local_e4_h = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, local_e4_h, "Grand Prix Manager 2", 0);
+                LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
+                local_e4_h = (int)text_buffer;
+                FUN_0044d760(main_window, local_e4_h, "Grand Prix Manager 2", 0);
                 FUN_00538730();
             }
             return;
         default:
-            if (DAT_00715090 - 5 != DAT_0069c994) {
+            if (panel_control - 5 != DAT_0069c994) {
                 local_8 = DAT_0069c994;
-                DAT_0069c994 = DAT_00715090 - 5;
-                FUN_00446c30(*(int *)(DAT_006e5724 + (local_8 + 5 << 6)), local_8 * 0x1e + DAT_006be744 + 0x20, 5, 0, 0x3a9a, local_8, 1);
-                FUN_00446c30(*(int *)(DAT_006e5724 + (DAT_0069c994 + 5 << 6)), DAT_0069c994 * 0x1e + DAT_006be744 + 0x20, 5, 1, 0x3a9a, DAT_0069c994, 1);
+                DAT_0069c994 = panel_control - 5;
+                FUN_00446c30(*(int *)(DAT_006e5724 + (local_8 + 5 << 6)), local_8 * 0x1e + panel_y + 0x20, 5, 0, 0x3a9a, local_8, 1);
+                FUN_00446c30(*(int *)(DAT_006e5724 + (DAT_0069c994 + 5 << 6)), DAT_0069c994 * 0x1e + panel_y + 0x20, 5, 1, 0x3a9a, DAT_0069c994, 1);
             }
             return;
         }

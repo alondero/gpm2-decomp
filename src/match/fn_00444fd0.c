@@ -7,14 +7,14 @@ extern int DAT_0069c99c;
 extern char DAT_006b4710[];
 extern int DAT_0069c994;
 extern char DAT_006b472c[];
-extern int DAT_006be730;
-extern int DAT_006be734;
-extern char DAT_006e8ef0;
-extern int DAT_0071508c;
+extern int mouse_x;
+extern int mouse_y;
+extern char ui_mode;
+extern int panel_flags;
 extern int FUN_00403630();
 extern int FUN_004452f0();
-extern int FUN_0044d6a0();
-extern int FUN_0049d850();
+extern int show_area();
+extern int restore_area();
 
 void FUN_00444fd0(void)
 {
@@ -31,7 +31,7 @@ void FUN_00444fd0(void)
     int local_4_l;
     int local_14_c;
 
-    if (DAT_006e8ef0 == 0xa ? DAT_0071508c & 1 : DAT_00690a00 & 1) {
+    if (ui_mode == 0xa ? panel_flags & 1 : DAT_00690a00 & 1) {
         local_30_d = 0x270f;
         local_28_d = -1;
         for (local_2c_b = 0; local_2c_b < 0xb; local_2c_b++) {
@@ -41,15 +41,15 @@ void FUN_00444fd0(void)
             }
         }
         DAT_0069c994 = local_28_d;
-        DAT_0069c998 = DAT_006be730 - *(short *)(DAT_006b4710 + local_28_d * 2);
-        DAT_0069c99c = DAT_006be734 - *(short *)(DAT_006b472c + local_28_d * 2);
+        DAT_0069c998 = mouse_x - *(short *)(DAT_006b4710 + local_28_d * 2);
+        DAT_0069c99c = mouse_y - *(short *)(DAT_006b472c + local_28_d * 2);
     }
     if (DAT_0069c994 != -1) {
         local_8 = *(short *)(DAT_006b472c + DAT_0069c994 * 2);
         local_4_l = *(short *)(DAT_006b4710 + DAT_0069c994 * 2);
-        FUN_0049d850(local_4_l, local_8, 0x3c, 0x2c);
-        local_14_c = DAT_006be730 - DAT_0069c998;
-        local_20 = DAT_006be734 - DAT_0069c99c;
+        restore_area(local_4_l, local_8, 0x3c, 0x2c);
+        local_14_c = mouse_x - DAT_0069c998;
+        local_20 = mouse_y - DAT_0069c99c;
         local_14_c = (local_14_c < 0x242 ? local_14_c : 0x242) > 0 ? (local_14_c < 0x242 ? local_14_c : 0x242) : 0;
         local_20 = (local_20 < 0x19c ? local_20 : 0x19c) > 0x16 ? (local_20 < 0x19c ? local_20 : 0x19c) : 0x16;
         *(short *)(DAT_006b4710 + DAT_0069c994 * 2) = local_14_c;
@@ -64,6 +64,6 @@ void FUN_00444fd0(void)
             }
         }
         FUN_004452f0(DAT_0069c994);
-        FUN_0044d6a0(local_10_f, local_1c, local_c_g - local_10_f, local_18_c - local_1c);
+        show_area(local_10_f, local_1c, local_c_g - local_10_f, local_18_c - local_1c);
     }
 }

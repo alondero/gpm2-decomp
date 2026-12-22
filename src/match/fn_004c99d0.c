@@ -3,10 +3,8 @@
 
 #include "staff.h"
 
-extern char DAT_0069d25e[];
+extern int unused_0;
 extern char DAT_006ac4fc[];
-extern char DAT_006ad16c[];
-extern char DAT_006b3d4c[];
 extern int FUN_00441650();
 extern int FUN_004416b0();
 extern int FUN_00441710();

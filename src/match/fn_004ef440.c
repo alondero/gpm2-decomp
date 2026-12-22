@@ -5,7 +5,7 @@ extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern unsigned short DAT_006b4754;
 extern char DAT_006be750;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_0071b298;
 int FUN_00407550(void);
 int FUN_0040bd00(void);
@@ -22,7 +22,7 @@ void FUN_004ef440(void)
 {
     int local_8;
 
-    DAT_0069c994 = (int)DAT_006dc7e0;
+    DAT_0069c994 = (int)player_team;
     if (DAT_00645d02 == 10) {
         FUN_0044e0e0(FUN_004ef570, FUN_004efa60, FUN_00407550);
     }

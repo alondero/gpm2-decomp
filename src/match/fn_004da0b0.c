@@ -11,16 +11,16 @@ extern unsigned char DAT_005beb92;
 extern unsigned char DAT_005beb9a;
 extern unsigned char DAT_005beb9e;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
 extern unsigned char DAT_0071a88c;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
-extern unsigned char *PTR_s_Flavio_Briatore_0071d168;
+extern unsigned char *manager_names;
 extern unsigned char *PTR_s_Roger_Entwhistle_0071e588;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00427c40(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
-char * FUN_00477ad0(char *param_1, char *param_2);
+char * trim_name(char *param_1, char *param_2);
 unsigned char * FUN_004a63f0(unsigned int param_1, unsigned int param_2);
 int sprintf();
 
@@ -38,37 +38,37 @@ void FUN_004da0b0(int param_1)
     } f;
 
     f.row = 0x7c;
-    LoadStringA(DAT_006f7348, 0xfe8, &DAT_006dace0, 0xff);
-    f.cache1 = (int)&DAT_006dace0;
-    sprintf(f.text, f.cache1, FUN_00477ad0((&PTR_s_Flavio_Briatore_0071d168)[teams[param_1].manager], f.temp));
-    FUN_004039a0(f.text, 0x78, f.row, 0);
+    LoadStringA(app_instance, 0xfe8, &text_buffer, 0xff);
+    f.cache1 = (int)&text_buffer;
+    sprintf(f.text, f.cache1, trim_name((&manager_names)[teams[param_1].manager], f.temp));
+    draw_text(f.text, 0x78, f.row, 0);
     f.row = f.row + 0x10;
-    LoadStringA(DAT_006f7348, 0xbea, &DAT_006dace0, 0xff);
-    f.cache2 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache2, 0x78, 100, 0);
-    LoadStringA(DAT_006f7348, 0xbeb, &DAT_006dace0, 0xff);
-    f.cache3 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0xbea, &text_buffer, 0xff);
+    f.cache2 = (int)&text_buffer;
+    draw_text(f.cache2, 0x78, 100, 0);
+    LoadStringA(app_instance, 0xbeb, &text_buffer, 0xff);
+    f.cache3 = (int)&text_buffer;
     sprintf(f.text, f.cache3,
         (&PTR_s_Alonso_Oil_0071e380)
         [*(int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + param_1 * 0xb7c)]);
-    FUN_004039a0(f.text, 0x78, 0x57, 0);
+    draw_text(f.text, 0x78, 0x57, 0);
     f.row = f.row + 0x10;
-    LoadStringA(DAT_006f7348, 0xbec, &DAT_006dace0, 0xff);
-    f.cache4 = (int)&DAT_006dace0;
-    FUN_004039a0(f.cache4, 0x78, f.row, 0);
-    LoadStringA(DAT_006f7348, 0xbed, &DAT_006dace0, 0xff);
-    f.cache5 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0xbec, &text_buffer, 0xff);
+    f.cache4 = (int)&text_buffer;
+    draw_text(f.cache4, 0x78, f.row, 0);
+    LoadStringA(app_instance, 0xbed, &text_buffer, 0xff);
+    f.cache5 = (int)&text_buffer;
     sprintf(f.text, f.cache5,
         FUN_004a63f0(&DAT_0071a88c,
         *(unsigned int *)(&DAT_005beb9a + DAT_0069c99c * 0x2a + param_1 * 0xb7c)),
         (unsigned int)*(unsigned short *)(&DAT_005beb9e + DAT_0069c99c * 0x2a + param_1 * 0xb7c));
     f.row = f.row + 0x10;
-    FUN_004039a0(f.text, 0x78, f.row, 0);
+    draw_text(f.text, 0x78, f.row, 0);
     f.row = f.row + 0x10;
     FUN_00427c40((&PTR_s_Roger_Entwhistle_0071e588)
         [*(int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + param_1 * 0xb7c)], 0x122, f.row + 0x20, 0xb);
-    DAT_006dd4f8 = 0xb;
-    FUN_004039a0((&PTR_s_Roger_Entwhistle_0071e588)
+    text_colour = 0xb;
+    draw_text((&PTR_s_Roger_Entwhistle_0071e588)
         [*(int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + param_1 * 0xb7c)], 0x122,
         f.row + 0x32, 0);
 }

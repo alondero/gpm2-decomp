@@ -1,15 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f64d0.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "car.h"
 
-extern unsigned short DAT_00645d00;
+extern unsigned short focus_car;
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
-extern unsigned char DAT_0066dc37;
-extern unsigned int DAT_00715078;
+extern unsigned char session_type;
+extern unsigned int pressed_key;
 int FUN_004f6460(void);
 int FUN_004f6650(void);
 
@@ -19,10 +17,10 @@ void FUN_004f64d0(void)
     int local_c;
     int iVar2;
 
-    switch (DAT_00715078) {
+    switch (pressed_key) {
     case 0x25:
         if (DAT_00645fe0 != 0) {
-            DAT_00645fe2 = DAT_00645d00;
+            DAT_00645fe2 = focus_car;
         }
         DAT_00645fe0 = 0;
         iVar1 = (int)DAT_00645fe2;
@@ -32,7 +30,7 @@ void FUN_004f64d0(void)
             if (iVar1 >= 39) {
                 iVar1 = 0;
             }
-            if (cars[iVar1].status == DAT_0066dc37) {
+            if (cars[iVar1].status == session_type) {
                 break;
             }
         } while (local_c != iVar1);
@@ -41,7 +39,7 @@ void FUN_004f64d0(void)
         break;
     case 0x27:
         if (DAT_00645fe0 != 0) {
-            DAT_00645fe2 = DAT_00645d00;
+            DAT_00645fe2 = focus_car;
         }
         DAT_00645fe0 = 0;
         iVar1 = (int)DAT_00645fe2;
@@ -52,7 +50,7 @@ void FUN_004f64d0(void)
             if (iVar2 <= 0) {
                 iVar1 = 0x26;
             }
-            if (cars[iVar1].status == DAT_0066dc37) {
+            if (cars[iVar1].status == session_type) {
                 break;
             }
         } while (local_c != iVar1);

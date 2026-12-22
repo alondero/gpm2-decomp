@@ -5,11 +5,11 @@
 #include <windows.h>
 
 extern short DAT_00645d02;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
+extern char text_buffer;
+extern short player_team;
 extern int DAT_006e8b04;
-extern int DAT_006f7348;
-extern int DAT_0071760c;
+extern int app_instance;
+extern int control_count;
 int FUN_00407550(void);
 int FUN_0040bd00(void);
 int FUN_004134c0(void);
@@ -34,28 +34,28 @@ void FUN_00413280(void)
     else {
         FUN_0044e0e0(FUN_004134c0, FUN_004148c0, FUN_0040bd00);
     }
-    LoadStringA(DAT_006f7348, 0x18e2, &DAT_006dace0, 0xff);
-    pp = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x18e2, &text_buffer, 0xff);
+    pp = (int)&text_buffer;
     FUN_0044e240(0, pp, 0x154, 0x1a9, 3, 0x6e, 1, 0, 0);
-    LoadStringA(DAT_006f7348, 0x18e3, &DAT_006dace0, 0xff);
-    mm = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x18e3, &text_buffer, 0xff);
+    mm = (int)&text_buffer;
     FUN_0044e240(0, mm, 0x1c2, 0x1a9, 3, 0x6c, 1, 0, 0);
-    LoadStringA(DAT_006f7348, 0x12f0, &DAT_006dace0, 0xff);
-    jj = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
+    jj = (int)&text_buffer;
     FUN_0044e240(0, jj, 0x230, 0x1a9, 2, 0x6f, 1, 0, 0);
-    LoadStringA(DAT_006f7348, 0xcb, &DAT_006dace0, 0xff);
-    gg = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0xcb, &text_buffer, 0xff);
+    gg = (int)&text_buffer;
     FUN_0044e240(0, gg, 5, 0x183, 3, 0x31, 0, 0, 0);
-    LoadStringA(DAT_006f7348, 0xcb, &DAT_006dace0, 0xff);
-    ww = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0xcb, &text_buffer, 0xff);
+    ww = (int)&text_buffer;
     FUN_0044e240(0, ww, 0xdd, 0x183, 3, 0x32, 0, 0, 0);
-    LoadStringA(DAT_006f7348, 0xcb, &DAT_006dace0, 0xff);
-    tt = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0xcb, &text_buffer, 0xff);
+    tt = (int)&text_buffer;
     FUN_0044e240(0, tt, 0x1b0, 0x183, 3, 0x33, 0, 0, 0);
-    if (DAT_006dc7e0 != DAT_006e8b04) {
-        FUN_00450010(DAT_0071760c - 3);
-        FUN_00450010(DAT_0071760c - 2);
-        FUN_00450010(DAT_0071760c - 1);
+    if (player_team != DAT_006e8b04) {
+        FUN_00450010(control_count - 3);
+        FUN_00450010(control_count - 2);
+        FUN_00450010(control_count - 1);
     }
     FUN_0044ead0(0);
 }

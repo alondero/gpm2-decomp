@@ -7,25 +7,25 @@ extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
 extern int DAT_00693078;
 extern int DAT_006930b4;
-extern unsigned char DAT_006dd4f8;
-void FUN_0049d850();
-int FUN_004087b0();
-void FUN_004039a0();
-void FUN_0044d6a0(int a1, int a2, int a3, int a4);
+extern unsigned char text_colour;
+void restore_area();
+int driver_name();
+void draw_text();
+void show_area(int a1, int a2, int a3, int a4);
 
 void FUN_00526450(int draw)
 {
     int text;
 
-    FUN_0049d850(DAT_006930b4 + 0x44, DAT_00693078 + 4, 0x76, 0x10);
+    restore_area(DAT_006930b4 + 0x44, DAT_00693078 + 4, 0x76, 0x10);
     if (DAT_00645fe0 != 0) {
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xb;
     } else {
-        DAT_006dd4f8 = 0x64;
+        text_colour = 0x64;
     }
-    text = FUN_004087b0(cars[DAT_00645fe2].driver);
-    FUN_004039a0(text, DAT_006930b4 + 0x44, DAT_00693078 + 4, 0);
+    text = driver_name(cars[DAT_00645fe2].driver);
+    draw_text(text, DAT_006930b4 + 0x44, DAT_00693078 + 4, 0);
     if (draw != 0) {
-        FUN_0044d6a0(DAT_006930b4 + 0x44, DAT_00693078 + 4, 0x76, 0x10);
+        show_area(DAT_006930b4 + 0x44, DAT_00693078 + 4, 0x76, 0x10);
     }
 }

@@ -4,10 +4,10 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 
 void FUN_004280b0(void)
 {
@@ -16,16 +16,16 @@ void FUN_004280b0(void)
     int ss;
     int kk;
     kk = 200;
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x19b4, &DAT_006dace0, 0xff);
-    ff = (int)&DAT_006dace0;
-    FUN_004039a0(ff, 0x15e, kk, 0);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x19b4, &text_buffer, 0xff);
+    ff = (int)&text_buffer;
+    draw_text(ff, 0x15e, kk, 0);
     kk = kk + 0x10;
-    LoadStringA(DAT_006f7348, 0x19b5, &DAT_006dace0, 0xff);
-    ss = (int)&DAT_006dace0;
-    FUN_004039a0(ss, 0x15e, kk, 0);
+    LoadStringA(app_instance, 0x19b5, &text_buffer, 0xff);
+    ss = (int)&text_buffer;
+    draw_text(ss, 0x15e, kk, 0);
     kk = kk + 0x10;
-    LoadStringA(DAT_006f7348, 0x19b6, &DAT_006dace0, 0xff);
-    cc = (int)&DAT_006dace0;
-    FUN_004039a0(cc, 0x15e, kk, 0);
+    LoadStringA(app_instance, 0x19b6, &text_buffer, 0xff);
+    cc = (int)&text_buffer;
+    draw_text(cc, 0x15e, kk, 0);
 }

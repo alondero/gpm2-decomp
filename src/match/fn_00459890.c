@@ -6,21 +6,20 @@
 #include "control.h"
 #include "chassis.h"
 
-extern int DAT_0057b2ee;
+extern int unused_0;
+extern int network_mode;
 extern short DAT_00645d02;
-extern char DAT_00692f9c;
 extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern char DAT_006b3d28;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006e574c;
-extern unsigned char DAT_006e8a00;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char title_buffer;
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
+extern int panel_control;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_0044ead0(int a1);
@@ -62,7 +61,7 @@ void FUN_00459890(void)
 
     _f.local_8 = 0;
     _f.iVar2 = 0;
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         if ((DAT_00645d02 != 5) && (DAT_00645d02 != 7)) {
             FUN_00409dc0(0);
@@ -80,7 +79,7 @@ void FUN_00459890(void)
         if (DAT_00645d02 == 6) {
             FUN_00462e60(1);
         }
-        else if (DAT_006dc7e0 == DAT_0069c994) {
+        else if (player_team == DAT_0069c994) {
             if (FUN_004655a0(DAT_0069c994, DAT_0069c998) != 0) {
                 FUN_0045f220();
             }
@@ -88,11 +87,11 @@ void FUN_00459890(void)
             }
         }
         else {
-            LoadStringA(DAT_006f7348, 0x1a1e, &DAT_006e8a00, 0xff);
-            _f.caption = &DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x1a1d, &DAT_006dace0, 0xff);
-            _f.text = &DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.text, _f.caption, 0);
+            LoadStringA(app_instance, 0x1a1e, &title_buffer, 0xff);
+            _f.caption = &title_buffer;
+            LoadStringA(app_instance, 0x1a1d, &text_buffer, 0xff);
+            _f.text = &text_buffer;
+            FUN_0044d760(main_window, _f.text, _f.caption, 0);
         }
         break;
     case 3:
@@ -102,7 +101,7 @@ void FUN_00459890(void)
         else if (DAT_00645d02 == 5) {
             FUN_00532960(0, DAT_0069c994 * 3 + DAT_0069c998, 9,
                 chassis[DAT_0069c994][DAT_0069c998].driver_aids, 0);
-            FUN_005135d0((int)DAT_006dc7e0, DAT_0069c998, 0);
+            FUN_005135d0((int)player_team, DAT_0069c998, 0);
         }
         else if (DAT_00645d02 == 6) {
             FUN_00477b50();
@@ -118,57 +117,57 @@ void FUN_00459890(void)
         _f.local_8 = FUN_00459df0(DAT_0069c998);
         break;
     default:
-        if (DAT_006e8ef0 == '\n') {
-            _f.local_1c = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            _f.local_1c = panel_controls[panel_control].value;
         }
         else {
-            _f.local_1c = page_controls[DAT_00717610].value;
+            _f.local_1c = page_controls[active_control].value;
         }
         if (_f.local_1c >= 100) {
             FUN_00450ad0();
             return;
         }
         else {
-            if (DAT_006dc7e0 != DAT_0069c994) {
-                LoadStringA(DAT_006f7348, 0x19d7, &DAT_006e8a00, 0xff);
-                _f.caption2 = &DAT_006e8a00;
-                LoadStringA(DAT_006f7348, 0x1a04, &DAT_006dace0, 0xff);
-                _f.text2 = &DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.text2, _f.caption2, 0);
+            if (player_team != DAT_0069c994) {
+                LoadStringA(app_instance, 0x19d7, &title_buffer, 0xff);
+                _f.caption2 = &title_buffer;
+                LoadStringA(app_instance, 0x1a04, &text_buffer, 0xff);
+                _f.text2 = &text_buffer;
+                FUN_0044d760(main_window, _f.text2, _f.caption2, 0);
             }
             else {
                 if (FUN_004655a0(DAT_0069c994, DAT_0069c998) != 0) {
                     DAT_006b3d28 = 1;
-                    if (DAT_006e8ef0 == '\n') {
-                        _f.local_28 = panel_controls[DAT_00715090].value;
+                    if (ui_mode == '\n') {
+                        _f.local_28 = panel_controls[panel_control].value;
                     }
                     else {
-                        _f.local_28 = page_controls[DAT_00717610].value;
+                        _f.local_28 = page_controls[active_control].value;
                     }
                     if (FUN_0049d370(_f.local_28) != 0) {
                         chassis[DAT_0069c994][DAT_0069c998].field_56[6] = 0;
                     }
-                    if (DAT_006e8ef0 == '\n') {
-                        _f.local_2c = panel_controls[DAT_00715090].value;
+                    if (ui_mode == '\n') {
+                        _f.local_2c = panel_controls[panel_control].value;
                     }
                     else {
-                        _f.local_2c = page_controls[DAT_00717610].value;
+                        _f.local_2c = page_controls[active_control].value;
                     }
                     chassis[DAT_0069c994][DAT_0069c998].driver_aids =
                         chassis[DAT_0069c994][DAT_0069c998].driver_aids ^
                         (1 << _f.local_2c);
                     chassis[DAT_0069c994][DAT_0069c998].weight =
                         FUN_00459eb0(DAT_0069c994, DAT_0069c998);
-                    if (DAT_006e8ef0 == '\n') {
-                        _f.local_30 = panel_controls[DAT_00715090].value;
+                    if (ui_mode == '\n') {
+                        _f.local_30 = panel_controls[panel_control].value;
                     }
                     else {
-                        _f.local_30 = page_controls[DAT_00717610].value;
+                        _f.local_30 = page_controls[active_control].value;
                     }
                     FUN_00459650(_f.local_30, 1);
                     FUN_0045a1d0(DAT_0069c994, DAT_0069c998, 0xf, 0x31, 1);
                 }
-                if ((DAT_0057b2ee != 0) && (DAT_00645d02 == 0)) {
+                if ((network_mode != 0) && (DAT_00645d02 == 0)) {
                     _f.row = DAT_0069c994 * 3 + DAT_0069c998;
                     _f.iVar2 = chassis[DAT_0069c994][DAT_0069c998].driver_aids;
                     FUN_005329d0(0, _f.row, 0xca, _f.iVar2, 0);

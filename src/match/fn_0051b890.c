@@ -3,17 +3,17 @@
 
 #include "car.h"
 
-extern short DAT_00645d00;
+extern short focus_car;
 extern char DAT_00646670[];
-extern char DAT_006dace0[];
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern char text_colour;
+extern int app_instance;
 extern char DAT_0071c268[];
 extern char DAT_0071c26c[];
 extern int FUN_00403950();
-extern int FUN_004039a0();
-extern int FUN_00405530();
-extern int FUN_004087b0();
+extern int draw_text();
+extern int draw_line();
+extern int driver_name();
 extern int FUN_0047c3e0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -48,37 +48,37 @@ void FUN_0051b890(void)
     _f.local_64 = 0x41;
     _f.local_58 = 0;
     _f.local_50 = 0;
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x2335, (int)DAT_006dace0, 0xff);
-    _f.local_68 = (int)DAT_006dace0;
-    FUN_004039a0(_f.local_68, 0x1e, 0x12, 9);
-    LoadStringA(DAT_006f7348, 0x2336, (int)DAT_006dace0, 0xff);
-    _f.local_6c = (int)DAT_006dace0;
-    _f.local_60 = FUN_004039a0(_f.local_6c, 0x1e, 0x32, 9);
-    DAT_006dd4f8 = 0xe0;
-    FUN_004039a0(FUN_004087b0(cars[DAT_00645d00].driver), _f.local_60, 0x32, 9);
-    FUN_00405530(_f.local_48 - 6, _f.local_44 + 1, 0x212, _f.local_44 + 1, 0xa);
-    FUN_00405530(_f.local_48 - 6, _f.local_44 - _f.local_54, _f.local_48 - 6, _f.local_44 + 1, 0xa);
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x2335, (int)text_buffer, 0xff);
+    _f.local_68 = (int)text_buffer;
+    draw_text(_f.local_68, 0x1e, 0x12, 9);
+    LoadStringA(app_instance, 0x2336, (int)text_buffer, 0xff);
+    _f.local_6c = (int)text_buffer;
+    _f.local_60 = draw_text(_f.local_6c, 0x1e, 0x32, 9);
+    text_colour = 0xe0;
+    draw_text(driver_name(cars[focus_car].driver), _f.local_60, 0x32, 9);
+    draw_line(_f.local_48 - 6, _f.local_44 + 1, 0x212, _f.local_44 + 1, 0xa);
+    draw_line(_f.local_48 - 6, _f.local_44 - _f.local_54, _f.local_48 - 6, _f.local_44 + 1, 0xa);
     for (_f.local_5c = 1; _f.local_5c < 0x53; _f.local_5c++) {
-        if (*(char *)(DAT_00646670 + _f.local_5c + DAT_00645d00 * 0x5a) > 0x1b || cars[DAT_00645d00].lap <= _f.local_5c) {
+        if (*(char *)(DAT_00646670 + _f.local_5c + focus_car * 0x5a) > 0x1b || cars[focus_car].lap <= _f.local_5c) {
             break;
         }
-        _f.local_4c = 0x1b - *(char *)(DAT_00646670 + _f.local_5c + DAT_00645d00 * 0x5a) << 3;
+        _f.local_4c = 0x1b - *(char *)(DAT_00646670 + _f.local_5c + focus_car * 0x5a) << 3;
         FUN_0047c3e0(_f.local_5c * 7 + 0x18, _f.local_44, 4, -_f.local_4c, 4, 6, 0xdc, 0xca, 0xbc);
         if ((_f.local_5c - 1) / 5 * 5 == _f.local_5c - 1) {
-            DAT_006dd4f8 = 0xdc;
-            sprintf((int)_f.local_40, (int)DAT_0071c268, *(char *)(DAT_00646670 + _f.local_5c + DAT_00645d00 * 0x5a) + 1);
-            FUN_004039a0((int)_f.local_40, _f.local_5c * 7 + 0x1b, 0x6e, 0);
-            DAT_006dd4f8 = 0xb;
+            text_colour = 0xdc;
+            sprintf((int)_f.local_40, (int)DAT_0071c268, *(char *)(DAT_00646670 + _f.local_5c + focus_car * 0x5a) + 1);
+            draw_text((int)_f.local_40, _f.local_5c * 7 + 0x1b, 0x6e, 0);
+            text_colour = 0xb;
             sprintf((int)_f.local_40, (int)DAT_0071c26c, _f.local_5c);
-            FUN_004039a0((int)_f.local_40, _f.local_5c * 7 + 0x1b, 0x168, 0);
+            draw_text((int)_f.local_40, _f.local_5c * 7 + 0x1b, 0x168, 0);
         }
     }
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x2337, (int)DAT_006dace0, 0xff);
-    _f.local_70 = (int)DAT_006dace0;
-    FUN_004039a0(_f.local_70, 0x12c, 0x179, 0);
-    LoadStringA(DAT_006f7348, 0x2338, (int)DAT_006dace0, 0xff);
-    _f.local_74 = (int)DAT_006dace0;
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x2337, (int)text_buffer, 0xff);
+    _f.local_70 = (int)text_buffer;
+    draw_text(_f.local_70, 0x12c, 0x179, 0);
+    LoadStringA(app_instance, 0x2338, (int)text_buffer, 0xff);
+    _f.local_74 = (int)text_buffer;
     FUN_00403950(_f.local_74, 0xb, 0xaa, 0);
 }

@@ -7,8 +7,8 @@
 #undef WinGBitBlt
 
 extern unsigned char DAT_0058abcc;
-extern unsigned int DAT_006f7380;
-extern unsigned int DAT_00713cf4;
+extern unsigned int memory_dc;
+extern unsigned int palette;
 extern int DAT_0071b33c;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
@@ -23,8 +23,8 @@ void FUN_004f8570(void)
         hWnd = *(HWND *)((int)&DAT_0058abcc + DAT_0071b33c * 0x555a);
         GetClientRect(hWnd, &local_18);
         local_8 = GetDC(hWnd);
-        FUN_00408740(local_8, DAT_00713cf4, 0);
-        WinGBitBlt(local_8, local_18.left, local_18.top, local_18.right, local_18.bottom, DAT_006f7380,
+        FUN_00408740(local_8, palette, 0);
+        WinGBitBlt(local_8, local_18.left, local_18.top, local_18.right, local_18.bottom, memory_dc,
             local_18.left, local_18.top);
         ReleaseDC(hWnd, local_8);
     }

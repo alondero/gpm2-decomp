@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502130.
 
-extern int DAT_0057b2e6;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006dace0[];
-extern int DAT_006f7348;
-extern int DAT_006e932c;
+extern int network_player;
+extern short player_team;
+extern unsigned char text_buffer[];
+extern int app_instance;
+extern int main_window;
 extern unsigned char DAT_00715080;
 void FUN_00508030();
 void FUN_0040d760();
@@ -23,7 +23,7 @@ void FUN_00502130(int command)
     char *text;
 
     FUN_00508030();
-    DAT_006dc7e0 = DAT_0057b2e6;
+    player_team = network_player;
     FUN_0040d760();
     FUN_00507e90();
     switch (command) {
@@ -35,10 +35,10 @@ void FUN_00502130(int command)
     case 0x6f:
         break;
     case 0x20:
-        if (DAT_0057b2e6 != 0) {
-            LoadStringA(DAT_006f7348, 0x3b5e, (char *)DAT_006dace0, 0xff);
-            text = (char *)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, text, "Grand Prix Manager 2", 0);
+        if (network_player != 0) {
+            LoadStringA(app_instance, 0x3b5e, (char *)text_buffer, 0xff);
+            text = (char *)text_buffer;
+            FUN_0044d760(main_window, text, "Grand Prix Manager 2", 0);
         }
         DAT_00715080 = 0xff;
         FUN_004accc0();

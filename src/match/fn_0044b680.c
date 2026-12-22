@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x0044b680.
 
 extern int DAT_0054e6c0;
-extern int DAT_0057b2ea;
+extern int network_players;
 extern int DAT_00589fc4;
 extern char DAT_00692f9c[];
 extern int DAT_0069c994;
-extern int DAT_006be744;
+extern int panel_y;
 extern char DAT_006e5724[];
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
-extern int DAT_00717610;
+extern char ui_mode;
+extern int panel_control;
+extern int active_control;
 extern int FUN_00406e20();
 extern int FUN_0043b8a0();
 extern int FUN_00446ac0();
@@ -37,9 +37,9 @@ void FUN_0044b680(void)
     } _f;
 #pragma pack(pop)
 
-    if (DAT_00715090 < 3) {
+    if (panel_control < 3) {
         if (DAT_0069c994 == 1) {
-            switch (DAT_00715090) {
+            switch (panel_control) {
             case 0:
                 FUN_00406e20(4);
                 FUN_0043b8a0();
@@ -48,9 +48,9 @@ void FUN_0044b680(void)
             case 2:
                 DAT_00589fc4 = 0;
                 DAT_0054e6c0 = 1;
-                if (FUN_005030d0(DAT_00715090 == 2 ? 1 : 0) != 0) {
+                if (FUN_005030d0(panel_control == 2 ? 1 : 0) != 0) {
                     FUN_00406e20(4);
-                    DAT_0057b2ea = 2;
+                    network_players = 2;
                     FUN_0044c2b0();
                 }
                 else {
@@ -61,49 +61,49 @@ void FUN_0044b680(void)
             }
         }
         else {
-            if (DAT_00715090 == 1) {
+            if (panel_control == 1) {
                 FUN_00406e20(4);
                 FUN_0043b8a0();
                 return;
             }
         }
     }
-    if (DAT_006e8ef0 == 0xa) {
-        _f.local_8 = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+    if (ui_mode == 0xa) {
+        _f.local_8 = *(int *)(DAT_006e574c + (panel_control << 6));
     }
     else {
-        _f.local_8 = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+        _f.local_8 = *(int *)(DAT_00692f9c + (active_control << 6));
     }
     if (_f.local_8 == 0xa) {
         if (DAT_0069c994 == 1) {
-            DAT_00715090 = 4;
+            panel_control = 4;
         }
         else {
-            DAT_00715090 = 3;
+            panel_control = 3;
         }
         FUN_0044b680();
         return;
     }
     else {
-        if (DAT_006e8ef0 == 0xa) {
-            _f.local_c = *(int *)(DAT_006e574c + (DAT_00715090 << 6));
+        if (ui_mode == 0xa) {
+            _f.local_c = *(int *)(DAT_006e574c + (panel_control << 6));
         }
         else {
-            _f.local_c = *(int *)(DAT_00692f9c + (DAT_00717610 << 6));
+            _f.local_c = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         if (_f.local_c == 0xb) {
-            DAT_00715090 = 0;
+            panel_control = 0;
             FUN_0044b680();
         }
     }
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         DAT_00589fc4 = 0;
         switch (DAT_0069c994) {
         case 1:
             DAT_0054e6c0 = 1;
             if (FUN_005030d0(0) != 0) {
-                DAT_0057b2ea = 2;
+                network_players = 2;
                 FUN_0044c2b0();
             }
             else {
@@ -153,11 +153,11 @@ void FUN_0044b680(void)
         return;
     case 3:
     case 4:
-        if (DAT_00715090 - 2 != DAT_0069c994) {
+        if (panel_control - 2 != DAT_0069c994) {
             _f.local_4 = DAT_0069c994;
-            DAT_0069c994 = DAT_00715090 - 2;
-            FUN_00446ac0(*(int *)(DAT_006e5724 + (_f.local_4 + 2 << 6)), (_f.local_4 - 1) * 0x1e + DAT_006be744 + 0x20, 3, 0, 0x3a9a, _f.local_4 - 1, 1);
-            FUN_00446ac0(*(int *)(DAT_006e5724 + (DAT_0069c994 + 2 << 6)), (DAT_0069c994 - 1) * 0x1e + DAT_006be744 + 0x20, 3, 1, 0x3a9a, DAT_0069c994 - 1, 1);
+            DAT_0069c994 = panel_control - 2;
+            FUN_00446ac0(*(int *)(DAT_006e5724 + (_f.local_4 + 2 << 6)), (_f.local_4 - 1) * 0x1e + panel_y + 0x20, 3, 0, 0x3a9a, _f.local_4 - 1, 1);
+            FUN_00446ac0(*(int *)(DAT_006e5724 + (DAT_0069c994 + 2 << 6)), (DAT_0069c994 - 1) * 0x1e + panel_y + 0x20, 3, 1, 0x3a9a, DAT_0069c994 - 1, 1);
             FUN_0044b5d0(1);
             FUN_0044b490(1);
         }

@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004039a0.
 
-extern char DAT_006dd4f8;
+extern char text_colour;
 extern int DAT_006dfb08;
 extern int DAT_006e5714;
 extern int DAT_006e5718;
 extern int FUN_00403d60(char, int);
-extern int FUN_00405530();
+extern int draw_line();
 extern int FUN_00408b40(char, int);
 
-int FUN_004039a0(int param_1, int param_2, int param_3, int param_4)
+int draw_text(int param_1, int param_2, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
@@ -43,12 +43,12 @@ int FUN_004039a0(int param_1, int param_2, int param_3, int param_4)
         switch (param_4) {
         case 9:
         case 0xa:
-            FUN_00408b40(DAT_006dd4f8, param_4);
+            FUN_00408b40(text_colour, param_4);
             break;
         case 1:
-            FUN_00408b40(DAT_006dd4f8, 0);
+            FUN_00408b40(text_colour, 0);
             DAT_006e5714++;
-            FUN_00408b40(DAT_006dd4f8, 0);
+            FUN_00408b40(text_colour, 0);
             break;
         case 3:
             DAT_006e5714++;
@@ -56,7 +56,7 @@ int FUN_004039a0(int param_1, int param_2, int param_3, int param_4)
             FUN_00408b40(0xa, 0);
             DAT_006e5714++;
             DAT_006e5718++;
-            FUN_00408b40(DAT_006dd4f8, 0);
+            FUN_00408b40(text_colour, 0);
             break;
         case 0xb:
             DAT_006e5714--;
@@ -75,15 +75,15 @@ int FUN_004039a0(int param_1, int param_2, int param_3, int param_4)
             FUN_00408b40(0xa, 0);
             DAT_006e5718 += 2;
             DAT_006e5718--;
-            FUN_00408b40(DAT_006dd4f8, 0);
+            FUN_00408b40(text_colour, 0);
             break;
         case 6:
-            FUN_00408b40(DAT_006dd4f8, 5);
+            FUN_00408b40(text_colour, 5);
             break;
         case 4:
-            FUN_00408b40(DAT_006dd4f8, 5);
+            FUN_00408b40(text_colour, 5);
             DAT_006e5714++;
-            FUN_00408b40(DAT_006dd4f8, 5);
+            FUN_00408b40(text_colour, 5);
             break;
         case 5:
             DAT_006e5714--;
@@ -91,24 +91,24 @@ int FUN_004039a0(int param_1, int param_2, int param_3, int param_4)
             FUN_00408b40(0xa, 5);
             DAT_006e5714++;
             DAT_006e5718++;
-            FUN_00408b40(DAT_006dd4f8, 5);
+            FUN_00408b40(text_colour, 5);
             break;
         case 7:
-            FUN_00408b40(DAT_006dd4f8, 2);
+            FUN_00408b40(text_colour, 2);
             break;
         case 2:
-            FUN_00408b40(DAT_006dd4f8, 1);
+            FUN_00408b40(text_colour, 1);
             break;
         case 8:
-            FUN_00408b40(DAT_006dd4f8, 7);
+            FUN_00408b40(text_colour, 7);
             break;
         default:
-            FUN_00408b40(DAT_006dd4f8, 0);
+            FUN_00408b40(text_colour, 0);
             break;
         }
         param_2 += FUN_00403d60(*(char *)(param_1), param_4);
         if (_f.local_8 != 0) {
-            FUN_00405530(_f.local_4, param_3 + 0xc, param_2, param_3 + 0xc, DAT_006dd4f8);
+            draw_line(_f.local_4, param_3 + 0xc, param_2, param_3 + 0xc, text_colour);
         }
         param_1++;
     }

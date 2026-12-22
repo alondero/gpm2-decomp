@@ -4,8 +4,8 @@
 #include "driver.h"
 
 extern unsigned char DAT_00690a10;
-extern unsigned char DAT_0069cf0c;
-extern short DAT_0069eb24;
+extern unsigned char races_in_season;
+extern short race_index;
 int atoi();
 
 unsigned int FUN_004290b0(int param_1)
@@ -20,10 +20,10 @@ unsigned int FUN_004290b0(int param_1)
     else {
         iVar1 = 0;
     }
-    if ((int)((&DAT_0069cf0c)[0] + 1) < (int)((int)DAT_0069eb24 + iVar1)) {
+    if ((int)((&races_in_season)[0] + 1) < (int)((int)race_index + iVar1)) {
         return 1;
     }
-    if ((int)((unsigned int)DAT_0069cf0c + (unsigned int)DAT_0069cf0c) < (int)(DAT_0069eb24 + local_c + iVar1)) {
+    if ((int)((unsigned int)races_in_season + (unsigned int)races_in_season) < (int)(race_index + local_c + iVar1)) {
         return 0;
     }
     return 1;

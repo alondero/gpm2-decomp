@@ -8,7 +8,7 @@ extern char DAT_0069c994[];
 extern char DAT_0069f98a;
 extern char DAT_006e5724[];
 extern char DAT_006e5728[];
-extern int DAT_00715090;
+extern int panel_control;
 extern short DAT_00716256;
 extern int FUN_00406e20();
 extern int FUN_0043b8a0();
@@ -22,7 +22,7 @@ void FUN_00449c40(void)
 {
     int local_4;
 
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         DAT_00716256 = *(int *)DAT_0069c994;
         DAT_0069f98a = *(char *)DAT_0069c994;
@@ -48,16 +48,16 @@ void FUN_00449c40(void)
         FUN_0043b8a0();
         return;
     case 7:
-        DAT_00715090 = *(int *)DAT_0069c994 + 2;
-        DAT_00715090++;
-        if (DAT_00715090 > 6) {
-            DAT_00715090 = 2;
+        panel_control = *(int *)DAT_0069c994 + 2;
+        panel_control++;
+        if (panel_control > 6) {
+            panel_control = 2;
         }
         FUN_00449c40();
         return;
     default:
         local_4 = *(int *)DAT_0069c994;
-        *(int *)DAT_0069c994 = DAT_00715090 - 2;
+        *(int *)DAT_0069c994 = panel_control - 2;
         if (*(int *)DAT_0069c994 != local_4) {
             FUN_00446ac0(*(int *)(DAT_006e5724 + (local_4 + 2 << 6)), *(int *)(DAT_006e5728 + (local_4 + 2 << 6)), 4, 0, 0x1cbb, local_4, 1);
             FUN_00446ac0(*(int *)(DAT_006e5724 + (*(int *)DAT_0069c994 + 2 << 6)), *(int *)(DAT_006e5728 + (*(int *)DAT_0069c994 + 2 << 6)), 4, 1, 0x1cbb, *(int *)DAT_0069c994, 1);

@@ -15,7 +15,7 @@ extern char DAT_00638b80[];
 extern char DAT_00638ba7[];
 extern char DAT_00638bb0[];
 extern char DAT_00638cf0[];
-extern char DAT_00645d00[];
+extern char focus_car[];
 extern char DAT_00645d02[];
 extern char DAT_00645dac[];
 extern char DAT_00645db0[];
@@ -26,7 +26,7 @@ extern char DAT_00645e10[];
 extern char DAT_00645e40[];
 extern char DAT_00645fc6[];
 extern char DAT_00645fc8[];
-extern char DAT_00645fca[];
+extern char weather_now[];
 extern char DAT_00646080[];
 extern char DAT_00646670[];
 extern char DAT_00647430[];
@@ -161,7 +161,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_00651240, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645d00, 2) == -1) {
+    if (_lwrite(param_1, (int)focus_car, 2) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_0067db2c, 2) == -1) {
@@ -347,7 +347,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_0067d82e, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645fca, 1) == -1) {
+    if (_lwrite(param_1, (int)weather_now, 1) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_0066d3bc, 2) == -1) {
@@ -470,7 +470,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_00662c78, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00645d00, 2) == -1) {
+    if (_lwrite(param_1, (int)focus_car, 2) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_00638cf0, 2) == -1) {

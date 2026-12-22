@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-int FUN_00403460(char *param_1, void *param_2, int param_3, char param_4)
+int load_file_block(char *param_1, void *param_2, int param_3, char param_4)
 {
     char buf[200];
     int fd;

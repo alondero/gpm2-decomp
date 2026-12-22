@@ -30,7 +30,7 @@ extern char s_GPM_PATHS_007152bc[];
 extern char s__stunnel1_wtd_0071528c[];
 extern char s_c__gpm2_00715270[];
 extern char s_c__gpm2_007152ac[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int _chdir();
 int _getdcwd();
 int _getdrive();
@@ -55,7 +55,7 @@ void FUN_004056c0(void)
     strcpy(&DAT_006dadf0, &DAT_006dd3f0);
     strcat(&DAT_006dadf0, (char *)local_d0);
     sprintf(local_cc, s__stunnel1_wtd_0071528c, &DAT_006dadf0);
-    if (FUN_00403340(local_cc, local_cc, 0) == 0) {
+    if (load_file(local_cc, local_cc, 0) == 0) {
         GetPrivateProfileStringA
             (s_GPM_PATHS_007152bc, &DAT_007152b4, s_c__gpm2_007152ac, &DAT_006dadf0, 0x104,
             s_GPM2MICP_INI_0071529c);

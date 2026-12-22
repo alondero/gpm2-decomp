@@ -6,13 +6,13 @@
 #include "control.h"
 
 extern short DAT_00645d02;
-extern char DAT_006dace0;
-extern char DAT_006dd4f8;
+extern char text_buffer;
+extern char text_colour;
 extern int DAT_006e8ed0;
-extern int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00403d00(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+extern int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_0040bd30(char param_1);
 int FUN_00454370(int param_1);
@@ -39,7 +39,7 @@ void FUN_004544d0(void)
     frame.base = -0x91;
     FUN_0040bd30(0xc);
     FUN_004654a0();
-    DAT_006dd4f8 = 0xdc;
+    text_colour = 0xdc;
     if (DAT_00645d02 == 6) {
         for (frame.row = 0; frame.row < 9; frame.row = frame.row + 1) {
             FUN_00409670(frame.row * 2 + 1, page_controls[frame.row + 5].left,
@@ -51,26 +51,26 @@ void FUN_004544d0(void)
         FUN_00454f30(frame.row);
     }
     FUN_00454760(0xffffffff, 0);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x19f0, &DAT_006dace0, 0xff);
-    frame.ii = (int)&DAT_006dace0;
-    FUN_004039a0(frame.ii, 0xf, 0x60, 0);
-    LoadStringA(DAT_006f7348, 0x19f1, &DAT_006dace0, 0xff);
-    frame.vv = (int)&DAT_006dace0;
-    FUN_00403d00(frame.vv, 0x5a, frame.base + 0xf0, 0);
-    LoadStringA(DAT_006f7348, 0x19f2, &DAT_006dace0, 0xff);
-    frame.ff = (int)&DAT_006dace0;
-    FUN_00403d00(frame.ff, 0x5a, frame.base + 0x12a, 0);
-    LoadStringA(DAT_006f7348, 0x19f3, &DAT_006dace0, 0xff);
-    frame.ss = (int)&DAT_006dace0;
-    FUN_00403d00(frame.ss, 0x5a, frame.base + 0x14a, 0);
-    LoadStringA(DAT_006f7348, 0x19f4, &DAT_006dace0, 0xff);
-    frame.cc = (int)&DAT_006dace0;
-    FUN_004039a0(frame.cc, 0xf, frame.base + 0x102, 0);
-    LoadStringA(DAT_006f7348, 0x19f5, &DAT_006dace0, 0xff);
-    frame.cccc = (int)&DAT_006dace0;
-    FUN_004039a0(frame.cccc, 0xf, frame.base + 0x110, 0);
-    FUN_004091c0(0, 0x34, 0x6f, 5, 0x2c, DAT_006e8ed0 + 0xe2e0);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x19f0, &text_buffer, 0xff);
+    frame.ii = (int)&text_buffer;
+    draw_text(frame.ii, 0xf, 0x60, 0);
+    LoadStringA(app_instance, 0x19f1, &text_buffer, 0xff);
+    frame.vv = (int)&text_buffer;
+    draw_centred_text(frame.vv, 0x5a, frame.base + 0xf0, 0);
+    LoadStringA(app_instance, 0x19f2, &text_buffer, 0xff);
+    frame.ff = (int)&text_buffer;
+    draw_centred_text(frame.ff, 0x5a, frame.base + 0x12a, 0);
+    LoadStringA(app_instance, 0x19f3, &text_buffer, 0xff);
+    frame.ss = (int)&text_buffer;
+    draw_centred_text(frame.ss, 0x5a, frame.base + 0x14a, 0);
+    LoadStringA(app_instance, 0x19f4, &text_buffer, 0xff);
+    frame.cc = (int)&text_buffer;
+    draw_text(frame.cc, 0xf, frame.base + 0x102, 0);
+    LoadStringA(app_instance, 0x19f5, &text_buffer, 0xff);
+    frame.cccc = (int)&text_buffer;
+    draw_text(frame.cccc, 0xf, frame.base + 0x110, 0);
+    draw_picture(0, 0x34, 0x6f, 5, 0x2c, DAT_006e8ed0 + 0xe2e0);
     FUN_00476150(0x32, 0xac, 0x50, 8, 0x50, 100, 4);
     if (DAT_00645d02 != 6) {
         FUN_00454370(0);

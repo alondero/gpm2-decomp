@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00518e90.
 
-extern unsigned char DAT_006dace0[];
-extern unsigned char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern unsigned char text_buffer[];
+extern unsigned char text_colour;
+extern int app_instance;
 extern int DAT_006f7390;
 void FUN_0040bd30();
-void FUN_004039a0();
-void FUN_004091c0();
+void draw_text();
+void draw_picture();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int size);
 
 void FUN_00518e90(void)
@@ -21,19 +21,19 @@ void FUN_00518e90(void)
     mm = 0;
     pp = 0x32;
     FUN_0040bd30(0x31);
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1d92, (char *)DAT_006dace0, 0xff);
-    jj = (int)DAT_006dace0;
-    FUN_004039a0(jj, pp, 0x5a, 0);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x2321, (char *)DAT_006dace0, 0xff);
-    gg = (int)DAT_006dace0;
-    FUN_004039a0(gg, pp, 0x41, 0);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1d92, (char *)text_buffer, 0xff);
+    jj = (int)text_buffer;
+    draw_text(jj, pp, 0x5a, 0);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x2321, (char *)text_buffer, 0xff);
+    gg = (int)text_buffer;
+    draw_text(gg, pp, 0x41, 0);
+    text_colour = 0xb;
     for (; mm < 6; mm++) {
-        FUN_004091c0(0, 0xc8, mm * 25 + 0x96, 0x14, 0x14, (int)&DAT_006f7390);
-        LoadStringA(DAT_006f7348, mm + 0x1d93, (char *)DAT_006dace0, 0xff);
-        ww = (int)DAT_006dace0;
-        FUN_004039a0(ww, pp, mm * 25 + 0x96, 0);
+        draw_picture(0, 0xc8, mm * 25 + 0x96, 0x14, 0x14, (int)&DAT_006f7390);
+        LoadStringA(app_instance, mm + 0x1d93, (char *)text_buffer, 0xff);
+        ww = (int)text_buffer;
+        draw_text(ww, pp, mm * 25 + 0x96, 0);
     }
 }

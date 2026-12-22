@@ -3,10 +3,10 @@
 
 extern int DAT_00695f04;
 extern int DAT_006be6f4;
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
+extern char ui_mode;
+extern int panel_control;
 extern int DAT_0071755c;
-extern int DAT_00717610;
+extern int active_control;
 int FUN_004074b0();
 int FUN_0044fce0();
 int FUN_00450770();
@@ -17,14 +17,14 @@ void FUN_004506e0(void)
         FUN_00450770();
     }
     else {
-        switch ((int)DAT_006e8ef0) {
+        switch ((int)ui_mode) {
         case 11:
-            if (FUN_0044fce0() == DAT_00717610) {
+            if (FUN_0044fce0() == active_control) {
                 ((void (*)(void))DAT_00695f04)();
             }
             break;
         case 10:
-            if (FUN_004074b0() == DAT_00715090) {
+            if (FUN_004074b0() == panel_control) {
                 ((void (*)(void))DAT_006be6f4)();
             }
             break;

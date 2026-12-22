@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_006f7380;
-extern unsigned int DAT_00713cf4;
+extern unsigned int memory_dc;
+extern unsigned int palette;
 
 void FUN_0044b050(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
@@ -32,16 +32,16 @@ void FUN_0044b050(int param_1, int param_2, int param_3, int param_4, int param_
     jj = 0x7f;
     mm = 0xff;
     pp = 0xff;
-    GetPaletteEntries(DAT_00713cf4, 0, 0x100, kk);
+    GetPaletteEntries(palette, 0, 0x100, kk);
     aa = RGB(kk[param_6].peRed, kk[param_6].peGreen, kk[param_6].peBlue);
-    SetTextColor(DAT_006f7380, aa);
+    SetTextColor(memory_dc, aa);
     uu.left = param_1;
     uu.top = param_2;
     uu.right = param_3 + param_1;
     uu.bottom = param_4 + param_2;
     aa = RGB(kk[param_5].peRed, kk[param_5].peGreen, kk[param_5].peBlue);
-    SetBkColor(DAT_006f7380, aa);
-    SetBkMode(DAT_006f7380, 2);
+    SetBkColor(memory_dc, aa);
+    SetBkMode(memory_dc, 2);
     nn.bmType = 0;
     nn.bmWidth = 8;
     nn.bmHeight = 8;
@@ -51,7 +51,7 @@ void FUN_0044b050(int param_1, int param_2, int param_3, int param_4, int param_
     nn.bmBits = &qq;
     xx = CreateBitmapIndirect(&nn);
     hh = CreatePatternBrush(xx);
-    FillRect(DAT_006f7380, &uu, hh);
+    FillRect(memory_dc, &uu, hh);
     DeleteObject(hh);
     DeleteObject(xx);
 }

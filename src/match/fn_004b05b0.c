@@ -6,11 +6,11 @@
 #include "car.h"
 #include "driver.h"
 
-extern short DAT_00645d00;
+extern short focus_car;
 extern short DAT_0066d26a;
-extern char DAT_006dace0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern int main_window;
+extern int app_instance;
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
 unsigned int FUN_004b05b0(HFILE param_1)
@@ -23,14 +23,14 @@ unsigned int FUN_004b05b0(HFILE param_1)
 
     _lread(param_1, &local_8, 4);
     _lread(param_1, &local_c, 4);
-    if ((cars[DAT_00645d00].team != local_8) ||
-        (drivers[cars[DAT_00645d00].driver].seat !=
+    if ((cars[focus_car].team != local_8) ||
+        (drivers[cars[focus_car].driver].seat !=
         local_c)) {
-        LoadStringA(DAT_006f7348, 0x17b6, &DAT_006dace0, 0xff);
-        vv = (int)&DAT_006dace0;
-        LoadStringA(DAT_006f7348, 0x17b5, &DAT_006dace0, 0xff);
-        local_10 = (int)&DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, local_10, vv, 0x30);
+        LoadStringA(app_instance, 0x17b6, &text_buffer, 0xff);
+        vv = (int)&text_buffer;
+        LoadStringA(app_instance, 0x17b5, &text_buffer, 0xff);
+        local_10 = (int)&text_buffer;
+        FUN_0044d760(main_window, local_10, vv, 0x30);
         return 1;
     }
     for (ii = 0; ii < DAT_0066d26a; ii = ii + 1) {

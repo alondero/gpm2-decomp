@@ -15,11 +15,11 @@ extern short DAT_0066d250;
 extern short DAT_0066d262;
 extern unsigned short DAT_0066e508;
 extern short DAT_0069cf0e;
-extern short DAT_0069eb24;
+extern short race_index;
 extern char DAT_006b65f0;
 extern char DAT_006be700;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 extern int DAT_00713cf0;
 extern unsigned char DAT_0071505c;
 extern short DAT_00718778;
@@ -28,7 +28,7 @@ extern char DAT_00718c30;
 extern unsigned short _DAT_006514ce;
 extern unsigned short _DAT_0066d3cc;
 extern char s_tracks_track_d_ttd_00718c18[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 unsigned int __stdcall FUN_004a8840();
 int sprintf();
 
@@ -38,10 +38,10 @@ void FUN_004a8720(void)
         DAT_00718778 = DAT_0066d250 + 1;
     }
     else {
-        DAT_00718778 = (&DAT_0069cf0e)[DAT_0069eb24] + 1;
+        DAT_00718778 = (&DAT_0069cf0e)[race_index] + 1;
     }
     sprintf(&DAT_006be700, s_tracks_track_d_ttd_00718c18, (int)DAT_00718778);
-    if (FUN_00403340(&DAT_006be700, DAT_00713cf0, 0) == 0) {
+    if (load_file(&DAT_006be700, DAT_00713cf0, 0) == 0) {
         DAT_00718778 = 0x11;
     }
     sprintf(&DAT_006be700, &DAT_00718c2c, (int)DAT_00718778);
@@ -50,7 +50,7 @@ void FUN_004a8720(void)
     _DAT_006514ce = 0;
     if (DAT_0071505c != 0) {
         DAT_0053e188 = (void *)FUN_004a8840;
-        DialogBoxParamA(DAT_006f7348, &DAT_00718c30, DAT_006e932c, DAT_0053e188, 0);
+        DialogBoxParamA(app_instance, &DAT_00718c30, main_window, DAT_0053e188, 0);
     }
     *(_copy_148 *)(&DAT_0066d110) = *(_copy_148 *)((unsigned int *)(&DAT_006b65f0 + (DAT_00718778 - 1) * 0x94));
 }

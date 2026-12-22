@@ -15,17 +15,17 @@
 #undef strcpy
 
 extern unsigned int DAT_006dacd0;
-extern unsigned int DAT_006dd4f4;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7380;
-extern unsigned int DAT_00713cf4;
+extern unsigned int framebuffer;
+extern unsigned int main_window;
+extern unsigned int memory_dc;
+extern unsigned int palette;
 extern unsigned char DAT_00715008;
 extern char s_I_don_t_think_this_is_a_real_PCX_00715c54[];
 extern char s_PCX_loader_00715c48[];
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 unsigned int FUN_00412380(unsigned char *param_1, unsigned char *param_2, int param_3, int param_4, int param_5, unsigned int param_6);
 int FUN_004127b0(int param_1);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_0044dae0(int param_1, int param_2);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
@@ -54,7 +54,7 @@ unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4,
         int x_end;
     } f;
 
-    f.screen = DAT_006dd4f4;
+    f.screen = framebuffer;
     f.file = _lopen(param_1, 0);
     if (f.file == -1) {
         strcpy(f.filename, &DAT_00715008);
@@ -74,7 +74,7 @@ unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4,
     if (((char)f.header[0] != 0xa0) && ((char)f.header[1] != 5)) {
         _lclose(f.file);
         if ((param_6 & 8) != 0) {
-            if (FUN_0044d760(DAT_006e932c, s_I_don_t_think_this_is_a_real_PCX_00715c54,
+            if (FUN_0044d760(main_window, s_I_don_t_think_this_is_a_real_PCX_00715c54,
                 s_PCX_loader_00715c48, 0x31) == 2) {
                 return 0;
             }
@@ -127,7 +127,7 @@ valid_header:
     if (((param_6 & 0x10) == 0) || ((param_6 & 0x80) != 0)) {
         f.encoded_cursor += f.file_size - 0x80;
         f.encoded_cursor -= 0x300;
-        GetPaletteEntries(DAT_00713cf4, 0, 0x100, f.system_palette);
+        GetPaletteEntries(palette, 0, 0x100, f.system_palette);
         for (f.palette_index = 0; f.palette_index < 0x100; f.palette_index = f.palette_index + 1) {
             f.color_table[f.palette_index * 4 + 2] = *f.encoded_cursor;
             f.encoded_cursor = f.encoded_cursor + 1;
@@ -149,9 +149,9 @@ valid_header:
             f.color_table[f.palette_index * 4] = f.system_palette[f.palette_index].peBlue;
             f.color_table[f.palette_index * 4 + 3] = 0;
         }
-        DAT_00713cf4 = (HPALETTE)FUN_0044dae0(f.color_table, 0x100);
-        FUN_00408740(DAT_006dacd0, DAT_00713cf4, 0);
-        WinGSetDIBColorTable(DAT_006f7380, 0, 0x100, f.color_table);
+        palette = (HPALETTE)FUN_0044dae0(f.color_table, 0x100);
+        FUN_00408740(DAT_006dacd0, palette, 0);
+        WinGSetDIBColorTable(memory_dc, 0, 0x100, f.color_table);
     }
     f.encoded_cursor = f.encoded_allocation;
     if (((param_6 & 0x100) == 0) || 0) {
@@ -163,7 +163,7 @@ valid_header:
     }
     else {
         if ((param_6 & 4) == 0) {
-            FUN_0044d6a0(param_2, param_3, f.row_width, f.height);
+            show_area(param_2, param_3, f.row_width, f.height);
         }
     }
     return 1;

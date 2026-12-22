@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_006f7380;
-extern unsigned int DAT_00713cf4;
+extern unsigned int memory_dc;
+extern unsigned int palette;
 
 void FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6,
     int param_7, int param_8, int param_9)
@@ -22,10 +22,10 @@ void FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_
 
     f.local_8 = param_3 + param_1;
     f.local_2c = param_2;
-    GetPaletteEntries(DAT_00713cf4, 0, 0x100, f.local_430);
+    GetPaletteEntries(palette, 0, 0x100, f.local_430);
     f.brush_first = CreateSolidBrush(RGB(f.local_430[param_7].peRed, f.local_430[param_7].peGreen, f.local_430[param_7].peBlue));
-    f.local_30 = SelectObject(DAT_006f7380, f.brush_first);
-    SelectObject(DAT_006f7380, GetStockObject(7));
+    f.local_30 = SelectObject(memory_dc, f.brush_first);
+    SelectObject(memory_dc, GetStockObject(7));
     param_2 = param_2 + param_4;
     param_4 = -param_4;
     f.coord[0] = param_1;
@@ -36,24 +36,24 @@ void FUN_0047c3e0(int param_1, int param_2, int param_3, int param_4, int param_
     f.coord[5] = param_2 - param_6;
     f.coord[6] = param_3 + param_1;
     f.coord[7] = param_2;
-    Polygon(DAT_006f7380, (POINT *)f.coord, 4);
+    Polygon(memory_dc, (POINT *)f.coord, 4);
     f.brush_second = CreateSolidBrush(RGB(f.local_430[param_9].peRed, f.local_430[param_9].peGreen, f.local_430[param_9].peBlue));
-    DeleteObject(SelectObject(DAT_006f7380, f.brush_second));
+    DeleteObject(SelectObject(memory_dc, f.brush_second));
     f.coord[0] = param_3 + param_1;
     f.coord[1] = f.local_2c;
     f.coord[2] = param_5 + param_3 + param_1;
     f.coord[3] = f.local_2c - param_6;
-    Polygon(DAT_006f7380, (POINT *)f.coord, 4);
+    Polygon(memory_dc, (POINT *)f.coord, 4);
     if (param_4 == 0) {
     }
     else {
         f.brush_first = CreateSolidBrush(RGB(f.local_430[param_8].peRed, f.local_430[param_8].peGreen, f.local_430[param_8].peBlue));
-        DeleteObject(SelectObject(DAT_006f7380, f.brush_first));
+        DeleteObject(SelectObject(memory_dc, f.brush_first));
         f.coord[2] = param_1;
         f.coord[3] = f.local_2c;
         f.coord[4] = param_1;
         f.coord[5] = param_2;
-        Polygon(DAT_006f7380, (POINT *)f.coord, 4);
-        DeleteObject(SelectObject(DAT_006f7380, f.local_30));
+        Polygon(memory_dc, (POINT *)f.coord, 4);
+        DeleteObject(SelectObject(memory_dc, f.local_30));
     }
 }

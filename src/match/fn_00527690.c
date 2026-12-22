@@ -12,18 +12,18 @@ extern char DAT_0066d278[];
 extern int DAT_0066d3ac;
 extern char DAT_0069def0[];
 extern char DAT_0069def6[];
-extern char DAT_0069e890[];
+extern char engine_names[];
 extern char DAT_006b47ae[];
 extern char DAT_006b4808[];
-extern char DAT_006dace0[];
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern char text_colour;
+extern int app_instance;
 extern char DAT_0071c504[];
 extern char DAT_0071d330[];
-extern int FUN_004039a0();
-extern int FUN_004087b0();
+extern int draw_text();
+extern int driver_name();
 extern int FUN_00411d80();
-extern int FUN_00477ad0();
+extern int trim_name();
 extern int FUN_004ce400();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -77,36 +77,36 @@ void FUN_00527690(void)
         strcpy((int)_f.local_1a4, (int)DAT_0071c504);
         break;
     case 0x19:
-        LoadStringA(DAT_006f7348, 0x26d8, (int)DAT_006dace0, 0xff);
-        _f.local_1e4 = (int)DAT_006dace0;
-        sprintf((int)_f.local_d4, _f.local_1e4, FUN_004087b0(_f.local_8));
+        LoadStringA(app_instance, 0x26d8, (int)text_buffer, 0xff);
+        _f.local_1e4 = (int)text_buffer;
+        sprintf((int)_f.local_d4, _f.local_1e4, driver_name(_f.local_8));
         break;
     case 0x18:
-        LoadStringA(DAT_006f7348, 0x26e4, (int)DAT_006dace0, 0xff);
-        _f.local_1e8 = (int)DAT_006dace0;
-        sprintf((int)_f.local_d4, _f.local_1e8, FUN_004087b0(_f.local_8), FUN_004087b0(_f.local_8));
+        LoadStringA(app_instance, 0x26e4, (int)text_buffer, 0xff);
+        _f.local_1e8 = (int)text_buffer;
+        sprintf((int)_f.local_d4, _f.local_1e8, driver_name(_f.local_8), driver_name(_f.local_8));
         break;
     case 0x1a:
-        LoadStringA(DAT_006f7348, 0x26e5, (int)DAT_006dace0, 0xff);
-        _f.local_1ec = (int)DAT_006dace0;
-        sprintf((int)_f.local_d4, _f.local_1ec, FUN_004087b0(_f.local_8));
+        LoadStringA(app_instance, 0x26e5, (int)text_buffer, 0xff);
+        _f.local_1ec = (int)text_buffer;
+        sprintf((int)_f.local_d4, _f.local_1ec, driver_name(_f.local_8));
         break;
     case 0x17:
-        LoadStringA(DAT_006f7348, 0x26d9, (int)DAT_006dace0, 0xff);
-        _f.local_1f0 = (int)DAT_006dace0;
-        sprintf((int)_f.local_d4, _f.local_1f0, FUN_004087b0(_f.local_8), FUN_004087b0(_f.local_8));
+        LoadStringA(app_instance, 0x26d9, (int)text_buffer, 0xff);
+        _f.local_1f0 = (int)text_buffer;
+        sprintf((int)_f.local_d4, _f.local_1f0, driver_name(_f.local_8), driver_name(_f.local_8));
         break;
     case 0x15:
-        FUN_00477ad0((int)(DAT_0069e890 + *(char *)(DAT_0069def0 + (teams[_f.local_1ac].engine << 5)) * 0x14), (int)_f.local_1e0);
+        trim_name((int)(engine_names + *(char *)(DAT_0069def0 + (teams[_f.local_1ac].engine << 5)) * 0x14), (int)_f.local_1e0);
         if (*(int *)(DAT_0069def6 + (teams[_f.local_1ac].engine << 5)) == 0) {
-            LoadStringA(DAT_006f7348, 0x26d6, (int)DAT_006dace0, 0xff);
-            _f.local_1f4 = (int)DAT_006dace0;
-            sprintf((int)_f.local_d4, _f.local_1f4, FUN_004087b0(_f.local_8), (int)_f.local_1e0);
+            LoadStringA(app_instance, 0x26d6, (int)text_buffer, 0xff);
+            _f.local_1f4 = (int)text_buffer;
+            sprintf((int)_f.local_d4, _f.local_1f4, driver_name(_f.local_8), (int)_f.local_1e0);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x26d7, (int)DAT_006dace0, 0xff);
-            _f.local_1f8 = (int)DAT_006dace0;
-            sprintf((int)_f.local_d4, _f.local_1f8, FUN_004087b0(_f.local_8), (int)_f.local_1e0);
+            LoadStringA(app_instance, 0x26d7, (int)text_buffer, 0xff);
+            _f.local_1f8 = (int)text_buffer;
+            sprintf((int)_f.local_d4, _f.local_1f8, driver_name(_f.local_8), (int)_f.local_1e0);
             *(char *)(DAT_006b4808 + (_f.local_1ac + 0) * 0x1b0 + _f.local_d8 * 0x90) = 0;
         }
         break;
@@ -114,50 +114,50 @@ void FUN_00527690(void)
         strcpy((int)_f.local_d4, (int)DAT_00661140);
         break;
     default:
-        LoadStringA(DAT_006f7348, 0x26de, (int)DAT_006dace0, 0xff);
-        _f.local_1fc = (int)DAT_006dace0;
-        sprintf((int)_f.local_d4, _f.local_1fc, FUN_004087b0(_f.local_8));
+        LoadStringA(app_instance, 0x26de, (int)text_buffer, 0xff);
+        _f.local_1fc = (int)text_buffer;
+        sprintf((int)_f.local_d4, _f.local_1fc, driver_name(_f.local_8));
         switch (_f.local_4) {
         case 0xc:
-            LoadStringA(DAT_006f7348, 0x26db, (int)DAT_006dace0, 0xff);
-            _f.local_200 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_d4, 0), _f.local_200, FUN_004087b0(_f.local_8));
+            LoadStringA(app_instance, 0x26db, (int)text_buffer, 0xff);
+            _f.local_200 = (int)text_buffer;
+            sprintf(strchr((int)_f.local_d4, 0), _f.local_200, driver_name(_f.local_8));
             break;
         case 0xa:
         case 0xb:
-            LoadStringA(DAT_006f7348, 0x26dc, (int)DAT_006dace0, 0xff);
-            _f.local_204 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_d4, 0), _f.local_204, FUN_004087b0(_f.local_8));
+            LoadStringA(app_instance, 0x26dc, (int)text_buffer, 0xff);
+            _f.local_204 = (int)text_buffer;
+            sprintf(strchr((int)_f.local_d4, 0), _f.local_204, driver_name(_f.local_8));
             break;
         case 3:
         case 6:
-            LoadStringA(DAT_006f7348, 0x26df, (int)DAT_006dace0, 0xff);
-            _f.local_208 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_d4, 0), _f.local_208, FUN_004087b0(_f.local_8));
+            LoadStringA(app_instance, 0x26df, (int)text_buffer, 0xff);
+            _f.local_208 = (int)text_buffer;
+            sprintf(strchr((int)_f.local_d4, 0), _f.local_208, driver_name(_f.local_8));
             break;
         case 2:
-            LoadStringA(DAT_006f7348, 0x26e0, (int)DAT_006dace0, 0xff);
-            _f.local_20c = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_d4, 0), _f.local_20c, FUN_004087b0(_f.local_8));
+            LoadStringA(app_instance, 0x26e0, (int)text_buffer, 0xff);
+            _f.local_20c = (int)text_buffer;
+            sprintf(strchr((int)_f.local_d4, 0), _f.local_20c, driver_name(_f.local_8));
             break;
         case 1:
-            LoadStringA(DAT_006f7348, 0x26e1, (int)DAT_006dace0, 0xff);
-            _f.local_210 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_d4, 0), _f.local_210, FUN_004087b0(_f.local_8));
+            LoadStringA(app_instance, 0x26e1, (int)text_buffer, 0xff);
+            _f.local_210 = (int)text_buffer;
+            sprintf(strchr((int)_f.local_d4, 0), _f.local_210, driver_name(_f.local_8));
             break;
         case 0xd:
-            LoadStringA(DAT_006f7348, 0x26e3, (int)DAT_006dace0, 0xff);
-            _f.local_214 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_d4, 0), _f.local_214, FUN_004087b0(_f.local_8));
+            LoadStringA(app_instance, 0x26e3, (int)text_buffer, 0xff);
+            _f.local_214 = (int)text_buffer;
+            sprintf(strchr((int)_f.local_d4, 0), _f.local_214, driver_name(_f.local_8));
             break;
         case 0xe:
-            LoadStringA(DAT_006f7348, 0x26e2, (int)DAT_006dace0, 0xff);
-            _f.local_218 = (int)DAT_006dace0;
-            sprintf(strchr((int)_f.local_d4, 0), _f.local_218, FUN_004087b0(_f.local_8));
+            LoadStringA(app_instance, 0x26e2, (int)text_buffer, 0xff);
+            _f.local_218 = (int)text_buffer;
+            sprintf(strchr((int)_f.local_d4, 0), _f.local_218, driver_name(_f.local_8));
             break;
         case 0x11:
-            LoadStringA(DAT_006f7348, 0x276f, (int)DAT_006dace0, 0xff);
-            _f.local_21c = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x276f, (int)text_buffer, 0xff);
+            _f.local_21c = (int)text_buffer;
             sprintf(strchr((int)_f.local_d4, 0), _f.local_21c);
             break;
         default:
@@ -185,13 +185,13 @@ void FUN_00527690(void)
                 }
                 break;
             }
-            LoadStringA(DAT_006f7348, 0x26dd, (int)DAT_006dace0, 0xff);
-            _f.local_220 = (int)DAT_006dace0;
+            LoadStringA(app_instance, 0x26dd, (int)text_buffer, 0xff);
+            _f.local_220 = (int)text_buffer;
             sprintf(strchr((int)_f.local_d4, 0), _f.local_220, *(int *)(DAT_0071d330 + _f.local_1a8 * 4));
             break;
         }
     }
     FUN_00411d80((int)_f.local_1a4, 0x34);
-    DAT_006dd4f8 = 0xb;
-    FUN_004039a0((int)_f.local_d4, 0xb4, 0xd9, 0);
+    text_colour = 0xb;
+    draw_text((int)_f.local_d4, 0xb4, 0xd9, 0);
 }

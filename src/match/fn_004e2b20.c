@@ -1,8 +1,6 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e2b20.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "chassis.h"
 
 extern int unused_0;

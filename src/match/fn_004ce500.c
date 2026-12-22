@@ -3,8 +3,8 @@
 
 #include "team.h"
 
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_players;
+extern int network_mode;
 extern char DAT_005c9564;
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
@@ -12,7 +12,7 @@ extern unsigned char DAT_0069f2a4;
 extern unsigned char DAT_0069f2a9;
 extern unsigned short DAT_0069f2ac;
 extern unsigned char DAT_0069f976;
-extern unsigned char DAT_006adb1e;
+extern unsigned char season_number;
 extern int FUN_004ce7e0();
 extern int FUN_004cf360();
 extern int FUN_004d20a0();
@@ -22,8 +22,8 @@ void FUN_004ce500(void)
 {
     int local_4;
 
-    if (DAT_0057b2ee != 0) {
-        for (local_4 = 0; (DAT_0057b2ea + 0) > local_4; local_4++) {
+    if (network_mode != 0) {
+        for (local_4 = 0; (network_players + 0) > local_4; local_4++) {
             teams[local_4].total_points = teams[local_4].total_points + teams[local_4].points;
             teams[local_4].points = 0;
         }
@@ -35,11 +35,11 @@ void FUN_004ce500(void)
         teams[DAT_0069c998].points = 0;
         FUN_004e59b0(0, 0, 0);
         DAT_005c9564 = 1;
-        if (DAT_006adb1e == 0xa) {
+        if (season_number == 0xa) {
             DAT_0069c99c = 0x19;
         }
         else {
-            if (DAT_006adb1e == 3 && DAT_0069f2a4 != 0) {
+            if (season_number == 3 && DAT_0069f2a4 != 0) {
                 DAT_0069c99c = 0x17;
                 DAT_005c9564 = 1;
                 switch (DAT_0069f2a4) {

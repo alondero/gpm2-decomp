@@ -6,31 +6,31 @@
 #include "car.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
 typedef int code();
 
 extern unsigned int DAT_005498d8;
 extern int DAT_0057b294;
-extern unsigned int DAT_0057b2e6;
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
-extern unsigned int DAT_00638ba8;
+extern unsigned int network_player;
+extern int network_players;
+extern int network_mode;
 extern unsigned char DAT_006610f8;
 extern int DAT_0069c994;
 extern short DAT_0069cbb0;
 extern short DAT_0069cbca;
 extern short DAT_0069cbe4;
-extern unsigned char DAT_0069eb3b;
 extern int DAT_006dc704;
 extern int DAT_006e8ed0;
-extern unsigned int DAT_006e932c;
+extern unsigned int main_window;
 extern unsigned int DAT_00713cf0;
-extern int DAT_00717610;
+extern int active_control;
 extern unsigned char DAT_00718b88;
 extern unsigned char DAT_0071c800;
 extern unsigned int _DAT_0054cb58;
 extern char s_general_edy_00718b7c[];
 extern char s_scruit_edy_00718b70[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00407550();
 int FUN_004076e0(int a1, int a2);
 int FUN_00407790(int a1, int a2);
@@ -44,7 +44,7 @@ int FUN_004a8000(void);
 int FUN_004a8080(void);
 int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_004f4b30(void);
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00507f90(int param_1);
 int FUN_0050ada0();
 int FUN_00533c90(int mode);
@@ -66,14 +66,14 @@ void FUN_004a77e0(void)
     FUN_00533c90(0);
     DAT_0069c994 = 0;
     DAT_006610f8 = 0;
-    FUN_00403340(s_scruit_edy_00718b70, DAT_00713cf0, 0x6270);
-    GetSystemMenu(DAT_006e932c, 1);
+    load_file(s_scruit_edy_00718b70, DAT_00713cf0, 0x6270);
+    GetSystemMenu(main_window, 1);
     DAT_006dc704 = DAT_006e8ed0;
-    FUN_00403340(s_general_edy_00718b7c, DAT_006dc704, 0x14a0);
+    load_file(s_general_edy_00718b7c, DAT_006dc704, 0x14a0);
     FUN_004a2100((void *)FUN_00407550);
     FUN_0044e0e0((void *)FUN_004a7c00, (void *)FUN_004a8080, (void *)FUN_00407550);
     FUN_0044e240(2, &DAT_00718b88, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         FUN_00450010(1);
         DAT_0057b294 = 0;
         DAT_005498d8 = 0;
@@ -84,7 +84,7 @@ void FUN_004a77e0(void)
     f.first = (int)DAT_0069cbb0;
     f.second = (int)DAT_0069cbca;
     f.third = (int)DAT_0069cbe4;
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
+    if ((network_mode != 0) && (network_player == 0)) {
         f.packet[0] = 0x4e;
         f.packet[1] = 0;
         f.packet[2] = 2;
@@ -92,7 +92,7 @@ void FUN_004a77e0(void)
         f.packet[4] = 0;
         f.packet[5] = 0;
         f.packet[6] = 0;
-        for (f.loop = 0; f.loop < (DAT_0057b2ea + 0); f.loop = f.loop + 1) {
+        for (f.loop = 0; f.loop < (network_players + 0); f.loop = f.loop + 1) {
             if (cars[f.first].team == f.loop) {
                 f.packet[2] = 2;
             }
@@ -104,7 +104,7 @@ void FUN_004a77e0(void)
                 f.packet[2] = 5;
             }
         }
-        FUN_00506c40(0x52, 0, f.loop, 0, f.packet, 0x1c);
+        send_packet(0x52, 0, f.loop, 0, f.packet, 0x1c);
     }
     else {
         if (teams[cars[f.first].team].control == 1) {
@@ -120,19 +120,19 @@ void FUN_004a77e0(void)
         }
     }
     FUN_00507f90(2000);
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
+    if ((network_mode != 0) && (network_player == 0)) {
         FUN_00507f90(5000);
     }
     FUN_00407790((void *)FUN_004a8000, 5);
-    if (DAT_0057b2ee != 0) {
-        if (DAT_0057b2e6 == 0) {
+    if (network_mode != 0) {
+        if (network_player == 0) {
             f.tail[0] = 3;
             f.tail[1] = (int)DAT_0069cbb0;
             f.tail[2] = (int)DAT_0069cbca;
             f.tail[3] = (int)DAT_0069cbe4;
-            FUN_00506c40(0x1d, 0, 0xfe, 0, f.tail, 0x10);
+            send_packet(0x1d, 0, 0xfe, 0, f.tail, 0x10);
             FUN_0050ada0();
-            DAT_00717610 = 1;
+            active_control = 1;
             FUN_004076e0((void *)FUN_004a8080, 5000);
         }
         goto timer_done;

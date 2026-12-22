@@ -10,8 +10,8 @@
 
 extern int DAT_0053e044;
 extern unsigned char DAT_006dbc60;
-extern unsigned int DAT_006e932c;
-extern int DAT_006f7348;
+extern unsigned int main_window;
+extern int app_instance;
 extern char s_EditAmount_00715cb8[];
 unsigned int FUN_00412fd0();
 int _ltoa();
@@ -23,7 +23,7 @@ int FUN_00412f40(long param_1, int param_2, int param_3)
 
     _ltoa(param_1, &DAT_006dbc60, 10);
     DAT_0053e044 = (void *)FUN_00412fd0;
-    DialogBoxParamA(DAT_006f7348, s_EditAmount_00715cb8, DAT_006e932c, DAT_0053e044, 0);
+    DialogBoxParamA(app_instance, s_EditAmount_00715cb8, main_window, DAT_0053e044, 0);
     lVar1 = atol(&DAT_006dbc60);
     if (param_2 < lVar1) {
         return param_2;

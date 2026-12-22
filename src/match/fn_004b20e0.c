@@ -12,11 +12,11 @@ extern int DAT_006abfe6;
 extern int DAT_006ac066;
 extern char DAT_006b4780[];
 extern char DAT_006b603c[];
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006e8a00[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern short player_team;
+extern char title_buffer[];
+extern int main_window;
+extern int app_instance;
 struct block_144 { char bytes[144]; };
 extern int FUN_0044d760();
 extern int FUN_00459eb0();
@@ -56,11 +56,11 @@ int FUN_004b20e0(int param_1)
     DAT_006abbc6 = teams[DAT_0069c994].mechanics.available;
     _f.local_4 = FUN_004b24d0(_f.local_18, _f.local_c);
     if (FUN_004c1760(DAT_0069c994, _f.local_4) == 0) {
-        LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
-        _f.local_1c = (int)DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x3b87, (int)DAT_006dace0, 0xff);
-        _f.local_20 = (int)DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, _f.local_20, _f.local_1c, 0);
+        LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
+        _f.local_1c = (int)title_buffer;
+        LoadStringA(app_instance, 0x3b87, (int)text_buffer, 0xff);
+        _f.local_20 = (int)text_buffer;
+        FUN_0044d760(main_window, _f.local_20, _f.local_1c, 0);
     }
     else {
         FUN_004c17b0(DAT_0069c994, _f.local_4);
@@ -84,12 +84,12 @@ int FUN_004b20e0(int param_1)
         *(short *)(_f.local_c + 0x74) = FUN_00459eb0(DAT_0069c994, DAT_0069c998);
         *(struct block_144 *)(DAT_006b4780 + DAT_0069c994 * 0x1b0 + DAT_0069c998 * 0x90) = *(struct block_144 *)(DAT_006b603c + 4);
         chassis[DAT_0069c994][DAT_0069c998].weight = FUN_00459eb0(DAT_0069c994, DAT_0069c998);
-        FUN_0046ee00(DAT_006dc7e0, DAT_0069c998);
-        LoadStringA(DAT_006f7348, 0x1af8, (int)DAT_006e8a00, 0xff);
-        _f.local_24 = (int)DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0x3b96, (int)DAT_006dace0, 0xff);
-        _f.local_28 = (int)DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, _f.local_28, _f.local_24, 0);
+        FUN_0046ee00(player_team, DAT_0069c998);
+        LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
+        _f.local_24 = (int)title_buffer;
+        LoadStringA(app_instance, 0x3b96, (int)text_buffer, 0xff);
+        _f.local_28 = (int)text_buffer;
+        FUN_0044d760(main_window, _f.local_28, _f.local_24, 0);
     }
     return 1;
 }

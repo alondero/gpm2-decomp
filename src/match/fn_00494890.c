@@ -9,7 +9,7 @@
 extern unsigned int DAT_0054dfb0;
 extern unsigned int DAT_0054e134;
 extern char DAT_00645de0;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern short DAT_006811a0;
 int rand();
 
@@ -23,7 +23,7 @@ int FUN_00494890(int param_1)
 
     ww = (int)cars[param_1].team;
     jj = (unsigned short *)(chassis[ww][(unsigned int)cars[param_1].seat].part);
-    if (DAT_0066dc37 == 5) {
+    if (session_type == 5) {
         if ((cars[param_1].lap < 1) &&
             (5 < cars[param_1].position)) {
             if (4000 < cars[param_1].field_530) {
@@ -39,7 +39,7 @@ int FUN_00494890(int param_1)
             return (int)cars[param_1].field_530;
         }
     }
-    else if (DAT_0066dc37 == 4) {
+    else if (session_type == 4) {
         if ((cars[param_1].laps_since_pit == 0) ||
             (cars[param_1].track_position < 700)) {
             mm = 10000 - cars[param_1].position * 300;
@@ -100,13 +100,13 @@ int FUN_00494890(int param_1)
         mm += (int)((unsigned int)teams[ww].line_progress[1] * 100 + 500);
     }
     mm += cars[param_1].score;
-    if ((DAT_0066dc37 == 5) && (cars[param_1].laps_since_pit < 1)) {
+    if ((session_type == 5) && (cars[param_1].laps_since_pit < 1)) {
         mm -= 0x514;
     }
-    if ((DAT_0066dc37 == 5) && (cars[param_1].laps_since_pit == 1)) {
+    if ((session_type == 5) && (cars[param_1].laps_since_pit == 1)) {
         mm -= 800;
     }
-    if (((DAT_0066dc37 == 5) && (cars[param_1].laps_since_pit == 2)) &&
+    if (((session_type == 5) && (cars[param_1].laps_since_pit == 2)) &&
         (2 < cars[param_1].lap)) {
         mm -= 400;
     }

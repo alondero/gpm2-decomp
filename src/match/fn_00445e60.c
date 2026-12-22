@@ -6,12 +6,12 @@
 extern int DAT_0069c994;
 extern char DAT_0069c998[];
 extern char DAT_0069c99c[];
-extern int DAT_006be734;
+extern int mouse_y;
 extern int DAT_00713cf0;
-extern int DAT_00715090;
+extern int panel_control;
 extern int FUN_00406e20();
 extern int FUN_0043cf50();
-extern int FUN_004417d0();
+extern int find_driver();
 extern int FUN_00445c10();
 extern int FUN_00445cf0();
 extern int FUN_00450160();
@@ -30,11 +30,11 @@ void FUN_00445e60(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_10 = DAT_006be734 - 0x7f >> 4;
+    _f.local_10 = mouse_y - 0x7f >> 4;
     _f.local_8 = DAT_00713cf0;
     _f.local_c = 0;
     _f.local_10 = _f.local_10 > 0 ? _f.local_10 : 0;
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 1:
         for (; _f.local_c < 0x4e; _f.local_c++) {
             drivers[_f.local_c].team = *(char *)(_f.local_8);
@@ -57,7 +57,7 @@ void FUN_00445e60(void)
         if (_f.local_10 < 0xd) {
             if (DAT_0069c994 == 0) {
                 DAT_0069c994 = 1;
-                *(int *)DAT_0069c998 = DAT_00715090 - 3;
+                *(int *)DAT_0069c998 = panel_control - 3;
                 *(int *)DAT_0069c99c = _f.local_10;
                 FUN_00450270(2, 1);
                 FUN_00445cf0(*(int *)DAT_0069c99c, *(int *)DAT_0069c99c, *(int *)DAT_0069c998, 0xdc, 0, 1);
@@ -65,17 +65,17 @@ void FUN_00445e60(void)
             }
             else {
                 DAT_0069c994 = 0;
-                _f.local_4 = FUN_004417d0(*(int *)DAT_0069c99c, *(int *)DAT_0069c998);
-                _f.local_14 = FUN_004417d0(_f.local_10, DAT_00715090 - 3);
+                _f.local_4 = find_driver(*(int *)DAT_0069c99c, *(int *)DAT_0069c998);
+                _f.local_14 = find_driver(_f.local_10, panel_control - 3);
                 if (_f.local_4 != 0) {
                     drivers[_f.local_4 - 1].team = (char)_f.local_10;
-                    drivers[_f.local_4 - 1].seat = DAT_00715090 - 3;
+                    drivers[_f.local_4 - 1].seat = panel_control - 3;
                 }
                 if (_f.local_14 != 0) {
                     drivers[_f.local_14 - 1].team = *(char *)DAT_0069c99c;
                     drivers[_f.local_14 - 1].seat = *(char *)DAT_0069c998;
                 }
-                FUN_00445cf0(_f.local_10, _f.local_10, DAT_00715090 - 3, 0xb, 0, 1);
+                FUN_00445cf0(_f.local_10, _f.local_10, panel_control - 3, 0xb, 0, 1);
                 FUN_00445cf0(*(int *)DAT_0069c99c, *(int *)DAT_0069c99c, *(int *)DAT_0069c998, 0xb, 0, 1);
                 FUN_00450160(2, 1);
                 FUN_00445c10(1);

@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern int DAT_00638ba8;
+extern int unused_0;
 extern char DAT_00651254[];
 extern char DAT_0065125a[];
 extern char DAT_0065125c[];

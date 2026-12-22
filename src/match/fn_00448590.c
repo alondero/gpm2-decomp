@@ -3,7 +3,7 @@
 
 extern unsigned char DAT_0069c900;
 extern unsigned char DAT_006ba645;
-extern unsigned char DAT_006e8ef0;
+extern unsigned char ui_mode;
 extern unsigned char DAT_0071625a;
 int FUN_00406e20(unsigned char param_1);
 int FUN_0040bbf0(void);
@@ -20,7 +20,7 @@ void FUN_00448590(void)
     else {
         FUN_004488d0();
         FUN_0040bbf0();
-        if ((int)(char)DAT_006e8ef0 == 10) {
+        if ((int)(char)ui_mode == 10) {
             FUN_00406e20(4);
         }
         FUN_00448800(0, 1);

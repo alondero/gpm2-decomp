@@ -6,9 +6,9 @@
 
 extern unsigned short DAT_006b4754;
 extern int DAT_006be738;
-extern unsigned char DAT_006dace0;
+extern unsigned char text_buffer;
 extern int DAT_006dc704;
-extern int DAT_006f7348;
+extern int app_instance;
 extern unsigned char DAT_0071596c;
 int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_00405c90(unsigned char param_1);
@@ -29,8 +29,8 @@ void FUN_0040dea0(void)
     FUN_005232f0();
     FUN_00527040();
     DAT_006dc704 = DAT_006be738;
-    LoadStringA(DAT_006f7348, 0x12ac, &DAT_006dace0, 0xff);
-    iVar1 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x12ac, &text_buffer, 0xff);
+    iVar1 = (int)&text_buffer;
     FUN_00405b30(iVar1, 0x180, 0x100, 0, FUN_0040df80, FUN_0040e0e0);
     FUN_00405c90(1);
     for (; local_8 < 4; local_8 = local_8 + 1) {

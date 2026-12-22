@@ -12,8 +12,8 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_0;
 extern unsigned int DAT_0054df34;
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern unsigned short DAT_00645fe0;
 extern unsigned short DAT_00645fe2;
 extern unsigned short DAT_0064604a;
@@ -35,7 +35,7 @@ extern unsigned char DAT_0066d1c0;
 extern short DAT_0066d262;
 extern unsigned char DAT_0066d3b2;
 extern short DAT_0066d3b4;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern short DAT_00678a00;
 extern unsigned char DAT_00678a02;
 extern unsigned short DAT_0067d82c;
@@ -51,7 +51,7 @@ extern unsigned short _DAT_0066d3b0;
 extern unsigned int _DAT_0066d40c;
 extern char s_racepan_pcx_0071889c[];
 unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_00481270(int param_1);
 unsigned int FUN_00489540(int param_1);
 int FUN_00489770(void);
@@ -86,8 +86,8 @@ void FUN_00488930(int param_1)
     }
     _DAT_0066d40c = (unsigned int)DAT_0066d19c * 6000 + (unsigned int)DAT_0066d19d * 100 + DAT_0066d19e / 10;
     DAT_00645fe0 = 1;
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) {
-        DAT_00645fe2 = DAT_0057b2e6 * 3;
+    if ((network_mode != 0) && (network_player != 0)) {
+        DAT_00645fe2 = network_player * 3;
     }
     else {
         DAT_00645fe2 = 0;
@@ -98,7 +98,7 @@ void FUN_00488930(int param_1)
     DAT_0066d3b2 = 0;
     DAT_00661137 = 0;
     FUN_00489770();
-    if (DAT_0066dc37 != 5) {
+    if (session_type != 5) {
         for (f.row = 0; (int)f.row < 0xd; f.row = f.row + 1) {
             (&DAT_006515fa)[f.row * 0x62] = 0;
         }
@@ -108,7 +108,7 @@ void FUN_00488930(int param_1)
         cars[f.row].team = (short)((int)f.row / 3);
         cars[f.row].seat = (char)((int)f.row % 3);
         cars[f.row].driver =
-            FUN_004417d0((int)cars[f.row].team,
+            find_driver((int)cars[f.row].team,
             cars[f.row].seat) - 1;
         cars[f.row].field_02a = 0;
         cars[f.row].field_074 =

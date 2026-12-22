@@ -8,10 +8,10 @@
 #undef strchr
 #undef strcpy
 
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-int FUN_00403d00(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
 int strchr();
 int strcpy();
@@ -28,11 +28,11 @@ void FUN_004ef170(void)
     } f;
 
     f.y = 400;
-    LoadStringA(DAT_006f7348, 0x251c, &DAT_006dace0, 0xff);
-    f.loaded = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x251c, &text_buffer, 0xff);
+    f.loaded = (int)&text_buffer;
     strcpy(f.text, f.loaded);
     FUN_00427b70(0xf, 0x18b, 0x262, 0x37, 10);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     strcpy(f.copy, f.text);
     f.current = f.text;
     do {
@@ -40,7 +40,7 @@ void FUN_004ef170(void)
         if (f.newline != (char *)0x0) {
             *f.newline = 0;
         }
-        FUN_00403d00(f.current, 0x140, f.y, 0);
+        draw_centred_text(f.current, 0x140, f.y, 0);
         f.y = f.y + 0xf;
         if (f.newline != (char *)0x0) {
             f.current = f.newline + 1;

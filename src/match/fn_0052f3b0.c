@@ -3,14 +3,14 @@
 
 int FUN_00411d80();
 int FUN_00427b70();
-int FUN_0044d6a0();
+int show_area();
 int FUN_0044ead0();
 int FUN_004875a0();
 
 void FUN_0052f3b0()
 {
     FUN_00427b70(0x115, 0x25, 0x140, 0xc8, 0xa);
-    FUN_0044d6a0(0x115, 0x25, 0x140, 0xc8);
+    show_area(0x115, 0x25, 0x140, 0xc8);
     FUN_00411d80("dumgame.pcx", 0x104);
     FUN_0044ead0(0);
     FUN_004875a0();

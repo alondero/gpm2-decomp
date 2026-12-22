@@ -10,7 +10,7 @@
 #include "team.h"
 
 extern unsigned char DAT_00645dda;
-extern unsigned char DAT_0069e0f0;
+extern unsigned char team_names;
 extern unsigned short DAT_006b1ca0;
 extern unsigned short DAT_006b1ca2;
 extern unsigned char DAT_006b1ca4;
@@ -19,18 +19,18 @@ extern unsigned char DAT_006b1caa;
 extern unsigned short DAT_006b1cac;
 extern unsigned short DAT_006b1cb2;
 extern unsigned short DAT_006b1fac;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
 extern unsigned int DAT_006f7350;
 extern unsigned char DAT_0071c7a8;
 extern char s___2d__0071c7ac[];
 extern char s___2d___2d___3d_0071c7c0[];
 extern char s__________0071c7b4[];
-int FUN_004039a0();
-unsigned char * FUN_004087b0(int param_1);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text();
+unsigned char * driver_name(int param_1);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004a9d50(void);
 int FUN_00507e90(void);
 int FUN_00509e50(int param_1);
@@ -60,17 +60,17 @@ void FUN_005309c0(unsigned char *param_1)
     FUN_00507e90();
     FUN_004a9d50();
     if (fr.cursor[2] != 0) {
-        LoadStringA(DAT_006f7348, 0x2670, &DAT_006dace0, 0xff);
-        fr.slot0 = &DAT_006dace0;
+        LoadStringA(app_instance, 0x2670, &text_buffer, 0xff);
+        fr.slot0 = &text_buffer;
         sprintf(fr.text, fr.slot0, (unsigned int)fr.cursor[4], (unsigned int)fr.cursor[5], (int)*(short *)(fr.cursor + 6));
-        DAT_006dd4f8 = 0xdc;
-        FUN_004039a0(fr.text, 8, 0x178, 0);
+        text_colour = 0xdc;
+        draw_text(fr.text, 8, 0x178, 0);
     }
-    DAT_006dd4f8 = 0xdc;
-    FUN_004091c0(fr.cursor[1] + 0x4e, 0x140, 0x176, 0x14, 0x14, DAT_006f7350);
-    LoadStringA(DAT_006f7348, fr.cursor[1] + 0x267b, &DAT_006dace0, 0xff);
-    fr.slot1 = &DAT_006dace0;
-    FUN_004039a0(fr.slot1, 0x159, 0x178, 0);
+    text_colour = 0xdc;
+    draw_picture(fr.cursor[1] + 0x4e, 0x140, 0x176, 0x14, 0x14, DAT_006f7350);
+    LoadStringA(app_instance, fr.cursor[1] + 0x267b, &text_buffer, 0xff);
+    fr.slot1 = &text_buffer;
+    draw_text(fr.slot1, 0x159, 0x178, 0);
     fr.count = (unsigned int)*fr.cursor;
     DAT_006b1fac = (unsigned short)fr.count;
     for (fr.row = 0; fr.row < ((int)(unsigned int)fr.count + 0); fr.row = fr.row + 1) {
@@ -97,18 +97,18 @@ void FUN_005309c0(unsigned char *param_1)
         (&DAT_006b1cb2)[fr.row * 0xd] = (unsigned short)fr.cursor[3];
         if (fr.cursor[3] == 1) {
             if (teams[(unsigned int)fr.cursor[1]].control == 1) {
-                DAT_006dd4f8 = 0xdc;
+                text_colour = 0xdc;
             }
             else {
-                DAT_006dd4f8 = 0xb;
+                text_colour = 0xb;
             }
         }
         else {
-            DAT_006dd4f8 = 100;
+            text_colour = 100;
         }
-        FUN_004039a0(fr.text, fr.x, fr.y, 0);
-        FUN_004039a0(FUN_004087b0((unsigned int)fr.cursor[0]), fr.x + 0x16, fr.y, 0);
-        FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[(unsigned int)fr.cursor[1]].name * 0x14,
+        draw_text(fr.text, fr.x, fr.y, 0);
+        draw_text(driver_name((unsigned int)fr.cursor[0]), fr.x + 0x16, fr.y, 0);
+        draw_text(&team_names + (unsigned int)teams[(unsigned int)fr.cursor[1]].name * 0x14,
             fr.x + 0x8a, fr.y, 0);
         if (*(short *)(fr.cursor + 6) == 9999) {
             strcpy(fr.text, s__________0071c7b4);
@@ -123,16 +123,16 @@ void FUN_005309c0(unsigned char *param_1)
         *(unsigned short *)(&DAT_006b1caa + fr.row * 0x1a) = (unsigned short)fr.cursor[5];
         (&DAT_006b1cac)[fr.row * 0xd] = *(unsigned short *)(fr.cursor + 6);
         (&DAT_006b1ca0)[fr.row * 0xd] = (unsigned short)fr.cursor[2];
-        FUN_004039a0(fr.text, fr.x + 0xe0, fr.y, 0);
+        draw_text(fr.text, fr.x + 0xe0, fr.y, 0);
     }
-    FUN_0044d6a0(0, 0, 0x280, 0x1cc);
+    show_area(0, 0, 0x280, 0x1cc);
     fr.cursor = fr.base;
     if (fr.cursor[2] != 0) {
         if (fr.cursor[3] != 0) {
             fr.cursor = fr.cursor + 8;
-            LoadStringA(DAT_006f7348, 0x3b10, &DAT_006dace0, 0xff);
-            fr.slot2 = &DAT_006dace0;
-            sprintf(fr.text, fr.slot2, FUN_004087b0((unsigned int)fr.cursor[0]), (unsigned int)fr.cursor[4], (unsigned int)fr.cursor[5],
+            LoadStringA(app_instance, 0x3b10, &text_buffer, 0xff);
+            fr.slot2 = &text_buffer;
+            sprintf(fr.text, fr.slot2, driver_name((unsigned int)fr.cursor[0]), (unsigned int)fr.cursor[4], (unsigned int)fr.cursor[5],
                 (int)*(short *)(fr.cursor + 6));
         }
         *(unsigned char *)&DAT_006b1fac = (unsigned char)fr.count;

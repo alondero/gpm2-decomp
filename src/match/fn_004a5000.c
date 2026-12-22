@@ -5,11 +5,11 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_0040bd30(char param_1);
 
 void FUN_004a5000(void)
@@ -28,20 +28,20 @@ void FUN_004a5000(void)
     f.x = 0x41;
     f.row_x = 0x55;
     FUN_0040bd30(0x2f);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x3b30, &DAT_006dace0, 0xff);
-    f.first_text = (int)&DAT_006dace0;
-    FUN_004039a0(f.first_text, f.x, 0x28, 4);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x3b30, &text_buffer, 0xff);
+    f.first_text = (int)&text_buffer;
+    draw_text(f.first_text, f.x, 0x28, 4);
     f.y = f.y + 6;
-    DAT_006dd4f8 = 0xdc;
-    LoadStringA(DAT_006f7348, 0x1c1a, &DAT_006dace0, 0xff);
-    f.second_text = (int)&DAT_006dace0;
-    FUN_004039a0(f.second_text, f.x, f.y, 0);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xdc;
+    LoadStringA(app_instance, 0x1c1a, &text_buffer, 0xff);
+    f.second_text = (int)&text_buffer;
+    draw_text(f.second_text, f.x, f.y, 0);
+    text_colour = 0xb;
     for (; f.index < 0xd; f.index = f.index + 1) {
         if (teams[f.index].absent != 0) {
             f.y = f.y + 0x10;
-            FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[f.index].name * 0x14,
+            draw_text(&team_names + (unsigned int)teams[f.index].name * 0x14,
                 f.row_x, f.y, 0);
         }
     }

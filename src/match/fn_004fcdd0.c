@@ -7,10 +7,10 @@
 #undef WinGSetDIBColorTable
 
 extern char DAT_0058a610;
-extern unsigned int DAT_006dd4f4;
+extern unsigned int framebuffer;
 extern int DAT_006dacd0;
-extern int DAT_006f7380;
-extern int DAT_00713cf4;
+extern int memory_dc;
+extern int palette;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 int FUN_0044dae0(int param_1, int param_2);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
@@ -24,7 +24,7 @@ void FUN_004fcdd0(void)
         int saved;
     } f;
 
-    f.saved = DAT_006dd4f4;
+    f.saved = framebuffer;
     f.entry = (int *)&DAT_0058a610;
     f.entry = (int *)&DAT_0058a610 + 10;
     f.first = *f.entry;
@@ -33,7 +33,7 @@ void FUN_004fcdd0(void)
         f.entry = f.entry + 1;
     }
     f.entry[-1] = f.first;
-    DAT_00713cf4 = FUN_0044dae0(&DAT_0058a610, 0x100);
-    FUN_00408740(DAT_006dacd0, DAT_00713cf4, 0);
-    WinGSetDIBColorTable(DAT_006f7380, 0, 0x100, &DAT_0058a610);
+    palette = FUN_0044dae0(&DAT_0058a610, 0x100);
+    FUN_00408740(DAT_006dacd0, palette, 0);
+    WinGSetDIBColorTable(memory_dc, 0, 0x100, &DAT_0058a610);
 }

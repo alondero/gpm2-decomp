@@ -15,17 +15,17 @@ extern char DAT_0069ced4;
 extern char DAT_0069f16c;
 extern char DAT_006b2250;
 extern char DAT_006b2254;
-extern int DAT_006be744;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern int DAT_006e8eec;
-extern int DAT_006f7348;
+extern int panel_y;
+extern char text_buffer;
+extern short player_team;
+extern int panel_x;
+extern int app_instance;
 extern char DAT_00717818;
 extern char s__d____0071781c[];
 extern char s_str_00718770[];
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004568d0(int param_1);
 int FUN_0045b510(int param_1, int param_2, int param_3);
 unsigned char * FUN_0045b630(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
@@ -51,16 +51,16 @@ void FUN_00456520(int param_1, int param_2)
     } f;
 
     if (param_2 != 0) {
-        FUN_00409ad0(DAT_006e8eec + 0x14, ((param_1 * 0x12 + 0x32) | 0) + DAT_006be744, 0x118, 0x12, 0x700);
+        FUN_00409ad0(panel_x + 0x14, ((param_1 * 0x12 + 0x32) | 0) + panel_y, 0x118, 0x12, 0x700);
     }
-    f.uVar1 = (unsigned int)(unsigned char)(&DAT_0069f16c)[((DAT_006dc7e0 * 0xe78 + param_1) * 1) + DAT_0069c99c * 0x10];
+    f.uVar1 = (unsigned int)(unsigned char)(&DAT_0069f16c)[((player_team * 0xe78 + param_1) * 1) + DAT_0069c99c * 0x10];
     if (f.uVar1 != 0x10) {
         f.local_34 = (char *)FUN_0045b630(DAT_0069c994, DAT_0069c998, DAT_0069c99c, f.uVar1, &f.local_38);
         if (*f.local_34 != '-') {
             f.table_value = *(int *)(&DAT_006b2250 + (DAT_0069c99c * 0x10 + 0 + f.uVar1) * 6);
             if (f.table_value == 0) {
-                LoadStringA(DAT_006f7348, 900, &DAT_006dace0, 0xff);
-                f.cached_384 = (int)&DAT_006dace0;
+                LoadStringA(app_instance, 900, &text_buffer, 0xff);
+                f.cached_384 = (int)&text_buffer;
                 strcpy(f.local_60, (char *)f.cached_384);
             }
             else {
@@ -75,33 +75,33 @@ void FUN_00456520(int param_1, int param_2)
             if (f.uVar1 == f.local_38) {
                 f.local_30 = 0xdc;
             }
-            FUN_00406de0(f.local_34, 0x14, param_1 * 0x12 + 0x32, 0, f.local_30);
+            draw_panel_text(f.local_34, 0x14, param_1 * 0x12 + 0x32, 0, f.local_30);
             if (DAT_0069c99c == 10) {
-                LoadStringA(DAT_006f7348, 0x385, &DAT_006dace0, 0xff);
-                f.cached_385_if = (int)&DAT_006dace0;
+                LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
+                f.cached_385_if = (int)&text_buffer;
                 sprintf(f.local_2c, (char *)f.cached_385_if,
                     (int)*(short *)(&DAT_006b2254 + (DAT_0069c99c * 0x10 + 0 + f.uVar1) * 6));
-                FUN_00406de0(f.local_2c, 0xe6, param_1 * 0x12 + 0x32, 0, f.local_30);
-                FUN_00406de0(f.local_60, 0x6e, param_1 * 0x12 + 0x32, 0, f.local_30);
-                LoadStringA(DAT_006f7348, 0x12e0, &DAT_006dace0, 0xff);
-                f.cached_12e0 = (int)&DAT_006dace0;
+                draw_panel_text(f.local_2c, 0xe6, param_1 * 0x12 + 0x32, 0, f.local_30);
+                draw_panel_text(f.local_60, 0x6e, param_1 * 0x12 + 0x32, 0, f.local_30);
+                LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
+                f.cached_12e0 = (int)&text_buffer;
                 sprintf(f.local_2c, (char *)f.cached_12e0, FUN_004568d0((unsigned int)(unsigned char)s_str_00718770[param_1]));
-                FUN_00406de0(f.local_2c, 0xaa, param_1 * 0x12 + 0x32, 0, f.local_30);
+                draw_panel_text(f.local_2c, 0xaa, param_1 * 0x12 + 0x32, 0, f.local_30);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x385, &DAT_006dace0, 0xff);
-                f.cached_385_else = (int)&DAT_006dace0;
+                LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
+                f.cached_385_else = (int)&text_buffer;
                 sprintf(f.local_2c, (char *)f.cached_385_else,
                     (int)*(short *)(&DAT_006b2254 + (DAT_0069c99c * 0x10 + 0 + f.uVar1) * 6));
-                FUN_00406de0(f.local_2c, 0x104, param_1 * 0x12 + 0x32, 0, f.local_30);
-                FUN_00406de0(f.local_60, 0x82, param_1 * 0x12 + 0x32, 0, f.local_30);
+                draw_panel_text(f.local_2c, 0x104, param_1 * 0x12 + 0x32, 0, f.local_30);
+                draw_panel_text(f.local_60, 0x82, param_1 * 0x12 + 0x32, 0, f.local_30);
                 f.merged_temp = FUN_0045b510(DAT_0069c994, DAT_0069c99c, param_1);
                 sprintf(f.local_2c, s__d____0071781c, f.merged_temp);
-                FUN_00406de0(f.local_2c, 200, param_1 * 0x12 + 0x32, 0, f.local_30);
+                draw_panel_text(f.local_2c, 200, param_1 * 0x12 + 0x32, 0, f.local_30);
             }
         }
     }
     if (param_2 != 0) {
-        FUN_0044d6a0(DAT_006e8eec + 0x14, ((param_1 * 0x12 + 0x32) | 0) + DAT_006be744, 0x118, 0x12);
+        show_area(panel_x + 0x14, ((param_1 * 0x12 + 0x32) | 0) + panel_y, 0x118, 0x12);
     }
 }

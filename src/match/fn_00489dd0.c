@@ -3,9 +3,9 @@
 
 #include "car.h"
 
-extern unsigned short DAT_00645d00;
+extern unsigned short focus_car;
 extern unsigned char DAT_006515fa;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 extern unsigned short DAT_0067d82c;
 int FUN_0048a090(unsigned char param_1);
@@ -22,18 +22,18 @@ void FUN_00489dd0(int param_1, int param_2)
 
     f.unused_4 = 0;
     f.unused_c = 0;
-    f.original = (short)DAT_00645d00;
+    f.original = (short)focus_car;
     if (param_2 == 0x10) {
         return;
     }
-    DAT_00645d00 = 0xffff;
+    focus_car = 0xffff;
     f.result = FUN_004a1f20(param_1, param_2);
-    DAT_00645d00 = (short)f.original;
+    focus_car = (short)f.original;
     if (f.result == -1) {
         param_1 = 2;
-        DAT_00645d00 = 0xffff;
+        focus_car = 0xffff;
         f.result = FUN_004a1f20(param_1, param_2);
-        DAT_00645d00 = (short)f.original;
+        focus_car = (short)f.original;
         if (f.result == -1) {
             return;
         }
@@ -42,7 +42,7 @@ void FUN_00489dd0(int param_1, int param_2)
     if ((cars[f.result].state == 0x87) || ((DAT_0066e508 & 8) != 0)) {
         FUN_0048a090(f.result);
     }
-    if (DAT_0066dc37 == 1) {
+    if (session_type == 1) {
         cars[f.result].pit_lap[0] = 0x12;
         cars[f.result].pit_lap[1] = 0xff;
         cars[f.result].pit_lap[2] = 0xff;

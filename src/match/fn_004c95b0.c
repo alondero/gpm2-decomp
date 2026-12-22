@@ -3,12 +3,12 @@
 
 #include "chassis.h"
 
+extern int unused_0;
 extern char DAT_0069ced4[];
-extern char DAT_006b4780[];
 extern char DAT_00715f80[];
-extern int FUN_00456dc0();
+extern int fitted_part();
 extern int FUN_00460130();
-extern int FUN_00475390();
+extern int book_payment();
 extern int FUN_004c9870();
 extern int FUN_004c9950();
 extern int FUN_004c9d00();
@@ -70,7 +70,7 @@ void FUN_004c95b0(void)
             if (FUN_004c9950(_f.local_24, _f.local_20) < _f.local_8) {
                 _f.local_8 = FUN_004c9950(_f.local_24, _f.local_20);
             }
-            FUN_00456dc0(_f.local_24, 0, _f.local_20, _f.local_8, 1);
+            fitted_part(_f.local_24, 0, _f.local_20, _f.local_8, 1);
         }
         FUN_004c9870(_f.local_24, 0);
         memcpy((int)(chassis[_f.local_24][1].part), (int)(chassis[_f.local_24]), 0x90);
@@ -78,6 +78,6 @@ void FUN_004c95b0(void)
         FUN_004d1c00(_f.local_24, 0);
         FUN_004d1c00(_f.local_24, 1);
         FUN_004d1c00(_f.local_24, 2);
-        FUN_00475390(_f.local_24, 0xf, FUN_00460130(_f.local_24, 0) * 3);
+        book_payment(_f.local_24, 0xf, FUN_00460130(_f.local_24, 0) * 3);
     }
 }

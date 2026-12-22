@@ -6,18 +6,18 @@
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_006dace0;
+extern char text_buffer;
 extern int DAT_006dc704;
-extern char DAT_006e8a00;
+extern char title_buffer;
 extern int DAT_006e8ed0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 extern char DAT_00715d78;
 extern char DAT_00715d7c;
 extern char DAT_00715d80;
-extern int DAT_0071760c;
+extern int control_count;
 extern char s_general_edy_00715d6c[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_0040bd00(void);
 int FUN_0041a8f0(void);
 int FUN_0041ab00(void);
@@ -35,15 +35,15 @@ void FUN_0041a990(void)
     int mm;
 
     DAT_006dc704 = DAT_006e8ed0;
-    FUN_00403340(s_general_edy_00715d6c, DAT_006dc704, 0x7bc0);
+    load_file(s_general_edy_00715d6c, DAT_006dc704, 0x7bc0);
     DAT_0069c994 = 0;
     DAT_0069c998 = FUN_0041a8f0();
     if (DAT_0069c998 == 0) {
-        LoadStringA(DAT_006f7348, 0x1922, &DAT_006e8a00, 0xff);
-        pp = (int)&DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 0xce, &DAT_006dace0, 0xff);
-        mm = (int)&DAT_006dace0;
-        FUN_0044d760(DAT_006e932c, mm, pp, 0x30);
+        LoadStringA(app_instance, 0x1922, &title_buffer, 0xff);
+        pp = (int)&title_buffer;
+        LoadStringA(app_instance, 0xce, &text_buffer, 0xff);
+        mm = (int)&text_buffer;
+        FUN_0044d760(main_window, mm, pp, 0x30);
     }
     else {
         FUN_0044e0e0(FUN_0041ab00, FUN_0041aef0, FUN_0040bd00);
@@ -51,7 +51,7 @@ void FUN_0041a990(void)
         if (10 < DAT_0069c998) {
             FUN_0044e240(1, &DAT_00715d7c, 0x1ae, 0x199, 0, 0x4025, 0, 3, 0);
             FUN_0044e240(2, &DAT_00715d80, 500, 0x199, 0, 0x4027, 0, 5, 0);
-            FUN_0044fe20(DAT_0071760c - 2, 0);
+            FUN_0044fe20(control_count - 2, 0);
         }
         FUN_004508b0();
         FUN_0044ead0(0);

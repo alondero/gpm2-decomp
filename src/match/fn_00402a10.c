@@ -4,8 +4,8 @@
 #include <windows.h>
 
 extern int DAT_006dacd0;
-extern int DAT_006e932c;
-extern int DAT_00713cf4;
+extern int main_window;
+extern int palette;
 int FUN_004076a0();
 int FUN_00407920();
 int FUN_004b3f60();
@@ -19,11 +19,11 @@ void FUN_00402a10(void)
     FUN_004b3f60();
     FUN_00407920();
     FUN_004076a0();
-    WinHelpA((HWND)DAT_006e932c, "gpmhelp.hlp", 2, 0);
-    if (DAT_00713cf4 != 0) {
+    WinHelpA((HWND)main_window, "gpmhelp.hlp", 2, 0);
+    if (palette != 0) {
         DeleteObject(SelectPalette((HDC)DAT_006dacd0, (HPALETTE)GetStockObject(0xf), 0));
     }
-    DAT_00713cf4 = 0;
-    ReleaseDC((HWND)DAT_006e932c, (HDC)DAT_006dacd0);
+    palette = 0;
+    ReleaseDC((HWND)main_window, (HDC)DAT_006dacd0);
     PostQuitMessage(0);
 }

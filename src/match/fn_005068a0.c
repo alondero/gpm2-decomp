@@ -11,10 +11,10 @@ extern char DAT_0055d414;
 extern char DAT_0055dc20[];
 extern int DAT_0055dc38;
 extern int DAT_0055dc3c;
-extern int DAT_0057b2e6;
+extern int network_player;
 extern int DAT_0071b974;
 extern char DAT_0071ba80[];
-extern int FUN_00506c40();
+extern int send_packet();
 extern int FUN_00507f90();
 extern int FUN_00509060();
 extern int FUN_00509fa0();
@@ -69,12 +69,12 @@ LAB_00506937:
     else {
         _f.local_4 = param_2;
     }
-    sprintf((int)_f.local_d4, "%sTempFile.Pl%d", (int)(DAT_0054e6c0 + 0x34), DAT_0057b2e6);
+    sprintf((int)_f.local_d4, "%sTempFile.Pl%d", (int)(DAT_0054e6c0 + 0x34), network_player);
     FUN_00509fa0(param_2, (int)_f.local_d4);
     *(char *)DAT_00542310 = 2;
     DAT_00542311 = (char)param_3;
-    sprintf((int)(DAT_00542310 + 2), (int)DAT_0071ba80, DAT_0057b2e6);
-    FUN_00506c40(0x17, 0, param_1, 0, (int)DAT_00542310, 0x80);
+    sprintf((int)(DAT_00542310 + 2), (int)DAT_0071ba80, network_player);
+    send_packet(0x17, 0, param_1, 0, (int)DAT_00542310, 0x80);
     return;
 LAB_005069e7:
     ;
@@ -83,7 +83,7 @@ LAB_005069e7:
     _f.local_8 = DAT_0054e7f6;
     _f.local_e0 = malloc(DAT_0054e7f6 + 3);
     if (_f.local_e0 != 0) {
-        FUN_00506c40(0x63, 0, param_1, 0, (int)&_f.local_d8, 1);
+        send_packet(0x63, 0, param_1, 0, (int)&_f.local_d8, 1);
         FUN_00507f90(0x7d0);
         _f.local_d8 = 0;
         *(char *)(_f.local_e0) = 3;
@@ -95,7 +95,7 @@ LAB_005069e7:
             if (_f.local_8 != _f.local_e4) {
                 *(char *)(_f.local_e0 + 2) = *(unsigned char *)(_f.local_e0 + 2) | 0x80;
             }
-            FUN_00506c40(0x17, 0, param_1, 0, _f.local_e0, _f.local_e4 + 3);
+            send_packet(0x17, 0, param_1, 0, _f.local_e0, _f.local_e4 + 3);
             _f.local_d8++;
             if (DAT_0054e7f2 == 2) {
                 Sleep(0x14);

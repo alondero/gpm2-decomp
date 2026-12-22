@@ -4,8 +4,8 @@
 #include "driver.h"
 
 extern char DAT_0069ec20;
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
-int FUN_00475390(unsigned int param_1, int param_2, int param_3);
+int find_driver(unsigned int param_1, unsigned int param_2);
+int book_payment(unsigned int param_1, int param_2, int param_3);
 
 int FUN_00427330(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned char param_5,
     unsigned int param_6, unsigned int param_7)
@@ -13,7 +13,7 @@ int FUN_00427330(int param_1, unsigned int param_2, unsigned int param_3, unsign
     int local_c[3];
 
     local_c[0] = (unsigned int)drivers[param_1].team;
-    local_c[1] = FUN_004417d0(param_2, param_3) - 1;
+    local_c[1] = find_driver(param_2, param_3) - 1;
     local_c[2] = 1;
     if ((local_c[1] >= 0) && (local_c[1] < 0x4e)) {
         drivers[local_c[1]].seat = drivers[param_1].seat;
@@ -21,7 +21,7 @@ int FUN_00427330(int param_1, unsigned int param_2, unsigned int param_3, unsign
     }
     if ((local_c[2] != 0) && ((((&DAT_0069ec20)[(unsigned int)drivers[param_1].seat * 4 + local_c[0] * 0xe78] & 4) == 4)
         && (local_c[0] + 0 != param_2)) && (drivers[param_1].contract_races_left != 0)) {
-        FUN_00475390(local_c[0], 0xe, drivers[param_1].salary);
+        book_payment(local_c[0], 0xe, drivers[param_1].salary);
     }
     drivers[param_1].seat = (unsigned char)param_3;
     drivers[param_1].team = (unsigned char)param_2;

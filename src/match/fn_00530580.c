@@ -7,21 +7,21 @@ extern char DAT_00407550[];
 extern char DAT_00481250[];
 extern int DAT_0058abe0;
 extern int DAT_00638ba8;
-extern short DAT_00645d00;
+extern short focus_car;
 extern char DAT_00645d10[];
 extern char DAT_00645d11[];
 extern char DAT_00645d12[];
 extern char DAT_00645d13[];
-extern char DAT_006e8ef0;
+extern char ui_mode;
 extern char DAT_0071c798[];
 extern int FUN_004112e0();
 extern int FUN_00411d80();
 extern int FUN_00412760();
-extern int FUN_0044d6a0();
+extern int show_area();
 extern int FUN_00481230();
 extern int FUN_004940e0();
 extern int FUN_00494860();
-extern int FUN_0049d850();
+extern int restore_area();
 extern int FUN_004a2100();
 extern int FUN_004f54e0();
 extern int FUN_004f58c0();
@@ -47,7 +47,7 @@ void FUN_00530580(int param_1)
 
     _f.local_8 = param_1;
     _f.local_20 = 0;
-    if (DAT_0058abe0 == (int)DAT_00481250 && DAT_006e8ef0 == 0xb) {
+    if (DAT_0058abe0 == (int)DAT_00481250 && ui_mode == 0xb) {
         _f.local_20 = 1;
     }
     if (_f.local_20 != 0) {
@@ -76,7 +76,7 @@ void FUN_00530580(int param_1)
             if (_f.local_18 == 0) {
                 for (_f.local_24 = 0; _f.local_24 < 0x27; _f.local_24++) {
                     if (cars[_f.local_24].x >= 0 && cars[_f.local_24].x <= 0x278 && cars[_f.local_24].y >= 0 && cars[_f.local_24].y <= 0x190) {
-                        FUN_0049d850(cars[_f.local_24].x, cars[_f.local_24].y, 8, 8);
+                        restore_area(cars[_f.local_24].x, cars[_f.local_24].y, 8, 8);
                     }
                 }
             }
@@ -108,15 +108,15 @@ void FUN_00530580(int param_1)
             *(char *)(DAT_00645d10 + _f.local_1c * 4) = *(char *)(_f.local_1c * 0x606 + DAT_00638ba8);
             *(char *)(DAT_00645d11 + _f.local_1c * 4) = *(char *)(_f.local_1c * 0x606 + DAT_00638ba8 + 2);
             *(char *)(DAT_00645d12 + _f.local_1c * 4) = *(char *)(_f.local_1c * 0x606 + DAT_00638ba8 + 0xa);
-            if (_f.local_20 != 0 && DAT_006e8ef0 == 0xb) {
+            if (_f.local_20 != 0 && ui_mode == 0xb) {
                 FUN_004940e0(_f.local_1c);
             }
         }
     }
     if (_f.local_20 != 0) {
-        FUN_0044d6a0(0, 0, 0x280, 0x190);
+        show_area(0, 0, 0x280, 0x190);
         FUN_004f8830();
         FUN_004f54e0(FUN_004f58c0(1));
-        FUN_004f6bb0(DAT_00645d00, 0);
+        FUN_004f6bb0(focus_car, 0);
     }
 }

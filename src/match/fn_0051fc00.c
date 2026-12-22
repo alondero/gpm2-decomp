@@ -14,7 +14,7 @@ extern unsigned char DAT_0066d3e8;
 extern unsigned char DAT_006ba645;
 extern unsigned char DAT_0071c2e0;
 int FUN_00407550(void);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int FUN_0044ead0(unsigned int param_1);
@@ -63,9 +63,9 @@ void FUN_0051fc00(void)
             *(short *)(&DAT_0066d3e6 + f.loop * 10) = (short)f.local_8;
             *(short *)(&DAT_0066d3e8 + f.loop * 10) = (short)f.local_10;
             f.local_14 = (unsigned int)((rand() << 2) / 0x7fff == 0);
-            f.local_c = FUN_004417d0((&DAT_0066d3e0)[f.loop * 10], f.local_14) - 1;
+            f.local_c = find_driver((&DAT_0066d3e0)[f.loop * 10], f.local_14) - 1;
             if ((char)drivers[f.local_c].field_6b != 0) {
-                f.local_c = FUN_004417d0((&DAT_0066d3e0)[f.loop * 10], 1 - f.local_14) - 1;
+                f.local_c = find_driver((&DAT_0066d3e0)[f.loop * 10], 1 - f.local_14) - 1;
             }
             (&DAT_0066d3e2)[f.loop * 10] = (unsigned char)f.local_c;
         }

@@ -11,24 +11,24 @@ extern unsigned char DAT_005b0ae0;
 extern unsigned char DAT_005b0af0;
 extern int DAT_005b0b04;
 extern unsigned char DAT_00645dda;
-extern unsigned char DAT_0069e0f0;
+extern unsigned char team_names;
 extern unsigned short DAT_006b1ca2;
 extern unsigned char DAT_006b1ca4;
 extern unsigned short DAT_006b1fac;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7344;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned int graphics_buffer;
+extern unsigned int app_instance;
 extern unsigned int DAT_00713cf0;
-extern unsigned int DAT_00717610;
-unsigned char * FUN_004087b0(int param_1);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+extern unsigned int active_control;
+unsigned char * driver_name(int param_1);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_0040d810(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
 int FUN_00411bf0(unsigned char *param_1);
 int FUN_00412760(void);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044eb90(int param_1, unsigned int param_2);
 int FUN_0044fce0(void);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 char * FUN_00520450(char *param_1);
 int strcpy();
 
@@ -57,9 +57,9 @@ void FUN_0051c0e0(void)
     while (f.y < 0x168 && f.row < (int)(unsigned int)DAT_00645dda) {
         f.temp = (int)(short)(&DAT_006b1ca2)[f.row * 0xd];
         f.driver = (int)*(short *)(&DAT_006b1ca4 + f.row * 0x1a);
-        f.textptr = (int)FUN_00520450(FUN_004087b0(f.temp));
-        FUN_004091c0(f.row, 0x32, f.y - 3, 0x21, 0x21, DAT_00713cf0);
-        FUN_004091c0(teams[f.driver].livery, 0x1c2 - f.y, f.y, 0x80, 0x1e, DAT_006f7344);
+        f.textptr = (int)FUN_00520450(driver_name(f.temp));
+        draw_picture(f.row, 0x32, f.y - 3, 0x21, 0x21, DAT_00713cf0);
+        draw_picture(teams[f.driver].livery, 0x1c2 - f.y, f.y, 0x80, 0x1e, graphics_buffer);
         f.y = f.y + 3;
         if (teams[f.driver].control == 1) {
             FUN_0040d810(f.textptr, 0x82, f.y, 0xe0, 0, 0);
@@ -67,7 +67,7 @@ void FUN_0051c0e0(void)
         else {
             FUN_0040d810(f.textptr, 0x82, f.y, 0xdc, 0, 0);
         }
-        FUN_0040d810(&DAT_0069e0f0 + (unsigned int)teams[f.driver].name * 0x14, 0x186, f.y, 0xe0, 0, 0);
+        FUN_0040d810(&team_names + (unsigned int)teams[f.driver].name * 0x14, 0x186, f.y, 0xe0, 0, 0);
         f.y = f.y + 0x20;
         f.row = f.row + 1;
     }
@@ -80,9 +80,9 @@ void FUN_0051c0e0(void)
             DAT_005b0ae0 = 0;
         }
     }
-    FUN_0049d850(0x32, 0x23, 0x244, 0x23);
-    FUN_0049d850(0x32, 0x168, 0x244, 0x1a);
-    if ((FUN_0044fce0() == 1) && (DAT_00717610 == 1)) {
+    restore_area(0x32, 0x23, 0x244, 0x23);
+    restore_area(0x32, 0x168, 0x244, 0x1a);
+    if ((FUN_0044fce0() == 1) && (active_control == 1)) {
         FUN_0044eb90(1, 0x40);
     }
     else {
@@ -90,14 +90,14 @@ void FUN_0051c0e0(void)
     }
     strcpy(f.text, &DAT_005b0af0);
     FUN_00411bf0(f.text);
-    LoadStringA(DAT_006f7348, 0x233a, &DAT_006dace0, 0xff);
-    f.cache1 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
+    f.cache1 = (int)&text_buffer;
     f.width = FUN_0040d810(f.cache1, 0x15, 0x1b, 10, 0, 0);
     FUN_0040d810(f.text, f.width, 0x1b, 10, 0, 0);
-    LoadStringA(DAT_006f7348, 0x233a, &DAT_006dace0, 0xff);
-    f.cache2 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x233a, &text_buffer, 0xff);
+    f.cache2 = (int)&text_buffer;
     f.width = FUN_0040d810(f.cache2, 0x13, 0x19, 0xdc, 0, 0);
     FUN_0040d810(f.text, f.width, 0x19, 0xe0, 0, 0);
-    FUN_0044d6a0(0x13, 0x19, 0x24e, 0x1e);
-    FUN_0044d6a0(0x32, 0x3c, 0x24e, 300);
+    show_area(0x13, 0x19, 0x24e, 0x1e);
+    show_area(0x32, 0x3c, 0x24e, 300);
 }

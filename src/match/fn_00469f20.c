@@ -5,14 +5,14 @@
 #include <windows.h>
 
 extern int DAT_0069c998[];
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
-extern int DAT_00715088;
-int FUN_00406de0();
-unsigned char * FUN_004087b0(int param_1);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+extern char text_buffer;
+extern short player_team;
+extern char text_colour;
+extern int app_instance;
+extern int panel_control_count;
+int draw_panel_text();
+unsigned char * driver_name(int param_1);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
 
 void FUN_00469f20(void)
@@ -26,20 +26,20 @@ void FUN_00469f20(void)
 
     f.loop = 0;
     f.x = 0x6e;
-    FUN_0044ad40(1, DAT_00715088 - 1, 1);
+    FUN_0044ad40(1, panel_control_count - 1, 1);
     for (; f.loop < 3; f.loop = f.loop + 1) {
         if (f.loop == (DAT_0069c998[0] + 0)) {
-            DAT_006dd4f8 = -0x24;
+            text_colour = -0x24;
         }
         else {
-            DAT_006dd4f8 = 11;
+            text_colour = 11;
         }
-        f.result = FUN_004417d0((int)DAT_006dc7e0, f.loop) - 1;
+        f.result = find_driver((int)player_team, f.loop) - 1;
         if (0 <= f.result) {
-            FUN_00406de0(FUN_004087b0(f.result), f.x, f.loop * 0x14 + 0x28, 0, (int)DAT_006dd4f8);
+            draw_panel_text(driver_name(f.result), f.x, f.loop * 0x14 + 0x28, 0, (int)text_colour);
         }
-        LoadStringA(DAT_006f7348, f.loop + 0x3ae2, &DAT_006dace0, 0xff);
-        f.cache = (int)&DAT_006dace0;
-        FUN_00406de0(f.cache, 0x14, f.loop * 0x14 + 0x28, 0, (int)DAT_006dd4f8);
+        LoadStringA(app_instance, f.loop + 0x3ae2, &text_buffer, 0xff);
+        f.cache = (int)&text_buffer;
+        draw_panel_text(f.cache, 0x14, f.loop * 0x14 + 0x28, 0, (int)text_colour);
     }
 }

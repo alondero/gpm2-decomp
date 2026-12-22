@@ -5,9 +5,9 @@
 #include <windows.h>
 #include "car.h"
 
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern unsigned int DAT_00638ba8;
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00508fc0(unsigned int param_1, void *param_2, size_t param_3, int param_4);
 int FUN_0051ef20(int param_1);
 
@@ -51,13 +51,13 @@ void FUN_00531890(int param_1, unsigned int param_2)
             frame.count++;
         }
     }
-    if ((DAT_0057b2ee == 99) || (DAT_0057b2ee == 1)) {
+    if ((network_mode == 99) || (network_mode == 1)) {
         FUN_00508fc0(0x4c, &frame.count, (int)frame.out - (int)&frame.count, 1);
     }
     else if (param_1 == 2) {
-        FUN_00506c40(0x8a, 0, param_2, 0, &frame.count, (int)frame.out - (int)&frame.count);
+        send_packet(0x8a, 0, param_2, 0, &frame.count, (int)frame.out - (int)&frame.count);
     }
     else {
-        FUN_00506c40(0x4c, 0, param_2, 0, &frame.count, (int)frame.out - (int)&frame.count);
+        send_packet(0x4c, 0, param_2, 0, &frame.count, (int)frame.out - (int)&frame.count);
     }
 }

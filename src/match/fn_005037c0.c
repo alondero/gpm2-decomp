@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x005037c0.
 
 extern int DAT_0054e6c0;
-extern int DAT_006e932c;
+extern int main_window;
 extern int DAT_0071b828;
 void FUN_00503930(int parent, int dialog);
 unsigned int strlen(char *text);
@@ -20,7 +20,7 @@ int __stdcall FUN_005037c0(int dialog, int message, int wparam, int lparam)
 
     switch (message) {
     case 0x110:
-        FUN_00503930(dialog, DAT_006e932c);
+        FUN_00503930(dialog, main_window);
         SetWindowTextA(GetDlgItem(dialog, 0x3e8), (char *)&DAT_0054e6c0 + 0x34);
         return 1;
     case 0xf:

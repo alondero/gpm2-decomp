@@ -11,9 +11,9 @@
 #undef strlen
 #include "car.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_players;
+extern int network_mode;
 extern int DAT_0058abe0;
 extern char DAT_00661140;
 extern char DAT_0066d270;
@@ -21,7 +21,7 @@ extern int DAT_0066d3ac;
 extern short DAT_0066d40a;
 extern int DAT_00695f00;
 int FUN_004f81f0(int param_1);
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00513da0(void);
 int FUN_005274b0(void);
 unsigned int FUN_00528050(void);
@@ -46,8 +46,8 @@ void FUN_005272f0(void)
     if (((f.local_8 == 0) || (DAT_0066d40a == 0))) goto function_end;
     if ((((int)DAT_00695f00 == (int)FUN_00513da0) || ((int)DAT_0058abe0 == (int)FUN_00513da0))) goto function_end;
     {
-        if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
-            for (f.local_c = 1; f.local_c < ((int)DAT_0057b2ea + (int)sizeof(char) - 1); f.local_c = f.local_c + 1) {
+        if ((network_mode != 0) && (network_player == 0)) {
+            for (f.local_c = 1; f.local_c < ((int)network_players + (int)sizeof(char) - 1); f.local_c = f.local_c + 1) {
                 f.local_224 = 0;
                 f.local_14 = 0xc;
                 f.local_10 = f.local_21f;
@@ -64,7 +64,7 @@ void FUN_005272f0(void)
                 strcpy(f.local_10, &DAT_00661140);
                 f.local_10 = f.local_10 + strlen(&DAT_00661140) + 1;
                 if (f.local_228 != 0) {
-                    FUN_00506c40(0x3c, 0, 0xfd, 0, &f.local_220, (int)f.local_10 - (int)&f.local_220);
+                    send_packet(0x3c, 0, 0xfd, 0, &f.local_220, (int)f.local_10 - (int)&f.local_220);
                 }
             }
         }

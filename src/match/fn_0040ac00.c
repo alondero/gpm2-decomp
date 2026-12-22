@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040ac00.
 
-extern int DAT_006be730;
-extern int DAT_006be734;
+extern int mouse_x;
+extern int mouse_y;
 extern char DAT_006dc708;
 extern int DAT_006e89f0;
 extern int DAT_006f7340;
@@ -24,8 +24,8 @@ int FUN_0040ac00(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = DAT_006be730;
-    _f.local_8 = DAT_006be734;
+    _f.local_4 = mouse_x;
+    _f.local_8 = mouse_y;
     for (_f.local_c = 0; _f.local_c < 0xf; _f.local_c++) {
         if (*(int *)(DAT_00713d50 + _f.local_c * 0x14) == 0 && *(int *)(DAT_00713d54 + _f.local_c * 0x14) == 0) {
             return 0x270f;

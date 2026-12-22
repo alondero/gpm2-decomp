@@ -1,12 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004abed0.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "car.h"
 
 extern unsigned char DAT_00651480;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 
 void FUN_004abed0(void)
 {
@@ -21,8 +19,8 @@ void FUN_004abed0(void)
 
     for (f.outer = 0; f.outer < 0x27; f.outer = f.outer + 1) {
         f.order[f.outer] = f.outer;
-        if ((cars[f.outer].status == DAT_0066dc37) ||
-            ((unsigned int)cars[f.outer].status == DAT_0066dc37 + 0x14)) {
+        if ((cars[f.outer].status == session_type) ||
+            ((unsigned int)cars[f.outer].status == session_type + 0x14)) {
             f.valid = 1;
         }
         else {

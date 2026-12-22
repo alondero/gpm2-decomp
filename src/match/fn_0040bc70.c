@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0040bc70.
 
 extern unsigned char DAT_006ba6e3;
-extern int DAT_00715078;
+extern int pressed_key;
 extern char DAT_00715434[];
 struct block_10 { char bytes[10]; };
 extern int FUN_0040bd00();
@@ -18,7 +18,7 @@ void FUN_0040bc70(void)
 #pragma pack(pop)
 
     *(struct block_10 *)_f.local_c = *(struct block_10 *)DAT_00715434;
-    if (*(char *)(_f.local_c + DAT_006ba6e3) == tolower(DAT_00715078)) {
+    if (*(char *)(_f.local_c + DAT_006ba6e3) == tolower(pressed_key)) {
         DAT_006ba6e3++;
         if (*(char *)(_f.local_c + DAT_006ba6e3) == 0) {
             DAT_006ba6e3 = 0;

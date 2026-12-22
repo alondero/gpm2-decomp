@@ -3,7 +3,7 @@
 
 extern short DAT_00645d02;
 extern unsigned int DAT_0067dc3c;
-extern unsigned char DAT_006adb1e;
+extern unsigned char season_number;
 int FUN_00412a50(unsigned int param_1);
 int FUN_00453970(unsigned int param_1);
 int FUN_004707e0(int param_1);
@@ -22,7 +22,7 @@ void FUN_0040b450(char param_1, unsigned char param_2)
             FUN_00453970((int)param_1);
             break;
         case 1:
-            if (DAT_006adb1e > 0) {
+            if (season_number > 0) {
                 FUN_004c0ca0();
             }
             FUN_00412a50((int)param_1);

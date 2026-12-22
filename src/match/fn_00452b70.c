@@ -6,7 +6,7 @@
 extern unsigned int DAT_0068040c;
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_006e8b04;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control;
 int FUN_00406e20(unsigned char param_1);
 int FUN_0044ead0(unsigned int param_1);
 int FUN_00452f10(unsigned int param_1, int param_2);
@@ -18,7 +18,7 @@ void FUN_00452b70(void)
         int old;
     } f;
 
-    switch(DAT_00715090) {
+    switch(panel_control) {
     case 1:
         DAT_006e8b04 = DAT_0068040c;
         FUN_00406e20(0);
@@ -38,7 +38,7 @@ void FUN_00452b70(void)
         break;
     default:
         f.old = DAT_006e8b04;
-        DAT_006e8b04 = DAT_00715090 - 2;
+        DAT_006e8b04 = panel_control - 2;
         FUN_00452f10(f.old, 1);
         FUN_00452f10(DAT_006e8b04, 1);
         break;

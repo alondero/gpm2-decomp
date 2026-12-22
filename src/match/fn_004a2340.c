@@ -12,11 +12,11 @@ extern short DAT_0066d26a;
 extern short DAT_0066d3b4;
 extern short DAT_00678a00;
 extern char DAT_00678a02;
-extern char DAT_006dace0;
+extern char text_buffer;
 extern int DAT_006dc704;
 extern int DAT_006e8ed0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 extern char DAT_00715080;
 extern char DAT_00718a4c;
 extern char DAT_00718a50;
@@ -58,9 +58,9 @@ void FUN_004a2340(void)
     FUN_00518b90();
     DAT_00715080 = 0;
     DAT_0066d3b4 = DAT_00678a00 * 2;
-    LoadStringA(DAT_006f7348, 0x1c09, &DAT_006dace0, 0xff);
-    s.text1 = (int)&DAT_006dace0;
-    if (MessageBoxA(DAT_006e932c, s.text1, &DAT_00718a4c, 4) == 6) {
+    LoadStringA(app_instance, 0x1c09, &text_buffer, 0xff);
+    s.text1 = (int)&text_buffer;
+    if (MessageBoxA(main_window, s.text1, &DAT_00718a4c, 4) == 6) {
         for (; (int)s.local_10 < 0x1a; s.local_10 = s.local_10 + 1) {
             cars[s.local_10].track_position = DAT_0066d3b4 - ((int)s.local_10 * 0xc + 2);
             cars[s.local_10].x =
@@ -130,23 +130,23 @@ void FUN_004a2340(void)
     FUN_0044e240(5, &DAT_00718a58, 0x1ae, 0x5a, 2, 0x4027, 3, 0, 8);
     FUN_0044e240(6, &DAT_00718a5c, 500, 0x5a, 2, 0x4026, 3, 0, 0x10);
     FUN_0044e240(7, &DAT_00718a60, 0x212, 0x5a, 2, 0x4028, 3, 0, 8);
-    LoadStringA(DAT_006f7348, 0x1174, &DAT_006dace0, 0xff);
-    s.text2 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1174, &text_buffer, 0xff);
+    s.text2 = (int)&text_buffer;
     FUN_0044e240(8, s.text2, 0xdc, 0x36, 2, 0x6c, 1, 0, 0);
-    LoadStringA(DAT_006f7348, 0x1175, &DAT_006dace0, 0xff);
-    s.text3 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1175, &text_buffer, 0xff);
+    s.text3 = (int)&text_buffer;
     FUN_0044e240(9, s.text3, 0x122, 0x36, 2, 0x73, 1, 0, 0);
-    LoadStringA(DAT_006f7348, 0x1174, &DAT_006dace0, 0xff);
-    s.text4 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1174, &text_buffer, 0xff);
+    s.text4 = (int)&text_buffer;
     FUN_0044e240(0x12, s.text4, 0xdc, 0xe, 2, 0x6c, 1, 0, 0);
-    LoadStringA(DAT_006f7348, 0x1175, &DAT_006dace0, 0xff);
-    s.text5 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1175, &text_buffer, 0xff);
+    s.text5 = (int)&text_buffer;
     FUN_0044e240(0x13, s.text5, 0x122, 0xe, 2, 0x73, 1, 0, 0);
-    LoadStringA(DAT_006f7348, 0x1c0a, &DAT_006dace0, 0xff);
-    s.text6 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1c0a, &text_buffer, 0xff);
+    s.text6 = (int)&text_buffer;
     FUN_0044e240(10, s.text6, 0x3c, 0x37, 2, 0x72, 3, 0, 0);
-    LoadStringA(DAT_006f7348, 0x1c0b, &DAT_006dace0, 0xff);
-    s.text7 = (int)&DAT_006dace0;
+    LoadStringA(app_instance, 0x1c0b, &text_buffer, 0xff);
+    s.text7 = (int)&text_buffer;
     FUN_0044e240(0xb, s.text7, 0x168, 0xf, 2, 0x70, 3, 0, 0);
     FUN_0044e980(999, 0, 0, 6, 4);
     FUN_0044e240(0xf, &DAT_00718a64, 500, 0x3c, 2, 0x2d, 3, 0, 0x10);

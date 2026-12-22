@@ -3,15 +3,15 @@
 
 #include "car.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ea;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_players;
+extern int network_mode;
 extern int DAT_00638ba8;
 extern unsigned char DAT_0064604f;
 extern char DAT_00662c80;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 int FUN_004a0a20(int param_1);
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 
 void FUN_0052e2d0(void)
 {
@@ -25,7 +25,7 @@ void FUN_0052e2d0(void)
     } f;
 
     f.local_10 = f.local_16f;
-    if (((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) && (DAT_0066dc37 == 5)) {
+    if (((network_mode != 0) && (network_player == 0)) && (session_type == 5)) {
         f.local_170 = 0;
         for (f.local_174 = 0; f.local_174 < 0x1a; f.local_174 = f.local_174 + 1) {
             f.local_c = FUN_004a0a20(f.local_174);
@@ -66,9 +66,9 @@ void FUN_0052e2d0(void)
             }
         }
     first_scan_done:
-        for (f.local_174 = 1; (DAT_0057b2ea + 0) > f.local_174; f.local_174 = f.local_174 + 1) {
+        for (f.local_174 = 1; (network_players + 0) > f.local_174; f.local_174 = f.local_174 + 1) {
             if ((((unsigned int)DAT_0064604f + 0) & (1 << *(&f.local_174))) != 0) {
-                FUN_00506c40(0x43, 0, f.local_174, 0, &f.local_170, (int)f.local_10 - (int)&f.local_170);
+                send_packet(0x43, 0, f.local_174, 0, &f.local_170, (int)f.local_10 - (int)&f.local_170);
             }
         }
     }

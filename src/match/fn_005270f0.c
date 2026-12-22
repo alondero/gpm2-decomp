@@ -5,7 +5,7 @@ extern int DAT_00589fdc;
 extern short DAT_00645d02;
 extern int DAT_0066d1a4;
 extern short DAT_0069cf0e[];
-extern short DAT_0069eb24;
+extern short race_index;
 void FUN_0040b0a0();
 void FUN_0042bf40();
 void FUN_0046a170();
@@ -23,7 +23,7 @@ void FUN_005270f0()
 {
     int pp;
 
-    DAT_006ac440 = DAT_006b65f0[DAT_0069cf0e[DAT_0069eb24]];
+    DAT_006ac440 = DAT_006b65f0[DAT_0069cf0e[race_index]];
     FUN_0042bf40();
     pp = 1;
     goto dispatch;

@@ -3,6 +3,8 @@
 
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
 extern short DAT_0069ced0;
 extern char DAT_0069ced4[];
 extern char DAT_0069cee7[];
@@ -12,8 +14,6 @@ extern unsigned short DAT_0069cefc;
 extern unsigned short DAT_0069cefe;
 extern short DAT_0069cf00;
 extern short DAT_0069cf02;
-extern char DAT_0069eb3b[];
-extern char DAT_0069f050[];
 extern char DAT_00715f80[];
 extern int FUN_004c3a00();
 extern int FUN_004c3bb0();

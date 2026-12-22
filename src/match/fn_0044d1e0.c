@@ -3,9 +3,9 @@
 
 extern int DAT_005487d8;
 extern char DAT_0054e6c0[];
-extern char DAT_0057b2e6;
+extern char network_player;
 extern int DAT_0069c8b4;
-extern int DAT_006e932c;
+extern int main_window;
 extern int FUN_00402ac0();
 extern int FUN_0043b8a0();
 extern int FUN_0044d030();
@@ -38,7 +38,7 @@ int __stdcall FUN_0044d1e0(int param_1, int param_2, int param_3, int param_4)
 
     switch ((unsigned int)param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_006e932c);
+        FUN_00503930(param_1, main_window);
         DAT_0069c8b4 = param_1;
         _f.local_14 = GetDlgItem(param_1, 0x3f5);
         FUN_0044d030(_f.local_14);
@@ -59,7 +59,7 @@ int __stdcall FUN_0044d1e0(int param_1, int param_2, int param_3, int param_4)
             switch ((unsigned int)param_3 >> 0x10 & 0xffff) {
             case 1:
                 _f.local_10 = 4;
-                _f.local_f = DAT_0057b2e6;
+                _f.local_f = network_player;
                 _f.local_e = SendDlgItemMessageA(param_1, 0x3f5, 0x147, 0, 0);
                 _f.local_e = SendDlgItemMessageA(param_1, 0x3f5, 0x150, _f.local_e, 0);
                 FUN_005397a0(0xfc, (int)&_f.local_10, 3);

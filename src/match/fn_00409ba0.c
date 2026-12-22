@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00409ba0.
 
 extern unsigned char DAT_006bd6e0;
-extern unsigned int DAT_006dd4f4;
+extern unsigned int framebuffer;
 
 void FUN_00409ba0(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
@@ -14,7 +14,7 @@ void FUN_00409ba0(int param_1, int param_2, int param_3, int param_4, int param_
     } frame;
 
     frame.dead = 0;
-    frame.ptr = (unsigned char *)DAT_006dd4f4;
+    frame.ptr = (unsigned char *)framebuffer;
     frame.ptr += param_2 * 0x280 + param_1;
     for (frame.outer = 0; frame.outer < param_4; frame.outer++) {
         for (frame.inner = 0; frame.inner < param_3; frame.inner++) {

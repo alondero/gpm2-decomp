@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00448320.
 
 extern char DAT_006dd500[];
-extern int DAT_00715090;
+extern int panel_control;
 extern char DAT_00716258;
 extern char DAT_00716259;
 extern char DAT_0071625a;
@@ -16,7 +16,7 @@ extern int atoi();
 
 void FUN_00448320(void)
 {
-    switch (DAT_00715090) {
+    switch (panel_control) {
     case 0:
         FUN_00406e20(4);
         FUN_00448530();

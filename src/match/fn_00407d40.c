@@ -3,7 +3,7 @@
 
 int FUN_00403d60(unsigned char param_1, int param_2);
 
-int FUN_00407d40(int param_1, unsigned int param_2)
+int text_width(int param_1, unsigned int param_2)
 {
     struct {
         int acc;

@@ -7,7 +7,7 @@ extern unsigned char DAT_0061b250;
 extern unsigned char DAT_0061b258;
 extern unsigned short DAT_006b4754;
 extern int DAT_006ba640;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control;
 int FUN_00406830(int param_1, unsigned char param_2);
 int FUN_00406e20(unsigned char param_1);
 int FUN_00472f60(int param_1, int param_2);
@@ -20,7 +20,7 @@ int FUN_005270a0(void);
 
 void FUN_0040e390(void)
 {
-    switch(DAT_00715090) {
+    switch(panel_control) {
     case 0:
         DAT_005caf60 = 0;
         if ((DAT_006b4754 & 1) != 0) {
@@ -49,8 +49,8 @@ void FUN_0040e390(void)
         else {
             DAT_006b4754 = DAT_006b4754 | 1;
         }
-        FUN_00472f60(DAT_00715090, 2);
-        FUN_00406830(DAT_00715090, 0);
+        FUN_00472f60(panel_control, 2);
+        FUN_00406830(panel_control, 0);
         break;
     case 2:
         if ((DAT_006b4754 & 2) != 0) {

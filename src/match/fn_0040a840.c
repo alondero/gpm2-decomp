@@ -7,8 +7,8 @@ extern short DAT_006ba6ec;
 extern short DAT_006ba6ee;
 extern char DAT_006dc700;
 extern char DAT_006e89ef;
-extern char DAT_006e8ef0;
-extern int DAT_00715078;
+extern char ui_mode;
+extern int pressed_key;
 extern int DAT_00715404;
 extern int _DAT_00715400;
 int FUN_0040adf0(void);
@@ -23,9 +23,9 @@ void FUN_0040a840(void)
     DAT_006ba6ec = 0xffff;
     DAT_006ba6ea = 0xffff;
     DAT_006ba6ee = 0xffff;
-    DAT_006e8ef0 = DAT_006e89ef;
+    ui_mode = DAT_006e89ef;
     DAT_006dc700 = 1;
     _DAT_00715400 = 1;
     DAT_00715404 = 9999;
-    DAT_00715078 = 0;
+    pressed_key = 0;
 }

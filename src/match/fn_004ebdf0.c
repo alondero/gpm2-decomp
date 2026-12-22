@@ -8,13 +8,13 @@
 extern short DAT_0066dc42;
 extern short DAT_0066dc50;
 extern short DAT_0066dc5e;
-extern char DAT_0069e0f0;
-extern char DAT_006dace0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7344;
-extern int DAT_006f7348;
-int FUN_00403d00(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+extern char team_names;
+extern char text_buffer;
+extern char text_colour;
+extern int graphics_buffer;
+extern int app_instance;
+int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_0040bd30(char param_1);
 
 void FUN_004ebdf0(void)
@@ -32,43 +32,43 @@ void FUN_004ebdf0(void)
     s.x2 = 0x122;
     s.x3 = 0x1c2;
     FUN_0040bd30(0x49);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     s.yy = 0x14f;
-    LoadStringA(DAT_006f7348, 0x22fa, &DAT_006dace0, 0xff);
-    s.vv = (int)&DAT_006dace0;
-    FUN_00403d00(s.vv, s.x2, s.yy, 4);
+    LoadStringA(app_instance, 0x22fa, &text_buffer, 0xff);
+    s.vv = (int)&text_buffer;
+    draw_centred_text(s.vv, s.x2, s.yy, 4);
     if (teams[DAT_0066dc42].control == 1) {
-        DAT_006dd4f8 = 0xe0;
+        text_colour = 0xe0;
     }
     else {
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xb;
     }
-    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)teams[DAT_0066dc42].name * 0x14, s.x2, s.yy + 0x12,
+    draw_centred_text(&team_names + (unsigned int)teams[DAT_0066dc42].name * 0x14, s.x2, s.yy + 0x12,
         4);
-    FUN_004091c0(teams[DAT_0066dc42].livery, s.x2 - 0x36, 0x18b, 0x80, 0x1e, DAT_006f7344);
-    DAT_006dd4f8 = 0xb;
-    LoadStringA(DAT_006f7348, 0x2391, &DAT_006dace0, 0xff);
-    s.ff = (int)&DAT_006dace0;
-    FUN_00403d00(s.ff, s.x1, 0x173, 4);
-    LoadStringA(DAT_006f7348, 0x2392, &DAT_006dace0, 0xff);
-    s.ss = (int)&DAT_006dace0;
-    FUN_00403d00(s.ss, s.x3, 0x182, 4);
+    draw_picture(teams[DAT_0066dc42].livery, s.x2 - 0x36, 0x18b, 0x80, 0x1e, graphics_buffer);
+    text_colour = 0xb;
+    LoadStringA(app_instance, 0x2391, &text_buffer, 0xff);
+    s.ff = (int)&text_buffer;
+    draw_centred_text(s.ff, s.x1, 0x173, 4);
+    LoadStringA(app_instance, 0x2392, &text_buffer, 0xff);
+    s.ss = (int)&text_buffer;
+    draw_centred_text(s.ss, s.x3, 0x182, 4);
     if (teams[DAT_0066dc50].control == 1) {
-        DAT_006dd4f8 = 0xe0;
+        text_colour = 0xe0;
     }
     else {
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xb;
     }
-    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)teams[DAT_0066dc50].name * 0x14, s.x1, 0x185, 4
+    draw_centred_text(&team_names + (unsigned int)teams[DAT_0066dc50].name * 0x14, s.x1, 0x185, 4
         );
-    FUN_004091c0(teams[DAT_0066dc50].livery, s.x1 - 0x36, 0x1a9, 0x80, 0x1e, DAT_006f7344);
+    draw_picture(teams[DAT_0066dc50].livery, s.x1 - 0x36, 0x1a9, 0x80, 0x1e, graphics_buffer);
     if (teams[DAT_0066dc5e].control == 1) {
-        DAT_006dd4f8 = 0xe0;
+        text_colour = 0xe0;
     }
     else {
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xb;
     }
-    FUN_00403d00(&DAT_0069e0f0 + (unsigned int)teams[DAT_0066dc5e].name * 0x14, s.x3, 0x194,
+    draw_centred_text(&team_names + (unsigned int)teams[DAT_0066dc5e].name * 0x14, s.x3, 0x194,
         4);
-    FUN_004091c0(teams[DAT_0066dc5e].livery, s.x3 - 0x36, 0x1a9, 0x80, 0x1e, DAT_006f7344);
+    draw_picture(teams[DAT_0066dc5e].livery, s.x3 - 0x36, 0x1a9, 0x80, 0x1e, graphics_buffer);
 }

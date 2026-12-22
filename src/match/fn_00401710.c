@@ -6,7 +6,7 @@ extern char DAT_0046ac90[];
 extern char DAT_004d62f0[];
 extern int DAT_0053e000;
 extern int DAT_0057b2d2;
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_00590106;
 extern int DAT_005b03ec;
 extern int DAT_005caf60;
@@ -18,20 +18,20 @@ extern int DAT_0061b258;
 extern int DAT_006909fc;
 extern int DAT_00695f00;
 extern unsigned short DAT_006b4754;
-extern int DAT_006be730;
-extern int DAT_006be734;
+extern int mouse_x;
+extern int mouse_y;
 extern int DAT_006dacd0;
-extern char DAT_006dace0[];
+extern char text_buffer[];
 extern int DAT_006e5710;
-extern char DAT_006e8ef0;
-extern int DAT_006e932c;
-extern int DAT_006f7348;
-extern int DAT_006f7380;
-extern int DAT_00713cf4;
+extern char ui_mode;
+extern int main_window;
+extern int app_instance;
+extern int memory_dc;
+extern int palette;
 extern int DAT_00713d40;
 extern unsigned char DAT_00715004;
 extern int DAT_00715054;
-extern int DAT_00715078;
+extern int pressed_key;
 extern int DAT_0071755c;
 extern int DAT_00717608;
 extern int DAT_0071b1cc;
@@ -58,7 +58,7 @@ extern int FUN_0040fba0();
 extern int FUN_004114f0();
 extern int FUN_00411a40();
 extern int FUN_00411d80();
-extern int FUN_004126e0();
+extern int save_screen();
 extern int FUN_0044d760();
 extern int FUN_0044dee0();
 extern int FUN_0044ea90();
@@ -145,17 +145,17 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
     switch (param_2 & 0xffff) {
     case 0x200:
         if ((param_1 + 0) == DAT_00713d40) {
-            DAT_006be730 = param_4 & 0xffff;
-            DAT_006be734 = (unsigned int)param_4 >> 0x10 & 0xffff;
-            if (DAT_006e8ef0 == 0xa) {
+            mouse_x = param_4 & 0xffff;
+            mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
+            if (ui_mode == 0xa) {
                 FUN_004070e0();
             }
             else {
-                if (DAT_006e8ef0 == 0xb) {
+                if (ui_mode == 0xb) {
                     FUN_0044f7b0();
                 }
                 else {
-                    if (DAT_006e8ef0 == 2) {
+                    if (ui_mode == 2) {
                         FUN_0040ad20();
                     }
                 }
@@ -166,12 +166,12 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         if (FUN_0050ab80() != 0) {
             return 0;
         }
-        DAT_006be730 = param_4 & 0xffff;
-        DAT_006be734 = (unsigned int)param_4 >> 0x10 & 0xffff;
+        mouse_x = param_4 & 0xffff;
+        mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
         (*(int (*)())DAT_006909fc)();
         return 0;
     case 0x44:
-        if (DAT_0057b2ee == 0x63 || DAT_0057b2ee == 1) {
+        if (network_mode == 0x63 || network_mode == 1) {
             FUN_00509970();
         }
         break;
@@ -185,20 +185,20 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
                 FUN_0044ea90(0);
             }
             else {
-                LoadStringA(DAT_006f7348, 0x3b02, (int)DAT_006dace0, 0xff);
-                _f.local_158 = (int)DAT_006dace0;
-                FUN_0044d760(DAT_006e932c, _f.local_158, "Grand Prix Manager 2", 0);
+                LoadStringA(app_instance, 0x3b02, (int)text_buffer, 0xff);
+                _f.local_158 = (int)text_buffer;
+                FUN_0044d760(main_window, _f.local_158, "Grand Prix Manager 2", 0);
             }
         }
         else {
             if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".pcx") == 0) {
                 FUN_00411d80((int)_f.local_120, 0);
                 if (DAT_00695f00 == (int)DAT_004d62f0) {
-                    FUN_004126e0();
+                    save_screen();
                     FUN_005068a0(0xfe, (int)_f.local_120, 0xfd);
                 }
                 else {
-                    FUN_004126e0();
+                    save_screen();
                 }
             }
             else {
@@ -249,9 +249,9 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         if (FUN_0050ab80() != 0) {
             return 0;
         }
-        DAT_006be730 = param_4 & 0xffff;
-        DAT_006be734 = (unsigned int)param_4 >> 0x10 & 0xffff;
-        switch (DAT_006e8ef0) {
+        mouse_x = param_4 & 0xffff;
+        mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
+        switch (ui_mode) {
         case 2:
             FUN_00409dc0(0xd);
             break;
@@ -264,12 +264,12 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         }
         return 0;
     case 0x201:
-        DAT_006be730 = param_4 & 0xffff;
-        DAT_006be734 = (unsigned int)param_4 >> 0x10 & 0xffff;
+        mouse_x = param_4 & 0xffff;
+        mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
         if (FUN_0050ab80() != 0) {
             return 0;
         }
-        switch (DAT_006e8ef0) {
+        switch (ui_mode) {
         case 2:
             FUN_00409dc0(0);
             break;
@@ -290,7 +290,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         if (FUN_0050ab80() != 0) {
             return 0;
         }
-        switch (DAT_006e8ef0) {
+        switch (ui_mode) {
         case 0xa:
             FUN_004072a0();
             break;
@@ -303,9 +303,9 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         if (FUN_0050ab80() != 0) {
             return 0;
         }
-        switch (DAT_006e8ef0) {
+        switch (ui_mode) {
         case 0xc:
-            DAT_00715078 = param_3;
+            pressed_key = param_3;
             FUN_0046f960();
             break;
         case 2:
@@ -314,27 +314,27 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
             }
             break;
         case 0xb:
-            DAT_00715078 = param_3;
+            pressed_key = param_3;
             FUN_0044fa80();
             break;
         case 0xa:
-            DAT_00715078 = param_3;
+            pressed_key = param_3;
             FUN_00407300();
             break;
         }
-        if (DAT_0057b2ee != 0 && DAT_0071b954 != 0 && (DAT_0071b950 + 0) == param_3) {
+        if (network_mode != 0 && DAT_0071b954 != 0 && (DAT_0071b950 + 0) == param_3) {
             if (FUN_005051e0() == 0) {
                 FUN_005050f0();
             }
             if (DAT_0071b96c != 0) {
-                FUN_00503930(DAT_0057b2d2, DAT_006e932c);
+                FUN_00503930(DAT_0057b2d2, main_window);
             }
             BringWindowToTop(DAT_0057b2d2);
-            DAT_00715078 = 0;
+            pressed_key = 0;
         }
         return 0;
     case 1:
-        DAT_006f7348 = *(int *)(param_4 + 4);
+        app_instance = *(int *)(param_4 + 4);
         GetWindowRect(param_1, (int)&_f.local_148);
         GetWindowRect(GetDesktopWindow(), (int)_f.local_138);
         if (_f.local_130 > 0x280) {
@@ -371,7 +371,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
             }
             else {
                 if ((param_1 + 0) == DAT_00713d40) {
-                    FUN_004f7d80(0, DAT_006e932c);
+                    FUN_004f7d80(0, main_window);
                     DAT_00713d40 = 0;
                     DAT_0071b33c = 0;
                 }
@@ -392,7 +392,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         if (DAT_0053e000 == 0) {
             DAT_006e5710 = 0;
             FUN_004f5540();
-            if (DAT_006e8ef0 == 2) {
+            if (ui_mode == 2) {
                 FUN_0040a840();
             }
             if ((DAT_006b4754 & 1) != 0) {
@@ -406,12 +406,12 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
                 FUN_004f55b0();
             }
             FUN_004080c0();
-            SetFocus(DAT_006e932c);
+            SetFocus(main_window);
             if (DAT_00715054 == 0) {
                 FUN_0044dee0(DAT_0053e000);
-                if (DAT_00713cf4 != 0) {
+                if (palette != 0) {
                     _f.local_150 = GetDC(param_1);
-                    FUN_00408740(_f.local_150, DAT_00713cf4, 0);
+                    FUN_00408740(_f.local_150, palette, 0);
                     ReleaseDC(param_1, _f.local_150);
                 }
             }
@@ -435,7 +435,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         FUN_0050ab30();
         return 0;
     case 0x10:
-        if (DAT_006e8ef0 == 2) {
+        if (ui_mode == 2) {
             FUN_0040a840();
         }
         FUN_00411a40();
@@ -456,7 +456,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         return 0;
     case 0x30f:
         _f.local_50 = GetDC(param_1);
-        _f.local_4c = FUN_00408740(DAT_006dacd0, DAT_00713cf4, 0);
+        _f.local_4c = FUN_00408740(DAT_006dacd0, palette, 0);
         ReleaseDC(param_1, _f.local_50);
         if (_f.local_4c != 0) {
             InvalidateRect(param_1, 0, 1);
@@ -464,10 +464,10 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         return _f.local_4c;
     case 0xf:
         _f.local_50 = BeginPaint(param_1, (int)_f.local_44);
-        if (DAT_00713cf4 != 0) {
-            FUN_00408740(_f.local_50, DAT_00713cf4, 0);
+        if (palette != 0) {
+            FUN_00408740(_f.local_50, palette, 0);
         }
-        if (DAT_006f7380 != 0) {
+        if (memory_dc != 0) {
             WinGBitBlt(DAT_006dacd0, 0, 0, 0x280, 0x1cc, DAT_00590106, 0, 0);
         }
         EndPaint(param_1, (int)_f.local_44);

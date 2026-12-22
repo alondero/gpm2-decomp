@@ -7,11 +7,11 @@
 #include "team.h"
 
 extern char DAT_006b3d28;
-extern int DAT_006be730;
-extern short DAT_006dc7e0;
-extern char DAT_006e8ef0;
-extern unsigned int DAT_00715090;
-extern int DAT_00717610;
+extern int mouse_x;
+extern short player_team;
+extern char ui_mode;
+extern unsigned int panel_control;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_00450ad0(void);
 int FUN_00453950(void);
@@ -23,8 +23,8 @@ void FUN_00462cf0(void)
     int pp;
     int jj;
 
-    mm = (short *)(teams[DAT_006dc7e0].line_share);
-    switch(DAT_00717610) {
+    mm = (short *)(teams[player_team].line_share);
+    switch(active_control) {
     case 0:
         FUN_00409dc0(0);
         break;
@@ -46,17 +46,17 @@ void FUN_00462cf0(void)
         FUN_00462c10(1);
         break;
     case 4:
-        pp = DAT_006be730 - 0x14;
+        pp = mouse_x - 0x14;
         *mm = 100 - max(0, min(pp, 100));
         DAT_006b3d28 = 1;
         FUN_00462c10(1);
         break;
     default:
-        if (DAT_006e8ef0 == '\n') {
-            jj = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            jj = panel_controls[panel_control].value;
         }
         else {
-            jj = page_controls[DAT_00717610].value;
+            jj = page_controls[active_control].value;
         }
         if (jj >= 100) {
             FUN_00450ad0();

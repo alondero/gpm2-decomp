@@ -5,26 +5,25 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern char DAT_005181a0[];
 extern char DAT_0054df40[];
-extern int DAT_00638ba8;
 extern int DAT_00647488;
 extern unsigned char DAT_006510d0;
 extern char DAT_0066dea0[];
 extern char DAT_0066dea4[];
 extern char DAT_0066dea8[];
-extern char DAT_0069eb30[];
-extern char DAT_0069eb33[];
-extern char DAT_006adb20[];
 extern int DAT_006dacd0;
-extern char DAT_006dace0[];
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
-extern int DAT_006f7380;
+extern char text_buffer[];
+extern char text_colour;
+extern int app_instance;
+extern int memory_dc;
 extern char DAT_0071bfec[];
 extern char DAT_0071c08c[];
-extern int FUN_00403d00();
-extern int FUN_004087b0();
+extern int draw_centred_text();
+extern int driver_name();
 extern int FUN_00427b70();
 extern int FUN_004b4010();
 extern int FUN_004ed300();
@@ -129,45 +128,45 @@ int FUN_00517340(void)
         strcpy((int)DAT_0054df40, (int)_f.local_cc);
         switch (DAT_006510d0) {
         case 6:
-            LoadStringA(DAT_006f7348, 0x2420, (int)DAT_006dace0, 0xff);
-            _f.local_210 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_210, FUN_004087b0(cars[_f.local_e0].driver), FUN_004087b0(cars[_f.local_d8].driver));
+            LoadStringA(app_instance, 0x2420, (int)text_buffer, 0xff);
+            _f.local_210 = (int)text_buffer;
+            sprintf((int)_f.local_20c, _f.local_210, driver_name(cars[_f.local_e0].driver), driver_name(cars[_f.local_d8].driver));
             break;
         case 1:
-            LoadStringA(DAT_006f7348, 0x241e, (int)DAT_006dace0, 0xff);
-            _f.local_214 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_214, FUN_004087b0(cars[_f.local_d8].driver));
+            LoadStringA(app_instance, 0x241e, (int)text_buffer, 0xff);
+            _f.local_214 = (int)text_buffer;
+            sprintf((int)_f.local_20c, _f.local_214, driver_name(cars[_f.local_d8].driver));
             break;
         case 0xa:
-            LoadStringA(DAT_006f7348, 0x2424, (int)DAT_006dace0, 0xff);
-            _f.local_218 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_218, FUN_004087b0(cars[_f.local_e0].driver));
+            LoadStringA(app_instance, 0x2424, (int)text_buffer, 0xff);
+            _f.local_218 = (int)text_buffer;
+            sprintf((int)_f.local_20c, _f.local_218, driver_name(cars[_f.local_e0].driver));
             break;
         case 7:
-            LoadStringA(DAT_006f7348, 0x2421, (int)DAT_006dace0, 0xff);
-            _f.local_21c = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_21c, FUN_004087b0(cars[_f.local_e0].driver));
+            LoadStringA(app_instance, 0x2421, (int)text_buffer, 0xff);
+            _f.local_21c = (int)text_buffer;
+            sprintf((int)_f.local_20c, _f.local_21c, driver_name(cars[_f.local_e0].driver));
             break;
         case 8:
-            LoadStringA(DAT_006f7348, 0x2422, (int)DAT_006dace0, 0xff);
-            _f.local_220 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_220, FUN_004087b0(cars[_f.local_e0].driver));
+            LoadStringA(app_instance, 0x2422, (int)text_buffer, 0xff);
+            _f.local_220 = (int)text_buffer;
+            sprintf((int)_f.local_20c, _f.local_220, driver_name(cars[_f.local_e0].driver));
             break;
         case 9:
-            LoadStringA(DAT_006f7348, 0x2423, (int)DAT_006dace0, 0xff);
-            _f.local_224 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_224, FUN_004087b0(cars[_f.local_e0].driver));
+            LoadStringA(app_instance, 0x2423, (int)text_buffer, 0xff);
+            _f.local_224 = (int)text_buffer;
+            sprintf((int)_f.local_20c, _f.local_224, driver_name(cars[_f.local_e0].driver));
             break;
         default:
-            LoadStringA(DAT_006f7348, 0x241f, (int)DAT_006dace0, 0xff);
-            _f.local_228 = (int)DAT_006dace0;
-            sprintf((int)_f.local_20c, _f.local_228, FUN_004087b0(cars[_f.local_e0].driver));
+            LoadStringA(app_instance, 0x241f, (int)text_buffer, 0xff);
+            _f.local_228 = (int)text_buffer;
+            sprintf((int)_f.local_20c, _f.local_228, driver_name(cars[_f.local_e0].driver));
             break;
         }
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xb;
         FUN_00427b70(0x9e, 0x15e, 0x13b, 0x10, 0xe);
-        FUN_00403d00((int)_f.local_20c, 0x140, 0x160, 0);
-        WinGBitBlt(DAT_006dacd0, 0x7d, 0x15e, 0x17f, 0x14, DAT_006f7380, 0x7d, 0x15e);
+        draw_centred_text((int)_f.local_20c, 0x140, 0x160, 0);
+        WinGBitBlt(DAT_006dacd0, 0x7d, 0x15e, 0x17f, 0x14, memory_dc, 0x7d, 0x15e);
         switch (DAT_006510d0) {
         case 6:
             FUN_004b4010(0x3c, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, (char)drivers[cars[_f.local_d8].driver].id, 0, 0);

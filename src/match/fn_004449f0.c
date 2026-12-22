@@ -15,7 +15,7 @@ extern unsigned char DAT_006b4710;
 extern unsigned char DAT_006b472c;
 extern unsigned int DAT_006dc704;
 extern unsigned int DAT_006e8ed0;
-extern unsigned int DAT_006e932c;
+extern unsigned int main_window;
 extern unsigned int DAT_00713d40;
 extern unsigned char DAT_00717268;
 extern unsigned char DAT_0071726c;
@@ -27,7 +27,7 @@ extern unsigned char DAT_00717280;
 extern unsigned char DAT_00717284;
 extern char s_cfgmain_edy_0071725c[];
 extern char s_general_edy_00717250[];
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00407550(void);
 int FUN_00444ce0(void);
 int FUN_00444d80(void);
@@ -59,15 +59,15 @@ void FUN_004449f0(void)
     }
     strcpy(&DAT_0069c910, &DAT_006b4700);
     DAT_006dc704 = DAT_006e8ed0;
-    FUN_00403340(s_general_edy_00717250, DAT_006dc704, 0x14a0);
-    FUN_00403340(s_cfgmain_edy_0071725c, DAT_006dc704 + 0x14a0, 0xce40);
+    load_file(s_general_edy_00717250, DAT_006dc704, 0x14a0);
+    load_file(s_cfgmain_edy_0071725c, DAT_006dc704 + 0x14a0, 0xce40);
     FUN_0044e0e0(FUN_00444ce0, FUN_00444db0, FUN_00407550);
     FUN_0044e980(0, 0, 0xf, 0x280, 0x1cc);
     FUN_0044ead0(0);
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
     GetWindowRect(GetDesktopWindow(), &frame.rect);
     if (0x280 < frame.rect.right) {
-        GetWindowRect(DAT_006e932c, &frame.rect);
+        GetWindowRect(main_window, &frame.rect);
         frame.local_10 = frame.rect.bottom + 2;
         frame.local_14 = ((frame.rect.right - frame.rect.left) - 0x23a >> 1) + frame.rect.left;
     }

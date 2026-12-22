@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern unsigned int DAT_0069c994;
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_004488d0(void);
 int FUN_004a3d80(void);
 int FUN_004a8dd0(int param_1, int param_2, unsigned int *param_3);
@@ -33,7 +33,7 @@ void FUN_004a8b90(void)
         if (teams[s.local_10].absent == 0) {
             for (s.local_18 = 0; s.local_18 < 3; s.local_18 = s.local_18 + 1) {
                 if (FUN_004a8dd0(s.local_10, s.local_18, &s.local_14) == 0) {
-                    if (FUN_004417d0(s.local_10, s.local_18) != 0) {
+                    if (find_driver(s.local_10, s.local_18) != 0) {
                         FUN_004c3c40(10, s.local_10, 2, 10, s.local_18, s.local_14, 0xffffffff);
                         if (teams[s.local_10].control == 1) {
                             s.local_8 = 0;

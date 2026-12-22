@@ -12,7 +12,7 @@ extern char DAT_0055dc20[];
 extern char DAT_0057b2a0[];
 extern int DAT_0057b2a6;
 extern int DAT_0057b2ca;
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern char DAT_0057b2fe;
 extern char DAT_0057b4a0[];
 extern int DAT_0071b984;
@@ -38,7 +38,7 @@ void FUN_00509060(char param_1, int param_2)
 #pragma pack(pop)
 
     _f.local_8 = *(int *)(DAT_0057b2ca + 0x866);
-    if (!(DAT_0057b2ee == 0x63 || DAT_0057b2ee == 1 ? 1 : 0) || _f.local_8 == 0) {
+    if (!(network_mode == 0x63 || network_mode == 1 ? 1 : 0) || _f.local_8 == 0) {
     }
     else {
         DAT_0057b2fe = 0;

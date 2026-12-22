@@ -9,23 +9,23 @@ extern char DAT_004799b0[];
 extern char DAT_00481250[];
 extern char DAT_004a42c0[];
 extern char DAT_004a6590[];
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ea;
+extern int network_player;
+extern int network_players;
 extern char DAT_00589f00[];
 extern char DAT_00589fb0[];
 extern int DAT_00589fb4;
 extern int DAT_00589fc4;
 extern char DAT_00589fcc[];
 extern int DAT_0058abe0;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern int DAT_00695f00;
 extern int DAT_0069c994;
 extern unsigned char DAT_006b4756;
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
+extern char text_buffer[];
+extern short player_team;
 extern char DAT_006dd3f0[];
-extern int DAT_006e932c;
-extern int DAT_006f7348;
+extern int main_window;
+extern int app_instance;
 extern char DAT_0071b80c[];
 extern char DAT_0071b814[];
 extern int FUN_0043c3a0();
@@ -37,7 +37,7 @@ extern int FUN_005032c0();
 extern int FUN_00504160();
 extern int FUN_005068a0();
 extern int FUN_00506b90();
-extern int FUN_00506c40();
+extern int send_packet();
 extern int FUN_00507c30();
 extern int FUN_00507e90();
 extern int FUN_00507f90();
@@ -66,11 +66,11 @@ void FUN_00502a10(int param_1, int param_2)
         return;
     case 0x1f:
         FUN_00507f90(0x3e8);
-        FUN_00504160(0xfc, DAT_006dc7e0, 0x21);
+        FUN_00504160(0xfc, player_team, 0x21);
         FUN_00507f90(0x3e8);
         return;
     case 0x19:
-        FUN_00504160(0xfc, DAT_006dc7e0, 0x10);
+        FUN_00504160(0xfc, player_team, 0x10);
         FUN_00507f90(0x3e8);
         return;
     case 2:
@@ -83,7 +83,7 @@ void FUN_00502a10(int param_1, int param_2)
         teams[*(int *)(param_1)].control = 1;
         return;
     case 0x75:
-        if (DAT_0066dc37 == 0) {
+        if (session_type == 0) {
             *(int *)(param_2) = 0;
         }
         else {
@@ -101,16 +101,16 @@ void FUN_00502a10(int param_1, int param_2)
         }
         return;
     case 3:
-        if (*(unsigned char *)(DAT_00589f00 + DAT_0057b2e6 * 0x22) == 1) {
+        if (*(unsigned char *)(DAT_00589f00 + network_player * 0x22) == 1) {
             teams[*(int *)(param_1)].control = 1;
             *(int *)(DAT_00589fb0 + *(int *)(param_1 + 4) * 4) = *(int *)(param_1);
             _f.local_e8 = *(int *)(param_1);
             _f.local_ec = *(int *)(param_1 + 4);
-            FUN_00506c40(0x5e, 0, 0xfb, 0, (int)&_f.local_ec, 8);
+            send_packet(0x5e, 0, 0xfb, 0, (int)&_f.local_ec, 8);
             DAT_00589fc4++;
-            if ((DAT_0057b2ea + 0) == DAT_00589fc4) {
+            if ((network_players + 0) == DAT_00589fc4) {
                 FUN_00507e90();
-                for (_f.local_e4 = 0; ((&DAT_0057b2ea)[0] + 0) > _f.local_e4; _f.local_e4++) {
+                for (_f.local_e4 = 0; ((&network_players)[0] + 0) > _f.local_e4; _f.local_e4++) {
                     FUN_005032c0(*(int *)(DAT_00589fb0 + _f.local_e4 * 4), _f.local_e4);
                     if (DAT_00589fb4 == 0) {
                         DAT_00589fb4 = *(int *)DAT_00589fb0;
@@ -135,7 +135,7 @@ void FUN_00502a10(int param_1, int param_2)
         return;
     case 0x47:
         *(int *)(param_2) = 0;
-        *(int *)(param_2 + 8) = DAT_006dc7e0;
+        *(int *)(param_2 + 8) = player_team;
         if (*(int *)(param_1) == 8) {
             if (DAT_00695f00 == (int)DAT_00417c60 && *(int *)(param_1 + 8) == DAT_0069c994) {
                 *(int *)(param_2) = 1;
@@ -162,9 +162,9 @@ void FUN_00502a10(int param_1, int param_2)
         }
         else {
             *(int *)(param_2) = 0;
-            LoadStringA(DAT_006f7348, 0x3b27, (int)DAT_006dace0, 0xff);
-            _f.local_f0 = (int)DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, _f.local_f0, "Grand Prix Manager 2", 0);
+            LoadStringA(app_instance, 0x3b27, (int)text_buffer, 0xff);
+            _f.local_f0 = (int)text_buffer;
+            FUN_0044d760(main_window, _f.local_f0, "Grand Prix Manager 2", 0);
         }
         return;
     }

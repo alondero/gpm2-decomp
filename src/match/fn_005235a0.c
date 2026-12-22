@@ -4,8 +4,8 @@
 #include "car.h"
 #include "chassis.h"
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_mode;
 extern unsigned short DAT_0066e508;
 
 void FUN_005235a0(void)
@@ -20,7 +20,7 @@ void FUN_005235a0(void)
     } f;
 
     f.local_28 = 0;
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0) && ((DAT_0066e508 & 8) == 0)) {
+    if ((network_mode != 0) && (network_player != 0) && ((DAT_0066e508 & 8) == 0)) {
         goto function_end;
     }
     {

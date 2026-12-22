@@ -4,8 +4,8 @@
 #include "control.h"
 
 extern int DAT_0069c994;
-extern short DAT_006dc7e0;
-extern int DAT_00717610;
+extern short player_team;
+extern int active_control;
 extern char s_dumgame_pcx_00718890[];
 int FUN_00411d80(char *param_1, unsigned int param_2);
 int FUN_00453c40(void);
@@ -15,8 +15,8 @@ int FUN_00458c60(void);
 void FUN_004860d0(void)
 {
     FUN_00411d80(s_dumgame_pcx_00718890, 0x104);
-    DAT_0069c994 = (int)(short)DAT_006dc7e0;
-    switch(page_controls[DAT_00717610].value) {
+    DAT_0069c994 = (int)(short)player_team;
+    switch(page_controls[active_control].value) {
     case 0x20:
         FUN_00453c40();
         break;

@@ -5,9 +5,9 @@ extern int DAT_0056c6a0;
 extern int DAT_0056c6a4;
 extern int DAT_0056c6a8;
 extern int DAT_0057b2ce;
-extern int DAT_006e932c;
+extern int main_window;
 void FUN_00503930(int dialog, int parent);
-int FUN_00506c40();
+int send_packet();
 __declspec(dllimport) int __stdcall SetWindowTextA(int window, int text);
 __declspec(dllimport) int __stdcall ShowWindow(int window, int mode);
 __declspec(dllimport) int __stdcall SetTimer(int window, int id, int delay, int proc);
@@ -28,13 +28,13 @@ int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lpa
     switch (message) {
     case 0x110:
         DAT_0056c6a0 = dialog;
-        FUN_00503930(dialog, DAT_006e932c);
+        FUN_00503930(dialog, main_window);
         SetWindowTextA(dialog, DAT_0057b2ce);
         ShowWindow(dialog, 5);
         DAT_0056c6a4 = SetTimer(dialog, 1, 0x7d0, 0);
         return 1;
     case 0x113:
-        FUN_00506c40(9, 0, 0, 0, DAT_0056c6a8);
+        send_packet(9, 0, 0, 0, DAT_0056c6a8);
         return 1;
     case 0xf:
         f.hdc = BeginPaint(dialog, f.paint);

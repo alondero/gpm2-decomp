@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a3d0.
 
-extern int DAT_0057b2ee;
+extern int network_mode;
 extern int DAT_0057b294;
 extern unsigned char DAT_0053ecd0[];
 int sprintf();
@@ -23,8 +23,8 @@ void FUN_0050a3d0(void)
         int record;
     } f;
 
-    if (DAT_0057b2ee != 0) {
-        if (DAT_0057b2ee == 2) {
+    if (network_mode != 0) {
+        if (network_mode == 2) {
             FUN_00535a00();
         }
         goto continuation;

@@ -4,7 +4,7 @@
 extern short DAT_00645d02;
 extern int DAT_0069c994;
 extern int DAT_0069c99c;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_006e8b10;
 extern char DAT_0071b2b4;
 int FUN_00407550(void);
@@ -21,7 +21,7 @@ int rand();
 
 void FUN_004f0f90(void)
 {
-    DAT_0069c994 = (int)DAT_006dc7e0;
+    DAT_0069c994 = (int)player_team;
     if (DAT_00645d02 == 10) {
         FUN_0044e0e0(FUN_004f1110, FUN_004f17c0, FUN_00407550);
     }

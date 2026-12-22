@@ -3,9 +3,9 @@
 
 #include "control.h"
 
-extern char DAT_006e8ef0;
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+extern char ui_mode;
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 
 void FUN_00451620(int param_1, int param_2)
 {
@@ -16,7 +16,7 @@ void FUN_00451620(int param_1, int param_2)
         int local_8;
     } s;
 
-    if (DAT_006e8ef0 == '\n') {
+    if (ui_mode == '\n') {
         s.local_10 = panel_controls[param_1].left;
         s.local_14 = panel_controls[param_1].top;
         s.local_8 = panel_controls[param_1].field_38 - s.local_10;
@@ -28,8 +28,8 @@ void FUN_00451620(int param_1, int param_2)
         s.local_8 = page_controls[param_1].field_38 - s.local_10;
         s.local_c = page_controls[param_1].bottom - s.local_14;
     }
-    FUN_0049d850(s.local_10, s.local_14, s.local_8, s.local_c);
+    restore_area(s.local_10, s.local_14, s.local_8, s.local_c);
     if (param_2 != 0) {
-        FUN_0044d6a0(s.local_10, s.local_14, s.local_8, s.local_c);
+        show_area(s.local_10, s.local_14, s.local_8, s.local_c);
     }
 }

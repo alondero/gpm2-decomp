@@ -3,18 +3,17 @@
 
 #include "staff.h"
 
-extern char DAT_0069d241[];
-extern char DAT_0069d25e[];
-extern char DAT_0069d27c[];
-extern char DAT_006ac4e1[];
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern char DAT_006ac4fc[];
-extern char DAT_006ac51a[];
-extern char DAT_006ad151[];
 extern char DAT_006ad16c[];
-extern char DAT_006ad18a[];
-extern char DAT_006b3d31[];
 extern char DAT_006b3d4c[];
-extern char DAT_006b3d6a[];
 
 int FUN_004254e0(int param_1, int param_2)
 {

@@ -3,9 +3,9 @@
 
 extern short DAT_00645d02;
 extern int DAT_0069c994;
-extern short DAT_0069eb24;
-extern unsigned char DAT_006adb1e;
-extern int DAT_00717610;
+extern short race_index;
+extern unsigned char season_number;
+extern int active_control;
 int FUN_0044ead0(unsigned int param_1);
 int FUN_0044fe20(int param_1, int param_2);
 int FUN_0044fe90(int param_1, int param_2);
@@ -18,11 +18,11 @@ void FUN_004df680(void)
 {
     unsigned int local_8;
 
-    local_8 = DAT_006adb1e - 1;
-    if ((DAT_0069eb24 == 0) && (DAT_00645d02 == 10)) {
+    local_8 = season_number - 1;
+    if ((race_index == 0) && (DAT_00645d02 == 10)) {
         local_8 = local_8 + 1;
     }
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         break;
     case 1:

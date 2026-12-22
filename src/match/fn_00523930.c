@@ -5,7 +5,7 @@
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern short DAT_006811a0;
 extern short DAT_006811aa;
 extern unsigned char DAT_006ac4d1;
@@ -26,7 +26,7 @@ void FUN_00523930(int param_1)
     if (cars[param_1].braking == 1) {
         frame.target = frame.target - cars[param_1].field_5a2;
     }
-    if (((DAT_0066dc37 == 5) && (cars[param_1].laps_since_pit <= 1)) &&
+    if (((session_type == 5) && (cars[param_1].laps_since_pit <= 1)) &&
         (cars[param_1].track_position < DAT_006811a0 >> 1)) {
         cars[param_1].field_536 =
             cars[param_1].field_536 +

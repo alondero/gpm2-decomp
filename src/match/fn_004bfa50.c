@@ -1,26 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bfa50.
 
-#define WIN32_LEAN_AND_MEAN
-#define qsort qsort_hidden
-#define rand rand_hidden
-#define strcpy strcpy_hidden
-#include <windows.h>
-#undef qsort
-#undef rand
-#undef strcpy
 #include "staff.h"
 #include "driver.h"
 #include "team.h"
 
 extern unsigned char DAT_0069d24e;
-extern unsigned char DAT_0069dc50;
-extern short DAT_0069eb24;
+extern unsigned char mechanic_names;
+extern short race_index;
 extern unsigned char DAT_006ac4ee;
-extern unsigned char DAT_006aceb0;
+extern unsigned char engineer_names;
 extern unsigned char DAT_006ad15e;
-extern unsigned char DAT_006b10e0;
-extern unsigned char DAT_006b30e0;
+extern unsigned char designer_names;
+extern unsigned char commercial_manager_names;
 extern unsigned char DAT_006b3d3e;
 int FUN_0041d4d0(int param_1, unsigned int param_2);
 unsigned char * FUN_0042aef0(int param_1, int param_2);
@@ -29,7 +21,7 @@ int FUN_00441650(int param_1);
 int FUN_004416b0(int param_1);
 int FUN_00441710(int param_1);
 int FUN_00441770(int param_1);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_004e59b0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 unsigned int FUN_00511610();
 int qsort();
@@ -127,7 +119,7 @@ void FUN_004bfa50(void)
                 f.local_3c0 = &teams[f.local_5ac].contracts[f.local_3c4];
                 f.local_5a4 = (unsigned int)(unsigned char)*f.local_3c0;
                 if ((f.local_5a4 == 0x21) &&
-                    ((DAT_0069eb24 == 0xd || ((rand() * 2) / 0x7fff == 0)))) {
+                    ((race_index == 0xd || ((rand() * 2) / 0x7fff == 0)))) {
                     switch(f.local_3c4) {
                     case 0:
                         f.local_5a4 = FUN_00441650(f.local_5ac);
@@ -210,7 +202,7 @@ void FUN_004bfa50(void)
                         f.local_3c0[0x10] = (&DAT_006b3d3e)[f.local_5a4 * 0x4c];
                         f.local_3c0[0x11] = designers[f.local_5a4].ability;
                         strcpy((char *)(f.local_3c0 + 0x12),
-                            &DAT_006b10e0 + (char)designers[f.local_5a4].id * 0x14);
+                            &designer_names + (char)designers[f.local_5a4].id * 0x14);
                         break;
                     case 1:
                         *(int *)(f.local_3c0 + 2) = (engineers[f.local_5a4].salary * 0x69) / 100;
@@ -219,7 +211,7 @@ void FUN_004bfa50(void)
                         f.local_3c0[0x10] = (&DAT_006ac4ee)[f.local_5a4 * 0x4c];
                         f.local_3c0[0x11] = engineers[f.local_5a4].ability;
                         strcpy((char *)(f.local_3c0 + 0x12),
-                            &DAT_006aceb0 + (char)engineers[f.local_5a4].id * 0x14);
+                            &engineer_names + (char)engineers[f.local_5a4].id * 0x14);
                         break;
                     case 2:
                         *(int *)(f.local_3c0 + 2) = (mechanics[f.local_5a4].salary * 0x69) / 100;
@@ -228,7 +220,7 @@ void FUN_004bfa50(void)
                         f.local_3c0[0x10] = (&DAT_006ad15e)[f.local_5a4 * 0x4c];
                         f.local_3c0[0x11] = mechanics[f.local_5a4].ability;
                         strcpy((char *)(f.local_3c0 + 0x12),
-                            &DAT_0069dc50 + (char)mechanics[f.local_5a4].id * 0x14);
+                            &mechanic_names + (char)mechanics[f.local_5a4].id * 0x14);
                         break;
                     case 3:
                         *(int *)(f.local_3c0 + 2) = (commercial_managers[f.local_5a4].salary * 0x69) / 100;
@@ -237,7 +229,7 @@ void FUN_004bfa50(void)
                         f.local_3c0[0x10] = (&DAT_0069d24e)[f.local_5a4 * 0x4e];
                         f.local_3c0[0x11] = commercial_managers[f.local_5a4].ability;
                         strcpy((char *)(f.local_3c0 + 0x12),
-                            &DAT_006b30e0 + (char)commercial_managers[f.local_5a4].id * 0x14);
+                            &commercial_manager_names + (char)commercial_managers[f.local_5a4].id * 0x14);
                     default:
                         break;
                     }
@@ -251,14 +243,14 @@ void FUN_004bfa50(void)
     f.local_1f8 = 0;
     for (f.local_5a8 = 0; f.local_5a8 < 0xd; f.local_5a8 = f.local_5a8 + 1) {
         f.local_5ac = f.auStack_174[f.local_5a8];
-        f.auStack_13c[f.local_1f8] = FUN_004417d0(f.local_5ac, 0) - 1;
+        f.auStack_13c[f.local_1f8] = find_driver(f.local_5ac, 0) - 1;
         f.local_1f8 = f.local_1f8 + 1;
-        f.auStack_13c[f.local_1f8] = FUN_004417d0(f.local_5ac, 1) - 1;
+        f.auStack_13c[f.local_1f8] = find_driver(f.local_5ac, 1) - 1;
         f.local_1f8 = f.local_1f8 + 1;
     }
     for (f.local_5a8 = 0; f.local_5a8 < 0xd; f.local_5a8 = f.local_5a8 + 1) {
         f.local_5ac = f.auStack_174[f.local_5a8];
-        f.auStack_13c[f.local_1f8] = FUN_004417d0(f.local_5ac, 2) - 1;
+        f.auStack_13c[f.local_1f8] = find_driver(f.local_5ac, 2) - 1;
         f.local_1f8 = f.local_1f8 + 1;
     }
     for (f.local_5a8 = 0; f.local_5a8 < 0x4e; f.local_5a8 = f.local_5a8 + 1) {
@@ -269,7 +261,7 @@ void FUN_004bfa50(void)
             {
                 f.local_1f8 = f.auStack_13c[f.local_5a8];
                 if ((((int)f.local_1f8 >= 0) && (FUN_0042af30(f.local_1f8) == 0)) &&
-                    (((DAT_0069eb24 == 0xd || ((rand() * 2) / 0x7fff == 0)) ||
+                    (((race_index == 0xd || ((rand() * 2) / 0x7fff == 0)) ||
                     (drivers[f.local_1f8].contract_races_left < 4)))) {
                     if ((rand() * 2) / 0x7fff == 0) {
                         f.local_3b4 = f.local_1f8;

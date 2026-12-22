@@ -4,13 +4,13 @@
 #include "team.h"
 
 extern short DAT_00645d02;
-extern short DAT_0069eb24;
+extern short race_index;
 
 int FUN_004f16f0(int param_1)
 {
     int result;
 
-    if (((int)(short)DAT_00645d02 == 10) && ((int)(short)DAT_0069eb24 == 0)) {
+    if (((int)(short)DAT_00645d02 == 10) && ((int)(short)race_index == 0)) {
         if ((int)teams[param_1].field_007 > 1) {
             result = (unsigned int)teams[param_1].engine + 0;
         }

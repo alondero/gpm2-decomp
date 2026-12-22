@@ -12,7 +12,7 @@ extern char DAT_0054cb90[];
 extern char DAT_0054cc30;
 extern char DAT_0054ccb0[];
 extern int DAT_0054ccc4;
-extern int DAT_0057b2e6;
+extern int network_player;
 extern char DAT_0071c810[];
 extern int DAT_0071c8c4;
 extern int DAT_0071c8d8;
@@ -33,7 +33,7 @@ int __stdcall FUN_005361a0(int param_1, int param_2, int param_3, int param_4)
         case 0x3ee:
             EndDialog(param_1, 0);
             DAT_0071c8c4 = 0;
-            DAT_0057b2e6 = 1;
+            network_player = 1;
             DAT_0054b840 = (int)DAT_005370e0;
             DialogBoxParamA(DAT_005488f8, 0x6b, DAT_005424ec, DAT_0054b840, 0);
             return 1;

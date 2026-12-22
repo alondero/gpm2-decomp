@@ -6,9 +6,10 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
 extern char DAT_00511610[];
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern int DAT_00638ba8;
 extern short DAT_0064745c;
 extern char DAT_00647460[];
@@ -33,8 +34,7 @@ extern short DAT_0066d26a;
 extern short DAT_006811a0;
 extern char DAT_0069cbb0[];
 extern char DAT_0069cf0e[];
-extern short DAT_0069eb24;
-extern char DAT_006b4780[];
+extern short race_index;
 extern char DAT_006b4802[];
 extern char DAT_006b65f0[];
 struct block_148 { char bytes[148]; };
@@ -94,7 +94,7 @@ void FUN_0050cd80(void)
     _f.local_288 = 0;
     _f.local_180 = 0;
     _f.local_8 = 0;
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
+    if (network_mode != 0 && network_player != 0) {
     }
     else {
         _f.local_180 = FUN_004a0a20(0);
@@ -169,7 +169,7 @@ void FUN_0050cd80(void)
                 _f.local_8++;
             }
         }
-        *(struct block_148 *)DAT_0066d110 = *(struct block_148 *)(DAT_006b65f0 + *(short *)(DAT_0069cf0e + DAT_0069eb24 * 2) * 0x94);
+        *(struct block_148 *)DAT_0066d110 = *(struct block_148 *)(DAT_006b65f0 + *(short *)(DAT_0069cf0e + race_index * 2) * 0x94);
         _f.local_284 = DAT_0066d192;
         _f.local_178 = DAT_0066d193;
         _f.local_10 = DAT_0066d194;

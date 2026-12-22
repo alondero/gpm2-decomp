@@ -5,9 +5,9 @@
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-void FUN_00406de0();
+void draw_panel_text();
 
 void FUN_0045f640()
 {
-    FUN_00406de0((int)&chassis[DAT_0069c994][DAT_0069c998].part[0] + 0x6a, 0x21, 0xd7, 0, 0xb);
+    draw_panel_text((int)&chassis[DAT_0069c994][DAT_0069c998].part[0] + 0x6a, 0x21, 0xd7, 0, 0xb);
 }

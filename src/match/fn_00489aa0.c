@@ -6,15 +6,14 @@
 #include "car.h"
 #include "team.h"
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
-extern unsigned int DAT_00638ba8;
-extern short DAT_00645d00;
+extern int unused_0;
+extern unsigned int network_player;
+extern unsigned int network_mode;
+extern short focus_car;
 extern unsigned char DAT_006515a0;
 extern unsigned char DAT_006515fa;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0067d82c;
-extern unsigned char DAT_0069eb3b;
 int FUN_004823f0(unsigned int param_1, int param_2);
 int FUN_00482840(unsigned int param_1, unsigned int param_2);
 int FUN_004a1f20(int param_1, int param_2);
@@ -36,15 +35,15 @@ void FUN_00489aa0(unsigned int param_1, int param_2)
     frame.dead14 = 0;
     frame.dead8 = 0;
     frame.dead10 = 0;
-    frame.saved = (int)DAT_00645d00;
-    DAT_00645d00 = 0xffff;
+    frame.saved = (int)focus_car;
+    focus_car = 0xffff;
     frame.result = FUN_004a1f20(param_1, param_2);
-    DAT_00645d00 = frame.saved;
+    focus_car = frame.saved;
     if (frame.result == -1) {
         param_1 = 2;
-        DAT_00645d00 = 0xffff;
+        focus_car = 0xffff;
         frame.result = FUN_004a1f20(param_1, param_2);
-        DAT_00645d00 = frame.saved;
+        focus_car = frame.saved;
         if (frame.result == -1) return;
     }
     FUN_0051f4e0(frame.result, (int)cars[frame.result].team);
@@ -54,7 +53,7 @@ void FUN_00489aa0(unsigned int param_1, int param_2)
     cars[frame.result].field_018 = 0;
     cars[frame.result].field_506 = 0;
     cars[frame.result].field_078 = 0;
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) {
+    if ((network_mode != 0) && (network_player != 0)) {
         FUN_00532960(0, frame.result, 5, (int)cars[frame.result].field_078, 0);
     }
     cars[frame.result].field_074 =
@@ -64,21 +63,21 @@ void FUN_00489aa0(unsigned int param_1, int param_2)
 
     if (teams[cars[frame.result].team].control == 0) {
         cars[frame.result].fuel_laps = 5;
-        if (DAT_0066dc37 == 1) {
+        if (session_type == 1) {
             cars[frame.result].fuel_laps = 0x14;
         }
         goto session_flags;
     }
 session_flags:
     ;
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 != param_2)) goto skip_session;
-    if (DAT_00645d00 == frame.result) {
+    if ((network_mode != 0) && (network_player != param_2)) goto skip_session;
+    if (focus_car == frame.result) {
         FUN_00482840(0xffff, 1);
         FUN_004823f0(0, 1);
     }
 skip_session:
     ;
-    if ((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) {
+    if ((network_mode != 0) && (network_player == 0)) {
         FUN_00532960(1, frame.result, 0x70, (int)cars[frame.result].state,
             cars[frame.result].status);
     }

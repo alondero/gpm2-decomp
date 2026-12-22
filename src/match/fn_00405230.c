@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00405230.
 
-extern unsigned int DAT_006dd4f4;
+extern unsigned int framebuffer;
 extern unsigned char DAT_006dfb08;
 
 void FUN_00405230(int param_1, int param_2, int param_3)
@@ -12,7 +12,7 @@ void FUN_00405230(int param_1, int param_2, int param_3)
         int y;
     } f;
 
-    f.position = (char *)DAT_006dd4f4;
+    f.position = (char *)framebuffer;
     f.x = param_1;
     f.y = param_2;
     f.position = f.position + (f.y * 0x280 + f.x);

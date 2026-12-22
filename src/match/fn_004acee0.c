@@ -15,7 +15,7 @@
 extern unsigned char DAT_0053e258;
 extern unsigned char DAT_006dd3f0;
 extern unsigned int DAT_006e8ee8;
-extern unsigned int DAT_006e932c;
+extern unsigned int main_window;
 extern unsigned char DAT_00718dd0;
 extern unsigned char DAT_007190a0;
 extern char s___gcf_00718ed8[];
@@ -56,8 +56,8 @@ int FUN_004acee0(int param_1)
         _chdrive(DAT_006e8ee8);
         _chdir(s___gcf_00718ed8);
     }
-    FUN_004ad080(DAT_006e932c, param_1);
-    if (FUN_004ad420(DAT_006e932c, s___gps_00718cc8, &DAT_0053e258) != 0) {
+    FUN_004ad080(main_window, param_1);
+    if (FUN_004ad420(main_window, s___gps_00718cc8, &DAT_0053e258) != 0) {
         FUN_004ad7e0(s_tmp_back_zzz_007190b0, 1, 0);
         local_8 = FUN_004ad4e0(s___gps_00718cc8, param_1, 0);
         if (local_8 != 0) {

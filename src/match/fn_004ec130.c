@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004ec130.
 
 extern short DAT_00645d02;
-extern int DAT_00717610;
+extern int active_control;
 int FUN_00480000(int param_1);
 int FUN_004c3df0(void);
 int FUN_004e8400(void);
@@ -13,7 +13,7 @@ void FUN_004ec130(void)
         int enabled;
     } f;
 
-    f.enabled = DAT_00717610;
+    f.enabled = active_control;
     goto outer_test;
 outer_body:
     do {

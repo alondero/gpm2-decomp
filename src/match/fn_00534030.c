@@ -41,10 +41,10 @@ extern int DAT_0054ce74;
 extern int DAT_0054ce7c;
 extern char DAT_0054ce80[];
 extern int DAT_0054df30;
-extern int DAT_0057b2e6;
+extern int network_player;
 extern int DAT_0069c940;
-extern char DAT_006dace0[];
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern int app_instance;
 extern unsigned char DAT_0071c800;
 extern char DAT_0071c810[];
 extern int DAT_0071c8c0;
@@ -128,11 +128,11 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
             case 4:
                 DdeGetData(param_6, (int)DAT_0054ccb0, DAT_0071c8c0 << 2, 0);
                 if (*(char *)DAT_0054ccb0 == 0) {
-                    LoadStringA(DAT_006f7348, 0x3b52, (int)DAT_006dace0, 0xff);
-                    _f.local_244 = (int)DAT_006dace0;
+                    LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
+                    _f.local_244 = (int)text_buffer;
                     strcpy((int)_f.local_154, _f.local_244);
-                    LoadStringA(DAT_006f7348, 0x3b53, (int)DAT_006dace0, 0xff);
-                    _f.local_248 = (int)DAT_006dace0;
+                    LoadStringA(app_instance, 0x3b53, (int)text_buffer, 0xff);
+                    _f.local_248 = (int)text_buffer;
                     strcpy((int)_f.local_21c, _f.local_248);
                     DAT_005498c8 = FUN_00505030((int)_f.local_154, (int)_f.local_21c);
                     DdeClientTransaction(0, 0, DAT_0071c8e4, DAT_0054ba50, 1, 0x8048, -1, 0);
@@ -146,7 +146,7 @@ int __stdcall FUN_00534030(int param_1, int param_2, int param_3, int param_4, i
                 }
                 FUN_00536700(DAT_005498c0);
                 DAT_0054cb5c = FUN_00535f40((int)DAT_0054cb90);
-                DAT_0057b2e6 = *(unsigned char *)(DAT_0054ccf0 + FUN_00535f40((int)DAT_0054cb90) * 0x46);
+                network_player = *(unsigned char *)(DAT_0054ccf0 + FUN_00535f40((int)DAT_0054cb90) * 0x46);
                 DAT_0069c940 = FUN_00535fb0(DAT_0054cb5c);
                 DAT_0054b9c2 = DAT_0069c940;
                 break;

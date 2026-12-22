@@ -2,11 +2,11 @@
 // Oracle function at virtual address 0x0043bcf0.
 
 extern unsigned short DAT_0066d40a;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned char DAT_00697439;
 extern unsigned short DAT_00716250;
 extern unsigned char DAT_00717040;
-extern unsigned int DAT_00717610;
+extern unsigned int active_control;
 extern unsigned short _DAT_00716252;
 extern unsigned short _DAT_00716254;
 int FUN_0040b0a0(void);
@@ -17,7 +17,7 @@ int FUN_004b4010();
 void FUN_0043bcf0(void)
 {
     _DAT_00716254 = 10;
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 1:
         DAT_00716250 = 0;
         _DAT_00716252 = 0x1a;
@@ -38,7 +38,7 @@ void FUN_0043bcf0(void)
     case 5:
         if (FUN_004ac150(8, &DAT_00717040) == 0) {
             DAT_00697439 = 0;
-            if (DAT_0066dc37 != 0) {
+            if (session_type != 0) {
             }
             else {
                 FUN_0040b0a0();

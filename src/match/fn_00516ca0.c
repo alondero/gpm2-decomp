@@ -4,15 +4,15 @@
 #include "car.h"
 
 extern unsigned char *DAT_00638ba8;
-extern signed char DAT_00645fca;
-extern unsigned char DAT_0066dc37;
+extern signed char weather_now;
+extern unsigned char session_type;
 extern signed char DAT_0067db2b;
 extern unsigned char DAT_006b479a[];
 
 void FUN_00516ca0(int record)
 {
     DAT_00638ba8[record * 0x606 + 0x5a1] = 0x61;
-    if (DAT_0066dc37 == 5 && DAT_0067db2b != 0 && DAT_00645fca != 0) {
+    if (session_type == 5 && DAT_0067db2b != 0 && weather_now != 0) {
         *(short *)&DAT_006b479a[DAT_00638ba8[record * 0x606 + 0x26] * 0x90 +
             cars[record].team * 0x1b0] = 0x5a;
     }

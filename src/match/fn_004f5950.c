@@ -5,9 +5,9 @@ extern char DAT_0058abc0[];
 extern char DAT_0058abcc[];
 extern char DAT_00590112[];
 extern char DAT_00590116[];
-extern int DAT_006be730;
-extern int DAT_006be734;
-extern int DAT_00713cf4;
+extern int mouse_x;
+extern int mouse_y;
+extern int palette;
 extern int DAT_00713d40;
 extern int DAT_0071755c;
 extern int DAT_00717608;
@@ -68,13 +68,13 @@ int __stdcall FUN_004f5950(int param_1, int param_2, int param_3, int param_4)
             SendMessageA(DAT_00713d40, 6, 0, DAT_00713d40);
             SendMessageA(param_1, 6, 1, param_1);
         }
-        DAT_006be730 = param_4 & 0xffff;
-        DAT_006be734 = (unsigned int)param_4 >> 0x10 & 0xffff;
+        mouse_x = param_4 & 0xffff;
+        mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
         return FUN_00401710(param_1, param_2, param_3, param_4);
     case 0xf:
         _f.local_48 = BeginPaint(param_1, (int)_f.local_40);
-        if (DAT_00713cf4 != 0) {
-            FUN_00408740(_f.local_48, DAT_00713cf4, 0);
+        if (palette != 0) {
+            FUN_00408740(_f.local_48, palette, 0);
         }
         FUN_004f5dc0(param_1);
         EndPaint(param_1, (int)_f.local_40);

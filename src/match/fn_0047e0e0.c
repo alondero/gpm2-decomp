@@ -5,9 +5,9 @@ extern int DAT_006e8ed0;
 extern unsigned short DAT_00718494;
 extern char DAT_00718498;
 extern char DAT_007184a0;
-extern int FUN_004091c0();
-extern int FUN_0044d6a0();
-extern int FUN_0049d850();
+extern int draw_picture();
+extern int show_area();
+extern int restore_area();
 
 void FUN_0047e0e0(void)
 {
@@ -72,9 +72,9 @@ void FUN_0047e0e0(void)
     _f.local_3 = 1;
     _f.local_2 = 0;
     _f.local_1 = 0xff;
-    FUN_0049d850(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
-    FUN_004091c0((unsigned char)DAT_007184a0, DAT_00718494, 0x1a0, 0x18, 0x18, DAT_006e8ed0 + 0x6720);
-    FUN_0044d6a0(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
+    restore_area(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
+    draw_picture((unsigned char)DAT_007184a0, DAT_00718494, 0x1a0, 0x18, 0x18, DAT_006e8ed0 + 0x6720);
+    show_area(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
     switch (DAT_00718498) {
     case 0:
         DAT_00718494 = DAT_00718494 + 3;

@@ -3,7 +3,7 @@
 
 #include "control.h"
 
-extern char DAT_006e8ef0;
+extern char ui_mode;
 
 void FUN_00472f60(int param_1, int param_2)
 {
@@ -20,7 +20,7 @@ void FUN_00472f60(int param_1, int param_2)
         local_8 = 4;
         break;
     }
-    if (DAT_006e8ef0 == '\n') {
+    if (ui_mode == '\n') {
         panel_controls[param_1].field_24 = local_8 - panel_controls[param_1].field_24;
         panel_controls[param_1].field_20 = panel_controls[param_1].field_24 - 1;
     }

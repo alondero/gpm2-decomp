@@ -15,7 +15,7 @@ extern unsigned char DAT_00651258;
 extern unsigned char DAT_0065125a;
 extern unsigned char DAT_0065125c;
 extern unsigned char DAT_0066d189;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned char DAT_00680f90;
 extern unsigned char DAT_006907e0;
 int FUN_0051f4e0(int param_1, int param_2);
@@ -80,7 +80,7 @@ void FUN_0048a090(unsigned char param_1)
     *(unsigned short *)(&DAT_00651258 + (unsigned int)param_1 * 0xe) = 0;
     *(unsigned short *)(&DAT_0065125a + (unsigned int)param_1 * 0xe) = 0;
     *(unsigned short *)(&DAT_0065125c + (unsigned int)param_1 * 0xe) = 0;
-    if ((DAT_0066dc37 == 2) && (cars[(unsigned int)param_1].qualifying_minutes != 9999)
+    if ((session_type == 2) && (cars[(unsigned int)param_1].qualifying_minutes != 9999)
         ) {
         cars[(unsigned int)param_1].best_minutes =
             cars[(unsigned int)param_1].qualifying_minutes;

@@ -22,7 +22,7 @@ extern char DAT_006b472c;
 extern char DAT_00715080;
 extern char DAT_007172a8;
 extern char DAT_007172b0;
-extern int DAT_00717610;
+extern int active_control;
 extern int DAT_00713d40;
 int FUN_0040b0a0(void);
 int FUN_00445380(int param_1);
@@ -43,7 +43,7 @@ void FUN_00444df0(void)
     } f;
 
     f.loop = 0;
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         break;
     case 1:
@@ -77,7 +77,7 @@ void FUN_00444df0(void)
         FUN_0040b0a0();
         break;
     default:
-        FUN_00445380(DAT_00717610 - 2);
+        FUN_00445380(active_control - 2);
         FUN_004f50e0(0);
         FUN_0044ead0(0);
         break;

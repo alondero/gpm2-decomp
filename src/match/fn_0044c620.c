@@ -7,14 +7,14 @@
 #undef strcpy
 #include "team.h"
 
-extern unsigned int DAT_0057b2e6;
+extern unsigned int network_player;
 extern unsigned char DAT_00589f00;
 extern unsigned int DAT_0069c994;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_00506b90(unsigned int param_1, unsigned int param_2, unsigned int *param_3, int param_4);
 int FUN_00507e90(void);
@@ -64,18 +64,18 @@ outer_mode_body:
     do {
         if (f.available == 0) {
             FUN_00507e90();
-            LoadStringA(DAT_006f7348, 0x3a9f, &DAT_006e8a00, 0xff);
-            f.entity = (int)&DAT_006e8a00;
-            LoadStringA(DAT_006f7348, 0x3aa0, &DAT_006dace0, 0xff);
-            f.format = (int)&DAT_006dace0;
-            FUN_0044d760(DAT_006e932c, f.format, f.entity, 0);
+            LoadStringA(app_instance, 0x3a9f, &title_buffer, 0xff);
+            f.entity = (int)&title_buffer;
+            LoadStringA(app_instance, 0x3aa0, &text_buffer, 0xff);
+            f.format = (int)&text_buffer;
+            FUN_0044d760(main_window, f.format, f.entity, 0);
         }
         else {
             f.packet[4] = 3;
             f.packet[0] = DAT_0069c994;
-            f.packet[1] = DAT_0057b2e6;
-            strcpy(&DAT_00589f00 + DAT_0057b2e6 * 0x22 + 4,
-                &DAT_0069e0f0 + (unsigned int)teams[DAT_0069c994].name * 0x14);
+            f.packet[1] = network_player;
+            strcpy(&DAT_00589f00 + network_player * 0x22 + 4,
+                &team_names + (unsigned int)teams[DAT_0069c994].name * 0x14);
             FUN_00506b90(0xfc, 0, f.packet, 0);
         }
         goto function_done;

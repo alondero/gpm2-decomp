@@ -6,8 +6,8 @@
 #include <windows.h>
 #undef sprintf
 
-extern unsigned char DAT_006dace0;
-extern int DAT_006f7348;
+extern unsigned char text_buffer;
+extern int app_instance;
 int sprintf();
 
 char * FUN_0040f7c0(int param_1, char *param_2)
@@ -20,23 +20,23 @@ char * FUN_0040f7c0(int param_1, char *param_2)
     } s;
     switch (param_1) {
     case 1:
-        LoadStringA(DAT_006f7348, 0x12ce, &DAT_006dace0, 0xff);
-        s.slot0 = &DAT_006dace0;
+        LoadStringA(app_instance, 0x12ce, &text_buffer, 0xff);
+        s.slot0 = &text_buffer;
         sprintf(param_2, s.slot0, param_1);
         break;
     case 2:
-        LoadStringA(DAT_006f7348, 0x12cf, &DAT_006dace0, 0xff);
-        s.slot1 = &DAT_006dace0;
+        LoadStringA(app_instance, 0x12cf, &text_buffer, 0xff);
+        s.slot1 = &text_buffer;
         sprintf(param_2, s.slot1, param_1);
         break;
     case 3:
-        LoadStringA(DAT_006f7348, 0x12d0, &DAT_006dace0, 0xff);
-        s.slot2 = &DAT_006dace0;
+        LoadStringA(app_instance, 0x12d0, &text_buffer, 0xff);
+        s.slot2 = &text_buffer;
         sprintf(param_2, s.slot2, param_1);
         break;
     default:
-        LoadStringA(DAT_006f7348, 0x12d1, &DAT_006dace0, 0xff);
-        s.slot3 = &DAT_006dace0;
+        LoadStringA(app_instance, 0x12d1, &text_buffer, 0xff);
+        s.slot3 = &text_buffer;
         sprintf(param_2, s.slot3, param_1);
         break;
     }

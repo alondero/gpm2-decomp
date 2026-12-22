@@ -4,30 +4,13 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
 extern char DAT_0069defe[];
-extern char DAT_0069eb30[];
-extern char DAT_0069eb35[];
-extern char DAT_0069eb3b[];
-extern char DAT_0069eb58[];
-extern char DAT_0069f2a2[];
-extern char DAT_0069f2a5[];
 extern char DAT_0069f2a6[];
-extern char DAT_0069f2a8[];
-extern char DAT_006adb21[];
-extern char DAT_006adb22[];
-extern char DAT_006adb24[];
-extern char DAT_006adb29[];
-extern char DAT_006adb2b[];
-extern char DAT_006adb31[];
-extern char DAT_006adb38[];
-extern char DAT_006adb3c[];
-extern char DAT_006adb4c[];
-extern char DAT_006adb50[];
-extern char DAT_006adb85[];
-extern char DAT_006adb89[];
 extern int DAT_006b7430;
 extern int DAT_006b7434;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern int FUN_00426f00();
 extern int FUN_0042ae40();
 extern int FUN_0042b1d0();
@@ -46,7 +29,7 @@ int FUN_00419950(int param_1, int param_2, int param_3, int param_4, int param_5
     int local_28_c;
     int local_4_l;
 
-    if (FUN_0042ae40(param_1, param_7) != 0 && (local_14_b = FUN_0042b1d0(DAT_006dc7e0, param_7)) != 0 && local_14_b < param_4) {
+    if (FUN_0042ae40(param_1, param_7) != 0 && (local_14_b = FUN_0042b1d0(player_team, param_7)) != 0 && local_14_b < param_4) {
         return 0x4b;
     }
     local_4_l = (int)(&teams[param_1].driver_talks[(&param_2)[0]]);
@@ -207,7 +190,7 @@ int FUN_00419950(int param_1, int param_2, int param_3, int param_4, int param_5
     if (param_7 == 1 && drivers[param_2].seat == 0 && teams[local_1c_a].position < *(unsigned char *)(DAT_0069f2a6 + param_1 * 0xe78)) {
         return 8;
     }
-    if (teams[DAT_006dc7e0].field_772 > 5) {
+    if (teams[player_team].field_772 > 5) {
         return 0xf;
     }
     return 0;

@@ -5,7 +5,7 @@
 #include "team.h"
 
 unsigned int FUN_0042af30(unsigned int param_1);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int rand();
 
 void FUN_004bf8a0(void)
@@ -27,7 +27,7 @@ void FUN_004bf8a0(void)
         scan:
             for (f.inner1 = 0; f.inner1 < 0xd; f.inner1 = f.inner1 + 1) {
                 for (f.inner2 = 0; f.inner2 < 3; f.inner2 = f.inner2 + 1) {
-                    if (FUN_004417d0(f.inner1, f.inner2) == 0) {
+                    if (find_driver(f.inner1, f.inner2) == 0) {
                         drivers[f.outer].team = (unsigned char)f.inner1;
                         drivers[f.outer].seat = (unsigned char)f.inner2;
                         drivers[f.outer].contract_races_left = 0x10;

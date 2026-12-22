@@ -7,7 +7,7 @@ extern unsigned char DAT_00541eaf;
 extern char DAT_00542310[];
 extern unsigned char DAT_00542311;
 extern int DAT_0057b2ca;
-extern int DAT_0057b2e6;
+extern int network_player;
 extern int DAT_0057b2f6;
 extern unsigned char DAT_0057b2fe;
 extern int DAT_0071b974;
@@ -122,7 +122,7 @@ LAB_00508617:
             _f.local_16 = _f.local_22;
             _f.local_22 = 0xc;
             _f.local_24 = 1;
-            if (DAT_0057b2e6 == 0) {
+            if (network_player == 0) {
                 _f.local_1a = 1;
             }
             else {

@@ -12,12 +12,12 @@
 extern char DAT_00638818;
 extern char DAT_0063881a;
 extern char DAT_0063881c;
-extern short DAT_00645d00;
+extern short focus_car;
 extern short DAT_0066d26a;
-extern char DAT_006dace0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern char text_buffer;
+extern char text_colour;
+extern int app_instance;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
 int sprintf();
 int strcpy();
@@ -35,39 +35,39 @@ void FUN_004a1580(void)
 
     FUN_00427b70(0x1c, 0xb8, 0x82, 0xc, 0x28);
     FUN_00427b70(0xa8, 0xb8, 0x78, 0xc, 0x28);
-    DAT_006dd4f8 = 10;
-    if (!(((DAT_00645d00 + 0) < DAT_0066d26a) &&
-        (cars[DAT_00645d00].lap_minutes != 9999))) {
-        LoadStringA(DAT_006f7348, 0x1c05, &DAT_006dace0, 0xff);
-        s.ff = (int)&DAT_006dace0;
+    text_colour = 10;
+    if (!(((focus_car + 0) < DAT_0066d26a) &&
+        (cars[focus_car].lap_minutes != 9999))) {
+        LoadStringA(app_instance, 0x1c05, &text_buffer, 0xff);
+        s.ff = (int)&text_buffer;
         sprintf(s.local_48, s.ff);
     }
     else {
-        if (cars[DAT_00645d00].laps_since_pit < 1) {
-            LoadStringA(DAT_006f7348, 0x2671, &DAT_006dace0, 0xff);
-            s.ii = (int)&DAT_006dace0;
+        if (cars[focus_car].laps_since_pit < 1) {
+            LoadStringA(app_instance, 0x2671, &text_buffer, 0xff);
+            s.ii = (int)&text_buffer;
             sprintf(s.local_48, s.ii);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x1c06, &DAT_006dace0, 0xff);
-            s.vv = (int)&DAT_006dace0;
-            sprintf(s.local_48, s.vv, (int)*(short *)(&DAT_00638818 + DAT_00645d00 * 0xe),
-                (int)*(short *)(&DAT_0063881a + DAT_00645d00 * 0xe),
-                (int)*(short *)(&DAT_0063881c + DAT_00645d00 * 0xe));
+            LoadStringA(app_instance, 0x1c06, &text_buffer, 0xff);
+            s.vv = (int)&text_buffer;
+            sprintf(s.local_48, s.vv, (int)*(short *)(&DAT_00638818 + focus_car * 0xe),
+                (int)*(short *)(&DAT_0063881a + focus_car * 0xe),
+                (int)*(short *)(&DAT_0063881c + focus_car * 0xe));
         }
     }
-    FUN_004039a0(s.local_48, 0xab, 0xb7, 0);
-    if (cars[DAT_00645d00].best_minutes != 9999) {
-        LoadStringA(DAT_006f7348, 0x1c07, &DAT_006dace0, 0xff);
-        s.cc = (int)&DAT_006dace0;
-        sprintf(s.local_48, s.cc, (int)cars[DAT_00645d00].best_minutes,
-            (int)cars[DAT_00645d00].best_seconds,
-            (int)cars[DAT_00645d00].best_fraction);
+    draw_text(s.local_48, 0xab, 0xb7, 0);
+    if (cars[focus_car].best_minutes != 9999) {
+        LoadStringA(app_instance, 0x1c07, &text_buffer, 0xff);
+        s.cc = (int)&text_buffer;
+        sprintf(s.local_48, s.cc, (int)cars[focus_car].best_minutes,
+            (int)cars[focus_car].best_seconds,
+            (int)cars[focus_car].best_fraction);
     }
     else {
-        LoadStringA(DAT_006f7348, 0x1c08, &DAT_006dace0, 0xff);
-        s.ss = (int)&DAT_006dace0;
+        LoadStringA(app_instance, 0x1c08, &text_buffer, 0xff);
+        s.ss = (int)&text_buffer;
         strcpy(s.local_48, s.ss);
     }
-    FUN_004039a0(s.local_48, 0x1f, 0xb7, 0);
+    draw_text(s.local_48, 0x1f, 0xb7, 0);
 }

@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00535760.
 
-extern int DAT_0057b2e6;
+extern int network_player;
 extern int DAT_0054cb58;
 extern int DAT_00548900[];
 extern int DAT_005498f0[];
@@ -15,7 +15,7 @@ int FUN_00535760(int param_1, int param_2, int param_3, int param_4)
     int ii;
     int jj;
 
-    if (DAT_0057b2e6 != 0) {
+    if (network_player != 0) {
         return 0;
     }
     for (ii = 0; (ii + 0) < DAT_0054cb58; ii++) {

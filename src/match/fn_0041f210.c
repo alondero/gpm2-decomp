@@ -7,11 +7,11 @@
 #undef sprintf
 
 extern int DAT_0069c994;
-extern unsigned char DAT_006dace0;
+extern unsigned char text_buffer;
 extern char DAT_006e9328;
-extern int DAT_006f7348;
-extern short DAT_00716120;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+extern int app_instance;
+extern short current_year;
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_0041ec30(int param_1, int param_2);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
 int sprintf();
@@ -40,30 +40,30 @@ void FUN_0041f210(void)
     FUN_0044ad40(3, 0x12, 1);
     switch(DAT_006e9328) {
     case 4:
-        LoadStringA(DAT_006f7348, 0x193e, &DAT_006dace0, 0xff);
-        f.slot0 = &DAT_006dace0;
-        FUN_00406de0(f.slot0, 0x14, 0x23, 0, 0xdc);
+        LoadStringA(app_instance, 0x193e, &text_buffer, 0xff);
+        f.slot0 = &text_buffer;
+        draw_panel_text(f.slot0, 0x14, 0x23, 0, 0xdc);
         break;
     case 5:
-        LoadStringA(DAT_006f7348, 0x193f, &DAT_006dace0, 0xff);
-        f.slot1 = &DAT_006dace0;
-        FUN_00406de0(f.slot1, 0x14, 0x23, 0, 0xdc);
+        LoadStringA(app_instance, 0x193f, &text_buffer, 0xff);
+        f.slot1 = &text_buffer;
+        draw_panel_text(f.slot1, 0x14, 0x23, 0, 0xdc);
         break;
     case 6:
-        LoadStringA(DAT_006f7348, 0x1940, &DAT_006dace0, 0xff);
-        f.slot2 = &DAT_006dace0;
-        FUN_00406de0(f.slot2, 0x14, 0x23, 0, 0xdc);
+        LoadStringA(app_instance, 0x1940, &text_buffer, 0xff);
+        f.slot2 = &text_buffer;
+        draw_panel_text(f.slot2, 0x14, 0x23, 0, 0xdc);
         break;
     case 7:
-        LoadStringA(DAT_006f7348, 0x1941, &DAT_006dace0, 0xff);
-        f.slot3 = &DAT_006dace0;
-        FUN_00406de0(f.slot3, 0x14, 0x23, 0, 0xdc);
+        LoadStringA(app_instance, 0x1941, &text_buffer, 0xff);
+        f.slot3 = &text_buffer;
+        draw_panel_text(f.slot3, 0x14, 0x23, 0, 0xdc);
         break;
     }
-    LoadStringA(DAT_006f7348, 0x200a, &DAT_006dace0, 0xff);
-    f.slot4 = &DAT_006dace0;
-    sprintf(f.text, f.slot4, DAT_00716120 + 1);
-    FUN_00406de0(f.text, 0x14, 0x14f, 0, 100);
+    LoadStringA(app_instance, 0x200a, &text_buffer, 0xff);
+    f.slot4 = &text_buffer;
+    sprintf(f.text, f.slot4, current_year + 1);
+    draw_panel_text(f.text, 0x14, 0x14f, 0, 100);
     if (DAT_0069c994 == 0) {
         f.base_index = 0;
         f.bound = 0xf;

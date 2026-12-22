@@ -7,11 +7,11 @@
 #undef sprintf
 
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006dace0;
-extern unsigned int DAT_006f7348;
-extern unsigned int DAT_00715088;
+extern unsigned char text_buffer;
+extern unsigned int app_instance;
+extern unsigned int panel_control_count;
 extern unsigned char *PTR_s_Electrical_System_0071d330;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
 int FUN_00456520(int param_1, int param_2);
 int sprintf();
@@ -25,11 +25,11 @@ void FUN_00456930(void)
     } s;
 
     s.local_6c = 0;
-    FUN_0044ad40(3, DAT_00715088 - 1, 1);
-    LoadStringA(DAT_006f7348, 0x1a10, &DAT_006dace0, 0xff);
-    s.text = (int)&DAT_006dace0;
+    FUN_0044ad40(3, panel_control_count - 1, 1);
+    LoadStringA(app_instance, 0x1a10, &text_buffer, 0xff);
+    s.text = (int)&text_buffer;
     sprintf(s.local_68, s.text, (&PTR_s_Electrical_System_0071d330)[DAT_0069c99c]);
-    FUN_00406de0(s.local_68, 0x14, 0x1e, 0, 0xdc);
+    draw_panel_text(s.local_68, 0x14, 0x1e, 0, 0xdc);
     for (; s.local_6c < 0x10; s.local_6c = s.local_6c + 1) {
         FUN_00456520(s.local_6c, 0);
     }

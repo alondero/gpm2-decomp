@@ -3,8 +3,8 @@
 
 #include "car.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern int DAT_0058abe0;
 extern short DAT_0066d3bc;
 extern short DAT_0067d9d6;
@@ -18,7 +18,7 @@ void FUN_00532960();
 
 void FUN_0052e550(int param_1, int param_2, int param_3)
 {
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 == 0) {
+    if (network_mode != 0 && network_player == 0) {
         FUN_00532960(0, param_1, 0x6f, param_2, param_3);
     }
     if (DAT_0067d9d6 == 0) {
@@ -34,7 +34,7 @@ void FUN_0052e550(int param_1, int param_2, int param_3)
     DAT_0067da2c++;
     if (param_2 > 2 && cars[param_2].position != 0) {
     }
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 != 0) {
+    if (network_mode != 0 && network_player != 0) {
     } else {
         FUN_0052c5d0(0xffff, 1);
     }

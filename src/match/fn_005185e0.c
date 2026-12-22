@@ -11,11 +11,11 @@ extern char DAT_0066d110[];
 extern short DAT_0066d26a;
 extern short DAT_0066d26c;
 extern short DAT_0066d408;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern int DAT_0069c994;
-extern char DAT_006dace0[];
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern char text_colour;
+extern int app_instance;
 extern int FUN_00411d80();
 extern int FUN_0050b630();
 extern int FUN_00527180();
@@ -57,17 +57,17 @@ void FUN_005185e0(void)
     DAT_0066d26c = *(short *)(DAT_0063881a + DAT_0069c994 * 0xe);
     DAT_0066d408 = *(short *)(DAT_0063881c + DAT_0069c994 * 0xe);
     FUN_00411d80("pitboard.pcx", 0x34);
-    DAT_006dd4f8 = 0xb;
+    text_colour = 0xb;
     FUN_0050b630((int)DAT_0066d110, _f.local_dc, _f.local_e4);
-    LoadStringA(DAT_006f7348, 0x23bd, (int)DAT_006dace0, 0xff);
-    _f.local_f4 = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x23bd, (int)text_buffer, 0xff);
+    _f.local_f4 = (int)text_buffer;
     sprintf((int)_f.local_cc, _f.local_f4, FUN_00527180(DAT_0069c994));
     _f.local_e4 += 0x19;
     FUN_0050b630((int)_f.local_cc, _f.local_dc, _f.local_e4);
-    if (DAT_0066dc37 == 5) {
+    if (session_type == 5) {
         _f.local_d0 = cars[DAT_0069c994].position + 1;
-        LoadStringA(DAT_006f7348, 0x23be, (int)DAT_006dace0, 0xff);
-        _f.local_f8 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x23be, (int)text_buffer, 0xff);
+        _f.local_f8 = (int)text_buffer;
         sprintf((int)_f.local_cc, _f.local_f8, _f.local_d0);
         _f.local_e4 += 0x1b;
         FUN_0050b630((int)_f.local_cc, _f.local_dc, _f.local_e4);
@@ -78,8 +78,8 @@ void FUN_005185e0(void)
     _f.local_e8 = *(short *)(DAT_00638818 + DAT_0069c994 * 0xe);
     _f.local_4 = *(short *)(DAT_0063881a + DAT_0069c994 * 0xe);
     _f.local_d4 = *(short *)(DAT_0063881c + DAT_0069c994 * 0xe);
-    LoadStringA(DAT_006f7348, 0x23bf, (int)DAT_006dace0, 0xff);
-    _f.local_fc = (int)DAT_006dace0;
+    LoadStringA(app_instance, 0x23bf, (int)text_buffer, 0xff);
+    _f.local_fc = (int)text_buffer;
     sprintf((int)_f.local_cc, _f.local_fc, _f.local_e8, _f.local_4, _f.local_d4);
     _f.local_e4 += 0x1a;
     FUN_0050b630((int)_f.local_cc, _f.local_dc, _f.local_e4);
@@ -96,26 +96,26 @@ void FUN_005185e0(void)
     }
     _f.local_dc = 0xd8;
     _f.local_e4 = 0x158;
-    if (_f.local_f0 != -1 && DAT_0066dc37 == 5) {
-        LoadStringA(DAT_006f7348, 0x23c0, (int)DAT_006dace0, 0xff);
-        _f.local_100 = (int)DAT_006dace0;
+    if (_f.local_f0 != -1 && session_type == 5) {
+        LoadStringA(app_instance, 0x23c0, (int)text_buffer, 0xff);
+        _f.local_100 = (int)text_buffer;
         sprintf((int)_f.local_cc, _f.local_100, FUN_00527180(_f.local_f0));
     }
     else {
-        LoadStringA(DAT_006f7348, 0x23c2, (int)DAT_006dace0, 0xff);
-        _f.local_104 = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x23c2, (int)text_buffer, 0xff);
+        _f.local_104 = (int)text_buffer;
         sprintf((int)_f.local_cc, _f.local_104);
     }
     _f.local_e4 += 0x1b;
     FUN_0050b630((int)_f.local_cc, _f.local_dc, _f.local_e4);
-    if (_f.local_e0 != -1 && DAT_0066dc37 == 5) {
-        LoadStringA(DAT_006f7348, 0x23c1, (int)DAT_006dace0, 0xff);
-        _f.local_108 = (int)DAT_006dace0;
+    if (_f.local_e0 != -1 && session_type == 5) {
+        LoadStringA(app_instance, 0x23c1, (int)text_buffer, 0xff);
+        _f.local_108 = (int)text_buffer;
         sprintf((int)_f.local_cc, _f.local_108, FUN_00527180(_f.local_e0));
     }
     else {
-        LoadStringA(DAT_006f7348, 0x23c3, (int)DAT_006dace0, 0xff);
-        _f.local_10c = (int)DAT_006dace0;
+        LoadStringA(app_instance, 0x23c3, (int)text_buffer, 0xff);
+        _f.local_10c = (int)text_buffer;
         sprintf((int)_f.local_cc, _f.local_10c);
     }
     _f.local_e4 += 0x1b;

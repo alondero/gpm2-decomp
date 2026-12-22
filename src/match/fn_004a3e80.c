@@ -6,8 +6,8 @@
 #include <windows.h>
 #undef memset
 
-extern unsigned int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_player;
+extern unsigned int network_mode;
 extern unsigned char DAT_00589fa2;
 extern unsigned char DAT_00645dd7;
 extern unsigned char DAT_0064604f;
@@ -16,15 +16,15 @@ extern unsigned char DAT_0066d1b4;
 extern unsigned short DAT_0066d26a;
 extern unsigned short DAT_0066e508;
 extern unsigned int DAT_0069c994;
-extern short DAT_0069eb24;
+extern short race_index;
 extern unsigned char DAT_006b4756;
 extern unsigned int DAT_006be738;
-extern unsigned char DAT_006dace0;
+extern unsigned char text_buffer;
 extern unsigned int DAT_006dc704;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 extern unsigned char DAT_0071505c;
-extern unsigned int DAT_0071760c;
+extern unsigned int control_count;
 extern unsigned char DAT_00718a9c;
 extern unsigned char DAT_00718aa0;
 extern unsigned char DAT_00718aa4;
@@ -42,7 +42,7 @@ int FUN_004a4c90(void);
 int FUN_004a7780(void);
 int FUN_004ac150(int param_1, char *param_2);
 int FUN_004b3530(int param_1);
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00531b40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int FUN_00538980(int param_1);
 int memset();
@@ -56,7 +56,7 @@ void FUN_004a3e80(void)
     } frame;
 
     frame.loop = 0;
-    if ((DAT_0057b2ee != 0) && (DAT_0069c994 == 0)) {
+    if ((network_mode != 0) && (DAT_0069c994 == 0)) {
         DAT_0066e508 = 0;
         memset(&DAT_0066d1b4, 0, 4);
         FUN_004a7780();
@@ -68,7 +68,7 @@ void FUN_004a3e80(void)
     DAT_0066d26a = 0;
     DAT_006dc704 = DAT_006be738;
     if (DAT_0069c994 == 0) {
-        if ((DAT_0069eb24 & 1) != 0) {
+        if ((race_index & 1) != 0) {
             FUN_004b3530(5, 0);
         }
         else {
@@ -82,17 +82,17 @@ void FUN_004a3e80(void)
     else {
         FUN_0044e0e0(FUN_004a42c0, FUN_004a4c90, FUN_00407550);
     }
-    if (((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) && (DAT_0069c994 == 0)) {
+    if (((network_mode != 0) && (network_player != 0)) && (DAT_0069c994 == 0)) {
         FUN_0044ead0(0);
-        FUN_00506c40(0x7f, 0, 0xfc, 0, &DAT_0069c994, 1);
+        send_packet(0x7f, 0, 0xfc, 0, &DAT_0069c994, 1);
     }
     else {
         FUN_0044e240(0, &DAT_00718a9c, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
         if (DAT_0069c994 == 0) {
             FUN_0044e240(0, &DAT_00718aa0, 500, 0x199, 2, 0x401b, 1, 9, 0);
-            if (DAT_0057b2ee != 0) {
-                FUN_00450010(DAT_0071760c - 1);
-                FUN_00450010(DAT_0071760c - 2);
+            if (network_mode != 0) {
+                FUN_00450010(control_count - 1);
+                FUN_00450010(control_count - 2);
             }
             for (frame.loop = 0; frame.loop < 5; frame.loop = frame.loop + 1) {
                 if (3 <= frame.loop) {
@@ -106,11 +106,11 @@ void FUN_004a3e80(void)
             }
         }
         FUN_0044ead0(0);
-        if (((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) && (DAT_0069c994 == 0)) {
+        if (((network_mode != 0) && (network_player == 0)) && (DAT_0069c994 == 0)) {
             FUN_004ac150(1, s_Backup_Gps_00718aa8);
-            LoadStringA(DAT_006f7348, 0x3b4d, &DAT_006dace0, 0xff);
-            frame.backup_text = &DAT_006dace0;
-            FUN_00531b40(0xfe, DAT_006e932c, frame.backup_text, s_Grand_Prix_Manager_2_00715030, 0);
+            LoadStringA(app_instance, 0x3b4d, &text_buffer, 0xff);
+            frame.backup_text = &text_buffer;
+            FUN_00531b40(0xfe, main_window, frame.backup_text, s_Grand_Prix_Manager_2_00715030, 0);
             for (frame.loop = 0; frame.loop < 8; frame.loop = frame.loop + 1) {
                 (&DAT_0064604f)[frame.loop] = 0;
             }

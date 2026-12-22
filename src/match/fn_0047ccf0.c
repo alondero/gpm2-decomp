@@ -8,14 +8,14 @@
 #include "team.h"
 
 extern unsigned char DAT_00680380;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-int FUN_004037b0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0049d850(int param_1, int param_2, int param_3, int param_4);
+extern unsigned char text_buffer;
+extern short player_team;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int restore_area(int param_1, int param_2, int param_3, int param_4);
 unsigned char * FUN_004a6370(unsigned int param_1);
 int sprintf();
 
@@ -37,46 +37,46 @@ void FUN_0047ccf0(int param_1, int param_2, int param_3)
     }
     else {
         if (param_3 != 0) {
-            FUN_0049d850(frame.twenty, frame.row_y, 0xe1, 0x10);
+            restore_area(frame.twenty, frame.row_y, 0xe1, 0x10);
         }
         if (param_2 != 0) {
-            DAT_006dd4f8 = 0xdc;
+            text_colour = 0xdc;
         }
         else {
             if ((&DAT_00680380)[param_1] == 0) {
-                DAT_006dd4f8 = 0xb;
+                text_colour = 0xb;
             }
             else {
-                DAT_006dd4f8 = 0xb;
+                text_colour = 0xb;
             }
         }
-        frame.drawn_width = FUN_004037b0(param_1 + 1, frame.twenty, frame.row_y, 0);
-        LoadStringA(DAT_006f7348, param_1 + 0x901, &DAT_006dace0, 0xff);
-        frame.vv = (int)&DAT_006dace0;
-        FUN_004039a0(frame.vv, 0x23, frame.row_y, 0);
+        frame.drawn_width = draw_number(param_1 + 1, frame.twenty, frame.row_y, 0);
+        LoadStringA(app_instance, param_1 + 0x901, &text_buffer, 0xff);
+        frame.vv = (int)&text_buffer;
+        draw_text(frame.vv, 0x23, frame.row_y, 0);
         if ((&DAT_00680380)[param_1] == 0) {
         }
         else {
-            if (teams[DAT_006dc7e0].goods_state[param_1] == 0xff) {
+            if (teams[player_team].goods_state[param_1] == 0xff) {
             }
             else {
-                if (teams[DAT_006dc7e0].goods_state[param_1] == 26) {
-                    LoadStringA(DAT_006f7348, 0x3b31, &DAT_006dace0, 0xff);
-                    frame.ff = (int)&DAT_006dace0;
-                    sprintf(frame.text, frame.ff, FUN_004a6370(teams[DAT_006dc7e0].goods_value[param_1]),
-                        teams[DAT_006dc7e0].goods_races[param_1]);
+                if (teams[player_team].goods_state[param_1] == 26) {
+                    LoadStringA(app_instance, 0x3b31, &text_buffer, 0xff);
+                    frame.ff = (int)&text_buffer;
+                    sprintf(frame.text, frame.ff, FUN_004a6370(teams[player_team].goods_value[param_1]),
+                        teams[player_team].goods_races[param_1]);
                 }
                 else {
-                    LoadStringA(DAT_006f7348, 0x3b2a, &DAT_006dace0, 0xff);
-                    frame.ss = (int)&DAT_006dace0;
-                    sprintf(frame.text, frame.ss, FUN_004a6370(teams[DAT_006dc7e0].goods_value[param_1]),
-                        teams[DAT_006dc7e0].goods_races[param_1]);
+                    LoadStringA(app_instance, 0x3b2a, &text_buffer, 0xff);
+                    frame.ss = (int)&text_buffer;
+                    sprintf(frame.text, frame.ss, FUN_004a6370(teams[player_team].goods_value[param_1]),
+                        teams[player_team].goods_races[param_1]);
                 }
-                FUN_004039a0(frame.text, 0x82, frame.row_y, 0);
+                draw_text(frame.text, 0x82, frame.row_y, 0);
             }
         }
         if (param_3 != 0) {
-            FUN_0044d6a0(frame.twenty, frame.row_y, 0xe1, 0x10);
+            show_area(frame.twenty, frame.row_y, 0xe1, 0x10);
         }
     }
 }

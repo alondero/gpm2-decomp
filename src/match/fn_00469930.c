@@ -17,19 +17,19 @@ extern int DAT_0069c994;
 extern char DAT_006b47ae;
 extern char DAT_006b47fa;
 extern char DAT_006b9560;
-extern char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7344;
-extern int DAT_006f7348;
+extern char text_buffer;
+extern short player_team;
+extern char text_colour;
+extern int graphics_buffer;
+extern int app_instance;
 extern int DAT_00713cf0;
 extern char DAT_00715080;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-unsigned char * FUN_004087b0(int param_1);
-int FUN_004091c0(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+unsigned char * driver_name(int param_1);
+int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_0040bd30(char param_1);
-int FUN_004126e0(void);
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int save_screen(void);
+int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_004a7e80(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_004a8dd0(int param_1, int param_2, unsigned int *param_3);
 unsigned int FUN_004ce400(unsigned int param_1, unsigned int param_2, int param_3);
@@ -67,14 +67,14 @@ void FUN_00469930(void)
     FUN_0040bd30(0x5d);
     if (f.modeflag != 0) {
         for (f.row = 0; f.row < 3; f.row = f.row + 1) {
-            if (*(short *)((&DAT_006b47fa + ((DAT_006dc7e0 * 0x1b0) + 0) + f.row * 0x90)) >= 0) {
-                FUN_004a7e80((int)DAT_006dc7e0, f.row, f.row, 0x7fff);
+            if (*(short *)((&DAT_006b47fa + ((player_team * 0x1b0) + 0) + f.row * 0x90)) >= 0) {
+                FUN_004a7e80((int)player_team, f.row, f.row, 0x7fff);
             }
         }
         for (f.row = 0; f.row < 3; f.row = f.row + 1) {
-            if (*(short *)((&DAT_006b47fa + ((DAT_006dc7e0 * 0x1b0) + 0) + f.row * 0x90)) >= 0) {
-                if (!((unsigned int)teams[DAT_006dc7e0].absent == 0 &&
-                    (FUN_004a8dd0((int)DAT_006dc7e0, f.row, f.out) != 0))) {
+            if (*(short *)((&DAT_006b47fa + ((player_team * 0x1b0) + 0) + f.row * 0x90)) >= 0) {
+                if (!((unsigned int)teams[player_team].absent == 0 &&
+                    (FUN_004a8dd0((int)player_team, f.row, f.out) != 0))) {
                     f.status = 3;
                 }
                 else {
@@ -97,40 +97,40 @@ void FUN_00469930(void)
                     }
                 }
             PIT_DRAW:
-                FUN_004091c0(f.status, f.row * 0xd7 + 10, 0x14d, 0x28, 0x2c, DAT_006f7344 + 15000);
+                draw_picture(f.status, f.row * 0xd7 + 10, 0x14d, 0x28, 0x2c, graphics_buffer + 15000);
             }
         SECOND_ROW_DONE:
             ;
         }
-        FUN_004126e0();
+        save_screen();
     }
     for (f.row = 0; f.row < 3; f.row = f.row + 1) {
-        f.driver = FUN_004417d0((int)DAT_006dc7e0, f.row);
+        f.driver = find_driver((int)player_team, f.row);
         if (f.driver != 0) {
             f.driver = f.driver - 1;
             f.rowcopy = f.row;
-            FUN_004091c0(f.rowcopy, f.x, 0xfd, 0x21, 0x21, DAT_00713cf0);
+            draw_picture(f.rowcopy, f.x, 0xfd, 0x21, 0x21, DAT_00713cf0);
             for (f.scan = 0; f.scan < 3; f.scan = f.scan + 1) {
                 if (*(int *)(&DAT_00680f70 + f.scan * 4) == f.driver) break;
             }
-            FUN_004091c0(f.scan, f.iconx, 0xdd, 0x40, 0x40, DAT_006f7344);
+            draw_picture(f.scan, f.iconx, 0xdd, 0x40, 0x40, graphics_buffer);
             if ((char)drivers[f.driver].field_6b != 0) {
-                FUN_004091c0(0, f.iconx + 0xc, 0xeb, 0x28, 0x24, &DAT_006b9560);
+                draw_picture(0, f.iconx + 0xc, 0xeb, 0x28, 0x24, &DAT_006b9560);
             }
-            DAT_006dd4f8 = 0xb;
-            strcpy(f.text, (char *)FUN_004087b0(f.driver));
+            text_colour = 0xb;
+            strcpy(f.text, (char *)driver_name(f.driver));
             f.name = FUN_00520450(f.text);
-            FUN_004039a0(f.name, page_controls[f.row + 3].right + 5, 0x1b2, 0);
+            draw_text(f.name, page_controls[f.row + 3].right + 5, 0x1b2, 0);
             f.split = strrchr(f.text, 0x20);
             if (f.split != (char *)0x0) {
                 *f.split = 0;
-                FUN_004039a0(f.text, page_controls[f.row + 3].right + 5, 0x1a2, 0);
+                draw_text(f.text, page_controls[f.row + 3].right + 5, 0x1a2, 0);
             }
         }
         else {
-            LoadStringA(DAT_006f7348, 0x1c01, &DAT_006dace0, 0xff);
-            f.stringptr = (int)&DAT_006dace0;
-            FUN_004039a0(f.stringptr, f.x + 0x46, 0x1a5, 0);
+            LoadStringA(app_instance, 0x1c01, &text_buffer, 0xff);
+            f.stringptr = (int)&text_buffer;
+            draw_text(f.stringptr, f.x + 0x46, 0x1a5, 0);
         }
         f.iconx = f.iconx + 0xd7;
         f.x = f.x + 0xd7;

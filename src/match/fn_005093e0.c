@@ -3,7 +3,7 @@
 
 extern char DAT_0054e7fa;
 extern int DAT_0055dbcc;
-extern int DAT_0057b2e6;
+extern int network_player;
 extern int DAT_0057b3c8;
 extern int DAT_0057b3cc;
 extern int DAT_0071b998;
@@ -19,7 +19,7 @@ void FUN_005093e0(void)
     if (DAT_0071b998 > 0) {
         DAT_0071b998++;
         if (DAT_0071b998 > 0xd3) {
-            if (DAT_0057b2e6 == 0) {
+            if (network_player == 0) {
                 FUN_0050a530(3);
             } else {
                 FUN_0050a530(1);
@@ -36,7 +36,7 @@ void FUN_005093e0(void)
     if (DAT_0054e7fa == 0) {
         return;
     }
-    if (DAT_0057b2e6 == 0) {
+    if (network_player == 0) {
         pp = DAT_0057b3c8;
     }
     DAT_0057b3cc++;

@@ -18,11 +18,11 @@ extern unsigned char DAT_0067db2a;
 extern unsigned int DAT_006be6fc;
 extern unsigned int DAT_006dacd0;
 extern unsigned int DAT_006dc714;
-extern unsigned int DAT_006dd4f4;
+extern unsigned int framebuffer;
 extern unsigned int DAT_006dfa20;
 extern unsigned char DAT_006e8f00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7380;
+extern unsigned int main_window;
+extern unsigned int memory_dc;
 extern unsigned char DAT_00715004;
 extern unsigned int DAT_00717604;
 extern unsigned int _DAT_006dc710;
@@ -40,7 +40,7 @@ int FUN_00408990(void);
 int FUN_0040fba0(void);
 int FUN_0042b4e0(void);
 int FUN_0042bf70(void);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044ddc0(void);
 HDC FUN_0044dfc0(void);
 int FUN_004ac130(void);
@@ -113,18 +113,18 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *par
     f.border_height = GetSystemMetrics(6);
     f.caption_height = GetSystemMetrics(4);
     f.window_height = f.border_height * 2 + f.caption_height + 0x1ca;
-    DAT_006e932c = CreateWindowExA(0, s_Grand_Prix_Manager_2_00715030, s_Grand_Prix_Manager_2_00715030
+    main_window = CreateWindowExA(0, s_Grand_Prix_Manager_2_00715030, s_Grand_Prix_Manager_2_00715030
         , 0xa0000, -0x80000000, -0x80000000, 0x280,
         f.window_height, (HWND)0x0, (HMENU)0x0, param_1,
         (LPVOID)0x0);
-    DAT_006dacd0 = GetDC(DAT_006e932c);
-    ShowWindow(DAT_006e932c, param_3);
-    DAT_006f7380 = FUN_0044dfc0();
-    DAT_006dfa20 = DAT_006f7380;
-    f.object = SelectObject(DAT_006f7380, DAT_00717604);
-    SelectObject(DAT_006f7380, f.object);
-    DAT_006dd4f4 = WinGGetDIBPointer(f.object, &DAT_006e8f00);
-    DAT_0058aa10 = DAT_006dd4f4;
+    DAT_006dacd0 = GetDC(main_window);
+    ShowWindow(main_window, param_3);
+    memory_dc = FUN_0044dfc0();
+    DAT_006dfa20 = memory_dc;
+    f.object = SelectObject(memory_dc, DAT_00717604);
+    SelectObject(memory_dc, f.object);
+    framebuffer = WinGGetDIBPointer(f.object, &DAT_006e8f00);
+    DAT_0058aa10 = framebuffer;
     f.dib_copy = DAT_0058aa10;
     f.dib_address = (int)&DAT_0058aa10;
     FUN_0040fba0(10);
@@ -135,7 +135,7 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *par
     if (FUN_00408400() == 0) {
         return 0;
     }
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
     FUN_004056c0();
     FUN_004ac130();
     FUN_00403110();
@@ -143,14 +143,14 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *par
     DAT_0067db2a = 1;
     srand(time((time_t *)0x0));
     FUN_004f4a50();
-    FUN_004f7d80(0, DAT_006e932c);
+    FUN_004f7d80(0, main_window);
     FUN_004f81f0(0);
     FUN_004f8990();
-    FUN_0044d6a0(0, 0, 0x280, 0x1cc);
+    show_area(0, 0, 0x280, 0x1cc);
     FUN_0042bf70();
     FUN_00408990();
     DAT_00715004 = 0;
-    FUN_005048f0(param_1, DAT_006e932c, s_Grand_Prix_Manager_2_00715030);
-    SetFocus(DAT_006e932c);
+    FUN_005048f0(param_1, main_window, s_Grand_Prix_Manager_2_00715030);
+    SetFocus(main_window);
     return 1;
 }

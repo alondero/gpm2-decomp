@@ -4,14 +4,14 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_006be744;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006e8eec;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
+extern unsigned int panel_y;
+extern unsigned char text_colour;
+extern unsigned int panel_x;
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 
-void FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5)
+void draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5)
 {
-    DAT_006dd4f8 = param_5;
-    FUN_004039a0(param_1, DAT_006e8eec + param_2, DAT_006be744 + param_3, param_4);
+    text_colour = param_5;
+    draw_text(param_1, panel_x + param_2, panel_y + param_3, param_4);
     return;
 }

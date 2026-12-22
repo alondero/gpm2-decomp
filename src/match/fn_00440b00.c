@@ -6,23 +6,23 @@
 extern char DAT_00692f9c[];
 extern int DAT_0069c998;
 extern int DAT_0069c99c;
-extern char DAT_0069dc50[];
+extern char mechanic_names[];
 extern char DAT_0069def0[];
 extern char DAT_0069defd[];
-extern char DAT_0069e890[];
-extern char DAT_006aceb0[];
-extern char DAT_006b10e0[];
-extern char DAT_006b30e0[];
+extern char engine_names[];
+extern char engineer_names[];
+extern char designer_names[];
+extern char commercial_manager_names[];
 extern char DAT_006b60d0[];
-extern int DAT_006be734;
+extern int mouse_y;
 extern char DAT_006dd500[];
 extern char DAT_006e5724[];
 extern char DAT_006e5728[];
 extern char DAT_006e574c[];
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
+extern char ui_mode;
+extern int panel_control;
 extern char DAT_00717160[];
-extern int DAT_00717610;
+extern int active_control;
 extern int FUN_00406e20();
 extern int FUN_00409ad0();
 extern int FUN_0043cf50();
@@ -50,8 +50,8 @@ void FUN_00440b00(void)
     else {
         _f.local_8 = 0x10;
     }
-    DAT_0069c99c = (DAT_006be734 - 0x4e) / _f.local_c;
-    switch (DAT_00715090) {
+    DAT_0069c99c = (mouse_y - 0x4e) / _f.local_c;
+    switch (panel_control) {
     case -1:
         if (DAT_0069c998 == 5) {
             FUN_0046f700(2, 0x21);
@@ -78,8 +78,8 @@ void FUN_00440b00(void)
             }
         }
     default:
-        if ((DAT_006e8ef0 == 0xa ? *(int *)(DAT_006e574c + (DAT_00715090 << 6)) : *(int *)(DAT_00692f9c + (DAT_00717610 << 6))) == 1 || (DAT_006e8ef0 == 0xa ? *(int *)(DAT_006e574c + (DAT_00715090 << 6)) : *(int *)(DAT_00692f9c + (DAT_00717610 << 6))) == 2) {
-            _f.local_10 = (DAT_00715090 - _f.local_8) / 2;
+        if ((ui_mode == 0xa ? *(int *)(DAT_006e574c + (panel_control << 6)) : *(int *)(DAT_00692f9c + (active_control << 6))) == 1 || (ui_mode == 0xa ? *(int *)(DAT_006e574c + (panel_control << 6)) : *(int *)(DAT_00692f9c + (active_control << 6))) == 2) {
+            _f.local_10 = (panel_control - _f.local_8) / 2;
             switch (DAT_0069c998) {
             case 1:
                 _f.local_4 = (int)(&designers[_f.local_10].ability);
@@ -97,11 +97,11 @@ void FUN_00440b00(void)
                 _f.local_4 = (int)(DAT_0069def0 + (_f.local_10 << 5) + 0x11);
                 break;
             }
-            if ((DAT_006e8ef0 == 0xa ? *(int *)(DAT_006e574c + (DAT_00715090 << 6)) : *(int *)(DAT_00692f9c + (DAT_00717610 << 6))) == 1 && *(unsigned char *)(_f.local_4) > 0) {
+            if ((ui_mode == 0xa ? *(int *)(DAT_006e574c + (panel_control << 6)) : *(int *)(DAT_00692f9c + (active_control << 6))) == 1 && *(unsigned char *)(_f.local_4) > 0) {
                 (*(char *)(_f.local_4))--;
             }
             else {
-                if ((DAT_006e8ef0 == 0xa ? *(int *)(DAT_006e574c + (DAT_00715090 << 6)) : *(int *)(DAT_00692f9c + (DAT_00717610 << 6))) == 2 && *(unsigned char *)(_f.local_4) < 9) {
+                if ((ui_mode == 0xa ? *(int *)(DAT_006e574c + (panel_control << 6)) : *(int *)(DAT_00692f9c + (active_control << 6))) == 2 && *(unsigned char *)(_f.local_4) < 9) {
                     (*(char *)(_f.local_4))++;
                 }
             }
@@ -112,28 +112,28 @@ void FUN_00440b00(void)
         }
         else {
             if (DAT_0069c998 == 5) {
-                _f.local_10 = DAT_00715090 - 2 >> 1;
-                DAT_00715090 = _f.local_10 * 2 + 2;
+                _f.local_10 = panel_control - 2 >> 1;
+                panel_control = _f.local_10 * 2 + 2;
             }
             else {
-                _f.local_10 = DAT_00715090 - 3;
+                _f.local_10 = panel_control - 3;
             }
             switch (DAT_0069c998) {
             case 1:
-                strcpy((int)(DAT_006b10e0 + (char)designers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+                strcpy((int)(designer_names + (char)designers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + panel_control * 0x32));
                 break;
             case 2:
-                strcpy((int)(DAT_006aceb0 + (char)engineers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+                strcpy((int)(engineer_names + (char)engineers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + panel_control * 0x32));
                 break;
             case 3:
-                strcpy((int)(DAT_0069dc50 + (char)mechanics[_f.local_10].id * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+                strcpy((int)(mechanic_names + (char)mechanics[_f.local_10].id * 0x14), (int)(DAT_006dd500 + panel_control * 0x32));
                 break;
             case 4:
-                strcpy((int)(DAT_006b30e0 + (char)commercial_managers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
+                strcpy((int)(commercial_manager_names + (char)commercial_managers[_f.local_10].id * 0x14), (int)(DAT_006dd500 + panel_control * 0x32));
                 break;
             case 5:
-                strcpy((int)(DAT_0069e890 + *(char *)(DAT_0069def0 + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + DAT_00715090 * 0x32));
-                strcpy((int)(DAT_006b60d0 + *(char *)(DAT_0069defd + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + (DAT_00715090 + 1) * 0x32));
+                strcpy((int)(engine_names + *(char *)(DAT_0069def0 + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + panel_control * 0x32));
+                strcpy((int)(DAT_006b60d0 + *(char *)(DAT_0069defd + (_f.local_10 << 5)) * 0x14), (int)(DAT_006dd500 + (panel_control + 1) * 0x32));
                 break;
             }
         }

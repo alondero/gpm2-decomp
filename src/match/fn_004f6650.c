@@ -9,10 +9,10 @@ extern char DAT_0058abc8;
 extern char DAT_0058abcc;
 extern unsigned char *DAT_00590102;
 extern int DAT_00590106;
-extern short DAT_00645d00;
+extern short focus_car;
 extern unsigned short DAT_00645fe0;
 extern short DAT_00645fe2;
-extern int DAT_006f7380;
+extern int memory_dc;
 int FUN_0044ead0(int a1);
 int FUN_004f58c0(int param_1);
 int FUN_004f60b0(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned char param_6);
@@ -37,7 +37,7 @@ void FUN_004f6650(void)
         GetClientRect(*(HWND *)((int)&DAT_0058abcc + pp * 0x555a), &tt);
         tt.right = tt.right - tt.left;
         tt.bottom = tt.bottom - tt.top;
-        qq = (int)DAT_00645d00;
+        qq = (int)focus_car;
         if ((DAT_00645fe0 == 0) && (FUN_0051ef20((int)DAT_00645fe2) == 1)) {
             qq = (int)DAT_00645fe2;
         }
@@ -68,8 +68,8 @@ void FUN_004f6650(void)
                 FUN_004f8830();
             }
         }
-        DAT_006f7380 = DAT_00590106;
+        memory_dc = DAT_00590106;
         FUN_004f60b0(pp, ww, gg, mm, jj, 6);
-        DAT_006f7380 = *(unsigned int *)((int)&DAT_00590106 + pp * 0x555a);
+        memory_dc = *(unsigned int *)((int)&DAT_00590106 + pp * 0x555a);
     }
 }

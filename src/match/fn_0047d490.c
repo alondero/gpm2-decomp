@@ -4,19 +4,19 @@
 #include "team.h"
 
 extern int DAT_0069c99c;
-extern unsigned char DAT_0069cf0c;
-extern short DAT_0069eb24;
+extern unsigned char races_in_season;
+extern short race_index;
 extern char DAT_0069ee24[];
-extern char DAT_006dace0[];
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern char text_buffer[];
+extern short player_team;
+extern char text_colour;
+extern int app_instance;
 extern char DAT_007186a0[];
 extern char DAT_007186a4[];
 extern char DAT_007186a8[];
 extern char DAT_007186ac[];
-extern int FUN_004039a0();
-extern int FUN_0044d6a0();
+extern int draw_text();
+extern int show_area();
 extern int FUN_004a61e0();
 extern int FUN_004a63f0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -43,71 +43,71 @@ void FUN_0047d490(int param_1)
     local_4_l = 0;
     local_74_a = 0x11c;
     return;
-    DAT_006dd4f8 = 0xdc;
-    if (teams[DAT_006dc7e0].goods_state[DAT_0069c99c] == 0x1a) {
-        LoadStringA(DAT_006f7348, 0x1fa8, (int)DAT_006dace0, 0xff);
-        local_78_a = (int)DAT_006dace0;
-        sprintf((int)local_6c_p, local_78_a, FUN_004a63f0((int)DAT_007186a0, *(int *)(DAT_0069ee24 + (DAT_0069c99c << 2) + DAT_006dc7e0 * 0xe78)));
+    text_colour = 0xdc;
+    if (teams[player_team].goods_state[DAT_0069c99c] == 0x1a) {
+        LoadStringA(app_instance, 0x1fa8, (int)text_buffer, 0xff);
+        local_78_a = (int)text_buffer;
+        sprintf((int)local_6c_p, local_78_a, FUN_004a63f0((int)DAT_007186a0, *(int *)(DAT_0069ee24 + (DAT_0069c99c << 2) + player_team * 0xe78)));
         local_74_a += 0x10;
-        FUN_004039a0((int)local_6c_p, 0x137, local_74_a, 0);
-        LoadStringA(DAT_006f7348, 0x1faf, (int)DAT_006dace0, 0xff);
-        local_7c_p = (int)DAT_006dace0;
-        sprintf((int)local_6c_p, local_7c_p, teams[DAT_006dc7e0].goods_races[DAT_0069c99c], teams[DAT_006dc7e0].goods_races_left[DAT_0069c99c]);
+        draw_text((int)local_6c_p, 0x137, local_74_a, 0);
+        LoadStringA(app_instance, 0x1faf, (int)text_buffer, 0xff);
+        local_7c_p = (int)text_buffer;
+        sprintf((int)local_6c_p, local_7c_p, teams[player_team].goods_races[DAT_0069c99c], teams[player_team].goods_races_left[DAT_0069c99c]);
         local_74_a += 0x1e;
-        FUN_004039a0((int)local_6c_p, 0x137, local_74_a, 0);
+        draw_text((int)local_6c_p, 0x137, local_74_a, 0);
     }
     else {
-        DAT_006dd4f8 = 0xdc;
+        text_colour = 0xdc;
         local_74_a += 0x10;
-        LoadStringA(DAT_006f7348, 0x18cb, (int)DAT_006dace0, 0xff);
-        local_80_a = (int)DAT_006dace0;
-        FUN_004039a0(local_80_a, 0x137, local_74_a, 0);
-        DAT_006dd4f8 = 0xb;
+        LoadStringA(app_instance, 0x18cb, (int)text_buffer, 0xff);
+        local_80_a = (int)text_buffer;
+        draw_text(local_80_a, 0x137, local_74_a, 0);
+        text_colour = 0xb;
         local_74_a += 0x10;
-        local_70_a = FUN_004a61e0((int)DAT_007186a4, *(int *)(DAT_0069ee24 + (DAT_0069c99c << 2) + DAT_006dc7e0 * 0xe78), 0x137, local_74_a, 0);
-        DAT_006dd4f8 = 0xdc;
-        if (teams[DAT_006dc7e0].goods_races[DAT_0069c99c] == 1) {
-            LoadStringA(DAT_006f7348, 0x18cc, (int)DAT_006dace0, 0xff);
-            local_84_a = (int)DAT_006dace0;
-            FUN_004039a0(local_84_a, local_70_a, local_74_a, 0);
+        local_70_a = FUN_004a61e0((int)DAT_007186a4, *(int *)(DAT_0069ee24 + (DAT_0069c99c << 2) + player_team * 0xe78), 0x137, local_74_a, 0);
+        text_colour = 0xdc;
+        if (teams[player_team].goods_races[DAT_0069c99c] == 1) {
+            LoadStringA(app_instance, 0x18cc, (int)text_buffer, 0xff);
+            local_84_a = (int)text_buffer;
+            draw_text(local_84_a, local_70_a, local_74_a, 0);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x18cd, (int)DAT_006dace0, 0xff);
-            local_88_a = (int)DAT_006dace0;
-            FUN_004039a0(local_88_a, local_70_a, local_74_a, 0);
-            DAT_006dd4f8 = 0xb;
-            sprintf((int)local_6c_p, (int)DAT_007186a8, teams[DAT_006dc7e0].goods_races[DAT_0069c99c]);
+            LoadStringA(app_instance, 0x18cd, (int)text_buffer, 0xff);
+            local_88_a = (int)text_buffer;
+            draw_text(local_88_a, local_70_a, local_74_a, 0);
+            text_colour = 0xb;
+            sprintf((int)local_6c_p, (int)DAT_007186a8, teams[player_team].goods_races[DAT_0069c99c]);
             local_74_a += 0x10;
-            local_70_a = FUN_004039a0((int)local_6c_p, 0x137, local_74_a, 0);
-            DAT_006dd4f8 = 0xdc;
-            LoadStringA(DAT_006f7348, 0x18ce, (int)DAT_006dace0, 0xff);
-            local_8c_p = (int)DAT_006dace0;
-            FUN_004039a0(local_8c_p, local_70_a, local_74_a, 0);
+            local_70_a = draw_text((int)local_6c_p, 0x137, local_74_a, 0);
+            text_colour = 0xdc;
+            LoadStringA(app_instance, 0x18ce, (int)text_buffer, 0xff);
+            local_8c_p = (int)text_buffer;
+            draw_text(local_8c_p, local_70_a, local_74_a, 0);
         }
     }
     local_74_a = 0x14c;
     for (; local_8 < 0x14; local_8++) {
-        if (teams[DAT_006dc7e0].goods_state[local_8] < 0x1a && teams[DAT_006dc7e0].goods_races_left[local_8] + DAT_0069eb24 < DAT_0069cf0c) {
-            local_4_l += (int)((unsigned int)*(int *)(DAT_0069ee24 + (local_8 << 2) + DAT_006dc7e0 * 0xe78) / teams[DAT_006dc7e0].goods_races[local_8] * teams[DAT_006dc7e0].goods_races_left[local_8]);
+        if (teams[player_team].goods_state[local_8] < 0x1a && teams[player_team].goods_races_left[local_8] + race_index < races_in_season) {
+            local_4_l += (int)((unsigned int)*(int *)(DAT_0069ee24 + (local_8 << 2) + player_team * 0xe78) / teams[player_team].goods_races[local_8] * teams[player_team].goods_races_left[local_8]);
         }
     }
-    DAT_006dd4f8 = 0x64;
+    text_colour = 0x64;
     local_74_a += 0x10;
-    LoadStringA(DAT_006f7348, 0x18cf, (int)DAT_006dace0, 0xff);
-    local_90_a = (int)DAT_006dace0;
-    FUN_004039a0(local_90_a, 0x137, local_74_a, 0);
-    DAT_006dd4f8 = 0xb;
+    LoadStringA(app_instance, 0x18cf, (int)text_buffer, 0xff);
+    local_90_a = (int)text_buffer;
+    draw_text(local_90_a, 0x137, local_74_a, 0);
+    text_colour = 0xb;
     local_74_a += 0x10;
     local_70_a = FUN_004a61e0((int)DAT_007186ac, local_4_l, 0x137, local_74_a, 0);
-    DAT_006dd4f8 = 0x64;
-    LoadStringA(DAT_006f7348, 0x18d0, (int)DAT_006dace0, 0xff);
-    local_94_a = (int)DAT_006dace0;
-    FUN_004039a0(local_94_a, local_70_a, local_74_a, 0);
+    text_colour = 0x64;
+    LoadStringA(app_instance, 0x18d0, (int)text_buffer, 0xff);
+    local_94_a = (int)text_buffer;
+    draw_text(local_94_a, local_70_a, local_74_a, 0);
     local_74_a += 0x10;
-    LoadStringA(DAT_006f7348, 0x18d1, (int)DAT_006dace0, 0xff);
-    local_98_a = (int)DAT_006dace0;
-    FUN_004039a0(local_98_a, 0x137, local_74_a, 0);
+    LoadStringA(app_instance, 0x18d1, (int)text_buffer, 0xff);
+    local_98_a = (int)text_buffer;
+    draw_text(local_98_a, 0x137, local_74_a, 0);
     if (param_1 != 0) {
-        FUN_0044d6a0(0x137, 0x12c, 0xaa, 0x5c);
+        show_area(0x137, 0x12c, 0xaa, 0x5c);
     }
 }

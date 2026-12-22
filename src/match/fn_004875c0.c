@@ -6,13 +6,13 @@
 
 #define b (((unsigned int)(a) << 8) | (unsigned char)(b))
 
-extern int DAT_0057b2e6;
-extern unsigned int DAT_0057b2ee;
+extern int network_player;
+extern unsigned int network_mode;
 extern unsigned int DAT_00638cf4;
 extern short DAT_0064745c;
 extern unsigned int DAT_0065123c;
 extern char DAT_0066d254;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 extern char DAT_0067db2b;
 extern unsigned int _DAT_0066d3b8;
@@ -28,10 +28,10 @@ void FUN_004875c0(void)
 {
     _DAT_0066d3b8 = 0;
     DAT_00638cf4 = 1;
-    if (((&DAT_0057b2ee)[0] != 0) && (DAT_0057b2e6 != 0)) {
+    if (((&network_mode)[0] != 0) && (network_player != 0)) {
     }
     else {
-        if (DAT_0066dc37 == 5) {
+        if (session_type == 5) {
             FUN_0049de50();
             if (DAT_0067db2b == 0) {
                 FUN_0051f690();
@@ -40,11 +40,11 @@ void FUN_004875c0(void)
                 DAT_0065123c = 0;
             }
         }
-        if ((DAT_0066dc37 == 4) && ((&DAT_0067db2b)[0] == 0)) {
+        if ((session_type == 4) && ((&DAT_0067db2b)[0] == 0)) {
             DAT_0065123c = 0;
             FUN_0051eff0();
         }
-        if ((DAT_0066dc37 == 2) && (DAT_0067db2b == 0)) {
+        if ((session_type == 2) && (DAT_0067db2b == 0)) {
             DAT_0065123c = 0;
         }
         DAT_0066d254 = 0;
@@ -52,9 +52,9 @@ void FUN_004875c0(void)
     FUN_0050b040(1);
     DAT_0066e508 = DAT_0066e508 | 0x100;
     DAT_0066e508 = DAT_0066e508 | 0x200;
-    if ((DAT_0057b2ee != 0) && ((DAT_0066e508 & 8) == 0)) {
-        if (DAT_0057b2e6 == 0) {
-            if ((DAT_0057b2ee == 99) || (DAT_0057b2ee == 1)) {
+    if ((network_mode != 0) && ((DAT_0066e508 & 8) == 0)) {
+        if (network_player == 0) {
+            if ((network_mode == 99) || (network_mode == 1)) {
                 FUN_00407790((void *)FUN_0048b2a0, 4);
             }
             else {

@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046ecc0.
 
-extern unsigned int DAT_006b75f0;
-extern unsigned int DAT_006dd4f4;
+extern unsigned int saved_screen;
+extern unsigned int framebuffer;
 
-extern int DAT_006b75f0;
-extern int DAT_006dd4f4;
+extern int saved_screen;
+extern int framebuffer;
 
 void FUN_0046ecc0(int p1, int row, int width, int height)
 {
@@ -14,8 +14,8 @@ void FUN_0046ecc0(int p1, int row, int width, int height)
     int rr;
     int ii;
 
-    nn = DAT_006b75f0;
-    dd = DAT_006dd4f4;
+    nn = saved_screen;
+    dd = framebuffer;
     ii = 0;
     rr = row * 0x280 + p1;
     for (; height >= 0; height--) {

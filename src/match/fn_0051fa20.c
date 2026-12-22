@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_0069eb24;
+extern short race_index;
 
 void FUN_0051fa20()
 {
@@ -11,7 +11,7 @@ void FUN_0051fa20()
     int mask;
 
     pp = 0;
-    if (DAT_0069eb24 == 0) {
+    if (race_index == 0) {
         mask = 0;
     } else {
         mask = 4;

@@ -12,8 +12,8 @@ extern int DAT_0069c994;
 extern int DAT_0069c998;
 extern int DAT_006dc704;
 extern char s_part_part_d_edy_007176e8[];
-unsigned int FUN_00403460(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
-int FUN_00456dc0(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
+unsigned int load_file_block(LPCSTR param_1, LPVOID param_2, UINT param_3, char param_4);
+int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
 unsigned char * FUN_004c9950(int param_1, int param_2);
 int sprintf();
 
@@ -32,8 +32,8 @@ void FUN_00453a20(void)
             f.local_1c = (unsigned int)teams[DAT_0069c994].part_owned[f.local_20 + 11][f.local_1c];
         }
         else {
-            f.local_1c = FUN_00456dc0(DAT_0069c994, DAT_0069c998, f.local_20 + 0xb, 0, 2);
+            f.local_1c = fitted_part(DAT_0069c994, DAT_0069c998, f.local_20 + 0xb, 0, 2);
         }
-        FUN_00403460(f.local_18, f.local_20 * 0x14a0 + DAT_006dc704, 0x14a0, f.local_1c);
+        load_file_block(f.local_18, f.local_20 * 0x14a0 + DAT_006dc704, 0x14a0, f.local_1c);
     }
 }

@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_0057b2ee;
-extern unsigned char DAT_0066dc37;
+extern int network_mode;
+extern unsigned char session_type;
 extern int DAT_007153f4;
 extern int DAT_007153f8;
 int FUN_004119f0();
@@ -17,10 +17,10 @@ int FUN_0050ab10();
 
 void FUN_00411a40(void)
 {
-    if (DAT_0066dc37 != 0) {
+    if (session_type != 0) {
         FUN_00487760();
     }
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         FUN_00509e50(0x7f02);
         FUN_0050ab10();
         FUN_004119f0();

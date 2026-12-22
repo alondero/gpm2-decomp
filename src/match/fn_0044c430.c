@@ -5,8 +5,8 @@
 
 extern unsigned int DAT_0069c994;
 extern unsigned char DAT_0069cba4;
-extern unsigned char DAT_0069e0f0;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+extern unsigned char team_names;
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_00411340(int param_1);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
 
@@ -26,7 +26,7 @@ void FUN_0044c430(void)
         if (DAT_0069cba4 == local_c) {
             local_8 = 0xe0;
         }
-        FUN_00406de0(&DAT_0069e0f0 + (unsigned int)teams[local_c].name * 0x14, 0x16,
+        draw_panel_text(&team_names + (unsigned int)teams[local_c].name * 0x14, 0x16,
             local_c * 0x11 + 0x1e, 0, local_8);
     }
 }

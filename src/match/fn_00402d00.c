@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-extern int DAT_00713cf4;
+extern int palette;
 extern int DAT_00715058;
 int FUN_0044dae0();
 
@@ -29,8 +29,8 @@ void FUN_00402d00(void)
         }
         pe[pp].peFlags = 0;
     }
-    if (DAT_00713cf4 != 0) {
-        DeleteObject((HPALETTE)DAT_00713cf4);
+    if (palette != 0) {
+        DeleteObject((HPALETTE)palette);
     }
-    DAT_00713cf4 = FUN_0044dae0(pe, 0x100);
+    palette = FUN_0044dae0(pe, 0x100);
 }

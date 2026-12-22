@@ -4,9 +4,9 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_006dace0;
-extern int DAT_006f7348;
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+extern unsigned char text_buffer;
+extern int app_instance;
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
 int FUN_00452f10(unsigned int param_1, int param_2);
 
@@ -18,9 +18,9 @@ void FUN_00452ae0(void)
 
     local_8 = 0;
     FUN_0044ad40(2, 0x11, 1);
-    LoadStringA(DAT_006f7348, 0x17a3, &DAT_006dace0, 0xff);
-    iVar1 = (int)&DAT_006dace0;
-    FUN_00406de0(iVar1, 0x14, 0x1e, 0, 0xdc);
+    LoadStringA(app_instance, 0x17a3, &text_buffer, 0xff);
+    iVar1 = (int)&text_buffer;
+    draw_panel_text(iVar1, 0x14, 0x1e, 0, 0xdc);
     for (; local_8 < 0x10; local_8 = local_8 + 1) {
         FUN_00452f10(local_8, 0);
     }

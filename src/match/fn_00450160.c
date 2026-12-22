@@ -3,9 +3,9 @@
 
 #include "control.h"
 
-extern char DAT_006e8ef0;
+extern char ui_mode;
 int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0044d6a0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_00450010(int param_1);
 
 void FUN_00450160(int param_1, int param_2)
@@ -24,7 +24,7 @@ void FUN_00450160(int param_1, int param_2)
     if (param_1 == -1) {
     }
     else {
-        if (DAT_006e8ef0 == '\n') {
+        if (ui_mode == '\n') {
             s.local_10 = panel_controls[param_1].left;
             s.local_14 = panel_controls[param_1].top;
             s.local_8 = (panel_controls[param_1].right - s.local_10) + 1;
@@ -33,7 +33,7 @@ void FUN_00450160(int param_1, int param_2)
         FUN_00409ad0(s.local_10, s.local_14, s.local_8, s.local_c + 1, 0x400);
         FUN_00450010(param_1);
         if (param_2 != 0) {
-            FUN_0044d6a0(s.local_10, s.local_14, s.local_8, s.local_c + 2);
+            show_area(s.local_10, s.local_14, s.local_8, s.local_c + 2);
         }
     }
 }

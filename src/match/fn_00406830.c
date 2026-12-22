@@ -4,14 +4,14 @@
 #include "control.h"
 
 extern char DAT_006db300;
-extern char DAT_006dd4f8;
+extern char text_colour;
 extern char DAT_006dd500;
 extern char DAT_006dfb10;
 extern char DAT_006e575c[];
 extern int DAT_006f7350;
 extern int DAT_006f7374;
-int FUN_004039a0(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00405530(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
+int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
+int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
 int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
 int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0046f310(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -97,23 +97,23 @@ void FUN_00406830(int param_1, int param_2)
         else {
             FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x3c, 0x2c, DAT_006f7374);
         }
-        DAT_006dd4f8 = 0xb;
+        text_colour = 0xb;
         if (panel_controls[param_1].type == 2) {
             f.local_18 = f.local_18 + 0x28;
-            FUN_004039a0(&DAT_006dd500 + param_1 * 0x32, f.local_18, f.iVar1 + 8, 0xb);
+            draw_text(&DAT_006dd500 + param_1 * 0x32, f.local_18, f.iVar1 + 8, 0xb);
         }
         else {
             f.local_18 = panel_controls[param_1].text_x + f.local_8;
-            FUN_004039a0(&DAT_006dd500 + param_1 * 0x32, f.local_18,
+            draw_text(&DAT_006dd500 + param_1 * 0x32, f.local_18,
                 panel_controls[param_1].top + f.local_c + 8, 0xb);
         }
         if (panel_controls[param_1].field_30 != 0) {
-            FUN_00405530(panel_controls[param_1].field_34 + f.local_18 - 1,
+            draw_line(panel_controls[param_1].field_34 + f.local_18 - 1,
                 panel_controls[param_1].top + f.local_c + 0x13,
                 (panel_controls[param_1].field_30 | 0) +
                 panel_controls[param_1].field_34 + f.local_18 - 1,
                 panel_controls[param_1].top + f.local_c + 0x13, 10);
-            FUN_00405530(panel_controls[param_1].field_34 + f.local_18,
+            draw_line(panel_controls[param_1].field_34 + f.local_18,
                 panel_controls[param_1].top + f.local_c + 0x14,
                 (panel_controls[param_1].field_30 | 0) +
                 panel_controls[param_1].field_34 + f.local_18,

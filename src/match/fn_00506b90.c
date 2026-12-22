@@ -10,7 +10,7 @@ extern int DAT_0055d548;
 extern int DAT_0055d54c;
 extern int DAT_0055d564[];
 extern int DAT_0055d5b0;
-int FUN_00506c40();
+int send_packet();
 
 void FUN_00506b90(int a, int flags, int source, int mode)
 {
@@ -32,5 +32,5 @@ void FUN_00506b90(int a, int flags, int source, int mode)
         s.type = 3;
         flags |= 2;
     }
-    FUN_00506c40(s.type, 1, a, flags, DAT_0055d530, 0x84);
+    send_packet(s.type, 1, a, flags, DAT_0055d530, 0x84);
 }

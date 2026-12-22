@@ -11,14 +11,14 @@
 #include "team.h"
 
 extern short DAT_00638cf0;
-extern char DAT_0069e0f0;
-extern char DAT_006dace0;
-extern int DAT_006f7348;
+extern char team_names;
+extern char text_buffer;
+extern int app_instance;
 extern char DAT_00718948;
 extern char s___2d___2d___3d_0071894c[];
-int FUN_004037b0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004039a0();
-unsigned char * FUN_004087b0(int param_1);
+int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text();
+unsigned char * driver_name(int param_1);
 int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
 int FUN_004f5fd0(void);
 int sprintf();
@@ -42,24 +42,24 @@ void FUN_0049daa0(void)
         if (f.driver >= 0) {
             f.y = f.y + 0xf;
             FUN_00427b70(0x1e, f.y, 0x104, 0xf, 0xb);
-            FUN_004039a0(FUN_004087b0((int)cars[f.driver].driver), 0x2e, f.y, 0);
-            FUN_004039a0(&DAT_0069e0f0 +
+            draw_text(driver_name((int)cars[f.driver].driver), 0x2e, f.y, 0);
+            draw_text(&team_names +
                 (unsigned int)teams[cars[f.driver].team].name * 0x14, 0x9f,
                 f.y, 0);
             if (cars[f.driver].qualifying_minutes == 9999) {
-                LoadStringA(DAT_006f7348, 0x2672, &DAT_006dace0, 0xff);
-                f.cache = (int)&DAT_006dace0;
+                LoadStringA(app_instance, 0x2672, &text_buffer, 0xff);
+                f.cache = (int)&text_buffer;
                 strcpy(f.text, f.cache);
-                FUN_004039a0(&DAT_00718948, 0x21, f.y, 0);
+                draw_text(&DAT_00718948, 0x21, f.y, 0);
             }
             else {
-                FUN_004037b0(cars[f.driver].grid_slot + 1, 0x21, f.y, 0);
+                draw_number(cars[f.driver].grid_slot + 1, 0x21, f.y, 0);
                 sprintf(f.text, s___2d___2d___3d_0071894c,
                     (int)cars[f.driver].qualifying_minutes,
                     (int)cars[f.driver].qualifying_seconds,
                     (int)cars[f.driver].qualifying_fraction);
             }
-            FUN_004039a0(f.text, 0xd8, f.y, 0);
+            draw_text(f.text, 0xd8, f.y, 0);
         }
     }
     FUN_004f5fd0();

@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00481270.
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern char DAT_00647490[];
 extern char DAT_00651110[];
 extern short DAT_00662c78;
 extern short DAT_0066d3b4;
 extern short DAT_0066d40a;
-extern unsigned char DAT_0066dc37;
+extern unsigned char session_type;
 extern unsigned short DAT_0066e508;
 extern char DAT_00678a00[];
 extern char DAT_00678a02[];
@@ -101,7 +101,7 @@ void FUN_00481270(int param_1)
             FUN_00411d80("dumrace.pcx", 0x104);
         }
     }
-    if (DAT_0057b2ee != 0 && DAT_0057b2e6 == 0 && ((DAT_0066dc37 != 5 && DAT_0066d40a != 0) || DAT_0066dc37 == 5)) {
+    if (network_mode != 0 && network_player == 0 && ((session_type != 5 && DAT_0066d40a != 0) || session_type == 5)) {
         FUN_00531890(1, 0xfe, 0);
     }
     if (param_1 == 0) {
@@ -114,8 +114,8 @@ void FUN_00481270(int param_1)
         if ((DAT_0066e508 & 8) != 0) {
             FUN_00409430(0, 0x52, 0x1a9, 0x20, 0x20, (int)DAT_006daf00);
         }
-        if (DAT_0057b2ee != 0) {
-            if (DAT_0057b2e6 == 0) {
+        if (network_mode != 0) {
+            if (network_player == 0) {
                 FUN_00494590(0, 0);
             }
             else {

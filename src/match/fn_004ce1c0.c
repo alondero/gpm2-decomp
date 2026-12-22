@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-int FUN_004417d0(unsigned int param_1, unsigned int param_2);
+int find_driver(unsigned int param_1, unsigned int param_2);
 
 unsigned int FUN_004ce1c0(int param_1)
 {
@@ -22,9 +22,9 @@ unsigned int FUN_004ce1c0(int param_1)
     if (mm >= 0xe) {
         return 0;
     }
-    pp = FUN_004417d0(mm, 0);
-    jj = FUN_004417d0(mm, 1);
-    ww = FUN_004417d0(mm, 2);
+    pp = find_driver(mm, 0);
+    jj = find_driver(mm, 1);
+    ww = find_driver(mm, 2);
     if ((((drivers[param_1].seat == 0) &&
         ((char)drivers[jj - 1].field_6b == 0)) && (ww != 0)) &&
         ((char)drivers[ww - 1].field_6b == 0)) {

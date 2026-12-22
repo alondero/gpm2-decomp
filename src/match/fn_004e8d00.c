@@ -4,10 +4,10 @@
 #include "control.h"
 
 extern short DAT_00645d02;
-extern char DAT_006e8ef0;
-extern int DAT_00715090;
+extern char ui_mode;
+extern int panel_control;
 extern unsigned int DAT_007153fc;
-extern int DAT_00717610;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_00450ad0(void);
 int FUN_00480000(int param_1);
@@ -20,7 +20,7 @@ void FUN_004e8d00(void)
 {
     int local_8;
 
-    switch (DAT_00717610) {
+    switch (active_control) {
     case 0:
         if (DAT_007153fc != 0) {
             FUN_00409dc0(0);
@@ -41,11 +41,11 @@ void FUN_004e8d00(void)
         }
         break;
     case 2:
-        if (DAT_006e8ef0 == '\n') {
-            local_8 = panel_controls[DAT_00715090].value;
+        if (ui_mode == '\n') {
+            local_8 = panel_controls[panel_control].value;
         }
         else {
-            local_8 = page_controls[DAT_00717610].value;
+            local_8 = page_controls[active_control].value;
         }
         if (100 < local_8) {
             FUN_00450ad0();

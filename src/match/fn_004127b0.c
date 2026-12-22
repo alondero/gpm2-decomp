@@ -5,9 +5,9 @@
 #include <windows.h>
 
 extern unsigned int DAT_006dacd0;
-extern unsigned int DAT_006dd4f4;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_00713cf4;
+extern unsigned int framebuffer;
+extern unsigned int main_window;
+extern unsigned int palette;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044dae0(int param_1, int param_2);
@@ -20,20 +20,20 @@ void FUN_004127b0(int param_1)
     HDC mm;
     unsigned int pp;
 
-    pp = DAT_006dd4f4;
+    pp = framebuffer;
     for (gg = 0; gg < 0x100; gg = gg + 1) {
         ww[gg * 4 + 2] = 0;
         ww[gg * 4 + 1] = 0;
         ww[gg * 4] = 0;
         ww[gg * 4 + 3] = 0;
     }
-    mm = GetDC(DAT_006e932c);
+    mm = GetDC(main_window);
     for (gg = 0; gg < 0x3c; gg = gg + 1) {
-        if (DAT_00713cf4 != (HGDIOBJ)0x0) {
-            DeleteObject(DAT_00713cf4);
+        if (palette != (HGDIOBJ)0x0) {
+            DeleteObject(palette);
         }
-        DAT_00713cf4 = (HGDIOBJ)FUN_0044dae0(ww, 0x100);
-        FUN_00408740(DAT_006dacd0, DAT_00713cf4, 0);
+        palette = (HGDIOBJ)FUN_0044dae0(ww, 0x100);
+        FUN_00408740(DAT_006dacd0, palette, 0);
         for (jj = 0; jj < 0x100; jj = jj + 1) {
             ww[jj * 4 + 2] = ww[jj * 4 + 2] + 5;
             if (*(unsigned char *)(param_1 + 2 + jj * 4) < ww[jj * 4 + 2]) {
@@ -50,6 +50,6 @@ void FUN_004127b0(int param_1)
             ww[jj * 4 + 3] = 0;
         }
     }
-    ReleaseDC(DAT_006e932c, mm);
+    ReleaseDC(main_window, mm);
     FUN_0044d670(0, 0, 0x280, 0x1cc);
 }

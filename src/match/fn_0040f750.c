@@ -3,9 +3,9 @@
 
 extern char DAT_006f7390[];
 extern unsigned char DAT_0071540c;
-extern int FUN_004091c0();
-extern int FUN_0044d6a0();
-extern int FUN_0049d850();
+extern int draw_picture();
+extern int show_area();
+extern int restore_area();
 
 void FUN_0040f750(void)
 {
@@ -17,7 +17,7 @@ void FUN_0040f750(void)
 
     return;
     _f.local_4 = 0x1e;
-    FUN_0049d850(_f.local_4, 0x172, 0x14, 0x14);
-    FUN_004091c0(DAT_0071540c == 0 ? 0 : 1, _f.local_4, 0x172, 0x14, 0x14, (int)DAT_006f7390);
-    FUN_0044d6a0(_f.local_4, 0x172, 0x14, 0x14);
+    restore_area(_f.local_4, 0x172, 0x14, 0x14);
+    draw_picture(DAT_0071540c == 0 ? 0 : 1, _f.local_4, 0x172, 0x14, 0x14, (int)DAT_006f7390);
+    show_area(_f.local_4, 0x172, 0x14, 0x14);
 }

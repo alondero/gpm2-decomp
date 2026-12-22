@@ -1,21 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049d850.
 
-extern unsigned int DAT_006b75f0;
-extern unsigned int DAT_006dd4f4;
+extern unsigned int saved_screen;
+extern unsigned int framebuffer;
 
-extern int DAT_006b75f0;
-extern int DAT_006dd4f4;
+extern int saved_screen;
+extern int framebuffer;
 
-void FUN_0049d850(int p1, int row, int width, int height)
+void restore_area(int p1, int row, int width, int height)
 {
     int dd;
     int nn;
     int rr;
     int ii;
 
-    dd = DAT_006b75f0;
-    nn = DAT_006dd4f4;
+    dd = saved_screen;
+    nn = framebuffer;
     ii = 0;
     rr = row * 0x280 + p1;
     for (; height >= 0; height--) {

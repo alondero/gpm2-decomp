@@ -4,7 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern short DAT_006dc7e0;
+extern short player_team;
 
 unsigned int FUN_00414580(int param_1)
 {
@@ -31,7 +31,7 @@ unsigned int FUN_00414580(int param_1)
                 (unsigned int)teams[(unsigned int)drivers[param_1].team].livery;
         }
         else {
-            local_3c[0xd] = (unsigned int)teams[DAT_006dc7e0].livery;
+            local_3c[0xd] = (unsigned int)teams[player_team].livery;
         }
         local_3c[0xd] = local_3c[local_3c[0xd]];
     }

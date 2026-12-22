@@ -5,8 +5,8 @@
 #include "chassis.h"
 #include "team.h"
 
-extern char DAT_00645fca;
-extern unsigned char DAT_0066dc37;
+extern char weather_now;
+extern unsigned char session_type;
 extern int FUN_00487130();
 extern int FUN_005126f0();
 extern int FUN_00527180();
@@ -24,17 +24,17 @@ int FUN_0049d3a0(int param_1, int param_2)
     switch (param_1) {
     case 6:
         _f.local_8 = 1;
-        if (DAT_00645fca == 0) {
+        if (weather_now == 0) {
             _f.local_8 = 0x14;
         }
         else {
-            if (DAT_00645fca == 1) {
+            if (weather_now == 1) {
                 _f.local_8 = 3;
             }
         }
         if (param_2 != -1) {
             if (teams[cars[param_2].team].control != 1) {
-                if (DAT_00645fca <= 1 && cars[param_2].lap >= 5) {
+                if (weather_now <= 1 && cars[param_2].lap >= 5) {
                     cars[param_2].field_078 = 1;
                 }
             }
@@ -49,7 +49,7 @@ int FUN_0049d3a0(int param_1, int param_2)
         _f.local_8 = 5;
         break;
     case 9:
-        if (DAT_0066dc37 == 2) {
+        if (session_type == 2) {
             _f.local_8 = 6;
         }
         else {

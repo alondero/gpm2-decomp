@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-int FUN_004087b0(int);
+int driver_name(int);
 int sprintf(char *, char *, ...);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
@@ -16,7 +16,7 @@ void FUN_004d54c0(int dialog, int index)
     } f;
 
     f.control = GetDlgItem(dialog, 0x3e8);
-    SendMessageA(f.control, 0xc, 0, FUN_004087b0(index));
+    SendMessageA(f.control, 0xc, 0, driver_name(index));
 
     sprintf(f.text, "%d", drivers[index].age);
     f.control = GetDlgItem(dialog, 0x3e9);

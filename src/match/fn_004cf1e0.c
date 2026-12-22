@@ -5,13 +5,13 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned int DAT_0057b2ee;
+extern unsigned int network_mode;
 extern unsigned int DAT_0069c998;
 extern unsigned int DAT_0069c99c;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006e8a00;
-extern unsigned int DAT_006e932c;
-extern unsigned int DAT_006f7348;
+extern unsigned char text_buffer;
+extern unsigned char title_buffer;
+extern unsigned int main_window;
+extern unsigned int app_instance;
 int FUN_0042cc20(void);
 int FUN_0043b8a0(void);
 int FUN_00444910(void);
@@ -30,7 +30,7 @@ void FUN_004cf1e0(void)
         int index;
     } local;
 
-    if (DAT_0057b2ee != 0) {
+    if (network_mode != 0) {
         for (local.index = 0; local.index < 4; local.index = local.index + 1) {
             teams[local.index].control = 0;
         }
@@ -39,11 +39,11 @@ void FUN_004cf1e0(void)
     }
     teams[DAT_0069c998].control = 0;
     if (DAT_0069c99c == 0x16) {
-        LoadStringA(DAT_006f7348, 0x1b59, &DAT_006e8a00, 0xff);
-        local.first_string = (char *)&DAT_006e8a00;
-        LoadStringA(DAT_006f7348, 7000, &DAT_006dace0, 0xff);
-        local.second_string = (char *)&DAT_006dace0;
-        if (FUN_0044d760(DAT_006e932c, local.second_string, local.first_string, 4) == 6) {
+        LoadStringA(app_instance, 0x1b59, &title_buffer, 0xff);
+        local.first_string = (char *)&title_buffer;
+        LoadStringA(app_instance, 7000, &text_buffer, 0xff);
+        local.second_string = (char *)&text_buffer;
+        if (FUN_0044d760(main_window, local.second_string, local.first_string, 4) == 6) {
             teams[DAT_0069c998].field_774 = 0;
             teams[DAT_0069c998].control = 1;
         }

@@ -4,45 +4,13 @@
 #include "staff.h"
 #include "team.h"
 
+extern int unused_0;
 extern int DAT_0069c998;
-extern char DAT_0069d241[];
-extern char DAT_0069d244[];
-extern char DAT_0069d24c[];
-extern char DAT_0069d24e[];
-extern char DAT_0069d250[];
-extern char DAT_0069d252[];
-extern char DAT_0069d256[];
-extern char DAT_0069d25a[];
-extern char DAT_0069eb30[];
-extern char DAT_006ac4e1[];
-extern char DAT_006ac4e4[];
-extern char DAT_006ac4ec[];
-extern char DAT_006ac4ee[];
-extern char DAT_006ac4f0[];
-extern char DAT_006ac4f2[];
-extern char DAT_006ac4f4[];
-extern char DAT_006ac4f8[];
-extern char DAT_006ad151[];
-extern char DAT_006ad154[];
-extern char DAT_006ad15c[];
-extern char DAT_006ad15e[];
-extern char DAT_006ad160[];
-extern char DAT_006ad162[];
-extern char DAT_006ad164[];
-extern char DAT_006ad168[];
-extern char DAT_006b3d31[];
-extern char DAT_006b3d34[];
-extern char DAT_006b3d3c[];
-extern char DAT_006b3d3e[];
-extern char DAT_006b3d40[];
-extern char DAT_006b3d42[];
-extern char DAT_006b3d44[];
-extern char DAT_006b3d48[];
 extern int DAT_006b74a8;
 extern int DAT_006b74b0;
 extern int DAT_006b74b8;
 extern int DAT_006b74d0;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern char DAT_006e9328;
 extern int FUN_0041de80();
 extern int FUN_0041e2a0();
@@ -238,7 +206,7 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
             return 5;
         }
     }
-    if (teams[DAT_006dc7e0].field_772 > 5) {
+    if (teams[player_team].field_772 > 5) {
         return 0xc;
     }
     if (_f.local_c >= 0x41) {

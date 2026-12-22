@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00506790.
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ea;
+extern int network_player;
+extern int network_players;
 
 #pragma pack(push, 1)
 struct player_record {
@@ -17,11 +17,11 @@ int FUN_00506790(struct player_record *param_1)
     int pp;
 
     pp = 0;
-    if (DAT_0057b2ea >= 4) {
+    if (network_players >= 4) {
         return -1;
     }
-    DAT_0057b2e6 = DAT_0057b2ea;
-    DAT_0057b2e6 = *(short *)((char *)param_1 + 2);
-    DAT_00589f00[DAT_0057b2e6] = *param_1;
-    return DAT_0057b2e6;
+    network_player = network_players;
+    network_player = *(short *)((char *)param_1 + 2);
+    DAT_00589f00[network_player] = *param_1;
+    return network_player;
 }

@@ -3,7 +3,7 @@
 
 extern int DAT_0069c994;
 extern unsigned char DAT_0069f2a4;
-extern int DAT_00717610;
+extern int active_control;
 int FUN_00409dc0(char param_1);
 int FUN_0044ead0(unsigned int param_1);
 int FUN_0044fe20(int param_1, int param_2);
@@ -13,7 +13,7 @@ int FUN_004d71a0(void);
 
 void FUN_004e0580(void)
 {
-    switch(DAT_00717610) {
+    switch(active_control) {
     case 0:
         FUN_00409dc0(0);
         break;

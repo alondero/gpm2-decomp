@@ -4,9 +4,9 @@
 #include "chassis.h"
 #include "team.h"
 
-extern unsigned char DAT_006adb1e;
-extern short DAT_00716120;
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+extern unsigned char season_number;
+extern short current_year;
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 
 void FUN_004d1de0(unsigned int param_1, int param_2)
 {
@@ -19,9 +19,9 @@ void FUN_004d1de0(unsigned int param_1, int param_2)
     frame.out = frame.packet;
     *frame.out = param_2;
     frame.out = frame.out + 1;
-    *frame.out = (int)DAT_00716120;
+    *frame.out = (int)current_year;
     frame.out = frame.out + 1;
-    *frame.out = (unsigned int)DAT_006adb1e;
+    *frame.out = (unsigned int)season_number;
     frame.out = frame.out + 1;
     *frame.out = (unsigned int)teams[param_2].engine;
     frame.out = frame.out + 1;
@@ -41,5 +41,5 @@ void FUN_004d1de0(unsigned int param_1, int param_2)
         *frame.out = (int)*(short *)&((unsigned char (*)[0x90])(&chassis[param_2][0].season_built))[frame.loop[0]][0];
         frame.out = frame.out + 1;
     }
-    FUN_00506c40(0x56, 0, param_1, 0, frame.packet, 0x54);
+    send_packet(0x56, 0, param_1, 0, frame.packet, 0x54);
 }

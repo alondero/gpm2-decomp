@@ -10,17 +10,17 @@
 
 extern int DAT_0069c994;
 extern int DAT_0069c998;
-extern char DAT_0069e0f0;
+extern char team_names;
 extern int DAT_006b742c;
 extern int DAT_006ba6e4;
-extern unsigned char DAT_006dace0;
-extern short DAT_006dc7e0;
-extern char DAT_006dd4f8;
-extern int DAT_006f7348;
+extern unsigned char text_buffer;
+extern short player_team;
+extern char text_colour;
+extern int app_instance;
 extern char DAT_00715f34;
 extern char DAT_00715f38;
-int FUN_004039a0();
-unsigned char * FUN_004087b0(int param_1);
+int draw_text();
+unsigned char * driver_name(int param_1);
 int FUN_00417310(int param_1, int param_2);
 unsigned int FUN_0042b1d0(unsigned int param_1, unsigned int param_2);
 int FUN_0044d670(int a1, int a2, int a3, int a4);
@@ -47,43 +47,43 @@ void FUN_00426fe0(int param_1, unsigned int param_2, unsigned int param_3)
     if ((param_1 == -1) || ((param_1 == 0x47) || (param_1 == 0x48))) {
     }
     else {
-        DAT_006dd4f8 = 100;
-        f.iVar1 = FUN_004039a0(&DAT_0069e0f0 + (unsigned int)teams[DAT_006dc7e0].name * 0x14,
+        text_colour = 100;
+        f.iVar1 = draw_text(&team_names + (unsigned int)teams[player_team].name * 0x14,
             0x1e, DAT_006b742c + 0xf, 0);
         if (drivers[DAT_0069c994].field_30 != 0) {
-            LoadStringA(DAT_006f7348, 0x2769, &DAT_006dace0, 0xff);
-            f.slot1 = &DAT_006dace0;
+            LoadStringA(app_instance, 0x2769, &text_buffer, 0xff);
+            f.slot1 = &text_buffer;
             sprintf(f.local_cc, f.slot1, FUN_004a63f0(&DAT_00715f34, param_2), param_3);
         }
         else {
-            LoadStringA(DAT_006f7348, 0x19aa, &DAT_006dace0, 0xff);
-            f.slot0 = &DAT_006dace0;
+            LoadStringA(app_instance, 0x19aa, &text_buffer, 0xff);
+            f.slot0 = &text_buffer;
             sprintf(f.local_cc, f.slot0, FUN_004a63f0(&DAT_00715f38, param_2), param_3);
         }
         DAT_006b742c = DAT_006b742c + 0xf;
-        FUN_004039a0(f.local_cc, f.iVar1 + 10, DAT_006b742c, 0);
-        DAT_006dd4f8 = 0xb;
-        f.uVar3 = FUN_004087b0(DAT_0069c994);
-        f.iVar1 = FUN_004039a0(FUN_00520450(f.uVar3), 0x1e, DAT_006b742c + 0xf, 0);
+        draw_text(f.local_cc, f.iVar1 + 10, DAT_006b742c, 0);
+        text_colour = 0xb;
+        f.uVar3 = driver_name(DAT_0069c994);
+        f.iVar1 = draw_text(FUN_00520450(f.uVar3), 0x1e, DAT_006b742c + 0xf, 0);
         if (param_1 == 0x4b) {
-            f.uVar2 = FUN_0042b1d0((int)DAT_006dc7e0, DAT_0069c998);
-            LoadStringA(DAT_006f7348, 0x3af5, &DAT_006dace0, 0xff);
-            f.slot2 = &DAT_006dace0;
+            f.uVar2 = FUN_0042b1d0((int)player_team, DAT_0069c998);
+            LoadStringA(app_instance, 0x3af5, &text_buffer, 0xff);
+            f.slot2 = &text_buffer;
             sprintf(f.local_cc, f.slot2, f.uVar2);
             DAT_006b742c = DAT_006b742c + 0xf;
-            FUN_004039a0(f.local_cc, f.iVar1 + 10, DAT_006b742c, 0);
+            draw_text(f.local_cc, f.iVar1 + 10, DAT_006b742c, 0);
         }
         else {
             DAT_006b742c = DAT_006b742c + 0xf;
-            LoadStringA(DAT_006f7348, param_1 + 700, &DAT_006dace0, 0xff);
-            f.slot3 = &DAT_006dace0;
-            FUN_004039a0(f.slot3, f.iVar1 + 10, DAT_006b742c, 0);
+            LoadStringA(app_instance, param_1 + 700, &text_buffer, 0xff);
+            f.slot3 = &text_buffer;
+            draw_text(f.slot3, f.iVar1 + 10, DAT_006b742c, 0);
         }
-        if (FUN_00417310((int)DAT_006dc7e0, DAT_0069c994) == 0) {
+        if (FUN_00417310((int)player_team, DAT_0069c994) == 0) {
             DAT_006b742c = DAT_006b742c + 0xf;
-            LoadStringA(DAT_006f7348, 0x19ab, &DAT_006dace0, 0xff);
-            f.slot4 = &DAT_006dace0;
-            FUN_004039a0(f.slot4, f.iVar1 + 10, DAT_006b742c, 0);
+            LoadStringA(app_instance, 0x19ab, &text_buffer, 0xff);
+            f.slot4 = &text_buffer;
+            draw_text(f.slot4, f.iVar1 + 10, DAT_006b742c, 0);
             FUN_00450160(DAT_006ba6e4 - 1, 0);
             FUN_00451620(DAT_006ba6e4 - 1, 1);
         }

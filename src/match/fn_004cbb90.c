@@ -3,8 +3,8 @@
 
 #include "team.h"
 
-extern unsigned int DAT_0057b2ee;
-unsigned int FUN_00506c40(int param_1, int param_2, int param_3, unsigned int param_4);
+extern unsigned int network_mode;
+unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 
 void FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char param_3, int param_4, ...)
 {
@@ -33,8 +33,8 @@ void FUN_004cbb90(unsigned char param_1, unsigned char param_2, unsigned char pa
             frame.counter++;
         } while (frame.value != -1 && (unsigned int)frame.counter < 10);
         frame.cursor = 0;
-        if (DAT_0057b2ee != 0) {
-            FUN_00506c40(0x53, 0, param_2, 0, &frame.first, 0x2c);
+        if (network_mode != 0) {
+            send_packet(0x53, 0, param_2, 0, &frame.first, 0x2c);
         }
     }
 }

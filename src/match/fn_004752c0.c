@@ -5,7 +5,7 @@
 
 int memset();
 
-void FUN_004752c0(int param_1, int param_2, int param_3)
+void add_to_ledger(int param_1, int param_2, int param_3)
 {
     if (param_2 <= 2) {
         if (param_2 == 1) {

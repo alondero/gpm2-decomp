@@ -3,17 +3,17 @@
 
 extern unsigned int DAT_006be6f0;
 extern unsigned int DAT_006be6f4;
-extern unsigned int DAT_006be744;
+extern unsigned int panel_y;
 extern unsigned int DAT_006dc704;
-extern unsigned int DAT_006e8eec;
-extern unsigned char DAT_006e8ef0;
-extern unsigned int DAT_006e9330;
-extern unsigned int DAT_006f734c;
+extern unsigned int panel_x;
+extern unsigned char ui_mode;
+extern unsigned int panel_height;
+extern unsigned int panel_width;
 extern unsigned int DAT_006f7374;
 extern unsigned char DAT_00713d00;
-extern unsigned int DAT_00715088;
-extern unsigned int DAT_0071508c;
-extern unsigned int DAT_00715090;
+extern unsigned int panel_control_count;
+extern unsigned int panel_flags;
+extern unsigned int panel_control;
 extern unsigned int DAT_00715094;
 extern unsigned char DAT_007153fc;
 extern unsigned int DAT_0071b33c;
@@ -32,39 +32,39 @@ void FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, int
     }
     FUN_00451550();
     _DAT_006e8b00 = (unsigned int)(unsigned char)DAT_007153fc;
-    DAT_00715088 = 0;
-    DAT_0071508c = 0;
+    panel_control_count = 0;
+    panel_flags = 0;
     DAT_00715094 = 0;
-    DAT_00715090 = 9999;
+    panel_control = 9999;
     DAT_006be6f0 = param_5;
     DAT_006be6f4 = param_6;
     strcpy(&DAT_00713d00, param_1);
     FUN_00411bf0(&DAT_00713d00);
-    DAT_006f734c = param_2 & 0xffe0;
-    DAT_006e9330 = param_3 & 0xffe0;
+    panel_width = param_2 & 0xffe0;
+    panel_height = param_3 & 0xffe0;
     if ((param_4 & 2) != 0) {
-        DAT_006e8eec = 0x28;
+        panel_x = 0x28;
     }
     else {
         if ((param_4 & 4) != 0) {
-            DAT_006e8eec = 600 - DAT_006f734c;
+            panel_x = 600 - panel_width;
         }
         else {
-            DAT_006e8eec = 0x280 - DAT_006f734c >> 1;
+            panel_x = 0x280 - panel_width >> 1;
         }
     }
-    DAT_006be744 = 0x32;
+    panel_y = 0x32;
     if ((param_4 & 1) != 0) {
-        DAT_006e8eec = 0x10;
-        DAT_006be744 = 0x20;
-        DAT_006f734c = 0x260;
-        DAT_006e9330 = 0x1a0;
+        panel_x = 0x10;
+        panel_y = 0x20;
+        panel_width = 0x260;
+        panel_height = 0x1a0;
     }
     DAT_006f7374 = DAT_006dc704;
     FUN_00407980();
-    DAT_006e8ef0 = 10;
+    ui_mode = 10;
     if ((param_4 & 8) != 0) {
-        DAT_0071508c = DAT_0071508c | 8;
+        panel_flags = panel_flags | 8;
     }
     else {
         FUN_00408280(1);

@@ -10,11 +10,11 @@
 
 extern unsigned char DAT_005c80fa;
 extern unsigned char DAT_005c8100;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern unsigned char DAT_00715008;
 extern unsigned char DAT_00716122;
-unsigned int FUN_00403340(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int FUN_00406de0(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
+unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
+int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_004e1190(char *param_1);
 int strcat();
 int strcpy();
@@ -36,7 +36,7 @@ FUN_004e0fa0(LPCSTR param_1, unsigned int param_2, unsigned int param_3, unsigne
         DAT_005c8100 = 0;
         break;
     default:
-        FUN_00403340(param_1, &DAT_005c8100, 5000);
+        load_file(param_1, &DAT_005c8100, 5000);
         pp = _lopen(param_1, 0);
         if (pp == -1) {
             strcpy(gg, &DAT_00715008);
@@ -69,8 +69,8 @@ FUN_004e0fa0(LPCSTR param_1, unsigned int param_2, unsigned int param_3, unsigne
     case 0x28:
         break;
     default:
-        *(unsigned int *)(&DAT_00716122 + DAT_006dc7e0 * 4) |= 1 << (DAT_005c80fa - 0x14);
+        *(unsigned int *)(&DAT_00716122 + player_team * 4) |= 1 << (DAT_005c80fa - 0x14);
     }
     FUN_004e1190(&DAT_005c8100);
-    return FUN_00406de0(&DAT_005c8100, param_2, param_3, param_4, param_5);
+    return draw_panel_text(&DAT_005c8100, param_2, param_3, param_4, param_5);
 }

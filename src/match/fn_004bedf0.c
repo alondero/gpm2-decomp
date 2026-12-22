@@ -5,17 +5,9 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eb50;
+extern int unused_0;
 extern unsigned char DAT_0069f16c;
-extern unsigned char DAT_0069f2a3;
-extern unsigned char DAT_006adb1e;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb2a;
-extern unsigned char DAT_006b47fa;
-extern unsigned char DAT_006b488a;
-extern unsigned char DAT_006b491a;
+extern unsigned char season_number;
 extern unsigned char DAT_00715f80;
 int FUN_00430bb0(int param_1, int param_2);
 unsigned int FUN_00464a80(int param_1, int param_2, int param_3);
@@ -62,9 +54,9 @@ void FUN_004bedf0(void)
         f.car = *f.cursor;
         f.cursor = f.cursor + 1;
         FUN_004c9230(f.car, f.outer);
-        chassis[(unsigned int)f.car][0].season_built = (unsigned short)DAT_006adb1e;
-        chassis[(unsigned int)f.car][1].season_built = (unsigned short)DAT_006adb1e;
-        chassis[(unsigned int)f.car][2].season_built = (unsigned short)DAT_006adb1e;
+        chassis[(unsigned int)f.car][0].season_built = (unsigned short)season_number;
+        chassis[(unsigned int)f.car][1].season_built = (unsigned short)season_number;
+        chassis[(unsigned int)f.car][2].season_built = (unsigned short)season_number;
         FUN_00430bb0(f.car, 0);
         FUN_00430bb0(f.car, 1);
         FUN_00430bb0(f.car, 2);

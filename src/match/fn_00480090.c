@@ -4,26 +4,26 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_0057b2e6;
-extern int DAT_0057b2ee;
+extern int network_player;
+extern int network_mode;
 extern short DAT_00638cf0;
-extern short DAT_00645d00;
-extern char DAT_00645fca;
+extern short focus_car;
+extern char weather_now;
 extern char DAT_00661100;
 extern char DAT_0066d260;
 extern short DAT_0066d26a;
 extern char DAT_0066d3b6;
 extern short DAT_0066d3bc;
 extern char DAT_0066d3d0;
-extern char DAT_0066dc37;
+extern char session_type;
 extern unsigned short DAT_0066e508;
 extern short DAT_0067d82e;
 extern short DAT_0067d830;
 extern short DAT_0067db2c;
 extern int DAT_0069c994;
-extern short DAT_0069eb24;
+extern short race_index;
 extern unsigned char DAT_006ac4d2;
-extern short DAT_006dc7e0;
+extern short player_team;
 extern short _DAT_0066de62;
 int FUN_0045c0a0(int param_1);
 int FUN_00486220(void);
@@ -55,7 +55,7 @@ void FUN_00480090(void)
     FUN_0045c0a0(1);
     if (((frame.mode == 2) || (frame.mode == 8)) || (frame.mode == 4)) {
         FUN_0050bd90();
-        FUN_0050be40((int)DAT_006dc7e0);
+        FUN_0050be40((int)player_team);
         FUN_0052bc30();
         FUN_0051dff0(0, 0, 0, 0);
         DAT_0066d3bc = 0;
@@ -63,11 +63,11 @@ void FUN_00480090(void)
         DAT_0066d3d0 = 0x14;
         DAT_0066d260 = 0;
         DAT_0067d82e = 0;
-        if (((DAT_0057b2ee != 0) && (DAT_0057b2e6 != 0)) && ((DAT_0066e508 & 8) == 0)) {
+        if (((network_mode != 0) && (network_player != 0)) && ((DAT_0066e508 & 8) == 0)) {
         }
         else {
             if ((((rand() * 3) / 0x7fff == 0) && (DAT_006ac4d2 == 1)) &&
-                ((DAT_0069eb24 < 3 || (10 < DAT_0069eb24)))) {
+                ((race_index < 3 || (10 < race_index)))) {
                 if ((rand() * 3) / 0x7fff == 0) {
                     DAT_0066d3b6 = 2;
                 }
@@ -88,15 +88,15 @@ void FUN_00480090(void)
                     }
                 }
             }
-            DAT_00645fca = DAT_0066d3b6;
+            weather_now = DAT_0066d3b6;
         }
-        if (((DAT_0057b2ee != 0) && (DAT_0057b2e6 == 0)) && ((DAT_0066e508 & 8) == 0)) {
-            FUN_005329d0(1, 0, 0x66, (int)DAT_0066d3b6, (int)DAT_00645fca);
+        if (((network_mode != 0) && (network_player == 0)) && ((DAT_0066e508 & 8) == 0)) {
+            FUN_005329d0(1, 0, 0x66, (int)DAT_0066d3b6, (int)weather_now);
             FUN_00507f90(0x5dc);
         }
         FUN_00488930(0);
         if ((frame.mode == 4) || (frame.mode == 8)) {
-            DAT_0066dc37 = 1;
+            session_type = 1;
             for (frame.loop = 0; frame.loop < 0x27; frame.loop = frame.loop + 1) {
                 if ((teams[cars[frame.loop].team].control == 1)
                     || ('d' < cars[frame.loop].fuel_laps)) {
@@ -117,7 +117,7 @@ void FUN_00480090(void)
     }
     DAT_0067db2c = 0;
     DAT_0067db2c = FUN_0050bbd0((int)DAT_00638cf0, 0);
-    DAT_00645d00 = FUN_004a1f20((int)DAT_0067db2c, (int)DAT_00638cf0);
+    focus_car = FUN_004a1f20((int)DAT_0067db2c, (int)DAT_00638cf0);
     DAT_00661100 = 9;
     if (frame.mode == 8) {
     }

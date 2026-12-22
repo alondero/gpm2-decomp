@@ -7,14 +7,14 @@
 #include "team.h"
 
 extern unsigned short DAT_0066e508;
-extern unsigned char DAT_0069e0f0;
-extern unsigned char DAT_006dace0;
-extern unsigned char DAT_006dd4f8;
-extern unsigned int DAT_006f7348;
-int FUN_004037b0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004039a0();
-int FUN_00407d40(int param_1, unsigned int param_2);
-unsigned char * FUN_004087b0(int param_1);
+extern unsigned char team_names;
+extern unsigned char text_buffer;
+extern unsigned char text_colour;
+extern unsigned int app_instance;
+int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int draw_text();
+int text_width(int param_1, unsigned int param_2);
+unsigned char * driver_name(int param_1);
 int FUN_004a0a20(int param_1);
 
 void FUN_0049fa30(void)
@@ -40,7 +40,7 @@ void FUN_0049fa30(void)
     else {
         f.row_count = 6;
     }
-    DAT_006dd4f8 = 10;
+    text_colour = 10;
     goto row_loop_test;
 row_loop_increment:
     f.row = f.row + 1;
@@ -49,30 +49,30 @@ row_loop_test:
         {
             f.y = f.y + 0xf;
             f.car = FUN_004a0a20(f.row);
-            FUN_004039a0(FUN_004087b0((int)cars[f.car].driver), 0x2e, f.y, 0);
-            LoadStringA(DAT_006f7348, 0x1c02, &DAT_006dace0, 0xff);
-            f.first_measure = (int)&DAT_006dace0;
-            LoadStringA(DAT_006f7348, 0x1c02, &DAT_006dace0, 0xff);
-            f.first_output = (int)&DAT_006dace0;
-            FUN_004039a0(f.first_output, 0x11c - FUN_00407d40(f.first_measure, 0), f.y, 0);
-            FUN_004039a0(&DAT_0069e0f0 +
+            draw_text(driver_name((int)cars[f.car].driver), 0x2e, f.y, 0);
+            LoadStringA(app_instance, 0x1c02, &text_buffer, 0xff);
+            f.first_measure = (int)&text_buffer;
+            LoadStringA(app_instance, 0x1c02, &text_buffer, 0xff);
+            f.first_output = (int)&text_buffer;
+            draw_text(f.first_output, 0x11c - text_width(f.first_measure, 0), f.y, 0);
+            draw_text(&team_names +
                 (unsigned int)teams[cars[f.car].team].name * 0x14, 0x9f,
                 f.y, 0);
             if (f.row != 0) {
-                LoadStringA(DAT_006f7348, 0x1c03, &DAT_006dace0, 0xff);
-                f.second_measure = (int)&DAT_006dace0;
-                LoadStringA(DAT_006f7348, 0x1c03, &DAT_006dace0, 0xff);
-                f.second_output = (int)&DAT_006dace0;
-                FUN_004039a0(f.second_output, 0x10e - FUN_00407d40(f.second_measure, 0), f.y, 0);
+                LoadStringA(app_instance, 0x1c03, &text_buffer, 0xff);
+                f.second_measure = (int)&text_buffer;
+                LoadStringA(app_instance, 0x1c03, &text_buffer, 0xff);
+                f.second_output = (int)&text_buffer;
+                draw_text(f.second_output, 0x10e - text_width(f.second_measure, 0), f.y, 0);
             }
-            FUN_004037b0(f.row + 1, 0x21, f.y, 0);
+            draw_number(f.row + 1, 0x21, f.y, 0);
         }
         goto row_loop_increment;
     }
 row_loop_done:
-    LoadStringA(DAT_006f7348, 0x1c04, &DAT_006dace0, 0xff);
-    f.final_measure = (int)&DAT_006dace0;
-    LoadStringA(DAT_006f7348, 0x1c04, &DAT_006dace0, 0xff);
-    f.final_output = (int)&DAT_006dace0;
-    FUN_004039a0(f.final_output, 0x10e - FUN_00407d40(f.final_measure, 0), 0x2f, 0);
+    LoadStringA(app_instance, 0x1c04, &text_buffer, 0xff);
+    f.final_measure = (int)&text_buffer;
+    LoadStringA(app_instance, 0x1c04, &text_buffer, 0xff);
+    f.final_output = (int)&text_buffer;
+    draw_text(f.final_output, 0x10e - text_width(f.final_measure, 0), 0x2f, 0);
 }
