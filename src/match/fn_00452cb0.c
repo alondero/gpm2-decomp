@@ -6,17 +6,13 @@
 #include "control.h"
 
 extern unsigned char text_buffer;
-extern unsigned int DAT_006e5728;
-extern unsigned int DAT_006e5768;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
-extern unsigned int _DAT_006e5730;
-extern unsigned int _DAT_006e5770;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00405f00(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int FUN_00406630(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_00406770(unsigned char param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
+int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
+int show_panel(unsigned char param_1);
 int FUN_00452e80(void);
 int FUN_00453250(void);
 
@@ -49,20 +45,20 @@ void FUN_00452cb0(void)
     frame.keys[0xf] = 0x69;
     LoadStringA(app_instance, 0x221f, &text_buffer, 0xff);
     frame.firsttext = &text_buffer;
-    FUN_00405b30(frame.firsttext, 0x140, 0x180, 0, FUN_00452e80, FUN_00453250);
+    open_panel(frame.firsttext, 0x140, 0x180, 0, FUN_00452e80, FUN_00453250);
     LoadStringA(app_instance, 0x12f0, &text_buffer, 0xff);
     frame.secondtext = &text_buffer;
-    FUN_00405f00(0, frame.secondtext, 0x50, 0x1a9, 2, 0x6f, 1, 0, 0x4100);
+    add_panel_control(0, frame.secondtext, 0x50, 0x1a9, 2, 0x6f, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x1ef1, &text_buffer, 0xff);
     frame.thirdtext = &text_buffer;
-    FUN_00405f00(0, frame.thirdtext, 0x9a, 0x1a9, 4, 100, 7, 0, 0x5000);
-    DAT_006e5768 = DAT_006e5768 + 2;
-    _DAT_006e5770 = _DAT_006e5770 + 2;
-    DAT_006e5728 = DAT_006e5728 + 2;
-    _DAT_006e5730 = _DAT_006e5730 + 2;
+    add_panel_control(0, frame.thirdtext, 0x9a, 0x1a9, 4, 100, 7, 0, 0x5000);
+    panel_controls[1].top = panel_controls[1].top + 2;
+    panel_controls[1].bottom = panel_controls[1].bottom + 2;
+    panel_controls[0].top = panel_controls[0].top + 2;
+    panel_controls[0].bottom = panel_controls[0].bottom + 2;
     for (; frame.loop < 0x10; frame.loop = frame.loop + 1) {
-        FUN_00406630(frame.loop, 0x12, frame.loop * 0x12 + 0x32, panel_width - 0x24, 0x10);
+        add_panel_hotspot(frame.loop, 0x12, frame.loop * 0x12 + 0x32, panel_width - 0x24, 0x10);
         panel_controls[panel_control_count - 1].key = frame.keys[frame.loop];
     }
-    FUN_00406770(0);
+    show_panel(0);
 }

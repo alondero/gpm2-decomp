@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char mechanic_names;
 extern char team_names;
 extern char engineer_names;
@@ -55,7 +55,7 @@ extern char s_str_0071a02c[];
 extern char s_str_0071a034[];
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
+int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int FUN_004d38a0(int param_1, int param_2);
 
 void FUN_004d2dd0(unsigned int param_1)
@@ -120,7 +120,7 @@ void FUN_004d2dd0(unsigned int param_1)
         draw_text(s_Return_to_main_menu_0071a148, 0x1b8, 300, 0);
         break;
     case 10:
-        switch(DAT_0069c998) {
+        switch(page_choice_2) {
         case 0:
             draw_text(s_OPTION_13___TEAM_DATA_0071a15c, 0xfa, 0x23, 0);
             for (; local_8 < 0x10; local_8 = local_8 + 1) {
@@ -172,11 +172,11 @@ void FUN_004d2dd0(unsigned int param_1)
             break;
         }
         draw_text(s_Next____0071a234, 100, local_8 * 0xf + 0x3c, 0);
-        FUN_00427b70(0x140, 0x37, 0x104, 0x104, 10);
+        fill_area(0x140, 0x37, 0x104, 0x104, 10);
         break;
     case 0xb:
         draw_text(s_OPTION_13___RAW_EDY_IMPORT_0071a23c, 0xfa, 0x23, 0);
-        FUN_00427b70(0xe6, 0x3c, 0x168, 0xfa, 0xe);
+        fill_area(0xe6, 0x3c, 0x168, 0xfa, 0xe);
         draw_text(s_Filename_0071a258, 0x32, 0x8c, 0);
         draw_text(s_Width_0071a264, 0x32, 0xaa, 0);
         draw_text(s_Height_0071a26c, 0x32, 200, 0);

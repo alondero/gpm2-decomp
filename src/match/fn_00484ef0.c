@@ -4,9 +4,9 @@
 #include "car.h"
 
 extern int unused_0;
-extern short DAT_00638cf0;
+extern short race_team;
 extern short focus_car;
-extern short DAT_0066d26a;
+extern short car_count;
 extern unsigned char session_type;
 extern char text_colour;
 extern char DAT_00718788;
@@ -17,8 +17,8 @@ extern int draw_text();
 extern int draw_line();
 extern int FUN_00407da0();
 extern int restore_area();
-extern int FUN_004a1f20();
-extern int FUN_0051ef20();
+extern int team_car();
+extern int car_is_running();
 extern int FUN_00527180();
 
 void FUN_00484ef0(void)
@@ -38,15 +38,15 @@ void FUN_00484ef0(void)
 #pragma pack(pop)
 
     _f.local_1c = 0;
-    _f.local_18 = FUN_004a1f20(0, DAT_00638cf0);
-    _f.local_20 = FUN_004a1f20(1, DAT_00638cf0);
-    _f.local_24 = FUN_004a1f20(2, DAT_00638cf0);
+    _f.local_18 = team_car(0, race_team);
+    _f.local_20 = team_car(1, race_team);
+    _f.local_24 = team_car(2, race_team);
     if (DAT_00718788 > 0 && session_type != 5) {
         DAT_00718788 = 0;
     }
     restore_area(0, 0, 0x13a, 0xe6);
-    for (; DAT_0066d26a > _f.local_1c; _f.local_1c++) {
-        if (FUN_0051ef20(_f.local_1c) != 0) {
+    for (; car_count > _f.local_1c; _f.local_1c++) {
+        if (car_is_running(_f.local_1c) != 0) {
             _f.local_10 = cars[_f.local_1c].y;
             _f.local_c = cars[_f.local_1c].x;
             restore_area(_f.local_c, _f.local_10, 8, 8);

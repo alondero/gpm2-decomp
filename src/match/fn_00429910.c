@@ -5,9 +5,9 @@
 #include "driver.h"
 
 extern int network_mode;
-extern char DAT_00690a10;
-extern int DAT_0069c994;
-extern int DAT_0069c99c;
+extern char page_text;
+extern int page_choice_1;
+extern int page_choice_3;
 extern char mechanic_names;
 extern char DAT_0069eb30;
 extern char DAT_0069eee4;
@@ -49,12 +49,12 @@ void FUN_00429910(void)
     } frame;
 
     if (DAT_006e9328 == 8) {
-        frame.local_8 = FUN_00427330(DAT_0069c994, (int)player_team, DAT_0069c99c,
-            atol(&DAT_00690a10 + 0x32), atoi(&DAT_00690a10 + 0x64),
-            atol(&DAT_00690a10 + 0x96), atol(&DAT_00690a10 + 0xc8));
+        frame.local_8 = FUN_00427330(page_choice_1, (int)player_team, page_choice_3,
+            atol(&page_text + 0x32), atoi(&page_text + 0x64),
+            atol(&page_text + 0x96), atol(&page_text + 0xc8));
         if (network_mode != 0) {
-            memcpy(frame.local_b2, &drivers[DAT_0069c994], 0xae);
-            frame.local_b4 = (unsigned char)DAT_0069c994;
+            memcpy(frame.local_b2, &drivers[page_choice_1], 0xae);
+            frame.local_b4 = (unsigned char)page_choice_1;
             frame.local_b3 = 0;
             send_packet(0x4b, 0, 0xfb, 0, &frame.local_b4, 0xb0);
             if (frame.local_8 != -1) {
@@ -64,45 +64,45 @@ void FUN_00429910(void)
             }
             FUN_0042b430();
         }
-        DAT_0069c994 = (int)player_team;
-        DAT_006e8b04 = DAT_0069c994;
+        page_choice_1 = (int)player_team;
+        DAT_006e8b04 = page_choice_1;
         FUN_00413200();
     }
     else {
         *(long *)(&DAT_0069eee6 + (DAT_006e9328 - 4) * 0x34 + player_team * 0xe78) =
-            atol(&DAT_00690a10 + 0x64);
+            atol(&page_text + 0x64);
         (&DAT_0069eeea)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78] =
-            (unsigned char)atoi(&DAT_00690a10 + 0x96);
+            (unsigned char)atoi(&page_text + 0x96);
         *(long *)(&DAT_0069eeec + (DAT_006e9328 - 4) * 0x34 + player_team * 0xe78) =
-            atol(&DAT_00690a10 + 0xc8);
+            atol(&page_text + 0xc8);
         *(long *)(&DAT_0069eef0 + (DAT_006e9328 - 4) * 0x34 + player_team * 0xe78) =
-            atol(&DAT_00690a10 + 0xfa);
-        (&DAT_0069eee4)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78] = (unsigned char)DAT_0069c994;
+            atol(&page_text + 0xfa);
+        (&DAT_0069eee4)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78] = (unsigned char)page_choice_1;
         (&DAT_0069eef4)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78] = DAT_006b7574;
         switch(DAT_006e9328) {
         case 4:
             (&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78] =
-                designers[DAT_0069c994].ability;
+                designers[page_choice_1].ability;
             strcpy((char *)(player_team * 0xe78 + (DAT_006e9328 - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
-                &designer_names + DAT_0069c994 * 0x14);
+                &designer_names + page_choice_1 * 0x14);
             break;
         case 5:
             (&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78] =
-                engineers[DAT_0069c994].ability;
+                engineers[page_choice_1].ability;
             strcpy((char *)(player_team * 0xe78 + (DAT_006e9328 - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
-                &engineer_names + DAT_0069c994 * 0x14);
+                &engineer_names + page_choice_1 * 0x14);
             break;
         case 6:
             (&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78] =
-                mechanics[DAT_0069c994].ability;
+                mechanics[page_choice_1].ability;
             strcpy((char *)(player_team * 0xe78 + (DAT_006e9328 - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
-                &mechanic_names + DAT_0069c994 * 0x14);
+                &mechanic_names + page_choice_1 * 0x14);
             break;
         case 7:
             (&DAT_0069eef5)[(DAT_006e9328 - 4) * 0x34 + player_team * 0xe78] =
-                commercial_managers[DAT_0069c994].ability;
+                commercial_managers[page_choice_1].ability;
             strcpy((char *)(player_team * 0xe78 + (DAT_006e9328 - 4) * 0x34 + (int)&DAT_0069eb30 + 0x3c6),
-                &commercial_manager_names + DAT_0069c994 * 0x14);
+                &commercial_manager_names + page_choice_1 * 0x14);
             break;
         }
         if (network_mode != 0) {
@@ -112,7 +112,7 @@ void FUN_00429910(void)
             send_packet(0x48, 0, 0xfb, 0, &frame.local_ec, 0x36);
         }
         DAT_006b7420 = (int)DAT_006e9328;
-        DAT_0069c994 = (int)player_team;
+        page_choice_1 = (int)player_team;
         FUN_00424860();
     }
 }

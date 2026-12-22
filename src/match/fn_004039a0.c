@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x004039a0.
 
 extern char text_colour;
-extern int DAT_006dfb08;
-extern int DAT_006e5714;
-extern int DAT_006e5718;
+extern int glyph_index;
+extern int glyph_x;
+extern int glyph_y;
 extern int FUN_00403d60(char, int);
 extern int draw_line();
 extern int FUN_00408b40(char, int);
@@ -37,9 +37,9 @@ int draw_text(int param_1, int param_2, int param_3, int param_4)
                 param_1 += 2;
             }
         }
-        DAT_006e5714 = param_2;
-        DAT_006e5718 = param_3;
-        DAT_006dfb08 = *(unsigned char *)(param_1) - 0x20;
+        glyph_x = param_2;
+        glyph_y = param_3;
+        glyph_index = *(unsigned char *)(param_1) - 0x20;
         switch (param_4) {
         case 9:
         case 0xa:
@@ -47,34 +47,34 @@ int draw_text(int param_1, int param_2, int param_3, int param_4)
             break;
         case 1:
             FUN_00408b40(text_colour, 0);
-            DAT_006e5714++;
+            glyph_x++;
             FUN_00408b40(text_colour, 0);
             break;
         case 3:
-            DAT_006e5714++;
-            DAT_006e5718++;
+            glyph_x++;
+            glyph_y++;
             FUN_00408b40(0xa, 0);
-            DAT_006e5714++;
-            DAT_006e5718++;
+            glyph_x++;
+            glyph_y++;
             FUN_00408b40(text_colour, 0);
             break;
         case 0xb:
-            DAT_006e5714--;
-            DAT_006e5718--;
+            glyph_x--;
+            glyph_y--;
             FUN_00408b40(0xa, 0);
-            DAT_006e5714 += 2;
+            glyph_x += 2;
             FUN_00408b40(0xa, 0);
-            DAT_006e5718 += 2;
+            glyph_y += 2;
             FUN_00408b40(0xa, 0);
-            DAT_006e5714--;
+            glyph_x--;
             FUN_00408b40(0xa, 0);
             FUN_00408b40(0xa, 0);
-            DAT_006e5718--;
+            glyph_y--;
             FUN_00408b40(0xa, 0);
-            DAT_006e5718--;
+            glyph_y--;
             FUN_00408b40(0xa, 0);
-            DAT_006e5718 += 2;
-            DAT_006e5718--;
+            glyph_y += 2;
+            glyph_y--;
             FUN_00408b40(text_colour, 0);
             break;
         case 6:
@@ -82,15 +82,15 @@ int draw_text(int param_1, int param_2, int param_3, int param_4)
             break;
         case 4:
             FUN_00408b40(text_colour, 5);
-            DAT_006e5714++;
+            glyph_x++;
             FUN_00408b40(text_colour, 5);
             break;
         case 5:
-            DAT_006e5714--;
-            DAT_006e5718--;
+            glyph_x--;
+            glyph_y--;
             FUN_00408b40(0xa, 5);
-            DAT_006e5714++;
-            DAT_006e5718++;
+            glyph_x++;
+            glyph_y++;
             FUN_00408b40(text_colour, 5);
             break;
         case 7:

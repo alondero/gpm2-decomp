@@ -11,17 +11,17 @@ extern int DAT_007153f8;
 int FUN_004119f0();
 int FUN_00411ac0();
 int FUN_00411b50();
-int FUN_00487760();
-int FUN_00509e50();
+int stop_race_clock();
+int set_cursor();
 int FUN_0050ab10();
 
 void FUN_00411a40(void)
 {
     if (session_type != 0) {
-        FUN_00487760();
+        stop_race_clock();
     }
     if (network_mode != 0) {
-        FUN_00509e50(0x7f02);
+        set_cursor(0x7f02);
         FUN_0050ab10();
         FUN_004119f0();
         DAT_007153f4 = (int)FUN_00411b50;

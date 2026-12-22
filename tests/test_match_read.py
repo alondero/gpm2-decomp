@@ -150,3 +150,31 @@ def test_shifts_reach_every_part_of_the_compilers_symbol_block():
     places = sorted(count % 14.5 for count in match_read.SHIFTS)
     gaps = [after - before for before, after in zip(places, places[1:] + [places[0] + 14.5])]
     assert max(gaps) <= 2
+
+
+def test_tidy_drops_structures_that_nothing_uses():
+    used = "struct block_12 { char bytes[12]; };\n"
+    text = ("// head\n\n#pragma pack(push, 1)\ntypedef struct { unsigned char b[148]; } _copy_148;\n#pragma pack(pop)\n"
+            "struct block_148 { char bytes[148]; };\n" + used +
+            "\nvoid f(int i)\n{\n    *(struct block_12 *)i = *(struct block_12 *)(i + 12);\n}\n")
+    result = match_read.tidy(text)
+    assert "148" not in result and "pragma" not in result and used in result
+
+
+def test_gather_keeps_as_many_pieces_as_agree_with_each_other():
+    """Pieces that are exact alone can clash; only the clashing one should be lost."""
+    def judge(trials):
+        return [not {2, 5} <= set(chosen) and 7 not in chosen for _, chosen in trials]
+    pieces = {"a": [{1: 0, 2: 0}, {3: 0}, {4: 0, 5: 1, 6: 0}, {8: 0}], "b": [{7: 0}], "c": [{1: 0}, {2: 1}]}
+    kept = match_read.gather(pieces, judge)
+    assert set(kept["a"]) == {1, 2, 3, 4, 6, 8}
+    assert kept["b"] == {}
+    assert kept["c"] == {1: 0, 2: 1}
+
+
+def test_late_headers_go_between_the_declarations_and_the_function():
+    text = "// head\n\nextern int a;\nint g(int x);\n\nvoid f(void)\n{\n    a = 1;\n}\n"
+    result = match_read.with_late_headers(text, ["team.h"], 2)
+    declarations, rest = result.split("extern int unused_0;\nextern int unused_1;\n")
+    assert declarations.endswith("int g(int x);\n\n" + match_read.LATE_NOTE)
+    assert rest == '#include "team.h"\n\nvoid f(void)\n{\n    a = 1;\n}\n'

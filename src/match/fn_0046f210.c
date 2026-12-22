@@ -10,7 +10,7 @@ void FUN_0046f210(int param_1, unsigned int param_2, unsigned int param_3, unsig
 {
     FUN_0046f8b0(panel_controls[param_1].left, panel_controls[param_1].top,
         panel_controls[param_1].right, panel_controls[param_1].bottom,
-        panel_controls[param_1].field_24, param_2, param_3,
-        panel_controls[param_1].field_20 | param_4);
+        panel_controls[param_1].picture, param_2, param_3,
+        panel_controls[param_1].pressed_picture | param_4);
     DAT_006803c0 = param_1;
 }

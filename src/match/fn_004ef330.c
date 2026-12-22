@@ -3,10 +3,10 @@
 
 int FUN_004076a0();
 int FUN_0043b8a0();
-int FUN_004a2100();
+int fade_to_black();
 
 void FUN_004ef330()
 {
     FUN_004076a0();
-    FUN_004a2100(FUN_0043b8a0);
+    fade_to_black(FUN_0043b8a0);
 }

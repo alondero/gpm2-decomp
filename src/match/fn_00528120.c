@@ -25,7 +25,7 @@ extern short DAT_006b1fac;
 extern char text_buffer;
 extern int app_instance;
 unsigned char * driver_name(int param_1);
-int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 unsigned int FUN_004c3230(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
 int FUN_00528070(int param_1, int param_2, unsigned int param_3);
 int sprintf();
@@ -121,7 +121,7 @@ void FUN_00528120(void)
         sprintf(f.local_cc, f.gg, driver_name((int)DAT_006b1ca2));
         DAT_0064604a = DAT_006b1ca0;
         f.bVar1 = 1;
-        FUN_004b4010(0x49, 0, 9, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
+        play_commentary(0x49, 0, 9, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
     }
     for (f.local_dc = 0; (f.local_dc < 0xe && (!f.bVar1)); f.local_dc = f.local_dc + 1) {
         if (teams[f.local_dc].control == 1) {

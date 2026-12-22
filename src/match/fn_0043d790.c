@@ -1,24 +1,24 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043d790.
 
-extern char DAT_00697438;
-extern char DAT_0069c874;
+extern char currency_symbol;
+extern char currency_glyph;
 extern short DAT_00716250;
 
 void FUN_0043d790(void)
 {
     switch ((int)DAT_00716250) {
     case 0:
-        DAT_0069c874 = 0x24;
-        DAT_00697438 = 0x24;
+        currency_glyph = 0x24;
+        currency_symbol = 0x24;
         break;
     case 1:
-        DAT_0069c874 = 0x7b;
-        DAT_00697438 = 0xa3;
+        currency_glyph = 0x7b;
+        currency_symbol = 0xa3;
         break;
     case 2:
-        DAT_0069c874 = 0x7c;
-        DAT_00697438 = 0xa5;
+        currency_glyph = 0x7c;
+        currency_symbol = 0xa5;
         break;
     }
 }

@@ -5,7 +5,7 @@ extern unsigned char DAT_0069c900;
 extern unsigned char DAT_006ba645;
 extern unsigned char ui_mode;
 extern unsigned char DAT_0071625a;
-int FUN_00406e20(unsigned char param_1);
+int close_panel(unsigned char param_1);
 int FUN_0040bbf0(void);
 int FUN_00448630(unsigned int param_1);
 int FUN_00448800(int param_1, int param_2);
@@ -21,7 +21,7 @@ void FUN_00448590(void)
         FUN_004488d0();
         FUN_0040bbf0();
         if ((int)(char)ui_mode == 10) {
-            FUN_00406e20(4);
+            close_panel(4);
         }
         FUN_00448800(0, 1);
         if ((unsigned int)(unsigned char)DAT_006ba645 != 0) {

@@ -25,12 +25,12 @@ extern char DAT_00719004[];
 extern char DAT_00719018[];
 extern char DAT_00719030[];
 extern int DAT_0071b630;
-extern int FUN_00406e20();
+extern int close_panel();
 extern int FUN_004078a0();
 extern int FUN_004078d0();
-extern int FUN_0040d760();
-extern int FUN_0044d760();
-extern int FUN_00487760();
+extern int load_team_logo();
+extern int show_message();
+extern int stop_race_clock();
 extern int FUN_004a8720();
 extern int FUN_004accc0();
 extern int FUN_004ad080();
@@ -43,7 +43,7 @@ extern int FUN_004b26f0();
 extern int FUN_004b28a0();
 extern int FUN_004f4b30();
 extern int send_packet();
-extern int FUN_00509e50();
+extern int set_cursor();
 extern int FUN_0050a340();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int _chdir();
@@ -197,14 +197,14 @@ int FUN_004ac150(int param_1, int param_2)
                 _f.local_1a8 = (int)title_buffer;
                 LoadStringA(app_instance, 0x2409, (int)text_buffer, 0xff);
                 _f.local_1ac = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_1ac, _f.local_1a8, 0);
+                show_message(main_window, _f.local_1ac, _f.local_1a8, 0);
             }
             else {
                 LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
                 _f.local_1b0 = (int)title_buffer;
                 LoadStringA(app_instance, 0x240a, (int)text_buffer, 0xff);
                 _f.local_1b4 = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_1b4, _f.local_1b0, 0);
+                show_message(main_window, _f.local_1b4, _f.local_1b0, 0);
             }
             if (param_1 == 4) {
                 param_1 = 1;
@@ -221,14 +221,14 @@ int FUN_004ac150(int param_1, int param_2)
                 _f.local_1b8 = (int)title_buffer;
                 LoadStringA(app_instance, 0x2409, (int)text_buffer, 0xff);
                 _f.local_1bc = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_1bc, _f.local_1b8, 0);
+                show_message(main_window, _f.local_1bc, _f.local_1b8, 0);
             }
             else {
                 LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
                 _f.local_1c0 = (int)title_buffer;
                 LoadStringA(app_instance, 0x240a, (int)text_buffer, 0xff);
                 _f.local_1c4 = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_1c4, _f.local_1c0, 0);
+                show_message(main_window, _f.local_1c4, _f.local_1c0, 0);
             }
             if (param_1 == 4) {
                 param_1 = 1;
@@ -242,7 +242,7 @@ int FUN_004ac150(int param_1, int param_2)
             _f.local_d8 = FUN_004ad4e0((int)_f.local_d4, param_1, _f.local_c);
             if (_f.local_d8 == 0) {
                 if (ui_mode == 0xa) {
-                    FUN_00406e20(4);
+                    close_panel(4);
                 }
                 if (_f.local_c != 0) {
                     strcpy("none", (int)DAT_00718cc8);
@@ -254,7 +254,7 @@ int FUN_004ac150(int param_1, int param_2)
                     _f.local_1c8 = (int)title_buffer;
                     LoadStringA(app_instance, 0x17b3, (int)text_buffer, 0xff);
                     _f.local_1cc = (int)text_buffer;
-                    FUN_0044d760(main_window, _f.local_1cc, _f.local_1c8, 0);
+                    show_message(main_window, _f.local_1cc, _f.local_1c8, 0);
                 }
             }
         }
@@ -268,11 +268,11 @@ int FUN_004ac150(int param_1, int param_2)
     _chdrive(DAT_006e8ee8);
     _chdir((int)DAT_006dd3f0);
     if (param_1 == 8) {
-        FUN_0040d760();
+        load_team_logo();
     }
     if (_f.local_d8 == 0 && param_1 == 8 && _f.local_4 != 0) {
         FUN_004f4b30();
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         if (*(unsigned char *)session_type != 0) {
             FUN_004a8720();
         }
@@ -281,12 +281,12 @@ int FUN_004ac150(int param_1, int param_2)
         }
         FUN_004accc0();
         if (network_mode != 0 && network_mode == 2 && *(unsigned char *)session_type != 0 && DAT_0067d9d6 != 0) {
-            FUN_00487760();
+            stop_race_clock();
         }
         if (network_mode == 0) {
             LoadStringA(app_instance, 0x3b86, (int)text_buffer, 0xff);
             _f.local_1d0 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_1d0, "Grand Prix Manager 2", 0);
+            show_message(main_window, _f.local_1d0, "Grand Prix Manager 2", 0);
         }
     }
     if (param_1 == 1 || param_1 == 4 || param_1 == 0x80 || param_1 == 0) {

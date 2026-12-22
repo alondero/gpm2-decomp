@@ -8,7 +8,7 @@
 extern unsigned char DAT_005ca094;
 extern char DAT_005ca188[];
 extern char DAT_005ca18c[];
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char mechanic_names[];
 extern char team_names[];
 extern char engineer_names[];
@@ -27,12 +27,12 @@ extern char DAT_0071d30c[];
 extern char DAT_0071e6f8[];
 extern int draw_text();
 extern int driver_name();
-extern int FUN_0040bd30();
-extern int FUN_00427c40();
-extern int FUN_00441650();
-extern int FUN_004416b0();
-extern int FUN_00441710();
-extern int FUN_00441770();
+extern int draw_page_background();
+extern int draw_coloured_panel_text();
+extern int find_designer();
+extern int find_engineer();
+extern int find_mechanic();
+extern int find_commercial_manager();
 extern int find_driver();
 extern int trim_name();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -84,7 +84,7 @@ void FUN_004259c0(void)
 
     _f.local_1c8 = 0x5f;
     _f.local_88 = 0;
-    FUN_0040bd30(0x20);
+    draw_page_background(0x20);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1996, (int)text_buffer, 0xff);
     _f.local_260 = (int)text_buffer;
@@ -147,9 +147,9 @@ void FUN_004259c0(void)
         _f.local_27c = (int)text_buffer;
         draw_text(_f.local_27c, 0x91, _f.local_1c8, 0);
         _f.local_1c8 += 0xf;
-        FUN_00427c40((int)(mechanic_names + (char)mechanics[FUN_00441710(player_team)].id * 0x14), 0xb9, _f.local_1c8, 0xb);
+        draw_coloured_panel_text((int)(mechanic_names + (char)mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, _f.local_1c8, 0xb);
         _f.local_1c8 += 0xf;
-        draw_text((int)(mechanic_names + (char)mechanics[FUN_00441710(player_team)].id * 0x14), 0xb9, _f.local_1c8, 0);
+        draw_text((int)(mechanic_names + (char)mechanics[find_mechanic(player_team)].id * 0x14), 0xb9, _f.local_1c8, 0);
         return;
     case 0x48:
     case 0x4c:
@@ -209,7 +209,7 @@ void FUN_004259c0(void)
         _f.local_294 = (int)text_buffer;
         draw_text(_f.local_294, 0x91, _f.local_1c8, 0);
         _f.local_1c8 += 0xf;
-        FUN_00427c40(_f.local_90, 0x91, _f.local_1c8, 0xb);
+        draw_coloured_panel_text(_f.local_90, 0x91, _f.local_1c8, 0xb);
         _f.local_1c8 += 0xf;
         draw_text(_f.local_90, 0x91, _f.local_1c8, 0);
         return;
@@ -220,7 +220,7 @@ void FUN_004259c0(void)
         _f.local_1c8 += 0x1e;
         draw_text((int)_f.local_1bc, 0x91, _f.local_1c8, 0);
         _f.local_1c8 += 0x37;
-        FUN_00427c40(driver_name(DAT_006b7424), 0x91, _f.local_1c8, 0xb);
+        draw_coloured_panel_text(driver_name(DAT_006b7424), 0x91, _f.local_1c8, 0xb);
         _f.local_1c8 += 0xf;
         draw_text(driver_name(DAT_006b7424), 0x91, _f.local_1c8, 0);
         return;
@@ -232,7 +232,7 @@ void FUN_004259c0(void)
         draw_text((int)_f.local_1bc, 0x91, _f.local_1c8, 0);
         _f.local_90 = *(int *)(manager_names + teams[drivers[DAT_006b7424].team].manager * 4);
         _f.local_1c8 += 0x2d;
-        FUN_00427c40(_f.local_90, 0x91, _f.local_1c8, 0xb);
+        draw_coloured_panel_text(_f.local_90, 0x91, _f.local_1c8, 0xb);
         _f.local_1c8 += 0xf;
         draw_text(_f.local_90, 0x91, _f.local_1c8, 0);
         return;
@@ -243,28 +243,28 @@ void FUN_004259c0(void)
         draw_text(_f.local_2a0, 0x91, _f.local_1c8, 0);
         switch (DAT_006e9328) {
         case 4:
-            _f.local_1d4 = FUN_00441650(player_team);
+            _f.local_1d4 = find_designer(player_team);
             _f.local_1cc = (int)(designer_names + (char)designers[_f.local_1d4].id * 0x14);
             _f.local_1c4 = designers[_f.local_1d4].morale;
             break;
         case 5:
-            _f.local_1d4 = FUN_004416b0(player_team);
+            _f.local_1d4 = find_engineer(player_team);
             _f.local_1cc = (int)(engineer_names + (char)engineers[_f.local_1d4].id * 0x14);
             _f.local_1c4 = engineers[_f.local_1d4].morale;
             break;
         case 6:
-            _f.local_1d4 = FUN_00441710(player_team);
+            _f.local_1d4 = find_mechanic(player_team);
             _f.local_1cc = (int)(mechanic_names + (char)mechanics[_f.local_1d4].id * 0x14);
             _f.local_1c4 = mechanics[_f.local_1d4].morale;
             break;
         case 7:
-            _f.local_1d4 = FUN_00441770(player_team);
+            _f.local_1d4 = find_commercial_manager(player_team);
             _f.local_1cc = (int)(commercial_manager_names + (char)commercial_managers[_f.local_1d4].id * 0x14);
             _f.local_1c4 = commercial_managers[_f.local_1d4].morale;
             break;
         case 8:
-            _f.local_1cc = driver_name(DAT_0069c994);
-            _f.local_1c4 = (char)drivers[DAT_0069c994].morale;
+            _f.local_1cc = driver_name(page_choice_1);
+            _f.local_1c4 = (char)drivers[page_choice_1].morale;
             break;
         }
         _f.local_1c8 += 0xf;
@@ -280,7 +280,7 @@ void FUN_004259c0(void)
         _f.local_2ac = (int)text_buffer;
         draw_text(_f.local_2ac, 0x91, _f.local_1c8, 0);
         _f.local_1c8 += 0xf;
-        FUN_00427c40(_f.local_1cc, 0xb9, _f.local_1c8, 0xb);
+        draw_coloured_panel_text(_f.local_1cc, 0xb9, _f.local_1c8, 0xb);
         _f.local_1c8 += 0xf;
         draw_text(_f.local_1cc, 0x91, _f.local_1c8, 0);
         _f.local_1c8 += 0xf;

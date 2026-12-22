@@ -21,23 +21,23 @@ extern int DAT_0058a5fc;
 extern char DAT_00638818;
 extern char DAT_0063881a;
 extern char DAT_0063881c;
-extern unsigned short DAT_0066e508;
-extern unsigned char DAT_00690a10;
+extern unsigned short race_flags;
+extern unsigned char page_text;
 extern char DAT_00692fac;
 extern unsigned char DAT_0069eb30;
 extern char DAT_006b47d6;
 extern char DAT_006b4804;
 extern short player_team;
-extern int DAT_00713d40;
+extern int window_handle;
 extern int control_count;
-extern int DAT_0071b33c;
+extern int current_window;
 int FUN_0046ed50(int param_1, int param_2);
-int FUN_00487760(void);
+int stop_race_clock(void);
 unsigned int FUN_004c3230(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
 int FUN_004ce400(int first, int second, int index);
-int FUN_004f7d80(int param_1, unsigned int param_2);
+int store_window(int param_1, unsigned int param_2);
 int FUN_004fb610();
-int FUN_00509e50(int param_1);
+int set_cursor(int param_1);
 int atoi();
 int rand();
 int strcpy();
@@ -57,14 +57,14 @@ void FUN_004fc400(int param_1)
         int car;
     } f;
 
-    FUN_00487760();
-    DAT_0066e508 = DAT_0066e508 | 0x20;
+    stop_race_clock();
+    race_flags = race_flags | 0x20;
     for (f.counter = 0; f.counter < control_count; f.counter = f.counter + 1) {
         *(unsigned int *)(&DAT_00692fac + f.counter * 0x40) =
             *(unsigned int *)(&DAT_00692fac + f.counter * 0x40) & 0xfffffffc;
     }
-    FUN_004f7d80(DAT_0071b33c, DAT_00713d40);
-    FUN_00487760();
+    store_window(current_window, window_handle);
+    stop_race_clock();
     f.rec = (short *)(teams[(int)player_team].tests[teams[(int)player_team].test_count].value);
     ((char *)f.rec)[0xc] = 0;
     f.out = (unsigned short *)((char *)f.rec + 0x1a);
@@ -168,7 +168,7 @@ void FUN_004fc400(int param_1)
         }
     }
     if ((drivers[f.car].races != 0) &&
-        (0x32 < atoi(&DAT_00690a10 + 0x1c2))) {
+        (0x32 < atoi(&page_text + 0x1c2))) {
         *f.out = 0x2725;
         f.out = f.out + 2;
     }
@@ -212,5 +212,5 @@ void FUN_004fc400(int param_1)
     ((char *)f.rec)[0xc] = (char)((int)f.out - (int)((char *)f.rec + 0x1a) >> 2);
     ++teams[(int)player_team].test_count;
     FUN_004fb610();
-    FUN_00509e50(0x7f00);
+    set_cursor(0x7f00);
 }

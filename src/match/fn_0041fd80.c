@@ -10,9 +10,9 @@
 extern char DAT_006b3d28;
 extern int DAT_006b742c;
 extern int DAT_006ba6e4;
-extern int DAT_006dc704;
+extern int control_pictures;
 extern int DAT_006e8b04;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern char DAT_006e9328;
 extern char DAT_00715e10;
 extern char DAT_00715e14;
@@ -34,13 +34,13 @@ extern char DAT_00715e50;
 extern int control_count;
 extern char s_persbutt_edy_00715e00[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int FUN_0040bd00(void);
+int ignore_key(void);
 int FUN_004203c0(void);
 int FUN_00422a10(void);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e800(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_0044ead0(unsigned int param_1);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
+int show_page(unsigned int param_1);
 int FUN_0046f600(int param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6, char *param_7, unsigned int param_8);
 int sprintf();
 
@@ -48,12 +48,12 @@ void FUN_0041fd80(void)
 {
     char local_88 [132];
 
-    DAT_006dc704 = DAT_006e8ed0;
-    load_file(s_persbutt_edy_00715e00, DAT_006dc704, 0x5280);
+    control_pictures = page_button_pictures;
+    load_file(s_persbutt_edy_00715e00, control_pictures, 0x5280);
     DAT_006b3d28 = 1;
     DAT_006b742c = 0xf4;
-    FUN_0044e0e0(FUN_004203c0, FUN_00422a10, FUN_0040bd00);
-    FUN_0044e240(0, &DAT_00715e10, 0x21f, 0x195, 2, 0x400d, 1, 5, 0);
+    open_page(FUN_004203c0, FUN_00422a10, ignore_key);
+    add_control(0, &DAT_00715e10, 0x21f, 0x195, 2, 0x400d, 1, 5, 0);
     switch(DAT_006e9328) {
     case 4:
         sprintf(local_88, &DAT_00715e14, designers[DAT_006e8b04].salary);
@@ -90,12 +90,12 @@ void FUN_0041fd80(void)
         FUN_0046f600(0x225, 0x104, 0x264, 0x114, 0, 9, local_88, 0x100);
         sprintf(local_88, &DAT_00715e48, commercial_managers[DAT_006e8b04].contract_length);
         FUN_0046f600(0x247, 0x11c, 0x264, 300, 0, 2, local_88, 0x100);
-        sprintf(local_88, &DAT_00715e4c, (unsigned int)commercial_managers[DAT_006e8b04].field_14);
+        sprintf(local_88, &DAT_00715e4c, (unsigned int)commercial_managers[DAT_006e8b04].commission);
         FUN_0046f600(0x21a, 0x138, 0x264, 0x148, 0, 2, local_88, 0x100);
-        FUN_0044e800(0, 0xd7, 0xb2, 1, 1);
+        add_hotspot(0, 0xd7, 0xb2, 1, 1);
         break;
     }
-    FUN_0044e240(0, &DAT_00715e50, 0x1d9, 0x195, 2, 0, 1, 7, 0);
+    add_control(0, &DAT_00715e50, 0x1d9, 0x195, 2, 0, 1, 7, 0);
     DAT_006ba6e4 = control_count;
-    FUN_0044ead0(0);
+    show_page(0);
 }

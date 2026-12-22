@@ -6,7 +6,7 @@
 #include "car.h"
 #include "team.h"
 
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -34,7 +34,7 @@ void FUN_0049fa30(void)
 
     f.row = 0;
     f.y = 0x20;
-    if ((DAT_0066e508 & 8) != 0) {
+    if ((race_flags & 8) != 0) {
         f.row_count = 3;
     }
     else {

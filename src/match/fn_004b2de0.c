@@ -9,7 +9,7 @@
 extern unsigned int DAT_0061b230;
 extern unsigned int DAT_0061b23c;
 extern unsigned int DAT_0061b258;
-extern unsigned short DAT_006b4754;
+extern unsigned short game_options;
 extern unsigned short DAT_007191f4;
 extern char s_play_fx_sample_007193b0[];
 int FUN_004b3690(unsigned int param_1, LPCSTR param_2);
@@ -25,7 +25,7 @@ void FUN_004b2de0(unsigned int param_1, int param_2)
         int pad_high;
     } s;
 
-    if ((DAT_006b4754 & 2) != 0) {
+    if ((game_options & 2) != 0) {
         if (DAT_0061b23c != 0) {
             param_2 = 1;
         }

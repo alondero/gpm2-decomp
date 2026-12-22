@@ -9,7 +9,7 @@ extern short DAT_00647458;
 extern short *DAT_0066d1b0;
 extern unsigned int saved_screen;
 extern unsigned int framebuffer;
-int FUN_0044d670(int a1, int a2, int a3, int a4);
+int refresh_area(int a1, int a2, int a3, int a4);
 
 #define CELL_OK(v) ((((v) >= 0x60) && ((v) <= 0x6d)) || (((v) == 0x70) || (((v) == 0x71) || (((v) == 0x72) || ((v) == 0x73)))))
 
@@ -44,7 +44,7 @@ void FUN_0048aa60(unsigned int param_1, unsigned int param_2)
         if (_f.flag1) {
             *(unsigned char *)(_f.iVar2 + saved_screen) = 0x10;
             *(unsigned char *)(_f.iVar2 + framebuffer) = 0xff;
-            FUN_0044d670(param_1, param_2, param_1 + 2, param_2 + 2);
+            refresh_area(param_1, param_2, param_1 + 2, param_2 + 2);
             *DAT_0066d1b0 = (unsigned short)param_1;
             DAT_0066d1b0 = DAT_0066d1b0 + 1;
             *DAT_0066d1b0 = (unsigned short)param_2;

@@ -206,30 +206,32 @@ Virtual addresses in this section.
 
 `FUN_004f81f0(index)` is the central UI record restore helper. It first writes the argument to selected-window dword `0x0071b33c`, then selects a 21,850-byte (`0x555a`) record from base `0x0058abc0`. The multiply chain is 8x, 24x, 97x, 873x, 874x, 4370x, with the final times-five folded into x86 memory addressing. This is the same record stride used by the race focus-marker window wrapper. That wrapper's compared addresses `0x0058abc8` and `0x0058abcc` are therefore record offsets `+8` and `+0x0c`, not offsets zero and four from the true record base.
 
+The table holds seven records (`FUN_004f58c0` scans seven, and the next variable starts at `0x005b0136`). The whole layout is `struct window` in `src/match/window.h`.
+
 The helper restores these dwords in oracle order:
 
 | Record offset | Restored global | Current meaning |
 |---:|---:|---|
-| `+0x000c` | `0x00713d40` | unknown |
+| `+0x000c` | `0x00713d40` | Windows handle of the window (`window_handle`) |
 | `+0x5542` | `0x006dd4f4` | WinG framebuffer pointer |
 | `+0x5546` | `0x006f7380` | WinG memory context |
 | `+0x554a` | `0x006b75f0` | background buffer pointer |
-| `+0x0018` | `0x006909fc` | unknown |
-| `+0x001c` | `0x006b741c` | unknown |
-| `+0x0020` | `0x00695f00` | unknown |
-| `+0x0024` | `0x00695f04` | current screen callback |
-| `+0x0028` | `0x00695f08` | unknown |
-| `+0x002c` | `0x006be6f0` | unknown |
-| `+0x0030` | `0x006be6f4` | unknown |
+| `+0x0018` | `0x006909fc` | function called on a right click (`page_right_click`) |
+| `+0x001c` | `0x006b741c` | function called after the controls are drawn (`page_after_draw`) |
+| `+0x0020` | `0x00695f00` | function that draws the screen (`page_draw`) |
+| `+0x0024` | `0x00695f04` | current screen callback (`page_handler`) |
+| `+0x0028` | `0x00695f08` | function called for keys no control takes (`page_key_handler`) |
+| `+0x002c` | `0x006be6f0` | function that draws the panel (`panel_draw`) |
+| `+0x0030` | `0x006be6f4` | panel callback (`panel_handler`) |
 | `+0x0034` | `0x006be6f8` | unknown |
 | `+0x0038` | `0x0071760c` | primary control count |
 | `+0x003c` | `0x00695f14` | focused/default control |
-| `+0x0044` | `0x00690a00` | unknown |
+| `+0x0044` | `0x00690a00` | busy and button-held bits (`page_flags`) |
 | `+0x0048` | `0x006973c0` | input/state value |
-| `+0x004c` | `0x00695f10` | unknown |
-| `+0x0050` | `0x00695f18` | unknown |
-| `+0x0054` | `0x00690a08` | unknown |
-| `+0x0058` | `0x00695ef0` | unknown |
+| `+0x004c` | `0x00695f10` | added to the x of each new control (`page_x`) |
+| `+0x0050` | `0x00695f18` | added to the y of each new control (`page_y`) |
+| `+0x0054` | `0x00690a08` | screen width that places controls from the right (`page_width`) |
+| `+0x0058` | `0x00695ef0` | screen height that places controls from the bottom (`page_height`) |
 
 After those scalar restores it performs three ordered `MSVCRT20.dll::memcpy` operations:
 

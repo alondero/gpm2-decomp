@@ -13,9 +13,9 @@ extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern char s_Grand_Prix_Manager_2_00715030[];
-int FUN_0040d760(void);
+int load_team_logo(void);
 int FUN_00411b80(unsigned int param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004ac150(int param_1, char *param_2);
 int FUN_00507c60(void);
 int FUN_00507f90(unsigned int param_1);
@@ -31,7 +31,7 @@ void FUN_004114f0(unsigned char *param_1)
     if ((network_mode != 0) && (network_player != 0)) {
         LoadStringA(app_instance, 0x3b20, &text_buffer, 0xff);
         *(int *)&f.string_ptr = (int)&text_buffer;
-        FUN_0044d760(main_window, *(int *)&f.string_ptr, s_Grand_Prix_Manager_2_00715030, 0);
+        show_message(main_window, *(int *)&f.string_ptr, s_Grand_Prix_Manager_2_00715030, 0);
     }
     else {
         DAT_00589fa8 = 1;
@@ -47,7 +47,7 @@ void FUN_004114f0(unsigned char *param_1)
                 else {
                 }
             }
-            FUN_0040d760();
+            load_team_logo();
             DAT_006b3d28 = 0;
         }
         DAT_00589fa8 = 0;

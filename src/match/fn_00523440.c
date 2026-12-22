@@ -3,7 +3,7 @@
 
 extern unsigned char session_type;
 extern short DAT_0061b262;
-void FUN_00487760();
+void stop_race_clock();
 void FUN_004114f0();
 void FUN_00411600();
 void FUN_00411700();
@@ -19,7 +19,7 @@ void FUN_0040a770();
 int FUN_00523440(unsigned int param_1)
 {
     if (session_type > 0 && param_1 < 0xa23f && DAT_0061b262 == 2) {
-        FUN_00487760();
+        stop_race_clock();
     }
     switch (param_1) {
     case 0x9c57:

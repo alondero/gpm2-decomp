@@ -5,9 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "track.h"
 
 extern short DAT_00645d02;
-extern char DAT_0066d110;
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
@@ -31,7 +31,7 @@ void FUN_004654a0(void)
     else if (DAT_00645d02 == 7) {
         LoadStringA(app_instance, 0x2700, &text_buffer, 0xff);
         s.title7 = &text_buffer;
-        sprintf(s.local_cc, s.title7, &DAT_0066d110);
+        sprintf(s.local_cc, s.title7, session_track.name);
         FUN_00465570(s.local_cc);
         FUN_00407c70((int)player_team);
     }

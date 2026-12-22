@@ -7,7 +7,7 @@ extern int DAT_0054dfe0[];
 extern int DAT_0054dfe4[];
 extern int DAT_0054dfe8[];
 extern int DAT_0054dfec[];
-void FUN_004de2e0();
+void send_mail();
 void FUN_004e59b0();
 
 void FUN_0051e0a0(int mode)
@@ -28,7 +28,7 @@ void FUN_0051e0a0(int mode)
         case 1:
             if (mode == 1) {
                 FUN_004e59b0(0x15, f.xx, f.yy);
-                FUN_004de2e0(drivers[f.xx].team, 0, 9, f.xx, f.yy, f.action, -1);
+                send_mail(drivers[f.xx].team, 0, 9, f.xx, f.yy, f.action, -1);
             }
             break;
         case 2:

@@ -3,9 +3,9 @@
 
 extern int framebuffer;
 extern char text_colour;
-extern int DAT_006dfb08;
-extern int DAT_006e5714;
-extern int DAT_006e5718;
+extern int glyph_index;
+extern int glyph_x;
+extern int glyph_y;
 
 void FUN_004090a0(int param_1)
 {
@@ -19,20 +19,20 @@ void FUN_004090a0(int param_1)
 #pragma pack(pop)
 
     _f.local_8 = framebuffer;
-    if (DAT_006e5714 < 0) {
+    if (glyph_x < 0) {
     }
     else {
-        if (DAT_006e5714 + 8 > 0x27f) {
+        if (glyph_x + 8 > 0x27f) {
         }
         else {
-            if (DAT_006e5718 < 0) {
+            if (glyph_y < 0) {
             }
             else {
-                if (DAT_006e5718 + 8 > 0x1cb) {
+                if (glyph_y + 8 > 0x1cb) {
                 }
                 else {
-                    param_1 += DAT_006dfb08 << 6;
-                    _f.local_8 += DAT_006e5718 * 0x280 + DAT_006e5714;
+                    param_1 += glyph_index << 6;
+                    _f.local_8 += glyph_y * 0x280 + glyph_x;
                     _f.local_4 = _f.local_8;
                     for (_f.local_10 = 0; _f.local_10 < 8; _f.local_10++) {
                         for (_f.local_c = 0; _f.local_c < 8; _f.local_c++) {

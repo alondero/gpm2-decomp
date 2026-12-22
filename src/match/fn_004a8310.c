@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a8310.
 
+#include "result.h"
 #include "car.h"
 
 extern unsigned int network_mode;
 extern unsigned short DAT_00645fe4;
-extern unsigned char DAT_0069cbb0;
 extern unsigned char DAT_006b1ca0;
 extern unsigned char DAT_006b3380;
 unsigned int FUN_00522c70(int param_1);
@@ -28,7 +28,7 @@ void FUN_004a8310(void)
     if (network_mode != 0) {
         DAT_00645fe4 = 0;
     }
-    FUN_00522c70(&DAT_0069cbb0);
+    FUN_00522c70(&race_finishers[0]);
     FUN_00522c70(&DAT_006b1ca0);
     FUN_00522c70(&DAT_006b3380);
 }

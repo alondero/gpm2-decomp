@@ -3,9 +3,11 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "track.h"
 #include "chassis.h"
 #include "team.h"
 
+extern int unused_0;
 extern int network_player;
 extern int network_mode;
 extern unsigned char DAT_0064604e;
@@ -36,14 +38,13 @@ extern unsigned char DAT_0065160f;
 extern unsigned char DAT_00651610;
 extern unsigned char DAT_00651611;
 extern unsigned short DAT_0066d264;
-extern unsigned short DAT_0066e508;
-extern int DAT_0069c994;
+extern unsigned short race_flags;
+extern int page_choice_1;
 extern short race_index;
-extern short DAT_006ac454;
 extern char DAT_006b2e32;
 extern char DAT_006b2e34;
-extern int DAT_006be738;
-extern int DAT_006dc704;
+extern int common_button_pictures;
+extern int control_pictures;
 extern short player_team;
 extern int main_window;
 extern short current_year;
@@ -53,14 +54,14 @@ extern char DAT_00718b28;
 extern char DAT_00718b2c;
 extern char DAT_00718b30;
 extern char DAT_00718b34;
-int FUN_00407550();
+int no_key_action();
 int FUN_0041de80(unsigned int param_1, int param_2);
 int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_0044e0e0(int a1, int a2, int a3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int open_page(int a1, int a2, int a3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int FUN_0044e980(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0044ead0(int a1);
-int FUN_00450010(int param_1);
+int show_page(int a1);
+int disable_control(int param_1);
 int FUN_00480000(int param_1);
 int FUN_004a51a0(void);
 int FUN_004a6590(void);
@@ -68,7 +69,7 @@ int FUN_004a68a0(void);
 int FUN_004a7600(int param_1);
 int FUN_004a7780();
 int FUN_004a8310(void);
-int FUN_00509e50(int param_1);
+int set_cursor(int param_1);
 int FUN_00530970();
 
 void FUN_004a5360(void)
@@ -104,18 +105,18 @@ void FUN_004a5360(void)
     if ((network_mode == 2) && (network_player != 0)) {
         SetTimer(main_window, 0x1e, 4000, (TIMERPROC)0x0);
     }
-    DAT_0069c994 = 0;
+    page_choice_1 = 0;
     if (network_mode != 0) {
-        DAT_0069c994 = (int)player_team;
+        page_choice_1 = (int)player_team;
     }
     else {
         FUN_004a7780();
     }
     if ((network_mode != 0) && (network_player != 0)) {
-        FUN_00509e50(0x7f02);
+        set_cursor(0x7f02);
         FUN_00480000(8);
-        DAT_006dc704 = DAT_006be738;
-        FUN_00509e50(0x7f00);
+        control_pictures = common_button_pictures;
+        set_cursor(0x7f00);
     }
     if ((race_index == 0) && (current_year == 0x7cc)) {
         FUN_004a51a0();
@@ -167,7 +168,7 @@ void FUN_004a5360(void)
         for (qq = 0; qq < 0x1a; qq = qq + 1) {
             if (*(short *)(&DAT_006b2e34 + qq * 0x1a) == tt) {
                 ++(&DAT_0065160f)[tt * 0x62];
-                if (*(short *)(&DAT_006b2e32 + qq * 0x1a) == DAT_006ac454) {
+                if (*(short *)(&DAT_006b2e32 + qq * 0x1a) == current_track.country) {
                     (&DAT_00651611)[tt * 0x62] = 1;
                 }
             }
@@ -175,16 +176,16 @@ void FUN_004a5360(void)
         (&DAT_00651610)[tt * 0x62] = (&DAT_006514ec)[tt * 0xe];
         *(unsigned short *)(&DAT_006515d4 + tt * 0x62) = 0;
         gg = *(int *)(&DAT_007168d8 +
-            (unsigned int)teams[tt].home_country * 0x54 + DAT_006ac454 * 4);
+            (unsigned int)teams[tt].home_country * 0x54 + current_track.country * 4);
         *(unsigned int *)(&DAT_006515c8 + tt * 0x62) = (unsigned int)(gg * 0x12) / 100 / 20;
         *(unsigned int *)(&DAT_006515cc + tt * 0x62) = (unsigned int)(gg * 0x36) / 100 / 3;
         *(unsigned int *)(&DAT_006515d0 + tt * 0x62) = (unsigned int)(gg * 0x1c) / 100 / 100;
         teams[tt].transport_cost = 0;
     }
-    DAT_0069c994 = -1;
+    page_choice_1 = -1;
     if (network_mode != 0) {
         if (teams[player_team].absent == 0) {
-            DAT_0069c994 = (int)player_team;
+            page_choice_1 = (int)player_team;
         }
         else {
             FUN_00530970();
@@ -198,7 +199,7 @@ void FUN_004a5360(void)
             }
             else {
                 if (teams[qq].control == 1) {
-                    DAT_0069c994 = qq;
+                    page_choice_1 = qq;
                     qq = 0xd;
                 }
                 else {
@@ -207,15 +208,15 @@ void FUN_004a5360(void)
             }
         }
     }
-    if (DAT_0069c994 == -1) {
+    if (page_choice_1 == -1) {
         FUN_004a8310();
         FUN_00480000(4);
     }
     else {
         DAT_0066d264 = 0;
-        DAT_0066e508 = DAT_0066e508 & 0xffef;
+        race_flags = race_flags & 0xffef;
         DAT_0064604e = 0;
-        FUN_0044e0e0((void *)FUN_004a6590, (void *)FUN_004a68a0, (void *)FUN_00407550);
+        open_page((void *)FUN_004a6590, (void *)FUN_004a68a0, (void *)no_key_action);
         for (qq = 0; qq < 7; qq = qq + 1) {
             jj = 0x78;
             if (qq >= 4) {
@@ -229,15 +230,15 @@ void FUN_004a5360(void)
             else {
                 ww = qq * 0x14 + 100;
             }
-            FUN_0044e240(0, &DAT_00718b28, jj + 0x82, ww - 2, 0, pp[qq * 2], 0, 0, 8);
-            FUN_0044e240(0, &DAT_00718b2c, jj + 0x6e, ww - 2, 0, pp[qq * 2 + 1], 0, 0, 0x10);
+            add_control(0, &DAT_00718b28, jj + 0x82, ww - 2, 0, pp[qq * 2], 0, 0, 8);
+            add_control(0, &DAT_00718b2c, jj + 0x6e, ww - 2, 0, pp[qq * 2 + 1], 0, 0, 0x10);
             FUN_0044e980(0, jj - 10, ww, 0x78, 0x10);
         }
-        FUN_0044e240(0, &DAT_00718b30, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
-        FUN_0044e240(0, &DAT_00718b34, 500, 0x199, 2, 0x401b, 1, 9, 0);
+        add_control(0, &DAT_00718b30, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
+        add_control(0, &DAT_00718b34, 500, 0x199, 2, 0x401b, 1, 9, 0);
         if (network_mode != 0) {
-            FUN_00450010(control_count - 1);
+            disable_control(control_count - 1);
         }
-        FUN_0044ead0(0);
+        show_page(0);
     }
 }

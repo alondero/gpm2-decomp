@@ -14,8 +14,8 @@ extern char engineer_names[];
 extern char designer_names[];
 extern char driver_names[];
 extern char commercial_manager_names[];
-extern char DAT_006b37d0[];
-extern char DAT_006b60d0[];
+extern char points_for_place[];
+extern char manufacturer_names[];
 extern char DAT_00716250[];
 extern char DAT_007191a8[];
 extern char manager_names[];
@@ -51,7 +51,7 @@ int FUN_004ae600(int param_1)
         return 0;
     }
     _f.local_8 += 0xc;
-    if (_lwrite(param_1, (int)DAT_006b37d0, 0x2c) == -1) {
+    if (_lwrite(param_1, (int)points_for_place, 0x2c) == -1) {
         return 0;
     }
     _f.local_8 += 0x2c;
@@ -83,7 +83,7 @@ int FUN_004ae600(int param_1)
         return 0;
     }
     _f.local_8 += 0x140;
-    if (_lwrite(param_1, (int)DAT_006b60d0, 0x140) == -1) {
+    if (_lwrite(param_1, (int)manufacturer_names, 0x140) == -1) {
         return 0;
     }
     _f.local_8 += 0x140;
@@ -151,7 +151,7 @@ int FUN_004ae600(int param_1)
             return 0;
         }
         _f.local_8++;
-        if (_lwrite(param_1, (int)(&drivers[_f.local_c].field_30), 1) == -1) {
+        if (_lwrite(param_1, (int)(&drivers[_f.local_c].pays_to_drive), 1) == -1) {
             return 0;
         }
         _f.local_8++;

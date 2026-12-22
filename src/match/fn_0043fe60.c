@@ -8,9 +8,9 @@ extern int panel_x;
 extern int graphics_buffer;
 extern char country_names[];
 extern int draw_centred_text();
-extern int FUN_00407de0();
+extern int draw_bevel();
 extern int draw_picture();
-extern int FUN_00409ad0();
+extern int shade_area();
 extern int show_area();
 
 void FUN_0043fe60(int param_1, int param_2)
@@ -27,13 +27,13 @@ void FUN_0043fe60(int param_1, int param_2)
     _f.local_4 += panel_x;
     _f.local_8 += panel_y;
     if (param_2 != 0) {
-        FUN_00409ad0(_f.local_4 - 3, _f.local_8 - 3, 0x46, 0x34, 0x400);
+        shade_area(_f.local_4 - 3, _f.local_8 - 3, 0x46, 0x34, 0x400);
     }
     draw_picture(param_1, _f.local_4, _f.local_8, 0x40, 0x20, graphics_buffer);
     if ((DAT_0069c9a0 + 0) == param_1) {
         text_colour = 0xdc;
-        FUN_00407de0(_f.local_4 - 1, _f.local_8 - 1, _f.local_4 + 0x40, _f.local_8 + 0x20, 0xb, 0xb, 0);
-        FUN_00407de0(_f.local_4 - 2, _f.local_8 - 2, _f.local_4 + 0x41, _f.local_8 + 0x21, 0xb, 0xb, 0);
+        draw_bevel(_f.local_4 - 1, _f.local_8 - 1, _f.local_4 + 0x40, _f.local_8 + 0x20, 0xb, 0xb, 0);
+        draw_bevel(_f.local_4 - 2, _f.local_8 - 2, _f.local_4 + 0x41, _f.local_8 + 0x21, 0xb, 0xb, 0);
     }
     else {
         text_colour = 0xb;

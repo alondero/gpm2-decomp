@@ -9,12 +9,12 @@
 #undef strcpy
 
 extern unsigned int DAT_005caf60;
-extern unsigned char DAT_005caf70;
+extern unsigned char commentary_text;
 extern unsigned char DAT_005cb0e0;
 extern unsigned int DAT_0061b248;
 extern unsigned int DAT_0061b254;
 extern unsigned int DAT_0061b258;
-extern unsigned short DAT_006b4754;
+extern unsigned short game_options;
 extern unsigned int main_window;
 extern unsigned int DAT_007191ec;
 extern unsigned char DAT_007191f8;
@@ -31,12 +31,12 @@ void FUN_004b2e70(int param_1, int param_2)
 {
     char local_68 [100];
 
-    if ((DAT_006b4754 & 0x100) != 0) {
+    if ((game_options & 0x100) != 0) {
         if (((param_1 == DAT_005caf60) && (DAT_0061b258 == 0)) && (param_2 != -1)) {
             return;
         }
-        if ((char)FUN_004b2f80(param_1, &DAT_005caf70, param_2) == 1) {
-            strcpy(local_68, &DAT_005caf70);
+        if ((char)FUN_004b2f80(param_1, &commentary_text, param_2) == 1) {
+            strcpy(local_68, &commentary_text);
             strcpy(&DAT_007192c0, local_68);
             strcpy(&DAT_007191f8, local_68);
             DAT_0061b254 = 0;

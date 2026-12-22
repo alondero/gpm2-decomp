@@ -7,10 +7,10 @@
 extern unsigned char races_in_season;
 extern short race_index;
 struct block_8 { char bytes[8]; };
-extern int FUN_00441650();
+extern int find_designer();
 extern struct block_8 FUN_004c2d30();
 extern int FUN_004d14f0();
-extern int FUN_004de2e0();
+extern int send_mail();
 extern int rand();
 
 void FUN_004c1e10(int param_1)
@@ -226,7 +226,7 @@ void FUN_004c1e10(int param_1)
                 }
                 if (local_c_g == local_e4_i) {
                     local_1c = (local_e8_i >> 1 > local_e0_i >> 1 ? local_e8_i >> 1 : local_e0_i >> 1) + (local_e8_i >> 1 > local_ec ? local_e8_i >> 1 : local_ec) + (local_e0_i >> 1);
-                    switch ((char)designers[FUN_00441650(param_1)].ability) {
+                    switch ((char)designers[find_designer(param_1)].ability) {
                     case 0:
                     case 1:
                         local_1c = -3;
@@ -255,7 +255,7 @@ void FUN_004c1e10(int param_1)
                 teams[param_1].line_progress[local_d4_i] = 0x64;
             }
             if (teams[param_1].line_share[0].line[local_d4_i] != 0 || teams[param_1].line_share[1].line[local_d4_i] != 0 || teams[param_1].line_share[2].line[local_d4_i] != 0) {
-                FUN_004de2e0(param_1, 0, 1, 0, local_d4_i, local_c_g, local_1c, teams[param_1].line_done[local_d4_i].design, teams[param_1].line_done[local_d4_i].engineering, teams[param_1].line_done[local_d4_i].mechanics, local_14_c, *(int *)((char *)&local_d0_i + teams[param_1].line_progress[local_d4_i] / 0xa * 4), -1);
+                send_mail(param_1, 0, 1, 0, local_d4_i, local_c_g, local_1c, teams[param_1].line_done[local_d4_i].design, teams[param_1].line_done[local_d4_i].engineering, teams[param_1].line_done[local_d4_i].mechanics, local_14_c, *(int *)((char *)&local_d0_i + teams[param_1].line_progress[local_d4_i] / 0xa * 4), -1);
             }
         }
         if (teams[param_1].line_progress[local_d4_i] > 0x64) {

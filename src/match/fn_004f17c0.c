@@ -10,7 +10,7 @@
 
 extern char DAT_005b0224;
 extern short DAT_00645d02;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -20,10 +20,10 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ead0(int a1);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page(int a1);
+int icon_bar_action(void);
 int FUN_004c3df0(void);
 int FUN_004ef350();
 int FUN_004f1c60(unsigned char param_1);
@@ -51,7 +51,7 @@ void FUN_004f17c0(void)
         if (DAT_00645d02 == 10) {
         }
         else {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         break;
     case 1:
@@ -60,7 +60,7 @@ void FUN_004f17c0(void)
             _f.vv = (int)&title_buffer;
             LoadStringA(app_instance, 0x22f7, &text_buffer, 0xff);
             _f.ff = (int)&text_buffer;
-            FUN_0044d760(main_window, _f.ff, _f.vv, 0);
+            show_message(main_window, _f.ff, _f.vv, 0);
             break;
         }
         if (DAT_00645d02 == 10) {
@@ -78,23 +78,23 @@ void FUN_004f17c0(void)
             _f.local_ac = page_controls[active_control].value;
         }
         if (_f.local_ac < 100) {
-            DAT_0069c998 = active_control - 2;
-            DAT_005b0224 = FUN_004f1c60(DAT_0069c998);
+            page_choice_2 = active_control - 2;
+            DAT_005b0224 = FUN_004f1c60(page_choice_2);
             if (DAT_005b0224 > 4) {
                 LoadStringA(app_instance, 0x22f6, &text_buffer, 0xff);
                 _f.ss = (int)&text_buffer;
-                sprintf(_f.local_9c, _f.ss, &DAT_006e8b10 + DAT_0069c998 * 0x24);
+                sprintf(_f.local_9c, _f.ss, &DAT_006e8b10 + page_choice_2 * 0x24);
                 LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
                 _f.cc = (int)&title_buffer;
-                FUN_0044d760(main_window, _f.local_9c, _f.cc, 0);
+                show_message(main_window, _f.local_9c, _f.cc, 0);
             }
             else {
-                FUN_0044ead0(0);
+                show_page(0);
                 FUN_004f2e30(2);
             }
         }
         else {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         break;
     }

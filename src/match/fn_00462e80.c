@@ -9,21 +9,21 @@
 extern unsigned char DAT_00681188;
 extern unsigned char DAT_00681194;
 extern unsigned char DAT_006909da;
-extern unsigned int DAT_00695f00;
-extern unsigned int DAT_0069c994;
-extern unsigned int DAT_0069c99c;
+extern unsigned int page_draw;
+extern unsigned int page_choice_1;
+extern unsigned int page_choice_3;
 extern unsigned char DAT_0069f050;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern unsigned int panel_width;
 extern unsigned int panel_control_count;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00405c90(unsigned char param_1);
-int FUN_00405f00(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int FUN_00406630(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_00406770(unsigned char param_1);
-int FUN_00450010(int param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int add_panel_buttons(unsigned char param_1);
+int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
+int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
+int show_panel(unsigned char param_1);
+int disable_control(int param_1);
 int FUN_004544d0(void);
 int FUN_00457870(void);
 int FUN_00463140(void);
@@ -57,12 +57,12 @@ void FUN_00462e80(void)
     f.local_44[0xd] = 0x79;
     f.local_44[0xe] = 0x75;
     f.local_44[0xf] = 0x69;
-    DAT_0069c99c = 0xffffffff;
-    if (DAT_00695f00 == FUN_004544d0) {
+    page_choice_3 = 0xffffffff;
+    if (page_draw == FUN_004544d0) {
         DAT_00681188 = 0;
         DAT_00681194 = 8;
     }
-    else if (DAT_00695f00 == FUN_00457870) {
+    else if (page_draw == FUN_00457870) {
         DAT_00681188 = 0xb;
         DAT_00681194 = 8;
     }
@@ -73,28 +73,28 @@ void FUN_00462e80(void)
     if (DAT_006909da == 2) {
         LoadStringA(app_instance, 0x2431, &text_buffer, 0xff);
         f.cache1 = (int)&text_buffer;
-        FUN_00405b30(f.cache1, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
+        open_panel(f.cache1, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
     }
     else {
         LoadStringA(app_instance, 0x242c, &text_buffer, 0xff);
         f.cache2 = (int)&text_buffer;
-        FUN_00405b30(f.cache2, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
+        open_panel(f.cache2, 0x140, 0x180, 0, FUN_00463140, FUN_00463a80);
     }
     panel_y = panel_y - 8;
-    FUN_00405c90(1);
+    add_panel_buttons(1);
     LoadStringA(app_instance, 0x12f4, &text_buffer, 0xff);
     f.cache3 = (int)&text_buffer;
-    FUN_00405f00(0, f.cache3, 0, 0, 2, 0x79, 1, 0, 0x5000);
-    FUN_00450010(panel_control_count - 1);
+    add_panel_control(0, f.cache3, 0, 0, 2, 0x79, 1, 0, 0x5000);
+    disable_control(panel_control_count - 1);
     f.local_4c = 0;
     for (; f.local_48 < (int)(unsigned int)DAT_00681194; f.local_48 = f.local_48 + 1) {
-        if ((((DAT_00681188 != 0x13) || ((&DAT_0069f050)[DAT_0069c994 * 0xe78 + f.local_48] != 0)) &&
+        if ((((DAT_00681188 != 0x13) || ((&DAT_0069f050)[page_choice_1 * 0xe78 + f.local_48] != 0)) &&
             ((unsigned int)DAT_00681188 + f.local_48 != 0x12)) && ((unsigned int)DAT_00681188 + f.local_48 != 0x10)) {
-            FUN_00406630((unsigned int)DAT_00681188 + f.local_48, 0x10, f.local_4c * 0x12 + 0x32, panel_width - 0x20,
+            add_panel_hotspot((unsigned int)DAT_00681188 + f.local_48, 0x10, f.local_4c * 0x12 + 0x32, panel_width - 0x20,
                 0x12);
             panel_controls[panel_control_count - 1].key = f.local_44[f.local_4c];
             f.local_4c = f.local_4c + 1;
         }
     }
-    FUN_00406770(0);
+    show_panel(0);
 }

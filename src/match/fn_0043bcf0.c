@@ -9,10 +9,10 @@ extern unsigned char DAT_00717040;
 extern unsigned int active_control;
 extern unsigned short _DAT_00716252;
 extern unsigned short _DAT_00716254;
-int FUN_0040b0a0(void);
+int show_main_page(void);
 int FUN_004499a0(unsigned int param_1);
 int FUN_004ac150(int param_1, char *param_2);
-int FUN_004b4010();
+int play_commentary();
 
 void FUN_0043bcf0(void)
 {
@@ -28,7 +28,7 @@ void FUN_0043bcf0(void)
         FUN_004499a0(1);
         if (0) {
             DAT_0066d40a = 1;
-            FUN_004b4010(0x45, 0, 4, 10, 3, 0, 0);
+            play_commentary(0x45, 0, 4, 10, 3, 0, 0);
         }
         break;
     case 3:
@@ -41,7 +41,7 @@ void FUN_0043bcf0(void)
             if (session_type != 0) {
             }
             else {
-                FUN_0040b0a0();
+                show_main_page();
             }
         }
         break;

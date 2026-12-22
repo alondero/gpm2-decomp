@@ -11,7 +11,7 @@ extern char text_buffer[];
 extern char DAT_00646080[];
 extern int network_mode;
 extern int network_player;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 int sprintf();
 int strlen();
 int FUN_00527180();
@@ -35,7 +35,7 @@ void FUN_00512530(int param_1, int param_2)
         sprintf(f.buf, "%d: %s", FUN_00527180(focus_car), f.text);
     } else {
         strcpy(f.buf, &DAT_00646080[param_2 * 151]);
-        if (network_mode != 0 && network_player == 0 && (DAT_0066e508 & 8) == 0) {
+        if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
             send_packet(0x36, 2, 0xfd, 0, f.buf, strlen(f.buf) + 1);
         }
     }

@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00523930.
 
+#include "track.h"
 #include "car.h"
 #include "chassis.h"
 #include "team.h"
@@ -8,7 +9,6 @@
 extern unsigned char session_type;
 extern short DAT_006811a0;
 extern short DAT_006811aa;
-extern unsigned char DAT_006ac4d1;
 int FUN_004a0a20(int param_1);
 
 void FUN_00523930(int param_1)
@@ -52,7 +52,7 @@ void FUN_00523930(int param_1)
             cars[param_1].field_536 =
                 cars[param_1].field_536 -
                 ((((int)cars[param_1].field_53a >> 2) >> 2) + ((int)cars[param_1].field_53a >> 1));
-            if (DAT_006ac4d1 == 0) {
+            if (current_track.wing_angle == 0) {
                 cars[param_1].field_536 =
                     cars[param_1].field_536 -
                     ((int)cars[param_1].field_53a >> 2);
@@ -66,7 +66,7 @@ void FUN_00523930(int param_1)
             (cars[param_1].field_534)++;
             cars[param_1].field_536 = 8000;
             if (teams[cars[param_1].team].control == 1) {
-                if (DAT_006ac4d1 == 0) {
+                if (current_track.wing_angle == 0) {
                     if (*(short *)(frame.curve + 0x2a) == 5) {
                         cars[param_1].field_536 = 2000;
                     }

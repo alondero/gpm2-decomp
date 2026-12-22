@@ -8,7 +8,7 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
 unsigned int FUN_004f2d90(unsigned int param_1, unsigned int param_2, int param_3)
 {
@@ -23,7 +23,7 @@ unsigned int FUN_004f2d90(unsigned int param_1, unsigned int param_2, int param_
             ff = (int)&title_buffer;
             LoadStringA(app_instance, 0x2712, &text_buffer, 0xff);
             ss = (int)&text_buffer;
-            FUN_0044d760(main_window, ss, ff, 0);
+            show_message(main_window, ss, ff, 0);
         }
         else {
             return 1;

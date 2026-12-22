@@ -5,16 +5,16 @@
 
 extern short DAT_00645d02;
 extern char DAT_0066d410[];
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char team_names[];
 extern char DAT_006b4700[];
-extern char DAT_006b60d0[];
+extern char manufacturer_names[];
 extern char DAT_006daf00[];
 extern short player_team;
 extern char text_colour;
 extern int DAT_006e8b04;
 extern char DAT_00715080;
-extern char DAT_007153fc;
+extern char team_bar_shown;
 extern char DAT_007156f4[];
 extern char DAT_00715700[];
 extern char DAT_007157ec[];
@@ -30,11 +30,11 @@ extern int text_width();
 extern int draw_picture();
 extern int FUN_00409ba0();
 extern int FUN_0040d500();
-extern int FUN_0040d760();
+extern int load_team_logo();
 extern int FUN_00410870();
-extern int FUN_00411d80();
+extern int load_backdrop();
 extern int save_screen();
-extern int FUN_00412760();
+extern int restore_screen();
 extern int FUN_004129e0();
 extern int FUN_00450820();
 extern int FUN_004f16f0();
@@ -42,7 +42,7 @@ extern int FUN_00519640();
 extern int memcpy();
 extern int strcat();
 
-void FUN_0040bd30(char param_1)
+void draw_page_background(char param_1)
 {
 #pragma pack(push, 1)
     struct {
@@ -92,7 +92,7 @@ void FUN_0040bd30(char param_1)
         strcat((int)&_f.local_120, "carint.pcx");
         _f.local_14 = 0x189;
         _f.local_8 = 9;
-        _f.local_124 = DAT_0069c994;
+        _f.local_124 = page_choice_1;
         if (DAT_00645d02 == 5 || DAT_00645d02 == 7) {
             _f.local_1c = 0;
         }
@@ -101,7 +101,7 @@ void FUN_0040bd30(char param_1)
         strcat((int)&_f.local_120, "carext.pcx");
         _f.local_14 = 0x189;
         _f.local_8 = 9;
-        _f.local_124 = DAT_0069c994;
+        _f.local_124 = page_choice_1;
         if (DAT_00645d02 == 5 || DAT_00645d02 == 7) {
             _f.local_1c = 0;
         }
@@ -110,7 +110,7 @@ void FUN_0040bd30(char param_1)
         _f.local_14 = 0x189;
         _f.local_8 = 0x13;
         strcat((int)&_f.local_120, "bench2.pcx");
-        _f.local_124 = DAT_0069c994;
+        _f.local_124 = page_choice_1;
         if (DAT_00645d02 == 5 || DAT_00645d02 == 7) {
             _f.local_1c = 0;
         }
@@ -119,7 +119,7 @@ void FUN_0040bd30(char param_1)
         strcat((int)&_f.local_120, "carsetup.pcx");
         _f.local_14 = 0x189;
         _f.local_8 = 9;
-        _f.local_124 = DAT_0069c994;
+        _f.local_124 = page_choice_1;
         if (DAT_00645d02 == 5 || DAT_00645d02 == 7) {
             _f.local_1c = 0;
         }
@@ -371,9 +371,9 @@ void FUN_0040bd30(char param_1)
         _f.local_1c = 0;
         strcat((int)&_f.local_120, "transpor.pcx");
         _f.local_530 = 1;
-        _f.local_124 = DAT_0069c994;
+        _f.local_124 = page_choice_1;
         _f.local_52c = FUN_004f16f0(_f.local_124);
-        FUN_0040d760();
+        load_team_logo();
         break;
     case 0x31:
         strcat((int)&_f.local_120, "announce.pcx");
@@ -446,7 +446,7 @@ void FUN_0040bd30(char param_1)
         break;
     case 0x39:
         strcat((int)&_f.local_120, "stafflis.pcx");
-        _f.local_124 = DAT_0069c994;
+        _f.local_124 = page_choice_1;
         _f.local_534 = 0x2b;
         _f.local_8 = -1;
         _f.local_530 = 1;
@@ -606,13 +606,13 @@ void FUN_0040bd30(char param_1)
         break;
     }
     if ((DAT_00715080 + 0) != param_1) {
-        FUN_00411d80((int)&_f.local_120, 0x14);
+        load_backdrop((int)&_f.local_120, 0x14);
         if (_f.local_1c != 0) {
             FUN_0040d500();
         }
         switch (param_1) {
         case 0x2d:
-            FUN_00411d80("build.pcx", 0x34);
+            load_backdrop("build.pcx", 0x34);
             FUN_00450820();
             break;
         case 0x43:
@@ -636,7 +636,7 @@ void FUN_0040bd30(char param_1)
         DAT_00715080 = param_1;
     }
     else {
-        FUN_00412760();
+        restore_screen();
     }
     if (_f.local_8 != 0) {
         _f.local_550 = 0;
@@ -674,9 +674,9 @@ void FUN_0040bd30(char param_1)
                 _f.local_18 += 0xe;
                 if (_f.local_52c < 0x10) {
                     text_colour = 0xa;
-                    draw_text((int)(DAT_006b60d0 + _f.local_52c * 0x14), _f.local_18 + 2, _f.local_4 + 2, 9);
+                    draw_text((int)(manufacturer_names + _f.local_52c * 0x14), _f.local_18 + 2, _f.local_4 + 2, 9);
                     text_colour = 0xdc;
-                    draw_text((int)(DAT_006b60d0 + _f.local_52c * 0x14), _f.local_18, _f.local_4, 9);
+                    draw_text((int)(manufacturer_names + _f.local_52c * 0x14), _f.local_18, _f.local_4, 9);
                 }
             }
             text_colour = (char)_f.local_554;
@@ -689,10 +689,10 @@ void FUN_0040bd30(char param_1)
         }
     }
     if (_f.local_1c == 1) {
-        DAT_007153fc = 1;
+        team_bar_shown = 1;
         FUN_00407bb0(player_team, 4);
     }
     else {
-        DAT_007153fc = 0;
+        team_bar_shown = 0;
     }
 }

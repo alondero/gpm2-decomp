@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern short DAT_00645d02;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
@@ -14,14 +14,14 @@ extern int DAT_006e8b04;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-int FUN_00406e20(unsigned char param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ead0(unsigned int param_1);
+int close_panel(unsigned char param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page(unsigned int param_1);
 int FUN_00452cb0(void);
 int FUN_00452f10(unsigned int param_1, int param_2);
 int FUN_004c0fd0(int param_1, int param_2);
 int FUN_004c3df0(void);
-unsigned int FUN_004de2e0(int param_1, unsigned int param_2, unsigned short param_3);
+unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
 int FUN_00504890();
 
 void FUN_00453760(void)
@@ -34,17 +34,17 @@ void FUN_00453760(void)
 
     switch (panel_control) {
     case 1:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_00452cb0();
         break;
     case 0:
-        FUN_00406e20(0);
-        FUN_004de2e0((int)player_team, 0, 0xe, 6, DAT_006e8b04, 0xffffffff);
+        close_panel(0);
+        send_mail((int)player_team, 0, 0xe, 6, DAT_006e8b04, 0xffffffff);
         LoadStringA(app_instance, 0x2221, &title_buffer, 0xff);
         f.cache1 = (int)&title_buffer;
         LoadStringA(app_instance, 0x2227, &text_buffer, 0xff);
         f.cache2 = (int)&text_buffer;
-        FUN_0044d760(main_window, f.cache2, f.cache1, 0);
+        show_message(main_window, f.cache2, f.cache1, 0);
         if (DAT_00645d02 == 10) {
             FUN_004c0fd0((int)player_team, DAT_006e8b04);
             FUN_004c3df0();
@@ -52,9 +52,9 @@ void FUN_00453760(void)
         }
         else {
             teams[player_team].engine_races_left = (unsigned char)DAT_006e8b04;
-            DAT_0069c998 = (int)player_team;
+            page_choice_2 = (int)player_team;
             DAT_006e8b04 = (unsigned int)teams[player_team].engine;
-            FUN_0044ead0(0);
+            show_page(0);
             FUN_00504890((int)player_team, 9, teams[player_team].engine_races_left);
         }
         break;

@@ -3,14 +3,12 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-
-extern unsigned char DAT_0058abc8;
-extern unsigned char DAT_0058abcc;
+#include "window.h"
 
 void FUN_004f56e0(int param_1)
 {
-    if (((param_1 >= 0) && (*(int *)((int)&DAT_0058abcc + param_1 * 0x555a) != 0)) &&
-        (*(int *)(&DAT_0058abc8 + param_1 * 0x555a) != 0)) {
-        ShowWindow(*(HWND *)((int)&DAT_0058abcc + param_1 * 0x555a), 0);
+    if (((param_1 >= 0) && (windows[param_1].handle != 0)) &&
+        (windows[param_1].in_use != 0)) {
+        ShowWindow(*(HWND *)((int)&windows[param_1].handle), 0);
     }
 }

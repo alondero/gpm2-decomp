@@ -10,7 +10,7 @@ extern unsigned int DAT_006e86a0;
 extern unsigned char title_buffer;
 extern unsigned int app_instance;
 int FUN_004080c0(void);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
 unsigned int FUN_00407f50(void)
 {
@@ -48,7 +48,7 @@ unsigned int FUN_00407f50(void)
                 f.title = (int)&title_buffer;
                 LoadStringA(app_instance, 0x12f7, &text_buffer, 0xff);
                 f.caption = (int)&text_buffer;
-                FUN_0044d760(0, f.caption, f.title, 0);
+                show_message(0, f.caption, f.title, 0);
                 return 0;
             }
         }

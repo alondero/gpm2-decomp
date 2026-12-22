@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043e430.
 
-extern char DAT_006b37d0[];
-extern char DAT_006dd500[];
-extern int DAT_00713cf0;
+extern char points_for_place[];
+extern char panel_text[];
+extern int scratch_buffer;
 extern int panel_control;
 extern char DAT_007170d0[];
-extern int FUN_00406830();
-extern int FUN_00406e20();
-extern int FUN_00407470();
+extern int draw_panel_control();
+extern int close_panel();
+extern int refresh_panel();
 extern int FUN_0043cf50();
 extern int FUN_0046f700();
 extern int atoi();
@@ -29,28 +29,28 @@ void FUN_0043e430(void)
 
     _f.local_18 = 0x32;
     _f.local_10 = 0;
-    _f.local_4 = DAT_00713cf0;
+    _f.local_4 = scratch_buffer;
     switch (panel_control) {
     case -1:
         FUN_0046f700(2, 0x16);
         return;
     case 1:
         for (_f.local_14 = 0; _f.local_14 < 0x15; _f.local_14++) {
-            *(short *)(DAT_006b37d0 + _f.local_14 * 2) = *(int *)(_f.local_4);
+            *(short *)(points_for_place + _f.local_14 * 2) = *(int *)(_f.local_4);
             _f.local_4 += 4;
         }
     case 0:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_0043cf50();
         return;
     default:
         _f.local_c = panel_control - 2;
-        _f.local_8 = atoi((int)(DAT_006dd500 + panel_control * 0x32));
+        _f.local_8 = atoi((int)(panel_text + panel_control * 0x32));
         _f.local_8 = _f.local_8 < 0x55 ? _f.local_8 : 0x55;
-        *(short *)(DAT_006b37d0 + _f.local_c * 2) = _f.local_8;
-        sprintf((int)(DAT_006dd500 + panel_control * 0x32), (int)DAT_007170d0, *(short *)(DAT_006b37d0 + _f.local_c * 2));
-        FUN_00406830(panel_control, 0);
-        FUN_00407470();
+        *(short *)(points_for_place + _f.local_c * 2) = _f.local_8;
+        sprintf((int)(panel_text + panel_control * 0x32), (int)DAT_007170d0, *(short *)(points_for_place + _f.local_c * 2));
+        draw_panel_control(panel_control, 0);
+        refresh_panel();
         return;
     }
 }

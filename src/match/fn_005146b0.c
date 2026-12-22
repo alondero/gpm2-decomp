@@ -12,10 +12,10 @@
 
 extern int unused_0;
 extern char weather_now;
-extern char DAT_0066d3b6;
-extern unsigned int DAT_0069c994;
-extern unsigned int DAT_0069c998;
-extern unsigned int DAT_0069c99c;
+extern char target_weather;
+extern unsigned int page_choice_1;
+extern unsigned int page_choice_2;
+extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -54,7 +54,7 @@ void FUN_005146b0(int param_1)
     _f.slot0 = &text_buffer;
     draw_text(_f.slot0, 0x33, 0x195, 0);
     text_colour = 0xb;
-    if ((chassis[DAT_0069c994][DAT_0069c998].unknown_7c[9] & 8) == 8) {
+    if ((chassis[page_choice_1][page_choice_2].unknown_7c[9] & 8) == 8) {
         LoadStringA(app_instance, 0x3acb, &text_buffer, 0xff);
         _f.slot1 = &text_buffer;
         draw_text(_f.slot1, 0x6e, 0x1a5, 0);
@@ -71,7 +71,7 @@ void FUN_005146b0(int param_1)
             draw_text(_f.slot7, 0x6e, 0x1b5, 0);
         }
         else {
-            _f.uVar2 = (unsigned int)cars[DAT_0069c99c].tyres[(unsigned int)cars[DAT_0069c99c].tyre_set].compound;
+            _f.uVar2 = (unsigned int)cars[page_choice_3].tyres[(unsigned int)cars[page_choice_3].tyre_set].compound;
             if (FUN_00487130() != _f.uVar2) {
                 if (_f.uVar2 == 6) {
                     LoadStringA(app_instance, 0x3b68, &text_buffer, 0xff);
@@ -92,7 +92,7 @@ void FUN_005146b0(int param_1)
                     sprintf(_f.local_cc, _f.slot5);
                 }
                 else {
-                    LoadStringA(app_instance, (int)DAT_0066d3b6 + 0x21ca, &text_buffer, 0xff);
+                    LoadStringA(app_instance, (int)target_weather + 0x21ca, &text_buffer, 0xff);
                     _f.slot6 = &text_buffer;
                     sprintf(_f.local_cc, _f.slot6);
                 }

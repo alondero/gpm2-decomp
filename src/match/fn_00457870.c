@@ -8,19 +8,19 @@
 extern short DAT_00645d02;
 extern char text_buffer;
 extern char text_colour;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00409670(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00454370(int param_1);
 int FUN_004548b0(int param_1, int param_2);
 int FUN_00454a30(int param_1, int param_2, int param_3);
 int FUN_00454f30(int param_1);
 int FUN_004654a0(void);
-int FUN_00476150(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
+int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
 
 void FUN_00457870(void)
 {
@@ -40,7 +40,7 @@ void FUN_00457870(void)
     f.hidden_10 = 0x1e240;
     f.hidden_4 = 0x19;
     f.ybase = -0x91;
-    FUN_0040bd30(0xb);
+    draw_page_background(0xb);
     FUN_004654a0();
     FUN_004548b0(0xffffffff, 0);
     FUN_00454a30(0, 6, 0);
@@ -48,7 +48,7 @@ void FUN_00457870(void)
         for (f.local_10 = 0; f.local_10 < 8; f.local_10 = f.local_10 + 1) {
             if (f.local_10 + 0xb != 0x10) {
                 FUN_00409670(f.local_10 * 2 + 1, page_controls[f.local_10 + 5].left,
-                    page_controls[f.local_10 + 5].top, 0x3c, 0x2c, DAT_006e8ed0,
+                    page_controls[f.local_10 + 5].top, 0x3c, 0x2c, page_button_pictures,
                     0x700);
             }
         }
@@ -75,8 +75,8 @@ void FUN_00457870(void)
     LoadStringA(app_instance, 0x19f5, &text_buffer, 0xff);
     f.ccccc = (int)&text_buffer;
     draw_text(f.ccccc, 0xf, f.ybase + 0x110, 0);
-    draw_picture(0, 0x34, 0x6f, 5, 0x2c, DAT_006e8ed0 + 0xe2e0);
-    FUN_00476150(0x32, 0xac, 0x50, 8, 0x50, 100, 4);
+    draw_picture(0, 0x34, 0x6f, 5, 0x2c, page_button_pictures + 0xe2e0);
+    draw_bar(0x32, 0xac, 0x50, 8, 0x50, 100, 4);
     if (DAT_00645d02 != 6) {
         FUN_00454370(0);
     }

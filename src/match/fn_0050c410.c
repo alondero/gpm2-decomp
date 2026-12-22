@@ -4,7 +4,7 @@
 #include "car.h"
 #include "team.h"
 
-extern short DAT_0066d26a;
+extern short car_count;
 extern unsigned char session_type;
 unsigned int FUN_00487130(void);
 int FUN_0050c5f0(void);
@@ -24,7 +24,7 @@ void FUN_0050c410(void)
         FUN_0050c5f0();
     }
     else if (session_type != 4) {
-        for (f.local_c = 0; f.local_c < (DAT_0066d26a+0); f.local_c = f.local_c + 1) {
+        for (f.local_c = 0; f.local_c < (car_count+0); f.local_c = f.local_c + 1) {
             if ((cars[f.local_c].status < 8) &&
                 (teams[cars[f.local_c].team].control == 1)) {
                 f.local_14 = 0;

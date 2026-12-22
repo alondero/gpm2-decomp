@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern short DAT_0066d3b4;
+extern short track_points;
 
 int FUN_004a0930(int param_1, int param_2)
 {
@@ -14,7 +14,7 @@ int FUN_004a0930(int param_1, int param_2)
     }
     if (cars[param_2].track_position <
         cars[param_1].track_position) {
-        iVar1 = ((int)cars[param_2].track_position + (int)DAT_0066d3b4) -
+        iVar1 = ((int)cars[param_2].track_position + (int)track_points) -
             (int)cars[param_1].track_position;
     }
     else {

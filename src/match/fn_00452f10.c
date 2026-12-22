@@ -25,7 +25,7 @@ extern unsigned int app_instance;
 extern char s________0071766c[];
 extern char s_________00717664[];
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
 int strcpy();
@@ -43,7 +43,7 @@ void FUN_00452f10(unsigned int param_1, int param_2)
 
     frame.row_y = param_1 * 0x12 + 0x32;
     if (param_2 != 0) {
-        FUN_00409ad0(panel_x + 0x14, frame.row_y * 1 + panel_y, 100, 0x10, 0x700);
+        shade_area(panel_x + 0x14, frame.row_y * 1 + panel_y, 100, 0x10, 0x700);
     }
     if (param_1 == DAT_006e8b04) {
         text_colour = -0x24;

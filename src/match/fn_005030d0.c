@@ -5,7 +5,7 @@ extern char DAT_0054e6c0[];
 extern int DAT_0054e6c4;
 extern int DAT_0057b2c0;
 extern int DAT_0057b2ce;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char team_names[];
 extern char text_buffer[];
 extern int app_instance;
@@ -55,7 +55,7 @@ int FUN_005030d0(int param_1)
     _f.local_160 = DAT_0054e6c4;
     _f.local_148 = 5;
     _f.local_148 = 0;
-    _f.local_164 = DAT_0069c994;
+    _f.local_164 = page_choice_1;
     strcpy((int)&_f.local_20, (int)team_names);
     if (param_1 == 0) {
         _f.local_24 = 0;
@@ -77,7 +77,7 @@ int FUN_005030d0(int param_1)
         return 0;
     }
     else {
-        if (DAT_0069c994 != 0x63 && FUN_00506790((int)&_f.local_24) == -1) {
+        if (page_choice_1 != 0x63 && FUN_00506790((int)&_f.local_24) == -1) {
             return 0;
         }
         *(int *)DAT_0054e6c0 = _f.local_164;

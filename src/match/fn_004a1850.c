@@ -3,7 +3,7 @@
 
 void FUN_004f6460();
 void FUN_004f5500();
-void FUN_004f81f0();
+void restore_window();
 
 void FUN_004a1850()
 {
@@ -12,6 +12,6 @@ void FUN_004a1850()
     aa = 0;
     FUN_004f6460();
     FUN_004f5500();
-    FUN_004f81f0(0);
+    restore_window(0);
     return;
 }

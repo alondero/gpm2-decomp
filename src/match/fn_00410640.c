@@ -14,7 +14,7 @@ extern unsigned char text_colour;
 extern int app_instance;
 extern short current_year;
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 char * FUN_0040f7c0();
 int FUN_004108b0();
 int sprintf();
@@ -33,7 +33,7 @@ void FUN_00410640(void)
 #pragma pack(pop)
 
     _f.local_120 = 0;
-    FUN_0040bd30(0x5a);
+    draw_page_background(0x5a);
     text_colour = 10;
     LoadStringA(app_instance, 0x241b, &text_buffer, 0xff);
     _f.ff = (int)&text_buffer;

@@ -8,7 +8,7 @@ extern int network_players;
 extern int DAT_00638ba8;
 extern char DAT_00646057[];
 extern char DAT_00646670[];
-extern char DAT_00647460[];
+extern char car_incident[];
 extern char DAT_00651254[];
 extern char DAT_00651258[];
 extern char DAT_0065125a[];
@@ -82,7 +82,7 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = cars[_f.local_338].lap;
                 _f.local_32c++;
-                *(char *)(_f.local_32c) = *(char *)(DAT_00647460 + _f.local_338);
+                *(char *)(_f.local_32c) = *(char *)(car_incident + _f.local_338);
                 _f.local_32c++;
                 *(char *)(_f.local_32c) = *(char *)(DAT_00651258 + _f.local_338 * 0xe);
                 _f.local_32c++;
@@ -168,7 +168,7 @@ void FUN_00531c30(int param_1, int param_2, int param_3)
             _f.local_32c++;
             *(char *)(_f.local_32c) = cars[_f.local_33c].pit_lap[3];
             _f.local_32c++;
-            *(char *)(_f.local_32c) = *(char *)(DAT_00647460 + _f.local_33c);
+            *(char *)(_f.local_32c) = *(char *)(car_incident + _f.local_33c);
             _f.local_32c++;
             memcpy(_f.local_32c, (int)(chassis[cars[_f.local_33c].team][cars[_f.local_33c].seat].condition), 0x28);
             _f.local_32c += 0x28;

@@ -4,7 +4,7 @@
 #include "car.h"
 #include "team.h"
 
-extern char DAT_00647460[];
+extern char car_incident[];
 extern char DAT_00651b50[];
 extern short DAT_0066d40a;
 extern unsigned char session_type;
@@ -14,7 +14,7 @@ extern int app_instance;
 extern char DAT_0071d330[];
 extern int driver_name();
 extern int FUN_00512f50();
-extern int FUN_00520450();
+extern int last_name();
 extern int FUN_00521d40();
 extern int FUN_00527180();
 extern int FUN_00531b00();
@@ -56,7 +56,7 @@ void FUN_005126f0(int param_1, int param_2, int param_3, int param_4)
 
     _f.local_a0 = param_3;
     _f.local_9c = FUN_00527180(param_1);
-    _f.local_a4 = FUN_00520450(driver_name(cars[param_1].driver));
+    _f.local_a4 = last_name(driver_name(cars[param_1].driver));
     switch (param_3) {
     case 0x67:
     case 0x69:
@@ -66,14 +66,14 @@ void FUN_005126f0(int param_1, int param_2, int param_3, int param_4)
             LoadStringA(app_instance, 0x242d, (int)text_buffer, 0xff);
             _f.local_a8 = (int)text_buffer;
             sprintf((int)_f.local_98, _f.local_a8, _f.local_a4);
-            if (*(char *)(DAT_00647460 + param_1) == 0) {
-                *(char *)(DAT_00647460 + param_1) = 1;
-                FUN_00521d40(*(char *)(DAT_00647460 + param_1), strchr((int)_f.local_98, 0));
+            if (*(char *)(car_incident + param_1) == 0) {
+                *(char *)(car_incident + param_1) = 1;
+                FUN_00521d40(*(char *)(car_incident + param_1), strchr((int)_f.local_98, 0));
             }
             else {
-                FUN_00521d40(*(char *)(DAT_00647460 + param_1), strchr((int)_f.local_98, 0));
+                FUN_00521d40(*(char *)(car_incident + param_1), strchr((int)_f.local_98, 0));
             }
-            if (session_type == 2 && DAT_0066d40a == 0 && *(char *)(DAT_00647460 + param_1) == 2) {
+            if (session_type == 2 && DAT_0066d40a == 0 && *(char *)(car_incident + param_1) == 2) {
             }
             else {
                 LoadStringA(app_instance, 0x2404, (int)text_buffer, 0xff);

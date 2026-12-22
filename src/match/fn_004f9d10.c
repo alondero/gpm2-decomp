@@ -12,9 +12,9 @@ extern int DAT_0058a5f8;
 extern int DAT_0058a5fc;
 extern int DAT_0058a600;
 extern int DAT_00638ba8;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern short player_team;
-int FUN_004a1f20(int param_1, int param_2);
+int team_car(int param_1, int param_2);
 int FUN_004f9db0(int param_1);
 int FUN_004f9f00(void);
 int FUN_004fbcb0(void);
@@ -24,19 +24,19 @@ void FUN_004f9d10(void)
 {
     int old_selection;
 
-    old_selection = DAT_0069c998;
-    --DAT_0069c998;
+    old_selection = page_choice_2;
+    --page_choice_2;
     if (old_selection == 0) {
-        DAT_0069c998 = 2;
+        page_choice_2 = 2;
     }
-    DAT_0058a5fc = FUN_004f9db0(DAT_0069c998);
+    DAT_0058a5fc = FUN_004f9db0(page_choice_2);
     if (DAT_0058a5fc == -1) {
         FUN_004fbcb0();
         FUN_005270f0();
     }
     else {
         DAT_0058a600 = (int)(short)player_team;
-        DAT_0058a5f8 = FUN_004a1f20(DAT_0058a5fc, DAT_0058a600);
+        DAT_0058a5f8 = team_car(DAT_0058a5fc, DAT_0058a600);
         DAT_00589ff0 = *(struct car_state_004f9d10 *)DAT_00638ba8;
         FUN_004f9f00();
     }

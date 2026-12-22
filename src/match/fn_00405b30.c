@@ -1,45 +1,45 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00405b30.
 
-extern unsigned int DAT_006be6f0;
-extern unsigned int DAT_006be6f4;
+extern unsigned int panel_draw;
+extern unsigned int panel_handler;
 extern unsigned int panel_y;
-extern unsigned int DAT_006dc704;
+extern unsigned int control_pictures;
 extern unsigned int panel_x;
 extern unsigned char ui_mode;
 extern unsigned int panel_height;
 extern unsigned int panel_width;
 extern unsigned int DAT_006f7374;
-extern unsigned char DAT_00713d00;
+extern unsigned char panel_title;
 extern unsigned int panel_control_count;
 extern unsigned int panel_flags;
 extern unsigned int panel_control;
-extern unsigned int DAT_00715094;
-extern unsigned char DAT_007153fc;
-extern unsigned int DAT_0071b33c;
+extern unsigned int panel_event;
+extern unsigned char team_bar_shown;
+extern unsigned int current_window;
 extern unsigned int _DAT_006e8b00;
 int FUN_00407980(void);
 int FUN_00408280(unsigned int param_1);
 int FUN_00411bf0(unsigned char *param_1);
 int FUN_00451550(void);
-int FUN_004f50e0(int param_1);
+int activate_window(int param_1);
 int strcpy();
 
-void FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6)
+void open_panel(char *param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6)
 {
-    if (DAT_0071b33c != 0) {
-        FUN_004f50e0(0);
+    if (current_window != 0) {
+        activate_window(0);
     }
     FUN_00451550();
-    _DAT_006e8b00 = (unsigned int)(unsigned char)DAT_007153fc;
+    _DAT_006e8b00 = (unsigned int)(unsigned char)team_bar_shown;
     panel_control_count = 0;
     panel_flags = 0;
-    DAT_00715094 = 0;
+    panel_event = 0;
     panel_control = 9999;
-    DAT_006be6f0 = param_5;
-    DAT_006be6f4 = param_6;
-    strcpy(&DAT_00713d00, param_1);
-    FUN_00411bf0(&DAT_00713d00);
+    panel_draw = param_5;
+    panel_handler = param_6;
+    strcpy(&panel_title, param_1);
+    FUN_00411bf0(&panel_title);
     panel_width = param_2 & 0xffe0;
     panel_height = param_3 & 0xffe0;
     if ((param_4 & 2) != 0) {
@@ -60,7 +60,7 @@ void FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, int
         panel_width = 0x260;
         panel_height = 0x1a0;
     }
-    DAT_006f7374 = DAT_006dc704;
+    DAT_006f7374 = control_pictures;
     FUN_00407980();
     ui_mode = 10;
     if ((param_4 & 8) != 0) {

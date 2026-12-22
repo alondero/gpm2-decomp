@@ -9,7 +9,7 @@ extern unsigned int framebuffer;
 extern unsigned int main_window;
 extern unsigned int palette;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
-int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044dae0(int param_1, int param_2);
 
 void FUN_004127b0(int param_1)
@@ -51,5 +51,5 @@ void FUN_004127b0(int param_1)
         }
     }
     ReleaseDC(main_window, mm);
-    FUN_0044d670(0, 0, 0x280, 0x1cc);
+    refresh_area(0, 0, 0x280, 0x1cc);
 }

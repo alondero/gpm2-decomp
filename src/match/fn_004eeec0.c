@@ -20,7 +20,7 @@ extern int DAT_0071b208;
 extern int _DAT_005b0228;
 extern char s_main_d_pcx_0071b25c[];
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004eec70(void);
 int sprintf();
@@ -46,10 +46,10 @@ void FUN_004eeec0(void)
         DAT_005b0238 = 0;
         sprintf(f.filename, s_main_d_pcx_0071b25c, DAT_0071b208);
         if (DAT_0071b208 == 1) {
-            FUN_00411d80(f.filename, 4);
+            load_backdrop(f.filename, 4);
         }
         else {
-            FUN_00411d80(f.filename, 0x14);
+            load_backdrop(f.filename, 0x14);
         }
         DAT_0071b208 = DAT_0071b208 + 1;
         if (0x14 < DAT_0071b208) {

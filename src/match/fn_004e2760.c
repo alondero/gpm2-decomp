@@ -1,9 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e2760.
 
+#include "chassis.h"
+#include "track.h"
+
+extern int unused_0;
 extern short DAT_006b47aa;
 extern short DAT_006b479c;
-extern unsigned char DAT_006ac4d1;
 
 int FUN_004e2760(int first, int second)
 {
@@ -17,14 +20,14 @@ int FUN_004e2760(int first, int second)
     pp = 0;
     mm = (int)(short)*(short *)((char *)&DAT_006b479c + first * 432 + second * 144 +
         ((int)(short)*(short *)((char *)&DAT_006b47aa + first * 432 + second * 144) - 2) * 2);
-    if ((int)DAT_006ac4d1 < 0x20)
+    if ((int)current_track.wing_angle < 0x20)
     {
         if (mm < 0x65 || mm > 0x69)
         {
             pp = 1;
         }
     }
-    else if ((int)DAT_006ac4d1 > 0x3c)
+    else if ((int)current_track.wing_angle > 0x3c)
     {
         if (mm < 0x5b || mm > 0x5f)
         {

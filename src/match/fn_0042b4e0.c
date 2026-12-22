@@ -9,7 +9,7 @@
 extern unsigned char DAT_006b4700;
 extern unsigned short DAT_006b470e;
 extern unsigned char DAT_006b4748;
-extern unsigned short DAT_006b4754;
+extern unsigned short game_options;
 extern unsigned char DAT_006b4756;
 extern unsigned char DAT_006b4757;
 extern unsigned int _DAT_00716122;
@@ -47,12 +47,12 @@ void FUN_0042b4e0(void)
     FUN_004b3460();
     strcpy(&DAT_006b4700, s_main3_pcx_007162d0);
     DAT_006b470e = 0;
-    DAT_006b4754 = 0;
+    game_options = 0;
     DAT_006b4756 = 0x3f;
-    DAT_006b4754 = DAT_006b4754 & 0xfff7;
-    DAT_006b4754 = DAT_006b4754 | 1;
-    DAT_006b4754 = DAT_006b4754 & 0xfffd;
-    DAT_006b4754 = DAT_006b4754 | 0x100;
+    game_options = game_options & 0xfff7;
+    game_options = game_options | 1;
+    game_options = game_options & 0xfffd;
+    game_options = game_options | 0x100;
     _DAT_00716122 = 0xffffffff;
     _DAT_00716126 = 0xffffffff;
     _DAT_0071612a = 0xffffffff;

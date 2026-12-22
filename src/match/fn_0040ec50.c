@@ -8,19 +8,19 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_0040ee70(void);
 int FUN_0040f750(void);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 
 void FUN_0040ec50(void)
 {
     int ff;
     int ss;
-    FUN_0040bd30(0x38);
-    FUN_0044ad40(7, 7, 1);
-    FUN_0044ad40(8, 8, 1);
-    FUN_0044ad40(9, 9, 1);
+    draw_page_background(0x38);
+    frame_controls(7, 7, 1);
+    frame_controls(8, 8, 1);
+    frame_controls(9, 9, 1);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x21f9, &text_buffer, 0xff);
     ff = (int)&text_buffer;

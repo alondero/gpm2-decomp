@@ -10,17 +10,17 @@ void FUN_00523390();
 void FUN_005185a0();
 void FUN_004f55b0();
 void FUN_00520e30();
-void FUN_004f50e0();
-void FUN_00406e20();
+void activate_window();
+void close_panel();
 void FUN_00481230();
 void FUN_004b3f60();
 void FUN_0040fa50();
-void FUN_00411d80();
-void FUN_00412760();
-void FUN_0044ead0();
+void load_backdrop();
+void restore_screen();
+void show_page();
 void FUN_004810e0();
-void FUN_004875a0();
-void FUN_00509e50();
+void resume_race_clock();
+void set_cursor();
 
 void FUN_00518200(void)
 {
@@ -36,21 +36,21 @@ void FUN_00518200(void)
     FUN_005185a0();
     FUN_004f55b0();
     FUN_00520e30();
-    FUN_004f50e0(0);
+    activate_window(0);
     if (DAT_006510d0 == 0x14) {
-        FUN_00406e20(0);
+        close_panel(0);
         FUN_00481230(1);
     } else if (DAT_006510d0 >= 1 && DAT_006510d0 <= 0xa) {
         FUN_004b3f60();
         FUN_0040fa50(1);
-        FUN_00411d80("dumrace.pcx", 0x104);
-        FUN_00406e20(4);
-        FUN_00412760();
+        load_backdrop("dumrace.pcx", 0x104);
+        close_panel(4);
+        restore_screen();
         DAT_005caf60 = 0;
-        FUN_0044ead0(0);
+        show_page(0);
         FUN_004810e0();
     }
     FUN_004f55b0();
-    FUN_004875a0();
-    FUN_00509e50(0x7f00);
+    resume_race_clock();
+    set_cursor(0x7f00);
 }

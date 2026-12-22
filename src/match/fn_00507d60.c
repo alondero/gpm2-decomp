@@ -18,7 +18,7 @@ int FUN_00507e90();
 int FUN_0050a690();
 int FUN_0050ab10();
 int FUN_0050ab80();
-int FUN_00509e50();
+int set_cursor();
 int strcpy();
 __declspec(dllimport) int __stdcall CreateDialogParamA(int instance, int name, int owner, int proc, int param);
 __declspec(dllimport) int __stdcall GetWindowLongA(int window, int index);
@@ -44,7 +44,7 @@ int FUN_00507d60(int param_1, int param_2, int param_3)
         FUN_0050ab10();
         DAT_0055d5d0 = 1;
     }
-    FUN_00509e50(0x7f02);
+    set_cursor(0x7f02);
     DAT_0071b948 = (int)FUN_0050a690;
     if (network_player == 0 || session_type != 0) {
         DAT_0071b94c = SetTimer(0, 1, 0x61a8, DAT_0071b948);

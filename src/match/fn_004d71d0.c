@@ -4,8 +4,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_006dc704;
-extern unsigned int DAT_006e8ed0;
+extern unsigned int control_pictures;
+extern unsigned int page_button_pictures;
 extern unsigned int graphics_buffer;
 extern unsigned char DAT_00705cf0;
 extern char s_general_edy_0071a814[];
@@ -19,9 +19,9 @@ int FUN_004e3460(void);
 
 void FUN_004d71d0(unsigned int param_1)
 {
-    DAT_006dc704 = DAT_006e8ed0;
+    control_pictures = page_button_pictures;
     load_file(s_handfont_edy_0071a804, &DAT_00705cf0, 0xe000);
-    load_file(s_general_edy_0071a814, DAT_006dc704, 0xb9a0);
+    load_file(s_general_edy_0071a814, control_pictures, 0xb9a0);
     load_file(s_resulcar_edy_0071a820, graphics_buffer, 0xd4f8);
     switch(param_1) {
     case 0:

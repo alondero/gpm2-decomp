@@ -8,9 +8,9 @@
 #undef sprintf
 #undef strcpy
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char DAT_0069ced4;
 extern char DAT_0069f16c;
 extern char DAT_006b2250;
@@ -24,12 +24,12 @@ extern char DAT_00717818;
 extern char s__d____0071781c[];
 extern char s_str_00718770[];
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004568d0(int param_1);
 int FUN_0045b510(int param_1, int param_2, int param_3);
-unsigned char * FUN_0045b630(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
-unsigned char * FUN_004a63f0(unsigned int param_1, unsigned int param_2);
+unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
+unsigned char * prefixed_money_text(unsigned int param_1, unsigned int param_2);
 int sprintf();
 int strcpy();
 
@@ -51,22 +51,22 @@ void FUN_00456520(int param_1, int param_2)
     } f;
 
     if (param_2 != 0) {
-        FUN_00409ad0(panel_x + 0x14, ((param_1 * 0x12 + 0x32) | 0) + panel_y, 0x118, 0x12, 0x700);
+        shade_area(panel_x + 0x14, ((param_1 * 0x12 + 0x32) | 0) + panel_y, 0x118, 0x12, 0x700);
     }
-    f.uVar1 = (unsigned int)(unsigned char)(&DAT_0069f16c)[((player_team * 0xe78 + param_1) * 1) + DAT_0069c99c * 0x10];
+    f.uVar1 = (unsigned int)(unsigned char)(&DAT_0069f16c)[((player_team * 0xe78 + param_1) * 1) + page_choice_3 * 0x10];
     if (f.uVar1 != 0x10) {
-        f.local_34 = (char *)FUN_0045b630(DAT_0069c994, DAT_0069c998, DAT_0069c99c, f.uVar1, &f.local_38);
+        f.local_34 = (char *)part_name(page_choice_1, page_choice_2, page_choice_3, f.uVar1, &f.local_38);
         if (*f.local_34 != '-') {
-            f.table_value = *(int *)(&DAT_006b2250 + (DAT_0069c99c * 0x10 + 0 + f.uVar1) * 6);
+            f.table_value = *(int *)(&DAT_006b2250 + (page_choice_3 * 0x10 + 0 + f.uVar1) * 6);
             if (f.table_value == 0) {
                 LoadStringA(app_instance, 900, &text_buffer, 0xff);
                 f.cached_384 = (int)&text_buffer;
                 strcpy(f.local_60, (char *)f.cached_384);
             }
             else {
-                strcpy(f.local_60, (char *)FUN_004a63f0(&DAT_00717818, f.table_value));
+                strcpy(f.local_60, (char *)prefixed_money_text(&DAT_00717818, f.table_value));
             }
-            if (*(char *)((int)&DAT_0069ced4 + DAT_0069c99c) < param_1) {
+            if (*(char *)((int)&DAT_0069ced4 + page_choice_3) < param_1) {
                 f.local_30 = 100;
             }
             else {
@@ -76,11 +76,11 @@ void FUN_00456520(int param_1, int param_2)
                 f.local_30 = 0xdc;
             }
             draw_panel_text(f.local_34, 0x14, param_1 * 0x12 + 0x32, 0, f.local_30);
-            if (DAT_0069c99c == 10) {
+            if (page_choice_3 == 10) {
                 LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
                 f.cached_385_if = (int)&text_buffer;
                 sprintf(f.local_2c, (char *)f.cached_385_if,
-                    (int)*(short *)(&DAT_006b2254 + (DAT_0069c99c * 0x10 + 0 + f.uVar1) * 6));
+                    (int)*(short *)(&DAT_006b2254 + (page_choice_3 * 0x10 + 0 + f.uVar1) * 6));
                 draw_panel_text(f.local_2c, 0xe6, param_1 * 0x12 + 0x32, 0, f.local_30);
                 draw_panel_text(f.local_60, 0x6e, param_1 * 0x12 + 0x32, 0, f.local_30);
                 LoadStringA(app_instance, 0x12e0, &text_buffer, 0xff);
@@ -92,10 +92,10 @@ void FUN_00456520(int param_1, int param_2)
                 LoadStringA(app_instance, 0x385, &text_buffer, 0xff);
                 f.cached_385_else = (int)&text_buffer;
                 sprintf(f.local_2c, (char *)f.cached_385_else,
-                    (int)*(short *)(&DAT_006b2254 + (DAT_0069c99c * 0x10 + 0 + f.uVar1) * 6));
+                    (int)*(short *)(&DAT_006b2254 + (page_choice_3 * 0x10 + 0 + f.uVar1) * 6));
                 draw_panel_text(f.local_2c, 0x104, param_1 * 0x12 + 0x32, 0, f.local_30);
                 draw_panel_text(f.local_60, 0x82, param_1 * 0x12 + 0x32, 0, f.local_30);
-                f.merged_temp = FUN_0045b510(DAT_0069c994, DAT_0069c99c, param_1);
+                f.merged_temp = FUN_0045b510(page_choice_1, page_choice_3, param_1);
                 sprintf(f.local_2c, s__d____0071781c, f.merged_temp);
                 draw_panel_text(f.local_2c, 200, param_1 * 0x12 + 0x32, 0, f.local_30);
             }

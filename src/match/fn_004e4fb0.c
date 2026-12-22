@@ -15,7 +15,7 @@ extern char s_records_dat_0071abb0[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00465570(unsigned int param_1);
 
 void FUN_004e4fb0(void)
@@ -38,7 +38,7 @@ void FUN_004e4fb0(void)
     s.local_24[4] = 0x17c;
     s.local_24[5] = 0x1c2;
     s.local_24[6] = 0x208;
-    FUN_0040bd30(0x69);
+    draw_page_background(0x69);
     if (DAT_00645d02 != 0) {
         FUN_00465570(s_Grand_Prix_Manager_2_00715030);
     }

@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00453970.
 
 extern int DAT_00589fdc;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern short player_team;
 int FUN_00453c40(void);
 int FUN_00457140(void);
@@ -14,7 +14,7 @@ int FUN_0046a170(void);
 
 void FUN_00453970(unsigned int param_1)
 {
-    DAT_0069c994 = (int)player_team;
+    page_choice_1 = (int)player_team;
     switch(param_1) {
     case 0:
         FUN_00453c40();

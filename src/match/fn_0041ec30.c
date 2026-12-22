@@ -8,8 +8,8 @@
 #include "staff.h"
 #include "team.h"
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char mechanic_names;
 extern char team_names;
 extern char engineer_names;
@@ -53,12 +53,12 @@ void FUN_0041ec30(int param_1, int param_2)
     frame.cache = (int)&text_buffer;
     strcpy(frame.text, (char *)frame.cache);
     frame.y = frame.y + (param_1 << 4);
-    if ((param_1 == -1) && (DAT_0069c994 == 0)) {
+    if ((param_1 == -1) && (page_choice_1 == 0)) {
         LoadStringA(app_instance, 0x1942, &text_buffer, 0xff);
         frame.rowtext = (int)&text_buffer;
         frame.name = &team_names + (unsigned int)teams[player_team].name * 0x14;
         frame.value = -1;
-        if (DAT_0069c998 == -1) {
+        if (page_choice_2 == -1) {
             frame.color = 0xdc;
         }
         else {
@@ -66,7 +66,7 @@ void FUN_0041ec30(int param_1, int param_2)
         }
     }
     else {
-        if (DAT_0069c994 == 0) {
+        if (page_choice_1 == 0) {
             frame.dead8 = 0xf;
         }
         else {
@@ -74,7 +74,7 @@ void FUN_0041ec30(int param_1, int param_2)
             frame.dead8 = 0x20;
         }
         frame.row = param_1;
-        if (DAT_0069c998 + DAT_0069c994 == frame.row) {
+        if (page_choice_2 + page_choice_1 == frame.row) {
             frame.color = 0xdc;
         }
         else {

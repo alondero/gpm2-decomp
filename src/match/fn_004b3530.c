@@ -8,7 +8,7 @@
 
 extern unsigned int DAT_005caf60;
 extern unsigned int DAT_0061b258;
-extern unsigned short DAT_006b4754;
+extern unsigned short game_options;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern char s_end_play_music_sample_00719448[];
@@ -17,13 +17,13 @@ int FUN_004b3690(unsigned int param_1, LPCSTR param_2);
 int FUN_004b81e0(void);
 int strcpy();
 
-void FUN_004b3530(int param_1)
+void play_music(int param_1)
 {
     int ff;
     char local_18 [20];
 
     param_1 = param_1 > 0 ? param_1 : 0;
-    if ((DAT_006b4754 & 1) != 0) {
+    if ((game_options & 1) != 0) {
         if ((param_1 + 0 == DAT_005caf60) && (DAT_0061b258 == 0)) {
             FUN_004b81e0(s_play_music_sample__early_exit_00719428);
             return;

@@ -17,9 +17,9 @@ extern char DAT_006adb20[];
 extern char designer_names[];
 extern char driver_names[];
 extern char commercial_manager_names[];
-extern char DAT_006b37d0[];
+extern char points_for_place[];
 extern char DAT_006b3d30[];
-extern char DAT_006b60d0[];
+extern char manufacturer_names[];
 extern char DAT_00716250[];
 extern char DAT_007191d8[];
 extern char manager_names[];
@@ -63,7 +63,7 @@ int FUN_004afd40(int param_1)
     if (_lwrite(param_1, (int)DAT_00716250, 0xc) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006b37d0, 0x2c) == -1) {
+    if (_lwrite(param_1, (int)points_for_place, 0x2c) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)team_names, 0x118) == -1) {
@@ -87,7 +87,7 @@ int FUN_004afd40(int param_1)
     if (_lwrite(param_1, (int)engine_names, 0x140) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_006b60d0, 0x140) == -1) {
+    if (_lwrite(param_1, (int)manufacturer_names, 0x140) == -1) {
         return 0;
     }
     FUN_004adac0(param_1, (int)manager_names, 0x10);

@@ -7,8 +7,8 @@
 #include "team.h"
 
 extern int DAT_0067dc3c;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
@@ -17,10 +17,10 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-int FUN_0040b0a0(void);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+int show_main_page(void);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int icon_bar_action(void);
 int FUN_0047b280(void);
 int FUN_0047e8e0(void);
 int FUN_004d77a0(void);
@@ -34,11 +34,11 @@ void FUN_00479e70(void)
         int local_8;
     } frame;
 
-    if (DAT_0069c998 == 0) {
+    if (page_choice_2 == 0) {
         switch(active_control) {
         case 0:
             FUN_004d77a0();
-            FUN_00409dc0(0);
+            advance_game(0);
             break;
         case 1:
             FUN_004d77a0();
@@ -46,7 +46,7 @@ void FUN_00479e70(void)
                 FUN_0047e8e0();
             }
             else {
-                FUN_0040b0a0();
+                show_main_page();
             }
             break;
         default:
@@ -58,7 +58,7 @@ void FUN_00479e70(void)
             }
             if (frame.local_8 >= 100) {
                 FUN_004d77a0();
-                FUN_00450ad0();
+                icon_bar_action();
                 break;
             }
             {
@@ -68,13 +68,13 @@ void FUN_00479e70(void)
                 else {
                     frame.local_c = page_controls[active_control].value;
                 }
-                DAT_0069c99c = frame.local_c - 0x14;
-                if (teams[player_team].sponsor[DAT_0069c99c] != 0xff) {
+                page_choice_3 = frame.local_c - 0x14;
+                if (teams[player_team].sponsor[page_choice_3] != 0xff) {
                     LoadStringA(app_instance, 0x187b, &title_buffer, 0xff);
                     frame.ff = (int)&title_buffer;
                     LoadStringA(app_instance, 0x187a, &text_buffer, 0xff);
                     frame.ss = (int)&text_buffer;
-                    FUN_0044d760(main_window, frame.ss, frame.ff, 0);
+                    show_message(main_window, frame.ss, frame.ff, 0);
                 }
                 else {
                     FUN_0047b280();

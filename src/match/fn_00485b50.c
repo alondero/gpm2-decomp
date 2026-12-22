@@ -5,19 +5,19 @@
 #include <windows.h>
 #include "car.h"
 
-extern short DAT_0066d26a;
+extern short car_count;
 extern int panel_control;
 extern int active_control;
 extern int _DAT_00645fcc;
-int FUN_00406e20(unsigned char param_1);
+int close_panel(unsigned char param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_00485500(void);
 int FUN_00485690(unsigned int param_1);
 unsigned int FUN_00485fc0(int param_1);
 int FUN_004f5770(int param_1);
-int FUN_004f58c0(int param_1);
-int FUN_004f86d0(int param_1);
-int FUN_004f8830(void);
+int find_window(int param_1);
+int push_window(int param_1);
+int pop_window(void);
 int FUN_00527180(int param_1);
 
 void FUN_00485b50(void)
@@ -32,8 +32,8 @@ void FUN_00485b50(void)
     f.original = _DAT_00645fcc > 0 ? _DAT_00645fcc : 0;
     f.selection = 0;
     f.threshold = 0;
-    FUN_004f86d0(0);
-    FUN_00406e20(4);
+    push_window(0);
+    close_panel(4);
     if (panel_control == 0) {
         _DAT_00645fcc = -1;
         active_control = 1;
@@ -42,7 +42,7 @@ void FUN_00485b50(void)
     else if (panel_control == 0x3df) {
         f.baseline = FUN_00527180(f.original);
         f.threshold = -1;
-        for (_DAT_00645fcc = 0; _DAT_00645fcc < DAT_0066d26a; _DAT_00645fcc = _DAT_00645fcc + 1) {
+        for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (FUN_00485fc0(_DAT_00645fcc) != 0) {
                 if (FUN_00527180(_DAT_00645fcc) < f.baseline) {
                     if (f.threshold < FUN_00527180(_DAT_00645fcc)) {
@@ -60,7 +60,7 @@ void FUN_00485b50(void)
     else if (panel_control == 0x3e0) {
         f.threshold = 9999;
         f.baseline = FUN_00527180(f.original);
-        for (_DAT_00645fcc = 0; _DAT_00645fcc < DAT_0066d26a; _DAT_00645fcc = _DAT_00645fcc + 1) {
+        for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (FUN_00485fc0(_DAT_00645fcc) != 0) {
                 if (f.baseline < FUN_00527180(_DAT_00645fcc)) {
                     if (FUN_00527180(_DAT_00645fcc) < f.threshold) {
@@ -77,7 +77,7 @@ void FUN_00485b50(void)
     }
     else if (panel_control == 3) {
         f.threshold = -1;
-        for (_DAT_00645fcc = 0; _DAT_00645fcc < DAT_0066d26a; _DAT_00645fcc = _DAT_00645fcc + 1) {
+        for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (((FUN_00485fc0(_DAT_00645fcc) != 0) &&
                 (((cars[_DAT_00645fcc].position) | 0) <
                 cars[f.original].position)) &&
@@ -93,7 +93,7 @@ void FUN_00485b50(void)
     }
     else if (panel_control == 4) {
         f.threshold = 9999;
-        for (_DAT_00645fcc = 0; _DAT_00645fcc < DAT_0066d26a; _DAT_00645fcc = _DAT_00645fcc + 1) {
+        for (_DAT_00645fcc = 0; _DAT_00645fcc < car_count; _DAT_00645fcc = _DAT_00645fcc + 1) {
             if (((FUN_00485fc0(_DAT_00645fcc) != 0) &&
                 (cars[f.original].position <
                 ((cars[_DAT_00645fcc].position) | 0))) &&
@@ -109,7 +109,7 @@ void FUN_00485b50(void)
     }
     if (_DAT_00645fcc == -1) {
         show_area(0, 0, 0x280, 0x1cc);
-        FUN_004f5770(FUN_004f58c0(1));
+        FUN_004f5770(find_window(1));
     }
-    FUN_004f8830();
+    pop_window();
 }

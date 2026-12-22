@@ -9,20 +9,18 @@
 #undef sprintf
 #undef strcat
 #undef strcpy
+#include "engine.h"
+#include "track.h"
 #include "staff.h"
 #include "driver.h"
 #include "team.h"
 
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char mechanic_names;
-extern unsigned char DAT_0069defd;
-extern unsigned char DAT_0069defe;
 extern unsigned char engineer_names;
 extern unsigned char designer_names;
 extern unsigned char commercial_manager_names;
-extern unsigned char DAT_006b60d0;
-extern unsigned char DAT_006b65f0;
-extern unsigned char DAT_006b6604;
+extern unsigned char manufacturer_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned char title_buffer;
@@ -41,14 +39,14 @@ extern char s__s___s_0071aaac[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 unsigned char * FUN_0042aef0(int param_1, int param_2);
-int FUN_00441650(int param_1);
-int FUN_004416b0(int param_1);
-int FUN_00441710(int param_1);
-int FUN_00441770(int param_1);
+int find_designer(int param_1);
+int find_engineer(int param_1);
+int find_mechanic(int param_1);
+int find_commercial_manager(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_00450ad0(void);
+int icon_bar_action(void);
 char * trim_name(char *param_1, char *param_2);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
@@ -91,7 +89,7 @@ void FUN_004e3510(void)
     } f;
 
     f.switchi = 0;
-    FUN_0040bd30(0x39);
+    draw_page_background(0x39);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b3b, &title_buffer, 0xff);
     f.slot20 = &title_buffer;
@@ -151,30 +149,30 @@ void FUN_004e3510(void)
         f.local_60[0] = 0;
         switch(f.switchi) {
         case 0:
-            strcpy(f.local_bc, (&manager_names)[teams[DAT_0069c994].manager]
+            strcpy(f.local_bc, (&manager_names)[teams[page_choice_1].manager]
                 );
             draw_text(f.local_bc, 0x9e, 0x5a, 0);
             break;
         case 1:
             sprintf(f.local_bc, s__s___s_0071aaac,
-                &DAT_006b65f0 + (unsigned int)teams[DAT_0069c994].home_circuit * 0x94,
+                tracks[(unsigned int)teams[page_choice_1].home_circuit].name,
                 (&country_names)
-                [*(short *)(&DAT_006b6604 + (unsigned int)teams[DAT_0069c994].home_circuit * 0x94)]
+                [tracks[(unsigned int)teams[page_choice_1].home_circuit].country]
                 );
             draw_text(f.local_bc, 0x169, 0x5a, 0);
             break;
         case 2:
-            f.iVar3 = FUN_00441650(DAT_0069c994);
+            f.iVar3 = find_designer(page_choice_1);
             strcpy(f.local_bc, &designer_names + (char)designers[f.iVar3].id * 0x14);
             if (0 < designers[f.iVar3].contract_left) {
-                f.iVar3 = (unsigned int)teams[DAT_0069c994].contracts[0].person;
+                f.iVar3 = (unsigned int)teams[page_choice_1].contracts[0].person;
                 if (f.iVar3 == 0x21) {
                     LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
                     f.slot12 = &text_buffer;
                     strcpy(f.local_60, f.slot12);
                 }
                 else if (f.iVar3 == 0x20) {
-                    strcpy(f.local_60, (char *)&teams[DAT_0069c994] + 0x3c6);
+                    strcpy(f.local_60, (char *)&teams[page_choice_1] + 0x3c6);
                 }
                 else {
                     strcpy(f.local_60, &designer_names + (char)designers[f.iVar3].id * 0x14);
@@ -187,17 +185,17 @@ void FUN_004e3510(void)
             draw_text(f.local_60, 0x14d, 0x8e, 0);
             break;
         case 3:
-            f.iVar3 = FUN_004416b0(DAT_0069c994);
+            f.iVar3 = find_engineer(page_choice_1);
             strcpy(f.local_bc, &engineer_names + (char)engineers[f.iVar3].id * 0x14);
             if (0 < engineers[f.iVar3].contract_left) {
-                f.iVar3 = (unsigned int)teams[DAT_0069c994].contracts[1].person;
+                f.iVar3 = (unsigned int)teams[page_choice_1].contracts[1].person;
                 if (f.iVar3 == 0x21) {
                     LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
                     f.slot13 = &text_buffer;
                     strcpy(f.local_60, f.slot13);
                 }
                 else if (f.iVar3 == 0x20) {
-                    strcpy(f.local_60, (char *)&teams[DAT_0069c994] + 0x3fa);
+                    strcpy(f.local_60, (char *)&teams[page_choice_1] + 0x3fa);
                 }
                 else {
                     strcpy(f.local_60, &engineer_names + (char)engineers[f.iVar3].id * 0x14);
@@ -210,17 +208,17 @@ void FUN_004e3510(void)
             draw_text(f.local_60, 0x14d, 0xa2, 0);
             break;
         case 4:
-            f.iVar3 = FUN_00441710(DAT_0069c994);
+            f.iVar3 = find_mechanic(page_choice_1);
             strcpy(f.local_bc, &mechanic_names + (char)designers[f.iVar3].id * 0x14);
             if (0 < mechanics[f.iVar3].contract_left) {
-                f.iVar3 = (unsigned int)teams[DAT_0069c994].contracts[2].person;
+                f.iVar3 = (unsigned int)teams[page_choice_1].contracts[2].person;
                 if (f.iVar3 == 0x21) {
                     LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
                     f.slot14 = &text_buffer;
                     strcpy(f.local_60, f.slot14);
                 }
                 else if (f.iVar3 == 0x20) {
-                    strcpy(f.local_60, (char *)&teams[DAT_0069c994] + 0x42e);
+                    strcpy(f.local_60, (char *)&teams[page_choice_1] + 0x42e);
                 }
                 else {
                     strcpy(f.local_60, &mechanic_names + (char)mechanics[f.iVar3].id * 0x14);
@@ -233,17 +231,17 @@ void FUN_004e3510(void)
             draw_text(f.local_60, 0x14d, 0xb6, 0);
             break;
         case 5:
-            f.iVar3 = FUN_00441770(DAT_0069c994);
+            f.iVar3 = find_commercial_manager(page_choice_1);
             strcpy(f.local_bc, &commercial_manager_names + (char)designers[f.iVar3].id * 0x14);
             if (0 < commercial_managers[f.iVar3].contract_left) {
-                f.iVar3 = (unsigned int)teams[DAT_0069c994].contracts[3].person;
+                f.iVar3 = (unsigned int)teams[page_choice_1].contracts[3].person;
                 if (f.iVar3 == 0x21) {
                     LoadStringA(app_instance, 0x21ff, &text_buffer, 0xff);
                     f.slot15 = &text_buffer;
                     strcpy(f.local_60, f.slot15);
                 }
                 else if (f.iVar3 == 0x20) {
-                    strcpy(f.local_60, (char *)&teams[DAT_0069c994] + 0x462);
+                    strcpy(f.local_60, (char *)&teams[page_choice_1] + 0x462);
                 }
                 else {
                     strcpy(f.local_60, &commercial_manager_names + (char)commercial_managers[f.iVar3].id * 0x14);
@@ -256,21 +254,19 @@ void FUN_004e3510(void)
             draw_text(f.local_60, 0x14d, 0xca, 0);
             break;
         case 6:
-            trim_name(&DAT_006b60d0 +
-                (char)(&DAT_0069defd)[(unsigned int)teams[DAT_0069c994].engine * 0x20] *
+            trim_name(&manufacturer_names +
+                engines[(unsigned int)teams[page_choice_1].engine].manufacturer *
                 0x14, f.local_bc);
             strcat(f.local_bc, &DAT_0071aab4);
             strcat(f.local_bc, (&country_names)
-                [*(short *)(&DAT_0069defe +
-                (unsigned int)teams[DAT_0069c994].engine * 0x20)]);
-            f.bVar1 = teams[DAT_0069c994].field_007;
-            if (teams[DAT_0069c994].engine_races_left != 16) {
-                trim_name(&DAT_006b60d0 + (unsigned int)teams[DAT_0069c994].engine_races_left * 0x14,
+                [engines[(unsigned int)teams[page_choice_1].engine].country]);
+            f.bVar1 = teams[page_choice_1].engine_seasons;
+            if (teams[page_choice_1].engine_races_left != 16) {
+                trim_name(&manufacturer_names + (unsigned int)teams[page_choice_1].engine_races_left * 0x14,
                     f.local_60);
                 strcat(f.local_60, &DAT_0071aab8);
                 strcat(f.local_60, (&country_names)
-                    [*(short *)(&DAT_0069defe +
-                    (unsigned int)teams[DAT_0069c994].engine_races_left * 0x20)]);
+                    [engines[(unsigned int)teams[page_choice_1].engine_races_left].country]);
             }
             else if (0 <= f.bVar1) {
                 LoadStringA(app_instance, 0x106a, &text_buffer, 0xff);
@@ -283,14 +279,14 @@ void FUN_004e3510(void)
         case 7:
         case 8:
         case 9:
-            f.iVar3 = find_driver(DAT_0069c994, f.switchi - 7) - 1;
+            f.iVar3 = find_driver(page_choice_1, f.switchi - 7) - 1;
             if (f.iVar3 < 0) break;
             LoadStringA(app_instance, 0x22c8, &text_buffer, 0xff);
             f.slot17 = &text_buffer;
             sprintf(f.local_bc, f.slot17, driver_name(f.iVar3),
                 (unsigned int)drivers[f.iVar3].contract_races_left);
             draw_text(f.local_bc, 0x7c, (f.switchi - 7) * 0x14 + 0x10c, 0);
-            f.pbVar5 = (unsigned char *)FUN_0042aef0(DAT_0069c994, f.switchi - 7);
+            f.pbVar5 = (unsigned char *)FUN_0042aef0(page_choice_1, f.switchi - 7);
             if (f.pbVar5[0x30] != 0) {
                 f.iVar3 = (unsigned int)*f.pbVar5;
                 if (f.iVar3 < 0x4e) {
@@ -307,29 +303,29 @@ void FUN_004e3510(void)
             }
             break;
         case 10:
-            sprintf(f.local_bc, &DAT_0071aabc, (unsigned int)teams[DAT_0069c994].season_wins);
+            sprintf(f.local_bc, &DAT_0071aabc, (unsigned int)teams[page_choice_1].season_wins);
             draw_text(f.local_bc, 0xd4, 0x158, 0);
             break;
         case 0xb:
-            sprintf(f.local_bc, &DAT_0071aac0, (unsigned int)teams[DAT_0069c994].season_seconds);
+            sprintf(f.local_bc, &DAT_0071aac0, (unsigned int)teams[page_choice_1].season_seconds);
             draw_text(f.local_bc, 0xd4, 0x16c, 0);
             break;
         case 0xc:
-            sprintf(f.local_bc, &DAT_0071aac4, (unsigned int)teams[DAT_0069c994].season_thirds);
+            sprintf(f.local_bc, &DAT_0071aac4, (unsigned int)teams[page_choice_1].season_thirds);
             draw_text(f.local_bc, 0xd4, 0x180, 0);
             break;
         case 0xd:
-            sprintf(f.local_bc, &DAT_0071aac8, (unsigned int)teams[DAT_0069c994].points);
+            sprintf(f.local_bc, &DAT_0071aac8, (unsigned int)teams[page_choice_1].points);
             draw_text(f.local_bc, 0x1cc, 0x158, 0);
             break;
         case 0xe:
-            sprintf(f.local_bc, &DAT_0071aacc, teams[DAT_0069c994].position + 1);
+            sprintf(f.local_bc, &DAT_0071aacc, teams[page_choice_1].position + 1);
             draw_text(f.local_bc, 0x1cc, 0x178, 0);
             break;
         default:
-            FUN_00450ad0();
+            icon_bar_action();
             break;
         }
     }
-    draw_picture(teams[DAT_0069c994].livery, 0x192, 0x30, 0x80, 0x1e, graphics_buffer);
+    draw_picture(teams[page_choice_1].livery, 0x192, 0x30, 0x80, 0x1e, graphics_buffer);
 }

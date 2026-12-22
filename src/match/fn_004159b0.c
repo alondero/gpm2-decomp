@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern unsigned char DAT_006b7588;
 extern char text_buffer;
 extern short player_team;
@@ -14,7 +14,7 @@ extern int panel_control_count;
 int draw_panel_text();
 unsigned char * driver_name(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 
 void FUN_004159b0(void)
 {
@@ -28,7 +28,7 @@ void FUN_004159b0(void)
 
     f.loop = 0;
     f.x = 0x6e;
-    FUN_0044ad40(1, panel_control_count - 1, 1);
+    frame_controls(1, panel_control_count - 1, 1);
     for (; f.loop < 3; f.loop = f.loop + 1) {
         if (DAT_006b7588 == f.loop) {
             text_colour = -0x24;
@@ -47,5 +47,5 @@ void FUN_004159b0(void)
     LoadStringA(app_instance, 0x1fdb, &text_buffer, 0xff);
     f.cache2 = (int)&text_buffer;
     draw_panel_text(f.cache2, 0x14, 0x6e, 0, 0xdc);
-    draw_panel_text(driver_name(find_driver((int)player_team, DAT_0069c998) - 1), 0x14, 0x7e, 0, 100);
+    draw_panel_text(driver_name(find_driver((int)player_team, page_choice_2) - 1), 0x14, 0x7e, 0, 100);
 }

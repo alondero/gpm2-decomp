@@ -3,13 +3,13 @@
 
 void FUN_004119f0();
 void FUN_0050ab30();
-void FUN_00509e50();
+void set_cursor();
 void FUN_004117b0();
 
 void __stdcall FUN_00411780(int param_1, int param_2, int param_3, int param_4)
 {
     FUN_004119f0();
     FUN_0050ab30();
-    FUN_00509e50(0x7f00);
+    set_cursor(0x7f00);
     FUN_004117b0();
 }

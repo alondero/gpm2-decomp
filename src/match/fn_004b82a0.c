@@ -1,27 +1,28 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b82a0.
 
+#include "track.h"
 #include "staff.h"
 #include "chassis.h"
 #include "driver.h"
 #include "team.h"
 
 extern int network_mode;
-extern char DAT_005c80e0[];
+extern char mail_count[];
 extern char DAT_005ca000;
 extern char DAT_005ca0a0[];
 extern char DAT_005ca0b0[];
 extern char DAT_005caf40;
-extern unsigned char DAT_00638ba7;
+extern unsigned char pole_driver;
 extern char weather_now;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char DAT_0069ced4[];
 extern char DAT_0069cee7[];
 extern unsigned short DAT_0069cefc;
 extern unsigned short DAT_0069cefe;
 extern int DAT_0069cf08;
-extern char DAT_0069cf0e[];
+extern char season_tracks[];
 extern char DAT_0069d24c[];
 extern char DAT_0069d254[];
 extern char DAT_0069d25e[];
@@ -131,14 +132,14 @@ extern char DAT_00718278[];
 extern int DAT_0071a7ec;
 struct block_148 { char bytes[148]; };
 extern int change_cash();
-extern int FUN_0040d760();
+extern int load_team_logo();
 extern int FUN_0041a3d0();
 extern int FUN_0041a610();
 extern int FUN_0042ae40();
-extern int FUN_00441650();
-extern int FUN_004416b0();
-extern int FUN_00441710();
-extern int FUN_00441770();
+extern int find_designer();
+extern int find_engineer();
+extern int find_mechanic();
+extern int find_commercial_manager();
 extern int find_driver();
 extern int FUN_00455c60();
 extern int FUN_00474f00();
@@ -148,7 +149,7 @@ extern int FUN_0047e7f0();
 extern int FUN_004ab610();
 extern int FUN_004ab680();
 extern int FUN_004ab760();
-extern int FUN_004b3530();
+extern int play_music();
 extern int FUN_004bba90();
 extern int FUN_004bbba0();
 extern int FUN_004bbd30();
@@ -169,7 +170,7 @@ extern int FUN_004c8a80();
 extern int FUN_004c9230();
 extern int FUN_004c95b0();
 extern int FUN_004c9870();
-extern int FUN_004c9950();
+extern int newest_part();
 extern int FUN_004cbd90();
 extern int FUN_004cdda0();
 extern int FUN_004ce040();
@@ -178,10 +179,10 @@ extern int FUN_004ce400();
 extern int FUN_004ce4c0();
 extern int FUN_004d1750();
 extern int FUN_004d1c00();
-extern int FUN_004de2e0();
+extern int send_mail();
 extern int FUN_004e59b0();
 extern int FUN_005094c0();
-extern int FUN_00509e50();
+extern int set_cursor();
 extern int FUN_0051e0a0();
 extern int FUN_0051fa20();
 extern int memset();
@@ -223,13 +224,13 @@ void FUN_004b82a0(void)
 
     local_28_d = 0;
     local_4_l = 0;
-    FUN_00509e50(0x7f02);
+    set_cursor(0x7f02);
     DAT_005caf40 = *(char *)race_index;
-    *(struct block_148 *)DAT_005ca0b0 = *(struct block_148 *)DAT_006ac440;
-    DAT_005ca000 = *(char *)(DAT_0069cf0e + *(short *)race_index * 2);
+    *(struct track *)DAT_005ca0b0 = current_track;
+    DAT_005ca000 = *(char *)(season_tracks + *(short *)race_index * 2);
     for (local_38_e = 0; local_38_e < 0xd; local_38_e++) {
         add_to_ledger(local_38_e, 2, 0);
-        *(short *)(DAT_005c80e0 + player_team * 2) = 0;
+        *(short *)(mail_count + player_team * 2) = 0;
         teams[local_38_e].enquiries = 0;
     }
     FUN_004c3c10();
@@ -241,9 +242,9 @@ void FUN_004b82a0(void)
     if (season_number != 9 || races_in_season > *(short *)race_index + 1 || network_mode != 0) {
         FUN_004c3c40(1, 0, 1, 0x64, -1);
     }
-    (drivers[DAT_00638ba7].poles)++;
-    (drivers[DAT_00638ba7].season_poles)++;
-    (teams[drivers[DAT_00638ba7].team].poles)++;
+    (drivers[pole_driver].poles)++;
+    (drivers[pole_driver].season_poles)++;
+    (teams[drivers[pole_driver].team].poles)++;
     FUN_004c3c40(0xc, 0, 1, -1);
     FUN_004c3c40(0x17, 0, 1, -1);
     FUN_004c3c40(0x18, 0, 1, -1);
@@ -273,14 +274,14 @@ void FUN_004b82a0(void)
         if (teams[player_team].control == 2) {
             continue;
         }
-        *(short *)(DAT_005c80e0 + player_team * 2) = 0;
+        *(short *)(mail_count + player_team * 2) = 0;
         for (local_3c_c = 0; local_3c_c < 6; local_3c_c++) {
             if (teams[player_team].facility_state[local_3c_c] == 1) {
                 (teams[player_team].facility_races_left[local_3c_c])--;
                 if (teams[player_team].facility_races_left[local_3c_c] == 0) {
                     teams[player_team].facility_state[local_3c_c] = 2;
                 }
-                FUN_004de2e0(player_team, 0, 1, 5, local_3c_c, teams[player_team].facility_races_left[local_3c_c], -1);
+                send_mail(player_team, 0, 1, 5, local_3c_c, teams[player_team].facility_races_left[local_3c_c], -1);
             }
         }
         FUN_00474f00(player_team);
@@ -297,15 +298,15 @@ void FUN_004b82a0(void)
         (teams[player_team].field_0df)++;
         if (teams[player_team].field_0df == 4) {
             teams[player_team].field_0df = 0;
-            local_24_d = FUN_00441650(player_team);
+            local_24_d = find_designer(player_team);
             if (designers[local_24_d].morale > 0) {
                 (designers[local_24_d].morale)--;
             }
-            local_14_c = FUN_00441710(player_team);
+            local_14_c = find_mechanic(player_team);
             if (mechanics[local_14_c].morale > 0) {
                 (mechanics[local_14_c].morale)--;
             }
-            local_14_c = FUN_004416b0(player_team);
+            local_14_c = find_engineer(player_team);
             if (engineers[local_14_c].morale > 0) {
                 (engineers[local_14_c].morale)--;
             }
@@ -338,7 +339,7 @@ void FUN_004b82a0(void)
                     else {
                         add_to_ledger(player_team, 3, local_4_l);
                     }
-                    book_payment(player_team, 0xa, (unsigned int)(commercial_managers[FUN_00441770(player_team)].field_14 * local_4_l) / 0x64);
+                    book_payment(player_team, 0xa, (unsigned int)(commercial_managers[find_commercial_manager(player_team)].commission * local_4_l) / 0x64);
                 }
             }
         }
@@ -432,13 +433,13 @@ void FUN_004b82a0(void)
                 teams[player_team].field_9c4 = 0;
             }
         }
-        local_24_d = FUN_00441650(player_team);
-        local_10_g = FUN_004416b0(player_team);
-        local_14_c = FUN_00441710(player_team);
-        local_34_e = FUN_00441770(player_team);
+        local_24_d = find_designer(player_team);
+        local_10_g = find_engineer(player_team);
+        local_14_c = find_mechanic(player_team);
+        local_34_e = find_commercial_manager(player_team);
         local_20 = 0;
         for (local_38_e = 0; local_38_e < 5; local_38_e++) {
-            local_20 += commercial_managers[local_34_e].assistants[local_38_e] + *(short *)(DAT_006ac4fc + local_38_e * 2 + local_10_g * 0x4c) + *(short *)(DAT_006ad16c + local_38_e * 2 + local_14_c * 0x4c) + *(short *)(DAT_006b3d4c + local_38_e * 2 + local_24_d * 0x4c);
+            local_20 += commercial_managers[local_34_e].assistants[local_38_e] + engineers[local_10_g].assistants[local_38_e] + mechanics[local_14_c].assistants[local_38_e] + designers[local_24_d].assistants[local_38_e];
         }
         local_20 += 6;
         if (find_driver(player_team, 2) != 0) {
@@ -467,7 +468,7 @@ void FUN_004b82a0(void)
             }
         }
         if (local_64_d != 0 || local_60_e != 0 || local_5c_c != 0) {
-            FUN_004de2e0(player_team, 0, 0xc, local_64_d, local_60_e, local_5c_c, -1);
+            send_mail(player_team, 0, 0xc, local_64_d, local_60_e, local_5c_c, -1);
         }
         local_20 = teams[player_team].chassis_percent;
         if (local_20 < 0x64) {
@@ -484,23 +485,23 @@ void FUN_004b82a0(void)
             if (teams[player_team].chassis_percent >= 0x64) {
                 teams[player_team].field_af8 = season_number + 1;
                 if (teams[player_team].chassis_year != season_number) {
-                    FUN_004de2e0(player_team, 0, 1, 3, 0, -1);
+                    send_mail(player_team, 0, 1, 3, 0, -1);
                 }
                 else {
-                    FUN_004de2e0(player_team, 0, 1, 3, 1, -1);
+                    send_mail(player_team, 0, 1, 3, 1, -1);
                 }
             }
             else {
                 if (races_in_season - 1 != *(short *)race_index) {
                     if ((teams[player_team].chassis_percent - local_20) * (races_in_season - *(short *)race_index) + teams[player_team].chassis_percent < 0x64) {
-                        FUN_004de2e0(player_team, 0, 1, 1, -1);
-                        if ((rand() << 2) / 0x7fff == 0 && designers[FUN_00441650(player_team)].morale > 0) {
-                            local_7c_c = FUN_00441650(player_team);
+                        send_mail(player_team, 0, 1, 1, -1);
+                        if ((rand() << 2) / 0x7fff == 0 && designers[find_designer(player_team)].morale > 0) {
+                            local_7c_c = find_designer(player_team);
                             (designers[local_7c_c].morale)--;
                         }
                     }
                     else {
-                        FUN_004de2e0(player_team, 0, 1, 2, teams[player_team].chassis_percent - local_20, -1);
+                        send_mail(player_team, 0, 1, 2, teams[player_team].chassis_percent - local_20, -1);
                     }
                 }
             }
@@ -547,7 +548,7 @@ void FUN_004b82a0(void)
                     teams[player_team].part_progress_needed[local_38_e] = teams[player_team].part_progress_needed[local_38_e] + 0xc8;
                     if (local_38_e == 0xf) {
                         FUN_004bf7b0(player_team, local_38_e);
-                        if (*(unsigned char *)(DAT_00715f80 + local_38_e) - 2 == FUN_004c9950(player_team, local_38_e)) {
+                        if (*(unsigned char *)(DAT_00715f80 + local_38_e) - 2 == newest_part(player_team, local_38_e)) {
                             *(char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(DAT_00715f80 + local_38_e) - 1) + player_team * 0xe78 + local_38_e * 0x10) = *(unsigned char *)(DAT_00715f80 + local_38_e) - 1;
                             *(short *)(DAT_006b2254 + (*(unsigned char *)(DAT_00715f80 + local_38_e) + (local_38_e << 4) - 1) * 6) = *(short *)(DAT_006b2254 + ((local_38_e << 4) + local_3c_c) * 6);
                         }
@@ -555,7 +556,7 @@ void FUN_004b82a0(void)
                             teams[player_team].part_stage[15] = 0;
                         }
                     }
-                    FUN_004de2e0(player_team, 0, 1, 4, local_38_e, -1);
+                    send_mail(player_team, 0, 1, 4, local_38_e, -1);
                 }
                 else {
                     teams[player_team].part_progress[local_38_e] = 0;
@@ -586,8 +587,8 @@ void FUN_004b82a0(void)
                 chassis[player_team][local_38_e].rear_wing = chassis[player_team][local_38_e].front_wing + rand() * 5 / 0x7fff;
                 if (local_20 != 0) {
                     chassis[player_team][local_38_e].gears = 0xd - chassis[player_team][local_38_e].gears;
-                    DAT_0069c994 = player_team;
-                    DAT_0069c998 = local_38_e;
+                    page_choice_1 = player_team;
+                    page_choice_2 = local_38_e;
                     FUN_00455c60();
                 }
                 chassis[player_team][local_38_e].tyre_pressure = local_2c_b + 0x5a;
@@ -604,19 +605,19 @@ void FUN_004b82a0(void)
         local_30_d = 0;
         local_38_e = player_team;
         if (*(short *)race_index == 7 || *(short *)race_index == 0xf) {
-            local_20 = designers[FUN_00441650(local_38_e)].contract_left;
+            local_20 = designers[find_designer(local_38_e)].contract_left;
             if (local_20 == 1 && teams[local_38_e].contracts[0].person == 0x21) {
                 local_30_d |= 1;
             }
-            local_20 = engineers[FUN_004416b0(local_38_e)].contract_left;
+            local_20 = engineers[find_engineer(local_38_e)].contract_left;
             if (local_20 == 1 && teams[local_38_e].contracts[1].person == 0x21) {
                 local_30_d |= 2;
             }
-            local_20 = mechanics[FUN_00441710(local_38_e)].contract_left;
+            local_20 = mechanics[find_mechanic(local_38_e)].contract_left;
             if (local_20 == 1 && teams[local_38_e].contracts[2].person == 0x21) {
                 local_30_d |= 4;
             }
-            local_20 = commercial_managers[FUN_00441770(local_38_e)].contract_left;
+            local_20 = commercial_managers[find_commercial_manager(local_38_e)].contract_left;
             if (local_20 == 1 && teams[local_38_e].contracts[3].person == 0x21) {
                 local_30_d |= 8;
             }
@@ -643,7 +644,7 @@ void FUN_004b82a0(void)
             }
         }
         if (local_30_d != 0) {
-            FUN_004de2e0(player_team, 0, 7, 0, local_30_d, -1);
+            send_mail(player_team, 0, 7, 0, local_30_d, -1);
         }
     }
     if (rand() * 0xa / 0x7fff < 6) {
@@ -662,7 +663,7 @@ void FUN_004b82a0(void)
                     local_1c = rand() * 0x13 / 0x7fff;
                 } while (FUN_004ce4c0(local_1c) == 0);
             } while (local_1c == 0xa);
-            local_30_d = FUN_004c9950(player_team, local_1c);
+            local_30_d = newest_part(player_team, local_1c);
             if (local_30_d > 1) {
                 FUN_004e59b0(0x2c, player_team, local_1c);
             }
@@ -790,10 +791,10 @@ void FUN_004b82a0(void)
         if (teams[drivers[local_38_e].team].control != 2 && drivers[local_38_e].seat < 2 && rand() * 0x2ee / 0x7fff == 1 && FUN_004ce1c0(local_38_e) == 1) {
             local_78_d = 1;
             if (local_78_d >= 1) {
-                drivers[local_38_e].field_6b = local_78_d + 1;
-                drivers[local_38_e].field_6a = 0;
-                FUN_004e59b0(0x15, local_38_e, drivers[local_38_e].field_6a);
-                FUN_004de2e0(drivers[local_38_e].team, 0, 9, local_38_e, drivers[local_38_e].field_6a, (char)drivers[local_38_e].field_6b);
+                drivers[local_38_e].absence_races = local_78_d + 1;
+                drivers[local_38_e].absence_cause = 0;
+                FUN_004e59b0(0x15, local_38_e, drivers[local_38_e].absence_cause);
+                send_mail(drivers[local_38_e].team, 0, 9, local_38_e, drivers[local_38_e].absence_cause, (char)drivers[local_38_e].absence_races);
             }
         }
         if (local_38_e < 0xd && teams[local_38_e].control != 2) {
@@ -824,7 +825,7 @@ void FUN_004b82a0(void)
                 }
             }
         }
-        if (DAT_00638ba7 == local_38_e && drivers[local_38_e].poles == 1) {
+        if (pole_driver == local_38_e && drivers[local_38_e].poles == 1) {
             FUN_004e59b0(0x14, local_38_e, 0);
         }
     }
@@ -838,7 +839,7 @@ void FUN_004b82a0(void)
             FUN_004d1c00(local_38_e, 2);
         }
     }
-    *(struct block_148 *)DAT_006ac440 = *(struct block_148 *)(DAT_006b65f0 + *(short *)(DAT_0069cf0e + *(short *)race_index * 2) * 0x94);
+    current_track = tracks[*(short *)(season_tracks + *(short *)race_index * 2)];
     FUN_004ce040();
     FUN_004c3c40(9, 0, 1, 0, -1);
     if (*(short *)race_index == 0) {
@@ -848,10 +849,10 @@ void FUN_004b82a0(void)
         FUN_004c3c40(0x21, 0, 1, 0x64, -1);
     }
     player_team = 0;
-    FUN_0040d760();
+    load_team_logo();
     for (local_38_e = 0; local_38_e < 0xd; local_38_e++) {
         if (teams[local_38_e].control == 1 && teams[local_38_e].field_015 == 0xa) {
-            FUN_004de2e0(local_38_e, 0, 0xe, 0, teams[local_38_e].parts_supplier, -1);
+            send_mail(local_38_e, 0, 0xe, 0, teams[local_38_e].parts_supplier, -1);
             teams[local_38_e].parts_supplier = 5;
         }
     }
@@ -864,8 +865,8 @@ void FUN_004b82a0(void)
     if (season_number != 9 || *(short *)race_index != 0) {
         FUN_004c3c40(0x11, 0, 1, 0x64, -1);
     }
-    FUN_004b3530(0x22, 0);
-    FUN_00509e50(0x7f00);
+    play_music(0x22, 0);
+    set_cursor(0x7f00);
     FUN_004c3d30();
     FUN_004bba90();
     if (network_mode != 0) {

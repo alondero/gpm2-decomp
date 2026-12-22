@@ -10,8 +10,8 @@
 #include "staff.h"
 #include "team.h"
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char mechanic_names;
 extern char team_names;
 extern char engineer_names;
@@ -27,11 +27,11 @@ extern int app_instance;
 extern char DAT_00715f00;
 extern int control_count;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0044d670(int a1, int a2, int a3, int a4);
+int refresh_area(int a1, int a2, int a3, int a4);
 int FUN_00450160(int param_1, int param_2);
 int FUN_00451620(int param_1, int param_2);
-char *FUN_004a63f0(int param_1, int param_2);
-int FUN_00520450(int param_1);
+char *prefixed_money_text(int param_1, int param_2);
+int last_name(int param_1);
 int rand();
 int sprintf();
 
@@ -66,25 +66,25 @@ void FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3)
         , DAT_006b742c + 0xf, 0);
     LoadStringA(app_instance, 0x197b, &text_buffer, 0xff);
     fr.slot0 = &text_buffer;
-    sprintf(fr.local_cc, fr.slot0, FUN_004a63f0(&DAT_00715f00, param_2), param_3);
+    sprintf(fr.local_cc, fr.slot0, prefixed_money_text(&DAT_00715f00, param_2), param_3);
     DAT_006b742c = DAT_006b742c + 0xf;
     draw_text(fr.local_cc, fr.iVar2 + 10, DAT_006b742c, 0);
     text_colour = 0xb;
     switch(DAT_006e9328) {
     case 4:
-        fr.local_d8 = &designer_names + (char)designers[DAT_0069c994].id * 0x14;
+        fr.local_d8 = &designer_names + (char)designers[page_choice_1].id * 0x14;
         break;
     case 5:
-        fr.local_d8 = &engineer_names + (char)engineers[DAT_0069c994].id * 0x14;
+        fr.local_d8 = &engineer_names + (char)engineers[page_choice_1].id * 0x14;
         break;
     case 6:
-        fr.local_d8 = &mechanic_names + (char)mechanics[DAT_0069c994].id * 0x14;
+        fr.local_d8 = &mechanic_names + (char)mechanics[page_choice_1].id * 0x14;
         break;
     case 7:
-        fr.local_d8 = &commercial_manager_names + (char)commercial_managers[DAT_0069c994].id * 0x14;
+        fr.local_d8 = &commercial_manager_names + (char)commercial_managers[page_choice_1].id * 0x14;
         break;
     }
-    fr.local_d8 = (unsigned char *)FUN_00520450((int)fr.local_d8);
+    fr.local_d8 = (unsigned char *)last_name((int)fr.local_d8);
     fr.iVar2 = draw_text(fr.local_d8, 0x1e, DAT_006b742c + 0xf, 0);
     switch(param_1) {
     case 0xe:
@@ -137,7 +137,7 @@ void FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3)
         draw_text(fr.slot7, fr.iVar2 + 10, DAT_006b742c, 0);
         break;
     }
-    if (DAT_0069c998 == 1) {
+    if (page_choice_2 == 1) {
         DAT_006b742c = DAT_006b742c + 0xf;
         LoadStringA(app_instance, 0x1981, &text_buffer, 0xff);
         fr.slot8 = &text_buffer;
@@ -149,7 +149,7 @@ void FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3)
         FUN_00450160(control_count - 1, 0);
         FUN_00451620(control_count - 1, 1);
         control_count = DAT_006ba6e4 - 5;
-        FUN_0044d670(0, 0x122, 0x280, 0x1cc);
+        refresh_area(0, 0x122, 0x280, 0x1cc);
     }
-    FUN_0044d670(0x1e, 0xfa, 0x1c2, 0x1ea);
+    refresh_area(0x1e, 0xfa, 0x1c2, 0x1ea);
 }

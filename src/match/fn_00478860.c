@@ -9,17 +9,17 @@
 #undef strcpy
 #include "team.h"
 
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern unsigned char text_buffer;
 extern short player_team;
 extern char text_colour;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern int app_instance;
 extern unsigned char *PTR_s_Active_Suspension_0071e6f8;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00411bf0(unsigned char *param_1);
 int FUN_00475ec0(int param_1, int param_2, unsigned char param_3);
 int FUN_00476390(int param_1, int param_2);
@@ -49,8 +49,8 @@ void FUN_00478860(void)
         unsigned int local_8;
     } fr;
 
-    FUN_0040bd30(0x14);
-    strcpy(fr.local_d0, (&PTR_s_Active_Suspension_0071e6f8)[DAT_0069c998]);
+    draw_page_background(0x14);
+    strcpy(fr.local_d0, (&PTR_s_Active_Suspension_0071e6f8)[page_choice_2]);
     FUN_00411bf0(fr.local_d0);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x17ed, &text_buffer, 0xff);
@@ -58,7 +58,7 @@ void FUN_00478860(void)
     fr.local_d8 = draw_text(fr.slot0, 0x28, 0x32, 4) + 10;
     draw_text(fr.local_d0, fr.local_d8, 0x32, 6);
     text_colour = 0xdc;
-    if (teams[player_team].line_progress[DAT_0069c998] == 'd') {
+    if (teams[player_team].line_progress[page_choice_2] == 'd') {
         LoadStringA(app_instance, 0x26c5, &text_buffer, 0xff);
         fr.slot1 = &text_buffer;
         sprintf(fr.local_d0, fr.slot1);
@@ -67,7 +67,7 @@ void FUN_00478860(void)
         LoadStringA(app_instance, 0x26c2, &text_buffer, 0xff);
         fr.slot2 = &text_buffer;
         sprintf(fr.local_d0, fr.slot2,
-            teams[player_team].line_progress[DAT_0069c998] / 10 + 1);
+            teams[player_team].line_progress[page_choice_2] / 10 + 1);
     }
     draw_text(fr.local_d0, 0x28, 0x52, 0);
     LoadStringA(app_instance, 0x26c7, &text_buffer, 0xff);
@@ -78,12 +78,12 @@ void FUN_00478860(void)
     fr.slot4 = &text_buffer;
     draw_text(fr.slot4, 0x82, 0x6e, 0);
     for (fr.local_e8 = 0; fr.local_e8 < 3; fr.local_e8 = fr.local_e8 + 1) {
-        FUN_00475ec0(DAT_0069c998, fr.local_e8, 0);
+        FUN_00475ec0(page_choice_2, fr.local_e8, 0);
         text_colour = 0xb;
         LoadStringA(app_instance, fr.local_e8 + 0x26bf, &text_buffer, 0xff);
         fr.slot5 = &text_buffer;
         draw_text(fr.slot5, 0x28, fr.local_e8 * 0x14 + 0x82, 0);
-        if (teams[player_team].line_progress[DAT_0069c998] == 'd') {
+        if (teams[player_team].line_progress[page_choice_2] == 'd') {
             LoadStringA(app_instance, 0x23a5, &text_buffer, 0xff);
             fr.slot6 = &text_buffer;
             draw_centred_text(fr.slot6, 0xb4, fr.local_e8 * 0x14 + 0x83, 0);
@@ -97,8 +97,8 @@ void FUN_00478860(void)
         LoadStringA(app_instance, fr.local_e8 + 0x26bf, &text_buffer, 0xff);
         fr.slot7 = &text_buffer;
         draw_text(fr.slot7, 0x28, fr.local_dc + 2, 0);
-        fr.local_8 = ((unsigned int *)(&teams[player_team].line_needed[DAT_0069c998]))[fr.local_e8];
-        fr.iVar1 = ((int *)(&teams[player_team].line_done[DAT_0069c998]))[fr.local_e8];
+        fr.local_8 = ((unsigned int *)(&teams[player_team].line_needed[page_choice_2]))[fr.local_e8];
+        fr.iVar1 = ((int *)(&teams[player_team].line_done[page_choice_2]))[fr.local_e8];
         if (fr.local_8 == 0) {
             fr.local_e4 = 0;
         }
@@ -121,11 +121,11 @@ void FUN_00478860(void)
         }
         for (fr.local_e0 = 0; (int)fr.local_e0 < ((int)fr.local_e4 + 0); fr.local_e0 = fr.local_e0 + 1) {
             if ((fr.local_e0 & 1) != 0) {
-                draw_picture(fr.local_e8 + 1, fr.local_d8, fr.local_dc, 0x14, 0x14, DAT_006e8ed0);
+                draw_picture(fr.local_e8 + 1, fr.local_d8, fr.local_dc, 0x14, 0x14, page_button_pictures);
                 fr.local_d8 = fr.local_d8 + 0x14;
             }
             else {
-                draw_picture(fr.local_e8 + 4, fr.local_d8, fr.local_dc, 0x14, 0x14, DAT_006e8ed0);
+                draw_picture(fr.local_e8 + 4, fr.local_d8, fr.local_dc, 0x14, 0x14, page_button_pictures);
             }
         }
     }

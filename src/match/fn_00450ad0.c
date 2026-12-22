@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00450ad0.
 
 extern char DAT_006909f8[];
-extern int DAT_00690a00;
+extern int page_flags;
 extern int DAT_00692f64;
 extern int DAT_00692f68;
 extern char DAT_00692f74[];
@@ -12,12 +12,12 @@ extern char DAT_00692f94[];
 extern char DAT_00692f9c[];
 extern int DAT_00695ef4;
 extern int DAT_00695f0c;
-extern int DAT_006973c0;
+extern int page_event;
 extern char ui_mode;
 extern int main_window;
 extern int DAT_006f7350;
 extern int panel_flags;
-extern int DAT_00715094;
+extern int panel_event;
 extern char active_control[];
 extern int DAT_00717614;
 extern unsigned char DAT_0071761c;
@@ -28,7 +28,7 @@ extern int FUN_00451200();
 extern int FUN_00451550();
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
-void FUN_00450ad0(void)
+void icon_bar_action(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -38,7 +38,7 @@ void FUN_00450ad0(void)
 #pragma pack(pop)
 
     if (*(int *)(DAT_00692f9c + (*(int *)active_control << 6)) > 0xc8) {
-        if (ui_mode == 0xa ? DAT_00715094 == 4 : DAT_006973c0 == 4) {
+        if (ui_mode == 0xa ? panel_event == 4 : page_event == 4) {
             if ((DAT_00695ef4 + 0) == DAT_00695f0c && DAT_00695ef4 != -1) {
                 _f.local_4 = 1;
             }
@@ -71,7 +71,7 @@ void FUN_00450ad0(void)
                 DAT_00695ef4 = -1;
             }
         }
-        if (ui_mode == 0xa ? DAT_00715094 == 1 : DAT_006973c0 == 1) {
+        if (ui_mode == 0xa ? panel_event == 1 : page_event == 1) {
             _f.local_8 = *(int *)active_control;
             FUN_00451550();
             *(int *)active_control = _f.local_8;
@@ -81,7 +81,7 @@ void FUN_00450ad0(void)
             DAT_00692f68 = *(int *)(DAT_00692f78 + (*(int *)active_control << 6));
             DAT_00717614 = 1;
         }
-        if (ui_mode == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5) {
+        if (ui_mode == 0xa ? panel_event == 5 : page_event == 5) {
             DAT_00695ef4 = *(int *)(DAT_00692f9c + (*(int *)active_control << 6)) - 0xc9;
             DAT_00695f0c = DAT_00695ef4;
             *(int *)DAT_006909f8 = *(int *)active_control;
@@ -89,11 +89,11 @@ void FUN_00450ad0(void)
             DAT_00692f68 = *(int *)(DAT_00692f78 + (*(int *)active_control << 6));
             DAT_00717614 = 1;
         }
-        if (((ui_mode == 0xa ? panel_flags & 4 : DAT_00690a00 & 4) || (ui_mode == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5)) && DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c && !(ui_mode == 0xa ? DAT_00715094 == 3 : DAT_006973c0 == 3)) {
+        if (((ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) || (ui_mode == 0xa ? panel_event == 5 : page_event == 5)) && DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c && !(ui_mode == 0xa ? panel_event == 3 : page_event == 3)) {
             draw_picture(*(int *)(DAT_00692f94 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);
             show_area(*(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14);
         }
-        if (ui_mode == 0xa ? DAT_00715094 == 3 : DAT_006973c0 == 3) {
+        if (ui_mode == 0xa ? panel_event == 3 : page_event == 3) {
             FUN_00451550();
             if (DAT_00695ef4 != -1 && (DAT_00695ef4 + 0) == DAT_00695f0c) {
                 draw_picture(*(int *)(DAT_00692f90 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f74 + (*(int *)DAT_006909f8 << 6)), *(int *)(DAT_00692f78 + (*(int *)DAT_006909f8 << 6)), 0x14, 0x14, DAT_006f7350);

@@ -11,9 +11,9 @@ extern unsigned char DAT_005ca188;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned int app_instance;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00405c90(unsigned char param_1);
-int FUN_00406770(unsigned char param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int add_panel_buttons(unsigned char param_1);
+int show_panel(unsigned char param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_004c3df0(void);
 int FUN_004cf4c0(void);
@@ -32,8 +32,8 @@ void FUN_004cf3d0(void)
     else {
         LoadStringA(app_instance, 0x1b6c, &text_buffer, 0xff);
         ff = (int)&text_buffer;
-        FUN_00405b30(ff, 0x1e0, 0x100, 0, FUN_004cf4c0, FUN_004cf780);
-        FUN_00405c90(1);
-        FUN_00406770(0);
+        open_panel(ff, 0x1e0, 0x100, 0, FUN_004cf4c0, FUN_004cf780);
+        add_panel_buttons(1);
+        show_panel(0);
     }
 }

@@ -1,23 +1,24 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00401710.
 
-extern char DAT_00407550[];
+#include "window.h"
+
+extern char no_key_action[];
 extern char DAT_0046ac90[];
 extern char DAT_004d62f0[];
 extern int DAT_0053e000;
 extern int DAT_0057b2d2;
 extern int network_mode;
-extern int DAT_00590106;
 extern int DAT_005b03ec;
 extern int DAT_005caf60;
 extern char DAT_005caf64;
-extern char DAT_005caf70[];
+extern char commentary_text[];
 extern char DAT_005caf80[];
 extern int DAT_0061b23c;
 extern int DAT_0061b258;
-extern int DAT_006909fc;
-extern int DAT_00695f00;
-extern unsigned short DAT_006b4754;
+extern int page_right_click;
+extern int page_draw;
+extern unsigned short game_options;
 extern int mouse_x;
 extern int mouse_y;
 extern int DAT_006dacd0;
@@ -28,14 +29,14 @@ extern int main_window;
 extern int app_instance;
 extern int memory_dc;
 extern int palette;
-extern int DAT_00713d40;
+extern int window_handle;
 extern unsigned char DAT_00715004;
 extern int DAT_00715054;
 extern int pressed_key;
 extern int DAT_0071755c;
 extern int DAT_00717608;
 extern int DAT_0071b1cc;
-extern int DAT_0071b33c;
+extern int current_window;
 extern int DAT_0071b950;
 extern int DAT_0071b954;
 extern int DAT_0071b96c;
@@ -51,17 +52,17 @@ extern int FUN_00407300();
 extern int FUN_004080c0();
 extern int FUN_004081c0();
 extern int FUN_00408740();
-extern int FUN_00409dc0();
+extern int advance_game();
 extern int FUN_0040a840();
 extern int FUN_0040ad20();
 extern int FUN_0040fba0();
 extern int FUN_004114f0();
 extern int FUN_00411a40();
-extern int FUN_00411d80();
+extern int load_backdrop();
 extern int save_screen();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_0044dee0();
-extern int FUN_0044ea90();
+extern int show_page_busy();
 extern int FUN_0044f520();
 extern int FUN_0044f6e0();
 extern int FUN_0044f7b0();
@@ -79,9 +80,9 @@ extern int FUN_004e0fa0();
 extern int FUN_004ed300();
 extern int FUN_004f5540();
 extern int FUN_004f55b0();
-extern int FUN_004f7d80();
-extern int FUN_004f81f0();
-extern int FUN_00503930();
+extern int store_window();
+extern int restore_window();
+extern int centre_window();
 extern int FUN_00505030();
 extern int FUN_005050f0();
 extern int FUN_005051e0();
@@ -144,7 +145,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
     }
     switch (param_2 & 0xffff) {
     case 0x200:
-        if ((param_1 + 0) == DAT_00713d40) {
+        if ((param_1 + 0) == window_handle) {
             mouse_x = param_4 & 0xffff;
             mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
             if (ui_mode == 0xa) {
@@ -168,7 +169,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         }
         mouse_x = param_4 & 0xffff;
         mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
-        (*(int (*)())DAT_006909fc)();
+        (*(int (*)())page_right_click)();
         return 0;
     case 0x44:
         if (network_mode == 0x63 || network_mode == 1) {
@@ -180,20 +181,20 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         DragQueryFileA(_f.local_128, 0, (int)_f.local_120, 0xc8);
         _f.local_124 = strlen((int)_f.local_120) - 4;
         if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".csu") == 0) {
-            if (DAT_00695f00 == (int)DAT_0046ac90) {
+            if (page_draw == (int)DAT_0046ac90) {
                 FUN_004ac150(0x200, (int)_f.local_120);
-                FUN_0044ea90(0);
+                show_page_busy(0);
             }
             else {
                 LoadStringA(app_instance, 0x3b02, (int)text_buffer, 0xff);
                 _f.local_158 = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_158, "Grand Prix Manager 2", 0);
+                show_message(main_window, _f.local_158, "Grand Prix Manager 2", 0);
             }
         }
         else {
             if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".pcx") == 0) {
-                FUN_00411d80((int)_f.local_120, 0);
-                if (DAT_00695f00 == (int)DAT_004d62f0) {
+                load_backdrop((int)_f.local_120, 0);
+                if (page_draw == (int)DAT_004d62f0) {
                     save_screen();
                     FUN_005068a0(0xfe, (int)_f.local_120, 0xfd);
                 }
@@ -203,17 +204,17 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
             }
             else {
                 if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".fli") == 0) {
-                    FUN_004ed300((int)_f.local_120, "NULL", 0xa, 0x9b, 0x7e, 0, (int)DAT_00407550);
+                    FUN_004ed300((int)_f.local_120, "NULL", 0xa, 0x9b, 0x7e, 0, (int)no_key_action);
                 }
                 else {
                     if (_stricmp((int)(&((char *)&_f)[_f.local_124 + 0x38]), ".wav") == 0) {
-                        strcpy((int)DAT_005caf70, (int)_f.local_120);
-                        _f.local_48 = strchr((int)DAT_005caf70, 0);
+                        strcpy((int)commentary_text, (int)_f.local_120);
+                        _f.local_48 = strchr((int)commentary_text, 0);
                         *(char *)(_f.local_48) = 0x21;
                         _f.local_48++;
                         *(char *)(_f.local_48) = 0;
                         for (_f.local_58 = 0; _f.local_58 < 0x14; _f.local_58++) {
-                            *(char *)(DAT_005caf70 + _f.local_58) = *(char *)(DAT_005caf80 + _f.local_58);
+                            *(char *)(commentary_text + _f.local_58) = *(char *)(DAT_005caf80 + _f.local_58);
                         }
                         DAT_005caf60 = 0;
                         FUN_004b2e70(0x32, 0);
@@ -253,7 +254,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         mouse_y = (unsigned int)param_4 >> 0x10 & 0xffff;
         switch (ui_mode) {
         case 2:
-            FUN_00409dc0(0xd);
+            advance_game(0xd);
             break;
         case 0xb:
             FUN_0044f6e0();
@@ -271,7 +272,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         }
         switch (ui_mode) {
         case 2:
-            FUN_00409dc0(0);
+            advance_game(0);
             break;
         case 0xc:
             FUN_00470100();
@@ -310,7 +311,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
             break;
         case 2:
             if (param_3 != 0) {
-                FUN_00409dc0(param_3);
+                advance_game(param_3);
             }
             break;
         case 0xb:
@@ -327,7 +328,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
                 FUN_005050f0();
             }
             if (DAT_0071b96c != 0) {
-                FUN_00503930(DAT_0057b2d2, main_window);
+                centre_window(DAT_0057b2d2, main_window);
             }
             BringWindowToTop(DAT_0057b2d2);
             pressed_key = 0;
@@ -366,14 +367,14 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
         switch (DAT_0071755c) {
         default:
             if (param_3 == 1 || param_3 == 2) {
-                FUN_004f81f0(0);
+                restore_window(0);
                 SetFocus(param_1);
             }
             else {
-                if ((param_1 + 0) == DAT_00713d40) {
-                    FUN_004f7d80(0, main_window);
-                    DAT_00713d40 = 0;
-                    DAT_0071b33c = 0;
+                if ((param_1 + 0) == window_handle) {
+                    store_window(0, main_window);
+                    window_handle = 0;
+                    current_window = 0;
                 }
             }
             break;
@@ -395,7 +396,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
             if (ui_mode == 2) {
                 FUN_0040a840();
             }
-            if ((DAT_006b4754 & 1) != 0) {
+            if ((game_options & 1) != 0) {
                 FUN_004b3930();
                 DAT_0061b23c = 1;
             }
@@ -415,7 +416,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
                     ReleaseDC(param_1, _f.local_150);
                 }
             }
-            if ((DAT_006b4754 & 1) != 0 && DAT_005caf64 == 1) {
+            if ((game_options & 1) != 0 && DAT_005caf64 == 1) {
                 DAT_0061b23c = 0;
                 DAT_0061b258 = 0;
                 DAT_005caf60 = 0;
@@ -468,7 +469,7 @@ int __stdcall FUN_00401710(int param_1, int param_2, int param_3, int param_4)
             FUN_00408740(_f.local_50, palette, 0);
         }
         if (memory_dc != 0) {
-            WinGBitBlt(DAT_006dacd0, 0, 0, 0x280, 0x1cc, DAT_00590106, 0, 0);
+            WinGBitBlt(DAT_006dacd0, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
         }
         EndPaint(param_1, (int)_f.local_44);
         return 0;

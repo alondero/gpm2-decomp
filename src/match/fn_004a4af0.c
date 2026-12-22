@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_00695f00;
+extern int page_draw;
 extern unsigned char DAT_006b4756;
 extern char text_buffer;
 extern char text_colour;
@@ -29,7 +29,7 @@ void FUN_004a4af0(int param_1)
     mm = 0xd7;
     pp = mm;
     ww = 0;
-    if (DAT_00695f00 != (void *)FUN_004a42c0) goto end;
+    if (page_draw != (void *)FUN_004a42c0) goto end;
     if (param_1 != 0) {
         restore_area(0x23, pp, 0x82, 100);
         restore_area(0x23, pp, 300, 0x20);

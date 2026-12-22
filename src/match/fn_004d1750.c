@@ -7,7 +7,7 @@ extern short race_index;
 extern char DAT_0069f16c[];
 extern char DAT_00715f80[];
 extern int fitted_part();
-extern int FUN_004c9950();
+extern int newest_part();
 extern int memset();
 extern int rand();
 
@@ -42,7 +42,7 @@ void FUN_004d1750(void)
                 }
             }
             for (_f.local_50 = 0; _f.local_50 < 0x13; _f.local_50++) {
-                _f.local_54 = FUN_004c9950(_f.local_7c, _f.local_50);
+                _f.local_54 = newest_part(_f.local_7c, _f.local_50);
                 if (*(unsigned char *)(DAT_0069f16c + (_f.local_50 << 4) + ((&_f.local_7c)[0] + 0) * 0xe78 + _f.local_54) != _f.local_54) {
                     *(int *)(_f.local_4c + _f.local_50 * 4) = _f.local_54;
                 }
@@ -59,7 +59,7 @@ void FUN_004d1750(void)
             if (rand() * 3 / 0x7fff + 3 > teams[_f.local_7c].quality) {
                 for (_f.local_50 = 0; _f.local_50 < 0x13; _f.local_50++) {
                     if (*(int *)(_f.local_4c + _f.local_50 * 4) != 0) {
-                        _f.local_54 = FUN_004c9950(_f.local_7c, _f.local_50);
+                        _f.local_54 = newest_part(_f.local_7c, _f.local_50);
                         if (*(unsigned char *)(DAT_0069f16c + (_f.local_50 << 4) + ((&_f.local_7c)[0] + 0) * 0xe78 + _f.local_54) == _f.local_54) {
                             teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1] = *(unsigned char *)(DAT_00715f80 + _f.local_50) - 1;
                             fitted_part(_f.local_7c, 0, _f.local_50, teams[_f.local_7c].part_owned[_f.local_50][_f.local_54 + 1], 1);

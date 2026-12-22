@@ -1,12 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004523e0.
 
+#include "engine.h"
 #include "driver.h"
 #include "team.h"
 
-extern unsigned char DAT_0069def6;
-extern unsigned char DAT_0069defe;
-extern unsigned char DAT_0069df04;
 int FUN_0042ae40(int param_1, int param_2);
 unsigned int FUN_0042ae80(int param_1, int param_2);
 int find_driver(unsigned int param_1, unsigned int param_2);
@@ -25,16 +23,16 @@ unsigned int FUN_004523e0(int param_1, unsigned int param_2)
     if (frame.category > 4) {
         return 1;
     }
-    if ((*(short *)(&DAT_0069df04 + param_2 * 0x20) == 2) &&
+    if ((engines[param_2].contract_type == 2) &&
         (4 < teams[param_1].last_position)) {
         return 2;
     }
-    if ((*(short *)(&DAT_0069df04 + param_2 * 0x20) == 2) &&
-        (*(int *)(&DAT_0069def6 + param_2 * 0x20) == 0) &&
+    if ((engines[param_2].contract_type == 2) &&
+        (engines[param_2].price == 0) &&
         (teams[param_1].last_position < 8)) {
         frame.flag = 0;
         if ((int)teams[param_1].home_circuit ==
-            *(short *)(&DAT_0069defe + param_2 * 0x20)) {
+            engines[param_2].country) {
             frame.flag = 1;
         }
         else {
@@ -42,13 +40,13 @@ unsigned int FUN_004523e0(int param_1, unsigned int param_2)
                 frame.temp = find_driver(param_1, frame.loop) - 1;
                 if ((frame.temp >= 0) &&
                     ((int)drivers[frame.temp].country ==
-                    *(short *)(&DAT_0069defe + param_2 * 0x20))) {
+                    engines[param_2].country)) {
                     frame.flag = 1;
                 }
                 if (FUN_0042ae40(param_1, frame.loop) != 0) {
                     frame.temp = FUN_0042ae80(param_1, frame.loop);
                     if ((int)drivers[frame.temp].country ==
-                        *(short *)(&DAT_0069defe + param_2 * 0x20)) {
+                        engines[param_2].country) {
                         frame.flag = 1;
                     }
                 }
@@ -58,16 +56,16 @@ unsigned int FUN_004523e0(int param_1, unsigned int param_2)
             return 3;
         }
     }
-    if ((*(short *)(&DAT_0069df04 + param_2 * 0x20) == 2) &&
-        (3 < teams[param_1].field_007) &&
-        (teams[param_1].field_007 != 0xff)) {
+    if ((engines[param_2].contract_type == 2) &&
+        (3 < teams[param_1].engine_seasons) &&
+        (teams[param_1].engine_seasons != 0xff)) {
         return 4;
     }
-    if ((*(short *)(&DAT_0069df04 + param_2 * 0x20) == 1) &&
-        (*(int *)(&DAT_0069def6 + param_2 * 0x20) == 0)) {
-        if (((int)teams[param_1].home_circuit == *(short *)(&DAT_0069defe + param_2 * 0x20)) ||
-            ((int)drivers[find_driver(param_1, 0) - 1].country == *(short *)(&DAT_0069defe + param_2 * 0x20)) ||
-            ((int)drivers[find_driver(param_1, 1) - 1].country == *(short *)(&DAT_0069defe + param_2 * 0x20))) {
+    if ((engines[param_2].contract_type == 1) &&
+        (engines[param_2].price == 0)) {
+        if (((int)teams[param_1].home_circuit == engines[param_2].country) ||
+            ((int)drivers[find_driver(param_1, 0) - 1].country == engines[param_2].country) ||
+            ((int)drivers[find_driver(param_1, 1) - 1].country == engines[param_2].country)) {
             goto postguard;
         }
         if (find_driver(param_1, 2) != 0) {
@@ -79,15 +77,15 @@ unsigned int FUN_004523e0(int param_1, unsigned int param_2)
     }
 postguard:;
     if ((frame.category >= 2) &&
-        (*(short *)(&DAT_0069df04 + param_2 * 0x20) == 1)) {
+        (engines[param_2].contract_type == 1)) {
         return 6;
     }
     if ((teams[param_1].engine != param_2) &&
         (frame.category >= 1) &&
-        (*(short *)(&DAT_0069df04 + param_2 * 0x20) == 0)) {
+        (engines[param_2].contract_type == 0)) {
         return 7;
     }
-    if ((unsigned int)(*(int *)(&DAT_0069def6 + param_2 * 0x20) * 3) >=
+    if ((unsigned int)(engines[param_2].price * 3) >=
         teams[param_1].cash) {
         return 8;
     }
@@ -95,7 +93,7 @@ postguard:;
         if (teams[param_1].previous_engine == param_2) {
             return 9;
         }
-        if ((*(short *)(&DAT_0069df04 + param_2 * 0x20) == 2) &&
+        if ((engines[param_2].contract_type == 2) &&
             (teams[param_1].older_engine == param_2)) {
             return 10;
         }
@@ -103,10 +101,10 @@ postguard:;
     if (3 < teams[param_1].field_772) {
         return 0xb;
     }
-    if (*(short *)(&DAT_0069df04 + param_2 * 0x20) == 2) {
+    if (engines[param_2].contract_type == 2) {
         return -1;
     }
-    if (*(short *)(&DAT_0069df04 + param_2 * 0x20) == 1) {
+    if (engines[param_2].contract_type == 1) {
         return -2;
     }
     else {

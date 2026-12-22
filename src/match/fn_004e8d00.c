@@ -6,10 +6,10 @@
 extern short DAT_00645d02;
 extern char ui_mode;
 extern int panel_control;
-extern unsigned int DAT_007153fc;
+extern unsigned int team_bar_shown;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+int icon_bar_action(void);
 int FUN_00480000(int param_1);
 int FUN_004a3d20(void);
 int FUN_004c3df0(void);
@@ -22,8 +22,8 @@ void FUN_004e8d00(void)
 
     switch (active_control) {
     case 0:
-        if (DAT_007153fc != 0) {
-            FUN_00409dc0(0);
+        if (team_bar_shown != 0) {
+            advance_game(0);
         }
         break;
     case 1:
@@ -48,14 +48,14 @@ void FUN_004e8d00(void)
             local_8 = page_controls[active_control].value;
         }
         if (100 < local_8) {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         else {
             FUN_00521050();
         }
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

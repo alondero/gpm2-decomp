@@ -8,13 +8,13 @@ extern unsigned int network_player;
 extern int network_players;
 extern unsigned int network_mode;
 extern unsigned int DAT_00638ba8;
-extern short DAT_00638cf0;
+extern short race_team;
 extern unsigned short focus_car;
 extern unsigned int DAT_00651108;
 extern unsigned int DAT_0066d1a8;
 extern unsigned short DAT_0066d40a;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern short DAT_0067db2c;
 extern unsigned int DAT_0071b634;
 extern unsigned int _DAT_0066d3b8;
@@ -37,7 +37,7 @@ void FUN_00480420(void)
         FUN_0052bcb0();
     }
     else {
-        if (((network_mode != 0) && (network_player == 0)) && ((DAT_0066e508 & 8) == 0)) {
+        if (((network_mode != 0) && (network_player == 0)) && ((race_flags & 8) == 0)) {
             f.values[0] = 0;
             for (f.loop = 1; (network_players + 0) > f.loop; f.loop = f.loop + 1) {
                 FUN_00531520(f.loop);
@@ -54,7 +54,7 @@ void FUN_00480420(void)
         if (network_mode != 0) {
             FUN_00533c90(0);
         }
-        focus_car = DAT_00638cf0 * 3 + DAT_0067db2c;
+        focus_car = race_team * 3 + DAT_0067db2c;
         DAT_0066d40a = 1;
         FUN_004a2080(FUN_004805b0, 1);
         DAT_0066d1a8 = 0;

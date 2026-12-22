@@ -10,7 +10,7 @@ extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern char s_FLI_Play_0071b1dc[];
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004edd10(int param_1);
 
 int FUN_004ed4e0(void)
@@ -23,7 +23,7 @@ int FUN_004ed4e0(void)
     if (UVar1 == 0) {
         LoadStringA(app_instance, 0x2301, &text_buffer, 0xff);
         iVar1 = (int)&text_buffer;
-        FUN_0044d760(main_window, iVar1, s_FLI_Play_0071b1dc, 0);
+        show_message(main_window, iVar1, s_FLI_Play_0071b1dc, 0);
         FUN_004edd10(1);
         return 0;
     }

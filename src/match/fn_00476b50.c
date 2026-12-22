@@ -4,19 +4,18 @@
 #include "control.h"
 #include "team.h"
 
-extern unsigned int DAT_00692fdc;
-extern unsigned int DAT_0069c994;
-extern unsigned short DAT_006b4754;
+extern unsigned int page_choice_1;
+extern unsigned short game_options;
 extern short player_team;
 extern unsigned int control_count;
 extern unsigned char DAT_00717e60;
 extern unsigned char DAT_00717e64;
-int FUN_0040bd00(void);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044e800(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_004508b0(void);
+int ignore_key(void);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int add_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
+int show_page(unsigned int param_1);
+int add_icon_bar(void);
 unsigned int FUN_00464e40(unsigned int param_1);
 int FUN_00476ea0(void);
 int FUN_004771b0(void);
@@ -49,29 +48,29 @@ void FUN_00476b50(void)
     s.values[0xf] = 0x75;
     s.values[0x10] = 0x69;
     if (player_team == 0) {
-        DAT_0069c994 = 1;
+        page_choice_1 = 1;
     }
     else {
-        DAT_0069c994 = 0;
+        page_choice_1 = 0;
     }
-    DAT_0069c994 = 0xffffffff;
-    FUN_0044e0e0(FUN_00476ea0, FUN_004771b0, FUN_0040bd00);
-    FUN_0044e240(0, &DAT_00717e60, 500, 0x199, 2, 0x71, 0, 9, 0);
-    FUN_0044e240(0, &DAT_00717e64, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
+    page_choice_1 = 0xffffffff;
+    open_page(FUN_00476ea0, FUN_004771b0, ignore_key);
+    add_control(0, &DAT_00717e60, 500, 0x199, 2, 0x71, 0, 9, 0);
+    add_control(0, &DAT_00717e64, 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     for (; s.values[0] < 0xd; s.values[0] = s.values[0] + 1) {
         if ((((&player_team)[0] + 0) != s.values[0]) && (teams[s.values[0]].control != 2)) {
             if (FUN_00464e40(s.values[0]) == 0) {
                 s.copy = s.count;
                 s.count = s.count + 1;
-                FUN_0044e800(s.values[0], 0x28, s.copy * 0x10 + 0x6e, 0x14a, 0x10);
+                add_hotspot(s.values[0], 0x28, s.copy * 0x10 + 0x6e, 0x14a, 0x10);
                 page_controls[control_count - 1].key = s.values[s.count];
             }
         }
     }
-    DAT_00692fdc = s.count;
-    FUN_004508b0();
-    FUN_0044ead0(0);
-    if ((DAT_006b4754 & 8) != 0) {
+    page_controls[1].value = s.count;
+    add_icon_bar();
+    show_page(0);
+    if ((game_options & 8) != 0) {
         FUN_004e06a0(0x23);
     }
 }

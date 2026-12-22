@@ -18,7 +18,7 @@ extern short DAT_0067da32;
 extern short DAT_0067da34;
 extern int FUN_0052c5d0();
 extern int FUN_0052e2d0();
-extern int FUN_00532960();
+extern int send_race_action();
 extern int memcpy();
 
 void FUN_0052e690(int param_1, int param_2, int param_3)
@@ -29,7 +29,7 @@ void FUN_0052e690(int param_1, int param_2, int param_3)
     }
     else {
         if (network_mode != 0 && network_player == 0 && DAT_0064604f != 0) {
-            FUN_00532960(0, param_1, 0x6f, param_2, param_3);
+            send_race_action(0, param_1, 0x6f, param_2, param_3);
             if (param_2 < 0) {
             }
             else {

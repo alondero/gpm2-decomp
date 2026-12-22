@@ -1,18 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004eec70.
 
-int FUN_00407550();
+int no_key_action();
 int FUN_00407730();
-int FUN_00407920();
-int FUN_0044e0e0();
+int stop_page_timer();
+int open_page();
 int FUN_0044e7c0();
-int FUN_0044ead0();
+int show_page();
 int FUN_004ef0e0();
 
 void FUN_004eec70()
 {
-    FUN_00407920();
-    FUN_0044e0e0(FUN_004ef0e0, FUN_00407730, FUN_00407550);
+    stop_page_timer();
+    open_page(FUN_004ef0e0, FUN_00407730, no_key_action);
     FUN_0044e7c0(2, 0, 0, 0x280, 0x1cc, 0x20);
-    FUN_0044ead0(0);
+    show_page(0);
 }

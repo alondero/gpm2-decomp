@@ -8,8 +8,8 @@
 extern int DAT_00589fdc;
 extern short DAT_00645d02;
 extern unsigned char DAT_00681190;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -18,9 +18,9 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ead0(int a1);
+int advance_game(char param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page(int a1);
 int FUN_00453c40(void);
 int FUN_00453db0(void);
 int FUN_00457140(void);
@@ -46,7 +46,7 @@ void FUN_00467de0(void)
 #pragma pack(pop)
 
     if (active_control == 0) {
-        FUN_00409dc0(0);
+        advance_game(0);
     }
     else if (DAT_00645d02 == 7) {
         if (ui_mode == '\n') {
@@ -62,7 +62,7 @@ void FUN_00467de0(void)
             _f.caption = &title_buffer;
             LoadStringA(app_instance, 0x3b72, &text_buffer, 0xff);
             _f.text = &text_buffer;
-            if (FUN_0044d760(main_window, _f.text, _f.caption, 1) == 1) {
+            if (show_message(main_window, _f.text, _f.caption, 1) == 1) {
                 FUN_004fccf0();
             }
             break;
@@ -85,24 +85,24 @@ void FUN_00467de0(void)
             break;
         case 4:
             DAT_00589fdc = 0;
-            DAT_0069c994 = (int)player_team;
+            page_choice_1 = (int)player_team;
             FUN_0046a170();
             break;
         case 5:
-            DAT_0069c994 = (int)player_team;
+            page_choice_1 = (int)player_team;
             FUN_00458c60();
             break;
         case 6:
-            DAT_0069c994 = (int)player_team;
+            page_choice_1 = (int)player_team;
             FUN_00457140();
             break;
         case 7:
-            DAT_0069c994 = (int)player_team;
+            page_choice_1 = (int)player_team;
             FUN_00453c40();
             break;
         case 8:
-            DAT_0069c998 = FUN_004f9db0(DAT_0069c998);
-            FUN_0044ead0(0);
+            page_choice_2 = FUN_004f9db0(page_choice_2);
+            show_page(0);
             break;
         }
     }

@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044d6d0.
 
-extern unsigned int DAT_0071b33c;
+extern unsigned int current_window;
 extern char DAT_0067db2a;
 extern char DAT_0067db2b;
-extern int DAT_00713d40;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_004875a0(void);
-int FUN_00487760(void);
+extern int window_handle;
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int resume_race_clock(void);
+int stop_race_clock(void);
 
 unsigned int FUN_0044d6d0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
 {
@@ -19,16 +19,16 @@ unsigned int FUN_0044d6d0(unsigned int param_1, unsigned int param_2, unsigned i
         int state_copy;
     } f;
 
-    f.state_copy = DAT_0071b33c;
-    f.context_copy = DAT_00713d40;
+    f.state_copy = current_window;
+    f.context_copy = window_handle;
     f.saved = DAT_0067db2a;
     DAT_0067db2a = 0;
-    FUN_00487760();
-    f.result = FUN_0044d760(DAT_00713d40, param_2, param_3, param_4);
+    stop_race_clock();
+    f.result = show_message(window_handle, param_2, param_3, param_4);
     DAT_0067db2a = f.saved;
     if ((int)(char)DAT_0067db2b == 1) {
         if ((unsigned int)(unsigned char)DAT_0067db2a == 1) {
-            FUN_004875a0();
+            resume_race_clock();
         }
     }
     return f.result;

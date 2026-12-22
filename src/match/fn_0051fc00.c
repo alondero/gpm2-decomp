@@ -1,11 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0051fc00.
 
+#include "track.h"
 #include "driver.h"
 
-extern unsigned char DAT_0066d19c;
-extern unsigned char DAT_0066d19d;
-extern unsigned short DAT_0066d19e;
 extern unsigned char DAT_0066d3e0;
 extern unsigned char DAT_0066d3e2;
 extern unsigned char DAT_0066d3e4;
@@ -13,12 +11,12 @@ extern unsigned char DAT_0066d3e6;
 extern unsigned char DAT_0066d3e8;
 extern unsigned char DAT_006ba645;
 extern unsigned char DAT_0071c2e0;
-int FUN_00407550(void);
+int no_key_action(void);
 int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_004b3530(int param_1);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int show_page(unsigned int param_1);
+int play_music(int param_1);
 int FUN_0051fe30(void);
 int FUN_00520420(void);
 int rand();
@@ -38,9 +36,9 @@ void FUN_0051fc00(void)
     f.loop = 0;
     f.hour_carry = 0;
     DAT_006ba645 = 0;
-    f.local_18 = (unsigned int)DAT_0066d19c;
-    f.local_8 = (unsigned int)DAT_0066d19d;
-    f.local_10 = (unsigned int)DAT_0066d19e;
+    f.local_18 = (unsigned int)session_track.fastest_lap_minutes;
+    f.local_8 = (unsigned int)session_track.fastest_lap_seconds;
+    f.local_10 = (unsigned int)session_track.fastest_lap_fraction;
     for (; f.loop < 4; f.loop = f.loop + 1) {
         if (*(unsigned short *)(&DAT_0066d3e4 + f.loop * 10) == 9999) {
             f.local_10 = f.local_10 + (rand() * 2000) / 0x7fff;
@@ -64,14 +62,14 @@ void FUN_0051fc00(void)
             *(short *)(&DAT_0066d3e8 + f.loop * 10) = (short)f.local_10;
             f.local_14 = (unsigned int)((rand() << 2) / 0x7fff == 0);
             f.local_c = find_driver((&DAT_0066d3e0)[f.loop * 10], f.local_14) - 1;
-            if ((char)drivers[f.local_c].field_6b != 0) {
+            if ((char)drivers[f.local_c].absence_races != 0) {
                 f.local_c = find_driver((&DAT_0066d3e0)[f.loop * 10], 1 - f.local_14) - 1;
             }
             (&DAT_0066d3e2)[f.loop * 10] = (unsigned char)f.local_c;
         }
     }
-    FUN_004b3530(0x22, 0);
-    FUN_0044e0e0((void *)FUN_0051fe30, (void *)FUN_00520420, (void *)FUN_00407550);
-    FUN_0044e240(0, &DAT_0071c2e0, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    FUN_0044ead0(0);
+    play_music(0x22, 0);
+    open_page((void *)FUN_0051fe30, (void *)FUN_00520420, (void *)no_key_action);
+    add_control(0, &DAT_0071c2e0, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    show_page(0);
 }

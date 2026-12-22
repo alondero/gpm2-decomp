@@ -134,6 +134,19 @@ def without_unused_declarations(text):
     return "\n".join(kept)
 
 
+LOCAL_STRUCTURE = re.compile(r"(?m)^(?:struct (\w+) \{[^{}]*\}|typedef struct (?:\w+ )?\{[^{}]*\} (\w+));\n")
+EMPTY_PACK = re.compile(r"(?m)^#pragma pack\(push, 1\)\n\s*#pragma pack\(pop\)\n")
+
+
+def without_unused_structures(text):
+    """Drop structures that the file declares and never uses, with any packing pragmas left around nothing."""
+    code = code_only(text)
+    for found in reversed(list(LOCAL_STRUCTURE.finditer(text))):
+        if len(re.findall(r"\b%s\b" % (found[1] or found[2]), code)) == 1:
+            text = text[:found.start()] + text[found.end():]
+    return EMPTY_PACK.sub("", text)
+
+
 WINDOWS_BLOCK = re.compile(r"(?m)^(?:#define WIN32_LEAN_AND_MEAN\n)?(?:#define (\w+) \1_hidden\n)*#include <windows\.h>\n(?:#undef \w+\n)*")
 
 
@@ -217,7 +230,7 @@ def tidy(text, unused=True):
         at = place.start() if place else 0
         text = text[:at] + "".join(needed) + "\n" + text[at:]
     if unused:
-        text = without_unused_declarations(text)
+        text = without_unused_structures(without_unused_declarations(text))
     text = indented(text)
     text = re.sub(r"\)\n\n+\{", ")\n{", text)
     text = re.sub(r"\{\n\n+", "{\n", text)
@@ -310,6 +323,52 @@ def neutral_padding(session, header, log=print, limit=20, counts=range(16)):
     return counts[best]
 
 
+LATE_NOTE = "// Below the declarations, because above them it would change the operand order.\n"
+FUNCTION = re.compile(r"(?m)^[A-Za-z_][^;{}=#]*\)\n\{")
+
+
+def with_late_headers(text, names, count):
+    """The text with headers, and count unused declarations, between its own declarations and its function."""
+    lines = "".join('#include "%s"\n' % name for name in names if '#include "%s"' % name not in text)
+    if not lines:
+        return text
+    at = list(FUNCTION.finditer(text))[-1].start()
+    unused = "".join("extern int unused_%d;\n" % number for number in range(count))
+    return text[:at] + LATE_NOTE + unused + lines + "\n" + text[at:]
+
+
+def gather(pieces, judge):
+    """Join pieces that are each exact alone into the largest set found that is exact together.
+
+    pieces: {file: [{group: version}, ...]}; judge([(file, chosen), ...]) says which are exact.
+    """
+    kept, waiting = {path: {} for path in pieces}, {path: list(items) for path, items in pieces.items()}
+    while any(waiting.values()):
+        trials = []
+        for path, items in waiting.items():
+            # Every length for a short list, halving steps for a long one.
+            lengths = range(len(items), 0, -1) if len(items) <= 8 else \
+                sorted({len(items) >> step for step in range(len(items).bit_length())}, reverse=True)
+            for length in lengths:
+                joined = dict(kept[path])
+                for item in items[:length]:
+                    joined.update(item)
+                trials.append((path, length, joined))
+        best = {}
+        for (path, length, joined), good in zip(trials, judge([(path, joined) for path, _, joined in trials])):
+            if good and length > best.get(path, (0,))[0]:
+                best[path] = (length, joined)
+        for path, items in waiting.items():
+            if path in best:
+                length, kept[path] = best[path]
+                waiting[path] = items[length:]
+            elif items:
+                # The first piece clashes with what is kept: try its parts one by one, or drop it.
+                parts = [{group: version} for group, version in sorted(items[0].items())] if len(items[0]) > 1 else []
+                waiting[path] = parts + items[1:]
+    return kept
+
+
 def settle_headers(session, work, files, cache):
     """Give each file that its new headers disturb the number of unused declarations that settles it."""
     plain = {path: match_records.with_header(entry["text"], entry["headers"]) for path, entry in files.items()}
@@ -320,6 +379,13 @@ def settle_headers(session, work, files, cache):
     for (path, count), good in zip(trials, results):
         if good and not files[path]["shift"]:
             files[path]["shift"] = count
+    stubborn = [path for path in disturbed if not files[path]["shift"]]
+    trials = [(path, count) for path in stubborn for count in range(15)]
+    results = exact_texts(session, work, [(path.stem, with_late_headers(files[path]["text"], files[path]["headers"], count))
+                                          for path, count in trials], cache)
+    for (path, count), good in zip(trials, results):
+        if good and files[path]["late"] is None:
+            files[path]["late"] = count
 
 
 def rewrite_records(paths, session, tables=None, log=print):
@@ -337,12 +403,14 @@ def rewrite_records(paths, session, tables=None, log=print):
             continue
         changed = " ".join(versions[0] for _, _, versions in groups)
         needed = sorted({headers.home[name] for name in headers.tables if re.search(r"\b%s\b" % name, changed)})
-        files[path] = {"text": text, "groups": groups, "headers": needed, "chosen": {}, "shift": 0}
+        files[path] = {"text": text, "groups": groups, "headers": needed, "pieces": [], "shift": 0, "late": None}
         trials.append((path, {index: 0 for index in range(len(groups))}))
     settle_headers(session, work, files, cache)
 
     def finished(path, chosen):
         entry = files[path]
+        if entry["late"] is not None:
+            return with_late_headers(applied(entry["text"], entry["groups"], chosen), entry["headers"], entry["late"])
         text = match_records.with_header(applied(entry["text"], entry["groups"], chosen), entry["headers"])
         return shifted(text, entry["shift"]) if entry["shift"] else text
     turn = 0
@@ -353,7 +421,7 @@ def rewrite_records(paths, session, tables=None, log=print):
         for (path, chosen), good in zip(trials, results):
             entry = files[path]
             if good:
-                entry["chosen"].update(chosen)
+                entry["pieces"].append(chosen)
             elif len(chosen) > 1:
                 items = sorted(chosen.items())
                 step = -(-len(items) // 4)
@@ -364,20 +432,18 @@ def rewrite_records(paths, session, tables=None, log=print):
                     waiting.append((path, {index: version + 1}))
         log("round %d: tried %d, %d to split or respell" % (turn, len(trials), len(waiting)))
         trials = waiting
+    kept = gather({path: entry["pieces"] for path, entry in files.items()},
+                  lambda trials: exact_texts(session, work, [(path.stem, finished(path, chosen)) for path, chosen in trials], cache))
     shutil.rmtree(work, ignore_errors=True)
     shutil.rmtree(match.OUT / cache, ignore_errors=True)
     proposals = {}
     for path, entry in files.items():
-        if not entry["chosen"]:
-            continue
-        items, texts = sorted(entry["chosen"].items()), []
-        for part in (items, items[:len(items) // 2], items[len(items) // 2:]):
-            if part:
-                whole = finished(path, dict(part))
-                texts += [tidy(whole), whole] + [shifted(tidy(whole), count) for count in SHIFTS[:6]]
-        proposals[path] = texts
+        if kept[path]:
+            whole = finished(path, kept[path])
+            neat = tidy(whole)
+            proposals[path] = [neat] + [shifted(neat, count) for count in SHIFTS[:6]] + [tidy(whole, unused=False), whole]
     accepted = settle(session, proposals)
-    return {path: (len(entry["chosen"]) if accepted.get(path) is not None else 0, len(entry["groups"]))
+    return {path: (len(kept[path]) if accepted.get(path) is not None else 0, len(entry["groups"]))
             for path, entry in files.items()}
 
 

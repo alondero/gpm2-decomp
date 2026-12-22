@@ -1,52 +1,53 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e0580.
 
-extern int DAT_0069c994;
-extern unsigned char DAT_0069f2a4;
+#include "team.h"
+
+extern int page_choice_1;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-int FUN_0044ead0(unsigned int param_1);
+int advance_game(char param_1);
+int show_page(unsigned int param_1);
 int FUN_0044fe20(int param_1, int param_2);
 int FUN_0044fe90(int param_1, int param_2);
-int FUN_00450ad0(void);
+int icon_bar_action(void);
 int FUN_004d71a0(void);
 
 void FUN_004e0580(void)
 {
     switch(active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         break;
     case 1:
         FUN_004d71a0();
         break;
     case 2:
-        if (DAT_0069f2a4 != 0) {
-            DAT_0069c994 = DAT_0069c994 + 1;
-            if (DAT_0069c994 == 3) {
+        if (teams[0].field_774 != 0) {
+            page_choice_1 = page_choice_1 + 1;
+            if (page_choice_1 == 3) {
                 FUN_0044fe20(2, 0);
             }
             FUN_0044fe90(3, 0);
         }
         else {
-            DAT_0069c994 = DAT_0069c994 + 1;
-            if (DAT_0069c994 == 2) {
+            page_choice_1 = page_choice_1 + 1;
+            if (page_choice_1 == 2) {
                 FUN_0044fe20(2, 0);
             }
             FUN_0044fe90(3, 0);
         }
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     case 3:
-        DAT_0069c994 = DAT_0069c994 - 1;
-        if (DAT_0069c994 == 0) {
+        page_choice_1 = page_choice_1 - 1;
+        if (page_choice_1 == 0) {
             FUN_0044fe20(3, 0);
         }
         FUN_0044fe90(2, 0);
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

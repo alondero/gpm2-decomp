@@ -10,7 +10,7 @@ extern int DAT_0057b2c0;
 extern char text_buffer[];
 extern int app_instance;
 extern char DAT_0071eb08[];
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_00538170();
 extern int FUN_00538620();
 __declspec(dllimport) int __stdcall EnableWindow(int, int);
@@ -38,7 +38,7 @@ int __stdcall FUN_00538a90(int param_1, int param_2, int param_3, int param_4)
 
     switch (param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_0057b2c0);
+        centre_window(param_1, DAT_0057b2c0);
         DAT_005425c8 = GetDlgItem(param_1, 0x3ee);
         _f.local_8 = FUN_00538170(0, (int)DAT_00538da0, DAT_005425c8, 0);
         if (_f.local_8 < 0) {

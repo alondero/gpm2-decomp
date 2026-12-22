@@ -8,13 +8,13 @@ extern unsigned int network_player;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern char s_racepan_pcx_0071b388[];
-int FUN_00407550(void);
-unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
+int no_key_action(void);
+unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
 int save_screen(void);
-int FUN_0044ead0(unsigned int param_1);
+int show_page(unsigned int param_1);
 int FUN_004f7710(void);
 unsigned int FUN_004f78a0(int param_1, unsigned int param_2, char *param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
-int FUN_00532960(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 
 void FUN_004f7650(void)
 {
@@ -32,10 +32,10 @@ void FUN_004f7650(void)
     s.local_8 = 0xe2;
     LoadStringA(app_instance, 0x25f2, &text_buffer, 0xff);
     s.text = (unsigned int)&text_buffer;
-    if (FUN_004f78a0(6, &s.local_14, s.text, 0x24, FUN_004f7710, FUN_00407550, 0) != 0) {
-        FUN_00532960(0, 0, 0xc, 2, network_player);
-        FUN_00411de0(s_racepan_pcx_0071b388, 0, 0, 0x280, 0x1cc, 0x14);
+    if (FUN_004f78a0(6, &s.local_14, s.text, 0x24, FUN_004f7710, no_key_action, 0) != 0) {
+        send_race_action(0, 0, 0xc, 2, network_player);
+        load_page_picture(s_racepan_pcx_0071b388, 0, 0, 0x280, 0x1cc, 0x14);
         save_screen();
-        FUN_0044ead0(0);
+        show_page(0);
     }
 }

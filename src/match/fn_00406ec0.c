@@ -3,14 +3,14 @@
 
 #include "control.h"
 
-extern int (*DAT_006be6f4)();
+extern int (*panel_handler)();
 extern char DAT_006e575c;
 extern unsigned int pressed_key;
 extern int panel_control_count;
 extern unsigned int panel_flags;
 extern int panel_control;
-extern unsigned int DAT_00715094;
-int FUN_00406830(int param_1, unsigned char param_2);
+extern unsigned int panel_event;
+int draw_panel_control(int param_1, unsigned char param_2);
 int FUN_004074b0(void);
 int FUN_004505d0(void);
 int FUN_0046f430(int param_1);
@@ -24,7 +24,7 @@ void FUN_00406ec0(void)
         if (panel_control != 9999) {
             if (((((&DAT_006e575c)[panel_control * 0x40] & 1) == 1) == 0)) {
                 if (panel_controls[panel_control].type == 4) {
-                    (*DAT_006be6f4)();
+                    (*panel_handler)();
                     panel_control = 9999;
                 }
                 else if (panel_controls[panel_control].type == 3) {
@@ -32,9 +32,9 @@ void FUN_00406ec0(void)
                 }
                 else if ((panel_controls[panel_control].type == 9) ||
                     (panel_controls[panel_control].type == 10)) {
-                    DAT_00715094 = 5;
+                    panel_event = 5;
                     panel_flags = panel_flags | 1;
-                    (*DAT_006be6f4)();
+                    (*panel_handler)();
                     panel_flags = panel_flags & 0xfffffffe;
                 }
                 else {
@@ -43,7 +43,7 @@ void FUN_00406ec0(void)
                         FUN_004505d0();
                     }
                     if (panel_control < panel_control_count + 0) {
-                        FUN_00406830(panel_control, 0x40);
+                        draw_panel_control(panel_control, 0x40);
                     }
                 }
             }

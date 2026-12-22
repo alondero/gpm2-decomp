@@ -8,7 +8,7 @@ extern int main_window;
 void FUN_005066c0();
 void FUN_00504cf0();
 void FUN_00507e90();
-void FUN_0044d760();
+void show_message();
 void FUN_0043b8a0();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int size);
 
@@ -29,22 +29,22 @@ void FUN_0050a530(char param_1)
     case 2:
         LoadStringA(app_instance, 0x3b64, (char *)text_buffer, 0xff);
         f.second = (int)text_buffer;
-        FUN_0044d760(main_window, f.second, (int)"Grand Prix Manager 2", 0);
+        show_message(main_window, f.second, (int)"Grand Prix Manager 2", 0);
         break;
     case 1:
         LoadStringA(app_instance, 0x3b65, (char *)text_buffer, 0xff);
         f.first = (int)text_buffer;
-        FUN_0044d760(main_window, f.first, (int)"Grand Prix Manager 2", 0);
+        show_message(main_window, f.first, (int)"Grand Prix Manager 2", 0);
         break;
     case 3:
         LoadStringA(app_instance, 0x3b66, (char *)text_buffer, 0xff);
         f.third = (int)text_buffer;
-        FUN_0044d760(main_window, f.third, (int)"Grand Prix Manager 2", 0);
+        show_message(main_window, f.third, (int)"Grand Prix Manager 2", 0);
         break;
     default:
         LoadStringA(app_instance, 0x3b60, (char *)text_buffer, 0xff);
         f.fallback = (int)text_buffer;
-        FUN_0044d760(main_window, f.fallback, (int)"Grand Prix Manager 2", 0);
+        show_message(main_window, f.fallback, (int)"Grand Prix Manager 2", 0);
         break;
     }
     FUN_0043b8a0();

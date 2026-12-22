@@ -19,9 +19,9 @@ extern short current_year;
 extern char DAT_00719a04[];
 extern int draw_text();
 extern int draw_picture();
-extern int FUN_0040bd30();
+extern int draw_page_background();
 extern int trim_name();
-extern int FUN_004a6370();
+extern int money_text();
 extern int FUN_004cff40();
 extern int FUN_004d0030();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -63,7 +63,7 @@ void FUN_004d04d0(void)
     _f.local_1cc = current_year;
     _f.local_1e0 = season_number;
     _f.local_4 = 0;
-    FUN_0040bd30(0x51);
+    draw_page_background(0x51);
     for (_f.local_1e8 = 0; _f.local_1e8 < 4; _f.local_1e8++) {
         if ((unsigned int)teams[player_team].cash > _f.local_4) {
             _f.local_4 += FUN_004cff40(player_team, _f.local_1e8);
@@ -147,7 +147,7 @@ void FUN_004d04d0(void)
     _f.local_1dc = FUN_004d0030(player_team, 1);
     LoadStringA(app_instance, 0x26f4, (int)text_buffer, 0xff);
     _f.local_210 = (int)text_buffer;
-    sprintf((int)_f.local_1c8, _f.local_210, _f.local_1e4 + 0x7cc, FUN_004a6370(_f.local_1dc));
+    sprintf((int)_f.local_1c8, _f.local_210, _f.local_1e4 + 0x7cc, money_text(_f.local_1dc));
     draw_text((int)_f.local_1c8, _f.local_1d0, _f.local_1d4, 0);
     _f.local_1dc = *(int *)(DAT_0069def6 + (teams[player_team].engine << 5));
     if (_f.local_1dc == 0) {
@@ -158,7 +158,7 @@ void FUN_004d04d0(void)
     else {
         LoadStringA(app_instance, 0x26f5, (int)text_buffer, 0xff);
         _f.local_218 = (int)text_buffer;
-        sprintf((int)_f.local_1c8, _f.local_218, FUN_004a6370(_f.local_1dc));
+        sprintf((int)_f.local_1c8, _f.local_218, money_text(_f.local_1dc));
     }
     draw_text((int)_f.local_1c8, _f.local_1d0, _f.local_1d4 + 0x10, 0);
 }

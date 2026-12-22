@@ -8,7 +8,7 @@ extern int network_player;
 void draw_picture(int, int, int, int, int, int);
 void show_area(int, int, int, int);
 int FUN_00450060(int);
-void FUN_00407920();
+void stop_page_timer();
 void FUN_004076e0(int, int);
 int FUN_0050bcc0();
 
@@ -33,7 +33,7 @@ void FUN_0050b920()
             if (DAT_006610fc > 5) {
                 if (network_mode != 0 && network_player != 0) {
                 } else {
-                    FUN_00407920();
+                    stop_page_timer();
                     for (index = 0; index < 5; index++) {
                         draw_picture(index + 5, positions[5 - index], 0x7c, 0x18, 0x1c,
                             graphics_buffer + 0x4e20);
@@ -46,7 +46,7 @@ void FUN_0050b920()
                 }
             }
         } else {
-            FUN_00407920();
+            stop_page_timer();
         }
     }
 }

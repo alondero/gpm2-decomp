@@ -10,7 +10,7 @@ extern char DAT_0069d260[];
 extern char DAT_0069d264[];
 extern char DAT_0069d266[];
 extern char DAT_0069ec30[];
-extern int FUN_00441770();
+extern int find_commercial_manager();
 
 void FUN_004cdda0(void)
 {
@@ -25,7 +25,7 @@ void FUN_004cdda0(void)
 #pragma pack(pop)
 
     for (_f.local_14 = 0; _f.local_14 < 0xd; _f.local_14++) {
-        _f.local_10 = FUN_00441770(_f.local_14);
+        _f.local_10 = find_commercial_manager(_f.local_14);
         _f.local_4 = commercial_managers[(&_f.local_10)[0]].assistants[2] * 3 + *(short *)(DAT_0069d260 + ((&_f.local_10)[0] + 0) * 0x4e) * 2 + *(char *)(DAT_0069d250 + _f.local_10 * 0x4e) * 2 + *(short *)(DAT_0069d264 + _f.local_10 * 0x4e) * 5 + *(short *)(DAT_0069d266 + _f.local_10 * 0x4e) * 0xa + *(short *)(DAT_0069d25e + _f.local_10 * 0x4e);
         _f.local_4 = (0x64 - teams[_f.local_14].field_1ef) * _f.local_4;
         _f.local_4 = (unsigned int)_f.local_4 / 0x64;

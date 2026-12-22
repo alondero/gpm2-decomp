@@ -7,7 +7,7 @@
 
 extern unsigned char session_type;
 extern char DAT_006b4794[];
-extern int FUN_004a1f20();
+extern int team_car();
 
 int FUN_00495850(int param_1, int param_2)
 {
@@ -34,7 +34,7 @@ int FUN_00495850(int param_1, int param_2)
                 local_8 += teams[param_1].line_progress[local_c_g] / 0xa + 2;
                 break;
             case 1:
-                local_10_f = FUN_004a1f20(local_10_f, param_1);
+                local_10_f = team_car(local_10_f, param_1);
                 if (session_type == 5 && cars[local_10_f].laps_since_pit == 1) {
                     local_8 += teams[param_1].line_progress[local_c_g] / 0xa;
                 }

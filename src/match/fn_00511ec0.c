@@ -8,7 +8,7 @@
 
 extern int unused_0;
 extern char weather_now;
-extern char DAT_0066d3b6;
+extern char target_weather;
 extern short DAT_0067d9d6;
 extern unsigned char text_buffer;
 extern char text_colour;
@@ -16,10 +16,10 @@ extern int app_instance;
 extern char s_weat_d_pcx_0071bef0[];
 extern char s_weatpic_d_pcx_0071bee0[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int FUN_00411d80(char *param_1, unsigned int param_2);
-unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
-int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
+int load_backdrop(char *param_1, unsigned int param_2);
+unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
+int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int sprintf();
 
 void FUN_00511ec0(void)
@@ -62,21 +62,21 @@ void FUN_00511ec0(void)
     f.table[0x18] = 2;
     text_colour = 0xb;
     if (DAT_0067d9d6 != 0) {
-        sprintf(f.name, s_weatpic_d_pcx_0071bee0, DAT_0066d3b6 + 1);
+        sprintf(f.name, s_weatpic_d_pcx_0071bee0, target_weather + 1);
         f.x = 0x11a;
         f.y = 0xd4;
-        FUN_00411de0(f.name, 0x115, 0x24, 0x140, 200, 0x14);
+        load_page_picture(f.name, 0x115, 0x24, 0x140, 200, 0x14);
     }
     else {
-        sprintf(f.name, s_weat_d_pcx_0071bef0, DAT_0066d3b6 + 1);
-        FUN_00411d80(f.name, 0x34);
+        sprintf(f.name, s_weat_d_pcx_0071bef0, target_weather + 1);
+        load_backdrop(f.name, 0x34);
         f.x = 0xa1;
         f.y = 0x102;
     }
-    FUN_00427b70(f.x, f.y, 0xa0, 0x10, 0x19);
-    FUN_00407de0(f.x, f.y, f.x + 0xa0, f.y + 0x10, 0xb, 0xb, 0);
+    fill_area(f.x, f.y, 0xa0, 0x10, 0x19);
+    draw_bevel(f.x, f.y, f.x + 0xa0, f.y + 0x10, 0xb, 0xb, 0);
     text_colour = 0xb;
-    f.selected = (f.table + ((int)weather_now + 0))[(int)DAT_0066d3b6 * 5];
+    f.selected = (f.table + ((int)weather_now + 0))[(int)target_weather * 5];
     LoadStringA(app_instance, f.selected + 0x26b6, &text_buffer, 0xff);
     f.text = (char *)&text_buffer;
     draw_text(f.text, f.x + 3, f.y + 1, 0);

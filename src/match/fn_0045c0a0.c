@@ -1,20 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0045c0a0.
 
+#include "track.h"
 #include "car.h"
 #include "chassis.h"
 #include "driver.h"
 #include "team.h"
 
-extern short DAT_0066d16a;
+extern int unused_0;
 extern char DAT_006907e0[];
 extern short DAT_0069cefa;
 extern char DAT_0069def2[];
 extern char DAT_0069df02[];
 extern char DAT_0069df06[];
-extern unsigned char DAT_006ac4d3;
 extern unsigned char season_number;
-extern char DAT_006b4780[];
 extern char DAT_00715f80[];
 extern unsigned char DAT_00715f83;
 extern unsigned char DAT_00715f84;
@@ -27,7 +26,6 @@ extern unsigned char DAT_00715f8d;
 extern unsigned char DAT_00715f8e;
 extern unsigned char DAT_00715f91;
 extern unsigned char DAT_00715f92;
-struct block_144 { char bytes[144]; };
 extern int find_driver();
 extern int fitted_part();
 extern int FUN_00457d80();
@@ -76,7 +74,7 @@ void FUN_0045c0a0(int param_1)
     local_8 += DAT_00715f92;
     for (local_dc_j = 0; local_dc_j < 0xd; local_dc_j++) {
         for (local_e4_m = 0; local_e4_m < 3; local_e4_m++) {
-            *(struct block_144 *)local_a8_h = *(struct block_144 *)(DAT_006b4780 + local_dc_j * 0x1b0 + local_e4_m * 0x90);
+            *(struct chassis *)local_a8_h = chassis[local_dc_j][local_e4_m];
             local_d4_j = (int)(chassis[local_dc_j][local_e4_m].part);
             for (local_d8 = 0; local_d8 < 0x13; local_d8++) {
                 local_b8_h = fitted_part(local_dc_j, local_e4_m, local_d8, 0, 2);
@@ -121,7 +119,7 @@ void FUN_0045c0a0(int param_1)
                 if (param_1 != 0 && local_c_g != -1) {
                     local_c8_h = (char)drivers[local_c_g].quickness;
                     for (local_d8 = 0; local_d8 < 4; local_d8++) {
-                        local_b0_h = FUN_004d1cb0(DAT_006ac4d3, local_c8_h, local_d8);
+                        local_b0_h = FUN_004d1cb0(current_track.suspension, local_c8_h, local_d8);
                         if (*(unsigned char *)(local_d8 + local_d4_j + 0x89) > local_b0_h) {
                             *(char *)(local_d4_j + 0x8d) = (*(unsigned char *)(local_d8 + local_d4_j + 0x89) - (unsigned char)local_b0_h) + *(unsigned char *)(local_d4_j + 0x8d);
                             *(int *)(local_d4_j + 0x84) |= 0x800;
@@ -203,7 +201,7 @@ void FUN_0045c0a0(int param_1)
                 local_ac_g += local_e0_m;
             }
             local_c8_h = *(short *)(local_d4_j + 0x1a);
-            if (FUN_004d1d60(DAT_0066d16a) == FUN_00457d80(local_c8_h)) {
+            if (FUN_004d1d60(session_track.tyre_pressure) == FUN_00457d80(local_c8_h)) {
             }
             else {
                 local_c0_h -= 0x2bc;
@@ -288,7 +286,7 @@ void FUN_0045c0a0(int param_1)
             if (local_b4_h < 0) {
                 local_b4_h = 0;
             }
-            *(struct block_144 *)(DAT_006b4780 + local_dc_j * 0x1b0 + local_e4_m * 0x90) = *(struct block_144 *)local_a8_h;
+            chassis[local_dc_j][local_e4_m] = *(struct chassis *)local_a8_h;
             *(short *)(local_d4_j + 0x82) = local_c0_h;
             *(short *)(local_d4_j + 0x7c) = local_b4_h;
             *(short *)(local_d4_j + 0x7e) = local_ac_g;

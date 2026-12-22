@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern short DAT_0066d26a;
+extern short car_count;
 extern unsigned char *DAT_00638ba8;
 extern unsigned char DAT_00680f90[];
 extern unsigned char DAT_006907e0[];
@@ -21,7 +21,7 @@ void FUN_0050c2f0(void)
 
     f.ii = 0;
     FUN_0045c0a0(1);
-    for (; (DAT_0066d26a + 0) > f.ii; f.ii++) {
+    for (; (car_count + 0) > f.ii; f.ii++) {
         FUN_004952d0(f.ii);
         f.rr = cars[f.ii].team;
         f.tt = DAT_00638ba8[f.ii * 0x606 + 0x26];

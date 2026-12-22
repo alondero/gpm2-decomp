@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050ad10.
 
-extern int DAT_006be6f0;
+extern int panel_draw;
 extern char ui_mode;
 extern int DAT_0071b9f8;
-int FUN_00509e50();
+int set_cursor();
 int FUN_0050ab10();
 int FUN_0050ac70();
 int FUN_0051e690();
@@ -14,10 +14,10 @@ void __stdcall FUN_0050ad10(int param_1, int param_2, int param_3, int param_4)
 {
     FUN_0050ac70();
     DAT_0071b9f8 = 1;
-    if (ui_mode == 10 && DAT_006be6f0 == (int)FUN_0051e690) {
+    if (ui_mode == 10 && panel_draw == (int)FUN_0051e690) {
     } else {
         FUN_00533c90(1);
-        FUN_00509e50(0x7f02);
+        set_cursor(0x7f02);
         FUN_0050ab10();
     }
 }

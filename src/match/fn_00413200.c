@@ -6,10 +6,10 @@
 
 extern int network_player;
 extern int network_mode;
-extern int DAT_006dc704;
+extern int control_pictures;
 extern short player_team;
 extern int DAT_006e8b04;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern int graphics_buffer;
 extern int _DAT_006b7570;
 extern char s_flagpics_edy_00715ce0[];
@@ -26,8 +26,8 @@ void FUN_00413200(void)
         DAT_006e8b04 = (int)player_team;
     }
     _DAT_006b7570 = 0;
-    DAT_006dc704 = DAT_006e8ed0;
-    load_file(s_persbutt_edy_00715cd0, DAT_006dc704, 0x5280);
+    control_pictures = page_button_pictures;
+    load_file(s_persbutt_edy_00715cd0, control_pictures, 0x5280);
     load_file(s_flagpics_edy_00715ce0, graphics_buffer, 0xc004);
     FUN_00413280();
 }

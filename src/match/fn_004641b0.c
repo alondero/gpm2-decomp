@@ -16,7 +16,7 @@ extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern int FUN_0044d760();
+extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_004641b0(int param_1, int param_2)
@@ -42,7 +42,7 @@ void FUN_004641b0(int param_1, int param_2)
             _f.local_4 = (int)title_buffer;
             LoadStringA(app_instance, 0x2412, (int)text_buffer, 0xff);
             _f.local_8 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_8, _f.local_4, 0);
+            show_message(main_window, _f.local_8, _f.local_4, 0);
         }
     }
     else {
@@ -54,7 +54,7 @@ void FUN_004641b0(int param_1, int param_2)
             _f.local_c = (int)title_buffer;
             LoadStringA(app_instance, 0x2412, (int)text_buffer, 0xff);
             _f.local_10 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_10, _f.local_c, 0);
+            show_message(main_window, _f.local_10, _f.local_c, 0);
         }
     }
 }

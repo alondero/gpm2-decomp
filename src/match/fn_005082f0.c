@@ -6,7 +6,7 @@ extern int DAT_0056c6a4;
 extern int DAT_0056c6a8;
 extern int DAT_0057b2ce;
 extern int main_window;
-void FUN_00503930(int dialog, int parent);
+void centre_window(int dialog, int parent);
 int send_packet();
 __declspec(dllimport) int __stdcall SetWindowTextA(int window, int text);
 __declspec(dllimport) int __stdcall ShowWindow(int window, int mode);
@@ -28,7 +28,7 @@ int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lpa
     switch (message) {
     case 0x110:
         DAT_0056c6a0 = dialog;
-        FUN_00503930(dialog, main_window);
+        centre_window(dialog, main_window);
         SetWindowTextA(dialog, DAT_0057b2ce);
         ShowWindow(dialog, 5);
         DAT_0056c6a4 = SetTimer(dialog, 1, 0x7d0, 0);

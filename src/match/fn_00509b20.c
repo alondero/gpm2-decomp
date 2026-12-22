@@ -13,8 +13,8 @@ extern int DAT_0054e800;
 extern int DAT_0057b2c0;
 extern int DAT_0057b2ca;
 extern int (*DAT_0057b2f6)();
-extern int DAT_00690a00;
-extern int DAT_006973c0;
+extern int page_flags;
+extern int page_event;
 extern int DAT_0071b974;
 extern int DAT_0071b978;
 extern char DAT_0071b98c;
@@ -67,7 +67,7 @@ void FUN_00509b20(void)
         *(int *)(f.qq + 2) = DAT_0055dc38;
         DAT_0057b2f6(f.qq, 0);
         FUN_00450a70();
-        DAT_00690a00 = 0x10;
-        DAT_006973c0 = 3;
+        page_flags = 0x10;
+        page_event = 3;
     }
 }

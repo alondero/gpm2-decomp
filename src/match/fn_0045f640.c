@@ -3,11 +3,11 @@
 
 #include "chassis.h"
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 void draw_panel_text();
 
 void FUN_0045f640()
 {
-    draw_panel_text((int)&chassis[DAT_0069c994][DAT_0069c998].part[0] + 0x6a, 0x21, 0xd7, 0, 0xb);
+    draw_panel_text((int)&chassis[page_choice_1][page_choice_2].part[0] + 0x6a, 0x21, 0xd7, 0, 0xb);
 }

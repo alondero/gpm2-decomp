@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004052d0.
 
 extern unsigned int framebuffer;
-extern unsigned int DAT_006dfb08;
+extern unsigned int glyph_index;
 
 void FUN_004052d0(int param_1, int param_2, int param_3, int param_4, unsigned int param_5)
 {
@@ -17,7 +17,7 @@ void FUN_004052d0(int param_1, int param_2, int param_3, int param_4, unsigned i
     f.local_14 = (unsigned char *)framebuffer;
     f.cache_x = param_1;
     f.cache_y = param_2;
-    DAT_006dfb08 = param_5;
+    glyph_index = param_5;
     if (param_2 == (param_4 + 0)) {
         if (param_3 < param_1) {
             f.local_18 = param_1;
@@ -29,7 +29,7 @@ void FUN_004052d0(int param_1, int param_2, int param_3, int param_4, unsigned i
         f.local_18 = 0;
         do {
             if (f.local_18 < 2) {
-                *f.local_14 = (unsigned char)DAT_006dfb08;
+                *f.local_14 = (unsigned char)glyph_index;
             }
             f.local_14 = f.local_14 + 1;
             f.local_8 = f.local_8 - 1;
@@ -51,7 +51,7 @@ void FUN_004052d0(int param_1, int param_2, int param_3, int param_4, unsigned i
         f.local_18 = 0;
         do {
             if (f.local_18 < 2) {
-                *f.local_14 = (unsigned char)DAT_006dfb08;
+                *f.local_14 = (unsigned char)glyph_index;
             }
             f.local_14 = f.local_14 + 0x280;
             f.local_8 = f.local_8 - 1;

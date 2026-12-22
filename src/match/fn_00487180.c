@@ -46,7 +46,7 @@ typedef struct {
 extern Car487180 *DAT_00638ba8;
 extern Timing487180 DAT_00651250[];
 extern Session487180 DAT_006515b6[];
-extern short DAT_0066d26a;
+extern short car_count;
 extern unsigned char DAT_0066d3e0;
 extern unsigned char DAT_0066d3ea;
 extern unsigned char DAT_0066d3f4;
@@ -64,7 +64,7 @@ void FUN_00487180()
     DAT_006515b6[player_team].word_0000 = 3;
     DAT_006515b6[player_team].word_0002 = DAT_006515b6[player_team].word_0000;
     DAT_006515b6[player_team].word_001e = 0;
-    DAT_0066d26a = 0x27;
+    car_count = 0x27;
     for (; mm < 0x27; mm++) {
         DAT_00638ba8[mm].team_0024 = mm / 3;
         DAT_00638ba8[mm].seat_0026 = mm % 3;

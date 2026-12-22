@@ -6,7 +6,7 @@
 extern int unused_0;
 extern int unused_1;
 extern short DAT_00645d02;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -40,7 +40,7 @@ extern char DAT_00717d4c[];
 extern char DAT_00717d50[];
 extern char DAT_00717d54[];
 extern int draw_text();
-extern int FUN_0040bd30();
+extern int draw_page_background();
 extern int FUN_00465570();
 extern int FUN_004a6230();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -174,14 +174,14 @@ void FUN_00470920(void)
     _f.local_c = 0;
     _f.local_8 = 0;
     _f.local_4 = 0;
-    FUN_0040bd30(0x11);
+    draw_page_background(0x11);
     if (DAT_00645d02 == 0xa) {
         LoadStringA(app_instance, 0x2414, (int)text_buffer, 0xff);
         _f.local_4c = (int)text_buffer;
         FUN_00465570(_f.local_4c);
     }
     text_colour = 0xb;
-    if (DAT_0069c994 == 0) {
+    if (page_choice_1 == 0) {
         LoadStringA(app_instance, 0x3afe, (int)text_buffer, 0xff);
         _f.local_50 = (int)text_buffer;
         _f.local_3c = draw_text(_f.local_50, 0x36, 0x46, 4) + 0xa;
@@ -321,7 +321,7 @@ void FUN_00470920(void)
     _f.local_d8 = (int)text_buffer;
     draw_text(_f.local_d8, 0x1a9, _f.local_40, 0);
     text_colour = 0x64;
-    if (DAT_0069c994 != 0) {
+    if (page_choice_1 != 0) {
         _f.local_40 += 0xf;
         LoadStringA(app_instance, 0x239f, (int)text_buffer, 0xff);
         _f.local_e0 = (int)text_buffer;
@@ -548,7 +548,7 @@ void FUN_00470920(void)
     _f.local_28 += 4;
     FUN_004a6230((int)DAT_00717d00, _f.local_38, 0xe1, _f.local_40, 0);
     _f.local_1c += _f.local_38;
-    if (DAT_0069c994 == 0) {
+    if (page_choice_1 == 0) {
         _f.local_40 += 0xf;
         _f.local_38 = teams[player_team].year_ledger[28];
         FUN_004a6230((int)DAT_00717d04, _f.local_38, 0xe1, _f.local_40, 0);
@@ -628,7 +628,7 @@ void FUN_00470920(void)
     _f.local_40 += 0xf;
     _f.local_34 = (int)((unsigned int)_f.local_c + _f.local_8) + _f.local_4 + _f.local_10;
     FUN_004a6230((int)DAT_00717d48, _f.local_34, 0x24e, _f.local_40, 0);
-    if (DAT_0069c994 != 0) {
+    if (page_choice_1 != 0) {
         if (((unsigned int)_f.local_44 + 0) < _f.local_34) {
             text_colour = 0xe0;
             _f.local_40 += 0xf;

@@ -81,14 +81,14 @@ void FUN_0041e2a0(void)
                 else if ((f.outer == 5) && (f.tyre < 0xd)) {
                     f.value = commercial_managers[f.inner].salary;
                     commercial_managers[f.inner].race_bonus =
-                        ((unsigned int)commercial_managers[f.inner].field_14 *
+                        ((unsigned int)commercial_managers[f.inner].commission *
                         teams[f.tyre].sponsor_income) / 100;
                     f.value2 = commercial_managers[f.inner].race_bonus;
                 }
                 else if (f.tyre < 0xd) {
                     f.value = commercial_managers[f.inner].contract_length;
                     commercial_managers[f.inner].championship_bonus =
-                        ((unsigned int)commercial_managers[f.inner].field_14 *
+                        ((unsigned int)commercial_managers[f.inner].commission *
                         teams[f.tyre].sponsor_income) / 100;
                     f.value2 = commercial_managers[f.inner].championship_bonus;
                 }

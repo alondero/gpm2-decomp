@@ -15,9 +15,9 @@ extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern unsigned int active_control;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int book_payment(unsigned int param_1, int param_2, int param_3);
-unsigned char * FUN_004a6370(unsigned int param_1);
+unsigned char * money_text(unsigned int param_1);
 int sprintf();
 
 void FUN_004e81d0(void)
@@ -32,10 +32,10 @@ void FUN_004e81d0(void)
         if (DAT_005bb142 == ' ') {
             LoadStringA(app_instance, 7999, &text_buffer, 0xff);
             f.format = &text_buffer;
-            sprintf(f.text, f.format, FUN_004a6370(DAT_005bb148));
+            sprintf(f.text, f.format, money_text(DAT_005bb148));
             LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
             f.title = &title_buffer;
-            FUN_0044d760(main_window, f.text, f.title, 0);
+            show_message(main_window, f.text, f.title, 0);
             book_payment((int)player_team, 0x1b, DAT_005bb148);
         }
         (*DAT_005b42f4)();

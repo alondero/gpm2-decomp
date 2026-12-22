@@ -10,8 +10,8 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-int FUN_00441650(int param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int find_designer(int param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
 unsigned int FUN_004c1a30(int param_1, int param_2)
 {
@@ -29,11 +29,11 @@ unsigned int FUN_004c1a30(int param_1, int param_2)
         frame.first = &title_buffer;
         LoadStringA(app_instance, 0x1b00, &text_buffer, 0xff);
         frame.second = &text_buffer;
-        FUN_0044d760(main_window, frame.second, frame.first, 0);
+        show_message(main_window, frame.second, frame.first, 0);
         ++teams[param_1].field_627;
         if (teams[param_1].field_627 == 25) {
-            if (0 < designers[FUN_00441650(param_1)].morale) {
-                frame.helper = FUN_00441650(param_1);
+            if (0 < designers[find_designer(param_1)].morale) {
+                frame.helper = find_designer(param_1);
                 --designers[frame.helper].morale;
             }
         }

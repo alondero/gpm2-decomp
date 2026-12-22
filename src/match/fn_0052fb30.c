@@ -13,7 +13,7 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int book_payment(unsigned int param_1, int param_2, int param_3);
 int FUN_004a8dd0(int param_1, int param_2, unsigned int *param_3);
 int FUN_00531b40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
@@ -45,7 +45,7 @@ unsigned int FUN_0052fb30(int param_1, UINT param_2)
                 jj = (int)&title_buffer;
                 LoadStringA(app_instance, param_2, &text_buffer, 0xff);
                 ww = (int)&text_buffer;
-                FUN_0044d760(main_window, ww, jj, 0);
+                show_message(main_window, ww, jj, 0);
             }
             book_payment((int)cars[param_1].team, 0x18, 10000);
         }

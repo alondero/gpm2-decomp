@@ -10,10 +10,10 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern int draw_centred_text();
-extern int FUN_00406770();
-extern int FUN_00407470();
+extern int show_panel();
+extern int refresh_panel();
 extern int FUN_004110d0();
-extern int FUN_004112e0();
+extern int palette_is_black();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_00410f70(int param_1)
@@ -32,7 +32,7 @@ void FUN_00410f70(int param_1)
     if ((param_1 & 4) != 0) {
     }
     else {
-        FUN_00406770(4);
+        show_panel(4);
     }
     _f.local_c += *(int *)(DAT_005b0310 + DAT_005b022c * 4);
     _f.local_8 = panel_y + 0x28;
@@ -42,7 +42,7 @@ void FUN_00410f70(int param_1)
         LoadStringA(app_instance, _f.local_c, (int)text_buffer, 0xff);
         _f.local_4 = (int)text_buffer;
         if (*(char *)(_f.local_4) == 0x2a) {
-            if (FUN_004112e0() != 0) {
+            if (palette_is_black() != 0) {
                 text_colour = 0x8e;
             }
             else {
@@ -65,6 +65,6 @@ void FUN_00410f70(int param_1)
     if ((param_1 & 4) != 0) {
     }
     else {
-        FUN_00407470();
+        refresh_panel();
     }
 }

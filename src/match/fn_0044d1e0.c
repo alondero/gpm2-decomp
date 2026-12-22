@@ -9,7 +9,7 @@ extern int main_window;
 extern int FUN_00402ac0();
 extern int FUN_0043b8a0();
 extern int FUN_0044d030();
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_00538260();
 extern int FUN_00538730();
 extern int FUN_00538940();
@@ -38,7 +38,7 @@ int __stdcall FUN_0044d1e0(int param_1, int param_2, int param_3, int param_4)
 
     switch ((unsigned int)param_2) {
     case 0x110:
-        FUN_00503930(param_1, main_window);
+        centre_window(param_1, main_window);
         DAT_0069c8b4 = param_1;
         _f.local_14 = GetDlgItem(param_1, 0x3f5);
         FUN_0044d030(_f.local_14);

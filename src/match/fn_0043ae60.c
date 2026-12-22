@@ -14,7 +14,7 @@ extern unsigned char DAT_006b1fb0;
 extern unsigned char commercial_manager_names;
 extern unsigned char DAT_006b3690;
 extern unsigned char DAT_006b3800;
-extern unsigned char DAT_006b60d0;
+extern unsigned char manufacturer_names;
 extern unsigned char DAT_006b6210;
 extern unsigned char DAT_006b6350;
 extern unsigned char DAT_006b7180;
@@ -47,7 +47,7 @@ void FUN_0043ae60(void)
     }
     for (local_8 = 0; local_8 < 0x10; local_8 = local_8 + 1) {
         strcpy(&DAT_006b6210 + local_8 * 0x14, &engine_names + local_8 * 0x14);
-        strcpy(&DAT_006b3800 + local_8 * 0x14, &DAT_006b60d0 + local_8 * 0x14);
+        strcpy(&DAT_006b3800 + local_8 * 0x14, &manufacturer_names + local_8 * 0x14);
     }
     for (local_8 = 0; local_8 < 0xd; local_8 = local_8 + 1) {
         strcpy(&DAT_006b3690 + local_8 * 0x14, (&manager_names)[local_8]);

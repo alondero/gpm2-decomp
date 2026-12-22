@@ -7,7 +7,7 @@ extern unsigned char DAT_0054b9d0[];
 extern int DAT_0054cc2c;
 extern unsigned char text_buffer[];
 extern int app_instance;
-void FUN_00503930(int dialog, int parent);
+void centre_window(int dialog, int parent);
 int FUN_005361a0();
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int dialog, int item, int message, int wparam, int lparam);
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int length);
@@ -22,7 +22,7 @@ int __stdcall FUN_00536030(int dialog, int message, int wparam, int lparam)
 
     switch (message) {
     case 0x110:
-        FUN_00503930(dialog, DAT_005424ec);
+        centre_window(dialog, DAT_005424ec);
         return 1;
     case 0x111:
         switch (wparam) {

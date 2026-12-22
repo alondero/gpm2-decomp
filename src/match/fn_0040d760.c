@@ -7,7 +7,7 @@ extern short player_team;
 extern char DAT_006daf00[];
 void load_file_block(char *, void *, int, char);
 
-void FUN_0040d760()
+void load_team_logo()
 {
     load_file_block("compicon.edy", DAT_006daf00, 0x400, teams[player_team].logo);
 }

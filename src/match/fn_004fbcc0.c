@@ -25,26 +25,26 @@ extern int DAT_0058a5fc;
 extern short DAT_00651596;
 extern short DAT_0066d40a;
 extern short DAT_0067d82c;
-extern char DAT_00690a10;
+extern char page_text;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
 extern int main_window;
 extern int app_instance;
-extern int DAT_00713d40;
+extern int window_handle;
 extern int control_count;
-extern int DAT_0071b33c;
+extern int current_window;
 extern char DAT_0071b628;
 extern unsigned char *PTR_s_Electrical_System_0071d330;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044eb90(int param_1, unsigned int param_2);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int draw_control(int param_1, unsigned int param_2);
 int FUN_0045c0a0(int param_1);
 int book_payment(unsigned int param_1, int param_2, int param_3);
 int FUN_004875c0(void);
 int FUN_00489aa0(unsigned int param_1, int param_2);
 int FUN_00489dd0(unsigned int param_1, int param_2);
-int FUN_004f7d80(int param_1, unsigned int param_2);
-HCURSOR FUN_00509e50(LPCSTR param_1);
+int store_window(int param_1, unsigned int param_2);
+HCURSOR set_cursor(LPCSTR param_1);
 int FUN_0050c940(int param_1, short param_2);
 unsigned int FUN_005115b0(unsigned int param_1, unsigned int param_2, int param_3);
 int FUN_005235a0(void);
@@ -72,7 +72,7 @@ void FUN_004fbcc0(void)
 
     f.car = (int)player_team;
     f.best = 0x65;
-    f.durability = atoi(&DAT_00690a10 + 0x1c2);
+    f.durability = atoi(&page_text + 0x1c2);
     for (f.i = 0; f.i < 0x13; f.i = f.i + 1) {
         if (FUN_005115b0((int)player_team, DAT_0058a5fc, f.i) != 0) {
             if (chassis[player_team][DAT_0058a5fc].condition[f.i] < f.best) {
@@ -86,7 +86,7 @@ void FUN_004fbcc0(void)
         f.high_caption = &title_buffer;
         LoadStringA(app_instance, 0x2734, &text_buffer, 0xff);
         f.high_body = &text_buffer;
-        FUN_0044d760(main_window, f.high_body, f.high_caption, 0);
+        show_message(main_window, f.high_body, f.high_caption, 0);
         f.durability = 100;
     }
     else {
@@ -95,7 +95,7 @@ void FUN_004fbcc0(void)
             f.low_caption = &title_buffer;
             LoadStringA(app_instance, 0x2746, &text_buffer, 0xff);
             f.low_body = &text_buffer;
-            FUN_0044d760(main_window, f.low_body, f.low_caption, 0);
+            show_message(main_window, f.low_body, f.low_caption, 0);
             f.durability = 3;
         }
         else {
@@ -105,7 +105,7 @@ void FUN_004fbcc0(void)
                 sprintf(f.text, f.none_body, (&PTR_s_Electrical_System_0071d330)[f.best_index]);
                 LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
                 f.none_caption = &title_buffer;
-                FUN_0044d760(main_window, f.text, f.none_caption, 0);
+                show_message(main_window, f.text, f.none_caption, 0);
                 return;
             }
             else {
@@ -116,15 +116,15 @@ void FUN_004fbcc0(void)
                         f.best);
                     LoadStringA(app_instance, 0x68, &title_buffer, 0xff);
                     f.repair_caption = &title_buffer;
-                    FUN_0044d760(main_window, f.text, f.repair_caption, 0);
+                    show_message(main_window, f.text, f.repair_caption, 0);
                     f.durability = f.best;
                 }
             }
         }
     }
-    sprintf(&DAT_00690a10 + 0x1c2, &DAT_0071b628, f.durability);
-    FUN_0044eb90(9, 0);
-    FUN_00509e50(0x7f02);
+    sprintf(&page_text + 0x1c2, &DAT_0071b628, f.durability);
+    draw_control(9, 0);
+    set_cursor(0x7f02);
     for (f.i = 0; control_count > f.i; f.i = f.i + 1) {
         page_controls[f.i].flags = page_controls[f.i].flags | 3;
     }
@@ -144,7 +144,7 @@ void FUN_004fbcc0(void)
     for (f.i = 0; f.i < 0x27; f.i = f.i + 1) {
         cars[f.i].status = 8;
     }
-    FUN_004f7d80(DAT_0071b33c, DAT_00713d40);
+    store_window(current_window, window_handle);
     DAT_0066d40a = 0;
     cars[DAT_0058a5f8].tyre_set = 0;
     cars[DAT_0058a5f8].lap = 0;

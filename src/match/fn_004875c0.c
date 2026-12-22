@@ -13,10 +13,10 @@ extern short DAT_0064745c;
 extern unsigned int DAT_0065123c;
 extern char DAT_0066d254;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern char DAT_0067db2b;
 extern unsigned int _DAT_0066d3b8;
-int FUN_00407790(unsigned int param_1, unsigned int param_2);
+int start_page_timer(unsigned int param_1, unsigned int param_2);
 int FUN_004823f0(unsigned int param_1, int param_2);
 int FUN_0048b2a0(void);
 int FUN_0049de50(void);
@@ -50,22 +50,22 @@ void FUN_004875c0(void)
         DAT_0066d254 = 0;
     }
     FUN_0050b040(1);
-    DAT_0066e508 = DAT_0066e508 | 0x100;
-    DAT_0066e508 = DAT_0066e508 | 0x200;
-    if ((network_mode != 0) && ((DAT_0066e508 & 8) == 0)) {
+    race_flags = race_flags | 0x100;
+    race_flags = race_flags | 0x200;
+    if ((network_mode != 0) && ((race_flags & 8) == 0)) {
         if (network_player == 0) {
             if ((network_mode == 99) || (network_mode == 1)) {
-                FUN_00407790((void *)FUN_0048b2a0, 4);
+                start_page_timer((void *)FUN_0048b2a0, 4);
             }
             else {
-                FUN_00407790((void *)FUN_0048b2a0, 5);
+                start_page_timer((void *)FUN_0048b2a0, 5);
             }
         }
         else {
         }
     }
     else {
-        FUN_00407790((void *)FUN_0048b2a0, 10);
+        start_page_timer((void *)FUN_0048b2a0, 10);
     }
     FUN_004823f0(0, 1);
 }

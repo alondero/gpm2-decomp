@@ -9,6 +9,7 @@
 #undef memset
 #undef qsort
 #undef rand
+#include "engine.h"
 #include "driver.h"
 #include "staff.h"
 #include "team.h"
@@ -41,86 +42,10 @@ extern int unused_7;
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned char races_in_season;
-extern char DAT_0069d241;
-extern unsigned char DAT_0069d242;
-extern unsigned char DAT_0069d248;
-extern unsigned char DAT_0069d24c;
-extern unsigned char DAT_0069d24e;
-extern unsigned char DAT_0069d250;
-extern unsigned char DAT_0069d252;
-extern unsigned char DAT_0069d27c;
-extern unsigned char DAT_0069defc;
 extern short race_index;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb35;
-extern unsigned char DAT_0069eb37;
-extern unsigned char DAT_0069eb38;
-extern unsigned char DAT_0069eb3b;
-extern unsigned char DAT_0069eee4;
-extern unsigned char DAT_0069ef18;
-extern unsigned char DAT_0069ef4c;
-extern unsigned char DAT_0069ef80;
-extern unsigned char DAT_0069efe4;
-extern unsigned char DAT_0069f018;
-extern unsigned char DAT_0069f04c;
-extern unsigned char DAT_0069f2a2;
-extern unsigned char DAT_0069f2a3;
-extern unsigned char DAT_0069f2a6;
-extern unsigned char DAT_0069f2a7;
-extern unsigned char DAT_0069f2a8;
-extern unsigned char DAT_0069f2b0;
-extern unsigned char DAT_0069f3e2;
-extern unsigned char DAT_0069f61c;
-extern char DAT_006ac4e1;
-extern unsigned char DAT_006ac4e2;
-extern unsigned char DAT_006ac4e8;
-extern unsigned char DAT_006ac4ec;
-extern unsigned char DAT_006ac4ee;
-extern unsigned char DAT_006ac4f0;
-extern unsigned char DAT_006ac4f2;
-extern unsigned char DAT_006ac4f8;
-extern unsigned char DAT_006ac51a;
-extern char DAT_006ad151;
-extern unsigned char DAT_006ad152;
-extern unsigned char DAT_006ad158;
-extern unsigned char DAT_006ad15c;
-extern unsigned char DAT_006ad15e;
-extern unsigned char DAT_006ad160;
-extern unsigned char DAT_006ad162;
-extern unsigned char DAT_006ad168;
-extern unsigned char DAT_006ad18a;
 extern unsigned char season_number;
-extern unsigned char DAT_006adb20;
-extern unsigned char DAT_006adb21;
-extern unsigned char DAT_006adb22;
-extern unsigned char DAT_006adb2a;
 extern unsigned char DAT_006adb2b;
-extern unsigned char DAT_006adb2c;
-extern unsigned char DAT_006adb2d;
-extern unsigned char DAT_006adb2e;
-extern unsigned char DAT_006adb2f;
-extern unsigned char DAT_006adb32;
-extern unsigned char DAT_006adb34;
-extern unsigned char DAT_006adb3c;
-extern unsigned char DAT_006adb51;
-extern unsigned char DAT_006adb52;
-extern unsigned char DAT_006adb53;
-extern unsigned char DAT_006adb57;
-extern unsigned char DAT_006adb58;
-extern unsigned char DAT_006adb5a;
-extern unsigned char DAT_006adb80;
-extern unsigned char DAT_006adb82;
-extern unsigned char DAT_006adb8e;
 extern unsigned char DAT_006b2e40;
-extern char DAT_006b3d31;
-extern unsigned char DAT_006b3d32;
-extern unsigned char DAT_006b3d38;
-extern unsigned char DAT_006b3d3c;
-extern unsigned char DAT_006b3d3e;
-extern unsigned char DAT_006b3d40;
-extern unsigned char DAT_006b3d42;
-extern unsigned char DAT_006b3d48;
-extern unsigned char DAT_006b3d6a;
 extern unsigned int DAT_006b7428;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
@@ -141,10 +66,10 @@ int FUN_004197a0(void);
 int FUN_00427330(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7);
 int FUN_00430cf0(void);
 int FUN_00431000(void);
-int FUN_00441650(int param_1);
-int FUN_004416b0(int param_1);
-int FUN_00441710(int param_1);
-int FUN_00441770(int param_1);
+int find_designer(int param_1);
+int find_engineer(int param_1);
+int find_mechanic(int param_1);
+int find_commercial_manager(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
 int book_payment(unsigned int param_1, int param_2, int param_3);
@@ -152,7 +77,7 @@ int FUN_004ab680(void);
 unsigned int FUN_004bf7b0(int param_1, int param_2);
 int FUN_004c0fd0(int param_1, int param_2);
 int FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char param_3);
-unsigned char * FUN_004c9950(int param_1, int param_2);
+unsigned char * newest_part(int param_1, int param_2);
 int FUN_004c9e00(void);
 int FUN_004cba90(int param_1, unsigned int param_2, unsigned int param_3, char *param_4, unsigned int param_5 );
 int FUN_004cc8c0(int param_1, int param_2);
@@ -265,7 +190,7 @@ void FUN_004bc6b0(void)
             teams[f.local_b8].contracts[4].is_signed = 0;
             teams[f.local_b8].contracts[5].is_signed = 0;
             teams[f.local_b8].contracts[6].is_signed = 0;
-            f.local_58 = FUN_00441650(f.local_b8);
+            f.local_58 = find_designer(f.local_b8);
             if (f.local_58 == 0xe) {
                 for (f.local_58 = 0; f.local_58 < 0x20; f.local_58 = f.local_58 + 1) {
                     if (((char)designers[f.local_58].team == 14) ||
@@ -282,7 +207,7 @@ void FUN_004bc6b0(void)
             designers[f.local_58].field_3a = 0;
             designers[f.local_58].last_team = (unsigned char)f.local_b8;
             teams[f.local_b8].contracts[0].person = 0x20;
-            f.local_58 = FUN_004416b0(f.local_b8);
+            f.local_58 = find_engineer(f.local_b8);
             if (f.local_58 == 0xe) {
                 for (f.local_58 = 0; f.local_58 < 0x20; f.local_58 = f.local_58 + 1) {
                     if (((char)engineers[f.local_58].team == 14) ||
@@ -299,7 +224,7 @@ void FUN_004bc6b0(void)
             engineers[f.local_58].field_3a = 0;
             engineers[f.local_58].last_team = (unsigned char)f.local_b8;
             teams[f.local_b8].contracts[1].person = 0x20;
-            f.local_58 = FUN_00441710(f.local_b8);
+            f.local_58 = find_mechanic(f.local_b8);
             if (f.local_58 == 0xe) {
                 for (f.local_58 = 0; f.local_58 < 0x20; f.local_58 = f.local_58 + 1) {
                     if (((char)mechanics[f.local_58].team == 14) ||
@@ -316,7 +241,7 @@ void FUN_004bc6b0(void)
             mechanics[f.local_58].field_3a = 0;
             mechanics[f.local_58].last_team = (unsigned char)f.local_b8;
             teams[f.local_b8].contracts[2].person = 0x20;
-            f.local_58 = FUN_00441770(f.local_b8);
+            f.local_58 = find_commercial_manager(f.local_b8);
             if (f.local_58 == 0xe) {
                 for (f.local_58 = 0; f.local_58 < 0x20; f.local_58 = f.local_58 + 1) {
                     if (((char)commercial_managers[f.local_58].team == 14) ||
@@ -379,70 +304,70 @@ void FUN_004bc6b0(void)
             }
             if (f.local_58 == 1) {
                 if (((rand() * 2) / 0x7fff == 1) &&
-                    (0 < (char)designers[FUN_00441650(f.local_b8)].ability)) {
-                    f.temp_1b0 = FUN_00441650(f.local_b8);
+                    (0 < (char)designers[find_designer(f.local_b8)].ability)) {
+                    f.temp_1b0 = find_designer(f.local_b8);
                     --designers[f.temp_1b0].ability;
                 }
                 if (((rand() * 2) / 0x7fff == 1) &&
-                    (0 < (char)mechanics[FUN_00441710(f.local_b8)].ability)) {
-                    f.temp_1b4 = FUN_00441710(f.local_b8);
+                    (0 < (char)mechanics[find_mechanic(f.local_b8)].ability)) {
+                    f.temp_1b4 = find_mechanic(f.local_b8);
                     --mechanics[f.temp_1b4].ability;
                 }
                 if (((rand() * 2) / 0x7fff == 1) &&
-                    (0 < (char)engineers[FUN_004416b0(f.local_b8)].ability)) {
-                    f.temp_1b8 = FUN_004416b0(f.local_b8);
+                    (0 < (char)engineers[find_engineer(f.local_b8)].ability)) {
+                    f.temp_1b8 = find_engineer(f.local_b8);
                     --engineers[f.temp_1b8].ability;
                 }
                 if (((rand() * 2) / 0x7fff == 1) &&
-                    (0 < (char)commercial_managers[FUN_00441770(f.local_b8)].ability)) {
-                    f.temp_1bc = FUN_00441770(f.local_b8);
+                    (0 < (char)commercial_managers[find_commercial_manager(f.local_b8)].ability)) {
+                    f.temp_1bc = find_commercial_manager(f.local_b8);
                     --commercial_managers[f.temp_1bc].ability;
                 }
             }
             else if (f.local_58 == -1) {
                 if ((((rand() * 2) / 0x7fff == 1) &&
-                    ((char)designers[FUN_00441650(f.local_b8)].ability < 9)) ||
-                    (0x3b < designers[FUN_00441650(f.local_b8)].age)) {
-                    f.temp_1c0 = FUN_00441650(f.local_b8);
+                    ((char)designers[find_designer(f.local_b8)].ability < 9)) ||
+                    (0x3b < designers[find_designer(f.local_b8)].age)) {
+                    f.temp_1c0 = find_designer(f.local_b8);
                     ++designers[f.temp_1c0].ability;
                 }
                 if ((((rand() * 2) / 0x7fff == 1) &&
-                    ((char)mechanics[FUN_00441710(f.local_b8)].ability < 9)) ||
-                    (0x3b < mechanics[FUN_00441710(f.local_b8)].age)) {
-                    f.temp_1c4 = FUN_00441710(f.local_b8);
+                    ((char)mechanics[find_mechanic(f.local_b8)].ability < 9)) ||
+                    (0x3b < mechanics[find_mechanic(f.local_b8)].age)) {
+                    f.temp_1c4 = find_mechanic(f.local_b8);
                     ++mechanics[f.temp_1c4].ability;
                 }
                 if ((((rand() * 2) / 0x7fff == 1) &&
-                    ((char)engineers[FUN_004416b0(f.local_b8)].ability < 9)) ||
-                    (0x3b < engineers[FUN_004416b0(f.local_b8)].age)) {
-                    f.temp_1c8 = FUN_004416b0(f.local_b8);
+                    ((char)engineers[find_engineer(f.local_b8)].ability < 9)) ||
+                    (0x3b < engineers[find_engineer(f.local_b8)].age)) {
+                    f.temp_1c8 = find_engineer(f.local_b8);
                     ++engineers[f.temp_1c8].ability;
                 }
                 if ((((rand() * 2) / 0x7fff == 1) &&
-                    ((char)commercial_managers[FUN_00441770(f.local_b8)].ability < 9)) ||
-                    (0x3b < commercial_managers[FUN_00441770(f.local_b8)].age)) {
-                    f.temp_1cc = FUN_00441770(f.local_b8);
+                    ((char)commercial_managers[find_commercial_manager(f.local_b8)].ability < 9)) ||
+                    (0x3b < commercial_managers[find_commercial_manager(f.local_b8)].age)) {
+                    f.temp_1cc = find_commercial_manager(f.local_b8);
                     ++commercial_managers[f.temp_1cc].ability;
                 }
             }
-            if (((char)designers[FUN_00441650(f.local_b8)].ability < 9) &&
-                (0x3b < designers[FUN_00441650(f.local_b8)].age)) {
-                f.temp_1d0 = FUN_00441650(f.local_b8);
+            if (((char)designers[find_designer(f.local_b8)].ability < 9) &&
+                (0x3b < designers[find_designer(f.local_b8)].age)) {
+                f.temp_1d0 = find_designer(f.local_b8);
                 ++designers[f.temp_1d0].ability;
             }
-            if (((char)mechanics[FUN_00441710(f.local_b8)].ability < 9) &&
-                (0x3b < mechanics[FUN_00441710(f.local_b8)].age)) {
-                f.temp_1d4 = FUN_00441710(f.local_b8);
+            if (((char)mechanics[find_mechanic(f.local_b8)].ability < 9) &&
+                (0x3b < mechanics[find_mechanic(f.local_b8)].age)) {
+                f.temp_1d4 = find_mechanic(f.local_b8);
                 ++mechanics[f.temp_1d4].ability;
             }
-            if (((char)engineers[FUN_004416b0(f.local_b8)].ability < 9) &&
-                (0x3b < engineers[FUN_004416b0(f.local_b8)].age)) {
-                f.temp_1d8 = FUN_004416b0(f.local_b8);
+            if (((char)engineers[find_engineer(f.local_b8)].ability < 9) &&
+                (0x3b < engineers[find_engineer(f.local_b8)].age)) {
+                f.temp_1d8 = find_engineer(f.local_b8);
                 ++engineers[f.temp_1d8].ability;
             }
-            if (((char)commercial_managers[FUN_00441770(f.local_b8)].ability < 9) &&
-                (0x3b < commercial_managers[FUN_00441770(f.local_b8)].age)) {
-                f.temp_1dc = FUN_00441770(f.local_b8);
+            if (((char)commercial_managers[find_commercial_manager(f.local_b8)].ability < 9) &&
+                (0x3b < commercial_managers[find_commercial_manager(f.local_b8)].age)) {
+                f.temp_1dc = find_commercial_manager(f.local_b8);
                 ++commercial_managers[f.temp_1dc].ability;
             }
             teams[f.local_b8].quality = teams[f.local_b8].quality * '\n';
@@ -463,9 +388,9 @@ void FUN_004bc6b0(void)
                 }
             }
             if (teams[f.local_b8].position == 0) {
-                book_payment(f.local_b8, 0xb, designers[FUN_00441650(f.local_b8)].championship_bonus);
-                book_payment(f.local_b8, 0xc, engineers[FUN_004416b0(f.local_b8)].championship_bonus);
-                book_payment(f.local_b8, 0xd, mechanics[FUN_00441710(f.local_b8)].championship_bonus);
+                book_payment(f.local_b8, 0xb, designers[find_designer(f.local_b8)].championship_bonus);
+                book_payment(f.local_b8, 0xc, engineers[find_engineer(f.local_b8)].championship_bonus);
+                book_payment(f.local_b8, 0xd, mechanics[find_mechanic(f.local_b8)].championship_bonus);
                 book_payment(f.local_b8, 0xe, drivers[find_driver(f.local_b8, 0) - 1].championship_bonus);
                 book_payment(f.local_b8, 0xe, drivers[find_driver(f.local_b8, 1) - 1].championship_bonus);
                 f.local_8 = find_driver(f.local_b8, 2);
@@ -495,7 +420,7 @@ void FUN_004bc6b0(void)
                 FUN_004cba90(f.local_b8, main_window, f.local_string2, f.local_string1, 0);
             }
             for (f.local_bc = 0; (int)f.local_bc < 0x13; f.local_bc = f.local_bc + 1) {
-                f.local_5c = FUN_004c9950(f.local_b8, f.local_bc);
+                f.local_5c = newest_part(f.local_b8, f.local_bc);
                 for (f.local_60 = 0; f.local_60 < 3; f.local_60 = f.local_60 + 1) {
                     f.local_58 = fitted_part(f.local_b8, f.local_60, f.local_bc, 0, 2);
                     if ((unsigned char)(&DAT_00715f80)[f.local_bc] - 1 == f.local_58) {
@@ -639,13 +564,13 @@ void FUN_004bc6b0(void)
     memset(f.local_1ac, 0, 0x40);
     for (f.local_b8 = 0; f.local_b8 < 0xd; f.local_b8 = f.local_b8 + 1) {
         if (f.local_1ac[teams[f.local_b8].engine] == 0) {
-            ++(&DAT_0069defc)[(unsigned int)teams[f.local_b8].engine * 0x20];
+            ++engines[(unsigned int)teams[f.local_b8].engine].age;
 
             f.local_1ac[teams[f.local_b8].engine] = 1;
         }
     }
     for (f.local_b8 = 0; f.local_b8 < 0xd; f.local_b8 = f.local_b8 + 1) {
-        if (teams[f.local_b8].field_007 <= 0) {
+        if (teams[f.local_b8].engine_seasons <= 0) {
             if (teams[f.local_b8].engine_races_left < 0x10) {
                 FUN_004c0fd0(f.local_b8, teams[f.local_b8].engine_races_left);
             }

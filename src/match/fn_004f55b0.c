@@ -3,7 +3,7 @@
 
 extern unsigned char DAT_0071b320;
 extern unsigned int DAT_0071b324;
-int FUN_004f50e0(int param_1);
+int activate_window(int param_1);
 int FUN_004f5610(int param_1);
 
 void FUN_004f55b0(void)
@@ -16,5 +16,5 @@ void FUN_004f55b0(void)
             FUN_004f5610(local_8);
         }
     }
-    FUN_004f50e0(DAT_0071b324);
+    activate_window(DAT_0071b324);
 }

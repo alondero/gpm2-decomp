@@ -19,8 +19,8 @@ extern unsigned char DAT_0071b09c;
 extern char s___2d__0071b094[];
 int draw_text();
 int text_width(int param_1, unsigned int param_2);
-int FUN_0040bd30(char param_1);
-int FUN_0040d810(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
+int draw_page_background(char param_1);
+int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
 int sprintf();
 int strcpy();
 
@@ -42,13 +42,13 @@ void FUN_004e97d0(void)
 
     frame.outer = 0;
     frame.rows = 0;
-    FUN_0040bd30(0x24);
+    draw_page_background(0x24);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1bbd, &text_buffer, 0xff);
     frame.vv = (int)&text_buffer;
     sprintf(frame.text, frame.vv, (int)current_year);
-    FUN_0040d810(frame.text, 0x27, 0x37, 10, 0, 0);
-    FUN_0040d810(frame.text, 0x25, 0x35, 0xe0, 0, 0);
+    draw_aligned_text(frame.text, 0x27, 0x37, 10, 0, 0);
+    draw_aligned_text(frame.text, 0x25, 0x35, 0xe0, 0, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1bbe, &text_buffer, 0xff);
     frame.ff = (int)&text_buffer;

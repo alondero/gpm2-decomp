@@ -5,7 +5,7 @@
 
 extern char DAT_0043fe10[];
 extern char DAT_0043ffc0[];
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern int DAT_0069c9a0;
 extern int DAT_0069cba8;
 extern int panel_y;
@@ -16,9 +16,9 @@ extern int app_instance;
 extern int panel_flags;
 extern char DAT_00717130[];
 extern int load_file();
-extern int FUN_00405b30();
-extern int FUN_00406630();
-extern int FUN_00406770();
+extern int open_panel();
+extern int add_panel_hotspot();
+extern int show_panel();
 extern int driver_name();
 extern int FUN_00449fb0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -40,10 +40,10 @@ void FUN_0043fca0(void)
     load_file((int)DAT_00717130, graphics_buffer, 0xc000);
     LoadStringA(app_instance, 0x11b2, (int)text_buffer, 0xff);
     _f.local_74 = (int)text_buffer;
-    sprintf((int)_f.local_64, _f.local_74, driver_name(DAT_0069c998));
-    DAT_0069cba8 = drivers[DAT_0069c998].country;
+    sprintf((int)_f.local_64, _f.local_74, driver_name(page_choice_2));
+    DAT_0069cba8 = drivers[page_choice_2].country;
     DAT_0069c9a0 = DAT_0069cba8;
-    FUN_00405b30((int)_f.local_64, 0x1a8, 0x180, 8, (int)DAT_0043fe10, (int)DAT_0043ffc0);
+    open_panel((int)_f.local_64, 0x1a8, 0x180, 8, (int)DAT_0043fe10, (int)DAT_0043ffc0);
     panel_flags |= 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
@@ -51,7 +51,7 @@ void FUN_0043fca0(void)
     for (_f.local_70 = 0; _f.local_70 < 0x18; _f.local_70++) {
         _f.local_68 = _f.local_70 % 4 * 0x66 + 0xf;
         _f.local_6c = _f.local_70 / 4 * 0x39 + 0x23;
-        FUN_00406630(0, _f.local_68, _f.local_6c - 3, 0x41, 0x37);
+        add_panel_hotspot(0, _f.local_68, _f.local_6c - 3, 0x41, 0x37);
     }
-    FUN_00406770(0);
+    show_panel(0);
 }

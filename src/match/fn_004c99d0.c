@@ -5,10 +5,10 @@
 
 extern int unused_0;
 extern char DAT_006ac4fc[];
-extern int FUN_00441650();
-extern int FUN_004416b0();
-extern int FUN_00441710();
-extern int FUN_00441770();
+extern int find_designer();
+extern int find_engineer();
+extern int find_mechanic();
+extern int find_commercial_manager();
 extern int FUN_004c9d00();
 extern int rand();
 
@@ -97,13 +97,13 @@ void FUN_004c99d0(void)
             _f.local_4 = _f.local_30 < 0xa ? _f.local_30 : 0xa;
             _f.local_c = _f.local_14 < 0xa ? _f.local_14 : 0xa;
             _f.local_50 = _f.local_58 < 0xa ? _f.local_58 : 0xa;
-            _f.local_5c = FUN_00441650(_f.local_4c);
+            _f.local_5c = find_designer(_f.local_4c);
             designers[_f.local_5c].assistants[_f.local_40] = _f.local_1c;
-            _f.local_60 = FUN_004416b0(_f.local_4c);
+            _f.local_60 = find_engineer(_f.local_4c);
             *(short *)(DAT_006ac4fc + _f.local_60 * 0x4c + (_f.local_40 + 0) * 2) = _f.local_4;
-            _f.local_64 = FUN_00441710(_f.local_4c);
+            _f.local_64 = find_mechanic(_f.local_4c);
             mechanics[_f.local_64].assistants[_f.local_40] = _f.local_c;
-            _f.local_68 = FUN_00441770(_f.local_4c);
+            _f.local_68 = find_commercial_manager(_f.local_4c);
             commercial_managers[_f.local_68].assistants[_f.local_40] = _f.local_50;
             _f.local_8 -= _f.local_1c;
             _f.local_30 -= _f.local_4;

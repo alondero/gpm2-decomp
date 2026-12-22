@@ -5,22 +5,22 @@
 #include "team.h"
 
 extern char DAT_0069c860[];
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char DAT_0069f61e[];
 extern char DAT_006adb20[];
 extern char DAT_006adb21[];
 extern char DAT_006adb22[];
 extern char driver_names[];
 extern char text_buffer[];
-extern char DAT_006dd500[];
+extern char panel_text[];
 extern int main_window;
 extern int app_instance;
-extern int DAT_00713cf0;
+extern int scratch_buffer;
 extern int panel_control;
 extern char DAT_007170f8[];
 extern char DAT_007170fc[];
-extern int FUN_00406830();
-extern int FUN_00406e20();
+extern int draw_panel_control();
+extern int close_panel();
 extern int driver_name();
 extern int FUN_0043ebd0();
 extern int FUN_0043f200();
@@ -28,7 +28,7 @@ extern int FUN_0043f840();
 extern int FUN_0043fca0();
 extern int FUN_00440070();
 extern int FUN_00449390();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_0046f700();
 extern int FUN_00472f60();
 extern int trim_name();
@@ -59,7 +59,7 @@ void FUN_0043ecc0(void)
         return;
     case 0:
     case 0x1a:
-        FUN_00406e20(4);
+        close_panel(4);
         if (panel_control == 0x1a) {
             FUN_0043fca0();
         }
@@ -69,25 +69,25 @@ void FUN_0043ecc0(void)
         return;
     case 0x1e:
         FUN_00472f60(panel_control, 0);
-        if (drivers[DAT_0069c998].field_30 != 0) {
-            drivers[DAT_0069c998].field_30 = 0;
+        if (drivers[page_choice_2].pays_to_drive != 0) {
+            drivers[page_choice_2].pays_to_drive = 0;
         }
         else {
-            drivers[DAT_0069c998].field_30 = 1;
+            drivers[page_choice_2].pays_to_drive = 1;
         }
-        FUN_00406830(panel_control, 1);
+        draw_panel_control(panel_control, 1);
         return;
     case 1:
-        memcpy((int)(&drivers[DAT_0069c998]), DAT_00713cf0, 0xae);
-        strcpy(driver_name(DAT_0069c998), (int)DAT_0069c860);
-        FUN_00406e20(4);
+        memcpy((int)(&drivers[page_choice_2]), scratch_buffer, 0xae);
+        strcpy(driver_name(page_choice_2), (int)DAT_0069c860);
+        close_panel(4);
         FUN_00449390();
         return;
     case 0x1c:
-        _f.local_10 = atoi((int)(DAT_006dd500 + 0x578));
+        _f.local_10 = atoi((int)(panel_text + 0x578));
         _f.local_c = FUN_00440070(_f.local_10);
-        if (_f.local_c == -1 || _f.local_c == DAT_0069c998) {
-            *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (DAT_0069c998 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + DAT_0069c998 * 0xae) * 0xe78) = (char)_f.local_10;
+        if (_f.local_c == -1 || _f.local_c == page_choice_2) {
+            *(char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78) = (char)_f.local_10;
         }
         else {
             trim_name(driver_name(_f.local_c), (int)_f.local_1a0);
@@ -96,31 +96,31 @@ void FUN_0043ecc0(void)
             sprintf((int)_f.local_d8, _f.local_1a4, (int)_f.local_1a0);
             LoadStringA(app_instance, 0x116d, (int)text_buffer, 0xff);
             _f.local_1a8 = (int)text_buffer;
-            FUN_0044d760(main_window, (int)_f.local_d8, _f.local_1a8, 0);
-            sprintf((int)(DAT_006dd500 + 0x578), (int)DAT_007170f8, *(unsigned char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (DAT_0069c998 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + DAT_0069c998 * 0xae) * 0xe78));
-            FUN_00406830(0x1c, 0);
+            show_message(main_window, (int)_f.local_d8, _f.local_1a8, 0);
+            sprintf((int)(panel_text + 0x578), (int)DAT_007170f8, *(unsigned char *)(DAT_0069f61e + *(unsigned char *)(DAT_006adb22 + (page_choice_2 + 0) * 0xae) + *(unsigned char *)(DAT_006adb21 + page_choice_2 * 0xae) * 0xe78));
+            draw_panel_control(0x1c, 0);
         }
         return;
     case 0x1b:
-        strcpy((int)(driver_names + (char)drivers[DAT_0069c998].id * 0x15), (int)(DAT_006dd500 + 0x546));
+        strcpy((int)(driver_names + (char)drivers[page_choice_2].id * 0x15), (int)(panel_text + 0x546));
         return;
     case 0x1d:
-        drivers[DAT_0069c998].age = atoi((int)(DAT_006dd500 + 0x5aa));
-        drivers[DAT_0069c998].age = (drivers[DAT_0069c998].age < 0x2d ? drivers[DAT_0069c998].age : 0x2d) > 0x12 ? (drivers[DAT_0069c998].age < 0x2d ? drivers[DAT_0069c998].age : 0x2d) : 0x12;
-        sprintf((int)(DAT_006dd500 + 0x5aa), (int)DAT_007170fc, drivers[DAT_0069c998].age);
-        FUN_00406830(0x1d, 0);
+        drivers[page_choice_2].age = atoi((int)(panel_text + 0x5aa));
+        drivers[page_choice_2].age = (drivers[page_choice_2].age < 0x2d ? drivers[page_choice_2].age : 0x2d) > 0x12 ? (drivers[page_choice_2].age < 0x2d ? drivers[page_choice_2].age : 0x2d) : 0x12;
+        sprintf((int)(panel_text + 0x5aa), (int)DAT_007170fc, drivers[page_choice_2].age);
+        draw_panel_control(0x1d, 0);
         return;
     case 0x1f:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_0043f200();
         return;
     case 0x20:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_0043f840();
         return;
     default:
         _f.local_8 = (panel_control - 2) / 2;
-        _f.local_4 = (int)(DAT_006adb20 + (DAT_0069c998 + 0) * 0xae + _f.local_8 + 0xb);
+        _f.local_4 = (int)(DAT_006adb20 + (page_choice_2 + 0) * 0xae + _f.local_8 + 0xb);
         if ((panel_control & 1) != 0) {
             if (*(char *)(_f.local_4) < 4) {
                 (*(char *)(_f.local_4))++;

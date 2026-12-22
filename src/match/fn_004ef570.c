@@ -7,8 +7,8 @@
 #undef sprintf
 #include "team.h"
 
-extern unsigned char DAT_0069c874;
-extern unsigned int DAT_0069c994;
+extern unsigned char currency_glyph;
+extern unsigned int page_choice_1;
 extern unsigned char DAT_006be750;
 extern unsigned char DAT_006be76e;
 extern unsigned char DAT_006be770;
@@ -21,7 +21,7 @@ extern unsigned char DAT_0071b2a0;
 extern unsigned char *PTR_DAT_0071ce00;
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00429f90(void);
 int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
 int sprintf();
@@ -44,7 +44,7 @@ void FUN_004ef570(void)
     } f;
 
     f.outer = 0;
-    FUN_0040bd30(0x1c);
+    draw_page_background(0x1c);
     FUN_00429f90();
     LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
     f.cache1 = (int)&text_buffer;
@@ -58,7 +58,7 @@ void FUN_004ef570(void)
     draw_panel_text(f.cache3, 199, f.y, 0, 0xdc);
     LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
     f.cache4 = (int)&text_buffer;
-    sprintf(f.text, f.cache4, (unsigned int)DAT_0069c874);
+    sprintf(f.text, f.cache4, (unsigned int)currency_glyph);
     draw_panel_text(f.text, 0x122, f.y, 0, 0xdc);
     f.temp = 0x15e;
     LoadStringA(app_instance, 0x1a2f, &text_buffer, 0xff);
@@ -69,7 +69,7 @@ void FUN_004ef570(void)
     draw_panel_text(f.cache6, f.temp, f.y + 0xc, 0, 0xdc);
     f.y = f.y + 0x19;
     for (; f.outer < 5; f.outer = f.outer + 1) {
-        if (teams[DAT_0069c994].parts_supplier == f.outer) {
+        if (teams[page_choice_1].parts_supplier == f.outer) {
             text_colour = 100;
         }
         else {

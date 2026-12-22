@@ -33,7 +33,7 @@ int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004a9d50(void);
 int FUN_00507e90(void);
-int FUN_00509e50(int param_1);
+int set_cursor(int param_1);
 int sprintf();
 int strcpy();
 
@@ -137,6 +137,6 @@ void FUN_005309c0(unsigned char *param_1)
         }
         *(unsigned char *)&DAT_006b1fac = (unsigned char)fr.count;
         DAT_00645dda = (unsigned char)DAT_006b1fac;
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
     }
 }

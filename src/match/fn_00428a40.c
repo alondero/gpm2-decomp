@@ -9,8 +9,8 @@
 #include "team.h"
 
 extern unsigned int DAT_0069c920;
-extern int DAT_0069c994;
-extern int DAT_0069c99c;
+extern int page_choice_1;
+extern int page_choice_3;
 extern char team_names;
 extern unsigned char DAT_0069eee4;
 extern int DAT_006b7414;
@@ -33,8 +33,8 @@ unsigned int FUN_0042b270(unsigned int param_1, unsigned int param_2);
 int FUN_0042b350(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 char * trim_name(char *param_1, char *param_2);
-char *FUN_004a6370(int param_1);
-char *FUN_004a63f0(int param_1, int param_2);
+char *money_text(int param_1);
+char *prefixed_money_text(int param_1, int param_2);
 int sprintf();
 
 void FUN_00428a40(void)
@@ -68,7 +68,7 @@ void FUN_00428a40(void)
         f.local_8 = (unsigned int)drivers[DAT_006b7568].seat;
         f.local_140 = FUN_0042b270(f.local_144, f.local_8);
         if (DAT_006e8b04 == 0xe) {
-            if (FUN_0042b350(DAT_0069c994) != 0) {
+            if (FUN_0042b350(page_choice_1) != 0) {
                 f.local_13c = f.local_13c + 0x10;
                 LoadStringA(app_instance, 0x3bb2, &text_buffer, 0xff);
                 f.slot0 = &text_buffer;
@@ -84,7 +84,7 @@ void FUN_00428a40(void)
                 trim_name(DAT_0069c920, f.local_194);
                 LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
                 f.slot2 = &text_buffer;
-                sprintf(f.local_134, f.slot2, FUN_004a63f0(&DAT_00715f3c, DAT_006b7414), f.local_194);
+                sprintf(f.local_134, f.slot2, prefixed_money_text(&DAT_00715f3c, DAT_006b7414), f.local_194);
                 f.local_13c = f.local_13c + 0x10;
                 draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x10;
@@ -96,24 +96,24 @@ void FUN_00428a40(void)
                     LoadStringA(app_instance, 0x1fe0, &text_buffer, 0xff);
                     f.slot4 = &text_buffer;
                     sprintf(f.local_134, f.slot4, f.local_194,
-                        driver_name((&DAT_0069eee4)[(DAT_0069c99c + 4 + 0x40000000 - 0x40000000) * 0x34 + f.local_144 * 0xe78]),
-                        FUN_004a6370(f.local_140));
+                        driver_name((&DAT_0069eee4)[(page_choice_3 + 4 + 0x40000000 - 0x40000000) * 0x34 + f.local_144 * 0xe78]),
+                        money_text(f.local_140));
                     f.local_13c = f.local_13c + 0x10;
                     draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 }
             }
         }
         else {
-            f.iVar1 = find_driver((int)player_team, DAT_0069c99c) - 1;
+            f.iVar1 = find_driver((int)player_team, page_choice_3) - 1;
             if (FUN_00429720(DAT_006b7424) == 0) {
                 LoadStringA(app_instance, 0x3b8a, &text_buffer, 0xff);
                 f.slot5 = &text_buffer;
                 sprintf(f.local_134, f.slot5,
-                    driver_name(DAT_0069c994),
+                    driver_name(page_choice_1),
                     &team_names +
-                    (unsigned int)teams[(unsigned int)drivers[DAT_0069c994].team].name
+                    (unsigned int)teams[(unsigned int)drivers[page_choice_1].team].name
                     * 0x14,
-                    driver_name(DAT_0069c994));
+                    driver_name(page_choice_1));
                 draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x10;
                 return;
@@ -128,7 +128,7 @@ void FUN_00428a40(void)
                 LoadStringA(app_instance, 0x2782, &text_buffer, 0xff);
                 f.slot7 = &text_buffer;
                 sprintf(f.local_134, f.slot7,
-                    driver_name(DAT_0069c994),
+                    driver_name(page_choice_1),
                     (unsigned int)drivers[f.iVar1].contract_races_left);
                 draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x10;
@@ -138,7 +138,7 @@ void FUN_00428a40(void)
             if (DAT_006b7414 != 0) {
                 LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
                 f.slot8 = &text_buffer;
-                sprintf(f.local_134, f.slot8, FUN_004a63f0(&DAT_00715f40, DAT_006b7414), DAT_0069c920);
+                sprintf(f.local_134, f.slot8, prefixed_money_text(&DAT_00715f40, DAT_006b7414), DAT_0069c920);
                 draw_text(f.local_134, f.local_138, f.local_13c, 0);
                 f.local_13c = f.local_13c + 0x20;
             }
@@ -146,8 +146,8 @@ void FUN_00428a40(void)
                 LoadStringA(app_instance, 0x1fe0, &text_buffer, 0xff);
                 f.slot9 = &text_buffer;
                 sprintf(f.local_134, f.slot9, f.local_194,
-                    driver_name((&DAT_0069eee4)[(DAT_0069c99c + 4 + 0x40000000 - 0x40000000) * 0x34 + f.local_144 * 0xe78]),
-                    FUN_004a6370(f.local_140));
+                    driver_name((&DAT_0069eee4)[(page_choice_3 + 4 + 0x40000000 - 0x40000000) * 0x34 + f.local_144 * 0xe78]),
+                    money_text(f.local_140));
                 f.local_13c = f.local_13c + 0x10;
                 draw_text(f.local_134, f.local_138, f.local_13c, 0);
             }

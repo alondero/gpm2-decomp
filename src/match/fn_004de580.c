@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004de580.
 
 extern unsigned char DAT_005beb90;
-extern unsigned char DAT_005c80e0;
+extern unsigned char mail_count;
 int abs();
 
 int FUN_004de580(int param_1, int param_2, int param_3, int param_4)
@@ -14,7 +14,7 @@ int FUN_004de580(int param_1, int param_2, int param_3, int param_4)
 
     s.local_8 = 0;
     if (param_4 == 1) {
-        s.local_8 = *(short *)(&DAT_005c80e0 + param_1 * 2) - 1;
+        s.local_8 = *(short *)(&mail_count + param_1 * 2) - 1;
     }
     if ((s.local_8 + 0) == param_3) {
         return -1;

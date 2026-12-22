@@ -3,25 +3,6 @@
 
 #include "chassis.h"
 
-extern unsigned char DAT_006b4780;
-extern unsigned char DAT_006b4781;
-extern unsigned char DAT_006b4782;
-extern unsigned char DAT_006b4783;
-extern unsigned char DAT_006b4784;
-extern unsigned char DAT_006b4785;
-extern unsigned char DAT_006b4786;
-extern unsigned char DAT_006b4787;
-extern unsigned char DAT_006b4788;
-extern unsigned char DAT_006b4789;
-extern unsigned char DAT_006b478b;
-extern unsigned char DAT_006b478c;
-extern unsigned char DAT_006b478d;
-extern unsigned char DAT_006b478e;
-extern unsigned char DAT_006b478f;
-extern unsigned char DAT_006b4790;
-extern unsigned char DAT_006b4791;
-extern unsigned short _DAT_006b4794;
-
 void FUN_004a8a10(void)
 {
     int local_8;
@@ -29,22 +10,22 @@ void FUN_004a8a10(void)
     for (local_8 = 0; local_8 < 0x14; local_8 = local_8 + 1) {
         chassis[0][0].condition[local_8] = 100;
     }
-    DAT_006b4780 = 0xf;
-    DAT_006b4781 = 0xf;
-    DAT_006b4782 = 0xf;
-    DAT_006b4783 = 0xf;
-    DAT_006b4784 = 0xf;
-    DAT_006b4785 = 0xf;
-    DAT_006b4786 = 0xf;
-    DAT_006b4787 = 0xf;
-    DAT_006b4788 = 0xf;
-    DAT_006b478b = 5;
-    DAT_006b4789 = 0xf;
-    DAT_006b478c = 0xf;
-    DAT_006b478d = 6;
-    DAT_006b478e = 6;
-    DAT_006b478f = 5;
-    DAT_006b4790 = 1;
-    DAT_006b4791 = 5;
-    _DAT_006b4794 = 0xffff;
+    chassis[0][0].part[0] = 0xf;
+    chassis[0][0].part[1] = 0xf;
+    chassis[0][0].part[2] = 0xf;
+    chassis[0][0].part[3] = 0xf;
+    chassis[0][0].part[4] = 0xf;
+    chassis[0][0].part[5] = 0xf;
+    chassis[0][0].part[6] = 0xf;
+    chassis[0][0].part[7] = 0xf;
+    chassis[0][0].part[8] = 0xf;
+    chassis[0][0].part[11] = 5;
+    chassis[0][0].part[9] = 0xf;
+    chassis[0][0].part[12] = 0xf;
+    chassis[0][0].part[13] = 6;
+    chassis[0][0].part[14] = 6;
+    chassis[0][0].part[15] = 5;
+    chassis[0][0].part[16] = 1;
+    chassis[0][0].part[17] = 5;
+    chassis[0][0].driver_aids = 0xffff;
 }

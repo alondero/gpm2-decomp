@@ -9,22 +9,22 @@ extern unsigned int network_player;
 extern int network_mode;
 extern int DAT_00589fa4;
 extern unsigned char DAT_0066d3b2;
-extern int DAT_006973c0;
+extern int page_event;
 extern unsigned char player_team;
 extern char ui_mode;
 extern unsigned char DAT_00715080;
 extern int panel_control;
-extern unsigned int DAT_00715094;
+extern unsigned int panel_event;
 extern int active_control;
 extern unsigned int _DAT_00645fcc;
-int FUN_00412760();
+int restore_screen();
 int show_area(int a1, int a2, int a3, int a4);
 int FUN_004805b0(void);
 int FUN_00485790(void);
-int FUN_004875a0(void);
+int resume_race_clock(void);
 int FUN_004f5770(int param_1);
-int FUN_004f58c0(int param_1);
-int FUN_004f81f0(int param_1);
+int find_window(int param_1);
+int restore_window(int param_1);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00533b50();
 
@@ -47,8 +47,8 @@ void FUN_00485330(void)
         FUN_00533b50();
         DAT_00715080 = 0xff;
         FUN_004805b0();
-        FUN_004f81f0(0);
-        FUN_004875a0();
+        restore_window(0);
+        resume_race_clock();
         break;
     default:
         if (ui_mode == '\n') {
@@ -58,10 +58,10 @@ void FUN_00485330(void)
             _f.local_4 = page_controls[active_control].value;
         }
         if (ui_mode == '\n') {
-            _f.local_8 = DAT_00715094 == 1;
+            _f.local_8 = panel_event == 1;
         }
         else {
-            _f.local_8 = DAT_006973c0 == 1;
+            _f.local_8 = page_event == 1;
         }
         if (_f.local_8) {
             _DAT_00645fcc = _f.local_4;
@@ -69,17 +69,17 @@ void FUN_00485330(void)
         }
         else {
             if (ui_mode == '\n') {
-                _f.local_c = DAT_00715094 == 3;
+                _f.local_c = panel_event == 3;
             }
             else {
-                _f.local_c = DAT_006973c0 == 3;
+                _f.local_c = page_event == 3;
             }
             if (_f.local_c) {
-                FUN_00412760();
+                restore_screen();
             }
         }
         show_area(0, 0, 0x280, 0x1cc);
-        FUN_004f5770(FUN_004f58c0(1));
+        FUN_004f5770(find_window(1));
         break;
     }
 }

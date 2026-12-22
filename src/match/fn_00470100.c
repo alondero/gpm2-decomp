@@ -10,8 +10,8 @@ extern int DAT_006803b0;
 extern int DAT_006803c4;
 extern char DAT_006803c9;
 extern char DAT_006803d0[];
-extern int DAT_00695f04;
-extern int DAT_006be6f4;
+extern int page_handler;
+extern int panel_handler;
 extern int mouse_x;
 extern int mouse_y;
 extern char ui_mode;
@@ -53,14 +53,14 @@ void FUN_00470100(void)
             FUN_00470270(1);
             if (ui_mode == 0xa) {
                 if (panel_control != 0x270f) {
-                    (*(int (*)())DAT_006be6f4)();
+                    (*(int (*)())panel_handler)();
                     panel_control = 0x270f;
                 }
                 FUN_00406ec0();
             }
             else {
                 if (active_control != 0x270f) {
-                    (*(int (*)())DAT_00695f04)();
+                    (*(int (*)())page_handler)();
                     active_control = 0x270f;
                 }
                 FUN_0044f520();

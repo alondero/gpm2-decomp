@@ -7,7 +7,7 @@
 #undef strcat
 
 extern unsigned char DAT_00697439;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern int app_instance;
@@ -22,9 +22,9 @@ extern char s_Grand_Prix_Manager_2_00715030[];
 extern char s__defaults_gcf_0071708c[];
 extern char s_c__mps_gpm2_0071706c[];
 extern char s_gptmp__tm_00717048[];
-int FUN_00406e20(int param_1);
-int FUN_0040b0a0(void);
-int FUN_0040d760();
+int close_panel(int param_1);
+int show_main_page(void);
+int load_team_logo();
 int FUN_00430b50(void);
 int FUN_0043c3a0(void);
 int FUN_0043dfa0(void);
@@ -35,7 +35,7 @@ int FUN_00445730(void);
 unsigned int FUN_00447e90(void);
 int FUN_00448530(void);
 int FUN_00449390(void);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004ac150(int param_1, char *param_2);
 int strcat();
 
@@ -52,31 +52,31 @@ void FUN_0043d3a0(void)
 
     switch(panel_control) {
     case 0:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_00430b50();
         DAT_00715080 = 0xff;
-        FUN_0040d760();
+        load_team_logo();
         if (DAT_00697439 == 1) {
             FUN_0043c3a0();
             if (FUN_00447e90() == 1) {
                 FUN_00448530();
             }
             else {
-                FUN_0040b0a0();
+                show_main_page();
             }
         }
         else {
-            FUN_0040b0a0();
+            show_main_page();
         }
         DAT_00697439 = 0;
         break;
     case 1:
-        DAT_0069c994 = 0;
-        FUN_00406e20(4);
+        page_choice_1 = 0;
+        close_panel(4);
         FUN_00449390();
         break;
     case 2:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_00445730();
         break;
     case 3:
@@ -84,26 +84,26 @@ void FUN_0043d3a0(void)
     case 5:
     case 6:
     case 7:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_004ac150(1, s_gptmp__tm_00717048);
         FUN_00440210(panel_control - 2);
         break;
     case 8:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_0043dfa0();
         break;
     case 9:
         if (FUN_004ac150(0x10, &DAT_00717054) == 0) {
             LoadStringA(app_instance, 0x3b86, &text_buffer, 0xff);
             _f.text1 = &text_buffer;
-            FUN_0044d760(main_window, _f.text1, s_Grand_Prix_Manager_2_00715030, 0);
+            show_message(main_window, _f.text1, s_Grand_Prix_Manager_2_00715030, 0);
         }
         break;
     case 10:
         if (FUN_004ac150(2, &DAT_00717058) == 0) {
             LoadStringA(app_instance, 0x2409, &text_buffer, 0xff);
             _f.text2 = &text_buffer;
-            FUN_0044d760(main_window, _f.text2, s_Grand_Prix_Manager_2_00715030, 0);
+            show_message(main_window, _f.text2, s_Grand_Prix_Manager_2_00715030, 0);
         }
         break;
     case 0xb:
@@ -114,11 +114,11 @@ void FUN_0043d3a0(void)
         if (FUN_004ac150(0x10, _f.local_cc) == 0) {
             LoadStringA(app_instance, 0x3bad, &text_buffer, 0xff);
             _f.text3 = &text_buffer;
-            FUN_0044d760(main_window, _f.text3, s_Grand_Prix_Manager_2_00715030, 0);
+            show_message(main_window, _f.text3, s_Grand_Prix_Manager_2_00715030, 0);
         }
         break;
     case 0xc:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_00443f30();
         break;
     case 0xd:

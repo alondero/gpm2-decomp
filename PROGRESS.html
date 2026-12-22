@@ -53,8 +53,8 @@ This page is the narrative milestone plan. Update it at the end of every working
 
 <div class="latest">
 <h2>Latest update - the exact C is becoming readable (2026-12-22)</h2>
-<p><strong>All 2,277 functions are still exact</strong>, and the code now says much more of what it means. Teams, cars, drivers, chassis, staff and screen controls have proper structures, and the most used variables and functions have names: a byte offset such as <code>*(int *)(DAT_0069f4ec + DAT_006dc7e0 * 0xe78)</code> is now <code>teams[player_team].cash</code>.</p>
-<p>About 9,300 table uses read this way, checked byte for byte. Next: engines, tracks and window records, then more names, starting with whatever the most files share.</p>
+<p><strong>All 2,277 functions are still exact</strong>. Engines, tracks, race results and windows now have structures too, so about 10,600 table uses read as members, such as <code>current_track.laps</code> or <code>race_results[0].driver</code>. The race results function, the last large holdout, reads this way as well.</p>
+<p>The names list grew from about 70 to 207, covering the calls that build almost every screen, such as <code>add_control</code>, <code>open_panel</code> and <code>show_message</code>. Next: more names, the mail and component tables, then parameters and local variables.</p>
 </div>
 
 <div class="position">
@@ -132,6 +132,7 @@ This page is the narrative milestone plan. Update it at the end of every working
 <h2>Recently completed slices</h2>
 <table>
 <tr><th>Commit</th><th>Date</th><th>Slice</th></tr>
+<tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code, second part: structures for engines, tracks, race results and windows; whole-record copies and fixed addresses become members; 207 names; eleven more members named. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Readable code: plain C in every file, structures for six kinds of record (<code>src/match/*.h</code>), about 70 names (<code>names.tsv</code>), and the byte-checked rewriting tool <code>tools/match_read.py</code>. Still 2,277/2,277 exact</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>The last 69 functions: line solver (<code>tools/match_spell.py</code>) and new decompiler patterns; total 2,277/2,277 and 1,262,717 bytes (100%). Relink of <code>.text</code> exact from C alone</td></tr>
 <tr><td><code>pending</code></td><td>2026-12-22</td><td>Decompiler for the original compiler's unoptimised output (<code>tools/match_decomp.py</code>): 276 more exact functions; total 2,208/2,277 and 1,018,756 bytes (80.68%). Verification gate split into parallel parts</td></tr>

@@ -11,9 +11,9 @@ extern char title_buffer;
 extern int app_instance;
 extern short _DAT_00716256;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_00411340(int param_1);
+int draw_panel_title(int param_1);
 int FUN_0043c0e0(int param_1, int param_2);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 int sprintf();
 
 void FUN_0043bff0(void)
@@ -24,8 +24,8 @@ void FUN_0043bff0(void)
     char local_130 [300];
 
     local_134 = 0;
-    FUN_00411340(0);
-    FUN_0044ad40(2, 0xe, 1);
+    draw_panel_title(0);
+    frame_controls(2, 0xe, 1);
     LoadStringA((&app_instance)[0], (int)_DAT_00716256 + 0x1cbb, &title_buffer, 0xff);
     iVar1 = (int)&title_buffer;
     LoadStringA(app_instance, 0x1ac6, &text_buffer, 0xff);

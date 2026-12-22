@@ -4,7 +4,7 @@
 #include "control.h"
 
 extern int unused_0;
-extern unsigned char DAT_00690a10;
+extern unsigned char page_text;
 int FUN_00404210(unsigned char param_1);
 int strcpy();
 int tolower();
@@ -48,14 +48,14 @@ void FUN_00450380(int param_1, char *param_2, unsigned int param_3, int param_4,
             page_controls[param_1].field_38 = page_controls[param_1].left + 0x3c;
         }
         if (param_5 < 0) {
-            page_controls[param_1].field_20 = param_5;
-            page_controls[param_1].field_24 = param_5 - 1;
+            page_controls[param_1].pressed_picture = param_5;
+            page_controls[param_1].picture = param_5 - 1;
         }
         else {
-            page_controls[param_1].field_20 = param_5 - 1;
-            page_controls[param_1].field_24 = param_5;
+            page_controls[param_1].pressed_picture = param_5 - 1;
+            page_controls[param_1].picture = param_5;
         }
         page_controls[param_1].field_14 = 1;
     }
-    strcpy(&DAT_00690a10 + param_1 * 0x32, param_2);
+    strcpy(&page_text + param_1 * 0x32, param_2);
 }

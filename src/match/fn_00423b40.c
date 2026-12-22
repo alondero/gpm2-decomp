@@ -13,10 +13,10 @@ extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
 int FUN_004244a0(unsigned int param_1, int param_2);
-int FUN_00441650(int param_1);
-int FUN_004416b0(int param_1);
-int FUN_00441710(int param_1);
-int FUN_00441770(int param_1);
+int find_designer(int param_1);
+int find_engineer(int param_1);
+int find_mechanic(int param_1);
+int find_commercial_manager(int param_1);
 
 void FUN_00423b40(int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5,
     unsigned int param_6, unsigned int param_7)
@@ -29,7 +29,7 @@ void FUN_00423b40(int param_1, int param_2, int param_3, unsigned int param_4, u
         unsigned int uVar2;
     } frame;
 
-    frame.iVar3 = FUN_00441650(param_3);
+    frame.iVar3 = find_designer(param_3);
     frame.cached = (char)designers[param_2].team;
     switch(param_1) {
     case 4:
@@ -57,7 +57,7 @@ void FUN_00423b40(int param_1, int param_2, int param_3, unsigned int param_4, u
         FUN_004244a0(param_1, frame.iVar3);
         break;
     case 5:
-        frame.iVar3 = FUN_004416b0(param_3);
+        frame.iVar3 = find_engineer(param_3);
         frame.cached = (char)engineers[param_2].team;
         engineers[frame.iVar3].last_team = engineers[frame.iVar3].team;
         engineers[param_2].last_team = engineers[param_2].team;
@@ -82,7 +82,7 @@ void FUN_00423b40(int param_1, int param_2, int param_3, unsigned int param_4, u
         FUN_004244a0(param_1, frame.iVar3);
         break;
     case 6:
-        frame.iVar3 = FUN_00441710(param_3);
+        frame.iVar3 = find_mechanic(param_3);
         frame.cached = (char)mechanics[param_2].team;
         mechanics[frame.iVar3].last_team = mechanics[frame.iVar3].team;
         mechanics[param_2].last_team = mechanics[param_2].team;
@@ -107,7 +107,7 @@ void FUN_00423b40(int param_1, int param_2, int param_3, unsigned int param_4, u
         FUN_004244a0(param_1, frame.iVar3);
         break;
     case 7:
-        frame.iVar3 = FUN_00441770(param_3);
+        frame.iVar3 = find_commercial_manager(param_3);
         frame.cached = (char)commercial_managers[param_2].team;
         commercial_managers[frame.iVar3].last_team = commercial_managers[frame.iVar3].team;
         commercial_managers[param_2].last_team = commercial_managers[param_2].team;
@@ -116,7 +116,7 @@ void FUN_00423b40(int param_1, int param_2, int param_3, unsigned int param_4, u
         commercial_managers[param_2].team = (unsigned char)param_3;
         commercial_managers[param_2].salary = param_4;
         commercial_managers[param_2].contract_length = param_5;
-        commercial_managers[param_2].field_14 = (unsigned char)param_6;
+        commercial_managers[param_2].commission = (unsigned char)param_6;
         for (frame.local_18 = 0; frame.local_18 < 5; frame.local_18 = frame.local_18 + 1) {
             frame.uVar1 = commercial_managers[frame.iVar3].assistants[frame.local_18];
             frame.uVar2 = commercial_managers[frame.iVar3].assistant_salary[frame.local_18];

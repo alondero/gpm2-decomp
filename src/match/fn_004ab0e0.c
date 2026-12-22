@@ -21,9 +21,9 @@ extern short _DAT_0064604c;
 extern short _DAT_006b1ca8;
 extern short _DAT_006b1caa;
 unsigned char * driver_name(int param_1);
-int FUN_00450270(int param_1, int param_2);
+int enable_control(int param_1, int param_2);
 int FUN_004ab2b0(void);
-HCURSOR FUN_00509e50(LPCSTR param_1);
+HCURSOR set_cursor(LPCSTR param_1);
 int FUN_00523150(void);
 unsigned int FUN_0052fb30(int param_1, UINT param_2);
 int FUN_00531b00(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -38,8 +38,8 @@ void FUN_004ab0e0(void)
         int index;
     } local;
 
-    FUN_00450270(1, 1);
-    FUN_00509e50(0x7f00);
+    enable_control(1, 1);
+    set_cursor(0x7f00);
     DAT_0061b262 = 5;
     if (network_mode == 0) {
         FUN_00523150();

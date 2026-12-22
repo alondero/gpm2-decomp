@@ -5,8 +5,8 @@
 
 extern short DAT_00645d02;
 extern char DAT_00692f9c[];
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char text_buffer[];
 extern short player_team;
 extern char DAT_006e574c[];
@@ -16,16 +16,16 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-extern int FUN_00409dc0();
-extern int FUN_0044d760();
-extern int FUN_0044ead0();
-extern int FUN_00450ad0();
+extern int advance_game();
+extern int show_message();
+extern int show_page();
+extern int icon_bar_action();
 extern int FUN_00472f60();
 extern int FUN_00473050();
 extern int FUN_00473090();
 extern int FUN_004731c0();
 extern int FUN_004c3df0();
-extern int FUN_004de2e0();
+extern int send_mail();
 extern int FUN_004ef350();
 extern int FUN_004efe60();
 extern int FUN_004f2e30();
@@ -46,7 +46,7 @@ void FUN_004efa60(void)
     switch (active_control) {
     case 0:
         if (DAT_00645d02 != 0xa) {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         return;
     case 1:
@@ -55,7 +55,7 @@ void FUN_004efa60(void)
             _f.local_8 = (int)title_buffer;
             LoadStringA(app_instance, 0x22e3, (int)text_buffer, 0xff);
             _f.local_c = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_c, _f.local_8, 0);
+            show_message(main_window, _f.local_c, _f.local_8, 0);
         }
         else {
             if (DAT_00645d02 == 0xa) {
@@ -74,10 +74,10 @@ void FUN_004efa60(void)
             _f.local_10 = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         if (_f.local_10 > 0x64) {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         else {
-            DAT_0069c998 = active_control - 2;
+            page_choice_2 = active_control - 2;
             FUN_004f2e30(3);
         }
         return;
@@ -85,19 +85,19 @@ void FUN_004efa60(void)
             _f.local_4 = active_control - 7;
             if (FUN_004731c0(active_control, 0) != 0) {
                 FUN_00472f60(active_control, 0);
-                teams[DAT_0069c994].field_015 = 0xa;
+                teams[page_choice_1].field_015 = 0xa;
             }
             else {
-                if (FUN_004efe60(DAT_0069c994, _f.local_4) != 0) {
+                if (FUN_004efe60(page_choice_1, _f.local_4) != 0) {
                     FUN_00473050(7, 0xb, active_control, 0);
-                    teams[DAT_0069c994].parts_supplier = (char)_f.local_4;
-                    teams[DAT_0069c994].field_015 = teams[DAT_0069c994].parts_supplier;
+                    teams[page_choice_1].parts_supplier = (char)_f.local_4;
+                    teams[page_choice_1].field_015 = teams[page_choice_1].parts_supplier;
                 }
                 else {
                     return;
                 }
             }
-            FUN_0044ead0(0);
+            show_page(0);
             return;
         }
         if (ui_mode == 0xa) {
@@ -108,19 +108,19 @@ void FUN_004efa60(void)
         }
         if (_f.local_14 < 0x64) {
             _f.local_4 = active_control - 2;
-            if (FUN_004efe60(DAT_0069c994, _f.local_4) != 0) {
-                teams[DAT_0069c994].parts_supplier = (char)_f.local_4;
+            if (FUN_004efe60(page_choice_1, _f.local_4) != 0) {
+                teams[page_choice_1].parts_supplier = (char)_f.local_4;
                 FUN_00473090(7, 0xb, 0, 0);
-                if (teams[DAT_0069c994].field_015 < 6) {
-                    teams[DAT_0069c994].field_015 = teams[DAT_0069c994].parts_supplier;
-                    FUN_00472f60(teams[DAT_0069c994].parts_supplier + 7, 0);
+                if (teams[page_choice_1].field_015 < 6) {
+                    teams[page_choice_1].field_015 = teams[page_choice_1].parts_supplier;
+                    FUN_00472f60(teams[page_choice_1].parts_supplier + 7, 0);
                 }
-                FUN_004de2e0(DAT_0069c994, 0, 0xe, 5, teams[DAT_0069c994].parts_supplier, -1);
-                FUN_0044ead0(0);
+                send_mail(page_choice_1, 0, 0xe, 5, teams[page_choice_1].parts_supplier, -1);
+                show_page(0);
             }
         }
         else {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         return;
     }

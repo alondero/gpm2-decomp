@@ -5,8 +5,8 @@ extern int DAT_006803b8;
 extern int DAT_006803c0;
 extern int DAT_006803c4;
 extern char DAT_006803d0;
-extern int (*DAT_00695f04)();
-extern int (*DAT_006be6f4)();
+extern int (*page_handler)();
+extern int (*panel_handler)();
 extern char DAT_006e89ef;
 extern char ui_mode;
 extern int pressed_key;
@@ -44,24 +44,24 @@ void FUN_00470270(int param_1)
     if (ui_mode == '\n') {
         if (panel_control == -1) {
             panel_control = DAT_006803c0;
-            (*DAT_006be6f4)();
+            (*panel_handler)();
             panel_control = 0xffffffff;
-            (*DAT_006be6f4)();
+            (*panel_handler)();
         }
         else {
             panel_control = DAT_006803c0;
-            (*DAT_006be6f4)();
+            (*panel_handler)();
         }
     }
     else if (active_control == -1) {
         active_control = DAT_006803c0;
-        (*DAT_00695f04)();
+        (*page_handler)();
         active_control = 0xffffffff;
-        (*DAT_00695f04)();
+        (*page_handler)();
     }
     else {
         active_control = DAT_006803c0;
-        (*DAT_00695f04)();
+        (*page_handler)();
     }
     panel_control = 9999;
     active_control = 9999;

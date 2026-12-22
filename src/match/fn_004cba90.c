@@ -8,7 +8,7 @@ extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned char team_names;
 extern unsigned char DAT_00719908;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int strcat();
 int strcpy();
 
@@ -34,7 +34,7 @@ void FUN_004cba90(int param_1, unsigned int param_2, unsigned int param_3, char 
             local_8 = 1;
         }
         if (local_8 != 0) {
-            FUN_0044d760(param_2, param_3, local_d0, param_5);
+            show_message(param_2, param_3, local_d0, param_5);
         }
     }
 }

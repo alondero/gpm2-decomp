@@ -6,7 +6,7 @@ extern unsigned int DAT_005c9490;
 extern unsigned char DAT_005c94a0;
 extern unsigned char DAT_005c94a4;
 extern unsigned char DAT_005c94a8;
-int FUN_0044ead0(unsigned int param_1);
+int show_page(unsigned int param_1);
 int FUN_004d6240(void);
 int FUN_004d6b20(int param_1);
 int rand();
@@ -27,7 +27,7 @@ void FUN_004d6d80(void)
                 } while (FUN_004d6b20(DAT_005c9490) != 0);
                 DAT_005c9490 = count;
                 FUN_004d6240();
-                FUN_0044ead0(0);
+                show_page(0);
             }
         }
     }

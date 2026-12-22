@@ -9,7 +9,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern char s_td_resul_pcx_0071afe8[];
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 
 void FUN_004e8410(void)
 {
@@ -19,5 +19,5 @@ void FUN_004e8410(void)
     LoadStringA(app_instance, 0x1b91, &text_buffer, 0xff);
     iVar1 = (int)&text_buffer;
     draw_centred_text(iVar1, 0x140, 0x46, 0);
-    FUN_00411d80(s_td_resul_pcx_0071afe8, 0x14);
+    load_backdrop(s_td_resul_pcx_0071afe8, 0x14);
 }

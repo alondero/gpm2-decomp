@@ -6,7 +6,7 @@
 extern char DAT_005beb90;
 extern char DAT_005beb92;
 extern char DAT_005beb9a;
-extern char DAT_005c80e0;
+extern char mail_count;
 extern short player_team;
 int FUN_004de6b0(int param_1);
 
@@ -15,7 +15,7 @@ void FUN_004d77a0(void)
     int local_c;
     int local_8;
 
-    for (local_c = 0; *(short *)(&DAT_005c80e0 + (&player_team)[0] * 2) > local_c; local_c = local_c + 1) {
+    for (local_c = 0; *(short *)(&mail_count + (&player_team)[0] * 2) > local_c; local_c = local_c + 1) {
         if (((*(short *)(&DAT_005beb90 + local_c * 0x2a + player_team * 0xb7c) == 4) &&
             (*(int *)(&DAT_005beb92 + local_c * 0x2a + player_team * 0xb7c) == 0)) &&
             (teams[player_team].sponsor[*(int *)(&DAT_005beb9a + local_c * 0x2a + player_team * 0xb7c)] !=

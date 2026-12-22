@@ -7,19 +7,19 @@ extern unsigned int main_window;
 extern unsigned int panel_flags;
 extern unsigned char DAT_0071888c;
 extern unsigned int _DAT_00645fcc;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_004066b0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00406770(unsigned char param_1);
+int show_panel(unsigned char param_1);
 int FUN_00485790(void);
 int FUN_00485b50(void);
 int FUN_004f5770(int param_1);
-int FUN_004f58c0(int param_1);
-int FUN_004f7d80(int param_1, unsigned int param_2);
+int find_window(int param_1);
+int store_window(int param_1, unsigned int param_2);
 
 void FUN_00485690(unsigned int param_1)
 {
     _DAT_00645fcc = param_1;
-    FUN_00405b30(&DAT_0071888c, 100, 0x32, 1, FUN_00485790, FUN_00485b50);
+    open_panel(&DAT_0071888c, 100, 0x32, 1, FUN_00485790, FUN_00485b50);
     panel_flags = panel_flags | 0x20;
     panel_y = 0;
     panel_x = panel_y;
@@ -28,7 +28,7 @@ void FUN_00485690(unsigned int param_1)
     FUN_004066b0(0, 0, 0, 10, 10, 0x4028);
     FUN_004066b0(0, 0, 0, 10, 10, 0x4027);
     FUN_004066b0(0, 0, 0, 10, 10, 0x4025);
-    FUN_00406770(0);
-    FUN_004f7d80(0, main_window);
-    FUN_004f5770(FUN_004f58c0(1));
+    show_panel(0);
+    store_window(0, main_window);
+    FUN_004f5770(find_window(1));
 }

@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-int FUN_004416b0(int param_1)
+int find_engineer(int param_1)
 {
     int local_8;
 

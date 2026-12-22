@@ -3,10 +3,10 @@
 
 extern int DAT_00661140;
 int draw_panel_text();
-int FUN_00411d80();
+int load_backdrop();
 
 void FUN_00494050()
 {
-    FUN_00411d80("qualdlog.pcx", 0x34);
+    load_backdrop("qualdlog.pcx", 0x34);
     draw_panel_text(&DAT_00661140, 0x14, 0x78, 0, 0xdc);
 }

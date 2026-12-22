@@ -38,7 +38,7 @@ int __stdcall DdeCreateStringHandleA(int, int, int);
 int __stdcall DdeFreeStringHandle(int, int);
 int __stdcall DdeInitializeA(int, int, int, int);
 int __stdcall DdeNameService(int, int, int, int);
-int FUN_00509e50(int param_1);
+int set_cursor(int param_1);
 HDDEDATA FUN_00534030();
 int FUN_00534e70(int param_1, char *param_2, int param_3, int param_4);
 int FUN_00535c10(int instance);
@@ -53,10 +53,10 @@ unsigned int FUN_00533d50(void)
         HSZ hsz1;
     } s;
 
-    FUN_00509e50(0x7f02);
+    set_cursor(0x7f02);
     DAT_0054b97c = LoadLibraryA(s_NDDEAPI_DLL_0071c8e8);
     if (DAT_0054b97c == (HMODULE)0x0) {
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e88, &text_buffer, 0xff);
         s.slot0 = &text_buffer;
         MessageBoxA((HWND)0x0, s.slot0, s_Grand_Prix_Manager_2_00715030, 0);
@@ -74,14 +74,14 @@ unsigned int FUN_00533d50(void)
     LoadStringA(DAT_005488f8, 0x3b56, &DAT_0054ce80, 0xff);
     LoadStringA(DAT_005488f8, 0x3b57, &DAT_0054ba60, 0xff);
     if (FUN_00534e70(DAT_005425bc, &DAT_0054cb10, s_Grand_Prix_Manager_2_00715030, &DAT_0054ce80) == 0) {
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e89, &text_buffer, 0xff);
         s.slot1 = &text_buffer;
         MessageBoxA(DAT_005425bc, s.slot1, s_Grand_Prix_Manager_2_00715030, 0x10);
         return 0;
     }
     if (DdeInitializeA(&DAT_0071c8dc, (void *)FUN_00534030, 0x9000, 0) != 0) {
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         LoadStringA(app_instance, 0x3e8a, &text_buffer, 0xff);
         s.slot2 = &text_buffer;
         MessageBoxA(DAT_005425bc, s.slot2, s_Grand_Prix_Manager_2_00715030, 0x10);
@@ -92,6 +92,6 @@ unsigned int FUN_00533d50(void)
     DdeNameService(DAT_0071c8dc, s.hsz1, (HSZ)0x0, 1);
     DdeFreeStringHandle(DAT_0071c8dc, s.hsz1);
     GetComputerNameA(&DAT_0054cb90, (LPDWORD)&DAT_0071c8c8);
-    FUN_00509e50(0x7f00);
+    set_cursor(0x7f00);
     return 1;
 }

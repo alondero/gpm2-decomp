@@ -5,9 +5,9 @@
 #include "driver.h"
 
 extern short player_team;
-int FUN_00441650(int param_1);
-int FUN_004416b0(int param_1);
-int FUN_00441710(int param_1);
+int find_designer(int param_1);
+int find_engineer(int param_1);
+int find_mechanic(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int rand();
 
@@ -17,15 +17,15 @@ void FUN_0050bfa0(void)
     int iVar2;
 
     if ((rand() * 2) / 0x7fff == 0) {
-        iVar2 = FUN_00441650((int)player_team);
+        iVar2 = find_designer((int)player_team);
         if (designers[iVar2].morale < 4) {
             (designers[iVar2].morale)++;
         }
-        iVar1 = FUN_00441710((int)player_team);
+        iVar1 = find_mechanic((int)player_team);
         if (mechanics[iVar1].morale < 4) {
             (mechanics[iVar1].morale)++;
         }
-        iVar1 = FUN_004416b0((int)player_team);
+        iVar1 = find_engineer((int)player_team);
         if (engineers[iVar1].morale < 4) {
             (engineers[iVar1].morale)++;
         }

@@ -5,12 +5,12 @@
 #include <windows.h>
 #include "chassis.h"
 
-extern unsigned int DAT_0069c994;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_1;
+extern unsigned int page_choice_2;
 
 int FUN_004b2080(HFILE param_1)
 {
-    if (_lwrite(param_1, chassis[DAT_0069c994][DAT_0069c998].part, 0x90) == -1) {
+    if (_lwrite(param_1, chassis[page_choice_1][page_choice_2].part, 0x90) == -1) {
         return 0;
     }
     return 1;

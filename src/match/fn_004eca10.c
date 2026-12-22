@@ -2,13 +2,13 @@
 // Oracle function at virtual address 0x004eca10.
 
 extern unsigned int active_control;
-int FUN_00407920(void);
+int stop_page_timer(void);
 int FUN_004c3df0(void);
 
 void FUN_004eca10(void)
 {
     if (active_control != 0) {
-        FUN_00407920();
+        stop_page_timer();
         FUN_004c3df0();
     }
 }

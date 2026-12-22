@@ -4,7 +4,7 @@
 #include "car.h"
 #include "driver.h"
 
-int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int rand();
 
 void FUN_004abad0(void)
@@ -48,14 +48,14 @@ void FUN_004abad0(void)
         if (7 < f.table_count) {
             if ((rand() * 3) / 0x7fff == 0) {
                 f.index = (rand() * 3) / 0x7fff;
-                FUN_004b4010(0x42, 0, 3, f.table[f.index], f.table[f.index + 1], f.table[f.index + 2], 0);
+                play_commentary(0x42, 0, 3, f.table[f.index], f.table[f.index + 1], f.table[f.index + 2], 0);
             }
             else {
-                FUN_004b4010(0x42, 0, 2, f.other_count, 0, 0, 0);
+                play_commentary(0x42, 0, 2, f.other_count, 0, 0, 0);
             }
         }
         else {
-            FUN_004b4010(0x42, 0, 1, f.table_count, 0, 0, 0);
+            play_commentary(0x42, 0, 1, f.table_count, 0, 0, 0);
         }
     }
 }

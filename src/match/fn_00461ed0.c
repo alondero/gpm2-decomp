@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -24,7 +24,7 @@ void FUN_00461ed0(int param_1)
         unsigned int uVar1;
     } f;
 
-    if (DAT_0069c994 != 0) {
+    if (page_choice_1 != 0) {
         f.local_c = 300;
     }
     else {

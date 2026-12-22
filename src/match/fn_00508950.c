@@ -31,7 +31,7 @@ extern int DAT_0071b994;
 extern int DAT_0071b998;
 extern int DAT_0071b99c;
 struct block_32 { char bytes[32]; };
-extern int FUN_0044d760();
+extern int show_message();
 extern int send_packet();
 extern int FUN_005072d0();
 extern int FUN_00507e90();
@@ -190,7 +190,7 @@ LAB_005089ce:
                                 FUN_00507e90();
                                 LoadStringA(app_instance, 0x3b63, (int)text_buffer, 0xff);
                                 _f.local_48 = (int)text_buffer;
-                                FUN_0044d760(main_window, _f.local_48, "Grand Prix Manager 2", 0);
+                                show_message(main_window, _f.local_48, "Grand Prix Manager 2", 0);
                                 DAT_0071b944 = 1;
                                 FUN_005094c0(0x64, 0x64);
                                 if (*(int *)network_player != 0) {

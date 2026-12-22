@@ -3,7 +3,7 @@
 
 extern int DAT_00695f20;
 extern int DAT_00697450;
-extern int DAT_006be738;
+extern int common_button_pictures;
 extern int DAT_006be740;
 extern int DAT_006becd0;
 extern int DAT_006cccd0;
@@ -33,7 +33,7 @@ void FUN_00403110()
     load_file("thinfont.edy", DAT_006be740, 0x6780);
     load_file("mini_std.edy", &DAT_006f7390, 0x960);
     load_file("red_over.edy", &DAT_00695f20, 0x14a0);
-    load_file("genlarge.edy", DAT_006be738, 0xce40);
+    load_file("genlarge.edy", common_button_pictures, 0xce40);
     load_file("fontgsm.edy", &DAT_006e9340, 0xe000);
     load_file("hexhots.edy", &DAT_00697450, 0x5400);
     load_file("mc_mono.edy", DAT_006f7360, 0xf04c);

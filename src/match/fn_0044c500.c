@@ -8,13 +8,13 @@
 
 extern unsigned int network_player;
 extern unsigned int network_mode;
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char DAT_006dd3f0;
 extern unsigned int panel_control;
 extern unsigned char DAT_00717490;
 extern char s__s_SaveGame_GPS_00717494[];
-int FUN_00406770(unsigned char param_1);
-int FUN_00406e20(unsigned char param_1);
+int show_panel(unsigned char param_1);
+int close_panel(unsigned char param_1);
 int FUN_0043b8a0(void);
 int FUN_0044c620();
 int FUN_004ac150(int param_1, char *param_2);
@@ -37,11 +37,11 @@ void FUN_0044c500(void)
     case 0:
         FUN_00507c60();
         f.command = 2;
-        f.values[0] = DAT_0069c994;
+        f.values[0] = page_choice_1;
         FUN_00506b90(0xfc, 0, f.values, (void *)FUN_0044c620);
         break;
     case 1:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_00504ca0();
         FUN_0043b8a0();
         break;
@@ -53,8 +53,8 @@ void FUN_0044c500(void)
         }
         break;
     default:
-        DAT_0069c994 = panel_control - 3;
-        FUN_00406770(0);
+        page_choice_1 = panel_control - 3;
+        show_panel(0);
         break;
     }
 }

@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x005144a0.
 
 extern char text_colour;
-extern int DAT_0069c99c;
+extern int page_choice_3;
 void restore_area();
 int FUN_00514530();
 int sprintf();
@@ -20,7 +20,7 @@ void FUN_005144a0(int param_1)
         restore_area(0xfb, 0x72, 0x16, 0x10);
     }
     text_colour = 0xb;
-    aa.value = FUN_00514530(DAT_0069c99c);
+    aa.value = FUN_00514530(page_choice_3);
     sprintf(aa.text, "%d", aa.value);
     draw_text(aa.text, 0xfb, 0x72, 0);
     if (param_1 != 0) {

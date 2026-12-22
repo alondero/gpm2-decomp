@@ -5,11 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "engine.h"
 #include "team.h"
 
-extern unsigned char DAT_0069c874;
-extern unsigned char DAT_0069def0;
-extern unsigned char DAT_0069df02;
+extern unsigned char currency_glyph;
 extern char engine_names;
 extern unsigned char text_buffer;
 extern short player_team;
@@ -24,7 +23,7 @@ extern char DAT_0071b2c0;
 extern unsigned char *PTR_DAT_0071ce00;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00429f90(void);
 int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_004f16f0(int param_1);
@@ -54,7 +53,7 @@ void FUN_004f1110(void)
 
     f.outer = 0;
     f.y = 0x43;
-    FUN_0040bd30(0x26);
+    draw_page_background(0x26);
     FUN_00429f90();
     LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
@@ -67,7 +66,7 @@ void FUN_004f1110(void)
     draw_panel_text(f.slot2, 0xe4, f.y, 0, 0xdc);
     LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
     f.slot3 = &text_buffer;
-    sprintf(f.local_4c, f.slot3, (unsigned int)DAT_0069c874);
+    sprintf(f.local_4c, f.slot3, (unsigned int)currency_glyph);
     draw_panel_text(f.local_4c, 0x140, f.y, 0, 0xdc);
     f.x = 0x18b;
     LoadStringA(app_instance, 0x1a2f, &text_buffer, 0xff);
@@ -109,12 +108,12 @@ void FUN_004f1110(void)
         f.helper = FUN_004f16f0((int)player_team);
         sprintf(f.local_4c, &DAT_0071b2c0, f.count);
         draw_panel_text(f.local_4c, 0x195, f.y, 0, (int)(signed char)text_colour);
-        if ((f.helper < 0x10) && ((int)(char)(&DAT_0069df02)[f.helper * 0x20] == f.outer)) {
-            draw_text(&engine_names + (char)(&DAT_0069def0)[f.helper * 0x20] * 0x14, 0x1d2, f.y, 0);
+        if ((f.helper < 0x10) && ((int)engines[f.helper].fuel_supplier == f.outer)) {
+            draw_text(&engine_names + engines[f.helper].name * 0x14, 0x1d2, f.y, 0);
         }
         else {
             f.scan = 0;
-            while (((int)(char)(&DAT_0069df02)[f.scan * 0x20] != f.outer) && (f.scan < 0x10)) {
+            while (((int)engines[f.scan].fuel_supplier != f.outer) && (f.scan < 0x10)) {
                 f.scan = f.scan + 1;
             }
             if (f.scan >= 0x10) {
@@ -123,7 +122,7 @@ void FUN_004f1110(void)
                 draw_text(f.slot8, 0x1d2, f.y, 0);
             }
             else {
-                draw_text(&engine_names + (char)(&DAT_0069def0)[f.scan * 0x20] * 0x14, 0x1d2, f.y, 0);
+                draw_text(&engine_names + engines[f.scan].name * 0x14, 0x1d2, f.y, 0);
             }
         }
         f.y = f.y + 0x26;

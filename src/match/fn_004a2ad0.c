@@ -12,14 +12,14 @@ extern short focus_car;
 extern char text_buffer;
 extern int app_instance;
 extern char DAT_00715080;
-extern short DAT_00718778;
+extern short track_number;
 extern char s_tracks_track_d_pcx_00718a74[];
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 int save_screen(void);
-int FUN_00412760(void);
+int restore_screen(void);
 int sprintf();
 
 void FUN_004a2ad0(void)
@@ -33,14 +33,14 @@ void FUN_004a2ad0(void)
     } local_44;
 
     local_44.counter = 0;
-    sprintf(local_44.buffer, s_tracks_track_d_pcx_00718a74, (int)DAT_00718778);
+    sprintf(local_44.buffer, s_tracks_track_d_pcx_00718a74, (int)track_number);
     if (DAT_00715080 != 18) {
-        FUN_00411d80(local_44.buffer, 4);
+        load_backdrop(local_44.buffer, 4);
         save_screen();
         DAT_00715080 = 18;
     }
     else {
-        FUN_00412760();
+        restore_screen();
     }
     for (; local_44.counter < 0x1a; local_44.counter = local_44.counter + 1) {
         draw_picture((int)cars[local_44.counter].heading,

@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x00408ea0.
 
 extern int framebuffer;
-extern int DAT_006dfb08;
-extern int DAT_006e5714;
-extern int DAT_006e5718;
+extern int glyph_index;
+extern int glyph_x;
+extern int glyph_y;
 // Unused: the compiler orders the factors of a long product by where it has stored them, which these shift.
 extern int unused_1;
 extern int unused_2;
@@ -29,13 +29,13 @@ void FUN_00408ea0(int param_1, char param_2, int param_3, int param_4)
 #pragma pack(pop)
 
     _f.local_c = framebuffer;
-    _f.local_8 = DAT_006e5714;
+    _f.local_8 = glyph_x;
     _f.local_10 = param_2;
-    param_1 += (int)((unsigned int)DAT_006dfb08 * param_3) * param_4;
-    _f.local_c += DAT_006e5718 * 0x280 + DAT_006e5714;
+    param_1 += (int)((unsigned int)glyph_index * param_3) * param_4;
+    _f.local_c += glyph_y * 0x280 + glyph_x;
     _f.local_4 = _f.local_c;
     for (_f.local_1c = 0; _f.local_1c < param_4; _f.local_1c++) {
-        _f.local_14 = DAT_006e5714;
+        _f.local_14 = glyph_x;
         for (_f.local_18 = 0; _f.local_18 < param_3 && _f.local_14 < 0x280; _f.local_18++) {
             if (*(unsigned char *)(param_1) == 0xf) {
                 *(char *)(_f.local_c) = _f.local_10;

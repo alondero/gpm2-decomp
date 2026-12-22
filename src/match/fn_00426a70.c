@@ -18,10 +18,10 @@ extern int active_control;
 int FUN_00413200(void);
 int FUN_00415ee0(void);
 int FUN_0041b090(void);
-unsigned char * FUN_0045b630(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
+unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
 unsigned int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5);
 int FUN_004c3df0(void);
-unsigned char * FUN_004c9950(int param_1, int param_2);
+unsigned char * newest_part(int param_1, int param_2);
 int FUN_004cf8e0(void);
 
 void FUN_00426a70(void)
@@ -40,13 +40,13 @@ void FUN_00426a70(void)
                 chassis[player_team][*(int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c)].driver_aids &
                 ~DAT_0069cefc;
             for (local_10 = 0; local_10 < 0x13; local_10 = local_10 + 1) {
-                FUN_0045b630((int)player_team, *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c),
+                part_name((int)player_team, *(unsigned int *)(&DAT_005ca188 + (unsigned int)DAT_005ca094 * 0x2c),
                     local_10, 0, &local_8);
                 if ((unsigned char)(&DAT_00715f80)[local_10] - 1 == local_8) {
-                    local_8 = FUN_004c9950((int)player_team, local_10);
+                    local_8 = newest_part((int)player_team, local_10);
                 }
                 if (*(char *)((int)&DAT_0069ced4 + local_10) < local_8) {
-                    local_c = FUN_004c9950((int)player_team, local_10);
+                    local_c = newest_part((int)player_team, local_10);
                     if (*(char *)((int)&DAT_0069ced4 + local_10) < local_c) {
                         local_c = (int)*(char *)((int)&DAT_0069ced4 + local_10);
                     }

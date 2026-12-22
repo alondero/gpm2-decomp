@@ -21,14 +21,14 @@ unsigned int FUN_004731c0(int param_1, int param_2)
         break;
     }
     if (ui_mode == '\n') {
-        if (panel_controls[param_1].field_24 == local_8) {
+        if (panel_controls[param_1].picture == local_8) {
             return 1;
         }
         else {
             return 0;
         }
     }
-    else if (page_controls[param_1].field_24 == local_8) {
+    else if (page_controls[param_1].picture == local_8) {
         return 1;
     }
     else {

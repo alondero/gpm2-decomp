@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern int unused_0;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern int DAT_006b74a8;
 extern int DAT_006b74b0;
 extern int DAT_006b74b8;
@@ -88,10 +88,10 @@ int FUN_00423180(int param_1, int param_2, int param_3, int param_4, int param_5
         }
     }
     if (*(unsigned char *)(_f.local_8) >= 2) {
-        DAT_0069c998 = 1;
+        page_choice_2 = 1;
     }
     else {
-        DAT_0069c998 = 0;
+        page_choice_2 = 0;
     }
     (*(char *)(_f.local_8))++;
     if (param_5 > 5) {

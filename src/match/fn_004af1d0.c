@@ -21,9 +21,9 @@ extern char DAT_006adb20[];
 extern char designer_names[];
 extern char driver_names[];
 extern char commercial_manager_names[];
-extern char DAT_006b37d0[];
+extern char points_for_place[];
 extern char DAT_006b3d30[];
-extern char DAT_006b60d0[];
+extern char manufacturer_names[];
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
@@ -34,7 +34,7 @@ extern char DAT_007191c8[];
 extern char manager_names[];
 extern int FUN_00430c60();
 extern int FUN_0044c070();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_004ada40();
 extern int FUN_005032e0();
 extern int send_packet();
@@ -76,7 +76,7 @@ int FUN_004af1d0(int param_1)
         local_280_k = (int)title_buffer;
         LoadStringA(app_instance, 0x17b3, (int)text_buffer, 0xff);
         local_284_k = (int)text_buffer;
-        FUN_0044d760(main_window, local_284_k, local_280_k, 0);
+        show_message(main_window, local_284_k, local_280_k, 0);
         return 0;
     }
     else {
@@ -104,7 +104,7 @@ int FUN_004af1d0(int param_1)
                 strcat((int)local_14c_j, local_294);
                 LoadStringA(app_instance, 0x3b17, (int)title_buffer, 0xff);
                 local_298_j = (int)title_buffer;
-                FUN_0044d760(main_window, (int)local_14c_j, local_298_j, 0);
+                show_message(main_window, (int)local_14c_j, local_298_j, 0);
                 return 0;
             }
         }
@@ -147,7 +147,7 @@ int FUN_004af1d0(int param_1)
             local_29c_i = (int)title_buffer;
             LoadStringA(app_instance, 0x3b1c, (int)text_buffer, 0xff);
             local_2a0_b = (int)text_buffer;
-            if (FUN_0044d760(main_window, local_2a0_b, local_29c_i, 4) == 7) {
+            if (show_message(main_window, local_2a0_b, local_29c_i, 4) == 7) {
                 return 0;
             }
             send_packet(0x73, 0, 0xfe, 0, (int)&local_40_b, 2);
@@ -155,7 +155,7 @@ int FUN_004af1d0(int param_1)
         _lread(param_1, (int)DAT_0069eb30, 0xca90);
         _lread(param_1, (int)DAT_006adb20, 0x3504);
         _lread(param_1, (int)DAT_00716250, 0xc);
-        _lread(param_1, (int)DAT_006b37d0, 0x2c);
+        _lread(param_1, (int)points_for_place, 0x2c);
         _lread(param_1, (int)team_names, 0x118);
         _lread(param_1, (int)driver_names, 0x67b);
         _lread(param_1, (int)designer_names, 0x294);
@@ -163,7 +163,7 @@ int FUN_004af1d0(int param_1)
         _lread(param_1, (int)mechanic_names, 0x294);
         _lread(param_1, (int)commercial_manager_names, 0x294);
         _lread(param_1, (int)engine_names, 0x140);
-        _lread(param_1, (int)DAT_006b60d0, 0x140);
+        _lread(param_1, (int)manufacturer_names, 0x140);
         FUN_004ada40(param_1, (int)manager_names, 0x10);
         _lread(param_1, (int)DAT_006b3d30, 0x980);
         _lread(param_1, (int)DAT_006ac4e0, 0x980);

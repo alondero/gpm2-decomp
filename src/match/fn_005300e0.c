@@ -20,7 +20,7 @@ extern char s_lastpit_pcx_0071c778[];
 int draw_text();
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 unsigned char * driver_name(int param_1);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 int FUN_00519640(void);
 int sprintf();
 
@@ -45,7 +45,7 @@ void FUN_005300e0(void)
         char text[100];
     } f;
 
-    FUN_00411d80(s_lastpit_pcx_0071c778, 4);
+    load_backdrop(s_lastpit_pcx_0071c778, 4);
     FUN_00519640();
     text_colour = 10;
     LoadStringA(app_instance, 0x3b14, &text_buffer, 0xff);

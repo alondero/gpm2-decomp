@@ -3,17 +3,17 @@
 
 #include "control.h"
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
+int advance_game(char param_1);
 int FUN_00412a40(void);
 int FUN_0041ac80(int param_1, int param_2);
 int FUN_0044fe20(int param_1, int param_2);
 int FUN_0044fe90(int param_1, int param_2);
-int FUN_00450ad0(void);
+int icon_bar_action(void);
 
 void FUN_0041aef0(void)
 {
@@ -22,7 +22,7 @@ void FUN_0041aef0(void)
 
     switch(active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         break;
     case 1:
         FUN_00412a40();
@@ -35,12 +35,12 @@ void FUN_0041aef0(void)
             local_8 = page_controls[active_control].value;
         }
         if (local_8 > 0x64) {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         else {
-            if (DAT_0069c994 >= 10) {
-                DAT_0069c994 = DAT_0069c994 - 10;
-                if (DAT_0069c994 == 0) {
+            if (page_choice_1 >= 10) {
+                page_choice_1 = page_choice_1 - 10;
+                if (page_choice_1 == 0) {
                     FUN_0044fe20(2, 1);
                 }
                 FUN_0041ac80(1, 1);
@@ -56,12 +56,12 @@ void FUN_0041aef0(void)
             local_c = page_controls[active_control].value;
         }
         if (local_c > 0x64) {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         else {
-            if (DAT_0069c994 < DAT_0069c998 - 10) {
-                DAT_0069c994 = DAT_0069c994 + 10;
-                if (DAT_0069c994 + 10 >= DAT_0069c998) {
+            if (page_choice_1 < page_choice_2 - 10) {
+                page_choice_1 = page_choice_1 + 10;
+                if (page_choice_1 + 10 >= page_choice_2) {
                     FUN_0044fe20(3, 1);
                 }
                 FUN_0041ac80(1, 1);
@@ -70,7 +70,7 @@ void FUN_0041aef0(void)
         }
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

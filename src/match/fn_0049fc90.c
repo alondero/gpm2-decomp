@@ -12,7 +12,7 @@ extern char DAT_00651258[];
 extern char DAT_0065125a[];
 extern char DAT_0065125c[];
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern char team_names[];
 extern char DAT_0069eb30[];
 extern char text_buffer[];
@@ -30,7 +30,7 @@ extern int draw_number();
 extern int draw_text();
 extern int text_width();
 extern int driver_name();
-extern int FUN_00427b70();
+extern int fill_area();
 extern int FUN_0049fa30();
 extern int FUN_004f7540();
 extern int FUN_00522490();
@@ -82,12 +82,12 @@ void FUN_0049fc90(void)
 #pragma pack(pop)
 
     _f.local_11c = (int)&_f.local_114;
-    if ((DAT_0066e508 & 8) != 0 || session_type != 5) {
+    if ((race_flags & 8) != 0 || session_type != 5) {
         FUN_004f7540();
         return;
     }
     else {
-        if ((DAT_0066e508 & 0x200) != 0 || session_type != 5) {
+        if ((race_flags & 0x200) != 0 || session_type != 5) {
         }
         else {
             FUN_0049fa30();
@@ -216,7 +216,7 @@ void FUN_0049fc90(void)
         strcpy((int)&_f.local_108, _f.local_2ac);
     }
     else {
-        if ((DAT_0066e508 & 8) != 0) {
+        if ((race_flags & 8) != 0) {
             sprintf((int)&_f.local_108, (int)DAT_00718a10, cars[_f.local_1d0].lap_hours, cars[_f.local_1d0].lap_minutes, cars[_f.local_1d0].lap_seconds, cars[_f.local_1d0].lap_fraction);
         }
         else {
@@ -228,6 +228,6 @@ void FUN_0049fc90(void)
             }
         }
     }
-    FUN_00427b70(0xd5, 0x2f, 0x3c, 0xf, 0xb);
+    fill_area(0xd5, 0x2f, 0x3c, 0xf, 0xb);
     draw_text((int)&_f.local_108, 0x107 - text_width((int)&_f.local_108, 0), 0x2f, 0);
 }

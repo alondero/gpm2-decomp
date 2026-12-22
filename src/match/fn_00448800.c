@@ -3,7 +3,7 @@
 
 extern unsigned char DAT_0069c900;
 extern char text_colour;
-extern char DAT_007153fc;
+extern char team_bar_shown;
 extern char DAT_0071625a;
 extern char s__d____d_00717360[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
@@ -24,7 +24,7 @@ void FUN_00448800(int param_1, int param_2)
     f.value = (int)DAT_0071625a;
     f.saved = (int)text_colour;
     f.xpos = 0xfa;
-    if (((unsigned char)DAT_007153fc == 1) && (f.value != 0)) {
+    if (((unsigned char)team_bar_shown == 1) && (f.value != 0)) {
         if (param_1 != 0) {
             restore_area(f.xpos, 4, 0x28, 0x14);
         }

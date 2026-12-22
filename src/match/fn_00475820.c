@@ -11,7 +11,7 @@ extern unsigned char text_colour;
 extern unsigned char title_buffer;
 extern int main_window;
 extern int app_instance;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_00462980(void);
 int FUN_00475730(void);
 int FUN_00476b50(void);
@@ -37,7 +37,7 @@ void FUN_00475820(int param_1)
             iVar1 = (int)&title_buffer;
             LoadStringA(app_instance, 0x1edd, &text_buffer, 0xff);
             iVar2 = (int)&text_buffer;
-            FUN_0044d760(main_window, iVar2, iVar1, 0);
+            show_message(main_window, iVar2, iVar1, 0);
         }
         else {
             FUN_00476b50();

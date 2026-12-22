@@ -9,7 +9,7 @@ extern char text_colour;
 extern char DAT_006e574c[];
 extern int draw_text();
 extern int FUN_00408860();
-extern int FUN_00409ad0();
+extern int shade_area();
 extern int show_area();
 extern int memcpy();
 
@@ -24,7 +24,7 @@ void FUN_0042a4c0(int param_1, int param_2)
 #pragma pack(pop)
 
     if (param_2 != 0) {
-        FUN_00409ad0((param_1 - 2) % 4 * 0x96 + 0x2d, (param_1 - 2) / 4 * 0x11 + 0x46, 0x6c, 0x10, 0x700);
+        shade_area((param_1 - 2) % 4 * 0x96 + 0x2d, (param_1 - 2) / 4 * 0x11 + 0x46, 0x6c, 0x10, 0x700);
     }
     _f.local_c = *(int *)(DAT_006e574c + (param_1 << 6));
     _f.local_4 = (int)(&drivers[_f.local_c]);

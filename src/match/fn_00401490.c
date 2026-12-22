@@ -5,7 +5,7 @@ extern int DAT_006b4700;
 extern int memory_dc;
 extern int DAT_00715054;
 int FUN_00403510();
-int FUN_00407920();
+int stop_page_timer();
 int FUN_00407980();
 int FUN_00408210();
 int FUN_004488d0();
@@ -20,7 +20,7 @@ int FUN_00504d70();
 void FUN_00401490(void)
 {
     FUN_004b38b0();
-    FUN_00407920();
+    stop_page_timer();
     FUN_00407980();
     FUN_004488d0();
     FUN_004f4ae0();

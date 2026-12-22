@@ -48,7 +48,7 @@ int FUN_00419950(int param_1, int param_2, int param_3, int param_4, int param_5
         }
     }
     (*(char *)(local_4_l))++;
-    if (drivers[param_2].field_30 != 0) {
+    if (drivers[param_2].pays_to_drive != 0) {
         if (drivers[param_2].field_2c * 0xb / 0xa < param_3) {
             return 0x12;
         }

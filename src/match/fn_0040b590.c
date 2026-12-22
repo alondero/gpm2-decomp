@@ -8,7 +8,7 @@ extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern int FUN_0044d760();
+extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
@@ -88,7 +88,7 @@ char FUN_0040b590(int param_1, int param_2)
         if (teams[param_1].fuel_supplier == 5) {
             sprintf((int)&_f.local_130, (int)_f.local_68, (int)(team_names + teams[param_1].name * 0x14));
         }
-        if (teams[param_1].field_007 == 4) {
+        if (teams[param_1].engine_seasons == 4) {
             sprintf((int)&_f.local_130, (int)_f.local_198, (int)(team_names + teams[param_1].name * 0x14));
         }
     }
@@ -107,7 +107,7 @@ char FUN_0040b590(int param_1, int param_2)
                             sprintf((int)&_f.local_130, (int)_f.local_68, (int)(team_names + teams[param_1].name * 0x14));
                         }
                         else {
-                            if (teams[param_1].field_007 == 4) {
+                            if (teams[param_1].engine_seasons == 4) {
                                 sprintf((int)&_f.local_130, (int)_f.local_198, (int)(team_names + teams[param_1].name * 0x14));
                             }
                         }
@@ -117,7 +117,7 @@ char FUN_0040b590(int param_1, int param_2)
         }
     }
     if (_f.local_130 != 0) {
-        FUN_0044d760(main_window, (int)&_f.local_130, _f.local_204, 0);
+        show_message(main_window, (int)&_f.local_130, _f.local_204, 0);
         return 0;
     }
     else {

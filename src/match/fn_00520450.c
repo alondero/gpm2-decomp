@@ -3,7 +3,7 @@
 
 int strrchr();
 
-int FUN_00520450(int param_1)
+int last_name(int param_1)
 {
     int aa;
 

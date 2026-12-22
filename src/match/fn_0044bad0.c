@@ -9,7 +9,7 @@ extern int DAT_0054e7f6;
 extern char DAT_00692f9c[];
 extern int DAT_006973dc;
 extern char DAT_0069c8d0[];
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char DAT_0069c9b0[];
 extern int panel_y;
 extern char text_buffer[];
@@ -22,13 +22,13 @@ extern int panel_control;
 extern char DAT_00717480[];
 extern int active_control;
 struct block_16 { char bytes[16]; };
-extern int FUN_00406e20();
+extern int close_panel();
 extern int FUN_0043b8a0();
 extern int FUN_00446c30();
 extern int FUN_0044c8e0();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_004fce80();
-extern int FUN_00509e50();
+extern int set_cursor();
 extern int FUN_0050ab10();
 extern int FUN_0050ab30();
 extern int FUN_00538320();
@@ -62,34 +62,34 @@ void FUN_0044bad0(void)
         local_dc_f = *(int *)(DAT_00692f9c + (active_control << 6));
     }
     if (local_dc_f == 0xa) {
-        local_d4_h = DAT_0069c994;
+        local_d4_h = page_choice_1;
         local_d4_h++;
         if ((local_d4_h + 0) >= DAT_006973dc) {
             local_d4_h = 0;
         }
         panel_control = local_d4_h + 5;
         FUN_0044bad0();
-        DAT_0069c994 = local_d4_h;
+        page_choice_1 = local_d4_h;
     }
     else {
         if (panel_control >= 0 && panel_control <= 2) {
-            if (panel_control != 0 && *(int *)(DAT_0069c8d0 + DAT_0069c994 * 4) != 0) {
-                *(struct block_16 *)DAT_005487c0 = *(struct block_16 *)(*(int *)(DAT_0069c8d0 + DAT_0069c994 * 4));
+            if (panel_control != 0 && *(int *)(DAT_0069c8d0 + page_choice_1 * 4) != 0) {
+                *(struct block_16 *)DAT_005487c0 = *(struct block_16 *)(*(int *)(DAT_0069c8d0 + page_choice_1 * 4));
                 DAT_00548778 = (int)DAT_005487c0;
-                DAT_0054e6c0 = DAT_0069c994;
-                if (_strnicmp((int)(DAT_0069c9b0 + DAT_0069c994 * 0x32), "Modem", 3) == 0) {
+                DAT_0054e6c0 = page_choice_1;
+                if (_strnicmp((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "Modem", 3) == 0) {
                     DAT_0054e7f2 = 0;
                 }
                 else {
-                    if (_strnicmp((int)(DAT_0069c9b0 + DAT_0069c994 * 0x32), "Serial", 3) == 0) {
+                    if (_strnicmp((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "Serial", 3) == 0) {
                         DAT_0054e7f2 = 1;
                     }
                     else {
-                        if (_strnicmp((int)(DAT_0069c9b0 + DAT_0069c994 * 0x32), "IPX", 3) == 0) {
+                        if (_strnicmp((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "IPX", 3) == 0) {
                             DAT_0054e7f2 = 2;
                         }
                         else {
-                            if (strstr((int)(DAT_0069c9b0 + DAT_0069c994 * 0x32), "TCP", 3) != 0) {
+                            if (strstr((int)(DAT_0069c9b0 + page_choice_1 * 0x32), "TCP", 3) != 0) {
                                 DAT_0054e7f2 = 3;
                             }
                         }
@@ -103,12 +103,12 @@ void FUN_0044bad0(void)
         }
         switch (panel_control) {
         case 0:
-            FUN_00406e20(4);
+            close_panel(4);
             FUN_0043b8a0();
             return;
         case 1:
             local_d4_h = 0;
-            FUN_00509e50(0x7f02);
+            set_cursor(0x7f02);
             FUN_0050ab10();
             if (FUN_005386a0() != 0) {
                 local_d8_h = FUN_00538320();
@@ -117,7 +117,7 @@ void FUN_0044bad0(void)
                 if ((unsigned int)DAT_0054e7f6 > local_d8_h) {
                     DAT_0054e7f6 = local_d8_h;
                 }
-                FUN_00509e50(0x7f02);
+                set_cursor(0x7f02);
                 if (FUN_005387b0((int)DAT_00717480, 0) != 0) {
                     FUN_004fce80();
                     local_d4_h = 1;
@@ -125,19 +125,19 @@ void FUN_0044bad0(void)
                 else {
                     FUN_00538730();
                     FUN_0050ab30();
-                    FUN_00509e50(0x7f00);
+                    set_cursor(0x7f00);
                 }
             }
             else {
                 FUN_0050ab30();
                 FUN_00538730();
-                FUN_00406e20(4);
+                close_panel(4);
                 FUN_0043b8a0();
             }
             if (local_d4_h == 0) {
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
                 local_e0_h = (int)text_buffer;
-                FUN_0044d760(main_window, local_e0_h, "Grand Prix Manager 2", 0);
+                show_message(main_window, local_e0_h, "Grand Prix Manager 2", 0);
             }
             return;
         case 2:
@@ -159,22 +159,22 @@ void FUN_0044bad0(void)
                 }
             }
             else {
-                FUN_00406e20(4);
+                close_panel(4);
                 FUN_0043b8a0();
             }
             if (local_d4_h == 0) {
                 LoadStringA(app_instance, 0x3e99, (int)text_buffer, 0xff);
                 local_e4_h = (int)text_buffer;
-                FUN_0044d760(main_window, local_e4_h, "Grand Prix Manager 2", 0);
+                show_message(main_window, local_e4_h, "Grand Prix Manager 2", 0);
                 FUN_00538730();
             }
             return;
         default:
-            if (panel_control - 5 != DAT_0069c994) {
-                local_8 = DAT_0069c994;
-                DAT_0069c994 = panel_control - 5;
+            if (panel_control - 5 != page_choice_1) {
+                local_8 = page_choice_1;
+                page_choice_1 = panel_control - 5;
                 FUN_00446c30(*(int *)(DAT_006e5724 + (local_8 + 5 << 6)), local_8 * 0x1e + panel_y + 0x20, 5, 0, 0x3a9a, local_8, 1);
-                FUN_00446c30(*(int *)(DAT_006e5724 + (DAT_0069c994 + 5 << 6)), DAT_0069c994 * 0x1e + panel_y + 0x20, 5, 1, 0x3a9a, DAT_0069c994, 1);
+                FUN_00446c30(*(int *)(DAT_006e5724 + (page_choice_1 + 5 << 6)), page_choice_1 * 0x1e + panel_y + 0x20, 5, 1, 0x3a9a, page_choice_1, 1);
             }
             return;
         }

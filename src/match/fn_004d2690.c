@@ -3,11 +3,11 @@
 
 extern char DAT_004d3950[];
 extern char DAT_004d4f30[];
-extern char DAT_00690a10[];
+extern char page_text[];
 extern char DAT_00692f9c[];
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char DAT_006e574c[];
 extern char ui_mode;
 extern int main_window;
@@ -20,15 +20,15 @@ extern char DAT_00719a18;
 extern char DAT_00719f9c[];
 extern char DAT_00719fac[];
 extern int load_file();
-extern int FUN_00407790();
-extern int FUN_00407920();
+extern int start_page_timer();
+extern int stop_page_timer();
 extern int draw_picture();
-extern int FUN_0040b0a0();
+extern int show_main_page();
 extern int FUN_0040f900();
-extern int FUN_00427b70();
+extern int fill_area();
 extern int show_area();
-extern int FUN_0044d760();
-extern int FUN_0044ead0();
+extern int show_message();
+extern int show_page();
 extern int FUN_0046f7d0();
 extern int FUN_004d2240();
 extern int FUN_004d3660();
@@ -74,7 +74,7 @@ void FUN_004d2690(void)
         return;
     }
     if (DAT_00715068 != 0 && DAT_00719a10 != 0) {
-        FUN_00407920();
+        stop_page_timer();
         GlobalUnlock(DAT_00719a10);
         DAT_00719a10 = GlobalFree(DAT_00719a10);
     }
@@ -87,7 +87,7 @@ void FUN_004d2690(void)
         }
         switch (_f.local_34) {
         case 0x66:
-            FUN_0040b0a0();
+            show_main_page();
             return;
         case 0x64:
         case 0x65:
@@ -101,41 +101,41 @@ void FUN_004d2690(void)
             return;
         }
     }
-    switch (DAT_0069c994) {
+    switch (page_choice_1) {
     case 0:
         if (active_control == 1) {
-            if (_stricmp("win", (int)(DAT_00690a10 + 0x32)) == 0) {
-                DAT_0069c994 = 1;
+            if (_stricmp("win", (int)(page_text + 0x32)) == 0) {
+                page_choice_1 = 1;
             }
             else {
-                if (_stricmp("debug", (int)(DAT_00690a10 + 0x32)) == 0) {
-                    DAT_0069c994 = 0xa;
-                    DAT_0069c998 = 0;
+                if (_stricmp("debug", (int)(page_text + 0x32)) == 0) {
+                    page_choice_1 = 0xa;
+                    page_choice_2 = 0;
                 }
                 else {
-                    if (_stricmp("import", (int)(DAT_00690a10 + 0x32)) == 0) {
-                        DAT_0069c994 = 0xb;
-                        DAT_0069c998 = 0;
+                    if (_stricmp("import", (int)(page_text + 0x32)) == 0) {
+                        page_choice_1 = 0xb;
+                        page_choice_2 = 0;
                     }
                     else {
-                        if (_stricmp("drivers", (int)(DAT_00690a10 + 0x32)) == 0) {
+                        if (_stricmp("drivers", (int)(page_text + 0x32)) == 0) {
                             FUN_004d5000();
                         }
                         else {
-                            if (_stricmp("tracks", (int)(DAT_00690a10 + 0x32)) == 0) {
+                            if (_stricmp("tracks", (int)(page_text + 0x32)) == 0) {
                                 FUN_004d5750();
                             }
                             else {
-                                if (_stricmp((int)DAT_00719f9c, (int)(DAT_00690a10 + 0x32)) == 0) {
+                                if (_stricmp((int)DAT_00719f9c, (int)(page_text + 0x32)) == 0) {
                                     FUN_004d6ed0();
                                 }
                                 else {
-                                    if (_stricmp("wash", (int)(DAT_00690a10 + 0x32)) == 0) {
+                                    if (_stricmp("wash", (int)(page_text + 0x32)) == 0) {
                                         FUN_0040f900();
                                     }
                                     else {
-                                        if (_stricmp((int)DAT_00719fac, (int)(DAT_00690a10 + 0x32)) == 0) {
-                                            FUN_00407920();
+                                        if (_stricmp((int)DAT_00719fac, (int)(page_text + 0x32)) == 0) {
+                                            stop_page_timer();
                                             FUN_004d6190();
                                             return;
                                         }
@@ -146,30 +146,30 @@ void FUN_004d2690(void)
                     }
                 }
             }
-            if (DAT_0069c994 != 0) {
-                FUN_00407920();
+            if (page_choice_1 != 0) {
+                stop_page_timer();
                 FUN_004d2240();
             }
             else {
                 ui_mode = 0xb;
                 FUN_004d3950();
-                FUN_00407790((int)DAT_004d3950, 3);
+                start_page_timer((int)DAT_004d3950, 3);
             }
         }
         return;
     case 1:
         switch (active_control) {
         case 1:
-            DAT_0069c994 = 2;
+            page_choice_1 = 2;
             break;
         case 2:
-            DAT_0069c994 = 3;
+            page_choice_1 = 3;
             break;
         case 3:
-            DAT_0069c994 = 4;
+            page_choice_1 = 4;
             break;
         case 4:
-            FUN_0040b0a0();
+            show_main_page();
             return;
         }
         FUN_004d2240();
@@ -204,25 +204,25 @@ void FUN_004d2690(void)
         break;
     case 0xa:
         if (active_control == 0xe) {
-            if (DAT_0069c998 >= 7) {
-                DAT_0069c998 = 0;
+            if (page_choice_2 >= 7) {
+                page_choice_2 = 0;
             }
             else {
-                DAT_0069c998++;
+                page_choice_2++;
             }
-            FUN_0044ead0(0);
+            show_page(0);
         }
         else {
-            DAT_0069c99c = active_control - 1;
+            page_choice_3 = active_control - 1;
             FUN_004d3a40();
         }
         return;
     case 0xb:
         if (active_control == 5 || active_control == 6) {
             _f.local_30 = 0;
-            _f.local_20 = atoi((int)(DAT_00690a10 + 0x64));
-            _f.local_24 = atoi((int)(DAT_00690a10 + 0x96));
-            _f.local_28 = atoi((int)(DAT_00690a10 + 0xc8));
+            _f.local_20 = atoi((int)(page_text + 0x64));
+            _f.local_24 = atoi((int)(page_text + 0x96));
+            _f.local_28 = atoi((int)(page_text + 0xc8));
             DAT_00719a10 = GlobalAlloc(0, (int)((unsigned int)((_f.local_28 + 0)) * _f.local_24) * _f.local_20);
             DAT_00719a14 = GlobalLock(DAT_00719a10);
             if (_f.local_20 == 0 || _f.local_24 == 0 || _f.local_28 == 0) {
@@ -230,11 +230,11 @@ void FUN_004d2690(void)
             }
             else {
                 if (DAT_00719a10 == 0) {
-                    FUN_0044d760(main_window, "Out of memory, can't load gfx!", "Alloc fail", 0);
+                    show_message(main_window, "Out of memory, can't load gfx!", "Alloc fail", 0);
                 }
                 else {
-                    FUN_00427b70(0xe6, 0x3c, 0x168, 0xfa, 0xb);
-                    sprintf((int)_f.local_18, "%s.edy", (int)(DAT_00690a10 + 0x32));
+                    fill_area(0xe6, 0x3c, 0x168, 0xfa, 0xb);
+                    sprintf((int)_f.local_18, "%s.edy", (int)(page_text + 0x32));
                     load_file((int)_f.local_18, DAT_00719a14, (int)((unsigned int)((_f.local_28 + 0)) * _f.local_24) * _f.local_20);
                     for (_f.local_1c = 0; (int)((unsigned int)0xfa / _f.local_24) > _f.local_1c && (unsigned int)(_f.local_30 & 0xffff) < _f.local_28; _f.local_1c++) {
                         for (_f.local_2c = 0; (int)((unsigned int)0x140 / _f.local_20) > _f.local_2c && (unsigned int)(_f.local_30 & 0xffff) < _f.local_28; _f.local_2c++) {
@@ -250,7 +250,7 @@ void FUN_004d2690(void)
                     }
                     else {
                         DAT_00719a18 = 0;
-                        FUN_00407790((int)DAT_004d4f30, atoi((int)(DAT_00690a10 + 0x15e)));
+                        start_page_timer((int)DAT_004d4f30, atoi((int)(page_text + 0x15e)));
                     }
                 }
             }
@@ -263,7 +263,7 @@ void FUN_004d2690(void)
         return;
     }
     if (_f.local_4 != 0) {
-        DAT_0069c994 = 1;
+        page_choice_1 = 1;
         FUN_004d2240();
     }
     else {

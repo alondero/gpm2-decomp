@@ -1,21 +1,21 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050f5f0.
 
+#include "track.h"
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
 extern int unused_0;
 extern char DAT_00651254[];
 extern char DAT_0065125a[];
 extern char DAT_0065125c[];
 extern char DAT_00651258[];
 extern char DAT_00651256[];
-extern short DAT_0066d26a;
+extern short car_count;
 extern int DAT_0067dbd0;
 extern short DAT_006811a0;
 extern char DAT_0069cbb0[];
-extern unsigned char DAT_006ac4cc;
-extern unsigned char DAT_006ac4cd;
-extern unsigned short DAT_006ac4ce;
 extern int FUN_00522c70();
 extern int FUN_00522ca0();
 extern int rand();
@@ -48,10 +48,10 @@ void FUN_0050f5f0(int param_1)
         local_200_o = 1;
     }
     local_ac_g = cars[param_1].lap_target - cars[param_1].lap;
-    local_a4_h = DAT_006ac4ce + (DAT_006ac4cc * 0x3c + DAT_006ac4cd) * 0x3e8;
+    local_a4_h = current_track.fastest_lap_fraction + (current_track.fastest_lap_minutes * 0x3c + current_track.fastest_lap_seconds) * 0x3e8;
     local_a0_h = (local_200_o + 0) * DAT_0067dbd0;
     local_a0_h += local_ac_g * local_a4_h;
-    for (local_1f8_d = 0; DAT_0066d26a > local_1f8_d; local_1f8_d++) {
+    for (local_1f8_d = 0; car_count > local_1f8_d; local_1f8_d++) {
         if (cars[local_1f8_d].status < 8) {
             local_1fc = *(short *)(DAT_0065125c + local_1f8_d * 0xe) + ((*(short *)(DAT_00651256 + local_1f8_d * 0xe) * 0x3c + *(short *)(DAT_00651258 + local_1f8_d * 0xe)) * 0x3c + *(short *)(DAT_0065125a + local_1f8_d * 0xe)) * 0x3e8;
             local_1fc += cars[local_1f8_d].lap_fraction + (cars[local_1f8_d].lap_minutes * 0x3c + cars[local_1f8_d].lap_seconds) * 0x3e8;

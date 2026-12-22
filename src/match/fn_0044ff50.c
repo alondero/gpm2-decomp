@@ -5,7 +5,7 @@
 
 extern int control_count;
 
-int FUN_0044ff50(int param_1)
+int find_control(int param_1)
 {
     int local_8;
 

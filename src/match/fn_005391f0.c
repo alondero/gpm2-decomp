@@ -24,12 +24,12 @@ extern int FUN_0044cea0();
 extern int FUN_0044cfd0();
 extern int FUN_0044d030();
 extern int FUN_0044d190();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_005050f0();
 extern int FUN_005072d0();
 extern int FUN_00507c60();
 extern int FUN_00509b10();
-extern int FUN_00509e50();
+extern int set_cursor();
 extern int FUN_0050ab30();
 extern int FUN_00538260();
 extern int FUN_00538730();
@@ -64,14 +64,14 @@ void FUN_005391f0(int param_1)
     case 1:
         return;
     case 9:
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         FUN_0050ab30();
         _f.local_4 = FUN_00538260();
         if (_f.local_4 >= 0) {
             LoadStringA(app_instance, 0x3e98, (int)text_buffer, 0xff);
             _f.local_1b0 = (int)text_buffer;
             sprintf((int)_f.local_cc, _f.local_1b0, *(int *)(DAT_005487d8 + 0x30));
-            FUN_0044d760(main_window, (int)_f.local_cc, "Grand Prix Manager 2", 0);
+            show_message(main_window, (int)_f.local_cc, "Grand Prix Manager 2", 0);
         }
         FUN_00538730();
         return;
@@ -131,7 +131,7 @@ void FUN_005391f0(int param_1)
         _f.local_d0 += 0xe;
         *(int *)DAT_00589f1c = *(int *)(_f.local_d0);
         FUN_0050ab30();
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         _f.local_d8 = 6;
         _f.local_d7 = *(char *)network_player;
         _f.local_d6 = DAT_0069c94c;

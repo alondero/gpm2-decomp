@@ -8,7 +8,7 @@ extern char DAT_0061b260;
 extern short DAT_0066d40a;
 extern unsigned char session_type;
 extern short DAT_0067d9d6;
-extern unsigned short DAT_006b4754;
+extern unsigned short game_options;
 extern int DAT_007191ec;
 extern int DAT_00719388;
 extern int DAT_0071938c;
@@ -58,7 +58,7 @@ extern int FUN_004b81e0();
 extern int send_packet();
 extern int rand();
 
-void FUN_004b4010(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
+void play_commentary(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
 {
 #pragma pack(push, 1)
     struct {
@@ -1080,7 +1080,7 @@ void FUN_004b4010(int param_1, int param_2, int param_3, int param_4, int param_
                 param_2 = 0;
             }
         }
-        if ((DAT_006b4754 & 0x100) == 0) {
+        if ((game_options & 0x100) == 0) {
         }
         else {
             if (DAT_0061b260 == 0) {

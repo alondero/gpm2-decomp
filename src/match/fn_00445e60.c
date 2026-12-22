@@ -3,19 +3,19 @@
 
 #include "driver.h"
 
-extern int DAT_0069c994;
-extern char DAT_0069c998[];
-extern char DAT_0069c99c[];
+extern int page_choice_1;
+extern char page_choice_2[];
+extern char page_choice_3[];
 extern int mouse_y;
-extern int DAT_00713cf0;
+extern int scratch_buffer;
 extern int panel_control;
-extern int FUN_00406e20();
+extern int close_panel();
 extern int FUN_0043cf50();
 extern int find_driver();
 extern int FUN_00445c10();
 extern int FUN_00445cf0();
 extern int FUN_00450160();
-extern int FUN_00450270();
+extern int enable_control();
 
 void FUN_00445e60(void)
 {
@@ -31,7 +31,7 @@ void FUN_00445e60(void)
 #pragma pack(pop)
 
     _f.local_10 = mouse_y - 0x7f >> 4;
-    _f.local_8 = DAT_00713cf0;
+    _f.local_8 = scratch_buffer;
     _f.local_c = 0;
     _f.local_10 = _f.local_10 > 0 ? _f.local_10 : 0;
     switch (panel_control) {
@@ -43,40 +43,40 @@ void FUN_00445e60(void)
             _f.local_8++;
         }
     case 0:
-        DAT_0069c994 = 0;
-        FUN_00406e20(4);
+        page_choice_1 = 0;
+        close_panel(4);
         FUN_0043cf50();
         return;
     case 2:
-        DAT_0069c994 = 0;
+        page_choice_1 = 0;
         FUN_00450160(2, 1);
-        FUN_00445cf0(*(int *)DAT_0069c99c, *(int *)DAT_0069c99c, *(int *)DAT_0069c998, 0xb, 0, 1);
+        FUN_00445cf0(*(int *)page_choice_3, *(int *)page_choice_3, *(int *)page_choice_2, 0xb, 0, 1);
         FUN_00445c10(1);
         return;
     default:
         if (_f.local_10 < 0xd) {
-            if (DAT_0069c994 == 0) {
-                DAT_0069c994 = 1;
-                *(int *)DAT_0069c998 = panel_control - 3;
-                *(int *)DAT_0069c99c = _f.local_10;
-                FUN_00450270(2, 1);
-                FUN_00445cf0(*(int *)DAT_0069c99c, *(int *)DAT_0069c99c, *(int *)DAT_0069c998, 0xdc, 0, 1);
+            if (page_choice_1 == 0) {
+                page_choice_1 = 1;
+                *(int *)page_choice_2 = panel_control - 3;
+                *(int *)page_choice_3 = _f.local_10;
+                enable_control(2, 1);
+                FUN_00445cf0(*(int *)page_choice_3, *(int *)page_choice_3, *(int *)page_choice_2, 0xdc, 0, 1);
                 FUN_00445c10(1);
             }
             else {
-                DAT_0069c994 = 0;
-                _f.local_4 = find_driver(*(int *)DAT_0069c99c, *(int *)DAT_0069c998);
+                page_choice_1 = 0;
+                _f.local_4 = find_driver(*(int *)page_choice_3, *(int *)page_choice_2);
                 _f.local_14 = find_driver(_f.local_10, panel_control - 3);
                 if (_f.local_4 != 0) {
                     drivers[_f.local_4 - 1].team = (char)_f.local_10;
                     drivers[_f.local_4 - 1].seat = panel_control - 3;
                 }
                 if (_f.local_14 != 0) {
-                    drivers[_f.local_14 - 1].team = *(char *)DAT_0069c99c;
-                    drivers[_f.local_14 - 1].seat = *(char *)DAT_0069c998;
+                    drivers[_f.local_14 - 1].team = *(char *)page_choice_3;
+                    drivers[_f.local_14 - 1].seat = *(char *)page_choice_2;
                 }
                 FUN_00445cf0(_f.local_10, _f.local_10, panel_control - 3, 0xb, 0, 1);
-                FUN_00445cf0(*(int *)DAT_0069c99c, *(int *)DAT_0069c99c, *(int *)DAT_0069c998, 0xb, 0, 1);
+                FUN_00445cf0(*(int *)page_choice_3, *(int *)page_choice_3, *(int *)page_choice_2, 0xb, 0, 1);
                 FUN_00450160(2, 1);
                 FUN_00445c10(1);
             }

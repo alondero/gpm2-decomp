@@ -53,7 +53,7 @@ void FUN_004cd1d0(int param_1, int param_2, int param_3)
     case 7:
         commercial_managers[param_3].last_team = commercial_managers[param_3].team;
         commercial_managers[param_3].salary = *(unsigned int *)(iVar1 + 2);
-        commercial_managers[param_3].field_14 = iVar1[8];
+        commercial_managers[param_3].commission = iVar1[8];
         commercial_managers[param_3].race_bonus = *(unsigned int *)(iVar1 + 8);
         commercial_managers[param_3].championship_bonus = *(unsigned int *)(iVar1 + 0xc);
         commercial_managers[param_3].contract_left = iVar1[6];

@@ -3,8 +3,8 @@
 
 #include "chassis.h"
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -13,8 +13,8 @@ extern double DAT_00714058;
 extern double DAT_00714060;
 extern double DAT_00714068;
 extern int draw_text();
-extern int FUN_00407de0();
-extern int FUN_00409ad0();
+extern int draw_bevel();
+extern int shade_area();
 extern int show_area();
 extern int FUN_00457d80();
 extern int FUN_00457e40();
@@ -56,15 +56,15 @@ void FUN_00457b20(int param_1, int param_2)
         _f.local_18 = 0x102;
         _f.local_24 = 0x48;
     }
-    _f.local_4 = chassis[DAT_0069c994][DAT_0069c998].tyre_pressure;
+    _f.local_4 = chassis[page_choice_1][page_choice_2].tyre_pressure;
     if (param_2 != 0) {
         restore_area(_f.local_18 - 0x2e, _f.local_24 - 0x2e, 0x5c, 0x5c);
     }
     if (param_1 == 4) {
         _f.local_28 = 0x137;
         _f.local_2c = 0x147;
-        FUN_00409ad0(_f.local_28, _f.local_2c, 0x55, 0x14, 0x700);
-        FUN_00407de0(_f.local_28, _f.local_2c, _f.local_28 + 0x54, _f.local_2c + 0x13, 0xb, 0xa, 0);
+        shade_area(_f.local_28, _f.local_2c, 0x55, 0x14, 0x700);
+        draw_bevel(_f.local_28, _f.local_2c, _f.local_28 + 0x54, _f.local_2c + 0x13, 0xb, 0xa, 0);
         *(short *)&_f.local_14 = FUN_00457e40(FUN_00457d80(_f.local_4));
         text_colour = 0xb;
         LoadStringA(app_instance, _f.local_14 & 0xffff, (int)text_buffer, 0xff);

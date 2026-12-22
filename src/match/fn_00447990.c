@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00447990.
 
+#include "engine.h"
 #include "team.h"
 
-extern unsigned char DAT_0069df02;
 unsigned int FUN_004f1b20(int param_1, int param_2);
 
 void FUN_00447990(void)
@@ -31,7 +31,7 @@ void FUN_00447990(void)
             }
             if (teams[local_20].engine != 16) {
                 teams[local_20].fuel_supplier =
-                    (&DAT_0069df02)[(unsigned int)teams[local_20].engine * 0x20];
+                    engines[(unsigned int)teams[local_20].engine].fuel_supplier;
             }
             else {
                 teams[local_20].fuel_supplier = (unsigned char)local_8;

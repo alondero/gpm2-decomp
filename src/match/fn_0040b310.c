@@ -1,30 +1,30 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0040b310.
 
-extern char DAT_005c80e0;
+#include "control.h"
+
+extern char mail_count;
 extern short DAT_00645d02;
-extern int DAT_006dc704;
+extern int control_pictures;
 extern short player_team;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern int active_control;
-extern int _DAT_00693210;
-extern int _DAT_00693214;
-int FUN_00409dc0(char param_1);
+int advance_game(char param_1);
 int FUN_0040b450(char param_1, unsigned char param_2);
 int FUN_0040bbf0(void);
 int FUN_00448530(void);
 int FUN_0044a170(int param_1, unsigned char param_2, unsigned int param_3);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_00450ad0(void);
+int show_page(unsigned int param_1);
+int icon_bar_action(void);
 int FUN_00451200(int param_1);
 int FUN_004e78e0(unsigned int param_1);
 
 void FUN_0040b310(void)
 {
-    DAT_006dc704 = DAT_006e8ed0;
+    control_pictures = page_button_pictures;
     switch(active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         break;
     case 1:
     case 2:
@@ -49,18 +49,18 @@ void FUN_0040b310(void)
     case 0xc:
         FUN_0040bbf0();
         FUN_00448530();
-        if (*(short *)(&DAT_005c80e0 + player_team * 2) != 0) {
-            _DAT_00693210 = 0xfffffffd;
-            _DAT_00693214 = 0xfffffffc;
+        if (*(short *)(&mail_count + player_team * 2) != 0) {
+            page_controls[10].pressed_picture = 0xfffffffd;
+            page_controls[10].picture = 0xfffffffc;
         }
         else {
-            _DAT_00693210 = 0xffffffff;
-            _DAT_00693214 = 0xfffffffe;
+            page_controls[10].pressed_picture = 0xffffffff;
+            page_controls[10].picture = 0xfffffffe;
         }
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

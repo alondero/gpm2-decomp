@@ -5,6 +5,7 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "track.h"
 #include "car.h"
 
 extern int unused_0;
@@ -53,12 +54,12 @@ void FUN_0048a090(unsigned char param_1)
     cars[(unsigned int)param_1].state = 0x85;
     cars[(unsigned int)param_1].laps_since_pit = 0;
     for (dd = 0; dd < 4; dd = dd + 1) {
-        if ((&DAT_0066d189)[dd] == 0) {
+        if (session_track.pit_lap[dd] == 0) {
             cars[(unsigned int)param_1].pit_lap[dd] = 0xff;
         }
         else {
             cars[(unsigned int)param_1].pit_lap[dd] =
-                (&DAT_0066d189)[dd];
+                session_track.pit_lap[dd];
         }
     }
     FUN_0051f4e0(param_1, 0);

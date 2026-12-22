@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern short DAT_00638cf0;
+extern short race_team;
 extern short DAT_0066d40a;
 extern unsigned char session_type;
 extern short DAT_0067db2c;
@@ -30,7 +30,7 @@ void FUN_004a0c50(int param_1)
     _f.local_28 = 0;
     _f.local_c = (int)cars[param_1].lap_speed;
     _f.local_2c = (int)cars[param_1].best_speed;
-    if (DAT_0066d40a == 0 || cars[param_1].seat != DAT_0067db2c || cars[param_1].team != DAT_00638cf0) {
+    if (DAT_0066d40a == 0 || cars[param_1].seat != DAT_0067db2c || cars[param_1].team != race_team) {
     }
     else {
         if (session_type == 5) {

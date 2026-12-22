@@ -10,7 +10,7 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 
 void FUN_004a5000(void)
 {
@@ -27,7 +27,7 @@ void FUN_004a5000(void)
     f.index = 0;
     f.x = 0x41;
     f.row_x = 0x55;
-    FUN_0040bd30(0x2f);
+    draw_page_background(0x2f);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b30, &text_buffer, 0xff);
     f.first_text = (int)&text_buffer;

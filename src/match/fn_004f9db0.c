@@ -32,7 +32,7 @@ int FUN_004f9db0(int param_1)
         }
         frame.result = find_driver((int)player_team, frame.candidate);
         if (frame.result == 0) goto loop_end;
-        if ((((char)drivers[frame.result - 1].field_6b == 0) &&
+        if ((((char)drivers[frame.result - 1].absence_races == 0) &&
             (chassis[player_team][frame.candidate].season_built >= 0)) &&
             (chassis[player_team][frame.candidate].field_88 != 0)) {
             cars[DAT_0058a600 * 3 + frame.candidate].status = 1;

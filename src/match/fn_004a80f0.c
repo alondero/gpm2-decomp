@@ -8,7 +8,7 @@
 #include "car.h"
 #include "chassis.h"
 
-extern char DAT_00647460;
+extern char car_incident;
 int FUN_005115b0(int param_1, int param_2, int param_3);
 int rand();
 
@@ -31,9 +31,9 @@ void FUN_004a80f0(void)
         else {
             f.flag = 0;
         }
-        if ((f.flag) && ((&DAT_00647460)[f.counter] != 0)) {
+        if ((f.flag) && ((&car_incident)[f.counter] != 0)) {
             f.row = &chassis[cars[f.counter].team][0].part[(unsigned int)cars[f.counter].seat * 0x90 * 1];
-            switch((&DAT_00647460)[f.counter]) {
+            switch((&car_incident)[f.counter]) {
             case 4:
                 do {
                     f.random = (rand() * 0x13) / 0x7fff;

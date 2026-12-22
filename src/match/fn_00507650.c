@@ -10,7 +10,7 @@ extern int DAT_0055dc00;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_00507e90();
 extern int FUN_00509970();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
@@ -46,7 +46,7 @@ int __stdcall FUN_00507650(int param_1, int param_2, int param_3, int param_4)
 
     switch ((unsigned int)param_2) {
     case 0x110:
-        FUN_00503930(param_1, main_window);
+        centre_window(param_1, main_window);
         DAT_00541ea0 = param_4;
         switch (param_4) {
         case 1:

@@ -12,10 +12,10 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern char DAT_00718480[];
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_0047de60();
-extern int FUN_004a6370();
-extern int FUN_004de2e0();
+extern int money_text();
+extern int send_mail();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -44,21 +44,21 @@ int FUN_0047da40(int param_1, int param_2, int param_3, char param_4)
         _f.local_d4 = (int)title_buffer;
         LoadStringA(app_instance, 0x1fa4, (int)text_buffer, 0xff);
         _f.local_d8 = (int)text_buffer;
-        FUN_0044d760(main_window, _f.local_d8, _f.local_d4, 0);
+        show_message(main_window, _f.local_d8, _f.local_d4, 0);
         return 0;
     }
     if ((*(unsigned char *)(DAT_00718480 + param_2) & 8) != 0) {
         LoadStringA(app_instance, 0x1fa6, (int)text_buffer, 0xff);
         _f.local_dc = (int)text_buffer;
-        sprintf((int)_f.local_c8, _f.local_dc, FUN_004a6370(param_3), (unsigned char)param_4);
+        sprintf((int)_f.local_c8, _f.local_dc, money_text(param_3), (unsigned char)param_4);
         LoadStringA(app_instance, 0x1fa5, (int)title_buffer, 0xff);
         _f.local_e0 = (int)title_buffer;
-        if (FUN_0044d760(main_window, (int)_f.local_c8, _f.local_e0, 4) == 6) {
+        if (show_message(main_window, (int)_f.local_c8, _f.local_e0, 4) == 6) {
             teams[param_1].goods_state[param_2] = 0x1a;
             *(int *)(DAT_0069ee24 + (param_2 << 2) + param_1 * 0xe78) = param_3;
             teams[param_1].goods_races_left[param_2] = param_4;
             teams[param_1].goods_races[param_2] = param_4;
-            FUN_004de2e0(param_1, 0, 6, 0, param_2, param_3, (unsigned char)param_4);
+            send_mail(param_1, 0, 6, 0, param_2, param_3, (unsigned char)param_4);
             return 1;
         }
         else {
@@ -69,15 +69,15 @@ int FUN_0047da40(int param_1, int param_2, int param_3, char param_4)
     if (_f.local_d0 == 0) {
         LoadStringA(app_instance, 0x1fa7, (int)text_buffer, 0xff);
         _f.local_e4 = (int)text_buffer;
-        sprintf((int)_f.local_c8, _f.local_e4, FUN_004a6370(param_3), (unsigned char)param_4);
+        sprintf((int)_f.local_c8, _f.local_e4, money_text(param_3), (unsigned char)param_4);
         LoadStringA(app_instance, 0x1fa5, (int)title_buffer, 0xff);
         _f.local_e8 = (int)title_buffer;
-        if (FUN_0044d760(main_window, (int)_f.local_c8, _f.local_e8, 4) == 6) {
+        if (show_message(main_window, (int)_f.local_c8, _f.local_e8, 4) == 6) {
             teams[param_1].goods_state[param_2] = 0;
             *(int *)(DAT_0069ee24 + (param_2 << 2) + param_1 * 0xe78) = param_3;
             teams[param_1].goods_races_left[param_2] = param_4;
             teams[param_1].goods_races[param_2] = param_4;
-            FUN_004de2e0(param_1, 0, 6, 1, param_2, param_3, (unsigned char)param_4);
+            send_mail(param_1, 0, 6, 1, param_2, param_3, (unsigned char)param_4);
             _f.local_d0 = 1;
         }
         else {
@@ -89,7 +89,7 @@ int FUN_0047da40(int param_1, int param_2, int param_3, char param_4)
         _f.local_ec = (int)title_buffer;
         LoadStringA(app_instance, 0x1fa4, (int)text_buffer, 0xff);
         _f.local_f0 = (int)text_buffer;
-        FUN_0044d760(main_window, _f.local_f0, _f.local_ec, 0);
+        show_message(main_window, _f.local_f0, _f.local_ec, 0);
     }
     return _f.local_d0;
 }

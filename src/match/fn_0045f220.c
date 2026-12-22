@@ -9,12 +9,12 @@
 #undef strcpy
 
 extern short DAT_00645d02;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char text_buffer;
 extern int app_instance;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00405f00(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int FUN_00406770(unsigned char param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
+int show_panel(unsigned char param_1);
 int FUN_0045f640(void);
 int FUN_0045f690(void);
 int strcat();
@@ -44,7 +44,7 @@ void FUN_0045f220(void)
     } frame;
 
     frame.unused = 0;
-    frame.mode = DAT_0069c998;
+    frame.mode = page_choice_2;
     LoadStringA(app_instance, 0x1af4, &text_buffer, 0xff);
     frame.slot0 = &text_buffer;
     strcpy(frame.local_38, frame.slot0);
@@ -88,17 +88,17 @@ void FUN_0045f220(void)
     }
     LoadStringA(app_instance, 0x1af8, &text_buffer, 0xff);
     frame.slot10 = &text_buffer;
-    FUN_00405b30(frame.slot10, 0xe1, 0x100, 0, FUN_0045f640, FUN_0045f690);
+    open_panel(frame.slot10, 0xe1, 0x100, 0, FUN_0045f640, FUN_0045f690);
     LoadStringA(app_instance, 0x11de, &text_buffer, 0xff);
     frame.slot11 = &text_buffer;
-    FUN_00405f00(0, frame.slot11, 0, 0, 2, 99, 1, 0, 0x4100);
+    add_panel_control(0, frame.slot11, 0, 0, 2, 99, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x1af9, &text_buffer, 0xff);
     frame.slot12 = &text_buffer;
-    FUN_00405f00(0, frame.slot12, 0, 0x28, 5, 0x31, 0, 0, 0x200);
-    FUN_00405f00(0, frame.local_38, 0, 0x50, 5, 0x32, 0, 0, 0x200);
-    FUN_00405f00(0, frame.local_6c, 0, 0x78, 5, 0x33, 0, 0, 0x200);
+    add_panel_control(0, frame.slot12, 0, 0x28, 5, 0x31, 0, 0, 0x200);
+    add_panel_control(0, frame.local_38, 0, 0x50, 5, 0x32, 0, 0, 0x200);
+    add_panel_control(0, frame.local_6c, 0, 0x78, 5, 0x33, 0, 0, 0x200);
     if (DAT_00645d02 == 6) {
-        FUN_00405f00(0, frame.local_a0, 0, 0xa0, 5, 0x34, 0, 0, 0x200);
+        add_panel_control(0, frame.local_a0, 0, 0xa0, 5, 0x34, 0, 0, 0x200);
     }
-    FUN_00406770(0);
+    show_panel(0);
 }

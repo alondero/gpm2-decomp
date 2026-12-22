@@ -6,10 +6,10 @@ extern int network_mode;
 extern char DAT_00647490[];
 extern char DAT_00651110[];
 extern short DAT_00662c78;
-extern short DAT_0066d3b4;
+extern short track_points;
 extern short DAT_0066d40a;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern char DAT_00678a00[];
 extern char DAT_00678a02[];
 extern int DAT_0067d820;
@@ -17,8 +17,8 @@ extern char DAT_006811aa[];
 extern char DAT_006daf00[];
 extern char DAT_00715080;
 extern int FUN_00409430();
-extern int FUN_00411d80();
-extern int FUN_00412760();
+extern int load_backdrop();
+extern int restore_screen();
 extern int FUN_00481230();
 extern int FUN_004815c0();
 extern int FUN_004823f0();
@@ -64,7 +64,7 @@ void FUN_00481270(int param_1)
         _f.local_1c = _f.local_c;
         memset((int)DAT_00651110, _f.local_1c, 0x12c);
         memset((int)DAT_00647490, 0, 0x9c40);
-        for (_f.local_28 = 2; DAT_0066d3b4 > _f.local_28; _f.local_28 += 2) {
+        for (_f.local_28 = 2; track_points > _f.local_28; _f.local_28 += 2) {
             _f.local_20 = *(unsigned char *)(*(short *)(DAT_00678a02 + _f.local_28 * 2) * 0x280 + *(short *)(DAT_00678a00 + _f.local_28 * 2) + DAT_0067d820);
             if (_f.local_20 >= 0x69 && _f.local_20 <= 0x6d) {
                 _f.local_20 -= 0x69;
@@ -96,9 +96,9 @@ void FUN_00481270(int param_1)
         }
     }
     else {
-        FUN_00412760();
+        restore_screen();
         if (param_1 != 0) {
-            FUN_00411d80("dumrace.pcx", 0x104);
+            load_backdrop("dumrace.pcx", 0x104);
         }
     }
     if (network_mode != 0 && network_player == 0 && ((session_type != 5 && DAT_0066d40a != 0) || session_type == 5)) {
@@ -111,7 +111,7 @@ void FUN_00481270(int param_1)
         FUN_004823f0(0xff, 0);
         FUN_00482840(0xffff, 0);
         FUN_00481230(0);
-        if ((DAT_0066e508 & 8) != 0) {
+        if ((race_flags & 8) != 0) {
             FUN_00409430(0, 0x52, 0x1a9, 0x20, 0x20, (int)DAT_006daf00);
         }
         if (network_mode != 0) {

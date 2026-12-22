@@ -9,13 +9,13 @@ extern int DAT_0054dfac;
 extern char DAT_006811ac[];
 extern int DAT_0068ec62;
 extern char DAT_0068ec6e[];
-extern char DAT_00690a10[];
+extern char page_text[];
 extern char DAT_00692f9c[];
 extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-extern short DAT_00718778;
+extern short track_number;
 extern char DAT_0071c498[];
 extern int FUN_00403510();
 extern int FUN_0046f7d0();
@@ -91,7 +91,7 @@ void FUN_00525320(void)
             FUN_005250c0(1);
             return;
         case 4:
-            sprintf((int)local_70_a, (int)DAT_0071c498, DAT_00718778);
+            sprintf((int)local_70_a, (int)DAT_0071c498, track_number);
             FUN_00403510((int)local_70_a, (int)DAT_006811a0, 0xf63e);
             return;
         case 5:
@@ -136,18 +136,18 @@ void FUN_00525320(void)
             FUN_005250c0(1);
             return;
         case 7:
-            local_78_a = atoi((int)(DAT_00690a10 + 0x32));
+            local_78_a = atoi((int)(page_text + 0x32));
             *(short *)(DAT_006811aa + DAT_0054dfac * 0xe) = local_78_a;
             return;
         case 8:
-            local_78_a = atoi((int)(DAT_00690a10 + 0x64));
+            local_78_a = atoi((int)(page_text + 0x64));
             *(short *)(DAT_006811aa + DAT_0054dfc8 * 0xe) = local_78_a;
             return;
         case 9:
             local_8 = DAT_0054dfc8 - DAT_0054dfac;
-            local_74_a = atoi((int)(DAT_00690a10 + 0x64)) - atoi((int)(DAT_00690a10 + 0x32));
+            local_74_a = atoi((int)(page_text + 0x64)) - atoi((int)(page_text + 0x32));
             for (local_7c_p = 0; local_8 >= local_7c_p; local_7c_p++) {
-                local_78_a = atoi((int)(DAT_00690a10 + 0x32)) + local_74_a * local_7c_p / local_8;
+                local_78_a = atoi((int)(page_text + 0x32)) + local_74_a * local_7c_p / local_8;
                 *(short *)(DAT_006811aa + (DAT_0054dfac + local_7c_p) * 0xe) = local_78_a;
             }
             return;

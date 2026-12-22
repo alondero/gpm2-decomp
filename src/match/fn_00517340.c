@@ -24,8 +24,8 @@ extern char DAT_0071bfec[];
 extern char DAT_0071c08c[];
 extern int draw_centred_text();
 extern int driver_name();
-extern int FUN_00427b70();
-extern int FUN_004b4010();
+extern int fill_area();
+extern int play_commentary();
 extern int FUN_004ed300();
 extern int FUN_00520e50();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -164,36 +164,36 @@ int FUN_00517340(void)
             break;
         }
         text_colour = 0xb;
-        FUN_00427b70(0x9e, 0x15e, 0x13b, 0x10, 0xe);
+        fill_area(0x9e, 0x15e, 0x13b, 0x10, 0xe);
         draw_centred_text((int)_f.local_20c, 0x140, 0x160, 0);
         WinGBitBlt(DAT_006dacd0, 0x7d, 0x15e, 0x17f, 0x14, memory_dc, 0x7d, 0x15e);
         switch (DAT_006510d0) {
         case 6:
-            FUN_004b4010(0x3c, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, (char)drivers[cars[_f.local_d8].driver].id, 0, 0);
+            play_commentary(0x3c, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, (char)drivers[cars[_f.local_d8].driver].id, 0, 0);
             break;
         case 1:
-            FUN_004b4010(0x37, 1, 1, (char)drivers[cars[_f.local_d8].driver].id, 0, 0, 0);
+            play_commentary(0x37, 1, 1, (char)drivers[cars[_f.local_d8].driver].id, 0, 0, 0);
             break;
         case 0xa:
-            FUN_004b4010(0x38, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
+            play_commentary(0x38, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         case 7:
-            FUN_004b4010(0x34, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, teams[cars[_f.local_e0].team].name, 0, 0);
+            play_commentary(0x34, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, teams[cars[_f.local_e0].team].name, 0, 0);
             break;
         case 8:
-            FUN_004b4010(0x35, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, teams[cars[_f.local_e0].team].name, 0, 0);
+            play_commentary(0x35, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, teams[cars[_f.local_e0].team].name, 0, 0);
             break;
         case 9:
-            FUN_004b4010(0x36, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
+            play_commentary(0x36, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         case 4:
-            FUN_004b4010(0x3a, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
+            play_commentary(0x3a, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         case 5:
-            FUN_004b4010(0x3b, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
+            play_commentary(0x3b, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         default:
-            FUN_004b4010(0x39, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
+            play_commentary(0x39, 1, 1, (char)drivers[cars[_f.local_e0].driver].id, 0, 0, 0);
             break;
         }
     }

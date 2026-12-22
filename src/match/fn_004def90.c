@@ -7,7 +7,7 @@
 #undef sprintf
 #include "team.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -17,7 +17,7 @@ int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigne
 int FUN_004037f0(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_text(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_00408860(int param_1);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_004111c0(int param_1, int param_2);
 int sprintf();
 
@@ -44,8 +44,8 @@ void FUN_004def90(void)
     f.unused = 0;
     f.y = 0x8d;
     f.present = 1;
-    FUN_0040bd30(0x29);
-    sprintf(f.text, &DAT_0071a8f8, DAT_0069c994 + 0x7cc);
+    draw_page_background(0x29);
+    sprintf(f.text, &DAT_0071a8f8, page_choice_1 + 0x7cc);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b08, &text_buffer, 0xff);
     f.cache1 = (int)&text_buffer;
@@ -65,55 +65,55 @@ void FUN_004def90(void)
     f.cache4 = (int)&text_buffer;
     draw_text(f.cache4, 0x1d5, 0x79, 0);
     text_colour = 0xb;
-    draw_text(FUN_00408860((int)teams[player_team].history[DAT_0069c994].seats[0].driver),
+    draw_text(FUN_00408860((int)teams[player_team].history[page_choice_1].seats[0].driver),
         0xf4, f.y, 0);
-    draw_text(FUN_00408860((int)teams[player_team].history[DAT_0069c994].seats[1].driver),
+    draw_text(FUN_00408860((int)teams[player_team].history[page_choice_1].seats[1].driver),
         0x165, f.y, 0);
-    if (teams[player_team].history[DAT_0069c994].seats[2].driver == 0xff) {
+    if (teams[player_team].history[page_choice_1].seats[2].driver == 0xff) {
         LoadStringA(app_instance, 0x1036, &text_buffer, 0xff);
         f.cache5 = (int)&text_buffer;
         draw_text(f.cache5, 0x1d5, f.y, 0);
         f.present = 0;
     }
     else {
-        draw_text(FUN_00408860((int)teams[player_team].history[DAT_0069c994].seats[2].driver),
+        draw_text(FUN_00408860((int)teams[player_team].history[page_choice_1].seats[2].driver),
             0x1d5, f.y, 0);
     }
     f.y = f.y + 0x10;
     LoadStringA(app_instance, 0x1037, &text_buffer, 0xff);
     f.cache6 = (int)&text_buffer;
     draw_text(f.cache6, 0x40, f.y, 0);
-    draw_number((int)(short)teams[player_team].history[DAT_0069c994].seats[0].points, 0xf4, f.y, 0);
-    draw_number((int)(short)teams[player_team].history[DAT_0069c994].seats[1].points, 0x165, f.y, 0);
+    draw_number((int)(short)teams[player_team].history[page_choice_1].seats[0].points, 0xf4, f.y, 0);
+    draw_number((int)(short)teams[player_team].history[page_choice_1].seats[1].points, 0x165, f.y, 0);
     if (f.present != 0) {
-        draw_number((int)(short)teams[player_team].history[DAT_0069c994].seats[2].points, 0x1d5, f.y, 0);
+        draw_number((int)(short)teams[player_team].history[page_choice_1].seats[2].points, 0x1d5, f.y, 0);
     }
     f.y = f.y + 0x10;
     LoadStringA(app_instance, 0x1038, &text_buffer, 0xff);
     f.cache7 = (int)&text_buffer;
     draw_text(f.cache7, 0x40, f.y, 0);
-    draw_number((short)teams[player_team].history[DAT_0069c994].seats[0].position + 1, 0xf4, f.y, 0);
-    draw_number((short)teams[player_team].history[DAT_0069c994].seats[1].position + 1, 0x165, f.y, 0);
+    draw_number((short)teams[player_team].history[page_choice_1].seats[0].position + 1, 0xf4, f.y, 0);
+    draw_number((short)teams[player_team].history[page_choice_1].seats[1].position + 1, 0x165, f.y, 0);
     if (f.present != 0) {
-        draw_number((short)teams[player_team].history[DAT_0069c994].seats[2].position + 1, 0x1d5, f.y, 0);
+        draw_number((short)teams[player_team].history[page_choice_1].seats[2].position + 1, 0x1d5, f.y, 0);
     }
     f.y = f.y + 0x10;
     LoadStringA(app_instance, 0x1039, &text_buffer, 0xff);
     f.cache8 = (int)&text_buffer;
     draw_text(f.cache8, 0x40, f.y, 0);
-    draw_number((int)(short)teams[player_team].history[DAT_0069c994].seats[0].wins, 0xf4, f.y, 0);
-    draw_number((int)(short)teams[player_team].history[DAT_0069c994].seats[1].wins, 0x165, f.y, 0);
+    draw_number((int)(short)teams[player_team].history[page_choice_1].seats[0].wins, 0xf4, f.y, 0);
+    draw_number((int)(short)teams[player_team].history[page_choice_1].seats[1].wins, 0x165, f.y, 0);
     if (f.present != 0) {
-        draw_number((int)(short)teams[player_team].history[DAT_0069c994].seats[2].wins, 0x1d5, f.y, 0);
+        draw_number((int)(short)teams[player_team].history[page_choice_1].seats[2].wins, 0x1d5, f.y, 0);
     }
     f.y = f.y + 0x20;
     LoadStringA(app_instance, 0x103a, &text_buffer, 0xff);
     f.cache9 = (int)&text_buffer;
     draw_text(f.cache9, 0x40, f.y, 0);
-    FUN_004037f0(FUN_004111c0((int)player_team, DAT_0069c994), 0xf4, f.y, 0);
+    FUN_004037f0(FUN_004111c0((int)player_team, page_choice_1), 0xf4, f.y, 0);
     f.y = f.y + 0x10;
     LoadStringA(app_instance, 0x103b, &text_buffer, 0xff);
     f.cache10 = (int)&text_buffer;
     draw_text(f.cache10, 0x40, f.y, 0);
-    draw_number((short)teams[player_team].history[DAT_0069c994].position + 1, 0xf4, f.y, 0);
+    draw_number((short)teams[player_team].history[page_choice_1].position + 1, 0xf4, f.y, 0);
 }

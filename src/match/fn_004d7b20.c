@@ -8,20 +8,20 @@ extern char DAT_005beb9e[];
 extern char DAT_005beba2[];
 extern short DAT_00645d02;
 extern char DAT_00692f9c[];
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char DAT_006b3d28;
 extern short player_team;
 extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-extern int FUN_00409dc0();
+extern int advance_game();
 extern int show_area();
 extern int FUN_0044fe20();
 extern int FUN_0044fe90();
-extern int FUN_00450ad0();
+extern int icon_bar_action();
 extern int FUN_0047a3e0();
 extern int FUN_004d7290();
 extern int FUN_004d8530();
@@ -42,7 +42,7 @@ void FUN_004d7b20(void)
 
     _f.local_4 = player_team;
     if (active_control == 0 && DAT_00645d02 != 0xa) {
-        FUN_00409dc0(0);
+        advance_game(0);
     }
     else {
         if (ui_mode == 0xa) {
@@ -53,17 +53,17 @@ void FUN_004d7b20(void)
         }
         switch (_f.local_c) {
         case 2:
-            if (abs(*(short *)(DAT_005beb90 + player_team * 0xb7c + DAT_0069c99c * 0x2a)) == 0) {
-                FUN_004d8530(player_team, DAT_0069c99c);
+            if (abs(*(short *)(DAT_005beb90 + player_team * 0xb7c + page_choice_3 * 0x2a)) == 0) {
+                FUN_004d8530(player_team, page_choice_3);
             }
             FUN_004de6b0(player_team);
             FUN_004d7290();
             return;
         case 1:
-            *(short *)(DAT_005beb90 + player_team * 0xb7c + DAT_0069c99c * 0x2a) = -(*(short *)(DAT_005beb90 + player_team * 0xb7c + DAT_0069c99c * 0x2a));
+            *(short *)(DAT_005beb90 + player_team * 0xb7c + page_choice_3 * 0x2a) = -(*(short *)(DAT_005beb90 + player_team * 0xb7c + page_choice_3 * 0x2a));
             DAT_006b3d28 = 1;
         case 3:
-            _f.local_8 = FUN_004de580(player_team, DAT_0069c994, DAT_0069c99c, 1);
+            _f.local_8 = FUN_004de580(player_team, page_choice_1, page_choice_3, 1);
             if (_f.local_8 == -1) {
                 if (active_control == 1) {
                     FUN_004de6b0(player_team);
@@ -71,11 +71,11 @@ void FUN_004d7b20(void)
                 }
             }
             else {
-                DAT_0069c998 += 0x100;
-                DAT_0069c99c = _f.local_8;
-                FUN_004d85a0(player_team, DAT_0069c99c);
+                page_choice_2 += 0x100;
+                page_choice_3 = _f.local_8;
+                FUN_004d85a0(player_team, page_choice_3);
                 show_area(0x64, 0x32, 0x1c2, 0x12c);
-                _f.local_8 = FUN_004de580(player_team, DAT_0069c994, DAT_0069c99c, 1);
+                _f.local_8 = FUN_004de580(player_team, page_choice_1, page_choice_3, 1);
                 if (_f.local_8 == -1) {
                     FUN_0044fe20(3, 1);
                 }
@@ -83,15 +83,15 @@ void FUN_004d7b20(void)
             }
             return;
         case 4:
-            _f.local_8 = FUN_004de580(player_team, DAT_0069c994, DAT_0069c99c, -1);
+            _f.local_8 = FUN_004de580(player_team, page_choice_1, page_choice_3, -1);
             if (_f.local_8 == -1) {
             }
             else {
-                DAT_0069c998 -= 0x100;
-                DAT_0069c99c = _f.local_8;
-                FUN_004d85a0(player_team, DAT_0069c99c);
+                page_choice_2 -= 0x100;
+                page_choice_3 = _f.local_8;
+                FUN_004d85a0(player_team, page_choice_3);
                 show_area(0x64, 0x32, 0x1c2, 0x12c);
-                _f.local_8 = FUN_004de580(player_team, DAT_0069c994, DAT_0069c99c, -1);
+                _f.local_8 = FUN_004de580(player_team, page_choice_1, page_choice_3, -1);
                 if (_f.local_8 == -1) {
                     FUN_0044fe20(4, 1);
                 }
@@ -99,10 +99,10 @@ void FUN_004d7b20(void)
             }
             return;
         case 5:
-            FUN_0047a3e0(*(int *)(DAT_005beb96 + _f.local_4 * 0xb7c + (DAT_0069c99c + 0) * 0x2a), *(int *)(DAT_005beb9a + _f.local_4 * 0xb7c + (DAT_0069c99c + 0) * 0x2a), *(int *)(DAT_005beb9e + _f.local_4 * 0xb7c + (DAT_0069c99c + 0) * 0x2a), *(int *)(DAT_005beba2 + _f.local_4 * 0xb7c + (DAT_0069c99c + 0) * 0x2a));
+            FUN_0047a3e0(*(int *)(DAT_005beb96 + _f.local_4 * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beb9a + _f.local_4 * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beb9e + _f.local_4 * 0xb7c + (page_choice_3 + 0) * 0x2a), *(int *)(DAT_005beba2 + _f.local_4 * 0xb7c + (page_choice_3 + 0) * 0x2a));
             return;
         default:
-            FUN_00450ad0();
+            icon_bar_action();
             return;
         }
     }

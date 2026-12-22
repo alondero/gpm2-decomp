@@ -16,7 +16,7 @@ extern int FUN_0043b8a0();
 extern int FUN_0044cfd0();
 extern int FUN_0044d030();
 extern int FUN_0044d410();
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_005050f0();
 extern int FUN_00538730();
 extern int FUN_00538940();
@@ -42,7 +42,7 @@ int __stdcall FUN_0044ca00(int param_1, int param_2, int param_3, int param_4)
 
     switch (param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_0057b2c0);
+        centre_window(param_1, DAT_0057b2c0);
         memset((int)DAT_0069c930, 0x64, 0xe);
         *(char *)DAT_0069c930 = 0;
         DAT_0069c8c0 = param_1;

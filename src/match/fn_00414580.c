@@ -6,11 +6,11 @@
 
 extern short player_team;
 
-unsigned int FUN_00414580(int param_1)
+unsigned int helmet_number(int param_1)
 {
     unsigned int local_3c [14];
 
-    local_3c[0xd] = (unsigned int)drivers[param_1].field_68;
+    local_3c[0xd] = (unsigned int)drivers[param_1].helmet;
     if (local_3c[0xd] == 99) {
         local_3c[0] = 6;
         local_3c[1] = 10;

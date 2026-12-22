@@ -10,7 +10,7 @@ extern int fitted_part();
 extern int FUN_00460130();
 extern int book_payment();
 extern int FUN_004c9870();
-extern int FUN_004c9950();
+extern int newest_part();
 extern int FUN_004c9d00();
 extern int FUN_004d1c00();
 extern int memcpy();
@@ -67,8 +67,8 @@ void FUN_004c95b0(void)
                     _f.local_8 = 0;
                 }
             }
-            if (FUN_004c9950(_f.local_24, _f.local_20) < _f.local_8) {
-                _f.local_8 = FUN_004c9950(_f.local_24, _f.local_20);
+            if (newest_part(_f.local_24, _f.local_20) < _f.local_8) {
+                _f.local_8 = newest_part(_f.local_24, _f.local_20);
             }
             fitted_part(_f.local_24, 0, _f.local_20, _f.local_8, 1);
         }

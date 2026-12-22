@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00405530.
 
-extern int DAT_006dfb08;
+extern int glyph_index;
 extern int FUN_00405230();
 extern int FUN_00405280();
 extern int FUN_00405410();
@@ -17,7 +17,7 @@ void draw_line(int param_1, int param_2, int param_3, int param_4, int param_5)
     } _f;
 #pragma pack(pop)
 
-    DAT_006dfb08 = param_5;
+    glyph_index = param_5;
     if (param_4 == param_2) {
         if (param_3 < param_1) {
             _f.local_8 = param_1;

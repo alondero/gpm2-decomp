@@ -4,19 +4,6 @@
 #include "driver.h"
 
 extern unsigned char DAT_006adb24;
-extern unsigned char DAT_006adb2a;
-extern unsigned char DAT_006adb2b;
-extern unsigned char DAT_006adb2c;
-extern unsigned char DAT_006adb2d;
-extern unsigned char DAT_006adb2e;
-extern unsigned char DAT_006adb2f;
-extern unsigned char DAT_006adb30;
-extern unsigned char DAT_006adb31;
-extern unsigned char DAT_006adb32;
-extern unsigned char DAT_006adb33;
-extern unsigned char DAT_006adb34;
-extern unsigned char DAT_006adb35;
-extern unsigned char DAT_006adb36;
 extern unsigned char DAT_006adb38;
 extern unsigned char DAT_006adb3c;
 extern unsigned char DAT_006adb40;
@@ -25,32 +12,31 @@ extern unsigned char DAT_006adb44;
 extern unsigned char DAT_006adb46;
 extern unsigned char DAT_006adb48;
 extern unsigned char DAT_006adb4a;
-extern unsigned char DAT_006adb84;
 
 void FUN_00431ca0(void)
 {
     int local_4;
 
-    DAT_006adb2a = 0x23;
+    drivers[0].age = 0x23;
     *(short *)&DAT_006adb40 = 0x33;
     *(short *)&DAT_006adb42 = 0xd;
     *(short *)&DAT_006adb44 = 0xe5;
     *(short *)&DAT_006adb46 = 0xb;
     *(short *)&DAT_006adb48 = 0xe;
     *(short *)&DAT_006adb4a = 0x21;
-    DAT_006adb84 = 0x0;
-    DAT_006adb2b = 0x3;
-    DAT_006adb2c = 0x3;
-    DAT_006adb2d = 0x3;
-    DAT_006adb2e = 0x4;
-    DAT_006adb2f = 0x3;
-    DAT_006adb30 = 0x3;
-    DAT_006adb31 = 0x3;
-    DAT_006adb32 = 0x2;
-    DAT_006adb33 = 0x3;
-    DAT_006adb34 = 0x4;
-    DAT_006adb35 = 0x2;
-    DAT_006adb36 = 0x4;
+    drivers[0].championships = 0x0;
+    drivers[0].character = 0x3;
+    drivers[0].quickness = 0x3;
+    drivers[0].reliability = 0x3;
+    drivers[0].wet_weather = 0x4;
+    drivers[0].stamina = 0x3;
+    drivers[0].intelligence = 0x3;
+    drivers[0].ambition = 0x3;
+    drivers[0].luck = 0x2;
+    drivers[0].leadership = 0x3;
+    drivers[0].experience = 0x4;
+    drivers[0].overtaking = 0x2;
+    drivers[0].morale = 0x4;
     *(int *)&DAT_006adb24 = 0x5b8d80;
     *(int *)&DAT_006adb38 = 0x61a8;
     *(int *)&DAT_006adb3c = 0x186a0;
@@ -342,7 +328,7 @@ void FUN_00431ca0(void)
     drivers[local_4].salary = 0x2dc6c0;
     drivers[local_4].race_bonus = 0x3d090;
     drivers[local_4].championship_bonus = 0x3d090;
-    drivers[local_4].field_30 = 0x1;
+    drivers[local_4].pays_to_drive = 0x1;
     drivers[local_4].field_2c = 0x2dc6c0;
     local_4++;
     drivers[local_4].age = 0x1e;
@@ -1016,7 +1002,7 @@ void FUN_00431ca0(void)
     drivers[local_4].salary = 0x2dc6c0;
     drivers[local_4].race_bonus = 0x0;
     drivers[local_4].championship_bonus = 0x0;
-    drivers[local_4].field_30 = 0x1;
+    drivers[local_4].pays_to_drive = 0x1;
     drivers[local_4].field_2c = 0x2dc6c0;
     local_4++;
     drivers[local_4].age = 0x1b;

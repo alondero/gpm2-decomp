@@ -8,7 +8,7 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00457ed0(int param_1, int param_2);
 int FUN_0045e230(char param_1);
 
@@ -20,7 +20,7 @@ void FUN_0045d700(void)
         unsigned char *first;
     } local;
 
-    FUN_0040bd30(0x35);
+    draw_page_background(0x35);
     FUN_00457ed0(1, 0);
     FUN_0045e230(0);
     text_colour = 0xb;

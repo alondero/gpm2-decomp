@@ -12,17 +12,17 @@ extern unsigned int DAT_006b7580;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned int DAT_00713cf0;
+extern unsigned int scratch_buffer;
 extern unsigned char DAT_00715f68;
 extern unsigned char DAT_00715f6c;
 extern unsigned char *country_names;
 int draw_text();
 unsigned char * FUN_00408860(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_00414540(unsigned int param_1);
+int load_helmet(unsigned int param_1);
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_004a61e0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
 
 void FUN_0042a680(int param_1)
@@ -71,15 +71,15 @@ void FUN_0042a680(int param_1)
     text_colour = 0xb;
     draw_text((&country_names)[*(unsigned char *)(f.base + 0x69)], f.temp + 5, f.y, 0);
     f.y = f.y + 0x10;
-    FUN_00414540(f.row);
-    draw_picture(0, 0xde, 0x14d, 0x40, 0x40, DAT_00713cf0);
+    load_helmet(f.row);
+    draw_picture(0, 0xde, 0x14d, 0x40, 0x40, scratch_buffer);
     if ((unsigned int)*(unsigned char *)(f.base + 0x30) != 0){
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x276a, &text_buffer, 0xff);
         f.cache5 = (int)&text_buffer;
         f.temp = draw_text(f.cache5, 0x2d, f.y, 0);
         text_colour = 0xb;
-        FUN_004a61e0(&DAT_00715f6c, *(unsigned int *)(f.base + 0x2c), f.temp + 5, f.y, 0);
+        draw_money(&DAT_00715f6c, *(unsigned int *)(f.base + 0x2c), f.temp + 5, f.y, 0);
         f.y = f.y + 0x10;
     }
     if (param_1 != 0) {

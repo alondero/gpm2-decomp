@@ -5,8 +5,8 @@
 
 extern char DAT_00692f74[];
 extern char DAT_00692f9c[];
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char DAT_0069f16c[];
 extern char DAT_006b2250[];
 extern char DAT_006b3d28;
@@ -21,12 +21,12 @@ extern int app_instance;
 extern int panel_control;
 extern char DAT_00715f80[];
 extern int active_control;
-extern int FUN_00409dc0();
+extern int advance_game();
 extern int FUN_0040d630();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_00450650();
 extern int FUN_00450770();
-extern int FUN_00450ad0();
+extern int icon_bar_action();
 extern int FUN_00453950();
 extern int FUN_00461900();
 extern int FUN_00461de0();
@@ -34,7 +34,7 @@ extern int FUN_00461ed0();
 extern int FUN_00461fe0();
 extern int FUN_00462050();
 extern int book_payment();
-extern int FUN_004a6370();
+extern int money_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -72,7 +72,7 @@ void FUN_00462210(void)
     else {
         _f.local_150 = *(int *)(DAT_00692f9c + (active_control << 6));
     }
-    _f.local_134 = _f.local_150 + DAT_0069c994;
+    _f.local_134 = _f.local_150 + page_choice_1;
     _f.local_144 = (int)(&teams[player_team].part_allocation[_f.local_134]);
     _f.local_138 = (int)(&teams[player_team].line_share[1]);
     _f.local_140 = 0;
@@ -80,19 +80,19 @@ void FUN_00462210(void)
     _f.local_130 = active_control;
     switch (active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         return;
     case 1:
         FUN_00453950();
         return;
     case 2:
-        if (DAT_0069c994 == 0) {
-            DAT_0069c994 = 0xb;
-            DAT_0069c998 = 7;
+        if (page_choice_1 == 0) {
+            page_choice_1 = 0xb;
+            page_choice_2 = 7;
         }
         else {
-            DAT_0069c994 = 0;
-            DAT_0069c998 = 9;
+            page_choice_1 = 0;
+            page_choice_2 = 9;
         }
         FUN_00461900();
         return;
@@ -116,7 +116,7 @@ void FUN_00462210(void)
             _f.local_15c = *(int *)(DAT_00692f9c + (active_control << 6));
         }
         if (_f.local_15c >= 0x64) {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         else {
             if (*(unsigned char *)(DAT_0069f16c + (int)((unsigned int)*(unsigned char *)(DAT_00715f80 + _f.local_134) - 1 + player_team * 0xe78) + _f.local_134 * 0x10) == *(unsigned char *)(DAT_00715f80 + _f.local_134) - 1) {
@@ -126,7 +126,7 @@ void FUN_00462210(void)
                 _f.local_160 = (int)title_buffer;
                 LoadStringA(app_instance, 0x1f2c, (int)text_buffer, 0xff);
                 _f.local_164 = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_164, _f.local_160, 0);
+                show_message(main_window, _f.local_164, _f.local_160, 0);
                 return;
             }
             else {
@@ -137,7 +137,7 @@ void FUN_00462210(void)
                     _f.local_168 = (int)title_buffer;
                     LoadStringA(app_instance, 0x23a6, (int)text_buffer, 0xff);
                     _f.local_16c = (int)text_buffer;
-                    FUN_0044d760(main_window, _f.local_16c, _f.local_168, 0);
+                    show_message(main_window, _f.local_16c, _f.local_168, 0);
                     return;
                 }
             }
@@ -169,13 +169,13 @@ void FUN_00462210(void)
                 }
                 LoadStringA(app_instance, 0x1d27, (int)text_buffer, 0xff);
                 _f.local_170 = (int)text_buffer;
-                sprintf((int)_f.local_12c, _f.local_170, FUN_004a6370(_f.local_14c));
+                sprintf((int)_f.local_12c, _f.local_170, money_text(_f.local_14c));
                 _f.local_130 = active_control;
                 FUN_00450770();
                 active_control = 0x270f;
                 LoadStringA(app_instance, 0x1d28, (int)text_buffer, 0xff);
                 _f.local_174 = (int)text_buffer;
-                if (FUN_0044d760(main_window, (int)_f.local_12c, _f.local_174, 4) == 6) {
+                if (show_message(main_window, (int)_f.local_12c, _f.local_174, 4) == 6) {
                     book_payment(player_team, 0xf, _f.local_14c);
                     teams[player_team].part_facility_hired[_f.local_134] = 1;
                     FUN_0040d630(1);

@@ -23,7 +23,7 @@ extern int unused_10;
 extern int unused_11;
 extern unsigned int network_mode;
 extern unsigned char session_type;
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char DAT_0069eb30;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
@@ -35,7 +35,7 @@ int FUN_0046d070(unsigned int param_1, unsigned int param_2, unsigned int param_
 int FUN_0046ee00(int param_1, int param_2);
 int FUN_004b24d0(int param_1, int param_2);
 int FUN_004c1760(int param_1, int param_2);
-unsigned int FUN_0051ef20(int param_1);
+unsigned int car_is_running(int param_1);
 int sprintf();
 int strcpy();
 
@@ -57,7 +57,7 @@ unsigned int FUN_0045fc30(int param_1, int param_2, int param_3, int param_4)
 
     f.ret = 1;
     f.base = (int)(chassis[param_1][param_2].part);
-    if ((session_type != 0) && (FUN_0051ef20(param_3 * 3 + param_4) != 0)) {
+    if ((session_type != 0) && (car_is_running(param_3 * 3 + param_4) != 0)) {
         if (param_4 == 2) {
             LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
             f.cache1 = (int)&title_buffer;
@@ -76,7 +76,7 @@ unsigned int FUN_0045fc30(int param_1, int param_2, int param_3, int param_4)
         return 0;
     }
     f.result = FUN_004b24d0((int)(chassis[param_3][param_4].part), f.base);
-    if (FUN_004c1760(DAT_0069c994, f.result) == 0) {
+    if (FUN_004c1760(page_choice_1, f.result) == 0) {
         LoadStringA(app_instance, 0x1af8, &title_buffer, 0xff);
         f.cache5 = (int)&title_buffer;
         LoadStringA(app_instance, 0x3b95, &text_buffer, 0xff);

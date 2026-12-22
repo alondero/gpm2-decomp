@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-int FUN_0051ef20(int car)
+int car_is_running(int car)
 {
     if (cars[car].state == 0x87) {
         return 0;

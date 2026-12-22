@@ -3,13 +3,13 @@
 #include <windows.h>
 
 extern HWND main_window;
-int FUN_0044d760();
+int show_message();
 
 int FUN_00402cb0(char *format, ...)
 {
     char text[128];
 
     wvsprintfA(text, format, (va_list)(&format + 1));
-    FUN_0044d760(main_window, text, "Grand Prix Manager 2", 0x2030);
+    show_message(main_window, text, "Grand Prix Manager 2", 0x2030);
     return 0;
 }

@@ -21,7 +21,7 @@ extern char DAT_006515c4[];
 extern char DAT_006515d4[];
 extern char DAT_00651610[];
 extern char session_type;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char DAT_0069eccc[];
 extern char DAT_006b2e34[];
 extern char DAT_006b2e40[];
@@ -33,13 +33,13 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int active_control;
-extern int FUN_0040b0a0();
-extern int FUN_0040d760();
+extern int show_main_page();
+extern int load_team_logo();
 extern int find_driver();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_0044d8a0();
-extern int FUN_0044ead0();
-extern int FUN_00450010();
+extern int show_page();
+extern int disable_control();
 extern int FUN_00451620();
 extern int FUN_00480000();
 extern int FUN_004a3cf0();
@@ -86,8 +86,8 @@ void FUN_004a68a0(void)
     case 0xd:
     case 0x10:
         _f.local_8 = (active_control - 1) / 3;
-        if (*(short *)(DAT_006515bc + DAT_0069c994 * 0x62 + _f.local_8 * 2) > *(short *)(DAT_006515b0 + DAT_0069c994 * 0x62 + _f.local_8 * 2)) {
-            (*(short *)(DAT_006515b0 + DAT_0069c994 * 0x62 + _f.local_8 * 2))++;
+        if (*(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.local_8 * 2) > *(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.local_8 * 2)) {
+            (*(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.local_8 * 2))++;
             FUN_004a5ce0(_f.local_8, 1);
         }
         return;
@@ -98,8 +98,8 @@ void FUN_004a68a0(void)
     case 0xe:
     case 0x11:
         _f.local_8 = (active_control - 2) / 3;
-        if (*(short *)(DAT_006515b0 + DAT_0069c994 * 0x62 + _f.local_8 * 2) > 0) {
-            (*(short *)(DAT_006515b0 + DAT_0069c994 * 0x62 + _f.local_8 * 2))--;
+        if (*(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.local_8 * 2) > 0) {
+            (*(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.local_8 * 2))--;
             FUN_004a5ce0(_f.local_8, 1);
         }
         return;
@@ -110,86 +110,86 @@ void FUN_004a68a0(void)
     case 0xf:
     case 0x12:
         _f.local_8 = (active_control - 3) / 3;
-        _f.local_4 = *(short *)(DAT_006515bc + DAT_0069c994 * 0x62 + _f.local_8 * 2) * (mouse_x - 0x78) / 0x64;
-        _f.local_4 = (*(short *)(DAT_006515bc + DAT_0069c994 * 0x62 + _f.local_8 * 2) < _f.local_4 + 1 ? *(short *)(DAT_006515bc + DAT_0069c994 * 0x62 + _f.local_8 * 2) : _f.local_4 + 1) > 0 ? (*(short *)(DAT_006515bc + DAT_0069c994 * 0x62 + _f.local_8 * 2) < _f.local_4 + 1 ? *(short *)(DAT_006515bc + DAT_0069c994 * 0x62 + _f.local_8 * 2) : _f.local_4 + 1) : 0;
-        *(short *)(DAT_006515b0 + DAT_0069c994 * 0x62 + _f.local_8 * 2) = _f.local_4;
+        _f.local_4 = *(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.local_8 * 2) * (mouse_x - 0x78) / 0x64;
+        _f.local_4 = (*(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.local_8 * 2) < _f.local_4 + 1 ? *(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.local_8 * 2) : _f.local_4 + 1) > 0 ? (*(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.local_8 * 2) < _f.local_4 + 1 ? *(short *)(DAT_006515bc + page_choice_1 * 0x62 + _f.local_8 * 2) : _f.local_4 + 1) : 0;
+        *(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.local_8 * 2) = _f.local_4;
         FUN_004a5ce0(_f.local_8, 1);
         return;
     case 0x13:
-        (*(char *)(DAT_00651610 + DAT_0069c994 * 0x62))++;
-        if (*(unsigned char *)(DAT_00651610 + DAT_0069c994 * 0x62) >= 5) {
-            *(char *)(DAT_00651610 + DAT_0069c994 * 0x62) = 4;
+        (*(char *)(DAT_00651610 + page_choice_1 * 0x62))++;
+        if (*(unsigned char *)(DAT_00651610 + page_choice_1 * 0x62) >= 5) {
+            *(char *)(DAT_00651610 + page_choice_1 * 0x62) = 4;
         }
         FUN_004a5ce0(6, 1);
         return;
     case 0x14:
-        _f.local_20 = *(char *)(DAT_00651610 + DAT_0069c994 * 0x62);
-        (*(char *)(DAT_00651610 + DAT_0069c994 * 0x62))--;
+        _f.local_20 = *(char *)(DAT_00651610 + page_choice_1 * 0x62);
+        (*(char *)(DAT_00651610 + page_choice_1 * 0x62))--;
         if (_f.local_20 == 0) {
-            *(char *)(DAT_00651610 + DAT_0069c994 * 0x62) = 0;
+            *(char *)(DAT_00651610 + page_choice_1 * 0x62) = 0;
         }
         FUN_004a5ce0(6, 1);
         return;
     case 0x15:
         _f.local_4 = ((mouse_x - 0x78) * 5) / 0x64;
-        *(char *)(DAT_00651610 + DAT_0069c994 * 0x62) = (_f.local_4 < 4 ? _f.local_4 : 4) > 0 ? (_f.local_4 < 4 ? _f.local_4 : 4) : 0;
+        *(char *)(DAT_00651610 + page_choice_1 * 0x62) = (_f.local_4 < 4 ? _f.local_4 : 4) > 0 ? (_f.local_4 < 4 ? _f.local_4 : 4) : 0;
         FUN_004a5ce0(6, 1);
         return;
     case 0x17:
-        FUN_0040d760();
+        load_team_logo();
         FUN_004a3cf0();
         FUN_004a3d20();
         session_type = 0;
-        FUN_0040b0a0();
+        show_main_page();
         return;
     case 0x16:
-        if (*(short *)(DAT_006515b8 + DAT_0069c994 * 0x62) < 2 && *(short *)(DAT_006515c4 + DAT_0069c994 * 0x62) >= 2) {
+        if (*(short *)(DAT_006515b8 + page_choice_1 * 0x62) < 2 && *(short *)(DAT_006515c4 + page_choice_1 * 0x62) >= 2) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
             _f.local_24 = (int)title_buffer;
             LoadStringA(app_instance, 0x2401, (int)text_buffer, 0xff);
             _f.local_28 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_28, _f.local_24, 0);
+            show_message(main_window, _f.local_28, _f.local_24, 0);
             return;
         }
-        if (*(short *)(DAT_006515b6 + DAT_0069c994 * 0x62) < 2 && *(short *)(DAT_006515c2 + DAT_0069c994 * 0x62) >= 2) {
+        if (*(short *)(DAT_006515b6 + page_choice_1 * 0x62) < 2 && *(short *)(DAT_006515c2 + page_choice_1 * 0x62) >= 2) {
             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
             _f.local_2c = (int)title_buffer;
             LoadStringA(app_instance, 0x2402, (int)text_buffer, 0xff);
             _f.local_30 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_30, _f.local_2c, 0);
+            show_message(main_window, _f.local_30, _f.local_2c, 0);
             return;
         }
-        if (((short (*)[49])DAT_006515be)[DAT_0069c994][0] + *(short *)(DAT_006515c0 + DAT_0069c994 * 0x62) + *(short *)(DAT_006515bc + DAT_0069c994 * 0x62) <= 0xb) {
+        if (((short (*)[49])DAT_006515be)[page_choice_1][0] + *(short *)(DAT_006515c0 + page_choice_1 * 0x62) + *(short *)(DAT_006515bc + page_choice_1 * 0x62) <= 0xb) {
         }
         else {
-            if (((short (*)[49])DAT_006515b2)[DAT_0069c994][0] + *(short *)(DAT_006515b4 + DAT_0069c994 * 0x62) + *(short *)(DAT_006515b0 + DAT_0069c994 * 0x62) < 0xb) {
+            if (((short (*)[49])DAT_006515b2)[page_choice_1][0] + *(short *)(DAT_006515b4 + page_choice_1 * 0x62) + *(short *)(DAT_006515b0 + page_choice_1 * 0x62) < 0xb) {
                 LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
                 _f.local_34 = (int)title_buffer;
                 LoadStringA(app_instance, 0x2403, (int)text_buffer, 0xff);
                 _f.local_38 = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_38, _f.local_34, 0);
+                show_message(main_window, _f.local_38, _f.local_34, 0);
                 return;
             }
         }
         DAT_006b3d28 = 1;
-        if ((unsigned int)teams[(&DAT_0069c994)[0]].cash < FUN_004a7600(DAT_0069c994)) {
+        if ((unsigned int)teams[(&page_choice_1)[0]].cash < FUN_004a7600(page_choice_1)) {
             LoadStringA(app_instance, 0x1c5a, (int)title_buffer, 0xff);
             _f.local_3c = (int)title_buffer;
             LoadStringA(app_instance, 0x1c59, (int)text_buffer, 0xff);
             _f.local_40 = (int)text_buffer;
             FUN_0044d8a0(main_window, _f.local_40, _f.local_3c, 0x30);
-            *(short *)(DAT_006515d4 + DAT_0069c994 * 0x62) = *(short *)(DAT_006515d4 + DAT_0069c994 * 0x62) | 1;
+            *(short *)(DAT_006515d4 + page_choice_1 * 0x62) = *(short *)(DAT_006515d4 + page_choice_1 * 0x62) | 1;
         }
         FUN_004a7350();
-        teams[DAT_0069c994].transport_cost = FUN_004a7600(DAT_0069c994);
+        teams[page_choice_1].transport_cost = FUN_004a7600(page_choice_1);
         for (_f.local_8 = 0; _f.local_8 < 0x1a; _f.local_8++) {
-            if (*(short *)(DAT_006b2e34 + _f.local_8 * 0x1a) == DAT_0069c994) {
-                _f.local_c = ((unsigned short *)(DAT_0069eccc + DAT_0069c994 * 0xe78))[_f.local_8];
-                if (*(unsigned char *)(DAT_00651610 + ((&DAT_0069c994)[0] + 0) * 0x62) >= *(short *)(DAT_006b2e40 + _f.local_8 * 0x1a)) {
+            if (*(short *)(DAT_006b2e34 + _f.local_8 * 0x1a) == page_choice_1) {
+                _f.local_c = ((unsigned short *)(DAT_0069eccc + page_choice_1 * 0xe78))[_f.local_8];
+                if (*(unsigned char *)(DAT_00651610 + ((&page_choice_1)[0] + 0) * 0x62) >= *(short *)(DAT_006b2e40 + _f.local_8 * 0x1a)) {
                     _f.local_c = _f.local_c * 0x69;
                 }
                 else {
-                    if (*(unsigned char *)(DAT_00651610 + ((&DAT_0069c994)[0] + 0) * 0x62) < *(short *)(DAT_006b2e40 + _f.local_8 * 0x1a)) {
+                    if (*(unsigned char *)(DAT_00651610 + ((&page_choice_1)[0] + 0) * 0x62) < *(short *)(DAT_006b2e40 + _f.local_8 * 0x1a)) {
                         _f.local_c = _f.local_c * 0x5a;
                     }
                     else {
@@ -197,21 +197,21 @@ void FUN_004a68a0(void)
                     }
                 }
                 _f.local_c = (unsigned int)_f.local_c / 0x64;
-                ((short *)(DAT_0069eccc + DAT_0069c994 * 0xe78))[_f.local_8] = _f.local_c;
+                ((short *)(DAT_0069eccc + page_choice_1 * 0xe78))[_f.local_8] = _f.local_c;
             }
         }
         for (_f.local_8 = 0; _f.local_8 < 6; _f.local_8++) {
-            *(short *)(DAT_006514e0 + DAT_0069c994 * 0xe + _f.local_8 * 2) = *(short *)(DAT_006515b0 + DAT_0069c994 * 0x62 + _f.local_8 * 2);
+            *(short *)(DAT_006514e0 + page_choice_1 * 0xe + _f.local_8 * 2) = *(short *)(DAT_006515b0 + page_choice_1 * 0x62 + _f.local_8 * 2);
         }
-        *(short *)(DAT_006514ec + DAT_0069c994 * 0xe) = *(unsigned char *)(DAT_00651610 + DAT_0069c994 * 0x62);
+        *(short *)(DAT_006514ec + page_choice_1 * 0xe) = *(unsigned char *)(DAT_00651610 + page_choice_1 * 0x62);
         if (network_mode != 0 && network_player != 0) {
-            _f.local_1c = DAT_0069c994;
-            memcpy((int)_f.local_1a, (int)(DAT_006514e0 + DAT_0069c994 * 0xe), 0xe);
+            _f.local_1c = page_choice_1;
+            memcpy((int)_f.local_1a, (int)(DAT_006514e0 + page_choice_1 * 0xe), 0xe);
             send_packet(0x8b, 0, 0xfc, 0, (int)&_f.local_1c, 0x10);
             FUN_00507f90(0x5dc);
         }
-        if (*(short *)(DAT_006515b6 + DAT_0069c994 * 0x62) == 3 && rand() * 7 / 0x7fff == 0) {
-            _f.local_8 = find_driver(DAT_0069c994, 2);
+        if (*(short *)(DAT_006515b6 + page_choice_1 * 0x62) == 3 && rand() * 7 / 0x7fff == 0) {
+            _f.local_8 = find_driver(page_choice_1, 2);
             if (_f.local_8 != 0) {
                 if ((char)drivers[_f.local_8].experience < 1) {
                     (drivers[_f.local_8].experience)++;
@@ -224,23 +224,23 @@ void FUN_004a68a0(void)
         }
         if (network_mode != 0) {
             FUN_004a8310();
-            FUN_00450010(active_control);
+            disable_control(active_control);
             FUN_00451620(active_control, 1);
             FUN_00530970();
             return;
         }
         do {
-            DAT_0069c994++;
-            if (DAT_0069c994 == 0xd) {
+            page_choice_1++;
+            if (page_choice_1 == 0xd) {
                 FUN_004a8310();
                 FUN_00480000(4);
                 return;
             }
-        } while (teams[DAT_0069c994].control != 1);
+        } while (teams[page_choice_1].control != 1);
         _f.local_8 = player_team;
-        player_team = DAT_0069c994;
-        FUN_0040d760();
-        FUN_0044ead0(0);
+        player_team = page_choice_1;
+        load_team_logo();
+        show_page(0);
         player_team = _f.local_8;
         return;
     }

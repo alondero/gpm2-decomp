@@ -19,23 +19,23 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern int FUN_00406770();
-extern int FUN_00406830();
-extern int FUN_00406e20();
-extern int FUN_0044d760();
+extern int show_panel();
+extern int draw_panel_control();
+extern int close_panel();
+extern int show_message();
 extern int FUN_00472f60();
 extern int FUN_00482840();
-extern int FUN_004875a0();
+extern int resume_race_clock();
 extern int FUN_004875c0();
-extern int FUN_00487760();
-extern int FUN_004b4010();
-extern int FUN_004f50e0();
+extern int stop_race_clock();
+extern int play_commentary();
+extern int activate_window();
 extern int FUN_00511840();
 extern int FUN_00511b00();
 extern int FUN_00523390();
 extern int FUN_005270a0();
 extern int FUN_0052c5d0();
-extern int FUN_00532960();
+extern int send_race_action();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 
@@ -51,10 +51,10 @@ void FUN_0051e7c0(void)
 #pragma pack(pop)
 
     _f.local_4 = panel_control;
-    FUN_004f50e0(0);
+    activate_window(0);
     switch (_f.local_4) {
     case 0:
-        FUN_00406e20(0);
+        close_panel(0);
         FUN_005270a0();
         FUN_00523390();
         if (cars[focus_car].field_016 != DAT_0054e130) {
@@ -64,7 +64,7 @@ void FUN_0051e7c0(void)
                 FUN_00511840(1, 2);
                 FUN_00511840(2, 2);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    FUN_004b4010(0x3d, 0, 6, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
+                    play_commentary(0x3d, 0, 6, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
                 break;
             case 8:
@@ -72,7 +72,7 @@ void FUN_0051e7c0(void)
                 FUN_00511840(1, 0x17);
                 FUN_00511840(2, 0x17);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    FUN_004b4010(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
+                    play_commentary(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
                 break;
             case 7:
@@ -83,7 +83,7 @@ void FUN_0051e7c0(void)
                 FUN_00511840(1, _f.local_8);
                 FUN_00511840(2, _f.local_8);
                 if (rand() * 0x64 / 0x7fff == 0) {
-                    FUN_004b4010(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
+                    play_commentary(0x3d, 0, 9, (char)drivers[cars[focus_car].driver].id, 0, 0, 0);
                 }
                 break;
             default:
@@ -91,11 +91,11 @@ void FUN_0051e7c0(void)
             }
         }
         if (network_mode != 0 && network_player != 0) {
-            FUN_00532960(0, focus_car, 4, cars[focus_car].field_016, 0);
+            send_race_action(0, focus_car, 4, cars[focus_car].field_016, 0);
         }
         if (DAT_00645d02 != 5) {
             if (DAT_0067db2b == 1) {
-                FUN_004875a0();
+                resume_race_clock();
             }
             switch (cars[focus_car].field_016) {
             case 5:
@@ -115,25 +115,25 @@ void FUN_0051e7c0(void)
     case 1:
         FUN_00472f60(panel_control, 1);
         cars[focus_car].field_074 = cars[focus_car].field_074 ^ 0x200;
-        FUN_00406830(panel_control, 0);
+        draw_panel_control(panel_control, 0);
         return;
     case 0xb:
-        FUN_00487760();
+        stop_race_clock();
         LoadStringA(app_instance, 0x1bfb, (int)title_buffer, 0xff);
         _f.local_c = (int)title_buffer;
         LoadStringA(app_instance, 0x2304, (int)text_buffer, 0xff);
         _f.local_10 = (int)text_buffer;
-        if (FUN_0044d760(main_window, _f.local_10, _f.local_c, 0x34) == 6) {
+        if (show_message(main_window, _f.local_10, _f.local_c, 0x34) == 6) {
             cars[focus_car].field_078 = 2;
             FUN_00511b00(7);
             if (network_mode != 0 && network_player != 0) {
-                FUN_00532960(0, focus_car, 5, cars[focus_car].field_078, 0);
+                send_race_action(0, focus_car, 5, cars[focus_car].field_078, 0);
             }
         }
         return;
     default:
         cars[focus_car].field_016 = panel_control - 2;
-        FUN_00406770(0);
+        show_panel(0);
         return;
     }
 }

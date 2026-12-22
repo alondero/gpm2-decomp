@@ -26,9 +26,9 @@ extern unsigned int panel_control;
 extern unsigned char DAT_00716fc0;
 extern unsigned char DAT_00716fd0;
 extern unsigned char DAT_00717440;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
 int FUN_004066b0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00406770(unsigned char param_1);
+int show_panel(unsigned char param_1);
 int FUN_00407420(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int text_width(int param_1, unsigned int param_2);
 int FUN_0044a4c0(void);
@@ -91,7 +91,7 @@ void FUN_0044a170(int param_1, unsigned char param_2, unsigned int param_3)
     dd = *(int *)(&DAT_00716fd0 + (unsigned int)param_2 * 4);
     DAT_0069c948 = 0;
     DAT_0069c8bc = param_3;
-    FUN_00405b30(&DAT_00717440, 0, 0, 1, (void *)FUN_0044a4c0, (void *)FUN_0044a6e0);
+    open_panel(&DAT_00717440, 0, 0, 1, (void *)FUN_0044a4c0, (void *)FUN_0044a6e0);
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 4;
     panel_x = 0;
@@ -109,6 +109,6 @@ void FUN_0044a170(int param_1, unsigned char param_2, unsigned int param_3)
     FUN_004066b0(0x17, 0, 0, 1, 1, 0x400d);
     FUN_004066b0(0x17, 0, 0, 1, 1, 0x4020);
     FUN_004066b0(0x18, 0, 0, 1, 1, 0x401b);
-    FUN_00406770(0);
+    show_panel(0);
     panel_control = (unsigned int)(unsigned char)(&DAT_00716fc0)[param_2];
 }

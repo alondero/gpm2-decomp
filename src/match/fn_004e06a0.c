@@ -4,15 +4,15 @@
 extern char DAT_004e0b10[];
 extern char DAT_004e0f80[];
 extern char DAT_005c80fa;
-extern unsigned short DAT_006b4754;
+extern unsigned short game_options;
 extern int panel_y;
 extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
 extern char DAT_00716122[];
-extern int FUN_00405b30();
-extern int FUN_00405c90();
-extern int FUN_00406770();
+extern int open_panel();
+extern int add_panel_buttons();
+extern int show_panel();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
 
@@ -45,7 +45,7 @@ void FUN_004e06a0(int param_1)
     switch (param_1) {
         break;
     default:
-        if ((DAT_006b4754 & 8) == 0) {
+        if ((game_options & 8) == 0) {
             return;
         }
         if ((*(int *)(DAT_00716122 + player_team * 4) & 1 << param_1 - 0x14) != 0) {
@@ -138,9 +138,9 @@ void FUN_004e06a0(int param_1)
     }
     LoadStringA(app_instance, 0x3b01, (int)text_buffer, 0xff);
     _f.local_94 = (int)text_buffer;
-    FUN_00405b30(_f.local_94, _f.local_4, _f.local_6c, 0, (int)DAT_004e0b10, (int)DAT_004e0f80);
+    open_panel(_f.local_94, _f.local_4, _f.local_6c, 0, (int)DAT_004e0b10, (int)DAT_004e0f80);
     panel_y = 0x3c;
     DAT_005c80fa = (char)param_1;
-    FUN_00405c90(1);
-    FUN_00406770(0);
+    add_panel_buttons(1);
+    show_panel(0);
 }

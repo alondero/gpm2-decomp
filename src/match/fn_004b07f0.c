@@ -12,9 +12,9 @@ extern char DAT_00638a32[];
 extern char DAT_00638a33[];
 extern char DAT_00638a40[];
 extern char DAT_00638b80[];
-extern char DAT_00638ba7[];
+extern char pole_driver[];
 extern char DAT_00638bb0[];
-extern char DAT_00638cf0[];
+extern char race_team[];
 extern char focus_car[];
 extern char DAT_00645d02[];
 extern char DAT_00645dac[];
@@ -33,7 +33,7 @@ extern char DAT_00647430[];
 extern char DAT_00647457[];
 extern char DAT_0064745a[];
 extern char DAT_0064745c[];
-extern char DAT_00647460[];
+extern char car_incident[];
 extern char DAT_006510d0[];
 extern char DAT_006510d1[];
 extern char DAT_006510d2[];
@@ -69,11 +69,11 @@ extern char DAT_0066d262[];
 extern char DAT_0066d264[];
 extern char DAT_0066d266[];
 extern char DAT_0066d268[];
-extern char DAT_0066d26a[];
+extern char car_count[];
 extern char DAT_0066d26c[];
 extern char DAT_0066d3b0[];
 extern char DAT_0066d3b2[];
-extern char DAT_0066d3b6[];
+extern char target_weather[];
 extern char DAT_0066d3bc[];
 extern char DAT_0066d3c0[];
 extern char DAT_0066d3cc[];
@@ -84,7 +84,7 @@ extern char DAT_0066dc10[];
 extern char DAT_0066dc40[];
 extern char DAT_0066de70[];
 extern char DAT_0066e507[];
-extern char DAT_0066e508[];
+extern char race_flags[];
 extern char DAT_0066e510[];
 extern int DAT_0066e53c;
 extern char DAT_006789d0[];
@@ -107,7 +107,7 @@ extern char DAT_006b1ca0[];
 extern char DAT_006b3380[];
 extern char DAT_00718768[];
 extern char DAT_0071876c[];
-extern char DAT_00718778[];
+extern char track_number[];
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 extern int _msize();
 
@@ -152,7 +152,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_0064745c, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d3b6, 1) == -1) {
+    if (_lwrite(param_1, (int)target_weather, 1) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_00661137, 1) == -1) {
@@ -167,10 +167,10 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_0067db2c, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638cf0, 2) == -1) {
+    if (_lwrite(param_1, (int)race_team, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00718778, 2) == -1) {
+    if (_lwrite(param_1, (int)track_number, 2) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_00662c78, 2) == -1) {
@@ -194,7 +194,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_0066dc10, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00647460, 0x27) == -1) {
+    if (_lwrite(param_1, (int)car_incident, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_00645de0, 0x27) == -1) {
@@ -206,7 +206,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_0067dbd0, 4) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066e508, 2) == -1) {
+    if (_lwrite(param_1, (int)race_flags, 2) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_0066d200, 0x4e) == -1) {
@@ -353,7 +353,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_0066d3bc, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d3b6, 1) == -1) {
+    if (_lwrite(param_1, (int)target_weather, 1) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_006510d0, 1) == -1) {
@@ -395,7 +395,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_00661100, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066d26a, 2) == -1) {
+    if (_lwrite(param_1, (int)car_count, 2) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_00651b10, 0xe) == -1) {
@@ -464,7 +464,7 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)DAT_00645fc8, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_0066e508, 2) == -1) {
+    if (_lwrite(param_1, (int)race_flags, 2) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_00662c78, 2) == -1) {
@@ -473,13 +473,13 @@ int FUN_004b07f0(int param_1)
     if (_lwrite(param_1, (int)focus_car, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638cf0, 2) == -1) {
+    if (_lwrite(param_1, (int)race_team, 2) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_0067db2c, 2) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00638ba7, 1) == -1) {
+    if (_lwrite(param_1, (int)pole_driver, 1) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_0061b26e, 2) == -1) {

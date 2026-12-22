@@ -17,7 +17,7 @@ extern int draw_number();
 extern int FUN_00403830();
 extern int draw_text();
 extern int draw_line();
-extern int FUN_00427b70();
+extern int fill_area();
 extern int FUN_0043d6a0();
 extern int FUN_0047c3e0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -132,8 +132,8 @@ void FUN_0047bbc0(void)
     LoadStringA(app_instance, 0x18bc, (int)text_buffer, 0xff);
     local_5c = (int)text_buffer;
     draw_text(local_5c, 0xd2, local_20_b + 0x28, 0);
-    FUN_00427b70(0x6e, local_20_b + 0x13, 0x5a, 0xf, 0xca);
-    FUN_00427b70(0x6e, local_20_b + 0x28, 0x5a, 0xf, 0xe0);
+    fill_area(0x6e, local_20_b + 0x13, 0x5a, 0xf, 0xca);
+    fill_area(0x6e, local_20_b + 0x28, 0x5a, 0xf, 0xe0);
     text_colour = 0xdc;
     FUN_0043d6a0(DAT_00716250, (int)local_48_c);
     if (local_4c_a == 1) {

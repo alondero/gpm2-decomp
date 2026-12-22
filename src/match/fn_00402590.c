@@ -11,7 +11,7 @@
 extern short player_team;
 extern char ui_mode;
 extern int main_window;
-extern unsigned char DAT_007153fc;
+extern unsigned char team_bar_shown;
 int FUN_00409cf0();
 int FUN_0040a840();
 int FUN_0044ac00();
@@ -22,7 +22,7 @@ int FUN_00402590(unsigned short param_1, int param_2)
     unsigned short aa[3];
     unsigned short ff[3];
 
-    if (DAT_007153fc != 0) {
+    if (team_bar_shown != 0) {
         aa[0] = 0x66;
         aa[1] = 0x6f;
         aa[2] = 0x68;

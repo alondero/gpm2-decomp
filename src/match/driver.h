@@ -40,7 +40,7 @@ struct driver {
     unsigned short fastest_laps;        /* +0x28 */
     unsigned short points_finishes;     /* +0x2a */
     int field_2c;                       /* +0x2c money; salary demands start from it */
-    unsigned char field_30;             /* +0x30 */
+    unsigned char pays_to_drive;        /* +0x30 1 brings "Income" and takes no salary */
     unsigned char last_season_races;    /* +0x31 */
     unsigned char season_races;         /* +0x32 */
     unsigned char season_poles;         /* +0x33 */
@@ -52,9 +52,9 @@ struct driver {
     char unknown_39;                    /* +0x39 */
     unsigned short season_points;       /* +0x3a */
     unsigned char result[17];           /* +0x3c by race; 0xff is none */
-    unsigned char field_4d[17];         /* +0x4d by race */
-    unsigned char field_5e;             /* +0x5e */
-    unsigned char field_5f;             /* +0x5f */
+    unsigned char race_points[17];      /* +0x4d by race; championship points */
+    unsigned char latest_points;        /* +0x5e points from the latest race */
+    unsigned char latest_position;      /* +0x5f in the latest race; 0 won, 0xff is none */
     unsigned char last_position;        /* +0x60 championship position in the previous season */
     char unknown_61;                    /* +0x61 */
     unsigned short last_season_points;  /* +0x62 */
@@ -62,10 +62,10 @@ struct driver {
     unsigned char field_65;             /* +0x65 */
     char unknown_66;                    /* +0x66 */
     unsigned char field_67;             /* +0x67 */
-    unsigned char field_68;             /* +0x68 */
+    unsigned char helmet;               /* +0x68 picture in helm1.edy (FUN_00414580) */
     unsigned char country;              /* +0x69 */
-    unsigned char field_6a;             /* +0x6a */
-    unsigned char field_6b;             /* +0x6b not zero keeps the driver out of the car */
+    unsigned char absence_cause;        /* +0x6a 0 "Illness", otherwise "Injured"; 100 "Perm." (FUN_0041ac80) */
+    unsigned char absence_races;        /* +0x6b races the driver still misses */
     char unknown_6c[2];                 /* +0x6c */
     unsigned char retired;              /* +0x6e */
     char unknown_6f[63];                /* +0x6f */

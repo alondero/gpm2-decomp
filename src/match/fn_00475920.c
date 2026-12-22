@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00475920.
 
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char DAT_00717e20;
 extern unsigned char DAT_00717e24;
 extern unsigned char DAT_00717e28;
@@ -9,12 +9,12 @@ extern unsigned char DAT_00717e2c;
 extern unsigned char DAT_00717e30;
 extern unsigned char DAT_00717e34;
 extern unsigned char DAT_00717e38;
-int FUN_0040bd00(void);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int ignore_key(void);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_004508b0(void);
+int show_page(unsigned int param_1);
+int add_icon_bar(void);
 int FUN_00475b50(void);
 int FUN_00476650(void);
 int FUN_004e06a0(int param_1);
@@ -46,22 +46,22 @@ void FUN_00475920(void)
     f.local_4c[0xf] = 0x69;
     f.local_4c[0x10] = 0x39;
     f.local_4c[0x11] = 0x6f;
-    FUN_0044e0e0((void *)FUN_00475b50, (void *)FUN_00476650, (void *)FUN_0040bd00);
-    FUN_0044e240(0, &DAT_00717e20, 0x1ae, 0x199, 2, 0x4025, 1, 0x11, 0);
-    FUN_0044e240(0, &DAT_00717e24, 500, 0x199, 2, 0x4027, 1, 0x13, 0);
-    FUN_0044e240(0, &DAT_00717e28, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    FUN_0044e240(0, &DAT_00717e2c, 0x118, 0x53, 0, 0x3d, 0, 0, 8);
-    FUN_0044e240(0, &DAT_00717e30, 0x104, 0x53, 0, 0x2d, 0, 0, 0x10);
+    open_page((void *)FUN_00475b50, (void *)FUN_00476650, (void *)ignore_key);
+    add_control(0, &DAT_00717e20, 0x1ae, 0x199, 2, 0x4025, 1, 0x11, 0);
+    add_control(0, &DAT_00717e24, 500, 0x199, 2, 0x4027, 1, 0x13, 0);
+    add_control(0, &DAT_00717e28, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(0, &DAT_00717e2c, 0x118, 0x53, 0, 0x3d, 0, 0, 8);
+    add_control(0, &DAT_00717e30, 0x104, 0x53, 0, 0x2d, 0, 0, 0x10);
     for (f.row = 0; f.row < 9; f.row = f.row + 1) {
         f.xbase = 0x82;
         f.ypos = f.row * 0x14 + 0x82;
-        FUN_0044e240(0, &DAT_00717e34, f.xbase + 0xd2, f.ypos - 2, 0, f.local_4c[f.row * 2], 0, 0, 8);
-        FUN_0044e240(0, &DAT_00717e38, f.xbase + 0xbe, f.ypos - 2, 0, f.local_4c[f.row * 2 + 1], 0, 0, 0x10);
+        add_control(0, &DAT_00717e34, f.xbase + 0xd2, f.ypos - 2, 0, f.local_4c[f.row * 2], 0, 0, 8);
+        add_control(0, &DAT_00717e38, f.xbase + 0xbe, f.ypos - 2, 0, f.local_4c[f.row * 2 + 1], 0, 0, 0x10);
         FUN_0044e980(0, f.xbase + 0x46, f.ypos, 0x78, 0x10);
     }
-    FUN_004508b0();
-    FUN_0044ead0(0);
-    if (DAT_0069c994 == 0) {
+    add_icon_bar();
+    show_page(0);
+    if (page_choice_1 == 0) {
         FUN_004e06a0(0x21);
     }
 }

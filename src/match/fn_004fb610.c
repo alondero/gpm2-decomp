@@ -3,18 +3,18 @@
 
 extern int main_window;
 extern int DAT_0071b614;
-int FUN_00407550();
-int FUN_0044e0e0();
-int FUN_0044e240();
-int FUN_0044ead0();
-int FUN_004f7d80();
+int no_key_action();
+int open_page();
+int add_control();
+int show_page();
+int store_window();
 int FUN_004fb680();
 int FUN_004fbbf0();
 
 void FUN_004fb610()
 {
-    FUN_0044e0e0(FUN_004fb680, FUN_004fbbf0, FUN_00407550);
-    FUN_0044e240(0, &DAT_0071b614, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
-    FUN_0044ead0(0);
-    FUN_004f7d80(0, main_window);
+    open_page(FUN_004fb680, FUN_004fbbf0, no_key_action);
+    add_control(0, &DAT_0071b614, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    show_page(0);
+    store_window(0, main_window);
 }

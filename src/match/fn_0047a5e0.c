@@ -9,7 +9,7 @@
 
 extern unsigned char DAT_0067dc07;
 extern unsigned int DAT_0067dc08;
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern short player_team;
@@ -20,7 +20,7 @@ int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 char * trim_name(char *param_1, char *param_2);
 int FUN_004799b0(void);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
-char * FUN_004a63f0(int param_1, int param_2);
+char * prefixed_money_text(int param_1, int param_2);
 int sprintf();
 
 void FUN_0047a5e0(void)
@@ -37,10 +37,10 @@ void FUN_0047a5e0(void)
     } f;
 
     f.x = 0xea;
-    f.saved_mode = DAT_0069c994;
-    DAT_0069c994 = (unsigned int)DAT_0067dc07;
+    f.saved_mode = page_choice_1;
+    page_choice_1 = (unsigned int)DAT_0067dc07;
     FUN_004799b0();
-    DAT_0069c994 = f.saved_mode;
+    page_choice_1 = f.saved_mode;
     restore_area(0xd6, 0x136, 0xfa, 0x6b);
     trim_name((&PTR_s_Alonso_Oil_0071e380)[DAT_0067dc07], f.team);
     LoadStringA(app_instance, 0x1888, &text_buffer, 0xff);
@@ -50,7 +50,7 @@ void FUN_0047a5e0(void)
     LoadStringA(app_instance, 0x1889, &text_buffer, 0xff);
     f.format2 = (int)&text_buffer;
     sprintf(f.text, f.format2,
-        FUN_004a63f0((int)&DAT_00718670, DAT_0067dc08),
+        prefixed_money_text((int)&DAT_00718670, DAT_0067dc08),
         &team_names + (unsigned int)teams[player_team].name * 0x14);
     draw_text(f.text, f.x, 0x14a, 0);
     LoadStringA(app_instance, 0x188a, &text_buffer, 0xff);

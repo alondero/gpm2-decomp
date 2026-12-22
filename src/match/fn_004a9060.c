@@ -16,7 +16,7 @@ extern short DAT_006b1cb2;
 extern short DAT_006b1fac;
 unsigned int * FUN_004aad90(unsigned int *param_1);
 unsigned int FUN_004c32f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
-int FUN_0051ef20(int car);
+int car_is_running(int car);
 
 void FUN_004a9060(void)
 {
@@ -56,7 +56,7 @@ void FUN_004a9060(void)
         if (_f.local_8 >= 39) {
             for (_f.local_8 = 0; _f.local_8 < 0x27; _f.local_8 = _f.local_8 + 1) {
                 if (((*(int *)(&DAT_0067db30 + _f.local_8 * 4) == 0) &&
-                    FUN_0051ef20(_f.local_8) != 0) &&
+                    car_is_running(_f.local_8) != 0) &&
                     (cars[_f.local_8].status < 8)) {
                     *(unsigned int *)(&DAT_0067db30 + _f.local_8 * 4) = 1;
                     break;

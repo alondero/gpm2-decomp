@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00525ac0.
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 int FUN_00532820();
 
 void FUN_00525ac0()
 {
-    DAT_0069c994 = 10;
+    page_choice_1 = 10;
     FUN_00532820();
 }

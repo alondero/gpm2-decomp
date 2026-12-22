@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d5ca0.
 
-extern int DAT_00713cf0;
+extern int scratch_buffer;
 int sprintf(char *, char *, ...);
 __declspec(dllimport) int __stdcall GetDlgItem(int, int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
@@ -15,7 +15,7 @@ void FUN_004d5ca0(int dialog, int index)
         int list;
     } f;
 
-    f.base = DAT_00713cf0;
+    f.base = scratch_buffer;
     f.list = GetDlgItem(dialog, 0x3fe);
     SendMessageA(f.list, 0x186, *(short *)(f.base + index * 0x94 + 0x14), 0);
 

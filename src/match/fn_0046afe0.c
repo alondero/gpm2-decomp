@@ -7,12 +7,12 @@
 #undef sprintf
 
 extern unsigned int DAT_0068118c;
-extern unsigned int DAT_0069c994;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_1;
+extern unsigned int page_choice_2;
 extern unsigned char DAT_006b47ac;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
-extern unsigned int DAT_006e8ed0;
+extern unsigned int page_button_pictures;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
@@ -30,14 +30,14 @@ void FUN_0046afe0(int param_1)
         int percent;
     } s;
 
-    s.sVar1 = *(short *)(&DAT_006b47ac + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0);
+    s.sVar1 = *(short *)(&DAT_006b47ac + page_choice_2 * 0x90 + page_choice_1 * 0x1b0);
     if (param_1 != 0) {
         restore_area(0xf, 0x165, 0x226, 0xe);
         restore_area(0xd1, 0x17e, 0xb3, 0x10);
     }
     s.iVar2 = s.sVar1 * 100 / 128;
     s.percent = 100 - s.iVar2;
-    draw_picture(0, DAT_0068118c, 0x168, 0x10, 0xc, DAT_006e8ed0 + 0x9060);
+    draw_picture(0, DAT_0068118c, 0x168, 0x10, 0xc, page_button_pictures + 0x9060);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x26b3, &text_buffer, 0xff);
     s.ff = (int)&text_buffer;

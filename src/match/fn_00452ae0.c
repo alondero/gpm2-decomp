@@ -7,7 +7,7 @@
 extern unsigned char text_buffer;
 extern int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 int FUN_00452f10(unsigned int param_1, int param_2);
 
 void FUN_00452ae0(void)
@@ -17,7 +17,7 @@ void FUN_00452ae0(void)
     int local_8;
 
     local_8 = 0;
-    FUN_0044ad40(2, 0x11, 1);
+    frame_controls(2, 0x11, 1);
     LoadStringA(app_instance, 0x17a3, &text_buffer, 0xff);
     iVar1 = (int)&text_buffer;
     draw_panel_text(iVar1, 0x14, 0x1e, 0, 0xdc);

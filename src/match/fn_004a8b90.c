@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_004488d0(void);
 int FUN_004a3d80(void);
@@ -48,7 +48,7 @@ void FUN_004a8b90(void)
     }
     if (s.local_8 != 0) {
         FUN_004488d0();
-        DAT_0069c994 = 0;
+        page_choice_1 = 0;
         FUN_004a3d80();
     }
     else {

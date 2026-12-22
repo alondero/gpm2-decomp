@@ -6,8 +6,8 @@
 #include "driver.h"
 #include "team.h"
 
-extern unsigned int DAT_0069c994;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_1;
+extern unsigned int page_choice_2;
 extern unsigned char team_names;
 extern unsigned int DAT_006b7430;
 extern unsigned char text_buffer;
@@ -31,9 +31,9 @@ void FUN_0041ac80(int param_1, int param_2)
         int end;
     } frame;
 
-    frame.row = DAT_0069c994;
+    frame.row = page_choice_1;
     frame.y = 0x55;
-    frame.end = DAT_0069c998;
+    frame.end = page_choice_2;
     frame.x = 0x154;
     if (param_1 != 0) {
         restore_area(0x1e, 100, 0x176, 0xcd);
@@ -47,7 +47,7 @@ void FUN_0041ac80(int param_1, int param_2)
         draw_panel_text(&team_names +
             (unsigned int)teams[(unsigned int)drivers[(&DAT_006b7430)[frame.row]].team].name
             * 0x14, 0x9b, frame.y, 0, 0xb);
-        if (drivers[(&DAT_006b7430)[frame.row]].field_6a == 0) {
+        if (drivers[(&DAT_006b7430)[frame.row]].absence_cause == 0) {
             LoadStringA(app_instance, 0x23b3, &text_buffer, 0xff);
             frame.vv = (int)&text_buffer;
             draw_panel_text(frame.vv, 0xfa, frame.y, 0, 0xb);
@@ -57,13 +57,13 @@ void FUN_0041ac80(int param_1, int param_2)
             frame.ii = (int)&text_buffer;
             draw_panel_text(frame.ii, 0xfa, frame.y, 0, 0xb);
         }
-        if (drivers[(&DAT_006b7430)[frame.row]].field_6a == 'd') {
+        if (drivers[(&DAT_006b7430)[frame.row]].absence_cause == 'd') {
             LoadStringA(app_instance, 0xc85, &text_buffer, 0xff);
             frame.ff = (int)&text_buffer;
             draw_text(frame.ff, frame.x, frame.y, 0);
         }
         else {
-            draw_number((int)(char)drivers[(&DAT_006b7430)[frame.row]].field_6b, frame.x, frame.y, 0);
+            draw_number((int)(char)drivers[(&DAT_006b7430)[frame.row]].absence_races, frame.x, frame.y, 0);
         }
     }
     if (param_2 != 0) {

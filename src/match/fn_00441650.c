@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-int FUN_00441650(int param_1)
+int find_designer(int param_1)
 {
     int local_8;
 

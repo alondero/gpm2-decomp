@@ -76,7 +76,7 @@ void FUN_004cd6a0(unsigned int param_1, int param_2, int param_3, int param_4)
         commercial_managers[param_4].last_team = commercial_managers[param_4].team;
         memcpy(&commercial_managers[param_4], &commercial_managers[param_3], 0x4e);
         commercial_managers[param_4].salary = *(unsigned int *)(puVar2 + 2);
-        commercial_managers[param_4].field_14 = puVar2[8];
+        commercial_managers[param_4].commission = puVar2[8];
         commercial_managers[param_4].race_bonus = *(unsigned int *)(puVar2 + 8);
         commercial_managers[param_4].championship_bonus = *(unsigned int *)(puVar2 + 0xc);
         commercial_managers[param_4].contract_left = puVar2[6];

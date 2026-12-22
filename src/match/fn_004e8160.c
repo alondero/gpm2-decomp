@@ -5,7 +5,7 @@ extern unsigned char DAT_005b7980;
 extern unsigned char DAT_005b7981;
 extern unsigned char DAT_005b7982;
 extern unsigned char DAT_005bb142;
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 int FUN_004e7af0(void);
 
 void FUN_004e8160(void)
@@ -20,11 +20,11 @@ void FUN_004e8160(void)
     f.uVar1 = DAT_005b7980;
     f.uVar2 = DAT_005b7981;
     f.uVar3 = DAT_005b7982;
-    f.uVar4 = DAT_0069c994;
-    DAT_0069c994 = 0;
+    f.uVar4 = page_choice_1;
+    page_choice_1 = 0;
     DAT_005b7980 = DAT_005bb142;
     FUN_004e7af0();
-    DAT_0069c994 = f.uVar4;
+    page_choice_1 = f.uVar4;
     DAT_005b7980 = f.uVar1;
     DAT_005b7981 = f.uVar2;
     DAT_005b7982 = f.uVar3;

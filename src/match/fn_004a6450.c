@@ -8,7 +8,7 @@ int sprintf();
 int strcpy();
 int strlen();
 
-void FUN_004a6450(char param_1, char *param_2, char *param_3, unsigned int param_4)
+void format_money(char param_1, char *param_2, char *param_3, unsigned int param_4)
 {
     struct {
         unsigned char len;

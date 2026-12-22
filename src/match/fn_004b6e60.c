@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b6e60.
 
-extern unsigned char DAT_005caf70;
+extern unsigned char commentary_text;
 extern char s__wav__00719628[];
 extern char s_fcheq_00719620[];
 int _itoa();
@@ -20,9 +20,9 @@ void FUN_004b6e60(int param_1, char param_2)
     strcat(local_20.text, local_20.number);
     strcat(local_20.text, s__wav__00719628);
     if (param_2 == 0) {
-        strcpy(&DAT_005caf70, local_20.text);
+        strcpy(&commentary_text, local_20.text);
     }
     else {
-        strcat(&DAT_005caf70, local_20.text);
+        strcat(&commentary_text, local_20.text);
     }
 }

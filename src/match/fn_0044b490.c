@@ -3,16 +3,10 @@
 
 #include "control.h"
 
-extern unsigned int DAT_0069c994;
-extern unsigned int _DAT_006e5738;
-extern unsigned int _DAT_006e5744;
-extern unsigned int _DAT_006e5778;
-extern unsigned int _DAT_006e5784;
-extern unsigned int _DAT_006e57b8;
-extern unsigned int _DAT_006e57c4;
-int FUN_00406830(int param_1, unsigned char param_2);
-int FUN_00450010(int param_1);
-int FUN_00450270(int param_1, int param_2);
+extern unsigned int page_choice_1;
+int draw_panel_control(int param_1, unsigned char param_2);
+int disable_control(int param_1);
+int enable_control(int param_1, int param_2);
 int FUN_00451620(int param_1, int param_2);
 
 void FUN_0044b490(int param_1)
@@ -20,31 +14,31 @@ void FUN_0044b490(int param_1)
     int local_8;
 
     local_8 = 0;
-    if (DAT_0069c994 == 2) {
-        _DAT_006e5744 = 1;
-        _DAT_006e5784 = 7;
-        _DAT_006e57c4 = 7;
-        _DAT_006e5738 = 0x400d;
-        _DAT_006e5778 = 0x401b;
-        FUN_00450010(2);
+    if (page_choice_1 == 2) {
+        panel_controls[0].picture = 1;
+        panel_controls[1].picture = 7;
+        panel_controls[2].picture = 7;
+        panel_controls[0].key = 0x400d;
+        panel_controls[1].key = 0x401b;
+        disable_control(2);
     }
     else {
-        _DAT_006e5744 = 7;
-        _DAT_006e5784 = 3;
-        _DAT_006e57c4 = 5;
-        _DAT_006e5738 = 0x401b;
-        _DAT_006e5778 = 0x32;
-        _DAT_006e57b8 = 0x31;
-        FUN_00450270(2, 0);
+        panel_controls[0].picture = 7;
+        panel_controls[1].picture = 3;
+        panel_controls[2].picture = 5;
+        panel_controls[0].key = 0x401b;
+        panel_controls[1].key = 0x32;
+        panel_controls[2].key = 0x31;
+        enable_control(2, 0);
     }
     for (local_8 = 0; local_8 < 3; local_8 = local_8 + 1) {
-        panel_controls[local_8].field_20 = panel_controls[local_8].field_24 - 1;
+        panel_controls[local_8].pressed_picture = panel_controls[local_8].picture - 1;
     }
     if (param_1 != 0) {
         for (local_8 = 0; local_8 < 3; local_8 = local_8 + 1) {
-            FUN_00406830(local_8, 0);
+            draw_panel_control(local_8, 0);
         }
-        if (DAT_0069c994 == 2) {
+        if (page_choice_1 == 2) {
             FUN_00451620(2, param_1);
         }
     }

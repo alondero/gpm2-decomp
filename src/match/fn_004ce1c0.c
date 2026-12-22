@@ -12,7 +12,7 @@ unsigned int FUN_004ce1c0(int param_1)
     int jj;
     int ww;
 
-    if ((char)drivers[param_1].field_6b != 0) {
+    if ((char)drivers[param_1].absence_races != 0) {
         return 0;
     }
     if (drivers[param_1].contract_races_left < 4) {
@@ -26,18 +26,18 @@ unsigned int FUN_004ce1c0(int param_1)
     jj = find_driver(mm, 1);
     ww = find_driver(mm, 2);
     if ((((drivers[param_1].seat == 0) &&
-        ((char)drivers[jj - 1].field_6b == 0)) && (ww != 0)) &&
-        ((char)drivers[ww - 1].field_6b == 0)) {
+        ((char)drivers[jj - 1].absence_races == 0)) && (ww != 0)) &&
+        ((char)drivers[ww - 1].absence_races == 0)) {
         return 1;
     }
     if (((drivers[param_1].seat == 1) &&
-        ((char)drivers[pp - 1].field_6b == 0)) &&
-        ((ww != 0 && ((char)drivers[ww - 1].field_6b == 0)))) {
+        ((char)drivers[pp - 1].absence_races == 0)) &&
+        ((ww != 0 && ((char)drivers[ww - 1].absence_races == 0)))) {
         return 1;
     }
     if (((drivers[param_1].seat == 2) &&
-        ((char)drivers[pp - 1].field_6b == 0)) &&
-        ((char)drivers[ww - 1].field_6b == 0)) {
+        ((char)drivers[pp - 1].absence_races == 0)) &&
+        ((char)drivers[ww - 1].absence_races == 0)) {
         return 1;
     }
     return 0;

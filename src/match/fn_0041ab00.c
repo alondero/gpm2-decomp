@@ -4,7 +4,7 @@
 extern char text_buffer[];
 extern int app_instance;
 extern int draw_panel_text();
-extern int FUN_0040bd30();
+extern int draw_page_background();
 extern int FUN_0041ac80();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -29,7 +29,7 @@ void FUN_0041ab00(void)
 
     _f.local_8 = 0x55;
     _f.local_4 = 0x2207;
-    FUN_0040bd30(0x2c);
+    draw_page_background(0x2c);
     _f.local_10 = _f.local_4;
     _f.local_4++;
     LoadStringA(app_instance, _f.local_10, (int)text_buffer, 0xff);

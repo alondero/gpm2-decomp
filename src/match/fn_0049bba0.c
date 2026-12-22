@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0049bba0.
 
+#include "track.h"
 #include "car.h"
 #include "chassis.h"
 #include "driver.h"
@@ -9,11 +10,10 @@
 extern int network_mode;
 extern int DAT_00638ba8;
 extern char weather_now;
-extern char DAT_00647460[];
-extern unsigned char DAT_0066d188;
-extern short DAT_0066d3b4;
+extern char car_incident[];
+extern short track_points;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern short DAT_0067d830;
 extern char DAT_0069def2[];
 extern char DAT_006b4780[];
@@ -24,7 +24,7 @@ extern int FUN_0049d1f0();
 extern int FUN_0049d290();
 extern int FUN_0049d3a0();
 extern int FUN_0049d630();
-extern int FUN_004b4010();
+extern int play_commentary();
 extern int FUN_005115b0();
 extern int FUN_005126f0();
 extern int FUN_0051f7e0();
@@ -111,16 +111,16 @@ void FUN_0049bba0(int param_1)
         if (cars[param_1].laps_since_pit >= 0 && (session_type != 5 || cars[param_1].lap > 1)) {
             if (*(char *)(_f.local_1c + 2) < _f.local_18) {
                 *(char *)(_f.local_1c + 2) = 0;
-                cars[param_1].field_50e = rand() * (DAT_0066d3b4 - 4) / 0x7fff + 2;
+                cars[param_1].field_50e = rand() * (track_points - 4) / 0x7fff + 2;
                 cars[param_1].pit_wish = 0x64;
-                *(char *)(DAT_00647460 + param_1) = 3;
+                *(char *)(car_incident + param_1) = 3;
                 FUN_005126f0(param_1, param_1, 0x68, 0);
             }
             else {
                 *(char *)(_f.local_1c + 2) = *(char *)(_f.local_1c + 2) - _f.local_18;
             }
-            if (*(char *)(_f.local_1c + 2) < 0xa && rand() * 0xa / 0x7fff == 0 && (DAT_0066e508 & 8) == 0) {
-                FUN_004b4010(0x42, 0, 0xc, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
+            if (*(char *)(_f.local_1c + 2) < 0xa && rand() * 0xa / 0x7fff == 0 && (race_flags & 8) == 0) {
+                play_commentary(0x42, 0, 0xc, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
             }
             (*(char *)(_f.local_1c + 1))++;
             if (cars[param_1].fuel_laps > 0) {
@@ -147,7 +147,7 @@ void FUN_0049bba0(int param_1)
         if (cars[param_1].fuel_laps <= 0 && cars[param_1].state != 0x84 && cars[param_1].state != 0x85 && cars[param_1].state != 0x86 && ((session_type == 5 && cars[param_1].lap < cars[param_1].lap_target) || session_type != 5)) {
             cars[param_1].fuel_laps = 0;
             cars[param_1].state = 0x82;
-            *(char *)(DAT_00647460 + param_1) = 2;
+            *(char *)(car_incident + param_1) = 2;
             FUN_005126f0(param_1, param_1, 0x6a, 0);
             FUN_00482840(0xffff, 1);
             if (network_mode != 0) {
@@ -179,7 +179,7 @@ void FUN_0049bba0(int param_1)
                     else {
                         *(short *)(_f.local_c) = 0;
                         FUN_0051f7e0(param_1, 4);
-                        FUN_004b4010(0x42, 0, 9, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
+                        play_commentary(0x42, 0, 9, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
                     }
                 }
                 else {
@@ -247,7 +247,7 @@ void FUN_0049bba0(int param_1)
             }
             if ((char)FUN_0051f8a0(param_1) == 1) {
                 FUN_0051f7e0(param_1, 0xc);
-                FUN_004b4010(0x42, 0, 9, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
+                play_commentary(0x42, 0, 9, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
             }
             else {
                 if (weather_now > 2 && rand() * 5 / 0x7fff == 0) {
@@ -255,7 +255,7 @@ void FUN_0049bba0(int param_1)
                         break;
                     default:
                         FUN_0051f7e0(param_1, 0xc);
-                        FUN_004b4010(0x42, 0, 9, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
+                        play_commentary(0x42, 0, 9, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
                         break;
                     case 6:
                         ;
@@ -267,15 +267,15 @@ void FUN_0049bba0(int param_1)
             if (FUN_0049d1f0(_f.local_28, _f.local_8, *(short *)(DAT_0069def2 + (teams[_f.local_28].engine << 5))) == 0 && ((teams[_f.local_28].control == 0 && rand() * 0x78 / 0x7fff == 1) || (teams[_f.local_28].control == 1 && rand() * 0xb / 0x7fff == 1))) {
                 FUN_0051f7e0(param_1, 9);
                 *(int *)(_f.local_4 + 0x84) |= 0x20;
-                FUN_004b4010(0x45, 0, 0xb, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
+                play_commentary(0x45, 0, 0xb, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
             }
             if (FUN_0049d290(_f.local_28, param_1) == 0 && ((teams[_f.local_28].control == 0 && rand() * 0x78 / 0x7fff == 1) || (teams[_f.local_28].control == 1 && rand() * 9 / 0x7fff == 1))) {
                 FUN_0051f7e0(param_1, 0x47);
                 *(int *)(_f.local_4 + 0x84) |= 0x40;
-                FUN_004b4010(0x45, 0, 0xc, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
+                play_commentary(0x45, 0, 0xc, (char)drivers[cars[param_1].driver].id, 0, 0, 0);
             }
         }
-        if (cars[param_1].lap == DAT_0066d188 - 0x15 && DAT_0067d830 > 0xe) {
+        if (cars[param_1].lap == session_track.laps - 0x15 && DAT_0067d830 > 0xe) {
             _f.local_20 = *(unsigned char *)(_f.local_4 + 2) * 2 + 0x1a;
             if (rand() * _f.local_20 / 0x7fff == 1 && cars[param_1].field_535 == *(short *)(_f.local_4 + 0x2a)) {
                 (cars[param_1].field_535)--;

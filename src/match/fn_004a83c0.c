@@ -8,7 +8,7 @@ extern char DAT_00678a00[];
 extern int saved_screen;
 extern char DAT_006be700[];
 extern int framebuffer;
-extern short DAT_00718778;
+extern short track_number;
 extern char DAT_00718bf0[];
 extern char DAT_00718c04[];
 struct block_19 { char bytes[19]; };
@@ -17,7 +17,7 @@ void *memset(void *, int, unsigned int);
 extern int FUN_00403510();
 extern int FUN_00412f40();
 extern int FUN_004130c0();
-extern int FUN_0044d670();
+extern int refresh_area();
 extern int sprintf();
 extern int strcpy();
 
@@ -70,14 +70,14 @@ void FUN_004a83c0(void)
                         local_c_g = local_24_c * 0x280 + local_20_c;
                         *(char *)(local_c_g + saved_screen) = 0x10;
                         *(char *)(local_c_g + framebuffer) = 0xb;
-                        FUN_0044d670(local_20_c, local_24_c, 2, 2);
+                        refresh_area(local_20_c, local_24_c, 2, 2);
                     }
                 }
             }
         } while (local_10_f != local_20_c);
     } while (local_18_b != local_24_c);
     *(short *)(DAT_00661138) = DAT_00647458 - 2;
-    sprintf((int)local_44_c, (int)DAT_00718c04, DAT_00718778);
+    sprintf((int)local_44_c, (int)DAT_00718c04, track_number);
     strcpy((int)DAT_006be700, (int)local_44_c);
     FUN_004130c0(0);
     FUN_00403510((int)DAT_006be700, DAT_00661138, DAT_0066d1b0 - DAT_00661138 >> 1 << 1);

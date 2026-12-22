@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00487f10.
 
+#include "track.h"
 #include "car.h"
 #include "team.h"
 
@@ -10,9 +11,8 @@ extern char DAT_00638bb0[];
 extern unsigned char DAT_00651240;
 extern char DAT_006515fa[];
 extern char DAT_00661137;
-extern unsigned char DAT_0066d188;
 extern short DAT_0066d252;
-extern short DAT_0066d26a;
+extern short car_count;
 extern unsigned char session_type;
 extern int FUN_004870a0();
 extern int FUN_00514530();
@@ -39,7 +39,7 @@ void FUN_00487f10(void)
     for (_f.local_18 = 0; _f.local_18 < 0xd; _f.local_18++) {
         *(char *)(DAT_006515fa + _f.local_18 * 0x62) = 0;
     }
-    DAT_0066d252 = DAT_0066d188;
+    DAT_0066d252 = session_track.laps;
     for (_f.local_4 = 0; _f.local_4 < 0x1a; _f.local_4++) {
         for (_f.local_18 = 0; _f.local_18 < 0x27; _f.local_18++) {
             if (cars[_f.local_18].grid_slot == _f.local_4 && cars[_f.local_18].status < 8) {
@@ -98,13 +98,13 @@ void FUN_00487f10(void)
             }
             if (teams[cars[_f.local_18].team].control != 1) {
                 FUN_004870a0(_f.local_18);
-                _f.local_14 = DAT_0066d188;
+                _f.local_14 = session_track.laps;
             }
             if (DAT_00661137 == 0 || DAT_00651240 == 1) {
                 for (_f.local_8 = 0; _f.local_8 < 4; _f.local_8++) {
                     ((char (*)[1542])(DAT_00638ba8 + 0x5e))[_f.local_18][_f.local_8] = 0xff;
                 }
-                _f.local_14 = DAT_0066d188;
+                _f.local_14 = session_track.laps;
                 if (rand() * 3 / 0x7fff == 0 && _f.local_14 > 0x32) {
                     _f.local_14 = _f.local_14 / 4;
                     cars[_f.local_18].pit_lap[0] = _f.local_14 - rand() * 3 / 0x7fff;
@@ -129,7 +129,7 @@ void FUN_00487f10(void)
     }
     if (network_mode != 0) {
     }
-    DAT_0066d26a = 0x27;
+    car_count = 0x27;
     if (session_type == 5) {
         FUN_0051f690();
         FUN_00520720();

@@ -5,12 +5,12 @@
 #include <windows.h>
 #include "team.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char DAT_006b2e32;
 extern char DAT_006b2e40;
 extern int DAT_006b7430;
 extern char text_buffer;
-extern int DAT_006dc704;
+extern int control_pictures;
 extern short player_team;
 extern char text_colour;
 extern char title_buffer;
@@ -21,7 +21,7 @@ extern unsigned char *country_names;
 extern unsigned char *PTR_s_xxxxxxxxxx_00716050;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 unsigned int FUN_0047e350(int param_1, unsigned int param_2);
 int FUN_0047f0a0(int param_1);
 int FUN_0047f1a0(int param_1);
@@ -51,8 +51,8 @@ void FUN_0047ec10(void)
     } f;
 
     f.local_20 = 0;
-    f.local_1c = DAT_0069c994;
-    FUN_0040bd30(0xd);
+    f.local_1c = page_choice_1;
+    draw_page_background(0xd);
     FUN_0047f0a0(0);
     FUN_0047f1a0(0);
     f.local_y = 0x87;
@@ -81,7 +81,7 @@ void FUN_0047ec10(void)
         f.local_row = f.local_20 * 0x14 + 0x9c;
         for (f.local_8 = 0; f.local_8 < 5 - *(short *)(&DAT_006b2e40 + (&DAT_006b7430)[f.local_1c] * 0x1a);
             f.local_8 = f.local_8 + 1) {
-            draw_picture(0, f.local_c, f.local_row, 0x10, 0x10, DAT_006dc704 + 0xa500);
+            draw_picture(0, f.local_c, f.local_row, 0x10, 0x10, control_pictures + 0xa500);
             f.local_c = f.local_c + 0xe;
         }
         draw_text((&country_names)

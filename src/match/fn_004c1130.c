@@ -9,9 +9,9 @@
 extern int unused_0;
 extern unsigned char DAT_006ac4fc;
 extern unsigned char DAT_006b3d4c;
-int FUN_00441650(int param_1);
-int FUN_004416b0(int param_1);
-int FUN_00441710(int param_1);
+int find_designer(int param_1);
+int find_engineer(int param_1);
+int find_mechanic(int param_1);
 int FUN_004c1580(int param_1);
 unsigned int FUN_004d14f0(int param_1);
 
@@ -21,7 +21,7 @@ void FUN_004c1130(unsigned int param_1)
     int mm;
     int jj;
 
-    pp = FUN_00441710(param_1);
+    pp = find_mechanic(param_1);
     jj = 0;
     mm = FUN_004c1580(pp);
     teams[param_1].mechanics.output =
@@ -30,7 +30,7 @@ void FUN_004c1130(unsigned int param_1)
         ((100 - teams[param_1].line_share[2].overall) * mm) / 100;
     teams[param_1].mechanics.capacity =
         teams[param_1].mechanics.available;
-    pp = FUN_00441650(param_1);
+    pp = find_designer(param_1);
     if ((pp < 0) || (pp >= 0x20)) {
         pp = 0;
     }
@@ -48,7 +48,7 @@ void FUN_004c1130(unsigned int param_1)
         ((100 - teams[param_1].line_share[0].overall) * mm) / 100;
     teams[param_1].design.capacity =
         teams[param_1].design.available;
-    pp = FUN_004416b0(param_1);
+    pp = find_engineer(param_1);
     if ((pp < 0) || (pp >= 0x20)) {
         pp = 0;
     }

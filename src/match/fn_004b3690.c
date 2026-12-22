@@ -9,7 +9,7 @@ typedef DWORD MCIERROR;
 #undef strcat
 #undef strcpy
 
-extern unsigned short DAT_006b4754;
+extern unsigned short game_options;
 extern unsigned int main_window;
 extern unsigned char DAT_00715008;
 extern unsigned char DAT_007191f8;
@@ -29,7 +29,7 @@ void FUN_004b3690(unsigned int param_1, LPCSTR param_2)
     if (local_8 == -1) {
         strcpy(local_6c, &DAT_00715008);
         local_6c[3] = 0;
-        if ((DAT_006b4754 & 2) != 0) {
+        if ((game_options & 2) != 0) {
             strcat(local_6c, s_gpm2_wav__00719460);
         }
         else {

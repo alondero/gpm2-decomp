@@ -29,10 +29,10 @@ void FUN_004e4b90(void)
     fprintf(_f.local_8, "DRIVERS\r\n");
     for (_f.local_c = 0; _f.local_c < 0x4e; _f.local_c++) {
         if (drivers[_f.local_c].team >= 0xe) {
-            fprintf(_f.local_8, "%.2d %20s  %20s (%.2d)    %.2d  \r\n", _f.local_c, driver_name(_f.local_c), "No team", drivers[_f.local_c].team, drivers[_f.local_c].field_68);
+            fprintf(_f.local_8, "%.2d %20s  %20s (%.2d)    %.2d  \r\n", _f.local_c, driver_name(_f.local_c), "No team", drivers[_f.local_c].team, drivers[_f.local_c].helmet);
         }
         else {
-            fprintf(_f.local_8, (int)DAT_0071ab18, _f.local_c, driver_name(_f.local_c), (int)(team_names + teams[drivers[_f.local_c].team].name * 0x14), drivers[_f.local_c].team, drivers[_f.local_c].field_68);
+            fprintf(_f.local_8, (int)DAT_0071ab18, _f.local_c, driver_name(_f.local_c), (int)(team_names + teams[drivers[_f.local_c].team].name * 0x14), drivers[_f.local_c].team, drivers[_f.local_c].helmet);
         }
     }
     fprintf(_f.local_8, "CARS IN RACE\r\n");

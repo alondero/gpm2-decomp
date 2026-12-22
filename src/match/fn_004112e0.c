@@ -6,7 +6,7 @@
 
 extern int palette;
 
-int FUN_004112e0(void)
+int palette_is_black(void)
 {
     PALETTEENTRY local_8;
 

@@ -1,17 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00442b50.
 
+#include "track.h"
+
 extern short DAT_00645d02;
 extern unsigned char DAT_006973d8;
-extern char DAT_0069cf0e[];
-extern char DAT_006b65f0[];
-extern char DAT_006b6604[];
-extern char DAT_006b6608[];
-extern char DAT_006b660a[];
-extern char DAT_006b660c[];
-extern char DAT_006b664e[];
-extern char DAT_006b6650[];
-extern char DAT_006b6652[];
+extern char season_tracks[];
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
@@ -30,7 +24,7 @@ extern int FUN_00443160();
 extern int FUN_00443340();
 extern int show_area();
 extern int FUN_004a6290();
-extern int FUN_004a63f0();
+extern int prefixed_money_text();
 extern int FUN_004a6420();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -64,15 +58,15 @@ void FUN_00442b50(int param_1)
     _f.local_9c = 0x66;
     text_colour = 0xb;
     _f.local_9c += 0x20;
-    FUN_00443340((int)(DAT_006b65f0 + _f.local_88 * 0x94), 0x1f4, _f.local_9c, 0x6a, 0x700);
+    FUN_00443340((int)(tracks[_f.local_88].name), 0x1f4, _f.local_9c, 0x6a, 0x700);
     _f.local_9c += 0x20;
-    FUN_00443340(*(int *)(country_names + *(short *)(DAT_006b6604 + _f.local_88 * 0x94) * 4), 0x1f4, _f.local_9c, 0x6a, 0x700);
+    FUN_00443340(*(int *)(country_names + tracks[_f.local_88].country * 4), 0x1f4, _f.local_9c, 0x6a, 0x700);
     _f.local_9c += 0x20;
-    FUN_00443340((int)(DAT_006b65f0 + _f.local_88 * 0x94 + 0x32), 0x1f4, _f.local_9c, 0x6a, 0x700);
+    FUN_00443340((int)(tracks[_f.local_88].last_winner), 0x1f4, _f.local_9c, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     _f.local_a4 = (int)text_buffer;
-    if (strncmp((int)(DAT_006b65f0 + _f.local_88 * 0x94 + 0x64), _f.local_a4, 0xa) != 0) {
-        sprintf((int)_f.local_84, "%.2d:%.2d:%.3d", *(short *)(DAT_006b664e + _f.local_88 * 0x94), *(short *)(DAT_006b6650 + _f.local_88 * 0x94), *(short *)(DAT_006b6652 + _f.local_88 * 0x94));
+    if (strncmp((int)(tracks[_f.local_88].qualifying_record_driver), _f.local_a4, 0xa) != 0) {
+        sprintf((int)_f.local_84, "%.2d:%.2d:%.3d", tracks[_f.local_88].qualifying_record_minutes, tracks[_f.local_88].qualifying_record_seconds, tracks[_f.local_88].qualifying_record_fraction);
     }
     else {
         strcpy((int)_f.local_84, "----");
@@ -81,9 +75,9 @@ void FUN_00442b50(int param_1)
     FUN_00443340((int)_f.local_84, 0x1f4, _f.local_9c, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     _f.local_a8 = (int)text_buffer;
-    if (strncmp((int)(DAT_006b65f0 + _f.local_88 * 0x94 + 0x1e), _f.local_a8, 0xa) != 0) {
+    if (strncmp((int)(tracks[_f.local_88].lap_record_driver), _f.local_a8, 0xa) != 0) {
         _f.local_9c += 0x10;
-        FUN_00443340((int)(DAT_006b65f0 + _f.local_88 * 0x94 + 0x64), 0x1f4, _f.local_9c, 0x6a, 0x700);
+        FUN_00443340((int)(tracks[_f.local_88].qualifying_record_driver), 0x1f4, _f.local_9c, 0x6a, 0x700);
     }
     else {
         _f.local_9c += 0x10;
@@ -91,8 +85,8 @@ void FUN_00442b50(int param_1)
     }
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     _f.local_ac = (int)text_buffer;
-    if (strncmp((int)(DAT_006b65f0 + _f.local_88 * 0x94 + 0x1e), _f.local_ac, 0xa) != 0) {
-        sprintf((int)_f.local_84, (int)DAT_007171a8, *(short *)(DAT_006b6608 + _f.local_88 * 0x94), *(short *)(DAT_006b660a + _f.local_88 * 0x94), *(short *)(DAT_006b660c + _f.local_88 * 0x94));
+    if (strncmp((int)(tracks[_f.local_88].lap_record_driver), _f.local_ac, 0xa) != 0) {
+        sprintf((int)_f.local_84, (int)DAT_007171a8, tracks[_f.local_88].lap_record_minutes, tracks[_f.local_88].lap_record_seconds, tracks[_f.local_88].lap_record_fraction);
     }
     else {
         strcpy((int)_f.local_84, (int)DAT_007171b8);
@@ -101,9 +95,9 @@ void FUN_00442b50(int param_1)
     FUN_00443340((int)_f.local_84, 0x1f4, _f.local_9c, 0x6a, 0x700);
     LoadStringA(app_instance, 0x384, (int)text_buffer, 0xff);
     _f.local_b0 = (int)text_buffer;
-    if (strncmp((int)(DAT_006b65f0 + _f.local_88 * 0x94 + 0x1e), _f.local_b0, 0xa) != 0) {
+    if (strncmp((int)(tracks[_f.local_88].lap_record_driver), _f.local_b0, 0xa) != 0) {
         _f.local_9c += 0x10;
-        FUN_00443340((int)(DAT_006b65f0 + _f.local_88 * 0x94 + 0x1e), 0x1f4, _f.local_9c, 0x6a, 0x700);
+        FUN_00443340((int)(tracks[_f.local_88].lap_record_driver), 0x1f4, _f.local_9c, 0x6a, 0x700);
     }
     else {
         _f.local_9c += 0x10;
@@ -111,7 +105,7 @@ void FUN_00442b50(int param_1)
     }
     if (DAT_00645d02 == 0) {
         for (_f.local_98 = 0; _f.local_98 < 0x10; _f.local_98++) {
-            _f.local_94 = (int)((unsigned int)(*(int *)(DAT_007168d8 + (((short *)DAT_0069cf0e)[_f.local_98] << 2) + *(short *)(DAT_006b6604 + _f.local_88 * 0x94) * 0x54)) + _f.local_94);
+            _f.local_94 = (int)((unsigned int)(*(int *)(DAT_007168d8 + (((short *)season_tracks)[_f.local_98] << 2) + tracks[_f.local_88].country * 0x54)) + _f.local_94);
         }
         _f.local_9c += 0x30;
         FUN_004a6290((int)DAT_007171c8, _f.local_94, 0x1f4, _f.local_9c, 0x6a, 0x700);
@@ -120,7 +114,7 @@ void FUN_00442b50(int param_1)
         _f.local_a0 = FUN_00443160(player_team, DAT_006973d8);
         LoadStringA(app_instance, 0x129a, (int)text_buffer, 0xff);
         _f.local_b4 = (int)text_buffer;
-        sprintf((int)_f.local_84, _f.local_b4, FUN_004a63f0((int)DAT_007171d0, _f.local_a0), FUN_004a6420((int)DAT_007171cc, 0x7d0));
+        sprintf((int)_f.local_84, _f.local_b4, prefixed_money_text((int)DAT_007171d0, _f.local_a0), FUN_004a6420((int)DAT_007171cc, 0x7d0));
         _f.local_9c += 0x20;
         FUN_004a6290((int)DAT_007171d4, _f.local_a0, 0x1f4, _f.local_9c, 0x6a, 0x700);
     }

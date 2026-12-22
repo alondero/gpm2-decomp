@@ -5,24 +5,20 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "track.h"
 
-#pragma pack(push, 1)
-typedef struct { unsigned char b[148]; } _copy_148;
-#pragma pack(pop)
 extern void *DAT_0053e188;
-extern char DAT_0066d110;
 extern short DAT_0066d250;
 extern short DAT_0066d262;
-extern unsigned short DAT_0066e508;
-extern short DAT_0069cf0e;
+extern unsigned short race_flags;
+extern short season_tracks;
 extern short race_index;
-extern char DAT_006b65f0;
 extern char DAT_006be700;
 extern int main_window;
 extern int app_instance;
-extern int DAT_00713cf0;
+extern int scratch_buffer;
 extern unsigned char DAT_0071505c;
-extern short DAT_00718778;
+extern short track_number;
 extern char DAT_00718c2c;
 extern char DAT_00718c30;
 extern unsigned short _DAT_006514ce;
@@ -34,17 +30,17 @@ int sprintf();
 
 void FUN_004a8720(void)
 {
-    if ((DAT_0066e508 & 8) != 0) {
-        DAT_00718778 = DAT_0066d250 + 1;
+    if ((race_flags & 8) != 0) {
+        track_number = DAT_0066d250 + 1;
     }
     else {
-        DAT_00718778 = (&DAT_0069cf0e)[race_index] + 1;
+        track_number = (&season_tracks)[race_index] + 1;
     }
-    sprintf(&DAT_006be700, s_tracks_track_d_ttd_00718c18, (int)DAT_00718778);
-    if (load_file(&DAT_006be700, DAT_00713cf0, 0) == 0) {
-        DAT_00718778 = 0x11;
+    sprintf(&DAT_006be700, s_tracks_track_d_ttd_00718c18, (int)track_number);
+    if (load_file(&DAT_006be700, scratch_buffer, 0) == 0) {
+        track_number = 0x11;
     }
-    sprintf(&DAT_006be700, &DAT_00718c2c, (int)DAT_00718778);
+    sprintf(&DAT_006be700, &DAT_00718c2c, (int)track_number);
     _DAT_0066d3cc = 0;
     DAT_0066d262 = 0;
     _DAT_006514ce = 0;
@@ -52,5 +48,5 @@ void FUN_004a8720(void)
         DAT_0053e188 = (void *)FUN_004a8840;
         DialogBoxParamA(app_instance, &DAT_00718c30, main_window, DAT_0053e188, 0);
     }
-    *(_copy_148 *)(&DAT_0066d110) = *(_copy_148 *)((unsigned int *)(&DAT_006b65f0 + (DAT_00718778 - 1) * 0x94));
+    session_track = tracks[track_number - 1];
 }

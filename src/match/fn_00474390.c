@@ -9,29 +9,29 @@
 #undef sprintf
 #include "team.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char DAT_0069f4e0;
 extern char DAT_006b3d28;
 extern char text_buffer;
 extern short player_team;
-extern char DAT_006dd500;
+extern char panel_text;
 extern char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-int FUN_00406770(unsigned char param_1);
-int FUN_00406e20(unsigned char param_1);
+int show_panel(unsigned char param_1);
+int close_panel(unsigned char param_1);
 int FUN_0040d630(int param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ead0(unsigned int param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page(unsigned int param_1);
 int FUN_00473450(void);
 int FUN_00473900(char param_1);
 int book_payment(unsigned int param_1, int param_2, int param_3);
 int FUN_00475610(void);
-char *FUN_004a6370(int param_1);
-char *FUN_004a63b0(int param_1);
-unsigned int FUN_004de2e0(int param_1, unsigned int param_2, unsigned short param_3);
+char *money_text(int param_1);
+char *money_text_2(int param_1);
+unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
 int atol();
 int sprintf();
 
@@ -65,16 +65,16 @@ void FUN_00474390(void)
         unsigned int local_8;
     } s;
 
-    s.local_8 = atol((char *)&DAT_006dd500 + 0x64);
+    s.local_8 = atol((char *)&panel_text + 0x64);
     if (panel_control < 2) {
         if (panel_control == 1) {
-            if (DAT_0069c994 == 0) {
+            if (page_choice_1 == 0) {
                 if (s.local_8 == 0) {
                     LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                     s.cdc = (int)&title_buffer;
                     LoadStringA(app_instance, 0x2263, &text_buffer, 0xff);
                     s.ce0 = (int)&text_buffer;
-                    FUN_0044d760(main_window, (char *)s.ce0, (char *)s.cdc, 0);
+                    show_message(main_window, (char *)s.ce0, (char *)s.cdc, 0);
                     return;
                 }
                 if ((0 < (int)(teams[player_team].loan_remaining - s.local_8)) &&
@@ -83,7 +83,7 @@ void FUN_00474390(void)
                     s.ce4 = (int)&title_buffer;
                     LoadStringA(app_instance, 0x2398, &text_buffer, 0xff);
                     s.ce8 = (int)&text_buffer;
-                    FUN_0044d760(main_window, (char *)s.ce8, (char *)s.ce4, 0);
+                    show_message(main_window, (char *)s.ce8, (char *)s.ce4, 0);
                     return;
                 }
                 DAT_006b3d28 = 1;
@@ -104,35 +104,35 @@ void FUN_00474390(void)
                 if (0 < teams[player_team].loan_remaining) {
                     LoadStringA(app_instance, 0x2266, &text_buffer, 0xff);
                     s.cec = (int)&text_buffer;
-                    sprintf(s.local_d4, (char *)s.cec, FUN_004a6370(teams[player_team].loan_remaining),
+                    sprintf(s.local_d4, (char *)s.cec, money_text(teams[player_team].loan_remaining),
                         teams[player_team].loan_races_left,
-                        FUN_004a63b0(teams[player_team].loan_instalment));
+                        money_text_2(teams[player_team].loan_instalment));
                 }
                 else {
                     LoadStringA(app_instance, 0x2265, &text_buffer, 0xff);
                     s.cf0 = (int)&text_buffer;
-                    sprintf(s.local_d4, (char *)s.cf0, FUN_004a6370(s.local_c));
+                    sprintf(s.local_d4, (char *)s.cf0, money_text(s.local_c));
                 }
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 s.cf4 = (int)&title_buffer;
-                s.result = FUN_0044d760(main_window, s.local_d4, (char *)s.cf4, 4);
+                s.result = show_message(main_window, s.local_d4, (char *)s.cf4, 4);
                 if (s.result == 7) {
-                    FUN_00406e20(0);
+                    close_panel(0);
                     teams[player_team].loan_borrow = s.local_8;
                     *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) =
                         *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) + s.local_8;
                     FUN_00473900(0);
                     return;
                 }
-                FUN_00406e20(0);
+                close_panel(0);
                 book_payment((int)player_team, 0x19, s.local_8);
-                FUN_0044ead0(0);
+                show_page(0);
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 s.cf8 = (int)&title_buffer;
                 LoadStringA(app_instance, 0x2267, &text_buffer, 0xff);
                 s.cfc = (int)&text_buffer;
-                FUN_0044d760(main_window, (char *)s.cfc, (char *)s.cf8, 0);
-                FUN_004de2e0((int)player_team, 0, 5, 0x15,
+                show_message(main_window, (char *)s.cfc, (char *)s.cf8, 0);
+                send_mail((int)player_team, 0, 5, 0x15,
                     teams[player_team].loan_repay,
                     teams[player_team].loan_remaining,
                     teams[player_team].loan_instalment,
@@ -145,7 +145,7 @@ void FUN_00474390(void)
                     s.c100 = (int)&title_buffer;
                     LoadStringA(app_instance, 0x2268, &text_buffer, 0xff);
                     s.c104 = (int)&text_buffer;
-                    FUN_0044d760(main_window, (char *)s.c104, (char *)s.c100, 0);
+                    show_message(main_window, (char *)s.c104, (char *)s.c100, 0);
                     return;
                 }
                 if ((int)s.local_8 % 1000 != 0) {
@@ -153,7 +153,7 @@ void FUN_00474390(void)
                     s.c108 = (int)&title_buffer;
                     LoadStringA(app_instance, 0x2269, &text_buffer, 0xff);
                     s.c10c = (int)&text_buffer;
-                    FUN_0044d760(main_window, (char *)s.c10c, (char *)s.c108, 0);
+                    show_message(main_window, (char *)s.c10c, (char *)s.c108, 0);
                     return;
                 }
                 if (s.avail < s.local_8) {
@@ -162,8 +162,8 @@ void FUN_00474390(void)
                     s.c110 = (int)&title_buffer;
                     LoadStringA(app_instance, 0x226a, &text_buffer, 0xff);
                     s.c114 = (int)&text_buffer;
-                    FUN_0044d760(main_window, (char *)s.c114, (char *)s.c110, 0);
-                    FUN_00406770(0);
+                    show_message(main_window, (char *)s.c114, (char *)s.c110, 0);
+                    show_panel(0);
                     return;
                 }
                 DAT_006b3d28 = 1;
@@ -173,12 +173,12 @@ void FUN_00474390(void)
                 FUN_00473900(0);
                 LoadStringA(app_instance, 0x226b, &text_buffer, 0xff);
                 s.c118 = (int)&text_buffer;
-                sprintf(s.local_d4, (char *)s.c118, FUN_004a6370(teams[player_team].loan_remaining),
+                sprintf(s.local_d4, (char *)s.c118, money_text(teams[player_team].loan_remaining),
                     teams[player_team].loan_races_left,
-                    FUN_004a63b0(teams[player_team].loan_instalment));
+                    money_text_2(teams[player_team].loan_instalment));
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 s.c11c = (int)&title_buffer;
-                s.result = FUN_0044d760(main_window, s.local_d4, (char *)s.c11c, 4);
+                s.result = show_message(main_window, s.local_d4, (char *)s.c11c, 4);
                 if (s.result == 7) {
                     teams[player_team].loan_repay = s.local_8;
                     *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) =
@@ -186,15 +186,15 @@ void FUN_00474390(void)
                     FUN_00473900(1);
                     return;
                 }
-                FUN_00406e20(0);
+                close_panel(0);
                 book_payment((int)player_team, 6, s.local_8);
-                FUN_0044ead0(0);
+                show_page(0);
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 s.c120 = (int)&title_buffer;
                 LoadStringA(app_instance, 0x2267, &text_buffer, 0xff);
                 s.c124 = (int)&text_buffer;
-                FUN_0044d760(main_window, (char *)s.c124, (char *)s.c120, 0);
-                FUN_004de2e0((int)player_team, 0, 5, 0x14,
+                show_message(main_window, (char *)s.c124, (char *)s.c120, 0);
+                send_mail((int)player_team, 0, 5, 0x14,
                     teams[player_team].loan_borrow,
                     teams[player_team].loan_remaining,
                     teams[player_team].loan_races_left,
@@ -205,7 +205,7 @@ void FUN_00474390(void)
             FUN_0040d630(1);
         }
         else {
-            FUN_00406e20(0);
+            close_panel(0);
         }
     }
 }

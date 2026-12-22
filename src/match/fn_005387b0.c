@@ -10,7 +10,7 @@ extern int DAT_005487dc;
 extern int DAT_00589f1c;
 int FUN_00538030(int);
 int FUN_00537fc0(int, int, int, int, int);
-int FUN_00509e50(int);
+int set_cursor(int);
 int FUN_00538a50();
 int FUN_00538390(int);
 void FUN_00509b10(char *);
@@ -39,7 +39,7 @@ int FUN_005387b0(int param_1, int param_2)
         DAT_00589f00[network_player * 0x22 + 0x21] = 0;
         DAT_00589f00[network_player * 0x22] = 1;
     } else {
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         if (FUN_00538a50() == 0) {
             return 0;
         }

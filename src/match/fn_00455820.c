@@ -6,9 +6,9 @@
 #include "control.h"
 
 extern short DAT_00645d02;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int page_choice_3;
 extern unsigned char text_buffer;
 extern short player_team;
 extern unsigned char title_buffer;
@@ -17,12 +17,12 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
+int advance_game(char param_1);
 int FUN_0042cbf0();
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ea90(int a1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page_busy(int a1);
 int FUN_00450770(void);
-int FUN_00450ad0(void);
+int icon_bar_action(void);
 int FUN_00453950();
 int FUN_00453b20(void);
 unsigned int FUN_00459df0(int param_1);
@@ -61,7 +61,7 @@ void FUN_00455820(void)
     switch(active_control) {
     case 0:
         if ((DAT_00645d02 != 5) && (DAT_00645d02 != 7)) {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         break;
     case 1:
@@ -77,8 +77,8 @@ void FUN_00455820(void)
             FUN_00462e60(1);
         }
         else {
-            if (player_team == DAT_0069c994) {
-                if (FUN_004655a0(DAT_0069c994, DAT_0069c998) != 0) {
+            if (player_team == page_choice_1) {
+                if (FUN_004655a0(page_choice_1, page_choice_2) != 0) {
                     FUN_0045f220();
                 }
                 else {
@@ -89,7 +89,7 @@ void FUN_00455820(void)
                 _f.s1 = &title_buffer;
                 LoadStringA(app_instance, 0x1a04, &text_buffer, 0xff);
                 _f.s2 = &text_buffer;
-                FUN_0044d760(main_window, _f.s2, _f.s1, 0);
+                show_message(main_window, _f.s2, _f.s1, 0);
             }
         }
         return;
@@ -98,7 +98,7 @@ void FUN_00455820(void)
             FUN_00453950();
         }
         else if (DAT_00645d02 == 5) {
-            FUN_005135d0((int)player_team, DAT_0069c998, 0);
+            FUN_005135d0((int)player_team, page_choice_2, 0);
         }
         else if (DAT_00645d02 == 6) {
             FUN_00477b50();
@@ -111,20 +111,20 @@ void FUN_00455820(void)
         }
         return;
     case 4:
-        _f.result = FUN_00459df0(DAT_0069c998);
+        _f.result = FUN_00459df0(page_choice_2);
         break;
     default:
         _f.sel = ui_mode == 10 ? panel_controls[panel_control].value : page_controls[active_control].value;
         if (_f.sel >= 100) {
             FUN_0042cbf0();
-            FUN_00450ad0();
+            icon_bar_action();
             return;
         }
     }
-    if ((_f.result == 0) && (player_team == DAT_0069c994)) {
-        _f.valid = FUN_004655a0(DAT_0069c994, DAT_0069c998);
+    if ((_f.result == 0) && (player_team == page_choice_1)) {
+        _f.valid = FUN_004655a0(page_choice_1, page_choice_2);
     }
-    if (((((player_team == DAT_0069c994) || (active_control < 5)) || (active_control == 0x14)) ||
+    if (((((player_team == page_choice_1) || (active_control < 5)) || (active_control == 0x14)) ||
         (active_control == 0x15)) && (_f.valid != 0)) {
         switch(active_control) {
         case 0xe:
@@ -146,21 +146,21 @@ void FUN_00455820(void)
         case 0xc:
         case 0xd:
             if (active_control == 0xd) {
-                DAT_0069c99c = 10;
+                page_choice_3 = 10;
             }
             else {
-                DAT_0069c99c = active_control - 5;
+                page_choice_3 = active_control - 5;
             }
             FUN_0045a3c0();
             break;
         }
     }
-    else if (player_team != DAT_0069c994) {
+    else if (player_team != page_choice_1) {
         LoadStringA(app_instance, 0x1a07, &title_buffer, 0xff);
         _f.s3 = &title_buffer;
         LoadStringA(app_instance, 0x1a06, &text_buffer, 0xff);
         _f.s4 = &text_buffer;
-        FUN_0044d760(main_window, _f.s4, _f.s3, 0);
+        show_message(main_window, _f.s4, _f.s3, 0);
         active_control = 9999;
     }
     if (_f.valid == 0) {
@@ -168,6 +168,6 @@ void FUN_00455820(void)
     }
     if (_f.result == 1) {
         FUN_00453b20();
-        FUN_0044ea90(0);
+        show_page_busy(0);
     }
 }

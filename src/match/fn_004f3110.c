@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern int DAT_005b0220;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char team_names[];
 extern char DAT_006be750[];
 extern char DAT_006bec10[];
@@ -50,25 +50,25 @@ void FUN_004f3110(void)
     case 1:
         LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
         _f.local_b4 = (int)text_buffer;
-        sprintf((int)_f.local_a4, _f.local_b4, (int)(DAT_006bec10 + DAT_0069c998 * 0x24));
+        sprintf((int)_f.local_a4, _f.local_b4, (int)(DAT_006bec10 + page_choice_2 * 0x24));
         _f.local_ac = teams[_f.local_b0].tyre_supplier;
         break;
     case 2:
         LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
         _f.local_b8 = (int)text_buffer;
-        sprintf((int)_f.local_a4, _f.local_b8, (int)(DAT_006e8b10 + DAT_0069c998 * 0x24));
+        sprintf((int)_f.local_a4, _f.local_b8, (int)(DAT_006e8b10 + page_choice_2 * 0x24));
         _f.local_ac = teams[_f.local_b0].fuel_supplier;
         break;
     case 3:
         LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
         _f.local_bc = (int)text_buffer;
-        sprintf((int)_f.local_a4, _f.local_bc, (int)(DAT_006be750 + DAT_0069c998 * 0x24));
+        sprintf((int)_f.local_a4, _f.local_bc, (int)(DAT_006be750 + page_choice_2 * 0x24));
         _f.local_ac = teams[_f.local_b0].parts_supplier;
         break;
     case 4:
         LoadStringA(app_instance, 0x22ec, (int)text_buffer, 0xff);
         _f.local_c0 = (int)text_buffer;
-        sprintf((int)_f.local_a4, _f.local_c0, (int)(DAT_006dfa30 + DAT_0069c998 * 0x24));
+        sprintf((int)_f.local_a4, _f.local_c0, (int)(DAT_006dfa30 + page_choice_2 * 0x24));
         _f.local_ac = teams[_f.local_b0].security_adviser;
         break;
     }
@@ -95,7 +95,7 @@ void FUN_004f3110(void)
                 _f.local_ac = teams[_f.local_b0].security_adviser;
                 break;
             }
-            if (_f.local_ac == DAT_0069c998) {
+            if (_f.local_ac == page_choice_2) {
                 draw_panel_text((int)(team_names + teams[_f.local_b0].name * 0x14), _f.local_4 * 0x5a + _f.local_8, _f.local_c, 0, text_colour);
                 _f.local_4++;
                 _f.local_a8++;

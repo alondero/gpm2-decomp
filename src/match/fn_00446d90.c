@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -28,7 +28,7 @@ void FUN_00446d90(int param_1)
     FUN_0044af20(s.iVar2, s.iVar3, 0x10d, 0xaa, 0);
     text_colour = 0xdc;
     for (s.local_10 = 0; s.local_10 < 7; s.local_10 = s.local_10 + 1) {
-        LoadStringA(app_instance, DAT_0069c994 * 7 + s.local_10 + 7, &text_buffer, 0xff);
+        LoadStringA(app_instance, page_choice_1 * 7 + s.local_10 + 7, &text_buffer, 0xff);
         s.text = (int)&text_buffer;
         draw_text(s.text, s.iVar2 + 5, s.local_10 * 0x10 + s.iVar3 + 3, 0);
     }

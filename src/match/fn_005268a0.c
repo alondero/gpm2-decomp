@@ -11,15 +11,15 @@ extern short DAT_00645fe2;
 extern char DAT_00645fe6;
 extern short DAT_00646046;
 extern short DAT_00646048;
-extern short DAT_0066d26a;
+extern short car_count;
 extern char text_buffer;
 extern int main_window;
 extern int app_instance;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00405c90(unsigned char param_1);
-int FUN_00406630(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_00406770(unsigned char param_1);
-int FUN_004f7d80(int param_1, unsigned int param_2);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int add_panel_buttons(unsigned char param_1);
+int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
+int show_panel(unsigned char param_1);
+int store_window(int param_1, unsigned int param_2);
 unsigned int FUN_00511610();
 int FUN_005232f0(void);
 int FUN_00526b00(void);
@@ -40,7 +40,7 @@ void FUN_005268a0(void)
 
     f.local_f8 = 0;
     f.local_8 = 0;
-    for (; f.local_f8 < (DAT_0066d26a + 0); f.local_f8 = f.local_f8 + 1) {
+    for (; f.local_f8 < (car_count + 0); f.local_f8 = f.local_f8 + 1) {
         if ((cars[f.local_f8].status < 8) && (f.local_f8 >= 0)) {
             *(unsigned int *)((int)&f.local_f4 + f.local_8 * 6) = FUN_00527180(f.local_f8);
             f.abStack_f0[f.local_8 * 6] = (unsigned char)f.local_f8;
@@ -58,8 +58,8 @@ void FUN_005268a0(void)
     FUN_005232f0();
     LoadStringA(app_instance, 0x2687, &text_buffer, 0xff);
     f.string_ptr = (int)&text_buffer;
-    FUN_00405b30(f.string_ptr, 0x1e2, 0x170, 0, (void *)FUN_00526b00, (void *)FUN_00526d10);
-    FUN_00405c90(2);
+    open_panel(f.string_ptr, 0x1e2, 0x170, 0, (void *)FUN_00526b00, (void *)FUN_00526d10);
+    add_panel_buttons(2);
     for (f.local_f8 = 0; f.local_f8 < (int)(f.local_8 + 0); f.local_f8 = f.local_f8 + 1) {
         if (f.local_f8 >= 0xd) {
             f.local_100 = (f.local_f8 - 0xd) * 0x10;
@@ -67,8 +67,8 @@ void FUN_005268a0(void)
         else {
             f.local_100 = f.local_f8 << 4;
         }
-        FUN_00406630(f.local_f8, (((f.local_f8 < 0xd) - 1 & 0xcd) + 0x23) - (0xa + sizeof(char) - 1), f.local_100 + 0x24, 200, 0x10);
+        add_panel_hotspot(f.local_f8, (((f.local_f8 < 0xd) - 1 & 0xcd) + 0x23) - (0xa + sizeof(char) - 1), f.local_100 + 0x24, 200, 0x10);
     }
-    FUN_00406770(0);
-    FUN_004f7d80(0, main_window);
+    show_panel(0);
+    store_window(0, main_window);
 }

@@ -16,7 +16,7 @@ extern int network_player;
 extern char DAT_0071c810[];
 extern int DAT_0071c8c4;
 extern int DAT_0071c8d8;
-extern int FUN_00503930();
+extern int centre_window();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 extern int strcpy();
@@ -26,7 +26,7 @@ int __stdcall FUN_005361a0(int param_1, int param_2, int param_3, int param_4)
     switch (param_2) {
     case 0x110:
         DAT_005498c4 = 2;
-        FUN_00503930(param_1, DAT_005424ec);
+        centre_window(param_1, DAT_005424ec);
         return 1;
     case 0x111:
         switch ((unsigned int)param_3) {

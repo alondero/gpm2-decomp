@@ -7,16 +7,16 @@
 #include <windows.h>
 #undef sprintf
 #undef strcpy
+#include "team.h"
 #include "chassis.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern short DAT_0069ced0;
 extern short DAT_0069ced2;
 extern char DAT_0069ced4;
 extern short DAT_0069cefa;
 extern unsigned short DAT_0069cefc;
 extern int DAT_0069cf08;
-extern unsigned char DAT_0069f2a4;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -32,10 +32,10 @@ extern unsigned char *PTR_s_Electrical_System_0071d330;
 extern char s__s__s_0071a908[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00411bf0(unsigned char *param_1);
-unsigned char * FUN_0045b630(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
-unsigned char * FUN_004c9950(int param_1, int param_2);
+unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
+unsigned char * newest_part(int param_1, int param_2);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
 int strcpy();
@@ -83,15 +83,15 @@ void FUN_004df870(void)
     pp = 0x5a;
     iii = 0x118;
     fff = 0x19a;
-    if (DAT_0069c994 == 3) {
-        FUN_0040bd30(0x6a);
+    if (page_choice_1 == 3) {
+        draw_page_background(0x6a);
     }
     else {
-        FUN_0040bd30(0x30);
+        draw_page_background(0x30);
     }
     text_colour = 0xb;
-    if (DAT_0069c994 == 3) {
-        LoadStringA(app_instance, (unsigned int)DAT_0069f2a4, &title_buffer, 0xff);
+    if (page_choice_1 == 3) {
+        LoadStringA(app_instance, (unsigned int)teams[0].field_774, &title_buffer, 0xff);
         nn = &title_buffer;
         strcpy(qq, nn);
         FUN_00411bf0(qq);
@@ -107,7 +107,7 @@ void FUN_004df870(void)
     LoadStringA(app_instance, 0x3b3a, &text_buffer, 0xff);
     kk = &text_buffer;
     FUN_004e4810(kk, ccc, 0x2d, 0x38);
-    if (DAT_0069c994 != 3) {
+    if (page_choice_1 != 3) {
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x104b, &text_buffer, 0xff);
         aaa = &text_buffer;
@@ -116,7 +116,7 @@ void FUN_004df870(void)
         hh = &text_buffer;
         draw_text(hh, iii, 0x4f, 0);
     }
-    if (DAT_0069c994 == 0) {
+    if (page_choice_1 == 0) {
         tt = 0x5f;
         for (jjj = 0; jjj <= 7; jjj = jjj + 1) {
             if (((jjj != 0x10) && (jjj != 0x12)) && (jjj != 10)) {
@@ -137,7 +137,7 @@ void FUN_004df870(void)
                 }
                 else {
                     sprintf(ccc, &DAT_0071a910,
-                        FUN_0045b630(0, 0, jjj, (int)*(char *)((int)&DAT_0069ced4 + jjj), &aa));
+                        part_name(0, 0, jjj, (int)*(char *)((int)&DAT_0069ced4 + jjj), &aa));
                     draw_text(ccc, iii, tt, 0);
                 }
                 text_colour = 0xdc;
@@ -147,9 +147,9 @@ void FUN_004df870(void)
                     draw_text(uu, fff, tt, 0);
                 }
 
-                FUN_0045b630((int)player_team, 0, jjj, 0, &ww);
+                part_name((int)player_team, 0, jjj, 0, &ww);
                 if ((unsigned char)(&DAT_00715f80)[jjj] - 1 == ww) {
-                    ww = FUN_004c9950((int)player_team, jjj);
+                    ww = newest_part((int)player_team, jjj);
                 }
                 if (*(char *)((int)&DAT_0069ced4 + jjj) < ww) {
                     draw_picture(2, jj, tt - 2, 0x14, 0x14, &DAT_006f7390);
@@ -161,7 +161,7 @@ void FUN_004df870(void)
             }
         }
     }
-    else if (DAT_0069c994 == 2) {
+    else if (page_choice_1 == 2) {
         LoadStringA(app_instance, 0x1050, &text_buffer, 0xff);
         bb = &text_buffer;
         draw_text(bb, pp, 0x5f, 0);
@@ -229,7 +229,7 @@ void FUN_004df870(void)
             tt = tt + 0x10;
         }
     }
-    else if (DAT_0069c994 == 1) {
+    else if (page_choice_1 == 1) {
         tt = 0x5f;
         for (jjj = 0xb; jjj < 0x13; jjj = jjj + 1) {
             if ((jjj != 0x12) && (jjj != 0x10)) {
@@ -250,7 +250,7 @@ void FUN_004df870(void)
                 }
                 else {
                     sprintf(ccc, &DAT_0071a914,
-                        FUN_0045b630(0, 0, jjj, (int)*(char *)((int)&DAT_0069ced4 + jjj), &aa));
+                        part_name(0, 0, jjj, (int)*(char *)((int)&DAT_0069ced4 + jjj), &aa));
                     FUN_00411bf0(ccc);
                     draw_text(ccc, iii, tt, 0);
                 }
@@ -261,9 +261,9 @@ void FUN_004df870(void)
                     draw_text(cc, fff, tt, 0);
                 }
 
-                FUN_0045b630((int)player_team, 0, jjj, 0, &ww);
+                part_name((int)player_team, 0, jjj, 0, &ww);
                 if ((unsigned char)(&DAT_00715f80)[jjj] - 1 == ww) {
-                    ww = FUN_004c9950((int)player_team, jjj);
+                    ww = newest_part((int)player_team, jjj);
                 }
                 if (*(char *)((int)&DAT_0069ced4 + jjj) < ww) {
                     draw_picture(2, jj, tt - 2, 0x14, 0x14, &DAT_006f7390);
@@ -275,9 +275,9 @@ void FUN_004df870(void)
             }
         }
     }
-    else if (DAT_0069c994 == 3) {
+    else if (page_choice_1 == 3) {
         tt = 0x5f;
-        aa = (DAT_0069f2a4 - 1) * 7 + 7;
+        aa = (teams[0].field_774 - 1) * 7 + 7;
         text_colour = 0xdc;
         for (jjj = 0; jjj < 7; jjj = jjj + 1) {
             LoadStringA(app_instance, aa, &text_buffer, 0xff);

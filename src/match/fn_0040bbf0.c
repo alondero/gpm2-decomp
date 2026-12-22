@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern short player_team;
-int FUN_0040d760(void);
+int load_team_logo(void);
 
 void FUN_0040bbf0(void)
 {
@@ -20,5 +20,5 @@ void FUN_0040bbf0(void)
             found = 1;
         }
     } while (found == 0);
-    FUN_0040d760();
+    load_team_logo();
 }

@@ -5,10 +5,10 @@
 #include <windows.h>
 
 extern short DAT_00645d02;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_006dc704;
-extern int DAT_006e8ed0;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int control_pictures;
+extern int page_button_pictures;
 extern int graphics_buffer;
 extern int DAT_006f7378;
 extern char s_colflags_edy_007178fc[];
@@ -24,8 +24,8 @@ int FUN_0050bbd0(unsigned int param_1, int param_2);
 
 void FUN_00458c60(void)
 {
-    DAT_006dc704 = DAT_006e8ed0;
-    load_file(s_lrgdaid_edy_007178f0, DAT_006e8ed0, 0xce40);
+    control_pictures = page_button_pictures;
+    load_file(s_lrgdaid_edy_007178f0, page_button_pictures, 0xce40);
     load_file(s_colflags_edy_007178fc, graphics_buffer + 15000, 0x1b80);
     load_file(s_plusneg_edy_0071790c, DAT_006f7378 + 0x9060, 0x300);
     load_file(s_extext_edy_00717918, DAT_006f7378 + 0x3de0, 0x2940);
@@ -34,12 +34,12 @@ void FUN_00458c60(void)
         load_file_block(s_general_edy_00717930, DAT_006f7378 + 0x5280, 0x14a0, 4);
     }
     if (DAT_00645d02 == 5) {
-        DAT_0069c998 = FUN_0050bbd0(DAT_0069c994, DAT_0069c998);
+        page_choice_2 = FUN_0050bbd0(page_choice_1, page_choice_2);
     }
     else if (DAT_00645d02 == 7) {
     }
     else {
-        DAT_0069c998 = 0;
+        page_choice_2 = 0;
     }
     FUN_00458d90();
 }

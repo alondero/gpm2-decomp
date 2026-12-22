@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a63b0.
 
-extern char DAT_00697438;
+extern char currency_symbol;
 extern char DAT_0069eb10[];
 extern int DAT_00718b60;
-int FUN_004a6450(char, int, int, int);
+int format_money(char, int, int, int);
 
-char *FUN_004a63b0(int param_1)
+char *money_text_2(int param_1)
 {
-    FUN_004a6450(DAT_00697438, DAT_0069eb10, &DAT_00718b60, param_1);
+    format_money(currency_symbol, DAT_0069eb10, &DAT_00718b60, param_1);
     return DAT_0069eb10;
 }

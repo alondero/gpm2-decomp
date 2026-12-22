@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00438bd0.
 
-extern char DAT_006b65f0[];
+#include "track.h"
+
 extern char text_buffer[];
 extern int app_instance;
 extern char DAT_00716370[];
@@ -65,7 +66,6 @@ extern char DAT_00716808[];
 extern char DAT_00716814[];
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int strcpy();
-struct block_148 { char bytes[148]; };
 
 void FUN_00438bd0(void)
 {
@@ -161,7 +161,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x51;
     _f.local_1 = 1;
     _f.local_3a = 0xffff;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Buenos Aires");
     _f.local_80 = 7;
@@ -195,7 +195,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0xf1;
     _f.local_1 = 2;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Imola");
     _f.local_80 = 8;
@@ -229,7 +229,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x112;
     _f.local_1 = 2;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Catalunya");
     _f.local_80 = 1;
@@ -263,7 +263,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x1c4;
     _f.local_1 = 2;
     _f.local_3a = 0xffff;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Monte Carlo");
     _f.local_80 = 0xc;
@@ -297,7 +297,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x3b8;
     _f.local_1 = 1;
     _f.local_3a = 0xffff;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Montreal");
     _f.local_80 = 5;
@@ -331,7 +331,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x295;
     _f.local_1 = 3;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Magny-Cours");
     _f.local_80 = 9;
@@ -365,7 +365,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0xe1;
     _f.local_1 = 3;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Silverstone");
     _f.local_80 = 0xd;
@@ -399,7 +399,7 @@ void FUN_00438bd0(void)
     _f.local_2 = 1;
     _f.local_1 = 3;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Hockenheim");
     _f.local_80 = 2;
@@ -433,7 +433,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x181;
     _f.local_1 = 2;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Spa");
     _f.local_80 = 3;
@@ -467,7 +467,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x188;
     _f.local_1 = 3;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Monza");
     _f.local_80 = 6;
@@ -501,7 +501,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x1ce;
     _f.local_1 = 4;
     _f.local_3a = 1;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Estoril");
     _f.local_80 = 0xb;
@@ -535,7 +535,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x219;
     _f.local_1 = 2;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Nurburgring");
     _f.local_80 = 2;
@@ -569,7 +569,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x2e2;
     _f.local_1 = 4;
     _f.local_3a = 1;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Aida");
     _f.local_80 = 4;
@@ -603,7 +603,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0xb;
     _f.local_1 = 2;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Suzuka");
     _f.local_80 = 4;
@@ -637,7 +637,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x13;
     _f.local_1 = 3;
     _f.local_3a = 1;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Melbourne");
     _f.local_80 = 0xa;
@@ -679,7 +679,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x270f;
     _f.local_1 = 2;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Hungaroring");
     _f.local_80 = 0xe;
@@ -713,7 +713,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x3d6;
     _f.local_1 = 2;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Adelaide");
     _f.local_80 = 0xa;
@@ -747,7 +747,7 @@ void FUN_00438bd0(void)
     _f.local_32 = 0x1f9;
     _f.local_1 = 2;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Jerez");
     _f.local_80 = 1;
@@ -789,7 +789,7 @@ void FUN_00438bd0(void)
     _f.local_2 = 0;
     _f.local_1 = 3;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
     strcpy((int)_f.local_94, "Kyalami");
     _f.local_80 = 0x14;
@@ -831,6 +831,6 @@ void FUN_00438bd0(void)
     _f.local_32 = 0;
     _f.local_1 = 3;
     _f.local_3a = 0;
-    *(struct block_148 *)(DAT_006b65f0 + _f.local_98 * 0x94) = *(struct block_148 *)_f.local_94;
+    tracks[_f.local_98] = *(struct track *)_f.local_94;
     _f.local_98++;
 }

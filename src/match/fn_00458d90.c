@@ -6,7 +6,7 @@
 #include "team.h"
 
 extern short DAT_00645d02;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char text_buffer;
 extern short player_team;
 extern int app_instance;
@@ -17,13 +17,13 @@ extern char DAT_00717948;
 extern char DAT_0071794c;
 extern char DAT_00717950;
 extern char DAT_00717954;
-int FUN_00407550(void);
-int FUN_0040bd00(void);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_00450010(int param_1);
-int FUN_004508b0(void);
+int no_key_action(void);
+int ignore_key(void);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int show_page(unsigned int param_1);
+int disable_control(int param_1);
+int add_icon_bar(void);
 int FUN_00459110(void);
 int FUN_00459890(void);
 int FUN_004e06a0(int param_1);
@@ -54,48 +54,48 @@ void FUN_00458d90(void)
     local_4c[7] = 0x136;
     local_4c[8] = 0x136;
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
-        FUN_0044e0e0(FUN_00459110, FUN_00459890, FUN_00407550);
+        open_page(FUN_00459110, FUN_00459890, no_key_action);
     }
     else {
-        FUN_0044e0e0(FUN_00459110, FUN_00459890, FUN_0040bd00);
+        open_page(FUN_00459110, FUN_00459890, ignore_key);
     }
     if (DAT_00645d02 == 6) {
-        FUN_0044e240(0, &DAT_00717940, 0x23a, 0x167, 4, 0x71, 0, 0xfffffff7, 0);
-        FUN_0044e240(0, &DAT_00717944, 0x23a, 0x135, 4, 0x66, 0, 0xfffffff5, 0);
+        add_control(0, &DAT_00717940, 0x23a, 0x167, 4, 0x71, 0, 0xfffffff7, 0);
+        add_control(0, &DAT_00717944, 0x23a, 0x135, 4, 0x66, 0, 0xfffffff5, 0);
     }
     else {
-        FUN_0044e240(0, &DAT_00717948, 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
+        add_control(0, &DAT_00717948, 0x23a, 0x167, 4, 0x6c, 0, 0xfffffff7, 0);
         LoadStringA(app_instance, 0x19e7, &text_buffer, 0xff);
         ss = &text_buffer;
-        FUN_0044e240(0, ss, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
-        FUN_00450010(control_count - 1);
+        add_control(0, ss, 0x1e0, 0x1a9, 2, 0x70, 1, 0, 0);
+        disable_control(control_count - 1);
     }
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
-        FUN_00450010(control_count - 1);
-        FUN_00450010(control_count - 2);
+        disable_control(control_count - 1);
+        disable_control(control_count - 2);
     }
-    FUN_0044e240(0, &DAT_0071794c, 0x23a, 0x199, 4, 0x400d, 0, 0xfffffff9, 0);
-    FUN_0044e240(0, &DAT_00717950, 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
+    add_control(0, &DAT_0071794c, 0x23a, 0x199, 4, 0x400d, 0, 0xfffffff9, 0);
+    add_control(0, &DAT_00717950, 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 6)) {
-        FUN_00450010(control_count - 1);
+        disable_control(control_count - 1);
     }
     for (; local_50 < 9; local_50 = local_50 + 1) {
-        FUN_0044e240(local_50, &DAT_00717954, local_4c[local_50 + 9], local_4c[local_50], 0, local_50 + 0x31,
+        add_control(local_50, &DAT_00717954, local_4c[local_50 + 9], local_4c[local_50], 0, local_50 + 0x31,
             0, local_50 * 2 + 1, 0);
-        if ((teams[DAT_0069c994].line_progress[local_50] != 0) && (player_team == DAT_0069c994)
+        if ((teams[page_choice_1].line_progress[local_50] != 0) && (player_team == page_choice_1)
             ) {
         }
         else {
-            FUN_00450010(control_count - 1);
+            disable_control(control_count - 1);
         }
     }
     if (DAT_00645d02 == 0) {
-        FUN_004508b0();
+        add_icon_bar();
     }
     if (teams[player_team].difficulty != 0) {
-        FUN_00450010(1);
+        disable_control(1);
     }
-    FUN_0044ead0(0);
+    show_page(0);
     if (DAT_00645d02 == 0) {
         FUN_004e06a0(0x18);
     }

@@ -10,8 +10,8 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern int app_instance;
-int FUN_00441710(int param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int find_mechanic(int param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004c1760(int param_1, int param_2);
 
 unsigned int FUN_004c17b0(int param_1, int param_2)
@@ -24,12 +24,12 @@ unsigned int FUN_004c17b0(int param_1, int param_2)
         pcVar3 = &title_buffer;
         LoadStringA(app_instance, 0x1afe, &text_buffer, 0xff);
         pcVar4 = &text_buffer;
-        FUN_0044d760(main_window, pcVar4, pcVar3, 0);
+        show_message(main_window, pcVar4, pcVar3, 0);
         teams[param_1].field_626++;
 
         if (teams[param_1].field_626 == 25) {
-            if (0 < mechanics[FUN_00441710(param_1)].morale) {
-                (mechanics[FUN_00441710(param_1)].morale)--;
+            if (0 < mechanics[find_mechanic(param_1)].morale) {
+                (mechanics[find_mechanic(param_1)].morale)--;
             }
         }
         return 0;

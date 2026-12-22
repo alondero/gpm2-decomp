@@ -10,7 +10,7 @@ int FUN_00407840();
 int FUN_004edd10();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_00407920()
+void stop_page_timer()
 {
     DAT_00715068 = 0;
     KillTimer(main_window, 1);

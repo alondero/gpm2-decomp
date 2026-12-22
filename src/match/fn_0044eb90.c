@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0044eb90.
 
 extern char DAT_00651b80[];
-extern char DAT_00690a10[];
+extern char page_text[];
 extern int DAT_00692f6c;
 extern char DAT_00692f70[];
 extern char DAT_00692f74[];
@@ -19,7 +19,7 @@ extern char DAT_00692fa0[];
 extern char DAT_00692fa4[];
 extern char DAT_00692fa8[];
 extern char DAT_00692fac[];
-extern int DAT_00695f14;
+extern int focused_control;
 extern char DAT_006b9560[];
 extern char DAT_006db300[];
 extern char text_colour;
@@ -32,12 +32,12 @@ extern int draw_picture();
 extern int FUN_004097f0();
 extern int FUN_00409980();
 extern int FUN_0044ac50();
-extern int FUN_0044d670();
+extern int refresh_area();
 extern int show_area();
 extern int FUN_0044f3c0();
 extern int FUN_0046f3a0();
 
-void FUN_0044eb90(int param_1, int param_2)
+void draw_control(int param_1, int param_2)
 {
 #pragma pack(push, 1)
     struct {
@@ -113,22 +113,22 @@ void FUN_0044eb90(int param_1, int param_2)
                             if ((param_2 & 4) != 0) {
                                 return;
                             }
-                            FUN_0044d670(*(int *)(DAT_00692f74 + (param_1 << 6)), *(int *)(DAT_00692f78 + (param_1 << 6)), *(int *)(DAT_00692fa8 + (param_1 << 6)), *(int *)(DAT_00692f80 + (param_1 << 6)) + 1);
+                            refresh_area(*(int *)(DAT_00692f74 + (param_1 << 6)), *(int *)(DAT_00692f78 + (param_1 << 6)), *(int *)(DAT_00692fa8 + (param_1 << 6)), *(int *)(DAT_00692f80 + (param_1 << 6)) + 1);
                             return;
                         }
                         else {
                             if (*(int *)(DAT_00692f70 + (param_1 << 6)) == 3) {
-                                FUN_0046f3a0(param_1, *(int *)(DAT_00692f8c + (param_1 << 6)), (int)(DAT_00690a10 + param_1 * 0x32), *(int *)(DAT_00692f90 + (param_1 << 6)));
+                                FUN_0046f3a0(param_1, *(int *)(DAT_00692f8c + (param_1 << 6)), (int)(page_text + param_1 * 0x32), *(int *)(DAT_00692f90 + (param_1 << 6)));
                                 if ((param_2 & 4) != 0) {
                                     return;
                                 }
-                                FUN_0044d670(*(int *)(DAT_00692f74 + (param_1 << 6)), *(int *)(DAT_00692f78 + (param_1 << 6)), *(int *)(DAT_00692fa8 + (param_1 << 6)), *(int *)(DAT_00692f80 + (param_1 << 6)) + 1);
+                                refresh_area(*(int *)(DAT_00692f74 + (param_1 << 6)), *(int *)(DAT_00692f78 + (param_1 << 6)), *(int *)(DAT_00692fa8 + (param_1 << 6)), *(int *)(DAT_00692f80 + (param_1 << 6)) + 1);
                                 return;
                             }
                             else {
                                 if (*(int *)(DAT_00692f70 + (param_1 << 6)) == 0xb) {
                                     FUN_0044ac50(param_1, 0);
-                                    if (DAT_00695f14 == param_1) {
+                                    if (focused_control == param_1) {
                                         FUN_0044f3c0(param_1, param_2, 0);
                                     }
                                     if ((param_2 & 4) != 0) {
@@ -175,7 +175,7 @@ void FUN_0044eb90(int param_1, int param_2)
                 if ((*(int *)(DAT_00692fac + (param_1 << 6)) & 2) != 0) {
                     draw_picture(0, _f.local_14 + 0xa, _f.local_20 + 4, 0x28, 0x24, (int)DAT_006b9560);
                 }
-                if (DAT_00695f14 == param_1) {
+                if (focused_control == param_1) {
                     _f.local_28 -= 5;
                     _f.local_2c -= 5;
                     _f.local_18 += 0xa;
@@ -186,11 +186,11 @@ void FUN_0044eb90(int param_1, int param_2)
             text_colour = 0xb;
             if (*(int *)(DAT_00692f70 + (param_1 << 6)) == 2) {
                 _f.local_c += 0x28;
-                draw_text((int)(DAT_00690a10 + param_1 * 0x32), _f.local_c, _f.local_20 + 8, 0xb);
+                draw_text((int)(page_text + param_1 * 0x32), _f.local_c, _f.local_20 + 8, 0xb);
             }
             else {
                 _f.local_c = *(int *)(DAT_00692f8c + (param_1 << 6)) + _f.local_4;
-                draw_text((int)(DAT_00690a10 + param_1 * 0x32), _f.local_c, *(int *)(DAT_00692f78 + (param_1 << 6)) + _f.local_8 + 8, 0xb);
+                draw_text((int)(page_text + param_1 * 0x32), _f.local_c, *(int *)(DAT_00692f78 + (param_1 << 6)) + _f.local_8 + 8, 0xb);
             }
             if (*(int *)(DAT_00692fa0 + (param_1 << 6)) != 0) {
                 draw_line(*(int *)(DAT_00692fa4 + (param_1 << 6)) + _f.local_c - 1, *(int *)(DAT_00692f78 + (param_1 << 6)) + _f.local_8 + 0x13, *(int *)(DAT_00692fa0 + (param_1 << 6)) + *(int *)(DAT_00692fa4 + (param_1 << 6)) + _f.local_c - 1, *(int *)(DAT_00692f78 + (param_1 << 6)) + _f.local_8 + 0x13, 0xa);
@@ -200,7 +200,7 @@ void FUN_0044eb90(int param_1, int param_2)
         if ((param_2 & 4) != 0) {
         }
         else {
-            FUN_0044d670(*(int *)(DAT_00692f74 + (param_1 << 6)), *(int *)(DAT_00692f78 + (param_1 << 6)), *(int *)(DAT_00692fa8 + (param_1 << 6)), *(int *)(DAT_00692f80 + (param_1 << 6)) + 4);
+            refresh_area(*(int *)(DAT_00692f74 + (param_1 << 6)), *(int *)(DAT_00692f78 + (param_1 << 6)), *(int *)(DAT_00692fa8 + (param_1 << 6)), *(int *)(DAT_00692f80 + (param_1 << 6)) + 4);
         }
     }
 }

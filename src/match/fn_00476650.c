@@ -4,14 +4,14 @@
 #include "team.h"
 
 extern char DAT_00692f74[];
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char DAT_0069eea0[];
 extern int mouse_x;
 extern short player_team;
 extern int active_control;
-extern int FUN_00409dc0();
-extern int FUN_0044ead0();
-extern int FUN_00450ad0();
+extern int advance_game();
+extern int show_page();
+extern int icon_bar_action();
 extern int FUN_004757b0();
 extern int FUN_00476520();
 extern int FUN_00476ab0();
@@ -31,38 +31,38 @@ void FUN_00476650(void)
 
     switch (active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         return;
     case 1:
-        if (DAT_0069c994 > 0) {
-            DAT_0069c994--;
+        if (page_choice_1 > 0) {
+            page_choice_1--;
         }
         else {
-            DAT_0069c994 = 2;
+            page_choice_1 = 2;
         }
-        FUN_0044ead0(0);
+        show_page(0);
         return;
     case 2:
-        if (DAT_0069c994 >= 2) {
-            DAT_0069c994 = 0;
+        if (page_choice_1 >= 2) {
+            page_choice_1 = 0;
         }
         else {
-            DAT_0069c994++;
+            page_choice_1++;
         }
-        FUN_0044ead0(0);
+        show_page(0);
         return;
     case 3:
         FUN_004757b0();
         return;
     case 4:
-        if (teams[player_team].line_share[DAT_0069c994].overall < 0x64) {
-            (teams[player_team].line_share[DAT_0069c994].overall)++;
+        if (teams[player_team].line_share[page_choice_1].overall < 0x64) {
+            (teams[player_team].line_share[page_choice_1].overall)++;
         }
         FUN_00476520(1);
         return;
     case 5:
-        if (teams[player_team].line_share[DAT_0069c994].overall > 0) {
-            (teams[player_team].line_share[DAT_0069c994].overall)--;
+        if (teams[player_team].line_share[page_choice_1].overall > 0) {
+            (teams[player_team].line_share[page_choice_1].overall)--;
         }
         FUN_00476520(1);
         return;
@@ -75,8 +75,8 @@ void FUN_00476650(void)
     case 0x18:
     case 0x1b:
     case 0x1e:
-        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + DAT_0069c994 * 0x18) < 0x64 && FUN_00476ab0(player_team, DAT_0069c994) > 0) {
-            (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + DAT_0069c994 * 0x18))++;
+        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + page_choice_1 * 0x18) < 0x64 && FUN_00476ab0(player_team, page_choice_1) > 0) {
+            (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 6) / 3 * 2 + page_choice_1 * 0x18))++;
         }
         return;
     case 7:
@@ -88,8 +88,8 @@ void FUN_00476650(void)
     case 0x19:
     case 0x1c:
     case 0x1f:
-        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 7) / 3 * 2 + DAT_0069c994 * 0x18) > 0) {
-            (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 7) / 3 * 2 + DAT_0069c994 * 0x18))--;
+        if (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 7) / 3 * 2 + page_choice_1 * 0x18) > 0) {
+            (*(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 7) / 3 * 2 + page_choice_1 * 0x18))--;
         }
         return;
     case 8:
@@ -102,8 +102,8 @@ void FUN_00476650(void)
     case 0x1d:
     case 0x20:
         _f.local_18 = mouse_x - (*(int *)(DAT_00692f74 + (active_control << 6)) + 0xa);
-        _f.local_10 = FUN_00476ab0(player_team, DAT_0069c994);
-        _f.local_c = *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + DAT_0069c994 * 0x18);
+        _f.local_10 = FUN_00476ab0(player_team, page_choice_1);
+        _f.local_c = *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18);
         _f.local_14 = (active_control - 8) / 3;
         _f.local_8 = 0x82;
         _f.local_4 = _f.local_14 * 0x14 + 0x82;
@@ -111,11 +111,11 @@ void FUN_00476650(void)
         if (_f.local_18 - _f.local_c > _f.local_10) {
             _f.local_18 = ((&_f.local_c)[0] + 0) + _f.local_10;
         }
-        *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + DAT_0069c994 * 0x18) = _f.local_18;
+        *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18) = _f.local_18;
         return;
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         return;
     }
 }

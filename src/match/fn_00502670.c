@@ -6,7 +6,7 @@ extern int DAT_0056c6c8;
 extern int DAT_0056c6cc;
 extern int DAT_0057b294;
 extern int network_player;
-extern int DAT_00695f00;
+extern int page_draw;
 extern char DAT_006b4756;
 extern int DAT_006b7584;
 extern char text_buffer[];
@@ -14,9 +14,9 @@ extern short player_team;
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
-extern int FUN_0040b0a0();
+extern int show_main_page();
 extern int FUN_0041f930();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_00479430();
 extern int FUN_004a3e30();
 extern int FUN_004a3e80();
@@ -96,10 +96,10 @@ void FUN_00502670(int param_1)
             if (_f.local_8 != 0) {
                 LoadStringA(app_instance, 0x3b26, (int)text_buffer, 0xff);
                 _f.local_14 = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_14, "Grand Prix Manager 2", 0);
-                if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_004259c0 && DAT_006b7584 == 0xa) {
+                show_message(main_window, _f.local_14, "Grand Prix Manager 2", 0);
+                if (ui_mode == 0xb && page_draw == (int)DAT_004259c0 && DAT_006b7584 == 0xa) {
                     player_team = network_player;
-                    FUN_0040b0a0();
+                    show_main_page();
                 }
             }
             else {

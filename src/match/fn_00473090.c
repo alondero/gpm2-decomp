@@ -27,14 +27,14 @@ void FUN_00473090(int param_1, int param_2, unsigned int param_3, int param_4)
     }
     if (ui_mode == 10) {
         for (; f.index <= param_2; f.index++) {
-            panel_controls[f.index].field_24 = ((param_3 < 1) ? 0 : 2) + f.width;
-            panel_controls[f.index].field_20 = panel_controls[f.index].field_24 - 1;
+            panel_controls[f.index].picture = ((param_3 < 1) ? 0 : 2) + f.width;
+            panel_controls[f.index].pressed_picture = panel_controls[f.index].picture - 1;
         }
     }
     else {
         for (; f.index <= param_2; f.index++) {
-            page_controls[f.index].field_24 = ((param_3 < 1) ? 0 : 2) + f.width;
-            page_controls[f.index].field_20 = page_controls[f.index].field_24 - 1;
+            page_controls[f.index].picture = ((param_3 < 1) ? 0 : 2) + f.width;
+            page_controls[f.index].pressed_picture = page_controls[f.index].picture - 1;
         }
     }
 }

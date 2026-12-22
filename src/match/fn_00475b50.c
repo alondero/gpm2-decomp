@@ -3,22 +3,21 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "team.h"
 
 extern int DAT_00692fd4;
 extern int DAT_00693014;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int graphics_buffer;
 extern int app_instance;
 extern unsigned char *PTR_s_Active_Suspension_0071e6f8;
-extern int _DAT_00692fd0;
-extern int _DAT_00693010;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00475ec0(int param_1, int param_2, unsigned char param_3);
 int FUN_00476520(int param_1);
 
@@ -40,9 +39,9 @@ void FUN_00475b50(void)
 #pragma pack(pop)
 
     text_colour = 0xb;
-    switch (DAT_0069c994) {
+    switch (page_choice_1) {
     case 0:
-        FUN_0040bd30(0x14);
+        draw_page_background(0x14);
         LoadStringA(app_instance, 0x17f2, &text_buffer, 0xff);
         _f.slot0 = &text_buffer;
         draw_text(_f.slot0, 0x1e, 0x40, 6);
@@ -50,11 +49,11 @@ void FUN_00475b50(void)
         LoadStringA(app_instance, 0x17f3, &text_buffer, 0xff);
         _f.slot1 = &text_buffer;
         _f.iVar1 = draw_text(_f.slot1, 0x1e, 0x5a, 0);
-        DAT_00692fd4 = 0xf;
-        DAT_00693014 = 0x13;
+        page_controls[1].picture = 0xf;
+        page_controls[2].picture = 0x13;
         break;
     case 2:
-        FUN_0040bd30(0x15);
+        draw_page_background(0x15);
         LoadStringA(app_instance, 0x17f4, &text_buffer, 0xff);
         _f.slot4 = &text_buffer;
         draw_text(_f.slot4, 0x1e, 0x40, 6);
@@ -62,11 +61,11 @@ void FUN_00475b50(void)
         LoadStringA(app_instance, 0x17f5, &text_buffer, 0xff);
         _f.slot5 = &text_buffer;
         _f.iVar1 = draw_text(_f.slot5, 0x1e, 0x5a, 0);
-        DAT_00692fd4 = 0x13;
-        DAT_00693014 = 0x11;
+        page_controls[1].picture = 0x13;
+        page_controls[2].picture = 0x11;
         break;
     case 1:
-        FUN_0040bd30(0x16);
+        draw_page_background(0x16);
         LoadStringA(app_instance, 0x17f6, &text_buffer, 0xff);
         _f.slot2 = &text_buffer;
         draw_text(_f.slot2, 0x1e, 0x40, 6);
@@ -74,19 +73,19 @@ void FUN_00475b50(void)
         LoadStringA(app_instance, 0x17f7, &text_buffer, 0xff);
         _f.slot3 = &text_buffer;
         _f.iVar1 = draw_text(_f.slot3, 0x1e, 0x5a, 0);
-        DAT_00692fd4 = 0x11;
-        DAT_00693014 = 0xf;
+        page_controls[1].picture = 0x11;
+        page_controls[2].picture = 0xf;
         break;
     }
-    _DAT_00692fd0 = DAT_00692fd4 - 1;
-    _DAT_00693010 = DAT_00693014 - 1;
+    page_controls[1].pressed_picture = DAT_00692fd4 - 1;
+    page_controls[2].pressed_picture = DAT_00693014 - 1;
     LoadStringA(app_instance, 0x17f8, &text_buffer, 0xff);
     _f.slot6 = &text_buffer;
     draw_text(_f.slot6, 0x1e, 0x6a, 0);
     LoadStringA(app_instance, 0x17f9, &text_buffer, 0xff);
     _f.slot7 = &text_buffer;
     draw_text(_f.slot7, 0x1e, 0x7a, 0);
-    for (_f.local_c = 0; _f.local_c < teams[player_team].line_share[DAT_0069c994].active_lines
+    for (_f.local_c = 0; _f.local_c < teams[player_team].line_share[page_choice_1].active_lines
         ; _f.local_c = _f.local_c + 1) {
         FUN_00475ec0(_f.local_c, 0, 0);
         text_colour = 100;

@@ -16,8 +16,8 @@ extern unsigned char DAT_007170c4;
 extern unsigned char DAT_007170cc;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_0040bd30(char param_1);
-int FUN_00411340(int param_1);
+int draw_page_background(char param_1);
+int draw_panel_title(int param_1);
 int sprintf();
 int strcpy();
 
@@ -38,8 +38,8 @@ void FUN_0043e1b0(void)
 
     f.loop = 0;
     f.dead = 1;
-    FUN_0040bd30(99);
-    FUN_00411340(0);
+    draw_page_background(99);
+    draw_panel_title(0);
     LoadStringA(app_instance, 0x1195, &text_buffer, 0xff);
     f.cache1 = (int)&text_buffer;
     draw_panel_text(f.cache1, 0x17, 0xf2, 0, 0xdc);

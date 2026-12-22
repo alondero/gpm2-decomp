@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004faff0.
 
+#include "track.h"
 #include "team.h"
 
-extern unsigned char DAT_0066d188;
-extern char DAT_00690a10;
+extern char page_text;
 extern short player_team;
 extern char DAT_0071b600;
-int FUN_0044eb90(int param_1, unsigned int param_2);
+int draw_control(int param_1, unsigned int param_2);
 int FUN_004fb250(int param_1);
 int sprintf();
 
@@ -17,8 +17,8 @@ void FUN_004faff0(char param_1)
         teams[player_team].training_area = param_1;
         FUN_004fb250(1);
         if (param_1 == 4) {
-            sprintf((char *)&DAT_00690a10 + 0x1c2, &DAT_0071b600, (unsigned int)DAT_0066d188);
-            FUN_0044eb90(9, 0);
+            sprintf((char *)&page_text + 0x1c2, &DAT_0071b600, (unsigned int)session_track.laps);
+            draw_control(9, 0);
         }
     }
 }

@@ -5,7 +5,7 @@
 
 extern char DAT_005beb92[];
 extern char DAT_005beb96[];
-extern int DAT_0069c99c;
+extern int page_choice_3;
 extern char text_buffer[];
 extern char text_colour;
 extern char DAT_006dfa30[];
@@ -13,7 +13,7 @@ extern char title_buffer[];
 extern int app_instance;
 extern char DAT_0071e648[];
 extern int draw_text();
-extern int FUN_00427c40();
+extern int draw_coloured_panel_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -43,7 +43,7 @@ void FUN_004dcd80(int param_1)
 #pragma pack(pop)
 
     _f.local_d0 = 0x8c;
-    switch (*(int *)(DAT_005beb92 + (param_1 + 0) * 0xb7c + DAT_0069c99c * 0x2a)) {
+    switch (*(int *)(DAT_005beb92 + (param_1 + 0) * 0xb7c + page_choice_3 * 0x2a)) {
     case 2:
         LoadStringA(app_instance, 0x1018, (int)text_buffer, 0xff);
         _f.local_d8 = (int)text_buffer;
@@ -53,7 +53,7 @@ void FUN_004dcd80(int param_1)
         draw_text(_f.local_dc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0x22ad, (int)text_buffer, 0xff);
         _f.local_e0 = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_e0, (int)(DAT_006dfa30 + *(int *)(DAT_005beb96 + (param_1 + 0) * 0xb7c + DAT_0069c99c * 0x2a) * 0x24));
+        sprintf((int)_f.local_cc, _f.local_e0, (int)(DAT_006dfa30 + *(int *)(DAT_005beb96 + (param_1 + 0) * 0xb7c + page_choice_3 * 0x2a) * 0x24));
         _f.local_d0 += 0x10;
         _f.local_4 = draw_text((int)_f.local_cc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0xa18, (int)title_buffer, 0xff);
@@ -69,7 +69,7 @@ void FUN_004dcd80(int param_1)
         draw_text(_f.local_e8, 0x78, 0x64, 0);
         LoadStringA(app_instance, 0x22a8, (int)text_buffer, 0xff);
         _f.local_ec = (int)text_buffer;
-        sprintf((int)_f.local_cc, _f.local_ec, (int)(DAT_006dfa30 + *(int *)(DAT_005beb96 + (param_1 + 0) * 0xb7c + DAT_0069c99c * 0x2a) * 0x24));
+        sprintf((int)_f.local_cc, _f.local_ec, (int)(DAT_006dfa30 + *(int *)(DAT_005beb96 + (param_1 + 0) * 0xb7c + page_choice_3 * 0x2a) * 0x24));
         _f.local_4 = draw_text((int)_f.local_cc, 0x78, _f.local_d0, 0);
         LoadStringA(app_instance, 0x22ab, (int)text_buffer, 0xff);
         _f.local_f0 = (int)text_buffer;
@@ -107,7 +107,7 @@ void FUN_004dcd80(int param_1)
         draw_text((int)_f.local_cc, 0x78, 0x57, 0);
         break;
     }
-    FUN_00427c40(_f.local_d4, 0x122, _f.local_d0 + 0x20, 0xb);
+    draw_coloured_panel_text(_f.local_d4, 0x122, _f.local_d0 + 0x20, 0xb);
     text_colour = 0xb;
     draw_text(_f.local_d4, 0x122, _f.local_d0 + 0x32, 0);
 }

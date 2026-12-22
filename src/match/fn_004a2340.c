@@ -8,13 +8,13 @@
 extern int unused_0;
 extern int DAT_00638ba8;
 extern char DAT_00638bb0;
-extern short DAT_0066d26a;
-extern short DAT_0066d3b4;
+extern short car_count;
+extern short track_points;
 extern short DAT_00678a00;
 extern char DAT_00678a02;
 extern char text_buffer;
-extern int DAT_006dc704;
-extern int DAT_006e8ed0;
+extern int control_pictures;
+extern int page_button_pictures;
 extern int main_window;
 extern int app_instance;
 extern char DAT_00715080;
@@ -28,11 +28,11 @@ extern char DAT_00718a64;
 extern char DAT_00718a68;
 extern char DAT_00718a6c;
 extern char DAT_00718a70;
-int FUN_00407550(void);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int no_key_action(void);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int FUN_0044ead0(unsigned int param_1);
+int show_page(unsigned int param_1);
 unsigned int FUN_004a1b80(int param_1, int param_2);
 int FUN_004a2ad0(void);
 int FUN_004a2ce0(void);
@@ -54,15 +54,15 @@ void FUN_004a2340(void)
     } s;
 
     s.local_10 = 0;
-    DAT_006dc704 = DAT_006e8ed0;
+    control_pictures = page_button_pictures;
     FUN_00518b90();
     DAT_00715080 = 0;
-    DAT_0066d3b4 = DAT_00678a00 * 2;
+    track_points = DAT_00678a00 * 2;
     LoadStringA(app_instance, 0x1c09, &text_buffer, 0xff);
     s.text1 = (int)&text_buffer;
     if (MessageBoxA(main_window, s.text1, &DAT_00718a4c, 4) == 6) {
         for (; (int)s.local_10 < 0x1a; s.local_10 = s.local_10 + 1) {
-            cars[s.local_10].track_position = DAT_0066d3b4 - ((int)s.local_10 * 0xc + 2);
+            cars[s.local_10].track_position = track_points - ((int)s.local_10 * 0xc + 2);
             cars[s.local_10].x =
                 (&DAT_00678a00)[cars[s.local_10].track_position] - 4;
             cars[s.local_10].y =
@@ -83,7 +83,7 @@ void FUN_004a2340(void)
     }
     else {
         s.local_8 = 0;
-        for (; (int)s.local_10 < (int)DAT_0066d26a; s.local_10 = s.local_10 + 1) {
+        for (; (int)s.local_10 < (int)car_count; s.local_10 = s.local_10 + 1) {
             cars[s.local_10].track_position =
                 *(unsigned short *)(&DAT_00638bb0 + s.local_8 * 2);
             s.local_8 = s.local_8 + 1;
@@ -123,36 +123,36 @@ void FUN_004a2340(void)
                 cars[s.local_10].lane_target;
         }
     }
-    DAT_0066d26a = 0x27;
-    FUN_0044e0e0(FUN_004a2ad0, FUN_004a2ce0, FUN_00407550);
-    FUN_0044e240(3, &DAT_00718a50, 0x1ce, 0x18e, 0, 0x70, 0, 5, 0);
-    FUN_0044e240(4, &DAT_00718a54, 400, 0x5a, 2, 0x4025, 3, 0, 0x10);
-    FUN_0044e240(5, &DAT_00718a58, 0x1ae, 0x5a, 2, 0x4027, 3, 0, 8);
-    FUN_0044e240(6, &DAT_00718a5c, 500, 0x5a, 2, 0x4026, 3, 0, 0x10);
-    FUN_0044e240(7, &DAT_00718a60, 0x212, 0x5a, 2, 0x4028, 3, 0, 8);
+    car_count = 0x27;
+    open_page(FUN_004a2ad0, FUN_004a2ce0, no_key_action);
+    add_control(3, &DAT_00718a50, 0x1ce, 0x18e, 0, 0x70, 0, 5, 0);
+    add_control(4, &DAT_00718a54, 400, 0x5a, 2, 0x4025, 3, 0, 0x10);
+    add_control(5, &DAT_00718a58, 0x1ae, 0x5a, 2, 0x4027, 3, 0, 8);
+    add_control(6, &DAT_00718a5c, 500, 0x5a, 2, 0x4026, 3, 0, 0x10);
+    add_control(7, &DAT_00718a60, 0x212, 0x5a, 2, 0x4028, 3, 0, 8);
     LoadStringA(app_instance, 0x1174, &text_buffer, 0xff);
     s.text2 = (int)&text_buffer;
-    FUN_0044e240(8, s.text2, 0xdc, 0x36, 2, 0x6c, 1, 0, 0);
+    add_control(8, s.text2, 0xdc, 0x36, 2, 0x6c, 1, 0, 0);
     LoadStringA(app_instance, 0x1175, &text_buffer, 0xff);
     s.text3 = (int)&text_buffer;
-    FUN_0044e240(9, s.text3, 0x122, 0x36, 2, 0x73, 1, 0, 0);
+    add_control(9, s.text3, 0x122, 0x36, 2, 0x73, 1, 0, 0);
     LoadStringA(app_instance, 0x1174, &text_buffer, 0xff);
     s.text4 = (int)&text_buffer;
-    FUN_0044e240(0x12, s.text4, 0xdc, 0xe, 2, 0x6c, 1, 0, 0);
+    add_control(0x12, s.text4, 0xdc, 0xe, 2, 0x6c, 1, 0, 0);
     LoadStringA(app_instance, 0x1175, &text_buffer, 0xff);
     s.text5 = (int)&text_buffer;
-    FUN_0044e240(0x13, s.text5, 0x122, 0xe, 2, 0x73, 1, 0, 0);
+    add_control(0x13, s.text5, 0x122, 0xe, 2, 0x73, 1, 0, 0);
     LoadStringA(app_instance, 0x1c0a, &text_buffer, 0xff);
     s.text6 = (int)&text_buffer;
-    FUN_0044e240(10, s.text6, 0x3c, 0x37, 2, 0x72, 3, 0, 0);
+    add_control(10, s.text6, 0x3c, 0x37, 2, 0x72, 3, 0, 0);
     LoadStringA(app_instance, 0x1c0b, &text_buffer, 0xff);
     s.text7 = (int)&text_buffer;
-    FUN_0044e240(0xb, s.text7, 0x168, 0xf, 2, 0x70, 3, 0, 0);
+    add_control(0xb, s.text7, 0x168, 0xf, 2, 0x70, 3, 0, 0);
     FUN_0044e980(999, 0, 0, 6, 4);
-    FUN_0044e240(0xf, &DAT_00718a64, 500, 0x3c, 2, 0x2d, 3, 0, 0x10);
-    FUN_0044e240(0x10, &DAT_00718a68, 0x212, 0x3c, 2, 0x3d, 3, 0, 8);
-    FUN_0044e240(0x19, &DAT_00718a6c, 400, 0x3c, 2, 0x71, 3, 0, 0x10);
-    FUN_0044e240(0x1a, &DAT_00718a70, 0x1ae, 0x3c, 2, 0x77, 3, 0, 8);
+    add_control(0xf, &DAT_00718a64, 500, 0x3c, 2, 0x2d, 3, 0, 0x10);
+    add_control(0x10, &DAT_00718a68, 0x212, 0x3c, 2, 0x3d, 3, 0, 8);
+    add_control(0x19, &DAT_00718a6c, 400, 0x3c, 2, 0x71, 3, 0, 0x10);
+    add_control(0x1a, &DAT_00718a70, 0x1ae, 0x3c, 2, 0x77, 3, 0, 8);
     FUN_0044e980(0xc, 0, 0, 0x280, 0x1e0);
-    FUN_0044ead0(0);
+    show_page(0);
 }

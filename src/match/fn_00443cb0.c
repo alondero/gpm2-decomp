@@ -1,21 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00443cb0.
 
+#include "track.h"
+
 extern char DAT_00692f9c[];
 extern unsigned char DAT_006973d8;
 extern char DAT_006973d9;
 extern char DAT_006973f0[];
 extern int DAT_0069c8fc;
-extern char DAT_0069cf0e[];
-extern char DAT_006ac440[];
-extern char DAT_006b65f0[];
+extern char season_tracks[];
 extern char DAT_006b6604[];
 extern char DAT_006e574c[];
 extern char ui_mode;
 extern char DAT_00715080;
 extern int panel_control;
 extern int active_control;
-struct block_148 { char bytes[148]; };
 extern int FUN_0043cf50();
 extern int FUN_004428f0();
 extern int FUN_00443bd0();
@@ -41,10 +40,10 @@ void FUN_00443cb0(void)
         return;
     case 2:
         for (_f.local_4 = 0; _f.local_4 < 0x10; _f.local_4++) {
-            *(short *)(DAT_0069cf0e + _f.local_4 * 2) = *(int *)(DAT_006973f0 + _f.local_4 * 4);
+            *(short *)(season_tracks + _f.local_4 * 2) = *(int *)(DAT_006973f0 + _f.local_4 * 4);
         }
     case 1:
-        *(struct block_148 *)DAT_006ac440 = *(struct block_148 *)(DAT_006b65f0 + *(short *)DAT_0069cf0e * 0x94);
+        current_track = tracks[*(short *)season_tracks];
         DAT_00715080 = 0xff;
         FUN_0043cf50();
         return;
@@ -63,7 +62,7 @@ void FUN_00443cb0(void)
                 FUN_00443bd0(DAT_0069c8fc, 1);
                 restore_area(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
                 show_area(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
-                DAT_006973d8 = *(char *)(DAT_0069cf0e + DAT_0069c8fc * 2);
+                DAT_006973d8 = *(char *)(season_tracks + DAT_0069c8fc * 2);
                 DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
                 FUN_004428f0(1);
             }
@@ -72,7 +71,7 @@ void FUN_00443cb0(void)
             restore_area(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);
             DAT_006973d8 = active_control - 3;
             DAT_006973d9 = *(char *)(DAT_006b6604 + DAT_006973d8 * 0x94);
-            *(short *)(DAT_0069cf0e + DAT_0069c8fc * 2) = DAT_006973d8;
+            *(short *)(season_tracks + DAT_0069c8fc * 2) = DAT_006973d8;
             FUN_004428f0(1);
             FUN_00443bd0(DAT_0069c8fc, 1);
             show_area(_f.local_c - 4, _f.local_10 - 4, 0x48, 0x48);

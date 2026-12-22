@@ -10,7 +10,7 @@ extern char DAT_00715008[];
 extern char DAT_007152e0[];
 extern char DAT_007152f8[];
 extern int load_file();
-extern int FUN_0044d760();
+extern int show_message();
 __declspec(dllimport) int __stdcall GetPrivateProfileStringA(int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall _lclose(int);
@@ -71,7 +71,7 @@ int FUN_00408400(void)
             sprintf((int)local_68_a, local_16c_j, *(char *)DAT_00715008);
             LoadStringA(app_instance, 0x21fd, (int)title_buffer, 0xff);
             local_170_k = (int)title_buffer;
-            if (FUN_0044d760(main_window, (int)local_68_a, local_170_k, 5) == 2) {
+            if (show_message(main_window, (int)local_68_a, local_170_k, 5) == 2) {
                 local_4_l = 1;
                 *(char *)DAT_00715008 = 0;
                 return 0;

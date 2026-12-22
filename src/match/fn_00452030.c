@@ -15,10 +15,10 @@ extern int main_window;
 extern int app_instance;
 extern short current_year;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ead0(int a1);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page(int a1);
+int icon_bar_action(void);
 int FUN_00452980(void);
 int FUN_00452cb0(void);
 int FUN_0046f7d0(int param_1, int param_2);
@@ -50,7 +50,7 @@ void FUN_00452030(void)
         if (DAT_00645d02 == 10) {
         }
         else {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         _f.local_8 = 0;
         break;
@@ -65,7 +65,7 @@ void FUN_00452030(void)
             sprintf(_f.local_d0, _f.format1, current_year + 1);
             LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
             _f.format2 = &text_buffer;
-            FUN_0044d760(main_window, _f.local_d0, _f.format2, 0);
+            show_message(main_window, _f.local_d0, _f.format2, 0);
             return;
         }
         FUN_00452cb0();
@@ -73,14 +73,14 @@ void FUN_00452030(void)
         break;
     case 3:
         _f.local_8 = 0;
-        if (teams[player_team].field_007 == 0) {
+        if (teams[player_team].engine_seasons == 0) {
             LoadStringA(app_instance, 0x1784, &title_buffer, 0xff);
             _f.caption = &title_buffer;
             LoadStringA(app_instance, 0x92d, &text_buffer, 0xff);
             _f.text = &text_buffer;
-            FUN_0044d760(main_window, _f.text, _f.caption, 0);
+            show_message(main_window, _f.text, _f.caption, 0);
             FUN_00504890((int)player_team, 8, 0xe);
-            teams[player_team].field_007 = 1;
+            teams[player_team].engine_seasons = 1;
             teams[player_team].engine = 0xe;
         }
         if (DAT_00645d02 == 10) {
@@ -91,11 +91,11 @@ void FUN_00452030(void)
         }
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         _f.local_8 = 0;
         break;
     }
     if (_f.local_8 == 1) {
-        FUN_0044ead0(0);
+        show_page(0);
     }
 }

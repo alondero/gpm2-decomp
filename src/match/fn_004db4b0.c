@@ -4,7 +4,7 @@
 #include "staff.h"
 
 extern char DAT_005beb92[];
-extern int DAT_0069c99c;
+extern int page_choice_3;
 extern char designer_names[];
 extern char text_buffer[];
 extern char text_colour;
@@ -13,8 +13,8 @@ extern char DAT_0071a890[];
 extern char DAT_0071d330[];
 extern int draw_text();
 extern int driver_name();
-extern int FUN_00427c40();
-extern int FUN_00441650();
+extern int draw_coloured_panel_text();
+extern int find_designer();
 extern int find_driver();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -77,7 +77,7 @@ void FUN_004db4b0(int param_1)
             draw_text((int)_f.local_c8, _f.local_d0, _f.local_dc, 0);
             _f.local_dc += 3;
             for (_f.local_d4 = 0; _f.local_d4 < 0x11 && _f.local_e0 < 3; _f.local_d4++) {
-                if ((*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((param_1 + 0) * 0xb7c) + DAT_0069c99c * 0x2a) + _f.local_d8 * 4) & 1 << _f.local_d4) != 0) {
+                if ((*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((param_1 + 0) * 0xb7c) + page_choice_3 * 0x2a) + _f.local_d8 * 4) & 1 << _f.local_d4) != 0) {
                     _f.local_dc += 0x10;
                     draw_text(*(int *)(DAT_0071d330 + _f.local_d4 * 4), _f.local_d0, _f.local_dc, 0);
                     _f.local_e0++;
@@ -86,7 +86,7 @@ void FUN_004db4b0(int param_1)
             if (_f.local_e0 >= 3) {
                 _f.local_e4 = 1;
             }
-            if (*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((param_1 + 0) * 0xb7c) + DAT_0069c99c * 0x2a) + _f.local_d8 * 4) == 0) {
+            if (*(int *)((int)((unsigned int)(int)DAT_005beb92 + ((param_1 + 0) * 0xb7c) + page_choice_3 * 0x2a) + _f.local_d8 * 4) == 0) {
                 _f.local_dc += 0x10;
                 LoadStringA(app_instance, 0xfd8, (int)text_buffer, 0xff);
                 _f.local_100 = (int)text_buffer;
@@ -108,7 +108,7 @@ void FUN_004db4b0(int param_1)
     LoadStringA(app_instance, 0xfd9, (int)text_buffer, 0xff);
     _f.local_108 = (int)text_buffer;
     draw_text(_f.local_108, 0x78, _f.local_dc, 0);
-    FUN_00427c40((int)(designer_names + (char)designers[FUN_00441650(param_1)].id * 0x14), 0x122, _f.local_dc + 0x20, 0xb);
+    draw_coloured_panel_text((int)(designer_names + (char)designers[find_designer(param_1)].id * 0x14), 0x122, _f.local_dc + 0x20, 0xb);
     text_colour = 0xb;
-    draw_text((int)(designer_names + (char)designers[FUN_00441650(param_1)].id * 0x14), 0x122, _f.local_dc + 0x32, 0);
+    draw_text((int)(designer_names + (char)designers[find_designer(param_1)].id * 0x14), 0x122, _f.local_dc + 0x32, 0);
 }

@@ -6,7 +6,7 @@ extern int DAT_006e8ee4;
 extern char ui_mode;
 extern int main_window;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
-int FUN_00407920();
+int stop_page_timer();
 int FUN_00407980();
 int FUN_0040a840();
 
@@ -21,7 +21,7 @@ void FUN_00407730(void)
         ((void (*)(void))DAT_006e8ee4)();
     }
     else {
-        FUN_00407920();
+        stop_page_timer();
         ((void (*)(void))DAT_006e8ee0)();
     }
 }

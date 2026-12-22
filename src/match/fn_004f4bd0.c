@@ -1,21 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f4bd0.
 
+#include "window.h"
+
 extern char DAT_0058ab10[];
 extern char DAT_0058ab30[];
-extern char DAT_0058abc0[];
-extern char DAT_0058abcc[];
-extern char DAT_0058abd0[];
-extern char DAT_00590112[];
-extern char DAT_00590116[];
 extern int DAT_005b0210;
 extern int DAT_005b0214;
 extern int DAT_005b0218;
 extern int DAT_005b021c;
 extern int DAT_006be6fc;
 extern int main_window;
-extern int DAT_0071b33c;
-extern int FUN_004f50e0();
+extern int current_window;
+extern int activate_window();
 extern int FUN_004f89e0();
 extern int FUN_0050a740();
 __declspec(dllimport) int __stdcall CreateWindowExA(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -49,7 +46,7 @@ int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5
     _f.local_24 = -0x80000000;
     _f.local_20 = 0xf0;
     _f.local_1c = 0xf0;
-    if (*(int *)(DAT_0058abcc + param_1 * 0x555a) == 0) {
+    if (windows[param_1].handle == 0) {
         _f.local_4 = FUN_004f89e0(param_2);
         if (_f.local_4 != -1) {
             _f.local_18 = (int)(DAT_0058ab30 + _f.local_4 * 0x14 + 4);
@@ -106,12 +103,12 @@ int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5
                 *(int *)(param_3 + 0xc) -= GetSystemMetrics(6);
             }
             *(int *)(param_3 + 0xc) += GetSystemMetrics(4);
-            *(int *)(DAT_00590112 + param_1 * 0x555a) = *(int *)(param_3 + 8);
-            *(int *)(DAT_00590116 + param_1 * 0x555a) = *(int *)(param_3 + 0xc);
+            windows[param_1].width = *(int *)(param_3 + 8);
+            windows[param_1].height = *(int *)(param_3 + 0xc);
         }
         else {
-            *(int *)(DAT_00590112 + param_1 * 0x555a) = 0x27e;
-            *(int *)(DAT_00590116 + param_1 * 0x555a) = 0x1cc;
+            windows[param_1].width = 0x27e;
+            windows[param_1].height = 0x1cc;
         }
         _f.local_14 = 0xcf0000;
         if ((param_4 & 0x10) != 0) {
@@ -123,14 +120,14 @@ int FUN_004f4bd0(int param_1, int param_2, int param_3, int param_4, int param_5
         if ((param_4 & 0x80) != 0) {
             _f.local_14 &= -0x20001;
         }
-        *(int *)(DAT_0058abcc + param_1 * 0x555a) = CreateWindowExA(0, "ChildClass", param_5, _f.local_14, _f.local_8, _f.local_10, _f.local_4, _f.local_c, main_window, 0, DAT_006be6fc, 0);
-        *(int *)(DAT_0058abd0 + param_1 * 0x555a) = DAT_0071b33c;
+        windows[param_1].handle = CreateWindowExA(0, "ChildClass", param_5, _f.local_14, _f.local_8, _f.local_10, _f.local_4, _f.local_c, main_window, 0, DAT_006be6fc, 0);
+        windows[param_1].previous = current_window;
         *(int *)(DAT_0058ab10 + param_1 * 4) = param_6;
     }
-    if (*(int *)(DAT_0058abcc + param_1 * 0x555a) != 0) {
-        *(int *)(DAT_0058abc0 + param_1 * 0x555a) = param_2;
-        ShowWindow(*(int *)(DAT_0058abcc + param_1 * 0x555a), 1);
-        FUN_004f50e0(param_1);
+    if (windows[param_1].handle != 0) {
+        windows[param_1].kind = param_2;
+        ShowWindow(windows[param_1].handle, 1);
+        activate_window(param_1);
     }
-    return *(int *)(DAT_0058abcc + param_1 * 0x555a);
+    return windows[param_1].handle;
 }

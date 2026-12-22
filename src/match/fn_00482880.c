@@ -14,12 +14,12 @@ extern short DAT_0066d266;
 extern unsigned char DAT_0066d3b2;
 extern short DAT_0066d40a;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern char DAT_00680420[];
 extern char DAT_00692f74[];
 extern char DAT_00692f78[];
 extern char DAT_00692f7c[];
-extern int DAT_00695f00;
+extern int page_draw;
 extern char text_colour;
 extern char ui_mode;
 extern char DAT_00718840[];
@@ -32,17 +32,17 @@ extern char DAT_00718864[];
 extern int draw_number();
 extern int draw_text();
 extern int text_width();
-extern int FUN_00407de0();
+extern int draw_bevel();
 extern int driver_name();
 extern int draw_picture();
 extern int FUN_004097f0();
 extern int show_area();
-extern int FUN_0044eb90();
-extern int FUN_0044ff50();
+extern int draw_control();
+extern int find_control();
 extern int FUN_00451620();
-extern int FUN_00476150();
+extern int draw_bar();
 extern int restore_area();
-extern int FUN_0051ef20();
+extern int car_is_running();
 extern int FUN_00520f60();
 extern int FUN_00527180();
 extern int sprintf();
@@ -62,15 +62,15 @@ void FUN_00482880(int param_1, int param_2)
 #pragma pack(pop)
 
     _f.local_e0 = 0;
-    if (focus_car >= 0 && FUN_0051ef20(focus_car) != 0) {
+    if (focus_car >= 0 && car_is_running(focus_car) != 0) {
         _f.local_e0 = 1;
     }
-    if (DAT_0066d40a == 0 || ui_mode != 0xb || DAT_00695f00 != (int)DAT_00481250) {
+    if (DAT_0066d40a == 0 || ui_mode != 0xb || page_draw != (int)DAT_00481250) {
     }
     else {
         text_colour = 0xb;
         if ((param_1 & 2) != 0) {
-            _f.local_dc = FUN_0044ff50(6);
+            _f.local_dc = find_control(6);
             if (_f.local_dc != -1 && focus_car != -1) {
                 _f.local_d8 = *(int *)(DAT_00692f78 + (_f.local_dc << 6)) + 7;
                 _f.local_d0 = *(int *)(DAT_00692f74 + (_f.local_dc << 6));
@@ -80,16 +80,16 @@ void FUN_00482880(int param_1, int param_2)
                 text_colour = 0xdc;
                 draw_number(FUN_00527180(focus_car), _f.local_d4, _f.local_d8 + 2, 0);
                 text_colour = 0xb;
-                if ((DAT_0066e508 & 0x10) != 0) {
+                if ((race_flags & 0x10) != 0) {
                     if (cars[focus_car].seat == 0) {
-                        FUN_00407de0(*(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0x16, _f.local_d8 + 3, *(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0xc, _f.local_d8 + 0xd, 0xe0, 0xe0, 0);
+                        draw_bevel(*(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0x16, _f.local_d8 + 3, *(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0xc, _f.local_d8 + 0xd, 0xe0, 0xe0, 0);
                     }
                     else {
                         if (cars[focus_car].seat == 1) {
-                            FUN_00407de0(*(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0x16, _f.local_d8 + 3, *(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0xc, _f.local_d8 + 0xd, 0xdc, 0xdc, 0);
+                            draw_bevel(*(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0x16, _f.local_d8 + 3, *(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0xc, _f.local_d8 + 0xd, 0xdc, 0xdc, 0);
                         }
                         else {
-                            FUN_00407de0(*(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0x16, _f.local_d8 + 3, *(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0xc, _f.local_d8 + 0xd, 0xb, 0xb, 0);
+                            draw_bevel(*(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0x16, _f.local_d8 + 3, *(int *)(DAT_00692f7c + (_f.local_dc << 6)) - 0xc, _f.local_d8 + 0xd, 0xb, 0xb, 0);
                         }
                     }
                 }
@@ -99,7 +99,7 @@ void FUN_00482880(int param_1, int param_2)
             }
         }
         if ((param_1 & 1) != 0) {
-            _f.local_dc = FUN_0044ff50(0x26);
+            _f.local_dc = find_control(0x26);
             if (_f.local_dc != -1 && focus_car != -1) {
                 _f.local_d8 = *(int *)(DAT_00692f78 + (_f.local_dc << 6));
                 _f.local_d0 = *(int *)(DAT_00692f74 + (_f.local_dc << 6)) - 4;
@@ -115,7 +115,7 @@ void FUN_00482880(int param_1, int param_2)
             }
         }
         if ((param_1 & 0x20) != 0) {
-            _f.local_dc = FUN_0044ff50(7);
+            _f.local_dc = find_control(7);
             if (_f.local_dc != -1) {
                 restore_area(*(int *)(DAT_00692f74 + (_f.local_dc << 6)), *(int *)(DAT_00692f78 + (_f.local_dc << 6)) + 1, 0x3a, 0x1a);
                 draw_picture(0, *(int *)(DAT_00692f74 + (_f.local_dc << 6)) + DAT_00661100 - 5, *(int *)(DAT_00692f78 + (_f.local_dc << 6)) + 5, 5, 0x15, (int)DAT_00680420);
@@ -125,7 +125,7 @@ void FUN_00482880(int param_1, int param_2)
             }
         }
         if ((param_1 & 0x80) != 0) {
-            _f.local_dc = FUN_0044ff50(0x37);
+            _f.local_dc = find_control(0x37);
             if (_f.local_dc != -1) {
                 _f.local_d0 = 0x1a6;
                 _f.local_d8 = 0x195;
@@ -134,7 +134,7 @@ void FUN_00482880(int param_1, int param_2)
                         FUN_00451620(_f.local_dc + _f.local_d4, 0);
                     }
                     else {
-                        FUN_0044eb90(_f.local_dc + _f.local_d4, 4);
+                        draw_control(_f.local_dc + _f.local_d4, 4);
                     }
                 }
                 if (param_2 != 0) {
@@ -143,7 +143,7 @@ void FUN_00482880(int param_1, int param_2)
             }
         }
         if ((param_1 & 4) != 0) {
-            _f.local_dc = FUN_0044ff50(0x26);
+            _f.local_dc = find_control(0x26);
             if (_f.local_dc != -1 && focus_car != -1) {
                 _f.local_d0 = *(int *)(DAT_00692f74 + (_f.local_dc << 6));
                 _f.local_d8 = *(int *)(DAT_00692f78 + (_f.local_dc << 6)) - 0x16;
@@ -152,7 +152,7 @@ void FUN_00482880(int param_1, int param_2)
                 sprintf((int)_f.local_c8, (int)DAT_00718844, _f.local_d4, cars[focus_car].lap_target);
                 restore_area(_f.local_d0, _f.local_d8, 0x3c, 0x11);
                 if (_f.local_e0 != 0) {
-                    FUN_00476150(_f.local_d0 + 0x19, _f.local_d8, 0x1c, 0x11, _f.local_d4, _f.local_cc, 0x1c);
+                    draw_bar(_f.local_d0 + 0x19, _f.local_d8, 0x1c, 0x11, _f.local_d4, _f.local_cc, 0x1c);
                     draw_text((int)_f.local_c8, _f.local_d0 + 0x35 - text_width((int)_f.local_c8, 0), _f.local_d8 + 3, 0);
                 }
                 if (param_2 != 0) {
@@ -161,7 +161,7 @@ void FUN_00482880(int param_1, int param_2)
             }
         }
         if ((param_1 & 0x10) != 0) {
-            _f.local_dc = FUN_0044ff50(0x27);
+            _f.local_dc = find_control(0x27);
             if (_f.local_dc != -1 && focus_car != -1) {
                 _f.local_d0 = *(int *)(DAT_00692f74 + (_f.local_dc << 6));
                 _f.local_d8 = *(int *)(DAT_00692f78 + (_f.local_dc << 6)) - 0x16;
@@ -171,7 +171,7 @@ void FUN_00482880(int param_1, int param_2)
                 _f.local_d4 = (cars[focus_car].fuel_laps < 0x64 ? cars[focus_car].fuel_laps : 0x64) > 0 ? (cars[focus_car].fuel_laps < 0x64 ? cars[focus_car].fuel_laps : 0x64) : 0;
                 restore_area(_f.local_d0, _f.local_d8, 0x3c, 0x11);
                 if (_f.local_e0 != 0) {
-                    FUN_00476150(_f.local_d0 + 0x16, _f.local_d8, 0x1f, 0x11, _f.local_d4, cars[focus_car].fuel_capacity, 0x1c);
+                    draw_bar(_f.local_d0 + 0x16, _f.local_d8, 0x1f, 0x11, _f.local_d4, cars[focus_car].fuel_capacity, 0x1c);
                     sprintf((int)_f.local_c8, (int)DAT_0071884c, _f.local_d4);
                     draw_text((int)_f.local_c8, _f.local_d0 + 0x35 - text_width((int)_f.local_c8, 0), _f.local_d8 + 3, 0);
                 }
@@ -181,7 +181,7 @@ void FUN_00482880(int param_1, int param_2)
             }
         }
         if ((param_1 & 8) != 0) {
-            _f.local_dc = FUN_0044ff50(0x28);
+            _f.local_dc = find_control(0x28);
             if (_f.local_dc != -1 && focus_car != -1) {
                 _f.local_d0 = *(int *)(DAT_00692f74 + (_f.local_dc << 6));
                 _f.local_d8 = *(int *)(DAT_00692f78 + (_f.local_dc << 6)) - 0x16;
@@ -190,7 +190,7 @@ void FUN_00482880(int param_1, int param_2)
                 sprintf((int)_f.local_c8, "%d%%", _f.local_d4);
                 restore_area(_f.local_d0, _f.local_d8, 0x3c, 0x11);
                 if (_f.local_e0 != 0) {
-                    FUN_00476150(_f.local_d0 + 0x14, _f.local_d8, 0x21, 0x11, _f.local_d4, 0x64, 0x1c);
+                    draw_bar(_f.local_d0 + 0x14, _f.local_d8, 0x21, 0x11, _f.local_d4, 0x64, 0x1c);
                     draw_text((int)_f.local_c8, _f.local_d0 + 0x35 - text_width((int)_f.local_c8, 0), _f.local_d8 + 3, 0);
                 }
                 if (param_2 != 0) {
@@ -207,7 +207,7 @@ void FUN_00482880(int param_1, int param_2)
                     draw_text((int)DAT_00718858, 8, _f.local_d8 + 6, 0);
                 }
                 else {
-                    if (session_type < 4 || (DAT_0066e508 & 8) != 0) {
+                    if (session_type < 4 || (race_flags & 8) != 0) {
                         draw_text((int)DAT_0071885c, 8, _f.local_d8 + 6, 0);
                     }
                     else {

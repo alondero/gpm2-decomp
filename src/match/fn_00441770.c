@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-int FUN_00441770(int param_1)
+int find_commercial_manager(int param_1)
 {
     int local_8;
 

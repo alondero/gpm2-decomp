@@ -10,7 +10,7 @@ __declspec(dllimport) int __stdcall LoadCursorA(int, int);
 __declspec(dllimport) int __stdcall SetClassLongA(int, int, int);
 __declspec(dllimport) int __stdcall SetCursor(int);
 
-int FUN_00509e50(int param_1)
+int set_cursor(int param_1)
 {
     union wordhandle pp;
     int mm;

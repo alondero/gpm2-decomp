@@ -10,11 +10,11 @@ extern short DAT_00645fe0;
 extern short DAT_00645fe2;
 extern short DAT_00645fe6[];
 extern signed char ui_mode;
-void FUN_00406e20();
+void close_panel();
 void FUN_00523390();
-int FUN_0044ff50();
+int find_control();
 void FUN_00473090();
-void FUN_0044eb90();
+void draw_control();
 void FUN_00526450();
 void FUN_00526b70();
 
@@ -26,17 +26,17 @@ void FUN_00526d10(void)
     } f;
 
     if (panel_control == 0 || panel_control == 1) {
-        FUN_00406e20(0);
+        close_panel(0);
         FUN_00523390();
         if (panel_control == 0) {
             DAT_00645fe2 = DAT_00645fe6[DAT_00646048];
             DAT_00645fe0 = 0;
-            f.jj = FUN_0044ff50(-3);
+            f.jj = find_control(-3);
             FUN_00473090(f.jj, f.jj, 1, 1);
-            FUN_0044eb90(f.jj, 0);
-            f.jj = FUN_0044ff50(-2);
+            draw_control(f.jj, 0);
+            f.jj = find_control(-2);
             FUN_00473090(f.jj, f.jj, 0, 1);
-            FUN_0044eb90(f.jj, 0);
+            draw_control(f.jj, 0);
             FUN_00526450(1);
         }
     } else {

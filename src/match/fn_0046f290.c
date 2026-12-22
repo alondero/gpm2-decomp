@@ -12,7 +12,7 @@ void FUN_0046f290(int param_1, unsigned int param_2, unsigned int param_3, unsig
         page_controls[param_1].top,
         page_controls[param_1].right,
         page_controls[param_1].bottom,
-        page_controls[param_1].field_24, param_2, param_3,
-        page_controls[param_1].field_20 | param_4);
+        page_controls[param_1].picture, param_2, param_3,
+        page_controls[param_1].pressed_picture | param_4);
     DAT_006803c0 = param_1;
 }

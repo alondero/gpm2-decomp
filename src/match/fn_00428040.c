@@ -5,9 +5,9 @@ extern char DAT_004280b0[];
 extern char DAT_00428180[];
 extern char text_buffer[];
 extern int app_instance;
-extern int FUN_00405b30();
-extern int FUN_00405c90();
-extern int FUN_00406770();
+extern int open_panel();
+extern int add_panel_buttons();
+extern int show_panel();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_00428040(void)
@@ -21,7 +21,7 @@ void FUN_00428040(void)
     return;
     LoadStringA(app_instance, 0x198d, (int)text_buffer, 0xff);
     _f.local_4 = (int)text_buffer;
-    FUN_00405b30(_f.local_4, 0x1e0, 0x100, 0, (int)DAT_004280b0, (int)DAT_00428180);
-    FUN_00405c90(0x10);
-    FUN_00406770(0);
+    open_panel(_f.local_4, 0x1e0, 0x100, 0, (int)DAT_004280b0, (int)DAT_00428180);
+    add_panel_buttons(0x10);
+    show_panel(0);
 }

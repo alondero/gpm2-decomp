@@ -5,7 +5,7 @@ extern int saved_screen;
 extern char DAT_006bd6e0[];
 extern int framebuffer;
 
-void FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5)
+void shade_area(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
 #pragma pack(push, 1)
     struct {

@@ -58,7 +58,7 @@ extern char s__s_SaveGame_Net_007174ac[];
 extern char s_sending_FILE_007174e0[];
 extern char s_sending_SM_MSG_LOADED_GAME_START_007174bc[];
 int FUN_00402aa0(void);
-int FUN_0040b0a0(void);
+int show_main_page(void);
 undefined4 FUN_0044ca00();
 int FUN_004ac150(int param_1,char *param_2);
 int FUN_005068a0(undefined4 param_1,LPCSTR param_2,undefined1 param_3);
@@ -92,7 +92,7 @@ void FUN_0044c8e0(void)
     send_packet(0x82,0,0xfc,0,&local_d4,1);
     FUN_00509b10(s_sending_FILE_007174e0);
     if (local_d4 == 1) {
-      FUN_0040b0a0();
+      show_main_page();
     }
     FUN_005068a0(0xfe,local_cc,0x62);
     FUN_00507c60();

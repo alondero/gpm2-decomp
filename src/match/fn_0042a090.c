@@ -1,12 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0042a090.
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern int DAT_006b742c;
 extern char DAT_006e9328;
 extern int DAT_00715ca4;
-int FUN_0040b0a0(void);
-int FUN_0040bd30(char param_1);
+int show_main_page(void);
+int draw_page_background(char param_1);
 int FUN_00424d80(int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_00425900(int param_1);
 int FUN_00426fe0(int param_1, unsigned int param_2, unsigned int param_3);
@@ -29,23 +29,23 @@ void FUN_0042a090(void)
         break;
     default:
         if (DAT_00715ca4 < 0x11) {
-            DAT_0069c994 = 4;
-            FUN_0040bd30(8);
+            page_choice_1 = 4;
+            draw_page_background(8);
             DAT_006b742c = 0x100;
             FUN_00426fe0(DAT_00715ca4 - 4, 10000, 1, 500, 5000);
             show_area(0, 0, 0x280, 0x1cc);
         }
         else if (DAT_00715ca4 < 0x88) {
-            DAT_0069c994 = 2;
+            page_choice_1 = 2;
             DAT_006e9328 = 6;
-            FUN_0040bd30(7);
+            draw_page_background(7);
             DAT_006b742c = 0x100;
             FUN_00424d80((int)(DAT_00715ca4 - 0x11) / 4, 10000, 1,
                 500, 5000);
             show_area(0, 0, 0x280, 0x1cc);
         }
         else {
-            FUN_0040b0a0();
+            show_main_page();
         }
         break;
     }

@@ -3,11 +3,11 @@
 
 #include "team.h"
 
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned int active_control;
-int FUN_00409dc0(char param_1);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+int show_page(unsigned int param_1);
+int icon_bar_action(void);
 int FUN_004d71a0(void);
 
 void FUN_004e46f0(void)
@@ -16,32 +16,32 @@ void FUN_004e46f0(void)
 
     switch(active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         break;
     case 1:
         FUN_004d71a0();
         break;
     case 2:
         do {
-            DAT_0069c994 = DAT_0069c994 + 1;
-            if (DAT_0069c994 == 0xd) {
-                DAT_0069c994 = 0;
+            page_choice_1 = page_choice_1 + 1;
+            if (page_choice_1 == 0xd) {
+                page_choice_1 = 0;
             }
-        } while (teams[DAT_0069c994].control == 2);
-        FUN_0044ead0(0);
+        } while (teams[page_choice_1].control == 2);
+        show_page(0);
         break;
     case 3:
         do {
-            iVar1 = DAT_0069c994;
-            DAT_0069c994 = DAT_0069c994 - 1;
+            iVar1 = page_choice_1;
+            page_choice_1 = page_choice_1 - 1;
             if (iVar1 == 0) {
-                DAT_0069c994 = 0xc;
+                page_choice_1 = 0xc;
             }
-        } while (teams[DAT_0069c994].control == 2);
-        FUN_0044ead0(0);
+        } while (teams[page_choice_1].control == 2);
+        show_page(0);
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

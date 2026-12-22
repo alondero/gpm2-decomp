@@ -1,8 +1,8 @@
 // MATCH: exact
-extern char *DAT_00713cf0;
+extern char *scratch_buffer;
 int load_file();
 
 void FUN_00518c50()
 {
-    load_file("lrgslide.edy", DAT_00713cf0 + 0x61a8, 0xae);
+    load_file("lrgslide.edy", scratch_buffer + 0x61a8, 0xae);
 }

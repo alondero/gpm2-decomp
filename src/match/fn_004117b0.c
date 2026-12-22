@@ -14,15 +14,15 @@ extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
 extern char s_dumgame_pcx_00715c18[];
-int FUN_00407550(void);
-int FUN_004112e0(void);
+int no_key_action(void);
+int palette_is_black(void);
 int FUN_004118c0(int param_1);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 int FUN_0042cc20(void);
 int FUN_0043b8a0(void);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_004875a0(void);
-int FUN_004a2100(code *param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int resume_race_clock(void);
+int fade_to_black(code *param_1);
 int FUN_004f4b30(void);
 
 void FUN_004117b0(void)
@@ -35,25 +35,25 @@ void FUN_004117b0(void)
     ff = (int)&title_buffer;
     LoadStringA(app_instance, 0x12ec, &text_buffer, 0xff);
     ss = (int)&text_buffer;
-    if (FUN_0044d760(main_window, ss, ff, 0x31) == 1) {
+    if (show_message(main_window, ss, ff, 0x31) == 1) {
         if (network_mode != 0) {
             FUN_004118c0(0);
         }
         else {
             FUN_004f4b30();
             GetSystemMenu(main_window, 1);
-            iVar1 = FUN_004112e0();
+            iVar1 = palette_is_black();
             if (iVar1 != 0) {
-                FUN_004a2100(FUN_00407550);
+                fade_to_black(no_key_action);
             }
             FUN_0042cc20();
             FUN_0043b8a0();
             if (iVar1 != 0) {
-                FUN_00411d80(s_dumgame_pcx_00715c18, 0x104);
+                load_backdrop(s_dumgame_pcx_00715c18, 0x104);
             }
         }
     }
     else if ((session_type != 0) && (DAT_0067db2b == 1)) {
-        FUN_004875a0();
+        resume_race_clock();
     }
 }

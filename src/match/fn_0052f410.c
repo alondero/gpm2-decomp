@@ -13,10 +13,10 @@ extern int network_player;
 extern int network_mode;
 extern int DAT_00638ba8;
 extern short DAT_00638bb0;
-extern short DAT_00638cf0;
+extern short race_team;
 extern short focus_car;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern short DAT_0067db2c;
 extern char text_buffer;
 extern char title_buffer;
@@ -32,11 +32,11 @@ int FUN_004875c0(void);
 int FUN_00489aa0(unsigned int param_1, int param_2);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 int FUN_004a1850(void);
-int FUN_004f7d80(int param_1, unsigned int param_2);
+int store_window(int param_1, unsigned int param_2);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 unsigned int FUN_0052fb30(int param_1, UINT param_2);
 int FUN_00531b40(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int FUN_00532960(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
 int strcpy();
 
@@ -59,18 +59,18 @@ void FUN_0052f410(void)
 
     if ((network_mode != 0) && (network_player != 0)) {
         frame.first = (unsigned char)DAT_0067db2c;
-        frame.second = (unsigned char)DAT_00638cf0;
+        frame.second = (unsigned char)race_team;
         send_packet(0x39, 0, 0xfc, 0, &frame.first, 2);  }
     else {
         if (session_type != 5) {
             if ((session_type == 2) && (FUN_0052fb30((int)focus_car, 0x3b6e) == 0)) {
                 return;
             }
-            if ((*(short *)(focus_car * 0x606 + 6 + DAT_00638ba8) == 0x87) ||
-                ((*(short *)(focus_car * 0x606 + 6 + DAT_00638ba8) == 0x82 ||
-                (*(unsigned char *)(focus_car * 0x606 + 0x20 + DAT_00638ba8) <=
+            if ((cars[focus_car].state == 0x87) ||
+                ((cars[focus_car].state == 0x82 ||
+                (cars[focus_car].field_020 <=
                 *(unsigned char *)(focus_car * 0x606 + 0x22 - 1 + DAT_00638ba8))))) {
-                if ((session_type == 1) || ((DAT_0066e508 & 8) != 0)) {
+                if ((session_type == 1) || ((race_flags & 8) != 0)) {
                     LoadStringA(app_instance, 0x240f, &text_buffer, 0xff);
                     frame.cccc = (int)&text_buffer;
                     strcpy(frame.message, frame.cccc);
@@ -85,12 +85,12 @@ void FUN_0052f410(void)
                     frame.vv = (int)&text_buffer;
                     strcpy(frame.message, frame.vv);
                 }
-                trim_name((int)driver_name((int)*(short *)(focus_car * 0x606 + 0x22 + DAT_00638ba8)), (int)frame.name);
+                trim_name((int)driver_name((int)cars[focus_car].driver), (int)frame.name);
                 LoadStringA(app_instance, 0x1bf5, &text_buffer, 0xff);
                 frame.ff = (int)&text_buffer;
                 sprintf(frame.text, frame.ff, frame.name, frame.message);
                 if ((network_mode != 0) && (network_player == 0) &&
-                    (*(short *)(focus_car * 0x606 + 0x24 + DAT_00638ba8) != network_player)) {
+                    (cars[focus_car].team != network_player)) {
                     LoadStringA(app_instance, 0x1bf6, &title_buffer, 0xff);
                     frame.cc = (int)&title_buffer;
                     FUN_00531b40((int)cars[focus_car].team, main_window,
@@ -127,15 +127,15 @@ void FUN_0052f410(void)
                         (int)cars[focus_car].y, 0xc, 0xc);
                 }
                 cars[focus_car].laps_since_pit = 0;
-                DAT_0066e508 = DAT_0066e508 & 0xff7f;
+                race_flags = race_flags & 0xff7f;
                 FUN_004a1850();
-                FUN_00489aa0((int)DAT_0067db2c, (int)DAT_00638cf0);
+                FUN_00489aa0((int)DAT_0067db2c, (int)race_team);
                 if ((network_mode != 0) && (network_player == 0)) {
-                    FUN_00532960(0, 0, 0x74, (int)focus_car, 0);
+                    send_race_action(0, 0, 0x74, (int)focus_car, 0);
                 }
                 FUN_00484bc0((int)focus_car);
                 FUN_00482840(0x80, 1);
-                FUN_004f7d80(0, main_window);
+                store_window(0, main_window);
                 FUN_004875c0();
             }
         }

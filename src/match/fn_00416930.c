@@ -12,7 +12,7 @@ extern unsigned int app_instance;
 extern unsigned int panel_control_count;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_00445cf0(unsigned int param_1, int param_2, int param_3, unsigned char param_4, int param_5, char param_6);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 
 void FUN_00416930(void)
 {
@@ -30,7 +30,7 @@ void FUN_00416930(void)
 
     frame.local_c = 0;
     frame.local_10 = 0;
-    FUN_0044ad40(2, panel_control_count - 1, 1);
+    frame_controls(2, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x1915, &text_buffer, 0xff);
     frame.ii = (int)&text_buffer;
     draw_panel_text(frame.ii, 0x14, 0x24, 0, 0xdc);

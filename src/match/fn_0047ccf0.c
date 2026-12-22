@@ -16,7 +16,7 @@ int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigne
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
-unsigned char * FUN_004a6370(unsigned int param_1);
+unsigned char * money_text(unsigned int param_1);
 int sprintf();
 
 void FUN_0047ccf0(int param_1, int param_2, int param_3)
@@ -63,13 +63,13 @@ void FUN_0047ccf0(int param_1, int param_2, int param_3)
                 if (teams[player_team].goods_state[param_1] == 26) {
                     LoadStringA(app_instance, 0x3b31, &text_buffer, 0xff);
                     frame.ff = (int)&text_buffer;
-                    sprintf(frame.text, frame.ff, FUN_004a6370(teams[player_team].goods_value[param_1]),
+                    sprintf(frame.text, frame.ff, money_text(teams[player_team].goods_value[param_1]),
                         teams[player_team].goods_races[param_1]);
                 }
                 else {
                     LoadStringA(app_instance, 0x3b2a, &text_buffer, 0xff);
                     frame.ss = (int)&text_buffer;
-                    sprintf(frame.text, frame.ss, FUN_004a6370(teams[player_team].goods_value[param_1]),
+                    sprintf(frame.text, frame.ss, money_text(teams[player_team].goods_value[param_1]),
                         teams[player_team].goods_races[param_1]);
                 }
                 draw_text(frame.text, 0x82, frame.row_y, 0);

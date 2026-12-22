@@ -3,12 +3,12 @@
 
 #include "team.h"
 
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char DAT_0069cba4;
 extern unsigned char team_names;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_00411340(int param_1);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int draw_panel_title(int param_1);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 
 void FUN_0044c430(void)
 {
@@ -16,11 +16,11 @@ void FUN_0044c430(void)
     unsigned int local_8;
 
     local_c = 0;
-    FUN_00411340(0);
-    FUN_0044ad40(3, 0xf, 1);
+    draw_panel_title(0);
+    frame_controls(3, 0xf, 1);
     for (; (int)local_c < 0xd; local_c = local_c + 1) {
         local_8 = 0xb;
-        if ((&DAT_0069c994)[0] == local_c) {
+        if ((&page_choice_1)[0] == local_c) {
             local_8 = 0xdc;
         }
         if (DAT_0069cba4 == local_c) {

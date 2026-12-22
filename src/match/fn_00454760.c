@@ -3,12 +3,12 @@
 
 #include "control.h"
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern short player_team;
 int FUN_0040d630(int param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0044eb90(int param_1, unsigned int param_2);
+int draw_control(int param_1, unsigned int param_2);
 int FUN_00454da0(unsigned int param_1);
 int FUN_00454f30(int param_1);
 int FUN_004555a0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
@@ -37,11 +37,11 @@ void FUN_00454760(int param_1, int param_2)
     f.height = page_controls[f.local8].bottom - f.y1;
     if (param_1 >= 0) {
         restore_area(f.x1 - 0xb, f.y1, f.width + 0x12, f.height + 0x1a);
-        FUN_0044eb90(f.local8, 4);
+        draw_control(f.local8, 4);
         FUN_00454f30(param_1);
         show_area(f.x1 - 0xb, f.y1, f.width + 0x12, f.height + 0x1a);
     }
-    FUN_0045a1d0(DAT_0069c994, DAT_0069c998, 0x191, 0x19b, param_2);
+    FUN_0045a1d0(page_choice_1, page_choice_2, 0x191, 0x19b, param_2);
     FUN_0040d630(param_2);
     FUN_004555a0(0x56, 0x3a, param_2);
     if (param_2 != 0) {

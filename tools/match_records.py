@@ -9,6 +9,8 @@ in exact C, and works out the member they mean: ``teams[i].control``. It only
 proposes text; tools/match_read.py keeps a proposal when the bytes still match.
 
     python tools/match_records.py teams      # offsets, widths and strides the code uses, with the member names so far
+    python tools/match_records.py 0x0069def0 0x20 16   # the same for a table no header declares: address, record size, count
+    python tools/match_records.py teams --files        # also the files behind each line
 """
 import argparse
 import collections
@@ -162,10 +164,12 @@ class Finder:
         self.items = tokens(re.sub(r"//[^\n]*|/\*.*?\*/", lambda found: " " * len(found[0]), text, flags=re.S))
         self.partner = pairs(self.items)
         self.tables = {name: headers.tables[name] for name in (tables or headers.tables)}
-        self.elements = {}
+        self.elements, self.plain = {}, {}
         for found in re.finditer(r"(?m)^extern\s+([\w ]+?)\s*(\**)\s*(\w+)\s*((?:\[[^\]]*\])*);", text):
             try:
                 self.elements[found[3]] = (4 if found[2] else scalar(found[1]).size, bool(found[4]))
+                if not found[2] and not found[4]:
+                    self.plain[found[3]] = found[1]
             except KeyError:
                 continue
 
@@ -299,7 +303,7 @@ class Finder:
             place = self.table_at(name)
             if place is None or re.match(r"extern\b", self.text[self.text.rfind("\n", 0, start) + 1:]):
                 continue
-            use = self.indexed(index, name, place) or self.summed(index, name, place)
+            use = self.indexed(index, name, place) or self.summed(index, name, place) or self.fixed(index, name, place)
             if use:
                 yield use
 
@@ -325,6 +329,18 @@ class Finder:
         if address:
             return self.items[first - 1][2], end, table, kind, total, None, False
         return start, end, table, kind, total, width, False
+
+    def fixed(self, index, name, place):
+        """A plain global that is one member of a record at a known place: DAT_0069def4 is engines[0].weight."""
+        table, kind, offset, pointer = place
+        after = self.items[index + 1][1] if index + 1 < len(self.items) else ""
+        unary = self.items[index - 1][1] == "&" and self.items[index - 2][1] not in (")", "]") and \
+            self.items[index - 2][0] not in ("name", "number")
+        if pointer or name not in self.plain or after in ("[", "(") or unary:
+            return None
+        total = Sum()
+        total.constant = offset
+        return self.items[index][2], self.items[index][3], table, kind, total, self.plain[name], False
 
     def summed(self, index, name, place):
         """A sum of terms holding the table address, dereferenced through a cast or used as an address."""
@@ -452,7 +468,7 @@ class Rewriter:
         found = []
 
         def visit(kind, constant, parts, path):
-            if not parts and constant == 0 and path:
+            if not parts and constant == 0 and (path or kind.kind == "struct"):
                 found.append((path, kind))
             if kind.kind == "array":
                 step = kind.of.size
@@ -496,12 +512,79 @@ class Rewriter:
         return options
 
 
+COPY_SIDE = re.compile(r"\*\s*\(\s*(?P<type>(?:struct\s+)?\w+)\s*\*\s*\)\s*")
+BLOCK_TYPE = re.compile(r"(?:struct\s+(\w+)|typedef\s+struct)\s*\{\s*([\w ]+?)\s+\w+\s*\[(\w+)\];\s*\}\s*(\w*)\s*;")
+
+
+def block_types(text):
+    """{type name: size} of the structures a file declares only to copy a number of bytes."""
+    sizes = {}
+    for name, words, count, alias in BLOCK_TYPE.findall(text):
+        try:
+            sizes["struct " + name if name else alias] = scalar(words).size * int(count, 0)
+        except KeyError:
+            continue
+    return sizes
+
+
+def record_at(headers, declarations, operand, size, tables):
+    """(record, type) when operand is the address of a whole record of this size in one of the tables."""
+    while True:
+        bare = re.sub(r"^\(\s*(?:(?:unsigned|signed)\s+)?(?:char|short|int|long)\s*\*\s*\)\s*", "", operand.strip())
+        if bare.startswith("(") and pairs(tokens(bare)).get(0) == len(tokens(bare)) - 1:
+            bare = bare[1:-1]
+        if bare == operand:
+            break
+        operand = bare
+    known = re.fullmatch(r"&?\s*(\w+)((?:\[.*\])?)(\.\w+)?", operand, re.S)
+    if known and known[1] in headers.tables and known[1] in (tables or headers.tables):
+        kind = headers.tables[known[1]][1]
+        while kind.kind == "array":
+            kind = kind.of
+        first = kind.members[0][1] if kind.members else ""
+        if kind.size == size and (operand.startswith("&") and not known[3] or known[3] == "." + first):
+            return known[1] + known[2], kind.name
+        return None
+    probe = declarations + "void f(void)\n{\n    f(%s);\n}\n" % operand
+    start = len(probe) - len(operand) - len(");\n}\n")
+    for use in Finder(headers, probe, tables).uses():
+        if use[5] is None and (use[0], use[1]) == (start, start + len(operand)):
+            for expression, kind in Rewriter(headers).member(use):
+                if kind.kind == "struct" and kind.size == size:
+                    return expression.lstrip("&"), kind.name
+    return None
+
+
+def copies(headers, text, tables=None):
+    """[(start, end, [new text])] for each statement that copies one whole record through an invented block type."""
+    sizes, found = block_types(text), []
+    if not sizes:
+        return found
+    declarations = "".join(line[0] + "\n" for line in re.finditer(r"(?m)^extern [^\n(]*;$", text))
+    for statement in re.finditer(r"(?<=[;{}:])\s*(\*[^;{}]*);", text):
+        sides = re.split(r"(?<![=!<>+\-*/&|^])=(?!=)", statement[1])
+        parts = [COPY_SIDE.match(side.strip()) for side in sides]
+        if len(sides) != 2 or not all(parts) or parts[0]["type"] != parts[1]["type"] or parts[0]["type"] not in sizes:
+            continue
+        operands = [side.strip()[part.end():] for side, part in zip(sides, parts)]
+        records = [record_at(headers, declarations, operand, sizes[parts[0]["type"]], tables) for operand in operands]
+        kind = next((record[1] for record in records if record), None)
+        if kind is None or any(record and record[1] != kind for record in records):
+            continue
+        new = " = ".join(record[0] if record else "*(%s *)%s" % (kind, operand) for record, operand in zip(records, operands))
+        found.append((statement.start(1), statement.end(1), [new]))
+    return found
+
+
 def groups(headers, text, tables=None):
     """[(start, end, [new text, ...])] for each outermost use of a table, with the uses inside it rewritten too."""
     lines = {found[1]: found[0] + "\n" for found in re.finditer(r"(?m)^extern [^\n(]*?(\w+)(?:\[[^\n]*)?;$", text)}
     blanked = re.sub(r"\"(?:\\\\.|[^\"\\\\\n])*\"|'(?:\\\\.|[^'\\\\\n])*'", lambda found: "_" * len(found[0]), text)
-    found = []
+    found = copies(headers, text, tables)
+    whole = [(start, end) for start, end, _ in found]
     for start, end in outermost(headers, text, tables):
+        if any(first <= start and end <= last for first, last in whole):
+            continue
         # One statement and the declarations are all the context a rewrite needs; whole files are slow to read.
         first = max(blanked.rfind(mark, 0, start) for mark in ";{}") + 1
         last = min([place for place in (blanked.find(mark, end) for mark in ";{}") if place >= 0] or [len(text)])
@@ -509,7 +592,7 @@ def groups(headers, text, tables=None):
         shift = first - len(declarations)
         for left, right, versions in statement_groups(headers, declarations + text[first:last], start - shift, end - shift, tables):
             found.append((left + shift, right + shift, versions))
-    return found
+    return sorted(found, key=lambda item: item[0])
 
 
 def outermost(headers, text, tables):
@@ -590,10 +673,18 @@ def with_padding(text, name, count):
     return text[:place] + PADDING_NOTE + "extern int " + ",\n    ".join(lines) + ";\n\n" + text[place:]
 
 
-def survey(table):
-    """{(offset, width, multipliers): count} the exact sources use on a table's first record."""
-    headers = Headers()
-    counts, unread = collections.Counter(), collections.Counter()
+def raw_table(headers, va, size, count):
+    """Add a table that no header declares yet, so that its uses can be listed. Returns its name."""
+    name = "table_%08x" % va
+    record = Type("struct", "struct " + name, size)
+    headers.tables = {name: (va, Type("array", "", size * count, of=record, count=count))}
+    return name
+
+
+def survey(table, headers=None):
+    """({(offset, width, multipliers): Counter of files} for a table's first record, {file: uses not read})."""
+    headers = headers or Headers()
+    places, unread = collections.defaultdict(collections.Counter), collections.Counter()
     for path in match.source_files():
         text = path.read_text(encoding="utf-8")
         finder = Finder(headers, text, [table])
@@ -604,22 +695,37 @@ def survey(table):
         for use in finder.uses():
             _, _, _, kind, total, width, _ = use
             unread[path.name] -= 1
-            step = kind.of.size
-            counts[(total.constant % step, width or "address", tuple(sorted((m for _, m in total.parts if m != step), reverse=True)))] += 1
-    return counts, +unread
+            step = kind.size if kind.kind == "struct" else kind.of.size
+            key = (total.constant % step, width or "address", tuple(sorted((m for _, m in total.parts if m != step), reverse=True)))
+            places[key][path.name] += 1
+    return places, +unread
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("table")
+    parser.add_argument("table", help="a name from the headers, or an address followed by record size and count")
+    parser.add_argument("shape", nargs="*", type=lambda text: int(text, 0), help="record size and count, with an address")
+    parser.add_argument("--files", action="store_true", help="name the files behind each line")
     arguments = parser.parse_args(argv)
-    counts, unread = survey(arguments.table)
-    record = Headers().tables[arguments.table][1].of
-    for (offset, width, steps), count in sorted(counts.items()):
+    headers, table = Headers(), arguments.table
+    if arguments.shape:
+        if len(arguments.shape) != 2:
+            parser.error("give both the record size and the count")
+        table = raw_table(headers, int(table, 0), *arguments.shape)
+    elif table not in headers.tables:
+        parser.error("no header declares %s; give an address, record size and count" % table)
+    places, unread = survey(table, headers)
+    record = headers.tables[table][1]
+    while record.kind in ("array", "pointer"):
+        record = record.of
+    for (offset, width, steps), files in sorted(places.items()):
         name = next((name for at, name, kind in record.members if at <= offset < at + kind.size), "") if record.members else ""
-        print("+0x%03x %-15s %-18s x%-4d %s" % (offset, width, "*" + ",".join(hex(step) for step in steps) if steps else "", count, name))
-    print("%d uses read, %d not read in %d files: %s" % (sum(counts.values()), sum(unread.values()), len(unread),
-                                                          " ".join("%s:%d" % item for item in unread.most_common(8))))
+        print("+0x%03x %-15s %-18s x%-4d %s" % (offset, width, "*" + ",".join(hex(step) for step in steps) if steps else "",
+                                                sum(files.values()), name))
+        if arguments.files:
+            print("       " + " ".join(file[3:-2] for file in sorted(files)))
+    print("%d uses read, %d not read in %d files: %s" % (sum(sum(files.values()) for files in places.values()), sum(unread.values()),
+                                                          len(unread), " ".join("%s:%d" % item for item in unread.most_common(8))))
     return 0
 
 

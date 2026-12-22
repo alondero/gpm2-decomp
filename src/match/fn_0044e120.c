@@ -1,35 +1,31 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044e120.
 
-extern unsigned int DAT_006909fc;
-extern unsigned int DAT_00690a00;
+#include "control.h"
+
+extern unsigned int page_right_click;
+extern unsigned int page_flags;
 extern unsigned char DAT_00690a04;
-extern unsigned int DAT_00690a08;
+extern unsigned int page_width;
 extern unsigned int DAT_00692f6c;
-extern unsigned int DAT_00695ef0;
-extern unsigned int DAT_00695f00;
-extern unsigned int DAT_00695f04;
-extern unsigned int DAT_00695f08;
-extern unsigned int DAT_00695f10;
-extern unsigned int DAT_00695f14;
-extern unsigned int DAT_00695f18;
-extern unsigned int DAT_006973c0;
-extern unsigned int DAT_006b741c;
+extern unsigned int page_height;
+extern unsigned int page_draw;
+extern unsigned int page_handler;
+extern unsigned int page_key_handler;
+extern unsigned int page_x;
+extern unsigned int focused_control;
+extern unsigned int page_y;
+extern unsigned int page_event;
+extern unsigned int page_after_draw;
 extern unsigned int panel_y;
-extern unsigned int DAT_006dc704;
+extern unsigned int control_pictures;
 extern unsigned int panel_x;
 extern unsigned char ui_mode;
 extern unsigned int DAT_00717608;
 extern unsigned int control_count;
 extern unsigned int active_control;
-extern unsigned int _DAT_00692f70;
-extern unsigned int _DAT_00692f74;
-extern unsigned int _DAT_00692f78;
-extern unsigned int _DAT_00692f7c;
-extern unsigned int _DAT_00692f80;
-extern unsigned int _DAT_00692fac;
-int FUN_00407550(void);
-int FUN_00407920(void);
+int no_key_action(void);
+int stop_page_timer(void);
 int FUN_00451550(void);
 
 void FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4)
@@ -38,30 +34,30 @@ void FUN_0044e120(unsigned int param_1, unsigned int param_2, unsigned int param
     FUN_00451550();
     DAT_00690a04 = 0;
     control_count = 1;
-    DAT_00690a00 = 0;
-    DAT_006973c0 = 0;
+    page_flags = 0;
+    page_event = 0;
     active_control = 9999;
-    DAT_00695f00 = param_1;
-    DAT_00695f04 = param_2;
-    DAT_00695f08 = param_3;
-    DAT_006909fc = FUN_00407550;
+    page_draw = param_1;
+    page_handler = param_2;
+    page_key_handler = param_3;
+    page_right_click = no_key_action;
     panel_x = 0;
     panel_y = 0;
-    DAT_00695f14 = 0;
-    DAT_00695f10 = 0;
-    DAT_00695f18 = 0;
-    DAT_00690a08 = 0x280;
-    DAT_00695ef0 = 0x1cb;
-    _DAT_00692f70 = 4;
-    _DAT_00692f74 = 10;
-    _DAT_00692f78 = 0;
-    _DAT_00692f7c = 0xe5;
-    _DAT_00692f80 = 0x13;
-    _DAT_00692fac = 0;
-    DAT_00692f6c = DAT_006dc704;
+    focused_control = 0;
+    page_x = 0;
+    page_y = 0;
+    page_width = 0x280;
+    page_height = 0x1cb;
+    page_controls[0].type = 4;
+    page_controls[0].left = 10;
+    page_controls[0].top = 0;
+    page_controls[0].right = 0xe5;
+    page_controls[0].bottom = 0x13;
+    page_controls[0].flags = 0;
+    DAT_00692f6c = control_pictures;
     if (param_4 != 0) {
-        FUN_00407920();
+        stop_page_timer();
     }
-    DAT_006b741c = 0;
+    page_after_draw = 0;
     ui_mode = 0xb;
 }

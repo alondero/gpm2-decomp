@@ -25,7 +25,7 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned char * driver_name(int param_1);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
-int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_0051f4e0(int param_1, int param_2);
 int FUN_0052e690(unsigned int param_1, int param_2, int param_3);
 int FUN_00531b00(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -69,7 +69,7 @@ void FUN_0051eff0(void)
                     cars[f.loop].team;
                 *(unsigned short *)(&DAT_00651254 + f.loop * 0xe) =
                     (unsigned short)cars[f.loop].lap;
-                FUN_004b4010(0x40, 0, 1, (int)(char)drivers[cars[f.loop].driver].id
+                play_commentary(0x40, 0, 1, (int)(char)drivers[cars[f.loop].driver].id
                     , 0, 0, 0);
             }
             else if (session_type == 4) {

@@ -9,15 +9,15 @@
 extern int unused_0;
 extern unsigned char DAT_00692f74;
 extern unsigned char DAT_00692f78;
-extern unsigned int DAT_0069c994;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_1;
+extern unsigned int page_choice_2;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0044ff50(int param_1);
+int find_control(int param_1);
 
 void FUN_0046d490(int param_1, int param_2)
 {
@@ -32,7 +32,7 @@ void FUN_0046d490(int param_1, int param_2)
 
     frame.start = 0;
     frame.limit = 3;
-    frame.row = FUN_0044ff50(0x46);
+    frame.row = find_control(0x46);
     frame.base = frame.row;
     if (param_1 != -1) {
         frame.limit = param_1;
@@ -45,7 +45,7 @@ void FUN_0046d490(int param_1, int param_2)
         FUN_0044af20(page_controls[frame.row].left + 0x14,
             page_controls[frame.row].top, 0x4a, 0x13, 0);
         LoadStringA(app_instance,
-            chassis[DAT_0069c994][DAT_0069c998].suspension[(&frame.loop)[0]] +
+            chassis[page_choice_1][page_choice_2].suspension[(&frame.loop)[0]] +
             0x3ab7, &text_buffer, 0xff);
         frame.text = &text_buffer;
         draw_text(frame.text, page_controls[frame.row].left + 0x18,

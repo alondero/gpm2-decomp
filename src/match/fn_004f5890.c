@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x004f5890.
 
 int FUN_004f5810();
-int FUN_004f58c0();
+int find_window();
 
 int FUN_004f5890(int param_1)
 {
-    return FUN_004f5810(FUN_004f58c0(param_1));
+    return FUN_004f5810(find_window(param_1));
 }

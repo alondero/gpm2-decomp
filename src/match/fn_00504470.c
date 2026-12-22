@@ -27,9 +27,6 @@ extern unsigned int DAT_00589fa8;
 extern unsigned char DAT_00589fd8;
 extern unsigned char DAT_0069c94c;
 extern unsigned char team_names;
-extern unsigned char DAT_006a8a63;
-extern unsigned char DAT_006a98db;
-extern unsigned char DAT_006aa753;
 extern unsigned char DAT_006dd3f0;
 extern unsigned char DAT_0071b928;
 extern unsigned int DAT_0071c8c4;
@@ -111,9 +108,9 @@ void FUN_00504470(int param_1)
                     (&DAT_0054ccf2)[f.local_1b8 * 0x46];
             }
         }
-        DAT_006aa753 = 2;
-        DAT_006a98db = 2;
-        DAT_006a8a63 = 2;
+        teams[13].control = 2;
+        teams[12].control = 2;
+        teams[11].control = 2;
         DAT_00589f00 = 1;
         f.local_1b4 = 1;
         goto send_test;

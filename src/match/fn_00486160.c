@@ -6,7 +6,7 @@ extern char DAT_0071876c;
 extern long DAT_00651474;
 extern short DAT_0066d24e;
 extern char DAT_00651b50;
-extern short DAT_0066d3b4;
+extern short track_points;
 extern short DAT_00651596;
 extern short DAT_0067db28;
 extern unsigned char session_type;
@@ -27,7 +27,7 @@ void FUN_00486160(void)
     DAT_00651474 = 0;
     DAT_0066d24e = 0;
     memset(&DAT_00651b50, 0, 0x27);
-    DAT_00651596 = DAT_0066d3b4 / FUN_004ab760();
+    DAT_00651596 = track_points / FUN_004ab760();
     DAT_0067db28 = DAT_00651596;
     if (session_type == 1) {
         DAT_00651596 = DAT_00651596 * 4;

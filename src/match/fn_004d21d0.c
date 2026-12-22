@@ -1,22 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d21d0.
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_006dc704;
-extern int DAT_006e8ed0;
-extern int DAT_00713cf0;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int control_pictures;
+extern int page_button_pictures;
+extern int scratch_buffer;
 int load_file();
 int FUN_0045c0a0();
 int FUN_004d2240();
 
 void FUN_004d21d0()
 {
-    DAT_006dc704 = DAT_006e8ed0;
-    DAT_0069c994 = 0;
-    DAT_0069c998 = 0;
-    load_file("opt13but.edy", DAT_00713cf0, 0xc78);
-    load_file("general.edy", DAT_006e8ed0, 0x14a0);
+    control_pictures = page_button_pictures;
+    page_choice_1 = 0;
+    page_choice_2 = 0;
+    load_file("opt13but.edy", scratch_buffer, 0xc78);
+    load_file("general.edy", page_button_pictures, 0x14a0);
     FUN_004d2240();
     FUN_0045c0a0(0);
 }

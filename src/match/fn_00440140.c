@@ -5,10 +5,8 @@
 #include "driver.h"
 
 extern unsigned char DAT_0069c950;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_2;
 extern unsigned char DAT_006adb2b;
-extern unsigned int DAT_006e5724;
-extern unsigned int DAT_006e5728;
 extern unsigned char ui_mode;
 int FUN_0043e580(void);
 int FUN_00448940(int param_1, int param_2);
@@ -19,15 +17,15 @@ void FUN_00440140(char param_1, unsigned char param_2)
 {
     if (param_1 != -1) {
         if (param_2 < 0xe) {
-            (&DAT_006adb2b)[(unsigned int)param_2 - 2 + DAT_0069c998 * 0xae] = param_1;
+            (&DAT_006adb2b)[(unsigned int)param_2 - 2 + page_choice_2 * 0xae] = param_1;
         }
         else if (param_2 == 0xe) {
-            drivers[DAT_0069c998].country = param_1;
+            drivers[page_choice_2].country = param_1;
         }
         memcpy(&panel_controls[0], &DAT_0069c950, 0x40);
         ui_mode = 10;
         FUN_00448940(0, (int)param_1);
-        show_area(DAT_006e5724, DAT_006e5728, 0xa0, 0x20);
+        show_area(panel_controls[0].left, panel_controls[0].top, 0xa0, 0x20);
         ui_mode = 0xb;
     }
     FUN_0043e580();

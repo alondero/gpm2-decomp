@@ -1,10 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00409dc0.
 
+#include "team.h"
+
 extern int network_mode;
 extern char DAT_00697439;
 extern short race_index;
-extern unsigned char DAT_0069f2a4;
 extern int DAT_006b9554;
 extern char text_buffer[];
 extern char DAT_006dc700;
@@ -13,7 +14,7 @@ extern int main_window;
 extern int app_instance;
 extern unsigned char DAT_0071505c;
 extern char DAT_00715074;
-extern unsigned char DAT_007153fc;
+extern unsigned char team_bar_shown;
 extern int DAT_00715400;
 extern int DAT_00715408;
 extern short current_year;
@@ -36,12 +37,12 @@ extern int FUN_00411a40();
 extern int save_screen();
 extern int FUN_0043cf50();
 extern int FUN_004449f0();
-extern int FUN_0044d670();
-extern int FUN_0044d760();
+extern int refresh_area();
+extern int show_message();
 extern int FUN_004ab610();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_00409dc0(char param_1)
+void advance_game(char param_1)
 {
 #pragma pack(push, 1)
     struct {
@@ -61,7 +62,7 @@ void FUN_00409dc0(char param_1)
     _f.local_4 = 0x270f;
     _f.local_8 = 0;
     _f.local_c = 0;
-    if (DAT_007153fc == 0) {
+    if (team_bar_shown == 0) {
     }
     else {
         if (param_1 == 0 && FUN_00409c50() != 0) {
@@ -125,7 +126,7 @@ void FUN_00409dc0(char param_1)
         }
         if (_f.local_8 == 1) {
             FUN_0040adf0();
-            FUN_0044d670(0, 0x14, 0x280, 0x10e);
+            refresh_area(0, 0x14, 0x280, 0x10e);
             FUN_00409cf0(_f.local_c);
             DAT_00715400 = 0;
         }
@@ -245,15 +246,15 @@ void FUN_00409dc0(char param_1)
                         _f.local_10 = (int)title_buffer;
                         LoadStringA(app_instance, 0x3aa5, (int)text_buffer, 0xff);
                         _f.local_14 = (int)text_buffer;
-                        FUN_0044d760(main_window, _f.local_14, _f.local_10, 0);
+                        show_message(main_window, _f.local_14, _f.local_10, 0);
                     }
                     else {
-                        if (DAT_0069f2a4 != 0 || FUN_004ab610() != 1) {
+                        if (teams[0].field_774 != 0 || FUN_004ab610() != 1) {
                             LoadStringA(app_instance, 0x2404, (int)title_buffer, 0xff);
                             _f.local_18 = (int)title_buffer;
                             LoadStringA(app_instance, 0x2433, (int)text_buffer, 0xff);
                             _f.local_1c = (int)text_buffer;
-                            FUN_0044d760(main_window, _f.local_1c, _f.local_18, 0);
+                            show_message(main_window, _f.local_1c, _f.local_18, 0);
                         }
                         else {
                             if (DAT_0071505c != 0 || (race_index == 0 && current_year == 0x7cc)) {
@@ -266,7 +267,7 @@ void FUN_00409dc0(char param_1)
                                 _f.local_20 = (int)title_buffer;
                                 LoadStringA(app_instance, 0x23a2, (int)text_buffer, 0xff);
                                 _f.local_24 = (int)text_buffer;
-                                FUN_0044d760(main_window, _f.local_24, _f.local_20, 0);
+                                show_message(main_window, _f.local_24, _f.local_20, 0);
                             }
                         }
                     }

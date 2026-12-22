@@ -65,7 +65,7 @@ void FUN_00419450(unsigned char param_1, int param_2, unsigned char param_3)
         drivers[param_2].team = param_1;
         drivers[param_2].seat = param_3;
     }
-    drivers[param_2].field_6b = 0;
-    drivers[param_2].field_5f = 0xff;
+    drivers[param_2].absence_races = 0;
+    drivers[param_2].latest_position = 0xff;
     teams[(unsigned int)drivers[param_2].team].driver_talks[param_2] = 0;
 }

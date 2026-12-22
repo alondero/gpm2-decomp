@@ -4,7 +4,7 @@
 #include "car.h"
 
 extern short focus_car;
-int FUN_004a1f20();
+int team_car();
 
 int FUN_0050bbd0(int mode, int start)
 {
@@ -21,7 +21,7 @@ int FUN_0050bbd0(int mode, int start)
         if (pp > 2) {
             pp -= 3;
         }
-        mm = FUN_004a1f20(pp, mode);
+        mm = team_car(pp, mode);
         if (focus_car != mm && cars[mm].status < 8) {
             focus_car = ww;
             return pp;

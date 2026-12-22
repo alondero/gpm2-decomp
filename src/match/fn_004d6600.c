@@ -6,7 +6,7 @@
 
 extern unsigned int DAT_005c948c;
 extern unsigned int DAT_005c94d0;
-int FUN_0040b0a0(void);
+int show_main_page(void);
 
 void FUN_004d6600(void)
 {
@@ -19,5 +19,5 @@ void FUN_004d6600(void)
             DAT_005c94d0 = 0;
         }
     }
-    FUN_0040b0a0();
+    show_main_page();
 }

@@ -14,7 +14,7 @@ extern char s_c__gpm2_work_map_d_dat_00715a00[];
 extern char s_c__gpm2_work_new3_allcols_pcx_007159c0[];
 extern char s_c__gpm2_work_new3_mapcols_pcx_007159e0[];
 unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 int save_screen(void);
 int memset();
 int sprintf();
@@ -32,9 +32,9 @@ void FUN_0040f900(void)
 
     gg = framebuffer;
     mm = saved_screen;
-    FUN_00411d80(s_c__gpm2_work_new3_allcols_pcx_007159c0, 0);
+    load_backdrop(s_c__gpm2_work_new3_allcols_pcx_007159c0, 0);
     save_screen();
-    FUN_00411d80(s_c__gpm2_work_new3_mapcols_pcx_007159e0, 0);
+    load_backdrop(s_c__gpm2_work_new3_mapcols_pcx_007159e0, 0);
     for (aa = 0; aa < 0xc; aa = aa + 1) {
         memset(ww, 0xe, 0x100);
         memset(jj, 0, 0x100);

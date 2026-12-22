@@ -4,8 +4,6 @@
 #include "driver.h"
 
 extern unsigned char DAT_006adb2b;
-extern unsigned char DAT_006adbd7;
-extern unsigned char DAT_006af7b5;
 int memset();
 int rand();
 
@@ -93,7 +91,7 @@ void FUN_0042b670(void)
     for (frame.loop = 0x30, frame.index = 0; (int)frame.loop < 0x4e; frame.loop = frame.loop + 1, frame.index = frame.index + 1) {
         drivers[frame.loop].id = (unsigned char)frame.loop;
         drivers[frame.loop].team = 0xe;
-        drivers[frame.loop].field_68 = (unsigned char)frame.loop;
+        drivers[frame.loop].helmet = (unsigned char)frame.loop;
         drivers[frame.loop].age = (rand() * 6) / 0x7fff + 0x12;
         drivers[frame.loop].salary = 10000;
         drivers[frame.loop].race_bonus = 500;
@@ -103,16 +101,16 @@ void FUN_0042b670(void)
         drivers[frame.loop].contract_races_left = 0;
         drivers[frame.loop].contract_races = 0;
         drivers[frame.loop].country = (char)frame.table[frame.index + 0x1a];
-        drivers[frame.loop].field_5f = 0xff;
+        drivers[frame.loop].latest_position = 0xff;
         memset(drivers[frame.loop].result, -1, 0x11);
     }
     for (frame.loop = 0; (int)frame.loop < 7; frame.loop = frame.loop + 1) {
         do {
             frame.values[0xc] = (rand() * 0x1e) / 0x7fff + 0x1e;
-        } while (drivers[frame.values[0xc]].field_30 != 0);
+        } while (drivers[frame.values[0xc]].pays_to_drive != 0);
         frame.random = (rand() * 6) / 0x7fff;
         frame.random = (frame.random < 7 ? frame.random : 7) > 1 ? (frame.random < 7 ? frame.random : 7) : 1;
-        drivers[frame.values[0xc]].field_30 = 1;
+        drivers[frame.values[0xc]].pays_to_drive = 1;
         drivers[frame.values[0xc]].field_2c = frame.random * 500000;
         drivers[frame.values[0xc]].race_bonus = 0;
         drivers[frame.values[0xc]].championship_bonus = 0;
@@ -120,7 +118,7 @@ void FUN_0042b670(void)
             drivers[frame.values[0xc]].field_2c;
     }
     for (frame.loop = 0; frame.loop < 0xe; frame.loop = frame.loop + 1) {
-        drivers[frame.table[frame.loop + 0xc]].field_68 = 99;
+        drivers[frame.table[frame.loop + 0xc]].helmet = 99;
         drivers[frame.table[frame.loop + 0xc]].age = (rand() * 5) / 0x7fff + 0x12;
         for (frame.index = 0; frame.index < 0xc; frame.index = frame.index + 1) {
             (&DAT_006adb2b)[frame.index + frame.table[frame.loop + 0xc] * 0xae] = (unsigned char)((rand() * 2) / 0x7fff);
@@ -134,6 +132,6 @@ void FUN_0042b670(void)
         drivers[frame.table[frame.loop]].age = (char)frame.values[frame.loop];
         drivers[frame.table[frame.loop]].experience = (rand() * 3) / 0x7fff + 1;
     }
-    DAT_006adbd7 = 0;
-    DAT_006af7b5 = 0;
+    drivers[1].contract_races_left = 0;
+    drivers[42].contract_races_left = 0;
 }

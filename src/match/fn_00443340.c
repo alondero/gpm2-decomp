@@ -3,7 +3,7 @@
 
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int text_width(int param_1, unsigned int param_2);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 
 void FUN_00443340(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4,
     unsigned int param_5)
@@ -13,7 +13,7 @@ void FUN_00443340(unsigned int param_1, unsigned int param_2, unsigned int param
 
     result = text_width(param_1, 0);
     height = 0x10;
-    FUN_00409ad0(param_2, param_3, param_4, height, param_5);
+    shade_area(param_2, param_3, param_4, height, param_5);
     param_4 = result <= param_4 ? param_4 : result;
     draw_text(param_1, param_2, param_3, 0);
     return;

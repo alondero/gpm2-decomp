@@ -17,10 +17,10 @@ extern unsigned char DAT_006b3d3e;
 int FUN_0041d4d0(int param_1, unsigned int param_2);
 unsigned char * FUN_0042aef0(int param_1, int param_2);
 unsigned int FUN_0042af30(unsigned int param_1);
-int FUN_00441650(int param_1);
-int FUN_004416b0(int param_1);
-int FUN_00441710(int param_1);
-int FUN_00441770(int param_1);
+int find_designer(int param_1);
+int find_engineer(int param_1);
+int find_mechanic(int param_1);
+int find_commercial_manager(int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_004e59b0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 unsigned int FUN_00511610();
@@ -122,16 +122,16 @@ void FUN_004bfa50(void)
                     ((race_index == 0xd || ((rand() * 2) / 0x7fff == 0)))) {
                     switch(f.local_3c4) {
                     case 0:
-                        f.local_5a4 = FUN_00441650(f.local_5ac);
+                        f.local_5a4 = find_designer(f.local_5ac);
                         break;
                     case 1:
-                        f.local_5a4 = FUN_004416b0(f.local_5ac);
+                        f.local_5a4 = find_engineer(f.local_5ac);
                         break;
                     case 2:
-                        f.local_5a4 = FUN_00441710(f.local_5ac);
+                        f.local_5a4 = find_mechanic(f.local_5ac);
                         break;
                     case 3:
-                        f.local_5a4 = FUN_00441770(f.local_5ac);
+                        f.local_5a4 = find_commercial_manager(f.local_5ac);
                     default:
                         break;
                     }

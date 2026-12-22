@@ -33,7 +33,7 @@ extern int app_instance;
 extern int DAT_0071b9dc;
 extern int DAT_0071b9fc;
 extern char DAT_0071ba48[];
-extern int FUN_00503930();
+extern int centre_window();
 __declspec(dllimport) int __stdcall BeginPaint(int, int);
 __declspec(dllimport) int __stdcall CreateFontA(int, int, int, int, int, int, int, int, int, int, int, int, int, int);
 __declspec(dllimport) int __stdcall CreateWindowExA(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -132,7 +132,7 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
             DAT_0053e880 = (DAT_0053ecb8 << 3) + DAT_0053ecc0 < 0x190 ? (DAT_0053ecb8 << 3) + DAT_0053ecc0 : 0x190;
             DAT_0053e880 = ((&DAT_0053e880)[0] + 0) > DAT_00541e98 * 3 ? ((&DAT_0053e880)[0] + 0) : DAT_00541e98 * 3;
             SetWindowPos(param_1, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
-            FUN_00503930(param_1, main_window);
+            centre_window(param_1, main_window);
         }
         DAT_0053ecc8 = SetBkMode(DAT_00541e9c, 1);
         if (DAT_00542308 == DAT_00542304) {
@@ -141,7 +141,7 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
         }
         else {
             SetWindowPos(param_1, 0, 0, 0, DAT_0053e880 + 0x14, DAT_0053e884, 6);
-            FUN_00503930(param_1, main_window);
+            centre_window(param_1, main_window);
             DAT_0053e87c += 0xa;
             *(int *)DAT_0053e878 += 0xa;
             DrawTextA(DAT_00541e9c, (int)(DAT_0057b3d0 + 4), strlen((int)(DAT_0057b3d0 + 4)), (int)DAT_0053e878, 0x110);
@@ -159,7 +159,7 @@ int __stdcall FUN_005053e0(int param_1, int param_2, int param_3, int param_4)
         *(int *)DAT_0057b3d0 = 0;
         break;
     case 1:
-        FUN_00503930(param_1, main_window);
+        centre_window(param_1, main_window);
         LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
         _f.local_54 = (int)text_buffer;
         strcpy((int)_f.local_34, _f.local_54);

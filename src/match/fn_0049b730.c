@@ -4,7 +4,7 @@
 #include "car.h"
 
 extern short DAT_00645dd8;
-extern short DAT_0066d26a;
+extern short car_count;
 extern int FUN_00403710();
 
 char FUN_0049b730(int param_1, int param_2, int param_3)
@@ -62,7 +62,7 @@ char FUN_0049b730(int param_1, int param_2, int param_3)
     if (param_3 > 0x1b7) {
         param_3 = 0x1b7;
     }
-    for (_f.local_8 = 0; (DAT_0066d26a + 0) > _f.local_8; _f.local_8++) {
+    for (_f.local_8 = 0; (car_count + 0) > _f.local_8; _f.local_8++) {
         if (cars[_f.local_8].status >= 8) {
             continue;
         }

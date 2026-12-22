@@ -23,7 +23,7 @@ extern unsigned char designer_names;
 extern unsigned char driver_names;
 extern unsigned char commercial_manager_names;
 extern unsigned char DAT_006b3940;
-extern unsigned char DAT_006b60d0;
+extern unsigned char manufacturer_names;
 extern unsigned char DAT_00716830;
 extern char s_persname_dat_00716834[];
 char * trim_name(char *param_1, char *param_2);
@@ -128,7 +128,7 @@ void FUN_0043b340(void)
                 *f.newline = 0;
             }
             trim_name(f.text, f.text);
-            strcpy(&DAT_006b60d0 + f.counter++ * 0x14, f.text);
+            strcpy(&manufacturer_names + f.counter++ * 0x14, f.text);
         }
     }
     f.counter = 0;

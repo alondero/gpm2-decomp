@@ -14,7 +14,7 @@ extern char text_colour;
 extern char title_buffer;
 extern int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_004de500(int param_1, int param_2);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
@@ -33,7 +33,7 @@ void FUN_004d7390(void)
     char local_130 [300];
 
     local_134 = 1;
-    FUN_0040bd30(0x1d);
+    draw_page_background(0x1d);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x92c, &title_buffer, 0xff);
     iVar1 = (int)&title_buffer;

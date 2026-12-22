@@ -4,8 +4,8 @@
 #include "car.h"
 
 extern char DAT_00638bb0[];
-extern short DAT_0066d26a;
-extern short DAT_0066d3b4;
+extern short car_count;
+extern short track_points;
 extern char DAT_00678a00[];
 extern short focus_car;
 extern char DAT_00678a02[];
@@ -16,7 +16,7 @@ extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-extern int FUN_0044ead0();
+extern int show_page();
 extern int FUN_00480000();
 extern int FUN_004a1b80();
 extern int FUN_004a39e0();
@@ -52,11 +52,11 @@ void FUN_004a2ce0(void)
             focus_car = focus_car - 1;
         }
         else {
-            focus_car = DAT_0066d26a - 1;
+            focus_car = car_count - 1;
         }
         break;
     case 5:
-        if (DAT_0066d26a - 1 <= focus_car) {
+        if (car_count - 1 <= focus_car) {
             focus_car = 0;
         }
         else {
@@ -80,7 +80,7 @@ void FUN_004a2ce0(void)
         }
         break;
     case 0xa:
-        DAT_0066d26a = 0x1a;
+        car_count = 0x1a;
         local_4_l = 0x82;
         for (local_18_b = 0; local_18_b < 3; local_18_b++) {
             *(short *)(DAT_00638bb0 + local_4_l * 2) = cars[local_18_b].track_position;
@@ -109,11 +109,11 @@ void FUN_004a2ce0(void)
                 local_4_l++;
             }
         }
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     case 0xb:
         focus_car = 1;
-        DAT_0066d26a = 3;
+        car_count = 3;
         local_4_l = 0;
         for (local_18_b = 0; local_18_b < 0x1a; local_18_b++) {
             *(short *)(DAT_00638bb0 + local_4_l * 2) = cars[local_18_b].track_position;
@@ -148,7 +148,7 @@ void FUN_004a2ce0(void)
         cars[focus_car].y = mouse_y - 4;
         local_20_b = 2;
         local_1c_a = 0x3e7;
-        for (; (DAT_0066d3b4 + 0) > local_20_b; local_20_b += 2) {
+        for (; (track_points + 0) > local_20_b; local_20_b += 2) {
             if (((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] >= *(short *)(DAT_00678a00 + local_20_b * 2) - 2 && *(short *)(DAT_00678a02 + ((&local_20_b)[0] + 0) * 2) - 2 <= cars[focus_car].y && ((short (*)[771])((int)&cars[0]))[((&focus_car)[0] + 0)][0] <= *(short *)(DAT_00678a00 + local_20_b * 2) + 2 && cars[focus_car].y <= *(short *)(DAT_00678a02 + local_20_b * 2) + 2) {
                 cars[focus_car].track_position = local_20_b;
                 local_8 = 1;
@@ -156,7 +156,7 @@ void FUN_004a2ce0(void)
             }
         }
         if (local_8 == 0) {
-            FUN_0044ead0(0);
+            show_page(0);
             return;
         }
         break;
@@ -209,5 +209,5 @@ void FUN_004a2ce0(void)
         cars[focus_car].x = *(short *)local_14_b;
         cars[focus_car].y = *(short *)((local_14_b + 2));
     }
-    FUN_0044ead0(0);
+    show_page(0);
 }

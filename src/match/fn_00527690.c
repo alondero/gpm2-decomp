@@ -22,7 +22,7 @@ extern char DAT_0071c504[];
 extern char DAT_0071d330[];
 extern int draw_text();
 extern int driver_name();
-extern int FUN_00411d80();
+extern int load_backdrop();
 extern int trim_name();
 extern int FUN_004ce400();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -191,7 +191,7 @@ void FUN_00527690(void)
             break;
         }
     }
-    FUN_00411d80((int)_f.local_1a4, 0x34);
+    load_backdrop((int)_f.local_1a4, 0x34);
     text_colour = 0xb;
     draw_text((int)_f.local_d4, 0xb4, 0xd9, 0);
 }

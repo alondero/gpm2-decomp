@@ -18,7 +18,7 @@ extern char DAT_00718698;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
-int FUN_004a61e0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 
 void FUN_0047cad0(int param_1)
 {
@@ -52,7 +52,7 @@ void FUN_0047cad0(int param_1)
     s.ww = (int)&text_buffer;
     s.jj = draw_text(s.ww, 0x14, 0x19a, 0);
     text_colour = 0xb;
-    s.jj = FUN_004a61e0(&DAT_00718698, s.pp, s.jj + 4, 0x19a, 0);
+    s.jj = draw_money(&DAT_00718698, s.pp, s.jj + 4, 0x19a, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x18d0, &text_buffer, 0xff);
     s.tt = (int)&text_buffer;

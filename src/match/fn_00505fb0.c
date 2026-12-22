@@ -16,7 +16,7 @@ extern int DAT_0071b964;
 extern int DAT_0071b968;
 extern int DAT_0071b96c;
 extern unsigned char DAT_0071b970;
-extern int FUN_00503930();
+extern int centre_window();
 __declspec(dllimport) int __stdcall CheckDlgButton(int, int, int);
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 __declspec(dllimport) int __stdcall GetDC(int);
@@ -56,7 +56,7 @@ int __stdcall FUN_00505fb0(int param_1, int param_2, int param_3, int param_4)
     _f.local_c = 0x3f6;
     switch (param_2) {
     case 0x110:
-        FUN_00503930(param_1, main_window);
+        centre_window(param_1, main_window);
         for (_f.local_30 = 0; _f.local_30 < 4; _f.local_30++) {
             if (((&network_players)[0] + 0) <= _f.local_30 || ((&network_player)[0] + 0) == _f.local_30) {
                 CheckDlgButton(param_1, _f.local_30 + 0x405, 2);

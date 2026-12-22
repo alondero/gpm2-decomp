@@ -1,7 +1,7 @@
 // MATCH: exact
-extern signed char DAT_0066d3b6;
+extern signed char target_weather;
 
 int FUN_0052c4f0()
 {
-    return DAT_0066d3b6 * 2 + 0x33;
+    return target_weather * 2 + 0x33;
 }

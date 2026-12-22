@@ -5,16 +5,16 @@
 #include <windows.h>
 #include "staff.h"
 
-extern int DAT_0069c998;
-extern unsigned int DAT_0069c99c;
+extern int page_choice_2;
+extern unsigned int page_choice_3;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned int _DAT_00697430;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_004066f0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int FUN_00406770(unsigned char param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int add_panel_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int show_panel(unsigned char param_1);
 int FUN_004411f0(void);
 int FUN_00441380(void);
 int FUN_00449fb0(unsigned char param_1);
@@ -26,29 +26,29 @@ void FUN_00441060(void)
     int local_8;
 
     local_8 = 0;
-    switch(DAT_0069c998) {
+    switch(page_choice_2) {
     case 1:
-        _DAT_00697430 = (int)(char)designers[DAT_0069c99c].team;
+        _DAT_00697430 = (int)(char)designers[page_choice_3].team;
         break;
     case 2:
-        _DAT_00697430 = (int)(char)engineers[DAT_0069c99c].team;
+        _DAT_00697430 = (int)(char)engineers[page_choice_3].team;
         break;
     case 3:
-        _DAT_00697430 = (int)(char)mechanics[DAT_0069c99c].team;
+        _DAT_00697430 = (int)(char)mechanics[page_choice_3].team;
         break;
     case 4:
-        _DAT_00697430 = (int)(char)commercial_managers[DAT_0069c99c].team;
+        _DAT_00697430 = (int)(char)commercial_managers[page_choice_3].team;
         break;
     }
     LoadStringA(app_instance, 0x11f8, &text_buffer, 0xff);
     iVar1 = (int)&text_buffer;
-    FUN_00405b30(iVar1, 0xfc, 0x168, 8, FUN_004411f0, FUN_00441380);
+    open_panel(iVar1, 0xfc, 0x168, 8, FUN_004411f0, FUN_00441380);
     panel_x = 0xf;
     panel_y = 0x22;
     FUN_00449fb0(2);
     for (; local_8 < 0xd; local_8 = local_8 + 1) {
-        FUN_004066f0(local_8, panel_x + 0x14, local_8 * 0x12 + 100, panel_x + 0x96,
+        add_panel_area(local_8, panel_x + 0x14, local_8 * 0x12 + 100, panel_x + 0x96,
             local_8 * 0x12 + 0x74);
     }
-    FUN_00406770(0);
+    show_panel(0);
 }

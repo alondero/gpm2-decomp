@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern short DAT_0066d26a;
+extern short car_count;
 
 void FUN_0049bad0(int param_1)
 {
@@ -15,7 +15,7 @@ loop:
     cars[local_8].field_010 = 0;
     local_8 = local_8 + 1;
 test:
-    if (local_8 < DAT_0066d26a) goto loop;
+    if (local_8 < car_count) goto loop;
     cars[local_8].state = 0x82;
     cars[param_1].heading = 0xc;
     cars[param_1].x = param_1 * 0xc + 0x14;

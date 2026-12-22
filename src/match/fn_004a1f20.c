@@ -5,7 +5,7 @@
 
 extern short focus_car;
 
-int FUN_004a1f20(int param_1, int param_2)
+int team_car(int param_1, int param_2)
 {
 #pragma pack(push, 1)
     struct {

@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern char DAT_00407550[];
+extern char no_key_action[];
 extern char DAT_0050b460[];
 extern char DAT_0050b920[];
 extern char DAT_0050bab0[];
@@ -19,11 +19,11 @@ extern int DAT_006610fc;
 extern char DAT_0066d268;
 extern short DAT_0066d40a;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern short DAT_0067db28;
 extern unsigned char DAT_006b4756;
-extern int DAT_006dc704;
-extern int DAT_006e8ed0;
+extern int control_pictures;
+extern int page_button_pictures;
 extern int main_window;
 extern int graphics_buffer;
 extern int control_count;
@@ -33,15 +33,15 @@ struct block_12 { char bytes[12]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int load_file();
-extern int FUN_00407790();
-extern int FUN_0044e0e0();
-extern int FUN_0044e240();
-extern int FUN_0044ead0();
-extern int FUN_00450010();
+extern int start_page_timer();
+extern int open_page();
+extern int add_control();
+extern int show_page();
+extern int disable_control();
 extern int FUN_00486220();
 extern int FUN_00487020();
-extern int FUN_004b3530();
-extern int FUN_004f7d80();
+extern int play_music();
+extern int store_window();
 extern int send_packet();
 extern int FUN_0050add0();
 extern int FUN_0050b040();
@@ -80,29 +80,29 @@ void FUN_0050b100(void)
         load_file((int)_f.local_18, graphics_buffer, 0x2e40);
         load_file("stlites.edy", graphics_buffer + 0x4e20, 0x1a40);
         if (session_type == 5) {
-            FUN_004b3530(0x2f, 0);
+            play_music(0x2f, 0);
         }
-        if (network_mode != 0 && network_player == 0 && (DAT_0066e508 & 8) == 0) {
+        if (network_mode != 0 && network_player == 0 && (race_flags & 8) == 0) {
             _f.local_20 = 4;
             _f.local_1c = session_type;
             send_packet(0x1d, 0, 0xfe, 0, (int)&_f.local_20, 8);
         }
-        DAT_006dc704 = DAT_006e8ed0;
+        control_pictures = page_button_pictures;
         DAT_0061b26e = 0;
         DAT_0061b262 = 1;
         if (network_mode != 0 && network_mode == 2) {
             FUN_00523130();
         }
-        FUN_0044e0e0((int)DAT_0050b460, (int)DAT_0050bab0, (int)DAT_00407550);
-        FUN_0044e240(0, (int)DAT_0071bebc, 0x23a, 0x199, 0, 0x400d, 0, 7, 0);
+        open_page((int)DAT_0050b460, (int)DAT_0050bab0, (int)no_key_action);
+        add_control(0, (int)DAT_0071bebc, 0x23a, 0x199, 0, 0x400d, 0, 7, 0);
         if (network_mode != 0 && network_player != 0) {
-            FUN_00450010(control_count - 1);
+            disable_control(control_count - 1);
         }
-        FUN_0044ead0(0);
-        FUN_004f7d80(0, main_window);
+        show_page(0);
+        store_window(0, main_window);
         if (session_type == 5) {
             DAT_006610fc = 0;
-            FUN_00407790((int)DAT_0050b920, 2);
+            start_page_timer((int)DAT_0050b920, 2);
         }
     }
     else {

@@ -5,10 +5,10 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "team.h"
 #include "driver.h"
 
-extern unsigned int DAT_0069c998;
-extern unsigned char DAT_0069f61e;
+extern unsigned int page_choice_2;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned int panel_x;
@@ -22,9 +22,9 @@ extern unsigned char DAT_007170e8;
 extern unsigned char DAT_007170ec;
 extern unsigned char DAT_007170f0;
 extern unsigned char *country_names;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00405f00(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
-int FUN_00406770(unsigned char param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int add_panel_control(unsigned int param_1, char *param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6 , int param_7, int param_8, unsigned int param_9);
+int show_panel(unsigned char param_1);
 unsigned char * driver_name(int param_1);
 int FUN_0043e940(void);
 int FUN_0043ecc0(void);
@@ -50,38 +50,38 @@ void FUN_0043e580(void)
     f.y = 0x32;
     LoadStringA(app_instance, 0x11b2, &text_buffer, 0xff);
     f.cache1 = (int)&text_buffer;
-    sprintf(f.text, f.cache1, driver_name(DAT_0069c998));
-    FUN_00405b30(f.text, 0x220, 0x140, 8, FUN_0043e940, FUN_0043ecc0);
+    sprintf(f.text, f.cache1, driver_name(page_choice_2));
+    open_panel(f.text, 0x220, 0x140, 8, FUN_0043e940, FUN_0043ecc0);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
     FUN_00449fb0(2);
     for (f.loop = 0; f.loop < 6; f.loop = f.loop + 1) {
-        FUN_00405f00(1, &DAT_007170d8, f.x1, f.y, 2, 0, 0xe, 0, 0x10);
-        FUN_00405f00(2, &DAT_007170dc, f.x1 + 100, f.y, 2, 0, 0xe, 0, 8);
+        add_panel_control(1, &DAT_007170d8, f.x1, f.y, 2, 0, 0xe, 0, 0x10);
+        add_panel_control(2, &DAT_007170dc, f.x1 + 100, f.y, 2, 0, 0xe, 0, 8);
         f.y = f.y + 0x14;
     }
     f.y = 0x32;
     for (f.loop = 0; f.loop < 6; f.loop = f.loop + 1) {
-        FUN_00405f00(1, &DAT_007170e0, f.x2, f.y, 2, 0, 0xe, 0, 0x10);
-        FUN_00405f00(2, &DAT_007170e4, f.x2 + 100, f.y, 2, 0, 0xe, 0, 8);
+        add_panel_control(1, &DAT_007170e0, f.x2, f.y, 2, 0, 0xe, 0, 0x10);
+        add_panel_control(2, &DAT_007170e4, f.x2 + 100, f.y, 2, 0, 0xe, 0, 8);
         f.y = f.y + 0x14;
     }
-    FUN_00405f00(0, (&country_names)[drivers[DAT_0069c998].country], 0x81, 0xd1, 4, 0,
+    add_panel_control(0, (&country_names)[drivers[page_choice_2].country], 0x81, 0xd1, 4, 0,
         0, 0, 0);
-    FUN_0046f4f0(0x158, 0xb1, 0x1ec, 0xc2, 0, 0x13, driver_name(DAT_0069c998), 8);
+    FUN_0046f4f0(0x158, 0xb1, 0x1ec, 0xc2, 0, 0x13, driver_name(page_choice_2), 8);
     sprintf(f.text, &DAT_007170e8,
-        (unsigned int)(unsigned char)((unsigned char (*)[0xe78])&DAT_0069f61e)[(unsigned int)drivers[DAT_0069c998].team][((unsigned int)drivers[DAT_0069c998].seat + 0)]);
+        (unsigned int)(unsigned char)((unsigned char (*)[0xe78])&teams[0].car_number[0])[(unsigned int)drivers[page_choice_2].team][((unsigned int)drivers[page_choice_2].seat + 0)]);
     FUN_0046f4f0(0x83, 0xb3, 0xf9, 0xc3, 0, 2, f.text, 0);
-    sprintf(f.text, &DAT_007170ec, (unsigned int)drivers[DAT_0069c998].age);
+    sprintf(f.text, &DAT_007170ec, (unsigned int)drivers[page_choice_2].age);
     FUN_0046f4f0(0x158, 0xd1, 0x1ec, 0xe2, 0, 2, f.text, 0);
-    FUN_00405f00(0, &DAT_007170f0, 0x1d8, 0xeb, 1, 0, 0,
-        (((drivers[DAT_0069c998].field_30 == 0) ? -1 : 0) & 0xfffffffe) + 0x5b, 0x8000);
+    add_panel_control(0, &DAT_007170f0, 0x1d8, 0xeb, 1, 0, 0,
+        (((drivers[page_choice_2].pays_to_drive == 0) ? -1 : 0) & 0xfffffffe) + 0x5b, 0x8000);
     LoadStringA(app_instance, 0x3ae5, &text_buffer, 0xff);
     f.cache2 = (int)&text_buffer;
-    FUN_00405f00(0, f.cache2, 0, 0, 2, 0x6e, 1, 0, 0x4100);
+    add_panel_control(0, f.cache2, 0, 0, 2, 0x6e, 1, 0, 0x4100);
     LoadStringA(app_instance, 0x3ae6, &text_buffer, 0xff);
     f.cache3 = (int)&text_buffer;
-    FUN_00405f00(0, f.cache3, 0xf1, 0, 2, 0x6e, 1, 0, 0x5000);
-    FUN_00406770(0);
+    add_panel_control(0, f.cache3, 0xf1, 0, 2, 0x6e, 1, 0, 0x5000);
+    show_panel(0);
 }

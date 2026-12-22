@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502a10.
 
+#include "window.h"
 #include "team.h"
 
 extern char DAT_00417c60[];
@@ -16,10 +17,9 @@ extern char DAT_00589fb0[];
 extern int DAT_00589fb4;
 extern int DAT_00589fc4;
 extern char DAT_00589fcc[];
-extern int DAT_0058abe0;
 extern unsigned char session_type;
 extern int DAT_00695f00;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern unsigned char DAT_006b4756;
 extern char text_buffer[];
 extern short player_team;
@@ -29,7 +29,7 @@ extern int app_instance;
 extern char DAT_0071b80c[];
 extern char DAT_0071b814[];
 extern int FUN_0043c3a0();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_00450060();
 extern int FUN_004500e0();
 extern int FUN_004ac150();
@@ -88,7 +88,7 @@ void FUN_00502a10(int param_1, int param_2)
         }
         else {
             if (FUN_00507c30() != 0 || FUN_00450060(1) != 0 || FUN_004500e0(1) != 0) {
-                if (DAT_0058abe0 == (int)DAT_00481250 && FUN_00450060(1) != 0) {
+                if (windows[0].page_draw == (int)DAT_00481250 && FUN_00450060(1) != 0) {
                     *(int *)(param_2) = 0;
                 }
                 else {
@@ -137,12 +137,12 @@ void FUN_00502a10(int param_1, int param_2)
         *(int *)(param_2) = 0;
         *(int *)(param_2 + 8) = player_team;
         if (*(int *)(param_1) == 8) {
-            if (DAT_00695f00 == (int)DAT_00417c60 && *(int *)(param_1 + 8) == DAT_0069c994) {
+            if (DAT_00695f00 == (int)DAT_00417c60 && *(int *)(param_1 + 8) == page_choice_1) {
                 *(int *)(param_2) = 1;
             }
         }
         else {
-            if (DAT_00695f00 == (int)DAT_004203c0 && *(int *)(param_1 + 8) == DAT_0069c994) {
+            if (DAT_00695f00 == (int)DAT_004203c0 && *(int *)(param_1 + 8) == page_choice_1) {
                 *(int *)(param_2) = 1;
             }
         }
@@ -156,7 +156,7 @@ void FUN_00502a10(int param_1, int param_2)
         }
         return;
     case 0x32:
-        if ((DAT_00695f00 == (int)DAT_004a42c0 && DAT_0069c994 == 0) || DAT_00695f00 == (int)DAT_004a6590) {
+        if ((DAT_00695f00 == (int)DAT_004a42c0 && page_choice_1 == 0) || DAT_00695f00 == (int)DAT_004a6590) {
             *(int *)(param_2) = 1;
             *(int *)(param_2 + 8) = DAT_006b4756;
         }
@@ -164,7 +164,7 @@ void FUN_00502a10(int param_1, int param_2)
             *(int *)(param_2) = 0;
             LoadStringA(app_instance, 0x3b27, (int)text_buffer, 0xff);
             _f.local_f0 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_f0, "Grand Prix Manager 2", 0);
+            show_message(main_window, _f.local_f0, "Grand Prix Manager 2", 0);
         }
         return;
     }

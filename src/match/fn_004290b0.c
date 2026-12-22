@@ -3,7 +3,7 @@
 
 #include "driver.h"
 
-extern unsigned char DAT_00690a10;
+extern unsigned char page_text;
 extern unsigned char races_in_season;
 extern short race_index;
 int atoi();
@@ -13,7 +13,7 @@ unsigned int FUN_004290b0(int param_1)
     int local_c;
     unsigned int iVar1;
 
-    local_c = atoi(&DAT_00690a10 + 0x64);
+    local_c = atoi(&page_text + 0x64);
     if (param_1 >= 0) {
         iVar1 = (unsigned int)drivers[param_1].contract_races_left;
     }

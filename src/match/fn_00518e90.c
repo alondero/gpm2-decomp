@@ -5,7 +5,7 @@ extern unsigned char text_buffer[];
 extern unsigned char text_colour;
 extern int app_instance;
 extern int DAT_006f7390;
-void FUN_0040bd30();
+void draw_page_background();
 void draw_text();
 void draw_picture();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int size);
@@ -20,7 +20,7 @@ void FUN_00518e90(void)
 
     mm = 0;
     pp = 0x32;
-    FUN_0040bd30(0x31);
+    draw_page_background(0x31);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1d92, (char *)text_buffer, 0xff);
     jj = (int)text_buffer;

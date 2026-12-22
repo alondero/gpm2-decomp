@@ -4,7 +4,7 @@
 #include "team.h"
 
 extern unsigned char session_type;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern short player_team;
 extern char DAT_00719158[];
 extern int FUN_004ae600();
@@ -37,7 +37,7 @@ int FUN_004ad7e0(int param_1, int param_2, int param_3)
     }
     if (param_2 == 0x100) {
         _f.local_48 = FUN_004b2080(_f.local_44);
-        strcpy((int)(teams[player_team].setup_name[DAT_0069c998]), param_1);
+        strcpy((int)(teams[player_team].setup_name[page_choice_2]), param_1);
     }
     else {
         if (session_type == 0 && (param_2 == 1 || param_2 == 0x80 || param_2 == 4)) {

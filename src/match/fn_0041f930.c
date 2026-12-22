@@ -1,18 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041f930.
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char text_buffer[];
 extern char title_buffer[];
 extern char DAT_006e9328;
 extern int main_window;
 extern int app_instance;
-extern int FUN_00406e20();
+extern int close_panel();
 extern int FUN_00416f20();
 extern int FUN_0041fd80();
 extern int show_area();
-extern int FUN_0044d760();
+extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
 void FUN_0041f930(int param_1)
@@ -29,8 +29,8 @@ void FUN_0041f930(int param_1)
             FUN_00416f20();
         }
         else {
-            DAT_0069c994 += DAT_0069c998;
-            FUN_00406e20(4);
+            page_choice_1 += page_choice_2;
+            close_panel(4);
             FUN_0041fd80();
         }
     }
@@ -40,6 +40,6 @@ void FUN_0041f930(int param_1)
         _f.local_4 = (int)title_buffer;
         LoadStringA(app_instance, 0x3aa3, (int)text_buffer, 0xff);
         _f.local_8 = (int)text_buffer;
-        FUN_0044d760(main_window, _f.local_8, _f.local_4, 0);
+        show_message(main_window, _f.local_8, _f.local_4, 0);
     }
 }

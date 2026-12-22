@@ -4,11 +4,11 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_006dc704;
+extern int control_pictures;
 extern short player_team;
 extern char text_colour;
 extern int DAT_006e8b04;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern char DAT_006e9328;
 extern char s_persbutt_edy_00715ca8[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
@@ -19,8 +19,8 @@ int FUN_0041b090(void);
 void FUN_00412a50(unsigned int param_1)
 {
     text_colour = 0xb;
-    DAT_006dc704 = DAT_006e8ed0;
-    load_file(s_persbutt_edy_00715ca8, DAT_006dc704, 0x6720);
+    control_pictures = page_button_pictures;
+    load_file(s_persbutt_edy_00715ca8, control_pictures, 0x6720);
     switch(param_1) {
     case 0:
         DAT_006e9328 = 4;

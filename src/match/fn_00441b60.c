@@ -5,11 +5,11 @@
 
 extern int unused_0;
 extern char DAT_00697430[];
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char DAT_0069df01[];
 extern int panel_control;
-extern int FUN_00406e20();
+extern int close_panel();
 extern int FUN_00440210();
 extern int FUN_00441aa0();
 
@@ -19,26 +19,26 @@ void FUN_00441b60(void)
 
     switch (panel_control) {
     case 0:
-        switch (DAT_0069c998) {
+        switch (page_choice_2) {
         case 1:
-            designers[DAT_0069c99c].ability = *(char *)DAT_00697430;
+            designers[page_choice_3].ability = *(char *)DAT_00697430;
             break;
         case 2:
-            engineers[DAT_0069c99c].ability = *(char *)DAT_00697430;
+            engineers[page_choice_3].ability = *(char *)DAT_00697430;
             break;
         case 3:
-            mechanics[DAT_0069c99c].ability = *(char *)DAT_00697430;
+            mechanics[page_choice_3].ability = *(char *)DAT_00697430;
             break;
         case 4:
-            commercial_managers[DAT_0069c99c].ability = *(char *)DAT_00697430;
+            commercial_managers[page_choice_3].ability = *(char *)DAT_00697430;
             break;
         case 5:
-            *(char *)(DAT_0069df01 + (DAT_0069c99c << 5)) = *(char *)DAT_00697430;
+            *(char *)(DAT_0069df01 + (page_choice_3 << 5)) = *(char *)DAT_00697430;
             break;
         }
     case 1:
-        FUN_00406e20(4);
-        FUN_00440210(DAT_0069c998);
+        close_panel(4);
+        FUN_00440210(page_choice_2);
         return;
     default:
         local_4 = *(int *)DAT_00697430;

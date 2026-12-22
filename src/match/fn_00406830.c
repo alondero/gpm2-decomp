@@ -5,7 +5,7 @@
 
 extern char DAT_006db300;
 extern char text_colour;
-extern char DAT_006dd500;
+extern char panel_text;
 extern char DAT_006dfb10;
 extern char DAT_006e575c[];
 extern int DAT_006f7350;
@@ -13,10 +13,10 @@ extern int DAT_006f7374;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
 int FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6);
-int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0046f310(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
-void FUN_00406830(int param_1, int param_2)
+void draw_panel_control(int param_1, int param_2)
 {
     struct frame {
         int local_24;
@@ -40,19 +40,19 @@ void FUN_00406830(int param_1, int param_2)
         (panel_controls[param_1].type != 9)) &&
         (panel_controls[param_1].type != 10)) {
         if ((param_2 & 0x40) != 0) {
-            f.local_14 = panel_controls[param_1].field_20;
+            f.local_14 = panel_controls[param_1].pressed_picture;
             f.local_8 = 1;
             f.local_c = 1;
         }
         else {
-            f.local_14 = panel_controls[param_1].field_24;
+            f.local_14 = panel_controls[param_1].picture;
         }
         if (((panel_controls[param_1].type == 8) ||
             (panel_controls[param_1].type == 0x10)) ||
             (panel_controls[param_1].type == 0x20)) {
             FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x14, 0x14, &DAT_006db300);
             if ((param_2 & 4) != 0) goto function_end;
-            FUN_0044d670(panel_controls[param_1].left, panel_controls[param_1].top,
+            refresh_area(panel_controls[param_1].left, panel_controls[param_1].top,
                 panel_controls[param_1].field_38,
                 panel_controls[param_1].bottom + 1);
             return;
@@ -61,7 +61,7 @@ void FUN_00406830(int param_1, int param_2)
             (panel_controls[param_1].tiles == -2)) {
             FUN_004097f0(f.local_14, f.local_10, f.iVar1, 0x20, 0x20, &DAT_006dfb10);
             if ((param_2 & 4) != 0) goto function_end;
-            FUN_0044d670(panel_controls[param_1].left, panel_controls[param_1].top,
+            refresh_area(panel_controls[param_1].left, panel_controls[param_1].top,
                 panel_controls[param_1].field_38,
                 panel_controls[param_1].bottom + 1);
             return;
@@ -69,12 +69,12 @@ void FUN_00406830(int param_1, int param_2)
         else if (panel_controls[param_1].type == 3) {
             if ((param_2 & 4) != 0) {
                 FUN_0046f310(param_1, panel_controls[param_1].text_x,
-                    &DAT_006dd500 + param_1 * 0x32,
-                    panel_controls[param_1].field_20);
+                    &panel_text + param_1 * 0x32,
+                    panel_controls[param_1].pressed_picture);
             }
             else {
                 FUN_0046f310(param_1, panel_controls[param_1].text_x,
-                    &DAT_006dd500 + param_1 * 0x32, panel_controls[param_1].field_20 | 2);
+                    &panel_text + param_1 * 0x32, panel_controls[param_1].pressed_picture | 2);
             }
             return;
         }
@@ -100,11 +100,11 @@ void FUN_00406830(int param_1, int param_2)
         text_colour = 0xb;
         if (panel_controls[param_1].type == 2) {
             f.local_18 = f.local_18 + 0x28;
-            draw_text(&DAT_006dd500 + param_1 * 0x32, f.local_18, f.iVar1 + 8, 0xb);
+            draw_text(&panel_text + param_1 * 0x32, f.local_18, f.iVar1 + 8, 0xb);
         }
         else {
             f.local_18 = panel_controls[param_1].text_x + f.local_8;
-            draw_text(&DAT_006dd500 + param_1 * 0x32, f.local_18,
+            draw_text(&panel_text + param_1 * 0x32, f.local_18,
                 panel_controls[param_1].top + f.local_c + 8, 0xb);
         }
         if (panel_controls[param_1].field_30 != 0) {
@@ -121,7 +121,7 @@ void FUN_00406830(int param_1, int param_2)
         }
     }
     if ((param_2 & 4) != 0) goto function_end;
-    FUN_0044d670(panel_controls[param_1].left, panel_controls[param_1].top,
+    refresh_area(panel_controls[param_1].left, panel_controls[param_1].top,
         panel_controls[param_1].field_38,
         panel_controls[param_1].bottom + 1);
 function_end:

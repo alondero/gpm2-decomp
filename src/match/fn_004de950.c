@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x004de950.
 
 extern unsigned char races_in_season;
-extern unsigned short DAT_0069cf0e;
-extern unsigned int DAT_006dc704;
-extern unsigned int DAT_006e8ed0;
+extern unsigned short season_tracks;
+extern unsigned int control_pictures;
+extern unsigned int page_button_pictures;
 extern unsigned char DAT_0071a8c8;
 extern unsigned char DAT_0071a8cc;
-int FUN_0040bd00(void);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_004508b0(void);
+int ignore_key(void);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int show_page(unsigned int param_1);
+int add_icon_bar(void);
 int FUN_004deaa0(void);
 int FUN_004ded40(void);
 
@@ -38,13 +38,13 @@ void FUN_004de950(void)
     local_48[0xe] = 0x74;
     local_48[0xf] = 0x79;
     local_48[0x10] = 0x75;
-    DAT_006dc704 = DAT_006e8ed0;
-    FUN_0044e0e0(FUN_004deaa0, FUN_004ded40, FUN_0040bd00);
-    FUN_0044e240(0, &DAT_0071a8c8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
+    control_pictures = page_button_pictures;
+    open_page(FUN_004deaa0, FUN_004ded40, ignore_key);
+    add_control(0, &DAT_0071a8c8, 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
     for (local_4c = 0; local_4c < (int)(unsigned int)races_in_season; local_4c = local_4c + 1) {
-        FUN_0044e240((int)(short)(&DAT_0069cf0e)[local_4c], &DAT_0071a8cc, 0x2a, local_4c * 0x14 + 0x6c, 1,
+        add_control((int)(short)(&season_tracks)[local_4c], &DAT_0071a8cc, 0x2a, local_4c * 0x14 + 0x6c, 1,
             local_48[local_4c], 0, 0x55, 0x8000);
     }
-    FUN_004508b0();
-    FUN_0044ead0(0);
+    add_icon_bar();
+    show_page(0);
 }

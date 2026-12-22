@@ -5,7 +5,7 @@ extern int DAT_006b7430;
 extern int DAT_006b7434;
 extern char DAT_006b7438;
 int FUN_00407da0(unsigned int param_1, int param_2, unsigned int param_3, int param_4, unsigned int param_5);
-int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
+int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 
 void FUN_004253d0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6,
@@ -35,6 +35,6 @@ void FUN_004253d0(int param_1, int param_2, int param_3, int param_4, int param_
     restore_area(param_1, param_2, param_3, param_4);
     if (param_7 != 0) {
         FUN_00407da0(s.iVar1 - s.local_c, param_2 + 2, s.iVar1 + 1, param_4 + param_2 - 2, 0xe0);
-        FUN_00407de0(s.iVar1 - s.local_c, param_2 + 1, s.iVar1 + 1, param_4 + param_2 - 1, 10, 10, 0);
+        draw_bevel(s.iVar1 - s.local_c, param_2 + 1, s.iVar1 + 1, param_4 + param_2 - 1, 10, 10, 0);
     }
 }

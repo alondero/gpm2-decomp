@@ -5,14 +5,14 @@
 #include <windows.h>
 #include "team.h"
 
-extern unsigned int DAT_0069c994[];
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_1[];
+extern unsigned int page_choice_2;
 extern unsigned char text_buffer;
 extern unsigned short player_team;
 extern unsigned int app_instance;
 extern unsigned int panel_control_count;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 
 void FUN_00461470(void)
 {
@@ -28,13 +28,13 @@ void FUN_00461470(void)
     f.index = 0;
     f.y = 0x32;
     f.string_id = 0x1cca;
-    FUN_0044ad40(2, panel_control_count - 1, 1);
+    frame_controls(2, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x1cdc, &text_buffer, 0xff);
     f.cache_outer = (int)&text_buffer;
     draw_panel_text(f.cache_outer, 0x14, 0x1e, 0, 0xdc);
     for (; f.index < 6; f.index = f.index + 1) {
         if (teams[(int)(short)player_team].facility_state[f.index] == 2) {
-            if (f.index == (int)(DAT_0069c994[0] + 0)) {
+            if (f.index == (int)(page_choice_1[0] + 0)) {
                 f.colour = 0xdc;
             }
             else {
@@ -48,6 +48,6 @@ void FUN_00461470(void)
         f.string_id = f.string_id + 1;
     }
     if (f.y == 0x32) {
-        DAT_0069c998 = 1;
+        page_choice_2 = 1;
     }
 }

@@ -15,9 +15,9 @@ extern unsigned char text_colour;
 extern int app_instance;
 extern unsigned int _DAT_00645fcc;
 int draw_text();
-int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
+int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 unsigned char * driver_name(int param_1);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int FUN_00527180(int param_1);
 int sprintf();
 
@@ -47,8 +47,8 @@ void FUN_00485790(void)
     if (session_type != 5) {
         f.height = f.height - 0x10;
     }
-    FUN_00409ad0(f.x, f.y, f.width, f.height, 0x700);
-    FUN_00407de0(f.x, f.y, f.x + f.width, f.y + f.height, 10, 10, 0);
+    shade_area(f.x, f.y, f.width, f.height, 0x700);
+    draw_bevel(f.x, f.y, f.x + f.width, f.y + f.height, 10, 10, 0);
     f.x = f.x + 3;
     if (teams[cars[_DAT_00645fcc].team].control == 1) {
         text_colour = 0x19;

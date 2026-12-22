@@ -9,16 +9,16 @@
 #include "team.h"
 
 extern int DAT_00638ba8;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char team_names;
 extern char text_buffer;
 extern char DAT_006daf00;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern int DAT_00713cf0;
+extern int scratch_buffer;
 extern char DAT_00715080;
 extern char DAT_0071bf88;
 extern char s_pit_men_pcx_0071bf7c[];
@@ -29,11 +29,11 @@ int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, u
 int text_width(int param_1, unsigned int param_2);
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040d760(void);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_team_logo(void);
+int load_backdrop(char *param_1, unsigned int param_2);
 int save_screen(void);
-int FUN_00412760(void);
-int FUN_00414540(unsigned int param_1);
+int restore_screen(void);
+int load_helmet(unsigned int param_1);
 int FUN_004a7e80(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_005144a0(int param_1);
 int FUN_005146b0(int param_1);
@@ -69,42 +69,42 @@ void FUN_00513da0(void)
     frame.y = 0x28;
     if (DAT_00715080 != '_') {
         sprintf(frame.text, s_pit_scr_pcx_0071bf70);
-        FUN_00411d80(frame.text, 4);
+        load_backdrop(frame.text, 4);
         save_screen();
         DAT_00715080 = '_';
     }
     else {
-        FUN_00412760();
+        restore_screen();
     }
-    FUN_004a7e80(DAT_0069c994, DAT_0069c998, 2, 0x7fff);
-    FUN_00411d80(s_pit_men_pcx_0071bf7c, 0x34);
+    FUN_004a7e80(page_choice_1, page_choice_2, 2, 0x7fff);
+    load_backdrop(s_pit_men_pcx_0071bf7c, 0x34);
     text_colour = 10;
-    draw_text(&team_names + (unsigned int)teams[DAT_0069c994].name * 0x14,
-        0x250 - text_width(&team_names + (unsigned int)teams[DAT_0069c994].name * 0x14, 9),
+    draw_text(&team_names + (unsigned int)teams[page_choice_1].name * 0x14,
+        0x250 - text_width(&team_names + (unsigned int)teams[page_choice_1].name * 0x14, 9),
         0xe, 9);
     text_colour = 0xe0;
-    draw_text(&team_names + (unsigned int)teams[DAT_0069c994].name * 0x14,
-        0x24e - text_width(&team_names + (unsigned int)teams[DAT_0069c994].name * 0x14, 9),
+    draw_text(&team_names + (unsigned int)teams[page_choice_1].name * 0x14,
+        0x24e - text_width(&team_names + (unsigned int)teams[page_choice_1].name * 0x14, 9),
         0xc, 9);
-    player_team = (unsigned short)DAT_0069c994;
-    FUN_0040d760();
+    player_team = (unsigned short)page_choice_1;
+    load_team_logo();
     draw_picture(0, 600, 7, 0x20, 0x20, &DAT_006daf00);
     text_colour = 0xdc;
     frame.y = 0x3d;
-    frame.driver = (int)cars[DAT_0069c99c].driver;
-    sprintf(frame.text, &DAT_0071bf88, FUN_00527180(DAT_0069c99c));
+    frame.driver = (int)cars[page_choice_3].driver;
+    sprintf(frame.text, &DAT_0071bf88, FUN_00527180(page_choice_3));
     frame.width = draw_text(frame.text, 0x33, frame.y, 0);
     if (0x5f < frame.driver) {
         frame.driver = 0;
     }
-    FUN_00414540(frame.driver);
-    draw_picture(0, 0x113, 0x28, 0x40, 0x40, DAT_00713cf0);
+    load_helmet(frame.driver);
+    draw_picture(0, 0x113, 0x28, 0x40, 0x40, scratch_buffer);
     text_colour = 0xb;
     frame.width = draw_text(driver_name(frame.driver), frame.width, frame.y, 0);
     LoadStringA(app_instance, 0x25ea, &text_buffer, 0xff);
     frame.c_7c = (int)&text_buffer;
     draw_text((char *)frame.c_7c, 0x33, 0x29, 4);
-    if (cars[DAT_0069c99c].status >= 8) {
+    if (cars[page_choice_3].status >= 8) {
         text_colour = 0xb;
         LoadStringA(app_instance, 0x2407, &text_buffer, 0xff);
         frame.c_80 = (int)&text_buffer;
@@ -116,20 +116,20 @@ void FUN_00513da0(void)
         LoadStringA(app_instance, 0x23ab, &text_buffer, 0xff);
         frame.c_84 = (int)&text_buffer;
         frame.width = draw_text((char *)frame.c_84, 0xc1, frame.y, 0);
-        if (cars[DAT_0069c99c].lap_target <
-            (short)(unsigned short)cars[DAT_0069c99c].lap) {
-            cars[DAT_0069c99c].lap =
-                *(unsigned char *)(DAT_0069c99c * 0x606 + 0x1e + DAT_00638ba8);
+        if (cars[page_choice_3].lap_target <
+            (short)(unsigned short)cars[page_choice_3].lap) {
+            cars[page_choice_3].lap =
+                *(unsigned char *)(page_choice_3 * 0x606 + 0x1e + DAT_00638ba8);
         }
         text_colour = 0xb;
-        draw_number(cars[DAT_0069c99c].lap, 0xfb, frame.y, 0);
+        draw_number(cars[page_choice_3].lap, 0xfb, frame.y, 0);
         frame.y = frame.y + 0x12;
         text_colour = 100;
         LoadStringA(app_instance, 0x1c9f, &text_buffer, 0xff);
         frame.c_88 = (int)&text_buffer;
         frame.width = draw_text((char *)frame.c_88, 0xc1, frame.y, 0);
         text_colour = 0xb;
-        draw_number((int)cars[DAT_0069c99c].lap_target, 0xfb, frame.y, 0);
+        draw_number((int)cars[page_choice_3].lap_target, 0xfb, frame.y, 0);
         LoadStringA(app_instance, 0x277c, &text_buffer, 0xff);
         frame.c_8c = (int)&text_buffer;
         frame.width = draw_text((char *)frame.c_8c, 0x33, 0x5a, 0);

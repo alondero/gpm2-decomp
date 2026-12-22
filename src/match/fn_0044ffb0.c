@@ -7,7 +7,7 @@
 
 extern int unused_0;
 extern int control_count;
-int FUN_00450270(int param_1, int param_2);
+int enable_control(int param_1, int param_2);
 
 void FUN_0044ffb0(int param_1, unsigned int param_2)
 {
@@ -15,7 +15,7 @@ void FUN_0044ffb0(int param_1, unsigned int param_2)
 
     for (local_8 = 0; local_8 < control_count; local_8 = local_8 + 1) {
         if (page_controls[local_8].value == param_1) {
-            FUN_00450270(local_8, param_2);
+            enable_control(local_8, param_2);
         }
     }
 }

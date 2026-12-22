@@ -7,8 +7,8 @@ extern unsigned short DAT_0069cefc;
 extern unsigned char DAT_006b4794;
 extern unsigned char DAT_00715f80;
 int FUN_00459eb0(int param_1, int param_2);
-unsigned char * FUN_0045b630(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
-unsigned char * FUN_004c9950(int param_1, int param_2);
+unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
+unsigned char * newest_part(int param_1, int param_2);
 
 int FUN_004a8dd0(int param_1, int param_2, unsigned int *param_3)
 {
@@ -27,9 +27,9 @@ int FUN_004a8dd0(int param_1, int param_2, unsigned int *param_3)
         f.valid = 1;
     }
     for (f.counter = 0; f.counter < 0x13; f.counter = f.counter + 1) {
-        FUN_0045b630(param_1, param_2, f.counter, 0, &f.lap);
+        part_name(param_1, param_2, f.counter, 0, &f.lap);
         if ((unsigned char)(&DAT_00715f80)[f.counter] - 1 == f.lap) {
-            f.lap = FUN_004c9950(param_1, f.counter);
+            f.lap = newest_part(param_1, f.counter);
         }
         if (*(char *)((int)&DAT_0069ced4 + f.counter) < f.lap) {
             f.valid = 0;

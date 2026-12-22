@@ -29,8 +29,8 @@ extern char DAT_00715efc;
 extern unsigned char *manager_names;
 extern char s_peracc_pcx_00715ef0[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00411d80(char *param_1, unsigned int param_2);
-int FUN_00427c40(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
+int load_backdrop(char *param_1, unsigned int param_2);
+int draw_coloured_panel_text(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
 int FUN_004415c0(unsigned int param_1, unsigned int param_2);
 char * trim_name(char *param_1, char *param_2);
 int FUN_004cd6a0();
@@ -62,7 +62,7 @@ void FUN_004248d0(void)
     panel_x = 0x6e;
     panel_y = 0x19;
     text_colour = 0xb;
-    FUN_00411d80(s_peracc_pcx_00715ef0, 0x34);
+    load_backdrop(s_peracc_pcx_00715ef0, 0x34);
     LoadStringA(app_instance, 0x1979, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
     strcpy(f.local_cc, f.slot0);
@@ -121,6 +121,6 @@ void FUN_004248d0(void)
     f.slot2 = &text_buffer;
     draw_text(f.slot2, panel_x + 0x1e, f.y, 0);
     f.y = f.y + 0x10;
-    FUN_00427c40(f.rowptr, 0x50, f.y, 0xb);
+    draw_coloured_panel_text(f.rowptr, 0x50, f.y, 0xb);
     panel_x = f.saved;
 }

@@ -19,7 +19,7 @@ scan:
     local_c = 0;
     for (; ((local_c < 10 && (local_8 < control_count))); local_c = local_c + 1) {
         if (page_controls[local_8].value < 100) break;
-        draw_picture(page_controls[local_8].field_20,
+        draw_picture(page_controls[local_8].pressed_picture,
             page_controls[local_8].left,
             page_controls[local_8].top, 0x14, 0x14, DAT_006f7350);
         local_8 = local_8 + 1;

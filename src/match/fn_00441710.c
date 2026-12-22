@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-int FUN_00441710(int param_1)
+int find_mechanic(int param_1)
 {
     int local_8;
 

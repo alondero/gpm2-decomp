@@ -5,14 +5,14 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "track.h"
 
-extern unsigned char DAT_0066d110;
 extern unsigned char session_type;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_004e7f30(char *param_1, unsigned int param_2, int param_3, unsigned char param_4, int param_5, int param_6);
 int sprintf();
 
@@ -32,10 +32,10 @@ void FUN_004a9d50(void)
         char text[200];
     } frame;
 
-    FUN_0040bd30(0x21);
+    draw_page_background(0x21);
     LoadStringA(app_instance, 0x1c84, &text_buffer, 0xff);
     frame.title_format = &text_buffer;
-    sprintf(frame.text, frame.title_format, &DAT_0066d110);
+    sprintf(frame.text, frame.title_format, session_track.name);
     frame.y = 0x3e;
     text_colour = 10;
     FUN_004e7f30(frame.text, 0x13e, frame.y + 2, 10, 9, 400);

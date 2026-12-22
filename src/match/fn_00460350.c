@@ -19,8 +19,8 @@ extern unsigned char DAT_00717a48;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
-int FUN_004a61e0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_page_background(char param_1);
+int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 
 void FUN_00460350(void)
 {
@@ -56,7 +56,7 @@ void FUN_00460350(void)
     f.xbase[3] = 0x122;
     f.xbase[4] = 0x14c;
     f.xbase[5] = 0x55;
-    FUN_0040bd30(0x42);
+    draw_page_background(0x42);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b0d, &text_buffer, 0xff);
     f.string1 = &text_buffer;
@@ -86,9 +86,9 @@ void FUN_00460350(void)
         LoadStringA(app_instance, f.old_id, &text_buffer, 0xff);
         f.loop_string = &text_buffer;
         draw_text(f.loop_string, 0x23, f.y, 0);
-        FUN_004a61e0(&DAT_00717a40, *(unsigned int *)(&DAT_00717680 + f.row * 4), 0xf0, f.y, 0);
-        FUN_004a61e0(&DAT_00717a44, *(unsigned int *)(&DAT_00717698 + f.row * 4), 0x136, f.y, 0);
-        FUN_004a61e0(&DAT_00717a48, *(unsigned int *)(&DAT_007176b0 + f.row * 4), 0x17c, f.y, 0);
+        draw_money(&DAT_00717a40, *(unsigned int *)(&DAT_00717680 + f.row * 4), 0xf0, f.y, 0);
+        draw_money(&DAT_00717a44, *(unsigned int *)(&DAT_00717698 + f.row * 4), 0x136, f.y, 0);
+        draw_money(&DAT_00717a48, *(unsigned int *)(&DAT_007176b0 + f.row * 4), 0x17c, f.y, 0);
         f.state = (unsigned int)teams[player_team].facility_state[f.row];
         if (f.state == 1) {
             draw_picture(0, 0xd2, f.row * 0x14 + 0x5c, 0x14, 0x14, graphics_buffer + 0xc60c);

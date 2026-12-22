@@ -9,11 +9,11 @@ extern int DAT_006e8b04;
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-int FUN_00406e20(unsigned char param_1);
+int close_panel(unsigned char param_1);
 int FUN_004148b0(void);
 int FUN_00416b90(int param_1, int param_2);
 int FUN_00416e20(void);
-int FUN_0044ead0(unsigned int param_1);
+int show_page(unsigned int param_1);
 
 void FUN_00416ce0(void)
 {
@@ -21,16 +21,16 @@ void FUN_00416ce0(void)
 
     switch (panel_control) {
     case 0:
-        FUN_00406e20(0);
+        close_panel(0);
         FUN_004148b0();
         FUN_00416e20();
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     case 1:
-        FUN_00406e20(0);
+        close_panel(0);
         DAT_006e8b04 = (unsigned int)DAT_006b756c;
         if (network_mode != 0) {
-            FUN_0044ead0(0);
+            show_page(0);
         }
         break;
     default:

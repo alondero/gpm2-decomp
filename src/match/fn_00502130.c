@@ -8,14 +8,14 @@ extern int app_instance;
 extern int main_window;
 extern unsigned char DAT_00715080;
 void FUN_00508030();
-void FUN_0040d760();
+void load_team_logo();
 void FUN_00507e90();
 void FUN_004c3df0();
 int FUN_004cf360();
 void FUN_004d20a0();
 void FUN_004a3d60();
 void FUN_004accc0();
-int FUN_0044d760();
+int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int instance, int id, char *buffer, int length);
 
 void FUN_00502130(int command)
@@ -24,7 +24,7 @@ void FUN_00502130(int command)
 
     FUN_00508030();
     player_team = network_player;
-    FUN_0040d760();
+    load_team_logo();
     FUN_00507e90();
     switch (command) {
     case 0x58:
@@ -38,7 +38,7 @@ void FUN_00502130(int command)
         if (network_player != 0) {
             LoadStringA(app_instance, 0x3b5e, (char *)text_buffer, 0xff);
             text = (char *)text_buffer;
-            FUN_0044d760(main_window, text, "Grand Prix Manager 2", 0);
+            show_message(main_window, text, "Grand Prix Manager 2", 0);
         }
         DAT_00715080 = 0xff;
         FUN_004accc0();

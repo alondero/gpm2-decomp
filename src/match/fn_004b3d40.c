@@ -3,46 +3,46 @@
 
 #include "team.h"
 
-int FUN_004b3530(int param_1);
+int play_music(int param_1);
 
 void FUN_004b3d40(int param_1)
 {
     switch(teams[param_1].position) {
     case 0:
-        FUN_004b3530(0x20, 0);
+        play_music(0x20, 0);
         break;
     case 1:
-        FUN_004b3530(0x21, 0);
+        play_music(0x21, 0);
         break;
     case 2:
-        FUN_004b3530(0x12, 0);
+        play_music(0x12, 0);
         break;
     case 3:
-        FUN_004b3530(0x15, 0);
+        play_music(0x15, 0);
         break;
     case 4:
-        FUN_004b3530(0x17, 0);
+        play_music(0x17, 0);
         break;
     case 5:
-        FUN_004b3530(0x19, 0);
+        play_music(0x19, 0);
         break;
     case 6:
-        FUN_004b3530(0x1a, 0);
+        play_music(0x1a, 0);
         break;
     case 7:
-        FUN_004b3530(0x1b, 0);
+        play_music(0x1b, 0);
         break;
     case 8:
-        FUN_004b3530(0x1c, 0);
+        play_music(0x1c, 0);
         break;
     case 9:
-        FUN_004b3530(0x1d, 0);
+        play_music(0x1d, 0);
         break;
     case 10:
-        FUN_004b3530(0x1e, 0);
+        play_music(0x1e, 0);
         break;
     default:
-        FUN_004b3530(0x11, 0);
+        play_music(0x11, 0);
         break;
     }
 }

@@ -23,11 +23,11 @@ extern char DAT_00715080;
 extern char DAT_007172a8;
 extern char DAT_007172b0;
 extern int active_control;
-extern int DAT_00713d40;
-int FUN_0040b0a0(void);
+extern int window_handle;
+int show_main_page(void);
 int FUN_00445380(int param_1);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_004f50e0(int param_1);
+int show_page(unsigned int param_1);
+int activate_window(int param_1);
 int FUN_004f51e0(int param_1);
 int _itoa();
 int strcat();
@@ -62,9 +62,9 @@ void FUN_00444df0(void)
         strcat(f.local_6c, f.local_38);
         strcat(f.local_6c, &DAT_007172b0);
         strcpy(&DAT_006b4700, f.local_6c);
-        f.coord = DAT_00713d40;
-        FUN_004f50e0(0);
-        FUN_0044ead0(0);
+        f.coord = window_handle;
+        activate_window(0);
+        show_page(0);
         break;
     case 8:
         for (f.loop = 0; f.loop < 0xb; f.loop = f.loop + 1) {
@@ -74,12 +74,12 @@ void FUN_00444df0(void)
         strcpy(&DAT_006b4700, &DAT_0069c910);
     case 7:
         FUN_004f51e0(1);
-        FUN_0040b0a0();
+        show_main_page();
         break;
     default:
         FUN_00445380(active_control - 2);
-        FUN_004f50e0(0);
-        FUN_0044ead0(0);
+        activate_window(0);
+        show_page(0);
         break;
     }
 }

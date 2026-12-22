@@ -1,13 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00446e70.
 
-extern int DAT_0069c994;
-extern char DAT_0069f2a4;
+#include "team.h"
+
+extern int page_choice_1;
 extern int panel_y;
 extern int panel_x;
 extern int panel_control;
-int FUN_00406e20(unsigned char param_1);
-int FUN_0040b0a0(void);
+int close_panel(unsigned char param_1);
+int show_main_page(void);
 int FUN_0043b8a0(void);
 int FUN_0043c3a0(void);
 int FUN_00446ac0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
@@ -19,13 +20,13 @@ void FUN_00446e70(void)
 
     switch (panel_control) {
     case 0:
-        DAT_0069f2a4 = (char)(DAT_0069c994 + 1);
-        FUN_00406e20(4);
+        teams[0].field_774 = (char)(page_choice_1 + 1);
+        close_panel(4);
         FUN_0043c3a0();
-        FUN_0040b0a0();
+        show_main_page();
         break;
     case 1:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_0043b8a0();
         break;
     case 2:
@@ -33,17 +34,17 @@ void FUN_00446e70(void)
     case 4:
     case 5:
     case 6:
-        if (panel_control - 2 != DAT_0069c994) {
-            old = DAT_0069c994;
-            DAT_0069c994 = panel_control - 2;
+        if (panel_control - 2 != page_choice_1) {
+            old = page_choice_1;
+            page_choice_1 = panel_control - 2;
             FUN_00446ac0(panel_x + 0x14, old * 0x23 + panel_y + 0x37, 3, 0, 1, old, 1);
-            FUN_00446ac0(panel_x + 0x14, DAT_0069c994 * 0x23 + panel_y + 0x37, 3, 1, 1, DAT_0069c994,
+            FUN_00446ac0(panel_x + 0x14, page_choice_1 * 0x23 + panel_y + 0x37, 3, 1, 1, page_choice_1,
                 1);
             FUN_00446d90(1);
         }
         break;
     case 7:
-        panel_control = DAT_0069c994 + 2;
+        panel_control = page_choice_1 + 2;
         panel_control++;
         if (6 < panel_control) {
             panel_control = 2;

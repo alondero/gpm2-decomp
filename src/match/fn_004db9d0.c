@@ -5,12 +5,13 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "track.h"
 #include "team.h"
 
 extern int unused_0;
 extern unsigned char DAT_005beb92;
 extern unsigned char DAT_005beb96;
-extern unsigned int DAT_0069c99c;
+extern unsigned int page_choice_3;
 extern unsigned char DAT_006b65f0;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -18,9 +19,9 @@ extern unsigned int app_instance;
 extern unsigned char DAT_0071a894;
 extern unsigned char *manager_names;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00427c40(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
+int draw_coloured_panel_text(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
 char * trim_name(char *param_1, char *param_2);
-unsigned char * FUN_004a63f0(unsigned int param_1, unsigned int param_2);
+unsigned char * prefixed_money_text(unsigned int param_1, unsigned int param_2);
 int sprintf();
 
 void FUN_004db9d0(int param_1)
@@ -56,19 +57,19 @@ void FUN_004db9d0(int param_1)
     LoadStringA(app_instance, 0xfe9, &text_buffer, 0xff);
     f.cache4 = (int)&text_buffer;
     sprintf(f.local_cc, f.cache4,
-        FUN_004a63f0(&DAT_0071a894,
-        *(unsigned int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + param_1 * 0xb7c)));
+        prefixed_money_text(&DAT_0071a894,
+        *(unsigned int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)));
     f.local_d0 = f.local_d0 + 0x10;
     draw_text(f.local_cc, 0x78, f.local_d0, 0);
     LoadStringA(app_instance, 0xfea, &text_buffer, 0xff);
     f.cache5 = (int)&text_buffer;
     sprintf(f.local_cc, f.cache5,
-        &DAT_006b65f0 + *(int *)(&DAT_005beb96 + DAT_0069c99c * 0x2a + param_1 * 0xb7c) * 0x94);
+        tracks[*(int *)(&DAT_005beb96 + page_choice_3 * 0x2a + param_1 * 0xb7c)].name);
     f.local_d0 = f.local_d0 + 0x10;
     draw_text(f.local_cc, 0x78, f.local_d0, 0);
     LoadStringA(app_instance, 0xfec, &text_buffer, 0xff);
     f.cache6 = (int)&text_buffer;
-    FUN_00427c40(f.cache6, 0x122, f.local_d0 + 0x20, 0xb);
+    draw_coloured_panel_text(f.cache6, 0x122, f.local_d0 + 0x20, 0xb);
     text_colour = 0xb;
     LoadStringA(app_instance, 0xfec, &text_buffer, 0xff);
     f.cache7 = (int)&text_buffer;

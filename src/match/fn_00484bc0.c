@@ -1,20 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00484bc0.
 
+#include "window.h"
 #include "car.h"
 
-extern unsigned int DAT_0058abe0;
-extern unsigned char DAT_00690a10;
+extern unsigned char page_text;
 extern unsigned int DAT_00695f00;
 extern char ui_mode;
 extern unsigned char DAT_00718880;
-int FUN_0044eb90(int param_1, unsigned int param_2);
-int FUN_0044ff50(int param_1);
-int FUN_00450010(int param_1);
-int FUN_00450270(int param_1, int param_2);
+int draw_control(int param_1, unsigned int param_2);
+int find_control(int param_1);
+int disable_control(int param_1);
+int enable_control(int param_1, int param_2);
 int FUN_00451620(int param_1, int param_2);
 int FUN_00481250(void);
-unsigned int FUN_0051ef20(int param_1);
+unsigned int car_is_running(int param_1);
 int sprintf();
 
 void FUN_00484bc0(int param_1)
@@ -26,30 +26,30 @@ void FUN_00484bc0(int param_1)
     } s;
 
     s.local_10 = 0;
-    if ((ui_mode == 0xb) && (DAT_00695f00 == (unsigned int)FUN_00481250) && (DAT_0058abe0 == (unsigned int)FUN_00481250)){
+    if ((ui_mode == 0xb) && (DAT_00695f00 == (unsigned int)FUN_00481250) && (windows[0].page_draw == (unsigned int)FUN_00481250)){
         goto body;
     }
     goto end;
 body:
     for (; s.local_10 < 4; s.local_10 = s.local_10 + 1) {
-        s.iVar1 = FUN_0044ff50(s.local_10 + 0x37);
-        s.uVar2 = FUN_0044ff50(s.local_10 + 0x50);
-        sprintf(&DAT_00690a10 + s.iVar1 * 0x32, (char *)&DAT_00718880, (unsigned int)cars[param_1].pit_lap[s.local_10 | 0]);
-        if ((FUN_0051ef20(param_1) == 0) || (8 <= (int)(unsigned int)cars[param_1].status)) {
-            FUN_00450010(s.uVar2);
-            FUN_00450010(s.iVar1);
+        s.iVar1 = find_control(s.local_10 + 0x37);
+        s.uVar2 = find_control(s.local_10 + 0x50);
+        sprintf(&page_text + s.iVar1 * 0x32, (char *)&DAT_00718880, (unsigned int)cars[param_1].pit_lap[s.local_10 | 0]);
+        if ((car_is_running(param_1) == 0) || (8 <= (int)(unsigned int)cars[param_1].status)) {
+            disable_control(s.uVar2);
+            disable_control(s.iVar1);
             FUN_00451620(s.iVar1, 0);
         }
         else {
             if (cars[param_1].pit_lap[s.local_10 | 0] == 0xff) {
-                FUN_00450270(s.uVar2, 0);
-                FUN_00450010(s.iVar1);
+                enable_control(s.uVar2, 0);
+                disable_control(s.iVar1);
                 FUN_00451620(s.iVar1, 0);
             }
             else {
-                FUN_00450010(s.uVar2);
-                FUN_00450270(s.iVar1, 0);
-                FUN_0044eb90(s.iVar1, 4);
+                disable_control(s.uVar2);
+                enable_control(s.iVar1, 0);
+                draw_control(s.iVar1, 4);
             }
         }
     }

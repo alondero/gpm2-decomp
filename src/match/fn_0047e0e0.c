@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0047e0e0.
 
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern unsigned short DAT_00718494;
 extern char DAT_00718498;
 extern char DAT_007184a0;
@@ -73,7 +73,7 @@ void FUN_0047e0e0(void)
     _f.local_2 = 0;
     _f.local_1 = 0xff;
     restore_area(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
-    draw_picture((unsigned char)DAT_007184a0, DAT_00718494, 0x1a0, 0x18, 0x18, DAT_006e8ed0 + 0x6720);
+    draw_picture((unsigned char)DAT_007184a0, DAT_00718494, 0x1a0, 0x18, 0x18, page_button_pictures + 0x6720);
     show_area(DAT_00718494 - 4, 0x1a0, 0x20, 0x18);
     switch (DAT_00718498) {
     case 0:

@@ -10,7 +10,7 @@ extern char text_colour;
 extern int app_instance;
 extern char s_mtcstrip_pcx_00715f44[];
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 
 void FUN_00429f90(void)
 {
@@ -21,7 +21,7 @@ void FUN_00429f90(void)
     if (DAT_00645d02 != 10) {
     }
     else {
-        FUN_00411d80(s_mtcstrip_pcx_00715f44, 0x24);
+        load_backdrop(s_mtcstrip_pcx_00715f44, 0x24);
         text_colour = 10;
         LoadStringA(app_instance, 0x2210, &text_buffer, 0xff);
         ff = (int)&text_buffer;

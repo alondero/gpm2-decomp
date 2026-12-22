@@ -22,7 +22,7 @@ extern int DAT_0071b958;
 extern int DAT_0071b95c;
 extern int DAT_0071b960;
 struct block_24 { char bytes[24]; };
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_00504bb0();
 extern int send_packet();
 extern int FUN_00508460();
@@ -64,7 +64,7 @@ void FUN_005072d0(int param_1, int param_2)
                 BringWindowToTop(DAT_0057b2d2);
             }
             if (DAT_0071b960 != 0) {
-                FUN_00503930(DAT_0057b2d2, main_window);
+                centre_window(DAT_0057b2d2, main_window);
             }
         }
         return;

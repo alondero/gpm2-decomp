@@ -3,16 +3,16 @@
 
 extern int main_window;
 extern char ui_mode;
-extern int DAT_006be6f4;
-extern int DAT_00695f04;
+extern int panel_handler;
+extern int page_handler;
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
 void FUN_004505d0()
 {
     SetTimer(main_window, 0xa, 0x1f4, 0);
     if (ui_mode == 0xa) {
-        (*(void (*)())DAT_006be6f4)();
+        (*(void (*)())panel_handler)();
     } else {
-        (*(void (*)())DAT_00695f04)();
+        (*(void (*)())page_handler)();
     }
 }

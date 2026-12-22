@@ -13,7 +13,7 @@ __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 __declspec(dllimport) int __stdcall GetDesktopWindow();
 __declspec(dllimport) int __stdcall SetWindowPos(int, int, int, int, int, int, int);
 
-void FUN_00503930(int param_1, int param_2)
+void centre_window(int param_1, int param_2)
 {
     struct rect16 aa;
     struct rect16 bb;

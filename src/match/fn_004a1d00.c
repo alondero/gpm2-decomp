@@ -4,11 +4,11 @@
 #include "car.h"
 
 extern int unused_0;
-extern short DAT_00638cf0;
+extern short race_team;
 extern short focus_car;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern short DAT_0067db2c;
-int FUN_004a1f20(int param_1, int param_2);
+int team_car(int param_1, int param_2);
 int FUN_0050bbd0(unsigned int param_1, int param_2);
 
 void FUN_004a1d00(void)
@@ -30,10 +30,10 @@ void FUN_004a1d00(void)
     if (frame.next == 3) {
         frame.next = 0;
     }
-    else if ((frame.next == 2) && ((DAT_0066e508 & 8) == 0)) {
-        frame.first = FUN_004a1f20(2, (int)DAT_00638cf0);
-        frame.second = FUN_004a1f20(0, (int)DAT_00638cf0);
-        frame.third = FUN_004a1f20(1, (int)DAT_00638cf0);
+    else if ((frame.next == 2) && ((race_flags & 8) == 0)) {
+        frame.first = team_car(2, (int)race_team);
+        frame.second = team_car(0, (int)race_team);
+        frame.third = team_car(1, (int)race_team);
         if ((int)(&focus_car)[0] != frame.second) {
             if (((int)focus_car != frame.third) &&
                 (((cars[frame.second].status < 8) &&
@@ -45,8 +45,8 @@ void FUN_004a1d00(void)
     network_candidate_done:
         ;
     }
-    frame.next = FUN_0050bbd0((int)DAT_00638cf0, frame.next);
-    frame.current = FUN_004a1f20(frame.next, (int)DAT_00638cf0);
+    frame.next = FUN_0050bbd0((int)race_team, frame.next);
+    frame.current = team_car(frame.next, (int)race_team);
     if (frame.current == -1) {
         focus_car = (short)frame.original;
     }

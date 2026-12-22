@@ -25,7 +25,7 @@ extern char DAT_0071c810[];
 extern int DAT_0071c8d8;
 extern int DAT_0071c8e4;
 extern char DAT_0071cb90[];
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_00507c60();
 extern int FUN_005352d0();
 extern int FUN_00536700();
@@ -67,7 +67,7 @@ int __stdcall FUN_00536360(int param_1, int param_2, int param_3, int param_4)
     case 0x110:
         DAT_005498c0 = param_1;
         DAT_005498c4 = 4;
-        FUN_00503930(param_1, DAT_005424ec);
+        centre_window(param_1, DAT_005424ec);
         FUN_00536700(param_1);
         sprintf((int)DAT_00542410, (int)DAT_0071cb90, (int)DAT_0054b960);
         DAT_00542478 = GetDlgItem(param_1, 0x3f7);

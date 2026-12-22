@@ -11,8 +11,8 @@ extern unsigned char DAT_006be76e;
 extern unsigned char text_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-unsigned char * FUN_004a6370(unsigned int param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned char * money_text(unsigned int param_1);
 int sprintf();
 
 int FUN_004efe60(int param_1, int param_2)
@@ -31,9 +31,9 @@ int FUN_004efe60(int param_1, int param_2)
     }
     LoadStringA(app_instance, 0x2708, &text_buffer, 0xff);
     f.address1 = (int)&text_buffer;
-    sprintf(f.text, f.address1, FUN_004a6370(f.cost));
+    sprintf(f.text, f.address1, money_text(f.cost));
     LoadStringA(app_instance, 0x2221, &text_buffer, 0xff);
     f.address2 = (int)&text_buffer;
-    FUN_0044d760(main_window, f.text, f.address2, 0);
+    show_message(main_window, f.text, f.address2, 0);
     return 0;
 }

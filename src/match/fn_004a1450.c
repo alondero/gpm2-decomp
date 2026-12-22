@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern short DAT_00638cf0;
+extern short race_team;
 extern short DAT_0066d40a;
 extern short DAT_0067db2c;
 extern char team_names;
@@ -11,7 +11,7 @@ extern unsigned char text_colour;
 extern char DAT_00718a48;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 unsigned char * driver_name(int param_1);
-int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
+int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_004a1580(void);
 int sprintf();
@@ -21,16 +21,16 @@ void FUN_004a1450(void)
     int iVar1;
     char local_60 [92];
 
-    iVar1 = find_driver((int)DAT_00638cf0, (int)DAT_0067db2c) - 1;
+    iVar1 = find_driver((int)race_team, (int)DAT_0067db2c) - 1;
     if (DAT_0066d40a == 0) {
     }
     else {
-        FUN_00427b70(0x1a, 6, 0x82, 0xe, 0xe);
-        FUN_00427b70(0xa6, 6, 0x7f, 0xe, 0xb9);
+        fill_area(0x1a, 6, 0x82, 0xe, 0xe);
+        fill_area(0xa6, 6, 0x7f, 0xe, 0xb9);
         text_colour = 0xdc;
         sprintf(local_60, &DAT_00718a48, driver_name(iVar1));
         draw_text(local_60, 0x1c, 5, 0);
-        draw_text(&team_names + (unsigned int)teams[DAT_00638cf0].name * 0x14, 0xa8, 5, 0);
+        draw_text(&team_names + (unsigned int)teams[race_team].name * 0x14, 0xa8, 5, 0);
         FUN_004a1580();
     }
 }

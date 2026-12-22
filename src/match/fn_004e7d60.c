@@ -11,7 +11,7 @@ extern char DAT_005b7980;
 extern char DAT_005b7a30;
 extern int DAT_005bb144;
 extern short DAT_00645d02;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char ui_mode;
 extern int main_window;
 extern int panel_control;
@@ -20,12 +20,12 @@ extern char DAT_0071ac6c;
 extern unsigned char DAT_0071ac70;
 extern char DAT_0071ac74;
 extern char s_Click_Me_For_A_Cheat__0071afc0[];
-int FUN_0040b0a0(void);
-int FUN_0044ead0(unsigned int param_1);
+int show_main_page(void);
+int show_page(unsigned int param_1);
 int FUN_0044fe20(int param_1, int param_2);
 int FUN_0044fe90(int param_1, int param_2);
-int FUN_00450270(int param_1, int param_2);
-int FUN_00450ad0(void);
+int enable_control(int param_1, int param_2);
+int icon_bar_action(void);
 int FUN_004c3df0(void);
 int FUN_004ce7e0(void);
 int FUN_004d21d0(void);
@@ -49,9 +49,9 @@ void FUN_004e7d60(void)
             DAT_0071ac6c = DAT_0071ac74;
             memcpy(&DAT_005b7980, &DAT_005b7a30, 0xae);
         }
-        FUN_00450270(0, 0);
+        enable_control(0, 0);
         if (DAT_00645d02 == 0) {
-            FUN_0040b0a0();
+            show_main_page();
         }
         else if (DAT_00645d02 == 10) {
             FUN_004c3df0();
@@ -61,20 +61,20 @@ void FUN_004e7d60(void)
         }
         break;
     case 2:
-        DAT_0069c994 = DAT_0069c994 + 1;
-        if (*(short *)(DAT_005bb144 + 0x3660) - 1 == DAT_0069c994) {
+        page_choice_1 = page_choice_1 + 1;
+        if (*(short *)(DAT_005bb144 + 0x3660) - 1 == page_choice_1) {
             FUN_0044fe20(2, 0);
         }
         FUN_0044fe90(3, 0);
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     case 3:
-        DAT_0069c994 = DAT_0069c994 - 1;
-        if (DAT_0069c994 == 0) {
+        page_choice_1 = page_choice_1 - 1;
+        if (page_choice_1 == 0) {
             FUN_0044fe20(3, 0);
         }
         FUN_0044fe90(2, 0);
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     case 4:
         hh = GetSystemMenu(main_window, 0);
@@ -85,7 +85,7 @@ void FUN_004e7d60(void)
         FUN_004d21d0();
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

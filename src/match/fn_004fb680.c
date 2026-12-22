@@ -13,7 +13,7 @@ extern char text_buffer;
 extern short player_team;
 extern char text_colour;
 extern int app_instance;
-extern int DAT_00713cf0;
+extern int scratch_buffer;
 extern unsigned char *PTR_s_Electrical_System_0071d330;
 extern char s__d___2d___3d_0071b618[];
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
@@ -21,8 +21,8 @@ int draw_text();
 int text_width();
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
-int FUN_00414540(unsigned int param_1);
+int draw_page_background(char param_1);
+int load_helmet(unsigned int param_1);
 int FUN_004654a0(void);
 int sprintf();
 int strcpy();
@@ -60,7 +60,7 @@ void FUN_004fb680(void)
     fr.col1 = 0xb9;
     fr.col2 = 0xff;
     fr.col3 = 0x145;
-    FUN_0040bd30(0x5b);
+    draw_page_background(0x5b);
     FUN_004654a0();
     text_colour = 0xb;
     LoadStringA(app_instance, 0x2321, &text_buffer, 0xff);
@@ -108,8 +108,8 @@ void FUN_004fb680(void)
             fr.local_f0 = (unsigned short *)((char *)fr.psVar2 + 0x1a);
             if (teams[player_team].test_count - 1 == fr.local_fc) {
                 fr.local_ec = (unsigned int)*(unsigned char *)((char *)fr.psVar2 + 0xc);
-                FUN_00414540((int)*fr.psVar2);
-                draw_picture(0, 0x21f, 0x20, 0x40, 0x40, DAT_00713cf0);
+                load_helmet((int)*fr.psVar2);
+                draw_picture(0, 0x21f, 0x20, 0x40, 0x40, scratch_buffer);
                 text_colour = 0xb;
                 draw_text(driver_name((int)*fr.psVar2), 0x212 - text_width(driver_name((int)*fr.psVar2), 0), 0x2d, 0);
             }

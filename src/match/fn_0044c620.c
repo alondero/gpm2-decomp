@@ -9,13 +9,13 @@
 
 extern unsigned int network_player;
 extern unsigned char DAT_00589f00;
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_00506b90(unsigned int param_1, unsigned int param_2, unsigned int *param_3, int param_4);
 int FUN_00507e90(void);
 int strcpy();
@@ -68,14 +68,14 @@ outer_mode_body:
             f.entity = (int)&title_buffer;
             LoadStringA(app_instance, 0x3aa0, &text_buffer, 0xff);
             f.format = (int)&text_buffer;
-            FUN_0044d760(main_window, f.format, f.entity, 0);
+            show_message(main_window, f.format, f.entity, 0);
         }
         else {
             f.packet[4] = 3;
-            f.packet[0] = DAT_0069c994;
+            f.packet[0] = page_choice_1;
             f.packet[1] = network_player;
             strcpy(&DAT_00589f00 + network_player * 0x22 + 4,
-                &team_names + (unsigned int)teams[DAT_0069c994].name * 0x14);
+                &team_names + (unsigned int)teams[page_choice_1].name * 0x14);
             FUN_00506b90(0xfc, 0, f.packet, 0);
         }
         goto function_done;

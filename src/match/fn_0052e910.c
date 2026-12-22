@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052e910.
 
+#include "window.h"
 #include "car.h"
 #include "team.h"
 
 extern char DAT_0052c400[];
 extern char DAT_0052f3b0[];
 extern char DAT_0054df40[];
-extern int DAT_0058abe0;
 extern unsigned short DAT_0066d3bc;
 extern short DAT_0067d9d6;
 extern int DAT_0067da28;
@@ -21,7 +21,7 @@ extern char text_buffer[];
 extern char text_colour;
 extern char ui_mode;
 extern int app_instance;
-extern int DAT_00713cf0;
+extern int scratch_buffer;
 extern char DAT_0071c670[];
 extern char DAT_0071c6d8[];
 extern char DAT_0071c6fc[];
@@ -32,10 +32,10 @@ extern int draw_text();
 extern int driver_name();
 extern int draw_picture();
 extern int FUN_0040fac0();
-extern int FUN_00411de0();
-extern int FUN_00414540();
+extern int load_page_picture();
+extern int load_helmet();
 extern int show_area();
-extern int FUN_00487760();
+extern int stop_race_clock();
 extern int FUN_004ed300();
 extern int FUN_00511ec0();
 extern int FUN_0052f3b0();
@@ -77,7 +77,7 @@ void FUN_0052e910(void)
             if (ui_mode != 0xb) {
                 return;
             }
-            if (DAT_00695f00 != (int)DAT_0052c400 && DAT_0058abe0 != (int)DAT_0052c400) {
+            if (DAT_00695f00 != (int)DAT_0052c400 && windows[0].page_draw != (int)DAT_0052c400) {
                 return;
             }
             _f.local_7c = *(short *)(DAT_0067da2e + DAT_0067da2c * 0xa);
@@ -88,7 +88,7 @@ void FUN_0052e910(void)
                 FUN_00511ec0();
                 break;
             case 0xe:
-                FUN_00487760();
+                stop_race_clock();
                 FUN_0040fac0(1);
                 sprintf((int)&_f.local_64, "flis\\%d%c.fli", _f.local_84, (char)(_f.local_80 + 0x61));
                 if (strcmp((int)&_f.local_64, (int)DAT_0054df40) == 0) {
@@ -185,15 +185,15 @@ void FUN_0052e910(void)
                     sprintf((int)_f.local_78, (int)DAT_0071c730, teams[cars[_f.local_84].team].livery + 0x41);
                     break;
                 }
-                FUN_00411de0((int)_f.local_78, 0x115, 0x25, 0x140, 0xc8, 0x14);
+                load_page_picture((int)_f.local_78, 0x115, 0x25, 0x140, 0xc8, 0x14);
                 text_colour = 0xb;
                 draw_text((int)&_f.local_64, 0x19b, 0xb9, 0);
                 draw_text((int)(team_names + teams[cars[_f.local_84].team].name * 0x14), 0x119, 0xce, 9);
                 draw_text(driver_name(cars[_f.local_84].driver), 0x19b, 0xa9, 0);
-                FUN_00414540(cars[_f.local_84].driver);
-                draw_picture(0, 0x213, 0xa6, 0x40, 0x40, DAT_00713cf0);
-                load_file_block((int)DAT_0071c740, DAT_00713cf0, 0xf00, teams[cars[_f.local_84].team].livery);
-                draw_picture(0, 0x119, 0xab, 0x80, 0x1e, DAT_00713cf0);
+                load_helmet(cars[_f.local_84].driver);
+                draw_picture(0, 0x213, 0xa6, 0x40, 0x40, scratch_buffer);
+                load_file_block((int)DAT_0071c740, scratch_buffer, 0xf00, teams[cars[_f.local_84].team].livery);
+                draw_picture(0, 0x119, 0xab, 0x80, 0x1e, scratch_buffer);
                 break;
             }
             DAT_0067da28 = DAT_0066d3bc + 0xc8;
@@ -202,7 +202,7 @@ void FUN_0052e910(void)
             }
         }
         else {
-            FUN_00411de0("tvtestno.pcx", 0x115, 0x25, 0x140, 0xc8, 0x14);
+            load_page_picture("tvtestno.pcx", 0x115, 0x25, 0x140, 0xc8, 0x14);
         }
         show_area(0x115, 0x25, 0x140, 0xc8);
     }

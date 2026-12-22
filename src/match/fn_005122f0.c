@@ -4,7 +4,7 @@
 #include "car.h"
 #include "team.h"
 
-extern short DAT_0066d26a;
+extern short car_count;
 extern char team_names;
 extern char DAT_0071bf00;
 int draw_panel_text();
@@ -30,7 +30,7 @@ void FUN_005122f0(void)
     f.count = 0;
     f.y = 0x24;
     f.x = 0x17;
-    for (; f.index < DAT_0066d26a; f.index = f.index + 1) {
+    for (; f.index < car_count; f.index = f.index + 1) {
         if ((cars[f.index].status < 8) && (f.index >= 0)) {
             *(unsigned int *)(f.records + f.count * 6) = FUN_00527180(f.index);
             f.records[f.count * 6 + 4] = (unsigned char)f.index;

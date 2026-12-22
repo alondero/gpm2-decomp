@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x00514a50.
 
 extern unsigned char *DAT_00638ba8;
-extern int DAT_0069c99c;
+extern int page_choice_3;
 extern unsigned char text_colour;
-void FUN_00407de0();
+void draw_bevel();
 void show_area(int, int, int, int);
 void restore_area();
 
@@ -19,9 +19,9 @@ void FUN_00514a50(int draw)
     text_colour = 0xb;
     jj = 0;
     for (; jj < 4; jj++) {
-        if (DAT_00638ba8[(&jj)[0] + DAT_0069c99c * 0x606 + 0x5e] == 0xff) {
+        if (DAT_00638ba8[(&jj)[0] + page_choice_3 * 0x606 + 0x5e] == 0xff) {
             restore_area(mm, pp, 0x28, 0x14);
-            FUN_00407de0(mm, pp, mm + 0x28, pp + 0x12, 0xb, 0xa, 0);
+            draw_bevel(mm, pp, mm + 0x28, pp + 0x12, 0xb, 0xa, 0);
         } else {
         }
         mm += 0x4a;

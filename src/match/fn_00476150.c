@@ -6,11 +6,11 @@ extern char DAT_00717e3c;
 extern char s__d____00717e40[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int sprintf();
 
-void FUN_00476150(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
+void draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
 {
     int local_28;
     int local_24;
@@ -32,7 +32,7 @@ void FUN_00476150(int param_1, int param_2, int param_3, int param_4, int param_
         local_20 = (param_5 * param_3) / param_6;
     }
     if ((param_7 & 8) == 0) {
-        FUN_00409ad0(param_1, param_2, param_3 + 1, param_4 + 1, 0x700);
+        shade_area(param_1, param_2, param_3 + 1, param_4 + 1, 0x700);
     }
     if ((param_7 & 0x10) != 0) {
         local_20 = param_3 - local_20;
@@ -50,7 +50,7 @@ void FUN_00476150(int param_1, int param_2, int param_3, int param_4, int param_
         }
     }
     if ((param_7 & 8) == 0) {
-        FUN_00407de0(param_1 - 1, param_2 - 1, param_3 + param_1 + 1, param_4 + param_2 + 1, 0xca, 10, 0);
+        draw_bevel(param_1 - 1, param_2 - 1, param_3 + param_1 + 1, param_4 + param_2 + 1, 0xca, 10, 0);
     }
     text_colour = 0xb;
     if ((param_7 & 4) == 0) {

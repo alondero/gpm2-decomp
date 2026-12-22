@@ -5,11 +5,11 @@
 #define WinGBitBlt WinGBitBlt_hidden
 #include <windows.h>
 #undef WinGBitBlt
+#include "window.h"
 
-extern unsigned char DAT_0058abcc;
 extern int memory_dc;
 extern int palette;
-extern int DAT_0071b33c;
+extern int current_window;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
@@ -20,8 +20,8 @@ void FUN_004f8630(int param_1, unsigned int param_2, unsigned int param_3, unsig
     int mm;
 
     mm = param_2;
-    if (DAT_0071b33c >= 0) {
-        jj = *(HWND *)((int)&DAT_0058abcc + DAT_0071b33c * 0x555a);
+    if (current_window >= 0) {
+        jj = *(HWND *)((int)&windows[current_window].handle);
         pp = GetDC(jj);
         FUN_00408740(pp, palette, 0);
         WinGBitBlt(pp, param_1, param_2, param_3, param_4, memory_dc, param_1, mm);

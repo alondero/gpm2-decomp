@@ -8,10 +8,10 @@ extern short focus_car;
 extern short DAT_0066d40a;
 extern unsigned char session_type;
 extern int draw_line();
-extern int FUN_004f58c0();
+extern int find_window();
 extern int FUN_004f7450();
-extern int FUN_004f86d0();
-extern int FUN_004f8830();
+extern int push_window();
+extern int pop_window();
 extern int rand();
 
 void FUN_004a10c0(int param_1, int param_2)
@@ -56,9 +56,9 @@ void FUN_004a10c0(int param_1, int param_2)
         }
         else {
             if (focus_car == param_1) {
-                _f.local_c = FUN_004f58c0(3);
+                _f.local_c = find_window(3);
                 if (_f.local_c != -1) {
-                    FUN_004f86d0(_f.local_c);
+                    push_window(_f.local_c);
                     _f.local_18 = *(short *)(_f.local_14) + 0x17;
                     if (*(short *)(_f.local_14) != 0) {
                         _f.local_1c = 0xb6 - (*(unsigned char *)(_f.local_8 - 1) >> 1);
@@ -85,7 +85,7 @@ void FUN_004a10c0(int param_1, int param_2)
                         draw_line(_f.local_18, _f.local_1c + 1, _f.local_18 + 1, _f.local_10 + 1, 0xe0);
                     }
                     FUN_004f7450();
-                    FUN_004f8830();
+                    pop_window();
                 }
             }
         }

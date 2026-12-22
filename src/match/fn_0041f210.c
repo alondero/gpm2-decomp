@@ -6,14 +6,14 @@
 #include <windows.h>
 #undef sprintf
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern unsigned char text_buffer;
 extern char DAT_006e9328;
 extern int app_instance;
 extern short current_year;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
 int FUN_0041ec30(int param_1, int param_2);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 int sprintf();
 
 void FUN_0041f210(void)
@@ -37,7 +37,7 @@ void FUN_0041f210(void)
     f.dead_39 = 0x39;
     f.local_8 = 0x99;
     f.dead_e6 = 0xe6;
-    FUN_0044ad40(3, 0x12, 1);
+    frame_controls(3, 0x12, 1);
     switch(DAT_006e9328) {
     case 4:
         LoadStringA(app_instance, 0x193e, &text_buffer, 0xff);
@@ -64,7 +64,7 @@ void FUN_0041f210(void)
     f.slot4 = &text_buffer;
     sprintf(f.text, f.slot4, current_year + 1);
     draw_panel_text(f.text, 0x14, 0x14f, 0, 100);
-    if (DAT_0069c994 == 0) {
+    if (page_choice_1 == 0) {
         f.base_index = 0;
         f.bound = 0xf;
     }

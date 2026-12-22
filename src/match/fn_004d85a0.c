@@ -8,7 +8,7 @@
 #include "team.h"
 
 extern unsigned char DAT_005beb90;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_2;
 extern unsigned char team_names;
 extern unsigned char DAT_0069eb30;
 extern unsigned char DAT_0069eb31;
@@ -56,7 +56,7 @@ void FUN_004d85a0(int param_1, int param_2)
     }
     LoadStringA(app_instance, 0x9fb, &text_buffer, 0xff);
     frame.number_format = (char *)&text_buffer;
-    sprintf(frame.text, frame.number_format, ((int)DAT_0069c998 >> 8) + 1, DAT_0069c998 & 0xff);
+    sprintf(frame.text, frame.number_format, ((int)page_choice_2 >> 8) + 1, page_choice_2 & 0xff);
     draw_text(frame.text, 0x1a4, 0x37, 0);
     draw_text(&team_names + (unsigned int)teams[param_1].name * 0x14, 0x78, 0x37, 0);
     LoadStringA(app_instance, 0x9fc, &text_buffer, 0xff);

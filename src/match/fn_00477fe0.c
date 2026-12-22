@@ -11,14 +11,14 @@ extern char DAT_0069f0c6[];
 extern char text_buffer[];
 extern short player_team;
 extern char text_colour;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern int app_instance;
 extern char DAT_00715fa8[];
 extern char DAT_00715fbc[];
 extern int DAT_00715fd0;
 extern int draw_text();
 extern int draw_picture();
-extern int FUN_0040bd30();
+extern int draw_page_background();
 extern int FUN_004555d0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -51,7 +51,7 @@ void FUN_00477fe0(void)
 #pragma pack(pop)
 
     _f.local_18 = 0x6b;
-    FUN_0040bd30(0x62);
+    draw_page_background(0x62);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x17ed, (int)text_buffer, 0xff);
     _f.local_28 = (int)text_buffer;
@@ -128,11 +128,11 @@ void FUN_00477fe0(void)
                 _f.local_20 = (unsigned int)_f.local_20 / 0xa;
             }
             for (_f.local_1c = 0; _f.local_20 / 2 > _f.local_1c; _f.local_1c++) {
-                draw_picture(_f.local_4 + 1, _f.local_14, _f.local_18, 0x14, 0x14, DAT_006e8ed0);
+                draw_picture(_f.local_4 + 1, _f.local_14, _f.local_18, 0x14, 0x14, page_button_pictures);
                 _f.local_14 += 0x14;
             }
             if ((_f.local_20 & 1) != 0) {
-                draw_picture(_f.local_4 + 4, _f.local_14, _f.local_18, 0x14, 0x14, DAT_006e8ed0);
+                draw_picture(_f.local_4 + 4, _f.local_14, _f.local_18, 0x14, 0x14, page_button_pictures);
             }
         }
         _f.local_18 += 0x20;

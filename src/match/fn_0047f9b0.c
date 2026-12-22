@@ -7,7 +7,7 @@
 #undef sprintf
 #include "team.h"
 
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern unsigned char DAT_0069ed20;
 extern char DAT_0069ed3e;
 extern char DAT_0069edb6;
@@ -25,9 +25,9 @@ extern char DAT_00718750;
 extern char DAT_00718754;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
-int FUN_004a61e0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-unsigned char * FUN_004a63f0(unsigned int param_1, unsigned int param_2);
+int draw_page_background(char param_1);
+int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+unsigned char * prefixed_money_text(unsigned int param_1, unsigned int param_2);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
 
@@ -50,9 +50,9 @@ void FUN_0047f9b0(void)
     } s;
 
     s.local_fc = 0;
-    s.local_f8 = DAT_0069c998;
+    s.local_f8 = page_choice_2;
     s.local_8 = 0;
-    FUN_0040bd30(0x46);
+    draw_page_background(0x46);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x25e5, &title_buffer, 0xff);
     s.oils = (int)&title_buffer;
@@ -86,7 +86,7 @@ void FUN_0047f9b0(void)
             text_colour = 0xdc;
             draw_text((&PTR_s_Alonso_Oil_0071e380)
                 [(unsigned char)(&DAT_0069ed20)[player_team * 0xe78 + s.local_f8]], 100, s.iVar1, 0);
-            FUN_004a61e0(&DAT_00718748,
+            draw_money(&DAT_00718748,
                 ((unsigned int *)(&DAT_0069ed3e + player_team * 0xe78))[s.local_f8] /
                 (unsigned int)(unsigned char)(&DAT_0069edd4)[player_team * 0xe78 + s.local_f8], 0x129, s.iVar1, 0);
             sprintf(s.local_f0, &DAT_0071874c, (unsigned int)(unsigned char)(&DAT_0069edb6)[player_team * 0xe78 + s.local_f8]);
@@ -105,6 +105,6 @@ void FUN_0047f9b0(void)
     }
     LoadStringA(app_instance, 0x1f4a, &text_buffer, 0xff);
     s.tail = (int)&text_buffer;
-    sprintf(s.local_f0, s.tail, FUN_004a63f0(&DAT_00718754, s.local_8));
+    sprintf(s.local_f0, s.tail, prefixed_money_text(&DAT_00718754, s.local_8));
     draw_text(s.local_f0, 100, 0x176, 0);
 }

@@ -6,7 +6,7 @@ extern int draw_text();
 extern int draw_centred_text();
 extern int text_width();
 
-void FUN_0040d810(int param_1, int param_2, int param_3, char param_4, int param_5, int param_6)
+void draw_aligned_text(int param_1, int param_2, int param_3, char param_4, int param_5, int param_6)
 {
 #pragma pack(push, 1)
     struct {

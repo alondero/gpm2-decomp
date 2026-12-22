@@ -3,9 +3,9 @@
 
 #include "driver.h"
 
-extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006dd500;
-extern unsigned int DAT_00713cf0;
+extern unsigned int page_choice_2;
+extern unsigned char panel_text;
+extern unsigned int scratch_buffer;
 extern unsigned int panel_control;
 int FUN_0043e580(void);
 int FUN_0046f700(int param_1, int param_2);
@@ -24,22 +24,22 @@ void FUN_0043fad0(void)
     }
     else if (panel_control == 0) {
         for (; s.local_c < 3; s.local_c = s.local_c + 1) {
-            s.lVar1 = atol(&DAT_006dd500 + (s.local_c + 2) * 50);
+            s.lVar1 = atol(&panel_text + (s.local_c + 2) * 50);
             switch (s.local_c) {
             case 0:
-                drivers[DAT_0069c998].salary = s.lVar1;
-                drivers[DAT_0069c998].field_2c =
-                    drivers[DAT_0069c998].salary;
-                *(unsigned int *)(DAT_00713cf0 + 0x2c) = drivers[DAT_0069c998].field_2c;
-                *(unsigned int *)(DAT_00713cf0 + 4) = drivers[DAT_0069c998].salary;
+                drivers[page_choice_2].salary = s.lVar1;
+                drivers[page_choice_2].field_2c =
+                    drivers[page_choice_2].salary;
+                *(unsigned int *)(scratch_buffer + 0x2c) = drivers[page_choice_2].field_2c;
+                *(unsigned int *)(scratch_buffer + 4) = drivers[page_choice_2].salary;
                 break;
             case 1:
-                drivers[DAT_0069c998].race_bonus = s.lVar1;
-                *(long *)(DAT_00713cf0 + 0x18) = s.lVar1;
+                drivers[page_choice_2].race_bonus = s.lVar1;
+                *(long *)(scratch_buffer + 0x18) = s.lVar1;
                 break;
             case 2:
-                drivers[DAT_0069c998].championship_bonus = s.lVar1;
-                *(long *)(DAT_00713cf0 + 0x1c) = s.lVar1;
+                drivers[page_choice_2].championship_bonus = s.lVar1;
+                *(long *)(scratch_buffer + 0x1c) = s.lVar1;
                 break;
             }
         }

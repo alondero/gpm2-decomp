@@ -3,14 +3,14 @@
 
 extern short DAT_00645d02;
 extern int DAT_006b7420;
-int FUN_00406e20(unsigned char param_1);
+int close_panel(unsigned char param_1);
 int FUN_00413200(void);
 int FUN_0041b090(void);
 int FUN_004c3df0(void);
 
 void FUN_00424d10(void)
 {
-    FUN_00406e20(4);
+    close_panel(4);
     if (DAT_00645d02 == 10) {
         FUN_004c3df0();
     }

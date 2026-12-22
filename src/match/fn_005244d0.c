@@ -16,7 +16,7 @@ extern unsigned char DAT_0068ec6e;
 extern unsigned char DAT_0068ec72;
 extern unsigned char DAT_0068ec74;
 extern unsigned char DAT_006907c2;
-extern unsigned int DAT_006dfb08;
+extern unsigned int glyph_index;
 int FUN_004051f0(int param_1, int param_2);
 
 void FUN_005244d0(void)
@@ -46,7 +46,7 @@ void FUN_005244d0(void)
     _f.local_2c = (int)(short)(&DAT_006811a4)[DAT_0068ec66 * 7];
     _f.sVar3 = (&DAT_006811a6)[DAT_0068ec66 * 7];
     _f.local_c = 0;
-    DAT_006dfb08 = 0xdc;
+    glyph_index = 0xdc;
     do {
         _f.bVar1 = 1;
         for (_f.local_10 = _f.local_20 - 1; _f.local_10 < _f.local_20 + 2; _f.local_10 = _f.local_10 + 1) {

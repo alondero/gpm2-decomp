@@ -23,13 +23,13 @@ extern short current_year;
 extern int active_control;
 extern char DAT_00719a08[];
 extern char DAT_00719a0c[];
-extern int FUN_00409dc0();
-extern int FUN_0044d760();
-extern int FUN_0044ead0();
-extern int FUN_00450ad0();
+extern int advance_game();
+extern int show_message();
+extern int show_page();
+extern int icon_bar_action();
 extern int FUN_004695a0();
 extern int book_payment();
-extern int FUN_004a63f0();
+extern int prefixed_money_text();
 extern int FUN_004c3df0();
 extern int FUN_004d0030();
 extern int FUN_004d0200();
@@ -72,7 +72,7 @@ void FUN_004d0cc0(void)
     switch (active_control) {
     case 0:
         if (DAT_00645d02 != 0xa) {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         return;
     case 1:
@@ -91,7 +91,7 @@ void FUN_004d0cc0(void)
             _f.local_e4 = (int)title_buffer;
             LoadStringA(app_instance, 0x26f8, (int)text_buffer, 0xff);
             _f.local_e8 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_e8, _f.local_e4, 0);
+            show_message(main_window, _f.local_e8, _f.local_e4, 0);
         }
         if (DAT_00645d02 == 0xa) {
             if (network_mode != 0 && network_player != 0) {
@@ -124,7 +124,7 @@ void FUN_004d0cc0(void)
                     _f.local_f0 = (int)title_buffer;
                     LoadStringA(app_instance, 0x26ee, (int)text_buffer, 0xff);
                     _f.local_f4 = (int)text_buffer;
-                    if (FUN_0044d760(main_window, _f.local_f4, _f.local_f0, 1) == 2) {
+                    if (show_message(main_window, _f.local_f4, _f.local_f0, 1) == 2) {
                         return;
                     }
                 }
@@ -132,13 +132,13 @@ void FUN_004d0cc0(void)
                 if ((unsigned int)teams[player_team].cash > _f.local_d4) {
                     LoadStringA(app_instance, 0x26f3, (int)text_buffer, 0xff);
                     _f.local_f8 = (int)text_buffer;
-                    sprintf((int)_f.local_c8, _f.local_f8, FUN_004a63f0((int)DAT_00719a08, _f.local_d4));
+                    sprintf((int)_f.local_c8, _f.local_f8, prefixed_money_text((int)DAT_00719a08, _f.local_d4));
                     LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
                     _f.local_fc = (int)title_buffer;
-                    if (FUN_0044d760(main_window, (int)_f.local_c8, _f.local_fc, 1) == 1) {
+                    if (show_message(main_window, (int)_f.local_c8, _f.local_fc, 1) == 1) {
                         ((char (*)[144])(&chassis[player_team][0].field_88))[_f.local_e0][0] = 1;
                         book_payment(player_team, 0x10, _f.local_d4);
-                        FUN_0044ead0(0);
+                        show_page(0);
                     }
                 }
                 else {
@@ -146,7 +146,7 @@ void FUN_004d0cc0(void)
                     _f.local_100 = (int)title_buffer;
                     LoadStringA(app_instance, 0x26f1, (int)text_buffer, 0xff);
                     _f.local_104 = (int)text_buffer;
-                    FUN_0044d760(main_window, _f.local_104, _f.local_100, 0);
+                    show_message(main_window, _f.local_104, _f.local_100, 0);
                 }
             }
             else {
@@ -155,7 +155,7 @@ void FUN_004d0cc0(void)
                     _f.local_108 = (int)title_buffer;
                     LoadStringA(app_instance, 0x26f0, (int)text_buffer, 0xff);
                     _f.local_10c = (int)text_buffer;
-                    if (FUN_0044d760(main_window, _f.local_10c, _f.local_108, 1) == 2) {
+                    if (show_message(main_window, _f.local_10c, _f.local_108, 1) == 2) {
                         return;
                     }
                 }
@@ -169,13 +169,13 @@ void FUN_004d0cc0(void)
                 if ((unsigned int)teams[player_team].cash > _f.local_d4) {
                     LoadStringA(app_instance, 0x26f2, (int)text_buffer, 0xff);
                     _f.local_110 = (int)text_buffer;
-                    sprintf((int)_f.local_c8, _f.local_110, _f.local_dc + 0x7cc, FUN_004a63f0((int)DAT_00719a0c, _f.local_d4));
+                    sprintf((int)_f.local_c8, _f.local_110, _f.local_dc + 0x7cc, prefixed_money_text((int)DAT_00719a0c, _f.local_d4));
                     LoadStringA(app_instance, 0x26ef, (int)title_buffer, 0xff);
                     _f.local_114 = (int)title_buffer;
-                    if (FUN_0044d760(main_window, (int)_f.local_c8, _f.local_114, 1) == 1) {
+                    if (show_message(main_window, (int)_f.local_c8, _f.local_114, 1) == 1) {
                         FUN_004d0200(player_team, _f.local_e0, _f.local_dc);
                         book_payment(player_team, 0xf, _f.local_d4);
-                        FUN_0044ead0(0);
+                        show_page(0);
                     }
                 }
                 else {
@@ -183,12 +183,12 @@ void FUN_004d0cc0(void)
                     _f.local_118 = (int)title_buffer;
                     LoadStringA(app_instance, 0x26f1, (int)text_buffer, 0xff);
                     _f.local_11c = (int)text_buffer;
-                    FUN_0044d760(main_window, _f.local_11c, _f.local_118, 0);
+                    show_message(main_window, _f.local_11c, _f.local_118, 0);
                 }
             }
         }
         else {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         return;
     }

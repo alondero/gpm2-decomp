@@ -16,7 +16,7 @@ extern char text_buffer;
 extern int app_instance;
 extern char s__s____s_0071b350[];
 unsigned char * driver_name(int param_1);
-unsigned int FUN_0051ef20(int param_1);
+unsigned int car_is_running(int param_1);
 int sprintf();
 int strcpy();
 
@@ -34,7 +34,7 @@ void FUN_004f6370(char *param_1)
     }
     else {
         if (DAT_00645fe0 == 0) {
-            if (FUN_0051ef20((int)DAT_00645fe2) == 1) {
+            if (car_is_running((int)DAT_00645fe2) == 1) {
                 local_8 = (int)DAT_00645fe2;
             }
         }

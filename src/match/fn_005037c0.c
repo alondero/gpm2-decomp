@@ -4,7 +4,7 @@
 extern int DAT_0054e6c0;
 extern int main_window;
 extern int DAT_0071b828;
-void FUN_00503930(int parent, int dialog);
+void centre_window(int parent, int dialog);
 unsigned int strlen(char *text);
 int strcat(char *dest, char *src);
 __declspec(dllimport) int __stdcall GetDlgItem(int dialog, int item);
@@ -20,7 +20,7 @@ int __stdcall FUN_005037c0(int dialog, int message, int wparam, int lparam)
 
     switch (message) {
     case 0x110:
-        FUN_00503930(dialog, main_window);
+        centre_window(dialog, main_window);
         SetWindowTextA(GetDlgItem(dialog, 0x3e8), (char *)&DAT_0054e6c0 + 0x34);
         return 1;
     case 0xf:

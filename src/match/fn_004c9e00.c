@@ -25,17 +25,17 @@ extern int app_instance;
 extern int FUN_0041de80();
 extern int FUN_0041fa00();
 extern int FUN_00426e40();
-extern int FUN_00441650();
-extern int FUN_004416b0();
-extern int FUN_00441710();
-extern int FUN_00441770();
+extern int find_designer();
+extern int find_engineer();
+extern int find_mechanic();
+extern int find_commercial_manager();
 extern int FUN_0044d8a0();
 extern int trim_name();
 extern int FUN_004c3c40();
 extern int FUN_004cbb90();
 extern int FUN_004cce10();
 extern int FUN_004cd1d0();
-extern int FUN_004de2e0();
+extern int send_mail();
 extern int send_packet();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -85,10 +85,10 @@ void FUN_004c9e00(void)
 
     for (_f.local_7c4 = 0; _f.local_7c4 < 0xd; _f.local_7c4++) {
         for (_f.local_7c0 = 0; _f.local_7c0 < 5; _f.local_7c0++) {
-            *(int *)(_f.local_460 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = designers[FUN_00441650(_f.local_7c4)].assistants[_f.local_7c0];
-            *(int *)(_f.local_44c + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = engineers[FUN_004416b0(_f.local_7c4)].assistants[_f.local_7c0];
-            *(int *)(_f.local_438 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = mechanics[FUN_00441710(_f.local_7c4)].assistants[_f.local_7c0];
-            *(int *)(_f.local_424 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = commercial_managers[FUN_00441770(_f.local_7c4)].assistants[_f.local_7c0];
+            *(int *)(_f.local_460 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = designers[find_designer(_f.local_7c4)].assistants[_f.local_7c0];
+            *(int *)(_f.local_44c + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = engineers[find_engineer(_f.local_7c4)].assistants[_f.local_7c0];
+            *(int *)(_f.local_438 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = mechanics[find_mechanic(_f.local_7c4)].assistants[_f.local_7c0];
+            *(int *)(_f.local_424 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4) = commercial_managers[find_commercial_manager(_f.local_7c4)].assistants[_f.local_7c0];
         }
     }
     for (_f.local_7c4 = 0; _f.local_7c4 < 0xd; _f.local_7c4++) {
@@ -101,7 +101,7 @@ void FUN_004c9e00(void)
         *(int *)(_f.local_700 + _f.local_7c4 * 4) = -1;
         *(int *)(_f.local_5fc + _f.local_7c4 * 4) = -1;
         if (teams[_f.local_7c4].control != 2) {
-            _f.local_7c8 = FUN_00441650(_f.local_7c4);
+            _f.local_7c8 = find_designer(_f.local_7c4);
             (designers[_f.local_7c8].contract_left)--;
             if (designers[_f.local_7c8].contract_left == 0) {
                 *(int *)(_f.local_670 + _f.local_7c4 * 4) = _f.local_7c8;
@@ -113,7 +113,7 @@ void FUN_004c9e00(void)
             else {
                 *(int *)(_f.local_800 + _f.local_7c4 * 4) = _f.local_7c8;
             }
-            _f.local_7c8 = FUN_004416b0(_f.local_7c4);
+            _f.local_7c8 = find_engineer(_f.local_7c4);
             (engineers[_f.local_7c8].contract_left)--;
             if (engineers[_f.local_7c8].contract_left == 0) {
                 *(int *)(_f.local_498 + _f.local_7c4 * 4) = _f.local_7c8;
@@ -125,7 +125,7 @@ void FUN_004c9e00(void)
             else {
                 *(int *)(_f.local_6a8 + _f.local_7c4 * 4) = _f.local_7c8;
             }
-            _f.local_7c8 = FUN_00441710(_f.local_7c4);
+            _f.local_7c8 = find_mechanic(_f.local_7c4);
             (mechanics[_f.local_7c8].contract_left)--;
             if (mechanics[_f.local_7c8].contract_left == 0) {
                 *(int *)(_f.local_634 + _f.local_7c4 * 4) = _f.local_7c8;
@@ -137,7 +137,7 @@ void FUN_004c9e00(void)
             else {
                 *(int *)(_f.local_700 + _f.local_7c4 * 4) = _f.local_7c8;
             }
-            _f.local_7c8 = FUN_00441770(_f.local_7c4);
+            _f.local_7c8 = find_commercial_manager(_f.local_7c4);
             (commercial_managers[_f.local_7c8].contract_left)--;
             if (commercial_managers[_f.local_7c8].contract_left == 0) {
                 *(int *)(_f.local_7bc + _f.local_7c4 * 4) = _f.local_7c8;
@@ -149,9 +149,9 @@ void FUN_004c9e00(void)
             else {
                 *(int *)(_f.local_5fc + _f.local_7c4 * 4) = _f.local_7c8;
             }
-            (teams[_f.local_7c4].field_007)--;
-            if (teams[_f.local_7c4].field_007 == 0 && teams[_f.local_7c4].engine_races_left == 0x10) {
-                FUN_004de2e0(_f.local_7c4, 0, 0xe, 7, teams[_f.local_7c4].field_007, -1);
+            (teams[_f.local_7c4].engine_seasons)--;
+            if (teams[_f.local_7c4].engine_seasons == 0 && teams[_f.local_7c4].engine_races_left == 0x10) {
+                send_mail(_f.local_7c4, 0, 0xe, 7, teams[_f.local_7c4].engine_seasons, -1);
                 if (season_number != 9 || race_index != 0) {
                     FUN_004c3c40(0x13, _f.local_7c4, 1, -1);
                     FUN_004cbb90(0x13, _f.local_7c4, 1, -1);
@@ -303,31 +303,31 @@ void FUN_004c9e00(void)
     }
     for (_f.local_7c4 = 0; _f.local_7c4 < 0xd; _f.local_7c4++) {
         for (_f.local_7c0 = 0; _f.local_7c0 < 5; _f.local_7c0++) {
-            _f.local_824 = FUN_00441650(_f.local_7c4);
+            _f.local_824 = find_designer(_f.local_7c4);
             ((short (*)[38])(DAT_006b3d4c + _f.local_7c0 * 2))[_f.local_824][0] = ((int (*)[20])_f.local_460)[_f.local_7c4][((&_f.local_7c0)[0] + 0)];
-            _f.local_828 = FUN_004416b0(_f.local_7c4);
+            _f.local_828 = find_engineer(_f.local_7c4);
             engineers[_f.local_828].assistants[_f.local_7c0] = *(int *)(_f.local_44c + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
-            _f.local_82c = FUN_00441710(_f.local_7c4);
+            _f.local_82c = find_mechanic(_f.local_7c4);
             ((short (*)[38])(DAT_006ad16c + _f.local_7c0 * 2))[_f.local_82c][0] = ((int (*)[20])_f.local_438)[_f.local_7c4][((&_f.local_7c0)[0] + 0)];
-            _f.local_830 = FUN_00441770(_f.local_7c4);
+            _f.local_830 = find_commercial_manager(_f.local_7c4);
             commercial_managers[_f.local_830].assistants[_f.local_7c0] = *(int *)(_f.local_424 + _f.local_7c4 * 0x50 + _f.local_7c0 * 4);
         }
     }
     for (_f.local_7c4 = 0; _f.local_7c4 < 0xd; _f.local_7c4++) {
         if (teams[_f.local_7c4].control != 2) {
-            _f.local_7c8 = FUN_00441650(_f.local_7c4);
+            _f.local_7c8 = find_designer(_f.local_7c4);
             if (designers[_f.local_7c8].contract_left == 1) {
                 teams[_f.local_7c4].contracts[0].person = 0x21;
             }
-            _f.local_7c8 = FUN_004416b0(_f.local_7c4);
+            _f.local_7c8 = find_engineer(_f.local_7c4);
             if (engineers[_f.local_7c8].contract_left == 1) {
                 teams[_f.local_7c4].contracts[1].person = 0x21;
             }
-            _f.local_7c8 = FUN_00441710(_f.local_7c4);
+            _f.local_7c8 = find_mechanic(_f.local_7c4);
             if (mechanics[_f.local_7c8].contract_left == 1) {
                 teams[_f.local_7c4].contracts[2].person = 0x21;
             }
-            _f.local_7c8 = FUN_00441770(_f.local_7c4);
+            _f.local_7c8 = find_commercial_manager(_f.local_7c4);
             if (commercial_managers[_f.local_7c8].contract_left == 1) {
                 teams[_f.local_7c4].contracts[3].person = 0x21;
             }
@@ -337,8 +337,8 @@ void FUN_004c9e00(void)
         if (teams[_f.local_7c4].control != 2) {
             if ((*(int *)(_f.local_800 + _f.local_7c4 * 4) == -1 || *(int *)(_f.local_800 + _f.local_7c4 * 4) == 0x20) && FUN_0041de80(_f.local_7c4, 4) > 1) {
                 for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
-                    if (designers[FUN_00441650(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
-                        _f.local_834 = FUN_00441650(_f.local_7c4);
+                    if (designers[find_designer(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
+                        _f.local_834 = find_designer(_f.local_7c4);
                         (*(short *)((int)((unsigned int)(int)DAT_006b3d4c + ((_f.local_7c0 + 0) * 2)) + _f.local_834 * 0x4c))--;
                         break;
                     }
@@ -346,8 +346,8 @@ void FUN_004c9e00(void)
             }
             if ((*(int *)(_f.local_6a8 + _f.local_7c4 * 4) == -1 || *(int *)(_f.local_6a8 + _f.local_7c4 * 4) == 0x20) && FUN_0041de80(_f.local_7c4, 5) > 2) {
                 for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
-                    if (engineers[FUN_004416b0(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
-                        _f.local_838 = FUN_004416b0(_f.local_7c4);
+                    if (engineers[find_engineer(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
+                        _f.local_838 = find_engineer(_f.local_7c4);
                         (engineers[_f.local_838].assistants[_f.local_7c0])--;
                         break;
                     }
@@ -355,16 +355,16 @@ void FUN_004c9e00(void)
             }
             if ((*(int *)(_f.local_700 + _f.local_7c4 * 4) == -1 || *(int *)(_f.local_700 + _f.local_7c4 * 4) == 0x20) && FUN_0041de80(_f.local_7c4, 6) > 3) {
                 for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
-                    if (mechanics[FUN_00441710(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
-                        _f.local_83c = FUN_00441710(_f.local_7c4);
+                    if (mechanics[find_mechanic(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
+                        _f.local_83c = find_mechanic(_f.local_7c4);
                         (*(short *)((int)((unsigned int)(int)DAT_006ad16c + ((_f.local_7c0 + 0) * 2)) + _f.local_83c * 0x4c))--;
                     }
                 }
             }
             if ((*(int *)(_f.local_5fc + _f.local_7c4 * 4) == -1 || *(int *)(_f.local_5fc + _f.local_7c4 * 4) == 0x20) && FUN_0041de80(_f.local_7c4, 7) > 1) {
                 for (_f.local_7c0 = 4; _f.local_7c0 >= 0; _f.local_7c0--) {
-                    if (commercial_managers[FUN_00441770(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
-                        _f.local_840 = FUN_00441770(_f.local_7c4);
+                    if (commercial_managers[find_commercial_manager(_f.local_7c4)].assistants[_f.local_7c0] != 0) {
+                        _f.local_840 = find_commercial_manager(_f.local_7c4);
                         (commercial_managers[_f.local_840].assistants[_f.local_7c0])--;
                         break;
                     }
@@ -374,8 +374,8 @@ void FUN_004c9e00(void)
     }
     for (_f.local_7c0 = 0; _f.local_7c0 < 0x20; _f.local_7c0++) {
         _f.local_7c4 = (char)commercial_managers[_f.local_7c0].team;
-        if (_f.local_7c4 < 0xe && teams[_f.local_7c4].control != 1 && commercial_managers[_f.local_7c0].field_14 > 5) {
-            commercial_managers[_f.local_7c0].field_14 = 1;
+        if (_f.local_7c4 < 0xe && teams[_f.local_7c4].control != 1 && commercial_managers[_f.local_7c0].commission > 5) {
+            commercial_managers[_f.local_7c0].commission = 1;
         }
     }
 }

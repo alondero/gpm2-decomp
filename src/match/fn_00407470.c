@@ -5,9 +5,9 @@ extern int panel_y[];
 extern int panel_height;
 extern int panel_x[];
 extern int panel_width;
-void FUN_0044d670();
+void refresh_area();
 
-void FUN_00407470()
+void refresh_panel()
 {
-    FUN_0044d670(panel_x[0], panel_y[0], panel_x[0] + panel_width, panel_y[0] + panel_height);
+    refresh_area(panel_x[0], panel_y[0], panel_x[0] + panel_width, panel_y[0] + panel_height);
 }

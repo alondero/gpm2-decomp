@@ -5,7 +5,7 @@ extern int DAT_005424ec;
 extern char DAT_0054ccb0[];
 extern int DAT_0054ce78;
 extern int DAT_0071c8cc;
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_00534c60();
 extern int FUN_00534e40();
 extern int FUN_005354c0();
@@ -25,7 +25,7 @@ int __stdcall FUN_00536de0(int param_1, int param_2, int param_3, int param_4)
 
     switch (param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_005424ec);
+        centre_window(param_1, DAT_005424ec);
         for (_f.local_10 = 1; (DAT_0071c8cc + 0) >= _f.local_10; _f.local_10++) {
             _f.local_4 = SendDlgItemMessageA(param_1, 0x3eb, 0x180, 0, (int)(DAT_0054ccb0 + _f.local_10 * 0x46));
         }

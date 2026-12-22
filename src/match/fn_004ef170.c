@@ -12,7 +12,7 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
+int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int strchr();
 int strcpy();
 
@@ -31,7 +31,7 @@ void FUN_004ef170(void)
     LoadStringA(app_instance, 0x251c, &text_buffer, 0xff);
     f.loaded = (int)&text_buffer;
     strcpy(f.text, f.loaded);
-    FUN_00427b70(0xf, 0x18b, 0x262, 0x37, 10);
+    fill_area(0xf, 0x18b, 0x262, 0x37, 10);
     text_colour = 0xb;
     strcpy(f.copy, f.text);
     f.current = f.text;

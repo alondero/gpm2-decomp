@@ -15,22 +15,21 @@ extern char DAT_005ca181[];
 extern char DAT_005ca182[];
 extern char DAT_005ca184[];
 extern short DAT_00645d02;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char race_index[];
-extern unsigned char DAT_0069f2a4;
 extern unsigned char season_number;
-extern unsigned short DAT_006b4754;
-extern int DAT_006dc704;
+extern unsigned short game_options;
+extern int control_pictures;
 extern short player_team;
 extern char DAT_006dd3f0[];
 extern int DAT_006e8b04;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern int main_window;
 extern char DAT_007198cc[];
 extern char DAT_007198dc[];
 extern int load_file();
-extern int FUN_0040b0a0();
-extern int FUN_0040d760();
+extern int show_main_page();
+extern int load_team_logo();
 extern int FUN_00425900();
 extern int FUN_0042bf40();
 extern int FUN_00448530();
@@ -40,7 +39,7 @@ extern int add_to_ledger();
 extern int FUN_004a3d60();
 extern int FUN_004a3d80();
 extern int FUN_004ac150();
-extern int FUN_004b3530();
+extern int play_music();
 extern int FUN_004bc0b0();
 extern int FUN_004c2ff0();
 extern int FUN_004c4720();
@@ -96,7 +95,7 @@ void FUN_004c3df0(void)
     DAT_005ca094++;
     if (DAT_005ca094 >= DAT_005ca008) {
         player_team = 0;
-        FUN_0040d760();
+        load_team_logo();
         if (DAT_005ca094 == 0) {
             _f.local_c = 1;
         }
@@ -110,7 +109,7 @@ void FUN_004c3df0(void)
             }
             else {
                 for (_f.local_14 = 0; _f.local_14 < 0xd; _f.local_14++) {
-                    if (teams[_f.local_14].control == 1 && ((unsigned int)teams[_f.local_14].cash <= 0 || season_number == 0xa || (season_number == 3 && DAT_0069f2a4 != 0))) {
+                    if (teams[_f.local_14].control == 1 && ((unsigned int)teams[_f.local_14].cash <= 0 || season_number == 0xa || (season_number == 3 && teams[0].field_774 != 0))) {
                         teams[_f.local_14].control = 5;
                     }
                 }
@@ -141,21 +140,21 @@ void FUN_004c3df0(void)
                 player_team = network_player;
             }
             FUN_004d2020();
-            FUN_0040b0a0();
+            show_main_page();
             break;
         case 2:
             FUN_0042bf40();
-            DAT_0069c994 = 0;
+            page_choice_1 = 0;
             FUN_004a3d80();
             break;
         }
     }
     else {
         player_team = *(unsigned char *)(DAT_005ca181 + DAT_005ca094 * 0x2c);
-        FUN_0040d760();
+        load_team_logo();
         DAT_00645d02 = 0xa;
-        DAT_006dc704 = DAT_006e8ed0;
-        load_file((int)DAT_007198cc, DAT_006dc704, 0x14a0);
+        control_pictures = page_button_pictures;
+        load_file((int)DAT_007198cc, control_pictures, 0x14a0);
         _f.local_10 = 0;
         if (network_mode != 0 && ((&network_player)[0] + 0) != player_team) {
             _f.local_10 = 1;
@@ -200,7 +199,7 @@ void FUN_004c3df0(void)
             }
             break;
         case 6:
-            if ((DAT_006b4754 & 0x40) != 0) {
+            if ((game_options & 0x40) != 0) {
                 FUN_004e9040();
             }
             else {
@@ -208,7 +207,7 @@ void FUN_004c3df0(void)
             }
             break;
         case 7:
-            if ((DAT_006b4754 & 0x80) != 0) {
+            if ((game_options & 0x80) != 0) {
                 FUN_004e9750();
             }
             else {
@@ -223,7 +222,7 @@ void FUN_004c3df0(void)
             break;
         case 9:
             if (*(int *)(DAT_005ca184 + DAT_005ca094 * 0x2c) == 0) {
-                if ((DAT_006b4754 & 0x10) != 0) {
+                if ((game_options & 0x10) != 0) {
                     FUN_004e78e0(0);
                 }
                 else {
@@ -235,7 +234,7 @@ void FUN_004c3df0(void)
             }
             break;
         case 0x14:
-            if ((DAT_006b4754 & 0x20) != 0) {
+            if ((game_options & 0x20) != 0) {
                 if (_f.local_10 != 0) {
                     _f.local_4 = 1;
                 }
@@ -352,7 +351,7 @@ void FUN_004c3df0(void)
             FUN_004ecf90();
             break;
         case 0x1f:
-            FUN_004b3530(0x22, 0);
+            play_music(0x22, 0);
             if (_f.local_10 != 0) {
                 _f.local_4 = 1;
             }

@@ -8,7 +8,7 @@
 #include "control.h"
 #include "team.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern unsigned char team_names;
 extern int panel_y;
 extern unsigned char text_buffer;
@@ -16,7 +16,7 @@ extern char text_colour;
 extern int panel_x;
 extern int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int sprintf();
 
@@ -28,10 +28,10 @@ void FUN_0045ee00(unsigned int param_1, int param_2)
     char local_2c [40];
 
     if (param_2 != 0) {
-        FUN_00409ad0(panel_x + 0x14, param_1 * 0x12 - -0x32 + panel_y, 0x118, 0x12, 0x700);
+        shade_area(panel_x + 0x14, param_1 * 0x12 - -0x32 + panel_y, 0x118, 0x12, 0x700);
     }
     iVar1 = panel_controls[param_1 + 2].value;
-    if (param_1 + 0 == DAT_0069c994) {
+    if (param_1 + 0 == page_choice_1) {
         text_colour = -0x24;
     }
     else {

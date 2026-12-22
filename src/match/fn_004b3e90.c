@@ -10,7 +10,7 @@
 #undef strcat
 #undef strcpy
 
-extern unsigned short DAT_006b4754;
+extern unsigned short game_options;
 extern unsigned char DAT_00715008;
 extern unsigned char DAT_007194c0;
 int __stdcall sndPlaySoundA(int, int);
@@ -22,7 +22,7 @@ unsigned int FUN_004b3e90(LPCSTR param_1, unsigned int param_2)
     char local_6c [100];
     HFILE local_8;
 
-    if ((DAT_006b4754 & 1) != 0) {
+    if ((game_options & 1) != 0) {
         local_8 = _lopen(param_1, 0);
         if (local_8 == -1) {
             strcpy(local_6c, &DAT_00715008);

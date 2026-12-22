@@ -20,7 +20,7 @@ extern char DAT_00717db8;
 extern char DAT_00717dbc;
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_004a61e0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
+int draw_money(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
 int sprintf();
 
 void FUN_00473450(void)
@@ -50,7 +50,7 @@ void FUN_00473450(void)
     f.cache1 = (int)&text_buffer;
     draw_text(f.cache1, f.x, f.y, 0);
     text_colour = 0xb;
-    FUN_004a61e0(&DAT_00717da0, teams[player_team].loan, f.temp, f.y, 0);
+    draw_money(&DAT_00717da0, teams[player_team].loan, f.temp, f.y, 0);
     text_colour = 0xdc;
     f.y = f.y + 0xe;
     LoadStringA(app_instance, 0x2257, &text_buffer, 0xff);
@@ -65,14 +65,14 @@ void FUN_00473450(void)
     f.cache3 = (int)&text_buffer;
     draw_text(f.cache3, f.x, f.y, 0);
     text_colour = 0xb;
-    FUN_004a61e0(&DAT_00717dac, teams[player_team].loan_interest, f.temp, f.y, 0);
+    draw_money(&DAT_00717dac, teams[player_team].loan_interest, f.temp, f.y, 0);
     text_colour = 100;
     f.y = f.y + 0xe;
     LoadStringA(app_instance, 0x2259, &text_buffer, 0xff);
     f.cache4 = (int)&text_buffer;
     draw_text(f.cache4, f.x, f.y, 0);
     text_colour = 0xb;
-    FUN_004a61e0(&DAT_00717db0, teams[player_team].field_9c4, f.temp, f.y, 0);
+    draw_money(&DAT_00717db0, teams[player_team].field_9c4, f.temp, f.y, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x225a, &text_buffer, 0xff);
     f.cache5 = (int)&text_buffer;
@@ -86,14 +86,14 @@ void FUN_00473450(void)
     f.cache6 = (int)&text_buffer;
     draw_text(f.cache6, f.x, f.y, 0);
     text_colour = 0xb;
-    FUN_004a61e0(&DAT_00717db4, teams[player_team].loan_instalment, f.width, f.y, 0);
+    draw_money(&DAT_00717db4, teams[player_team].loan_instalment, f.width, f.y, 0);
     text_colour = 0xdc;
     f.y = f.y + 0xe;
     LoadStringA(app_instance, 0x225c, &text_buffer, 0xff);
     f.cache7 = (int)&text_buffer;
     draw_text(f.cache7, f.x, f.y, 0);
     text_colour = 0xb;
-    FUN_004a61e0(&DAT_00717db8,
+    draw_money(&DAT_00717db8,
         teams[player_team].loan -
         teams[player_team].loan_remaining, f.width, f.y, 0);
     text_colour = 0xdc;
@@ -102,5 +102,5 @@ void FUN_00473450(void)
     f.cache8 = (int)&text_buffer;
     draw_text(f.cache8, f.x, f.y, 0);
     text_colour = 0xb;
-    FUN_004a61e0(&DAT_00717dbc, teams[player_team].loan_remaining, f.width, f.y, 0);
+    draw_money(&DAT_00717dbc, teams[player_team].loan_remaining, f.width, f.y, 0);
 }

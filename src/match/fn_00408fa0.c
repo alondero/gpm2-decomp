@@ -2,9 +2,9 @@
 // Oracle function at virtual address 0x00408fa0.
 
 extern int framebuffer;
-extern int DAT_006dfb08;
-extern int DAT_006e5714;
-extern int DAT_006e5718;
+extern int glyph_index;
+extern int glyph_x;
+extern int glyph_y;
 
 void FUN_00408fa0(int param_1)
 {
@@ -18,20 +18,20 @@ void FUN_00408fa0(int param_1)
 #pragma pack(pop)
 
     _f.local_8 = framebuffer;
-    if (DAT_006e5714 < 0) {
+    if (glyph_x < 0) {
     }
     else {
-        if (DAT_006e5714 + 0x10 > 0x27f) {
+        if (glyph_x + 0x10 > 0x27f) {
         }
         else {
-            if (DAT_006e5718 < 0) {
+            if (glyph_y < 0) {
             }
             else {
-                if (DAT_006e5718 + 0x10 > 0x1cb) {
+                if (glyph_y + 0x10 > 0x1cb) {
                 }
                 else {
-                    param_1 += DAT_006dfb08 << 8;
-                    _f.local_8 += DAT_006e5718 * 0x280 + DAT_006e5714;
+                    param_1 += glyph_index << 8;
+                    _f.local_8 += glyph_y * 0x280 + glyph_x;
                     _f.local_4 = _f.local_8;
                     for (_f.local_10 = 0; _f.local_10 < 0x10; _f.local_10++) {
                         for (_f.local_c = 0; _f.local_c < 0x10; _f.local_c++) {

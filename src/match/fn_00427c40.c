@@ -9,7 +9,7 @@ extern int panel_y[];
 extern int panel_x;
 void FUN_00427c90();
 
-void FUN_00427c40(int param_1, int param_2, int param_3, char param_4)
+void draw_coloured_panel_text(int param_1, int param_2, int param_3, char param_4)
 {
     int pp;
 

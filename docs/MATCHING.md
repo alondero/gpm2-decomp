@@ -169,6 +169,7 @@ Every function is exact, so this work changes only how the C reads. The byte che
 
 ```powershell
 python tools/match_records.py teams      # offsets, widths and strides the code uses on one table
+python tools/match_records.py 0x0069def0 0x20 16 --files   # the same for a table with no header yet, with the files behind each line
 python tools/match_read.py padding       # after editing any header
 python tools/match_read.py records       # members instead of byte offsets
 python tools/match_read.py names         # names instead of addresses
@@ -176,9 +177,11 @@ python tools/match_read.py tidy          # plain C types, indentation, unused de
 python tools/match.py check              # everything still exact
 ```
 
-Each pass writes a file only when the result is EXACT. `records` tests all uses in a file together, then splits the set until it has found the ones that change the code; those stay as byte offsets and are listed.
+Each pass writes a file only when the result is EXACT. `records` tests all uses in a file together, then splits the set until it has found the ones that change the code; those stay as byte offsets and are listed. Uses that are exact alone can still clash with each other, so it then joins the pieces again and keeps the largest set that agrees.
 
-**Why headers carry padding.** The compiler orders the operands of some sums by where their symbols sit in its memory. It allocates symbols in blocks, so a header moves every later symbol unless it fills a whole number of blocks (about 14.5 declarations). The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own.
+`records` handles three kinds of use: an address sum (`*(short *)(DAT_0069def2 + i * 0x20)`), a fixed address inside a table (`DAT_006ac4b8` is `current_track.laps`), and a copy of a whole record through an invented type (`*(struct block_148 *)a = *(struct block_148 *)b`).
+
+**Why headers carry padding.** The compiler orders the operands of some sums by where their symbols sit in its memory. It allocates symbols in blocks, so a header moves every later symbol unless it fills a whole number of blocks (about 14.5 declarations). The `x_padding_N` line in each header rounds it up, and `padding` works out the count. A file that is still disturbed gets `unused_N` declarations of its own. If no number of those helps, the headers go below the file's own declarations, which then keep their places; a comment in the file says so (`fn_004c5be0.c`).
 
 ## Reading unoptimised code
 

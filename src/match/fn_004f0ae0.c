@@ -7,7 +7,7 @@
 #include "team.h"
 
 extern short DAT_00645d02;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
@@ -16,10 +16,10 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page(unsigned int param_1);
+int icon_bar_action(void);
 int FUN_004c3df0(void);
 int FUN_004ef350(void);
 int FUN_004f2e30(unsigned int param_1);
@@ -37,7 +37,7 @@ void FUN_004f0ae0(void)
         if ((int)(short)DAT_00645d02 == 10) {
         }
         else {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         break;
     case 1:
@@ -46,7 +46,7 @@ void FUN_004f0ae0(void)
             frame.titletext = &title_buffer;
             LoadStringA(app_instance, 0x22ea, &text_buffer, 0xff);
             frame.bodytext = &text_buffer;
-            FUN_0044d760(main_window, frame.bodytext, frame.titletext, 0);
+            show_message(main_window, frame.bodytext, frame.titletext, 0);
             goto screen_done;
         }
         if ((int)(short)DAT_00645d02 == 10) {
@@ -64,18 +64,18 @@ void FUN_004f0ae0(void)
             frame.control = page_controls[active_control].value;
         }
         if (frame.control < 100) {
-            DAT_0069c998 = active_control - 2;
+            page_choice_2 = active_control - 2;
             if ((int)(char)ui_mode == 10) {
-                DAT_0069c998 = panel_controls[panel_control].value;
+                page_choice_2 = panel_controls[panel_control].value;
             }
             else {
-                DAT_0069c998 = page_controls[active_control].value;
+                page_choice_2 = page_controls[active_control].value;
             }
-            FUN_0044ead0(0);
+            show_page(0);
             FUN_004f2e30(1);
         }
         else {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         break;
     }

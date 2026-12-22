@@ -8,7 +8,7 @@ extern int unused_0;
 extern char DAT_0069ced4[];
 extern char DAT_006b2250[];
 extern char text_buffer[];
-extern int DAT_006dc704;
+extern int control_pictures;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
@@ -16,14 +16,14 @@ extern char DAT_00715f80[];
 extern char DAT_007179a0[];
 extern char DAT_0071d330[];
 extern int load_file_block();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_0044d8a0();
 extern int fitted_part();
 extern int FUN_00459eb0();
 extern int FUN_0045c000();
 extern int book_payment();
 extern int FUN_004c17b0();
-extern int FUN_004c9950();
+extern int newest_part();
 extern int FUN_004ce4c0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
@@ -51,7 +51,7 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
         return 0;
     }
     if (*(unsigned char *)(DAT_00715f80 + param_3) - 1 == param_4) {
-        _f.local_f8 = FUN_004c9950(param_1, param_3);
+        _f.local_f8 = newest_part(param_1, param_3);
     }
     else {
         _f.local_f8 = param_4;
@@ -65,7 +65,7 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
         sprintf((int)_f.local_e8, _f.local_fc, *(int *)(DAT_0071d330 + param_3 * 4));
         LoadStringA(app_instance, 0x1a51, (int)title_buffer, 0xff);
         _f.local_100 = (int)title_buffer;
-        if (FUN_0044d760(main_window, (int)_f.local_e8, _f.local_100, 0x104) == 7) {
+        if (show_message(main_window, (int)_f.local_e8, _f.local_100, 0x104) == 7) {
             return 0;
         }
     }
@@ -97,7 +97,7 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
                 _f.local_f0 = param_3;
             }
             sprintf((int)_f.local_e8, (int)DAT_007179a0, param_3);
-            load_file_block((int)_f.local_e8, _f.local_f0 * 0x14a0 + DAT_006dc704, 0x14a0, param_4);
+            load_file_block((int)_f.local_e8, _f.local_f0 * 0x14a0 + control_pictures, 0x14a0, param_4);
         }
     }
     else {
@@ -108,7 +108,7 @@ int FUN_0045bae0(int param_1, int param_2, int param_3, int param_4, int param_5
                 _f.local_10c = (int)title_buffer;
                 LoadStringA(app_instance, 0x1a52, (int)text_buffer, 0xff);
                 _f.local_110 = (int)text_buffer;
-                FUN_0044d760(main_window, _f.local_110, _f.local_10c, 0);
+                show_message(main_window, _f.local_110, _f.local_10c, 0);
             }
         }
     }

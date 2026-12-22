@@ -43,7 +43,7 @@ struct commercial_manager {
     unsigned char ability;              /* +0x10 "Ability" */
     char unknown_11;                    /* +0x11 */
     short morale;                       /* +0x12 "Department Morale" */
-    unsigned char field_14;             /* +0x14 */
+    unsigned char commission;           /* +0x14 share of the money they bring in (FUN_004b82a0) */
     char unknown_15;                    /* +0x15 */
     int race_bonus;                     /* +0x16 "Winning a Race" */
     int championship_bonus;             /* +0x1a "Winning the Championship" */

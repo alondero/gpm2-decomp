@@ -16,13 +16,13 @@ int FUN_0041a750(unsigned int param_1)
     iVar2 = find_driver(param_1, 1) - 1;
     iVar3 = find_driver(param_1, 2);
     local_8 = 0;
-    if ((iVar1 >= 0) && (drivers[iVar1].field_30 == 1)) {
+    if ((iVar1 >= 0) && (drivers[iVar1].pays_to_drive == 1)) {
         local_8 = drivers[iVar1].salary + (unsigned int)local_8;
     }
-    if ((iVar2 >= 0) && (drivers[iVar2].field_30 == 1)) {
+    if ((iVar2 >= 0) && (drivers[iVar2].pays_to_drive == 1)) {
         local_8 = drivers[iVar2].salary + (unsigned int)local_8;
     }
-    if ((0 < iVar3) && (drivers[iVar3 - 1].field_30 == 1)) {
+    if ((0 < iVar3) && (drivers[iVar3 - 1].pays_to_drive == 1)) {
         local_8 = drivers[iVar3 - 1].salary + (unsigned int)local_8;
     }
     return local_8;

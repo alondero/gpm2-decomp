@@ -15,11 +15,11 @@ extern unsigned int memory_dc;
 extern unsigned int palette;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 int FUN_0040fba0(void);
-int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_0044dae0(int param_1, int param_2);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
-void FUN_004a2100(code *param_1)
+void fade_to_black(code *param_1)
 {
     struct {
         code *callback;
@@ -70,7 +70,7 @@ void FUN_004a2100(code *param_1)
         WinGSetDIBColorTable(memory_dc, 0, 0x100, (int)f.dest);
     }
     FUN_0040fba0(10);
-    FUN_0044d670(0, 0, 0x280, 0x1cc);
+    refresh_area(0, 0, 0x280, 0x1cc);
     ui_mode = 0xb;
     (*f.callback)();
 }

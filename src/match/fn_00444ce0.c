@@ -9,8 +9,8 @@ extern char text_colour;
 extern int app_instance;
 extern char s_mtcstrip_pcx_00717288[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int draw_page_background(char param_1);
+int load_backdrop(char *param_1, unsigned int param_2);
 int save_screen(void);
 int FUN_004452f0(int param_1);
 
@@ -21,9 +21,9 @@ void FUN_00444ce0(void)
     int local_8;
 
     local_8 = 0;
-    FUN_0040bd30(0x2d);
+    draw_page_background(0x2d);
     save_screen();
-    FUN_00411d80(s_mtcstrip_pcx_00717288, 0x24);
+    load_backdrop(s_mtcstrip_pcx_00717288, 0x24);
     for (; local_8 < 0xb; local_8 = local_8 + 1) {
         FUN_004452f0(local_8);
     }

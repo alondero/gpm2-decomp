@@ -1,20 +1,20 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004aa1c0.
 
-extern int DAT_006be738;
-extern int DAT_006dc704;
+extern int common_button_pictures;
+extern int control_pictures;
 extern int DAT_00718c78;
-int FUN_00407550();
-int FUN_0044e0e0();
-int FUN_0044e240();
-int FUN_0044ead0();
+int no_key_action();
+int open_page();
+int add_control();
+int show_page();
 int FUN_004aa220();
 int FUN_004aae50();
 
 void FUN_004aa1c0()
 {
-    DAT_006dc704 = DAT_006be738;
-    FUN_0044e0e0(FUN_004aa220, FUN_004aae50, FUN_00407550);
-    FUN_0044e240(2, &DAT_00718c78, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
-    FUN_0044ead0(0);
+    control_pictures = common_button_pictures;
+    open_page(FUN_004aa220, FUN_004aae50, no_key_action);
+    add_control(2, &DAT_00718c78, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
+    show_page(0);
 }

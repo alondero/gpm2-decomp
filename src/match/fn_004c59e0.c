@@ -1,13 +1,12 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c59e0.
 
+#include "result.h"
 #include "car.h"
 
 extern unsigned char DAT_00645dda;
-extern char DAT_00647460[];
-extern char DAT_0069cbb0[];
-extern short DAT_0069cebc;
-struct block_26 { char bytes[26]; };
+extern char car_incident[];
+extern short finisher_count;
 
 void FUN_004c59e0(int param_1)
 {
@@ -31,16 +30,16 @@ void FUN_004c59e0(int param_1)
                     (cars[_f.local_24].position)--;
                 }
             }
-            for (_f.local_24 = 0; DAT_0069cebc - 1 > _f.local_24; _f.local_24++) {
-                if (*(short *)(DAT_0069cbb0 + _f.local_24 * 0x1a) == _f.local_20) {
-                    *(struct block_26 *)_f.local_1c = *(struct block_26 *)(DAT_0069cbb0 + _f.local_24 * 0x1a);
-                    *(struct block_26 *)(DAT_0069cbb0 + _f.local_24 * 0x1a) = *(struct block_26 *)(DAT_0069cbb0 + (_f.local_24 + 1) * 0x1a);
-                    *(struct block_26 *)(DAT_0069cbb0 + (_f.local_24 + 1) * 0x1a) = *(struct block_26 *)_f.local_1c;
+            for (_f.local_24 = 0; finisher_count - 1 > _f.local_24; _f.local_24++) {
+                if (race_finishers[_f.local_24].car == _f.local_20) {
+                    *(struct finisher *)_f.local_1c = race_finishers[_f.local_24];
+                    race_finishers[_f.local_24] = race_finishers[_f.local_24 + 1];
+                    race_finishers[_f.local_24 + 1] = *(struct finisher *)_f.local_1c;
                 }
             }
             cars[_f.local_20].position = DAT_00645dda - 1;
             cars[_f.local_20].state = 0x82;
-            *(char *)(DAT_00647460 + _f.local_20) = 0x46;
+            *(char *)(car_incident + _f.local_20) = 0x46;
         }
     }
 }

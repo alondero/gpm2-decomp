@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c47e0.
 
+#include "track.h"
+
 extern unsigned char DAT_005ca094;
 extern char DAT_005ca184[];
 extern char DAT_005ca188[];
@@ -13,7 +15,6 @@ extern short DAT_0069ced2;
 extern char DAT_0069cede[];
 extern short DAT_0069cefa;
 extern unsigned short DAT_0069cefc;
-extern char DAT_006b65f0[];
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -22,10 +23,10 @@ extern char DAT_00719904[];
 extern char DAT_0071d30c[];
 extern char DAT_0071e6f8[];
 extern int draw_text();
-extern int FUN_0040bd30();
-extern int FUN_0045b630();
+extern int draw_page_background();
+extern int part_name();
 extern int trim_name();
-extern int FUN_004a63f0();
+extern int prefixed_money_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
@@ -89,7 +90,7 @@ void FUN_004c47e0(void)
     _f.local_ec = *(int *)(DAT_005ca198 + DAT_005ca094 * 0x2c);
     switch (_f.local_d0) {
     case 4:
-        FUN_0040bd30(0x2f);
+        draw_page_background(0x2f);
         text_colour = 0xb;
         LoadStringA(app_instance, 0x3b2f, (int)text_buffer, 0xff);
         _f.local_f4 = (int)text_buffer;
@@ -103,7 +104,7 @@ void FUN_004c47e0(void)
         *(int *)_f.local_f0 = *(int *)(DAT_005ca18c + DAT_005ca094 * 0x2c);
         *(int *)_f.local_f0 = *(int *)(DAT_005ca190 + DAT_005ca094 * 0x2c);
         *(int *)_f.local_f0 = *(int *)(DAT_005ca194 + DAT_005ca094 * 0x2c);
-        trim_name((int)(DAT_006b65f0 + *(int *)(DAT_005ca18c + DAT_005ca094 * 0x2c) * 0x94), (int)_f.local_c8);
+        trim_name((int)(tracks[*(int *)(DAT_005ca18c + DAT_005ca094 * 0x2c)].name), (int)_f.local_c8);
         text_colour = 0xb;
         _f.local_d8 += 6;
         _f.local_d8 += 0x10;
@@ -114,7 +115,7 @@ void FUN_004c47e0(void)
             _f.local_fc = (int)text_buffer;
             _f.local_d4 = draw_text(_f.local_fc, _f.local_d4, _f.local_d8, 0);
             text_colour = 0xb;
-            draw_text((int)(DAT_006b65f0 + *(int *)(DAT_005ca194 + DAT_005ca094 * 0x2c) * 0x94), _f.local_d4, _f.local_d8, 0);
+            draw_text((int)(tracks[*(int *)(DAT_005ca194 + DAT_005ca094 * 0x2c)].name), _f.local_d4, _f.local_d8, 0);
         }
         _f.local_d8 += 0x10;
         text_colour = 0xdc;
@@ -122,7 +123,7 @@ void FUN_004c47e0(void)
         LoadStringA(app_instance, 0x1b27, (int)text_buffer, 0xff);
         _f.local_100 = (int)text_buffer;
         draw_text(_f.local_100, _f.local_4, _f.local_d8, 0);
-        trim_name((int)(DAT_006b65f0 + *(int *)(DAT_005ca188 + DAT_005ca094 * 0x2c) * 0x94), (int)_f.local_c8);
+        trim_name((int)(tracks[*(int *)(DAT_005ca188 + DAT_005ca094 * 0x2c)].name), (int)_f.local_c8);
         text_colour = 0xb;
         _f.local_d8 += 0x10;
         _f.local_d4 = draw_text((int)_f.local_c8, _f.local_8, _f.local_d8, 0);
@@ -132,11 +133,11 @@ void FUN_004c47e0(void)
             _f.local_104 = (int)text_buffer;
             _f.local_d4 = draw_text(_f.local_104, _f.local_d4, _f.local_d8, 0);
             text_colour = 0xb;
-            draw_text((int)(DAT_006b65f0 + *(int *)(DAT_005ca190 + DAT_005ca094 * 0x2c) * 0x94), _f.local_d4, _f.local_d8, 0);
+            draw_text((int)(tracks[*(int *)(DAT_005ca190 + DAT_005ca094 * 0x2c)].name), _f.local_d4, _f.local_d8, 0);
         }
         return;
     case 2:
-        FUN_0040bd30(0x2e);
+        draw_page_background(0x2e);
         text_colour = 0xb;
         LoadStringA(app_instance, 0x3b30, (int)text_buffer, 0xff);
         _f.local_108 = (int)text_buffer;
@@ -153,13 +154,13 @@ void FUN_004c47e0(void)
         if (_f.local_cc != 0 && _f.local_ec != 0 && _f.local_e8 != 0) {
             LoadStringA(app_instance, 0x1b2e, (int)text_buffer, 0xff);
             _f.local_114 = (int)text_buffer;
-            sprintf((int)_f.local_c8, _f.local_114, FUN_004a63f0((int)DAT_00719900, _f.local_e8));
+            sprintf((int)_f.local_c8, _f.local_114, prefixed_money_text((int)DAT_00719900, _f.local_e8));
         }
         else {
             if (_f.local_ec != 0 && _f.local_e8 != 0) {
                 LoadStringA(app_instance, 0x1b2d, (int)text_buffer, 0xff);
                 _f.local_118 = (int)text_buffer;
-                sprintf((int)_f.local_c8, _f.local_118, FUN_004a63f0((int)DAT_00719904, _f.local_e8));
+                sprintf((int)_f.local_c8, _f.local_118, prefixed_money_text((int)DAT_00719904, _f.local_e8));
             }
             else {
                 if (_f.local_cc != 0) {
@@ -179,7 +180,7 @@ void FUN_004c47e0(void)
         return;
     case 1:
     case 3:
-        FUN_0040bd30(0x2f);
+        draw_page_background(0x2f);
         text_colour = 0xb;
         LoadStringA(app_instance, 0x3b2f, (int)text_buffer, 0xff);
         _f.local_124 = (int)text_buffer;
@@ -262,7 +263,7 @@ void FUN_004c47e0(void)
                             else {
                                 LoadStringA(app_instance, 0x1b39, (int)text_buffer, 0xff);
                                 _f.local_154 = (int)text_buffer;
-                                sprintf((int)_f.local_c8, _f.local_154, *(int *)(DAT_0071d30c + _f.local_e4 * 4), FUN_0045b630(0, 0, _f.local_e4 - 9, *(char *)(DAT_0069cede + _f.local_e4), (int)_f.local_e0));
+                                sprintf((int)_f.local_c8, _f.local_154, *(int *)(DAT_0071d30c + _f.local_e4 * 4), part_name(0, 0, _f.local_e4 - 9, *(char *)(DAT_0069cede + _f.local_e4), (int)_f.local_e0));
                             }
                         }
                         _f.local_d8 += 0x10;

@@ -9,7 +9,7 @@
 #undef strcat
 
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern unsigned char DAT_006b3d28;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
@@ -19,7 +19,7 @@ extern unsigned char DAT_00715410;
 extern unsigned char DAT_00715be8;
 extern unsigned char DAT_00715bec;
 extern unsigned char DAT_00715bf0;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004875c0(void);
 int FUN_004f4b30(void);
 int FUN_004f5540(void);
@@ -61,7 +61,7 @@ int FUN_004103e0(void)
     strcat(s.text, s.title3);
     LoadStringA(app_instance, 0x12ef, &title_buffer, 0xff);
     s.title4 = &title_buffer;
-    s.result = FUN_0044d760(main_window, s.text, s.title4, 0x31);
+    s.result = show_message(main_window, s.text, s.title4, 0x31);
     if (s.result == 2) {
         FUN_004f8c20();
         FUN_004f55b0();
@@ -69,7 +69,7 @@ int FUN_004103e0(void)
     else {
         FUN_004f4b30();
     }
-    if ((session_type != 0) || ((DAT_0066e508 & 8) != 0)) {
+    if ((session_type != 0) || ((race_flags & 8) != 0)) {
         FUN_004875c0();
     }
     DAT_00715410 = 0;

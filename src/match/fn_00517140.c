@@ -6,7 +6,7 @@ typedef struct {
 } Control517140;
 
 extern Control517140 DAT_00692f78[];
-int FUN_0044fce0();
+int control_under_mouse();
 void FUN_00512ff0();
 
 void FUN_00517140()
@@ -14,7 +14,7 @@ void FUN_00517140()
     int pp;
     int mm;
 
-    mm = FUN_0044fce0();
+    mm = control_under_mouse();
     if (mm != 9999) {
         pp = DAT_00692f78[mm].metadata_0024;
         FUN_00512ff0(pp + 0x190);

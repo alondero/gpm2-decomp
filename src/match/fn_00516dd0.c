@@ -3,7 +3,7 @@
 
 #include "staff.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -12,7 +12,7 @@ extern char DAT_0071be88[];
 extern int DAT_0071be90;
 extern char DAT_0071d330[];
 extern int draw_panel_text();
-extern int FUN_00441710();
+extern int find_mechanic();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 extern int sprintf();
@@ -32,7 +32,7 @@ void FUN_00516dd0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = (char)mechanics[FUN_00441710(DAT_0069c994)].ability >> 1;
+    _f.local_4 = (char)mechanics[find_mechanic(page_choice_1)].ability >> 1;
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1cb9, (int)text_buffer, 0xff);
     _f.local_70 = (int)text_buffer;

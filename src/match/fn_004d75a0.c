@@ -5,11 +5,11 @@
 #include <windows.h>
 #include "control.h"
 
-extern char DAT_005c80e0;
+extern char mail_count;
 extern short DAT_00645d02;
-extern unsigned int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern unsigned int page_choice_1;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char DAT_006b3d28;
 extern char text_buffer;
 extern short player_team;
@@ -19,9 +19,9 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int icon_bar_action(void);
 int FUN_004d71a0(void);
 int FUN_004d7290(void);
 int FUN_004d7960(void);
@@ -41,7 +41,7 @@ void FUN_004d75a0(void)
     switch(active_control) {
     case 0:
         if (DAT_00645d02 != 10) {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         break;
     case 1:
@@ -49,9 +49,9 @@ void FUN_004d75a0(void)
         f.mm = (int)&title_buffer;
         LoadStringA(app_instance, 0x23a3, &text_buffer, 0xff);
         f.jj = (int)&text_buffer;
-        if (FUN_0044d760(main_window, f.jj, f.mm, 0x34) == 6) {
+        if (show_message(main_window, f.jj, f.mm, 0x34) == 6) {
             DAT_006b3d28 = 1;
-            *(unsigned short *)(&DAT_005c80e0 + player_team * 2) = 0;
+            *(unsigned short *)(&mail_count + player_team * 2) = 0;
             FUN_004d7290();
         }
         break;
@@ -66,20 +66,20 @@ void FUN_004d75a0(void)
             f.local_10 = page_controls[active_control].value;
         }
         if (f.local_10 >= 100) {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         else {
-            DAT_0069c994 = active_control - 2;
-            DAT_0069c998 = FUN_004de500((int)player_team, DAT_0069c994);
-            if (DAT_0069c998 == 0) {
+            page_choice_1 = active_control - 2;
+            page_choice_2 = FUN_004de500((int)player_team, page_choice_1);
+            if (page_choice_2 == 0) {
                 LoadStringA(app_instance, 0x9f9, &title_buffer, 0xff);
                 f.ww = (int)&title_buffer;
                 LoadStringA(app_instance, 0x9f8, &text_buffer, 0xff);
                 f.gg = (int)&text_buffer;
-                FUN_0044d760(main_window, f.gg, f.ww, 0x30);
+                show_message(main_window, f.gg, f.ww, 0x30);
             }
             else {
-                DAT_0069c99c = FUN_004de580((int)player_team, DAT_0069c994, 0xffffffff, 1);
+                page_choice_3 = FUN_004de580((int)player_team, page_choice_1, 0xffffffff, 1);
                 FUN_004d7960();
             }
         }

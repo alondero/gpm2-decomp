@@ -15,7 +15,7 @@ extern unsigned char text_colour;
 extern unsigned int DAT_006e8b04;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
-extern unsigned int DAT_00713cf0;
+extern unsigned int scratch_buffer;
 extern unsigned char DAT_00715cf0;
 extern unsigned short current_year;
 extern unsigned char *PTR_s_xxxxx_00715fc0;
@@ -24,8 +24,8 @@ int FUN_00403830(long param_1, unsigned int param_2, unsigned int param_3, unsig
 int draw_text();
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
-int FUN_00414540(unsigned int param_1);
+int draw_page_background(char param_1);
+int load_helmet(unsigned int param_1);
 int FUN_00414700(unsigned int param_1, int param_2, int param_3);
 int FUN_00429f90(void);
 unsigned int FUN_0042ace0(int param_1, unsigned int param_2, unsigned int param_3, int param_4);
@@ -94,7 +94,7 @@ void FUN_004134c0(void)
     if (f.third <= 0) {
         f.flag = 1;
     }
-    FUN_0040bd30(6);
+    draw_page_background(6);
     FUN_00429f90();
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x131, &text_buffer, 0xff);
@@ -233,8 +233,8 @@ void FUN_004134c0(void)
             f.x = f.x - 8;
             draw_text(driver_name(f.rank), f.x, 0x2d, 5);
             draw_number(drivers[f.rank].age, f.x + 0x1e, 0x3a, 3);
-            if ((char)drivers[f.rank].field_6b != 0) {
-                if (drivers[f.rank].field_6a != 0) {
+            if ((char)drivers[f.rank].absence_races != 0) {
+                if (drivers[f.rank].absence_cause != 0) {
                     LoadStringA(app_instance, 0x235e, &text_buffer, 0xff);
                     f.slot31 = &text_buffer;
                     draw_text(f.slot31, f.x + 0x32, 0x3a, 3);
@@ -273,8 +273,8 @@ void FUN_004134c0(void)
                 f.slot34 = &text_buffer;
                 draw_text(f.slot34, f.x + 0x78, 0x16d, 0);
             }
-            FUN_00414540(f.rank);
-            draw_picture(0, f.x + 0x82, 0x2d, 0x40, 0x40, DAT_00713cf0);
+            load_helmet(f.rank);
+            draw_picture(0, f.x + 0x82, 0x2d, 0x40, 0x40, scratch_buffer);
             draw_picture(drivers[f.rank].country, f.x + 0x82, 0x73, 0x40, 0x20, graphics_buffer);
         }
     }

@@ -60,9 +60,9 @@ void FUN_0044d410(unsigned char param_1)
         strcpy(&DAT_00589f00 + f.machine * 0x22 + 4,
             &team_names + (unsigned int)teams[f.machine].name * 0x14);
     }
-    DAT_006aa753 = 2;
-    DAT_006a98db = 2;
-    DAT_006a8a63 = 2;
+    teams[13].control = 2;
+    teams[12].control = 2;
+    teams[11].control = 2;
     FUN_0043c3a0();
     FUN_00509b10(s_sending_DP_MSG_NET_MACHINE_00717540);
     f.ac = 8;

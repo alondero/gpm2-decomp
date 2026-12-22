@@ -12,7 +12,7 @@ extern int main_window;
 extern int app_instance;
 extern char s_1_02b_00715414[];
 extern char s__s__s__s_0071541c[];
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int sprintf();
 
 void FUN_0040a770(void)
@@ -30,5 +30,5 @@ void FUN_0040a770(void)
     sprintf(local_194, s__s__s__s_0071541c, ff, s_1_02b_00715414, iVar1);
     LoadStringA(app_instance, 0x1299, &title_buffer, 0xff);
     ss = (int)&title_buffer;
-    FUN_0044d760(main_window, local_194, ss, 0x30);
+    show_message(main_window, local_194, ss, 0x30);
 }

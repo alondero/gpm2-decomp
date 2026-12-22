@@ -11,7 +11,7 @@ extern int unused_0;
 extern int unused_1;
 extern unsigned char DAT_005b0ab0;
 extern unsigned char DAT_005b0bd0;
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 unsigned int FUN_00511610(unsigned int *param_1, unsigned int *param_2);
 int qsort();
 
@@ -25,17 +25,17 @@ void FUN_004eca40(void)
     } s;
 
     s.local_8 = 0;
-    DAT_0069c994 = 0;
+    page_choice_1 = 0;
     for (s.local_c = 0; s.local_c < 0xd; s.local_c = s.local_c + 1) {
         if (teams[s.local_c].control != 2) {
-            s.table[DAT_0069c994 * 6 + 4] = (unsigned char)s.local_c;
-            *(unsigned int *)(s.table + DAT_0069c994 * 6) =
+            s.table[page_choice_1 * 6 + 4] = (unsigned char)s.local_c;
+            *(unsigned int *)(s.table + page_choice_1 * 6) =
                 0xffffff - (unsigned int)teams[s.local_c].points;
-            DAT_0069c994 = DAT_0069c994 + 1;
+            page_choice_1 = page_choice_1 + 1;
         }
     }
-    qsort(s.table, DAT_0069c994, 6, FUN_00511610);
-    for (s.local_c = 0; s.local_c < ((int)DAT_0069c994 + 0); s.local_c = s.local_c + 1) {
+    qsort(s.table, page_choice_1, 6, FUN_00511610);
+    for (s.local_c = 0; s.local_c < ((int)page_choice_1 + 0); s.local_c = s.local_c + 1) {
         *(unsigned char **)(&DAT_005b0bd0 + s.local_c * 4) =
             &teams[(unsigned int)s.table[s.local_c * 6 + 4]];
         (&DAT_005b0ab0)[s.local_c] = s.table[s.local_c * 6 + 4];

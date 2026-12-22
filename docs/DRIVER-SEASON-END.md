@@ -101,7 +101,7 @@ The driver-profile screen now provides direct user-interface ordering evidence, 
 | `+0x28` | career fastest-lap count word; incremented for the driver credited with fastest lap |
 | `+0x2a` | count word incremented for points-scoring finishes; exact display label remains unverified |
 
-| `+0x30` | assignment/contract state byte read by `FUN_00427330` |
+| `+0x30` | 1 when the driver brings "Income" to the team instead of taking a salary; read by `FUN_00427330` |
 | `+0x31` | previous-season value copied from `+0x32` at season end |
 | `+0x32` | current-season count of processed race-result entries |
 | `+0x33` | current-season pole-position byte; incremented for the fastest qualifier and cleared at season end |
@@ -109,8 +109,8 @@ The driver-profile screen now provides direct user-interface ordering evidence, 
 | `+0x38` | byte copied to `+0x60`, then cleared at season end |
 | `+0x3a` | current-season points word; copied to `+0x62`, then cleared |
 | `+0x3c`..`+0x4c` | 17-byte race-history/result array, reset to `0xff` in season reset and generation paths |
-| `+0x4d` | byte paired with the race-history array in result processing |
-| `+0x5e`, `+0x5f` | race-result state bytes |
+| `+0x4d` | championship points by race, 17 bytes |
+| `+0x5e`, `+0x5f` | points and position from the latest race; position `0xff` is none |
 | `+0x60` | previous-season copy of `+0x38` |
 | `+0x62` | previous-season copy of points `+0x3a` |
 | `+0x64`, `+0x65` | season state bytes cleared by scratch generation |

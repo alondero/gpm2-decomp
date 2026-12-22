@@ -29,7 +29,7 @@ extern char s___2d___2d___3d_0071c2f8[];
 extern char s_______0071c2f0[];
 int draw_text();
 unsigned char * driver_name(int param_1);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int sprintf();
 int strcpy();
 
@@ -58,7 +58,7 @@ void FUN_0051fe30(void)
     f.driver[0] = 0;
     memset(f.driver + 1, 0, 0x86);
     f.y = 0x5a;
-    FUN_0040bd30(0x54);
+    draw_page_background(0x54);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x2348, &text_buffer, 0xff);
     f.cache2348 = (int)&text_buffer;

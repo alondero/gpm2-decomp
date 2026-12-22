@@ -8,8 +8,8 @@
 #include "control.h"
 #include "team.h"
 
-extern unsigned char DAT_0069c874;
-extern unsigned int DAT_0069c994;
+extern unsigned char currency_glyph;
+extern unsigned int page_choice_1;
 extern unsigned char text_buffer;
 extern short player_team;
 extern signed char text_colour;
@@ -23,7 +23,7 @@ extern unsigned char DAT_0071b2e0;
 extern unsigned char *PTR_DAT_0071ce00;
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00429f90(void);
 int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
 int sprintf();
@@ -49,7 +49,7 @@ void FUN_004f2290(void)
     } f;
 
     f.value = 0;
-    FUN_0040bd30(0x1a);
+    draw_page_background(0x1a);
     FUN_00429f90();
     LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
@@ -63,7 +63,7 @@ void FUN_004f2290(void)
     draw_panel_text(f.slot2, 0xc6, f.row, 0, 0xdc);
     LoadStringA(app_instance, 0x892, &text_buffer, 0xff);
     f.slot3 = &text_buffer;
-    sprintf(f.text, f.slot3, (unsigned int)DAT_0069c874);
+    sprintf(f.text, f.slot3, (unsigned int)currency_glyph);
     draw_panel_text(f.text, 0x11e, f.row, 0, 0xdc);
     LoadStringA(app_instance, 0x2240, &text_buffer, 0xff);
     f.slot4 = &text_buffer;
@@ -74,7 +74,7 @@ void FUN_004f2290(void)
     f.row = f.row + 0x18;
     for (f.loop = 0; f.loop < 5; f.loop = f.loop + 1) {
         f.value = page_controls[f.loop + 2].value;
-        if (teams[DAT_0069c994].security_adviser == f.value) {
+        if (teams[page_choice_1].security_adviser == f.value) {
             text_colour = 'd';
         }
         else {
@@ -100,7 +100,7 @@ void FUN_004f2290(void)
         draw_panel_text(f.text, 0x16a, f.row, 0, (int)text_colour);
         f.row = f.row + 0x26;
     }
-    if (teams[DAT_0069c994].security_adviser == 5) {
+    if (teams[page_choice_1].security_adviser == 5) {
         text_colour = 'd';
     }
     else {

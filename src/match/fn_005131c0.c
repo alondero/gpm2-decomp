@@ -7,7 +7,7 @@ extern short DAT_0066d40a;
 extern int DAT_0067d828;
 extern short DAT_0067d9d6;
 extern unsigned char DAT_0067db2a;
-int FUN_004112e0();
+int palette_is_black();
 void FUN_004a20c0(void (*param_1)(), int param_2);
 void FUN_00513600(int param_1, int param_2, int param_3);
 void FUN_00513690();
@@ -25,7 +25,7 @@ void FUN_005131c0(int player, int a, int b)
         FUN_00516460();
     } else {
         FUN_00513600(player, a, b);
-        if (FUN_004112e0() != 0) {
+        if (palette_is_black() != 0) {
             FUN_004a20c0(FUN_00513690, 0);
         } else {
             FUN_00513690();

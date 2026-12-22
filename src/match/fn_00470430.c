@@ -12,8 +12,8 @@ extern unsigned char text_colour;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00404210(unsigned char param_1);
 int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 int strlen();
 
@@ -40,7 +40,7 @@ void FUN_00470430(char *param_1, unsigned int param_2)
     }
     else {
         if ((param_2 & 0x20) == 0) {
-            FUN_00409ad0(DAT_006803a0 + 1, DAT_006803a4, DAT_006803a8 - DAT_006803a0,
+            shade_area(DAT_006803a0 + 1, DAT_006803a4, DAT_006803a8 - DAT_006803a0,
                 DAT_006803ac - DAT_006803a4, 0x700);
         }
     }
@@ -63,7 +63,7 @@ void FUN_00470430(char *param_1, unsigned int param_2)
     }
     else {
         if ((param_2 & 0x20) == 0) {
-            FUN_00409ad0(DAT_006803b0, DAT_006803b4, DAT_006803a8 - DAT_006803b0, 1, 0x700);
+            shade_area(DAT_006803b0, DAT_006803b4, DAT_006803a8 - DAT_006803b0, 1, 0x700);
         }
     }
     if ((param_2 & 4) != 0) {
@@ -84,6 +84,6 @@ void FUN_00470430(char *param_1, unsigned int param_2)
     text_colour = 0xb;
     draw_text(param_1, DAT_006803b0, DAT_006803b4, 0);
     if ((param_2 & 2) != 0) {
-        FUN_0044d670(DAT_006803a0, DAT_006803a4, DAT_006803a8, DAT_006803ac);
+        refresh_area(DAT_006803a0, DAT_006803a4, DAT_006803a8, DAT_006803ac);
     }
 }

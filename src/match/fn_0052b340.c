@@ -1,12 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052b340.
 
+#include "control.h"
+
 extern int network_player;
 extern int network_mode;
 extern int DAT_00589fa4;
 extern short focus_car;
 extern short DAT_0067d9d6;
-extern int DAT_00692fdc;
 extern short player_team;
 extern int active_control;
 void send_packet();
@@ -22,7 +23,7 @@ void FUN_0052b340(void)
         if (network_mode != 0 && network_player + 0 == DAT_00589fa4) {
             send_packet(0x64, 0, 0xfe, 0, &player_team, 1);
         }
-        focus_car = DAT_00692fdc;
+        focus_car = page_controls[1].value;
         if (DAT_0067d9d6 != 0) {
             FUN_0052bcb0();
         } else {

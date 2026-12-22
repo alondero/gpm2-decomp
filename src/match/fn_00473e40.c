@@ -11,9 +11,9 @@ extern unsigned char title_buffer;
 extern int main_window;
 extern int app_instance;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int icon_bar_action(void);
 int FUN_004707d0();
 int FUN_00474040(int param_1);
 int FUN_00475610(void);
@@ -33,7 +33,7 @@ void FUN_00473e40(void)
 
     switch(active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         break;
     case 1:
         FUN_004707d0();
@@ -47,7 +47,7 @@ void FUN_00473e40(void)
             _f.caption = &title_buffer;
             LoadStringA(app_instance, 0x3acc, &text_buffer, 0xff);
             _f.text = &text_buffer;
-            FUN_0044d760(main_window, _f.text, _f.caption, 0);
+            show_message(main_window, _f.text, _f.caption, 0);
         }
         break;
     case 3:
@@ -57,14 +57,14 @@ void FUN_00473e40(void)
                 _f.caption2 = &title_buffer;
                 LoadStringA(app_instance, 0x2397, &text_buffer, 0xff);
                 _f.text2 = &text_buffer;
-                FUN_0044d760(main_window, _f.text2, _f.caption2, 0);
+                show_message(main_window, _f.text2, _f.caption2, 0);
             }
             else {
                 LoadStringA(app_instance, 0x2264, &title_buffer, 0xff);
                 _f.caption3 = &title_buffer;
                 LoadStringA(app_instance, 0x2396, &text_buffer, 0xff);
                 _f.text3 = &text_buffer;
-                FUN_0044d760(main_window, _f.text3, _f.caption3, 0);
+                show_message(main_window, _f.text3, _f.caption3, 0);
             }
         }
         else {
@@ -72,7 +72,7 @@ void FUN_00473e40(void)
         }
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

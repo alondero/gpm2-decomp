@@ -6,16 +6,16 @@
 #include "control.h"
 
 extern short DAT_00645d02;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
 extern int control_count;
 int draw_text();
 int text_width(int param_1, unsigned int param_2);
-int FUN_0040bd30(char param_1);
-int FUN_0044eb90(int param_1, unsigned int param_2);
+int draw_page_background(char param_1);
+int draw_control(int param_1, unsigned int param_2);
 int FUN_00454370(int param_1);
 int FUN_004555a0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int FUN_00455db0(int param_1);
@@ -42,7 +42,7 @@ void FUN_0046ac90(void)
         int temp;
     } f;
 
-    FUN_0040bd30(0x5c);
+    draw_page_background(0x5c);
     FUN_004654a0();
     FUN_00455db0(0);
     FUN_00457ed0(4, 0);
@@ -75,14 +75,14 @@ void FUN_0046ac90(void)
     f.cache8 = (int)&text_buffer;
     draw_text(f.cache8, 0xb7, 0x137, 0);
     FUN_00454370(0);
-    FUN_0045a1d0(DAT_0069c994, DAT_0069c998, 0x15b, 0x19b, 0);
+    FUN_0045a1d0(page_choice_1, page_choice_2, 0x15b, 0x19b, 0);
     FUN_004555a0(0x56, 0x3a, 0);
     if (DAT_00645d02 == 6) {
         for (f.loop = 5; f.loop < (control_count + 0); f.loop = f.loop + 1) {
             if (page_controls[f.loop].type == 3) {
                 f.temp = page_controls[f.loop].flags;
                 page_controls[f.loop].flags = 0;
-                FUN_0044eb90(f.loop, 4);
+                draw_control(f.loop, 4);
                 page_controls[f.loop].flags = f.temp;
             }
         }

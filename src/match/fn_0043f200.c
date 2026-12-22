@@ -7,7 +7,7 @@
 #undef sprintf
 #include "driver.h"
 
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern int panel_y;
 extern unsigned char text_buffer;
 extern int panel_x;
@@ -20,10 +20,10 @@ extern unsigned char DAT_0071710c;
 extern unsigned char DAT_00717110;
 extern unsigned char DAT_00717114;
 extern unsigned char DAT_00717118;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00406770(unsigned char param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int show_panel(unsigned char param_1);
 unsigned char * driver_name(int param_1);
-int FUN_00412760(void);
+int restore_screen(void);
 int FUN_0043f4c0(void);
 int FUN_0043f590(void);
 int FUN_00449fb0(unsigned char param_1);
@@ -37,11 +37,11 @@ void FUN_0043f200(void)
     char *jj;
 
     mm = 0;
-    FUN_00412760();
+    restore_screen();
     LoadStringA(app_instance, 0x3b32, &text_buffer, 0xff);
     jj = &text_buffer;
-    sprintf(pp, jj, driver_name(DAT_0069c998));
-    FUN_00405b30(pp, 0x158, 0x12e, 8, FUN_0043f4c0, FUN_0043f590);
+    sprintf(pp, jj, driver_name(page_choice_2));
+    open_panel(pp, 0x158, 0x12e, 8, FUN_0043f4c0, FUN_0043f590);
     panel_flags = panel_flags | 0x20;
     panel_x = 0xf;
     panel_y = 0x22;
@@ -49,28 +49,28 @@ void FUN_0043f200(void)
     for (; mm < 7; mm = mm + 1) {
         switch(mm) {
         case 0:
-            sprintf(pp, &DAT_00717100, (unsigned int)drivers[(&DAT_0069c998)[0]].races);
+            sprintf(pp, &DAT_00717100, (unsigned int)drivers[(&page_choice_2)[0]].races);
             break;
         case 1:
-            sprintf(pp, &DAT_00717104, (unsigned int)drivers[DAT_0069c998].wins);
+            sprintf(pp, &DAT_00717104, (unsigned int)drivers[page_choice_2].wins);
             break;
         case 2:
-            sprintf(pp, &DAT_00717108, (unsigned int)drivers[DAT_0069c998].points);
+            sprintf(pp, &DAT_00717108, (unsigned int)drivers[page_choice_2].points);
             break;
         case 3:
-            sprintf(pp, &DAT_0071710c, (unsigned int)drivers[DAT_0069c998].poles);
+            sprintf(pp, &DAT_0071710c, (unsigned int)drivers[page_choice_2].poles);
             break;
         case 4:
-            sprintf(pp, &DAT_00717110, (unsigned int)drivers[DAT_0069c998].fastest_laps);
+            sprintf(pp, &DAT_00717110, (unsigned int)drivers[page_choice_2].fastest_laps);
             break;
         case 5:
-            sprintf(pp, &DAT_00717114, (unsigned int)drivers[DAT_0069c998].points_finishes);
+            sprintf(pp, &DAT_00717114, (unsigned int)drivers[page_choice_2].points_finishes);
             break;
         case 6:
-            sprintf(pp, &DAT_00717118, (unsigned int)drivers[DAT_0069c998].championships);
+            sprintf(pp, &DAT_00717118, (unsigned int)drivers[page_choice_2].championships);
             break;
         }
         FUN_0046f4f0(0xa5, mm * 0x19 + 0x3c, 0xf0, mm * 0x19 + 0x50, 0, 4, pp, 0);
     }
-    FUN_00406770(0);
+    show_panel(0);
 }

@@ -3,14 +3,14 @@
 
 #include "car.h"
 
-extern short DAT_0066d3b4;
+extern short track_points;
 extern short DAT_006811a2[];
 extern short DAT_006811a4[];
 void FUN_0049d630();
 
 void FUN_0050c940(int param_1, int param_2)
 {
-    *(short *)(((int)&cars[param_1]) + 4) = DAT_0066d3b4 - param_2;
+    *(short *)(((int)&cars[param_1]) + 4) = track_points - param_2;
     *(short *)(((int)&cars[param_1]) + 0x28) = 0;
     *(short *)(((int)&cars[param_1]) + 0x7a) = 0;
     *(short *)(((int)&cars[param_1]) + 6) = 8;

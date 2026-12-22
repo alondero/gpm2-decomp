@@ -7,8 +7,8 @@ extern char DAT_005b7980[];
 extern char DAT_005b7ae0[];
 extern char DAT_005bb150[];
 extern char DAT_005beb90[];
-extern char DAT_005c80e0[];
-extern char DAT_00647460[];
+extern char mail_count[];
+extern char car_incident[];
 extern char DAT_006514e0[];
 extern char DAT_00661110[];
 extern char DAT_00662c80[];
@@ -98,7 +98,7 @@ int FUN_004b00d0(int param_1)
     if (_lwrite(param_1, (int)season_number, 1) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_005c80e0, 0x1a) == -1) {
+    if (_lwrite(param_1, (int)mail_count, 0x1a) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_005beb90, 0x954c) == -1) {
@@ -140,7 +140,7 @@ int FUN_004b00d0(int param_1)
     if (_lwrite(param_1, (int)DAT_0067d9d0, 0x126) == -1) {
         return 0;
     }
-    if (_lwrite(param_1, (int)DAT_00647460, 0x27) == -1) {
+    if (_lwrite(param_1, (int)car_incident, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(param_1, (int)DAT_0069cbb0, 0x30e) == -1) {

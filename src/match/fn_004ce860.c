@@ -4,8 +4,8 @@
 #include "team.h"
 
 extern int network_players;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char team_names[];
 extern short race_index;
 extern unsigned char season_number;
@@ -24,10 +24,10 @@ extern char DAT_007199a4[];
 extern char DAT_007199ac[];
 extern int draw_number();
 extern int draw_text();
-extern int FUN_0040bd30();
+extern int draw_page_background();
 extern int FUN_00411bf0();
-extern int FUN_00411de0();
-extern int FUN_00427b70();
+extern int load_page_picture();
+extern int fill_area();
 extern int FUN_00475400();
 extern int FUN_004e7f30();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -68,11 +68,11 @@ void FUN_004ce860(void)
     _f.local_174 = 0;
     _f.local_170 = 0;
     _f.local_16c = 0;
-    FUN_0040bd30(0x36);
+    draw_page_background(0x36);
     text_colour = 0xa;
-    switch (DAT_0069c99c) {
+    switch (page_choice_3) {
     case 0x39:
-        _f.local_160 = teams[DAT_0069c998].livery + 0x41;
+        _f.local_160 = teams[page_choice_2].livery + 0x41;
         sprintf((int)_f.local_150, "news\\13%c%c.pcx", _f.local_160, _f.local_160);
         _f.local_160 = 0;
         for (_f.local_164 = 0; ((&network_players)[0] + 0) > _f.local_164; _f.local_164++) {
@@ -83,39 +83,39 @@ void FUN_004ce860(void)
         }
         LoadStringA(app_instance, _f.local_160 + 0x3ba8, (int)text_buffer, 0xff);
         _f.local_17c = (int)text_buffer;
-        sprintf((int)_f.local_130, _f.local_17c, (int)(team_names + teams[DAT_0069c998].name * 0x14), (int)(team_names + teams[_f.local_178].name * 0x14), (int)(team_names + teams[_f.local_174].name * 0x14), (int)(team_names + teams[_f.local_170].name * 0x14), (int)(team_names + teams[_f.local_16c].name * 0x14));
+        sprintf((int)_f.local_130, _f.local_17c, (int)(team_names + teams[page_choice_2].name * 0x14), (int)(team_names + teams[_f.local_178].name * 0x14), (int)(team_names + teams[_f.local_174].name * 0x14), (int)(team_names + teams[_f.local_170].name * 0x14), (int)(team_names + teams[_f.local_16c].name * 0x14));
         break;
     case 0x16:
-        _f.local_160 = teams[DAT_0069c998].livery + 0x41;
+        _f.local_160 = teams[page_choice_2].livery + 0x41;
         sprintf((int)_f.local_150, (int)DAT_00719958, _f.local_160, _f.local_160);
         LoadStringA(app_instance, 0x22cb, (int)text_buffer, 0xff);
         _f.local_180 = (int)text_buffer;
-        sprintf((int)_f.local_130, (int)DAT_00719968, (int)(team_names + teams[DAT_0069c998].name * 0x14), _f.local_180);
+        sprintf((int)_f.local_130, (int)DAT_00719968, (int)(team_names + teams[page_choice_2].name * 0x14), _f.local_180);
         break;
     case 0x18:
         LoadStringA(app_instance, 0x22cc, (int)text_buffer, 0xff);
         _f.local_184 = (int)text_buffer;
-        sprintf((int)_f.local_130, (int)DAT_00719970, (int)(team_names + teams[DAT_0069c998].name * 0x14), _f.local_184);
-        _f.local_160 = teams[DAT_0069c998].livery + 0x41;
+        sprintf((int)_f.local_130, (int)DAT_00719970, (int)(team_names + teams[page_choice_2].name * 0x14), _f.local_184);
+        _f.local_160 = teams[page_choice_2].livery + 0x41;
         sprintf((int)_f.local_150, (int)DAT_00719978, _f.local_160, _f.local_160);
         break;
     case 0x19:
-        sprintf((int)_f.local_150, "news\\leaves%c.pcx", teams[DAT_0069c998].livery + 0x41);
+        sprintf((int)_f.local_150, "news\\leaves%c.pcx", teams[page_choice_2].livery + 0x41);
         LoadStringA(app_instance, 0x22cd, (int)text_buffer, 0xff);
         _f.local_188 = (int)text_buffer;
-        sprintf((int)_f.local_130, (int)DAT_0071999c, (int)(team_names + teams[DAT_0069c998].name * 0x14), _f.local_188);
+        sprintf((int)_f.local_130, (int)DAT_0071999c, (int)(team_names + teams[page_choice_2].name * 0x14), _f.local_188);
         break;
     default:
         LoadStringA(app_instance, 0x22ce, (int)text_buffer, 0xff);
         _f.local_18c = (int)text_buffer;
-        sprintf((int)_f.local_130, (int)DAT_007199a4, (int)(team_names + teams[DAT_0069c998].name * 0x14), _f.local_18c);
-        sprintf((int)_f.local_150, (int)DAT_007199ac, teams[DAT_0069c998].livery + 0x41);
+        sprintf((int)_f.local_130, (int)DAT_007199a4, (int)(team_names + teams[page_choice_2].name * 0x14), _f.local_18c);
+        sprintf((int)_f.local_150, (int)DAT_007199ac, teams[page_choice_2].livery + 0x41);
         break;
     }
     FUN_00411bf0((int)_f.local_130);
     FUN_004e7f30((int)_f.local_130, 0x141, 0x118, 0xa, 0xa, 0x24e);
-    FUN_00411de0((int)_f.local_150, 0x1a, 0x40, 0x24e, 0xc8, 0x27);
-    FUN_00427b70(0x19, 0x162, 0x1a4, 0x40, 0xb);
+    load_page_picture((int)_f.local_150, 0x1a, 0x40, 0x24e, 0xc8, 0x27);
+    fill_area(0x19, 0x162, 0x1a4, 0x40, 0xb);
     _f.local_158 = 0x1e;
     _f.local_154 = 0xc8;
     text_colour = 0xa;
@@ -136,19 +136,19 @@ void FUN_004ce860(void)
             draw_number(season_number, _f.local_154, _f.local_15c, 0);
             break;
         case 1:
-            draw_number(teams[DAT_0069c998].championships, _f.local_154, _f.local_15c, 0);
+            draw_number(teams[page_choice_2].championships, _f.local_154, _f.local_15c, 0);
             break;
         case 2:
-            draw_number(teams[DAT_0069c998].races, _f.local_154, _f.local_15c, 0);
+            draw_number(teams[page_choice_2].races, _f.local_154, _f.local_15c, 0);
             break;
         case 3:
-            draw_number(teams[DAT_0069c998].wins, _f.local_154, _f.local_15c, 0);
+            draw_number(teams[page_choice_2].wins, _f.local_154, _f.local_15c, 0);
             break;
         case 4:
-            draw_number(teams[DAT_0069c998].poles, _f.local_154, _f.local_15c, 0);
+            draw_number(teams[page_choice_2].poles, _f.local_154, _f.local_15c, 0);
             break;
         case 5:
-            draw_number(teams[DAT_0069c998].total_points, _f.local_154, _f.local_15c, 0);
+            draw_number(teams[page_choice_2].total_points, _f.local_154, _f.local_15c, 0);
             break;
         }
     }

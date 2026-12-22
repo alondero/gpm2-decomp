@@ -12,7 +12,7 @@
 
 extern int unused_0;
 extern short DAT_00645d02;
-extern char DAT_00647460;
+extern char car_incident;
 extern char DAT_00651250;
 extern char DAT_00651252;
 extern char DAT_00651254;
@@ -203,7 +203,7 @@ void FUN_0051a3e0(void)
             (unsigned int)teams[*(short *)(&DAT_00651252 + f.driver * 0xe)].name * 0x14
             , f.x + 0x87, f.y, 0);
         if (cars[f.driver].state == 0x82) {
-            FUN_00521d40((int)(char)(&DAT_00647460)[f.driver], f.text);
+            FUN_00521d40((int)(char)(&car_incident)[f.driver], f.text);
         }
         else {
             LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);

@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00414a10.
 
-extern char DAT_00407550[];
+extern char no_key_action[];
 extern char DAT_00414cd0[];
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char text_buffer[];
 extern int DAT_006e8b04;
 extern int app_instance;
-extern int FUN_00405b30();
-extern int FUN_00405f00();
-extern int FUN_00406770();
+extern int open_panel();
+extern int add_panel_control();
+extern int show_panel();
 extern int FUN_0042ae40();
 extern int find_driver();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -41,46 +41,46 @@ void FUN_00414a10(void)
     _f.local_4 = 0x1fd7;
     _f.local_10 = 0x25;
     _f.local_c = 0xdc;
-    if (DAT_0069c998 == 2) {
+    if (page_choice_2 == 2) {
         _f.local_c += 0x20;
     }
-    if (FUN_0042ae40(DAT_006e8b04, DAT_0069c998) != 0) {
+    if (FUN_0042ae40(DAT_006e8b04, page_choice_2) != 0) {
         _f.local_c += 0x20;
     }
     LoadStringA(app_instance, 0x79, (int)text_buffer, 0xff);
     _f.local_18 = (int)text_buffer;
-    FUN_00405b30(_f.local_18, _f.local_8, _f.local_c, 0, (int)DAT_00407550, (int)DAT_00414cd0);
+    open_panel(_f.local_18, _f.local_8, _f.local_c, 0, (int)no_key_action, (int)DAT_00414cd0);
     LoadStringA(app_instance, 0x12f0, (int)text_buffer, 0xff);
     _f.local_1c = (int)text_buffer;
-    FUN_00405f00(0, _f.local_1c, 0, 0, 2, 0x6f, 1, 0, 0x4100);
+    add_panel_control(0, _f.local_1c, 0, 0, 2, 0x6f, 1, 0, 0x4100);
     _f.local_24 = _f.local_4;
     _f.local_4++;
     LoadStringA(app_instance, _f.local_24, (int)text_buffer, 0xff);
     _f.local_20 = (int)text_buffer;
-    FUN_00405f00(0, _f.local_20, 0, _f.local_10, _f.local_14, 0x65, 1, 0, 0x200);
+    add_panel_control(0, _f.local_20, 0, _f.local_10, _f.local_14, 0x65, 1, 0, 0x200);
     _f.local_10 += 0x22;
     _f.local_2c = _f.local_4;
     _f.local_4++;
     LoadStringA(app_instance, _f.local_2c, (int)text_buffer, 0xff);
     _f.local_28 = (int)text_buffer;
-    FUN_00405f00(0, _f.local_28, 0, _f.local_10, _f.local_14, 0x6e, 1, 0, 0x200);
+    add_panel_control(0, _f.local_28, 0, _f.local_10, _f.local_14, 0x6e, 1, 0, 0x200);
     _f.local_10 += 0x22;
     _f.local_34 = _f.local_4;
     _f.local_4++;
     LoadStringA(app_instance, _f.local_34, (int)text_buffer, 0xff);
     _f.local_30 = (int)text_buffer;
-    FUN_00405f00(0, _f.local_30, 0, _f.local_10, _f.local_14, 0x73, 1, 0, 0x200);
-    if (FUN_0042ae40(DAT_006e8b04, DAT_0069c998) != 0) {
+    add_panel_control(0, _f.local_30, 0, _f.local_10, _f.local_14, 0x73, 1, 0, 0x200);
+    if (FUN_0042ae40(DAT_006e8b04, page_choice_2) != 0) {
         _f.local_10 += 0x22;
         LoadStringA(app_instance, 0x1fdc, (int)text_buffer, 0xff);
         _f.local_38 = (int)text_buffer;
-        FUN_00405f00(1, _f.local_38, 0, _f.local_10, _f.local_14, 0x6e, 1, 0, 0x200);
+        add_panel_control(1, _f.local_38, 0, _f.local_10, _f.local_14, 0x6e, 1, 0, 0x200);
     }
-    if (DAT_0069c998 == 2 && find_driver(DAT_006e8b04, DAT_0069c998) > 0) {
+    if (page_choice_2 == 2 && find_driver(DAT_006e8b04, page_choice_2) > 0) {
         _f.local_10 += 0x22;
         LoadStringA(app_instance, 0x1fdd, (int)text_buffer, 0xff);
         _f.local_3c = (int)text_buffer;
-        FUN_00405f00(2, _f.local_3c, 0, _f.local_10, _f.local_14, 0x73, 2, 0, 0x200);
+        add_panel_control(2, _f.local_3c, 0, _f.local_10, _f.local_14, 0x73, 2, 0, 0x200);
     }
-    FUN_00406770(0);
+    show_panel(0);
 }

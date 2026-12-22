@@ -3,26 +3,21 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 #include "team.h"
 
 extern unsigned char team_names;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
-extern unsigned int DAT_006e5764;
-extern unsigned int DAT_006e576c;
-extern unsigned int DAT_006e57a4;
-extern unsigned int DAT_006e57ac;
-extern unsigned int DAT_006e57e4;
-extern unsigned int DAT_006e57ec;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_line(int param_1, int param_2, int param_3, int param_4, unsigned int param_5);
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_00411340(int param_1);
+int draw_panel_title(int param_1);
 int FUN_004497d0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned char param_5, int param_6);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 
 void FUN_004494d0(void)
 {
@@ -43,10 +38,10 @@ void FUN_004494d0(void)
     frame.x1 = 0xb4;
     frame.x2 = 0x140;
     frame.x3 = 0x1cc;
-    FUN_00411340(0);
-    FUN_0044ad40(1, 1, 1);
-    FUN_0044ad40(2, 2, 1);
-    FUN_0044ad40(3, 3, 1);
+    draw_panel_title(0);
+    frame_controls(1, 1, 1);
+    frame_controls(2, 2, 1);
+    frame_controls(3, 3, 1);
     LoadStringA(app_instance, 0x2689, &text_buffer, 0xff);
     frame.ff = (int)&text_buffer;
     draw_panel_text(frame.ff, 0x14, 0x14, 0, 0xdc);
@@ -73,8 +68,8 @@ void FUN_004494d0(void)
     }
     for (frame.row = 0; frame.row < 0xd; frame.row = frame.row + 1) {
         frame.position = frame.row * 0x10 + 0x40 + panel_y;
-        draw_line(DAT_006e5764 - 1, frame.position + 0x10, DAT_006e576c - 1, frame.position + 0x10, 0xe);
-        draw_line(DAT_006e57a4 - 1, frame.position + 0x10, DAT_006e57ac - 1, frame.position + 0x10, 0xe);
-        draw_line(DAT_006e57e4 - 1, frame.position + 0x10, DAT_006e57ec - 1, frame.position + 0x10, 0xe);
+        draw_line(panel_controls[1].left - 1, frame.position + 0x10, panel_controls[1].right - 1, frame.position + 0x10, 0xe);
+        draw_line(panel_controls[2].left - 1, frame.position + 0x10, panel_controls[2].right - 1, frame.position + 0x10, 0xe);
+        draw_line(panel_controls[3].left - 1, frame.position + 0x10, panel_controls[3].right - 1, frame.position + 0x10, 0xe);
     }
 }

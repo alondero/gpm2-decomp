@@ -55,7 +55,7 @@ typedef int code();
 #define halt_baddata() 0
 
 extern short DAT_00645d02;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern short race_index;
 extern char DAT_0069f3e2;
 extern unsigned char season_number;
@@ -68,7 +68,7 @@ int draw_number(int a1, int a2, int a3, int a4);
 int FUN_00403950(char *param_1, int param_2, int param_3, int param_4);
 int draw_text(byte *param_1,int param_2,int param_3,int param_4);
 int draw_line();
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_004111c0(int param_1, int param_2);
 int FUN_0047c3e0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6, int param_7,int param_8,int param_9);
 int sprintf();
@@ -111,7 +111,7 @@ void FUN_004e2d40(void)
   f.unused_41 = 0x41;
   f.helper = 0;
   f.maxval = 0;
-  FUN_0040bd30(0x3e);
+  draw_page_background(0x3e);
   text_colour = 0xb;
   LoadStringA(app_instance,0x3b08,&text_buffer,0xff);
   f.slot0 = &text_buffer;
@@ -120,7 +120,7 @@ void FUN_004e2d40(void)
   if ((race_index == 0) && (DAT_00645d02 == 10)) {
     f.drivers = f.drivers + 1;
   }
-  if (DAT_0069c998 == 0) {
+  if (page_choice_2 == 0) {
     f.local_8 = 0x10;
     f.rowy = f.ybase;
     text_colour = 0xb;
@@ -178,7 +178,7 @@ void FUN_004e2d40(void)
   draw_line(f.xbase + 0x1e,f.ybase + 1,0x23f,f.ybase + 1,10);
   draw_line(f.xbase + 0x1e,f.ybase - f.widtharea,f.xbase + 0x1e,f.ybase + 1,10);
   for (f.loop = 0; f.loop < (f.drivers + 0); f.loop = f.loop + 1) {
-    if (DAT_0069c998 == 0) {
+    if (page_choice_2 == 0) {
       f.barheight = (0xf - *(short *)((unsigned char (*)[0x1c])(&DAT_0069f3e2 + player_team * 0xe78))[f.loop]) * 0x10;
     }
     else {
@@ -194,7 +194,7 @@ void FUN_004e2d40(void)
   f.slot5 = &text_buffer;
   draw_text(f.slot5,300,400,0);
   text_colour = 0xdc;
-  if (DAT_0069c998 == 0) {
+  if (page_choice_2 == 0) {
     LoadStringA(app_instance,0x1063,&text_buffer,0xff);
     f.slot6 = &text_buffer;
     draw_text(f.slot6,0x3c,0x46,0);

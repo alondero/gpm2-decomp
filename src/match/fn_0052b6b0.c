@@ -4,7 +4,7 @@
 #include "car.h"
 #include "team.h"
 
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern int panel_y;
 extern int panel_x;
 extern int panel_width;
@@ -27,7 +27,7 @@ void FUN_0052b6b0(void)
     for (f.ii = 0; f.ii < 0x1a; f.ii++) {
         f.driver = teams[f.ii >> 1].race_driver[f.ii & 1];
         if (f.driver >= 0) {
-            if ((DAT_0069c998 - 2 + 0) == f.count) {
+            if ((page_choice_2 - 2 + 0) == f.count) {
                 f.color = 100;
             } else {
                 f.color = 11;

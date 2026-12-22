@@ -4,16 +4,16 @@
 #include "staff.h"
 
 extern char DAT_00697430[];
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_2;
+extern int page_choice_3;
 extern int panel_control;
-extern int FUN_00406e20();
+extern int close_panel();
 extern int FUN_00440210();
 extern int FUN_00441290();
-extern int FUN_00441650();
-extern int FUN_004416b0();
-extern int FUN_00441710();
-extern int FUN_00441770();
+extern int find_designer();
+extern int find_engineer();
+extern int find_mechanic();
+extern int find_commercial_manager();
 
 void FUN_00441380(void)
 {
@@ -26,31 +26,31 @@ void FUN_00441380(void)
 
     switch (panel_control) {
     case 0:
-        switch (DAT_0069c998) {
+        switch (page_choice_2) {
         case 1:
-            _f.local_4 = FUN_00441650(*(int *)DAT_00697430);
-            designers[_f.local_4].team = designers[DAT_0069c99c].team;
-            designers[DAT_0069c99c].team = *(char *)DAT_00697430;
+            _f.local_4 = find_designer(*(int *)DAT_00697430);
+            designers[_f.local_4].team = designers[page_choice_3].team;
+            designers[page_choice_3].team = *(char *)DAT_00697430;
             break;
         case 2:
-            _f.local_4 = FUN_004416b0(*(int *)DAT_00697430);
-            engineers[_f.local_4].team = engineers[DAT_0069c99c].team;
-            engineers[DAT_0069c99c].team = *(char *)DAT_00697430;
+            _f.local_4 = find_engineer(*(int *)DAT_00697430);
+            engineers[_f.local_4].team = engineers[page_choice_3].team;
+            engineers[page_choice_3].team = *(char *)DAT_00697430;
             break;
         case 3:
-            _f.local_4 = FUN_00441710(*(int *)DAT_00697430);
-            mechanics[_f.local_4].team = mechanics[DAT_0069c99c].team;
-            mechanics[DAT_0069c99c].team = *(char *)DAT_00697430;
+            _f.local_4 = find_mechanic(*(int *)DAT_00697430);
+            mechanics[_f.local_4].team = mechanics[page_choice_3].team;
+            mechanics[page_choice_3].team = *(char *)DAT_00697430;
             break;
         case 4:
-            _f.local_4 = FUN_00441770(*(int *)DAT_00697430);
-            commercial_managers[_f.local_4].team = commercial_managers[DAT_0069c99c].team;
-            commercial_managers[DAT_0069c99c].team = *(char *)DAT_00697430;
+            _f.local_4 = find_commercial_manager(*(int *)DAT_00697430);
+            commercial_managers[_f.local_4].team = commercial_managers[page_choice_3].team;
+            commercial_managers[page_choice_3].team = *(char *)DAT_00697430;
             break;
         }
     case 1:
-        FUN_00406e20(4);
-        FUN_00440210(DAT_0069c998);
+        close_panel(4);
+        FUN_00440210(page_choice_2);
         return;
     default:
         _f.local_8 = *(int *)DAT_00697430;

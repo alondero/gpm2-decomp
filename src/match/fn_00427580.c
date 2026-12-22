@@ -8,9 +8,6 @@
 #include "driver.h"
 #include "team.h"
 
-#pragma pack(push, 1)
-typedef struct { unsigned char b[174]; } _copy_174;
-#pragma pack(pop)
 int FUN_00427ab0(void);
 unsigned int FUN_0042af30(unsigned int param_1);
 int FUN_0042b030(unsigned int param_1, int *param_2, int *param_3);
@@ -36,9 +33,9 @@ int FUN_00427580(int param_1, int param_2)
             param_1 = (rand() * 0x30) / 0x7fff + 0x1e;
         } while (drivers[param_1].team != 14);
     }
-    *(_copy_174 *)(_f.local_bc) = *(_copy_174 *)((unsigned int *)(&drivers[param_2]));
-    *(_copy_174 *)((unsigned int *)(&drivers[param_2])) = *(_copy_174 *)((unsigned int *)(&drivers[param_1]));
-    *(_copy_174 *)((unsigned int *)(&drivers[param_1])) = *(_copy_174 *)(_f.local_bc);
+    *(struct driver *)(_f.local_bc) = drivers[param_2];
+    drivers[param_2] = drivers[param_1];
+    drivers[param_1] = *(struct driver *)(_f.local_bc);
     FUN_0042b030(param_2, &_f.local_c4, &_f.local_c0);
     FUN_0042b030(param_1, &_f.local_c, &_f.local_8);
     if (FUN_0042af30(param_2) != 0) {

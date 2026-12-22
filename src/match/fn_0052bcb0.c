@@ -7,7 +7,7 @@ extern int network_mode;
 extern short DAT_0067d9d6;
 void FUN_00480420();
 void FUN_00523130();
-void FUN_00532960();
+void send_race_action();
 void FUN_0052bd30();
 
 void FUN_0052bcb0()
@@ -18,7 +18,7 @@ void FUN_0052bcb0()
         if (network_mode != 0) {
             FUN_00523130();
         }
-        FUN_00532960(0, 0, 0xc, 0, 0);
+        send_race_action(0, 0, 0xc, 0, 0);
         if (network_mode != 0 && network_player != 0) {
             DAT_0067d9d6 = 0;
             return;

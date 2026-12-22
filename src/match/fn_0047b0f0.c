@@ -7,7 +7,7 @@ extern char DAT_006b2e30;
 extern char DAT_006b2e34;
 extern char DAT_006b2e36;
 extern char DAT_006b2e42;
-unsigned int FUN_004de2e0(int param_1, unsigned int param_2, unsigned short param_3);
+unsigned int send_mail(int param_1, unsigned int param_2, unsigned short param_3);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int memcpy();
 
@@ -29,5 +29,5 @@ void FUN_0047b0f0(int param_1, int param_2, int param_3, int param_4, unsigned i
     local_1c[0] = (unsigned char)param_1;
     memcpy(local_1c + 2, &DAT_006b2e30 + param_1 * 0x1a, 0x1a);
     send_packet(0x4e, 0, 0xfe, 0, local_1c, 0x1c);
-    FUN_004de2e0(param_2, 0, 3, param_1, param_3, param_4, param_5);
+    send_mail(param_2, 0, 3, param_1, param_3, param_4, param_5);
 }

@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00402730.
 
-extern int DAT_00590106;
+#include "window.h"
+
 extern int DAT_0061b23c;
 extern int DAT_006dacd0;
 extern char text_buffer[];
@@ -12,7 +13,7 @@ extern int FUN_00402590();
 extern int FUN_00402a10();
 extern int FUN_00402ac0();
 extern int FUN_00408740();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_004b3a50();
 extern int FUN_004b3f60();
 extern int FUN_004ed4c0();
@@ -80,7 +81,7 @@ int __stdcall FUN_00402730(int param_1, int param_2, int param_3, int param_4)
         if (palette != 0) {
             FUN_00408740(_f.local_48, palette, 1);
         }
-        WinGBitBlt(DAT_006dacd0, 0, 0, 0x280, 0x1cc, DAT_00590106, 0, 0);
+        WinGBitBlt(DAT_006dacd0, 0, 0, 0x280, 0x1cc, windows[0].memory_dc, 0, 0);
         FUN_004ee0c0();
         EndPaint(param_1, (int)_f.local_40);
         return 0;
@@ -90,7 +91,7 @@ int __stdcall FUN_00402730(int param_1, int param_2, int param_3, int param_4)
         _f.local_4c = (int)title_buffer;
         LoadStringA(app_instance, 0x12ee, (int)text_buffer, 0xff);
         _f.local_50 = (int)text_buffer;
-        if (FUN_0044d760(param_1, _f.local_50, _f.local_4c, 0x31) == 1) {
+        if (show_message(param_1, _f.local_50, _f.local_4c, 0x31) == 1) {
             FUN_00402a10();
         }
         else {

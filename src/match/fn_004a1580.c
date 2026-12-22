@@ -13,12 +13,12 @@ extern char DAT_00638818;
 extern char DAT_0063881a;
 extern char DAT_0063881c;
 extern short focus_car;
-extern short DAT_0066d26a;
+extern short car_count;
 extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
+int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int sprintf();
 int strcpy();
 
@@ -33,10 +33,10 @@ void FUN_004a1580(void)
         char local_48[68];
     } s;
 
-    FUN_00427b70(0x1c, 0xb8, 0x82, 0xc, 0x28);
-    FUN_00427b70(0xa8, 0xb8, 0x78, 0xc, 0x28);
+    fill_area(0x1c, 0xb8, 0x82, 0xc, 0x28);
+    fill_area(0xa8, 0xb8, 0x78, 0xc, 0x28);
     text_colour = 10;
-    if (!(((focus_car + 0) < DAT_0066d26a) &&
+    if (!(((focus_car + 0) < car_count) &&
         (cars[focus_car].lap_minutes != 9999))) {
         LoadStringA(app_instance, 0x1c05, &text_buffer, 0xff);
         s.ff = (int)&text_buffer;

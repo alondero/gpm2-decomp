@@ -15,7 +15,7 @@ extern int strchr();
 extern int strcpy();
 extern int strlen();
 
-int FUN_0044d760(int param_1, int param_2, int param_3, int param_4)
+int show_message(int param_1, int param_2, int param_3, int param_4)
 {
     int local_4;
 

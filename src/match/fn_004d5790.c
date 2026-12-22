@@ -1,8 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d5790.
 
+#include "track.h"
+
 extern unsigned char DAT_005c9494;
-extern char DAT_006b65f0[];
 extern int FUN_00403510();
 extern int FUN_004d59a0();
 extern int FUN_004d5ca0();
@@ -38,7 +39,7 @@ int __stdcall FUN_004d5790(int param_1, int param_2, int param_3, int param_4)
             FUN_004d59a0(param_1, DAT_005c9494);
             for (_f.local_1c = 0; _f.local_1c < 0x14; _f.local_1c++) {
                 sprintf((int)_f.local_18, "gpdata%d.ste", _f.local_1c);
-                FUN_00403510((int)_f.local_18, (int)(DAT_006b65f0 + _f.local_1c * 0x94), 0x94);
+                FUN_00403510((int)_f.local_18, (int)(tracks[_f.local_1c].name), 0x94);
             }
         case 2:
             EndDialog(param_1, 0);

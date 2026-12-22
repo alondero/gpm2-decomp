@@ -21,7 +21,7 @@ extern unsigned char *PTR_s_Standard_0071dd50;
 extern unsigned char *PTR_s_Tank_100__0071e110;
 extern unsigned char *PTR_s_Very_High_0071df40;
 
-unsigned char * FUN_0045b630(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5)
+unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5)
 {
     unsigned char *local_8;
 

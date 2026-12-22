@@ -23,13 +23,15 @@ struct squad {
 #pragma pack(pop)
 extern struct squad squads[10];
 extern struct squad *line_up;
+extern struct squad reserve;
 """
+LEDGER = "squads\t0x00600000\tx\nline_up\t0x00700000\tx\nreserve\t0x00800000\tx\n"
 
 
 @pytest.fixture
 def headers(tmp_path, monkeypatch):
     (tmp_path / "squad.h").write_text(HEADER, encoding="utf-8")
-    (tmp_path / "names.tsv").write_text("squads\t0x00600000\tx\nline_up\t0x00700000\tx\n", encoding="utf-8")
+    (tmp_path / "names.tsv").write_text(LEDGER, encoding="utf-8")
     monkeypatch.setattr(match, "SRC", tmp_path)
     return match_records.Headers()
 
@@ -62,6 +64,11 @@ def test_layout_is_read_from_the_header(headers):
     ("strcpy((int)(DAT_00600000 + i * 0x24 + 0xf), x)", "strcpy((int)(squads[i].deals[0].text), x)", "extern char DAT_00600000[];\n"),
     ("x = *(int *)(i * 0x24 + DAT_00700000 + 2)", "x = line_up[i].cash", "extern int DAT_00700000;\n"),
     ("x = DAT_00600000[*(short *)(i + 4) * 36]", "x = squads[*(short *)(i + 4)].control", "extern unsigned char DAT_00600000[];\n"),
+    ("x = DAT_00600026 + 1", "x = squads[1].cash + 1", "extern int DAT_00600026;\n"),
+    ("_DAT_00600002 = 5", "squads[0].cash = 5", "extern int _DAT_00600002;\n"),
+    ("x = i & DAT_00800000", "x = i & reserve.control", "extern unsigned char DAT_00800000;\n"),
+    ("x = reserve_of(&DAT_00800002)", "x = reserve_of(&reserve.cash)", "extern int DAT_00800002;\n"),
+    ("strcpy(x, DAT_00800000 + 0x17)", "strcpy(x, reserve.deals[1].text)", "extern char DAT_00800000[];\n"),
     ("x = a * *(int *)(DAT_00600002 + (i + 1) * 0x24)", "x = a * squads[i + 1].cash", "extern char DAT_00600002[];\n"),
 ])
 def test_uses_become_members(headers, before, after, declaration):
@@ -72,6 +79,39 @@ def test_width_that_no_member_has_is_left_alone(headers):
     text = "extern char DAT_00600000[];\nvoid f(int i)\n{\n    x = *(int *)(DAT_00600000 + i * 0x24);\n}\n"
     use, = match_records.Finder(headers, text).uses()
     assert match_records.Rewriter(headers).replacement(text, use) == []
+
+
+def test_fixed_address_of_another_width_is_left_alone(headers):
+    text = "extern int DAT_00600000;\nvoid f(void)\n{\n    x = DAT_00600000;\n}\n"
+    assert match_records.groups(headers, text) == []
+
+
+BLOCK = "struct block_36 { char bytes[36]; };\nextern char DAT_00600000[];\nextern char DAT_00800000[];\n"
+COPY = "typedef struct { unsigned char b[36]; } _copy_36;\nextern struct squad squads[10];\n"
+
+
+@pytest.mark.parametrize("before, after, declaration", [
+    ("*(struct block_36 *)DAT_00800000 = *(struct block_36 *)(DAT_00600000 + i * 0x24)", "reserve = squads[i]", BLOCK),
+    ("*(struct block_36 *)(DAT_00600000 + i * 0x24) = *(struct block_36 *)_f.local_94", "squads[i] = *(struct squad *)_f.local_94", BLOCK),
+    ("*(struct block_36 *)&_f.local_94 = *(struct block_36 *)(DAT_00600000 + j * 0x24)", "*(struct squad *)&_f.local_94 = squads[j]", BLOCK),
+    ("*(_copy_36 *)(_f.x) = *(_copy_36 *)((unsigned int *)(&squads[i]))", "*(struct squad *)(_f.x) = squads[i]", COPY),
+])
+def test_copies_of_whole_records(headers, before, after, declaration):
+    text = declaration + "void f(int i, int j)\n{\n    %s;\n}\n" % before
+    (start, end, versions), = match_records.groups(headers, text)
+    assert (text[:start] + versions[0] + text[end:]).split("{\n    ")[1].split(";\n}")[0] == after
+
+
+def test_a_copy_of_another_size_is_not_a_record(headers):
+    text = BLOCK.replace("36", "32") + "void f(int i)\n{\n    *(struct block_32 *)x = *(struct block_32 *)(y + i);\n}\n"
+    assert match_records.groups(headers, text) == []
+
+
+def test_a_table_without_a_header_can_be_surveyed(headers):
+    name = match_records.raw_table(headers, 0x00900000, 8, 4)
+    text = "extern char DAT_00900004[];\nvoid f(int i)\n{\n    x = *(short *)(DAT_00900004 + i * 8);\n}\n"
+    use, = match_records.Finder(headers, text, [name]).uses()
+    assert (use[2], use[4].constant, use[5]) == (name, 4, "short")
 
 
 def test_offsets_in_the_project_headers_are_the_real_ones():
@@ -96,9 +136,9 @@ def test_padding_line_is_replaced_not_added_twice():
 
 def test_padding_is_not_mistaken_for_a_table(tmp_path, monkeypatch):
     (tmp_path / "squad.h").write_text(match_records.with_padding(HEADER + "\n#endif\n", "squad", 3), encoding="utf-8")
-    (tmp_path / "names.tsv").write_text("squads\t0x00600000\tx\nline_up\t0x00700000\tx\n", encoding="utf-8")
+    (tmp_path / "names.tsv").write_text(LEDGER, encoding="utf-8")
     monkeypatch.setattr(match, "SRC", tmp_path)
-    assert set(match_records.Headers().tables) == {"squads", "line_up"}
+    assert set(match_records.Headers().tables) == {"squads", "line_up", "reserve"}
 
 
 def test_reading_the_project_headers_is_quick():

@@ -1,15 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052c510.
 
+#include "window.h"
 #include "control.h"
 
-extern int DAT_0058ac3c[];
-extern int DAT_0058ac40[];
-extern int DAT_00695f00;
+extern int page_draw;
 void FUN_00481250();
-int FUN_0044ff50();
+int find_control();
 int FUN_0052c4f0();
-void FUN_0044eb90();
+void draw_control();
 
 void FUN_0052c510(int apply, unsigned int flags)
 {
@@ -18,19 +17,19 @@ void FUN_0052c510(int apply, unsigned int flags)
         int pair;
     } s;
 
-    if (DAT_00695f00 == (int)FUN_00481250) {
-        s.slot = FUN_0044ff50(0x1f);
+    if (page_draw == (int)FUN_00481250) {
+        s.slot = find_control(0x1f);
     } else {
-        s.slot = FUN_0044ff50(0x25);
+        s.slot = find_control(0x25);
     }
     if (s.slot != -1) {
         s.pair = FUN_0052c4f0();
-        page_controls[s.slot].field_20 = s.pair - 1;
-        page_controls[s.slot].field_24 = s.pair;
-        DAT_0058ac3c[s.slot * 16] = page_controls[s.slot].field_20;
-        DAT_0058ac40[s.slot * 16] = page_controls[s.slot].field_24;
+        page_controls[s.slot].pressed_picture = s.pair - 1;
+        page_controls[s.slot].picture = s.pair;
+        windows[0].controls[s.slot].pressed_picture = page_controls[s.slot].pressed_picture;
+        windows[0].controls[s.slot].picture = page_controls[s.slot].picture;
         if (apply != 0) {
-            FUN_0044eb90(s.slot, flags < 1 ? 4 : 0);
+            draw_control(s.slot, flags < 1 ? 4 : 0);
         }
     }
 }

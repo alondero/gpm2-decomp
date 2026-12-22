@@ -3,20 +3,18 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "window.h"
 
-extern char DAT_0058abc0;
-extern char DAT_0058abc8;
-extern char DAT_0058abcc;
-extern int DAT_00695f00;
+extern int page_draw;
 extern char ui_mode;
 int FUN_00481250(void);
 
 void FUN_004f5610(int param_1)
 {
-    if ((((param_1 >= 0) && (*(int *)((int)&DAT_0058abcc + param_1 * 0x555a) != 0)) &&
-        (*(int *)(&DAT_0058abc8 + param_1 * 0x555a) != 0)) &&
-        ((*(int *)(&DAT_0058abc0 + param_1 * 0x555a) != 1 ||
-        ((ui_mode == 11 && (DAT_00695f00 == FUN_00481250)))))) {
-        ShowWindow(*(HWND *)((int)&DAT_0058abcc + param_1 * 0x555a), 5);
+    if ((((param_1 >= 0) && (windows[param_1].handle != 0)) &&
+        (windows[param_1].in_use != 0)) &&
+        ((windows[param_1].kind != 1 ||
+        ((ui_mode == 11 && (page_draw == FUN_00481250)))))) {
+        ShowWindow(*(HWND *)((int)&windows[param_1].handle), 5);
     }
 }

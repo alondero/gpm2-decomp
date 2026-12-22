@@ -10,7 +10,7 @@ int FUN_00403830();
 unsigned int FUN_0041ddc0(unsigned int param_1, int param_2);
 int FUN_0041de80(unsigned int param_1, int param_2);
 int FUN_0041e0c0(unsigned int param_1, int param_2);
-int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 
 void FUN_0041dcd0(unsigned char param_1)
@@ -30,6 +30,6 @@ void FUN_0041dcd0(unsigned char param_1)
     draw_number(f.text, 0x6e, 0xec, 0);
     FUN_00403830(f.first + FUN_0041e0c0((int)player_team, (int)DAT_006e9328), f.width, 0xec, 0);
     if ((param_1 & 2) == 2) {
-        FUN_0044d670(0x6e, 0xef, 0x126, 0xfa);
+        refresh_area(0x6e, 0xef, 0x126, 0xfa);
     }
 }

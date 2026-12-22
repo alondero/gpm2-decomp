@@ -9,12 +9,12 @@ extern int DAT_0066d3ac;
 extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
-extern int FUN_00405b30();
-extern int FUN_00405c90();
-extern int FUN_00406770();
-extern int FUN_004875a0();
-extern int FUN_004f50e0();
-extern int FUN_004f7d80();
+extern int open_panel();
+extern int add_panel_buttons();
+extern int show_panel();
+extern int resume_race_clock();
+extern int activate_window();
+extern int store_window();
 extern int FUN_005184a0();
 extern int FUN_00523390();
 extern int FUN_005270a0();
@@ -36,7 +36,7 @@ void FUN_005274b0(void)
 
     if (FUN_00528050() <= DAT_0066d3ac) {
         FUN_00528030();
-        FUN_004875a0();
+        resume_race_clock();
     }
     else {
         if (*(int *)(DAT_0066d274 + DAT_0066d3ac * 0xc) == 0x1c) {
@@ -47,7 +47,7 @@ void FUN_005274b0(void)
                     FUN_00528030();
                     FUN_005270a0();
                     FUN_00523390();
-                    FUN_004875a0();
+                    resume_race_clock();
                     return;
                 }
                 else {
@@ -55,7 +55,7 @@ void FUN_005274b0(void)
                 }
             }
             else {
-                FUN_004f7d80(0, main_window);
+                store_window(0, main_window);
             }
         }
         else {
@@ -72,10 +72,10 @@ void FUN_005274b0(void)
                 strcpy((int)_f.local_c8, _f.local_d0);
                 break;
             }
-            FUN_00405b30((int)_f.local_c8, 0x140, 0x100, 0, (int)DAT_00527690, (int)DAT_00527fb0);
-            FUN_00405c90(1);
-            FUN_00406770(0);
-            FUN_004f7d80(0, main_window);
+            open_panel((int)_f.local_c8, 0x140, 0x100, 0, (int)DAT_00527690, (int)DAT_00527fb0);
+            add_panel_buttons(1);
+            show_panel(0);
+            store_window(0, main_window);
             goto LAB_00527676;
         LAB_00527671:
             ;
@@ -83,6 +83,6 @@ void FUN_005274b0(void)
         }
     LAB_00527676:
         ;
-        FUN_004f50e0(0);
+        activate_window(0);
     }
 }

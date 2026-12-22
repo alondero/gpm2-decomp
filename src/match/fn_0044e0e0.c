@@ -3,11 +3,11 @@
 
 extern int DAT_00717608;
 int FUN_0044e120();
-int FUN_004f50e0();
+int activate_window();
 
-void FUN_0044e0e0(int a1, int a2, int a3)
+void open_page(int a1, int a2, int a3)
 {
     DAT_00717608 = 1;
-    FUN_004f50e0(0);
+    activate_window(0);
     FUN_0044e120(a1, a2, a3, 1);
 }

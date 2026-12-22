@@ -3,8 +3,8 @@
 
 typedef int code();
 
-int FUN_00407550(void);
-int FUN_004a2100(code *param_1);
+int no_key_action(void);
+int fade_to_black(code *param_1);
 int FUN_004ef280(void);
 
 void FUN_004eeb00(void)
@@ -12,6 +12,6 @@ void FUN_004eeb00(void)
     int aa = 0x7f;
     int bb = 0x161;
 
-    FUN_004a2100(FUN_00407550);
+    fade_to_black(no_key_action);
     FUN_004ef280();
 }

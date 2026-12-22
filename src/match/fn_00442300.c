@@ -3,9 +3,9 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "track.h"
 
 extern short DAT_00645d02;
-extern char DAT_006b6604;
 extern char DAT_006b9560;
 extern char text_buffer;
 extern short player_team;
@@ -15,7 +15,7 @@ extern unsigned char *country_names;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_004428c0(unsigned int param_1);
 unsigned int FUN_00442a60(int param_1, unsigned int param_2);
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
@@ -34,13 +34,13 @@ void FUN_00442300(void)
     } f;
 
     f.right = 0x1d4;
-    FUN_0040bd30(0x13);
+    draw_page_background(0x13);
     FUN_0044af20(0x1cc, 0x32, 0x98, 0x14a, 0);
     for (f.counter = 0; f.counter < 0x14; f.counter = f.counter + 1) {
         text_colour = 0xb;
         f.x = (f.counter % 5) * 0x51 + 0x21;
         f.y = (f.counter / 5 & 3U) * 100 + 0x32;
-        trim_name((&country_names)[*(short *)(&DAT_006b6604 + f.counter * 0x94)], f.text);
+        trim_name((&country_names)[tracks[f.counter].country], f.text);
         draw_centred_text(f.text, f.x + 0x22, f.y + 0x46, 0);
         if (DAT_00645d02 == 7) {
             if (FUN_00442a60((int)player_team, f.counter) == 0) {

@@ -5,7 +5,7 @@ extern char ui_mode;
 extern char DAT_00692fac[];
 extern char DAT_006e575c[];
 
-void FUN_00450010(int param_1)
+void disable_control(int param_1)
 {
     if (param_1 != -1) {
         if (ui_mode == 0xb) {

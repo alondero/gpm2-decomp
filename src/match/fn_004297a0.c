@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern unsigned int network_mode;
-extern unsigned char DAT_00690a10;
+extern unsigned char page_text;
 extern unsigned char DAT_006b7424;
 extern unsigned int DAT_006b7568;
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
@@ -28,10 +28,10 @@ void FUN_004297a0(void)
     frame.record = &teams[frame.first].contracts[frame.second + 4];
     frame.record[0x30] = 1;
     *frame.record = DAT_006b7424;
-    frame.record[6] = (char)atoi(&DAT_00690a10 + 100);
-    *(long *)(frame.record + 2) = atol(&DAT_00690a10 + 0x32);
-    *(long *)(frame.record + 8) = atol(&DAT_00690a10 + 0x96);
-    *(long *)(frame.record + 0xc) = atol(&DAT_00690a10 + 200);
+    frame.record[6] = (char)atoi(&page_text + 100);
+    *(long *)(frame.record + 2) = atol(&page_text + 0x32);
+    *(long *)(frame.record + 8) = atol(&page_text + 0x96);
+    *(long *)(frame.record + 0xc) = atol(&page_text + 200);
     *(unsigned short *)(frame.record + 0x32) = (unsigned short)drivers[DAT_006b7568].contract_races_left;
     if (network_mode != 0) {
         memcpy(frame.copy, frame.record, 0x34);

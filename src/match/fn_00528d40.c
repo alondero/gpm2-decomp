@@ -7,7 +7,7 @@
 
 extern short focus_car;
 extern char weather_now;
-extern char DAT_00647460[];
+extern char car_incident[];
 extern unsigned char session_type;
 extern char DAT_0069def2[];
 extern char text_buffer[];
@@ -24,8 +24,8 @@ extern int draw_number();
 extern int draw_text();
 extern int draw_centred_text();
 extern int driver_name();
-extern int FUN_0040bd30();
-extern int FUN_00411d80();
+extern int draw_page_background();
+extern int load_backdrop();
 extern int FUN_00457d80();
 extern int FUN_00457e40();
 extern int FUN_00467c90();
@@ -112,8 +112,8 @@ void FUN_00528d40(void)
     _f.local_4 = 0xc8;
     _f.local_d0 = 0x154;
     _f.local_e8 = (int)(chassis[cars[focus_car].team][cars[focus_car].seat].part);
-    FUN_00411d80((int)DAT_0071c520, 0x104);
-    FUN_0040bd30(0x61);
+    load_backdrop((int)DAT_0071c520, 0x104);
+    draw_page_background(0x61);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x274a, (int)text_buffer, 0xff);
     _f.local_fc = (int)text_buffer;
@@ -317,7 +317,7 @@ void FUN_00528d40(void)
     _f.local_17c = (int)text_buffer;
     _f.local_d4 = draw_text(_f.local_17c, _f.local_e0, _f.local_e4, 0);
     text_colour = 0xb;
-    if (*(char *)(DAT_00647460 + focus_car) == 0x47) {
+    if (*(char *)(car_incident + focus_car) == 0x47) {
         LoadStringA(app_instance, 0x3b6d, (int)text_buffer, 0xff);
         _f.local_180 = (int)text_buffer;
         draw_text(_f.local_180, _f.local_d4 + 3, _f.local_e4, 0);

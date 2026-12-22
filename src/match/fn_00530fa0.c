@@ -12,7 +12,7 @@ extern char DAT_0071c7d0[];
 extern char DAT_0071c7e0[];
 extern int draw_text();
 extern int driver_name();
-extern int FUN_0040bd30();
+extern int draw_page_background();
 extern int show_area();
 extern int FUN_004aa220();
 extern int FUN_004aae80();
@@ -58,7 +58,7 @@ void FUN_00530fa0(int param_1)
     FUN_004aae80();
     show_area(0, 0, 0x280, 0x1cc);
     return;
-    FUN_0040bd30(0x5e);
+    draw_page_background(0x5e);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x26ce, (int)text_buffer, 0xff);
     _f.local_f8 = (int)text_buffer;

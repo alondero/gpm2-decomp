@@ -13,7 +13,7 @@ int sprintf();
 int strlen();
 int strcat();
 void send_packet();
-void FUN_004f50e0();
+void activate_window();
 __declspec(dllimport) int __stdcall SendMessageA(int window, int message, int wparam, int lparam);
 __declspec(dllimport) int __stdcall MessageBeep(int type);
 
@@ -41,6 +41,6 @@ void FUN_00506540(void)
         MessageBeep(0);
     }
     if (DAT_0071b964 != 0) {
-        FUN_004f50e0(0);
+        activate_window(0);
     }
 }

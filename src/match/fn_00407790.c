@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00407790.
 
-int FUN_004077d0();
+int start_timer();
 
-void FUN_00407790(int a1, int a2)
+void start_page_timer(int a1, int a2)
 {
-    FUN_004077d0(a1, a2, 0);
+    start_timer(a1, a2, 0);
 }

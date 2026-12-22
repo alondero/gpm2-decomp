@@ -20,7 +20,7 @@ void FUN_0046f3a0(int param_1, unsigned int param_2, unsigned int param_3, unsig
     DAT_006803a8 = page_controls[param_1].right;
     DAT_006803ac = page_controls[param_1].bottom;
     DAT_006803b0 = DAT_006803a0 + 5;
-    DAT_006803b4 = page_controls[param_1].field_24;
+    DAT_006803b4 = page_controls[param_1].picture;
     DAT_006803bc = param_2;
     DAT_006803c8 = 0;
     FUN_00470430(param_3, param_4);

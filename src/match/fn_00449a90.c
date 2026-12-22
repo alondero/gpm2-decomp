@@ -6,7 +6,7 @@
 #include "control.h"
 
 extern int unused_0;
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int DAT_006e5724;
@@ -30,6 +30,6 @@ void FUN_00449a90(void)
     draw_text(iVar1, 0x22, 0x22, 4);
     for (; local_8 < 5; local_8 = local_8 + 1) {
         FUN_00446ac0(panel_controls[local_8 + 2].left, panel_controls[local_8 + 2].top, 4,
-            DAT_0069c994 == local_8, 0x1cbb, local_8, 0);
+            page_choice_1 == local_8, 0x1cbb, local_8, 0);
     }
 }

@@ -1,19 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004463c0.
 
-extern unsigned char DAT_00690a10;
-extern int DAT_0069c994;
-extern unsigned int DAT_0069c998;
+#include "team.h"
+
+extern unsigned char page_text;
+extern int page_choice_1;
+extern unsigned int page_choice_2;
 extern unsigned char team_names;
-extern unsigned char DAT_0069eb30;
-extern unsigned char DAT_0069eb31;
 extern unsigned char DAT_007172f8;
 extern int active_control;
 extern unsigned char *manager_names;
 extern char s_flitest_007172e8[];
 extern char s_flitest_007172f0[];
-int FUN_00406e20(int param_1);
-int FUN_0040b0a0(void);
+int close_panel(int param_1);
+int show_main_page(void);
 int FUN_00430b50(void);
 int FUN_0043b8a0(void);
 int FUN_0043c3a0(void);
@@ -28,8 +28,8 @@ int strcpy();
 
 void FUN_004463c0(void)
 {
-    strcpy(&team_names + (unsigned int)DAT_0069eb30 * 0x14, (char *)&DAT_00690a10 + 0x96);
-    strcpy((&manager_names)[DAT_0069eb31], (char *)&DAT_00690a10 + 0xc8);
+    strcpy(&team_names + (unsigned int)teams[0].name * 0x14, (char *)&page_text + 0x96);
+    strcpy((&manager_names)[teams[0].manager], (char *)&page_text + 0xc8);
     switch(active_control) {
     case 0:
         break;
@@ -37,13 +37,13 @@ void FUN_004463c0(void)
         FUN_0046f7d0(3, 4);
         break;
     case 1:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_0043c3a0();
         FUN_00430b50();
-        FUN_0040b0a0();
+        show_main_page();
         break;
     case 2:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_0043b8a0();
         break;
     case 5:
@@ -51,9 +51,9 @@ void FUN_004463c0(void)
             FUN_00449e00();
         }
         else {
-            DAT_0069c994 = 0;
-            DAT_0069c998 = 2;
-            FUN_00406e20(4);
+            page_choice_1 = 0;
+            page_choice_2 = 2;
+            close_panel(4);
             FUN_0043d810();
         }
         break;
@@ -62,7 +62,7 @@ void FUN_004463c0(void)
             FUN_004ed300(manager_names, &DAT_007172f8, 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50);
         }
         else {
-            FUN_00406e20(4);
+            close_panel(4);
             FUN_00446550();
         }
         break;

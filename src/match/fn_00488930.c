@@ -5,6 +5,7 @@
 #define memset memset_hidden
 #include <windows.h>
 #undef memset
+#include "track.h"
 #include "car.h"
 #include "chassis.h"
 
@@ -17,7 +18,7 @@ extern int network_mode;
 extern unsigned short DAT_00645fe0;
 extern unsigned short DAT_00645fe2;
 extern unsigned short DAT_0064604a;
-extern unsigned char DAT_00647460;
+extern unsigned char car_incident;
 extern unsigned char DAT_006515a0;
 extern unsigned char DAT_006515b6;
 extern unsigned char DAT_006515b8;
@@ -26,15 +27,11 @@ extern unsigned char DAT_006515fa;
 extern unsigned char DAT_00661137;
 extern unsigned short DAT_00661208;
 extern unsigned short DAT_00662c78;
-extern unsigned short DAT_0066d19a;
-extern unsigned char DAT_0066d19c;
-extern unsigned char DAT_0066d19d;
-extern unsigned short DAT_0066d19e;
-extern short DAT_0066d26a;
+extern short car_count;
 extern unsigned char DAT_0066d1c0;
 extern short DAT_0066d262;
 extern unsigned char DAT_0066d3b2;
-extern short DAT_0066d3b4;
+extern short track_points;
 extern unsigned char session_type;
 extern short DAT_00678a00;
 extern unsigned char DAT_00678a02;
@@ -50,7 +47,7 @@ extern unsigned short _DAT_006514d0;
 extern unsigned short _DAT_0066d3b0;
 extern unsigned int _DAT_0066d40c;
 extern char s_racepan_pcx_0071889c[];
-unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
+unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int FUN_00481270(int param_1);
 unsigned int FUN_00489540(int param_1);
@@ -73,18 +70,18 @@ void FUN_00488930(int param_1)
     } f;
 
     f.row = 0;
-    f.initial_seed = (int)DAT_0066d26a;
+    f.initial_seed = (int)car_count;
     FUN_00489800();
-    DAT_00661208 = (unsigned short)(((unsigned int)DAT_0066d19a * 100) / (unsigned int)(int)DAT_00678a00);
-    f.total_time = (unsigned int)DAT_0066d19c * 60000;
-    f.total_time += (unsigned int)DAT_0066d19d * 1000 + 5000;
-    f.total_time += (unsigned int)DAT_0066d19e;
+    DAT_00661208 = (unsigned short)(((unsigned int)session_track.lap_length * 100) / (unsigned int)(int)DAT_00678a00);
+    f.total_time = (unsigned int)session_track.fastest_lap_minutes * 60000;
+    f.total_time += (unsigned int)session_track.fastest_lap_seconds * 1000 + 5000;
+    f.total_time += (unsigned int)session_track.fastest_lap_fraction;
     f.total_time = f.total_time / (unsigned int)(int)DAT_00678a00;
     DAT_0067dbd0 = f.total_time;
     for (f.row = 0; (int)f.row < 0x10; f.row = f.row + 1) {
         (&DAT_006515a0)[f.row] = 0;
     }
-    _DAT_0066d40c = (unsigned int)DAT_0066d19c * 6000 + (unsigned int)DAT_0066d19d * 100 + DAT_0066d19e / 10;
+    _DAT_0066d40c = (unsigned int)session_track.fastest_lap_minutes * 6000 + (unsigned int)session_track.fastest_lap_seconds * 100 + session_track.fastest_lap_fraction / 10;
     DAT_00645fe0 = 1;
     if ((network_mode != 0) && (network_player != 0)) {
         DAT_00645fe2 = network_player * 3;
@@ -123,7 +120,7 @@ void FUN_00488930(int param_1)
             chassis[cars[f.row].team][(unsigned int)cars[f.row].seat].weight;
         cars[f.row].field_50e = 0;
         cars[f.row].pit_wish = 0;
-        (&DAT_00647460)[f.row] = 0;
+        (&car_incident)[f.row] = 0;
         cars[f.row].stop_counter = 0;
         cars[f.row].field_078 = 0;
         cars[f.row].fuel_laps = 5;
@@ -136,7 +133,7 @@ void FUN_00488930(int param_1)
             cars[f.row].grid_slot = 0;
         }
         if (DAT_0066d262 == 0) {
-            cars[f.row].track_position = DAT_0066d3b4 - (f.row * 10 + 2);
+            cars[f.row].track_position = track_points - (f.row * 10 + 2);
             cars[f.row].x =
                 (&DAT_00678a00)[cars[f.row].track_position] - 4;
             cars[f.row].y =
@@ -201,8 +198,8 @@ void FUN_00488930(int param_1)
     for (f.row = 0; (int)f.row < 0x1e; f.row = f.row + 1) {
         (&DAT_006b1cb2)[f.row * 0xd] = 0;
     }
-    FUN_00411de0(s_racepan_pcx_0071889c, 0, 0, 0x280, 0x1cc, 0x14);
-    DAT_00662c78 = DAT_0066d3b4 / 0xdc / 2;
+    load_page_picture(s_racepan_pcx_0071889c, 0, 0, 0x280, 0x1cc, 0x14);
+    DAT_00662c78 = track_points / 0xdc / 2;
     FUN_00526e60();
     DAT_0064604a = 0xffff;
     _DAT_0066d3b0 = 0;

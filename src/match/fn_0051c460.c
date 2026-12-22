@@ -11,7 +11,7 @@
 extern int unused_0;
 extern int DAT_00638ba8;
 extern short focus_car;
-extern char DAT_00647460;
+extern char car_incident;
 extern char DAT_00651254;
 extern char DAT_00651256;
 extern char DAT_00651258;
@@ -25,7 +25,7 @@ extern char text_buffer;
 extern char text_colour;
 extern int graphics_buffer;
 extern int app_instance;
-extern int DAT_00713cf0;
+extern int scratch_buffer;
 extern char s___2d___2d___3d_0071c280[];
 extern char s__d___2d___2d_0071c2a4[];
 extern char s__d___2d___2d_0071c2b4[];
@@ -34,9 +34,9 @@ int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigne
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040d810();
+int draw_aligned_text();
 int FUN_004a0a20(int param_1);
-char * FUN_00520450(char *param_1);
+char * last_name(char *param_1);
 int * FUN_00522750(int *param_1, int param_2, int param_3);
 unsigned int FUN_00522ac0(int param_1, int param_2, char *param_3, unsigned char param_4);
 int FUN_00527180(int param_1);
@@ -140,28 +140,28 @@ void FUN_0051c460(void)
     }
     LoadStringA(app_instance, 0x233b, &text_buffer, 0xff);
     f.local_2cc = &text_buffer;
-    f.local_2c8 = FUN_0040d810(f.local_2cc, 0x20, 0x14, 10, 0, 0);
-    FUN_0040d810(driver_name((int)cars[focus_car].driver),
+    f.local_2c8 = draw_aligned_text(f.local_2cc, 0x20, 0x14, 10, 0, 0);
+    draw_aligned_text(driver_name((int)cars[focus_car].driver),
         f.local_2c8, 0x14, 10, 0, 0);
     LoadStringA(app_instance, 0x233b, &text_buffer, 0xff);
     f.local_2d0 = &text_buffer;
-    f.local_2c8 = FUN_0040d810(f.local_2d0, 0x1e, 0x12, 0xdc, 0, 0);
-    FUN_0040d810(driver_name((int)cars[focus_car].driver),
+    f.local_2c8 = draw_aligned_text(f.local_2d0, 0x1e, 0x12, 0xdc, 0, 0);
+    draw_aligned_text(driver_name((int)cars[focus_car].driver),
         f.local_2c8, 0x12, 0xe0, 0, 0);
     LoadStringA(app_instance, 0x233c, &text_buffer, 0xff);
     f.local_2d4 = &text_buffer;
-    FUN_0040d810(f.local_2d4, 0x20, 0x48, 10, 0, 0);
+    draw_aligned_text(f.local_2d4, 0x20, 0x48, 10, 0, 0);
     LoadStringA(app_instance, 0x233c, &text_buffer, 0xff);
     f.local_2d8 = &text_buffer;
-    FUN_0040d810(f.local_2d8, 0x1e, 0x46, 0xe0, 0, 0);
+    draw_aligned_text(f.local_2d8, 0x1e, 0x46, 0xe0, 0, 0);
     LoadStringA(app_instance, 0x233d, &text_buffer, 0xff);
     f.local_2dc = &text_buffer;
-    FUN_0040d810(f.local_2dc, 0x142, 0x48, 10, 0, 0);
+    draw_aligned_text(f.local_2dc, 0x142, 0x48, 10, 0, 0);
     LoadStringA(app_instance, 0x233d, &text_buffer, 0xff);
     f.local_2e0 = &text_buffer;
-    FUN_0040d810(f.local_2e0, 0x140, 0x46, 0xe0, 0, 0);
+    draw_aligned_text(f.local_2e0, 0x140, 0x46, 0xe0, 0, 0);
     f.local_ac = (int)cars[focus_car].driver;
-    f.local_2c4 = FUN_00520450(driver_name(f.local_ac));
+    f.local_2c4 = last_name(driver_name(f.local_ac));
     f.local_2bc = (int)cars[focus_car].team;
     f.local_148 = (int)cars[focus_car].position + (int)DAT_0066d24e;
     f.local_2c0 = f.local_148;
@@ -170,8 +170,8 @@ void FUN_0051c460(void)
     }
     f.local_20c[0] = f.local_2b8;
     f.local_a8 = 200;
-    draw_picture(f.local_2c0, 0x1e, f.local_a8, 0x21, 0x21, DAT_00713cf0);
-    f.local_2c8 = FUN_0040d810(f.local_2c4, 0x43, f.local_a8, 0xdc, 0, 0);
+    draw_picture(f.local_2c0, 0x1e, f.local_a8, 0x21, 0x21, scratch_buffer);
+    f.local_2c8 = draw_aligned_text(f.local_2c4, 0x43, f.local_a8, 0xdc, 0, 0);
     text_colour = 0xb;
     f.local_2c8 = draw_text(&team_names + (unsigned int)teams[f.local_2bc].name * 0x14,
         0x43, f.local_a8 + 0x20, 0);
@@ -189,8 +189,8 @@ void FUN_0051c460(void)
     draw_number(f.local_164, f.local_2c8, f.local_a8 + 0x20, 0);
     draw_picture(teams[f.local_2bc].livery, 0x43, f.local_a8 + 0x30, 0x80, 0x1e, graphics_buffer);
     f.local_a8 = 200;
-    draw_picture(f.local_20c[0], 0x140, f.local_a8, 0x21, 0x21, DAT_00713cf0);
-    f.local_2c8 = FUN_0040d810(f.local_2c4, 0x165, f.local_a8, 0xdc, 0, 0);
+    draw_picture(f.local_20c[0], 0x140, f.local_a8, 0x21, 0x21, scratch_buffer);
+    f.local_2c8 = draw_aligned_text(f.local_2c4, 0x165, f.local_a8, 0xdc, 0, 0);
     text_colour = 0xb;
     f.local_2c8 = draw_text(&team_names + (unsigned int)teams[f.local_2bc].name * 0x14,
         0x165, f.local_a8 + 0x20, 0);
@@ -210,12 +210,12 @@ void FUN_0051c460(void)
     if (0 < f.local_2c0) {
         f.local_2b8 = FUN_004a0a20((f.local_2c0 - 1) - (int)DAT_0066d24e);
         f.local_ac = (int)cars[f.local_2b8].driver;
-        f.local_2c4 = FUN_00520450(driver_name(f.local_ac));
+        f.local_2c4 = last_name(driver_name(f.local_ac));
         f.local_2bc = (int)cars[f.local_2b8].team;
         f.local_148 = (int)cars[f.local_2b8].position;
         f.local_a8 = 100;
-        draw_picture((int)(&DAT_0066d24e)[0] + f.local_148, 0x1e, f.local_a8, 0x21, 0x21, DAT_00713cf0);
-        f.local_2c8 = FUN_0040d810(f.local_2c4, 0x43, f.local_a8, 0xdc, 0, 0);
+        draw_picture((int)(&DAT_0066d24e)[0] + f.local_148, 0x1e, f.local_a8, 0x21, 0x21, scratch_buffer);
+        f.local_2c8 = draw_aligned_text(f.local_2c4, 0x43, f.local_a8, 0xdc, 0, 0);
         text_colour = 0xb;
         f.local_2c8 = draw_text(&team_names + (unsigned int)teams[f.local_2bc].name * 0x14,
             0x43, f.local_a8 + 0x20, 0);
@@ -244,12 +244,12 @@ void FUN_0051c460(void)
     if (0 < f.local_20c[0]) {
         f.local_2b8 = f.local_2ac[f.local_20c[0]];
         f.local_ac = (int)cars[f.local_2b8].driver;
-        f.local_2c4 = FUN_00520450(driver_name(f.local_ac));
+        f.local_2c4 = last_name(driver_name(f.local_ac));
         f.local_2bc = (int)cars[f.local_2b8].team;
         f.local_148 = f.local_20c[0] - 1;
         f.local_a8 = 100;
-        draw_picture(f.local_148, 0x140, f.local_a8, 0x21, 0x21, DAT_00713cf0);
-        f.local_2c8 = FUN_0040d810(f.local_2c4, 0x165, f.local_a8, 0xdc, 0, 0);
+        draw_picture(f.local_148, 0x140, f.local_a8, 0x21, 0x21, scratch_buffer);
+        f.local_2c8 = draw_aligned_text(f.local_2c4, 0x165, f.local_a8, 0xdc, 0, 0);
         text_colour = 0xb;
         f.local_2c8 = draw_text(&team_names + (unsigned int)teams[f.local_2bc].name * 0x14,
             0x165, f.local_a8 + 0x20, 0);
@@ -295,14 +295,14 @@ void FUN_0051c460(void)
     }
     if (f.local_2c0 < 0x19) {
         f.local_2b8 = FUN_004a0a20((f.local_2c0 + 1) - (int)DAT_0066d24e);
-        if ((&DAT_00647460)[f.local_2b8] == 0) {
+        if ((&car_incident)[f.local_2b8] == 0) {
             f.local_ac = (int)cars[f.local_2b8].driver;
-            f.local_2c4 = FUN_00520450(driver_name(f.local_ac));
+            f.local_2c4 = last_name(driver_name(f.local_ac));
             f.local_2bc = (int)cars[f.local_2b8].team;
             f.local_148 = (int)cars[f.local_2b8].position;
             f.local_a8 = 300;
-            draw_picture((int)(&DAT_0066d24e)[0] + f.local_148, 0x1e, f.local_a8, 0x21, 0x21, DAT_00713cf0);
-            f.local_2c8 = FUN_0040d810(f.local_2c4, 0x43, f.local_a8, 0xdc, 0, 0);
+            draw_picture((int)(&DAT_0066d24e)[0] + f.local_148, 0x1e, f.local_a8, 0x21, 0x21, scratch_buffer);
+            f.local_2c8 = draw_aligned_text(f.local_2c4, 0x43, f.local_a8, 0xdc, 0, 0);
             text_colour = 0xb;
             f.local_2c8 = draw_text(&team_names + (unsigned int)teams[f.local_2bc].name * 0x14,
                 0x43, f.local_a8 + 0x20, 0);
@@ -331,14 +331,14 @@ void FUN_0051c460(void)
     }
     if (f.local_20c[0] < 0x19) {
         f.local_2b8 = f.local_2ac[f.local_20c[0] + 2];
-        if ((&DAT_00647460)[f.local_2b8] == 0) {
+        if ((&car_incident)[f.local_2b8] == 0) {
             f.local_ac = (int)cars[f.local_2b8].driver;
-            f.local_2c4 = FUN_00520450(driver_name(f.local_ac));
+            f.local_2c4 = last_name(driver_name(f.local_ac));
             f.local_2bc = (int)cars[f.local_2b8].team;
             f.local_148 = f.local_20c[0] + 1;
             f.local_a8 = 300;
-            draw_picture(f.local_148, 0x140, f.local_a8, 0x21, 0x21, DAT_00713cf0);
-            f.local_2c8 = FUN_0040d810(f.local_2c4, 0x165, f.local_a8, 0xdc, 0, 0);
+            draw_picture(f.local_148, 0x140, f.local_a8, 0x21, 0x21, scratch_buffer);
+            f.local_2c8 = draw_aligned_text(f.local_2c4, 0x165, f.local_a8, 0xdc, 0, 0);
             text_colour = 0xb;
             f.local_2c8 = draw_text(&team_names + (unsigned int)teams[f.local_2bc].name * 0x14,
                 0x165, f.local_a8 + 0x20, 0);

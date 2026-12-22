@@ -1,9 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e2960.
 
-extern unsigned char DAT_006ac4d1;
-extern char DAT_006b479c[];
-extern char DAT_006b47aa[];
+#include "chassis.h"
+#include "track.h"
 
 int FUN_004e2960(int param_1, int param_2)
 {
@@ -15,8 +14,8 @@ int FUN_004e2960(int param_1, int param_2)
 #pragma pack(pop)
 
     _f.local_8 = 0;
-    _f.local_4 = *(short *)(DAT_006b479c + param_1 * 0x1b0 + (*(short *)(DAT_006b47aa + param_1 * 0x1b0 + param_2 * 0x90) - 2) * 2 + param_2 * 0x90);
-    if (DAT_006ac4d1 < 0x20) {
+    _f.local_4 = chassis[param_1][param_2].gear_ratio[chassis[param_1][param_2].gears - 2];
+    if (current_track.wing_angle < 0x20) {
         if (_f.local_4 < 0x65) {
             return 1;
         }
@@ -25,7 +24,7 @@ int FUN_004e2960(int param_1, int param_2)
         }
     }
     else {
-        if (DAT_006ac4d1 > 0x3c) {
+        if (current_track.wing_angle > 0x3c) {
             if (_f.local_4 < 0x5b) {
                 return 1;
             }
@@ -42,7 +41,7 @@ int FUN_004e2960(int param_1, int param_2)
             }
         }
     }
-    _f.local_4 = *(short *)(DAT_006b479c + param_1 * 0x1b0 + param_2 * 0x90);
+    _f.local_4 = chassis[param_1][param_2].gear_ratio[0];
     if (_f.local_4 > 0x14) {
         return 3;
     }

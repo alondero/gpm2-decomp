@@ -7,7 +7,7 @@ extern unsigned char driver_names;
 extern unsigned char DAT_006b3940;
 extern unsigned int graphics_buffer;
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040d810(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
+int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 
@@ -41,7 +41,7 @@ void FUN_004eb740(void)
                 else {
                     f.row = &DAT_006b3940 + (-(int)((unsigned int)DAT_005b0ae0 + f.counter) - 1) * 0x14;
                 }
-                FUN_0040d810(f.row, f.xpos + 0x82, f.ypos, 10, 0x1fe, 0);
+                draw_aligned_text(f.row, f.xpos + 0x82, f.ypos, 10, 0x1fe, 0);
             }
         }
         f.scroll = f.scroll + 0x32;

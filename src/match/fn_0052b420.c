@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052b420.
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern int DAT_0069f621[];
 void FUN_0052b4d0();
 
@@ -13,7 +13,7 @@ void FUN_0052b420(int step)
         int pp;
     } s;
 
-    s.value = DAT_0069c994;
+    s.value = page_choice_1;
     for (s.pp = 0; s.pp < 0x1a; s.pp++) {
         s.value += step;
         if (s.value < 0) {

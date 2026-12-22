@@ -5,7 +5,7 @@ extern int saved_screen;
 extern int framebuffer;
 int memcpy();
 
-void FUN_00412760()
+void restore_screen()
 {
     int aa;
     int nn;

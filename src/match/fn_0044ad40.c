@@ -6,7 +6,7 @@
 extern char ui_mode;
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
 
-void FUN_0044ad40(int param_1, int param_2, unsigned int param_3)
+void frame_controls(int param_1, int param_2, unsigned int param_3)
 {
     struct {
         int local_14;

@@ -9,7 +9,7 @@ extern unsigned int network_mode;
 extern unsigned int DAT_00638ba8;
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00508fc0(unsigned int param_1, void *param_2, size_t param_3, int param_4);
-int FUN_0051ef20(int param_1);
+int car_is_running(int param_1);
 
 void FUN_00531890(int param_1, unsigned int param_2)
 {
@@ -30,7 +30,7 @@ void FUN_00531890(int param_1, unsigned int param_2)
         frame.type = (unsigned char)param_1;
     }
     for (frame.loop = 0; (int)frame.loop < 0x27; frame.loop = frame.loop + 1) {
-        if ((((FUN_0051ef20(frame.loop) != 0) &&
+        if ((((car_is_running(frame.loop) != 0) &&
             (cars[frame.loop].field_018 == 0)) ||
             (frame.loop == 0)) || (frame.loop == 0x10)) {
             *frame.out = *(unsigned char *)(frame.loop * 0x606 + 10 + DAT_00638ba8) | (unsigned char)((frame.loop & 0xf) << 4);
@@ -39,7 +39,7 @@ void FUN_00531890(int param_1, unsigned int param_2)
             frame.out = frame.out + 1;
             *frame.out = (unsigned char)((int)cars[frame.loop].y / 2);
             frame.out = frame.out + 1;
-            if ((FUN_0051ef20(frame.loop) != 0) &&
+            if ((car_is_running(frame.loop) != 0) &&
                 (cars[frame.loop].field_018 == 0)) {
                 *frame.out = *(unsigned char *)(frame.loop * 0x606 + 6 + DAT_00638ba8);
                 frame.out = frame.out + 1;

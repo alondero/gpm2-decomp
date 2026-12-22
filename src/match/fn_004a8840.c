@@ -8,7 +8,7 @@
 
 extern unsigned short DAT_0066d262;
 extern unsigned char DAT_006be700;
-extern unsigned short DAT_00718778;
+extern unsigned short track_number;
 extern unsigned short _DAT_006514ce;
 extern unsigned short _DAT_0066d3cc;
 int FUN_004a8a10(void);
@@ -34,7 +34,7 @@ unsigned int __stdcall FUN_004a8840(HWND param_1, short param_2, short param_3, 
         case 1:
             control = GetDlgItem(param_1, 1000);
             SendMessageA(control, 0xd, 0x28, (int)&DAT_006be700);
-            DAT_00718778 = (unsigned short)atoi(&DAT_006be700);
+            track_number = (unsigned short)atoi(&DAT_006be700);
             _DAT_0066d3cc = (short)IsDlgButtonChecked(param_1, 0x3f0);
             DAT_0066d262 = (short)IsDlgButtonChecked(param_1, 0x3f1);
             _DAT_006514ce = (short)IsDlgButtonChecked(param_1, 0x3f2);

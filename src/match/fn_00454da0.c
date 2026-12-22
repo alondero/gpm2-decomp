@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00454da0.
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int page_choice_3;
 extern unsigned char DAT_006b2250;
 int fitted_part(int param_1, int param_2, unsigned int param_3, unsigned char param_4, int param_5);
 
@@ -19,19 +19,19 @@ int FUN_00454da0(unsigned int param_1)
     } f;
 
     f.counter = 0;
-    f.save994 = DAT_0069c994;
-    f.save998 = DAT_0069c998;
-    f.save99c = DAT_0069c99c;
+    f.save994 = page_choice_1;
+    f.save998 = page_choice_2;
+    f.save99c = page_choice_3;
     f.sum = 0;
-    DAT_0069c994 = param_1;
+    page_choice_1 = param_1;
     for (; f.counter <= 7; f.counter = f.counter + 1) {
-        for (DAT_0069c998 = 0; DAT_0069c998 < 3; DAT_0069c998 = DAT_0069c998 + 1) {
-            f.helper = fitted_part(DAT_0069c994, DAT_0069c998, f.counter, 0, 2);
+        for (page_choice_2 = 0; page_choice_2 < 3; page_choice_2 = page_choice_2 + 1) {
+            f.helper = fitted_part(page_choice_1, page_choice_2, f.counter, 0, 2);
             f.sum = f.sum + *(int *)(&DAT_006b2250 + (f.counter * 0x10 + f.helper) * 6);
         }
     }
-    DAT_0069c994 = f.save994;
-    DAT_0069c998 = f.save998;
-    DAT_0069c99c = f.save99c;
+    page_choice_1 = f.save994;
+    page_choice_2 = f.save998;
+    page_choice_3 = f.save99c;
     return f.sum;
 }

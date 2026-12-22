@@ -1,7 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f1b80.
 
-extern unsigned char DAT_0069df02;
+#include "engine.h"
+
 int rand();
 
 void FUN_004f1b80(void)
@@ -29,7 +30,7 @@ void FUN_004f1b80(void)
                 f.value = f.value + 1;
             }
         }
-        (&DAT_0069df02)[f.counter * 0x20] = f.value;
+        engines[f.counter].fuel_supplier = f.value;
         f.counts[f.value]++;
     }
 }

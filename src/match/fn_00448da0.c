@@ -3,6 +3,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
 extern char DAT_0069c93e;
 extern unsigned short DAT_0069c944;
@@ -10,15 +11,14 @@ extern unsigned short DAT_0069c946;
 extern unsigned char DAT_0069c990;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
-extern unsigned int DAT_006e572c;
 extern unsigned int app_instance;
 extern unsigned char DAT_00716850;
 extern unsigned char DAT_00716880;
 extern unsigned char *PTR_s_xxxxx_00715fc0;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int fill_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 
 void FUN_00448da0(void)
 {
@@ -39,16 +39,16 @@ void FUN_00448da0(void)
     f.string_id = *(UINT *)(&DAT_00716880 + (unsigned int)DAT_0069c990 * 4);
     f.x = (unsigned int)DAT_0069c944;
     f.y = (unsigned int)DAT_0069c946;
-    f.width = DAT_006e572c - f.x;
+    f.width = panel_controls[0].right - f.x;
     f.height = f.y;
     for (; f.row < (int)(unsigned int)*(unsigned short *)(&DAT_00716850 + (unsigned int)DAT_0069c990 * 2);
         f.row = f.row + 1) {
         if (DAT_0069c93e == f.row) {
-            FUN_00427b70(f.x, f.y, f.width, 0x10, 0xb);
+            fill_area(f.x, f.y, f.width, 0x10, 0xb);
             text_colour = 10;
         }
         else {
-            FUN_00409ad0(f.x, f.y, f.width, 0x10, 0x600);
+            shade_area(f.x, f.y, f.width, 0x10, 0x600);
             text_colour = 0xb;
         }
         if (*(int *)(&DAT_00716880 + (unsigned int)DAT_0069c990 * 4) == 0) {
@@ -77,5 +77,5 @@ void FUN_00448da0(void)
         f.string_id = f.string_id + 1;
         f.y = f.y + 0x10;
     }
-    FUN_00407de0(f.x, f.height, (f.width + 0) + f.x, f.y, 10, 10, 0);
+    draw_bevel(f.x, f.height, (f.width + 0) + f.x, f.y, 10, 10, 0);
 }

@@ -8,11 +8,11 @@ extern unsigned char DAT_0066d260;
 extern short DAT_0067d82e;
 extern short DAT_0067d9d6;
 extern char DAT_0067db2b;
-extern int DAT_006dc704;
-extern int DAT_006e8ed0;
+extern int control_pictures;
+extern int page_button_pictures;
 void FUN_004076a0();
 void FUN_00480420();
-void FUN_004875a0();
+void resume_race_clock();
 void FUN_0050bd90();
 void FUN_0050be40();
 void FUN_0050c2f0();
@@ -33,7 +33,7 @@ void FUN_0050bcc0(void)
     DAT_0066de62 = 0;
     DAT_0066d260 = 0;
     DAT_0067d82e = 0;
-    DAT_006dc704 = DAT_006e8ed0;
+    control_pictures = page_button_pictures;
     FUN_0050c2f0();
     if (DAT_0067d9d6 != 0) {
         FUN_0052bcb0();
@@ -44,7 +44,7 @@ void FUN_0050bcc0(void)
             FUN_00523150();
         }
         if (DAT_0067db2b != 0) {
-            FUN_004875a0();
+            resume_race_clock();
         }
     }
 }

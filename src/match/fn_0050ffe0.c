@@ -3,16 +3,18 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "result.h"
 #include "car.h"
 
 extern int unused_0;
-extern unsigned int DAT_00638ba8;
+extern int unused_1;
+extern int unused_2;
+extern int unused_0;
 extern unsigned char DAT_00651254;
 extern unsigned char DAT_00651256;
 extern unsigned char DAT_00651258;
 extern unsigned char DAT_0065125a;
 extern unsigned char DAT_0065125c;
-extern unsigned char DAT_0069cbb0;
 int FUN_00522ca0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 
 void FUN_0050ffe0(void)
@@ -99,7 +101,7 @@ void FUN_0050ffe0(void)
             cars[nn].race_seconds = 0;
             cars[nn].race_fraction = 0;
         }
-        FUN_00522ca0(&DAT_0069cbb0, nn, (int)cars[nn].race_hours,
+        FUN_00522ca0(&race_finishers[0], nn, (int)cars[nn].race_hours,
             (int)cars[nn].race_minutes,
             (int)cars[nn].race_seconds,
             (int)cars[nn].race_fraction,

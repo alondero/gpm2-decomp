@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern unsigned char DAT_006ba680;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -24,7 +24,7 @@ void FUN_0040eec0(int param_1, int param_2)
     }
     draw_picture((unsigned int)(unsigned char)(&DAT_006ba680)[param_1 * 2] * 2 + 1, (param_1 / 0xe) * 0xc3 + 0x1e,
         (param_1 % 0xe) * 0x14 + 0x42, 0x14, 0x14, DAT_006f7350);
-    if (DAT_0069c994 == param_1) {
+    if (page_choice_1 == param_1) {
         text_colour = 0xdc;
     }
     else {

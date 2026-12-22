@@ -11,15 +11,12 @@
 #undef rand
 #undef sprintf
 #undef strcpy
+#include "engine.h"
 
 extern char DAT_005b4300;
-extern char DAT_0069def0;
-extern char DAT_0069def2;
-extern char DAT_0069defc;
-extern char DAT_0069defd;
 extern short race_index;
 extern unsigned char season_number;
-extern char DAT_006b60d0;
+extern char manufacturer_names;
 extern char text_buffer;
 extern int app_instance;
 extern char s_img63_pcx_007198c0[];
@@ -54,19 +51,19 @@ void FUN_004bf630(void)
     f.local_5a = 0x29;
     f.local_54 = 0;
     for (f.local_50 = 0; f.local_50 < 0x10; f.local_50 = f.local_50 + 1) {
-        if (((rand() * 3) / 0x7fff == 0) && (f.local_150[(char)(&DAT_0069defd)[f.local_50 * 0x20]] == 0))
+        if (((rand() * 3) / 0x7fff == 0) && (f.local_150[engines[f.local_50].manufacturer] == 0))
         {
-            *(short *)(&DAT_0069def2 + f.local_50 * 0x20) = *(short *)(&DAT_0069def2 + f.local_50 * 0x20) + 10
+            engines[f.local_50].horsepower = engines[f.local_50].horsepower + 10
                 ;
-            (&DAT_0069defc)[f.local_50 * 0x20] = 0;
+            engines[f.local_50].age = 0;
             if ((season_number != 9) || (race_index != 0)) {
-                trim_name(&DAT_006b60d0 + (char)(&DAT_0069def0)[f.local_50 * 0x20] * 0x14, f.local_4c);
+                trim_name(&manufacturer_names + engines[f.local_50].name * 0x14, f.local_4c);
                 LoadStringA(app_instance, 0x25f7, &text_buffer, 0xff);
                 f.slot = &text_buffer;
                 sprintf(f.local_140, f.slot, f.local_4c);
                 FUN_004e77e0(&DAT_005b4300, f.local_140);
             }
         }
-        f.local_150[(char)(&DAT_0069defd)[f.local_50 * 0x20]] = 1;
+        f.local_150[engines[f.local_50].manufacturer] = 1;
     }
 }

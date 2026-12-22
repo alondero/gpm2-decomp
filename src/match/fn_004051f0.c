@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004051f0.
 
 extern int framebuffer;
-extern char DAT_006dfb08;
+extern char glyph_index;
 
 void FUN_004051f0(int param_1, int param_2)
 {
@@ -14,5 +14,5 @@ void FUN_004051f0(int param_1, int param_2)
     mm = param_1;
     pp = param_2;
     jj += pp * 640 + mm;
-    *(char *)jj = DAT_006dfb08;
+    *(char *)jj = glyph_index;
 }

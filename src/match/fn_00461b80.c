@@ -6,8 +6,8 @@
 #include "team.h"
 
 extern int unused_0;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
@@ -16,7 +16,7 @@ extern int app_instance;
 extern unsigned char *PTR_s_Electrical_System_0071d330;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00461de0(int param_1);
 int FUN_00461ed0(int param_1);
 int FUN_00462050(int param_1, int param_2);
@@ -36,14 +36,14 @@ void FUN_00461b80(void)
         int local_8;
     } fr;
 
-    fr.local_8 = DAT_0069c994;
-    fr.iVar1 = DAT_0069c998;
+    fr.local_8 = page_choice_1;
+    fr.iVar1 = page_choice_2;
     fr.local_14 = 0;
-    if (DAT_0069c994 == 0) {
-        FUN_0040bd30(0x45);
+    if (page_choice_1 == 0) {
+        draw_page_background(0x45);
     }
     else {
-        FUN_0040bd30(0x41);
+        draw_page_background(0x41);
     }
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3b0d, &text_buffer, 0xff);

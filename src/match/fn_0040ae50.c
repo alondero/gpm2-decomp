@@ -7,7 +7,7 @@ extern unsigned char DAT_00713d58;
 extern unsigned char DAT_00713d5c;
 extern unsigned int DAT_00715404;
 int FUN_0040afc0(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
 void FUN_0040ae50(int param_1)
 {
@@ -17,7 +17,7 @@ void FUN_0040ae50(int param_1)
                 *(unsigned int *)(&DAT_00713d54 + DAT_00715404 * 0x14),
                 *(int *)(&DAT_00713d58 + DAT_00715404 * 0x14) - 1,
                 *(unsigned int *)(&DAT_00713d5c + DAT_00715404 * 0x14));
-            FUN_0044d670(*(int *)(&DAT_00713d50 + DAT_00715404 * 0x14) + 1,
+            refresh_area(*(int *)(&DAT_00713d50 + DAT_00715404 * 0x14) + 1,
                 *(unsigned int *)(&DAT_00713d54 + DAT_00715404 * 0x14),
                 *(int *)(&DAT_00713d58 + DAT_00715404 * 0x14) - 1,
                 *(unsigned int *)(&DAT_00713d5c + DAT_00715404 * 0x14));
@@ -28,7 +28,7 @@ void FUN_0040ae50(int param_1)
                 *(unsigned int *)(&DAT_00713d54 + param_1 * 0x14),
                 *(int *)(&DAT_00713d58 + param_1 * 0x14) - 1,
                 *(unsigned int *)(&DAT_00713d5c + param_1 * 0x14));
-            FUN_0044d670(*(int *)(&DAT_00713d50 + param_1 * 0x14) + 1,
+            refresh_area(*(int *)(&DAT_00713d50 + param_1 * 0x14) + 1,
                 *(unsigned int *)(&DAT_00713d54 + param_1 * 0x14),
                 *(int *)(&DAT_00713d58 + param_1 * 0x14) - 1,
                 *(unsigned int *)(&DAT_00713d5c + param_1 * 0x14));

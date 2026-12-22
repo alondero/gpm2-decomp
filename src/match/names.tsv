@@ -73,3 +73,136 @@ mechanic_names	0x0069dc50	20 bytes each (FUN_0041b680)
 commercial_manager_names	0x006b30e0	20 bytes each (FUN_0041b680)
 page_controls	0x00692f70	190 records of 0x40 bytes; layout in control.h
 panel_controls	0x006e5720	190 records of 0x40 bytes; layout in control.h
+engines	0x0069def0	16 records of 0x20 bytes; layout in engine.h, labels in FUN_00451830
+manufacturer_names	0x006b60d0	20 bytes each, drawn beside "Manufacturer" (FUN_00451a80)
+tracks	0x006b65f0	20 records of 0x94 bytes, saved as 0xb90 bytes (FUN_004b00d0); layout in track.h
+current_track	0x006ac440	copy of the tracks record on show (FUN_004a42c0)
+session_track	0x0066d110	copy of the tracks record being raced or tested on (FUN_004a8720)
+season_tracks	0x0069cf0e	index in tracks for each race of the season (FUN_004deaa0)
+windows	0x0058abc0	7 records of 0x555a bytes; layout in window.h (docs/CONTROL-SYSTEM.md)
+current_window	0x0071b33c	index in windows (FUN_004f81f0)
+window_handle	0x00713d40	Windows handle of the window in front; loaded from windows (FUN_004f81f0)
+page_right_click	0x006909fc	function called on a right click (FUN_00401710, message 0x204)
+page_after_draw	0x006b741c	function called after the controls are drawn (FUN_0044eaf0)
+page_draw	0x00695f00	function that draws the full screen (FUN_0044eaf0)
+page_handler	0x00695f04	function called when a control on a full screen is used (docs/CONTROL-SYSTEM.md)
+page_key_handler	0x00695f08	function called for keys no control takes (FUN_0044fa80)
+panel_draw	0x006be6f0	function that draws the panel (FUN_00406770)
+panel_handler	0x006be6f4	function called when a control in a panel is used (FUN_00406ec0)
+focused_control	0x00695f14	control that space and return press (docs/CONTROL-SYSTEM.md)
+page_flags	0x00690a00	bits: 1 handler is busy, 4 button is held (docs/CONTROL-SYSTEM.md)
+page_event	0x006973c0	why page_handler was called: 3 move, 4 release, 5 press (docs/CONTROL-SYSTEM.md)
+panel_event	0x00715094	the same for panel_handler (FUN_00406ec0, FUN_00407030, FUN_004070e0)
+page_x	0x00695f10	added to the x of each new control (FUN_0044e240)
+page_y	0x00695f18	added to the y of each new control (FUN_0044e240)
+page_width	0x00690a08	0x280 on a full screen; places controls from the right (FUN_0044e240)
+page_height	0x00695ef0	0x1cb on a full screen; places controls from the bottom (FUN_0044e240)
+page_text	0x00690a10	50 bytes for each control on a full screen (FUN_0044f4a0)
+panel_text	0x006dd500	50 bytes for each control in a panel (FUN_00406da0)
+page_choice_1	0x0069c994	what the open screen is about; often a team
+page_choice_2	0x0069c998	what the open screen is about; often a seat or a kind of staff
+page_choice_3	0x0069c99c	what the open screen is about; often a component
+control_pictures	0x006dc704	pictures that add_control gives to each new control (docs/BOOTABLE-SHELL.md)
+track_number	0x00718778	index in tracks plus one of the track in use (FUN_00489800, FUN_004a8720)
+track_points	0x0066d3b4	length of a lap in steps of car.track_position (FUN_00489800)
+target_weather	0x0066d3b6	weather_now moves one step at a time towards it (FUN_0048b350)
+car_count	0x0066d26a	cars scanned in this session; 39 in a race (FUN_00486220)
+currency_glyph	0x0069c874	$, pound or yen as a character of the game's own font (FUN_0043d790)
+currency_symbol	0x00697438	$, pound or yen as a Windows character (FUN_0043d790)
+show_page	0x0044ead0	passes its flags to draw_page
+draw_page	0x0044eaf0	calls page_draw, then draws every control; flag 4 leaves the window alone
+open_page	0x0044e0e0	(draw, handler, key handler) starts a full screen without controls
+add_control	0x0044e240	(value, text, x, y, width, key, ...) docs/BOOTABLE-SHELL.md
+add_hotspot	0x0044e800	(value, x, y, width, height) add_control for an area with no picture
+draw_control	0x0044eb90	(control, flags) docs/BOOTABLE-SHELL.md
+disable_control	0x00450010	sets flag 1 of a control (docs/CONTROL-SYSTEM.md)
+enable_control	0x00450270	clears flag 1 of a control and draws it
+open_panel	0x00405b30	(title, width, height, flags, draw, handler)
+show_panel	0x00406770	draws the frame, calls panel_draw, then draws every control
+close_panel	0x00406e20	docs/BOOTABLE-SHELL.md
+add_panel_control	0x00405f00	add_control for a panel
+add_panel_hotspot	0x00406630	add_hotspot for a panel
+draw_panel_control	0x00406830	draw_control for a panel
+show_message	0x0044d760	(window, text, title, buttons) returns the button pressed
+load_page_picture	0x00411de0	(name, x, y, width, height, flags) reads a .pcx file into the framebuffer
+load_backdrop	0x00411d80	load_page_picture for the whole screen
+no_key_action	0x00407550	empty; page_key_handler of screens that take no keys
+advance_game	0x00409dc0	what leaving a screen does next (docs/BOOTABLE-SHELL.md)
+show_main_page	0x0040b0a0	main interface with the nine toolbar controls (docs/BOOTABLE-SHELL.md)
+set_cursor	0x00509e50	(system cursor number)
+format_money	0x004a6450	(symbol, destination, prefix, amount) puts in the commas
+money_text	0x004a6370	format_money into a buffer of its own
+money_text_2	0x004a63b0	format_money into a second buffer, for messages with two amounts
+draw_money	0x004a61e0	(prefix, amount, x, y, style)
+shade_area	0x00409ad0	(x, y, width, height, shade) copies from saved_screen through a colour table
+fill_area	0x00427b70	(x, y, width, height, colour)
+draw_bar	0x00476150	(x, y, width, height, value, maximum, flags) bar that changes colour along its length
+draw_aligned_text	0x0040d810	(text, x, y, colour, width, flags) flag 2 ends at x, flag 4 centres on x
+restore_screen	0x00412760	copies all of saved_screen to the framebuffer
+find_designer	0x00441650	index in designers of a team's chief designer
+find_engineer	0x004416b0	index in engineers of a team's chief engineer
+find_mechanic	0x00441710	index in mechanics of a team's chief mechanic
+find_commercial_manager	0x00441770	index in commercial_managers of a team's commercial manager
+newest_part	0x004c9950	(team, component) last part number the team owns; 16 ends the list
+store_window	0x004f7d80	(index, handle) saves the state of the screen in windows
+restore_window	0x004f81f0	(index) brings the state back
+activate_window	0x004f50e0	(index) brings the window to the front and restores its state
+find_window	0x004f58c0	(kind) gives the index in windows, or -1
+push_window	0x004f86d0	(index) restores a window after stacking the current one
+pop_window	0x004f8830	goes back to the window push_window left
+centre_window	0x00503930	(window) places it in the middle of the desktop
+load_team_logo	0x0040d760	loads the player's block of compicon.edy
+play_commentary	0x004b4010	docs/RACE-CAR-STATE.md
+send_mail	0x004de2e0	(team, ?, kind, values ending in -1) up to 70 messages a team; string 0x101e "Mail Query"
+team_car	0x004a1f20	(seat, team) gives the index in cars; the car on show when that one is out
+stop_race_clock	0x00487760	docs/RACE-CAR-STATE.md
+resume_race_clock	0x004875a0	docs/RACE-CAR-STATE.md
+race_results	0x0066dc40	result.h
+race_finishers	0x0069cbb0	result.h
+finisher_count	0x0069cebc	rows used in race_finishers (FUN_004c5be0)
+pole_driver	0x00638ba7	index in drivers of who took pole (FUN_004b82a0)
+points_for_place	0x006b37d0	championship points for each finishing place; 21 shorts (FUN_004c5be0)
+points_for_pole	0x006b37fa	championship points pole_driver gets (FUN_004c5be0)
+page_button_pictures	0x006e8ed0	buffer each screen loads its own button pictures into, such as pitbutts.edy (FUN_004618a0)
+common_button_pictures	0x006be738	button pictures loaded once at the start (docs/BOOTABLE-SHELL.md)
+scratch_buffer	0x00713cf0	general buffer for pictures and copies (FUN_004498b0, FUN_00414540)
+glyph_index	0x006dfb08	character being drawn, less 0x20 (docs/BOOTABLE-SHELL.md)
+glyph_x	0x006e5714	where the character being drawn goes (docs/BOOTABLE-SHELL.md)
+glyph_y	0x006e5718	where the character being drawn goes (docs/BOOTABLE-SHELL.md)
+game_difficulty	0x00716256	chosen on the SELECT DIFFICULTY panel (FUN_00449c40)
+race_team	0x00638cf0	team whose cars the race screen shows (FUN_00486220)
+commentary_text	0x005caf70	names of the sound files that make up one commentary line (FUN_004b6450)
+game_options	0x006b4754	one bit for each switch on the options panel; bit 0 is music (FUN_0040e0e0, FUN_004b3530)
+race_flags	0x0066e508	bit 0x100 while the race clock runs (FUN_00487760); bit 8 docs/RACE-CAR-STATE.md
+car_incident	0x00647460	what happened to each car; 0 is nothing (docs/RACE-CAR-STATE.md)
+mail_count	0x005c80e0	messages each team holds, up to 70 (FUN_004de2e0)
+panel_title	0x00713d00	title open_panel was given
+draw_page_background	0x0040bd30	(number) loads the background picture that belongs to a screen
+add_icon_bar	0x004508b0	adds the row of up to ten small icons at the top of a screen
+icon_bar_action	0x00450ad0	handles a click on the icons add_icon_bar made
+ignore_key	0x0040bd00	page_key_handler that throws pressed_key away
+add_panel_buttons	0x00405c90	(mask) adds the standard OK and Cancel buttons (docs/BOOTABLE-SHELL.md)
+add_panel_area	0x004066f0	(value, left, top, right, bottom) add_panel_hotspot by its corners
+refresh_area	0x0044d670	passes its arguments to show_area
+refresh_panel	0x00407470	copies the panel from the framebuffer to the window
+draw_bevel	0x00407de0	(left, top, right, bottom, colour, colour, flags) four lines; flag 1 swaps the colours
+fade_to_black	0x004a2100	(function) darkens the palette in 22 steps, then calls the function
+start_timer	0x004077d0	(function, times a second, slot)
+start_page_timer	0x00407790	(function, times a second) start_timer in slot 0
+stop_page_timer	0x00407920	stops the timer in slot 0
+draw_panel_title	0x00411340	draws panel_title across the top of the panel
+palette_is_black	0x004112e0	1 when colour 0x68 has no red (FUN_004a2100 leaves it so)
+prefixed_money_text	0x004a63f0	(prefix, amount) money_text with words in front, in the game's font
+car_is_running	0x0051ef20	(car) 0 for the four states of a car that is out
+find_control	0x0044ff50	(value) index of the control that holds it, or -1
+control_under_mouse	0x0044fce0	index in page_controls, or 9999
+show_page_busy	0x0044ea90	show_page with the hourglass cursor while it draws
+load_helmet	0x00414540	(driver) loads a helmet picture into scratch_buffer
+helmet_number	0x00414580	(driver) block in helm1.edy
+last_name	0x00520450	(name) the part after the last space
+send_race_action	0x00532960	tells the other players in a network race (docs/RACE-CAR-STATE.md)
+part_name	0x0045b630	(team, car, component, part, destination) also gives the part fitted now
+play_music	0x004b3530	(number) sound file named by string 16999 + number
+team_bar_shown	0x007153fc	FUN_0040d630 draws the track name and the team's box at the top only when this is set
+draw_coloured_panel_text	0x00427c40	(text, x, y, colour) draw_panel_text in another colour
+frame_controls	0x0044ad40	(first, last, flags) draws a frame around the controls from first to last

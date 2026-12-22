@@ -5,15 +5,15 @@
 
 extern int unused_0;
 extern short DAT_00645d02;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_00713cf0;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int scratch_buffer;
 extern int load_file_block();
 extern int draw_picture();
 extern int show_area();
 extern int fitted_part();
 extern int FUN_0046ecc0();
-extern int FUN_004c9950();
+extern int newest_part();
 extern int sprintf();
 extern int strcpy();
 
@@ -74,10 +74,10 @@ void FUN_00454a30(int param_1, int param_2, int param_3)
     _f.local_4 = 0x4b;
     for (; ((&param_2)[0] + 0) >= _f.local_6c; _f.local_6c++) {
         if (DAT_00645d02 == 6) {
-            _f.local_68 = FUN_004c9950(DAT_0069c994, _f.local_6c + 0xb);
+            _f.local_68 = newest_part(page_choice_1, _f.local_6c + 0xb);
         }
         else {
-            _f.local_68 = fitted_part(DAT_0069c994, DAT_0069c998, _f.local_6c + 0xb, 0, 2);
+            _f.local_68 = fitted_part(page_choice_1, page_choice_2, _f.local_6c + 0xb, 0, 2);
         }
         sprintf((int)_f.local_4c, "extover%d.edy", _f.local_6c);
         switch (_f.local_6c) {
@@ -90,10 +90,10 @@ void FUN_00454a30(int param_1, int param_2, int param_3)
             _f.local_5c = 0x8c;
             break;
         case 7:
-            _f.local_68 = fitted_part(DAT_0069c994, DAT_0069c998, 0xd, 0, 2);
+            _f.local_68 = fitted_part(page_choice_1, page_choice_2, 0xd, 0, 2);
             strcpy((int)_f.local_4c, "extover2.edy");
         case 2:
-            if (chassis[DAT_0069c994][DAT_0069c998].part[18] == 1) {
+            if (chassis[page_choice_1][page_choice_2].part[18] == 1) {
                 strcpy((int)_f.local_4c, "extovera.edy");
             }
             _f.local_58 = 0xf2;
@@ -120,8 +120,8 @@ void FUN_00454a30(int param_1, int param_2, int param_3)
             break;
         }
         if (_f.local_58 != 0) {
-            load_file_block((int)_f.local_4c, DAT_00713cf0, (unsigned short)((_f.local_54 & 0xffff) * (_f.local_50 & 0xffff)), _f.local_68);
-            draw_picture(0, _f.local_58, _f.local_5c, _f.local_50, _f.local_54, DAT_00713cf0);
+            load_file_block((int)_f.local_4c, scratch_buffer, (unsigned short)((_f.local_54 & 0xffff) * (_f.local_50 & 0xffff)), _f.local_68);
+            draw_picture(0, _f.local_58, _f.local_5c, _f.local_50, _f.local_54, scratch_buffer);
             _f.local_34 = (&_f.local_34)[0] < _f.local_58 ? (&_f.local_34)[0] : _f.local_58;
             _f.local_38 = (&_f.local_38)[0] < _f.local_5c ? (&_f.local_38)[0] : _f.local_5c;
             _f.local_60 = _f.local_50 * 1 + _f.local_58 > _f.local_60 ? _f.local_50 * 1 + _f.local_58 : _f.local_60;

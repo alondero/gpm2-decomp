@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern short player_team;
 extern char text_colour;
 extern char s__d____00717e50[];
@@ -22,11 +22,11 @@ void FUN_00476520(int param_1)
         int local_8;
     } s;
 
-    s.sVar1 = teams[player_team].line_share[DAT_0069c994].overall;
-    if (DAT_0069c994 == 0) {
+    s.sVar1 = teams[player_team].line_share[page_choice_1].overall;
+    if (page_choice_1 == 0) {
         s.local_34 = 0xc5;
     }
-    else if (DAT_0069c994 == 1) {
+    else if (page_choice_1 == 1) {
         s.local_34 = 0xa8;
     }
     else {

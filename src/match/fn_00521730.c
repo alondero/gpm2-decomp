@@ -9,14 +9,14 @@
 
 extern int unused_0;
 extern int DAT_00638ba8;
-extern char DAT_00647460;
+extern char car_incident;
 extern char DAT_00651254;
 extern char DAT_00651256;
 extern char DAT_00651258;
 extern char DAT_0065125a;
 extern char DAT_0065125c;
 extern short DAT_0066d252;
-extern short DAT_0066d26a;
+extern short car_count;
 int rand();
 
 void FUN_00521730(void)
@@ -100,14 +100,14 @@ void FUN_00521730(void)
     for (f.inner = 0; f.inner < 0x27; f.inner = f.inner + 1) {
         cars[f.indices[f.inner]].position = (short)f.inner;
     }
-    for (f.final_loop = 0; f.final_loop < DAT_0066d26a; f.final_loop = f.final_loop + 1) {
+    for (f.final_loop = 0; f.final_loop < car_count; f.final_loop = f.final_loop + 1) {
         if ((cars[f.final_loop].state == 0x96) &&
             ((int)*(short *)(&DAT_00651254 + f.final_loop * 0xe) < DAT_0066d252 - 4)) {
-            (&DAT_00647460)[f.final_loop] = (char)((rand() << 4) / 0x7fff);
-            if (((&DAT_00647460)[f.final_loop] == 0) ||
-                ((((&DAT_00647460)[f.final_loop] == '\r' || ((&DAT_00647460)[f.final_loop] == 14)) ||
-                ((&DAT_00647460)[f.final_loop] == 'G')))) {
-                (&DAT_00647460)[f.final_loop] = 10;
+            (&car_incident)[f.final_loop] = (char)((rand() << 4) / 0x7fff);
+            if (((&car_incident)[f.final_loop] == 0) ||
+                ((((&car_incident)[f.final_loop] == '\r' || ((&car_incident)[f.final_loop] == 14)) ||
+                ((&car_incident)[f.final_loop] == 'G')))) {
+                (&car_incident)[f.final_loop] = 10;
             }
             cars[f.final_loop].state = 0x82;
         }

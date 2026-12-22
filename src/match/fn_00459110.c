@@ -4,8 +4,8 @@
 extern short DAT_00645d02;
 extern char DAT_00692f74[];
 extern char DAT_00692f78[];
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char DAT_0069f050[];
 extern char text_buffer[];
 extern short player_team;
@@ -18,12 +18,12 @@ extern char DAT_0071e6f8[];
 extern int draw_text();
 extern int text_width();
 extern int draw_picture();
-extern int FUN_0040bd30();
+extern int draw_page_background();
 extern int FUN_00454370();
 extern int FUN_00459650();
 extern int FUN_0045a1d0();
 extern int FUN_004654a0();
-extern int FUN_00476150();
+extern int draw_bar();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
@@ -97,17 +97,17 @@ void FUN_00459110(void)
     _f.local_50 = 0;
     _f.local_44 = 0;
     _f.local_43 = 0;
-    FUN_0040bd30(0xa);
+    draw_page_background(0xa);
     FUN_004654a0();
     text_colour = 0xe0;
-    FUN_0045a1d0(DAT_0069c994, DAT_0069c998, 0xf, 0x31, 0);
+    FUN_0045a1d0(page_choice_1, page_choice_2, 0xf, 0x31, 0);
     _f.local_7c = 5;
     for (; _f.local_84 < 9; _f.local_84++) {
         text_colour = 0xb;
         _f.local_8 = *(int *)((char *)&_f.local_34 + _f.local_84 * 4) + 0x1e;
         draw_text(*(int *)(DAT_0071e6f8 + _f.local_84 * 4), _f.local_8 - (text_width(*(int *)(DAT_0071e6f8 + _f.local_84 * 4), 0) >> 1), *(int *)((char *)&_f.local_74 + _f.local_84 * 4) - 0x12, 0);
-        if (player_team == DAT_0069c994 || DAT_0071505c != 0 || DAT_00645d02 == 6) {
-            _f.local_80 = *(unsigned char *)(DAT_0069f050 + _f.local_84 + DAT_0069c994 * 0xe78);
+        if (player_team == page_choice_1 || DAT_0071505c != 0 || DAT_00645d02 == 6) {
+            _f.local_80 = *(unsigned char *)(DAT_0069f050 + _f.local_84 + page_choice_1 * 0xe78);
             LoadStringA(app_instance, 0x23a4, (int)text_buffer, 0xff);
             _f.local_94 = (int)text_buffer;
             sprintf((int)_f.local_40, _f.local_94, _f.local_80 / 0xa);
@@ -116,7 +116,7 @@ void FUN_00459110(void)
             strcpy((int)_f.local_40, (int)DAT_00717958);
             _f.local_80 = 0x64;
             _f.local_78 = *(int *)((char *)&_f.local_74 + _f.local_84 * 4) + 0x2f;
-            _f.local_4c = *(unsigned char *)(DAT_0069f050 + _f.local_84 + DAT_0069c994 * 0xe78);
+            _f.local_4c = *(unsigned char *)(DAT_0069f050 + _f.local_84 + page_choice_1 * 0xe78);
             _f.local_48 = *(unsigned char *)(DAT_0069f050 + _f.local_84 + player_team * 0xe78);
             if ((_f.local_48 + 0) == _f.local_4c) {
                 _f.local_44 = 0x3d;
@@ -141,11 +141,11 @@ void FUN_00459110(void)
             draw_text((int)&_f.local_44, _f.local_8 + 0x2a, _f.local_78 - 1, _f.local_4);
             text_colour = (char)_f.local_c;
         }
-        FUN_00476150(_f.local_8 - 0x24, *(int *)((char *)&_f.local_74 + _f.local_84 * 4) + 0x2f, 0x46, 0xc, _f.local_80, 0x64, 4);
+        draw_bar(_f.local_8 - 0x24, *(int *)((char *)&_f.local_74 + _f.local_84 * 4) + 0x2f, 0x46, 0xc, _f.local_80, 0x64, 4);
         draw_text((int)_f.local_40, _f.local_8 - (text_width((int)_f.local_40, 0) >> 1), *(int *)((char *)&_f.local_74 + _f.local_84 * 4) + 0x2e, 0);
         FUN_00459650(_f.local_84, 0);
         if (DAT_00645d02 == 6) {
-            _f.local_90 = *(unsigned char *)(DAT_0069f050 + _f.local_84 + DAT_0069c994 * 0xe78);
+            _f.local_90 = *(unsigned char *)(DAT_0069f050 + _f.local_84 + page_choice_1 * 0xe78);
             _f.local_8c = *(unsigned char *)(DAT_0069f050 + _f.local_84 + player_team * 0xe78);
             if ((_f.local_8c + 0) < _f.local_90) {
                 _f.local_88 = 0;

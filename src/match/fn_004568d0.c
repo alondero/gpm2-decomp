@@ -1,15 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004568d0.
 
-extern short DAT_0069cf0e;
+#include "track.h"
+
+extern short season_tracks;
 extern short race_index;
-extern char DAT_006b6668;
 
 int FUN_004568d0(int param_1)
 {
     int iVar1;
 
-    iVar1 = (unsigned char)(&DAT_006b6668)[(short)(&DAT_0069cf0e)[race_index] * 0x94];
+    iVar1 = tracks[(short)(&season_tracks)[race_index]].laps;
     iVar1 = iVar1 + 1;
     iVar1 = iVar1 * param_1;
     iVar1 = iVar1 / 100;

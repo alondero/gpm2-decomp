@@ -5,8 +5,8 @@
 
 extern unsigned char DAT_0069c8b8;
 extern int panel_control;
-extern char DAT_00716256;
-extern int FUN_00406e20();
+extern char game_difficulty;
+extern int close_panel();
 extern int FUN_00444910();
 extern int FUN_004449a0();
 extern int FUN_00446130();
@@ -26,10 +26,10 @@ void FUN_004467f0(void)
         _f.local_8 = FUN_004449a0(0);
         teams[_f.local_8].control = 0;
         teams[DAT_0069c8b8].control = 1;
-        teams[DAT_0069c8b8].difficulty = DAT_00716256;
+        teams[DAT_0069c8b8].difficulty = game_difficulty;
         FUN_00444910();
     case 1:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_00446130();
         return;
     default:

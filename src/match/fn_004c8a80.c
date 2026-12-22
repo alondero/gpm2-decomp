@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004c8a80.
 
 extern char races_in_season[];
-extern char DAT_0069cf0e[];
+extern char season_tracks[];
 extern char DAT_0069cf10[];
 extern short race_index;
 extern unsigned char season_number;
@@ -38,7 +38,7 @@ void FUN_004c8a80(void)
     goto LAB_004c8b94;
     _f.local_74 = rand() * 0x14 / 0x7fff;
     for (_f.local_70 = 0; *(unsigned char *)races_in_season > _f.local_70; _f.local_70++) {
-        if (*(short *)(DAT_0069cf0e + _f.local_70 * 2) == _f.local_74) {
+        if (*(short *)(season_tracks + _f.local_70 * 2) == _f.local_74) {
             _f.local_70 = 0;
             _f.local_74++;
             if (_f.local_74 == 0x14) {
@@ -49,9 +49,9 @@ void FUN_004c8a80(void)
     *(char *)races_in_season = 0x11;
     _f.local_78 = rand() * 0x11 / 0x7fff;
     for (_f.local_70 = 0x10; _f.local_78 < _f.local_70; _f.local_70--) {
-        *(short *)(DAT_0069cf0e + _f.local_70 * 2) = *(short *)(races_in_season + _f.local_70 * 2);
+        *(short *)(season_tracks + _f.local_70 * 2) = *(short *)(races_in_season + _f.local_70 * 2);
     }
-    *(short *)(DAT_0069cf0e + _f.local_78 * 2) = _f.local_74;
+    *(short *)(season_tracks + _f.local_78 * 2) = _f.local_74;
     goto LAB_004c8c0b;
 LAB_004c8b94:
     ;
@@ -60,9 +60,9 @@ LAB_004c8b94:
         do {
             _f.local_78 = (rand() << 4) / 0x7fff;
         } while (_f.local_78 == _f.local_18);
-        _f.local_74 = *(short *)(DAT_0069cf0e + _f.local_78 * 2);
+        _f.local_74 = *(short *)(season_tracks + _f.local_78 * 2);
         for (_f.local_70 = _f.local_78; _f.local_70 < 0x11; _f.local_70++) {
-            *(short *)(DAT_0069cf0e + _f.local_70 * 2) = *(short *)(DAT_0069cf10 + _f.local_70 * 2);
+            *(short *)(season_tracks + _f.local_70 * 2) = *(short *)(DAT_0069cf10 + _f.local_70 * 2);
         }
     }
 LAB_004c8c0b:
@@ -72,7 +72,7 @@ LAB_004c8c0b:
     } while (_f.local_8 == _f.local_18);
     _f.local_10 = rand() * 0x14 / 0x7fff;
     for (_f.local_70 = 0; *(unsigned char *)races_in_season > _f.local_70; _f.local_70++) {
-        if (*(short *)(DAT_0069cf0e + _f.local_70 * 2) == _f.local_10 || (_f.local_74 + 0) == _f.local_10 || *(short *)(DAT_0069cf0e + _f.local_18 * 2) == _f.local_10 || *(short *)(DAT_0069cf0e + _f.local_8 * 2) == _f.local_10) {
+        if (*(short *)(season_tracks + _f.local_70 * 2) == _f.local_10 || (_f.local_74 + 0) == _f.local_10 || *(short *)(season_tracks + _f.local_18 * 2) == _f.local_10 || *(short *)(season_tracks + _f.local_8 * 2) == _f.local_10) {
             _f.local_70 = 0;
             _f.local_10++;
             if (_f.local_10 == 0x14) {
@@ -80,12 +80,12 @@ LAB_004c8c0b:
             }
         }
     }
-    _f.local_6c = *(short *)(DAT_0069cf0e + _f.local_18 * 2);
-    *(short *)(DAT_0069cf0e + _f.local_18 * 2) = _f.local_10;
+    _f.local_6c = *(short *)(season_tracks + _f.local_18 * 2);
+    *(short *)(season_tracks + _f.local_18 * 2) = _f.local_10;
     if (rand() * 0x64 / 0x7fff < 0x1e) {
         _f.local_c = rand() * 0x14 / 0x7fff;
         for (_f.local_70 = 0; *(unsigned char *)races_in_season > _f.local_70; _f.local_70++) {
-            if (*(short *)(DAT_0069cf0e + _f.local_70 * 2) == _f.local_c || _f.local_74 == _f.local_c || (_f.local_c + 0) == _f.local_10 || (_f.local_6c + 0) == _f.local_c || *(short *)(DAT_0069cf0e + _f.local_18 * 2) == _f.local_c || *(short *)(DAT_0069cf0e + _f.local_8 * 2) == _f.local_c) {
+            if (*(short *)(season_tracks + _f.local_70 * 2) == _f.local_c || _f.local_74 == _f.local_c || (_f.local_c + 0) == _f.local_10 || (_f.local_6c + 0) == _f.local_c || *(short *)(season_tracks + _f.local_18 * 2) == _f.local_c || *(short *)(season_tracks + _f.local_8 * 2) == _f.local_c) {
                 _f.local_70 = 0;
                 _f.local_c++;
                 if (_f.local_c == 0x14) {
@@ -93,26 +93,26 @@ LAB_004c8c0b:
                 }
             }
         }
-        _f.local_4 = *(short *)(DAT_0069cf0e + _f.local_8 * 2);
-        *(short *)(DAT_0069cf0e + _f.local_8 * 2) = _f.local_c;
+        _f.local_4 = *(short *)(season_tracks + _f.local_8 * 2);
+        *(short *)(season_tracks + _f.local_8 * 2) = _f.local_c;
     }
     memset((int)_f.local_68, 0, 0x50);
     for (_f.local_70 = 0; *(unsigned char *)races_in_season > _f.local_70; _f.local_70++) {
-        (*(int *)(_f.local_68 + *(short *)(DAT_0069cf0e + _f.local_70 * 2) * 4))++;
+        (*(int *)(_f.local_68 + *(short *)(season_tracks + _f.local_70 * 2) * 4))++;
     }
     for (_f.local_70 = 0; *(unsigned char *)races_in_season > _f.local_70; _f.local_70++) {
-        if (*(int *)(_f.local_68 + *(short *)(DAT_0069cf0e + _f.local_70 * 2) * 4) > 1) {
+        if (*(int *)(_f.local_68 + *(short *)(season_tracks + _f.local_70 * 2) * 4) > 1) {
             for (_f.local_7c = 0; _f.local_7c < 0x14; _f.local_7c++) {
                 if (*(int *)(_f.local_68 + _f.local_7c * 4) == 0) {
-                    if (*(short *)(DAT_0069cf0e + _f.local_70 * 2) == _f.local_10) {
-                        _f.local_10 = *(short *)(DAT_0069cf0e + _f.local_70 * 2);
+                    if (*(short *)(season_tracks + _f.local_70 * 2) == _f.local_10) {
+                        _f.local_10 = *(short *)(season_tracks + _f.local_70 * 2);
                     }
                     else {
-                        if (*(short *)(DAT_0069cf0e + _f.local_70 * 2) == _f.local_c) {
-                            _f.local_c = *(short *)(DAT_0069cf0e + _f.local_70 * 2);
+                        if (*(short *)(season_tracks + _f.local_70 * 2) == _f.local_c) {
+                            _f.local_c = *(short *)(season_tracks + _f.local_70 * 2);
                         }
                     }
-                    *(short *)(DAT_0069cf0e + _f.local_70 * 2) = _f.local_7c;
+                    *(short *)(season_tracks + _f.local_70 * 2) = _f.local_7c;
                     (*(int *)(_f.local_68 + _f.local_7c * 4))++;
                     break;
                 }

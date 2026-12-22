@@ -4,18 +4,18 @@
 #include "car.h"
 
 extern int network_mode;
-extern short DAT_0066d26a;
+extern short car_count;
 extern char DAT_0066d3b2;
 extern int active_control;
 extern char DAT_00718788;
 char FUN_00403630(int param_1, int param_2, int param_3, int param_4);
 int FUN_004805b0(void);
-void FUN_0044ead0(int param_1);
+void show_page(int param_1);
 int FUN_00484ef0(void);
 int FUN_00485690(unsigned int param_1);
 unsigned int FUN_00485fc0(int param_1);
-int FUN_004875a0(void);
-int FUN_004f81f0(int param_1);
+int resume_race_clock(void);
+int restore_window(int param_1);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 
 void FUN_00485500(void)
@@ -28,7 +28,7 @@ void FUN_00485500(void)
 
     switch (active_control) {
     case 1:
-        for (frame.index = (int)DAT_0066d26a - 1; frame.index >= 0; frame.index = frame.index - 1) {
+        for (frame.index = (int)car_count - 1; frame.index >= 0; frame.index = frame.index - 1) {
             if (FUN_00485fc0(frame.index) != 0) {
                 if (FUN_00403630(cars[frame.index].x - 1,
                     cars[frame.index].y - 1,
@@ -45,7 +45,7 @@ void FUN_00485500(void)
             DAT_00718788 = 0;
         }
         FUN_00484ef0();
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     default:
         DAT_0066d3b2 = 0;
@@ -55,8 +55,8 @@ void FUN_00485500(void)
             send_packet(0x1d, 0, 0xfe, 0, &frame.packettype, 8);
         }
         FUN_004805b0();
-        FUN_004f81f0(0);
-        FUN_004875a0();
+        restore_window(0);
+        resume_race_clock();
         break;
     }
 }

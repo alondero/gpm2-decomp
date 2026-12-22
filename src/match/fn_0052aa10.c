@@ -3,13 +3,13 @@
 
 extern short focus_car;
 extern unsigned char DAT_0067db2a;
-extern int DAT_0069c994;
-extern int DAT_006be738;
-extern int DAT_006dc704;
-extern int DAT_006e8ed0;
+extern int page_choice_1;
+extern int common_button_pictures;
+extern int control_pictures;
+extern int page_button_pictures;
 void FUN_0050ac70();
 void FUN_004f8bf0();
-void FUN_00411d80();
+void load_backdrop();
 void FUN_0052aa70();
 
 void FUN_0052aa10()
@@ -17,9 +17,9 @@ void FUN_0052aa10()
     FUN_0050ac70();
     FUN_004f8bf0();
     DAT_0067db2a = 0;
-    DAT_0069c994 = focus_car;
-    DAT_006dc704 = DAT_006e8ed0;
-    DAT_006dc704 = DAT_006be738;
-    FUN_00411d80("dumgame.pcx", 4);
+    page_choice_1 = focus_car;
+    control_pictures = page_button_pictures;
+    control_pictures = common_button_pictures;
+    load_backdrop("dumgame.pcx", 4);
     FUN_0052aa70(focus_car);
 }

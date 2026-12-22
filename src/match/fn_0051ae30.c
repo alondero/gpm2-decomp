@@ -8,7 +8,7 @@ extern int unused_0;
 extern int unused_1;
 extern int unused_2;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern char team_names[];
 extern char text_buffer[];
 extern char text_colour;
@@ -143,7 +143,7 @@ void FUN_0051ae30(void)
         }
         _f.local_dc = _f.local_1b8 + 0x98;
         _f.local_184 = *(int *)(_f.local_178 + _f.local_180 * 4);
-        if ((DAT_0066e508 & 8) != 0 && (_f.local_184 < 0 || _f.local_184 > 0xb)) {
+        if ((race_flags & 8) != 0 && (_f.local_184 < 0 || _f.local_184 > 0xb)) {
             continue;
         }
         if (cars[_f.local_184].status == session_type || cars[_f.local_184].status == session_type + 0x14) {
@@ -180,7 +180,7 @@ void FUN_0051ae30(void)
             draw_text((int)_f.local_34, _f.local_3c + 0x12e - text_width((int)_f.local_34, 0), _f.local_dc, 0);
         }
     }
-    if ((DAT_0066e508 & 8) != 0) {
+    if ((race_flags & 8) != 0) {
     }
     else {
         _f.local_180 = 0;

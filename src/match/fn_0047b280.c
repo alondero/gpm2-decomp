@@ -10,7 +10,7 @@ extern char DAT_0067dc10;
 extern char DAT_0067dc25;
 extern unsigned char DAT_0067dc30;
 extern char DAT_0067dc40;
-extern int DAT_0069c99c;
+extern int page_choice_3;
 extern char DAT_006b2e40;
 extern char text_buffer;
 extern short player_team;
@@ -24,14 +24,14 @@ extern char DAT_00717f90;
 extern char DAT_00717fe8;
 extern char DAT_00718040;
 extern char DAT_00718098;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00405c90(unsigned char param_1);
-int FUN_00406630(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
-int FUN_00406770(unsigned char param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int add_panel_buttons(unsigned char param_1);
+int add_panel_hotspot(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5);
+int show_panel(unsigned char param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ff50(int param_1);
-int FUN_00450010(int param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int find_control(int param_1);
+int disable_control(int param_1);
 int FUN_0047b670(void);
 int FUN_0047b800(void);
 unsigned int FUN_0047e350(int param_1, unsigned int param_2);
@@ -74,7 +74,7 @@ void FUN_0047b280(void)
     for (f.local_50 = 0; f.local_50 < 0x1a; f.local_50 = f.local_50 + 1) {
         if (FUN_0047e350((int)player_team, f.local_50, 1) == 1) {
             *(unsigned int *)(&DAT_0067dc40 + f.local_8 * 4) =
-                FUN_0047e590((int)player_team, f.local_50, DAT_0069c99c);
+                FUN_0047e590((int)player_team, f.local_50, page_choice_3);
             if (*(int *)(&DAT_00717ec8 + *(short *)(&DAT_006b2e40 + f.local_50 * 0x1a) * 4) == 0) {
                 f.local_c = 4;
             }
@@ -106,27 +106,27 @@ void FUN_0047b280(void)
         f.vv = (int)&title_buffer;
         LoadStringA(app_instance, 0x1f72, &text_buffer, 0xff);
         f.ff = (int)&text_buffer;
-        FUN_0044d760(main_window, f.ff, f.vv, 0);
-        FUN_00450010(FUN_0044ff50(DAT_0069c99c));
-        restore_area(*(unsigned int *)(&DAT_00717f90 + DAT_0069c99c * 4),
-            *(unsigned int *)(&DAT_00717fe8 + DAT_0069c99c * 4),
-            *(unsigned int *)(&DAT_00718040 + DAT_0069c99c * 4),
-            *(unsigned int *)(&DAT_00718098 + DAT_0069c99c * 4));
-        show_area(*(unsigned int *)(&DAT_00717f90 + DAT_0069c99c * 4),
-            *(unsigned int *)(&DAT_00717fe8 + DAT_0069c99c * 4),
-            *(unsigned int *)(&DAT_00718040 + DAT_0069c99c * 4),
-            *(unsigned int *)(&DAT_00718098 + DAT_0069c99c * 4));
+        show_message(main_window, f.ff, f.vv, 0);
+        disable_control(find_control(page_choice_3));
+        restore_area(*(unsigned int *)(&DAT_00717f90 + page_choice_3 * 4),
+            *(unsigned int *)(&DAT_00717fe8 + page_choice_3 * 4),
+            *(unsigned int *)(&DAT_00718040 + page_choice_3 * 4),
+            *(unsigned int *)(&DAT_00718098 + page_choice_3 * 4));
+        show_area(*(unsigned int *)(&DAT_00717f90 + page_choice_3 * 4),
+            *(unsigned int *)(&DAT_00717fe8 + page_choice_3 * 4),
+            *(unsigned int *)(&DAT_00718040 + page_choice_3 * 4),
+            *(unsigned int *)(&DAT_00718098 + page_choice_3 * 4));
     }
     else {
         DAT_0067dc25 = 0;
         LoadStringA(app_instance, 0x18a6, &text_buffer, 0xff);
         f.ss = (int)&text_buffer;
-        FUN_00405b30(f.ss, 0x140, 0x180, 4, FUN_0047b670, FUN_0047b800);
-        FUN_00405c90(2);
+        open_panel(f.ss, 0x140, 0x180, 4, FUN_0047b670, FUN_0047b800);
+        add_panel_buttons(2);
         for (f.local_50 = 0; f.local_50 < 10; f.local_50 = f.local_50 + 1) {
-            FUN_00406630((&DAT_0067dc30)[f.local_50], 0x12, f.local_50 * 0x12 + 0x32, panel_width - 0x24, 0x12);
+            add_panel_hotspot((&DAT_0067dc30)[f.local_50], 0x12, f.local_50 * 0x12 + 0x32, panel_width - 0x24, 0x12);
             panel_controls[panel_control_count - 1].key = f.local_4c[f.local_50];
         }
-        FUN_00406770(0);
+        show_panel(0);
     }
 }

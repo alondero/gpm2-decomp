@@ -5,7 +5,7 @@
 
 extern short focus_car;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 int FUN_004a1850(void);
 unsigned int FUN_004c3230(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
 int FUN_00520490(unsigned int param_1, int param_2);
@@ -38,13 +38,13 @@ void FUN_004a18f0(int param_1)
         memcpy((void *)((int)cars[param_1].best_zone),
             (void *)((int)cars[param_1].lap_zone), 0x118);
     }
-    if (((DAT_0066e508 & 8) != 0) && (2 < cars[param_1].laps_since_pit)) {
+    if (((race_flags & 8) != 0) && (2 < cars[param_1].laps_since_pit)) {
         FUN_00520490(local_c, param_1);
     }
     cars[param_1].sample_count = 0;
     memset((void *)((int)cars[param_1].lap_speed), 0, 0x118);
     memset((void *)((int)cars[param_1].lap_zone), 0, 4);
-    if (((DAT_0066e508 & 7) != 3) && (focus_car == param_1)) {
+    if (((race_flags & 7) != 3) && (focus_car == param_1)) {
         FUN_004a1850();
     }
 }

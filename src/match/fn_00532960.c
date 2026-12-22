@@ -7,15 +7,15 @@
 extern int network_mode;
 extern short DAT_0066d40a;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 void FUN_005329d0();
 
-void FUN_00532960(int param_1, int param_2, int param_3, int param_4, int param_5)
+void send_race_action(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
     if (network_mode == 0 || (DAT_0066d40a == 0 && session_type != 5)) {
         return;
     }
-    if ((DAT_0066e508 & 8) != 0) {
+    if ((race_flags & 8) != 0) {
         return;
     }
     FUN_005329d0(param_1, param_2, param_3, param_4, param_5);

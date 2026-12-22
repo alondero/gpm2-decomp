@@ -6,8 +6,8 @@
 #include "team.h"
 
 extern unsigned int network_mode;
-extern unsigned int DAT_0069c998;
-extern unsigned int DAT_0069c99c;
+extern unsigned int page_choice_2;
+extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
@@ -15,7 +15,7 @@ extern unsigned int app_instance;
 int FUN_0042cc20(void);
 int FUN_0043b8a0(void);
 int FUN_00444910(void);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_004a3d60(void);
 int FUN_004ab610(void);
 int FUN_004ce500(void);
@@ -34,18 +34,18 @@ void FUN_004cf1e0(void)
         for (local.index = 0; local.index < 4; local.index = local.index + 1) {
             teams[local.index].control = 0;
         }
-        DAT_0069c99c = 0;
+        page_choice_3 = 0;
         FUN_00504cf0();
     }
-    teams[DAT_0069c998].control = 0;
-    if (DAT_0069c99c == 0x16) {
+    teams[page_choice_2].control = 0;
+    if (page_choice_3 == 0x16) {
         LoadStringA(app_instance, 0x1b59, &title_buffer, 0xff);
         local.first_string = (char *)&title_buffer;
         LoadStringA(app_instance, 7000, &text_buffer, 0xff);
         local.second_string = (char *)&text_buffer;
-        if (FUN_0044d760(main_window, local.second_string, local.first_string, 4) == 6) {
-            teams[DAT_0069c998].field_774 = 0;
-            teams[DAT_0069c998].control = 1;
+        if (show_message(main_window, local.second_string, local.first_string, 4) == 6) {
+            teams[page_choice_2].field_774 = 0;
+            teams[page_choice_2].control = 1;
         }
     }
     if (FUN_004ab610() == 0) {
@@ -53,8 +53,8 @@ void FUN_004cf1e0(void)
         FUN_0043b8a0();
     }
     else {
-        DAT_0069c998 = FUN_004cf360();
-        if (DAT_0069c998 != -1) {
+        page_choice_2 = FUN_004cf360();
+        if (page_choice_2 != -1) {
             FUN_004ce500();
         }
         else {

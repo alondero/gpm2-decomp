@@ -3,13 +3,13 @@
 
 #include "control.h"
 
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-int FUN_0040b0a0(void);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+int show_main_page(void);
+int icon_bar_action(void);
 int FUN_00464f30(int param_1);
 int FUN_00478710(void);
 
@@ -19,10 +19,10 @@ void FUN_00478620(void)
 
     switch(active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         break;
     case 1:
-        FUN_0040b0a0();
+        show_main_page();
         break;
     case 2:
         FUN_00464f30(0);
@@ -41,10 +41,10 @@ void FUN_00478620(void)
             local_8 = page_controls[active_control].value;
         }
         if (local_8 >= 100) {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         else {
-            DAT_0069c998 = active_control - 5;
+            page_choice_2 = active_control - 5;
             FUN_00478710();
         }
         break;

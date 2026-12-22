@@ -1,21 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0046a030.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include "chassis.h"
 
-#pragma pack(push, 1)
-typedef struct { unsigned char b[144]; } _copy_144;
-#pragma pack(pop)
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_2;
+extern int page_choice_3;
 extern short player_team;
 extern char DAT_00715080;
 extern int panel_control;
-int FUN_00406e20(int param_1);
-int FUN_00407470();
-int FUN_0044ea90(int a1);
+int close_panel(int param_1);
+int refresh_panel();
+int show_page_busy(int a1);
 int FUN_00469f20(void);
 
 void FUN_0046a030(void)
@@ -24,22 +19,22 @@ void FUN_0046a030(void)
 
     switch (panel_control) {
     case 0:
-        if (DAT_0069c99c == DAT_0069c998) {
-            FUN_00406e20(0);
+        if (page_choice_3 == page_choice_2) {
+            close_panel(0);
         }
         else {
-            FUN_00406e20(4);
-            *(_copy_144 *)(local_94) = *(_copy_144 *)((unsigned int *)(chassis[player_team][DAT_0069c998].part));
-            *(_copy_144 *)((unsigned int *)(chassis[player_team][DAT_0069c998].part)) = *(_copy_144 *)((unsigned int *)(chassis[player_team][DAT_0069c99c].part));
-            *(_copy_144 *)((unsigned int *)(chassis[player_team][DAT_0069c99c].part)) = *(_copy_144 *)(local_94);
+            close_panel(4);
+            *(struct chassis *)(local_94) = chassis[player_team][page_choice_2];
+            chassis[player_team][page_choice_2] = chassis[player_team][page_choice_3];
+            chassis[player_team][page_choice_3] = *(struct chassis *)(local_94);
             DAT_00715080 = 0xff;
-            FUN_0044ea90(0);
+            show_page_busy(0);
         }
         break;
     default:
-        DAT_0069c998 = panel_control - 1;
+        page_choice_2 = panel_control - 1;
         FUN_00469f20();
-        FUN_00407470();
+        refresh_panel();
         break;
     }
 }

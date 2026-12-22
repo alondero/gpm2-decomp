@@ -3,9 +3,9 @@
 
 #include "driver.h"
 
-extern unsigned int DAT_0069c998;
-extern unsigned char DAT_006dd500;
-extern unsigned int DAT_00713cf0;
+extern unsigned int page_choice_2;
+extern unsigned char panel_text;
+extern unsigned int scratch_buffer;
 extern unsigned int panel_control;
 int FUN_0043e580(void);
 int FUN_0046f700(int param_1, int param_2);
@@ -24,42 +24,42 @@ void FUN_0043f590(void)
     }
     else if (panel_control == 0) {
         for (; s.loop < 7; s.loop = s.loop + 1) {
-            s.value = atoi(&DAT_006dd500 + (s.loop + 2) * 5 * 10);
+            s.value = atoi(&panel_text + (s.loop + 2) * 5 * 10);
             switch(s.loop) {
             case 0:
-                drivers[DAT_0069c998].races = (unsigned short)s.value;
-                *(unsigned short *)(DAT_00713cf0 + 0x20) = (unsigned short)s.value;
+                drivers[page_choice_2].races = (unsigned short)s.value;
+                *(unsigned short *)(scratch_buffer + 0x20) = (unsigned short)s.value;
                 break;
             case 1:
-                drivers[DAT_0069c998].wins = (unsigned short)s.value;
-                *(unsigned short *)(DAT_00713cf0 + 0x22) = (unsigned short)s.value;
+                drivers[page_choice_2].wins = (unsigned short)s.value;
+                *(unsigned short *)(scratch_buffer + 0x22) = (unsigned short)s.value;
                 break;
             case 2:
-                drivers[DAT_0069c998].points = (unsigned short)s.value;
-                *(unsigned short *)(DAT_00713cf0 + 0x24) = (unsigned short)s.value;
+                drivers[page_choice_2].points = (unsigned short)s.value;
+                *(unsigned short *)(scratch_buffer + 0x24) = (unsigned short)s.value;
                 break;
             case 3:
-                drivers[DAT_0069c998].poles = (unsigned short)s.value;
-                *(unsigned short *)(DAT_00713cf0 + 0x26) = (unsigned short)s.value;
+                drivers[page_choice_2].poles = (unsigned short)s.value;
+                *(unsigned short *)(scratch_buffer + 0x26) = (unsigned short)s.value;
                 break;
             case 4:
-                drivers[DAT_0069c998].fastest_laps = (unsigned short)s.value;
-                *(unsigned short *)(DAT_00713cf0 + 0x28) = (unsigned short)s.value;
+                drivers[page_choice_2].fastest_laps = (unsigned short)s.value;
+                *(unsigned short *)(scratch_buffer + 0x28) = (unsigned short)s.value;
                 break;
             case 5:
-                drivers[DAT_0069c998].points_finishes = (unsigned short)s.value;
-                *(unsigned short *)(DAT_00713cf0 + 0x2a) = (unsigned short)s.value;
+                drivers[page_choice_2].points_finishes = (unsigned short)s.value;
+                *(unsigned short *)(scratch_buffer + 0x2a) = (unsigned short)s.value;
                 break;
             case 6:
-                drivers[DAT_0069c998].championships = (unsigned char)s.value;
-                *(unsigned char *)(DAT_00713cf0 + 100) = (unsigned char)s.value;
+                drivers[page_choice_2].championships = (unsigned char)s.value;
+                *(unsigned char *)(scratch_buffer + 100) = (unsigned char)s.value;
                 break;
             }
         }
-        if (((int)(unsigned int)drivers[DAT_0069c998].races + 0) <
-            (int)(unsigned int)drivers[DAT_0069c998].wins) {
-            drivers[DAT_0069c998].wins =
-                drivers[DAT_0069c998].races;
+        if (((int)(unsigned int)drivers[page_choice_2].races + 0) <
+            (int)(unsigned int)drivers[page_choice_2].wins) {
+            drivers[page_choice_2].wins =
+                drivers[page_choice_2].races;
         }
     }
     if ((panel_control == 0) || (panel_control == 1)) {

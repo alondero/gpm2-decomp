@@ -2,19 +2,19 @@
 // Oracle function at virtual address 0x00518b90.
 
 extern char DAT_00661210[];
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern char DAT_00680420[];
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern int DAT_006f7350;
 void load_file();
 void FUN_00518c50();
 
 void FUN_00518b90()
 {
-    if ((DAT_0066e508 & 8) == 0) {
-        load_file("tmprace.edy", DAT_006e8ed0, 0x3de0);
-        load_file("phasebut.edy", DAT_006e8ed0 + 0x3de0, 0x2940);
-        load_file("general.edy", DAT_006e8ed0, 0x3de0);
+    if ((race_flags & 8) == 0) {
+        load_file("tmprace.edy", page_button_pictures, 0x3de0);
+        load_file("phasebut.edy", page_button_pictures + 0x3de0, 0x2940);
+        load_file("general.edy", page_button_pictures, 0x3de0);
         load_file("racebutt.edy", DAT_006f7350, 0x9c40);
         load_file("slidebar.edy", DAT_00680420, 0x120);
         load_file("carcrash.edy", DAT_00661210, 0x1a68);

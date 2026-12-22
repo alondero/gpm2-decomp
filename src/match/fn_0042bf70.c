@@ -30,7 +30,7 @@ extern char DAT_0071e380[];
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 extern int load_file();
-extern int FUN_00411d80();
+extern int load_backdrop();
 extern int FUN_0042cbc0();
 extern int FUN_0042cbf0();
 extern int FUN_0042cc20();
@@ -374,7 +374,7 @@ void FUN_0042bf70(void)
         }
     }
     FUN_0042cc20();
-    FUN_00411d80((int)DAT_00716308, 0x104);
+    load_backdrop((int)DAT_00716308, 0x104);
     DAT_006e89ef = 0xb;
     FUN_0042cbc0();
     FUN_0042cbf0();

@@ -6,10 +6,10 @@
 extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned char DAT_00718b24;
-int FUN_00407550(void);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044ead0(unsigned int param_1);
+int no_key_action(void);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int show_page(unsigned int param_1);
 int FUN_004a5000(void);
 int FUN_004a5140(void);
 int FUN_004a5360(void);
@@ -38,12 +38,12 @@ void FUN_004a4ed0(void)
         FUN_004a5360();
     }
     else {
-        FUN_0044e0e0(FUN_004a5000, FUN_004a5140, FUN_00407550);
+        open_page(FUN_004a5000, FUN_004a5140, no_key_action);
         if ((network_mode != 0) && (network_player != 0)) {
         }
         else {
-            FUN_0044e240(0, &DAT_00718b24, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
+            add_control(0, &DAT_00718b24, 0x23a, 0x199, 2, 0x400d, 1, 5, 0);
         }
-        FUN_0044ead0(0);
+        show_page(0);
     }
 }

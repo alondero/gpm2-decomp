@@ -10,7 +10,7 @@ extern int DAT_006e8b04;
 extern char DAT_006e9328;
 int draw_number(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 int FUN_004253d0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
-int FUN_0044d670(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
+int refresh_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
 void FUN_0041db30(int param_1)
 {
@@ -41,6 +41,6 @@ void FUN_0041db30(int param_1)
         draw_number(frame.value, 0x96, frame.loop * 0x14 + 0x112, 0);
     }
     if ((param_1 & 2) != 0) {
-        FUN_0044d670(0x82, 0x112, 0xaf, 0x188);
+        refresh_area(0x82, 0x112, 0xaf, 0x188);
     }
 }

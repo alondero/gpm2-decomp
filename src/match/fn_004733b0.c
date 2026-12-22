@@ -7,7 +7,7 @@
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00473450(void);
 
 void FUN_004733b0(void)
@@ -16,7 +16,7 @@ void FUN_004733b0(void)
     int ff;
     int ss;
 
-    FUN_0040bd30(0x18);
+    draw_page_background(0x18);
     LoadStringA(app_instance, 0x3afe, &text_buffer, 0xff);
     ff = (int)&text_buffer;
     iVar1 = draw_panel_text(ff, 0x1e, 0x40, 4, 0xb) + 10;

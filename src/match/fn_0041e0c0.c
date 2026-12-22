@@ -11,10 +11,10 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 extern int unused_7;
-extern int FUN_00441650();
-extern int FUN_004416b0();
-extern int FUN_00441710();
-extern int FUN_00441770();
+extern int find_designer();
+extern int find_engineer();
+extern int find_mechanic();
+extern int find_commercial_manager();
 
 int FUN_0041e0c0(int param_1, int param_2)
 {
@@ -22,18 +22,18 @@ int FUN_0041e0c0(int param_1, int param_2)
     int local_8;
     int local_4_l;
 
-    local_c_g = FUN_00441650(param_1);
+    local_c_g = find_designer(param_1);
     local_8 = 0;
     local_4_l = 0;
     switch (param_2) {
     case 5:
-        local_c_g = FUN_004416b0(param_1);
+        local_c_g = find_engineer(param_1);
         break;
     case 6:
-        local_c_g = FUN_00441710(param_1);
+        local_c_g = find_mechanic(param_1);
         break;
     case 7:
-        local_c_g = FUN_00441770(param_1);
+        local_c_g = find_commercial_manager(param_1);
         break;
     }
     for (; local_8 < 5; local_8++) {

@@ -7,7 +7,7 @@
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_00411340(int param_1);
+int draw_panel_title(int param_1);
 int FUN_0043ebd0(int param_1, int param_2);
 
 void FUN_0043e940(void)
@@ -29,7 +29,7 @@ void FUN_0043e940(void)
 
     fr.col1 = 0x14;
     fr.col2 = 0x10e;
-    FUN_00411340(0);
+    draw_panel_title(0);
     LoadStringA(app_instance, 0x11b3, &text_buffer, 0xff);
     fr.slot0 = &text_buffer;
     draw_panel_text(fr.slot0, 0x14, 0x1e, 0, 0xdc);

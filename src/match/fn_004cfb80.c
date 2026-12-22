@@ -18,7 +18,7 @@ extern unsigned int app_instance;
 extern unsigned char *manager_names;
 extern char s_td_pman2_pcx_007199d0[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 int sprintf();
 
 void FUN_004cfb80(void)
@@ -39,7 +39,7 @@ void FUN_004cfb80(void)
     f.x = 0x15e;
     f.y = 0x50;
     f.loop = 0;
-    FUN_00411d80(s_td_pman2_pcx_007199d0, 0x34);
+    load_backdrop(s_td_pman2_pcx_007199d0, 0x34);
     text_colour = 0xb;
     draw_text((&manager_names)[teams[player_team].manager], f.x,
         f.y, 0);

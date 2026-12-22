@@ -8,7 +8,7 @@ extern unsigned char text_buffer;
 extern unsigned char title_buffer;
 extern unsigned int main_window;
 extern unsigned int app_instance;
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 
 unsigned int FUN_004f09e0(unsigned int param_1, unsigned int param_2, int param_3)
 {
@@ -24,7 +24,7 @@ unsigned int FUN_004f09e0(unsigned int param_1, unsigned int param_2, int param_
         local.low_title = &title_buffer;
         LoadStringA(app_instance, 0x3aab, &text_buffer, 0xff);
         local.low_message = &text_buffer;
-        FUN_0044d760(main_window, local.low_message, local.low_title, 0);
+        show_message(main_window, local.low_message, local.low_title, 0);
     }
     else {
         if (0x30 < param_3) {
@@ -32,7 +32,7 @@ unsigned int FUN_004f09e0(unsigned int param_1, unsigned int param_2, int param_
             local.high_title = &title_buffer;
             LoadStringA(app_instance, 0x270c, &text_buffer, 0xff);
             local.high_message = &text_buffer;
-            FUN_0044d760(main_window, local.high_message, local.high_title, 0);
+            show_message(main_window, local.high_message, local.high_title, 0);
         }
         else {
             return 1;

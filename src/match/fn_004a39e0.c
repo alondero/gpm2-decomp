@@ -13,12 +13,12 @@ extern char DAT_00638bb0;
 extern short DAT_00678a00;
 extern char DAT_00678a02;
 extern char DAT_006be700;
-extern short DAT_00718778;
+extern short track_number;
 extern char s_tracks_track_d_ttd_00718a88[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
 int FUN_004130c0(void);
-int FUN_0044ead0(unsigned int param_1);
+int show_page(unsigned int param_1);
 unsigned int FUN_004a1b80(int param_1, int param_2);
 int sprintf();
 int strcpy();
@@ -40,7 +40,7 @@ void FUN_004a39e0(int param_1)
     frame.packed_index = 0x82;
     frame.dead_constant = 0x12;
     frame.dead_constant = 0x104;
-    sprintf(frame.text, s_tracks_track_d_ttd_00718a88, (int)DAT_00718778);
+    sprintf(frame.text, s_tracks_track_d_ttd_00718a88, (int)track_number);
     if ((param_1 == 1) || (param_1 == 2)) {
         frame.count = 0x1a;
         frame.packed_index = 0;
@@ -90,5 +90,5 @@ void FUN_004a39e0(int param_1)
             frame.unpack_index = frame.unpack_index + 1;
         }
     }
-    FUN_0044ead0(0);
+    show_page(0);
 }

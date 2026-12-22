@@ -3,20 +3,16 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "engine.h"
 #include "staff.h"
 #include "chassis.h"
 #include "driver.h"
 #include "team.h"
 
-#pragma pack(push, 1)
-typedef struct { unsigned char b[144]; } _copy_144;
-typedef struct { unsigned char b[3704]; } _copy_3704;
-#pragma pack(pop)
-extern unsigned char DAT_0069df00;
-int FUN_00441650(int param_1);
-int FUN_004416b0(int param_1);
-int FUN_00441710(int param_1);
-int FUN_00441770(int param_1);
+int find_designer(int param_1);
+int find_engineer(int param_1);
+int find_mechanic(int param_1);
+int find_commercial_manager(int param_1);
 
 void FUN_005032e0(unsigned int param_1, unsigned int param_2)
 {
@@ -29,20 +25,20 @@ void FUN_005032e0(unsigned int param_1, unsigned int param_2)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = FUN_00441650(param_1);
-    _f.uVar1 = FUN_00441650(param_2);
+    _f.local_8 = find_designer(param_1);
+    _f.uVar1 = find_designer(param_2);
     designers[_f.local_8].team = (unsigned char)param_2;
     designers[_f.uVar1].team = (unsigned char)param_1;
-    _f.local_8 = FUN_004416b0(param_1);
-    _f.uVar1 = FUN_004416b0(param_2);
+    _f.local_8 = find_engineer(param_1);
+    _f.uVar1 = find_engineer(param_2);
     engineers[_f.local_8].team = (unsigned char)param_2;
     engineers[_f.uVar1].team = (unsigned char)param_1;
-    _f.local_8 = FUN_00441710(param_1);
-    _f.uVar1 = FUN_00441710(param_2);
+    _f.local_8 = find_mechanic(param_1);
+    _f.uVar1 = find_mechanic(param_2);
     mechanics[_f.local_8].team = (unsigned char)param_2;
     mechanics[_f.uVar1].team = (unsigned char)param_1;
-    _f.local_8 = FUN_00441770(param_1);
-    _f.uVar1 = FUN_00441770(param_2);
+    _f.local_8 = find_commercial_manager(param_1);
+    _f.uVar1 = find_commercial_manager(param_2);
     commercial_managers[_f.local_8].team = (unsigned char)param_2;
     commercial_managers[_f.uVar1].team = (unsigned char)param_1;
     for (_f.local_8 = 0; (int)_f.local_8 < 0x4e; _f.local_8 = _f.local_8 + 1) {
@@ -54,23 +50,23 @@ void FUN_005032e0(unsigned int param_1, unsigned int param_2)
         }
     }
     for (_f.local_8 = 0; (int)_f.local_8 < 0x10; _f.local_8 = _f.local_8 + 1) {
-        if ((int)(char)(&DAT_0069df00)[_f.local_8 * 0x20] == param_1) {
-            (&DAT_0069df00)[_f.local_8 * 0x20] = (unsigned char)param_2;
+        if ((int)engines[_f.local_8].team == param_1) {
+            engines[_f.local_8].team = (unsigned char)param_2;
         }
-        else if ((int)(char)(&DAT_0069df00)[_f.local_8 * 0x20] == param_2) {
-            (&DAT_0069df00)[_f.local_8 * 0x20] = (unsigned char)param_1;
+        else if ((int)engines[_f.local_8].team == param_2) {
+            engines[_f.local_8].team = (unsigned char)param_1;
         }
     }
     _f.local_8 = (unsigned int)teams[param_2].field_774;
     _f.uVar1 = teams[param_1].field_774;
-    *(_copy_3704 *)(_f.local_f10) = *(_copy_3704 *)((unsigned int *)(&teams[param_1]));
-    *(_copy_3704 *)((unsigned int *)(&teams[param_1])) = *(_copy_3704 *)((unsigned int *)(&teams[param_2]));
-    *(_copy_3704 *)((unsigned int *)(&teams[param_2])) = *(_copy_3704 *)(_f.local_f10);
+    *(struct team *)(_f.local_f10) = teams[param_1];
+    teams[param_1] = teams[param_2];
+    teams[param_2] = *(struct team *)(_f.local_f10);
     teams[param_2].field_774 = (unsigned char)_f.local_8;
     teams[param_1].field_774 = _f.uVar1;
     for (_f.local_8 = 0; (int)_f.local_8 < 3; _f.local_8 = _f.local_8 + 1) {
-        *(_copy_144 *)(_f.local_98) = *(_copy_144 *)((unsigned int *)(chassis[param_1][_f.local_8].part));
-        *(_copy_144 *)((unsigned int *)(chassis[param_1][_f.local_8].part)) = *(_copy_144 *)((unsigned int *)(chassis[param_2][_f.local_8].part));
-        *(_copy_144 *)((unsigned int *)(chassis[param_2][_f.local_8].part)) = *(_copy_144 *)(_f.local_98);
+        *(struct chassis *)(_f.local_98) = chassis[param_1][_f.local_8];
+        chassis[param_1][_f.local_8] = chassis[param_2][_f.local_8];
+        chassis[param_2][_f.local_8] = *(struct chassis *)(_f.local_98);
     }
 }

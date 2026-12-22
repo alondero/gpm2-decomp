@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00524e90.
 
-extern int DAT_00690a00;
+extern int page_flags;
 extern char ui_mode;
 extern int panel_flags;
 extern int active_control;
@@ -16,7 +16,7 @@ void FUN_00524e90()
         if (ui_mode == 0xa) {
             pp = panel_flags & 1;
         } else {
-            pp = DAT_00690a00 & 1;
+            pp = page_flags & 1;
         }
         if (pp != 0) {
             FUN_00524f00(0);

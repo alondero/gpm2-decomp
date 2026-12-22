@@ -8,7 +8,7 @@ extern int DAT_00541e7c;
 extern unsigned char DAT_0054e8d0[];
 extern int DAT_0057b300;
 extern int main_window;
-void FUN_00503930(int dialog, int parent);
+void centre_window(int dialog, int parent);
 void FUN_00509970();
 int strlen(char *text);
 __declspec(dllimport) int __stdcall SetWindowTextA(int window, int text);
@@ -29,7 +29,7 @@ int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lpa
 
     switch (message) {
     case 0x110:
-        FUN_00503930(dialog, main_window);
+        centre_window(dialog, main_window);
         SetWindowTextA(dialog, (int)&DAT_0057b300);
         ShowWindow(dialog, 5);
         return 1;

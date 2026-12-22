@@ -13,7 +13,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned short current_year;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00462c10(int param_1);
 int sprintf();
 
@@ -26,7 +26,7 @@ void FUN_00462a80(void)
     int local_8;
 
     local_8 = (short)current_year + 1;
-    FUN_0040bd30(0x43);
+    draw_page_background(0x43);
     if (teams[player_team].chassis_year < current_year) {
         local_8 = local_8 - 1;
     }

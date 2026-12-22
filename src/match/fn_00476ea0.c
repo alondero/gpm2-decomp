@@ -3,14 +3,14 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "control.h"
 
-extern int DAT_00692fdc;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int draw_page_background(char param_1);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 int FUN_00477030(void);
 
 void FUN_00476ea0(void)
@@ -23,8 +23,8 @@ void FUN_00476ea0(void)
     int cc;
     int cccc;
 
-    FUN_0040bd30(0x27);
-    FUN_0044ad40(3, DAT_00692fdc + 2, 1);
+    draw_page_background(0x27);
+    frame_controls(3, page_controls[1].value + 2, 1);
     text_colour = 100;
     FUN_00477030();
     text_colour = 0xb;

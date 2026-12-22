@@ -11,13 +11,13 @@
 
 extern unsigned char DAT_005beb92;
 extern unsigned char DAT_005beb96;
-extern unsigned int DAT_0069c99c;
+extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char *PTR_s_Alonso_Oil_0071e380;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00427c40(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
+int draw_coloured_panel_text(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
 int find_driver(unsigned int param_1, unsigned int param_2);
 int sprintf();
 int strcpy();
@@ -59,13 +59,13 @@ void FUN_004d8ab0(int param_1)
     fr.slot_a15 = &text_buffer;
     sprintf(fr.text, fr.slot_a15,
         (&PTR_s_Alonso_Oil_0071e380)
-        [*(int *)&((unsigned char (*)[0xb7c])(&DAT_005beb92 + DAT_0069c99c * 0x2a))[param_1][0]]);
+        [*(int *)&((unsigned char (*)[0xb7c])(&DAT_005beb92 + page_choice_3 * 0x2a))[param_1][0]]);
     draw_text(fr.text, 0x78, 0x57, 0);
     fr.row = fr.row + 0x14;
     LoadStringA(app_instance, 0x8fd, &text_buffer, 0xff);
     fr.slot_8fd = &text_buffer;
     draw_text(fr.slot_8fd, 0x78, fr.row, 0);
-    fr.flags = *(unsigned int *)&((unsigned char (*)[0xb7c])(&DAT_005beb96 + DAT_0069c99c * 0x2a))[param_1][0];
+    fr.flags = *(unsigned int *)&((unsigned char (*)[0xb7c])(&DAT_005beb96 + page_choice_3 * 0x2a))[param_1][0];
     if ((fr.flags & 1) != 0) {
         fr.row = fr.row + 0x10;
         LoadStringA(app_instance, 0x66, &text_buffer, 0xff);
@@ -147,7 +147,7 @@ void FUN_004d8ab0(int param_1)
     draw_text(fr.slot_8fe, 0x78, fr.row, 0);
     LoadStringA(app_instance, 0xa18, &text_buffer, 0xff);
     fr.slot_a18_first = &text_buffer;
-    FUN_00427c40(fr.slot_a18_first, 0x122, fr.row + 0x20, 0xb);
+    draw_coloured_panel_text(fr.slot_a18_first, 0x122, fr.row + 0x20, 0xb);
     text_colour = 0xb;
     LoadStringA(app_instance, 0xa18, &text_buffer, 0xff);
     fr.slot_a18_second = &text_buffer;

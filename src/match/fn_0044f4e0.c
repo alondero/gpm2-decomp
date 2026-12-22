@@ -2,14 +2,14 @@
 // Oracle function at virtual address 0x0044f4e0.
 
 void FUN_00405af0();
-void FUN_00407920();
-void FUN_0044d670();
+void stop_page_timer();
+void refresh_area();
 
 void FUN_0044f4e0(int param_1)
 {
     FUN_00405af0(4);
-    FUN_00407920();
+    stop_page_timer();
     if ((param_1 & 4) == 0) {
-        FUN_0044d670(0, 0, 0x280, 0x1cb);
+        refresh_area(0, 0, 0x280, 0x1cb);
     }
 }

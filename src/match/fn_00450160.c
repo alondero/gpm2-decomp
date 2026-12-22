@@ -4,9 +4,9 @@
 #include "control.h"
 
 extern char ui_mode;
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00450010(int param_1);
+int disable_control(int param_1);
 
 void FUN_00450160(int param_1, int param_2)
 {
@@ -30,8 +30,8 @@ void FUN_00450160(int param_1, int param_2)
             s.local_8 = (panel_controls[param_1].right - s.local_10) + 1;
             s.local_c = (panel_controls[param_1].bottom - s.local_14) + 1;
         }
-        FUN_00409ad0(s.local_10, s.local_14, s.local_8, s.local_c + 1, 0x400);
-        FUN_00450010(param_1);
+        shade_area(s.local_10, s.local_14, s.local_8, s.local_c + 1, 0x400);
+        disable_control(param_1);
         if (param_2 != 0) {
             show_area(s.local_10, s.local_14, s.local_8, s.local_c + 2);
         }

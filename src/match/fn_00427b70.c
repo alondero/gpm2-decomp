@@ -7,7 +7,7 @@
 extern unsigned int memory_dc;
 extern unsigned int palette;
 
-void FUN_00427b70(int param_1, int param_2, int param_3, int param_4, int param_5)
+void fill_area(int param_1, int param_2, int param_3, int param_4, int param_5)
 {
     struct {
         RECT local_418;

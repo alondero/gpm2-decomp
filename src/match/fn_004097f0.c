@@ -8,7 +8,7 @@ extern unsigned int saved_screen;
 extern unsigned char DAT_006ba800;
 extern unsigned char DAT_006bd6e0;
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_004112e0(void);
+int palette_is_black(void);
 
 void FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
@@ -53,7 +53,7 @@ void FUN_004097f0(int param_1, int param_2, int param_3, int param_4, int param_
     f.local_50 = &f.local_4c;
     f.local_c += param_3 * 0x280 + param_2;
     f.local_8 += param_5 * param_4 * param_1;
-    if (FUN_004112e0() != 0) {
+    if (palette_is_black() != 0) {
         f.local_50 = &f.local_34;
     }
     for (f.local_18 = 0; f.local_18 < param_5; f.local_18 = f.local_18 + 1) {

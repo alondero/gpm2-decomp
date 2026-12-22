@@ -4,17 +4,17 @@
 #include "team.h"
 
 extern char DAT_0069c8c8[];
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
-extern int FUN_00406770();
-extern int FUN_00406e20();
+extern int show_panel();
+extern int close_panel();
 extern int FUN_00441e90();
 extern int FUN_00443f30();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_00452350();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
@@ -30,7 +30,7 @@ void FUN_00442000(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_4 = teams[DAT_0069c994].engine;
+    _f.local_4 = teams[page_choice_1].engine;
     switch (panel_control) {
     case 0:
         if (FUN_00452350(*(int *)DAT_0069c8c8) >= 5 && _f.local_4 != *(int *)DAT_0069c8c8) {
@@ -38,20 +38,20 @@ void FUN_00442000(void)
             _f.local_10 = (int)title_buffer;
             LoadStringA(app_instance, 0x1216, (int)text_buffer, 0xff);
             _f.local_14 = (int)text_buffer;
-            if (FUN_0044d760(main_window, _f.local_14, _f.local_10, 0x34) == 6) {
-                *(int *)DAT_0069c8c8 = teams[DAT_0069c994].engine;
-                FUN_00406770(0);
+            if (show_message(main_window, _f.local_14, _f.local_10, 0x34) == 6) {
+                *(int *)DAT_0069c8c8 = teams[page_choice_1].engine;
+                show_panel(0);
                 return;
             }
         }
         else {
             _f.local_c = -1;
             if (_f.local_4 != *(int *)DAT_0069c8c8) {
-                teams[DAT_0069c994].engine = *(char *)DAT_0069c8c8;
+                teams[page_choice_1].engine = *(char *)DAT_0069c8c8;
             }
         }
     case 1:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_00443f30();
         return;
     default:

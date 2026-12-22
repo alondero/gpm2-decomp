@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f81f0.
 
+#include "window.h"
 #include "control.h"
 
-extern unsigned char DAT_0058abc0[];
 extern int DAT_006909fc;
 extern int DAT_00690a00;
 extern int DAT_00690a08;
@@ -23,38 +23,38 @@ extern int DAT_006be6f4;
 extern int DAT_006be6f8;
 extern int framebuffer;
 extern int memory_dc;
-extern int DAT_00713d40;
+extern int window_handle;
 extern int control_count;
-extern int DAT_0071b33c;
+extern int current_window;
 extern int DAT_00692f30;
-extern int DAT_00690a10;
+extern int page_text;
 void memcpy(int, int, int);
 
-void FUN_004f81f0(int param_1)
+void restore_window(int param_1)
 {
-    DAT_0071b33c = param_1;
-    DAT_00713d40 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0xc);
-    framebuffer = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x5542);
-    memory_dc = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x5546);
-    saved_screen = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x554a);
-    DAT_006909fc = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x18);
-    DAT_006b741c = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x1c);
-    DAT_00695f00 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x20);
-    DAT_00695f04 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x24);
-    DAT_00695f08 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x28);
-    DAT_006be6f0 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x2c);
-    DAT_006be6f4 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x30);
-    DAT_006be6f8 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x34);
-    control_count = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x38);
-    DAT_00695f14 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x3c);
-    DAT_00690a00 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x44);
-    DAT_006973c0 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x48);
-    DAT_00695f10 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x4c);
-    DAT_00695f18 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x50);
-    DAT_00690a08 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x54);
-    DAT_00695ef0 = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x58);
-    memcpy((int)&page_controls[0], (int)(DAT_0058abc0 + param_1 * 0x555a + 0x5c), 0x2f80);
-    memcpy((int)&DAT_00692f30, (int)(DAT_0058abc0 + param_1 * 0x555a + 0x2fdc), 0x32);
-    memcpy((int)&DAT_00690a10, (int)(DAT_0058abc0 + param_1 * 0x555a + 0x300e), 0x251c);
-    DAT_00692f6c = *(int *)(DAT_0058abc0 + param_1 * 0x555a + 0x552a);
+    current_window = param_1;
+    window_handle = windows[param_1].handle;
+    framebuffer = windows[param_1].framebuffer;
+    memory_dc = windows[param_1].memory_dc;
+    saved_screen = windows[param_1].saved_screen;
+    DAT_006909fc = windows[param_1].page_right_click;
+    DAT_006b741c = windows[param_1].page_after_draw;
+    DAT_00695f00 = windows[param_1].page_draw;
+    DAT_00695f04 = windows[param_1].page_handler;
+    DAT_00695f08 = windows[param_1].page_key_handler;
+    DAT_006be6f0 = windows[param_1].panel_draw;
+    DAT_006be6f4 = windows[param_1].panel_handler;
+    DAT_006be6f8 = windows[param_1].field_34;
+    control_count = windows[param_1].control_count;
+    DAT_00695f14 = windows[param_1].focused_control;
+    DAT_00690a00 = windows[param_1].page_flags;
+    DAT_006973c0 = windows[param_1].page_event;
+    DAT_00695f10 = windows[param_1].page_x;
+    DAT_00695f18 = windows[param_1].page_y;
+    DAT_00690a08 = windows[param_1].page_width;
+    DAT_00695ef0 = windows[param_1].page_height;
+    memcpy((int)&page_controls[0], (int)(windows[param_1].controls), 0x2f80);
+    memcpy((int)&DAT_00692f30, (int)(windows[param_1].field_2fdc), 0x32);
+    memcpy((int)&page_text, (int)(windows[param_1].text), 0x251c);
+    DAT_00692f6c = windows[param_1].field_552a;
 }

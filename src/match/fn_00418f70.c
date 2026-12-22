@@ -14,7 +14,7 @@ extern unsigned int panel_x;
 extern unsigned int app_instance;
 extern unsigned char DAT_00715d64;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-unsigned char * FUN_004a63f0(unsigned int param_1, unsigned int param_2);
+unsigned char * prefixed_money_text(unsigned int param_1, unsigned int param_2);
 int sprintf();
 
 void FUN_00418f70(void)
@@ -25,6 +25,6 @@ void FUN_00418f70(void)
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1feb, &text_buffer, 0xff);
     pcVar1 = &text_buffer;
-    sprintf(local_cc, pcVar1, FUN_004a63f0(&DAT_00715d64, DAT_006b7414), DAT_0069c920);
+    sprintf(local_cc, pcVar1, prefixed_money_text(&DAT_00715d64, DAT_006b7414), DAT_0069c920);
     draw_text(local_cc, panel_x + 0x19, 100, 0);
 }

@@ -1,5 +1,5 @@
 // MATCH: exact
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 void FUN_00511b00();
 
 void FUN_00513120(int first, int second)
@@ -10,7 +10,7 @@ void FUN_00513120(int first, int second)
     if (second == 0) {
         pp++;
     }
-    if ((DAT_0066e508 & 0x100) != 0) {
+    if ((race_flags & 0x100) != 0) {
         FUN_00511b00(pp);
     }
 }

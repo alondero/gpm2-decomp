@@ -1,43 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00431410.
 
-extern unsigned char DAT_0069def6;
-extern unsigned char DAT_0069defd;
-extern unsigned char DAT_0069defe;
-extern unsigned char DAT_0069df01;
-extern unsigned char DAT_0069df04;
-extern unsigned short _DAT_0069def2;
-extern unsigned short _DAT_0069def4;
-extern unsigned short _DAT_0069df12;
-extern unsigned short _DAT_0069df14;
-extern unsigned short _DAT_0069df32;
-extern unsigned short _DAT_0069df34;
-extern unsigned short _DAT_0069df52;
-extern unsigned short _DAT_0069df54;
-extern unsigned short _DAT_0069df72;
-extern unsigned short _DAT_0069df74;
-extern unsigned short _DAT_0069df92;
-extern unsigned short _DAT_0069df94;
-extern unsigned short _DAT_0069dfb2;
-extern unsigned short _DAT_0069dfb4;
-extern unsigned short _DAT_0069dfd2;
-extern unsigned short _DAT_0069dfd4;
-extern unsigned short _DAT_0069dff2;
-extern unsigned short _DAT_0069dff4;
-extern unsigned short _DAT_0069e012;
-extern unsigned short _DAT_0069e014;
-extern unsigned short _DAT_0069e032;
-extern unsigned short _DAT_0069e034;
-extern unsigned short _DAT_0069e052;
-extern unsigned short _DAT_0069e054;
-extern unsigned short _DAT_0069e072;
-extern unsigned short _DAT_0069e074;
-extern unsigned short _DAT_0069e092;
-extern unsigned short _DAT_0069e094;
-extern unsigned short _DAT_0069e0b2;
-extern unsigned short _DAT_0069e0b4;
-extern unsigned short _DAT_0069e0d2;
-extern unsigned short _DAT_0069e0d4;
+#include "engine.h"
+
 int FUN_00430c60(void);
 int FUN_00431780(void);
 
@@ -131,47 +96,47 @@ void FUN_00431410(void)
     jj[0xe] = 0xe;
     jj[0xf] = 0xf;
     for (; ww < 0x10; ww = ww + 1) {
-        *(unsigned short *)(&DAT_0069defe + ww * 0x20) = (unsigned short)gg[ww];
-        *(unsigned short *)(&DAT_0069df04 + ww * 0x20) = (unsigned short)pp[ww];
-        *(unsigned int *)(&DAT_0069def6 + ww * 0x20) = 0;
-        if (*(short *)(&DAT_0069df04 + ww * 0x20) < 2) {
-            *(unsigned int *)(&DAT_0069def6 + ww * 0x20) = mm[ww];
+        engines[ww].country = (unsigned short)gg[ww];
+        engines[ww].contract_type = (unsigned short)pp[ww];
+        engines[ww].price = 0;
+        if (engines[ww].contract_type < 2) {
+            engines[ww].price = mm[ww];
         }
-        (&DAT_0069df01)[ww * 0x20] = pp[ww + 0x10];
-        (&DAT_0069defd)[ww * 0x20] = jj[ww];
+        engines[ww].quality = pp[ww + 0x10];
+        engines[ww].manufacturer = jj[ww];
     }
-    _DAT_0069def4 = 0x87;
-    _DAT_0069df14 = 0x7d;
-    _DAT_0069df34 = 0x82;
-    _DAT_0069df54 = 0x99;
-    _DAT_0069df74 = 0x7f;
-    _DAT_0069df94 = 0x9d;
-    _DAT_0069dfb4 = 0x8e;
-    _DAT_0069dfd4 = 0x7e;
-    _DAT_0069dff4 = 0x85;
-    _DAT_0069e014 = 0x99;
-    _DAT_0069e034 = 0x8d;
-    _DAT_0069e054 = 0x7b;
-    _DAT_0069e074 = 0x82;
-    _DAT_0069e094 = 0x82;
-    _DAT_0069e0b4 = 0x6e;
-    _DAT_0069e0d4 = 0xaf;
-    _DAT_0069def2 = 0x2c6;
-    _DAT_0069df12 = 0x29e;
-    _DAT_0069df32 = 0x2a8;
-    _DAT_0069df52 = 0x2a3;
-    _DAT_0069df72 = 0x294;
-    _DAT_0069df92 = 0x2da;
-    _DAT_0069dfb2 = 700;
-    _DAT_0069dfd2 = 0x280;
-    _DAT_0069dff2 = 0x2b2;
-    _DAT_0069e012 = 0x2d0;
-    _DAT_0069e032 = 0x2c6;
-    _DAT_0069e052 = 0x2b7;
-    _DAT_0069e072 = 0x2ad;
-    _DAT_0069e092 = 0x280;
-    _DAT_0069e0b2 = 0x28a;
-    _DAT_0069e0d2 = 700;
+    engines[0].weight = 0x87;
+    engines[1].weight = 0x7d;
+    engines[2].weight = 0x82;
+    engines[3].weight = 0x99;
+    engines[4].weight = 0x7f;
+    engines[5].weight = 0x9d;
+    engines[6].weight = 0x8e;
+    engines[7].weight = 0x7e;
+    engines[8].weight = 0x85;
+    engines[9].weight = 0x99;
+    engines[10].weight = 0x8d;
+    engines[11].weight = 0x7b;
+    engines[12].weight = 0x82;
+    engines[13].weight = 0x82;
+    engines[14].weight = 0x6e;
+    engines[15].weight = 0xaf;
+    engines[0].horsepower = 0x2c6;
+    engines[1].horsepower = 0x29e;
+    engines[2].horsepower = 0x2a8;
+    engines[3].horsepower = 0x2a3;
+    engines[4].horsepower = 0x294;
+    engines[5].horsepower = 0x2da;
+    engines[6].horsepower = 700;
+    engines[7].horsepower = 0x280;
+    engines[8].horsepower = 0x2b2;
+    engines[9].horsepower = 0x2d0;
+    engines[10].horsepower = 0x2c6;
+    engines[11].horsepower = 0x2b7;
+    engines[12].horsepower = 0x2ad;
+    engines[13].horsepower = 0x280;
+    engines[14].horsepower = 0x28a;
+    engines[15].horsepower = 700;
     FUN_00431780();
     FUN_00430c60();
 }

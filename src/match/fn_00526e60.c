@@ -8,7 +8,7 @@
 extern int network_player;
 extern int network_mode;
 extern short focus_car;
-int FUN_004a1f20(int param_1, int param_2);
+int team_car(int param_1, int param_2);
 int FUN_00507f90(unsigned int param_1);
 int FUN_00508fc0(unsigned int param_1, void *param_2, size_t param_3, int param_4);
 int FUN_0050bb50(unsigned int param_1, int param_2);
@@ -36,7 +36,7 @@ void FUN_00526e60(void)
                 }
                 else {
                     focus_car = -1;
-                    gg = FUN_004a1f20(pp, ww);
+                    gg = team_car(pp, ww);
                     if ((jj != 0) && (teams[ww].race_driver[0] == gg)) {
                         gg = -1;
                     }

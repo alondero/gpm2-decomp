@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00518c80.
 
 extern short DAT_00645d02;
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern int DAT_0069ec0e[];
 extern char text_buffer[];
 extern short player_team;
@@ -10,8 +10,8 @@ extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 void FUN_004421c0();
-void FUN_0044d760();
-void FUN_004b3530();
+void show_message();
+void play_music();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
 
 void FUN_00518c80()
@@ -26,11 +26,11 @@ void FUN_00518c80()
         s.title = (int)title_buffer;
         LoadStringA(app_instance, 0x1d9e, text_buffer, 0xff);
         s.body = (int)text_buffer;
-        FUN_0044d760(main_window, s.body, s.title, 0);
+        show_message(main_window, s.body, s.title, 0);
     } else {
-        FUN_004b3530(3, 0);
+        play_music(3, 0);
         DAT_00645d02 = 7;
-        DAT_0069c994 = player_team;
+        page_choice_1 = player_team;
         FUN_004421c0();
     }
 }

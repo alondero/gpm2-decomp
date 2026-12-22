@@ -8,7 +8,7 @@ extern unsigned char text_buffer;
 extern char text_colour;
 extern unsigned int app_instance;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_004112e0(void);
+int palette_is_black(void);
 
 void FUN_0040df80(void)
 {
@@ -25,7 +25,7 @@ void FUN_0040df80(void)
         s.slot0 = &text_buffer;
         draw_panel_text(s.slot0, 0x14, local_8 * 0x30 + 0x28, 0, 0xdc);
     }
-    if (FUN_004112e0() != 0) {
+    if (palette_is_black() != 0) {
         text_colour = -0x24;
     }
     else {

@@ -14,11 +14,11 @@ extern char DAT_00638816[];
 extern char DAT_00638818[];
 extern char DAT_0063881a[];
 extern char DAT_0063881c[];
-extern short DAT_00638cf0;
+extern short race_team;
 extern short DAT_00645fc6;
 extern char DAT_00646670[];
 extern short DAT_0064745a;
-extern char DAT_00647460[];
+extern char car_incident[];
 extern short DAT_006510d2;
 extern char DAT_00651250[];
 extern char DAT_00651252[];
@@ -36,14 +36,14 @@ extern short DAT_0066d1ac;
 extern char DAT_0066d252[];
 extern short DAT_0066d266;
 extern unsigned char DAT_0066d268;
-extern short DAT_0066d26a;
+extern short car_count;
 extern char DAT_0066d3e0[];
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern short player_team;
 extern int DAT_0071877c;
 extern int DAT_00718780;
-extern int FUN_00441710();
+extern int find_mechanic();
 extern int FUN_00486160();
 extern int FUN_00487020();
 extern int FUN_004870a0();
@@ -74,7 +74,7 @@ void FUN_00486220(void)
     for (_f.local_4c = 0; _f.local_4c < 0xd; _f.local_4c++) {
         *(int *)(_f.local_44 + _f.local_4c * 4) = teams[_f.local_4c].position;
     }
-    if ((DAT_0066e508 & 8) != 0) {
+    if ((race_flags & 8) != 0) {
         for (_f.local_4c = 0; _f.local_4c < 3; _f.local_4c++) {
             *(char *)(DAT_00651b10 + _f.local_4c) = *(char *)(DAT_0066d3e0 + (_f.local_4c + 1) * 0xa);
         }
@@ -94,24 +94,24 @@ void FUN_00486220(void)
     DAT_0066120a = DAT_006510d2;
     DAT_0064745a = 0;
     DAT_0066d266 = 0;
-    if ((DAT_0066e508 & 8) != 0) {
-        DAT_00638cf0 = player_team;
+    if ((race_flags & 8) != 0) {
+        race_team = player_team;
         DAT_0066d1ac = 3;
     }
     else {
         if (network_mode != 0) {
-            DAT_00638cf0 = network_player;
+            race_team = network_player;
         }
         else {
-            DAT_00638cf0 = 0;
+            race_team = 0;
         }
-        player_team = DAT_00638cf0;
+        player_team = race_team;
         DAT_0066d1ac = _f.local_4;
     }
     for (_f.local_4c = 0; _f.local_4c < 0x10; _f.local_4c++) {
         *(char *)(DAT_006515a0 + _f.local_4c) = 0;
     }
-    if ((session_type != 5 && session_type != 4) || (DAT_0066e508 & 8) != 0) {
+    if ((session_type != 5 && session_type != 4) || (race_flags & 8) != 0) {
         for (_f.local_4c = 0; _f.local_4c < 0x27; _f.local_4c++) {
             if (cars[_f.local_4c].status < 8) {
                 cars[_f.local_4c].position = _f.local_48;
@@ -192,10 +192,10 @@ void FUN_00486220(void)
         }
     }
     FUN_00511a30();
-    DAT_0066d26a = 0x27;
-    if ((DAT_0066e508 & 8) != 0) {
+    car_count = 0x27;
+    if ((race_flags & 8) != 0) {
         cars[2].seat = 2;
-        DAT_0066d26a = 0xc;
+        car_count = 0xc;
         for (_f.local_4c = 0xd; _f.local_4c < 0x27; _f.local_4c++) {
             cars[_f.local_4c].team = 0xffff;
             cars[_f.local_4c].driver = 0xffff;
@@ -209,8 +209,8 @@ void FUN_00486220(void)
         }
     }
     for (_f.local_4c = 0; _f.local_4c < 0xd; _f.local_4c++) {
-        if (*(short *)(DAT_006515c0 + _f.local_4c * 0x62) > 0 && (DAT_0066e508 & 8) == 0) {
-            _f.local_8 = FUN_00441710(_f.local_4c);
+        if (*(short *)(DAT_006515c0 + _f.local_4c * 0x62) > 0 && (race_flags & 8) == 0) {
+            _f.local_8 = find_mechanic(_f.local_4c);
             if (_f.local_8 < 0 || _f.local_8 >= 0x20) {
                 _f.local_8 = 0;
             }
@@ -221,7 +221,7 @@ void FUN_00486220(void)
             teams[_f.local_4c].mechanics.available = _f.local_c >> 2;
         }
         else {
-            teams[_f.local_4c].mechanics.available = FUN_004c1580(FUN_00441710(_f.local_4c)) >> 2;
+            teams[_f.local_4c].mechanics.available = FUN_004c1580(find_mechanic(_f.local_4c)) >> 2;
         }
     }
     DAT_00645fc6 = 0;
@@ -230,7 +230,7 @@ void FUN_00486220(void)
             for (_f.local_50 = 0; _f.local_50 < 0x5a; _f.local_50++) {
                 *(char *)(DAT_00646670 + _f.local_50 + _f.local_4c * 0x5a) = 0x63;
             }
-            *(char *)(DAT_00647460 + _f.local_4c) = 0;
+            *(char *)(car_incident + _f.local_4c) = 0;
             *(short *)(DAT_00651250 + _f.local_4c * 0xe) = cars[_f.local_4c].driver;
             *(short *)(DAT_00651252 + _f.local_4c * 0xe) = cars[_f.local_4c].team;
             *(short *)(DAT_00651254 + _f.local_4c * 0xe) = 0;

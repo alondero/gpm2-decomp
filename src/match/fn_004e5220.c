@@ -13,10 +13,10 @@ extern int active_control;
 extern char s_Grand_Prix_Manager_2_00715030[];
 extern char s_records_dat_0071abbc[];
 unsigned int FUN_00403510(LPCSTR param_1, LPCCH param_2, UINT param_3);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ead0(unsigned int param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page(unsigned int param_1);
 int FUN_00450160(int param_1, int param_2);
-int FUN_00450ad0(void);
+int icon_bar_action(void);
 int FUN_004c3df0(void);
 int FUN_004cf1e0(void);
 int FUN_004e54c0(void);
@@ -43,15 +43,15 @@ void FUN_004e5220(void)
     case 2:
         LoadStringA(app_instance, 0x3b84, &text_buffer, 0xff);
         iVar1 = (int)&text_buffer;
-        if (FUN_0044d760(main_window, iVar1, s_Grand_Prix_Manager_2_00715030, 1) == 1) {
+        if (show_message(main_window, iVar1, s_Grand_Prix_Manager_2_00715030, 1) == 1) {
             FUN_00450160(2, 0);
             FUN_004e54c0();
             FUN_00403510(s_records_dat_0071abbc, &DAT_005be7c0, 0x3c2);
-            FUN_0044ead0(0);
+            show_page(0);
         }
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

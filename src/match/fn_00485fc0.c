@@ -3,11 +3,11 @@
 
 #include "car.h"
 
-extern short DAT_0066d26a;
+extern short car_count;
 
 unsigned int FUN_00485fc0(int param_1)
 {
-    if ((param_1 < 0) || (DAT_0066d26a < param_1)) {
+    if ((param_1 < 0) || (car_count < param_1)) {
         return 0;
     }
     if (cars[param_1].state == 0x87) {

@@ -5,14 +5,10 @@
 #include "control.h"
 
 extern short DAT_00645d02;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern char DAT_006b4796;
-extern char DAT_006b4798;
-extern char DAT_006b47aa;
-extern char DAT_006b47f6;
-extern int DAT_006dc704;
-extern int DAT_006e8ed0;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int control_pictures;
+extern int page_button_pictures;
 extern int control_count;
 extern char DAT_00717be8;
 extern char DAT_00717bec;
@@ -46,14 +42,14 @@ extern char DAT_00717c58;
 extern char DAT_00717c5c;
 extern char DAT_00717c60;
 extern char DAT_00717c64;
-int FUN_00407550(void);
-int FUN_0040bd00(void);
-int FUN_0044e0e0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int no_key_action(void);
+int ignore_key(void);
+int open_page(unsigned int param_1, unsigned int param_2, unsigned int param_3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
 int FUN_0044e980(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5);
-int FUN_0044ead0(unsigned int param_1);
-int FUN_00450010(int param_1);
-int FUN_004508b0(void);
+int show_page(unsigned int param_1);
+int disable_control(int param_1);
+int add_icon_bar(void);
 int FUN_0046aad0(void);
 int FUN_0046ac90(void);
 int FUN_0046b130(void);
@@ -65,98 +61,98 @@ void FUN_0046a260(void)
     int local_d0;
     char local_cc [200];
 
-    DAT_006dc704 = DAT_006e8ed0;
+    control_pictures = page_button_pictures;
     if ((DAT_00645d02 == 5) || (DAT_00645d02 == 7)) {
-        FUN_0044e0e0(FUN_0046ac90, FUN_0046b130, FUN_00407550);
+        open_page(FUN_0046ac90, FUN_0046b130, no_key_action);
     }
     else {
-        FUN_0044e0e0(FUN_0046ac90, FUN_0046b130, FUN_0040bd00);
+        open_page(FUN_0046ac90, FUN_0046b130, ignore_key);
     }
-    FUN_0044e240(2, &DAT_00717be8, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
-    FUN_0044e240(2, &DAT_00717bec, 0x23a, 0x167, 2, 0x73, 1, 5, 0);
+    add_control(2, &DAT_00717be8, 0x23a, 0x199, 2, 0x400d, 1, 1, 0);
+    add_control(2, &DAT_00717bec, 0x23a, 0x167, 2, 0x73, 1, 5, 0);
     if (DAT_00645d02 == 6) {
-        FUN_00450010(control_count - 1);
-        FUN_0044e240(2, &DAT_00717bf0, 0x23a, 0x167, 2, 0x61, 1, 7, 0);
+        disable_control(control_count - 1);
+        add_control(2, &DAT_00717bf0, 0x23a, 0x167, 2, 0x61, 1, 7, 0);
     }
     else {
-        FUN_0044e240(2, &DAT_00717bf4, 0x23a, 0x135, 2, 0x6c, 1, 3, 0);
+        add_control(2, &DAT_00717bf4, 0x23a, 0x135, 2, 0x6c, 1, 3, 0);
     }
-    FUN_0044e240(0, &DAT_00717bf8, 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
+    add_control(0, &DAT_00717bf8, 0x92, 0x1a9, 0, 0x20, 0, 0, 2);
     if (DAT_00645d02 == 5) {
-        FUN_00450010(control_count - 1);
+        disable_control(control_count - 1);
     }
-    FUN_0044e240(2, &DAT_00717bfc, 0x23a, 0x103, 2, 99, 1, 7, 0);
-    FUN_0044e240(2, &DAT_00717c00, 0x23a, 0x9f, 2, 0x74, 1, 9, 0);
-    FUN_0044e240(2, &DAT_00717c04, 0x23a, 0xd1, 2, 0x74, 1, 0xd, 0);
+    add_control(2, &DAT_00717bfc, 0x23a, 0x103, 2, 99, 1, 7, 0);
+    add_control(2, &DAT_00717c00, 0x23a, 0x9f, 2, 0x74, 1, 9, 0);
+    add_control(2, &DAT_00717c04, 0x23a, 0xd1, 2, 0x74, 1, 0xd, 0);
     if ((DAT_00645d02 == 7) || (DAT_00645d02 == 5)) {
-        FUN_00450010(control_count - 1);
-        FUN_00450010(control_count - 2);
+        disable_control(control_count - 1);
+        disable_control(control_count - 2);
     }
-    FUN_0044e240(2, &DAT_00717c08, 500, 0x199, 2, 0x61, 0, 0xb, 0);
+    add_control(2, &DAT_00717c08, 500, 0x199, 2, 0x61, 0, 0xb, 0);
     if ((DAT_00645d02 == 7) || (DAT_00645d02 == 0)) {
-        FUN_00450010(control_count - 1);
+        disable_control(control_count - 1);
     }
     if (DAT_00645d02 == 6) {
-        FUN_00450010(control_count - 3);
-        FUN_00450010(control_count - 2);
-        FUN_00450010(control_count - 1);
+        disable_control(control_count - 3);
+        disable_control(control_count - 2);
+        disable_control(control_count - 1);
     }
     sprintf(local_cc, &DAT_00717c0c,
-        (int)*(short *)(&DAT_006b47aa + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0));
-    FUN_0044e240(1, &DAT_00717c10, 0x4a, 0x8c, 4, 0x4026, 0, 0, 8);
-    FUN_0044e240(2, &DAT_00717c14, 0x36, 0x8c, 4, 0x4028, 0, 0, 0x10);
+        (int)chassis[page_choice_1][page_choice_2].gears);
+    add_control(1, &DAT_00717c10, 0x4a, 0x8c, 4, 0x4026, 0, 0, 8);
+    add_control(2, &DAT_00717c14, 0x36, 0x8c, 4, 0x4028, 0, 0, 0x10);
     FUN_0046f600(0x13, 0x8c, 0x35, 0xa0, 0, 3, local_cc, 0);
     page_controls[control_count - 1].value = 4;
     FUN_0044e980(3, 0x69, 0x66, 0x65, 0x3c);
     sprintf(local_cc, &DAT_00717c18,
-        (int)*(short *)(&DAT_006b4796 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0));
-    FUN_0044e240(0xb, &DAT_00717c1c, 0xa8, 199, 4, 0x4026, 0, 0, 8);
-    FUN_0044e240(0xc, &DAT_00717c20, 0x94, 199, 4, 0x4028, 0, 0, 0x10);
+        (int)chassis[page_choice_1][page_choice_2].front_wing);
+    add_control(0xb, &DAT_00717c1c, 0xa8, 199, 4, 0x4026, 0, 0, 8);
+    add_control(0xc, &DAT_00717c20, 0x94, 199, 4, 0x4028, 0, 0, 0x10);
     FUN_0046f600(0x94, 0xdc, 0xbc, 0xee, 0, 3, local_cc, 0);
     page_controls[control_count - 1].value = 0xd;
     FUN_0044e980(0xe, 0xc5, 0xb9, 0x41, 0x41);
     sprintf(local_cc, &DAT_00717c24,
-        (int)*(short *)(&DAT_006b4798 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0));
-    FUN_0044e240(0x15, &DAT_00717c28, 0x15b, 199, 4, 0x4026, 0, 0, 8);
-    FUN_0044e240(0x16, &DAT_00717c2c, 0x147, 199, 4, 0x4028, 0, 0, 0x10);
+        (int)chassis[page_choice_1][page_choice_2].rear_wing);
+    add_control(0x15, &DAT_00717c28, 0x15b, 199, 4, 0x4026, 0, 0, 8);
+    add_control(0x16, &DAT_00717c2c, 0x147, 199, 4, 0x4028, 0, 0, 0x10);
     FUN_0046f600(0x147, 0xdc, 0x16d, 0xee, 0, 3, local_cc, 0);
     page_controls[control_count - 1].value = 0x17;
     FUN_0044e980(0x18, 0x179, 0xb9, 0x3c, 0x3c);
     FUN_0044e980(0x20, 0x1c1, 0x106, 0x5a, 0x5a);
-    FUN_0044e240(0x1e, &DAT_00717c30, 0x19f, 0x147, 4, 0x4026, 0, 0, 8);
-    FUN_0044e240(0x1f, &DAT_00717c34, 0x18b, 0x147, 4, 0x4028, 0, 0, 0x10);
+    add_control(0x1e, &DAT_00717c30, 0x19f, 0x147, 4, 0x4026, 0, 0, 8);
+    add_control(0x1f, &DAT_00717c34, 0x18b, 0x147, 4, 0x4028, 0, 0, 0x10);
     FUN_0044e980(0x23, 0x20, 0x165, 0x1fd, 0x15);
-    FUN_0044e240(0x24, &DAT_00717c38, 0x19f, 0x17a, 0, 0, 0, 0, 8);
-    FUN_0044e240(0x25, &DAT_00717c3c, 0x18b, 0x17a, 0, 0, 0, 0, 0x10);
+    add_control(0x24, &DAT_00717c38, 0x19f, 0x17a, 0, 0, 0, 0, 8);
+    add_control(0x25, &DAT_00717c3c, 0x18b, 0x17a, 0, 0, 0, 0, 0x10);
     FUN_0044e980(0x34, 6, 0xb4, 0x14, 0xa4);
-    FUN_0044e240(0x32, &DAT_00717c40, 0x2f, 0x147, 0, 0, 0, 0, 8);
-    FUN_0044e240(0x33, &DAT_00717c44, 0x1b, 0x147, 0, 0, 0, 0, 0x10);
-    FUN_0044e240(0x28, &DAT_00717c48, 0xfc, 0x147, 0, 0, 0, 0, 8);
-    FUN_0044e240(0x29, &DAT_00717c4c, 0xe8, 0x147, 0, 0, 0, 0, 0x10);
+    add_control(0x32, &DAT_00717c40, 0x2f, 0x147, 0, 0, 0, 0, 8);
+    add_control(0x33, &DAT_00717c44, 0x1b, 0x147, 0, 0, 0, 0, 0x10);
+    add_control(0x28, &DAT_00717c48, 0xfc, 0x147, 0, 0, 0, 0, 8);
+    add_control(0x29, &DAT_00717c4c, 0xe8, 0x147, 0, 0, 0, 0, 0x10);
     sprintf(local_cc, &DAT_00717c50,
-        (int)*(short *)(&DAT_006b47f6 + DAT_0069c998 * 0x90 + DAT_0069c994 * 0x1b0));
+        (int)chassis[page_choice_1][page_choice_2].ballast);
     FUN_0046f600(0xb8, 0x147, 0xe7, 0x15b, 0, 3, local_cc, 0);
     page_controls[control_count - 1].value = 0x2a;
-    FUN_0044e240(0x3c, &DAT_00717c54, 0x43, 0x39, 1, 0, 0, 0x57, 0x8000);
+    add_control(0x3c, &DAT_00717c54, 0x43, 0x39, 1, 0, 0, 0x57, 0x8000);
     if (((DAT_00645d02 == 5) || (DAT_00645d02 == 6)) || (DAT_00645d02 == 7)) {
-        FUN_00450010(control_count - 1);
+        disable_control(control_count - 1);
     }
-    FUN_0044e240(0x46, &DAT_00717c58, 0x1f9, 0x3f, 1, 0, 0, 0, 0x20);
-    FUN_0044e240(0x47, &DAT_00717c5c, 0x1f9, 0x86, 1, 0, 0, 0, 0x20);
-    FUN_0044e240(0x48, &DAT_00717c60, 0x178, 0x3f, 1, 0, 0, 0, 0x20);
-    FUN_0044e240(0x49, &DAT_00717c64, 0x178, 0x86, 1, 0, 0, 0, 0x20);
+    add_control(0x46, &DAT_00717c58, 0x1f9, 0x3f, 1, 0, 0, 0, 0x20);
+    add_control(0x47, &DAT_00717c5c, 0x1f9, 0x86, 1, 0, 0, 0, 0x20);
+    add_control(0x48, &DAT_00717c60, 0x178, 0x3f, 1, 0, 0, 0, 0x20);
+    add_control(0x49, &DAT_00717c64, 0x178, 0x86, 1, 0, 0, 0, 0x20);
     FUN_0046aad0();
     if (DAT_00645d02 == 6) {
         for (local_d0 = 5; local_d0 < (control_count + 0); local_d0 = local_d0 + 1) {
             if ((page_controls[local_d0].type == 9) ||
                 (page_controls[local_d0].type == 3)) {
-                FUN_00450010(local_d0);
+                disable_control(local_d0);
             }
         }
-        FUN_00450010(5);
+        disable_control(5);
     }
     if (DAT_00645d02 == 0) {
-        FUN_004508b0();
+        add_icon_bar();
     }
-    FUN_0044ead0(0);
+    show_page(0);
 }

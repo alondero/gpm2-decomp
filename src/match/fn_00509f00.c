@@ -7,7 +7,7 @@ extern int app_instance;
 extern int DAT_0071b9ec;
 extern int DAT_0055dc10;
 int FUN_00507cc0();
-int FUN_00509e50();
+int set_cursor();
 __declspec(dllimport) int __stdcall GetDesktopWindow();
 __declspec(dllimport) int __stdcall GetClientRect(int, int *);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, char *, int);
@@ -20,5 +20,5 @@ void FUN_00509f00()
     LoadStringA(app_instance, 0x3b58, text_buffer, 0xff);
     aa.mm = (int)text_buffer;
     DAT_0071b9ec = FUN_00507cc0(aa.mm, 1, 0);
-    DAT_0055dc10 = FUN_00509e50(0x7f02);
+    DAT_0055dc10 = set_cursor(0x7f02);
 }

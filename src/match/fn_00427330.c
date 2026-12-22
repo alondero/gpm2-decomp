@@ -26,7 +26,7 @@ int FUN_00427330(int param_1, unsigned int param_2, unsigned int param_3, unsign
     drivers[param_1].seat = (unsigned char)param_3;
     drivers[param_1].team = (unsigned char)param_2;
     drivers[param_1].salary = param_4;
-    if (drivers[param_1].field_30 != 0) {
+    if (drivers[param_1].pays_to_drive != 0) {
         param_7 = 0;
         param_6 = param_7;
     }

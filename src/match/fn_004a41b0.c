@@ -3,35 +3,33 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "driver.h"
+#include "track.h"
 
-extern int DAT_0069c998;
-extern short DAT_0069cf0e;
+extern int page_choice_2;
+extern short season_tracks;
 extern short race_index;
 typedef struct { unsigned int values[37]; } fixture_record_004a41b0;
 extern fixture_record_004a41b0 DAT_006ac440;
-extern char DAT_006adb8a;
-extern char DAT_006adb8b;
-extern char DAT_006b65f0;
 extern int pressed_key;
-int FUN_0040bd00(void);
-int FUN_0044ead0(unsigned int param_1);
+int ignore_key(void);
+int show_page(unsigned int param_1);
 
 void FUN_004a41b0(void)
 {
     if (pressed_key == 0x61) {
-        ++(&DAT_0069cf0e)[(int)(short)race_index];
-        if ((int)(short)(&DAT_0069cf0e)[(int)(short)race_index] == 0x14) {
-            (&DAT_0069cf0e)[(int)(short)race_index] = 0;
+        ++(&season_tracks)[(int)(short)race_index];
+        if ((int)(short)(&season_tracks)[(int)(short)race_index] == 0x14) {
+            (&season_tracks)[(int)(short)race_index] = 0;
         }
-        DAT_006ac440 = *(fixture_record_004a41b0 *)(&DAT_006b65f0 +
-            (int)(short)(&DAT_0069cf0e)[DAT_0069c998] * 0x94);
-        FUN_0044ead0(0);
+        DAT_006ac440 = *(fixture_record_004a41b0 *)(tracks[(int)(short)(&season_tracks)[page_choice_2]].name);
+        show_page(0);
     }
     else if (pressed_key == 0x6a) {
-        DAT_006adb8b = 3;
-        DAT_006adb8a = 3;
+        drivers[0].absence_races = 3;
+        drivers[0].absence_cause = 3;
     }
     else {
-        FUN_0040bd00();
+        ignore_key();
     }
 }

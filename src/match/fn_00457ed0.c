@@ -3,8 +3,8 @@
 
 #include "chassis.h"
 
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
@@ -87,10 +87,10 @@ void FUN_00457ed0(int param_1, int param_2)
             restore_area(_f.local_14 - 2, 0x1a, 0x89, _f.local_10);
         }
     }
-    *(double *)_f.local_4c = (double)*(short *)(&chassis[DAT_0069c994][DAT_0069c998].front_wing) * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_4c = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_4c = cos(*(int *)_f.local_4c, _f.local_48);
     *(double *)_f.local_4c = *(double *)_f.local_4c * DAT_00714070;
-    *(double *)_f.local_58 = (double)*(short *)(&chassis[DAT_0069c994][DAT_0069c998].front_wing) * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_58 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].front_wing) * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_58 = -sin(*(int *)_f.local_58, _f.local_54);
     if ((*(double *)_f.local_58 = *(double *)_f.local_58 * DAT_00714070) == DAT_00714078) {
         *(int *)_f.local_58 = 0;
@@ -100,17 +100,17 @@ void FUN_00457ed0(int param_1, int param_2)
         *(int *)_f.local_4c = 0;
         _f.local_48 = -0x40100000;
     }
-    if (chassis[DAT_0069c994][DAT_0069c998].front_wing != 0) {
+    if (chassis[page_choice_1][page_choice_2].front_wing != 0) {
         Pie(memory_dc, _f.local_14 - 0x3c, _f.local_10 - 0x3c, _f.local_14 + 0x3c, _f.local_10 + 0x3c, _f.local_14 + 0x3c, _f.local_10, _f.local_14 + (int)*(double *)_f.local_4c, _f.local_10 + (int)*(double *)_f.local_58);
     }
     else {
         MoveToEx(memory_dc, _f.local_14, _f.local_10, 0);
         LineTo(memory_dc, _f.local_14 + 0x3c, _f.local_10);
     }
-    *(double *)_f.local_4c = (double)*(short *)(&chassis[DAT_0069c994][DAT_0069c998].rear_wing) * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_4c = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_4c = cos(*(int *)_f.local_4c, _f.local_48);
     *(double *)_f.local_4c = *(double *)_f.local_4c * DAT_00714070;
-    *(double *)_f.local_58 = (double)*(short *)(&chassis[DAT_0069c994][DAT_0069c998].rear_wing) * DAT_00714058 / DAT_00714060;
+    *(double *)_f.local_58 = (double)*(short *)(&chassis[page_choice_1][page_choice_2].rear_wing) * DAT_00714058 / DAT_00714060;
     *(double *)_f.local_58 = -sin(*(int *)_f.local_58, _f.local_54);
     *(double *)_f.local_58 = *(double *)_f.local_58 * DAT_00714070;
     if (*(double *)_f.local_4c <= DAT_00714088) {
@@ -121,7 +121,7 @@ void FUN_00457ed0(int param_1, int param_2)
         *(int *)_f.local_58 = 0;
         _f.local_54 = -0x40100000;
     }
-    if (chassis[DAT_0069c994][DAT_0069c998].rear_wing != 0) {
+    if (chassis[page_choice_1][page_choice_2].rear_wing != 0) {
         Pie(memory_dc, _f.local_44 - 0x3c, _f.local_10 - 0x3c, _f.local_44 + 0x3c, _f.local_10 + 0x3c, _f.local_44 + 0x3c, _f.local_10, _f.local_44 + (int)*(double *)_f.local_4c, _f.local_10 + (int)*(double *)_f.local_58);
     }
     else {
@@ -141,7 +141,7 @@ void FUN_00457ed0(int param_1, int param_2)
     }
     LoadStringA(app_instance, 0x1a1b, (int)text_buffer, 0xff);
     _f.local_68 = (int)text_buffer;
-    sprintf((int)_f.local_40, _f.local_68, chassis[DAT_0069c994][DAT_0069c998].front_wing);
+    sprintf((int)_f.local_40, _f.local_68, chassis[page_choice_1][page_choice_2].front_wing);
     if (param_1 == 4) {
         _f.local_5c = 0x96;
         _f.local_60 = 0x147;
@@ -158,7 +158,7 @@ void FUN_00457ed0(int param_1, int param_2)
         draw_text((int)_f.local_40, _f.local_14, (int)*(double *)_f.local_58, 0);
         LoadStringA(app_instance, 0x1a1c, (int)text_buffer, 0xff);
         _f.local_74 = (int)text_buffer;
-        sprintf((int)_f.local_40, _f.local_74, chassis[DAT_0069c994][DAT_0069c998].rear_wing);
+        sprintf((int)_f.local_40, _f.local_74, chassis[page_choice_1][page_choice_2].rear_wing);
         text_colour = 0xb;
         draw_text((int)_f.local_40, _f.local_44, (int)*(double *)_f.local_58, 0);
     }

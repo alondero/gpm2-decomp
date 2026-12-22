@@ -26,7 +26,7 @@ UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
 unsigned int FUN_00412380(unsigned char *param_1, unsigned char *param_2, int param_3, int param_4, int param_5, unsigned int param_6);
 int FUN_004127b0(int param_1);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
 int FUN_0044dae0(int param_1, int param_2);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 int free();
@@ -34,7 +34,7 @@ int malloc();
 int strcat();
 int strcpy();
 
-unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6)
+unsigned int load_page_picture(LPCSTR param_1, int param_2, int param_3, int param_4, int param_5, unsigned int param_6)
 {
     struct frame {
         size_t file_size;
@@ -74,7 +74,7 @@ unsigned int FUN_00411de0(LPCSTR param_1, int param_2, int param_3, int param_4,
     if (((char)f.header[0] != 0xa0) && ((char)f.header[1] != 5)) {
         _lclose(f.file);
         if ((param_6 & 8) != 0) {
-            if (FUN_0044d760(main_window, s_I_don_t_think_this_is_a_real_PCX_00715c54,
+            if (show_message(main_window, s_I_don_t_think_this_is_a_real_PCX_00715c54,
                 s_PCX_loader_00715c48, 0x31) == 2) {
                 return 0;
             }

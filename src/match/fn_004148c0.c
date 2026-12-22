@@ -4,16 +4,16 @@
 #include "team.h"
 
 extern short DAT_00645d02;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_2;
 extern unsigned int DAT_006e8b04;
 extern unsigned int active_control;
-int FUN_00409dc0(char param_1);
+int advance_game(char param_1);
 int FUN_00412a40(void);
 int FUN_004148b0(void);
 int FUN_00414a10(void);
 int FUN_00416830(void);
 int FUN_00416e20(void);
-int FUN_0044ead0(unsigned int param_1);
+int show_page(unsigned int param_1);
 int FUN_004cf3d0(void);
 
 void FUN_004148c0(void)
@@ -27,7 +27,7 @@ void FUN_004148c0(void)
         if (DAT_00645d02 == 10) {
         }
         else {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         break;
     case 1:
@@ -57,12 +57,12 @@ void FUN_004148c0(void)
     case 4:
     case 5:
     case 6:
-        DAT_0069c998 = active_control - 4;
+        page_choice_2 = active_control - 4;
         FUN_00414a10();
         bVar1 = 0;
         break;
     }
     if (bVar1 == 1) {
-        FUN_0044ead0(0);
+        show_page(0);
     }
 }

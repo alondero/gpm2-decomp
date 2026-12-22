@@ -6,7 +6,7 @@ extern int DAT_0071b9f0;
 extern int DAT_0071b9f4;
 extern int DAT_0071b9f8;
 void FUN_00533c90();
-void FUN_00509e50();
+void set_cursor();
 int FUN_00507c30();
 void FUN_0050ab30();
 __declspec(dllimport) int __stdcall KillTimer(int, int);
@@ -25,7 +25,7 @@ void FUN_0050ac70()
         if (DAT_0071b9f8 != 0) {
             FUN_00533c90(0);
         }
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         if (FUN_00507c30() == 0) {
             FUN_0050ab30();
         }

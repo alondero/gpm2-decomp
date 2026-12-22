@@ -5,10 +5,10 @@
 
 extern unsigned char DAT_006515b0;
 extern unsigned char DAT_006515d6[];
-extern unsigned int DAT_0069c994;
-int FUN_00441650(int param_1);
-int FUN_004416b0(int param_1);
-int FUN_00441710(int param_1);
+extern unsigned int page_choice_1;
+int find_designer(int param_1);
+int find_engineer(int param_1);
+int find_mechanic(int param_1);
 
 void FUN_004a7350(void)
 {
@@ -32,7 +32,7 @@ void FUN_004a7350(void)
     for (; frame.outer < 3; frame.outer = frame.outer + 1) {
         switch (frame.outer) {
         case 0:
-            frame.result = FUN_00441650(DAT_0069c994);
+            frame.result = find_designer(page_choice_1);
             frame.values[1] = (int)designers[frame.result].assistants[4];
             frame.values[2] = (int)designers[frame.result].assistants[3];
             frame.values[3] = (int)designers[frame.result].assistants[2];
@@ -40,7 +40,7 @@ void FUN_004a7350(void)
             frame.values[5] = (int)designers[frame.result].assistants[0];
             break;
         case 1:
-            frame.result = FUN_004416b0(DAT_0069c994);
+            frame.result = find_engineer(page_choice_1);
             frame.values[1] = (int)engineers[frame.result].assistants[4];
             frame.values[2] = (int)engineers[frame.result].assistants[3];
             frame.values[3] = (int)engineers[frame.result].assistants[2];
@@ -48,7 +48,7 @@ void FUN_004a7350(void)
             frame.values[5] = (int)engineers[frame.result].assistants[0];
             break;
         case 2:
-            frame.result = FUN_00441710(DAT_0069c994);
+            frame.result = find_mechanic(page_choice_1);
             frame.values[1] = (int)mechanics[frame.result].assistants[4];
             frame.values[2] = (int)mechanics[frame.result].assistants[3];
             frame.values[3] = (int)mechanics[frame.result].assistants[2];
@@ -56,14 +56,14 @@ void FUN_004a7350(void)
             frame.values[5] = (int)mechanics[frame.result].assistants[0];
             break;
         }
-        frame.remaining = (int)*(short *)(&DAT_006515b0 + DAT_0069c994 * 0x62 + frame.outer * 2);
+        frame.remaining = (int)*(short *)(&DAT_006515b0 + page_choice_1 * 0x62 + frame.outer * 2);
         for (frame.inner = 0; frame.inner < 6; frame.inner = frame.inner + 1) {
             frame.current = frame.values[frame.inner];
             if (frame.current > frame.remaining) {
                 frame.current = frame.remaining;
             }
             frame.remaining = frame.remaining - -(-frame.current);
-            *(short *)(DAT_006515d6 + (DAT_0069c994 * 0x62 + sizeof(char) - 1) + (frame.inner * 2 + sizeof(char) - 1) + frame.outer * 0xc) = (short)frame.current;
+            *(short *)(DAT_006515d6 + (page_choice_1 * 0x62 + sizeof(char) - 1) + (frame.inner * 2 + sizeof(char) - 1) + frame.outer * 0xc) = (short)frame.current;
         }
     }
 }

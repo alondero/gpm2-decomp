@@ -3,12 +3,20 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "result.h"
 #include "car.h"
 #include "team.h"
 
+typedef int code();
+
 extern int unused_0;
 extern int unused_1;
-typedef int code();
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+
+extern int unused_0;
+extern int unused_1;
 
 extern unsigned int DAT_005498d8;
 extern int DAT_0057b294;
@@ -16,14 +24,11 @@ extern unsigned int network_player;
 extern int network_players;
 extern int network_mode;
 extern unsigned char DAT_006610f8;
-extern int DAT_0069c994;
-extern short DAT_0069cbb0;
-extern short DAT_0069cbca;
-extern short DAT_0069cbe4;
-extern int DAT_006dc704;
-extern int DAT_006e8ed0;
+extern int page_choice_1;
+extern int control_pictures;
+extern int page_button_pictures;
 extern unsigned int main_window;
-extern unsigned int DAT_00713cf0;
+extern unsigned int scratch_buffer;
 extern int active_control;
 extern unsigned char DAT_00718b88;
 extern unsigned char DAT_0071c800;
@@ -31,18 +36,18 @@ extern unsigned int _DAT_0054cb58;
 extern char s_general_edy_00718b7c[];
 extern char s_scruit_edy_00718b70[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
-int FUN_00407550();
+int no_key_action();
 int FUN_004076e0(int a1, int a2);
-int FUN_00407790(int a1, int a2);
-int FUN_0044e0e0(int a1, int a2, int a3);
-int FUN_0044e240(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
-int FUN_0044ea90(int a1);
-int FUN_00450010(int param_1);
-int FUN_004a2100(code *param_1);
+int start_page_timer(int a1, int a2);
+int open_page(int a1, int a2, int a3);
+int add_control(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, int param_5, unsigned int param_6, unsigned int param_7, unsigned int param_8, unsigned int param_9);
+int show_page_busy(int a1);
+int disable_control(int param_1);
+int fade_to_black(code *param_1);
 int FUN_004a7c00(void);
 int FUN_004a8000(void);
 int FUN_004a8080(void);
-int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 int FUN_004f4b30(void);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int FUN_00507f90(int param_1);
@@ -64,26 +69,26 @@ void FUN_004a77e0(void)
 
     FUN_004f4b30();
     FUN_00533c90(0);
-    DAT_0069c994 = 0;
+    page_choice_1 = 0;
     DAT_006610f8 = 0;
-    load_file(s_scruit_edy_00718b70, DAT_00713cf0, 0x6270);
+    load_file(s_scruit_edy_00718b70, scratch_buffer, 0x6270);
     GetSystemMenu(main_window, 1);
-    DAT_006dc704 = DAT_006e8ed0;
-    load_file(s_general_edy_00718b7c, DAT_006dc704, 0x14a0);
-    FUN_004a2100((void *)FUN_00407550);
-    FUN_0044e0e0((void *)FUN_004a7c00, (void *)FUN_004a8080, (void *)FUN_00407550);
-    FUN_0044e240(2, &DAT_00718b88, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
+    control_pictures = page_button_pictures;
+    load_file(s_general_edy_00718b7c, control_pictures, 0x14a0);
+    fade_to_black((void *)no_key_action);
+    open_page((void *)FUN_004a7c00, (void *)FUN_004a8080, (void *)no_key_action);
+    add_control(2, &DAT_00718b88, 0x23a, 0x199, 2, 0x400d, 1, 7, 0);
     if (network_mode != 0) {
-        FUN_00450010(1);
+        disable_control(1);
         DAT_0057b294 = 0;
         DAT_005498d8 = 0;
         _DAT_0054cb58 = DAT_005498d8;
         DAT_0071c800 = 1;
     }
-    FUN_0044ea90(0);
-    f.first = (int)DAT_0069cbb0;
-    f.second = (int)DAT_0069cbca;
-    f.third = (int)DAT_0069cbe4;
+    show_page_busy(0);
+    f.first = (int)race_finishers[0].car;
+    f.second = (int)race_finishers[1].car;
+    f.third = (int)race_finishers[2].car;
     if ((network_mode != 0) && (network_player == 0)) {
         f.packet[0] = 0x4e;
         f.packet[1] = 0;
@@ -108,28 +113,28 @@ void FUN_004a77e0(void)
     }
     else {
         if (teams[cars[f.first].team].control == 1) {
-            FUN_004b4010(0x4e, 0, 2, 0, 0, 0, 0);
+            play_commentary(0x4e, 0, 2, 0, 0, 0, 0);
         }
         else if ((teams[cars[f.second].team].control == 1)
             || (teams[cars[f.third].team].control ==
             1)) {
-            FUN_004b4010(0x4e, 0, 3, 0, 0, 0, 0);
+            play_commentary(0x4e, 0, 3, 0, 0, 0, 0);
         }
         else {
-            FUN_004b4010(0x4e, 1, 5, 0, 0, 0, 0);
+            play_commentary(0x4e, 1, 5, 0, 0, 0, 0);
         }
     }
     FUN_00507f90(2000);
     if ((network_mode != 0) && (network_player == 0)) {
         FUN_00507f90(5000);
     }
-    FUN_00407790((void *)FUN_004a8000, 5);
+    start_page_timer((void *)FUN_004a8000, 5);
     if (network_mode != 0) {
         if (network_player == 0) {
             f.tail[0] = 3;
-            f.tail[1] = (int)DAT_0069cbb0;
-            f.tail[2] = (int)DAT_0069cbca;
-            f.tail[3] = (int)DAT_0069cbe4;
+            f.tail[1] = (int)race_finishers[0].car;
+            f.tail[2] = (int)race_finishers[1].car;
+            f.tail[3] = (int)race_finishers[2].car;
             send_packet(0x1d, 0, 0xfe, 0, f.tail, 0x10);
             FUN_0050ada0();
             active_control = 1;

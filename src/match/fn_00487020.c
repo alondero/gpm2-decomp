@@ -3,7 +3,7 @@
 
 #include "car.h"
 
-extern unsigned char DAT_00638ba7;
+extern unsigned char pole_driver;
 extern unsigned char DAT_00645dda;
 extern unsigned char DAT_006b1ca2;
 extern unsigned char DAT_006b1fac;
@@ -17,5 +17,5 @@ void FUN_00487020(void)
             cars[local_8].grid_slot;
     }
     DAT_00645dda = (unsigned char)DAT_006b1fac;
-    DAT_00638ba7 = (unsigned char)DAT_006b1ca2;
+    pole_driver = (unsigned char)DAT_006b1ca2;
 }

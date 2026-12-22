@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004bf350.
 
+#include "team.h"
+
 extern short race_index;
-extern unsigned char DAT_0069eb3c;
-extern unsigned char DAT_0069eb50;
 extern unsigned char season_number;
 extern unsigned char DAT_006bec2e;
 extern unsigned char DAT_006bec30;
@@ -34,9 +34,9 @@ void FUN_004bf350(void)
         s.uVarT = *(unsigned int *)(&DAT_006bec30 + s.local_24 * 0x24);
         *(unsigned int *)(&DAT_006bec30 + s.local_24 * 0x24) = FUN_004f1d00(s.uVarT, 2, 0xfa);
     }
-    s.uVar5 = (unsigned int)DAT_0069eb50;
+    s.uVar5 = (unsigned int)teams[0].security_adviser;
     s.sVar1 = *(short *)(&DAT_006dfa4e + s.uVar5 * 0x24);
-    s.sVar2 = *(short *)(&DAT_006bec2e + (unsigned int)DAT_0069eb3c * 0x24);
+    s.sVar2 = *(short *)(&DAT_006bec2e + (unsigned int)teams[0].tyre_supplier * 0x24);
     for (s.local_24 = 0; s.local_24 < 5; s.local_24++) {
         s.iVar6 = (rand() * 5) / 0x7fff;
         s.iVar7 = (rand() * 5) / 0x7fff;
@@ -66,7 +66,7 @@ void FUN_004bf350(void)
                 FUN_004e59b0(0x2b, 0, 0);
             }
         }
-        if (*(short *)(&DAT_006bec2e + (unsigned int)DAT_0069eb3c * 0x24) != s.sVar2) {
+        if (*(short *)(&DAT_006bec2e + (unsigned int)teams[0].tyre_supplier * 0x24) != s.sVar2) {
             FUN_004e59b0(0x1e, 0, 0);
         }
     }

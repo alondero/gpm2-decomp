@@ -30,9 +30,9 @@ extern char s___2d___2d___3d_00718c7c[];
 extern char s___2d___2d___3d_00718c8c[];
 int draw_text();
 unsigned char * driver_name(int param_1);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 unsigned int * FUN_004aad90(unsigned int *param_1);
-int FUN_004b4010(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int param_1, unsigned int param_2, int param_3, int param_4, int param_5, int param_6, int param_7);
 unsigned int FUN_004c32f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
 int rand();
@@ -96,7 +96,7 @@ void FUN_004aa220(void)
     f.last_driver = 0;
     f.cursor = f.entries + 0x10;
     f.packet_entries = 0;
-    FUN_0040bd30(0x5e);
+    draw_page_background(0x5e);
     if (DAT_006b1fac != 0) {
         *(struct AA220Record *)f.current_record =
             *(struct AA220Record *)FUN_004aad90(f.input_record);
@@ -242,33 +242,33 @@ void FUN_004aa220(void)
     }
     if (network_mode != 0) {} else {
         if (1 < f.first_three) {
-            FUN_004b4010(0x49, 1, 0x15, 0, 0, 0, 0);
+            play_commentary(0x49, 1, 0x15, 0, 0, 0, 0);
         }
         else if (f.first_three == 1) {
-            FUN_004b4010(0x49, 1, 0x13, f.last_driver, 0, 0, 0);
+            play_commentary(0x49, 1, 0x13, f.last_driver, 0, 0, 0);
         }
         else {
             f.driver = (rand() * 3) / 0x7fff;
             switch (f.driver) {
             case 0:
-                FUN_004b4010(0x49, 1, 0xe, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
+                play_commentary(0x49, 1, 0xe, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
                 break;
             case 1:
                 if (f.finishers == 0) {
-                    FUN_004b4010(0x49, 1, 0x10, 0, 0, 0, 0);
+                    play_commentary(0x49, 1, 0x10, 0, 0, 0, 0);
                 }
                 else if (f.finishers == 1) {
-                    FUN_004b4010(0x49, 1, 0x12, 0, 0, 0, 0);
+                    play_commentary(0x49, 1, 0x12, 0, 0, 0, 0);
                 }
                 else {
                     if (3 < f.finishers) {
                         f.finishers = 3;
                     }
-                    FUN_004b4010(0x49, 1, 0x11, f.finishers, 0, 0, 0);
+                    play_commentary(0x49, 1, 0x11, f.finishers, 0, 0, 0);
                 }
                 break;
             case 2:
-                FUN_004b4010(0x49, 1, 0x16, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
+                play_commentary(0x49, 1, 0x16, (int)(char)drivers[DAT_006b1ca2].id, 0, 0, 0);
                 break;
             }
         }

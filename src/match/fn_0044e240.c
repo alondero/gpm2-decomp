@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044e240.
 
-extern int DAT_00690a08;
+extern int page_width;
 extern char DAT_00692f70[];
 extern char DAT_00692f74[];
 extern char DAT_00692f78[];
@@ -13,13 +13,13 @@ extern char DAT_00692f98[];
 extern char DAT_00692f9c[];
 extern char DAT_00692fa8[];
 extern char DAT_00692fac[];
-extern int DAT_00695ef0;
-extern int DAT_00695f10;
-extern int DAT_00695f18;
+extern int page_height;
+extern int page_x;
+extern int page_y;
 extern int control_count;
 extern int FUN_00450380();
 
-void FUN_0044e240(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9)
+void add_control(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9)
 {
 #pragma pack(push, 1)
     struct {
@@ -49,27 +49,27 @@ void FUN_0044e240(int param_1, int param_2, int param_3, int param_4, int param_
     }
     else {
         if ((*(int *)((char *)&param_9 + 1) & 1) != 0) {
-            param_3 = DAT_00690a08 - 0x50 - _f.local_14;
+            param_3 = page_width - 0x50 - _f.local_14;
         }
         else {
             if ((*(int *)((char *)&param_9 + 1) & 2) != 0) {
-                param_3 = (unsigned int)(DAT_00690a08 - 0x40 - _f.local_14) >> 1;
+                param_3 = (unsigned int)(page_width - 0x40 - _f.local_14) >> 1;
             }
             else {
                 if ((*(int *)((char *)&param_9 + 1) & 0x10) != 0) {
-                    param_3 = (DAT_00690a08 - 0x50 - _f.local_14) - 0x4a;
+                    param_3 = (page_width - 0x50 - _f.local_14) - 0x4a;
                 }
                 else {
                     if ((*(int *)((char *)&param_9 + 1) & 0x20) != 0) {
-                        param_3 = (DAT_00690a08 - 0x50 - _f.local_14) - 0x94;
+                        param_3 = (page_width - 0x50 - _f.local_14) - 0x94;
                     }
                     else {
                         if ((*(int *)((char *)&param_9 + 1) & 4) != 0) {
-                            param_3 = (unsigned int)(DAT_00690a08 - param_5 * 2) / 3;
+                            param_3 = (unsigned int)(page_width - param_5 * 2) / 3;
                         }
                         else {
                             if ((*(int *)((char *)&param_9 + 1) & 8) != 0) {
-                                param_3 = (unsigned int)(DAT_00690a08 - param_5 * 2) / 3 * 2 + param_5;
+                                param_3 = (unsigned int)(page_width - param_5 * 2) / 3 * 2 + param_5;
                             }
                         }
                     }
@@ -78,7 +78,7 @@ void FUN_0044e240(int param_1, int param_2, int param_3, int param_4, int param_
         }
     }
     if ((*(int *)((char *)&param_9 + 1) & 0x40) != 0) {
-        param_4 = DAT_00695ef0 - 0x2d;
+        param_4 = page_height - 0x2d;
     }
     if ((param_9 & 4) != 0) {
         *(int *)(DAT_00692f70 + (control_count << 6)) = 4;
@@ -129,8 +129,8 @@ void FUN_0044e240(int param_1, int param_2, int param_3, int param_4, int param_
             }
         }
     }
-    *(int *)(DAT_00692f74 + (control_count << 6)) = param_3 + DAT_00695f10;
-    *(int *)(DAT_00692f78 + (control_count << 6)) = param_4 + DAT_00695f18;
+    *(int *)(DAT_00692f74 + (control_count << 6)) = param_3 + page_x;
+    *(int *)(DAT_00692f78 + (control_count << 6)) = param_4 + page_y;
     *(int *)(DAT_00692f7c + (control_count << 6)) = *(int *)(DAT_00692f74 + (control_count << 6)) + param_5;
     *(int *)(DAT_00692f80 + (control_count << 6)) = *(int *)(DAT_00692f78 + (control_count << 6)) + _f.local_10;
     if ((param_9 & 2) != 0) {

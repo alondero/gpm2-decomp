@@ -1,13 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004fceb0.
 
+#include "result.h"
+#include "window.h"
 #include "car.h"
 #include "chassis.h"
 #include "driver.h"
 #include "team.h"
 
 extern int unused_0;
-extern char DAT_00407550[];
+extern int unused_1;
+extern int unused_0;
+extern char no_key_action[];
 extern char DAT_004134c0[];
 extern char DAT_00416180[];
 extern char DAT_00416930[];
@@ -64,14 +68,14 @@ extern int DAT_005ca00c;
 extern int DAT_005ca098;
 extern char DAT_005ca180[];
 extern int DAT_00638ba8;
-extern short DAT_00638cf0;
+extern short race_team;
 extern char focus_car[];
 extern short DAT_00645d02;
 extern unsigned char DAT_00645dd7;
 extern unsigned char DAT_00645fd0;
 extern char DAT_00646057[];
 extern char DAT_00646670[];
-extern char DAT_00647460[];
+extern char car_incident[];
 extern char DAT_00651250[];
 extern char DAT_00651252[];
 extern char DAT_00651254[];
@@ -90,16 +94,16 @@ extern char DAT_0066dea0[];
 extern char DAT_0066dea4[];
 extern char DAT_0066dea8[];
 extern char DAT_0066e4e0[];
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern int DAT_0066e50c;
 extern char DAT_0066e540[];
 extern short DAT_0067d9d6;
 extern char DAT_0067db2b;
 extern short DAT_0067db2c;
 extern int DAT_00695f00;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_1;
+extern int page_choice_2;
+extern int page_choice_3;
 extern char DAT_0069cba4;
 extern short DAT_0069cbb0;
 extern short DAT_0069cbca;
@@ -150,7 +154,7 @@ extern char DAT_006b47aa[];
 extern char DAT_006b47ae[];
 extern char DAT_006b47fa[];
 extern char DAT_006b4808[];
-extern int DAT_006be6f0;
+extern int panel_draw;
 extern char text_buffer[];
 extern char player_team[];
 extern char DAT_006dd3f0[];
@@ -172,21 +176,21 @@ extern char DAT_0071b7ec[];
 extern int DAT_0071b944;
 extern int DAT_0071be78;
 struct block_18 { char bytes[18]; };
-extern int FUN_00406770();
-extern int FUN_00406e20();
-extern int FUN_0040b0a0();
-extern int FUN_0040d760();
-extern int FUN_004112e0();
+extern int show_panel();
+extern int close_panel();
+extern int show_main_page();
+extern int load_team_logo();
+extern int palette_is_black();
 extern int FUN_004119f0();
-extern int FUN_00411d80();
+extern int load_backdrop();
 extern int save_screen();
 extern int FUN_0043b8a0();
 extern int FUN_0044c070();
 extern int FUN_0044c2b0();
 extern int show_area();
-extern int FUN_0044d760(int, int, int, short);
-extern int FUN_0044ead0();
-extern int FUN_00450270();
+extern int show_message(int, int, int, short);
+extern int show_page();
+extern int enable_control();
 extern int FUN_00450a70();
 extern int FUN_00453a20();
 extern int FUN_00453b20();
@@ -199,10 +203,10 @@ extern int FUN_00480420();
 extern int FUN_00482840();
 extern int FUN_00484d80();
 extern int FUN_00485330();
-extern int FUN_004875a0();
+extern int resume_race_clock();
 extern int FUN_004875c0();
-extern int FUN_00487760();
-extern int FUN_004a2100();
+extern int stop_race_clock();
+extern int fade_to_black();
 extern int FUN_004a3d60();
 extern int FUN_004a4ed0();
 extern int FUN_004a5360();
@@ -210,7 +214,7 @@ extern int FUN_004a8f30();
 extern int FUN_004a9420();
 extern int FUN_004ac150();
 extern int FUN_004accc0();
-extern int FUN_004b4010();
+extern int play_commentary();
 extern int FUN_004c0fd0();
 extern int FUN_004c3d30();
 extern int FUN_004c3dc0();
@@ -230,9 +234,9 @@ extern int FUN_004e59b0();
 extern int FUN_004e78e0();
 extern int FUN_004f4b30();
 extern int FUN_004f5540();
-extern int FUN_004f7d80();
-extern int FUN_004f86d0();
-extern int FUN_004f8830();
+extern int store_window();
+extern int push_window();
+extern int pop_window();
 extern int FUN_00502130();
 extern int FUN_005022e0();
 extern int FUN_00504ca0();
@@ -248,7 +252,7 @@ extern int FUN_00507f90();
 extern int FUN_005094c0();
 extern int FUN_00509ad0();
 extern int FUN_00509b10();
-extern int FUN_00509e50();
+extern int set_cursor();
 extern int FUN_00509f70();
 extern int FUN_0050a340();
 extern int FUN_0050ab10();
@@ -383,7 +387,7 @@ void FUN_004fceb0(int param_1, int param_2)
         sprintf((int)_f.local_1c0, "%s\\%s", (int)DAT_006dd3f0, (int)DAT_0055dc20);
     }
     FUN_0050abc0();
-    if (ui_mode == 0xb && (DAT_00695f00 == (int)DAT_00481250 || DAT_0058abe0 == (int)DAT_00481250)) {
+    if (ui_mode == 0xb && (DAT_00695f00 == (int)DAT_00481250 || windows[0].page_draw == (int)DAT_00481250)) {
         _f.local_e8 = 1;
         if (DAT_00695f00 == (int)DAT_00481250) {
             _f.local_4 = 1;
@@ -445,7 +449,7 @@ void FUN_004fceb0(int param_1, int param_2)
                     FUN_004ac150(0x400, (int)_f.local_d4);
                     *(short *)player_team = network_player;
                     strcpy((int)(DAT_00589f00 + *(short *)player_team * 0x22 + 4), (int)(team_names + teams[*(short *)player_team].name * 0x14));
-                    FUN_0040d760();
+                    load_team_logo();
                     FUN_004accc0();
                     if (network_mode == 2) {
                         send_packet(0x82, 0, 0xfc, 0, (int)player_team, 2);
@@ -468,7 +472,7 @@ void FUN_004fceb0(int param_1, int param_2)
         *(short *)player_team = network_player;
         strcpy((int)(DAT_00589f00 + *(short *)player_team * 0x22 + 4), (int)(team_names + teams[*(short *)player_team].name * 0x14));
         DAT_00589fd4 = 0;
-        FUN_0040d760();
+        load_team_logo();
         FUN_004accc0();
         FUN_00450a70();
         FUN_0044c070();
@@ -512,7 +516,7 @@ void FUN_004fceb0(int param_1, int param_2)
                 send_packet(0x7e, 0, 0xfe, 0, (int)player_team, 2);
                 FUN_00507e90();
                 *(short *)player_team = network_player;
-                FUN_0040d760();
+                load_team_logo();
                 FUN_004c3df0();
                 break;
             case 0x7c:
@@ -541,12 +545,12 @@ void FUN_004fceb0(int param_1, int param_2)
                 if (*(unsigned char *)(_f.local_f8) != 0) {
                     LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
                     _f.local_3e4 = (int)text_buffer;
-                    FUN_0044d760(main_window, _f.local_3e4, "Grand Prix Manager 2", 0);
+                    show_message(main_window, _f.local_3e4, "Grand Prix Manager 2", 0);
                 }
                 else {
                     LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
                     _f.local_3e8 = (int)text_buffer;
-                    FUN_0044d760(main_window, _f.local_3e8, "Grand Prix Manager 2", 0);
+                    show_message(main_window, _f.local_3e8, "Grand Prix Manager 2", 0);
                 }
             }
         }
@@ -560,20 +564,20 @@ void FUN_004fceb0(int param_1, int param_2)
                 if (*(unsigned char *)(_f.local_f8) != 0) {
                     LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
                     _f.local_3ec = (int)text_buffer;
-                    FUN_0044d760(main_window, _f.local_3ec, "Grand Prix Manager 2", 0);
+                    show_message(main_window, _f.local_3ec, "Grand Prix Manager 2", 0);
                 }
                 else {
                     LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
                     _f.local_3f0 = (int)text_buffer;
-                    FUN_0044d760(main_window, _f.local_3f0, "Grand Prix Manager 2", 0);
+                    show_message(main_window, _f.local_3f0, "Grand Prix Manager 2", 0);
                 }
             }
             if (*(unsigned char *)(_f.local_f8) == network_player && *(unsigned char *)(_f.local_f8 + 1) != 0) {
                 DestroyWindow(main_window);
             }
             else {
-                if (FUN_004112e0() != 0) {
-                    FUN_004a2100((int)DAT_00407550);
+                if (palette_is_black() != 0) {
+                    fade_to_black((int)no_key_action);
                 }
                 FUN_0043b8a0();
             }
@@ -583,12 +587,12 @@ void FUN_004fceb0(int param_1, int param_2)
         FUN_00502130(*(unsigned char *)(_f.local_f8));
         return;
     case 0x5e:
-        if (DAT_006be6f0 == (int)DAT_0044c430) {
+        if (panel_draw == (int)DAT_0044c430) {
             _f.local_1f4 = *(int *)(_f.local_e4);
             _f.local_e4 += 4;
             if (((&network_player)[0] + 0) != _f.local_1f4) {
                 DAT_0069cba4 = *(char *)(_f.local_e4);
-                FUN_00406770(0);
+                show_panel(0);
             }
         }
         return;
@@ -660,10 +664,10 @@ void FUN_004fceb0(int param_1, int param_2)
         case 0xd:
             break;
         }
-        FUN_0044d760(main_window, (int)_f.local_2cc, "Grand Prix Manager 2", 0);
+        show_message(main_window, (int)_f.local_2cc, "Grand Prix Manager 2", 0);
         return;
     case 0x7e:
-        FUN_00509e50(0x7f00);
+        set_cursor(0x7f00);
         FUN_00507e90();
         FUN_004c3d30();
         return;
@@ -697,8 +701,8 @@ void FUN_004fceb0(int param_1, int param_2)
             case 0x85:
                 FUN_004119f0();
                 FUN_00504cf0();
-                if (FUN_004112e0() != 0) {
-                    FUN_004a2100((int)DAT_00407550);
+                if (palette_is_black() != 0) {
+                    fade_to_black((int)no_key_action);
                 }
                 FUN_0043b8a0();
                 break;
@@ -708,8 +712,8 @@ void FUN_004fceb0(int param_1, int param_2)
                 break;
             case 0x14:
                 FUN_00504cf0();
-                if (FUN_004112e0() != 0) {
-                    FUN_004a2100((int)DAT_00407550);
+                if (palette_is_black() != 0) {
+                    fade_to_black((int)no_key_action);
                 }
                 FUN_0043b8a0();
                 break;
@@ -724,8 +728,8 @@ void FUN_004fceb0(int param_1, int param_2)
                 break;
             case 0xf:
                 FUN_00504cf0();
-                if (FUN_004112e0() != 0) {
-                    FUN_004a2100((int)DAT_00407550);
+                if (palette_is_black() != 0) {
+                    fade_to_black((int)no_key_action);
                 }
                 FUN_0043b8a0();
                 break;
@@ -761,19 +765,19 @@ void FUN_004fceb0(int param_1, int param_2)
         FUN_00507e90();
         FUN_004ac150(0x400, (int)_f.local_1c0);
         *(short *)player_team = network_player;
-        FUN_0040d760();
-        FUN_0040b0a0();
+        load_team_logo();
+        show_main_page();
         return;
     case 0x48:
         memcpy((int)(&teams[*(unsigned char *)(_f.local_f8)].contracts[*(unsigned char *)(_f.local_f8 + 1)]), _f.local_f8 + 2, 4);
         if (ui_mode == 0xb) {
             if (DAT_00695f00 == (int)DAT_004e3510) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
         }
         else {
-            if (ui_mode == 0xa && DAT_006be6f0 == (int)DAT_0041f210) {
-                FUN_00406770(0);
+            if (ui_mode == 0xa && panel_draw == (int)DAT_0041f210) {
+                show_panel(0);
             }
         }
         return;
@@ -785,12 +789,12 @@ void FUN_004fceb0(int param_1, int param_2)
         }
         if (ui_mode == 0xb) {
             if (DAT_00695f00 == (int)DAT_004e3510 || DAT_00695f00 == (int)DAT_004134c0) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
         }
         else {
-            if (ui_mode == 0xa && (DAT_006be6f0 == (int)DAT_00416180 || DAT_006be6f0 == (int)DAT_0042a450 || DAT_006be6f0 == (int)DAT_00416930)) {
-                FUN_00406770(0);
+            if (ui_mode == 0xa && (panel_draw == (int)DAT_00416180 || panel_draw == (int)DAT_0042a450 || panel_draw == (int)DAT_00416930)) {
+                show_panel(0);
             }
         }
         return;
@@ -801,12 +805,12 @@ void FUN_004fceb0(int param_1, int param_2)
     case 0x8a:
         if (_f.local_e8 != 0 && DAT_0071b630 == 0) {
             _f.local_3a0 = 0;
-            if (_f.local_4 == 0 && FUN_004f86d0(0) != -1) {
+            if (_f.local_4 == 0 && push_window(0) != -1) {
                 _f.local_3a0 = 1;
             }
             FUN_00530580(_f.local_f8);
             if (_f.local_3a0 != 0) {
-                FUN_004f8830();
+                pop_window();
             }
         }
         return;
@@ -814,10 +818,10 @@ void FUN_004fceb0(int param_1, int param_2)
     case 0x73:
         LoadStringA(app_instance, 0x3b1d, (int)text_buffer, 0xff);
         _f.local_400 = (int)text_buffer;
-        FUN_0044d760(main_window, _f.local_400, "Grand Prix Manager 2", 0);
+        show_message(main_window, _f.local_400, "Grand Prix Manager 2", 0);
         FUN_00504ca0();
-        if (FUN_004112e0() != 0) {
-            FUN_004a2100((int)DAT_00407550);
+        if (palette_is_black() != 0) {
+            fade_to_black((int)no_key_action);
         }
         FUN_0043b8a0();
         return;
@@ -825,10 +829,10 @@ void FUN_004fceb0(int param_1, int param_2)
     case 0x15:
         LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
         _f.local_404 = (int)text_buffer;
-        FUN_0044d760(main_window, _f.local_404, "Grand Prix Manager 2", 0);
+        show_message(main_window, _f.local_404, "Grand Prix Manager 2", 0);
         FUN_00504cf0();
-        if (FUN_004112e0() != 0) {
-            FUN_004a2100((int)DAT_00407550);
+        if (palette_is_black() != 0) {
+            fade_to_black((int)no_key_action);
         }
         FUN_0043b8a0();
         return;
@@ -842,16 +846,16 @@ void FUN_004fceb0(int param_1, int param_2)
         if (network_player == 0) {
             LoadStringA(app_instance, 0x3b50, (int)text_buffer, 0xff);
             _f.local_408 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_408, "Grand Prix Manager 2", 0);
+            show_message(main_window, _f.local_408, "Grand Prix Manager 2", 0);
         }
         else {
             LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
             _f.local_40c = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_40c, "Grand Prix Manager 2", 0);
+            show_message(main_window, _f.local_40c, "Grand Prix Manager 2", 0);
         }
         FUN_00504cf0();
-        if (FUN_004112e0() != 0) {
-            FUN_004a2100((int)DAT_00407550);
+        if (palette_is_black() != 0) {
+            fade_to_black((int)no_key_action);
         }
         FUN_0043b8a0();
         return;
@@ -904,14 +908,14 @@ void FUN_004fceb0(int param_1, int param_2)
             }
             FUN_004ac150(0x400, (int)_f.local_d4);
             *(short *)player_team = network_player;
-            FUN_0040d760();
+            load_team_logo();
             DAT_00589fd8 = 0;
             FUN_0050ab30();
             if (network_mode == 2) {
                 send_packet(0x7b, 0, 0xfc, 0, (int)player_team, 2);
             }
             else {
-                FUN_00509e50(0x7f00);
+                set_cursor(0x7f00);
                 FUN_00507e90();
                 FUN_00507f90(0x1f4);
                 FUN_004c3d30();
@@ -923,7 +927,7 @@ void FUN_004fceb0(int param_1, int param_2)
             }
             else {
                 *(short *)player_team = network_player;
-                FUN_0040d760();
+                load_team_logo();
                 FUN_004c3df0();
             }
         }
@@ -948,14 +952,14 @@ void FUN_004fceb0(int param_1, int param_2)
             *(char *)(DAT_0069f16c + (_f.local_d8 << 4) + ((&_f.local_e0)[0] + 0) * 0xe78 + _f.local_f4) = *(char *)(_f.local_f8);
             _f.local_f8++;
         }
-        if (_f.local_ec == 0 && ui_mode == 0xa && ((&DAT_0069c99c)[0] + 0) == _f.local_d8) {
-            if (DAT_006be6f0 == (int)DAT_00456930) {
-                FUN_00406e20(4);
-                FUN_00456290(DAT_0069c99c);
+        if (_f.local_ec == 0 && ui_mode == 0xa && ((&page_choice_3)[0] + 0) == _f.local_d8) {
+            if (panel_draw == (int)DAT_00456930) {
+                close_panel(4);
+                FUN_00456290(page_choice_3);
             }
             else {
-                if (DAT_006be6f0 == (int)DAT_0045a680) {
-                    FUN_00406e20(4);
+                if (panel_draw == (int)DAT_0045a680) {
+                    close_panel(4);
                     FUN_0045a3c0();
                 }
             }
@@ -963,7 +967,7 @@ void FUN_004fceb0(int param_1, int param_2)
         if (_f.local_ec == 0 && *(short *)player_team == _f.local_e0) {
             LoadStringA(app_instance, 0x3b85, (int)text_buffer, 0xff);
             _f.local_410 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_410, "Grand Prix Manager 2", 0);
+            show_message(main_window, _f.local_410, "Grand Prix Manager 2", 0);
         }
         return;
     case 0x11:
@@ -1036,7 +1040,7 @@ void FUN_004fceb0(int param_1, int param_2)
         }
         DAT_0071be78 = 0;
         if (network_player == 0) {
-            FUN_00487760();
+            stop_race_clock();
         }
         switch (*(int *)(_f.local_e4)) {
         case 0:
@@ -1060,8 +1064,8 @@ void FUN_004fceb0(int param_1, int param_2)
         case 8:
             FUN_004f4b30();
             DAT_0066d40a = 0;
-            if (FUN_004112e0() != 0) {
-                FUN_004a2100((int)DAT_00407550);
+            if (palette_is_black() != 0) {
+                fade_to_black((int)no_key_action);
             }
             FUN_004a8f30(1);
             break;
@@ -1092,14 +1096,14 @@ void FUN_004fceb0(int param_1, int param_2)
                 _f.local_e0 = *(int *)(_f.local_e4);
                 _f.local_e4 += 4;
                 _f.local_d8 = *(int *)(_f.local_e4);
-                if ((DAT_0066e508 & 0x10) != 0) {
+                if ((race_flags & 0x10) != 0) {
                     _f.local_e4 += 4;
-                    DAT_0066e508 = *(int *)(_f.local_e4) | 0x10;
+                    race_flags = *(int *)(_f.local_e4) | 0x10;
                 }
                 else {
                     _f.local_e4 += 4;
-                    DAT_0066e508 = *(int *)(_f.local_e4);
-                    DAT_0066e508 = DAT_0066e508 & 0xffef;
+                    race_flags = *(int *)(_f.local_e4);
+                    race_flags = race_flags & 0xffef;
                 }
                 _f.local_e4 += 4;
                 DAT_0071875c = *(int *)(_f.local_e4);
@@ -1117,7 +1121,7 @@ void FUN_004fceb0(int param_1, int param_2)
                 *(char *)((network_player * 3 + 2) * 0x606 + DAT_00638ba8 + 0x21) = *(char *)(_f.local_e4);
                 FUN_004f5540();
                 if (ui_mode == 0xa) {
-                    FUN_00406e20(4);
+                    close_panel(4);
                 }
                 FUN_005131c0(network_player, _f.local_e0, _f.local_d8);
             }
@@ -1128,13 +1132,13 @@ void FUN_004fceb0(int param_1, int param_2)
             }
             FUN_004f4b30();
             _f.local_e4 += 4;
-            DAT_0069cbb0 = *(int *)(_f.local_e4);
+            race_finishers[0].car = *(int *)(_f.local_e4);
             _f.local_e4 += 4;
-            DAT_0069cbca = *(int *)(_f.local_e4);
+            race_finishers[1].car = *(int *)(_f.local_e4);
             _f.local_e4 += 4;
-            DAT_0069cbe4 = *(int *)(_f.local_e4);
+            race_finishers[2].car = *(int *)(_f.local_e4);
             _f.local_e4 += 4;
-            FUN_004a2100((int)DAT_00407550);
+            fade_to_black((int)no_key_action);
             FUN_0050bf20();
             break;
         case 0xa:
@@ -1145,7 +1149,7 @@ void FUN_004fceb0(int param_1, int param_2)
                 FUN_00507cc0(_f.local_418, 1, 0);
             }
             if (network_player == 0 && _f.local_e8 != 0) {
-                FUN_00487760();
+                stop_race_clock();
             }
             break;
         case 5:
@@ -1163,12 +1167,12 @@ void FUN_004fceb0(int param_1, int param_2)
                 }
             }
             if (network_player == 0 && _f.local_e8 != 0) {
-                FUN_00487760();
+                stop_race_clock();
             }
             break;
         case 6:
-            if (network_player == 0 && (_f.local_e8 != 0 || DAT_00695f00 == (int)DAT_0052c400 || DAT_0058abe0 == (int)DAT_0052c400)) {
-                FUN_004875a0();
+            if (network_player == 0 && (_f.local_e8 != 0 || DAT_00695f00 == (int)DAT_0052c400 || windows[0].page_draw == (int)DAT_0052c400)) {
+                resume_race_clock();
             }
             break;
         case 7:
@@ -1181,7 +1185,7 @@ void FUN_004fceb0(int param_1, int param_2)
             break;
         case 9:
             if (network_player == 0) {
-                FUN_00487760();
+                stop_race_clock();
             }
             LoadStringA(app_instance, 0x3b24, (int)text_buffer, 0xff);
             _f.local_424 = (int)text_buffer;
@@ -1216,7 +1220,7 @@ void FUN_004fceb0(int param_1, int param_2)
             teams[_f.local_e0].tyre_races_left = *(char *)(_f.local_f8);
             teams[_f.local_e0].tyre_races = teams[_f.local_e0].tyre_races_left;
             if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_004f00f0) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
             break;
         case 2:
@@ -1224,7 +1228,7 @@ void FUN_004fceb0(int param_1, int param_2)
             teams[_f.local_e0].fuel_races_left = *(char *)(_f.local_f8);
             teams[_f.local_e0].fuel_races = teams[_f.local_e0].fuel_races_left;
             if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_004f1110) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
             break;
         case 3:
@@ -1232,7 +1236,7 @@ void FUN_004fceb0(int param_1, int param_2)
             teams[_f.local_e0].parts_races_left = *(char *)(_f.local_f8);
             teams[_f.local_e0].parts_races = teams[_f.local_e0].parts_races_left;
             if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_004ef570) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
             break;
         case 4:
@@ -1242,7 +1246,7 @@ void FUN_004fceb0(int param_1, int param_2)
                 teams[_f.local_e0].security_races = teams[_f.local_e0].security_races_left;
             }
             if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_004f2290) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
             break;
         case 5:
@@ -1251,14 +1255,14 @@ void FUN_004fceb0(int param_1, int param_2)
         case 9:
             teams[_f.local_e0].engine_races_left = (char)_f.local_f4;
             if (ui_mode == 0xb && (DAT_00695f00 == (int)DAT_004e3510 || DAT_00695f00 == (int)DAT_00451830)) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
             break;
         case 8:
-            teams[_f.local_e0].field_007 = 1;
+            teams[_f.local_e0].engine_seasons = 1;
             teams[_f.local_e0].engine = (char)_f.local_f4;
             if (ui_mode == 0xb && (DAT_00695f00 == (int)DAT_004e3510 || DAT_00695f00 == (int)DAT_00451830)) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
             break;
         case 6:
@@ -1269,19 +1273,19 @@ void FUN_004fceb0(int param_1, int param_2)
                 drivers[_f.local_f4].team = _f.local_e0 >> 2;
             }
             if (ui_mode == 0xb && (DAT_00695f00 == (int)DAT_004134c0 || DAT_00695f00 == (int)DAT_004e3510)) {
-                FUN_0044ead0(0);
+                show_page(0);
             }
             else {
                 if (ui_mode == 0xa) {
-                    if (DAT_006be6f0 != (int)DAT_00416930 && DAT_006be6f0 != (int)DAT_0042a450) {
+                    if (panel_draw != (int)DAT_00416930 && panel_draw != (int)DAT_0042a450) {
                     }
-                    FUN_00406770(0);
+                    show_panel(0);
                 }
             }
             break;
         }
-        if (ui_mode == 0xa && DAT_006be6f0 == (int)DAT_004f3110 && _f.local_e0 != 5) {
-            FUN_00406770(0);
+        if (ui_mode == 0xa && panel_draw == (int)DAT_004f3110 && _f.local_e0 != 5) {
+            show_panel(0);
         }
         return;
     case 0x74:
@@ -1302,9 +1306,9 @@ void FUN_004fceb0(int param_1, int param_2)
         _f.local_e4 += 4;
         return;
     case 0x1a:
-        if (FUN_004112e0() != 0) {
+        if (palette_is_black() != 0) {
             _f.local_e0 = 1;
-            FUN_004a2100((int)DAT_00407550);
+            fade_to_black((int)no_key_action);
         }
         else {
             _f.local_e0 = 0;
@@ -1316,7 +1320,7 @@ void FUN_004fceb0(int param_1, int param_2)
         FUN_005309c0(param_2);
         FUN_00523150();
         if (_f.local_e0 != 0) {
-            FUN_00411d80((int)DAT_0071b7c0, 0x104);
+            load_backdrop((int)DAT_0071b7c0, 0x104);
         }
         return;
     case 0x1c:
@@ -1378,7 +1382,7 @@ void FUN_004fceb0(int param_1, int param_2)
                 cars[_f.local_f4].lap = *(char *)(_f.local_f8);
                 _f.local_f8++;
                 *(short *)(DAT_00651254 + _f.local_f4 * 0xe) = cars[_f.local_f4].lap;
-                *(char *)(DAT_00647460 + _f.local_f4) = *(char *)(_f.local_f8);
+                *(char *)(car_incident + _f.local_f4) = *(char *)(_f.local_f8);
                 _f.local_f8++;
                 *(short *)(DAT_00651258 + _f.local_f4 * 0xe) = *(unsigned char *)(_f.local_f8);
                 _f.local_f8++;
@@ -1423,11 +1427,11 @@ void FUN_004fceb0(int param_1, int param_2)
             _f.local_f8++;
             memcpy((int)(DAT_0066e540 + *(short *)focus_car * 0x438), _f.local_f8, _f.local_dc - 3);
             if (_f.local_c == 0x2d) {
-                _f.local_3b8 = DAT_0069c994;
-                DAT_0069c994 = *(short *)focus_car;
-                FUN_0044ead0(0);
-                FUN_00509e50(0x7f00);
-                DAT_0069c994 = _f.local_3b8;
+                _f.local_3b8 = page_choice_1;
+                page_choice_1 = *(short *)focus_car;
+                show_page(0);
+                set_cursor(0x7f00);
+                page_choice_1 = _f.local_3b8;
                 return;
             }
             break;
@@ -1463,7 +1467,7 @@ void FUN_004fceb0(int param_1, int param_2)
             _f.local_f8++;
             cars[*(short *)focus_car].pit_lap[3] = *(char *)(_f.local_f8);
             _f.local_f8++;
-            *(char *)(DAT_00647460 + *(short *)focus_car) = *(char *)(_f.local_f8);
+            *(char *)(car_incident + *(short *)focus_car) = *(char *)(_f.local_f8);
             _f.local_f8++;
             cars[*(short *)focus_car].team = *(short *)focus_car / 3;
             cars[*(short *)focus_car].seat = *(short *)focus_car % 3;
@@ -1490,9 +1494,9 @@ void FUN_004fceb0(int param_1, int param_2)
             if ((network_player + 0) != DAT_00589fa4) {
                 FUN_00533c90(1);
             }
-            if (DAT_0058abe0 == (int)DAT_00481250) {
+            if (windows[0].page_draw == (int)DAT_00481250) {
                 if (ui_mode == 0xa) {
-                    FUN_00406e20(4);
+                    close_panel(4);
                 }
                 FUN_00484d80();
             }
@@ -1509,7 +1513,7 @@ void FUN_004fceb0(int param_1, int param_2)
         }
         cars[*(short *)focus_car].team = *(short *)focus_car / 3;
         cars[*(short *)focus_car].seat = *(short *)focus_car % 3;
-        DAT_0069c994 = _f.local_c - 0x22;
+        page_choice_1 = _f.local_c - 0x22;
         FUN_005191d0();
         *(short *)focus_car = _f.local_3b4;
         return;
@@ -1560,7 +1564,7 @@ void FUN_004fceb0(int param_1, int param_2)
             }
             break;
         }
-        FUN_0044d760(main_window, _f.local_f8 + 2, strchr(_f.local_f8 + 2, 0) + 1, *(unsigned char *)(_f.local_f8 + 1));
+        show_message(main_window, _f.local_f8 + 2, strchr(_f.local_f8 + 2, 0) + 1, *(unsigned char *)(_f.local_f8 + 1));
         return;
     case 0x35:
         _f.local_e0 = *(int *)(_f.local_e4);
@@ -1612,16 +1616,16 @@ void FUN_004fceb0(int param_1, int param_2)
         return;
     case 0x39:
         _f.local_e0 = DAT_0067db2c;
-        _f.local_d8 = DAT_00638cf0;
+        _f.local_d8 = race_team;
         _f.local_f4 = *(short *)focus_car;
         DAT_0067db2c = *(unsigned char *)(_f.local_f8);
         _f.local_f8++;
-        DAT_00638cf0 = *(unsigned char *)(_f.local_f8);
+        race_team = *(unsigned char *)(_f.local_f8);
         _f.local_f8++;
-        *(short *)focus_car = DAT_00638cf0 * 3 + DAT_0067db2c;
+        *(short *)focus_car = race_team * 3 + DAT_0067db2c;
         FUN_0052f410();
         *(short *)focus_car = _f.local_f4;
-        DAT_00638cf0 = _f.local_d8;
+        race_team = _f.local_d8;
         DAT_0067db2c = _f.local_e0;
         return;
     case 0x42:
@@ -1649,12 +1653,12 @@ void FUN_004fceb0(int param_1, int param_2)
                 memcpy((int)(DAT_0066d270 + _f.local_f4 * 0xc), _f.local_f8, _f.local_e0);
                 _f.local_f8 += _f.local_e0;
             }
-            if (_f.local_4 == 0 && FUN_004f86d0(0) != -1) {
+            if (_f.local_4 == 0 && push_window(0) != -1) {
                 _f.local_3c0 = 1;
             }
             FUN_005272f0();
             if (_f.local_3c0 != 0) {
-                FUN_004f8830();
+                pop_window();
             }
         }
         return;
@@ -1707,7 +1711,7 @@ void FUN_004fceb0(int param_1, int param_2)
         FUN_004e59b0(_f.local_e0, _f.local_d8, _f.local_f4);
         if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_004e7af0) {
             DAT_00645d02 = 0;
-            FUN_004e78e0(DAT_0069c994);
+            FUN_004e78e0(page_choice_1);
         }
         return;
     case 0x52:
@@ -1715,7 +1719,7 @@ void FUN_004fceb0(int param_1, int param_2)
             *(int *)((char *)&_f.local_3e0 + _f.local_e0 * 4) = *(int *)(_f.local_e4);
             _f.local_e4 += 4;
         }
-        FUN_004b4010(_f.local_3e0, _f.local_3dc | 6, _f.local_3d8, _f.local_3d4, _f.local_3d0, _f.local_3cc, _f.local_3c8);
+        play_commentary(_f.local_3e0, _f.local_3dc | 6, _f.local_3d8, _f.local_3d4, _f.local_3d0, _f.local_3cc, _f.local_3c8);
         return;
     case 0x53:
         FUN_004cbc60(_f.local_e4);
@@ -1793,7 +1797,7 @@ void FUN_004fceb0(int param_1, int param_2)
             _f.local_f8++;
         }
         teams[_f.local_e0].cash = *(int *)(_f.local_f8);
-        if (((&DAT_0069c994)[0] + 0) == _f.local_e0 && ((&DAT_0069c998)[0] + 0) == _f.local_d8) {
+        if (((&page_choice_1)[0] + 0) == _f.local_e0 && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             if (DAT_00695f00 == (int)DAT_004544d0) {
                 FUN_00453b20();
             }
@@ -1802,7 +1806,7 @@ void FUN_004fceb0(int param_1, int param_2)
                     FUN_00453a20();
                 }
             }
-            FUN_0044ead0(0);
+            show_page(0);
         }
         return;
     case 0x64:
@@ -1829,7 +1833,7 @@ void FUN_004fceb0(int param_1, int param_2)
         FUN_004e5490();
         FUN_004e5540(_f.local_f8);
         if (DAT_00695f00 == (int)DAT_004e4fb0) {
-            FUN_0044ead0(0);
+            show_page(0);
         }
         return;
     case 0x6a:
@@ -1841,9 +1845,9 @@ void FUN_004fceb0(int param_1, int param_2)
         _f.local_f8++;
         chassis[_f.local_e0][_f.local_d8].rear_wing = *(unsigned char *)(_f.local_f8);
         _f.local_f8++;
-        if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_0046ac90 && ((&DAT_0069c994)[0] + 0) == _f.local_e0 && ((&DAT_0069c998)[0] + 0) == _f.local_d8) {
+        if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_0046ac90 && ((&page_choice_1)[0] + 0) == _f.local_e0 && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             FUN_0046aad0();
-            FUN_0044ead0(0);
+            show_page(0);
         }
         return;
     case 0x6b:
@@ -1860,9 +1864,9 @@ void FUN_004fceb0(int param_1, int param_2)
         _f.local_e4 += 4;
         chassis[_f.local_e0][_f.local_d8].tyre_pressure = *(int *)(_f.local_e4);
         _f.local_e4 += 4;
-        if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_0046ac90 && ((&DAT_0069c994)[0] + 0) == _f.local_e0 && ((&DAT_0069c998)[0] + 0) == _f.local_d8) {
+        if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_0046ac90 && ((&page_choice_1)[0] + 0) == _f.local_e0 && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             FUN_0046aad0();
-            FUN_0044ead0(0);
+            show_page(0);
         }
         return;
     case 0x6d:
@@ -1876,9 +1880,9 @@ void FUN_004fceb0(int param_1, int param_2)
             chassis[_f.local_e0][_f.local_d8].gear_ratio[_f.local_f4] = *(unsigned char *)(_f.local_f8);
             _f.local_f8++;
         }
-        if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_0046ac90 && ((&DAT_0069c994)[0] + 0) == _f.local_e0 && ((&DAT_0069c998)[0] + 0) == _f.local_d8) {
+        if (ui_mode == 0xb && DAT_00695f00 == (int)DAT_0046ac90 && ((&page_choice_1)[0] + 0) == _f.local_e0 && ((&page_choice_2)[0] + 0) == _f.local_d8) {
             FUN_0046aad0();
-            FUN_0044ead0(0);
+            show_page(0);
         }
         return;
     case 0x6e:
@@ -1919,8 +1923,8 @@ void FUN_004fceb0(int param_1, int param_2)
         *(char *)(DAT_0066d1b4 + *(int *)(param_1 + 0xa)) = 1;
         DAT_00589fa2++;
         if (DAT_00589fa2 == network_players) {
-            FUN_00450270(1, 1);
-            FUN_004f7d80(0, main_window);
+            enable_control(1, 1);
+            store_window(0, main_window);
         }
         return;
     case 0x81:
@@ -1944,13 +1948,13 @@ void FUN_004fceb0(int param_1, int param_2)
         return;
     case 0xfd:
         if (network_mode == 0x63 || network_mode == 1) {
-            FUN_00411d80((int)_f.local_1c0, 0);
+            load_backdrop((int)_f.local_1c0, 0);
         }
         else {
-            FUN_00411d80(_f.local_f8, 0);
+            load_backdrop(_f.local_f8, 0);
         }
         save_screen();
-        FUN_0044ead0(0);
+        show_page(0);
         return;
     }
 }

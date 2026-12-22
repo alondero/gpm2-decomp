@@ -3,11 +3,11 @@
 
 #include "driver.h"
 
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_2;
 extern unsigned int DAT_0069c9a0;
 extern unsigned int panel_control;
 extern unsigned int _DAT_0069c9a0;
-int FUN_00406e20(unsigned char param_1);
+int close_panel(unsigned char param_1);
 int FUN_0043e580(void);
 int FUN_0043fe60(unsigned int param_1, int param_2);
 
@@ -17,9 +17,9 @@ void FUN_0043ffc0(void)
 
     switch (panel_control) {
     case 0:
-        drivers[DAT_0069c998].country = DAT_0069c9a0;
+        drivers[page_choice_2].country = DAT_0069c9a0;
     case 1:
-        FUN_00406e20(4);
+        close_panel(4);
         FUN_0043e580();
         break;
     default:

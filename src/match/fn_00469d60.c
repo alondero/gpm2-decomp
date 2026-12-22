@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00469d60.
 
-extern unsigned int DAT_0069c998;
-extern unsigned int DAT_0069c99c;
+extern unsigned int page_choice_2;
+extern unsigned int page_choice_3;
 extern unsigned int active_control;
-int FUN_00409dc0(char param_1);
-int FUN_0040b0a0(void);
+int advance_game(char param_1);
+int show_main_page(void);
 int FUN_004158a0(void);
-int FUN_00450ad0(void);
+int icon_bar_action(void);
 int FUN_00469e30(void);
 int FUN_004d0100(void);
 
@@ -15,10 +15,10 @@ void FUN_00469d60(void)
 {
     switch(active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         break;
     case 1:
-        FUN_0040b0a0();
+        show_main_page();
         break;
     case 2:
         FUN_004d0100();
@@ -26,19 +26,19 @@ void FUN_00469d60(void)
     case 3:
     case 4:
     case 5:
-        DAT_0069c998 = active_control - 3;
-        DAT_0069c99c = DAT_0069c998;
+        page_choice_2 = active_control - 3;
+        page_choice_3 = page_choice_2;
         FUN_004158a0();
         break;
     case 6:
     case 7:
     case 8:
-        DAT_0069c998 = active_control - 6;
-        DAT_0069c99c = DAT_0069c998;
+        page_choice_2 = active_control - 6;
+        page_choice_3 = page_choice_2;
         FUN_00469e30();
         break;
     default:
-        FUN_00450ad0();
+        icon_bar_action();
         break;
     }
 }

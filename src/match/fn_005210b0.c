@@ -5,13 +5,11 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "result.h"
 #include "car.h"
 #include "team.h"
 
-extern char DAT_00647460;
-extern short DAT_0066dc40;
-extern short DAT_0066dc42;
-extern short DAT_0066dc44;
+extern char car_incident;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
@@ -22,7 +20,7 @@ int draw_text();
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
 int text_width(int param_1, unsigned int param_2);
 unsigned char * driver_name(int param_1);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00521d40(unsigned int param_1, char *param_2);
 int sprintf();
 
@@ -50,7 +48,7 @@ void FUN_005210b0(void)
     } f;
     f.local_ac = 0;
     f.local_8 = 0;
-    FUN_0040bd30(0x68);
+    draw_page_background(0x68);
     text_colour = 10;
     LoadStringA(app_instance, 0x23ae, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
@@ -85,7 +83,7 @@ void FUN_005210b0(void)
     f.slot9 = &text_buffer;
     draw_text(f.slot9, 0x263, 0x88, 0);
     for (; f.local_ac < 0x1a; f.local_ac++) {
-        if ((&DAT_0066dc42)[f.local_ac * 7] != -1) {
+        if (race_results[f.local_ac].team != -1) {
             if (f.local_ac >= 0xd) {
                 f.local_a4 = 0x145;
             }
@@ -100,7 +98,7 @@ void FUN_005210b0(void)
             }
             f.local_dc = f.local_ec + 0x98;
             for (f.local_b0 = 0; f.local_b0 < 0x27; f.local_b0++) {
-                if ((cars[f.local_b0].driver + 0) == (&DAT_0066dc40)[f.local_ac * 7]) {
+                if ((cars[f.local_b0].driver + 0) == race_results[f.local_ac].driver) {
                     break;
                 }
             }
@@ -109,7 +107,7 @@ void FUN_005210b0(void)
             }
             {
                 if ((cars[f.local_b0].state == 0x82) ||
-                    ((&DAT_00647460)[f.local_b0] != 0)) {
+                    ((&car_incident)[f.local_b0] != 0)) {
                     text_colour = 100;
                 }
                 else {
@@ -120,13 +118,13 @@ void FUN_005210b0(void)
                 }
                 sprintf(f.local_a0, s___2d__0071c310, f.local_ac + 1);
                 draw_text(f.local_a0, f.local_a4, f.local_dc, 0);
-                draw_text(driver_name((int)(short)(&DAT_0066dc40)[f.local_ac * 7]), f.local_a4 + 0x16, f.local_dc, 0);
+                draw_text(driver_name((int)race_results[f.local_ac].driver), f.local_a4 + 0x16, f.local_dc, 0);
                 draw_text(&team_names +
-                    (unsigned int)teams[(short)(&DAT_0066dc42)[f.local_ac * 7]].name *
+                    (unsigned int)teams[race_results[f.local_ac].team].name *
                     0x14, f.local_a4 + 0x87, f.local_dc, 0);
                 if ((cars[f.local_b0].state == 0x82) ||
-                    ((&DAT_00647460)[f.local_b0] != 0)) {
-                    FUN_00521d40((int)(char)(&DAT_00647460)[f.local_b0], f.local_a0);
+                    ((&car_incident)[f.local_b0] != 0)) {
+                    FUN_00521d40((int)(char)(&car_incident)[f.local_b0], f.local_a0);
                 }
                 else {
                     LoadStringA(app_instance, 0x2333, &text_buffer, 0xff);
@@ -134,7 +132,7 @@ void FUN_005210b0(void)
                     sprintf(f.local_a0, f.slot10);
                 }
                 draw_text(f.local_a0, f.local_a4 + 0xdf, f.local_dc, 0);
-                sprintf(f.local_a0, &DAT_0071c318, (int)(short)(&DAT_0066dc44)[f.local_ac * 7]);
+                sprintf(f.local_a0, &DAT_0071c318, (int)race_results[f.local_ac].laps);
                 draw_text(f.local_a0, (f.local_a4 + 0x12e) - text_width(f.local_a0, 0), f.local_dc, 0);
             }
         }

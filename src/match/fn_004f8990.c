@@ -1,18 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f8990.
 
-extern int DAT_0058abc0;
-extern int DAT_0058abc4;
-extern int DAT_0058abd0;
-extern int DAT_0058abd4;
+#include "window.h"
+
 extern int main_window;
-int FUN_004f7d80();
+int store_window();
 
 void FUN_004f8990()
 {
-    DAT_0058abc0 = 4294967295;
-    DAT_0058abc4 = 0;
-    DAT_0058abd4 = 0;
-    DAT_0058abd0 = 0;
-    FUN_004f7d80(0, main_window);
+    windows[0].kind = 4294967295;
+    windows[0].field_04 = 0;
+    windows[0].flags = 0;
+    windows[0].previous = 0;
+    store_window(0, main_window);
 }

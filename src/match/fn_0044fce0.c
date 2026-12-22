@@ -7,7 +7,7 @@ extern char DAT_00692fac;
 extern int control_count;
 char FUN_00403630(unsigned int param_1, int param_2, unsigned int param_3, int param_4);
 
-int FUN_0044fce0(void)
+int control_under_mouse(void)
 {
     int index;
 

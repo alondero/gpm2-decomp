@@ -17,7 +17,7 @@ extern unsigned char DAT_007191f8;
 extern unsigned char DAT_007192c0;
 extern unsigned char DAT_007194a0;
 int FUN_004810e0(void);
-int FUN_004b3530(int param_1);
+int play_music(int param_1);
 int FUN_004b3690(unsigned int param_1, LPCSTR param_2);
 MCIERROR FUN_004b3770(unsigned char param_1, unsigned int param_2, unsigned int param_3);
 int FUN_004b38b0(void);
@@ -37,10 +37,10 @@ void FUN_004b3a50(void)
         else if (DAT_0061b258 == 1) {
             if (strcmp(&DAT_007191f8, &DAT_007194a0) != 0) {
                 if ((DAT_005caf60 == 0x24) || (DAT_005caf60 == 0x25)) {
-                    FUN_004b3530(0x23, 0);
+                    play_music(0x23, 0);
                 }
                 else if ((DAT_005caf60 >= 0x12) && (DAT_005caf60 <= 0x21)) {
-                    FUN_004b3530(0x22, 0);
+                    play_music(0x22, 0);
                 }
                 else if (DAT_005caf60 == 0x26) {
                     FUN_004810e0();
@@ -50,7 +50,7 @@ void FUN_004b3a50(void)
                 }
                 else {
                     local_4 = (char *)&DAT_007191f8 + 0xb;
-                    FUN_004b3530(DAT_005caf60 + 1, 9);
+                    play_music(DAT_005caf60 + 1, 9);
                 }
             }
         }

@@ -7,7 +7,7 @@
 #undef sprintf
 #include "car.h"
 
-extern unsigned int DAT_0069c99c;
+extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern char text_colour;
 extern unsigned int app_instance;
@@ -15,9 +15,9 @@ extern unsigned char DAT_0071bf98;
 extern char s__d____0071bf9c[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_centred_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
+int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, unsigned char param_7);
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_00476150(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
+int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
 int FUN_00514f50(int param_1);
 int sprintf();
@@ -45,11 +45,11 @@ void FUN_00514b30(int param_1)
     }
     f.y = 0x78;
     text_colour = 0xdc;
-    f.base = (int)&cars[DAT_0069c99c].tyres[(unsigned int)cars[DAT_0069c99c].tyre_set];
+    f.base = (int)&cars[page_choice_3].tyres[(unsigned int)cars[page_choice_3].tyre_set];
     f.y = 0xe0;
     for (; f.loop < 8; f.loop = f.loop + 1) {
-        FUN_00407de0(0x99, f.y - 2, 0x152, f.y + 0x12, 0xb, 10, 0);
-        if (((unsigned int)cars[DAT_0069c99c].tyre_set == f.loop) &&
+        draw_bevel(0x99, f.y - 2, 0x152, f.y + 0x12, 0xb, 10, 0);
+        if (((unsigned int)cars[page_choice_3].tyre_set == f.loop) &&
             ((unsigned int)*(unsigned char *)f.base != 0)) {
             text_colour = 100;
             f.color = (int)text_colour;
@@ -69,25 +69,25 @@ void FUN_00514b30(int param_1)
             sprintf(f.text, f.cache3, f.loop + 1);
             f.temp = draw_text(f.text, 0x33, f.y, 0);
         }
-        if ((unsigned int)cars[DAT_0069c99c].tyres[f.loop].compound != 0) {
+        if ((unsigned int)cars[page_choice_3].tyres[f.loop].compound != 0) {
             if (f.loop == 7) {
                 LoadStringA(app_instance, 0x1ca7, &text_buffer, 0xff);
                 f.cache4 = (int)&text_buffer;
                 draw_text(f.cache4, 0x9c, f.y, 0);
             }
             else {
-                f.uid = FUN_00514f50((unsigned int)cars[DAT_0069c99c].tyres[f.loop].compound);
+                f.uid = FUN_00514f50((unsigned int)cars[page_choice_3].tyres[f.loop].compound);
                 LoadStringA(app_instance, f.uid, &text_buffer, 0xff);
                 f.cache5 = (int)&text_buffer;
                 f.temp = draw_text(f.cache5, 0x9c, f.y, 0);
             }
             sprintf(f.text, &DAT_0071bf98,
-                (unsigned int)cars[DAT_0069c99c].tyres[f.loop].laps);
+                (unsigned int)cars[page_choice_3].tyres[f.loop].laps);
             f.temp = draw_centred_text(f.text, 0xfa, f.y, 0);
-            FUN_00476150(0x11b, f.y, 0x32, 0x10,
-                (int)(char)cars[DAT_0069c99c].tyres[f.loop].condition, 100, 0x1c);
+            draw_bar(0x11b, f.y, 0x32, 0x10,
+                (int)(char)cars[page_choice_3].tyres[f.loop].condition, 100, 0x1c);
             sprintf(f.text, s__d____0071bf9c,
-                (int)(char)cars[DAT_0069c99c].tyres[f.loop].condition);
+                (int)(char)cars[page_choice_3].tyres[f.loop].condition);
             text_colour = (unsigned char)f.color;
             f.temp = draw_centred_text(f.text, 0x139, f.y, 0);
         }

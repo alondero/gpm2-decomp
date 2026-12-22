@@ -9,8 +9,8 @@
 extern int unused_0;
 extern int network_mode;
 extern short DAT_00645d02;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char DAT_006b3d28;
 extern unsigned char text_buffer;
 extern short player_team;
@@ -20,10 +20,10 @@ extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-unsigned int FUN_0044d760(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
-int FUN_0044ead0(int a1);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+unsigned int show_message(unsigned int param_1, char *param_2, char *param_3, unsigned int param_4);
+int show_page(int a1);
+int icon_bar_action(void);
 int FUN_00453950();
 int FUN_00459650(unsigned int param_1, int param_2);
 unsigned int FUN_00459df0(int param_1);
@@ -38,7 +38,7 @@ int FUN_00477b50(void);
 int FUN_00480000(int param_1);
 int FUN_0049d370(int param_1);
 int FUN_005135d0(int a1, int a2, int a3);
-int FUN_00532960(int param_1, int param_2, int param_3, int param_4, int param_5);
+int send_race_action(int param_1, int param_2, int param_3, int param_4, int param_5);
 int FUN_005329d0(int param_1, int param_2, int param_3, unsigned int param_4, unsigned int param_5);
 
 void FUN_00459890(void)
@@ -64,7 +64,7 @@ void FUN_00459890(void)
     switch(active_control) {
     case 0:
         if ((DAT_00645d02 != 5) && (DAT_00645d02 != 7)) {
-            FUN_00409dc0(0);
+            advance_game(0);
         }
         break;
     case 1:
@@ -79,8 +79,8 @@ void FUN_00459890(void)
         if (DAT_00645d02 == 6) {
             FUN_00462e60(1);
         }
-        else if (player_team == DAT_0069c994) {
-            if (FUN_004655a0(DAT_0069c994, DAT_0069c998) != 0) {
+        else if (player_team == page_choice_1) {
+            if (FUN_004655a0(page_choice_1, page_choice_2) != 0) {
                 FUN_0045f220();
             }
             else {
@@ -91,7 +91,7 @@ void FUN_00459890(void)
             _f.caption = &title_buffer;
             LoadStringA(app_instance, 0x1a1d, &text_buffer, 0xff);
             _f.text = &text_buffer;
-            FUN_0044d760(main_window, _f.text, _f.caption, 0);
+            show_message(main_window, _f.text, _f.caption, 0);
         }
         break;
     case 3:
@@ -99,9 +99,9 @@ void FUN_00459890(void)
             FUN_00453950();
         }
         else if (DAT_00645d02 == 5) {
-            FUN_00532960(0, DAT_0069c994 * 3 + DAT_0069c998, 9,
-                chassis[DAT_0069c994][DAT_0069c998].driver_aids, 0);
-            FUN_005135d0((int)player_team, DAT_0069c998, 0);
+            send_race_action(0, page_choice_1 * 3 + page_choice_2, 9,
+                chassis[page_choice_1][page_choice_2].driver_aids, 0);
+            FUN_005135d0((int)player_team, page_choice_2, 0);
         }
         else if (DAT_00645d02 == 6) {
             FUN_00477b50();
@@ -114,7 +114,7 @@ void FUN_00459890(void)
         }
         break;
     case 4:
-        _f.local_8 = FUN_00459df0(DAT_0069c998);
+        _f.local_8 = FUN_00459df0(page_choice_2);
         break;
     default:
         if (ui_mode == '\n') {
@@ -124,19 +124,19 @@ void FUN_00459890(void)
             _f.local_1c = page_controls[active_control].value;
         }
         if (_f.local_1c >= 100) {
-            FUN_00450ad0();
+            icon_bar_action();
             return;
         }
         else {
-            if (player_team != DAT_0069c994) {
+            if (player_team != page_choice_1) {
                 LoadStringA(app_instance, 0x19d7, &title_buffer, 0xff);
                 _f.caption2 = &title_buffer;
                 LoadStringA(app_instance, 0x1a04, &text_buffer, 0xff);
                 _f.text2 = &text_buffer;
-                FUN_0044d760(main_window, _f.text2, _f.caption2, 0);
+                show_message(main_window, _f.text2, _f.caption2, 0);
             }
             else {
-                if (FUN_004655a0(DAT_0069c994, DAT_0069c998) != 0) {
+                if (FUN_004655a0(page_choice_1, page_choice_2) != 0) {
                     DAT_006b3d28 = 1;
                     if (ui_mode == '\n') {
                         _f.local_28 = panel_controls[panel_control].value;
@@ -145,7 +145,7 @@ void FUN_00459890(void)
                         _f.local_28 = page_controls[active_control].value;
                     }
                     if (FUN_0049d370(_f.local_28) != 0) {
-                        chassis[DAT_0069c994][DAT_0069c998].field_56[6] = 0;
+                        chassis[page_choice_1][page_choice_2].field_56[6] = 0;
                     }
                     if (ui_mode == '\n') {
                         _f.local_2c = panel_controls[panel_control].value;
@@ -153,11 +153,11 @@ void FUN_00459890(void)
                     else {
                         _f.local_2c = page_controls[active_control].value;
                     }
-                    chassis[DAT_0069c994][DAT_0069c998].driver_aids =
-                        chassis[DAT_0069c994][DAT_0069c998].driver_aids ^
+                    chassis[page_choice_1][page_choice_2].driver_aids =
+                        chassis[page_choice_1][page_choice_2].driver_aids ^
                         (1 << _f.local_2c);
-                    chassis[DAT_0069c994][DAT_0069c998].weight =
-                        FUN_00459eb0(DAT_0069c994, DAT_0069c998);
+                    chassis[page_choice_1][page_choice_2].weight =
+                        FUN_00459eb0(page_choice_1, page_choice_2);
                     if (ui_mode == '\n') {
                         _f.local_30 = panel_controls[panel_control].value;
                     }
@@ -165,11 +165,11 @@ void FUN_00459890(void)
                         _f.local_30 = page_controls[active_control].value;
                     }
                     FUN_00459650(_f.local_30, 1);
-                    FUN_0045a1d0(DAT_0069c994, DAT_0069c998, 0xf, 0x31, 1);
+                    FUN_0045a1d0(page_choice_1, page_choice_2, 0xf, 0x31, 1);
                 }
                 if ((network_mode != 0) && (DAT_00645d02 == 0)) {
-                    _f.row = DAT_0069c994 * 3 + DAT_0069c998;
-                    _f.iVar2 = chassis[DAT_0069c994][DAT_0069c998].driver_aids;
+                    _f.row = page_choice_1 * 3 + page_choice_2;
+                    _f.iVar2 = chassis[page_choice_1][page_choice_2].driver_aids;
                     FUN_005329d0(0, _f.row, 0xca, _f.iVar2, 0);
                 }
             }
@@ -177,6 +177,6 @@ void FUN_00459890(void)
         break;
     }
     if (_f.local_8 == 1) {
-        FUN_0044ead0(0);
+        show_page(0);
     }
 }

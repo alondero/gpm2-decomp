@@ -10,7 +10,7 @@
 extern unsigned char DAT_005beb92;
 extern unsigned char DAT_005beb9a;
 extern unsigned char DAT_005beb9e;
-extern unsigned int DAT_0069c99c;
+extern unsigned int page_choice_3;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -19,9 +19,9 @@ extern unsigned char *PTR_s_Alonso_Oil_0071e380;
 extern unsigned char *manager_names;
 extern unsigned char *PTR_s_Roger_Entwhistle_0071e588;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00427c40(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
+int draw_coloured_panel_text(unsigned int param_1, int param_2, int param_3, unsigned char param_4);
 char * trim_name(char *param_1, char *param_2);
-unsigned char * FUN_004a63f0(unsigned int param_1, unsigned int param_2);
+unsigned char * prefixed_money_text(unsigned int param_1, unsigned int param_2);
 int sprintf();
 
 void FUN_004da0b0(int param_1)
@@ -50,7 +50,7 @@ void FUN_004da0b0(int param_1)
     f.cache3 = (int)&text_buffer;
     sprintf(f.text, f.cache3,
         (&PTR_s_Alonso_Oil_0071e380)
-        [*(int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + param_1 * 0xb7c)]);
+        [*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)]);
     draw_text(f.text, 0x78, 0x57, 0);
     f.row = f.row + 0x10;
     LoadStringA(app_instance, 0xbec, &text_buffer, 0xff);
@@ -59,16 +59,16 @@ void FUN_004da0b0(int param_1)
     LoadStringA(app_instance, 0xbed, &text_buffer, 0xff);
     f.cache5 = (int)&text_buffer;
     sprintf(f.text, f.cache5,
-        FUN_004a63f0(&DAT_0071a88c,
-        *(unsigned int *)(&DAT_005beb9a + DAT_0069c99c * 0x2a + param_1 * 0xb7c)),
-        (unsigned int)*(unsigned short *)(&DAT_005beb9e + DAT_0069c99c * 0x2a + param_1 * 0xb7c));
+        prefixed_money_text(&DAT_0071a88c,
+        *(unsigned int *)(&DAT_005beb9a + page_choice_3 * 0x2a + param_1 * 0xb7c)),
+        (unsigned int)*(unsigned short *)(&DAT_005beb9e + page_choice_3 * 0x2a + param_1 * 0xb7c));
     f.row = f.row + 0x10;
     draw_text(f.text, 0x78, f.row, 0);
     f.row = f.row + 0x10;
-    FUN_00427c40((&PTR_s_Roger_Entwhistle_0071e588)
-        [*(int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + param_1 * 0xb7c)], 0x122, f.row + 0x20, 0xb);
+    draw_coloured_panel_text((&PTR_s_Roger_Entwhistle_0071e588)
+        [*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)], 0x122, f.row + 0x20, 0xb);
     text_colour = 0xb;
     draw_text((&PTR_s_Roger_Entwhistle_0071e588)
-        [*(int *)(&DAT_005beb92 + DAT_0069c99c * 0x2a + param_1 * 0xb7c)], 0x122,
+        [*(int *)(&DAT_005beb92 + page_choice_3 * 0x2a + param_1 * 0xb7c)], 0x122,
         f.row + 0x32, 0);
 }

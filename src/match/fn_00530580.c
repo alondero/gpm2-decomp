@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00530580.
 
+#include "window.h"
 #include "car.h"
 
-extern char DAT_00407550[];
+extern char no_key_action[];
 extern char DAT_00481250[];
-extern int DAT_0058abe0;
 extern int DAT_00638ba8;
 extern short focus_car;
 extern char DAT_00645d10[];
@@ -14,20 +14,20 @@ extern char DAT_00645d12[];
 extern char DAT_00645d13[];
 extern char ui_mode;
 extern char DAT_0071c798[];
-extern int FUN_004112e0();
-extern int FUN_00411d80();
-extern int FUN_00412760();
+extern int palette_is_black();
+extern int load_backdrop();
+extern int restore_screen();
 extern int show_area();
 extern int FUN_00481230();
 extern int FUN_004940e0();
 extern int FUN_00494860();
 extern int restore_area();
-extern int FUN_004a2100();
+extern int fade_to_black();
 extern int FUN_004f54e0();
-extern int FUN_004f58c0();
+extern int find_window();
 extern int FUN_004f6bb0();
-extern int FUN_004f86d0();
-extern int FUN_004f8830();
+extern int push_window();
+extern int pop_window();
 
 void FUN_00530580(int param_1)
 {
@@ -47,18 +47,18 @@ void FUN_00530580(int param_1)
 
     _f.local_8 = param_1;
     _f.local_20 = 0;
-    if (DAT_0058abe0 == (int)DAT_00481250 && ui_mode == 0xb) {
+    if (windows[0].page_draw == (int)DAT_00481250 && ui_mode == 0xb) {
         _f.local_20 = 1;
     }
     if (_f.local_20 != 0) {
-        if (FUN_004112e0() != 0) {
+        if (palette_is_black() != 0) {
         }
         else {
-            FUN_004a2100((int)DAT_00407550);
-            FUN_00411d80((int)DAT_0071c798, 0x104);
-            FUN_00412760();
+            fade_to_black((int)no_key_action);
+            load_backdrop((int)DAT_0071c798, 0x104);
+            restore_screen();
         }
-        FUN_004f86d0(0);
+        push_window(0);
     }
     for (_f.local_1c = 0; _f.local_1c < 0x27; _f.local_1c++) {
         *(char *)(DAT_00645d13 + _f.local_1c * 4) = 0;
@@ -115,8 +115,8 @@ void FUN_00530580(int param_1)
     }
     if (_f.local_20 != 0) {
         show_area(0, 0, 0x280, 0x190);
-        FUN_004f8830();
-        FUN_004f54e0(FUN_004f58c0(1));
+        pop_window();
+        FUN_004f54e0(find_window(1));
         FUN_004f6bb0(focus_car, 0);
     }
 }

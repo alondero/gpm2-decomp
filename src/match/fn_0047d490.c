@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern int DAT_0069c99c;
+extern int page_choice_3;
 extern unsigned char races_in_season;
 extern short race_index;
 extern char DAT_0069ee24[];
@@ -17,8 +17,8 @@ extern char DAT_007186a8[];
 extern char DAT_007186ac[];
 extern int draw_text();
 extern int show_area();
-extern int FUN_004a61e0();
-extern int FUN_004a63f0();
+extern int draw_money();
+extern int prefixed_money_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -44,15 +44,15 @@ void FUN_0047d490(int param_1)
     local_74_a = 0x11c;
     return;
     text_colour = 0xdc;
-    if (teams[player_team].goods_state[DAT_0069c99c] == 0x1a) {
+    if (teams[player_team].goods_state[page_choice_3] == 0x1a) {
         LoadStringA(app_instance, 0x1fa8, (int)text_buffer, 0xff);
         local_78_a = (int)text_buffer;
-        sprintf((int)local_6c_p, local_78_a, FUN_004a63f0((int)DAT_007186a0, *(int *)(DAT_0069ee24 + (DAT_0069c99c << 2) + player_team * 0xe78)));
+        sprintf((int)local_6c_p, local_78_a, prefixed_money_text((int)DAT_007186a0, *(int *)(DAT_0069ee24 + (page_choice_3 << 2) + player_team * 0xe78)));
         local_74_a += 0x10;
         draw_text((int)local_6c_p, 0x137, local_74_a, 0);
         LoadStringA(app_instance, 0x1faf, (int)text_buffer, 0xff);
         local_7c_p = (int)text_buffer;
-        sprintf((int)local_6c_p, local_7c_p, teams[player_team].goods_races[DAT_0069c99c], teams[player_team].goods_races_left[DAT_0069c99c]);
+        sprintf((int)local_6c_p, local_7c_p, teams[player_team].goods_races[page_choice_3], teams[player_team].goods_races_left[page_choice_3]);
         local_74_a += 0x1e;
         draw_text((int)local_6c_p, 0x137, local_74_a, 0);
     }
@@ -64,9 +64,9 @@ void FUN_0047d490(int param_1)
         draw_text(local_80_a, 0x137, local_74_a, 0);
         text_colour = 0xb;
         local_74_a += 0x10;
-        local_70_a = FUN_004a61e0((int)DAT_007186a4, *(int *)(DAT_0069ee24 + (DAT_0069c99c << 2) + player_team * 0xe78), 0x137, local_74_a, 0);
+        local_70_a = draw_money((int)DAT_007186a4, *(int *)(DAT_0069ee24 + (page_choice_3 << 2) + player_team * 0xe78), 0x137, local_74_a, 0);
         text_colour = 0xdc;
-        if (teams[player_team].goods_races[DAT_0069c99c] == 1) {
+        if (teams[player_team].goods_races[page_choice_3] == 1) {
             LoadStringA(app_instance, 0x18cc, (int)text_buffer, 0xff);
             local_84_a = (int)text_buffer;
             draw_text(local_84_a, local_70_a, local_74_a, 0);
@@ -76,7 +76,7 @@ void FUN_0047d490(int param_1)
             local_88_a = (int)text_buffer;
             draw_text(local_88_a, local_70_a, local_74_a, 0);
             text_colour = 0xb;
-            sprintf((int)local_6c_p, (int)DAT_007186a8, teams[player_team].goods_races[DAT_0069c99c]);
+            sprintf((int)local_6c_p, (int)DAT_007186a8, teams[player_team].goods_races[page_choice_3]);
             local_74_a += 0x10;
             local_70_a = draw_text((int)local_6c_p, 0x137, local_74_a, 0);
             text_colour = 0xdc;
@@ -98,7 +98,7 @@ void FUN_0047d490(int param_1)
     draw_text(local_90_a, 0x137, local_74_a, 0);
     text_colour = 0xb;
     local_74_a += 0x10;
-    local_70_a = FUN_004a61e0((int)DAT_007186ac, local_4_l, 0x137, local_74_a, 0);
+    local_70_a = draw_money((int)DAT_007186ac, local_4_l, 0x137, local_74_a, 0);
     text_colour = 0x64;
     LoadStringA(app_instance, 0x18d0, (int)text_buffer, 0xff);
     local_94_a = (int)text_buffer;

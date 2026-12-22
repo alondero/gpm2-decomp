@@ -8,9 +8,9 @@ extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00411340(int param_1);
+int draw_panel_title(int param_1);
 int FUN_00441aa0(int param_1, int param_2);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 
 void FUN_00441a10(void)
 {
@@ -18,8 +18,8 @@ void FUN_00441a10(void)
 
     int local_8;
 
-    FUN_00411340(0);
-    FUN_0044ad40(2, 0xb, 1);
+    draw_panel_title(0);
+    frame_controls(2, 0xb, 1);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1203, &text_buffer, 0xff);
     iVar1 = (int)&text_buffer;

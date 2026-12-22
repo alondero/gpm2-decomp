@@ -8,7 +8,7 @@
 extern int unused_0;
 extern int unused_1;
 extern int DAT_005caf60;
-extern char DAT_005caf70;
+extern char commentary_text;
 extern char DAT_0069ced4;
 extern char DAT_0069cee7;
 extern short DAT_0069cefa;
@@ -25,16 +25,16 @@ extern int panel_control;
 extern char DAT_00715f80;
 extern char DAT_007191f0;
 extern char s_WAVTEST_TXT_00715b20[];
-int FUN_00406830(int param_1, unsigned char param_2);
-int FUN_00406e20(unsigned char param_1);
-int FUN_00407470(void);
+int draw_panel_control(int param_1, unsigned char param_2);
+int close_panel(unsigned char param_1);
+int refresh_panel(void);
 unsigned int change_cash(int param_1, int param_2);
 int FUN_0040d630(int param_1);
 int FUN_0040fbc0(void);
 int FUN_00410350(void);
 int FUN_004b2e70(int param_1, int param_2);
 unsigned int FUN_004bf7b0(int param_1, int param_2);
-int FUN_004c9950(int param_1, int param_2);
+int newest_part(int param_1, int param_2);
 
 void FUN_0040fda0(void)
 {
@@ -54,13 +54,13 @@ void FUN_0040fda0(void)
     }
     switch(panel_control) {
     case 0:
-        FUN_00406e20(0);
+        close_panel(0);
         FUN_0040d630(1);
         break;
     case 1:
         for (; f.row < 0x13; f.row = f.row + 1) {
             if (FUN_004bf7b0((int)player_team, f.row) == 0) {
-                f.inner = FUN_004c9950((int)player_team, f.row);
+                f.inner = newest_part((int)player_team, f.row);
                 if (f.inner < (int)((unsigned char)(&DAT_00715f80)[f.row] - 1)) {
                     *(&DAT_0069f16c + (((player_team * 0xe78 * 1) + (f.inner + 1 | 0)) + f.row * 0x10)) = (unsigned char)(f.inner + 1);
                 }
@@ -92,12 +92,12 @@ void FUN_0040fda0(void)
     case 6:
         change_cash((int)player_team, 5000000);
         FUN_00410350();
-        FUN_00407470();
+        refresh_panel();
         break;
     case 5:
         change_cash((int)player_team, -5000000);
         FUN_00410350();
-        FUN_00407470();
+        refresh_panel();
         break;
     case 7:
         for (f.row = 0; f.row < 0x1a; f.row = f.row + 1) {
@@ -107,7 +107,7 @@ void FUN_0040fda0(void)
     case 8:
         f.hfile = _lopen(s_WAVTEST_TXT_00715b20, 0);
         if (f.hfile == -1) goto switch_done;
-        _hread(f.hfile, &DAT_005caf70, 100);
+        _hread(f.hfile, &commentary_text, 100);
         _lclose(f.hfile);
         DAT_007191f0 = 1;
         DAT_005caf60 = 0;
@@ -128,7 +128,7 @@ void FUN_0040fda0(void)
     case 10:
         DAT_006ba644 = 1 - (unsigned char)DAT_006ba644;
         FUN_0040fbc0();
-        FUN_00406830(10, 0);
+        draw_panel_control(10, 0);
     default:
         break;
     }

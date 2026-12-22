@@ -18,7 +18,7 @@ int draw_panel_text();
 unsigned char * driver_name(int param_1);
 unsigned int FUN_0042af30(unsigned int param_1);
 int find_driver(unsigned int param_1, unsigned int param_2);
-int FUN_0044ad40(int param_1, int param_2, unsigned int param_3);
+int frame_controls(int param_1, int param_2, unsigned int param_3);
 
 void FUN_00416180(void)
 {
@@ -40,7 +40,7 @@ void FUN_00416180(void)
     f.coords[0] = 0xb4;
     f.coords[1] = 0x140;
     f.coords[2] = 0x1cc;
-    FUN_0044ad40(4, panel_control_count - 1, 1);
+    frame_controls(4, panel_control_count - 1, 1);
     LoadStringA(app_instance, 0x2203, &text_buffer, 0xff);
     f.string1 = &text_buffer;
     draw_panel_text(f.string1, 0x14, 0x24, 0, 0xdc);

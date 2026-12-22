@@ -4,11 +4,11 @@
 #include "team.h"
 
 extern unsigned int DAT_0068040c;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_2;
 extern unsigned int DAT_006e8b04;
 extern unsigned int panel_control;
-int FUN_00406e20(unsigned char param_1);
-int FUN_0044ead0(unsigned int param_1);
+int close_panel(unsigned char param_1);
+int show_page(unsigned int param_1);
 int FUN_00452f10(unsigned int param_1, int param_2);
 
 void FUN_00452b70(void)
@@ -21,20 +21,20 @@ void FUN_00452b70(void)
     switch(panel_control) {
     case 1:
         DAT_006e8b04 = DAT_0068040c;
-        FUN_00406e20(0);
+        close_panel(0);
         break;
     case 0:
-        FUN_00406e20(0);
-        DAT_0069c998 = DAT_006e8b04;
-        DAT_0069c998 = -1;
+        close_panel(0);
+        page_choice_2 = DAT_006e8b04;
+        page_choice_2 = -1;
         for (f.loop = 0; f.loop < 0xd; f.loop = f.loop + 1) {
             if (((unsigned int)teams[f.loop].engine == DAT_006e8b04) &&
                 ((unsigned int)teams[f.loop].control != 2)) {
-                DAT_0069c998 = f.loop;
+                page_choice_2 = f.loop;
                 break;
             }
         }
-        FUN_0044ead0(0);
+        show_page(0);
         break;
     default:
         f.old = DAT_006e8b04;

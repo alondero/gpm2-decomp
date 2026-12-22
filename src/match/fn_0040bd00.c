@@ -4,7 +4,7 @@
 extern int pressed_key;
 int FUN_00409c40();
 
-void FUN_0040bd00()
+void ignore_key()
 {
     FUN_00409c40(pressed_key);
     pressed_key = 0;

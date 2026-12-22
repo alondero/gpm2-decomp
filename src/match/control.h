@@ -16,8 +16,8 @@ struct control {
     int field_14;                       /* +0x14 */
     int key;                            /* +0x18 keyboard shortcut */
     int text_x;                         /* +0x1c */
-    int field_20;                       /* +0x20 */
-    int field_24;                       /* +0x24 */
+    int pressed_picture;                /* +0x20 picture while the mouse button is down (FUN_0044eb90) */
+    int picture;                        /* +0x24 picture at other times */
     int tiles;                          /* +0x28 width in tiles, less the two ends */
     int value;                          /* +0x2c what the control stands for; the handler reads it */
     int field_30;                       /* +0x30 */

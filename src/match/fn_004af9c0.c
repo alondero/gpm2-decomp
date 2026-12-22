@@ -9,14 +9,10 @@
 #undef memcpy
 #undef memset
 #undef strcpy
+#include "result.h"
+#include "track.h"
 #include "chassis.h"
 #include "team.h"
-
-#pragma pack(push, 1)
-struct copy94 {
-    char data[0x94];
-};
-#pragma pack(pop)
 
 extern int DAT_0054df34;
 extern int network_players;
@@ -28,28 +24,23 @@ extern char DAT_005b7980;
 extern char DAT_005b7ae0;
 extern char DAT_005bb150;
 extern char DAT_005beb90;
-extern char DAT_005c80e0;
-extern char DAT_00647460;
+extern char mail_count;
+extern char car_incident;
 extern char DAT_006514e0;
 extern char DAT_00661110;
 extern char DAT_00662c80;
-extern char DAT_0066d110;
 extern char DAT_0066d3c0;
 extern char session_type;
-extern char DAT_0066dc40;
 extern char DAT_0066e540;
 extern char DAT_0067d9d0;
 extern short DAT_0067d9d6;
-extern char DAT_0069cbb0;
 extern char DAT_0069ced0;
-extern short DAT_0069cf0e;
+extern short season_tracks;
 extern char team_names;
 extern short race_index;
-extern char DAT_006ac440;
 extern char season_number;
 extern char DAT_006b2cd0;
 extern char DAT_006b2e30;
-extern char DAT_006b65f0;
 extern char DAT_006be750;
 extern char DAT_006bec10;
 extern char player_team;
@@ -79,17 +70,17 @@ unsigned int FUN_004af9c0(HFILE param_1)
     _lread(param_1, &DAT_006be750, 0xb4);
     _lread(param_1, &DAT_006dfa30, 0xd8);
     _lread(param_1, &DAT_006b2cd0, 0x154);
-    _lread(param_1, &DAT_006ac440, 0x94);
-    _lread(param_1, &DAT_006b65f0, 0xb90);
-    _lread(param_1, &DAT_0066d110, 0x94);
+    _lread(param_1, current_track.name, 0x94);
+    _lread(param_1, tracks[0].name, 0xb90);
+    _lread(param_1, session_track.name, 0x94);
     _lread(param_1, &race_index, 2);
     _lread(param_1, &season_number, 1);
-    _lread(param_1, &DAT_005c80e0, 0x1a);
+    _lread(param_1, &mail_count, 0x1a);
     _lread(param_1, &DAT_005beb90, 0x954c);
     _lread(param_1, &DAT_0071ac6c, 1);
     _lread(param_1, &DAT_005b7980, 0x69);
     _lread(param_1, &DAT_006e8b10, 0xb4);
-    _lread(param_1, &DAT_0066dc40, 0x222);
+    _lread(param_1, &race_results[0], 0x222);
     _lread(param_1, &DAT_0066d3c0, 6);
     _lread(param_1, &DAT_006514e0, 0xb6);
     _lread(param_1, &DAT_005b4300, 0x3662);
@@ -98,8 +89,8 @@ unsigned int FUN_004af9c0(HFILE param_1)
     _lread(param_1, &DAT_0066e540, 0xa488);
     _lread(param_1, &DAT_00662c80, 0xa488);
     _lread(param_1, &DAT_0067d9d0, 0x126);
-    _lread(param_1, &DAT_00647460, 0x27);
-    _lread(param_1, &DAT_0069cbb0, 0x30e);
+    _lread(param_1, &car_incident, 0x27);
+    _lread(param_1, &race_finishers[0], 0x30e);
     if (local_8[0] >= 3) {
         _lread(param_1, &DAT_00661110, 0x27);
     }
@@ -107,7 +98,7 @@ unsigned int FUN_004af9c0(HFILE param_1)
         memset(&DAT_00661110, 0, 0x27);
     }
     _lread(param_1, &session_type, 1);
-    *(struct copy94 *)&DAT_006ac440 = *(struct copy94 *)(&DAT_006b65f0 + (short)(&DAT_0069cf0e)[race_index] * 0x94);
+    current_track = tracks[(short)(&season_tracks)[race_index]];
     DAT_0054df34 = (int)DAT_0067d9d6;
     FUN_00430c60();
     if (network_mode != 0) {

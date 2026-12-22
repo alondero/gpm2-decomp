@@ -7,15 +7,14 @@
 #include <windows.h>
 #undef WinGBitBlt
 #undef WinGStretchBlt
+#include "window.h"
 
-extern unsigned char DAT_0058abc8;
-extern unsigned char DAT_0058abcc;
 extern unsigned int memory_dc;
 extern unsigned int palette;
-extern unsigned int DAT_0071b33c;
+extern unsigned int current_window;
 UINT FUN_00408740(HDC param_1, HPALETTE param_2, BOOL param_3);
-int FUN_004f86d0(int param_1);
-int FUN_004f8830(void);
+int push_window(int param_1);
+int pop_window(void);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 int __stdcall WinGStretchBlt(int, int, int, int, int, int, int, int, int, int);
 
@@ -31,17 +30,17 @@ void FUN_004f60b0(int param_1, int param_2, int param_3, int param_4, int param_
 
     s.local_30 = 0;
     s.local_1c = 1;
-    if (((0 <= param_1) && (*(int *)((int)&DAT_0058abcc + param_1 * 0x555a) != 0)) &&
-        (*(int *)(&DAT_0058abc8 + param_1 * 0x555a) != 0)) {
-        if (param_1 + 0 == DAT_0071b33c) {
+    if (((0 <= param_1) && (windows[param_1].handle != 0)) &&
+        (windows[param_1].in_use != 0)) {
+        if (param_1 + 0 == current_window) {
             s.local_1c = 0;
         }
         if (s.local_1c != 0) {
-            FUN_004f86d0(param_1);
+            push_window(param_1);
         }
-        GetClientRect(*(HWND *)((int)&DAT_0058abcc + param_1 * 0x555a), &s.local_2c);
+        GetClientRect(*(HWND *)((int)&windows[param_1].handle), &s.local_2c);
         s.rc = s.local_2c;
-        s.local_18 = GetDC(*(HWND *)((int)&DAT_0058abcc + param_1 * 0x555a));
+        s.local_18 = GetDC(*(HWND *)((int)&windows[param_1].handle));
         if ((param_6 & 4) == 4) {
         }
         else {
@@ -67,9 +66,9 @@ void FUN_004f60b0(int param_1, int param_2, int param_3, int param_4, int param_
             WinGBitBlt(s.local_18, s.local_2c.left, s.local_2c.top, s.local_2c.right, s.local_2c.bottom, memory_dc,
                 param_2, s.local_30 + param_3);
         }
-        ReleaseDC(*(HWND *)((int)&DAT_0058abcc + param_1 * 0x555a), s.local_18);
+        ReleaseDC(*(HWND *)((int)&windows[param_1].handle), s.local_18);
         if (s.local_1c != 0) {
-            FUN_004f8830();
+            pop_window();
         }
     }
 }

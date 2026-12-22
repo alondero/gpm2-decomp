@@ -8,7 +8,7 @@ extern unsigned int network_player;
 extern unsigned int network_mode;
 extern unsigned int DAT_0066d108;
 extern unsigned int DAT_0067d824;
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 int FUN_004a3e10(void);
 int FUN_004a3e80(void);
 int FUN_00502670();
@@ -23,7 +23,7 @@ void FUN_004a3d80(void)
         int unused;
     } f;
 
-    if ((network_mode != 0) && (network_player != 0) && (DAT_0069c994 == 0)) {
+    if ((network_mode != 0) && (network_player != 0) && (page_choice_1 == 0)) {
         DAT_0066d108 = (void *)FUN_004a3e10;
         DAT_0067d824 = SetTimer((HWND)0, 0, 5000, DAT_0066d108);
         FUN_00509ed0();

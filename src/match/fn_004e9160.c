@@ -11,8 +11,8 @@
 #include "team.h"
 
 extern int unused_0;
-extern int DAT_0069c998;
-extern int DAT_0069c99c;
+extern int page_choice_2;
+extern int page_choice_3;
 extern unsigned char team_names;
 extern short race_index;
 extern unsigned char DAT_0069eb30;
@@ -24,7 +24,7 @@ extern unsigned int DAT_006b7434;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
-extern unsigned int DAT_00713cf0;
+extern unsigned int scratch_buffer;
 extern short current_year;
 extern unsigned char DAT_0071b074;
 extern unsigned char DAT_0071b078;
@@ -33,9 +33,9 @@ int draw_text();
 int draw_centred_text();
 unsigned char * driver_name(int param_1);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_0040bd30(char param_1);
-int FUN_0040d810(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
-int FUN_00414540(unsigned int param_1);
+int draw_page_background(char param_1);
+int draw_aligned_text(unsigned int param_1, int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned char param_6);
+int load_helmet(unsigned int param_1);
 int sprintf();
 int strcpy();
 
@@ -63,13 +63,13 @@ void FUN_004e9160(void)
 
     f.index = 0;
     f.row = 0;
-    FUN_0040bd30(0x23);
+    draw_page_background(0x23);
     text_colour = 0xb;
     LoadStringA(app_instance, 0x1bbc, &text_buffer, 0xff);
     f.slot0 = &text_buffer;
     sprintf(f.text, f.slot0, (int)current_year);
-    FUN_0040d810(f.text, 0x27, 0x37, 10, 0, 0);
-    FUN_0040d810(f.text, 0x25, 0x35, 0xe0, 0, 0);
+    draw_aligned_text(f.text, 0x27, 0x37, 10, 0, 0);
+    draw_aligned_text(f.text, 0x25, 0x35, 0xe0, 0, 0);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1b99, &text_buffer, 0xff);
     f.slot1 = &text_buffer;
@@ -81,13 +81,13 @@ void FUN_004e9160(void)
     f.slot3 = &text_buffer;
     draw_text(f.slot3, 0x1b8, 100, 0);
     text_colour = 0xb;
-    f.limit = DAT_0069c99c <= DAT_0069c998 + 0x10 ? DAT_0069c99c : DAT_0069c998 + 0x10;
-    for (f.index = DAT_0069c998; f.index < f.limit; f.index = f.index + 1) {
+    f.limit = page_choice_3 <= page_choice_2 + 0x10 ? page_choice_3 : page_choice_2 + 0x10;
+    for (f.index = page_choice_2; f.index < f.limit; f.index = f.index + 1) {
         f.driver = (unsigned int)(unsigned short)(&DAT_006b7430)[f.index];
         f.high = (unsigned int)(unsigned short)((&DAT_006b7430)[f.index] >> 0x10);
         f.x = 0xac;
         f.y = f.row * 0x10 + 0x74;
-        if ((f.same_high == 0) || ((DAT_0069c998 + 0) == f.index)) {
+        if ((f.same_high == 0) || ((page_choice_2 + 0) == f.index)) {
             sprintf(f.text, s___2d__0071b06c, f.high + 1);
         }
         else {
@@ -120,16 +120,16 @@ void FUN_004e9160(void)
     if (race_index != 0) {
         f.driver = (unsigned int)(unsigned short)DAT_006b7430;
         f.row = f.driver;
-        FUN_00414540(f.driver);
-        draw_picture(0, 0x48, 0x8c, 0x40, 0x40, DAT_00713cf0);
+        load_helmet(f.driver);
+        draw_picture(0, 0x48, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
         LoadStringA(app_instance, 0x2770, &text_buffer, 0xff);
         f.slot5 = &text_buffer;
         draw_centred_text(f.slot5, 0x66, 0xd2, 3);
         draw_centred_text(driver_name(f.driver), 0x66, 0xe6, 0);
         f.driver = (unsigned int)(unsigned short)DAT_006b7434;
-        FUN_00414540(f.driver);
-        draw_picture(0, 0x204, 0x8c, 0x40, 0x40, DAT_00713cf0);
+        load_helmet(f.driver);
+        draw_picture(0, 0x204, 0x8c, 0x40, 0x40, scratch_buffer);
         text_colour = 0xdc;
         if (drivers[f.row].season_points == drivers[f.driver].season_points) {
             LoadStringA(app_instance, 0x277f, &text_buffer, 0xff);

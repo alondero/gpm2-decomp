@@ -7,7 +7,6 @@
 extern unsigned int network_player;
 extern int network_players;
 extern unsigned int network_mode;
-extern unsigned char DAT_0069f2a4;
 extern unsigned char season_number;
 extern unsigned char DAT_006adb2b;
 int FUN_0042be60(void);
@@ -35,12 +34,12 @@ void FUN_004bc0b0(void)
     for (dd = 0; dd < 0xd; dd = dd + 1) {
         if ((teams[dd].control == 1) &&
             ((((unsigned int)teams[dd].cash <= 0 || (season_number == '\n')) ||
-            ((season_number == 2 && (DAT_0069f2a4 != 0)))))) {
+            ((season_number == 2 && (teams[0].field_774 != 0)))))) {
             teams[dd].control = 5;
         }
     }
     for (dd = 0; dd < 0x4e; dd = dd + 1) {
-        if (drivers[dd].field_30 == 1) {
+        if (drivers[dd].pays_to_drive == 1) {
             jj = (rand() * 3) / 0x7fff;
             switch (jj) {
             case 1:
@@ -59,7 +58,7 @@ void FUN_004bc0b0(void)
         }
     }
     for (dd = 0; dd < 0x4e; dd = dd + 1) {
-        if (drivers[dd].field_30 == 1) {
+        if (drivers[dd].pays_to_drive == 1) {
             jj = (rand() * 3) / 0x7fff;
             switch (jj) {
             case 1:

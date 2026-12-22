@@ -4,9 +4,9 @@
 #include "team.h"
 
 extern int unused_0;
-extern unsigned int DAT_00695f00;
+extern unsigned int page_draw;
 int FUN_00459110(void);
-unsigned char * FUN_004c9950(int param_1, int param_2);
+unsigned char * newest_part(int param_1, int param_2);
 
 int FUN_00464cd0(int param_1, int param_2, int param_3)
 {
@@ -19,7 +19,7 @@ int FUN_00464cd0(int param_1, int param_2, int param_3)
     gg = 0;
     jj = 0;
     ww = -1;
-    if (DAT_00695f00 == (void *)FUN_00459110) {
+    if (page_draw == (void *)FUN_00459110) {
         for (gg = 0x13; gg < 0x1c; gg = gg + 1) {
             pp = (int)teams[param_2].line_progress[gg];
             mm = (int)teams[param_1].line_progress[gg];
@@ -31,8 +31,8 @@ int FUN_00464cd0(int param_1, int param_2, int param_3)
     }
     else {
         for (; gg < 0x13; gg = gg + 1) {
-            pp = FUN_004c9950(param_2, gg);
-            mm = FUN_004c9950(param_1, gg);
+            pp = newest_part(param_2, gg);
+            mm = newest_part(param_1, gg);
             if (((((mm <= pp) && (jj < pp - mm)) && (gg != 8)) &&
                 ((gg != 9 && (gg != 10)))) && (gg + 0 != param_3)) {
                 jj = pp - mm;

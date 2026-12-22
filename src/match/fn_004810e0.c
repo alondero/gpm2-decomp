@@ -3,7 +3,7 @@
 
 extern int DAT_0061b258;
 extern unsigned char DAT_00718784;
-extern int FUN_004b3530();
+extern int play_music();
 extern int FUN_004f5890();
 
 void FUN_004810e0(void)
@@ -12,32 +12,32 @@ void FUN_004810e0(void)
     if (FUN_004f5890(1) == 0) {
         switch (DAT_00718784) {
         case 0:
-            FUN_004b3530(0x27, 0);
+            play_music(0x27, 0);
             break;
         case 1:
-            FUN_004b3530(0x28, 0);
+            play_music(0x28, 0);
             break;
         case 2:
-            FUN_004b3530(0x29, 0);
+            play_music(0x29, 0);
             break;
         default:
-            FUN_004b3530(0x2a, 0);
+            play_music(0x2a, 0);
             break;
         }
     }
     else {
         switch (DAT_00718784) {
         case 0:
-            FUN_004b3530(0x2b, 0);
+            play_music(0x2b, 0);
             break;
         case 1:
-            FUN_004b3530(0x2c, 0);
+            play_music(0x2c, 0);
             break;
         case 2:
-            FUN_004b3530(0x2d, 0);
+            play_music(0x2d, 0);
             break;
         default:
-            FUN_004b3530(0x2e, 0);
+            play_music(0x2e, 0);
             break;
         }
     }

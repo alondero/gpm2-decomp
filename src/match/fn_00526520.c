@@ -15,13 +15,13 @@ extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_control;
 extern int active_control;
-extern int FUN_0044eb90();
+extern int draw_control();
 extern int FUN_0044fe20();
 extern int FUN_00473090();
 extern int FUN_00480420();
-extern int FUN_004875a0();
+extern int resume_race_clock();
 extern int send_packet();
-extern int FUN_00509e50();
+extern int set_cursor();
 extern int FUN_00526450();
 extern int FUN_005268a0();
 extern int FUN_0052bcb0();
@@ -47,7 +47,7 @@ void FUN_00526520(void)
         if (network_mode != 0) {
             send_packet(0x3d, 0, 0xfc, 0, (int)DAT_0066e4e0, 0x27);
             FUN_0044fe20(1, 1);
-            FUN_00509e50(0x7f02);
+            set_cursor(0x7f02);
         }
         if (DAT_0067d9d6 != 0) {
             FUN_0052bcb0();
@@ -55,7 +55,7 @@ void FUN_00526520(void)
         else {
             FUN_00480420();
             if (DAT_0067db2b == 1) {
-                FUN_004875a0();
+                resume_race_clock();
             }
         }
         return;
@@ -71,16 +71,16 @@ void FUN_00526520(void)
             DAT_00645fe0 = 1;
             FUN_00473090(active_control, active_control, 1, 1);
             FUN_00473090(active_control + 1, active_control + 1, 0, 1);
-            FUN_0044eb90(active_control, 0);
-            FUN_0044eb90(active_control + 1, 0);
+            draw_control(active_control, 0);
+            draw_control(active_control + 1, 0);
             FUN_00526450(1);
             break;
         case -3:
             DAT_00645fe0 = 0;
             FUN_00473090(active_control - 1, active_control - 1, 0, 1);
             FUN_00473090(active_control, active_control, 1, 1);
-            FUN_0044eb90(active_control, 0);
-            FUN_0044eb90(active_control - 1, 0);
+            draw_control(active_control, 0);
+            draw_control(active_control - 1, 0);
             FUN_00526450(1);
             break;
         case -4:
@@ -102,7 +102,7 @@ void FUN_00526520(void)
                 for (_f.local_10 = 1; _f.local_10 <= 3; _f.local_10++) {
                     *(int *)(DAT_00692f90 + (active_control - _f.local_10 << 6)) = _f.local_c - 1;
                     *(int *)(DAT_00692f94 + (active_control - _f.local_10 << 6)) = _f.local_c;
-                    FUN_0044eb90(active_control - _f.local_10, 0);
+                    draw_control(active_control - _f.local_10, 0);
                 }
             }
             else {
@@ -122,7 +122,7 @@ void FUN_00526520(void)
             }
             *(int *)(DAT_00692f90 + (active_control << 6)) = _f.local_c - 1;
             *(int *)(DAT_00692f94 + (active_control << 6)) = _f.local_c;
-            FUN_0044eb90(active_control, 0);
+            draw_control(active_control, 0);
             break;
         }
     case 0:

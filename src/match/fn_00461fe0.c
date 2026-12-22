@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 
 int FUN_00461fe0(int param_1)
 {
@@ -14,7 +14,7 @@ int FUN_00461fe0(int param_1)
     } frame;
 
     frame.loop = 0;
-    frame.dead = DAT_0069c994;
+    frame.dead = page_choice_1;
     frame.score = 100;
     for (; frame.loop < 0x13; frame.loop = frame.loop + 1) {
         frame.score -= teams[param_1].part_allocation[frame.loop];

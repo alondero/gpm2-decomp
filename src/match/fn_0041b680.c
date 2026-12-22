@@ -21,7 +21,7 @@ extern int draw_number();
 extern int FUN_00403830();
 extern int draw_text();
 extern int draw_panel_text();
-extern int FUN_0040bd30();
+extern int draw_page_background();
 extern int FUN_0041db30();
 extern int FUN_0041dcd0();
 extern int FUN_00422870();
@@ -86,16 +86,16 @@ void FUN_0041b680(void)
     text_colour = 0xb;
     switch (DAT_006e9328) {
     case 4:
-        FUN_0040bd30(2);
+        draw_page_background(2);
         break;
     case 5:
-        FUN_0040bd30(3);
+        draw_page_background(3);
         break;
     case 6:
-        FUN_0040bd30(4);
+        draw_page_background(4);
         break;
     case 7:
-        FUN_0040bd30(5);
+        draw_page_background(5);
         break;
     }
     LoadStringA(app_instance, 0x268a, (int)text_buffer, 0xff);
@@ -217,11 +217,11 @@ void FUN_0041b680(void)
         break;
     case 7:
         FUN_004253d0(0x105, 0x9b, 0x18, 0xe, commercial_managers[DAT_006e8b04].contract_length, 0x24, 0);
-        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, commercial_managers[DAT_006e8b04].field_14, 0x21, 0);
+        FUN_004253d0(0xd7, 0xb5, 0x46, 0xe, commercial_managers[DAT_006e8b04].commission, 0x21, 0);
         FUN_004253d0(0x50, 0x9b, 0x3c, 0xe, commercial_managers[DAT_006e8b04].salary, 0x1e, 0);
         sprintf((int)_f.local_30, (int)DAT_00715dd8, commercial_managers[DAT_006e8b04].contract_left, commercial_managers[DAT_006e8b04].contract_length);
         draw_text((int)_f.local_30, 0x109, 0x9b, 0);
-        FUN_00403830(commercial_managers[DAT_006e8b04].field_14, 0xdc, 0xb5, 0);
+        FUN_00403830(commercial_managers[DAT_006e8b04].commission, 0xdc, 0xb5, 0);
         FUN_00403830(commercial_managers[DAT_006e8b04].salary, 0x54, 0x9b, 0);
         draw_number(commercial_managers[DAT_006e8b04].age, _f.local_c + 5, 0x83, 0);
         draw_text(*(int *)(DAT_00716050 + (char)commercial_managers[DAT_006e8b04].ability * 4), _f.local_10 + 5, 0x83, 0);

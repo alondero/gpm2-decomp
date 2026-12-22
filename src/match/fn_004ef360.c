@@ -5,12 +5,12 @@
 #include <windows.h>
 #include "team.h"
 
-extern int DAT_0069c994;
-extern int DAT_006dc704;
+extern int page_choice_1;
+extern int control_pictures;
 extern short player_team;
 extern char text_colour;
 extern int DAT_006e8b04;
-extern int DAT_006e8ed0;
+extern int page_button_pictures;
 extern char s_okadvice_edy_0071b288[];
 unsigned int load_file(LPCSTR param_1, LPVOID param_2, UINT param_3);
 int FUN_00451710(void);
@@ -21,10 +21,10 @@ int FUN_004f2070(void);
 
 void FUN_004ef360(unsigned int param_1)
 {
-    DAT_006dc704 = DAT_006e8ed0;
+    control_pictures = page_button_pictures;
     text_colour = 0xb;
-    load_file(s_okadvice_edy_0071b288, DAT_006dc704, 0x2940);
-    DAT_0069c994 = (int)player_team;
+    load_file(s_okadvice_edy_0071b288, control_pictures, 0x2940);
+    page_choice_1 = (int)player_team;
     switch(param_1) {
     case 0:
         DAT_006e8b04 = (unsigned int)teams[player_team].engine;

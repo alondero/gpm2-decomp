@@ -12,7 +12,7 @@ extern char DAT_006811aa[];
 extern char DAT_006811ac[];
 extern int DAT_0068ec66;
 extern int main_window;
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_005244d0();
 
 void FUN_005242b0(void)
@@ -43,7 +43,7 @@ void FUN_005242b0(void)
     _f.local_20 = 1;
     _f.local_1c = _f.local_18;
     _f.local_2c = 0;
-    if (FUN_0044d760(main_window, "Are you sure. This clear out all information in the data file?", "Track Edit", 1) == 2) {
+    if (show_message(main_window, "Are you sure. This clear out all information in the data file?", "Track Edit", 1) == 2) {
     }
     else {
         for (; ; _f.local_28++) {

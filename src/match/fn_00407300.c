@@ -3,12 +3,12 @@
 
 #include "control.h"
 
-extern int (*DAT_006be6f4)();
+extern int (*panel_handler)();
 extern char DAT_006e575c;
 extern int pressed_key;
 extern int panel_control_count;
 extern int panel_control;
-int FUN_00406830(int param_1, unsigned char param_2);
+int draw_panel_control(int param_1, unsigned char param_2);
 unsigned int FUN_00407560(unsigned int param_1, unsigned int param_2);
 
 void FUN_00407300(void)
@@ -24,12 +24,12 @@ void FUN_00407300(void)
                 if (((((&DAT_006e575c)[local_8 * 0x40] & 1) == 1) == 0)) {
                     if (panel_controls[local_8].type == 4) {
                         panel_control = local_8;
-                        (*DAT_006be6f4)();
+                        (*panel_handler)();
                         panel_control = 9999;
                         return;
                     }
                     panel_control = local_8;
-                    FUN_00406830(panel_control, 0x40);
+                    draw_panel_control(panel_control, 0x40);
                     return;
                 }
             }

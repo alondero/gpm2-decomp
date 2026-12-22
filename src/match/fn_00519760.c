@@ -6,7 +6,7 @@ extern unsigned char session_type;
 extern char DAT_0067db2b;
 extern unsigned char DAT_00715080;
 void FUN_00480420();
-void FUN_004875a0();
+void resume_race_clock();
 
 void FUN_00519760()
 {
@@ -16,6 +16,6 @@ void FUN_00519760()
     FUN_00480420();
     if (session_type == 5 && DAT_0067db2b == 0) {
     } else {
-        FUN_004875a0();
+        resume_race_clock();
     }
 }

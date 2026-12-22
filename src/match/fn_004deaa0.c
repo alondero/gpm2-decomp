@@ -3,17 +3,17 @@
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "track.h"
 
 extern unsigned char races_in_season;
-extern unsigned short DAT_0069cf0e;
+extern unsigned short season_tracks;
 extern short race_index;
-extern unsigned char DAT_006b65f0;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned char title_buffer;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 unsigned int FUN_004e4810(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
 
 void FUN_004deaa0(void)
@@ -30,10 +30,10 @@ void FUN_004deaa0(void)
 
     s.local_8 = -1;
     if (races_in_season == 0x10) {
-        FUN_0040bd30(0x2a);
+        draw_page_background(0x2a);
     }
     else {
-        FUN_0040bd30(0x52);
+        draw_page_background(0x52);
     }
     text_colour = 0xb;
     LoadStringA(app_instance, 0x102c, &title_buffer, 0xff);
@@ -53,11 +53,11 @@ void FUN_004deaa0(void)
     draw_text(s.cc, 0x15e, s.local_8 * 0x14 + 0x6e, 0);
     text_colour = 0xb;
     for (s.local_8 = 0; s.local_8 < (int)(unsigned int)races_in_season; s.local_8 = s.local_8 + 1) {
-        draw_text(&DAT_006b65f0 + (short)(&DAT_0069cf0e)[s.local_8] * 0x94, 0x46, s.local_8 * 0x14 + 0x6e, 0
+        draw_text(tracks[(short)(&season_tracks)[s.local_8]].name, 0x46, s.local_8 * 0x14 + 0x6e, 0
             );
         if ((race_index + 0) > s.local_8) {
-            draw_text(&DAT_006b65f0 + (short)(&DAT_0069cf0e)[s.local_8] * 0x94 + 0x32, 0xd7, s.local_8 * 0x14 + 0x6e, 0);
-            draw_text(&DAT_006b65f0 + (short)(&DAT_0069cf0e)[s.local_8] * 0x94 + 0x46, 0x15e, s.local_8 * 0x14 + 0x6e, 0);
+            draw_text(tracks[(short)(&season_tracks)[s.local_8]].last_winner, 0xd7, s.local_8 * 0x14 + 0x6e, 0);
+            draw_text(tracks[(short)(&season_tracks)[s.local_8]].last_winning_team, 0x15e, s.local_8 * 0x14 + 0x6e, 0);
         }
         else {
             LoadStringA(app_instance, 0x1030, &text_buffer, 0xff);

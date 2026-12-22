@@ -8,12 +8,12 @@ extern unsigned char DAT_0064604e;
 extern unsigned char session_type;
 extern unsigned int main_window;
 int show_area(unsigned int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4);
-int FUN_0044ff50(int param_1);
-int FUN_00450010(int param_1);
-int FUN_00450270(int param_1, int param_2);
+int find_control(int param_1);
+int disable_control(int param_1);
+int enable_control(int param_1, int param_2);
 int FUN_004823f0(unsigned int param_1, int param_2);
 int restore_area(int param_1, int param_2, int param_3, int param_4);
-int FUN_004f7d80(int param_1, unsigned int param_2);
+int store_window(int param_1, unsigned int param_2);
 
 void FUN_00481810(int param_1)
 {
@@ -200,7 +200,7 @@ void FUN_00481810(int param_1)
     local_2dc[0x94] = 2;
     local_2dc[0x95] = 2;
     local_2dc[0x96] = 2;
-    local_2dc[0x97] = FUN_0044ff50(0x46) + 1;
+    local_2dc[0x97] = find_control(0x46) + 1;
     if (param_1 != 0) {
         restore_area(page_controls[local_2dc[0x97]].left,
             page_controls[local_2dc[0x97]].top, 0x96, 0x1c);
@@ -213,14 +213,14 @@ void FUN_00481810(int param_1)
                 }
                 else {
                     page_controls[local_2dc[0x97]].type = 0x11;
-                    page_controls[local_2dc[0x97]].field_24 =
+                    page_controls[local_2dc[0x97]].picture =
                         ((int (*)[5])&local_2dc[0x79])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                    page_controls[local_2dc[0x97]].field_20 =
-                        page_controls[local_2dc[0x97]].field_24 - 1;
+                    page_controls[local_2dc[0x97]].pressed_picture =
+                        page_controls[local_2dc[0x97]].picture - 1;
                 }
                 page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_2dc[0x6a])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                FUN_00450270(local_2dc[0x97], param_1);
+                enable_control(local_2dc[0x97], param_1);
             }
         }
         else {
@@ -228,7 +228,7 @@ void FUN_00481810(int param_1)
                 page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_7c[0xf])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
                 if (((int (*)[5])&local_2dc[0x88])[(unsigned int)DAT_0064604e][local_2dc[0xf]] == 2) {
-                    FUN_00450010(local_2dc[0x97]);
+                    disable_control(local_2dc[0x97]);
                 }
                 else {
                     if (((int (*)[5])&local_2dc[0x88])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
@@ -236,18 +236,18 @@ void FUN_00481810(int param_1)
                     }
                     else {
                         page_controls[local_2dc[0x97]].type = 0x11;
-                        page_controls[local_2dc[0x97]].field_24 =
+                        page_controls[local_2dc[0x97]].picture =
                             ((int (*)[5])&local_2dc[0x4c])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                        page_controls[local_2dc[0x97]].field_20 =
-                            page_controls[local_2dc[0x97]].field_24 - 1;
+                        page_controls[local_2dc[0x97]].pressed_picture =
+                            page_controls[local_2dc[0x97]].picture - 1;
                     }
-                    FUN_00450270(local_2dc[0x97], param_1);
+                    enable_control(local_2dc[0x97], param_1);
                 }
             }
         }
         if (session_type != 5) {
-            local_2dc[0x97] = FUN_0044ff50(0x46);
-            FUN_00450010(local_2dc[0x97]);
+            local_2dc[0x97] = find_control(0x46);
+            disable_control(local_2dc[0x97]);
         }
     }
     else {
@@ -258,14 +258,14 @@ void FUN_00481810(int param_1)
                 }
                 else {
                     page_controls[local_2dc[0x97]].type = 0x11;
-                    page_controls[local_2dc[0x97]].field_24 =
+                    page_controls[local_2dc[0x97]].picture =
                         ((int (*)[5])&local_2dc[0x10])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                    page_controls[local_2dc[0x97]].field_20 =
-                        page_controls[local_2dc[0x97]].field_24 - 1;
+                    page_controls[local_2dc[0x97]].pressed_picture =
+                        page_controls[local_2dc[0x97]].picture - 1;
                 }
                 page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_2dc[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                FUN_00450270(local_2dc[0x97], param_1);
+                enable_control(local_2dc[0x97], param_1);
             }
         }
         else {
@@ -273,7 +273,7 @@ void FUN_00481810(int param_1)
                 page_controls[local_2dc[0x97]].value =
                     ((int (*)[5])&local_2dc[0x5b])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
                 if (((int (*)[5])&local_7c[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]] == 2) {
-                    FUN_00450010(local_2dc[0x97]);
+                    disable_control(local_2dc[0x97]);
                 }
                 else {
                     if (((int (*)[5])&local_7c[0])[(unsigned int)DAT_0064604e][local_2dc[0xf]] != 0) {
@@ -281,21 +281,21 @@ void FUN_00481810(int param_1)
                     }
                     else {
                         page_controls[local_2dc[0x97]].type = 0x11;
-                        page_controls[local_2dc[0x97]].field_24 =
+                        page_controls[local_2dc[0x97]].picture =
                             ((int (*)[5])&local_2dc[0x2e])[(unsigned int)DAT_0064604e][local_2dc[0xf]];
-                        page_controls[local_2dc[0x97]].field_20 =
-                            page_controls[local_2dc[0x97]].field_24 - 1;
+                        page_controls[local_2dc[0x97]].pressed_picture =
+                            page_controls[local_2dc[0x97]].picture - 1;
                     }
-                    FUN_00450270(local_2dc[0x97], param_1);
+                    enable_control(local_2dc[0x97], param_1);
                 }
             }
         }
     }
     if (param_1 != 0) {
         FUN_004823f0(0, param_1);
-        local_2dc[0x97] = FUN_0044ff50(0x46) + 1;
+        local_2dc[0x97] = find_control(0x46) + 1;
         show_area(page_controls[local_2dc[0x97]].left,
             page_controls[local_2dc[0x97]].top, 0x96, 0x1c);
     }
-    FUN_004f7d80(0, main_window);
+    store_window(0, main_window);
 }

@@ -8,16 +8,16 @@
 
 extern char weather_now;
 extern unsigned char DAT_006510d0;
-extern char DAT_0066d3b6;
+extern char target_weather;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern char s_weat_d_pcx_0071c098[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int FUN_00407da0(unsigned int param_1, int param_2, unsigned int param_3, int param_4, unsigned int param_5);
-int FUN_00407de0(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, int param_7);
-int FUN_00411d80(char *param_1, unsigned int param_2);
-int FUN_004f50e0(int param_1);
+int draw_bevel(unsigned int param_1, unsigned int param_2, unsigned int param_3, int param_4, unsigned int param_5, unsigned int param_6, int param_7);
+int load_backdrop(char *param_1, unsigned int param_2);
+int activate_window(int param_1);
 int sprintf();
 
 void FUN_00517fd0(void)
@@ -56,17 +56,17 @@ void FUN_00517fd0(void)
     _f.local_68[0x16] = 2;
     _f.local_68[0x17] = 2;
     _f.local_68[0x18] = 2;
-    FUN_004f50e0(0);
+    activate_window(0);
     switch ((int)(unsigned char)DAT_006510d0) {
     case 0x14:
         text_colour = 0xb;
-        sprintf(_f.local_80, s_weat_d_pcx_0071c098, DAT_0066d3b6 + 1);
-        FUN_00411d80(_f.local_80, 0x34);
+        sprintf(_f.local_80, s_weat_d_pcx_0071c098, target_weather + 1);
+        load_backdrop(_f.local_80, 0x34);
         _f.local_6c = 0x102;
         FUN_00407da0(0x9d, _f.local_6c, 0x13d, _f.local_6c + 0x10, 0x19);
-        FUN_00407de0(0x9d, _f.local_6c, 0x13d, _f.local_6c + 0x10, 0xb, 0xb, 0);
+        draw_bevel(0x9d, _f.local_6c, 0x13d, _f.local_6c + 0x10, 0xb, 0xb, 0);
         text_colour = 0xb;
-        LoadStringA((&app_instance)[0], (_f.local_68 + ((int)weather_now + 0))[(int)DAT_0066d3b6 * 5] + 0x26b6, &text_buffer,
+        LoadStringA((&app_instance)[0], (_f.local_68 + ((int)weather_now + 0))[(int)target_weather * 5] + 0x26b6, &text_buffer,
             0xff);
         _f.iVar1 = (int)&text_buffer;
         draw_text(_f.iVar1, 0xa0, _f.local_6c + 1, 0);

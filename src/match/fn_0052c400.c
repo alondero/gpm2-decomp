@@ -8,7 +8,7 @@ extern char text_colour;
 int draw_number();
 int draw_text();
 int driver_name();
-void FUN_0040bd30();
+void draw_page_background();
 int FUN_00527180();
 void FUN_0052c5d0();
 
@@ -21,7 +21,7 @@ void FUN_0052c400(void)
         int xx;
     } f;
 
-    FUN_0040bd30(0x64);
+    draw_page_background(0x64);
     for (f.ii = 0; f.ii < 2; f.ii++) {
         f.driver = DAT_0067d9d0[f.ii];
         if (f.driver != -1) {

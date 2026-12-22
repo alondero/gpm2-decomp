@@ -6,10 +6,10 @@
 extern unsigned short focus_car;
 extern unsigned char DAT_006515fa;
 extern unsigned char session_type;
-extern unsigned short DAT_0066e508;
+extern unsigned short race_flags;
 extern unsigned short DAT_0067d82c;
 int FUN_0048a090(unsigned char param_1);
-int FUN_004a1f20(int param_1, int param_2);
+int team_car(int param_1, int param_2);
 
 void FUN_00489dd0(int param_1, int param_2)
 {
@@ -27,19 +27,19 @@ void FUN_00489dd0(int param_1, int param_2)
         return;
     }
     focus_car = 0xffff;
-    f.result = FUN_004a1f20(param_1, param_2);
+    f.result = team_car(param_1, param_2);
     focus_car = (short)f.original;
     if (f.result == -1) {
         param_1 = 2;
         focus_car = 0xffff;
-        f.result = FUN_004a1f20(param_1, param_2);
+        f.result = team_car(param_1, param_2);
         focus_car = (short)f.original;
         if (f.result == -1) {
             return;
         }
     }
     ++DAT_0067d82c;
-    if ((cars[f.result].state == 0x87) || ((DAT_0066e508 & 8) != 0)) {
+    if ((cars[f.result].state == 0x87) || ((race_flags & 8) != 0)) {
         FUN_0048a090(f.result);
     }
     if (session_type == 1) {

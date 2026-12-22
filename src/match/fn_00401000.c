@@ -45,8 +45,8 @@ int FUN_0044ddc0(void);
 HDC FUN_0044dfc0(void);
 int FUN_004ac130(void);
 int FUN_004f4a50(void);
-int FUN_004f7d80(int param_1, unsigned int param_2);
-int FUN_004f81f0(int param_1);
+int store_window(int param_1, unsigned int param_2);
+int restore_window(int param_1);
 int FUN_004f8990(void);
 char FUN_005048f0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int __stdcall WinGGetDIBPointer(int, int);
@@ -135,7 +135,7 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *par
     if (FUN_00408400() == 0) {
         return 0;
     }
-    FUN_004f7d80(0, main_window);
+    store_window(0, main_window);
     FUN_004056c0();
     FUN_004ac130();
     FUN_00403110();
@@ -143,8 +143,8 @@ unsigned int FUN_00401000(HINSTANCE param_1, int param_2, int param_3, char *par
     DAT_0067db2a = 1;
     srand(time((time_t *)0x0));
     FUN_004f4a50();
-    FUN_004f7d80(0, main_window);
-    FUN_004f81f0(0);
+    store_window(0, main_window);
+    restore_window(0);
     FUN_004f8990();
     show_area(0, 0, 0x280, 0x1cc);
     FUN_0042bf70();

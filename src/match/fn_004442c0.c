@@ -7,14 +7,14 @@
 
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
-extern unsigned int DAT_006e8ed0;
+extern unsigned int page_button_pictures;
 extern unsigned int graphics_buffer;
 extern unsigned int app_instance;
 extern unsigned char *country_names;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_picture(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
 int FUN_00409430(int param_1, int param_2, int param_3, int param_4, int param_5, char *param_6);
-int FUN_00411340(int param_1);
+int draw_panel_title(int param_1);
 int FUN_0044af20(int param_1, int param_2, int param_3, int param_4, int param_5);
 
 void FUN_004442c0(void)
@@ -31,7 +31,7 @@ void FUN_004442c0(void)
         int y;
     } f;
 
-    FUN_00411340(0);
+    draw_panel_title(0);
     for (f.loop = 0; f.loop < 0xd; f.loop = f.loop + 1) {
         f.y = f.loop * 0x12 + 0x57;
         FUN_0044af20(0x20c, f.y - 1, 0x11, 0x11, 1);
@@ -66,7 +66,7 @@ void FUN_004442c0(void)
         f.y = f.loop * 0x12 + 0x57;
         FUN_00409430(teams[f.loop].logo, 0x20d, f.y, 0x20, 0x20, graphics_buffer);
         draw_picture(teams[f.loop].engine, 0x1db, f.y, 0x10, 0x10, graphics_buffer + 0xa000);
-        draw_picture(teams[f.loop].control + 2, 0x23f, f.y, 0x10, 0x10, DAT_006e8ed0);
+        draw_picture(teams[f.loop].control + 2, 0x23f, f.y, 0x10, 0x10, page_button_pictures);
         FUN_0044af20(0x181, f.y, 0x4f, 0x11, 1);
         draw_text((&country_names)[teams[f.loop].home_country], 0x184, f.y + 1, 0);
     }

@@ -6,7 +6,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern char DAT_0066d3b6;
+extern char target_weather;
 extern unsigned char season_number;
 extern char DAT_006b47ae[];
 extern int FUN_005115b0();
@@ -38,7 +38,7 @@ int FUN_00511300(int param_1)
     _f.local_18 += (char)drivers[_f.local_8].stamina - 2;
     _f.local_18 += (char)drivers[_f.local_8].intelligence / 2;
     _f.local_18 += (char)drivers[_f.local_8].reliability / 2;
-    if (DAT_0066d3b6 >= 2) {
+    if (target_weather >= 2) {
         _f.local_18 += (char)drivers[_f.local_8].wet_weather * 2;
     }
     *(double *)_f.local_10 = (double)(9 - teams[_f.local_20].quality);

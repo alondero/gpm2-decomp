@@ -8,9 +8,9 @@ extern int DAT_00697434;
 extern char text_buffer;
 extern char ui_mode;
 extern int app_instance;
-int FUN_00405b30(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
-int FUN_00406770(unsigned char param_1);
-int FUN_00406e20(unsigned char param_1);
+int open_panel(char *param_1, unsigned int param_2, unsigned int param_3, unsigned char param_4, unsigned int param_5, unsigned int param_6);
+int show_panel(unsigned char param_1);
+int close_panel(unsigned char param_1);
 int FUN_004486c0(void);
 int FUN_00448770(void);
 int FUN_00449fb0(unsigned char param_1);
@@ -20,13 +20,13 @@ void FUN_00448630(unsigned int param_1)
     int iVar1;
 
     if (ui_mode == '\n') {
-        FUN_00406e20(4);
+        close_panel(4);
     }
     LoadStringA(app_instance, 0x127d, &text_buffer, 0xff);
     iVar1 = (int)&text_buffer;
-    FUN_00405b30(iVar1, 0x140, 0x8c, 0, FUN_004486c0, FUN_00448770);
+    open_panel(iVar1, 0x140, 0x8c, 0, FUN_004486c0, FUN_00448770);
     FUN_00449fb0(1);
-    FUN_00406770(0);
+    show_panel(0);
     MessageBeep(0x10);
     DAT_00697434 = param_1;
 }

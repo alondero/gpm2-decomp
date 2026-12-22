@@ -7,7 +7,7 @@
 #undef sprintf
 #include "team.h"
 
-extern unsigned int DAT_0069c994;
+extern unsigned int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char season_number;
 extern unsigned char driver_names;
@@ -25,7 +25,7 @@ extern unsigned char DAT_0071b114;
 extern unsigned char DAT_0071b118;
 extern unsigned char DAT_0071b11c;
 int draw_text(int param_1, int param_2, int param_3, int param_4);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00411240(int param_1);
 int FUN_00411290(int param_1);
 int FUN_0044fe20(int param_1, int param_2);
@@ -48,10 +48,10 @@ void FUN_004ea8e0(void)
         char text[152];
     } f;
 
-    f.index = DAT_0069c994;
+    f.index = page_choice_1;
     f.y = 0x6a;
     f.rows = 0;
-    FUN_0040bd30(0x3c);
+    draw_page_background(0x3c);
     text_colour = 0xdc;
     LoadStringA(app_instance, 0x1bc3, &text_buffer, 0xff);
     f.cache1 = (int)&text_buffer;

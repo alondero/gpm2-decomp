@@ -27,7 +27,7 @@ extern char text_buffer[];
 extern int app_instance;
 extern int DAT_0071c8d8;
 extern int DAT_0071c8e4;
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_00536ce0();
 extern int FUN_00537790();
 extern int FUN_00537890();
@@ -64,7 +64,7 @@ int __stdcall FUN_005370e0(int param_1, int param_2, int param_3, int param_4)
 
     switch (param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_005424ec);
+        centre_window(param_1, DAT_005424ec);
         DAT_005498bc = param_1;
         DAT_005498c4 = 7;
         SetWindowTextA(param_1, "Grand Prix Manager 2");

@@ -6,7 +6,7 @@ extern char DAT_005beb96[];
 extern char DAT_005beb9a[];
 extern char DAT_005beb9e[];
 extern char DAT_005beba2[];
-extern int DAT_0069c99c;
+extern int page_choice_3;
 extern char text_buffer[];
 extern int app_instance;
 extern int draw_text();
@@ -40,7 +40,7 @@ void FUN_004d88d0(int param_1)
     draw_text(_f.local_74, 0x78, _f.local_68, 0);
     LoadStringA(app_instance, 0xa0d, (int)text_buffer, 0xff);
     _f.local_78 = (int)text_buffer;
-    sprintf((int)_f.local_64, _f.local_78, *(int *)(DAT_005beb92 + param_1 * 0xb7c + DAT_0069c99c * 0x2a), *(int *)(DAT_005beb96 + param_1 * 0xb7c + DAT_0069c99c * 0x2a), *(int *)(DAT_005beb9a + param_1 * 0xb7c + DAT_0069c99c * 0x2a), *(int *)(DAT_005beb9e + param_1 * 0xb7c + DAT_0069c99c * 0x2a), *(int *)(DAT_005beba2 + param_1 * 0xb7c + DAT_0069c99c * 0x2a));
+    sprintf((int)_f.local_64, _f.local_78, *(int *)(DAT_005beb92 + param_1 * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb96 + param_1 * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9a + param_1 * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beb9e + param_1 * 0xb7c + page_choice_3 * 0x2a), *(int *)(DAT_005beba2 + param_1 * 0xb7c + page_choice_3 * 0x2a));
     _f.local_68 += 0x14;
     draw_text((int)_f.local_64, 0x78, _f.local_68, 0);
 }

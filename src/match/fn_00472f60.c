@@ -21,11 +21,11 @@ void FUN_00472f60(int param_1, int param_2)
         break;
     }
     if (ui_mode == '\n') {
-        panel_controls[param_1].field_24 = local_8 - panel_controls[param_1].field_24;
-        panel_controls[param_1].field_20 = panel_controls[param_1].field_24 - 1;
+        panel_controls[param_1].picture = local_8 - panel_controls[param_1].picture;
+        panel_controls[param_1].pressed_picture = panel_controls[param_1].picture - 1;
     }
     else {
-        page_controls[param_1].field_24 = local_8 - page_controls[param_1].field_24;
-        page_controls[param_1].field_20 = page_controls[param_1].field_24 - 1;
+        page_controls[param_1].picture = local_8 - page_controls[param_1].picture;
+        page_controls[param_1].pressed_picture = page_controls[param_1].picture - 1;
     }
 }

@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "control.h"
 #include "team.h"
 
 extern int DAT_00680408;
@@ -12,15 +13,13 @@ extern int panel_y;
 extern char text_buffer;
 extern short player_team;
 extern char text_colour;
-extern int DAT_006e5764;
-extern int DAT_006e5768;
 extern int app_instance;
 extern char s__d____00717af0[];
 extern char s__d____00717af8[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_00409ad0(int param_1, int param_2, int param_3, int param_4, int param_5);
-int FUN_00476150(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
+int shade_area(int param_1, int param_2, int param_3, int param_4, int param_5);
+int draw_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, unsigned char param_7);
 int sprintf();
 
 void FUN_004650b0(void)
@@ -36,7 +35,7 @@ void FUN_004650b0(void)
         char local_10[12];
     } s;
 
-    FUN_00409ad0(0xad, 0x52, 0x126, 0x23, 0x600);
+    shade_area(0xad, 0x52, 0x126, 0x23, 0x600);
     if (DAT_00680408 == 0) {
         LoadStringA(app_instance, 0x26cb, &text_buffer, 0xff);
         s.gg = (int)&text_buffer;
@@ -71,6 +70,6 @@ void FUN_004650b0(void)
     LoadStringA(app_instance, 0x2233, &text_buffer, 0xff);
     s.ww = (int)&text_buffer;
     s.uVar1 = draw_text(s.ww, s.uVar1, panel_y + 0x2e, 0);
-    FUN_00476150(DAT_006e5764, DAT_006e5768, 0x66, 0x14,
+    draw_bar(panel_controls[1].left, panel_controls[1].top, 0x66, 0x14,
         100 - teams[player_team].line_share[DAT_00680408].overall, 100, 4);
 }

@@ -13,7 +13,7 @@ extern int DAT_007153f8;
 int FUN_00411980(void);
 int FUN_004119b0(void);
 unsigned int send_packet(int param_1, int param_2, int param_3, unsigned int param_4);
-HCURSOR FUN_00509e50(LPCSTR param_1);
+HCURSOR set_cursor(LPCSTR param_1);
 int FUN_0050ab10(void);
 
 void FUN_004118c0(int param_1)
@@ -28,7 +28,7 @@ void FUN_004118c0(int param_1)
     else {
         send_packet(0x13, 0, 0xfe, 0, &DAT_006dc700, 1);
     }
-    FUN_00509e50(0x7f02);
+    set_cursor(0x7f02);
     FUN_0050ab10();
     if (param_1 != 0) {
         DAT_007153f4 = FUN_00411980;

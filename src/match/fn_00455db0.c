@@ -5,8 +5,8 @@
 #include <windows.h>
 #include "chassis.h"
 
-extern unsigned int DAT_0069c994;
-extern unsigned int DAT_0069c998;
+extern unsigned int page_choice_1;
+extern unsigned int page_choice_2;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
@@ -30,9 +30,9 @@ void FUN_00455db0(int param_1)
         restore_area(99, 0x66, 0x73, 0x41);
     }
     draw_picture(0, 0x62, 0x6f, 5, 0x2c, DAT_006f7378 + 0x7c10);
-    for (; s.local_c < chassis[DAT_0069c994][DAT_0069c998].gears - 1;
+    for (; s.local_c < chassis[page_choice_1][page_choice_2].gears - 1;
         s.local_c = s.local_c + 1) {
-        s.yy = chassis[DAT_0069c994][DAT_0069c998].gear_ratio[s.local_c] + 100;
+        s.yy = chassis[page_choice_1][page_choice_2].gear_ratio[s.local_c] + 100;
         draw_picture(0, s.yy, 0x6f, 5, 0x2c, DAT_006f7378 + 0x7c10);
     }
     text_colour = 0xb;

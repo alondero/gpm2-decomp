@@ -1,29 +1,28 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0041f5c0.
 
+#include "control.h"
+
 extern char DAT_00502670[];
 extern int network_mode;
 extern short DAT_00645d02;
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern char text_buffer[];
-extern char DAT_006dd500[];
-extern int DAT_006e5778;
-extern int DAT_006e5790;
-extern int DAT_006e5794;
+extern char panel_text[];
 extern char title_buffer[];
 extern char DAT_006e9328;
 extern int main_window;
 extern int app_instance;
 extern int panel_control;
 extern short current_year;
-extern int FUN_00406770();
-extern int FUN_00406e20();
+extern int show_panel();
+extern int close_panel();
 extern int FUN_0041d4d0();
 extern int FUN_0041ec30();
 extern int FUN_0041fa00();
 extern int FUN_0041fd80();
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_004cf8e0();
 extern int FUN_00506b90();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -52,44 +51,44 @@ void FUN_0041f5c0(void)
 
     switch (panel_control) {
     case 0:
-        FUN_00406e20(0);
+        close_panel(0);
         if (DAT_00645d02 == 0xa) {
             FUN_004cf8e0();
         }
         return;
     case 1:
-        DAT_006e5778 = 0x70;
-        if (DAT_0069c994 == 0) {
+        panel_controls[1].key = 0x70;
+        if (page_choice_1 == 0) {
             LoadStringA(app_instance, 0x23fa, (int)text_buffer, 0xff);
             _f.local_ec = (int)text_buffer;
-            strcpy((int)(DAT_006dd500 + 0x32), _f.local_ec);
-            DAT_006e5790 = 7;
-            DAT_006e5794 = 0;
+            strcpy((int)(panel_text + 0x32), _f.local_ec);
+            panel_controls[1].field_30 = 7;
+            panel_controls[1].field_34 = 0;
         }
         else {
             LoadStringA(app_instance, 0x12f3, (int)text_buffer, 0xff);
             _f.local_f0 = (int)text_buffer;
-            strcpy((int)(DAT_006dd500 + 0x32), _f.local_f0);
-            DAT_006e5778 = 0x6e;
-            DAT_006e5790 = 7;
-            DAT_006e5794 = 0;
+            strcpy((int)(panel_text + 0x32), _f.local_f0);
+            panel_controls[1].key = 0x6e;
+            panel_controls[1].field_30 = 7;
+            panel_controls[1].field_34 = 0;
         }
-        DAT_0069c994 = 0x10 - DAT_0069c994;
-        if (DAT_0069c994 != 0) {
-            DAT_0069c998 = -1;
+        page_choice_1 = 0x10 - page_choice_1;
+        if (page_choice_1 != 0) {
+            page_choice_2 = -1;
         }
         else {
-            DAT_0069c998 = 0;
+            page_choice_2 = 0;
         }
-        FUN_00406770(0);
+        show_panel(0);
         return;
     case 2:
-        if (DAT_0069c998 == -1 && DAT_0069c994 == 0) {
+        if (page_choice_2 == -1 && page_choice_1 == 0) {
             FUN_0041fa00();
             _f.local_8 = 0x20;
         }
         else {
-            _f.local_8 = DAT_0069c998 + DAT_0069c994;
+            _f.local_8 = page_choice_2 + page_choice_1;
         }
         if (FUN_0041d4d0(DAT_006e9328, _f.local_8) != 0xe) {
             _f.local_8 = current_year;
@@ -101,7 +100,7 @@ void FUN_0041f5c0(void)
             sprintf((int)_f.local_d0, _f.local_f4, _f.local_8);
             LoadStringA(app_instance, 0x850, (int)title_buffer, 0xff);
             _f.local_f8 = (int)title_buffer;
-            FUN_0044d760(main_window, (int)_f.local_d0, _f.local_f8, 0);
+            show_message(main_window, (int)_f.local_d0, _f.local_f8, 0);
             return;
         }
         if (network_mode != 0 && _f.local_8 < 0x20) {
@@ -112,19 +111,19 @@ void FUN_0041f5c0(void)
             return;
         }
         if (_f.local_8 <= 0x20) {
-            DAT_0069c994 = _f.local_8;
-            FUN_00406e20(4);
+            page_choice_1 = _f.local_8;
+            close_panel(4);
             FUN_0041fd80();
         }
         return;
     default:
-        _f.local_4 = DAT_0069c998 - DAT_0069c994;
-        _f.local_4 = DAT_0069c998;
-        DAT_0069c998 = panel_control - 4 + DAT_0069c994;
-        DAT_0069c998 = panel_control - 4;
-        if (((&DAT_0069c998)[0] + 0) != _f.local_4) {
+        _f.local_4 = page_choice_2 - page_choice_1;
+        _f.local_4 = page_choice_2;
+        page_choice_2 = panel_control - 4 + page_choice_1;
+        page_choice_2 = panel_control - 4;
+        if (((&page_choice_2)[0] + 0) != _f.local_4) {
             FUN_0041ec30(_f.local_4, 1);
-            FUN_0041ec30(DAT_0069c998, 1);
+            FUN_0041ec30(page_choice_2, 1);
         }
         return;
     }

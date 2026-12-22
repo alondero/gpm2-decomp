@@ -6,11 +6,11 @@
 
 extern char DAT_005b7980[];
 extern char DAT_005b7981[];
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern char DAT_0069def0[];
 extern char team_names[];
 extern unsigned char season_number;
-extern char DAT_006b60d0[];
+extern char manufacturer_names[];
 extern char text_buffer[];
 extern int app_instance;
 extern short current_year;
@@ -55,7 +55,7 @@ extern char manager_names[];
 extern char DAT_0071d330[];
 extern int driver_name();
 extern int trim_name();
-extern int FUN_004a6370();
+extern int money_text();
 extern int FUN_004e77e0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
@@ -305,7 +305,7 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
         _f.local_c = 1;
         break;
     case 0xd:
-        trim_name((int)(DAT_006b60d0 + *(char *)(DAT_0069def0 + (*(unsigned char *)(DAT_005b7981 + DAT_0069c994 * 3) << 5)) * 0x14), (int)_f.local_2fc);
+        trim_name((int)(manufacturer_names + *(char *)(DAT_0069def0 + (*(unsigned char *)(DAT_005b7981 + page_choice_1 * 3) << 5)) * 0x14), (int)_f.local_2fc);
         LoadStringA(app_instance, 0x10d9, (int)text_buffer, 0xff);
         _f.local_358 = (int)text_buffer;
         sprintf((int)_f.local_b0, _f.local_358, (int)_f.local_2fc);
@@ -384,13 +384,13 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
         _f.local_c = 3;
         break;
     case 0x15:
-        if ((char)drivers[param_3].field_6b <= 1 || (char)drivers[param_3].field_6b > 0xc8) {
-            drivers[param_3].field_6b = 2;
+        if ((char)drivers[param_3].absence_races <= 1 || (char)drivers[param_3].absence_races > 0xc8) {
+            drivers[param_3].absence_races = 2;
         }
         if (_f.local_8 == 0) {
             LoadStringA(app_instance, 0x23b4, (int)text_buffer, 0xff);
             _f.local_388 = (int)text_buffer;
-            sprintf((int)_f.local_b0, _f.local_388, _f.local_300, (char)drivers[param_3].field_6b);
+            sprintf((int)_f.local_b0, _f.local_388, _f.local_300, (char)drivers[param_3].absence_races);
         }
         else {
             if (_f.local_8 == 0x64) {
@@ -401,7 +401,7 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
             else {
                 LoadStringA(app_instance, 0x10e3, (int)text_buffer, 0xff);
                 _f.local_390 = (int)text_buffer;
-                sprintf((int)_f.local_b0, _f.local_390, _f.local_300, (char)drivers[param_3].field_6b - 1);
+                sprintf((int)_f.local_b0, _f.local_390, _f.local_300, (char)drivers[param_3].absence_races - 1);
             }
         }
         strcpy((int)_f.local_d4, (int)DAT_0071adec);
@@ -559,7 +559,7 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
         _f.local_4 = param_4 * 0x3e8;
         LoadStringA(app_instance, 0x25f6, (int)text_buffer, 0xff);
         _f.local_3f0 = (int)text_buffer;
-        sprintf((int)_f.local_b0, _f.local_3f0, _f.local_304, FUN_004a6370(_f.local_4));
+        sprintf((int)_f.local_b0, _f.local_3f0, _f.local_304, money_text(_f.local_4));
         strcpy((int)_f.local_d4, (int)DAT_0071af30);
         break;
     case 0x2d:
@@ -582,7 +582,7 @@ void FUN_004e5b00(int param_1, int param_2, int param_3, int param_4)
         strcpy((int)_f.local_d4, "imgd316.pcx");
         break;
     default:
-        sprintf((int)_f.local_b0, "Story %d not implemented!", *(unsigned char *)(DAT_005b7980 + DAT_0069c994 * 3));
+        sprintf((int)_f.local_b0, "Story %d not implemented!", *(unsigned char *)(DAT_005b7980 + page_choice_1 * 3));
     }
     _f.local_b4 = (int)_f.local_248;
     strcpy(_f.local_b4, (int)_f.local_b0);

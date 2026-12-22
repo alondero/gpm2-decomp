@@ -4,14 +4,14 @@
 #include "team.h"
 
 extern unsigned char session_type;
-extern int DAT_0069c998;
+extern int page_choice_2;
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
 extern char DAT_00719118[];
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_004adb60();
 extern int FUN_004af1d0();
 extern int FUN_004af9c0();
@@ -80,7 +80,7 @@ int FUN_004ad4e0(int param_1, int param_2, int param_3)
                 if (param_2 == 0x200) {
                     _f.local_68 = FUN_004b20e0(_f.local_ac);
                     if (_f.local_68 != 0) {
-                        strcpy((int)(teams[player_team].setup_name[DAT_0069c998]), param_1);
+                        strcpy((int)(teams[player_team].setup_name[page_choice_2]), param_1);
                     }
                 }
             }
@@ -97,7 +97,7 @@ int FUN_004ad4e0(int param_1, int param_2, int param_3)
             _f.local_b0 = (int)title_buffer;
             LoadStringA(app_instance, 0x17b1, (int)text_buffer, 0xff);
             _f.local_b4 = (int)text_buffer;
-            FUN_0044d760(main_window, _f.local_b4, _f.local_b0, 0);
+            show_message(main_window, _f.local_b4, _f.local_b0, 0);
             _lclose(_f.local_ac);
             return 2;
         }

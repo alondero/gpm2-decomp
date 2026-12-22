@@ -5,6 +5,7 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "track.h"
 #include "team.h"
 
 extern int unused_0;
@@ -53,12 +54,12 @@ void FUN_0047aad0(void)
     LoadStringA(app_instance, 0x1894, &text_buffer, 0xff);
     f.cache1894 = (int)&text_buffer;
     draw_panel_text(f.cache1894, 0x14, 0x20, 0, 0xdc);
-    draw_panel_text((&country_names)[DAT_006ac454], 0x14, 0x2e, 0, 100);
+    draw_panel_text((&country_names)[current_track.country], 0x14, 0x2e, 0, 100);
     LoadStringA(app_instance, 0x1895, &text_buffer, 0xff);
     f.cache1895 = (int)&text_buffer;
     draw_panel_text(f.cache1895, 0x14, 0x3c, 0, 0xdc);
     for (f.scan = 0; f.scan < 0x1a; f.scan = f.scan + 1) {
-        if (*(short *)(&DAT_006b2e32 + f.scan * 0x1a) == DAT_006ac454) {
+        if (*(short *)(&DAT_006b2e32 + f.scan * 0x1a) == current_track.country) {
             f.y = f.y + 0xe;
             draw_panel_text((&PTR_s_Alonso_Oil_0071e380)[*(short *)(&DAT_006b2e30 + f.scan * 0x1a)], 0x14,
                 f.y, 0, 0xb);

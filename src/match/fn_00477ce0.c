@@ -7,16 +7,16 @@
 #undef sprintf
 #include "team.h"
 
-extern int DAT_0069c994;
+extern int page_choice_1;
 extern unsigned char team_names;
 extern unsigned char text_buffer;
 extern unsigned char text_colour;
 extern unsigned int app_instance;
 extern unsigned char DAT_00715080;
-extern unsigned char DAT_007153fc;
+extern unsigned char team_bar_shown;
 extern char s_td_rad_pcx_00717e70[];
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
-int FUN_00411d80(char *param_1, unsigned int param_2);
+int load_backdrop(char *param_1, unsigned int param_2);
 int save_screen(void);
 int sprintf();
 
@@ -27,7 +27,7 @@ void FUN_00477ce0(void)
 
     char local_68 [100];
 
-    FUN_00411d80(s_td_rad_pcx_00717e70, 0x14);
+    load_backdrop(s_td_rad_pcx_00717e70, 0x14);
     save_screen();
     DAT_00715080 = 0xff;
     text_colour = 0xb;
@@ -37,7 +37,7 @@ void FUN_00477ce0(void)
     LoadStringA(app_instance, 0x1edc, &text_buffer, 0xff);
     iVar2 = (int)&text_buffer;
     sprintf(local_68, iVar2,
-        &team_names + (unsigned int)teams[DAT_0069c994].name * 0x14);
+        &team_names + (unsigned int)teams[page_choice_1].name * 0x14);
     draw_text(local_68, 0x1e, 0x118, 0);
-    (*(unsigned char *)((char *)&DAT_007153fc + 0)) = 0;
+    (*(unsigned char *)((char *)&team_bar_shown + 0)) = 0;
 }

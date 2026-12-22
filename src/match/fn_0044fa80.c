@@ -35,15 +35,15 @@ extern char DAT_00692f74;
 extern char DAT_00692f7c;
 extern char DAT_00692f88;
 extern unsigned char DAT_00692fac;
-extern int (*DAT_00695f04)();
-extern int (*DAT_00695f08)();
-extern int DAT_00695f14;
+extern int (*page_handler)();
+extern int (*page_key_handler)();
+extern int focused_control;
 extern int pressed_key;
 extern int control_count;
 extern int active_control;
 unsigned int FUN_00407560(unsigned int param_1, unsigned int param_2);
 int FUN_0040a750(void);
-int FUN_0044eb90(int param_1, unsigned int param_2);
+int draw_control(int param_1, unsigned int param_2);
 int FUN_0044f460(int param_1, int param_2);
 int FUN_00451550(void);
 int tolower();
@@ -54,10 +54,10 @@ void FUN_0044fa80(void)
     int index;
 
     index = 0;
-    if (((pressed_key == 0x20) || (pressed_key == 0xd)) && (DAT_00695f14 != 0)) {
+    if (((pressed_key == 0x20) || (pressed_key == 0xd)) && (focused_control != 0)) {
         FUN_00451550();
-        active_control = DAT_00695f14;
-        FUN_0044eb90(active_control, 0x40);
+        active_control = focused_control;
+        draw_control(active_control, 0x40);
         goto function_done;
     dead_enter_scan:
         goto bottom_scan;
@@ -67,7 +67,7 @@ void FUN_0044fa80(void)
             FUN_0040a750();
         }
         else if (pressed_key == 9) {
-            candidate = DAT_00695f14 + 1;
+            candidate = focused_control + 1;
             for (index = 0; index < control_count; index = index + 1) {
                 if (candidate >= control_count) {
                     candidate = 1;
@@ -75,16 +75,16 @@ void FUN_0044fa80(void)
                 if (page_controls[candidate].right - page_controls[candidate].left ==
                     0x3c) {
                     if (((struct record_flag_bit *)(&page_controls[candidate].flags))->enabled == 0) {
-                        if (DAT_00695f14 == candidate) {
-                            DAT_00695f14 = 0;
+                        if (focused_control == candidate) {
+                            focused_control = 0;
                             FUN_0044f460(candidate, 1);
                         }
                         else {
                             FUN_00451550();
-                            index = DAT_00695f14;
-                            DAT_00695f14 = candidate;
+                            index = focused_control;
+                            focused_control = candidate;
                             FUN_0044f460(index, 1);
-                            FUN_0044f460(DAT_00695f14, 1);
+                            FUN_0044f460(focused_control, 1);
                             break;
                         }
                     }
@@ -102,12 +102,12 @@ void FUN_0044fa80(void)
                     if (((struct record_flag_bit *)(&page_controls[index].flags))->enabled == 0) {
                         if (page_controls[index].type == 4) {
                             active_control = index;
-                            (*DAT_00695f04)();
+                            (*page_handler)();
                             active_control = 9999;
                             return;
                         }
                         active_control = index;
-                        FUN_0044eb90(active_control, 0x40);
+                        draw_control(active_control, 0x40);
                         return;
                     }
                 }
@@ -115,8 +115,8 @@ void FUN_0044fa80(void)
                 ;
             }
             pressed_key = tolower(pressed_key);
-            if (DAT_00695f08 != (code *)0x0) {
-                (*DAT_00695f08)();
+            if (page_key_handler != (code *)0x0) {
+                (*page_key_handler)();
             }
         }
     }

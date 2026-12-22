@@ -21,7 +21,7 @@ extern char DAT_0071c810[];
 extern int DAT_0071c8cc;
 extern int DAT_0071c8dc;
 extern char DAT_0071cb98[];
-extern int FUN_00503930();
+extern int centre_window();
 extern int FUN_005352d0();
 extern int FUN_00536700();
 extern int FUN_00536b90();
@@ -49,7 +49,7 @@ int __stdcall FUN_00536840(int param_1, int param_2, int param_3, int param_4)
 
     switch (param_2) {
     case 0x110:
-        FUN_00503930(param_1, DAT_005424ec);
+        centre_window(param_1, DAT_005424ec);
         DAT_005498c4 = 3;
         DAT_005498a0 = 1;
         DAT_0054ce74 = param_1;

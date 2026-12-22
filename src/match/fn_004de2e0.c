@@ -5,16 +5,16 @@
 
 extern char DAT_005beb90[];
 extern char DAT_005beb92[];
-extern char DAT_005c80e0[];
+extern char mail_count[];
 extern char text_buffer[];
 extern char title_buffer[];
 extern int main_window;
 extern int app_instance;
-extern int FUN_0044d760();
+extern int show_message();
 extern int FUN_004de6b0();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-int FUN_004de2e0(int param_1, int param_2, int param_3, int param_4)
+int send_mail(int param_1, int param_2, int param_3, int param_4)
 {
 #pragma pack(push, 1)
     struct {
@@ -28,7 +28,7 @@ int FUN_004de2e0(int param_1, int param_2, int param_3, int param_4)
 #pragma pack(pop)
 
     _f.local_c = 0;
-    if (*(short *)(DAT_005c80e0 + param_1 * 2) == 0x46) {
+    if (*(short *)(mail_count + param_1 * 2) == 0x46) {
         return 1;
     }
     if (teams[param_1].control != 1 && teams[param_1].control != 5) {
@@ -38,20 +38,20 @@ int FUN_004de2e0(int param_1, int param_2, int param_3, int param_4)
     do {
         _f.local_8 += 4;
         _f.local_4 = *(int *)(_f.local_8 - 4);
-        ((int *)(DAT_005beb92 + param_1 * 0xb7c + *(short *)(DAT_005c80e0 + param_1 * 2) * 0x2a))[_f.local_c] = _f.local_4;
+        ((int *)(DAT_005beb92 + param_1 * 0xb7c + *(short *)(mail_count + param_1 * 2) * 0x2a))[_f.local_c] = _f.local_4;
         _f.local_c++;
     } while (_f.local_4 != -1 && (unsigned int)_f.local_c < 0xa);
 LAB_004de3c6:
     ;
     _f.local_8 = 0;
-    *(short *)(DAT_005beb90 + param_1 * 0xb7c + *(short *)(DAT_005c80e0 + param_1 * 2) * 0x2a) = param_3;
-    (*(short *)(DAT_005c80e0 + param_1 * 2))++;
-    if (*(short *)(DAT_005c80e0 + param_1 * 2) == 0x46) {
+    *(short *)(DAT_005beb90 + param_1 * 0xb7c + *(short *)(mail_count + param_1 * 2) * 0x2a) = param_3;
+    (*(short *)(mail_count + param_1 * 2))++;
+    if (*(short *)(mail_count + param_1 * 2) == 0x46) {
         LoadStringA(app_instance, 0x101e, (int)title_buffer, 0xff);
         _f.local_14 = (int)title_buffer;
         LoadStringA(app_instance, 0x101d, (int)text_buffer, 0xff);
         _f.local_18 = (int)text_buffer;
-        if (FUN_0044d760(main_window, _f.local_18, _f.local_14, 0x34) == 6) {
+        if (show_message(main_window, _f.local_18, _f.local_14, 0x34) == 6) {
             _f.local_10 = 0;
             goto LAB_004de4bb;
         LAB_004de48f:

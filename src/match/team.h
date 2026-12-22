@@ -75,7 +75,7 @@ struct team {
     unsigned char field_004;            /* +0x004 */
     unsigned char engine;               /* +0x005 index in the engine table 0x0069def0 */
     unsigned char field_006;            /* +0x006 */
-    unsigned char field_007;            /* +0x007 */
+    unsigned char engine_seasons;       /* +0x007 seasons the engine contract runs, counting this one (FUN_00451a80) */
     unsigned char engine_races_left;    /* +0x008 */
     unsigned char previous_engine;      /* +0x009 "Engine: -1" */
     unsigned char older_engine;         /* +0x00a "Engine: -2" */

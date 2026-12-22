@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00405f00.
 
 extern int panel_y;
-extern char DAT_006dd500[];
+extern char panel_text[];
 extern char DAT_006e5720[];
 extern char DAT_006e5724[];
 extern char DAT_006e5728[];
@@ -27,7 +27,7 @@ extern int FUN_00404210(char);
 extern int strcpy();
 extern int tolower();
 
-void FUN_00405f00(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9)
+void add_panel_control(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9)
 {
 #pragma pack(push, 1)
     struct {
@@ -193,6 +193,6 @@ void FUN_00405f00(int param_1, int param_2, int param_3, int param_4, int param_
         *(int *)(DAT_006e5744 + (panel_control_count << 6)) = param_8;
         *(int *)(DAT_006e5734 + (panel_control_count << 6)) = 1;
     }
-    strcpy((int)(DAT_006dd500 + panel_control_count * 0x32), param_2);
+    strcpy((int)(panel_text + panel_control_count * 0x32), param_2);
     panel_control_count++;
 }

@@ -1,19 +1,19 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0043dcb0.
 
+#include "control.h"
 #include "team.h"
 
 extern char DAT_00697430[];
-extern int DAT_0069c994;
-extern int DAT_0069c998;
+extern int page_choice_1;
+extern int page_choice_2;
 extern int mouse_x;
 extern int panel_y;
-extern int DAT_006e57a4;
 extern int panel_x;
 extern int graphics_buffer;
 extern int panel_control;
-extern int FUN_00406e20();
-extern int FUN_00407470();
+extern int close_panel();
+extern int refresh_panel();
 extern int draw_picture();
 extern int FUN_0043cc80();
 extern int FUN_0043dc10();
@@ -34,22 +34,22 @@ void FUN_0043dcb0(void)
     } _f;
 #pragma pack(pop)
 
-    _f.local_8 = (mouse_x - DAT_006e57a4) / 0x26;
+    _f.local_8 = (mouse_x - panel_controls[2].left) / 0x26;
     _f.local_4 = *(int *)DAT_00697430;
     switch (panel_control) {
     case 0:
-        teams[DAT_0069c994].logo = *(char *)DAT_00697430;
+        teams[page_choice_1].logo = *(char *)DAT_00697430;
     case 1:
-        FUN_00406e20(4);
-        if (DAT_0069c998 == 0) {
+        close_panel(4);
+        if (page_choice_2 == 0) {
             FUN_0043cc80();
         }
         else {
-            if (DAT_0069c998 == 1) {
+            if (page_choice_2 == 1) {
                 FUN_00443f30();
             }
             else {
-                if (DAT_0069c998 == 2) {
+                if (page_choice_2 == 2) {
                     FUN_00446130();
                 }
             }
@@ -113,6 +113,6 @@ void FUN_0043dcb0(void)
         _f.local_14 = *(int *)DAT_00697430 % 8 * 0x26 + _f.local_10;
         _f.local_18 = *(int *)DAT_00697430 / 8 * 0x26 + _f.local_c;
         FUN_0043dc10(_f.local_14 - 2, _f.local_18 - 2, 0x24, 0x24, 0xb);
-        FUN_00407470();
+        refresh_panel();
     }
 }

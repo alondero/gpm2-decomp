@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0044a6e0.
 
-extern int DAT_00690a00;
+extern int page_flags;
 extern char DAT_00692f9c[];
-extern int DAT_006973c0;
+extern int page_event;
 extern int DAT_00697444;
 extern int DAT_0069c8bc;
 extern int DAT_0069c8f8;
@@ -14,10 +14,10 @@ extern char DAT_006e574c[];
 extern char ui_mode;
 extern int panel_flags;
 extern int panel_control;
-extern int DAT_00715094;
+extern int panel_event;
 extern char DAT_00716fc0[];
 extern int active_control;
-extern int FUN_00406e20();
+extern int close_panel();
 extern int FUN_004074b0();
 extern int FUN_0044a590();
 extern int FUN_0044ac00();
@@ -71,7 +71,7 @@ void FUN_0044a6e0(void)
         case 0x18:
             DAT_0069c93e = 0xff;
         case 0x17:
-            FUN_00406e20(0);
+            close_panel(0);
             FUN_0044ac50(DAT_00697444, 2);
             (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
             return;
@@ -88,7 +88,7 @@ void FUN_0044a6e0(void)
         }
     }
     else {
-        if (ui_mode == 0xa ? DAT_00715094 == 1 : DAT_006973c0 == 1) {
+        if (ui_mode == 0xa ? panel_event == 1 : page_event == 1) {
             panel_control = FUN_004074b0();
             if (*(unsigned char *)(DAT_00716fc0 + DAT_0069c990) > panel_control) {
                 if (ui_mode == 0xa) {
@@ -103,16 +103,16 @@ void FUN_0044a6e0(void)
                 DAT_0069c93e = 0xff;
                 DAT_0069c948 = 1;
             }
-            if (ui_mode == 0xa ? panel_flags & 4 : DAT_00690a00 & 4) {
+            if (ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) {
                 DAT_0069c8f8 = 1;
             }
         }
         else {
-            if (ui_mode == 0xa ? DAT_00715094 == 3 : DAT_006973c0 == 3) {
+            if (ui_mode == 0xa ? panel_event == 3 : page_event == 3) {
                 DAT_0069c93e = 0xff;
             }
         }
-        if (ui_mode == 0xa ? DAT_00715094 == 5 : DAT_006973c0 == 5) {
+        if (ui_mode == 0xa ? panel_event == 5 : page_event == 5) {
             DAT_0069c8f8 = 1;
             if (DAT_0069c93e == -1) {
                 FUN_0044ac00();
@@ -126,7 +126,7 @@ void FUN_0044a6e0(void)
         if (DAT_0069c93e != -1) {
             FUN_0044a590(DAT_0069c93e, 1);
         }
-        if ((ui_mode == 0xa ? DAT_00715094 == 4 : DAT_006973c0 == 4) && DAT_0069c948 == 1 && DAT_0069c8f8 != 0) {
+        if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && DAT_0069c948 == 1 && DAT_0069c8f8 != 0) {
             FUN_0044ac00();
             (*(int (*)(char, char))DAT_0069c8bc)(DAT_0069c93e, (char)DAT_0069c990);
         }

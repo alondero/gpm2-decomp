@@ -5,7 +5,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern short DAT_0066d26a;
+extern short car_count;
 extern unsigned char DAT_0069ced4;
 extern short DAT_0069cefa;
 extern unsigned short DAT_0069cefc;
@@ -13,9 +13,9 @@ extern short race_index;
 extern unsigned char DAT_006b4794;
 extern unsigned char DAT_006b47f4;
 extern unsigned char DAT_00715f80;
-unsigned char * FUN_0045b630(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
+unsigned char * part_name(int param_1, int param_2, unsigned int param_3, int param_4, unsigned int *param_5);
 void FUN_004c3c40(unsigned char param_1, unsigned char param_2, unsigned char param_3, ...);
-int FUN_004c9950(int param_1, int param_2);
+int newest_part(int param_1, int param_2);
 void FUN_004e59b0(unsigned int param_1, unsigned int param_2, unsigned int param_3);
 int rand();
 
@@ -35,7 +35,7 @@ void FUN_004c8680(int param_1)
         unsigned int value;
     } f;
 
-    for (f.row = 0; (DAT_0066d26a | 0) > f.row; f.row = f.row + 1) {
+    for (f.row = 0; (car_count | 0) > f.row; f.row = f.row + 1) {
         if (cars[f.row].status < 8) {
             f.flagged = 0;
             f.driver = (int)cars[f.row].team;
@@ -50,9 +50,9 @@ void FUN_004c8680(int param_1)
                 else {
                     f.candidate = f.inner;
                 }
-                FUN_0045b630(f.driver, f.session, f.candidate, 0, &f.value);
+                part_name(f.driver, f.session, f.candidate, 0, &f.value);
                 if ((unsigned char)(&DAT_00715f80)[f.candidate] - 1 == f.value) {
-                    f.value = FUN_004c9950(f.driver, f.candidate);
+                    f.value = newest_part(f.driver, f.candidate);
                 }
                 if ((int)*(char *)((int)&DAT_0069ced4 + f.candidate) < (int)f.value) {
                     f.flagged = 1;

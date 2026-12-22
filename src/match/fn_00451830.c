@@ -9,7 +9,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *param_1, int param_2, int param_3, int param_4);
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, unsigned char param_5);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00429f90(void);
 int FUN_00451a80(int param_1);
 
@@ -33,7 +33,7 @@ void FUN_00451830(void)
     } frame;
 
     frame.resource = 0x2213;
-    FUN_0040bd30(0x2b);
+    draw_page_background(0x2b);
     FUN_00429f90();
     text_colour = 0xb;
     LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);

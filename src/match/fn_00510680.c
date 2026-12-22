@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00510680.
 
+#include "result.h"
 #include "car.h"
 
 extern int unused_0;
@@ -126,13 +127,13 @@ void FUN_00510680(void)
                 (*(short *)(DAT_00651256 + local_b8_h * 0xe))++;
             }
             cars[local_b8_h].race_hours = *(short *)(DAT_00651256 + local_b8_h * 0xe);
-            *(short *)(DAT_0066dc46 + local_204_l * 0xe) = cars[local_b8_h].race_hours;
+            race_results[local_204_l].hours = cars[local_b8_h].race_hours;
             cars[local_b8_h].race_minutes = *(short *)(DAT_00651258 + local_b8_h * 0xe);
-            *(short *)(DAT_0066dc48 + local_204_l * 0xe) = cars[local_b8_h].race_minutes;
+            race_results[local_204_l].minutes = cars[local_b8_h].race_minutes;
             cars[local_b8_h].race_seconds = *(short *)(DAT_0065125a + local_b8_h * 0xe);
-            *(short *)(DAT_0066dc4a + local_204_l * 0xe) = cars[local_b8_h].race_seconds;
+            race_results[local_204_l].seconds = cars[local_b8_h].race_seconds;
             cars[local_b8_h].race_fraction = *(short *)(DAT_0065125c + local_b8_h * 0xe);
-            *(short *)(DAT_0066dc4c + local_204_l * 0xe) = cars[local_b8_h].race_fraction;
+            race_results[local_204_l].fraction = cars[local_b8_h].race_fraction;
         }
         FUN_00522da0((int)DAT_0069cbb0, local_b8_h, cars[local_b8_h].race_hours, cars[local_b8_h].race_minutes, cars[local_b8_h].race_seconds, cars[local_b8_h].race_fraction, cars[local_b8_h].lap);
     }

@@ -4,7 +4,7 @@
 extern int network_player;
 extern int network_players[];
 extern int network_mode;
-extern short DAT_00638cf0;
+extern short race_team;
 extern unsigned char focus_car;
 extern unsigned char DAT_00646057[];
 extern short player_team;
@@ -19,10 +19,10 @@ void FUN_0050bd90()
             FUN_0050be40(pp);
             DAT_00646057[pp] = focus_car;
         }
-        DAT_00638cf0 = network_player;
-        FUN_0050be40(DAT_00638cf0);
+        race_team = network_player;
+        FUN_0050be40(race_team);
     } else {
-        DAT_00638cf0 = player_team;
+        race_team = player_team;
         FUN_0050be40(player_team);
     }
 }

@@ -1,13 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a9420.
 
+#include "control.h"
 #include "car.h"
 #include "team.h"
 
 extern char weather_now;
 extern unsigned char session_type;
 extern char DAT_0067db30[];
-extern int DAT_00692fdc;
 extern char team_names[];
 extern char DAT_006b1ca8[];
 extern char DAT_006b1caa[];
@@ -30,7 +30,7 @@ extern int FUN_004a9060();
 extern int FUN_004a9d50();
 extern int FUN_004aad90();
 extern int FUN_004c32f0();
-extern int FUN_0051ef20();
+extern int car_is_running();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 extern int sprintf();
@@ -72,7 +72,7 @@ void FUN_004a9420(void)
     if (DAT_006b1fac != 0) {
         *(struct block_26 *)_f.local_200 = *(struct block_26 *)(FUN_004aad90((int)_f.local_228));
     }
-    DAT_00692fdc = 0;
+    page_controls[1].value = 0;
     FUN_004a9d50();
     for (_f.local_20c = 0; _f.local_20c < 0x1a; _f.local_20c++) {
         for (_f.local_c = 0; _f.local_c < 0x27; _f.local_c++) {
@@ -110,7 +110,7 @@ void FUN_004a9420(void)
         }
         if (_f.local_c >= 0x27) {
             for (_f.local_c = 0; _f.local_c < 0x27; _f.local_c++) {
-                if (*(int *)(DAT_0067db30 + _f.local_c * 4) == 0 && FUN_0051ef20(_f.local_c) != 0 && cars[_f.local_c].status < 8) {
+                if (*(int *)(DAT_0067db30 + _f.local_c * 4) == 0 && car_is_running(_f.local_c) != 0 && cars[_f.local_c].status < 8) {
                     *(int *)(DAT_0067db30 + _f.local_c * 4) = 1;
                     break;
                 }
@@ -170,7 +170,7 @@ void FUN_004a9420(void)
             else {
                 sprintf((int)_f.local_108, (int)DAT_00718c60, *(short *)(DAT_006b1ca8 + _f.local_20c * 0x1a), *(short *)(DAT_006b1caa + _f.local_20c * 0x1a), *(short *)(DAT_006b1cac + _f.local_20c * 0x1a));
                 if (text_colour == 0x64) {
-                    DAT_00692fdc = 1;
+                    page_controls[1].value = 1;
                 }
             }
             draw_text((int)_f.local_108, _f.local_204 + 0xe0, _f.local_208, 0);

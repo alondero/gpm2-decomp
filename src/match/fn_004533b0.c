@@ -5,9 +5,9 @@
 #define sprintf sprintf_hidden
 #include <windows.h>
 #undef sprintf
+#include "engine.h"
 
-extern int DAT_0069c99c;
-extern unsigned char DAT_0069defe;
+extern int page_choice_3;
 extern unsigned char text_buffer;
 extern int DAT_006e8b04;
 extern int app_instance;
@@ -23,11 +23,11 @@ void FUN_004533b0(void)
     UINT local_d0;
     char local_cc [200];
 
-    for (local_d4 = 0, local_d0 = DAT_0069c99c * 3 + 0x8c6; local_d4 < 3; local_d4 = local_d4 + 1) {
+    for (local_d4 = 0, local_d0 = page_choice_3 * 3 + 0x8c6; local_d4 < 3; local_d4 = local_d4 + 1) {
         LoadStringA(app_instance, local_d0, &text_buffer, 0xff);
         cc = (int)&text_buffer;
         sprintf(local_cc, cc,
-            (&PTR_s_Brazilian_0071e958)[*(short *)(&DAT_0069defe + DAT_006e8b04 * 0x20)]);
+            (&PTR_s_Brazilian_0071e958)[engines[DAT_006e8b04].country]);
         draw_panel_text(local_cc, 0x12, local_d4 * 0x10 + 0x20, 0, 0xdc);
         local_d0 = local_d0 + 1;
     }

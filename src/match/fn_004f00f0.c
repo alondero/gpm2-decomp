@@ -8,7 +8,7 @@
 #include "control.h"
 #include "team.h"
 
-extern char DAT_0069c874;
+extern char currency_glyph;
 extern char DAT_006bec10;
 extern char DAT_006bec2e;
 extern char DAT_006bec30;
@@ -21,7 +21,7 @@ extern char DAT_0071b2ac;
 extern char DAT_0071b2b0;
 extern unsigned char *PTR_DAT_0071ce00;
 int draw_panel_text(unsigned int param_1, int param_2, int param_3, unsigned int param_4, int param_5);
-int FUN_0040bd30(char param_1);
+int draw_page_background(char param_1);
 int FUN_00429f90(void);
 int FUN_004f05b0(int param_1, unsigned int param_2, unsigned int param_3);
 int sprintf();
@@ -48,7 +48,7 @@ void FUN_004f00f0(void)
     } frame;
 
     frame.team = 0;
-    FUN_0040bd30(0x1b);
+    draw_page_background(0x1b);
     FUN_00429f90();
     LoadStringA(app_instance, 0x3af6, &text_buffer, 0xff);
     frame.format1 = &text_buffer;
@@ -62,7 +62,7 @@ void FUN_004f00f0(void)
     draw_panel_text(frame.format3, 0xe4, frame.y, 0, 0xdc);
     LoadStringA(app_instance, 0x1a2e, &text_buffer, 0xff);
     frame.format4 = &text_buffer;
-    sprintf(frame.text, frame.format4, (unsigned int)(unsigned char)DAT_0069c874);
+    sprintf(frame.text, frame.format4, (unsigned int)(unsigned char)currency_glyph);
     draw_panel_text(frame.text, 0x140, frame.y, 0, 0xdc);
     LoadStringA(app_instance, 0x22e5, &text_buffer, 0xff);
     frame.format5 = &text_buffer;

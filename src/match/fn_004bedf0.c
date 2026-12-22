@@ -14,7 +14,7 @@ unsigned int FUN_00464a80(int param_1, int param_2, int param_3);
 int FUN_004c3bb0(unsigned int param_1);
 int FUN_004c9230(int param_1, int param_2);
 int FUN_004c95b0(void);
-unsigned char * FUN_004c9950(int param_1, int param_2);
+unsigned char * newest_part(int param_1, int param_2);
 int FUN_004c99d0(void);
 int FUN_004c9d00(unsigned char *param_1);
 int memset();
@@ -63,7 +63,7 @@ void FUN_004bedf0(void)
         for (f.selector = 0; f.selector < (int)(9 - (unsigned int)teams[(unsigned int)f.car].quality);
             f.selector = f.selector + 1) {
             f.random_row = rand() * 0x13 / 0x7fff;
-            f.position = (int)FUN_004c9950(f.car, f.random_row);
+            f.position = (int)newest_part(f.car, f.random_row);
             if (f.position < (int)((unsigned char)(&DAT_00715f80)[f.random_row] - 1)) {
                 f.position = f.position + 1;
                 *(&DAT_0069f16c + (unsigned int)f.car * 0xe78 + f.random_row * 0x10 + f.position) = (unsigned char)f.position;

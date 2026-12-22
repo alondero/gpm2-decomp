@@ -5,7 +5,7 @@ extern short DAT_00645fe4;
 extern short DAT_0066d3c0[];
 extern unsigned char DAT_0066e4e0[];
 extern int DAT_0069eb3b[];
-void FUN_0044e800();
+void add_hotspot();
 
 void FUN_0051deb0(void)
 {
@@ -16,7 +16,7 @@ void FUN_0051deb0(void)
     jj = 0;
     for (; jj < 3; jj++) {
         mm = 0;
-        FUN_0044e800(0, 0x52, jj * 21 + 0x78, 0x258, 0x14);
+        add_hotspot(0, 0x52, jj * 21 + 0x78, 0x258, 0x14);
         pp = 0;
         for (; pp < 0xd; pp++) {
             if (*(unsigned char *)&DAT_0069eb3b[pp * 926] == 1) {

@@ -12,8 +12,8 @@ extern short player_team;
 extern char ui_mode;
 extern unsigned int panel_control;
 extern int active_control;
-int FUN_00409dc0(char param_1);
-int FUN_00450ad0(void);
+int advance_game(char param_1);
+int icon_bar_action(void);
 int FUN_00453950(void);
 int FUN_00462c10(int param_1);
 
@@ -26,7 +26,7 @@ void FUN_00462cf0(void)
     mm = (short *)(teams[player_team].line_share);
     switch(active_control) {
     case 0:
-        FUN_00409dc0(0);
+        advance_game(0);
         break;
     case 1:
         FUN_00453950();
@@ -59,7 +59,7 @@ void FUN_00462cf0(void)
             jj = page_controls[active_control].value;
         }
         if (jj >= 100) {
-            FUN_00450ad0();
+            icon_bar_action();
         }
         break;
     }
