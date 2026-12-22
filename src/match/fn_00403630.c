@@ -12,10 +12,10 @@ char mouse_is_inside(int left, int top, int right, int bottom)
     if (right < (mouse_x + 0)) {
         return 0;
     }
-    if (mouse_y < (top + 0)) {
+    if (mouse_y < top) {
         return 0;
     }
-    if (mouse_y > (bottom + 0)) {
+    if (mouse_y > bottom) {
         return 0;
     }
     return 1;

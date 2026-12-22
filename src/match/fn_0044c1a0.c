@@ -15,7 +15,7 @@
 extern int network_players;
 extern unsigned char text_buffer;
 extern int app_instance;
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int log_link_text(LPARAM text);
 int memset();
 int strchr();

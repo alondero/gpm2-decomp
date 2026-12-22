@@ -19,7 +19,7 @@ unsigned char * driver_name();
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
 
-void draw_injured_driver_rows(int param_1, int redraw)
+void draw_injured_driver_rows(int clear_first, int redraw)
 {
     int this_end;
     int this_row;
@@ -33,7 +33,7 @@ void draw_injured_driver_rows(int param_1, int redraw)
     g = 0x55;
     this_end = page_choice_2;
     f = 0x154;
-    if (param_1 != 0) {
+    if (clear_first != 0) {
         restore_area(0x1e, 100, 0x176, 0xcd);
     }
     if (this_row + 10 < this_end) {

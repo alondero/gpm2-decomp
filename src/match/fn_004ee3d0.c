@@ -12,12 +12,12 @@
 
 extern int unused_0;
 extern int movie_script;
-extern unsigned char DAT_005b0490;
-extern int DAT_005b04a4;
+extern unsigned char movie_caption_starts;
+extern int movie_caption_lines;
 extern int movie_script_frame;
-extern unsigned char DAT_005b08e0;
-extern unsigned char DAT_005b0a70;
-extern unsigned char DAT_005b0a90;
+extern unsigned char movie_caption_text;
+extern unsigned char movie_caption_ends;
+extern unsigned char movie_caption_colours;
 int atoi();
 int fgets();
 int strlen();
@@ -38,17 +38,17 @@ void read_movie_script_line(void)
 parse_header:
     movie_script_frame = atoi(f.text);
     fgets(f.text, 0x62, movie_script);
-    DAT_005b04a4 = atoi(f.text);
-    for (; f.i < (DAT_005b04a4 + 0); f.i = f.i + 1) {
-        fgets(&DAT_005b08e0 + f.i * 0x50, 0x62, movie_script);
-        f.length = strlen(&DAT_005b08e0 + f.i * 0x50);
-        *(unsigned char *)(f.length + (int)&DAT_005b08e0 - 1 + f.i * 0x50) = 0;
+    movie_caption_lines = atoi(f.text);
+    for (; f.i < (movie_caption_lines + 0); f.i = f.i + 1) {
+        fgets(&movie_caption_text + f.i * 0x50, 0x62, movie_script);
+        f.length = strlen(&movie_caption_text + f.i * 0x50);
+        *(unsigned char *)(f.length + (int)&movie_caption_text - 1 + f.i * 0x50) = 0;
         fgets(f.text, 0x62, movie_script);
-        *(int *)(&DAT_005b0490 + f.i * 4) = atoi(f.text);
+        *(int *)(&movie_caption_starts + f.i * 4) = atoi(f.text);
         fgets(f.text, 0x62, movie_script);
-        *(int *)(&DAT_005b0a70 + f.i * 4) = atoi(f.text);
+        *(int *)(&movie_caption_ends + f.i * 4) = atoi(f.text);
         fgets(f.text, 0x62, movie_script);
-        *(int *)(&DAT_005b0a90 + f.i * 4) = atoi(f.text);
+        *(int *)(&movie_caption_colours + f.i * 4) = atoi(f.text);
     }
 function_end:
     ;

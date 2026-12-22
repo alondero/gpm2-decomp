@@ -54,7 +54,7 @@ void driver_history_panel_action(void)
                 break;
             }
         }
-        if (((int)(unsigned int)drivers[page_choice_2].races + 0) <
+        if (((int)(unsigned int)drivers[page_choice_2].races) <
             (int)(unsigned int)drivers[page_choice_2].wins) {
             drivers[page_choice_2].wins =
                 drivers[page_choice_2].races;

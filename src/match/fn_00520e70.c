@@ -18,7 +18,7 @@ void send_tv_events(void)
     if (network_mode != 0 && network_player == 0) {
         *out_2 = coverage_queue_length[0];
         out_2 += 1;
-        for (the_counter = 0; the_counter < coverage_queue_length[0] + 0; the_counter++) {
+        for (the_counter = 0; the_counter < coverage_queue_length[0]; the_counter++) {
             *out_2 = tv_events[the_counter].kind;
             out_2 += 1;
             *out_2 = tv_events[the_counter].car;

@@ -10,7 +10,7 @@ extern int active_control;
 int advance_game(char key);
 int show_main_page(void);
 int icon_bar_action(void);
-int show_staff_time_panel(int param_1);
+int show_staff_time_panel(int line);
 int show_research_project_page(void);
 
 void research_projects_page_action(void)

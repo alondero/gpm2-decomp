@@ -14,7 +14,7 @@ int show_area(int x, int y, int width, int height);
 int show_page(int flags);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_004faa90(void)
+void weather_picture_step_down(void)
 {
     int j;
     int i;

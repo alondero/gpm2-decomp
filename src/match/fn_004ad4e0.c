@@ -15,7 +15,7 @@ extern int app_instance;
 extern int show_message();
 extern int read_game();
 extern int read_link_game();
-extern int FUN_004af9c0();
+extern int read_game_data();
 extern int read_best_lap();
 extern int read_race_state();
 extern int read_car_setup();
@@ -30,7 +30,7 @@ extern int strlen();
 extern int strncmp();
 struct block_63 { char bytes[63]; };
 
-int read_save_file(int name, int mode, int param_3)
+int read_save_file(int name, int mode, int show_errors)
 {
     int local_9;
     char the_buffer[100];
@@ -48,7 +48,7 @@ int read_save_file(int name, int mode, int param_3)
     if (mode == 8) {
         local_9 = read_link_game(the_file);
         if (local_9 == 1) {
-            FUN_004af9c0(the_file);
+            read_game_data(the_file);
             _lread(the_file, (int)the_buffer, 3);
             if (strncmp((int)the_buffer, (int)text, 3) == 0) {
                 session_type = 0;
@@ -57,7 +57,7 @@ int read_save_file(int name, int mode, int param_3)
             if (session_type != 0) {
                 read_race_state(the_file);
             }
-            if (param_3 != 0) {
+            if (show_errors != 0) {
                 strcpy(last_file_name, name);
             }
         }
@@ -65,7 +65,7 @@ int read_save_file(int name, int mode, int param_3)
     else {
         if (mode == 0x10) {
             local_9 = read_game(the_file);
-            if (local_9 != 0 && param_3 != 0) {
+            if (local_9 != 0 && show_errors != 0) {
                 strcpy(last_custom_file_name, name);
             }
         }

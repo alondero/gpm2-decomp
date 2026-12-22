@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00402aa0.
 
-extern char DAT_00715084;
+extern char timer_call_is_running;
 
-void FUN_00402aa0()
+void allow_timer_calls()
 {
-    DAT_00715084 = 0;
+    timer_call_is_running = 0;
 }

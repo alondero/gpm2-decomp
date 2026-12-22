@@ -14,7 +14,7 @@ extern short qualifying_count;
 unsigned int * slowest_allowed_time(unsigned int *result);
 unsigned int time_is_longer(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 
-void FUN_004aae80(void)
+void remove_failed_qualifiers(void)
 {
     struct {
         unsigned char ec[28];

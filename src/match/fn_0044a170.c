@@ -11,12 +11,12 @@ extern unsigned int toolbar_menu_first_picture;
 extern int toolbar_menu_width;
 extern unsigned int toolbar_menu_control;
 extern unsigned int menu_chosen_call;
-extern unsigned char DAT_0069c8cd;
-extern unsigned int DAT_0069c8f8;
+extern unsigned char drop_down_is_from_icon;
+extern unsigned int toolbar_menu_was_pressed;
 extern unsigned char menu_row;
 extern unsigned short menu_left;
 extern unsigned short menu_top;
-extern unsigned char DAT_0069c948;
+extern unsigned char toolbar_menu_was_entered;
 extern unsigned char drop_down_menu;
 extern unsigned int panel_y;
 extern unsigned char text_buffer;
@@ -35,7 +35,7 @@ int draw_toolbar_menu_panel(void);
 int toolbar_menu_panel_action(void);
 int draw_toolbar_button(int control, unsigned char flags);
 
-void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int param_3)
+void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chosen_call)
 {
     char *the_text;
     int i;
@@ -59,7 +59,7 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int param
             0xff);
         the_text = &text_buffer;
         jj = text_width(the_text, 0) + 0x20;
-        if ((toolbar_menu_width + 0) < jj) {
+        if (toolbar_menu_width < jj) {
             toolbar_menu_width = jj;
         }
     }
@@ -84,13 +84,13 @@ void show_toolbar_menu_panel(int control, unsigned char menu, unsigned int param
         tt = 0x15;
     }
     mm = toolbar_menu_width;
-    DAT_0069c8cd = 0;
-    DAT_0069c8f8 = 0;
+    drop_down_is_from_icon = 0;
+    toolbar_menu_was_pressed = 0;
     drop_down_menu = menu;
     menu_row = 0xff;
     dd = *(int *)(&toolbar_menu_strings + (unsigned int)menu * 4);
-    DAT_0069c948 = 0;
-    menu_chosen_call = param_3;
+    toolbar_menu_was_entered = 0;
+    menu_chosen_call = chosen_call;
     open_panel("", 0, 0, 1, (void *)draw_toolbar_menu_panel, (void *)toolbar_menu_panel_action);
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 4;

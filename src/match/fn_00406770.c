@@ -1,6 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00406770.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int (*panel_draw)();
 extern unsigned int panel_y;
 extern unsigned int panel_x;
@@ -26,7 +31,7 @@ void show_panel(int flags)
     }
     ui_mode = 10;
     (*panel_draw)();
-    for (; control + 0 < panel_control_count; control = control + 1) {
+    for (; control < panel_control_count; control = control + 1) {
         draw_panel_control(control, 4);
     }
     run_page_timer(5);

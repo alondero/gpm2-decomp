@@ -9,7 +9,7 @@ extern int page_right_click;
 extern int page_flags;
 extern int page_width;
 extern char page_text;
-extern char DAT_00692f30;
+extern char kept_page_data;
 extern int toolbar_pictures;
 extern int page_height;
 extern int page_draw;
@@ -24,7 +24,7 @@ extern int main_saved_screen;
 extern int saved_screen;
 extern int panel_draw;
 extern int panel_handler;
-extern int DAT_006be6f8;
+extern int unread_panel_number;
 extern int framebuffer;
 extern int main_memory_dc;
 extern char ui_mode;
@@ -56,7 +56,7 @@ void store_window(int window, unsigned int handle)
     windows[window].page_key_handler = page_key_handler;
     windows[window].panel_draw = panel_draw;
     windows[window].panel_handler = panel_handler;
-    windows[window].field_34 = DAT_006be6f8;
+    windows[window].field_34 = unread_panel_number;
     windows[window].control_count = control_count;
     windows[window].focused_control = focused_control;
     windows[window].active_control = active_control;
@@ -68,7 +68,7 @@ void store_window(int window, unsigned int handle)
     windows[window].page_height = page_height;
     windows[window].ui_mode = (int)ui_mode;
     memcpy((int)(windows[window].controls), (int)&page_controls[0], 0x2f80);
-    memcpy((int)(windows[window].field_2fdc), (int)&DAT_00692f30, 0x32);
+    memcpy((int)(windows[window].page_data), (int)&kept_page_data, 0x32);
     memcpy((int)(windows[window].text), (int)&page_text, 0x251c);
     windows[window].toolbar_pictures = toolbar_pictures;
 }

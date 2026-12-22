@@ -94,7 +94,7 @@ void draw_retirements_page(void)
             }
             i = local_3 + 0x98;
             for (this_car = 0; this_car < 0x27; this_car++) {
-                if ((cars[this_car].driver + 0) == race_results[j].driver) {
+                if (cars[this_car].driver == race_results[j].driver) {
                     break;
                 }
             }

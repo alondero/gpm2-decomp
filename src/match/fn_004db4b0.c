@@ -88,7 +88,7 @@ void draw_worn_parts_mail(int team)
                 draw_text(the_text, a, y_2, 0);
             }
         }
-        if ((c + 0) < y_2) {
+        if (c < y_2) {
             c = y_2;
         }
     }

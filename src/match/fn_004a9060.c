@@ -16,7 +16,7 @@ unsigned int * slowest_allowed_time(unsigned int *result);
 unsigned int time_is_longer(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 int car_is_running(int car);
 
-void FUN_004a9060(void)
+void mark_qualifiers(void)
 {
 #pragma pack(push, 1)
     struct {

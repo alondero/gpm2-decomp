@@ -13,6 +13,18 @@ extern int unused_3;
 extern int unused_4;
 extern int unused_5;
 extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern char compare_unsigned[];
 extern short page_context;
 extern int page_choice_1;
@@ -29,26 +41,6 @@ extern int app_instance;
 extern int scratch_buffer;
 extern char part_count[];
 extern char component_names[];
-extern int DAT_0071d33c;
-extern int DAT_0071d340;
-extern int DAT_0071d344;
-extern int DAT_0071d348;
-extern int DAT_0071d34c;
-extern int DAT_0071d35c;
-extern int DAT_0071d360;
-extern int DAT_0071d364;
-extern int DAT_0071d368;
-extern int DAT_0071d374;
-extern int DAT_0071d378;
-extern int DAT_0071d37c;
-extern int DAT_0071d380;
-extern int DAT_0071d384;
-extern int DAT_0071d388;
-extern int DAT_0071d38c;
-extern int DAT_0071d390;
-extern int DAT_0071d394;
-extern int DAT_0071d398;
-extern int DAT_0071d39c;
 extern int draw_text();
 extern int draw_line();
 extern int text_width();
@@ -62,7 +54,7 @@ extern int part_name();
 extern int work_out_performance();
 extern int draw_page_title();
 extern int draw_range_bar();
-extern int FUN_0049d120();
+extern int driver_aids_are_outdated();
 extern int gearbox_is_strong_enough();
 extern int cooling_is_good_enough();
 extern int part_can_be_changed();
@@ -346,17 +338,17 @@ void draw_mechanics_report_page(void)
             if ((banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != _f.line_progress_3) {
                 _f.local_81c = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_81c * 0x64 + 0x3a0]), DAT_0071d384);
+                strcpy((int)(&((char *)&_f)[_f.local_81c * 0x64 + 0x3a0]), *(int *)(component_names + 21 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 5) != _f.local_70c) {
                 _f.local_820 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_820 * 0x64 + 0x3a0]), DAT_0071d344);
+                strcpy((int)(&((char *)&_f)[_f.local_820 * 0x64 + 0x3a0]), *(int *)(component_names + 5 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 6) != _f.local_700) {
                 _f.local_824 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_824 * 0x64 + 0x3a0]), DAT_0071d348);
+                strcpy((int)(&((char *)&_f)[_f.local_824 * 0x64 + 0x3a0]), *(int *)(component_names + 6 * 4));
             }
             if (_f.count > 3) {
                 _f.count = 3;
@@ -417,22 +409,22 @@ void draw_mechanics_report_page(void)
             if ((banned_driver_aids & 4) == 0 && teams[page_choice_1].line_progress[2] != _f.line_progress_3) {
                 _f.local_840 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_840 * 0x64 + 0x3a0]), DAT_0071d384);
+                strcpy((int)(&((char *)&_f)[_f.local_840 * 0x64 + 0x3a0]), *(int *)(component_names + 21 * 4));
             }
             if ((banned_driver_aids & 0x40) == 0 && teams[page_choice_1].line_progress[6] != _f.line_progress_7) {
                 _f.local_844 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_844 * 0x64 + 0x3a0]), DAT_0071d394);
+                strcpy((int)(&((char *)&_f)[_f.local_844 * 0x64 + 0x3a0]), *(int *)(component_names + 25 * 4));
             }
             if ((banned_driver_aids & 0x20) == 0 && teams[page_choice_1].line_progress[5] != _f.line_progress_6) {
                 _f.local_848 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_848 * 0x64 + 0x3a0]), DAT_0071d390);
+                strcpy((int)(&((char *)&_f)[_f.local_848 * 0x64 + 0x3a0]), *(int *)(component_names + 24 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 6) != _f.local_700) {
                 _f.local_84c = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_84c * 0x64 + 0x3a0]), DAT_0071d348);
+                strcpy((int)(&((char *)&_f)[_f.local_84c * 0x64 + 0x3a0]), *(int *)(component_names + 6 * 4));
             }
             if (_f.count == 0) {
                 LoadStringA(app_instance, 0x2659, (int)text_buffer, 0xff);
@@ -464,37 +456,37 @@ void draw_mechanics_report_page(void)
             if (*(unsigned char *)(_f.other_part + 0xe) != _f.local_6a0) {
                 _f.local_860 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_860 * 0x64 + 0x3a0]), DAT_0071d368);
+                strcpy((int)(&((char *)&_f)[_f.local_860 * 0x64 + 0x3a0]), *(int *)(component_names + 14 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 0xd) != _f.local_6ac) {
                 _f.local_864 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_864 * 0x64 + 0x3a0]), DAT_0071d364);
+                strcpy((int)(&((char *)&_f)[_f.local_864 * 0x64 + 0x3a0]), *(int *)(component_names + 13 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 0xb) != _f.local_6c4) {
                 _f.local_868 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_868 * 0x64 + 0x3a0]), DAT_0071d35c);
+                strcpy((int)(&((char *)&_f)[_f.local_868 * 0x64 + 0x3a0]), *(int *)(component_names + 11 * 4));
             }
             if ((banned_driver_aids & 0x10) == 0 && teams[page_choice_1].line_progress[4] != _f.line_progress_5) {
                 _f.local_86c = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_86c * 0x64 + 0x3a0]), DAT_0071d38c);
+                strcpy((int)(&((char *)&_f)[_f.local_86c * 0x64 + 0x3a0]), *(int *)(component_names + 23 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 0x11) != _f.local_67c) {
                 _f.local_870 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_870 * 0x64 + 0x3a0]), DAT_0071d374);
+                strcpy((int)(&((char *)&_f)[_f.local_870 * 0x64 + 0x3a0]), *(int *)(component_names + 17 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 0xc) != _f.local_6b8) {
                 _f.local_874 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_874 * 0x64 + 0x3a0]), DAT_0071d360);
+                strcpy((int)(&((char *)&_f)[_f.local_874 * 0x64 + 0x3a0]), *(int *)(component_names + 12 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 0x12) != _f.local_670) {
                 _f.local_878 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_878 * 0x64 + 0x3a0]), DAT_0071d378);
+                strcpy((int)(&((char *)&_f)[_f.local_878 * 0x64 + 0x3a0]), *(int *)(component_names + 18 * 4));
             }
             if (_f.count == 0) {
                 LoadStringA(app_instance, 0x2660, (int)text_buffer, 0xff);
@@ -518,47 +510,47 @@ void draw_mechanics_report_page(void)
             if ((banned_driver_aids & 0x100) == 0 && teams[page_choice_1].line_progress[8] != _f.line_progress_9) {
                 _f.local_884 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_884 * 0x64 + 0x3a0]), DAT_0071d39c);
+                strcpy((int)(&((char *)&_f)[_f.local_884 * 0x64 + 0x3a0]), *(int *)(component_names + 27 * 4));
             }
             if ((banned_driver_aids & 0x80) == 0 && teams[page_choice_1].line_progress[7] != _f.line_progress_8) {
                 _f.local_888 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_888 * 0x64 + 0x3a0]), DAT_0071d398);
+                strcpy((int)(&((char *)&_f)[_f.local_888 * 0x64 + 0x3a0]), *(int *)(component_names + 26 * 4));
             }
             if ((banned_driver_aids & 8) == 0 && teams[page_choice_1].line_progress[3] != _f.line_progress_4) {
                 _f.local_88c = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_88c * 0x64 + 0x3a0]), DAT_0071d388);
+                strcpy((int)(&((char *)&_f)[_f.local_88c * 0x64 + 0x3a0]), *(int *)(component_names + 22 * 4));
             }
             if ((banned_driver_aids & 1) == 0 && teams[page_choice_1].line_progress[0] != _f.line_progress) {
                 _f.local_890 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_890 * 0x64 + 0x3a0]), DAT_0071d37c);
+                strcpy((int)(&((char *)&_f)[_f.local_890 * 0x64 + 0x3a0]), *(int *)(component_names + 19 * 4));
             }
-            if (FUN_0049d120(page_choice_1, page_choice_2) != 0) {
+            if (driver_aids_are_outdated(page_choice_1, page_choice_2) != 0) {
                 _f.local_894 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_894 * 0x64 + 0x3a0]), DAT_0071d348);
+                strcpy((int)(&((char *)&_f)[_f.local_894 * 0x64 + 0x3a0]), *(int *)(component_names + 6 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 4) != _f.local_718) {
                 _f.local_898 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_898 * 0x64 + 0x3a0]), DAT_0071d340);
+                strcpy((int)(&((char *)&_f)[_f.local_898 * 0x64 + 0x3a0]), *(int *)(component_names + 4 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 3) != _f.local_724) {
                 _f.local_89c = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_89c * 0x64 + 0x3a0]), DAT_0071d33c);
+                strcpy((int)(&((char *)&_f)[_f.local_89c * 0x64 + 0x3a0]), *(int *)(component_names + 3 * 4));
             }
             if (*(unsigned char *)(_f.other_part + 8) != _f.local_6f4) {
                 _f.local_8a0 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_8a0 * 0x64 + 0x3a0]), DAT_0071d34c);
+                strcpy((int)(&((char *)&_f)[_f.local_8a0 * 0x64 + 0x3a0]), *(int *)(component_names + 7 * 4));
             }
             if ((banned_driver_aids & 2) == 0 && teams[page_choice_1].line_progress[1] != _f.line_progress_2) {
                 _f.local_8a4 = _f.count;
                 _f.count++;
-                strcpy((int)(&((char *)&_f)[_f.local_8a4 * 0x64 + 0x3a0]), DAT_0071d380);
+                strcpy((int)(&((char *)&_f)[_f.local_8a4 * 0x64 + 0x3a0]), *(int *)(component_names + 20 * 4));
             }
             if (_f.count == 0) {
                 LoadStringA(app_instance, 0x265c, (int)text_buffer, 0xff);

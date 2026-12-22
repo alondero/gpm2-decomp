@@ -1,6 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00535760.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern int network_player;
 extern int dde_queue_length;
 extern int dde_queue[];
@@ -18,7 +30,7 @@ int replace_dde_packet(int machine, int type, int data, int size)
     if (network_player != 0) {
         return 0;
     }
-    for (i = 0; (i + 0) < dde_queue_length; i++) {
+    for (i = 0; i < dde_queue_length; i++) {
         jj = dde_queue[i];
         if (dde_queue_type[i] != type) {
             goto next;

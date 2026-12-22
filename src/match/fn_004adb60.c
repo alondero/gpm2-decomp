@@ -93,7 +93,7 @@ unsigned int read_game(HFILE file)
             the_total = the_total + 1;
             _lread(file, &teams[this_loop[0]].livery, 1);
             the_total = the_total + 1;
-            _lread(file, &teams[this_loop[0]].field_004, 1);
+            _lread(file, &teams[this_loop[0]].own_number, 1);
             the_total = the_total + 1;
             _lread(file, &teams[this_loop[0]].home_circuit, 1);
             the_total = the_total + 1;

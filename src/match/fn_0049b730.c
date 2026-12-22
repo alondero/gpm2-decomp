@@ -3,11 +3,14 @@
 
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern short car_ahead;
 extern short car_count;
 extern int points_are_close();
 
-char FUN_0049b730(int car, int other_x, int other_y)
+char find_car_in_front(int car, int other_x, int other_y)
 {
     int the_car;
     int local_1;
@@ -83,7 +86,7 @@ char FUN_0049b730(int car, int other_x, int other_y)
         if (cars[the_car].state == 0x8e) {
             continue;
         }
-        if ((car + 0) == the_car) {
+        if (car == the_car) {
             continue;
         }
         if (cars[the_car].hidden != 0) {

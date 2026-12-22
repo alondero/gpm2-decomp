@@ -16,8 +16,8 @@ int show_career_options_page(void);
 int set_up_new_game(void);
 int show_team_logo_panel(void);
 int show_select_team_panel(void);
-int FUN_00449e00();
-int FUN_00449e50(void);
+int start_movie_test();
+int play_next_test_movie(void);
 int next_page_text_field(int first, int last);
 unsigned int play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned int y, unsigned int flags, unsigned int callback);
 int _stricmp();
@@ -45,7 +45,7 @@ void quick_start_page_action(void)
         break;
     case 5:
         if (_stricmp(&team_names, "flitest") == 0) {
-            FUN_00449e00();
+            start_movie_test();
         }
         else {
             page_choice_1 = 0;
@@ -56,7 +56,7 @@ void quick_start_page_action(void)
         break;
     case 6:
         if (_stricmp(&team_names, "flitest") == 0) {
-            play_movie(manager_names, "NULL", 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50);
+            play_movie(manager_names, "NULL", 10, 0x9b, 0x7e, 0, (void *)play_next_test_movie);
         }
         else {
             close_panel(4);

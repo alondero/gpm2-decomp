@@ -43,7 +43,7 @@ extern char DAT_0063881c;
 extern int DAT_00638ba8;
 extern short focus_car;
 extern short leader_lap;
-extern char DAT_0064666f;
+extern char lap_positions;
 extern short first_finisher;
 extern char car_incident;
 extern char DAT_00651250;
@@ -109,19 +109,19 @@ unsigned char * driver_name(int driver);
 int setup_becomes_known(int team, int seat);
 int update_race_panel(unsigned int mask, unsigned int now);
 int compound_for_weather();
-int FUN_004952d0(int car);
+int work_out_car_score(int car);
 int record_split_time(int car, int split);
 int wear_car(int car);
 int car_in_place(int place);
 int refresh_windows(void);
 int keep_best_lap(int car);
 char car_is_in_pits(int car);
-int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
 unsigned int time_is_faster(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 int redraw_window(int window);
 int find_window(int kind);
-int finish_test_run(int param_1);
-void fit_new_tyres(int car, int param_2, int param_3);
+int finish_test_run(int was_completed);
+void fit_new_tyres(int car, int compound, int wear_in);
 int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
 int plan_incident(int car, unsigned char incident);
 int add_race_time(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap);
@@ -129,8 +129,8 @@ int car_number(int car);
 int add_two_cars_message(unsigned int message, unsigned int car, unsigned int other_car);
 int report_incident(unsigned int incident, int car, int other_car);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
-int send_race_text(unsigned char kind, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
-int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_text(unsigned char kind, unsigned int target, unsigned int unused_window, char *first, char *second, unsigned char extra);
+int send_race_action(unsigned int must_be_kept, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 int rand();
 int sprintf();
 int strcpy();
@@ -165,15 +165,15 @@ char finish_lap(int car)
         (cars[car].lap_seconds < 0x1e)) {
         return 0;
     }
-    (cars[car].lap)++;
-    (cars[car].laps_since_pit)++;
-    (cars[car].laps_left)--;
+    cars[car].lap++;
+    cars[car].laps_since_pit++;
+    cars[car].laps_left--;
     if (cars[car].laps_since_pit == 1) {
         setup_becomes_known((int)cars[car].team,
             cars[car].seat);
     }
     wear_car(car);
-    FUN_004952d0(car);
+    work_out_car_score(car);
     keep_best_lap(car, 1);
     if ((session_type == 5) &&
         (teams[cars[car].team].control == 1)) {
@@ -186,13 +186,13 @@ char finish_lap(int car)
         }
         else if (this_other_car == 1) {
             if (cars[car].position < 0x10) {
-                if (((int)cars[car].position | 0) <
+                if (((int)cars[car].position) <
                     cars[car].grid_slot) {
                     play_commentary(0x33, 0, 9, (int)(char)drivers[cars[car].driver].id,
                         (int)cars[car].position, 0, 0);
                 }
                 if (cars[car].grid_slot <
-                    ((int)cars[car].position | 0)) {
+                    ((int)cars[car].position)) {
                     play_commentary(0x33, 0, 10,
                         (int)(char)drivers[cars[car].driver].id,
                         (int)cars[car].position, 0, 0);
@@ -375,21 +375,21 @@ char finish_lap(int car)
             cars[car].lap_fraction;
         while (race_times[car].fraction >= 1000) {
             race_times[car].fraction -= 1000;
-            (race_times[car].seconds)++;
+            race_times[car].seconds++;
         }
         race_times[car].seconds =
             (race_times[car].seconds * 1) +
             cars[car].lap_seconds;
         while (race_times[car].seconds >= 0x3c) {
             race_times[car].seconds -= 0x3c;
-            (race_times[car].minutes)++;
+            race_times[car].minutes++;
         }
         race_times[car].minutes =
             (race_times[car].minutes * 1) +
             cars[car].lap_minutes;
         while (race_times[car].minutes >= 0x3c) {
             race_times[car].minutes -= 0x3c;
-            (race_times[car].hours)++;
+            race_times[car].hours++;
         }
         cars[car].race_hours =
             race_times[car].hours;
@@ -399,7 +399,7 @@ char finish_lap(int car)
             race_times[car].seconds;
         cars[car].race_fraction =
             race_times[car].fraction;
-        (&DAT_0064666f)[car * 0x5a + (unsigned int)cars[car].lap] =
+        (&lap_positions)[car * 0x5a + (unsigned int)cars[car].lap - 1] =
             *(unsigned char *)(car * 0x606 + 0xc + DAT_00638ba8);
     }
     record_split_time(car, 0);
@@ -644,7 +644,7 @@ lap_valid_done:
         (cars[car].lap_target <
         (short)(unsigned short)cars[car].lap)))) {
         if (session_type != 2) {
-            (cars[car].lap)--;
+            cars[car].lap--;
         }
         if ((session_type != 5) && (session_type != 4)) {
             cars[focus_car].pit_request = 2;

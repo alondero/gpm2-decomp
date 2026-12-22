@@ -1,6 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004e7f30.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern char text_colour;
 extern int draw_centred_text();
 extern int text_width();
@@ -33,9 +43,9 @@ void draw_wrapped_text(int text, int x, int y, char colour, int font, int right)
         }
         else {
             for (_f.i = strlen(_f.text) - 1; _f.i >= 0; _f.i--) {
-                _f.local_8 = *(char *)(_f.i * 1 + _f.text);
+                _f.local_8 = *(char *)(_f.i + _f.text);
                 if (_f.local_8 == 0x20 || _f.local_8 == 0x2d) {
-                    *(char *)(_f.i * 1 + _f.text) = 0;
+                    *(char *)(_f.i + _f.text) = 0;
                     _f.width = text_width(_f.text, font);
                     if (_f.width <= right) {
                         draw_centred_text(_f.text, x, y, font);
@@ -52,7 +62,7 @@ void draw_wrapped_text(int text, int x, int y, char colour, int font, int right)
                         break;
                     }
                     else {
-                        *(char *)(_f.i * 1 + _f.text) = _f.local_8;
+                        *(char *)(_f.i + _f.text) = _f.local_8;
                     }
                 }
             }

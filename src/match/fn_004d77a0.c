@@ -13,7 +13,7 @@ void move_or_drop_sponsor_offers(void)
     int the_message;
     int i;
 
-    for (the_message = 0; *(short *)(&mail_count + (&player_team)[0] * 2) > the_message; the_message = the_message + 1) {
+    for (the_message = 0; *(short *)(&mail_count + player_team * 2) > the_message; the_message = the_message + 1) {
         if (((mail[player_team][the_message].kind == 4) &&
             (mail[player_team][the_message].values[0] == 0)) &&
             (teams[player_team].sponsor[mail[player_team][the_message].values[2]] !=

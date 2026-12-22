@@ -2,11 +2,11 @@
 // Oracle function at virtual address 0x004fce80.
 
 int receive_game_packet();
-int FUN_00502a10();
-int FUN_00503030();
+int answer_player_question();
+int keep_question_data();
 int set_link_handlers();
 
 void use_game_link_handlers()
 {
-    set_link_handlers(FUN_00502a10, receive_game_packet, FUN_00503030);
+    set_link_handlers(answer_player_question, receive_game_packet, keep_question_data);
 }

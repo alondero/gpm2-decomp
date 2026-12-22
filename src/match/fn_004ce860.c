@@ -3,6 +3,16 @@
 
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern int network_players;
 extern int page_choice_2;
 extern int page_choice_3;
@@ -64,7 +74,7 @@ void draw_career_end_page(void)
         c = teams[page_choice_2].livery + 0x41;
         sprintf((int)other_name, "news\\13%c%c.pcx", c, c);
         c = 0;
-        for (team = 0; (network_players + 0) > team; team++) {
+        for (team = 0; network_players > team; team++) {
             if (teams[team].control == 5) {
                 *(int *)((char *)&the_team + c * 4) = team;
                 c++;

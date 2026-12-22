@@ -3,7 +3,7 @@
 
 int swap_teams();
 
-void FUN_005032c0(int team, int other_team)
+void swap_player_teams(int team, int other_team)
 {
     swap_teams(other_team, team);
 }

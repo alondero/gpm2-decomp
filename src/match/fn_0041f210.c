@@ -6,6 +6,20 @@
 #include <windows.h>
 #undef sprintf
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
+extern int unused_12;
+extern int unused_13;
 extern int page_choice_1;
 extern unsigned char text_buffer;
 extern char staff_kind;
@@ -72,22 +86,22 @@ void draw_recruitment_panel(void)
     }
     switch(staff_kind) {
     case 4:
-        for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
+        for (loop_index_4 = the_base_index - 1; loop_index_4 < bound_7; loop_index_4 = loop_index_4 + 1) {
             draw_recruitment_row(loop_index_4 - the_base_index, 0);
         }
         break;
     case 5:
-        for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
+        for (loop_index_4 = the_base_index - 1; loop_index_4 < bound_7; loop_index_4 = loop_index_4 + 1) {
             draw_recruitment_row(loop_index_4 - the_base_index, 0);
         }
         break;
     case 6:
-        for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
+        for (loop_index_4 = the_base_index - 1; loop_index_4 < bound_7; loop_index_4 = loop_index_4 + 1) {
             draw_recruitment_row(loop_index_4 - the_base_index, 0);
         }
         break;
     case 7:
-        for (loop_index_4 = the_base_index - 1; (loop_index_4 + 0) < bound_7; loop_index_4 = loop_index_4 + 1) {
+        for (loop_index_4 = the_base_index - 1; loop_index_4 < bound_7; loop_index_4 = loop_index_4 + 1) {
             draw_recruitment_row(loop_index_4 - the_base_index, 0);
         }
         break;

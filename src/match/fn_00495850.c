@@ -9,7 +9,7 @@ extern unsigned char session_type;
 extern char DAT_006b4794[];
 extern int team_car();
 
-int FUN_00495850(int team, int param_2)
+int straight_aids_bonus(int team, int param_2)
 {
     int car;
     int i;

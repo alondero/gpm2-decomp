@@ -22,7 +22,7 @@ extern char text_colour;
 extern char staff_kind;
 extern int app_instance;
 extern char manager_names[];
-extern char DAT_0071d30c[];
+extern char component_names[];
 extern char research_line_names[];
 extern int draw_text();
 extern int driver_name();
@@ -109,7 +109,7 @@ void draw_illegal_car_letter_page(void)
                 }
                 else {
                     a += 0xf;
-                    draw_text(*(int *)(DAT_0071d30c + c * 4), p, a, 0);
+                    draw_text(((int *)component_names)[c - 9], p, a, 0);
                 }
                 this_count++;
             }

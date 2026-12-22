@@ -7,7 +7,7 @@
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 int draw_driver_rating(int row, int redraw);
 
 void draw_customise_driver_panel(void)

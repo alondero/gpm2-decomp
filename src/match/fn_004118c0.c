@@ -12,17 +12,17 @@ extern int link_timer_procedure;
 extern int link_timer;
 int exit_after_leaving(void);
 int restart_after_leaving(void);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 HCURSOR set_cursor(LPCSTR cursor_id);
 int hold_input(void);
 
-void leave_link_game(int param_1)
+void leave_link_game(int is_leaving_program)
 {
     unsigned char local_4[2];
 
     if ((network_mode == 2) && (network_players >= 2)) {
         local_4[0] = (unsigned char)network_player;
-        local_4[1] = (unsigned char)param_1;
+        local_4[1] = (unsigned char)is_leaving_program;
         send_packet(0x83, 0, 0xfc, 0, &local_4[0], 2);
     }
     else {
@@ -30,7 +30,7 @@ void leave_link_game(int param_1)
     }
     set_cursor(0x7f02);
     hold_input();
-    if (param_1 != 0) {
+    if (is_leaving_program != 0) {
         link_timer_procedure = exit_after_leaving;
     }
     else {

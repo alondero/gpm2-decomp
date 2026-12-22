@@ -15,12 +15,12 @@ int add_panel_press_hotspot(unsigned int value, unsigned int x, unsigned int y, 
 int draw_staff_time_panel(void);
 int staff_time_panel_action(void);
 
-void show_staff_time_panel(int param_1)
+void show_staff_time_panel(int line)
 {
     int title_2;
     int the_title;
     int title;
-    staff_time_line = param_1;
+    staff_time_line = line;
     if (staff_time_line == 0) {
         LoadStringA(app_instance, 0x26ca, &text_buffer, 0xff);
         title_2 = (int)&text_buffer;

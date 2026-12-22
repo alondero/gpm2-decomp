@@ -4,11 +4,17 @@
 #include "supplier.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
 extern char compare_unsigned[];
 extern int qsort();
 extern int rand();
 
-int FUN_004777f0(int team, int other_team)
+int spying_succeeds(int team, int other_team)
 {
 #pragma pack(push, 1)
     struct {
@@ -104,7 +110,7 @@ int FUN_004777f0(int team, int other_team)
     if ((1 << (char)other_team & teams[team].enquiries) != 0) {
         return 0;
     }
-    if (*(int *)((char *)&_f.local_94 + (_f.j << 2) + (_f.k + 0) * 0x18) > rand() * 0x64 / 0x7fff) {
+    if (*(int *)((char *)&_f.local_94 + (_f.j << 2) + _f.k * 0x18) > rand() * 0x64 / 0x7fff) {
         return 1;
     }
     else {

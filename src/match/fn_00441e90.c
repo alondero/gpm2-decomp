@@ -4,6 +4,11 @@
 #include "control.h"
 #include "engine.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern unsigned char engine_names;
 extern unsigned char text_colour;
 extern unsigned int graphics_buffer;
@@ -26,14 +31,14 @@ void draw_choose_engine_row(int engine, int redraw)
     if (redraw != 0) {
         shade_area(i, j, 0xd7, 0x10, 0x700);
     }
-    if (chosen_engine == (engine + 0)) {
+    if (chosen_engine == engine) {
         text_colour = 0xdc;
     }
     else {
         text_colour = 0xb;
     }
     draw_text(&engine_names + engine * 0x14, i + 0x1e, j, 0);
-    if (chosen_engine == (engine + 0)) {
+    if (chosen_engine == engine) {
         draw_text((&long_rating_bars)[(char)engines[engine].quality], i + 0x8c,
             j, 0);
     }

@@ -31,7 +31,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
 int upper_case(unsigned char *text);
-unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 unsigned char * newest_part(int team, int component);
 unsigned int draw_text_pair(unsigned int label, unsigned int text, unsigned int x, unsigned int y);
 int sprintf();

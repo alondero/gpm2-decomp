@@ -1,24 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00508950.
 
+extern int unused_0;
 extern char app_title[];
 extern char incoming_packet[];
-extern char DAT_0053e891;
-extern char DAT_0053e892;
-extern char DAT_0053e893;
-extern char DAT_0053e894;
 extern char incoming_packet_data[];
 extern char packet_buffer[];
-extern unsigned char DAT_00542311;
-extern unsigned char DAT_00542312;
-extern char DAT_00542313;
-extern char DAT_00542314;
 extern char has_baton;
-extern char DAT_0055d6a0[];
+extern char serial_input[];
 extern char file_being_sent[];
-extern char DAT_0055dc40[];
-extern char DAT_0056c820[];
-extern char DAT_0056c821;
+extern char incoming_blocks[];
+extern char packet_reply[];
 extern int link_app;
 extern char network_player[];
 extern int link_packet_handler;
@@ -28,9 +20,9 @@ extern char text_buffer[];
 extern int main_window;
 extern int app_instance;
 extern int link_is_blocked;
-extern int DAT_0071b994;
-extern int DAT_0071b998;
-extern int DAT_0071b99c;
+extern int batons_received;
+extern int connecting_ticks;
+extern int connection_check_ticks;
 struct block_32 { char bytes[32]; };
 extern int show_message();
 extern int send_packet();
@@ -41,9 +33,9 @@ extern int set_baton_times();
 extern int send_stored_packets();
 extern int log_network_text();
 extern int receive_file_over_serial();
-extern int __fastcall FUN_0053a060(int, int, int, int);
-extern int __fastcall FUN_0053a110(int, int, int, int);
-extern int __fastcall FUN_0053a1d0(int, int, int);
+extern int __fastcall read_serial_buffer(int, int, int, int);
+extern int __fastcall write_serial_buffer(int, int, int, int);
+extern int __fastcall block_checksum(int, int, int);
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int memcpy();
 
@@ -81,8 +73,8 @@ void read_serial_link(void)
     _f.local_14 = 0;
     do {
         (*(int (__fastcall *)(int, int))*(int *)(_f.local_3c + 0x24))(_f.local_3c, 0x83);
-        _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, 5, 0xc8);
-    } while (*(unsigned char *)DAT_0055d6a0 == 0xab && ++_f.local_14 < 0xa);
+        _f.local_34 = read_serial_buffer(_f.local_3c, (int)serial_input, 5, 0xc8);
+    } while (*(unsigned char *)serial_input == 0xab && ++_f.local_14 < 0xa);
 LAB_005089ce:
     ;
     if (_f.local_34 != 0) {
@@ -90,10 +82,10 @@ LAB_005089ce:
         _f.local_2c = 0;
         _f.local_14 = 0;
         do {
-            memcpy((int)(packet_buffer + _f.local_2c), (int)DAT_0055d6a0, *(int *)(_f.local_3c + 0x18));
+            memcpy((int)(packet_buffer + _f.local_2c), (int)serial_input, *(int *)(_f.local_3c + 0x18));
             _f.local_2c = (int)((unsigned int)(*(int *)(_f.local_3c + 0x18)) + _f.local_2c);
             if (_f.local_2c < 5) {
-                _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, 5 - _f.local_2c, 0xc8);
+                _f.local_34 = read_serial_buffer(_f.local_3c, (int)serial_input, 5 - _f.local_2c, 0xc8);
             }
         } while (_f.local_2c < 5 && ++_f.local_14 < 0xa);
     LAB_00508a5b:
@@ -104,30 +96,30 @@ LAB_005089ce:
         }
     }
     else {
-        memcpy((int)packet_buffer, (int)DAT_0055d6a0, 5);
+        memcpy((int)packet_buffer, (int)serial_input, 5);
     }
     if ((unsigned int)*(int *)(_f.local_3c + 0x18) > 0) {
         _f.size = *(char *)packet_buffer;
-        _f.local_c = DAT_00542311;
-        _f.local_4 = DAT_00542312;
-        _f.local_8 = DAT_00542313;
-        _f.local_10 = DAT_00542314;
+        _f.local_c = *(unsigned char *)((char *)packet_buffer + 0x1);
+        _f.local_4 = *(unsigned char *)((char *)packet_buffer + 0x2);
+        _f.local_8 = packet_buffer[3];
+        _f.local_10 = packet_buffer[4];
         if (_f.size > 5) {
             _f.size -= 5;
         }
         if ((unsigned int)_f.size > 0x500) {
         }
         else {
-            _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, _f.size, 0xc8);
+            _f.local_34 = read_serial_buffer(_f.local_3c, (int)serial_input, _f.size, 0xc8);
             if (_f.local_34 != 0) {
                 log_network_text("Didn't read size bytes in body.");
                 _f.local_2c = 0;
                 _f.local_14 = 0;
                 do {
-                    memcpy((int)(packet_buffer + _f.local_2c), (int)DAT_0055d6a0, *(int *)(_f.local_3c + 0x18));
+                    memcpy((int)(packet_buffer + _f.local_2c), (int)serial_input, *(int *)(_f.local_3c + 0x18));
                     _f.local_2c = (int)((unsigned int)(*(int *)(_f.local_3c + 0x18)) + _f.local_2c);
                     if (_f.size > _f.local_2c) {
-                        _f.local_34 = FUN_0053a060(_f.local_3c, (int)DAT_0055d6a0, _f.size - _f.local_2c, 0xc8);
+                        _f.local_34 = read_serial_buffer(_f.local_3c, (int)serial_input, _f.size - _f.local_2c, 0xc8);
                     }
                 } while (_f.size > _f.local_2c && ++_f.local_14 < 0xa);
             LAB_00508b97:
@@ -138,7 +130,7 @@ LAB_005089ce:
                 }
             }
             else {
-                memcpy((int)packet_buffer, (int)DAT_0055d6a0, _f.size);
+                memcpy((int)packet_buffer, (int)serial_input, _f.size);
             }
             if ((unsigned int)*(int *)(_f.local_3c + 0x18) > 0) {
                 *(char *)(packet_buffer + *(int *)(_f.local_3c + 0x18)) = 0;
@@ -147,29 +139,29 @@ LAB_005089ce:
             _f.local_4 &= 0xff;
             _f.local_c += _f.local_4;
             *(char *)incoming_packet = _f.size + 5;
-            DAT_0053e891 = 0;
-            DAT_0053e892 = 0;
-            DAT_0053e893 = (char)_f.local_8;
-            DAT_0053e894 = (char)_f.local_10;
+            incoming_packet[1] = 0;
+            incoming_packet[2] = 0;
+            incoming_packet[3] = (char)_f.local_8;
+            incoming_packet[4] = (char)_f.local_10;
             if (_f.size < 1) {
-                *(char *)DAT_0056c820 = 0xa1;
-                FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
+                *(char *)packet_reply = 0xa1;
+                write_serial_buffer(_f.local_3c, (int)packet_reply, 2, 0xc8);
                 log_network_text("Error in Size.");
             }
             else {
                 for (_f.i = 0; _f.i < _f.size; _f.i++) {
                     *(char *)(incoming_packet_data + _f.i) = *(char *)(packet_buffer + _f.i);
                 }
-                _f.local_38 = FUN_0053a1d0(_f.size + 5, 0, (int)incoming_packet) & 0xffff;
+                _f.local_38 = block_checksum(_f.size + 5, 0, (int)incoming_packet) & 0xffff;
                 if (_f.local_c != _f.local_38) {
-                    *(char *)DAT_0056c820 = 0xa1;
-                    FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
+                    *(char *)packet_reply = 0xa1;
+                    write_serial_buffer(_f.local_3c, (int)packet_reply, 2, 0xc8);
                     log_network_text("Error in Send.");
                 }
                 else {
-                    *(char *)DAT_0056c820 = 0x97;
-                    DAT_0056c821 = (char)_f.local_10;
-                    FUN_0053a110(_f.local_3c, (int)DAT_0056c820, 2, 0xc8);
+                    *(char *)packet_reply = 0x97;
+                    packet_reply[1] = (char)_f.local_10;
+                    write_serial_buffer(_f.local_3c, (int)packet_reply, 2, 0xc8);
                     switch (_f.local_10) {
                     case 7:
                         if (*(int *)network_player != 0) {
@@ -182,12 +174,12 @@ LAB_005089ce:
                         log_network_text("Baton = YES");
                         ticks_without_baton = 0;
                         has_baton = 1;
-                        if (DAT_0071b994 > 0) {
-                            DAT_0071b994++;
-                            if (DAT_0071b994 > 5 && DAT_0071b99c == 0) {
-                                DAT_0071b994 = 0;
-                                DAT_0071b998 = 0;
-                                DAT_0071b99c = 0;
+                        if (batons_received > 0) {
+                            batons_received++;
+                            if (batons_received > 5 && connection_check_ticks == 0) {
+                                batons_received = 0;
+                                connecting_ticks = 0;
+                                connection_check_ticks = 0;
                                 close_notice();
                                 LoadStringA(app_instance, 0x3b63, (int)text_buffer, 0xff);
                                 _f.text = (int)text_buffer;
@@ -201,7 +193,7 @@ LAB_005089ce:
                                 }
                             }
                             else {
-                                if (DAT_0071b994 == 2 && *(int *)network_player == 0) {
+                                if (batons_received == 2 && *(int *)network_player == 0) {
                                     write_link_packet(0xa, 0);
                                 }
                             }
@@ -210,13 +202,13 @@ LAB_005089ce:
                         return;
                     case 0xa:
                         if (*(int *)network_player == 0) {
-                            DAT_0071b99c = 1;
+                            connection_check_ticks = 1;
                             return;
                         }
                         return;
                     case 4:
                         log_network_text("In M_ZMODEM_REC");
-                        *(struct block_32 *)file_being_sent = *(struct block_32 *)((char *)&DAT_0053e891 + 4);
+                        *(struct block_32 *)file_being_sent = *(struct block_32 *)((char *)&incoming_packet[1] + 4);
                         receive_file_over_serial();
                         return;
                     case 2:
@@ -225,11 +217,11 @@ LAB_005089ce:
                     case 3:
                         if (_f.local_8 == 0x63) {
                             log_network_text("In M_SPLIT_MESSAGE_END");
-                            link_event((int)DAT_0055dc40, (int)(DAT_0055dc40 + 0x12));
+                            link_event((int)incoming_blocks, (int)(incoming_blocks + 0x12));
                         }
                         else {
                             log_network_text("In M_SPLIT_MESSAGE");
-                            memcpy((int)(DAT_0055dc40 + _f.local_8 * 0x78), (int)(incoming_packet + 5), 0x78);
+                            memcpy((int)(incoming_blocks + _f.local_8 * 0x78), (int)(incoming_packet + 5), 0x78);
                         }
                         return;
                     case 5:

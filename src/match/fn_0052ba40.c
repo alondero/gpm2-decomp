@@ -1,10 +1,22 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0052ba40.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern int scratch_buffer;
 extern int draw_picture();
 
-void FUN_0052ba40(int picture, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
+void draw_time_digits(int picture, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7)
 {
     int y;
     int i;
@@ -44,5 +56,5 @@ void FUN_0052ba40(int picture, int param_2, int param_3, int param_4, int param_
     picture_2 = (param_4 - picture_3 * 0x64) / 0xa;
     draw_picture(picture_2, i, y, 0x10, 0x10, scratch_buffer);
     i += local_1;
-    draw_picture(param_4 - ((picture_3 + 0) * 0x64 + picture_2 * 0xa), i, y, 0x10, 0x10, scratch_buffer);
+    draw_picture(param_4 - (picture_3 * 0x64 + picture_2 * 0xa), i, y, 0x10, 0x10, scratch_buffer);
 }

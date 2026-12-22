@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00511c50.
 
+extern int unused_0;
 extern unsigned char driver_message_first[];
 extern short focus_car;
 extern char driver_message_shown[];
@@ -9,7 +10,7 @@ extern unsigned char driver_message_next[];
 extern short race_message_shown;
 void show_race_message();
 
-void FUN_00511c50(void)
+void show_newer_message(void)
 {
     int pp;
     int mm;
@@ -22,7 +23,7 @@ void FUN_00511c50(void)
         race_message_shown--;
         show_race_message(0, race_message_shown);
     }
-    if (mm == pp + 0) {
+    if (mm == pp) {
         return;
     }
     if (*jj + 1 == pp || (*jj == 9 && pp == 0)) {

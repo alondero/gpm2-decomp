@@ -29,7 +29,7 @@ int restore_area(int x, int y, int width, int height);
 char * last_name(char *name);
 int strcpy();
 
-void FUN_004eb3f0(void)
+void results_roll_timer_step(void)
 {
     int text_3;
     int text_2;

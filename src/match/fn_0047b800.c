@@ -12,7 +12,6 @@
 extern unsigned char offer_races;
 extern unsigned char chosen_offer;
 extern unsigned char offer_sponsors;
-extern unsigned char DAT_0067dc2e;
 extern char offer_amounts;
 extern int page_choice_3;
 extern char unsaved_changes;
@@ -88,7 +87,7 @@ void sponsor_offers_panel_action(void)
         close_panel(0);
         break;
     default:
-        if ((&DAT_0067dc2e)[panel_control] != 0xff) {
+        if ((&chosen_offer + 9)[panel_control] != 0xff) {
             chosen_offer = panel_control - 2;
             draw_sponsor_offers_panel();
             refresh_panel();

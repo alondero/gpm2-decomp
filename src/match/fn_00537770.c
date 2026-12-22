@@ -3,7 +3,7 @@
 
 int find_machine_by_conversation();
 
-void FUN_00537770(int conversation)
+void look_up_disconnected_machine(int conversation)
 {
     int machine;
 

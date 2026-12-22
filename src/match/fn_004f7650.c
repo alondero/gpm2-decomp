@@ -13,7 +13,7 @@ int save_screen(void);
 int show_page(unsigned int flags);
 int draw_top_cars_window(void);
 unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
-int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int must_be_kept, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void open_top_cars_window(void)
 {

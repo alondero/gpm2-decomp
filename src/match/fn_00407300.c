@@ -3,6 +3,16 @@
 
 #include "control.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern int (*panel_handler)();
 extern char DAT_006e575c;
 extern int pressed_key;
@@ -19,7 +29,7 @@ void panel_key_down(void)
     if ((panel_control != 9999) && (panel_controls[panel_control].type != 10)) {
     }
     else {
-        for (; control + 0 < panel_control_count; control = control + 1) {
+        for (; control < panel_control_count; control = control + 1) {
             if (key_matches(panel_controls[control].key, pressed_key) == 1) {
                 if (((((&DAT_006e575c)[control * 0x40] & 1) == 1) == 0)) {
                     if (panel_controls[control].type == 4) {

@@ -18,15 +18,15 @@ int blink_sponsor_zone(int redraw);
 int draw_sponsor_deal_page(void);
 int sponsor_deal_page_action(void);
 
-void show_sponsor_deal_page(int block, unsigned int position, unsigned int param_3, unsigned char param_4)
+void show_sponsor_deal_page(int block, unsigned int position, unsigned int amount, unsigned char races)
 {
     int local_4;
 
     local_4 = 0;
     offered_sponsor = (unsigned char)block;
     offered_zone = (unsigned char)position;
-    deal_races = param_4;
-    deal_amount = param_3;
+    deal_races = races;
+    deal_amount = amount;
     load_zone_picture(position, block, graphics_buffer + 20000);
     open_page(draw_sponsor_deal_page, sponsor_deal_page_action, ignore_key);
     add_control(0, "", 500, 0x199, 0, 0x400d, 0, 0xd, 0);

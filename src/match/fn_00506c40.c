@@ -4,9 +4,9 @@
 #include "network.h"
 
 extern int outgoing_data;
-extern char DAT_0054e9a0[];
-extern char DAT_0054e9b0[];
-extern char DAT_0055d44c[];
+extern char unread_packet_bytes[];
+extern char outgoing_blocks[];
+extern char kept_packet_memory[];
 extern char transfer_header[];
 extern int transfer_packets_sent;
 extern int transfer_was_cancelled;
@@ -14,7 +14,7 @@ extern char arriving_header[];
 extern int arriving_sent;
 extern int arriving_done;
 extern int packet_count;
-extern char DAT_0057b2a0[];
+extern char outgoing_event[];
 extern int link_window;
 extern int link_app;
 extern int network_player;
@@ -22,11 +22,11 @@ extern int network_players;
 extern int network_mode;
 extern int link_packet_handler;
 extern int link_is_blocked;
-extern int DAT_0071b9e0;
+extern int send_packet_is_running;
 struct block_18 { char bytes[18]; };
 struct block_132 { char bytes[132]; };
 extern int link_event();
-extern int FUN_005080d0();
+extern int clear_shown_transfer();
 extern int no_action();
 extern int send_direct_play();
 __declspec(dllimport) int __stdcall GlobalUnlock(int);
@@ -35,7 +35,7 @@ extern int memset();
 extern int sprintf();
 extern int strlen();
 
-int send_packet(int type, int param_2, int target, int flags, int data)
+int send_packet(int type, int send_options, int target, int flags, int data)
 {
 #pragma pack(push, 1)
     struct {
@@ -76,8 +76,8 @@ int send_packet(int type, int param_2, int target, int flags, int data)
     if (link_is_blocked == 0 && network_mode == 1) {
         return 0;
     }
-    if (DAT_0071b9e0 == 0) {
-        DAT_0071b9e0 = 1;
+    if (send_packet_is_running == 0) {
+        send_packet_is_running = 1;
         goto LAB_00506c8e;
     }
 LAB_00506c8e:
@@ -92,7 +92,7 @@ LAB_00506c8e:
                 return 0;
             }
         }
-        if (param_2 == 2 && packet_count > 0x1e) {
+        if (send_options == 2 && packet_count > 0x1e) {
             return 0;
         }
     }
@@ -101,7 +101,7 @@ LAB_00506c8e:
         }
     }
     _f.local_4c = (int)&data;
-    FUN_005080d0();
+    clear_shown_transfer();
     if (network_mode == 0x63 || network_mode == 1) {
         (*(int (__fastcall *)(int))*(int *)(*(int *)(_f.local_28 + 0x866) + 0x54))(*(int *)(_f.local_28 + 0x866));
     }
@@ -193,7 +193,7 @@ LAB_00506c8e:
         _f.size = *(int *)(_f.local_4c - 4);
         break;
     }
-    *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.buffer;
+    *(struct block_18 *)outgoing_event = *(struct block_18 *)&_f.buffer;
     outgoing_data = _f.lparam;
     if (type == 3) {
         for (_f.i = _f.other_player; _f.player_3 >= _f.i; _f.i++) {
@@ -210,7 +210,7 @@ LAB_00506c8e:
         arriving_sent = 0;
         arriving_done = 0;
     }
-    memset((int)DAT_0054e9a0, 0, 0x10);
+    memset((int)unread_packet_bytes, 0, 0x10);
     for (_f.i = _f.other_player; _f.player_3 >= _f.i; _f.i++) {
         if (((&network_player)[0] + 0) == _f.i) {
             if (target != 0xfe) {
@@ -219,23 +219,23 @@ LAB_00506c8e:
             }
         }
         else {
-            *(struct block_18 *)DAT_0057b2a0 = *(struct block_18 *)&_f.buffer;
+            *(struct block_18 *)outgoing_event = *(struct block_18 *)&_f.buffer;
             outgoing_data = _f.lparam;
-            sprintf((int)DAT_0054e9b0, "chunk size=%d  type=%d", _f.size, _f.type);
-            no_action((int)DAT_0054e9b0);
-            *(char *)DAT_0054e9b0 = 0;
-            memcpy((int)(DAT_0054e9b0 + 1), (int)&_f.buffer, 0x12);
-            memcpy((int)(DAT_0054e9b0 + 0x13), outgoing_data, _f.size);
+            sprintf((int)outgoing_blocks, "chunk size=%d  type=%d", _f.size, _f.type);
+            no_action((int)outgoing_blocks);
+            *(char *)outgoing_blocks = 0;
+            memcpy((int)(outgoing_blocks + 1), (int)&_f.buffer, 0x12);
+            memcpy((int)(outgoing_blocks + 0x13), outgoing_data, _f.size);
             if (_f.type == 0x17) {
                 no_action("Send SM_MSG_LOAD_NET_FILE");
             }
-            _f.result_2 = send_direct_play(link_players[network_player].connection, link_players[_f.i].connection, 1, (int)DAT_0054e9b0, _f.size + 0x13);
+            _f.result_2 = send_direct_play(link_players[network_player].connection, link_players[_f.i].connection, 1, (int)outgoing_blocks, _f.size + 0x13);
             goto LAB_005071e3;
-            _f.result_2 = send_direct_play(link_players[network_player].connection, link_players[_f.i].connection, 0, (int)DAT_0054e9b0, _f.size + 0x13);
+            _f.result_2 = send_direct_play(link_players[network_player].connection, link_players[_f.i].connection, 0, (int)outgoing_blocks, _f.size + 0x13);
         LAB_005071e3:
             ;
             if (_f.result_2 >= 0) {
-                *(struct block_18 *)&_f.local_6c = *(struct block_18 *)(DAT_0054e9b0 + 1);
+                *(struct block_18 *)&_f.local_6c = *(struct block_18 *)(outgoing_blocks + 1);
                 _f.local_5e = _f.local_6a;
                 _f.local_6a = 0xc;
                 _f.local_6c = 1;
@@ -253,11 +253,11 @@ LAB_00506c8e:
         }
     }
     _f.local_4c = 0;
-    DAT_0071b9e0 = 0;
+    send_packet_is_running = 0;
     if ((flags & 8) != 0) {
-        GlobalUnlock(*(int *)(DAT_0055d44c + _f.local_20 * 0x32));
+        GlobalUnlock(*(int *)(kept_packet_memory + _f.local_20 * 0x32));
     }
-    if ((param_2 & 1) != 0) {
+    if ((send_options & 1) != 0) {
     }
     return _f.result;
 }

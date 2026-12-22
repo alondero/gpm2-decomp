@@ -5,7 +5,7 @@
 #include "team.h"
 
 extern char car_incident[];
-extern char DAT_00651b50[];
+extern char car_incident_was_reported[];
 extern short race_view_on;
 extern unsigned char session_type;
 extern char text_buffer[];
@@ -58,7 +58,7 @@ void report_car_incident(int car, int other_car, int incident, int component)
     case 0x69:
     case 0x6a:
     case 0x71:
-        if (session_type != 5 && teams[cars[car].team].control == 1 && *(unsigned char *)(DAT_00651b50 + car) == 0) {
+        if (session_type != 5 && teams[cars[car].team].control == 1 && *(unsigned char *)(car_incident_was_reported + car) == 0) {
             LoadStringA(app_instance, 0x242d, (int)text_buffer, 0xff);
             format_3 = (int)text_buffer;
             sprintf((int)text_9, format_3, name_9);
@@ -76,7 +76,7 @@ void report_car_incident(int car, int other_car, int incident, int component)
                 text_i = (int)text_buffer;
                 show_network_message(main_window, (int)text_9, text_i, 0);
             }
-            *(char *)(DAT_00651b50 + car) = 1;
+            *(char *)(car_incident_was_reported + car) = 1;
         }
     case 0x68:
         break;

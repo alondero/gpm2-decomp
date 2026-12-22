@@ -5,7 +5,7 @@ extern char open_menu_number;
 extern unsigned char *help_menu_lines;
 extern unsigned char *file_menu_lines;
 extern unsigned char *options_menu_lines;
-int draw_menu(int x, int y, int tiles, unsigned int param_4, char *param_5);
+int draw_menu(int x, int y, int tiles, unsigned int lines, char *text);
 
 void draw_open_menu(void)
 {

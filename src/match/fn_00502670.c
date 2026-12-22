@@ -31,11 +31,11 @@ void finish_network_transfer(int transfer)
     int local_1;
     int text_4;
     int k;
-    int local_2;
+    int transfer_came;
     int local_c;
 
     k = 0;
-    local_2 = 1;
+    transfer_came = 1;
     local_1 = *(int *)(transfer + 0x10);
     local_c = transfer + 0x20;
     for (; k < 4; k++) {
@@ -45,22 +45,22 @@ void finish_network_transfer(int transfer)
                 break;
             case 0x47:
                 if (*(int *)(local_c) == 1) {
-                    local_2 = 0;
+                    transfer_came = 0;
                 }
                 break;
             case 0x4d:
                 if (*(int *)(local_c) == 1) {
-                    local_2 = 0;
+                    transfer_came = 0;
                 }
                 break;
             case 0x32:
                 if (*(int *)(local_c) == 1) {
-                    local_2 = 0;
+                    transfer_came = 0;
                 }
                 break;
             case 0x75:
                 if (*(int *)(local_c) == 0) {
-                    local_2 = 0;
+                    transfer_came = 0;
                 }
                 break;
             }
@@ -75,22 +75,22 @@ void finish_network_transfer(int transfer)
         arriving_done = 0;
         switch (local_1) {
         case 0:
-            switch (local_2) {
+            switch (transfer_came) {
                 break;
             }
             return;
         case 0x47:
             close_waiting_notice();
-            open_offer_after_transfer(local_2 == 0 ? 0 : 1);
+            open_offer_after_transfer(transfer_came == 0 ? 0 : 1);
             return;
         case 0x4d:
             close_waiting_notice();
-            show_sponsor_zones_page(local_2);
+            show_sponsor_zones_page(transfer_came);
             return;
         case 0x32:
             close_waiting_notice();
             stop_go_to_race_timer();
-            if (local_2 != 0) {
+            if (transfer_came != 0) {
                 LoadStringA(app_instance, 0x3b26, (int)text_buffer, 0xff);
                 text_4 = (int)text_buffer;
                 show_message(main_window, text_4, app_title, 0);
@@ -105,7 +105,7 @@ void finish_network_transfer(int transfer)
             }
             return;
         case 0x75:
-            if (local_2 != 0) {
+            if (transfer_came != 0) {
                 close_waiting_notice();
                 send_link_lobby_packet();
                 stop_notice_timer();

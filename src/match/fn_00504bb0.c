@@ -1,15 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00504bb0.
 
-extern char DAT_0055d430[];
-extern char DAT_0055d44c[];
+extern char kept_packet_is_used[];
+extern char kept_packet_memory[];
 __declspec(dllimport) int __stdcall GlobalFree(int);
 
-int FUN_00504bb0(int param_1)
+int release_kept_packet(int place)
 {
-    if (*(int *)&DAT_0055d430[param_1 * 50] != 0) {
-        GlobalFree(*(int *)&DAT_0055d44c[param_1 * 50]);
-        *(int *)&DAT_0055d430[param_1 * 50] = 0;
+    if (*(int *)&kept_packet_is_used[place * 50] != 0) {
+        GlobalFree(*(int *)&kept_packet_memory[place * 50]);
+        *(int *)&kept_packet_is_used[place * 50] = 0;
         return 1;
     } else {
         return 0;

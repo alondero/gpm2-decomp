@@ -11,14 +11,13 @@ extern int current_music;
 extern int sound_is_playing;
 extern int effect_repeats;
 extern int restart_sound;
-extern int DAT_0061b25c;
 extern int main_window;
 extern unsigned char sound_after_speech;
 extern unsigned char sound_after_effect;
 int play_race_tune(void);
 int play_music(int tune);
-int play_wave_file(unsigned int param_1, LPCSTR name);
-MCIERROR play_with_mci(unsigned char flags, unsigned int handle, unsigned int param_3);
+int play_wave_file(unsigned int unused_flag, LPCSTR name);
+MCIERROR play_with_mci(unsigned char flags, unsigned int handle, unsigned int file_name);
 int stop_wave(void);
 int strcmp();
 
@@ -56,7 +55,7 @@ void sound_finished(void)
         else {
             stop_wave();
         }
-        if (DAT_0061b25c == current_music) {
+        if ((&restart_sound)[1] == current_music) {
             play_with_mci(0, main_window, &sound_after_speech);
         }
     }

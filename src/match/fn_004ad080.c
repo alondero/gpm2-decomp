@@ -10,8 +10,6 @@
 
 extern int file_dialog_extension;
 extern char file_filter_text;
-extern char DAT_0053e23c;
-extern char DAT_0053e23d;
 extern char text_buffer;
 extern int app_instance;
 extern int file_dialog;
@@ -32,10 +30,6 @@ extern short file_dialog_extension_offset;
 extern int file_dialog_custom_data;
 extern int file_dialog_hook;
 extern int file_dialog_template;
-extern unsigned char DAT_007190e0;
-extern unsigned char DAT_007190fc;
-extern unsigned char DAT_00719108;
-extern unsigned char DAT_00719114;
 int memset();
 int strcpy();
 
@@ -61,28 +55,28 @@ void set_file_filters(unsigned int handle, int mode)
         text = (int)&text_buffer;
         strcpy(&file_filter_text, text);
         strcpy(&(&file_filter_text)[0x17], "*.gps");
-        file_dialog_extension = (int)&DAT_007190e0;
+        file_dialog_extension = (int)"gps";
     }
     else if ((mode == 0x20) || (mode == 0x40)) {
         LoadStringA(app_instance, 0x17ae, &text_buffer, 0xff);
         the_text = (int)&text_buffer;
         strcpy(&file_filter_text, the_text);
         strcpy(&(&file_filter_text)[0x17], "*.tel                 ");
-        file_dialog_extension = (int)&DAT_007190fc;
+        file_dialog_extension = (int)"tel";
     }
     else if ((mode == 0x200) || (mode == 0x100)) {
         LoadStringA(app_instance, 0x17af, &text_buffer, 0xff);
         text_2 = (int)&text_buffer;
         strcpy(&file_filter_text, text_2);
         strcpy(&(&file_filter_text)[0x17], "*.csu");
-        file_dialog_extension = (int)&DAT_00719108;
+        file_dialog_extension = (int)"csu";
     }
     else {
         LoadStringA(app_instance, 0x17b0, &text_buffer, 0xff);
         text_3 = (int)&text_buffer;
         strcpy(&file_filter_text, text_3);
         strcpy(&(&file_filter_text)[0x17], "*.gcf");
-        file_dialog_extension = (int)&DAT_00719114;
+        file_dialog_extension = (int)"gcf";
     }
     file_dialog_extension = &(&file_filter_text)[0x17];
     for (outer_2 = 0; outer_2 < 5; outer_2 = outer_2 + 1) {
@@ -93,8 +87,8 @@ void set_file_filters(unsigned int handle, int mode)
         }
         (&file_filter_text)[this_inner + outer_2 * 0x17] = 0;
     }
-    DAT_0053e23c = 0;
-    DAT_0053e23d = 0;
+    (&file_filter_text)[92] = 0;
+    (&file_filter_text)[93] = 0;
     file_dialog = 0x4c;
     file_dialog_owner = handle;
     file_dialog_instance = 0;

@@ -21,7 +21,7 @@ int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colo
 char * trim_name(char *name, char *trimmed);
 int sprintf();
 
-void FUN_004dbcf0(int team)
+void draw_sponsor_letter(int team)
 {
     int this_cachen5;
     int this_cachen4;

@@ -19,7 +19,7 @@ void start_link_poll_timer(int);
 int sprintf(char *, char *, ...);
 __declspec(dllimport) int __stdcall GetComputerNameA(char *name, int *length);
 
-int open_direct_play(int param_1, int param_2)
+int open_direct_play(int session_name, int is_joining)
 {
     char this_text[200];
     int the_result;
@@ -27,9 +27,9 @@ int open_direct_play(int param_1, int param_2)
 
     the_length = 0x14;
     GetComputerNameA((char *)DAT_00589f00 + 4, &the_length);
-    direct_play_options = param_2;
-    if (param_2 != 0) {
-        the_result = create_direct_play_session(param_1);
+    direct_play_options = is_joining;
+    if (is_joining != 0) {
+        the_result = create_direct_play_session(session_name);
         if (the_result < 0) {
             return 0;
         }

@@ -10,7 +10,7 @@ extern unsigned int app_instance;
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int load_backdrop(char *name, unsigned int flags);
 
-void FUN_004e8410(void)
+void draw_grand_prix_results_title(void)
 {
     int text;
 

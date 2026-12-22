@@ -8,7 +8,7 @@ extern int serial_transfer_wanted;
 void wait_for_network();
 int send_file_over_serial();
 
-int FUN_005088d0()
+int give_up_on_packets()
 {
     if (outgoing_packet_kind == 4 || unanswered_packets != 0) {
         unanswered_packets++;

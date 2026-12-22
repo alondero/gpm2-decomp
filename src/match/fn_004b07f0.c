@@ -4,12 +4,12 @@
 #include "car.h"
 
 extern char race_screen[];
-extern char DAT_0061b26c[];
-extern char DAT_0061b26e[];
-extern char DAT_00638800[];
+extern char unread_race_flag_5[];
+extern char race_page_was_shown[];
+extern char unread_race_number_1[];
 extern char DAT_00638810[];
 extern char cars_off_track[];
-extern char DAT_00638a33[];
+extern char unread_race_flag_1[];
 extern char DAT_00638a40[];
 extern char driver_message_first[];
 extern char pole_driver[];
@@ -17,20 +17,20 @@ extern char grid_slots[];
 extern char race_team[];
 extern char focus_car[];
 extern char page_context[];
-extern char DAT_00645dac[];
+extern char unread_race_number_2[];
 extern char driver_message_shown[];
 extern char car_ahead[];
 extern char roll_length[];
 extern char car_has_stalled[];
-extern char DAT_00645e10[];
+extern char unread_driver_flags_1[];
 extern char driver_messages[];
 extern char leader_lap[];
-extern char DAT_00645fc8[];
+extern char unread_race_number_3[];
 extern char weather_now[];
 extern char race_message_texts[];
 extern char lap_positions[];
 extern char car_was_stepped[];
-extern char DAT_00647457[];
+extern char unread_race_flag_2[];
 extern char running_seat[];
 extern char first_finisher[];
 extern char car_incident[];
@@ -38,19 +38,19 @@ extern char tv_report[];
 extern char DAT_006510d1[];
 extern char running_team[];
 extern char zone_colours[];
-extern char DAT_00651240[];
+extern char session_was_begun_early[];
 extern char DAT_00651250[];
 extern char session_over_ticks[];
 extern char car_speeds_shown[];
-extern char DAT_006514d0[];
+extern char unread_race_number_4[];
 extern char DAT_006514e0[];
 extern char ticks_between_cars[];
 extern char pit_is_busy[];
 extern char DAT_006515b0[];
 extern char ticks_to_next_car[];
 extern char teams_to_run[];
-extern char DAT_00651b20[];
-extern char DAT_00651b50[];
+extern char unread_driver_flags_2[];
+extern char car_incident_was_reported[];
 extern char pit_board_minutes[];
 extern char scrutineer_picture_shown[];
 extern char race_speed[];
@@ -64,35 +64,35 @@ extern char cars_finished[];
 extern char test_track[];
 extern char laps_to_run[];
 extern char weather_steps[];
-extern char DAT_0066d261[];
+extern char unread_race_flag_3[];
 extern char grid_from_file[];
 extern char helicopter_view_on[];
 extern char teams_run[];
 extern char car_setup_kept[];
 extern char car_count[];
 extern char pit_board_seconds[];
-extern char DAT_0066d3b0[];
+extern char unread_race_number_5[];
 extern char picking_car_on_track[];
 extern char target_weather[];
 extern char race_ticks[];
-extern char DAT_0066d3c0[];
+extern char tv_coverage_teams[];
 extern char default_car_data[];
 extern char weather_interval[];
 extern char pit_board_fraction[];
 extern char fastest_lap_hundredths[];
-extern char DAT_0066dc10[];
+extern char unread_driver_flags_3[];
 extern char DAT_0066dc40[];
-extern char DAT_0066de70[];
+extern char announced_weather[];
 extern char DAT_0066e507[];
 extern char race_flags[];
 extern char driver_message_next[];
 extern int allocated_cars;
-extern char DAT_006789d0[];
+extern char unread_driver_flags_4[];
 extern char cars_on_track[];
 extern char race_step_count[];
-extern char DAT_0067d840[];
+extern char unread_race_table[];
 extern char grid_page_was_shown[];
-extern char DAT_0067db00[];
+extern char unread_driver_flags_5[];
 extern char race_page_open[];
 extern char session_started[];
 extern char race_seat[];
@@ -104,9 +104,9 @@ extern char DAT_006907e0[];
 extern char DAT_0069cbb0[];
 extern char fastest_pit_times[];
 extern char DAT_006b1ca0[];
-extern char DAT_006b3380[];
-extern char DAT_00718768[];
-extern char DAT_0071876c[];
+extern char spare_results[];
+extern char unread_session_flag_1[];
+extern char unread_session_flag_2[];
 extern char track_number[];
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 extern int _msize();
@@ -153,7 +153,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)grid_is_set, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00651240, 1) == -1) {
+    if (_lwrite(file, (int)session_was_begun_early, 1) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)focus_car, 2) == -1) {
@@ -186,7 +186,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)lap_positions, 0xdb6) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0066dc10, 0x27) == -1) {
+    if (_lwrite(file, (int)unread_driver_flags_3, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)car_incident, 0x27) == -1) {
@@ -213,7 +213,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)DAT_00638a40, 0x138) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00651b50, 0x27) == -1) {
+    if (_lwrite(file, (int)car_incident_was_reported, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)race_page_open, 1) == -1) {
@@ -228,10 +228,10 @@ int write_race_state(int file)
     if (_lwrite(file, (int)car_setup_kept, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00718768, 1) == -1) {
+    if (_lwrite(file, (int)unread_session_flag_1, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0071876c, 1) == -1) {
+    if (_lwrite(file, (int)unread_session_flag_2, 1) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)session_over_ticks, 4) == -1) {
@@ -291,16 +291,16 @@ int write_race_state(int file)
     if (_lwrite(file, (int)fastest_lap_hundredths, 4) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0061b26c, 1) == -1) {
+    if (_lwrite(file, (int)unread_race_flag_5, 1) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_006510d1, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00638a33, 1) == -1) {
+    if (_lwrite(file, (int)unread_race_flag_1, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0066d261, 1) == -1) {
+    if (_lwrite(file, (int)unread_race_flag_3, 1) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)scrutineer_picture_shown, 1) == -1) {
@@ -312,7 +312,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)zone_colours, 0x12c) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00651240, 1) == -1) {
+    if (_lwrite(file, (int)session_was_begun_early, 1) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)lap_positions, 0xdb6) == -1) {
@@ -333,7 +333,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)weather_interval, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00647457, 1) == -1) {
+    if (_lwrite(file, (int)unread_race_flag_2, 1) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)weather_steps, 1) == -1) {
@@ -354,10 +354,10 @@ int write_race_state(int file)
     if (_lwrite(file, (int)tv_report, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0066de70, 0x28) == -1) {
+    if (_lwrite(file, (int)announced_weather, 0x28) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0066d3c0, 2) == -1) {
+    if (_lwrite(file, (int)tv_coverage_teams, 2) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)cars_on_track, 2) == -1) {
@@ -402,37 +402,37 @@ int write_race_state(int file)
     if (_lwrite(file, (int)DAT_006b1ca0, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006b3380, 0x30e) == -1) {
+    if (_lwrite(file, (int)spare_results, 0x30e) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)fastest_pit_times, 0x30e) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0067d840, 0x186) == -1) {
+    if (_lwrite(file, (int)unread_race_table, 0x186) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)driver_messages, 0x186) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006789d0, 0x27) == -1) {
+    if (_lwrite(file, (int)unread_driver_flags_4, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)driver_message_shown, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00645e10, 0x27) == -1) {
+    if (_lwrite(file, (int)unread_driver_flags_1, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)driver_message_first, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00651b20, 0x27) == -1) {
+    if (_lwrite(file, (int)unread_driver_flags_2, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)driver_message_next, 0x27) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0067db00, 0x27) == -1) {
+    if (_lwrite(file, (int)unread_driver_flags_5, 0x27) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)last_driver_message, 0x27) == -1) {
@@ -444,19 +444,19 @@ int write_race_state(int file)
     if (_lwrite(file, (int)page_context, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006514d0, 2) == -1) {
+    if (_lwrite(file, (int)unread_race_number_4, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00645dac, 2) == -1) {
+    if (_lwrite(file, (int)unread_race_number_2, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0066d3b0, 2) == -1) {
+    if (_lwrite(file, (int)unread_race_number_5, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00638800, 2) == -1) {
+    if (_lwrite(file, (int)unread_race_number_1, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00645fc8, 2) == -1) {
+    if (_lwrite(file, (int)unread_race_number_3, 2) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)race_flags, 2) == -1) {
@@ -477,7 +477,7 @@ int write_race_state(int file)
     if (_lwrite(file, (int)pole_driver, 1) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0061b26e, 2) == -1) {
+    if (_lwrite(file, (int)race_page_was_shown, 2) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)race_screen, 2) == -1) {

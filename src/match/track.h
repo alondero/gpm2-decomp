@@ -41,7 +41,7 @@ struct track {
     unsigned char fastest_lap_minutes;  /* +0x8c fastest lap of the last race */
     unsigned char fastest_lap_seconds;  /* +0x8d */
     unsigned short fastest_lap_fraction; /* +0x8e */
-    char field_90;                      /* +0x90 sideways step used in FUN_00495a20 */
+    char pit_box_side_step;             /* +0x90 how far beside the pit lane a car stops (pit_stop_step) */
     unsigned char wing_angle;           /* +0x91 best front wing setting (FUN_004e2bd0) */
     unsigned char rain_likely;          /* +0x92 not zero raises the chance of rain (FUN_00480090) */
     unsigned char suspension;           /* +0x93 best suspension setting (FUN_004d1cb0) */

@@ -32,11 +32,11 @@ int pit_queue_length(void);
 int update_race_panel(unsigned int mask, unsigned int now);
 unsigned int compound_for_weather(void);
 unsigned int finish_lap(int car);
-char FUN_0049b730(int car, int other_x, int other_y);
-int FUN_0049de50(void);
+char find_car_in_front(int car, int other_x, int other_y);
+int update_positions(void);
 unsigned int point_beside_car(int car, int offset);
-int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int report_car_incident(int car, unsigned int other_car, unsigned int incident, int component);
 int drop_passed_pit_lap(int car);
 int refuel_computer_car(int car);
@@ -48,8 +48,8 @@ unsigned int pit_stop_time(int driver, int change_tyres, int fuel_to_add);
 int record_pit_time(int car, int milliseconds);
 int pit_time_to_ticks(int value);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
-int send_race_text(unsigned char kind, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
-int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
+int send_race_text(unsigned char kind, unsigned int target, unsigned int unused_window, char *first, char *second, unsigned char extra);
+int send_car_action(int must_be_kept, int car, int action, unsigned int param_4, unsigned int param_5);
 int rand();
 int sprintf();
 
@@ -77,7 +77,7 @@ void pit_stop_step(int car)
             (short)(((int)(int)cars[car].pit_progress *
             (int)DAT_0068ec62 & 0xffffffffU) / 0xbe);
         if ((race_view_on != 0) &&
-            (FUN_0049b730(car, course.pit_points[cars[car].pit_position].x
+            (find_car_in_front(car, course.pit_points[cars[car].pit_position].x
             - 4,
             course.pit_points[cars[car].pit_position].y - 4) == 1) &&
             (cars[car].state == 0x85)) {
@@ -213,7 +213,7 @@ LAB_00495e91:
                     send_packet(0x6b, 0, 0xfe, 0, &f.data, 2);
                 }
             }
-            f.local_b4.dword = point_beside_car(car, (int)session_track.field_90);
+            f.local_b4.dword = point_beside_car(car, (int)session_track.pit_box_side_step);
             cars[car].pit_x = f.local_b4.word[0];
             cars[car].x =
                 cars[car].pit_x;
@@ -336,7 +336,7 @@ LAB_00495e91:
             play_commentary(0x3e, 0, 0x11,
                 (int)(char)drivers[cars[car].driver].id, 0, 0, 0);
         }
-        FUN_0049de50();
+        update_positions();
         if ((network_mode != 0) &&
             (teams[cars[car].team].control == 1)) {
             send_car_action(1, car, 0x70, (int)cars[car].state,

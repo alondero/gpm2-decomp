@@ -24,7 +24,7 @@ struct contract {
     char name[30];                      /* +0x12 */
     unsigned char is_signed;            /* +0x30 the deal counts only when this is not zero */
     char unknown_31;                    /* +0x31 */
-    short field_32;                     /* +0x32 */
+    short races_until_start;            /* +0x32 races left in the contract of the driver being replaced */
 };
 
 /* One role's share of the manufacturing lines, set by FUN_00476650 (docs/CAR-COMPONENTS.md). */
@@ -72,7 +72,7 @@ struct team {
     unsigned char manager;              /* +0x001 index in the manager name table 0x0071d168 */
     unsigned char logo;                 /* +0x002 */
     unsigned char livery;               /* +0x003 0 is A in picture names such as tvs\tyreA.pcx */
-    unsigned char field_004;            /* +0x004 */
+    unsigned char own_number;           /* +0x004 place in the team table when the game starts */
     unsigned char engine;               /* +0x005 index in the engine table 0x0069def0 */
     unsigned char field_006;            /* +0x006 */
     unsigned char engine_seasons;       /* +0x007 seasons the engine contract runs, counting this one (FUN_00451a80) */
@@ -134,7 +134,7 @@ struct team {
     int sponsor_value[30];              /* +0x20e */
     unsigned char sponsor_races_left[30]; /* +0x286 */
     unsigned char sponsor_races[30];    /* +0x2a4 */
-    unsigned char field_2c2[30];        /* +0x2c2 by place on the car */
+    unsigned char sponsor_is_one_off[30]; /* +0x2c2 by place on the car; books the money under One-off (finish_race) */
     unsigned char goods_state[20];      /* +0x2e0 merchandise: 0 sells, 0x1a costs, 0xff is empty */
     int goods_value[20];                /* +0x2f4 */
     unsigned char goods_races_left[20]; /* +0x344 */
@@ -186,7 +186,7 @@ struct team {
     int loan_remaining;                 /* +0x9d0 */
     int cash_last_race;                 /* +0x9d4 */
     int cash_last_season;               /* +0x9d8 */
-    int field_9dc;                      /* +0x9dc a quarter of the opening balance */
+    int quarter_opening_cash;           /* +0x9dc a quarter of the opening balance */
     unsigned char loan_rate;            /* +0x9e0 percent */
     char unknown_9e1;                   /* +0x9e1 */
     int transport_cost;                 /* +0x9e2 */

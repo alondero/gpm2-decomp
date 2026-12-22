@@ -30,7 +30,7 @@ extern int contract_value();
 extern int contract_is_signed();
 extern int signed_person();
 extern int driver_has_next_contract();
-extern int FUN_0042b140();
+extern int contract_can_be_offered();
 extern int contract_races_to_come();
 extern int next_contract_salary();
 extern int send_driver_teams();
@@ -99,7 +99,7 @@ void driver_options_panel_action(void)
             show_message(main_window, _f.text_3, _f.title_10, 0);
         }
         else {
-            if (_f.driver >= 0 && FUN_0042b140(*(short *)player_team, page_choice_2) == 0) {
+            if (_f.driver >= 0 && contract_can_be_offered(*(short *)player_team, page_choice_2) == 0) {
                 if (teams[*(short *)player_team].contracts[page_choice_2 + 4].person == _f.driver) {
                     LoadStringA(app_instance, 0x3b71, (int)text_buffer, 0xff);
                     _f.format_9 = (int)text_buffer;
@@ -145,7 +145,7 @@ void driver_options_panel_action(void)
         return;
     case 2:
         _f.driver = find_driver(*(short *)player_team, page_choice_2) - 1;
-        if (_f.driver >= 0 && FUN_0042b140(*(short *)player_team, page_choice_2) == 0) {
+        if (_f.driver >= 0 && contract_can_be_offered(*(short *)player_team, page_choice_2) == 0) {
             if (teams[*(short *)player_team].contracts[page_choice_2 + 4].person == _f.driver) {
                 LoadStringA(app_instance, 0x3b71, (int)text_buffer, 0xff);
                 _f.format_5 = (int)text_buffer;

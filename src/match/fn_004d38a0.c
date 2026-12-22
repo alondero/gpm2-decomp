@@ -4,7 +4,7 @@
 extern unsigned int page_choice_1;
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void FUN_004d38a0(int team, int redraw)
+void show_developer_row(int team, int redraw)
 {
     int val;
 

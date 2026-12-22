@@ -13,7 +13,7 @@ int text_width(int text, unsigned int font);
 int restore_area(int x, int y, int width, int height);
 int draw_times_heading(void);
 int draw_team_times(void);
-int FUN_0049de50(void);
+int update_positions(void);
 int draw_race_name_bar(void);
 
 void draw_positions_window(void)
@@ -39,7 +39,7 @@ void draw_positions_window(void)
             draw_team_times();
         }
         else {
-            FUN_0049de50();
+            update_positions();
         }
     }
 }

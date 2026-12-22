@@ -63,7 +63,7 @@ unsigned int set_points_in_season(int team, int season, unsigned int points);
 unsigned int set_winning_team_points(int season, unsigned int points);
 unsigned int set_winning_driver_points(int season, unsigned int season_points);
 int pick_spare_driver(void);
-int put_driver_in_seat(int driver, unsigned int team, unsigned int seat, unsigned int salary, unsigned int races, unsigned int race_bonus, unsigned int param_7);
+int put_driver_in_seat(int driver, unsigned int team, unsigned int seat, unsigned int salary, unsigned int races, unsigned int race_bonus, unsigned int championship_bonus);
 int clear_team_season(void);
 int reset_morale(void);
 int find_designer(int team);
@@ -81,7 +81,7 @@ unsigned char * newest_part(int team, int component);
 int reassign_staff(void);
 int show_message_to_team(int team, unsigned int handle, unsigned int text, char *text_2, unsigned int flags);
 int fill_empty_seats(int team, int other_team);
-int FUN_004d1de0(unsigned int target, int team);
+int send_team_details(unsigned int target, int team);
 int add_high_score(int other_team);
 int add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);
 int share_out_fuel_suppliers(void);
@@ -432,7 +432,7 @@ void start_season(void)
                     if (network_mode != 0) {
                         if (network_player == 0) {
                             if (0 < team_7) {
-                                FUN_004d1de0(team_7, team_7);
+                                send_team_details(team_7, team_7);
                             }
                         }
                     }

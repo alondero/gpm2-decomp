@@ -27,7 +27,7 @@ int icon_bar_action(void);
 int add_to_ledger(int team, int item, int amount);
 int leave_research_pages(void);
 int draw_technology_teams(void);
-unsigned int FUN_004777f0(int team, int other_team);
+unsigned int spying_succeeds(int team, int other_team);
 int show_research_menu_page(void);
 unsigned char * money_text(unsigned int amount);
 int sprintf();
@@ -82,7 +82,7 @@ void acquire_technology_page_action(void)
                     teams[player_team].cash) {
                     change_cash((int)player_team,
                         (6 - (unsigned int)teams[page_choice_1].security_adviser) * -10000);
-                    if (FUN_004777f0((int)player_team, page_choice_1) == 0) {
+                    if (spying_succeeds((int)player_team, page_choice_1) == 0) {
                         LoadStringA(app_instance, 0x1ede, &title_buffer, 0xff);
                         this_title = &title_buffer;
                         LoadStringA(app_instance, 0x1ee1, &text_buffer, 0xff);

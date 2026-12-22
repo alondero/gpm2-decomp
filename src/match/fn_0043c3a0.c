@@ -97,7 +97,7 @@ void set_up_new_game(void)
             teams[the_row].cash =
                 (unsigned int)teams[the_row].cash / 100;
         }
-        teams[the_row].field_9dc = (unsigned int)teams[the_row].cash >> 2;
+        teams[the_row].quarter_opening_cash = (unsigned int)teams[the_row].cash >> 2;
         teams[the_row].cash_last_race =
             teams[the_row].cash;
         teams[the_row].cash_last_season =
@@ -132,7 +132,7 @@ void set_up_new_game(void)
                 teams[0].sponsor_value[the_row] = 1000000;
                 teams[0].sponsor_races_left[the_row] = 0x11;
                 teams[0].sponsor_races[the_row] = 0x11;
-                teams[0].field_2c2[the_row] = 0;
+                teams[0].sponsor_is_one_off[the_row] = 0;
             }
         }
     }

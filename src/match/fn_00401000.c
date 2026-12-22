@@ -25,7 +25,7 @@ extern unsigned int main_window;
 extern unsigned int memory_dc;
 extern unsigned char game_is_starting;
 extern unsigned int old_bitmap;
-extern unsigned int _DAT_006dc710;
+extern unsigned int command_line_save;
 extern char app_title[];
 int set_dib_colours(void);
 LRESULT main_window_message();
@@ -46,7 +46,7 @@ int register_window_class(void);
 int store_window(int window, unsigned int handle);
 int restore_window(int window);
 int set_up_main_window_entry(void);
-char start_link(unsigned int instance, unsigned int handle, unsigned int param_3);
+char start_link(unsigned int instance, unsigned int handle, unsigned int title);
 int __stdcall WinGGetDIBPointer(int, int);
 int srand();
 int strcpy();
@@ -69,10 +69,10 @@ unsigned int start_game(HINSTANCE instance, int previous_instance, int show_comm
     } f;
 
     game_is_starting = 1;
-    _DAT_006dc710 = 0;
+    command_line_save = 0;
     if (*text != 0) {
         save_to_load = 1;
-        strcpy((char *)((int *)&_DAT_006dc710 + 2), text);
+        strcpy((char *)((int *)&command_line_save + 2), text);
     }
     else {
         save_to_load = 0;

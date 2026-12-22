@@ -4,7 +4,7 @@
 #include <windows.h>
 
 extern int palette;
-extern int DAT_00715058;
+extern int test_palette_kind;
 int set_system_colours();
 
 void use_test_palette(void)
@@ -16,7 +16,7 @@ void use_test_palette(void)
         pe[d].peGreen = 0;
         pe[d].peRed = pe[d].peGreen;
         pe[d].peBlue = pe[d].peRed;
-        switch (DAT_00715058) {
+        switch (test_palette_kind) {
         case 0:
             pe[d].peBlue = (unsigned char)d;
             break;

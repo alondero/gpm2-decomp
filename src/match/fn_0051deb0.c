@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0051deb0.
 
 extern short coverage_follows_focus;
-extern short DAT_0066d3c0[];
+extern short tv_coverage_teams[];
 extern unsigned char coverage_flags[];
 extern int DAT_0069eb3b[];
 void add_hotspot();
@@ -23,7 +23,7 @@ void reset_tv_coverage(void)
                 mm |= 1 << p;
             }
         }
-        DAT_0066d3c0[i] = mm;
+        tv_coverage_teams[i] = mm;
     }
     i = 0;
     for (; i < 0x27; i++) {

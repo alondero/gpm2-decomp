@@ -49,7 +49,7 @@ extern short track_number;
 extern int save_file();
 extern int show_message();
 extern int follow_music_options();
-extern int FUN_00481810();
+extern int set_race_buttons();
 extern int draw_race_buttons();
 extern int update_race_panel();
 extern int set_pit_lap_fields();
@@ -64,7 +64,7 @@ extern int show_next_car();
 extern int watch_next_team();
 extern int hide_and_fade();
 extern int show_grid_editor_page();
-extern int FUN_004a83c0();
+extern int trace_track();
 extern int pause_music();
 extern int resume_music();
 extern int close_windows();
@@ -144,7 +144,7 @@ void race_page_action(void)
         if (race_button_set == 3) {
             race_button_set = 0;
         }
-        FUN_00481810(1);
+        set_race_buttons(1);
         break;
     case 0x30:
         page_choice_1 = 9;
@@ -261,7 +261,7 @@ void race_page_action(void)
         show_track_edit_page();
         break;
     case 0x7c:
-        FUN_004a83c0();
+        trace_track();
         break;
     case 0x1d:
         if ((race_flags & 0x100) != 0) {

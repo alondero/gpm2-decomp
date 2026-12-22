@@ -31,7 +31,7 @@ struct chassis {
     char unknown_7c[12];                /* +0x7c */
     unsigned char engine_fitted;        /* +0x88 */
     unsigned char suspension[4];        /* +0x89 */
-    unsigned char field_8d;             /* +0x8d */
+    unsigned char suspension_error;     /* +0x8d steps away from the ideal setting, all four added up (work_out_performance) */
     char unknown_8e[2];                 /* +0x8e */
 };
 

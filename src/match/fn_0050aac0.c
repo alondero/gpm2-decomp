@@ -4,7 +4,7 @@
 extern int notice_stack[];
 extern int notice_stack_count;
 
-void FUN_0050aac0()
+void pop_notice()
 {
     char aa[20];
 

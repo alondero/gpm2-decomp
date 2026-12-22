@@ -25,7 +25,7 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_acquire_part_panel(void);
 int stop_making_part(int team, int component);
 unsigned int copy_better_parts(int team, int other_team, int component);
-int send_acquired_part(int team, int other_team, int component, unsigned char param_4);
+int send_acquired_part(int team, int other_team, int component, unsigned char is_bought);
 int book_payment(unsigned int team, int item, int amount);
 int open_acquire_technology_page(void);
 unsigned char * newest_part(int team, int component);

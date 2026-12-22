@@ -14,7 +14,7 @@ extern unsigned char *country_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_half_size_picture(int picture, int x, int y, int width, int height, char *pictures);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 int draw_box(int x, int y, int width, int height, int style);
 
 void draw_customise_teams_panel(void)

@@ -9,7 +9,7 @@ extern int serial_transfer_wanted;
 extern char packet_is_being_sent;
 extern char serial_link_is_busy;
 extern char file_send_requested;
-extern unsigned char DAT_0071b9e8;
+extern unsigned char serial_poll_is_running;
 void read_serial_link();
 void watch_serial_link();
 
@@ -23,7 +23,7 @@ void poll_serial_link(void)
     if (packet_is_being_sent != 0 || oo == 0) {
         return;
     }
-    if (DAT_0071b9e8 != 0) {
+    if (serial_poll_is_running != 0) {
         return;
     }
     if (file_send_requested > 0 && (packet_count == 0 || serial_transfer_wanted != 0)) {
@@ -37,7 +37,7 @@ void poll_serial_link(void)
     if (ff == 0 || serial_link_is_busy == 1) {
         return;
     }
-    DAT_0071b9e8 = 1;
+    serial_poll_is_running = 1;
     rr = (*(int (__fastcall **)(int, int, int))(oo + 0x5c))(oo, (int)packet_buffer, 0x7f);
     if (*(unsigned int *)(oo + 0x18) > 0) {
         packet_buffer[*(int *)(oo + 0x18)] = 0;
@@ -46,5 +46,5 @@ void poll_serial_link(void)
         }
     }
     watch_serial_link();
-    DAT_0071b9e8 = 0;
+    serial_poll_is_running = 0;
 }

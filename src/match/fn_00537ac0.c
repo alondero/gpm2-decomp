@@ -4,7 +4,7 @@
 extern int network_player;
 int __stdcall DdeGetData(int, int *, int, int);
 
-int FUN_00537ac0(int param_1)
+int dde_data_can_be_read(int data)
 {
     int pp;
 
@@ -12,10 +12,10 @@ int FUN_00537ac0(int param_1)
     if (network_player != 0) {
         return 0;
     }
-    if (param_1 == 0) {
+    if (data == 0) {
         return 0;
     }
-    if (DdeGetData(param_1, &pp, 1, 0) != 0) {
+    if (DdeGetData(data, &pp, 1, 0) != 0) {
         return 1;
     }
     return 0;

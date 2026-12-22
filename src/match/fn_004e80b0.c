@@ -18,11 +18,11 @@ int write_news_story(unsigned int list, unsigned int kind, int subject, unsigned
 int draw_news_flash_page(void);
 int news_flash_page_action(void);
 
-void show_news_flash_page(unsigned char story, unsigned int param_2, unsigned int param_3)
+void show_news_flash_page(unsigned char story, unsigned int amount, unsigned int finished_call)
 {
-    news_flash_finished_call = param_3;
+    news_flash_finished_call = finished_call;
     news_flash_story = story;
-    news_flash_amount = param_2;
+    news_flash_amount = amount;
     news_flash.count = 0;
     write_news_story(news_flash.stories, story, 0, 0);
     shown_news = &news_flash;

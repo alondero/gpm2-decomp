@@ -11,7 +11,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void draw_department_split(int param_1)
+void draw_department_split(int redraw)
 {
     int x_2;
     int i;
@@ -36,7 +36,7 @@ void draw_department_split(int param_1)
     restore_area(x_2, 0x6a, 0x28, 0x14);
     sprintf(the_text, "%d %%", 100 - the_overall);
     draw_text(the_text, x_2, 0x6a, 0);
-    if (param_1 == 1) {
+    if (redraw == 1) {
         show_area(i, 0x54, 0x28, 0x14);
         show_area(x_2, 0x6a, 0x28, 0x14);
     }

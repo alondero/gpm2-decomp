@@ -31,7 +31,7 @@ int load_backdrop(char *name, unsigned int flags);
 int draw_coloured_panel_text(unsigned int text, int x, int y, unsigned char colour);
 int find_department_head(unsigned int kind, unsigned int team);
 char * trim_name(char *name, char *trimmed);
-int FUN_004cd6a0();
+int sign_staff_member();
 int sprintf();
 int strcat();
 int strchr();
@@ -71,7 +71,7 @@ void draw_letter_page(void)
     rowptr_2 = &DAT_0069eb30 + (staff_kind - 4) * 0x34 + player_team * 0xe78 + 0x3c6;
     switchval_2 = (unsigned char)(&DAT_0069eef5)[(staff_kind - 4) * 0x34 + player_team * 0xe78];
     if (page_context == 10) {
-        FUN_004cd6a0((int)player_team, (int)staff_kind,
+        sign_staff_member((int)player_team, (int)staff_kind,
             find_department_head((int)staff_kind, (int)player_team), the_skill);
     }
     switch(switchval_2) {

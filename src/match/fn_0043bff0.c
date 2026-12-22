@@ -11,7 +11,7 @@ extern char title_buffer;
 extern int app_instance;
 extern short game_difficulty;
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 int draw_team_selection_row(int row, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 int sprintf();

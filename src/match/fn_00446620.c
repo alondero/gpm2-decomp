@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00446620.
 
 int draw_page_background(char background);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 int draw_select_team_row(unsigned int team, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 

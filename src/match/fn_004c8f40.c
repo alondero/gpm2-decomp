@@ -12,7 +12,7 @@ extern unsigned char season_number;
 extern unsigned char DAT_006adb21;
 extern unsigned char DAT_006adb80;
 
-void FUN_004c8f40(void)
+void give_champion_numbers(void)
 {
     int b;
     int driver_2;

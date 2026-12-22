@@ -3,6 +3,11 @@
 
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern short car_count;
 extern int panel_control;
 extern int active_control;
@@ -75,7 +80,7 @@ void car_details_panel_action(void)
         the_threshold = -1;
         for (shown_car = 0; shown_car < car_count; shown_car = shown_car + 1) {
             if (((car_is_drawn(shown_car) != 0) &&
-                (((cars[shown_car].position) | 0) <
+                ((cars[shown_car].position) <
                 cars[this_original].position)) &&
                 (the_threshold < cars[shown_car].position)) {
                 the_selection = shown_car;
@@ -92,7 +97,7 @@ void car_details_panel_action(void)
         for (shown_car = 0; shown_car < car_count; shown_car = shown_car + 1) {
             if (((car_is_drawn(shown_car) != 0) &&
                 (cars[this_original].position <
-                ((cars[shown_car].position) | 0))) &&
+                (cars[shown_car].position))) &&
                 (cars[shown_car].position < the_threshold)) {
                 the_selection = shown_car;
                 the_threshold = cars[shown_car].position;

@@ -8,9 +8,9 @@ extern char DAT_00692f9c[];
 extern int page_event;
 extern int toolbar_menu_control;
 extern int menu_chosen_call;
-extern int DAT_0069c8f8;
+extern int toolbar_menu_was_pressed;
 extern char menu_row;
-extern unsigned char DAT_0069c948;
+extern unsigned char toolbar_menu_was_entered;
 extern unsigned char drop_down_menu;
 extern char DAT_006e574c[];
 extern char ui_mode;
@@ -74,7 +74,7 @@ void toolbar_menu_panel_action(void)
             (*(int (*)(char, char))menu_chosen_call)(menu_row, (char)drop_down_menu);
             return;
         }
-        DAT_0069c8f8 = 1;
+        toolbar_menu_was_pressed = 1;
         if (menu_row != row_a) {
             menu_row = (*(unsigned char *)(toolbar_menu_lines + drop_down_menu) - 1 < menu_row ? *(unsigned char *)(toolbar_menu_lines + drop_down_menu) - 1 : menu_row) > -1 ? (*(unsigned char *)(toolbar_menu_lines + drop_down_menu) - 1 < menu_row ? *(unsigned char *)(toolbar_menu_lines + drop_down_menu) - 1 : menu_row) : -1;
             if (row_a != -1) {
@@ -95,14 +95,14 @@ void toolbar_menu_panel_action(void)
                 else {
                     menu_row = *(char *)(DAT_00692f9c + (active_control << 6));
                 }
-                DAT_0069c948 = 1;
+                toolbar_menu_was_entered = 1;
             }
             else {
                 menu_row = 0xff;
-                DAT_0069c948 = 1;
+                toolbar_menu_was_entered = 1;
             }
             if (ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) {
-                DAT_0069c8f8 = 1;
+                toolbar_menu_was_pressed = 1;
             }
         }
         else {
@@ -111,7 +111,7 @@ void toolbar_menu_panel_action(void)
             }
         }
         if (ui_mode == 0xa ? panel_event == 5 : page_event == 5) {
-            DAT_0069c8f8 = 1;
+            toolbar_menu_was_pressed = 1;
             if (menu_row == -1) {
                 close_toolbar_menu();
                 (*(int (*)(char, char))menu_chosen_call)(menu_row, (char)drop_down_menu);
@@ -124,7 +124,7 @@ void toolbar_menu_panel_action(void)
         if (menu_row != -1) {
             draw_toolbar_menu_row(menu_row, 1);
         }
-        if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && DAT_0069c948 == 1 && DAT_0069c8f8 != 0) {
+        if ((ui_mode == 0xa ? panel_event == 4 : page_event == 4) && toolbar_menu_was_entered == 1 && toolbar_menu_was_pressed != 0) {
             close_toolbar_menu();
             (*(int (*)(char, char))menu_chosen_call)(menu_row, (char)drop_down_menu);
         }

@@ -1,6 +1,18 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004d6ed0.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern int saved_screen;
 extern int framebuffer;
 extern double DAT_007140d8;
@@ -70,7 +82,7 @@ void FUN_004d6ed0(void)
             for (; *(double *)local_33 < DAT_007140f8; *(double *)local_33 = *(double *)local_33 + DAT_007140e0) {
                 local_20 = (double)abs((int)(*(double *)local_33 - *(double *)local_14));
                 local_1 = (double)abs((int)(*(double *)local_3 - *(double *)local_18));
-                *(double *)local_26 = local_20 * (local_20 + 0) + local_1 * local_1;
+                *(double *)local_26 = local_20 * local_20 + local_1 * local_1;
                 *(double *)local_26 = sqrt(*(int *)local_26, local_31);
                 *(double *)local_25 = asin(local_1 / *(double *)local_26);
                 local_24 = acos(local_20 / *(double *)local_26);
@@ -78,13 +90,13 @@ void FUN_004d6ed0(void)
                 local_1 = sin(*(int *)local_25, local_19) * *(double *)local_26;
                 local_20 = cos(*(int *)local_25, local_19) * *(double *)local_26;
                 local_8 = local_20 + *(double *)local_14;
-                local_2c = (local_1 + 0) + *(double *)local_18;
+                local_2c = local_1 + *(double *)local_18;
                 if (local_8 < DAT_007140d8 || local_2c < DAT_007140d8 || local_8 > DAT_007140f8 || local_2c > DAT_007140f0) {
                 }
                 else {
                     local_5 = (int)local_2c * 0x280;
                     local_5 += (int)local_8;
-                    *(char *)(local_5 * 1 + the_screen) = *(char *)(local_7 + saved_screen);
+                    *(char *)(local_5 + the_screen) = *(char *)(local_7 + saved_screen);
                 }
                 local_7++;
             }

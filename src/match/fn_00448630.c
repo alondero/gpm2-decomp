@@ -15,7 +15,7 @@ int draw_team_to_play_panel(void);
 int team_to_play_panel_action(void);
 int add_customise_buttons(unsigned char buttons);
 
-void show_team_to_play_panel(unsigned int param_1)
+void show_team_to_play_panel(unsigned int kind)
 {
     int title;
 
@@ -28,5 +28,5 @@ void show_team_to_play_panel(unsigned int param_1)
     add_customise_buttons(1);
     show_panel(0);
     MessageBeep(0x10);
-    team_to_play_kind = param_1;
+    team_to_play_kind = kind;
 }

@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004091c0.
 
 extern int picture_target;
-extern int DAT_006be6e0;
+extern int picture_target_start;
 extern int framebuffer;
 
 void draw_picture(int picture, int x, int y, int width, int height, int pictures)
@@ -17,7 +17,7 @@ void draw_picture(int picture, int x, int y, int width, int height, int pictures
     }
     else {
         picture_target = framebuffer;
-        DAT_006be6e0 = framebuffer;
+        picture_target_start = framebuffer;
         if (x < 0) {
         }
         else {
@@ -33,8 +33,8 @@ void draw_picture(int picture, int x, int y, int width, int height, int pictures
                         pictures += height * width * picture;
                         picture_target += y * 0x280 + x;
                         local_8 = picture_target;
-                        for (j = 0; (height + 0) > j; j++) {
-                            for (i = 0; (width + 0) > i; i++) {
+                        for (j = 0; height > j; j++) {
+                            for (i = 0; width > i; i++) {
                                 if (*(unsigned char *)(pictures) != 0) {
                                     *(char *)(picture_target) = *(char *)(pictures);
                                 }

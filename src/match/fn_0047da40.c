@@ -13,7 +13,7 @@ extern int main_window;
 extern int app_instance;
 extern char goods_flags[];
 extern int show_message();
-extern int FUN_0047de60();
+extern int licence_is_not_needed();
 extern int money_text();
 extern int send_mail();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
@@ -61,7 +61,7 @@ int agree_licence(int team, int goods, int amount, char races)
             return 0;
         }
     }
-    result_2 = FUN_0047de60(team, goods);
+    result_2 = licence_is_not_needed(team, goods);
     if (result_2 == 0) {
         LoadStringA(app_instance, 0x1fa7, (int)text_buffer, 0xff);
         this_format = (int)text_buffer;

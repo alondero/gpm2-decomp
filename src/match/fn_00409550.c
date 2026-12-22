@@ -3,7 +3,7 @@
 
 extern int framebuffer;
 
-void FUN_00409550(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+void draw_highlighted_picture(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
     int screen;
     int this_screen;
@@ -26,8 +26,8 @@ void FUN_00409550(int param_1, int param_2, int param_3, int param_4, int param_
                     param_6 += param_5 * param_4 * param_1;
                     this_screen += param_3 * 0x280 + param_2;
                     screen = this_screen;
-                    for (j = 0; (param_5 + 0) > j; j++) {
-                        for (i = 0; (param_4 + 0) > i; i++) {
+                    for (j = 0; param_5 > j; j++) {
+                        for (i = 0; param_4 > i; i++) {
                             if (*(unsigned char *)(param_6) == 0xe) {
                                 *(char *)(this_screen) = 0xb;
                             }

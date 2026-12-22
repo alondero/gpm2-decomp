@@ -4,7 +4,7 @@
 int finish_network_transfer();
 int start_network_transfer();
 
-void FUN_00502580()
+void tell_players_ready()
 {
     int header[6];
 

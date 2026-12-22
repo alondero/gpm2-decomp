@@ -89,7 +89,7 @@ void resume_saved_session(void)
             load_backdrop("dumgame.pcx", 0x104);
             break;
         }
-        (*(unsigned char *)((char *)&team_bar_shown + 0)) = 0;
+        (*(unsigned char *)((char *)&team_bar_shown)) = 0;
         add_system_menu();
     }
     else {

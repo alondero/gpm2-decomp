@@ -20,7 +20,7 @@ int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
 int draw_negotiation_strip(void);
-int draw_contract_details(int param_1, unsigned int text, unsigned int races);
+int draw_contract_details(int supplier, unsigned int text, unsigned int races);
 int sprintf();
 
 void draw_security_contract_page(void)

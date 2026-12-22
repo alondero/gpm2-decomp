@@ -4,14 +4,10 @@
 #include "chassis.h"
 #include "team.h"
 
+extern int unused_0;
 extern int page_choice_1;
 extern int page_choice_2;
-extern int DAT_006abbc6;
-extern int DAT_006abf7c;
-extern int DAT_006abfe6;
-extern int DAT_006ac066;
 extern char DAT_006b4780[];
-extern char DAT_006b603c[];
 extern char text_buffer[];
 extern short player_team;
 extern char title_buffer[];
@@ -43,12 +39,12 @@ int read_car_setup(int file)
     local_8 = 0;
     this_buffer = (int)(DAT_006b4780 + 0x17a0);
     _lread(file, this_buffer, 0x90);
-    *(struct chassis *)(DAT_006b603c + 4) = chassis[page_choice_1][page_choice_2];
+    chassis[14][2] = chassis[page_choice_1][page_choice_2];
     the_part = (int)(DAT_006b4780 + 0x18c0);
-    DAT_006abf7c = teams[page_choice_1].cash;
-    DAT_006abfe6 = teams[page_choice_1].race_ledger[15];
-    DAT_006ac066 = teams[page_choice_1].year_ledger[15];
-    DAT_006abbc6 = teams[page_choice_1].mechanics.available;
+    teams[14].cash = teams[page_choice_1].cash;
+    teams[14].race_ledger[15] = teams[page_choice_1].race_ledger[15];
+    teams[14].year_ledger[15] = teams[page_choice_1].year_ledger[15];
+    teams[14].mechanics.available = teams[page_choice_1].mechanics.available;
     work_3 = setup_change_work(this_buffer, the_part);
     if (mechanics_have_work(page_choice_1, work_3) == 0) {
         LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);
@@ -59,10 +55,10 @@ int read_car_setup(int file)
     }
     else {
         take_mechanics_work(page_choice_1, work_3);
-        teams[page_choice_1].mechanics.available = DAT_006abbc6;
-        teams[page_choice_1].cash = DAT_006abf7c;
-        teams[page_choice_1].race_ledger[15] = DAT_006abfe6;
-        teams[page_choice_1].year_ledger[15] = DAT_006ac066;
+        teams[page_choice_1].mechanics.available = teams[14].mechanics.available;
+        teams[page_choice_1].cash = teams[14].cash;
+        teams[page_choice_1].race_ledger[15] = teams[14].race_ledger[15];
+        teams[page_choice_1].year_ledger[15] = teams[14].year_ledger[15];
         *(short *)(the_part + 0x2a) = *(short *)(this_buffer + 0x2a);
         *(short *)(the_part + 0x16) = *(short *)(this_buffer + 0x16);
         *(short *)(the_part + 0x18) = *(short *)(this_buffer + 0x18);
@@ -77,7 +73,7 @@ int read_car_setup(int file)
         *(short *)(the_part + 0x72) = *(short *)(this_buffer + 0x72);
         *(short *)(the_part + 0x76) = *(short *)(this_buffer + 0x76);
         *(short *)(the_part + 0x74) = chassis_parts_score(page_choice_1, page_choice_2);
-        chassis[page_choice_1][page_choice_2] = *(struct chassis *)(DAT_006b603c + 4);
+        chassis[page_choice_1][page_choice_2] = chassis[14][2];
         chassis[page_choice_1][page_choice_2].weight = chassis_parts_score(page_choice_1, page_choice_2);
         clear_car_report(player_team, page_choice_2);
         LoadStringA(app_instance, 0x1af8, (int)title_buffer, 0xff);

@@ -20,7 +20,7 @@ extern int show_link_play_panel();
 
 void difficulty_panel_action(void)
 {
-    int local_4;
+    int text_number;
 
     switch (panel_control) {
     case 0:
@@ -56,10 +56,10 @@ void difficulty_panel_action(void)
         difficulty_panel_action();
         return;
     default:
-        local_4 = *(int *)page_choice_1;
+        text_number = *(int *)page_choice_1;
         *(int *)page_choice_1 = panel_control - 2;
-        if (*(int *)page_choice_1 != local_4) {
-            draw_wide_button(panel_controls[local_4 + 2].left, panel_controls[local_4 + 2].top, 4, 0, 0x1cbb, local_4, 1);
+        if (*(int *)page_choice_1 != text_number) {
+            draw_wide_button(panel_controls[text_number + 2].left, panel_controls[text_number + 2].top, 4, 0, 0x1cbb, text_number, 1);
             draw_wide_button(panel_controls[*(int *)page_choice_1 + 2].left, panel_controls[*(int *)page_choice_1 + 2].top, 4, 1, 0x1cbb, *(int *)page_choice_1, 1);
         }
         return;

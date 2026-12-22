@@ -38,7 +38,7 @@ struct window {
     int page_width;                     /* +0x0054 */
     int page_height;                    /* +0x0058 */
     struct control controls[190];       /* +0x005c */
-    char field_2fdc[50];                /* +0x2fdc */
+    char page_data[50];                 /* +0x2fdc copy of kept_page_data */
     char text[190][50];                 /* +0x300e */
     int toolbar_pictures;               /* +0x552a kept while another window is active */
     char unknown_552e[16];              /* +0x552e */

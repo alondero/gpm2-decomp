@@ -10,15 +10,15 @@ extern unsigned char session_type;
 extern short two_cars_view_on;
 extern unsigned short game_options;
 extern int wanted_music;
-extern int DAT_00719388;
-extern int DAT_0071938c;
-extern int DAT_00719390;
-extern int DAT_00719394;
-extern int DAT_00719398;
-extern int DAT_0071939c;
-extern int DAT_007193a0;
-extern int DAT_007193a4;
-extern int DAT_007193a8;
+extern int next_pits_phrase;
+extern int next_penalty_phrase;
+extern int next_flag_phrase;
+extern int next_lost_place_phrase;
+extern int next_overtaking_phrase;
+extern int next_spin_phrase;
+extern int next_engine_phrase;
+extern int next_tyre_phrase;
+extern int next_crash_phrase;
 extern int play_speech();
 extern int add_d_sound();
 extern int add_and_sound();
@@ -238,10 +238,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_2 < 0) {
                 return;
             }
-            number = DAT_00719388;
-            DAT_00719388++;
-            if (DAT_00719388 > 5) {
-                DAT_00719388 = 1;
+            number = next_pits_phrase;
+            next_pits_phrase++;
+            if (next_pits_phrase > 5) {
+                next_pits_phrase = 1;
             }
             switch (number) {
             case 3:
@@ -258,10 +258,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_2 < 0) {
                 return;
             }
-            number = DAT_0071938c;
-            DAT_0071938c++;
-            if (DAT_0071938c > 5) {
-                DAT_0071938c = 2;
+            number = next_penalty_phrase;
+            next_penalty_phrase++;
+            if (next_penalty_phrase > 5) {
+                next_penalty_phrase = 2;
             }
             switch (number) {
             case 4:
@@ -283,10 +283,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_2 < 0) {
                 return;
             }
-            number = DAT_00719390;
-            DAT_00719390++;
-            if (DAT_00719390 > 5) {
-                DAT_00719390 = 1;
+            number = next_flag_phrase;
+            next_flag_phrase++;
+            if (next_flag_phrase > 5) {
+                next_flag_phrase = 1;
             }
             add_fcheq_sound(number, 0);
             break;
@@ -294,10 +294,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_2 < 0) {
                 return;
             }
-            number = DAT_00719394;
-            DAT_00719394++;
-            if (DAT_00719394 > 6) {
-                DAT_00719394 = 1;
+            number = next_lost_place_phrase;
+            next_lost_place_phrase++;
+            if (next_lost_place_phrase > 6) {
+                next_lost_place_phrase = 1;
             }
             switch (number) {
             case 1:
@@ -315,10 +315,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_2 < 0) {
                 return;
             }
-            number = DAT_00719398;
-            DAT_00719398++;
-            if (DAT_00719398 > 0xc) {
-                DAT_00719398 = 7;
+            number = next_overtaking_phrase;
+            next_overtaking_phrase++;
+            if (next_overtaking_phrase > 0xc) {
+                next_overtaking_phrase = 7;
             }
             add_d_sound(number_2, 0);
             add_fover_sound(number, 1, 0);
@@ -327,10 +327,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_2 < 0) {
                 return;
             }
-            number = DAT_0071939c;
-            DAT_0071939c++;
-            if (DAT_0071939c > 9) {
-                DAT_0071939c = 1;
+            number = next_spin_phrase;
+            next_spin_phrase++;
+            if (next_spin_phrase > 9) {
+                next_spin_phrase = 1;
             }
             switch (number) {
             case 4:
@@ -355,10 +355,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_2 < 0) {
                 return;
             }
-            number = DAT_007193a0;
-            DAT_007193a0++;
-            if (DAT_007193a0 > 7) {
-                DAT_007193a0 = 1;
+            number = next_engine_phrase;
+            next_engine_phrase++;
+            if (next_engine_phrase > 7) {
+                next_engine_phrase = 1;
             }
             switch (number) {
             case 1:
@@ -386,10 +386,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_2 < 0) {
                 return;
             }
-            number = DAT_007193a4;
-            DAT_007193a4++;
-            if (DAT_007193a4 > 5) {
-                DAT_007193a4 = 1;
+            number = next_tyre_phrase;
+            next_tyre_phrase++;
+            if (next_tyre_phrase > 5) {
+                next_tyre_phrase = 1;
             }
             switch (number) {
             case 1:
@@ -416,10 +416,10 @@ void play_commentary(int kind, int flags, int number, int number_2, int number_3
             if (number_3 < 0) {
                 return;
             }
-            number = DAT_007193a8;
-            DAT_007193a8++;
-            if (DAT_007193a8 > 9) {
-                DAT_007193a8 = 1;
+            number = next_crash_phrase;
+            next_crash_phrase++;
+            if (next_crash_phrase > 9) {
+                next_crash_phrase = 1;
             }
             switch (number) {
             case 1:

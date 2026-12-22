@@ -8,7 +8,7 @@ extern char weather_now;
 extern unsigned char session_type;
 extern short minimum_weight;
 
-void FUN_004952d0(int car)
+void work_out_car_score(int car)
 {
     char condition;
     int local_8c_p;

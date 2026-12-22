@@ -21,7 +21,7 @@ void draw_panel_box(int x, int y, int tiles_across, int tiles_down, unsigned int
     glyph_y = y;
     draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     glyph_index = glyph_index + 1;
-    for (i = 0; (i + 0) < tiles_across; i = i + 1) {
+    for (i = 0; i < tiles_across; i = i + 1) {
         glyph_x = glyph_x + 0x20;
         draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     }
@@ -34,7 +34,7 @@ void draw_panel_box(int x, int y, int tiles_across, int tiles_down, unsigned int
         glyph_y = glyph_y + 0x20;
         draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
         glyph_index = 4;
-        for (i = 0; (i + 0) < tiles_across; i = i + 1) {
+        for (i = 0; i < tiles_across; i = i + 1) {
             glyph_x = glyph_x + 0x20;
             draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
         }
@@ -47,7 +47,7 @@ void draw_panel_box(int x, int y, int tiles_across, int tiles_down, unsigned int
     glyph_y = glyph_y + 0x20;
     draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     glyph_index = 7;
-    for (i = 0; (i + 0) < tiles_across; i = i + 1) {
+    for (i = 0; i < tiles_across; i = i + 1) {
         glyph_x = glyph_x + 0x20;
         draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     }

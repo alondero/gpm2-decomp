@@ -4,7 +4,6 @@
 #include "team.h"
 
 extern int unused_0;
-extern int unused_1;
 extern unsigned char rolled_teams;
 extern unsigned char teams_by_points;
 extern unsigned int page_choice_1;
@@ -29,7 +28,7 @@ void sort_teams_by_points(void)
         }
     }
     qsort(table_7, page_choice_1, 6, compare_unsigned);
-    for (the_team = 0; the_team < ((int)page_choice_1 + 0); the_team = the_team + 1) {
+    for (the_team = 0; the_team < ((int)page_choice_1); the_team = the_team + 1) {
         *(unsigned char **)(&teams_by_points + the_team * 4) =
             &teams[(unsigned int)table_7[the_team * 6 + 4]];
         (&rolled_teams)[the_team] = table_7[the_team * 6 + 4];

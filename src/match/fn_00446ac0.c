@@ -16,7 +16,7 @@ int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int fon
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int param_6, int redraw)
+void draw_wide_button(int x, int y, int tiles, int pressed, int first_text, int text_number, int redraw)
 {
     int the_text;
 
@@ -40,7 +40,7 @@ void draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int par
     glyph_x = glyph_x + 0x20;
     draw_shadowed_picture(glyph_index, glyph_x, glyph_y, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
-    LoadStringA(app_instance, param_6 + param_5, &text_buffer, 0xff);
+    LoadStringA(app_instance, text_number + first_text, &text_buffer, 0xff);
     the_text = (int)&text_buffer;
     draw_centred_text(the_text, (unsigned int)(pressed != 0) - tiles * 0x10 + glyph_x,
         (unsigned int)(pressed != 0) + glyph_y + 6, 0);

@@ -25,7 +25,7 @@ void draw_select_car_panel(void)
     for (b = 0; b < 0x1a; b++) {
         the_driver = teams[b >> 1].race_driver[b & 1];
         if (the_driver >= 0) {
-            if ((page_choice_2 - 2 + 0) == count_8) {
+            if ((page_choice_2 - 2) == count_8) {
                 this_color = 100;
             } else {
                 this_color = 11;

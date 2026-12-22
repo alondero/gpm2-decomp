@@ -42,7 +42,7 @@ void renew_computer_sponsors(void)
                         (unsigned char)(races_in_season - race_index) + 1;
                     teams[player_team].sponsor_races[the_choice] =
                         (unsigned char)(races_in_season - race_index) + 1;
-                    teams[player_team].field_2c2[the_choice] = 0;
+                    teams[player_team].sponsor_is_one_off[the_choice] = 0;
                 }
             }
         }

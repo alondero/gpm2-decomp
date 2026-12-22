@@ -1,6 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00408c30.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern int thin_font;
 extern char big_font[];
 extern char font_15[];
@@ -78,18 +85,18 @@ void draw_font_letter(char colour, char font, int width, int height)
         if (glyph_y < 0) {
         }
         else {
-            if (((&height)[0] + 0) + glyph_y > 0x1cb) {
+            if (height + glyph_y > 0x1cb) {
             }
             else {
-                if (((&width)[0] + 0) + glyph_x > 0x27f) {
+                if (width + glyph_x > 0x27f) {
                     draw_letter_pixels(the_picture, (unsigned char)colour, width, height);
                 }
                 else {
                     the_picture += (int)((unsigned int)height * width) * glyph_index;
                     this_screen += glyph_y * 0x280 + glyph_x;
                     screen = this_screen;
-                    for (k = 0; ((&height)[0] + 0) > k; k++) {
-                        for (j = 0; ((&width)[0] + 0) > j; j++) {
+                    for (k = 0; height > k; k++) {
+                        for (j = 0; width > j; j++) {
                             if (*(unsigned char *)(the_picture) == 0xf) {
                                 *(char *)(this_screen) = colour;
                             }

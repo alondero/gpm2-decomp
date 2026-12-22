@@ -19,13 +19,13 @@ int draw_difficulty_panel(void);
 int difficulty_panel_action(void);
 int add_customise_buttons(unsigned char buttons);
 
-void show_difficulty_panel(unsigned int param_1)
+void show_difficulty_panel(unsigned int kind)
 {
     int title;
 
     int value_2;
 
-    difficulty_panel_kind = param_1;
+    difficulty_panel_kind = kind;
     page_choice_1 = (int)game_difficulty;
     LoadStringA(app_instance, 0x3b0f, &text_buffer, 0xff);
     title = (int)&text_buffer;

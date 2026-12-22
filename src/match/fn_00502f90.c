@@ -5,7 +5,7 @@ extern char session_started;
 void enter_race();
 void wait_to_enter_race();
 
-void FUN_00502f90(int *param_1, int *param_2, char *param_3)
+void enter_race_answered(int *param_1, int *param_2, char *param_3)
 {
     int pp;
     int mm;

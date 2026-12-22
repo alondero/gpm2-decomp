@@ -3,7 +3,7 @@
 
 int poll_link_messages();
 
-void __stdcall FUN_005389e0(int a)
+void __stdcall link_poll_loop(int a)
 {
     while (1) {
         poll_link_messages();

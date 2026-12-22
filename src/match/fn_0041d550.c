@@ -16,14 +16,14 @@ int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned in
 int atol();
 int sprintf();
 
-void set_salary_fields(int param_1)
+void set_salary_fields(int read_first)
 {
     int i;
 
     i = 1;
     switch(staff_kind) {
     case 4:
-        if (param_1 != 0) {
+        if (read_first != 0) {
             for (i = 1; i < 6; i = i + 1) {
                 *(long *)(&DAT_006b3d56 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
@@ -39,7 +39,7 @@ void set_salary_fields(int param_1)
         draw_department_wages(2);
         break;
     case 5:
-        if (param_1 != 0) {
+        if (read_first != 0) {
             for (; i < 6; i = i + 1) {
                 *(long *)(&DAT_006ac506 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
@@ -55,7 +55,7 @@ void set_salary_fields(int param_1)
         draw_department_wages(2);
         break;
     case 6:
-        if (param_1 != 0) {
+        if (read_first != 0) {
             for (; i < 6; i = i + 1) {
                 *(long *)(&DAT_006ad176 + (5 - i) * 4 + page_subject * 0x4c) = atol(&page_text + i * 0x32);
             }
@@ -71,7 +71,7 @@ void set_salary_fields(int param_1)
         draw_department_wages(2);
         break;
     case 7:
-        if (param_1 != 0) {
+        if (read_first != 0) {
             for (; i < 6; i = i + 1) {
                 *(long *)(&DAT_0069d268 + (5 - i) * 4 + page_subject * 0x4e) = atol(&page_text + i * 0x32);
             }

@@ -5,7 +5,7 @@ extern int game_identifier;
 extern int network_game;
 int memset();
 
-int list_direct_play_sessions(int param_1, int param_2, int param_3, int param_4)
+int list_direct_play_sessions(int timeout, int call, int context, int flags)
 {
     struct copy16 {
         int data[4];
@@ -23,7 +23,7 @@ int list_direct_play_sessions(int param_1, int param_2, int param_3, int param_4
         aa.guid = *(struct copy16 *)game_identifier;
     }
     if (network_game != 0) {
-        aa.result = (*(int (__stdcall **)(int, int *, int, int, int, int))(*(int *)network_game + 0x34))(network_game, &aa, param_1, param_2, param_3, param_4);
+        aa.result = (*(int (__stdcall **)(int, int *, int, int, int, int))(*(int *)network_game + 0x34))(network_game, &aa, timeout, call, context, flags);
     }
     return aa.result;
 }

@@ -28,5 +28,5 @@ void draw_insurance_costs(void)
     the_text = (int)&text_buffer;
     x_2 = draw_panel_text(the_text, 0x22, 0x112, 0, 0xdc);
     text_colour = 0xb;
-    draw_money("", teams[(&player_team)[0]].insurance_cost, x_2, 0x112, 0);
+    draw_money("", teams[player_team].insurance_cost, x_2, 0x112, 0);
 }

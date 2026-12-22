@@ -6,7 +6,7 @@
 extern short car_count;
 extern short track_points;
 
-void FUN_004a0b20(int car, unsigned short *param_2)
+void find_cars_around(int car, unsigned short *param_2)
 {
     int local_8;
     int other_car_7;

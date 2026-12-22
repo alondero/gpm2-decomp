@@ -4,6 +4,14 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern char DAT_0069ec20;
 
 void work_out_insurance(unsigned int team)
@@ -47,6 +55,6 @@ void work_out_insurance(unsigned int team)
         }
     }
     teams[team].insurance_cost =
-        (teams[team].insurance_premium[1] * 1) + (teams[team].insurance_premium[0] * 1) +
+        teams[team].insurance_premium[1] + teams[team].insurance_premium[0] +
         teams[team].insurance_premium[2] + 0x3d09;
 }

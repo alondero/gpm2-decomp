@@ -20,9 +20,9 @@ extern unsigned int movie_last_frame;
 extern unsigned int movie_height;
 extern unsigned int window_dc;
 extern unsigned int movie;
-extern unsigned short _DAT_005b0478;
-extern unsigned short _DAT_005b047a;
-extern unsigned int _DAT_005b04b4;
+extern unsigned short unread_movie_number_1;
+extern unsigned short unread_movie_number_2;
+extern unsigned int movie_played_to_end;
 extern unsigned int movie_flags;
 int start_movie_timer(void);
 int open_movie(int buffer, char *text);
@@ -41,7 +41,7 @@ play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned i
 
     stop_movie(0);
     movie_finished_call = callback;
-    _DAT_005b04b4 = 0;
+    movie_played_to_end = 0;
     movie_loops = 0;
     movie_flags = flags;
     iVar1 = open_movie(&movie_header, name);
@@ -52,16 +52,16 @@ play_movie(char *name, unsigned int script, int rate, unsigned int x, unsigned i
         }
         WinGSetDIBColorTable(window_dc, 0, 0x100, &movie_palette);
         if ((flags & 0x200) != 0) {
-            _DAT_005b0478 = 0;
-            _DAT_005b047a = 0;
+            unread_movie_number_1 = 0;
+            unread_movie_number_2 = 0;
             movie_screen_x = 0xa0;
             movie_screen_y = 0x82;
         }
         else {
             movie_screen_x = x;
             movie_screen_y = y;
-            _DAT_005b0478 = 0;
-            _DAT_005b047a = 0;
+            unread_movie_number_1 = 0;
+            unread_movie_number_2 = 0;
         }
         movie_x = 0;
         movie_y = 0;

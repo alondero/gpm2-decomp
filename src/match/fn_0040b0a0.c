@@ -8,8 +8,8 @@ extern char main_button_x;
 extern short main_icon_bar_x;
 extern char main_button_y;
 extern short main_icon_bar_y;
-extern char DAT_006b9550;
-extern unsigned char DAT_006ba645;
+extern char unread_main_page_number;
+extern unsigned char test_is_under_way;
 extern char secret_letters_typed;
 extern int main_button_pictures;
 extern int control_pictures;
@@ -22,7 +22,7 @@ int main_page_key(void);
 int load_icon_bar();
 int open_page(int draw, int handler, int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
-int FUN_0044e780(int value, int x, int y, int width, int height, int key);
+int add_menu_button_hotspot(int value, int x, int y, int width, int height, int key);
 int show_page(int flags);
 int disable_control(int control);
 int add_icon_bar();
@@ -39,15 +39,15 @@ void show_main_page(void)
     if (network_mode != 0) {
         load_icon_bar();
     }
-    DAT_006b9550 = race_index & 7;
+    unread_main_page_number = race_index & 7;
     secret_letters_typed = 0;
     random_music();
-    DAT_006ba645 = 0;
+    test_is_under_way = 0;
     page_context = 0;
     open_page((void *)draw_main_page, (void *)main_page_action, (void *)main_page_key);
     for (; i < 9; i = i + 1) {
         if ((unsigned char)(&toolbar_menu_lines)[i] > 1) {
-            FUN_0044e780(i, (int)*(short *)(&main_button_x + i * 2),
+            add_menu_button_hotspot(i, (int)*(short *)(&main_button_x + i * 2),
                 (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, i + 0x31);
         }
         else {
@@ -58,12 +58,12 @@ void show_main_page(void)
     }
     i = 9;
     if (1 < (unsigned char)(&toolbar_menu_lines)[i]) {
-        FUN_0044e780(0xfffffffe, (int)*(short *)(&main_button_x + i * 2),
+        add_menu_button_hotspot(0xfffffffe, (int)*(short *)(&main_button_x + i * 2),
             (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, 0x3d);
     }
     i = 10;
     if (1 < (unsigned char)(&toolbar_menu_lines)[i]) {
-        FUN_0044e780(0xfffffffd, (int)*(short *)(&main_button_x + i * 2),
+        add_menu_button_hotspot(0xfffffffd, (int)*(short *)(&main_button_x + i * 2),
             (int)*(short *)(&main_button_y + i * 2), 0x3c, 0x2c, 0x2d);
     }
     else {

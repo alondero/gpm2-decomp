@@ -12,7 +12,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
 int draw_goods_ticks(int redraw);
 int draw_merchandise_income(int redraw);
-int draw_goods_row(int row, int param_2, int redraw);
+int draw_goods_row(int row, int highlighted, int redraw);
 unsigned int draw_text_pair(unsigned int label, unsigned int text, unsigned int x, unsigned int y);
 
 void draw_merchandise_page(void)

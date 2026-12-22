@@ -13,7 +13,7 @@ extern char text_colour;
 extern int app_instance;
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char colour, unsigned int width, unsigned char flags);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 
 void draw_team_to_play_panel(void)
 {

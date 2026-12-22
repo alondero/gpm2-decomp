@@ -12,7 +12,7 @@ int allocate();
 void poke_packet();
 void release();
 
-int __stdcall FUN_00536f80(int dialog, int message, int wparam, int lparam)
+int __stdcall send_to_master_dialog(int dialog, int message, int wparam, int lparam)
 {
     int len;
     int ptr;

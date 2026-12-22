@@ -108,12 +108,12 @@ void draw_panel_control(int control, int flags)
         if (panel_controls[control].underline_width != 0) {
             draw_line(panel_controls[control].underline_x + x_2 - 1,
                 panel_controls[control].top + local_9 + 0x13,
-                (panel_controls[control].underline_width | 0) +
+                panel_controls[control].underline_width +
                 panel_controls[control].underline_x + x_2 - 1,
                 panel_controls[control].top + local_9 + 0x13, 10);
             draw_line(panel_controls[control].underline_x + x_2,
                 panel_controls[control].top + local_9 + 0x14,
-                (panel_controls[control].underline_width | 0) +
+                panel_controls[control].underline_width +
                 panel_controls[control].underline_x + x_2,
                 panel_controls[control].top + local_9 + 0x14, 0xb);
         }

@@ -16,7 +16,7 @@ extern int fgets();
 extern int fopen();
 extern int strlen();
 
-int __stdcall FUN_00505210(int handle, int message, int wparam, int lparam)
+int __stdcall chat_edit_proc(int handle, int message, int wparam, int lparam)
 {
 #pragma pack(push, 1)
     struct {

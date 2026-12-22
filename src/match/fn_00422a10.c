@@ -69,22 +69,22 @@ void staff_offer_page_action(void)
         the_letter_number = 0;
         switch (staff_kind) {
         case 4:
-            if (((&designers[page_choice_1].assistant_salary[4])[0] + 0) > atol((int)(page_text + 0x64))) {
+            if (designers[page_choice_1].assistant_salary[4] > atol((int)(page_text + 0x64))) {
                 the_letter_number = 1;
             }
             break;
         case 5:
-            if (((&engineers[page_choice_1].assistant_salary[4])[0] + 0) > atol((int)(page_text + 0x64))) {
+            if (engineers[page_choice_1].assistant_salary[4] > atol((int)(page_text + 0x64))) {
                 the_letter_number = 1;
             }
             break;
         case 6:
-            if ((mechanics[page_choice_1].assistant_salary[4] + 0) > atol((int)(page_text + 0x64))) {
+            if (mechanics[page_choice_1].assistant_salary[4] > atol((int)(page_text + 0x64))) {
                 the_letter_number = 1;
             }
             break;
         case 7:
-            if (((&commercial_managers[page_choice_1].assistant_salary[4])[0] + 0) > atol((int)(page_text + 0x64))) {
+            if (commercial_managers[page_choice_1].assistant_salary[4] > atol((int)(page_text + 0x64))) {
                 the_letter_number = 1;
             }
             break;

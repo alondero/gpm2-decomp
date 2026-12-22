@@ -31,15 +31,15 @@ int chassis_parts_score(int team, int seat);
 int draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw);
 int show_other_car_designs_panel(void);
 int show_copy_plans_panel(void);
-int open_acquire_part_panel(char param_1);
+int open_acquire_part_panel(char kind);
 int offer_new_chassis(int team, int seat);
 int return_to_car_report();
 int show_research_menu_page(void);
 int start_session(int session);
 int aid_wears_out(int line);
 int open_pit_stops_page(int team, int seat, int context);
-int send_race_action(int to_one, int car, int action, int param_4, int param_5);
-int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(int must_be_kept, int car, int action, int param_4, int param_5);
+int send_car_action(int must_be_kept, int car, int action, unsigned int param_4, unsigned int param_5);
 
 void driver_aids_page_action(void)
 {

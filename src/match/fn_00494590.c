@@ -15,7 +15,7 @@ extern int restore_track_area();
 extern int restore_area();
 extern int car_is_running();
 
-void draw_cars_on_track(int param_1, int redraw)
+void draw_cars_on_track(int clear_first, int redraw)
 {
     int y_2;
     int local_4;
@@ -39,7 +39,7 @@ void draw_cars_on_track(int param_1, int redraw)
         }
         else {
             for (this_car = 0; car_count > this_car; this_car++) {
-                if (param_1 != 0 && car_is_running(this_car) != 0 && cars[this_car].hidden == 0) {
+                if (clear_first != 0 && car_is_running(this_car) != 0 && cars[this_car].hidden == 0) {
                     i = cars[this_car].x - 4;
                     j = cars[this_car].y - 4;
                     i = (i < 0x26a ? i : 0x26a) > 0 ? (i < 0x26a ? i : 0x26a) : 0;

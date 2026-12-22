@@ -104,8 +104,8 @@ void show_customise_engine_panel(int choice)
 LOOP0_DONE:
     if (page_choice_2 == 5) {
         for (the_row = 0; the_row < count_8; the_row = the_row + 1) {
-            add_panel_control(1, "", 0x19a, (this_step | 0) * the_row + 0x2b, 2, 0x2d, 0xe, 0, 0x10);
-            add_panel_control(2, "", 0x1fe, (this_step | 0) * the_row + 0x2b, 2, 0x3d, 0xe, 0, 8);
+            add_panel_control(1, "", 0x19a, this_step * the_row + 0x2b, 2, 0x2d, 0xe, 0, 0x10);
+            add_panel_control(2, "", 0x1fe, this_step * the_row + 0x2b, 2, 0x3d, 0xe, 0, 8);
         }
     LOOP1_DONE:
         ;

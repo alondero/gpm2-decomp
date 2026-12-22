@@ -12,7 +12,7 @@ int hire_assistant(unsigned int role, int person);
 int memcpy();
 int strcpy();
 
-void FUN_004cd6a0(unsigned int team, int role, int param_3, int person)
+void sign_staff_member(unsigned int team, int role, int param_3, int person)
 {
     unsigned char *puVar2;
 

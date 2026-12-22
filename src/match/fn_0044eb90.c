@@ -17,7 +17,7 @@ extern int draw_text();
 extern int draw_line();
 extern int draw_picture();
 extern int draw_shadowed_picture();
-extern int FUN_00409980();
+extern int draw_tinted_picture();
 extern int draw_toolbar_button();
 extern int refresh_area();
 extern int show_area();
@@ -141,10 +141,10 @@ void draw_control(int control, int flags)
             else {
                 if (page_controls[control].value == 0x81) {
                     if (picture_6 >= 0) {
-                        FUN_00409980(picture_6, f, h, 0x3c, 0x2c, toolbar_pictures, 0xe);
+                        draw_tinted_picture(picture_6, f, h, 0x3c, 0x2c, toolbar_pictures, 0xe);
                     }
                     else {
-                        FUN_00409980(-picture_6 - 1, f, h, 0x3c, 0x2c, large_buttons, 0xe);
+                        draw_tinted_picture(-picture_6 - 1, f, h, 0x3c, 0x2c, large_buttons, 0xe);
                     }
                 }
                 else {

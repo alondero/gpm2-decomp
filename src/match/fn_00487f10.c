@@ -10,7 +10,7 @@ extern int unused_0;
 extern int network_mode;
 extern int DAT_00638ba8;
 extern char grid_slots[];
-extern unsigned char DAT_00651240;
+extern unsigned char session_was_begun_early;
 extern char grid_is_set;
 extern short laps_to_run;
 extern short car_count;
@@ -101,7 +101,7 @@ void line_up_grid(void)
                 fit_weather_tyres(_f.car);
                 _f.i = session_track.laps;
             }
-            if (grid_is_set == 0 || DAT_00651240 == 1) {
+            if (grid_is_set == 0 || session_was_begun_early == 1) {
                 for (_f.j = 0; _f.j < 4; _f.j++) {
                     ((char (*)[1542])(DAT_00638ba8 + 0x5e))[_f.car][_f.j] = 0xff;
                 }

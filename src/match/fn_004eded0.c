@@ -8,9 +8,10 @@
 #undef WinGBitBlt
 #undef WinGStretchBlt
 
+extern int unused_0;
 extern unsigned int movie_dc;
 extern int movie_script;
-extern int DAT_005b04a4[];
+extern int movie_caption_lines[];
 extern int movie_frame;
 extern int movie_screen_x;
 extern char movie_flags;
@@ -44,8 +45,8 @@ int next_movie_frame(void)
                 i = read_movie_frame(frame_2, this_size);
                 if (i >= 0) {
                     i = draw_movie_frame(buffer, frame_2[0]);
-                    if (movie_script != 0 && (movie_frame + 0 == movie_script_frame)) {
-                        for (i = 0; (DAT_005b04a4[0] + 0x40000000 - 0x40000000) > i; i = i + 1) {
+                    if (movie_script != 0 && (movie_frame == movie_script_frame)) {
+                        for (i = 0; (movie_caption_lines[0] + 0x40000000 - 0x40000000) > i; i = i + 1) {
                         }
                     }
                 }

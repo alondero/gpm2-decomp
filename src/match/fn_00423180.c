@@ -6,10 +6,7 @@
 
 extern int unused_0;
 extern int page_choice_2;
-extern int DAT_006b74a8;
-extern int DAT_006b74b0;
-extern int DAT_006b74b8;
-extern int DAT_006b74d0;
+extern int sponsor_order;
 extern short player_team;
 extern char staff_kind;
 extern int count_assistants();
@@ -101,11 +98,11 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         if (_f.salary < salary_2) {
             staff_kind = (char)role;
             find_salary_ranges();
-            _f.local_18 = DAT_006b74b0 >> 2;
+            _f.local_18 = (&sponsor_order)[32] >> 2;
             _f.local_18 = (teams[_f.team].position >> 2) * _f.local_18;
             _f.local_18 = _f.local_18 / 0x20;
-            _f.local_18 += DAT_006b74a8;
-            if (((&salary_2)[0] + 0) < _f.local_18) {
+            _f.local_18 += (&sponsor_order)[30];
+            if ((salary_2 + 0) < _f.local_18) {
                 return 7;
             }
             _f.local_18 = (teams[_f.team].position - teams[_f.team].last_position) + 1;
@@ -132,7 +129,7 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
         if (races < 1) {
             return 0xa;
         }
-        if (((&race_bonus_2)[0] + 0) < _f.race_bonus || ((&championship_bonus_2)[0] + 0) < _f.championship_bonus) {
+        if ((race_bonus_2 + 0) < _f.race_bonus || ((&championship_bonus_2)[0] + 0) < _f.championship_bonus) {
             return 5;
         }
     }
@@ -188,13 +185,13 @@ int staff_reply(int team, int role, int person, int salary_2, int races, int rac
             if (race_bonus_2 > 9) {
             }
             else {
-                if ((unsigned int)((unsigned int)(teams[_f.team].sponsor_income * race_bonus_2) / 0x64) < DAT_006b74b8 * 0x4b / 0x64) {
+                if ((unsigned int)((unsigned int)(teams[_f.team].sponsor_income * race_bonus_2) / 0x64) < (&sponsor_order)[34] * 0x4b / 0x64) {
                     return 5;
                 }
             }
         }
         else {
-            if (DAT_006b74b8 * 0x4b / 0x64 > race_bonus_2 || DAT_006b74d0 * 0x4b / 0x64 > championship_bonus_2) {
+            if ((&sponsor_order)[34] * 0x4b / 0x64 > race_bonus_2 || (&sponsor_order)[40] * 0x4b / 0x64 > championship_bonus_2) {
                 return 5;
             }
         }

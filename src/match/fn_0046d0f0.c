@@ -10,7 +10,7 @@ int unpack_car_setup(int buffer)
 
     the_team = *(int *)(buffer);
     buffer += 4;
-    local_1 = (int)(DAT_006b4780 + ((&*(int *)(buffer))[0] + 0) * 0x90 + the_team * 0x1b0);
+    local_1 = (int)(DAT_006b4780 + ((&*(int *)(buffer))[0]) * 0x90 + the_team * 0x1b0);
     buffer += 4;
     the_team = *(int *)(buffer);
     buffer += 4;

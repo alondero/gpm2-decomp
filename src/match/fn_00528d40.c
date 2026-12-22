@@ -30,7 +30,7 @@ extern int cooling_is_good_enough();
 extern int part_can_be_changed();
 extern int component_has_choice();
 extern int next_pit_lap();
-extern int FUN_0052a910();
+extern int tyre_temperature_level();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
@@ -290,7 +290,7 @@ void draw_car_data_page(void)
     _f.text_16 = (int)text_buffer;
     _f.x_3 = draw_text(_f.text_16, _f.x_2, _f.y, 0);
     text_colour = 0xb;
-    LoadStringA(app_instance, FUN_0052a910(focus_car) + 0x2761, (int)title_buffer, 0xff);
+    LoadStringA(app_instance, tyre_temperature_level(focus_car) + 0x2761, (int)title_buffer, 0xff);
     _f.title_2 = (int)title_buffer;
     draw_text(_f.title_2, _f.x_3 + 3, _f.y, 0);
     text_colour = 0xdc;

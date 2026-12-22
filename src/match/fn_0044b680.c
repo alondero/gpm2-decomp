@@ -19,14 +19,14 @@ extern int set_link_play_buttons();
 extern int FUN_0044b5d0();
 extern int show_link_team_selection_panel();
 extern int use_game_link_handlers();
-extern int FUN_005030d0();
+extern int connect_to_player();
 extern int show_link_settings_dialog();
-extern int FUN_00504470();
+extern int start_network_game();
 extern int tell_players_leaving();
 extern int create_chat_window();
 extern int ask_master_or_slave();
 
-void FUN_0044b680(void)
+void old_link_play_panel_action(void)
 {
     int local_8;
     int control_value_2;
@@ -43,7 +43,7 @@ void FUN_0044b680(void)
             case 2:
                 players_connected = 0;
                 link_choice = 1;
-                if (FUN_005030d0(panel_control == 2 ? 1 : 0) != 0) {
+                if (connect_to_player(panel_control == 2 ? 1 : 0) != 0) {
                     close_panel(4);
                     network_players = 2;
                     show_link_team_selection_panel();
@@ -76,7 +76,7 @@ void FUN_0044b680(void)
         else {
             panel_control = 3;
         }
-        FUN_0044b680();
+        old_link_play_panel_action();
         return;
     }
     else {
@@ -88,7 +88,7 @@ void FUN_0044b680(void)
         }
         if (the_control_value == 0xb) {
             panel_control = 0;
-            FUN_0044b680();
+            old_link_play_panel_action();
         }
     }
     switch (panel_control) {
@@ -97,7 +97,7 @@ void FUN_0044b680(void)
         switch (page_choice_1) {
         case 1:
             link_choice = 1;
-            if (FUN_005030d0(0) != 0) {
+            if (connect_to_player(0) != 0) {
                 network_players = 2;
                 show_link_team_selection_panel();
             }
@@ -120,7 +120,7 @@ void FUN_0044b680(void)
             case 1:
             case 2:
                 create_chat_window();
-                FUN_00504470(local_8);
+                start_network_game(local_8);
                 break;
             }
             switch (local_8) {

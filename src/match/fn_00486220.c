@@ -27,8 +27,8 @@ extern short car_count;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern short player_team;
-extern int DAT_0071877c;
-extern int DAT_00718780;
+extern int held_up_car;
+extern int held_up_ticks;
 extern int find_mechanic();
 extern int clear_session();
 extern int take_grid_positions();
@@ -233,6 +233,6 @@ void prepare_session(void)
         }
     }
     take_grid_positions();
-    DAT_0071877c = 0x63;
-    DAT_00718780 = 0;
+    held_up_car = 0x63;
+    held_up_ticks = 0;
 }

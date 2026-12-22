@@ -2,19 +2,19 @@
 // Oracle function at virtual address 0x00507f10.
 
 struct rec24 { int x[6]; };
-extern int DAT_0055dbb0[];
+extern int player_question[];
 int send_packet();
 
-void ask_other_players(int target, int param_2, int param_3, int param_4)
+void ask_other_players(int target, int send_options, int question, int answer_call)
 {
-    int pp;
+    int the_send_options;
 
-    pp = 0;
-    DAT_0055dbb0[0] = param_4;
-    *(struct rec24 *)&DAT_0055dbb0[1] = *(struct rec24 *)param_3;
-    if ((param_2 & 1) != 0) {
-        pp |= 1;
-        param_2 &= ~1;
+    the_send_options = 0;
+    player_question[0] = answer_call;
+    *(struct rec24 *)&player_question[1] = *(struct rec24 *)question;
+    if ((send_options & 1) != 0) {
+        the_send_options |= 1;
+        send_options &= ~1;
     }
-    send_packet(5, pp, target, param_2 | 4, DAT_0055dbb0);
+    send_packet(5, the_send_options, target, send_options | 4, player_question);
 }

@@ -111,7 +111,7 @@ void show_car_setup_page(void)
     add_control(0x49, "", 0x178, 0x86, 1, 0, 0, 0, 0x20);
     fill_setup_fields();
     if (page_context == 6) {
-        for (control = 5; control < (control_count + 0); control = control + 1) {
+        for (control = 5; control < control_count; control = control + 1) {
             if ((page_controls[control].type == 9) ||
                 (page_controls[control].type == 3)) {
                 disable_control(control);

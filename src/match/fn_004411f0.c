@@ -9,7 +9,7 @@ extern unsigned char text_colour;
 extern int panel_x;
 extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 int draw_swap_team_row(int team, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 

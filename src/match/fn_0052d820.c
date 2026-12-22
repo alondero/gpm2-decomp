@@ -138,7 +138,7 @@ void two_cars_page_action(void)
             }
             _f.other_control = race_team;
             watch_next_team();
-            if ((race_team + 0) != _f.other_control) {
+            if (race_team != _f.other_control) {
                 open_two_cars_page();
             }
             break;
@@ -160,7 +160,7 @@ void two_cars_page_action(void)
         case 0x3a:
             _f.control = find_control(_f.local_c * 5 + 0x28);
             if (_f.control_value < 0x32) {
-                *(char *)((int)((unsigned int)((_f.control_value + 0)) - 0x28) + _f.local_c * 5 + focus_car * 0x606 + DAT_00638ba8 + 0x5e) = atoi((int)(page_text + active_control * 0x32));
+                *(char *)((int)((unsigned int)(_f.control_value) - 0x28) + _f.local_c * 5 + focus_car * 0x606 + DAT_00638ba8 + 0x5e) = atoi((int)(page_text + active_control * 0x32));
             }
             else {
                 if (cars[focus_car].state == 0x82 || cars[focus_car].status >= 8) {

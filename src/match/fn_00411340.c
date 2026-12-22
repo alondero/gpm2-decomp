@@ -14,14 +14,14 @@ int strchr();
 int strcpy();
 int strlen();
 
-int draw_panel_title(int param_1)
+int draw_panel_title(int as_heading)
 {
     char *colon_2;
     char this_text[100];
     int the_result;
 
     draw_split(panel_x + 7, panel_width - 0xe, 0);
-    if (param_1 != 0) {
+    if (as_heading != 0) {
         the_result = draw_panel_heading(&panel_title);
     }
     else {

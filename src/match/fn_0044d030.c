@@ -19,7 +19,7 @@ void list_link_teams(HWND handle)
     SendMessageA(handle, 0x14b, 0, 0);
     the_wparam = 0;
     for (local_c = 0; local_c < 0xd; local_c = local_c + 1) {
-        if (((unsigned char)(&link_team_player)[0 + local_c] >= 100) || ((unsigned char)(&link_team_player)[0 + local_c] == (&network_player)[0])) {
+        if (((unsigned char)(&link_team_player)[0 + local_c] >= 100) || ((unsigned char)(&link_team_player)[0 + local_c] == network_player)) {
             local_10 = SendMessageA(handle, 0x143, 0,
                 (LPARAM)(&team_names + (unsigned int)teams[local_c].name * 0x14));
             SendMessageA(handle, 0x151, the_wparam, local_c);

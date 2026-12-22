@@ -217,7 +217,7 @@ void text_field_key(void)
             if (*(char *)(text_field_text + text_field_cursor) == 0) {
                 this_width = 0;
             }
-            if (((&text_field_right)[0] + 0) - ((&text_field_left)[0] + 0) > the_width + width + 0xa - this_width) {
+            if ((text_field_right + 0) - ((&text_field_left)[0] + 0) > the_width + width + 0xa - this_width) {
                 if ((unsigned int)(strlen((int)text_field_text) - 1) > text_field_cursor && strlen((int)text_field_text) != 0) {
                     if (*(char *)(text_field_text + text_field_cursor) == 0) {
                         *(char *)(DAT_006803d1 + text_field_cursor) = 0;

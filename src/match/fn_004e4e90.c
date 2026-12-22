@@ -43,5 +43,5 @@ void show_high_scores_page(void)
         add_icon_bar();
     }
     show_page(0);
-    (*(unsigned char *)((char *)&team_bar_shown + 0)) = 0;
+    (*(unsigned char *)((char *)&team_bar_shown)) = 0;
 }

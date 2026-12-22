@@ -212,3 +212,25 @@ def test_late_headers_go_between_the_declarations_and_the_function():
     declarations, rest = result.split("extern int unused_0;\nextern int unused_1;\n")
     assert declarations.endswith("int g(int x);\n\n" + match_read.LATE_NOTE)
     assert rest == '#include "team.h"\n\nvoid f(void)\n{\n    a = 1;\n}\n'
+
+
+def test_marks_are_removed_without_joining_a_call_to_its_argument():
+    assert match_read.without_marks("a = (b + 0) + (&c)[0];") == "a = b + c;"
+    assert match_read.without_marks("a = ((&b)[0] + 0) > c * 1;") == "a = b > c;"
+    assert match_read.without_marks("f((team + 0), g(x + 0));") == "f(team, g(x));"
+    assert match_read.without_marks("a = (d | 0) + (&cars[i].lap)[0];") == "a = d + cars[i].lap;"
+
+
+def test_marks_leave_real_arithmetic_and_strings_alone():
+    for text in ("a = b + 0x10;", "a = b * 10;", "a = b + 0.5;", "a = b | 0x4;", 's = "(x + 0)";', "a = (&b)[1];"):
+        assert match_read.without_marks(text) == text
+
+
+def test_mark_proposals_replace_old_padding_and_then_take_marks_one_at_a_time():
+    text = "// MATCH: exact\nextern int unused_0;\nextern int a;\n\nint f(int b)\n{\n    return (a + 0) + (&b)[0];\n}\n"
+    proposals = match_read.mark_proposals(text)
+    assert proposals[0] == "// MATCH: exact\nextern int a;\n\nint f(int b)\n{\n    return a + b;\n}\n"
+    assert any("unused_1;" in item and "return a + b;" in item for item in proposals)
+    assert any("return a + (&b)[0];" in item for item in proposals)
+    assert any("return (a + 0) + b;" in item for item in proposals)
+    assert match_read.mark_proposals("int f(int b)\n{\n    return b;\n}\n") == []

@@ -62,7 +62,7 @@ void show_customise_driver_panel(void)
         0, 0, 0);
     add_panel_text_field(0x158, 0xb1, 0x1ec, 0xc2, 0, 0x13, driver_name(page_choice_2), 8);
     sprintf(this_text, "%d",
-        (unsigned int)(unsigned char)((unsigned char (*)[0xe78])&teams[0].car_number[0])[(unsigned int)drivers[page_choice_2].team][((unsigned int)drivers[page_choice_2].seat + 0)]);
+        (unsigned int)(unsigned char)((unsigned char (*)[0xe78])&teams[0].car_number[0])[(unsigned int)drivers[page_choice_2].team][((unsigned int)drivers[page_choice_2].seat)]);
     add_panel_text_field(0x83, 0xb3, 0xf9, 0xc3, 0, 2, this_text, 0);
     sprintf(this_text, "%d", (unsigned int)drivers[page_choice_2].age);
     add_panel_text_field(0x158, 0xd1, 0x1ec, 0xe2, 0, 2, this_text, 0);

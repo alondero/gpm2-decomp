@@ -53,7 +53,7 @@ void set_system_colours(int colours, int count_2)
     copy2_inc:
         f.index = f.index + 1;
     copy2_test:
-        if (((f.index + 0) * 1) < f.remaining) {
+        if ((f.index * 1) < f.remaining) {
             f.palette[f.index * 4] = *(unsigned char *)(colours + 2 + f.index * 4);
             f.palette[f.index * 4 + 1] = *(unsigned char *)(colours + 1 + f.index * 4);
             f.palette[f.index * 4 + 2] = *(unsigned char *)(colours + f.index * 4);

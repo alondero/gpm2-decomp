@@ -3,6 +3,16 @@
 
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern int network_mode;
 extern char new_game_is_open;
 extern short race_index;
@@ -15,7 +25,7 @@ extern int app_instance;
 extern unsigned char developer_mode;
 extern char open_menu_number;
 extern unsigned char team_bar_shown;
-extern int DAT_00715400;
+extern int menu_needs_redraw;
 extern int highlighted_line;
 extern short current_year;
 extern int menu_title_at_mouse();
@@ -106,7 +116,7 @@ void advance_game(char key)
                 highlight_menu_line(highlighted_line);
             }
             else {
-                if ((highlighted_line + 0) < menu_last_line) {
+                if (highlighted_line < menu_last_line) {
                     highlighted_line++;
                     highlight_menu_line(highlighted_line);
                 }
@@ -123,7 +133,7 @@ void advance_game(char key)
             restore_menu_area();
             refresh_area(0, 0x14, 0x280, 0x10e);
             open_menu(the_menu);
-            DAT_00715400 = 0;
+            menu_needs_redraw = 0;
         }
         else {
             if (key == 0x20) {

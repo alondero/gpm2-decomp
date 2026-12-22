@@ -3,7 +3,7 @@
 
 typedef int code();
 
-extern unsigned char DAT_00647457;
+extern unsigned char unread_race_flag_2;
 extern unsigned int team_to_play_kind;
 extern unsigned char page_background;
 int close_panel(unsigned char flags);
@@ -21,7 +21,7 @@ void team_to_play_panel_action(void)
     if (team_to_play_kind == 1) {
         close_panel(0);
         resume_race_clock();
-        DAT_00647457 = 0;
+        unread_race_flag_2 = 0;
         update_race_panel(0xffff, 1);
     }
     else {

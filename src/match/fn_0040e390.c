@@ -33,9 +33,9 @@ void sound_options_panel_action(void)
         }
         else {
             current_music = 0xffffffff;
-            (*(unsigned char *)((char *)&sound_is_playing + 0)) = 1;
-            (*(unsigned char *)((char *)&effect_repeats + 0)) = 0;
-            (*(unsigned char *)((char *)&restart_sound + 0)) = 0;
+            (*(unsigned char *)((char *)&sound_is_playing)) = 1;
+            (*(unsigned char *)((char *)&effect_repeats)) = 0;
+            (*(unsigned char *)((char *)&restart_sound)) = 0;
             stop_wave();
         }
         close_panel(0);

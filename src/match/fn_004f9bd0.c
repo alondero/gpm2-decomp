@@ -1,16 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004f9bd0.
 
-extern char DAT_0071b3b8[];
-extern char DAT_0071b3cc[];
-extern char DAT_0071b3e0[];
-extern char DAT_0071b3f4[];
-extern char DAT_0071b408[];
-extern char DAT_0071b41c[];
-extern char DAT_0071b430[];
-extern char DAT_0071b444[];
-extern char DAT_0071b458[];
-extern char DAT_0071b46c[];
+extern char debug_kind_names[];
 
 int debug_kind_name(int kind)
 {
@@ -18,26 +9,26 @@ int debug_kind_name(int kind)
     case 1:
         return "String ";
     case 2:
-        return (int)(DAT_0071b3b8 + 4);
+        return (int)(debug_kind_names + 1 * 20 + 4);
     case 4:
-        return (int)(DAT_0071b3cc + 4);
+        return (int)(debug_kind_names + 2 * 20 + 4);
     case 8:
-        return (int)(DAT_0071b3e0 + 4);
+        return (int)(debug_kind_names + 3 * 20 + 4);
     case 0x10:
-        return (int)(DAT_0071b3f4 + 4);
+        return (int)(debug_kind_names + 4 * 20 + 4);
     case 0x20:
-        return (int)(DAT_0071b408 + 4);
+        return (int)(debug_kind_names + 5 * 20 + 4);
     case 0x40:
-        return (int)(DAT_0071b41c + 4);
+        return (int)(debug_kind_names + 6 * 20 + 4);
     case 0x80:
-        return (int)(DAT_0071b430 + 4);
+        return (int)(debug_kind_names + 7 * 20 + 4);
     case 0x100:
-        return (int)(DAT_0071b444 + 4);
+        return (int)(debug_kind_names + 8 * 20 + 4);
     case 0x200:
-        return (int)(DAT_0071b458 + 4);
+        return (int)(debug_kind_names + 9 * 20 + 4);
     default:
         if ((kind & 0x1c) != 0) {
-            return (int)(DAT_0071b46c + 4);
+            return (int)(debug_kind_names + 10 * 20 + 4);
         }
     }
 }

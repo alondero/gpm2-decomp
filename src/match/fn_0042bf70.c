@@ -9,7 +9,7 @@ extern char invented_names[];
 extern char tick_cross_pictures[];
 extern short player_team;
 extern char menu_mode;
-extern unsigned char DAT_00715f8f;
+extern unsigned char part_count;
 extern char short_rating_bars[];
 extern char rating_bars[];
 extern char long_rating_bars[];
@@ -33,7 +33,7 @@ extern int load_backdrop();
 extern int load_main_buttons();
 extern int load_large_buttons();
 extern int reset_game_data();
-extern int FUN_0043a250();
+extern int set_part_scores();
 extern int keep_original_names();
 extern int load_names_file();
 extern int trim_name();
@@ -336,8 +336,8 @@ void prepare_game_data(void)
         }
         *(int *)(DAT_006b2250 + ((j * 0x10 + 0xf) * 3) * 2) = *(int *)(DAT_006b2250 + ((j * 0x10 + 0xe) * 3) * 2) * local_a4_h;
     }
-    parts[DAT_00715f8f + 239].cost = 0;
-    FUN_0043a250();
+    parts[(&part_count)[15] + 239].cost = 0;
+    set_part_scores();
     for (i = 0; i < 0x10; i++) {
         if (*(char *)(*(int *)(side_pod_names + i * 4)) == 0x2d) {
             parts[i + 176].score = 0xffff;

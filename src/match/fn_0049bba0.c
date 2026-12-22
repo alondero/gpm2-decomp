@@ -36,7 +36,7 @@ extern int plan_incident();
 extern int setup_is_extreme();
 extern int car_number();
 extern int add_car_out();
-extern int FUN_0052a910();
+extern int tyre_temperature_level();
 extern int send_car_action();
 extern int rand();
 
@@ -69,7 +69,7 @@ void wear_car(int car)
                 count_8++;
             }
             cars[car].stability = cars[car].stability + local_9 / 0xa + 1;
-            if (FUN_0052a910(car) == 2) {
+            if (tyre_temperature_level(car) == 2) {
                 report_car_incident(car, car_number(car), 0x76, 0);
             }
         }
@@ -80,7 +80,7 @@ void wear_car(int car)
                     count_8 >>= 1;
                 }
                 cars[car].stability = cars[car].stability - local_9 / 0xc;
-                if (FUN_0052a910(car) == -2) {
+                if (tyre_temperature_level(car) == -2) {
                     report_car_incident(car, car_number(car), 0x77, 0);
                 }
             }

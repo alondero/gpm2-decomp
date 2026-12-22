@@ -4,6 +4,7 @@
 #include "driver.h"
 #include "team.h"
 
+extern int unused_0;
 extern unsigned int network_player;
 extern int network_players;
 extern unsigned int network_mode;
@@ -78,7 +79,7 @@ void start_new_season(void)
     }
     add_event(0x26, 0, 1, 1, 0xffffffff);
     if ((network_mode != 0) && (network_player == 0)) {
-        for (dd = 1; dd < (network_players + 0); dd = dd + 1) {
+        for (dd = 1; dd < network_players; dd = dd + 1) {
             if (teams[dd].control == 1) {
                 send_event(0x26, dd, 1, 1, 0xffffffff);
             }
@@ -117,7 +118,7 @@ void start_new_season(void)
     }
     add_event(9, 0, 1, 1, 0xffffffff);
     if ((network_mode != 0) && (network_player == 0)) {
-        for (dd = 1; dd < (network_players + 0); dd = dd + 1) {
+        for (dd = 1; dd < network_players; dd = dd + 1) {
             if (teams[dd].control == 1) {
                 send_event(9, dd, 1, 1, 0xffffffff);
             }

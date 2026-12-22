@@ -26,7 +26,7 @@ int rand();
 int sprintf();
 int strcpy();
 
-void FUN_004bf630(void)
+void improve_engines(void)
 {
     struct frame {
         char *slot;

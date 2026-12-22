@@ -3,7 +3,7 @@
 
 extern int closing_dialog;
 extern int closing_dialog_timer;
-extern int DAT_0056c6a8;
+extern int closing_packet_number;
 extern int link_title;
 extern int main_window;
 void centre_window(int handle, int other_handle);
@@ -17,7 +17,7 @@ __declspec(dllimport) int __stdcall EndPaint(int handle, int *paint);
 __declspec(dllimport) int __stdcall EndDialog(int handle, int result);
 __declspec(dllimport) int __stdcall KillTimer(int handle, int id);
 
-int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lparam)
+int __stdcall closing_dialog_proc(int dialog, unsigned int message, int wparam, int lparam)
 {
     int the_paint[16];
     int the_hdc;
@@ -32,7 +32,7 @@ int __stdcall FUN_005082f0(int dialog, unsigned int message, int wparam, int lpa
         closing_dialog_timer = SetTimer(dialog, 1, 0x7d0, 0);
         return 1;
     case 0x113:
-        send_packet(9, 0, 0, 0, DAT_0056c6a8);
+        send_packet(9, 0, 0, 0, closing_packet_number);
         return 1;
     case 0xf:
         the_hdc = BeginPaint(dialog, the_paint);

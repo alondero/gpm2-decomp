@@ -7,7 +7,7 @@
 extern unsigned int memory_dc;
 extern unsigned int palette;
 
-void FUN_0044b050(int x, int y, int width, int height, int param_5, int param_6)
+void fill_with_pattern(int x, int y, int width, int height, int front_colour, int back_colour)
 {
     RECT this_rect;
     HBRUSH brush;
@@ -33,13 +33,13 @@ void FUN_0044b050(int x, int y, int width, int height, int param_5, int param_6)
     mm = 0xff;
     pp = 0xff;
     GetPaletteEntries(palette, 0, 0x100, the_colours);
-    aa = RGB(the_colours[param_6].peRed, the_colours[param_6].peGreen, the_colours[param_6].peBlue);
+    aa = RGB(the_colours[back_colour].peRed, the_colours[back_colour].peGreen, the_colours[back_colour].peBlue);
     SetTextColor(memory_dc, aa);
     this_rect.left = x;
     this_rect.top = y;
     this_rect.right = width + x;
     this_rect.bottom = height + y;
-    aa = RGB(the_colours[param_5].peRed, the_colours[param_5].peGreen, the_colours[param_5].peBlue);
+    aa = RGB(the_colours[front_colour].peRed, the_colours[front_colour].peGreen, the_colours[front_colour].peBlue);
     SetBkColor(memory_dc, aa);
     SetBkMode(memory_dc, 2);
     nn.bmType = 0;

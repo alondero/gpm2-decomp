@@ -16,11 +16,11 @@ extern unsigned short race_view_on;
 extern unsigned char session_type;
 extern unsigned short race_flags;
 extern short race_seat;
-extern unsigned int DAT_0071b634;
+extern unsigned int race_page_is_opened_by_packet;
 extern unsigned int race_clock_needs_start;
 int show_race_page(void);
-int change_screen(code *draw, int param_2);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+int change_screen(code *draw, int fade);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int open_two_cars_page(void);
 int send_team_cars(int team);
 int send_car_places(int kind, unsigned int target);
@@ -44,7 +44,7 @@ void open_race_page(void)
                 the_values[2] = (int)*(short *)((this_loop * 3 + 1) * 0x606 + 0xc + DAT_00638ba8);
                 the_values[3] = (int)*(short *)((this_loop * 3 + 2) * 0x606 + 0xc + DAT_00638ba8);
                 the_values[4] = (unsigned int)session_type;
-                if (DAT_0071b634 == 0) {
+                if (race_page_is_opened_by_packet == 0) {
                     send_packet(0x1d, 0, this_loop, 0, the_values, 0x14);
                 }
             }

@@ -6,8 +6,8 @@ extern int baton_wait_ticks;
 extern int network_player;
 extern int baton_hold_ticks;
 extern int ticks_without_baton;
-extern int DAT_0071b998;
-extern int DAT_0071b99c;
+extern int connecting_ticks;
+extern int connection_check_ticks;
 void write_link_packet();
 void link_failed();
 
@@ -16,9 +16,9 @@ void watch_serial_link(void)
     int pp;
 
     pp = baton_wait_ticks;
-    if (DAT_0071b998 > 0) {
-        DAT_0071b998++;
-        if (DAT_0071b998 > 0xd3) {
+    if (connecting_ticks > 0) {
+        connecting_ticks++;
+        if (connecting_ticks > 0xd3) {
             if (network_player == 0) {
                 link_failed(3);
             } else {
@@ -26,9 +26,9 @@ void watch_serial_link(void)
             }
             return;
         }
-        if (DAT_0071b99c > 0) {
-            DAT_0071b99c++;
-            if (DAT_0071b99c > 0x33) {
+        if (connection_check_ticks > 0) {
+            connection_check_ticks++;
+            if (connection_check_ticks > 0x33) {
                 link_failed(2);
             }
         }

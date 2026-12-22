@@ -61,7 +61,7 @@ void draw_pick_car_on_track_page(void)
                         text_colour = 0xa;
                     }
                     else {
-                        if ((cars[focus_car].position + 0) < cars[the_car].position) {
+                        if (cars[focus_car].position < cars[the_car].position) {
                             colour = 0xb4;
                         }
                         else {

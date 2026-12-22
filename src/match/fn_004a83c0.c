@@ -21,7 +21,7 @@ extern int refresh_area();
 extern int sprintf();
 extern int strcpy();
 
-void FUN_004a83c0(void)
+void trace_track(void)
 {
     char the_text[32];
     int y;
@@ -54,7 +54,7 @@ void FUN_004a83c0(void)
         do {
             for (local_4_l = -1; local_4_l < 2; local_4_l++) {
                 for (p = -1; p < 2; p++) {
-                    local_c_g = (((&p)[0] + 0) + y) * 0x280 + (int)((unsigned int)local_4_l + x);
+                    local_c_g = (p + y) * 0x280 + (int)((unsigned int)local_4_l + x);
                     if (((*(unsigned char *)(local_c_g + saved_screen) >= 0x60 && *(unsigned char *)(local_c_g + saved_screen) <= 0x6d) || *(unsigned char *)(local_c_g + saved_screen) == 0x70 || *(unsigned char *)(local_c_g + saved_screen) == 0x71 || *(unsigned char *)(local_c_g + saved_screen) == 0x72 || *(unsigned char *)(local_c_g + saved_screen) == 0x73 ? 1 : 0) && (local_4_l != 0 || p != 0) && (local_4_l + x != x_3 || p + y != y_4)) {
                         x_3 = x;
                         y_4 = y;

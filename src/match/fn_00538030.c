@@ -5,7 +5,7 @@ extern int game_identifier;
 extern int network_game;
 int memset();
 
-int create_direct_play_session(int param_1)
+int create_direct_play_session(int session_name)
 {
     struct copy16 {
         int data[4];
@@ -21,7 +21,7 @@ int create_direct_play_session(int param_1)
     aa.leading[0] = 0x50;
     aa.leading[1] = 0x44;
     aa.rest[0] = 4;
-    aa.rest[2] = param_1;
+    aa.rest[2] = session_name;
     if (game_identifier != 0) {
         aa.guid = *(struct copy16 *)game_identifier;
     }

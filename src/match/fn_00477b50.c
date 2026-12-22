@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "team.h"
 
-extern char DAT_00680396;
+extern char seller_has_refused;
 extern unsigned char unsaved_changes;
 extern int common_button_pictures;
 extern char text_buffer;
@@ -28,7 +28,7 @@ void show_research_menu_page(void)
 
     unsaved_changes = 1;
     teams[player_team].technology_enquiries++;
-    DAT_00680396 = 0;
+    seller_has_refused = 0;
     control_pictures = common_button_pictures;
     open_page(draw_research_menu_page, research_menu_page_action, no_key_action);
     LoadStringA(app_instance, 0x19d2, &text_buffer, 0xff);

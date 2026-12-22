@@ -3,7 +3,7 @@
 
 int draw_car_sponsor(int team, int place, int position, unsigned int sponsor, int redraw);
 
-void draw_car_sponsors(unsigned int team, unsigned int seat, int param_3)
+void draw_car_sponsors(unsigned int team, unsigned int seat, int all_zones)
 {
     unsigned int local_60 [23];
 
@@ -33,7 +33,7 @@ void draw_car_sponsors(unsigned int team, unsigned int seat, int param_3)
     for (; local_60[0x11] < 5; local_60[0x11] = local_60[0x11] + 1) {
         draw_car_sponsor(team, seat, local_60[local_60[0x11] + 0x12], 0xffffffff, 0);
     }
-    if (param_3 != 0) {
+    if (all_zones != 0) {
         for (local_60[0x11] = 0; local_60[0x11] < 0x11; local_60[0x11] = local_60[0x11] + 1) {
             draw_car_sponsor(team, seat, local_60[local_60[0x11]], 0xffffffff, 0);
         }

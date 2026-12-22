@@ -23,8 +23,8 @@ void apply_car_incidents(void)
         else {
             the_flag = 0;
         }
-        if ((the_flag) && ((&car_incident)[the_counter] != 0)) {
-            the_row = &chassis[cars[the_counter].team][0].part[(unsigned int)cars[the_counter].seat * 0x90 * 1];
+        if (the_flag && ((&car_incident)[the_counter] != 0)) {
+            the_row = &chassis[cars[the_counter].team][0].part[(unsigned int)cars[the_counter].seat * 0x90];
             switch((&car_incident)[the_counter]) {
             case 4:
                 do {

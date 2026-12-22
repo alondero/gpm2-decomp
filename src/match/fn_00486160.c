@@ -1,11 +1,11 @@
 // MATCH: exact
 #include <string.h>
 
-extern char DAT_00718768;
-extern char DAT_0071876c;
+extern char unread_session_flag_1;
+extern char unread_session_flag_2;
 extern long session_over_ticks;
 extern short cars_finished;
-extern char DAT_00651b50;
+extern char car_incident_was_reported;
 extern short track_points;
 extern short ticks_between_cars;
 extern short kept_ticks_between_cars;
@@ -22,11 +22,11 @@ short best_computer_team(int first, int maximum);
 void clear_session(void)
 {
     copy_performance_to_cars();
-    DAT_00718768 = 1;
-    DAT_0071876c = 0;
+    unread_session_flag_1 = 1;
+    unread_session_flag_2 = 0;
     session_over_ticks = 0;
     cars_finished = 0;
-    memset(&DAT_00651b50, 0, 0x27);
+    memset(&car_incident_was_reported, 0, 0x27);
     ticks_between_cars = track_points / count_computer_teams();
     kept_ticks_between_cars = ticks_between_cars;
     if (session_type == 1) {

@@ -5,7 +5,7 @@
 
 extern int network_players;
 extern int network_mode;
-extern char DAT_005c9564;
+extern char career_was_lost;
 extern int page_choice_2;
 extern int page_choice_3;
 extern unsigned char season_number;
@@ -19,7 +19,7 @@ void finish_career(void)
     int team;
 
     if (network_mode != 0) {
-        for (team = 0; (network_players + 0) > team; team++) {
+        for (team = 0; network_players > team; team++) {
             teams[team].total_points = teams[team].total_points + teams[team].points;
             teams[team].points = 0;
         }
@@ -30,38 +30,38 @@ void finish_career(void)
         teams[page_choice_2].total_points = teams[page_choice_2].total_points + teams[page_choice_2].points;
         teams[page_choice_2].points = 0;
         add_news(0, 0, 0);
-        DAT_005c9564 = 1;
+        career_was_lost = 1;
         if (season_number == 0xa) {
             page_choice_3 = 0x19;
         }
         else {
             if (season_number == 3 && teams[0].scenario != 0) {
                 page_choice_3 = 0x17;
-                DAT_005c9564 = 1;
+                career_was_lost = 1;
                 switch (teams[0].scenario) {
                 case 1:
                     if (teams[0].wins >= 3) {
                         page_choice_3 = 0x16;
-                        DAT_005c9564 = 0;
+                        career_was_lost = 0;
                     }
                     break;
                 case 2:
                 case 4:
                     if (teams[0].championships >= 1) {
                         page_choice_3 = 0x16;
-                        DAT_005c9564 = 0;
+                        career_was_lost = 0;
                     }
                     break;
                 case 3:
                     if (teams[0].wins >= 1) {
                         page_choice_3 = 0x16;
-                        DAT_005c9564 = 0;
+                        career_was_lost = 0;
                     }
                     break;
                 case 5:
                     if (teams[0].championships >= 1 && teams[0].driver_championships >= 1) {
                         page_choice_3 = 0x16;
-                        DAT_005c9564 = 0;
+                        career_was_lost = 0;
                     }
                     break;
                 }
@@ -69,7 +69,7 @@ void finish_career(void)
             else {
                 if ((unsigned int)teams[page_choice_2].cash <= 0) {
                     page_choice_3 = 0x18;
-                    DAT_005c9564 = 0;
+                    career_was_lost = 0;
                 }
             }
         }

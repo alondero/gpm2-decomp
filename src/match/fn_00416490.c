@@ -24,7 +24,7 @@ extern int draw_pick_driver_to_hire_panel();
 extern int open_driver_offer();
 extern int driver_can_be_approached();
 extern int show_formula_one_drivers_panel();
-extern int FUN_0042aa90();
+extern int show_free_drivers_panel();
 extern int driver_has_next_contract();
 extern int find_driver();
 extern int show_message();
@@ -93,7 +93,7 @@ void pick_driver_to_hire_panel_action(void)
         return;
     case 3:
         close_panel(4);
-        FUN_0042aa90();
+        show_free_drivers_panel();
         return;
     default:
         if (ui_mode == 0xa) {

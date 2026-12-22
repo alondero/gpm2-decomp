@@ -1,6 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00410f70.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern int credits_page;
 extern int credits_pages;
 extern char credits_page_lines[];
@@ -55,7 +63,7 @@ void draw_credits_text(int flags)
     }
     local_2 = credits_page;
     credits_page++;
-    if ((credits_pages + 0) < local_2) {
+    if (credits_pages < local_2) {
         credits_page = 0;
     }
     if ((flags & 4) != 0) {

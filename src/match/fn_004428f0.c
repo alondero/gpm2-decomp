@@ -1,6 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004428f0.
 
+extern int unused_0;
+extern int unused_1;
 extern unsigned char chosen_circuit;
 extern int framebuffer;
 extern int draw_outline();
@@ -28,7 +30,7 @@ void draw_chosen_circuit(int redraw)
     draw_outline(local_1 - 2, local_2 - 2, 0x44, 0x44, 0xb);
     draw_outline(local_1 - 1, local_2 - 1, 0x42, 0x42, 0xa);
     draw_outline(local_1 - 3, local_2 - 3, 0x46, 0x46, 0xa);
-    local_12 = local_3 * 1 + the_screen;
+    local_12 = local_3 + the_screen;
     for (n = 0; n < 0x40; n++) {
         for (i = 0; i < 0x40; i++) {
             if (*(unsigned char *)(local_12) == 0x23) {

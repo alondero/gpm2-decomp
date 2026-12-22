@@ -3,7 +3,7 @@
 
 #include "team.h"
 
-int FUN_00474e70(int team)
+int insurance_per_race(int team)
 {
     int the_insurance_premium;
 

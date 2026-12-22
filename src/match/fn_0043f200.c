@@ -42,7 +42,7 @@ void show_driver_history_panel(void)
     for (; i < 7; i = i + 1) {
         switch(i) {
         case 0:
-            sprintf(title, "%d", (unsigned int)drivers[(&page_choice_2)[0]].races);
+            sprintf(title, "%d", (unsigned int)drivers[page_choice_2].races);
             break;
         case 1:
             sprintf(title, "%d", (unsigned int)drivers[page_choice_2].wins);

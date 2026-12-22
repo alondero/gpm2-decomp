@@ -20,7 +20,7 @@ int start_network_transfer(unsigned int target, unsigned int flags, unsigned int
 int close_notice(void);
 int strcpy();
 
-void FUN_0044c620(int param_1)
+void team_choice_answered(int param_1)
 {
     int mode_2;
     int *this_entry;

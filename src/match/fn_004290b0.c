@@ -3,6 +3,18 @@
 
 #include "driver.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern unsigned char page_text;
 extern unsigned char races_in_season;
 extern short race_index;
@@ -20,7 +32,7 @@ unsigned int contract_length_is_allowed(int driver)
     else {
         contract_races_left = 0;
     }
-    if ((int)((&races_in_season)[0] + 1) < (int)((int)race_index + contract_races_left)) {
+    if ((int)(races_in_season + 1) < (int)((int)race_index + contract_races_left)) {
         return 1;
     }
     if ((int)((unsigned int)races_in_season + (unsigned int)races_in_season) < (int)(race_index + entered + contract_races_left)) {

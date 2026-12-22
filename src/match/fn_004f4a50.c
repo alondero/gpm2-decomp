@@ -6,7 +6,7 @@
 
 extern unsigned int window_place_count;
 extern unsigned int class_instance;
-extern unsigned int _DAT_005b01fc;
+extern unsigned int last_window_place;
 extern char child_class_name[];
 LRESULT child_window_message();
 
@@ -25,6 +25,6 @@ void register_window_class(void)
     local_2c.cbWndExtra = 0;
     local_2c.cbClsExtra = 0;
     RegisterClassA(&local_2c);
-    _DAT_005b01fc = 0;
+    last_window_place = 0;
     window_place_count = 0;
 }

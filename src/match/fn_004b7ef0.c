@@ -5,7 +5,7 @@ extern unsigned char commentary_text;
 int strcat();
 int strcpy();
 
-void add_number_word(unsigned int number, char param_2)
+void add_number_word(unsigned int number, char join)
 {
     char text [20];
 
@@ -64,7 +64,7 @@ void add_number_word(unsigned int number, char param_2)
         break;
     }
     strcat(text, ".wav!");
-    if (param_2 == 0) {
+    if (join == 0) {
         strcpy(&commentary_text, text);
     }
     else {

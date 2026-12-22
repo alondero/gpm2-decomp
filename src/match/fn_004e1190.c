@@ -9,7 +9,7 @@ extern int unused_0;
 extern unsigned char advice_number;
 extern char text_file_buffer[];
 extern char setup_error_found;
-extern char DAT_005c948b;
+extern char advice_was_written;
 extern int reported_car;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -19,7 +19,7 @@ extern unsigned short game_options;
 extern char text_buffer[];
 extern short player_team;
 extern int app_instance;
-extern int DAT_0071a7ec;
+extern int has_setup_ideas;
 extern char component_names[];
 extern char sponsor_names[];
 extern char research_line_names[];
@@ -41,7 +41,7 @@ extern int strcat();
 extern int strcpy();
 extern int strrchr();
 
-void FUN_004e1190(int format)
+void write_setup_advice(int format)
 {
 #pragma pack(push, 1)
     struct {
@@ -98,7 +98,7 @@ void FUN_004e1190(int format)
         int local_1870;
         char text_23;
         char pad_1[299];
-        int local_1740;
+        int name_number;
         int local_173c;
         int other_component;
         int local_1734;
@@ -145,9 +145,9 @@ void FUN_004e1190(int format)
     switch (advice_number) {
     case 0x26:
     case 0x27:
-        DAT_005c948b = 0;
+        advice_was_written = 0;
         setup_error_found = 0;
-        if (DAT_0071a7ec == 0 && (game_options & 8) == 0) {
+        if (has_setup_ideas == 0 && (game_options & 8) == 0) {
             LoadStringA(app_instance, 0x22ba, (int)text_buffer, 0xff);
             _f.text_21 = (int)text_buffer;
             strcpy((int)text_file_buffer, _f.text_21);
@@ -160,14 +160,14 @@ void FUN_004e1190(int format)
                 _f.text_20 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_20);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
                 break;
             case 2:
                 LoadStringA(app_instance, 0x23b7, (int)text_buffer, 0xff);
                 _f.text_19 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_19);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
                 break;
             }
             if (top_gear_is_wrong(player_team, reported_car) > 0) {
@@ -194,7 +194,7 @@ void FUN_004e1190(int format)
                     break;
                 }
                 strcat((int)text_file_buffer, (int)&_f.text_25);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
             }
         }
         else {
@@ -203,13 +203,13 @@ void FUN_004e1190(int format)
                 LoadStringA(app_instance, 0x2435, (int)text_buffer, 0xff);
                 _f.text_14 = (int)text_buffer;
                 strcat((int)text_file_buffer, _f.text_14);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
                 break;
             case 2:
                 LoadStringA(app_instance, 0x2434, (int)text_buffer, 0xff);
                 _f.text_13 = (int)text_buffer;
                 strcat((int)text_file_buffer, _f.text_13);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
                 break;
             }
             if (chassis_is_too_heavy(player_team, reported_car) == 1) {
@@ -217,7 +217,7 @@ void FUN_004e1190(int format)
                 _f.text_12 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_12);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
             }
             else {
                 switch (centre_of_gravity_error(player_team, reported_car)) {
@@ -226,14 +226,14 @@ void FUN_004e1190(int format)
                     _f.text_11 = (int)text_buffer;
                     strcpy((int)&_f.text_25, _f.text_11);
                     strcat((int)text_file_buffer, (int)&_f.text_25);
-                    DAT_005c948b = 1;
+                    advice_was_written = 1;
                     break;
                 case 2:
                     LoadStringA(app_instance, 0x23b9, (int)text_buffer, 0xff);
                     _f.text_10 = (int)text_buffer;
                     strcpy((int)&_f.text_25, _f.text_10);
                     strcat((int)text_file_buffer, (int)&_f.text_25);
-                    DAT_005c948b = 1;
+                    advice_was_written = 1;
                     break;
                 }
             }
@@ -243,7 +243,7 @@ void FUN_004e1190(int format)
                 _f.text_9 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_9);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
                 _f.local_173c = 1;
             }
             if (chassis[player_team][reported_car].rear_wing > _f.roll) {
@@ -252,14 +252,14 @@ void FUN_004e1190(int format)
                 strcpy((int)&_f.text_25, _f.text_8);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
                 _f.local_173c = 1;
-                DAT_005c948b = 1;
+                advice_was_written = 1;
             }
             _f.roll = wing_angle_for_weather();
             if (chassis[player_team][reported_car].front_wing < _f.roll) {
                 LoadStringA(app_instance, 0x2427, (int)text_buffer, 0xff);
                 _f.text_7 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_7);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
                 strcat((int)text_file_buffer, (int)&_f.text_25);
                 _f.local_173c = 1;
             }
@@ -268,7 +268,7 @@ void FUN_004e1190(int format)
                 _f.text_6 = (int)text_buffer;
                 strcpy((int)&_f.text_25, _f.text_6);
                 strcat((int)text_file_buffer, (int)&_f.text_25);
-                DAT_005c948b = 1;
+                advice_was_written = 1;
                 _f.local_173c = 1;
             }
         }
@@ -295,16 +295,16 @@ void FUN_004e1190(int format)
             _f.format_7 = (int)text_buffer;
             sprintf((int)&_f.text_25, _f.format_7, *(int *)(component_names + _f.other_component * 4));
             strcat((int)text_file_buffer, (int)&_f.text_25);
-            DAT_005c948b = 1;
+            advice_was_written = 1;
         }
         else {
             if (_f.roll > 5 && _f.roll < 0xc) {
                 for (_f.component = _f.local_1398; _f.component < _f.local_4; _f.component++) {
                     part_name(player_team, reported_car, _f.component, 0, (int)&_f.other_part);
                     for (_f.part = *(char *)(newest_legal_part + _f.component) - 1; _f.part >= 0; _f.part--) {
-                        _f.local_1740 = ((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.part]))[_f.component][0];
-                        if (_f.local_1740 != 0x10 && (_f.local_1740 + 0) > _f.other_part && *(char *)(newest_legal_part + _f.component) >= _f.local_1740) {
-                            _f.name = part_name(player_team, reported_car, _f.component, _f.local_1740, (int)&_f.other_part);
+                        _f.name_number = ((unsigned char (*)[16])(&teams[player_team].part_owned[0][_f.part]))[_f.component][0];
+                        if (_f.name_number != 0x10 && (_f.name_number + 0) > _f.other_part && *(char *)(newest_legal_part + _f.component) >= _f.name_number) {
+                            _f.name = part_name(player_team, reported_car, _f.component, _f.name_number, (int)&_f.other_part);
                             _f.local_8 = *(int *)(component_names + _f.component * 4);
                             _f.part = 0;
                         }
@@ -315,20 +315,20 @@ void FUN_004e1190(int format)
                     _f.format_6 = (int)text_buffer;
                     sprintf((int)&_f.text_25, _f.format_6, _f.local_8, _f.name);
                     strcat((int)text_file_buffer, (int)&_f.text_25);
-                    DAT_005c948b = 1;
+                    advice_was_written = 1;
                 }
             }
         }
-        if (setup_error_found == 0 && DAT_005c948b == 0) {
+        if (setup_error_found == 0 && advice_was_written == 0) {
             LoadStringA(app_instance, 0x22bb, (int)text_buffer, 0xff);
             _f.text_5 = (int)text_buffer;
             strcat((int)text_file_buffer, _f.text_5);
         }
         if (rand() * 0x19 / 0x7fff < 1) {
-            DAT_0071a7ec = 0;
+            has_setup_ideas = 0;
         }
         else {
-            DAT_0071a7ec = 1;
+            has_setup_ideas = 1;
         }
         return;
     case 0x25:

@@ -7,7 +7,7 @@ extern unsigned char DAT_006adb2b;
 int memset();
 int rand();
 
-void FUN_0042b670(void)
+void set_up_unknown_drivers(void)
 {
     char zero_6[96];
     int the_table[56];

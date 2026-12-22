@@ -9,7 +9,7 @@ extern int unused_0;
 extern unsigned char page_has_icon_bar;
 int icon_bar_choice(int icon);
 
-void FUN_004088f0(unsigned int param_1, unsigned int param_2)
+void function_key_to_icon(unsigned int param_1, unsigned int param_2)
 {
     int control;
     unsigned int local_8;

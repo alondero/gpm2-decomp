@@ -4,6 +4,15 @@
 #include "staff.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern char DAT_006ac4fc[];
 extern int find_designer();
 extern int find_engineer();
@@ -100,7 +109,7 @@ void give_computer_assistants(void)
             _f.designer = find_designer(_f.team);
             designers[_f.designer].assistants[_f.assistant] = _f.local_1c;
             _f.engineer = find_engineer(_f.team);
-            *(short *)(DAT_006ac4fc + _f.engineer * 0x4c + (_f.assistant + 0) * 2) = _f.local_4;
+            *(short *)(DAT_006ac4fc + _f.engineer * 0x4c + _f.assistant * 2) = _f.local_4;
             _f.mechanic = find_mechanic(_f.team);
             mechanics[_f.mechanic].assistants[_f.assistant] = _f.local_c;
             _f.manager = find_commercial_manager(_f.team);

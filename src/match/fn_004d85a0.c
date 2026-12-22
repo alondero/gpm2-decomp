@@ -17,7 +17,7 @@ extern unsigned int app_instance;
 extern unsigned char *manager_names;
 int draw_text(unsigned char *text, int x, int y, int font);
 int restore_area(int x, int y, int width, int height);
-int FUN_004d88d0(int team);
+int draw_number_letter(int team);
 int draw_personnel_mail(int team);
 int draw_designer_mail(int team);
 int draw_sponsor_mail(int team);
@@ -25,7 +25,7 @@ int draw_mannings_mail(int team);
 int draw_doctor_mail(int team);
 int draw_worn_parts_mail(int team);
 int draw_prize_money_mail(int team);
-int FUN_004dbcf0(int team);
+int draw_sponsor_letter(int team);
 int draw_merchandise_mail(int team);
 int draw_bank_mail(int team);
 int draw_security_mail(int team);
@@ -63,7 +63,7 @@ void draw_mail_message(int team, int message)
     draw_text(this_text, 0x78, 0x4b, 0);
     switch(the_action) {
     case 0:
-        FUN_004d88d0(team);
+        draw_number_letter(team);
         break;
     case 1:
         draw_designer_mail(team);
@@ -72,7 +72,7 @@ void draw_mail_message(int team, int message)
         draw_sponsor_mail(team);
         break;
     case 4:
-        FUN_004dbcf0(team);
+        draw_sponsor_letter(team);
         break;
     case 5:
         draw_bank_mail(team);

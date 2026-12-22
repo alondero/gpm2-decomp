@@ -30,7 +30,7 @@ int driver_will_not_talk(int team, int driver);
 int draw_offered_seat(int flags);
 int draw_replaced_driver(int flags);
 int draw_negotiation_strip(void);
-unsigned int draw_driver_salary(int driver, unsigned int x, unsigned int y, int param_4);
+unsigned int draw_driver_salary(int driver, unsigned int x, unsigned int y, int with_currency);
 unsigned int driver_has_no_team(unsigned int driver);
 int find_driver(unsigned int team, unsigned int seat);
 int restore_area(int x, int y, int width, int height);

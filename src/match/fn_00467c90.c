@@ -25,7 +25,7 @@ void draw_range_bar(int x, int y, int width, int height, unsigned int colour,
     else if (last < value) {
         value = last;
     }
-    the_width = ((value + 0) * width) / local_8;
+    the_width = (value * width) / local_8;
     if (flags != 0) {
         fill_area(x, y, width, height, colour);
     }

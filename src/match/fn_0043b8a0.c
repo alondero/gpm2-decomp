@@ -20,7 +20,7 @@ extern unsigned int open_message_box;
 extern unsigned short game_difficulty;
 int __stdcall DragAcceptFiles(int, int);
 int load_command_line_save(void);
-int FUN_0040d7b0(void);
+int reset_team_choices(void);
 int load_backdrop(char *name, unsigned int flags);
 int load_icon_bar(void);
 int reset_game_data(void);
@@ -70,7 +70,7 @@ void show_career_options_page(void)
     release_input();
     game_difficulty = 0;
     unsaved_changes = 0;
-    FUN_0040d7b0();
+    reset_team_choices();
     reset_game_data();
     set_currency_symbols();
     load_icon_bar();

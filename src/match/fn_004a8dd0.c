@@ -7,7 +7,7 @@ extern unsigned short banned_driver_aids;
 extern unsigned char DAT_006b4794;
 extern unsigned char part_count;
 int chassis_parts_score(int team, int seat);
-unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 unsigned char * newest_part(int team, int component);
 
 int car_is_legal(int team, int seat, unsigned int *problems)

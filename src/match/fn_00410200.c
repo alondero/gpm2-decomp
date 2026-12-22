@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00410200.
 
-extern char DAT_006ba6f0;
+extern char unread_cheat_flag;
 int open_panel();
 int add_panel_buttons();
 int add_panel_control();
@@ -11,7 +11,7 @@ int draw_cheat_panel();
 
 void show_testers_cheat_panel()
 {
-    DAT_006ba6f0 = 0;
+    unread_cheat_flag = 0;
     open_panel("Game Testers' Cheat Box!", 0x1c0, 0x11c, 0, draw_cheat_panel, cheat_panel_action);
     add_panel_buttons(1);
     add_panel_control(0, "Game Without Rules", 0, 0x1e, 6, 0x72, 0, 0, 0x400);

@@ -8,7 +8,7 @@ extern int debug_filter;
 extern int debug_window_options;
 extern int debug_window;
 extern int main_window;
-extern int FUN_004f8f10();
+extern int clear_debug_lines();
 extern int register_debug_window_class();
 extern int hook_debug_mouse();
 __declspec(dllimport) int __stdcall CreateWindowExA(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -79,7 +79,7 @@ int create_debug_window(int param_1, int param_2, int param_3)
                 if (param_1 > 1) {
                     param_1 = 1;
                 }
-                FUN_004f8f10();
+                clear_debug_lines();
                 if (hook_debug_mouse() == 0) {
                     MessageBoxA(main_window, "Message Hook failed to open", "DebugWin", 0);
                 }

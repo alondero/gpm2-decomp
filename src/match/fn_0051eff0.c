@@ -23,11 +23,11 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned char * driver_name(int driver);
 int restore_area(int x, int y, int width, int height);
-int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
 int put_car_in_pit(int car, int team);
 int report_incident(unsigned int incident, int car, int other_car);
 int show_network_message(unsigned int handle, unsigned int text, unsigned int title, unsigned int flags);
-int send_race_text(unsigned char kind, unsigned int target, unsigned int unused, char *first, char *second, unsigned char extra);
+int send_race_text(unsigned char kind, unsigned int target, unsigned int unused_window, char *first, char *second, unsigned char extra);
 int rand();
 int sprintf();
 

@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004cb710.
 
-extern int DAT_005ca010;
+extern int ended_contracts;
 int memcpy();
 
-void FUN_004cb710(int buffer, int size)
+void keep_ended_contracts(int buffer, int size)
 {
-    memcpy(&DAT_005ca010, buffer, size);
+    memcpy(&ended_contracts, buffer, size);
 }

@@ -5,7 +5,7 @@ extern int dde_timer_proc;
 extern int dde_timer_id;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 
-void FUN_00535420()
+void stop_dde_timer()
 {
     if (dde_timer_proc != 0) {
     }

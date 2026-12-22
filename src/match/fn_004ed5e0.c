@@ -19,7 +19,7 @@ UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int set_system_colours(int colours, int count);
 int __stdcall WinGSetDIBColorTable(int, int, int, int);
 
-void FUN_004ed5e0(short *param_1)
+void read_movie_palette(short *chunk)
 {
 #pragma pack(push, 1)
     struct {
@@ -35,7 +35,7 @@ void FUN_004ed5e0(short *param_1)
 #pragma pack(pop)
 
     _f.acc = 0;
-    _f.p = (unsigned char *)param_1;
+    _f.p = (unsigned char *)chunk;
     _f.sp = (short *)_f.p;
     _f.dummy = 0;
     _f.count = *_f.sp;

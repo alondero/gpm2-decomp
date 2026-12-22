@@ -21,9 +21,9 @@ extern char ui_mode;
 extern int main_window;
 extern int app_instance;
 extern char wanted_file_name[];
-extern int DAT_0071b630;
+extern int network_load_is_expected;
 extern int close_panel();
-extern int FUN_004078a0();
+extern int stop_game_timer();
 extern int restart_timers();
 extern int load_team_logo();
 extern int show_message();
@@ -67,15 +67,15 @@ int save_or_load(int mode, int name)
     char text[200];
     int the_result;
     char this_text[200];
-    int local_9;
+    int show_errors;
     int local_8;
     int local_12;
 
     the_result = 4;
-    local_9 = 0;
+    show_errors = 0;
     local_8 = *(unsigned char *)session_type;
     local_12 = 1;
-    FUN_004078a0();
+    stop_game_timer();
     if (*(unsigned char *)session_type != 0 && mode == 1) {
         mode = 0x80;
     }
@@ -97,7 +97,7 @@ int save_or_load(int mode, int name)
     _chdir((int)text);
     _chdrive(drive_before_save);
     if (name == 0 || *(char *)(name) == 0) {
-        local_9 = 1;
+        show_errors = 1;
         switch (mode) {
         case 1:
         case 4:
@@ -132,14 +132,14 @@ int save_or_load(int mode, int name)
     }
     if (mode == 4) {
         if (strcmp(last_file_name, "none") != 0) {
-            local_9 = 0;
+            show_errors = 0;
         }
         else {
-            local_9 = 1;
+            show_errors = 1;
         }
     }
     set_file_filters(main_window, mode);
-    if (local_9 == 1) {
+    if (show_errors == 1) {
         switch (mode) {
         case 1:
         case 2:
@@ -172,7 +172,7 @@ int save_or_load(int mode, int name)
     case 4:
     case 0x80:
         sprintf((int)this_text, "%s\\squash.sss", (int)game_folder);
-        the_result = write_save_file((int)this_text, mode, local_9);
+        the_result = write_save_file((int)this_text, mode, show_errors);
         if (the_result == 0) {
             if (compress_file((int)this_text, (int)wanted_file_name) == 0) {
                 the_result = 1;
@@ -181,10 +181,10 @@ int save_or_load(int mode, int name)
                 the_result = 0;
             }
         }
-        if (the_result == 0 && local_9 != 0) {
+        if (the_result == 0 && show_errors != 0) {
             strcpy(last_file_name, (int)wanted_file_name);
         }
-        if (local_9 == 1 || mode == 4) {
+        if (show_errors == 1 || mode == 4) {
             if (the_result == 0) {
                 LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
                 title_5 = (int)title_buffer;
@@ -207,8 +207,8 @@ int save_or_load(int mode, int name)
     case 2:
     case 0x40:
     case 0x100:
-        the_result = write_save_file((int)wanted_file_name, mode, local_9);
-        if (local_9 == 1 || mode == 4) {
+        the_result = write_save_file((int)wanted_file_name, mode, show_errors);
+        if (show_errors == 1 || mode == 4) {
             if (the_result == 0) {
                 LoadStringA(app_instance, 0x1175, (int)title_buffer, 0xff);
                 title_7 = (int)title_buffer;
@@ -232,12 +232,12 @@ int save_or_load(int mode, int name)
         sprintf((int)this_text, "%s\\squash.sss", (int)game_folder);
         the_result = expand_file((int)wanted_file_name, (int)this_text);
         if (the_result != 0) {
-            the_result = read_save_file((int)this_text, mode, local_9);
+            the_result = read_save_file((int)this_text, mode, show_errors);
             if (the_result == 0) {
                 if (ui_mode == 0xa) {
                     close_panel(4);
                 }
-                if (local_9 != 0) {
+                if (show_errors != 0) {
                     strcpy(last_file_name, (int)wanted_file_name);
                 }
             }
@@ -255,7 +255,7 @@ int save_or_load(int mode, int name)
     case 0x10:
     case 0x20:
     case 0x200:
-        the_result = read_save_file((int)wanted_file_name, mode, local_9);
+        the_result = read_save_file((int)wanted_file_name, mode, show_errors);
         break;
     }
     _chdrive(game_drive);
@@ -283,12 +283,12 @@ int save_or_load(int mode, int name)
         }
     }
     if (mode == 1 || mode == 4 || mode == 0x80 || mode == 0) {
-        if (network_mode != 0 && network_player == 0 && network_mode == 2 && the_result == 0 && local_9 != 0) {
+        if (network_mode != 0 && network_player == 0 && network_mode == 2 && the_result == 0 && show_errors != 0) {
             send_save_choice(0xfe, 1, 0, 0);
         }
         restart_timers();
     }
-    DAT_0071b630 = 0;
+    network_load_is_expected = 0;
     _chdrive(drive_before_save);
     _chdir((int)game_folder);
     return the_result;

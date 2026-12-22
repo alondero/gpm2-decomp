@@ -6,7 +6,7 @@
 extern unsigned short player_team;
 int load_team_logo(void);
 
-void FUN_0040d7b0(void)
+void reset_team_choices(void)
 {
     int team;
 

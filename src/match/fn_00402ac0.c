@@ -3,7 +3,7 @@
 
 extern char menu_mode;
 extern char ui_mode;
-extern unsigned char DAT_00715084;
+extern unsigned char timer_call_is_running;
 void run_delayed_call();
 void run_page_timer();
 void count_minute();
@@ -17,10 +17,10 @@ void poll_link_messages();
 
 void run_timer(int timer)
 {
-    if (DAT_00715084 != 0) {
+    if (timer_call_is_running != 0) {
         return;
     } else {
-        DAT_00715084 = 1;
+        timer_call_is_running = 1;
     }
     if (timer == 0xb) {
         repeat_control();
@@ -58,5 +58,5 @@ void run_timer(int timer)
     } else if (timer == 0x11) {
         poll_link_messages();
     }
-    DAT_00715084 = 0;
+    timer_call_is_running = 0;
 }

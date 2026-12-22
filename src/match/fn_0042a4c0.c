@@ -4,6 +4,10 @@
 #include "control.h"
 #include "driver.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
 extern char DAT_006adb20[];
 extern int marked_driver_row;
 extern char text_colour;
@@ -24,7 +28,7 @@ void draw_formula_one_driver(int control, int redraw)
     }
     the_driver = panel_controls[control].value;
     the_buffer = (int)(&drivers[the_driver]);
-    if ((marked_driver_row + 0) == control) {
+    if (marked_driver_row == control) {
         text_colour = 0xdc;
         memcpy((int)(DAT_006adb20 + 0x3504), the_buffer, 0xae);
     }

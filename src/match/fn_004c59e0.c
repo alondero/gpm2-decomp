@@ -4,6 +4,7 @@
 #include "result.h"
 #include "car.h"
 
+extern int unused_0;
 extern unsigned char roll_length;
 extern char car_incident[];
 extern short finisher_count;
@@ -22,8 +23,8 @@ void disqualify_team(int team)
     for (; this_other_car < 0x27; this_other_car++) {
         if (cars[this_other_car].team == team) {
             for (this_car = 0; this_car < 0x27; this_car++) {
-                if ((cars[this_car].position + 0) > cars[this_other_car].position && cars[this_car].status < 8) {
-                    (cars[this_car].position)--;
+                if (cars[this_car].position > cars[this_other_car].position && cars[this_car].status < 8) {
+                    cars[this_car].position--;
                 }
             }
             for (this_car = 0; finisher_count - 1 > this_car; this_car++) {

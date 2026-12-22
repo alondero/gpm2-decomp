@@ -19,7 +19,7 @@ extern unsigned int advice_seen_4;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int load_menu_strip(void);
 int load_icon_bar(void);
-int place_main_buttons(int param_1);
+int place_main_buttons(int picture);
 unsigned int load_mixer(void);
 int load_car_pictures(void);
 int strcpy();

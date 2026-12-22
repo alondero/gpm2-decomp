@@ -17,7 +17,7 @@ extern int newest_part();
 extern int sprintf();
 extern int strcpy();
 
-void FUN_00454a30(int param_1, int param_2, int redraw)
+void draw_external_parts(int first, int last, int redraw)
 {
     int local_30;
     int local_21;
@@ -51,7 +51,7 @@ void FUN_00454a30(int param_1, int param_2, int redraw)
     local_2 = 0;
     the_y = 0x1e0;
     local_3 = 0;
-    k = param_1;
+    k = first;
     local_22 = 0x94;
     local_16 = 0x12c;
     local_21 = 0x148;
@@ -68,7 +68,7 @@ void FUN_00454a30(int param_1, int param_2, int redraw)
     local_9 = 0x2f;
     local_13 = 0x40;
     local_8 = 0x4b;
-    for (; ((&param_2)[0] + 0) >= k; k++) {
+    for (; (last + 0) >= k; k++) {
         if (page_context == 6) {
             part_k = newest_part(page_choice_1, k + 0xb);
         }

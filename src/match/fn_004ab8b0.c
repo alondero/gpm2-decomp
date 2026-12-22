@@ -4,13 +4,21 @@
 #include "course.h"
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern char car_pictures[];
 extern int track_picture;
 extern char DAT_006811a0[];
 extern int draw_picture();
 extern int point_beside_car();
 
-void FUN_004ab8b0(void)
+void draw_course_points(void)
 {
 #pragma pack(push, 1)
     struct {
@@ -26,7 +34,7 @@ void FUN_004ab8b0(void)
 #pragma pack(pop)
 
     _f.local_4 = (int)(course.points);
-    for (_f.i = 0; (*(short *)DAT_006811a0 + 0) > _f.i; _f.i++) {
+    for (_f.i = 0; (*(short *)DAT_006811a0) > _f.i; _f.i++) {
         _f.local_8 = *(short *)(_f.local_4);
         _f.local_c = *(short *)(_f.local_4 + 2);
         _f.local_10 = *(unsigned char *)(_f.local_c * 0x280 + _f.local_8 + track_picture);

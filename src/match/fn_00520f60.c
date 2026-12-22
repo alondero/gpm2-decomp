@@ -32,7 +32,7 @@ void draw_session_progress(int done, int total, int now)
         if (now != 0) {
             show_area(x, y, 0x8d, 0x1c);
         }
-        if (network_mode != 0 && network_player + 0 == 0) {
+        if (network_mode != 0 && network_player == 0) {
             send_race_action(0, 0, 0x67, teams_run, teams_to_run_count);
         }
     }

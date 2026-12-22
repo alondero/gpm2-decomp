@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00537790.
 
-extern int DAT_005498b0;
+extern int dde_answer_was_empty;
 extern int dde_waiting;
-extern int DAT_005498b8;
-void __stdcall FUN_00537870(int, int, int, int);
+extern int dde_wait_is_over;
+void __stdcall message_wait_is_over(int, int, int, int);
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 __declspec(dllimport) int __stdcall KillTimer(int, int);
 __declspec(dllimport) int __stdcall PeekMessageA(int, int, int, int, int);
@@ -29,12 +29,12 @@ int wait_for_messages(int timeout)
     } s;
 
     s.pp = 0;
-    s.callback = (int)FUN_00537870;
+    s.callback = (int)message_wait_is_over;
     s.timer = SetTimer(0, 0, timeout & 0xffff, s.callback);
-    DAT_005498b0 = 1;
-    DAT_005498b8 = 0;
+    dde_answer_was_empty = 1;
+    dde_wait_is_over = 0;
     while (dde_waiting != 0) {
-        if (DAT_005498b8 != 0) {
+        if (dde_wait_is_over != 0) {
             break;
         }
         if (PeekMessageA((int)&s.msg, 0, 0, 0, 1) != 0) {
@@ -47,5 +47,5 @@ int wait_for_messages(int timeout)
         }
     }
     KillTimer(0, s.timer);
-    return DAT_005498b0;
+    return dde_answer_was_empty;
 }

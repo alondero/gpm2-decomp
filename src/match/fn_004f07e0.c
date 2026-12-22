@@ -10,7 +10,7 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 
-unsigned int tyre_contract_length_ok(unsigned int team, unsigned int param_2, int races)
+unsigned int tyre_contract_length_ok(unsigned int team, unsigned int unused_supplier, int races)
 {
     char *the_low_message;
     char *low_title_5;

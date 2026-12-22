@@ -5,15 +5,15 @@ extern int network_mode;
 extern char unsaved_changes;
 int send_packet();
 
-void send_staff_change(int team, int param_2, int param_3, int races)
+void send_staff_change(int team, int department, int value_1, int races)
 {
     char data[4];
 
     unsaved_changes = 1;
     if (network_mode != 0) {
         data[0] = team;
-        data[1] = param_2;
-        data[2] = param_3;
+        data[1] = department;
+        data[2] = value_1;
         data[3] = races;
         send_packet(0x50, 0, 0xfe, 0, data, 4);
     }

@@ -3,6 +3,16 @@
 
 #include "control.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern unsigned int network_player;
 extern int network_mode;
 extern int race_list_owner;
@@ -23,7 +33,7 @@ int resume_race_clock(void);
 int redraw_window(int window);
 int find_window(int kind);
 int restore_window(int window);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int send_link_lobby_packet();
 
 void pick_car_on_track_page_action(void)
@@ -34,7 +44,7 @@ void pick_car_on_track_page_action(void)
 
     switch (active_control) {
     case 1:
-        if ((network_mode != 0) && ((network_player + 0) == race_list_owner)) {
+        if ((network_mode != 0) && (network_player == race_list_owner)) {
             send_packet(100, 0, 0xfe, 0, &player_team, 1);
         }
         picking_car_on_track = 0;

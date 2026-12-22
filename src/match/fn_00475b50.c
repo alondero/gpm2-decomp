@@ -17,7 +17,7 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_picture(int picture, int x, int y, int width, int height, char *pictures);
 int draw_page_background(char background);
 int draw_research_bar(int line, int role, unsigned char flags);
-int draw_department_split(int param_1);
+int draw_department_split(int redraw);
 
 void draw_design_spending_page(void)
 {

@@ -14,7 +14,7 @@ struct menu_line {
     int top;                            /* +0x04 */
     int right;                          /* +0x08 */
     int bottom;                         /* +0x0c */
-    int field_10;                       /* +0x10 */
+    int submenu_value;                  /* +0x10 menu_line_at_mouse returns it for a line of the open submenu */
 };
 
 struct tag_player {

@@ -12,7 +12,7 @@ extern unsigned char credits_page_lines;
 extern unsigned char credits_page_first;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
-extern unsigned int _DAT_005b0228;
+extern unsigned int credits_countdown;
 int strncpy();
 
 void find_credits_pages(void)
@@ -46,5 +46,5 @@ void find_credits_pages(void)
     } while (bVar1 == 0);
     credits_pages = count_k;
     credits_page = 0;
-    _DAT_005b0228 = 0;
+    credits_countdown = 0;
 }

@@ -7,6 +7,10 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern char draw_two_cars_page[];
 extern short focus_car;
 extern char DAT_00662c80[];
@@ -15,8 +19,8 @@ extern unsigned char session_type;
 extern unsigned short race_flags;
 extern char shown_cars[];
 extern short two_cars_view_on;
-extern short DAT_0067d9d8;
-extern char DAT_0067d9da[];
+extern short two_cars_first_place;
+extern char two_cars_row_cars[];
 extern char slider_pictures[];
 extern int page_draw;
 extern char team_names[];
@@ -234,7 +238,7 @@ void draw_two_cars_panel(int mask, int now)
             }
             if ((mask & 2) != 0) {
                 restore_area(0xb, 0x20, 0xe6, 0x190);
-                _f.local_78 = DAT_0067d9d8;
+                _f.local_78 = two_cars_first_place;
                 _f.y = 0x1d;
                 _f.other_car = car_in_place(0);
                 if (cars[_f.other_car].lap != 0) {
@@ -253,7 +257,7 @@ void draw_two_cars_panel(int mask, int now)
                         break;
                     }
                     _f.driver = cars[_f.car_3].driver;
-                    *(short *)(DAT_0067d9da + _f.local_9c * 2) = _f.car_3;
+                    *(short *)(two_cars_row_cars + _f.local_9c * 2) = _f.car_3;
                     if (teams[drivers[_f.driver].team].control == 1) {
                         text_colour = 0xdc;
                     }
@@ -302,7 +306,7 @@ void draw_two_cars_panel(int mask, int now)
                                     sprintf((int)_f.text_7, "%.1d:%.2d:%.2d.%.3d", _f.local_6e, _f.local_6c, _f.local_6a, _f.local_68);
                                 }
                                 else {
-                                    if ((cars[_f.other_car].lap + 0) == cars[_f.car_3].lap) {
+                                    if ((cars[_f.other_car].lap) == cars[_f.car_3].lap) {
                                         _f.local_a8 = _f.local_5a - _f.local_6e;
                                         _f.local_94 = _f.local_58 - _f.local_6c;
                                         _f.local_4 = _f.local_56 - _f.local_6a;

@@ -177,6 +177,7 @@ python tools/match_read.py records       # members instead of byte offsets
 python tools/match_read.py literals      # strings instead of the variables Ghidra made of them
 python tools/match_read.py names         # names instead of addresses
 python tools/match_read.py tidy          # plain C types, indentation, unused declarations
+python tools/match_read.py marks         # x instead of (x + 0) and (&x)[0]; repeat until it rewrites nothing
 python tools/match_read.py variables     # parameters and locals named after what they hold
 python tools/match_split.py              # frame structures become ordinary locals
 python tools/match.py check              # everything still exact
@@ -186,9 +187,15 @@ Each pass writes a file only when the result is EXACT. `records` tests all uses 
 
 `records` handles three kinds of use: an address sum (`*(short *)(DAT_0069def2 + i * 0x20)`), a fixed address inside a table (`DAT_006ac4b8` is `current_track.laps`), and a copy of a whole record through an invented type (`*(struct block_148 *)a = *(struct block_148 *)b`).
 
-`records` and `names` also take function addresses, which is much quicker after adding one table or a few names. Run one pass at a time: `literals`, `records`, `names`, `tidy`, `variables` and `match_split.py` all rewrite `src/match/`, and each already compiles in parallel.
+`records` and `names` also take function addresses, which is much quicker after adding one table or a few names. Run one pass at a time: `literals`, `records`, `names`, `tidy`, `marks`, `variables` and `match_split.py` all rewrite `src/match/`, and each already compiles in parallel.
 
 The byte check proves offsets inside a record, never the number of records. `tests/test_match_records.py` therefore checks that no table reaches over the next named global. When a header turns a plain name into a table, a file that still uses the plain form gets `DAT_<address>` back (`match_records.release_tables`), so that it can include the header.
+
+**Order marks.** `marks` takes out `(x + 0)`, `(&x)[0]`, `x * 1` and `(x | 0)`, which add no code and only move an operand. It tries the file with every mark gone under several amounts of `unused_N` padding, then with one mark gone. A file it leaves alone needs its marks, or a declaration order that nobody has tried.
+
+**An address inside an array.** `DAT_0071d33c` is `component_names + 3 * 4`: a symbol plus an offset gives the same bytes as a symbol of its own. Give the base array the type the code reads, so that the element is `part_count[14]` and not a cast. If the file stops matching, try `unused_N` padding (`match_read.shifted`).
+
+**A value that is written and never read** proves nothing about its meaning. Name it `unread_...` and say in the evidence column who writes it.
 
 **Literal or variable?** Equal bytes cannot tell a string from a buffer that starts with the same text, and `""` agrees with any zero. The oracle's relocations can: the compiler gives every literal its own place, so one instruction in the whole program uses it, and that instruction takes its address. `tools/match_literals.py` writes a symbol as a string only on that evidence. The matcher refuses the reverse mistake (`the literal 'none' ... is the variable at 0x007191f8, which 7 places use; write its name`).
 

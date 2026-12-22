@@ -7,8 +7,7 @@
 #undef sprintf
 
 extern char points_for_place;
-extern char DAT_006b37e4;
-extern short DAT_006b37f8;
+extern short points_for_fastest_lap;
 extern short points_for_pole;
 extern int panel_y;
 extern char text_buffer;
@@ -48,10 +47,10 @@ void show_winning_points_panel(void)
         add_panel_text_field(0x46, i * 0x12 + 0x36, 0x69, i * 0x12 + 0x46, 0, 2, the_text, 0);
     }
     for (i = 0; i < 10; i = i + 1) {
-        sprintf(the_text, "%d", (int)*(short *)(&DAT_006b37e4 + i * 2));
+        sprintf(the_text, "%d", (int)*(short *)(&(&points_for_place)[20] + i * 2));
         add_panel_text_field(0xe6, i * 0x12 + 0x36, 0x109, i * 0x12 + 0x46, 0, 2, the_text, 0);
     }
-    sprintf(the_text, "%d", (int)DAT_006b37f8);
+    sprintf(the_text, "%d", (int)points_for_fastest_lap);
     add_panel_text_field(0x46, 0x129, 0x6e, 0x139, 0, 2, the_text, 0);
     sprintf(the_text, "%d", (int)points_for_pole);
     add_panel_text_field(0x46, 0x14c, 0x6e, 0x15c, 0, 2, the_text, 0);

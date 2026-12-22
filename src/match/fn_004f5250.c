@@ -10,11 +10,11 @@ extern unsigned int helicopter_view_on;
 int free_memory_dc(HDC dc);
 int play_race_tune(void);
 int draw_race_page(void);
-int draw_race_buttons(unsigned int param_1, int redraw);
+int draw_race_buttons(unsigned int unused_button, int redraw);
 int activate_window(int window);
 int close_window(int window);
 int find_window(int kind);
-int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int must_be_kept, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void destroy_window(int window)
 {

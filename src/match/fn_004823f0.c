@@ -18,7 +18,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int find_control(int value);
 int window_is_open(int kind);
 
-void draw_race_buttons(unsigned int param_1, int redraw)
+void draw_race_buttons(unsigned int unused_button, int redraw)
 {
     int the_index;
     int this_sprite;

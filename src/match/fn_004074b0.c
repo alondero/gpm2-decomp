@@ -11,7 +11,7 @@ int panel_control_under_mouse(void)
 {
     int index;
 
-    for (index = 0; panel_control_count > (index + 0); index = index + 1) {
+    for (index = 0; panel_control_count > index; index = index + 1) {
         if (mouse_is_inside(panel_controls[index].left, panel_controls[index].top,
             panel_controls[index].right,
             panel_controls[index].bottom) == 1) {

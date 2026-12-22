@@ -131,7 +131,7 @@ void add_panel_control(int value, int label, int x, int y, int tiles, int key, i
     panel_controls[panel_control_count].right = panel_controls[panel_control_count].left + tiles;
     panel_controls[panel_control_count].bottom = panel_controls[panel_control_count].top + local_2;
     if (key != 0 && key_position != 0 && (*(int *)((char *)&key + 1) & 0x40) == 0) {
-        key = tolower(*(char *)(key_position * 1 + label - 1));
+        key = tolower(*(char *)(key_position + label - 1));
     }
     panel_controls[panel_control_count].key = key;
     panel_controls[panel_control_count].underline_width = 0;

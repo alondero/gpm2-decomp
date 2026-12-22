@@ -7,12 +7,12 @@ extern char DAT_0069f4e4;
 extern char DAT_0069f500;
 extern short player_team;
 
-void FUN_00473900(char param_1)
+void change_loan(char pay_back)
 {
     int i;
     int loan_remaining;
 
-    if (param_1 == 0) {
+    if (pay_back == 0) {
         teams[player_team].loan_remaining =
             *(int *)((int)&DAT_0069f500 + player_team * 0xe78) +
             *(int *)((int)&DAT_0069f4e4 + player_team * 0xe78);

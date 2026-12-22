@@ -3,7 +3,7 @@
 
 extern int link_extra_handler;
 
-void FUN_00506770(int a1)
+void set_link_extra_handler(int a1)
 {
     link_extra_handler = a1;
 }

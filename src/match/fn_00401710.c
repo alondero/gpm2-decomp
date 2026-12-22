@@ -14,7 +14,6 @@ extern int movie_loops;
 extern int current_music;
 extern char music_is_paused;
 extern char commentary_text[];
-extern char DAT_005caf80[];
 extern int sound_is_playing;
 extern int restart_sound;
 extern int page_right_click;
@@ -24,7 +23,7 @@ extern int mouse_x;
 extern int mouse_y;
 extern int window_dc;
 extern char text_buffer[];
-extern int DAT_006e5710;
+extern int game_is_active;
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
@@ -40,7 +39,7 @@ extern int movie;
 extern int current_window;
 extern int chat_key;
 extern int chat_key_is_on;
-extern int DAT_0071b96c;
+extern int chat_is_centred;
 extern int menu_key_pressed();
 extern int __stdcall movie_window_message(int, int, int, int);
 extern int quit_game();
@@ -215,7 +214,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                         _f.local_48++;
                         *(char *)(_f.local_48) = 0;
                         for (_f.i = 0; _f.i < 0x14; _f.i++) {
-                            *(char *)(commentary_text + _f.i) = *(char *)(DAT_005caf80 + _f.i);
+                            *(char *)(commentary_text + _f.i) = *(char *)((commentary_text + 16) + _f.i);
                         }
                         current_music = 0;
                         play_speech(0x32, 0);
@@ -328,7 +327,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
             if (chat_window_is_open() == 0) {
                 create_chat_window();
             }
-            if (DAT_0071b96c != 0) {
+            if (chat_is_centred != 0) {
                 centre_window(chat_window, main_window);
             }
             BringWindowToTop(chat_window);
@@ -392,7 +391,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
     case 0x1c:
         activate_flag = wparam;
         if (activate_flag == 0) {
-            DAT_006e5710 = 0;
+            game_is_active = 0;
             hide_windows();
             if (ui_mode == 2) {
                 close_menu();
@@ -424,7 +423,7 @@ int __stdcall main_window_message(int handle, int message, int wparam, int lpara
                 pause_for_sound("ACTIVATEAPP");
                 resume_music();
             }
-            DAT_006e5710 = 1;
+            game_is_active = 1;
         }
         break;
     case 5:

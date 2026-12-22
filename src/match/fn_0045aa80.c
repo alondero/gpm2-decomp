@@ -24,7 +24,7 @@ int draw_see_through_picture(int picture, int x, int y, int width, int height, i
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int sprintf();
 
-void FUN_0045aa80(unsigned int param_1)
+void draw_shelf_part(unsigned int place)
 {
     int j;
     int the_cache;
@@ -69,12 +69,12 @@ void FUN_0045aa80(unsigned int param_1)
     local_f8[0xf] = 6;
     the_cache = marked_part;
     sprintf((char *)(local_1 + 0x10), "part\\part%d.edy", page_choice_3);
-    local_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + param_1) | 0];
-    if ((int)param_1 >= 0x10) {
+    local_2 = (unsigned int)teams[0].part_owned[page_choice_3][(player_team * 0xe78 + place) | 0];
+    if ((int)place >= 0x10) {
     }
     else {
         load_file_block(local_1 + 0x10, graphics_buffer, 0x14a0, local_2);
-        if (marked_part == param_1) {
+        if (marked_part == place) {
             local_4 = 0xb;
             shade_2 = 0;
         }
@@ -82,11 +82,11 @@ void FUN_0045aa80(unsigned int param_1)
             local_4 = 10;
             shade_2 = 0x700;
         }
-        k = (*(&part_shelf_y[0] + ((int)param_1 >> 2)) | 0) + (unsigned int)local_f8[param_1];
-        j = (unsigned int)local_1[param_1] + (param_1 & 3) * 0x45 + 0xb6;
+        k = (*(&part_shelf_y[0] + ((int)place >> 2)) | 0) + (unsigned int)local_f8[place];
+        j = (unsigned int)local_1[place] + (place & 3) * 0x45 + 0xb6;
         draw_see_through_picture(0, j, k, 0x3c, 0x2c, graphics_buffer, shade_2);
         draw_bevel(j, k, j + 0x3c, k + 0x2c, local_4, local_4, 0);
-        if ((int)*(char *)((int)&newest_legal_part + page_choice_3) < (int)param_1) {
+        if ((int)*(char *)((int)&newest_legal_part + page_choice_3) < (int)place) {
             draw_picture(2, j + 0xf, k + 9, 0x28, 0x24, &tick_cross_pictures);
         }
         show_area(j, k, 0x3d, 0x2d);

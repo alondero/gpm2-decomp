@@ -19,7 +19,7 @@ extern unsigned char *PTR_s_Side_Pods_0071d35c;
 int draw_number(int number, unsigned int x, unsigned int y, unsigned int font);
 int draw_text(unsigned char *text, int x, int y, int font);
 int fill_area(int x, int y, int width, int height, int colour);
-int FUN_004d38a0(int team, int redraw);
+int show_developer_row(int team, int redraw);
 
 void draw_developer_screen(unsigned int screen)
 {
@@ -55,7 +55,7 @@ void draw_developer_screen(unsigned int screen)
         for (; team < 9; team = team + 1) {
             draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
             draw_text((&research_line_names)[team], 0xdc, team * 0x14 + 0x50, 0);
-            FUN_004d38a0(team, 0);
+            show_developer_row(team, 0);
         }
         draw_text("Return to main menu", 0x1b8, 300, 0);
         break;
@@ -69,7 +69,7 @@ void draw_developer_screen(unsigned int screen)
             else {
                 draw_text((&component_names)[team], 0xdc, team * 0x14 + 0x50, 0);
             }
-            FUN_004d38a0(team, 0);
+            show_developer_row(team, 0);
         }
         draw_text("Return to main menu", 0x1b8, 300, 0);
         break;
@@ -78,7 +78,7 @@ void draw_developer_screen(unsigned int screen)
         for (; team < 6; team = team + 1) {
             draw_number(team + 1, 200, team * 0x14 + 0x50, 0);
             draw_text((&PTR_s_Side_Pods_0071d35c)[team], 0xdc, team * 0x14 + 0x50, 0);
-            FUN_004d38a0(team, 0);
+            show_developer_row(team, 0);
         }
         draw_text("Return to main menu", 0x1b8, 300, 0);
         break;

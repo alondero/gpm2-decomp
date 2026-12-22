@@ -11,7 +11,7 @@ int load_internals_page(void);
 int load_externals_page(void);
 int load_driver_aids_page(void);
 
-void FUN_004860d0(void)
+void open_car_page_for_player(void)
 {
     load_backdrop("dumgame.pcx", 0x104);
     page_choice_1 = (int)(short)player_team;

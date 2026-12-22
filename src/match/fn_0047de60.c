@@ -7,7 +7,7 @@ extern char goods_values[];
 extern char goods_licence_races[];
 extern int merchandise_income();
 
-int FUN_0047de60(int team, int goods)
+int licence_is_not_needed(int team, int goods)
 {
     int the_position;
     int local_8;

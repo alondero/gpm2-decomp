@@ -8,7 +8,7 @@ extern short focus_car;
 extern int page_choice_1;
 void send_view_5(int value);
 int send_packet();
-void start_race_list_timer(int arg);
+void start_race_list_timer(int argument);
 void show_race_list_page();
 
 void request_race_list_page()

@@ -3,7 +3,7 @@
 
 extern int link_app;
 
-int FUN_00508130(int param_1, int param_2, int param_3)
+int read_serial_port(int param_1, int param_2, int param_3)
 {
     int pp;
     int result;

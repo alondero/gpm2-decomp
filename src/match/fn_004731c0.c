@@ -5,11 +5,11 @@
 
 extern char ui_mode;
 
-unsigned int control_is_on(int control, int param_2)
+unsigned int control_is_on(int control, int kind)
 {
     int picture;
 
-    switch (param_2) {
+    switch (kind) {
     case 0:
         picture = 0x5b;
         break;

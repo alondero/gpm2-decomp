@@ -1,9 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004c8a80.
 
+extern int unused_0;
 extern char races_in_season[];
 extern char season_tracks[];
-extern char DAT_0069cf10[];
 extern short race_index;
 extern unsigned char season_number;
 extern int add_event();
@@ -58,7 +58,7 @@ LAB_004c8b94:
         } while (this_roll == roll_3);
         roll_5 = *(short *)(season_tracks + this_roll * 2);
         for (j = this_roll; j < 0x11; j++) {
-            *(short *)(season_tracks + j * 2) = *(short *)(DAT_0069cf10 + j * 2);
+            *(short *)(season_tracks + j * 2) = *(short *)((season_tracks + 2) + j * 2);
         }
     }
 LAB_004c8c0b:
@@ -68,7 +68,7 @@ LAB_004c8c0b:
     } while (the_roll == roll_3);
     roll_2 = rand() * 0x14 / 0x7fff;
     for (j = 0; *(unsigned char *)races_in_season > j; j++) {
-        if (*(short *)(season_tracks + j * 2) == roll_2 || (roll_5 + 0) == roll_2 || *(short *)(season_tracks + roll_3 * 2) == roll_2 || *(short *)(season_tracks + the_roll * 2) == roll_2) {
+        if (*(short *)(season_tracks + j * 2) == roll_2 || roll_5 == roll_2 || *(short *)(season_tracks + roll_3 * 2) == roll_2 || *(short *)(season_tracks + the_roll * 2) == roll_2) {
             j = 0;
             roll_2++;
             if (roll_2 == 0x14) {

@@ -14,7 +14,7 @@ extern int chat_ping_on_message;
 extern int chat_centre_on_message;
 extern int chat_to_back_after_sending;
 extern int chat_ping_after_sending;
-extern int DAT_0071b96c;
+extern int chat_is_centred;
 extern unsigned char chat_targets;
 extern int centre_window();
 __declspec(dllimport) int __stdcall CheckDlgButton(int, int, int);
@@ -88,7 +88,7 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
         if (chat_to_back_after_sending != 0) {
             CheckDlgButton(handle, 0x40a, 1);
         }
-        if (DAT_0071b96c != 0) {
+        if (chat_is_centred != 0) {
             CheckDlgButton(handle, 0x3f8, 1);
         }
         for (_f.team = 0; _f.team < 9; _f.team++) {
@@ -158,10 +158,10 @@ int __stdcall chat_options_dialog(int handle, int param_2, int param_3, int para
                 chat_to_back_after_sending = 0;
             }
             if (IsDlgButtonChecked(handle, 0x3f8) != 0) {
-                DAT_0071b96c = 1;
+                chat_is_centred = 1;
             }
             else {
-                DAT_0071b96c = 0;
+                chat_is_centred = 0;
             }
             chat_key_is_on = 1;
             for (_f.team = 0; _f.team < 9; _f.team++) {

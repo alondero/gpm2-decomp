@@ -36,7 +36,7 @@ void give_computer_teams_sponsors(void)
                     teams[player_team].sponsor_value[iVar1] = 0;
                     teams[player_team].sponsor_races_left[iVar1] = races_in_season + 1;
                     teams[player_team].sponsor_races[iVar1] = races_in_season + 1;
-                    teams[player_team].field_2c2[iVar1] = 0;
+                    teams[player_team].sponsor_is_one_off[iVar1] = 0;
                 }
             }
         }

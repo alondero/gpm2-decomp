@@ -6,6 +6,7 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
 extern unsigned char DAT_0069f16c;
 extern unsigned char season_number;
 extern unsigned char part_count;
@@ -73,7 +74,7 @@ void renew_computer_teams(void)
             if (((drivers[f.selector].team == f.car) &&
                 (drivers[f.selector].seat < 2)) &&
                 (0x27 < drivers[f.selector].age)) {
-                f.flags[f.car] = ((drivers[f.selector].seat + 1) + 0) | f.flags[f.car];
+                f.flags[f.car] = ((drivers[f.selector].seat + 1)) | f.flags[f.car];
             }
         }
     }

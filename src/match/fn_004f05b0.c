@@ -12,7 +12,7 @@ extern int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int sprintf();
 
-void draw_contract_details(int param_1, unsigned int text, unsigned int races)
+void draw_contract_details(int supplier, unsigned int text, unsigned int races)
 {
     char *text_5;
     char *text_2;
@@ -32,7 +32,7 @@ void draw_contract_details(int param_1, unsigned int text, unsigned int races)
     text_2 = &text_buffer;
     draw_text(text_2, the_x, g, 0);
     text_colour = 0xdc;
-    if (param_1 != -1) {
+    if (supplier != -1) {
         g = g + 0x10;
         LoadStringA(app_instance, 0x22e6, &text_buffer, 0xff);
         text_4 = &text_buffer;

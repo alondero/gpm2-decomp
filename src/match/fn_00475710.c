@@ -5,7 +5,7 @@ void show_main_page();
 void load_research_pictures();
 void leave_research_pages();
 
-void FUN_00475710()
+void return_to_main_page_after_news()
 {
     show_main_page();
     goto done;

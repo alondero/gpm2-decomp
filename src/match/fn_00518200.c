@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00518200.
 
-extern unsigned char DAT_0071be94;
+extern unsigned char tv_report_is_closing;
 extern int network_mode;
 extern unsigned char tv_report;
 extern int current_music;
@@ -24,14 +24,14 @@ void set_cursor();
 
 void tv_report_panel_action(void)
 {
-    if (DAT_0071be94 != 0) {
+    if (tv_report_is_closing != 0) {
         return;
     }
-    DAT_0071be94 = 1;
+    tv_report_is_closing = 1;
     if (network_mode != 0) {
         wait_for_network(0x1388);
     }
-    DAT_0071be94 = 0;
+    tv_report_is_closing = 0;
     enable_race_menus();
     release_race_buttons();
     show_windows();

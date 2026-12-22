@@ -3,7 +3,7 @@
 
 extern int network_game;
 
-int FUN_00538120(int param_1, int param_2, int param_3, int param_4)
+int list_direct_play_players(int param_1, int param_2, int param_3, int param_4)
 {
     int result;
 

@@ -10,7 +10,7 @@ int draw_race_page();
 int choose_tv_event();
 void tv_report_panel_action();
 
-void FUN_005181a0()
+void show_next_tv_report()
 {
     if (network_mode != 0 && (windows[0].page_draw != (int)draw_race_page || pit_stops_expected != 0)) {
     } else {

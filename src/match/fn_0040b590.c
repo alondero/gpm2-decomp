@@ -13,7 +13,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 extern int strcpy();
 
-char ready_to_race(int team, int param_2)
+char ready_to_race(int team, int session)
 {
     int text_7;
     int text_6;
@@ -41,7 +41,7 @@ char ready_to_race(int team, int param_2)
     local_14 = 0;
     local_1 = 0;
     local_8 = 0;
-    if (param_2 == 1) {
+    if (session == 1) {
         LoadStringA(app_instance, 0x21f1, (int)text_buffer, 0xff);
         the_text = (int)text_buffer;
         strcpy((int)this_format, the_text);

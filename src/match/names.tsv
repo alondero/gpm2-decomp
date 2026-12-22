@@ -3089,3 +3089,368 @@ timer_is_running	0x00715060	restart_timer, SetTimer succeeded
 effect_repeats	0x0061b250	sound_finished plays sound_after_effect again when it is 1
 setup_error_found	0x005c948a	brake_balance_error and centre_of_gravity_error set it
 tunnel_opened_from_setup	0x006909d8	car_setup_page_action sets it, externals_page_action clears it
+allow_timer_calls	0x00402aa0	clears the flag that stops run_timer from calling itself
+stop_game_timer	0x004078a0	KillTimer of the timer start_timer sets
+function_key_to_icon	0x004088f0	F1 (0x70) and up press the icon bar buttons
+draw_see_through_picture_checked	0x004092f0	like draw_see_through_picture, but draws nothing when a part falls outside 639 x 459
+draw_highlighted_picture	0x00409550	draws colour 0xe as 0xb and leaves out colour 0
+draw_tinted_picture	0x00409980	colours 1 to 6 go through a shading map first
+reset_team_choices	0x0040d7b0	show_career_options_page: player team 0, every difficulty 0
+big_letter_width	0x0040d8d0	width of a letter in font 4
+accented_letter_glyph	0x00410bb0	place of an accented letter in the font
+fade_in_colours	0x004127b0	sixty steps from black to the given colours
+show_free_drivers_panel	0x0042aa90	"FORMULA ONE DRIVERS", known drivers without a team, with Offer Deal
+contract_can_be_offered	0x0042b140	0 when the next contract already covers the driver's races left
+set_up_unknown_drivers	0x0042b670	drivers 0x30 to 0x4d get ages, countries and pay; seven others pay to drive
+set_driver_teams	0x00431880	seat, team and country of the first 48 drivers
+set_part_scores	0x0043a250	score of the 16 parts of 19 components
+start_movie_test	0x00449e00	clears the screen, then play_next_test_movie
+play_next_test_movie	0x00449e50	"f:\\gpm2\\flis\\%s%cpal.fli" for each team and palette
+fill_with_pattern	0x0044b050	FillRect with an 8 x 8 pattern brush in two colours
+old_link_play_panel_action	0x0044b680	handler with the same choices as link_play_panel_action; nothing uses it
+team_choice_answered	0x0044c620	"this team has already been taken by another player!"
+add_picture_panel_control	0x0044e880	add_panel_control with a size counted in pictures of 32
+add_picture_control	0x0044e900	add_control with a size counted in pictures of 32
+add_box_control	0x0044ea10	add_control with the rectangle given in full
+show_control_pressed	0x0044f460	draws a control pressed or up; page_key_down
+make_plain_icon_bar	0x00450890	make_icon_bar(0x15, 1)
+make_news_icon_bar	0x004508d0	show_news_page
+draw_external_parts	0x00454a30	"extover%d.edy" for the parts asked for
+draw_shelf_part	0x0045aa80	one place of the part shelf, "part\\part%d.edy"
+spying_is_discovered	0x00463ea0	acquire_part_panel_action fines the team when it is 1
+team_will_sell_part	0x00464470	four in ten refuse, and go on refusing until the research menu opens
+draw_ballast_marker	0x0046af70	at ballast_marker_y on the car setup page
+suspension_chosen	0x0046d3d0	drop-down of the car setup page; writes chassis suspension
+draw_suspension_choices	0x0046d490	names of the four suspension settings
+change_loan	0x00473900	0 takes a loan, anything else pays some back
+insurance_per_race	0x00474e70	premiums divided by the races they cover
+return_to_main_page_after_news	0x00475710	acquire_part_panel_action passes it to show_news_flash_page
+make_research_pen	0x00475f90	twelve colours along the length of a bar
+spying_succeeds	0x004777f0	0 says "Their security is too tight!"
+licence_is_not_needed	0x0047de60	agree_licence and find_wanted_goods: income is already enough for the position
+walking_figure_step	0x0047e0e0	moves the figure on the sponsors time page
+set_race_buttons	0x00481810	pictures and values of the ten buttons for race_button_set
+open_car_page_for_player	0x004860d0	internals, externals or driver aids page for the player's team
+start_car_on_track	0x00489dd0	sets pit laps, lap target and state 0x85, and counts cars_on_track
+car_speed_now	0x00494890	race_step: speed after weather, orders, morale and the cars ahead on the grid
+work_out_car_score	0x004952d0	from weather, tyres, weight and fuel; writes cars.score
+corner_aids_bonus	0x00495780	driver aids 0 and 8 that the car carries
+straight_aids_bonus	0x00495850	driver aids 1, 2, 5 and 6 that the car carries
+car_is_blocked	0x0049aa90	race_step holds the car back when another is within nine points
+find_car_in_front	0x0049b730	looks a little way along the heading; writes car_ahead
+driver_aids_are_outdated	0x0049d120	draw_mechanics_report_page: the team has developed newer ones
+update_positions	0x0049de50	sorts the cars, tells the other computers and draws the positions window
+find_cars_around	0x004a0b20	the next car ahead and the next behind on the track
+draw_focus_car_on_track	0x004a38d0	draws the car in focus beside its course point
+trace_track	0x004a83c0	follows the coloured line on the picture and saves "tracks\\track%d.trk"
+mark_qualifiers	0x004a9060	writes 1 or 2 beside each grid place: inside or outside slowest_allowed_time
+remove_failed_qualifiers	0x004aae80	the three slowest at most; adds 20 to their status
+draw_course_points	0x004ab8b0	a car picture at every point of the course
+announce_retirements	0x004abad0	commentary on the cars in state 0x82
+announce_qualifying_places	0x004abcf0	reads out qualifying_times down to the place given
+announce_race_places	0x004abdd0	reads out car_in_place down to the place given
+read_game_data	0x004af9c0	read_save_file; the reverse of write_game_data
+write_game_data	0x004b00d0	write_save_file
+open_wave_device	0x004b2d90	waveOutOpen
+close_wave_device	0x004b3670	waveOutClose
+improve_engines	0x004bf630	"%s improve engine"
+aid_is_banned_first	0x004c3a00	plan_rule_changes bans these six before the others
+give_champion_numbers	0x004c8f40	car numbers 1 and 2 go to the champion's team
+keep_ended_contracts	0x004cb710	packet 0x54; show_contract_changes reads it
+keep_stand_in_drivers	0x004cb730	packet 0x55; show_contract_changes reads it
+show_contract_changes	0x004cb750	"The contract for %s has ended!" and "The %s position is vacant."
+appoint_assistant	0x004cce10	reassign_staff, after hire_assistant; the pay comes from record 32
+sign_staff_member	0x004cd6a0	draw_letter_page; pay and name come from the team's staff offer
+chassis_extra_cost	0x004d0090	chassis_cost of the first cars above that of seat 10
+help_computer_teams	0x004d1750	after four of the races they catch up with the best player
+send_team_details	0x004d1de0	packet 0x56: engine, cash and chassis
+track_developer_button	0x004d3660	follows the mouse on the button at 521, 385
+show_developer_row	0x004d38a0	one row of the developer page
+enable_sponsor_reply	0x004d8130	only for a letter of kind 4 with an offer
+draw_number_letter	0x004d88d0	a letter that shows its five numbers
+draw_sponsor_letter	0x004dbcf0	"RE: SPONSORSHIP DEAL"
+write_setup_advice	0x004e1190	"The car set-up cannot be further improved given our current technology."
+draw_grand_prix_results_title	0x004e8410	"Grand Prix Results"
+network_results_roll_step	0x004eb040	timer of the results roll in a network game
+results_roll_timer_step	0x004eb3f0	timer of the results roll
+driver_names_roll_step	0x004eb740	ten driver names slide in from the right
+read_movie_palette	0x004ed5e0	colour chunk of a movie frame
+credits_roll_step	0x004eecc0	strings 5000 to 5105
+return_to_title_page	0x004ef0b0	only calls show_title_page
+after_microprose_logo	0x004ef280	leave_microprose_logo
+go_on_to_edcom_logo	0x004ef290	play_silence, show_edcom_logo
+engine_for_page	0x004f16f0	next season's engine when race_index is 0 in context 10
+pass_on_close_window	0x004f4b10	only calls close_window
+pass_on_redraw_window	0x004f54e0	only calls redraw_window
+show_main_window_area	0x004f8b70	WinGBitBlt to window 0
+clear_debug_lines	0x004f8f10	create_debug_window
+weather_picture_step_down	0x004faa90	testing_page_action: dissolves one weather picture into the next
+tell_players_ready	0x00502580	question 1 to every player
+answer_arrived_packets	0x005025b0	marks each one and calls finish_network_transfer
+answer_player_question	0x00502a10	first handler of use_game_link_handlers
+ask_to_enter_race	0x00502f50	sends question 1; enter_race_answered takes the answer
+enter_race_answered	0x00502f90	enter_race or wait_to_enter_race
+keep_question_data	0x00503030	third handler of use_game_link_handlers
+connect_to_player	0x005030d0	"Connection Failed!"
+connection_finished	0x00503290	shows the team panel or goes back to the link panel
+swap_player_teams	0x005032c0	swap_teams with the teams the other way round
+start_network_game	0x00504470	numbers the players, makes the game and sends SaveGame.Net
+release_kept_packet	0x00504bb0	GlobalFree of its memory
+find_free_packet_place	0x00504c20	-1 when all five are taken
+free_packet_place	0x00504c80	only calls find_free_packet_place
+chat_edit_proc	0x00505210	Enter sends the line; a dropped text file is sent line by line
+message_window_proc	0x005053e0	register_chat_classes, message_class_name
+empty_window_proc	0x00505a40	register_chat_classes, NullClass
+set_link_extra_handler	0x00506770	writes link_extra_handler
+packet_needs_no_settling	0x00507600	0 for the kinds 8, 9 and 10
+file_transfer_message	0x00507950	ZMODEM text; three "GetPad: timeout on ZPAD" give up
+show_transfer_progress	0x005079b0	"Progress (bytes): %ld of %ld"
+transfer_idle	0x00507bf0	-605 stops the transfer when transfer_was_cancelled is set
+connection_is_made	0x00507f70	always 1; connect_to_player
+leave_when_not_connected	0x00508000	0 goes back to the career options page
+clear_shown_transfer	0x005080d0	-1 makes show_transfer_progress draw everything again
+read_serial_port	0x00508130	calls the port's own read function
+show_team_selection_when_connected	0x005081b0	show_link_team_selection_panel
+repeat_connection_question	0x00508210	timer: asks again every two seconds
+connection_question_answered	0x00508270	close_timed_notice
+show_closing_dialog	0x005082b0	dialog 0x71
+closing_dialog_proc	0x005082f0	sends packet 9 every two seconds until it is closed
+end_closing_dialog	0x00508460	EndDialog(closing_dialog)
+give_up_on_packets	0x005088d0	after ten unanswered packets it sends the file instead
+show_modal_message	0x0050a140	dialog 0x88 with a text and a title
+modal_message_proc	0x0050a1d0	dialog procedure of show_modal_message
+notice_timer	0x0050a690	open_notice passes it to SetTimer
+push_notice	0x0050a850	switched off: jumps over its body
+mark_notice_answered	0x0050a8c0	switched off
+pop_answered_notice	0x0050a960	switched off
+notices_are_answered	0x0050a9b0	always 1; the rest is switched off
+pop_notice	0x0050aac0	switched off
+swap_in_test_driver	0x0050c190	seat 2 of the team takes the place of the driver
+send_out_session_cars	0x0050c5f0	only calls send_out_qualifiers
+keep_best_laps	0x0050cc30	copies the best lap of every car to best_laps
+sort_cars_by_race_time	0x00510680	laps first, then race_times
+show_newer_message	0x00511c50	race messages and driver messages, one down
+show_older_message	0x00511d40	race messages and driver messages, one up
+show_next_tv_report	0x005181a0	choose_tv_event passes it to play_movie
+draw_cars_near_page	0x0051c460	"CARS NEAR ", "CURRENT LAP", "END OF LAST LAP"
+tyre_temperature_level	0x0052a910	-2 to 2: "Very Low" to "Very High" beside "Temperature:"
+draw_time_digits	0x0052ba40	minutes, seconds and thousandths from the digit pictures
+receive_car_places	0x00530580	place, heading and state of each car, sent by the host
+resize_chat_windows	0x00535250	half for typing, half for the list
+dde_timer_step	0x005353e0	post_dde_advise passes it to SetTimer
+stop_dde_timer	0x00535420	KillTimer(dde_timer_id)
+join_game_dialog	0x00536360	dialog 0x68, waits in a game
+host_game_dialog	0x00536840	dialog 0x67, "Waiting for players to join ........"
+send_to_machine_dialog	0x00536de0	pick a machine, type a text and send it
+send_to_master_dialog	0x00536f80	type a text for the master, or disconnect
+ask_master_name_dialog	0x005370e0	dialog 0x6b, "You must enter a computer name before you can continue."
+look_up_disconnected_machine	0x00537770	dde_callback; finds the machine and does nothing with it
+message_wait_is_over	0x00537870	timer of wait_for_messages
+dde_data_can_be_read	0x00537ac0	always 0; the rest is switched off
+free_dde_data	0x00537b30	switched off
+remove_repeated_dde_packets	0x00537b70	switched off
+list_direct_play_players	0x00538120	IDirectPlay EnumPlayers, slot 0x30
+read_direct_play_player_data	0x00538210	IDirectPlay GetPlayerData, slot 0x50
+direct_play_packet_limit	0x00538320	IDirectPlay GetCaps, slot 0x38: dwMaxBufferSize
+write_direct_play_player_data	0x005385d0	IDirectPlay SetPlayerData, slot 0x74
+link_poll_loop	0x005389e0	thread that calls poll_link_messages for ever
+read_serial_buffer	0x0053a060	serial library: (port, buffer, count, milliseconds), calls port function 0x5c until all has come
+write_serial_buffer	0x0053a110	serial library: (port, buffer, count, milliseconds), calls port function 0x58 until all is gone
+block_checksum	0x0053a1d0	serial library: 16-bit cyclic redundancy check, (count, start, data)
+send_by_zmodem	0x0053a290	serial library: ZMODEM file transfer
+set_transfer_idle_call	0x0053a4e0	serial library: writes the function at 0x0071ed88
+receive_by_zmodem	0x0053a4f0	serial library: ZMODEM file transfer
+timer_call_is_running	0x00715084	run_timer
+test_palette_kind	0x00715058	use_test_palette
+mouse_readout_is_on	0x00715070	paint_main_window draws the mouse position; nothing sets it
+drawn_panel_control_state	0x00715098	panel_mouse_move; 0x40 under the mouse
+drawn_control_state	0x00717618	page_mouse_move; 0x40 under the mouse
+saved_area_count	0x0071509c	save_or_restore_area
+wave_format	0x005caf50	open_wave_device
+movie_caption_lines	0x005b04a4	read_movie_script_line, how many lines follow
+movie_caption_text	0x005b08e0	read_movie_script_line, 80 letters each
+movie_played_to_end	0x005b04b4	movie_step, just before stop_movie
+advice_was_written	0x005c948b	write_setup_advice; 0 adds "cannot be further improved"
+stand_in_drivers	0x005c94e0	packet 0x55: a count, then seat and driver
+ended_contracts	0x005ca010	packet 0x54: a count, then department and person
+race_page_was_shown	0x0061b26e	show_race_page sets it, show_start_lights_page clears it; saved, never tested
+packed_run_length	0x0061b268	compress_block, 0x7f at most
+session_was_begun_early	0x00651240	begin_session; line_up_grid then plans every pit stop again
+car_incident_was_reported	0x00651b50	report_car_incident, one report for each car outside the race
+said_cars_left	0x0066d1c3	race_step, once in a race
+said_formation_first	0x0066d1c6	race_step, commentary 0x48 number 8, once in a session
+said_formation_second	0x0066d1c7	race_step, commentary 0x48 number 10, once in a session
+said_formation_driver	0x0066d1c8	race_step, commentary 0x48 number 1, once in a session
+said_formation_lap	0x0066d1c9	race_step, commentary 0x48 number 9 or 7, once in a session
+said_qualifying_opening	0x0066d1ca	race_step, commentary 0x49 number 1, once in a session
+qualifying_places_read	0x0066d1cb	race_step starts the places again five times at most
+announced_weather	0x0066de70	race_step keeps target_weather here with the TV event; saved, never tested
+seller_has_refused	0x00680396	team_will_sell_part; show_research_menu_page clears it
+wind_tunnel_was_used	0x006909e6	wind_tunnel_page_action books the cost on leaving
+kept_button_x	0x0069c880	main picture and toolbar pages keep the places here until OK; four bytes apart
+kept_button_y	0x0069c882	show_main_picture_page
+drop_down_was_pressed	0x0069c8b0	drop_down_panel_action
+drop_down_is_from_icon	0x0069c8cd	the control is 32 high; its picture is drawn pressed
+toolbar_menu_was_pressed	0x0069c8f8	toolbar_menu_panel_action
+toolbar_menu_was_entered	0x0069c948	toolbar_menu_panel_action: the mouse has been over a row
+points_for_fastest_lap	0x006b37f8	record_race_result, show_winning_points_panel
+left_out_icon_count	0x006b9558	list_toolbar_icons
+test_is_under_way	0x006ba645	test_programme_page_action sets it, show_post_test_report_page clears it
+larger_distance	0x006be6e4	points_are_close keeps it; never read
+picture_target_start	0x006be6e0	draw_picture keeps framebuffer; never read
+game_is_active	0x006e5710	WM_ACTIVATEAPP
+delayed_panel_call	0x006e8ee4	run_delayed_call, used in place of delayed_call while a panel is open
+goods_waiting_races	0x00718258	find_wanted_goods
+goods_interest	0x00718278	finish_race adds it to sponsor_interest; 20 goods for each sponsor
+held_up_car	0x0071877c	race_step; 99 is none
+held_up_ticks	0x00718780	race_step; seven spin the car off
+next_pits_phrase	0x00719388	play_commentary 0x34, add_fpits_sound
+next_penalty_phrase	0x0071938c	play_commentary 0x35, add_ftens_sound
+next_flag_phrase	0x00719390	play_commentary 0x36, add_fcheq_sound
+next_lost_place_phrase	0x00719394	play_commentary 0x37, add_fover_sound
+next_overtaking_phrase	0x00719398	play_commentary 0x38, add_fover_sound
+next_spin_phrase	0x0071939c	play_commentary 0x39, add_fspin_sound
+next_engine_phrase	0x007193a0	play_commentary 0x3a, add_fblow_sound
+next_tyre_phrase	0x007193a4	play_commentary 0x3b, add_ftyre_sound
+next_crash_phrase	0x007193a8	play_commentary 0x3c, add_ftwoc_sound
+developer_button_is_held	0x00719a1c	track_developer_button
+has_setup_ideas	0x0071a7ec	0 says "Sorry, I can't think of anything."
+debug_kind_names	0x0071b3a4	a number, then a name of 16 letters: "String ", "Assert "
+network_load_is_expected	0x0071b630	packet 0x76; race packets are ignored until save_or_load
+race_page_is_opened_by_packet	0x0071b634	receive_game_packet; open_race_page then sends nothing back
+chat_is_centred	0x0071b96c	"centre" box of chat_options_dialog
+baton_text	0x0071b984	"BATON", sent as packet kind 10
+batons_received	0x0071b994	read_serial_link; the sixth says "Connection successful."
+connecting_ticks	0x0071b998	watch_serial_link gives up after 0xd3
+connection_check_ticks	0x0071b99c	watch_serial_link gives up after 0x33
+transfer_progress_call	0x0071b9a0	show_transfer_progress
+transfer_idle_call	0x0071b9a4	transfer_idle
+message_font_height	0x0071b9dc	message_window_proc, CreateFontA
+message_font_name	0x0071b9fc	message_window_proc, CreateFontA
+send_packet_is_running	0x0071b9e0	send_packet
+serial_send_is_running	0x0071b9e4	send_serial_packet
+serial_poll_is_running	0x0071b9e8	poll_serial_link
+tv_report_is_closing	0x0071be94	tv_report_panel_action
+link_machine_size	0x0071c8c0	0x46; dde_callback reads four records of it
+link_service_kind	0x0054e7f2	0 modem, 1 serial, 2 IPX, 3 TCP
+file_block_size	0x0054e7f6	send_file; 30000 or what DirectPlay allows
+outgoing_blocks	0x0054e9b0	write_link_packet, 0x78 bytes each
+incoming_blocks	0x0055dc40	read_serial_link, 0x78 bytes each
+packet_source	0x0055d410	write_link_packet: what add_packet_bytes copies
+kept_packet_is_used	0x0055d430	first member of five records of 50 bytes
+kept_packet_waiting	0x0055d43c	link_event: players that have not answered
+kept_packet_answered	0x0055d444	link_event: one byte for each player
+kept_packet_memory	0x0055d44c	GlobalFree
+kept_packet_flags	0x0055d451	bit 0 closes the dialog when all have answered
+transfer_answers	0x0055d550	24 bytes for each player, copied by link_event
+transfer_answer_came	0x0055d564	start_network_transfer clears it for each player
+notice_dialog_call	0x0055d5c0	open_notice: notice_dialog
+notice_text	0x0055d5d4	open_notice copies the text here; notice_dialog draws it
+serial_input	0x0055d6a0	read_serial_link
+player_question	0x0055dbb0	ask_other_players: the function for the answer, then the question
+closing_packet_number	0x0056c6a8	show_closing_dialog; sent with packet 9
+arriving_kind	0x0056c6c0	answer_arrived_packets; 0x75 is answered with 0
+arriving_answers	0x0056c6d0	24 bytes for each player
+arriving_answer_came	0x0056c6e4	answer_arrived_packets
+modal_dialog_is_open	0x0056c744	show_modal_message; nothing sets it to 1
+packet_reply	0x0056c820	read_serial_link: 0xa1, then the reason
+outgoing_event	0x0057b2a0	send_packet: the 18 byte header of the packet
+outgoing_event_size	0x0057b2a6	write_link_packet
+dde_answer_was_empty	0x005498b0	dde_callback; result of wait_for_messages
+dde_wait_is_over	0x005498b8	message_wait_is_over
+question_data	0x00589fcc	answer_player_question returns its address
+modal_text_left	0x00541e70	rectangle of modal_message_proc
+modal_text_top	0x00541e74	rectangle of modal_message_proc
+modal_text_right	0x00541e78	rectangle of modal_message_proc
+modal_text_bottom	0x00541e7c	rectangle of modal_message_proc
+message_text_left	0x0053e878	rectangle that message_window_proc draws the text in
+message_text_top	0x0053e87c	rectangle that message_window_proc draws the text in
+message_text_right	0x0053e880	rectangle that message_window_proc draws the text in
+message_text_bottom	0x0053e884	rectangle that message_window_proc draws the text in
+message_letter_width	0x0053ecb8	message_window_proc, width of "O"
+message_letter_height	0x00542308	message_window_proc, height of "O"
+message_text_width	0x0053ecc0	message_window_proc, GetTextExtentPoint32A
+message_button_width	0x00541e98	message_window_proc
+message_text_height	0x00542304	message_window_proc, DrawTextA
+message_first_rectangle	0x005423e8	0, 0, 400, 200 before the text is measured
+message_button_left	0x005423f8	GetWindowRect of message_window_button
+message_button_top	0x005423fc	GetWindowRect of message_window_button
+message_button_right	0x00542400	GetWindowRect of message_window_button
+message_button_bottom	0x00542404	GetWindowRect of message_window_button
+kept_car_x	0x00645d10	receive_car_places and show_race_page; four bytes for each car, never read
+kept_car_y	0x00645d11	the same record
+kept_car_heading	0x00645d12	the same record
+car_was_in_packet	0x00645d13	the same record
+two_cars_first_place	0x0067d9d8	draw_two_cars_panel: the place in the first row
+two_cars_row_cars	0x0067d9da	draw_two_cars_panel: the car in each row
+zone_class_is_open	0x0067dc20	show_sponsor_zones_page: a sponsor can pay for zones of the class; five bytes
+numbered_part_names	0x006b2cd0	"Part %d", 0x22 bytes each; saved, never read
+numbered_part_values	0x006b2cee	the number after each name
+spare_results	0x006b3380	a second race_finishers; cleared and saved, never read
+spare_news	0x005bb150	a fourth news_list; saved, only its count is cleared
+game_settings	0x00716118	the first 0x132 bytes of a saved game after its version
+add_menu_button_hotspot	0x0044e780	show_main_page: add_hotspot_key for a picture that opens a toolbar menu; control kind 0xb
+GetOpenFileNameA	0x00539b3a	import thunk, COMDLG32
+GetSaveFileNameA	0x00539b40	import thunk, COMDLG32
+kept_assistants	0x0053e018	keep_or_restore_assistants, five people
+kept_assistant_salaries	0x0053e030	keep_or_restore_assistants, five salaries
+known_machine_count	0x0054cb88	dde_callback counts link_machines up as each one answers
+network_load_is_possible	0x0054e6f4	receive_game_packet: "NET_LOAD_FILE_FROM_MSG"
+unread_packet_bytes	0x0054e9a0	send_packet clears its 16 bytes; never read
+unread_team_panel_flag	0x0055d418	receive_game_packet clears it when the team choice opens; never read
+unread_link_flag	0x0057b2c8	set and cleared by functions nothing calls
+shared_random_seed	0x00589fb4	answer_player_question: the seed of the first player
+debug_line_places	0x0058aa28	clear_debug_lines moves them up by one
+last_window_place	0x005b01fc	find_window_place, after its return
+main_window_x	0x005b0210	create_window
+main_window_y	0x005b0214	create_window
+main_window_width	0x005b0218	create_window
+main_window_height	0x005b021c	create_window
+credits_countdown	0x005b0228	next_title_picture counts it down; never tested
+movie_caption_starts	0x005b0490	read_movie_script_line, first number after each caption; never read
+movie_caption_ends	0x005b0a70	read_movie_script_line, second number after each caption; never read
+movie_caption_colours	0x005b0a90	read_movie_script_line, third number after each caption; never read
+career_was_lost	0x005c9564	finish_career: 0 when the aim of the scenario was reached; never read
+unread_race_number_1	0x00638800	load_race_track writes 0x16b; saved, never read
+unread_race_flag_1	0x00638a33	race_step writes 0xff; saved, never read
+unread_race_number_2	0x00645dac	place_cars clears it; saved, never read
+unread_driver_flags_1	0x00645e10	clear_driver_messages clears 0x27 bytes; saved, never read
+unread_race_number_3	0x00645fc8	place_cars clears it; saved, never read
+unread_race_flag_2	0x00647457	team_to_play_panel_action clears it; saved, never read
+unread_race_number_4	0x006514d0	place_cars clears it; saved, never read
+unread_driver_flags_2	0x00651b20	clear_driver_messages clears 0x27 bytes; saved, never read
+unread_race_flag_3	0x0066d261	race_step writes 0xff; saved, never read
+unread_race_number_5	0x0066d3b0	place_cars clears it; saved, never read
+tv_coverage_teams	0x0066d3c0	three shorts saved with the game, one bit for each team
+unread_driver_flags_3	0x0066dc10	0x27 bytes; saved, never read
+unread_race_flag_4	0x0066de62	race_step and show_race_session clear it; never read
+unread_driver_flags_4	0x006789d0	clear_driver_messages clears 0x27 bytes; saved, never read
+unread_race_table	0x0067d840	0x186 bytes; saved, never read
+unread_driver_flags_5	0x0067db00	0x27 bytes; saved, never read
+unread_session_flag_1	0x00718768	clear_session sets it; saved, never read
+unread_session_flag_2	0x0071876c	clear_session clears it; saved, never read
+unread_developer_flag	0x00690a42	show_developer_page clears it
+kept_page_data	0x00692f30	store_window keeps 0x32 bytes with each window
+kept_drop_down_control	0x0069c950	driver_rating_chosen copies it back to panel_controls
+panel_title_height	0x0069c850	draw_car_colours_panel keeps draw_panel_title
+sponsor_money_share	0x0069cec0	reset_sponsors: 85 for each hundred of sponsor_money_total
+sponsor_money_total	0x0071625c	reset_sponsors
+page_subject_is_new	0x006b7570	load_team_drivers_page clears it; never read
+unread_main_page_number	0x006b9550	show_main_page: race_index & 7
+unread_credits_flag	0x006ba6e2	show_credits_panel clears it
+unread_cheat_flag	0x006ba6f0	show_testers_cheat_panel clears it
+submenu_is_open	0x006dc708	menu_line_at_mouse
+submenu_parent_line	0x006f7340	menu_line_at_mouse: lines after it belong to the open submenu
+mouse_is_in_submenu	0x006f737c	menu_line_at_mouse
+submenu_line_value	0x006e89f0	menu_line_at_mouse keeps field_10 of the line
+menu_needs_redraw	0x00715400	advance_game clears it after open_menu; close_menu sets it
+DirectPlayCreate	0x0053a04e	import thunk, DPLAYX ordinal 1 (create_network_game)
+fill_memory	0x00539bee	import thunk of memset; reset_game_data also uses the built-in memset
+dde_share_password_1	0x0071c8f8	share_dde_name: lpbPassword1 of the share record; always 0
+dde_share_password_2	0x0071c8fc	share_dde_name: lpbPassword2 of the share record; always 0
+dde_share_item	0x0071c900	share_dde_name: lpszItem of the share record; always 0
+command_line_save	0x006dc710	start_game writes the name from the command line at +8 for save_or_load
+unread_panel_number	0x006be6f8	store_window and restore_window keep it with each window; never read
+unread_movie_number_1	0x005b0478	play_movie clears it; never read
+unread_movie_number_2	0x005b047a	play_movie clears it; never read
+unread_race_flag_5	0x0061b26c	one byte; saved, never read

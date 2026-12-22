@@ -11,7 +11,7 @@ extern unsigned char lap_time_watchers;
 extern char DAT_00662c80;
 extern unsigned char session_type;
 int car_in_place(int place);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 
 void send_lap_times(void)
 {

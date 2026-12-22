@@ -7,7 +7,7 @@
 
 #pragma intrinsic(memset)
 
-void FUN_00431880(void)
+void set_driver_teams(void)
 {
     unsigned char t54_2[48];
     unsigned char zero_74[30];

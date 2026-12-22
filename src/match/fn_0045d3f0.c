@@ -16,7 +16,7 @@ extern int wind_tunnel_straight_speed;
 extern char tunnel_point_count;
 extern int wind_tunnel_state;
 extern short tunnel_point;
-extern char DAT_006909e6;
+extern char wind_tunnel_was_used;
 extern char DAT_006ac4f0;
 extern char DAT_006ad160;
 extern char text_buffer;
@@ -75,11 +75,11 @@ void show_wind_tunnel_page(void)
     _lread(frame.hFile, &tunnel_point_count, 2);
     _lread(frame.hFile, &tunnel_points, 0x960);
     _lclose(frame.hFile);
-    DAT_006909e6 = 0;
+    wind_tunnel_was_used = 0;
     tunnel_point = 0;
     wind_tunnel_state = 0;
     wind_tunnel_target_drop = 0x1e - ((&DAT_006ac4f0)[(find_engineer((int)player_team) + 0) * 0x4c] +
-        (&DAT_006ad160)[(find_mechanic((int)player_team) + 0) * 0x4c] +
+        (&DAT_006ad160)[(find_mechanic((int)player_team)) * 0x4c] +
         (char)designers[find_designer((int)player_team)].ability);
     wind_tunnel_target_drop = 0;
     wind_tunnel_straight_speed = 0;

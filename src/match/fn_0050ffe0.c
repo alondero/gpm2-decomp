@@ -48,8 +48,8 @@ void end_race_at_two_hours(void)
         else {
             count_9 = count_9 + 1;
             gg[car_6] =
-                (0 + (*(short *)(&DAT_0065125a + car_6 * 0xe) * 1)) * 100 +
-                (0 + (*(short *)(&DAT_00651256 + car_6 * 0xe) * 1)) * 360000 +
+                (0 + (*(short *)(&DAT_0065125a + car_6 * 0xe))) * 100 +
+                (0 + (*(short *)(&DAT_00651256 + car_6 * 0xe))) * 360000 +
                 (int)(race_times[car_6].fraction * 1) / 100 +
                 race_times[car_6].minutes * 6000;
             gg[car_6] =

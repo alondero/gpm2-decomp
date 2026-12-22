@@ -4,13 +4,13 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-extern unsigned char DAT_006ba6e2;
+extern unsigned char unread_credits_flag;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 int open_panel(char *title, unsigned int width, unsigned int height, unsigned char place, unsigned int draw, unsigned int handler);
 int add_panel_buttons(unsigned char buttons);
 int show_panel(unsigned char flags);
-int restart_second_timer_held(unsigned int param_1, unsigned int held);
+int restart_second_timer_held(unsigned int call, unsigned int held);
 int draw_credits_panel(void);
 int credits_panel_action(void);
 int draw_credits_text(unsigned char flags);
@@ -24,7 +24,7 @@ void show_credits_panel(void)
 
     disable_race_menus();
     hide_race_windows();
-    DAT_006ba6e2 = 0;
+    unread_credits_flag = 0;
     find_credits_pages();
     LoadStringA(app_instance, 0x2520, &text_buffer, 0xff);
     title = &text_buffer;

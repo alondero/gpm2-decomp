@@ -17,7 +17,7 @@ extern unsigned char tunnel_opened_from_setup;
 extern char wind_tunnel_ticks;
 extern int wind_tunnel_state;
 extern unsigned short tunnel_point;
-extern unsigned char DAT_006909e6;
+extern unsigned char wind_tunnel_was_used;
 extern int page_event;
 extern int page_choice_1;
 extern int page_choice_2;
@@ -31,9 +31,6 @@ extern char title_buffer[];
 extern char ui_mode;
 extern int main_window;
 extern int app_instance;
-extern double DAT_00714078;
-extern double DAT_007140a0;
-extern double DAT_007140a8;
 extern int panel_control;
 extern int panel_event;
 extern int active_control;
@@ -94,7 +91,7 @@ void wind_tunnel_page_action(void)
         advance_game(0);
         break;
     case 1:
-        if (DAT_006909e6 != 0 && teams[player_team].facility_state[3] != 2) {
+        if (wind_tunnel_was_used != 0 && teams[player_team].facility_state[3] != 2) {
             book_payment(player_team, 0x15, 0xc350);
         }
         if (tunnel_opened_from_setup == 0) {
@@ -106,7 +103,7 @@ void wind_tunnel_page_action(void)
         break;
     case 2:
         if (wind_tunnel_state == 0) {
-            DAT_006909e6 = 1;
+            wind_tunnel_was_used = 1;
             _f.local_c = current_track.wing_angle;
             current_track.wing_angle = 1;
             _f.local_4 = wing_angle_for_weather();
@@ -135,7 +132,7 @@ void wind_tunnel_page_action(void)
                 else {
                     _f.rear_wing = _f.local_10 - _f.rear_wing >> 1;
                 }
-                _f.front_wing = ((&_f.rear_wing)[0] + 0) + _f.front_wing;
+                _f.front_wing = ((&_f.rear_wing)[0]) + _f.front_wing;
             }
             if (_f.front_wing < 0xa) {
                 _f.local_14 -= _f.front_wing * 0x50;
@@ -187,20 +184,20 @@ void wind_tunnel_page_action(void)
     if (wind_tunnel_state == 0) {
         switch (active_control) {
         case 4:
-            if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * DAT_007140a0 >= DAT_007140a8) {
+            if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0 >= 90.0) {
                 *(int *)_f.local_2c = 0;
                 _f.local_28 = 0x40568000;
             }
             else {
-                *(double *)_f.local_2c = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * DAT_007140a0;
+                *(double *)_f.local_2c = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0;
             }
-            if (*(double *)_f.local_2c > DAT_00714078) {
-                if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * DAT_007140a0 >= DAT_007140a8) {
+            if (*(double *)_f.local_2c > 0.0) {
+                if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0 >= 90.0) {
                     *(int *)_f.local_34 = 0;
                     _f.local_30 = 0x40568000;
                 }
                 else {
-                    *(double *)_f.local_34 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * DAT_007140a0;
+                    *(double *)_f.local_34 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x1ea)) * -57.0;
                 }
                 _f.local_20 = _f.local_30;
                 *(int *)_f.local_24 = *(int *)_f.local_34;
@@ -213,20 +210,20 @@ void wind_tunnel_page_action(void)
             draw_wing_angles(1, 1);
             break;
         case 5:
-            if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * DAT_007140a0 >= DAT_007140a8) {
+            if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0 >= 90.0) {
                 *(int *)_f.local_44 = 0;
                 _f.local_40 = 0x40568000;
             }
             else {
-                *(double *)_f.local_44 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * DAT_007140a0;
+                *(double *)_f.local_44 = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0;
             }
-            if (*(double *)_f.local_44 > DAT_00714078) {
-                if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * DAT_007140a0 >= DAT_007140a8) {
+            if (*(double *)_f.local_44 > 0.0) {
+                if (atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0 >= 90.0) {
                     *(int *)_f.local_4c = 0;
                     _f.local_48 = 0x40568000;
                 }
                 else {
-                    *(double *)_f.local_4c = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * DAT_007140a0;
+                    *(double *)_f.local_4c = atan2((double)(mouse_y - 0x5c), (double)(mouse_x - 0x230)) * -57.0;
                 }
                 _f.local_38 = _f.local_48;
                 *(int *)_f.local_3c = *(int *)_f.local_4c;

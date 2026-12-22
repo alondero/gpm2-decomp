@@ -4,6 +4,11 @@
 #include "control.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int page_choice_1;
 extern char ui_mode;
 extern int panel_control;
@@ -44,7 +49,7 @@ void team_selection_panel_action(void)
             the_value = page_controls[active_control].value;
         }
         page_choice_1 = the_value - 2;
-        if (the_old != (page_choice_1 + 0)) {
+        if (the_old != page_choice_1) {
             draw_team_selection_row(the_old, 1);
             draw_team_selection_row(page_choice_1, 1);
         }

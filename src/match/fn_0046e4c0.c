@@ -38,7 +38,7 @@ void fit_lowest_rated_parts(int team, int seat, int first_component, int end_com
 
     amount_4 = 0;
     the_work = 0;
-    for (this_component = first_component; ((&end_component)[0] + 0) > this_component; this_component++) {
+    for (this_component = first_component; end_component > this_component; this_component++) {
         if (part_can_be_chosen(team, seat, this_component) != 0) {
             score_8 = 0x7fff;
             the_part = newest_part(team, this_component);

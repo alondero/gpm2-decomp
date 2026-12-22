@@ -3,6 +3,11 @@
 
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern short page_context;
 extern int page_choice_1;
 extern char text_buffer[];
@@ -599,7 +604,7 @@ void draw_finance_page(void)
     _f.amount_3 = (int)((unsigned int)_f.amount_8 + _f.amount_9) + _f.amount_10 + _f.amount_7;
     draw_money_right("", _f.amount_3, 0x24e, _f.y, 0);
     if (page_choice_1 != 0) {
-        if (((unsigned int)_f.amount + 0) < _f.amount_3) {
+        if (((unsigned int)_f.amount) < _f.amount_3) {
             text_colour = 0xe0;
             _f.y += 0xf;
             draw_money_right("- ", _f.amount_3 - _f.amount, 0x24e, _f.y, 0);

@@ -5,7 +5,7 @@
 
 void make_icon_bar();
 
-void FUN_004508d0()
+void make_news_icon_bar()
 {
     page_controls[0].flags |= 1;
     make_icon_bar(0, 0);

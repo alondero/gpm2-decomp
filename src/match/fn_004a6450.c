@@ -1,6 +1,9 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004a6450.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 int memchr();
 int sprintf();
 int strcpy();
@@ -31,16 +34,16 @@ void format_money(char currency, char *text, char *prefix, unsigned int amount)
     s.len = (unsigned char)strlen(s.buf);
     s.count = (unsigned char)((s.len - 1) / 3);
     if (0 < s.count) {
-        s.buf[(unsigned int)(s.len + 0) + (unsigned int)s.count] = 0;
+        s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = 0;
         while (0 < s.count) {
             s.len--;
-            s.buf[(unsigned int)(s.len + 0) + (unsigned int)s.count] = s.buf[s.len];
+            s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = s.buf[s.len];
             s.len--;
-            s.buf[(unsigned int)(s.len + 0) + (unsigned int)s.count] = s.buf[s.len];
+            s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = s.buf[s.len];
             s.len--;
-            s.buf[(unsigned int)(s.len + 0) + (unsigned int)s.count] = s.buf[s.len];
+            s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = s.buf[s.len];
             s.count--;
-            s.buf[(unsigned int)(s.len + 0) + (unsigned int)s.count] = ',';
+            s.buf[(unsigned int)(s.len) + (unsigned int)s.count] = ',';
         }
     }
     if (*prefix == '~') {

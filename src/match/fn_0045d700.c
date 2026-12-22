@@ -9,7 +9,7 @@ extern unsigned char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
-int draw_wing_angles(int param_1, int redraw);
+int draw_wing_angles(int page_kind, int redraw);
 int draw_wind_tunnel_speeds(char redraw);
 
 void draw_wind_tunnel_page(void)

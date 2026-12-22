@@ -172,7 +172,7 @@ void run_race_action(int buffer)
             this_other_team = car_4 / 3;
             seat_4 = car_4 % 3;
             chassis[this_other_team][seat_4].driver_aids = *(int *)(buffer);
-            if ((page_choice_1 + 0) == this_other_team && (page_choice_2 + 0) == seat_4 && page_draw == (int)draw_driver_aids_page) {
+            if (page_choice_1 == this_other_team && (page_choice_2 + 0) == seat_4 && page_draw == (int)draw_driver_aids_page) {
                 show_page(0);
             }
             return;

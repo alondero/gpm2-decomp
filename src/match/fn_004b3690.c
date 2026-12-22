@@ -14,11 +14,11 @@ extern unsigned int main_window;
 extern unsigned char media_folder;
 extern unsigned char sound_after_speech;
 extern unsigned char sound_after_effect;
-MCIERROR play_with_mci(unsigned char flags, unsigned int handle, unsigned int param_3);
+MCIERROR play_with_mci(unsigned char flags, unsigned int handle, unsigned int file_name);
 int strcat();
 int strcpy();
 
-void play_wave_file(unsigned int param_1, LPCSTR name)
+void play_wave_file(unsigned int unused_flag, LPCSTR name)
 {
     char text [100];
     HFILE file;

@@ -11,8 +11,8 @@ extern unsigned char text_buffer;
 extern unsigned int panel_x;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
-int draw_panel_title(int param_1);
-int draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int param_6, int redraw);
+int draw_panel_title(int as_heading);
+int draw_wide_button(int x, int y, int tiles, int pressed, int first_text, int text_number, int redraw);
 int draw_scenario_text(int redraw);
 
 void draw_scenarios_panel(void)

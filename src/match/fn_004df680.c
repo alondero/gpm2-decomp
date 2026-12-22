@@ -1,6 +1,16 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004df680.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern short page_context;
 extern int page_choice_1;
 extern short race_index;
@@ -41,7 +51,7 @@ void achievement_page_action(void)
         break;
     case 3:
         page_choice_1 = page_choice_1 + 1;
-        if ((int)local_8 <= page_choice_1 + 0) {
+        if ((int)local_8 <= page_choice_1) {
             dim_control(3, 0);
         }
         undim_control(4, 0);

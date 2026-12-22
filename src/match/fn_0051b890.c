@@ -30,7 +30,7 @@ void draw_lap_chart(void)
     int local_20;
     int local_14;
     int local_48;
-    int local_9;
+    int this_y;
     char text_9[60];
     int local_8;
 
@@ -38,7 +38,7 @@ void draw_lap_chart(void)
     local_8 = 0;
     local_54 = 0x10e;
     local_48 = 0x1e;
-    local_9 = 0x163;
+    this_y = 0x163;
     local_1 = 0x41;
     local_58 = 0;
     local_20 = 0;
@@ -51,14 +51,14 @@ void draw_lap_chart(void)
     x = draw_text(text_3, 0x1e, 0x32, 9);
     text_colour = 0xe0;
     draw_text(driver_name(cars[focus_car].driver), x, 0x32, 9);
-    draw_line(local_48 - 6, local_9 + 1, 0x212, local_9 + 1, 0xa);
-    draw_line(local_48 - 6, local_9 - local_54, local_48 - 6, local_9 + 1, 0xa);
+    draw_line(local_48 - 6, this_y + 1, 0x212, this_y + 1, 0xa);
+    draw_line(local_48 - 6, this_y - local_54, local_48 - 6, this_y + 1, 0xa);
     for (h = 1; h < 0x53; h++) {
         if (*(char *)(lap_positions + h + focus_car * 0x5a) > 0x1b || cars[focus_car].lap <= h) {
             break;
         }
         local_14 = 0x1b - *(char *)(lap_positions + h + focus_car * 0x5a) << 3;
-        draw_3d_bar(h * 7 + 0x18, local_9, 4, -local_14, 4, 6, 0xdc, 0xca, 0xbc);
+        draw_3d_bar(h * 7 + 0x18, this_y, 4, -local_14, 4, 6, 0xdc, 0xca, 0xbc);
         if ((h - 1) / 5 * 5 == h - 1) {
             text_colour = 0xdc;
             sprintf((int)text_9, "%d", *(char *)(lap_positions + h + focus_car * 0x5a) + 1);

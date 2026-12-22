@@ -21,10 +21,10 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(int flags);
 int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);
-int show_sponsor_deal_page(int block, unsigned int position, unsigned int param_3, unsigned char param_4);
+int show_sponsor_deal_page(int block, unsigned int position, unsigned int amount, unsigned char races);
 int next_event(void);
 int show_new_mail_page(void);
-int FUN_004d8130(int team, int param_2, unsigned int control);
+int enable_sponsor_reply(int team, int message, unsigned int control);
 
 void new_mail_page_action(void)
 {
@@ -43,7 +43,7 @@ void new_mail_page_action(void)
         }
         page_choice_2 = (int)*(short *)(&mail_count + player_team * 2) | page_choice_3 << 8;
         undim_control(2, 0);
-        FUN_004d8130((int)player_team, page_choice_3, 3);
+        enable_sponsor_reply((int)player_team, page_choice_3, 3);
         show_page(0);
         break;
     case 2:
@@ -53,7 +53,7 @@ void new_mail_page_action(void)
         }
         page_choice_2 = (int)*(short *)(&mail_count + player_team * 2) | page_choice_3 << 8;
         undim_control(1, 0);
-        FUN_004d8130((int)player_team, page_choice_3, 3);
+        enable_sponsor_reply((int)player_team, page_choice_3, 3);
         show_page(0);
         break;
     case 3:

@@ -3,6 +3,16 @@
 
 #include "track.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern unsigned int calendar_race;
 extern unsigned short season_tracks;
 extern unsigned char text_colour;
@@ -22,7 +32,7 @@ void draw_calendar_row(int row, int redraw)
     if (redraw != 0) {
         shade_area(the_width, i, 0x82, 0x10, 0x700);
     }
-    if ((calendar_race + 0) == row) {
+    if (calendar_race == row) {
         text_colour = 0xdc;
     }
     else {

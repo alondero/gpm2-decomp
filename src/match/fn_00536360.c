@@ -41,7 +41,7 @@ __declspec(dllimport) int __stdcall lstrlenA(int);
 extern int sprintf();
 extern int strcpy();
 
-int __stdcall FUN_00536360(int handle, int param_2, int param_3, int param_4)
+int __stdcall join_game_dialog(int handle, int param_2, int param_3, int param_4)
 {
     char the_text[100];
     char text_2[100];

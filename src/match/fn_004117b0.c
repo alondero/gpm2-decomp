@@ -15,7 +15,7 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 int no_key_action(void);
 int palette_is_black(void);
-int leave_link_game(int param_1);
+int leave_link_game(int is_leaving_program);
 int load_backdrop(char *name, unsigned int flags);
 int reset_game_data(void);
 int show_career_options_page(void);

@@ -4,9 +4,9 @@
 extern int notice_stack_count;
 extern int notice_stack[];
 extern int network_players[];
-void FUN_0050aac0();
+void pop_notice();
 
-int FUN_0050a9b0(int machine)
+int notices_are_answered(int machine)
 {
     int unused_3;
     int this_result;
@@ -22,7 +22,7 @@ int FUN_0050a9b0(int machine)
                 the_queue[machine + 3]++;
             }
             if (the_queue[machine + 3] >= 0xa) {
-                FUN_0050aac0();
+                pop_notice();
                 return 1;
             }
         }
@@ -32,10 +32,10 @@ int FUN_0050a9b0(int machine)
                 return 0;
             }
         }
-        FUN_0050aac0();
+        pop_notice();
         this_result = 1;
         goto join;
-        FUN_0050aac0();
+        pop_notice();
         this_result = 1;
     join:
         goto done;

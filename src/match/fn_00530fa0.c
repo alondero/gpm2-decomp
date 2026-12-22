@@ -13,7 +13,7 @@ extern int driver_name();
 extern int draw_page_background();
 extern int show_area();
 extern int draw_failed_to_qualify_page();
-extern int FUN_004aae80();
+extern int remove_failed_qualifiers();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -49,7 +49,7 @@ void show_received_failures(int name)
     x_4 = 0xdc;
     f = 0x122;
     draw_failed_to_qualify_page();
-    FUN_004aae80();
+    remove_failed_qualifiers();
     show_area(0, 0, 0x280, 0x1cc);
     return;
     draw_page_background(0x5e);

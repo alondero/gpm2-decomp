@@ -4,7 +4,6 @@
 extern char panel_text[];
 extern int panel_control;
 extern char time_control_minutes;
-extern char DAT_00716259;
 extern char time_limit_minutes;
 extern int show_panel();
 extern int close_panel();
@@ -29,12 +28,12 @@ void time_control_panel_action(void)
         else {
             time_control_minutes = 1;
         }
-        DAT_00716259 = 0;
+        (&time_control_minutes)[1] = 0;
         enable_control(3, 0);
         show_panel(0);
         return;
     case 2:
-        DAT_00716259 = 0;
+        (&time_control_minutes)[1] = 0;
         time_control_minutes = 0;
         shade_control(3, 0);
         show_panel(0);

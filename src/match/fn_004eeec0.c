@@ -17,7 +17,7 @@ extern char text_buffer;
 extern char text_colour;
 extern int app_instance;
 extern int title_picture_number;
-extern int _DAT_005b0228;
+extern int credits_countdown;
 int draw_centred_text(unsigned int text, int x, unsigned int y, unsigned int font);
 int load_backdrop(char *name, unsigned int flags);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
@@ -73,7 +73,7 @@ void next_title_picture(void)
         }
         saved_9 = credits_page;
         credits_page = credits_page + 1;
-        if ((&credits_pages)[0] <= saved_9) {
+        if (credits_pages <= saved_9) {
             credits_page = 0;
             show_title_page();
         }
@@ -82,6 +82,6 @@ void next_title_picture(void)
         }
     }
     else {
-        _DAT_005b0228 = _DAT_005b0228 - 1;
+        credits_countdown = credits_countdown - 1;
     }
 }

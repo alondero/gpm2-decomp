@@ -11,7 +11,7 @@ extern int panel_control;
 extern int active_control;
 int close_panel(unsigned char flags);
 int FUN_004148b0(void);
-int draw_team_drivers_row(int team, int param_2);
+int draw_team_drivers_row(int team, int highlighted);
 int set_team_drivers_buttons(void);
 int show_page(unsigned int flags);
 

@@ -92,7 +92,7 @@ void draw_staff_letter(int letter_number, unsigned int amount, unsigned int race
         break;
     default:
         letter_y = letter_y + 0xf;
-        LoadStringA(app_instance, (int)roll_3 + (letter_number * 1 - 1) * 4 + 0x2ef, &text_buffer, 0xff);
+        LoadStringA(app_instance, (int)roll_3 + (letter_number - 1) * 4 + 0x2ef, &text_buffer, 0xff);
         slot2_2 = &text_buffer;
         draw_text(slot2_2, i + 10, letter_y, 0);
         break;

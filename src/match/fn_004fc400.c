@@ -42,7 +42,7 @@ int rand();
 int strcpy();
 int strrchr();
 
-void finish_test_run(int param_1)
+void finish_test_run(int was_completed)
 {
     unsigned int training_area_3;
     short *rec_4;
@@ -85,12 +85,12 @@ void finish_test_run(int param_1)
     rec_4[9] = last_lap_times[testing_car].minutes;
     rec_4[10] = last_lap_times[testing_car].seconds;
     rec_4[0xb] = last_lap_times[testing_car].fraction;
-    rec_4[0x15] = (short)param_1;
+    rec_4[0x15] = (short)was_completed;
     if (*(int *)(&DAT_006b4804 + test_seat * 0x90 + (int)player_team * 0x1b0) != 0) {
         *out_3 = 0x2723;
         out_3 = out_3 + 2;
     }
-    if (param_1 != 0) {
+    if (was_completed != 0) {
         training_area_3 = (unsigned int)teams[(int)player_team].training_area;
         teams[(int)player_team].training_result[training_area_3] =
             teams[(int)player_team].training_result[training_area_3] + 4;

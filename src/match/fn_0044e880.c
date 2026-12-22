@@ -6,7 +6,7 @@
 extern unsigned int panel_control_count;
 int add_panel_control(unsigned int value, char *label, unsigned int x, int y, int tiles, unsigned int key, int key_position, int picture, unsigned int flags);
 
-void FUN_0044e880(unsigned int value, unsigned int x, unsigned int y, int param_4, unsigned int param_5)
+void add_picture_panel_control(unsigned int value, unsigned int x, unsigned int y, int param_4, unsigned int param_5)
 {
     add_panel_control(value, "", x, y, 0, 0, 0, 0, param_5 | 4);
     panel_controls[panel_control_count - 1].right =

@@ -8,13 +8,13 @@ int send_file();
 int wait_for_network();
 int sprintf();
 
-void send_saved_game(int param_1)
+void send_saved_game(int kind)
 {
     char name[200];
 
-    sent_save_kind = param_1;
+    sent_save_kind = kind;
     sprintf(name, "%s\\SaveGame.GPS", game_folder);
     save_or_load(1, name);
     wait_for_network(0x7d0);
-    send_file(0xfe, name, param_1);
+    send_file(0xfe, name, kind);
 }

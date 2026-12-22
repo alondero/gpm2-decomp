@@ -4,7 +4,7 @@
 extern unsigned char pit_queue;
 extern unsigned char pit_queue_count;
 
-void remove_from_pit_queue(unsigned int param_1)
+void remove_from_pit_queue(unsigned int place)
 {
     int i;
     int count;
@@ -14,7 +14,7 @@ void remove_from_pit_queue(unsigned int param_1)
     }
     else {
         for (i = 0; i < (int)(unsigned int)pit_queue_count; i = i + 1) {
-            if (i != param_1) {
+            if (i != place) {
                 (&pit_queue)[count] = (&pit_queue)[i];
                 count = count + 1;
             }

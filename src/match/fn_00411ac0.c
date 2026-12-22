@@ -9,7 +9,7 @@ extern unsigned char menus_are_on;
 extern unsigned int main_window;
 extern unsigned int link_is_blocked;
 int ask_to_exit(void);
-int leave_link_game(int param_1);
+int leave_link_game(int is_leaving_program);
 int play_silence(void);
 int clear_notice_stack(void);
 

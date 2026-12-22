@@ -9,7 +9,6 @@ extern int page_choice_1;
 extern char team_names[];
 extern char text_buffer[];
 extern int app_instance;
-extern char DAT_0071b824;
 struct block_314 { char bytes[314]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
@@ -17,12 +16,12 @@ extern int use_game_link_handlers();
 extern int create_chat_window();
 extern int join_link_players();
 extern int FUN_005072c0();
-extern int FUN_00507f70();
+extern int connection_is_made();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 __declspec(dllimport) int __stdcall MessageBoxA(int, int, int, int);
 extern int strcpy();
 
-int FUN_005030d0(int param_1)
+int connect_to_player(int as_guest)
 {
 #pragma pack(push, 1)
     struct {
@@ -47,7 +46,7 @@ int FUN_005030d0(int param_1)
     *(struct block_314 *)&_f.local_164 = *(struct block_314 *)link_choice;
     _f.player = 1;
     _f.local_22 = 0;
-    _f.text_2 = DAT_0071b824;
+    _f.text_2 = *"";
     memset(_f.buffer, 0, 0x13);
     _f.local_c = 0x4b00;
     _f.local_a = 2;
@@ -57,7 +56,7 @@ int FUN_005030d0(int param_1)
     _f.local_148 = 0;
     _f.local_164 = page_choice_1;
     strcpy((int)&_f.text_2, (int)team_names);
-    if (param_1 == 0) {
+    if (as_guest == 0) {
         _f.player = 0;
         _f.local_22 = 1;
         strcpy((int)&_f.text_2, (int)(team_names + 0x14));
@@ -70,7 +69,7 @@ int FUN_005030d0(int param_1)
     if (join_link_players((int)&_f.player) == -1) {
         return 0;
     }
-    if (FUN_00507f70((int)&_f.local_164) == 0) {
+    if (connection_is_made((int)&_f.local_164) == 0) {
         LoadStringA(app_instance, 0x3b5c, (int)text_buffer, 0xff);
         _f.text = (int)text_buffer;
         MessageBoxA(link_window, _f.text, link_title, 0x30);

@@ -62,14 +62,14 @@ extern int abs();
 extern int sprintf();
 extern int strcpy();
 
-void FUN_0049de50(void)
+void update_positions(void)
 {
 #pragma pack(push, 1)
     struct {
         int text;
         int text_2;
         int text_3;
-        char local_4bc[12];
+        char gap[12];
         int text_4;
         int text_5;
         int text_6;
@@ -375,7 +375,7 @@ void FUN_0049de50(void)
                             }
                         }
                         else {
-                            *(struct block_12 *)&_f.local_210 = *(struct block_12 *)(gap_between_cars((int)_f.local_4bc, _f.car_4, _f.car_5));
+                            *(struct block_12 *)&_f.local_210 = *(struct block_12 *)(gap_between_cars((int)_f.gap, _f.car_4, _f.car_5));
                             if (_f.local_210 == 0) {
                                 if (_f.j == 0) {
                                     _f.text_8 = 0;

@@ -256,9 +256,9 @@ void pit_stops_page_action(void)
         }
         else {
             if (active_control == 0xd) {
-                cars[page_choice_3].field_52c = 6;
-                cars[page_choice_3].field_52d = 0;
-                cars[page_choice_3].field_52e = 0x64;
+                cars[page_choice_3].tyres[7].compound = 6;
+                cars[page_choice_3].tyres[7].laps = 0;
+                cars[page_choice_3].tyres[7].condition = 0x64;
                 reset_tyre_pressure(page_choice_3);
             }
             if ((*(unsigned char *)((active_control - 6) * 3 + page_choice_3 * 0x606 + DAT_00638ba8 + 0x517) == 0 || *(char *)((active_control - 6) * 3 + page_choice_3 * 0x606 + DAT_00638ba8 + 0x519) == 0x64) && active_control != 0xd) {

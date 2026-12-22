@@ -21,7 +21,7 @@ void draw_technology_teams(void)
     for (other_team = 0, local_10 = 0; other_team < 0xd; other_team = other_team + 1) {
         if ((other_team != player_team) && (teams[other_team].control != 2)) {
             if (team_has_no_parts(other_team) == 0) {
-                if (other_team == page_choice_1[0] + 0) {
+                if (other_team == page_choice_1[0]) {
                     text_colour = 0xdc;
                 }
                 else {

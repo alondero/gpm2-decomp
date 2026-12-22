@@ -13,7 +13,7 @@ extern int draw_text();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_004d88d0(int team)
+void draw_number_letter(int team)
 {
     char text[100];
     int text_2;

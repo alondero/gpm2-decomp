@@ -34,11 +34,11 @@ extern unsigned short cars_on_track;
 extern unsigned int time_per_point;
 extern unsigned short pit_time_count;
 extern unsigned short DAT_006b1cb2;
-extern unsigned short _DAT_00645dac;
-extern unsigned short _DAT_00645fc8;
+extern unsigned short unread_race_number_2;
+extern unsigned short unread_race_number_3;
 extern unsigned short lap_record_broken;
-extern unsigned short _DAT_006514d0;
-extern unsigned short _DAT_0066d3b0;
+extern unsigned short unread_race_number_4;
+extern unsigned short unread_race_number_5;
 extern unsigned int fastest_lap_hundredths;
 unsigned int load_page_picture(LPCSTR name, int x, int y, int width, int height, unsigned int flags);
 int find_driver(unsigned int team, unsigned int seat);
@@ -52,7 +52,7 @@ int reset_tyre_pressure(int car);
 int choose_race_drivers(void);
 int memset();
 
-void place_cars(int param_1)
+void place_cars(int keep_qualifying)
 {
     int this_row;
     int the_coordinate_pair;
@@ -117,7 +117,7 @@ void place_cars(int param_1)
         cars[this_row].fuel_laps = 5;
         cars[this_row].fuel_to_add = 0;
         limit_fuel(this_row);
-        if (param_1 != 1) {
+        if (keep_qualifying != 1) {
             cars[this_row].qualifying_minutes = 9999;
             cars[this_row].qualifying_seconds = 9999;
             cars[this_row].qualifying_fraction = 9999;
@@ -146,7 +146,7 @@ void place_cars(int param_1)
         cars[this_row].pace = 0x17;
         cars[this_row].fuel_mix = 0x17;
         cars[this_row].tyre_use = 0x17;
-        if (param_1 != 1) {
+        if (keep_qualifying != 1) {
             cars[this_row].best_fraction = 9999;
             cars[this_row].best_seconds =
                 cars[this_row].best_fraction;
@@ -155,7 +155,7 @@ void place_cars(int param_1)
         }
         memset((void *)((int)cars[this_row].best_zone), 0, 0xdc);
         memset((void *)((int)cars[this_row].best_speed), 0, 0xdc);
-        if (param_1 != 1) {
+        if (keep_qualifying != 1) {
             for (the_inner = 1; the_inner < 8; the_inner = the_inner + 1) {
                 cars[this_row].tyres[the_inner].compound = 0;
             }
@@ -192,10 +192,10 @@ void place_cars(int param_1)
     start_line_width = track_points / 0xdc / 2;
     choose_race_drivers();
     announced_fastest_car = 0xffff;
-    _DAT_0066d3b0 = 0;
-    _DAT_006514d0 = 0;
-    _DAT_00645dac = 0;
-    _DAT_00645fc8 = 0;
+    unread_race_number_5 = 0;
+    unread_race_number_4 = 0;
+    unread_race_number_2 = 0;
+    unread_race_number_3 = 0;
     for (this_row = 0; (int)this_row < 0x32; this_row = this_row + 1) {
         (&said_past_half_distance)[this_row] = 0;
     }

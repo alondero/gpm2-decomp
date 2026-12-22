@@ -11,7 +11,7 @@ extern int last_split_passed();
 extern int split_time();
 extern int memcpy();
 
-int gap_between_cars(int param_1, int car, int other_car)
+int gap_between_cars(int gap, int car, int other_car)
 {
 #pragma pack(push, 1)
     struct {
@@ -84,6 +84,6 @@ int gap_between_cars(int param_1, int car, int other_car)
             }
         }
     }
-    *(struct block_12 *)(param_1) = *(struct block_12 *)&_f.buffer_2;
-    return param_1;
+    *(struct block_12 *)(gap) = *(struct block_12 *)&_f.buffer_2;
+    return gap;
 }

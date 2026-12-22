@@ -54,7 +54,7 @@ void show_acquire_technology_page(void)
     add_control(0, "", 500, 0x199, 2, 0x71, 0, 9, 0);
     add_control(0, "", 0x23a, 0x199, 2, 0x400d, 0, 1, 0);
     for (; the_values[0] < 0xd; the_values[0] = the_values[0] + 1) {
-        if (((player_team + 0) != the_values[0]) && (teams[the_values[0]].control != 2)) {
+        if ((player_team != the_values[0]) && (teams[the_values[0]].control != 2)) {
             if (team_has_no_parts(the_values[0]) == 0) {
                 the_copy = the_count;
                 the_count = the_count + 1;

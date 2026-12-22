@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x005370e0.
 
 extern char app_title[];
-extern char DAT_00536360[];
+extern char join_game_dialog[];
 extern int connection_window;
 extern int master_answered;
 extern char master_name_length[];
@@ -12,7 +12,7 @@ extern int master_name_dialog;
 extern int dde_request;
 extern int team_names_used_string;
 extern char master_name_title[];
-extern char DAT_0054b95f[];
+extern char team_name_string[];
 extern char master_computer_name[];
 extern int join_dialog_proc;
 extern int teams_topic;
@@ -51,7 +51,7 @@ __declspec(dllimport) int __stdcall lstrlenA(int);
 extern int sprintf();
 extern int strcpy();
 
-int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
+int __stdcall ask_master_name_dialog(int handle, int param_2, int param_3, int param_4)
 {
     int format;
     int this_text;
@@ -73,7 +73,7 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
         case 1:
             *(int *)master_name_length = SendDlgItemMessageA(handle, 0x3f0, 0xe, 0, 0) + 1;
             SendDlgItemMessageA(handle, 0x3f0, 0xd, *(unsigned short *)master_name_length, (int)master_computer_name);
-            *(char *)(DAT_0054b95f + *(int *)master_name_length) = 0;
+            *(char *)((team_name_string + 15) + *(int *)master_name_length) = 0;
             if (*(char *)master_computer_name == 0) {
                 LoadStringA(app_instance, 0x3e96, (int)text_buffer, 0xff);
                 this_text = (int)text_buffer;
@@ -128,7 +128,7 @@ int __stdcall FUN_005370e0(int handle, int param_2, int param_3, int param_4)
                 DdeClientTransaction(0, 0, dde_conversation, here_we_go_topic, 1, 0x1038, -1, 0);
                 DdeClientTransaction(0, 0, dde_conversation, team_names_used_string, 1, 0x20b0, -1, 0);
                 EndDialog(handle, 0);
-                join_dialog_proc = (int)DAT_00536360;
+                join_dialog_proc = (int)join_game_dialog;
                 DialogBoxParamA(dde_instance_handle, 0x68, connection_window, join_dialog_proc, 0);
             }
             return 0;

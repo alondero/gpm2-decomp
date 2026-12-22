@@ -18,13 +18,13 @@ int stop_wave(void);
 int __stdcall mciGetErrorStringA(int, int, int);
 int __stdcall mciSendCommandA(int, int, int, int);
 
-MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int param_3)
+MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int file_name)
 {
     struct frame {
         unsigned char local_f0 [4];
         int local_ec;
         char *local_e8;
-        unsigned int local_e4;
+        unsigned int file_name;
         unsigned int gap_dc;
         unsigned int handle;
         unsigned int local_d8;
@@ -38,7 +38,7 @@ MCIERROR play_with_mci(int flags, unsigned int handle, unsigned int param_3)
     stop_wave();
     if (music_device == 0) {
         f.local_e8 = s_waveaudio_00719478;
-        f.local_e4 = param_3;
+        f.file_name = file_name;
         f.result = mciSendCommandA(0, 0x803, 0x2200, (DWORD_PTR)f.local_f0);
         if (f.result != 0) {
             mciGetErrorStringA(f.result, f.local_d0, 200);

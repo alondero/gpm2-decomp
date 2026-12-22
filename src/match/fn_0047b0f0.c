@@ -9,7 +9,7 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int memcpy();
 
 void sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int races)
@@ -20,7 +20,7 @@ void sign_sponsor(int sponsor, int team, int slot, int amount, unsigned int race
     teams[team].sponsor_value[slot] = amount;
     teams[team].sponsor_races_left[slot] = (unsigned char)races;
     teams[team].sponsor_races[slot] = (unsigned char)races;
-    teams[team].field_2c2[slot] = 0;
+    teams[team].sponsor_is_one_off[slot] = 0;
     teams[team].sponsor_count++;
 
     teams[team].sponsor_income = teams[team].sponsor_income + amount;

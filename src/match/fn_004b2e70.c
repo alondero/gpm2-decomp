@@ -19,7 +19,6 @@ extern unsigned int main_window;
 extern unsigned int wanted_music;
 extern unsigned char sound_after_speech;
 extern unsigned char sound_after_effect;
-extern unsigned int _DAT_005cb114;
 unsigned int load_speech(unsigned int tune, char *text, unsigned int number);
 int stop_wave(void);
 int pause_for_sound(void);
@@ -43,7 +42,7 @@ void play_speech(int tune, int number)
             SetTimer(main_window, 0x47, 100, (TIMERPROC)0x0);
             restart_sound = 0;
             stop_wave();
-            _DAT_005cb114 = _DAT_005cb114 - 9;
+            *(unsigned int *)((char *)&speech_wave + 0x34) = *(unsigned int *)((char *)&speech_wave + 0x34) - 9;
             sndPlaySoundA(&speech_wave, 7);
         }
         current_music = tune;

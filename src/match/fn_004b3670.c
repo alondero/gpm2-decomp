@@ -3,7 +3,7 @@
 
 extern HWAVEOUT wave_device;
 
-void FUN_004b3670()
+void close_wave_device()
 {
     waveOutClose(wave_device);
     return;

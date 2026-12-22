@@ -4,38 +4,39 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
+extern int unused_0;
 extern unsigned char menu_box_tiles;
 extern unsigned int glyph_x;
 extern unsigned int glyph_y;
 extern unsigned int glyph_index;
 int draw_tile(char *pictures);
 
-void draw_menu_box(int x, int y, int tiles, int param_4)
+void draw_menu_box(int x, int y, int tiles, int lines)
 {
     int j;
     int i;
 
     tiles = tiles - 2;
-    param_4 = param_4 - 2;
+    lines = lines - 2;
     glyph_index = 0;
     glyph_x = x;
     glyph_y = y;
     draw_tile(&menu_box_tiles);
     glyph_index = glyph_index + 1;
-    for (i = 0; tiles > i + 0; i = i + 1) {
+    for (i = 0; tiles > i; i = i + 1) {
         glyph_x = glyph_x + 0x10;
         draw_tile(&menu_box_tiles);
     }
     glyph_index = glyph_index + 1;
     glyph_x = glyph_x + 0x10;
     draw_tile(&menu_box_tiles);
-    for (j = 0; j < param_4; j = j + 1) {
+    for (j = 0; j < lines; j = j + 1) {
         glyph_index = 3;
         glyph_x = x;
         glyph_y = glyph_y + 8;
         draw_tile(&menu_box_tiles);
         glyph_index = 4;
-        for (i = 0; tiles > i + 0; i = i + 1) {
+        for (i = 0; tiles > i; i = i + 1) {
             glyph_x = glyph_x + 0x10;
             draw_tile(&menu_box_tiles);
         }
@@ -48,7 +49,7 @@ void draw_menu_box(int x, int y, int tiles, int param_4)
     glyph_y = glyph_y + 8;
     draw_tile(&menu_box_tiles);
     glyph_index = 7;
-    for (i = 0; tiles > i + 0; i = i + 1) {
+    for (i = 0; tiles > i; i = i + 1) {
         glyph_x = glyph_x + 0x10;
         draw_tile(&menu_box_tiles);
     }

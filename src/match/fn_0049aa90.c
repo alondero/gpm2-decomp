@@ -5,6 +5,8 @@
 #include "car.h"
 #include "driver.h"
 
+extern int unused_0;
+extern int unused_1;
 extern int network_mode;
 extern short car_ahead;
 extern char car_incident[];
@@ -29,7 +31,7 @@ __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int rand();
 extern int sprintf();
 
-int FUN_0049aa90(int car, int other_x, int other_y)
+int car_is_blocked(int car, int other_x, int other_y)
 {
 #pragma pack(push, 1)
     struct {
@@ -48,7 +50,7 @@ int FUN_0049aa90(int car, int other_x, int other_y)
     } _f;
 #pragma pack(pop)
 
-    for (_f.car = 0; (car_count + 0) > _f.car; _f.car++) {
+    for (_f.car = 0; car_count > _f.car; _f.car++) {
         if (cars[_f.car].status >= 8) {
             continue;
         }

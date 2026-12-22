@@ -4,7 +4,7 @@
 #include "chassis.h"
 #include "team.h"
 
-int FUN_00495780(int team, int seat)
+int corner_aids_bonus(int team, int seat)
 {
     int the_driver_aids;
     int the_result;

@@ -10,7 +10,7 @@ extern int panel_control;
 extern int active_control;
 int advance_game(char key);
 int leave_staff_pages(void);
-int draw_injured_driver_rows(int param_1, int redraw);
+int draw_injured_driver_rows(int clear_first, int redraw);
 int dim_control(int control, int redraw);
 int undim_control(int control, int redraw);
 int icon_bar_action(void);

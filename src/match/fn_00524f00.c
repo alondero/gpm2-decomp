@@ -9,14 +9,14 @@ int find_course_point();
 void draw_editor_course();
 void show_editor_speeds();
 
-void mark_editor_point(int param_1)
+void mark_editor_point(int right_side)
 {
     int pp;
     int mm;
 
     pp = find_course_point(mouse_x, mouse_y);
     if (pp != -1) {
-        if (param_1 == 0) {
+        if (right_side == 0) {
             editor_left_position = pp;
         } else {
             editor_right_position = pp;

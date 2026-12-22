@@ -12,8 +12,8 @@
 
 #define b (((unsigned int)(a) << 8) | (unsigned char)(b))
 
-extern char DAT_0069c880;
-extern char DAT_0069c882;
+extern char kept_button_x;
+extern char kept_button_y;
 extern char main_picture_file_before;
 extern char main_picture_file;
 extern short main_picture_number;
@@ -23,7 +23,7 @@ extern char page_background;
 extern int active_control;
 extern int window_handle;
 int show_main_page(void);
-int place_main_buttons(int param_1);
+int place_main_buttons(int picture);
 int show_page(unsigned int flags);
 int activate_window(int window);
 int close_window(int window);
@@ -64,8 +64,8 @@ void main_picture_page_choice(void)
         break;
     case 8:
         for (this_loop = 0; this_loop < 0xb; this_loop = this_loop + 1) {
-            *(unsigned short *)(&main_button_x + this_loop * 2) = *(unsigned short *)(&DAT_0069c880 + this_loop * 4);
-            *(unsigned short *)(&main_button_y + this_loop * 2) = *(unsigned short *)(&DAT_0069c882 + this_loop * 4);
+            *(unsigned short *)(&main_button_x + this_loop * 2) = *(unsigned short *)(&kept_button_x + this_loop * 4);
+            *(unsigned short *)(&main_button_y + this_loop * 2) = *(unsigned short *)(&kept_button_y + this_loop * 4);
         }
         strcpy(&main_picture_file, &main_picture_file_before);
     case 7:

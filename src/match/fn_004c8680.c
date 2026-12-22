@@ -13,7 +13,7 @@ extern short race_index;
 extern unsigned char DAT_006b4794;
 extern unsigned char DAT_006b47f4;
 extern unsigned char part_count;
-unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 void add_event(unsigned char kind, unsigned char team, unsigned char next, ...);
 int newest_part(int team, int component);
 void add_news(unsigned int kind, unsigned int subject, unsigned int other_subject);

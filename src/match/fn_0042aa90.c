@@ -20,7 +20,7 @@ extern int driver_is_known();
 extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void FUN_0042aa90(void)
+void show_free_drivers_panel(void)
 {
     int count_7;
     int local_8;

@@ -6,7 +6,7 @@
 
 extern unsigned char season_number;
 int load_backdrop(char *name, unsigned int flags);
-int draw_car_sponsors(unsigned int team, unsigned int seat, int param_3);
+int draw_car_sponsors(unsigned int team, unsigned int seat, int all_zones);
 int sprintf();
 
 void draw_team_car(int team, int seat, int other_seat, unsigned int flags)

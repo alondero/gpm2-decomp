@@ -89,7 +89,7 @@ void show_externals_page(void)
         add_control(0, "", 0x23a, 0x103, 4, 0x6e, 0, 0xfffffff3, 0);
     }
     if (page_context == 6) {
-        for (control = 5; control < control_count + 0; control = control + 1) {
+        for (control = 5; control < control_count; control = control + 1) {
             disable_control(control);
         }
     }

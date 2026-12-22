@@ -12,6 +12,18 @@
 #include "network.h"
 #include "team.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
+extern int unused_10;
+extern int unused_11;
 extern unsigned char dde_queue_place;
 extern unsigned char dde_queue_length;
 extern unsigned char DAT_0054ccf2;
@@ -30,14 +42,14 @@ extern unsigned int waiting_for_link_players;
 int set_up_new_game(void);
 int move_players_first(void);
 int save_or_load(int mode, char *name);
-int send_file(unsigned int target, LPCSTR name, unsigned char param_3);
+int send_file(unsigned int target, LPCSTR name, unsigned char kind);
 int show_waiting_notice(void);
 int send_dde_packet(unsigned int machine, unsigned int data, unsigned int size);
 int memcpy();
 int sprintf();
 int strcmp();
 
-void FUN_00504470(int param_1)
+void start_network_game(int param_1)
 {
 #pragma pack(push, 1)
     struct frame {
@@ -69,7 +81,7 @@ void FUN_00504470(int param_1)
         for (f.team = 0; f.team < 0xe; f.team = f.team + 1) {
             teams[f.team].control = 0;
         }
-        for (f.j = 0; (int)f.j < f.local_d4 + 0; f.j = f.j + 1) {
+        for (f.j = 0; (int)f.j < f.local_d4; f.j = f.j + 1) {
             f.team = 0;
             goto player_scan_test;
         player_scan_increment:
@@ -111,7 +123,7 @@ void FUN_00504470(int param_1)
     send_increment:
         f.j = f.j + 1;
     send_test:
-        if ((f.local_d4 + 0) > (int)f.j) {
+        if (f.local_d4 > (int)f.j) {
             f.local_4[0] = 0x1f;
             f.local_4[1] = 0;
             f.local_1ae = 0x16;

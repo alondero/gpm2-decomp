@@ -3,7 +3,7 @@
 
 void close_timed_notice();
 
-void FUN_00508270(int param_1, int *param_2)
+void connection_question_answered(int param_1, int *param_2)
 {
     if (param_2[4] == 1) {
         close_timed_notice();

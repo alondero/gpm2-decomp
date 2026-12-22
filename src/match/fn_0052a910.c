@@ -3,7 +3,7 @@
 
 extern unsigned char *DAT_00638ba8;
 
-int FUN_0052a910(int car)
+int tyre_temperature_level(int car)
 {
     if (DAT_00638ba8[car * 0x606 + 0x5a1] > 0x6e) {
         return -2;

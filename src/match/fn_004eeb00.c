@@ -5,7 +5,7 @@ typedef int code();
 
 int no_key_action(void);
 int fade_to_black(code *callback);
-int FUN_004ef280(void);
+int after_microprose_logo(void);
 
 void leave_microprose_logo(void)
 {
@@ -13,5 +13,5 @@ void leave_microprose_logo(void)
     int bb = 0x161;
 
     fade_to_black(no_key_action);
-    FUN_004ef280();
+    after_microprose_logo();
 }

@@ -70,7 +70,7 @@ int draw_text(byte *text, int x, int y, int font);
 int draw_line();
 int draw_page_background(char background);
 int points_in_season(int team, int season);
-int draw_3d_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9);
+int draw_3d_bar(int x, int y, int width, int height, int depth_x, int depth_y, int front_colour, int side_colour, int top_colour);
 int sprintf();
 int strcpy();
 

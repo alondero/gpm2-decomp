@@ -17,7 +17,7 @@ int draw_telemetry_window(void);
 int draw_course_window(void);
 int draw_course(void);
 unsigned int open_window(int kind, unsigned int place, char *title, unsigned int flags, unsigned int draw, unsigned int handler, unsigned int key_handler);
-int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int must_be_kept, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void open_telemetry_windows(void)
 {

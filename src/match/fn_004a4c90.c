@@ -5,6 +5,13 @@
 #include <windows.h>
 #include "track.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern unsigned int network_player;
 extern int network_players;
 extern int network_mode;
@@ -24,8 +31,8 @@ int draw_control(int control, unsigned int flags);
 int toggle_control(int control, int style);
 int show_banned_teams_page(void);
 int show_diary_page(void);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
-int send_race_action(int to_one, int car, int action, int param_4, int param_5);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
+int send_race_action(int must_be_kept, int car, int action, int param_4, int param_5);
 
 void race_announcement_page_action(void)
 {
@@ -77,7 +84,7 @@ void race_announcement_page_action(void)
             the_data[1] = 0x72;
             the_data[2] = (unsigned int)stages_to_play;
             the_data[3] = (unsigned int)session_type;
-            for (target = 1; target < (network_players + 0); target = target + 1) {
+            for (target = 1; target < network_players; target = target + 1) {
                 if ((&player_at_announcement)[target] != 0) {
                     send_packet(0x33, 0, target, 0, the_data, 0x20);
                 }

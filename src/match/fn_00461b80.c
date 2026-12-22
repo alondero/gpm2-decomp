@@ -6,6 +6,10 @@
 #include "team.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int page_choice_1;
 extern int page_choice_2;
 extern char text_buffer;
@@ -50,7 +54,7 @@ void draw_manufacturing_page(void)
     LoadStringA(app_instance, 0x1d66, &text_buffer, 0xff);
     slot1_3 = &text_buffer;
     draw_text(slot1_3, i + 8, 0x41, 6);
-    for (local_1 = 0; local_1 < (&iVar1)[0]; local_1 = local_1 + 1, local_8 = local_8 + 1) {
+    for (local_1 = 0; local_1 < iVar1; local_1 = local_1 + 1, local_8 = local_8 + 1) {
         if ((((local_8 != 8) && (local_8 != 9)) && (local_8 != 10)) && (local_8 != 0x10)) {
             draw_manufacturing_row(the_count, 0);
             text_colour = 100;

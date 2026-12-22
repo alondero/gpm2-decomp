@@ -42,7 +42,7 @@ void scroll_teams_roll(void)
     this_index = (unsigned int)roll_row;
     unused = 0;
     restore_screen();
-    while ((the_ypos < 0x168) && ((int)this_index < ((int)page_choice_1 + 0))) {
+    while ((the_ypos < 0x168) && ((int)this_index < ((int)page_choice_1))) {
         if ((unsigned int)*(unsigned char *)(teams_by_points[this_index] + 0xb) == 2) {
             this_text[0] = 0;
         }

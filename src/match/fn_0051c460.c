@@ -29,7 +29,7 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int draw_aligned_text();
 int car_in_place(int place);
 char * last_name(char *name);
-int * gap_between_cars(int *param_1, int car, int other_car);
+int * gap_between_cars(int *gap, int car, int other_car);
 unsigned int gap_text(int car, int other_car, char *text, unsigned char flags);
 int car_number(int car);
 int sprintf();
@@ -42,7 +42,7 @@ struct time_value {
     short unused10;
 };
 
-void FUN_0051c460(void)
+void draw_cars_near_page(void)
 {
     struct frame {
         unsigned char *str_310;
@@ -55,7 +55,7 @@ void FUN_0051c460(void)
         unsigned char *str_2f4;
         unsigned char *str_2f0;
         unsigned char *str_2ec;
-        unsigned char local_2ec[12];
+        unsigned char gap[12];
         unsigned char *text;
         unsigned char *text_2;
         unsigned char *text_3;
@@ -97,7 +97,7 @@ void FUN_0051c460(void)
                 (((race_times[f.other_car].minutes * 6000 +
                 (int)race_times[f.other_car].fraction / 100) * 1 +
                 race_times[f.other_car].seconds * 100) * 1 +
-                race_times[f.other_car].hours * 360000) * 1;
+                race_times[f.other_car].hours * 360000);
             f.aiStack_a4[f.other_car] = (int)race_times[f.other_car].laps;
         }
     }
@@ -168,7 +168,7 @@ void FUN_0051c460(void)
     f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,
         0x43, f.y + 0x20, 0);
     text_colour = 0xdc;
-    f.local_150 = *(struct time_value *)gap_between_cars((int *)f.local_2ec, (int)focus_car, (int)focus_car);
+    f.local_150 = *(struct time_value *)gap_between_cars((int *)f.gap, (int)focus_car, (int)focus_car);
     sprintf(f.text_7, "%.2d:%.2d.%.3d", (int)f.local_150.minutes, (int)f.local_150.seconds,
         (int)f.local_150.milliseconds);
     f.x = draw_text(f.text_7, f.x + 10, f.y + 0x20, 0);
@@ -206,7 +206,7 @@ void FUN_0051c460(void)
         f.team = (int)cars[f.car].team;
         f.local_148 = (int)cars[f.car].position;
         f.y = 100;
-        draw_picture((int)(&cars_finished)[0] + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
+        draw_picture((int)cars_finished + f.local_148, 0x1e, f.y, 0x21, 0x21, scratch_buffer);
         f.x = draw_aligned_text(f.name, 0x43, f.y, 0xdc, 0, 0);
         text_colour = 0xb;
         f.x = draw_text(&team_names + (unsigned int)teams[f.team].name * 0x14,

@@ -8,7 +8,7 @@ extern unsigned char race_page_open;
 extern unsigned int window_handle;
 extern unsigned int message_box_state;
 extern unsigned int current_window;
-int FUN_004078a0(void);
+int stop_game_timer(void);
 int restart_timers(void);
 int activate_window(int window);
 int store_window(int window, unsigned int handle);
@@ -22,7 +22,7 @@ int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned in
 
     the_first = current_window;
     this_second = window_handle;
-    FUN_004078a0();
+    stop_game_timer();
     store_window(current_window, window_handle);
     message_box_state = 1;
     MessageBeep(flags & 0xffff);

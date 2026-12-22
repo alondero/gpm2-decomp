@@ -36,14 +36,14 @@ extern int active_control;
 extern int tested_driver;
 int start_page_timer(int callback, int rate);
 int load_helmet(int driver);
-int show_drop_down_panel(int control, unsigned char menu, unsigned int param_3);
+int show_drop_down_panel(int control, unsigned char menu, unsigned int chosen_call);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page(int flags);
 int draw_control(int control, unsigned int flags);
 int show_car_report_page(int value);
 int load_car_setup_page(void);
 int next_seat_with_car(int seat);
-int FUN_004faa90(void);
+int weather_picture_step_down(void);
 int dissolve_weather_picture(void);
 int slide_weather_picture(void);
 int training_area_chosen();
@@ -118,7 +118,7 @@ void testing_page_action(void)
                     start_page_timer((void *)dissolve_weather_picture, 10);
                     break;
                 default:
-                    start_page_timer((void *)FUN_004faa90, 10);
+                    start_page_timer((void *)weather_picture_step_down, 10);
                     break;
                 }
             }

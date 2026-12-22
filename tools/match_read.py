@@ -12,6 +12,7 @@ costs nothing.
     python tools/match_read.py names      # names from src/match/names.tsv instead of addresses
     python tools/match_read.py padding    # after editing a header: make including it leave operand order alone
     python tools/match_read.py records    # members of the tables declared in src/match/*.h instead of byte offsets
+    python tools/match_read.py marks      # (x + 0) and (&x)[0], which only settle operand order, become x
     python tools/match_read.py variables  # parameters and locals named after what they hold (tools/match_variables.py)
 """
 import argparse
@@ -543,7 +544,47 @@ def literal_pass():
 # Command line
 # --------------------------------------------------------------------------
 
-PASSES = {"literals": literal_pass, "names": name_pass, "tidy": lambda: tidy_proposals, "variables": variable_pass}
+# --------------------------------------------------------------------------
+# Marks: x instead of the spellings that only move an operand
+# --------------------------------------------------------------------------
+
+MARK = re.compile(r"(?P<address>\(&(?P<object>\w+(?:\.\w+|\[\w+\])*)\)\[0\])|(?P<nothing> (?:\+ 0|\| 0|\* 1)(?![\w.]))")
+LONE_NAME = re.compile(r"(?<![\w)\]])\((\w+(?:\.\w+|\[\w+\])*)\)(?=\s*(?:[-+*/%<>=!&|?:;,)\]]))")
+PADDING = re.compile(r"(?m)^extern int unused_\d+;\n")
+
+
+def without_marks(text, only=None):
+    """The text without its marks, or without mark number only."""
+    seen = iter(range(len(text)))
+
+    def plain(found):
+        if only is not None and next(seen) != only:
+            return found[0]
+        return found["object"] or ""
+
+    def change(code):
+        changed = MARK.sub(plain, code)
+        return LONE_NAME.sub(r"\1", changed) if changed != code else code
+
+    return in_code(text, change)
+
+
+def mark_proposals(text):
+    """Every mark removed, under each amount of padding, then one mark at a time."""
+    bare = without_marks(text)
+    if bare == text:
+        return []
+    proposals = []
+    if LATE_NOTE not in text:
+        proposals += [shifted(PADDING.sub("", bare), count) for count in (0,) + SHIFTS]
+    proposals.append(bare)
+    marks = len(MARK.findall(code_only(text)))
+    proposals += [without_marks(text, only) for only in range(marks)] if marks > 1 else []
+    return [item for place, item in enumerate(proposals) if item != text and item not in proposals[:place]]
+
+
+PASSES = {"literals": literal_pass, "marks": lambda: mark_proposals, "names": name_pass,
+          "tidy": lambda: tidy_proposals, "variables": variable_pass}
 
 
 def run_pass(name, paths, session, log=print):

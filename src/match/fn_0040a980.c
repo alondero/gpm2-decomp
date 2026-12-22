@@ -8,13 +8,13 @@ extern unsigned char text_colour;
 extern unsigned int highlighted_line;
 int draw_text(unsigned char *text, int x, int y, int font);
 int label_letter_width(unsigned char letter);
-int draw_menu_box(int x, int y, int tiles, int param_4);
+int draw_menu_box(int x, int y, int tiles, int lines);
 int draw_menu_separator(int x, unsigned int y, int tiles);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int save_menu_area(int x, int y, int right, int bottom);
 int highlight_menu_line(int line);
 
-void draw_menu(int x, int y, int tiles, unsigned int param_4, char *param_5)
+void draw_menu(int x, int y, int tiles, unsigned int lines, char *text)
 {
     int width_9;
     char *this_cursor;
@@ -26,7 +26,7 @@ void draw_menu(int x, int y, int tiles, unsigned int param_4, char *param_5)
     char current_2;
     int this_xcursor;
 
-    this_cursor = param_5;
+    this_cursor = text;
     xbase_3 = x + 10;
     the_ybase = y + 8;
     length_7 = 0;
@@ -39,7 +39,7 @@ void draw_menu(int x, int y, int tiles, unsigned int param_4, char *param_5)
         menu_lines[the_box].right = 0;
         menu_lines[the_box].bottom = 0;
     }
-    draw_menu_box(x, y, tiles, param_4);
+    draw_menu_box(x, y, tiles, lines);
     y = the_ybase;
     the_box = 0;
     while (1) {

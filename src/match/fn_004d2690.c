@@ -28,8 +28,8 @@ extern int show_message();
 extern int show_page();
 extern int next_page_text_field();
 extern int show_developer_page();
-extern int FUN_004d3660();
-extern int FUN_004d38a0();
+extern int track_developer_button();
+extern int show_developer_row();
 extern int blink_incorrect_password();
 extern int draw_developer_values();
 extern int edit_drivers();
@@ -90,7 +90,7 @@ void developer_page_action(void)
             else {
                 control_value_n = page_controls[active_control].value;
             }
-            FUN_004d3660(0x65 - control_value_n);
+            track_developer_button(0x65 - control_value_n);
             return;
         }
     }
@@ -260,6 +260,6 @@ void developer_page_action(void)
         show_developer_page();
     }
     else {
-        FUN_004d38a0(active_control - 1, 1);
+        show_developer_row(active_control - 1, 1);
     }
 }

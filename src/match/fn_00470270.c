@@ -22,7 +22,7 @@ void finish_text_field(int result)
     int count;
 
     ui_mode = menu_mode;
-    if ((result == 1) && ((&text_field_text)[0] != 0)) {
+    if ((result == 1) && (text_field_text != 0)) {
         if ((text_field_flags & 8) != 0) {
             strcpy(text_field_target, &text_field_text);
         }

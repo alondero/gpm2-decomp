@@ -33,7 +33,7 @@ extern int show_message_box();
 extern int trim_name();
 extern int add_event();
 extern int send_event();
-extern int FUN_004cce10();
+extern int appoint_assistant();
 extern int start_staff_contract();
 extern int send_mail();
 extern int send_packet();
@@ -256,7 +256,7 @@ void reassign_staff(void)
                     staff_kind = 4;
                     invent_replacement();
                     _f.local_7c8 = hire_assistant(4, 0);
-                    FUN_004cce10(_f.team, 4, _f.local_7c8);
+                    appoint_assistant(_f.team, 4, _f.local_7c8);
                 }
                 if (*(int *)(_f.local_800 + _f.team * 4) == 0x20) {
                     _f.local_7c8 = hire_assistant(4, 0);
@@ -268,7 +268,7 @@ void reassign_staff(void)
                     staff_kind = 5;
                     invent_replacement();
                     _f.local_7c8 = hire_assistant(staff_kind, 0);
-                    FUN_004cce10(_f.team, 5, _f.local_7c8);
+                    appoint_assistant(_f.team, 5, _f.local_7c8);
                 }
                 if (*(int *)(_f.local_6a8 + _f.team * 4) == 0x20) {
                     _f.local_7c8 = hire_assistant(5, 0);
@@ -280,7 +280,7 @@ void reassign_staff(void)
                     staff_kind = 6;
                     invent_replacement();
                     _f.local_7c8 = hire_assistant(6, 0);
-                    FUN_004cce10(_f.team, 6, _f.local_7c8);
+                    appoint_assistant(_f.team, 6, _f.local_7c8);
                 }
                 if (*(int *)(_f.local_700 + _f.team * 4) == 0x20) {
                     _f.local_7c8 = hire_assistant(6, 0);
@@ -292,7 +292,7 @@ void reassign_staff(void)
                     staff_kind = 7;
                     invent_replacement();
                     _f.local_7c8 = hire_assistant(7, 0);
-                    FUN_004cce10(_f.team, 7, _f.local_7c8);
+                    appoint_assistant(_f.team, 7, _f.local_7c8);
                 }
                 if (*(int *)(_f.local_5fc + _f.team * 4) == 0x20) {
                     _f.local_7c8 = hire_assistant(7, 0);

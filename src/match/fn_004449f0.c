@@ -6,8 +6,8 @@
 #include <windows.h>
 #undef strcpy
 
-extern unsigned char DAT_0069c880;
-extern unsigned char DAT_0069c882;
+extern unsigned char kept_button_x;
+extern unsigned char kept_button_y;
 extern unsigned char main_picture_file_before;
 extern unsigned int page_choice_1;
 extern unsigned char main_picture_file;
@@ -42,8 +42,8 @@ void show_main_picture_page(void)
     RECT this_rect;
 
     for (k = 0; k < 0xb; k = k + 1) {
-        *(unsigned short *)(&DAT_0069c880 + k * 4) = *(unsigned short *)(&main_button_x + k * 2);
-        *(unsigned short *)(&DAT_0069c882 + k * 4) = *(unsigned short *)(&main_button_y + k * 2);
+        *(unsigned short *)(&kept_button_x + k * 4) = *(unsigned short *)(&main_button_x + k * 2);
+        *(unsigned short *)(&kept_button_y + k * 4) = *(unsigned short *)(&main_button_y + k * 2);
     }
     strcpy(&main_picture_file_before, &main_picture_file);
     control_pictures = page_button_pictures;

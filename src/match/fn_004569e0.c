@@ -7,7 +7,14 @@
 
 extern int unused_0;
 extern int unused_1;
-extern int unused_0;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern unsigned int network_player;
 extern int network_mode;
 extern short page_context;
@@ -25,15 +32,15 @@ int draw_team_bar(unsigned int redraw);
 int load_external_part_pictures(void);
 int load_internal_part_pictures(void);
 int redraw_internal_part(int component, int redraw);
-int redraw_external_part(int param_1, int redraw);
+int redraw_external_part(int part_place, int redraw);
 int draw_internal_part_row(int part, int redraw);
 int fitted_part(int team, int seat, unsigned int component, int part, int mode);
 int draw_chassis_weight(unsigned int team, int seat, int x, int y, int redraw);
 int show_part_shelf_panel(void);
-unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 unsigned int fit_part(int team, int seat, int component, int part, int show_picture);
-int send_race_action(int to_one, int car, int action, int param_4, int param_5);
-int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(int must_be_kept, int car, int action, int param_4, int param_5);
+int send_car_action(int must_be_kept, int car, int action, unsigned int param_4, unsigned int param_5);
 
 void pick_internal_part_panel_action(void)
 {
@@ -98,7 +105,7 @@ void pick_internal_part_panel_action(void)
             else {
                 the_control_value = page_controls[active_control].value;
             }
-            if (the_control_value != (the_part + 0)) {
+            if (the_control_value != the_part) {
                 fitted_part(page_choice_1, page_choice_2, page_choice_3, 0xffffffff, 1);
                 car_2 = 0;
                 while ((car_2 < 0x10 &&

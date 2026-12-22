@@ -38,7 +38,7 @@ void count_down_driver_contracts(void)
         if (teams[team_9].control != 2) {
             for (role_2 = 0; role_2 < 3; role_2 = role_2 + 1) {
                 if (contract_is_signed(team_9, role_2) != 0) {
-                    --teams[team_9].contracts[role_2 + 4].field_32;
+                    --teams[team_9].contracts[role_2 + 4].races_until_start;
                 }
             }
         }

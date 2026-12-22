@@ -1,11 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00503030.
 
-extern int DAT_00589fcc;
+extern int question_data;
 extern int session_started;
 void close_timed_notice();
 
-void FUN_00503030(int *param_1, int *param_2, int *param_3)
+void keep_question_data(int *param_1, int *param_2, int *param_3)
 {
     int pp;
     int mm;
@@ -18,7 +18,7 @@ void FUN_00503030(int *param_1, int *param_2, int *param_3)
         break;
     case 1:
         *param_3 = 1;
-        *(int *)((char *)param_3 + 0xc) = (int)&DAT_00589fcc;
+        *(int *)((char *)param_3 + 0xc) = (int)&question_data;
         close_timed_notice();
         break;
     case 0x3a:

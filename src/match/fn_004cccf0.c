@@ -22,7 +22,7 @@ void check_driver_seats(void)
         for (the_driver = 0; the_driver < 0x4e; the_driver = the_driver + 1) {
             if (((drivers[the_driver].team == drivers[driver_index].team) &&
                 (drivers[the_driver].seat == drivers[driver_index].seat)) &&
-                ((the_driver + 0) != driver_index)) {
+                (the_driver != driver_index)) {
                 sprintf(the_text, "drivers %d and %d point to the same team/drno", the_driver, driver_index);
                 MessageBoxA(main_window, the_text, "ERROR", 0);
             }

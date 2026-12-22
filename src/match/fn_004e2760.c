@@ -5,6 +5,8 @@
 #include "track.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern short DAT_006b47aa;
 extern short DAT_006b479c;
 
@@ -55,7 +57,7 @@ int top_gear_is_wrong(int first, int second)
     {
         mm = (int)(short)*(short *)((char *)&DAT_006b479c + ((i + 1) * 2 + first * 432) + second * 144) -
             (int)(short)*(short *)((char *)&DAT_006b479c + (i * 2 + first * 432) + second * 144);
-        if (mm > (jj + 0))
+        if (mm > jj)
         {
             result_2 += 2;
         }

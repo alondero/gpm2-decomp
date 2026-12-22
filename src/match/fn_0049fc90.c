@@ -30,7 +30,7 @@ void draw_race_order(void)
 {
     int text_8;
     int text_7;
-    char local_5[12];
+    char gap_m[12];
     int text_6;
     int text_5;
     int text_4;
@@ -173,7 +173,7 @@ void draw_race_order(void)
                         text_j = 0;
                     }
                     else {
-                        *(struct block_12 *)&local_13 = *(struct block_12 *)(gap_between_cars((int)local_5, other_car_m, car_4));
+                        *(struct block_12 *)&local_13 = *(struct block_12 *)(gap_between_cars((int)gap_m, other_car_m, car_4));
                         if (local_13 != 0) {
                             LoadStringA(app_instance, 0x2672, (int)text_buffer, 0xff);
                             text_7 = (int)text_buffer;

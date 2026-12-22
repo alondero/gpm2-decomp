@@ -16,7 +16,7 @@ int add_hotspot(unsigned int value, unsigned int x, unsigned int y, int width, i
 int show_page(unsigned int flags);
 int dim_control(int control, int redraw);
 int disable_control(int control);
-int FUN_004508d0(void);
+int make_news_icon_bar(void);
 int random_music(void);
 int news_page_key(void);
 int draw_news_page(void);
@@ -46,7 +46,7 @@ void show_news_page(int story, struct news_list *list)
     }
     add_hotspot(5, 10, 0x1b8, 10, 10);
     if (page_context != 10) {
-        FUN_004508d0();
+        make_news_icon_bar();
     }
     disable_control(0);
     show_page(0);

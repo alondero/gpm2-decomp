@@ -52,7 +52,7 @@ void race_calendar_page_action(void)
         if (control_value_o == 1) {
             row_j = calendar_race;
             calendar_race = active_control - 0x17;
-            if ((calendar_race + 0) != row_j) {
+            if (calendar_race != row_j) {
                 draw_calendar_row(row_j, 1);
                 draw_calendar_row(calendar_race, 1);
                 restore_area(local_c - 4, local_10 - 4, 0x48, 0x48);

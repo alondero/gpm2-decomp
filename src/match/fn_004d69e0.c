@@ -3,6 +3,11 @@
 
 #include "popup.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
 extern int network_players;
 extern int tag_player_it;
 extern int page_draw;
@@ -29,7 +34,7 @@ void receive_tag_packet(int *buffer)
         buffer = buffer + 1;
         tag_players[value].y = *buffer;
         buffer = buffer + 1;
-        for (value = 0; (network_players + 0) > value; value = value + 1) {
+        for (value = 0; network_players > value; value = value + 1) {
             draw_tag_player(value, 1);
         }
         pass_tag();

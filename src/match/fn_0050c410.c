@@ -7,8 +7,8 @@
 extern short car_count;
 extern unsigned char session_type;
 unsigned int compound_for_weather(void);
-int FUN_0050c5f0(void);
-int fit_new_tyres(int car, int param_2, int param_3);
+int send_out_session_cars(void);
+int fit_new_tyres(int car, int compound, int wear_in);
 
 void fit_session_tyres(void)
 {
@@ -19,7 +19,7 @@ void fit_session_tyres(void)
 
     this_car = 0;
     if (session_type == 2) {
-        FUN_0050c5f0();
+        send_out_session_cars();
     }
     else if (session_type != 4) {
         for (this_car = 0; this_car < (car_count+0); this_car = this_car + 1) {

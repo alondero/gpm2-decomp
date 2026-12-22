@@ -19,10 +19,10 @@ int palette_is_black(void);
 unsigned int compound_for_weather(void);
 int start_race_clock(void);
 int send_car_out(unsigned int seat, int team);
-int FUN_00489dd0(unsigned int seat, int team);
+int start_car_on_track(unsigned int seat, int team);
 int fade_to_black(code *callback);
 int show_qualifying_times_page(int busy);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int put_car_before_line(int car, short distance);
 int fit_new_tyres();
 
@@ -60,7 +60,7 @@ void send_out_qualifiers(void)
                     }
                     send_car_out(cars[car].seat,
                         (int)cars[car].team);
-                    FUN_00489dd0(cars[car].seat,
+                    start_car_on_track(cars[car].seat,
                         (int)cars[car].team);
                     put_car_before_line(car, car * 6 + 0x14);
                 }

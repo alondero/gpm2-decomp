@@ -9,7 +9,7 @@ extern int draw_picture();
 extern int show_area();
 extern int restore_area();
 
-void FUN_0047e0e0(void)
+void walking_figure_step(void)
 {
 #pragma pack(push, 1)
     struct {

@@ -6,7 +6,7 @@
 
 extern unsigned char *DAT_00638ba8;
 
-void FUN_0050cc30(void)
+void keep_best_laps(void)
 {
     int car;
 

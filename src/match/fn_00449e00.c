@@ -5,15 +5,15 @@ extern char test_movie_team;
 extern char test_movie_palette;
 int clear_screen();
 int save_screen();
-int FUN_00449e50();
+int play_next_test_movie();
 int show_area();
 
-void FUN_00449e00()
+void start_movie_test()
 {
     clear_screen(0xa);
     save_screen();
     show_area(0, 0, 0x280, 0x1cc);
     test_movie_team = 0;
     test_movie_palette = 0;
-    FUN_00449e50();
+    play_next_test_movie();
 }

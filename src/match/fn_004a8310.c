@@ -6,8 +6,8 @@
 
 extern unsigned int network_mode;
 extern unsigned short coverage_follows_focus;
-extern unsigned char DAT_006b3380;
-unsigned int clear_result_table(int param_1);
+extern unsigned char spare_results;
+unsigned int clear_result_table(int results);
 
 void clear_race_results(void)
 {
@@ -29,5 +29,5 @@ void clear_race_results(void)
     }
     clear_result_table(&race_finishers[0]);
     clear_result_table(&qualifying_times[0]);
-    clear_result_table(&DAT_006b3380);
+    clear_result_table(&spare_results);
 }

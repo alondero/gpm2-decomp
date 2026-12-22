@@ -11,7 +11,7 @@ extern short player_team;
 extern int page_subject;
 extern int page_button_pictures;
 extern int graphics_buffer;
-extern int _DAT_006b7570;
+extern int page_subject_is_new;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int show_team_drivers_page(void);
 
@@ -23,7 +23,7 @@ void load_team_drivers_page(void)
     else {
         page_subject = (int)player_team;
     }
-    _DAT_006b7570 = 0;
+    page_subject_is_new = 0;
     control_pictures = page_button_pictures;
     load_file("persbutt.edy", control_pictures, 0x5280);
     load_file("flagpics.edy", graphics_buffer, 0xc004);

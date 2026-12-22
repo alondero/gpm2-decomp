@@ -8,13 +8,13 @@ extern unsigned char event_index;
 extern char DAT_005ca184[];
 extern short engine_capacity;
 extern short last_engine_capacity;
-extern char DAT_0069cede[];
+extern char newest_legal_part[];
 extern short minimum_weight;
 extern unsigned short banned_driver_aids;
 extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
-extern char DAT_0071d30c[];
+extern char component_names[];
 extern char research_line_names[];
 extern int draw_text();
 extern int draw_page_background();
@@ -243,21 +243,21 @@ void draw_fia_notice_page(void)
                 }
                 else {
                     if (_f.i != 0x14 && _f.i != 0x19) {
-                        if (*(char *)(DAT_0069cede + _f.i) == 0) {
+                        if (*(char *)((newest_legal_part + 10) + _f.i) == 0) {
                             LoadStringA(app_instance, 0x1b37, (int)text_buffer, 0xff);
                             _f.format_3 = (int)text_buffer;
-                            sprintf((int)_f.trimmed, _f.format_3, *(int *)(DAT_0071d30c + _f.i * 4));
+                            sprintf((int)_f.trimmed, _f.format_3, ((int *)component_names)[_f.i - 9]);
                         }
                         else {
-                            if (*(char *)(DAT_0069cede + _f.i) == 0xf) {
+                            if (*(char *)((newest_legal_part + 10) + _f.i) == 0xf) {
                                 LoadStringA(app_instance, 0x1b38, (int)text_buffer, 0xff);
                                 _f.format_2 = (int)text_buffer;
-                                sprintf((int)_f.trimmed, _f.format_2, *(int *)(DAT_0071d30c + _f.i * 4));
+                                sprintf((int)_f.trimmed, _f.format_2, ((int *)component_names)[_f.i - 9]);
                             }
                             else {
                                 LoadStringA(app_instance, 0x1b39, (int)text_buffer, 0xff);
                                 _f.format = (int)text_buffer;
-                                sprintf((int)_f.trimmed, _f.format, *(int *)(DAT_0071d30c + _f.i * 4), part_name(0, 0, _f.i - 9, *(char *)(DAT_0069cede + _f.i), (int)_f.part));
+                                sprintf((int)_f.trimmed, _f.format, ((int *)component_names)[_f.i - 9], part_name(0, 0, _f.i - 9, *(char *)((newest_legal_part + 10) + _f.i), (int)_f.part));
                             }
                         }
                         _f.y += 0x10;

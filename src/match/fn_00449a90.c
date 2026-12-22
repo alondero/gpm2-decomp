@@ -14,7 +14,7 @@ extern unsigned int DAT_006e5728;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_split(int x, int width);
-int draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int param_6, int redraw);
+int draw_wide_button(int x, int y, int tiles, int pressed, int first_text, int text_number, int redraw);
 
 void draw_difficulty_panel(void)
 {

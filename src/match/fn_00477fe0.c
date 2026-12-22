@@ -15,7 +15,7 @@ extern int page_button_pictures;
 extern int app_instance;
 extern char DAT_00715fa8[];
 extern char DAT_00715fbc[];
-extern int DAT_00715fd0;
+extern int short_rating_bars;
 extern int draw_text();
 extern int draw_picture();
 extern int draw_page_background();
@@ -70,7 +70,7 @@ void draw_research_projects_page(void)
         local_13 = teams[player_team].line_progress[f] / 0xa;
         if (local_13 != 0) {
             if (local_13 > 5) {
-                draw_text(DAT_00715fd0, 0xae, d, 0);
+                draw_text((&short_rating_bars)[4], 0xae, d, 0);
                 draw_text(*(int *)(DAT_00715fa8 + local_13 * 4), 0xae, d + 0xe, 0);
             }
             else {
@@ -93,8 +93,8 @@ void draw_research_projects_page(void)
         c = 0x10e;
         for (p = 0; p < 3; p++) {
             c = p * 0x67 + 0x109;
-            local_8 = *(int *)(DAT_0069f0c6 + f * 0xc + (player_team + 0) * 0xe78 + p * 4);
-            local_9 = *(int *)(DAT_0069f05a + f * 0xc + (player_team + 0) * 0xe78 + p * 4);
+            local_8 = *(int *)(DAT_0069f0c6 + f * 0xc + player_team * 0xe78 + p * 4);
+            local_9 = *(int *)(DAT_0069f05a + f * 0xc + player_team * 0xe78 + p * 4);
             if (local_8 == 0) {
                 local_17 = 0;
             }

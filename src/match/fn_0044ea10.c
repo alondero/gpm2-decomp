@@ -6,7 +6,7 @@
 extern unsigned int control_count;
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 
-void FUN_0044ea10(unsigned int value, unsigned int x, unsigned int y, unsigned int param_4,
+void add_box_control(unsigned int value, unsigned int x, unsigned int y, unsigned int param_4,
     unsigned int param_5)
 {
     add_control(value, "", x, y, 0, 0, 0, 0, 4);

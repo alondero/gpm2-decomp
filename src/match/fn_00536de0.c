@@ -13,7 +13,7 @@ extern int send_dde_packet();
 __declspec(dllimport) int __stdcall EndDialog(int, int);
 __declspec(dllimport) int __stdcall SendDlgItemMessageA(int, int, int, int, int);
 
-int __stdcall FUN_00536de0(int handle, int param_2, int param_3, int param_4)
+int __stdcall send_to_machine_dialog(int handle, int param_2, int param_3, int param_4)
 {
     int local_8;
     int this_lparam;

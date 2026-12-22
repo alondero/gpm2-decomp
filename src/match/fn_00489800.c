@@ -16,7 +16,7 @@ extern char flag_picture;
 extern short track_path;
 extern unsigned int scratch_buffer;
 extern short track_number;
-extern unsigned short _DAT_00638800;
+extern unsigned short unread_race_number_1;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 unsigned int load_file_block(LPCSTR name, LPVOID buffer, UINT size, char block);
 int sprintf();
@@ -33,7 +33,7 @@ void load_race_track(void)
     sprintf(name, "tracks\\track%d.ttd", (int)track_number);
     load_file(name, &grid_slots, 0x140);
     track_points = track_path * 2;
-    _DAT_00638800 = 0x16b;
+    unread_race_number_1 = 0x16b;
     sprintf(name, "tracks\\file%d.trd", (int)track_number);
     load_file(name, &course, 0xf63e);
     split_point_1 = (int)track_points / 3;

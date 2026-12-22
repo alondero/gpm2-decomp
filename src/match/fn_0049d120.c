@@ -7,12 +7,12 @@
 extern unsigned char DAT_006b4780;
 int aid_wears_out(int line);
 
-unsigned int FUN_0049d120(int team, int param_2)
+unsigned int driver_aids_are_outdated(int team, int seat)
 {
     int i;
     unsigned char *p;
 
-    p = &DAT_006b4780 + team * 0x1b0 + param_2 * 0x90;
+    p = &DAT_006b4780 + team * 0x1b0 + seat * 0x90;
     for (i = 0; i < 9; i = i + 1) {
         if (((aid_wears_out(i) == 1) &&
             (((unsigned int)*(unsigned short *)(p + 0x14) & (1 << i)) != 0)) &&

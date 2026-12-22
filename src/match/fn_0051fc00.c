@@ -5,7 +5,7 @@
 #include "track.h"
 #include "driver.h"
 
-extern unsigned char DAT_006ba645;
+extern unsigned char test_is_under_way;
 int no_key_action(void);
 int find_driver(unsigned int team, unsigned int seat);
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
@@ -28,7 +28,7 @@ void show_post_test_report_page(void)
 
     the_loop = 0;
     the_hour_carry = 0;
-    DAT_006ba645 = 0;
+    test_is_under_way = 0;
     this_count = (unsigned int)session_track.fastest_lap_minutes;
     count = (unsigned int)session_track.fastest_lap_seconds;
     local_8 = (unsigned int)session_track.fastest_lap_fraction;

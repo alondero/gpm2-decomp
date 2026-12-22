@@ -27,7 +27,7 @@ void close_panel(int flags)
         resume_page_timer();
         panel_x = 0;
         panel_y = 0;
-        (*(unsigned char *)((char *)&team_bar_shown + 0)) = kept_team_bar_shown;
+        (*(unsigned char *)((char *)&team_bar_shown)) = kept_team_bar_shown;
         if ((flags & 4) == 0) {
             refresh_area(0, 0, 0x280, 0x1cb);
         }

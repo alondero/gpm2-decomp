@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00502f50.
 
-int FUN_00502f90();
+int enter_race_answered();
 int ask_other_players();
 
-void FUN_00502f50()
+void ask_to_enter_race()
 {
-    int aa[6];
+    int question[6];
 
-    aa[4] = 1;
-    aa[0] = 2;
-    ask_other_players(0xfc, 0, aa, FUN_00502f90);
+    question[4] = 1;
+    question[0] = 2;
+    ask_other_players(0xfc, 0, question, enter_race_answered);
 }

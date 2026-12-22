@@ -9,10 +9,10 @@ extern char places_commentary_step;
 extern int last_announced_car;
 extern int wanted_music;
 int car_in_place(int place);
-int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
 int rand();
 
-void FUN_004abdd0(int car)
+void announce_race_places(int car)
 {
     int the_car;
 

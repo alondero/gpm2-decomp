@@ -1,10 +1,10 @@
 // MATCH: exact
 // Oracle function at virtual address 0x0050a1d0.
 
-extern int DAT_00541e70;
-extern int DAT_00541e74;
-extern int DAT_00541e78;
-extern int DAT_00541e7c;
+extern int modal_text_left;
+extern int modal_text_top;
+extern int modal_text_right;
+extern int modal_text_bottom;
 extern unsigned char modal_text[];
 extern int modal_title;
 extern int main_window;
@@ -20,7 +20,7 @@ __declspec(dllimport) int __stdcall SetTextColor(int dc, int color);
 __declspec(dllimport) int __stdcall DrawTextA(int dc, char *text, int length, int *rect, int flags);
 __declspec(dllimport) int __stdcall EndPaint(int handle, int *paint);
 
-int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lparam)
+int __stdcall modal_message_proc(int dialog, unsigned int message, int wparam, int lparam)
 {
     int the_paint[16];
     int the_hdc;
@@ -43,13 +43,13 @@ int __stdcall FUN_0050a1d0(int dialog, unsigned int message, int wparam, int lpa
         break;
     case 0xf:
         the_hdc = BeginPaint(dialog, the_paint);
-        GetClientRect(dialog, (int)&DAT_00541e70);
-        DAT_00541e70 += 0xa;
-        DAT_00541e78 -= 0x14;
-        DAT_00541e74 += 0x14;
-        DAT_00541e7c -= 0x28;
+        GetClientRect(dialog, (int)&modal_text_left);
+        modal_text_left += 0xa;
+        modal_text_right -= 0x14;
+        modal_text_top += 0x14;
+        modal_text_bottom -= 0x28;
         SetTextColor(the_hdc, 0);
-        DrawTextA(the_hdc, (char *)modal_text, strlen((char *)modal_text), (int)&DAT_00541e70, 0x110);
+        DrawTextA(the_hdc, (char *)modal_text, strlen((char *)modal_text), (int)&modal_text_left, 0x110);
         EndPaint(dialog, the_paint);
         break;
     }

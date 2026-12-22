@@ -16,7 +16,7 @@ extern unsigned char *short_rating_bars;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 
-void draw_drop_down_button(int control, int param_2)
+void draw_drop_down_button(int control, int line)
 {
     int i;
     int x_9;
@@ -48,12 +48,12 @@ void draw_drop_down_button(int control, int param_2)
     i += 0x20;
     draw_shadowed_picture(0xe, i, j, 0x20, 0x20, &panel_pictures);
     text_colour = 0xb;
-    the_string_id = *(int *)(&drop_down_menu_strings + the_control_value * 4) + param_2;
+    the_string_id = *(int *)(&drop_down_menu_strings + the_control_value * 4) + line;
     if (the_control_value == 0xf) {
-        draw_text((&country_names)[param_2], x_9 + 0x2a, j + 6, 0);
+        draw_text((&country_names)[line], x_9 + 0x2a, j + 6, 0);
     }
     else if (*(int *)(&drop_down_menu_strings + the_control_value * 4) == 0) {
-        draw_text((&short_rating_bars)[param_2], x_9 + 0x2a, j + 6, 0);
+        draw_text((&short_rating_bars)[line], x_9 + 0x2a, j + 6, 0);
     }
     else {
         LoadStringA(app_instance, the_string_id, &text_buffer, 0xff);

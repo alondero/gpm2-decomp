@@ -3,8 +3,8 @@
 
 extern short shown_cars[];
 extern short two_cars_view_on;
-extern short DAT_0067d9d8;
-extern short DAT_0067d9da[];
+extern short two_cars_first_place;
+extern short two_cars_row_cars[];
 extern short two_cars_message_count;
 
 void clear_two_cars_view()
@@ -16,8 +16,8 @@ void clear_two_cars_view()
     }
     for (i = 0; i < 0x27; i++) {
     }
-    DAT_0067d9da[i] = -1;
+    two_cars_row_cars[i] = -1;
     two_cars_view_on = 0;
-    DAT_0067d9d8 = 0;
+    two_cars_first_place = 0;
     two_cars_message_count = 0;
 }

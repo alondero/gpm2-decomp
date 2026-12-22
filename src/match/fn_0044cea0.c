@@ -25,7 +25,7 @@ void list_link_players(void)
 
     handle = link_dialog;
     SendMessageA(GetDlgItem(handle, 0x3f4), 0x184, 0, 0);
-    for (h = 1; (&network_players)[0] > h; h = h + 1) {
+    for (h = 1; network_players > h; h = h + 1) {
         LoadStringA(app_instance, 0x3e95, &text_buffer, 0xff);
         the_text = &text_buffer;
         sprintf(lparam_2, "%s %s %s", link_players[h].name, the_text,

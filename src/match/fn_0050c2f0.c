@@ -8,7 +8,7 @@ extern int unused_0;
 extern short car_count;
 extern unsigned char *DAT_00638ba8;
 void work_out_performance();
-void FUN_004952d0();
+void work_out_car_score();
 
 void load_car_speeds(void)
 {
@@ -20,7 +20,7 @@ void load_car_speeds(void)
     the_car = 0;
     work_out_performance(1);
     for (; car_count > the_car; the_car++) {
-        FUN_004952d0(the_car);
+        work_out_car_score(the_car);
         the_team = cars[the_car].team;
         tt_2 = DAT_00638ba8[the_car * 0x606 + 0x26];
         for (i = 0; i < 6; i++) {

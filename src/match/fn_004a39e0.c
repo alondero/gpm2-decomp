@@ -22,7 +22,7 @@ unsigned int point_beside_car(int car, int offset);
 int sprintf();
 int strcpy();
 
-void save_or_load_grid(int param_1)
+void save_or_load_grid(int choice)
 {
     int this_dead_constant;
     int the_packed_index;
@@ -38,7 +38,7 @@ void save_or_load_grid(int param_1)
     this_dead_constant = 0x12;
     this_dead_constant = 0x104;
     sprintf(text_5, "tracks\\track%d.ttd", (int)track_number);
-    if ((param_1 == 1) || (param_1 == 2)) {
+    if ((choice == 1) || (choice == 2)) {
         the_count = 0x1a;
         the_packed_index = 0;
     }
@@ -63,13 +63,13 @@ void save_or_load_grid(int param_1)
     }
     strcpy(&file_name_buffer, text_5);
     ask_file_name(0);
-    if ((param_1 == 2) || (param_1 == 4)) {
+    if ((choice == 2) || (choice == 4)) {
         save_file(&file_name_buffer, &grid_slots, 0x140);
     }
     else {
         load_file(&file_name_buffer, &grid_slots, 0x140);
     }
-    if ((param_1 == 1) || (param_1 == 3)) {
+    if ((choice == 1) || (choice == 3)) {
         for (row_o = 0; row_o < the_count; row_o = row_o + 1) {
             cars[row_o].track_position =
                 *(unsigned short *)(&grid_slots + the_unpack_index * 2);

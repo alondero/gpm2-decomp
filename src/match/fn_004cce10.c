@@ -8,7 +8,7 @@ extern unsigned char DAT_006ac4e8;
 extern unsigned char DAT_006ad158;
 extern unsigned char DAT_006b3d38;
 
-void FUN_004cce10(unsigned char team, unsigned int role, int person)
+void appoint_assistant(unsigned char team, unsigned int role, int person)
 {
     switch(role) {
     case 4:

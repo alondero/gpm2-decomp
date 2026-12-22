@@ -4,26 +4,28 @@ All 2,277 game functions are exact C. Adam chose readable code as the next job (
 
 ## Done so far
 
-- Plain C types, indentation and constants everywhere (`match_read.py tidy`).
-- Structures in `src/match/*.h` for teams, cars, drivers, chassis, staff, engines, tracks, results, windows, controls, mail, parts, events, sponsors, network players and machines, news, suppliers, transport, the course, test results, pop-up lines, car speeds, lap times and coverage queues.
-- 3,088 names in `src/match/names.tsv` and 673 rows in `src/match/signatures.tsv`.
-- About 1,700 "globals" were string literals and are strings again (`match_read.py literals`). The matcher now refuses a literal that stands for a shared variable.
-- The invented frame structures (`_f` and others) are ordinary locals in about 715 functions (`tools/match_split.py`).
+- Plain C types, indentation and constants everywhere (`match_read.py tidy`); string literals restored (`literals`).
+- Structures in `src/match/*.h` for every large table the game uses.
+- 3,455 names in `src/match/names.tsv` and 755 rows in `src/match/signatures.tsv`.
+- Invented frame structures (`_f` and others) are ordinary locals in about 715 functions (`tools/match_split.py`).
+- `match_read.py marks` removes spellings that only hold an operand order, such as `(x + 0)`.
 
 Read "Making exact code readable" in `docs/MATCHING.md` first. It has the commands.
 
 ## Next, in this order
 
-1. **Globals.** 628 addresses are still numbers, down from 2,904, and 432 of them are used in one file only. Many are members of the tables in the headers (see Known gaps); the rest are mostly race state that is written, saved and never read (`DAT_00638a33`, `DAT_006510d1`, `DAT_0066d261`), the serial link (`0x0055d400` to `0x0057b4a0`) and the DDE dialogs. `python tools/match_uses.py --rank 40` lists the most used outside the tables, and `match_uses.py SYMBOL ...` shows their uses with the on-screen text.
-2. **The last 212 functions.** Not settled: `FUN_0049de50`, `FUN_0049d630`, `FUN_004952d0`, `FUN_00494890`, `FUN_0052a910`, `FUN_0051c460`, and the link-play dialogs from `0x00502a10` to `0x00508300` and `0x00536360` to `0x005370e0`. The dialog templates in the oracle say what the latter do: `0x67` hosts a game (`FUN_00536840`), `0x68` waits in one (`FUN_00536360`), `0x6b` asks for the master computer (`FUN_005370e0`). Leave empty functions unnamed.
-3. **More parameter meanings:** `python tools/match_variables.py --missing`. Still open: the first parameter of `send_race_action`, the fourth of `part_name`, and the numbers `play_commentary` takes.
-4. **Members still called `field_XXX`:** about 39, most of them written and never read. Worth a look: `cars[].field_02a` (from the driver's quickness), `teams[].field_2c2` (which ledger column a sponsor is booked in), `contract.field_32`. What the last five of the six speeds in `speed.h` stand for is not proven.
-5. **Order marks.** About 200 files still need `(x + 0)` or `(&x)[0]` to keep an operand order. A search over declaration orders without them (`match_split.proposals` does this for split files) may remove more.
+1. **Addresses inside tables.** 395 globals are still numbers. About 360 lie inside a table with a header, where the member spelling changed the code: `match_read.py records` lists the files. Try them again with `unused_N` padding (`match_read.shifted`), which settled most fixed addresses outside the tables.
+2. **The last 35 addresses outside tables.** Most are elements of a named array in `race_step`, `wind_tunnel_step`, `write_race_state`, `read_race_state`, `text_field_key`, `driver_reply` and `plan_rule_changes`, where the plain spelling was not exact.
+3. **Structures among the locals.** 138 files keep one. `match_split.py` cannot split 103 of them (members that share a word, or a structure used as a whole); for the other 35 it found no exact order.
+4. **Order marks.** 148 files still hold 430 of them. The worst are `fn_004fceb0.c` (34), `fn_0048b350.c` (22) and `fn_00423180.c` (14). `marks` tries padding and single marks; it does not try declaration orders, which `match_split.proposals` does.
+5. **Local names** that still say nothing (`local_8`, `the_text`): `python tools/match_variables.py ADDRESS` shows the votes in one function.
 
-## Known gaps
+## Left alone on purpose
 
-- Several hundred table uses stay as offsets because the member spelling changes the code. `match_read.py records` lists the files.
-- 138 files keep a structure among their locals. `match_split.py` cannot split 103 of them (mostly members that share a word, or a structure used as a whole). For the other 35 it found no exact order in up to 60 tries, or no set of names that keeps the slots.
-- About 150 files have `unused_N` declarations that settle operand order. `fn_004c5be0.c` includes its headers below its own declarations for the same reason.
+- 46 functions are `FUN_...`: empty, switched off, or without proof of what they do. `FUN_0049d630`, `FUN_00427750` and `FUN_004d1da0` do something and could be settled.
+- 28 members are `field_XXX`. Nearly all are written and never read.
+- Seven functions have an unproven parameter (`match_variables.py --missing`).
+- Names starting `unread_` are values the game writes or saves and never uses.
+- 276 files have `unused_N` declarations that settle operand order, up from about 150, because `marks` trades a mark in the code for a declaration above it.
 
 The other open job is rebuilding initialised data, the import table and the C runtime (M7 in `docs/ROADMAP.md`).

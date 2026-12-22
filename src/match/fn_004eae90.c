@@ -24,8 +24,8 @@ int add_icon_bar(void);
 int fade_to_black(code *callback);
 int draw_results_roll_page(void);
 int results_roll_page_action(void);
-int FUN_004eb040(void);
-int FUN_004eb3f0(void);
+int network_results_roll_step(void);
+int results_roll_timer_step(void);
 
 void show_results_roll_page(void)
 {
@@ -44,11 +44,11 @@ void show_results_roll_page(void)
     }
     show_page(0);
     if (network_mode != 0) {
-        start_page_timer(FUN_004eb040, 1);
-        FUN_004eb040();
+        start_page_timer(network_results_roll_step, 1);
+        network_results_roll_step();
     }
     else {
-        start_page_timer(FUN_004eb3f0, 0xf);
+        start_page_timer(results_roll_timer_step, 0xf);
     }
     if (network_mode != 0) {
         load_backdrop("dumgame.pcx", 0x104);

@@ -41,7 +41,7 @@ extern int redraw_external_part();
 extern int show_pick_internal_part_panel();
 extern int fitted_part();
 extern int draw_chassis_weight();
-extern int FUN_0045aa80();
+extern int draw_shelf_part();
 extern int draw_part_shelf_message();
 extern int fit_part();
 extern int send_race_action();
@@ -57,7 +57,7 @@ void part_shelf_panel_action(void)
         int car;
         int local_c;
         int i;
-        int local_4;
+        int place;
     } _f;
 #pragma pack(pop)
 
@@ -167,11 +167,11 @@ void part_shelf_panel_action(void)
                         }
                     }
                     if (((&marked_part)[0] + 0) != _f.i) {
-                        _f.local_4 = marked_part;
+                        _f.place = marked_part;
                         marked_part = -1;
-                        FUN_0045aa80(_f.local_4);
+                        draw_shelf_part(_f.place);
                         marked_part = _f.i;
-                        FUN_0045aa80(_f.i);
+                        draw_shelf_part(_f.i);
                     }
                 }
             }

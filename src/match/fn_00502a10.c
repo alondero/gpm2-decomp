@@ -15,9 +15,9 @@ extern char draw_transport_page[];
 extern int network_player;
 extern int network_players;
 extern char player_random_seeds[];
-extern int DAT_00589fb4;
+extern int shared_random_seed;
 extern int players_connected;
-extern char DAT_00589fcc[];
+extern char question_data[];
 extern unsigned char session_type;
 extern int page_draw;
 extern int page_choice_1;
@@ -32,7 +32,7 @@ extern int show_message();
 extern int control_is_disabled();
 extern int control_is_dimmed();
 extern int save_or_load();
-extern int FUN_005032c0();
+extern int swap_player_teams();
 extern int send_team_file();
 extern int send_file();
 extern int start_network_transfer();
@@ -44,7 +44,7 @@ extern int close_timed_notice();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
-void FUN_00502a10(int param_1, int param_2)
+void answer_player_question(int param_1, int param_2)
 {
     int local_19;
     int text_3;
@@ -106,9 +106,9 @@ void FUN_00502a10(int param_1, int param_2)
             if ((network_players + 0) == players_connected) {
                 close_notice();
                 for (i = 0; ((&network_players)[0] + 0) > i; i++) {
-                    FUN_005032c0(*(int *)(player_random_seeds + i * 4), i);
-                    if (DAT_00589fb4 == 0) {
-                        DAT_00589fb4 = *(int *)player_random_seeds;
+                    swap_player_teams(*(int *)(player_random_seeds + i * 4), i);
+                    if (shared_random_seed == 0) {
+                        shared_random_seed = *(int *)player_random_seeds;
                     }
                 }
                 set_up_new_game();
@@ -125,7 +125,7 @@ void FUN_00502a10(int param_1, int param_2)
         return;
     case 1:
         *(int *)(param_2) = 1;
-        *(int *)(param_2 + 0xc) = (int)DAT_00589fcc;
+        *(int *)(param_2 + 0xc) = (int)question_data;
         close_timed_notice();
         return;
     case 0x47:

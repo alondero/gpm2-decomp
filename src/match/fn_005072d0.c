@@ -1,16 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005072d0.
 
-extern char DAT_0055d43c[];
-extern char DAT_0055d444[];
-extern char DAT_0055d451[];
+extern char kept_packet_waiting[];
+extern char kept_packet_answered[];
+extern char kept_packet_flags[];
 extern char transfer_header[];
-extern int DAT_0055d540;
 extern int transfer_packets_sent;
 extern int transfer_packets_done;
-extern char DAT_0055d550[];
+extern char transfer_answers[];
 extern int transfer_finished_call;
-extern char DAT_0055dbb0[];
+extern char player_question[];
 extern int chat_window;
 extern int log_list;
 extern int network_player;
@@ -23,9 +22,9 @@ extern int chat_ping_on_message;
 extern int chat_centre_on_message;
 struct block_24 { char bytes[24]; };
 extern int centre_window();
-extern int FUN_00504bb0();
+extern int release_kept_packet();
 extern int send_packet();
-extern int FUN_00508460();
+extern int end_closing_dialog();
 __declspec(dllimport) int __stdcall BringWindowToTop(int);
 __declspec(dllimport) int __stdcall MessageBeep(int);
 __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
@@ -65,12 +64,12 @@ void link_event(int event, int lparam)
         }
         return;
     case 8:
-        *(char *)(DAT_0055d444 + *(int *)(event + 0xa) + *(int *)(lparam) * 0x32) = 1;
-        (*(int *)(DAT_0055d43c + *(int *)(lparam) * 0x32))--;
-        if (*(int *)(DAT_0055d43c + *(int *)(lparam) * 0x32) == 0) {
-            FUN_00504bb0(*(int *)(lparam));
-            if ((*(unsigned char *)(DAT_0055d451 + *(int *)(lparam) * 0x32) & 1) != 0) {
-                FUN_00508460();
+        *(char *)(kept_packet_answered + *(int *)(event + 0xa) + *(int *)(lparam) * 0x32) = 1;
+        (*(int *)(kept_packet_waiting + *(int *)(lparam) * 0x32))--;
+        if (*(int *)(kept_packet_waiting + *(int *)(lparam) * 0x32) == 0) {
+            release_kept_packet(*(int *)(lparam));
+            if ((*(unsigned char *)(kept_packet_flags + *(int *)(lparam) * 0x32) & 1) != 0) {
+                end_closing_dialog();
             }
         }
         return;
@@ -89,8 +88,8 @@ void link_event(int event, int lparam)
         return;
     case 4:
         *(int *)(this_lparam + 0x14) = 1;
-        *(int *)(this_lparam + 0x10) = DAT_0055d540;
-        *(struct block_24 *)(DAT_0055d550 + *(int *)(event + 0xa) * 0x18) = *(struct block_24 *)(this_lparam);
+        *(int *)(this_lparam + 0x10) = *(int *)((char *)transfer_header + 0x10);
+        *(struct block_24 *)(transfer_answers + *(int *)(event + 0xa) * 0x18) = *(struct block_24 *)(this_lparam);
         transfer_packets_done++;
         if ((transfer_packets_sent + 0) <= transfer_packets_done && transfer_finished_call != 0 && transfer_packets_sent != 0) {
             (*(int (*)())transfer_finished_call)((int)transfer_header);
@@ -103,8 +102,8 @@ void link_event(int event, int lparam)
         send_packet(6, 0, *(int *)(event + 0xa), 0, this_data, data);
         return;
     case 6:
-        if (*(int *)DAT_0055dbb0 != 0) {
-            (*(int (*)())*(int *)DAT_0055dbb0)(event, (int)(DAT_0055dbb0 + 4), lparam);
+        if (*(int *)player_question != 0) {
+            (*(int (*)())*(int *)player_question)(event, (int)(player_question + 4), lparam);
         }
         return;
     case 7:

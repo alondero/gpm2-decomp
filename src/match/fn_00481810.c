@@ -11,11 +11,11 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int find_control(int value);
 int disable_control(int control);
 int enable_control(int control, int redraw);
-int draw_race_buttons(unsigned int param_1, int redraw);
+int draw_race_buttons(unsigned int unused_button, int redraw);
 int restore_area(int x, int y, int width, int height);
 int store_window(int window, unsigned int handle);
 
-void FUN_00481810(int redraw)
+void set_race_buttons(int redraw)
 {
     int local_2dc [152];
     int local_7c [30];

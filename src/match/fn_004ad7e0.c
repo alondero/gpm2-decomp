@@ -10,7 +10,7 @@ extern int page_choice_2;
 extern short player_team;
 extern int write_game();
 extern int write_link_game();
-extern int FUN_004b00d0();
+extern int write_game_data();
 extern int FUN_004b07a0();
 extern int write_race_state();
 extern int write_car_setup();
@@ -21,7 +21,7 @@ extern int strcpy();
 extern int strlen();
 struct block_63 { char bytes[63]; };
 
-int write_save_file(int name, int mode, int param_3)
+int write_save_file(int name, int mode, int show_errors)
 {
     char local_40[64];
     int local_6;
@@ -39,16 +39,16 @@ int write_save_file(int name, int mode, int param_3)
     else {
         if (session_type == 0 && (mode == 1 || mode == 0x80 || mode == 4)) {
             if (write_link_game(this_file) != 0) {
-                local_6 = FUN_004b00d0(this_file);
+                local_6 = write_game_data(this_file);
             }
-            if (param_3 != 0) {
+            if (show_errors != 0) {
                 strcpy(last_file_name, name);
             }
         }
         else {
             if (mode == 2) {
                 local_6 = write_game(this_file);
-                if (param_3 != 0) {
+                if (show_errors != 0) {
                     strcpy(last_custom_file_name, name);
                 }
             }
@@ -59,8 +59,8 @@ int write_save_file(int name, int mode, int param_3)
                 else {
                     if (mode == 0x80 || session_type != 0) {
                         local_6 = 0;
-                        if (write_link_game(this_file) != 0 && FUN_004b00d0(this_file) != 0 && write_race_state(this_file) != 0) {
-                            if (param_3 != 0) {
+                        if (write_link_game(this_file) != 0 && write_game_data(this_file) != 0 && write_race_state(this_file) != 0) {
+                            if (show_errors != 0) {
                                 strcpy(last_file_name, name);
                             }
                             local_6 = 1;

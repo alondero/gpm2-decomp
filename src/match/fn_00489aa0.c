@@ -16,11 +16,11 @@ extern short focus_car;
 extern unsigned char pit_is_busy;
 extern unsigned char session_type;
 extern unsigned short cars_on_track;
-int draw_race_buttons(unsigned int param_1, int redraw);
+int draw_race_buttons(unsigned int unused_button, int redraw);
 int update_race_panel(unsigned int mask, unsigned int now);
 int team_car(int seat, int team);
 int put_car_in_pit(int car, int team);
-int send_race_action(unsigned int to_one, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
+int send_race_action(unsigned int must_be_kept, unsigned int car, unsigned int action, unsigned int param_4, unsigned int param_5);
 
 void send_car_out(unsigned int seat, int team)
 {

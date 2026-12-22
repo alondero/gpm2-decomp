@@ -12,7 +12,7 @@ UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int set_system_colours(int colours, int count);
 
-void FUN_004127b0(int colours)
+void fade_in_colours(int colours)
 {
     unsigned char the_colours [1024];
     unsigned int c;

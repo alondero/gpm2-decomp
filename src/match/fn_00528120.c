@@ -25,7 +25,7 @@ extern short qualifying_count;
 extern char text_buffer;
 extern int app_instance;
 unsigned char * driver_name(int driver);
-int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
 unsigned int time_is_faster(int hours, int minutes, int seconds, int fraction, int other_hours, int other_minutes, int other_seconds, int other_fraction);
 int add_car_out(int car, int kind, unsigned int value);
 int sprintf();

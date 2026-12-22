@@ -3,7 +3,6 @@
 
 #include "control.h"
 
-extern int unused_0;
 extern unsigned char page_text;
 int label_letter_width(unsigned char letter);
 int strcpy();
@@ -36,7 +35,7 @@ void set_up_control(int control, char *label, unsigned int key, int key_position
         }
     }
     page_controls[control].text_x =
-        (page_controls[control].left * 1) + ((the_width - the_total) >> 1);
+        page_controls[control].left + ((the_width - the_total) >> 1);
     page_controls[control].is_picture_button = picture;
     if (page_controls[control].is_picture_button != 0) {
         if ((page_controls[control].type != -0x8000) &&

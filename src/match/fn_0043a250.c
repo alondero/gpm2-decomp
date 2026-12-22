@@ -3,7 +3,7 @@
 
 #include "part.h"
 
-void FUN_0043a250(void)
+void set_part_scores(void)
 {
     int i;
     int local_4cc [306];

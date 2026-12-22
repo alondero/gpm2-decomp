@@ -13,7 +13,7 @@ int advance_game(char key);
 int open_menu_page(char icon, unsigned char param_2);
 int next_player_team(void);
 int start_time_limit(void);
-int show_toolbar_menu_panel(int control, unsigned char menu, unsigned int param_3);
+int show_toolbar_menu_panel(int control, unsigned char menu, unsigned int chosen_call);
 int show_page(unsigned int flags);
 int icon_bar_action(void);
 int icon_bar_choice(int icon);

@@ -4,7 +4,6 @@
 #include "driver.h"
 
 extern unsigned int sponsor_order;
-extern unsigned int DAT_006b7434;
 
 void find_largest_bonuses(void)
 {
@@ -15,8 +14,8 @@ void find_largest_bonuses(void)
             if (sponsor_order < drivers[driver].race_bonus) {
                 sponsor_order = drivers[driver].race_bonus;
             }
-            if (DAT_006b7434 < drivers[driver].championship_bonus) {
-                DAT_006b7434 = drivers[driver].championship_bonus;
+            if ((&sponsor_order)[1] < drivers[driver].championship_bonus) {
+                (&sponsor_order)[1] = drivers[driver].championship_bonus;
             }
         }
     }

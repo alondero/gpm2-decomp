@@ -52,13 +52,13 @@ void design_spending_page_action(void)
         return;
     case 4:
         if (teams[player_team].line_share[page_choice_1].overall < 0x64) {
-            (teams[player_team].line_share[page_choice_1].overall)++;
+            teams[player_team].line_share[page_choice_1].overall++;
         }
         draw_department_split(1);
         return;
     case 5:
         if (teams[player_team].line_share[page_choice_1].overall > 0) {
-            (teams[player_team].line_share[page_choice_1].overall)--;
+            teams[player_team].line_share[page_choice_1].overall--;
         }
         draw_department_split(1);
         return;
@@ -105,7 +105,7 @@ void design_spending_page_action(void)
         local_1 = local_4 * 0x14 + 0x82;
         local_5 = local_5 > 0 ? local_5 : 0;
         if (local_5 - local_c > local_3) {
-            local_5 = (local_c + 0) + local_3;
+            local_5 = local_c + local_3;
         }
         *(short *)(DAT_0069eea0 + player_team * 0xe78 + (active_control - 8) / 3 * 2 + page_choice_1 * 0x18) = local_5;
         return;

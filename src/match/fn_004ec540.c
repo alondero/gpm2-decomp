@@ -6,6 +6,8 @@
 #include <windows.h>
 #undef sprintf
 
+extern int unused_0;
+extern int unused_1;
 extern unsigned char roll_row;
 extern int roll_y;
 extern unsigned char drivers_by_points;
@@ -41,7 +43,7 @@ void scroll_drivers_roll(void)
     gg = (int)(unsigned char)roll_row;
     pp = 0;
     restore_screen();
-    while (y_3 < 0x168 && (page_choice_1 + 0) > gg) {
+    while (y_3 < 0x168 && page_choice_1 > gg) {
         sprintf(this_text, "%d", *(unsigned char *)(*(int *)(&drivers_by_points + gg * 4) + 0x38) + 1);
         draw_aligned_text(this_text, 0x34, y_3 + 5, 10, 0, 0);
         draw_aligned_text(this_text, 0x32, y_3 + 3, 0xdc, 0, 0);

@@ -39,7 +39,7 @@ extern int start_new_season();
 extern int keep_season_history();
 extern int show_fia_notice_page();
 extern int record_race_result();
-extern int FUN_004c8f40();
+extern int give_champion_numbers();
 extern int count_down_driver_contracts();
 extern int finish_career();
 extern int find_ended_team();
@@ -245,7 +245,7 @@ void next_event(void)
                 count_down_driver_contracts();
                 local_8 = 1;
                 if (*(short *)race_index == 0) {
-                    FUN_004c8f40();
+                    give_champion_numbers();
                 }
             }
             break;

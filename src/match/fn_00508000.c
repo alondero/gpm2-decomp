@@ -5,7 +5,7 @@ void close_notice();
 void tell_players_leaving();
 void show_career_options_page();
 
-void FUN_00508000(int param_1)
+void leave_when_not_connected(int param_1)
 {
     if (param_1 == 0) {
         close_notice();

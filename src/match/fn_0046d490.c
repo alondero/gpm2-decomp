@@ -19,7 +19,7 @@ int draw_box(int x, int y, int width, int height, int style);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int find_control(int value);
 
-void FUN_0046d490(int param_1, int param_2)
+void draw_suspension_choices(int choice, int redraw)
 {
     int this_start;
     int the_limit;
@@ -32,14 +32,14 @@ void FUN_0046d490(int param_1, int param_2)
     the_limit = 3;
     the_row = find_control(0x46);
     the_base = the_row;
-    if (param_1 != -1) {
-        the_limit = param_1;
+    if (choice != -1) {
+        the_limit = choice;
         this_start = the_limit;
     }
     the_row = the_row + this_start;
     the_base = the_base + this_start;
     text_colour = 0xb;
-    for (this_loop = this_start; the_limit >= (this_loop + 0); this_loop = this_loop + 1) {
+    for (this_loop = this_start; the_limit >= this_loop; this_loop = this_loop + 1) {
         draw_box(page_controls[the_row].left + 0x14,
             page_controls[the_row].top, 0x4a, 0x13, 0);
         LoadStringA(app_instance,
@@ -50,8 +50,8 @@ void FUN_0046d490(int param_1, int param_2)
             page_controls[the_row].top + 3, 0);
         the_row = the_row + 1;
     }
-    if (param_2 != 0) {
-        if (param_1 == -1) {
+    if (redraw != 0) {
+        if (choice == -1) {
             show_area(page_controls[the_base].left + 0x14,
                 page_controls[the_base].top, 200, 0x3c);
         }

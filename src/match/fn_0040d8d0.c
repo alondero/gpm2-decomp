@@ -3,7 +3,7 @@
 
 extern int toupper();
 
-int FUN_0040d8d0(char letter, char param_2)
+int big_letter_width(char letter, char param_2)
 {
     int the_result;
 

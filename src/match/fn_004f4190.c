@@ -30,10 +30,10 @@ unsigned int show_message(unsigned int handle, char *text, char *title, unsigned
 int show_page(int flags);
 char *money_text(int amount);
 unsigned int send_mail(int team, unsigned int param_2, unsigned short param_3);
-unsigned int spares_contract_length_ok(unsigned int team, unsigned int param_2, int races);
+unsigned int spares_contract_length_ok(unsigned int team, unsigned int unused_supplier, int races);
 unsigned int change_price(unsigned int price, int percent, unsigned int step);
 unsigned int spares_price(int supplier, int races);
-int send_staff_change(int team, int param_2, int param_3, int param_4);
+int send_staff_change(int team, int department, int value_1, int value_2);
 int atoi();
 int atol();
 int sprintf();

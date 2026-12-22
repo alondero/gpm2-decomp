@@ -9,6 +9,7 @@ struct pair49d640
     short second;
 };
 
+extern int unused_0;
 int wing_angle_for_weather(void);
 int wing_reference_angle(void);
 
@@ -25,13 +26,13 @@ struct pair49d640 wing_error(int unused, int x, int y)
     tt = 0;
     pp = wing_angle_for_weather();
     jj = wing_reference_angle();
-    if (pp > x || jj > (y + 0))
+    if (pp > x || jj > y)
     {
         if (pp > x)
         {
             mm = pp - x;
         }
-        else if (jj > (y + 0))
+        else if (jj > y)
         {
             mm = jj - y;
         }
@@ -43,13 +44,13 @@ struct pair49d640 wing_error(int unused, int x, int y)
         dd -= mm;
         tt -= mm;
     }
-    if (pp < x || jj < (y + 0))
+    if (pp < x || jj < y)
     {
         if (pp < x)
         {
             mm = x - pp;
         }
-        else if (jj < (y + 0))
+        else if (jj < y)
         {
             mm = y - jj;
         }

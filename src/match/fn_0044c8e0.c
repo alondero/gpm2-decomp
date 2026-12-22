@@ -52,12 +52,12 @@ extern unsigned int link_instance;
 extern unsigned char players_ready;
 extern unsigned char game_folder;
 extern unsigned int waiting_for_link_players;
-int FUN_00402aa0(void);
+int allow_timer_calls(void);
 int show_main_page(void);
 undefined4 waiting_players_dialog();
 int save_or_load(int mode, char *name);
-int send_file(undefined4 target, LPCSTR name, undefined1 param_3);
-undefined4 send_packet(int type, int param_2, int target, uint flags);
+int send_file(undefined4 target, LPCSTR name, undefined1 kind);
+undefined4 send_packet(int type, int send_options, int target, uint flags);
 int show_waiting_notice(void);
 int no_action(void);
 int sprintf();
@@ -70,7 +70,7 @@ void wait_for_link_players(void)
   code *local_d0;
   char name [200];
   
-  FUN_00402aa0();
+  allow_timer_calls();
   local_d0 = (void *)waiting_players_dialog;
   data = DialogBoxParamA(link_instance,(LPSTR)0x67,link_window,(void *)local_d0,0);
   if (data == 1) {

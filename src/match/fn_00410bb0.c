@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00410bb0.
 
-int FUN_00410bb0(unsigned char param_1)
+int accented_letter_glyph(unsigned char param_1)
 {
     int the_result;
 

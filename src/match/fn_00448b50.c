@@ -3,13 +3,13 @@
 
 #include "control.h"
 
-extern char DAT_0069c8b0;
+extern char drop_down_was_pressed;
 extern int menu_chosen_call;
-extern unsigned char DAT_0069c8cd;
+extern unsigned char drop_down_is_from_icon;
 extern char menu_row;
 extern unsigned short menu_left;
 extern short menu_top;
-extern char DAT_0069c948;
+extern char toolbar_menu_was_entered;
 extern char drop_down_menu;
 extern char panel_pictures;
 extern char ui_mode;
@@ -25,7 +25,7 @@ int draw_drop_down_panel(void);
 int drop_down_panel_action(void);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
-void show_drop_down_panel(int control, unsigned char menu, unsigned int param_3)
+void show_drop_down_panel(int control, unsigned char menu, unsigned int chosen_call)
 {
     int i;
     int the_width;
@@ -37,27 +37,27 @@ void show_drop_down_panel(int control, unsigned char menu, unsigned int param_3)
     i = page_controls[control].left;
     j = page_controls[control].top;
     the_width = page_controls[control].right - i;
-    DAT_0069c8cd = 0;
+    drop_down_is_from_icon = 0;
     if (ui_mode == '\n') {
         i = panel_controls[control].left;
         j = panel_controls[control].top;
         the_width = panel_controls[control].right - i;
         if (panel_controls[control].bottom - panel_controls[control].top == 0x20) {
-            DAT_0069c8cd = 1;
+            drop_down_is_from_icon = 1;
         }
         close_panel(4);
     }
     else if (page_controls[control].bottom - page_controls[control].top ==
         0x20) {
-        DAT_0069c8cd = 1;
+        drop_down_is_from_icon = 1;
     }
     drop_down_menu = menu;
     menu_row = 0xff;
     the_dead = 0x12f0;
-    DAT_0069c948 = 1;
-    DAT_0069c8b0 = 0;
-    menu_chosen_call = param_3;
-    if (DAT_0069c8cd == 1) {
+    toolbar_menu_was_entered = 1;
+    drop_down_was_pressed = 0;
+    menu_chosen_call = chosen_call;
+    if (drop_down_is_from_icon == 1) {
         draw_shadowed_picture(0x15, i, j, 0x20, 0x20, &panel_pictures);
         show_area(i, j, 0x20, 0x20);
     }
@@ -66,7 +66,7 @@ void show_drop_down_panel(int control, unsigned char menu, unsigned int param_3)
     panel_flags = panel_flags | 0x20;
     panel_flags = panel_flags | 4;
     menu_left = (unsigned short)i;
-    if (DAT_0069c8cd == 1) {
+    if (drop_down_is_from_icon == 1) {
         menu_top = (short)0x1c + j;
         j = j - 4;
     }

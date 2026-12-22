@@ -6,7 +6,7 @@
 extern unsigned int text_field_right;
 extern unsigned int text_field_bottom;
 extern unsigned char page_text;
-extern unsigned char DAT_00690a42;
+extern unsigned char unread_developer_flag;
 extern unsigned int page_choice_1;
 extern unsigned int mouse_x;
 extern unsigned int mouse_y;
@@ -52,7 +52,7 @@ void show_developer_page(void)
     this_keys[11] = '=';
     open_page((void *)draw_developer_page, (void *)developer_page_action, (void *)no_key_action);
     if (page_choice_1 == 0) {
-        DAT_00690a42 = 0;
+        unread_developer_flag = 0;
         add_text_field(0x15e, 0x8c, 0x1d6, 0x9e, 0, 0x14, &page_text + 0x32, 8);
     }
     else if (page_choice_1 == 10) {

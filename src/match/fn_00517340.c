@@ -6,7 +6,7 @@
 #include "driver.h"
 #include "team.h"
 
-extern char DAT_005181a0[];
+extern char show_next_tv_report[];
 extern char shown_tv_text[];
 extern int shown_tv_event;
 extern unsigned char tv_report;
@@ -54,7 +54,7 @@ int choose_tv_event(void)
         tv_report = *(char *)(DAT_0066dea0 + (shown_tv_event << 4));
         car_4 = tv_events[shown_tv_event].car;
         other_car_8 = tv_events[shown_tv_event].other_car;
-        for (b = 0; (shown_tv_event + 0) > b; b++) {
+        for (b = 0; shown_tv_event > b; b++) {
             if (tv_events[b].kind == tv_report && tv_events[b].car == car_4 && tv_events[b].other_car == other_car_8) {
                 local_8 = 1;
             }
@@ -111,7 +111,7 @@ int choose_tv_event(void)
     if (strcmp((int)text_9, (int)shown_tv_text) == 0) {
         return 0;
     }
-    if (play_movie((int)text_9, "NULL", 0xa, 0x9b, 0x53, 0, (int)DAT_005181a0) == 0) {
+    if (play_movie((int)text_9, "NULL", 0xa, 0x9b, 0x53, 0, (int)show_next_tv_report) == 0) {
         return 0;
     }
     else {

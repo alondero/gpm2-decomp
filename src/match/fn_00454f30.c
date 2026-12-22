@@ -31,7 +31,7 @@ int text_width(int text, unsigned int font);
 void draw_shadowed_picture(int picture, int x, int y, int width, int height, int pictures);
 int fitted_part(int team, int seat, unsigned int component, unsigned char part, int mode);
 int part_rating(int team, int component, int part);
-unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
 int newest_part(int team, int component);
 int sprintf();

@@ -99,7 +99,7 @@ void draw_car_out_panel(void)
             LoadStringA(app_instance, 0x26d7, (int)text_buffer, 0xff);
             format_8 = (int)text_buffer;
             sprintf((int)text_j, format_8, driver_name(driver_a), (int)trimmed_4);
-            *(char *)(DAT_006b4808 + (team_2 + 0) * 0x1b0 + seat_3 * 0x90) = 0;
+            *(char *)(DAT_006b4808 + team_2 * 0x1b0 + seat_3 * 0x90) = 0;
         }
         break;
     case 0x1b:
@@ -171,7 +171,7 @@ void draw_car_out_panel(void)
                 break;
             case 4:
                 for (the_component = 0; the_component < 0x13; the_component++) {
-                    if (part_can_be_changed(team_2, seat_3, the_component) != 0 && *(short *)(DAT_006b47ae + (team_2 + 0) * 0x1b0 + seat_3 * 0x90 + the_component * 2) == 0) {
+                    if (part_can_be_changed(team_2, seat_3, the_component) != 0 && *(short *)(DAT_006b47ae + team_2 * 0x1b0 + seat_3 * 0x90 + the_component * 2) == 0) {
                         break;
                     }
                 }

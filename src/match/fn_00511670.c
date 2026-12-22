@@ -3,6 +3,16 @@
 
 #include "staff.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern signed char DAT_006ad151[];
 int find_mechanic();
 int compare_unsigned();
@@ -25,8 +35,8 @@ void rank_mechanics(int unused, char *out)
     for (other_team = 0; other_team < 0xd; other_team++) {
         index = find_mechanic(other_team);
         entries[other_team].value = mechanics[index].team;
-        entries[other_team].score = ((mechanics[index].assistants[3] + 0) * 1) * 5 +
-            (mechanics[index].assistants[2] * 1) * 2 +
+        entries[other_team].score = (mechanics[index].assistants[3]) * 5 +
+            mechanics[index].assistants[2] * 2 +
             (char)mechanics[index].ability * 5 +
             *(short *)(DAT_006ad151 + index * 76 + 0x23) * 10 +
             mechanics[index].assistants[1];

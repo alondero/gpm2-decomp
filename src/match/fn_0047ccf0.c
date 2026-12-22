@@ -19,7 +19,7 @@ int restore_area(int x, int y, int width, int height);
 unsigned char * money_text(unsigned int amount);
 int sprintf();
 
-void draw_goods_row(int row, int param_2, int redraw)
+void draw_goods_row(int row, int highlighted, int redraw)
 {
     char this_text[100];
     int the_drawn_width;
@@ -37,7 +37,7 @@ void draw_goods_row(int row, int param_2, int redraw)
         if (redraw != 0) {
             restore_area(this_twenty, this_row_y, 0xe1, 0x10);
         }
-        if (param_2 != 0) {
+        if (highlighted != 0) {
             text_colour = 0xdc;
         }
         else {

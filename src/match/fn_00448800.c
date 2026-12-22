@@ -11,7 +11,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int restore_area(int x, int y, int width, int height);
 int sprintf();
 
-void draw_time_limit(int param_1, int redraw)
+void draw_time_limit(int background_is_drawn, int redraw)
 {
     char this_text[20];
     int saved_a;
@@ -22,7 +22,7 @@ void draw_time_limit(int param_1, int redraw)
     saved_a = (int)text_colour;
     the_xpos = 0xfa;
     if (((unsigned char)team_bar_shown == 1) && (the_value != 0)) {
-        if (param_1 != 0) {
+        if (background_is_drawn != 0) {
             restore_area(the_xpos, 4, 0x28, 0x14);
         }
         else {

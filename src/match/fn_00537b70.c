@@ -1,6 +1,13 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00537b70.
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern int network_player;
 extern int dde_queue_length[];
 extern int dde_queue[];
@@ -9,7 +16,7 @@ extern int dde_queue_machine[];
 extern int dde_queue_data[];
 extern int dde_queue_size[];
 
-void FUN_00537b70(void)
+void remove_repeated_dde_packets(void)
 {
     int i;
     struct pair {
@@ -25,7 +32,7 @@ void FUN_00537b70(void)
             if (dde_queue[i] != 0) {
                 pp.zz = i;
                 for (pp.i = i + 1; pp.i < dde_queue_length[0]; pp.i++) {
-                    if (dde_queue[0 + (i * 1)] == dde_queue[pp.i]) {
+                    if (dde_queue[0 + i] == dde_queue[pp.i]) {
                         dde_queue[pp.zz] = 0;
                         pp.zz = pp.i;
                     }

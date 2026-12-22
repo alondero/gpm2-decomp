@@ -12,16 +12,11 @@ extern unsigned int shown_transfer_bytes;
 extern unsigned char text_buffer;
 extern unsigned int app_instance;
 extern unsigned int transfer_dialog;
-extern unsigned int _DAT_0055dbe4;
-extern unsigned int _DAT_0055dbe8;
-extern unsigned int _DAT_0055dbf0;
-extern unsigned int _DAT_0055dbf4;
-extern unsigned int _DAT_0055dbf8;
-extern unsigned int _DAT_0055dbfc;
+extern unsigned int sent_file_data;
 int sprintf();
 int strlen();
 
-void __fastcall FUN_005079b0(int param_1)
+void __fastcall show_transfer_progress(int param_1)
 {
     struct frame {
         int string_ptr;
@@ -54,11 +49,11 @@ void __fastcall FUN_005079b0(int param_1)
         TextOutA(f.dc, f.rect_2.left, (f.rect_2.top - f.metrics.tmHeight) - 0x14, f.text, strlen(f.text));
     }
     ReleaseDC(transfer_dialog, f.dc);
-    _DAT_0055dbe4 = *(unsigned int *)(param_1 + 0x30);
-    _DAT_0055dbe8 = *(unsigned int *)(param_1 + 0x40);
+    (&sent_file_data)[1] = *(unsigned int *)(param_1 + 0x30);
+    (&sent_file_data)[2] = *(unsigned int *)(param_1 + 0x40);
     shown_transfer_bytes = *(unsigned int *)(param_1 + 0xc);
-    _DAT_0055dbf0 = *(unsigned int *)(param_1 + 0x38);
-    _DAT_0055dbf4 = *(unsigned int *)(param_1 + 0x4c);
-    _DAT_0055dbf8 = *(unsigned int *)(param_1 + 0x10);
-    _DAT_0055dbfc = (int)*(char *)(param_1 + 0x5a);
+    (&shown_transfer_bytes)[1] = *(unsigned int *)(param_1 + 0x38);
+    (&shown_transfer_bytes)[2] = *(unsigned int *)(param_1 + 0x4c);
+    (&shown_transfer_bytes)[3] = *(unsigned int *)(param_1 + 0x10);
+    (&shown_transfer_bytes)[4] = (int)*(char *)(param_1 + 0x5a);
 }

@@ -1,10 +1,15 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00412380.
 
-extern int picture_area;
-extern int DAT_006b7604;
-extern int DAT_006b7608;
-extern int DAT_006b760c;
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int picture_area[4];
 
 int unpack_pcx(int screen, int data, int screen_width, int width, int height, int flags)
 {
@@ -18,16 +23,16 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
     int screen_width_2;
 
     if ((*(int *)((char *)&flags + 1) & 2) != 0) {
-        local_4_l = picture_area;
-        local_8 = DAT_006b7608 + local_4_l;
-        local_10_f = DAT_006b7604;
-        local_14_b = DAT_006b760c + local_10_f;
+        local_4_l = picture_area[0];
+        local_8 = picture_area[2] + local_4_l;
+        local_10_f = picture_area[1];
+        local_14_b = picture_area[3] + local_10_f;
     }
     screen += screen_width;
     if ((*(int *)((char *)&flags + 1) & 2) != 0) {
-        for (i = 0; (i + 0) < height; i++) {
+        for (i = 0; i < height; i++) {
             screen_width_2 = screen_width;
-            while ((screen_width_2 + 0) < width) {
+            while (screen_width_2 < width) {
                 local_c_g = *(char *)(data);
                 data++;
                 if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
@@ -68,9 +73,9 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
     }
     else {
         if ((flags & 0x20) == 0) {
-            for (i = 0; (i + 0) < height; i++) {
+            for (i = 0; i < height; i++) {
                 screen_width_2 = screen_width;
-                while ((screen_width_2 + 0) < width) {
+                while (screen_width_2 < width) {
                     local_c_g = *(char *)(data);
                     data++;
                     if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {
@@ -94,9 +99,9 @@ int unpack_pcx(int screen, int data, int screen_width, int width, int height, in
             }
         }
         else {
-            for (i = 0; (i + 0) < height; i++) {
+            for (i = 0; i < height; i++) {
                 screen_width_2 = screen_width;
-                while ((screen_width_2 + 0) < width) {
+                while (screen_width_2 < width) {
                     local_c_g = *(char *)(data);
                     data++;
                     if ((unsigned char)(local_c_g & 0xc0) == 0xc0) {

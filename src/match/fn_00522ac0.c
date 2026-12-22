@@ -19,7 +19,7 @@ int gap_text(int car, int other_car, int text, int flags)
     struct {
         int text;
         int format;
-        char local_20[12];
+        char gap[12];
         int result;
         int lap;
         short local_c;
@@ -33,7 +33,7 @@ int gap_text(int car, int other_car, int text, int flags)
 #pragma pack(pop)
 
     _f.result = 0;
-    *(struct block_12 *)&_f.local_c = *(struct block_12 *)(gap_between_cars((int)_f.local_20, car, other_car));
+    *(struct block_12 *)&_f.local_c = *(struct block_12 *)(gap_between_cars((int)_f.gap, car, other_car));
     if (_f.local_c == -1) {
         _f.lap = cars[car].lap - cars[other_car].lap;
         if (_f.lap != 0) {

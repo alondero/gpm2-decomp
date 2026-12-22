@@ -37,7 +37,7 @@ void draw_team_selection_row(int row, int redraw)
     else {
         color_3 = 0xb;
     }
-    if (the_row == page_choice_1[0] + 0) {
+    if (the_row == page_choice_1[0]) {
         color_3 = 0xdc;
     }
     draw_panel_text(&team_names + (unsigned int)teams[the_row].name * 0x14,

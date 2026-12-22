@@ -2,12 +2,12 @@
 // Oracle function at virtual address 0x004b2d90.
 
 extern int main_window;
-extern int DAT_005caf50;
+extern int wave_format;
 extern int wave_device;
 int __stdcall waveOutOpen(int, int, int, int, int, int);
 
-void FUN_004b2d90()
+void open_wave_device()
 {
-    waveOutOpen(&wave_device, 0, &DAT_005caf50, main_window, 0, 0x10000);
+    waveOutOpen(&wave_device, 0, &wave_format, main_window, 0, 0x10000);
     return;
 }

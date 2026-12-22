@@ -1,13 +1,11 @@
 // MATCH: exact
 // Oracle function at virtual address 0x004b2b00.
 
-extern int DAT_0061b268;
+extern int packed_run_length;
 extern char file_input_buffer[];
 extern char packed_block[];
 extern char DAT_00629d9f[];
 extern char file_output_buffer[];
-extern char DAT_00629da1[];
-extern char DAT_00629da2[];
 
 int compress_block(void)
 {
@@ -24,17 +22,17 @@ int compress_block(void)
     local_2 = 0;
     count = 0;
     this_count = 0;
-    DAT_0061b268 = 0;
+    packed_run_length = 0;
     while ((unsigned int)count < 0xc350) {
         switch (local_3) {
         case 0:
             if (*(unsigned char *)(packed_block + count) == *(unsigned char *)(file_input_buffer + count)) {
                 local_3 = 1;
-                DAT_0061b268 = 2;
+                packed_run_length = 2;
                 local_1 = this_count;
                 local_2 = *(unsigned char *)(file_input_buffer + count);
                 *(char *)(file_output_buffer + local_1) = 2;
-                *(char *)(DAT_00629da1 + local_1) = (char)local_2;
+                *(char *)((file_output_buffer + 1) + local_1) = (char)local_2;
                 this_count++;
                 this_count++;
                 count++;
@@ -42,11 +40,11 @@ int compress_block(void)
             }
             else {
                 local_3 = 2;
-                DAT_0061b268 = 3;
+                packed_run_length = 3;
                 local_1 = this_count;
                 *(char *)(file_output_buffer + local_1) = 2;
-                *(char *)(DAT_00629da1 + this_count) = *(char *)(file_input_buffer + count);
-                *(char *)(DAT_00629da2 + this_count) = *(char *)(packed_block + count);
+                *(char *)((file_output_buffer + 1) + this_count) = *(char *)(file_input_buffer + count);
+                *(char *)((file_output_buffer + 2) + this_count) = *(char *)(packed_block + count);
                 this_count += 3;
                 count++;
                 count++;
@@ -64,8 +62,8 @@ int compress_block(void)
                 this_count++;
                 count++;
                 (*(char *)(file_output_buffer + local_1))++;
-                DAT_0061b268++;
-                if (DAT_0061b268 == 0x7f) {
+                packed_run_length++;
+                if (packed_run_length == 0x7f) {
                     local_3 = 0;
                 }
             }
@@ -74,8 +72,8 @@ int compress_block(void)
             if (*(unsigned char *)(file_input_buffer + count) == local_2) {
                 (*(char *)(file_output_buffer + local_1))++;
                 count++;
-                DAT_0061b268++;
-                if (DAT_0061b268 == 0x7f) {
+                packed_run_length++;
+                if (packed_run_length == 0x7f) {
                     *(char *)(file_output_buffer + local_1) = *(unsigned char *)(file_output_buffer + local_1) + 0x7f;
                     local_3 = 0;
                 }

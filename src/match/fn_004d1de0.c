@@ -6,9 +6,9 @@
 
 extern unsigned char season_number;
 extern short current_year;
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 
-void FUN_004d1de0(unsigned int target, int team)
+void send_team_details(unsigned int target, int team)
 {
     unsigned int *out_2;
     unsigned int packet_2[21];

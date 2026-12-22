@@ -6,7 +6,7 @@ extern int poked_packet;
 extern int dde_conversation;
 int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
 
-void poke_packet(int param_1, int data, int size)
+void poke_packet(int unused_machine, int data, int size)
 {
     if (data == 0 || size == 0) {
         return;

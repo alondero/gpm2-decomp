@@ -3,7 +3,7 @@
 
 extern short race_team;
 extern short focus_car;
-extern char DAT_00647457;
+extern char unread_race_flag_2;
 extern short race_seat;
 int update_race_panel(unsigned int mask, unsigned int now);
 int team_car(int seat, int team);
@@ -15,6 +15,6 @@ void watch_next_team(void)
     race_team = next_team_with_control((int)race_team, 1);
     race_seat = next_running_seat((int)race_team, 0);
     focus_car = team_car((int)race_seat, (int)race_team);
-    DAT_00647457 = 0;
+    unread_race_flag_2 = 0;
     update_race_panel(0xffff, 1);
 }

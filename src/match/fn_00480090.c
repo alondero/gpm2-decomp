@@ -24,13 +24,13 @@ extern short race_seat;
 extern int page_choice_1;
 extern short race_index;
 extern short player_team;
-extern short _DAT_0066de62;
+extern short unread_race_flag_4;
 int work_out_performance(int for_race);
 int prepare_session(void);
 int set_up_session_cars(void);
-int place_cars(int param_1);
+int place_cars(int keep_qualifying);
 int load_race_track(void);
-int FUN_004952d0(int car);
+int work_out_car_score(int car);
 int team_car(int seat, int team);
 int wait_for_network(unsigned int timeout);
 int begin_session(int restored);
@@ -41,7 +41,7 @@ int keep_race_event(int event, unsigned int driver, unsigned int other_driver, u
 int remove_system_menu(void);
 int add_system_menu(void);
 int clear_two_cars_view(void);
-int send_car_action(int param_1, int car, int action, unsigned int param_4, unsigned int param_5);
+int send_car_action(int must_be_kept, int car, int action, unsigned int param_4, unsigned int param_5);
 int rand();
 
 void set_up_session(void)
@@ -57,7 +57,7 @@ void set_up_session(void)
         clear_two_cars_view();
         keep_race_event(0, 0, 0, 0);
         race_ticks = 0;
-        _DAT_0066de62 = 0;
+        unread_race_flag_4 = 0;
         weather_interval = 0x14;
         weather_steps = 0;
         race_step_count = 0;
@@ -100,7 +100,7 @@ void set_up_session(void)
                     || ('d' < cars[this_loop].fuel_laps)) {
                     cars[this_loop].fuel_laps = 7;
                 }
-                FUN_004952d0(this_loop);
+                work_out_car_score(this_loop);
             }
         }
     }

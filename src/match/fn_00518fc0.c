@@ -8,7 +8,7 @@
 
 extern int page_choice_1;
 extern int page_choice_2;
-extern char DAT_006ba645;
+extern char test_is_under_way;
 extern char text_buffer;
 extern short player_team;
 extern char title_buffer;
@@ -38,7 +38,7 @@ void test_programme_page_action(void)
         test_results[player_team].programme = (unsigned char)page_choice_1;
         teams[player_team].races_since_test = 0;
         teams[player_team].tests_today++;
-        DAT_006ba645 = 1;
+        test_is_under_way = 1;
         return_from_testing();
         break;
     case 2:

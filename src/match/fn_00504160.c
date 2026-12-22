@@ -15,10 +15,10 @@ extern unsigned char DAT_006ad16c;
 extern unsigned char DAT_006b3d4c;
 extern unsigned char game_folder;
 int find_department_head(unsigned int kind, unsigned int team);
-int send_file(unsigned int target, LPCSTR name, unsigned char param_3);
+int send_file(unsigned int target, LPCSTR name, unsigned char kind);
 int sprintf();
 
-void send_team_file(unsigned int target, int team, unsigned int param_3)
+void send_team_file(unsigned int target, int team, unsigned int kind)
 {
     struct {
         CHAR output[24];
@@ -73,5 +73,5 @@ void send_team_file(unsigned int target, int team, unsigned int param_3)
     }
     _lwrite(f.file, f.output, 0x18);
     _lclose(f.file);
-    send_file(target, f.path, param_3);
+    send_file(target, f.path, kind);
 }

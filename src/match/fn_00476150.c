@@ -3,6 +3,12 @@
 
 extern int unused_0;
 extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
 extern char text_colour;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
@@ -38,14 +44,14 @@ void draw_bar(int x, int y, int width, int height, int value, int maximum, int f
         local_20 = width - local_20;
         for (i = width; local_20 <= i; i = i - 1) {
             local_28 = 10 - ((i * 100) / width) / 10;
-            draw_line(x * 1 + i, y, x * 1 + i, height + y + 1,
+            draw_line(x + i, y, x + i, height + y + 1,
                 local_28 + 0x17);
         }
     }
     else {
-        for (i = 0; i < (local_20 + 0); i = i + 1) {
+        for (i = 0; i < local_20; i = i + 1) {
             local_28 = ((i * 100) / width) / 10;
-            draw_line(x * 1 + i, y, x * 1 + i, height + y + 1,
+            draw_line(x + i, y, x + i, height + y + 1,
                 local_28 + 0x17);
         }
     }

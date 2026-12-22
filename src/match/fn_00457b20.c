@@ -9,9 +9,6 @@ extern char text_buffer[];
 extern char text_colour;
 extern int app_instance;
 extern int memory_dc;
-extern double DAT_00714058;
-extern double DAT_00714060;
-extern double DAT_00714068;
 extern int draw_text();
 extern int draw_bevel();
 extern int shade_area();
@@ -28,7 +25,7 @@ __declspec(dllimport) int __stdcall SelectObject(int, int);
 extern double cos();
 extern double sin();
 
-void draw_tyre_pressure(int param_1, int redraw)
+void draw_tyre_pressure(int page_kind, int redraw)
 {
     int text_6;
     int m;
@@ -44,7 +41,7 @@ void draw_tyre_pressure(int param_1, int redraw)
     int tyre_pressure_p;
 
     the_old_object = SelectObject(memory_dc, CreatePen(0, 2, 0xffffff));
-    if (param_1 == 4) {
+    if (page_kind == 4) {
         local_18 = 0x1ed;
         local_3 = 0x12d;
     }
@@ -56,7 +53,7 @@ void draw_tyre_pressure(int param_1, int redraw)
     if (redraw != 0) {
         restore_area(local_18 - 0x2e, local_3 - 0x2e, 0x5c, 0x5c);
     }
-    if (param_1 == 4) {
+    if (page_kind == 4) {
         k = 0x137;
         m = 0x147;
         shade_area(k, m, 0x55, 0x14, 0x700);
@@ -70,12 +67,12 @@ void draw_tyre_pressure(int param_1, int redraw)
             show_area(k, m, 0x55, 0x14);
         }
     }
-    *(double *)local_9 = (double)tyre_pressure_p * DAT_00714058 / DAT_00714060;
+    *(double *)local_9 = (double)tyre_pressure_p * 6.28318509 / 360.0;
     *(double *)local_9 = cos(*(int *)local_9, local_8);
-    *(double *)local_9 = *(double *)local_9 * DAT_00714068;
-    *(double *)local_2 = (double)tyre_pressure_p * DAT_00714058 / DAT_00714060;
+    *(double *)local_9 = *(double *)local_9 * 37.0;
+    *(double *)local_2 = (double)tyre_pressure_p * 6.28318509 / 360.0;
     *(double *)local_2 = -sin(*(int *)local_2, local_1);
-    *(double *)local_2 = *(double *)local_2 * DAT_00714068;
+    *(double *)local_2 = *(double *)local_2 * 37.0;
     MoveToEx(memory_dc, local_18, local_3, 0);
     LineTo(memory_dc, local_18 + (int)*(double *)local_9, local_3 + (int)*(double *)local_2);
     DeleteObject(SelectObject(memory_dc, the_old_object));

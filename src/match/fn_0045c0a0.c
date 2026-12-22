@@ -14,18 +14,7 @@ extern int unused_1;
 extern int unused_0;
 extern short minimum_weight;
 extern unsigned char season_number;
-extern char part_count[];
-extern unsigned char DAT_00715f83;
-extern unsigned char DAT_00715f84;
-extern unsigned char DAT_00715f85;
-extern unsigned char DAT_00715f86;
-extern unsigned char DAT_00715f87;
-extern unsigned char DAT_00715f8b;
-extern unsigned char DAT_00715f8c;
-extern unsigned char DAT_00715f8d;
-extern unsigned char DAT_00715f8e;
-extern unsigned char DAT_00715f91;
-extern unsigned char DAT_00715f92;
+extern unsigned char part_count[];
 extern int find_driver();
 extern int fitted_part();
 extern int tyre_pressure_step();
@@ -66,12 +55,12 @@ void work_out_performance(int for_race)
     int acceleration_3;
 
     local_10_f = 0;
-    local_8 = DAT_00715f8e * 0xa;
-    local_8 += DAT_00715f8d * 7;
-    local_8 += DAT_00715f8b * 5;
-    local_8 += DAT_00715f91 * 3;
-    local_8 += DAT_00715f8c;
-    local_8 += DAT_00715f92;
+    local_8 = part_count[14] * 0xa;
+    local_8 += part_count[13] * 7;
+    local_8 += part_count[11] * 5;
+    local_8 += part_count[17] * 3;
+    local_8 += part_count[12];
+    local_8 += part_count[18];
     for (team_4 = 0; team_4 < 0xd; team_4++) {
         for (seat = 0; seat < 3; seat++) {
             *(struct chassis *)local_a8_h = chassis[team_4][seat];
@@ -109,8 +98,8 @@ void work_out_performance(int for_race)
             if ((minimum_weight + 0x64 + 0) < *(short *)(part_2 + 0x74) && (local_c0_h -= (*(short *)(part_2 + 0x74) - (minimum_weight + 0x64)) * 0xc) < 0) {
                 local_c0_h = 0x2328;
             }
-            local_c0_h -= (DAT_00715f86 - *(unsigned char *)(part_2 + 6)) * 0x1e;
-            local_c0_h -= (DAT_00715f85 - *(unsigned char *)(part_2 + 5)) * 0x46;
+            local_c0_h -= (part_count[6] - *(unsigned char *)(part_2 + 6)) * 0x1e;
+            local_c0_h -= (part_count[5] - *(unsigned char *)(part_2 + 5)) * 0x46;
             if ((*(unsigned short *)(part_2 + 0x14) & 4) != 0) {
                 local_c0_h += teams[team_4].line_progress[2] * 0xa + 0x1f4;
             }
@@ -148,7 +137,7 @@ void work_out_performance(int for_race)
                 }
             }
             acceleration_3 = engines[teams[team_4].engine].acceleration;
-            acceleration_3 -= (DAT_00715f86 - *(unsigned char *)(part_2 + 6)) * 0x32;
+            acceleration_3 -= (part_count[6] - *(unsigned char *)(part_2 + 6)) * 0x32;
             if ((*(unsigned short *)(part_2 + 0x14) & 4) != 0) {
                 acceleration_3 += teams[team_4].line_progress[2] * 5 + 0x1f4;
             }
@@ -160,9 +149,9 @@ void work_out_performance(int for_race)
             }
             local_b4_h = 0;
             local_ac_g = 0;
-            local_b4_h += ((DAT_00715f87 - *(unsigned char *)(part_2 + 8)) + 1) * 0xf;
-            local_b4_h += ((DAT_00715f83 - *(unsigned char *)(part_2 + 3)) + 1) * 0x1e;
-            local_b4_h += ((DAT_00715f84 - *(unsigned char *)(part_2 + 4)) + 1) * 0x3c;
+            local_b4_h += ((part_count[7] - *(unsigned char *)(part_2 + 8)) + 1) * 0xf;
+            local_b4_h += ((part_count[3] - *(unsigned char *)(part_2 + 3)) + 1) * 0x1e;
+            local_b4_h += ((part_count[4] - *(unsigned char *)(part_2 + 4)) + 1) * 0x3c;
             if (teams[team_4].control == 1 && for_race != 0 && driver_a >= 0 && (char)drivers[driver_a].experience < 2) {
                 local_b4_h += 0x1f4;
             }

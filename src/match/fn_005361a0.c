@@ -3,8 +3,8 @@
 
 #include "network.h"
 
-extern char DAT_00536840[];
-extern char DAT_005370e0[];
+extern char host_game_dialog[];
+extern char ask_master_name_dialog[];
 extern int connection_window;
 extern int dde_instance_handle;
 extern int dde_request;
@@ -35,7 +35,7 @@ int __stdcall master_or_slave_dialog(int handle, int param_2, int param_3, int p
             EndDialog(handle, 0);
             dde_game_started = 0;
             network_player = 1;
-            master_name_dialog_proc = (int)DAT_005370e0;
+            master_name_dialog_proc = (int)ask_master_name_dialog;
             DialogBoxParamA(dde_instance_handle, 0x6b, connection_window, master_name_dialog_proc, 0);
             return 1;
         case 0x3ef:
@@ -45,7 +45,7 @@ int __stdcall master_or_slave_dialog(int handle, int param_2, int param_3, int p
             strcpy((int)(link_machines[0].team_name), (int)short_team_names);
             dde_game_started = 1;
             EndDialog(handle, 0);
-            host_dialog_proc = (int)DAT_00536840;
+            host_dialog_proc = (int)host_game_dialog;
             DialogBoxParamA(dde_instance_handle, 0x67, connection_window, host_dialog_proc, 0);
             return 1;
         case 2:

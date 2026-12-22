@@ -10,7 +10,7 @@ extern char menu_mode;
 extern char ui_mode;
 extern int pressed_key;
 extern int menu_line_shown;
-extern int _DAT_00715400;
+extern int menu_needs_redraw;
 int restore_menu_area(void);
 int refresh_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
@@ -25,7 +25,7 @@ void close_menu(void)
     menu_area_bottom = 0xffff;
     ui_mode = menu_mode;
     menus_are_on = 1;
-    _DAT_00715400 = 1;
+    menu_needs_redraw = 1;
     menu_line_shown = 9999;
     pressed_key = 0;
 }

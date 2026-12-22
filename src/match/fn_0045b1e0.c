@@ -26,12 +26,12 @@ int fill_area(int x, int y, int width, int height, int colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int percentage_of_race(int percent);
 int part_rating(int team, int component, int part);
-unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 int draw_money(unsigned int prefix, unsigned int amount, unsigned int x, unsigned int y, unsigned int font);
 int sprintf();
 int strcpy();
 
-void draw_part_shelf_message(unsigned int param_1)
+void draw_part_shelf_message(unsigned int line)
 {
     char *format3_2;
     char *format2_2;
@@ -53,7 +53,7 @@ void draw_part_shelf_message(unsigned int param_1)
     LoadStringA(app_instance, 0x1a4c, &text_buffer, 0xff);
     the_text = &text_buffer;
     draw_panel_text(the_text, 0x14, 0x17f - panel_y, 0, 0xb);
-    switch (param_1) {
+    switch (line) {
     case 0:
         LoadStringA(app_instance, 0x1a4d, &text_buffer, 0xff);
         text2_2 = &text_buffer;
@@ -61,12 +61,12 @@ void draw_part_shelf_message(unsigned int param_1)
         local_1 = 0;
         break;
     default:
-        name_2 = (char *)part_name(page_choice_1, page_choice_2, page_choice_3, param_1 - 2, other_part_5);
+        name_2 = (char *)part_name(page_choice_1, page_choice_2, page_choice_3, line - 2, other_part_5);
         if (*name_2 != '-') {
-            part_9 = param_1 - 2;
-            param_1 = (unsigned int)(unsigned char)*(&(&DAT_0069f16c)[(page_choice_1 * 926 << 2) + part_9] + page_choice_3 * 0x10);
+            part_9 = line - 2;
+            line = (unsigned int)(unsigned char)*(&(&DAT_0069f16c)[(page_choice_1 * 926 << 2) + part_9] + page_choice_3 * 0x10);
             text_colour = 0xe0;
-            val_j = parts[page_choice_3 * 0x10 + param_1].cost;
+            val_j = parts[page_choice_3 * 0x10 + line].cost;
             if (val_j == 0) {
                 LoadStringA(app_instance, 900, &text_buffer, 0xff);
                 format1_2 = &text_buffer;
@@ -75,11 +75,11 @@ void draw_part_shelf_message(unsigned int param_1)
             else {
                 draw_money("", val_j, panel_x + 0x82, the_width, 0);
             }
-            score_a = (int)parts[page_choice_3 * 0x10 + param_1].score;
+            score_a = (int)parts[page_choice_3 * 0x10 + line].score;
             if (page_choice_3 == 10) {
                 LoadStringA(app_instance, 0x26cd, &text_buffer, 0xff);
                 format2_2 = &text_buffer;
-                sprintf(text_2, format2_2, percentage_of_race((unsigned char)fuel_tank_percentages[param_1]), score_a);
+                sprintf(text_2, format2_2, percentage_of_race((unsigned char)fuel_tank_percentages[line]), score_a);
             }
             else {
                 LoadStringA(app_instance, 0x1ae1, &text_buffer, 0xff);
@@ -88,7 +88,7 @@ void draw_part_shelf_message(unsigned int param_1)
             }
             draw_text(text_2, panel_x + 0xba, the_width, 0);
         }
-        strcpy(text_2, part_name(page_choice_1, page_choice_2, page_choice_3, param_1, other_part_5));
+        strcpy(text_2, part_name(page_choice_1, page_choice_2, page_choice_3, line, other_part_5));
     }
     text_colour = 0x19;
     draw_text(text_2, panel_x + 0x1e, the_width, 0);

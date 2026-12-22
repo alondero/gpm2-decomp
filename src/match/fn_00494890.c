@@ -13,7 +13,7 @@ extern char car_has_stalled;
 extern unsigned char session_type;
 int rand();
 
-int FUN_00494890(int car)
+int car_speed_now(int car)
 {
     int speed_2;
     int team;

@@ -10,8 +10,8 @@ extern int unused_1;
 extern int unused_2;
 extern int unused_3;
 extern int unused_4;
-extern unsigned char DAT_0053e018;
-extern unsigned char DAT_0053e030;
+extern unsigned char kept_assistants;
+extern unsigned char kept_assistant_salaries;
 
 void keep_or_restore_assistants(unsigned int role, int person, int restore)
 {
@@ -21,58 +21,58 @@ void keep_or_restore_assistants(unsigned int role, int person, int restore)
         switch(role) {
         case 4:
             if (restore == 1) {
-                *(int *)(&DAT_0053e018 + assistant * 4) =
+                *(int *)(&kept_assistants + assistant * 4) =
                     (int)designers[person].assistants[assistant];
-                *(unsigned int *)(&DAT_0053e030 + assistant * 4) =
+                *(unsigned int *)(&kept_assistant_salaries + assistant * 4) =
                     designers[person].assistant_salary[assistant];
             }
             else {
                 designers[person].assistants[assistant] =
-                    (short)*(unsigned int *)(&DAT_0053e018 + assistant * 4);
+                    (short)*(unsigned int *)(&kept_assistants + assistant * 4);
                 designers[person].assistant_salary[assistant] =
-                    *(unsigned int *)(&DAT_0053e030 + assistant * 4);
+                    *(unsigned int *)(&kept_assistant_salaries + assistant * 4);
             }
             break;
         case 5:
             if (restore == 1) {
-                *(int *)(&DAT_0053e018 + assistant * 4) =
+                *(int *)(&kept_assistants + assistant * 4) =
                     (int)engineers[person].assistants[assistant];
-                *(unsigned int *)(&DAT_0053e030 + assistant * 4) =
+                *(unsigned int *)(&kept_assistant_salaries + assistant * 4) =
                     engineers[person].assistant_salary[assistant];
             }
             else {
                 engineers[person].assistants[assistant] =
-                    (short)*(unsigned int *)(&DAT_0053e018 + assistant * 4);
+                    (short)*(unsigned int *)(&kept_assistants + assistant * 4);
                 engineers[person].assistant_salary[assistant] =
-                    *(unsigned int *)(&DAT_0053e030 + assistant * 4);
+                    *(unsigned int *)(&kept_assistant_salaries + assistant * 4);
             }
             break;
         case 6:
             if (restore == 1) {
-                *(int *)(&DAT_0053e018 + assistant * 4) =
+                *(int *)(&kept_assistants + assistant * 4) =
                     (int)mechanics[person].assistants[assistant];
-                *(unsigned int *)(&DAT_0053e030 + assistant * 4) =
+                *(unsigned int *)(&kept_assistant_salaries + assistant * 4) =
                     mechanics[person].assistant_salary[assistant];
             }
             else {
                 mechanics[person].assistants[assistant] =
-                    (short)*(unsigned int *)(&DAT_0053e018 + assistant * 4);
+                    (short)*(unsigned int *)(&kept_assistants + assistant * 4);
                 mechanics[person].assistant_salary[assistant] =
-                    *(unsigned int *)(&DAT_0053e030 + assistant * 4);
+                    *(unsigned int *)(&kept_assistant_salaries + assistant * 4);
             }
             break;
         case 7:
             if (restore == 1) {
-                *(int *)(&DAT_0053e018 + assistant * 4) =
+                *(int *)(&kept_assistants + assistant * 4) =
                     (int)commercial_managers[person].assistants[assistant];
-                *(unsigned int *)(&DAT_0053e030 + assistant * 4) =
+                *(unsigned int *)(&kept_assistant_salaries + assistant * 4) =
                     commercial_managers[person].assistant_salary[assistant];
             }
             else {
                 commercial_managers[person].assistants[assistant] =
-                    (short)*(unsigned int *)(&DAT_0053e018 + assistant * 4);
+                    (short)*(unsigned int *)(&kept_assistants + assistant * 4);
                 commercial_managers[person].assistant_salary[assistant] =
-                    *(unsigned int *)(&DAT_0053e030 + assistant * 4);
+                    *(unsigned int *)(&kept_assistant_salaries + assistant * 4);
             }
             break;
         }

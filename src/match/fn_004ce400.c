@@ -4,7 +4,7 @@
 extern unsigned char part_count[];
 
 int component_has_choice(int component);
-int part_name(int team, int seat, int component, int zero, int *part);
+int part_name(int team, int seat, int component, int name_number, int *part);
 
 int part_can_be_changed(int first, int second, int index)
 {

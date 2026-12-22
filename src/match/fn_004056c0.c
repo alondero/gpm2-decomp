@@ -20,7 +20,6 @@ extern unsigned char game_path;
 extern unsigned int save_to_load;
 extern unsigned char game_folder;
 extern unsigned int game_drive;
-extern unsigned short DAT_0071525c;
 unsigned int load_file(LPCSTR name, LPVOID buffer, UINT size);
 int _chdir();
 int _getdcwd();
@@ -31,10 +30,9 @@ int strcpy();
 
 void find_game_folder(void)
 {
-    unsigned short text [2];
+    char text[2] = "\\";
     CHAR this_name [200];
 
-    text[0] = DAT_0071525c;
     if (save_to_load != 0) {
         GetPrivateProfileStringA
             ("GPM_PATHS", "GAME", "c:\\gpm2", this_name, 200,
@@ -44,13 +42,13 @@ void find_game_folder(void)
     game_drive = _getdrive();
     _getdcwd(game_drive, &game_folder, 0x104);
     strcpy(&game_path, &game_folder);
-    strcat(&game_path, (char *)text);
+    strcat(&game_path, text);
     sprintf(this_name, "%stunnel1.wtd", &game_path);
     if (load_file(this_name, this_name, 0) == 0) {
         GetPrivateProfileStringA
             ("GPM_PATHS", "GAME", "c:\\gpm2", &game_path, 0x104,
             "GPM2MICP.INI");
-        strcat(&game_path, (char *)text);
+        strcat(&game_path, text);
     }
     return;
 }

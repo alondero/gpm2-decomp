@@ -11,7 +11,7 @@ int draw_aligned_text(unsigned int text, int x, unsigned int y, unsigned char co
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int restore_area(int x, int y, int width, int height);
 
-void FUN_004eb740(void)
+void driver_names_roll_step(void)
 {
     int counter_k;
     int this_scroll;

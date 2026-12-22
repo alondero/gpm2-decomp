@@ -3,8 +3,8 @@
 
 #include "sponsor.h"
 
-extern unsigned int DAT_0071625c;
-extern unsigned int _DAT_0069cec0;
+extern unsigned int sponsor_money_total;
+extern unsigned int sponsor_money_share;
 
 void reset_sponsors(void)
 {
@@ -17,7 +17,7 @@ void reset_sponsors(void)
     the_values[2] = (unsigned char *)0x5b8d80;
     the_values[3] = (unsigned char *)0x2625a0;
     the_values[4] = (unsigned char *)0xb71b0;
-    _DAT_0069cec0 = (DAT_0071625c / 100) * 0x55;
+    sponsor_money_share = (sponsor_money_total / 100) * 0x55;
     for (the_index = 0; the_index < 0x1a; the_index = the_index + 1) {
         sponsors[the_index].team = 0xe;
         sponsors[the_index].money_signed = 0;

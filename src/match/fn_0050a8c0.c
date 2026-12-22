@@ -5,7 +5,7 @@ extern int notice_stack[];
 extern int notice_stack_count;
 extern int network_player[];
 
-void FUN_0050a8c0(int param_1, int param_2)
+void mark_notice_answered(int param_1, int param_2)
 {
     int pp;
 

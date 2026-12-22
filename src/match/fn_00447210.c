@@ -1,8 +1,8 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00447210.
 
-extern unsigned int _DAT_0069c850;
-int draw_panel_title(int param_1);
+extern unsigned int panel_title_height;
+int draw_panel_title(int as_heading);
 int draw_livery_prompt(int redraw);
 int draw_livery_row(int team, int redraw);
 
@@ -11,7 +11,7 @@ void draw_car_colours_panel(void)
     int i;
 
     i = 0;
-    _DAT_0069c850 = draw_panel_title(0);
+    panel_title_height = draw_panel_title(0);
     for (; i < 0xd; i = i + 1) {
         draw_livery_row(i, 0);
     }

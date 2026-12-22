@@ -39,7 +39,7 @@ int __stdcall DdeInitializeA(int, int, int, int);
 int __stdcall DdeNameService(int, int, int, int);
 int set_cursor(int cursor_id);
 HDDEDATA dde_callback();
-int share_dde_name(int handle, char *param_2, int param_3, int param_4);
+int share_dde_name(int handle, char *share_name, int application, int topic);
 int create_dde_strings(int instance);
 int clear_machine_names();
 

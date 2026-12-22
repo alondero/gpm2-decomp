@@ -163,7 +163,7 @@ void draw_race_order_list(void)
         draw_text((int)(team_names + teams[race_times[local_238_m].team].name * 0x14), x_a + 0x87, y_a, 0);
         if (car_4 == 0) {
             sprintf((int)text_j, "%d:%.2d:%.2d.%.3d", race_times[local_238_m].hours, race_times[local_238_m].minutes, race_times[local_238_m].seconds, race_times[local_238_m].fraction);
-            local_d8_i = *(short *)(DAT_0065125a + ((&local_238_m)[0] + 0) * 0xe) * 0x64 + race_times[(&local_238_m)[0]].minutes * 0x1770 + race_times[local_238_m].hours * 0x57e40 + race_times[local_238_m].fraction / 0x64;
+            local_d8_i = *(short *)(DAT_0065125a + (local_238_m + 0) * 0xe) * 0x64 + race_times[(&local_238_m)[0]].minutes * 0x1770 + race_times[local_238_m].hours * 0x57e40 + race_times[local_238_m].fraction / 0x64;
         }
         else {
             if (*(int *)((char *)&local_a0_i + car_4 * 4) != local_a0_i) {

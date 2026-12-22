@@ -4,7 +4,7 @@
 int play_silence();
 int show_edcom_logo();
 
-void FUN_004ef290()
+void go_on_to_edcom_logo()
 {
     play_silence();
     show_edcom_logo();

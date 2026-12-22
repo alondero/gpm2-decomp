@@ -3,6 +3,8 @@
 
 #include "control.h"
 
+extern int unused_0;
+extern int unused_1;
 extern char last_icon[];
 extern int page_flags;
 extern int icon_label_x;
@@ -32,7 +34,7 @@ void icon_bar_action(void)
 
     if (page_controls[*(int *)active_control].value > 0xc8) {
         if (ui_mode == 0xa ? panel_event == 4 : page_event == 4) {
-            if ((icon_at_mouse + 0) == icon_label && icon_at_mouse != -1) {
+            if (icon_at_mouse == icon_label && icon_at_mouse != -1) {
                 local_1 = 1;
             }
             else {
@@ -82,13 +84,13 @@ void icon_bar_action(void)
             icon_label_y = page_controls[*(int *)active_control].top;
             icon_label_is_shown = 1;
         }
-        if (((ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) || (ui_mode == 0xa ? panel_event == 5 : page_event == 5)) && icon_at_mouse != -1 && (icon_at_mouse + 0) == icon_label && !(ui_mode == 0xa ? panel_event == 3 : page_event == 3)) {
+        if (((ui_mode == 0xa ? panel_flags & 4 : page_flags & 4) || (ui_mode == 0xa ? panel_event == 5 : page_event == 5)) && icon_at_mouse != -1 && icon_at_mouse == icon_label && !(ui_mode == 0xa ? panel_event == 3 : page_event == 3)) {
             draw_picture(page_controls[*(int *)last_icon].picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
             show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
         }
         if (ui_mode == 0xa ? panel_event == 3 : page_event == 3) {
             hide_control_label();
-            if (icon_at_mouse != -1 && (icon_at_mouse + 0) == icon_label) {
+            if (icon_at_mouse != -1 && icon_at_mouse == icon_label) {
                 draw_picture(page_controls[*(int *)last_icon].pressed_picture, page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14, icon_bar_pictures);
                 show_area(page_controls[*(int *)last_icon].left, page_controls[*(int *)last_icon].top, 0x14, 0x14);
             }

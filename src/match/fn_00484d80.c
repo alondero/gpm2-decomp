@@ -3,6 +3,16 @@
 
 #include "car.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
+extern int unused_7;
+extern int unused_8;
+extern int unused_9;
 extern int network_player;
 extern unsigned int network_mode;
 extern unsigned int race_list_owner;
@@ -38,7 +48,7 @@ void show_pick_car_on_track_page(void)
     stop_race_clock();
     open_page(draw_pick_car_on_track_page, pick_car_on_track_page_action, no_key_action);
     add_hotspot(0, 0, 0x191, 0x280, 0x1cc);
-    if (((network_mode != 0) && (race_list_owner != 200)) && ((&network_player)[0] != race_list_owner)) {
+    if (((network_mode != 0) && (race_list_owner != 200)) && (network_player != race_list_owner)) {
         disable_control(control_count - 1);
     }
     for (car = 0; car < 0x27; car = car + 1) {

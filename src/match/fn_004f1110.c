@@ -20,8 +20,8 @@ int draw_text(unsigned char *text, int x, int y, int font);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, int colour);
 int draw_page_background(char background);
 int draw_negotiation_strip(void);
-int draw_contract_details(int param_1, unsigned int text, unsigned int races);
-int FUN_004f16f0(int team);
+int draw_contract_details(int supplier, unsigned int text, unsigned int races);
+int engine_for_page(int team);
 int sprintf();
 
 void draw_fuel_contract_page(void)
@@ -98,7 +98,7 @@ void draw_fuel_contract_page(void)
                 this_count = this_count + 1;
             }
         }
-        this_helper = FUN_004f16f0((int)player_team);
+        this_helper = engine_for_page((int)player_team);
         sprintf(text_9, "%d", this_count);
         draw_panel_text(text_9, 0x195, e, 0, (int)(signed char)text_colour);
         if ((this_helper < 0x10) && ((int)engines[this_helper].fuel_supplier == the_outer)) {

@@ -131,7 +131,7 @@ void toolbar_options_page_action(void)
         return;
     case 4:
         _f.count = (mouse_y - 0x42) / 0x14;
-        _f.count = _f.count * 1 + (active_control - 7) * 0xe;
+        _f.count = _f.count + (active_control - 7) * 0xe;
         if (_f.count < 0x2a && _f.count != page_choice_1) {
             _f.i = page_choice_1;
             page_choice_1 = -1;

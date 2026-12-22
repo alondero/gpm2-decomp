@@ -27,7 +27,7 @@ int draw_page_background(char background);
 int load_helmet(unsigned int driver);
 int draw_signed_driver(unsigned int team, int seat, int redraw);
 int draw_negotiation_strip(void);
-unsigned int draw_driver_salary(int driver, unsigned int x, unsigned int y, int param_4);
+unsigned int draw_driver_salary(int driver, unsigned int x, unsigned int y, int with_currency);
 int find_driver(unsigned int team, unsigned int seat);
 int sprintf();
 

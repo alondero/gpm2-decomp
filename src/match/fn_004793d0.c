@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004793d0.
 
 extern unsigned int network_mode;
-int show_sponsor_zones_page(int param_1);
+int show_sponsor_zones_page(int transfer_came);
 int finish_network_transfer();
 int start_network_transfer(unsigned int target, unsigned int flags, unsigned int *header, int mode);
 int wait_for_other_players(void);

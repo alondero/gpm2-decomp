@@ -5,7 +5,7 @@ extern char last_grand_prix[];
 extern char latest_news[];
 extern char news_page_stories[];
 extern char race_news[];
-extern char DAT_005bb150[];
+extern char spare_news[];
 extern char DAT_005beb90[];
 extern char mail_count[];
 extern char car_incident[];
@@ -13,7 +13,7 @@ extern char DAT_006514e0[];
 extern char driver_incidents[];
 extern char DAT_00662c80[];
 extern char DAT_0066d110[];
-extern char DAT_0066d3c0[];
+extern char tv_coverage_teams[];
 extern char session_type[];
 extern char DAT_0066dc40[];
 extern char DAT_0066e540[];
@@ -23,7 +23,7 @@ extern char engine_capacity[];
 extern char race_index[];
 extern char DAT_006ac440[];
 extern char season_number[];
-extern char DAT_006b2cd0[];
+extern char numbered_part_names[];
 extern char DAT_006b2e30[];
 extern char DAT_006b4780[];
 extern char DAT_006b65f0[];
@@ -32,11 +32,11 @@ extern char DAT_006bec10[];
 extern char player_team[];
 extern char DAT_006dfa30[];
 extern char DAT_006e8b10[];
-extern char DAT_00716118[];
+extern char game_settings[];
 extern char shown_news_count[];
 __declspec(dllimport) int __stdcall _lwrite(int, int, int);
 
-int FUN_004b00d0(int file)
+int write_game_data(int file)
 {
     short the_buffer;
 
@@ -48,7 +48,7 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)&the_buffer, 2) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_00716118, 0x132) == -1) {
+    if (_lwrite(file, (int)game_settings, 0x132) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)engine_capacity, 0x60) == -1) {
@@ -75,7 +75,7 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)DAT_006dfa30, 0xd8) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_006b2cd0, 0x154) == -1) {
+    if (_lwrite(file, (int)numbered_part_names, 0x154) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_006ac440, 0x94) == -1) {
@@ -111,7 +111,7 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)DAT_0066dc40, 0x222) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_0066d3c0, 6) == -1) {
+    if (_lwrite(file, (int)tv_coverage_teams, 6) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_006514e0, 0xb6) == -1) {
@@ -123,7 +123,7 @@ int FUN_004b00d0(int file)
     if (_lwrite(file, (int)race_news, 0x3662) == -1) {
         return 0;
     }
-    if (_lwrite(file, (int)DAT_005bb150, 0x3662) == -1) {
+    if (_lwrite(file, (int)spare_news, 0x3662) == -1) {
         return 0;
     }
     if (_lwrite(file, (int)DAT_0066e540, 0xa488) == -1) {

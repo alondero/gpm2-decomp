@@ -12,7 +12,7 @@ extern int unused_4;
 extern int unused_5;
 extern int unused_6;
 
-void FUN_00409980(int picture, int x, int y, int width, int height, int param_6, int param_7)
+void draw_tinted_picture(int picture, int x, int y, int width, int height, int picture_data, int shade)
 {
     int local_7;
     int local_44;
@@ -31,9 +31,9 @@ void FUN_00409980(int picture, int x, int y, int width, int height, int param_6,
     int a;
     int p;
     int local_8;
-    int local_12;
+    int picture_data_p;
 
-    local_12 = param_6;
+    picture_data_p = picture_data;
     local_8 = (int)mixed_picture;
     local_44 = 0;
     local_10 = 0;
@@ -49,16 +49,16 @@ void FUN_00409980(int picture, int x, int y, int width, int height, int param_6,
     local_13 = 0xe00;
     local_9 = 0xf00;
     local_7 = (int)&local_44;
-    local_12 += picture * width * height;
+    picture_data_p += picture * width * height;
     for (a = 0; a < height; a++) {
         for (p = 0; p < width; p++) {
-            if (*(unsigned char *)(local_12) <= 6 && *(unsigned char *)(local_12) != 0) {
-                *(char *)(local_8) = *(char *)(shading + *(int *)(local_7 + *(unsigned char *)(local_12) * 4) + param_7);
+            if (*(unsigned char *)(picture_data_p) <= 6 && *(unsigned char *)(picture_data_p) != 0) {
+                *(char *)(local_8) = *(char *)(shading + *(int *)(local_7 + *(unsigned char *)(picture_data_p) * 4) + shade);
             }
             else {
-                *(char *)(local_8) = *(char *)(local_12);
+                *(char *)(local_8) = *(char *)(picture_data_p);
             }
-            local_12++;
+            picture_data_p++;
             local_8++;
         }
     }

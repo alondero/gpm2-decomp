@@ -55,7 +55,7 @@ void draw_pick_driver_to_hire_panel(void)
 outer_increment:
     outer_2++;
 outer_test:
-    if (((int)panel_control_count - 4 + 0) > outer_2) {
+    if (((int)panel_control_count - 4) > outer_2) {
         team_3 = panel_controls[outer_2 + 4].value;
         if (chosen_seat == team_3) {
             text_colour = 'd';

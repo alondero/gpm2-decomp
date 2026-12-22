@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00407730.
 
 extern int delayed_call;
-extern int DAT_006e8ee4;
+extern int delayed_panel_call;
 extern char ui_mode;
 extern int main_window;
 __declspec(dllimport) int __stdcall KillTimer(int, int);
@@ -18,7 +18,7 @@ void run_delayed_call(void)
     }
     if (ui_mode == 10) {
         resume_page_timer();
-        ((void (*)(void))DAT_006e8ee4)();
+        ((void (*)(void))delayed_panel_call)();
     }
     else {
         stop_page_timer();

@@ -39,7 +39,7 @@ __declspec(dllimport) int __stdcall SetWindowTextA(int, int);
 extern int sprintf();
 extern int strcpy();
 
-int __stdcall FUN_00536840(int handle, int param_2, int param_3, int param_4)
+int __stdcall host_game_dialog(int handle, int param_2, int param_3, int param_4)
 {
     int the_text;
     int text_2;

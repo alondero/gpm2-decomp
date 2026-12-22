@@ -109,10 +109,7 @@ struct car {
     short stop_time;                    /* +0x512 thousandths of a second */
     unsigned char status;               /* +0x514 taking part or why not; docs/DRIVER-SEASON-END.md */
     char unknown_515[2];                /* +0x515 */
-    struct tyre_set tyres[7];           /* +0x517 */
-    char field_52c;                     /* +0x52c */
-    char field_52d;                     /* +0x52d */
-    char field_52e;                     /* +0x52e */
+    struct tyre_set tyres[8];           /* +0x517 the last one is compound 6, which is always there to fit (fit_new_tyres) */
     char unknown_52f;                   /* +0x52f */
     short speed;                        /* +0x530 */
     short score;                        /* +0x532 */

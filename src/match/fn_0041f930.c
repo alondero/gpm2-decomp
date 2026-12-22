@@ -15,12 +15,12 @@ extern int show_area();
 extern int show_message();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 
-void open_offer_after_transfer(int param_1)
+void open_offer_after_transfer(int worked)
 {
     int the_title;
     int the_text;
 
-    if (param_1 != 0) {
+    if (worked != 0) {
         if (staff_kind == 8) {
             show_driver_offer_page();
         }

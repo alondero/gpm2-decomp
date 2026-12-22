@@ -17,8 +17,6 @@ extern short race_screen;
 extern short race_team;
 extern short race_view_on;
 extern char shown_cars;
-extern short DAT_0067d9d2;
-extern short DAT_0067d9d4;
 extern short two_cars_view_on;
 extern int control_pictures;
 extern short player_team;
@@ -79,9 +77,9 @@ void show_two_cars_page(void)
         *(short *)(&shown_cars + i * 2) =
             (short)teams[player_team].race_driver[i];
     }
-    if (DAT_0067d9d2 == -1) {
-        DAT_0067d9d2 = DAT_0067d9d4;
-        DAT_0067d9d4 = -1;
+    if (*(short *)((char *)&shown_cars + 0x2) == -1) {
+        *(short *)((char *)&shown_cars + 0x2) = *(short *)((char *)&shown_cars + 0x4);
+        *(short *)((char *)&shown_cars + 0x4) = -1;
     }
     close_windows();
     if (palette_is_black() != 0) {

@@ -6,11 +6,7 @@
 #include "sponsor.h"
 #include "team.h"
 
-extern unsigned char DAT_0067dc20;
-extern unsigned char DAT_0067dc21;
-extern unsigned char DAT_0067dc22;
-extern unsigned char DAT_0067dc23;
-extern unsigned char DAT_0067dc24;
+extern unsigned char zone_class_is_open;
 extern unsigned int page_choice_2;
 extern unsigned char text_buffer;
 extern short player_team;
@@ -34,7 +30,7 @@ int sponsor_zones_page_action(void);
 unsigned int sponsor_is_available(int team, unsigned int sponsor);
 int show_advice_panel(int advice);
 
-void show_sponsor_zones_page(int param_1)
+void show_sponsor_zones_page(int transfer_came)
 {
     char *this_slot3;
     char *the_title;
@@ -53,7 +49,7 @@ void show_sponsor_zones_page(int param_1)
 
     a = 0;
     this_count = 0;
-    if (param_1 == 0) {
+    if (transfer_came == 0) {
         LoadStringA(app_instance, 0x18bb, &title_buffer, 0xff);
         title_a = &title_buffer;
         LoadStringA(app_instance, 0x3b15, &text_buffer, 0xff);
@@ -61,30 +57,30 @@ void show_sponsor_zones_page(int param_1)
         show_message(main_window, this_slot0, title_a, 0);
     }
     else {
-        DAT_0067dc24 = 0;
-        DAT_0067dc23 = DAT_0067dc24;
-        DAT_0067dc22 = DAT_0067dc23;
-        DAT_0067dc21 = DAT_0067dc22;
-        DAT_0067dc20 = DAT_0067dc21;
+        (&zone_class_is_open)[4] = 0;
+        (&zone_class_is_open)[3] = (&zone_class_is_open)[4];
+        (&zone_class_is_open)[2] = (&zone_class_is_open)[3];
+        (&zone_class_is_open)[1] = (&zone_class_is_open)[2];
+        zone_class_is_open = (&zone_class_is_open)[1];
         for (; (int)a < 0x1a; a = a + 1) {
             if (sponsor_is_available((int)player_team, a, 0x10) == 1) {
                 the_money_left = sponsors[a].money_left;
                 budget_9 = sponsors[a].budget;
                 if (budget_9 <= (unsigned int)(the_money_left * 2)) {
-                    DAT_0067dc20 = 1;
+                    zone_class_is_open = 1;
                     a = 0x1a;
                 }
                 if (budget_9 <= (unsigned int)(the_money_left * 5)) {
-                    DAT_0067dc21 = 1;
+                    (&zone_class_is_open)[1] = 1;
                 }
                 if (budget_9 <= (unsigned int)(the_money_left * 100) / 0xf) {
-                    DAT_0067dc22 = 1;
+                    (&zone_class_is_open)[2] = 1;
                 }
                 if (budget_9 <= (unsigned int)(the_money_left * 10)) {
-                    DAT_0067dc23 = 1;
+                    (&zone_class_is_open)[3] = 1;
                 }
                 if (budget_9 <= (unsigned int)(the_money_left * 0x14)) {
-                    DAT_0067dc24 = 1;
+                    (&zone_class_is_open)[4] = 1;
                 }
             }
         }
@@ -92,7 +88,7 @@ void show_sponsor_zones_page(int param_1)
         open_page((void *)draw_sponsor_zones_page, (void *)sponsor_zones_page_action, (void *)sponsor_zones_page_key);
         add_control(99, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         for (a = 0; a < 0x16; a = a + 1) {
-            if (((&DAT_0067dc20)[*(int *)(&zone_class + a * 4)] == 1) &&
+            if (((&zone_class_is_open)[*(int *)(&zone_class + a * 4)] == 1) &&
                 (teams[player_team].sponsor[a] == 0xff)) {
                 local_x = (*(int *)(&sponsor_zone_width + a * 4) >> 1) +
                     *(int *)(&sponsor_zone_x + a * 4) - 10;
@@ -104,7 +100,7 @@ void show_sponsor_zones_page(int param_1)
         }
         add_icon_bar();
         show_page(0);
-        if (DAT_0067dc24 == 0) {
+        if ((&zone_class_is_open)[4] == 0) {
             LoadStringA(app_instance, 0x1ef1, &title_buffer, 0xff);
             title_2 = &title_buffer;
             LoadStringA(app_instance, 0x1fa9, &text_buffer, 0xff);

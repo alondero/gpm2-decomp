@@ -6,7 +6,7 @@
 #include <windows.h>
 #undef memset
 
-extern unsigned char DAT_0069c880;
+extern unsigned char kept_button_x;
 extern unsigned int page_choice_1;
 extern unsigned char icon_bar_icons;
 extern unsigned char toolbar_is_old_style;
@@ -39,7 +39,7 @@ void show_toolbar_options_page(void)
     i = 0;
     toolbar_old_style_choice = toolbar_is_old_style;
     for (; i < 10; i = i + 1) {
-        *(unsigned short *)(&DAT_0069c880 + i * 4) = (unsigned short)(unsigned char)(&icon_bar_icons)[i];
+        *(unsigned short *)(&kept_button_x + i * 4) = (unsigned short)(unsigned char)(&icon_bar_icons)[i];
     }
     list_toolbar_icons();
     control_pictures = page_button_pictures;

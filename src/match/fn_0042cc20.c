@@ -30,8 +30,7 @@ extern int page_choice_1;
 extern int page_choice_2;
 extern char engine_capacity[];
 extern char newest_legal_part[];
-extern char DAT_0069cee4;
-extern char DAT_0069cef7;
+extern char next_legal_part[];
 extern short minimum_weight;
 extern short banned_driver_aids;
 extern short next_banned_driver_aids;
@@ -65,8 +64,8 @@ extern char DAT_006ad16c[];
 extern char DAT_006ad176[];
 extern char season_number;
 extern char driver_names[];
-extern char DAT_006b2cd0[];
-extern char DAT_006b2cee[];
+extern char numbered_part_names[];
+extern char numbered_part_values[];
 extern char DAT_006b2e30[];
 extern char DAT_006b2e32[];
 extern char DAT_006b2e34[];
@@ -132,7 +131,7 @@ struct block_96 { char bytes[96]; };
 struct block_148 { char bytes[148]; };
 void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
-extern int FUN_0042b670();
+extern int set_up_unknown_drivers();
 extern int roll_new_driver_ratings();
 extern int load_large_buttons();
 extern int name_every_chassis();
@@ -140,7 +139,7 @@ extern int clear_team_season();
 extern int reset_morale();
 extern int roll_sponsor_wealth();
 extern int set_up_engines();
-extern int FUN_00431880();
+extern int set_driver_teams();
 extern int set_up_drivers();
 extern int set_up_tracks();
 extern int restore_original_names();
@@ -165,7 +164,7 @@ extern int set_ideal_suspension();
 extern int ideal_brake_balance();
 extern int add_news();
 extern int reset_tv_coverage();
-extern int FUN_00539bee();
+extern int fill_memory();
 extern int memcpy();
 extern int rand();
 extern int sprintf();
@@ -877,8 +876,8 @@ void reset_game_data(void)
     security_firms[5].quality = 0;
     security_firms[5].price = 0;
     for (_f.local_278 = 0; _f.local_278 < 0xa; _f.local_278++) {
-        sprintf((int)(DAT_006b2cd0 + _f.local_278 * 0x22), "Part %d", _f.local_278);
-        *(int *)(DAT_006b2cee + _f.local_278 * 0x22) = 0;
+        sprintf((int)(numbered_part_names + _f.local_278 * 0x22), "Part %d", _f.local_278);
+        *(int *)(numbered_part_values + _f.local_278 * 0x22) = 0;
     }
     for (_f.local_278 = 0; _f.local_278 < 0x4e; _f.local_278++) {
         drivers[_f.local_278].pays_to_drive = 0;
@@ -896,8 +895,8 @@ void reset_game_data(void)
     banned_driver_aids = 0x1df;
     next_banned_driver_aids = banned_driver_aids;
     minimum_weight = 0x258;
-    DAT_0069cee4 = 0;
-    DAT_0069cef7 = DAT_0069cee4;
+    newest_legal_part[16] = 0;
+    next_legal_part[16] = newest_legal_part[16];
     session_type = 0;
     season_number = 0;
     current_year = 0x7cc;
@@ -1043,7 +1042,7 @@ void reset_game_data(void)
         teams[_f.local_278].manager = (char)_f.local_278;
         teams[_f.local_278].logo = (char)_f.local_278;
         teams[_f.local_278].livery = (char)_f.local_278;
-        teams[_f.local_278].field_004 = (char)_f.local_278;
+        teams[_f.local_278].own_number = (char)_f.local_278;
         teams[_f.local_278].tests_today = 0;
         teams[_f.local_278].races_since_test = 0;
         teams[_f.local_278].test_went_wrong = 0;
@@ -1136,20 +1135,20 @@ void reset_game_data(void)
         teams[_f.local_278].successive_wins = 0;
         teams[_f.local_278].field_9e6 = 0x61a8;
         *(short *)(mail_count + _f.local_278 * 2) = 0;
-        FUN_00539bee((int)(teams[_f.local_278].sponsor), 0xff, 0x1e);
-        FUN_00539bee((int)(teams[_f.local_278].sponsor_value), 0, 0x78);
-        FUN_00539bee((int)(teams[_f.local_278].sponsor_races_left), 0x10, 0x1e);
-        FUN_00539bee((int)(teams[_f.local_278].goods_state), 0xff, 0x1e);
-        FUN_00539bee((int)(teams[_f.local_278].goods_value), 0, 0x50);
-        FUN_00539bee((int)(teams[_f.local_278].goods_races_left), 0x10, 0x14);
+        fill_memory((int)(teams[_f.local_278].sponsor), 0xff, 0x1e);
+        fill_memory((int)(teams[_f.local_278].sponsor_value), 0, 0x78);
+        fill_memory((int)(teams[_f.local_278].sponsor_races_left), 0x10, 0x1e);
+        fill_memory((int)(teams[_f.local_278].goods_state), 0xff, 0x1e);
+        fill_memory((int)(teams[_f.local_278].goods_value), 0, 0x50);
+        fill_memory((int)(teams[_f.local_278].goods_races_left), 0x10, 0x14);
         memcpy((int)(teams[_f.local_278].sponsor_value), (int)&_f.buffer_3, 0x1e);
-        FUN_00539bee((int)(teams[_f.local_278].race_ledger), 0, 0x80);
-        FUN_00539bee((int)(teams[_f.local_278].year_ledger), 0, 0x80);
+        fill_memory((int)(teams[_f.local_278].race_ledger), 0, 0x80);
+        fill_memory((int)(teams[_f.local_278].year_ledger), 0, 0x80);
         for (_f.seat = 0; _f.seat < 0x1e; _f.seat++) {
             teams[_f.local_278].sponsor_value[_f.seat] = teams[_f.local_278].sponsor_value[_f.seat] * 0x30d40;
         }
-        FUN_00539bee((int)(teams[_f.local_278].history), 0, 0x118);
-        FUN_00539bee((int)(teams[_f.local_278].field_876), 0, 0x22);
+        fill_memory((int)(teams[_f.local_278].history), 0, 0x118);
+        fill_memory((int)(teams[_f.local_278].field_876), 0, 0x22);
         teams[_f.local_278].control = 0;
         teams[_f.local_278].dismissals = 0;
         teams[_f.local_278].merchandising_time = 0;
@@ -1166,7 +1165,7 @@ void reset_game_data(void)
         teams[_f.local_278].achievement_step = 0;
         teams[_f.local_278].achievement_level = 0;
         teams[_f.local_278].sponsor_income = 0;
-        FUN_00539bee((int)(teams[_f.local_278].sponsor_offers), 0, 0x1a);
+        fill_memory((int)(teams[_f.local_278].sponsor_offers), 0, 0x1a);
         teams[_f.local_278].engine = *(char *)((char *)&_f.local_20 + _f.local_278);
         teams[_f.local_278].previous_engine = teams[_f.local_278].engine;
         teams[_f.local_278].older_engine = teams[_f.local_278].previous_engine;
@@ -1198,7 +1197,7 @@ void reset_game_data(void)
                 *(short *)(DAT_0069eea0 + _f.seat * 0x18 + _f.local_278 * 0xe78 + _f.component * 2) = 0;
             }
             teams[_f.local_278].line_share[_f.seat].overall = 0x14;
-            FUN_00539bee((int)(chassis[_f.local_278][_f.seat].laps_used), 0, 0x14);
+            fill_memory((int)(chassis[_f.local_278][_f.seat].laps_used), 0, 0x14);
             chassis[_f.local_278][_f.seat].condition[8] = 0;
             chassis[_f.local_278][_f.seat].condition[9] = 0;
             chassis[_f.local_278][_f.seat].front_wing = 0x37;
@@ -1276,7 +1275,7 @@ void reset_game_data(void)
     }
     roll_sponsor_wealth();
     clear_team_season();
-    FUN_00431880();
+    set_driver_teams();
     set_up_drivers();
     set_up_tracks();
     current_track = tracks[season_tracks];
@@ -1350,6 +1349,6 @@ void reset_game_data(void)
             }
         }
     }
-    FUN_0042b670();
+    set_up_unknown_drivers();
     roll_new_driver_ratings();
 }

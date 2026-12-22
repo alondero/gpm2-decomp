@@ -7,8 +7,8 @@
 #undef sprintf
 
 extern int unused_0;
-extern int DAT_005c94e0;
-extern int DAT_005ca010;
+extern int stand_in_drivers;
+extern int ended_contracts;
 extern unsigned char mechanic_names;
 extern unsigned char engineer_names;
 extern unsigned char designer_names;
@@ -22,7 +22,7 @@ int show_message_box(unsigned int handle, LPCSTR text, LPCSTR title, unsigned in
 char * trim_name(char *name, char *trimmed);
 int sprintf();
 
-void FUN_004cb750(void)
+void show_contract_changes(void)
 {
     struct head_frame {
         char *title;
@@ -40,8 +40,8 @@ void FUN_004cb750(void)
         int *local_194;
     } mm;
     char text_9 [400];
-    mm.local_194 = &DAT_005ca010 + 1;
-    for (c = 0; c < DAT_005ca010; c = c + 1) {
+    mm.local_194 = &ended_contracts + 1;
+    for (c = 0; c < ended_contracts; c = c + 1) {
         mm.local_19c = *mm.local_194;
         mm.local_194 = mm.local_194 + 1;
         ww.driver = *mm.local_194;
@@ -71,8 +71,8 @@ void FUN_004cb750(void)
         ww.title_3 = &title_buffer;
         show_message_box(main_window, text_9, ww.title_3, 0);
     }
-    mm.local_194 = &DAT_005c94e0 + 1;
-    for (c = 0; c < DAT_005c94e0; c = c + 1) {
+    mm.local_194 = &stand_in_drivers + 1;
+    for (c = 0; c < stand_in_drivers; c = c + 1) {
         mm.local_19c = *mm.local_194;
         mm.local_194 = mm.local_194 + 1;
         ww.driver = *mm.local_194;
@@ -86,6 +86,6 @@ void FUN_004cb750(void)
         ww.title = &title_buffer;
         show_message_box(main_window, text_9, ww.title, 0);
     }
-    DAT_005c94e0 = 0;
-    DAT_005ca010 = DAT_005c94e0;
+    stand_in_drivers = 0;
+    ended_contracts = stand_in_drivers;
 }

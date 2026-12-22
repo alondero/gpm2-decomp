@@ -12,7 +12,7 @@ char mouse_is_in_tile(int param_1, int param_2)
     if (param_1 + 0x20 < mouse_x) {
         return 0;
     }
-    if (mouse_y < (param_2 + 0)) {
+    if (mouse_y < param_2) {
         return 0;
     }
     if (param_2 + 0x20 < mouse_y) {

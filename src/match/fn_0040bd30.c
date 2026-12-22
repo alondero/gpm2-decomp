@@ -30,7 +30,7 @@ extern int save_screen();
 extern int restore_screen();
 extern int load_page_picture_area();
 extern int draw_icon_bar();
-extern int FUN_004f16f0();
+extern int engine_for_page();
 extern int draw_race_flag();
 extern int memcpy();
 extern int strcat();
@@ -74,7 +74,7 @@ void draw_page_background(char background)
     engine_7 = -1;
     memcpy((int)pictures_2, (int)team_logo, 0x400);
     this_name = 0;
-    engine_7 = FUN_004f16f0(player_team);
+    engine_7 = engine_for_page(player_team);
     switch (background) {
     case 0xc:
         strcat((int)&this_name, "carint.pcx");
@@ -178,7 +178,7 @@ void draw_page_background(char background)
         this_y = 0x1ae;
         team_3 = page_subject;
         local_530 = 1;
-        engine_7 = FUN_004f16f0(team_3);
+        engine_7 = engine_for_page(team_3);
         break;
     case 0x2c:
         x_a = 0x1e;
@@ -360,7 +360,7 @@ void draw_page_background(char background)
         strcat((int)&this_name, "transpor.pcx");
         local_530 = 1;
         team_3 = page_choice_1;
-        engine_7 = FUN_004f16f0(team_3);
+        engine_7 = engine_for_page(team_3);
         load_team_logo();
         break;
     case 0x31:
@@ -438,7 +438,7 @@ void draw_page_background(char background)
         x = 0x2b;
         x_a = -1;
         local_530 = 1;
-        engine_7 = FUN_004f16f0(team_3);
+        engine_7 = engine_for_page(team_3);
         break;
     case 0x30:
         strcat((int)&this_name, "rulebook.pcx");

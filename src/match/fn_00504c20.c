@@ -1,14 +1,14 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00504c20.
 
-extern char DAT_0055d430[];
+extern char kept_packet_is_used[];
 
-int FUN_00504c20()
+int find_free_packet_place()
 {
     int count;
 
     count = 0;
-    while (*(int *)&DAT_0055d430[count * 50] == 1 && count < 5) {
+    while (*(int *)&kept_packet_is_used[count * 50] == 1 && count < 5) {
         count++;
     }
     if (count >= 5) {

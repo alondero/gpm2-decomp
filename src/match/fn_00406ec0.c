@@ -3,6 +3,13 @@
 
 #include "control.h"
 
+extern int unused_0;
+extern int unused_1;
+extern int unused_2;
+extern int unused_3;
+extern int unused_4;
+extern int unused_5;
+extern int unused_6;
 extern int (*panel_handler)();
 extern char DAT_006e575c;
 extern unsigned int pressed_key;
@@ -42,7 +49,7 @@ void panel_mouse_down(void)
                         (panel_controls[panel_control].type == 0x10)) {
                         start_control_repeat();
                     }
-                    if (panel_control < panel_control_count + 0) {
+                    if (panel_control < panel_control_count) {
                         draw_panel_control(panel_control, 0x40);
                     }
                 }

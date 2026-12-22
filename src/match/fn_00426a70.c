@@ -18,7 +18,7 @@ extern int active_control;
 int load_team_drivers_page(void);
 int show_pick_driver_to_hire_panel(void);
 int show_staff_page(void);
-unsigned char * part_name(int team, int seat, unsigned int component, int param_4, unsigned int *part);
+unsigned char * part_name(int team, int seat, unsigned int component, int name_number, unsigned int *part);
 unsigned int fit_part(int team, int seat, int component, int part, int show_picture);
 int next_event(void);
 unsigned char * newest_part(int team, int component);

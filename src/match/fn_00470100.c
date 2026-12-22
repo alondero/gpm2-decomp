@@ -1,6 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00470100.
 
+extern int unused_0;
 extern int text_field_cursor;
 extern int text_field_left;
 extern int text_field_top;
@@ -31,7 +32,7 @@ void place_text_cursor(void)
     int the_length;
     int local_2;
 
-    if ((text_field_left + 0) <= mouse_x && (text_field_right + 0) >= mouse_x && text_field_top <= mouse_y && text_field_bottom >= mouse_y) {
+    if (text_field_left <= mouse_x && text_field_right >= mouse_x && text_field_top <= mouse_y && text_field_bottom >= mouse_y) {
         the_length = strlen((int)text_field_text);
         local_2 = text_field_text_x;
         local_1 = 0;

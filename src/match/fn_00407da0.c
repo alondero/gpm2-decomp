@@ -5,7 +5,7 @@ int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 
 void fill_rectangle(unsigned int left, int top, unsigned int right, int bottom, unsigned int colour)
 {
-    for (; top <= (bottom + 0); top = top + 1) {
+    for (; top <= bottom; top = top + 1) {
         draw_line(left, top, right, top, colour);
     }
 }

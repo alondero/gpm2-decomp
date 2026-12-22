@@ -1,7 +1,7 @@
 // MATCH: exact
 // Oracle function at virtual address 0x00507d60.
 
-extern int DAT_0055d5c0;
+extern int notice_dialog_call;
 extern int notice_window;
 extern int notice_was_cancelled;
 extern int notice_kind;
@@ -15,7 +15,7 @@ extern int notice_timer_id;
 extern int serial_transfer_wanted;
 int notice_dialog();
 int close_notice();
-int FUN_0050a690();
+int notice_timer();
 int hold_input();
 int get_input_is_held();
 int set_cursor();
@@ -24,7 +24,7 @@ __declspec(dllimport) int __stdcall CreateDialogParamA(int instance, int name, i
 __declspec(dllimport) int __stdcall GetWindowLongA(int handle, int index);
 __declspec(dllimport) int __stdcall SetTimer(int handle, int id, int interval, int proc);
 
-int open_notice(int text, int param_2, int param_3)
+int open_notice(int text, int kind, int answer)
 {
     int owner;
 
@@ -33,11 +33,11 @@ int open_notice(int text, int param_2, int param_3)
         return 0;
     }
     close_notice();
-    strcpy((char *)&DAT_0055d5c0 + 0x14, text);
-    DAT_0055d5c0 = (int)notice_dialog;
-    notice_window = CreateDialogParamA(GetWindowLongA(owner, -6), 0x6d, owner, DAT_0055d5c0, 2);
-    notice_kind = param_2;
-    notice_answer = param_3;
+    strcpy((char *)&notice_dialog_call + 0x14, text);
+    notice_dialog_call = (int)notice_dialog;
+    notice_window = CreateDialogParamA(GetWindowLongA(owner, -6), 0x6d, owner, notice_dialog_call, 2);
+    notice_kind = kind;
+    notice_answer = answer;
     notice_was_cancelled = 0;
     notice_shown = 0;
     if (get_input_is_held() == 0) {
@@ -45,7 +45,7 @@ int open_notice(int text, int param_2, int param_3)
         notice_shown = 1;
     }
     set_cursor(0x7f02);
-    notice_timer_proc = (int)FUN_0050a690;
+    notice_timer_proc = (int)notice_timer;
     if (network_player == 0 || session_type != 0) {
         notice_timer_id = SetTimer(0, 1, 0x61a8, notice_timer_proc);
     } else {

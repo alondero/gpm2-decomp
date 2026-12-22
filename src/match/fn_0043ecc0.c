@@ -114,7 +114,7 @@ void customise_driver_panel_action(void)
         return;
     default:
         row = (panel_control - 2) / 2;
-        local_12 = (int)(DAT_006adb20 + (page_choice_2 + 0) * 0xae + row + 0xb);
+        local_12 = (int)(DAT_006adb20 + page_choice_2 * 0xae + row + 0xb);
         if ((panel_control & 1) != 0) {
             if (*(char *)(local_12) < 4) {
                 (*(char *)(local_12))++;

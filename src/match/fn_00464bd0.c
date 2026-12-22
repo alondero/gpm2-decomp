@@ -6,7 +6,7 @@ extern char DAT_0069f03d[];
 extern char DAT_0069f16c[];
 extern int send_packet();
 
-void send_acquired_part(int team, char other_team, int component, char param_4)
+void send_acquired_part(int team, char other_team, int component, char is_bought)
 {
 #pragma pack(push, 1)
     struct {
@@ -23,7 +23,7 @@ void send_acquired_part(int team, char other_team, int component, char param_4)
     if (network_mode == 0) {
     }
     else {
-        _f.data = param_4;
+        _f.data = is_bought;
         if (component >= 0x13) {
             _f.team = other_team;
             _f.component = component - 0x13;

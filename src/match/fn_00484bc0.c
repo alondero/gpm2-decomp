@@ -31,14 +31,14 @@ body:
     for (; i < 4; i = i + 1) {
         the_control = find_control(i + 0x37);
         this_other_control = find_control(i + 0x50);
-        sprintf(&page_text + the_control * 0x32, "%d", (unsigned int)cars[car].pit_lap[i | 0]);
+        sprintf(&page_text + the_control * 0x32, "%d", (unsigned int)cars[car].pit_lap[i]);
         if ((car_is_running(car) == 0) || (8 <= (int)(unsigned int)cars[car].status)) {
             disable_control(this_other_control);
             disable_control(the_control);
             restore_control_area(the_control, 0);
         }
         else {
-            if (cars[car].pit_lap[i | 0] == 0xff) {
+            if (cars[car].pit_lap[i] == 0xff) {
                 enable_control(this_other_control, 0);
                 disable_control(the_control);
                 restore_control_area(the_control, 0);

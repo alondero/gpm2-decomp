@@ -5,7 +5,7 @@ extern unsigned char file_send_failures;
 int write_link_packet();
 int _stricmp();
 
-void __fastcall FUN_00507950(char *param_1)
+void __fastcall file_transfer_message(char *param_1)
 {
     int pp;
 

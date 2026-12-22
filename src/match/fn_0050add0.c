@@ -8,7 +8,7 @@ extern unsigned short race_screen;
 extern char *DAT_00638ba8;
 extern unsigned short page_context;
 extern unsigned short first_finisher;
-extern unsigned char DAT_00651240;
+extern unsigned char session_was_begun_early;
 extern short qualifying_is_over;
 extern unsigned char grid_is_set;
 extern unsigned short laps_to_run;
@@ -46,7 +46,7 @@ void begin_session(int restored)
     } else {
         set_start_fuel(restored);
     }
-    DAT_00651240 = 0;
+    session_was_begun_early = 0;
     if (session_type == 4) {
         laps_to_run = 1;
     }
@@ -85,7 +85,7 @@ void begin_session(int restored)
         grid_page_was_shown = 1;
         page_context = 0;
         page_choice_1 = 0xc;
-        DAT_00651240 = 1;
+        session_was_begun_early = 1;
         race_screen = 4;
         show_race_list_page();
     } else {

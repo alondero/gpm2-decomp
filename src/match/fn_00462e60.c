@@ -4,8 +4,8 @@
 extern char acquire_kind;
 void show_acquire_part_panel();
 
-void open_acquire_part_panel(char param_1)
+void open_acquire_part_panel(char kind)
 {
-    acquire_kind = param_1;
+    acquire_kind = kind;
     show_acquire_part_panel();
 }

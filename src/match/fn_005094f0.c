@@ -9,12 +9,8 @@
 #undef memmove
 
 extern unsigned char stored_packets;
-extern unsigned char DAT_0053ecd4;
-extern unsigned char DAT_0053ecd5;
-extern unsigned char DAT_0053ecd7;
 extern unsigned char outgoing_packet;
 extern unsigned char outgoing_packet_kind;
-extern unsigned char DAT_00541ead;
 extern int packet_count;
 extern unsigned char packet_length;
 extern unsigned char race_speed;
@@ -44,15 +40,15 @@ void store_packet(void)
                 }
                 else {
                     if (outgoing_packet_kind == 6) {
-                        if (((char)(&DAT_0053ecd4)[f.counter * 0x7f] == 6) &&
-                            ((int)(char)(&DAT_0053ecd5)[f.counter * 0x7f] == (unsigned int)(unsigned char)DAT_00541ead)) {
+                        if (((char)(&stored_packets + 4)[f.counter * 0x7f] == 6) &&
+                            ((int)(char)(&stored_packets + 5)[f.counter * 0x7f] == (unsigned int)(unsigned char)(&outgoing_packet_kind)[1])) {
                             memmove(&stored_packets + f.counter * 0x7f, &outgoing_packet, 0x7f);
                             log_network_text("Duplicate FAST packet, replaced");
                             return;
                         }
                     }
                     else if ((outgoing_packet_kind == 2) &&
-                        (*(char *)((int)&DAT_0053ecd7 + f.counter * 0x7f) == 'R')) {
+                        (*(char *)((int)&(&stored_packets)[7] + f.counter * 0x7f) == 'R')) {
                         memmove(&stored_packets + f.counter * 0x7f, &outgoing_packet, 0x7f);
                         log_network_text("Duplicate SPEECH packet, replaced");
                     }

@@ -10,7 +10,7 @@ extern char start_lights_page_action[];
 extern int network_player;
 extern int network_mode;
 extern short race_screen;
-extern short DAT_0061b26e;
+extern short race_page_was_shown;
 extern int session_over_ticks;
 extern short ticks_between_cars;
 extern short ticks_to_next_car;
@@ -81,7 +81,7 @@ void show_start_lights_page(void)
             send_packet(0x1d, 0, 0xfe, 0, (int)&the_data, 8);
         }
         control_pictures = page_button_pictures;
-        DAT_0061b26e = 0;
+        race_page_was_shown = 0;
         race_screen = 1;
         if (network_mode != 0 && network_mode == 2) {
             remove_system_menu();

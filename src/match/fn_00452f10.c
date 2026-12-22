@@ -39,7 +39,7 @@ void draw_engine_row(unsigned int engine, int redraw)
 
     the_row_y = engine * 0x12 + 0x32;
     if (redraw != 0) {
-        shade_area(panel_x + 0x14, the_row_y * 1 + panel_y, 100, 0x10, 0x700);
+        shade_area(panel_x + 0x14, the_row_y + panel_y, 100, 0x10, 0x700);
     }
     if (engine == page_subject) {
         text_colour = -0x24;

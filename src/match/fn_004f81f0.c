@@ -20,13 +20,13 @@ extern int page_after_draw;
 extern int saved_screen;
 extern int panel_draw;
 extern int panel_handler;
-extern int DAT_006be6f8;
+extern int unread_panel_number;
 extern int framebuffer;
 extern int memory_dc;
 extern int window_handle;
 extern int control_count;
 extern int current_window;
-extern int DAT_00692f30;
+extern int kept_page_data;
 extern int page_text;
 void memcpy(int, int, int);
 
@@ -44,7 +44,7 @@ void restore_window(int window)
     page_key_handler = windows[window].page_key_handler;
     panel_draw = windows[window].panel_draw;
     panel_handler = windows[window].panel_handler;
-    DAT_006be6f8 = windows[window].field_34;
+    unread_panel_number = windows[window].field_34;
     control_count = windows[window].control_count;
     focused_control = windows[window].focused_control;
     page_flags = windows[window].page_flags;
@@ -54,7 +54,7 @@ void restore_window(int window)
     page_width = windows[window].page_width;
     page_height = windows[window].page_height;
     memcpy((int)&page_controls[0], (int)(windows[window].controls), 0x2f80);
-    memcpy((int)&DAT_00692f30, (int)(windows[window].field_2fdc), 0x32);
+    memcpy((int)&kept_page_data, (int)(windows[window].page_data), 0x32);
     memcpy((int)&page_text, (int)(windows[window].text), 0x251c);
     toolbar_pictures = windows[window].toolbar_pictures;
 }

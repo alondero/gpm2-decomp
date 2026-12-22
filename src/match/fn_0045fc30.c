@@ -95,7 +95,7 @@ unsigned int copy_car_plans(int team, int seat, int other_team, int other_seat)
         for (loop_2 = 0; loop_2 < 4; loop_2 = loop_2 + 1) {
             *((unsigned char *)((int)chassis[other_team][other_seat].suspension) + loop_2) = *(unsigned char *)((loop_2 | 0) + the_base + 0x89);
         }
-        chassis[other_team][other_seat].field_8d = *(unsigned char *)(the_base + 0x8d);
+        chassis[other_team][other_seat].suspension_error = *(unsigned char *)(the_base + 0x8d);
         chassis[other_team][other_seat].centre_of_gravity = *(unsigned short *)(the_base + 0x72);
         chassis[other_team][other_seat].ballast = *(unsigned short *)(the_base + 0x76);
         chassis[other_team][other_seat].weight = chassis_parts_score(other_team, other_seat);

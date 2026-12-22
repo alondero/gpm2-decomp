@@ -284,7 +284,7 @@ void draw_staff_offer_page(void)
         LoadStringA(app_instance, 0x1951, &text_buffer, 0xff);
         ii.slot28 = &text_buffer;
         draw_text(ii.slot28, uu + 5, 0x69, 0);
-        draw_number((int)designers[page_choice_1].age, tt * 1 + gg + 5, 0x83, 0
+        draw_number((int)designers[page_choice_1].age, tt + gg + 5, 0x83, 0
             );
         draw_text((&ability_names)[(char)designers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
@@ -352,7 +352,7 @@ void draw_staff_offer_page(void)
         LoadStringA(app_instance, 0x1956, &text_buffer, 0xff);
         ii.slot34 = &text_buffer;
         draw_text(ii.slot34, uu + 5, 0x68, 0);
-        draw_number((int)engineers[page_choice_1].age, tt * 1 + gg + 5, 0x83, 0
+        draw_number((int)engineers[page_choice_1].age, tt + gg + 5, 0x83, 0
             );
         draw_text((&ability_names)[(char)engineers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
@@ -420,7 +420,7 @@ void draw_staff_offer_page(void)
         LoadStringA(app_instance, 0x195b, &text_buffer, 0xff);
         ii.slot40 = &text_buffer;
         draw_text(ii.slot40, uu + 5, 0x68, 0);
-        draw_number((int)mechanics[page_choice_1].age, tt * 1 + gg + 5, 0x83, 0
+        draw_number((int)mechanics[page_choice_1].age, tt + gg + 5, 0x83, 0
             );
         draw_text((&ability_names)[(char)mechanics[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);
@@ -487,7 +487,7 @@ void draw_staff_offer_page(void)
         LoadStringA(app_instance, 0x1960, &text_buffer, 0xff);
         ii.slot46 = &text_buffer;
         draw_text(ii.slot46, uu + 5, 0x68, 0);
-        draw_number((int)commercial_managers[page_choice_1].age, tt * 1 + gg + 5, 0x83, 0
+        draw_number((int)commercial_managers[page_choice_1].age, tt + gg + 5, 0x83, 0
             );
         draw_text((&ability_names)[(char)commercial_managers[page_choice_1].ability],
             rr + gg + 5, 0x83, 0);

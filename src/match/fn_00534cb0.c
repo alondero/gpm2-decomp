@@ -4,43 +4,39 @@
 extern int dde_queue_length[];
 extern int dde_queue_place;
 extern int dde_queue[];
-extern int DAT_00548904[];
 extern int dde_queue_size[];
-extern int DAT_0054cf94[];
 extern int dde_queue_data[];
-extern int DAT_0054bb64[];
 extern int dde_queue_machine[];
-extern int DAT_0054a8a4[];
 extern unsigned char dde_is_ready;
 extern int packet_topic;
 extern int dde_topic;
 extern int dde_instance;
-void FUN_00535420();
-int FUN_0050a9b0();
-void FUN_00537b30();
-void FUN_00537b70();
+void stop_dde_timer();
+int notices_are_answered();
+void free_dde_data();
+void remove_repeated_dde_packets();
 void post_dde_advise();
 
 void send_next_dde_packet(int machine)
 {
     int i;
 
-    FUN_00535420();
-    if (FUN_0050a9b0(machine) == 0) {
+    stop_dde_timer();
+    if (notices_are_answered(machine) == 0) {
         return;
     }
     if (dde_queue_length[0] != 0) {
-        FUN_00537b30(dde_queue[dde_queue_place]);
+        free_dde_data(dde_queue[dde_queue_place]);
         dde_queue_length[0]--;
-        for (i = 0; i < (dde_queue_length[0] + 0); i++) {
-            dde_queue[i] = DAT_00548904[i];
-            dde_queue_size[i] = DAT_0054cf94[i];
-            dde_queue_data[i] = DAT_0054bb64[i];
-            dde_queue_machine[i] = DAT_0054a8a4[i];
+        for (i = 0; i < dde_queue_length[0]; i++) {
+            dde_queue[i] = (dde_queue + 1)[i];
+            dde_queue_size[i] = (dde_queue_size + 1)[i];
+            dde_queue_data[i] = (dde_queue_data + 1)[i];
+            dde_queue_machine[i] = (dde_queue_machine + 1)[i];
         }
         dde_queue[dde_queue_length[0]] = 0;
     }
-    FUN_00537b70();
+    remove_repeated_dde_packets();
     if (dde_queue[dde_queue_place] != 0) {
         dde_is_ready = 1;
         post_dde_advise(dde_instance, dde_topic, packet_topic);

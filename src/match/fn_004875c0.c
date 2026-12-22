@@ -17,9 +17,9 @@ extern unsigned short race_flags;
 extern char session_started;
 extern unsigned int race_clock_needs_start;
 int start_page_timer(unsigned int callback, unsigned int rate);
-int draw_race_buttons(unsigned int param_1, int redraw);
+int draw_race_buttons(unsigned int unused_button, int redraw);
 int race_timer(void);
-int FUN_0049de50(void);
+int update_positions(void);
 int set_session_started(int started);
 int stall_cars(void);
 int return_stalled_car(void);
@@ -28,11 +28,11 @@ void start_race_clock(void)
 {
     race_clock_needs_start = 0;
     race_clock_stopped = 1;
-    if (((&network_mode)[0] != 0) && (network_player != 0)) {
+    if ((network_mode != 0) && (network_player != 0)) {
     }
     else {
         if (session_type == 5) {
-            FUN_0049de50();
+            update_positions();
             if (session_started == 0) {
                 return_stalled_car();
                 stall_cars();
@@ -40,7 +40,7 @@ void start_race_clock(void)
                 next_commentary_place = 0;
             }
         }
-        if ((session_type == 4) && ((&session_started)[0] == 0)) {
+        if ((session_type == 4) && (session_started == 0)) {
             next_commentary_place = 0;
             stall_cars();
         }

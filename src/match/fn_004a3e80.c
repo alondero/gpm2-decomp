@@ -38,7 +38,7 @@ int race_announcement_page_action(void);
 int allocate_race(void);
 int save_or_load(int mode, char *name);
 int play_music(int tune);
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 int send_plain_race_text(unsigned int target, unsigned int handle, unsigned int first, unsigned int second, unsigned int flags);
 int start_link_poll_timer(int fast);
 int memset();

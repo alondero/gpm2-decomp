@@ -11,7 +11,7 @@ int control_under_mouse(void)
 {
     int index;
 
-    for (index = 0; control_count > (index + 0); index = index + 1) {
+    for (index = 0; control_count > index; index = index + 1) {
         if (((((&DAT_00692fac)[index * 0x40] & 1) == 1) == 0)) {
             if (mouse_is_inside(page_controls[index].left,
                 page_controls[index].top,

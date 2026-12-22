@@ -16,8 +16,8 @@ int draw_picture(int picture, int x, int y, int width, int height, char *picture
 int draw_see_through_picture(int picture, int x, int y, int width, int height, int pictures, int shade);
 int draw_page_background(char background);
 int draw_car_name_button(int redraw);
-int redraw_external_part(int param_1, int redraw);
-int FUN_00454a30(int param_1, int param_2, int redraw);
+int redraw_external_part(int part_place, int redraw);
+int draw_external_parts(int first, int last, int redraw);
 int draw_component(int component);
 int draw_page_title(void);
 int draw_bar(int x, int y, int width, int height, int value, int maximum, unsigned char flags);
@@ -41,7 +41,7 @@ void draw_externals_page(void)
     draw_page_background(0xb);
     draw_page_title();
     redraw_external_part(0xffffffff, 0);
-    FUN_00454a30(0, 6, 0);
+    draw_external_parts(0, 6, 0);
     if (page_context == 6) {
         for (b = 0; b < 8; b = b + 1) {
             if (b + 0xb != 0x10) {

@@ -15,7 +15,7 @@ extern unsigned short next_banned_driver_aids;
 extern short next_engine_capacity;
 extern short next_minimum_weight;
 extern char part_count[];
-extern int FUN_004c3a00();
+extern int aid_is_banned_first();
 extern int team_in_position();
 extern int rand();
 
@@ -93,7 +93,7 @@ void plan_rule_changes(void)
     this_team = team_in_position(0);
     roll_j = rand() * 2 / 0x7fff + 1;
     for (p = 0; p < 9; p++) {
-        if (FUN_004c3a00(p) != 0 && (1 << p & (banned_driver_aids + 0)) == 0) {
+        if (aid_is_banned_first(p) != 0 && (1 << p & (banned_driver_aids + 0)) == 0) {
             next_banned_driver_aids = (next_banned_driver_aids + 0) ^ 1 << p;
             roll_j = 1;
             break;
@@ -114,7 +114,7 @@ void plan_rule_changes(void)
     }
     roll_j = rand() * 2 / 0x7fff + 1;
     for (p = 0; p < 9 && roll_j > 0; p++) {
-        if (teams[this_team].line_progress[p] >= 0xa && (FUN_004c3a00(p) == 0 || (1 << p & (banned_driver_aids + 0)) != 0) && ((1 << p & (next_banned_driver_aids + 0)) != 0 || (1 << p & (banned_driver_aids + 0)) != 0)) {
+        if (teams[this_team].line_progress[p] >= 0xa && (aid_is_banned_first(p) == 0 || (1 << p & (banned_driver_aids + 0)) != 0) && ((1 << p & (next_banned_driver_aids + 0)) != 0 || (1 << p & (banned_driver_aids + 0)) != 0)) {
             next_banned_driver_aids = (next_banned_driver_aids + 0) & ~(1 << p);
             roll_j--;
             break;

@@ -17,7 +17,7 @@ void order_assistant_salaries(void)
                 designers[page_subject].assistant_salary[i + 1] = designers[page_subject].assistant_salary[i];
             }
         }
-        if (designers[(&page_subject)[0]].assistant_salary[4] > designers[page_subject].salary) {
+        if (designers[page_subject].assistant_salary[4] > designers[page_subject].salary) {
             designers[page_subject].salary = designers[page_subject].assistant_salary[4];
         }
         return;

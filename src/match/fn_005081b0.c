@@ -7,15 +7,15 @@ extern int connecting_timer_proc;
 extern int connecting_timer_id;
 extern int network_player;
 int show_link_team_selection_panel();
-void FUN_00508210();
+void repeat_connection_question();
 __declspec(dllimport) int __stdcall SetTimer(int, int, int, int);
 
-void FUN_005081b0()
+void show_team_selection_when_connected()
 {
     show_link_team_selection_panel();
     goto done;
     if (link_players[network_player].is_host == 1) {
-        connecting_timer_proc = (int)FUN_00508210;
+        connecting_timer_proc = (int)repeat_connection_question;
         connecting_timer_id = SetTimer(0, 1, 0x7d0, connecting_timer_proc);
         goto done;
     }

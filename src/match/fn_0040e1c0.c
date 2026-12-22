@@ -19,11 +19,11 @@ int sound_options_panel_action(void);
 int disable_race_menus(void);
 int hide_race_windows(void);
 
-void show_sound_options_panel(int param_1)
+void show_sound_options_panel(int return_place)
 {
     int title;
 
-    sound_options_return = param_1;
+    sound_options_return = return_place;
     control_pictures = common_button_pictures;
     disable_race_menus();
     hide_race_windows();

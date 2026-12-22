@@ -7,7 +7,7 @@
 
 extern char draw_driver_aids_page[];
 extern char buy_technology_panel_action[];
-extern char DAT_00475710[];
+extern char return_to_main_page_after_news[];
 extern unsigned char acquire_kind;
 extern int page_draw;
 extern int page_choice_1;
@@ -32,8 +32,8 @@ extern int close_panel();
 extern int refresh_panel();
 extern int show_message();
 extern int enable_control();
-extern int FUN_00463ea0();
-extern int FUN_00464470();
+extern int spying_is_discovered();
+extern int team_will_sell_part();
 extern int ask_for_technology();
 extern int book_payment();
 extern int technology_cost();
@@ -48,7 +48,7 @@ extern int strcpy();
 void acquire_part_panel_action(void)
 {
     char text_9[200];
-    int local_8;
+    int amount;
     int this_text;
     int this_format;
     int this_title;
@@ -71,7 +71,7 @@ void acquire_part_panel_action(void)
             ask_for_technology();
             return;
         }
-        if (FUN_00464470(player_team, page_choice_1, page_choice_3) == 1) {
+        if (team_will_sell_part(player_team, page_choice_1, page_choice_3) == 1) {
             show_panel(4);
             if (page_draw == (int)draw_driver_aids_page) {
                 local_9 = technology_cost(page_choice_1, page_choice_3 - 0x13);
@@ -98,13 +98,13 @@ void acquire_part_panel_action(void)
             refresh_panel();
         }
         else {
-            if (FUN_00463ea0(player_team) != 0) {
+            if (spying_is_discovered(player_team) != 0) {
                 close_panel(4);
                 send_news(0x28, player_team, page_choice_1);
-                local_8 = teams[player_team].offences * 0x61a8 + 0x186a0;
-                send_news(0x27, player_team, (unsigned int)local_8 / 0x3e8);
-                book_payment(player_team, 0x18, -local_8);
-                show_news_flash_page(0x20, local_8, (int)DAT_00475710);
+                amount = teams[player_team].offences * 0x61a8 + 0x186a0;
+                send_news(0x27, player_team, (unsigned int)amount / 0x3e8);
+                book_payment(player_team, 0x18, -amount);
+                show_news_flash_page(0x20, amount, (int)return_to_main_page_after_news);
             }
             else {
                 LoadStringA(app_instance, 0x1f39, (int)text_buffer, 0xff);

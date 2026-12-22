@@ -4,10 +4,10 @@
 #include "car.h"
 #include "driver.h"
 
-int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
 int rand();
 
-void FUN_004abad0(void)
+void announce_retirements(void)
 {
     int the_table[39];
     int this_table_count;

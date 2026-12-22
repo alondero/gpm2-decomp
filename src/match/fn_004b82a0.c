@@ -129,8 +129,8 @@ extern short player_team;
 extern char part_count[];
 extern short current_year;
 extern char facility_running_costs[];
-extern char DAT_00718278[];
-extern int DAT_0071a7ec;
+extern char goods_interest[];
+extern int has_setup_ideas;
 struct block_148 { char bytes[148]; };
 extern int change_cash();
 extern int load_team_logo();
@@ -155,7 +155,7 @@ extern int set_computer_wings();
 extern int swap_computer_technology();
 extern int renew_computer_sponsors();
 extern int raise_supplier_prices();
-extern int FUN_004bf630();
+extern int improve_engines();
 extern int replace_removed_part();
 extern int plan_computer_contracts();
 extern int work_out_departments();
@@ -178,7 +178,7 @@ extern int offer_home_sponsors();
 extern int driver_can_be_replaced();
 extern int part_can_be_changed();
 extern int component_has_choice();
-extern int FUN_004d1750();
+extern int help_computer_teams();
 extern int set_ideal_suspension();
 extern int send_mail();
 extern int add_news();
@@ -337,7 +337,7 @@ void finish_race(void)
                 if (teams[player_team].sponsor_races[local_38_e] != 0) {
                     amount = (unsigned int)teams[player_team].sponsor_value[local_38_e] / teams[player_team].sponsor_races[local_38_e];
                     change_cash(player_team, amount);
-                    if (teams[player_team].field_2c2[local_38_e] == 1) {
+                    if (teams[player_team].sponsor_is_one_off[local_38_e] == 1) {
                         add_to_ledger(player_team, 4, amount);
                     }
                     else {
@@ -367,7 +367,7 @@ void finish_race(void)
                         book_payment(player_team, 0x1d, (unsigned int)teams[player_team].goods_value[local_38_e] / teams[player_team].goods_races[local_38_e]);
                         for (c = 0; c < 0x1a; c++) {
                             if (teams[player_team].sponsor_time[c][0] != 0) {
-                                teams[player_team].sponsor_interest[c] = teams[player_team].sponsor_interest[c] + *(unsigned char *)(DAT_00718278 + c * 0x14 + local_38_e);
+                                teams[player_team].sponsor_interest[c] = teams[player_team].sponsor_interest[c] + *(unsigned char *)(goods_interest + c * 0x14 + local_38_e);
                             }
                         }
                     }
@@ -786,11 +786,11 @@ void finish_race(void)
     }
     else {
         if (season_number != 0) {
-            FUN_004bf630();
+            improve_engines();
         }
     }
     clear_test_benefits();
-    FUN_004d1750();
+    help_computer_teams();
     for (local_38_e = 0; local_38_e < 0x4e; local_38_e++) {
         if (teams[drivers[local_38_e].team].control != 2 && drivers[local_38_e].seat < 2 && rand() * 0x2ee / 0x7fff == 1 && driver_can_be_replaced(local_38_e) == 1) {
             local_78_d = 1;
@@ -861,10 +861,10 @@ void finish_race(void)
         }
     }
     if (rand() * 0x14 / 0x7fff < 0xa) {
-        DAT_0071a7ec = 0;
+        has_setup_ideas = 0;
     }
     else {
-        DAT_0071a7ec = 1;
+        has_setup_ideas = 1;
     }
     if (season_number != 9 || *(short *)race_index != 0) {
         add_event(0x11, 0, 1, 0x64, -1);

@@ -27,7 +27,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 int count_engine_teams(unsigned int engine);
 char * trim_name(char *name, char *trimmed);
 int restore_area(int x, int y, int width, int height);
-int draw_contract_details(int param_1, unsigned int text, unsigned int races);
+int draw_contract_details(int supplier, unsigned int text, unsigned int races);
 
 void draw_engine_details(int redraw)
 {

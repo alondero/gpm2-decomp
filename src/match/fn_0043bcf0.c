@@ -6,10 +6,9 @@ extern unsigned char session_type;
 extern unsigned char new_game_is_open;
 extern unsigned short currency_choice;
 extern unsigned int active_control;
-extern unsigned short _DAT_00716252;
 extern unsigned short career_length;
 int show_main_page(void);
-int show_difficulty_panel(unsigned int param_1);
+int show_difficulty_panel(unsigned int kind);
 int save_or_load(int mode, char *name);
 int play_commentary();
 
@@ -19,7 +18,7 @@ void career_options_page_action(void)
     switch(active_control) {
     case 1:
         currency_choice = 0;
-        _DAT_00716252 = 0x1a;
+        (&currency_choice)[1] = 0x1a;
         career_length = 10;
         show_difficulty_panel(0);
         break;

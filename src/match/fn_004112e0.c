@@ -10,7 +10,7 @@ int palette_is_black(void)
 {
     PALETTEENTRY colours;
 
-    if ((&palette)[0] != (HPALETTE)0x0) {
+    if (palette != (HPALETTE)0x0) {
         GetPaletteEntries(palette, 0x68, 1, &colours);
     }
     if (colours.peRed == 0) {

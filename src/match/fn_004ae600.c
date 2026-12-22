@@ -102,7 +102,7 @@ int write_game(int file)
             return 0;
         }
         the_count++;
-        if (_lwrite(file, (int)(&teams[local_4].field_004), 1) == -1) {
+        if (_lwrite(file, (int)(&teams[local_4].own_number), 1) == -1) {
             return 0;
         }
         the_count++;

@@ -11,7 +11,7 @@ int close_panel(unsigned char flags);
 int show_main_page(void);
 int show_career_options_page(void);
 int set_up_new_game(void);
-int draw_wide_button(int x, int y, int tiles, int pressed, int param_5, int param_6, int redraw);
+int draw_wide_button(int x, int y, int tiles, int pressed, int first_text, int text_number, int redraw);
 int draw_scenario_text(int redraw);
 
 void scenarios_panel_action(void)

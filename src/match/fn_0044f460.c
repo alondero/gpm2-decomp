@@ -3,10 +3,10 @@
 
 void draw_control();
 
-void FUN_0044f460(int control, int param_2)
+void show_control_pressed(int control, int pressed)
 {
     if (control != 0) {
-        if (param_2 != 0) {
+        if (pressed != 0) {
             draw_control(control, 0);
         } else {
             draw_control(control, 4);

@@ -8,7 +8,7 @@ struct Fun00506b90Copy {
 extern int transfer_header[];
 extern int transfer_packets_sent;
 extern int transfer_packets_done;
-extern int DAT_0055d564[];
+extern int transfer_answer_came[];
 extern int transfer_finished_call;
 int send_packet();
 
@@ -21,7 +21,7 @@ void start_network_transfer(int a, int flags, int source, int mode)
     transfer_packets_sent = 0;
     transfer_packets_done = 0;
     for (i = 0; i < 4; i++) {
-        DAT_0055d564[i * 6] = 0;
+        transfer_answer_came[i * 6] = 0;
     }
     *(struct Fun00506b90Copy *)transfer_header = *(struct Fun00506b90Copy *)source;
     if (mode == 0) {

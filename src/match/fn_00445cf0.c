@@ -12,7 +12,7 @@ int draw_text();
 unsigned char * driver_name();
 int find_driver(unsigned int team, unsigned int seat);
 int shade_box(unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int shade);
-int FUN_0044b050(int x, int y, int width, int height, int param_5, int param_6);
+int fill_with_pattern(int x, int y, int width, int height, int front_colour, int back_colour);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 void draw_team_driver(unsigned int team, int row, int seat, unsigned char colour, int y, unsigned char redraw)
@@ -35,7 +35,7 @@ void draw_team_driver(unsigned int team, int row, int seat, unsigned char colour
         break;
     }
     text_colour = colour;
-    FUN_0044b050(the_width + panel_x, i, 0x6a, 0xf, 0x13, 0x12);
+    fill_with_pattern(the_width + panel_x, i, 0x6a, 0xf, 0x13, 0x12);
     shade_box(the_width + panel_x, i, 0x6a, 0xf, 0x700);
     the_index = find_driver(team, seat) - 1;
     if (the_index == -1) {

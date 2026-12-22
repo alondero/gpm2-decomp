@@ -44,7 +44,7 @@ extern int active_control;
 unsigned int key_matches(unsigned int key, unsigned int shortcut);
 int show_help(void);
 int draw_control(int control, unsigned int flags);
-int FUN_0044f460(int control, int param_2);
+int show_control_pressed(int control, int pressed);
 int hide_control_label(void);
 int tolower();
 
@@ -77,14 +77,14 @@ void page_key_down(void)
                     if (((struct record_flag_bit *)(&page_controls[candidate].flags))->enabled == 0) {
                         if (focused_control == candidate) {
                             focused_control = 0;
-                            FUN_0044f460(candidate, 1);
+                            show_control_pressed(candidate, 1);
                         }
                         else {
                             hide_control_label();
                             index = focused_control;
                             focused_control = candidate;
-                            FUN_0044f460(index, 1);
-                            FUN_0044f460(focused_control, 1);
+                            show_control_pressed(index, 1);
+                            show_control_pressed(focused_control, 1);
                             break;
                         }
                     }

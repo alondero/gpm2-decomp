@@ -3,7 +3,7 @@
 
 extern int network_game;
 
-int FUN_00538320()
+int direct_play_packet_limit()
 {
     int pp;
     int aa[11];

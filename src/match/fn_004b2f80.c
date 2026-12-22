@@ -85,7 +85,7 @@ char load_speech(int tune, int text, int number)
     local_2 += 0x38;
     local_1 = (int)mixer_wave;
     for (n = 0; n < speech_length; n++) {
-        local_4 = ((&*(unsigned char *)(local_1))[0] + 0) + *(unsigned char *)(local_2);
+        local_4 = ((&*(unsigned char *)(local_1))[0]) + *(unsigned char *)(local_2);
         *(unsigned int *)&local_4 >>= 1;
         *(char *)(local_2) = (char)local_4;
         local_2++;

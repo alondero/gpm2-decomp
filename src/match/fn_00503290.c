@@ -5,7 +5,7 @@ void close_timed_notice();
 void show_link_team_selection_panel();
 void show_link_play_panel();
 
-void FUN_00503290(int param_1)
+void connection_finished(int param_1)
 {
     close_timed_notice();
     if (param_1 != 0) {

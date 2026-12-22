@@ -11,7 +11,7 @@ extern int newest_part();
 extern int memset();
 extern int rand();
 
-void FUN_004d1750(void)
+void help_computer_teams(void)
 {
     char buffer_2[76];
     int the_team;
@@ -39,7 +39,7 @@ void FUN_004d1750(void)
             }
             for (the_component = 0; the_component < 0x13; the_component++) {
                 part_index = newest_part(the_team, the_component);
-                if (*(unsigned char *)(DAT_0069f16c + (the_component << 4) + (the_team + 0) * 0xe78 + part_index) != part_index) {
+                if (*(unsigned char *)(DAT_0069f16c + (the_component << 4) + the_team * 0xe78 + part_index) != part_index) {
                     *(int *)(buffer_2 + the_component * 4) = part_index;
                 }
             }
@@ -56,7 +56,7 @@ void FUN_004d1750(void)
                 for (the_component = 0; the_component < 0x13; the_component++) {
                     if (*(int *)(buffer_2 + the_component * 4) != 0) {
                         part_index = newest_part(the_team, the_component);
-                        if (*(unsigned char *)(DAT_0069f16c + (the_component << 4) + (the_team + 0) * 0xe78 + part_index) == part_index) {
+                        if (*(unsigned char *)(DAT_0069f16c + (the_component << 4) + the_team * 0xe78 + part_index) == part_index) {
                             teams[the_team].part_owned[the_component][part_index + 1] = *(unsigned char *)(part_count + the_component) - 1;
                             fitted_part(the_team, 0, the_component, teams[the_team].part_owned[the_component][part_index + 1], 1);
                             fitted_part(the_team, 1, the_component, teams[the_team].part_owned[the_component][part_index + 1], 1);

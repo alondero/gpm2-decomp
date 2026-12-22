@@ -6,10 +6,10 @@
 extern char child_class_name[];
 extern char window_draw_calls[];
 extern char window_places[];
-extern int DAT_005b0210;
-extern int DAT_005b0214;
-extern int DAT_005b0218;
-extern int DAT_005b021c;
+extern int main_window_x;
+extern int main_window_y;
+extern int main_window_width;
+extern int main_window_height;
 extern int class_instance;
 extern int main_window;
 extern int current_window;
@@ -75,10 +75,10 @@ int create_window(int window, int kind, int place, int flags, int title, int dra
         local_9 = *(int *)(local_18 + 4);
         local_12 = *(int *)(local_18 + 8);
         local_13 = *(int *)(local_18 + 0xc);
-        DAT_005b0210 = local_8;
-        DAT_005b0214 = local_9;
-        DAT_005b0218 = local_12;
-        DAT_005b021c = local_13;
+        main_window_x = local_8;
+        main_window_y = local_9;
+        main_window_width = local_12;
+        main_window_height = local_13;
         if ((flags & 0x10) != 0) {
             local_12 += GetSystemMetrics(5) * 2;
             local_13 += GetSystemMetrics(6);

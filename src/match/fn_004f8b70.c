@@ -12,7 +12,7 @@ extern int palette;
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 int __stdcall WinGBitBlt(int, int, int, int, int, int, int, int);
 
-void FUN_004f8b70(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
+void show_main_window_area(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4)
 {
     HDC dc_8;
     int mm;

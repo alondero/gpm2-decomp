@@ -31,7 +31,7 @@ extern int next_event();
 extern int chassis_order_cost();
 extern int build_chassis();
 extern int reset_chassis_test_laps();
-extern int FUN_004d1de0();
+extern int send_team_details();
 __declspec(dllimport) int __stdcall LoadStringA(int, int, int, int);
 extern int sprintf();
 
@@ -88,7 +88,7 @@ void buy_parts_page_action(void)
         }
         if (page_context == 0xa) {
             if (network_mode != 0 && network_player != 0) {
-                FUN_004d1de0(0xfe, player_team);
+                send_team_details(0xfe, player_team);
             }
             next_event();
         }

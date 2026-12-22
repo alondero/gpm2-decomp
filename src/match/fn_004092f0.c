@@ -2,10 +2,10 @@
 // Oracle function at virtual address 0x004092f0.
 
 extern int picture_target;
-extern int DAT_006be6e0;
+extern int picture_target_start;
 extern int framebuffer;
 
-void FUN_004092f0(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
+void draw_see_through_picture_checked(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6)
 {
 #pragma pack(push, 1)
     struct {
@@ -24,7 +24,7 @@ void FUN_004092f0(int param_1, int param_2, int param_3, int param_4, int param_
     else {
         picture_target = framebuffer;
         _f.local_4 = *(char *)(picture_target);
-        DAT_006be6e0 = framebuffer;
+        picture_target_start = framebuffer;
         if (param_2 < 0) {
         }
         else {
@@ -34,7 +34,7 @@ void FUN_004092f0(int param_1, int param_2, int param_3, int param_4, int param_
                 if (param_3 < 0) {
                 }
                 else {
-                    if (((&param_3)[0] + 0) + param_5 > 0x1cb) {
+                    if (((&param_3)[0]) + param_5 > 0x1cb) {
                     }
                     else {
                         param_6 += (int)((unsigned int)param_4 * param_1) * param_5;

@@ -7,52 +7,52 @@
 extern unsigned int memory_dc;
 extern unsigned int palette;
 
-void draw_3d_bar(int param_1, int param_2, int param_3, int param_4, int param_5, int param_6,
-    int param_7, int param_8, int param_9)
+void draw_3d_bar(int x, int y, int width, int height, int depth_x, int depth_y,
+    int front_colour, int side_colour, int top_colour)
 {
     struct frame {
         HBRUSH brush_second;
         HBRUSH brush_first;
         PALETTEENTRY colours [256];
         HGDIOBJ old_object;
-        int local_2c;
+        int y;
         int coord [8];
         int local_8;
     } f;
 
-    f.local_8 = param_3 + param_1;
-    f.local_2c = param_2;
+    f.local_8 = width + x;
+    f.y = y;
     GetPaletteEntries(palette, 0, 0x100, f.colours);
-    f.brush_first = CreateSolidBrush(RGB(f.colours[param_7].peRed, f.colours[param_7].peGreen, f.colours[param_7].peBlue));
+    f.brush_first = CreateSolidBrush(RGB(f.colours[front_colour].peRed, f.colours[front_colour].peGreen, f.colours[front_colour].peBlue));
     f.old_object = SelectObject(memory_dc, f.brush_first);
     SelectObject(memory_dc, GetStockObject(7));
-    param_2 = param_2 + param_4;
-    param_4 = -param_4;
-    f.coord[0] = param_1;
-    f.coord[1] = param_2;
-    f.coord[2] = param_5 + param_1;
-    f.coord[3] = param_2 - param_6;
-    f.coord[4] = param_5 + param_3 + param_1;
-    f.coord[5] = param_2 - param_6;
-    f.coord[6] = param_3 + param_1;
-    f.coord[7] = param_2;
+    y = y + height;
+    height = -height;
+    f.coord[0] = x;
+    f.coord[1] = y;
+    f.coord[2] = depth_x + x;
+    f.coord[3] = y - depth_y;
+    f.coord[4] = depth_x + width + x;
+    f.coord[5] = y - depth_y;
+    f.coord[6] = width + x;
+    f.coord[7] = y;
     Polygon(memory_dc, (POINT *)f.coord, 4);
-    f.brush_second = CreateSolidBrush(RGB(f.colours[param_9].peRed, f.colours[param_9].peGreen, f.colours[param_9].peBlue));
+    f.brush_second = CreateSolidBrush(RGB(f.colours[top_colour].peRed, f.colours[top_colour].peGreen, f.colours[top_colour].peBlue));
     DeleteObject(SelectObject(memory_dc, f.brush_second));
-    f.coord[0] = param_3 + param_1;
-    f.coord[1] = f.local_2c;
-    f.coord[2] = param_5 + param_3 + param_1;
-    f.coord[3] = f.local_2c - param_6;
+    f.coord[0] = width + x;
+    f.coord[1] = f.y;
+    f.coord[2] = depth_x + width + x;
+    f.coord[3] = f.y - depth_y;
     Polygon(memory_dc, (POINT *)f.coord, 4);
-    if (param_4 == 0) {
+    if (height == 0) {
     }
     else {
-        f.brush_first = CreateSolidBrush(RGB(f.colours[param_8].peRed, f.colours[param_8].peGreen, f.colours[param_8].peBlue));
+        f.brush_first = CreateSolidBrush(RGB(f.colours[side_colour].peRed, f.colours[side_colour].peGreen, f.colours[side_colour].peBlue));
         DeleteObject(SelectObject(memory_dc, f.brush_first));
-        f.coord[2] = param_1;
-        f.coord[3] = f.local_2c;
-        f.coord[4] = param_1;
-        f.coord[5] = param_2;
+        f.coord[2] = x;
+        f.coord[3] = f.y;
+        f.coord[4] = x;
+        f.coord[5] = y;
         Polygon(memory_dc, (POINT *)f.coord, 4);
         DeleteObject(SelectObject(memory_dc, f.old_object));
     }

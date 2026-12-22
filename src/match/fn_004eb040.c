@@ -41,7 +41,7 @@ int control_under_mouse(void);
 char * last_name(char *name);
 int strcpy();
 
-void FUN_004eb040(void)
+void network_results_roll_step(void)
 {
     int this_participant;
     int i;

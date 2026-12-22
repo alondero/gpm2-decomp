@@ -5,7 +5,7 @@
 
 int rand();
 
-unsigned int FUN_00463ea0(int team)
+unsigned int spying_is_discovered(int team)
 {
     unsigned int a[31];
     int the_group;

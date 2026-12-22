@@ -11,7 +11,7 @@ extern unsigned short cars_on_track;
 int put_car_in_garage(unsigned char car);
 int team_car(int seat, int team);
 
-void FUN_00489dd0(int seat, int team)
+void start_car_on_track(int seat, int team)
 {
     int the_original;
     int unused_1;

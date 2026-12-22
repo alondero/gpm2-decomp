@@ -22,7 +22,7 @@ void update_sponsor_interest(void)
 
     for (other_team = 0; other_team < 0xd; other_team++) {
         the_manager = find_commercial_manager(other_team);
-        local_8 = commercial_managers[(&the_manager)[0]].assistants[2] * 3 + *(short *)(DAT_0069d260 + ((&the_manager)[0] + 0) * 0x4e) * 2 + *(char *)(DAT_0069d250 + the_manager * 0x4e) * 2 + *(short *)(DAT_0069d264 + the_manager * 0x4e) * 5 + *(short *)(DAT_0069d266 + the_manager * 0x4e) * 0xa + *(short *)(DAT_0069d25e + the_manager * 0x4e);
+        local_8 = commercial_managers[(&the_manager)[0]].assistants[2] * 3 + *(short *)(DAT_0069d260 + (the_manager + 0) * 0x4e) * 2 + *(char *)(DAT_0069d250 + the_manager * 0x4e) * 2 + *(short *)(DAT_0069d264 + the_manager * 0x4e) * 5 + *(short *)(DAT_0069d266 + the_manager * 0x4e) * 0xa + *(short *)(DAT_0069d25e + the_manager * 0x4e);
         local_8 = (0x64 - teams[other_team].merchandising_time) * local_8;
         local_8 = (unsigned int)local_8 / 0x64;
         for (i = 0; i < 0x1a; i++) {

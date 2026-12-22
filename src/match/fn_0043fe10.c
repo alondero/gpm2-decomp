@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x0043fe10.
 
 int draw_page_background(char background);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 int draw_nationality(unsigned int picture, int redraw);
 
 void draw_driver_nationality_panel(void)

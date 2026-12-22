@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x004edd70.
 
 extern short movie_palette_shift;
-extern int FUN_004ed5e0();
+extern int read_movie_palette();
 extern int draw_movie_runs();
 extern int draw_movie_line_changes();
 extern int draw_movie_word_changes();
@@ -26,14 +26,14 @@ int draw_movie_frame(int buffer, int chunk)
             break;
         case 4:
             movie_palette_shift = 0;
-            FUN_004ed5e0(the_chunk + 6);
+            read_movie_palette(the_chunk + 6);
             break;
         case 7:
             draw_movie_word_changes(the_chunk + 6);
             break;
         case 0xb:
             movie_palette_shift = 2;
-            FUN_004ed5e0(the_chunk + 6);
+            read_movie_palette(the_chunk + 6);
             break;
         case 0xd:
             clear_movie_picture(the_chunk + 6);

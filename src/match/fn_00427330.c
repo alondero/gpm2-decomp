@@ -8,7 +8,7 @@ int find_driver(unsigned int team, unsigned int seat);
 int book_payment(unsigned int team, int item, int amount);
 
 int put_driver_in_seat(int driver, unsigned int team, unsigned int seat, unsigned int salary, unsigned char races,
-    unsigned int race_bonus, unsigned int param_7)
+    unsigned int race_bonus, unsigned int championship_bonus)
 {
     int local_c[3];
 
@@ -20,18 +20,18 @@ int put_driver_in_seat(int driver, unsigned int team, unsigned int seat, unsigne
         drivers[local_c[1]].team = (unsigned char)local_c[0];
     }
     if ((local_c[2] != 0) && ((((&DAT_0069ec20)[(unsigned int)drivers[driver].seat * 4 + local_c[0] * 0xe78] & 4) == 4)
-        && (local_c[0] + 0 != team)) && (drivers[driver].contract_races_left != 0)) {
+        && (local_c[0] != team)) && (drivers[driver].contract_races_left != 0)) {
         book_payment(local_c[0], 0xe, drivers[driver].salary);
     }
     drivers[driver].seat = (unsigned char)seat;
     drivers[driver].team = (unsigned char)team;
     drivers[driver].salary = salary;
     if (drivers[driver].pays_to_drive != 0) {
-        param_7 = 0;
-        race_bonus = param_7;
+        championship_bonus = 0;
+        race_bonus = championship_bonus;
     }
     drivers[driver].race_bonus = race_bonus;
-    drivers[driver].championship_bonus = param_7;
+    drivers[driver].championship_bonus = championship_bonus;
     drivers[driver].contract_races = races;
     drivers[driver].contract_races_left = races;
     return local_c[1];

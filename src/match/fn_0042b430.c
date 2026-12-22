@@ -4,7 +4,7 @@
 #include "driver.h"
 
 extern unsigned int network_mode;
-unsigned int send_packet(int type, int param_2, int target, unsigned int flags);
+unsigned int send_packet(int type, int send_options, int target, unsigned int flags);
 
 void send_driver_teams(void)
 {

@@ -7,7 +7,7 @@ extern unsigned int page_draw;
 extern unsigned int race_clock_needs_start;
 int stop_page_timer(void);
 int draw_race_page(void);
-int draw_race_buttons(unsigned int param_1, int redraw);
+int draw_race_buttons(unsigned int unused_button, int redraw);
 
 void stop_race_clock(void)
 {

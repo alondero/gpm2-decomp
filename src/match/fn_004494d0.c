@@ -15,7 +15,7 @@ extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_line(int left, int top, int right, int bottom, unsigned int colour);
 int draw_panel_text(unsigned int text, int x, int y, unsigned int font, unsigned char colour);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 int draw_customise_seat(unsigned int team, unsigned int seat, unsigned int x, unsigned int y, unsigned char colour, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 

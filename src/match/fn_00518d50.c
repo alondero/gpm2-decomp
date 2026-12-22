@@ -28,12 +28,12 @@ struct copy_record {
 extern struct copy_record DAT_0066d110;
 extern struct copy_record DAT_006ac440;
 
-void start_test_session(int param_1, int kind)
+void start_test_session(int is_new, int kind)
 {
     int pp;
 
     pp = 0;
-    if (param_1 != 0) {
+    if (is_new != 0) {
         unsaved_changes = 1;
         test_track = kind;
         allocate_race();

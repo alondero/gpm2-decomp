@@ -4,7 +4,7 @@
 extern int notice_stack[];
 extern int notice_stack_count;
 
-void FUN_0050a850()
+void push_notice()
 {
     int *pp;
     int i;

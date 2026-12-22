@@ -9,10 +9,10 @@ extern char no_key_action[];
 extern char draw_race_page[];
 extern int DAT_00638ba8;
 extern short focus_car;
-extern char DAT_00645d10[];
-extern char DAT_00645d11[];
-extern char DAT_00645d12[];
-extern char DAT_00645d13[];
+extern char kept_car_x[];
+extern char kept_car_y[];
+extern char kept_car_heading[];
+extern char car_was_in_packet[];
 extern char ui_mode;
 extern int palette_is_black();
 extern int load_backdrop();
@@ -23,13 +23,13 @@ extern int draw_car_on_track();
 extern int restore_track_area();
 extern int restore_area();
 extern int fade_to_black();
-extern int FUN_004f54e0();
+extern int pass_on_redraw_window();
 extern int find_window();
 extern int update_course_window();
 extern int push_window();
 extern int pop_window();
 
-void FUN_00530580(int data)
+void receive_car_places(int data)
 {
     int car_3;
     int car_a;
@@ -57,7 +57,7 @@ void FUN_00530580(int data)
         push_window(0);
     }
     for (the_other_car = 0; the_other_car < 0x27; the_other_car++) {
-        *(char *)(DAT_00645d13 + the_other_car * 4) = 0;
+        *(char *)(car_was_in_packet + the_other_car * 4) = 0;
     }
     local_2 = *(unsigned char *)(data);
     data++;
@@ -100,10 +100,10 @@ void FUN_00530580(int data)
             cars[the_other_car].heading = local_1;
             cars[the_other_car].state = *(unsigned char *)(data);
             data++;
-            *(char *)(DAT_00645d13 + the_other_car * 4) = 1;
-            *(char *)(DAT_00645d10 + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8);
-            *(char *)(DAT_00645d11 + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8 + 2);
-            *(char *)(DAT_00645d12 + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8 + 0xa);
+            *(char *)(car_was_in_packet + the_other_car * 4) = 1;
+            *(char *)(kept_car_x + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8);
+            *(char *)(kept_car_y + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8 + 2);
+            *(char *)(kept_car_heading + the_other_car * 4) = *(char *)(the_other_car * 0x606 + DAT_00638ba8 + 0xa);
             if (redraw_a != 0 && ui_mode == 0xb) {
                 draw_car_on_track(the_other_car);
             }
@@ -112,7 +112,7 @@ void FUN_00530580(int data)
     if (redraw_a != 0) {
         show_area(0, 0, 0x280, 0x190);
         pop_window();
-        FUN_004f54e0(find_window(1));
+        pass_on_redraw_window(find_window(1));
         update_course_window(focus_car, 0);
     }
 }

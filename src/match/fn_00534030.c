@@ -6,13 +6,12 @@
 extern char app_title[];
 extern int connection_window;
 extern char received_machines[];
-extern char DAT_005487f4[];
 extern char dde_queue[];
 extern int game_is_hosted;
 extern int dde_teams_data;
-extern int DAT_005498b0;
+extern int dde_answer_was_empty;
 extern int dde_waiting;
-extern int DAT_005498b8;
+extern int dde_wait_is_over;
 extern int join_dialog;
 extern int dde_request;
 extern int dde_message_window;
@@ -27,7 +26,7 @@ extern int player_ready_team;
 extern int teams_topic;
 extern int freed_team;
 extern int own_machine;
-extern char DAT_0054cb88[];
+extern char known_machine_count[];
 extern char computer_name[];
 extern int player_ready_string;
 extern int joiner_string;
@@ -46,7 +45,7 @@ extern char text_buffer[];
 extern int app_instance;
 extern unsigned char dde_is_ready;
 extern char short_team_names[];
-extern int DAT_0071c8c0;
+extern int link_machine_size;
 extern int dde_connections;
 extern int dde_role;
 extern int dde_instance;
@@ -63,7 +62,7 @@ extern int team_of_machine();
 extern int list_free_teams();
 extern int list_machines();
 extern int receive_dde_packet();
-extern int FUN_00537770();
+extern int look_up_disconnected_machine();
 extern int clear_machines();
 extern int first_free_team();
 extern int __stdcall DdeClientTransaction(int, int, int, int, int, int, int, int);
@@ -105,10 +104,10 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
     case 0x8080:
         dde_waiting = 0;
         if (data != 0) {
-            DAT_005498b0 = 0;
+            dde_answer_was_empty = 0;
         }
         else {
-            DAT_005498b0 = 1;
+            dde_answer_was_empty = 1;
         }
         break;
     case 0x20b0:
@@ -125,7 +124,7 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
         if (DdeCmpStringHandles(param_5, teams_topic) == 0) {
             switch (dde_request) {
             case 4:
-                DdeGetData(data, (int)DAT_0054ccb0, DAT_0071c8c0 << 2, 0);
+                DdeGetData(data, (int)DAT_0054ccb0, link_machine_size << 2, 0);
                 if (*(char *)DAT_0054ccb0 == 0) {
                     LoadStringA(app_instance, 0x3b52, (int)text_buffer, 0xff);
                     _f.text_2 = (int)text_buffer;
@@ -173,10 +172,10 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
     case 0x80c2:
         switch (dde_request) {
         case 7:
-            DAT_005498b8 = 1;
+            dde_wait_is_over = 1;
             break;
         default:
-            FUN_00537770(lparam);
+            look_up_disconnected_machine(lparam);
             break;
         }
         break;
@@ -248,18 +247,18 @@ int __stdcall dde_callback(int param_1, int param_2, int lparam, int param_4, in
                             if (DdeCmpStringHandles(param_5, slave_leaving_string) == 0) {
                                 own_machine = find_machine(_f.lparam);
                                 memcpy((int)received_machines, (int)DAT_0054ccb0, 0x118);
-                                *(int *)DAT_0054cb88 = 0;
+                                *(int *)known_machine_count = 0;
                                 for (_f.i = 0; _f.i < 4; _f.i++) {
                                     link_machines[_f.i].conversation = 0;
                                     link_machines[_f.i].name[0] = 0;
                                     if (_f.i == own_machine) {
                                         continue;
                                     }
-                                    strcpy((int)(link_machines[*(int *)DAT_0054cb88].name), (int)(received_machines + _f.i * 0x46));
-                                    link_machines[*(int *)DAT_0054cb88].conversation = *(int *)(DAT_005487f4 + _f.i * 0x46);
-                                    strcpy((int)(link_machines[*(int *)DAT_0054cb88].team_name), (int)(received_machines + _f.i * 0x46 + 0x18));
-                                    link_machines[*(int *)DAT_0054cb88].player = *(char *)DAT_0054cb88;
-                                    (*(int *)DAT_0054cb88)++;
+                                    strcpy((int)(link_machines[*(int *)known_machine_count].name), (int)(received_machines + _f.i * 0x46));
+                                    link_machines[*(int *)known_machine_count].conversation = *(int *)((received_machines + 20) + _f.i * 0x46);
+                                    strcpy((int)(link_machines[*(int *)known_machine_count].team_name), (int)(received_machines + _f.i * 0x46 + 0x18));
+                                    link_machines[*(int *)known_machine_count].player = *(char *)known_machine_count;
+                                    (*(int *)known_machine_count)++;
                                 }
                                 dde_connections--;
                                 list_machines(host_dialog);

@@ -4,7 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-void FUN_00475f90(int param_1, int param_2)
+void make_research_pen(int param_1, int param_2)
 {
     int local_cache;
     local_cache = (int)(0x78 / (int)param_2) * param_1;

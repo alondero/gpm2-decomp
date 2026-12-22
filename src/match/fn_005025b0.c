@@ -2,16 +2,16 @@
 // Oracle function at virtual address 0x005025b0.
 
 extern int arriving_header;
-extern int DAT_0056c6c0;
+extern int arriving_kind;
 extern int arriving_sent[];
 extern int arriving_done;
-extern int DAT_0056c6d0[];
-extern int DAT_0056c6e4[];
+extern int arriving_answers[];
+extern int arriving_answer_came[];
 extern int player_team;
 void finish_network_transfer();
 int send_packet();
 
-void FUN_005025b0()
+void answer_arrived_packets()
 {
     int count;
 
@@ -21,11 +21,11 @@ void FUN_005025b0()
     }
     while (arriving_sent[0] > arriving_done) {
         arriving_done++;
-        DAT_0056c6e4[count * 6] = 1;
-        if (DAT_0056c6c0 == 0x75) {
-            DAT_0056c6d0[count * 6] = 0;
+        arriving_answer_came[count * 6] = 1;
+        if (arriving_kind == 0x75) {
+            arriving_answers[count * 6] = 0;
         } else {
-            DAT_0056c6d0[count * 6] = 1;
+            arriving_answers[count * 6] = 1;
         }
         finish_network_transfer(&arriving_header);
         count++;

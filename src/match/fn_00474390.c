@@ -26,7 +26,7 @@ int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int h
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int show_page(unsigned int flags);
 int draw_loan_details(void);
-int FUN_00473900(char param_1);
+int change_loan(char pay_back);
 int book_payment(unsigned int team, int item, int amount);
 int largest_loan(void);
 char *money_text(int amount);
@@ -100,7 +100,7 @@ void loan_amount_panel_action(void)
                 teams[player_team].loan_repay = s.local_8;
                 *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) - s.local_8;
-                FUN_00473900(1);
+                change_loan(1);
                 if (0 < teams[player_team].loan_remaining) {
                     LoadStringA(app_instance, 0x2266, &text_buffer, 0xff);
                     s.cec = (int)&text_buffer;
@@ -121,7 +121,7 @@ void loan_amount_panel_action(void)
                     teams[player_team].loan_borrow = s.local_8;
                     *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) =
                         *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) + s.local_8;
-                    FUN_00473900(0);
+                    change_loan(0);
                     return;
                 }
                 close_panel(0);
@@ -170,7 +170,7 @@ void loan_amount_panel_action(void)
                 teams[player_team].loan_borrow = s.local_8;
                 *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) =
                     *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) + s.local_8;
-                FUN_00473900(0);
+                change_loan(0);
                 LoadStringA(app_instance, 0x226b, &text_buffer, 0xff);
                 s.c118 = (int)&text_buffer;
                 sprintf(s.text, (char *)s.c118, money_text(teams[player_team].loan_remaining),
@@ -183,7 +183,7 @@ void loan_amount_panel_action(void)
                     teams[player_team].loan_repay = s.local_8;
                     *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) =
                         *(unsigned int *)(&DAT_0069f4e0 + player_team * 0xe78) - s.local_8;
-                    FUN_00473900(1);
+                    change_loan(1);
                     return;
                 }
                 close_panel(0);

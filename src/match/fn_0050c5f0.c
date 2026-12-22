@@ -3,7 +3,7 @@
 
 int send_out_qualifiers();
 
-void FUN_0050c5f0()
+void send_out_session_cars()
 {
     send_out_qualifiers();
 }

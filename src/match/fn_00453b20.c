@@ -25,7 +25,7 @@ void load_internal_part_pictures(void)
         sprintf(this_text, "part\\part%d.edy", this_loop);
         if (page_context == 6) {
             value_4 = (int)newest_part(page_choice_1, this_loop);
-            value_4 = (unsigned int)(unsigned char)*(&DAT_0069f16c + (page_choice_1 * 0xe78) * 1 + this_loop * 0x10 + value_4);
+            value_4 = (unsigned int)(unsigned char)*(&DAT_0069f16c + (page_choice_1 * 0xe78) + this_loop * 0x10 + value_4);
         }
         else {
             value_4 = fitted_part(page_choice_1, page_choice_2, this_loop, 0, 2);

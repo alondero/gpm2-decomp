@@ -4,13 +4,6 @@
 extern unsigned char test_movie_team;
 extern unsigned char test_movie_palette;
 extern unsigned char text_colour;
-extern unsigned char DAT_00717398;
-extern unsigned char DAT_007173a8;
-extern unsigned char DAT_007173b8;
-extern unsigned char DAT_007173c8;
-extern unsigned char DAT_007173d8;
-extern unsigned char DAT_007173e4;
-extern unsigned char DAT_007173f0;
 int draw_text(unsigned char *text, int x, int y, int font);
 int fill_area(int x, int y, int width, int height, int colour);
 int show_career_options_page(void);
@@ -19,20 +12,20 @@ unsigned int play_movie(char *name, unsigned int script, int rate, unsigned int 
 int sprintf();
 int strcpy();
 
-void FUN_00449e50(void)
+void play_next_test_movie(void)
 {
     unsigned char *local_3c[7];
     char the_text[20];
     char text_2[8];
     int the_flag;
 
-    local_3c[0] = &DAT_00717398;
-    local_3c[1] = &(unsigned char)DAT_007173a8;
-    local_3c[2] = &(unsigned char)DAT_007173b8;
-    local_3c[3] = &DAT_007173c8;
-    local_3c[4] = &DAT_007173d8;
-    local_3c[5] = &DAT_007173e4;
-    local_3c[6] = &DAT_007173f0;
+    local_3c[0] = "spin";
+    local_3c[1] = "pits";
+    local_3c[2] = "tens";
+    local_3c[3] = "tyre";
+    local_3c[4] = "cheq";
+    local_3c[5] = "eng";
+    local_3c[6] = "crsh";
     the_flag = 0;
     if (test_movie_team >= 7) {
         text_2[0] = test_movie_team + 0x3a;
@@ -46,7 +39,7 @@ void FUN_00449e50(void)
     text_colour = 10;
     draw_text(the_text, 2, 2, 0);
     show_area(0, 0, 100, 0x14);
-    if (play_movie(the_text, "NULL", 10, 0x9b, 0x7e, 0, (void *)FUN_00449e50) == 0) {
+    if (play_movie(the_text, "NULL", 10, 0x9b, 0x7e, 0, (void *)play_next_test_movie) == 0) {
         if (0x13 < test_movie_team) {
             show_career_options_page();
         }
@@ -62,6 +55,6 @@ void FUN_00449e50(void)
         test_movie_palette = 0;
     }
     if (the_flag != 0) {
-        FUN_00449e50();
+        play_next_test_movie();
     }
 }

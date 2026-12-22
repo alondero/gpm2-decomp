@@ -2,10 +2,9 @@
 // Oracle function at virtual address 0x005068a0.
 
 extern char packet_buffer[];
-extern char DAT_00542311;
 extern char link_choice[];
-extern int DAT_0054e7f2;
-extern int DAT_0054e7f6;
+extern int link_service_kind;
+extern int file_block_size;
 extern char sent_file_name[];
 extern char file_send_is_stored;
 extern char file_being_sent[];
@@ -28,7 +27,7 @@ extern int sprintf();
 extern int strcpy();
 extern int strrchr();
 
-void send_file(int target, int name, int param_3)
+void send_file(int target, int name, int kind)
 {
     int local_9;
     int local_2;
@@ -48,7 +47,7 @@ void send_file(int target, int name, int param_3)
     else {
         strcpy((int)file_being_sent, name);
     }
-    sent_file_kind = param_3;
+    sent_file_kind = kind;
     sent_file_target = target;
     serial_transfer_wanted = 0;
     file_send_is_stored = 0;
@@ -67,7 +66,7 @@ LAB_00506937:
     sprintf((int)this_text, "%sTempFile.Pl%d", (int)(link_choice + 0x34), network_player);
     copy_file(name, (int)this_text);
     *(char *)packet_buffer = 2;
-    DAT_00542311 = (char)param_3;
+    packet_buffer[1] = (char)kind;
     sprintf((int)(packet_buffer + 2), "TempFile.Pl%d", network_player);
     send_packet(0x17, 0, target, 0, (int)packet_buffer, 0x80);
     return;
@@ -75,14 +74,14 @@ LAB_005069e7:
     ;
     the_file = _lopen(name, 0x10);
     local_9 = _llseek(the_file, 0, 2);
-    local_8 = DAT_0054e7f6;
-    this_data = malloc(DAT_0054e7f6 + 3);
+    local_8 = file_block_size;
+    this_data = malloc(file_block_size + 3);
     if (this_data != 0) {
         send_packet(0x63, 0, target, 0, (int)&count_9, 1);
         wait_for_network(0x7d0);
         count_9 = 0;
         *(char *)(this_data) = 3;
-        *(char *)(this_data + 1) = (char)param_3;
+        *(char *)(this_data + 1) = (char)kind;
         _llseek(the_file, 0, 0);
         do {
             *(char *)(this_data + 2) = (char)count_9;
@@ -92,7 +91,7 @@ LAB_005069e7:
             }
             send_packet(0x17, 0, target, 0, this_data, local_2 + 3);
             count_9++;
-            if (DAT_0054e7f2 == 2) {
+            if (link_service_kind == 2) {
                 Sleep(0x14);
             }
         } while (local_8 == local_2);

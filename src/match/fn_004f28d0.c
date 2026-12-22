@@ -32,7 +32,7 @@ int icon_bar_action(void);
 char *money_text(int amount);
 int next_event(void);
 int show_supplier_offer_panel(unsigned int kind);
-void send_staff_change(int team, int param_2, int param_3, int param_4);
+void send_staff_change(int team, int department, int value_1, int value_2);
 int sprintf();
 int strcat();
 int strchr();

@@ -9,7 +9,7 @@ extern int page_event;
 extern unsigned int pressed_key;
 extern int control_count;
 extern int active_control;
-extern unsigned int DAT_00717618;
+extern unsigned int drawn_control_state;
 int draw_control(int control, unsigned int flags);
 int control_under_mouse(void);
 int control_under_mouse_from(int first);
@@ -63,14 +63,14 @@ void page_mouse_move(void)
                 page_flags &= 0xfe;
                 (*page_handler)();
             }
-            else if (DAT_00717618 != 0x40) {
-                DAT_00717618 = 0x40;
-                draw_control(active_control, DAT_00717618);
+            else if (drawn_control_state != 0x40) {
+                drawn_control_state = 0x40;
+                draw_control(active_control, drawn_control_state);
             }
         }
-        else if (DAT_00717618 != 0) {
-            DAT_00717618 = 0;
-            draw_control(active_control, DAT_00717618);
+        else if (drawn_control_state != 0) {
+            drawn_control_state = 0;
+            draw_control(active_control, drawn_control_state);
         }
     }
 }

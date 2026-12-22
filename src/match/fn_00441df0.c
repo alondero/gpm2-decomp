@@ -10,7 +10,7 @@ extern char text_colour;
 extern unsigned int app_instance;
 int draw_text(unsigned char *text, int x, int y, int font);
 int draw_page_background(char background);
-int draw_panel_title(int param_1);
+int draw_panel_title(int as_heading);
 int draw_choose_engine_row(int engine, int redraw);
 int frame_controls(int first, int last, unsigned int flags);
 

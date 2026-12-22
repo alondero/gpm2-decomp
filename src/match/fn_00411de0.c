@@ -22,7 +22,7 @@ extern unsigned int palette;
 extern unsigned char media_folder;
 UINT use_palette(HDC dc, HPALETTE new_palette, BOOL background);
 unsigned int unpack_pcx(unsigned char *screen, unsigned char *data, int screen_width, int width, int height, unsigned int flags);
-int FUN_004127b0(int colours);
+int fade_in_colours(int colours);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int set_system_colours(int colours, int count);
@@ -157,7 +157,7 @@ valid_header:
     }
     free(f.encoded_allocation);
     if ((flags & 0x80) != 0) {
-        FUN_004127b0(f.color_table);
+        fade_in_colours(f.color_table);
     }
     else {
         if ((flags & 4) == 0) {

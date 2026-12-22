@@ -26,12 +26,12 @@ void draw_half_size_picture(int logo, int x, int y, int width, int height, int p
                     pictures += height * width * logo;
                     this_screen += y * 0x280 + x;
                     screen = this_screen;
-                    for (j = 0; (height + 0) > j; j++) {
+                    for (j = 0; height > j; j++) {
                         if ((j & 1) != 0) {
                             pictures += width;
                         }
                         else {
-                            for (i = 0; (width + 0) > i; i++) {
+                            for (i = 0; width > i; i++) {
                                 if (*(unsigned char *)(pictures) != 0) {
                                     *(char *)(this_screen) = *(char *)(pictures);
                                 }

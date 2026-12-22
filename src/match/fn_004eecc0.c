@@ -15,7 +15,7 @@ int upper_case(unsigned char *text);
 int show_area(unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 int strcpy();
 
-void FUN_004eecc0(void)
+void credits_roll_step(void)
 {
     int text;
 

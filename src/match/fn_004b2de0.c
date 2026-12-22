@@ -11,11 +11,11 @@ extern unsigned int sound_is_playing;
 extern unsigned int restart_sound;
 extern unsigned short game_options;
 extern unsigned short music_device;
-int play_wave_file(unsigned int param_1, LPCSTR name);
+int play_wave_file(unsigned int unused_flag, LPCSTR name);
 int pause_for_sound(void);
 int __stdcall mciSendCommandA(int, int, int, int);
 
-void play_effect(unsigned int name, int param_2)
+void play_effect(unsigned int name, int unused_flag)
 {
     int pad_high;
     int command_2;
@@ -24,16 +24,16 @@ void play_effect(unsigned int name, int param_2)
 
     if ((game_options & 2) != 0) {
         if (sound_is_playing != 0) {
-            param_2 = 1;
+            unused_flag = 1;
         }
         else {
-            param_2 = 0;
+            unused_flag = 0;
         }
         command_2 = 2;
         mciSendCommandA((unsigned int)music_device, 0x814, 2, 0);
         sound_result = the_result;
         restart_sound = 1;
         pause_for_sound("play_fx_sample");
-        play_wave_file(param_2, name);
+        play_wave_file(unused_flag, name);
     }
 }

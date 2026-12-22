@@ -1,17 +1,17 @@
 // MATCH: exact
 // Oracle function at virtual address 0x005082b0.
 
-extern int DAT_0056c6a8;
+extern int closing_packet_number;
 extern int link_window;
 extern int link_instance;
-int FUN_005082f0();
+int closing_dialog_proc();
 __declspec(dllimport) int __stdcall DialogBoxParamA(int, int, int, int, int);
 
-void FUN_005082b0(int param_1)
+void show_closing_dialog(int param_1)
 {
     int aa;
 
-    DAT_0056c6a8 = param_1;
-    aa = (int)FUN_005082f0;
+    closing_packet_number = param_1;
+    aa = (int)closing_dialog_proc;
     DialogBoxParamA(link_instance, 0x71, link_window, aa, 0);
 }

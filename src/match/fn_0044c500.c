@@ -14,10 +14,10 @@ extern unsigned int panel_control;
 int show_panel(unsigned char flags);
 int close_panel(unsigned char flags);
 int show_career_options_page(void);
-int FUN_0044c620();
+int team_choice_answered();
 int save_or_load(int mode, char *name);
 unsigned int tell_players_leaving(void);
-int send_file(unsigned int target, LPCSTR name, unsigned char param_3);
+int send_file(unsigned int target, LPCSTR name, unsigned char kind);
 int start_network_transfer(unsigned int target, unsigned int flags, unsigned int *header, int mode);
 int show_waiting_notice(void);
 int sprintf();
@@ -34,7 +34,7 @@ void link_team_selection_panel_action(void)
         show_waiting_notice();
         the_command = 2;
         values_7[0] = page_choice_1;
-        start_network_transfer(0xfc, 0, values_7, (void *)FUN_0044c620);
+        start_network_transfer(0xfc, 0, values_7, (void *)team_choice_answered);
         break;
     case 1:
         close_panel(4);

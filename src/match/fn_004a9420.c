@@ -20,7 +20,7 @@ extern int draw_text();
 extern int text_width();
 extern int driver_name();
 extern int draw_picture();
-extern int FUN_004a9060();
+extern int mark_qualifiers();
 extern int draw_qualifying_times_page();
 extern int slowest_allowed_time();
 extern int time_is_longer();
@@ -62,7 +62,7 @@ void draw_session_times_page(void)
     _f.grid_slot = 0;
     _f.local_10c = (int)_f.local_1dc;
     _f.local_4 = 1;
-    FUN_004a9060();
+    mark_qualifiers();
     if (qualifying_count != 0) {
         *(struct block_26 *)_f.local_200 = *(struct block_26 *)(slowest_allowed_time((int)_f.result));
     }

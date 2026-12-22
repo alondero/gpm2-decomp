@@ -7,7 +7,7 @@
 int find_driver();
 void load_car_speeds();
 
-void FUN_0050c190(int car)
+void swap_in_test_driver(int car)
 {
     if (drivers[car].seat == 2) {
         car = 0x4e;

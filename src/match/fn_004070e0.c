@@ -9,7 +9,7 @@ extern int panel_control_count;
 extern int panel_flags;
 extern int panel_control;
 extern int panel_event;
-extern int DAT_00715098;
+extern int drawn_panel_control_state;
 int draw_panel_control(int control, unsigned char flags);
 int panel_control_under_mouse(void);
 
@@ -45,14 +45,14 @@ void panel_mouse_move(void)
                     panel_flags = panel_flags & 0xfe;
                     (*panel_handler)();
                 }
-                else if (DAT_00715098 != 0x40) {
-                    DAT_00715098 = 0x40;
-                    draw_panel_control(panel_control, DAT_00715098);
+                else if (drawn_panel_control_state != 0x40) {
+                    drawn_panel_control_state = 0x40;
+                    draw_panel_control(panel_control, drawn_panel_control_state);
                 }
             }
-            else if (DAT_00715098 != 0) {
-                DAT_00715098 = 0;
-                draw_panel_control(panel_control, DAT_00715098);
+            else if (drawn_panel_control_state != 0) {
+                drawn_panel_control_state = 0;
+                draw_panel_control(panel_control, drawn_panel_control_state);
             }
         }
     }

@@ -12,7 +12,7 @@ extern int show_area();
 extern int restore_area();
 extern int point_beside_car();
 
-void FUN_004a38d0(void)
+void draw_focus_car_on_track(void)
 {
 #pragma pack(push, 1)
     struct {

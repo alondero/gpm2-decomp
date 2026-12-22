@@ -4,6 +4,8 @@
 #include "course.h"
 
 extern int unused_0;
+extern int unused_1;
+extern int unused_2;
 extern int network_player;
 extern int network_mode;
 extern char track_map_pixels[];
@@ -81,7 +83,7 @@ void draw_track_map(int show)
                 }
             }
             _f.count_2++;
-            if ((start_line_width + 0) <= _f.count_2) {
+            if (start_line_width <= _f.count_2) {
                 _f.count_2 = 0;
                 _f.local_24 = (course.points[_f.local_28 >> 1].speed - 0x7d0) / 0x1388;
                 _f.local_24 = (_f.local_24 < 4 ? _f.local_24 : 4) > 0 ? (_f.local_24 < 4 ? _f.local_24 : 4) : 0;

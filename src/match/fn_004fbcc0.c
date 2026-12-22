@@ -36,7 +36,7 @@ int work_out_performance(int for_race);
 int book_payment(unsigned int team, int item, int amount);
 int start_race_clock(void);
 int send_car_out(unsigned int seat, int team);
-int FUN_00489dd0(unsigned int seat, int team);
+int start_car_on_track(unsigned int seat, int team);
 int store_window(int window, unsigned int handle);
 HCURSOR set_cursor(LPCSTR cursor_id);
 int put_car_before_line(int car, short distance);
@@ -152,7 +152,7 @@ void start_test_run(void)
     cars_on_track = 0;
     ticks_between_cars = 0;
     send_car_out(test_seat, (int)player_team);
-    FUN_00489dd0(test_seat, (int)player_team);
+    start_car_on_track(test_seat, (int)player_team);
     put_car_before_line(testing_car, 0x14);
     start_race_clock();
 }

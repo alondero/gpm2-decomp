@@ -2,13 +2,13 @@
 // Oracle function at virtual address 0x00448590.
 
 extern unsigned char minutes_used;
-extern unsigned char DAT_006ba645;
+extern unsigned char test_is_under_way;
 extern unsigned char ui_mode;
 extern unsigned char time_limit_minutes;
 int close_panel(unsigned char flags);
 int next_player_team(void);
-int show_team_to_play_panel(unsigned int param_1);
-int draw_time_limit(int param_1, int redraw);
+int show_team_to_play_panel(unsigned int kind);
+int draw_time_limit(int background_is_drawn, int redraw);
 int stop_time_limit(void);
 
 void count_minute(void)
@@ -24,7 +24,7 @@ void count_minute(void)
             close_panel(4);
         }
         draw_time_limit(0, 1);
-        if ((unsigned int)(unsigned char)DAT_006ba645 != 0) {
+        if ((unsigned int)(unsigned char)test_is_under_way != 0) {
             show_team_to_play_panel(3);
         }
         else {

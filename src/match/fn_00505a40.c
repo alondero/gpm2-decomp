@@ -5,7 +5,7 @@ __declspec(dllimport) int __stdcall BeginPaint(int, int *);
 __declspec(dllimport) int __stdcall EndPaint(int, int *);
 __declspec(dllimport) int __stdcall DefWindowProcA(int, int, int, int);
 
-int __stdcall FUN_00505a40(int handle, int message, int wparam, int lparam)
+int __stdcall empty_window_proc(int handle, int message, int wparam, int lparam)
 {
     int the_paint[16];
     int the_hdc;

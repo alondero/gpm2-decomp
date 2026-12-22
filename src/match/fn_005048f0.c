@@ -10,7 +10,7 @@
 
 extern unsigned char link_choice;
 extern int serial_port_choice;
-extern unsigned char DAT_0055d430;
+extern unsigned char kept_packet_is_used;
 extern int link_window;
 extern int link_instance;
 extern int link_app;
@@ -30,7 +30,7 @@ int register_chat_classes(HINSTANCE instance);
 int calloc();
 int strcpy();
 
-int start_link(unsigned int instance, unsigned int handle, unsigned int param_3)
+int start_link(unsigned int instance, unsigned int handle, unsigned int title)
 {
     unsigned int *puVar1;
     int result;
@@ -44,7 +44,7 @@ int start_link(unsigned int instance, unsigned int handle, unsigned int param_3)
     link_packet_handler = 0;
     link_event_handler = 0;
     link_extra_handler = 0;
-    link_title = param_3;
+    link_title = title;
     puVar1 = calloc(1, 0x8a6);
     if (puVar1 == (unsigned int *)0x0) {
         return 0;
@@ -91,7 +91,7 @@ int start_link(unsigned int instance, unsigned int handle, unsigned int param_3)
     strcpy(&(&link_choice)[0x20], "");
     read_link_settings(&link_choice);
     for (n = 0; n < 5; n = n + 1) {
-        *(unsigned int *)(&DAT_0055d430 + n * 0x32) = 0;
+        *(unsigned int *)(&kept_packet_is_used + n * 0x32) = 0;
     }
     if (register_chat_classes(instance) != 0) {
         result = 1;

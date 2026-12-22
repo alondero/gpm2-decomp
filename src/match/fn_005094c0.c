@@ -4,8 +4,8 @@
 extern int baton_hold_ticks;
 extern int baton_wait_ticks;
 
-void set_baton_times(int param_1, int param_2)
+void set_baton_times(int hold_milliseconds, int wait_milliseconds)
 {
-    baton_hold_ticks = param_1 / 10;
-    baton_wait_ticks = param_2 / 10;
+    baton_hold_ticks = hold_milliseconds / 10;
+    baton_wait_ticks = wait_milliseconds / 10;
 }

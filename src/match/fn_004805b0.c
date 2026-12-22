@@ -17,9 +17,9 @@ extern int restart_sound;
 extern short race_screen;
 extern unsigned int DAT_00638ba8;
 extern short focus_car;
-extern char DAT_00645d10;
-extern char DAT_00645d11;
-extern char DAT_00645d12;
+extern char kept_car_x;
+extern char kept_car_y;
+extern char kept_car_heading;
 extern char race_opening_said;
 extern short helicopter_view_on;
 extern char target_weather;
@@ -35,7 +35,7 @@ extern int main_window;
 extern int control_count;
 extern short track_number;
 extern int pit_stops_expected;
-extern short _DAT_0061b26e;
+extern short race_page_was_shown;
 int open_page(unsigned int draw, unsigned int handler, unsigned int key_handler);
 int add_control(unsigned int value, unsigned int label, unsigned int x, int y, int tiles, unsigned int key, unsigned int key_position, unsigned int picture, unsigned int flags);
 int add_hotspot_key(unsigned int value, unsigned int x, unsigned int y, unsigned int width, unsigned int height, unsigned int key);
@@ -47,11 +47,11 @@ int add_text_field(int left, int top, int right, int bottom, int text_y, unsigne
 int race_page_key(void);
 int follow_music_options(void);
 int draw_race_page(void);
-int FUN_00481810(int redraw);
+int set_race_buttons(int redraw);
 int race_page_action(void);
 int refresh_windows(void);
 int count_human_teams(void);
-int play_commentary(int kind, unsigned int flags, int param_3, int param_4, int param_5, int param_6, int param_7);
+int play_commentary(int kind, unsigned int flags, int phrase, int value_1, int value_2, int value_3, int value_4);
 int close_windows_of_kind(int kind);
 int show_windows(void);
 int open_helicopter_view(void);
@@ -84,9 +84,9 @@ void show_race_page(void)
         current_music = 0;
     }
     for (this_loop = 0; this_loop < 0x27; this_loop = this_loop + 1) {
-        (&DAT_00645d10)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + DAT_00638ba8);
-        (&DAT_00645d11)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 2 + DAT_00638ba8);
-        (&DAT_00645d12)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 10 + DAT_00638ba8);
+        (&kept_car_x)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + DAT_00638ba8);
+        (&kept_car_y)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 2 + DAT_00638ba8);
+        (&kept_car_heading)[this_loop * 4] = *(unsigned char *)(this_loop * 0x606 + 10 + DAT_00638ba8);
     }
     follow_music_options();
     open_page(draw_race_page, race_page_action, race_page_key);
@@ -107,7 +107,7 @@ void show_race_page(void)
     add_control(0x30, "", e, the_right, 1, 0x34, 0, 0x31, 0x11);
     e = e + 0x1e;
     add_control(0x2c, "", e, the_right, 1, 0x35, 0, 0x2d, 0x11);
-    FUN_00481810(0);
+    set_race_buttons(0);
     add_press_hotspot(7, 0x244, f, 0x36, 0x1e);
     add_press_hotspot(0x26, 0xb3, the_right, 0x30, 0x1e);
     add_press_hotspot(0x27, 0xef, the_right, 0x30, 0x1e);
@@ -168,7 +168,7 @@ void show_race_page(void)
     }
     show_windows();
     refresh_windows();
-    _DAT_0061b26e = 1;
+    race_page_was_shown = 1;
     if (((session_type == 5) && (race_opening_said == 0)) && (session_started == 0)) {
         if (race_index == 0) {
             if ((rand() * 2) / 0x7fff == 0) {

@@ -5,7 +5,7 @@
 
 int insert_result();
 
-int add_race_time(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap, int param_8)
+int add_race_time(int times, int car, int race_hours, int race_minutes, int race_seconds, int race_fraction, int lap, int unused_flag)
 {
     short buffer[13];
 

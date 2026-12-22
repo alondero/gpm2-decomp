@@ -14,7 +14,7 @@ extern unsigned int main_window;
 extern unsigned int app_instance;
 extern char app_title[];
 int load_team_logo(void);
-int send_saved_game(unsigned int param_1);
+int send_saved_game(unsigned int kind);
 unsigned int show_message(unsigned int handle, char *text, char *title, unsigned int flags);
 int save_or_load(int mode, char *name);
 int show_waiting_notice(void);

@@ -2,7 +2,7 @@
 // Oracle function at virtual address 0x00507650.
 
 extern int notice_dialog_parameter;
-extern char DAT_0055d5c0[];
+extern char notice_dialog_call[];
 extern int notice_window;
 extern int notice_was_cancelled;
 extern int notice_kind;
@@ -96,7 +96,7 @@ int __stdcall notice_dialog(int handle, int param_2, int param_3, int param_4)
             local_9 -= 0x14;
             local_54 += 0x14;
             local_13 -= 0x28;
-            DrawTextA(dc_9, (int)(DAT_0055d5c0 + 0x14), strlen((int)(DAT_0055d5c0 + 0x14)), (int)&the_rect, 0x110);
+            DrawTextA(dc_9, (int)(notice_dialog_call + 0x14), strlen((int)(notice_dialog_call + 0x14)), (int)&the_rect, 0x110);
         }
         EndPaint(handle, (int)paint_7);
         return 0;

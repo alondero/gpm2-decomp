@@ -14,7 +14,7 @@ int dim_control(int control, int redraw);
 int disable_control(int control);
 int next_event(void);
 int draw_mail_message_page(void);
-int FUN_004d8130(int team, int param_2, unsigned int control);
+int enable_sponsor_reply(int team, int message, unsigned int control);
 int new_mail_page_action(void);
 
 void show_new_mail_page(void)
@@ -37,7 +37,7 @@ void show_new_mail_page(void)
             }
         }
         add_control(3, "", 0x23a, 0x135, 0, 0x20, 0, 0xf, 0);
-        FUN_004d8130((int)player_team, page_choice_3, control_count - 1);
+        enable_sponsor_reply((int)player_team, page_choice_3, control_count - 1);
         add_control(1, "", 0x23a, 0x167, 0, 0x402e, 0, 7, 0);
         add_control(2, "", 0x23a, 0x199, 0, 0x400d, 0, 1, 0);
         show_page(0);
