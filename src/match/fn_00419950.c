@@ -166,7 +166,7 @@ int driver_reply(int team, int driver, int salary, int races, int race_bonus, in
         return 3;
     }
     if (this_morale > 2 && races < 0x10) {
-        if ((teams[the_team].position + 0) < teams[team].position && races < 0x1f) {
+        if (teams[the_team].position < teams[team].position && races < 0x1f) {
             return 0xd;
         }
         else {

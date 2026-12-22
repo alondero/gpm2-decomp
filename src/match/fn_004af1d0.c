@@ -125,7 +125,7 @@ int read_link_game(int file)
                     *(int *)(local_278_k + c * 4) = 0;
                 }
             }
-            for (c = 0; ((&network_players)[0] + 0) > c; c++) {
+            for (c = 0; (network_players + 0) > c; c++) {
                 if (*(int *)(local_50_b + c * 4) == -1) {
                     for (p = 0; network_players > p; p++) {
                         if (*(int *)(local_278_k + p * 4) == 0) {

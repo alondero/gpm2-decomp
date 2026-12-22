@@ -268,7 +268,7 @@ void update_positions(void)
                 *(int *)(_f.local_140 + _f.other_car * 4) = -3;
             }
             else {
-                *(int *)(_f.local_39c + _f.other_car * 4) = race_times[_f.car_8].fraction / 0x64 + race_times[_f.car_8].hours * 0x57e40 + race_times[_f.car_8].minutes * 0x1770 + ((&race_times[_f.car_8].seconds)[0] + 0) * 0x64;
+                *(int *)(_f.local_39c + _f.other_car * 4) = race_times[_f.car_8].fraction / 0x64 + race_times[_f.car_8].hours * 0x57e40 + race_times[_f.car_8].minutes * 0x1770 + ((&race_times[_f.car_8].seconds)[0]) * 0x64;
                 *(int *)(_f.local_140 + _f.other_car * 4) = race_times[_f.car_8].laps;
             }
         }

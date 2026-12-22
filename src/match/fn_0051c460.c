@@ -346,7 +346,7 @@ void draw_cars_near_page(void)
                     (unsigned int)cars[f.car].lap);
             }
             else {
-                if ((&f.local_158)[0] > f.local_8) {
+                if (f.local_158 > f.local_8) {
                     f.local_8 = f.local_158 - f.local_8;
                 }
                 else {

@@ -436,7 +436,7 @@ void draw_mechanics_report_page(void)
             }
             break;
         case 2:
-            _f.value = ((&_f.local_5ac)[0] + 0) + _f.local_5b0 - *(short *)(_f.other_part + 0x7e);
+            _f.value = ((&_f.local_5ac)[0]) + _f.local_5b0 - *(short *)(_f.other_part + 0x7e);
             _f.last = _f.local_5b0;
             _f.first = _f.local_5ac;
             _f.count = 0;
